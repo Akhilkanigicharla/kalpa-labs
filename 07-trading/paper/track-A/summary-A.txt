@@ -1,9 +1,10 @@
-Kalpa b7 · Track A (NSE ETF trend) · PAPER · as of 2026-11-26
+Kalpa b7 · Track A (NSE ETF trend) · PAPER · as of 2026-11-27
 NIFTYBEES target 100% of Rs 5,000 (tsmom {'lookback': 63})
-Idle cash interest so far: Rs 0.29 (liquid-ETF rate 4.7%/yr)
-Order: SELL 1 NIFTYBEES -> filled (fee Rs 15.65)
-Bot after costs + tax: Rs 5,058.86 (+1.18%)
-Buy-and-hold NIFTYBEES since 2026-11-13: Rs 5,082.83 (+1.66%) -> bot -0.48 pts
+Config: LEARNING track (unfrozen, params re-picked daily); never counts towards live
+Idle cash interest so far: Rs 0.34 (liquid-ETF rate 4.7%/yr)
+Order: BUY 1 NIFTYBEES -> filled (fee Rs 0.35)
+Bot after costs + tax: Rs 5,015.89 (+0.32%)
+Buy-and-hold NIFTYBEES since 2026-11-13: Rs 5,038.10 (+0.76%) -> bot -0.44 pts
 Closed trades: 2 · win rate 0% · avg win Rs 0.00 / avg loss Rs 8.17 (payoff 0.00) · expectancy Rs -8.17/trade
-Fall from peak: 0.0% (pause at 20%) · Paper days: 8/90 · loss caps OK · kill switch off
+Fall from peak: 1.3% (pause at 20%) · Paper days: 9/90 · loss caps OK · kill switch off
 Own money only. Not advice.

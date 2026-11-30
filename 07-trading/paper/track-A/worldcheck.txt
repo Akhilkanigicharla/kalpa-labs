@@ -1,21 +1,21 @@
-WORLD CHECK · 2026-11-28 · alerts only (the bot trades the tested trend rule)
+WORLD CHECK · 2026-12-01 · alerts only (the bot trades the tested trend rule)
 Risk flags on: 1/4 (Global trend)
-  [!] Global trend: S&P 500 7,297 vs 200-day avg 7,354
-  [ ] Fear: India VIX 16.8 vs 1-year top-20% line 17.5
-  [ ] Dollar squeeze: US 10Y +0.21 pts and USD/INR -2.2% in 3 months (alert at +0.50 and +2%)
-  [ ] Oil shock: Brent +1.6% in 3 months (alert at +30%)
+  [!] Global trend: S&P 500 7,345 vs 200-day avg 7,357
+  [ ] Fear: India VIX 16.5 vs 1-year top-20% line 17.5
+  [ ] Dollar squeeze: US 10Y +0.16 pts and USD/INR -2.8% in 3 months (alert at +0.50 and +2%)
+  [ ] Oil shock: Brent -2.8% in 3 months (alert at +30%)
 Markets (last, 1 day, 3 months):
-  Nifty 50       25,884.50   +0.25%    +6.88%
-  India VIX          16.84   -4.70%   +46.05%
-  S&P 500         7,297.49   +1.60%    -5.37%
-  Nasdaq-100     26,726.39   +2.61%    -9.20%
-  Nikkei 225     57,499.16   +0.86%   -12.90%
-  Hang Seng      22,226.88   +1.19%   -13.06%
-  US 10Y yield        4.93%   +1.77%    +4.53%
-  Dollar index      104.05   +0.37%    +4.36%
-  USD/INR            92.98   +0.80%    -2.24%
-  Brent oil          90.77   -4.06%    +1.63%
-  US VIX             23.81  -11.16%   +45.72%
+  Nifty 50       25,607.20   -1.07%    +5.23%
+  India VIX          16.55   -1.72%   +49.37%
+  S&P 500         7,344.73   +0.65%    -4.44%
+  Nasdaq-100     27,065.43   +1.27%    -8.12%
+  Nikkei 225     58,711.11   +2.11%   -10.40%
+  Hang Seng      22,694.77   +2.11%   -11.30%
+  US 10Y yield        4.92%   -0.26%    +3.47%
+  Dollar index      104.42   +0.40%    +5.02%
+  USD/INR            92.29   -0.17%    -2.81%
+  Brent oil          88.00   -7.80%    -2.75%
+  US VIX             21.96   -7.77%   +44.47%
 Coming up (14 days):
   2026-12-04 RBI MPC policy decision (meeting Dec 2-4)
   2026-12-10 US Fed (FOMC) decision, out after India close on Dec 9 US time; India reacts Dec 10
@@ -24,7 +24,7 @@ Latest Fed news:
   - Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans
   - Minutes of the Board's discount rate meetings on October 19 and October 28, 2026
 Latest RBI news:
-  - RBI Issues Amendment Directions on ‘Suspected Money Mule Accounts to Prevent Cyber-enabled Financial Frauds’
-  - RBI to conduct Overnight Variable Rate Repo (VRR) auction under LAF on November 30, 2026
-  - Auction of State Government Securities
+  - RBI to conduct Overnight Variable Rate Repo (VRR) auction under LAF on December 01, 2026
+  - Revision of Effective date of amalgamation of Indian branches of Emirates NBD Bank (P.J.S.C.) with RBL Bank Limited
+  - Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2021-22 Series II due on December 01, 2026
 Not investment advice.

@@ -1,0 +1,29 @@
+{
+ "status": "running",
+ "start": "2026-11-30",
+ "today": "2026-11-30",
+ "calendar_days": 0,
+ "paper_days_needed": 90,
+ "risk": 0.01,
+ "last_bar": "2026-11-30",
+ "rules": {
+  "HF1": {
+   "status": "active",
+   "reason": "",
+   "note": "",
+   "phase": 0,
+   "equity": 99996,
+   "trading_days": 1,
+   "last": "2026-11-30"
+  },
+  "GW2": {
+   "status": "active",
+   "reason": "",
+   "note": "",
+   "phase": 0,
+   "equity": 199992,
+   "trading_days": 1,
+   "last": "2026-11-30"
+  }
+ }
+}

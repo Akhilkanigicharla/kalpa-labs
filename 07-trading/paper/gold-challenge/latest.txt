@@ -1,0 +1,9 @@
+Gold trend vs prop rules, PAPER ONLY (no fee, no orders)
+Day 0 of 90 since 2026-11-30; last bar 2026-11-30
+HF1 Hindustan 1-Step Rs 100,000: ACTIVE
+  equity Rs 99,996 (-0.0%), target Rs 110,000
+  floors: daily Rs 94,996, max loss Rs 90,000; short 1 g
+GW2 Greenwick 2-Step Rs 200,000: ACTIVE
+  equity Rs 199,992 (-0.0%), target Rs 216,000
+  floors: daily Rs 189,993, max loss Rs 180,000; short 2 g
+  phase 1 of 2

@@ -1,9 +1,9 @@
 {
  "status": "running",
- "trades": 13,
- "sum_R": 2.22,
- "balance_usd": 51336.0,
+ "trades": 17,
+ "sum_R": -0.33,
+ "balance_usd": 51077.0,
  "start": "2026-11-21",
- "today": "2026-11-30",
+ "today": "2026-12-02",
  "risk_usd": 400
 }

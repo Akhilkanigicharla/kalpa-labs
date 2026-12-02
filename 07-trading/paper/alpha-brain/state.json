@@ -1,55 +1,55 @@
 {
- "date": "2026-11-27",
+ "date": "2026-12-02",
  "paper_only": true,
  "rebalance_day": false,
- "run_ist": "2026-12-01 05:12",
+ "run_ist": "2026-12-02 13:45",
  "picks": {
-  "SHRIRAMFIN": 2000,
-  "ADANIPORTS": 2000,
-  "SUNPHARMA": 2000,
   "INDUSINDBK": 2000,
-  "SBIN": 2000
+  "SHRIRAMFIN": 2000,
+  "TATASTEEL": 2000,
+  "BAJAJFINSV": 2000,
+  "TECHM": 2000
  },
  "top10": [
   [
-   "SHRIRAMFIN",
-   0.913
-  ],
-  [
-   "ADANIPORTS",
-   0.904
+   "INDUSINDBK",
+   0.981
   ],
   [
    "GRASIM",
-   0.885
-  ],
-  [
-   "BAJAJ-AUTO",
-   0.885
-  ],
-  [
-   "SUNPHARMA",
-   0.875
-  ],
-  [
-   "INDUSINDBK",
-   0.865
+   0.933
   ],
   [
    "ADANIENT",
-   0.856
+   0.904
   ],
   [
-   "SBIN",
-   0.817
+   "SHRIRAMFIN",
+   0.904
   ],
   [
    "TATASTEEL",
-   0.798
+   0.865
   ],
   [
-   "EICHERMOT",
-   0.779
+   "BAJAJFINSV",
+   0.827
+  ],
+  [
+   "TECHM",
+   0.817
+  ],
+  [
+   "SBIN",
+   0.788
+  ],
+  [
+   "HINDALCO",
+   0.75
+  ],
+  [
+   "MON100",
+   0.731
   ]
  ]
 }

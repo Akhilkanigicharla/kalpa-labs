@@ -41,13 +41,15 @@ WORLDS = {
     "extension": ("04-extensions/src/entrypoints", [], [], "04-extensions/design"),
     # Python worlds (no public pages): secrets, timeouts, shell and eval checks only
     "kits": ("03-kits", [], [], "03-kits/design"),
+    # b3 phone tracker v2 (A368): static PWA source, no server functions; rows go to 03-kits/design/eng-check-site.md
+    "kit-tracker-site": ("03-kits/tracker-app/web", ["03-kits/tracker-app/web/_headers"], [], "03-kits/design"),
     "finops": ("06-finops/src", [], [], "06-finops/design"),
     "trading": ("07-trading/src", [], [], "07-trading/design"),
     "finops-site": ("06-finops/site/_dist", ["06-finops/site/_dist/_headers"], ["06-finops/src/api"], "06-finops/design"),  # built output: run 06-finops/site/build.py first
     "deals": ("05-deals/site/dist", ["05-deals/site/public/_headers"], ["05-deals/site/functions"], "05-deals/design"),  # built output: run `npm run build` first
 }
 # World ids b1–b7 (as ROADMAP.md uses them) expand to every checker world in that folder (A328)
-GROUPS = {"hq": ["hq-site"], "b1": ["botbhai"], "b2": ["jobcard", "jyotish", "photo-studio", "bhasha-kids"], "b3": ["kits"],
+GROUPS = {"hq": ["hq-site"], "b1": ["botbhai"], "b2": ["jobcard", "jyotish", "photo-studio", "bhasha-kids"], "b3": ["kits", "kit-tracker-site"],
           "b4": ["extension-site", "extension"], "b5": ["deals"], "b6": ["finops", "finops-site"], "b7": ["trading"]}
 SKIP = re.compile(r"(node_modules|/dist/|/_dist/|/vendor/|\.test\.|/tests?/|/fixtures/)")
 # innerHTML uses read line by line by a person; re-review when these files change a lot (12 Nov 2026)

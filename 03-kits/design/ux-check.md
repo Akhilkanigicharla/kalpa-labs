@@ -24,3 +24,30 @@ Against `00-hq/design/UX-PATTERNS.md`. Static pages, no JavaScript, no forms. Te
 | 18 | Mobile-optimised layout | Done: 390 px light + dark, no sideways scroll, nothing covered, taps ≥ 44 px (test). |
 | 19 | Destructive action protection | Not relevant: nothing to delete. |
 | 20 | Graceful error recovery | Done: works offline once loaded, no scripts to fail; refund line covers a kit that does not open. |
+
+# UX check: phone tracker v2 (`03-kits/tracker-app`) · 4 Dec 2026 (A368)
+
+Against `00-hq/design/UX-PATTERNS.md`. One offline PWA per exam (28: the 27 kits + GATE 2027 CS). Tests: `node --test 03-kits/tracker-app/tests/core.test.js` (18) and `python3 -m pytest 03-kits/tracker-app/tests -q` (16: flows + 390 px tap sweep light + dark on every screen, dialog, 404 and exam list): PASS. Screens: `03-kits/tracker-app/screens/`.
+
+| # | Pattern | Status |
+|---|---|---|
+| 1 | Optimistic UI | Done: a tapped task ticks at once, saves to the phone, toast with Undo (10 s); if storage fails the banner says so and the app keeps working (test). |
+| 2 | Skeleton loaders | Done: grey cards in `index.html` until the plan loads; reduced motion stops the shimmer (test). |
+| 3 | Command palette | Not relevant: phone-first, 4 screens. |
+| 4 | Persistent navigation | Done: same bottom bar on every screen (Today, Progress, Mock tests, More), 64 px tall, safe-area padding. |
+| 5 | Loading and empty states | Done: "No mock tests yet" with the one next action; "All done for today"; "Exam date not announced yet" (tests). |
+| 6 | Autosave | Done: every tap and setting saves on the phone at once; the running timer survives closing the app (test). |
+| 7 | Debouncing | Not relevant: no search or live server calls. |
+| 8 | Throttling | Done: mock Save cannot add twice (busy flag); dialogs close on the first tap. |
+| 9 | Smart form validation | Done: mock form checks on blur and on Save, plain messages next to the field in EN/TE/HI, decimal keypad, negative marking allowed (tests). |
+| 10 | Bulk actions | Not relevant: one topic at a time is the whole idea; Clear all is in More. |
+| 11 | Reusable data table | Not relevant: lists are cards on a phone. |
+| 12 | Advanced filtering | Not relevant: Today already shows only what is due (max 5 revisions a day + new topics). |
+| 13 | Keyboard shortcuts | Not relevant: phone-first (all controls are real buttons, so Tab/Enter work). |
+| 14 | Tier-based UI indicators | Not relevant: the tracker comes with the kit; nothing is locked. |
+| 15 | Onboarding data capture | Done: 3-step welcome (what it does, language, stays on this phone); no fields, every setting has a default (test). |
+| 16 | Referral and affiliate pages | Not relevant: no links except the exam's official site. |
+| 17 | Custom 404 page | Done: `404.html` in EN/TE/HI, noindex, "Open my tracker" button (test). |
+| 18 | Mobile-optimised layout | Done: 390 px light + dark, nothing covered, taps ≥ 44 px, no sideways scroll with emoji/long names, 17 px inputs, safe areas, `scroll-padding` keeps the last button above the bottom bar (test). |
+| 19 | Destructive action protection | Done: delete mock and Clear all use our own dialog naming the item ("Clear all progress for GATE 2027 CS?"), delete has Undo; never `confirm()` (test). |
+| 20 | Graceful error recovery | Done: plan fails to load → "Your progress is safe" + Try again; bad/foreign/huge backup → plain message, nothing changed; offline works after first open; blocked storage → banner (tests). |

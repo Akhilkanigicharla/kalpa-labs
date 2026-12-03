@@ -1,0 +1,186 @@
+#!/usr/bin/env python3
+"""
+A368 tracker v2: one offline, installable phone app (PWA) per exam -> dist/<id>/.
+
+Reads (read-only):
+  ../exam-kits/exams/*.json   the 27 sold kits (syllabus by paper and section)
+  ../exam-kits/dates.json     official dates (each row has its official https source)
+  ../engine/exams/*.yaml      the engine kits; richer syllabus with Telugu topic names and CONFIRMED dates.
+                              Same exam in both (tgpsc-group2 = tgpsc-group-2): the YAML syllabus wins, the JSON id stays.
+                              YAML-only exams (gate-2027-cs) get their own app.
+Writes dist/<id>/ = web/* + tokens.css + kit.json + manifest.webmanifest (+ sw.js with a content-hash version),
+plus dist/index.html (pick your exam), dist/404.html and dist/_headers for the host.
+Only dates with an official https source reach the app; nothing is guessed. No network.
+
+  python3 03-kits/tracker-app/build.py [--only tgpsc-group-2] [--out DIR]
+"""
+import argparse, hashlib, html, json, pathlib, re, shutil, sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+KITS = HERE.parent
+WEB = HERE / "web"
+DIST = HERE / "dist"
+TOKENS = KITS.parent / "00-hq" / "design" / "tokens.css"
+sys.path.insert(0, str(KITS / "engine"))
+import kit_engine as ke  # noqa: E402  (engine loader + validator, unchanged)
+
+HTTPS = re.compile(r"^https://[a-z0-9.-]+\.[a-z]{2,}(/\S*)?$", re.I)
+ISO = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+EXAM = re.compile(r"\bexam|\bcbt\b|\bprelims?\b|\bmains\b|\bpaper\b|\btest\b|\btier\b", re.I)
+NOT_EXAM = re.compile(r"^\W*(admit|hall ticket|answer key|key|result|apply|application|online application|notification|last date|registration|fee)", re.I)
+SHELL = ["index.html", "404.html", "app.css", "core.js", "app.js", "labels.json", "sw.js", "icon.svg"]
+
+
+def norm(i):
+    return i.replace("-", "")
+
+
+def tid(sub, topic):
+    return "t" + hashlib.sha1(f"{sub}|{topic}".encode("utf-8")).hexdigest()[:10]
+
+
+def date_row(date, event, source, event_te=""):
+    if not (isinstance(date, str) and ISO.match(date) and HTTPS.match(str(source or ""))):
+        return None
+    return {"date": date, "event": str(event)[:120], "event_te": str(event_te or "")[:120], "source": source, "exam": bool(EXAM.search(str(event))) and not NOT_EXAM.search(str(event))}
+
+
+def from_yaml(d):
+    subjects = [{"en": s["name"], "te": s.get("name_te", "")} for s in d["subjects"]]
+    topics = [{"sub": i, "en": t["en"], "te": t.get("te", "")} for i, s in enumerate(d["subjects"]) for t in s["topics"]]
+    dates = [date_row(k.get("date"), k["event"], k.get("source"), k.get("event_te")) for k in d["key_dates"] if k.get("status") == "CONFIRMED"]
+    return subjects, topics, [x for x in dates if x], {"perDay": d["plan"]["topics_per_day"], "revision": d["plan"]["revision_days"]}
+
+
+def from_json(e):
+    secs = [(p["name"], s) for p in e["papers"] for s in p["sections"]]
+    names = [s["name"] for _, s in secs]
+    subjects = [{"en": s["name"] if names.count(s["name"]) == 1 else f"{s['name']} · {p}", "te": ""} for p, s in secs]
+    topics = [{"sub": i, "en": t, "te": ""} for i, (_, s) in enumerate(secs) for t in s["topics"]]
+    return subjects, topics
+
+
+def exams():
+    """Every app to build: the 27 JSON kits (YAML syllabus where the same exam exists) + YAML-only exams."""
+    yml = {}
+    for f in ke.exam_files():
+        d = ke.load(f); errs = ke.validate(d)
+        if errs:
+            raise SystemExit(f"{f.name}: " + "; ".join(errs))
+        yml[norm(d["id"])] = d
+    rows = json.loads((KITS / "exam-kits" / "dates.json").read_text(encoding="utf-8"))
+    out = []
+    for p in sorted((KITS / "exam-kits" / "exams").glob("*.json")):
+        e = json.loads(p.read_text(encoding="utf-8"))
+        y = yml.pop(norm(e["id"]), None)
+        if y:
+            subjects, topics, dates, plan = from_yaml(y)
+        else:
+            (subjects, topics), dates, plan = from_json(e), [], {"perDay": 2, "revision": [1, 3, 7, 21]}
+        out.append({"id": e["id"], "short": e["name"], "name": e["name"], "name_te": e.get("name_te", ""), "body": e["body"], "official": e["official_url"],
+                    "subjects": subjects, "topics": topics, "dates": dates, "plan": plan, "checked": e.get("checked", "")})
+    for y in yml.values():
+        subjects, topics, dates, plan = from_yaml(y)
+        out.append({"id": y["id"], "short": y["short"], "name": y["name"], "name_te": y.get("name_te", ""), "body": y["body"], "official": y["official_site"],
+                    "subjects": subjects, "topics": topics, "dates": dates, "plan": plan, "checked": y["checked_on"]})
+    for k in out:   # dates.json rows: same exam id, or the exam family (gate-2027 -> gate-2027-cs)
+        for r in rows:
+            if r.get("exam") == k["id"] or k["id"].startswith(str(r.get("exam")) + "-"):
+                x = date_row(r.get("date"), r.get("event", ""), r.get("source"))
+                if x:
+                    k["dates"].append(x)
+        k["dates"] = sorted({(x["date"], x["exam"] or x["event"]): x for x in reversed(k["dates"])}.values(), key=lambda x: x["date"])   # one row per exam day (the first source wins)
+    return out
+
+
+def kit_json(k):
+    ids, topics = set(), []
+    for n, t in enumerate(k["topics"], 1):
+        i = tid(k["subjects"][t["sub"]]["en"], t["en"])
+        if i in ids:
+            raise SystemExit(f"{k['id']}: duplicate topic '{t['en']}'")
+        ids.add(i)
+        topics.append({"id": i, "n": n, "sub": t["sub"], "en": t["en"], **({"te": t["te"]} if t["te"] else {})})
+    return {"id": k["id"], "short": k["short"], "name": k["name"], "name_te": k["name_te"], "body": k["body"], "official": k["official"], "lang": "en",
+            "checked": k["checked"], "plan": k["plan"], "subjects": k["subjects"], "topics": topics, "dates": k["dates"]}
+
+
+def manifest(k):
+    return {"name": f"{k['short']} study tracker", "short_name": k["short"][:12], "description": f"{k['short']}: today's topics, revisions, streak, progress and mock tests. Works offline.",
+            "lang": "en", "id": "./", "start_url": "./", "scope": "./", "display": "standalone", "orientation": "portrait",
+            "background_color": "#F2EEE3", "theme_color": "#1D3A25", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]}
+
+
+def build_one(k, out):
+    o = out / k["id"]
+    if o.exists():
+        shutil.rmtree(o)
+    (o / "fonts").mkdir(parents=True)
+    for f in SHELL:
+        shutil.copy2(WEB / f, o / f)
+    for f in (WEB / "fonts").iterdir():
+        shutil.copy2(f, o / "fonts" / f.name)
+    shutil.copy2(TOKENS, o / "tokens.css")
+    page = (o / "index.html").read_text(encoding="utf-8").replace("{{SHORT}}", html.escape(k["short"]))
+    (o / "index.html").write_text(page, encoding="utf-8")
+    (o / "kit.json").write_text(json.dumps(kit_json(k), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (o / "manifest.webmanifest").write_text(json.dumps(manifest(k), ensure_ascii=False, indent=1), encoding="utf-8")
+    hsh = hashlib.sha1(b"".join(p.read_bytes() for p in sorted(o.rglob("*")) if p.is_file() and p.name != "sw.js")).hexdigest()[:12]
+    sw = o / "sw.js"; sw.write_text(sw.read_text(encoding="utf-8").replace("__VERSION__", hsh), encoding="utf-8")
+    return o
+
+
+def build_root(ks, out):
+    for f in ("app.css", "icon.svg", "404.html"):
+        shutil.copy2(WEB / f, out / f)
+    shutil.copy2(WEB / "_headers", out / "_headers")
+    shutil.copy2(TOKENS, out / "tokens.css")
+    (out / "fonts").mkdir(exist_ok=True)
+    for f in (WEB / "fonts").iterdir():
+        shutil.copy2(f, out / "fonts" / f.name)
+    links = "\n".join(f'  <li><a href="{html.escape(k["id"])}/">{html.escape(k["short"])}</a></li>' for k in sorted(ks, key=lambda k: k["short"].lower()))
+    (out / "index.html").write_text(f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kalpa study trackers</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="nf">
+<main class="nf-in">
+  <img src="icon.svg" alt="" width="64" height="64">
+  <h1>Choose your exam</h1>
+  <ul class="pick">
+{links}
+  </ul>
+</main>
+</body>
+</html>
+""", encoding="utf-8")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Build the offline phone tracker (PWA) for every exam kit.")
+    ap.add_argument("--only", action="append", help="exam id; repeat for more")
+    ap.add_argument("--out", default=str(DIST))
+    a = ap.parse_args(argv)
+    out = pathlib.Path(a.out); out.mkdir(parents=True, exist_ok=True)
+    ks = [k for k in exams() if not a.only or k["id"] in a.only]
+    if a.only and len(ks) != len(set(a.only)):
+        print("unknown exam id in --only", file=sys.stderr); return 2
+    for k in ks:
+        build_one(k, out)
+        print(f"OK {k['id']}: {len(k['topics'])} topics, {len(k['subjects'])} subjects, {len(k['dates'])} official dates")
+    build_root(ks, out)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,365 @@
+"""A368 tracker v2: build + phone tests (Playwright Chromium, 390 px, light + dark).
+
+  python3 -m pytest 03-kits/tracker-app/tests/test_app.py -q
+
+Covers: build for all exams (27 JSON kits + GATE), offline after first open, no outside requests, 3-step welcome,
+ticking + undo + streak, timer, mock form (validation, hostile names), chart, backup export/import (hostile file),
+reset with a named confirm, broken storage, load failure, 404, and the 390 px tap sweep on every screen and dialog.
+"""
+import functools, http.server, importlib.util, json, pathlib, re, sys, threading
+
+import pytest
+from playwright.sync_api import expect, sync_playwright
+
+HERE = pathlib.Path(__file__).resolve().parents[1]
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(HERE))
+import build  # noqa: E402
+
+_s = importlib.util.spec_from_file_location("tap", ROOT / "00-hq/site/tests/test_tap_sweep.py")
+TAP = importlib.util.module_from_spec(_s); _s.loader.exec_module(TAP)
+DAY = "2026-12-04T09:00:00"            # pinned clock: GATE 2027 CS is 64 days away (final stretch)
+
+
+@pytest.fixture(scope="module")
+def site(tmp_path_factory):
+    out = tmp_path_factory.mktemp("dist")
+    assert build.main(["--out", str(out)]) == 0
+
+    class Q(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Q, directory=str(out)))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    yield out, f"http://127.0.0.1:{srv.server_address[1]}/"
+    srv.shutdown()
+
+
+@pytest.fixture(scope="module")
+def browser():
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        yield b
+        b.close()
+
+
+def phone(browser, scheme="light", clock=True, **kw):
+    ctx = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, color_scheme=scheme, accept_downloads=True, **kw)
+    pg = ctx.new_page()
+    if clock:
+        pg.clock.install(time=DAY)
+    pg.errors = []
+    pg.on("pageerror", lambda e: pg.errors.append(str(e)[:120]))
+    return ctx, pg
+
+
+def start(pg, url, exam="gate-2027-cs"):
+    pg.goto(url + exam + "/")
+    pg.get_by_role("button", name="Next").click()
+    pg.get_by_role("button", name="Next").click()
+    pg.get_by_role("button", name="Start studying").click()
+    expect(pg.locator(".welcome")).to_have_count(0)
+
+
+def no_sideways(pg):
+    assert pg.evaluate("document.scrollingElement.scrollWidth") <= 391, "page scrolls sideways"
+
+
+# ---------------------------------------------------------------- build
+def test_build_every_exam(site):
+    out, _ = site
+    ids = sorted(p.parent.name for p in out.glob("*/kit.json"))
+    assert len(ids) == 28 and "gate-2027-cs" in ids and "tgpsc-group-2" in ids
+    for i in ids:
+        k = json.loads((out / i / "kit.json").read_text(encoding="utf-8"))
+        assert k["topics"] and len({t["id"] for t in k["topics"]}) == len(k["topics"])
+        assert all(re.fullmatch(r"https://\S+", d["source"]) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", d["date"]) for d in k["dates"])
+        m = json.loads((out / i / "manifest.webmanifest").read_text(encoding="utf-8"))
+        assert m["display"] == "standalone" and m["start_url"] == "./"
+        sw = (out / i / "sw.js").read_text(encoding="utf-8")
+        assert "__VERSION__" not in sw
+        for f in re.findall(r"'([^']+\.(?:woff|css|js|json|svg|html|webmanifest))'", sw):
+            assert (out / i / f).exists(), f"{i}: sw caches missing {f}"
+    tg = json.loads((out / "tgpsc-group-2" / "kit.json").read_text(encoding="utf-8"))
+    assert len(tg["topics"]) >= 80 and all(t.get("te") for t in tg["topics"])       # richer engine syllabus, Telugu names
+    gate = json.loads((out / "gate-2027-cs" / "kit.json").read_text(encoding="utf-8"))
+    assert [d["date"] for d in gate["dates"] if d["exam"]][0] == "2027-02-06"
+    assert "{{" not in (out / "gate-2027-cs" / "index.html").read_text(encoding="utf-8")
+
+
+def test_labels_complete():
+    L = json.loads((HERE / "web/labels.json").read_text(encoding="utf-8"))
+    assert set(L) == {"en", "te", "hi"} and set(L["en"]) == set(L["te"]) == set(L["hi"])
+    used = set(re.findall(r"\bt\('(\w+)'", (HERE / "web/app.js").read_text(encoding="utf-8")))
+    used = (used - {'st'}) | {'st0', 'st1', 'st2', 'st3'}      # t('st' + n)
+    assert used <= set(L["en"]), used - set(L["en"])
+
+
+# ---------------------------------------------------------------- flows
+def test_first_run_today_tick_undo_streak_and_reload(site, browser):
+    _, url = site
+    ctx, pg = phone(browser)
+    reqs = []
+    pg.on("request", lambda r: reqs.append(r.url))
+    pg.goto(url + "gate-2027-cs/")
+    expect(pg.get_by_text("Step 1 of 3")).to_be_visible()
+    pg.get_by_role("button", name="Next").click()
+    pg.get_by_role("button", name="తెలుగు").click()                      # language on step 2 changes the words at once
+    expect(pg.get_by_role("button", name="తర్వాత")).to_be_visible()
+    pg.get_by_role("button", name="English").click()
+    pg.get_by_role("button", name="Next").click()
+    pg.get_by_role("button", name="Start studying").click()
+    expect(pg.locator(".big")).to_have_text("64")
+    expect(pg.locator(".stretch")).to_contain_text("Final stretch: 64 days left")
+    tasks = pg.locator(".task")
+    expect(tasks).to_have_count(2)
+    expect(pg.locator("#streak")).to_contain_text("0-day streak")
+    tasks.first.click()
+    expect(pg.locator("#toast")).to_contain_text("Marked done")
+    pg.get_by_role("button", name="Undo").click()
+    pg.wait_for_timeout(350)
+    expect(pg.locator(".task.done")).to_have_count(0)
+    tasks.first.click(); pg.wait_for_timeout(350)
+    expect(pg.locator("#streak")).to_contain_text("1-day streak")
+    pg.reload()
+    expect(pg.locator(".task.done")).to_have_count(1)                     # saved on the phone, welcome not shown again
+    expect(pg.locator(".welcome")).to_have_count(0)
+    assert all(u.startswith(url) for u in reqs), [u for u in reqs if not u.startswith(url)]
+    assert not pg.errors
+    ctx.close()
+
+
+def test_revision_due_next_day(site, browser):
+    _, url = site
+    ctx, pg = phone(browser)
+    start(pg, url)
+    pg.locator(".task").first.click(); pg.wait_for_timeout(350)
+    pg.clock.set_fixed_time("2026-12-05T09:00:00"); pg.reload()
+    expect(pg.locator(".task").first).to_contain_text("Revise · round 1 of 4")
+    expect(pg.locator("#streak")).to_contain_text("1-day streak")
+    ctx.close()
+
+
+def test_timer_logs_minutes(site, browser):
+    _, url = site
+    ctx, pg = phone(browser)
+    start(pg, url)
+    pg.get_by_role("button", name="Start 25-minute study timer").click()
+    expect(pg.get_by_role("timer")).to_have_text(re.compile(r"^2[45]:\d\d$"))
+    pg.clock.run_for("10:00")
+    expect(pg.get_by_role("timer")).to_have_text(re.compile(r"^1[45]:\d\d$"))
+    pg.reload()                                                            # closing the app does not lose the timer
+    expect(pg.get_by_role("timer")).to_have_text(re.compile(r"^1[45]:\d\d$"))
+    pg.clock.run_for("15:30")
+    expect(pg.locator("#toast")).to_contain_text("25 minutes studied")
+    expect(pg.locator(".timer")).to_contain_text("25 min studied today")
+    expect(pg.locator("#streak")).to_contain_text("1-day streak")
+    ctx.close()
+
+
+def test_progress_rings_and_status(site, browser):
+    _, url = site
+    ctx, pg = phone(browser)
+    start(pg, url)
+    pg.get_by_role("button", name="Progress").click()
+    pg.locator(".subj summary").first.click()
+    sel = pg.locator(".subj select").first
+    sel.select_option("3")
+    expect(pg.locator(".subj summary").first).to_contain_text("1 of")
+    pg.reload(); pg.get_by_role("button", name="Progress").click(); pg.locator(".subj summary").first.click()
+    expect(pg.locator(".subj select").first).to_have_value("3")
+    ctx.close()
+
+
+def test_mocks_validation_hostile_name_chart_delete(site, browser):
+    _, url = site
+    ctx, pg = phone(browser)
+    start(pg, url)
+    pg.get_by_role("button", name="Mock tests").click()
+    expect(pg.get_by_text("No mock tests yet.")).to_be_visible()
+    pg.get_by_role("button", name="Add a mock test").click()
+    pg.get_by_label("Marks you got").fill("120"); pg.get_by_label("Total marks").fill("100")
+    pg.get_by_role("button", name="Save").click()
+    expect(pg.get_by_text("Your marks cannot be more than the total.")).to_be_visible()
+    pg.get_by_label("Test name (optional)").fill("<img src=x onerror=alert(1)> 🔥📚 " + "Very long mock name " * 10)
+    pg.get_by_label("Marks you got").fill("45.5")
+    pg.get_by_label("Questions you answered (optional)").fill("60"); pg.get_by_label("Answers that were right (optional)").fill("48")
+    pg.get_by_role("button", name="Save").click()
+    expect(pg.locator(".mock")).to_have_count(1)
+    expect(pg.locator(".mock")).to_contain_text("<img src=x")              # shown as text, never run
+    pg.get_by_role("button", name="Add a mock test").click()
+    pg.get_by_label("Marks you got").fill("62"); pg.get_by_role("button", name="Save").click()   # total remembered from last time
+    expect(pg.locator(".chart polyline")).to_have_count(1)
+    expect(pg.locator(".chart svg")).to_have_attribute("aria-label", re.compile("62% marks"))
+    no_sideways(pg)
+    pg.locator(".mock .icon-btn").first.click()
+    expect(pg.locator("#dlg")).to_contain_text("Delete the mock test")
+    pg.get_by_role("button", name="Yes, delete").click()
+    expect(pg.locator(".mock")).to_have_count(1)
+    pg.get_by_role("button", name="Undo").click()
+    expect(pg.locator(".mock")).to_have_count(2)
+    assert not pg.errors
+    ctx.close()
+
+
+def test_backup_export_import_hostile_and_reset(site, browser, tmp_path):
+    _, url = site
+    ctx, pg = phone(browser)
+    start(pg, url)
+    pg.locator(".task").first.click(); pg.wait_for_timeout(350)
+    pg.get_by_role("button", name="More").click()
+    with pg.expect_download() as dl:
+        pg.get_by_role("button", name="Save a backup file").click()
+    saved = tmp_path / "backup.json"; dl.value.save_as(saved)
+    data = json.loads(saved.read_text(encoding="utf-8"))
+    assert data["exam"] == "gate-2027-cs" and len(data["topics"]) == 1
+    bad = tmp_path / "bad.json"; bad.write_text("{not json", encoding="utf-8")
+    other = tmp_path / "other.json"; other.write_text(json.dumps({**data, "exam": "ssc-cgl"}), encoding="utf-8")
+    big = tmp_path / "big.json"; big.write_text("x" * (2 * 1024 * 1024 + 10), encoding="utf-8")
+    for f, msg in ((bad, "not a tracker backup"), (other, "different exam"), (big, "too big")):
+        pg.locator("input[type=file]").set_input_files(str(f))
+        expect(pg.locator("#toast")).to_contain_text(msg)
+    pg.get_by_role("button", name="Clear all my progress").click()
+    expect(pg.locator("#dlg")).to_contain_text("Clear all progress for GATE 2027 CS?")
+    pg.get_by_role("button", name="Cancel").click()
+    pg.get_by_role("button", name="Clear all my progress").click()
+    pg.get_by_role("button", name="Yes, clear everything").click()
+    expect(pg.locator(".task.done")).to_have_count(0)
+    pg.get_by_role("button", name="More").click()
+    pg.locator("input[type=file]").set_input_files(str(saved))
+    expect(pg.locator("#toast")).to_contain_text("Backup loaded")
+    pg.get_by_role("button", name="Today").click()
+    expect(pg.locator(".task.done")).to_have_count(1)
+    ctx.close()
+
+
+def test_language_and_theme_settings(site, browser):
+    _, url = site
+    ctx, pg = phone(browser)
+    start(pg, url, "tgpsc-group-2")
+    pg.get_by_role("button", name="More").click()
+    pg.get_by_role("button", name="हिन्दी").click()
+    expect(pg.get_by_role("button", name="आज")).to_be_visible()
+    pg.get_by_role("button", name="తెలుగు").click()
+    pg.get_by_role("button", name="డార్క్").click()
+    assert pg.evaluate("document.documentElement.dataset.theme") == "dark"
+    pg.get_by_role("button", name="ఈరోజు").click()
+    expect(pg.locator(".task .tn").first).to_have_text(re.compile("[ఀ-౿]"))   # Telugu topic names
+    assert pg.evaluate("document.documentElement.lang") == "te"
+    ctx.close()
+
+
+def test_no_date_exam_shows_plain_message(site, browser):
+    _, url = site
+    ctx, pg = phone(browser)
+    start(pg, url, "upsc-cse")
+    expect(pg.locator(".hero")).to_contain_text("Exam date not announced yet")
+    expect(pg.locator(".stretch")).to_have_count(0)
+    ctx.close()
+
+
+def test_storage_blocked_still_works(site, browser):
+    _, url = site
+    ctx, pg = phone(browser)
+    pg.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw new Error('blocked')}})")
+    start(pg, url)
+    expect(pg.locator("#warn")).to_contain_text("not saving your progress")
+    pg.locator(".task").first.click()
+    expect(pg.locator(".task.done")).to_have_count(1)
+    assert not pg.errors
+    ctx.close()
+
+
+def test_load_failure_has_retry_and_skeleton_first(site, browser):
+    _, url = site
+    ctx, pg = phone(browser, service_workers="block")                    # the cache would answer instead of the network
+    pg.route("**/kit.json", lambda r: r.abort())
+    pg.goto(url + "gate-2027-cs/")
+    expect(pg.get_by_role("button", name="Try again")).to_be_visible()
+    pg.unroute("**/kit.json")
+    pg.goto(url + "gate-2027-cs/")
+    expect(pg.get_by_text("Step 1 of 3")).to_be_visible()
+    pg.route("**/app.js", lambda r: r.abort())                           # freeze the page before the plan loads
+    pg.goto(url + "gate-2027-cs/")
+    expect(pg.locator(".skel")).to_be_visible()                           # grey skeleton, never a blank page
+    assert pg.locator("main").get_attribute("aria-busy") == "true"
+    ctx.close()
+
+
+def test_offline_after_first_open(site, browser):
+    _, url = site
+    ctx, pg = phone(browser, clock=False, service_workers="allow")
+    pg.goto(url + "ssc-cgl/")
+    pg.wait_for_function("navigator.serviceWorker.controller !== null || navigator.serviceWorker.ready.then(()=>true)")
+    pg.evaluate("navigator.serviceWorker.ready")
+    pg.reload(); pg.wait_for_function("navigator.serviceWorker.controller !== null")
+    ctx.set_offline(True)
+    pg.reload()
+    expect(pg.get_by_text("Step 1 of 3")).to_be_visible()
+    ctx.close()
+
+
+def test_404_and_chooser(site, browser):
+    _, url = site
+    ctx, pg = phone(browser)
+    pg.goto(url + "404.html")
+    expect(pg.get_by_role("heading", name="This page is not here")).to_be_visible()
+    pg.get_by_role("link", name="Open my tracker").click()
+    expect(pg.get_by_role("heading", name="Choose your exam")).to_be_visible()
+    expect(pg.locator(".pick a")).to_have_count(28)
+    ctx.close()
+
+
+class InDialog:
+    """The template sweep, scoped to an open modal: controls behind a modal are covered on purpose."""
+    def __init__(self, pg, sel="#dlg[open]"):
+        self.pg, self.sel = pg, sel
+
+    def locator(self, q):
+        return self.pg.locator(self.sel).locator(q)
+
+    def __getattr__(self, k):
+        return getattr(self.pg, k)
+
+
+# ---------------------------------------------------------------- 390 px tap sweep, light + dark, every screen
+def seed(pg):
+    pg.add_init_script("""localStorage.setItem('kalpa-tracker:gate-2027-cs:v2', JSON.stringify({v:2,exam:'gate-2027-cs',lang:'en',theme:'system',welcomed:true,start:'2026-11-20',
+      topics:{},days:['2026-12-02','2026-12-03'],mocks:[{id:'a1',at:1,date:'2026-11-22',name:'Mock 1 '+'😀'.repeat(20),got:41,total:100,tried:60,right:41},
+      {id:'a2',at:2,date:'2026-12-01',name:'Mock 2',got:55.5,total:100,tried:65,right:52}],tm:{},mins:{},timer:null}))""")
+
+
+@pytest.mark.parametrize("scheme", ["light", "dark"])
+def test_tap_sweep_390(site, browser, scheme):
+    _, url = site
+    bad = []
+    ctx, pg = phone(browser, scheme)
+    pg.goto(url + "gate-2027-cs/")
+    for step in range(3):
+        bad += [f"welcome {step + 1}: {x}" for x in TAP.sweep(pg)]
+        pg.locator(".welcome .btn.primary").click()
+    for tab in ("Today", "Progress", "Mock tests", "More"):
+        pg.get_by_role("button", name=tab, exact=True).click()
+        if tab == "Progress":
+            pg.locator(".subj summary").first.click()
+        bad += [f"{tab}: {x}" for x in TAP.sweep(pg)]
+        no_sideways(pg)
+    pg.get_by_role("button", name="Mock tests").click()
+    pg.get_by_role("button", name="Add a mock test").click()
+    bad += [f"mock form: {x}" for x in TAP.sweep(InDialog(pg))]
+    pg.keyboard.press("Escape")
+    ctx.close()
+    ctx, pg = phone(browser, scheme); seed(pg)
+    pg.goto(url + "gate-2027-cs/")
+    for tab in ("Today", "Mock tests"):
+        pg.get_by_role("button", name=tab, exact=True).click()
+        bad += [f"seeded {tab}: {x}" for x in TAP.sweep(pg)]
+        no_sideways(pg)
+    pg.get_by_role("button", name="More").click(); pg.get_by_role("button", name="Clear all my progress").click()
+    bad += [f"reset dialog: {x}" for x in TAP.sweep(InDialog(pg))]
+    for page in ("404.html", ""):
+        pg.goto(url + page)
+        bad += [f"/{page}: {x}" for x in TAP.sweep(pg)]
+    assert not pg.errors
+    ctx.close()
+    assert not bad, "\n".join(bad)

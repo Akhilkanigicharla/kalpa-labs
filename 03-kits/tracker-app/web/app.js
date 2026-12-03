@@ -1,0 +1,440 @@
+// Kalpa study tracker v2 (A368): screens, storage and wiring. Logic lives in core.js (KT), words in labels.json.
+// No network except our own kit.json + labels.json; no accounts, no tracking. DOM is built with textContent only.
+(function () {
+  'use strict';
+  var KT = window.KT, kit, L, S, view = 'today', canSave = true, KEY, installEvt = null, toastTimer = 0;
+  var app = document.getElementById('app'), tabs = document.getElementById('tabs'), dlg = document.getElementById('dlg');
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  var ICON = {   // 24px outline icons, currentColor (one set, 2px stroke beside semibold labels)
+    today: 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9 16l2 2 4-4',
+    progress: 'M12 3a9 9 0 1 0 9 9M12 3v9h9M12 3a9 9 0 0 1 9 9',
+    mocks: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+    more: 'M4 6h16M4 12h16M4 18h16',
+    check: 'M5 12.5l4.5 4.5L19 7',
+    flame: 'M12 22c4 0 7-3 7-7 0-3-2-6-4-8 0 3-2 4-3 4 0-3-1-6-4-9 0 4-5 7-5 13 0 4 4 7 9 7z',
+    alert: 'M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z',
+    trash: 'M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14',
+    chev: 'M6 9l6 6 6-6',
+    clock: 'M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',
+    plus: 'M12 5v14M5 12h14',
+    party: 'M4 20l4-12 8 8-12 4zM14 4l1 2M19 9l2-1M17 3l-1 3M20 13l-3-1'
+  };
+
+  // ---------- tiny DOM helpers (textContent only) ----------
+  function h(tag, attrs, kids) {
+    var e = document.createElement(tag);
+    for (var k in attrs || {}) {
+      if (k === 'text') e.textContent = attrs[k];
+      else if (k === 'on') for (var ev in attrs.on) e.addEventListener(ev, attrs.on[ev]);
+      else if (attrs[k] !== null && attrs[k] !== undefined && attrs[k] !== false) e.setAttribute(k, attrs[k] === true ? '' : attrs[k]);
+    }
+    (kids || []).forEach(function (c) { if (c) e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return e;
+  }
+  function svg(name, cls) {
+    var s = document.createElementNS(SVGNS, 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true');
+    if (cls) s.setAttribute('class', cls);
+    var p = document.createElementNS(SVGNS, 'path'); p.setAttribute('d', ICON[name]); p.setAttribute('fill', 'none'); p.setAttribute('stroke', 'currentColor');
+    p.setAttribute('stroke-width', '2'); p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round'); s.appendChild(p);
+    return s;
+  }
+  function sv(tag, attrs) { var e = document.createElementNS(SVGNS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+  function t(key, vars) {
+    var s = (L[S ? S.lang : 'en'] || L.en)[key]; if (s == null) s = L.en[key] || key;
+    return s.replace(/\{(\w+)\}/g, function (_, k) { return vars && vars[k] != null ? vars[k] : ''; });
+  }
+  function day() { return KT.iso(new Date()); }
+  function fmtDate(s) {
+    try { return KT.isIso(s) ? new Date(s + 'T00:00:00').toLocaleDateString(S.lang === 'en' ? 'en-IN' : S.lang + '-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : s; }
+    catch (e) { return s; }
+  }
+  function name(x) { return x && (S.lang !== 'en' && x[S.lang] ? x[S.lang] : x.en); }
+
+  // ---------- storage: phone only, every access in try/catch ----------
+  function load() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      if (raw) { var r = KT.importState(raw, kit); if (r.ok) { r.state.welcomed = JSON.parse(raw).welcomed === true; return r.state; } }
+    } catch (e) { canSave = false; }
+    return KT.fresh(kit, day());
+  }
+  function save() {
+    if (!canSave) return warn(t('nosave'));
+    try { window.localStorage.setItem(KEY, KT.exportState(S)); } catch (e) { canSave = false; warn(t('nosave')); }
+  }
+  function warn(msg) { var w = document.getElementById('warn'); w.textContent = msg; w.hidden = !msg; }
+
+  // ---------- chrome ----------
+  function applyLang() {
+    document.documentElement.lang = S.lang;
+    document.getElementById('appName').textContent = t('app');
+  }
+  function applyTheme() {
+    var r = document.documentElement;
+    if (S.theme === 'system') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', S.theme);
+    var metas = document.querySelectorAll('meta[name=theme-color]');
+    for (var i = 0; i < metas.length; i++) {
+      var dark = S.theme === 'dark' || (S.theme === 'system' && metas[i].media.indexOf('dark') >= 0);
+      if (S.theme !== 'system') metas[i].setAttribute('content', dark ? '#17301F' : '#1D3A25');
+    }
+  }
+  function streakChip() {
+    var c = document.getElementById('streak'), s = KT.streak(S.days, day());
+    c.textContent = ''; c.className = 'chip' + (s.doneToday ? '' : ' cold');
+    c.appendChild(svg('flame'));
+    c.appendChild(document.createTextNode(s.count === 1 ? t('streak_1') : t('streak', { n: s.count })));
+    c.setAttribute('aria-label', (s.count === 1 ? t('streak_1') : t('streak', { n: s.count })) + (s.doneToday ? '' : '. ' + (s.count ? t('streak_keep') : t('streak_0'))));
+  }
+  function buildTabs() {
+    tabs.textContent = '';
+    var inner = h('div', { class: 'tabs-in' });
+    [['today', 'nav_today'], ['progress', 'nav_progress'], ['mocks', 'nav_mocks'], ['more', 'nav_more']].forEach(function (x) {
+      var b = h('button', { class: 'tab', type: 'button', 'aria-current': view === x[0] ? 'page' : null, on: { click: function () { go(x[0]); } } },
+        [svg(x[0]), h('span', { text: t(x[1]) })]);
+      inner.appendChild(b);
+    });
+    tabs.appendChild(inner); tabs.hidden = false;
+  }
+  function toast(msg, undoFn) {
+    var el = document.getElementById('toast'); el.textContent = '';
+    el.appendChild(h('span', { text: msg }));
+    if (undoFn) el.appendChild(h('button', { type: 'button', text: t('undo'), on: { click: function () { undoFn(); el.hidden = true; } } }));
+    el.hidden = false; clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.hidden = true; }, undoFn ? 10000 : 3500);
+  }
+  function go(v) { view = v; render(); window.scrollTo(0, 0); }
+  function render() {
+    applyLang(); streakChip(); buildTabs();
+    app.textContent = ''; app.removeAttribute('aria-busy');
+    var screen = { today: today, progress: progress, mocks: mocks, more: more }[view]();
+    screen.classList.add('screen'); app.appendChild(screen);
+  }
+
+  // ---------- Today: one job, tick what you finished ----------
+  function hero() {
+    var c = KT.countdown(kit, day());
+    if (!c) return h('section', { class: 'hero' }, [h('div', {}, [h('b', { text: t('no_date') }), h('p', { text: t('no_date_sub') })])]);
+    if (c.days === 0) return h('section', { class: 'hero' }, [h('div', {}, [h('b', { text: t('exam_today') })])]);
+    return h('section', { class: 'hero', 'aria-label': c.days + ' ' + t('days_left') }, [
+      h('span', { class: 'big num', text: String(c.days) }),
+      h('div', {}, [h('b', { text: c.days === 1 ? t('days_left_1') : t('days_left') }), h('p', { text: t('exam_on', { date: fmtDate(c.date) }) + (tentative(c.date) ? ' (tentative)' : '') })])]);
+  }
+  function tentative(d) { return kit.dates.some(function (x) { return x.exam && x.date === d && /tentative/i.test(x.event); }); }
+  function today() {
+    var d = day(), plan = KT.today(kit, S, d), c = KT.countdown(kit, d), out = h('div', {});
+    out.appendChild(hero());
+    if (c && c.finalStretch && c.days > 0) out.appendChild(h('p', { class: 'stretch', role: 'note' }, [svg('alert'), h('span', { text: t('final', { n: c.days }) })]));
+    out.appendChild(timerCard(plan));
+    out.appendChild(h('div', { class: 'h' }, [h('h2', { text: t('today_title') }), plan.left ? h('span', { class: 'num', text: t('left', { n: plan.left }) }) : null]));
+    if (!plan.left) {
+      out.appendChild(h('div', { class: 'card empty' }, [svg('party'), h('b', { text: plan.finished ? t('finished') : t('all_done') }),
+        h('p', { class: 'muted', text: plan.finished ? t('finished_sub') : t('all_done_sub') })]));
+    }
+    var list = h('ul', { class: 'tasks' });
+    plan.tasks.forEach(function (x) {
+      var meta = [h('span', { class: 'tag' + (x.kind === 'revise' ? ' rev' : ''), text: x.kind === 'learn' ? t('tag_new') : t('tag_rev', { a: x.step || '', b: (kit.plan.revision || []).length }) }),
+        h('span', { text: name(kit.subjects[x.topic.sub]) })];
+      if (x.kind === 'revise' && x.done) meta[0].textContent = t('tag_rev', { a: KT.topicState(S, x.topic.id).r, b: kit.plan.revision.length });
+      if (x.late > 0 && !x.done) meta.push(h('span', { class: 'late', text: t('tag_late', { n: x.late }) }));
+      var b = h('button', { type: 'button', class: 'task' + (x.done ? ' done' : ''), 'aria-pressed': x.done ? 'true' : 'false',
+        on: { click: function () { tap(x, b); } } }, [h('span', { class: 'tick' }, [svg('check')]), h('span', { class: 'tb' }, [h('span', { class: 'tn', text: name(x.topic) }), h('span', { class: 'tm' }, meta)])]);
+      list.appendChild(h('li', {}, [b]));
+    });
+    if (plan.tasks.length) out.appendChild(list);
+    if (plan.later) out.appendChild(h('p', { class: 'muted small', text: t('later', { n: plan.later }) }));
+    return out;
+  }
+  // Study timer: one tap, 25 minutes, minutes saved to the topic. The start time is saved, so closing the app is fine.
+  var tick = 0;
+  function mmss(ms) { var sec = Math.ceil(ms / 1000); return Math.floor(sec / 60) + ':' + ('0' + sec % 60).slice(-2); }
+  function topicById(id) { for (var i = 0; i < kit.topics.length; i++) if (kit.topics[i].id === id) return kit.topics[i]; return null; }
+  function finishTimer(auto) {
+    var n = KT.stopTimer(S, Date.now()); save();
+    if (auto && navigator.vibrate) try { navigator.vibrate([200, 100, 200]); } catch (e) {}
+    render(); if (n) toast(t('timer_done', { n: n }));
+  }
+  function timerCard(plan) {
+    clearInterval(tick);
+    var next = plan.tasks.filter(function (x) { return !x.done; })[0], studied = S.mins[day()] || 0;
+    if (S.timer) {
+      var tp = topicById(S.timer.topic), left = KT.timerLeft(S, Date.now());
+      if (left === 0) { setTimeout(function () { finishTimer(true); }, 0); }
+      var clock = h('span', { class: 'clock num', role: 'timer', 'aria-label': t('timer_label'), text: mmss(left) });
+      tick = setInterval(function () {
+        var l = KT.timerLeft(S, Date.now());
+        if (l === null) return clearInterval(tick);
+        clock.textContent = mmss(l);
+        if (l === 0) { clearInterval(tick); finishTimer(true); }
+      }, 1000);
+      return h('section', { class: 'card timer on' }, [clock, h('div', { class: 'tb' }, [h('b', { text: tp ? t('timer_run', { topic: name(tp) }) : t('timer_label') })]),
+        h('button', { type: 'button', class: 'btn', text: t('timer_stop'), on: { click: function () { finishTimer(false); } } })]);
+    }
+    return h('section', { class: 'card timer' }, [
+      h('button', { type: 'button', class: 'btn wide', on: { click: function () {
+        S.timer = { start: Date.now(), topic: next ? next.topic.id : '' }; save(); render(); } } }, [svg('clock'), t('timer_start')]),
+      h('p', { class: 'muted small' }, [next ? t('timer_for', { topic: name(next.topic) }) : '', studied ? (next ? ' · ' : '') + t('timer_today', { n: studied }) : ''])]);
+  }
+  function tap(x, btn) {
+    var d = day(), id = x.topic.id;
+    btn.classList.toggle('done', !x.done); btn.setAttribute('aria-pressed', String(!x.done));   // optimistic: show it at once
+    if (x.done) { KT.undo(S, id, x.kind, d); save(); toast(t('unmarked')); }
+    else {
+      var before = JSON.stringify(S.topics[id] || null), hadDay = S.days.indexOf(d) >= 0;
+      if (x.kind === 'learn') KT.learn(S, id, d); else KT.revise(kit, S, id, d);
+      save();
+      toast(t('marked'), function () {
+        var b = JSON.parse(before); if (b) S.topics[id] = b; else delete S.topics[id];
+        if (!hadDay) S.days = S.days.filter(function (z) { return z !== d; });
+        save(); render();
+      });
+    }
+    setTimeout(render, 260);
+  }
+
+  // ---------- Progress: rings per subject, open one to change a topic ----------
+  function ring(pct, size, label) {
+    var r = size / 2 - 6, s = sv('svg', { width: size, height: size, viewBox: '0 0 ' + size + ' ' + size, class: 'ring', role: 'img', 'aria-label': label });
+    s.appendChild(sv('circle', { cx: size / 2, cy: size / 2, r: r, fill: 'none', 'stroke-width': 8, class: 'bg' }));
+    s.appendChild(sv('circle', { cx: size / 2, cy: size / 2, r: r, fill: 'none', 'stroke-width': 8, class: 'fg', pathLength: 100, 'stroke-linecap': 'round',
+      'stroke-dasharray': (pct ? Math.max(pct, 2) : 0) + ' 100', transform: 'rotate(-90 ' + size / 2 + ' ' + size / 2 + ')' }));
+    var tx = sv('text', { x: '50%', y: '50%', 'text-anchor': 'middle', 'dominant-baseline': 'central' }); tx.textContent = pct + '%'; s.appendChild(tx);
+    return s;
+  }
+  function progress() {
+    var subs = KT.subjects(kit, S), all = kit.topics.length, started = subs.reduce(function (a, s) { return a + s.started; }, 0);
+    var pct = all ? Math.round(100 * started / all) : 0, out = h('div', {});
+    out.appendChild(h('h2', { text: t('prog_title') }));
+    out.appendChild(h('div', { class: 'card overall' }, [ring(pct, 96, pct + '% ' + t('prog_overall')),
+      h('div', { class: 'tb' }, [h('b', { text: pct + '% ' + t('prog_overall') }), h('span', { class: 'muted num', text: t('prog_topics', { a: started, b: all }) })])]));
+    out.appendChild(h('p', { class: 'muted small', text: t('prog_hint') }));
+    subs.forEach(function (s) {
+      var det = h('details', { class: 'subj' });
+      det.appendChild(h('summary', {}, [ring(s.pct, 56, s.pct + '%'), h('span', { class: 'tb' }, [h('b', { text: name(kit.subjects[s.i]) }),
+        h('span', { class: 'muted small num', text: t('prog_topics', { a: s.started, b: s.total }) })]), svg('chev', 'chev')]));
+      det.addEventListener('toggle', function () { if (det.open && det.children.length === 1) topicsInto(det, s.i); }, { once: false });
+      out.appendChild(det);
+    });
+    return out;
+  }
+  function topicsInto(det, sub) {
+    kit.topics.filter(function (x) { return x.sub === sub; }).forEach(function (x) {
+      var id = 'st-' + x.id, cur = KT.topicState(S, x.id), sel = h('select', { id: id, class: 's' + cur.s });
+      [0, 1, 2, 3].forEach(function (n) { sel.appendChild(h('option', { value: n, selected: cur.s === n, text: t('st' + n) })); });
+      var dots = h('span', { class: 'dots', 'aria-hidden': 'true' }, [0, 1, 2, 3].map(function (n) { return h('i', { class: n < cur.r ? 'on' : '' }); }));
+      sel.addEventListener('change', function () {
+        KT.setStatus(S, x.id, +sel.value, day()); save(); sel.className = 's' + sel.value;
+        var r = KT.topicState(S, x.id).r; Array.prototype.forEach.call(dots.children, function (d, n) { d.className = n < r ? 'on' : ''; });
+        streakChip(); refreshSummary(det, sub);
+      });
+      det.appendChild(h('div', { class: 'topic' }, [h('label', { for: id, text: name(x) }), dots, sel]));
+    });
+  }
+  function refreshSummary(det, sub) {
+    var s = KT.subjects(kit, S)[sub], old = det.querySelector('summary .ring');
+    old.parentNode.replaceChild(ring(s.pct, 56, s.pct + '%'), old);
+    det.querySelector('summary .small').textContent = t('prog_topics', { a: s.started, b: s.total });
+  }
+
+  // ---------- Mock tests: one button to add, a trend chart, a plain list ----------
+  function chart(rows) {
+    var W = 320, H = 170, P = { l: 34, r: 12, t: 12, b: 26 }, iw = W - P.l - P.r, ih = H - P.t - P.b, n = rows.length;
+    var x = function (i) { return P.l + (n === 1 ? iw / 2 : i * iw / (n - 1)); }, y = function (v) { return P.t + ih - Math.max(0, Math.min(100, v)) * ih / 100; };
+    var last = rows[n - 1], label = t('chart_label', { s: last.score }) + (last.acc != null ? t('chart_acc', { a: last.acc }) : '');
+    var s = sv('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': label });
+    [0, 50, 100].forEach(function (v) {
+      s.appendChild(sv('line', { x1: P.l, x2: W - P.r, y1: y(v), y2: y(v), class: 'grid' }));
+      var tx = sv('text', { x: P.l - 6, y: y(v) + 4, 'text-anchor': 'end', class: 'ax' }); tx.textContent = v; s.appendChild(tx);
+    });
+    function line(key, cls, dot) {
+      var pts = rows.map(function (r, i) { return r[key] == null ? null : [x(i), y(r[key])]; }).filter(Boolean);
+      if (pts.length > 1) s.appendChild(sv('polyline', { points: pts.map(function (p) { return p.join(','); }).join(' '), class: cls }));
+      pts.forEach(function (p) { s.appendChild(sv('circle', { cx: p[0], cy: p[1], r: 4.5, class: dot })); });
+    }
+    line('acc', 'l2', 'd2'); line('score', 'l1', 'd1');
+    [0, n - 1].filter(function (v, i, a) { return a.indexOf(v) === i; }).forEach(function (i) {
+      var tx = sv('text', { x: x(i), y: H - 6, 'text-anchor': n === 1 ? 'middle' : i ? 'end' : 'start', class: 'ax' }); tx.textContent = fmtDate(rows[i].m.date); s.appendChild(tx);
+    });
+    var hasAcc = rows.some(function (r) { return r.acc != null; });
+    return h('section', { class: 'card chart' }, [h('div', { class: 'h' }, [h('h3', { text: t('chart_title') })]), s,
+      h('div', { class: 'key' }, [h('span', {}, [h('i'), t('k_score')]), hasAcc ? h('span', {}, [h('i', { class: 'k2' }), t('k_acc')]) : null]),
+      n === 1 ? h('p', { class: 'muted small', text: t('chart_one') }) : null]);
+  }
+  function mocks() {
+    var rows = KT.mockRows(S.mocks), out = h('div', {});
+    out.appendChild(h('h2', { text: t('mock_title') }));
+    out.appendChild(h('button', { type: 'button', class: 'btn primary wide', on: { click: mockForm } }, [svg('plus'), t('add_mock')]));
+    if (!rows.length) {
+      out.appendChild(h('div', { class: 'card empty' }, [svg('mocks'), h('b', { text: t('mock_empty') }), h('p', { class: 'muted', text: t('mock_empty_sub') })]));
+      return out;
+    }
+    out.appendChild(chart(rows));
+    var list = h('div', { class: 'stack' });
+    rows.slice().reverse().forEach(function (r) {
+      var nm = r.m.name || t('unnamed');
+      list.appendChild(h('div', { class: 'mock' }, [h('span', { class: 'pc', text: Math.round(r.score) + '%' }),
+        h('span', { class: 'tb' }, [h('b', { text: nm }), h('span', { class: 'muted small num', text: fmtDate(r.m.date) + ' · ' + t('mock_row', { got: r.m.got, total: r.m.total }) +
+          (r.acc != null ? ' · ' + t('mock_acc', { a: Math.round(r.acc) }) : '') })]),
+        h('button', { type: 'button', class: 'icon-btn', 'aria-label': t('delete') + ': ' + nm, on: { click: function () { delMock(r.m); } } }, [svg('trash')])]));
+    });
+    out.appendChild(list);
+    return out;
+  }
+  function field(key, label, type, attrs) {
+    var id = 'f-' + key, inp = h('input', Object.assign({ id: id, name: key, type: type, 'aria-describedby': id + '-e' }, attrs || {}));
+    return { el: h('div', { class: 'field' }, [h('label', { for: id, text: label }), inp, h('span', { class: 'err', id: id + '-e', role: 'alert' })]), inp: inp };
+  }
+  function mockForm() {
+    var d = day(), f = {
+      name: field('name', t('f_name'), 'text', { maxlength: 60, placeholder: t('f_name_ph'), autocomplete: 'off', enterkeyhint: 'next' }),
+      date: field('date', t('f_date'), 'date', { value: d, max: d }),
+      got: field('got', t('f_got'), 'text', { inputmode: 'decimal', autocomplete: 'off', enterkeyhint: 'next' }),
+      total: field('total', t('f_total'), 'text', { inputmode: 'decimal', autocomplete: 'off', enterkeyhint: 'next', value: (S.mocks.length ? S.mocks[S.mocks.length - 1].total : '') }),
+      tried: field('tried', t('f_tried'), 'text', { inputmode: 'numeric', autocomplete: 'off' }),
+      right: field('right', t('f_right'), 'text', { inputmode: 'numeric', autocomplete: 'off', enterkeyhint: 'done' })
+    };
+    function vals() { var o = {}; for (var k in f) o[k] = f[k].inp.value.trim(); return o; }
+    function show(errs, only) {
+      for (var k in f) {
+        if (only && k !== only) continue;
+        var e = errs[k] ? t(errs[k]) : ''; f[k].inp.setAttribute('aria-invalid', e ? 'true' : 'false');
+        document.getElementById('f-' + k + '-e').textContent = e;
+      }
+    }
+    for (var k in f) (function (k) { f[k].inp.addEventListener('blur', function () { if (f[k].inp.value) show(KT.checkMock(vals(), d).errors || {}, k); }); })(k);
+    var busy = false;
+    openDialog(t('add_mock'), [f.name.el, f.date.el, h('div', { class: 'row2' }, [f.got.el, f.total.el]), f.tried.el, f.right.el], t('save'), 'primary', function () {
+      if (busy) return false;
+      var c = KT.checkMock(vals(), d);
+      if (!c.ok) { show(c.errors); var first = Object.keys(c.errors)[0]; f[first].inp.focus(); return false; }
+      busy = true; S.mocks.push(c.mock); if (S.mocks.length > 500) S.mocks.shift();
+      if (S.days.indexOf(d) < 0 && c.mock.date === d) S.days.push(d);
+      save(); render(); return true;
+    }, f.got.inp);
+  }
+  function delMock(m) {
+    openDialog(t('del_q', { name: m.name || t('unnamed'), date: fmtDate(m.date) }), [], t('del_yes'), 'danger-fill', function () {
+      var i = S.mocks.indexOf(m); if (i < 0) return true;
+      S.mocks.splice(i, 1); save(); render();
+      toast(t('deleted'), function () { S.mocks.splice(i, 0, m); save(); render(); });
+      return true;
+    });
+  }
+
+  // ---------- More: language, colours, dates, backup, clear ----------
+  function seg(opts, cur, pick, label) {
+    return h('div', { class: 'seg', role: 'group', 'aria-label': label }, opts.map(function (o) {
+      return h('button', { type: 'button', 'aria-pressed': String(o[0] === cur), lang: o[2] || null, text: o[1], on: { click: function () { pick(o[0]); } } });
+    }));
+  }
+  function more() {
+    var out = h('div', {});
+    out.appendChild(h('h2', { text: t('more_title') }));
+    out.appendChild(h('section', { class: 'card stack' }, [h('h3', { text: t('set_lang') }),
+      seg([['en', L.en.lang_name, 'en'], ['te', L.te.lang_name, 'te'], ['hi', L.hi.lang_name, 'hi']], S.lang, function (v) { S.lang = v; save(); render(); }, t('set_lang')),
+      h('h3', { text: t('set_theme') }),
+      seg([['system', t('th_system')], ['light', t('th_light')], ['dark', t('th_dark')]], S.theme, function (v) { S.theme = v; save(); applyTheme(); render(); }, t('set_theme'))]));
+    if (installEvt) out.appendChild(h('button', { type: 'button', class: 'btn primary wide', text: t('install'), on: { click: function () {
+      installEvt.prompt(); installEvt.userChoice.then(function () { installEvt = null; render(); }, function () {}); } } }));
+    var dl = h('ul', { class: 'dates' });
+    kit.dates.forEach(function (x) { dl.appendChild(h('li', {}, [h('span', { text: name({ en: x.event, te: x.event_te }) }), h('b', { text: fmtDate(x.date) })])); });
+    out.appendChild(h('section', { class: 'card stack' }, [h('h3', { text: t('dates_title') }), kit.dates.length ? dl : h('p', { class: 'muted', text: t('dates_none') }),
+      h('a', { class: 'btn wide', href: kit.official, target: '_blank', rel: 'noopener noreferrer', text: t('official') })]));
+    var file = h('input', { type: 'file', accept: 'application/json,.json', hidden: true, 'aria-label': t('restore') });
+    file.addEventListener('change', function () { importFile(file); });
+    out.appendChild(h('section', { class: 'card stack' }, [h('h3', { text: t('backup_title') }), h('p', { class: 'muted', text: t('backup_note') }),
+      h('button', { type: 'button', class: 'btn wide', text: t('backup'), on: { click: exportFile } }),
+      h('button', { type: 'button', class: 'btn wide', text: t('restore'), on: { click: function () { file.click(); } } }), file]));
+    out.appendChild(h('button', { type: 'button', class: 'btn danger wide', text: t('reset'), on: { click: resetAll } }));
+    out.appendChild(h('p', { class: 'foot', text: t('privacy') + ' ' + t('not_official', { body: kit.body }) }));
+    out.appendChild(h('p', { class: 'foot', text: 'Kalpa Labs · Udyam UDYAM-TS-02-0382711' }));
+    return out;
+  }
+  function exportFile() {
+    try {
+      var blob = new Blob([KT.exportState(S)], { type: 'application/json' }), url = URL.createObjectURL(blob);
+      var a = h('a', { href: url, download: 'kalpa-' + kit.id + '-backup-' + day() + '.json' });
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      toast(t('saved_file'));
+    } catch (e) { toast(t('load_err')); }
+  }
+  function importFile(input) {
+    var fl = input.files && input.files[0]; input.value = '';
+    if (!fl) return;
+    if (fl.size > KT.MAX_IMPORT) return toast(t('imp_big'));
+    var rd = new FileReader();
+    rd.onload = function () {
+      var r = KT.importState(String(rd.result), kit);
+      if (!r.ok) return toast(t(r.error));
+      S = r.state; save(); applyTheme(); render(); toast(t('restored'));
+    };
+    rd.onerror = function () { toast(t('imp_bad')); };
+    rd.readAsText(fl);
+  }
+  function resetAll() {
+    openDialog(t('reset_q', { exam: kit.short }), [], t('reset_yes'), 'danger-fill', function () {
+      var keep = { lang: S.lang, theme: S.theme };
+      S = KT.fresh(kit, day()); S.lang = keep.lang; S.theme = keep.theme; S.welcomed = true;
+      save(); go('today'); toast(t('reset_done')); return true;
+    });
+  }
+
+  // ---------- dialog (never the browser confirm()) ----------
+  function openDialog(title, body, okText, okClass, onOk, focusEl) {
+    dlg.textContent = '';
+    var ok = h('button', { type: 'button', class: 'btn ' + okClass, text: okText }), no = h('button', { type: 'button', class: 'btn', text: t('cancel') });
+    ok.addEventListener('click', function () { if (onOk() !== false) dlg.close(); });
+    no.addEventListener('click', function () { dlg.close(); });
+    dlg.appendChild(h('div', { class: 'dlg' }, [h('h2', { id: 'dlgTitle', text: title })].concat(body, [h('div', { class: 'actions' }, [no, ok])])));
+    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+    (focusEl || no).focus();
+  }
+
+  // ---------- first run: 3 steps, every choice has a default ----------
+  function welcome(step) {
+    var old = document.querySelector('.welcome'); if (old) old.remove();
+    var steps = h('div', { class: 'steps', 'aria-hidden': 'true' }, [1, 2, 3].map(function (n) { return h('i', { class: n <= step ? 'on' : '' }); }));
+    var body = [steps, h('p', { class: 'small', text: t('w_step', { a: step, b: 3 }) })];
+    if (step === 1) body.push(svg('today', 'w-art'), h('h1', { text: t('w1_title', { exam: kit.short }) }), h('p', { text: t('w1_body') }));
+    if (step === 2) {
+      body.push(h('h1', { text: t('w2_title') }));
+      body.push(h('div', { class: 'langs', role: 'group', 'aria-label': t('w2_title') }, ['en', 'te', 'hi'].map(function (l) {
+        return h('button', { type: 'button', lang: l, 'aria-pressed': String(S.lang === l), text: L[l].lang_name, on: { click: function () { S.lang = l; applyLang(); welcome(2); } } });
+      })));
+      body.push(h('p', { class: 'small', text: t('w2_body') }));
+    }
+    if (step === 3) body.push(svg('check', 'w-art'), h('h1', { text: t('w3_title') }), h('p', { text: t('w3_body') }));
+    var next = h('button', { type: 'button', class: 'btn primary wide', text: step < 3 ? t('next') : t('start'), on: { click: function () {
+      if (step < 3) return welcome(step + 1);
+      S.welcomed = true; save(); document.querySelector('.welcome').remove(); render(); app.focus();
+    } } });
+    var actions = step > 1 ? h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', text: t('back'), on: { click: function () { welcome(step - 1); } } }), next]) : next;
+    body.push(actions);
+    var w = h('section', { class: 'welcome', role: 'dialog', 'aria-modal': 'true', 'aria-label': t('app') }, [h('div', { class: 'w-in' }, body)]);
+    document.body.appendChild(w); w.setAttribute('tabindex', '-1'); w.focus({ preventScroll: true });
+  }
+
+  // ---------- start: skeleton is in the HTML until both files arrive ----------
+  function fail() {
+    app.textContent = '';
+    var lt = (L && L.en) || {}, msg = lt.load_err || 'Could not open your plan. Your progress is safe on this phone.';
+    app.appendChild(h('div', { class: 'card empty screen', role: 'alert' }, [svg('alert'), h('b', { text: msg }),
+      h('button', { type: 'button', class: 'btn primary', text: lt.retry || 'Try again', on: { click: function () { location.reload(); } } })]));
+    app.removeAttribute('aria-busy');
+  }
+  function getJSON(u) {
+    var ctl = 'AbortController' in window ? new AbortController() : null, tm = ctl ? setTimeout(function () { ctl.abort(); }, 10000) : 0;
+    return fetch(u, ctl ? { signal: ctl.signal } : {}).then(function (r) { clearTimeout(tm); if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+  Promise.all([getJSON('kit.json'), getJSON('labels.json')]).then(function (res) {
+    kit = res[0]; L = res[1]; KEY = 'kalpa-tracker:' + kit.id + ':v2';
+    S = load(); applyTheme();
+    if (!canSave) warn(t('nosave'));
+    if (S.welcomed) render(); else { app.textContent = ''; app.removeAttribute('aria-busy'); applyLang(); welcome(1); }   // nothing tappable behind the welcome
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {}); } catch (e) {}   // ask the phone not to clear our data
+  }).catch(fail);
+
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installEvt = e; if (S && view === 'more') render(); });
+  window.addEventListener('offline', function () { if (L) toast(t('offline')); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && S && S.welcomed && !dlg.open) render(); });  // a new day when the phone wakes
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(function () {});
+})();

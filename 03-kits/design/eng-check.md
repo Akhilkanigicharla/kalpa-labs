@@ -19,49 +19,49 @@ Machine rows come from `python3 00-hq/tools/eng_check.py kits --md`; the rest ar
 | 2 | Rate Limiting | manual |
 | 3 | Environment Variables | manual |
 | 4 | Secrets Management | auto: PASS |
-| 5 | Authentication | manual |
-| 6 | Authorization | manual |
-| 7 | Input Validation | manual |
+| 5 | Authentication | Not relevant: no accounts anywhere in the kits by design (students complain about login locks); progress stays on the phone. |
+| 6 | Authorization | Not relevant: no accounts, no server data to authorise. |
+| 7 | Input Validation | Tracker v2 (A368): done: every backup file, stored state and mock form value goes through `core.js` checks (size cap 2 MB, schema, enum, ISO dates, number ranges, unknown topics dropped, `__proto__` ignored); tests with hostile input. |
 | 8 | HTTP Status Codes | manual |
-| 9 | Error Handling | manual |
-| 10 | Automated Testing | manual |
+| 9 | Error Handling | Tracker v2 (A368): done: load failure shows 'Your progress is safe' + Try again; storage errors show a banner; all storage in try/catch (tests). |
+| 10 | Automated Testing | Done: tracker `node --test 03-kits/tracker-app/tests/core.test.js` (18) + `pytest 03-kits/tracker-app/tests` (16); engine `pytest 03-kits/engine/tests`. |
 | 11 | Database Indexing | manual |
 | 12 | Database Migrations | manual |
-| 13 | Backups | manual |
-| 14 | Caching | manual |
+| 13 | Backups | Tracker v2 (A368): done: 'Save a backup file' / 'Load a backup file' (JSON) in More; `navigator.storage.persist()` asks the phone not to clear data. |
+| 14 | Caching | Tracker v2 (A368): done: service worker caches the app (cache first), version = content hash written by build.py, old caches deleted on activate. |
 | 15 | CDNs | manual |
-| 16 | Logging | manual |
-| 17 | Monitoring | manual |
+| 16 | Logging | Not relevant: no tracking or analytics by design (brief: no accounts, no tracking). |
+| 17 | Monitoring | Not relevant for the tracker: static files, nothing to monitor beyond the host; smoke after a deploy (A227). |
 | 18 | Timeouts | auto: PASS |
 | 19 | Exponential Backoff | manual |
-| 20 | Idempotency | manual |
+| 20 | Idempotency | Tracker v2 (A368): done: ticks are idempotent per day (tick, untick, undo); import replaces state as a whole. |
 | 21 | Circuit Breakers | manual |
 | 22 | Reverse Proxies | manual |
 | 23 | API Gateways | manual |
 | 24 | Docker | manual |
 | 25 | CI/CD | manual |
 | 26 | Message Queues | manual |
-| 27 | HTTPS / TLS | manual |
-| 28 | Session Management | manual |
-| 29 | Two-Factor Authentication | manual |
-| 30 | SQL Injection | manual |
-| 31 | XSS (Cross-Site Scripting) | manual |
-| 32 | CSRF | manual |
+| 27 | HTTPS / TLS | Tracker: HSTS + upgrade-insecure-requests in `web/_headers`; service workers only run on https. |
+| 28 | Session Management | Not relevant: no sessions. |
+| 29 | Two-Factor Authentication | Not relevant: no accounts. |
+| 30 | SQL Injection | Not relevant: no database. |
+| 31 | XSS (Cross-Site Scripting) | Tracker v2 (A368): done: DOM built with textContent/createElement only (no innerHTML); strict CSP script-src 'self'; hostile mock name '<img onerror>' shown as text (test). |
+| 32 | CSRF | Not relevant: no server, no forms posting anywhere (form-action 'none'). |
 | 33 | Dependency Vulnerabilities | manual |
-| 34 | Principle of Least Privilege | manual |
-| 35 | Race Conditions | manual |
+| 34 | Principle of Least Privilege | Tracker v2 (A368): done: Permissions-Policy turns off camera, mic, location, payment, USB; connect-src 'self' only. |
+| 35 | Race Conditions | Tracker v2 (A368): done: one tab writes one localStorage key; timer stores its start time, so a second open tab shows the same countdown. |
 | 36 | Connection Pooling | manual |
 | 37 | Database Normalization | manual |
-| 38 | Soft Deletes | manual |
+| 38 | Soft Deletes | Tracker v2 (A368): done: deleting a mock test has Undo for 10 s; Clear all asks with the exam named. |
 | 39 | Data Validation on the Server | manual |
-| 40 | File Upload Security | manual |
+| 40 | File Upload Security | Tracker v2 (A368): done: backup import checks size before reading, parses JSON only, never runs or shows file content as HTML (tests: 2 MB+ file, broken JSON, other exam). |
 | 41 | Webhooks | manual |
 | 42 | Background Jobs | manual |
 | 43 | Cron Jobs | manual |
-| 44 | Cache Invalidation | manual |
+| 44 | Cache Invalidation | Tracker v2 (A368): done: cache name carries a content hash; sw.js served no-cache (`_headers`). |
 | 45 | Read Replicas | manual |
 | 46 | Horizontal vs Vertical Scaling | manual |
-| 47 | Stateless Services | manual |
+| 47 | Stateless Services | Tracker: stateless static files; all state on the student's phone. |
 | 48 | Health Checks | manual |
 | 49 | Graceful Shutdown | manual |
 | 50 | Alerting | manual |
@@ -77,32 +77,32 @@ Machine rows come from `python3 00-hq/tools/eng_check.py kits --md`; the rest ar
 | 60 | Semantic Versioning | manual |
 | 61 | API Versioning | manual |
 | 62 | API Documentation | manual |
-| 63 | Unit vs Integration vs End-to-End Tests | manual |
+| 63 | Unit vs Integration vs End-to-End Tests | Tracker: unit (core.test.js), end-to-end in Chromium (test_app.py: welcome, tick/undo, revision next day, timer, mocks, backup, reset, offline, 404). |
 | 64 | Load Testing | manual |
 | 65 | Debugging | manual |
 | 66 | Profiling | manual |
-| 67 | Time Zones | manual |
-| 68 | Character Encoding | manual |
+| 67 | Time Zones | Tracker v2 (A368): done: study days are the phone's local calendar day (YYYY-MM-DD strings), tested across month and year ends. |
+| 68 | Character Encoding | Tracker v2 (A368): done: UTF-8 everywhere; Telugu and Hindi labels, emoji in names (tests); fonts self-hosted with Telugu + Devanagari. |
 | 69 | Concurrency | manual |
 | 70 | Async / Await | manual |
 | 71 | Memory Leaks | manual |
 | 72 | Cost Monitoring | manual |
 | 73 | Disaster Recovery | manual |
-| 74 | Data Privacy (GDPR) | manual |
-| 75 | Accessibility | manual |
-| 76 | Mobile Responsiveness | manual |
-| 77 | Performance Budgets | manual |
+| 74 | Data Privacy (GDPR) | Tracker v2 (A368): done: no personal data collected; progress never leaves the phone (DPDP: nothing to process). No outside requests (test). |
+| 75 | Accessibility | Tracker v2 (A368): done: real buttons, labels on every field, aria-live toast, role=timer, chart has a text label, focus ring, reduced motion respected. |
+| 76 | Mobile Responsiveness | Tracker v2 (A368): done: 390 px tap sweep light + dark on every screen and dialog (test_app.py). |
+| 77 | Performance Budgets | Tracker: page + JS ≈ 40 KB (auto row in eng-check-site.md); fonts 360 KB cached once. |
 | 78 | Technical Debt | manual |
 | 79 | Reading Documentation | manual |
 | 80 | Reading Error Messages | manual |
-| 81 | Content Security Policy | manual |
-| 82 | Security Headers | manual |
-| 83 | Clickjacking | manual |
+| 81 | Content Security Policy | Tracker: strict CSP (meta + `_headers`), script-src 'self', no inline script (auto rows in eng-check-site.md). |
+| 82 | Security Headers | Tracker: `web/_headers` (HSTS, nosniff, Referrer-Policy, X-Frame-Options, Permissions-Policy, CSP). |
+| 83 | Clickjacking | Tracker: frame-ancestors 'none' + X-Frame-Options DENY in `_headers`. |
 | 84 | SSRF | manual |
-| 85 | Open Redirects | manual |
-| 86 | Path Traversal | manual |
+| 85 | Open Redirects | Not relevant: no redirects; the only outside link is the exam's official site from the data file (https checked in build). |
+| 86 | Path Traversal | Not relevant: static host, no file paths from users. |
 | 87 | Command Injection | manual |
-| 88 | Mass Assignment | manual |
+| 88 | Mass Assignment | Tracker v2 (A368): done: import copies only known fields into a fresh state (unknown keys dropped). |
 | 89 | IDOR | manual |
 | 90 | Brute Force Protection | manual |
 | 91 | Account Lockout | manual |
@@ -117,8 +117,8 @@ Machine rows come from `python3 00-hq/tools/eng_check.py kits --md`; the rest ar
 | 100 | Cookie Flags (HttpOnly, Secure, SameSite) | manual |
 | 101 | Secret Rotation | manual |
 | 102 | Audit Logs | manual |
-| 103 | Encryption at Rest | manual |
-| 104 | Encryption in Transit | manual |
+| 103 | Encryption at Rest | Not relevant: data is on the student's own phone; the phone's own encryption applies. |
+| 104 | Encryption in Transit | Tracker: https only (HSTS); no network after first open. |
 | 105 | Hashing vs Encryption | manual |
 | 106 | Salting | manual |
 | 107 | Penetration Testing | manual |

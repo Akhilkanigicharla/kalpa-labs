@@ -1,0 +1,12 @@
+# Kalpa study tracker (A368): headers for a Netlify / Cloudflare Pages host (static files, no server code).
+# Same CSP as the pages' <meta> tags plus what a meta tag cannot carry (frame-ancestors). Only our own files load.
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests
+  X-Robots-Tag: noindex
+/*/sw.js
+  Cache-Control: no-cache

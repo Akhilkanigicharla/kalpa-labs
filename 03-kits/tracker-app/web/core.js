@@ -1,0 +1,215 @@
+// Kalpa exam tracker v2: pure logic (no DOM, no storage). Works in the browser (window.KT) and in Node tests (require).
+// Dates are local 'YYYY-MM-DD' strings so a study day is the student's own calendar day.
+(function (root) {
+  'use strict';
+  var STATUS = ['not', 'learning', 'revised', 'confident'];
+  var MAX_IMPORT = 2 * 1024 * 1024;      // a real backup is a few KB; anything over 2 MB is not ours
+  var REV_PER_DAY = 5;                    // a missed week must not bury the student: oldest 5 today, the rest tomorrow
+  var MAX_MOCKS = 500, MAX_DAYS = 3700, NAME_MAX = 60, NUM_MAX = 10000;
+  var ISO = /^\d{4}-\d{2}-\d{2}$/;
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function parse(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function isIso(s) {
+    if (typeof s !== 'string' || !ISO.test(s)) return false;
+    var d = parse(s); return !isNaN(d) && iso(d) === s;
+  }
+  function addDays(s, n) { var d = parse(s); d.setDate(d.getDate() + n); return iso(d); }
+  function daysBetween(a, b) { return Math.round((parse(b) - parse(a)) / 864e5); }
+
+  function fresh(kit, today) {
+    return { v: 2, exam: kit.id, lang: kit.lang || 'en', theme: 'system', welcomed: false, start: today, topics: {}, days: [], mocks: [], tm: {}, mins: {}, timer: null };
+  }
+  function topicState(state, id) { return state.topics[id] || { s: 0, d: '', r: 0, rd: '' }; }
+  function markActive(state, today) { if (state.days.indexOf(today) < 0) state.days.push(today); }
+
+  // Countdown: the first CONFIRMED exam day from today on. Only official dates reach the kit (build.py).
+  function countdown(kit, today) {
+    var next = (kit.dates || []).filter(function (x) { return x.exam && x.date >= today; })
+      .map(function (x) { return x.date; }).sort()[0];
+    if (!next) return null;
+    var days = daysBetween(today, next);
+    return { date: next, days: days, finalStretch: days <= 90 };
+  }
+
+  // New topics a day: the kit's pace, raised when a CONFIRMED exam date needs it (last 14 days kept for mocks).
+  function perDay(kit, state, today) {
+    var left = kit.topics.filter(function (t) { return topicState(state, t.id).s === 0; }).length;
+    var base = (kit.plan && kit.plan.perDay) || 2, c = countdown(kit, today);
+    if (c && left) base = Math.max(base, Math.ceil(left / Math.max(1, c.days - 14)));
+    return Math.min(base, 10);
+  }
+
+  // Revisions at 1/3/7/21 days after first study. Due = the next step's day has come.
+  function revisionsDue(kit, state, today) {
+    var rev = (kit.plan && kit.plan.revision) || [1, 3, 7, 21], out = [];
+    kit.topics.forEach(function (t) {
+      var x = state.topics[t.id];
+      if (!x || !x.d || x.r >= rev.length) return;
+      var due = addDays(x.d, rev[x.r]);                     // 1/3/7/21 days after first study...
+      if (x.r && x.rd) { var gap = addDays(x.rd, rev[x.r] - rev[x.r - 1]); if (gap > due) due = gap; }   // ...but never right after a late revision
+      if (due <= today && x.rd !== today) out.push({ topic: t, due: due, step: x.r + 1, late: daysBetween(due, today) });
+    });
+    return out.sort(function (a, b) { return a.due < b.due ? -1 : a.due > b.due ? 1 : a.topic.n - b.topic.n; });
+  }
+
+  // Today's list: what was studied/revised today (shown ticked) + what is still to do.
+  function today(kit, state, day) {
+    var learnt = kit.topics.filter(function (t) { var x = state.topics[t.id]; return x && x.d === day && x.r === 0; });
+    var need = Math.max(0, perDay(kit, state, day) - learnt.length);
+    var fresh_ = kit.topics.filter(function (t) { return topicState(state, t.id).s === 0; }).slice(0, need);
+    var revised = kit.topics.filter(function (t) { var x = state.topics[t.id]; return x && x.rd === day; });
+    var allDue = revisionsDue(kit, state, day), due = allDue.slice(0, Math.max(0, REV_PER_DAY - revised.length));
+    var tasks = [];
+    revised.forEach(function (t) { tasks.push({ kind: 'revise', topic: t, done: true }); });
+    due.forEach(function (d) { tasks.push({ kind: 'revise', topic: d.topic, done: false, step: d.step, late: d.late }); });
+    learnt.forEach(function (t) { tasks.push({ kind: 'learn', topic: t, done: true }); });
+    fresh_.forEach(function (t) { tasks.push({ kind: 'learn', topic: t, done: false }); });
+    var left = tasks.filter(function (x) { return !x.done; }).length;
+    return { tasks: tasks, left: left, done: tasks.length - left, later: allDue.length - due.length,
+      finished: kit.topics.every(function (t) { return topicState(state, t.id).s > 0; }) && !allDue.length };
+  }
+
+  function learn(state, id, day) {
+    var x = topicState(state, id);
+    state.topics[id] = { s: Math.max(x.s, 1), d: day, r: 0, rd: '' };
+    markActive(state, day);
+  }
+  function revise(kit, state, id, day) {
+    var rev = (kit.plan && kit.plan.revision) || [1, 3, 7, 21], x = topicState(state, id);
+    if (!x.d) x.d = day;
+    x.r = Math.min(x.r + 1, rev.length); x.rd = day;
+    x.s = x.r >= rev.length ? 3 : Math.max(x.s, 2);
+    state.topics[id] = x; markActive(state, day);
+  }
+  function undo(state, id, kind, day) {   // untick a task done by mistake today
+    var x = state.topics[id]; if (!x) return;
+    if (kind === 'learn' && x.d === day && x.r === 0) delete state.topics[id];
+    else if (kind === 'revise' && x.rd === day) { x.r = Math.max(0, x.r - 1); x.rd = ''; x.s = x.r ? 2 : 1; }
+  }
+  function setStatus(state, id, s, day) {
+    if (s === 0) { delete state.topics[id]; return; }
+    var x = topicState(state, id);
+    state.topics[id] = { s: s, d: x.d || day, r: s === 3 ? Math.max(x.r, 4) : s === 2 ? Math.max(x.r, 1) : x.r, rd: x.rd };
+    markActive(state, day);
+  }
+
+  // Streak: days in a row with any study. Still alive until the end of today if yesterday counted.
+  function streak(days, day) {
+    var set = {}; (days || []).forEach(function (d) { set[d] = 1; });
+    var doneToday = !!set[day], cur = doneToday ? day : addDays(day, -1), n = 0;
+    while (set[cur]) { n++; cur = addDays(cur, -1); if (n > MAX_DAYS) break; }
+    return { count: n, doneToday: doneToday };
+  }
+
+  function subjects(kit, state) {
+    return kit.subjects.map(function (s, i) {
+      var ts = kit.topics.filter(function (t) { return t.sub === i; }), c = [0, 0, 0, 0];
+      ts.forEach(function (t) { c[topicState(state, t.id).s]++; });
+      var started = ts.length - c[0];
+      return { i: i, name: s, total: ts.length, counts: c, started: started, pct: ts.length ? Math.round(100 * started / ts.length) : 0 };
+    });
+  }
+
+  function mockRows(mocks) {
+    return (mocks || []).slice().sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : a.at - b.at; })
+      .map(function (m) {
+        return { m: m, score: Math.round(1000 * m.got / m.total) / 10, acc: m.tried ? Math.round(1000 * m.right / m.tried) / 10 : null };
+      });
+  }
+
+  // Mock form check: plain-language problem keys (labels.json has the words), or the clean mock.
+  function checkMock(f, day) {
+    var e = {}, n = function (v) { return v === '' || v == null ? null : Number(v); };
+    var got = n(f.got), total = n(f.total), tried = n(f.tried), right = n(f.right);
+    var name = String(f.name || '').replace(/\s+/g, ' ').trim().slice(0, NAME_MAX);
+    if (!isIso(f.date) || f.date > day) e.date = 'err_date';
+    if (total == null || !isFinite(total) || total <= 0 || total > NUM_MAX) e.total = 'err_total';
+    if (got == null || !isFinite(got) || got < -NUM_MAX || got > NUM_MAX) e.got = 'err_got';   // negative marking can go below 0
+    else if (!e.total && got > total) e.got = 'err_got_big';
+    if (tried != null && (!isFinite(tried) || tried < 0 || tried > NUM_MAX || tried % 1)) e.tried = 'err_count';
+    if (right != null && (!isFinite(right) || right < 0 || right % 1)) e.right = 'err_count';
+    else if (right != null && (tried == null || right > tried)) e.right = 'err_right_big';
+    if (Object.keys(e).length) return { ok: false, errors: e };
+    return { ok: true, mock: { id: 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), at: Date.now(), date: f.date, name: name,
+      got: got, total: total, tried: tried == null ? 0 : tried, right: right == null ? 0 : right } };
+  }
+
+  // Backup import: everything from a file is hostile until checked. Unknown keys and topics are dropped.
+  function importState(text, kit) {
+    if (typeof text !== 'string') return { ok: false, error: 'imp_bad' };
+    if (text.length > MAX_IMPORT) return { ok: false, error: 'imp_big' };
+    var raw; try { raw = JSON.parse(text); } catch (e) { return { ok: false, error: 'imp_bad' }; }
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw) || raw.v !== 2 || typeof raw.exam !== 'string') return { ok: false, error: 'imp_bad' };
+    if (raw.exam !== kit.id) return { ok: false, error: 'imp_other' };
+    var ids = {}; kit.topics.forEach(function (t) { ids[t.id] = 1; });
+    var out = fresh(kit, isIso(raw.start) ? raw.start : iso(new Date()));
+    out.lang = ['en', 'te', 'hi'].indexOf(raw.lang) >= 0 ? raw.lang : out.lang;
+    out.theme = ['system', 'light', 'dark'].indexOf(raw.theme) >= 0 ? raw.theme : 'system';
+    out.welcomed = true;
+    var t = raw.topics && typeof raw.topics === 'object' && !Array.isArray(raw.topics) ? raw.topics : {};
+    Object.keys(t).forEach(function (k) {
+      if (!Object.prototype.hasOwnProperty.call(ids, k)) return;
+      var x = t[k]; if (!x || typeof x !== 'object') return;
+      var s = x.s, r = x.r;
+      if (!(s === 1 || s === 2 || s === 3)) return;
+      out.topics[k] = { s: s, d: isIso(x.d) ? x.d : '', r: Number.isInteger(r) && r >= 0 && r <= 10 ? r : 0, rd: isIso(x.rd) ? x.rd : '' };
+    });
+    var seen = {};
+    (Array.isArray(raw.days) ? raw.days : []).slice(0, MAX_DAYS * 2).forEach(function (d) { if (isIso(d) && !seen[d]) { seen[d] = 1; out.days.push(d); } });
+    out.days = out.days.sort().slice(-MAX_DAYS);
+    (Array.isArray(raw.mocks) ? raw.mocks : []).slice(0, MAX_MOCKS).forEach(function (m) {
+      if (!m || typeof m !== 'object') return;
+      var c = checkMock({ date: m.date, name: typeof m.name === 'string' ? m.name : '', got: m.got, total: m.total,
+        tried: m.tried || null, right: m.tried ? m.right : null }, '9999-12-31');
+      if (!c.ok) return;
+      c.mock.at = Number.isFinite(m.at) ? m.at : c.mock.at;
+      if (typeof m.id === 'string' && /^[a-z0-9]{1,24}$/.test(m.id)) c.mock.id = m.id;
+      out.mocks.push(c.mock);
+    });
+    var tm = raw.tm && typeof raw.tm === 'object' && !Array.isArray(raw.tm) ? raw.tm : {};
+    Object.keys(tm).forEach(function (k) {
+      if (Object.prototype.hasOwnProperty.call(ids, k) && Number.isInteger(tm[k]) && tm[k] > 0 && tm[k] <= 100000) out.tm[k] = tm[k];
+    });
+    var mins = raw.mins && typeof raw.mins === 'object' && !Array.isArray(raw.mins) ? raw.mins : {};
+    Object.keys(mins).slice(0, MAX_DAYS * 2).forEach(function (k) {
+      if (isIso(k) && Number.isInteger(mins[k]) && mins[k] > 0 && mins[k] <= 1440) out.mins[k] = mins[k];
+    });
+    var tmr = raw.timer;
+    if (tmr && typeof tmr === 'object' && Number.isFinite(tmr.start) && tmr.start > 0 && (tmr.topic === '' || Object.prototype.hasOwnProperty.call(ids, tmr.topic)))
+      out.timer = { start: tmr.start, topic: tmr.topic };
+    return { ok: true, state: out };
+  }
+
+  // Study timer: one tap starts 25 minutes; minutes go to the topic and the day (a study day counts for the streak).
+  var TIMER_MIN = 25;
+  function timerLeft(state, now) {
+    if (!state.timer) return null;
+    var ms = state.timer.start + TIMER_MIN * 60000 - now;
+    return ms > 0 ? ms : 0;
+  }
+  function logMinutes(state, id, day, mins) {
+    mins = Math.max(0, Math.min(Math.round(mins), 1440));
+    if (!mins) return 0;
+    if (id) state.tm[id] = Math.min((state.tm[id] || 0) + mins, 100000);
+    state.mins[day] = Math.min((state.mins[day] || 0) + mins, 1440);
+    markActive(state, day);
+    return mins;
+  }
+  function stopTimer(state, now) {   // returns the minutes logged (whole minutes actually studied, max 25)
+    var t = state.timer; if (!t) return 0;
+    state.timer = null;
+    var mins = Math.floor(Math.min(now - t.start, TIMER_MIN * 60000) / 60000);
+    return mins > 0 ? logMinutes(state, t.topic, iso(new Date(t.start)), mins) : 0;
+  }
+
+  function exportState(state) { return JSON.stringify(state); }
+
+  var KT = { STATUS: STATUS, REV_PER_DAY: REV_PER_DAY, MAX_IMPORT: MAX_IMPORT, iso: iso, isIso: isIso, addDays: addDays, daysBetween: daysBetween, fresh: fresh,
+    topicState: topicState, countdown: countdown, perDay: perDay, revisionsDue: revisionsDue, today: today, learn: learn, revise: revise,
+    undo: undo, setStatus: setStatus, streak: streak, subjects: subjects, mockRows: mockRows, checkMock: checkMock,
+    importState: importState, exportState: exportState,
+    TIMER_MIN: TIMER_MIN, timerLeft: timerLeft, logMinutes: logMinutes, stopTimer: stopTimer };
+  if (typeof module === 'object' && module.exports) module.exports = KT; else root.KT = KT;
+})(this);

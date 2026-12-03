@@ -1,0 +1,186 @@
+// node --test 03-kits/tracker-app/tests/  (scheduling, streak, mock checks, backup import with hostile input)
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const KT = require('../web/core.js');
+
+const kit = {
+  id: 'demo-exam', lang: 'en', plan: { perDay: 2, revision: [1, 3, 7, 21] },
+  subjects: ['Maths', 'తెలుగు 📚'],
+  topics: Array.from({ length: 10 }, (_, i) => ({ id: 't' + i, n: i + 1, sub: i < 6 ? 0 : 1, en: 'Topic ' + i })),
+  dates: [{ exam: true, date: '2027-02-06', event: 'Exam' }],
+};
+const S = (day = '2026-12-01') => KT.fresh(kit, day);
+
+test('dates: iso helpers reject impossible dates', () => {
+  assert.equal(KT.addDays('2026-12-31', 1), '2027-01-01');
+  assert.equal(KT.addDays('2028-02-28', 1), '2028-02-29');
+  assert.equal(KT.isIso('2026-02-30'), false);
+  assert.equal(KT.isIso('2026-1-1'), false);
+  assert.equal(KT.isIso(20261201), false);
+});
+
+test('today: a new student gets the first topics in syllabus order', () => {
+  const t = KT.today(kit, S(), '2026-12-01');
+  assert.deepEqual(t.tasks.map(x => x.topic.id), ['t0', 't1']);
+  assert.equal(t.left, 2);
+});
+
+test('today: ticked topics stay on the list as done and are not replaced', () => {
+  const s = S(); KT.learn(s, 't0', '2026-12-01');
+  const t = KT.today(kit, s, '2026-12-01');
+  assert.deepEqual(t.tasks.map(x => [x.topic.id, x.done]), [['t0', true], ['t1', false]]);
+});
+
+test('revisions fall due at 1, 3, 7 and 21 days after first study, then the topic is confident', () => {
+  const s = S(); KT.learn(s, 't0', '2026-12-01');
+  const due = d => KT.revisionsDue(kit, s, d).map(x => x.topic.id);
+  assert.deepEqual(due('2026-12-01'), []);
+  assert.deepEqual(due('2026-12-02'), ['t0']);
+  KT.revise(kit, s, 't0', '2026-12-02');
+  assert.deepEqual(due('2026-12-03'), []);
+  assert.deepEqual(due('2026-12-04'), ['t0']);
+  KT.revise(kit, s, 't0', '2026-12-04');
+  assert.deepEqual(due('2026-12-08'), ['t0']);
+  KT.revise(kit, s, 't0', '2026-12-08');
+  assert.deepEqual(due('2026-12-21'), []);
+  assert.deepEqual(due('2026-12-22'), ['t0']);
+  KT.revise(kit, s, 't0', '2026-12-22');
+  assert.equal(s.topics.t0.s, 3);
+  assert.deepEqual(due('2027-06-01'), []);
+});
+
+test('a missed revision stays due (late) until done, oldest first', () => {
+  const s = S(); KT.learn(s, 't3', '2026-12-01'); KT.learn(s, 't1', '2026-12-03');
+  const d = KT.revisionsDue(kit, s, '2026-12-10');
+  assert.deepEqual(d.map(x => x.topic.id), ['t3', 't1']);
+  assert.equal(d[0].late, 8);
+});
+
+test('pace rises when the exam is near (last 14 days kept for mocks), capped at 10', () => {
+  assert.equal(KT.perDay(kit, S(), '2026-12-01'), 2);
+  assert.equal(KT.perDay(kit, S(), '2027-01-20'), 4);            // 10 left, 17 days, minus 14 = 3 days
+  const big = { ...kit, topics: Array.from({ length: 400 }, (_, i) => ({ id: 'x' + i, n: i + 1, sub: 0, en: 'x' })) };
+  assert.equal(KT.perDay(big, KT.fresh(big, '2027-01-30'), '2027-01-30'), 10);
+});
+
+test('undo removes a mistaken tick', () => {
+  const s = S(); KT.learn(s, 't0', '2026-12-01'); KT.undo(s, 't0', 'learn', '2026-12-01');
+  assert.equal(s.topics.t0, undefined);
+  KT.learn(s, 't1', '2026-12-01'); KT.revise(kit, s, 't1', '2026-12-02'); KT.undo(s, 't1', 'revise', '2026-12-02');
+  assert.equal(s.topics.t1.r, 0); assert.equal(s.topics.t1.s, 1);
+});
+
+test('countdown: final stretch at 90 days or less; past exams ignored', () => {
+  assert.equal(KT.countdown(kit, '2026-11-01').finalStretch, false);
+  assert.deepEqual(KT.countdown(kit, '2026-11-08'), { date: '2027-02-06', days: 90, finalStretch: true });
+  assert.equal(KT.countdown(kit, '2027-02-07'), null);
+  assert.equal(KT.countdown({ ...kit, dates: [] }, '2026-11-08'), null);
+});
+
+test('streak: counts days in a row, survives until today ends, breaks on a gap', () => {
+  const days = ['2026-12-01', '2026-12-02', '2026-12-03'];
+  assert.deepEqual(KT.streak(days, '2026-12-03'), { count: 3, doneToday: true });
+  assert.deepEqual(KT.streak(days, '2026-12-04'), { count: 3, doneToday: false });
+  assert.deepEqual(KT.streak(days, '2026-12-05'), { count: 0, doneToday: false });
+  assert.deepEqual(KT.streak([], '2026-12-05'), { count: 0, doneToday: false });
+  assert.equal(KT.streak(['2026-12-31', '2027-01-01'], '2027-01-01').count, 2);   // over the new year
+  assert.equal(KT.streak(['2026-12-01', '2026-12-01', 'junk'], '2026-12-01').count, 1);
+});
+
+test('subject progress counts every status', () => {
+  const s = S(); KT.learn(s, 't0', '2026-12-01'); KT.setStatus(s, 't1', 3, '2026-12-01');
+  const p = KT.subjects(kit, s)[0];
+  assert.deepEqual(p.counts, [4, 1, 0, 1]); assert.equal(p.pct, 33);
+  KT.setStatus(s, 't1', 0, '2026-12-01'); assert.equal(KT.subjects(kit, s)[0].started, 1);
+});
+
+test('mock check: plain errors, negative marking allowed, emoji and long names trimmed', () => {
+  const ok = KT.checkMock({ date: '2026-12-01', name: '  Mock 🔥 ' + 'x'.repeat(500), got: '-3.5', total: '100', tried: '', right: '' }, '2026-12-01');
+  assert.equal(ok.ok, true); assert.equal(ok.mock.got, -3.5); assert.equal(ok.mock.name.length, 60); assert.ok(ok.mock.name.startsWith('Mock 🔥'));
+  const bad = KT.checkMock({ date: '2026-12-09', got: '120', total: '100', tried: '10', right: '11' }, '2026-12-01');
+  assert.deepEqual(bad.errors, { date: 'err_date', got: 'err_got_big', right: 'err_right_big' });
+  assert.equal(KT.checkMock({ date: '2026-12-01', got: 'abc', total: '0' }, '2026-12-01').ok, false);
+  assert.equal(KT.checkMock({ date: '2026-12-01', got: '1', total: 'Infinity' }, '2026-12-01').ok, false);
+  const rows = KT.mockRows([ok.mock, { ...ok.mock, date: '2026-11-01', got: 50, total: 200, tried: 80, right: 60 }]);
+  assert.equal(rows[0].score, 25); assert.equal(rows[0].acc, 75); assert.equal(rows[1].acc, null);
+});
+
+test('backup: export then import gives the same progress', () => {
+  const s = S(); KT.learn(s, 't0', '2026-12-01'); s.mocks.push(KT.checkMock({ date: '2026-12-01', got: 50, total: 100 }, '2026-12-01').mock);
+  const r = KT.importState(KT.exportState(s), kit);
+  assert.equal(r.ok, true); assert.deepEqual(r.state.topics, s.topics); assert.equal(r.state.mocks.length, 1); assert.deepEqual(r.state.days, s.days);
+});
+
+test('backup import rejects hostile files', () => {
+  assert.equal(KT.importState('x'.repeat(KT.MAX_IMPORT + 1), kit).error, 'imp_big');
+  for (const t of ['', 'not json', '{', '[]', 'null', '42', '"str"', '{"v":1,"exam":"demo-exam"}', '{"v":2}'])
+    assert.equal(KT.importState(t, kit).error, 'imp_bad', t);
+  assert.equal(KT.importState('{"v":2,"exam":"other-exam"}', kit).error, 'imp_other');
+  assert.equal(KT.importState(null, kit).error, 'imp_bad');
+});
+
+test('backup import drops what does not belong and keeps the rest', () => {
+  const evil = {
+    v: 2, exam: 'demo-exam', lang: '<script>', theme: 'neon', start: 'yesterday',
+    topics: { t0: { s: 2, d: '2026-12-01', r: 1, rd: '2026-12-02' }, t1: { s: 9 }, nope: { s: 1 }, __proto__: { s: 1 }, constructor: { s: 1 }, t2: 'x', t3: { s: 1, d: '<img>', r: -4 } },
+    days: ['2026-12-01', '2026-12-01', 'DROP TABLE', 5, '2026-02-30'],
+    mocks: [{ date: '2026-12-01', name: '😀'.repeat(400), got: 10, total: 20 }, { date: 'x', got: 1, total: 1 }, { date: '2026-12-01', got: 5, total: 1 }, 'junk', null,
+      { id: '<b>', date: '2026-12-02', got: 1, total: 2, tried: 5, right: 9 }],
+  };
+  const r = KT.importState(JSON.stringify(evil), kit);
+  assert.equal(r.ok, true);
+  assert.deepEqual(Object.keys(r.state.topics).sort(), ['t0', 't3']);
+  assert.deepEqual(r.state.topics.t3, { s: 1, d: '', r: 0, rd: '' });
+  assert.equal(r.state.lang, 'en'); assert.equal(r.state.theme, 'system'); assert.equal(KT.isIso(r.state.start), true);
+  assert.deepEqual(r.state.days, ['2026-12-01']);
+  assert.equal(r.state.mocks.length, 1); assert.ok(r.state.mocks[0].name.length <= 60);
+  assert.equal(Object.prototype.polluted, undefined); assert.equal({}.s, undefined);
+  const proto = KT.importState('{"v":2,"exam":"demo-exam","topics":{"__proto__":{"s":1},"t0":{"s":1}},"__proto__":{"polluted":1}}', kit);
+  assert.deepEqual(Object.keys(proto.state.topics), ['t0']); assert.equal({}.polluted, undefined);
+});
+
+test('backup import caps huge lists', () => {
+  const many = { v: 2, exam: 'demo-exam', mocks: Array.from({ length: 5000 }, () => ({ date: '2026-12-01', got: 1, total: 2 })),
+    days: Array.from({ length: 9000 }, (_, i) => KT.addDays('2000-01-01', i)) };
+  const r = KT.importState(JSON.stringify(many), kit);
+  assert.equal(r.state.mocks.length, 500); assert.ok(r.state.days.length <= 3700);
+});
+
+test('study timer: 25 minutes logged to the topic and the day, early stop logs whole minutes, streak counts', () => {
+  const s = S(); const start = new Date(2026, 11, 3, 9, 0).getTime();
+  s.timer = { start, topic: 't2' };
+  assert.equal(KT.timerLeft(s, start + 60000), 24 * 60000);
+  assert.equal(KT.timerLeft(s, start + 40 * 60000), 0);
+  assert.equal(KT.stopTimer(s, start + 40 * 60000), 25);            // left running past the end: still 25, never 40
+  assert.deepEqual([s.tm.t2, s.mins['2026-12-03'], s.timer], [25, 25, null]);
+  assert.equal(KT.streak(s.days, '2026-12-03').count, 1);
+  s.timer = { start, topic: 't2' };
+  assert.equal(KT.stopTimer(s, start + 7.9 * 60000), 7);
+  assert.equal(s.tm.t2, 32);
+  s.timer = { start, topic: '' };
+  assert.equal(KT.stopTimer(s, start + 30000), 0);                  // under a minute: nothing logged
+  assert.equal(KT.stopTimer(s, start), 0);                          // no timer running
+  assert.equal(KT.logMinutes(s, 't2', '2026-12-03', 99999), 1440);
+  assert.equal(s.mins['2026-12-03'], 1440);                         // a day never holds more than 24 hours
+});
+
+test('backup import keeps timer minutes and drops junk ones', () => {
+  const raw = { v: 2, exam: 'demo-exam', tm: { t1: 30, t2: -5, t3: 1.5, nope: 10, __proto__x: 1 }, mins: { '2026-12-01': 50, '2026-13-01': 5, '2026-12-02': 5000 },
+    timer: { start: 1764729600000, topic: 'nope' } };
+  const r = KT.importState(JSON.stringify(raw), kit);
+  assert.deepEqual(r.state.tm, { t1: 30 }); assert.deepEqual(r.state.mins, { '2026-12-01': 50 }); assert.equal(r.state.timer, null);
+  const ok = KT.importState(JSON.stringify({ v: 2, exam: 'demo-exam', timer: { start: 1764729600000, topic: 't1' } }), kit);
+  assert.deepEqual(ok.state.timer, { start: 1764729600000, topic: 't1' });
+});
+
+test('today shows at most 5 revisions; the rest wait for tomorrow, oldest first', () => {
+  const s = S();
+  for (let i = 0; i < 8; i++) KT.learn(s, 't' + i, KT.addDays('2026-11-20', i));
+  const t = KT.today(kit, s, '2026-12-01');
+  const rev = t.tasks.filter(x => x.kind === 'revise');
+  assert.equal(rev.length, 5); assert.equal(t.later, 3); assert.equal(rev[0].topic.id, 't0');
+  rev.forEach(x => KT.revise(kit, s, x.topic.id, '2026-12-01'));
+  const t2 = KT.today(kit, s, '2026-12-01');
+  assert.equal(t2.tasks.filter(x => x.kind === 'revise' && !x.done).length, 0);   // done for today, no endless list
+  assert.equal(KT.today(kit, s, '2026-12-02').tasks.filter(x => x.kind === 'revise' && !x.done).length, 3);
+});

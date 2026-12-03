@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>{{SHORT}} · Kalpa study tracker</title>
+<meta name="description" content="{{SHORT}} study tracker: today's topics, revisions, streak, progress and mock tests. Works offline. Progress stays on your phone.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#1D3A25">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17301F">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <img class="logo" src="icon.svg" alt="" width="32" height="32">
+    <div class="ttl"><b id="examName">{{SHORT}}</b><small id="appName">Study tracker</small></div>
+    <span class="chip" id="streak" aria-live="polite"></span>
+  </div>
+</header>
+<p class="banner" id="warn" role="status" hidden></p>
+<main id="app" tabindex="-1" aria-busy="true">
+  <div class="skel" aria-hidden="true">
+    <div class="sk sk-hero"></div>
+    <div class="sk sk-line"></div>
+    <div class="sk sk-row"></div><div class="sk sk-row"></div><div class="sk sk-row"></div>
+  </div>
+  <p class="sr" id="loadingText">Opening your plan…</p>
+</main>
+<nav class="tabs" id="tabs" aria-label="Main" hidden></nav>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="dlg" aria-labelledby="dlgTitle"></dialog>
+<noscript><p class="banner">This tracker needs JavaScript turned on.</p></noscript>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

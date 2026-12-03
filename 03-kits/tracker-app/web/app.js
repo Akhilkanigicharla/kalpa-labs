@@ -17,7 +17,10 @@
     chev: 'M6 9l6 6 6-6',
     clock: 'M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',
     plus: 'M12 5v14M5 12h14',
-    party: 'M4 20l4-12 8 8-12 4zM14 4l1 2M19 9l2-1M17 3l-1 3M20 13l-3-1'
+    party: 'M4 20l4-12 8 8-12 4zM14 4l1 2M19 9l2-1M17 3l-1 3M20 13l-3-1',
+    book: 'M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2V5zM20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2V5z',
+    back: 'M15 18l-6-6 6-6',
+    bell: 'M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4'
   };
 
   // ---------- tiny DOM helpers (textContent only) ----------
@@ -89,7 +92,7 @@
     tabs.textContent = '';
     var inner = h('div', { class: 'tabs-in' });
     [['today', 'nav_today'], ['progress', 'nav_progress'], ['mocks', 'nav_mocks'], ['more', 'nav_more']].forEach(function (x) {
-      var b = h('button', { class: 'tab', type: 'button', 'aria-current': view === x[0] ? 'page' : null, on: { click: function () { go(x[0]); } } },
+      var b = h('button', { class: 'tab', type: 'button', 'aria-current': (view === 'help' ? 'more' : view) === x[0] ? 'page' : null, on: { click: function () { go(x[0]); } } },
         [svg(x[0]), h('span', { text: t(x[1]) })]);
       inner.appendChild(b);
     });
@@ -106,7 +109,7 @@
   function render() {
     applyLang(); streakChip(); buildTabs();
     app.textContent = ''; app.removeAttribute('aria-busy');
-    var screen = { today: today, progress: progress, mocks: mocks, more: more }[view]();
+    var screen = { today: today, progress: progress, mocks: mocks, more: more, help: help }[view]();
     screen.classList.add('screen'); app.appendChild(screen);
   }
 
@@ -329,6 +332,7 @@
   function more() {
     var out = h('div', {});
     out.appendChild(h('h2', { text: t('more_title') }));
+    out.appendChild(h('button', { type: 'button', class: 'btn wide help-btn', on: { click: function () { go('help'); } } }, [svg('book'), t('help_btn')]));
     out.appendChild(h('section', { class: 'card stack' }, [h('h3', { text: t('set_lang') }),
       seg([['en', L.en.lang_name, 'en'], ['te', L.te.lang_name, 'te'], ['hi', L.hi.lang_name, 'hi']], S.lang, function (v) { S.lang = v; save(); render(); }, t('set_lang')),
       h('h3', { text: t('set_theme') }),
@@ -349,6 +353,55 @@
     out.appendChild(h('p', { class: 'foot', text: 'Kalpa Labs · Udyam UDYAM-TS-02-0382711' }));
     return out;
   }
+  // ---------- How to use (A369): manual.json = 03-kits/manual/content.json (app sections only), cached for offline ----------
+  var MAN = null, manFailed = false;
+  function rich(str) {   // "{{key}}" = an app button name, "[[text]]" = a word on another app's screen; both shown bold
+    var out = [], re = /\{\{(\w+)\}\}|\[\[([^\]]+)\]\]/g, last = 0, m;
+    while ((m = re.exec(str))) {
+      if (m.index > last) out.push(str.slice(last, m.index));
+      out.push(h('b', { class: 'ui', text: m[1] ? t(m[1]) : m[2] }));
+      last = re.lastIndex;
+    }
+    if (last < str.length) out.push(str.slice(last));
+    return out;
+  }
+  function help() {
+    var out = h('div', { class: 'man' });
+    out.appendChild(h('button', { type: 'button', class: 'btn back', on: { click: function () { go('more'); } } }, [svg('back'), t('help_back')]));
+    if (!MAN) {
+      if (manFailed) {
+        out.appendChild(h('div', { class: 'card empty', role: 'alert' }, [svg('alert'), h('b', { text: t('help_err') }),
+          h('button', { type: 'button', class: 'btn primary', text: t('retry'), on: { click: function () { manFailed = false; render(); } } })]));
+        return out;
+      }
+      out.appendChild(h('div', { class: 'skel', 'aria-hidden': 'true' }, [h('div', { class: 'sk sk-line' }), h('div', { class: 'sk sk-row' }), h('div', { class: 'sk sk-row' })]));
+      getJSON('manual.json').then(function (m) { MAN = m; }, function () { manFailed = true; }).then(function () { if (view === 'help') render(); });
+      return out;
+    }
+    var M = MAN[S.lang] || MAN.en;
+    out.appendChild(h('h2', { text: M.title }));
+    out.appendChild(h('p', { class: 'muted', text: M.intro }));
+    M.sections.forEach(function (sec, si) {
+      var box = h('section', { class: 'card stack', 'aria-labelledby': 'man-' + sec.id }, [h('h3', { id: 'man-' + sec.id }, [h('span', { class: 'sn num', text: String(si + 1) }), sec.title])]);
+      if (sec.intro) box.appendChild(h('p', { class: 'muted' }, rich(sec.intro)));
+      if (sec.kind === 'faq') {
+        sec.items.forEach(function (it) {
+          box.appendChild(h('details', { class: 'qa' }, [h('summary', {}, [h('span', {}, rich(it.title)), svg('chev', 'chev')])].concat(it.lines.map(function (l) { return h('p', {}, rich(l)); }))));
+        });
+      } else {
+        var list = h(sec.kind === 'steps' ? 'ol' : 'ul', { class: 'man-list' + (sec.kind === 'steps' ? ' steps-n' : '') });
+        sec.items.filter(function (it) { return !it.pdf; }).forEach(function (it) {   // pdf: true = printed guide only
+          var body = h('div', { class: 'tb' }, [it.title ? h('b', {}, rich(it.title)) : null].concat(it.lines.map(function (l) { return h('p', {}, rich(l)); })));
+          list.appendChild(h('li', {}, [ICON[it.icon] ? h('span', { class: 'mi' }, [svg(it.icon)]) : null, body]));
+        });
+        box.appendChild(list);
+      }
+      out.appendChild(box);
+    });
+    out.appendChild(h('p', { class: 'foot', text: M.honest }));
+    return out;
+  }
+
   function exportFile() {
     try {
       var blob = new Blob([KT.exportState(S)], { type: 'application/json' }), url = URL.createObjectURL(blob);

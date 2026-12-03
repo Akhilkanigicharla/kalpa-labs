@@ -1,0 +1,419 @@
+{
+ "en": {
+  "lang_name": "English",
+  "title": "How to use your Kalpa exam kit",
+  "subtitle": "Phone tracker · Google Sheets kit · exam dates and alerts",
+  "intro": "This guide goes one small step at a time. New to smartphones? That is fine. Do one step, then the next.",
+  "contents": "Inside this guide",
+  "example": "Example picture. Your phone may look a little different.",
+  "honest": "This kit helps you plan, track and revise. We do not promise marks, a rank or a job; your study decides that. This is not an official app of any exam board. Always check dates on the official website.",
+  "sections": [
+   {"id": "quick", "app": true, "kind": "steps", "title": "Start in 3 steps",
+    "intro": "You need a phone with Chrome (Safari on iPhone). Internet is needed only the first time.",
+    "items": [
+     {"title": "Open your link", "img": "welcome", "icon": "today", "lines": [
+      "Tap the tracker link we sent you on WhatsApp or email.",
+      "The app opens in Chrome. No Play Store download, no sign-up.",
+      "Tap {{next}}. On step 2, pick your language. At the end, tap {{start}}."]},
+     {"title": "Add it to your home screen", "img": "art-install", "icon": "plus", "lines": [
+      "In Chrome, tap [[⋮]] (three dots) at the top right.",
+      "Tap [[Add to Home screen]] or [[Install app]], then tap [[Add]].",
+      "On iPhone: tap [[Share]] at the bottom, then [[Add to Home Screen]].",
+      "From now on, open it from the Kalpa icon, like any other app."]},
+     {"title": "Tick today's topics", "img": "today", "icon": "check", "lines": [
+      "{{nav_today}} shows what to study and what to revise today.",
+      "Study a topic. Then tap it. A green tick means done.",
+      "Tapped by mistake? Tap {{undo}}, or tap the topic again."]}
+    ]},
+   {"id": "screens", "app": true, "kind": "cards", "title": "The app, screen by screen",
+    "items": [
+     {"title": "{{nav_today}}", "img": "today", "icon": "today", "lines": [
+      "The big number is the days left to your exam.",
+      "Below it is today's work. {{tag_new}} means study it for the first time. [[Revise]] means read it again so you do not forget.",
+      "The flame at the top counts the days in a row you studied."]},
+     {"title": "Study timer", "img": "timer", "icon": "clock", "lines": [
+      "Before you start a topic, tap {{timer_start}}.",
+      "Study until it ends. The phone buzzes and your minutes are saved.",
+      "Need to stop early? Tap {{timer_stop}}. You can close the app; the timer keeps counting."]},
+     {"title": "{{nav_progress}}", "img": "progress", "icon": "progress", "lines": [
+      "The big ring shows how much of the syllabus you have started.",
+      "Each subject has its own ring. Tap a subject to see its topics.",
+      "For any topic you can pick {{st0}}, {{st1}}, {{st2}} or {{st3}}."]},
+     {"title": "{{nav_mocks}}", "img": "mocks", "icon": "mocks", "lines": [
+      "After every mock test, tap {{add_mock}}.",
+      "Type {{f_got}} and {{f_total}}, then tap {{save}}.",
+      "From the second test, a line shows if your marks are going up."]},
+     {"title": "{{nav_more}}", "img": "more", "icon": "more", "lines": [
+      "{{help_btn}} opens this guide.",
+      "{{set_lang}}: switch between English, తెలుగు and हिन्दी any time.",
+      "{{set_theme}}: a light or a dark screen.",
+      "{{dates_title}}: the official dates, and a button to the official website."]},
+     {"title": "Backup: keep your progress safe", "img": "backup", "icon": "check", "lines": [
+      "Your progress is saved only on this phone.",
+      "Once a week, tap {{backup}}. Send that file to yourself on WhatsApp, or keep it in Drive.",
+      "New phone? Open the app there, tap {{restore}} and pick that file."]}
+    ]},
+   {"id": "sheets", "app": false, "kind": "cards", "title": "The Google Sheets kit",
+    "intro": "The Sheets kit is a bigger tracker that lives in your Google account. It works on a phone, but a bigger screen is easier.",
+    "items": [
+     {"title": "Make your own copy", "img": "art-copy", "icon": "plus", "lines": [
+      "Open the [[Make a copy]] link we sent you. Sign in with your Gmail if asked.",
+      "Tap the blue [[Make a copy]] button. Your copy opens in Google Sheets and is saved in your Google Drive.",
+      "Only you can see your copy. If the link opens the Sheets app, tap [[⋮]] → [[Share & export]] → [[Make a copy]]."]},
+     {"title": "Mark each topic (Syllabus sheet)", "img": "sheet-syllabus", "icon": "check", "lines": [
+      "Yellow boxes are for you. Everything else fills itself.",
+      "In [[Status]], pick [[Learning]] when you start a topic and [[Done]] when you finish it.",
+      "In [[Last studied]], type the date like 2026-12-04. [[Next revision]] then shows when to read it again.",
+      "Red text in a row means: revise it today. A green row is done."]},
+     {"title": "Read your progress (Start sheet)", "img": "sheet-start", "icon": "progress", "lines": [
+      "Type your exam date once in the yellow box, like 2026-12-27.",
+      "Then read [[Days left]], [[Syllabus done %]] and [[Revisions due today]].",
+      "Write your study hours each day in the [[Daily log]] sheet. In [[Study days in the last 7]], aim for 6."]},
+     {"title": "Final Stretch: the last 90 days", "img": "sheet-final", "icon": "alert", "lines": [
+      "When your exam is 90 days away or less, your kit has this sheet.",
+      "Look at [[Today's plan]] at the top. Today's row is yellow.",
+      "Weak topics that carry more marks come first. The order changes as you mark topics.",
+      "Below the plan, write each mock test and its mistakes. At the end, tick the exam-day checklist."]},
+     {"title": "Official dates (Dates sheet)", "img": "sheet-dates", "icon": "today", "lines": [
+      "Copy each date from the official notice into the yellow box.",
+      "[[Days left]] counts down by itself. It turns red at 7 days or less."]}
+    ]},
+   {"id": "alerts", "app": true, "kind": "cards", "title": "Exam dates on your phone, and Telegram alerts",
+    "items": [
+     {"title": "Put exam dates in your phone calendar", "img": "art-calendar", "icon": "today", "lines": [
+      "Tap the calendar file we sent you. Its name ends in .ics.",
+      "If your phone asks to add the events, tap [[Add]] or [[Import]]. On iPhone, tap [[Add All]].",
+      "You get a reminder 7 days and 1 day before each official date. A daily study time and a Sunday check come too.",
+      "Nothing happened? On any computer, open calendar.google.com, go to [[Settings]] → [[Import & export]], pick the file and tap [[Import]]. It then shows on your phone too, with the same Gmail."]},
+     {"title": "Join the Telegram alert channel", "img": "art-telegram", "icon": "bell", "lines": [
+      "Open the channel link we sent you: [channel link].",
+      "Tap [[Join]]. That is all. No form to fill.",
+      "You get a message 7 days before, 1 day before and on the day of each official date, with the official link.",
+      "To stop, open the channel and tap [[Leave channel]]. We never ask for your phone number."]}
+    ]},
+   {"id": "routine", "app": true, "kind": "cards", "title": "Your daily 10 minutes and the Sunday check",
+    "items": [
+     {"title": "Every day (10 minutes)", "icon": "clock", "lines": [
+      "Morning, 2 minutes: open the app and read {{nav_today}}.",
+      "Before each topic: tap {{timer_start}}.",
+      "After studying, 3 minutes: tick every topic you finished, revisions too.",
+      "Night, 5 minutes: with the Sheets kit, fill [[Status]] and [[Last studied]]. Read the Telegram alert if one came."]},
+     {"title": "Every Sunday (15 minutes)", "icon": "today", "lines": [
+      "Open {{nav_progress}}. Find the subject with the smallest ring. Give it more time next week.",
+      "Write one full mock test at your real exam time. Add the marks in {{nav_mocks}}.",
+      "Tap {{backup}} and send the file to yourself on WhatsApp.",
+      "Check the official website for new dates: {{nav_more}} → {{official}}."]}
+    ]},
+   {"id": "faq", "app": true, "kind": "faq", "title": "Questions people ask",
+    "items": [
+     {"title": "I lost my phone. Is my progress gone?", "lines": [
+      "The app keeps progress only on the phone. If you saved a backup file in WhatsApp or Drive, nothing is lost. See the next question.",
+      "With no backup, you start again on the new phone. The Sheets kit is safe: it lives in your Google account."]},
+     {"title": "I got a new phone. How do I move my progress?", "lines": [
+      "On the old phone: {{nav_more}} → {{backup}}. Send the file to yourself on WhatsApp.",
+      "On the new phone: open your tracker link, then {{nav_more}} → {{restore}}, and pick the file.",
+      "Use the backup of the same exam. A backup of another exam does not open."]},
+     {"title": "The date or the days left look wrong.", "lines": [
+      "First check your phone's date: [[Settings]] → [[Date & time]] → turn on [[Automatic]]. The app uses the phone's date.",
+      "Exam dates come only from official notices. If the official website shows a different date, tell us at [support contact]."]},
+     {"title": "The exam was postponed. What now?", "lines": [
+      "When the official notice comes, we change the dates. Open the app with internet on, close it, and open it again.",
+      "Sheets kit: type the new date in the yellow date box on Start and on Final Stretch. Use the extra days for revision and mock tests.",
+      "Calendar: change or delete the old event in your calendar app."]},
+     {"title": "Does it work without internet?", "lines": [
+      "Yes. Open it once with internet. After that it works fully with no internet.",
+      "Telegram alerts and the Google Sheets kit need internet. In the Sheets app, turn on [[Make available offline]] to open your kit with no internet."]},
+     {"title": "Who can see my progress?", "lines": [
+      "Only you. No account, no tracking. Your progress stays on your phone.",
+      "Your Sheets copy is in your own Google Drive. We cannot see it.",
+      "Careful: deleting site data in Chrome with [[Clear browsing data]] also deletes the app's progress. Save a backup first."]}
+    ]},
+   {"id": "help", "app": true, "kind": "cards", "title": "Need help?",
+    "items": [
+     {"title": "Write to us", "img": "help", "icon": "book", "lines": [
+      "[support contact]",
+      "Tell us your exam name and send a screenshot of the problem."]},
+     {"title": "This guide is in the app too", "icon": "more", "pdf": true, "lines": [
+      "{{nav_more}} → {{help_btn}}."]}
+    ]}
+  ]
+ },
+ "te": {
+  "lang_name": "తెలుగు",
+  "title": "మీ Kalpa ఎగ్జామ్ కిట్ ఎలా వాడాలి",
+  "subtitle": "ఫోన్ ట్రాకర్ · Google Sheets కిట్ · పరీక్ష తేదీలు, అలర్ట్‌లు",
+  "intro": "ఈ గైడ్ చిన్న చిన్న అడుగుల్లో చెబుతుంది. స్మార్ట్‌ఫోన్ కొత్తైనా పర్వాలేదు. ఒక అడుగు అయ్యాక తర్వాతిది చేయండి.",
+  "contents": "ఈ గైడ్‌లో",
+  "example": "ఉదాహరణ బొమ్మ. మీ ఫోన్‌లో కొంచెం వేరుగా కనిపించవచ్చు.",
+  "honest": "ఈ కిట్ ప్లాన్ వేసుకోవడానికి, ప్రగతి చూసుకోవడానికి, రివిజన్‌కు సాయం చేస్తుంది. మార్కులు, ర్యాంక్ లేదా ఉద్యోగం వస్తుందని మేము మాట ఇవ్వము; అది మీ చదువుపైనే ఆధారపడి ఉంటుంది. ఇది ఏ పరీక్ష బోర్డు అధికారిక యాప్ కాదు. తేదీలను ఎప్పుడూ అధికారిక వెబ్‌సైట్‌లో చూసుకోండి.",
+  "sections": [
+   {"id": "quick", "app": true, "kind": "steps", "title": "3 అడుగుల్లో మొదలుపెట్టండి",
+    "intro": "Chrome ఉన్న ఫోన్ చాలు (iPhone అయితే Safari). ఇంటర్నెట్ మొదటిసారి మాత్రమే కావాలి.",
+    "items": [
+     {"title": "మీ లింక్ తెరవండి", "img": "welcome", "icon": "today", "lines": [
+      "WhatsApp లేదా ఈమెయిల్‌లో మేము పంపిన ట్రాకర్ లింక్‌ను నొక్కండి.",
+      "యాప్ Chromeలో తెరుచుకుంటుంది. Play Store నుంచి డౌన్‌లోడ్ లేదు, సైన్-అప్ లేదు.",
+      "[[Next]] నొక్కండి. రెండో అడుగులో తెలుగు ఎంచుకోండి. చివర్లో {{start}} నొక్కండి."]},
+     {"title": "హోమ్ స్క్రీన్‌కు జోడించండి", "img": "art-install", "icon": "plus", "lines": [
+      "Chromeలో పైన కుడివైపు [[⋮]] (మూడు చుక్కలు) నొక్కండి.",
+      "[[Add to Home screen]] లేదా [[Install app]] నొక్కి, తర్వాత [[Add]] నొక్కండి.",
+      "iPhoneలో: కింద ఉన్న [[Share]] నొక్కి, [[Add to Home Screen]] ఎంచుకోండి.",
+      "ఇక నుంచి మిగతా యాప్‌లలాగే Kalpa గుర్తును నొక్కి తెరవండి."]},
+     {"title": "ఈరోజు టాపిక్స్‌కు టిక్ పెట్టండి", "img": "today", "icon": "check", "lines": [
+      "ఈరోజు ఏం చదవాలి, ఏం రివిజన్ చేయాలి అనేది {{nav_today}}లో ఉంటుంది.",
+      "ఒక టాపిక్ చదవండి. తర్వాత దాన్ని నొక్కండి. ఆకుపచ్చ టిక్ వస్తే పూర్తయినట్టు.",
+      "పొరపాటున నొక్కారా? {{undo}} నొక్కండి, లేదా టాపిక్‌ను మళ్లీ నొక్కండి."]}
+    ]},
+   {"id": "screens", "app": true, "kind": "cards", "title": "యాప్‌లో ఒక్కో స్క్రీన్",
+    "items": [
+     {"title": "{{nav_today}}", "img": "today", "icon": "today", "lines": [
+      "పెద్ద అంకె = పరీక్షకు ఇంకా ఎన్ని రోజులు ఉన్నాయో.",
+      "దాని కింద ఈరోజు పని. {{tag_new}} అంటే మొదటిసారి చదవాలి. [[రివిజన్]] అంటే మర్చిపోకుండా మళ్లీ చదవాలి.",
+      "పైన ఉన్న మంట గుర్తు మీరు వరుసగా ఎన్ని రోజులు చదివారో చూపిస్తుంది."]},
+     {"title": "స్టడీ టైమర్", "img": "timer", "icon": "clock", "lines": [
+      "టాపిక్ మొదలుపెట్టే ముందు {{timer_start}} నొక్కండి.",
+      "టైమర్ అయ్యేవరకు చదవండి. ఫోన్ వైబ్రేట్ అవుతుంది, మీ నిమిషాలు సేవ్ అవుతాయి.",
+      "మధ్యలో ఆపాలా? {{timer_stop}} నొక్కండి. యాప్ మూసేసినా టైమర్ లెక్కపెడుతూనే ఉంటుంది."]},
+     {"title": "{{nav_progress}}", "img": "progress", "icon": "progress", "lines": [
+      "సిలబస్‌లో మీరు ఎంత మొదలుపెట్టారో పెద్ద రింగ్ చూపిస్తుంది.",
+      "ప్రతి సబ్జెక్టుకు ఒక రింగ్ ఉంటుంది. సబ్జెక్టును నొక్కితే దాని టాపిక్స్ కనిపిస్తాయి.",
+      "ప్రతి టాపిక్‌కు {{st0}}, {{st1}}, {{st2}} లేదా {{st3}} ఎంచుకోవచ్చు."]},
+     {"title": "{{nav_mocks}}", "img": "mocks", "icon": "mocks", "lines": [
+      "ప్రతి మాక్ టెస్ట్ అయ్యాక {{add_mock}} నొక్కండి.",
+      "{{f_got}}, {{f_total}} టైప్ చేసి {{save}} నొక్కండి.",
+      "రెండో టెస్ట్ నుంచి మీ మార్కులు పెరుగుతున్నాయో లేదో ఒక గీత చూపిస్తుంది."]},
+     {"title": "{{nav_more}}", "img": "more", "icon": "more", "lines": [
+      "{{help_btn}} నొక్కితే ఈ గైడ్ తెరుచుకుంటుంది.",
+      "{{set_lang}}: English, తెలుగు, हिन्दी ఎప్పుడైనా మార్చుకోవచ్చు.",
+      "{{set_theme}}: లైట్ లేదా డార్క్ స్క్రీన్.",
+      "{{dates_title}}: అధికారిక తేదీలు, అధికారిక వెబ్‌సైట్‌కు ఒక బటన్."]},
+     {"title": "బ్యాకప్: మీ ప్రగతి భద్రం", "img": "backup", "icon": "check", "lines": [
+      "మీ ప్రగతి ఈ ఫోన్‌లో మాత్రమే సేవ్ అవుతుంది.",
+      "వారానికి ఒకసారి {{backup}} నొక్కండి. ఆ ఫైల్‌ను WhatsAppలో మీకే పంపుకోండి, లేదా Driveలో ఉంచండి.",
+      "కొత్త ఫోన్ తీసుకున్నారా? అందులో యాప్ తెరిచి {{restore}} నొక్కి, ఆ ఫైల్ ఎంచుకోండి."]}
+    ]},
+   {"id": "sheets", "app": false, "kind": "cards", "title": "Google Sheets కిట్ వాడటం",
+    "intro": "Sheets కిట్ మీ Google అకౌంట్‌లో ఉండే పెద్ద ట్రాకర్. ఫోన్‌లోనూ పనిచేస్తుంది, కానీ పెద్ద స్క్రీన్‌పై సులువు.",
+    "items": [
+     {"title": "మీ సొంత కాపీ చేసుకోండి", "img": "art-copy", "icon": "plus", "lines": [
+      "మేము పంపిన [[Make a copy]] లింక్ తెరవండి. అడిగితే మీ Gmailతో సైన్ ఇన్ అవ్వండి.",
+      "నీలం రంగు [[Make a copy]] బటన్ నొక్కండి. మీ కాపీ Google Sheetsలో తెరుచుకుని, మీ Google Driveలో సేవ్ అవుతుంది.",
+      "మీ కాపీ మీకు మాత్రమే కనిపిస్తుంది. లింక్ Sheets యాప్‌లో తెరుచుకుంటే: [[⋮]] → [[Share & export]] → [[Make a copy]]."]},
+     {"title": "ప్రతి టాపిక్‌ను గుర్తు పెట్టండి (Syllabus షీట్)", "img": "sheet-syllabus", "icon": "check", "lines": [
+      "పసుపు రంగు గడులు మీవి. మిగతావి వాటంతట అవే నిండుతాయి.",
+      "[[Status]]లో టాపిక్ మొదలుపెట్టగానే [[Learning]], పూర్తయ్యాక [[Done]] ఎంచుకోండి.",
+      "[[Last studied]]లో తేదీని 2026-12-04 లాగా టైప్ చేయండి. మళ్లీ ఎప్పుడు చదవాలో [[Next revision]] చూపిస్తుంది.",
+      "వరుసలో ఎరుపు అక్షరాలు ఉంటే ఈరోజే రివిజన్ చేయండి. ఆకుపచ్చ వరుస అంటే పూర్తయింది."]},
+     {"title": "మీ ప్రగతి చూడండి (Start షీట్)", "img": "sheet-start", "icon": "progress", "lines": [
+      "పసుపు గడిలో మీ పరీక్ష తేదీని ఒక్కసారి టైప్ చేయండి, ఉదాహరణకు 2026-12-27.",
+      "తర్వాత [[Days left]], [[Syllabus done %]], [[Revisions due today]] చూడండి.",
+      "రోజూ చదివిన గంటలను [[Daily log]] షీట్‌లో రాయండి. [[Study days in the last 7]]లో 6 ఉండేలా చూసుకోండి."]},
+     {"title": "Final Stretch: చివరి 90 రోజులు", "img": "sheet-final", "icon": "alert", "lines": [
+      "పరీక్షకు 90 రోజులు లేదా అంతకంటే తక్కువ ఉంటే మీ కిట్‌లో ఈ షీట్ ఉంటుంది.",
+      "పైన [[Today's plan]] చూడండి. ఈరోజు వరుస పసుపు రంగులో ఉంటుంది.",
+      "ఎక్కువ మార్కులు ఉండి మీకు బలహీనంగా ఉన్న టాపిక్స్ ముందు వస్తాయి. మీరు గుర్తు పెట్టే కొద్దీ ఈ వరుస మారుతుంది.",
+      "ప్లాన్ కింద ప్రతి మాక్ టెస్ట్, అందులో చేసిన తప్పులు రాయండి. చివర్లో పరీక్ష రోజు చెక్‌లిస్ట్‌కు టిక్ పెట్టండి."]},
+     {"title": "అధికారిక తేదీలు (Dates షీట్)", "img": "sheet-dates", "icon": "today", "lines": [
+      "అధికారిక నోటిఫికేషన్‌లోని ప్రతి తేదీని పసుపు గడిలో రాయండి.",
+      "[[Days left]] దానంతట అదే తగ్గుతూ వస్తుంది. 7 రోజులు లేదా తక్కువ ఉంటే ఎరుపు రంగులోకి మారుతుంది."]}
+    ]},
+   {"id": "alerts", "app": true, "kind": "cards", "title": "ఫోన్ క్యాలెండర్‌లో పరీక్ష తేదీలు, Telegram అలర్ట్‌లు",
+    "items": [
+     {"title": "పరీక్ష తేదీలను ఫోన్ క్యాలెండర్‌లో పెట్టండి", "img": "art-calendar", "icon": "today", "lines": [
+      "మేము పంపిన క్యాలెండర్ ఫైల్‌ను నొక్కండి. దాని పేరు .icsతో ముగుస్తుంది.",
+      "ఫోన్ అడిగితే [[Add]] లేదా [[Import]] నొక్కండి. iPhoneలో [[Add All]] నొక్కండి.",
+      "ప్రతి అధికారిక తేదీకి 7 రోజుల ముందు, 1 రోజు ముందు గుర్తు చేస్తుంది. రోజూ చదువుకునే సమయం, ఆదివారం చెక్ కూడా వస్తాయి.",
+      "నొక్కినా ఏమీ కాలేదా? ఏదైనా కంప్యూటర్‌లో calendar.google.com తెరిచి, [[Settings]] → [[Import & export]]లో ఫైల్ ఎంచుకుని [[Import]] నొక్కండి. అదే Gmail ఉన్న మీ ఫోన్‌లోనూ కనిపిస్తుంది."]},
+     {"title": "Telegram అలర్ట్ ఛానల్‌లో చేరండి", "img": "art-telegram", "icon": "bell", "lines": [
+      "మేము పంపిన ఛానల్ లింక్ తెరవండి: [channel link].",
+      "[[Join]] నొక్కండి. అంతే. ఏ ఫారం నింపక్కర్లేదు.",
+      "ప్రతి అధికారిక తేదీకి 7 రోజుల ముందు, ముందు రోజు, ఆ రోజునే అధికారిక లింక్‌తో మెసేజ్ వస్తుంది.",
+      "ఆపాలంటే ఛానల్ తెరిచి [[Leave channel]] నొక్కండి. మేము మీ ఫోన్ నంబర్ ఎప్పుడూ అడగము."]}
+    ]},
+   {"id": "routine", "app": true, "kind": "cards", "title": "రోజూ 10 నిమిషాలు, ఆదివారం చెక్",
+    "items": [
+     {"title": "ప్రతిరోజూ (10 నిమిషాలు)", "icon": "clock", "lines": [
+      "ఉదయం 2 నిమిషాలు: యాప్ తెరిచి {{nav_today}} చూడండి.",
+      "ప్రతి టాపిక్ ముందు: {{timer_start}} నొక్కండి.",
+      "చదివాక 3 నిమిషాలు: పూర్తయిన ప్రతి టాపిక్‌కు, రివిజన్‌కు టిక్ పెట్టండి.",
+      "రాత్రి 5 నిమిషాలు: Sheets కిట్ ఉంటే [[Status]], [[Last studied]] నింపండి. Telegram అలర్ట్ వస్తే చదవండి."]},
+     {"title": "ప్రతి ఆదివారం (15 నిమిషాలు)", "icon": "today", "lines": [
+      "{{nav_progress}} తెరవండి. అన్నిటికంటే చిన్న రింగ్ ఉన్న సబ్జెక్టుకు వచ్చే వారం ఎక్కువ సమయం ఇవ్వండి.",
+      "అసలు పరీక్ష జరిగే సమయంలోనే ఒక పూర్తి మాక్ టెస్ట్ రాయండి. మార్కులను {{nav_mocks}}లో జోడించండి.",
+      "{{backup}} నొక్కి, ఆ ఫైల్‌ను WhatsAppలో మీకే పంపుకోండి.",
+      "కొత్త తేదీల కోసం అధికారిక వెబ్‌సైట్ చూడండి: {{nav_more}} → {{official}}."]}
+    ]},
+   {"id": "faq", "app": true, "kind": "faq", "title": "చాలామంది అడిగే ప్రశ్నలు",
+    "items": [
+     {"title": "ఫోన్ పోయింది. నా ప్రగతి కూడా పోయినట్టేనా?", "lines": [
+      "యాప్ మీ ప్రగతిని ఫోన్‌లో మాత్రమే ఉంచుతుంది. WhatsAppలో లేదా Driveలో బ్యాకప్ ఫైల్ ఉంటే ఏమీ పోదు. తర్వాతి ప్రశ్న చూడండి.",
+      "బ్యాకప్ లేకపోతే కొత్త ఫోన్‌లో మళ్లీ మొదలుపెట్టాలి. Sheets కిట్ మాత్రం భద్రం: అది మీ Google అకౌంట్‌లో ఉంటుంది."]},
+     {"title": "కొత్త ఫోన్ తీసుకున్నాను. ప్రగతిని ఎలా మార్చాలి?", "lines": [
+      "పాత ఫోన్‌లో: {{nav_more}} → {{backup}}. ఆ ఫైల్‌ను WhatsAppలో మీకే పంపుకోండి.",
+      "కొత్త ఫోన్‌లో: మీ ట్రాకర్ లింక్ తెరిచి, {{nav_more}} → {{restore}} నొక్కి, ఆ ఫైల్ ఎంచుకోండి.",
+      "అదే పరీక్ష బ్యాకప్ వాడండి. వేరే పరీక్ష బ్యాకప్ తెరుచుకోదు."]},
+     {"title": "తేదీ లేదా మిగిలిన రోజులు తప్పుగా కనిపిస్తున్నాయి.", "lines": [
+      "ముందు ఫోన్ తేదీ చూడండి: [[Settings]] → [[Date & time]] → [[Automatic]] ఆన్ చేయండి. యాప్ ఫోన్‌లోని తేదీనే వాడుతుంది.",
+      "పరీక్ష తేదీలను అధికారిక నోటిఫికేషన్ నుంచి మాత్రమే తీసుకుంటాం. అధికారిక వెబ్‌సైట్‌లో వేరే తేదీ ఉంటే [support contact]కు తెలియజేయండి."]},
+     {"title": "పరీక్ష వాయిదా పడింది. ఇప్పుడేం చేయాలి?", "lines": [
+      "అధికారిక నోటీసు రాగానే మేము తేదీలు మారుస్తాం. ఇంటర్నెట్ ఆన్ చేసి యాప్ తెరవండి, మూసేసి మళ్లీ తెరవండి.",
+      "Sheets కిట్: Start, Final Stretch షీట్లలో పసుపు తేదీ గడిలో కొత్త తేదీ టైప్ చేయండి. దొరికిన అదనపు రోజులను రివిజన్‌కు, మాక్ టెస్టులకు వాడండి.",
+      "క్యాలెండర్: పాత ఈవెంట్‌ను మీ క్యాలెండర్ యాప్‌లో మార్చండి, లేదా తీసేయండి."]},
+     {"title": "ఇంటర్నెట్ లేకుండా పనిచేస్తుందా?", "lines": [
+      "అవును. ఒక్కసారి ఇంటర్నెట్‌తో తెరిస్తే చాలు. ఆ తర్వాత ఇంటర్నెట్ లేకపోయినా పూర్తిగా పనిచేస్తుంది.",
+      "Telegram అలర్ట్‌లకు, Google Sheets కిట్‌కు ఇంటర్నెట్ కావాలి. Sheets యాప్‌లో [[Make available offline]] ఆన్ చేస్తే, ఇంటర్నెట్ లేకున్నా మీ కిట్ తెరుచుకుంటుంది."]},
+     {"title": "నా ప్రగతి ఎవరికి కనిపిస్తుంది?", "lines": [
+      "మీకు మాత్రమే. అకౌంట్ లేదు, ట్రాకింగ్ లేదు. మీ ప్రగతి మీ ఫోన్‌లోనే ఉంటుంది.",
+      "మీ Sheets కాపీ మీ సొంత Google Driveలో ఉంటుంది. మేము దాన్ని చూడలేము.",
+      "జాగ్రత్త: Chromeలో [[Clear browsing data]]తో సైట్ డేటా తీసేస్తే యాప్ ప్రగతి కూడా పోతుంది. ముందే బ్యాకప్ తీసుకోండి."]}
+    ]},
+   {"id": "help", "app": true, "kind": "cards", "title": "సహాయం కావాలా?",
+    "items": [
+     {"title": "మాకు రాయండి", "img": "help", "icon": "book", "lines": [
+      "[support contact]",
+      "మీ పరీక్ష పేరు చెప్పండి, సమస్య కనిపించే స్క్రీన్‌షాట్ పంపండి."]},
+     {"title": "ఈ గైడ్ యాప్‌లో కూడా ఉంది", "icon": "more", "pdf": true, "lines": [
+      "{{nav_more}} → {{help_btn}}."]}
+    ]}
+  ]
+ },
+ "hi": {
+  "lang_name": "हिन्दी",
+  "title": "अपनी Kalpa एग्ज़ाम किट कैसे चलाएँ",
+  "subtitle": "फ़ोन ट्रैकर · Google Sheets किट · परीक्षा की तारीखें और अलर्ट",
+  "intro": "यह गाइड छोटे-छोटे कदमों में समझाती है। स्मार्टफ़ोन नया है तो भी कोई बात नहीं। एक कदम पूरा करें, फिर अगला।",
+  "contents": "इस गाइड में",
+  "example": "उदाहरण की तस्वीर। आपके फ़ोन में थोड़ा अलग दिख सकता है।",
+  "honest": "यह किट योजना बनाने, प्रगति देखने और दोहराने में मदद करती है। अंक, रैंक या नौकरी का वादा हम नहीं करते; वह आपकी पढ़ाई से तय होता है। यह किसी परीक्षा बोर्ड का आधिकारिक ऐप नहीं है। तारीखें हमेशा आधिकारिक वेबसाइट पर जाँचें।",
+  "sections": [
+   {"id": "quick", "app": true, "kind": "steps", "title": "3 कदम में शुरू करें",
+    "intro": "Chrome वाला फ़ोन काफ़ी है (iPhone पर Safari)। इंटरनेट सिर्फ़ पहली बार चाहिए।",
+    "items": [
+     {"title": "अपना लिंक खोलें", "img": "welcome", "icon": "today", "lines": [
+      "WhatsApp या ईमेल पर हमारा भेजा ट्रैकर लिंक दबाएँ।",
+      "ऐप Chrome में खुलता है। Play Store से डाउनलोड नहीं, साइन-अप नहीं।",
+      "[[Next]] दबाएँ। दूसरे कदम में हिन्दी चुनें। आखिर में {{start}} दबाएँ।"]},
+     {"title": "होम स्क्रीन पर जोड़ें", "img": "art-install", "icon": "plus", "lines": [
+      "Chrome में ऊपर दाईं ओर [[⋮]] (तीन बिंदु) दबाएँ।",
+      "[[Add to Home screen]] या [[Install app]] दबाएँ, फिर [[Add]] दबाएँ।",
+      "iPhone पर: नीचे [[Share]] दबाएँ, फिर [[Add to Home Screen]] चुनें।",
+      "अब बाकी ऐप की तरह Kalpa का निशान दबाकर खोलें।"]},
+     {"title": "आज के टॉपिक पर टिक लगाएँ", "img": "today", "icon": "check", "lines": [
+      "{{nav_today}} में लिखा होता है कि आज क्या पढ़ना है और क्या दोहराना है।",
+      "टॉपिक पढ़ें। फिर उसे दबाएँ। हरा टिक मतलब पूरा हुआ।",
+      "गलती से दब गया? {{undo}} दबाएँ, या टॉपिक को फिर से दबाएँ।"]}
+    ]},
+   {"id": "screens", "app": true, "kind": "cards", "title": "ऐप की हर स्क्रीन",
+    "items": [
+     {"title": "{{nav_today}}", "img": "today", "icon": "today", "lines": [
+      "बड़ी संख्या बताती है कि परीक्षा में कितने दिन बाकी हैं।",
+      "उसके नीचे आज का काम है। {{tag_new}} मतलब पहली बार पढ़ना। [[दोहराएँ]] मतलब भूल न जाएँ, इसलिए फिर से पढ़ना।",
+      "ऊपर आग का निशान बताता है कि आपने लगातार कितने दिन पढ़ाई की।"]},
+     {"title": "स्टडी टाइमर", "img": "timer", "icon": "clock", "lines": [
+      "टॉपिक शुरू करने से पहले {{timer_start}} दबाएँ।",
+      "टाइमर खत्म होने तक पढ़ें। फ़ोन वाइब्रेट करेगा और आपके मिनट सेव हो जाएँगे।",
+      "बीच में रुकना है? {{timer_stop}} दबाएँ। ऐप बंद कर दें तब भी टाइमर गिनता रहता है।"]},
+     {"title": "{{nav_progress}}", "img": "progress", "icon": "progress", "lines": [
+      "बड़ा गोला बताता है कि सिलेबस का कितना हिस्सा आपने शुरू कर दिया है।",
+      "हर विषय का अपना गोला है। विषय दबाएँ, उसके टॉपिक दिख जाएँगे।",
+      "हर टॉपिक के लिए {{st0}}, {{st1}}, {{st2}} या {{st3}} चुन सकते हैं।"]},
+     {"title": "{{nav_mocks}}", "img": "mocks", "icon": "mocks", "lines": [
+      "हर मॉक टेस्ट के बाद {{add_mock}} दबाएँ।",
+      "{{f_got}} और {{f_total}} लिखें, फिर {{save}} दबाएँ।",
+      "दूसरे टेस्ट से एक लाइन दिखाती है कि आपके अंक बढ़ रहे हैं या नहीं।"]},
+     {"title": "{{nav_more}}", "img": "more", "icon": "more", "lines": [
+      "{{help_btn}} दबाने पर यही गाइड खुलती है।",
+      "{{set_lang}}: English, తెలుగు या हिन्दी कभी भी बदलें।",
+      "{{set_theme}}: हल्की या गहरे रंग (डार्क) वाली स्क्रीन।",
+      "{{dates_title}}: आधिकारिक तारीखें, और आधिकारिक वेबसाइट का बटन।"]},
+     {"title": "बैकअप: अपनी प्रगति सुरक्षित रखें", "img": "backup", "icon": "check", "lines": [
+      "आपकी प्रगति सिर्फ़ इसी फ़ोन में सेव होती है।",
+      "हफ़्ते में एक बार {{backup}} दबाएँ। वह फ़ाइल WhatsApp पर खुद को भेज दें, या Drive में रखें।",
+      "नया फ़ोन लिया? उसमें ऐप खोलें, {{restore}} दबाएँ और वह फ़ाइल चुनें।"]}
+    ]},
+   {"id": "sheets", "app": false, "kind": "cards", "title": "Google Sheets किट कैसे चलाएँ",
+    "intro": "Sheets किट आपके Google अकाउंट में रहने वाला बड़ा ट्रैकर है। फ़ोन पर भी चलता है, पर बड़ी स्क्रीन पर आसान है।",
+    "items": [
+     {"title": "अपनी कॉपी बनाएँ", "img": "art-copy", "icon": "plus", "lines": [
+      "हमारा भेजा [[Make a copy]] लिंक खोलें। पूछे तो अपने Gmail से साइन इन करें।",
+      "नीला [[Make a copy]] बटन दबाएँ। आपकी कॉपी Google Sheets में खुलेगी और आपकी Google Drive में सेव हो जाएगी।",
+      "आपकी कॉपी सिर्फ़ आप देख सकते हैं। लिंक Sheets ऐप में खुले तो: [[⋮]] → [[Share & export]] → [[Make a copy]]।"]},
+     {"title": "हर टॉपिक पर निशान लगाएँ (Syllabus शीट)", "img": "sheet-syllabus", "icon": "check", "lines": [
+      "पीले खाने आपके लिए हैं। बाकी सब अपने-आप भरता है।",
+      "[[Status]] में टॉपिक शुरू करते ही [[Learning]] और पूरा होने पर [[Done]] चुनें।",
+      "[[Last studied]] में तारीख ऐसे लिखें: 2026-12-04। फिर [[Next revision]] बताता है कि दोबारा कब पढ़ना है।",
+      "किसी लाइन के अक्षर लाल हों तो उसे आज ही दोहराएँ। हरी लाइन मतलब पूरा हुआ।"]},
+     {"title": "अपनी प्रगति देखें (Start शीट)", "img": "sheet-start", "icon": "progress", "lines": [
+      "पीले खाने में अपनी परीक्षा की तारीख एक बार लिखें, जैसे 2026-12-27।",
+      "फिर [[Days left]], [[Syllabus done %]] और [[Revisions due today]] देखें।",
+      "रोज़ पढ़ाई के घंटे [[Daily log]] शीट में लिखें। [[Study days in the last 7]] में 6 का लक्ष्य रखें।"]},
+     {"title": "Final Stretch: आखिरी 90 दिन", "img": "sheet-final", "icon": "alert", "lines": [
+      "परीक्षा में 90 दिन या उससे कम बचे हों, तो आपकी किट में यह शीट होती है।",
+      "सबसे ऊपर [[Today's plan]] देखें। आज की लाइन पीली होती है।",
+      "ज़्यादा अंक वाले और आपके कमज़ोर टॉपिक पहले आते हैं। आप जैसे-जैसे निशान लगाते हैं, यह क्रम बदलता है।",
+      "प्लान के नीचे हर मॉक टेस्ट और उसकी गलतियाँ लिखें। आखिर में परीक्षा के दिन की चेकलिस्ट पर टिक लगाएँ।"]},
+     {"title": "आधिकारिक तारीखें (Dates शीट)", "img": "sheet-dates", "icon": "today", "lines": [
+      "आधिकारिक नोटिस की हर तारीख पीले खाने में लिखें।",
+      "[[Days left]] अपने-आप घटता है। 7 दिन या कम बचें तो लाल हो जाता है।"]}
+    ]},
+   {"id": "alerts", "app": true, "kind": "cards", "title": "फ़ोन कैलेंडर में परीक्षा की तारीखें, और Telegram अलर्ट",
+    "items": [
+     {"title": "परीक्षा की तारीखें फ़ोन कैलेंडर में डालें", "img": "art-calendar", "icon": "today", "lines": [
+      "हमारी भेजी कैलेंडर फ़ाइल दबाएँ। उसका नाम .ics पर खत्म होता है।",
+      "फ़ोन पूछे तो [[Add]] या [[Import]] दबाएँ। iPhone पर [[Add All]] दबाएँ।",
+      "हर आधिकारिक तारीख से 7 दिन पहले और 1 दिन पहले याद दिलाया जाएगा। रोज़ पढ़ाई का समय और रविवार की जाँच भी आती है।",
+      "कुछ नहीं हुआ? किसी भी कंप्यूटर पर calendar.google.com खोलें, [[Settings]] → [[Import & export]] में फ़ाइल चुनें और [[Import]] दबाएँ। उसी Gmail वाले फ़ोन पर भी दिखने लगेगा।"]},
+     {"title": "Telegram अलर्ट चैनल से जुड़ें", "img": "art-telegram", "icon": "bell", "lines": [
+      "हमारा भेजा चैनल लिंक खोलें: [channel link]।",
+      "[[Join]] दबाएँ। बस। कोई फ़ॉर्म नहीं भरना।",
+      "हर आधिकारिक तारीख से 7 दिन पहले, 1 दिन पहले और उसी दिन, आधिकारिक लिंक के साथ मैसेज आता है।",
+      "बंद करना हो तो चैनल खोलकर [[Leave channel]] दबाएँ। हम आपका फ़ोन नंबर कभी नहीं माँगते।"]}
+    ]},
+   {"id": "routine", "app": true, "kind": "cards", "title": "रोज़ 10 मिनट, और रविवार की जाँच",
+    "items": [
+     {"title": "हर दिन (10 मिनट)", "icon": "clock", "lines": [
+      "सुबह 2 मिनट: ऐप खोलें और {{nav_today}} देखें।",
+      "हर टॉपिक से पहले: {{timer_start}} दबाएँ।",
+      "पढ़ाई के बाद 3 मिनट: हर पूरे हुए टॉपिक और दोहराव पर टिक लगाएँ।",
+      "रात को 5 मिनट: Sheets किट हो तो [[Status]] और [[Last studied]] भरें। Telegram अलर्ट आया हो तो पढ़ें।"]},
+     {"title": "हर रविवार (15 मिनट)", "icon": "today", "lines": [
+      "{{nav_progress}} खोलें। जिस विषय का गोला सबसे छोटा है, उसे अगले हफ़्ते ज़्यादा समय दें।",
+      "असली परीक्षा के समय पर एक पूरा मॉक टेस्ट दें। अंक {{nav_mocks}} में जोड़ें।",
+      "{{backup}} दबाएँ और फ़ाइल WhatsApp पर खुद को भेज दें।",
+      "नई तारीखों के लिए आधिकारिक वेबसाइट देखें: {{nav_more}} → {{official}}।"]}
+    ]},
+   {"id": "faq", "app": true, "kind": "faq", "title": "अक्सर पूछे जाने वाले सवाल",
+    "items": [
+     {"title": "फ़ोन खो गया। क्या मेरी प्रगति भी चली गई?", "lines": [
+      "ऐप प्रगति सिर्फ़ फ़ोन में रखता है। WhatsApp या Drive में बैकअप फ़ाइल है तो कुछ नहीं खोया। अगला सवाल देखें।",
+      "बैकअप नहीं है तो नए फ़ोन पर फिर से शुरू करना होगा। Sheets किट सुरक्षित है: वह आपके Google अकाउंट में है।"]},
+     {"title": "नया फ़ोन लिया है। प्रगति उसमें कैसे लाएँ?", "lines": [
+      "पुराने फ़ोन में: {{nav_more}} → {{backup}}। फ़ाइल WhatsApp पर खुद को भेजें।",
+      "नए फ़ोन में: अपना ट्रैकर लिंक खोलें, फिर {{nav_more}} → {{restore}} दबाकर वह फ़ाइल चुनें।",
+      "उसी परीक्षा का बैकअप लें। दूसरी परीक्षा का बैकअप नहीं खुलता।"]},
+     {"title": "तारीख या बचे हुए दिन गलत दिख रहे हैं।", "lines": [
+      "पहले फ़ोन की तारीख देखें: [[Settings]] → [[Date & time]] → [[Automatic]] चालू करें। ऐप फ़ोन की तारीख ही लेता है।",
+      "परीक्षा की तारीखें सिर्फ़ आधिकारिक नोटिस से ली जाती हैं। आधिकारिक वेबसाइट पर तारीख अलग हो तो [support contact] पर बताएँ।"]},
+     {"title": "परीक्षा आगे खिसक गई। अब क्या करें?", "lines": [
+      "आधिकारिक नोटिस आते ही हम तारीखें बदल देते हैं। इंटरनेट चालू करके ऐप खोलें, बंद करें और फिर से खोलें।",
+      "Sheets किट: Start और Final Stretch शीट में तारीख वाले पीले खाने में नई तारीख लिखें। मिले हुए ज़्यादा दिन दोहराने और मॉक टेस्ट में लगाएँ।",
+      "कैलेंडर: पुराना इवेंट अपने कैलेंडर ऐप में बदलें, या मिटा दें।"]},
+     {"title": "क्या बिना इंटरनेट के चलता है?", "lines": [
+      "हाँ। एक बार इंटरनेट के साथ खोल लें। उसके बाद बिना इंटरनेट के पूरा चलता है।",
+      "Telegram अलर्ट और Google Sheets किट के लिए इंटरनेट चाहिए। Sheets ऐप में [[Make available offline]] चालू करें, तो बिना इंटरनेट भी आपकी किट खुलेगी।"]},
+     {"title": "मेरी प्रगति कौन देख सकता है?", "lines": [
+      "सिर्फ़ आप। न अकाउंट, न ट्रैकिंग। प्रगति आपके फ़ोन में ही रहती है।",
+      "आपकी Sheets कॉपी आपकी अपनी Google Drive में है। हम उसे नहीं देख सकते।",
+      "ध्यान दें: Chrome में [[Clear browsing data]] से साइट का डेटा मिटाया तो ऐप की प्रगति भी मिट जाएगी। पहले बैकअप ले लें।"]}
+    ]},
+   {"id": "help", "app": true, "kind": "cards", "title": "मदद चाहिए?",
+    "items": [
+     {"title": "हमें लिखें", "img": "help", "icon": "book", "lines": [
+      "[support contact]",
+      "अपनी परीक्षा का नाम बताएँ और दिक्कत का स्क्रीनशॉट भेजें।"]},
+     {"title": "यह गाइड ऐप में भी है", "icon": "more", "pdf": true, "lines": [
+      "{{nav_more}} → {{help_btn}}।"]}
+    ]}
+  ]
+ }
+}

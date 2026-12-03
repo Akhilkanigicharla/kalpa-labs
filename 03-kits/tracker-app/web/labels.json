@@ -119,7 +119,10 @@
   "timer_done": "{n} minutes studied. Take a 5-minute break.",
   "timer_run": "Studying: {topic}",
   "timer_label": "Time left",
-  "later": "{n} more revisions are kept for the next days, so today stays light."
+  "later": "{n} more revisions are kept for the next days, so today stays light.",
+  "help_btn": "How to use this app",
+  "help_back": "Back",
+  "help_err": "Could not open the guide. Check your internet once and try again."
  },
  "te": {
   "lang_name": "తెలుగు",
@@ -241,7 +244,10 @@
   "timer_done": "{n} నిమిషాలు చదివారు. 5 నిమిషాలు విరామం తీసుకోండి.",
   "timer_run": "చదువుతున్నది: {topic}",
   "timer_label": "మిగిలిన సమయం",
-  "later": "ఇంకా {n} రివిజన్లు తర్వాతి రోజులకు ఉంచాం, ఈరోజు పని తేలికగా ఉండేలా."
+  "later": "ఇంకా {n} రివిజన్లు తర్వాతి రోజులకు ఉంచాం, ఈరోజు పని తేలికగా ఉండేలా.",
+  "help_btn": "ఈ యాప్ ఎలా వాడాలి",
+  "help_back": "వెనక్కి",
+  "help_err": "గైడ్ తెరవలేకపోయాం. ఒక్కసారి ఇంటర్నెట్ ఆన్ చేసి మళ్లీ ప్రయత్నించండి."
  },
  "hi": {
   "lang_name": "हिन्दी",
@@ -363,6 +369,9 @@
   "timer_done": "{n} मिनट पढ़ाई हुई। 5 मिनट का आराम लें।",
   "timer_run": "पढ़ रहे हैं: {topic}",
   "timer_label": "बचा समय",
-  "later": "{n} और दोहराव अगले दिनों के लिए रखे हैं, ताकि आज का काम हल्का रहे।"
+  "later": "{n} और दोहराव अगले दिनों के लिए रखे हैं, ताकि आज का काम हल्का रहे।",
+  "help_btn": "यह ऐप कैसे चलाएँ",
+  "help_back": "पीछे",
+  "help_err": "गाइड नहीं खुली। एक बार इंटरनेट चालू करके फिर कोशिश करें।"
  }
 }

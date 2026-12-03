@@ -8,7 +8,7 @@ Reads (read-only):
   ../engine/exams/*.yaml      the engine kits; richer syllabus with Telugu topic names and CONFIRMED dates.
                               Same exam in both (tgpsc-group2 = tgpsc-group-2): the YAML syllabus wins, the JSON id stays.
                               YAML-only exams (gate-2027-cs) get their own app.
-Writes dist/<id>/ = web/* + tokens.css + kit.json + manifest.webmanifest (+ sw.js with a content-hash version),
+Writes dist/<id>/ = web/* + tokens.css + kit.json + manifest.webmanifest + manual.json (+ sw.js with a content-hash version),
 plus dist/index.html (pick your exam), dist/404.html and dist/_headers for the host.
 Only dates with an official https source reach the app; nothing is guessed. No network.
 
@@ -21,6 +21,7 @@ KITS = HERE.parent
 WEB = HERE / "web"
 DIST = HERE / "dist"
 TOKENS = KITS.parent / "00-hq" / "design" / "tokens.css"
+MANUAL = KITS / "manual" / "content.json"     # A369 how-to-use manual (one source for the app screen and the PDFs)
 sys.path.insert(0, str(KITS / "engine"))
 import kit_engine as ke  # noqa: E402  (engine loader + validator, unchanged)
 
@@ -125,6 +126,9 @@ def build_one(k, out):
     (o / "index.html").write_text(page, encoding="utf-8")
     (o / "kit.json").write_text(json.dumps(kit_json(k), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (o / "manifest.webmanifest").write_text(json.dumps(manifest(k), ensure_ascii=False, indent=1), encoding="utf-8")
+    man = json.loads(MANUAL.read_text(encoding="utf-8"))   # A369 "How to use" screen: the manual's app sections, offline
+    (o / "manual.json").write_text(json.dumps({l: {**m, "sections": [x for x in m["sections"] if x.get("app")]} for l, m in man.items()},
+                                              ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     hsh = hashlib.sha1(b"".join(p.read_bytes() for p in sorted(o.rglob("*")) if p.is_file() and p.name != "sw.js")).hexdigest()[:12]
     sw = o / "sw.js"; sw.write_text(sw.read_text(encoding="utf-8").replace("__VERSION__", hsh), encoding="utf-8")
     return o

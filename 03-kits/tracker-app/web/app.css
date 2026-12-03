@@ -146,6 +146,29 @@ main{max-width:640px;margin:0 auto;padding:16px 16px 0;outline:none}
 .dates b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .foot{font-size:13px;color:var(--muted);text-align:center;padding:8px 0}
 
+/* how to use (A369) */
+.help-btn{justify-content:flex-start;gap:12px}
+.help-btn svg{color:var(--world)}
+.man .back{align-self:flex-start;min-height:48px;padding:8px 16px 8px 10px}
+.man h3{display:flex;align-items:center;gap:10px;font-size:21px}
+.sn{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--world);color:var(--accent-fg);font:700 16px/1 var(--f-body)}
+.man p{font-size:16px}
+.man-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.man-list li{display:flex;gap:12px;align-items:flex-start}
+.man-list .tb{gap:4px}
+.man-list .tb b{font-size:17px}
+.mi{flex:none;width:40px;height:40px;border-radius:var(--r-m);display:grid;place-items:center;background:color-mix(in srgb,var(--world) 12%,var(--panel));color:var(--world)}
+.mi svg{width:22px;height:22px}
+.steps-n{counter-reset:n}
+.steps-n li::before{counter-increment:n;content:counter(n);flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--hero);color:var(--gold);font:700 20px/1 var(--f-body)}
+.steps-n .mi{display:none}
+.ui{font-weight:700;color:var(--accent)}
+.qa{border-top:1px solid var(--rule)}
+.qa summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:10px 0;font-weight:600;cursor:pointer}
+.qa summary::-webkit-details-marker{display:none}
+.qa[open] .chev{transform:rotate(180deg)}
+.qa p{padding:0 0 12px}
+
 /* bottom tabs */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--panel);box-shadow:0 -1px 0 var(--rule);padding-bottom:env(safe-area-inset-bottom,0px)}
 .tabs-in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}

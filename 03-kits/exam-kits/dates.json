@@ -1,10 +1,130 @@
 [
  {
+  "exam": "ibps-rrb-clerk",
+  "name": "IBPS RRB Clerk (Office Assistant)",
+  "event": "Exam: prelims day 1 of 3 (tentative)",
+  "date": "2026-12-06",
+  "source": "https://www.ibps.in/wp-content/uploads/IBPS_CALENDAR_2026-27_final.pdf",
+  "checked": "2026-12-04"
+ },
+ {
+  "exam": "tg-tet",
+  "name": "TG TET January 2027",
+  "event": "Last date to apply and pay fee",
+  "date": "2026-12-10",
+  "source": "https://tgtet.aptonline.in/Documents/TGTET-Janury-2027-Notificaiton.pdf",
+  "checked": "2026-12-04"
+ },
+ {
+  "exam": "ctet",
+  "name": "CTET (22nd edition)",
+  "event": "Exam day 1 of 2",
+  "date": "2026-12-12",
+  "source": "https://cdnbbsr.s3waas.gov.in/s3443dec3062d0286986e21dc0631734c9/uploads/2026/09/20260914325514446.pdf",
+  "checked": "2026-12-04"
+ },
+ {
+  "exam": "ibps-rrb-clerk",
+  "name": "IBPS RRB Clerk (Office Assistant)",
+  "event": "Exam: prelims day 2 of 3 (tentative)",
+  "date": "2026-12-12",
+  "source": "https://www.ibps.in/wp-content/uploads/IBPS_CALENDAR_2026-27_final.pdf",
+  "checked": "2026-12-04"
+ },
+ {
+  "exam": "ctet",
+  "name": "CTET (22nd edition)",
+  "event": "Exam day 2 of 2",
+  "date": "2026-12-13",
+  "source": "https://cdnbbsr.s3waas.gov.in/s3443dec3062d0286986e21dc0631734c9/uploads/2026/09/20260914325514446.pdf",
+  "checked": "2026-12-04"
+ },
+ {
+  "exam": "ibps-rrb-clerk",
+  "name": "IBPS RRB Clerk (Office Assistant)",
+  "event": "Exam: prelims day 3 of 3 (tentative)",
+  "date": "2026-12-13",
+  "source": "https://www.ibps.in/wp-content/uploads/IBPS_CALENDAR_2026-27_final.pdf",
+  "checked": "2026-12-04"
+ },
+ {
+  "exam": "ibps-rrb-po",
+  "name": "IBPS RRB PO (Officer Scale I)",
+  "event": "Exam: mains (tentative)",
+  "date": "2026-12-20",
+  "source": "https://www.ibps.in/wp-content/uploads/IBPS_CALENDAR_2026-27_final.pdf",
+  "checked": "2026-12-04"
+ },
+ {
+  "exam": "tslprb-constable",
+  "name": "TSLPRB Police Constable",
+  "event": "Exam: preliminary written test (tentative, forenoon)",
+  "date": "2026-12-20",
+  "source": "https://www.tgprb.in/SI_PC_2026/Press%20Note%20dated%2017-09-2026.pdf",
+  "checked": "2026-12-04"
+ },
+ {
+  "exam": "ibps-clerk",
+  "name": "IBPS Clerk (CSA-XVI)",
+  "event": "Exam: mains (tentative)",
+  "date": "2026-12-27",
+  "source": "https://www.ibps.in/wp-content/uploads/IBPS_CALENDAR_2026-27_final.pdf",
+  "checked": "2026-12-04"
+ },
+ {
+  "exam": "tg-tet",
+  "name": "TG TET January 2027",
+  "event": "Hall tickets from",
+  "date": "2026-12-28",
+  "source": "https://tgtet.aptonline.in/Documents/TGTET-Janury-2027-Notificaiton.pdf",
+  "checked": "2026-12-04"
+ },
+ {
+  "exam": "ssc-chsl",
+  "name": "SSC CHSL 2026",
+  "event": "Tier-I exam window ends",
+  "date": "2026-12-31",
+  "source": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_01102026.pdf",
+  "checked": "2026-12-04"
+ },
+ {
+  "exam": "tg-tet",
+  "name": "TG TET January 2027",
+  "event": "Exam window opens (CBT, 3 to 15 Jan)",
+  "date": "2027-01-03",
+  "source": "https://tgtet.aptonline.in/Documents/TGTET-Janury-2027-Notificaiton.pdf",
+  "checked": "2026-12-04"
+ },
+ {
+  "exam": "tg-tet",
+  "name": "TG TET January 2027",
+  "event": "Exam window closes",
+  "date": "2027-01-15",
+  "source": "https://tgtet.aptonline.in/Documents/TGTET-Janury-2027-Notificaiton.pdf",
+  "checked": "2026-12-04"
+ },
+ {
+  "exam": "ibps-rrb-clerk",
+  "name": "IBPS RRB Clerk (Office Assistant)",
+  "event": "Exam: mains (tentative)",
+  "date": "2027-01-30",
+  "source": "https://www.ibps.in/wp-content/uploads/IBPS_CALENDAR_2026-27_final.pdf",
+  "checked": "2026-12-04"
+ },
+ {
   "exam": "gate-2027",
   "name": "GATE 2027",
   "event": "Exam weekend 1 of 3",
   "date": "2027-02-06",
   "source": "https://gate2027.iitm.ac.in/important_dates",
+  "checked": "2026-12-04"
+ },
+ {
+  "exam": "tg-tet",
+  "name": "TG TET January 2027",
+  "event": "Results (declared between 8 and 12 Feb)",
+  "date": "2027-02-08",
+  "source": "https://tgtet.aptonline.in/Documents/TGTET-Janury-2027-Notificaiton.pdf",
   "checked": "2026-12-04"
  },
  {

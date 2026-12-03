@@ -219,9 +219,32 @@ def build(tier, out, pinned=None):
     if tier != "pro":  # Lite/Kit: keep the dates + syllabus sources, drop the weight table (a Pro feature)
         for rr in range(5, 17):
             for c in "ABCDE": so[f"{c}{rr}"] = None; so[f"{c}{rr}"].fill = PatternFill()
+    if tier != "lite":
+        final_stretch(wb, tier, pinned, T)
     wb.properties.title = f"GATE 2027 CS Tracker ({tier})"; wb.properties.creator = "Kalpa Labs"
     pathlib.Path(out).parent.mkdir(parents=True, exist_ok=True); wb.save(out)
     return out
+
+
+# Exam-hall rules from the official GATE 2027 FAQ (gate2027.iitm.ac.in/faqs, checked 4 Dec 2026).
+GATE_DAY = [
+    ("Exam week", "City slip: 4 Jan 2027 (official dates page). Your one session is on the admit card. Practise on the official mock: gate2027.iitm.ac.in/mock_test_links.", "సెషన్"),
+    ("Exam day", "NOT allowed inside: mobile, physical calculator, wallet, any watch, smart devices, books, papers, pen or pencil pouches.", "అనుమతి లేనివి"),
+    ("In the hall", "You get one scribble pad at a time (return it at the end) and an on-screen virtual scientific calculator.", "స్క్రిబుల్ ప్యాడ్"),
+]
+
+
+def final_stretch(wb, tier, pinned, T):
+    """A365: the exam-kits engine's Final Stretch sheet, when GATE is 0-90 days away (weights from SUBJECTS, Pro confidence)."""
+    import sys
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "exam-kits"))
+    import build as E
+    today = pinned or dt.date.today()
+    items, r = [], 5
+    for subj, marks, topics in SUBJECTS:
+        for t in topics:
+            items.append((t, round(sum(marks) / 3 / len(topics), 2), f"Syllabus!C{r}", f"Syllabus!I{r}" if tier == "pro" else None)); r += 1
+    return E.final_stretch(wb, "GATE 2027 CS", E.exam_date("gate-2027", today), today, items, T, True, GATE_DAY)
 
 
 FILES = {"lite": "Kalpa-GATE-2027-CS-Lite.xlsx", "kit": "Kalpa-GATE-2027-CS-Kit.xlsx", "pro": "Kalpa-GATE-2027-CS-Pro.xlsx"}

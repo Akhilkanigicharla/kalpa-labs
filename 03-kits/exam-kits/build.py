@@ -153,6 +153,12 @@ def build(exam, out, pinned=None):
         d = dt_.cell(row=r, column=4, value=exam["official_url"]); d.fill = INPUT; d.border = BOX
     dt_.conditional_formatting.add("A5:D12", FormulaRule(formula=[f'AND(ISNUMBER($C5),$C5<=7)'], font=Font(color=BAD, bold=True)))
 
+    # Final Stretch (A365): only when the exam is 0-90 days away
+    day = pinned or dt.date.today()
+    on = dt.date.fromisoformat(exam["exam_date"]) if exam.get("exam_date") else exam_date(exam["id"], day)
+    sec = {(p["name"], s["name"]): round(N(s.get("marks")) / len(s["topics"]), 2) or 1 for p in exam["papers"] for s in p["sections"]}
+    final_stretch(wb, exam["name"], on, day, [(t, sec[(p, s)], f"Syllabus!D{first + i}", None) for i, (p, s, t) in enumerate(rows)], T, te)
+
     # Sources
     resources_sheet(wb, exam)
     text_sheet(wb, "Exam day", "The last 7 days and the exam itself, step by step.", EXAM_DAY, ("When", "Do this"))
@@ -241,6 +247,142 @@ def resources_sheet(wb, exam):
                  "Revise: red rows in Syllabus are due today. Exam day sheet tells you the last 7 days."):
         ws.cell(row=r, column=1, value="•"); ws.cell(row=r, column=2, value=line).alignment = Alignment(wrap_text=True); r += 1
     return ws
+
+
+def N(v):
+    return v if isinstance(v, (int, float)) else 0
+
+
+STRETCH = 90  # days before the exam when the Final Stretch sheet appears
+# Telugu labels in the C64 style ("English / తెలుగు"). A365, written by Claude 4 Dec 2026: Akhil to read once.
+FS = {"title": ("Final Stretch", "చివరి దశ"), "date": ("Exam date (change it to the date on your admit card)", "పరీక్ష తేదీ"),
+      "left": ("Days left", "మిగిలిన రోజులు"), "today": ("Today's plan", "ఈరోజు ప్లాన్"),
+      "plan": ("Day-by-day plan: weak and high-weight topics first", "రోజువారీ ప్లాన్: బలహీన, ఎక్కువ మార్కుల టాపిక్‌లు ముందు"),
+      "mocks": ("Mock tests: write every mistake against its topic", "మాక్ టెస్టులు: ప్రతి తప్పును దాని టాపిక్‌తో రాయండి"),
+      "check": ("Exam week and exam day checklist", "పరీక్ష వారం, పరీక్ష రోజు చెక్‌లిస్ట్"),
+      "rank": ("Priority now (updates as you mark topics)", "ఇప్పటి ప్రాధాన్యత"),
+      "over": ("Exam over: check the answer key and result dates", "పరీక్ష అయిపోయింది"),
+      "examday": ("EXAM DAY: follow the checklist below", "పరీక్ష రోజు"),
+      "light": ("Light revision only: your Notes and red rows, sleep early", "తేలికపాటి రివిజన్ మాత్రమే"),
+      "mixed": ("Mixed practice: previous papers + fix last mock's mistakes", "మిశ్రమ ప్రాక్టీస్"),
+      "mock": ("Mock", "మాక్")}
+CHECKLIST = [
+    ("7 days before", "Download the admit card from the official site. Check name, photo, centre, session and reporting time. Print 2 copies.", "అడ్మిట్ కార్డు"),
+    ("7 days before", "Visit or map the centre. Plan to arrive well before the reporting time printed on the admit card.", "పరీక్ష కేంద్రం"),
+    ("3 days before", "No new topics. Revise Notes and red rows. One full mock at the real exam time.", "కొత్త టాపిక్‌లు వద్దు"),
+    ("Night before", "Bag: admit card, the ORIGINAL photo ID named in your application, only the items the admit card allows.", "ఒరిజినల్ ఫోటో ఐడీ"),
+    ("Exam day", "Reach before the reporting time. Phone, watch and any electronics stay outside. Read the instructions before you start.", "రిపోర్టింగ్ సమయం"),
+]
+
+
+def exam_date(exam_id, today, path=None):
+    """Next official exam date for a kit: rows in dates.json whose event starts with 'Exam'. None if none is left."""
+    rows = json.loads(pathlib.Path(path or HERE / "dates.json").read_text(encoding="utf-8"))
+    return min((d for r in rows if r["exam"] == exam_id and r["event"].startswith("Exam")
+                for d in [dt.date.fromisoformat(r["date"])] if d >= today), default=None)
+
+
+def final_stretch(wb, name, on, today, items, T, te=True, extra=()):
+    """A365 'Final Stretch' sheet when 0 <= days to `on` <= 90. items = (topic, weight, status cell, confidence cell or None).
+    Priority = weight x weakness (Not started 3, Learning 2, Done 0.5; confidence 1-5 overrides when typed), worked out live with
+    LARGE/INDEX/MATCH so it re-orders as the student marks topics. Returns the sheet or None."""
+    if on is None or not 0 <= (on - today).days <= STRETCH:
+        return None
+    L = (lambda k: f"{FS[k][0]} / {FS[k][1]}") if te else (lambda k: FS[k][0])
+    days, n = (on - today).days, len(items)
+    ws = wb.create_sheet("Final Stretch", 1)
+    head(ws, f"{L('title')} · {name}", f"Built {today:%d %b %Y} for the exam on {on:%d %b %Y}. Yellow cells are yours. Topic order follows marks and your Status.", 11)
+    for c, w in zip("ABCDEFGHIJKLMN", (14, 10, 40, 40, 9, 9, 9, 10, 10, 9, 30, 3, 5, 44)):
+        ws.column_dimensions[c].width = w
+    ws["A4"], ws["B4"] = L("date"), on; ws["B4"].fill = INPUT; ws["B4"].number_format = "dd-mmm-yyyy"
+    ws["A5"], ws["B5"] = L("left"), f'=IF({T}>B4,"{L("over")}",B4-{T})'
+    ws["B5"].font = Font(bold=True, size=14, color=BAD)
+    # helper block (hidden columns O:R): topic, weight, live status, priority score; then the live rank list in M:N
+    h0, h1 = 9, 8 + n
+    for i, (topic, w, st, cf) in enumerate(items):
+        r = h0 + i
+        weak = f'IF({st}="Learning",2,3)' if not cf else f'IF(N({cf})>0,6-N({cf}),IF({st}="Learning",2,3))'
+        ws.cell(row=r, column=15, value=topic); ws.cell(row=r, column=16, value=w); ws.cell(row=r, column=17, value=f"={st}")
+        ws.cell(row=r, column=18, value=f'=P{r}*IF(Q{r}="Done",0.5,{weak})+{(n - i) / 1e6}')
+        ws.cell(row=r, column=13, value=i + 1)
+        ws.cell(row=r, column=14, value=f"=INDEX($O${h0}:$O${h1},MATCH(LARGE($R${h0}:$R${h1},M{r}),$R${h0}:$R${h1},0))")
+    for c in "OPQR":
+        ws.column_dimensions[c].hidden = True
+    cols_at(ws, 8, 13, ["Rank", L("rank")])
+    # day-by-day plan
+    cols_at(ws, 8, 1, ["Date", L("left"), L("plan"), "Revise (1-3-7 days)", L("mock"), "Done ✓"])
+    reserve = 2 if days >= 7 else 0
+    study = [d for d in range(days + 1) if days - d > reserve]
+    per = min(3, -(-n // len(study))) if study and n else 0
+    mocks = [d for d in range(days + 1) if (days - d >= 21 and (days - d) % 7 == 0) or (3 <= days - d < 21 and (days - d) % 3 == 0)]
+    if not mocks and days >= 1:
+        mocks = [0 if days < 3 else days - 3]
+    k, slots = 0, {}
+    for d in range(days + 1):
+        r, left = h0 + d, days - d
+        ws.cell(row=r, column=1, value=today + dt.timedelta(days=d)).number_format = "ddd dd-mmm"
+        ws.cell(row=r, column=2, value=left)
+        if left == 0:
+            txt = L("examday")
+        elif d in study and k < n:
+            slots[d] = [h0 + j for j in range(k, min(k + per, n))]; k += per
+            txt = "=" + '&" · "&'.join(f"N{x}" for x in slots[d])
+        else:
+            txt = L("light") if left <= reserve else L("mixed")
+        ws.cell(row=r, column=3, value=txt)
+        back = [f'"R{g}: "&C{r - g}' for g in (1, 3, 7) if d - g in slots and left > 0]
+        ws.cell(row=r, column=4, value="=" + '&" | "&'.join(back) if back else "")
+        ws.cell(row=r, column=5, value=FS["mock"][0] if d in mocks else "")
+        ws.cell(row=r, column=6).fill = INPUT
+        for c in range(1, 7):
+            ws.cell(row=r, column=c).border = BOX; ws.cell(row=r, column=c).alignment = Alignment(wrap_text=True, vertical="top")
+    last = h0 + days
+    ws["A6"] = L("today")
+    ws["B6"] = f'=IFERROR(INDEX(C{h0}:C{last},MATCH({T},A{h0}:A{last},0)),"")'
+    ws.merge_cells("B6:D6"); ws["B6"].alignment = Alignment(wrap_text=True)
+    for r in (4, 5, 6):
+        ws.cell(row=r, column=1).font = Font(bold=True, color=INK)
+    ws.conditional_formatting.add(f"A{h0}:F{last}", FormulaRule(formula=[f"$A{h0}={T}"], fill=PatternFill("solid", fgColor="FCE7B2")))
+    if k < n:
+        ws.cell(row=last + 1, column=3, value=f"Topics ranked {k + 1}-{n}: revise from your Notes only; there are not enough days for all of them.").font = Font(size=9, color=MUTED)
+    # mock schedule + analysis
+    m0 = last + 3
+    ws.cell(row=m0, column=1, value=L("mocks")).font = Font(bold=True, color=HERO, size=12)
+    names = ["Date", "Mock name", "Score", "Max", "Score %", "Attempted", "Correct", "Accuracy %", "Time used (min)", "Mistakes", "Mistake topic"]
+    cols_at(ws, m0 + 1, 1, names)
+    dv = DataValidation(type="list", formula1=f"$O${h0}:$O${h1}", allow_blank=True); ws.add_data_validation(dv)
+    for j, d in enumerate(mocks + [None] * 4):
+        r = m0 + 2 + j
+        for c in range(1, 12):
+            ws.cell(row=r, column=c).border = BOX
+            if c not in (5, 8):
+                ws.cell(row=r, column=c).fill = INPUT
+        if d is not None:
+            ws.cell(row=r, column=1, value=today + dt.timedelta(days=d))
+        ws.cell(row=r, column=1).number_format = "dd-mmm"
+        ws.cell(row=r, column=5, value=f'=IF(OR(C{r}="",N(D{r})=0),"",ROUND(C{r}/D{r}*100,1))')
+        ws.cell(row=r, column=8, value=f'=IF(N(F{r})=0,"",ROUND(G{r}/F{r}*100,1))')
+        dv.add(f"K{r}")
+    # checklist
+    c0 = m0 + 2 + len(mocks) + 4 + 1
+    ws.cell(row=c0, column=1, value=L("check")).font = Font(bold=True, color=HERO, size=12)
+    cols_at(ws, c0 + 1, 1, ["When", "", "Do this", "", "", "Done ✓"])
+    for j, (when, what, tel) in enumerate(list(CHECKLIST) + list(extra)):
+        r = c0 + 2 + j
+        ws.cell(row=r, column=1, value=when).font = Font(bold=True, color=INK)
+        ws.cell(row=r, column=3, value=what + (f" ({tel})" if te and tel else "")).alignment = Alignment(wrap_text=True, vertical="top")
+        ws.merge_cells(start_row=r, start_column=3, end_row=r, end_column=5); ws.row_dimensions[r].height = 32
+        ws.cell(row=r, column=6).fill = INPUT
+        for c in (1, 3, 6):
+            ws.cell(row=r, column=c).border = BOX
+    ws.freeze_panes = "A9"
+    return ws
+
+
+def cols_at(ws, row, col, names):
+    for i, nme in enumerate(names):
+        c = ws.cell(row=row, column=col + i, value=nme)
+        c.font = Font(bold=True, color=INK); c.fill = BAND; c.border = BOX; c.alignment = Alignment(wrap_text=True, vertical="center")
 
 
 def filename(exam):

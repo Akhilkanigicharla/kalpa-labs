@@ -9,7 +9,8 @@ sys.path.insert(0, str(HERE))
 import build as B  # noqa: E402
 
 TODAY = dt.date(2026, 11, 6)
-PORTABLE = {"IF", "MAX", "MIN", "N", "CHOOSE", "COUNTA", "COUNTIF", "COUNTIFS", "COUNT", "ROUND", "OR", "AND", "DATE", "TODAY", "ISNUMBER", "HYPERLINK"}
+PORTABLE = {"IF", "MAX", "MIN", "N", "CHOOSE", "COUNTA", "COUNTIF", "COUNTIFS", "COUNT", "ROUND", "OR", "AND", "DATE", "TODAY", "ISNUMBER", "HYPERLINK",
+            "INDEX", "MATCH", "LARGE", "IFERROR"}  # A365 Final Stretch: all four work in Google Sheets and LibreOffice
 fails = []
 
 
@@ -109,6 +110,74 @@ with tempfile.TemporaryDirectory() as tmp:
                     if isinstance(c.value, str) and c.value.startswith("#"):
                         check(False, f"{eid}: error {c.value} in {ws.title}!{c.coordinate}")
         print(f"{eid}: {n} topics checked")
+
+# A365 Final Stretch, started with GATE 2027 (first exam day 6 Feb 2027 in dates.json), at pinned build dates
+sys.path.insert(0, str(HERE.parent / "gate-2027"))
+import build_kit as G  # noqa: E402
+GATE = dt.date(2027, 2, 6)
+check(B.exam_date("gate-2027", dt.date(2026, 12, 4)) == GATE, "exam_date: GATE should be 6 Feb 2027")
+check(B.exam_date("gate-2027", dt.date(2027, 2, 7)) == dt.date(2027, 2, 13), "exam_date: next weekend after 6 Feb")
+check(B.exam_date("gate-2027", dt.date(2027, 2, 21)) is None, "exam_date: nothing left after the last weekend")
+check(B.exam_date("ssc-chsl", dt.date(2026, 12, 4)) is None, "exam_date: only events starting with 'Exam' count")
+
+
+def find(ws, text):
+    return next((c for row in ws.iter_rows() for c in row if isinstance(c.value, str) and c.value.startswith(text)), None)
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    for days, want in ((120, False), (90, True), (30, True), (7, True), (0, True), (None, False)):
+        today = GATE - dt.timedelta(days=days) if days is not None else dt.date(2027, 2, 21)  # None: day after the last exam weekend
+        for tier in ("lite", "kit", "pro"):
+            wb = load_workbook(G.build(tier, pathlib.Path(tmp) / f"g{days or 0}{tier}.xlsx", today))
+            has = "Final Stretch" in wb.sheetnames
+            check(has == (want and tier != "lite"), f"GATE {tier} at {days} days: Final Stretch {'missing' if want else 'should not be there'}")
+        if not want:
+            continue
+        ws = wb["Final Stretch"]
+        check(wb.sheetnames.index("Final Stretch") == 1, "Final Stretch should sit right after Start")
+        check(ws["B4"].value.date() == GATE and ws["A9"].value.date() == today, f"{days} days: exam date / first plan day")
+        check(str(ws.cell(row=9 + days, column=3).value).startswith("EXAM DAY"), f"{days} days: last plan row must be exam day")
+        check(ws.cell(row=10 + days, column=1).value is None, f"{days} days: plan runs past exam day")
+        check("పరీక్ష తేదీ" in ws["A4"].value and "మిగిలిన రోజులు" in ws["A5"].value, f"{days} days: Telugu labels missing")
+        check(find(ws, "Score %") and find(ws, "Accuracy %") and find(ws, "Mistake topic"), f"{days} days: mock analysis columns missing")
+        check(find(ws, "Download the admit card") and find(ws, "NOT allowed inside"), f"{days} days: checklist rows missing")
+        mocks = [ws.cell(row=9 + d, column=5).value for d in range(days + 1)]
+        check(days == 0 or "Mock" in mocks, f"{days} days: no mock scheduled")
+        if days == 7:
+            check(all(str(ws.cell(row=r, column=3).value).startswith("Light revision") for r in (14, 15)), "7 days: last 2 days before exam are light revision")
+            check(str(ws["D16"].value or "") == "" and "R1:" in str(ws["D11"].value), "7 days: 1-3-7 revision references")
+        if days == 30:
+            sy, top = wb["Syllabus"], {}
+            for r in range(5, 5 + 65):
+                top[sy[f"B{r}"].value] = r
+            sy[f"C{top['Verbal aptitude']}"] = "Done"                                  # strongest weight, now done → drops
+            sy[f"I{top['Turing machines and undecidability']}"] = 1                   # low confidence → above its peers
+            m = find(ws, "Score %").row + 1
+            ws[f"C{m}"], ws[f"D{m}"], ws[f"F{m}"], ws[f"G{m}"] = 60, 100, 50, 40
+            src = pathlib.Path(tmp) / "g30pro-filled.xlsx"; wb.save(src)
+            v = recalc(src, tmp)["Final Stretch"]
+            rank = [v.cell(row=r, column=14).value for r in range(9, 9 + 65)]
+            check(v["B5"].value == 30, f"GATE 30 days: days left {v['B5'].value}")
+            check(rank[0] == "Quantitative aptitude" and rank[-1] == "Verbal aptitude", f"GATE weak-first rank: {rank[:2]} … {rank[-1]}")
+            check(rank.index("Turing machines and undecidability") < rank.index("Regular expressions and finite automata"), "confidence 1 should rank higher")
+            check(v["B6"].value and v["B6"].value == v["C9"].value, f"today's plan {v['B6'].value!r}")
+            check(v[f"E{m}"].value == 60 and v[f"H{m}"].value == 80, f"mock % / accuracy {v[f'E{m}'].value} {v[f'H{m}'].value}")
+            for row in v.iter_rows():
+                for c in row:
+                    if isinstance(c.value, str) and c.value.startswith("#"):
+                        check(False, f"GATE Final Stretch error {c.value} at {c.coordinate}")
+    # exam over: a sheet built earlier shows "Exam over" once TODAY() passes the exam
+    from openpyxl import Workbook
+    wb = Workbook(); wb.active.title = "Start"; s2 = wb.create_sheet("Syllabus")
+    for r in range(5, 9):
+        s2[f"D{r}"] = "Not started"
+    B.final_stretch(wb, "Test", GATE, GATE - dt.timedelta(days=3), [(f"T{r}", 1, f"Syllabus!D{r}", None) for r in range(5, 9)], "DATE(2027,2,8)")
+    src = pathlib.Path(tmp) / "over.xlsx"; wb.save(src)
+    v = recalc(src, tmp)["Final Stretch"]
+    check(str(v["B5"].value).startswith("Exam over"), f"after the exam B5 should say Exam over, got {v['B5'].value!r}")
+    check(not v["B6"].value, "after the exam there is no plan for today")
+    print("Final Stretch: GATE 120/90/30/7/0/passed checked")
 
 print("FAIL\n" + "\n".join(fails) if fails else f"PASS: {len(exams)} kits")
 sys.exit(1 if fails else 0)

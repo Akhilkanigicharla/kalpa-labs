@@ -339,5 +339,22 @@
       "00-hq/tools/eng_check.py"
     ],
     "output": "00-hq/knowledge/K197.md"
+  },
+  {
+    "id": "K209",
+    "world": "b4",
+    "owner": "Quill",
+    "title": "A299 prep: free launch sites for Tab Lifeboat (one row per site)",
+    "read": [
+      "00-hq/ROADMAP.md",
+      "04-extensions/store/listing.md"
+    ],
+    "context_chars": 6000,
+    "details": "List 12 free sites where a new Chrome extension or small web app can be listed (for example Product Hunt, Hacker News Show HN, AlternativeTo, BetaList, Indie Hackers, SaaSHub, Uneed, Peerlist, DevHunt, Microlaunch, Fazier, TinyLaunch). One numbered row per site: site URL, is listing free (yes/no + the page that says so), any rule about self-promotion or a waiting queue, what fields the listing form asks for, and a 1-sentence listing text for Tab Lifeboat written from 04-extensions/store/listing.md (no claims that are not in that file). Mark anything you could not see on the site's own page as UNVERIFIED. No sign-ups, no posting.",
+    "min_items": 12,
+    "status": "todo",
+    "priority": "P2",
+    "created": "2026-12-03T14:50:00Z",
+    "output": "00-hq/knowledge/K209.md"
   }
 ]

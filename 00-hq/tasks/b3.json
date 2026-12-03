@@ -353,5 +353,21 @@
   "created": "2026-11-27T16:55:00Z",
   "updated": "2026-11-27T16:55:00Z",
   "output": "00-hq/knowledge/K189.md"
+ },
+ {
+  "id": "K210",
+  "world": "b3",
+  "owner": "Quill",
+  "title": "A161 prep (retry of K187): official facts for IBPS RRB PO + Clerk only",
+  "read": [
+   "00-hq/ROADMAP.md"
+  ],
+  "context_chars": 4000,
+  "details": "Only one exam family this time: IBPS RRB (Officer Scale I = PO, and Office Assistant = Clerk). Numbered rows 1 to 6: 1 official page URL on ibps.in and the latest notification year (CRP RRBs-XIV or later), 2 age limits, 3 education, 4 prelims pattern (sections, questions, marks, time, negative marking), 5 mains pattern, 6 fee by category. Each row: the fact, the official URL, plus 2 other sources dated 2025-2026. Write UNVERIFIED for any fact not seen on ibps.in.",
+  "min_items": 6,
+  "status": "todo",
+  "priority": "P2",
+  "created": "2026-12-03T14:50:00Z",
+  "output": "00-hq/knowledge/K210.md"
  }
 ]

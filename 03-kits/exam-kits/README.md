@@ -2,13 +2,13 @@
 
 Akhil's pick (6 Nov 2026, C62): **Andhra + Telangana state exams, teachers, banks and central government**. One engine builds every kit from a data file, so a new exam is just a new `exams/<id>.json`.
 
-| Family | Kits built (20) | Still to add (A161) |
+| Family | Kits built (27) | Added in A161 (3 Dec) |
 |---|---|---|
 | State PSC · Telangana | `tgpsc-group-1`, `tgpsc-group-2`, `tgpsc-group-3`, `tgpsc-group-4` | — |
 | State PSC · Andhra Pradesh | `appsc-group-1`, `appsc-group-2` | — |
-| Police | `tslprb-constable` (Telangana) | AP police constable |
-| Teachers | `ctet`, `tg-tet`, `ap-tet` | TS DSC, AP DSC (subject-wise) |
-| Banks | `ibps-po`, `sbi-po`, `ibps-clerk` | IBPS RRB PO / Clerk |
+| Police | `tslprb-constable` (Telangana) | `ap-police-constable` |
+| Teachers | `ctet`, `tg-tet`, `ap-tet` | `ts-dsc-sgt`, `ts-dsc-sa`, `ap-dsc-sgt`, `ap-dsc-sa` (School Assistant = your subject) |
+| Banks | `ibps-po`, `sbi-po`, `ibps-clerk` | `ibps-rrb-po`, `ibps-rrb-clerk` |
 | Central Government | `ssc-cgl`, `ssc-chsl`, `ssc-mts`, `ssc-gd`, `rrb-ntpc`, `rrb-group-d`, `upsc-cse` | — |
 
 **What each kit has (Akhil's list):** tracker (Syllabus sheet), reminders (spaced revisions; Telegram/WhatsApp alerts come in A163), status/progress (Start sheet), exam dates and alerts (Dates sheet), best material and YouTube videos (the link column per topic, filled in A160).

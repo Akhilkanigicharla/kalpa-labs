@@ -1,0 +1,73 @@
+{
+ "id": "ap-dsc-sa",
+ "name": "AP DSC School Assistant (subject-wise)",
+ "name_te": "ఏపీ డీఎస్సీ స్కూల్ అసిస్టెంట్",
+ "family": "Teachers · Andhra Pradesh",
+ "body": "Department of School Education, Government of Andhra Pradesh",
+ "official_url": "https://tet2dsc.apcfss.in",
+ "languages": [
+  "en",
+  "te"
+ ],
+ "pattern": "Online test (CBT) for your subject, 80 marks, no negative marking: GK 10, perspectives 5, classroom psychology 5, content 40, methodology 20. Written test 80% + AP TET 20% of merit. Mega DSC 2025 pattern; confirm in the DSC 2026 notice.",
+ "papers": [
+  {
+   "name": "School Assistant written test",
+   "sections": [
+    {
+     "name": "General knowledge & current affairs",
+     "questions": null,
+     "marks": 10,
+     "topics": [
+      "AP and India GK",
+      "Current affairs of the exam year"
+     ]
+    },
+    {
+     "name": "Perspectives in education",
+     "questions": null,
+     "marks": 5,
+     "topics": [
+      "Acts and rights (RTE Act), history of education",
+      "Teacher empowerment, educational concerns in India",
+      "NCF 2005 and NEP 2020"
+     ]
+    },
+    {
+     "name": "Classroom implications of educational psychology",
+     "questions": null,
+     "marks": 5,
+     "topics": [
+      "Individual differences",
+      "Learning",
+      "Personality"
+     ]
+    },
+    {
+     "name": "Content of your subject",
+     "questions": null,
+     "marks": 40,
+     "topics": [
+      "Your subject: classes 6–10 AP textbooks",
+      "Your subject: intermediate (Telugu Academy) level"
+     ]
+    },
+    {
+     "name": "Methodology of your subject",
+     "questions": null,
+     "marks": 20,
+     "topics": [
+      "B.Ed methodology of your subject",
+      "Lesson planning and evaluation"
+     ]
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "https://tet2dsc.apcfss.in",
+  "https://www.adda247.com/teaching-jobs-exam/ap-dsc-syllabus/",
+  "https://www.jagranjosh.com/articles/ap-dsc-syllabus-2025-download-pdf-1732695199-1"
+ ],
+ "checked": "2026-12-03"
+}

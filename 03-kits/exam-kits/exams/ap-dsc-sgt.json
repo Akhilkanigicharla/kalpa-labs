@@ -1,0 +1,67 @@
+{
+ "id": "ap-dsc-sgt",
+ "name": "AP DSC Secondary Grade Teacher",
+ "name_te": "ఏపీ డీఎస్సీ ఎస్జీటీ",
+ "family": "Teachers · Andhra Pradesh",
+ "body": "Department of School Education, Government of Andhra Pradesh",
+ "official_url": "https://tet2dsc.apcfss.in",
+ "languages": [
+  "en",
+  "te"
+ ],
+ "pattern": "Online test (CBT), 80 marks, no negative marking. Written test counts 80% and AP TET 20% of merit. Content and methodology from classes 3–8 AP textbooks. Mega DSC 2025 pattern; confirm in the DSC 2026 notice on tet2dsc.apcfss.in.",
+ "papers": [
+  {
+   "name": "SGT written test",
+   "sections": [
+    {
+     "name": "General knowledge & current affairs",
+     "questions": null,
+     "marks": 8,
+     "topics": [
+      "AP and India GK",
+      "Current affairs of the exam year"
+     ]
+    },
+    {
+     "name": "Perspectives in education",
+     "questions": null,
+     "marks": 4,
+     "topics": [
+      "Acts and rights (RTE Act), history of education",
+      "Teacher empowerment, educational concerns in India",
+      "NCF 2005 and NEP 2020"
+     ]
+    },
+    {
+     "name": "Educational psychology",
+     "questions": null,
+     "marks": 8,
+     "topics": [
+      "Development of the child",
+      "Individual differences, learning",
+      "Personality"
+     ]
+    },
+    {
+     "name": "Content & methodology (5 subjects, 12 marks each)",
+     "questions": null,
+     "marks": 60,
+     "topics": [
+      "Language I (Telugu etc.): content + methodology",
+      "English: content + methodology",
+      "Mathematics: content + methodology",
+      "Science: content + methodology",
+      "Social studies: content + methodology"
+     ]
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "https://tet2dsc.apcfss.in",
+  "https://www.adda247.com/teaching-jobs-exam/ap-dsc-syllabus/",
+  "https://www.jagranjosh.com/articles/ap-dsc-syllabus-2025-download-pdf-1732695199-1"
+ ],
+ "checked": "2026-12-03"
+}

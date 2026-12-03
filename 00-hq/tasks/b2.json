@@ -150,5 +150,21 @@
   "min_items": 4,
   "details": "Read the A334 line. Compare 4 uptime-check options that need no card: GitHub Actions scheduled curl, UptimeRobot free, Better Stack free, Cloudflare Worker cron. Per option: checks per month, interval, alert channels (Telegram?), whether a card is required, licence if self-run, and the provider page URL you used. Mark anything you could not confirm on the provider's own page as unverified.",
   "vigil_notes": "FIX: incomplete, 3 of 4 required items. Write all 4, numbered 1 to 4."
+ },
+ {
+  "status": "todo",
+  "priority": "P2",
+  "created": "2026-12-03T17:00:00Z",
+  "context_chars": 4000,
+  "id": "K212",
+  "world": "b2",
+  "owner": "Quill",
+  "title": "A152 prep: 10 paid mobile app ideas with demand evidence (India + worldwide)",
+  "read": [
+   "00-hq/ROADMAP.md"
+  ],
+  "min_items": 10,
+  "output": "00-hq/knowledge/K212.md",
+  "details": "Roadmap A152. List 10 mobile app ideas where people already pay (top-grossing categories, subscription niches). Numbered rows 1-10, each: idea in one line, who pays and how much (real price of 2 existing apps with their store URLs), demand signal (store ranking, installs or review count with URL), main competitor complaint from reviews, build effort (S/M/L), and promotion route that needs no paid ads. Use only sources dated 2025-2026; write UNVERIFIED for any number you could not see on a page."
  }
 ]

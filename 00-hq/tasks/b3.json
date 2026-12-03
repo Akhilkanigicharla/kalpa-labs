@@ -369,5 +369,21 @@
   "priority": "P2",
   "created": "2026-12-03T14:50:00Z",
   "output": "00-hq/knowledge/K210.md"
+ },
+ {
+  "status": "todo",
+  "priority": "P2",
+  "created": "2026-12-03T17:00:00Z",
+  "context_chars": 4000,
+  "id": "K211",
+  "world": "b3",
+  "owner": "Kavi",
+  "title": "A163 prep: exam reminder message texts (7/3/1 days before) in 5 languages",
+  "read": [
+   "03-kits/exam-kits/README.md"
+  ],
+  "min_items": 15,
+  "output": "00-hq/knowledge/K211.md",
+  "details": "Write short Telegram reminder messages a student gets before an exam date: 3 moments (7 days, 3 days, 1 day before) x 5 languages (English, Telugu script, Hindi script, Tenglish, Hinglish) = 15 numbered rows. Each under 200 characters, with placeholders {exam} and {date}, one practical action (7 days: download admit card; 3 days: revise weak topics + one mock; 1 day: check centre, sleep 7-8 hours), no emojis spam (max 1), no promises of results, and a last line 'Reply STOP to stop reminders' in the same language."
  }
 ]

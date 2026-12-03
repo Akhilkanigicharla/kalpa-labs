@@ -1,0 +1,105 @@
+{
+ "id": "ibps-rrb-clerk",
+ "name": "IBPS RRB Office Assistant (Clerk)",
+ "name_te": "ఐబీపీఎస్ ఆర్ఆర్బీ క్లర్క్",
+ "family": "Banks",
+ "body": "Institute of Banking Personnel Selection",
+ "official_url": "https://www.ibps.in",
+ "languages": [
+  "en",
+  "hi",
+  "te"
+ ],
+ "pattern": "Prelims: 80 questions, 80 marks, 45 minutes (reasoning 40 in 25 min, numerical ability 40 in 20 min), sectional timing. Mains: 200 questions, 200 marks, 120 minutes (reasoning 40/50, computer knowledge 40/20, general awareness 40/40, English or Hindi 40/40, numerical ability 40/50). No interview. Last cycle's pattern; negative marking and cut-offs: confirm in the CRP RRB notice on ibps.in.",
+ "papers": [
+  {
+   "name": "Prelims",
+   "sections": [
+    {
+     "name": "Reasoning",
+     "questions": 40,
+     "marks": 40,
+     "topics": [
+      "Puzzles and seating arrangement",
+      "Coding-decoding, blood relations, direction sense",
+      "Syllogism, inequality, alphabet and number series",
+      "Statement-assumption, cause-effect"
+     ]
+    },
+    {
+     "name": "Numerical ability",
+     "questions": 40,
+     "marks": 40,
+     "topics": [
+      "Simplification and approximation",
+      "Number series",
+      "Data interpretation (bar, line, pie, tables)",
+      "Percentage, ratio, average, profit and loss",
+      "Interest, time-work, time-distance, mensuration",
+      "Permutation, combination, probability"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Mains",
+   "sections": [
+    {
+     "name": "Reasoning (mains level)",
+     "questions": 40,
+     "marks": 50,
+     "topics": [
+      "Mixed and multi-variable puzzles",
+      "Input-output, data sufficiency"
+     ]
+    },
+    {
+     "name": "Numerical ability (mains level)",
+     "questions": 40,
+     "marks": 50,
+     "topics": [
+      "Caselet and arithmetic DI",
+      "Quadratic equations, quantity comparison"
+     ]
+    },
+    {
+     "name": "General awareness",
+     "questions": 40,
+     "marks": 40,
+     "topics": [
+      "Banking awareness and RBI",
+      "Current affairs (last 6 months), schemes, awards",
+      "Static GK: currencies, capitals, national parks"
+     ]
+    },
+    {
+     "name": "English or Hindi language",
+     "questions": 40,
+     "marks": 40,
+     "topics": [
+      "Reading comprehension, cloze test",
+      "Error spotting, fill in the blanks, rearrangement",
+      "Vocabulary: synonyms, antonyms, idioms"
+     ]
+    },
+    {
+     "name": "Computer knowledge",
+     "questions": 40,
+     "marks": 20,
+     "topics": [
+      "Computer fundamentals, input and output devices",
+      "MS Office, internet, networking",
+      "Security: virus, hacking, shortcut keys"
+     ]
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.ibps.in",
+  "https://www.makemyexam.in/ibps-rrb-2025-exam-pattern-and-syllabus-36080",
+  "https://www.mahendras.org/blogs/ibps-rrb-clerk-exam-pattern-2026-for-pre-and-mains-complete-details",
+  "https://www.adda247.com/jobs/ibps-rrb-clerk-syllabus/"
+ ],
+ "checked": "2026-12-03"
+}

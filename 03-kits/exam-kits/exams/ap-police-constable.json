@@ -1,0 +1,82 @@
+{
+ "id": "ap-police-constable",
+ "name": "AP Police Constable",
+ "name_te": "ఏపీ పోలీస్ కానిస్టేబుల్",
+ "family": "State Police · Andhra Pradesh",
+ "body": "Andhra Pradesh State Level Police Recruitment Board",
+ "official_url": "https://slprb.ap.gov.in",
+ "languages": [
+  "en",
+  "te"
+ ],
+ "pattern": "Preliminary written test (qualifying): 200 objective questions, 200 marks, 3 hours, OMR. Then PMT/PET (qualifying) and a final written exam of 200 questions, 200 marks, 3 hours, merit by final written marks. Section split, negative marking and qualifying marks: confirm in the 2026 notification on slprb.ap.gov.in.",
+ "papers": [
+  {
+   "name": "Preliminary written test",
+   "sections": [
+    {
+     "name": "English",
+     "questions": null,
+     "marks": null,
+     "topics": [
+      "Comprehension, grammar and vocabulary",
+      "Letter, paragraph and report writing"
+     ]
+    },
+    {
+     "name": "Arithmetic (SSC standard)",
+     "questions": null,
+     "marks": null,
+     "topics": [
+      "Number system, simple and compound interest",
+      "Ratio, average, percentage, profit and loss",
+      "Time and work, time and distance",
+      "Clocks, calendars, mensuration"
+     ]
+    },
+    {
+     "name": "Reasoning / mental ability",
+     "questions": null,
+     "marks": null,
+     "topics": [
+      "Syllogisms, statements and assumptions/conclusions",
+      "Blood relations, ordering and ranking, data sufficiency",
+      "Non-verbal reasoning"
+     ]
+    },
+    {
+     "name": "General studies",
+     "questions": null,
+     "marks": null,
+     "topics": [
+      "General science and technology, environment",
+      "History of India and the national movement",
+      "Indian geography, polity and economy",
+      "Andhra Pradesh: geography, rural development, schemes",
+      "National and international current events"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Final written exam",
+   "sections": [
+    {
+     "name": "Same subjects at a higher level",
+     "questions": 200,
+     "marks": 200,
+     "topics": [
+      "Full mocks: 200 questions in 3 hours"
+     ]
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "https://slprb.ap.gov.in",
+  "https://www.adda247.com/exams/andhra-pradesh/ap-police-constable-syllabus/",
+  "https://www.careerpower.in/ap-police-constable-syllabus.html",
+  "https://prepp.in/ap-police-constable-exam/syllabus"
+ ],
+ "checked": "2026-12-03"
+}

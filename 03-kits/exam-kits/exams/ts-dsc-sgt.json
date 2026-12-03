@@ -1,0 +1,96 @@
+{
+ "id": "ts-dsc-sgt",
+ "name": "TS DSC (TRT) Secondary Grade Teacher",
+ "name_te": "తెలంగాణ డీఎస్సీ ఎస్జీటీ",
+ "family": "Teachers · Telangana",
+ "body": "Department of School Education, Government of Telangana",
+ "official_url": "https://schooledu.telangana.gov.in",
+ "languages": [
+  "en",
+  "te"
+ ],
+ "pattern": "One objective test: 160 questions, 80 marks (half a mark each), 2 hours 30 minutes. TET marks also count in merit. Last cycle's (2024) pattern; confirm in the next notification.",
+ "papers": [
+  {
+   "name": "SGT written test",
+   "sections": [
+    {
+     "name": "General knowledge & current affairs",
+     "questions": 20,
+     "marks": 10,
+     "topics": [
+      "Telangana and India: GK",
+      "Current affairs of the exam year"
+     ]
+    },
+    {
+     "name": "Perspectives in education",
+     "questions": 20,
+     "marks": 10,
+     "topics": [
+      "Acts and rights (RTE Act), history of education",
+      "Teacher empowerment, educational concerns in India",
+      "NCF 2005 and NEP 2020"
+     ]
+    },
+    {
+     "name": "Language I (Telugu / Urdu / Hindi etc.)",
+     "questions": 18,
+     "marks": 9,
+     "topics": [
+      "Language I content, classes 1–8 textbooks"
+     ]
+    },
+    {
+     "name": "Language II (English)",
+     "questions": 18,
+     "marks": 9,
+     "topics": [
+      "English content, classes 1–8 textbooks"
+     ]
+    },
+    {
+     "name": "Mathematics",
+     "questions": 18,
+     "marks": 9,
+     "topics": [
+      "Maths content, classes 1–8 textbooks"
+     ]
+    },
+    {
+     "name": "Science",
+     "questions": 18,
+     "marks": 9,
+     "topics": [
+      "EVS and science content, classes 1–8 textbooks"
+     ]
+    },
+    {
+     "name": "Social studies",
+     "questions": 18,
+     "marks": 9,
+     "topics": [
+      "Social studies content, classes 1–8 textbooks"
+     ]
+    },
+    {
+     "name": "Teaching methodology",
+     "questions": 30,
+     "marks": 15,
+     "topics": [
+      "Methods of teaching languages",
+      "Methods of teaching maths",
+      "Methods of teaching science and social"
+     ]
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "https://schooledu.telangana.gov.in",
+  "https://www.pw.live/teaching/exams/ts-dsc-syllabus",
+  "https://www.careerpower.in/blog/ts-dsc-trt-syllabus",
+  "https://www.oliveboard.in/blog/ts-dsc-syllabus-2024/"
+ ],
+ "checked": "2026-12-03"
+}

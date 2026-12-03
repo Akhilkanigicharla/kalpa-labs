@@ -1,0 +1,22 @@
+# Read-only gold bot status for Claude (Akhil, 3 Dec 2026: "do ssh on cloud").
+# Uses a key that can ONLY run /usr/local/bin/kalpa-status (forced command). Secrets set by Akhil:
+#   ORACLE_HOST (server IP), ORACLE_STATUS_KEY (the status private key). Output has no login, password or IP.
+name: bot-status
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read bot status
+        env:
+          HOST: ${{ secrets.ORACLE_HOST }}
+          KEY: ${{ secrets.ORACLE_STATUS_KEY }}
+        run: |
+          echo "::add-mask::$HOST"
+          umask 077; printf '%s\n' "$KEY" > k
+          ssh -i k -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 -o BatchMode=yes "ubuntu@$HOST" status
+          rm -f k

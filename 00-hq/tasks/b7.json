@@ -293,5 +293,16 @@
     "context_chars": 6000,
     "title": "A307 explainer: why the two hourly gold rules were dropped (English + Telugu)",
     "details": "Read 07-trading/reports/hourly-gold-prop-2026-11-28.md. Write a 6-line plain-English note for a beginner (what was tested, what 'R' and 'profit factor' mean in one line each, why beating the random baseline is not an edge, the verdict), then the same in Telugu script. Use only numbers that are in the report. Paper research, no tips."
+  },
+  {
+    "id": "K206",
+    "world": "b7",
+    "priority": "P2",
+    "owner": "Trading",
+    "status": "todo",
+    "created": "2026-12-03T10:30:00Z",
+    "context_chars": 5000,
+    "title": "A297 explainer: why no momentum ETF agent yet (English + Telugu)",
+    "details": "Read 07-trading/research/momentum-etf-a297-2026-12-03.md. Write a 6-line plain-English note for a beginner: what a momentum ETF is, what TER and tracking error mean (one line each), which ETF is cheapest and why, why the gate said no (too little history), when to look again. Then the same in Telugu script. Use only numbers in the note. Paper research, no tips."
   }
 ]

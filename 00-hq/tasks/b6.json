@@ -292,5 +292,27 @@
   "updated": "2026-11-21T02:55:00Z",
   "output": "00-hq/knowledge/K152.md",
   "note": "used in A215 after Claude review (prices, Helicone, region and DPDP claims corrected)"
+ },
+ {
+  "id": "K207",
+  "world": "b6",
+  "priority": "P2",
+  "owner": "FinOps",
+  "status": "todo",
+  "created": "2026-12-03T10:30:00Z",
+  "context_chars": 4000,
+  "title": "A149 prep: TimesFM licence, model size and CPU run time, with sources",
+  "details": "For google-research/timesfm: (1) the licence of the code and of the model weights on Hugging Face (quote the licence line and link both pages); (2) the smallest current checkpoint name and its size in MB; (3) any published CPU-only inference time for a 30-step forecast; (4) the minimal Python install line. Two sources per fact, write 'unverified' if only one. Do not invent numbers."
+ },
+ {
+  "id": "K208",
+  "world": "b6",
+  "priority": "P3",
+  "owner": "FinOps",
+  "status": "todo",
+  "created": "2026-12-03T10:30:00Z",
+  "context_chars": 8000,
+  "title": "A91 prep: Ledger Peaks DEPTH.md gap list",
+  "details": "Read 06-finops/DEPTH.md and 06-finops/PLAN.md. List every DEPTH item that is not marked built, one line each with the file or test that would prove it, in DEPTH order. Max 20 lines. Do not mark anything built."
  }
 ]

@@ -1,0 +1,127 @@
+{
+ "pick": "HDFCMOMENT",
+ "rows": [
+  {
+   "symbol": "HDFCMOMENT",
+   "house": "HDFC",
+   "ter": 0.3,
+   "tracking_error": 0.22,
+   "spread_bps": 13.2,
+   "first_year_cost": 0.432,
+   "bars": 769,
+   "first_bar": "2023-10-17",
+   "traded_rs": 5644509
+  },
+  {
+   "symbol": "MOM30IETF",
+   "house": "ICICI Prudential",
+   "ter": 0.64,
+   "tracking_error": 0.25,
+   "spread_bps": 6.6,
+   "first_year_cost": 0.706,
+   "bars": 603,
+   "first_bar": "2024-06-24",
+   "traded_rs": 18506460
+  },
+  {
+   "symbol": "MOMENTUM30",
+   "house": "Kotak",
+   "ter": 0.58,
+   "tracking_error": 0.24,
+   "spread_bps": 17.1,
+   "first_year_cost": 0.751,
+   "bars": 86,
+   "first_bar": "2026-07-30",
+   "traded_rs": 3006183
+  },
+  {
+   "symbol": "MOMENTUM",
+   "house": "Aditya Birla Sun Life",
+   "ter": 0.59,
+   "tracking_error": 0.26,
+   "spread_bps": 23.1,
+   "first_year_cost": 0.821,
+   "bars": 1055,
+   "first_bar": "2022-08-19",
+   "traded_rs": 1376830
+  },
+  {
+   "symbol": "MOMOMENTUM",
+   "house": "Motilal Oswal",
+   "ter": 0.72,
+   "tracking_error": 0.44,
+   "spread_bps": 15.1,
+   "first_year_cost": 0.871,
+   "bars": 430,
+   "first_bar": "2025-03-03",
+   "traded_rs": 3413645
+  }
+ ],
+ "gate": {
+  "HDFCMOMENT": {
+   "tsmom": {
+    "verdict": "rejected",
+    "why": "too young for the gate: 769 of 1008 bars"
+   },
+   "ma_filter": {
+    "verdict": "rejected",
+    "why": "too young for the gate: 769 of 1008 bars"
+   }
+  },
+  "MOMENTUM": {
+   "tsmom": {
+    "trial": "T0037",
+    "verdict": "rejected",
+    "failed": [
+     "1 OOS Sharpe >= 0.5 and > buy-and-hold",
+     "2 PSR >= 0.95",
+     "3 OOS trades >= 30",
+     "4 PBO < 0.5",
+     "5 survives 2x costs + 1-bar delay",
+     "6 DSR >= 0.95 (proposed)"
+    ],
+    "numbers": {
+     "is_sharpe": 0.801,
+     "oos_sharpe": -1.735,
+     "bh_sharpe": 0.114,
+     "psr": 0.027,
+     "dsr": 0.013,
+     "pbo": 0.531,
+     "oos_trades": 16.0,
+     "stress_sharpe": -0.795,
+     "configs_logged": 4.0,
+     "oos_max_dd": -0.245,
+     "basket_passed": 4.0,
+     "basket_size": 4.0
+    }
+   },
+   "ma_filter": {
+    "trial": "T0038",
+    "verdict": "rejected",
+    "failed": [
+     "1 OOS Sharpe >= 0.5 and > buy-and-hold",
+     "2 PSR >= 0.95",
+     "3 OOS trades >= 30",
+     "5 survives 2x costs + 1-bar delay",
+     "6 DSR >= 0.95 (proposed)"
+    ],
+    "numbers": {
+     "is_sharpe": 0.726,
+     "oos_sharpe": -2.021,
+     "bh_sharpe": 0.114,
+     "psr": 0.017,
+     "dsr": 0.011,
+     "pbo": 0.485,
+     "oos_trades": 18.0,
+     "stress_sharpe": -2.523,
+     "configs_logged": 8.0,
+     "oos_max_dd": -0.242,
+     "basket_passed": 4.0,
+     "basket_size": 4.0
+    }
+   }
+  }
+ },
+ "stand_in": "MOMENTUM",
+ "agent_added": false
+}

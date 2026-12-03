@@ -1,0 +1,26 @@
+[
+ {
+  "exam": "gate-2027",
+  "name": "GATE 2027",
+  "event": "Exam weekend 1 of 3",
+  "date": "2027-02-06",
+  "source": "https://gate2027.iitm.ac.in/important_dates",
+  "checked": "2026-12-04"
+ },
+ {
+  "exam": "gate-2027",
+  "name": "GATE 2027",
+  "event": "Exam weekend 2 of 3",
+  "date": "2027-02-13",
+  "source": "https://gate2027.iitm.ac.in/important_dates",
+  "checked": "2026-12-04"
+ },
+ {
+  "exam": "gate-2027",
+  "name": "GATE 2027",
+  "event": "Exam weekend 3 of 3",
+  "date": "2027-02-20",
+  "source": "https://gate2027.iitm.ac.in/important_dates",
+  "checked": "2026-12-04"
+ }
+]

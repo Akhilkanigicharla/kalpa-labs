@@ -1,0 +1,43 @@
+# A163 exam alerts: 7/3/1-day reminders from 03-kits/exam-kits/dates.json.
+# Manual run "test" sends one sample to Akhil's PRIVATE chat (secrets TELEGRAM_BOT_TOKEN + CEO_CHAT_ID, already set for the daily brief).
+# The daily run posts to the exam channel only when Akhil has said "go" and set variable EXAM_ALERTS_GO=1 and secret EXAM_CHANNEL_ID (C-queue);
+# until then it is a dry run that prints and sends nothing.
+name: Exam alerts
+on:
+  schedule:
+    - cron: "37 1 * * *"   # 07:07 IST
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry = print only, test = one sample to Akhil's private chat"
+        type: choice
+        options: [dry, test]
+        default: test
+permissions:
+  contents: read
+concurrency:
+  group: exam-alerts
+  cancel-in-progress: false
+jobs:
+  alerts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unit tests
+        run: pip install -q pytest && cd 03-kits/exam-kits && python3 -m pytest -q test_alerts.py
+      - name: Send
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CEO_CHAT_ID: ${{ secrets.CEO_CHAT_ID }}
+          EXAM_CHANNEL_ID: ${{ secrets.EXAM_CHANNEL_ID }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          EXAM_ALERTS_GO: ${{ vars.EXAM_ALERTS_GO }}
+          MODE: ${{ github.event.inputs.mode || 'channel' }}
+        run: |
+          cd 03-kits/exam-kits
+          case "$MODE" in
+            test) python3 alerts.py --test --lang en,te,hi,tenglish,hinglish ;;
+            dry) python3 alerts.py ;;
+            *) if [ "$EXAM_ALERTS_GO" = "1" ]; then python3 alerts.py --channel; else echo "no go yet: dry run"; python3 alerts.py; fi ;;
+          esac

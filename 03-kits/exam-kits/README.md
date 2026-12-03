@@ -16,3 +16,6 @@ Akhil's pick (6 Nov 2026, C62): **Andhra + Telangana state exams, teachers, bank
 **Run:** `python3 03-kits/exam-kits/build.py` → `03-kits/products/` (git-ignored, never committed). **Test:** `python3 03-kits/exam-kits/test_build.py` (LibreOffice recalculation, pinned date).
 
 **Rules:** syllabi are checked against the official site plus 2 more sources (listed in each file and on the kit's Sources sheet). Dates are typed from the official notice, never guessed. We link to videos and official PDFs; we never re-host coaching material. The kits are "not affiliated with the exam body". Telugu labels reviewed and fixed (C64, 6 Nov).
+
+## Exam alerts (A163)
+`alerts.py` reminds 7, 3 and 1 days before each date in `dates.json` (official page + checked date per row; a bad row stops the run). Telegram first: users opt in by joining the exam channel, so no numbers are stored. `python3 alerts.py` = dry run; `--test` = one sample to Akhil's private chat only; `--channel` needs `EXAM_ALERTS_GO=1` (Akhil's "go"). Daily in `.github/workflows/exam-alerts.yml`. Tests: `python3 -m pytest -q test_alerts.py`. WhatsApp opt-in templates come after the channel proves demand.

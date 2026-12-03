@@ -1,21 +1,21 @@
-WORLD CHECK · 2026-12-02 · alerts only (the bot trades the tested trend rule)
+WORLD CHECK · 2026-12-03 · alerts only (the bot trades the tested trend rule)
 Risk flags on: 0/4 (calm)
-  [ ] Global trend: S&P 500 7,404 vs 200-day avg 7,360
-  [ ] Fear: India VIX 16.2 vs 1-year top-20% line 17.5
-  [ ] Dollar squeeze: US 10Y +0.26 pts and USD/INR -1.4% in 3 months (alert at +0.50 and +2%)
-  [ ] Oil shock: Brent -2.6% in 3 months (alert at +30%)
+  [ ] Global trend: S&P 500 7,401 vs 200-day avg 7,362
+  [ ] Fear: India VIX 15.3 vs 1-year top-20% line 17.5
+  [ ] Dollar squeeze: US 10Y +0.28 pts and USD/INR -1.6% in 3 months (alert at +0.50 and +2%)
+  [ ] Oil shock: Brent -4.5% in 3 months (alert at +30%)
 Markets (last, 1 day, 3 months):
-  Nifty 50       25,602.95   -1.12%    +5.90%
-  India VIX          16.19   +2.66%   +51.59%
-  S&P 500         7,404.20   +0.81%    -2.98%
-  Nasdaq-100     27,523.77   +1.69%    -5.34%
-  Nikkei 225     60,632.73   +0.46%    -8.32%
-  Hang Seng      22,648.46   -0.67%   -10.52%
-  US 10Y yield        5.05%   +2.66%    +5.38%
-  Dollar index      104.70   -0.02%    +5.16%
-  USD/INR            93.17   +0.98%    -1.40%
-  Brent oil          93.17   -1.71%    -2.57%
-  US VIX             19.26  -12.30%   +34.50%
+  Nifty 50       25,648.50   -0.08%    +6.51%
+  India VIX          15.31   -4.89%   +36.84%
+  S&P 500         7,401.26   -0.04%    -3.46%
+  Nasdaq-100     27,367.56   -0.57%    -6.09%
+  Nikkei 225     61,609.90   +1.61%    -7.22%
+  Hang Seng      22,536.62   -0.56%   -10.62%
+  US 10Y yield        5.08%   +0.44%    +5.84%
+  Dollar index      104.87   +0.03%    +5.93%
+  USD/INR            92.96   +0.47%    -1.56%
+  Brent oil          91.23   -4.30%    -4.49%
+  US VIX             21.61  +17.57%   +41.24%
 Coming up (14 days):
   2026-12-04 RBI MPC policy decision (meeting Dec 2-4)
   2026-12-10 US Fed (FOMC) decision, out after India close on Dec 9 US time; India reacts Dec 10
@@ -24,7 +24,7 @@ Latest Fed news:
   - Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans
   - Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions
 Latest RBI news:
-  - 91-Day, 182-Day and 364-Day T-Bill Auction Result: Cut-off
-  - Directions under Section 35A read with Section 56 of the Banking Regulation Act, 1949 – Nasik Jilha Mahila Vikas Sahakari Bank Ltd., Nasik – Extension of Period
-  - Result of the Second Overnight Variable Rate Repo (VRR) auction held on December 02, 2026
+  - Transparency in Cross-border and FX Transactions: Disclosure by ADs
+  - Underwriting Auction for sale of Government Securities for &#8377;36,000 crore on December 04, 2026
+  - Result of the Overnight Variable Rate Repo (VRR) auction held on December 03, 2026
 Not investment advice.

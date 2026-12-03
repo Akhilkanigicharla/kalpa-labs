@@ -1,10 +1,10 @@
-Kalpa b7 · Track A (NSE ETF trend) · PAPER · as of 2026-12-02
+Kalpa b7 · Track A (NSE ETF trend) · PAPER · as of 2026-12-03
 GOLDBEES target 100% of Rs 5,000 (hold )
 Config: LEARNING track (unfrozen, params re-picked daily); never counts towards live
 Idle cash interest so far: Rs 0.16 (liquid-ETF rate 4.7%/yr)
 Order: no change
-Bot after costs + tax: Rs 4,539.50 (-9.21%)
-Buy-and-hold GOLDBEES since 2026-11-13: Rs 4,534.85 (-9.30%) -> bot +0.09 pts
+Bot after costs + tax: Rs 4,605.00 (-7.90%)
+Buy-and-hold GOLDBEES since 2026-11-13: Rs 4,600.28 (-7.99%) -> bot +0.09 pts
 Closed trades: 0 (win rate, payoff and expectancy after the first sell)
-Fall from peak: 8.8% (pause at 20%) · Paper days: 10/90 · loss caps OK · kill switch off
+Fall from peak: 7.5% (pause at 20%) · Paper days: 11/90 · loss caps OK · kill switch off
 Own money only. Not advice.

@@ -175,5 +175,22 @@
   "created": "2026-11-14T03:00:00Z",
   "updated": "2026-11-14T02:42:43Z",
   "output": "00-hq/knowledge/K109.md"
+ },
+ {
+  "id": "K213",
+  "world": "b5",
+  "owner": "Quill",
+  "title": "A154 prep: which deal calculators help an affiliate deals channel (one row per calculator)",
+  "read": [
+   "00-hq/ROADMAP.md",
+   "05-deals/PLAN.md"
+  ],
+  "context_chars": 6000,
+  "details": "List 8 calculators a Telugu deals channel could offer (for example EMI vs full price, no-cost EMI real cost, card offer savings, cashback vs discount, exchange offer value, price-drop tracker math, bundle vs single, GST-inclusive price). One numbered row each: what the buyer types, what it shows, which deal posts it helps (from 05-deals/PLAN.md only), a keep/drop suggestion with one reason, and any RBI or ASCI rule it must respect (say UNVERIFIED unless you quote the rule's own page). No sign-ups, no posting.",
+  "min_items": 8,
+  "status": "todo",
+  "priority": "P2",
+  "created": "2026-12-03T18:45:00Z",
+  "output": "00-hq/knowledge/K213.md"
  }
 ]

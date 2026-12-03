@@ -1,5 +1,5 @@
 # A163 exam alerts: 7/3/1-day reminders from 03-kits/exam-kits/dates.json.
-# Manual run "test" sends one sample to Akhil's PRIVATE chat (secrets TELEGRAM_BOT_TOKEN + CEO_CHAT_ID, already set for the daily brief).
+# Manual run "test" sends one sample to Akhil's PRIVATE chat (secret TELEGRAM_BOT_TOKEN + CEO_CHAT_ID, same as the daily brief).
 # The daily run posts to the exam channel only when Akhil has said "go" and set variable EXAM_ALERTS_GO=1 and secret EXAM_CHANNEL_ID (C-queue);
 # until then it is a dry run that prints and sends nothing.
 name: Exam alerts
@@ -29,7 +29,7 @@ jobs:
       - name: Send
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          CEO_CHAT_ID: ${{ secrets.CEO_CHAT_ID }}
+          CEO_CHAT_ID: ${{ vars.CEO_CHAT_ID || '1905524851' }}
           EXAM_CHANNEL_ID: ${{ secrets.EXAM_CHANNEL_ID }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           EXAM_ALERTS_GO: ${{ vars.EXAM_ALERTS_GO }}

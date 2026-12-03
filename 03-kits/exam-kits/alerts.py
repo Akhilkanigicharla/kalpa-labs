@@ -103,7 +103,7 @@ def main(argv=None, env=os.environ, opener=urllib.request.urlopen, wait=2.0):
     langs = tuple(x.strip() for x in a.lang.split(",") if x.strip())
     if not langs or any(x not in LANGS for x in langs):
         print(f"--lang must use {','.join(LANGS)}", file=sys.stderr); return 2
-    today = dt.date.fromisoformat(a.today) if a.today else (dt.datetime.utcnow() + dt.timedelta(hours=5, minutes=30)).date()
+    today = dt.date.fromisoformat(a.today) if a.today else dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).date()
     rows = load(a.dates)
     token = env.get("TELEGRAM_BOT_TOKEN", "")
 

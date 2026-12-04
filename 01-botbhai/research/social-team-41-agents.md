@@ -28,8 +28,8 @@ Research: 10 KL Tasks rows run by the n8n Task Runner on free models (rows 27–
 | **Booking & qualification** | **Twilio** call in 60 s, budget/timeline, **Calendly**, confirm with seller | WhatsApp reply in seconds (lead wrote first = opt-in). Budget/timeline asks in the realestate setup. BotBhai slot booking with a lock. Owner gets a WhatsApp confirm. Row 31 was rejected by Vigil (unsourced claims), so outbound calling stays out. | ✅ booking · ⛔ cold calls (TRAI) |
 | **Follow-up & nurture** | Meta + Google retargeting, **Mailchimp**, texts, home-value updates, "tracks who comes back" | Retargeting is paid ads: skip until a client pays for ads. Email: free tier still to be researched (row 32). Texts: WhatsApp templates to opted-in leads only. "Who comes back": **Umami** (MIT) on the listing page with a DPDP notice. | ⛔ ads · 🟡 row 32/33 · 🔨 A103 |
 | **Reviews & referrals** | review asks | BotBhai asks after a visit; posts only real reviews | ✅ compliance blocks fake ones |
-| **Data & observability** | buyers per listing, speed to lead, showings, offers, activity log | 9 PM day-close + A80 owner nudges. To add: speed to lead and showings per listing. | 🔨 A101 |
-| **Morning loop 7 AM** | scheduler | n8n schedule (free) | with A101 |
+| **Data & observability** | buyers per listing, speed to lead, showings, offers, activity log | 9 PM day-close + A80 owner nudges. Speed to first reply, buyers per listing, showings and no-shows in the 9 PM message (`core/realestate.js`). | ✅ A101 |
+| **Morning loop 7 AM** | scheduler | Netlify scheduled function `morning.js` 7 AM IST (free) | ✅ A101 |
 
 ## YouTube agent skills (MIT, `00-hq/vendor/youtube-agent`)
 | Skill | Kalpa | Status |

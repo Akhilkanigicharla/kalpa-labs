@@ -81,5 +81,8 @@
 [functions."dayclose"]
   schedule = "30 15 * * *"  # 9:00 PM IST daily: owner's close-the-day list (M10)
 
+[functions."morning"]
+  schedule = "30 1 * * *"   # 7:00 AM IST daily: real-estate owner's site visits today + hot buyers (A101)
+
 [functions."adsbot"]
   schedule = "30 3 * * *"   # 9:00 AM IST daily

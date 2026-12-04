@@ -7,6 +7,8 @@
  */
 const L = require("./_lib.js");
 const { dayCloseList, ownerNudges } = require("../automations.js");
+const RE = require("../realestate.js"); // A101: real-estate owners also get today's numbers
+const { load: loadRealEstate } = require("./morning.js");
 
 exports.handler = async (event) => {
   const q = (event && event.queryStringParameters) || {};
@@ -16,13 +18,22 @@ exports.handler = async (event) => {
   for (const c of clients) {
     try {
       const rows = await L.db(`bookings?client_id=eq.${c.id}&date_iso=eq.${day}&status=eq.confirmed&select=id,name,service,slot&limit=500`);
-      const list = dayCloseList(rows, day); if (!list) continue;
+      const list = dayCloseList(rows, day);
+      let numbers = ""; // A101: a failure here never blocks the list
+      if (c.niche === "realestate") {
+        try { numbers = RE.dayBlock(RE.dayStats(await loadRealEstate(c.id, day, true), day)); }
+        catch (e) { console.error("re-numbers", c.id, e.message); await L.opsAlert("re-numbers", e); }
+      }
+      if (!list) { // no visits to mark today: still send the numbers, nothing to reply to
+        if (numbers) try { await L.sendText(c.phone_number_id, c.owner_whatsapp, numbers); lists++; } catch (e) { console.error("re-numbers send", c.id, e.message); }
+        continue;
+      }
       let nudges = ""; // A80: a few lines for the owner; a failure here never blocks the list
       try {
         const from = new Date(Date.parse(day + "T00:00:00Z") - 90 * 864e5).toISOString().slice(0, 10);
         nudges = ownerNudges(await L.db(`bookings?client_id=eq.${c.id}&date_iso=gte.${from}&select=contact,name,date_iso,status,confirmed_at&limit=5000`), day);
       } catch (e) { console.error("nudges", c.id, e.message); await L.opsAlert("nudges", e); }
-      try { await L.sendText(c.phone_number_id, c.owner_whatsapp, list.text + (nudges ? "\n\n" + nudges : "")); }
+      try { await L.sendText(c.phone_number_id, c.owner_whatsapp, list.text + (nudges ? "\n\n" + nudges : "") + (numbers ? "\n\n" + numbers : "")); }
       catch (e) { // outside the 24 h window: the approved utility template, then the list arrives once they reply
         const tpl = L.templatesFor(c.niche).owner_report;
         if (tpl) await L.sendTemplate(c.phone_number_id, c.owner_whatsapp, tpl, { summary: `${rows.length} visits today. Reply to mark who came` });

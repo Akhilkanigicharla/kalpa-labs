@@ -727,5 +727,56 @@
   "created": "2026-12-04T02:48:00Z",
   "updated": "2026-12-04T02:48:00Z",
   "output": "00-hq/knowledge/K216.md"
+ },
+ {
+  "id": "K217",
+  "world": "b1",
+  "owner": "Quill",
+  "title": "A101 follow-up: 9 PM numbers + 7 AM list in Telugu and Hindi",
+  "read": [
+   "01-botbhai/botbhai/core/realestate.js"
+  ],
+  "details": "For the BotBhai real-estate owner messages in core/realestate.js, translate each fixed phrase into Telugu script, Hindi script, Tenglish and Hinglish, keeping emoji, numbers and listing names unchanged: \"Today's numbers\", 'New buyers today', '7 days', 'today', 'in 7 days', 'other listings', 'First reply', 'middle', 'within 60 sec', 'slowest', 'buyer still waiting for a first reply', 'Site visits booked today', 'for today', 'Last 7 days', 'came', 'no-show', 'show-up', 'target', 'Good morning! Site visits today', 'No site visits today', 'confirmed', 'not confirmed yet', 'Hot buyers with no visit booked'. One row per phrase: English | Telugu | Hindi | Tenglish | Hinglish. Plain words a Hyderabad property agent uses, no formal Sanskrit-heavy terms.",
+  "min_items": 23,
+  "tries": 0,
+  "status": "todo",
+  "priority": "P2",
+  "created": "2026-12-04T07:00:00Z",
+  "updated": "2026-12-04T07:00:00Z",
+  "output": "00-hq/knowledge/K217.md"
+ },
+ {
+  "id": "K218",
+  "world": "b1",
+  "owner": "Scout",
+  "title": "A102 prep: YouTube Data API upload limits and rules (facts with sources)",
+  "read": [
+   "01-botbhai/botbhai/social/youtube.py"
+  ],
+  "details": "For the BotBhai Social Team YouTube uploader: list today's facts with the official URL for each: (1) daily quota units per project and the unit cost of videos.insert, thumbnails.set, captions.insert; (2) whether uploads from unverified API projects are locked to private and what the audit form requires; (3) Shorts rules (max length, aspect ratio, how YouTube decides a Short); (4) title/description/tags length limits; (5) chapters format in descriptions (first at 0:00, minimum count and length); (6) Studio audience-retention CSV export columns. Mark anything not on a google.com/youtube.com page as 'unverified'.",
+  "min_items": 6,
+  "tries": 0,
+  "status": "todo",
+  "priority": "P2",
+  "created": "2026-12-04T07:00:00Z",
+  "updated": "2026-12-04T07:00:00Z",
+  "output": "00-hq/knowledge/K218.md"
+ },
+ {
+  "id": "K219",
+  "world": "b1",
+  "owner": "Quill",
+  "title": "A103 prep: cookieless analytics privacy note for listing pages (5 languages)",
+  "read": [
+   "00-hq/docs/legal/privacy-kalpa-labs.md"
+  ],
+  "details": "Write a short privacy note (max 60 words) for a real-estate listing page that uses Umami cookieless analytics: no cookies, no personal data, counts page views and returning visits by an anonymous daily hash, data kept by the business on its own server, how to contact the business. Give it in English, Telugu script, Hindi script, Tenglish and Hinglish. Also list 3 DPDP Act 2023 points (with section numbers) that show why anonymous counts need no consent, each with a source URL; mark 'unverified' if not from indiacode.nic.in or meity.gov.in.",
+  "min_items": 5,
+  "tries": 0,
+  "status": "todo",
+  "priority": "P2",
+  "created": "2026-12-04T07:00:00Z",
+  "updated": "2026-12-04T07:00:00Z",
+  "output": "00-hq/knowledge/K219.md"
  }
 ]

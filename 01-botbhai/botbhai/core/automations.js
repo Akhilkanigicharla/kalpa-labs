@@ -183,4 +183,4 @@ function referralCode(contact) {
   return "REF-" + h.toString(36).toUpperCase().slice(-4).padStart(4, "X");
 }
 
-module.exports = { referralCode, parseMetaLead, normalizePhone, judgeAds, capPauses, weeklySummary, leadsFrom, adsReport, slotToMinutes, appointmentUtc, dueReminders, dueRenewals, dayCloseList, parseDayClose, ownerNudges };
+module.exports = { dayLabel, referralCode, parseMetaLead, normalizePhone, judgeAds, capPauses, weeklySummary, leadsFrom, adsReport, slotToMinutes, appointmentUtc, dueReminders, dueRenewals, dayCloseList, parseDayClose, ownerNudges };

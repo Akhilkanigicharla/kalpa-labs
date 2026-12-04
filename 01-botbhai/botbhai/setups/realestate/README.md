@@ -9,6 +9,7 @@ One complete automation system sold to one real estate business at a time. It ru
 4. **Voice agent** — answers phone calls in Telugu, Hindi or English, books the same fields, sends a WhatsApp confirmation (`voice/agent.py`). Free on the website; phone numbers cost per minute.
 5. **Follow-up agent** — reminders 24 h and 2 h before, after-visit message (`core/functions/reminders.js`).
 6. **Owner dashboard + Excel** — live leads with hot/warm/cold scores, conversations, one-tap Excel/CSV export.
+7. **Owner numbers on WhatsApp** — 9 PM: new buyers per listing (today + 7 days), first-reply speed (middle, how many within 60 s, who is still waiting), site visits booked, show-up rate vs the 45% target. 7 AM: today's site visits by time (confirmed or not) and hot buyers with no visit booked (`core/realestate.js`, `core/functions/morning.js`).
 
 ## Price (suggested launch pricing)
 - Setup: **₹24,999** one-time (50% advance)

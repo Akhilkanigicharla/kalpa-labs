@@ -85,5 +85,33 @@ const sign = (b) => "sha256=" + crypto.createHmac("sha256", "appsecret").update(
   assert.ok(graph.sent.some((x) => x.to === "919833333331" && x.template && x.template.name === "bb_salon_review"), "review ask to the one who came");
   assert.ok(!graph.sent.some((x) => x.to === "919833333332" && x.template && x.template.name === "bb_salon_review"), "no review ask to the no-show");
   console.log("  ✓ M10: 9 PM list to owner, 'all done except 2' marks completed/no-show, review ask only to the completed visit");
+  // 5. A101: real-estate owner gets today's numbers at 9 PM and a 7 AM list of site visits
+  const istAt = (iso, hms) => new Date(Date.parse(`${iso}T${hms}+05:30`)).toISOString();
+  const rd = "2026-12-04", SKY = "Skyline Meadows, Kollur";
+  store.leads.push(
+    { id: "R1", client_id: "re1", contact: "919844444401", name: "Kiran", status: "booked", score: "hot", details: { service: SKY }, created_at: istAt(rd, "10:00:00"), updated_at: istAt(rd, "10:01:00") },
+    { id: "R2", client_id: "re1", contact: "919844444402", name: "Meena", status: "new", score: "hot", details: { area: "Kompally" }, created_at: istAt(rd, "12:00:00"), updated_at: istAt(rd, "12:00:00") },
+    { id: "R3", client_id: "sa1", contact: "919844444403", name: "Other shop", status: "new", score: "hot", details: { service: SKY }, created_at: istAt(rd, "12:00:00"), updated_at: istAt(rd, "12:00:00") });
+  store.messages.push(
+    { client_id: "re1", contact: "919844444401", direction: "in", created_at: istAt(rd, "10:00:00") }, { client_id: "re1", contact: "919844444401", direction: "out", created_at: istAt(rd, "10:00:05") },
+    { client_id: "re1", contact: "919844444402", direction: "in", created_at: istAt(rd, "12:00:00") });
+  store.bookings.push({ id: "RB1", client_id: "re1", contact: "919844444401", name: "Kiran", service: "2 BHK", date_iso: "2026-12-05", slot: "10:00 AM", status: "confirmed", created_at: istAt(rd, "10:01:00") });
+  const before = graph.sent.length;
+  const rdc = await require("./dayclose.js").handler({ queryStringParameters: { date: rd } });
+  assert.strictEqual(rdc.body, "lists sent 1", "no visits to mark today, but the numbers still go out");
+  const nums = graph.sent.slice(before).filter((x) => x.to === "919000000001" && x.text).pop();
+  assert.ok(nums && /🏠 Today's numbers/.test(nums.text.body), JSON.stringify(graph.sent.slice(before)));
+  assert.ok(nums.text.body.includes("👥 New buyers today: 2 (7 days: 2)") && nums.text.body.includes(`• ${SKY}: 1 today`), nums.text.body);
+  assert.ok(nums.text.body.includes("⚡ First reply: middle 5 sec · 1 of 1 within 60 sec") && nums.text.body.includes("⏳ 1 buyer still waiting"), nums.text.body);
+  assert.ok(nums.text.body.includes("📅 Site visits booked today: 1 (0 for today)"), nums.text.body);
+  assert.ok(!store.sessions.some((x) => x.contact === "919000000001" && x.state.dayclose && x.state.dayclose.date_iso === rd), "numbers only: no list to reply to");
+  const mo = await require("./morning.js").handler({ queryStringParameters: { date: "2026-12-05" } });
+  assert.strictEqual(mo.body, "morning lists sent 1", "only the real-estate client gets a morning list");
+  const ml = graph.sent.filter((x) => x.to === "919000000001" && x.text && /Good morning/.test(x.text.body)).pop();
+  assert.ok(ml && ml.text.body.includes(`1. 10:00 AM · Kiran · ${SKY} · ⏳ not confirmed yet`) && ml.text.body.includes("📞 Hot buyers with no visit booked: Meena"), ml && ml.text.body);
+  assert.ok(!/Other shop/.test(ml.text.body), "another client's lead never shows");
+  const quiet = await require("./morning.js").handler({ queryStringParameters: { date: "2027-03-01" } });
+  assert.strictEqual(quiet.body, "morning lists sent 0", "empty day sends nothing");
+  console.log("  ✓ A101: 9 PM real-estate numbers (buyers per listing, reply speed, visits) + 7 AM site-visit list");
   console.log("\nagent tests passed");
 })().catch((e) => { console.error(e); process.exit(1); });

@@ -66,3 +66,17 @@ Same 20 rows as v2 above still hold; only the rows the new screens touch are lis
 | 20 | Graceful error recovery | Done: a kit with no `mem`, `guide` or `res` still opens; a bad mistake list in a backup is refused whole (core test). |
 
 Missing: native-speaker read of the Telugu/Hindi wording of the new labels and the 106 memory notes (C107).
+
+# UX check: study methods + mistake reason (`03-kits/tracker-app`) · 5 Dec 2026
+
+Screens added: "Today's method" card, "10 study methods from Japan and China" screen, "Why did it go wrong?" on the mistake form, most-common-reason box in the notebook. Tests: core 33, phone 36 (tap sweep of the methods screen and the form in Telugu, light + dark, 390 px): PASS.
+
+| # | Pattern | New screens |
+|---|---|---|
+| 2 | Empty states | Done: the reason box shows only after 3 mistakes carry a reason; before that nothing empty is drawn (core test). |
+| 6 | Smart form validation | Done: the reason is optional ("Not sure" by default); anything outside the 4 reasons is stored as none (core test). |
+| 9 | Autosave | Done: the reason is saved with the mistake and survives reload and backup/restore (tests). |
+| 18 | Mobile-optimised layout | Done: 10 method cards, long Telugu lines wrap, no sideways scroll, taps ≥ 44 px (tap sweep). |
+| 20 | Graceful error recovery | Done: a kit without paper-mode flags gets the neutral wording; a backup with a bad reason value is cleaned, not refused (core test). |
+
+Missing: native-speaker read of the Telugu/Hindi method wording (C107).

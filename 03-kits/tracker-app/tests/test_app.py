@@ -97,7 +97,9 @@ def test_labels_complete():
     L = json.loads((HERE / "web/labels.json").read_text(encoding="utf-8"))
     assert set(L) == {"en", "te", "hi"} and set(L["en"]) == set(L["te"]) == set(L["hi"])
     used = set(re.findall(r"\bt\('(\w+)'", (HERE / "web/app.js").read_text(encoding="utf-8")))
-    used = (used - {'st', 'load_', 'tip_'}) | {'st0', 'st1', 'st2', 'st3', 'load_light', 'load_normal', 'load_intense'} | {f'tip_{i}' for i in range(1, 15)}      # t('st' + n), t('load_' + l), t('tip_' + n)
+    used = (used - {'st', 'load_'}) | {'st0', 'st1', 'st2', 'st3', 'load_light', 'load_normal', 'load_intense'}
+    used |= {f'm{i}_{p}' for i in range(1, 11) for p in 'nodw'} | {'m10_d_omr', 'm10_d_cbt', 'm10_neg0', 'm10_neg1'} | {f'mis_c{i}' for i in range(5)} | {f'mis_h{i}' for i in range(1, 5)}
+    assert not [k for k in L['en'] if k.startswith('tip_')]      # t('st' + n), t('load_' + l), t('tip_' + n)
     assert used <= set(L["en"]), used - set(L["en"])
 
 
@@ -731,6 +733,8 @@ def test_tap_sweep_v3_screens(site, browser, scheme):
     bad += [f"retry card: {x}" for x in TAP.sweep(pg)]; no_sideways(pg)
     pg.locator(".know").click()
     bad += [f"exam guide: {x}" for x in TAP.sweep(pg)]; no_sideways(pg)
+    pg.locator("nav button").nth(0).click(); pg.locator(".tip .btn").click()
+    bad += [f"methods: {x}" for x in TAP.sweep(pg)]; no_sideways(pg)
     pg.locator("nav button").nth(2).click()
     bad += [f"mocks + notebook: {x}" for x in TAP.sweep(pg)]; no_sideways(pg)
     pg.locator("nav button").nth(1).click()
@@ -740,7 +744,7 @@ def test_tap_sweep_v3_screens(site, browser, scheme):
     assert not bad, "\n".join(bad)
 
 
-def test_memory_note_per_topic_and_daily_tip(site, browser):
+def test_memory_note_per_topic_and_daily_method(site, browser):
     out, url = site
     k = json.loads((out / G2 / "kit.json").read_text(encoding="utf-8"))
     assert all(t.get("mem", {}).get("en") and t["mem"].get("te") for t in k["topics"]), "every Group 2 topic needs a memory note in English and Telugu"
@@ -765,3 +769,51 @@ def test_memory_note_per_topic_and_daily_tip(site, browser):
     ctx, pg = phone(browser); start(pg, url)                                 # a kit with no notes yet: no empty box
     pg.locator(".how").first.click(); assert pg.locator("#dlg[open] .mem").count() == 0
     ctx.close()
+
+
+def test_methods_are_worded_for_each_exam(site, browser):
+    out, url = site
+    x = {e: json.loads((out / e / "kit.json").read_text(encoding="utf-8"))["x"] for e in (G2, "ssc-gd", "ctet", "ssc-mts", "ap-police-constable")}
+    assert x["ssc-gd"] == {"omr": False, "cbt": True, "neg": 1} and x["ctet"]["neg"] == 0 and x["ap-police-constable"]["omr"]
+    assert x[G2] == {"omr": False, "cbt": False, "neg": -1} and x["ssc-mts"]["neg"] == -1      # not stated or mixed: say nothing
+    L = json.loads((HERE / "web/labels.json").read_text(encoding="utf-8"))
+    for lang in L:
+        text = " ".join(v for k, v in L[lang].items() if re.match(r"m\d+_|meth_|mis_[ch]", k))
+        assert not re.search(r"guarantee|100%|sure shot|topper|rank", text, re.I), lang
+    ctx, pg = phone(browser)
+    start_en(pg, url)
+    card = pg.locator(".tip"); expect(card).to_contain_text("Today's method")
+    card.get_by_role("button", name="See all 10 methods").click()
+    expect(pg.locator("h2")).to_have_text("10 study methods from Japan and China")
+    expect(pg.locator(".tip")).to_have_count(10)
+    body = pg.locator("#app").inner_text()
+    assert "TGPSC Group 2" in body and "1, 3, 7, 21 days" in body and "{" not in body
+    assert "costs marks" not in body and "leave no question blank" not in body and "OMR sheet" not in body
+    assert "2.38 to 0.38" in body and "not exams" in body and "not a promise of marks" in body
+    no_sideways(pg)
+    pg.locator(".btn.back").click(); expect(pg.locator(".tip")).to_have_count(1)
+    assert not pg.errors; ctx.close()
+    for exam, yes, no in (("ssc-gd", ["On the computer", "costs marks"], ["OMR sheet", "leave no question blank"]),
+                          ("ctet", ["leave no question blank"], ["costs marks"]),
+                          ("ap-police-constable", ["On the OMR sheet"], ["On the computer"])):
+        ctx, pg = phone(browser); start_en(pg, url, exam) if exam.startswith("ap-") else start(pg, url, exam)
+        pg.locator(".tip .btn").click(); body = pg.locator("#app").inner_text()
+        assert all(y in body for y in yes) and not any(n in body for n in no), exam
+        ctx.close()
+
+
+def test_mistake_reason_is_kept_and_summed_up(site, browser):
+    _, url = site
+    ctx, pg = phone(browser)
+    start_en(pg, url)
+    for i in range(3):
+        pg.get_by_role("button", name="Add a mistake").first.click()
+        pg.fill("#f-q", f"Q{i}"); pg.fill("#f-a", "A"); pg.select_option("#f-cause", "3" if i else "1")
+        pg.locator("#dlg .btn.primary").click()
+    pg.locator("nav button").nth(2).click()
+    box = pg.locator(".cause")
+    expect(box).to_contain_text("Most common reason so far: I misread the question (2 of 3).")
+    expect(box).to_contain_text("Read the last line of the question twice")
+    expect(pg.locator(".mis-row").first).to_contain_text("I misread the question")
+    pg.reload(); pg.locator("nav button").nth(2).click(); expect(pg.locator(".cause")).to_be_visible(); no_sideways(pg)
+    assert not pg.errors; ctx.close()

@@ -92,7 +92,7 @@
     tabs.textContent = '';
     var inner = h('div', { class: 'tabs-in' });
     [['today', 'nav_today'], ['progress', 'nav_progress'], ['mocks', 'nav_mocks'], ['more', 'nav_more']].forEach(function (x) {
-      var b = h('button', { class: 'tab', type: 'button', 'aria-current': (view === 'help' ? 'more' : view === 'guide' ? 'today' : view) === x[0] ? 'page' : null, on: { click: function () { go(x[0]); } } },
+      var b = h('button', { class: 'tab', type: 'button', 'aria-current': (view === 'help' ? 'more' : view === 'guide' || view === 'methods' ? 'today' : view) === x[0] ? 'page' : null, on: { click: function () { go(x[0]); } } },
         [svg(x[0]), h('span', { text: t(x[1]) })]);
       inner.appendChild(b);
     });
@@ -109,7 +109,7 @@
   function render() {
     applyLang(); streakChip(); buildTabs();
     app.textContent = ''; app.removeAttribute('aria-busy');
-    var screen = { today: today, progress: progress, mocks: mocks, more: more, help: help, guide: guide }[view]();
+    var screen = { today: today, progress: progress, mocks: mocks, more: more, help: help, guide: guide, methods: methods }[view]();
     screen.classList.add('screen'); app.appendChild(screen);
   }
 
@@ -160,7 +160,7 @@
     if (plan.later) out.appendChild(h('p', { class: 'muted small', text: t('later', { n: plan.later }) }));
     out.appendChild(h('div', { class: 'stack acts' }, [
       h('button', { type: 'button', class: 'btn wide', on: { click: function () { mistakeForm(''); } } }, [svg('plus'), t('mis_add')]),
-      h('section', { class: 'card stack tip' }, [h('b', { text: t('tip_title') }), h('p', { text: t('tip_' + (KT.daysBetween('2026-01-01', d) % 14 + 14) % 14 + 1) })])]));
+      methodCard((KT.daysBetween('2026-01-01', d) % METHODS + METHODS) % METHODS + 1, true)]));
     return out;
   }
 
@@ -183,8 +183,9 @@
     var f = { q: field('q', t('mis_q'), 'text', { maxlength: 300, autocomplete: 'off', enterkeyhint: 'next', placeholder: t('mis_q_ph') }),
       a: field('a', t('mis_a_label'), 'text', { maxlength: 300, autocomplete: 'off', enterkeyhint: 'done', placeholder: t('mis_a_ph') }) };
     var tp = tid ? topicById(tid) : null;
-    openDialog(t('mis_add'), [tp ? h('p', { class: 'muted small', text: name(tp) }) : null, f.q.el, f.a.el, h('p', { class: 'muted small', text: t('mis_how') })].filter(Boolean), t('save'), 'primary', function () {
-      var c = KT.checkMistake({ q: f.q.inp.value, a: f.a.inp.value, tid: tid }, kit);
+    var csel = h('select', { id: 'f-cause', name: 'cause' }, [0, 1, 2, 3, 4].map(function (n) { return h('option', { value: String(n), text: t(CAUSE[n]) }); }));
+    openDialog(t('mis_add'), [tp ? h('p', { class: 'muted small', text: name(tp) }) : null, f.q.el, f.a.el, h('div', { class: 'field' }, [h('label', { for: 'f-cause', text: t('mis_why') }), csel]), h('p', { class: 'muted small', text: t('mis_how') })].filter(Boolean), t('save'), 'primary', function () {
+      var c = KT.checkMistake({ q: f.q.inp.value, a: f.a.inp.value, tid: tid, c: csel.value }, kit);
       ['q', 'a'].forEach(function (k) { var e = !c.ok && c.errors[k] ? t(c.errors[k]) : ''; f[k].inp.setAttribute('aria-invalid', e ? 'true' : 'false'); document.getElementById('f-' + k + '-e').textContent = e; });
       if (!c.ok) { f[c.errors.q ? 'q' : 'a'].inp.focus(); return false; }
       KT.addMistake(S, c.mistake, day()); save(); render(); toast(t('mis_saved')); return true;
@@ -200,9 +201,11 @@
     out.appendChild(h('div', { class: 'h' }, [h('h2', { text: t('mis_title') }), h('span', { class: 'num muted small', text: t('mis_count', { a: c.open, b: c.mastered }) })]));
     out.appendChild(h('p', { class: 'muted small', text: t('mis_how') }));
     out.appendChild(h('button', { type: 'button', class: 'btn wide', on: { click: function () { mistakeForm(''); } } }, [svg('plus'), t('mis_add')]));
+    var cs = KT.mistakeCauses(S);
+    if (cs.top) out.appendChild(h('section', { class: 'mem cause' }, [h('b', { text: t('mis_top', { c: t(CAUSE[cs.top]), n: cs.n[cs.top], t: cs.tagged }) }), h('p', { text: t(HINT[cs.top]) })]));
     S.mistakes.slice().reverse().slice(0, 100).forEach(function (m) {
       var st = m.step >= KT.MISTAKE_GAPS.length ? t('mis_done') : t('mis_next', { date: fmtDate(m.due) });
-      out.appendChild(h('div', { class: 'mock mis-row' }, [h('span', { class: 'tb' }, [h('b', { text: m.q }), h('span', { class: 'small', text: t('mis_a') + ' ' + m.a }), h('span', { class: 'muted small num', text: st })]),
+      out.appendChild(h('div', { class: 'mock mis-row' }, [h('span', { class: 'tb' }, [h('b', { text: m.q }), h('span', { class: 'small', text: t('mis_a') + ' ' + m.a }), h('span', { class: 'muted small num', text: (m.c ? t(CAUSE[m.c]) + ' · ' : '') + st })]),
         h('button', { type: 'button', class: 'icon-btn', 'aria-label': t('delete') + ': ' + m.q, on: { click: function () { delMistake(m); } } }, [svg('trash')])]));
     });
     return out;
@@ -234,6 +237,31 @@
   }
 
   // ---------- Know your exam: checked facts, target and free material, in the student's language ----------
+  // 10 study methods from Japan and China, each worded for this exam (paper mode and negative marking come from the kit).
+  var METHODS = 10, CAUSE = ['mis_c0', 'mis_c1', 'mis_c2', 'mis_c3', 'mis_c4'], HINT = ['', 'mis_h1', 'mis_h2', 'mis_h3', 'mis_h4'];
+  function mt(i, part, vars) { var key = 'm' + i + '_' + part; return t(key, vars); }
+  function methodDo(i) {
+    var x = kit.x || {}, part = 'd';
+    if (i === 10 && x.omr !== x.cbt) part = x.omr ? 'd_omr' : 'd_cbt';
+    var s = mt(i, part, { exam: kit.short, days: (kit.plan.revision || []).join(', '), start: t('timer_start') });
+    if (i === 10 && (x.neg === 1 || x.neg === 0)) s += ' ' + mt(10, 'neg' + x.neg);
+    return s;
+  }
+  function methodCard(i, brief) {
+    var kids = [brief ? h('span', { class: 'muted small', text: t('meth_today') }) : null, h('b', { text: i + '. ' + mt(i, 'n') }), h('span', { class: 'muted small', lang: 'en', text: mt(i, 'o') }), h('p', { text: methodDo(i) })];
+    if (brief) kids.push(h('button', { type: 'button', class: 'btn wide', text: t('meth_all'), on: { click: function () { go('methods'); } } }));
+    else kids.push(h('p', { class: 'muted small' }, [h('b', { text: t('meth_why') + ' ' }), h('span', { text: mt(i, 'w') })]));
+    return h('section', { class: 'card stack tip' }, kids.filter(Boolean));
+  }
+  function methods() {
+    var out = h('div', { class: 'man' });
+    out.appendChild(h('button', { type: 'button', class: 'btn back', on: { click: function () { go('today'); } } }, [svg('back'), t('nav_today')]));
+    out.appendChild(h('h2', { text: t('meth_title') }));
+    out.appendChild(h('p', { class: 'muted small', text: t('meth_sub', { exam: kit.short }) }));
+    for (var i = 1; i <= METHODS; i++) out.appendChild(methodCard(i, false));
+    out.appendChild(h('p', { class: 'foot', text: t('meth_note') }));
+    return out;
+  }
   function guide() {
     var out = h('div', { class: 'man' });
     out.appendChild(h('button', { type: 'button', class: 'btn back', on: { click: function () { go('today'); } } }, [svg('back'), t('nav_today')]));

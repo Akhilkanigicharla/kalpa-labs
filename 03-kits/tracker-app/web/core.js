@@ -174,12 +174,20 @@
     if (!a) e.a = 'err_need';
     if (Object.keys(e).length) return { ok: false, errors: e };
     var tid = kit.topics.some(function (t) { return t.id === f.tid; }) ? f.tid : '';
-    return { ok: true, mistake: { id: 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), q: q, a: a, tid: tid, step: 0, due: '', d: '' } };
+    var c = [1, 2, 3, 4].indexOf(Number(f.c)) >= 0 ? Number(f.c) : 0;
+    return { ok: true, mistake: { id: 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), q: q, a: a, tid: tid, c: c, step: 0, due: '', d: '' } };
   }
   function addMistake(state, m, day) {
     m.d = day; m.step = 0; m.due = addDays(day, MISTAKE_GAPS[0]);
     state.mistakes.push(m); if (state.mistakes.length > MAX_MISTAKES) state.mistakes.shift();
     markActive(state, day);
+  }
+  // Why the mistakes happen: counts per cause and the most common one (only once 3 mistakes carry a cause).
+  function mistakeCauses(state) {
+    var n = [0, 0, 0, 0, 0], t = 0, top = 0;
+    (state.mistakes || []).forEach(function (m) { if (m.c >= 1 && m.c <= 4) { n[m.c]++; t++; } });
+    for (var i = 1; i <= 4; i++) if (n[i] > n[top]) top = i;
+    return { n: n, tagged: t, top: t >= 3 ? top : 0 };
   }
   function mistakesDue(state, day) { return (state.mistakes || []).filter(function (m) { return m.due && m.due <= day; }); }
   function retryMistake(state, id, ok, day) {
@@ -247,7 +255,7 @@
     });
     (Array.isArray(raw.mistakes) ? raw.mistakes : []).slice(0, MAX_MISTAKES).forEach(function (m) {
       if (!m || typeof m !== 'object' || typeof m.q !== 'string' || typeof m.a !== 'string') return;
-      var c = checkMistake({ q: m.q, a: m.a, tid: m.tid }, kit); if (!c.ok) return;
+      var c = checkMistake({ q: m.q, a: m.a, tid: m.tid, c: m.c }, kit); if (!c.ok) return;
       var x = c.mistake;
       if (typeof m.id === 'string' && /^[a-z0-9]{1,24}$/.test(m.id)) x.id = m.id;
       x.step = Number.isInteger(m.step) && m.step >= 0 && m.step <= MISTAKE_GAPS.length ? m.step : 0;
@@ -325,7 +333,7 @@
     return { ok: true, text: L.map(fold).join('\r\n') + '\r\n' };
   }
 
-  var KT = { MISTAKE_GAPS: MISTAKE_GAPS, MAX_MISTAKES: MAX_MISTAKES, checkMistake: checkMistake, addMistake: addMistake, mistakesDue: mistakesDue, retryMistake: retryMistake, mistakeCount: mistakeCount, weakestPaper: weakestPaper, STATUS: STATUS, REV_PER_DAY: REV_PER_DAY, MAX_IMPORT: MAX_IMPORT, iso: iso, isIso: isIso, addDays: addDays, daysBetween: daysBetween, fresh: fresh,
+  var KT = { MISTAKE_GAPS: MISTAKE_GAPS, MAX_MISTAKES: MAX_MISTAKES, checkMistake: checkMistake, addMistake: addMistake, mistakesDue: mistakesDue, mistakeCauses: mistakeCauses, retryMistake: retryMistake, mistakeCount: mistakeCount, weakestPaper: weakestPaper, STATUS: STATUS, REV_PER_DAY: REV_PER_DAY, MAX_IMPORT: MAX_IMPORT, iso: iso, isIso: isIso, addDays: addDays, daysBetween: daysBetween, fresh: fresh,
     topicState: topicState, countdown: countdown, perDay: perDay, revisionsDue: revisionsDue, today: today, learn: learn, revise: revise,
     undo: undo, setStatus: setStatus, streak: streak, subjects: subjects, mockRows: mockRows, checkMock: checkMock,
     importState: importState, exportState: exportState,

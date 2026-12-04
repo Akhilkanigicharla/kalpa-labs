@@ -263,4 +263,4 @@ input[type=date],input[type=time]{min-height:52px}
 .key i.k3{height:0;background:none;border-top:2px dashed var(--warn);border-radius:0}
 .h .num{white-space:nowrap;flex:none}
 .mem{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:var(--r-m);background:color-mix(in srgb,var(--world) 9%,var(--panel));box-shadow:0 0 0 1px color-mix(in srgb,var(--world) 30%,transparent)}
-.mem p,.tip p{margin:0;line-height:1.5}
+.mem p,.tip p{margin:0;line-height:1.5}.tip .btn{margin-top:4px}

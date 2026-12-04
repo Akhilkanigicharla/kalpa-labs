@@ -329,6 +329,17 @@ test('backup: mistakes survive export/import; hostile ones are dropped', () => {
   assert.equal(KT.importState(JSON.stringify(many), kit).state.mistakes.length, KT.MAX_MISTAKES);
 });
 
+test('mistakes: the reason is kept when valid, dropped when not, and the most common one shows after 3', () => {
+  const s = S(), add = (c) => KT.addMistake(s, KT.checkMistake({ q: 'Q', a: 'A', tid: '', c }, kit).mistake, '2026-12-01');
+  add('2'); add(2); assert.equal(KT.mistakeCauses(s).top, 0);                    // 2 tagged: too few to call a pattern
+  add(9); add('<script>'); add(undefined);
+  assert.deepEqual(s.mistakes.map((m) => m.c), [2, 2, 0, 0, 0]);
+  add(4); const r = KT.mistakeCauses(s); assert.equal(r.top, 2); assert.equal(r.tagged, 3); assert.equal(r.n[2], 2);
+  const raw = JSON.parse(KT.exportState(s)); raw.mistakes[0].c = 'x'; raw.mistakes[5].c = 4;
+  const back = KT.importState(JSON.stringify(raw), kit).state.mistakes;
+  assert.equal(back[0].c, 0); assert.equal(back[1].c, 2); assert.equal(back[5].c, 4);
+});
+
 test('mocks: paper is kept when valid; weakest paper needs scores in 2+ papers', () => {
   const k2 = Object.assign({}, kit, { papers: [{ en: 'Paper I' }, { en: 'Paper II' }], target: 63 });
   const m = (p, got) => KT.checkMock({ date: '2026-12-01', name: '', got, total: 150, tried: null, right: null, paper: p }, '2026-12-01', k2).mock;

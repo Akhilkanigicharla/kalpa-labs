@@ -24,10 +24,14 @@ python3 social/captions.py --video out/walk.mp4 --lang te --script script.txt --
 #   2-line Kalpa captions burned in (A99, replaces CapCut). faster-whisper (MIT) times English/Hindi;
 #   Telugu needs --script (Whisper's Telugu spelling isn't good enough) and is timed by the speech itself.
 #   --srt out/walk.srt also writes an SRT. pip install -r social/requirements-captions.txt
+python3 -m social.youtube shorts segments.json price parking   # A102: best 15-58 s Shorts + 9:16 ffmpeg commands
+python3 -m social.youtube retention studio.csv 120             # biggest drops in a Studio retention export
+python3 -m social.youtube upload out/walk.mp4 meta.json        # YouTube upload plan; --live needs YT_OAUTH_JSON
+#   (client_id, client_secret, refresh_token) + KL_YT_GO=go; always private unless the owner says public
 ```
 
 ## Tests
-`python3 social/test_social.py` (offline; part of `tools/test-all.sh`).
+`python3 social/test_social.py` and `python3 social/test_youtube.py` (offline; part of `tools/test-all.sh`).
 `python3 social/test_captions.py` (offline) and `python3 social/test_captions_timing.py` (real Telugu, Hindi and English clips: captions within 0.5 s; needs faster-whisper, else it skips; runs in the "Social captions" Action).
 
 ## Rules it keeps

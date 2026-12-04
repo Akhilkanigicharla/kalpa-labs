@@ -778,5 +778,39 @@
   "created": "2026-12-04T07:00:00Z",
   "updated": "2026-12-04T07:00:00Z",
   "output": "00-hq/knowledge/K219.md"
+ },
+ {
+  "id": "K220",
+  "world": "b1",
+  "owner": "Quill",
+  "title": "A102 follow-up: YouTube Short titles + descriptions for property tours (5 languages)",
+  "read": [
+   "01-botbhai/botbhai/social/youtube.py"
+  ],
+  "details": "For BotBhai real-estate clients posting Shorts cut from a walkthrough (price, parking, sunlight, balcony clips): write 8 Short title templates (max 60 characters, no < or >, placeholders {area} {bhk} {price}) and one 2-line description template, each in English, Telugu script, Hindi script, Tenglish and Hinglish. No guaranteed-return or 'best deal' claims; add a '#ad' line variant for paid promotion (ASCI).",
+  "min_items": 40,
+  "tries": 0,
+  "status": "todo",
+  "priority": "P2",
+  "created": "2026-12-04T16:30:00Z",
+  "updated": "2026-12-04T16:30:00Z",
+  "output": "00-hq/knowledge/K220.md"
+ },
+ {
+  "id": "K221",
+  "world": "b1",
+  "owner": "Quill",
+  "title": "A81 prep: 'how a booking works' explainer labels (English + Telugu)",
+  "read": [
+   "01-botbhai/botbhai/README.md"
+  ],
+  "details": "For an interactive figure on the BotBhai page showing an appointment book whose slot locks when a customer books on WhatsApp: write 8 short labels (max 5 words each) for the steps (customer asks, bot shows free slots, customer picks, slot locks, owner sees it, reminder sent, customer arrives, review asked) and a 1-sentence caption, in English and Telugu script. Plain words a salon owner uses.",
+  "min_items": 9,
+  "tries": 0,
+  "status": "todo",
+  "priority": "P2",
+  "created": "2026-12-04T16:30:00Z",
+  "updated": "2026-12-04T16:30:00Z",
+  "output": "00-hq/knowledge/K221.md"
  }
 ]

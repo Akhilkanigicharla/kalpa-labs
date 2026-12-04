@@ -49,6 +49,7 @@ for st in salon gym realestate examkits; do  # 20 Kalpa SEO checks on a sample c
 done
 python3 tools/test_cards.py
 python3 social/test_social.py
+python3 social/test_youtube.py
 python3 social/test_voiceover.py
 python3 social/test_captions.py
 python3 social/test_captions_timing.py

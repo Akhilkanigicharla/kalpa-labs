@@ -27,7 +27,7 @@ function draw() {
   renderSessions($("list"), shown, {
     send, refresh, pageSize: 200, where: "options", track,
     deleted: (r) => offerUndo(r.id, r.name),
-    extra: (r) => { const b = document.createElement("button"); b.type = "button"; b.textContent = "Edit tabs"; b.setAttribute("aria-label", `Edit ${r.name}`); b.onclick = () => void openEditor(r.id); return [b]; },
+    extra: (r) => { const b = document.createElement("button"); b.type = "button"; b.textContent = "Edit tabs"; b.setAttribute("aria-label", `Edit tabs: ${r.name}`); b.onclick = () => void openEditor(r.id); return [b]; },
   }, rows.length ? "No session matches." : "Nothing saved yet. Use the toolbar button: Save all tabs.");
 }
 

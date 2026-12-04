@@ -130,7 +130,7 @@ try {
   const ed = await ctx.newPage(); await ed.setViewportSize({ width: 390, height: 800 }); await ed.goto(`chrome-extension://${id}/options.html`); await ed.waitForTimeout(500);
   const tabsOf = async (sid) => (await popup.evaluate((x) => chrome.runtime.sendMessage({ type: "session-get", id: x }), sid)).session?.windows.flatMap((w) => w.tabs.map((t) => t.url)) ?? null;
   await ed.locator(".sess", { hasText: "Renamed" }).locator(".sess-toggle").click();
-  await ed.getByRole("button", { name: "Edit Renamed" }).click(); await ed.waitForTimeout(300);
+  await ed.getByRole("button", { name: "Edit tabs: Renamed" }).click(); await ed.waitForTimeout(300);
   check(await ed.locator("#edit").isVisible() && (await ed.locator("#edit-tabs li").count()) === saved.counts.tabs, "editor lists every tab");
   await ed.locator("#edit-other").selectOption("edit-b");
   await ed.locator("#edit-tabs li").first().getByRole("button", { name: /^Move / }).click(); await ed.waitForTimeout(400);
@@ -142,7 +142,7 @@ try {
   check((await tabsOf(saved.session.id)).length === saved.counts.tabs - 1, "Remove drops one tab");
   await ed.locator("#undo-btn").click(); await ed.waitForTimeout(400);
   await ed.locator(".sess", { hasText: "Second" }).first().locator(".sess-toggle").click();
-  await ed.getByRole("button", { name: "Edit Second" }).click(); await ed.waitForTimeout(300);
+  await ed.getByRole("button", { name: "Edit tabs: Second" }).click(); await ed.waitForTimeout(300);
   await ed.locator("#edit-other").selectOption(saved.session.id);
   await ed.locator("#edit-merge").click(); await ed.waitForTimeout(400);
   const trashNow = await popup.evaluate(() => chrome.runtime.sendMessage({ type: "trash-list" }));

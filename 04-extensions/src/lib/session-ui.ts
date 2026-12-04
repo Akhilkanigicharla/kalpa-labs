@@ -93,7 +93,6 @@ function sessionRow(r: Row, o: ListOpts): HTMLLIElement {
   meta.append(name, sub);
   toggle.append(icons, meta);
   if (r.starred) { const s = el("span", "star-mark", "★"); s.setAttribute("aria-label", "Starred"); toggle.append(s); }
-  toggle.setAttribute("aria-label", `${r.name}, ${sub.textContent}. Show tabs`);
   const status = el("p", "sess-status"); status.setAttribute("role", "status"); status.setAttribute("aria-live", "polite");
   const open = button("Restore", "open", `Restore ${r.name}`);
   wireRestore(open, status, r.id, r.tabs, o.send);
@@ -120,12 +119,12 @@ async function fillBody(body: HTMLElement, r: Row, o: ListOpts, status: HTMLElem
   const s = g.session;
   // toolbar
   const bar = el("div", "sess-bar");
-  const here = button("Open here", "", `Open ${r.name} in this window`);
+  const here = button("Open here", "", `Open here: ${r.name}`);
   wireRestore(here, status, r.id, r.tabs, o.send, "Open here", undefined, { scope: "here" });
-  const star = button(r.starred ? "★ Starred" : "☆ Star", "", r.starred ? `Unstar ${r.name}` : `Star ${r.name}: keep it at the top`);
-  star.setAttribute("aria-pressed", String(!!r.starred));
+  const star = button(r.starred ? "Starred" : "Star", r.starred ? "star-btn on" : "star-btn", `${r.starred ? "Starred" : "Star"}: ${r.name}`);
+  star.setAttribute("aria-pressed", String(!!r.starred)); star.title = r.starred ? "Starred: stays at the top and is never auto-deleted" : "Keep at the top; never auto-deleted";
   star.onclick = async () => { const x = await o.send<{ starred: boolean }>({ type: "star", id: r.id }); if (!x.ok) { status.textContent = x.error || "Could not star."; return; } await o.refresh(); };
-  const copy = button("Copy links", "", `Copy every link in ${r.name}`);
+  const copy = button("Copy links", "", `Copy links: ${r.name}`);
   copy.onclick = async () => {
     const lines = s.windows.flatMap((w) => w.tabs.map((t) => `${t.url} | ${t.title}`)).join("\n");
     try { await navigator.clipboard.writeText(lines); o.track?.("copied_links", { tabs: countOf(s) }); status.textContent = `Copied ${plural(countOf(s), "link")}. Paste into notes, email or another tab saver.`; }
@@ -167,8 +166,8 @@ async function fillBody(body: HTMLElement, r: Row, o: ListOpts, status: HTMLElem
 function tabItem(url: string, title: string, pinned: boolean, grouped: boolean, opened?: () => void): HTMLLIElement {
   const li = el("li", grouped ? "in-grp" : "");
   const ok = restorable(url);
-  const b = button("", "tab", ok ? `Open ${title || url}` : `${title || url} (can't be reopened)`);
-  b.disabled = !ok; b.title = url;
+  const b = button("", "tab");   // the visible title + site is the name (voice control says what it sees)
+  b.disabled = !ok; b.title = ok ? url : `${url} (this kind of page can't be reopened)`;
   const text = el("span", "tab-text");
   text.append(el("span", "tab-title", title || url), el("span", "tab-host", `${hostOf(url) || url.slice(0, 60)}${pinned ? " · pinned" : ""}`));
   b.append(favicon(url), text);

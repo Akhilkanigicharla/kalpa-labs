@@ -8,7 +8,7 @@
   --bg:#F2EEE3; --panel:#FCFAF4; --fg:#1E2A1F; --muted:#5A6152; --rule:#DCD5C3; --accent:#7A3F5E; --accent-fg:#fff;
   --madder:#8A4A28; --gold:#C38E12; --hero:#1D3A25; --bad:#B13A2D;
   --f-display:"Rozha One",Georgia,serif; --f-body:"Anek Latin",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,monospace;
-  --soft: color-mix(in srgb, var(--accent) 8%, var(--panel)); --ok:#1E7A45;
+  --soft: color-mix(in srgb, var(--accent) 8%, var(--panel)); --ok:#17683A;
   --shadow: 0 1px 2px rgb(30 42 31 / .06), 0 2px 8px rgb(30 42 31 / .05);
 }
 @media (prefers-color-scheme: dark) { :root {
@@ -160,3 +160,5 @@ textarea { width: 100%; margin-top: 8px; border-radius: 12px; border: 1px solid 
 .sess-list > .group-label { display: block; background: none; border: 0; padding: 8px 2px 0; font: 600 12px var(--f-body); color: var(--muted); }
 .sess-list > .more-row { display: block; background: none; border: 0; padding: 0; text-align: center; }
 .sess-list > .more-row .more { margin: 0 auto; }
+.star-btn::before { content: "☆ "; }
+.star-btn.on::before { content: "★ "; color: var(--gold); }

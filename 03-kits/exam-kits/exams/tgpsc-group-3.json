@@ -14,21 +14,31 @@
    "name": "Paper I: General Studies & General Abilities",
    "sections": [
     {
-     "name": "General Studies & Abilities",
+     "name": "General Studies & General Abilities",
      "questions": 150,
      "marks": 150,
      "topics": [
-      "Current affairs: regional, national and international",
+      "Current affairs: regional (Telangana)",
+      "Current affairs: national",
+      "Current affairs: international",
       "International relations and events",
-      "General science; India's achievements in science and technology",
-      "Environmental issues; disaster management: prevention and mitigation",
-      "World geography, Indian geography and geography of Telangana",
+      "General science: physics and chemistry in daily life",
+      "General science: biology, health and diseases",
+      "India's achievements in science and technology (space, defence, IT, nuclear)",
+      "Environmental issues: pollution, climate change, biodiversity",
+      "Disaster management: prevention and mitigation strategies",
+      "World geography",
+      "Indian geography: physical (relief, rivers, climate, soils)",
+      "Indian geography: economic (agriculture, minerals, industries, population)",
+      "Geography of Telangana State (districts, rivers, projects, forests, minerals)",
       "History and cultural heritage of India",
-      "Society, culture, heritage, arts and literature of Telangana",
-      "Policies of Telangana State",
-      "Social exclusion; rights issues (gender, caste, tribe, disability) and inclusive policies",
-      "Logical reasoning, analytical ability and data interpretation",
-      "Basic English (10th class standard)"
+      "Society, culture, heritage and arts of Telangana (fairs, festivals, crafts)",
+      "Literature of Telangana: poets and writers",
+      "Policies of Telangana State: welfare and development schemes",
+      "Social exclusion, rights issues and inclusive policies",
+      "Logical reasoning and analytical ability",
+      "Data interpretation: tables, bar and pie charts",
+      "Basic English (8th class standard): grammar, vocabulary, comprehension"
      ]
     }
    ]
@@ -37,18 +47,26 @@
    "name": "Paper II: History, Polity & Society",
    "sections": [
     {
-     "name": "Socio-cultural history of India and Telangana",
+     "name": "Socio-cultural history of Telangana and formation of Telangana State",
      "questions": 50,
      "marks": 50,
      "topics": [
-      "Indus Valley civilisation; Vedic age",
-      "Buddhism and Jainism",
-      "Mauryas, Guptas and South Indian dynasties",
-      "Delhi Sultanate, Mughals, Bhakti and Sufi movements",
-      "British rule, socio-religious reform movements, national movement",
-      "Satavahanas, Ikshvakus, Vishnukundins in Telangana",
-      "Kakatiyas and Qutb Shahis",
-      "Asaf Jahis and Hyderabad State; social and cultural movements in Telangana"
+      "Satavahanas, Ikshvakus, Vishnukundins, Mudigonda and Vemulawada Chalukyas: contribution to culture",
+      "Ancient Telangana: social and religious conditions; Buddhism and Jainism",
+      "Ancient Telangana: growth of language and literature, art and architecture",
+      "Kakatiya kingdom: establishment, socio-cultural development, language and literature",
+      "Kakatiyas: Sammakka-Sarakka revolt (popular protest); art, architecture and fine arts",
+      "Rachakonda and Devarakonda Velamas: social and religious conditions, language and literature",
+      "Qutb Shahis: language, literature, art, architecture, festivals, dance and music; emergence of composite culture",
+      "Asaf Jahi dynasty; Nizam-British relations; Salar Jung reforms and their impact",
+      "Under the Nizams: socio-cultural and religious conditions, educational reforms, Osmania University, growth of employment and rise of the middle classes",
+      "Socio-cultural and political awakening: Arya Samaj, Andhra Mahasabha, Andhra Saraswatha Parishat, literary and library movements",
+      "Adi-Hindu movement; Andhra Mahila Sabha and the growth of the women's movement",
+      "Tribal revolts: Ramji Gond and Kumaram Bheem; Telangana peasant armed struggle: causes and consequences",
+      "Integration of Hyderabad State into the Indian Union; formation of Andhra Pradesh; Gentlemen's Agreement",
+      "Mulki movement 1952–56; violation of safeguards; regional imbalances; assertion of Telangana identity",
+      "Agitation for a separate Telangana State, 1969–70",
+      "Popular protest against discrimination and movements towards the formation of Telangana State, 1971–2014"
      ]
     },
     {
@@ -56,14 +74,17 @@
      "questions": 50,
      "marks": 50,
      "topics": [
-      "Making of the Constitution, Preamble, salient features",
-      "Fundamental rights, directive principles, fundamental duties",
-      "Union and State executive and legislature",
-      "Centre–State relations; federalism",
-      "Local government: 73rd and 74th amendments",
-      "Judiciary and judicial review",
-      "Election Commission and other constitutional bodies",
-      "Welfare and protection mechanisms for SC, ST, BC, minorities and women"
+      "Evolution of the Constitution; nature, salient features, Preamble",
+      "Fundamental Rights, Directive Principles, Fundamental Duties",
+      "Indian federalism: legislative, financial, administrative powers of Union and States",
+      "Union and State executive: President, Prime Minister, Governor, Chief Minister, Councils of Ministers",
+      "Amendment procedure and major Amendment Acts",
+      "Rural and urban governance: 73rd and 74th Amendment Acts",
+      "Election Commission, electoral laws, political parties, anti-defection law, electoral reforms",
+      "Judicial system: Supreme Court, High Courts, judicial review, judicial activism",
+      "Special constitutional provisions for SC, ST, BC, women, minorities and EWS",
+      "National Commissions: SC, ST, BC, women, minorities, human rights",
+      "National integration: insurgency, internal security, inter-state disputes"
      ]
     },
     {
@@ -71,11 +92,14 @@
      "questions": 50,
      "marks": 50,
      "topics": [
-      "Indian social structure: caste, family, tribe, religion",
-      "Social issues: inequality, gender, child labour, regionalism",
-      "Social movements",
-      "Telangana-specific social issues",
-      "Welfare policies and programmes of India and Telangana"
+      "Indian social structure: family, marriage, kinship, caste, tribe, ethnicity, religion, women",
+      "Inequality and exclusion: casteism, communalism, regionalism",
+      "Violence against women, child labour, human trafficking, disability, the aged, transgender issues",
+      "Social movements: peasant, tribal, backward classes, Dalit",
+      "Social movements: environmental movement, women's movement, regional autonomy, human rights and civil rights",
+      "Affirmative policies for SCs, STs, OBCs, women, minorities, labour, disabled, children",
+      "Welfare programmes: employment, poverty alleviation (rural and urban), women and child welfare, tribal welfare",
+      "Society in Telangana: vetti, jogini, devadasi, child labour, girl child, fluorosis, migration; farmers, artisan and service communities in distress"
      ]
     }
    ]
@@ -88,11 +112,14 @@
      "questions": 50,
      "marks": 50,
      "topics": [
-      "Growth and development; national income",
-      "Demography, poverty and unemployment",
-      "Planning and NITI Aayog",
-      "Agriculture, industry and services",
-      "Money, banking, inflation and fiscal policy"
+      "Demography: population size and growth, demographic dividend, sectoral distribution of population, population policies",
+      "National income: concepts, measurement, trends, sectoral contribution, per capita income",
+      "Agriculture: cropping pattern, productivity, Green Revolution, irrigation",
+      "Agricultural finance, marketing, agricultural pricing, subsidies, food security, agricultural labour, allied sectors",
+      "Industry: growth, industrial policies, large industries, MSMEs, industrial finance",
+      "Services sector, economic infrastructure and India's foreign trade",
+      "Five Year Plans (targets, achievements, failures) and NITI Aayog",
+      "Budget, deficit concepts, FRBM, recent Union Budgets, public revenue, expenditure, public debt, Finance Commissions"
      ]
     },
     {
@@ -100,11 +127,15 @@
      "questions": 50,
      "marks": 50,
      "topics": [
-      "Economy of Hyderabad State and Telangana (to 2014)",
-      "Land reforms and agriculture in Telangana",
-      "Irrigation and allied sectors",
-      "Industry and services in Telangana",
-      "Telangana budget and welfare schemes"
+      "Telangana economy in undivided Andhra Pradesh (1956–2014)",
+      "State finances: Dhar Commission, Wanchu, Lalit and Bhargava Committees",
+      "Land reforms in Telangana",
+      "Telangana economy since 2014: sectoral contribution, per capita income",
+      "Telangana demography and HRD: population growth, age structure, demographic dividend",
+      "Telangana agriculture: growth trends, share in GSDP/GSVA, land use and land holdings, cropping pattern",
+      "Telangana irrigation, allied sectors, agricultural policies and programmes",
+      "Telangana industry and services: share in GSDP, MSMEs, industrial policies, infrastructure",
+      "Telangana state finances: revenue, expenditure, debt, state budgets, welfare policies"
      ]
     },
     {
@@ -112,11 +143,12 @@
      "questions": 50,
      "marks": 50,
      "topics": [
-      "Development dynamics and regional inequality",
-      "Economic reforms since 1991",
-      "Sustainable development and environment",
-      "Displacement and rehabilitation",
-      "Social and economic change"
+      "Growth and development: concepts, under-development, measurement",
+      "Human development: HDI and Human Development Reports",
+      "Social development: health and education, social inequalities (caste, gender, religion), social transformation, social security",
+      "Poverty and unemployment: concepts, measurement, income inequalities, welfare programmes",
+      "Regional inequalities: urbanisation, migration, land acquisition, resettlement and rehabilitation",
+      "Environment and sustainable development: pollution and its control, environmental policies of India"
      ]
     }
    ]
@@ -124,9 +156,9 @@
  ],
  "sources": [
   "https://www.tgpsc.gov.in",
-  "https://education.sakshi.com/en/tspsc/education-news/download-telangana-group-3-exam-pattern-and-syllabus-pdf-166263",
-  "https://telanganatoday.com/here-is-all-about-tspsc-group-iii-exams"
+  "https://websitenew.tgpsc.gov.in/directRecruitment",
+  "https://websitenew.tgpsc.gov.in/preview/RElSRUNUUkVDUlVJVE1FTlROT1RJLzI5LTIwMjItR1JPVVAtSUlJLTIwMjIyMDIzMDEyNDE5NDgyOC5wZGY=r95v17a0y2d8i13v"
  ],
  "id": "tgpsc-group-3",
- "checked": "2026-11-06"
+ "checked": "2026-12-05"
 }

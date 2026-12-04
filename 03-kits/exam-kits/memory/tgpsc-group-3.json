@@ -1,0 +1,359 @@
+{
+ "exam": "tgpsc-group-3",
+ "checked": "2026-12-05",
+ "review": {
+  "source": "Copied unchanged from exam-kits/memory/tgpsc-group-2.json (independently fact-checked 4 Dec 2026) for topics whose official text is the same or which the note fits whole. 7 Telangana-history topics have no note yet."
+ },
+ "notes": [
+  {
+   "topic": "Current affairs: regional (Telangana)",
+   "en": "Keep one page a week: 5 Telangana headlines, each as who, what, where. On Sunday cover the page and say all 5 aloud. A scheme sticks when you tie it to one person you know who would use it.",
+   "te": "వారానికి ఒక పేజీ పెట్టుకోండి: 5 తెలంగాణ వార్తలు, ప్రతిదీ ఎవరు, ఏమిటి, ఎక్కడ అని. ఆదివారం పేజీ మూసి ఐదూ పైకి చెప్పండి. ఒక పథకాన్ని అది ఉపయోగపడే మీకు తెలిసిన ఒక వ్యక్తితో ముడిపెడితే గుర్తుంటుంది."
+  },
+  {
+   "topic": "Current affairs: national",
+   "en": "Write one line a day: date, event, one number. At the end of the month read your 30 lines in 10 minutes. Old newspapers are hard to revise; your own 30 lines are easy.",
+   "te": "రోజుకు ఒక లైన్ రాయండి: తేదీ, సంఘటన, ఒక సంఖ్య. నెల చివర మీ 30 లైన్లు 10 నిమిషాల్లో చదవండి. పాత పేపర్లు రివిజన్ చేయడం కష్టం; మీ సొంత 30 లైన్లు సులభం."
+  },
+  {
+   "topic": "Current affairs: international",
+   "en": "Hang every event on a world map: point to the country and say the event. For a summit remember three things only: host city, year, one decision.",
+   "te": "ప్రతి సంఘటనను ప్రపంచ పటంపై పెట్టండి: దేశాన్ని చూపించి సంఘటన చెప్పండి. ఒక సదస్సుకు మూడే గుర్తుంచుకోండి: ఆతిథ్య నగరం, సంవత్సరం, ఒక నిర్ణయం."
+  },
+  {
+   "topic": "International relations and events",
+   "en": "For each grouping (G20, BRICS, SAARC, ASEAN, Quad) make a 3-column card: members, headquarters or host, India's role. Member lists change, so check them on the grouping's own website.",
+   "te": "ప్రతి కూటమికి (G20, BRICS, SAARC, ASEAN, Quad) 3 నిలువు వరుసల కార్డు చేయండి: సభ్యులు, ప్రధాన కార్యాలయం లేదా ఆతిథ్య దేశం, భారత్ పాత్ర. సభ్యుల జాబితా మారుతుంటుంది, కూటమి సొంత వెబ్‌సైట్‌లో చూసుకోండి."
+  },
+  {
+   "topic": "General science: physics and chemistry in daily life",
+   "en": "Tie each idea to something at home. Pressure cooker: higher pressure raises the boiling point of water. Baking soda is sodium bicarbonate, washing soda is sodium carbonate, vinegar has acetic acid.",
+   "te": "ప్రతి అంశాన్ని ఇంట్లోని వస్తువుతో ముడిపెట్టండి. ప్రెషర్ కుక్కర్: పీడనం పెరిగితే నీటి మరిగే ఉష్ణోగ్రత పెరుగుతుంది. వంట సోడా సోడియం బైకార్బొనేట్, బట్టల సోడా సోడియం కార్బొనేట్, వెనిగర్‌లో ఎసిటిక్ ఆమ్లం ఉంటుంది."
+  },
+  {
+   "topic": "General science: biology, health and diseases",
+   "en": "Vitamins and what happens without them, in A-B-C-D-K order: A night blindness, B1 beriberi, C scurvy, D rickets, K slow blood clotting. Say it like a rhyme.",
+   "te": "విటమిన్లు, అవి లోపిస్తే వచ్చేవి, A-B-C-D-K వరుసలో: A రేచీకటి, B1 బెరిబెరి, C స్కర్వీ, D రికెట్స్, K రక్తం గడ్డకట్టడం ఆలస్యం. పద్యంలా చెప్పుకోండి."
+  },
+  {
+   "topic": "India's achievements in science and technology (space, defence, IT, nuclear)",
+   "en": "ISRO on a rope of years: Aryabhata, India's first satellite, 1975; Chandrayaan-1, 2008; Mangalyaan launched 2013, in Mars orbit 2014; Chandrayaan-3 landed near the Moon's south pole on 23 August 2023.",
+   "te": "ఇస్రోను సంవత్సరాల తాడుపై పెట్టండి: ఆర్యభట్ట, భారత తొలి ఉపగ్రహం, 1975; చంద్రయాన్-1, 2008; మంగళయాన్ ప్రయోగం 2013, అంగారక కక్ష్యలోకి 2014; చంద్రయాన్-3 చంద్రుని దక్షిణ ధ్రువం దగ్గర 2023 ఆగస్టు 23న దిగింది."
+  },
+  {
+   "topic": "Environmental issues: pollution, climate change, biodiversity",
+   "en": "Three meetings as a chain: Stockholm 1972, Rio Earth Summit 1992, Paris Agreement 2015. Two protocols: Montreal 1987 is for the ozone layer, Kyoto 1997 is for greenhouse gases.",
+   "te": "మూడు సమావేశాలు గొలుసుగా: స్టాక్‌హోమ్ 1972, రియో ధరిత్రీ సదస్సు 1992, పారిస్ ఒప్పందం 2015. రెండు ప్రోటోకాల్‌లు: మాంట్రియల్ 1987 ఓజోన్ పొర కోసం, క్యోటో 1997 హరితగృహ వాయువుల కోసం."
+  },
+  {
+   "topic": "Disaster management: prevention and mitigation strategies",
+   "en": "Disaster Management Act, 2005. Three levels, three heads: national authority (NDMA) with the Prime Minister, state authority with the Chief Minister, district authority with the Collector. Remember PM, CM, Collector.",
+   "te": "విపత్తు నిర్వహణ చట్టం, 2005. మూడు స్థాయులు, మూడు అధిపతులు: జాతీయ సంస్థ (NDMA) ప్రధానమంత్రి, రాష్ట్ర సంస్థ ముఖ్యమంత్రి, జిల్లా సంస్థ కలెక్టర్. ప్రధాని, ముఖ్యమంత్రి, కలెక్టర్ అని గుర్తుంచుకోండి."
+  },
+  {
+   "topic": "World geography",
+   "en": "Once a week draw the world from memory: 7 continents, 5 oceans, the Equator and the two Tropics. Then mark 5 things you read that week. A map you draw stays longer than a table you read.",
+   "te": "వారానికి ఒకసారి చూడకుండా, జ్ఞాపకం నుంచి ప్రపంచ పటం గీయండి: 7 ఖండాలు, 5 మహాసముద్రాలు, భూమధ్యరేఖ, రెండు అయనరేఖలు (కర్కటరేఖ, మకరరేఖ). తర్వాత ఆ వారం చదివిన 5 విషయాలు గుర్తించండి. చదివిన పట్టిక కంటే గీసిన పటం ఎక్కువ కాలం గుర్తుంటుంది."
+  },
+  {
+   "topic": "Indian geography: physical (relief, rivers, climate, soils)",
+   "en": "Rivers by direction. East, into the Bay of Bengal: Mahanadi, Godavari, Krishna, Kaveri. West, into the Arabian Sea: Narmada, Tapi. From the Himalayas: Indus, Ganga, Brahmaputra.",
+   "te": "నదులను దిశతో గుర్తుంచుకోండి. తూర్పుకు, బంగాళాఖాతంలోకి: మహానది, గోదావరి, కృష్ణా, కావేరి. పడమరకు, అరేబియా సముద్రంలోకి: నర్మద, తపతి. హిమాలయాల నుంచి: సింధు, గంగ, బ్రహ్మపుత్ర."
+  },
+  {
+   "topic": "Indian geography: economic (agriculture, minerals, industries, population)",
+   "en": "One map for one thing: a minerals map, a crops map, an industries map. Use one colour for each. Do not put everything on one map; the eye remembers a clean picture.",
+   "te": "ఒక పటం ఒకే అంశానికి: ఖనిజాల పటం, పంటల పటం, పరిశ్రమల పటం. ఒక్కోదానికి ఒక్కో రంగు. అన్నీ ఒకే పటంలో పెట్టొద్దు; శుభ్రమైన చిత్రమే కంటికి గుర్తుంటుంది."
+  },
+  {
+   "topic": "Geography of Telangana State (districts, rivers, projects, forests, minerals)",
+   "en": "Telangana has 33 districts (as of December 2026). Begin your map with two lines: the Godavari across the north and the Krishna along the south. Place every project, town and forest above, between or below these two rivers.",
+   "te": "తెలంగాణలో 33 జిల్లాలు (2026 డిసెంబర్ నాటికి). మీ పటాన్ని రెండు గీతలతో మొదలుపెట్టండి: ఉత్తరాన గోదావరి, దక్షిణాన కృష్ణా. ప్రతి ప్రాజెక్టు, పట్టణం, అడవిని ఈ రెండు నదుల పైన, మధ్య లేదా కింద పెట్టండి."
+  },
+  {
+   "topic": "History and cultural heritage of India",
+   "en": "Classical dances in pairs: Bharatanatyam Tamil Nadu, Kathak North India, Kathakali and Mohiniyattam Kerala, Kuchipudi Andhra Pradesh, Odissi Odisha, Manipuri Manipur, Sattriya Assam. Quiz a friend both ways.",
+   "te": "శాస్త్రీయ నృత్యాలు జతలుగా: భరతనాట్యం తమిళనాడు, కథక్ ఉత్తర భారతం, కథకళి, మోహినీయాట్టం కేరళ, కూచిపూడి ఆంధ్రప్రదేశ్, ఒడిస్సీ ఒడిశా, మణిపురి మణిపూర్, సత్రియా అస్సాం. స్నేహితుడితో రెండు వైపులా క్విజ్ ఆడండి."
+  },
+  {
+   "topic": "Society, culture, heritage and arts of Telangana (fairs, festivals, crafts)",
+   "en": "Bathukamma and Bonalu are the state festivals. The Sammakka Saralamma jatara at Medaram comes once in two years. Crafts by place: Pochampally ikat, Nirmal toys, Karimnagar silver filigree, Pembarthi brass, Gadwal and Narayanpet sarees.",
+   "te": "బతుకమ్మ, బోనాలు రాష్ట్ర పండుగలు. మేడారం సమ్మక్క సారలమ్మ జాతర రెండేళ్లకు ఒకసారి. హస్తకళలు ఊరితో: పోచంపల్లి ఇక్కత్, నిర్మల్ బొమ్మలు, కరీంనగర్ వెండి ఫిలిగ్రీ, పెంబర్తి ఇత్తడి, గద్వాల, నారాయణపేట చీరలు."
+  },
+  {
+   "topic": "Literature of Telangana: poets and writers",
+   "en": "Poets on a time line: Pampa at the Vemulawada Chalukya court, Palkuriki Somanatha, Bammera Pothana who wrote the Bhagavatam, and in modern times Dasarathi, Kaloji, and C. Narayana Reddy (Jnanpith winner).",
+   "te": "కవులను కాలరేఖపై పెట్టండి: వేములవాడ చాళుక్యుల ఆస్థానంలో పంపకవి, పాల్కురికి సోమనాథుడు, భాగవతం రాసిన బమ్మెర పోతన, ఆధునిక కాలంలో దాశరథి, కాళోజీ, జ్ఞానపీఠ పురస్కారం పొందిన సి. నారాయణరెడ్డి."
+  },
+  {
+   "topic": "Policies of Telangana State: welfare and development schemes",
+   "en": "Schemes change when governments change. Keep a 4-column table: scheme, year, who gets it, how much. Fill it only from the Socio-Economic Outlook or the department's own website, never from memory of an old book.",
+   "te": "ప్రభుత్వాలు మారితే పథకాలు మారతాయి. 4 నిలువు వరుసల పట్టిక పెట్టుకోండి: పథకం, సంవత్సరం, ఎవరికి, ఎంత. దాన్ని సామాజిక ఆర్థిక ముఖచిత్రం లేదా శాఖ సొంత వెబ్‌సైట్ నుంచే నింపండి, పాత పుస్తకం గుర్తుతో కాదు."
+  },
+  {
+   "topic": "Social exclusion, rights issues and inclusive policies",
+   "en": "Three words in order: exclusion (who is left out), rights (what the law gives), inclusion (what the policy does). Laws to pair: SC/ST Atrocities Act 1989, Disabilities Act 2016, Transgender Persons Act 2019.",
+   "te": "మూడు మాటలు వరుసగా: వెలి (ఎవరు బయట మిగిలిపోయారు), హక్కులు (చట్టం ఏమిస్తుంది), సమ్మిళితం (విధానం ఏం చేస్తుంది). జత చేయాల్సిన చట్టాలు: ఎస్సీ/ఎస్టీ అత్యాచారాల నిరోధక చట్టం 1989, దివ్యాంగుల హక్కుల చట్టం 2016, ట్రాన్స్‌జెండర్ వ్యక్తుల చట్టం 2019."
+  },
+  {
+   "topic": "Logical reasoning and analytical ability",
+   "en": "Reasoning is a skill, not a memory topic. Do 15 timed questions every day. Keep a list of the question types you got wrong; that list, not the book, is your revision.",
+   "te": "రీజనింగ్ గుర్తుపెట్టుకునే టాపిక్ కాదు, నైపుణ్యం. రోజూ సమయం పెట్టుకుని 15 ప్రశ్నలు చేయండి. తప్పైన ప్రశ్న రకాల జాబితా పెట్టుకోండి; పుస్తకం కాదు, ఆ జాబితానే మీ రివిజన్."
+  },
+  {
+   "topic": "Data interpretation: tables, bar and pie charts",
+   "en": "Learn these by heart and every table gets faster: 1/2 = 50%, 1/3 = 33.3%, 1/4 = 25%, 1/5 = 20%, 1/6 = 16.7%, 1/8 = 12.5%. Read the question first, then the table.",
+   "te": "ఇవి కంఠస్థం చేస్తే ప్రతి పట్టిక వేగంగా అవుతుంది: 1/2 = 50%, 1/3 = 33.3%, 1/4 = 25%, 1/5 = 20%, 1/6 = 16.7%, 1/8 = 12.5%. ముందు ప్రశ్న చదవండి, తర్వాత పట్టిక."
+  },
+  {
+   "topic": "Basic English (8th class standard): grammar, vocabulary, comprehension",
+   "en": "Learn 5 words a day, each in a sentence about your own life. Read one English news paragraph aloud daily. Grammar rules stick after you correct your own mistakes, so keep your wrong sentences in the mistake notebook.",
+   "te": "రోజుకు 5 పదాలు నేర్చుకోండి, ప్రతిదాన్ని మీ జీవితం గురించిన వాక్యంలో వాడండి. రోజూ ఒక ఇంగ్లీష్ వార్తా పేరా పైకి చదవండి. మీ తప్పులను మీరే సరిచేసినప్పుడే వ్యాకరణ నియమాలు నిలుస్తాయి, అందుకే తప్పు వాక్యాలను తప్పుల పుస్తకంలో పెట్టండి."
+  },
+  {
+   "topic": "Satavahanas, Ikshvakus, Vishnukundins, Mudigonda and Vemulawada Chalukyas: contribution to culture",
+   "en": "Order of rule: Satavahanas, Ikshvakus, Vishnukundins, then the Chalukyas of Mudigonda and Vemulawada. Satavahana hooks: early coins at Kotilingala, Hala wrote Gathasaptasati, Gautamiputra Satakarni the great king. Ikshvaku capital: Vijayapuri (Nagarjunakonda).",
+   "te": "పాలన వరుస: శాతవాహనులు, ఇక్ష్వాకులు, విష్ణుకుండినులు, తర్వాత ముదిగొండ, వేములవాడ చాళుక్యులు. శాతవాహనుల గుర్తులు: కోటిలింగాలలో తొలి నాణేలు, హాలుడు గాథాసప్తశతి రాశాడు, గౌతమీపుత్ర శాతకర్ణి గొప్ప రాజు. ఇక్ష్వాకుల రాజధాని: విజయపురి (నాగార్జునకొండ)."
+  },
+  {
+   "topic": "Asaf Jahi dynasty; Nizam-British relations; Salar Jung reforms and their impact",
+   "en": "Asaf Jahi rule ran from 1724 to 1948 with seven Nizams. First: Nizam-ul-Mulk. Seventh and last: Mir Osman Ali Khan, in whose time Osmania University began (1918). Salar Jung I was Prime Minister from 1853 to 1883: revenue, districts, police, courts.",
+   "te": "అసఫ్ జాహీ పాలన 1724 నుంచి 1948 వరకు, ఏడుగురు నిజాంలు. మొదటివాడు: నిజాం-ఉల్-ముల్క్. ఏడవ, చివరివాడు: మీర్ ఉస్మాన్ అలీఖాన్, ఇతని కాలంలో ఉస్మానియా విశ్వవిద్యాలయం మొదలైంది (1918). మొదటి సాలార్ జంగ్ 1853 నుంచి 1883 వరకు ప్రధానమంత్రి: రెవెన్యూ, జిల్లాలు, పోలీసు, కోర్టులు."
+  },
+  {
+   "topic": "Socio-cultural and political awakening: Arya Samaj, Andhra Mahasabha, Andhra Saraswatha Parishat, literary and library movements",
+   "en": "Sri Krishna Devaraya Andhra Bhasha Nilayam library opened in Hyderabad in 1901. Andhra Jana Sangham began in 1921. The first Andhra Maha Sabha met at Jogipet in 1930 under Suravaram Pratapa Reddy. Bhagya Reddy Varma led the Adi-Hindu movement.",
+   "te": "శ్రీకృష్ణదేవరాయ ఆంధ్ర భాషా నిలయం గ్రంథాలయం 1901లో హైదరాబాద్‌లో ప్రారంభమైంది. ఆంధ్ర జన సంఘం 1921లో మొదలైంది. తొలి ఆంధ్ర మహాసభ 1930లో జోగిపేటలో సురవరం ప్రతాపరెడ్డి అధ్యక్షతన జరిగింది. భాగ్యరెడ్డి వర్మ ఆది-హిందూ ఉద్యమానికి నాయకత్వం వహించాడు."
+  },
+  {
+   "topic": "Tribal revolts: Ramji Gond and Kumaram Bheem; Telangana peasant armed struggle: causes and consequences",
+   "en": "Three risings in time order: Ramji Gond (1857 to 1860, Nirmal area); Kumaram Bheem (Jodeghat, 1940, 'Jal, Jungle, Zameen'); the peasant armed struggle (1946 to 1951; Doddi Komaraiah's death in 1946 lit it). Police Action, Operation Polo, began on 13 September 1948; Hyderabad joined India on 17 September.",
+   "te": "మూడు పోరాటాలు కాలక్రమంలో: రాంజీ గోండు (1857 నుంచి 1860, నిర్మల్ ప్రాంతం); కుమురం భీము (జోడేఘాట్, 1940, 'జల్, జంగల్, జమీన్'); రైతాంగ సాయుధ పోరాటం (1946 నుంచి 1951; 1946లో దొడ్డి కొమురయ్య మరణంతో రగిలింది). పోలీస్ చర్య, ఆపరేషన్ పోలో, 1948 సెప్టెంబర్ 13న మొదలైంది; సెప్టెంబర్ 17న హైదరాబాద్ భారత్‌లో కలిసింది."
+  },
+  {
+   "topic": "Integration of Hyderabad State into the Indian Union; formation of Andhra Pradesh; Gentlemen's Agreement",
+   "en": "Two dates, about eight months apart: Gentlemen's Agreement, 20 February 1956, signed in Delhi by leaders of both regions; Andhra Pradesh formed, 1 November 1956, with Neelam Sanjiva Reddy as first Chief Minister. The Telangana Regional Committee was to guard the safeguards.",
+   "te": "సుమారు ఎనిమిది నెలల తేడాతో రెండు తేదీలు: పెద్దమనుషుల ఒప్పందం, 1956 ఫిబ్రవరి 20, రెండు ప్రాంతాల నాయకులు ఢిల్లీలో సంతకం చేశారు; ఆంధ్రప్రదేశ్ ఏర్పాటు, 1956 నవంబర్ 1, తొలి ముఖ్యమంత్రి నీలం సంజీవరెడ్డి. రక్షణలను కాపాడే బాధ్యత తెలంగాణ ప్రాంతీయ కమిటీది."
+  },
+  {
+   "topic": "Mulki movement 1952–56; violation of safeguards; regional imbalances; assertion of Telangana identity",
+   "en": "1952 holds three things: the first general election, Burgula Ramakrishna Rao as the first elected Chief Minister, and the Mulki agitation ('Non-Mulki go back') with police firing near City College, Hyderabad, in September. Justice Jagan Mohan Reddy inquired into the firing.",
+   "te": "1952లో మూడు విషయాలు: తొలి సాధారణ ఎన్నికలు, తొలి ఎన్నికైన ముఖ్యమంత్రిగా బూర్గుల రామకృష్ణారావు, ముల్కీ ఉద్యమం ('నాన్-ముల్కీ గో బ్యాక్'), దానిలో సెప్టెంబర్‌లో హైదరాబాద్ సిటీ కాలేజీ దగ్గర జరిగిన పోలీసు కాల్పులు. కాల్పులపై జస్టిస్ జగన్మోహన్ రెడ్డి విచారణ జరిపారు."
+  },
+  {
+   "topic": "Agitation for a separate Telangana State, 1969–70",
+   "en": "It began over jobs for locals at the Kothagudem thermal power station. In January 1969 a student, Ravindranath, went on fast at Khammam. Students of Osmania University and the NGOs (employees) spread it across Telangana. Hundreds died in police firing; 369 is the number most often cited.",
+   "te": "ఇది కొత్తగూడెం థర్మల్ విద్యుత్ కేంద్రంలో స్థానికుల ఉద్యోగాలపై మొదలైంది. 1969 జనవరిలో రవీంద్రనాథ్ అనే విద్యార్థి ఖమ్మంలో నిరాహార దీక్ష చేశాడు. ఉస్మానియా విద్యార్థులు, ఎన్జీవోలు (ఉద్యోగులు) దీన్ని తెలంగాణ అంతటా వ్యాపింపజేశారు. పోలీసు కాల్పుల్లో వందల మంది మరణించారు; ఎక్కువగా చెప్పే సంఖ్య 369."
+  },
+  {
+   "topic": "Evolution of the Constitution; nature, salient features, Preamble",
+   "en": "Three dates: Constituent Assembly first met on 9 December 1946; Constitution adopted on 26 November 1949; in force from 26 January 1950. Drafting Committee chairman: Dr B.R. Ambedkar. 'Socialist' and 'Secular' entered the Preamble by the 42nd Amendment, 1976.",
+   "te": "మూడు తేదీలు: రాజ్యాంగ సభ తొలి సమావేశం 1946 డిసెంబర్ 9; రాజ్యాంగ ఆమోదం 1949 నవంబర్ 26; అమలు 1950 జనవరి 26 నుంచి. ముసాయిదా కమిటీ అధ్యక్షుడు: డా. బి.ఆర్. అంబేద్కర్. 'సామ్యవాద', 'లౌకిక' పదాలు 1976లో 42వ సవరణతో ప్రవేశికలో చేరాయి."
+  },
+  {
+   "topic": "Fundamental Rights, Directive Principles, Fundamental Duties",
+   "en": "Part III, Fundamental Rights, Articles 12 to 35. Part IV, Directive Principles, Articles 36 to 51. Part IVA, Fundamental Duties, Article 51A, 11 duties. Remedies: Article 32. Say 'three, four, four-A' as rights, directions, duties.",
+   "te": "భాగం III, ప్రాథమిక హక్కులు, ఆర్టికల్ 12 నుంచి 35. భాగం IV, ఆదేశిక సూత్రాలు, ఆర్టికల్ 36 నుంచి 51. భాగం IVA, ప్రాథమిక విధులు, ఆర్టికల్ 51A, 11 విధులు. పరిహారాలు: ఆర్టికల్ 32. 'మూడు, నాలుగు, నాలుగు-ఎ' అంటే హక్కులు, సూత్రాలు, విధులు."
+  },
+  {
+   "topic": "Indian federalism: legislative, financial, administrative powers of Union and States",
+   "en": "Seventh Schedule has three lists: Union, State, Concurrent (Article 246). Money: Finance Commission, Article 280; GST Council, Article 279A. Inter-State Council: Article 263. Remember 'three lists, one schedule, the Seventh'.",
+   "te": "ఏడవ షెడ్యూల్‌లో మూడు జాబితాలు: కేంద్ర, రాష్ట్ర, ఉమ్మడి (ఆర్టికల్ 246). డబ్బు: ఆర్థిక సంఘం, ఆర్టికల్ 280; జీఎస్టీ మండలి, ఆర్టికల్ 279A. అంతర్రాష్ట్ర మండలి: ఆర్టికల్ 263. 'మూడు జాబితాలు, ఒకే షెడ్యూల్, ఏడవది' అని గుర్తుంచుకోండి."
+  },
+  {
+   "topic": "Union and State executive: President, Prime Minister, Governor, Chief Minister, Councils of Ministers",
+   "en": "Learn in mirror pairs: President Article 52, Governor Article 153; Council of Ministers Article 74 at the Centre, Article 163 in a State; ordinance by President Article 123, by Governor Article 213. President's Rule: Article 356.",
+   "te": "అద్దంలో జతలుగా నేర్చుకోండి: రాష్ట్రపతి ఆర్టికల్ 52, గవర్నర్ ఆర్టికల్ 153; మంత్రిమండలి కేంద్రంలో ఆర్టికల్ 74, రాష్ట్రంలో ఆర్టికల్ 163; ఆర్డినెన్స్ రాష్ట్రపతి ఆర్టికల్ 123, గవర్నర్ ఆర్టికల్ 213. రాష్ట్రపతి పాలన: ఆర్టికల్ 356."
+  },
+  {
+   "topic": "Amendment procedure and major Amendment Acts",
+   "en": "Article 368. Hooks: 1st (1951) Ninth Schedule; 42nd (1976) 'mini Constitution'; 44th (1978) property no longer a Fundamental Right; 61st voting age 18; 73rd and 74th local bodies; 86th education as a right; 101st GST; 103rd EWS 10%.",
+   "te": "ఆర్టికల్ 368. గుర్తులు: 1వ (1951) తొమ్మిదవ షెడ్యూల్; 42వ (1976) 'మినీ రాజ్యాంగం'; 44వ (1978) ఆస్తి హక్కు ప్రాథమిక హక్కు కాదు; 61వ ఓటు వయసు 18; 73, 74వ స్థానిక సంస్థలు; 86వ విద్యా హక్కు; 101వ జీఎస్టీ; 103వ ఈడబ్ల్యూఎస్ 10%."
+  },
+  {
+   "topic": "Rural and urban governance: 73rd and 74th Amendment Acts",
+   "en": "73 is the village, 74 is the town. 73rd: Panchayats, Part IX, Eleventh Schedule, 29 subjects. 74th: Municipalities, Part IXA, Twelfth Schedule, 18 subjects. State Election Commission: Article 243K. State Finance Commission: Article 243I.",
+   "te": "73 అంటే ఊరు, 74 అంటే పట్టణం. 73వ: పంచాయతీలు, భాగం IX, పదకొండవ షెడ్యూల్, 29 అంశాలు. 74వ: మున్సిపాలిటీలు, భాగం IXA, పన్నెండవ షెడ్యూల్, 18 అంశాలు. రాష్ట్ర ఎన్నికల సంఘం: ఆర్టికల్ 243K. రాష్ట్ర ఆర్థిక సంఘం: ఆర్టికల్ 243I."
+  },
+  {
+   "topic": "Election Commission, electoral laws, political parties, anti-defection law, electoral reforms",
+   "en": "Election Commission: Article 324. Anti-defection law: Tenth Schedule, added by the 52nd Amendment, 1985. Voting age came down from 21 to 18 by the 61st Amendment. Representation of the People Acts: 1950 for rolls, 1951 for conduct of elections.",
+   "te": "ఎన్నికల సంఘం: ఆర్టికల్ 324. పార్టీ ఫిరాయింపుల నిరోధక చట్టం: పదవ షెడ్యూల్, 1985లో 52వ సవరణతో చేరింది. 61వ సవరణతో ఓటు వయసు 21 నుంచి 18కి తగ్గింది. ప్రజాప్రాతినిధ్య చట్టాలు: 1950 ఓటర్ల జాబితాలకు, 1951 ఎన్నికల నిర్వహణకు."
+  },
+  {
+   "topic": "Judicial system: Supreme Court, High Courts, judicial review, judicial activism",
+   "en": "Supreme Court: Article 124. High Courts: Article 214. Writs: Article 32 in the Supreme Court, Article 226 in High Courts. Five writs: habeas corpus, mandamus, prohibition, certiorari, quo warranto. Basic structure: Kesavananda Bharati case, 1973.",
+   "te": "సుప్రీంకోర్టు: ఆర్టికల్ 124. హైకోర్టులు: ఆర్టికల్ 214. రిట్లు: సుప్రీంకోర్టులో ఆర్టికల్ 32, హైకోర్టుల్లో ఆర్టికల్ 226. ఐదు రిట్లు: హెబియస్ కార్పస్, మాండమస్, ప్రొహిబిషన్, సెర్షియోరరీ, కో వారంటో. మౌలిక స్వరూపం: కేశవానంద భారతి కేసు, 1973."
+  },
+  {
+   "topic": "Special constitutional provisions for SC, ST, BC, women, minorities and EWS",
+   "en": "Articles 15(4) and 16(4): reservations. Article 17: untouchability abolished. Articles 330 and 332: SC and ST seats in Lok Sabha and Assemblies. 103rd Amendment, 2019: 10% for EWS. 106th Amendment, 2023: one-third of seats for women. Fifth Schedule: Scheduled Areas.",
+   "te": "ఆర్టికల్ 15(4), 16(4): రిజర్వేషన్లు. ఆర్టికల్ 17: అంటరానితనం రద్దు. ఆర్టికల్ 330, 332: లోక్‌సభ, శాసనసభల్లో ఎస్సీ, ఎస్టీ స్థానాలు. 103వ సవరణ, 2019: ఈడబ్ల్యూఎస్‌కు 10%. 106వ సవరణ, 2023: మహిళలకు మూడో వంతు స్థానాలు. ఐదవ షెడ్యూల్: షెడ్యూల్డ్ ప్రాంతాలు."
+  },
+  {
+   "topic": "National Commissions: SC, ST, BC, women, minorities, human rights",
+   "en": "Three are in the Constitution: SC Commission Article 338, ST Commission Article 338A, BC Commission Article 338B. Three are made by law: Women (Act of 1990), Minorities (Act of 1992), Human Rights (Act of 1993).",
+   "te": "మూడు రాజ్యాంగంలో ఉన్నాయి: ఎస్సీ కమిషన్ ఆర్టికల్ 338, ఎస్టీ కమిషన్ ఆర్టికల్ 338A, బీసీ కమిషన్ ఆర్టికల్ 338B. మూడు చట్టంతో ఏర్పడ్డాయి: మహిళా కమిషన్ (1990 చట్టం), మైనారిటీల కమిషన్ (1992 చట్టం), మానవ హక్కుల కమిషన్ (1993 చట్టం)."
+  },
+  {
+   "topic": "National integration: insurgency, internal security, inter-state disputes",
+   "en": "Sort every question into three boxes: insurgency (North-East, Left-wing extremism), internal security (terrorism, cyber crime), inter-state disputes (rivers, borders). River water disputes: Article 262. For Telangana think of the Krishna and the Godavari.",
+   "te": "ప్రతి ప్రశ్నను మూడు పెట్టెల్లో పెట్టండి: తిరుగుబాట్లు (ఈశాన్యం, వామపక్ష తీవ్రవాదం), అంతర్గత భద్రత (ఉగ్రవాదం, సైబర్ నేరాలు), అంతర్రాష్ట్ర వివాదాలు (నదులు, సరిహద్దులు). నదీ జలాల వివాదాలు: ఆర్టికల్ 262. తెలంగాణకు కృష్ణా, గోదావరి గుర్తుంచుకోండి."
+  },
+  {
+   "topic": "Indian social structure: family, marriage, kinship, caste, tribe, ethnicity, religion, women",
+   "en": "Draw your own family tree and label it: family, marriage, kinship. Around it add caste, tribe, religion. Use your own village as the example for every term; an example you have seen is never forgotten.",
+   "te": "మీ సొంత వంశవృక్షం గీసి పేర్లు పెట్టండి: కుటుంబం, వివాహం, బంధుత్వం. దాని చుట్టూ కులం, తెగ, మతం చేర్చండి. ప్రతి పదానికి మీ ఊరినే ఉదాహరణగా వాడండి; చూసిన ఉదాహరణ ఎప్పుడూ మరచిపోరు."
+  },
+  {
+   "topic": "Inequality and exclusion: casteism, communalism, regionalism",
+   "en": "Three -isms, one line each in your own words: casteism (birth decides), communalism (one religion against another), regionalism (my region first). Add one example from this month's news under each.",
+   "te": "మూడు తత్వాలు, ఒక్కొక్కటి మీ మాటల్లో ఒక లైన్: కులతత్వం (పుట్టుకే నిర్ణయిస్తుంది), మతతత్వం (ఒక మతం మరో మతానికి వ్యతిరేకంగా), ప్రాంతీయతత్వం (నా ప్రాంతమే ముందు). ప్రతిదాని కింద ఈ నెల వార్తల్లోంచి ఒక ఉదాహరణ రాయండి."
+  },
+  {
+   "topic": "Violence against women, child labour, human trafficking, disability, the aged, transgender issues",
+   "en": "Put the laws in year order: Immoral Traffic (Prevention) Act 1956, Dowry Prohibition Act 1961, Child Labour Act 1986, Domestic Violence Act 2005, Senior Citizens Act 2007, POCSO Act 2012, Disabilities Act 2016, Transgender Persons Act 2019. One law for each group in the topic.",
+   "te": "చట్టాలను సంవత్సరాల వరుసలో పెట్టండి: అనైతిక వ్యాపార (నిరోధక) చట్టం 1956, వరకట్న నిషేధ చట్టం 1961, బాలకార్మిక చట్టం 1986, గృహహింస చట్టం 2005, వయోవృద్ధుల చట్టం 2007, పోక్సో చట్టం 2012, దివ్యాంగుల చట్టం 2016, ట్రాన్స్‌జెండర్ వ్యక్తుల చట్టం 2019. టాపిక్‌లోని ప్రతి వర్గానికి ఒక చట్టం."
+  },
+  {
+   "topic": "Social movements: peasant, tribal, backward classes, Dalit",
+   "en": "Give every movement a place and a name: Santhal rising, 1855; Birsa Munda's Ulgulan; Tebhaga in Bengal; Telangana armed struggle in Nalgonda and Warangal; Dalit Panthers in Maharashtra, 1972. Then sort them: peasant, tribal, backward classes, Dalit.",
+   "te": "ప్రతి ఉద్యమానికి ఒక ప్రాంతం, ఒక పేరు ఇవ్వండి: సంతాల్ తిరుగుబాటు, 1855; బిర్సా ముండా ఉల్గులాన్; బెంగాల్‌లో తెభాగా; నల్గొండ, వరంగల్‌లో తెలంగాణ సాయుధ పోరాటం; మహారాష్ట్రలో దళిత్ పాంథర్స్, 1972. తర్వాత వర్గీకరించండి: రైతు, గిరిజన, వెనుకబడిన తరగతుల, దళిత."
+  },
+  {
+   "topic": "Social movements: environmental movement, women's movement, regional autonomy, human rights and civil rights",
+   "en": "Environmental movements by place: Chipko, 1973, in today's Uttarakhand (people hugged trees); Silent Valley in Kerala; Appiko in Karnataka; Narmada Bachao Andolan with Medha Patkar. Women: the anti-arrack movement began at Dubagunta, Nellore, in 1992. Regional autonomy: Jharkhand, Gorkhaland, Telangana. Take one human rights group from your book.",
+   "te": "పర్యావరణ ఉద్యమాలు ప్రాంతంతో: చిప్కో, 1973, నేటి ఉత్తరాఖండ్‌లో (ప్రజలు చెట్లను కౌగిలించుకున్నారు); కేరళలో సైలెంట్ వ్యాలీ; కర్ణాటకలో అప్పికో; మేధా పాట్కర్‌తో నర్మదా బచావో ఆందోళన్. మహిళా ఉద్యమం: సారా వ్యతిరేక ఉద్యమం 1992లో నెల్లూరు జిల్లా దూబగుంటలో మొదలైంది. ప్రాంతీయ స్వయంప్రతిపత్తి: జార్ఖండ్, గూర్ఖాలాండ్, తెలంగాణ. మానవ హక్కుల సంస్థ ఒకటి మీ పుస్తకం నుంచి రాసుకోండి."
+  },
+  {
+   "topic": "Affirmative policies for SCs, STs, OBCs, women, minorities, labour, disabled, children",
+   "en": "Article hooks: 15(4) and 16(4) reservations, 46 care for weaker sections, 21A education. Right to Education Act, 2009: free schooling for ages 6 to 14. Four labour codes replaced 29 central labour laws.",
+   "te": "ఆర్టికల్ గుర్తులు: 15(4), 16(4) రిజర్వేషన్లు, 46 బలహీన వర్గాల సంరక్షణ, 21A విద్య. విద్యా హక్కు చట్టం, 2009: 6 నుంచి 14 ఏళ్ల పిల్లలకు ఉచిత విద్య. నాలుగు కార్మిక కోడ్‌లు 29 కేంద్ర కార్మిక చట్టాల స్థానంలో వచ్చాయి."
+  },
+  {
+   "topic": "Welfare programmes: employment, poverty alleviation (rural and urban), women and child welfare, tribal welfare",
+   "en": "Write each programme as year, who, what. MGNREGA, 2005: 100 days of work a year for a rural household; from 1 July 2026 the VB-G RAM G Act, 2025 took its place, with 125 days. Food Security Act, 2013: food grain as a legal right. ICDS, 1975: anganwadis for mothers and young children.",
+   "te": "ప్రతి కార్యక్రమాన్ని సంవత్సరం, ఎవరికి, ఏమిటి అని రాయండి. ఉపాధి హామీ చట్టం (MGNREGA), 2005: గ్రామీణ కుటుంబానికి ఏడాదికి 100 రోజుల పని; 2026 జూలై 1 నుంచి దాని స్థానంలో వీబీ-జీ రామ్ జీ చట్టం, 2025 వచ్చింది, 125 రోజులతో. ఆహార భద్రతా చట్టం, 2013: ఆహార ధాన్యం చట్టబద్ధ హక్కు. ఐసీడీఎస్, 1975: తల్లులు, చిన్న పిల్లలకు అంగన్‌వాడీలు."
+  },
+  {
+   "topic": "Society in Telangana: vetti, jogini, devadasi, child labour, girl child, fluorosis, migration; farmers, artisan and service communities in distress",
+   "en": "A problem with a place is easy to recall: fluorosis in Nalgonda; Gulf migration from Karimnagar, Jagtial and Nizamabad; labour migration from Palamuru (Mahabubnagar); weavers' distress in Sircilla. Add one line on vetti, jogini and devadasi from your book.",
+   "te": "సమస్యను ఊరితో కలిపితే సులభంగా గుర్తుంటుంది: నల్గొండలో ఫ్లోరోసిస్; కరీంనగర్, జగిత్యాల, నిజామాబాద్ నుంచి గల్ఫ్ వలసలు; పాలమూరు (మహబూబ్‌నగర్) నుంచి కూలీల వలస; సిరిసిల్లలో నేతన్నల కష్టాలు. వెట్టి, జోగిని, దేవదాసిపై మీ పుస్తకం నుంచి ఒక్కో లైన్ చేర్చండి."
+  },
+  {
+   "topic": "Demography: population size and growth, demographic dividend, sectoral distribution of population, population policies",
+   "en": "Census years ended in 1 up to 2011; the next count is Census 2027. Census 2011 on one card: population 121 crore, sex ratio 943, literacy about 74%, density 382 per sq km. 1921 is called the Year of the Great Divide, because population grew steadily after it.",
+   "te": "2011 వరకు జనగణన సంవత్సరాలు 1తో ముగిశాయి; తదుపరి జనగణన 2027. 2011 జనగణనను ఒక కార్డుపై రాయండి: జనాభా 121 కోట్లు, లింగ నిష్పత్తి 943, అక్షరాస్యత సుమారు 74%, జనసాంద్రత చ.కి.మీ.కు 382. 1921ని మహా విభజన సంవత్సరం అంటారు, దాని తర్వాత జనాభా నిలకడగా పెరిగింది."
+  },
+  {
+   "topic": "National income: concepts, measurement, trends, sectoral contribution, per capita income",
+   "en": "Three small sums: GDP minus depreciation is NDP. GDP plus net income from abroad is GNP. NNP at factor cost is the National Income. Per capita income is national income divided by population. Do each sum once with made-up numbers.",
+   "te": "మూడు చిన్న లెక్కలు: జీడీపీ నుంచి తరుగుదల తీస్తే ఎన్‌డీపీ. జీడీపీకి విదేశాల నుంచి నికర ఆదాయం కలిపితే జీఎన్‌పీ. ఉత్పత్తి కారకాల ధరల్లో ఎన్‌ఎన్‌పీయే జాతీయ ఆదాయం. తలసరి ఆదాయం అంటే జాతీయ ఆదాయాన్ని జనాభాతో భాగించడం. ప్రతి లెక్క ఊహా సంఖ్యలతో ఒకసారి చేయండి."
+  },
+  {
+   "topic": "Agriculture: cropping pattern, productivity, Green Revolution, irrigation",
+   "en": "Three seasons: kharif, sown with the monsoon (rice, cotton); rabi, sown in winter (wheat, gram); zaid, the short summer season. Green Revolution: mid-1960s, wheat and rice, M.S. Swaminathan in India and Norman Borlaug abroad.",
+   "te": "మూడు కాలాలు: ఖరీఫ్, రుతుపవనాలతో విత్తుతారు (వరి, పత్తి); రబీ, చలికాలంలో విత్తుతారు (గోధుమ, శనగ); జైద్, చిన్న వేసవి కాలం. హరిత విప్లవం: 1960ల మధ్య, గోధుమ, వరి, భారత్‌లో ఎం.ఎస్. స్వామినాథన్, విదేశాల్లో నార్మన్ బోర్లాగ్."
+  },
+  {
+   "topic": "Agricultural finance, marketing, agricultural pricing, subsidies, food security, agricultural labour, allied sectors",
+   "en": "A chain of three: CACP recommends the minimum support price, the Government announces it, FCI buys and stores the grain. NABARD, set up in 1982, is the apex bank for farm credit. Food Security Act: 2013.",
+   "te": "మూడింటి గొలుసు: సీఏసీపీ కనీస మద్దతు ధర సిఫారసు చేస్తుంది, ప్రభుత్వం ప్రకటిస్తుంది, ఎఫ్‌సీఐ ధాన్యం కొని నిల్వ చేస్తుంది. 1982లో ఏర్పడిన నాబార్డ్ వ్యవసాయ పరపతికి అత్యున్నత బ్యాంకు. ఆహార భద్రతా చట్టం: 2013."
+  },
+  {
+   "topic": "Industry: growth, industrial policies, large industries, MSMEs, industrial finance",
+   "en": "Three policy years: 1948, 1956 (public sector at the centre) and 1991 (liberalisation; most licensing ended). MSME limits are set by investment and turnover and were raised in 2025, so copy the current limits from msme.gov.in.",
+   "te": "మూడు విధాన సంవత్సరాలు: 1948, 1956 (ప్రభుత్వ రంగానికి ప్రాధాన్యం), 1991 (సరళీకరణ; చాలావరకు లైసెన్సింగ్ రద్దు). ఎంఎస్ఎంఈ పరిమితులను పెట్టుబడి, టర్నోవర్‌తో నిర్ణయిస్తారు, అవి 2025లో పెరిగాయి, కాబట్టి ప్రస్తుత పరిమితులను msme.gov.in నుంచి రాసుకోండి."
+  },
+  {
+   "topic": "Services sector, economic infrastructure and India's foreign trade",
+   "en": "Services give more than half of India's income. Trade in one line: exports minus imports is the balance of trade. Crude oil is India's biggest import by value. Take this year's numbers from the Economic Survey, not from an old book.",
+   "te": "భారత ఆదాయంలో సగానికి పైగా సేవా రంగం నుంచే. వాణిజ్యం ఒక లైన్‌లో: ఎగుమతుల నుంచి దిగుమతులు తీస్తే వాణిజ్య శేషం. విలువ ప్రకారం భారత్ అతిపెద్ద దిగుమతి ముడి చమురు. ఈ ఏడాది సంఖ్యలను ఆర్థిక సర్వే నుంచి తీసుకోండి, పాత పుస్తకం నుంచి కాదు."
+  },
+  {
+   "topic": "Five Year Plans (targets, achievements, failures) and NITI Aayog",
+   "en": "First Plan 1951 to 1956: agriculture. Second Plan 1956 to 1961: heavy industry, Mahalanobis model. Twelfth and last Plan: 2012 to 2017. NITI Aayog replaced the Planning Commission on 1 January 2015; the Prime Minister is its chairperson.",
+   "te": "మొదటి ప్రణాళిక 1951 నుంచి 1956: వ్యవసాయం. రెండో ప్రణాళిక 1956 నుంచి 1961: భారీ పరిశ్రమలు, మహలనోబిస్ నమూనా. పన్నెండవ, చివరి ప్రణాళిక: 2012 నుంచి 2017. 2015 జనవరి 1న ప్రణాళికా సంఘం స్థానంలో నీతి ఆయోగ్ వచ్చింది; ప్రధానమంత్రి దాని అధ్యక్షుడు."
+  },
+  {
+   "topic": "Budget, deficit concepts, FRBM, recent Union Budgets, public revenue, expenditure, public debt, Finance Commissions",
+   "en": "Budget is Article 112. Fiscal deficit: total spending minus all receipts except borrowings. Revenue deficit: revenue spending minus revenue receipts. FRBM Act: 2003. Finance Commission: Article 280; the 16th is chaired by Arvind Panagariya.",
+   "te": "బడ్జెట్ అంటే ఆర్టికల్ 112. కోశ లోటు (ద్రవ్య లోటు): మొత్తం వ్యయం నుంచి అప్పులు కాని రాబడులన్నీ తీసేస్తే వచ్చేది. రెవెన్యూ లోటు: రెవెన్యూ వ్యయం నుంచి రెవెన్యూ రాబడి తీసేస్తే వచ్చేది. ఎఫ్ఆర్‌బీఎం చట్టం: 2003. ఆర్థిక సంఘం: ఆర్టికల్ 280; 16వ సంఘం అధ్యక్షుడు అరవింద్ పనగరియా."
+  },
+  {
+   "topic": "Telangana economy in undivided Andhra Pradesh (1956–2014)",
+   "en": "Three periods on a line: Hyderabad State 1948 to 1956, Andhra Pradesh 1956 to 2014, Telangana from 2 June 2014. The three complaints of the middle period in three Telugu words: neellu, nidhulu, niyamakalu (water, funds, jobs).",
+   "te": "ఒక గీతపై మూడు కాలాలు: హైదరాబాద్ రాష్ట్రం 1948 నుంచి 1956, ఆంధ్రప్రదేశ్ 1956 నుంచి 2014, తెలంగాణ 2014 జూన్ 2 నుంచి. మధ్య కాలపు మూడు ఫిర్యాదులు మూడు మాటల్లో: నీళ్లు, నిధులు, నియామకాలు."
+  },
+  {
+   "topic": "State finances: Dhar Commission, Wanchu, Lalit and Bhargava Committees",
+   "en": "Dhar Commission, 1948: it advised against making states on language alone. The other three names all belong to 1969 and to the dispute over Telangana's funds and safeguards: Lalit Committee, Bhargava Committee, Wanchu Committee.",
+   "te": "ధర్ కమిషన్, 1948: కేవలం భాష ఆధారంగా రాష్ట్రాలు వద్దని సూచించింది. మిగతా మూడు పేర్లూ 1969 నాటివి, తెలంగాణ నిధులు, రక్షణల వివాదానికి సంబంధించినవి: లలిత్ కమిటీ, భార్గవ కమిటీ, వాంఛూ కమిటీ."
+  },
+  {
+   "topic": "Land reforms in Telangana",
+   "en": "Four steps in order: jagirs abolished, 1949; Hyderabad Tenancy and Agricultural Lands Act, 1950 (protected tenants); land ceiling laws, 1961 and 1973. Bhoodan began at Pochampally in 1951 with Vinoba Bhave.",
+   "te": "నాలుగు మెట్లు వరుసగా: జాగీర్ల రద్దు, 1949; హైదరాబాద్ కౌలుదారీ, వ్యవసాయ భూముల చట్టం, 1950 (రక్షిత కౌలుదార్లు); భూ గరిష్ఠ పరిమితి చట్టాలు, 1961, 1973. భూదానోద్యమం 1951లో పోచంపల్లిలో వినోబా భావేతో మొదలైంది."
+  },
+  {
+   "topic": "Telangana economy since 2014: sectoral contribution, per capita income",
+   "en": "Telangana became India's 29th state on 2 June 2014. Services, led by Hyderabad, give the largest share of the state's income. For this year's GSDP and per capita income, copy the figures from the latest Socio-Economic Outlook (the 2026 one, until the next comes with the budget) onto one card.",
+   "te": "తెలంగాణ 2014 జూన్ 2న భారత 29వ రాష్ట్రమైంది. రాష్ట్ర ఆదాయంలో అతిపెద్ద వాటా హైదరాబాద్ నేతృత్వంలోని సేవా రంగానిదే. ఈ ఏడాది జీఎస్‌డీపీ, తలసరి ఆదాయం కోసం తాజా సామాజిక ఆర్థిక ముఖచిత్రంలోని (ఇప్పటికి 2026; తదుపరిది బడ్జెట్‌తో వస్తుంది) సంఖ్యలను ఒక కార్డుపై రాసుకోండి."
+  },
+  {
+   "topic": "Telangana demography and HRD: population growth, age structure, demographic dividend",
+   "en": "Census 2011 for the Telangana area on one card: population about 3.5 crore, sex ratio 988, literacy about 66.5%. Compare each with the India figure (121 crore, 943, 74%); a number with a partner is easier to keep.",
+   "te": "2011 జనగణనలో తెలంగాణ ప్రాంతం ఒక కార్డుపై: జనాభా సుమారు 3.5 కోట్లు, లింగ నిష్పత్తి 988, అక్షరాస్యత సుమారు 66.5%. ప్రతిదాన్ని దేశ సంఖ్యతో పోల్చండి (121 కోట్లు, 943, 74%); జత ఉన్న సంఖ్య సులభంగా గుర్తుంటుంది."
+  },
+  {
+   "topic": "Telangana agriculture: growth trends, share in GSDP/GSVA, land use and land holdings, cropping pattern",
+   "en": "Main crops: paddy, cotton, maize, red gram. Most farmers are small and marginal. Red soils cover the largest area; black soils are found more in the north. Take shares in GSDP and cropped area from this year's Outlook.",
+   "te": "ప్రధాన పంటలు: వరి, పత్తి, మొక్కజొన్న, కంది. రైతుల్లో ఎక్కువ మంది చిన్న, సన్నకారు రైతులే. ఎర్ర నేలలు ఎక్కువ విస్తీర్ణంలో ఉన్నాయి; నల్ల నేలలు ఉత్తరాన ఎక్కువ. జీఎస్‌డీపీలో వాటా, సాగు విస్తీర్ణం ఈ ఏడాది ముఖచిత్రం నుంచి తీసుకోండి."
+  },
+  {
+   "topic": "Telangana irrigation, allied sectors, agricultural policies and programmes",
+   "en": "Sort every project under G or K. Godavari: Sriram Sagar (Pochampad), Kaleshwaram, Devadula. Krishna: Nagarjuna Sagar, Srisailam, Jurala, Palamuru-Rangareddy. Tanks: Mission Kakatiya, begun in 2015, restores old tanks.",
+   "te": "ప్రతి ప్రాజెక్టును గో లేదా కృ కింద పెట్టండి. గోదావరి: శ్రీరాంసాగర్ (పోచంపాడు), కాళేశ్వరం, దేవాదుల. కృష్ణా: నాగార్జునసాగర్, శ్రీశైలం, జూరాల, పాలమూరు-రంగారెడ్డి. చెరువులు: 2015లో మొదలైన మిషన్ కాకతీయ పాత చెరువులను పునరుద్ధరిస్తుంది."
+  },
+  {
+   "topic": "Telangana industry and services: share in GSDP, MSMEs, industrial policies, infrastructure",
+   "en": "Three sectors to say first: IT, pharma, textiles. TS-iPASS (now TG-iPASS) Act, 2014: single-window approvals for industry with time limits. T-Hub, the start-up incubator in Hyderabad, opened in 2015. Kakatiya Mega Textile Park is in Warangal.",
+   "te": "ముందు చెప్పాల్సిన మూడు రంగాలు: ఐటీ, ఫార్మా, వస్త్ర పరిశ్రమ. టీఎస్-ఐపాస్ (ఇప్పుడు టీజీ-ఐపాస్) చట్టం, 2014: పరిశ్రమలకు నిర్ణీత గడువులో సింగిల్ విండో అనుమతులు. హైదరాబాద్‌లో స్టార్టప్ ఇంక్యుబేటర్ టీ-హబ్ 2015లో ప్రారంభమైంది. కాకతీయ మెగా టెక్స్‌టైల్ పార్క్ వరంగల్‌లో ఉంది."
+  },
+  {
+   "topic": "Telangana state finances: revenue, expenditure, debt, state budgets, welfare policies",
+   "en": "A budget-day habit: each year note 4 numbers from the Telangana budget: total size, revenue surplus or deficit, fiscal deficit, total debt. The 2026-27 budget was presented on 20 March 2026. Read the numbers from 'Budget at a Glance'.",
+   "te": "బడ్జెట్ రోజు అలవాటు: ప్రతి ఏటా తెలంగాణ బడ్జెట్ నుంచి 4 సంఖ్యలు రాసుకోండి: మొత్తం పరిమాణం, రెవెన్యూ మిగులు లేదా లోటు, కోశ లోటు (ద్రవ్య లోటు), మొత్తం అప్పు. 2026-27 బడ్జెట్‌ను 2026 మార్చి 20న ప్రవేశపెట్టారు. సంఖ్యలను 'బడ్జెట్ ఎట్ ఎ గ్లాన్స్' నుంచి చదవండి."
+  },
+  {
+   "topic": "Growth and development: concepts, under-development, measurement",
+   "en": "Growth is more income; development is a better life: health, schooling, choices. One line to carry: growth is the plate, development is the meal. Measures to name: per capita income, HDI, multidimensional poverty index.",
+   "te": "వృద్ధి అంటే ఎక్కువ ఆదాయం; అభివృద్ధి అంటే మెరుగైన జీవితం: ఆరోగ్యం, చదువు, అవకాశాలు. గుర్తుంచుకునే ఒక లైన్: వృద్ధి కంచం, అభివృద్ధి భోజనం. చెప్పాల్సిన కొలమానాలు: తలసరి ఆదాయం, మానవాభివృద్ధి సూచీ, బహుముఖ పేదరిక సూచీ."
+  },
+  {
+   "topic": "Human development: HDI and Human Development Reports",
+   "en": "The HDI comes from UNDP and was first published in 1990. It has three parts: health (life expectancy), education (years of schooling), income (GNI per person). The idea came from Mahbub ul Haq, working with Amartya Sen.",
+   "te": "మానవాభివృద్ధి సూచీని యూఎన్‌డీపీ ప్రచురిస్తుంది, మొదటిసారి 1990లో. దీనిలో మూడు భాగాలు: ఆరోగ్యం (ఆయుర్దాయం), విద్య (పాఠశాల సంవత్సరాలు), ఆదాయం (తలసరి జీఎన్‌ఐ). ఈ ఆలోచన అమర్త్య సేన్‌తో కలిసి పనిచేసిన మహబూబ్ ఉల్ హక్‌ది."
+  },
+  {
+   "topic": "Social development: health and education, social inequalities (caste, gender, religion), social transformation, social security",
+   "en": "Four boxes, one measure in each: health (infant mortality rate), education (literacy rate), inequality (gap between men and women, between castes), social security (pensions, insurance). Put one scheme you know in each box.",
+   "te": "నాలుగు పెట్టెలు, ఒక్కోదానిలో ఒక కొలమానం: ఆరోగ్యం (శిశు మరణాల రేటు), విద్య (అక్షరాస్యత రేటు), అసమానత (స్త్రీ పురుషుల మధ్య, కులాల మధ్య తేడా), సామాజిక భద్రత (పింఛన్లు, బీమా). ప్రతి పెట్టెలో మీకు తెలిసిన ఒక పథకం పెట్టండి."
+  },
+  {
+   "topic": "Poverty and unemployment: concepts, measurement, income inequalities, welfare programmes",
+   "en": "Poverty committees in order: Lakdawala (1993), Tendulkar (2009), Rangarajan (2014). Job data comes from the Periodic Labour Force Survey (PLFS). Types of unemployment: seasonal, disguised, structural, frictional; give one village example for each.",
+   "te": "పేదరిక కమిటీలు వరుసగా: లక్డావాలా (1993), టెండూల్కర్ (2009), రంగరాజన్ (2014). ఉపాధి గణాంకాలు పీరియాడిక్ లేబర్ ఫోర్స్ సర్వే (PLFS) నుంచి వస్తాయి. నిరుద్యోగ రకాలు: రుతుసంబంధ, ప్రచ్ఛన్న, నిర్మాణాత్మక, సంఘృష్ట; ఒక్కోదానికి ఒక పల్లె ఉదాహరణ ఇవ్వండి."
+  },
+  {
+   "topic": "Regional inequalities: urbanisation, migration, land acquisition, resettlement and rehabilitation",
+   "en": "The Land Acquisition Act of 2013 replaced the Act of 1894: fair compensation, consent, resettlement. Migration in two words: push (no work at home) and pull (better wages elsewhere). Tie both to a family you know.",
+   "te": "2013 భూసేకరణ చట్టం 1894 చట్టం స్థానంలో వచ్చింది: న్యాయమైన పరిహారం, సమ్మతి, పునరావాసం. వలసలు రెండు మాటల్లో: నెట్టే కారణం (ఊళ్లో పని లేదు), లాగే కారణం (వేరే చోట మంచి కూలి). రెండింటినీ మీకు తెలిసిన కుటుంబంతో ముడిపెట్టండి."
+  },
+  {
+   "topic": "Environment and sustainable development: pollution and its control, environmental policies of India",
+   "en": "Sustainable development: meet today's needs without harming tomorrow's (Brundtland Report, 1987). There are 17 SDGs, with 2030 as the target year. Indian laws in order: Wildlife 1972, Water 1974, Air 1981, Environment Protection 1986, after Bhopal 1984.",
+   "te": "సుస్థిర అభివృద్ధి: రేపటి అవసరాలకు హాని చేయకుండా నేటి అవసరాలు తీర్చుకోవడం (బ్రంట్‌లాండ్ నివేదిక, 1987). 17 సుస్థిర అభివృద్ధి లక్ష్యాలు, గడువు 2030. భారత చట్టాలు వరుసగా: వన్యప్రాణి 1972, జల 1974, వాయు 1981, పర్యావరణ పరిరక్షణ 1986, 1984 భోపాల్ తర్వాత."
+  }
+ ]
+}

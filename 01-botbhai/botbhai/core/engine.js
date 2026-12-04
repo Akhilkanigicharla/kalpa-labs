@@ -45,10 +45,10 @@
   const GREET = /^(hi+|hello+|hey+|hai+|helo|hlo|namaste|namasthe|namastey|namaskar|namaskaram|namaskaaram|vanakkam|good (morning|afternoon|evening)|start|menu|main menu|options|హాయ్|హలో|నమస్కారం|నమస్కారాలు|నమస్తే|नमस्ते|नमस्कार|हाय|हेलो)(?=\s|$|[!.,?])/i;
   // Tenglish / Hinglish / Telugu / Hindi words people really type
   const INTENT = {
-    human: /\b(human|agent|person|call me|callback|call back|talk to|speak to|reception|advisor|owner|manager|staff|matladali|matladatanu|baat karni|baat karna)\b|మాట్లాడాలి|మాట్లాడతాను|బాత్ కరనీ|बात करनी|बात करना|बात करें/,
-    book: /\b(bo+k(ing)?|bok|buk|appointment|apointment|appoint|slot|schedule|reserve|trial|quiz|test me|kavali|kaavali|chahiye|chaiye|cheyyali|cheyandi|book cheyyi|book karo|book kar do|fix cheyyi)\b|బుక్|బుకింగ్|అపాయింట్మెంట్|అపాయింట్|స్లాట్|కావాలి|बुक|बुकिंग|अपॉइंटमेंट|चाहिए/,
+    human: /\b(human|agent|person|call me|callback|call back|talk to|speak to|reception|advisor|owner|manager|staff|matladali|matladatanu|baat karni|baat karna|called back|call back chesaru|bad experience|nobody called|no one called|complaint|complain)\b|మాట్లాడాలి|మాట్లాడతాను|బాత్ కరనీ|बात करनी|बात करना|बात करें/,
+    book: /\b(bo+k(ing)?|bok|buk|appointment|apointment|appoint|slot|schedule|reserve|trial|quiz|test me|kavali|kaavali|chahiye|chaiye|cheyyali|cheyinchukovali|cheyinchukovaali|cheyinchali|raavachu|ravachu|raavacha|ravacha|cheyandi|book cheyyi|book karo|book kar do|fix cheyyi)\b|బుక్|బుకింగ్|అపాయింట్మెంట్|అపాయింట్|స్లాట్|కావాలి|बुक|बुकिंग|अपॉइंटमेंट|चाहिए/,
     haggle: /\b(too much|costly|expensive|discount|last price|less price|reduce|kam karo|kam kijiye|thagginchandi|taggincha|tagginchandi|chestara|best price|final price)\b/,
-    prices: /\b(price|prices|cost|fee|fees|charge|charges|rate|rates|how much|plans?|membership|packages?|projects?|kits?|entha|enta|ఎంత|kitna|kitne|kitni|kya rate|rate kya|price list)\b|ధర|कितना|कीमत/,
+    prices: /\b(price|prices|cost|fee|fees|charge|charges|rate|rates|how much|plans?|membership|packages?|projects?|kits?|entha|enta|ఎంత|kitna|kitne|kitni|kya rate|rate kya|price list|whats the damage|what s the damage)\b|ధర|कितना|कितने(?! बजे)|कितनी(?! देर)|कीमत|दाम/,
     cancel: /\b(cancel|cancell?ed|cancellation|radhu|raddu)\b|రద్దు|క్యాన్సిల్|कैंसिल|रद्द/,
     hours: /\b(time|timing|timings|open|close|closed|hours|where|location|address|directions|map|eppudu|ekkada|kab|kahan|kidhar)\b|ఎక్కడ|ఎప్పుడు|कहाँ|कब/,
   };

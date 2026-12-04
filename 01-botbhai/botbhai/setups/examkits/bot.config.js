@@ -93,6 +93,8 @@ module.exports = {
       "id": "daily",
       "k": [
         "daily",
+        "daily quiz",
+        "roz quiz",
         "every day",
         "morning",
         "subscribe"

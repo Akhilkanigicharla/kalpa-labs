@@ -166,4 +166,18 @@ ok("A02b: a question mid-booking is answered, then the same step is asked again 
   assert.match(home.log[1].bot, /Home service is available[\s\S]*Which service/);
   assert.match(talk("salon", ["book", "facial", "tomorrow", "4 pm", "Priya"], NOW).log[4].bot, /(?:Booking confirmed|Booking confirm aipoyindi|Booking pakki)[\s\S]*Priya/); // names are never questions
 });
+ok("A284: the 5 off-topic rules answers from the depth report now fit", () => {
+  const ev = (o) => o.log[0].events.map((e) => e.type).join(",");
+  assert.match(talk("salon", ["whats the damage for a gold facial"]).log[0].bot, /Rate list|Price list|₹/); // price, not a booking
+  assert.match(talk("salon", ["फेशियल कितने का है"]).log[0].bot, /₹/); // कितने/कितनी = how much
+  const h = talk("salon", ["very bad experience last time, nobody called back"]); // complaint → a person, not timings
+  assert.match(ev(h), /notify_owner|handoff/); assert.doesNotMatch(h.log[0].bot, /🕘/);
+  const b = talk("salon", ["beard set cheyinchukovali eppudu raavachu"], NOW); // "when can I come" → booking
+  assert.ok(b.state.step >= 0, b.log[0].bot); assert.doesNotMatch(b.log[0].bot, /🕘/);
+  const q = talk("examkits", ["daily quiz bhejoge kya"]); // the daily-question FAQ, not the 3-question quiz
+  assert.match(q.log[0].bot, /7:00 AM|subah 7|ఉదయం 7|सुबह 7/); assert.strictEqual(q.state.step, -1);
+  assert.match(talk("examkits", ["quiz"]).log[0].bot, /exam/i); // the plain quiz still starts
+  assert.match(talk("salon", ["what time do you open"]).log[0].bot, /🕘/); // timings still timings
+  assert.doesNotMatch(talk("salon", ["आप कितने बजे तक खुले हो"]).log[0].bot, /₹/); // "कितने बजे" = what time, not a price
+});
 console.log(`\n${n} tests passed`);

@@ -28,7 +28,7 @@
 #include "../Core/CDailyStats.mqh"    // A336: NewEntryBlocked()
 
 input bool     inp_StreakSizing = true;   // A325: 1.5x risk after a win, 0.75x after a loss
-input double   inp_MainWeight   = 0.5;    // A336: main EA risk weight (inp_RiskPct x weight; 0 = main strategy off; quant re-test scenario G)
+input double   inp_MainWeight   = 0.0;    // A336: main EA risk weight (inp_RiskPct x weight; 0 = main strategy off). A376: off, EA+MSNR did not pass the EA-order retest
 double         g_last_trade_r   = 0.0;    // set by OnTradeTransaction when a trade closes (0 = none yet)
 
 class CPositionSizer

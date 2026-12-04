@@ -20,4 +20,22 @@ inp_WeekendLossBudgetPct=1.5
 ; so a closed loss can pass $250 while open winners hide it. Cap the day's closed loss at $150 (default $300 > E8's $250).
 inp_DailyLossLimit=150
 ; A347: send real orders (the EA's own default is a log-only dry run)
-inp_DryRun=false
+; A376 (5 Dec 2026): DO NOT run on a paid account. The old backtest was wrong (simulator error, A375) and the rebuilt
+; strategy does not meet this firm's limits. Log-only until a strategy passes the A376 E8 rule.
+inp_DryRun=true
+; A376 (5 Dec 2026): EA-order retest. Only MSNR fresh_v long H12 passed; every other strategy is off.
+inp_W_FreshLongH1=0.0
+inp_W_QmLongH1=0.0
+inp_W_QmShortH1=0.0
+inp_W_Ema9H2=0.0
+inp_W_FreshLongH2=0.0
+inp_W_FreshShortH2=0.0
+inp_W_QmLongH2=0.0
+inp_W_Ema9H4=0.0
+inp_W_FreshLongH4=0.0
+inp_W_FreshShortH4=0.0
+inp_W_QmLongH4=0.0
+inp_W_QmShortH4=0.0
+inp_W_FreshLongH12=1.0
+inp_MixStreakSizing=false
+inp_MainWeight=0.0

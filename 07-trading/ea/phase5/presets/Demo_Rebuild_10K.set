@@ -1,0 +1,37 @@
+; Kalpa gold EA - DEMO account only, $10K (A376 rebuild, 5 Dec 2026). Not for a paid or real-money account.
+; Runs one strategy: MSNR fresh_v long H12 (buy limits on the 12-hour chart), about 3 trades a month.
+; Guard rails are the E8 challenge ones (daily stop, equity floor, news and spread gates).
+; Risk: the smallest order (0.01 lot) with a 12h stop of about $40 risks about $40, so 0.45% lets the EA place it.
+inp_Stage=1
+inp_Program=8
+inp_AccountSize=10000
+inp_MinProfitDays=0
+inp_FirmDailyLossPct=2.5
+inp_FirmMaxLossPct=8
+inp_PropDailyStopPct=1.5
+inp_DailyProfitCapPct=2.0
+inp_MetalLeverage=15
+inp_ProfitTarget=10850
+inp_EquityFloor=0
+inp_RiskPct=0.30
+inp_WeekendLossBudgetPct=1.5
+inp_DailyLossLimit=150
+inp_MixRiskPct=0.45
+; A376 (5 Dec 2026): EA-order retest. Only MSNR fresh_v long H12 passed; every other strategy is off.
+inp_W_FreshLongH1=0.0
+inp_W_QmLongH1=0.0
+inp_W_QmShortH1=0.0
+inp_W_Ema9H2=0.0
+inp_W_FreshLongH2=0.0
+inp_W_FreshShortH2=0.0
+inp_W_QmLongH2=0.0
+inp_W_Ema9H4=0.0
+inp_W_FreshLongH4=0.0
+inp_W_FreshShortH4=0.0
+inp_W_QmLongH4=0.0
+inp_W_QmShortH4=0.0
+inp_W_FreshLongH12=1.0
+inp_MixStreakSizing=false
+inp_MainWeight=0.0
+; demo money only: send orders
+inp_DryRun=false

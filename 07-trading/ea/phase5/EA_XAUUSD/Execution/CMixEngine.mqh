@@ -36,20 +36,22 @@ input int      inp_MixBars           = 3000;   // Closed bars used to rebuild se
 input double   inp_MixMaxLot         = 0.10;   // A336 (#3/#4): hard lot cap per mix order
 input double   inp_MinStopUsd        = 1.50;   // A336 (#4): minimum stop distance for a mix order (price units, $ on XAUUSD)
 input group    "=== A336 MIX STRATEGY WEIGHTS (risk x weight; 0 = off; quant re-test scenario G) ==="
-input double   inp_W_FreshLongH1     = 1.0;    // MSNR fresh_v long H1
-input double   inp_W_QmLongH1        = 0.5;    // MSNR qm long H1
-input double   inp_W_QmShortH1       = 0.5;    // MSNR qm short H1
+input double   inp_W_FreshLongH1     = 0.0;    // MSNR fresh_v long H1 (off: A376 lost in EA order)
+input double   inp_W_QmLongH1        = 0.0;    // MSNR qm long H1 (off: A376 lost in EA order)
+input double   inp_W_QmShortH1       = 0.0;    // MSNR qm short H1 (off: A376 lost in EA order)
 input double   inp_W_Ema9H2          = 0.0;    // EMA9 H2 (off)
-input double   inp_W_FreshLongH2     = 1.0;    // MSNR fresh_v long H2
-input double   inp_W_FreshShortH2    = 1.0;    // MSNR fresh_v short H2
+input double   inp_W_FreshLongH2     = 0.0;    // MSNR fresh_v long H2 (off: A376 lost in EA order)
+input double   inp_W_FreshShortH2    = 0.0;    // MSNR fresh_v short H2 (off: A376 lost in EA order)
 input double   inp_W_QmLongH2        = 0.0;    // MSNR qm long H2 (off)
 input double   inp_W_Ema9H4          = 0.0;    // EMA9 H4 (off)
-input double   inp_W_FreshLongH4     = 0.5;    // MSNR fresh_v long H4
+input double   inp_W_FreshLongH4     = 0.0;    // MSNR fresh_v long H4 (off: A376 lost in EA order)
 input double   inp_W_FreshShortH4    = 0.0;    // MSNR fresh_v short H4 (off)
-input double   inp_W_QmLongH4        = 0.5;    // MSNR qm long H4
+input double   inp_W_QmLongH4        = 0.0;    // MSNR qm long H4 (off: A376 lost in EA order)
 input double   inp_W_QmShortH4       = 0.0;    // MSNR qm short H4 (off)
+input double   inp_W_FreshLongH12    = 1.0;    // MSNR fresh_v long H12 (A376: the one sleeve that passed the EA-order retest)
+input bool     inp_MixStreakSizing   = false;  // A376: 1.5x after a win / 0.75x after a loss (off: not part of the EA-order test)
 
-#define MIX_N 12
+#define MIX_N 13
 #define MIX_FRESH 0
 #define MIX_QM    1
 #define MIX_EMA9  2
@@ -86,6 +88,8 @@ private:
    //--- A336 gate cache (#5/#16) and per-ticket retry throttle (#25)
    datetime m_gate_time;
    bool     m_gate_ok;
+   bool     m_gate_hard;     // A376: gate closed by a risk rule (session, circuit breaker, daily/account limits)
+   bool     m_keep_slow;     // A376: next CancelPendings() keeps the pendings of 12h+ strategies
    string   m_gate_why;
    string   m_gate_logged;
    ulong    m_thr_tk[32];
@@ -353,7 +357,7 @@ private:
    double Lot(int i, double dist, double &risk_usd)
    {
       double eq = AccountInfoDouble(ACCOUNT_EQUITY);
-      double mult = (m_s[i].last_r > 0.05) ? 1.5 : ((m_s[i].last_r < -0.05) ? 0.75 : 1.0);
+      double mult = !inp_MixStreakSizing ? 1.0 : ((m_s[i].last_r > 0.05) ? 1.5 : ((m_s[i].last_r < -0.05) ? 0.75 : 1.0));
       risk_usd = eq * inp_MixRiskPct / 100.0 * m_s[i].weight * mult * StageRiskMult();   // A335 + A336 weight
       if(risk_usd <= 0) return 0.0;
       double target = risk_usd;
@@ -424,21 +428,22 @@ private:
       if(m_gate_time == TimeCurrent()) { why = m_gate_why; return m_gate_ok; }
       m_gate_time = TimeCurrent();
       bool ok = true;
+      bool hard = false;
       why = "";
       GuardContext c;
       PopulateGuardContext(c, Config.MagicNumber, PriceUtils.PipSize());
       GuardEvalResult r;
       if(ok) { r = GuardRollover.Evaluate(c);   if(r.status != GUARD_PASS) { ok = false; why = "rollover"; } }
-      if(ok && GuardSession.IsHardClosed(c))   { ok = false; why = "session_closed"; }
+      if(ok && GuardSession.IsHardClosed(c))   { ok = false; why = "session_closed"; hard = true; }
       if(ok) { r = SpreadGuard.Evaluate(c);     if(r.status != GUARD_PASS) { ok = false; why = "spread"; } }
-      if(ok) { r = GuardCircuitBrk.Evaluate(c); if(r.status != GUARD_PASS) { ok = false; why = "circuit_breaker"; } }
+      if(ok) { r = GuardCircuitBrk.Evaluate(c); if(r.status != GUARD_PASS) { ok = false; why = "circuit_breaker"; hard = true; } }
       if(ok) { r = GuardNews.Evaluate(c);       if(r.status != GUARD_PASS) { ok = false; why = "news_guard"; } }
       //--- A347: no cooldown / 3-loss pause for the mix (never in its backtests; they cut tested trades)
       string w2;
-      if(ok && NewEntryBlocked(w2))            { ok = false; why = w2; }
+      if(ok && NewEntryBlocked(w2))            { ok = false; why = w2; hard = true; }
       if(ok && NewsBlackout(w2))               { ok = false; why = w2; }
       if(ok && !MarketCalm(w2))                { ok = false; why = "not_calm:" + w2; }
-      m_gate_ok = ok; m_gate_why = why;
+      m_gate_ok = ok; m_gate_why = why; m_gate_hard = hard;
       return ok;
    }
 
@@ -587,7 +592,7 @@ private:
 
 public:
    CMixEngine() : m_atr15(INVALID_HANDLE), m_ready(false), m_last_news_check(0),
-                  m_gate_time(0), m_gate_ok(false), m_gate_why(""), m_gate_logged(""), m_thr_i(0)
+                  m_gate_time(0), m_gate_ok(false), m_gate_hard(true), m_keep_slow(false), m_gate_why(""), m_gate_logged(""), m_thr_i(0)
    {
       ArrayInitialize(m_thr_tk, 0);
       ArrayInitialize(m_thr_t, 0);
@@ -654,6 +659,7 @@ public:
       Def(9,  "MSNR fresh_v short H4", PERIOD_H4, MIX_FRESH, -1, 10, 20, inp_W_FreshShortH4);
       Def(10, "MSNR qm long H4",       PERIOD_H4, MIX_QM,     1, 10, 20, inp_W_QmLongH4);
       Def(11, "MSNR qm short H4",      PERIOD_H4, MIX_QM,    -1, 10, 20, inp_W_QmShortH4);
+      Def(12, "MSNR fresh_v long H12", PERIOD_H12, MIX_FRESH, 1, 10, 20, inp_W_FreshLongH12);   // A376
       m_atr15 = iATR(EA_SYMBOL, PERIOD_M15, 14);
       m_trade.SetTypeFillingBySymbol(EA_SYMBOL);
       m_trade.SetDeviationInPoints((ulong)MathMax(1.0, MathRound(Config.PipsToPoints(Config.SlippageMax))));
@@ -679,6 +685,7 @@ public:
       if(!gate)
       {
          if(why != m_gate_logged) { Logger.Info("MIX", "gate closed: " + why); m_gate_logged = why; }
+         m_keep_slow = !m_gate_hard;                          // A376: a 12h+ limit order rests through rollover, spread, news and spike gates (as tested)
          CancelPendings("gate:" + why);
       }
       else m_gate_logged = "";
@@ -698,6 +705,8 @@ public:
 
    void CancelPendings(string why)
    {
+      bool keep = m_keep_slow;                                  // A376: set only by the soft-gate path in OnTick
+      m_keep_slow = false;
       for(int p = OrdersTotal() - 1; p >= 0; p--)
       {
          ulong tk = OrderGetTicket(p);
@@ -705,6 +714,7 @@ public:
          long mg = OrderGetInteger(ORDER_MAGIC);
          if(mg >= Config.MagicNumber + MIX_MAGIC_OFFSET && mg < Config.MagicNumber + MIX_MAGIC_OFFSET + MIX_N)
          {
+            if(keep && PeriodSeconds(m_s[(int)(mg - Config.MagicNumber - MIX_MAGIC_OFFSET)].tf) >= 43200) continue;   // A376
             if(Throttled(tk)) continue;                               // A336 (#25)
             MarkTry(tk);
             if(m_trade.OrderDelete(tk) && m_trade.ResultRetcode() == TRADE_RETCODE_DONE)

@@ -224,32 +224,46 @@ def test_weekend_gap_lot_based_budget():
     assert "inp_FridayMaxOpenRiskPct" in w
 
 
-def test_strategy_weights_scenario_g():
+def test_strategy_weights_a376_ea_order_rebuild():
+    """A376 (5 Dec 2026): in EA order only fresh_v long H12 passed; every other strategy and the main EA are off."""
     m = src("Execution/CMixEngine.mqh")
     assert "inp_MixRiskPct        = 0.40" in m and "inp_MixMaxOpenRiskPct = 2.0" in m
-    want = {"FreshLongH1": "1.0", "FreshLongH2": "1.0", "FreshShortH2": "1.0",
-            "FreshLongH4": "0.5", "QmLongH1": "0.5", "QmLongH4": "0.5", "QmShortH1": "0.5",
+    want = {"FreshLongH12": "1.0", "FreshLongH1": "0.0", "FreshLongH2": "0.0", "FreshShortH2": "0.0",
+            "FreshLongH4": "0.0", "QmLongH1": "0.0", "QmLongH4": "0.0", "QmShortH1": "0.0",
             "Ema9H2": "0.0", "Ema9H4": "0.0", "QmLongH2": "0.0", "FreshShortH4": "0.0", "QmShortH4": "0.0"}
     for k, v in want.items():
         assert re.search(r"input double\s+inp_W_%s\s*=\s*%s;" % (k, re.escape(v)), m), k
         assert "inp_W_%s);" % k in m, k                                  # wired into Def()
+    assert "#define MIX_N 13" in m and 'Def(12, "MSNR fresh_v long H12", PERIOD_H12, MIX_FRESH, 1, 10, 20,' in m
     assert "m_s[i].weight" in body(m, "double Lot(int i", 600)
     assert "if(m_s[i].weight <= 0) continue;" in m
+    assert re.search(r"input bool\s+inp_MixStreakSizing\s*=\s*false;", m) and "!inp_MixStreakSizing ? 1.0 :" in m
     ps = src("Execution/CPositionSizer.mqh")
-    assert "inp_MainWeight   = 0.5" in ps and "Config.RiskPct * MathMax(0.0, inp_MainWeight)" in ps
+    assert "inp_MainWeight   = 0.0" in ps and "Config.RiskPct * MathMax(0.0, inp_MainWeight)" in ps
     assert "inp_RiskPct         = 0.40" in src("Core/CConfig.mqh")
 
 
-# --- A337: E8 Pro support -------------------------------------------------------------------------
-def _ea(rel):
-    import pathlib
-    return (pathlib.Path(__file__).resolve().parents[1] / "ea/phase5" / rel).read_text(encoding="utf-8", errors="ignore")
+def test_a376_slow_limit_orders_rest_through_soft_gates_only():
+    m = src("Execution/CMixEngine.mqh")
+    g = body(m, "bool GateOk(string &why)", 1800)
+    for hard in ('why = "session_closed"; hard = true;', 'why = "circuit_breaker"; hard = true;', "why = w2; hard = true; }"):
+        assert hard in g, hard
+    assert 'why = "rollover"; }' in g and 'why = "spread"; }' in g and "m_gate_hard = hard;" in g
+    c = body(m, "void CancelPendings(string why)", 900)
+    assert "bool keep = m_keep_slow;" in c and "m_keep_slow = false;" in c and ">= 43200) continue;" in c
+    assert m.count("m_keep_slow = !m_gate_hard;") == 1               # only the gate path in OnTick may keep them
 
 
 def test_e8_daily_profit_cap_closes_and_stops_for_day():
     g = _ea("EA_XAUUSD/Guards/CGuardCoordinator.mqh")
     assert "inp_DailyProfitCapPct > 0.0" in g and 'EmergencyCloseAll("daily_profit_cap")' in g
     assert "ForceDailyLimit(StringFormat(\"profit cap" in g
+
+
+# --- A337: E8 Pro support -------------------------------------------------------------------------
+def _ea(rel):
+    import pathlib
+    return (pathlib.Path(__file__).resolve().parents[1] / "ea/phase5" / rel).read_text(encoding="utf-8", errors="ignore")
 
 
 def test_metal_leverage_is_an_input_used_for_margin():
@@ -295,8 +309,14 @@ def test_trade_cap_and_streak_pauses_apply_to_main_strategy_only():
 
 
 def test_presets_send_real_orders_and_funded_floor_rises_after_payout():
+    # A376 (5 Dec 2026): paid-account presets are log-only until a strategy passes the A376 E8 rule;
+    # the demo preset sends orders and runs only the H12 sleeve.
     for f in ("E8_Pro_10K_challenge.set", "E8_Pro_10K_funded.set", "The5ers_HighStakes_10K_step1.set"):
-        assert "inp_DryRun=false" in _ea("presets/" + f)
+        t = _ea("presets/" + f)
+        assert "inp_DryRun=true" in t and "inp_DryRun=false" not in t
+    demo = dict(l.split("=", 1) for l in _ea("presets/Demo_Rebuild_10K.set").splitlines() if "=" in l and not l.startswith(";"))
+    assert demo["inp_DryRun"] == "false" and demo["inp_W_FreshLongH12"] == "1.0" and demo["inp_MainWeight"] == "0.0"
+    assert all(v == "0.0" for k, v in demo.items() if k.startswith("inp_W_") and k != "inp_W_FreshLongH12")
     assert "inp_FloorAfterPayoutPct=101" in _ea("presets/E8_Pro_10K_funded.set")
     assert "double FloorNow()" in _ea("EA_XAUUSD/Core/CDailyStats.mqh")
     assert "FloorNow()" in _ea("EA_XAUUSD/Guards/CGuardCoordinator.mqh")

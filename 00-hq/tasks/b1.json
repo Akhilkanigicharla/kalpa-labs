@@ -692,5 +692,40 @@
   "created": "2026-12-04T09:30:00Z",
   "updated": "2026-12-04T09:30:00Z",
   "output": "00-hq/knowledge/K214.md"
+ },
+ {
+  "id": "K215",
+  "world": "b1",
+  "owner": "Scout",
+  "title": "A287 prep: WhatsApp Cloud API per-message prices for India by template category",
+  "read": [
+   "00-hq/ROADMAP.md",
+   "00-hq/audit/README.md"
+  ],
+  "details": "For roadmap item A287 (message cost meter in rupees): from Meta's own WhatsApp Business pricing page and rate card (developers.facebook.com/docs/whatsapp/pricing) plus one second source, list for India: price per delivered message for marketing, utility and authentication templates, whether service (customer-initiated) replies are free, whether utility templates inside an open customer service window are free, the currency Meta bills in for India, and the date each fact was checked. One row per fact with both source URLs. Write 'unverified' when the two sources disagree.",
+  "min_items": 6,
+  "tries": 0,
+  "status": "todo",
+  "priority": "P2",
+  "created": "2026-12-04T02:48:00Z",
+  "updated": "2026-12-04T02:48:00Z",
+  "output": "00-hq/knowledge/K215.md"
+ },
+ {
+  "id": "K216",
+  "world": "b1",
+  "owner": "Quill",
+  "title": "A285 follow-up: Flow form labels in Telugu and Hindi",
+  "read": [
+   "01-botbhai/botbhai/core/flow.json"
+  ],
+  "details": "For the BotBhai WhatsApp booking form (core/flow.json): translate each user-facing label into Telugu script, Hindi script, Tenglish and Hinglish: screen titles 'Book a visit', 'Pick a day', 'Pick a time', 'Your name'; 'What would you like?', 'Choose one', 'Day', 'Time', 'Free times', 'Name for the booking', 'Next', 'Confirm booking', the privacy line 'We use your name and number only for this booking (see our privacy notice). You can still book by chat.', and the button text 'Book now' (max 20 characters, no emoji). One row per label with all 4 versions; keep each under the English length + 50%.",
+  "min_items": 14,
+  "tries": 0,
+  "status": "todo",
+  "priority": "P2",
+  "created": "2026-12-04T02:48:00Z",
+  "updated": "2026-12-04T02:48:00Z",
+  "output": "00-hq/knowledge/K216.md"
  }
 ]

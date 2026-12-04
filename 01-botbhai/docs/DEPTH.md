@@ -20,7 +20,7 @@ Test suite: `bash 01-botbhai/botbhai/tools/test-all.sh` (all green on 14 Nov 202
 | Rules answer the right thing (5 of 154 rules answers still off-topic) | partial | listed in `qa/depth-report.md`; A284 |
 | Bridal enquiry flow (salon) | built | `core/bridal.test.js` |
 | Human hand-off on complaints, owner alert | built | `core/humanize.js` FRUSTRATION (widened in A87), `webhook.test.js` |
-| WhatsApp Flows booking form (P1-M2-01) | missing | no `core/functions/flow.js`; A285 |
+| WhatsApp Flows booking form (P1-M2-01) | built (off until Akhil publishes the Flow, C-queue) | `core/flow.json` (Flow JSON 7.3), `core/flowform.js`, `core/functions/flow.js` endpoint, nfm_reply booking in `whatsapp.js`; `core/functions/flow.test.js` 22 checks; salon + gym only, real estate + exam kits stay in chat; A285 |
 
 ## Operations
 | Feature | Status | Evidence |

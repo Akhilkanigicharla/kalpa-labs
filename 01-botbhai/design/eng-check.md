@@ -20,6 +20,8 @@ Machine rows come from `python3 00-hq/tools/eng_check.py botbhai --md`; the rest
 | Encryption in Transit (no http:// links) | PASS |  |
 | Secrets Management (no keys in browser code) | PASS |  |
 | XSS sinks (innerHTML/eval with variables) | PASS | reviewed: page.js: BotBhai demo page script (moved verbatim from index.src.html, A220): fmt() escapes first; tables use esc(); widget.js: constant SVG markup |
+| Rate Limiting: 01-botbhai/botbhai/core/functions/flow.js | WARN | webhook: platform-signed, rate set by sender |
+| Input caps: 01-botbhai/botbhai/core/functions/flow.js | PASS | no input length cap |
 | Rate Limiting: 01-botbhai/botbhai/core/functions/adsbot.js | PASS | scheduled job, no public caller |
 | Input caps: 01-botbhai/botbhai/core/functions/adsbot.js | PASS | no input length cap |
 | Timeouts: 01-botbhai/botbhai/core/functions/telegram.js | PASS | fetch without timeout |

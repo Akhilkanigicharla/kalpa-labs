@@ -23,6 +23,7 @@ const crypto = require("crypto");
 const { BotBhai } = require("../../setups/index.js");
 const L = require("./_lib.js");
 const AI = require("../aiask.js");
+const Flow = require("../flowform.js"); // A285 WhatsApp Flows booking form
 const { parseDayClose } = require("../automations.js");
 const { humanize, detectLanguage, typingDelayMs, mirrorLanguage } = require("../humanize.js");
 const sleep = (ms) => new Promise((r) => setTimeout(r, process.env.NO_DELAY ? 0 : ms));
@@ -89,7 +90,10 @@ async function handleMessage(client, v, msg) {
     L.busySlots(client.id),
   ]);
   const state0 = sess ? sess.state : BotBhai.newState();
-  let text = textOf(msg);
+  // A285: a finished booking form arrives as nfm_reply; its answers replay through the same chat steps
+  let form = msg.type === "interactive" && msg.interactive && msg.interactive.type === "nfm_reply" ? Flow.answers((msg.interactive.nfm_reply || {}).response_json) : null;
+  if (form) { const t = Flow.readToken(form.token, process.env.WA_APP_SECRET, Date.now(), contact); if (!t || t.clientId !== String(client.id)) form = null; }
+  let text = form ? form.texts[4] : textOf(msg);
   if (msg.type === "audio") text = (await transcribe(msg.audio.id)) || "";
   if (contact === client.owner_whatsapp && state0.dayclose && (await closeTheDay(client, state0, text))) return;
   if (!text) {
@@ -99,8 +103,9 @@ async function handleMessage(client, v, msg) {
   // "known" = a name the customer typed in an earlier booking (not just their WhatsApp profile name)
   const known = prev && prev.details && prev.details.customer_name ? { name: prev.details.customer_name, lastService: prev.details.service || prev.details.goal } : null;
   const bot = BotBhai.createBot(client.niche, client.config);
-  let out = bot.handle(state0, text, { contact, profileName, source: "whatsapp", busy, known });
-  out = await AI.aiRescue(bot, out, { contact, profileName, source: "whatsapp", busy, known }, client, { ask: exports.ask }); // A87
+  let out = form ? Flow.replay(bot, BotBhai.newState, form.texts, { contact, profileName, source: "whatsapp", busy }, { lang: state0.lang, lead: state0.lead })
+    : bot.handle(state0, text, { contact, profileName, source: "whatsapp", busy, known });
+  if (!form) out = await AI.aiRescue(bot, out, { contact, profileName, source: "whatsapp", busy, known }, client, { ask: exports.ask }); // A87
 
   // Calendar first: if someone grabbed the slot a millisecond ago, offer the rest instead of a false confirmation
   if (!(await L.applyCalendarEvents(client, contact, out.events, "whatsapp"))) {
@@ -124,6 +129,9 @@ async function handleMessage(client, v, msg) {
   if (replies.length) await typing(phoneNumberId, msg.id);
   let budget = 4000; // stay well inside Meta's webhook timeout
   for (const r of replies) { const d = Math.min(typingDelayMs(r.text), budget); budget -= d; await sleep(d); await L.sendReply(phoneNumberId, contact, r).catch((e) => console.error("send", e.message)); }
+  // A285: when a chat booking starts, also offer the one-screen form (chat question stays as the fallback)
+  if (!form && cfg.flow_id && process.env.WA_APP_SECRET && state0.step === -1 && out.state.step === 0 && Flow.supports(bot.config))
+    await L.graph(`${phoneNumberId}/messages`, { method: "POST", body: Flow.message(contact, { flowId: cfg.flow_id, token: Flow.makeToken(String(client.id), contact, process.env.WA_APP_SECRET, Date.now()), text: cfg.flow_text, cta: cfg.flow_cta }) }).catch((e) => console.error("flow send", e.message));
   if (out.events.some((e) => e.type === "booking")) { const card = L.cardUrl(client, `${client.niche}-booking_confirmed.png`); if (card) await L.sendImage(phoneNumberId, contact, card, "").catch(() => {}); }
   if (msg.type === "audio" && cfg.voice_replies && process.env.VOICE_SERVER_URL && process.env.VOICE_SERVER_KEY && replies.length)
     fetch(`${process.env.VOICE_SERVER_URL}/voicenote`, { method: "POST", headers: { "Content-Type": "application/json", "X-BotBhai-Key": process.env.VOICE_SERVER_KEY }, body: JSON.stringify({ phone_number_id: phoneNumberId, to: contact, text: replies.map((r) => r.text).join("\n"), lang, setup: client.niche }) }).catch(() => {});

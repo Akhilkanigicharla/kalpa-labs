@@ -21,6 +21,7 @@ node core/humanize.test.js
 node core/fallback.test.js
 node core/billing.test.js
 NO_DELAY=1 node core/functions/webhook.test.js
+NO_DELAY=1 node core/functions/flow.test.js
 NO_DELAY=1 node core/functions/agents.test.js
 NO_DELAY=1 node core/functions/hardening.test.js
 node core/functions/opsalert.test.js

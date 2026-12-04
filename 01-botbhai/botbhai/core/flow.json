@@ -1,0 +1,78 @@
+{
+  "version": "7.3",
+  "data_api_version": "3.0",
+  "routing_model": { "CHOOSE": ["DAY"], "DAY": ["TIME"], "TIME": ["NAME"], "NAME": [] },
+  "screens": [
+    {
+      "id": "CHOOSE",
+      "title": "Book a visit",
+      "data": {
+        "options": { "type": "array", "items": { "type": "object", "properties": { "id": { "type": "string" }, "title": { "type": "string" } } }, "__example__": [{ "id": "Haircut (men)", "title": "Haircut (men)" }] },
+        "error_message": { "type": "string", "__example__": "" }
+      },
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          { "type": "TextSubheading", "text": "What would you like?" },
+          { "type": "TextCaption", "text": "${data.error_message}" },
+          { "type": "RadioButtonsGroup", "name": "choice", "label": "Choose one", "required": true, "data-source": "${data.options}" },
+          { "type": "Footer", "label": "Next", "on-click-action": { "name": "data_exchange", "payload": { "choice": "${form.choice}" } } }
+        ]
+      }
+    },
+    {
+      "id": "DAY",
+      "title": "Pick a day",
+      "data": {
+        "choice": { "type": "string", "__example__": "Haircut (men)" },
+        "days": { "type": "array", "items": { "type": "object", "properties": { "id": { "type": "string" }, "title": { "type": "string" } } }, "__example__": [{ "id": "2026-12-10", "title": "Thu, 10 Dec" }] },
+        "error_message": { "type": "string", "__example__": "" }
+      },
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          { "type": "TextSubheading", "text": "${data.choice}" },
+          { "type": "TextCaption", "text": "${data.error_message}" },
+          { "type": "Dropdown", "name": "day", "label": "Day", "required": true, "data-source": "${data.days}" },
+          { "type": "Footer", "label": "Next", "on-click-action": { "name": "data_exchange", "payload": { "choice": "${data.choice}", "day": "${form.day}" } } }
+        ]
+      }
+    },
+    {
+      "id": "TIME",
+      "title": "Pick a time",
+      "data": {
+        "choice": { "type": "string", "__example__": "Haircut (men)" },
+        "day": { "type": "string", "__example__": "2026-12-10" },
+        "times": { "type": "array", "items": { "type": "object", "properties": { "id": { "type": "string" }, "title": { "type": "string" } } }, "__example__": [{ "id": "11:00 AM", "title": "11:00 AM" }] }
+      },
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          { "type": "TextSubheading", "text": "Free times" },
+          { "type": "Dropdown", "name": "slot", "label": "Time", "required": true, "data-source": "${data.times}" },
+          { "type": "Footer", "label": "Next", "on-click-action": { "name": "navigate", "next": { "type": "screen", "name": "NAME" }, "payload": { "choice": "${data.choice}", "day": "${data.day}", "slot": "${form.slot}" } } }
+        ]
+      }
+    },
+    {
+      "id": "NAME",
+      "title": "Your name",
+      "terminal": true,
+      "success": true,
+      "data": {
+        "choice": { "type": "string", "__example__": "Haircut (men)" },
+        "day": { "type": "string", "__example__": "2026-12-10" },
+        "slot": { "type": "string", "__example__": "11:00 AM" }
+      },
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          { "type": "TextInput", "name": "name", "label": "Name for the booking", "input-type": "text", "required": true, "max-chars": 60 },
+          { "type": "TextCaption", "text": "We use your name and number only for this booking (see our privacy notice). You can still book by chat." },
+          { "type": "Footer", "label": "Confirm booking", "on-click-action": { "name": "complete", "payload": { "choice": "${data.choice}", "day": "${data.day}", "slot": "${data.slot}", "name": "${form.name}" } } }
+        ]
+      }
+    }
+  ]
+}

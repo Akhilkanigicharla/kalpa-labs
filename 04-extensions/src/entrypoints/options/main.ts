@@ -3,10 +3,9 @@ import "./options.css";
 import { stamp } from "../../lib/capture";
 import { prepareImport } from "../../lib/html-import";
 import { CAPS, restorable } from "../../lib/model";
-import { wireRestore } from "../../lib/restore-ui";
+import { type Row, renderSessions } from "../../lib/session-ui";
 import { backupReminder, daysAgo } from "../../lib/tools";
 
-type Row = { id: string; name: string; kind: string; createdAt: number; tabs: number; groups: number; windows: number };
 type Status = { lastSnapshot: number | null; lastFileAt: number | null; sessions: number; persisted: boolean; plan: "free" | "pro"; every: number; limits: { freeAutoSnapshots: number; proAutoDays: number } };
 // Never throw: if the background is asleep or busy, callers get { ok: false } and show a plain message (UX pattern 20).
 const send = <T = Record<string, unknown>>(msg: object) =>
@@ -21,23 +20,12 @@ const ago = (t: number | null) => { if (!t) return "not yet"; const m = Math.rou
 let rows: Row[] = [];
 function draw() {
   const q = $<HTMLInputElement>("q").value.trim().toLowerCase();
-  const ul = $("list"); ul.replaceChildren();
   const shown = rows.filter((r) => !q || r.name.toLowerCase().includes(q));
-  if (!shown.length) { const li = document.createElement("li"); li.className = "empty"; li.textContent = rows.length ? "No session matches." : "Nothing saved yet. Use the toolbar button: Save all tabs."; ul.append(li); return; }
-  for (const s of shown) {
-    const li = document.createElement("li");
-    const meta = document.createElement("div"); meta.className = "meta";
-    const name = document.createElement("strong"); name.textContent = s.name;
-    const sub = document.createElement("span"); sub.textContent = `${when(s.createdAt)} · ${plural(s.tabs, "tab")}${s.groups ? ` · ${plural(s.groups, "group")}` : ""}${s.kind === "auto" ? " · auto" : s.kind === "import" ? " · imported" : ""}`;
-    meta.append(name, sub);
-    sub.setAttribute("aria-live", "polite");
-    const open = document.createElement("button"); open.type = "button"; open.setAttribute("aria-label", `Restore ${s.name}`); wireRestore(open, sub, s.id, s.tabs, send);
-    const ren = document.createElement("button"); ren.type = "button"; ren.className = "ghost"; ren.textContent = "Edit"; ren.setAttribute("aria-label", `Edit ${s.name}`);
-    ren.onclick = () => void openEditor(s.id);
-    const del = document.createElement("button"); del.type = "button"; del.className = "ghost"; del.textContent = "Delete"; del.setAttribute("aria-label", `Delete ${s.name}`);
-    del.onclick = async () => { const r = await send({ type: "delete", id: s.id }); if (r.ok) offerUndo(s.id, s.name); await refresh(); };
-    li.append(meta, open, ren, del); ul.append(li);
-  }
+  renderSessions($("list"), shown, {
+    send, refresh, pageSize: 200,
+    deleted: (r) => offerUndo(r.id, r.name),
+    extra: (r) => { const b = document.createElement("button"); b.type = "button"; b.textContent = "Edit tabs"; b.setAttribute("aria-label", `Edit ${r.name}`); b.onclick = () => void openEditor(r.id); return [b]; },
+  }, rows.length ? "No session matches." : "Nothing saved yet. Use the toolbar button: Save all tabs.");
 }
 
 type Gone = Row & { deletedAt: number };

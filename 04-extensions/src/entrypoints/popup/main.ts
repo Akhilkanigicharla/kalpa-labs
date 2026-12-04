@@ -1,98 +1,108 @@
 import { FEEDBACK_FORM_URL, formLink } from "../../lib/feedback";
-import { prepareImport } from "../../lib/html-import";
 import { restorable } from "../../lib/model";
 import { wireRestore } from "../../lib/restore-ui";
+import { favicon, hostOf, plural, type Row, relTime, renderSessions } from "../../lib/session-ui";
 import { backupReminder, clock } from "../../lib/tools";
 import "./style.css";
 
-type Row = { id: string; name: string; kind: string; createdAt: number; tabs: number; groups: number; windows: number };
 // Never throw: if the background is asleep or busy, callers get { ok: false } and show a plain message (UX pattern 20).
 const send = <T = Record<string, unknown>>(msg: object) =>
   (browser.runtime.sendMessage(msg) as Promise<T & { ok: boolean; error?: string }>).catch(() => ({ ok: false, error: "Tab Lifeboat is busy. Try again." }) as T & { ok: boolean; error?: string });
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const n = (x: number) => x.toLocaleString("en-IN");
-const plural = (x: number, w: string) => `${n(x)} ${w}${x === 1 ? "" : "s"}`;
+const short = (s: string, max = 40) => (s.length > max ? `${s.slice(0, max)}…` : s);
 
+// ---- toast: one line at the bottom with one action (Undo / Reopen), gone after 10 s
+let toastT: ReturnType<typeof setTimeout> | undefined;
+function toast(text: string, action?: { label: string; run: () => Promise<string | undefined> }) {
+  $("toast-msg").textContent = text; const b = $<HTMLButtonElement>("toast-btn");
+  b.hidden = !action; b.textContent = action?.label ?? "";
+  b.onclick = action ? async () => { b.disabled = true; const done = await action.run(); b.disabled = false; b.hidden = true; $("toast-msg").textContent = done ?? "Done."; clearTimeout(toastT); toastT = setTimeout(() => { $("toast").hidden = true; }, 2500); } : null;
+  $("toast").hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { $("toast").hidden = true; }, 10_000);
+}
+
+// ---- saved sessions
 async function refresh() {
   const r = await send<{ sessions: Row[] }>({ type: "list" });
-  const ul = $("list"); ul.replaceChildren(); ul.removeAttribute("aria-busy");
-  if (!r.ok) { const li = document.createElement("li"); li.className = "empty"; li.textContent = r.error || "Could not load. Close and open again."; ul.append(li); return; }
-  if (!r.sessions?.length) { const li = document.createElement("li"); li.className = "empty"; li.textContent = "Nothing saved yet."; ul.append(li); return; }
-  for (const s of r.sessions) {
-    const li = document.createElement("li");
-    const meta = document.createElement("div"); meta.className = "meta";
-    const name = document.createElement("strong"); name.textContent = s.name;
-    const sub = document.createElement("span"); sub.textContent = `${plural(s.tabs, "tab")}${s.groups ? ` · ${plural(s.groups, "group")}` : ""}`;
-    meta.append(name, sub);
-    sub.setAttribute("aria-live", "polite");
-    const open = document.createElement("button"); open.type = "button"; open.setAttribute("aria-label", `Restore ${s.name}`); wireRestore(open, sub, s.id, s.tabs, send);
-    const del = document.createElement("button"); del.className = "ghost"; del.textContent = "Delete"; del.setAttribute("aria-label", `Delete ${s.name}`);
-    del.onclick = async () => { const r = await send({ type: "delete", id: s.id }); if (r.ok) offerUndo(s.id, s.name); await refresh(); };
-    li.append(meta, open, del); ul.append(li);
-  }
+  if (!r.ok) { $("list").replaceChildren(Object.assign(document.createElement("li"), { className: "empty", textContent: r.error || "Could not load. Close and open again." })); return; }
+  const rows = r.sessions ?? [];
+  $("count").textContent = rows.length ? n(rows.length) : "";
+  renderSessions($("list"), rows, {
+    send, refresh,
+    deleted: (row) => toast(`Deleted "${short(row.name)}".`, { label: "Undo", run: async () => { const x = await send({ type: "undelete", id: row.id }); await refresh(); return x.ok ? "Put back." : (x.error || "Could not undo."); } }),
+  }, "No saved sessions yet. Tab Lifeboat also takes a snapshot every 5 minutes on its own.");
 }
 
-// A231: Delete needs no confirm; it moves the session to Recently deleted and offers Undo for 10 s.
-let undoT: ReturnType<typeof setTimeout> | undefined; let undoId = "";
-function offerUndo(id: string, name: string) {
-  undoId = id; $("undo-msg").textContent = `Deleted "${name.length > 40 ? `${name.slice(0, 40)}…` : name}".`; $("undo").hidden = false;
-  clearTimeout(undoT); undoT = setTimeout(() => { $("undo").hidden = true; }, 10_000);
+// ---- what to save: all tabs, this window, or the selected tabs. Counts come from the open tabs right now.
+type Scope = "all" | "window" | "selected";
+let scope: Scope = "all";
+const counts: Record<Scope, number> = { all: 0, window: 0, selected: 0 };
+async function countOpen() {
+  try {
+    const wins = await browser.windows.getAll({ populate: true, windowTypes: ["normal"] });
+    const cur = await browser.windows.getLastFocused({ windowTypes: ["normal"] });
+    const real = (w: (typeof wins)[number]) => (w.incognito ? [] : (w.tabs ?? []).filter((t) => t.url));
+    counts.all = wins.reduce((a, w) => a + real(w).length, 0);
+    const here = wins.find((w) => w.id === cur.id); counts.window = here ? real(here).length : 0;
+    counts.selected = here ? real(here).filter((t) => t.highlighted).length : 0;
+  } catch { /* counts stay 0; labels just drop the number */ }
+  for (const k of ["all", "window", "selected"] as Scope[]) $(`c-${k}`).textContent = counts[k] ? n(counts[k]) : "";
+  label();
 }
-$("undo-btn").addEventListener("click", async () => {
-  clearTimeout(undoT); const r = await send({ type: "undelete", id: undoId });
-  $("undo-msg").textContent = r.ok ? "Put back." : (r.error || "Could not undo."); setTimeout(() => { $("undo").hidden = true; }, 2500); await refresh();
-});
-// v0.3: optional name, and three scopes. The name is kept if saving fails (e.g. disk full), cleared after a good save.
-const SAVES = [["save", "all"], ["save-window", "window"], ["save-selected", "selected"]] as const;
-for (const [id, scope] of SAVES) $(id).addEventListener("click", async () => {
-  const btns = SAVES.map(([x]) => $<HTMLButtonElement>(x)); for (const x of btns) x.disabled = true;
-  const r = await send<{ counts: { tabs: number; groups: number } }>({ type: "save", scope, name: $<HTMLInputElement>("save-name").value.trim() || undefined });
-  for (const x of btns) x.disabled = false;
-  $("save-msg").textContent = r.ok ? `Saved ${plural(r.counts.tabs, "tab")}${r.counts.groups ? ` in ${plural(r.counts.groups, "group")}` : ""}. Nothing was closed.` : (r.error || "Could not save. Try again.");
+function label() {
+  const c = counts[scope];
+  $("save").textContent = scope === "all" ? (c ? `Save ${plural(c, "tab")}` : "Save all tabs") : scope === "window" ? (c ? `Save window · ${n(c)}` : "Save this window") : (c ? `Save ${n(c)} selected` : "Save selected tabs");
+  if (scope === "selected" && c < 2) $("save-msg").textContent = "Tip: Ctrl-click or Shift-click tabs in the tab strip to select several.";
+}
+for (const k of ["all", "window", "selected"] as Scope[]) $(`scope-${k}`).addEventListener("change", () => { scope = k; label(); });
+
+async function doSave(close: boolean) {
+  const btns = [$<HTMLButtonElement>("save"), $<HTMLButtonElement>("save-close")]; for (const b of btns) b.disabled = true;
+  const name = $<HTMLInputElement>("save-name").value.trim() || undefined;
+  const r = await send<{ counts: { tabs: number; groups: number }; id?: string; closed?: number; session?: { id: string } }>({ type: close ? "save-close" : "save", scope, name });
+  for (const b of btns) b.disabled = false;
   $("save-msg").classList.toggle("warn", !r.ok);
-  if (r.ok) { $<HTMLInputElement>("save-name").value = ""; await refresh(); }
-});
+  if (!r.ok) { $("save-msg").textContent = r.error || "Could not save. Try again."; return; }
+  const what = `${plural(r.counts.tabs, "tab")}${r.counts.groups ? ` in ${plural(r.counts.groups, "group")}` : ""}`;
+  $("save-msg").textContent = close ? `Saved ${what} and closed ${n(r.closed ?? 0)}.` : `Saved ${what}. Nothing was closed.`;
+  $<HTMLInputElement>("save-name").value = "";
+  await refresh(); void countOpen();
+  const id = r.id ?? r.session?.id;
+  if (close && id && r.closed) toast(`Closed ${plural(r.closed, "tab")}. They're saved.`, { label: "Reopen", run: async () => { const x = await send<{ tabs: number }>({ type: "restore", id, scope: "here" }); return x.ok ? `Reopened ${plural(x.tabs, "tab")}.` : (x.error || "Could not reopen."); } });
+}
+$("save").addEventListener("click", () => void doSave(false));
+$("save-close").addEventListener("click", () => void doSave(true));
 $("save-name").addEventListener("keydown", (e) => { if ((e as KeyboardEvent).key === "Enter") $("save").click(); });
-let previewT: ReturnType<typeof setTimeout> | undefined;
-$("importText").addEventListener("input", () => {  // wait for a pause before parsing a big paste (UX pattern 7)
-  clearTimeout(previewT); $<HTMLButtonElement>("doImport").disabled = true;
-  previewT = setTimeout(async () => {
-    const text = prepareImport($<HTMLTextAreaElement>("importText").value);
-    const r = text.trim() ? await send<{ tabs: number; sessions: number; skipped: number }>({ type: "preview-import", text }) : null;
-    $("preview").textContent = r?.ok ? `Found ${plural(r.tabs, "tab")} in ${plural(r.sessions, "session")}${r.skipped ? `. ${plural(r.skipped, "link")} that can't be reopened left out` : ""}.` : r ? (r.error || "Could not read that text.") : "";
-    $<HTMLButtonElement>("doImport").disabled = !r?.ok || !r.tabs;
-  }, 250);
-});
-$("doImport").addEventListener("click", async () => {
-  const r = await send({ type: "import", text: prepareImport($<HTMLTextAreaElement>("importText").value) });
-  if (!r.ok) { $("preview").textContent = r.error || "Could not import."; return; }  // keep the pasted text so nothing is lost
-  $<HTMLTextAreaElement>("importText").value = ""; $<HTMLButtonElement>("doImport").disabled = true; $("preview").textContent = "Imported."; await refresh();
-});
+
+// ---- status chip, restart banner, stale warning, backup nudge
 type BannerInfo = { kind: "restart" | "update" | "chrome-update"; id: string; tabs: number; missing: number; savedAt: number };
 const BANNER_TEXT = { restart: "Chrome restarted.", update: "Tab Lifeboat was updated.", "chrome-update": "Chrome was updated." };
 async function status() {
   const r = await send<{ lastSnapshot: number | null; lastFileAt: number | null; sessions: number; stale: number | null; banner: BannerInfo | null }>({ type: "status" }); if (!r.ok) return;
   $("stale").hidden = r.stale == null;
   if (r.stale != null) $("stale-msg").textContent = `Auto-save hasn't run since ${clock(r.stale)}. Your saved sessions are fine; save now to be safe.`;
+  $("auto").classList.toggle("bad", r.stale != null);
   const b = r.banner; $("banner").hidden = !b;
   if (b) {
     wireRestore($<HTMLButtonElement>("banner-restore"), $("banner-msg"), b.id, b.tabs, send, "Restore", () => {
       $("banner-dismiss").textContent = "Close"; void send({ type: "banner-dismiss" });
     });
-    $("banner-msg").textContent = `${BANNER_TEXT[b.kind] ?? "Chrome restarted."} Your ${plural(b.tabs, "tab")} from ${clock(b.savedAt)} are safe.`; }
+    $("banner-msg").textContent = `${BANNER_TEXT[b.kind] ?? "Chrome restarted."} Your ${plural(b.tabs, "tab")} from ${clock(b.savedAt)} are safe.`;
+  }
   const nudge = backupReminder({ lastFileAt: r.lastFileAt, sessions: r.sessions });
-  $("nudge").hidden = !nudge; $("nudge").textContent = nudge ? `${nudge} Download one in Backups and settings.` : "";
-  const mins = r.lastSnapshot ? Math.round((Date.now() - r.lastSnapshot) / 60000) : null;
-  $("auto").textContent = mins === null ? "Auto-save every 5 min" : mins < 1 ? "Last snapshot just now" : `Last snapshot ${mins} min ago`;
+  $("nudge").hidden = !nudge; $("nudge").textContent = nudge ? `${nudge} Download one in Backups & settings.` : "";
+  $("auto-text").textContent = r.stale != null ? "Auto-save paused" : r.lastSnapshot ? `Protected · ${relTime(r.lastSnapshot)}` : "Auto-save on";
+  $("auto").title = "Tab Lifeboat copies every open window, tab and group every 5 minutes.";
 }
 $("banner-dismiss").addEventListener("click", async () => { $("banner").hidden = true; await send({ type: "banner-dismiss" }); });
 $("stale-save").addEventListener("click", async () => {
   const b = $<HTMLButtonElement>("stale-save"); b.disabled = true; b.textContent = "Saving…";
   const r = await send({ type: "snapshot" });
   b.disabled = false; b.textContent = "Save now";
-  if (r.ok) { $("stale").hidden = true; void status(); } else $("stale-msg").textContent = `Could not save: ${r.error || "try again"}. Download a backup file in Backups and settings.`;
+  if (r.ok) { $("stale").hidden = true; void status(); void refresh(); } else $("stale-msg").textContent = `Could not save: ${r.error || "try again"}. Download a backup file in Backups & settings.`;
 });
-// ---- v0.3 Group B: search every saved tab (title + address). "/" focuses, arrows move, Enter opens in a new tab, Esc clears.
+
+// ---- search every saved tab (title + address). "/" focuses, arrows move, Enter opens in a new tab, Esc clears.
 type Hit = { url: string; title: string; sessionName: string; alsoIn: number };
 let hits: Hit[] = []; let pick = -1; let findT: ReturnType<typeof setTimeout> | undefined; let findSeq = 0;
 const find = $<HTMLInputElement>("find"), hitList = $("hits");
@@ -104,8 +114,8 @@ function showHits(text?: string) {
     if (!restorable(h.url)) li.classList.add("off");   // javascript:, file: … from an old import: shown, never opened
     const meta = document.createElement("div"); meta.className = "meta";
     const b = document.createElement("strong"); b.textContent = h.title || h.url;
-    const sub = document.createElement("span"); sub.textContent = `${h.sessionName}${h.alsoIn ? ` · +${n(h.alsoIn)} older` : ""} · ${h.url}`;
-    meta.append(b, sub); li.append(meta); li.onclick = () => openHit(i); hitList.append(li);
+    const sub = document.createElement("span"); sub.textContent = `${hostOf(h.url) || h.url} · ${h.sessionName}${h.alsoIn ? ` · +${n(h.alsoIn)} older` : ""}`;
+    meta.append(b, sub); li.append(favicon(h.url), meta); li.onclick = () => openHit(i); hitList.append(li);
   });
   if (pick >= 0) { find.setAttribute("aria-activedescendant", `hit-${pick}`); document.getElementById(`hit-${pick}`)?.scrollIntoView({ block: "nearest" }); }
   else find.removeAttribute("aria-activedescendant");
@@ -131,11 +141,15 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "/" && !/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) { e.preventDefault(); find.focus(); }
 });
 
+// ---- footer
+const openSettings = (hash = "") => void browser.tabs.create({ url: browser.runtime.getURL(`/options.html${hash}` as "/options.html") });
 $("more").addEventListener("click", () => void browser.runtime.openOptionsPage());
+$("settings").addEventListener("click", () => void browser.runtime.openOptionsPage());
+$("import").addEventListener("click", () => openSettings("#import"));
 // Feedback (27 Nov 2026): opt-in only. The form link stays hidden until Akhil sets it in lib/feedback.ts.
 const form = formLink(FEEDBACK_FORM_URL);
 if (form) { $("feedback").hidden = false; $("feedback").addEventListener("click", () => void browser.tabs.create({ url: form })); }
 async function rateAsk() { const r = await send<{ ask: boolean }>({ type: "rate-ask" }); $("rate").hidden = !(r.ok && r.ask); }
 for (const [id, a] of [["rate-yes", "rate"], ["rate-no", "later"]] as const)
   $(id).addEventListener("click", async () => { $("rate").hidden = true; await send({ type: "rate-answer", name: a }); });
-void refresh(); void status(); void rateAsk();
+void refresh(); void status(); void rateAsk(); void countOpen();

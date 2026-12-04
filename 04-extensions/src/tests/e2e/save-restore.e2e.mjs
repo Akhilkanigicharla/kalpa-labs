@@ -90,14 +90,15 @@ try {
   // A231 delete → undo, the way a user does it: tap Delete in the popup (no confirm), then Undo
   await popup.reload(); await popup.waitForTimeout(300);
   let dialogs = 0; popup.on("dialog", (d) => { dialogs++; void d.dismiss(); });
+  await popup.locator(".sess", { hasText: "Renamed" }).locator(".sess-toggle").click();   // v0.4: actions live in the opened row
   await popup.getByRole("button", { name: "Delete Renamed" }).click();
-  await popup.locator("#undo").waitFor({ state: "visible" });
+  await popup.locator("#toast").waitFor({ state: "visible" });
   const gone = await popup.evaluate(() => chrome.runtime.sendMessage({ type: "list" }));
   const bin = await popup.evaluate(() => chrome.runtime.sendMessage({ type: "trash-list" }));
   check(dialogs === 0 && !gone.sessions.some((s) => s.name === "Renamed") && bin.sessions.some((s) => s.name === "Renamed"), "Delete moves the session to Recently deleted without a confirm box");
-  const ub = await popup.locator("#undo-btn").boundingBox();
-  check(ub && ub.height >= 44, `Undo button is ${ub?.height} px tall`);
-  await popup.locator("#undo-btn").click(); await popup.waitForTimeout(300);
+  const ub = await popup.locator("#toast-btn").boundingBox();
+  check(ub && ub.height >= 44 && (await popup.locator("#toast-btn").textContent()) === "Undo", `Undo button is ${ub?.height} px tall`);
+  await popup.locator("#toast-btn").click(); await popup.waitForTimeout(300);
   const back = await popup.evaluate(() => chrome.runtime.sendMessage({ type: "list" }));
   const bin2 = await popup.evaluate(() => chrome.runtime.sendMessage({ type: "trash-list" }));
   check(back.sessions.some((s) => s.name === "Renamed" && s.tabs === saved.counts.tabs) && !bin2.sessions.length, "Undo puts it back with every tab");
@@ -128,6 +129,7 @@ try {
   await popup.evaluate((text) => chrome.runtime.sendMessage({ type: "restore-backup", text }), JSON.stringify({ format: "tab-lifeboat-backup", version: 1, exportedAt: "", sessions: [two] }));
   const ed = await ctx.newPage(); await ed.setViewportSize({ width: 390, height: 800 }); await ed.goto(`chrome-extension://${id}/options.html`); await ed.waitForTimeout(500);
   const tabsOf = async (sid) => (await popup.evaluate((x) => chrome.runtime.sendMessage({ type: "session-get", id: x }), sid)).session?.windows.flatMap((w) => w.tabs.map((t) => t.url)) ?? null;
+  await ed.locator(".sess", { hasText: "Renamed" }).locator(".sess-toggle").click();
   await ed.getByRole("button", { name: "Edit Renamed" }).click(); await ed.waitForTimeout(300);
   check(await ed.locator("#edit").isVisible() && (await ed.locator("#edit-tabs li").count()) === saved.counts.tabs, "editor lists every tab");
   await ed.locator("#edit-other").selectOption("edit-b");
@@ -139,6 +141,7 @@ try {
   await ed.locator("#edit-tabs li").first().getByRole("button", { name: /^Remove / }).click(); await ed.waitForTimeout(400);
   check((await tabsOf(saved.session.id)).length === saved.counts.tabs - 1, "Remove drops one tab");
   await ed.locator("#undo-btn").click(); await ed.waitForTimeout(400);
+  await ed.locator(".sess", { hasText: "Second" }).first().locator(".sess-toggle").click();
   await ed.getByRole("button", { name: "Edit Second" }).click(); await ed.waitForTimeout(300);
   await ed.locator("#edit-other").selectOption(saved.session.id);
   await ed.locator("#edit-merge").click(); await ed.waitForTimeout(400);

@@ -55,6 +55,7 @@ export function parseBackup(text: string): BackupPreview {
     const s: Session = { id: str(r.id), name: clip(r.name, CAPS.name) || "Restored session", createdAt: Number(r.createdAt) || Date.now(),
       kind: KINDS.includes(r.kind as Session["kind"]) ? (r.kind as Session["kind"]) : "import", windows };
     if (typeof r.source === "string") s.source = r.source;
+    if (r.starred === true) s.starred = true;
     if (Number.isSafeInteger(r.updatedAt) && (r.updatedAt as number) > 0) s.updatedAt = r.updatedAt as number;
     sessions.push(s);
   }

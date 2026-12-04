@@ -2,11 +2,19 @@ import { defineConfig } from "wxt";
 
 // https://wxt.dev/api/config.html
 export default defineConfig({
+  // Firefox has no /_favicon/ (the pages fall back to a letter tile), so the permission is left out there.
+  hooks: {
+    "build:manifestGenerated": (wxt, manifest) => {
+      if (wxt.config.browser === "firefox") manifest.permissions = manifest.permissions?.filter((p) => p !== "favicon");
+    },
+  },
   manifest: {
     name: "Tab Lifeboat",
     description: "Save all tabs and tab groups in one click. Automatic snapshots, so a crash or update never wipes them.",
     // contextMenus: no install warning (developer.chrome.com/docs/extensions/reference/permissions-list, read 28 Nov 2026)
-    permissions: ["tabs", "tabGroups", "alarms", "storage", "unlimitedStorage", "contextMenus"],
+    // favicon (v0.4): site icons from Chrome's own cache via /_favicon/. No install warning when paired with "tabs"
+    // (developer.chrome.com/docs/extensions/how-to/ui/favicons, read 4 Dec 2026), so the update is not paused for users.
+    permissions: ["tabs", "tabGroups", "alarms", "storage", "unlimitedStorage", "contextMenus", "favicon"],
     // keyboard shortcuts (a manifest key, not a permission). Alt+Shift+Y is free in both browsers (checked 28 Nov 2026:
     // support.google.com/chrome/answer/157179, support.microsoft.com/en-us/edge/microsoft-edge-keyboard-shortcuts and
     // learn.microsoft.com/en-us/deployedge/edge-learnmore-configurable-edge-commands; Chromium 1243 accepts it in e2e).

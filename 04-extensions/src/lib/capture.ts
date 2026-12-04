@@ -30,7 +30,7 @@ export async function captureAll(br: Br, kind: Session["kind"] = "manual", name?
  *  (chrome.tabs.discard) after it finishes loading, so it keeps its address and title but frees memory until clicked.
  *  Reopening hundreds of tabs at once freezes or crashes the browser (a common complaint in tab-saver reviews).
  *  Tested in real Chrome: discarding a tab that is still loading crashed the browser, and discarding gives the tab a new id. */
-export async function restore(br: Br, s: Session, wait = 250, canSleep = chromeMajor() >= SLEEP_FROM, openUrls?: Iterable<string>, onlyOpen = false): Promise<{ windows: number; tabs: number; skipped: number; asleep: number; alreadyOpen: number }> {
+export async function restore(br: Br, s: Session, wait = 250, canSleep = chromeMajor() >= SLEEP_FROM, openUrls?: Iterable<string>, onlyOpen = false, intoWindow?: number): Promise<{ windows: number; tabs: number; skipped: number; asleep: number; alreadyOpen: number }> {
   let tabs = 0, skipped = 0, asleep = 0, alreadyOpen = 0;
   // v0.3: pages already open (exact address, only a trailing slash ignored) are not opened twice
   const open = new Set([...(openUrls ?? [])].map(sameKey));
@@ -44,7 +44,10 @@ export async function restore(br: Br, s: Session, wait = 250, canSleep = chromeM
   for (const { w, ok } of wanted) {
     const head = ok[0];
     if (!head) continue;
-    const win = await br.windows.create({ url: head.url, focused: !!w.focused });
+    // v0.4 "Open here": the first window's tabs go into the window the user is in, the rest open as new windows
+    let win: { id?: number; tabs?: { id?: number }[] } | undefined;
+    if (intoWindow !== undefined) { const t = await br.tabs.create({ windowId: intoWindow, url: head.url, active: true }); win = { id: intoWindow, tabs: [t] }; intoWindow = undefined; }
+    else win = await br.windows.create({ url: head.url, focused: !!w.focused });
     const first = win?.tabs?.[0];
     const created: { id: number; groupKey?: string | null }[] = [];
     if (first?.id !== undefined) { created.push({ id: first.id, groupKey: head.groupKey }); if (head.pinned) await br.tabs.update(first.id, { pinned: true }); }

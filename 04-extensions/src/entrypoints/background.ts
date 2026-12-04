@@ -6,7 +6,7 @@ import { detectAndParse, sessionsOf } from "../lib/importers";
 import { changedSince, isEmpty, mergeSessions, moveTab, removeTab, tabAt, version } from "../lib/edit";
 import { exportName, toCsv, toMarkdown, toUrlList } from "../lib/export";
 import { checkMsg, errorText, fromUs } from "../lib/messages";
-import { countTabs, newId, type Session } from "../lib/model";
+import { countTabs, iconUrls, newId, type Session } from "../lib/model";
 import { applyEdit, deleteForever, getSession, undoEdit, LIMITS, listSessions, listTrash, pruneAuto, purgeTrash, putSession, trashSession, undeleteSession } from "../lib/store";
 import { BANNER_DAYS, type Banner, type BannerKind, backupDue, bannerSession, clock, findDuplicates, findStale, missingTabs, type OpenTab, searchTabs, staleSince, tabTimeline, upgradeNudge } from "../lib/tools";
 
@@ -116,7 +116,30 @@ async function saveScoped(scope: Scope, name?: string, windowId?: number) {
   const counts = countTabs(s);
   if (!counts.tabs) throw new Error(scope === "selected" ? "No tabs selected. Ctrl-click or Shift-click tabs first." : "No tabs to save in this window.");
   await putSession(s);
-  return { session: s, counts };
+  return { session: s, counts, only };
+}
+/** v0.4 "Save and close" (OneTab's memory saver, asked for in 5 review sources): after the save is safely written,
+ *  close the saved tabs. Pinned tabs and our own pages stay. A window that would be left empty keeps one new tab,
+ *  so no window disappears. The popup offers "Reopen" straight after. */
+async function closeSaved(only?: { windowId: number; selected?: boolean }): Promise<number> {
+  const own = browser.runtime.getURL("/");
+  const focus = only?.windowId ?? (await browser.windows.getLastFocused({ windowTypes: ["normal"] })).id;
+  const wins = await browser.windows.getAll({ populate: true, windowTypes: ["normal"] });
+  const ids: number[] = []; const emptied: number[] = [];
+  for (const w of wins) {
+    if (w.incognito || (only && w.id !== only.windowId)) continue;
+    const all = w.tabs ?? [];
+    const go = all.filter((t) => t.id !== undefined && !t.pinned && t.url && !t.url.startsWith(own) && (!only?.selected || t.highlighted));
+    if (!go.length) continue;
+    if (go.length === all.length && w.id !== undefined) emptied.push(w.id);
+    ids.push(...go.map((t) => t.id as number));
+  }
+  if (!ids.length) return 0;
+  // Like OneTab: the window you were in shows the saved list (with Restore at the top), so the tabs are one tap away.
+  if (focus !== undefined) await browser.tabs.create({ windowId: focus, url: browser.runtime.getURL("/options.html#sessions"), active: true });
+  for (const id of emptied) if (id !== focus) await browser.tabs.create({ windowId: id, active: true });
+  await browser.tabs.remove(ids);
+  return ids.length;
 }
 let lastQuickSave = 0;
 /** Menu and shortcut saves: ignored if repeated within 2 s; result shown on the icon (text, not colour alone). */
@@ -136,7 +159,7 @@ const MENU: [Scope, string][] = [["all", "Save all tabs"], ["window", "Save this
 let restoring = false;   // one restore at a time (a double click must not open everything twice)
 const GONE = { ok: false, error: "That session changed or is gone. The page has been refreshed." };
 const CHANGED = { ok: false, error: "This session changed in another window. The page has been reloaded with the newest copy." };
-const row = (s: Session) => ({ id: s.id, name: s.name, kind: s.kind, createdAt: s.createdAt, ...countTabs(s) });
+const row = (s: Session) => ({ id: s.id, name: s.name, kind: s.kind, createdAt: s.createdAt, starred: !!s.starred, icons: iconUrls(s), ...countTabs(s) });
 
 async function openUrlsUnlessDupes(): Promise<string[]> {
   const { openDupes } = await browser.storage.local.get("openDupes");
@@ -248,6 +271,17 @@ export default defineBackground(() => {
       const br = browser;
       switch (msg.type) {
         case "save": { const scope: Scope = msg.scope === "window" || msg.scope === "selected" ? msg.scope : "all"; return { ok: true, ...(await saveScoped(scope, msg.name)) }; }
+        case "save-close": {
+          const scope: Scope = msg.scope === "window" || msg.scope === "selected" ? msg.scope : "all";
+          const { session, counts, only } = await saveScoped(scope, msg.name);
+          return { ok: true, id: session.id, counts, closed: await closeSaved(only) };
+        }
+        case "star": {   // v0.4: toggle; a starred snapshot becomes a kept ("manual") session so it is never pruned
+          const s = await getSession(msg.id ?? ""); if (!s) return GONE;
+          const on = !s.starred; const next: Session = { ...s, starred: on || undefined, ...(on && s.kind === "auto" ? { kind: "manual" as const } : {}) };
+          if (!on) delete next.starred;
+          await putSession(next); return { ok: true, starred: on };
+        }
         case "snapshot": return { ok: true, session: await snapshot() };
         case "session-get": {
           const s = await getSession(msg.id ?? ""); if (!s) return GONE;
@@ -280,14 +314,15 @@ export default defineBackground(() => {
         }
         case "banner-dismiss": await browser.storage.local.set({ banner: null }); return { ok: true };
         case "status": { const stale = await health(); const { lastSnapshot, lastFileAt, lastBackupAt } = await browser.storage.local.get(["lastSnapshot", "lastFileAt", "lastBackupAt"]); const files = [lastFileAt, lastBackupAt].filter((x): x is number => typeof x === "number"); return { ok: true, stale, banner: await bannerInfo(), lastSnapshot: num(lastSnapshot), lastFileAt: files.length ? Math.max(...files) : null, sessions: (await listSessions()).length, persisted: (await globalThis.navigator?.storage?.persisted?.()) ?? false, plan: await plan(), every: SNAPSHOT_MINUTES, limits: LIMITS }; }
-        case "list": return { ok: true, sessions: (await listSessions()).map(row) };
+        case "list": return { ok: true, sessions: (await listSessions()).map(row).sort((a, b) => Number(b.starred) - Number(a.starred)) };
         case "restore": {
           const s = await getSession(msg.id ?? ""); if (!s) return { ok: false, error: "That session is gone." };
           if (restoring) return { ok: false, error: "Already restoring. One moment." };
           restoring = true; let out: Awaited<ReturnType<typeof restore>>;
           try { out = msg.name === "dupes"   // "Open them anyway": only the pages the last restore skipped as already open
             ? await restore(br, s, undefined, undefined, (await browser.tabs.query({})).map((t) => t.url ?? ""), true)
-            : await restore(br, s, undefined, undefined, await openUrlsUnlessDupes()); } finally { restoring = false; }
+            : await restore(br, s, undefined, undefined, await openUrlsUnlessDupes(), false,
+              msg.scope === "here" ? (await browser.windows.getLastFocused({ windowTypes: ["normal"] })).id : undefined); } finally { restoring = false; }
           const { rate } = await browser.storage.local.get("rate"); const r = { ...RATE_DEFAULT, ...(rate as RateState | undefined) };
           await browser.storage.local.set({ rate: { ...r, restores: r.restores + 1 } });   // a count only, nothing about the tabs
           return { ok: true, ...out };

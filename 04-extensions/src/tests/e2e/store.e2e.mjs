@@ -41,11 +41,15 @@ try {
 
   for (const scheme of ["light", "dark"]) {
     await pg.emulateMedia({ colorScheme: scheme });
-    await pg.setViewportSize({ width: 360, height: 600 }); await pg.goto(`chrome-extension://${id}/popup.html`);
+    await pg.setViewportSize({ width: 380, height: 780 }); await pg.goto(`chrome-extension://${id}/popup.html`);
     await pg.waitForSelector("#list li"); await pg.evaluate(() => document.fonts.ready); await pg.waitForTimeout(300);
+    // v0.4: the store shot shows a session opened, with its tabs, groups and site icons
+    await pg.locator(".sess", { hasText: "Imported from OneTab" }).locator(".sess-toggle").click(); await pg.waitForTimeout(250);
     await pg.screenshot({ path: path.join(raw, `popup-${scheme}.png`) });
-    await pg.click("#importBox summary"); await pg.fill("#importText", "https://example.com/reading/1 | Reading — page 1\nhttps://example.com/reading/2 | Reading — page 2");
-    await pg.waitForTimeout(250); await pg.screenshot({ path: path.join(raw, `popup-import-${scheme}.png`) });
+    await pg.setViewportSize({ width: 820, height: 1000 }); await pg.goto(`chrome-extension://${id}/options.html#import`);
+    await pg.waitForSelector("#importText"); await pg.fill("#importText", "https://example.com/reading/1 | Reading — page 1\nhttps://example.com/reading/2 | Reading — page 2");
+    await pg.evaluate(() => { document.fonts.ready; document.activeElement?.blur(); }); await pg.waitForTimeout(500);
+    await pg.locator("#import").screenshot({ path: path.join(raw, `popup-import-${scheme}.png`) });
     await pg.setViewportSize({ width: 820, height: 1000 }); await pg.goto(`chrome-extension://${id}/options.html`);
     await pg.waitForSelector("#list li"); await pg.evaluate(() => document.fonts.ready); await pg.waitForTimeout(300);
     await pg.screenshot({ path: path.join(raw, `options-${scheme}.png`) });
@@ -62,9 +66,9 @@ try {
     .brand{display:flex;gap:12px;align-items:center;font:400 28px "Rozha One",serif;color:var(--l4);margin-bottom:22px}.brand img{width:44px}</style><body><div class="temple"></div>${body}</body></html>`;
   const icon = png(path.resolve(import.meta.dirname, "../../public/icon/128.png"));
   const slides = [
-    ["1-save", "Save every tab in one click.", ["All windows, pinned tabs and tab groups.", "Nothing gets closed."], "popup", 600],
+    ["1-save", "Save every tab in one click.", ["All windows, pinned tabs and tab groups.", "Open one tab or the whole session.", "Save & close frees memory."], "popup", 700],
     ["2-proof", "See that your tabs are safe.", ["Automatic snapshots on your computer.", "The last one, right at the top."], "options", 660],
-    ["3-import", "Move in from OneTab or Session Buddy.", ["Preview first, then import.", "Groups keep their names and colours."], "popup-import", 600],
+    ["3-import", "Move in from OneTab or Session Buddy.", ["Preview first, then import.", "Groups keep their names and colours."], "popup-import", 520],
     ["4-private", "We never see your tabs.", ["No account, no servers, no analytics.", "Download a backup file you own."], "options", 660],
   ];
   for (const scheme of ["light", "dark"]) {
@@ -72,7 +76,7 @@ try {
       const img = png(path.join(raw, `${screen}-${scheme}.png`));
       await comp.setViewportSize({ width: 1280, height: 800 });
       await comp.setContent(frame(1280, 800, scheme, `<div class="t"><div class="brand"><img src="${icon}">Tab Lifeboat</div><h1>${h}</h1>${lines.map((l) => `<p>${l}</p>`).join("")}</div>
-        <img class="shot" src="${img}" style="height:${height}px;${screen === "options" ? "width:600px;object-fit:cover;object-position:center top" : ""}">`));
+        <img class="shot" src="${img}" style="${screen === "popup-import" ? "width:600px;height:auto" : `height:${height}px`};${screen === "options" ? "width:600px;object-fit:cover;object-position:center top" : ""}">`));
       await comp.evaluate(() => document.fonts.ready);
       await comp.screenshot({ path: path.join(store, `screenshot-${name}-${scheme}.png`) });
     }

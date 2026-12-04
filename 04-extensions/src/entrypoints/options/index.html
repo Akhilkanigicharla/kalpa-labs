@@ -3,16 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tab Lifeboat · backups and settings</title>
+    <title>Tab Lifeboat · saved tabs, backups and settings</title>
     <meta name="manifest.open_in_tab" content="true" />
   </head>
   <body class="page">
     <div class="temple" aria-hidden="true"></div>
     <main class="wrap">
       <header class="top">
-        <div><h1>Backups and settings</h1><span class="eyebrow">Tab Lifeboat · never lose your tabs</span></div>
+        <div><h1>Tab Lifeboat</h1><span class="eyebrow">Saved tabs, backups and settings</span></div>
         <span id="plan" class="pill">Free</span>
       </header>
+      <nav class="jump" aria-label="On this page">
+        <a href="#sessions">Saved</a><a href="#h-trash-a">Deleted</a><a href="#h-find-a">Find a tab</a><a href="#import">Import</a><a href="#h-file-a">Backup file</a><a href="#h-auto-a">Settings</a><a href="#h-priv-a">Privacy</a>
+      </nav>
 
       <section class="card proof" aria-labelledby="h-proof">
         <h2 id="h-proof">Your tabs are safe</h2>
@@ -24,7 +27,29 @@
         <p id="st-persist" class="hint"></p>
       </section>
 
-      <section class="card" aria-labelledby="h-auto">
+      <section id="sessions" class="card" aria-labelledby="h-list">
+        <div class="row"><h2 id="h-list">Saved sessions</h2>
+          <input id="q" type="search" placeholder="Search names" aria-label="Search saved sessions" /></div>
+        <p id="undo" class="hint undo" role="status" aria-live="polite" hidden><span id="undo-msg"></span> <button id="undo-btn" type="button">Undo</button></p>
+        <ul id="list" class="sess-list" aria-live="polite"><li class="empty">Loading…</li></ul>
+      </section>
+      <section id="edit" class="card" aria-labelledby="h-edit" hidden>
+        <div class="row"><h2 id="h-edit">Edit session</h2><button id="edit-done" type="button" class="ghost">Done</button></div>
+        <label class="field" for="edit-name">Name</label>
+        <div class="row"><input id="edit-name" type="text" maxlength="80" autocomplete="off" /><button id="edit-rename" type="button">Save name</button></div>
+        <label class="field" for="edit-other">Other session (for Move and Merge)</label>
+        <div class="row"><select id="edit-other"></select><button id="edit-merge" type="button">Merge into it</button></div>
+        <p class="hint">Move sends one tab to the other session. Merge adds every tab here to the other session and moves this one to Recently deleted. Each change has Undo.</p>
+        <p id="edit-msg" class="hint" role="status" aria-live="polite"></p>
+        <ul id="edit-tabs" class="sessions tabs" aria-live="polite"></ul>
+        <button id="edit-more" type="button" hidden>Show more tabs</button>
+      </section>
+      <section id="h-trash-a" class="card" aria-labelledby="h-trash">
+        <h2 id="h-trash">Recently deleted</h2>
+        <p class="hint">Deleted sessions stay here for 7 days, then they are gone for good.</p>
+        <ul id="trash" class="sessions" aria-live="polite"><li class="empty">Loading…</li></ul>
+      </section>
+      <section id="h-auto-a" class="card" aria-labelledby="h-auto">
         <h2 id="h-auto">Automatic snapshots</h2>
         <p>Every <b id="every">5</b> minutes Tab Lifeboat quietly copies all open windows, tabs and tab groups. Nothing is closed.</p>
         <ul class="ticks">
@@ -42,7 +67,7 @@
         <button id="shortcut-change" type="button" class="ghost">Change the shortcut</button>
       </section>
 
-      <section class="card" aria-labelledby="h-file">
+      <section id="h-file-a" class="card" aria-labelledby="h-file">
         <h2 id="h-file">Backup file</h2>
         <p>One file with every saved session. Keep it in Drive, email it to yourself, or copy it to a new computer.</p>
         <p id="backup-age" class="hint" role="status" aria-live="polite"></p>
@@ -61,7 +86,7 @@
         <p id="exp-msg" class="hint" role="status" aria-live="polite"></p>
       </section>
 
-      <section class="card" aria-labelledby="h-import">
+      <section id="import" class="card" aria-labelledby="h-import">
         <h2 id="h-import">Move in from another tab saver</h2>
         <p>OneTab, Session Buddy, Toby (JSON), Pocket (CSV or HTML), Edge Collections (CSV, or Favorites exported as HTML) and any browser's bookmarks file. Each bookmarks folder becomes a session. You see the count before anything is saved.</p>
         <label class="file">Open an export file (up to 20 MB)
@@ -72,29 +97,7 @@
         <button id="doImport" type="button" disabled>Import</button>
       </section>
 
-      <section class="card" aria-labelledby="h-list">
-        <div class="row"><h2 id="h-list">Saved sessions</h2>
-          <input id="q" type="search" placeholder="Search names" aria-label="Search saved sessions" /></div>
-        <p id="undo" class="hint undo" role="status" aria-live="polite" hidden><span id="undo-msg"></span> <button id="undo-btn" type="button">Undo</button></p>
-        <ul id="list" class="sessions" aria-live="polite"><li class="empty">Loading…</li></ul>
-      </section>
-      <section id="edit" class="card" aria-labelledby="h-edit" hidden>
-        <div class="row"><h2 id="h-edit">Edit session</h2><button id="edit-done" type="button" class="ghost">Done</button></div>
-        <label class="field" for="edit-name">Name</label>
-        <div class="row"><input id="edit-name" type="text" maxlength="80" autocomplete="off" /><button id="edit-rename" type="button">Save name</button></div>
-        <label class="field" for="edit-other">Other session (for Move and Merge)</label>
-        <div class="row"><select id="edit-other"></select><button id="edit-merge" type="button">Merge into it</button></div>
-        <p class="hint">Move sends one tab to the other session. Merge adds every tab here to the other session and moves this one to Recently deleted. Each change has Undo.</p>
-        <p id="edit-msg" class="hint" role="status" aria-live="polite"></p>
-        <ul id="edit-tabs" class="sessions tabs" aria-live="polite"></ul>
-        <button id="edit-more" type="button" hidden>Show more tabs</button>
-      </section>
-      <section class="card" aria-labelledby="h-trash">
-        <h2 id="h-trash">Recently deleted</h2>
-        <p class="hint">Deleted sessions stay here for 7 days, then they are gone for good.</p>
-        <ul id="trash" class="sessions" aria-live="polite"><li class="empty">Loading…</li></ul>
-      </section>
-      <section class="card" aria-labelledby="h-find">
+      <section id="h-find-a" class="card" aria-labelledby="h-find">
         <h2 id="h-find">Find a tab</h2>
         <p>Search every tab in every saved session by words in its title or address.</p>
         <input id="find" type="search" placeholder="e.g. invoice flipkart" aria-label="Search all saved tabs" />
@@ -138,9 +141,9 @@
         <p class="hint">Not on sale yet. Pro will be monthly or a one-time lifetime licence; the price shows here before it opens. Saving, restoring, imports, snapshots and the backup file stay free.</p>
       </section>
 
-      <section class="card" aria-labelledby="h-priv">
+      <section id="h-priv-a" class="card" aria-labelledby="h-priv">
         <h2 id="h-priv">Privacy</h2>
-        <p>Your tabs stay on this computer. No account, no analytics, no servers. Tab Lifeboat only uses the tabs, tab groups, alarms and storage permissions. Pro's daily backup file also asks for Downloads permission, and Google Drive backup asks to use your Google account, each only when you turn it on. Drive backups go to a hidden folder in your own Google Drive; Kalpa Labs never receives them.</p>
+        <p>Your tabs stay on this computer. No account, no analytics, no servers. Tab Lifeboat only uses the tabs, tab groups, alarms, storage, right-click menu and site-icon (favicon) permissions; site icons come from Chrome's own cache, so no website is contacted. Pro's daily backup file also asks for Downloads permission, and Google Drive backup asks to use your Google account, each only when you turn it on. Drive backups go to a hidden folder in your own Google Drive; Kalpa Labs never receives them.</p>
       </section>
     </main>
     <script type="module" src="./main.ts"></script>

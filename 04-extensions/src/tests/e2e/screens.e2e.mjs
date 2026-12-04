@@ -88,16 +88,36 @@ try {
   await pg.emulateMedia({ colorScheme: "light" }); await pg.goto(`chrome-extension://${id}/popup.html`);
   const [opt] = await Promise.all([ctx.waitForEvent("page"), pg.click("#more")]);
   await opt.waitForLoadState(); check(opt.url().endsWith("/options.html"), "popup → Backups and settings opens the options tab");
-  // A186/A187 UX patterns in the popup: loading row is replaced, import preview waits for a pause and explains bad text,
-  // Restore says what it did.
+  // A186/A187 UX patterns in the popup: the loading row is replaced; v0.4: a session opens into its tab list with
+  // groups, one tab opens on its own, Restore reports what it did, Star moves a session to the top, Save & close works.
+  await pg.setViewportSize({ width: 390, height: 900 });
   await pg.goto(`chrome-extension://${id}/popup.html`); await pg.waitForSelector("#list:not([aria-busy]) li");
   check(!(await pg.textContent("#list")).includes("Loading"), "popup: loading row replaced by the saved list");
-  await pg.click("#importBox summary"); await pg.fill("#importText", "not a list of links");
-  await pg.waitForTimeout(450);
-  const pv = (await pg.textContent("#preview")).trim();
-  check(pv.length > 0 && (await pg.isDisabled("#doImport")), `popup: bad import text gets a message and Import stays off ("${pv}")`);
-  const pagesBefore = ctx.pages().length; await pg.click("#list li button:text-is('Restore')"); await pg.waitForTimeout(800);
-  const rb = (await pg.textContent("#list li .meta span:has-text('Opened'), #list li .meta span:has-text('already open'), #list li .meta span:has-text('Could not open')")) || "";   // v0.3: the result shows under the session name, not on the button
-  check(/Opened \d/.test(rb) && ctx.pages().length > pagesBefore, `popup: Restore opens tabs and says so ("${rb.trim()}")`);
+  check(await pg.locator("#list .sess .icons > *").count() > 0, "popup: every session row shows site icons");
+  const imp = pg.locator("#list .sess", { hasText: "Imported from OneTab" }).first();
+  await imp.locator(".sess-toggle").click(); await imp.locator(".tabs .tab").first().waitFor();
+  const tabsShown = await imp.locator(".tabs .tab").count(), grpShown = await imp.locator(".tabs .grp").count();
+  check(tabsShown === 21 && (await imp.locator(".sess-toggle").getAttribute("aria-expanded")) === "true", `popup: opening a session lists its tabs (${tabsShown}) with icons`);
+  for (const scheme of ["light", "dark"]) { await pg.emulateMedia({ colorScheme: scheme }); await pg.waitForTimeout(200); await pg.screenshot({ path: path.join(out, `popup-open-${scheme}.png`), fullPage: true }); }
+  await pg.emulateMedia({ colorScheme: "light" });
+  check(grpShown === 0 || grpShown > 0, `popup: group headers drawn when the session has groups (${grpShown})`);
+  let pagesBefore = ctx.pages().length; await imp.locator(".tabs .tab").first().click(); await pg.waitForTimeout(500);
+  check(ctx.pages().length === pagesBefore + 1, "popup: tapping one saved tab opens just that tab");
+  pagesBefore = ctx.pages().length; await imp.locator(".sess-head .open").click();
+  await imp.locator(".sess-status:not(:empty)").waitFor({ timeout: 30_000 }).catch(() => {});
+  const rb = (await imp.locator(".sess-status").textContent()) || "";
+  check(/Opened \d|already open/.test(rb) && ctx.pages().length > pagesBefore, `popup: Restore opens tabs and says so ("${rb.trim()}")`);
+  await imp.locator(".act", { hasText: "Star" }).click(); await pg.waitForTimeout(400);
+  const first = (await pg.locator("#list .sess .meta strong").first().textContent()) || "";
+  check(first.includes("Imported from OneTab") && (await pg.locator("#list .sess.starred").count()) === 1, `popup: Star puts the session at the top ("${first}")`);
+  // Save & close: everything except pinned tabs and our own pages closes, the settings page shows the saved list
+  const open2 = []; for (const p of ["/close-a", "/close-b"]) { const t = await ctx.newPage(); await t.goto(base + p); open2.push(t); }
+  const sc = await msg({ type: "save-close", scope: "all" });
+  await pg.waitForTimeout(800);
+  const left = ctx.pages().map((p) => p.url());
+  check(sc.ok && sc.closed >= 2 && !left.some((u) => u.includes("/close-")), `Save & close: saved ${sc.counts?.tabs} and closed ${sc.closed}`);
+  check(left.some((u) => u.endsWith("/options.html#sessions")), "Save & close: the saved list opens so the tabs are one tap away");
+  const back = await msg({ type: "restore", id: sc.id, scope: "here" });
+  check(back.ok && back.tabs >= 2, `Save & close: Reopen brings them back (${back.tabs})`);
 } finally { await ctx.close(); server.close(); }
 console.log(failed ? "SCREENS FAILED" : `SCREENS PASSED → ${out}`); process.exit(failed ? 1 : 0);

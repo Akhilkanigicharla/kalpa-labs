@@ -8,6 +8,8 @@ export interface Session {
   source?: string; windows: SavedWindow[];
   /** v0.3: set on every hand edit, so a second open page (or an old backup) can't silently overwrite it. */
   updatedAt?: number;
+  /** v0.4: starred sessions sit at the top of every list and are never pruned (a starred snapshot becomes "manual"). */
+  starred?: boolean;
 }
 export const COLORS: GroupColor[] = ["grey", "blue", "red", "yellow", "green", "pink", "purple", "cyan", "orange"];
 
@@ -41,3 +43,15 @@ export function countTabs(s: Pick<Session, "windows">): { tabs: number; groups: 
 }
 
 export const newId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+
+/** v0.4: up to `max` addresses from different sites, for the favicon strip on a session row. */
+export function iconUrls(s: Pick<Session, "windows">, max = 4): string[] {
+  const seen = new Set<string>(); const out: string[] = [];
+  for (const w of s.windows) for (const t of w.tabs) {
+    if (out.length >= max) return out;
+    const u = safeUrl(t.url); if (!u) continue;
+    let host = ""; try { host = new URL(u).host; } catch { continue; }
+    if (seen.has(host)) continue; seen.add(host); out.push(u);
+  }
+  return out;
+}

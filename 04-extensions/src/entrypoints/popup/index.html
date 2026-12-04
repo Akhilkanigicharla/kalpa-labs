@@ -9,34 +9,50 @@
   <body>
     <div class="temple" aria-hidden="true"></div>
     <main>
-      <header><h1>Tab Lifeboat</h1><span id="auto" class="eyebrow">Auto-save every 5 min</span></header>
+      <header class="bar">
+        <img class="logo" src="/icon/32.png" alt="" width="24" height="24" />
+        <h1>Tab Lifeboat</h1>
+        <span id="auto" class="chip" role="status" aria-live="polite"><span class="pulse" aria-hidden="true"></span><span id="auto-text">Auto-save on</span></span>
+        <button id="more" type="button" class="icon-btn" aria-label="Backups and settings" title="Backups and settings">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.4 7.4 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.4 7.4 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1c.5.4 1.1.8 1.7 1l.4 2.5h4l.4-2.5c.6-.2 1.2-.6 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>
+        </button>
+      </header>
       <section id="banner" class="card-note" role="status" aria-live="polite" hidden><p id="banner-msg"></p>
         <span class="actions"><button id="banner-restore" type="button" class="solid">Restore</button><button id="banner-dismiss" type="button" class="ghost">Dismiss</button></span></section>
       <p id="stale" class="card-note bad" role="alert" aria-live="assertive" hidden><span id="stale-msg"></span>
         <span class="actions"><button id="stale-save" type="button">Save now</button></span></p>
       <search class="search">
-        <input id="find" type="search" placeholder="Search saved tabs  ( / )" aria-label="Search every saved tab" autocomplete="off"
+        <svg class="search-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 3a7 7 0 0 1 5.6 11.2l5 5-1.4 1.4-5-5A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg>
+        <input id="find" type="search" placeholder="Search every saved tab" aria-label="Search every saved tab" autocomplete="off"
           role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list" />
+        <kbd aria-hidden="true">/</kbd>
         <div id="hits" class="hits" role="listbox" aria-label="Saved tabs found" hidden></div>
       </search>
-      <input id="save-name" type="text" maxlength="200" autocomplete="off" placeholder="Name (optional)" aria-label="Name for this save (optional)" />
-      <button id="save" type="button" class="primary">Save all tabs</button>
-      <div class="split"><button id="save-window" type="button">Save this window</button><button id="save-selected" type="button">Save selected tabs</button></div>
-      <p id="save-msg" class="hint" role="status" aria-live="polite">Saving never closes your tabs.</p>
-      <h2>Saved</h2>
-      <p id="undo" class="hint undo" role="status" aria-live="polite" hidden><span id="undo-msg"></span> <button id="undo-btn" type="button">Undo</button></p>
-      <ul id="list" aria-live="polite" aria-busy="true"><li class="empty">Loading…</li></ul>
-      <details id="importBox"><summary>Import (OneTab, Session Buddy, Toby, Pocket…)</summary>
-        <textarea id="importText" rows="4" placeholder="Paste OneTab text, Session Buddy or Toby JSON, a CSV or bookmarks HTML"></textarea>
-        <p id="preview" class="hint" role="status" aria-live="polite"></p>
-        <button id="doImport" type="button" disabled>Import</button>
-      </details>
+      <section class="save-card" aria-label="Save tabs">
+        <fieldset class="seg"><legend class="sr">What to save</legend>
+          <label><input id="scope-all" type="radio" name="scope" value="all" checked /><span class="opt">All tabs <b id="c-all"></b></span></label>
+          <label><input id="scope-window" type="radio" name="scope" value="window" /><span class="opt">This window <b id="c-window"></b></span></label>
+          <label><input id="scope-selected" type="radio" name="scope" value="selected" /><span class="opt">Selected <b id="c-selected"></b></span></label>
+        </fieldset>
+        <input id="save-name" type="text" maxlength="200" autocomplete="off" placeholder="Name this save (optional)" aria-label="Name for this save (optional)" />
+        <div class="save-row">
+          <button id="save" type="button" class="primary">Save all tabs</button>
+          <button id="save-close" type="button" class="secondary" title="Save, then close the saved tabs to free memory. Pinned tabs stay.">Save &amp; close</button>
+        </div>
+        <p id="save-msg" class="hint" role="status" aria-live="polite">Save keeps your tabs open. Save &amp; close frees memory; reopen them in one tap.</p>
+      </section>
+      <div class="list-head"><h2>Saved sessions</h2><span id="count" class="count"></span></div>
+      <ul id="list" class="sess-list" aria-live="polite" aria-busy="true"><li class="empty">Loading…</li></ul>
       <p id="nudge" class="hint" role="status" aria-live="polite" hidden></p>
       <p id="rate" class="hint rate" role="status" aria-live="polite" hidden>Has Tab Lifeboat saved your tabs? A quick rating helps other people find it.
         <span class="row"><button id="rate-yes" type="button">Rate Tab Lifeboat</button><button id="rate-no" type="button" class="ghost">Not now</button></span></p>
-      <button id="more" type="button" class="link">Backups and settings →</button>
-      <button id="feedback" type="button" class="link" hidden>Tell us what you need →</button>
+      <nav class="foot" aria-label="More">
+        <button id="import" type="button" class="link">Import</button>
+        <button id="settings" type="button" class="link">Backups &amp; settings</button>
+        <button id="feedback" type="button" class="link" hidden>Feedback</button>
+      </nav>
     </main>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden><span id="toast-msg" class="toast-msg"></span><button id="toast-btn" type="button"></button></div>
     <script type="module" src="./main.ts"></script>
   </body>
 </html>

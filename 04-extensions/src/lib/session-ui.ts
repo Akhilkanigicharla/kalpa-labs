@@ -1,0 +1,175 @@
+// v0.4 (4 Dec 2026): one rich session list for the popup and the settings page.
+// Each row shows site icons, name, counts and age; tapping it opens the tab list (with tab groups) where any single
+// tab can be opened, plus Open here, Star, Copy links, Rename and Delete. Text only (textContent), never HTML.
+// Why: every competitor (OneTab, Session Buddy, Toby, Tab Session Manager) shows the tabs inside a session with their
+// icons and lets you open one; our v0.3 list showed only a name and a count (research/competitor-teardown-2026-12-04.md).
+import { CAPS, restorable, type Session } from "./model";
+import { wireRestore } from "./restore-ui";
+
+export type Row = { id: string; name: string; kind: string; createdAt: number; tabs: number; groups: number; windows: number; starred?: boolean; icons?: string[] };
+type Send = <T = Record<string, unknown>>(msg: object) => Promise<T & { ok: boolean; error?: string }>;
+export interface ListOpts {
+  send: Send;
+  /** called after anything that changes the list (star, rename, delete) */
+  refresh: () => void | Promise<void>;
+  /** delete went through: show Undo */
+  deleted: (row: Row) => void;
+  /** extra buttons for the toolbar (the settings page adds "Edit tabs") */
+  extra?: (row: Row) => HTMLButtonElement[];
+  /** how many tabs to draw before "Show all" */
+  pageSize?: number;
+}
+
+const n = (x: number) => x.toLocaleString("en-IN");
+export const plural = (x: number, w: string) => `${n(x)} ${w}${x === 1 ? "" : "s"}`;
+const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string) => {
+  const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e;
+};
+const button = (text: string, cls = "", label?: string) => { const b = el("button", cls, text); b.type = "button"; if (label) b.setAttribute("aria-label", label); return b; };
+
+/** "just now", "12 min ago", "3 h ago", "Yesterday", "4 Dec" / "4 Dec 2025". */
+export function relTime(t: number, now = Date.now()): string {
+  const m = Math.round((now - t) / 60000);
+  if (m < 1) return "just now";
+  if (m < 60) return `${m} min ago`;
+  if (m < 24 * 60 && new Date(t).getDate() === new Date(now).getDate()) return `${Math.round(m / 60)} h ago`;
+  const d = new Date(t), y = new Date(now); y.setDate(y.getDate() - 1);
+  if (d.toDateString() === y.toDateString()) return "Yesterday";
+  return d.toLocaleDateString("en-IN", { day: "numeric", month: "short", ...(d.getFullYear() !== new Date(now).getFullYear() ? { year: "numeric" } : {}) });
+}
+
+export function hostOf(url: string): string { try { return new URL(url).host.replace(/^www\./, ""); } catch { return ""; } }
+
+/** Site icon from Chrome's own cache (/_favicon/, no network). Firefox or a missing icon: a letter tile. */
+export function favicon(url: string, size = 16): HTMLElement {
+  const host = hostOf(url);
+  const tile = el("span", "fav fav-letter", (host[0] ?? "•").toUpperCase()); tile.setAttribute("aria-hidden", "true");
+  if (import.meta.env.BROWSER === "firefox" || !restorable(url)) return tile;
+  const img = el("img", "fav"); img.alt = ""; img.width = size; img.height = size; img.decoding = "async"; img.loading = "lazy";
+  img.src = `${(browser.runtime.getURL as (p: string) => string)("/_favicon/")}?pageUrl=${encodeURIComponent(url)}&size=${size * 2}`;
+  img.onerror = () => img.replaceWith(tile);
+  return img;
+}
+
+const KIND: Record<string, string> = { auto: "Auto", import: "Imported" };
+const GROUP_COLOR: Record<string, string> = { grey: "#5f6368", blue: "#1a73e8", red: "#d93025", yellow: "#f9ab00", green: "#188038", pink: "#d01884", purple: "#a142f4", cyan: "#007b83", orange: "#fa903e" };
+
+export function renderSessions(ul: HTMLElement, rows: Row[], o: ListOpts, empty = "Nothing saved yet.") {
+  ul.replaceChildren(); ul.removeAttribute("aria-busy");
+  if (!rows.length) { const li = el("li", "empty", empty); ul.append(li); return; }
+  for (const r of rows) ul.append(sessionRow(r, o));
+}
+
+function sessionRow(r: Row, o: ListOpts): HTMLLIElement {
+  const li = el("li", "sess"); if (r.starred) li.classList.add("starred");
+  const head = el("div", "sess-head");
+  const toggle = button("", "sess-toggle"); toggle.setAttribute("aria-expanded", "false");
+  const bodyId = `body-${r.id}`; toggle.setAttribute("aria-controls", bodyId);
+  const icons = el("span", `icons n${Math.min(4, Math.max(1, r.icons?.length ?? 1))}`); icons.setAttribute("aria-hidden", "true");
+  for (const u of (r.icons ?? []).slice(0, 4)) icons.append(favicon(u));
+  if (!r.icons?.length) icons.append(el("span", "fav fav-letter", "•"));
+  const meta = el("span", "meta");
+  const name = el("strong", "", r.name); name.title = r.name;
+  const sub = el("span", "sub", [KIND[r.kind] ?? "", plural(r.tabs, "tab"), r.groups ? plural(r.groups, "group") : "", r.windows > 1 ? plural(r.windows, "window") : "", relTime(r.createdAt)].filter(Boolean).join(" · "));
+  meta.append(name, sub);
+  toggle.append(icons, meta);
+  if (r.starred) { const s = el("span", "star-mark", "★"); s.setAttribute("aria-label", "Starred"); toggle.append(s); }
+  toggle.setAttribute("aria-label", `${r.name}, ${sub.textContent}. Show tabs`);
+  const status = el("p", "sess-status"); status.setAttribute("role", "status"); status.setAttribute("aria-live", "polite");
+  const open = button("Restore", "open", `Restore ${r.name}`);
+  wireRestore(open, status, r.id, r.tabs, o.send);
+  head.append(toggle, open);
+  const body = el("div", "sess-body"); body.id = bodyId; body.hidden = true;
+  li.append(head, status, body);
+  let loaded = false;
+  toggle.onclick = async () => {
+    const show = body.hidden; body.hidden = !show; toggle.setAttribute("aria-expanded", String(show)); li.classList.toggle("open", show);
+    if (show && !loaded) { loaded = true; await fillBody(body, r, o, status, name); }
+  };
+  return li;
+}
+
+async function fillBody(body: HTMLElement, r: Row, o: ListOpts, status: HTMLElement, name: HTMLElement) {
+  body.append(el("p", "hint", "Loading tabs…"));
+  const g = await o.send<{ session: Session }>({ type: "session-get", id: r.id });
+  body.replaceChildren();
+  if (!g.ok || !g.session) { body.append(el("p", "hint warn", g.error || "Could not load this session.")); return; }
+  const s = g.session;
+  // toolbar
+  const bar = el("div", "sess-bar");
+  const here = button("Open here", "", `Open ${r.name} in this window`);
+  wireRestore(here, status, r.id, r.tabs, o.send, "Open here", undefined, { scope: "here" });
+  const star = button(r.starred ? "★ Starred" : "☆ Star", "", r.starred ? `Unstar ${r.name}` : `Star ${r.name}: keep it at the top`);
+  star.setAttribute("aria-pressed", String(!!r.starred));
+  star.onclick = async () => { const x = await o.send<{ starred: boolean }>({ type: "star", id: r.id }); if (!x.ok) { status.textContent = x.error || "Could not star."; return; } await o.refresh(); };
+  const copy = button("Copy links", "", `Copy every link in ${r.name}`);
+  copy.onclick = async () => {
+    const lines = s.windows.flatMap((w) => w.tabs.map((t) => `${t.url} | ${t.title}`)).join("\n");
+    try { await navigator.clipboard.writeText(lines); status.textContent = `Copied ${plural(countOf(s), "link")}. Paste into notes, email or another tab saver.`; }
+    catch { status.textContent = "Could not copy. Use Export in Backups and settings."; }
+  };
+  const ren = button("Rename", "", `Rename ${r.name}`);
+  ren.onclick = () => rename(r, o, name, status, ren);
+  const del = button("Delete", "danger", `Delete ${r.name}`);
+  del.onclick = async () => { const x = await o.send({ type: "delete", id: r.id }); if (!x.ok) { status.textContent = x.error || "Could not delete."; return; } o.deleted(r); await o.refresh(); };
+  const tools = [here, star, copy, ren, ...(o.extra?.(r) ?? []), del];
+  for (const b of tools) b.classList.add("act");
+  bar.append(...tools);
+  body.append(bar);
+  // tab list
+  const list = el("ul", "tabs"); list.setAttribute("aria-label", `Tabs in ${r.name}`);
+  const limit = o.pageSize ?? 60; let drawn = 0; const total = countOf(s);
+  const draw = (max: number) => {
+    list.replaceChildren(); drawn = 0;
+    s.windows.forEach((w, wi) => {
+      if (drawn >= max) return;
+      if (s.windows.length > 1) list.append(el("li", "win-label", `Window ${wi + 1} · ${plural(w.tabs.length, "tab")}`));
+      let lastGroup: string | null | undefined;
+      for (const t of w.tabs) {
+        if (drawn >= max) return;
+        if (t.groupKey && t.groupKey !== lastGroup) {
+          const gr = w.groups.find((x) => x.key === t.groupKey);
+          if (gr) { const h = el("li", "grp"); const dot = el("span", "dot"); dot.style.background = GROUP_COLOR[gr.color] ?? GROUP_COLOR.grey!; h.append(dot, document.createTextNode(gr.title || "Unnamed group")); list.append(h); }
+        }
+        lastGroup = t.groupKey;
+        list.append(tabItem(t.url, t.title, !!t.pinned, !!t.groupKey)); drawn++;
+      }
+    });
+    if (drawn < total) { const more = button(`Show all ${n(total)} tabs`, "link more"); more.onclick = () => draw(CAPS.tabs); const li = el("li"); li.append(more); list.append(li); }
+  };
+  draw(limit);
+  body.append(list);
+}
+
+function tabItem(url: string, title: string, pinned: boolean, grouped: boolean): HTMLLIElement {
+  const li = el("li", grouped ? "in-grp" : "");
+  const ok = restorable(url);
+  const b = button("", "tab", ok ? `Open ${title || url}` : `${title || url} (can't be reopened)`);
+  b.disabled = !ok; b.title = url;
+  const text = el("span", "tab-text");
+  text.append(el("span", "tab-title", title || url), el("span", "tab-host", `${hostOf(url) || url.slice(0, 60)}${pinned ? " · pinned" : ""}`));
+  b.append(favicon(url), text);
+  b.onclick = () => void browser.tabs.create({ url, active: true });
+  li.append(b);
+  return li;
+}
+
+function rename(r: Row, o: ListOpts, name: HTMLElement, status: HTMLElement, btn: HTMLButtonElement) {
+  const input = el("input", "rename"); input.type = "text"; input.maxLength = 80; input.value = r.name; input.setAttribute("aria-label", "New name");
+  btn.hidden = true; name.replaceWith(input); input.focus(); input.select();
+  let done = false;
+  const finish = async (save: boolean) => {
+    if (done) return; done = true;
+    const v = input.value.trim();
+    if (save && v && v !== r.name) {
+      const x = await o.send({ type: "rename", id: r.id, name: v });
+      if (!x.ok) status.textContent = x.error || "Could not rename.";
+      await o.refresh(); return;
+    }
+    input.replaceWith(name); btn.hidden = false;
+  };
+  input.onkeydown = (e) => { if (e.key === "Enter") void finish(true); if (e.key === "Escape") { e.stopPropagation(); void finish(false); } };
+  input.onblur = () => void finish(true);
+}
+
+const countOf = (s: Session) => s.windows.reduce((a, w) => a + w.tabs.length, 0);

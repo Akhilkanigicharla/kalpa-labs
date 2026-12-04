@@ -46,3 +46,42 @@ PASS, W variants: ≥ 300 trades; ≥ +0.05R after cost in both halves; > 0 at 2
 Akhil's bar on top: win rate ≥ 43% (reported for every run).
 If something passes both: holdout / EA port is the next step, and it goes on the demo only.
 If nothing passes: say so. Research only, not investment advice.
+
+## 1. Results (run 5 Dec 2026, after the rules above were committed in `6003f0f`)
+
+**Short answer: 0 of 11 trials pass. No scalping or intraday rule here makes money after the $0.40 cost. One swing variant reaches a 44% win rate and stays profitable, but it misses the pass rule by a hair and earns less than the version already in the bot. Trials count is now 172.**
+
+### 1a. Scalping / intraday (gold, 2009-03 to 2025-03; S5 from 2013; $ per oz per trade)
+
+| Strategy | Hold | Trades | A year | Win % after cost | Before cost | After $0.40 | To 2017 | From 2018 | At $0.80 | Daily Sharpe | Placebo before cost | Verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| S1 silver leads | 15m | 10,178 | 614 | 35.0% | +0.010 | -0.390 | -0.400 | -0.377 | -0.790 | -4.30 | -0.004 | fail |
+| S1 silver leads | 60m | 8,458 | 510 | 40.8% | -0.022 | -0.422 | -0.408 | -0.441 | -0.822 | -2.31 | -0.040 | fail |
+| S2 dollar leads | 15m | 23,687 | 1428 | 35.4% | +0.001 | -0.399 | -0.396 | -0.403 | -0.799 | -7.14 | +0.018 | fail |
+| S2 dollar leads | 60m | 16,975 | 1023 | 42.3% | -0.012 | -0.412 | -0.401 | -0.427 | -0.812 | -3.33 | -0.001 | fail |
+| S3 silver + dollar agree | 15m | 2,992 | 180 | 38.0% | +0.074 | -0.326 | -0.265 | -0.395 | -0.726 | -1.97 | +0.002 | fail |
+| S3 silver + dollar agree | 60m | 2,776 | 167 | 45.1% | +0.099 | -0.301 | -0.195 | -0.420 | -0.701 | -0.95 | +0.036 | fail |
+| S4 own shock continues | 15m | 43,014 | 2593 | 34.5% | -0.037 | -0.437 | -0.429 | -0.446 | -0.837 | -9.09 | +0.012 | fail |
+| S4 own shock continues | 60m | 25,251 | 1522 | 39.8% | -0.006 | -0.406 | -0.400 | -0.414 | -0.806 | -3.67 | +0.022 | fail |
+| S5 machine learning | 15m | 26,114 | 2064 | 39.1% | +0.036 | -0.364 | -0.398 | -0.339 | -0.764 | -6.81 | n/a | fail |
+
+### 1b. Swing sleeve with nearer targets (fresh_v long H12, EA order, 2009-03 to 2026-01, R per trade)
+
+| Target | Trades | Win % | Avg R after cost | To 2017 | From 2018 | At 2x cost | Total R | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| 2.0R | 591 | 38.9% | +0.120 | +0.089 | +0.153 | +0.090 | +70.9 | in the bot (A376) |
+| 1.5R | 659 | 44.0% | +0.065 | +0.043 | +0.088 | +0.035 | +42.9 | fail |
+| 1.0R | 770 | 51.8% | +0.006 | -0.008 | +0.020 | -0.025 | +4.3 | fail |
+
+### 1c. What the numbers say
+1. **The patterns are real but tiny.** When silver and the dollar both point the same way, gold follows by about $0.07–$0.10 an ounce over the next 15–60 minutes (the shifted placebo gives $0.00–$0.04). The machine-learning model finds about $0.04 an ounce on 26,114 trades. The cost of one trade is $0.40. That gap is the whole story of gold scalping on a retail account.
+2. **Silver alone, the dollar alone and gold's own shocks predict nothing** ($0.00 ± 0.04 before cost).
+3. **Win rate and profit pull against each other.** On the one sleeve that works, moving the target from 2R to 1.5R lifts wins from 38.9% to 44.0% and cuts the profit from +70.9R to +42.9R; at 1R it wins 51.8% and makes nothing (+4.3R).
+4. **The 1.5R variant meets Akhil's 43% bar and is positive in both halves and at 2x cost, but fails the pre-registered rule** (first half +0.043R, rule ≥ +0.05R). A first run with the 12-hour bars cut on the UTC clock instead of the broker clock gave 42.3% wins and +0.017R for it, so it is also less stable than the 2R version (+0.087R on that clock, still passing). That first run was a set-up mistake (A376 uses the broker clock) and is reported here, not hidden.
+5. **What would have to change for scalping to pay:** a round-trip cost under about $0.05–$0.10 an ounce, which is 4 to 8 times cheaper than what we assume. The real spread on the demo is still unmeasured (A361).
+
+### 1d. Limits
+- One vendor's minute data; fixed cost; no slippage on fast moves (which would hurt these entries more).
+- S5 uses default model settings by design (no tuning, to keep the trial count honest).
+
+Run again: `cd 07-trading && python3 research/quant_scalp_x.py /tmp/hx /path/xauusd_M1.parquet` (about 8 minutes; data from HF `elthariel/histdata_fx_1m`). Numbers: `reports/quant-scalp-crossasset-2026-12-05.json`. Research only, not investment advice.

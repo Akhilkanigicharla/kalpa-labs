@@ -168,14 +168,26 @@ def manual_json(man, c):
     return out
 
 
+def memory(kid):
+    """Checked 'how to remember it' notes for one exam (exam-kits/memory/<id>.json), keyed by the topic's English name."""
+    f = KITS / "exam-kits" / "memory" / f"{kid}.json"
+    if not f.exists():
+        return {}
+    return {n["topic"]: {"en": str(n["en"])[:400], "te": str(n.get("te", ""))[:400]} for n in json.loads(f.read_text(encoding="utf-8"))["notes"]}
+
+
 def kit_json(k):
+    mem = memory(k["id"])
+    lost = set(mem) - {t["en"] for t in k["topics"]}
+    if lost:
+        raise SystemExit(f"{k['id']}: memory notes for topics that do not exist: {sorted(lost)[:3]}")
     ids, topics = set(), []
     for n, t in enumerate(k["topics"], 1):
         i = tid(k["subjects"][t["sub"]]["en"], t["en"])
         if i in ids:
             raise SystemExit(f"{k['id']}: duplicate topic '{t['en']}'")
         ids.add(i)
-        topics.append({"id": i, "n": n, "sub": t["sub"], "en": t["en"], **({"te": t["te"]} if t["te"] else {})})
+        topics.append({"id": i, "n": n, "sub": t["sub"], "en": t["en"], **({"te": t["te"]} if t["te"] else {}), **({"mem": mem[t["en"]]} if t["en"] in mem else {})})
     return {"id": k["id"], "short": k["short"], "name": k["name"], "name_te": k["name_te"], "body": k["body"], "official": k["official"],
             "lang": "te" if TELUGU_FIRST.match(k["id"]) else "en", "contact": contact()["email"],
             "checked": k["checked"], "plan": k["plan"], "subjects": k["subjects"], "topics": topics, "dates": k["dates"],

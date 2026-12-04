@@ -97,7 +97,7 @@ def test_labels_complete():
     L = json.loads((HERE / "web/labels.json").read_text(encoding="utf-8"))
     assert set(L) == {"en", "te", "hi"} and set(L["en"]) == set(L["te"]) == set(L["hi"])
     used = set(re.findall(r"\bt\('(\w+)'", (HERE / "web/app.js").read_text(encoding="utf-8")))
-    used = (used - {'st', 'load_'}) | {'st0', 'st1', 'st2', 'st3', 'load_light', 'load_normal', 'load_intense'}      # t('st' + n), t('load_' + l)
+    used = (used - {'st', 'load_', 'tip_'}) | {'st0', 'st1', 'st2', 'st3', 'load_light', 'load_normal', 'load_intense'} | {f'tip_{i}' for i in range(1, 15)}      # t('st' + n), t('load_' + l), t('tip_' + n)
     assert used <= set(L["en"]), used - set(L["en"])
 
 
@@ -738,3 +738,30 @@ def test_tap_sweep_v3_screens(site, browser, scheme):
     assert not pg.errors
     ctx.close()
     assert not bad, "\n".join(bad)
+
+
+def test_memory_note_per_topic_and_daily_tip(site, browser):
+    out, url = site
+    k = json.loads((out / G2 / "kit.json").read_text(encoding="utf-8"))
+    assert all(t.get("mem", {}).get("en") and t["mem"].get("te") for t in k["topics"]), "every Group 2 topic needs a memory note in English and Telugu"
+    assert not re.search(r"guarantee|100%|sure shot", json.dumps([t["mem"] for t in k["topics"]]), re.I)
+    ctx, pg = phone(browser)
+    start_en(pg, url)
+    tip1 = pg.locator(".tip p").inner_text(); assert len(tip1) > 40
+    pg.locator(".how").first.click()
+    box = pg.locator("#dlg[open] .mem")
+    expect(box).to_contain_text("How to remember it"); expect(box).to_be_in_viewport(); no_sideways(pg)
+    pg.keyboard.press("Escape")
+    pg.clock.set_fixed_time("2026-12-05T09:00:00"); pg.reload()
+    assert pg.locator(".tip p").inner_text() != tip1                          # a new tip each day
+    ctx.close()
+    ctx, pg = phone(browser); pg.goto(url + G2 + "/")                         # Telugu first: note and tip in Telugu
+    for _ in range(4):
+        pg.locator(".welcome .btn.primary").click()
+    assert re.search(r"[ఀ-౿]", pg.locator(".tip p").inner_text())
+    pg.locator(".how").first.click()
+    assert re.search(r"[ఀ-౿]", pg.locator("#dlg[open] .mem p").inner_text()); no_sideways(pg)
+    ctx.close()
+    ctx, pg = phone(browser); start(pg, url)                                 # a kit with no notes yet: no empty box
+    pg.locator(".how").first.click(); assert pg.locator("#dlg[open] .mem").count() == 0
+    ctx.close()

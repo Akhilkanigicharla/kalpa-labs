@@ -53,7 +53,19 @@
      {"title": "Backup: keep your progress safe", "img": "backup", "icon": "check", "lines": [
       "Your progress is saved only on this phone.",
       "Once a week, tap {{backup}}. Send that file to yourself on WhatsApp, or keep it in Drive.",
-      "New phone? Open the app there, tap {{restore}} and pick that file."]}
+      "New phone? Open the app there, tap {{restore}} and pick that file."]},
+     {"title": "How to study each topic", "icon": "book", "lines": [
+      "Next to every topic there is a small button, {{g_short}}. Tap it.",
+      "It shows how many marks that part of the paper carries, and 3 steps: learn, solve real questions, check yourself.",
+      "It also has links to free video lessons, official books and past papers. They open other websites."]},
+     {"title": "Mistake notebook", "icon": "plus", "lines": [
+      "Got a question wrong in a test? Tap {{mis_add}} and type the question and the right answer.",
+      "The app brings it back after 1, 3 and 7 days. Answer from memory, then tap {{mis_show}}.",
+      "Tap {{mis_yes}} or {{mis_no}} honestly. Three right answers in a row and it is learnt."]},
+     {"title": "Know your exam and your target", "icon": "mocks", "lines": [
+      "On the Today screen, tap {{guide_title}}. It shows the exam pattern and free study material.",
+      "Some exams also show a target score. Then each mock score says {{on_target}} or {{below_target}}.",
+      "These facts are checked on the date shown. Always confirm on the official website."]}
     ]},
    {"id": "sheets", "app": false, "kind": "cards", "title": "The Google Sheets kit",
     "intro": "The Sheets kit is a bigger tracker that lives in your Google account. It works on a phone, but a bigger screen is easier.",
@@ -194,7 +206,19 @@
      {"title": "బ్యాకప్: మీ ప్రగతి భద్రం", "img": "backup", "icon": "check", "lines": [
       "మీ ప్రగతి ఈ ఫోన్‌లో మాత్రమే సేవ్ అవుతుంది.",
       "వారానికి ఒకసారి {{backup}} నొక్కండి. ఆ ఫైల్‌ను WhatsAppలో మీకే పంపుకోండి, లేదా Driveలో ఉంచండి.",
-      "కొత్త ఫోన్ తీసుకున్నారా? అందులో యాప్ తెరిచి {{restore}} నొక్కి, ఆ ఫైల్ ఎంచుకోండి."]}
+      "కొత్త ఫోన్ తీసుకున్నారా? అందులో యాప్ తెరిచి {{restore}} నొక్కి, ఆ ఫైల్ ఎంచుకోండి."]},
+     {"title": "ప్రతి టాపిక్ ఎలా చదవాలి", "icon": "book", "lines": [
+      "ప్రతి టాపిక్ పక్కన {{g_short}} అనే చిన్న బటన్ ఉంటుంది. దాన్ని నొక్కండి.",
+      "పేపర్‌లో ఆ భాగానికి ఎన్ని మార్కులో, 3 మెట్లు ఏమిటో అది చూపిస్తుంది: నేర్చుకోండి, అసలు ప్రశ్నలు చేయండి, మిమ్మల్ని మీరు పరీక్షించుకోండి.",
+      "ఉచిత వీడియో పాఠాలు, అధికారిక పుస్తకాలు, పాత ప్రశ్నపత్రాల లింకులు కూడా ఉంటాయి. అవి వేరే వెబ్‌సైట్లను తెరుస్తాయి."]},
+     {"title": "తప్పుల పుస్తకం", "icon": "plus", "lines": [
+      "టెస్ట్‌లో ఏదైనా ప్రశ్న తప్పైందా? {{mis_add}} నొక్కి ప్రశ్న, సరైన జవాబు రాయండి.",
+      "యాప్ దాన్ని 1, 3, 7 రోజుల తర్వాత మళ్లీ తెస్తుంది. గుర్తుతో జవాబు చెప్పి, తర్వాత {{mis_show}} నొక్కండి.",
+      "నిజాయితీగా {{mis_yes}} లేదా {{mis_no}} నొక్కండి. వరుసగా మూడుసార్లు సరిగ్గా చెబితే అది నేర్చుకున్నట్టే."]},
+     {"title": "మీ పరీక్ష, మీ లక్ష్యం", "icon": "mocks", "lines": [
+      "ఈరోజు స్క్రీన్‌లో {{guide_title}} నొక్కండి. అది పరీక్ష విధానం, ఉచిత స్టడీ మెటీరియల్ చూపిస్తుంది.",
+      "కొన్ని పరీక్షలకు లక్ష్య మార్కులు కూడా ఉంటాయి. అప్పుడు ప్రతి మాక్ మార్కు పక్కన {{on_target}} లేదా {{below_target}} కనిపిస్తుంది.",
+      "ఈ వివరాలను అక్కడ చూపిన తేదీన సరిచూశాం. అధికారిక వెబ్‌సైట్‌లో ఎప్పుడూ నిర్ధారించుకోండి."]}
     ]},
    {"id": "sheets", "app": false, "kind": "cards", "title": "Google Sheets కిట్ వాడటం",
     "intro": "Sheets కిట్ మీ Google అకౌంట్‌లో ఉండే పెద్ద ట్రాకర్. ఫోన్‌లోనూ పనిచేస్తుంది, కానీ పెద్ద స్క్రీన్‌పై సులువు.",
@@ -335,7 +359,19 @@
      {"title": "बैकअप: अपनी प्रगति सुरक्षित रखें", "img": "backup", "icon": "check", "lines": [
       "आपकी प्रगति सिर्फ़ इसी फ़ोन में सेव होती है।",
       "हफ़्ते में एक बार {{backup}} दबाएँ। वह फ़ाइल WhatsApp पर खुद को भेज दें, या Drive में रखें।",
-      "नया फ़ोन लिया? उसमें ऐप खोलें, {{restore}} दबाएँ और वह फ़ाइल चुनें।"]}
+      "नया फ़ोन लिया? उसमें ऐप खोलें, {{restore}} दबाएँ और वह फ़ाइल चुनें।"]},
+     {"title": "हर टॉपिक कैसे पढ़ें", "icon": "book", "lines": [
+      "हर टॉपिक के पास {{g_short}} नाम का छोटा बटन है। उसे दबाएँ।",
+      "वह बताता है कि पेपर के उस भाग के कितने अंक हैं, और 3 कदम: सीखें, असली सवाल हल करें, खुद को परखें।",
+      "मुफ़्त वीडियो पाठ, आधिकारिक किताबें और पुराने पेपर के लिंक भी हैं। वे दूसरी वेबसाइटें खोलते हैं।"]},
+     {"title": "गलतियों की कॉपी", "icon": "plus", "lines": [
+      "टेस्ट में कोई सवाल गलत हुआ? {{mis_add}} दबाकर सवाल और सही जवाब लिखें।",
+      "ऐप उसे 1, 3 और 7 दिन बाद फिर लाता है। याद से जवाब दें, फिर {{mis_show}} दबाएँ।",
+      "ईमानदारी से {{mis_yes}} या {{mis_no}} दबाएँ। लगातार तीन बार सही बताएँ तो वह याद हो गया।"]},
+     {"title": "अपनी परीक्षा और अपना लक्ष्य", "icon": "mocks", "lines": [
+      "आज की स्क्रीन पर {{guide_title}} दबाएँ। वह परीक्षा पैटर्न और मुफ़्त अध्ययन सामग्री दिखाता है।",
+      "कुछ परीक्षाओं में लक्ष्य अंक भी दिखते हैं। तब हर मॉक के अंक के पास {{on_target}} या {{below_target}} लिखा आता है।",
+      "ये तथ्य वहाँ दिखाई गई तारीख को जाँचे गए हैं। आधिकारिक वेबसाइट पर हमेशा पुष्टि करें।"]}
     ]},
    {"id": "sheets", "app": false, "kind": "cards", "title": "Google Sheets किट कैसे चलाएँ",
     "intro": "Sheets किट आपके Google अकाउंट में रहने वाला बड़ा ट्रैकर है। फ़ोन पर भी चलता है, पर बड़ी स्क्रीन पर आसान है।",

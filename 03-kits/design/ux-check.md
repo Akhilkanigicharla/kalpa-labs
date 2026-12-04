@@ -51,3 +51,18 @@ Against `00-hq/design/UX-PATTERNS.md`. One offline PWA per exam (28: the 27 kits
 | 18 | Mobile-optimised layout | Done: 390 px light + dark, nothing covered, taps ≥ 44 px, no sideways scroll with emoji/long names, 17 px inputs, safe areas, `scroll-padding` keeps the last button above the bottom bar (test). |
 | 19 | Destructive action protection | Done: delete mock and Clear all use our own dialog naming the item ("Clear all progress for GATE 2027 CS?"), delete has Undo; never `confirm()` (test). |
 | 20 | Graceful error recovery | Done: plan fails to load → "Your progress is safe" + Try again; bad/foreign/huge backup → plain message, nothing changed; offline works after first open; blocked storage → banner (tests). |
+
+# UX check: tracker v3 additions (`03-kits/tracker-app`) · 4 Dec 2026
+
+Same 20 rows as v2 above still hold; only the rows the new screens touch are listed. Screens added: topic guide ("How"), mistake notebook, "Know your exam", memory note in the topic guide, daily tip card. Tests: core 32, phone 34 (new flows + tap sweep of the new screens in Telugu, light + dark at 390 px): PASS.
+
+| # | Pattern | New screens |
+|---|---|---|
+| 2 | Empty states | Done: notebook with no mistakes says what to add and why; kits without a memory note or guide show no empty box (test). |
+| 6 | Smart form validation | Done: mistake form needs a question and an answer, caps length, plain message in the student's language (test). |
+| 9 | Autosave | Done: mistakes and retries save on tap; survive reload, backup and restore (test). |
+| 18 | Mobile-optimised layout | Done: guide dialog opens at the top, nothing covered, taps ≥ 44 px, long Telugu notes wrap (tap sweep). |
+| 19 | Destructive action protection | Done: deleting a mistake uses our own dialog, never `confirm()` (test). |
+| 20 | Graceful error recovery | Done: a kit with no `mem`, `guide` or `res` still opens; a bad mistake list in a backup is refused whole (core test). |
+
+Missing: native-speaker read of the Telugu/Hindi wording of the new labels and the 106 memory notes (C107).

@@ -159,7 +159,8 @@
     if (plan.tasks.length) out.appendChild(list);
     if (plan.later) out.appendChild(h('p', { class: 'muted small', text: t('later', { n: plan.later }) }));
     out.appendChild(h('div', { class: 'stack acts' }, [
-      h('button', { type: 'button', class: 'btn wide', on: { click: function () { mistakeForm(''); } } }, [svg('plus'), t('mis_add')])]));
+      h('button', { type: 'button', class: 'btn wide', on: { click: function () { mistakeForm(''); } } }, [svg('plus'), t('mis_add')]),
+      h('section', { class: 'card stack tip' }, [h('b', { text: t('tip_title') }), h('p', { text: t('tip_' + (KT.daysBetween('2026-01-01', d) % 14 + 14) % 14 + 1) })])]));
     return out;
   }
 
@@ -225,7 +226,8 @@
     var s2 = [h('b', { text: t('g2') }), h('p', { text: t('g2_body') })];
     kit.res.papers.slice(0, 2).forEach(function (r) { s2.push(ext(lt(r), r.u)); });
     var s3 = [h('b', { text: t('g3') }), h('p', { text: t('g3_body') })];
-    openDialog(name(tp), [h('p', { class: 'muted small', text: where }), marks ? h('p', { class: 'marks num', text: marks }) : null,
+    var mem = tp.mem ? h('section', { class: 'mem' }, [h('b', { text: t('mem_title') }), h('p', { text: name(tp.mem) })]) : null;
+    openDialog(name(tp), [h('p', { class: 'muted small', text: where }), marks ? h('p', { class: 'marks num', text: marks }) : null, mem,
       h('ol', { class: 'steps' }, [h('li', {}, s1), h('li', {}, s2), h('li', {}, s3)]), h('p', { class: 'muted small', text: t('g_wrong') })].filter(Boolean),
       t('mis_add'), 'primary', function () { setTimeout(function () { mistakeForm(tp.id); }, 0); return true; }, null, t('close'));
     dlg.scrollTop = 0; if (dlg.firstChild) dlg.firstChild.scrollTop = 0;   // focus lands on Close at the bottom; show the topic and step 1 first

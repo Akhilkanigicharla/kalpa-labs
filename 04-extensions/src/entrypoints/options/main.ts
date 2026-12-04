@@ -3,10 +3,11 @@ import "./options.css";
 import { stamp } from "../../lib/capture";
 import { prepareImport } from "../../lib/html-import";
 import { CAPS, restorable } from "../../lib/model";
+import { daysLeft, PRICES } from "../../lib/feedback";
 import { type Row, renderSessions } from "../../lib/session-ui";
 import { backupReminder, daysAgo } from "../../lib/tools";
 
-type Status = { lastSnapshot: number | null; lastFileAt: number | null; sessions: number; persisted: boolean; plan: "free" | "pro"; every: number; limits: { freeAutoSnapshots: number; proAutoDays: number } };
+type Status = { planKind: "free" | "trial" | "pro"; trialEnds: number | null; insights: "yes" | "no" | null; lastSnapshot: number | null; lastFileAt: number | null; sessions: number; persisted: boolean; plan: "free" | "pro"; every: number; limits: { freeAutoSnapshots: number; proAutoDays: number } };
 // Never throw: if the background is asleep or busy, callers get { ok: false } and show a plain message (UX pattern 20).
 const send = <T = Record<string, unknown>>(msg: object) =>
   (browser.runtime.sendMessage(msg) as Promise<T & { ok: boolean; error?: string }>).catch(() => ({ ok: false, error: "Tab Lifeboat is busy. Try again." }) as T & { ok: boolean; error?: string });
@@ -17,12 +18,14 @@ const err = (e?: string) => (e || "Something went wrong.").replace(/^Error:\s*/,
 const when = (t: number) => stamp(new Date(t));
 const ago = (t: number | null) => { if (!t) return "not yet"; const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "just now" : m < 60 ? `${m} min ago` : when(t); };
 
+/** v0.5 opt-in usage insights: the background drops anything not on the allow-list (lib/telemetry.ts). */
+const track = (name: string, props: Record<string, unknown> = {}) => void send({ type: "track", name, text: JSON.stringify(props) });
 let rows: Row[] = [];
 function draw() {
   const q = $<HTMLInputElement>("q").value.trim().toLowerCase();
   const shown = rows.filter((r) => !q || r.name.toLowerCase().includes(q));
   renderSessions($("list"), shown, {
-    send, refresh, pageSize: 200,
+    send, refresh, pageSize: 200, where: "options", track,
     deleted: (r) => offerUndo(r.id, r.name),
     extra: (r) => { const b = document.createElement("button"); b.type = "button"; b.textContent = "Edit tabs"; b.setAttribute("aria-label", `Edit ${r.name}`); b.onclick = () => void openEditor(r.id); return [b]; },
   }, rows.length ? "No session matches." : "Nothing saved yet. Use the toolbar button: Save all tabs.");
@@ -131,7 +134,13 @@ async function refresh() {
   $("backup-age").textContent = remind ?? (st.lastFileAt ? `Last backup file: ${daysAgo(st.lastFileAt)}.` : "");
   $("backup-age").classList.toggle("warn", !!remind);
   $("st-persist").textContent = st.persisted ? "Chrome has marked this storage as persistent: it won't be cleared when the disk is low." : "Tip: keep a backup file too. Chrome may clear site storage when the disk is nearly full.";
-  $("plan").textContent = st.plan === "pro" ? "Pro" : "Free";
+  const left = daysLeft(st.trialEnds);
+  $("plan").textContent = st.planKind === "pro" ? "Pro" : st.planKind === "trial" ? `Pro trial · ${left} day${left === 1 ? "" : "s"}` : "Free";
+  planNow = st.planKind; trialLeft = left;
+  $("trial-state").textContent = st.planKind === "pro" ? "You have Pro. Thank you for supporting Tab Lifeboat."
+    : st.planKind === "trial" ? `Your free Pro trial is on: ${left} day${left === 1 ? "" : "s"} left (until ${new Date(st.trialEnds ?? 0).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}). Everything below is unlocked.`
+    : st.trialEnds ? "Your Pro trial has ended. Your saved sessions and trial snapshots are all still here." : "Pro · opens soon";
+  $<HTMLInputElement>("insights-on").checked = st.insights === "yes";
   $("pro-tools").hidden = st.plan !== "pro";
   if (st.plan === "pro") void driveRefresh();
   if (st.plan === "pro") {
@@ -327,3 +336,32 @@ async function driveFiles() {
     li.append(meta, go); return li;
   }));
 }
+
+// ---- v0.5: launch prices (INR in India, USD elsewhere). Payments open with the next update; until then a tap records
+// interest (anonymous, if insights are on) and tells the person their trial keeps Pro on.
+let planNow: Status["planKind"] = "free"; let trialLeft = 0;
+const india = /(^|-)IN$/i.test(navigator.language) || /Calcutta|Kolkata/.test(Intl.DateTimeFormat().resolvedOptions().timeZone ?? "");
+for (const el of document.querySelectorAll<HTMLElement>(".amt")) {
+  const p = PRICES[el.dataset.bill as keyof typeof PRICES]; if (!p) continue;
+  el.textContent = `${india ? p.inr : p.usd}${p.per}`;
+}
+{ // "Save N%" from the shown currency's own numbers (₹ and $ differ)
+  const n = (t: string) => Number(t.replace(/[^0-9.]/g, ""));
+  const m = n(india ? PRICES.month.inr : PRICES.month.usd), y = n(india ? PRICES.year.inr : PRICES.year.usd);
+  const save = document.querySelector<HTMLElement>(".save"); if (save && m && y) save.textContent = `Save ${Math.round((1 - y / (12 * m)) * 100)}%`;
+}
+for (const b of document.querySelectorAll<HTMLButtonElement>(".buy")) b.addEventListener("click", () => {
+  track("upgrade_clicked", { bill: b.dataset.bill, plan: planNow });
+  $("buy-msg").textContent = planNow === "trial"
+    ? `Thanks! Checkout opens in the next update. Your trial keeps Pro on for ${trialLeft} more day${trialLeft === 1 ? "" : "s"}, and you'll see the button here.`
+    : "Thanks! Checkout opens in the next update; you'll see it right here.";
+});
+let proSeen = false;
+new IntersectionObserver((es, ob) => { if (!proSeen && es.some((e) => e.isIntersecting)) { proSeen = true; ob.disconnect(); track("upgrade_viewed", { plan: planNow, trial_left: trialLeft }); } }, { threshold: 0.4 }).observe($("pro"));
+$<HTMLInputElement>("insights-on").addEventListener("change", async (e) => {
+  const on = (e.target as HTMLInputElement).checked;
+  const r = await send({ type: "insights-set", name: on ? "yes" : "no" });
+  $("insights-msg").textContent = !r.ok ? (r.error || "Could not change that. Try again.") : on ? "Thank you. Sharing anonymous usage counts." : "Off. Nothing is shared, and anything waiting to be sent was deleted.";
+});
+const SECTION: Record<string, string> = { "#sessions": "sessions", "#h-trash-a": "trash", "#h-find-a": "find", "#import": "import", "#h-file-a": "file", "#h-auto-a": "auto", "#pro": "pro", "#h-priv-a": "priv" };
+track("options_opened", { section: SECTION[location.hash] });

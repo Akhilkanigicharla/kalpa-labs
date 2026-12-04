@@ -20,7 +20,7 @@
   <p class="muted">Last updated {{UPDATED}}. Applies to the Tab Lifeboat Chrome extension and this website.</p>
 
   <h2 id="short">In short</h2>
-  <p>Your tabs stay on your computer. We have no servers, no accounts, no analytics and no ads, and we never sell or share your data.</p>
+  <p>Your tabs stay on your computer. No accounts and no ads, and we never sell or share your data. Two things can reach us, and only if you choose them: <b>anonymous usage counts</b> (off until you say yes) and <b>feedback you send</b>. Neither ever contains your tabs, web addresses or page titles.</p>
 
   <h2 id="what">What the extension handles, and why</h2>
   <div class="tablewrap"><table>
@@ -29,18 +29,23 @@
       <tr><td>Titles and links (URLs) of your open tabs, tab group names and colours, window layout</td><td>Only to save and restore your sessions and snapshots, which is the extension's single purpose</td><td>In your browser on your computer (IndexedDB). Never sent to us.</td></tr>
       <tr><td>Files you choose to import (OneTab text, Session Buddy file) or a Tab Lifeboat backup file</td><td>To add those sessions</td><td>Read on your computer; the sessions are stored as above</td></tr>
       <tr><td>Settings and snapshot times</td><td>To run automatic snapshots</td><td>In your browser on your computer</td></tr>
+      <tr><td>Anonymous usage counts, <b>only if you tick "Share anonymous usage counts"</b>: which features you use (e.g. "saved a window", "restored", "opened one tab"), rounded counts (e.g. "26–50 tabs"), extension and browser version, plan, days since install, country of your connection, and a random ID made on your computer</td><td>To learn which features help people and what to fix</td><td>Sent to our analytics provider PostHog (EU servers), IP address discarded. Kept up to 12 months.</td></tr>
+      <tr><td>Feedback you send from the feedback page or the "why did you leave?" page: your message, rating, topic, optional email, and (if you leave the box ticked) browser, version and rounded counts of your sessions and tabs</td><td>To read it, reply if you asked, and fix things</td><td>Sent to PostHog (EU) only when you press Send. Kept up to 24 months, or deleted sooner on request.</td></tr>
     </tbody>
   </table></div>
   <p>Permissions it asks Chrome for: <b>tabs</b> and <b>tabGroups</b> (read and reopen your tabs and groups), <b>alarms</b> (timed snapshots), <b>storage</b> and <b>unlimitedStorage</b> (keep large sessions safely). <b>contextMenus</b> adds "Save all tabs", "Save this window" and "Save selected tabs" when you right-click the Tab Lifeboat icon. <b>favicon</b> shows each saved page's small site icon, read from Chrome's own icon cache on your computer (no request goes to the website). If you turn on Pro's daily backup file, it also asks for <b>downloads</b>, only to save that file to your own Downloads folder. If you turn on Google Drive backup, it asks for <b>identity</b>, only to get Google's permission to write to Tab Lifeboat's hidden folder in your Drive. The free extension makes no network requests.</p>
 
   <h2 id="pro">When Pro opens</h2>
   <ul>
-    <li><b>Licence check:</b> not in use. Nothing is on sale yet, so there is no licence key and no purchase data. Before a paid plan opens, this policy will be updated to name the payment company and exactly what it receives.</li>
+    <li><b>Pro trial:</b> every copy of Tab Lifeboat gets 14 days of Pro free, worked out on your computer; nothing is sent to start or end it. When the trial ends, nothing you saved is deleted.</li>
+    <li><b>Licence check:</b> not in use yet. Nothing is on sale yet, so there is no licence key and no purchase data. Before a paid plan opens, this policy will be updated to name the payment company and exactly what it receives.</li>
     <li><b>Google Drive backup (optional, Pro):</b> if you switch it on, Chrome asks to use your Google account. Tab Lifeboat then saves a compressed copy of your saved sessions (page titles, addresses, tab groups) every hour, only when something changed, into a hidden Tab Lifeboat folder in <i>your</i> Google Drive. It uses Google's <code>drive.appdata</code> permission, which reaches only that hidden folder: not your files, not the rest of your Drive. The backups travel directly between your browser and Google; they never pass through Kalpa Labs, and we have no server that could receive them. It keeps every backup from the last 2 days, then one a day for 30 days. The files are small (about 100 KB for 5,000 tabs, measured) but do count towards your Google storage. Disconnect any time in Backups and settings.</li>
   </ul>
 
-  <h2 id="feedback">Feedback forms (optional)</h2>
-  <p>Tab Lifeboat counts, on your computer only, how many times you restored a session, so it can ask once for a store rating after it has helped you. The count never leaves your computer. If you click <b>Tell us what you need</b>, or when you remove the extension, a Google Form opens in a new tab. Filling it in is up to you; the extension sends nothing to it. What you type there is stored by Google Forms for Kalpa Labs and used only to improve Tab Lifeboat. Leave your email out unless you want a reply.</p>
+  <h2 id="feedback">Usage insights and feedback (optional)</h2>
+  <p><b>Usage insights are off until you say yes.</b> The extension asks once ("Help us make Tab Lifeboat better?"). Until you answer, any counts wait on your computer; "No thanks" deletes them. You can switch it on or off any time in <i>Backups &amp; settings → Privacy</i>; switching off deletes anything not yet sent. We never record web addresses, page titles, session names, what you search or anything you type.</p>
+  <p><b>Feedback is sent only when you press Send.</b> The feedback page and the page that opens after you remove Tab Lifeboat send your answer to PostHog (EU). Leave the email empty to stay anonymous. Tab Lifeboat also counts, on your computer, how many times you restored a session, so it can ask once for a store rating after it has helped you.</p>
+  <p>PostHog (PostHog Inc., EU cloud in Frankfurt) processes this data for us under its data processing agreement; it does not use it for its own purposes or advertising. To delete what you sent, email us (contact below) with your message date or the email you used.</p>
 
   <h2 id="limited-use">Limited Use</h2>
   <p>The use of information received from Google APIs will adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
@@ -54,7 +59,7 @@
   <p>Questions, or a grievance under India's Digital Personal Data Protection Act, 2023: write to <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a>. We reply within 7 days.</p>
 
   <h2 id="changes">Changes</h2>
-  <ul><li>{{UPDATED}}: first version.</li></ul>
+  <ul><li>4 December 2026 (version 0.5): added optional anonymous usage insights (off until you say yes), the feedback page, the "why did you leave?" page, the Pro trial and the site-icon (favicon) permission.</li><li>Earlier: first version.</li></ul>
   <p>If this policy changes we update this page and the date above; anything that changes what leaves your computer is also shown inside the extension before it takes effect.</p>
 </main>
 {{FOOTER}}

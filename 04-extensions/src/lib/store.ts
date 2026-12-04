@@ -51,10 +51,13 @@ export async function undoEdit(prev: Session[], trashIds: string[] = []) {
 export async function deleteSession(id: string) { await (await db()).delete("sessions", id); }
 
 /** Keep manual and imported sessions forever; prune automatic snapshots by plan. */
-export async function pruneAuto(plan: "free" | "pro", now = Date.now(), keep: string[] = []) {
+export async function pruneAuto(plan: "free" | "pro", now = Date.now(), keep: string[] = [], graceUntil = 0) {
   // keep = the snapshot the restart banner points at: it must outlive the new snapshots taken after a crash
   const autos = (await listSessions()).filter((s) => s.kind === "auto" && !keep.includes(s.id));
-  const drop = plan === "free" ? autos.slice(LIMITS.freeAutoSnapshots) : autos.filter((s) => now - s.createdAt > LIMITS.proAutoDays * 864e5);
+  // v0.5: snapshots taken during the Pro trial (createdAt <= graceUntil) keep the Pro 90 days even after it ends,
+  // so the trial ending never deletes history the person already had.
+  const old = (s: { createdAt: number }) => now - s.createdAt > LIMITS.proAutoDays * 864e5;
+  const drop = plan === "free" ? autos.slice(LIMITS.freeAutoSnapshots).filter((s) => s.createdAt > graceUntil || old(s)) : autos.filter(old);
   for (const s of drop) await deleteSession(s.id);
   return drop.length;
 }

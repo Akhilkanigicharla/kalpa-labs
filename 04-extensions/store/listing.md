@@ -24,7 +24,7 @@ Never lose your tabs again. A crash, an update or a cleanup can wipe a whole day
 • Big sessions reopen gently: a few tabs load at a time, and the rest wait asleep until you click them, so Chrome doesn't freeze.
 • A reminder when your last backup file is over a week old.
 
-Privacy: your tabs stay on your computer. No account, no servers, no analytics, no ads. Policy: https://akhilkanigicharla.github.io/kalpa-labs/privacy.html
+Privacy: your tabs stay on your computer. No account, no ads. Anonymous usage counts are off until you say yes, and never include your tabs, addresses or titles. Policy: https://akhilkanigicharla.github.io/kalpa-labs/privacy.html
 
 Free, with no daily limit: saving, restoring, imports, the backup file and the last 3 snapshots. Nothing is for sale yet; if a paid plan ever opens, its price will be shown first. Terms: https://akhilkanigicharla.github.io/kalpa-labs/terms.html
 
@@ -34,7 +34,7 @@ Moving from another tab saver? Step-by-step guides: https://akhilkanigicharla.gi
 
 1. Never lose your tabs.
 2. Your tabs, saved every few minutes, on your own computer.
-3. One click saves every tab and group. Nothing leaves your PC.
+3. One click saves every tab and group. Your tabs never leave your PC.
 
 ## FAQ (for the site and replies)
 
@@ -68,14 +68,14 @@ Save and restore the user's browser tabs, windows and tab groups, including auto
 - **contextMenus**: the right-click menu on the toolbar icon ("Save all tabs", "Save this window", "Save selected tabs"). It reads nothing from pages and shows no install warning.
 - **favicon**: shows the small site icon next to each saved tab, read from Chrome's own icon cache. No request goes to any website; paired with "tabs" it shows no install warning.
 - **downloads** (optional, requested only when a Pro user turns on the daily backup file): save one backup file a day to Downloads/Tab Lifeboat on the user's own computer.
-- Remote code: none. All code ships in the package.
+- Remote code: none. All code ships in the package. (Network: only Google Drive for the optional Pro backup, and `eu.i.posthog.com` for opt-in usage counts and feedback the person sends. No scripts are loaded from the network.)
 
 ## Privacy practices form (Developer Dashboard → Privacy)
 
 | Question | Answer |
 |---|---|
-| Data types | **Web history** (titles and URLs of the user's tabs). Nothing else in v0.1. |
-| Is it sent off the device? | No. Stored in the browser (IndexedDB) only, for the single purpose above. |
+| Data types (v0.5) | Tick **Web history** (titles and URLs of the user's tabs: stay on the device). Tick **User activity** (opt-in anonymous feature-use counts such as "saved", "restored"; no keystrokes, no page content). Tick **Location** (country, derived by PostHog from the connection, IP discarded; only with opt-in insights or sent feedback). Tick **Personally identifiable information** (an email address only if the person types one into the feedback or uninstall page). |
+| Is it sent off the device? | Tabs and URLs: no, IndexedDB only. Usage counts: only after the person says yes in the popup or settings. Feedback: only when the person presses Send. Both go to PostHog (EU). |
 | Certify: not sold to third parties | ✅ |
 | Certify: not used or transferred for purposes unrelated to the single purpose | ✅ |
 | Certify: not used or transferred to determine creditworthiness or for lending | ✅ |

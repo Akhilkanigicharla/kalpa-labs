@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tab Lifeboat · send feedback</title>
+    <meta name="robots" content="noindex" />
+  </head>
+  <body class="page">
+    <div class="temple" aria-hidden="true"></div>
+    <main class="wrap narrow">
+      <header class="top">
+        <div><h1>Tell us what to fix</h1><span class="eyebrow">Tab Lifeboat · a real person reads every message</span></div>
+      </header>
+      <form id="form" class="card fb" novalidate>
+        <fieldset class="rate">
+          <legend>How is Tab Lifeboat for you?</legend>
+          <div class="stars">
+            <label><input type="radio" name="rating" value="1" /><span title="Bad">1</span></label>
+            <label><input type="radio" name="rating" value="2" /><span title="Not great">2</span></label>
+            <label><input type="radio" name="rating" value="3" /><span title="Okay">3</span></label>
+            <label><input type="radio" name="rating" value="4" /><span title="Good">4</span></label>
+            <label><input type="radio" name="rating" value="5" /><span title="Love it">5</span></label>
+          </div>
+          <p class="hint scale"><span>Bad</span><span>Love it</span></p>
+        </fieldset>
+        <fieldset class="topics">
+          <legend>What is it about?</legend>
+          <div class="chips">
+            <label><input type="radio" name="topic" value="bug" /><span class="c">Something's broken</span></label>
+            <label><input type="radio" name="topic" value="idea" checked /><span class="c">An idea</span></label>
+            <label><input type="radio" name="topic" value="pro" /><span class="c">Pro &amp; pricing</span></label>
+            <label><input type="radio" name="topic" value="praise" /><span class="c">Something I like</span></label>
+            <label><input type="radio" name="topic" value="other" /><span class="c">Other</span></label>
+          </div>
+        </fieldset>
+        <label class="field" for="text">Your message</label>
+        <textarea id="text" rows="6" maxlength="2000" required placeholder="What happened, or what would make Tab Lifeboat better for you?"></textarea>
+        <p class="hint count"><span id="left">2,000</span> characters left · please don't paste passwords or private links</p>
+        <label class="field" for="email">Email, if you'd like a reply <span class="opt">(optional)</span></label>
+        <input id="email" type="email" maxlength="254" autocomplete="email" inputmode="email" placeholder="you@example.com" />
+        <label class="check"><input id="tech" type="checkbox" checked /> Add technical details: browser, Tab Lifeboat version, roughly how many sessions and tabs you keep. Never your tabs, addresses or titles.</label>
+        <p id="msg" class="hint" role="status" aria-live="polite"></p>
+        <button id="send" type="submit" class="primary">Send feedback</button>
+      </form>
+      <section id="done" class="card fb-done" hidden aria-live="polite">
+        <h2 tabindex="-1">Thank you!</h2>
+        <p>Your message reached the Tab Lifeboat team. If you left an email, we'll reply within a few days.</p>
+        <p id="store-ask" hidden>Glad it helps. A rating on the Chrome Web Store helps other people find Tab Lifeboat.</p>
+        <div class="actions"><button id="rate" type="button" class="solid" hidden>Rate on the Chrome Web Store</button><button id="another" type="button">Send another</button><button id="close" type="button" class="ghost">Close this tab</button></div>
+      </section>
+      <p class="hint privacy">Sent over HTTPS to Kalpa Labs' feedback inbox (PostHog, EU). Read the <a href="https://akhilkanigicharla.github.io/kalpa-labs/privacy.html" target="_blank" rel="noopener">privacy policy</a>.</p>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

@@ -1,4 +1,4 @@
-import { FEEDBACK_FORM_URL, formLink } from "../../lib/feedback";
+import { daysLeft } from "../../lib/feedback";
 import { restorable } from "../../lib/model";
 import { wireRestore } from "../../lib/restore-ui";
 import { favicon, hostOf, plural, type Row, relTime, renderSessions } from "../../lib/session-ui";
@@ -11,6 +11,8 @@ const send = <T = Record<string, unknown>>(msg: object) =>
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const n = (x: number) => x.toLocaleString("en-IN");
 const short = (s: string, max = 40) => (s.length > max ? `${s.slice(0, max)}…` : s);
+/** v0.5 opt-in usage insights: the background drops anything not on the allow-list (lib/telemetry.ts). */
+const track = (name: string, props: Record<string, unknown> = {}) => void send({ type: "track", name, text: JSON.stringify(props) });
 
 // ---- toast: one line at the bottom with one action (Undo / Reopen), gone after 10 s
 let toastT: ReturnType<typeof setTimeout> | undefined;
@@ -28,7 +30,7 @@ async function refresh() {
   const rows = r.sessions ?? [];
   $("count").textContent = rows.length ? n(rows.length) : "";
   renderSessions($("list"), rows, {
-    send, refresh,
+    send, refresh, where: "popup", track,
     deleted: (row) => toast(`Deleted "${short(row.name)}".`, { label: "Undo", run: async () => { const x = await send({ type: "undelete", id: row.id }); await refresh(); return x.ok ? "Put back." : (x.error || "Could not undo."); } }),
   }, "No saved sessions yet. Tab Lifeboat also takes a snapshot every 5 minutes on its own.");
 }
@@ -78,7 +80,11 @@ $("save-name").addEventListener("keydown", (e) => { if ((e as KeyboardEvent).key
 type BannerInfo = { kind: "restart" | "update" | "chrome-update"; id: string; tabs: number; missing: number; savedAt: number };
 const BANNER_TEXT = { restart: "Chrome restarted.", update: "Tab Lifeboat was updated.", "chrome-update": "Chrome was updated." };
 async function status() {
-  const r = await send<{ lastSnapshot: number | null; lastFileAt: number | null; sessions: number; stale: number | null; banner: BannerInfo | null }>({ type: "status" }); if (!r.ok) return;
+  const r = await send<{ lastSnapshot: number | null; lastFileAt: number | null; sessions: number; stale: number | null; banner: BannerInfo | null; planKind: "free" | "trial" | "pro"; trialEnds: number | null; insights: "yes" | "no" | null }>({ type: "status" }); if (!r.ok) return;
+  $("insights").hidden = r.insights !== null || r.sessions < 1;   // ask once the person has used it, not on first sight
+  const left = daysLeft(r.trialEnds);
+  $("trial").hidden = r.planKind === "pro" ? true : r.planKind !== "trial" && !r.trialEnds;
+  $("trial").textContent = r.planKind === "trial" ? `Pro trial · ${left} day${left === 1 ? "" : "s"} left · See what's included` : "Your Pro trial has ended · See Pro";
   $("stale").hidden = r.stale == null;
   if (r.stale != null) $("stale-msg").textContent = `Auto-save hasn't run since ${clock(r.stale)}. Your saved sessions are fine; save now to be safe.`;
   $("auto").classList.toggle("bad", r.stale != null);
@@ -104,6 +110,7 @@ $("stale-save").addEventListener("click", async () => {
 
 // ---- search every saved tab (title + address). "/" focuses, arrows move, Enter opens in a new tab, Esc clears.
 type Hit = { url: string; title: string; sessionName: string; alsoIn: number };
+let searchT: ReturnType<typeof setTimeout> | undefined;
 let hits: Hit[] = []; let pick = -1; let findT: ReturnType<typeof setTimeout> | undefined; let findSeq = 0;
 const find = $<HTMLInputElement>("find"), hitList = $("hits");
 function showHits(text?: string) {
@@ -120,7 +127,7 @@ function showHits(text?: string) {
   if (pick >= 0) { find.setAttribute("aria-activedescendant", `hit-${pick}`); document.getElementById(`hit-${pick}`)?.scrollIntoView({ block: "nearest" }); }
   else find.removeAttribute("aria-activedescendant");
 }
-function openHit(i: number) { const h = hits[i]; if (h && restorable(h.url)) void browser.tabs.create({ url: h.url }); }
+function openHit(i: number) { const h = hits[i]; if (h && restorable(h.url)) { track("tab_opened", { where: "popup" }); void browser.tabs.create({ url: h.url }); } }
 find.addEventListener("input", () => {
   clearTimeout(findT); const q = find.value; const seq = ++findSeq;
   if (!q.trim()) { hits = []; pick = -1; showHits(); return; }
@@ -128,6 +135,7 @@ find.addEventListener("input", () => {
     const r = await send<{ hits: Hit[] }>({ type: "search", text: q.slice(0, 200) });
     if (seq !== findSeq) return;
     hits = r.ok ? (r.hits ?? []).slice(0, 50) : []; pick = hits.length ? 0 : -1;
+    clearTimeout(searchT); searchT = setTimeout(() => track("searched", { where: "popup", hits: hits.length }), 1500);   // one event per search, not per key
     showHits(!r.ok ? (r.error || "Search is busy. Try again.") : hits.length ? undefined : "No matches");
   }, 150);
 });
@@ -146,10 +154,15 @@ const openSettings = (hash = "") => void browser.tabs.create({ url: browser.runt
 $("more").addEventListener("click", () => void browser.runtime.openOptionsPage());
 $("settings").addEventListener("click", () => void browser.runtime.openOptionsPage());
 $("import").addEventListener("click", () => openSettings("#import"));
-// Feedback (27 Nov 2026): opt-in only. The form link stays hidden until Akhil sets it in lib/feedback.ts.
-const form = formLink(FEEDBACK_FORM_URL);
-if (form) { $("feedback").hidden = false; $("feedback").addEventListener("click", () => void browser.tabs.create({ url: form })); }
+// v0.5: our own feedback page (sent only when the person presses Send there)
+const feedback = (topic = "") => void browser.tabs.create({ url: browser.runtime.getURL(`/feedback.html?from=popup${topic ? `&topic=${topic}` : ""}` as "/feedback.html") });
+$("feedback").addEventListener("click", () => feedback());
+$("rate-bad").addEventListener("click", async () => { $("rate").hidden = true; await send({ type: "rate-answer", name: "later" }); feedback("bug"); });
+// v0.5 insights question: asked once, in the popup, never blocking anything
+for (const [id, a] of [["insights-yes", "yes"], ["insights-no", "no"]] as const)
+  $(id).addEventListener("click", async () => { $("insights").hidden = true; const r = await send({ type: "insights-set", name: a }); if (r.ok) toast(a === "yes" ? "Thank you! Change this any time in Backups & settings." : "No problem. Nothing is shared."); });
+$("trial").addEventListener("click", () => openSettings("#pro"));
 async function rateAsk() { const r = await send<{ ask: boolean }>({ type: "rate-ask" }); $("rate").hidden = !(r.ok && r.ask); }
 for (const [id, a] of [["rate-yes", "rate"], ["rate-no", "later"]] as const)
   $(id).addEventListener("click", async () => { $("rate").hidden = true; await send({ type: "rate-answer", name: a }); });
-void refresh(); void status(); void rateAsk(); void countOpen();
+void refresh(); void status(); void rateAsk(); void countOpen(); track("popup_opened");

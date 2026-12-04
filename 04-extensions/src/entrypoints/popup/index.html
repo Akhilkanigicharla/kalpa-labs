@@ -45,11 +45,16 @@
       <ul id="list" class="sess-list" aria-live="polite" aria-busy="true"><li class="empty">Loading…</li></ul>
       <p id="nudge" class="hint" role="status" aria-live="polite" hidden></p>
       <p id="rate" class="hint rate" role="status" aria-live="polite" hidden>Has Tab Lifeboat saved your tabs? A quick rating helps other people find it.
-        <span class="row"><button id="rate-yes" type="button">Rate Tab Lifeboat</button><button id="rate-no" type="button" class="ghost">Not now</button></span></p>
+        <span class="row"><button id="rate-yes" type="button">Rate Tab Lifeboat</button><button id="rate-bad" type="button">Something's wrong</button><button id="rate-no" type="button" class="ghost">Not now</button></span></p>
+      <section id="insights" class="card-note ask" aria-labelledby="insights-h" hidden>
+        <p id="insights-h"><b>Help us make Tab Lifeboat better?</b> Share anonymous usage counts, like which buttons get used. Never your tabs, addresses or titles. You can turn it off any time in settings.</p>
+        <span class="actions"><button id="insights-yes" type="button" class="solid">Yes, share</button><button id="insights-no" type="button" class="ghost">No thanks</button></span>
+      </section>
+      <button id="trial" type="button" class="trial" hidden></button>
       <nav class="foot" aria-label="More">
         <button id="import" type="button" class="link">Import</button>
         <button id="settings" type="button" class="link">Backups &amp; settings</button>
-        <button id="feedback" type="button" class="link" hidden>Feedback</button>
+        <button id="feedback" type="button" class="link">Feedback</button>
       </nav>
     </main>
     <div id="toast" class="toast" role="status" aria-live="polite" hidden><span id="toast-msg" class="toast-msg"></span><button id="toast-btn" type="button"></button></div>

@@ -219,8 +219,14 @@ try {
   await new Promise((r) => setTimeout(r, 500));
   check((await manual()).length === m0 + 2, "unknown command saves nothing");
   await sw.evaluate((wid) => chrome.windows.remove(wid), w2.id);
+  // v0.5: a new install starts the 14-day Pro trial, so cleanup works; once the trial is over it is Pro-only again
+  const trial = await popup.evaluate(() => chrome.runtime.sendMessage({ type: "cleanup-preview" }));
+  check(trial.ok, "cleanup works during the Pro trial");
+  const { trialEnds } = await sw.evaluate(() => chrome.storage.local.get("trialEnds"));
+  await sw.evaluate(() => chrome.storage.local.set({ trialEnds: Date.now() - 1000 }));
   const locked = await popup.evaluate(() => chrome.runtime.sendMessage({ type: "cleanup-preview" }));
-  check(!locked.ok && locked.error === "pro", "cleanup is Pro-only for free users");
+  check(!locked.ok && locked.error === "pro", "cleanup is Pro-only for free users after the trial");
+  await sw.evaluate((t) => chrome.storage.local.set({ trialEnds: t }), trialEnds);
   await sw.evaluate(() => chrome.storage.local.set({ plan: "pro" }));
   // A234 Google Drive backup card: visible for Pro; until the OAuth client id is in the build it says so and can't be pressed
   const opt = await ctx.newPage(); await opt.goto(`chrome-extension://${id}/options.html`); await opt.waitForTimeout(500);

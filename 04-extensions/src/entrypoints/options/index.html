@@ -14,7 +14,7 @@
         <span id="plan" class="pill">Free</span>
       </header>
       <nav class="jump" aria-label="On this page">
-        <a href="#sessions">Saved</a><a href="#h-trash-a">Deleted</a><a href="#h-find-a">Find a tab</a><a href="#import">Import</a><a href="#h-file-a">Backup file</a><a href="#h-auto-a">Settings</a><a href="#h-priv-a">Privacy</a>
+        <a href="#sessions">Saved</a><a href="#h-trash-a">Deleted</a><a href="#h-find-a">Find a tab</a><a href="#import">Import</a><a href="#h-file-a">Backup file</a><a href="#h-auto-a">Settings</a><a href="#pro">Pro</a><a href="#h-priv-a">Privacy</a><a href="feedback.html?from=options">Feedback</a>
       </nav>
 
       <section class="card proof" aria-labelledby="h-proof">
@@ -104,9 +104,9 @@
         <ul id="hits" class="sessions" aria-live="polite"></ul>
       </section>
 
-      <section class="card pro" aria-labelledby="h-pro">
-        <h2 id="h-pro">Backups that look after themselves</h2>
-        <span class="eyebrow">Pro · opens soon</span>
+      <section id="pro" class="card pro" aria-labelledby="h-pro">
+        <h2 id="h-pro">Tab Lifeboat Pro: backups that look after themselves</h2>
+        <p id="trial-state" class="trial-state" role="status" aria-live="polite">Pro · opens soon</p>
         <ul class="ticks">
           <li>90 days of snapshot history: go back to any day</li>
           <li>Backup to your own Google Drive every hour, and restore on any computer</li>
@@ -138,12 +138,28 @@
           <input id="where" type="url" placeholder="Paste a page address" aria-label="Where did this tab go" />
           <p id="where-msg" class="hint" role="status" aria-live="polite"></p>
         </div>
-        <p class="hint">Not on sale yet. Pro will be monthly or a one-time lifetime licence; the price shows here before it opens. Saving, restoring, imports, snapshots and the backup file stay free.</p>
+        <h3 class="sub">Launch prices</h3>
+        <ul class="prices-grid">
+          <li class="price"><b>Monthly</b><span class="amt" data-bill="month"></span><button type="button" class="buy" data-bill="month">Choose monthly</button></li>
+          <li class="price best"><b>Yearly <em class="save">Save 47%</em></b><span class="amt" data-bill="year"></span><button type="button" class="buy solid" data-bill="year">Choose yearly</button></li>
+          <li class="price"><b>Lifetime</b><span class="amt" data-bill="lifetime"></span><button type="button" class="buy" data-bill="lifetime">Choose lifetime</button></li>
+        </ul>
+        <p id="buy-msg" class="hint" role="status" aria-live="polite"></p>
+        <p class="hint">Saving, restoring, imports, the last 3 snapshots and the backup file stay free forever, with no tab limit. If Pro ends, nothing you saved is deleted: snapshots made during Pro are kept for their full 90 days.</p>
       </section>
 
       <section id="h-priv-a" class="card" aria-labelledby="h-priv">
         <h2 id="h-priv">Privacy</h2>
-        <p>Your tabs stay on this computer. No account, no analytics, no servers. Tab Lifeboat only uses the tabs, tab groups, alarms, storage, right-click menu and site-icon (favicon) permissions; site icons come from Chrome's own cache, so no website is contacted. Pro's daily backup file also asks for Downloads permission, and Google Drive backup asks to use your Google account, each only when you turn it on. Drive backups go to a hidden folder in your own Google Drive; Kalpa Labs never receives them.</p>
+        <p>Your tabs stay on this computer. No account and no ads. Tab Lifeboat only uses the tabs, tab groups, alarms, storage, right-click menu and site-icon (favicon) permissions; site icons come from Chrome's own cache, so no website is contacted. Pro's daily backup file also asks for Downloads permission, and Google Drive backup asks to use your Google account, each only when you turn it on. Drive backups go to a hidden folder in your own Google Drive; Kalpa Labs never receives them.</p>
+        <h3 class="sub">Usage insights</h3>
+        <label class="check"><input id="insights-on" type="checkbox" /> Share anonymous usage counts to help us improve Tab Lifeboat</label>
+        <details class="what"><summary>Exactly what is shared</summary>
+          <p class="hint">Only when the box is ticked: which features are used (for example "saved a window", "restored", "opened one tab"), rounded counts (for example "26–50 tabs"), the Tab Lifeboat and browser version, your plan, days since install, and the country your connection comes from. Each event carries a random ID made on this computer. <b>Never</b> your tabs, web addresses, page titles, session names, searches or anything you type. Sent to Kalpa Labs' PostHog project in the EU, with IP addresses discarded. Unticking deletes anything not yet sent.</p>
+        </details>
+        <p id="insights-msg" class="hint" role="status" aria-live="polite"></p>
+        <h3 class="sub">Feedback</h3>
+        <p>Found a bug, or want a feature? A real person reads every message.</p>
+        <a class="btn-link" href="feedback.html?from=options">Send feedback</a>
       </section>
     </main>
     <script type="module" src="./main.ts"></script>

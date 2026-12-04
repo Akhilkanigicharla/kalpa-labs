@@ -10,7 +10,7 @@ export const TYPES = new Set([
   "preview-import", "import", "search", "rename", "cleanup-preview", "cleanup", "timeline", "daily-backup",
   "drive-status", "drive-connect", "drive-now", "drive-list", "drive-preview", "drive-restore", "drive-disconnect",
   "export", "preview-backup", "restore-backup", "banner-dismiss",
-  "session-get", "edit-remove-tab", "edit-move-tab", "edit-merge", "edit-undo", "export-text", "star", "save-close",
+  "session-get", "edit-remove-tab", "edit-move-tab", "edit-merge", "edit-undo", "export-text", "star", "save-close", "track", "insights-set", "feedback-send",
 ]);
 
 export interface Msg { type: string; id?: string; to?: string; text?: string; name?: string; wi?: number; ti?: number; url?: string; scope?: string; v?: number }

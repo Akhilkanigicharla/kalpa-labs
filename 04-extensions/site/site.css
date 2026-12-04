@@ -48,3 +48,9 @@ footer a{color:var(--muted);display:inline-block;min-height:44px;line-height:44p
 .card p a{display:inline-block;min-height:44px;line-height:44px;white-space:nowrap}
 @media (hover:hover) and (pointer:fine){.btn:hover{filter:brightness(1.08)}nav.top .links a:hover{color:var(--fg)}}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:active{transform:none}}
+
+/* v0.5 uninstall page */
+#bye{display:grid;gap:8px}#bye fieldset{border:0;padding:0;margin:0 0 8px;min-width:0}#bye legend{padding:0}#bye legend h2{margin:0 0 8px}
+#bye .opt{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}#bye .opt input{width:20px;height:20px;accent-color:var(--world)}
+#bye textarea,#bye input[type=email]{width:100%;box-sizing:border-box;min-height:44px;border-radius:var(--r-m);border:1px solid var(--rule);background:var(--bg);color:var(--fg);padding:10px 12px;font:inherit;font-size:16px}
+#bye .btn{justify-self:start;cursor:pointer}#thanks h2{outline:none}

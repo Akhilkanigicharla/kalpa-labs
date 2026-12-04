@@ -1,7 +1,6 @@
 // Feedback from real users (Akhil, 27 Nov 2026: "i want feedback from real humans what they need").
-// Tab Lifeboat has no server and collects nothing on its own. Everything here is opt-in: the user opens a
-// Google Form only if they click, and the uninstall form opens once when they remove the extension.
-// Akhil makes the two forms in the business Gmail and pastes their links below (empty = feature switched off).
+// v0.5 (4 Dec 2026): feedback is the extension's own page (feedback.html), sent only when the person presses Send;
+// the uninstall page is on our site. The Google Form links below stay as an optional extra (empty = off).
 
 export const FEEDBACK_FORM_URL = "";   // "Tell us what you need" form, e.g. https://forms.gle/xxxx
 export const UNINSTALL_FORM_URL = "";  // "Why did you remove Tab Lifeboat?" form
@@ -35,3 +34,17 @@ export function shouldAskRating(s: RateState, now = Date.now()): boolean {
 export function answerRating(s: RateState, a: "rate" | "later", now = Date.now()): RateState {
   return a === "rate" ? { ...s, rated: true, asks: s.asks + 1 } : { ...s, asks: s.asks + 1, snoozedAt: now };
 }
+
+// ---- v0.5: 14-day Pro trial (Akhil, 4 Dec 2026: "this is test trial, we will make it payable next week").
+export const TRIAL_DAYS = 14;
+export const trialActive = (ends: number | null, now = Date.now()) => ends !== null && now < ends;
+/** Whole days left (rounded up), 0 when over or never started. */
+export const daysLeft = (ends: number | null, now = Date.now()) => (ends !== null && ends > now ? Math.ceil((ends - now) / 864e5) : 0);
+/** "Why did you leave?" page, shown by the browser after an uninstall. Sends only if the person presses Send there. */
+export const UNINSTALL_PAGE = "https://akhilkanigicharla.github.io/kalpa-labs/uninstall.html";
+/** Launch prices from research/pro-plan-2026-11-27.md (Akhil to confirm). INR for India, USD elsewhere. */
+export const PRICES = {
+  month: { usd: "$2.99", inr: "₹149", per: "/month" },
+  year: { usd: "$19", inr: "₹999", per: "/year" },
+  lifetime: { usd: "$24", inr: "₹1,499", per: " once" },
+} as const;

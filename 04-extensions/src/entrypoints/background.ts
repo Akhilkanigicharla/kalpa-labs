@@ -1,21 +1,25 @@
 import { backupFileName, parseBackup, restorePlan, toBackup } from "../lib/backup";
 import { captureAll, restore } from "../lib/capture";
 import { DRIVE_SCOPE, type DriveDeps, DriveError, deviceName, download as driveDownload, driveFileName, list as driveList, remove as driveRemove, upload as driveUpload, gunzip, gzip, sha256, toPrune } from "../lib/drive";
-import { answerRating, formLink, RATE_DEFAULT, type RateState, STORE_REVIEW_URL, shouldAskRating, UNINSTALL_FORM_URL } from "../lib/feedback";
+import { answerRating, daysLeft, RATE_DEFAULT, type RateState, STORE_REVIEW_URL, shouldAskRating, TRIAL_DAYS, trialActive, UNINSTALL_PAGE } from "../lib/feedback";
 import { detectAndParse, sessionsOf } from "../lib/importers";
 import { changedSince, isEmpty, mergeSessions, moveTab, removeTab, tabAt, version } from "../lib/edit";
 import { exportName, toCsv, toMarkdown, toUrlList } from "../lib/export";
-import { checkMsg, errorText, fromUs } from "../lib/messages";
+import { checkMsg, errorText, fromUs, type Msg } from "../lib/messages";
+import { backoffMs, batchBody, bucket, clean, cleanFeedback, enqueue, FLUSH_AT, POSTHOG, post, type Queued } from "../lib/telemetry";
 import { countTabs, iconUrls, newId, type Session } from "../lib/model";
 import { applyEdit, deleteForever, getSession, undoEdit, LIMITS, listSessions, listTrash, pruneAuto, purgeTrash, putSession, trashSession, undeleteSession } from "../lib/store";
 import { BANNER_DAYS, type Banner, type BannerKind, backupDue, bannerSession, clock, findDuplicates, findStale, missingTabs, type OpenTab, searchTabs, staleSince, tabTimeline, upgradeNudge } from "../lib/tools";
 
 export const SNAPSHOT_MINUTES = 5;
 
-async function plan(): Promise<"free" | "pro"> {
-  const { plan } = await browser.storage.local.get("plan");
-  return plan === "pro" ? "pro" : "free";
+/** v0.5: "pro" when a licence is stored OR the 14-day Pro trial is running. planInfo says which. */
+async function planInfo(now = Date.now()): Promise<{ kind: "free" | "trial" | "pro"; trialEnds: number | null }> {
+  const { plan, trialEnds } = await browser.storage.local.get(["plan", "trialEnds"]);
+  const ends = num(trialEnds);
+  return { kind: plan === "pro" ? "pro" : trialActive(ends, now) ? "trial" : "free", trialEnds: ends };
 }
+async function plan(): Promise<"free" | "pro"> { return (await planInfo()).kind === "free" ? "free" : "pro"; }
 
 /** Storage can hold anything (an old version, a bad write): read numbers through this, never trust the type. */
 const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : null);
@@ -25,7 +29,7 @@ async function snapshot() {
   const empty = countTabs(s).tabs === 0;
   if (!empty) {
     await putSession(s);
-    await pruneAuto(await plan(), Date.now(), await keepIds());
+    await pruneAuto(await plan(), Date.now(), await keepIds(), (await planInfo()).trialEnds ?? 0);
     await browser.storage.local.set({ lastSnapshot: s.createdAt }); // shown in the popup: proof backups happen
   }
   await browser.storage.local.set({ lastAutoRun: Date.now() });   // ran fine (even with nothing to save): clears the stale warning
@@ -233,6 +237,95 @@ const driveOnce = (force: boolean, interactive = false) => {
 };
 const driveMsg = (e: unknown) => (e instanceof DriveError ? e.message : "Google Drive isn't reachable right now. Try again in a minute.");
 
+// ---- v0.5 usage insights (opt-in) and the Pro trial. Rules in lib/telemetry.ts; nothing leaves the computer unless
+// the user said yes. Before they answer, events wait here on this computer; "No thanks" deletes them.
+type Insights = { insights?: "yes" | "no"; tid?: string; tq?: Queued[]; tfails?: number; tnext?: number; lastActiveDay?: string };
+async function track(event: string, raw: Record<string, unknown> = {}, now = Date.now()) {
+  try {
+    const props = clean(event, raw); if (!props) return;
+    const st = (await browser.storage.local.get(["insights", "tq"])) as Insights;
+    if (st.insights === "no") return;
+    const q = enqueue(st.tq ?? [], { event, at: now, props }, now);
+    await browser.storage.local.set({ tq: q });
+    if (st.insights === "yes" && q.length >= FLUSH_AT) void flush();
+  } catch { /* insights must never break the extension */ }
+}
+let flushing = false;
+async function flush(force = false, now = Date.now()): Promise<boolean> {
+  if (flushing) return false; flushing = true;
+  try {
+    const st = (await browser.storage.local.get(["insights", "tid", "tq", "tfails", "tnext"])) as Insights;
+    if (st.insights !== "yes" || !st.tq?.length) return false;
+    if (!force && (st.tnext ?? 0) > now) return false;
+    const id = st.tid ?? crypto.randomUUID(); if (!st.tid) await browser.storage.local.set({ tid: id });
+    const sent = st.tq.slice(0, 100);
+    const ok = await post(batchBody(sent, id, { v: browser.runtime.getManifest().version, browser: browserFamily() }));
+    if (ok) {
+      const left = ((await browser.storage.local.get("tq")) as Insights).tq ?? [];
+      await browser.storage.local.set({ tq: left.filter((x) => !sent.some((y) => y.at === x.at && y.event === x.event)), tfails: 0, tnext: 0 });
+    } else { const f = (st.tfails ?? 0) + 1; await browser.storage.local.set({ tfails: f, tnext: now + backoffMs(f) }); }
+    return ok;
+  } catch { return false; } finally { flushing = false; }
+}
+function browserFamily(): string {
+  const brands = (navigator as Navigator & { userAgentData?: { brands?: { brand: string }[] } }).userAgentData?.brands?.map((b) => b.brand).join(" ") ?? navigator.userAgent;
+  return /Edg/i.test(brands) ? "edge" : /Opera|OPR/i.test(brands) ? "opera" : /Brave/i.test(brands) ? "brave" : /Firefox/i.test(navigator.userAgent) ? "firefox" : /Chrom/i.test(brands) ? "chrome" : "other";
+}
+/** Once a day (if insights are on): how big the user's library is, in buckets. Gives active users and retention. */
+async function activeDay(now = Date.now()) {
+  const day = new Date(now).toISOString().slice(0, 10);
+  const st = (await browser.storage.local.get(["lastActiveDay", "installedAt"])) as Insights & { installedAt?: number };
+  if (st.lastActiveDay === day) return;
+  await browser.storage.local.set({ lastActiveDay: day });
+  const all = await listSessions(); const p = await planInfo(now);
+  await track("active_day", { sessions: all.length, tabs: all.reduce((a, x) => a + countTabs(x).tabs, 0), starred: all.filter((x) => x.starred).length,
+    days: st.installedAt ? Math.floor((now - st.installedAt) / 864e5) : 0, plan: p.kind, trial_left: daysLeft(p.trialEnds, now) }, now);
+}
+/** Starts the 14-day Pro trial once per computer (new installs and everyone updating to 0.5). A licence skips it. */
+async function startTrial(now = Date.now()) {
+  const { trialEnds, plan: lic } = await browser.storage.local.get(["trialEnds", "plan"]);
+  if (num(trialEnds) !== null || lic === "pro") return;
+  await browser.storage.local.set({ trialEnds: now + TRIAL_DAYS * 864e5 });
+  await track("trial_started", { days: TRIAL_DAYS }, now);
+}
+/** v0.5: what each handled message means as a usage event (only names and buckets, see lib/telemetry.ts). */
+function usageOf(msg: Msg, r: Record<string, unknown>): [string, Record<string, unknown>] | null {
+  if (r.ok !== true) return null;
+  const c = (r.counts ?? {}) as Record<string, unknown>;
+  switch (msg.type) {
+    case "save": return ["saved", { scope: msg.scope ?? "all", where: "popup", ...c }];
+    case "save-close": return ["saved_closed", { scope: msg.scope ?? "all", tabs: c.tabs, closed: r.closed }];
+    case "restore": return ["restored", { scope: msg.scope === "here" ? "here" : "new", where: "popup", tabs: r.tabs, ok: true }];
+    case "star": return ["starred", { ok: r.starred }];
+    case "rename": return ["renamed", {}];
+    case "delete": return ["deleted", { where: "popup" }];
+    case "undelete": return ["undo", {}];
+    case "import": { const f = String(r.format ?? "").toLowerCase().replace(/[^a-z]/g, "");
+      return ["imported", { format: ["onetab", "sessionbuddy", "toby", "pocket", "edge", "bookmarks", "tablifeboat", "csv", "url"].find((k) => f.includes(k))?.replace(/^url$/, "urls") ?? "unknown", tabs: r.tabs, sessions: r.sessions }]; }
+    case "export": return ["exported", { kind: "json" }];
+    case "export-text": return ["exported", { kind: msg.name === "csv" ? "csv" : msg.name === "md" ? "md" : "txt" }];
+    case "restore-backup": return ["backup_restored", { sessions: r.sessions }];
+    case "edit-remove-tab": case "edit-move-tab": case "edit-merge": return ["edited", {}];
+    case "cleanup": return ["pro_feature", { feature: "cleanup" }];
+    case "timeline": return ["pro_feature", { feature: "timeline" }];
+    case "daily-backup": return msg.name === "on" ? ["pro_feature", { feature: "daily_file" }] : null;
+    case "drive-now": case "drive-connect": return ["pro_feature", { feature: "drive" }];
+    default: return null;
+  }
+}
+
+/** Uninstall page: version and days used, plus the anonymous id only for people who said yes to insights. */
+async function setUninstall() {
+  try {
+    const { insights, tid, installedAt } = (await browser.storage.local.get(["insights", "tid", "installedAt"])) as Insights & { installedAt?: number };
+    const u = new URL(UNINSTALL_PAGE);
+    u.searchParams.set("v", browser.runtime.getManifest().version);
+    if (num(installedAt) !== null) u.searchParams.set("d", String(Math.floor((Date.now() - (installedAt as number)) / 864e5)));
+    if (insights === "yes" && tid) u.searchParams.set("i", tid);
+    await browser.runtime.setUninstallURL(u.toString());
+  } catch { /* not supported or offline: nothing to do */ }
+}
+
 export default defineBackground(() => {
   // ask the browser not to evict our IndexedDB under disk pressure (OneTab users lost data this way)
   void (globalThis.navigator?.storage?.persist?.() ?? Promise.resolve(false));
@@ -251,13 +344,25 @@ export default defineBackground(() => {
   browser.commands.onCommand.addListener((cmd, tab) => { if (cmd === "save-all" || cmd === "save-window") void quickSave(cmd === "save-all" ? "all" : "window", tab?.windowId); });   // checks at most once a minute while the browser is in use
   void ensureAlarms().catch(() => {}); healthSoon();
   // Feedback (27 Nov 2026): the uninstall form opens once, only when the user removes Tab Lifeboat; off until Akhil sets the link.
-  const bye = formLink(UNINSTALL_FORM_URL); if (bye) void browser.runtime.setUninstallURL(bye).catch(() => {});
+  // v0.5: a short "why did you leave?" page on our site (sends only if the person presses Send there)
+  void setUninstall();
+  browser.runtime.onInstalled.addListener((d) => {
+    void (async () => {
+      if (d.reason === "install") { await browser.storage.local.set({ installedAt: Date.now() }); await track("installed"); }
+      else if (d.reason === "update") { const { installedAt } = await browser.storage.local.get("installedAt"); if (num(installedAt) === null) await browser.storage.local.set({ installedAt: Date.now() }); await track("updated"); }
+      if (d.reason === "install" || d.reason === "update") await startTrial();
+      await setUninstall();
+    })();
+  });
+  browser.runtime.onInstalled.addListener(() => browser.alarms.create("insights", { periodInMinutes: 60 }));
+  browser.runtime.onStartup.addListener(() => { browser.alarms.create("insights", { periodInMinutes: 60 }); void activeDay(); void flush(); });
   browser.runtime.onStartup.addListener(() => browser.alarms.create("snapshot", { periodInMinutes: SNAPSHOT_MINUTES }));
   browser.runtime.onInstalled.addListener(() => browser.alarms.create("daily-backup", { periodInMinutes: 60 }));
   browser.runtime.onStartup.addListener(() => browser.alarms.create("daily-backup", { periodInMinutes: 60 }));
   browser.runtime.onInstalled.addListener(() => browser.alarms.create("drive-backup", { periodInMinutes: 60 }));
   browser.runtime.onStartup.addListener(() => browser.alarms.create("drive-backup", { periodInMinutes: 60 }));
   browser.alarms.onAlarm.addListener((a) => {
+    if (a.name === "insights") { void activeDay().then(() => flush()); void setUninstall(); }
     if (a.name === "snapshot") void snapshot().catch((e) => plainError(e));   // a failed run leaves lastAutoRun old, so the warning shows; disk full says so
     else healthSoon();
     if (a.name === "daily-backup") { void dailyBackup(); void purgeTrash(); }
@@ -281,6 +386,31 @@ export default defineBackground(() => {
           const on = !s.starred; const next: Session = { ...s, starred: on || undefined, ...(on && s.kind === "auto" ? { kind: "manual" as const } : {}) };
           if (!on) delete next.starred;
           await putSession(next); return { ok: true, starred: on };
+        }
+        case "track": {   // events from our pages (popup opened, one tab opened, upgrade clicked…), checked in lib/telemetry.ts
+          let props: Record<string, unknown> = {}; try { props = JSON.parse(msg.text ?? "{}"); } catch { /* ignore bad props */ }
+          await track(msg.name ?? "", props && typeof props === "object" ? props : {}); return { ok: true };
+        }
+        case "insights-set": {
+          const yes = msg.name === "yes";
+          await browser.storage.local.set(yes ? { insights: "yes" } as Insights : { insights: "no", tq: [] } as Insights);
+          if (yes) { await track("insights_answered", { ok: true }); await activeDay(); void flush(true); await setUninstall(); } else await setUninstall();
+          return { ok: true, insights: yes ? "yes" : "no" };
+        }
+        case "feedback-send": {   // the feedback page: sent because the person pressed Send (no insights consent needed)
+          let raw: Record<string, unknown> = {}; try { raw = JSON.parse(msg.text ?? "{}"); } catch { return { ok: false, error: "Something went wrong. Nothing was sent." }; }
+          const f = cleanFeedback(raw); if (!f.ok) return f;
+          const now = Date.now(); const { fbTimes } = await browser.storage.local.get("fbTimes");
+          const recent = (Array.isArray(fbTimes) ? fbTimes : []).filter((t) => typeof t === "number" && now - t < 3600e3);
+          if (recent.length >= 5) return { ok: false, error: "Thanks, we've got several messages from you this hour. Please try again later." };
+          const all = await listSessions(); const p = await planInfo(now);
+          const { tid, installedAt } = (await browser.storage.local.get(["tid", "installedAt"])) as Insights & { installedAt?: number };
+          const tech = raw.tech === true ? { sessions: bucket(all.length), tabs: bucket(all.reduce((a, x) => a + countTabs(x).tabs, 0)), plan: p.kind,
+            days_used: num(installedAt) !== null ? Math.floor((now - (installedAt as number)) / 864e5) : null, browser_family: browserFamily(), ua: navigator.userAgent.slice(0, 200) } : {};
+          const ok = await post({ api_key: POSTHOG.key, batch: [{ event: "tl_feedback", timestamp: new Date(now).toISOString(),
+            properties: { distinct_id: tid ?? `fb-${crypto.randomUUID()}`, $process_person_profile: !!tid, app_version: browser.runtime.getManifest().version, ...f.value, ...tech } }] });
+          if (!ok) return { ok: false, error: "Couldn't send right now (no connection?). Your message is still here; try again in a minute." };
+          await browser.storage.local.set({ fbTimes: [...recent, now] }); return { ok: true };
         }
         case "snapshot": return { ok: true, session: await snapshot() };
         case "session-get": {
@@ -313,7 +443,7 @@ export default defineBackground(() => {
           await undoEdit(e.prev, e.trashed); return { ok: true };
         }
         case "banner-dismiss": await browser.storage.local.set({ banner: null }); return { ok: true };
-        case "status": { const stale = await health(); const { lastSnapshot, lastFileAt, lastBackupAt } = await browser.storage.local.get(["lastSnapshot", "lastFileAt", "lastBackupAt"]); const files = [lastFileAt, lastBackupAt].filter((x): x is number => typeof x === "number"); return { ok: true, stale, banner: await bannerInfo(), lastSnapshot: num(lastSnapshot), lastFileAt: files.length ? Math.max(...files) : null, sessions: (await listSessions()).length, persisted: (await globalThis.navigator?.storage?.persisted?.()) ?? false, plan: await plan(), every: SNAPSHOT_MINUTES, limits: LIMITS }; }
+        case "status": { const stale = await health(); const { lastSnapshot, lastFileAt, lastBackupAt } = await browser.storage.local.get(["lastSnapshot", "lastFileAt", "lastBackupAt"]); const files = [lastFileAt, lastBackupAt].filter((x): x is number => typeof x === "number"); return { ok: true, stale, banner: await bannerInfo(), lastSnapshot: num(lastSnapshot), lastFileAt: files.length ? Math.max(...files) : null, sessions: (await listSessions()).length, persisted: (await globalThis.navigator?.storage?.persisted?.()) ?? false, plan: await plan(), planKind: (await planInfo()).kind, trialEnds: (await planInfo()).trialEnds, insights: ((await browser.storage.local.get("insights")) as Insights).insights ?? null, every: SNAPSHOT_MINUTES, limits: LIMITS }; }
         case "list": return { ok: true, sessions: (await listSessions()).map(row).sort((a, b) => Number(b.starred) - Number(a.starred)) };
         case "restore": {
           const s = await getSession(msg.id ?? ""); if (!s) return { ok: false, error: "That session is gone." };
@@ -345,7 +475,7 @@ export default defineBackground(() => {
           const { lastNudge } = await browser.storage.local.get("lastNudge"); const now = Date.now();
           const nudge = upgradeNudge({ plan: await plan(), importedTabs: p.tabs, lastNudge: (lastNudge as number) ?? null, now });
           if (nudge) await browser.storage.local.set({ lastNudge: now });
-          return { ok: true, id: p.session.id, tabs: p.tabs, groups: p.groups, nudge };
+          return { ok: true, id: p.session.id, tabs: p.tabs, groups: p.groups, nudge, format: p.format, sessions: sessionsOf(p).length };
         }
         case "export-text": {   // v0.3: Markdown / URL list / CSV of one session or all, built here, downloaded by the page
           const all = await listSessions(); const pick = msg.id ? all.filter((x) => x.id === msg.id) : all;
@@ -399,7 +529,7 @@ export default defineBackground(() => {
         case "restore-backup": { const p = parseBackup(msg.text ?? ""); await restoreAll(p.sessions); return { ok: true, sessions: p.sessions.length, tabs: p.tabs }; }
         default: return { ok: false, error: "unknown message" };
       }
-    })().then(reply, (e) => reply({ ok: false, error: plainError(e) }));
+    })().then((r) => { const u = usageOf(msg, (r ?? {}) as Record<string, unknown>); if (u) void track(u[0], u[1]); reply(r); }, (e) => reply({ ok: false, error: plainError(e) }));
     return true; // async reply
   });
 });

@@ -64,3 +64,17 @@ h3.sub { margin: 16px 0 4px; font: 400 18px/1.2 var(--f-display); }
 section[id] { scroll-margin-top: 56px; }
 #sessions .sess-list { margin-top: 8px; }
 #sessions .sess-body .tabs { max-height: 480px; }
+
+/* v0.5: Pro trial + launch prices, insights, feedback link */
+.trial-state { font-weight: 600; color: var(--fg); }
+.prices-grid { list-style: none; padding: 0; max-height: none; overflow: visible; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+@media (max-width: 560px) { .prices-grid { grid-template-columns: 1fr; } }
+.price { display: grid; gap: 6px; align-content: start; padding: 12px; border-radius: 14px; border: 1px solid var(--rule); background: var(--panel); }
+.price.best { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.price b { font: 600 14px var(--f-body); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.save { font: 600 11px var(--f-body); font-style: normal; color: var(--accent-fg); background: var(--accent); border-radius: 999px; padding: 1px 8px; }
+.amt { font: 400 24px/1.1 var(--f-display); }
+.price button { width: 100%; }
+.what summary { min-height: 44px; display: flex; align-items: center; font-weight: 600; color: var(--accent); cursor: pointer; }
+.btn-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--accent); color: var(--accent-fg); font: 600 14px var(--f-body); text-decoration: none; }
+.btn-link:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }

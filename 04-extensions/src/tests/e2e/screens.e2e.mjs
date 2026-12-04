@@ -119,5 +119,49 @@ try {
   check(left.some((u) => u.endsWith("/options.html#sessions")), "Save & close: the saved list opens so the tabs are one tap away");
   const back = await msg({ type: "restore", id: sc.id, scope: "here" });
   check(back.ok && back.tabs >= 2, `Save & close: Reopen brings them back (${back.tabs})`);
+  // ---- v0.5: Pro trial, opt-in insights (nothing sent before yes, never a URL), feedback page, launch prices
+  const posted = [];
+  await ctx.route("https://eu.i.posthog.com/**", async (route) => { posted.push(route.request().postData() || ""); await route.fulfill({ status: 200, body: '{"status":"Ok"}', contentType: "application/json" }); });
+  const st5 = await msg({ type: "status" });
+  check(st5.planKind === "trial" && st5.trialEnds - Date.now() > 13 * 864e5, `Pro trial is on after install (${st5.planKind}, ${Math.round((st5.trialEnds - Date.now()) / 864e5)} days)`);
+  await pg.goto(`chrome-extension://${id}/popup.html`); await pg.waitForSelector("#list:not([aria-busy]) li"); await pg.waitForTimeout(400);
+  check(await pg.locator("#insights").isVisible() && /Pro trial · 1[34] days left/.test((await pg.textContent("#trial")) || ""), "popup asks about insights once and shows the trial");
+  for (const scheme of ["light", "dark"]) { await pg.emulateMedia({ colorScheme: scheme }); await pg.waitForTimeout(150); await pg.screenshot({ path: path.join(out, `popup-ask-${scheme}.png`), fullPage: true }); }
+  await pg.emulateMedia({ colorScheme: "light" });
+  const queued = await pg.evaluate(() => chrome.storage.local.get("tq"));
+  check(posted.length === 0 && (queued.tq ?? []).length > 0, `before an answer nothing is sent; ${(queued.tq ?? []).length} counts wait on this computer`);
+  check(!/https?:|127\.0\.0\.1|example\.com|Chrome update|Research/.test(JSON.stringify(queued.tq)), "waiting counts hold no address, title or session name");
+  await pg.click("#insights-yes"); await pg.waitForTimeout(1200);
+  const body = posted.join("\n");
+  check(posted.length >= 1 && body.includes('"tl_popup_opened"') && body.includes("phc_"), `after "Yes, share" the counts are sent (${posted.length} request, ${(body.match(/"event"/g) || []).length} events)`);
+  check(!/127\.0\.0\.1|example\.com|Before the Chrome update|Research page/.test(body), "what was sent holds no address, title or session name");
+  // feedback page: 390 px light + dark, validation, send, thank-you
+  const fb = await ctx.newPage(); await fb.setViewportSize({ width: 390, height: 900 });
+  for (const scheme of ["light", "dark"]) {
+    await fb.emulateMedia({ colorScheme: scheme }); await fb.goto(`chrome-extension://${id}/feedback.html?from=popup`); await fb.evaluate(() => document.fonts.ready); await fb.waitForTimeout(250);
+    const r = await fb.evaluate(`(${LAYOUT})()`);
+    check(r.scrollW <= r.vw && !r.bad.length && !r.small.length, `feedback ${scheme}: fits 390 px, taps ≥ 44 px ${r.bad.join(",")} ${r.small.join(",")}`);
+    await fb.screenshot({ path: path.join(out, `feedback-${scheme}.png`), fullPage: true });
+  }
+  await fb.emulateMedia({ colorScheme: "light" });
+  const fbBefore = posted.length;
+  await fb.click("#send"); check(/few words/.test((await fb.textContent("#msg")) || "") && posted.length === fbBefore, "empty feedback is stopped with a plain message");
+  await fb.fill("#email", "not-an-email"); await fb.fill("#text", "Restore is great but I want folders 📁 తెలుగు");
+  await fb.click("#send"); check(/email/.test((await fb.textContent("#msg")) || ""), "a broken email is caught before sending");
+  await fb.fill("#email", "tester@example.org"); await fb.click("label:has(input[name=rating][value='5'])"); await fb.click("#send");
+  await fb.locator("#done").waitFor({ timeout: 10_000 });
+  const sentFb = posted.slice(fbBefore).join("\n");
+  check(sentFb.includes('"tl_feedback"') && sentFb.includes("folders") && sentFb.includes('"rating":5') && !/Research page|127\.0\.0\.1/.test(sentFb), "feedback is sent with the message and rating, never the tabs");
+  check(await fb.locator("#rate").isVisible(), "a happy rating offers the store review");
+  await fb.close();
+  // settings: trial text, prices, insights box ticked
+  await pg.setViewportSize({ width: 390, height: 900 }); await pg.goto(`chrome-extension://${id}/options.html#pro`); await pg.waitForTimeout(700);
+  check(/trial is on: 1[34] days left/.test((await pg.textContent("#trial-state")) || "") && (await pg.locator(".amt").count()) === 3 && await pg.isChecked("#insights-on"), "settings show the trial, three prices and the insights box ticked");
+  await pg.click("button.buy[data-bill=year]"); await pg.waitForTimeout(800);
+  check(/Checkout opens/.test((await pg.textContent("#buy-msg")) || ""), "Choose yearly explains checkout opens next update");
+  await pg.locator("#pro").screenshot({ path: path.join(out, "options-pro-light.png") });
+  await pg.uncheck("#insights-on"); await pg.waitForTimeout(400);
+  const off = await pg.evaluate(() => chrome.storage.local.get(["insights", "tq"]));
+  check(off.insights === "no" && !(off.tq ?? []).length, "unticking stops insights and deletes anything waiting");
 } finally { await ctx.close(); server.close(); }
 console.log(failed ? "SCREENS FAILED" : `SCREENS PASSED → ${out}`); process.exit(failed ? 1 : 0);

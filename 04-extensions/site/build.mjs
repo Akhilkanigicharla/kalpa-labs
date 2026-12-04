@@ -21,6 +21,8 @@ fs.mkdirSync(path.join(dist, "shots"));
 for (const f of ["screenshot-2-proof-light.png", "screenshot-2-proof-dark.png"]) fs.copyFileSync(path.join(here, "..", "store", f), path.join(dist, "shots", f));
 fs.copyFileSync(path.join(here, "site.css"), path.join(dist, "site.css"));
 fs.copyFileSync(path.join(here, "404.html"), path.join(dist, "404.html")); // GitHub Pages serves this for unknown paths
+// v0.5: the page Chrome opens after someone removes the extension (noindex, not in the sitemap)
+for (const f of ["uninstall.html", "uninstall.js"]) fs.copyFileSync(path.join(here, f), path.join(dist, f));
 
 const pages = { index: "Home", privacy: "Privacy", terms: "Terms & refunds" };
 // pages built the same way but not in the top bar (linked from the home page and footer)
@@ -72,5 +74,5 @@ fs.copyFileSync(path.join(here, "og.png"), path.join(dist, "og.png"));
 fs.writeFileSync(path.join(dist, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 const day = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...Object.keys(pages), ...Object.keys(extra)].map((p) => `  <url><loc>${urlOf(p)}</loc><lastmod>${day}</lastmod></url>`).join("\n")}\n</urlset>\n`);
-fs.writeFileSync(path.join(dist, "llms.txt"), `# Tab Lifeboat\n\n> A Chrome extension by Kalpa Labs (Hyderabad, India) that saves all your tabs and tab groups in one click and keeps automatic snapshots on your own computer, so a crash, an update or a reinstall never wipes them. No account; nothing leaves your computer on the free plan.\n\n- Status: not yet on the Chrome Web Store.\n\n## Pages\n\n${Object.entries(pages).map(([p, l]) => `- [${l}](${urlOf(p)})`).join("\n")}\n`);
+fs.writeFileSync(path.join(dist, "llms.txt"), `# Tab Lifeboat\n\n> A Chrome extension by Kalpa Labs (Hyderabad, India) that saves all your tabs and tab groups in one click and keeps automatic snapshots on your own computer, so a crash, an update or a reinstall never wipes them. No account; your tabs never leave your computer (usage counts are optional and anonymous).\n\n- Status: not yet on the Chrome Web Store.\n\n## Pages\n\n${Object.entries(pages).map(([p, l]) => `- [${l}](${urlOf(p)})`).join("\n")}\n`);
 console.log(`site built → ${dist}${email ? "" : " (no CONTACT_EMAIL yet: preview only)"}`);

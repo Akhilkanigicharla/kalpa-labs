@@ -18,6 +18,9 @@ export interface ListOpts {
   extra?: (row: Row) => HTMLButtonElement[];
   /** how many tabs to draw before "Show all" */
   pageSize?: number;
+  /** v0.5 usage insights (opt-in, see lib/telemetry.ts): which page the list is on, and the sender */
+  where?: "popup" | "options";
+  track?: (event: string, props?: Record<string, unknown>) => void;
 }
 
 const n = (x: number) => x.toLocaleString("en-IN");
@@ -84,6 +87,7 @@ function sessionRow(r: Row, o: ListOpts): HTMLLIElement {
   let loaded = false;
   toggle.onclick = async () => {
     const show = body.hidden; body.hidden = !show; toggle.setAttribute("aria-expanded", String(show)); li.classList.toggle("open", show);
+    if (show) o.track?.("session_opened", { where: o.where, tabs: r.tabs });
     if (show && !loaded) { loaded = true; await fillBody(body, r, o, status, name); }
   };
   return li;
@@ -105,7 +109,7 @@ async function fillBody(body: HTMLElement, r: Row, o: ListOpts, status: HTMLElem
   const copy = button("Copy links", "", `Copy every link in ${r.name}`);
   copy.onclick = async () => {
     const lines = s.windows.flatMap((w) => w.tabs.map((t) => `${t.url} | ${t.title}`)).join("\n");
-    try { await navigator.clipboard.writeText(lines); status.textContent = `Copied ${plural(countOf(s), "link")}. Paste into notes, email or another tab saver.`; }
+    try { await navigator.clipboard.writeText(lines); o.track?.("copied_links", { tabs: countOf(s) }); status.textContent = `Copied ${plural(countOf(s), "link")}. Paste into notes, email or another tab saver.`; }
     catch { status.textContent = "Could not copy. Use Export in Backups and settings."; }
   };
   const ren = button("Rename", "", `Rename ${r.name}`);
@@ -132,7 +136,7 @@ async function fillBody(body: HTMLElement, r: Row, o: ListOpts, status: HTMLElem
           if (gr) { const h = el("li", "grp"); const dot = el("span", "dot"); dot.style.background = GROUP_COLOR[gr.color] ?? GROUP_COLOR.grey!; h.append(dot, document.createTextNode(gr.title || "Unnamed group")); list.append(h); }
         }
         lastGroup = t.groupKey;
-        list.append(tabItem(t.url, t.title, !!t.pinned, !!t.groupKey)); drawn++;
+        list.append(tabItem(t.url, t.title, !!t.pinned, !!t.groupKey, () => o.track?.("tab_opened", { where: o.where }))); drawn++;
       }
     });
     if (drawn < total) { const more = button(`Show all ${n(total)} tabs`, "link more"); more.onclick = () => draw(CAPS.tabs); const li = el("li"); li.append(more); list.append(li); }
@@ -141,7 +145,7 @@ async function fillBody(body: HTMLElement, r: Row, o: ListOpts, status: HTMLElem
   body.append(list);
 }
 
-function tabItem(url: string, title: string, pinned: boolean, grouped: boolean): HTMLLIElement {
+function tabItem(url: string, title: string, pinned: boolean, grouped: boolean, opened?: () => void): HTMLLIElement {
   const li = el("li", grouped ? "in-grp" : "");
   const ok = restorable(url);
   const b = button("", "tab", ok ? `Open ${title || url}` : `${title || url} (can't be reopened)`);
@@ -149,7 +153,7 @@ function tabItem(url: string, title: string, pinned: boolean, grouped: boolean):
   const text = el("span", "tab-text");
   text.append(el("span", "tab-title", title || url), el("span", "tab-host", `${hostOf(url) || url.slice(0, 60)}${pinned ? " · pinned" : ""}`));
   b.append(favicon(url), text);
-  b.onclick = () => void browser.tabs.create({ url, active: true });
+  b.onclick = () => { opened?.(); void browser.tabs.create({ url, active: true }); };
   li.append(b);
   return li;
 }

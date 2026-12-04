@@ -362,9 +362,8 @@
       if (pts.length > 1) s.appendChild(sv('polyline', { points: pts.map(function (p) { return p.join(','); }).join(' '), class: cls }));
       pts.forEach(function (p) { s.appendChild(sv('circle', { cx: p[0], cy: p[1], r: 4.5, class: dot })); });
     }
-    if (kit.target) {   // the score to aim for, as a dashed line with its number
+    if (kit.target) {   // the score to aim for, as a dashed line (named in the key below the chart)
       s.appendChild(sv('line', { x1: P.l, x2: W - P.r, y1: y(kit.target), y2: y(kit.target), class: 'tgt' }));
-      var tg = sv('text', { x: W - P.r, y: y(kit.target) - 5, 'text-anchor': 'end', class: 'ax tg' }); tg.textContent = t('k_target', { p: kit.target }); s.appendChild(tg);
     }
     line('acc', 'l2', 'd2'); line('score', 'l1', 'd1');
     var one = rows[0].m.date === last.m.date;   // all on one day: one label in the middle, not the same date twice
@@ -373,7 +372,7 @@
     });
     var hasAcc = rows.some(function (r) { return r.acc != null; });
     return h('section', { class: 'card chart' }, [h('div', { class: 'h' }, [h('h3', { text: t('chart_title') })]), s,
-      h('div', { class: 'key' }, [h('span', {}, [h('i'), t('k_score')]), hasAcc ? h('span', {}, [h('i', { class: 'k2' }), t('k_acc')]) : null]),
+      h('div', { class: 'key' }, [h('span', {}, [h('i'), t('k_score')]), hasAcc ? h('span', {}, [h('i', { class: 'k2' }), t('k_acc')]) : null, kit.target ? h('span', {}, [h('i', { class: 'k3' }), t('k_target', { p: kit.target })]) : null]),
       n === 1 ? h('p', { class: 'muted small', text: t('chart_one') }) : null]);
   }
   function mocks() {

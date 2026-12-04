@@ -259,5 +259,6 @@ input[type=date],input[type=time]{min-height:52px}
 .field select{min-height:48px;padding:0 12px;border-radius:var(--r-m);border:1.5px solid var(--rule);background:var(--panel);color:inherit;font:inherit}
 .btn.know{justify-content:flex-start;text-align:left;gap:10px;height:auto;min-height:52px;padding-top:10px;padding-bottom:10px;white-space:normal}
 .btn.know span{flex:1}.btn.know .go{flex:none;width:18px;height:18px;transform:rotate(-90deg);opacity:.7}
-.chart .tgt{stroke:var(--warn);stroke-width:1.5;stroke-dasharray:5 4}.chart .tg{fill:var(--warn);font-weight:700}
+.chart .tgt{stroke:var(--warn);stroke-width:1.5;stroke-dasharray:5 4}
+.key i.k3{height:0;background:none;border-top:2px dashed var(--warn);border-radius:0}
 .h .num{white-space:nowrap;flex:none}

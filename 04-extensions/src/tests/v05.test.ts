@@ -98,3 +98,22 @@ describe("trial snapshots survive the end of the trial", () => {
     expect(ids).not.toContain("ancient");
   });
 });
+
+describe("v0.5.1 history: thinned, and no copy when nothing changed", () => {
+  it("keeps all of the last 2 hours, one per hour for 2 days, one per day to 90 days", async () => {
+    const { thinHistory } = await import("../lib/store");
+    const min = 60e3, now = 1_000 * 864e5;
+    const autos = Array.from({ length: 288 * 100 }, (_, i) => ({ id: `a${i}`, createdAt: now - i * 5 * min }));   // 100 days, every 5 min
+    const keep = thinHistory(autos, now);
+    expect(keep.size).toBeGreaterThan(24 + 40); expect(keep.size).toBeLessThan(24 + 49 + 91);
+    expect(keep.has("a0") && keep.has("a24")).toBe(true);            // newest and 2 hours old
+    expect(autos.filter((a) => keep.has(a.id)).every((a) => now - a.createdAt <= 90 * 864e5)).toBe(true);
+  });
+  it("fingerprint ignores titles but sees addresses, pins and groups", async () => {
+    const { fingerprint } = await import("../lib/model");
+    const w = (title: string, pinned = false, color = "blue") => ({ windows: [{ tabs: [{ url: "https://a.test", title, pinned, groupKey: "g" }], groups: [{ key: "g", title: "G", color: color as "blue", collapsed: false }] }] });
+    expect(fingerprint(w("Loading…"))).toBe(fingerprint(w("Inbox (3)")));
+    expect(fingerprint(w("x"))).not.toBe(fingerprint(w("x", true)));
+    expect(fingerprint(w("x"))).not.toBe(fingerprint(w("x", false, "red")));
+  });
+});

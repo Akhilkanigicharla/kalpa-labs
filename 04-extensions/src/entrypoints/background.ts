@@ -7,7 +7,7 @@ import { changedSince, isEmpty, mergeSessions, moveTab, removeTab, tabAt, versio
 import { exportName, toCsv, toMarkdown, toUrlList } from "../lib/export";
 import { checkMsg, errorText, fromUs, type Msg } from "../lib/messages";
 import { backoffMs, batchBody, bucket, clean, cleanFeedback, enqueue, FLUSH_AT, POSTHOG, post, type Queued } from "../lib/telemetry";
-import { countTabs, iconUrls, newId, type Session } from "../lib/model";
+import { CAPS, clip, countTabs, fingerprint, iconUrls, newId, type Session } from "../lib/model";
 import { applyEdit, deleteForever, getSession, undoEdit, LIMITS, listSessions, listTrash, pruneAuto, purgeTrash, putSession, trashSession, undeleteSession } from "../lib/store";
 import { BANNER_DAYS, type Banner, type BannerKind, backupDue, bannerSession, clock, findDuplicates, findStale, missingTabs, type OpenTab, searchTabs, staleSince, tabTimeline, upgradeNudge } from "../lib/tools";
 
@@ -27,8 +27,14 @@ const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : n
 async function snapshot() {
   const s = await captureAll(browser, "auto");
   const empty = countTabs(s).tabs === 0;
+  // v0.5.1: nothing changed since the last snapshot (same tabs, pins, groups) → don't store a copy; it's still protected
+  const fp = fingerprint(s); const { lastSnapFp } = await browser.storage.local.get("lastSnapFp");
+  const prev = lastSnapFp && typeof lastSnapFp === "object" ? (lastSnapFp as { id?: unknown; fp?: unknown }) : null;
+  if (!empty && prev?.fp === fp && typeof prev.id === "string" && (await getSession(prev.id))) {
+    await browser.storage.local.set({ lastSnapshot: Date.now(), lastAutoRun: Date.now() }); await setBadge(null); return null;
+  }
   if (!empty) {
-    await putSession(s);
+    await putSession(s); await browser.storage.local.set({ lastSnapFp: { id: s.id, fp } });
     await pruneAuto(await plan(), Date.now(), await keepIds(), (await planInfo()).trialEnds ?? 0);
     await browser.storage.local.set({ lastSnapshot: s.createdAt }); // shown in the popup: proof backups happen
   }
@@ -147,10 +153,11 @@ async function closeSaved(only?: { windowId: number; selected?: boolean }): Prom
 }
 let lastQuickSave = 0;
 /** Menu and shortcut saves: ignored if repeated within 2 s; result shown on the icon (text, not colour alone). */
-async function quickSave(scope: Scope, windowId?: number) {
+async function quickSave(scope: Scope, windowId?: number, where: "menu" | "shortcut" = "menu") {
   const now = Date.now(); if (now - lastQuickSave < 2000) return; lastQuickSave = now;
   try {
     const { counts } = await saveScoped(scope, undefined, windowId);
+    void track("saved", { scope, where, ...counts });
     await browser.action.setBadgeText({ text: "✓" }); await browser.action.setBadgeBackgroundColor({ color: "#1D3A25" });
     await browser.action.setTitle({ title: `Saved ${counts.tabs} tab${counts.tabs === 1 ? "" : "s"}` });
     setTimeout(() => { void setBadge(null).then(() => health()).catch(() => {}); }, 2500);
@@ -240,7 +247,12 @@ const driveMsg = (e: unknown) => (e instanceof DriveError ? e.message : "Google 
 // ---- v0.5 usage insights (opt-in) and the Pro trial. Rules in lib/telemetry.ts; nothing leaves the computer unless
 // the user said yes. Before they answer, events wait here on this computer; "No thanks" deletes them.
 type Insights = { insights?: "yes" | "no"; tid?: string; tq?: Queued[]; tfails?: number; tnext?: number; lastActiveDay?: string };
-async function track(event: string, raw: Record<string, unknown> = {}, now = Date.now()) {
+// v0.5.1: one queue write at a time. Several events arrive together (popup opens = 3 messages); parallel
+// read-modify-write of storage lost some of them.
+let tq: Promise<unknown> = Promise.resolve();
+const serial = <T>(f: () => Promise<T>): Promise<T> => { const r = tq.then(f, f); tq = r.catch(() => {}); return r; };
+function track(event: string, raw: Record<string, unknown> = {}, now = Date.now()) { return serial(() => trackNow(event, raw, now)); }
+async function trackNow(event: string, raw: Record<string, unknown>, now: number) {
   try {
     const props = clean(event, raw); if (!props) return;
     const st = (await browser.storage.local.get(["insights", "tq"])) as Insights;
@@ -260,10 +272,10 @@ async function flush(force = false, now = Date.now()): Promise<boolean> {
     const id = st.tid ?? crypto.randomUUID(); if (!st.tid) await browser.storage.local.set({ tid: id });
     const sent = st.tq.slice(0, 100);
     const ok = await post(batchBody(sent, id, { v: browser.runtime.getManifest().version, browser: browserFamily() }));
-    if (ok) {
+    if (ok) await serial(async () => {
       const left = ((await browser.storage.local.get("tq")) as Insights).tq ?? [];
       await browser.storage.local.set({ tq: left.filter((x) => !sent.some((y) => y.at === x.at && y.event === x.event)), tfails: 0, tnext: 0 });
-    } else { const f = (st.tfails ?? 0) + 1; await browser.storage.local.set({ tfails: f, tnext: now + backoffMs(f) }); }
+    }); else { const f = (st.tfails ?? 0) + 1; await browser.storage.local.set({ tfails: f, tnext: now + backoffMs(f) }); }
     return ok;
   } catch { return false; } finally { flushing = false; }
 }
@@ -293,12 +305,12 @@ function usageOf(msg: Msg, r: Record<string, unknown>): [string, Record<string, 
   if (r.ok !== true) return null;
   const c = (r.counts ?? {}) as Record<string, unknown>;
   switch (msg.type) {
-    case "save": return ["saved", { scope: msg.scope ?? "all", where: "popup", ...c }];
+    case "save": return ["saved", { scope: msg.scope ?? "all", ...c }];
     case "save-close": return ["saved_closed", { scope: msg.scope ?? "all", tabs: c.tabs, closed: r.closed }];
-    case "restore": return ["restored", { scope: msg.scope === "here" ? "here" : "new", where: "popup", tabs: r.tabs, ok: true }];
+    case "restore": return ["restored", { scope: msg.scope === "here" ? "here" : "new", tabs: r.tabs, ok: true }];
     case "star": return ["starred", { ok: r.starred }];
     case "rename": return ["renamed", {}];
-    case "delete": return ["deleted", { where: "popup" }];
+    case "delete": return ["deleted", {}];
     case "undelete": return ["undo", {}];
     case "import": { const f = String(r.format ?? "").toLowerCase().replace(/[^a-z]/g, "");
       return ["imported", { format: ["onetab", "sessionbuddy", "toby", "pocket", "edge", "bookmarks", "tablifeboat", "csv", "url"].find((k) => f.includes(k))?.replace(/^url$/, "urls") ?? "unknown", tabs: r.tabs, sessions: r.sessions }]; }
@@ -341,7 +353,7 @@ export default defineBackground(() => {
   browser.contextMenus.onClicked.addListener((info, tab) => {
     const m = MENU.find(([id]) => info.menuItemId === `save-${id}`); if (m) void quickSave(m[0], tab?.windowId);
   });
-  browser.commands.onCommand.addListener((cmd, tab) => { if (cmd === "save-all" || cmd === "save-window") void quickSave(cmd === "save-all" ? "all" : "window", tab?.windowId); });   // checks at most once a minute while the browser is in use
+  browser.commands.onCommand.addListener((cmd, tab) => { if (cmd === "save-all" || cmd === "save-window") void quickSave(cmd === "save-all" ? "all" : "window", tab?.windowId, "shortcut"); });   // checks at most once a minute while the browser is in use
   void ensureAlarms().catch(() => {}); healthSoon();
   // Feedback (27 Nov 2026): the uninstall form opens once, only when the user removes Tab Lifeboat; off until Akhil sets the link.
   // v0.5: a short "why did you leave?" page on our site (sends only if the person presses Send there)
@@ -385,7 +397,7 @@ export default defineBackground(() => {
           const s = await getSession(msg.id ?? ""); if (!s) return GONE;
           const on = !s.starred; const next: Session = { ...s, starred: on || undefined, ...(on && s.kind === "auto" ? { kind: "manual" as const } : {}) };
           if (!on) delete next.starred;
-          await putSession(next); return { ok: true, starred: on };
+          await edit([s], [next]); return { ok: true, starred: on };
         }
         case "track": {   // events from our pages (popup opened, one tab opened, upgrade clicked…), checked in lib/telemetry.ts
           let props: Record<string, unknown> = {}; try { props = JSON.parse(msg.text ?? "{}"); } catch { /* ignore bad props */ }
@@ -393,7 +405,7 @@ export default defineBackground(() => {
         }
         case "insights-set": {
           const yes = msg.name === "yes";
-          await browser.storage.local.set(yes ? { insights: "yes" } as Insights : { insights: "no", tq: [] } as Insights);
+          await serial(() => browser.storage.local.set(yes ? { insights: "yes" } as Insights : { insights: "no", tq: [] } as Insights));
           if (yes) { await track("insights_answered", { ok: true }); await activeDay(); void flush(true); await setUninstall(); } else await setUninstall();
           return { ok: true, insights: yes ? "yes" : "no" };
         }
@@ -484,7 +496,7 @@ export default defineBackground(() => {
           return { ok: true, ...f, fileName: exportName(msg.id ? pick[0]!.name : "all-sessions", f.ext) };
         }
         case "search": return { ok: true, hits: searchTabs(await listSessions(), msg.text ?? "") };
-        case "rename": { const s = await getSession(msg.id ?? ""); if (!s) return GONE; if (changedSince(s, msg.v)) return CHANGED; return edit([s], [{ ...s, name: (msg.name ?? "").trim().slice(0, 80) || s.name }]); }
+        case "rename": { const s = await getSession(msg.id ?? ""); if (!s) return GONE; if (changedSince(s, msg.v)) return CHANGED; return edit([s], [{ ...s, name: clip(msg.name, CAPS.name) || s.name }]); }
         case "cleanup-preview": { if ((await plan()) !== "pro") return { ok: false, error: "pro" }; const t = await openTabs(); return { ok: true, duplicates: findDuplicates(t).length, stale: findStale(t, STALE_DAYS).length, days: STALE_DAYS }; }
         case "cleanup": { // saves everything first, so a cleanup can always be undone from the list
           if ((await plan()) !== "pro") return { ok: false, error: "pro" };

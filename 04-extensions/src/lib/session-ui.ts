@@ -57,10 +57,26 @@ export function favicon(url: string, size = 16): HTMLElement {
 const KIND: Record<string, string> = { auto: "Auto", import: "Imported" };
 const GROUP_COLOR: Record<string, string> = { grey: "#5f6368", blue: "#1a73e8", red: "#d93025", yellow: "#f9ab00", green: "#188038", pink: "#d01884", purple: "#a142f4", cyan: "#007b83", orange: "#fa903e" };
 
+/** Rows the person opened stay open when the list redraws (after Star, Rename, Undo…). */
+const openIds = new Set<string>();
+let showOlder = false;
+
+/** v0.5.1: saved and imported sessions first; automatic snapshots folded under the newest one, so a day of 5-minute
+ *  snapshots doesn't bury what the person saved on purpose. */
 export function renderSessions(ul: HTMLElement, rows: Row[], o: ListOpts, empty = "Nothing saved yet.") {
   ul.replaceChildren(); ul.removeAttribute("aria-busy");
   if (!rows.length) { const li = el("li", "empty", empty); ul.append(li); return; }
-  for (const r of rows) ul.append(sessionRow(r, o));
+  const kept = rows.filter((r) => r.kind !== "auto"), autos = rows.filter((r) => r.kind === "auto");
+  for (const r of kept) ul.append(sessionRow(r, o));
+  if (!autos.length) return;
+  const head = el("li", "group-label", autos.length === 1 ? "Automatic snapshot" : `Automatic snapshots · newest of ${n(autos.length)}`);
+  ul.append(head, sessionRow(autos[0]!, o));
+  const older = autos.slice(1); if (!older.length) return;
+  if (showOlder) for (const r of older) ul.append(sessionRow(r, o));
+  const li = el("li", "more-row"); const b = button(showOlder ? "Hide older snapshots" : `Show ${plural(older.length, "older snapshot")}`, "link more");
+  b.setAttribute("aria-expanded", String(showOlder));
+  b.onclick = () => { showOlder = !showOlder; renderSessions(ul, rows, o, empty); };
+  li.append(b); ul.append(li);
 }
 
 function sessionRow(r: Row, o: ListOpts): HTMLLIElement {
@@ -85,11 +101,14 @@ function sessionRow(r: Row, o: ListOpts): HTMLLIElement {
   const body = el("div", "sess-body"); body.id = bodyId; body.hidden = true;
   li.append(head, status, body);
   let loaded = false;
-  toggle.onclick = async () => {
-    const show = body.hidden; body.hidden = !show; toggle.setAttribute("aria-expanded", String(show)); li.classList.toggle("open", show);
-    if (show) o.track?.("session_opened", { where: o.where, tabs: r.tabs });
+  const setOpen = async (show: boolean, silent = false) => {
+    body.hidden = !show; toggle.setAttribute("aria-expanded", String(show)); li.classList.toggle("open", show);
+    if (show) openIds.add(r.id); else openIds.delete(r.id);
+    if (show && !silent) o.track?.("session_opened", { where: o.where, tabs: r.tabs });
     if (show && !loaded) { loaded = true; await fillBody(body, r, o, status, name); }
   };
+  toggle.onclick = () => void setOpen(body.hidden);
+  if (openIds.has(r.id)) void setOpen(true, true);
   return li;
 }
 
@@ -115,7 +134,7 @@ async function fillBody(body: HTMLElement, r: Row, o: ListOpts, status: HTMLElem
   const ren = button("Rename", "", `Rename ${r.name}`);
   ren.onclick = () => rename(r, o, name, status, ren);
   const del = button("Delete", "danger", `Delete ${r.name}`);
-  del.onclick = async () => { const x = await o.send({ type: "delete", id: r.id }); if (!x.ok) { status.textContent = x.error || "Could not delete."; return; } o.deleted(r); await o.refresh(); };
+  del.onclick = async () => { openIds.delete(r.id); const x = await o.send({ type: "delete", id: r.id }); if (!x.ok) { status.textContent = x.error || "Could not delete."; return; } o.deleted(r); await o.refresh(); };
   const tools = [here, star, copy, ren, ...(o.extra?.(r) ?? []), del];
   for (const b of tools) b.classList.add("act");
   bar.append(...tools);
@@ -159,7 +178,7 @@ function tabItem(url: string, title: string, pinned: boolean, grouped: boolean, 
 }
 
 function rename(r: Row, o: ListOpts, name: HTMLElement, status: HTMLElement, btn: HTMLButtonElement) {
-  const input = el("input", "rename"); input.type = "text"; input.maxLength = 80; input.value = r.name; input.setAttribute("aria-label", "New name");
+  const input = el("input", "rename"); input.type = "text"; input.maxLength = 200; input.value = r.name; input.setAttribute("aria-label", "New name");
   btn.hidden = true; name.replaceWith(input); input.focus(); input.select();
   let done = false;
   const finish = async (save: boolean) => {

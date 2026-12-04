@@ -55,3 +55,9 @@ export function iconUrls(s: Pick<Session, "windows">, max = 4): string[] {
   }
   return out;
 }
+
+/** v0.5.1: what a snapshot looks like (addresses, pins, groups, window split), without titles that change while a page
+ *  loads. Two snapshots with the same fingerprint hold the same tabs, so the second one is not stored again. */
+export function fingerprint(s: Pick<Session, "windows">): string {
+  return JSON.stringify(s.windows.map((w) => [w.tabs.map((t) => [t.url, t.pinned ? 1 : 0, t.groupKey ?? ""]), w.groups.map((g) => [g.key, g.title, g.color])]));
+}

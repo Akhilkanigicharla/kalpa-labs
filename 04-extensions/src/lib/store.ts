@@ -50,14 +50,32 @@ export async function undoEdit(prev: Session[], trashIds: string[] = []) {
 }
 export async function deleteSession(id: string) { await (await db()).delete("sessions", id); }
 
+/** v0.5.1 history thinning (Pro and trial). A snapshot every 5 minutes for 90 days would be ~26,000 copies of every tab
+ *  (hundreds of MB, a slow popup). Keep: everything from the last 2 hours, the newest one per hour for the last 2 days,
+ *  the newest one per day up to 90 days. That is at most ~24 + 48 + 90 ≈ 160 snapshots, and every day stays reachable.
+ *  Same idea as Time Machine and Workona's 90-day backups. Pure: returns the ids to keep. */
+export function thinHistory(autos: Pick<Session, "id" | "createdAt">[], now: number): Set<string> {
+  const keep = new Set<string>(); const hour = 36e5, day = 864e5;
+  const seen = new Set<string>();
+  for (const s of [...autos].sort((a, b) => b.createdAt - a.createdAt)) {   // newest first: the newest in each bucket wins
+    const age = now - s.createdAt;
+    if (age > LIMITS.proAutoDays * day) continue;
+    if (age <= 2 * hour) { keep.add(s.id); continue; }
+    const bucket = age <= 2 * day ? `h${Math.floor(s.createdAt / hour)}` : `d${Math.floor(s.createdAt / day)}`;
+    if (seen.has(bucket)) continue; seen.add(bucket); keep.add(s.id);
+  }
+  return keep;
+}
+
 /** Keep manual and imported sessions forever; prune automatic snapshots by plan. */
 export async function pruneAuto(plan: "free" | "pro", now = Date.now(), keep: string[] = [], graceUntil = 0) {
   // keep = the snapshot the restart banner points at: it must outlive the new snapshots taken after a crash
   const autos = (await listSessions()).filter((s) => s.kind === "auto" && !keep.includes(s.id));
-  // v0.5: snapshots taken during the Pro trial (createdAt <= graceUntil) keep the Pro 90 days even after it ends,
-  // so the trial ending never deletes history the person already had.
-  const old = (s: { createdAt: number }) => now - s.createdAt > LIMITS.proAutoDays * 864e5;
-  const drop = plan === "free" ? autos.slice(LIMITS.freeAutoSnapshots).filter((s) => s.createdAt > graceUntil || old(s)) : autos.filter(old);
+  // Free: the newest 3. Pro/trial: thinned history (above). v0.5: snapshots taken during the Pro trial
+  // (createdAt <= graceUntil) keep the thinned Pro history even after it ends, so the trial ending deletes nothing new.
+  const thinned = thinHistory(plan === "pro" ? autos : autos.filter((s) => s.createdAt <= graceUntil), now);
+  const newest = new Set(autos.slice(0, LIMITS.freeAutoSnapshots).map((s) => s.id));
+  const drop = autos.filter((s) => !thinned.has(s.id) && (plan === "pro" || !newest.has(s.id)));
   for (const s of drop) await deleteSession(s.id);
   return drop.length;
 }

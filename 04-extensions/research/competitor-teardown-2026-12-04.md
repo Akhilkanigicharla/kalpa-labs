@@ -54,3 +54,28 @@ Permission added: `favicon` (site icons from Chrome's own cache, no network). Ch
 2. Open-tab count on the toolbar icon (2 sources).
 3. Pro: off-computer backup to the user's Drive (A234, waits on C77) — the honest answer to "cloud sync" without our own server.
 4. Firefox and Edge store listings (same code; Edge Add-ons is free to publish).
+
+## 6. Wider market pass (4 Dec 2026, 17:30 IST, after Akhil asked for "all the competitors")
+
+| Extension | Store numbers (store page or search snippet, 4 Dec 2026) | Fresh complaint found | Tab Lifeboat 0.5.1 answer |
+|---|---|---|---|
+| OneTab | Chrome: 2,000,000 users, 4.5 (14.3K ratings); Edge: 500,000+ users | Its own background process at about 450 MB; duplicate right-click entries piling up; one click sends **all** tabs | No always-on page (service worker sleeps); menus rebuilt with removeAll on install; scope switch shown before you save |
+| OneTab Plus (clone) | Chrome: 30,000 users, 4.4 (248) | "cheap clone" | Original code, own design |
+| better-onetab | Chrome: 20,000 users, 3.4 (185) | Low rating | — |
+| Workona | Chrome: 200,000 users, 4.7 (3.7K); G2 says "over half a million users" | Top memory/CPU hog in Task Manager; >5 spaces needs $7/month and the listing didn't say so; slow, duplicates tabs | Free has no caps; prices shown up front in settings; load test 14,491 tabs: popup in ~0.3 s |
+| Session Buddy | 1M+ users; rating reported as 4.7 and 4.0 by two vendor blogs (conflict: check the store page) | v4 lost collections; no tab-group support (groups lost on restore) | Groups restored with name, colour, collapsed state |
+| Tab Session Manager | Firefox ~1,190 reviews; Chrome 3.7 | "Open" button stops working after a while; auto-backup silently stopped | Stale-snapshot warning heals itself and shows "!" on the icon |
+| Sidebery (Firefox) | ~1,050 reviews on AMO | Doesn't remember tab locations after restart; "turned the structure into mush" | Restore keeps window split, order, pins and groups |
+| TabXpert | Edge: 3,000+ users | — | Same import idea (we import OneTab, Session Buddy, Toby, Pocket, Edge, bookmarks) |
+
+Sources: Chrome Web Store listings for OneTab, OneTab Plus, better-onetab, Workona; Edge Add-ons listings for OneTab and TabXpert; AMO review pages for Workona, Tab Session Manager, Sidebery; northlabapps.com, rabbitpair.com, superchargebrowser.com and supasidebar.com (vendor blogs, weak evidence, used only for Session Buddy's size and missing tab groups).
+
+### Bugs found in our own 0.5.0 by the line-by-line audit (fixed in 0.5.1)
+1. **History would balloon:** during the Pro trial a snapshot every 5 minutes was kept for 90 days (≈26,000 copies of every tab). Now: only stored when tabs changed, then thinned (all of the last 2 h, hourly for 2 days, daily to 90 days; ≤ ~160). Load test: 301 → 49 kept.
+2. **Lost usage counts:** several events written at once overwrote each other in storage. Now written one at a time.
+3. **Auto snapshots buried saved sessions** in the list. Now folded under "Automatic snapshots · newest of N".
+4. **Star skipped the edit safety checks** (no updatedAt stamp). Now goes through the same edit path as rename.
+5. **Opened rows snapped shut** after Star/Rename/Undo. Now they stay open.
+6. **Rename cut names at 80 characters** while saving allowed 200. Now 200 everywhere.
+7. **The "select tabs" tip stuck** after switching back to "All tabs". Fixed.
+8. **Menu and keyboard-shortcut saves weren't counted** in insights; restores/deletes were all labelled "popup". Fixed.

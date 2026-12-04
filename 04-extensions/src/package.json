@@ -2,7 +2,7 @@
   "name": "tab-lifeboat",
   "description": "Save all tabs and tab groups in one click, with automatic snapshots so a crash, update or reinstall never wipes them.",
   "private": true,
-  "version": "0.5.0",
+  "version": "0.5.1",
   "type": "module",
   "scripts": {
     "dev": "wxt",
@@ -17,7 +17,8 @@
     "postinstall": "wxt prepare",
     "test:screens": "npm run build && node tests/e2e/screens.e2e.mjs",
     "test:store": "npm run build && node tests/e2e/store.e2e.mjs",
-    "test:site": "node tests/e2e/site.e2e.mjs"
+    "test:site": "node tests/e2e/site.e2e.mjs",
+    "test:load": "npm run build && node tests/e2e/load.e2e.mjs"
   },
   "dependencies": {
     "@fontsource/anek-latin": "5.3.0",

@@ -54,8 +54,10 @@ async function countOpen() {
 function label() {
   const c = counts[scope];
   $("save").textContent = scope === "all" ? (c ? `Save ${plural(c, "tab")}` : "Save all tabs") : scope === "window" ? (c ? `Save window · ${n(c)}` : "Save this window") : (c ? `Save ${n(c)} selected` : "Save selected tabs");
-  if (scope === "selected" && c < 2) $("save-msg").textContent = "Tip: Ctrl-click or Shift-click tabs in the tab strip to select several.";
+  if (!$("save-msg").classList.contains("warn")) $("save-msg").textContent = scope === "selected" && c < 2
+    ? "Tip: Ctrl-click or Shift-click tabs in the tab strip to select several." : SAVE_HINT;
 }
+const SAVE_HINT = $("save-msg").textContent ?? "";
 for (const k of ["all", "window", "selected"] as Scope[]) $(`scope-${k}`).addEventListener("change", () => { scope = k; label(); });
 
 async function doSave(close: boolean) {

@@ -157,3 +157,6 @@ textarea { width: 100%; margin-top: 8px; border-radius: 12px; border: 1px solid 
 .trial { display: block; width: 100%; margin-top: 12px; border-radius: 12px; border: 1px dashed color-mix(in srgb, var(--gold) 70%, var(--rule)); background: color-mix(in srgb, var(--gold) 9%, var(--panel)); color: var(--fg); font: 600 12.5px var(--f-body); }
 .trial[hidden] { display: none; }
 #rate .row { flex-wrap: wrap; }
+.sess-list > .group-label { display: block; background: none; border: 0; padding: 8px 2px 0; font: 600 12px var(--f-body); color: var(--muted); }
+.sess-list > .more-row { display: block; background: none; border: 0; padding: 0; text-align: center; }
+.sess-list > .more-row .more { margin: 0 auto; }

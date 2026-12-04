@@ -31,7 +31,8 @@ const copy = (from) => {
 copy(OLD);
 let ctx = await launch(); let sw = await sw0(ctx); const id = new URL(sw.url()).host;
 const ver = (c) => c.serviceWorkers()[0]?.evaluate(() => chrome.runtime.getManifest().version);
-check((await ver(ctx)) === "0.2.0", `old version installed: ${await ver(ctx)}`);
+const OLDVER = JSON.parse(fs.readFileSync(path.join(OLD, "manifest.json"), "utf8")).version;   // 0.1.0 is what the store serves (seen 4 Dec 2026); 0.2.0 also tested
+check((await ver(ctx)) === OLDVER, `old version installed: ${await ver(ctx)}`);
 let pg = await ctx.newPage(); await pg.goto(`chrome-extension://${id}/popup.html`);
 let msg = (m) => pg.evaluate((x) => chrome.runtime.sendMessage(x), m);
 const tabs = []; for (const p of ["/mail", "/docs", "/తెలుగు", "/a?x=1#h"]) { const t = await ctx.newPage(); await t.goto(base + p); tabs.push(t); }
@@ -41,8 +42,8 @@ await msg({ type: "import", text: "https://example.com/1 | One\nhttps://example.
 await msg({ type: "snapshot" });
 const gone = await msg({ type: "save", name: "Deleted one" }); await msg({ type: "delete", id: gone.session.id });
 const before = (await msg({ type: "list" })).sessions;
-const trashBefore = (await msg({ type: "trash-list" })).sessions;
-check(before.length >= 3 && trashBefore.length === 1, `old version holds ${before.length} sessions + ${trashBefore.length} in Recently deleted`);
+const trashBefore = (await msg({ type: "trash-list" }))?.sessions ?? null;   // 0.1.0 had no Recently deleted
+check(before.length >= 3 && (trashBefore === null || trashBefore.length === 1), `old version holds ${before.length} sessions + ${trashBefore?.length ?? "no"} in Recently deleted`);
 await ctx.close();
 
 // ---- update in place (same folder → same id; Chrome fires onInstalled "update")
@@ -53,7 +54,7 @@ fs.rmSync(path.join(profile, "Default", "Service Worker"), { recursive: true, fo
 ctx = await launch(); sw = await sw0(ctx);
 const posted = []; await ctx.route("https://eu.i.posthog.com/**", (r) => { posted.push(r.request().url()); return r.fulfill({ status: 200, body: "{}" }); });
 check(new URL(sw.url()).host === id, "same extension id after the update");
-check((await ver(ctx)) !== "0.2.0", `new version running: ${await ver(ctx)}`);
+check((await ver(ctx)) !== OLDVER, `new version running: ${await ver(ctx)}`);
 await new Promise((r) => setTimeout(r, 1500));   // let onInstalled finish
 pg = await ctx.newPage(); await pg.goto(`chrome-extension://${id}/popup.html`);
 msg = (m) => pg.evaluate((x) => chrome.runtime.sendMessage(x), m);
@@ -63,7 +64,8 @@ for (const b of before) {
   check(!!a && a.tabs === b.tabs && a.name === b.name, `kept "${b.name}" with ${b.tabs} tabs`);
 }
 const trashAfter = (await msg({ type: "trash-list" })).sessions;
-check(trashAfter.length === 1 && trashAfter[0].name === "Deleted one", "Recently deleted survived the update");
+if (trashBefore) check(trashAfter.length === 1 && trashAfter[0].name === "Deleted one", "Recently deleted survived the update");
+else check(trashAfter.length === 0, "Recently deleted starts empty after an update from a version without it");
 const full = await msg({ type: "session-get", id: saved.session.id });
 const g = full.session.windows.flatMap((w) => w.groups);
 check(g.some((x) => x.title === "Work 💼" && x.color === "purple"), "tab group name, emoji and colour survived");

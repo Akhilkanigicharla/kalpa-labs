@@ -4,6 +4,7 @@
  * cost-per-lead, pauses losers if the client allowed autopilot (never more than half the ads a day), and WhatsApps
  * the owner a report. On Mondays it also sends every owner a 7-day lead summary.
  */
+const L = require("./_lib.js");
 const { db, dbAll, graph, sendTemplate, sendText, templatesFor, clientToken } = require("./_lib.js");
 const { judgeAds, capPauses, adsReport, weeklySummary } = require("../automations.js");
 const ADS = { salon: require("../../setups/salon/ads.config.json"), realestate: require("../../setups/realestate/ads.config.json"), gym: require("../../setups/gym/ads.config.json"), examkits: require("../../setups/examkits/ads.config.json") };

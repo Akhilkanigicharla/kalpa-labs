@@ -10,7 +10,7 @@ const FREE_MAIL = new Set(['gmail.com', 'googlemail.com', 'yahoo.com', 'yahoo.co
   'live.com', 'icloud.com', 'rediffmail.com', 'proton.me', 'protonmail.com', 'aol.com', 'zoho.com', 'yandex.com']);
 const BANNED = ['prompt', 'prompts', 'response', 'completion', 'messages', 'content', 'input_text', 'output_text',
   'gen_ai.prompt', 'gen_ai.completion', 'reply', 'question', 'answer'];
-const EMAIL = /[\w.+-]+@[\w-]+(\.[\w-]+)+/;
+const EMAIL = /[\w.+-]{1,64}@[\w-]{1,63}(\.[\w-]{1,63})+/;  // bounded: unbounded form was quadratic on long runs (audit 4 Dec 2026)
 const PHONE = /(?<![\d])(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}(?![\d])/;
 
 const json = (status, body, extra = {}) => new Response(JSON.stringify(body), {

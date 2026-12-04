@@ -1,6 +1,6 @@
 # TGPSC Group 2 · Kalpa exam kit data. How to edit: see ../README.md.
-# Syllabus: topic names follow the TSPSC Group 2 scheme (Notification 28/2022, 4 papers). Re-check against the
-# official syllabus PDF in the new notification before selling (data gap G2-1).
+# Syllabus: point by point from the official TGPSC Group-II scheme & syllabus PDF (2022), text kept in
+# research/official/tgpsc-group2-scheme-syllabus-2022.txt; tests/test_official_coverage.py checks every named item.
 id: tgpsc-group2
 short: TGPSC Group 2
 name: TGPSC Group 2 Services
@@ -9,7 +9,7 @@ body: Telangana State Public Service Commission (TGPSC)
 category: state-govt
 official_site: https://www.tgpsc.gov.in
 languages: [en, te]
-checked_on: 2026-11-07
+checked_on: 2026-12-04
 
 stages:
   - {name: "Paper I · General Studies and General Abilities (150 marks, objective)", name_te: "పేపర్ I · సాధారణ అధ్యయనాలు, సాధారణ సామర్థ్యాలు"}
@@ -41,185 +41,211 @@ youtube:
   query_template: "TGPSC Group 2 {topic} Telugu"
 
 subjects:
-  - name: Current affairs and general science
-    name_te: కరెంట్ అఫైర్స్, జనరల్ సైన్స్
-    paper: Paper I
-    videos:
-      - {query: "TGPSC Group 2 current affairs Telugu", status: TO_CURATE, url: null}
-      - {query: "TGPSC Group 2 science and technology Telugu", status: TO_CURATE, url: null}
-    topics:
-      - {en: "Current affairs: Telangana (regional)", te: "కరెంట్ అఫైర్స్: తెలంగాణ (ప్రాంతీయ)"}
-      - {en: "Current affairs: national", te: "కరెంట్ అఫైర్స్: జాతీయ"}
-      - {en: "Current affairs: international", te: "కరెంట్ అఫైర్స్: అంతర్జాతీయ"}
-      - {en: "International relations and events", te: "అంతర్జాతీయ సంబంధాలు, సంఘటనలు"}
-      - {en: "General science in everyday life", te: "నిత్యజీవితంలో జనరల్ సైన్స్"}
-      - {en: "India's achievements in science and technology", te: "శాస్త్ర సాంకేతిక రంగాల్లో భారతదేశ విజయాలు"}
-      - {en: "Environmental issues", te: "పర్యావరణ సమస్యలు"}
-      - {en: "Disaster management: prevention and mitigation", te: "విపత్తు నిర్వహణ: నివారణ, ఉపశమన చర్యలు"}
-  - name: "Geography: world, India, Telangana"
-    name_te: "భౌగోళిక శాస్త్రం: ప్రపంచం, భారతదేశం, తెలంగాణ"
-    paper: Paper I
-    videos:
-      - {query: "TGPSC Group 2 Indian geography Telugu", status: TO_CURATE, url: null}
-      - {query: "TGPSC Group 2 Telangana geography Telugu", status: TO_CURATE, url: null}
-    topics:
-      - {en: "World geography", te: "ప్రపంచ భౌగోళిక శాస్త్రం"}
-      - {en: "Indian geography", te: "భారతదేశ భౌగోళిక శాస్త్రం"}
-      - {en: "Telangana geography", te: "తెలంగాణ భౌగోళిక శాస్త్రం"}
-  - name: Heritage, Telangana policies and inclusion
-    name_te: వారసత్వం, తెలంగాణ విధానాలు, సమ్మిళితం
-    paper: Paper I
-    videos:
-      - {query: "TGPSC Group 2 Telangana culture heritage Telugu", status: TO_CURATE, url: null}
-      - {query: "TGPSC Group 2 Telangana state policies Telugu", status: TO_CURATE, url: null}
-    topics:
-      - {en: "History and cultural heritage of India", te: "భారతదేశ చరిత్ర, సాంస్కృతిక వారసత్వం"}
-      - {en: "Society, culture, heritage, arts and literature of Telangana", te: "తెలంగాణ సమాజం, సంస్కృతి, వారసత్వం, కళలు, సాహిత్యం"}
-      - {en: "Policies of Telangana State", te: "తెలంగాణ రాష్ట్ర విధానాలు"}
-      - {en: "Social exclusion, rights issues and inclusive policies", te: "సామాజిక వెలి, హక్కుల సమస్యలు, సమ్మిళిత విధానాలు"}
-  - name: Reasoning, data interpretation and English
-    name_te: తార్కిక వివేచన, దత్తాంశ విశ్లేషణ, ఇంగ్లీష్
-    paper: Paper I
-    videos:
-      - {query: "TGPSC Group 2 reasoning Telugu", status: TO_CURATE, url: null}
-      - {query: "TGPSC Group 2 basic English Telugu", status: TO_CURATE, url: null}
-    topics:
-      - {en: "Logical reasoning", te: "తార్కిక వివేచన"}
-      - {en: "Analytical ability and data interpretation", te: "విశ్లేషణ సామర్థ్యం, దత్తాంశ విశ్లేషణ"}
-      - {en: "Basic English (10th class standard)", te: "ప్రాథమిక ఇంగ్లీష్ (పదో తరగతి స్థాయి)"}
-
-  - name: Socio-cultural history of India and Telangana
-    name_te: భారతదేశ, తెలంగాణ సామాజిక-సాంస్కృతిక చరిత్ర
-    paper: Paper II
-    videos:
-      - {query: "TGPSC Group 2 Indian history Telugu", status: TO_CURATE, url: null}
-      - {query: "TGPSC Group 2 Telangana history Telugu", status: TO_CURATE, url: null}
-    topics:
-      - {en: "Indus Valley Civilisation and the Vedic period", te: "సింధు నాగరికత, వేద కాలం"}
-      - {en: "Jainism and Buddhism; Mauryas and Guptas", te: "జైన, బౌద్ధ మతాలు; మౌర్యులు, గుప్తులు"}
-      - {en: "Medieval India: Delhi Sultanate, Mughals, Bhakti and Sufi movements", te: "మధ్యయుగ భారతం: ఢిల్లీ సుల్తానులు, మొఘలులు, భక్తి, సూఫీ ఉద్యమాలు"}
-      - {en: "British rule and socio-religious reform movements", te: "బ్రిటిష్ పాలన, సామాజిక-మత సంస్కరణ ఉద్యమాలు"}
-      - {en: "Indian national movement (1885–1947)", te: "భారత జాతీయోద్యమం (1885–1947)"}
-      - {en: "Satavahanas, Ikshvakus and Vishnukundins in Telangana", te: "తెలంగాణలో శాతవాహనులు, ఇక్ష్వాకులు, విష్ణుకుండినులు"}
-      - {en: "Kakatiyas: polity, society, economy and culture", te: "కాకతీయులు: పాలన, సమాజం, ఆర్థిక వ్యవస్థ, సంస్కృతి"}
-      - {en: "Qutb Shahis: society, culture and architecture", te: "కుతుబ్ షాహీలు: సమాజం, సంస్కృతి, వాస్తుకళ"}
-      - {en: "Asaf Jahi dynasty (Nizams): administration and reforms", te: "అసఫ్ జాహీలు (నిజాంలు): పాలన, సంస్కరణలు"}
-      - {en: "Socio-cultural awakening: Adi Hindu, library and Andhra Mahasabha movements", te: "సామాజిక-సాంస్కృతిక చైతన్యం: ఆది హిందూ, గ్రంథాలయ, ఆంధ్ర మహాసభ ఉద్యమాలు"}
-      - {en: "Tribal and peasant revolts; Telangana armed struggle (1946–51)", te: "గిరిజన, రైతాంగ తిరుగుబాట్లు; తెలంగాణ సాయుధ పోరాటం (1946–51)"}
-      - {en: "Police action (1948) and the end of Nizam rule", te: "పోలీస్ చర్య (1948), నిజాం పాలన అంతం"}
-  - name: Overview of the Indian Constitution and politics
-    name_te: భారత రాజ్యాంగం, రాజకీయాల అవలోకనం
-    paper: Paper II
-    videos:
-      - {query: "TGPSC Group 2 Indian Polity Telugu", status: TO_CURATE, url: null}
-      - {query: "TGPSC Group 2 Indian Constitution Telugu", status: TO_CURATE, url: null}
-    topics:
-      - {en: "Evolution of the Constitution; Preamble and salient features", te: "రాజ్యాంగ పరిణామం; ప్రవేశిక, ముఖ్య లక్షణాలు"}
-      - {en: "Fundamental Rights, Directive Principles and Fundamental Duties", te: "ప్రాథమిక హక్కులు, ఆదేశిక సూత్రాలు, ప్రాథమిక విధులు"}
-      - {en: "Union and State executive and legislature", te: "కేంద్ర, రాష్ట్ర కార్యనిర్వాహక వర్గం, శాసన వ్యవస్థ"}
-      - {en: "Centre–State relations and federalism", te: "కేంద్ర-రాష్ట్ర సంబంధాలు, సమాఖ్య వ్యవస్థ"}
-      - {en: "Judiciary: Supreme Court, High Courts and judicial review", te: "న్యాయ వ్యవస్థ: సుప్రీంకోర్టు, హైకోర్టులు, న్యాయ సమీక్ష"}
-      - {en: "73rd and 74th Amendments: Panchayati Raj and urban local bodies", te: "73, 74వ సవరణలు: పంచాయతీరాజ్, పట్టణ స్థానిక సంస్థలు"}
-      - {en: "Electoral system, Election Commission and anti-defection law", te: "ఎన్నికల వ్యవస్థ, ఎన్నికల సంఘం, పార్టీ ఫిరాయింపుల నిరోధక చట్టం"}
-      - {en: "Constitutional and statutory bodies (CAG, UPSC, Finance Commission, NHRC)", te: "రాజ్యాంగ, చట్టబద్ధ సంస్థలు (కాగ్, యూపీఎస్సీ, ఆర్థిక సంఘం, ఎన్‌హెచ్‌ఆర్‌సీ)"}
-      - {en: "Special provisions for SC, ST, BC, women and minorities", te: "ఎస్సీ, ఎస్టీ, బీసీ, మహిళలు, మైనారిటీలకు ప్రత్యేక నిబంధనలు"}
-      - {en: "Amendment procedure and important amendments", te: "రాజ్యాంగ సవరణ విధానం, ముఖ్య సవరణలు"}
-      - {en: "Welfare mechanisms and judicial activism", te: "సంక్షేమ యంత్రాంగం, న్యాయ క్రియాశీలత"}
-  - name: Social structure, issues and public policies
-    name_te: సామాజిక నిర్మాణం, సమస్యలు, ప్రజా విధానాలు
-    paper: Paper II
-    videos:
-      - {query: "TGPSC Group 2 Indian society Telugu", status: TO_CURATE, url: null}
-      - {query: "TGPSC Group 2 social issues public policies Telugu", status: TO_CURATE, url: null}
-    topics:
-      - {en: "Indian social structure: caste, family, marriage, kinship, religion, tribe", te: "భారత సామాజిక నిర్మాణం: కులం, కుటుంబం, వివాహం, బంధుత్వం, మతం, తెగ"}
-      - {en: "Features of Telangana society", te: "తెలంగాణ సమాజ లక్షణాలు"}
-      - {en: "Social issues: inequality, casteism, communalism, regionalism", te: "సామాజిక సమస్యలు: అసమానత, కులతత్వం, మతతత్వం, ప్రాంతీయవాదం"}
-      - {en: "Violence against women, child labour and human trafficking", te: "మహిళలపై హింస, బాల కార్మికులు, మానవ అక్రమ రవాణా"}
-      - {en: "Disability and the aged", te: "వైకల్యం, వృద్ధులు"}
-      - {en: "Social movements: peasant, tribal, Dalit, backward class, women, environment", te: "సామాజిక ఉద్యమాలు: రైతు, గిరిజన, దళిత, బీసీ, మహిళా, పర్యావరణ"}
-      - {en: "Social policies and welfare schemes of India and Telangana", te: "భారత, తెలంగాణ సామాజిక విధానాలు, సంక్షేమ పథకాలు"}
-
-  - name: "Indian economy: issues and challenges"
-    name_te: "భారత ఆర్థిక వ్యవస్థ: సమస్యలు, సవాళ్లు"
-    paper: Paper III
-    videos:
-      - {query: "TGPSC Group 2 Indian economy Telugu", status: TO_CURATE, url: null}
-      - {query: "TGPSC Group 2 banking budget Telugu", status: TO_CURATE, url: null}
-    topics:
-      - {en: "Growth and development: concepts and national income (GDP)", te: "వృద్ధి, అభివృద్ధి: భావనలు, జాతీయ ఆదాయం (జీడీపీ)"}
-      - {en: "Population trends and the Human Development Index", te: "జనాభా ధోరణులు, మానవాభివృద్ధి సూచిక"}
-      - {en: "Poverty and unemployment", te: "పేదరికం, నిరుద్యోగం"}
-      - {en: "Economic planning: Five-Year Plans and NITI Aayog", te: "ఆర్థిక ప్రణాళిక: పంచవర్ష ప్రణాళికలు, నీతి ఆయోగ్"}
-      - {en: "Agriculture, allied sectors and food security", te: "వ్యవసాయం, అనుబంధ రంగాలు, ఆహార భద్రత"}
-      - {en: "Industry and services sectors", te: "పారిశ్రామిక, సేవా రంగాలు"}
-      - {en: "Money, banking, RBI, monetary policy and inflation", te: "ద్రవ్యం, బ్యాంకింగ్, ఆర్బీఐ, ద్రవ్య విధానం, ద్రవ్యోల్బణం"}
-      - {en: "Public finance: budget, taxation, GST and fiscal policy", te: "ప్రభుత్వ విత్తం: బడ్జెట్, పన్నులు, జీఎస్టీ, కోశ విధానం"}
-      - {en: "External sector: balance of payments, trade and FDI", te: "విదేశీ రంగం: చెల్లింపుల శేషం, వాణిజ్యం, ఎఫ్‌డీఐ"}
-      - {en: "Economic reforms of 1991: liberalisation, privatisation, globalisation", te: "1991 ఆర్థిక సంస్కరణలు: సరళీకరణ, ప్రైవేటీకరణ, ప్రపంచీకరణ"}
-  - name: Economy and development of Telangana
-    name_te: తెలంగాణ ఆర్థిక వ్యవస్థ, అభివృద్ధి
-    paper: Paper III
-    videos:
-      - {query: "TGPSC Group 2 Telangana economy Telugu", status: TO_CURATE, url: null}
-      - {query: "TGPSC Group 2 Telangana budget schemes Telugu", status: TO_CURATE, url: null}
-    topics:
-      - {en: "Hyderabad State economy and Telangana's under-development in united AP", te: "హైదరాబాద్ రాష్ట్ర ఆర్థిక వ్యవస్థ; ఉమ్మడి ఏపీలో తెలంగాణ వెనుకబాటు"}
-      - {en: "Land reforms: abolition of jagirdari and zamindari; tenancy", te: "భూ సంస్కరణలు: జాగీర్దారీ, జమీందారీ రద్దు; కౌలుదారీ"}
-      - {en: "Telangana agriculture and irrigation (tanks, Mission Kakatiya, projects)", te: "తెలంగాణ వ్యవసాయం, నీటిపారుదల (చెరువులు, మిషన్ కాకతీయ, ప్రాజెక్టులు)"}
-      - {en: "Industry, services and the IT sector in Telangana", te: "తెలంగాణలో పరిశ్రమలు, సేవా రంగం, ఐటీ రంగం"}
-      - {en: "Telangana budget, GSDP and per capita income", te: "తెలంగాణ బడ్జెట్, జీఎస్‌డీపీ, తలసరి ఆదాయం"}
-      - {en: "Welfare and development schemes of Telangana", te: "తెలంగాణ సంక్షేమ, అభివృద్ధి పథకాలు"}
-  - name: Issues of development and change
-    name_te: అభివృద్ధి, మార్పు సమస్యలు
-    paper: Paper III
-    videos:
-      - {query: "TGPSC Group 2 development issues Telugu", status: TO_CURATE, url: null}
-      - {query: "TGPSC Group 2 sustainable development Telugu", status: TO_CURATE, url: null}
-    topics:
-      - {en: "Regional and social inequality in development", te: "అభివృద్ధిలో ప్రాంతీయ, సామాజిక అసమానతలు"}
-      - {en: "Development and displacement; land acquisition and rehabilitation", te: "అభివృద్ధి, నిర్వాసితులు; భూసేకరణ, పునరావాసం"}
-      - {en: "Impact of economic reforms on growth, poverty and inequality", te: "వృద్ధి, పేదరికం, అసమానతలపై ఆర్థిక సంస్కరణల ప్రభావం"}
-      - {en: "Sustainable development and the SDGs", te: "సుస్థిర అభివృద్ధి, ఎస్‌డీజీలు"}
-      - {en: "Environment and climate change policies", te: "పర్యావరణం, వాతావరణ మార్పు విధానాలు"}
-      - {en: "Science, technology and economic development", te: "శాస్త్ర సాంకేతికత, ఆర్థికాభివృద్ధి"}
-
-  - name: "Idea of Telangana (1948–1970)"
-    name_te: "తెలంగాణ భావన (1948–1970)"
-    paper: Paper IV
-    videos:
-      - {query: "TGPSC Group 2 Telangana movement 1948-1970 Telugu", status: TO_CURATE, url: null}
-      - {query: "TGPSC Group 2 Mulki rules Gentlemen's Agreement Telugu", status: TO_CURATE, url: null}
-    topics:
-      - {en: "Historical background and Telangana's distinct identity", te: "చారిత్రక నేపథ్యం, తెలంగాణ ప్రత్యేక అస్తిత్వం"}
-      - {en: "Hyderabad State (1948–56); Mulki rules and the 1952 Mulki agitation", te: "హైదరాబాద్ రాష్ట్రం (1948–56); ముల్కీ నిబంధనలు, 1952 ముల్కీ ఉద్యమం"}
-      - {en: "States Reorganisation Commission (Fazal Ali) and Telangana", te: "రాష్ట్రాల పునర్వ్యవస్థీకరణ కమిషన్ (ఫజల్ అలీ), తెలంగాణ"}
-      - {en: "Gentlemen's Agreement (1956) and the formation of Andhra Pradesh", te: "పెద్దమనుషుల ఒప్పందం (1956), ఆంధ్రప్రదేశ్ ఏర్పాటు"}
-      - {en: "Violation of safeguards and the Telangana Regional Committee", te: "రక్షణల ఉల్లంఘన, తెలంగాణ ప్రాంతీయ కమిటీ"}
-      - {en: "1969 agitation and the Telangana Praja Samithi", te: "1969 ఉద్యమం, తెలంగాణ ప్రజా సమితి"}
-  - name: "Mobilisation phase (1971–1990)"
-    name_te: "సమీకరణ దశ (1971–1990)"
-    paper: Paper IV
-    videos:
-      - {query: "TGPSC Group 2 Telangana movement 1971-1990 Telugu", status: TO_CURATE, url: null}
-      - {query: "TGPSC Group 2 Six Point Formula 610 GO Telugu", status: TO_CURATE, url: null}
-    topics:
-      - {en: "Mulki judgment (1972), Jai Andhra movement and the Six-Point Formula (1973)", te: "ముల్కీ తీర్పు (1972), జై ఆంధ్ర ఉద్యమం, ఆరు సూత్రాల పథకం (1973)"}
-      - {en: "Presidential Order (1975), Article 371-D and G.O. 610 (1985)", te: "రాష్ట్రపతి ఉత్తర్వులు (1975), ఆర్టికల్ 371-డి, జీవో 610 (1985)"}
-      - {en: "Regional identity, the Naxalite movement and its impact", te: "ప్రాంతీయ అస్తిత్వం, నక్సలైట్ ఉద్యమం, దాని ప్రభావం"}
-      - {en: "Cultural revival: Telangana literature, language and folk arts", te: "సాంస్కృతిక పునరుజ్జీవనం: తెలంగాణ సాహిత్యం, భాష, జానపద కళలు"}
-  - name: "Towards the formation of Telangana State (1991–2014)"
-    name_te: "తెలంగాణ రాష్ట్ర ఆవిర్భావం వైపు (1991–2014)"
-    paper: Paper IV
-    videos:
-      - {query: "TGPSC Group 2 Telangana movement 1991-2014 Telugu", status: TO_CURATE, url: null}
-      - {query: "TGPSC Group 2 Telangana state formation 2014 Telugu", status: TO_CURATE, url: null}
-    topics:
-      - {en: "Public awakening in the 1990s; civil society and intellectual forums", te: "1990ల్లో ప్రజా చైతన్యం; పౌర సమాజం, మేధావుల వేదికలు"}
-      - {en: "Formation of TRS (2001) and political mobilisation", te: "టీఆర్ఎస్ ఆవిర్భావం (2001), రాజకీయ సమీకరణ"}
-      - {en: "Girglani Commission; employees' and students' agitations", te: "గిర్‌గ్లానీ కమిషన్; ఉద్యోగుల, విద్యార్థుల ఉద్యమాలు"}
-      - {en: "2009 hunger strike and the 9 December 2009 announcement", te: "2009 నిరాహార దీక్ష, డిసెంబర్ 9, 2009 ప్రకటన"}
-      - {en: "Telangana JAC: Million March, Sakala Janula Samme, Sagara Haram", te: "తెలంగాణ జేఏసీ: మిలియన్ మార్చ్, సకల జనుల సమ్మె, సాగర హారం"}
-      - {en: "Srikrishna Committee report (2010)", te: "శ్రీకృష్ణ కమిటీ నివేదిక (2010)"}
-      - {en: "Role of students, women, artists and media; self-sacrifices", te: "విద్యార్థులు, మహిళలు, కళాకారులు, మీడియా పాత్ర; ఆత్మబలిదానాలు"}
-      - {en: "AP Reorganisation Act 2014 and the formation of Telangana (2 June 2014)", te: "ఏపీ పునర్వ్యవస్థీకరణ చట్టం 2014, తెలంగాణ ఆవిర్భావం (2 జూన్ 2014)"}
+- name: Current affairs and international relations
+  name_te: కరెంట్ అఫైర్స్, అంతర్జాతీయ సంబంధాలు
+  paper: Paper I
+  videos:
+  - {query: TGPSC Group 2 current affairs Telugu, status: TO_CURATE, url: null}
+  topics:
+  - {en: 'Current affairs: regional (Telangana)', te: 'కరెంట్ అఫైర్స్: ప్రాంతీయ (తెలంగాణ)'}
+  - {en: 'Current affairs: national', te: 'కరెంట్ అఫైర్స్: జాతీయ'}
+  - {en: 'Current affairs: international', te: 'కరెంట్ అఫైర్స్: అంతర్జాతీయ'}
+  - {en: International relations and events, te: 'అంతర్జాతీయ సంబంధాలు, సంఘటనలు'}
+- name: General science, environment and disasters
+  name_te: జనరల్ సైన్స్, పర్యావరణం, విపత్తులు
+  paper: Paper I
+  videos:
+  - {query: TGPSC Group 2 general science Telugu, status: TO_CURATE, url: null}
+  topics:
+  - {en: 'General science: physics and chemistry in daily life', te: 'జనరల్ సైన్స్: నిత్యజీవితంలో భౌతిక, రసాయన శాస్త్రాలు'}
+  - {en: 'General science: biology, health and diseases', te: 'జనరల్ సైన్స్: జీవశాస్త్రం, ఆరోగ్యం, వ్యాధులు'}
+  - {en: 'India''s achievements in science and technology (space, defence, IT, nuclear)', te: 'శాస్త్ర సాంకేతిక రంగాల్లో భారత విజయాలు (అంతరిక్షం, రక్షణ, ఐటీ, అణుశక్తి)'}
+  - {en: 'Environmental issues: pollution, climate change, biodiversity', te: 'పర్యావరణ సమస్యలు: కాలుష్యం, వాతావరణ మార్పు, జీవవైవిధ్యం'}
+  - {en: 'Disaster management: prevention and mitigation strategies', te: 'విపత్తు నిర్వహణ: నివారణ, ఉపశమన వ్యూహాలు'}
+- name: 'Geography: world, India and Telangana'
+  name_te: 'భౌగోళిక శాస్త్రం: ప్రపంచం, భారతదేశం, తెలంగాణ'
+  paper: Paper I
+  videos:
+  - {query: TGPSC Group 2 geography Telugu, status: TO_CURATE, url: null}
+  topics:
+  - {en: World geography, te: ప్రపంచ భౌగోళిక శాస్త్రం}
+  - {en: 'Indian geography: physical (relief, rivers, climate, soils)', te: 'భారతదేశ భౌగోళిక శాస్త్రం: భౌతిక (నైసర్గిక స్వరూపం, నదులు, శీతోష్ణస్థితి, నేలలు)'}
+  - {en: 'Indian geography: economic (agriculture, minerals, industries, population)', te: 'భారతదేశ భౌగోళిక శాస్త్రం: ఆర్థిక (వ్యవసాయం, ఖనిజాలు, పరిశ్రమలు, జనాభా)'}
+  - {en: 'Geography of Telangana State (districts, rivers, projects, forests, minerals)', te: 'తెలంగాణ రాష్ట్ర భౌగోళిక శాస్త్రం (జిల్లాలు, నదులు, ప్రాజెక్టులు, అడవులు, ఖనిజాలు)'}
+- name: Indian heritage, Telangana society and policies
+  name_te: భారత వారసత్వం, తెలంగాణ సమాజం, విధానాలు
+  paper: Paper I
+  videos:
+  - {query: TGPSC Group 2 Telangana culture Telugu, status: TO_CURATE, url: null}
+  topics:
+  - {en: History and cultural heritage of India, te: 'భారతదేశ చరిత్ర, సాంస్కృతిక వారసత్వం'}
+  - {en: 'Society, culture, heritage and arts of Telangana (fairs, festivals, crafts)', te: 'తెలంగాణ సమాజం, సంస్కృతి, వారసత్వం, కళలు (జాతరలు, పండుగలు, హస్తకళలు)'}
+  - {en: 'Literature of Telangana: poets and writers', te: 'తెలంగాణ సాహిత్యం: కవులు, రచయితలు'}
+  - {en: 'Policies of Telangana State: welfare and development schemes', te: 'తెలంగాణ రాష్ట్ర విధానాలు: సంక్షేమ, అభివృద్ధి పథకాలు'}
+  - {en: 'Social exclusion, rights issues and inclusive policies', te: 'సామాజిక వెలి, హక్కుల సమస్యలు, సమ్మిళిత విధానాలు'}
+- name: Reasoning, data interpretation and English
+  name_te: తార్కిక వివేచన, దత్తాంశ విశ్లేషణ, ఇంగ్లీష్
+  paper: Paper I
+  videos:
+  - {query: TGPSC Group 2 reasoning Telugu, status: TO_CURATE, url: null}
+  topics:
+  - {en: Logical reasoning and analytical ability, te: 'తార్కిక వివేచన, విశ్లేషణ సామర్థ్యం'}
+  - {en: 'Data interpretation: tables, bar and pie charts', te: 'దత్తాంశ విశ్లేషణ: పట్టికలు, బార్, పై చార్టులు'}
+  - {en: 'Basic English (10th class standard): grammar, vocabulary, comprehension', te: 'ప్రాథమిక ఇంగ్లీష్ (పదో తరగతి స్థాయి): వ్యాకరణం, పదజాలం, అవగాహన'}
+- name: Socio-cultural history of India and Telangana
+  name_te: భారతదేశ, తెలంగాణ సామాజిక-సాంస్కృతిక చరిత్ర
+  paper: Paper II
+  videos:
+  - {query: TGPSC Group 2 history Telugu, status: TO_CURATE, url: null}
+  topics:
+  - {en: 'Indus Valley civilisation: society and culture', te: 'సింధు నాగరికత: సమాజం, సంస్కృతి'}
+  - {en: Early and Later Vedic culture; Jainism and Buddhism (6th century BC), te: 'తొలి, మలి వేద సంస్కృతి; జైన, బౌద్ధ మతాలు (క్రీ.పూ. 6వ శతాబ్దం)'}
+  - {en: 'Mauryas and Guptas: society, culture, economy, administration', te: 'మౌర్యులు, గుప్తులు: సమాజం, సంస్కృతి, ఆర్థికం, పరిపాలన'}
+  - {en: 'Pallavas, Chalukyas, Cholas; Harsha and the Rajput age: art and architecture', te: 'పల్లవులు, చాళుక్యులు, చోళులు; హర్షుడు, రాజపుత్ర యుగం: కళ, వాస్తుశిల్పం'}
+  - {en: 'Delhi Sultanate: society, administration; Sufi and Bhakti movements', te: 'ఢిల్లీ సుల్తానత్: సమాజం, పరిపాలన; సూఫీ, భక్తి ఉద్యమాలు'}
+  - {en: 'Mughals: society, economy, language, literature, art and architecture', te: 'మొఘలులు: సమాజం, ఆర్థికం, భాష, సాహిత్యం, కళ, వాస్తుశిల్పం'}
+  - {en: Marathas; the Deccan under the Bahmanis and Vijayanagara, te: 'మరాఠాలు; బహమనీలు, విజయనగర పాలనలో దక్కన్'}
+  - {en: 'Advent of Europeans; British policies (Cornwallis, Wellesley, Bentinck, Dalhousie)', te: 'యూరోపియన్ల రాక; బ్రిటిష్ విధానాలు (కార్న్‌వాలిస్, వెల్లస్లీ, బెంటింక్, డల్హౌసీ)'}
+  - {en: '19th-century reform movements; social protest: Phule, Ayyankali, Narayana Guru, Periyar, Gandhi, Ambedkar', te: '19వ శతాబ్ది సంస్కరణ ఉద్యమాలు; సామాజిక నిరసన: ఫూలే, అయ్యంకాళి, నారాయణ గురు, పెరియార్,
+      గాంధీ, అంబేద్కర్'}
+  - {en: 'Indian freedom movement, 1885–1947', te: 'భారత స్వాతంత్ర్య ఉద్యమం, 1885–1947'}
+  - {en: 'Ancient Telangana: Satavahanas, Ikshvakus, Vishnukundins, Mudigonda and Vemulawada Chalukyas', te: 'ప్రాచీన తెలంగాణ: శాతవాహనులు, ఇక్ష్వాకులు, విష్ణుకుండినులు, ముదిగొండ, వేములవాడ చాళుక్యులు'}
+  - {en: 'Medieval Telangana: Kakatiyas, Rachakonda and Devarakonda Velamas, Qutb Shahis', te: 'మధ్యయుగ తెలంగాణ: కాకతీయులు, రాచకొండ, దేవరకొండ వెలమలు, కుతుబ్ షాహీలు'}
+  - {en: 'Composite culture of Telangana: Moharram, Urs, Jataras, fairs and festivals', te: 'తెలంగాణ మిశ్రమ సంస్కృతి: మొహర్రం, ఉర్సు, జాతరలు, పండుగలు'}
+  - {en: 'Asaf Jahi dynasty, Nizam-ul-Mulk to Mir Osman Ali Khan; Salar Jung reforms', te: 'అసఫ్ జాహీ వంశం, నిజాం-ఉల్-ముల్క్ నుంచి మీర్ ఉస్మాన్ అలీఖాన్ వరకు; సాలార్ జంగ్ సంస్కరణలు'}
+  - {en: 'Nizam-era society: jagirdars, zamindars, deshmukhs, doras; vetti, bhagela; position of women', te: 'నిజాం కాలపు సమాజం: జాగీర్దార్లు, జమీందార్లు, దేశ్‌ముఖ్‌లు, దొరలు; వెట్టి, భాగేల; స్త్రీల స్థితి'}
+  - {en: 'Movements in Telangana: Arya Samaj, Andhra Maha Sabha, Andhra Mahila Sabha, Adi-Hindu, literary and library', te: 'తెలంగాణలో ఉద్యమాలు: ఆర్యసమాజ్, ఆంధ్ర మహాసభ, ఆంధ్ర మహిళా సభ, ఆది-హిందూ, సాహిత్య,
+      గ్రంథాలయ'}
+  - {en: 'Ramji Gond, Kumaram Bheemu; Telangana peasant armed struggle; Police Action (1948)', te: 'రాంజీ గోండు, కుమురం భీము; తెలంగాణ రైతాంగ సాయుధ పోరాటం; పోలీస్ చర్య (1948)'}
+- name: Overview of the Indian Constitution and politics
+  name_te: భారత రాజ్యాంగం, రాజకీయాల అవలోకనం
+  paper: Paper II
+  videos:
+  - {query: TGPSC Group 2 Indian polity Telugu, status: TO_CURATE, url: null}
+  topics:
+  - {en: 'Evolution of the Constitution; nature, salient features, Preamble', te: 'రాజ్యాంగ పరిణామం; స్వభావం, ముఖ్య లక్షణాలు, ప్రవేశిక'}
+  - {en: 'Fundamental Rights, Directive Principles, Fundamental Duties', te: 'ప్రాథమిక హక్కులు, ఆదేశిక సూత్రాలు, ప్రాథమిక విధులు'}
+  - {en: 'Indian federalism: legislative, financial, administrative powers of Union and States', te: 'భారత సమాఖ్య విధానం: కేంద్ర-రాష్ట్రాల శాసన, ఆర్థిక, పరిపాలనా అధికారాలు'}
+  - {en: 'Union and State executive: President, Prime Minister, Governor, Chief Minister, Councils of Ministers', te: 'కేంద్ర, రాష్ట్ర కార్యనిర్వాహక వర్గం: రాష్ట్రపతి, ప్రధానమంత్రి, గవర్నర్, ముఖ్యమంత్రి,
+      మంత్రిమండళ్లు'}
+  - {en: Amendment procedure and major Amendment Acts, te: 'రాజ్యాంగ సవరణ విధానం, ముఖ్యమైన సవరణ చట్టాలు'}
+  - {en: 'Rural and urban governance: 73rd and 74th Amendment Acts', te: 'గ్రామీణ, పట్టణ పాలన: 73, 74వ సవరణ చట్టాలు'}
+  - {en: 'Election Commission, electoral laws, political parties, anti-defection law, electoral reforms', te: 'ఎన్నికల సంఘం, ఎన్నికల చట్టాలు, రాజకీయ పార్టీలు, పార్టీ ఫిరాయింపుల నిరోధక చట్టం, ఎన్నికల సంస్కరణలు'}
+  - {en: 'Judicial system: Supreme Court, High Courts, judicial review, judicial activism', te: 'న్యాయవ్యవస్థ: సుప్రీంకోర్టు, హైకోర్టులు, న్యాయ సమీక్ష, న్యాయ క్రియాశీలత'}
+  - {en: 'Special provisions for SC, ST, BC, women, minorities and EWS', te: 'ఎస్సీ, ఎస్టీ, బీసీ, మహిళలు, మైనారిటీలు, ఈడబ్ల్యూఎస్‌కు ప్రత్యేక నిబంధనలు'}
+  - {en: 'National Commissions: SC, ST, BC, women, minorities, human rights', te: 'జాతీయ కమిషన్లు: ఎస్సీ, ఎస్టీ, బీసీ, మహిళలు, మైనారిటీలు, మానవ హక్కులు'}
+  - {en: 'National integration: insurgency, internal security, inter-state disputes', te: 'జాతీయ సమైక్యత: తిరుగుబాట్లు, అంతర్గత భద్రత, అంతర్రాష్ట్ర వివాదాలు'}
+- name: Social structure, issues and public policies
+  name_te: సామాజిక నిర్మాణం, సమస్యలు, ప్రజా విధానాలు
+  paper: Paper II
+  videos:
+  - {query: TGPSC Group 2 Indian society Telugu, status: TO_CURATE, url: null}
+  topics:
+  - {en: 'Indian social structure: family, marriage, kinship, caste, tribe, ethnicity, religion, women', te: 'భారత సామాజిక నిర్మాణం: కుటుంబం, వివాహం, బంధుత్వం, కులం, తెగ, జాతి, మతం, స్త్రీలు'}
+  - {en: 'Inequality and exclusion: casteism, communalism, regionalism', te: 'అసమానత, వెలి: కులతత్వం, మతతత్వం, ప్రాంతీయతత్వం'}
+  - {en: 'Violence against women, child labour, human trafficking, disability, the aged, transgender issues', te: 'స్త్రీలపై హింస, బాలకార్మికులు, మానవ అక్రమ రవాణా, వైకల్యం, వృద్ధులు, ట్రాన్స్‌జెండర్ సమస్యలు'}
+  - {en: 'Social movements: peasant, tribal, backward classes, Dalit', te: 'సామాజిక ఉద్యమాలు: రైతు, గిరిజన, వెనుకబడిన తరగతుల, దళిత'}
+  - {en: 'Social movements: environmental movement, women''s movement, regional autonomy, human rights and civil rights', te: 'సామాజిక ఉద్యమాలు: పర్యావరణ ఉద్యమం, మహిళా ఉద్యమం, ప్రాంతీయ స్వయంప్రతిపత్తి,
+      మానవ, పౌర హక్కులు'}
+  - {en: 'Affirmative policies for SCs, STs, OBCs, women, minorities, labour, disabled, children', te: 'ఎస్సీ, ఎస్టీ, ఓబీసీ, మహిళలు, మైనారిటీలు, కార్మికులు, దివ్యాంగులు, పిల్లలకు సానుకూల విధానాలు'}
+  - {en: 'Welfare programmes: employment, poverty alleviation, women and child welfare, tribal welfare', te: 'సంక్షేమ కార్యక్రమాలు: ఉపాధి, పేదరిక నిర్మూలన, మహిళా శిశు సంక్షేమం, గిరిజన సంక్షేమం'}
+  - {en: 'Society in Telangana: vetti, jogini, devadasi, child labour, girl child, fluorosis, migration, distressed farmers and artisan communities', te: 'తెలంగాణ సమాజం: వెట్టి, జోగిని, దేవదాసి, బాలకార్మికులు,
+      బాలిక, ఫ్లోరోసిస్, వలసలు, సంక్షోభంలో రైతులు, చేతివృత్తుల వర్గాలు'}
+- name: 'Indian economy: issues and challenges'
+  name_te: 'భారత ఆర్థిక వ్యవస్థ: సమస్యలు, సవాళ్లు'
+  paper: Paper III
+  videos:
+  - {query: TGPSC Group 2 Indian economy Telugu, status: TO_CURATE, url: null}
+  topics:
+  - {en: 'Demography: population size and growth, demographic dividend, population policies', te: 'జనాభా శాస్త్రం: జనాభా పరిమాణం, వృద్ధి రేటు, జనాభా డివిడెండ్, జనాభా విధానాలు'}
+  - {en: 'National income: concepts, measurement, trends, sectoral contribution, per capita income', te: 'జాతీయ ఆదాయం: భావనలు, గణన పద్ధతులు, ధోరణులు, రంగాల వాటా, తలసరి ఆదాయం'}
+  - {en: 'Agriculture: cropping pattern, productivity, Green Revolution, irrigation', te: 'వ్యవసాయం: పంటల సరళి, ఉత్పాదకత, హరిత విప్లవం, నీటిపారుదల'}
+  - {en: 'Agricultural finance, marketing, agricultural pricing, subsidies, food security, agricultural labour, allied sectors', te: 'వ్యవసాయ పరపతి, మార్కెటింగ్, ధరలు, సబ్సిడీలు, ఆహార భద్రత, వ్యవసాయ కూలీలు,
+      అనుబంధ రంగాలు'}
+  - {en: 'Industry: growth, industrial policies, large industries, MSMEs, industrial finance', te: 'పరిశ్రమలు: వృద్ధి, పారిశ్రామిక విధానాలు, భారీ పరిశ్రమలు, ఎంఎస్ఎంఈలు, పారిశ్రామిక పరపతి'}
+  - {en: 'Services sector, economic infrastructure and India''s foreign trade', te: 'సేవా రంగం, ఆర్థిక మౌలిక సదుపాయాలు, భారత విదేశీ వాణిజ్యం'}
+  - {en: 'Five Year Plans (targets, achievements, failures) and NITI Aayog', te: 'పంచవర్ష ప్రణాళికలు (లక్ష్యాలు, విజయాలు, వైఫల్యాలు), నీతి ఆయోగ్'}
+  - {en: 'Budget, deficit concepts, FRBM, public revenue, expenditure, public debt, Finance Commissions', te: 'బడ్జెట్, లోటు భావనలు, ఎఫ్ఆర్‌బీఎం, ప్రజా రాబడి, వ్యయం, ప్రజా రుణం, ఆర్థిక సంఘాలు'}
+- name: Economy and development of Telangana
+  name_te: తెలంగాణ ఆర్థిక వ్యవస్థ, అభివృద్ధి
+  paper: Paper III
+  videos:
+  - {query: TGPSC Group 2 Telangana economy Telugu, status: TO_CURATE, url: null}
+  topics:
+  - {en: Telangana economy in undivided Andhra Pradesh (1956–2014), te: ఉమ్మడి ఆంధ్రప్రదేశ్‌లో తెలంగాణ ఆర్థిక వ్యవస్థ (1956–2014)}
+  - {en: 'State finances: Dhar Commission, Wanchu, Lalit and Bhargava Committees', te: 'రాష్ట్ర ఆర్థికాలు: ధర్ కమిషన్, వాంఛూ, లలిత్, భార్గవ కమిటీలు'}
+  - {en: Land reforms in Telangana, te: తెలంగాణలో భూ సంస్కరణలు}
+  - {en: 'Telangana economy since 2014: sectoral contribution, per capita income', te: '2014 నుంచి తెలంగాణ ఆర్థిక వ్యవస్థ: రంగాల వాటా, తలసరి ఆదాయం'}
+  - {en: 'Telangana demography and HRD: population growth, age structure, demographic dividend', te: 'తెలంగాణ జనాభా, మానవ వనరుల అభివృద్ధి: జనాభా వృద్ధి, వయో నిర్మాణం, జనాభా డివిడెండ్'}
+  - {en: 'Telangana agriculture: growth trends, share in GSDP/GSVA, land use and land holdings, cropping pattern', te: 'తెలంగాణ వ్యవసాయం: వృద్ధి ధోరణులు, జీఎస్‌డీపీ/జీఎస్‌వీఏలో వాటా, భూవినియోగం, భూకమతాలు,
+      పంటల సరళి'}
+  - {en: 'Telangana irrigation, allied sectors, agricultural policies and programmes', te: 'తెలంగాణ నీటిపారుదల, అనుబంధ రంగాలు, వ్యవసాయ విధానాలు, కార్యక్రమాలు'}
+  - {en: 'Telangana industry and services: share in GSDP, MSMEs, industrial policies, infrastructure', te: 'తెలంగాణ పరిశ్రమలు, సేవలు: జీఎస్‌డీపీలో వాటా, ఎంఎస్ఎంఈలు, పారిశ్రామిక విధానాలు, మౌలిక సదుపాయాలు'}
+  - {en: 'Telangana state finances: revenue, expenditure, debt, state budgets, welfare policies', te: 'తెలంగాణ రాష్ట్ర ఆర్థికాలు: రాబడి, వ్యయం, రుణం, రాష్ట్ర బడ్జెట్లు, సంక్షేమ విధానాలు'}
+- name: Issues of development and change
+  name_te: అభివృద్ధి, మార్పు సమస్యలు
+  paper: Paper III
+  videos:
+  - {query: TGPSC Group 2 development economics Telugu, status: TO_CURATE, url: null}
+  topics:
+  - {en: 'Growth and development: concepts, under-development, measurement', te: 'వృద్ధి, అభివృద్ధి: భావనలు, అల్పాభివృద్ధి, కొలమానాలు'}
+  - {en: 'Human development: HDI and Human Development Reports', te: 'మానవాభివృద్ధి: మానవాభివృద్ధి సూచీ, మానవాభివృద్ధి నివేదికలు'}
+  - {en: 'Social development: health and education, social inequalities (caste, gender, religion), social security', te: 'సామాజిక అభివృద్ధి: ఆరోగ్యం, విద్య, సామాజిక అసమానతలు (కులం, లింగం, మతం), సామాజిక
+      భద్రత'}
+  - {en: 'Poverty and unemployment: concepts, measurement, income inequalities, welfare programmes', te: 'పేదరికం, నిరుద్యోగం: భావనలు, కొలమానాలు, ఆదాయ అసమానతలు, సంక్షేమ కార్యక్రమాలు'}
+  - {en: 'Regional inequalities: urbanisation, migration, land acquisition, resettlement and rehabilitation', te: 'ప్రాంతీయ అసమానతలు: పట్టణీకరణ, వలసలు, భూసేకరణ, పునరావాసం'}
+  - {en: 'Environment and sustainable development: pollution and its control, environmental policies of India', te: 'పర్యావరణం, సుస్థిర అభివృద్ధి: కాలుష్యం, నియంత్రణ, భారత పర్యావరణ విధానాలు'}
+- name: The idea of Telangana (1948–1970)
+  name_te: తెలంగాణ భావన (1948–1970)
+  paper: Paper IV
+  videos:
+  - {query: TGPSC Group 2 Telangana movement 1948-1970 Telugu, status: TO_CURATE, url: null}
+  topics:
+  - {en: 'Telangana as a distinct cultural unit in Hyderabad State: people, tribes, languages, dialects, festivals, places', te: 'హైదరాబాద్ రాజ్యంలో ప్రత్యేక సాంస్కృతిక ప్రాంతంగా తెలంగాణ: ప్రజలు, తెగలు,
+      భాషలు, మాండలికాలు, పండుగలు, ప్రదేశాలు'}
+  - {en: 'Salar Jung reforms and the Mulki issue: Farman of 1919, Mulki League (1935)', te: 'సాలార్ జంగ్ సంస్కరణలు, ముల్కీ సమస్య: 1919 ఫర్మానా, ముల్కీ లీగ్ (1935)'}
+  - {en: Merger in 1948; military rule and Vellodi (1948–52); violation of Mulki rules, te: '1948 విలీనం; సైనిక పాలన, వెల్లోడి (1948–52); ముల్కీ నిబంధనల ఉల్లంఘన'}
+  - {en: 'Burgula Ramakrishna Rao ministry; 1952 Mulki agitation, City College incident; Jagan Mohan Reddy Committee (1953)', te: 'బూర్గుల రామకృష్ణారావు మంత్రివర్గం; 1952 ముల్కీ ఉద్యమం, సిటీ కాలేజీ ఘటన;
+      జగన్మోహన్ రెడ్డి కమిటీ (1953)'}
+  - {en: States Reorganisation Commission (Fazal Ali); Ambedkar on smaller states, te: రాష్ట్రాల పునర్వ్యవస్థీకరణ సంఘం (ఫజల్ అలీ); చిన్న రాష్ట్రాలపై అంబేద్కర్ అభిప్రాయాలు}
+  - {en: 'Formation of AP (1956): Gentlemen''s Agreement, Telangana Regional Committee', te: 'ఆంధ్రప్రదేశ్ ఏర్పాటు (1956): పెద్దమనుషుల ఒప్పందం, తెలంగాణ ప్రాంతీయ సంఘం'}
+  - {en: Violation of safeguards; migration from Coastal Andhra; development in Telangana after 1956, te: రక్షణల ఉల్లంఘన; కోస్తాంధ్ర నుంచి వలసలు; 1956 తర్వాత తెలంగాణలో అభివృద్ధి}
+  - {en: '1969 agitation: Kothagudem protests, Ravindranath''s fast; role of intellectuals, students, employees', te: '1969 ఉద్యమం: కొత్తగూడెం నిరసనలు, రవీంద్రనాథ్ నిరాహార దీక్ష; మేధావులు, విద్యార్థులు,
+      ఉద్యోగుల పాత్ర'}
+  - {en: 'Telangana Praja Samithi; All Party Accord, G.O. 36; Eight-Point and Five-Point Formulas', te: 'తెలంగాణ ప్రజా సమితి; అఖిలపక్ష ఒప్పందం, జీవో 36; ఎనిమిది సూత్రాల, ఐదు సూత్రాల పథకాలు'}
+- name: Mobilisational phase (1971–1990)
+  name_te: సమీకరణ దశ (1971–1990)
+  paper: Paper IV
+  videos:
+  - {query: TGPSC Group 2 Telangana movement 1971-1990 Telugu, status: TO_CURATE, url: null}
+  topics:
+  - {en: Court judgements on Mulki rules; Jai Andhra movement; Six-Point Formula (1973), te: ముల్కీ నిబంధనలపై కోర్టు తీర్పులు; జై ఆంధ్ర ఉద్యమం; ఆరు సూత్రాల పథకం (1973)}
+  - {en: 'Article 371-D, Presidential Order (1975), Jayabharat Reddy Committee, G.O. 610 (1985)', te: 'ఆర్టికల్ 371-డి, రాష్ట్రపతి ఉత్తర్వు (1975), జయభారత్ రెడ్డి కమిటీ, జీవో 610 (1985)'}
+  - {en: Naxalite movement; anti-landlord struggles in Jagityal–Siricilla; Rytu-Cooli Sanghams, te: నక్సలైట్ ఉద్యమం; జగిత్యాల-సిరిసిల్ల భూస్వామ్య వ్యతిరేక పోరాటాలు; రైతు-కూలీ సంఘాలు}
+  - {en: 'Alienation of tribal lands; Adivasi resistance: Jal, Jungle, Jameen', te: 'గిరిజన భూముల పరాయీకరణ; ఆదివాసీ ప్రతిఘటన: జల్, జంగల్, జమీన్'}
+  - {en: 'Regional parties in the 1980s; ''Telugu Jathi'' and Telangana identity, dialect and self-respect', te: '1980లలో ప్రాంతీయ పార్టీలు; ''తెలుగు జాతి'', తెలంగాణ అస్తిత్వం, మాండలికం, ఆత్మగౌరవం'}
+  - {en: 'New economy in Hyderabad: real estate, finance companies, film and media, corporate education and hospitals', te: 'హైదరాబాద్‌లో కొత్త ఆర్థిక వ్యవస్థ: రియల్ ఎస్టేట్, ఫైనాన్స్ కంపెనీలు, సినిమా,
+      మీడియా, కార్పొరేట్ విద్య, ఆసుపత్రులు'}
+  - {en: '1990s liberalisation: regional disparities; Madiga Dandora, Tudum Debba; agrarian crisis, decline of handicrafts', te: '1990ల సరళీకరణ: ప్రాంతీయ అసమానతలు; మాదిగ దండోరా, తుడుం దెబ్బ; వ్యవసాయ సంక్షోభం,
+      హస్తకళల క్షీణత'}
+  - {en: 'Quest for Telangana identity: intellectual debates and popular unrest', te: 'తెలంగాణ అస్తిత్వ అన్వేషణ: మేధో చర్చలు, ప్రజా అసంతృప్తి'}
+- name: Towards formation of Telangana State (1991–2014)
+  name_te: తెలంగాణ రాష్ట్ర ఏర్పాటు దిశగా (1991–2014)
+  paper: Paper IV
+  videos:
+  - {query: TGPSC Group 2 Telangana movement 1991-2014 Telugu, status: TO_CURATE, url: null}
+  topics:
+  - {en: 'Civil society awakening: Telangana Information Trust, Telangana Aikya Vedika, Bhuvanagiri Sabha', te: 'పౌర సమాజ చైతన్యం: తెలంగాణ ఇన్ఫర్మేషన్ ట్రస్ట్, తెలంగాణ ఐక్య వేదిక, భువనగిరి సభ'}
+  - {en: 'Telangana Jana Sabha, Telangana Maha Sabha, Warangal Declaration, Vidyavanthula Vedika; Osmania and Kakatiya University students', te: 'తెలంగాణ జనసభ, తెలంగాణ మహాసభ, వరంగల్ డిక్లరేషన్, విద్యావంతుల
+      వేదిక; ఉస్మానియా, కాకతీయ యూనివర్సిటీ విద్యార్థులు'}
+  - {en: TRS (2001); TRS in UPA; Girglani Committee; Telangana Employees' JAC; Pranab Mukherjee Committee, te: టీఆర్ఎస్ (2001); యూపీఏలో టీఆర్ఎస్; గిర్‌గ్లానీ కమిటీ; తెలంగాణ ఉద్యోగుల జేఏసీ; ప్రణబ్ ముఖర్జీ
+      కమిటీ}
+  - {en: '2009: Hyderabad free zone agitation; KCR''s fast unto death; Political JAC', te: '2009: హైదరాబాద్ ఫ్రీ జోన్ వ్యతిరేక ఉద్యమం; కేసీఆర్ ఆమరణ నిరాహార దీక్ష; రాజకీయ జేఏసీ'}
+  - {en: 'Role of parties: TRS, Congress, BJP, Left, TDP, MIM, Praja Front, United Front; Dalit-Bahujan groups; suicides for Telangana', te: 'పార్టీల పాత్ర: టీఆర్ఎస్, కాంగ్రెస్, బీజేపీ, వామపక్షాలు, టీడీపీ,
+      ఎంఐఎం, ప్రజా ఫ్రంట్, యునైటెడ్ ఫ్రంట్; దళిత-బహుజన సంఘాలు; తెలంగాణ కోసం ఆత్మబలిదానాలు'}
+  - {en: 'Cultural revivalism: literature, performing arts, writers, poets, singers', te: 'సాంస్కృతిక పునరుజ్జీవనం: సాహిత్యం, ప్రదర్శన కళలు, రచయితలు, కవులు, గాయకులు'}
+  - {en: 'Mass movement: students, employees, advocates, doctors, NRIs, women; Sakala Janula Samme, Non-Cooperation, Million March', te: 'ప్రజా ఉద్యమం: విద్యార్థులు, ఉద్యోగులు, న్యాయవాదులు, వైద్యులు, ఎన్నారైలు,
+      మహిళలు; సకల జనుల సమ్మె, సహాయ నిరాకరణ, మిలియన్ మార్చ్'}
+  - {en: 'Parliamentary process: UPA stand, all-party meeting, Antony Committee, Home Minister''s statements, Srikrishna Committee', te: 'పార్లమెంటరీ ప్రక్రియ: యూపీఏ వైఖరి, అఖిలపక్ష సమావేశం, ఆంటోనీ కమిటీ,
+      హోంమంత్రి ప్రకటనలు, శ్రీకృష్ణ కమిటీ'}
+  - {en: 'AP Reorganisation Act, 2014; elections and the first government of Telangana', te: 'ఏపీ పునర్వ్యవస్థీకరణ చట్టం, 2014; ఎన్నికలు, తెలంగాణ తొలి ప్రభుత్వం'}

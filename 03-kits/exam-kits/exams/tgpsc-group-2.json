@@ -18,24 +18,27 @@
      "questions": 150,
      "marks": 150,
      "topics": [
-      "Current affairs: Telangana (regional)",
+      "Current affairs: regional (Telangana)",
       "Current affairs: national",
       "Current affairs: international",
       "International relations and events",
-      "General science in everyday life",
-      "India's achievements in science and technology",
-      "Environmental issues",
-      "Disaster management: prevention and mitigation",
+      "General science: physics and chemistry in daily life",
+      "General science: biology, health and diseases",
+      "India's achievements in science and technology (space, defence, IT, nuclear)",
+      "Environmental issues: pollution, climate change, biodiversity",
+      "Disaster management: prevention and mitigation strategies",
       "World geography",
-      "Indian geography",
-      "Telangana geography",
+      "Indian geography: physical (relief, rivers, climate, soils)",
+      "Indian geography: economic (agriculture, minerals, industries, population)",
+      "Geography of Telangana State (districts, rivers, projects, forests, minerals)",
       "History and cultural heritage of India",
-      "Society, culture, heritage, arts and literature of Telangana",
-      "Policies of Telangana State",
+      "Society, culture, heritage and arts of Telangana (fairs, festivals, crafts)",
+      "Literature of Telangana: poets and writers",
+      "Policies of Telangana State: welfare and development schemes",
       "Social exclusion, rights issues and inclusive policies",
-      "Logical reasoning",
-      "Analytical ability and data interpretation",
-      "Basic English (10th class standard)"
+      "Logical reasoning and analytical ability",
+      "Data interpretation: tables, bar and pie charts",
+      "Basic English (10th class standard): grammar, vocabulary, comprehension"
      ]
     }
    ]
@@ -48,18 +51,23 @@
      "questions": 50,
      "marks": 50,
      "topics": [
-      "Indus Valley Civilisation and the Vedic period",
-      "Jainism and Buddhism; Mauryas and Guptas",
-      "Medieval India: Delhi Sultanate, Mughals, Bhakti and Sufi movements",
-      "British rule and socio-religious reform movements",
-      "Indian national movement (1885–1947)",
-      "Satavahanas, Ikshvakus and Vishnukundins in Telangana",
-      "Kakatiyas: polity, society, economy and culture",
-      "Qutb Shahis: society, culture and architecture",
-      "Asaf Jahi dynasty (Nizams): administration and reforms",
-      "Socio-cultural awakening: Adi Hindu, library and Andhra Mahasabha movements",
-      "Tribal and peasant revolts; Telangana armed struggle (1946–51)",
-      "Police action (1948) and the end of Nizam rule"
+      "Indus Valley civilisation: society and culture",
+      "Early and Later Vedic culture; Jainism and Buddhism (6th century BC)",
+      "Mauryas and Guptas: society, culture, economy, administration",
+      "Pallavas, Chalukyas, Cholas; Harsha and the Rajput age: art and architecture",
+      "Delhi Sultanate: society, administration; Sufi and Bhakti movements",
+      "Mughals: society, economy, language, literature, art and architecture",
+      "Marathas; the Deccan under the Bahmanis and Vijayanagara",
+      "Advent of Europeans; British policies (Cornwallis, Wellesley, Bentinck, Dalhousie)",
+      "19th-century reform movements; social protest: Phule, Ayyankali, Narayana Guru, Periyar, Gandhi, Ambedkar",
+      "Indian freedom movement, 1885–1947",
+      "Ancient Telangana: Satavahanas, Ikshvakus, Vishnukundins, Mudigonda and Vemulawada Chalukyas",
+      "Medieval Telangana: Kakatiyas, Rachakonda and Devarakonda Velamas, Qutb Shahis",
+      "Composite culture of Telangana: Moharram, Urs, Jataras, fairs and festivals",
+      "Asaf Jahi dynasty, Nizam-ul-Mulk to Mir Osman Ali Khan; Salar Jung reforms",
+      "Nizam-era society: jagirdars, zamindars, deshmukhs, doras; vetti, bhagela; position of women",
+      "Movements in Telangana: Arya Samaj, Andhra Maha Sabha, Andhra Mahila Sabha, Adi-Hindu, literary and library",
+      "Ramji Gond, Kumaram Bheemu; Telangana peasant armed struggle; Police Action (1948)"
      ]
     },
     {
@@ -67,17 +75,17 @@
      "questions": 50,
      "marks": 50,
      "topics": [
-      "Evolution of the Constitution; Preamble and salient features",
-      "Fundamental Rights, Directive Principles and Fundamental Duties",
-      "Union and State executive and legislature",
-      "Centre–State relations and federalism",
-      "Judiciary: Supreme Court, High Courts and judicial review",
-      "73rd and 74th Amendments: Panchayati Raj and urban local bodies",
-      "Electoral system, Election Commission and anti-defection law",
-      "Constitutional and statutory bodies (CAG, UPSC, Finance Commission, NHRC)",
-      "Special provisions for SC, ST, BC, women and minorities",
-      "Amendment procedure and important amendments",
-      "Welfare mechanisms and judicial activism"
+      "Evolution of the Constitution; nature, salient features, Preamble",
+      "Fundamental Rights, Directive Principles, Fundamental Duties",
+      "Indian federalism: legislative, financial, administrative powers of Union and States",
+      "Union and State executive: President, Prime Minister, Governor, Chief Minister, Councils of Ministers",
+      "Amendment procedure and major Amendment Acts",
+      "Rural and urban governance: 73rd and 74th Amendment Acts",
+      "Election Commission, electoral laws, political parties, anti-defection law, electoral reforms",
+      "Judicial system: Supreme Court, High Courts, judicial review, judicial activism",
+      "Special provisions for SC, ST, BC, women, minorities and EWS",
+      "National Commissions: SC, ST, BC, women, minorities, human rights",
+      "National integration: insurgency, internal security, inter-state disputes"
      ]
     },
     {
@@ -85,13 +93,14 @@
      "questions": 50,
      "marks": 50,
      "topics": [
-      "Indian social structure: caste, family, marriage, kinship, religion, tribe",
-      "Features of Telangana society",
-      "Social issues: inequality, casteism, communalism, regionalism",
-      "Violence against women, child labour and human trafficking",
-      "Disability and the aged",
-      "Social movements: peasant, tribal, Dalit, backward class, women, environment",
-      "Social policies and welfare schemes of India and Telangana"
+      "Indian social structure: family, marriage, kinship, caste, tribe, ethnicity, religion, women",
+      "Inequality and exclusion: casteism, communalism, regionalism",
+      "Violence against women, child labour, human trafficking, disability, the aged, transgender issues",
+      "Social movements: peasant, tribal, backward classes, Dalit",
+      "Social movements: environmental movement, women's movement, regional autonomy, human rights and civil rights",
+      "Affirmative policies for SCs, STs, OBCs, women, minorities, labour, disabled, children",
+      "Welfare programmes: employment, poverty alleviation, women and child welfare, tribal welfare",
+      "Society in Telangana: vetti, jogini, devadasi, child labour, girl child, fluorosis, migration, distressed farmers and artisan communities"
      ]
     }
    ]
@@ -104,16 +113,14 @@
      "questions": 50,
      "marks": 50,
      "topics": [
-      "Growth and development: concepts and national income (GDP)",
-      "Population trends and the Human Development Index",
-      "Poverty and unemployment",
-      "Economic planning: Five-Year Plans and NITI Aayog",
-      "Agriculture, allied sectors and food security",
-      "Industry and services sectors",
-      "Money, banking, RBI, monetary policy and inflation",
-      "Public finance: budget, taxation, GST and fiscal policy",
-      "External sector: balance of payments, trade and FDI",
-      "Economic reforms of 1991: liberalisation, privatisation, globalisation"
+      "Demography: population size and growth, demographic dividend, population policies",
+      "National income: concepts, measurement, trends, sectoral contribution, per capita income",
+      "Agriculture: cropping pattern, productivity, Green Revolution, irrigation",
+      "Agricultural finance, marketing, agricultural pricing, subsidies, food security, agricultural labour, allied sectors",
+      "Industry: growth, industrial policies, large industries, MSMEs, industrial finance",
+      "Services sector, economic infrastructure and India's foreign trade",
+      "Five Year Plans (targets, achievements, failures) and NITI Aayog",
+      "Budget, deficit concepts, FRBM, public revenue, expenditure, public debt, Finance Commissions"
      ]
     },
     {
@@ -121,12 +128,15 @@
      "questions": 50,
      "marks": 50,
      "topics": [
-      "Hyderabad State economy and Telangana's under-development in united AP",
-      "Land reforms: abolition of jagirdari and zamindari; tenancy",
-      "Telangana agriculture and irrigation (tanks, Mission Kakatiya, projects)",
-      "Industry, services and the IT sector in Telangana",
-      "Telangana budget, GSDP and per capita income",
-      "Welfare and development schemes of Telangana"
+      "Telangana economy in undivided Andhra Pradesh (1956–2014)",
+      "State finances: Dhar Commission, Wanchu, Lalit and Bhargava Committees",
+      "Land reforms in Telangana",
+      "Telangana economy since 2014: sectoral contribution, per capita income",
+      "Telangana demography and HRD: population growth, age structure, demographic dividend",
+      "Telangana agriculture: growth trends, share in GSDP/GSVA, land use and land holdings, cropping pattern",
+      "Telangana irrigation, allied sectors, agricultural policies and programmes",
+      "Telangana industry and services: share in GSDP, MSMEs, industrial policies, infrastructure",
+      "Telangana state finances: revenue, expenditure, debt, state budgets, welfare policies"
      ]
     },
     {
@@ -134,12 +144,12 @@
      "questions": 50,
      "marks": 50,
      "topics": [
-      "Regional and social inequality in development",
-      "Development and displacement; land acquisition and rehabilitation",
-      "Impact of economic reforms on growth, poverty and inequality",
-      "Sustainable development and the SDGs",
-      "Environment and climate change policies",
-      "Science, technology and economic development"
+      "Growth and development: concepts, under-development, measurement",
+      "Human development: HDI and Human Development Reports",
+      "Social development: health and education, social inequalities (caste, gender, religion), social security",
+      "Poverty and unemployment: concepts, measurement, income inequalities, welfare programmes",
+      "Regional inequalities: urbanisation, migration, land acquisition, resettlement and rehabilitation",
+      "Environment and sustainable development: pollution and its control, environmental policies of India"
      ]
     }
    ]
@@ -148,42 +158,50 @@
    "name": "Paper IV: Telangana Movement & State Formation",
    "sections": [
     {
-     "name": "Idea of Telangana (1948–1970)",
+     "name": "The idea of Telangana (1948–1970)",
      "questions": 50,
      "marks": 50,
      "topics": [
-      "Historical background and Telangana's distinct identity",
-      "Hyderabad State (1948–56); Mulki rules and the 1952 Mulki agitation",
-      "States Reorganisation Commission (Fazal Ali) and Telangana",
-      "Gentlemen's Agreement (1956) and the formation of Andhra Pradesh",
-      "Violation of safeguards and the Telangana Regional Committee",
-      "1969 agitation and the Telangana Praja Samithi"
+      "Telangana as a distinct cultural unit in Hyderabad State: people, tribes, languages, dialects, festivals, places",
+      "Salar Jung reforms and the Mulki issue: Farman of 1919, Mulki League (1935)",
+      "Merger in 1948; military rule and Vellodi (1948–52); violation of Mulki rules",
+      "Burgula Ramakrishna Rao ministry; 1952 Mulki agitation, City College incident; Jagan Mohan Reddy Committee (1953)",
+      "States Reorganisation Commission (Fazal Ali); Ambedkar on smaller states",
+      "Formation of AP (1956): Gentlemen's Agreement, Telangana Regional Committee",
+      "Violation of safeguards; migration from Coastal Andhra; development in Telangana after 1956",
+      "1969 agitation: Kothagudem protests, Ravindranath's fast; role of intellectuals, students, employees",
+      "Telangana Praja Samithi; All Party Accord, G.O. 36; Eight-Point and Five-Point Formulas"
      ]
     },
     {
-     "name": "Mobilisation phase (1971–1990)",
+     "name": "Mobilisational phase (1971–1990)",
      "questions": 50,
      "marks": 50,
      "topics": [
-      "Mulki judgment (1972), Jai Andhra movement and the Six-Point Formula (1973)",
-      "Presidential Order (1975), Article 371-D and G.O. 610 (1985)",
-      "Regional identity, the Naxalite movement and its impact",
-      "Cultural revival: Telangana literature, language and folk arts"
+      "Court judgements on Mulki rules; Jai Andhra movement; Six-Point Formula (1973)",
+      "Article 371-D, Presidential Order (1975), Jayabharat Reddy Committee, G.O. 610 (1985)",
+      "Naxalite movement; anti-landlord struggles in Jagityal–Siricilla; Rytu-Cooli Sanghams",
+      "Alienation of tribal lands; Adivasi resistance: Jal, Jungle, Jameen",
+      "Regional parties in the 1980s; 'Telugu Jathi' and Telangana identity, dialect and self-respect",
+      "New economy in Hyderabad: real estate, finance companies, film and media, corporate education and hospitals",
+      "1990s liberalisation: regional disparities; Madiga Dandora, Tudum Debba; agrarian crisis, decline of handicrafts",
+      "Quest for Telangana identity: intellectual debates and popular unrest"
      ]
     },
     {
-     "name": "Towards the formation of Telangana State (1991–2014)",
+     "name": "Towards formation of Telangana State (1991–2014)",
      "questions": 50,
      "marks": 50,
      "topics": [
-      "Public awakening in the 1990s; civil society and intellectual forums",
-      "Formation of TRS (2001) and political mobilisation",
-      "Girglani Commission; employees' and students' agitations",
-      "2009 hunger strike and the 9 December 2009 announcement",
-      "Telangana JAC: Million March, Sakala Janula Samme, Sagara Haram",
-      "Srikrishna Committee report (2010)",
-      "Role of students, women, artists and media; self-sacrifices",
-      "AP Reorganisation Act 2014 and the formation of Telangana (2 June 2014)"
+      "Civil society awakening: Telangana Information Trust, Telangana Aikya Vedika, Bhuvanagiri Sabha",
+      "Telangana Jana Sabha, Telangana Maha Sabha, Warangal Declaration, Vidyavanthula Vedika; Osmania and Kakatiya University students",
+      "TRS (2001); TRS in UPA; Girglani Committee; Telangana Employees' JAC; Pranab Mukherjee Committee",
+      "2009: Hyderabad free zone agitation; KCR's fast unto death; Political JAC",
+      "Role of parties: TRS, Congress, BJP, Left, TDP, MIM, Praja Front, United Front; Dalit-Bahujan groups; suicides for Telangana",
+      "Cultural revivalism: literature, performing arts, writers, poets, singers",
+      "Mass movement: students, employees, advocates, doctors, NRIs, women; Sakala Janula Samme, Non-Cooperation, Million March",
+      "Parliamentary process: UPA stand, all-party meeting, Antony Committee, Home Minister's statements, Srikrishna Committee",
+      "AP Reorganisation Act, 2014; elections and the first government of Telangana"
      ]
     }
    ]

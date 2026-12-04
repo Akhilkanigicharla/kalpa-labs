@@ -18,8 +18,9 @@ def test_exam_file_is_valid(f):
 
 
 @pytest.mark.parametrize("f", FILES, ids=IDS)
-def test_60_to_100_topics(f):
-    assert 60 <= len(E.topics(E.load(f))) <= 100
+def test_60_to_120_topics(f):
+    # 120, not 100: the official TGPSC Group-II syllabus needs 106 study topics (4 Dec 2026).
+    assert 60 <= len(E.topics(E.load(f))) <= 120
 
 
 @pytest.mark.parametrize("f", FILES, ids=IDS)

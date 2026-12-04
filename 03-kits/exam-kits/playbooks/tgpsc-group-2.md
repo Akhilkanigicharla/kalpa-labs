@@ -9,6 +9,9 @@
 - **No new Group 2 notification yet.** The last one was No. 28/2022 (783 posts). Some job sites show a "Group 2 2026 notification" with 783 posts. That's the old 2022 data with a new year on it. Don't trust it; check tgpsc.gov.in only.
 - **TGPSC is moving to computer-based tests.** Its newest exams (Town Planning, Seed Certification, 28–30 Dec 2026) are on computer (CBRT). Its 2026 notifications also say it may hold the exam on paper **or** on computer, and will **normalise** marks when there are several sessions.
   - **What this means for you:** the next Group 2 may be on a screen, not on paper. Practise both. Do every second mock on your phone or laptop with a timer (free online mocks), and the others on paper with an OMR sheet.
+- **Why some sites still say "interview":** the older Group 2 recruitment (2015–16) selected people on written marks plus an interview. The 2022 notification removed the interview. Sites that still mention it are copying the old rules.
+- **OMR care is a legal matter too:** in November 2025 the High Court cancelled the 2016 Group 2 selection list because tampered OMR sheets had been evaluated, and ordered a fresh evaluation. If the next exam is on paper, never overwrite or erase a bubble.
+- **Paper IV in 2024 went beyond the movement itself:** several questions were about politics in undivided AP and after 2014 (for example the TDP years), which drew public criticism. So also revise the post-2014 governments and the TDP era, not only 1948–2014 events.
 - **The syllabus could change** in the new notification. The Kit re-checks tgpsc.gov.in every week and will update your topic list if it does.
 - **New free material this year:** Telangana Socio-Economic Outlook **2026** (released with the 2026-27 state budget). Use this edition, not older ones: Paper III asks current state numbers.
 

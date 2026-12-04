@@ -46,3 +46,44 @@ One question is left that matters for the live bot: does the same brain improve 
 at 2R and at 1R = 2 trials (count 246 + 2 = 248). PASS: at least 200 trades in 2013–2026 (one stream has fewer
 setups than the pool), at least +0.05R in both halves, above zero at $0.80, and average R above the stream's own
 no-brain result in both halves. Akhil's bar on top: win rate at least 60%.
+
+## 1. Results (run 5 Dec 2026; section 0 pushed first in `f602537`, addendum 0b in `a078269`)
+
+**Short answer: 0 of 6 pass. The brain is real (it beats its own shuffled-label twin every time) but small: it adds 1 to 3 points of win rate and +0.06R to +0.12R a trade to a pool that loses −0.23R to −0.27R. No run comes near 60% wins. Trials count is now 248.** The brain scored 584,427 setups with 35 inputs.
+
+### 1a. All 36 streams together
+
+| Run | Trades 2013–2026 | Win % | Avg R after cost | To Jun 2019 | From Jul 2019 | At $0.80 | Verdict |
+|---|---|---|---|---|---|---|---|
+| 2.0R, no brain (every setup) | 93,996 | 33.4% | -0.228 | -0.280 | -0.176 | -0.437 | reference |
+| 2.0R, brain keeps its top 30% | 44,571 | 34.7% | -0.173 | -0.232 | -0.112 | -0.350 | fail |
+| 2.0R, brain keeps its top 10% | 15,676 | 36.1% | -0.113 | -0.150 | -0.072 | -0.238 | fail |
+| 2.0R, brain trained on shuffled labels (top 30%) | 39,444 | 33.3% | -0.222 | -0.274 | -0.172 | -0.420 | reference |
+| 1.0R, no brain (every setup) | 119,406 | 46.9% | -0.274 | -0.338 | -0.212 | -0.489 | reference |
+| 1.0R, brain keeps its top 30% | 48,891 | 48.8% | -0.194 | -0.240 | -0.150 | -0.365 | fail |
+| 1.0R, brain keeps its top 10% | 18,707 | 48.9% | -0.161 | -0.205 | -0.115 | -0.300 | fail |
+| 1.0R, brain trained on shuffled labels (top 30%) | 49,193 | 47.1% | -0.261 | -0.308 | -0.209 | -0.467 | reference |
+
+What the brain chose (2R, top 10%): 53% of its trades are on 15- and 30-minute charts against 72% with no brain. It moves toward slower charts, where cost hurts less, but still takes most trades on the fast ones.
+
+### 1b. The brain on the one profitable stream (fresh_v long 12h)
+
+| Run | Trades 2013–2026 | Win % | Avg R after cost | To Jun 2019 | From Jul 2019 | At $0.80 | Verdict |
+|---|---|---|---|---|---|---|---|
+| 2R, no brain | 460 | 38.0% | +0.092 | -0.046 | +0.226 | +0.061 | reference |
+| 2R, brain keeps its top 30% | 352 | 38.1% | +0.102 | -0.003 | +0.199 | +0.072 | fail |
+| 1R, no brain | 602 | 51.0% | -0.011 | -0.101 | +0.082 | -0.042 | reference |
+| 1R, brain keeps its top 30% | 443 | 51.9% | +0.008 | -0.039 | +0.060 | -0.023 | fail |
+
+### 1c. What the numbers say
+1. **Session, rates, dollar, VIX, war-risk and the news calendar do carry information**, and the model finds it out of sample: every brain run beats both the no-brain pool and the shuffled-label brain in both halves.
+2. **The information is worth about a tenth of an R per trade.** The pool starts a quarter of an R under water, mostly from cost on fast charts, so the result stays negative: −0.11R at best.
+3. **Win rate barely moves**: 33.4% → 36.1% at 2R and 46.9% → 48.9% at 1R. 60% is not in sight.
+4. **On the 12-hour stream the brain changes almost nothing** (38.0% → 38.1% wins, +0.092R → +0.102R at 2R, fewer trades, less total profit).
+5. **A caution about the live sleeve that this test exposed:** on 2013–June 2019 alone the 12-hour stream is slightly negative (−0.046R); its profit comes from 2009–2012 and from July 2019 on (+0.226R). A376's first half (2009–2017) hid that because it included the 2009–2012 run. The sleeve still passes A376's own rule, but it can have flat stretches of several years.
+
+### 1d. Limits
+- As stated in section 0: the dollar and geopolitical indexes arrive late in real life, so a live brain would do a little worse than this test; the news file covers US jobs, CPI and FOMC only; VIX stands in for sentiment.
+- Default model settings, no tuning, to keep the trial count honest.
+
+Run again: `cd 07-trading && python3 research/quant_brain.py /path/xauusd_M1.parquet` and the same with `stream` (about 4 minutes each). Numbers: `reports/quant-brain-2026-12-05.json`. Research only, not investment advice.

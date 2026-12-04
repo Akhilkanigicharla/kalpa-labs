@@ -6,13 +6,15 @@ import { CAPS, restorable } from "../../lib/model";
 import { daysLeft, PRICES } from "../../lib/feedback";
 import { type Row, renderSessions } from "../../lib/session-ui";
 import { backupReminder, daysAgo } from "../../lib/tools";
+import { LANG, startI18n } from "../../lib/i18n-dom";
+void startI18n();   // v0.6: Romanian (and later more) without touching the English text below
 
 type Status = { planKind: "free" | "trial" | "pro"; trialEnds: number | null; insights: "yes" | "no" | null; lastSnapshot: number | null; lastFileAt: number | null; sessions: number; persisted: boolean; plan: "free" | "pro"; every: number; limits: { freeAutoSnapshots: number; proAutoDays: number } };
 // Never throw: if the background is asleep or busy, callers get { ok: false } and show a plain message (UX pattern 20).
 const send = <T = Record<string, unknown>>(msg: object) =>
   (browser.runtime.sendMessage(msg) as Promise<T & { ok: boolean; error?: string }>).catch(() => ({ ok: false, error: "Tab Lifeboat is busy. Try again." }) as T & { ok: boolean; error?: string });
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-const n = (x: number) => x.toLocaleString("en-IN");
+const n = (x: number) => x.toLocaleString("en-US");
 const plural = (x: number, w: string) => `${n(x)} ${w}${x === 1 ? "" : "s"}`;
 const err = (e?: string) => (e || "Something went wrong.").replace(/^Error:\s*/, "");
 const when = (t: number) => stamp(new Date(t));
@@ -95,7 +97,7 @@ async function openEditor(id: string, keepScroll = false) {
     li.append(meta, mv, rm); ul.append(li);
   }
   $("edit-more").hidden = all.length <= shown;
-  $("edit-more").textContent = `Show more tabs (${n(all.length - shown)} more)`;
+  if (all.length > shown) $("edit-more").textContent = `Show more tabs (${n(all.length - shown)} more)`;
   if (!keepScroll) $("edit").scrollIntoView({ block: "start" });
 }
 function closeEditor() { editing = ""; $("edit").hidden = true; }
@@ -138,7 +140,7 @@ async function refresh() {
   $("plan").textContent = st.planKind === "pro" ? "Pro" : st.planKind === "trial" ? `Pro trial · ${left} day${left === 1 ? "" : "s"}` : "Free";
   planNow = st.planKind; trialLeft = left;
   $("trial-state").textContent = st.planKind === "pro" ? "You have Pro. Thank you for supporting Tab Lifeboat."
-    : st.planKind === "trial" ? `Your free Pro trial is on: ${left} day${left === 1 ? "" : "s"} left (until ${new Date(st.trialEnds ?? 0).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}). Everything below is unlocked.`
+    : st.planKind === "trial" ? `Your free Pro trial is on: ${left} day${left === 1 ? "" : "s"} left (until ${new Date(st.trialEnds ?? 0).toLocaleDateString(LANG === "en" ? "en-GB" : LANG, { day: "numeric", month: "short" })}). Everything below is unlocked.`
     : st.trialEnds ? "Your Pro trial has ended. Your saved sessions and trial snapshots are all still here." : "Pro · opens soon";
   $<HTMLInputElement>("insights-on").checked = st.insights === "yes";
   $("pro-tools").hidden = st.plan !== "pro";
@@ -340,14 +342,18 @@ async function driveFiles() {
 // ---- v0.5: launch prices (INR in India, USD elsewhere). Payments open with the next update; until then a tap records
 // interest (anonymous, if insights are on) and tells the person their trial keeps Pro on.
 let planNow: Status["planKind"] = "free"; let trialLeft = 0;
-const india = /(^|-)IN$/i.test(navigator.language) || /Calcutta|Kolkata/.test(Intl.DateTimeFormat().resolvedOptions().timeZone ?? "");
+const zone = Intl.DateTimeFormat().resolvedOptions().timeZone ?? "";
+const india = /(^|-)IN$/i.test(navigator.language) || /Calcutta|Kolkata/.test(zone);
+// v0.6: euro prices across Europe (most installs are in Romania); the UK and everywhere else see dollars
+const europe = !india && /^Europe\//.test(zone) && zone !== "Europe/London";
+const cur = india ? "inr" : europe ? "eur" : "usd";
 for (const el of document.querySelectorAll<HTMLElement>(".amt")) {
   const p = PRICES[el.dataset.bill as keyof typeof PRICES]; if (!p) continue;
-  el.textContent = `${india ? p.inr : p.usd}${p.per}`;
+  el.textContent = `${p[cur]}${p.per}`;
 }
 { // "Save N%" from the shown currency's own numbers (₹ and $ differ)
   const n = (t: string) => Number(t.replace(/[^0-9.]/g, ""));
-  const m = n(india ? PRICES.month.inr : PRICES.month.usd), y = n(india ? PRICES.year.inr : PRICES.year.usd);
+  const m = n(PRICES.month[cur]), y = n(PRICES.year[cur]);
   const save = document.querySelector<HTMLElement>(".save"); if (save && m && y) save.textContent = `Save ${Math.round((1 - y / (12 * m)) * 100)}%`;
 }
 for (const b of document.querySelectorAll<HTMLButtonElement>(".buy")) b.addEventListener("click", () => {
@@ -365,3 +371,7 @@ $<HTMLInputElement>("insights-on").addEventListener("change", async (e) => {
 });
 const SECTION: Record<string, string> = { "#sessions": "sessions", "#h-trash-a": "trash", "#h-find-a": "find", "#import": "import", "#h-file-a": "file", "#h-auto-a": "auto", "#pro": "pro", "#h-priv-a": "priv" };
 track("options_opened", { section: SECTION[location.hash] });
+
+// v0.6 language: Auto follows the browser; a choice is remembered and the pages reload in it
+void browser.storage.local.get("lang").then(({ lang }) => { $<HTMLSelectElement>("lang").value = typeof lang === "string" && ["en", "ro"].includes(lang) ? lang : "auto"; });
+$<HTMLSelectElement>("lang").addEventListener("change", async (e) => { await browser.storage.local.set({ lang: (e.target as HTMLSelectElement).value }); location.reload(); });

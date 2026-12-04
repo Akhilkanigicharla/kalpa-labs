@@ -5,7 +5,7 @@ import { CAPS } from "./model";
 
 type Send = <T>(msg: object) => Promise<T & { ok: boolean; error?: string }>;
 type Result = { tabs: number; asleep: number; alreadyOpen: number };
-const n = (x: number) => x.toLocaleString("en-IN");
+const n = (x: number) => x.toLocaleString("en-US");
 
 export function restoreText(r: Result & { ok: boolean; error?: string }): string {
   if (!r.ok) return r.error || "Could not open. Try again.";

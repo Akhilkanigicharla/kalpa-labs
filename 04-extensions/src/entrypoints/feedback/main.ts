@@ -3,6 +3,8 @@ import "../options/options.css";
 import "./feedback.css";
 import { STORE_REVIEW_URL } from "../../lib/feedback";
 import { FEEDBACK_MAX } from "../../lib/telemetry";
+import { startI18n } from "../../lib/i18n-dom";
+void startI18n();   // v0.6: Romanian (and later more) without touching the English text below
 
 // v0.5 feedback page. Sends only when the person presses Send; the draft is kept in this tab if sending fails
 // (UX pattern: never lose what someone typed). The background checks everything again (lib/telemetry.ts).
@@ -18,7 +20,7 @@ void send({ type: "track", name: "feedback_opened", text: JSON.stringify({ where
 
 const text = $<HTMLTextAreaElement>("text"), email = $<HTMLInputElement>("email");
 try { const d = sessionStorage.getItem(DRAFT); if (d) text.value = d; } catch { /* storage may be off */ }
-const left = () => { $("left").textContent = (FEEDBACK_MAX - text.value.length).toLocaleString("en-IN"); try { sessionStorage.setItem(DRAFT, text.value); } catch { /* ignore */ } };
+const left = () => { $("left").textContent = (FEEDBACK_MAX - text.value.length).toLocaleString("en-US"); try { sessionStorage.setItem(DRAFT, text.value); } catch { /* ignore */ } };
 text.addEventListener("input", left); left();
 email.addEventListener("blur", () => { email.toggleAttribute("aria-invalid", !!email.value.trim() && !email.checkValidity()); });
 

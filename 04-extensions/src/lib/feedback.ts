@@ -44,7 +44,7 @@ export const daysLeft = (ends: number | null, now = Date.now()) => (ends !== nul
 export const UNINSTALL_PAGE = "https://akhilkanigicharla.github.io/kalpa-labs/uninstall.html";
 /** Launch prices from research/pro-plan-2026-11-27.md (Akhil to confirm). INR for India, USD elsewhere. */
 export const PRICES = {
-  month: { usd: "$2.99", inr: "₹149", per: "/month" },
-  year: { usd: "$19", inr: "₹999", per: "/year" },
-  lifetime: { usd: "$24", inr: "₹1,499", per: " once" },
+  month: { usd: "$2.99", eur: "€2.99", inr: "₹149", per: "/month" },
+  year: { usd: "$19", eur: "€19", inr: "₹999", per: "/year" },
+  lifetime: { usd: "$24", eur: "€24", inr: "₹1,499", per: " once" },
 } as const;

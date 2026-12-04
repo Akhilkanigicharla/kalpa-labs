@@ -4,12 +4,14 @@ import { wireRestore } from "../../lib/restore-ui";
 import { favicon, hostOf, plural, type Row, relTime, renderSessions } from "../../lib/session-ui";
 import { backupReminder, clock } from "../../lib/tools";
 import "./style.css";
+import { startI18n } from "../../lib/i18n-dom";
+void startI18n();   // v0.6: Romanian (and later more) without touching the English text below
 
 // Never throw: if the background is asleep or busy, callers get { ok: false } and show a plain message (UX pattern 20).
 const send = <T = Record<string, unknown>>(msg: object) =>
   (browser.runtime.sendMessage(msg) as Promise<T & { ok: boolean; error?: string }>).catch(() => ({ ok: false, error: "Tab Lifeboat is busy. Try again." }) as T & { ok: boolean; error?: string });
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-const n = (x: number) => x.toLocaleString("en-IN");
+const n = (x: number) => x.toLocaleString("en-US");
 const short = (s: string, max = 40) => (s.length > max ? `${s.slice(0, max)}…` : s);
 /** v0.5 opt-in usage insights: the background drops anything not on the allow-list (lib/telemetry.ts). */
 const track = (name: string, props: Record<string, unknown> = {}) => void send({ type: "track", name, text: JSON.stringify(props) });

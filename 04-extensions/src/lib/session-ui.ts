@@ -4,6 +4,7 @@
 // Why: every competitor (OneTab, Session Buddy, Toby, Tab Session Manager) shows the tabs inside a session with their
 // icons and lets you open one; our v0.3 list showed only a name and a count (research/competitor-teardown-2026-12-04.md).
 import { CAPS, restorable, type Session } from "./model";
+import { LANG } from "./i18n-dom";
 import { wireRestore } from "./restore-ui";
 
 export type Row = { id: string; name: string; kind: string; createdAt: number; tabs: number; groups: number; windows: number; starred?: boolean; icons?: string[] };
@@ -23,7 +24,7 @@ export interface ListOpts {
   track?: (event: string, props?: Record<string, unknown>) => void;
 }
 
-const n = (x: number) => x.toLocaleString("en-IN");
+const n = (x: number) => x.toLocaleString("en-US");
 export const plural = (x: number, w: string) => `${n(x)} ${w}${x === 1 ? "" : "s"}`;
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string) => {
   const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e;
@@ -38,7 +39,7 @@ export function relTime(t: number, now = Date.now()): string {
   if (m < 24 * 60 && new Date(t).getDate() === new Date(now).getDate()) return `${Math.round(m / 60)} h ago`;
   const d = new Date(t), y = new Date(now); y.setDate(y.getDate() - 1);
   if (d.toDateString() === y.toDateString()) return "Yesterday";
-  return d.toLocaleDateString("en-IN", { day: "numeric", month: "short", ...(d.getFullYear() !== new Date(now).getFullYear() ? { year: "numeric" } : {}) });
+  return d.toLocaleDateString(LANG === "en" ? "en-GB" : LANG, { day: "numeric", month: "short", ...(d.getFullYear() !== new Date(now).getFullYear() ? { year: "numeric" } : {}) });
 }
 
 export function hostOf(url: string): string { try { return new URL(url).host.replace(/^www\./, ""); } catch { return ""; } }

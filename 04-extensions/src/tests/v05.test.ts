@@ -117,3 +117,26 @@ describe("v0.5.1 history: thinned, and no copy when nothing changed", () => {
     expect(fingerprint(w("x"))).not.toBe(fingerprint(w("x", false, "red")));
   });
 });
+
+describe("v0.6 languages", () => {
+  it("Romanian: exact text, numbers and the three plural forms", async () => {
+    const { translate } = await import("../lib/i18n");
+    expect(translate("Restore", "ro")).toBe("Restaurează");
+    expect(["1 tab", "2 tabs", "19 tabs", "20 tabs", "14,491 tabs"].map((s) => translate(s, "ro"))).toEqual(["1 filă", "2 file", "19 file", "20 de file", "14.491 de file"]);
+    expect(translate("Saved 29 tabs in 3 groups. Nothing was closed.", "ro")).toBe("Am salvat 29 de file în 3 grupuri. Nimic nu a fost închis.");
+    expect(translate("Imported · 121 tabs · 2 groups · just now", "ro")).toBe("Importat · 121 de file · 2 grupuri · chiar acum");
+  });
+  it("names stay untouched, unknown text stays English, English is never changed", async () => {
+    const { translate, supported } = await import("../lib/i18n");
+    expect(translate('Deleted "Restore".', "ro")).toBe("Am șters „Restore”.");
+    expect(translate("Some brand new sentence.", "ro")).toBe("Some brand new sentence.");
+    expect(translate("Restore", "en")).toBe("Restore");
+    expect([supported("ro-RO"), supported("RO"), supported("fr"), supported(undefined)]).toEqual(["ro", "ro", "en", "en"]);
+  });
+  it("every store-listing language has a name and a description of at most 132 characters", async () => {
+    const fs = await import("node:fs"); const path = await import("node:path");
+    const dir = path.resolve(__dirname, "../public/_locales");
+    for (const l of fs.readdirSync(dir)) { const m = JSON.parse(fs.readFileSync(path.join(dir, l, "messages.json"), "utf8")); expect(m.extName.message).toBe("Tab Lifeboat"); expect(m.extDesc.message.length).toBeLessThanOrEqual(132); }
+    expect(fs.readdirSync(dir).sort()).toEqual(["de", "en", "es", "fr", "hi", "pt_BR", "ro"]);
+  });
+});

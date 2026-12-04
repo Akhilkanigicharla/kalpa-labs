@@ -79,3 +79,8 @@ Sources: Chrome Web Store listings for OneTab, OneTab Plus, better-onetab, Worko
 6. **Rename cut names at 80 characters** while saving allowed 200. Now 200 everywhere.
 7. **The "select tabs" tip stuck** after switching back to "All tabs". Fixed.
 8. **Menu and keyboard-shortcut saves weren't counted** in insights; restores/deletes were all labelled "popup". Fixed.
+
+## 7. Worldwide pass (4 Dec 2026, 20:00 IST; Akhil: "most of our downloads are in Romania, pick features for the whole world")
+- Real feedback sources checked: `store/reviews.json` is empty; the Chrome Web Store reviews page can't be fetched by tools (robots); PostHog has no user events yet (0.5+ not uploaded). So there is no user feedback to act on yet; 0.6 is the first version that can collect it.
+- Built in 0.6.0: full Romanian interface (popup, settings, feedback; ~330 strings, 3 plural forms, numbers like 14.491); language picker (Auto / English / Română); store name + description in en, ro, es, pt_BR, de, fr, hi; euro prices across Europe (€2.99 / €19 / €24: Akhil to confirm); numbers and dates no longer in Indian format for everyone; backup day label uses the person's own time zone (was fixed to India time); right-click menu in the browser's language.
+- Not done: other interface languages (es, de, fr, pt, hi need one dictionary file each); Romanian privacy policy and uninstall page; a native Romanian speaker should read the text once.

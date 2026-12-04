@@ -2,6 +2,7 @@ import { backupFileName, parseBackup, restorePlan, toBackup } from "../lib/backu
 import { captureAll, restore } from "../lib/capture";
 import { DRIVE_SCOPE, type DriveDeps, DriveError, deviceName, download as driveDownload, driveFileName, list as driveList, remove as driveRemove, upload as driveUpload, gunzip, gzip, sha256, toPrune } from "../lib/drive";
 import { answerRating, daysLeft, RATE_DEFAULT, type RateState, STORE_REVIEW_URL, shouldAskRating, TRIAL_DAYS, trialActive, UNINSTALL_PAGE } from "../lib/feedback";
+import { supported, translate } from "../lib/i18n";
 import { detectAndParse, sessionsOf } from "../lib/importers";
 import { changedSince, isEmpty, mergeSessions, moveTab, removeTab, tabAt, version } from "../lib/edit";
 import { exportName, toCsv, toMarkdown, toUrlList } from "../lib/export";
@@ -348,7 +349,7 @@ export default defineBackground(() => {
   browser.tabs.onCreated.addListener(healthSoon);
   // Right-click on the toolbar icon (contextMenus: no install warning). removeAll first so an update can't duplicate ids.
   browser.runtime.onInstalled.addListener(() => {
-    void browser.contextMenus.removeAll().then(() => { for (const [id, title] of MENU) browser.contextMenus.create({ id: `save-${id}`, title, contexts: ["action"] }); }).catch(() => {});
+    void browser.contextMenus.removeAll().then(() => { const lang = supported(browser.i18n?.getUILanguage?.() ?? navigator.language); for (const [id, title] of MENU) browser.contextMenus.create({ id: `save-${id}`, title: translate(title, lang), contexts: ["action"] }); }).catch(() => {});
   });
   browser.contextMenus.onClicked.addListener((info, tab) => {
     const m = MENU.find(([id]) => info.menuItemId === `save-${id}`); if (m) void quickSave(m[0], tab?.windowId);

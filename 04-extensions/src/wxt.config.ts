@@ -9,8 +9,10 @@ export default defineConfig({
     },
   },
   manifest: {
-    name: "Tab Lifeboat",
-    description: "Save all tabs and tab groups in one click. Automatic snapshots, so a crash or update never wipes them.",
+    // v0.6: the store listing shows in the visitor's language (public/_locales: en, ro, es, pt_BR, de, fr, hi)
+    name: "__MSG_extName__",
+    description: "__MSG_extDesc__",
+    default_locale: "en",
     // contextMenus: no install warning (developer.chrome.com/docs/extensions/reference/permissions-list, read 28 Nov 2026)
     // favicon (v0.4): site icons from Chrome's own cache via /_favicon/. No install warning when paired with "tabs"
     // (developer.chrome.com/docs/extensions/how-to/ui/favicons, read 4 Dec 2026), so the update is not paused for users.

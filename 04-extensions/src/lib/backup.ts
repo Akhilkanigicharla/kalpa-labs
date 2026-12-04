@@ -78,6 +78,6 @@ export function restorePlan(stored: Session | undefined, b: Session, newId: () =
   if (!stored) return [b];
   if (sameTabs(stored, b)) return [];
   if (when(b) > when(stored)) return [b];
-  const day = new Date(when(b) + 330 * 60_000).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+  const day = new Date(when(b)).toLocaleDateString("en-GB", { day: "numeric", month: "short" });   // the person's own time zone (was fixed to India time)
   return [{ ...b, id: newId(), name: `${b.name} (from backup ${day})`.slice(0, CAPS.name) }];
 }

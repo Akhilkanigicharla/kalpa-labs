@@ -32,3 +32,40 @@ Three cross-checks, reported whatever they show:
 3. Stability: the best pick's win rate year by year, and the win rate of all scored setups by score band.
 If something passes: the next step is running the model beside the EA on the demo. If nothing passes: say so.
 Research only, not investment advice.
+
+## 1. Results (run 5 Dec 2026; section 0 pushed first in `095dc2f`)
+
+**Short answer: 0 of 4 pass. The brain lifts the pool from 44.4% to 49.5% wins and stops there: its best 10%, 5%, 2%, 1% and 0.5% all win about 49%. It can remove bad setups until what is left is a coin flip; it cannot find setups that win 60%. Trials count is now 252.** The brain scored 1,447,873 setups with 56 inputs (A381 had 35, not 34 as section 0 says; 21 are new).
+
+### 1a. Chosen setups through the EA-order simulator (1R target, 2013–2026, after $0.40 cost)
+
+| Run | Trades | Win % | Avg R | To Jun 2019 | From Jul 2019 | At $0.80 | Verdict |
+|---|---|---|---|---|---|---|---|
+| No brain, every setup on 40 streams | 295,917 | 44.4% | -0.473 | -0.603 | -0.347 | -0.890 | reference |
+| Brain keeps its best 10% | 50,960 | 49.5% | -0.246 | -0.298 | -0.202 | -0.486 | fail |
+| Best 5% | 26,564 | 49.5% | -0.213 | -0.250 | -0.182 | -0.423 | fail |
+| Best 2% | 11,061 | 49.5% | -0.185 | -0.195 | -0.174 | -0.368 | fail |
+| Best 1% | 5,843 | 48.8% | -0.174 | -0.157 | -0.197 | -0.338 | fail |
+| Brain trained on shuffled labels, best 10% | 46,835 | 45.3% | -0.415 | -0.529 | -0.310 | -0.779 | reference |
+
+### 1b. Cross-checks
+1. **Leak test: clean.** 31,028 setups before Dec 2015, 56 inputs each, computed once from the full data and once from data cut off at 1 Jan 2016: 0 inputs differ. The brain is not seeing the future.
+2. **Shuffled labels: nothing.** The scrambled brain gives 45.3% wins and -0.415R, close to no brain (44.4%, -0.473R). The real brain reaches 49.5% and −0.246R, so its lift is real.
+3. **Stability.** Best 1% by year (years with 50+ trades): win rate from 40% to 66%, 2 of 13 years above zero. By score band, every scored setup traded on its own:
+
+| Score band | Setups | Win % | Avg R | Share on 4h charts or slower |
+|---|---|---|---|---|
+| top 0.5% | 4,804 | 49.4% | -0.146 | 16% |
+| top 1% | 9,609 | 49.1% | -0.170 | 15% |
+| top 2% | 19,218 | 49.2% | -0.190 | 13% |
+| top 5% | 48,045 | 49.5% | -0.225 | 10% |
+| top 10% | 96,091 | 49.3% | -0.252 | 8% |
+| all | 960,912 | 44.5% | -0.461 | 3% |
+
+### 1c. What the numbers say
+1. **The win rate hits a ceiling just under 50%.** With a 1R target, a trade with no edge wins half the time before cost. The brain gets the chosen trades up to that line and no further, however picky it is. Picking harder only lowers the cost drag (−0.25R → −0.15R), mostly by moving to slower charts.
+2. **Adding the 5-minute charts made the pool worse** (no brain −0.473R against −0.274R without them in A381). The brain still takes many 5-minute setups, and they are the costliest.
+3. **The 21 new inputs did not raise the ceiling**: A381 reached 48.9% with 35 inputs, v2 reaches 49.5% with 56.
+4. **What 60% would need:** real knowledge of direction at the moment of entry. Across A364–A382 (252 trials: price patterns, sessions, news, rates, dollar, fear, war-risk, silver, currencies, machine learning) nothing has shown that for gold on these timeframes.
+
+Run again: `cd 07-trading && python3 research/quant_brain2.py /path/xauusd_M1.parquet /tmp/hx` (about 7 minutes). Numbers: `reports/quant-brain-v2-2026-12-05.json`. Research only, not investment advice.

@@ -8,26 +8,33 @@
   "en",
   "te"
  ],
- "pattern": "4 papers × 150 questions × 150 marks, 2½ hours each (600 marks) + interview 75 as per the 2022 scheme. Check the new notification for changes.",
+ "pattern": "Written exam: 4 objective papers, each 150 questions, 150 marks, 2½ hours (600 marks). Papers II–IV have 3 sections of 50 marks each. Selection is on written marks, followed by certificate verification only. Exam in English, Telugu and Urdu. Source: TGPSC Group-II scheme & syllabus (Notification 28/2022).",
  "papers": [
   {
    "name": "Paper I: General Studies & General Abilities",
    "sections": [
     {
-     "name": "General Studies & Abilities",
+     "name": "General Studies & General Abilities",
      "questions": 150,
      "marks": 150,
      "topics": [
-      "Current affairs: regional, national and international",
+      "Current affairs: Telangana (regional)",
+      "Current affairs: national",
+      "Current affairs: international",
       "International relations and events",
-      "General science; India's achievements in science and technology",
-      "Environmental issues; disaster management: prevention and mitigation",
-      "World geography, Indian geography and geography of Telangana",
+      "General science in everyday life",
+      "India's achievements in science and technology",
+      "Environmental issues",
+      "Disaster management: prevention and mitigation",
+      "World geography",
+      "Indian geography",
+      "Telangana geography",
       "History and cultural heritage of India",
       "Society, culture, heritage, arts and literature of Telangana",
       "Policies of Telangana State",
-      "Social exclusion; rights issues (gender, caste, tribe, disability) and inclusive policies",
-      "Logical reasoning, analytical ability and data interpretation",
+      "Social exclusion, rights issues and inclusive policies",
+      "Logical reasoning",
+      "Analytical ability and data interpretation",
       "Basic English (10th class standard)"
      ]
     }
@@ -41,14 +48,18 @@
      "questions": 50,
      "marks": 50,
      "topics": [
-      "Indus Valley civilisation; Vedic age",
-      "Buddhism and Jainism",
-      "Mauryas, Guptas and South Indian dynasties",
-      "Delhi Sultanate, Mughals, Bhakti and Sufi movements",
-      "British rule, socio-religious reform movements, national movement",
-      "Satavahanas, Ikshvakus, Vishnukundins in Telangana",
-      "Kakatiyas and Qutb Shahis",
-      "Asaf Jahis and Hyderabad State; social and cultural movements in Telangana"
+      "Indus Valley Civilisation and the Vedic period",
+      "Jainism and Buddhism; Mauryas and Guptas",
+      "Medieval India: Delhi Sultanate, Mughals, Bhakti and Sufi movements",
+      "British rule and socio-religious reform movements",
+      "Indian national movement (1885–1947)",
+      "Satavahanas, Ikshvakus and Vishnukundins in Telangana",
+      "Kakatiyas: polity, society, economy and culture",
+      "Qutb Shahis: society, culture and architecture",
+      "Asaf Jahi dynasty (Nizams): administration and reforms",
+      "Socio-cultural awakening: Adi Hindu, library and Andhra Mahasabha movements",
+      "Tribal and peasant revolts; Telangana armed struggle (1946–51)",
+      "Police action (1948) and the end of Nizam rule"
      ]
     },
     {
@@ -56,14 +67,17 @@
      "questions": 50,
      "marks": 50,
      "topics": [
-      "Making of the Constitution, Preamble, salient features",
-      "Fundamental rights, directive principles, fundamental duties",
+      "Evolution of the Constitution; Preamble and salient features",
+      "Fundamental Rights, Directive Principles and Fundamental Duties",
       "Union and State executive and legislature",
-      "Centre–State relations; federalism",
-      "Local government: 73rd and 74th amendments",
-      "Judiciary and judicial review",
-      "Election Commission and other constitutional bodies",
-      "Welfare and protection mechanisms for SC, ST, BC, minorities and women"
+      "Centre–State relations and federalism",
+      "Judiciary: Supreme Court, High Courts and judicial review",
+      "73rd and 74th Amendments: Panchayati Raj and urban local bodies",
+      "Electoral system, Election Commission and anti-defection law",
+      "Constitutional and statutory bodies (CAG, UPSC, Finance Commission, NHRC)",
+      "Special provisions for SC, ST, BC, women and minorities",
+      "Amendment procedure and important amendments",
+      "Welfare mechanisms and judicial activism"
      ]
     },
     {
@@ -71,11 +85,13 @@
      "questions": 50,
      "marks": 50,
      "topics": [
-      "Indian social structure: caste, family, tribe, religion",
-      "Social issues: inequality, gender, child labour, regionalism",
-      "Social movements",
-      "Telangana-specific social issues",
-      "Welfare policies and programmes of India and Telangana"
+      "Indian social structure: caste, family, marriage, kinship, religion, tribe",
+      "Features of Telangana society",
+      "Social issues: inequality, casteism, communalism, regionalism",
+      "Violence against women, child labour and human trafficking",
+      "Disability and the aged",
+      "Social movements: peasant, tribal, Dalit, backward class, women, environment",
+      "Social policies and welfare schemes of India and Telangana"
      ]
     }
    ]
@@ -88,11 +104,16 @@
      "questions": 50,
      "marks": 50,
      "topics": [
-      "Growth and development; national income",
-      "Demography, poverty and unemployment",
-      "Planning and NITI Aayog",
-      "Agriculture, industry and services",
-      "Money, banking, inflation and fiscal policy"
+      "Growth and development: concepts and national income (GDP)",
+      "Population trends and the Human Development Index",
+      "Poverty and unemployment",
+      "Economic planning: Five-Year Plans and NITI Aayog",
+      "Agriculture, allied sectors and food security",
+      "Industry and services sectors",
+      "Money, banking, RBI, monetary policy and inflation",
+      "Public finance: budget, taxation, GST and fiscal policy",
+      "External sector: balance of payments, trade and FDI",
+      "Economic reforms of 1991: liberalisation, privatisation, globalisation"
      ]
     },
     {
@@ -100,11 +121,12 @@
      "questions": 50,
      "marks": 50,
      "topics": [
-      "Economy of Hyderabad State and Telangana (to 2014)",
-      "Land reforms and agriculture in Telangana",
-      "Irrigation and allied sectors",
-      "Industry and services in Telangana",
-      "Telangana budget and welfare schemes"
+      "Hyderabad State economy and Telangana's under-development in united AP",
+      "Land reforms: abolition of jagirdari and zamindari; tenancy",
+      "Telangana agriculture and irrigation (tanks, Mission Kakatiya, projects)",
+      "Industry, services and the IT sector in Telangana",
+      "Telangana budget, GSDP and per capita income",
+      "Welfare and development schemes of Telangana"
      ]
     },
     {
@@ -112,11 +134,12 @@
      "questions": 50,
      "marks": 50,
      "topics": [
-      "Development dynamics and regional inequality",
-      "Economic reforms since 1991",
-      "Sustainable development and environment",
-      "Displacement and rehabilitation",
-      "Social and economic change"
+      "Regional and social inequality in development",
+      "Development and displacement; land acquisition and rehabilitation",
+      "Impact of economic reforms on growth, poverty and inequality",
+      "Sustainable development and the SDGs",
+      "Environment and climate change policies",
+      "Science, technology and economic development"
      ]
     }
    ]
@@ -125,35 +148,42 @@
    "name": "Paper IV: Telangana Movement & State Formation",
    "sections": [
     {
-     "name": "The idea of Telangana (1948–1970)",
+     "name": "Idea of Telangana (1948–1970)",
      "questions": 50,
      "marks": 50,
      "topics": [
-      "Hyderabad State in independent India; Mulki rules",
-      "States Reorganisation and the 1956 Gentlemen's Agreement",
-      "Safeguards and their violation",
-      "1969 Telangana agitation"
+      "Historical background and Telangana's distinct identity",
+      "Hyderabad State (1948–56); Mulki rules and the 1952 Mulki agitation",
+      "States Reorganisation Commission (Fazal Ali) and Telangana",
+      "Gentlemen's Agreement (1956) and the formation of Andhra Pradesh",
+      "Violation of safeguards and the Telangana Regional Committee",
+      "1969 agitation and the Telangana Praja Samithi"
      ]
     },
     {
-     "name": "Mobilisational phase (1971–1990)",
+     "name": "Mobilisation phase (1971–1990)",
      "questions": 50,
      "marks": 50,
      "topics": [
-      "Six Point Formula and Article 371D",
-      "G.O. 610 and employment issues",
-      "Cultural and political mobilisation in the 1970s–80s"
+      "Mulki judgment (1972), Jai Andhra movement and the Six-Point Formula (1973)",
+      "Presidential Order (1975), Article 371-D and G.O. 610 (1985)",
+      "Regional identity, the Naxalite movement and its impact",
+      "Cultural revival: Telangana literature, language and folk arts"
      ]
     },
     {
-     "name": "Towards formation of Telangana State (1991–2014)",
+     "name": "Towards the formation of Telangana State (1991–2014)",
      "questions": 50,
      "marks": 50,
      "topics": [
-      "Rise of the movement in the 1990s; civil society and students",
-      "Formation of TRS (2001) and political process",
-      "Srikrishna Committee; Million March, Sakala Janula Samme",
-      "AP Reorganisation Act and Telangana State formation (2 June 2014)"
+      "Public awakening in the 1990s; civil society and intellectual forums",
+      "Formation of TRS (2001) and political mobilisation",
+      "Girglani Commission; employees' and students' agitations",
+      "2009 hunger strike and the 9 December 2009 announcement",
+      "Telangana JAC: Million March, Sakala Janula Samme, Sagara Haram",
+      "Srikrishna Committee report (2010)",
+      "Role of students, women, artists and media; self-sacrifices",
+      "AP Reorganisation Act 2014 and the formation of Telangana (2 June 2014)"
      ]
     }
    ]
@@ -161,9 +191,63 @@
  ],
  "sources": [
   "https://www.tgpsc.gov.in",
-  "https://competition.careers360.com/articles/tspsc-group-2-syllabus",
-  "https://www.aceenggacademy.com/wp-content/uploads/2022/04/TSPSC-GROUP-2-SCHEME-and-SYLLABUS.pdf"
+  "https://websitenew.tgpsc.gov.in/preview/UFJFU1NOT1RFL0dyb3VwLUlJIFNjaGVtZSBhbmQgU3lsbGFidXMyMDIyMTIzMDE0Mzg0NC5wZGY=r95v17a0y2d8i13v",
+  "https://testbook.com/tspsc-group-2/syllabus-exam-pattern",
+  "https://education.sakshi.com/en/tspsc/education-news/telangana-group-2-question-paper-key-2024-pdfs-168587"
  ],
  "id": "tgpsc-group-2",
- "checked": "2026-11-06"
+ "checked": "2026-12-04",
+ "resources": {
+  "checked": "2026-12-04",
+  "official": [
+   {
+    "title": "Official Group-II scheme & syllabus (TGPSC PDF)",
+    "url": "https://websitenew.tgpsc.gov.in/preview/UFJFU1NOT1RFL0dyb3VwLUlJIFNjaGVtZSBhbmQgU3lsbGFidXMyMDIyMTIzMDE0Mzg0NC5wZGY=r95v17a0y2d8i13v"
+   },
+   {
+    "title": "TGPSC official website (notifications, keys, results)",
+    "url": "https://websitenew.tgpsc.gov.in/"
+   }
+  ],
+  "mocks": [
+   {
+    "title": "2024 Group-2 papers I–IV with official key (Sakshi Education, free)",
+    "url": "https://education.sakshi.com/en/tspsc/education-news/telangana-group-2-question-paper-key-2024-pdfs-168587",
+    "kind": "Real past paper",
+    "note": "Free. Solve in 2½ h, then mark with the official key."
+   },
+   {
+    "title": "2024 Paper II master question paper + final key (Sakshi Education)",
+    "url": "https://education.sakshi.com/en/group-2/previous-papers-2024/tspsc-group-ii-2024-paper-ii-history-polity-society-master-question-paper-final-key-173309",
+    "kind": "Real past paper",
+    "note": "Free. Solve in 2½ h, then mark with the official key."
+   }
+  ],
+  "channels": [
+   {
+    "subject": "All 4 papers (Telugu)",
+    "title": "Adda247 Telugu",
+    "url": "https://www.youtube.com/@adda247telugu",
+    "lang": "te"
+   },
+   {
+    "subject": "Society, Telangana history, development (Telugu)",
+    "title": "SKY Academy Telugu",
+    "url": "https://www.youtube.com/@Skyacademytelugu",
+    "lang": "te"
+   },
+   {
+    "subject": "Telangana movement, TG updates (Telugu)",
+    "title": "Do or Die Channel (Balaji Chirraboina)",
+    "url": "https://www.youtube.com/@DOORDIE_CHANNEL",
+    "lang": "te"
+   },
+   {
+    "subject": "All 4 papers (Telangana govt, free TV + app)",
+    "title": "T-SAT Nipuna / Vidya",
+    "url": "https://tsat.tv",
+    "lang": "te"
+   }
+  ]
+ }
 }

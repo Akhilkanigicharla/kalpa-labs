@@ -131,12 +131,68 @@ describe("v0.6 languages", () => {
     expect(translate('Deleted "Restore".', "ro")).toBe("Am șters „Restore”.");
     expect(translate("Some brand new sentence.", "ro")).toBe("Some brand new sentence.");
     expect(translate("Restore", "en")).toBe("Restore");
-    expect([supported("ro-RO"), supported("RO"), supported("fr"), supported(undefined)]).toEqual(["ro", "ro", "en", "en"]);
+    expect([supported("ro-RO"), supported("RO"), supported("pt-BR"), supported("ja"), supported(undefined)]).toEqual(["ro", "ro", "pt", "en", "en"]);
   });
   it("every store-listing language has a name and a description of at most 132 characters", async () => {
     const fs = await import("node:fs"); const path = await import("node:path");
     const dir = path.resolve(__dirname, "../public/_locales");
     for (const l of fs.readdirSync(dir)) { const m = JSON.parse(fs.readFileSync(path.join(dir, l, "messages.json"), "utf8")); expect(m.extName.message).toBe("Tab Lifeboat"); expect(m.extDesc.message.length).toBeLessThanOrEqual(132); }
     expect(fs.readdirSync(dir).sort()).toEqual(["de", "en", "es", "fr", "hi", "pt_BR", "ro"]);
+  });
+});
+
+describe("v0.7 every language file is complete and well-formed", () => {
+  it("each language has every key, and uses only the placeholders its key provides", async () => {
+    const { LANGS } = await import("../lib/i18n");
+    const keys = Object.keys(LANGS.ro!.dict);
+    expect(Object.keys(LANGS).sort()).toEqual(["de", "es", "fr", "hi", "pt", "ro"]);
+    for (const [code, { dict }] of Object.entries(LANGS)) for (const k of keys) {
+      const v = dict[k]; expect(v, `${code}: missing "${k.slice(0, 40)}"`).toBeDefined();
+      const slots = (k.match(/\{[nts]\}/g) ?? []).length;
+      for (const form of typeof v === "string" ? [v] : Object.values(v!)) {
+        const used = [...(form as string).matchAll(/\$(\d)/g)].map((m) => Number(m[1]));
+        expect(Math.max(0, ...used), `${code}: "${k.slice(0, 40)}" uses a placeholder its key doesn't have`).toBeLessThanOrEqual(slots);
+        if (slots) for (let i = 1; i <= slots; i++) expect(used, `${code}: "${k.slice(0, 40)}" drops $${i}`).toContain(i);
+      }
+    }
+  });
+  it("sample sentences in each language", async () => {
+    const { translate } = await import("../lib/i18n");
+    expect(translate("Saved 2 tabs. Nothing was closed.", "es")).toBe("Se guardaron 2 pestañas. No se cerró nada.");
+    expect(translate("1 tab · just now", "de")).toBe("1 Tab · gerade eben");
+    expect(translate("14,491 tabs", "de")).toBe("14.491 Tabs");
+    expect(translate("Restore", "fr")).toBe("Restaurer");
+    expect(translate("Found 2 tabs in 1 session.", "pt")).toBe("2 abas encontradas em 1 sessão.");
+    expect(translate("3 tabs in 2 groups", "hi")).toBe("2 ग्रुप में 3 टैब");
+  });
+});
+
+describe("v0.7 review fixes", () => {
+  it("a name is never rewritten by a catch-all pattern", async () => {
+    const { translate } = await import("../lib/i18n");
+    expect(translate("Made in China", "ro")).toBe("Made in China");
+    expect(translate("Trip in May", "es")).toBe("Trip in May");
+    expect(translate("Show me the money", "de")).toBe("Show me the money");
+    expect(translate("Edit: Trip in May", "ro")).toBe("Editare: Trip in May");
+    expect(translate("29 tabs in 3 groups", "ro")).toBe("29 de file în 3 grupuri");
+    expect(translate("deleted just now", "ro")).toBe("șters chiar acum");
+  });
+  it("the key list other languages are aligned to has not shifted", async () => {
+    const { LANGS } = await import("../lib/i18n"); const keys = Object.keys(LANGS.ro!.dict);
+    expect([keys[0], keys[17], keys[78], keys[157], keys[224], keys[348], keys.length]).toEqual(["{n} tab", "just now", "Restore", "Feedback", "Language", "Something went wrong. Nothing was sent.", 349]);
+  });
+  it("old records without a groups list are completed when read", async () => {
+    const { putSession, getSession, listSessions, _clearForTests } = await import("../lib/store"); const { countTabs } = await import("../lib/model");
+    await _clearForTests();
+    await putSession({ id: "old", name: "Old", kind: "manual", createdAt: 1, windows: [{ tabs: [{ url: "https://a.test", title: "a" }] }] } as unknown as Session);
+    expect(countTabs((await getSession("old"))!)).toEqual({ tabs: 1, groups: 0, windows: 1 });
+    expect(countTabs((await listSessions())[0]!).groups).toBe(0);
+  });
+  it("captureAll reports exactly the tabs it stored", async () => {
+    const { captureAll } = await import("../lib/capture");
+    const br = { windows: { getAll: async () => [{ id: 1, incognito: false, focused: true, tabs: [{ id: 5, url: "https://a.test", title: "a", pinned: true, groupId: -1 }, { id: 6, url: "", title: "loading", groupId: -1 }, { id: 7, url: "file:///x.pdf", title: "pdf", groupId: -1 }] }, { id: 2, incognito: true, tabs: [{ id: 9, url: "https://secret.test", groupId: -1 }] }] }, tabGroups: { get: async () => ({}) } };
+    const stored: { id: number; url: string; pinned: boolean; windowId: number }[] = [];
+    await captureAll(br as never, "manual", "x", undefined, stored);
+    expect(stored.map((t) => t.id)).toEqual([5, 7]);
   });
 });

@@ -129,11 +129,10 @@ try {
   for (const scheme of ["light", "dark"]) { await pg.emulateMedia({ colorScheme: scheme }); await pg.waitForTimeout(150); await pg.screenshot({ path: path.join(out, `popup-ask-${scheme}.png`), fullPage: true }); }
   await pg.emulateMedia({ colorScheme: "light" });
   const queued = await pg.evaluate(() => chrome.storage.local.get("tq"));
-  check(posted.length === 0 && (queued.tq ?? []).length > 0, `before an answer nothing is sent; ${(queued.tq ?? []).length} counts wait on this computer`);
-  check(!/https?:|127\.0\.0\.1|example\.com|Chrome update|Research/.test(JSON.stringify(queued.tq)), "waiting counts hold no address, title or session name");
+  check(posted.length === 0 && (queued.tq ?? []).length === 0, "before an answer nothing is sent and nothing is recorded, even on this computer");
   await pg.click("#insights-yes"); await pg.waitForTimeout(1200);
   const body = posted.join("\n");
-  check(posted.length >= 1 && body.includes('"tl_popup_opened"') && body.includes("phc_"), `after "Yes, share" the counts are sent (${posted.length} request, ${(body.match(/"event"/g) || []).length} events)`);
+  check(posted.length >= 1 && /"tl_(insights_answered|active_day)"/.test(body) && body.includes("phc_"), `after "Yes, share" the counts are sent (${posted.length} request, ${(body.match(/"event"/g) || []).length} events)`);
   check(!/127\.0\.0\.1|example\.com|Before the Chrome update|Research page/.test(body), "what was sent holds no address, title or session name");
   // feedback page: 390 px light + dark, validation, send, thank-you
   const fb = await ctx.newPage(); await fb.setViewportSize({ width: 390, height: 900 });

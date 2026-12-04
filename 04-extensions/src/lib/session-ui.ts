@@ -95,7 +95,7 @@ function sessionRow(r: Row, o: ListOpts): HTMLLIElement {
   toggle.append(icons, meta);
   if (r.starred) { const s = el("span", "star-mark", "★"); s.setAttribute("aria-label", "Starred"); toggle.append(s); }
   const status = el("p", "sess-status"); status.setAttribute("role", "status"); status.setAttribute("aria-live", "polite");
-  const open = button("Restore", "open", `Restore ${r.name}`);
+  const open = button("Restore", "open");   // no fixed aria-label: its text changes ("Open 150 tabs?", "Open 3 anyway") and must be announced
   wireRestore(open, status, r.id, r.tabs, o.send);
   head.append(toggle, open);
   const body = el("div", "sess-body"); body.id = bodyId; body.hidden = true;
@@ -152,7 +152,7 @@ async function fillBody(body: HTMLElement, r: Row, o: ListOpts, status: HTMLElem
         if (drawn >= max) return;
         if (t.groupKey && t.groupKey !== lastGroup) {
           const gr = w.groups.find((x) => x.key === t.groupKey);
-          if (gr) { const h = el("li", "grp"); const dot = el("span", "dot"); dot.style.background = GROUP_COLOR[gr.color] ?? GROUP_COLOR.grey!; h.append(dot, document.createTextNode(gr.title || "Unnamed group")); list.append(h); }
+          if (gr) { const h = el("li", "grp"); const dot = el("span", "dot"); dot.style.background = GROUP_COLOR[gr.color] ?? GROUP_COLOR.grey!; h.append(dot, gr.title ? el("span", "grp-title", gr.title) : document.createTextNode("Unnamed group")); list.append(h); }
         }
         lastGroup = t.groupKey;
         list.append(tabItem(t.url, t.title, !!t.pinned, !!t.groupKey, () => o.track?.("tab_opened", { where: o.where }))); drawn++;
@@ -178,18 +178,20 @@ function tabItem(url: string, title: string, pinned: boolean, grouped: boolean, 
 }
 
 function rename(r: Row, o: ListOpts, name: HTMLElement, status: HTMLElement, btn: HTMLButtonElement) {
+  // The field sits beside the row's toggle button, never inside it (a click in the field must not fold the row).
+  const toggle = name.closest<HTMLElement>(".sess-toggle"); if (!toggle) return;
   const input = el("input", "rename"); input.type = "text"; input.maxLength = 200; input.value = r.name; input.setAttribute("aria-label", "New name");
-  btn.hidden = true; name.replaceWith(input); input.focus(); input.select();
+  btn.hidden = true; toggle.hidden = true; toggle.after(input); input.focus(); input.select();
   let done = false;
   const finish = async (save: boolean) => {
     if (done) return; done = true;
     const v = input.value.trim();
     if (save && v && v !== r.name) {
-      const x = await o.send({ type: "rename", id: r.id, name: v });
+      const x = await o.send({ type: "rename", id: r.id, name: v, scope: "quiet" });
       if (!x.ok) status.textContent = x.error || "Could not rename.";
       await o.refresh(); return;
     }
-    input.replaceWith(name); btn.hidden = false;
+    input.remove(); toggle.hidden = false; btn.hidden = false;
   };
   input.onkeydown = (e) => { if (e.key === "Enter") void finish(true); if (e.key === "Escape") { e.stopPropagation(); void finish(false); } };
   input.onblur = () => void finish(true);

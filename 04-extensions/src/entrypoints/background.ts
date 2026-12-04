@@ -8,7 +8,7 @@ import { changedSince, isEmpty, mergeSessions, moveTab, removeTab, tabAt, versio
 import { exportName, toCsv, toMarkdown, toUrlList } from "../lib/export";
 import { checkMsg, errorText, fromUs, type Msg } from "../lib/messages";
 import { backoffMs, batchBody, bucket, clean, cleanFeedback, enqueue, FLUSH_AT, POSTHOG, post, type Queued } from "../lib/telemetry";
-import { CAPS, clip, countTabs, fingerprint, iconUrls, newId, type Session } from "../lib/model";
+import { CAPS, clip, countTabs, fingerprint, iconUrls, newId, restorable, sameKey, type Session } from "../lib/model";
 import { applyEdit, deleteForever, getSession, undoEdit, LIMITS, listSessions, listTrash, pruneAuto, purgeTrash, putSession, trashSession, undeleteSession } from "../lib/store";
 import { BANNER_DAYS, type Banner, type BannerKind, backupDue, bannerSession, clock, findDuplicates, findStale, missingTabs, type OpenTab, searchTabs, staleSince, tabTimeline, upgradeNudge } from "../lib/tools";
 
@@ -31,7 +31,9 @@ async function snapshot() {
   // v0.5.1: nothing changed since the last snapshot (same tabs, pins, groups) → don't store a copy; it's still protected
   const fp = fingerprint(s); const { lastSnapFp } = await browser.storage.local.get("lastSnapFp");
   const prev = lastSnapFp && typeof lastSnapFp === "object" ? (lastSnapFp as { id?: unknown; fp?: unknown }) : null;
-  if (!empty && prev?.fp === fp && typeof prev.id === "string" && (await getSession(prev.id))) {
+  // …and that stored snapshot must still be an untouched automatic one (editing or starring it makes it the person's own)
+  const last = !empty && prev?.fp === fp && typeof prev.id === "string" ? await getSession(prev.id) : undefined;
+  if (last && last.kind === "auto" && fingerprint(last) === fp) {
     await browser.storage.local.set({ lastSnapshot: Date.now(), lastAutoRun: Date.now() }); await setBadge(null); return null;
   }
   if (!empty) {
@@ -97,10 +99,12 @@ async function bannerInfo() {
 const UNDO_MS = 10_000;
 type LastEdit = { at: number; prev: Session[]; trashed: string[] };
 let lastEdit: LastEdit | null = null;
-async function edit(prev: Session[], puts: Session[], trashed: string[] = []) {
+async function edit(prev: Session[], puts: Session[], trashed: string[] = [], undoable = true) {
   const now = Date.now();   // every hand edit stamps updatedAt (never equal to the version the page saw)
   puts = puts.map((p) => { const was = prev.find((x) => x.id === p.id); return { ...p, updatedAt: Math.max(now, was ? version(was) + 1 : now) }; });
-  await applyEdit(puts, trashed); lastEdit = { at: Date.now(), prev, trashed };
+  await applyEdit(puts, trashed);
+  if (!undoable) return { ok: true, trashed: trashed.length > 0 };   // Star and quick Rename in the list don't replace the editor's Undo
+  lastEdit = { at: Date.now(), prev, trashed };
   await browser.storage.session.set({ lastEdit }).then(() => { lastEdit = null; }, () => browser.storage.session.remove("lastEdit").catch(() => {}));
   return { ok: true, trashed: trashed.length > 0 };
 }
@@ -123,33 +127,32 @@ function plainError(e: unknown): string {
 type Scope = "all" | "window" | "selected";
 async function saveScoped(scope: Scope, name?: string, windowId?: number) {
   const only = scope === "all" ? undefined : { windowId: windowId ?? (await browser.windows.getLastFocused({ windowTypes: ["normal"] })).id ?? -1, selected: scope === "selected" };
-  const s = await captureAll(browser, "manual", name, only);
+  const stored: Stored[] = [];
+  const s = await captureAll(browser, "manual", name, only, stored);
   const counts = countTabs(s);
   if (!counts.tabs) throw new Error(scope === "selected" ? "No tabs selected. Ctrl-click or Shift-click tabs first." : "No tabs to save in this window.");
   await putSession(s);
-  return { session: s, counts, only };
+  return { session: s, counts, only, stored };
 }
-/** v0.4 "Save and close" (OneTab's memory saver, asked for in 5 review sources): after the save is safely written,
- *  close the saved tabs. Pinned tabs and our own pages stay. A window that would be left empty keeps one new tab,
- *  so no window disappears. The popup offers "Reopen" straight after. */
-async function closeSaved(only?: { windowId: number; selected?: boolean }): Promise<number> {
+type Stored = { id: number; url: string; pinned: boolean; windowId: number };
+/** v0.4 "Save and close" (OneTab's memory saver): after the save is safely written, close the saved tabs.
+ *  v0.7: closes exactly the tabs that went into the save AND can be reopened (web pages). Local files, chrome:// and
+ *  other extensions' pages, pinned tabs, our own pages, and anything opened meanwhile all stay open.
+ *  A window that would be left empty keeps one new tab, so no window disappears. */
+async function closeSaved(stored: Stored[], focusWin?: number): Promise<number> {
   const own = browser.runtime.getURL("/");
-  const focus = only?.windowId ?? (await browser.windows.getLastFocused({ windowTypes: ["normal"] })).id;
+  const go = stored.filter((t) => !t.pinned && restorable(t.url) && !t.url.startsWith(own));
+  if (!go.length) return 0;
+  const closing = new Set(go.map((t) => t.id));
+  const focus = focusWin ?? (await browser.windows.getLastFocused({ windowTypes: ["normal"] })).id;
   const wins = await browser.windows.getAll({ populate: true, windowTypes: ["normal"] });
-  const ids: number[] = []; const emptied: number[] = [];
-  for (const w of wins) {
-    if (w.incognito || (only && w.id !== only.windowId)) continue;
-    const all = w.tabs ?? [];
-    const go = all.filter((t) => t.id !== undefined && !t.pinned && t.url && !t.url.startsWith(own) && (!only?.selected || t.highlighted));
-    if (!go.length) continue;
-    if (go.length === all.length && w.id !== undefined) emptied.push(w.id);
-    ids.push(...go.map((t) => t.id as number));
-  }
-  if (!ids.length) return 0;
+  const emptied = wins.filter((w) => w.id !== undefined && (w.tabs ?? []).length > 0 && (w.tabs ?? []).every((t) => t.id !== undefined && closing.has(t.id))).map((w) => w.id as number);
   // Like OneTab: the window you were in shows the saved list (with Restore at the top), so the tabs are one tap away.
   if (focus !== undefined) await browser.tabs.create({ windowId: focus, url: browser.runtime.getURL("/options.html#sessions"), active: true });
   for (const id of emptied) if (id !== focus) await browser.tabs.create({ windowId: id, active: true });
-  await browser.tabs.remove(ids);
+  const alive = new Set(wins.flatMap((w) => (w.tabs ?? []).map((t) => t.id)));
+  const ids = go.map((t) => t.id).filter((id) => alive.has(id));
+  if (ids.length) await browser.tabs.remove(ids);
   return ids.length;
 }
 let lastQuickSave = 0;
@@ -181,7 +184,8 @@ async function openUrlsUnlessDupes(): Promise<string[]> {
 const STALE_DAYS = 7;
 
 async function openTabs(): Promise<OpenTab[]> {
-  return (await browser.tabs.query({})).filter((t) => t.id !== undefined && t.url)
+  // never private windows (they are not in the "Before cleanup" save) and only pages that can be reopened
+  return (await browser.tabs.query({ windowType: "normal" })).filter((t) => t.id !== undefined && t.url && !t.incognito && restorable(t.url))
     .map((t) => ({ id: t.id!, url: t.url!, pinned: !!t.pinned, active: !!t.active, audible: !!t.audible, lastAccessed: (t as { lastAccessed?: number }).lastAccessed }));
 }
 
@@ -257,7 +261,7 @@ async function trackNow(event: string, raw: Record<string, unknown>, now: number
   try {
     const props = clean(event, raw); if (!props) return;
     const st = (await browser.storage.local.get(["insights", "tq"])) as Insights;
-    if (st.insights === "no") return;
+    if (st.insights !== "yes") return;   // v0.7: nothing is recorded, not even on this computer, until the person says yes
     const q = enqueue(st.tq ?? [], { event, at: now, props }, now);
     await browser.storage.local.set({ tq: q });
     if (st.insights === "yes" && q.length >= FLUSH_AT) void flush();
@@ -335,6 +339,8 @@ async function setUninstall() {
     u.searchParams.set("v", browser.runtime.getManifest().version);
     if (num(installedAt) !== null) u.searchParams.set("d", String(Math.floor((Date.now() - (installedAt as number)) / 864e5)));
     if (insights === "yes" && tid) u.searchParams.set("i", tid);
+    const { lang } = await browser.storage.local.get("lang");   // v0.7: the goodbye page opens in the language chosen in settings
+    if (typeof lang === "string" && /^[a-z]{2}$/.test(lang)) u.searchParams.set("l", lang);
     await browser.runtime.setUninstallURL(u.toString());
   } catch { /* not supported or offline: nothing to do */ }
 }
@@ -359,6 +365,7 @@ export default defineBackground(() => {
   // Feedback (27 Nov 2026): the uninstall form opens once, only when the user removes Tab Lifeboat; off until Akhil sets the link.
   // v0.5: a short "why did you leave?" page on our site (sends only if the person presses Send there)
   void setUninstall();
+  browser.storage.onChanged.addListener((ch, area) => { if (area === "local" && ch.lang) void setUninstall(); });
   browser.runtime.onInstalled.addListener((d) => {
     void (async () => {
       if (d.reason === "install") { await browser.storage.local.set({ installedAt: Date.now() }); await track("installed"); }
@@ -391,14 +398,14 @@ export default defineBackground(() => {
         case "save": { const scope: Scope = msg.scope === "window" || msg.scope === "selected" ? msg.scope : "all"; return { ok: true, ...(await saveScoped(scope, msg.name)) }; }
         case "save-close": {
           const scope: Scope = msg.scope === "window" || msg.scope === "selected" ? msg.scope : "all";
-          const { session, counts, only } = await saveScoped(scope, msg.name);
-          return { ok: true, id: session.id, counts, closed: await closeSaved(only) };
+          const { session, counts, only, stored } = await saveScoped(scope, msg.name);
+          return { ok: true, id: session.id, counts, closed: await closeSaved(stored, only?.windowId) };
         }
         case "star": {   // v0.4: toggle; a starred snapshot becomes a kept ("manual") session so it is never pruned
           const s = await getSession(msg.id ?? ""); if (!s) return GONE;
           const on = !s.starred; const next: Session = { ...s, starred: on || undefined, ...(on && s.kind === "auto" ? { kind: "manual" as const } : {}) };
           if (!on) delete next.starred;
-          await edit([s], [next]); return { ok: true, starred: on };
+          await edit([s], [next], [], false); return { ok: true, starred: on };
         }
         case "track": {   // events from our pages (popup opened, one tab opened, upgrade clicked…), checked in lib/telemetry.ts
           let props: Record<string, unknown> = {}; try { props = JSON.parse(msg.text ?? "{}"); } catch { /* ignore bad props */ }
@@ -407,6 +414,7 @@ export default defineBackground(() => {
         case "insights-set": {
           const yes = msg.name === "yes";
           await serial(() => browser.storage.local.set(yes ? { insights: "yes" } as Insights : { insights: "no", tq: [] } as Insights));
+          if (!yes) await browser.storage.local.remove("tid");   // the anonymous id goes too: later feedback can't be tied to earlier counts
           if (yes) { await track("insights_answered", { ok: true }); await activeDay(); void flush(true); await setUninstall(); } else await setUninstall();
           return { ok: true, insights: yes ? "yes" : "no" };
         }
@@ -417,7 +425,8 @@ export default defineBackground(() => {
           const recent = (Array.isArray(fbTimes) ? fbTimes : []).filter((t) => typeof t === "number" && now - t < 3600e3);
           if (recent.length >= 5) return { ok: false, error: "Thanks, we've got several messages from you this hour. Please try again later." };
           const all = await listSessions(); const p = await planInfo(now);
-          const { tid, installedAt } = (await browser.storage.local.get(["tid", "installedAt"])) as Insights & { installedAt?: number };
+          const fbSt = (await browser.storage.local.get(["tid", "installedAt", "insights"])) as Insights & { installedAt?: number };
+          const tid = fbSt.insights === "yes" ? fbSt.tid : undefined; const installedAt = fbSt.installedAt;
           const tech = raw.tech === true ? { sessions: bucket(all.length), tabs: bucket(all.reduce((a, x) => a + countTabs(x).tabs, 0)), plan: p.kind,
             days_used: num(installedAt) !== null ? Math.floor((now - (installedAt as number)) / 864e5) : null, browser_family: browserFamily(), ua: navigator.userAgent.slice(0, 200) } : {};
           const ok = await post({ api_key: POSTHOG.key, batch: [{ event: "tl_feedback", timestamp: new Date(now).toISOString(),
@@ -462,10 +471,20 @@ export default defineBackground(() => {
           const s = await getSession(msg.id ?? ""); if (!s) return { ok: false, error: "That session is gone." };
           if (restoring) return { ok: false, error: "Already restoring. One moment." };
           restoring = true; let out: Awaited<ReturnType<typeof restore>>;
-          try { out = msg.name === "dupes"   // "Open them anyway": only the pages the last restore skipped as already open
-            ? await restore(br, s, undefined, undefined, (await browser.tabs.query({})).map((t) => t.url ?? ""), true)
-            : await restore(br, s, undefined, undefined, await openUrlsUnlessDupes(), false,
-              msg.scope === "here" ? (await browser.windows.getLastFocused({ windowTypes: ["normal"] })).id : undefined); } finally { restoring = false; }
+          try {
+            if (msg.name === "dupes") {   // "Open N anyway": exactly the pages the last restore skipped, in the same place
+              const mem = ((await browser.storage.session.get("skipped").catch(() => ({} as Record<string, unknown>))).skipped ?? null) as { id: string; keys: string[]; here: boolean } | null;
+              const keys = new Set(mem && mem.id === s.id && Array.isArray(mem.keys) ? mem.keys : []);
+              const part: Session = keys.size ? { ...s, windows: s.windows.map((w) => ({ ...w, tabs: w.tabs.filter((t) => keys.has(sameKey(t.url))) })).filter((w) => w.tabs.length) } : s;
+              out = await restore(br, part, undefined, undefined, [], false, (mem?.here ?? false) ? (await browser.windows.getLastFocused({ windowTypes: ["normal"] })).id : undefined);
+              await browser.storage.session.remove("skipped").catch(() => {});
+            } else {
+              const openNow = await openUrlsUnlessDupes(); const openKeys = new Set(openNow.map(sameKey));
+              const skipKeys = [...new Set(s.windows.flatMap((w) => w.tabs).filter((t) => restorable(t.url) && openKeys.has(sameKey(t.url))).map((t) => sameKey(t.url)))];
+              await browser.storage.session.set({ skipped: { id: s.id, keys: skipKeys, here: msg.scope === "here" } }).catch(() => {});
+              out = await restore(br, s, undefined, undefined, openNow, false, msg.scope === "here" ? (await browser.windows.getLastFocused({ windowTypes: ["normal"] })).id : undefined);
+            }
+          } finally { restoring = false; }
           const { rate } = await browser.storage.local.get("rate"); const r = { ...RATE_DEFAULT, ...(rate as RateState | undefined) };
           await browser.storage.local.set({ rate: { ...r, restores: r.restores + 1 } });   // a count only, nothing about the tabs
           return { ok: true, ...out };
@@ -497,7 +516,7 @@ export default defineBackground(() => {
           return { ok: true, ...f, fileName: exportName(msg.id ? pick[0]!.name : "all-sessions", f.ext) };
         }
         case "search": return { ok: true, hits: searchTabs(await listSessions(), msg.text ?? "") };
-        case "rename": { const s = await getSession(msg.id ?? ""); if (!s) return GONE; if (changedSince(s, msg.v)) return CHANGED; return edit([s], [{ ...s, name: clip(msg.name, CAPS.name) || s.name }]); }
+        case "rename": { const s = await getSession(msg.id ?? ""); if (!s) return GONE; if (changedSince(s, msg.v)) return CHANGED; return edit([s], [{ ...s, name: clip(msg.name, CAPS.name) || s.name }], [], msg.scope !== "quiet"); }
         case "cleanup-preview": { if ((await plan()) !== "pro") return { ok: false, error: "pro" }; const t = await openTabs(); return { ok: true, duplicates: findDuplicates(t).length, stale: findStale(t, STALE_DAYS).length, days: STALE_DAYS }; }
         case "cleanup": { // saves everything first, so a cleanup can always be undone from the list
           if ((await plan()) !== "pro") return { ok: false, error: "pro" };

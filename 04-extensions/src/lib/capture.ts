@@ -6,7 +6,9 @@ import type { browser } from "wxt/browser";
 export type Br = typeof browser;
 
 /** v0.3: `only` limits the capture to one window, and `selected` to its highlighted tabs (Ctrl/Shift-click in the tab strip). */
-export async function captureAll(br: Br, kind: Session["kind"] = "manual", name?: string, only?: { windowId: number; selected?: boolean }): Promise<Session> {
+/** `stored` (optional) receives the browser id of every tab that went into the session, so "Save & close" closes exactly
+ *  those and nothing that opened or finished loading in between. */
+export async function captureAll(br: Br, kind: Session["kind"] = "manual", name?: string, only?: { windowId: number; selected?: boolean }, stored?: { id: number; url: string; pinned: boolean; windowId: number }[]): Promise<Session> {
   const wins = await br.windows.getAll({ populate: true, windowTypes: ["normal"] });
   const windows: SavedWindow[] = [];
   for (const w of wins) {
@@ -18,7 +20,10 @@ export async function captureAll(br: Br, kind: Session["kind"] = "manual", name?
     windows.push({
       focused: w.focused,
       groups: groups.map((g: { id: number; title?: string; color: string; collapsed?: boolean }) => ({ key: String(g.id), title: g.title ?? "", color: g.color as GroupColor, collapsed: !!g.collapsed })),
-      tabs: wt.filter((t) => t.url).map((t) => ({ url: t.url!, title: t.title ?? t.url!, pinned: !!t.pinned, groupKey: t.groupId !== undefined && t.groupId >= 0 ? String(t.groupId) : null })),
+      tabs: wt.filter((t) => t.url).map((t) => {
+        if (stored && t.id !== undefined && w.id !== undefined) stored.push({ id: t.id, url: t.url!, pinned: !!t.pinned, windowId: w.id });
+        return { url: t.url!, title: t.title ?? t.url!, pinned: !!t.pinned, groupKey: t.groupId !== undefined && t.groupId >= 0 ? String(t.groupId) : null };
+      }),
     });
   }
   const d = new Date();

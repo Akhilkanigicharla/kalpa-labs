@@ -3,11 +3,28 @@
 //   {n} a number (re-formatted for the language, and it picks the plural form), {t} text that is itself translated,
 //   {s} text kept exactly as it is (names, addresses). The translation refers to them as $1, $2 …
 // Anything without a translation simply stays in English, so a missing line can never break a screen.
+import { DE } from "./locales/de";
+import { ES } from "./locales/es";
+import { FR } from "./locales/fr";
+import { HI } from "./locales/hi";
+import { PT } from "./locales/pt";
 import { RO } from "./locales/ro";
 
 export type Forms = string | { one: string; few?: string; other: string };
 export type Dict = Record<string, Forms>;
-export const LANGS: Record<string, { name: string; dict: Dict }> = { ro: { name: "Română", dict: RO } };
+/** A language written as positions in RO's key list (shorter files, same keys). Pairs like "{n} tab" / "{n} tabs" share one entry. */
+export type Listed = Record<number, string | [string, string]>;
+const KEYS = Object.keys(RO);
+const TWIN: Record<number, number> = { 1: 0, 3: 2, 5: 4, 7: 6, 9: 8, 11: 10, 13: 12, 15: 14, 29: 28, 40: 39, 45: 44, 333: 312 };
+export function fromList(l: Listed): Dict {
+  const d: Dict = {};
+  KEYS.forEach((k, i) => { const v = l[i] ?? l[TWIN[i] ?? -1]; if (v !== undefined) d[k] = typeof v === "string" ? v : { one: v[0], other: v[1] }; });
+  return d;
+}
+export const LANGS: Record<string, { name: string; dict: Dict }> = {
+  ro: { name: "Română", dict: RO }, es: { name: "Español", dict: fromList(ES) }, de: { name: "Deutsch", dict: fromList(DE) },
+  fr: { name: "Français", dict: fromList(FR) }, pt: { name: "Português", dict: fromList(PT) }, hi: { name: "हिन्दी", dict: fromList(HI) },
+};
 export const supported = (l: string | undefined | null): string => { const k = (l ?? "").toLowerCase().split("-")[0] ?? ""; return k in LANGS ? k : "en"; };
 
 type Pat = { re: RegExp; kinds: string[]; out: Forms };
@@ -22,6 +39,9 @@ function patterns(lang: string): Pat[] {
   cache.set(lang, p); return p;
 }
 
+/** True when `text` has its own entry (even one spelled the same in both languages, like "Feedback"). */
+export const known = (text: string, lang: string): boolean => typeof LANGS[lang]?.dict[text.trim()] === "string";
+
 /** One piece of text into `lang`. Returns the input when there is no translation. */
 export function translate(text: string, lang: string, depth = 0): string {
   if (lang === "en" || !LANGS[lang] || !text || depth > 4) return text;
@@ -31,12 +51,15 @@ export function translate(text: string, lang: string, depth = 0): string {
   if (typeof exact === "string") return wrap(exact);
   for (const p of patterns(lang)) {
     const hit = p.re.exec(core); if (!hit) continue;
-    let count: number | null = null;
+    let count: number | null = null; let loose = false;
     const parts = p.kinds.map((kind, i) => {
       const v = hit[i + 1]!;
       if (kind === "n") { const num = Number(v.replace(/,/g, "")); count ??= num; return num.toLocaleString(lang); }
-      return kind === "t" ? translate(v, lang, depth + 1) : v;
+      if (kind !== "t") return v;
+      // a {t} slot only fits text we can translate (or a date/number): "Made in China" must not match "{t} in {t}"
+      const out = translate(v, lang, depth + 1); if (out === v && !known(v, lang) && !/\d/.test(v)) loose = true; return out;
     });
+    if (loose) continue;
     const form = typeof p.out === "string" ? p.out : (() => { const r = new Intl.PluralRules(lang).select(count ?? 0); return (r === "one" ? p.out.one : r === "few" ? p.out.few ?? p.out.other : p.out.other); })();
     return wrap(form.replace(/\$(\d)/g, (_, d: string) => parts[Number(d) - 1] ?? ""));
   }

@@ -9,7 +9,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#1D3A25">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17301F">
 <meta name="color-scheme" content="light dark">
-<title>Sorry to see you go · Tab Lifeboat</title>
+<title data-t="title">Sorry to see you go · Tab Lifeboat</title>
 <meta name="description" content="Tell us in one tap why you removed Tab Lifeboat, so we can fix it.">
 <link rel="icon" href="icon/128.png">
 <link rel="stylesheet" href="vendor/tokens.css">
@@ -18,35 +18,36 @@
 <body>
 <div class="temple"></div>
 <main class="wrap">
-  <h1>Sorry to see you go</h1>
-  <p>Tab Lifeboat has been removed. One tap below tells us what to fix. It's anonymous unless you leave an email.</p>
-  <p class="muted"><b>Your saved tabs:</b> removing the extension deletes the sessions stored in this browser. If you downloaded a backup file, keep it: reinstalling and choosing <i>Restore from a backup file</i> brings everything back.</p>
+  <h1 data-t="h1">Sorry to see you go</h1>
+  <p data-t="lead">Tab Lifeboat has been removed. One tap below tells us what to fix. It's anonymous unless you leave an email.</p>
+  <p class="muted"><b data-t="savedB">Your saved tabs:</b> <span data-t="saved">removing the extension deletes the sessions stored in this browser. If you downloaded a backup file, keep it: reinstalling and choosing “Restore from a backup file” brings everything back.</span></p>
   <form id="bye" class="card" novalidate>
     <fieldset>
-      <legend><h2>Why did you remove it?</h2></legend>
-      <label class="opt"><input type="radio" name="reason" value="not_working"> It didn't work as I expected</label>
-      <label class="opt"><input type="radio" name="reason" value="lost_tabs"> I lost tabs or sessions</label>
-      <label class="opt"><input type="radio" name="reason" value="missing_feature"> A feature I need is missing</label>
-      <label class="opt"><input type="radio" name="reason" value="too_complicated"> Too complicated</label>
-      <label class="opt"><input type="radio" name="reason" value="slow"> It made my browser slow</label>
-      <label class="opt"><input type="radio" name="reason" value="switched"> I switched to another tool</label>
-      <label class="opt"><input type="radio" name="reason" value="privacy"> Privacy or permission worries</label>
-      <label class="opt"><input type="radio" name="reason" value="temporary"> I only needed it for a while</label>
-      <label class="opt"><input type="radio" name="reason" value="other"> Something else</label>
+      <legend><h2 data-t="why">Why did you remove it?</h2></legend>
+      <label class="opt"><input type="radio" name="reason" value="not_working"> <span data-t="not_working">It didn't work as I expected</span></label>
+      <label class="opt"><input type="radio" name="reason" value="lost_tabs"> <span data-t="lost_tabs">I lost tabs or sessions</span></label>
+      <label class="opt"><input type="radio" name="reason" value="missing_feature"> <span data-t="missing_feature">A feature I need is missing</span></label>
+      <label class="opt"><input type="radio" name="reason" value="too_complicated"> <span data-t="too_complicated">Too complicated</span></label>
+      <label class="opt"><input type="radio" name="reason" value="slow"> <span data-t="slow">It made my browser slow</span></label>
+      <label class="opt"><input type="radio" name="reason" value="switched"> <span data-t="switched">I switched to another tool</span></label>
+      <label class="opt"><input type="radio" name="reason" value="privacy"> <span data-t="privacy">Privacy or permission worries</span></label>
+      <label class="opt"><input type="radio" name="reason" value="temporary"> <span data-t="temporary">I only needed it for a while</span></label>
+      <label class="opt"><input type="radio" name="reason" value="other"> <span data-t="other">Something else</span></label>
     </fieldset>
-    <label for="more"><b>Anything else?</b> <span class="muted">(optional)</span></label>
-    <textarea id="more" rows="4" maxlength="1000" placeholder="Which tool did you switch to, or what was missing?"></textarea>
-    <label for="email"><b>Email, if you'd like a reply</b> <span class="muted">(optional)</span></label>
+    <label for="more"><b data-t="more">Anything else?</b> <span class="muted" data-t="opt">(optional)</span></label>
+    <textarea id="more" rows="4" maxlength="1000" data-tp="morePh" placeholder="Which tool did you switch to, or what was missing?"></textarea>
+    <label for="email"><b data-t="email">Email, if you'd like a reply</b> <span class="muted" data-t="opt">(optional)</span></label>
     <input id="email" type="email" maxlength="254" autocomplete="email" inputmode="email" placeholder="you@example.com">
     <p id="msg" role="status" aria-live="polite"></p>
-    <button id="send" type="submit" class="btn">Send</button>
+    <button id="send" type="submit" class="btn" data-t="send">Send</button>
   </form>
   <section id="thanks" class="card" hidden>
-    <h2 tabindex="-1">Thank you</h2>
-    <p>We read every answer. Changed your mind? <a href="https://chromewebstore.google.com/detail/kkdmhgljkdoclnifiegbiaklgjmnbfcc">Reinstall Tab Lifeboat</a>.</p>
+    <h2 tabindex="-1" data-t="thanks">Thank you</h2>
+    <p><span data-t="read">We read every answer. Changed your mind?</span> <a href="https://chromewebstore.google.com/detail/kkdmhgljkdoclnifiegbiaklgjmnbfcc" data-t="reinstall">Reinstall Tab Lifeboat</a>.</p>
   </section>
-  <p class="muted">Sent to Kalpa Labs' feedback inbox (PostHog, EU) only when you press Send. <a href="privacy.html#feedback">Privacy policy</a>.</p>
+  <p class="muted"><span data-t="sent">Sent to Kalpa Labs' feedback inbox (PostHog, EU) only when you press Send.</span> <a id="policy" href="privacy.html#feedback" data-t="policy">Privacy policy</a>.</p>
 </main>
+<script src="uninstall-i18n.js"></script>
 <script src="uninstall.js"></script>
 </body>
 </html>

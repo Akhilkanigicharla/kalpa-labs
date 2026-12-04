@@ -84,3 +84,23 @@ Sources: Chrome Web Store listings for OneTab, OneTab Plus, better-onetab, Worko
 - Real feedback sources checked: `store/reviews.json` is empty; the Chrome Web Store reviews page can't be fetched by tools (robots); PostHog has no user events yet (0.5+ not uploaded). So there is no user feedback to act on yet; 0.6 is the first version that can collect it.
 - Built in 0.6.0: full Romanian interface (popup, settings, feedback; ~330 strings, 3 plural forms, numbers like 14.491); language picker (Auto / English / Română); store name + description in en, ro, es, pt_BR, de, fr, hi; euro prices across Europe (€2.99 / €19 / €24: Akhil to confirm); numbers and dates no longer in Indian format for everyone; backup day label uses the person's own time zone (was fixed to India time); right-click menu in the browser's language.
 - Not done: other interface languages (es, de, fr, pt, hi need one dictionary file each); Romanian privacy policy and uninstall page; a native Romanian speaker should read the text once.
+
+## 8. Version 0.7.0: independent review and languages (4 Dec 2026, late)
+A fresh reviewer with no context read the code and reported 11 defects; all 11 are fixed and each has a test.
+| # | Defect found | Fix | Test |
+|---|---|---|---|
+| 1 | Save & close could close tabs that cannot be reopened (chrome://, local files) or that opened meanwhile | closes only tabs that were stored, are web pages, unpinned and not ours | review.e2e, v05.test |
+| 2 | "Open N anyway" reopened the whole session | opens only the pages skipped the first time, in the same place | review.e2e |
+| 3 | Translation layer could rewrite a user's own group or session name | names and addresses are never translated; catch-all patterns need translatable parts | v05.test |
+| 4 | Change detection skipped a snapshot after the last one was edited | compares against the stored snapshot only while it is still an untouched auto one | vitest |
+| 5 | Usage counts were queued before consent and sent after "yes" | nothing is recorded until yes | screens.e2e, review.e2e |
+| 6 | Feedback after opting out still carried the old random id | id is deleted on "no" | vitest |
+| 7 | Pro cleanup could close private-window or unrestorable tabs | normal windows, restorable pages only | vitest |
+| 8 | Rename field sat inside a button | placed beside it | a11y.e2e |
+| 9 | Star and quick rename replaced the editor's Undo | they no longer take the undo slot | vitest |
+| 10 | Old records without `groups` could break counts | completed on read | v05.test |
+| 11 | Fixed label on Restore hid its changing text from screen readers | label removed | a11y.e2e |
+
+Also found while testing as a customer: the goodbye form stayed on screen after "Send" (CSS overrode `hidden`); fixed and guarded in bye.e2e.
+Not confirmed either way (reviewer's open notes, to check before the Depth tick A90): size limit of the daily backup `data:` URL with very large libraries; order of the restore banner vs the first snapshot at startup.
+Languages: interface in en, ro, es, de, fr, pt, hi (349 strings each, completeness test + a guard on key order). All six translations were written by Claude and are **not read by a native speaker yet**.

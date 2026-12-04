@@ -157,7 +157,7 @@ describe("A231 undo delete: Recently deleted keeps a session 7 days", () => {
     expect(await listSessions()).toEqual([]);
     expect((await listTrash(1000)).map((t) => [t.id, t.deletedAt])).toEqual([["s1", 1000]]);
     expect(await undeleteSession("s1")).toBe(true);
-    expect(await listSessions()).toEqual([s]);
+    expect(await listSessions()).toEqual([{ ...s, windows: s.windows.map((w) => ({ ...w, groups: w.groups ?? [] })) }]);   // v0.7: old records are completed on read
     expect(await listTrash(1000)).toEqual([]);
   });
   it("unknown ids are refused, not crashed", async () => {

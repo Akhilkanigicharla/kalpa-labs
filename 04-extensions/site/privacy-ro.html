@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#1D3A25">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17301F">
+<meta name="color-scheme" content="light dark">
+<title>Politica de confidențialitate · Tab Lifeboat</title>
+<link rel="icon" href="icon/128.png">
+<link rel="stylesheet" href="vendor/tokens.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+{{NAV:privacy}}
+<main class="wrap">
+  <h1>Politica de confidențialitate</h1>
+  <p class="muted">Ultima actualizare: {{UPDATED}}. Se aplică extensiei Chrome Tab Lifeboat și acestui site. Aceasta este o traducere de curtoazie; în caz de diferențe, prevalează <a href="privacy.html" hreflang="en" lang="en">versiunea în engleză</a>.</p>
+
+  <h2 id="short">Pe scurt</h2>
+  <p>Filele tale rămân pe calculatorul tău. Fără conturi și fără reclame; nu îți vindem și nu îți distribuim niciodată datele. Doar două lucruri pot ajunge la noi, și numai dacă le alegi: <b>statistici anonime de utilizare</b> (oprite până spui da) și <b>feedbackul pe care îl trimiți</b>. Niciunul nu conține vreodată filele, adresele web sau titlurile paginilor tale.</p>
+
+  <h2 id="what">Ce date folosește extensia și de ce</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Date</th><th>De ce</th><th>Unde sunt păstrate</th></tr></thead>
+    <tbody>
+      <tr><td>Titlurile și linkurile (URL) filelor deschise, numele și culorile grupurilor de file, așezarea ferestrelor</td><td>Doar pentru a salva și restaura sesiunile și instantaneele tale, singurul scop al extensiei</td><td>În browserul tău, pe calculatorul tău (IndexedDB). Nu ne sunt trimise niciodată.</td></tr>
+      <tr><td>Fișierele pe care alegi să le imporți (text OneTab, fișier Session Buddy) sau un fișier de rezervă Tab Lifeboat</td><td>Pentru a adăuga acele sesiuni</td><td>Citite pe calculatorul tău; sesiunile se păstrează ca mai sus</td></tr>
+      <tr><td>Setări și orele instantaneelor</td><td>Pentru instantaneele automate</td><td>În browserul tău, pe calculatorul tău</td></tr>
+      <tr><td>Statistici anonime de utilizare, <b>doar dacă bifezi „Trimite statistici anonime de utilizare”</b>: ce funcții folosești (de ex. „a salvat o fereastră”, „a restaurat”, „a deschis o filă”), numere rotunjite (de ex. „26–50 de file”), versiunea extensiei și a browserului, planul, zilele de la instalare, țara conexiunii tale și un ID aleatoriu creat pe calculatorul tău</td><td>Ca să aflăm ce funcții îi ajută pe oameni și ce trebuie reparat</td><td>Trimise furnizorului nostru de analiză PostHog (servere în UE), fără adresa IP. Păstrate cel mult 12 luni.</td></tr>
+      <tr><td>Feedbackul trimis din pagina de feedback sau din pagina „de ce ai plecat?”: mesajul, nota, subiectul, e-mailul opțional și (dacă lași căsuța bifată) browserul, versiunea și numere rotunjite ale sesiunilor și filelor tale</td><td>Ca să îl citim, să îți răspundem dacă ai cerut și să reparăm</td><td>Trimis către PostHog (UE) doar când apeși Trimite. Păstrat cel mult 24 de luni sau șters mai devreme la cerere.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Permisiunile cerute în Chrome: <b>tabs</b> și <b>tabGroups</b> (citirea și redeschiderea filelor și grupurilor), <b>alarms</b> (instantanee la interval), <b>storage</b> și <b>unlimitedStorage</b> (păstrarea în siguranță a sesiunilor mari). <b>contextMenus</b> adaugă „Salvează toate filele”, „Salvează fereastra aceasta” și „Salvează filele selectate” la clic dreapta pe pictograma Tab Lifeboat. <b>favicon</b> arată mica pictogramă a fiecărei pagini salvate, citită din memoria de pictograme a Chrome de pe calculatorul tău (nu se trimite nicio cerere către site). Dacă pornești fișierul zilnic de rezervă din Pro, se cere și <b>downloads</b>, doar pentru a salva acel fișier în dosarul tău Descărcări. Dacă pornești copia de rezervă în Google Drive, se cere <b>identity</b>, doar pentru a obține de la Google permisiunea de a scrie în dosarul ascuns Tab Lifeboat din Drive-ul tău. Dacă nu pornești statisticile de utilizare și nu trimiți feedback, extensia gratuită nu face nicio cerere în rețea.</p>
+
+  <h2 id="pro">Când se deschide Pro</h2>
+  <ul>
+    <li><b>Perioada de probă Pro:</b> fiecare copie Tab Lifeboat primește 14 zile de Pro gratuit, calculate pe calculatorul tău; nu se trimite nimic pentru a o porni sau încheia. Când se încheie, nimic din ce ai salvat nu se șterge.</li>
+    <li><b>Verificarea licenței:</b> încă nefolosită. Nu se vinde încă nimic, deci nu există cheie de licență și nici date de cumpărare. Înainte de deschiderea unui plan plătit, această politică va fi actualizată cu numele procesatorului de plăți și exact ce primește.</li>
+    <li><b>Copie de rezervă în Google Drive (opțional, Pro):</b> dacă o pornești, Chrome cere folosirea contului tău Google. Tab Lifeboat salvează apoi, la fiecare oră și doar dacă s-a schimbat ceva, o copie comprimată a sesiunilor salvate (titluri, adrese, grupuri de file) într-un dosar ascuns Tab Lifeboat din Google Drive-ul <i>tău</i>. Folosește permisiunea Google <code>drive.appdata</code>, care ajunge doar la acel dosar ascuns: nu la fișierele tale și nu la restul Drive-ului. Copiile circulă direct între browserul tău și Google; nu trec niciodată prin Kalpa Labs și nu avem niciun server care le-ar putea primi. Se păstrează fiecare copie din ultimele 2 zile, apoi una pe zi timp de 30 de zile. Fișierele sunt mici (circa 100 KB pentru 5.000 de file, măsurat), dar se scad din spațiul tău Google. Te poți deconecta oricând din Copii de rezervă și setări.</li>
+  </ul>
+
+  <h2 id="feedback">Statistici de utilizare și feedback (opțional)</h2>
+  <p><b>Statisticile de utilizare sunt oprite până spui da.</b> Extensia întreabă o singură dată („Ne ajuți să facem Tab Lifeboat mai bun?”). Până spui da, nu se înregistrează nimic, nici măcar pe calculatorul tău. Le poți porni sau opri oricând din <i>Copii de rezervă și setări → Confidențialitate</i>; oprirea șterge tot ce nu a fost încă trimis. Nu înregistrăm niciodată adrese web, titluri de pagini, nume de sesiuni, ce cauți sau ce scrii.</p>
+  <p><b>Feedbackul se trimite doar când apeși Trimite.</b> Pagina de feedback și pagina care se deschide după ce elimini Tab Lifeboat trimit răspunsul tău către PostHog (UE). Lasă e-mailul gol ca să rămâi anonim. Tab Lifeboat numără, pe calculatorul tău, de câte ori ai restaurat o sesiune, ca să îți poată cere o singură dată o evaluare în magazin după ce te-a ajutat.</p>
+  <p>PostHog (PostHog Inc., cloud UE la Frankfurt) prelucrează aceste date pentru noi în baza acordului său de prelucrare a datelor; nu le folosește în scopuri proprii sau pentru publicitate. Ca să ștergi ce ai trimis, scrie-ne (contact mai jos) cu data mesajului sau e-mailul folosit.</p>
+
+  <h2 id="gdpr">Dacă ești în UE, SEE sau Regatul Unit (GDPR)</h2>
+  <p>Kalpa Labs (Hyderabad, India) este operatorul pentru cele două lucruri opționale de mai sus. Ne bazăm pe <b>consimțământul</b> tău: statistici de utilizare doar după ce spui da și feedback doar când apeși Trimite. Îți poți retrage consimțământul oricând, debifând căsuța din <i>Copii de rezervă și setări → Confidențialitate</i>. Ne poți cere o copie sau ștergerea a tot ce ai trimis (contact mai jos) și poți depune plângere la autoritatea ta de protecție a datelor (în România: ANSPDCP). Datele sunt stocate de PostHog în UE (Frankfurt).</p>
+
+  <h2 id="limited-use">Limited Use</h2>
+  <p lang="en">The use of information received from Google APIs will adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
+  <p lang="en">Tab Lifeboat's use and transfer of information received from Google APIs to any other app will adhere to the Google API Services User Data Policy, including the Limited Use requirements.</p>
+  <p>Nu vindem datele utilizatorilor, nu le folosim și nu le transferăm pentru publicitate, verificări de credit sau orice scop fără legătură cu salvarea și restaurarea filelor tale, și nicio persoană nu îți citește filele.</p>
+
+  <h2 id="delete">Ștergerea datelor tale</h2>
+  <p>Șterge orice sesiune din extensie. Dezinstalarea Tab Lifeboat șterge toate datele sale din browser. Fișierele de rezervă descărcate sunt ale tale: șterge-le ca pe orice alt fișier. Pentru copiile din Drive: Google Drive → Setări → Gestionează aplicațiile → Tab Lifeboat → Opțiuni → Șterge datele ascunse ale aplicației.</p>
+
+  <h2 id="contact">Contact și sesizări</h2>
+  <p>Întrebări sau sesizări (inclusiv conform Digital Personal Data Protection Act, 2023 din India): scrie la <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a>. Răspundem în 7 zile.</p>
+
+  <h2 id="changes">Modificări</h2>
+  <ul><li>4 decembrie 2026 (versiunea 0.5–0.7): am adăugat statisticile anonime opționale (oprite până spui da), pagina de feedback, pagina „de ce ai plecat?”, perioada de probă Pro, permisiunea pentru pictogramele site-urilor (favicon) și secțiunea GDPR.</li><li>Anterior: prima versiune.</li></ul>
+  <p>Dacă această politică se schimbă, actualizăm pagina și data de mai sus; orice schimbă ce pleacă de pe calculatorul tău este arătat și în extensie înainte să intre în vigoare.</p>
+</main>
+{{FOOTER}}
+</body>
+</html>

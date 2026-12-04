@@ -162,3 +162,5 @@ textarea { width: 100%; margin-top: 8px; border-radius: 12px; border: 1px solid 
 .sess-list > .more-row .more { margin: 0 auto; }
 .star-btn::before { content: "☆ "; }
 .star-btn.on::before { content: "★ "; color: var(--gold); }
+.sess-toggle[hidden] { display: none; }
+.sess-head .rename { margin: 4px 0 4px 8px; }

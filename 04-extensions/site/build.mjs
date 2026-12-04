@@ -22,17 +22,18 @@ for (const f of ["screenshot-2-proof-light.png", "screenshot-2-proof-dark.png"])
 fs.copyFileSync(path.join(here, "site.css"), path.join(dist, "site.css"));
 fs.copyFileSync(path.join(here, "404.html"), path.join(dist, "404.html")); // GitHub Pages serves this for unknown paths
 // v0.5: the page Chrome opens after someone removes the extension (noindex, not in the sitemap)
-for (const f of ["uninstall.html", "uninstall.js"]) fs.copyFileSync(path.join(here, f), path.join(dist, f));
+for (const f of ["uninstall.html", "uninstall.js", "uninstall-i18n.js"]) fs.copyFileSync(path.join(here, f), path.join(dist, f));
 
 const pages = { index: "Home", privacy: "Privacy", terms: "Terms & refunds" };
 // pages built the same way but not in the top bar (linked from the home page and footer)
-const extra = { "switch-onetab": "From OneTab", "switch-session-buddy": "From Session Buddy" };
+const extra = { "switch-onetab": "From OneTab", "switch-session-buddy": "From Session Buddy", "privacy-ro": "Confidențialitate (română)" };
 // SEO (00-hq/design/SEO-CHECKS.md). GitHub Pages project URL; override with SITE_URL when a custom domain is set.
 const SITE = (process.env.SITE_URL || "https://akhilkanigicharla.github.io/kalpa-labs").replace(/\/$/, "");
 const urlOf = (p) => (p === "index" ? `${SITE}/` : `${SITE}/${p}`);
 const SEO = {
   index: { title: null, desc: "A Chrome extension that saves all your tabs and groups in one click and keeps automatic snapshots, so a crash or update never wipes them." },
   privacy: { title: "Privacy policy · Tab Lifeboat Chrome extension", desc: "What Tab Lifeboat stores (only on your computer), what it never collects, and how to delete your data. Plain words, India DPDP Act." },
+  "privacy-ro": { title: "Politica de confidențialitate · extensia Chrome Tab Lifeboat", desc: "Ce păstrează Tab Lifeboat (doar pe calculatorul tău), ce nu colectează niciodată și cum îți ștergi datele. Pe înțelesul tuturor, GDPR." },
   "switch-onetab": { title: null, desc: "Move your saved OneTab lists into Tab Lifeboat in two minutes: export from OneTab, paste or choose the file, import. Nothing is uploaded." },
   "switch-session-buddy": { title: null, desc: "Move your Session Buddy collections into Tab Lifeboat: export as JSON from Session Buddy, choose the file, import. Nothing is uploaded." },
   terms: { title: "Terms and refunds · Tab Lifeboat Chrome extension", desc: "The terms for using Tab Lifeboat, what the free and Pro plans include, and how refunds work. Made by Kalpa Labs, Hyderabad." },

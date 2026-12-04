@@ -20,10 +20,12 @@ export async function _clearForTests() { const d = await db(); await d.clear("se
 const valid = (s: unknown): s is Session => !!s && typeof (s as Session).id === "string" && Array.isArray((s as Session).windows)
   && (s as Session).windows.every((w) => !!w && Array.isArray(w.tabs) && Array.isArray(w.groups ?? []));
 export async function putSession(s: Session) { await (await db()).put("sessions", s); return s; }
-export async function getSession(id: string): Promise<Session | undefined> { const s = await (await db()).get("sessions", id); return valid(s) ? s : undefined; }
+/** Old or hand-edited records may lack `groups`; every reader gets a complete shape. */
+const whole = (s: Session): Session => (s.windows.every((w) => Array.isArray(w.groups)) ? s : { ...s, windows: s.windows.map((w) => ({ ...w, groups: w.groups ?? [] })) });
+export async function getSession(id: string): Promise<Session | undefined> { const s = await (await db()).get("sessions", id); return valid(s) ? whole(s) : undefined; }
 export async function listSessions(): Promise<Session[]> {
   const all = (await (await db()).getAllFromIndex("sessions", "createdAt")) as unknown[];
-  return all.filter(valid).reverse(); // newest first
+  return all.filter(valid).map(whole).reverse(); // newest first
 }
 
 /** v0.3 edits: one transaction writes every changed session first, then moves emptied/merged ones to Recently deleted.

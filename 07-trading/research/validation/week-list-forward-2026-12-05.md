@@ -23,3 +23,61 @@ Output: (a) every trade of the week Mon 30 Nov–Fri 4 Dec 2026 with entry, stop
 Why a list will not match the live account trade for trade: the live EA also applies spread, news, session and
 risk guards, sizes by account risk, and its limit orders fill on ticks; the list shows where the rules alone trade.
 Research only, not investment advice.
+
+## 1. Results (run 5 Dec 2026; section 0 pushed first in `f3be401`)
+
+**Short answer: on 2026 data that none of the tests had seen, every version loses, including the rebuilt 12-hour sleeve that passed A376. The suggestion to install the rebuilt zip on the demo (C112) is withdrawn.**
+
+### 1a. The week Mon 30 Nov – Fri 4 Dec 2026 (data ends Fri 21:19 IST)
+
+| Bot | Trades | Wins | Result | Per 0.01 lot |
+|---|---|---|---|---|
+| Old live mix (7 limit-order streams, 2R) | 25 | 8 | -2.82R | -28.42 USD |
+| Rebuilt bot (fresh_v long 12h, 2R) | 0 | 0 | 0 | 0 |
+| Brain v2, best 10% (40 streams, 1R) | 149 | 75 (50.3%) | -8.64R | -239.29 USD |
+
+Every trade with entry, stop, target, exit and times in IST and server time: `research/validation/week-trades-2026-11-30_to_12-04.csv` (174 rows). Two old-mix trades were still open when the data ended and are marked so.
+
+Old live mix by stream, this week:
+
+| Stream | Trades | Wins | R |
+|---|---|---|---|
+| fresh_v long 1h | 9 | 3 | -0.18 |
+| fresh_v long 2h | 4 | 1 | -1.06 |
+| fresh_v long 4h | 4 | 2 | +1.96 |
+| fresh_v short 2h | 5 | 1 | -1.59 |
+| qm long 1h | 2 | 1 | -0.91 |
+| qm short 1h | 1 | 0 | -1.04 |
+
+### 1b. Forward check, 10 Jan – 4 Dec 2026 (unseen data, frozen settings)
+
+| Stream | Trades | Win % | Avg R | Total R |
+|---|---|---|---|---|
+| fresh_v long 1h | 307 | 30.3% | -0.143 | -44.0 |
+| fresh_v long 2h | 191 | 30.9% | -0.134 | -25.5 |
+| fresh_v short 2h | 195 | 41.0% | +0.114 | +22.2 |
+| fresh_v long 4h | 107 | 29.9% | -0.183 | -19.6 |
+| qm long 1h | 49 | 32.7% | -0.143 | -7.0 |
+| qm long 4h | 9 | 33.3% | +0.092 | +0.8 |
+| qm short 1h | 49 | 36.7% | -0.091 | -4.5 |
+| old live mix (all streams) | 907 | 33.2% | -0.086 | -77.7 |
+| fresh_v long 12h | 32 | 18.8% | -0.576 | -18.4 |
+| rebuilt bot (all streams) | 32 | 18.8% | -0.576 | -18.4 |
+| no brain (40 streams, 1R) | 20,060 | 47.3% | -0.123 | -2474.9 |
+| brain best 10% (40 streams, 1R) | 4,713 | 46.8% | -0.124 | -586.5 |
+
+Gold on this server closed near 4,318 at the end of 2025, 5,279 at the end of February 2026 and 3,739 on 4 December 2026: a fall of about 29% from the February close.
+
+### 1c. What the numbers say
+1. **The rebuilt 12-hour sleeve failed its first look at unseen data:** 32 trades, 18.8% wins, −18.4R in eleven months. Its worst drop in the 17-year test was −22.9R. It only buys, and gold fell hard. Together with A381's finding (slightly negative over 2013–mid-2019) the evidence for it is weak: it earns when gold trends up and gives it back when gold falls.
+2. **The old live mix lost −77.7R over 907 trades** (33.2% wins). Its one profitable stream in 2026 is the sell side (fresh_v short 2h, +22.2R), which the 17-year test had rejected.
+3. **The brain's lift did not carry into 2026:** best 10% wins 46.8% at −0.124R against 47.3% at −0.123R with no brain. Six of its 56 inputs (silver, euro, yen) were empty in 2026, which may explain part of it, not all.
+4. **Nothing here supports running any version for money.** On a demo there is no loss either way, but the demo is now only a logging exercise.
+
+### 1d. Limits
+- The EA+MSNR 1h engine (the eighth live stream) is not in the list: it was not attempted in this run.
+- The live EA adds spread, news, session and risk guards and fills on ticks, so the live history will not match this list trade for trade; streams, direction, levels and rough times should.
+- Monday 30 Nov uses 5-minute bars (the server's 1-minute export restarts on 1 Dec), so that day's times are to the nearest 5 minutes.
+- One qm long 1h trade on 4 Dec shows a stop $285 away; that is what the qm rule produces there, and it is one reason qm streams are erratic.
+
+Run again: `cd 07-trading && python3 research/week_list.py /tmp/gold_m1_stitched.parquet /tmp/hx` (about 5 minutes; the stitched file is our M1 file + HF `bnq-ii/MT5_MetaQuotes-Demo_XAUUSD` 1m and 5m bars). Research only, not investment advice.

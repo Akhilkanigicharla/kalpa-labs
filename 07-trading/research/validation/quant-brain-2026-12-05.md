@@ -38,3 +38,11 @@ Known limits, stated now: the dollar index and the geopolitical index are publis
 (days to weeks), so a live bot would see them later than this test assumes; non-US news is not in the file.
 If something passes: next step is a way to run the model beside the EA, on the demo only. If nothing passes: say so.
 Research only, not investment advice.
+
+## 0b. Addendum, written after the 4 runs in section 1a and before this run
+The brain lifts every pool but the pool as a whole loses, because most of its setups are on fast timeframes.
+One question is left that matters for the live bot: does the same brain improve the one stream that makes money
+(fresh_v long 12h)? Fixed rule: the same walk-forward scores and the B30 cut-off, applied to that stream only,
+at 2R and at 1R = 2 trials (count 246 + 2 = 248). PASS: at least 200 trades in 2013–2026 (one stream has fewer
+setups than the pool), at least +0.05R in both halves, above zero at $0.80, and average R above the stream's own
+no-brain result in both halves. Akhil's bar on top: win rate at least 60%.

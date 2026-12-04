@@ -22,7 +22,8 @@ def test_four_files_built(built, eid):
     _, p = built[eid]
     assert set(p) == {"xlsx", "ics", "html", "telegram"}
     for f in p.values():
-        assert f.exists() and 0 < f.stat().st_size < 200_000, f
+        # 300 KB: official TGPSC topic names are long (Group 2 telegram schedule ~208 KB, 4 Dec 2026)
+        assert f.exists() and 0 < f.stat().st_size < 300_000, f
 
 
 @pytest.mark.parametrize("eid", IDS)

@@ -54,10 +54,10 @@
       "Indus Valley civilisation: society and culture",
       "Early and Later Vedic culture; Jainism and Buddhism (6th century BC)",
       "Mauryas and Guptas: society, culture, economy, administration",
-      "Pallavas, Chalukyas, Cholas; Harsha and the Rajput age: art and architecture",
+      "Pallavas, Chalukyas, Cholas: society, economy, administration; Harsha and the Rajput age: art and architecture",
       "Delhi Sultanate: society, administration; Sufi and Bhakti movements",
       "Mughals: society, economy, language, literature, art and architecture",
-      "Marathas; the Deccan under the Bahmanis and Vijayanagara",
+      "Marathas and their culture; the Deccan under the Bahmanis and Vijayanagara: literature, art and architecture",
       "Advent of Europeans; British policies (Cornwallis, Wellesley, Bentinck, Dalhousie)",
       "19th-century reform movements; social protest: Phule, Ayyankali, Narayana Guru, Periyar, Gandhi, Ambedkar",
       "Indian freedom movement, 1885–1947",
@@ -83,7 +83,7 @@
       "Rural and urban governance: 73rd and 74th Amendment Acts",
       "Election Commission, electoral laws, political parties, anti-defection law, electoral reforms",
       "Judicial system: Supreme Court, High Courts, judicial review, judicial activism",
-      "Special provisions for SC, ST, BC, women, minorities and EWS",
+      "Special constitutional provisions for SC, ST, BC, women, minorities and EWS",
       "National Commissions: SC, ST, BC, women, minorities, human rights",
       "National integration: insurgency, internal security, inter-state disputes"
      ]
@@ -99,8 +99,8 @@
       "Social movements: peasant, tribal, backward classes, Dalit",
       "Social movements: environmental movement, women's movement, regional autonomy, human rights and civil rights",
       "Affirmative policies for SCs, STs, OBCs, women, minorities, labour, disabled, children",
-      "Welfare programmes: employment, poverty alleviation, women and child welfare, tribal welfare",
-      "Society in Telangana: vetti, jogini, devadasi, child labour, girl child, fluorosis, migration, distressed farmers and artisan communities"
+      "Welfare programmes: employment, poverty alleviation (rural and urban), women and child welfare, tribal welfare",
+      "Society in Telangana: vetti, jogini, devadasi, child labour, girl child, fluorosis, migration; farmers, artisan and service communities in distress"
      ]
     }
    ]
@@ -113,14 +113,14 @@
      "questions": 50,
      "marks": 50,
      "topics": [
-      "Demography: population size and growth, demographic dividend, population policies",
+      "Demography: population size and growth, demographic dividend, sectoral distribution of population, population policies",
       "National income: concepts, measurement, trends, sectoral contribution, per capita income",
       "Agriculture: cropping pattern, productivity, Green Revolution, irrigation",
       "Agricultural finance, marketing, agricultural pricing, subsidies, food security, agricultural labour, allied sectors",
       "Industry: growth, industrial policies, large industries, MSMEs, industrial finance",
       "Services sector, economic infrastructure and India's foreign trade",
       "Five Year Plans (targets, achievements, failures) and NITI Aayog",
-      "Budget, deficit concepts, FRBM, public revenue, expenditure, public debt, Finance Commissions"
+      "Budget, deficit concepts, FRBM, recent Union Budgets, public revenue, expenditure, public debt, Finance Commissions"
      ]
     },
     {
@@ -146,7 +146,7 @@
      "topics": [
       "Growth and development: concepts, under-development, measurement",
       "Human development: HDI and Human Development Reports",
-      "Social development: health and education, social inequalities (caste, gender, religion), social security",
+      "Social development: health and education, social inequalities (caste, gender, religion), social transformation, social security",
       "Poverty and unemployment: concepts, measurement, income inequalities, welfare programmes",
       "Regional inequalities: urbanisation, migration, land acquisition, resettlement and rehabilitation",
       "Environment and sustainable development: pollution and its control, environmental policies of India"
@@ -168,9 +168,9 @@
       "Burgula Ramakrishna Rao ministry; 1952 Mulki agitation, City College incident; Jagan Mohan Reddy Committee (1953)",
       "States Reorganisation Commission (Fazal Ali); Ambedkar on smaller states",
       "Formation of AP (1956): Gentlemen's Agreement, Telangana Regional Committee",
-      "Violation of safeguards; migration from Coastal Andhra; development in Telangana after 1956",
+      "Violation of safeguards; migration from Coastal Andhra; post-1970 development scenario (agriculture, irrigation, power, education, employment, health)",
       "1969 agitation: Kothagudem protests, Ravindranath's fast; role of intellectuals, students, employees",
-      "Telangana Praja Samithi; All Party Accord, G.O. 36; Eight-Point and Five-Point Formulas"
+      "Telangana Praja Samithi; All Party Accord, G.O. 36; suppression of the movement; Eight-Point and Five-Point Formulas"
      ]
     },
     {
@@ -179,11 +179,11 @@
      "marks": 50,
      "topics": [
       "Court judgements on Mulki rules; Jai Andhra movement; Six-Point Formula (1973)",
-      "Article 371-D, Presidential Order (1975), Jayabharat Reddy Committee, G.O. 610 (1985)",
+      "Article 371-D, Presidential Order (1975), Jayabharat Reddy Committee, G.O. 610 (1985); Telangana employees' representations",
       "Naxalite movement; anti-landlord struggles in Jagityal–Siricilla; Rytu-Cooli Sanghams",
       "Alienation of tribal lands; Adivasi resistance: Jal, Jungle, Jameen",
       "Regional parties in the 1980s; 'Telugu Jathi' and Telangana identity, dialect and self-respect",
-      "New economy in Hyderabad: real estate, finance companies, film and media, corporate education and hospitals",
+      "New economy in Hyderabad and other parts of Telangana: real estate, contracts, finance companies, film and media, corporate education and hospitals",
       "1990s liberalisation: regional disparities; Madiga Dandora, Tudum Debba; agrarian crisis, decline of handicrafts",
       "Quest for Telangana identity: intellectual debates and popular unrest"
      ]
@@ -195,13 +195,13 @@
      "topics": [
       "Civil society awakening: Telangana Information Trust, Telangana Aikya Vedika, Bhuvanagiri Sabha",
       "Telangana Jana Sabha, Telangana Maha Sabha, Warangal Declaration, Vidyavanthula Vedika; Osmania and Kakatiya University students",
-      "TRS (2001); TRS in UPA; Girglani Committee; Telangana Employees' JAC; Pranab Mukherjee Committee",
-      "2009: Hyderabad free zone agitation; KCR's fast unto death; Political JAC",
+      "TRS (2001; now BRS); 2004 alliances and TRS in UPA; Girglani Committee; Telangana Employees' JAC; Pranab Mukherjee Committee",
+      "2009: elections, alliances, Telangana in manifestos; Hyderabad free zone agitation; KCR's fast unto death; Political JAC",
       "Role of parties: TRS, Congress, BJP, Left, TDP, MIM, Praja Front, United Front; Dalit-Bahujan groups; suicides for Telangana",
       "Cultural revivalism: literature, performing arts, writers, poets, singers",
       "Mass movement: students, employees, advocates, doctors, NRIs, women; Sakala Janula Samme, Non-Cooperation, Million March",
       "Parliamentary process: UPA stand, all-party meeting, Antony Committee, Home Minister's statements, Srikrishna Committee",
-      "AP Reorganisation Act, 2014; elections and the first government of Telangana"
+      "AP Assembly and Parliament proceedings; declaration of Telangana in Parliament; AP Reorganisation Act, 2014; first government of Telangana"
      ]
     }
    ]
@@ -229,13 +229,13 @@
   ],
   "mocks": [
    {
-    "title": "2024 Group-2 papers I–IV with official key (Sakshi Education, free)",
+    "title": "2024 Paper II master question paper with the final key (Sakshi Education, free)",
     "url": "https://education.sakshi.com/en/tspsc/education-news/telangana-group-2-question-paper-key-2024-pdfs-168587",
     "kind": "Real past paper",
     "note": "Free. Solve in 2½ h, then mark with the official key."
    },
    {
-    "title": "2024 Paper II master question paper + final key (Sakshi Education)",
+    "title": "2024 Paper II master question paper with the final key (Sakshi Education, free)",
     "url": "https://education.sakshi.com/en/group-2/previous-papers-2024/tspsc-group-ii-2024-paper-ii-history-polity-society-master-question-paper-final-key-173309",
     "kind": "Real past paper",
     "note": "Free. Solve in 2½ h, then mark with the official key."
@@ -275,5 +275,5 @@
   ]
  },
  "target_pct": 63,
- "target_note": "Target: 380 of 600 (63%, about 95 per paper). Above every pre-result cut-off estimate (335-365); topper scored 447."
+ "target_note": "Target: 380 of 600 (63%, about 95 per paper). Our own working target: pre-result cut-off estimates were 335-400 (estimates, not official); the topper scored 447."
 }

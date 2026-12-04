@@ -150,7 +150,7 @@ def build(exam, out, pinned=None):
     # Mistake Notebook: every wrong answer is retried on day 1, 3 and 7 until you get it right
     mi = wb.create_sheet("Mistakes")
     head(mi, "Mistake notebook" + (" · తప్పుల పుస్తకం" if te else ""),
-         "Every wrong answer goes here. Retry it WITHOUT looking on the 3 dates shown. Red = a retry is due. Type Yes when you get it right.", 9)
+         "Every wrong answer goes here. Retry it WITHOUT looking on each of the 3 dates shown. Red = a retry is due today, or all 3 retries are over and you still have not got it. Type Yes when you get it right.", 9)
     cols(mi, 4, ["Date", "Topic", "What I got wrong (short)", "Right answer, in my own words", "Why I got it wrong", "Retry 1", "Retry 2", "Retry 3", "Got it now?"],
          [13, 34, 40, 40, 22, 11, 11, 11, 11])
     tdv = DataValidation(type="list", formula1=f"Syllabus!$C${first}:$C${last}", allow_blank=True); mi.add_data_validation(tdv)
@@ -165,7 +165,7 @@ def build(exam, out, pinned=None):
         for c, d in ((6, 1), (7, 3), (8, 7)):
             mi.cell(row=r, column=c, value=f'=IF(A{r}="","",A{r}+{d})').number_format = "dd-mmm"
         tdv.add(f"B{r}"); why.add(f"E{r}"); yes.add(f"I{r}")
-    mi.conditional_formatting.add(f"A5:I{4 + LOG_ROWS}", FormulaRule(formula=[f'AND($A5<>"",$I5<>"Yes",$F5<={T})'], font=Font(color=BAD, bold=True)))
+    mi.conditional_formatting.add(f"A5:I{4 + LOG_ROWS}", FormulaRule(formula=[f'AND($A5<>"",$I5<>"Yes",OR($F5={T},$G5={T},$H5={T},$H5<{T}))'], font=Font(color=BAD, bold=True)))
 
     # Dates & alerts
     dt_ = wb.create_sheet("Dates")
@@ -215,7 +215,7 @@ EXAM_DAY = [
     ("Morning", "Light breakfast, leave early. Read the instructions sheet fully before the timer starts."),
     ("In the hall", "First pass: answer what you know fast. Mark the rest. Second pass: the marked ones. Never fight one question for more than 2 minutes."),
     ("In the hall", "Negative marking? Guess only if you can remove 2 options. Blank is better than a blind guess."),
-    ("After", "Note your answers right after the exam; compare with the official answer key when SSC/the board publishes it. Raise objections only inside the window."),
+    ("After", "Note your answers right after the exam; compare with the official answer key when the exam body publishes it. Raise objections only inside the window."),
 ]
 
 MIND = [
@@ -224,7 +224,7 @@ MIND = [
     ("Re-reading feels good but tests work", "Close the book and recall, then check. Mocks, past questions and self-quizzing beat re-reading (Roediger & Karpicke 2006)."),
     ("Forgetting is normal", "That is why Next revision follows 1 → 3 → 7 → 21 days. Spaced revision keeps facts for exam day (Cepeda et al. 2006)."),
     ("Mix topics", "In the practice phase do mixed sets, not one chapter at a time. Harder now, better on exam day (Rohrer & Taylor 2007)."),
-    ("Bad mock?", "A mock is a list of what to fix, not a verdict on you. Write every wrong answer in the Mocks sheet as silly / didn't know / no time, fix the top 3, move on."),
+    ("Bad mock?", "A mock is a list of what to fix, not a verdict on you. Write every wrong answer in the Mistakes sheet with why you got it wrong (silly slip / did not know / ran out of time), fix the top 3, move on."),
     ("Missed a few days?", "Do not try to 'catch up' everything. Restart on the next Monday with the plan (fresh-start effect, Dai et al. 2014) and keep the streak from there."),
     ("Exam nerves", "A racing heart before the exam is your body getting ready. Tell yourself 'I'm excited', breathe in for 4, out for 6, five times (Jamieson et al. 2010)."),
     ("Phone", "Phone in another room while studying, or the app timer on. Every notification costs minutes of focus to come back."),

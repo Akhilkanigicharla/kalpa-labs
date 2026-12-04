@@ -20,3 +20,13 @@ Grid: timeframes 5min, 15min, 30min, 1h, 2h, 4h, 6h, 8h, 12h, 1D × side long, s
 Also reported for every timeframe: the best cell that meets Akhil's earlier 44% bar with profit.
 A pass goes to the 2004–2009 holdout before anything is built; a build goes to the demo only.
 If no cell passes: say so, and show the trade-off between win rate and profit. Research only, not advice.
+
+## 0b. Addendum, written after the grid in section 1a and before the scale-out run
+The grid shows that a nearer target alone cannot give 60% wins with profit. One more honest route is left:
+take part of the trade off early and let the rest run ("scale-out"). Fixed rules, no tuning:
+half the position closes at a first target of 0.5R, 0.75R or 1R; the stop of the other half then moves to the
+entry price from the next bar; the other half exits at 2R, at the entry price, or at the time limit.
+Run only where the 2R version is above zero (12h long and 1D long): 6 trials (count 236 + 6 = 242).
+PASS as in section 0 (300 trades, 60% wins, +0.05R in both halves, above zero at $0.80, the neighbouring
+first-target levels above zero, 5 random-zone runs below the real result). 1D long has 295 trades at 2R and
+may fall short of 300; it is reported either way.

@@ -356,5 +356,24 @@
     "priority": "P2",
     "created": "2026-12-03T14:50:00Z",
     "output": "00-hq/knowledge/K209.md"
+  },
+  {
+    "id": "K222",
+    "world": "b4",
+    "owner": "Quill",
+    "title": "A299 listing copy for the 9 checked launch sites",
+    "read": [
+      "04-extensions/store/launch-sites.md",
+      "04-extensions/store/listing.md"
+    ],
+    "context_chars": 9000,
+    "details": "For each site in rows 1-5, 8, 20-22 of launch-sites.md write: a tagline under 60 characters, a 2-sentence short description, 3 tags, and the category to pick. Use only claims found in listing.md (no AI claims, no numbers that are not there, no fake reviews). Product Hunt also gets a 3-line maker comment. No sign-ups, no posting.",
+    "min_items": 9,
+    "status": "todo",
+    "priority": "P2",
+    "created": "2026-12-05T00:00:00Z",
+    "output": "00-hq/knowledge/K222.md",
+    "tries": 0,
+    "updated": "2026-12-05T00:00:00Z"
   }
 ]

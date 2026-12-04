@@ -812,5 +812,23 @@
   "created": "2026-12-04T16:30:00Z",
   "updated": "2026-12-04T16:30:00Z",
   "output": "00-hq/knowledge/K221.md"
+ },
+ {
+  "id": "K223",
+  "world": "b1",
+  "owner": "Quill",
+  "title": "A286 counter QR poster text in 5 languages",
+  "read": [
+   "00-hq/ROADMAP.md"
+  ],
+  "context_chars": 4000,
+  "details": "Text for an A4 counter poster for a BotBhai Starter customer (salon or gym): headline, one line 'scan to chat with us on WhatsApp', 3 short things the customer can ask (book, timings, prices), and a privacy line 'we reply only to messages you send'. Write each in English, Telugu script, Hindi script, Tenglish and Hinglish. Max 12 words per line. No offers or prices.",
+  "min_items": 5,
+  "tries": 0,
+  "status": "todo",
+  "priority": "P2",
+  "created": "2026-12-05T00:00:00Z",
+  "updated": "2026-12-05T00:00:00Z",
+  "output": "00-hq/knowledge/K223.md"
  }
 ]

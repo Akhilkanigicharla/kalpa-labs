@@ -1,0 +1,46 @@
+Source: TGPSC Notification No. 19/2022, Group-IV Services (General Recruitment), Annexure-III "Scheme and Syllabus" (PDF page 141).
+Downloaded 2026-12-05 from websitenew.tgpsc.gov.in > Direct Recruitment > 19/2022 - GROUP-IV SERVICES.
+PDF sha256: 8fdeb55c53a9b5fdc40eb578211b142d89d529f8cdbd3d00801ade4c81c33ff6
+The whole notification text was searched for "negative", "wrong answer", "deduct", "0.25": no negative-marking rule is stated anywhere in it.
+Text below is pdftotext output of that annexure, unedited except for trailing spaces and blank lines.
+
+                                   ANNEXURE-III
+
+        SCHEME AND SYLLABUS FOR THE POST OF GROUP – IV SERVICES
+
+                           SCHEME OF EXAMINATION
+
+                                           No. of        Duration    Maximum
+Paper                 Subject
+                                          Questions      (Minutes)    Marks
+
+   I      GENERAL STUDIES                     150           150         150
+   II     SECRETARIAL ABILITIES               150           150         150
+                            Total Marks                                 300
+
+   The written exam will be conducted in English, Telugu and Urdu
+
+                                     SYLLABUS
+
+                           Paper-I: GENERAL STUDIES
+
+1. Current affairs.
+2. International Relations and Events.
+3. General Science in everyday life.
+4. Environmental Issues and Disaster Management.
+5. Geography and Economy of India and Telangana.
+6. Indian Constitution: Salient Features.
+7. Indian Political System and Government.
+8. Modern Indian History with a focus on Indian National Movement.
+9. History of Telangana and Telangana Movement.
+10. Society, Culture, Heritage, Arts and Literature of Telangana.
+11. Policies of Telangana State.
+
+                        Paper-II: SECRETARIAL ABILITIES
+
+   1) Mental Ability. (Verbal and non-verbal)
+   2) Logical Reasoning.
+   3) Comprehension.
+   4) Re-arrangement of sentences with a view to improving analysis of a passage.
+   5) Numerical and Arithmetical abilities.
+                                                                                                  141

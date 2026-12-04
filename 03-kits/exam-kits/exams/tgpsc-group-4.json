@@ -8,13 +8,13 @@
   "en",
   "te"
  ],
- "pattern": "2 papers × 150 questions × 150 marks, 150 minutes each (300 marks); −0.25 per wrong answer as in the last notification. Check the new notification.",
+ "pattern": "2 papers × 150 questions × 150 marks, 150 minutes each (300 marks): General Studies; Secretarial Abilities. Notification 19/2022 states no rule on marks for wrong answers and websites disagree, so read the instructions on your question booklet.",
  "papers": [
   {
-   "name": "Paper I: General Knowledge",
+   "name": "Paper I: General Studies",
    "sections": [
     {
-     "name": "General knowledge",
+     "name": "General studies",
      "questions": 150,
      "marks": 150,
      "topics": [
@@ -53,9 +53,9 @@
  ],
  "sources": [
   "https://www.tgpsc.gov.in",
-  "https://prepp.in/tspsc-group-iv-exam/syllabus-and-exam-pattern",
-  "https://competition.careers360.com/exams/tspsc-group-4"
+  "https://websitenew.tgpsc.gov.in/directRecruitment",
+  "https://websitenew.tgpsc.gov.in/preview/RElSRUNUUkVDUlVJVE1FTlROT1RJLzE5LTIwMjItR1JPVVAtSVYtTk9USUZJQ0FUSU9OMjAyMjEyMzEyMDMzMjUucGRmr95v17a0y2d8i13v"
  ],
  "id": "tgpsc-group-4",
- "checked": "2026-11-06"
+ "checked": "2026-12-05"
 }

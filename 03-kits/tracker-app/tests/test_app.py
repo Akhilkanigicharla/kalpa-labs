@@ -55,9 +55,8 @@ def phone(browser, scheme="light", clock=True, **kw):
 
 def start(pg, url, exam="gate-2027-cs"):
     pg.goto(url + exam + "/")
-    pg.get_by_role("button", name="Next").click()
-    pg.get_by_role("button", name="Next").click()
-    pg.get_by_role("button", name="Start studying").click()
+    for _ in range(4):                                                     # language, exam date, where you are, daily load
+        pg.locator(".welcome .btn.primary").click()
     expect(pg.locator(".welcome")).to_have_count(0)
 
 
@@ -84,6 +83,13 @@ def test_build_every_exam(site):
     assert len(tg["topics"]) >= 80 and all(t.get("te") for t in tg["topics"])       # richer engine syllabus, Telugu names
     gate = json.loads((out / "gate-2027-cs" / "kit.json").read_text(encoding="utf-8"))
     assert [d["date"] for d in gate["dates"] if d["exam"]][0] == "2027-02-06"
+    assert len(gate["dates"]) == 1 and gate["dates"][0]["end"] == "2027-02-21"      # six same-worded exam days -> one window row
+    assert tg["lang"] == "te" and gate["lang"] == "en"                              # Telugu first for TS/AP kits
+    assert all(json.loads((out / i / "kit.json").read_text(encoding="utf-8"))["lang"] == "te" for i in ids if re.match(r"(tgpsc|appsc|tslprb|ts|tg|ap)-", i))
+    assert gate["contact"] == build.contact()["email"]
+    man = (out / "ibps-clerk" / "manual.json").read_text(encoding="utf-8")
+    assert "[channel link]" not in man and "coming soon" in man
+    assert ("[[mailto:" in man) == bool(build.contact()["email"]) and ("[support contact]" in man) != bool(build.contact()["email"])
     assert "{{" not in (out / "gate-2027-cs" / "index.html").read_text(encoding="utf-8")
 
 
@@ -91,7 +97,7 @@ def test_labels_complete():
     L = json.loads((HERE / "web/labels.json").read_text(encoding="utf-8"))
     assert set(L) == {"en", "te", "hi"} and set(L["en"]) == set(L["te"]) == set(L["hi"])
     used = set(re.findall(r"\bt\('(\w+)'", (HERE / "web/app.js").read_text(encoding="utf-8")))
-    used = (used - {'st'}) | {'st0', 'st1', 'st2', 'st3'}      # t('st' + n)
+    used = (used - {'st', 'load_'}) | {'st0', 'st1', 'st2', 'st3', 'load_light', 'load_normal', 'load_intense'}      # t('st' + n), t('load_' + l)
     assert used <= set(L["en"]), used - set(L["en"])
 
 
@@ -102,18 +108,22 @@ def test_first_run_today_tick_undo_streak_and_reload(site, browser):
     reqs = []
     pg.on("request", lambda r: reqs.append(r.url))
     pg.goto(url + "gate-2027-cs/")
-    expect(pg.get_by_text("Step 1 of 3")).to_be_visible()
-    pg.get_by_role("button", name="Next").click()
-    pg.get_by_role("button", name="తెలుగు").click()                      # language on step 2 changes the words at once
+    expect(pg.get_by_text("Step 1 of 4")).to_be_visible()
+    pg.get_by_role("button", name="తెలుగు").click()                      # language on step 1 changes the words at once
     expect(pg.get_by_role("button", name="తర్వాత")).to_be_visible()
     pg.get_by_role("button", name="English").click()
+    pg.get_by_role("button", name="Next").click()
+    expect(pg.get_by_label("My exam date")).to_have_value("2027-02-06")     # official date filled in
+    pg.get_by_role("button", name="Next").click()
+    expect(pg.get_by_role("button", name="I'm starting fresh")).to_have_attribute("aria-pressed", "true")
     pg.get_by_role("button", name="Next").click()
     pg.get_by_role("button", name="Start studying").click()
     expect(pg.locator(".big")).to_have_text("64")
     expect(pg.locator(".stretch")).to_contain_text("Final stretch: 64 days left")
     tasks = pg.locator(".task")
     expect(tasks).to_have_count(2)
-    expect(pg.locator("#streak")).to_contain_text("0-day streak")
+    expect(pg.locator("#streak")).to_contain_text("Start your streak today")   # never "0-day streak"
+    expect(pg.locator("#streak")).not_to_contain_text("0")
     tasks.first.click()
     expect(pg.locator("#toast")).to_contain_text("Marked done")
     pg.get_by_role("button", name="Undo").click()
@@ -237,7 +247,8 @@ def test_language_and_theme_settings(site, browser):
     _, url = site
     ctx, pg = phone(browser)
     start(pg, url, "tgpsc-group-2")
-    pg.get_by_role("button", name="More").click()
+    expect(pg.locator(".tab").nth(3)).to_have_text("ఇంకా")                     # opens in Telugu
+    pg.locator(".tab").nth(3).click()
     pg.get_by_role("button", name="हिन्दी").click()
     expect(pg.get_by_role("button", name="आज")).to_be_visible()
     pg.get_by_role("button", name="తెలుగు").click()
@@ -278,7 +289,7 @@ def test_load_failure_has_retry_and_skeleton_first(site, browser):
     expect(pg.get_by_role("button", name="Try again")).to_be_visible()
     pg.unroute("**/kit.json")
     pg.goto(url + "gate-2027-cs/")
-    expect(pg.get_by_text("Step 1 of 3")).to_be_visible()
+    expect(pg.get_by_text("Step 1 of 4")).to_be_visible()
     pg.route("**/app.js", lambda r: r.abort())                           # freeze the page before the plan loads
     pg.goto(url + "gate-2027-cs/")
     expect(pg.locator(".skel")).to_be_visible()                           # grey skeleton, never a blank page
@@ -295,7 +306,7 @@ def test_offline_after_first_open(site, browser):
     pg.reload(); pg.wait_for_function("navigator.serviceWorker.controller !== null")
     ctx.set_offline(True)
     pg.reload()
-    expect(pg.get_by_text("Step 1 of 3")).to_be_visible()
+    expect(pg.get_by_text("Step 1 of 4")).to_be_visible()
     ctx.close()
 
 
@@ -335,8 +346,14 @@ def test_tap_sweep_390(site, browser, scheme):
     bad = []
     ctx, pg = phone(browser, scheme)
     pg.goto(url + "gate-2027-cs/")
-    for step in range(3):
+    for step in range(4):
+        if step == 2:                                                        # "start where you are" with topics open
+            pg.get_by_role("button", name="I have studied some").click()
+            pg.locator(".w-sub summary").first.click()
+            bad += [f"welcome 3 (some): {x}" for x in TAP.sweep(pg)]
+            pg.get_by_role("button", name="I'm starting fresh").click()
         bad += [f"welcome {step + 1}: {x}" for x in TAP.sweep(pg)]
+        no_sideways(pg)
         pg.locator(".welcome .btn.primary").click()
     for tab in ("Today", "Progress", "Mock tests", "More"):
         pg.get_by_role("button", name=tab, exact=True).click()
@@ -347,6 +364,10 @@ def test_tap_sweep_390(site, browser, scheme):
     pg.get_by_role("button", name="Mock tests").click()
     pg.get_by_role("button", name="Add a mock test").click()
     bad += [f"mock form: {x}" for x in TAP.sweep(InDialog(pg))]
+    pg.keyboard.press("Escape")
+    pg.get_by_role("button", name="More").click()
+    pg.locator(".card").filter(has_text="My exam date").get_by_role("button").first.click()
+    bad += [f"date dialog: {x}" for x in TAP.sweep(InDialog(pg))]
     pg.keyboard.press("Escape")
     ctx.close()
     ctx, pg = phone(browser, scheme); seed(pg)
@@ -360,6 +381,360 @@ def test_tap_sweep_390(site, browser, scheme):
     for page in ("404.html", ""):
         pg.goto(url + page)
         bad += [f"/{page}: {x}" for x in TAP.sweep(pg)]
+    assert not pg.errors
+    ctx.close()
+    assert not bad, "\n".join(bad)
+
+
+# ---------------------------------------------------------------- audit 4 Dec 2026: date, start where you are, % done, reminder, contact
+def test_telugu_first_for_ts_kits(site, browser):
+    _, url = site
+    ctx, pg = phone(browser)
+    pg.goto(url + "tgpsc-group-2/")
+    expect(pg.locator(".welcome h1")).to_have_text(re.compile("[ఀ-౿]"))      # first screen already in Telugu
+    expect(pg.get_by_role("button", name="తెలుగు")).to_have_attribute("aria-pressed", "true")
+    pg.get_by_role("button", name="English").click()                         # still changeable
+    expect(pg.get_by_role("button", name="Next")).to_be_visible()
+    ctx.close()
+
+
+def test_no_official_date_ask_student_then_countdown_tentative(site, browser):
+    _, url = site
+    ctx, pg = phone(browser)
+    pg.goto(url + "tgpsc-group-2/")
+    pg.get_by_role("button", name="English").click(); pg.get_by_role("button", name="Next").click()
+    expect(pg.get_by_text("Not announced yet. Type your best guess.")).to_be_visible()
+    box = pg.get_by_label("My exam date")
+    expect(box).to_have_value("")
+    box.fill("2026-11-01"); pg.get_by_role("button", name="Next").click()      # past date: plain error, stays on step 2
+    expect(pg.get_by_text("Pick a date from today on.")).to_be_visible()
+    box.fill("2027-03-04"); pg.get_by_role("button", name="Next").click()
+    pg.get_by_role("button", name="Next").click(); pg.get_by_role("button", name="Start studying").click()
+    expect(pg.locator(".big")).to_have_text("90")
+    expect(pg.locator(".hero")).to_contain_text("(tentative)")
+    pg.get_by_role("button", name="More").click(); pg.get_by_role("button", name="తెలుగు").click()
+    pg.get_by_role("button", name="ఈరోజు").click()
+    expect(pg.locator(".hero")).to_contain_text("(తాత్కాలికం)")
+    ctx.close()
+
+
+def test_upsc_hero_button_sets_date_and_hostile_input(site, browser):
+    _, url = site
+    ctx, pg = phone(browser)
+    start(pg, url, "upsc-cse")
+    pg.get_by_role("button", name="Add my exam date").click()
+    box = pg.locator("#dlg").get_by_label("My exam date")
+    for bad in ("2026-12-03", "2040-01-01"):
+        box.fill(bad); pg.get_by_role("button", name="Save date").click()
+        expect(pg.locator("#dlg")).to_contain_text("Pick a date from today on.")
+    pg.evaluate("document.getElementById('f-target').type='text'")             # a typed value the date picker would never give
+    box.fill("<img src=x onerror=alert(1)>"); pg.get_by_role("button", name="Save date").click()
+    expect(pg.locator("#dlg")).to_contain_text("Pick a date from today on.")
+    box.fill("2026-12-05"); pg.get_by_role("button", name="Save date").click()
+    expect(pg.locator(".big")).to_have_text("1")
+    expect(pg.locator(".hero")).to_contain_text("day to the exam")
+    assert not pg.errors
+    ctx.close()
+
+
+def test_gate_own_paper_day_overrides_official(site, browser):
+    _, url = site
+    ctx, pg = phone(browser)
+    start(pg, url)
+    pg.get_by_role("button", name="More").click()
+    expect(pg.locator(".dates li")).to_have_count(1)                           # one GATE exam-window row
+    expect(pg.locator(".dates li")).to_contain_text("–")
+    pg.locator(".card").filter(has_text="My exam date").get_by_role("button").first.click()
+    pg.locator("#dlg").get_by_label("My exam date").fill("2027-02-14"); pg.get_by_role("button", name="Save date").click()
+    pg.get_by_role("button", name="Today").click()
+    expect(pg.locator(".big")).to_have_text("72")
+    expect(pg.locator(".hero")).to_contain_text("(your date)")
+    ctx.close()
+
+
+def test_start_where_you_are_counts_done_and_skips_them(site, browser):
+    _, url = site
+    ctx, pg = phone(browser)
+    pg.goto(url + "gate-2027-cs/")
+    first = json.loads(pg.evaluate("fetch('kit.json').then(r=>r.text())"))
+    sub0 = [t for t in first["topics"] if t["sub"] == 0]
+    pg.get_by_role("button", name="Next").click(); pg.get_by_role("button", name="Next").click()
+    pg.get_by_role("button", name="I have studied some").click()
+    pg.locator(".w-subj").first.click()                                       # whole first subject
+    expect(pg.get_by_role("status")).to_contain_text(f"{len(sub0)} topics ticked")
+    pg.get_by_role("button", name="Next").click()
+    pg.get_by_role("button", name="Intense").click()
+    expect(pg.locator(".welcome")).to_contain_text("4 new topics a day")
+    pg.get_by_role("button", name="Start studying").click()
+    names = pg.locator(".task .tn").all_inner_texts()
+    assert len(names) == 4 and not set(names) & {t["en"] for t in sub0}         # done topics are not new again
+    expect(pg.locator("#streak")).to_contain_text("Start your streak today")   # ticking at welcome is not a study day
+    pg.get_by_role("button", name="Progress").click()
+    pct = round(100 * len(sub0) / len(first["topics"]))
+    expect(pg.locator(".overall")).to_contain_text(f"{pct}% of the syllabus done")
+    expect(pg.locator(".overall")).to_contain_text(f"{pct}% started")
+    expect(pg.locator(".subj summary").first).to_contain_text(f"{len(sub0)} of {len(sub0)} done")
+    ctx.close()
+
+
+def test_learning_is_started_not_done(site, browser):
+    _, url = site
+    ctx, pg = phone(browser)
+    start(pg, url)
+    pg.get_by_role("button", name="Progress").click()
+    pg.locator(".subj summary").first.click()
+    pg.locator(".subj select").first.select_option("1")
+    expect(pg.locator(".subj summary").first).to_contain_text("0 of")
+    expect(pg.locator(".subj summary").first).to_contain_text("1 started")
+    ctx.close()
+
+
+def parse_ics(text):
+    """Small RFC 5545 reader for the test: CRLF lines, unfold, nested BEGIN/END must balance."""
+    assert "\n" not in text.replace("\r\n", ""), "bare LF"
+    lines = text.replace("\r\n ", "").split("\r\n")
+    assert lines[-1] == "" and lines[0] == "BEGIN:VCALENDAR"
+    stack, events = [], []
+    for ln in lines[:-1]:
+        k, _, v = ln.partition(":")
+        assert _ == ":", ln
+        if k == "BEGIN":
+            stack.append(v); events.append({}) if v == "VEVENT" else None
+        elif k == "END":
+            assert stack.pop() == v
+        elif stack and stack[-1] == "VEVENT":
+            events[-1][k] = v
+        elif stack and stack[-1] == "VALARM":
+            events[-1].setdefault("alarms", []).append((k, v))
+    assert not stack
+    return events
+
+
+def test_daily_reminder_ics_is_made_on_the_phone(site, browser, tmp_path):
+    _, url = site
+    ctx, pg = phone(browser)
+    reqs = []
+    start(pg, url)
+    pg.on("request", lambda r: reqs.append(r.url))
+    pg.get_by_role("button", name="More").click()
+    pg.get_by_label("Reminder time").fill("06:30")
+    with pg.expect_download() as dl:
+        pg.get_by_role("button", name="Add to my calendar").click()
+    assert dl.value.suggested_filename == "kalpa-gate-2027-cs-study-reminder.ics"
+    f = tmp_path / "r.ics"; dl.value.save_as(f)
+    ev = parse_ics(f.read_bytes().decode("utf-8"))
+    assert ev[0]["DTSTART"] == "20261204T063000" and ev[0]["RRULE"] == "FREQ=DAILY;UNTIL=20270206T235959"
+    assert ("TRIGGER", "PT0M") in ev[0]["alarms"] and ev[1]["DTSTART;VALUE=DATE"] == "20270206"
+    try:
+        import icalendar                                                       # full parser when it is installed
+        cal = icalendar.Calendar.from_ical(f.read_bytes())
+        assert len([c for c in cal.walk("VEVENT")]) == 2
+    except ImportError:
+        pass
+    assert not [u for u in reqs if not u.startswith("blob:") and "/gate-2027-cs/" not in u], reqs   # nothing sent anywhere
+    pg.reload(); pg.get_by_role("button", name="More").click()
+    expect(pg.get_by_label("Reminder time")).to_have_value("06:30")           # remembered
+    pg.get_by_label("Reminder time").fill("")
+    pg.get_by_role("button", name="Add to my calendar").click()
+    expect(pg.get_by_text("Pick a time like 07:00.")).to_be_visible()
+    ctx.close()
+
+
+def test_contact_mail_link_in_more_and_help(site, browser):
+    _, url = site
+    email = build.contact()["email"]
+    if not email:
+        pytest.skip("no support email in manual/contact.json yet")
+    ctx, pg = phone(browser)
+    start(pg, url)
+    pg.get_by_role("button", name="More").click()
+    expect(pg.locator(f'a[href="mailto:{email}"]')).to_have_count(1)
+    pg.get_by_role("button", name="How to use this app").click()
+    expect(pg.locator(f'.man a[href="mailto:{email}"]').last).to_be_visible()
+    expect(pg.locator(".man")).to_contain_text("Telegram channel: coming soon.")
+    assert "[support contact]" not in pg.locator(".man").inner_text() and "[channel link]" not in pg.locator(".man").inner_text()
+    ctx.close()
+
+
+def test_toast_hides_on_tab_change_and_timer_stacks(site, browser):
+    _, url = site
+    ctx, pg = phone(browser)
+    start(pg, url, "tgpsc-group-2")
+    pg.locator(".task").first.click()
+    expect(pg.locator("#toast")).to_be_visible()
+    pg.locator(".tab").nth(1).click()
+    expect(pg.locator("#toast")).to_be_hidden()
+    pg.locator(".tab").nth(0).click()
+    pg.locator(".timer .btn").click()
+    assert pg.locator(".timer .tb").bounding_box()["width"] >= 250             # long Telugu topic gets the full width
+    no_sideways(pg)
+    ctx.close()
+
+
+def test_one_date_label_when_mocks_share_a_day(site, browser):
+    _, url = site
+    ctx, pg = phone(browser)
+    pg.add_init_script("""localStorage.setItem('kalpa-tracker:gate-2027-cs:v2', JSON.stringify({v:2,exam:'gate-2027-cs',lang:'en',theme:'system',welcomed:true,
+      start:'2026-12-01',topics:{},days:[],mocks:[{id:'a1',at:1,date:'2026-12-03',name:'A',got:40,total:100},{id:'a2',at:2,date:'2026-12-03',name:'B',got:50,total:100}],tm:{},mins:{},timer:null}))""")
+    pg.goto(url + "gate-2027-cs/"); pg.get_by_role("button", name="Mock tests").click()
+    expect(pg.locator(".chart text.ax").filter(has_text="2026")).to_have_count(1)
+    ctx.close()
+
+
+# ---------------------------------------------------------------- kit v3 (4 Dec 2026): topic guide, mistake notebook, exam guide, mock target
+G2 = "tgpsc-group-2"
+
+
+def start_en(pg, url, exam=G2):
+    pg.goto(url + exam + "/")
+    pg.get_by_role("button", name="English", exact=True).click()             # TS kits open in Telugu; these tests read English
+    for _ in range(4):
+        pg.locator(".welcome .btn.primary").click()
+    expect(pg.locator(".welcome")).to_have_count(0)
+
+
+def test_v3_data_in_every_kit(site):
+    out, _ = site
+    for f in out.glob("*/kit.json"):
+        k = json.loads(f.read_text(encoding="utf-8"))
+        assert isinstance(k["papers"], list) and isinstance(k["guide"], list) and set(k["res"]) == {"papers", "channels", "read"}, f
+        for r in k["res"]["papers"] + k["res"]["channels"] + k["res"]["read"]:
+            assert r["u"].startswith("https://") and r["t"], (f, r)
+    g = json.loads((out / G2 / "kit.json").read_text(encoding="utf-8"))
+    assert [p["m"] for p in g["papers"]] == [150, 150, 150, 150] and g["target"] == 63 and len(g["guide"]) >= 5
+    assert all(s["m"] == 50 for s in g["subjects"] if s["p"] > 0) and all(s["p"] == 0 and s["m"] == 0 for s in g["subjects"][:5])
+    assert all(it["en"] and it["te"] for sec in g["guide"] for it in sec["items"]), "every guide line needs English and Telugu"
+    assert not re.search(r"interview 75|guarantee|100%", json.dumps(g["guide"]), re.I)
+
+
+def test_topic_guide_then_mistake_comes_back_until_learnt(site, browser):
+    _, url = site
+    ctx, pg = phone(browser)
+    start_en(pg, url)
+    pg.locator(".how").first.click()
+    d = pg.locator("#dlg[open]")
+    expect(d).to_contain_text("This paper: 150 marks"); expect(d).to_contain_text("3. Check yourself, then tick")
+    expect(d.get_by_text("This paper: 150 marks")).to_be_in_viewport()       # opens at the top, not scrolled to the buttons
+    hrefs = [a.get_attribute("href") for a in d.locator("a").all()]
+    assert hrefs[0].startswith("https://www.youtube.com/results?search_query=") and "TGPSC" in hrefs[0] and len(hrefs) >= 3
+    assert all(h.startswith("https://") for h in hrefs)
+    assert all(a.get_attribute("rel") == "noopener noreferrer" and a.get_attribute("target") == "_blank" for a in d.locator("a").all())
+    d.get_by_role("button", name="Add a mistake").click()
+    d.get_by_role("button", name="Save").click()
+    expect(d.locator(".err").first).to_have_text("Please type this.")       # nothing saved when empty
+    pg.fill("#f-q", "<img src=x onerror=window.pwn=1> Year of Mulki agitation? " + "😀" * 400); pg.fill("#f-a", "1952")
+    d.get_by_role("button", name="Save").click()
+    expect(pg.locator("#toast")).to_contain_text("It comes back tomorrow")
+    expect(pg.get_by_role("heading", name="Retry your mistakes")).to_have_count(0)     # not due on the day you add it
+    pg.get_by_role("button", name="Mock tests", exact=True).click()
+    expect(pg.locator(".mis-row")).to_contain_text("<img src=x onerror=window.pwn=1>")  # printed as text
+    assert pg.locator(".mis-row img").count() == 0 and pg.evaluate("window.pwn") is None
+    expect(pg.locator(".mis-row")).to_contain_text("Next retry: 5 Dec 2026"); no_sideways(pg)
+    for day, nxt in (("2026-12-05", "8 Dec 2026"), ("2026-12-08", "15 Dec 2026"), ("2026-12-15", None)):
+        pg.clock.set_fixed_time(day + "T09:00:00"); pg.reload()
+        card = pg.locator(".mis").first
+        expect(pg.get_by_role("heading", name="Retry your mistakes")).to_be_visible()
+        expect(card.locator(".ans")).to_be_hidden()                          # answer hidden until you try
+        card.get_by_role("button", name="Show the right answer").click()
+        expect(card).to_contain_text("1952"); no_sideways(pg)
+        card.get_by_role("button", name="I got it right").click()
+        expect(pg.locator(".mis")).to_have_count(0)
+        pg.get_by_role("button", name="Mock tests", exact=True).click()
+        expect(pg.locator(".mis-row")).to_contain_text("Next retry: " + nxt if nxt else "Learnt")
+    expect(pg.get_by_text("0 to learn · 1 learnt")).to_be_visible()
+    pg.locator(".mis-row .icon-btn").click(); expect(pg.locator(".mis-row")).to_have_count(0)
+    pg.locator("#toast button").click(); expect(pg.locator(".mis-row")).to_have_count(1)   # undo delete
+    assert not pg.errors
+    ctx.close()
+
+
+def test_wrong_retry_comes_back_tomorrow(site, browser):
+    _, url = site
+    ctx, pg = phone(browser)
+    start_en(pg, url)
+    pg.get_by_role("button", name="Add a mistake").click()
+    pg.fill("#f-q", "Q"); pg.fill("#f-a", "A"); pg.locator("#dlg .btn.primary").click()
+    pg.clock.set_fixed_time("2026-12-05T09:00:00"); pg.reload()
+    pg.locator(".mis .btn").first.click(); pg.get_by_role("button", name="I got it wrong").click()
+    expect(pg.locator("#toast")).to_contain_text("come back tomorrow"); expect(pg.locator(".mis")).to_have_count(0)
+    pg.clock.set_fixed_time("2026-12-06T09:00:00"); pg.reload()
+    expect(pg.locator(".mis")).to_contain_text("Retry 1 of 3")
+    ctx.close()
+
+
+def test_mock_target_paper_and_weakest_paper(site, browser):
+    _, url = site
+    ctx, pg = phone(browser)
+    start_en(pg, url)
+    pg.get_by_role("button", name="Mock tests", exact=True).click()
+    expect(pg.locator(".target").first).to_have_text("Your target: 63% or more in every paper.")
+    for paper, got in (("0", "88"), ("1", "101")):
+        pg.get_by_role("button", name="Add a mock test").click()
+        pg.select_option("#f-paper", paper); pg.fill("#f-got", got); pg.fill("#f-total", "150"); pg.locator("#dlg .btn.primary").click()
+    rows = pg.locator(".stack > .mock")
+    expect(rows.nth(0)).to_contain_text("On target"); expect(rows.nth(0)).to_contain_text("Paper II")
+    expect(rows.nth(1)).to_contain_text("Below target"); expect(rows.nth(1).locator(".pc")).to_have_class(re.compile("miss"))
+    expect(pg.locator(".target").nth(1)).to_contain_text("Your weakest paper so far: Paper I: General Studies & General Abilities (average 59%)")
+    assert pg.locator(".chart .tgt").count() == 1; no_sideways(pg)
+    pg.reload(); pg.get_by_role("button", name="Mock tests", exact=True).click()
+    expect(pg.locator(".stack > .mock")).to_have_count(2); expect(pg.locator(".stack > .mock").first).to_contain_text("Paper II")   # paper survives a reload
+    ctx.close()
+    ctx, pg = phone(browser); start(pg, url)                                 # a kit with no target: no promise shown, no paper picker
+    pg.get_by_role("button", name="Mock tests", exact=True).click()
+    assert pg.locator(".target").count() == 0
+    pg.get_by_role("button", name="Add a mock test").click(); assert pg.locator("#f-paper").count() == 0
+    ctx.close()
+
+
+def test_know_your_exam_checked_facts_te_en_and_fallback(site, browser):
+    _, url = site
+    ctx, pg = phone(browser)
+    pg.goto(url + G2 + "/")
+    for _ in range(4):
+        pg.locator(".welcome .btn.primary").click()
+    pg.locator(".know").click()                                             # Telugu first
+    expect(pg.locator("#app")).to_contain_text("ఇంటర్వ్యూ లేదు"); expect(pg.locator("#app")).to_contain_text("తెలంగాణ SCERT")
+    no_sideways(pg)
+    ctx.close()
+    ctx, pg = phone(browser); start_en(pg, url)
+    pg.locator(".know").click()
+    for words in ("No interview", "5,51,855 applied", "our working target, not a TGPSC number", "Facts checked on 4 Dec 2026", "Free study material", "YouTube: T-SAT Network"):
+        expect(pg.locator("#app")).to_contain_text(words)
+    assert all(a.get_attribute("href").startswith("https://") for a in pg.locator("#app a").all())
+    pg.get_by_role("button", name="Today").first.click(); expect(pg.locator(".know")).to_be_visible()
+    pg.get_by_role("button", name="Progress", exact=True).click()
+    expect(pg.locator("h3.paper").first).to_contain_text("150 marks"); expect(pg.locator(".subj").nth(5)).to_contain_text("50 marks")
+    ctx.close()
+    ctx, pg = phone(browser); start(pg, url, "ssc-chsl")                     # a kit with no written guide yet shows its pattern, not an empty page
+    pg.locator(".know").click()
+    expect(pg.get_by_role("heading", name="Exam pattern")).to_be_visible(); expect(pg.get_by_role("link", name="Official site")).to_be_visible()
+    ctx.close()
+
+
+@pytest.mark.parametrize("scheme", ["light", "dark"])
+def test_tap_sweep_v3_screens(site, browser, scheme):
+    _, url = site
+    bad = []
+    ctx, pg = phone(browser, scheme)
+    pg.goto(url + G2 + "/")                                                 # Telugu: the longest words
+    for _ in range(4):
+        pg.locator(".welcome .btn.primary").click()
+    bad += [f"today: {x}" for x in TAP.sweep(pg)]
+    pg.locator(".how").first.click()
+    bad += [f"topic guide: {x}" for x in TAP.sweep(InDialog(pg))]
+    pg.locator("#dlg .btn.primary").click()
+    pg.fill("#f-q", "క" * 300); pg.fill("#f-a", "జ" * 300)
+    bad += [f"mistake form: {x}" for x in TAP.sweep(InDialog(pg))]
+    pg.locator("#dlg .btn.primary").click()
+    pg.clock.set_fixed_time("2026-12-05T09:00:00"); pg.reload()
+    pg.locator(".mis .btn").first.click()
+    bad += [f"retry card: {x}" for x in TAP.sweep(pg)]; no_sideways(pg)
+    pg.locator(".know").click()
+    bad += [f"exam guide: {x}" for x in TAP.sweep(pg)]; no_sideways(pg)
+    pg.locator("nav button").nth(2).click()
+    bad += [f"mocks + notebook: {x}" for x in TAP.sweep(pg)]; no_sideways(pg)
+    pg.locator("nav button").nth(1).click()
+    bad += [f"progress: {x}" for x in TAP.sweep(pg)]; no_sideways(pg)
     assert not pg.errors
     ctx.close()
     assert not bad, "\n".join(bad)

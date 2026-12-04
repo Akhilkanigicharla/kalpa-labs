@@ -58,9 +58,10 @@ main{max-width:640px;margin:0 auto;padding:16px 16px 0;outline:none}
 /* study timer */
 .timer{display:flex;flex-direction:column;gap:8px;padding:12px}
 .timer p:empty{display:none}
-.timer.on{flex-direction:row;align-items:center;gap:14px;box-shadow:0 0 0 2px var(--world),var(--shadow)}
+.timer.on{gap:10px;box-shadow:0 0 0 2px var(--world),var(--shadow)}   /* stacked: clock, then the topic full width, then the button */
+.timer.on .tb{overflow-wrap:break-word;word-break:normal}
 .clock{font:700 30px/1 var(--f-body);color:var(--world);min-width:84px}
-.timer.on .btn{min-height:48px;padding:10px 14px;flex:none}
+.timer.on .btn{min-height:48px;padding:10px 14px;width:100%}
 
 /* today tasks: the whole row is one big tap target */
 .tasks{display:flex;flex-direction:column;gap:10px;list-style:none;margin:0;padding:0}
@@ -219,3 +220,44 @@ dialog::backdrop{background:color-mix(in srgb,#000 45%,transparent)}
   .tab:hover{color:var(--fg)}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* audit 4 Dec 2026: exam date, start where you are, reminder */
+.btn.on-hero{background:var(--hero-fg);color:var(--hero);box-shadow:none;align-self:flex-start;margin-top:4px}
+.hero .stack{gap:6px}
+.welcome .w-h{font-size:20px;margin-top:4px}
+.w-card{padding:4px 0}
+.w-row{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 14px;cursor:pointer;font-size:16px}
+.w-subj{min-height:60px}
+.w-subj .tb{display:flex;flex-direction:column}
+.cb{flex:none;width:26px;height:26px;min-height:0;padding:0;margin:0;accent-color:var(--accent)}
+.w-sub summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:0 14px;color:var(--accent);font-weight:600;cursor:pointer;border-top:1px solid var(--rule)}
+.w-sub summary::-webkit-details-marker{display:none}
+.w-sub[open] .chev{transform:rotate(180deg)}
+.w-sub .w-row{padding-left:24px;border-top:1px solid var(--rule)}
+.h-ic{width:20px;height:20px;vertical-align:-3px;margin-right:6px;color:var(--world)}
+input[type=date],input[type=time]{min-height:52px}
+
+/* kit v3: topic guide, mistake notebook, exam guide, mock target */
+.trow{display:flex;align-items:stretch;gap:8px}
+.trow .task{flex:1;min-width:0}
+.icon-btn.how{width:56px;height:auto;min-height:72px;flex-direction:column;gap:2px;display:flex;align-items:center;justify-content:center;background:var(--panel);box-shadow:0 0 0 1px var(--rule);color:var(--world);font-size:13px;font-weight:600}
+.acts{margin-top:16px}
+.mis .q{font-size:18px;line-height:1.35;overflow-wrap:anywhere}
+.mis .a{margin:0;padding:12px 14px;border-radius:var(--r-m);background:var(--soft);overflow-wrap:anywhere}
+.ans{display:flex;flex-direction:column;gap:12px}.ans[hidden]{display:none}
+.mis-row .tb{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1;overflow-wrap:anywhere}
+.steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:16px}
+.steps li{display:flex;flex-direction:column;gap:8px}.steps p{margin:0}
+.marks{margin:0;font-weight:700;color:var(--world)}
+.btn.ext{justify-content:space-between;text-align:left;gap:10px;height:auto;min-height:48px;padding-top:10px;padding-bottom:10px;white-space:normal}
+.btn.ext .go{flex:none;width:18px;height:18px;transform:rotate(-90deg);opacity:.7}
+.facts{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;line-height:1.5}
+.paper{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:18px 2px 6px;font-size:17px}
+.target{display:flex;gap:10px;align-items:flex-start;margin:0;padding:12px 14px;border-radius:var(--r-m);background:var(--soft);font-weight:600}
+.target svg{flex:none;width:20px;height:20px;margin-top:2px}
+.mock .pc.hit{color:var(--ok)}.mock .pc.miss{color:var(--bad)}
+.field select{min-height:48px;padding:0 12px;border-radius:var(--r-m);border:1.5px solid var(--rule);background:var(--panel);color:inherit;font:inherit}
+.btn.know{justify-content:flex-start;text-align:left;gap:10px;height:auto;min-height:52px;padding-top:10px;padding-bottom:10px;white-space:normal}
+.btn.know span{flex:1}.btn.know .go{flex:none;width:18px;height:18px;transform:rotate(-90deg);opacity:.7}
+.chart .tgt{stroke:var(--warn);stroke-width:1.5;stroke-dasharray:5 4}.chart .tg{fill:var(--warn);font-weight:700}
+.h .num{white-space:nowrap;flex:none}

@@ -19,26 +19,54 @@
   function daysBetween(a, b) { return Math.round((parse(b) - parse(a)) / 864e5); }
 
   function fresh(kit, today) {
-    return { v: 2, exam: kit.id, lang: kit.lang || 'en', theme: 'system', welcomed: false, start: today, topics: {}, days: [], mocks: [], tm: {}, mins: {}, timer: null };
+    return { v: 2, exam: kit.id, lang: kit.lang || 'en', theme: 'system', welcomed: false, start: today, topics: {}, days: [], mocks: [], tm: {}, mins: {}, timer: null,
+      target: '', load: 'normal', remind: '07:00', mistakes: [] };
   }
   function topicState(state, id) { return state.topics[id] || { s: 0, d: '', r: 0, rd: '' }; }
   function markActive(state, today) { if (state.days.indexOf(today) < 0) state.days.push(today); }
 
-  // Countdown: the first CONFIRMED exam day from today on. Only official dates reach the kit (build.py).
-  function countdown(kit, today) {
-    var next = (kit.dates || []).filter(function (x) { return x.exam && x.date >= today; })
-      .map(function (x) { return x.date; }).sort()[0];
+  // Countdown: the student's own exam date ("My exam date") if set and not past, else the first CONFIRMED official
+  // exam day from today on (only official dates reach the kit, build.py). A multi-day window counts until its last day.
+  function countdown(kit, today, target) {
+    var own = isIso(target) && target >= today, next = own ? target : (kit.dates || []).filter(function (x) { return x.exam && (x.date >= today || (x.end || '') >= today); })
+      .map(function (x) { return x.date >= today ? x.date : today; }).sort()[0];
     if (!next) return null;
     var days = daysBetween(today, next);
-    return { date: next, days: days, finalStretch: days <= 90 };
+    return { date: next, days: days, finalStretch: days <= 90, own: own };
   }
 
-  // New topics a day: the kit's pace, raised when a CONFIRMED exam date needs it (last 14 days kept for mocks).
+  // "My exam date": '' clears it; otherwise a real date from today up to 3 years ahead. Returns the clean value or null.
+  function checkTarget(v, today) {
+    if (v === '' || v == null) return '';
+    return isIso(v) && v >= today && v <= addDays(today, 3 * 366) ? v : null;
+  }
+
+  // Daily load picked at welcome: normal = the kit's pace, light one less, intense double.
+  var LOADS = ['light', 'normal', 'intense'], MAX_PER_DAY = 10;
+  function loadBase(kit, load) {
+    var n = (kit.plan && kit.plan.perDay) || 2;
+    return load === 'light' ? Math.max(1, n - 1) : load === 'intense' ? n * 2 : n;
+  }
+
+  // New topics a day: the chosen load, raised when the exam date needs it so the remaining topics fit
+  // into the days left (last 14 days kept for revision and mocks). Exam day: nothing new.
   function perDay(kit, state, today) {
     var left = kit.topics.filter(function (t) { return topicState(state, t.id).s === 0; }).length;
-    var base = (kit.plan && kit.plan.perDay) || 2, c = countdown(kit, today);
+    var base = loadBase(kit, state.load), c = countdown(kit, today, state.target);
+    if (c && c.days === 0) return 0;
     if (c && left) base = Math.max(base, Math.ceil(left / Math.max(1, c.days - 14)));
-    return Math.min(base, 10);
+    return Math.min(base, MAX_PER_DAY);
+  }
+
+  // Welcome "start where you are": topics already studied become Revised (counted as done, revisions keep coming).
+  // Not a study day, so the streak is untouched. Ids not in this kit are ignored.
+  function startWhere(kit, state, ids, day) {
+    var ok = {}, n = 0; kit.topics.forEach(function (t) { ok[t.id] = 1; });
+    (Array.isArray(ids) ? ids : []).forEach(function (id) {
+      if (typeof id !== 'string' || !Object.prototype.hasOwnProperty.call(ok, id) || topicState(state, id).s >= 2) return;
+      state.topics[id] = { s: 2, d: day, r: 1, rd: '' }; n++;
+    });
+    return n;
   }
 
   // Revisions at 1/3/7/21 days after first study. Due = the next step's day has come.
@@ -107,8 +135,9 @@
     return kit.subjects.map(function (s, i) {
       var ts = kit.topics.filter(function (t) { return t.sub === i; }), c = [0, 0, 0, 0];
       ts.forEach(function (t) { c[topicState(state, t.id).s]++; });
-      var started = ts.length - c[0];
-      return { i: i, name: s, total: ts.length, counts: c, started: started, pct: ts.length ? Math.round(100 * started / ts.length) : 0 };
+      var started = ts.length - c[0], done = c[2] + c[3];   // done = revised + confident; "learning" is only started
+      return { i: i, name: s, total: ts.length, counts: c, started: started, done: done,
+        pct: ts.length ? Math.round(100 * started / ts.length) : 0, pctDone: ts.length ? Math.round(100 * done / ts.length) : 0 };
     });
   }
 
@@ -119,8 +148,53 @@
       });
   }
 
+  function paperIndex(v, kit) {   // which paper a mock was for; -1 = not said
+    var n = v === '' || v == null ? -1 : Number(v), max = kit && kit.papers ? kit.papers.length : 0;
+    return Number.isInteger(n) && n >= 0 && n < max ? n : -1;
+  }
+  // The paper with the lowest average %, once the student has scores in at least 2 papers.
+  function weakestPaper(kit, mocks) {
+    var by = {};
+    (mocks || []).forEach(function (m) { if (m.p >= 0) (by[m.p] = by[m.p] || []).push(100 * m.got / m.total); });
+    var keys = Object.keys(by); if (keys.length < 2) return null;
+    var best = null;
+    keys.forEach(function (k) {
+      var avg = Math.round(by[k].reduce(function (a, b) { return a + b; }, 0) / by[k].length);
+      if (!best || avg < best.avg) best = { p: Number(k), avg: avg, n: by[k].length };
+    });
+    return best;
+  }
+
+  // ---------- Mistake notebook: every wrong answer comes back after 1, 3 and 7 days until it is right 3 times in a row ----------
+  var MISTAKE_GAPS = [1, 3, 7], MAX_MISTAKES = 400, TEXT_MAX = 300;
+  function clean(v) { return Array.from(String(v == null ? '' : v).replace(/\s+/g, ' ').trim()).slice(0, TEXT_MAX).join(''); }
+  function checkMistake(f, kit) {
+    var q = clean(f.q), a = clean(f.a), e = {};
+    if (!q) e.q = 'err_need';
+    if (!a) e.a = 'err_need';
+    if (Object.keys(e).length) return { ok: false, errors: e };
+    var tid = kit.topics.some(function (t) { return t.id === f.tid; }) ? f.tid : '';
+    return { ok: true, mistake: { id: 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), q: q, a: a, tid: tid, step: 0, due: '', d: '' } };
+  }
+  function addMistake(state, m, day) {
+    m.d = day; m.step = 0; m.due = addDays(day, MISTAKE_GAPS[0]);
+    state.mistakes.push(m); if (state.mistakes.length > MAX_MISTAKES) state.mistakes.shift();
+    markActive(state, day);
+  }
+  function mistakesDue(state, day) { return (state.mistakes || []).filter(function (m) { return m.due && m.due <= day; }); }
+  function retryMistake(state, id, ok, day) {
+    var m = (state.mistakes || []).filter(function (x) { return x.id === id; })[0]; if (!m) return;
+    if (ok) { m.step += 1; m.due = m.step >= MISTAKE_GAPS.length ? '' : addDays(day, MISTAKE_GAPS[m.step]); }
+    else { m.step = 0; m.due = addDays(day, MISTAKE_GAPS[0]); }
+    markActive(state, day);
+  }
+  function mistakeCount(state) {
+    var done = (state.mistakes || []).filter(function (m) { return m.step >= MISTAKE_GAPS.length; }).length;
+    return { open: (state.mistakes || []).length - done, mastered: done };
+  }
+
   // Mock form check: plain-language problem keys (labels.json has the words), or the clean mock.
-  function checkMock(f, day) {
+  function checkMock(f, day, kit) {
     var e = {}, n = function (v) { return v === '' || v == null ? null : Number(v); };
     var got = n(f.got), total = n(f.total), tried = n(f.tried), right = n(f.right);
     var name = String(f.name || '').replace(/\s+/g, ' ').trim().slice(0, NAME_MAX);
@@ -133,7 +207,7 @@
     else if (right != null && (tried == null || right > tried)) e.right = 'err_right_big';
     if (Object.keys(e).length) return { ok: false, errors: e };
     return { ok: true, mock: { id: 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), at: Date.now(), date: f.date, name: name,
-      got: got, total: total, tried: tried == null ? 0 : tried, right: right == null ? 0 : right } };
+      got: got, total: total, tried: tried == null ? 0 : tried, right: right == null ? 0 : right, p: paperIndex(f.paper, kit) } };
   }
 
   // Backup import: everything from a file is hostile until checked. Unknown keys and topics are dropped.
@@ -148,6 +222,9 @@
     out.lang = ['en', 'te', 'hi'].indexOf(raw.lang) >= 0 ? raw.lang : out.lang;
     out.theme = ['system', 'light', 'dark'].indexOf(raw.theme) >= 0 ? raw.theme : 'system';
     out.welcomed = true;
+    out.target = isIso(raw.target) ? raw.target : '';
+    out.load = LOADS.indexOf(raw.load) >= 0 ? raw.load : 'normal';
+    out.remind = typeof raw.remind === 'string' && TIME.test(raw.remind) ? raw.remind : '07:00';
     var t = raw.topics && typeof raw.topics === 'object' && !Array.isArray(raw.topics) ? raw.topics : {};
     Object.keys(t).forEach(function (k) {
       if (!Object.prototype.hasOwnProperty.call(ids, k)) return;
@@ -162,11 +239,21 @@
     (Array.isArray(raw.mocks) ? raw.mocks : []).slice(0, MAX_MOCKS).forEach(function (m) {
       if (!m || typeof m !== 'object') return;
       var c = checkMock({ date: m.date, name: typeof m.name === 'string' ? m.name : '', got: m.got, total: m.total,
-        tried: m.tried || null, right: m.tried ? m.right : null }, '9999-12-31');
+        tried: m.tried || null, right: m.tried ? m.right : null, paper: m.p }, '9999-12-31', kit);
       if (!c.ok) return;
       c.mock.at = Number.isFinite(m.at) ? m.at : c.mock.at;
       if (typeof m.id === 'string' && /^[a-z0-9]{1,24}$/.test(m.id)) c.mock.id = m.id;
       out.mocks.push(c.mock);
+    });
+    (Array.isArray(raw.mistakes) ? raw.mistakes : []).slice(0, MAX_MISTAKES).forEach(function (m) {
+      if (!m || typeof m !== 'object' || typeof m.q !== 'string' || typeof m.a !== 'string') return;
+      var c = checkMistake({ q: m.q, a: m.a, tid: m.tid }, kit); if (!c.ok) return;
+      var x = c.mistake;
+      if (typeof m.id === 'string' && /^[a-z0-9]{1,24}$/.test(m.id)) x.id = m.id;
+      x.step = Number.isInteger(m.step) && m.step >= 0 && m.step <= MISTAKE_GAPS.length ? m.step : 0;
+      x.d = isIso(m.d) ? m.d : out.start;
+      x.due = x.step >= MISTAKE_GAPS.length ? '' : isIso(m.due) ? m.due : addDays(x.d, MISTAKE_GAPS[x.step]);
+      out.mistakes.push(x);
     });
     var tm = raw.tm && typeof raw.tm === 'object' && !Array.isArray(raw.tm) ? raw.tm : {};
     Object.keys(tm).forEach(function (k) {
@@ -206,10 +293,43 @@
 
   function exportState(state) { return JSON.stringify(state); }
 
-  var KT = { STATUS: STATUS, REV_PER_DAY: REV_PER_DAY, MAX_IMPORT: MAX_IMPORT, iso: iso, isIso: isIso, addDays: addDays, daysBetween: daysBetween, fresh: fresh,
+  // Daily study reminder as an .ics file, made on the phone (no server). One daily event with an alarm at the
+  // student's time (floating local time, so it rings at that clock time), plus the exam day(s) with a 1-day alarm.
+  var TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
+  function icsText(s) { return String(s).replace(/[\\;,]/g, function (c) { return '\\' + c; }).replace(/\r?\n|\r/g, '\\n'); }
+  function fold(line) {   // RFC 5545: lines over 75 octets continue on the next line after a space; never split a character
+    var out = '', n = 0;
+    for (var ch of line) {
+      var b = ch.codePointAt(0) < 0x80 ? 1 : ch.codePointAt(0) < 0x800 ? 2 : ch.codePointAt(0) < 0x10000 ? 3 : 4;
+      if (n + b > 75) { out += '\r\n '; n = 1; }
+      out += ch; n += b;
+    }
+    return out;
+  }
+  function stamp(d) { return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); }
+  function reminderIcs(kit, state, o) {   // o = { time: 'HH:MM', today, now (ms), title, body, examTitle }
+    if (!o || !TIME.test(o.time) || !isIso(o.today)) return { ok: false, error: 'rem_bad' };
+    var ds = o.today.replace(/-/g, ''), hm = o.time.replace(':', ''), now = stamp(new Date(o.now || Date.now()));
+    var uid = function (k) { return 'kalpa-' + kit.id.replace(/[^a-z0-9-]/gi, '') + '-' + k + '@kalpa-tracker'; };
+    var c = countdown(kit, o.today, state.target), L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Kalpa Labs//Study tracker//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+      'BEGIN:VEVENT', 'UID:' + uid('daily'), 'DTSTAMP:' + now, 'DTSTART:' + ds + 'T' + hm + '00', 'DURATION:PT30M',
+      'RRULE:FREQ=DAILY' + (c && c.days > 0 ? ';UNTIL=' + c.date.replace(/-/g, '') + 'T235959' : ''),
+      'SUMMARY:' + icsText(o.title), 'DESCRIPTION:' + icsText(o.body),
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:PT0M', 'DESCRIPTION:' + icsText(o.title), 'END:VALARM', 'END:VEVENT'];
+    if (c) {
+      L.push('BEGIN:VEVENT', 'UID:' + uid('exam-' + c.date), 'DTSTAMP:' + now, 'DTSTART;VALUE=DATE:' + c.date.replace(/-/g, ''),
+        'DTEND;VALUE=DATE:' + addDays(c.date, 1).replace(/-/g, ''), 'SUMMARY:' + icsText(o.examTitle), 'TRANSP:TRANSPARENT',
+        'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:-P1D', 'DESCRIPTION:' + icsText(o.examTitle), 'END:VALARM', 'END:VEVENT');
+    }
+    L.push('END:VCALENDAR');
+    return { ok: true, text: L.map(fold).join('\r\n') + '\r\n' };
+  }
+
+  var KT = { MISTAKE_GAPS: MISTAKE_GAPS, MAX_MISTAKES: MAX_MISTAKES, checkMistake: checkMistake, addMistake: addMistake, mistakesDue: mistakesDue, retryMistake: retryMistake, mistakeCount: mistakeCount, weakestPaper: weakestPaper, STATUS: STATUS, REV_PER_DAY: REV_PER_DAY, MAX_IMPORT: MAX_IMPORT, iso: iso, isIso: isIso, addDays: addDays, daysBetween: daysBetween, fresh: fresh,
     topicState: topicState, countdown: countdown, perDay: perDay, revisionsDue: revisionsDue, today: today, learn: learn, revise: revise,
     undo: undo, setStatus: setStatus, streak: streak, subjects: subjects, mockRows: mockRows, checkMock: checkMock,
     importState: importState, exportState: exportState,
-    TIMER_MIN: TIMER_MIN, timerLeft: timerLeft, logMinutes: logMinutes, stopTimer: stopTimer };
+    TIMER_MIN: TIMER_MIN, timerLeft: timerLeft, logMinutes: logMinutes, stopTimer: stopTimer,
+    LOADS: LOADS, MAX_PER_DAY: MAX_PER_DAY, loadBase: loadBase, checkTarget: checkTarget, startWhere: startWhere, reminderIcs: reminderIcs, fold: fold };
   if (typeof module === 'object' && module.exports) module.exports = KT; else root.KT = KT;
 })(this);

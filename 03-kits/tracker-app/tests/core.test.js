@@ -72,7 +72,7 @@ test('undo removes a mistaken tick', () => {
 
 test('countdown: final stretch at 90 days or less; past exams ignored', () => {
   assert.equal(KT.countdown(kit, '2026-11-01').finalStretch, false);
-  assert.deepEqual(KT.countdown(kit, '2026-11-08'), { date: '2027-02-06', days: 90, finalStretch: true });
+  assert.deepEqual(KT.countdown(kit, '2026-11-08'), { date: '2027-02-06', days: 90, finalStretch: true, own: false });
   assert.equal(KT.countdown(kit, '2027-02-07'), null);
   assert.equal(KT.countdown({ ...kit, dates: [] }, '2026-11-08'), null);
 });
@@ -183,4 +183,159 @@ test('today shows at most 5 revisions; the rest wait for tomorrow, oldest first'
   const t2 = KT.today(kit, s, '2026-12-01');
   assert.equal(t2.tasks.filter(x => x.kind === 'revise' && !x.done).length, 0);   // done for today, no endless list
   assert.equal(KT.today(kit, s, '2026-12-02').tasks.filter(x => x.kind === 'revise' && !x.done).length, 3);
+});
+
+// ---------------------------------------------------------------- A368 follow-up (audit 4 Dec 2026)
+const big = (n = 90) => ({ ...kit, dates: [], topics: Array.from({ length: n }, (_, i) => ({ id: 'b' + i, n: i + 1, sub: i % 2, en: 'B ' + i })) });
+
+test('my exam date: own date drives the countdown, past or junk dates fall back to the official one', () => {
+  assert.deepEqual(KT.countdown(kit, '2026-12-01', '2026-12-31'), { date: '2026-12-31', days: 30, finalStretch: true, own: true });
+  assert.equal(KT.countdown(kit, '2026-12-01', '2026-11-30').date, '2027-02-06');       // past own date: official again
+  assert.equal(KT.countdown(kit, '2026-12-01', '<script>').own, false);
+  assert.equal(KT.countdown({ ...kit, dates: [] }, '2026-12-01', ''), null);           // no official date, none typed
+  assert.equal(KT.countdown({ ...kit, dates: [] }, '2026-12-01', '2027-03-01').days, 90);
+  const win = { ...kit, dates: [{ exam: true, date: '2027-02-06', end: '2027-02-21', event: 'Exam day' }] };
+  assert.equal(KT.countdown(win, '2027-02-10').days, 0);                                // inside an exam window
+  assert.equal(KT.countdown(win, '2027-02-22'), null);
+});
+
+test('my exam date: input check rejects past, impossible, far-off and hostile values', () => {
+  assert.equal(KT.checkTarget('', '2026-12-04'), '');
+  assert.equal(KT.checkTarget('2026-12-04', '2026-12-04'), '2026-12-04');
+  assert.equal(KT.checkTarget('2027-02-06', '2026-12-04'), '2027-02-06');
+  for (const v of ['2026-12-03', '2026-02-30', '2035-01-01', '06/02/2027', '<img onerror=x>', 42, {}, '2027-02-06T00:00'])
+    assert.equal(KT.checkTarget(v, '2026-12-04'), null, String(v));
+});
+
+test('pace: 0, 1 and 90 days left; exam day gives nothing new', () => {
+  const k = big(90), s = KT.fresh(k, '2026-12-04');
+  s.target = '2026-12-04'; assert.equal(KT.perDay(k, s, '2026-12-04'), 0);             // exam today
+  assert.equal(KT.today(k, s, '2026-12-04').tasks.filter(x => x.kind === 'learn').length, 0);
+  s.target = '2026-12-05'; assert.equal(KT.perDay(k, s, '2026-12-04'), 10);            // 1 day, 90 left: capped at 10
+  s.target = KT.addDays('2026-12-04', 90); assert.equal(KT.perDay(k, s, '2026-12-04'), 2);   // 90 left / 76 days = 2 (load normal)
+  s.target = '2026-11-01'; assert.equal(KT.perDay(k, s, '2026-12-04'), 2);             // past date: back to the load, no date
+});
+
+test('pace: daily load light / normal / intense, and the deadline wins over a light load', () => {
+  const k = big(90), s = KT.fresh(k, '2026-12-04');
+  assert.deepEqual(['light', 'normal', 'intense'].map(l => KT.loadBase(k, l)), [1, 2, 4]);
+  s.load = 'light'; assert.equal(KT.perDay(k, s, '2026-12-04'), 1);
+  s.load = 'intense'; assert.equal(KT.perDay(k, s, '2026-12-04'), 4);
+  s.load = 'light'; s.target = KT.addDays('2026-12-04', 44); assert.equal(KT.perDay(k, s, '2026-12-04'), 3);   // 90 / 30 days
+  s.load = 'junk'; s.target = ''; assert.equal(KT.perDay(k, s, '2026-12-04'), 2);
+});
+
+test('start where you are: fresh vs partly done; done topics are revised, not new, and the streak stays 0', () => {
+  const k = big(90), day = '2026-12-04';
+  const fresh = KT.fresh(k, day), part = KT.fresh(k, day);
+  fresh.target = part.target = KT.addDays(day, 44);                                      // 30 study days
+  assert.equal(KT.startWhere(k, part, k.topics.slice(0, 60).map(t => t.id).concat(['nope', '__proto__', 7, null]), day), 60);
+  assert.equal(KT.perDay(k, fresh, day), 3);                                             // 90 left / 30
+  assert.equal(KT.perDay(k, part, day), 2);                                              // 30 left / 30 = 1, load normal 2
+  assert.equal(KT.today(k, part, day).tasks[0].topic.id, 'b60');                         // first new topic is the first not done
+  assert.deepEqual(part.days, []); assert.equal(KT.streak(part.days, day).count, 0);
+  const p = KT.subjects(k, part); assert.equal(p[0].done + p[1].done, 60);
+  assert.equal(KT.revisionsDue(k, part, KT.addDays(day, 3)).length, 60);                  // they come back as revisions
+  assert.equal(KT.today(k, part, KT.addDays(day, 3)).tasks.filter(x => x.kind === 'revise').length, KT.REV_PER_DAY);
+  assert.equal(KT.startWhere(k, part, 'b1', day), 0); assert.equal(KT.startWhere(k, part, null, day), 0);
+});
+
+test('progress: learning counts as started, revised and confident as done', () => {
+  const s = S(); KT.learn(s, 't0', '2026-12-01'); KT.setStatus(s, 't1', 2, '2026-12-01'); KT.setStatus(s, 't2', 3, '2026-12-01');
+  const p = KT.subjects(kit, s)[0];
+  assert.equal(p.started, 3); assert.equal(p.done, 2); assert.equal(p.pct, 50); assert.equal(p.pctDone, 33);
+});
+
+test('backup keeps exam date, load and reminder time; drops junk ones', () => {
+  const s = S(); s.target = '2027-01-10'; s.load = 'intense'; s.remind = '06:30';
+  const r = KT.importState(KT.exportState(s), kit).state;
+  assert.deepEqual([r.target, r.load, r.remind], ['2027-01-10', 'intense', '06:30']);
+  const j = KT.importState(JSON.stringify({ v: 2, exam: 'demo-exam', target: '2027-13-01', load: 'turbo', remind: '25:99<script>' }), kit).state;
+  assert.deepEqual([j.target, j.load, j.remind], ['', 'normal', '07:00']);
+});
+
+test('reminder .ics: valid calendar with a daily alarm until the exam, the exam day, CRLF and folded lines', () => {
+  const s = S(); s.target = '2027-01-10';
+  const r = KT.reminderIcs(kit, s, { time: '06:45', today: '2026-12-04', now: Date.UTC(2026, 11, 4, 3, 0, 0),
+    title: 'Study: ' + 'తెలుగు పరీక్ష, part; 1\\2 '.repeat(6), body: 'Open the app\nand tick', examTitle: 'Exam day' });
+  assert.equal(r.ok, true);
+  const txt = r.text;
+  assert.ok(txt.startsWith('BEGIN:VCALENDAR\r\nVERSION:2.0\r\n') && txt.endsWith('END:VCALENDAR\r\n'));
+  assert.ok(!/[^\r]\n/.test(txt), 'every line ends in CRLF');
+  for (const line of txt.split('\r\n')) assert.ok(Buffer.byteLength(line, 'utf8') <= 75, line);
+  const un = txt.replace(/\r\n /g, '');                                                   // unfold
+  assert.match(un, /DTSTART:20261204T064500\r\n/);
+  assert.match(un, /RRULE:FREQ=DAILY;UNTIL=20270110T235959\r\n/);
+  assert.match(un, /BEGIN:VALARM\r\nACTION:DISPLAY\r\nTRIGGER:PT0M/);
+  assert.match(un, /DTSTART;VALUE=DATE:20270110\r\nDTEND;VALUE=DATE:20270111/);
+  assert.match(un, /DTSTAMP:20261204T030000Z/);
+  assert.match(un, /SUMMARY:Study: తెలుగు పరీక్ష\\, part\\; 1\\\\2/);                       // , ; \ escaped
+  assert.match(un, /DESCRIPTION:Open the app\\nand tick/);
+  assert.equal((un.match(/BEGIN:VEVENT/g) || []).length, 2);
+  assert.equal((un.match(/BEGIN:VALARM/g) || []).length, (un.match(/END:VALARM/g) || []).length);
+});
+
+test('reminder .ics: no exam date gives one open-ended daily event; bad time is refused', () => {
+  const k = { ...kit, dates: [] }, s = KT.fresh(k, '2026-12-04');
+  const r = KT.reminderIcs(k, s, { time: '21:00', today: '2026-12-04', title: 'Study', body: '', examTitle: 'Exam' });
+  assert.match(r.text, /RRULE:FREQ=DAILY\r\n/); assert.equal((r.text.match(/BEGIN:VEVENT/g) || []).length, 1);
+  for (const time of ['24:00', '7:00', '07:60', '', '07:00\r\nBEGIN:VEVENT', null])
+    assert.equal(KT.reminderIcs(k, s, { time, today: '2026-12-04', title: 'x', body: '', examTitle: 'x' }).ok, false, String(time));
+  assert.equal(KT.reminderIcs(k, s, { time: '07:00', today: 'today', title: 'x' }).ok, false);
+  assert.equal(KT.reminderIcs(k, s, null).ok, false);
+});
+
+// ---------- kit v3: mistake notebook (retry after 1, 3, 7 days) and mock target ----------
+test('mistakes: a new mistake is due tomorrow; three right answers in a row master it', () => {
+  const s = S();
+  const c = KT.checkMistake({ q: '  Year of the   Mulki agitation? ', a: '1952', tid: 't1' }, kit);
+  assert.equal(c.ok, true); assert.equal(c.mistake.q, 'Year of the Mulki agitation?');
+  KT.addMistake(s, c.mistake, '2026-12-01');
+  assert.equal(KT.mistakesDue(s, '2026-12-01').length, 0);
+  assert.equal(KT.mistakesDue(s, '2026-12-02').length, 1);
+  const id = s.mistakes[0].id;
+  KT.retryMistake(s, id, true, '2026-12-02'); assert.equal(s.mistakes[0].due, '2026-12-05');   // +3
+  KT.retryMistake(s, id, true, '2026-12-05'); assert.equal(s.mistakes[0].due, '2026-12-12');   // +7
+  KT.retryMistake(s, id, true, '2026-12-12'); assert.equal(s.mistakes[0].due, ''); assert.equal(s.mistakes[0].step, 3);
+  assert.equal(KT.mistakesDue(s, '2027-01-01').length, 0);
+  assert.deepEqual(KT.mistakeCount(s), { open: 0, mastered: 1 });
+});
+
+test('mistakes: a wrong retry starts again tomorrow; late retries stay due', () => {
+  const s = S(); KT.addMistake(s, KT.checkMistake({ q: 'Q', a: 'A', tid: '' }, kit).mistake, '2026-12-01');
+  const id = s.mistakes[0].id;
+  KT.retryMistake(s, id, true, '2026-12-02');
+  assert.equal(KT.mistakesDue(s, '2026-12-20').length, 1);                       // late is still due
+  KT.retryMistake(s, id, false, '2026-12-20');
+  assert.equal(s.mistakes[0].step, 0); assert.equal(s.mistakes[0].due, '2026-12-21');
+  assert.ok(s.days.includes('2026-12-20'));                                       // a retry is study: it counts for the streak
+});
+
+test('mistakes: empty, too long and unknown-topic input is refused or cleaned', () => {
+  assert.equal(KT.checkMistake({ q: '   ', a: 'x', tid: '' }, kit).errors.q, 'err_need');
+  assert.equal(KT.checkMistake({ q: 'x', a: '', tid: '' }, kit).errors.a, 'err_need');
+  const long = KT.checkMistake({ q: 'క'.repeat(900), a: '<img onerror=1>', tid: 'nope' }, kit).mistake;
+  assert.equal(long.q.length, 300); assert.equal(long.tid, ''); assert.equal(long.a, '<img onerror=1>');   // kept as text; the app prints text only
+});
+
+test('backup: mistakes survive export/import; hostile ones are dropped', () => {
+  const s = S(); KT.addMistake(s, KT.checkMistake({ q: 'Q1', a: 'A1', tid: 't2' }, kit).mistake, '2026-12-01');
+  const raw = JSON.parse(KT.exportState(s));
+  raw.mistakes.push({ id: '../x', q: 5, a: [], step: 99, due: 'tomorrow' }, null, { id: 'ok1', q: 'Q2', a: 'A2', tid: 'zzz', step: 2, due: '2026-12-09', d: '2026-12-01' });
+  const r = KT.importState(JSON.stringify(raw), kit);
+  assert.equal(r.ok, true); assert.equal(r.state.mistakes.length, 2);
+  assert.equal(r.state.mistakes[1].tid, ''); assert.equal(r.state.mistakes[1].step, 2);
+  const many = JSON.parse(KT.exportState(s)); many.mistakes = Array.from({ length: 5000 }, (_, i) => ({ id: 'a' + i, q: 'q', a: 'a', tid: '', step: 0, due: '2026-12-02', d: '2026-12-01' }));
+  assert.equal(KT.importState(JSON.stringify(many), kit).state.mistakes.length, KT.MAX_MISTAKES);
+});
+
+test('mocks: paper is kept when valid; weakest paper needs scores in 2+ papers', () => {
+  const k2 = Object.assign({}, kit, { papers: [{ en: 'Paper I' }, { en: 'Paper II' }], target: 63 });
+  const m = (p, got) => KT.checkMock({ date: '2026-12-01', name: '', got, total: 150, tried: null, right: null, paper: p }, '2026-12-01', k2).mock;
+  assert.equal(m('1', 90).p, 1); assert.equal(m('9', 90).p, -1); assert.equal(m('', 90).p, -1);
+  assert.equal(KT.weakestPaper(k2, [m('0', 120)]), null);
+  const w = KT.weakestPaper(k2, [m('0', 120), m('1', 75), m('1', 81), m('', 30)]);
+  assert.equal(w.p, 1); assert.equal(w.avg, 52);
+  const old = JSON.parse(KT.exportState(Object.assign(S(), { mocks: [m('1', 90)] })));
+  assert.equal(KT.importState(JSON.stringify(old), k2).state.mocks[0].p, 1);
 });

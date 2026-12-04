@@ -41,7 +41,8 @@
       "Basic English (10th class standard): grammar, vocabulary, comprehension"
      ]
     }
-   ]
+   ],
+   "name_te": "పేపర్ I: జనరల్ స్టడీస్, జనరల్ ఎబిలిటీస్"
   },
   {
    "name": "Paper II: History, Polity & Society",
@@ -103,7 +104,8 @@
       "Society in Telangana: vetti, jogini, devadasi, child labour, girl child, fluorosis, migration; farmers, artisan and service communities in distress"
      ]
     }
-   ]
+   ],
+   "name_te": "పేపర్ II: చరిత్ర, రాజ్యాంగం, సమాజం"
   },
   {
    "name": "Paper III: Economy & Development",
@@ -152,7 +154,8 @@
       "Environment and sustainable development: pollution and its control, environmental policies of India"
      ]
     }
-   ]
+   ],
+   "name_te": "పేపర్ III: ఆర్థిక వ్యవస్థ, అభివృద్ధి"
   },
   {
    "name": "Paper IV: Telangana Movement & State Formation",
@@ -204,7 +207,8 @@
       "AP Assembly and Parliament proceedings; declaration of Telangana in Parliament; AP Reorganisation Act, 2014; first government of Telangana"
      ]
     }
-   ]
+   ],
+   "name_te": "పేపర్ IV: తెలంగాణ ఉద్యమం, రాష్ట్ర ఏర్పాటు"
   }
  ],
  "sources": [
@@ -229,16 +233,18 @@
   ],
   "mocks": [
    {
-    "title": "2024 Paper II master question paper with the final key (Sakshi Education, free)",
+    "title": "2024 Group 2 question papers I–IV with the preliminary key (Sakshi Education, free). Check the final key on tgpsc.gov.in",
     "url": "https://education.sakshi.com/en/tspsc/education-news/telangana-group-2-question-paper-key-2024-pdfs-168587",
     "kind": "Real past paper",
-    "note": "Free. Solve in 2½ h, then mark with the official key."
+    "note": "Free. Solve in 2½ h, then mark with the official key.",
+    "title_te": "2024 గ్రూప్ 2 ప్రశ్నపత్రాలు I–IV, ప్రాథమిక కీతో (సాక్షి ఎడ్యుకేషన్, ఉచితం). తుది కీ tgpsc.gov.in లో చూడండి"
    },
    {
-    "title": "2024 Paper II master question paper with the final key (Sakshi Education, free)",
+    "title": "2024 Paper II question paper with the final key (Sakshi Education, free)",
     "url": "https://education.sakshi.com/en/group-2/previous-papers-2024/tspsc-group-ii-2024-paper-ii-history-polity-society-master-question-paper-final-key-173309",
     "kind": "Real past paper",
-    "note": "Free. Solve in 2½ h, then mark with the official key."
+    "note": "Free. Solve in 2½ h, then mark with the official key.",
+    "title_te": "2024 పేపర్ II ప్రశ్నపత్రం, తుది కీతో (సాక్షి ఎడ్యుకేషన్, ఉచితం)"
    }
   ],
   "channels": [
@@ -246,34 +252,190 @@
     "subject": "All 4 papers (Telugu)",
     "title": "Adda247 Telugu",
     "url": "https://www.youtube.com/@adda247telugu",
-    "lang": "te"
+    "lang": "te",
+    "subject_te": "4 పేపర్లూ (తెలుగు)"
    },
    {
     "subject": "Society, Telangana history, development (Telugu)",
     "title": "SKY Academy Telugu",
     "url": "https://www.youtube.com/@Skyacademytelugu",
-    "lang": "te"
+    "lang": "te",
+    "subject_te": "సమాజం, తెలంగాణ చరిత్ర, అభివృద్ధి (తెలుగు)"
    },
    {
     "subject": "Telangana movement, TG updates (Telugu)",
     "title": "Do or Die Channel (Balaji Chirraboina)",
     "url": "https://www.youtube.com/@DOORDIE_CHANNEL",
-    "lang": "te"
+    "lang": "te",
+    "subject_te": "తెలంగాణ ఉద్యమం, తెలంగాణ అంశాలు (తెలుగు)"
    },
    {
     "subject": "All 4 papers (Telangana govt channel, free)",
     "title": "T-SAT Network",
     "url": "https://www.youtube.com/@TSATNetwork",
-    "lang": "te"
+    "lang": "te",
+    "subject_te": "4 పేపర్లూ (తెలంగాణ ప్రభుత్వ ఛానెల్, ఉచితం)"
    },
    {
     "subject": "Daily current affairs, Paper I (Telugu)",
     "title": "Hareesh The Best Academy",
     "url": "https://www.youtube.com/@HAREESHTHEBESTACADEMY",
-    "lang": "te"
+    "lang": "te",
+    "subject_te": "రోజువారీ కరెంట్ అఫైర్స్, పేపర్ I (తెలుగు)"
+   }
+  ],
+  "read": [
+   {
+    "paper": "",
+    "title": "Telangana SCERT school textbooks, classes 6–10 (free PDFs): basics of history, geography, polity, economy, science",
+    "title_te": "తెలంగాణ SCERT 6–10 తరగతుల పాఠ్యపుస్తకాలు (ఉచిత PDF): చరిత్ర, భూగోళం, రాజ్యాంగం, ఆర్థికం, సైన్స్ మూలాలు",
+    "url": "https://scert.telangana.gov.in/"
+   },
+   {
+    "paper": "Paper I",
+    "title": "PIB: Government of India press releases (current affairs from the source)",
+    "title_te": "PIB: భారత ప్రభుత్వ పత్రికా ప్రకటనలు (కరెంట్ అఫైర్స్‌కు అసలు మూలం)",
+    "url": "https://www.pib.gov.in/"
+   },
+   {
+    "paper": "Paper II",
+    "title": "Constitution of India: full official text",
+    "title_te": "భారత రాజ్యాంగం: పూర్తి అధికారిక పాఠం",
+    "url": "https://legislative.gov.in/constitution-of-india/"
+   },
+   {
+    "paper": "Paper III",
+    "title": "Economic Survey of India and Union Budget (official)",
+    "title_te": "భారత ఆర్థిక సర్వే, కేంద్ర బడ్జెట్ (అధికారిక)",
+    "url": "https://www.indiabudget.gov.in/economicsurvey/"
+   },
+   {
+    "paper": "Paper III",
+    "title": "Telangana Planning Department: publishes the Socio-Economic Outlook each year (use the 2026 edition)",
+    "title_te": "తెలంగాణ ప్రణాళిక శాఖ: ప్రతి ఏటా సామాజిక ఆర్థిక ముఖచిత్రం (Socio-Economic Outlook) ప్రచురిస్తుంది (2026 ఎడిషన్ వాడండి)",
+    "url": "https://www.telangana.gov.in/departments/planning/"
+   },
+   {
+    "paper": "Paper IV",
+    "title": "India Code: search here for the Andhra Pradesh Reorganisation Act, 2014 (official text)",
+    "title_te": "ఇండియా కోడ్: ఆంధ్రప్రదేశ్ పునర్వ్యవస్థీకరణ చట్టం, 2014 అధికారిక పాఠం ఇక్కడ వెతకండి",
+    "url": "https://www.indiacode.nic.in/"
    }
   ]
  },
  "target_pct": 63,
- "target_note": "Target: 380 of 600 (63%, about 95 per paper). Our own working target: pre-result cut-off estimates were 335-400 (estimates, not official); the topper scored 447."
+ "target_note": "Target: 380 of 600 (63%, about 95 per paper). Our own working target: pre-result cut-off estimates were 335-400 (estimates, not official); the topper scored 447.",
+ "guide": {
+  "checked": "2026-12-04",
+  "sections": [
+   {
+    "h": "The exam",
+    "h_te": "పరీక్ష",
+    "items": [
+     {
+      "en": "4 papers. Each has 150 multiple-choice questions, 150 marks and 2½ hours. Total: 600 marks.",
+      "te": "4 పేపర్లు. ఒక్కోటి 150 బహుళైచ్ఛిక ప్రశ్నలు, 150 మార్కులు, 2½ గంటలు. మొత్తం 600 మార్కులు."
+     },
+     {
+      "en": "No interview. Selection is on written marks, then certificate verification only.",
+      "te": "ఇంటర్వ్యూ లేదు. రాత పరీక్ష మార్కులతోనే ఎంపిక, తర్వాత ధ్రువపత్రాల పరిశీలన మాత్రమే."
+     },
+     {
+      "en": "Papers II, III and IV each have 3 parts of 50 marks. Every part counts the same, so do not skip any.",
+      "te": "పేపర్ II, III, IVలలో ఒక్కోదానిలో 50 మార్కుల చొప్పున 3 భాగాలు ఉంటాయి. ప్రతి భాగం సమానమే, ఏదీ వదలొద్దు."
+     },
+     {
+      "en": "The official 2022 scheme lists no minus marks, so answer every question. Check this again in the new notification.",
+      "te": "2022 అధికారిక స్కీమ్‌లో మైనస్ మార్కులు లేవు, అందుకే ప్రతి ప్రశ్నకు జవాబు గుర్తించండి. కొత్త నోటిఫికేషన్‌లో ఇది మళ్లీ చూసుకోండి."
+     },
+     {
+      "en": "You can write in English, Telugu or Urdu.",
+      "te": "ఇంగ్లీష్, తెలుగు లేదా ఉర్దూలో రాయవచ్చు."
+     }
+    ]
+   },
+   {
+    "h": "Last exam, real numbers (Dec 2024)",
+    "h_te": "గత పరీక్ష, నిజమైన లెక్కలు (డిసెంబర్ 2024)",
+    "items": [
+     {
+      "en": "5,51,855 applied. 2,49,964 wrote all 4 papers. 782 got jobs: about 1 in every 320 who wrote.",
+      "te": "5,51,855 మంది దరఖాస్తు చేశారు. 2,49,964 మంది 4 పేపర్లూ రాశారు. 782 మందికి ఉద్యోగం వచ్చింది: రాసిన ప్రతి 320 మందిలో సుమారు ఒక్కరికి."
+     },
+     {
+      "en": "13,315 answer sheets were rejected. TGPSC did not say why. Fill the OMR sheet with care.",
+      "te": "13,315 జవాబు పత్రాలు తిరస్కరించారు. కారణం TGPSC చెప్పలేదు. OMR పత్రాన్ని జాగ్రత్తగా నింపండి."
+     },
+     {
+      "en": "The topper scored 447 out of 600.",
+      "te": "టాపర్‌కు 600కి 447 మార్కులు వచ్చాయి."
+     }
+    ]
+   },
+   {
+    "h": "Your target",
+    "h_te": "మీ లక్ష్యం",
+    "items": [
+     {
+      "en": "Aim for 380 out of 600 in mock tests: about 95 out of 150 in each paper.",
+      "te": "మాక్ టెస్టుల్లో 600కి 380 లక్ష్యం పెట్టుకోండి: ప్రతి పేపర్‌లో 150కి సుమారు 95."
+     },
+     {
+      "en": "This is our working target, not a TGPSC number. Cut-off estimates made before the results ranged from 335 to 400. If you can reach 400, do it.",
+      "te": "ఇది మా అంచనా లక్ష్యం, TGPSC సంఖ్య కాదు. ఫలితాలకు ముందు వచ్చిన కటాఫ్ అంచనాలు 335 నుంచి 400 వరకు ఉన్నాయి. 400 చేరగలిగితే చేరండి."
+     }
+    ]
+   },
+   {
+    "h": "Latest news",
+    "h_te": "తాజా సమాచారం",
+    "items": [
+     {
+      "en": "No new Group 2 notification yet. The last one was No. 28/2022 (783 posts). Trust only tgpsc.gov.in.",
+      "te": "కొత్త గ్రూప్ 2 నోటిఫికేషన్ ఇంకా రాలేదు. చివరిది నం. 28/2022 (783 పోస్టులు). tgpsc.gov.in ను మాత్రమే నమ్మండి."
+     },
+     {
+      "en": "The next exam may be on a computer. TGPSC is moving its exams to computer-based tests. Practise half your mocks on a screen and half on paper.",
+      "te": "తర్వాతి పరీక్ష కంప్యూటర్‌పై జరగవచ్చు. TGPSC తన పరీక్షలను కంప్యూటర్ ఆధారిత పరీక్షలకు మారుస్తోంది. సగం మాక్‌లు స్క్రీన్‌పై, సగం పేపర్‌పై సాధన చేయండి."
+     },
+     {
+      "en": "Update your OTR (One Time Registration) on tgpsc.gov.in now, so you are ready when the notification comes.",
+      "te": "tgpsc.gov.in లో మీ ఓటీఆర్ (వన్ టైమ్ రిజిస్ట్రేషన్) ఇప్పుడే సరిచేసుకోండి, నోటిఫికేషన్ వచ్చేసరికి సిద్ధంగా ఉంటారు."
+     },
+     {
+      "en": "The syllabus can change in the new notification. This app follows the official 2022 syllabus until then.",
+      "te": "కొత్త నోటిఫికేషన్‌లో సిలబస్ మారవచ్చు. అప్పటివరకు ఈ యాప్ 2022 అధికారిక సిలబస్‌ను అనుసరిస్తుంది."
+     }
+    ]
+   },
+   {
+    "h": "In the exam hall",
+    "h_te": "పరీక్ష హాల్‌లో",
+    "items": [
+     {
+      "en": "Time plan for 150 minutes: 90 minutes for what you know, 40 minutes for the hard ones, 20 minutes to mark the rest and check.",
+      "te": "150 నిమిషాల ప్రణాళిక: తెలిసినవాటికి 90 నిమిషాలు, కష్టమైనవాటికి 40 నిమిషాలు, మిగిలినవి గుర్తించి సరిచూసుకోవడానికి 20 నిమిషాలు."
+     },
+     {
+      "en": "On paper: fill the booklet code and hall ticket number first. Never use whitener. Never overwrite a bubble.",
+      "te": "పేపర్‌పై అయితే: ముందు బుక్‌లెట్ కోడ్, హాల్ టికెట్ నంబర్ నింపండి. వైట్‌నర్ వాడొద్దు. బబుల్‌ను దిద్దొద్దు."
+     },
+     {
+      "en": "At the last exam the gates closed 30 minutes before each paper. Follow your own hall ticket.",
+      "te": "గత పరీక్షలో ప్రతి పేపర్‌కు 30 నిమిషాల ముందే గేట్లు మూసేశారు. మీ హాల్ టికెట్ సూచనలు పాటించండి."
+     }
+    ]
+   },
+   {
+    "h": "Where these facts come from",
+    "h_te": "ఈ వివరాల మూలాలు",
+    "items": [
+     {
+      "en": "Exam pattern and syllabus: TGPSC's official Group-II scheme and syllabus. Results numbers: Careers360, Deccan Chronicle, Siasat, Telangana Today. Computer-based tests: Siasat, Telangana Today.",
+      "te": "పరీక్ష విధానం, సిలబస్: TGPSC అధికారిక గ్రూప్-II స్కీమ్, సిలబస్. ఫలితాల లెక్కలు: Careers360, Deccan Chronicle, Siasat, Telangana Today. కంప్యూటర్ ఆధారిత పరీక్షలు: Siasat, Telangana Today."
+     }
+    ]
+   }
+  ]
+ }
 }

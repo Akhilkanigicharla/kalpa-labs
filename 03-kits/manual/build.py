@@ -42,6 +42,22 @@ def content():
     return json.loads((HERE / "content.json").read_text(encoding="utf-8"))
 
 
+def contact():
+    """contact.json: the one place for the support email and the channel link (the tracker build reads it too)."""
+    c = json.loads((HERE / "contact.json").read_text(encoding="utf-8"))
+    return {"email": str(c.get("support_email") or "").strip(), "channel": str(c.get("channel_link") or "").strip()}
+
+
+def filled(M, c):
+    """[support contact] -> the email; a line with [channel link] -> the link, or 'coming soon' until the channel exists.
+    An empty value keeps the placeholder (printed in red), so a missing contact is never hidden."""
+    def line(x):
+        if "[channel link]" in x:
+            x = x.replace("[channel link]", c["channel"]) if c["channel"] else M["channel_soon"]
+        return x.replace("[support contact]", c["email"]) if c["email"] else x
+    return {**M, "sections": [{**s, "items": [{**it, "lines": [line(x) for x in it["lines"]]} for it in s["items"]]} for s in M["sections"]]}
+
+
 def labels():
     return json.loads((TRACKER / "web" / "labels.json").read_text(encoding="utf-8"))
 
@@ -95,7 +111,7 @@ def tracker_shots(pw, out):
                 errors = []; pg.on("pageerror", lambda e: errors.append(str(e)))
                 pg.add_init_script(f"if(!sessionStorage.getItem('kl'))localStorage.setItem({json.dumps(key)},{json.dumps(json.dumps(sample(kit, lang, False)))})")
                 pg.goto(url + kit["id"] + "/")
-                pg.locator(".welcome .btn.primary").click(); pg.wait_for_timeout(250)        # step 2: the language choice
+                pg.wait_for_selector(".welcome .langs"); pg.wait_for_timeout(250)             # step 1: the language choice
                 pg.screenshot(path=str(d / "welcome.png"))
                 pg.evaluate("s => {sessionStorage.setItem('kl','1'); localStorage.setItem(s[0], s[1])}", [key, json.dumps(sample(kit, lang))])
                 pg.reload(); pg.wait_for_selector(".task")
@@ -186,7 +202,9 @@ def rich(s, L):
     for m in re.finditer(r"\{\{(\w+)\}\}|\[\[([^\]]+)\]\]", s):
         out.append(html.escape(s[last:m.start()])); out.append(sub(m)); last = m.end()
     out.append(html.escape(s[last:]))
-    return "".join(out).replace("[support contact]", '<span class="todo">[support contact]</span>').replace("[channel link]", '<span class="todo">[channel link]</span>')
+    page = "".join(out).replace("[support contact]", '<span class="todo">[support contact]</span>').replace("[channel link]", '<span class="todo">[channel link]</span>')
+    mail = contact()["email"]
+    return page.replace(html.escape(mail), f'<a class="ui" href="mailto:{html.escape(mail, quote=True)}">{html.escape(mail)}</a>') if mail else page
 
 
 def phone(inner, cls=""):
@@ -296,6 +314,7 @@ h1,h2{font-family:var(--f-display);font-weight:400}
 h3{font-size:11.5pt;font-weight:700}
 p{margin:0}
 .ui{font-weight:700;color:var(--accent);background:color-mix(in srgb,var(--world) 10%,#fff);padding:0 .3em;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+a.ui{text-decoration:none}
 .todo{font-weight:700;color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,#fff);padding:0 .3em;border-radius:4px}
 .mark{position:absolute;font-size:1px;color:#fff;opacity:.01}
 
@@ -440,7 +459,7 @@ def build(out=DIST, reuse_img=False, preview=True):
         b = pw.chromium.launch(); page = b.new_page()
         results = {}
         for lang in LANGS:
-            M = C[lang]
+            M = filled(C[lang], contact())
             src = out / f"manual-{lang}.html"; pdf = out / f"Kalpa-How-to-use-{lang}.pdf"
             src.write_text(page_html(lang, M, L[lang]), encoding="utf-8"); make_pdf(page, src, pdf)
             pages = section_pages(pdf)                                    # second pass: page numbers in the contents list

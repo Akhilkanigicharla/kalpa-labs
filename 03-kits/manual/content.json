@@ -5,6 +5,7 @@
   "subtitle": "Phone tracker · Google Sheets kit · exam dates and alerts",
   "intro": "This guide goes one small step at a time. New to smartphones? That is fine. Do one step, then the next.",
   "contents": "Inside this guide",
+  "channel_soon": "Telegram channel: coming soon.",
   "example": "Example picture. Your phone may look a little different.",
   "honest": "This kit helps you plan, track and revise. We do not promise marks, a rank or a job; your study decides that. This is not an official app of any exam board. Always check dates on the official website.",
   "sections": [
@@ -14,7 +15,7 @@
      {"title": "Open your link", "img": "welcome", "icon": "today", "lines": [
       "Tap the tracker link we sent you on WhatsApp or email.",
       "The app opens in Chrome. No Play Store download, no sign-up.",
-      "Tap {{next}}. On step 2, pick your language. At the end, tap {{start}}."]},
+      "Step 1: pick your language. Then answer 3 short questions: exam date, what you have studied, and how much each day. Tap {{next}} each time, and {{start}} at the end."]},
      {"title": "Add it to your home screen", "img": "art-install", "icon": "plus", "lines": [
       "In Chrome, tap [[⋮]] (three dots) at the top right.",
       "Tap [[Add to Home screen]] or [[Install app]], then tap [[Add]].",
@@ -47,7 +48,8 @@
       "{{help_btn}} opens this guide.",
       "{{set_lang}}: switch between English, తెలుగు and हिन्दी any time.",
       "{{set_theme}}: a light or a dark screen.",
-      "{{dates_title}}: the official dates, and a button to the official website."]},
+      "{{dates_title}}: the official dates, and a button to the official website.",
+      "{{date_title}}: your own exam date, if it is not announced. {{rem_title}}: a daily study alarm in your phone calendar."]},
      {"title": "Backup: keep your progress safe", "img": "backup", "icon": "check", "lines": [
       "Your progress is saved only on this phone.",
       "Once a week, tap {{backup}}. Send that file to yourself on WhatsApp, or keep it in Drive.",
@@ -81,7 +83,7 @@
    {"id": "alerts", "app": true, "kind": "cards", "title": "Exam dates on your phone, and Telegram alerts",
     "items": [
      {"title": "Put exam dates in your phone calendar", "img": "art-calendar", "icon": "today", "lines": [
-      "Tap the calendar file we sent you. Its name ends in .ics.",
+      "In the app: {{nav_more}} → {{rem_btn}}. Or tap the calendar file we sent you; its name ends in .ics.",
       "If your phone asks to add the events, tap [[Add]] or [[Import]]. On iPhone, tap [[Add All]].",
       "You get a reminder 7 days and 1 day before each official date. A daily study time and a Sunday check come too.",
       "Nothing happened? On any computer, open calendar.google.com, go to [[Settings]] → [[Import & export]], pick the file and tap [[Import]]. It then shows on your phone too, with the same Gmail."]},
@@ -115,7 +117,7 @@
       "Use the backup of the same exam. A backup of another exam does not open."]},
      {"title": "The date or the days left look wrong.", "lines": [
       "First check your phone's date: [[Settings]] → [[Date & time]] → turn on [[Automatic]]. The app uses the phone's date.",
-      "Exam dates come only from official notices. If the official website shows a different date, tell us at [support contact]."]},
+      "Not announced yet? Add your own in {{nav_more}} → {{date_title}}. Exam dates come only from official notices. If the official website shows a different date, tell us at [support contact]."]},
      {"title": "The exam was postponed. What now?", "lines": [
       "When the official notice comes, we change the dates. Open the app with internet on, close it, and open it again.",
       "Sheets kit: type the new date in the yellow date box on Start and on Final Stretch. Use the extra days for revision and mock tests.",
@@ -144,6 +146,7 @@
   "subtitle": "ఫోన్ ట్రాకర్ · Google Sheets కిట్ · పరీక్ష తేదీలు, అలర్ట్‌లు",
   "intro": "ఈ గైడ్ చిన్న చిన్న అడుగుల్లో చెబుతుంది. స్మార్ట్‌ఫోన్ కొత్తైనా పర్వాలేదు. ఒక అడుగు అయ్యాక తర్వాతిది చేయండి.",
   "contents": "ఈ గైడ్‌లో",
+  "channel_soon": "టెలిగ్రామ్ ఛానల్: త్వరలో వస్తుంది.",
   "example": "ఉదాహరణ బొమ్మ. మీ ఫోన్‌లో కొంచెం వేరుగా కనిపించవచ్చు.",
   "honest": "ఈ కిట్ ప్లాన్ వేసుకోవడానికి, ప్రగతి చూసుకోవడానికి, రివిజన్‌కు సాయం చేస్తుంది. మార్కులు, ర్యాంక్ లేదా ఉద్యోగం వస్తుందని మేము మాట ఇవ్వము; అది మీ చదువుపైనే ఆధారపడి ఉంటుంది. ఇది ఏ పరీక్ష బోర్డు అధికారిక యాప్ కాదు. తేదీలను ఎప్పుడూ అధికారిక వెబ్‌సైట్‌లో చూసుకోండి.",
   "sections": [
@@ -153,7 +156,7 @@
      {"title": "మీ లింక్ తెరవండి", "img": "welcome", "icon": "today", "lines": [
       "WhatsApp లేదా ఈమెయిల్‌లో మేము పంపిన ట్రాకర్ లింక్‌ను నొక్కండి.",
       "యాప్ Chromeలో తెరుచుకుంటుంది. Play Store నుంచి డౌన్‌లోడ్ లేదు, సైన్-అప్ లేదు.",
-      "[[Next]] నొక్కండి. రెండో అడుగులో తెలుగు ఎంచుకోండి. చివర్లో {{start}} నొక్కండి."]},
+      "మొదటి అడుగులో తెలుగు ఎంచుకోండి. తర్వాత 3 చిన్న ప్రశ్నలు: పరీక్ష తేదీ, ఎంత చదివారు, రోజుకు ఎంత. ప్రతిసారీ {{next}}, చివర్లో {{start}} నొక్కండి."]},
      {"title": "హోమ్ స్క్రీన్‌కు జోడించండి", "img": "art-install", "icon": "plus", "lines": [
       "Chromeలో పైన కుడివైపు [[⋮]] (మూడు చుక్కలు) నొక్కండి.",
       "[[Add to Home screen]] లేదా [[Install app]] నొక్కి, తర్వాత [[Add]] నొక్కండి.",
@@ -186,7 +189,8 @@
       "{{help_btn}} నొక్కితే ఈ గైడ్ తెరుచుకుంటుంది.",
       "{{set_lang}}: English, తెలుగు, हिन्दी ఎప్పుడైనా మార్చుకోవచ్చు.",
       "{{set_theme}}: లైట్ లేదా డార్క్ స్క్రీన్.",
-      "{{dates_title}}: అధికారిక తేదీలు, అధికారిక వెబ్‌సైట్‌కు ఒక బటన్."]},
+      "{{dates_title}}: అధికారిక తేదీలు, అధికారిక వెబ్‌సైట్‌కు ఒక బటన్.",
+      "{{date_title}}: తేదీ ప్రకటించకపోతే మీ సొంత తేదీ. {{rem_title}}: మీ ఫోన్ క్యాలెండర్‌లో రోజూ చదువు అలారం."]},
      {"title": "బ్యాకప్: మీ ప్రగతి భద్రం", "img": "backup", "icon": "check", "lines": [
       "మీ ప్రగతి ఈ ఫోన్‌లో మాత్రమే సేవ్ అవుతుంది.",
       "వారానికి ఒకసారి {{backup}} నొక్కండి. ఆ ఫైల్‌ను WhatsAppలో మీకే పంపుకోండి, లేదా Driveలో ఉంచండి.",
@@ -220,7 +224,7 @@
    {"id": "alerts", "app": true, "kind": "cards", "title": "ఫోన్ క్యాలెండర్‌లో పరీక్ష తేదీలు, Telegram అలర్ట్‌లు",
     "items": [
      {"title": "పరీక్ష తేదీలను ఫోన్ క్యాలెండర్‌లో పెట్టండి", "img": "art-calendar", "icon": "today", "lines": [
-      "మేము పంపిన క్యాలెండర్ ఫైల్‌ను నొక్కండి. దాని పేరు .icsతో ముగుస్తుంది.",
+      "యాప్‌లో: {{nav_more}} → {{rem_btn}}. లేదా మేము పంపిన క్యాలెండర్ ఫైల్‌ను నొక్కండి. దాని పేరు .icsతో ముగుస్తుంది.",
       "ఫోన్ అడిగితే [[Add]] లేదా [[Import]] నొక్కండి. iPhoneలో [[Add All]] నొక్కండి.",
       "ప్రతి అధికారిక తేదీకి 7 రోజుల ముందు, 1 రోజు ముందు గుర్తు చేస్తుంది. రోజూ చదువుకునే సమయం, ఆదివారం చెక్ కూడా వస్తాయి.",
       "నొక్కినా ఏమీ కాలేదా? ఏదైనా కంప్యూటర్‌లో calendar.google.com తెరిచి, [[Settings]] → [[Import & export]]లో ఫైల్ ఎంచుకుని [[Import]] నొక్కండి. అదే Gmail ఉన్న మీ ఫోన్‌లోనూ కనిపిస్తుంది."]},
@@ -254,7 +258,7 @@
       "అదే పరీక్ష బ్యాకప్ వాడండి. వేరే పరీక్ష బ్యాకప్ తెరుచుకోదు."]},
      {"title": "తేదీ లేదా మిగిలిన రోజులు తప్పుగా కనిపిస్తున్నాయి.", "lines": [
       "ముందు ఫోన్ తేదీ చూడండి: [[Settings]] → [[Date & time]] → [[Automatic]] ఆన్ చేయండి. యాప్ ఫోన్‌లోని తేదీనే వాడుతుంది.",
-      "పరీక్ష తేదీలను అధికారిక నోటిఫికేషన్ నుంచి మాత్రమే తీసుకుంటాం. అధికారిక వెబ్‌సైట్‌లో వేరే తేదీ ఉంటే [support contact]కు తెలియజేయండి."]},
+      "ఇంకా ప్రకటించలేదా? {{nav_more}} → {{date_title}}లో మీ తేదీ పెట్టండి. పరీక్ష తేదీలను అధికారిక నోటిఫికేషన్ నుంచి మాత్రమే తీసుకుంటాం. అధికారిక వెబ్‌సైట్‌లో వేరే తేదీ ఉంటే [support contact]కు తెలియజేయండి."]},
      {"title": "పరీక్ష వాయిదా పడింది. ఇప్పుడేం చేయాలి?", "lines": [
       "అధికారిక నోటీసు రాగానే మేము తేదీలు మారుస్తాం. ఇంటర్నెట్ ఆన్ చేసి యాప్ తెరవండి, మూసేసి మళ్లీ తెరవండి.",
       "Sheets కిట్: Start, Final Stretch షీట్లలో పసుపు తేదీ గడిలో కొత్త తేదీ టైప్ చేయండి. దొరికిన అదనపు రోజులను రివిజన్‌కు, మాక్ టెస్టులకు వాడండి.",
@@ -283,6 +287,7 @@
   "subtitle": "फ़ोन ट्रैकर · Google Sheets किट · परीक्षा की तारीखें और अलर्ट",
   "intro": "यह गाइड छोटे-छोटे कदमों में समझाती है। स्मार्टफ़ोन नया है तो भी कोई बात नहीं। एक कदम पूरा करें, फिर अगला।",
   "contents": "इस गाइड में",
+  "channel_soon": "टेलीग्राम चैनल: जल्द आ रहा है।",
   "example": "उदाहरण की तस्वीर। आपके फ़ोन में थोड़ा अलग दिख सकता है।",
   "honest": "यह किट योजना बनाने, प्रगति देखने और दोहराने में मदद करती है। अंक, रैंक या नौकरी का वादा हम नहीं करते; वह आपकी पढ़ाई से तय होता है। यह किसी परीक्षा बोर्ड का आधिकारिक ऐप नहीं है। तारीखें हमेशा आधिकारिक वेबसाइट पर जाँचें।",
   "sections": [
@@ -292,7 +297,7 @@
      {"title": "अपना लिंक खोलें", "img": "welcome", "icon": "today", "lines": [
       "WhatsApp या ईमेल पर हमारा भेजा ट्रैकर लिंक दबाएँ।",
       "ऐप Chrome में खुलता है। Play Store से डाउनलोड नहीं, साइन-अप नहीं।",
-      "[[Next]] दबाएँ। दूसरे कदम में हिन्दी चुनें। आखिर में {{start}} दबाएँ।"]},
+      "पहले कदम में हिन्दी चुनें। फिर 3 छोटे सवाल: परीक्षा की तारीख, कितना पढ़ चुके, और रोज़ कितना। हर बार {{next}}, आखिर में {{start}} दबाएँ।"]},
      {"title": "होम स्क्रीन पर जोड़ें", "img": "art-install", "icon": "plus", "lines": [
       "Chrome में ऊपर दाईं ओर [[⋮]] (तीन बिंदु) दबाएँ।",
       "[[Add to Home screen]] या [[Install app]] दबाएँ, फिर [[Add]] दबाएँ।",
@@ -325,7 +330,8 @@
       "{{help_btn}} दबाने पर यही गाइड खुलती है।",
       "{{set_lang}}: English, తెలుగు या हिन्दी कभी भी बदलें।",
       "{{set_theme}}: हल्की या गहरे रंग (डार्क) वाली स्क्रीन।",
-      "{{dates_title}}: आधिकारिक तारीखें, और आधिकारिक वेबसाइट का बटन।"]},
+      "{{dates_title}}: आधिकारिक तारीखें, और आधिकारिक वेबसाइट का बटन।",
+      "{{date_title}}: तारीख घोषित न हो तो अपनी तारीख। {{rem_title}}: फ़ोन के कैलेंडर में रोज़ पढ़ाई का अलार्म।"]},
      {"title": "बैकअप: अपनी प्रगति सुरक्षित रखें", "img": "backup", "icon": "check", "lines": [
       "आपकी प्रगति सिर्फ़ इसी फ़ोन में सेव होती है।",
       "हफ़्ते में एक बार {{backup}} दबाएँ। वह फ़ाइल WhatsApp पर खुद को भेज दें, या Drive में रखें।",
@@ -359,7 +365,7 @@
    {"id": "alerts", "app": true, "kind": "cards", "title": "फ़ोन कैलेंडर में परीक्षा की तारीखें, और Telegram अलर्ट",
     "items": [
      {"title": "परीक्षा की तारीखें फ़ोन कैलेंडर में डालें", "img": "art-calendar", "icon": "today", "lines": [
-      "हमारी भेजी कैलेंडर फ़ाइल दबाएँ। उसका नाम .ics पर खत्म होता है।",
+      "ऐप में: {{nav_more}} → {{rem_btn}}। या हमारी भेजी कैलेंडर फ़ाइल दबाएँ। उसका नाम .ics पर खत्म होता है।",
       "फ़ोन पूछे तो [[Add]] या [[Import]] दबाएँ। iPhone पर [[Add All]] दबाएँ।",
       "हर आधिकारिक तारीख से 7 दिन पहले और 1 दिन पहले याद दिलाया जाएगा। रोज़ पढ़ाई का समय और रविवार की जाँच भी आती है।",
       "कुछ नहीं हुआ? किसी भी कंप्यूटर पर calendar.google.com खोलें, [[Settings]] → [[Import & export]] में फ़ाइल चुनें और [[Import]] दबाएँ। उसी Gmail वाले फ़ोन पर भी दिखने लगेगा।"]},
@@ -393,7 +399,7 @@
       "उसी परीक्षा का बैकअप लें। दूसरी परीक्षा का बैकअप नहीं खुलता।"]},
      {"title": "तारीख या बचे हुए दिन गलत दिख रहे हैं।", "lines": [
       "पहले फ़ोन की तारीख देखें: [[Settings]] → [[Date & time]] → [[Automatic]] चालू करें। ऐप फ़ोन की तारीख ही लेता है।",
-      "परीक्षा की तारीखें सिर्फ़ आधिकारिक नोटिस से ली जाती हैं। आधिकारिक वेबसाइट पर तारीख अलग हो तो [support contact] पर बताएँ।"]},
+      "अभी घोषित नहीं? {{nav_more}} → {{date_title}} में अपनी तारीख डालें। परीक्षा की तारीखें सिर्फ़ आधिकारिक नोटिस से ली जाती हैं। आधिकारिक वेबसाइट पर तारीख अलग हो तो [support contact] पर बताएँ।"]},
      {"title": "परीक्षा आगे खिसक गई। अब क्या करें?", "lines": [
       "आधिकारिक नोटिस आते ही हम तारीखें बदल देते हैं। इंटरनेट चालू करके ऐप खोलें, बंद करें और फिर से खोलें।",
       "Sheets किट: Start और Final Stretch शीट में तारीख वाले पीले खाने में नई तारीख लिखें। मिले हुए ज़्यादा दिन दोहराने और मॉक टेस्ट में लगाएँ।",

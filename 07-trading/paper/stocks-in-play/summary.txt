@@ -1,7 +1,5 @@
-Kalpa b7 · Stocks-in-Play 5-min ORB · PAPER · 2026-12-03 · Rs 5,000
-Busiest sectors by opening volume (x normal): Consumer 2.0x, Financials 1.6x, FMCG 1.57x
-  BEL        Consumer   long  vol 3.7x in 09:45 @ 425.69 out 09:45 @ 424.79 (stop) -0.32%
-  TRENT      Consumer   short vol 1.91x in 09:25 @ 3416.52 out 09:30 @ 3425.63 (stop) -0.37%
-  BAJAJFINSV Financials short vol 1.89x in 09:25 @ 1809.54 out 09:30 @ 1814.98 (stop) -0.41%
-Running: 9 trades over 12 sessions, win 11%, net -0.35% of capital
+Kalpa b7 · Stocks-in-Play 5-min ORB · PAPER · 2026-12-04 · Rs 5,000
+Busiest sectors by opening volume (x normal): FMCG 2.22x, IT 2.2x, Pharma 1.92x
+  no breakout today
+Running: 9 trades over 13 sessions, win 11%, net -0.35% of capital
 REJECTED on Aug-Nov 2026 data (-3.7% after costs). Paper only. Not advice.

@@ -1,15 +1,12 @@
 {
- "date": "2026-12-03",
- "run_ist": "2026-12-03 18:22",
+ "date": "2026-12-04",
+ "run_ist": "2026-12-05 00:57",
  "paper_only": true,
  "funded": {
-  "gap_go_10/5": 0.338,
-  "gap_go_6/3": 0.081,
-  "rel_strength_10/5": 0.353,
-  "rel_strength_6/3": 0.172,
-  "volume_spike_10/5": 0.056
+  "rel_strength_10/5": 0.5,
+  "rel_strength_6/3": 0.158
  },
  "trades": 7,
- "net_rs": -178.6,
- "charges_rs": 62.77
+ "net_rs": -161.44,
+ "charges_rs": 92.81
 }

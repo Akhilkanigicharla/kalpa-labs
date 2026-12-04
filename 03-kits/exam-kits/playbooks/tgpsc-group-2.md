@@ -4,6 +4,16 @@
 
 ---
 
+## 0. Latest news (checked 4 Dec 2026)
+
+- **No new Group 2 notification yet.** The last one was No. 28/2022 (783 posts). Some job sites show a "Group 2 2026 notification" with 783 posts. That's the old 2022 data with a new year on it. Don't trust it; check tgpsc.gov.in only.
+- **TGPSC is moving to computer-based tests.** Its newest exams (Town Planning, Seed Certification, 28–30 Dec 2026) are on computer (CBRT). Its 2026 notifications also say it may hold the exam on paper **or** on computer, and will **normalise** marks when there are several sessions.
+  - **What this means for you:** the next Group 2 may be on a screen, not on paper. Practise both. Do every second mock on your phone or laptop with a timer (free online mocks), and the others on paper with an OMR sheet.
+- **The syllabus could change** in the new notification. The Kit re-checks tgpsc.gov.in every week and will update your topic list if it does.
+- **New free material this year:** Telangana Socio-Economic Outlook **2026** (released with the 2026-27 state budget). Use this edition, not older ones: Paper III asks current state numbers.
+
+---
+
 ## 1. The exam in one minute
 
 | What | Fact |
@@ -18,7 +28,7 @@
 | After the exam | Certificate check only. **No interview.** Your written marks decide everything. |
 | Language | English, Telugu or Urdu |
 | Wrong answers | **No minus marks** in the 2022 notification. So never leave a question blank. *(One coaching site says 0.25 minus; the official scheme lists none. Re-check the new notification when it comes.)* |
-| Last exam | 15–16 Dec 2024: Papers I & II on day 1, III & IV on day 2. Times 10:00–12:30 and 3:00–5:30. |
+| Last exam (on paper, OMR) | 15–16 Dec 2024: Papers I & II on day 1, III & IV on day 2. Times 10:00–12:30 and 3:00–5:30. |
 
 **Plain meaning:** this is a 4-paper marathon over 2 days. Every paper counts equally. One weak paper can sink you, so no paper can be skipped.
 
@@ -115,7 +125,7 @@ Built for **about 6 months, 4 hours a day** (2 h morning + 2 h evening). Less ti
 
 ## 7. Exam-day rules that cost people marks
 
-- **Bubble the OMR carefully.** 13,315 sheets were invalidated last time. Practise filling OMR in every mock. Use the same pen type, and fill booklet code and hall ticket number first.
+- **If it is on paper: bubble the OMR carefully.** 13,315 sheets were invalidated last time. Practise filling OMR in every mock. Use the same pen type, and fill booklet code and hall ticket number first.
 - **Answer all 150.** With no minus marks, a blank is a sure zero; a guess has a 1-in-4 chance.
 - **Time plan per paper (150 min):** first pass 90 min (answer what you know), second pass 40 min (think through the hard ones), last 20 min (guess all remaining and check the OMR).
 - Wear **chappals, not shoes** (TGPSC rule at the last exam). Reach early; late entry was not allowed.

@@ -1,6 +1,6 @@
 # TGPSC Group 2: the plain-language crack plan
 
-*Kalpa Exam Kit · facts checked on 4 Dec 2026 · every number below has 3 sources (listed at the end). Where we only have an estimate, we say "estimate".*
+*Kalpa Exam Kit · facts checked on 4 Dec 2026 · sources are listed at the end. A fact with only one source is marked (1 source). An estimate is marked estimate.*
 
 ---
 
@@ -12,8 +12,8 @@
 - **Why some sites still say "interview":** the older Group 2 recruitment (2015–16) selected people on written marks plus an interview. The 2022 notification removed the interview. Sites that still mention it are copying the old rules.
 - **OMR care is a legal matter too:** in November 2025 the High Court cancelled the 2016 Group 2 selection list because tampered OMR sheets had been evaluated, and ordered a fresh evaluation. If the next exam is on paper, never overwrite or erase a bubble.
 - **Paper IV in 2024 went beyond the movement itself:** several questions were about politics in undivided AP and after 2014 (for example the TDP years), which drew public criticism. So also revise the post-2014 governments and the TDP era, not only 1948–2014 events.
-- **The syllabus could change** in the new notification. The Kit re-checks tgpsc.gov.in every week and will update your topic list if it does.
-- **New free material this year:** Telangana Socio-Economic Outlook **2026** (released with the 2026-27 state budget). Use this edition, not older ones: Paper III asks current state numbers.
+- **The syllabus could change** in the new notification. Check tgpsc.gov.in when it comes out. Your topic list here follows the 2022 syllabus until then.
+- **New free material this year:** Telangana Socio-Economic Outlook **2026** (released with the 2026-27 state budget; 1 source: Outlook Business). Use this edition, not older ones: Paper III asks current state numbers.
 
 ---
 
@@ -59,24 +59,21 @@
 | Who | Marks out of 600 |
 |---|---|
 | State topper (2024 exam) | 447.088 |
-| 2nd rank | 444.754 |
-| 10th rank | about 423 |
-| Top woman (rank 32) | 408.713 |
-| Cut-off **estimates** made before results (by category) | 335 to 365 *(estimate, not official)* |
+| Cut-off **estimates** made before results (by category) | 335 to 365 *(estimate, not official, 1 source)* |
 
 TGPSC did not publish one official cut-off. It differs by post, zone and category.
 
 **Your target in mock tests: 380 out of 600 (about 63%).**
-Why 380? It sits clearly above every pre-result cut-off estimate, with a safety gap, and it's 67 marks below the topper. That's high but reachable. In paper terms that's **about 95 out of 150 in each paper.**
+Why 380? It sits above every pre-result cut-off estimate we found, with a safety gap, and it's 67 marks below the topper. It's our estimate, not a TGPSC number. That's high but reachable. In paper terms that's **about 95 out of 150 in each paper.**
 
-The Kit's Mocks sheet turns red below 95 per paper and green at 95+.
+In the Kit's Mocks sheet, a score turns red below 63% (95 of 150) and green at 63% or more.
 
 ---
 
 ## 4. Where the marks come from
 
 - **Papers II, III, IV:** each has 3 parts of exactly 50 marks. So *Telangana movement 1991–2014* is worth the same 50 marks as *Indian Constitution*. Don't over-study one part.
-- **Paper I (2024):** candidates said it was the **hardest and longest**. Current affairs alone was about 36–38 questions, and many people ran out of time. **Lesson: practise Paper I against the clock from month 2.**
+- **Paper I (2024):** candidates said it was the **hardest and longest**. Current affairs alone was about 36–38 questions (1 source: Adda247), and many people ran out of time. **Lesson: practise Paper I against the clock from month 2.**
 - **Paper II (2024):** the history part was the trickiest, especially Telangana history.
 - **Paper IV:** this is Telangana-only content that people from other states skip, so it's where locals gain the most.
 
@@ -91,24 +88,24 @@ The Kit's Mocks sheet turns red below 95 per paper and green at 95+.
 | India's economy (Paper III part I) | **Economic Survey of India** + Union Budget highlights — indiabudget.gov.in | Free |
 | Current affairs (Paper I) | PIB press releases + one daily Telugu current-affairs video (e.g. Hareesh Academy, Adda247 Telugu) | Free |
 | Real exam questions | **2024 Papers I–IV with the official TGPSC key** (in the Kit's Resources sheet) | Free |
-| Telangana movement, Telangana history | Telugu Akademi books are what most people use (about ₹400–500 each online) | Paid, optional |
+| Telangana movement, Telangana history | Telugu Akademi books are what most people use (about ₹400–500 each online; 1 listing checked) | Paid, optional |
 
-**Important:** in October 2024, TGPSC told the High Court that **Telugu Akademi books cannot be treated as an authentic source** when a key answer is disputed. Use them to learn, but when two books disagree on a fact, trust government sources (Constitution text, government reports, the official key).
+**Important:** in October 2024, TGPSC told the High Court that **Telugu Akademi books cannot be treated as an authentic source** when a key answer is disputed (1 source: Telangana Today, 4 Oct 2024). Use them to learn, but when two books disagree on a fact, trust government sources (Constitution text, government reports, the official key).
 
 ---
 
 ## 6. The plan: 3 rounds
 
-Built for **about 6 months, 4 hours a day** (2 h morning + 2 h evening). Less time? The Kit squeezes the same 3 rounds into your days automatically when you type your exam date.
+Built for **about 6 months, 4 hours a day** (2 h morning + 2 h evening). Less time? Keep the 3 rounds and shrink each one in the same proportions. (The Kit doesn't do this for you yet.)
 
 ### Round 1 — Learn everything once (first half of your time)
 - **Every day:** 1 topic. Watch 1 video or read 1 chapter, then solve **20 past-paper questions** on that topic *the same day*.
 - **Mistake Notebook:** every question you get wrong goes into the Kit's Mistakes sheet, with the right answer in your own words.
-- **Every Sunday:** redo that week's mistakes **without looking**. The Kit tells you which ones are due.
+- **Every Sunday:** redo that week's mistakes **without looking**. In the Mistakes sheet, a row turns red when a retry is due.
 - Rotate papers through the week (Mon/Thu Paper I, Tue/Fri II, Wed/Sat III & IV), so no paper goes cold.
 
 ### Round 2 — Revise and test (next third)
-- Revise each topic on day 1, 3, 7 and 21 after you learn it. The Kit puts the due topics on your Today screen.
+- Revise each topic on day 1, 3, 7 and 21 after you learn it. The Kit app shows these revisions on its Today screen.
 - **One full paper every Sunday,** in exam time: 10:00–12:30. Mark it with the official key and log the score.
 - Look at your weakest of the 4 papers: it gets the most time next week.
 
@@ -131,7 +128,7 @@ Built for **about 6 months, 4 hours a day** (2 h morning + 2 h evening). Less ti
 - **If it is on paper: bubble the OMR carefully.** 13,315 sheets were invalidated last time. Practise filling OMR in every mock. Use the same pen type, and fill booklet code and hall ticket number first.
 - **Answer all 150.** With no minus marks, a blank is a sure zero; a guess has a 1-in-4 chance.
 - **Time plan per paper (150 min):** first pass 90 min (answer what you know), second pass 40 min (think through the hard ones), last 20 min (guess all remaining and check the OMR).
-- Wear **chappals, not shoes** (TGPSC rule at the last exam). Reach early; late entry was not allowed.
+- Wear **chappals, not shoes**, and reach early: at the last exam late entry was not allowed (1 source; follow your hall ticket's rules).
 
 ---
 
@@ -153,10 +150,13 @@ Built for **about 6 months, 4 hours a day** (2 h morning + 2 h evening). Less ti
 
 - Scheme and syllabus: TGPSC Group-II scheme & syllabus PDF (websitenew.tgpsc.gov.in); Testbook syllabus page; PreranaICS syllabus page (all three: 4×150, 600, no interview).
 - No negative marking: Adda247 syllabus page, Adda247 cut-off page, CareerAdda 2022 notification page. (StudyIQ says 0.25. It conflicts with the official scheme, so it was not used.)
-- Applied / appeared / invalid / selected: Telangana Today (15 Dec 2024 & 28 Sep 2025), Siasat, Deccan Chronicle, Scroll, Careers360, Manabadi, V6 Velugu.
-- Topper and rank marks: Telangana Today, Sakshi Education, TV9 Telugu, V6 Velugu, ETV Bharat.
+- Applied 5,51,855 / wrote 2,49,964 / rejected 13,315 / ranked 2,36,649: Careers360 (11 Mar 2025), Deccan Chronicle, Siasat. Jobs given (782): Telangana Today, Deccan Chronicle, Careers360.
+- SCERT textbooks site: Careers360, Manabadi, Teachersbadi (all point to scert.telangana.gov.in).
+- 2016 Group 2 list cancelled (Nov 2025): Telangana Today, Deccan Chronicle, The Hans India.
+- 2024 Paper IV criticism: Telangana Today, The New Indian Express.
+- Topper marks (447.088): Telangana Today, Deccan Chronicle, Sakshi Education.
 - Cut-off estimates (pre-result, not official): Sakshi Education Telugu.
 - Paper difficulty 2024: Sakshi Education analysis; Adda247 2024 paper analysis.
 - Telugu Akademi in High Court: Telangana Today, 4 Oct 2024.
-- Exam-day rules and timings: Telangana Today (13 Dec 2024); TelanganaGovtJobs schedule.
+- Exam-day rules (chappals, late entry): Telangana Today (13 Dec 2024), 1 source.
 - Learning research: Roediger & Karpicke (2006); Cepeda et al. (2006); Rohrer & Taylor (2007); Gollwitzer (1999).

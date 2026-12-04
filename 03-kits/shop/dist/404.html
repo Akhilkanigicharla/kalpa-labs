@@ -1,4 +1,77 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>Page not found · Kalpa exam kits</title></head>
-<body style="font:16px/1.5 system-ui,sans-serif;max-width:600px;margin:40px auto;padding:0 16px">
-<h1>Page not found</h1><p><a href="/" style="display:inline-block;min-height:44px;line-height:44px">See all Kalpa exam kits</a></p></body></html>
+<meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'sha256-lr4vY1gSjdIrxoPY1/yK/et0ElCcdqpOkHpdC8a+DV4='; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="color-scheme" content="light dark">
+<title>Page not found · Kalpa exam kits</title><style>
+/* Kalpa design tokens (Kalpavruksha: the wish-fulfilling tree; leaf green, bark brown, fruit gold). Import in every product UI. Fonts: Rozha One (display), Anek Latin + Anek Telugu (body), JetBrains Mono (data). All OFL, Google Fonts. */
+:root{
+  --bg:#F2EEE3; --panel:#FCFAF4; --fg:#1E2A1F; --muted:#5A6152; --rule:#DCD5C3; --soft:#E9E3D3;
+  --accent:#2F6A3A; --accent-fg:#FFFFFF; --madder:#8A4A28; --gold:#C38E12; --flame:#B35E26;
+  --ok:#2C7A43; --warn:#A06400; --bad:#B13A2D;
+  --hero:#1D3A25; --hero-fg:#F4EEDC; --hero-mute:#BFCDAE;
+  --leaf:#5E9E4C; --bark:#6B4226;
+  --l0:#66655A; --l1:#8A4A28; --l2:#2F6F78; --l3:#3B7A3A; --l4:#7A3F5E; --l5:#9C700E; --l6:#A8324F; --l7:#4A5590;
+  --f-display:"Rozha One","Noto Serif",Georgia,serif;
+  --f-body:"Anek Latin","Anek Telugu",ui-sans-serif,system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r-s:8px; --r-m:12px; --r-l:18px;
+  /* Kalpavruksha vine band (replaces the old Kalamkari temple teeth): gold fruit between leaves */
+  --vine:radial-gradient(circle at 7px 5px,var(--gold) 2.2px,transparent 2.6px) 0 0/14px 10px,radial-gradient(ellipse 3.2px 2px at 3.5px 5px,var(--leaf) 90%,transparent) 0 0/7px 10px;
+  --shadow:0 1px 0 color-mix(in srgb,var(--fg) 6%,transparent),0 10px 24px -18px color-mix(in srgb,var(--accent) 55%,transparent);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1912; --panel:#16231A; --fg:#ECE7D8; --muted:#A8B39B; --rule:#2A3A2D; --soft:#1D2C21;
+  --accent:#8FCB8C; --accent-fg:#0F1912; --madder:#D98B5F; --gold:#E8B64A; --flame:#E5925A;
+  --ok:#6FD08F; --warn:#E8B64A; --bad:#F07A6B;
+  --hero:#17301F; --hero-fg:#F4EEDC; --hero-mute:#BFCDAE;
+  --leaf:#8FCB8C; --bark:#C08A5E;
+  --l0:#B4B3A4; --l1:#D98B5F; --l2:#6FC2CB; --l3:#6FD08F; --l4:#D59AB9; --l5:#E8B64A; --l6:#FF7F9E; --l7:#9DA8E6;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1912; --panel:#16231A; --fg:#ECE7D8; --muted:#A8B39B; --rule:#2A3A2D; --soft:#1D2C21;
+  --accent:#8FCB8C; --accent-fg:#0F1912; --madder:#D98B5F; --gold:#E8B64A; --flame:#E5925A;
+  --ok:#6FD08F; --warn:#E8B64A; --bad:#F07A6B;
+  --hero:#17301F; --hero-fg:#F4EEDC; --hero-mute:#BFCDAE;
+  --leaf:#8FCB8C; --bark:#C08A5E;
+  --l0:#B4B3A4; --l1:#D98B5F; --l2:#6FC2CB; --l3:#6FD08F; --l4:#D59AB9; --l5:#E8B64A; --l6:#FF7F9E; --l7:#9DA8E6;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--f-body);overflow-wrap:anywhere}
+a{color:var(--accent)}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 40px}
+.hero{background:var(--hero);color:var(--hero-fg);padding:22px 0 18px}
+.hero .wrap{padding-bottom:0}
+.hero h1{font:400 30px/1.12 var(--f-display);margin:0 0 8px}
+.hero p{margin:4px 0;color:var(--hero-mute)}
+.hero a{color:var(--hero-fg)}
+.vine{height:10px;background:var(--vine)}
+.crumb{font-size:14px;margin:12px 0 0}
+.once{display:inline-block;background:var(--accent);color:var(--accent-fg);font-weight:700;border-radius:var(--r-s);padding:4px 10px;margin:8px 0}
+h2{font:400 22px/1.2 var(--f-display);margin:28px 0 8px}
+h3{font-size:17px;margin:0 0 4px}
+.te{font-family:"Anek Telugu",var(--f-body);color:var(--muted);display:block;font-size:15px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-m);padding:14px;margin:10px 0;box-shadow:var(--shadow)}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.price{font:600 28px/1.1 var(--f-mono);color:var(--l3)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 16px;border-radius:var(--r-s);background:var(--accent);color:var(--accent-fg);font-weight:700;text-decoration:none;margin-top:10px}
+.btn.alt{background:var(--panel);color:var(--accent);border:1px solid var(--accent)}
+.soon{display:block;margin-top:10px;padding:10px;border:1px dashed var(--rule);border-radius:var(--r-s);font-size:14px;color:var(--muted)}
+ul.ticks{padding-left:20px}ul.ticks li{margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{border-top:1px solid var(--rule);padding:8px;vertical-align:top}
+.badge{display:inline-block;font:600 11px/1 var(--f-mono);padding:4px 6px;border-radius:var(--r-s);border:1px solid currentColor}
+.CONFIRMED{color:var(--ok)}.EXPECTED{color:var(--warn)}.NOT_ANNOUNCED{color:var(--madder)}
+.note{font-size:13px;color:var(--muted)}
+footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:12px}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 16px}footer nav a{display:inline-flex;align-items:center;min-height:44px}
+.buy{display:grid;grid-template-columns:28px 1fr;column-gap:8px;margin-top:10px}
+.buy .tick{width:24px;height:24px;margin:10px 0 0;accent-color:var(--accent)}
+.consent{display:flex;align-items:center;min-height:44px;font-size:14px;cursor:pointer}
+.buy .hint,.buy .btn{grid-column:1/-1}
+.buy .btn{display:none}.buy .tick:checked~.btn{display:flex}
+.buy .hint{font-size:13px;color:var(--muted);margin-top:4px}.buy .tick:checked~.hint{display:none}
+.soon .btn{margin-top:8px}
+.legal h2{font-size:19px}.legal li{margin:6px 0}
+</style></head><body>
+<header class="hero"><div class="wrap"><h1>Page not found</h1><p>This page moved or never existed.</p></div></header>
+<main class="wrap"><a class="btn" href="/">See all Kalpa exam kits</a>
+<p class="note">Need help? <a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a></p></main></body></html>

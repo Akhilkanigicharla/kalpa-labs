@@ -72,7 +72,7 @@ test('undo removes a mistaken tick', () => {
 
 test('countdown: final stretch at 90 days or less; past exams ignored', () => {
   assert.equal(KT.countdown(kit, '2026-11-01').finalStretch, false);
-  assert.deepEqual(KT.countdown(kit, '2026-11-08'), { date: '2027-02-06', days: 90, finalStretch: true });
+  assert.deepEqual(KT.countdown(kit, '2026-11-08'), { date: '2027-02-06', days: 90, finalStretch: true, own: false });
   assert.equal(KT.countdown(kit, '2027-02-07'), null);
   assert.equal(KT.countdown({ ...kit, dates: [] }, '2026-11-08'), null);
 });
@@ -183,4 +183,104 @@ test('today shows at most 5 revisions; the rest wait for tomorrow, oldest first'
   const t2 = KT.today(kit, s, '2026-12-01');
   assert.equal(t2.tasks.filter(x => x.kind === 'revise' && !x.done).length, 0);   // done for today, no endless list
   assert.equal(KT.today(kit, s, '2026-12-02').tasks.filter(x => x.kind === 'revise' && !x.done).length, 3);
+});
+
+// ---------------------------------------------------------------- A368 follow-up (audit 4 Dec 2026)
+const big = (n = 90) => ({ ...kit, dates: [], topics: Array.from({ length: n }, (_, i) => ({ id: 'b' + i, n: i + 1, sub: i % 2, en: 'B ' + i })) });
+
+test('my exam date: own date drives the countdown, past or junk dates fall back to the official one', () => {
+  assert.deepEqual(KT.countdown(kit, '2026-12-01', '2026-12-31'), { date: '2026-12-31', days: 30, finalStretch: true, own: true });
+  assert.equal(KT.countdown(kit, '2026-12-01', '2026-11-30').date, '2027-02-06');       // past own date: official again
+  assert.equal(KT.countdown(kit, '2026-12-01', '<script>').own, false);
+  assert.equal(KT.countdown({ ...kit, dates: [] }, '2026-12-01', ''), null);           // no official date, none typed
+  assert.equal(KT.countdown({ ...kit, dates: [] }, '2026-12-01', '2027-03-01').days, 90);
+  const win = { ...kit, dates: [{ exam: true, date: '2027-02-06', end: '2027-02-21', event: 'Exam day' }] };
+  assert.equal(KT.countdown(win, '2027-02-10').days, 0);                                // inside an exam window
+  assert.equal(KT.countdown(win, '2027-02-22'), null);
+});
+
+test('my exam date: input check rejects past, impossible, far-off and hostile values', () => {
+  assert.equal(KT.checkTarget('', '2026-12-04'), '');
+  assert.equal(KT.checkTarget('2026-12-04', '2026-12-04'), '2026-12-04');
+  assert.equal(KT.checkTarget('2027-02-06', '2026-12-04'), '2027-02-06');
+  for (const v of ['2026-12-03', '2026-02-30', '2035-01-01', '06/02/2027', '<img onerror=x>', 42, {}, '2027-02-06T00:00'])
+    assert.equal(KT.checkTarget(v, '2026-12-04'), null, String(v));
+});
+
+test('pace: 0, 1 and 90 days left; exam day gives nothing new', () => {
+  const k = big(90), s = KT.fresh(k, '2026-12-04');
+  s.target = '2026-12-04'; assert.equal(KT.perDay(k, s, '2026-12-04'), 0);             // exam today
+  assert.equal(KT.today(k, s, '2026-12-04').tasks.filter(x => x.kind === 'learn').length, 0);
+  s.target = '2026-12-05'; assert.equal(KT.perDay(k, s, '2026-12-04'), 10);            // 1 day, 90 left: capped at 10
+  s.target = KT.addDays('2026-12-04', 90); assert.equal(KT.perDay(k, s, '2026-12-04'), 2);   // 90 left / 76 days = 2 (load normal)
+  s.target = '2026-11-01'; assert.equal(KT.perDay(k, s, '2026-12-04'), 2);             // past date: back to the load, no date
+});
+
+test('pace: daily load light / normal / intense, and the deadline wins over a light load', () => {
+  const k = big(90), s = KT.fresh(k, '2026-12-04');
+  assert.deepEqual(['light', 'normal', 'intense'].map(l => KT.loadBase(k, l)), [1, 2, 4]);
+  s.load = 'light'; assert.equal(KT.perDay(k, s, '2026-12-04'), 1);
+  s.load = 'intense'; assert.equal(KT.perDay(k, s, '2026-12-04'), 4);
+  s.load = 'light'; s.target = KT.addDays('2026-12-04', 44); assert.equal(KT.perDay(k, s, '2026-12-04'), 3);   // 90 / 30 days
+  s.load = 'junk'; s.target = ''; assert.equal(KT.perDay(k, s, '2026-12-04'), 2);
+});
+
+test('start where you are: fresh vs partly done; done topics are revised, not new, and the streak stays 0', () => {
+  const k = big(90), day = '2026-12-04';
+  const fresh = KT.fresh(k, day), part = KT.fresh(k, day);
+  fresh.target = part.target = KT.addDays(day, 44);                                      // 30 study days
+  assert.equal(KT.startWhere(k, part, k.topics.slice(0, 60).map(t => t.id).concat(['nope', '__proto__', 7, null]), day), 60);
+  assert.equal(KT.perDay(k, fresh, day), 3);                                             // 90 left / 30
+  assert.equal(KT.perDay(k, part, day), 2);                                              // 30 left / 30 = 1, load normal 2
+  assert.equal(KT.today(k, part, day).tasks[0].topic.id, 'b60');                         // first new topic is the first not done
+  assert.deepEqual(part.days, []); assert.equal(KT.streak(part.days, day).count, 0);
+  const p = KT.subjects(k, part); assert.equal(p[0].done + p[1].done, 60);
+  assert.equal(KT.revisionsDue(k, part, KT.addDays(day, 3)).length, 60);                  // they come back as revisions
+  assert.equal(KT.today(k, part, KT.addDays(day, 3)).tasks.filter(x => x.kind === 'revise').length, KT.REV_PER_DAY);
+  assert.equal(KT.startWhere(k, part, 'b1', day), 0); assert.equal(KT.startWhere(k, part, null, day), 0);
+});
+
+test('progress: learning counts as started, revised and confident as done', () => {
+  const s = S(); KT.learn(s, 't0', '2026-12-01'); KT.setStatus(s, 't1', 2, '2026-12-01'); KT.setStatus(s, 't2', 3, '2026-12-01');
+  const p = KT.subjects(kit, s)[0];
+  assert.equal(p.started, 3); assert.equal(p.done, 2); assert.equal(p.pct, 50); assert.equal(p.pctDone, 33);
+});
+
+test('backup keeps exam date, load and reminder time; drops junk ones', () => {
+  const s = S(); s.target = '2027-01-10'; s.load = 'intense'; s.remind = '06:30';
+  const r = KT.importState(KT.exportState(s), kit).state;
+  assert.deepEqual([r.target, r.load, r.remind], ['2027-01-10', 'intense', '06:30']);
+  const j = KT.importState(JSON.stringify({ v: 2, exam: 'demo-exam', target: '2027-13-01', load: 'turbo', remind: '25:99<script>' }), kit).state;
+  assert.deepEqual([j.target, j.load, j.remind], ['', 'normal', '07:00']);
+});
+
+test('reminder .ics: valid calendar with a daily alarm until the exam, the exam day, CRLF and folded lines', () => {
+  const s = S(); s.target = '2027-01-10';
+  const r = KT.reminderIcs(kit, s, { time: '06:45', today: '2026-12-04', now: Date.UTC(2026, 11, 4, 3, 0, 0),
+    title: 'Study: ' + 'తెలుగు పరీక్ష, part; 1\\2 '.repeat(6), body: 'Open the app\nand tick', examTitle: 'Exam day' });
+  assert.equal(r.ok, true);
+  const txt = r.text;
+  assert.ok(txt.startsWith('BEGIN:VCALENDAR\r\nVERSION:2.0\r\n') && txt.endsWith('END:VCALENDAR\r\n'));
+  assert.ok(!/[^\r]\n/.test(txt), 'every line ends in CRLF');
+  for (const line of txt.split('\r\n')) assert.ok(Buffer.byteLength(line, 'utf8') <= 75, line);
+  const un = txt.replace(/\r\n /g, '');                                                   // unfold
+  assert.match(un, /DTSTART:20261204T064500\r\n/);
+  assert.match(un, /RRULE:FREQ=DAILY;UNTIL=20270110T235959\r\n/);
+  assert.match(un, /BEGIN:VALARM\r\nACTION:DISPLAY\r\nTRIGGER:PT0M/);
+  assert.match(un, /DTSTART;VALUE=DATE:20270110\r\nDTEND;VALUE=DATE:20270111/);
+  assert.match(un, /DTSTAMP:20261204T030000Z/);
+  assert.match(un, /SUMMARY:Study: తెలుగు పరీక్ష\\, part\\; 1\\\\2/);                       // , ; \ escaped
+  assert.match(un, /DESCRIPTION:Open the app\\nand tick/);
+  assert.equal((un.match(/BEGIN:VEVENT/g) || []).length, 2);
+  assert.equal((un.match(/BEGIN:VALARM/g) || []).length, (un.match(/END:VALARM/g) || []).length);
+});
+
+test('reminder .ics: no exam date gives one open-ended daily event; bad time is refused', () => {
+  const k = { ...kit, dates: [] }, s = KT.fresh(k, '2026-12-04');
+  const r = KT.reminderIcs(k, s, { time: '21:00', today: '2026-12-04', title: 'Study', body: '', examTitle: 'Exam' });
+  assert.match(r.text, /RRULE:FREQ=DAILY\r\n/); assert.equal((r.text.match(/BEGIN:VEVENT/g) || []).length, 1);
+  for (const time of ['24:00', '7:00', '07:60', '', '07:00\r\nBEGIN:VEVENT', null])
+    assert.equal(KT.reminderIcs(k, s, { time, today: '2026-12-04', title: 'x', body: '', examTitle: 'x' }).ok, false, String(time));
+  assert.equal(KT.reminderIcs(k, s, { time: '07:00', today: 'today', title: 'x' }).ok, false);
+  assert.equal(KT.reminderIcs(k, s, null).ok, false);
 });

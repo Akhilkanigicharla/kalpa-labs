@@ -6,63 +6,128 @@
 // Secrets live only in the host's environment: RAZORPAY_WEBHOOK_SECRET, KIT_COPY_URLS (JSON {"kit:tier": "…/copy"}).
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 import { KITS } from "./kits";
+import { alertAkhil, errorId, hmacHex, log, maskEmail, retry, sameString, signLink, withTimeout, type AlertEnv, type Logger, type RetryOpts } from "./guard";
 
-export interface Store { get(k: string): Promise<string | null>; put(k: string, v: string): Promise<void> }
-export interface Env { RAZORPAY_WEBHOOK_SECRET?: string; KIT_COPY_URLS?: string; store: Store }
+export interface Store { get(k: string): Promise<string | null>; put(k: string, v: string, o?: { expirationTtl?: number }): Promise<void> }
+export interface Env extends AlertEnv { RAZORPAY_WEBHOOK_SECRET?: string; KIT_COPY_URLS?: string; DOWNLOAD_LINK_SECRET?: string; store: Store }
 export const memoryStore = (): Store => { const m = new Map<string, string>(); return { get: async (k) => m.get(k) ?? null, put: async (k, v) => { m.set(k, v); } }; };
 
 // slug → { name, prices by tier (₹) } straight from the landing-page data, so a price can't differ between page and delivery
 export const PRODUCTS: Record<string, { name: string; prices: Record<string, number> }> = Object.fromEntries(
   KITS.map((k) => [k.slug, { name: k.name, prices: Object.fromEntries(k.tiers.filter((t) => t.price > 0).map((t) => [t.id, t.price])) }]));
 
-const hex = (b: ArrayBuffer) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
-async function hmac(secret: string, body: string) {
-  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  return hex(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(body)));
-}
-function sameString(a: string, b: string) { // constant-time for equal lengths
-  if (a.length !== b.length) return false;
-  let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  return d === 0;
+// A371 limits. Razorpay webhook bodies are a few KB; 64 KiB is generous and still stops a memory/CPU flood.
+export const MAX_BODY = 64 * 1024;
+export const REPLAY_WINDOW_S = 48 * 3600;   // Razorpay retries for 24 h; anything older than 48 h is a replay or junk
+export const FUTURE_SKEW_S = 5 * 60;
+export const EVENT_TTL_S = 7 * 24 * 3600;  // dedupe keys outlive the replay window, so an old event can never sneak back in
+export const DEADLINE_MS = 4000;           // Razorpay waits 5 s; answer 503 before that so it retries cleanly
+const PAY_ID = /^pay_[A-Za-z0-9]{6,40}$/;
+const CONSENT = /^(yes|true|1|on|agreed|i agree|accepted)$/i;
+
+/** Strict schema for the parts of a Razorpay event we use. Returns an error string or null. */
+export function validateEvent(ev: any): string | null {
+  if (!ev || typeof ev !== "object" || Array.isArray(ev)) return "not an object";
+  if (typeof ev.event !== "string" || ev.event.length > 64 || !/^[a-z_.]+$/.test(ev.event)) return "bad event name";
+  if (ev.created_at !== undefined && (!Number.isInteger(ev.created_at) || ev.created_at < 0)) return "bad created_at";
+  if (!["payment.captured", "order.paid"].includes(ev.event)) return null;   // other events are only acknowledged
+  const p = ev.payload?.payment?.entity;
+  if (!p || typeof p !== "object") return "no payment entity";
+  if (typeof p.id !== "string" || !PAY_ID.test(p.id)) return "bad payment id";
+  if (!Number.isInteger(p.amount) || p.amount <= 0 || p.amount > 10_000_000) return "bad amount";
+  if (typeof p.currency !== "string" || !/^[A-Z]{3}$/.test(p.currency)) return "bad currency";
+  if (p.email != null && (typeof p.email !== "string" || p.email.length > 254)) return "bad email";
+  if (p.description != null && (typeof p.description !== "string" || p.description.length > 2048)) return "bad description";
+  if (p.notes != null && !Array.isArray(p.notes)) {
+    if (typeof p.notes !== "object") return "bad notes";
+    const e = Object.entries(p.notes);
+    if (e.length > 15 || e.some(([k, v]) => k.length > 64 || typeof v !== "string" || v.length > 256)) return "bad notes"; // Razorpay: max 15 notes, 256 chars
+  }
+  return null;
 }
 
 /** Which kit and tier a payment is for: notes {kit, tier} first, else the Payment Page title in the description. */
 export function resolveProduct(p: { notes?: Record<string, string> | unknown[]; description?: string | null }) {
   const notes = (p.notes && !Array.isArray(p.notes) ? p.notes : {}) as Record<string, string>;
-  if (notes.kit && PRODUCTS[notes.kit]) return { kit: notes.kit, tier: notes.tier === "pro" ? "pro" : "kit" };
+  if (notes.kit && Object.hasOwn(PRODUCTS, notes.kit)) return { kit: notes.kit, tier: notes.tier === "pro" ? "pro" : "kit" };
   const d = (p.description || "").toLowerCase();
   const k = KITS.find((x) => d.includes(x.name.toLowerCase()) || d.includes(x.slug));
   return k ? { kit: k.slug, tier: /\bpro\b/.test(d) ? "pro" : "kit" } : null;
 }
 
-export async function handleWebhook(raw: string, signature: string, eventId: string, env: Env) {
+/** A175: the Payment Page must carry a mandatory "I am 18+ or my parent/guardian consents" tick, sent as notes.consent. */
+export const hasConsent = (p: { notes?: unknown }) => {
+  const n = p.notes && !Array.isArray(p.notes) ? (p.notes as Record<string, string>) : {};
+  return CONSENT.test(String(n.consent ?? "").trim());
+};
+
+export interface HookOpts { now?: number; log?: Logger; defer?: (p: Promise<unknown>) => void; retry?: RetryOpts; fetchFn?: typeof fetch; deadlineMs?: number }
+export type HookResult = { status: number; result: string; errorId?: string; retryAfter?: number };
+
+export async function handleWebhook(raw: string, signature: string, eventId: string, env: Env, o: HookOpts = {}): Promise<HookResult> {
+  const lg = o.log ?? log, id = errorId();
+  try {
+    return await withTimeout(processWebhook(raw, signature, eventId, env, o, lg), o.deadlineMs ?? DEADLINE_MS);
+  } catch (e) {
+    // store down or too slow: 503 so Razorpay retries (24 h), and Akhil hears about it in his private chat
+    lg("error", "webhook.failed", { errorId: id, eventId, reason: e instanceof Error ? e.name + ": " + e.message : "unknown" });
+    const a = alertAkhil(env, `Kit webhook failed (error ${id}, event ${eventId || "none"}). Razorpay will retry for 24 h; check Cloudflare KV.`, o.fetchFn);
+    o.defer ? o.defer(a) : await a;
+    return { status: 503, result: "temporarily unavailable", errorId: id, retryAfter: 60 };
+  }
+}
+
+async function processWebhook(raw: string, signature: string, eventId: string, env: Env, o: HookOpts, lg: Logger): Promise<HookResult> {
+  if (new TextEncoder().encode(raw).length > MAX_BODY) { lg("warn", "webhook.too_large", { bytes: raw.length }); return { status: 413, result: "too large" }; }
   const secret = env.RAZORPAY_WEBHOOK_SECRET || "";
-  if (secret.length < 8 || !signature || !sameString(await hmac(secret, raw), signature.trim().toLowerCase())) return { status: 401, result: "bad signature" };
-  if (eventId && (await env.store.get(`evt:${eventId}`))) return { status: 200, result: "duplicate" };
+  const sig = (signature || "").trim().toLowerCase();
+  if (secret.length < 8 || !/^[0-9a-f]{64}$/.test(sig) || !sameString(await hmacHex(secret, raw), sig)) {
+    lg("warn", "webhook.bad_signature", { eventId: eventId.slice(0, 64) }); return { status: 401, result: "bad signature" };
+  }
+  if (eventId && !/^[A-Za-z0-9_.-]{1,64}$/.test(eventId)) return { status: 400, result: "bad event id" };
+  const st = env.store, R = o.retry;
+  const get = (k: string) => retry(() => st.get(k), R);
+  const put = (k: string, v: string, ttl?: number) => retry(() => st.put(k, v, ttl ? { expirationTtl: ttl } : undefined), R);
+  if (eventId && (await get(`evt:${eventId}`))) { lg("info", "webhook.duplicate_event", { eventId }); return { status: 200, result: "duplicate" }; }
   let ev: any; try { ev = JSON.parse(raw); } catch { return { status: 400, result: "bad json" }; }
-  if (!["payment.captured", "order.paid"].includes(ev.event)) { if (eventId) await env.store.put(`evt:${eventId}`, "1"); return { status: 200, result: "ignored" }; }
-  const p = ev.payload?.payment?.entity || {};
-  if (!/^pay_[A-Za-z0-9]{6,40}$/.test(p.id || "")) return { status: 400, result: "no payment id" };
-  if (await env.store.get(`pay:${p.id}`)) { if (eventId) await env.store.put(`evt:${eventId}`, "1"); return { status: 200, result: "duplicate" }; }
+  const bad = validateEvent(ev);
+  if (bad) { lg("warn", "webhook.invalid", { eventId, reason: bad }); return { status: 400, result: "invalid payload" }; }
+  const now = Math.floor((o.now ?? Date.now()) / 1000);
+  if (ev.created_at !== undefined && (now - ev.created_at > REPLAY_WINDOW_S || ev.created_at - now > FUTURE_SKEW_S)) {
+    // signed but outside the window: a replay. Acknowledge (so it is not retried) and deliver nothing.
+    lg("warn", "webhook.stale", { eventId, ageS: now - ev.created_at });
+    return { status: 200, result: "stale" };
+  }
+  if (!["payment.captured", "order.paid"].includes(ev.event)) { if (eventId) await put(`evt:${eventId}`, "1", EVENT_TTL_S); return { status: 200, result: "ignored" }; }
+  const p = ev.payload.payment.entity;
+  if (await get(`pay:${p.id}`)) { if (eventId) await put(`evt:${eventId}`, "1", EVENT_TTL_S); lg("info", "webhook.duplicate_payment", { paymentId: p.id }); return { status: 200, result: "duplicate" }; }
   const prod = resolveProduct(p);
   const price = prod ? PRODUCTS[prod.kit].prices[prod.tier] : undefined;
-  const ok = !!prod && price !== undefined && p.currency === "INR" && p.amount === price * 100;
-  const order = { paymentId: p.id, kit: prod?.kit ?? null, tier: prod?.tier ?? null, amount: p.amount, email: p.email || "", status: ok ? "paid" : "review",
-    reason: ok ? "" : !prod ? "unknown product" : "amount does not match the price", at: new Date().toISOString() };
-  await env.store.put(`pay:${p.id}`, JSON.stringify(order));
-  if (eventId) await env.store.put(`evt:${eventId}`, "1");
+  const consent = hasConsent(p);
+  const ok = !!prod && price !== undefined && p.currency === "INR" && p.amount === price * 100 && consent;
+  const reason = ok ? "" : !prod ? "unknown product" : price === undefined || p.currency !== "INR" || p.amount !== price * 100 ? "amount does not match the price" : "no 18+ / guardian consent tick";
+  const order = { paymentId: p.id, kit: prod?.kit ?? null, tier: prod?.tier ?? null, amount: p.amount, email: p.email || "", status: ok ? "paid" : "review", reason, at: new Date(now * 1000).toISOString() };
+  await put(`pay:${p.id}`, JSON.stringify(order));
+  if (eventId) await put(`evt:${eventId}`, "1", EVENT_TTL_S);
+  lg("info", ok ? "order.paid" : "order.review", { paymentId: p.id, kit: order.kit, tier: order.tier, amount: p.amount, email: order.email, reason });
+  if (!ok) { // dead-letter: a person must look at it (refund or manual delivery); the record has no email in clear
+    await put(`dlq:${p.id}`, JSON.stringify({ paymentId: p.id, reason, amount: p.amount, kit: order.kit, email: maskEmail(order.email), at: order.at }));
+    const a = alertAkhil(env, `Kit order needs review: ${p.id}, ${reason}, Rs ${p.amount / 100}.`, o.fetchFn);
+    o.defer ? o.defer(a) : await a;
+  }
   return { status: 200, result: ok ? "delivered" : "review" };
 }
 
-/** What the success page may show. Only a paid order gets the copy link. */
-export async function deliveryStatus(paymentId: string, env: Env) {
-  if (!/^pay_[A-Za-z0-9]{6,40}$/.test(paymentId || "")) return { state: "invalid" as const };
-  const raw = await env.store.get(`pay:${paymentId}`);
+/** What the success page may show. Only a paid order gets the copy link and a guide link that expires in 15 min. */
+export async function deliveryStatus(paymentId: string, env: Env, o: { now?: number; retry?: RetryOpts } = {}) {
+  if (typeof paymentId !== "string" || !PAY_ID.test(paymentId)) return { state: "invalid" as const };
+  const raw = await retry(() => env.store.get(`pay:${paymentId}`), o.retry);
   if (!raw) return { state: "pending" as const };                     // webhook not here yet: the page retries
-  const o = JSON.parse(raw);
-  if (o.status !== "paid") return { state: "review" as const };       // a human checks it (email on the page)
-  const urls = JSON.parse(env.KIT_COPY_URLS || "{}");
-  return { state: "paid" as const, kit: o.kit, tier: o.tier, copyUrl: urls[`${o.kit}:${o.tier}`] || null, name: PRODUCTS[o.kit].name };
+  let ord: any; try { ord = JSON.parse(raw); } catch { return { state: "review" as const }; }
+  if (ord.status !== "paid" || !Object.hasOwn(PRODUCTS, ord.kit)) return { state: "review" as const }; // a human checks it
+  let urls: Record<string, string> = {}; try { urls = JSON.parse(env.KIT_COPY_URLS || "{}"); } catch { /* misconfigured: no link, page says email us */ }
+  return { state: "paid" as const, kit: ord.kit as string, tier: ord.tier as string,
+    copyUrl: urls[`${ord.kit}:${ord.tier}`] || null, name: PRODUCTS[ord.kit].name, guideUrl: await signLink("/api/kit-guide", paymentId, env, o.now) };
 }
 
 const GUIDE: Record<string, string[]> = {

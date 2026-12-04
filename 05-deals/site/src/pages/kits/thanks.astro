@@ -7,7 +7,7 @@ import Base from "../../layouts/Base.astro";
   <div class="card" id="box" aria-live="polite"><p id="msg">Confirming your payment…</p><div id="go" hidden>
     <p><a class="btn" id="copy" href="#" rel="noopener">Open your kit (Make a copy)</a></p>
     <p><a id="pdf" href="#">Download your guide (PDF)</a></p>
-    <p class="muted small">Bookmark this page: the links keep working. Your Razorpay receipt has your payment ID.</p></div></div>
+    <p class="muted small">Bookmark this page: open it again any time for fresh links. Your Razorpay receipt has your payment ID.</p></div></div>
   <p class="muted small">Problem? Email aakhiil51458@gmail.com with your payment ID. <a href="/legal/refunds/">Refunds</a> · <a href="/legal/delivery/">Delivery</a></p>
   <script>
     const p = new URLSearchParams(location.search).get("razorpay_payment_id") || new URLSearchParams(location.search).get("p") || "";
@@ -23,7 +23,10 @@ import Base from "../../layouts/Base.astro";
           const u = new URL(String(s.copyUrl), location.href);
           if (u.protocol !== "https:" || u.hostname !== "docs.google.com") throw new Error("unexpected kit link");
           (document.getElementById("copy") as HTMLAnchorElement).href = u.href;
-          (document.getElementById("pdf") as HTMLAnchorElement).href = "/api/kit-guide?p=" + encodeURIComponent(p);
+          // The guide link is signed and lasts 15 min; a fresh one comes with every visit to this page. Same-origin path only.
+          const g = String(s.guideUrl || "");
+          const pdf = document.getElementById("pdf") as HTMLAnchorElement;
+          if (g.startsWith("/api/kit-guide?")) pdf.href = g; else pdf.hidden = true;
           go.hidden = false; return;
         }
         if (s.state === "review") { msg.textContent = "We've received your payment and are checking it. You'll get your kit by email within a few hours (payment ID " + p + ")."; return; }

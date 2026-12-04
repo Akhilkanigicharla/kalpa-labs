@@ -1,5 +1,5 @@
 {
- "name": "IBPS Clerk",
+ "name": "IBPS Clerk (CSA)",
  "name_te": "ఐబీపీఎస్ క్లర్క్",
  "family": "Banks",
  "body": "Institute of Banking Personnel Selection",
@@ -9,7 +9,8 @@
   "hi",
   "te"
  ],
- "pattern": "Prelims: English 30 + Numerical Ability 35 + Reasoning 35 = 100 marks, 20 minutes each, −0.25 per wrong answer. Mains: 4 sections, 200 marks. No interview; a local language test where applicable.",
+ "pattern": "Prelims (CRP CSA-XVI notice): English 30 Q/30 marks, Numerical Ability 35/35, Reasoning Ability 35/35 = 100 Q, 100 marks, 60 min (20 min each), cut-off in each test. Mains: General/Financial Awareness 40 Q/50 marks (20 min), General English 40/40 (35 min), Reasoning Ability 40/60 (35 min), Quantitative Aptitude 40/50 (35 min) = 160 Q, 200 marks, 125 min. Wrong answer: minus 1/4 of that question's marks. No interview: final merit = Mains marks only. Local Language Proficiency Test (LLPT) for the state you apply in. Andhra Pradesh and Telangana candidates can take the tests in English, Hindi or Telugu (Telangana also Urdu); the English test is in English only.",
+ "syllabus_basis": "Topic list: IBPS/SBI notices give only section names, marks and time, not topics. Our topic list is built from the official section structure plus topic-wise analyses of 2024-2026 papers (Mahendras, Bankersadda/Adda247, plus one more source listed below). Weightage = questions per paper seen in those analyses, shown as a range; it is an estimate, not official, and changes shift to shift. Clerk mains counts come from one 2025 paper (Bankersadda) checked against a 2024 analysis (Mahendras) whose section sizes differ, so treat them as rough.",
  "papers": [
   {
    "name": "Prelims",
@@ -18,32 +19,86 @@
      "name": "English language",
      "questions": 30,
      "marks": 30,
+     "time_min": 20,
      "topics": [
       "Reading comprehension",
-      "Cloze test and fillers",
-      "Error spotting and para jumbles"
-     ]
+      "Cloze test",
+      "Error detection and sentence improvement",
+      "Para jumbles and sentence rearrangement",
+      "Fillers (single, double, triple)",
+      "Vocabulary: synonyms, antonyms, idioms",
+      "Word usage, word swap and phrase replacement"
+     ],
+     "topic_weightage": {
+      "Reading comprehension": "9-10",
+      "Cloze test": "5",
+      "Error detection and sentence improvement": "5",
+      "Para jumbles and sentence rearrangement": "3-5",
+      "Fillers (single, double, triple)": "0-2",
+      "Vocabulary: synonyms, antonyms, idioms": "0-3",
+      "Word usage, word swap and phrase replacement": "0-3"
+     },
+     "weightage_basis": "estimate"
     },
     {
      "name": "Numerical ability",
      "questions": 35,
      "marks": 35,
+     "time_min": 20,
      "topics": [
       "Simplification and approximation",
-      "Number series and quadratic equations",
-      "Data interpretation",
-      "Arithmetic: percentage, profit-loss, SI-CI, time-work, speed-distance"
-     ]
+      "Number series (missing and wrong)",
+      "Quadratic equations and quantity comparison",
+      "Data interpretation: table, bar, line, pie",
+      "Caselet and mixed DI",
+      "Percentage, ratio-proportion and average",
+      "Profit-loss, discount and partnership",
+      "Simple and compound interest",
+      "Time and work, pipes and cisterns",
+      "Speed, distance, trains, boats and streams",
+      "Mixture-alligation and ages"
+     ],
+     "topic_weightage": {
+      "Simplification and approximation": "10-15",
+      "Number series (missing and wrong)": "0-5",
+      "Quadratic equations and quantity comparison": "0-5 (often 0 in 2024-26 analyses)",
+      "Data interpretation: table, bar, line, pie": "10-16 (DI total)",
+      "Caselet and mixed DI": "0-6 (part of DI total)",
+      "Percentage, ratio-proportion and average": "Arithmetic total 9-14; per-chapter split not published",
+      "Profit-loss, discount and partnership": "part of arithmetic",
+      "Simple and compound interest": "part of arithmetic",
+      "Time and work, pipes and cisterns": "part of arithmetic",
+      "Speed, distance, trains, boats and streams": "part of arithmetic",
+      "Mixture-alligation and ages": "part of arithmetic"
+     },
+     "weightage_basis": "estimate"
     },
     {
      "name": "Reasoning ability",
      "questions": 35,
      "marks": 35,
+     "time_min": 20,
      "topics": [
-      "Puzzles and seating arrangement",
-      "Syllogism and inequality",
-      "Blood relations, direction, coding-decoding, order and ranking"
-     ]
+      "Floor, box, month and year puzzles",
+      "Circular, linear and parallel-row seating",
+      "Syllogism",
+      "Inequality (direct and coded)",
+      "Blood relations",
+      "Direction sense",
+      "Coding-decoding (incl. Chinese coding)",
+      "Order-ranking, alphanumeric series, word-based"
+     ],
+     "topic_weightage": {
+      "Floor, box, month and year puzzles": "15-20 (puzzles + seating)",
+      "Circular, linear and parallel-row seating": "part of the 15-20 above",
+      "Syllogism": "3",
+      "Inequality (direct and coded)": "3",
+      "Blood relations": "3",
+      "Direction sense": "3",
+      "Coding-decoding (incl. Chinese coding)": "4-5",
+      "Order-ranking, alphanumeric series, word-based": "1-3"
+     },
+     "weightage_basis": "estimate"
     }
    ]
   },
@@ -52,51 +107,526 @@
    "sections": [
     {
      "name": "General / financial awareness",
-     "questions": null,
-     "marks": null,
+     "questions": 40,
+     "marks": 50,
+     "time_min": 20,
      "topics": [
-      "Current affairs",
-      "Banking and financial awareness",
-      "Static GK"
-     ]
+      "Current affairs (last 6 months)",
+      "Banking awareness: history, types, functions, banking terms",
+      "RBI, monetary policy, repo/CRR/SLR",
+      "Financial awareness: Union Budget, Economic Survey, reports",
+      "Government schemes",
+      "Static GK: capitals, currencies, national parks, headquarters"
+     ],
+     "topic_weightage": {
+      "Current affairs (last 6 months)": "10-12 (2025 paper)",
+      "Banking awareness: history, types, functions, banking terms": "7-8 incl. RBI, NABARD (2025)",
+      "RBI, monetary policy, repo/CRR/SLR": "part of banking 7-8",
+      "Financial awareness: Union Budget, Economic Survey, reports": "5-6 (2025)",
+      "Government schemes": "3-4 (2025)",
+      "Static GK: capitals, currencies, national parks, headquarters": "3-4 (2025)"
+     },
+     "weightage_basis": "estimate"
     },
     {
      "name": "General English",
-     "questions": null,
-     "marks": null,
+     "questions": 40,
+     "marks": 40,
+     "time_min": 35,
      "topics": [
       "Reading comprehension",
-      "Grammar and vocabulary"
-     ]
+      "Cloze test",
+      "Error detection and sentence improvement",
+      "Para jumbles and sentence rearrangement",
+      "Vocabulary: synonyms, antonyms, idioms",
+      "Fillers (single, double, triple)"
+     ],
+     "topic_weightage": {
+      "Reading comprehension": "about 15",
+      "Cloze test": "5-6",
+      "Error detection and sentence improvement": "5",
+      "Para jumbles and sentence rearrangement": "5",
+      "Vocabulary: synonyms, antonyms, idioms": "2-5",
+      "Fillers (single, double, triple)": "0-2"
+     },
+     "weightage_basis": "estimate"
     },
     {
-     "name": "Reasoning ability & computer aptitude",
-     "questions": null,
-     "marks": null,
+     "name": "Reasoning ability",
+     "questions": 40,
+     "marks": 60,
+     "time_min": 35,
      "topics": [
-      "Puzzles and arrangements",
-      "Logical reasoning",
-      "Computer basics"
-     ]
+      "Advanced puzzles (multi-variable, mains level)",
+      "Inequality (direct and coded)",
+      "Coding-decoding (incl. Chinese coding)",
+      "Syllogism",
+      "Data sufficiency (reasoning)",
+      "Machine input-output",
+      "Critical reasoning: assumptions, arguments, inferences, courses of action"
+     ],
+     "topic_weightage": {
+      "Advanced puzzles (multi-variable, mains level)": "about 15",
+      "Inequality (direct and coded)": "0-5",
+      "Coding-decoding (incl. Chinese coding)": "about 5",
+      "Syllogism": "about 4",
+      "Data sufficiency (reasoning)": "about 5",
+      "Machine input-output": "0-5",
+      "Critical reasoning: assumptions, arguments, inferences, courses of action": "0-5"
+     },
+     "weightage_basis": "estimate"
     },
     {
      "name": "Quantitative aptitude",
-     "questions": null,
-     "marks": null,
+     "questions": 40,
+     "marks": 50,
+     "time_min": 35,
      "topics": [
-      "Data interpretation",
-      "Arithmetic",
-      "Number series and quadratic equations"
-     ]
+      "Data interpretation: table, bar, line, pie",
+      "Arithmetic word problems (mains level)",
+      "Simplification and approximation",
+      "Number series (missing and wrong)",
+      "Data sufficiency and Q1-Q2-Q3 comparison"
+     ],
+     "topic_weightage": {
+      "Data interpretation: table, bar, line, pie": "about 18-20",
+      "Arithmetic word problems (mains level)": "about 15",
+      "Simplification and approximation": "about 5",
+      "Number series (missing and wrong)": "0-5",
+      "Data sufficiency and Q1-Q2-Q3 comparison": "0-5"
+     },
+     "weightage_basis": "estimate"
     }
    ]
   }
  ],
  "sources": [
   "https://www.ibps.in",
-  "https://www.pw.live/exams/bank-jobs/ibps-clerk-syllabus/",
-  "https://www.sreedharscce.com/blogs/ibps-clerk-syllabus-and-exam-pattern/"
+  "https://www.mahendras.org/blogs/ibps-clerk-exam-analysis",
+  "https://www.bankersadda.com/ibps-clerk-preparation-strategy/",
+  "https://www.adda247.com/jobs/ibps-clerk-exam-pattern/",
+  "https://www.oliveboard.in/ibps-clerk-exam-pattern/"
+ ],
+ "sources_detail": [
+  {
+   "url": "https://www.ibps.in/wp-content/uploads/Notification_CRP_CSA_XVI-Final.pdf",
+   "used_for": "pattern, marks, time, penalty, mains-only merit, LLPT, Telugu medium (official)",
+   "checked": "2026-12-04"
+  },
+  {
+   "url": "https://www.adda247.com/jobs/ibps-clerk-exam-pattern/",
+   "used_for": "pattern cross-check 1",
+   "checked": "2026-12-04"
+  },
+  {
+   "url": "https://www.oliveboard.in/ibps-clerk-exam-pattern/",
+   "used_for": "pattern cross-check 2",
+   "checked": "2026-12-04"
+  },
+  {
+   "url": "https://www.mahendras.org/blogs/ibps-clerk-exam-analysis",
+   "used_for": "topic counts 2024-2026",
+   "checked": "2026-12-04"
+  },
+  {
+   "url": "https://www.bankersadda.com/ibps-clerk-preparation-strategy/",
+   "used_for": "topic counts, mains 2025",
+   "checked": "2026-12-04"
+  },
+  {
+   "url": "https://www.collegedekho.com/exam/ibps-clerk/paper-analysis",
+   "used_for": "topic counts, prelims 2023 (cross-check)",
+   "checked": "2026-12-04"
+  }
  ],
  "id": "ibps-clerk",
- "checked": "2026-11-06"
+ "checked": "2026-12-04",
+ "resources": {
+  "checked": "2026-12-04",
+  "official": [
+   {
+    "title": "CRP CSA-XVI notification (pattern, eligibility, LLPT, dates)",
+    "url": "https://www.ibps.in/wp-content/uploads/Notification_CRP_CSA_XVI-Final.pdf"
+   },
+   {
+    "title": "IBPS CSA-XVI page (corrigendum, vacancies, call letters, results)",
+    "url": "https://www.ibps.in/index.php/clerical-cadre-xvi/"
+   },
+   {
+    "title": "IBPS official website",
+    "url": "https://www.ibps.in/"
+   }
+  ],
+  "official_note": "IBPS does not publish past papers, answer keys or a public mock test. Past papers below are memory-based (from candidates), not official.",
+  "pyq": [
+   {
+    "title": "Testbook: IBPS Clerk previous papers (memory-based, free PDFs)",
+    "url": "https://testbook.com/ibps-clerk/previous-year-papers"
+   }
+  ],
+  "mocks": [
+   {
+    "title": "Oliveboard: free IBPS Clerk mock tests",
+    "url": "https://www.oliveboard.in/ibps-clerk-mock-test/",
+    "note": "Free tests in the list; sign-up needed; paid packs also shown, skip them"
+   },
+   {
+    "title": "Testbook: IBPS Clerk test series (free tests)",
+    "url": "https://testbook.com/ibps-clerk/test-series",
+    "note": "Some tests free; sign-up needed; paid pass also shown, skip it"
+   }
+  ],
+  "channels": [
+   {
+    "subject": "All subjects",
+    "name": "Adda247 Bank Exams",
+    "url": "https://www.youtube.com/@adda247",
+    "lang": "Hindi + English"
+   },
+   {
+    "subject": "Quant",
+    "name": "Career Definer",
+    "url": "https://www.youtube.com/@CareerDefiner",
+    "lang": "Hindi + English"
+   },
+   {
+    "subject": "Quant (DI, series)",
+    "name": "Studified (Aashish Arora)",
+    "url": "https://www.youtube.com/@studified",
+    "lang": "Hindi + English"
+   },
+   {
+    "subject": "All subjects",
+    "name": "Banking Wallah (PW)",
+    "url": "https://www.youtube.com/@bankingwallah",
+    "lang": "Hindi + English"
+   },
+   {
+    "subject": "English",
+    "name": "Nimisha Bansal",
+    "url": "https://www.youtube.com/@NIMISHABANSAL",
+    "lang": "Hindi + English"
+   },
+   {
+    "subject": "Current affairs / GA",
+    "name": "GA with Sheetal Mam",
+    "url": "https://www.youtube.com/@GAwithSheetalMam",
+    "lang": "Hindi + English"
+   },
+   {
+    "subject": "All subjects (Telugu)",
+    "name": "Adda247 Telugu",
+    "url": "https://www.youtube.com/@adda247telugu",
+    "lang": "Telugu"
+   }
+  ]
+ },
+ "topic_videos": {
+  "Reading comprehension": {
+   "url": "https://www.youtube.com/watch?v=IFR0n831HHs",
+   "channel": "Adda247 Bank Exams"
+  },
+  "Cloze test": {
+   "url": "https://www.youtube.com/watch?v=d4DxBCkZV9k",
+   "channel": "Adda247 Bank Exams"
+  },
+  "Error detection and sentence improvement": {
+   "url": "https://www.youtube.com/watch?v=S3LM19TY9wk",
+   "channel": "Nimisha Bansal"
+  },
+  "Para jumbles and sentence rearrangement": {
+   "url": "https://www.youtube.com/watch?v=HoGPHoioWso",
+   "channel": "Nimisha Bansal"
+  },
+  "Fillers (single, double, triple)": {
+   "url": "https://www.youtube.com/watch?v=riAe3ooGExY",
+   "channel": "Adda247 Bank Exams"
+  },
+  "Vocabulary: synonyms, antonyms, idioms": {
+   "url": "https://www.youtube.com/watch?v=OOJQx-bz9rU",
+   "channel": "Banking Testbook"
+  },
+  "Word usage, word swap and phrase replacement": {
+   "url": "https://www.youtube.com/watch?v=2t_Bk2Dx8Bk",
+   "channel": "Study Quick by Varun Chitra"
+  },
+  "Simplification and approximation": {
+   "url": "https://www.youtube.com/watch?v=R_LnfQcOOaA",
+   "channel": "Adda247 Bank Exams"
+  },
+  "Number series (missing and wrong)": {
+   "url": "https://www.youtube.com/watch?v=dBiEgwD_3Cg",
+   "channel": "Studified (Aashish Arora)"
+  },
+  "Quadratic equations and quantity comparison": {
+   "url": "https://www.youtube.com/watch?v=DPQeYQuP-50",
+   "channel": "Studified (Aashish Arora)"
+  },
+  "Data interpretation: table, bar, line, pie": {
+   "url": "https://www.youtube.com/watch?v=MZCZlSLPrmY",
+   "channel": "Banking Wallah"
+  },
+  "Caselet and mixed DI": {
+   "url": "https://www.youtube.com/watch?v=q1HztdRCiPY",
+   "channel": "Studified (Aashish Arora)"
+  },
+  "Percentage, ratio-proportion and average": {
+   "url": "https://www.youtube.com/watch?v=CkHg38J6GO8",
+   "channel": "Career Definer"
+  },
+  "Profit-loss, discount and partnership": {
+   "url": "https://www.youtube.com/watch?v=NJqHxUU1ezs",
+   "channel": "Career Definer"
+  },
+  "Simple and compound interest": {
+   "url": "https://www.youtube.com/watch?v=gISOP81s7ac",
+   "channel": "Learning Capsules (Harshal Agrawal)"
+  },
+  "Time and work, pipes and cisterns": {
+   "url": "https://www.youtube.com/watch?v=tVC0ZqdvsiQ",
+   "channel": "Career Definer"
+  },
+  "Speed, distance, trains, boats and streams": {
+   "url": "https://www.youtube.com/watch?v=H0RGxqVbFG8",
+   "channel": "Career Definer"
+  },
+  "Mixture-alligation and ages": {
+   "url": "https://www.youtube.com/watch?v=srmagpRNIZA",
+   "channel": "Career Definer"
+  },
+  "Floor, box, month and year puzzles": {
+   "url": "https://www.youtube.com/watch?v=MXcJbz1iG1s",
+   "channel": "Adda247 Bank Exams"
+  },
+  "Circular, linear and parallel-row seating": {
+   "url": "https://www.youtube.com/watch?v=BdLBz-03XM8",
+   "channel": "Adda247 Bank Exams"
+  },
+  "Syllogism": {
+   "url": "https://www.youtube.com/watch?v=GKzDfN-qfk4",
+   "channel": "Adda247 Bank Exams"
+  },
+  "Inequality (direct and coded)": {
+   "url": "https://www.youtube.com/watch?v=u9JfXfDL0Fc",
+   "channel": "Banking Wallah"
+  },
+  "Blood relations": {
+   "url": "https://www.youtube.com/watch?v=bPg643wtR5c",
+   "channel": "Banking Wallah"
+  },
+  "Direction sense": {
+   "url": "https://www.youtube.com/watch?v=xY27qns6QNA",
+   "channel": "Adda247 Bank Exams"
+  },
+  "Coding-decoding (incl. Chinese coding)": {
+   "url": "https://www.youtube.com/watch?v=aybroS6JpjE",
+   "channel": "Banking Wallah"
+  },
+  "Order-ranking, alphanumeric series, word-based": {
+   "url": "https://www.youtube.com/watch?v=ka2fuIyrRZY",
+   "channel": "Adda247 Bank Exams"
+  },
+  "Current affairs (last 6 months)": {
+   "url": "https://www.youtube.com/watch?v=ml0XPZ1zsp4",
+   "channel": "GA with Sheetal Mam (watch the latest month)"
+  },
+  "Banking awareness: history, types, functions, banking terms": {
+   "url": "https://www.youtube.com/watch?v=Pkkbx-tFemY",
+   "channel": "Adda247 Bank Exams"
+  },
+  "RBI, monetary policy, repo/CRR/SLR": {
+   "url": "https://www.youtube.com/watch?v=Am_WQ1_e3-w",
+   "channel": "Banking Wallah"
+  },
+  "Financial awareness: Union Budget, Economic Survey, reports": {
+   "url": "https://www.youtube.com/watch?v=vARcDHkCeHc",
+   "channel": "Adda247 Bank Exams"
+  },
+  "Government schemes": {
+   "url": "https://www.youtube.com/watch?v=SP-MN9-DBXQ",
+   "channel": "GA with Sheetal Mam"
+  },
+  "Static GK: capitals, currencies, national parks, headquarters": {
+   "url": "https://www.youtube.com/watch?v=XAIyUQT_qFE",
+   "channel": "Parcham Classes"
+  },
+  "Advanced puzzles (multi-variable, mains level)": {
+   "url": "https://www.youtube.com/watch?v=L6BLWN4coeI",
+   "channel": "Adda247 Reasoning"
+  },
+  "Data sufficiency (reasoning)": {
+   "url": "https://www.youtube.com/watch?v=x1EQICXAl8Q",
+   "channel": "Adda247 Bank Exams"
+  },
+  "Machine input-output": {
+   "url": "https://www.youtube.com/watch?v=YsIYAVY57Y8",
+   "channel": "Studyniti (Smriti)"
+  },
+  "Critical reasoning: assumptions, arguments, inferences, courses of action": {
+   "url": "https://www.youtube.com/watch?v=mQMfYUZMamE",
+   "channel": "Learning Capsules (Harshal Agrawal)"
+  },
+  "Arithmetic word problems (mains level)": {
+   "url": "https://www.youtube.com/watch?v=wm3zqjA4RYs",
+   "channel": "Studified (Aashish Arora)"
+  },
+  "Data sufficiency and Q1-Q2-Q3 comparison": {
+   "url": "https://www.youtube.com/watch?v=Pc5EOAB7ZVQ",
+   "channel": "Career Definer"
+  }
+ },
+ "topic_notes": {
+  "Reading comprehension": {
+   "url": "https://www.indiabix.com/verbal-ability/comprehension/",
+   "title": "IndiaBIX: comprehension practice (free)"
+  },
+  "Cloze test": {
+   "url": "https://www.indiabix.com/verbal-ability/closet-test/",
+   "title": "IndiaBIX: cloze test practice (free)"
+  },
+  "Error detection and sentence improvement": {
+   "url": "https://www.indiabix.com/verbal-ability/spotting-errors/",
+   "title": "IndiaBIX: spotting errors (free)"
+  },
+  "Para jumbles and sentence rearrangement": {
+   "url": "https://www.indiabix.com/verbal-ability/ordering-of-sentences/",
+   "title": "IndiaBIX: ordering of sentences (free)"
+  },
+  "Fillers (single, double, triple)": {
+   "url": "https://www.indiabix.com/verbal-ability/selecting-words/",
+   "title": "IndiaBIX: selecting words / fillers (free)"
+  },
+  "Vocabulary: synonyms, antonyms, idioms": {
+   "url": "https://www.indiabix.com/verbal-ability/idioms-and-phrases/",
+   "title": "IndiaBIX: idioms and phrases (free)"
+  },
+  "Word usage, word swap and phrase replacement": {
+   "url": "https://www.indiabix.com/verbal-ability/sentence-improvement/",
+   "title": "IndiaBIX: sentence improvement (free)"
+  },
+  "Simplification and approximation": {
+   "url": "https://www.indiabix.com/aptitude/simplification/",
+   "title": "IndiaBIX: simplification (free)"
+  },
+  "Number series (missing and wrong)": {
+   "url": "https://www.indiabix.com/logical-reasoning/number-series/",
+   "title": "IndiaBIX: number series (free)"
+  },
+  "Quadratic equations and quantity comparison": {
+   "url": "https://testbook.com/ibps-clerk/previous-year-papers",
+   "title": "Testbook: IBPS Clerk previous papers (memory-based, free)"
+  },
+  "Data interpretation: table, bar, line, pie": {
+   "url": "https://www.indiabix.com/data-interpretation/table-charts/",
+   "title": "IndiaBIX: table charts DI (free)"
+  },
+  "Caselet and mixed DI": {
+   "url": "https://www.indiabix.com/data-interpretation/bar-charts/",
+   "title": "IndiaBIX: bar charts DI (free)"
+  },
+  "Percentage, ratio-proportion and average": {
+   "url": "https://www.indiabix.com/aptitude/ratio-and-proportion/",
+   "title": "IndiaBIX: ratio and proportion (free)"
+  },
+  "Profit-loss, discount and partnership": {
+   "url": "https://www.indiabix.com/aptitude/profit-and-loss/",
+   "title": "IndiaBIX: profit and loss (free)"
+  },
+  "Simple and compound interest": {
+   "url": "https://www.indiabix.com/aptitude/compound-interest/",
+   "title": "IndiaBIX: compound interest (free)"
+  },
+  "Time and work, pipes and cisterns": {
+   "url": "https://www.indiabix.com/aptitude/time-and-work/",
+   "title": "IndiaBIX: time and work (free)"
+  },
+  "Speed, distance, trains, boats and streams": {
+   "url": "https://www.indiabix.com/aptitude/time-and-distance/",
+   "title": "IndiaBIX: time and distance (free)"
+  },
+  "Mixture-alligation and ages": {
+   "url": "https://www.indiabix.com/aptitude/alligation-or-mixture/",
+   "title": "IndiaBIX: alligation or mixture (free)"
+  },
+  "Floor, box, month and year puzzles": {
+   "url": "https://www.indiabix.com/verbal-reasoning/seating-arrangement/",
+   "title": "IndiaBIX: arrangement practice (free)"
+  },
+  "Circular, linear and parallel-row seating": {
+   "url": "https://www.indiabix.com/verbal-reasoning/seating-arrangement/",
+   "title": "IndiaBIX: seating arrangement (free)"
+  },
+  "Syllogism": {
+   "url": "https://www.indiabix.com/logical-reasoning/logical-deduction/",
+   "title": "IndiaBIX: logical deduction / syllogism (free)"
+  },
+  "Inequality (direct and coded)": {
+   "url": "https://testbook.com/ibps-clerk/previous-year-papers",
+   "title": "Testbook: IBPS Clerk previous papers (memory-based, free)"
+  },
+  "Blood relations": {
+   "url": "https://www.indiabix.com/verbal-reasoning/blood-relation-test/",
+   "title": "IndiaBIX: blood relation test (free)"
+  },
+  "Direction sense": {
+   "url": "https://www.indiabix.com/verbal-reasoning/direction-sense-test/",
+   "title": "IndiaBIX: direction sense test (free)"
+  },
+  "Coding-decoding (incl. Chinese coding)": {
+   "url": "https://testbook.com/reasoning/coding-decoding",
+   "title": "Testbook: coding-decoding concepts and examples (free article)"
+  },
+  "Order-ranking, alphanumeric series, word-based": {
+   "url": "https://www.indiabix.com/verbal-reasoning/series-completion/",
+   "title": "IndiaBIX: series completion (free)"
+  },
+  "Current affairs (last 6 months)": {
+   "url": "https://www.pib.gov.in/",
+   "title": "PIB: official government press releases"
+  },
+  "Banking awareness: history, types, functions, banking terms": {
+   "url": "https://www.rbi.org.in/Scripts/FAQDisplay.aspx",
+   "title": "RBI: official FAQs on banking topics"
+  },
+  "RBI, monetary policy, repo/CRR/SLR": {
+   "url": "https://www.rbi.org.in/Scripts/Annualpolicy.aspx",
+   "title": "RBI: monetary policy statements (official)"
+  },
+  "Financial awareness: Union Budget, Economic Survey, reports": {
+   "url": "https://www.indiabudget.gov.in/economicsurvey/",
+   "title": "Economic Survey (official, Ministry of Finance)"
+  },
+  "Government schemes": {
+   "url": "https://www.myscheme.gov.in/",
+   "title": "myScheme: official scheme directory"
+  },
+  "Static GK: capitals, currencies, national parks, headquarters": {
+   "url": "https://www.indiabix.com/general-knowledge/basic-general-knowledge/",
+   "title": "IndiaBIX: basic general knowledge (free)"
+  },
+  "Advanced puzzles (multi-variable, mains level)": {
+   "url": "https://www.indiabix.com/verbal-reasoning/seating-arrangement/",
+   "title": "IndiaBIX: arrangement practice (free)"
+  },
+  "Data sufficiency (reasoning)": {
+   "url": "https://www.indiabix.com/verbal-reasoning/data-sufficiency/",
+   "title": "IndiaBIX: data sufficiency (free)"
+  },
+  "Machine input-output": {
+   "url": "https://testbook.com/ibps-clerk/previous-year-papers",
+   "title": "Testbook: IBPS Clerk previous papers (memory-based, free)"
+  },
+  "Critical reasoning: assumptions, arguments, inferences, courses of action": {
+   "url": "https://www.indiabix.com/logical-reasoning/statement-and-assumption/",
+   "title": "IndiaBIX: statement and assumption (free)"
+  },
+  "Arithmetic word problems (mains level)": {
+   "url": "https://www.indiabix.com/aptitude/partnership/",
+   "title": "IndiaBIX: partnership (free)"
+  },
+  "Data sufficiency and Q1-Q2-Q3 comparison": {
+   "url": "https://www.indiabix.com/data-sufficiency/data-sufficiency-1/",
+   "title": "IndiaBIX: data sufficiency (free)"
+  }
+ }
 }

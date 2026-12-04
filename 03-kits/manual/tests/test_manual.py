@@ -219,3 +219,18 @@ def test_how_to_use_works_offline(site, browser):
     pg.reload(); pg.locator(".tab").nth(3).click(); pg.locator(".help-btn").click()       # first open of the guide happens offline
     expect(pg.get_by_role("heading", name=C["hi"]["title"])).to_be_visible()
     ctx.close()
+
+
+def test_contact_comes_from_one_config(built):
+    """contact.json fills [support contact] (a mail link) everywhere; [channel link] prints 'coming soon' until the channel exists."""
+    out, _ = built
+    c = MB.contact()
+    for lang in ("en", "te", "hi"):
+        page = (out / f"manual-{lang}.html").read_text(encoding="utf-8")
+        assert C[lang]["channel_soon"] in page
+        if not c["channel"]:
+            assert "[channel link]" not in page
+        if c["email"]:
+            assert "[support contact]" not in page and f'href="mailto:{c["email"]}"' in page
+        else:
+            assert '<span class="todo">[support contact]</span>' in page

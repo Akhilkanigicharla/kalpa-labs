@@ -19,26 +19,54 @@
   function daysBetween(a, b) { return Math.round((parse(b) - parse(a)) / 864e5); }
 
   function fresh(kit, today) {
-    return { v: 2, exam: kit.id, lang: kit.lang || 'en', theme: 'system', welcomed: false, start: today, topics: {}, days: [], mocks: [], tm: {}, mins: {}, timer: null };
+    return { v: 2, exam: kit.id, lang: kit.lang || 'en', theme: 'system', welcomed: false, start: today, topics: {}, days: [], mocks: [], tm: {}, mins: {}, timer: null,
+      target: '', load: 'normal', remind: '07:00' };
   }
   function topicState(state, id) { return state.topics[id] || { s: 0, d: '', r: 0, rd: '' }; }
   function markActive(state, today) { if (state.days.indexOf(today) < 0) state.days.push(today); }
 
-  // Countdown: the first CONFIRMED exam day from today on. Only official dates reach the kit (build.py).
-  function countdown(kit, today) {
-    var next = (kit.dates || []).filter(function (x) { return x.exam && x.date >= today; })
-      .map(function (x) { return x.date; }).sort()[0];
+  // Countdown: the student's own exam date ("My exam date") if set and not past, else the first CONFIRMED official
+  // exam day from today on (only official dates reach the kit, build.py). A multi-day window counts until its last day.
+  function countdown(kit, today, target) {
+    var own = isIso(target) && target >= today, next = own ? target : (kit.dates || []).filter(function (x) { return x.exam && (x.date >= today || (x.end || '') >= today); })
+      .map(function (x) { return x.date >= today ? x.date : today; }).sort()[0];
     if (!next) return null;
     var days = daysBetween(today, next);
-    return { date: next, days: days, finalStretch: days <= 90 };
+    return { date: next, days: days, finalStretch: days <= 90, own: own };
   }
 
-  // New topics a day: the kit's pace, raised when a CONFIRMED exam date needs it (last 14 days kept for mocks).
+  // "My exam date": '' clears it; otherwise a real date from today up to 3 years ahead. Returns the clean value or null.
+  function checkTarget(v, today) {
+    if (v === '' || v == null) return '';
+    return isIso(v) && v >= today && v <= addDays(today, 3 * 366) ? v : null;
+  }
+
+  // Daily load picked at welcome: normal = the kit's pace, light one less, intense double.
+  var LOADS = ['light', 'normal', 'intense'], MAX_PER_DAY = 10;
+  function loadBase(kit, load) {
+    var n = (kit.plan && kit.plan.perDay) || 2;
+    return load === 'light' ? Math.max(1, n - 1) : load === 'intense' ? n * 2 : n;
+  }
+
+  // New topics a day: the chosen load, raised when the exam date needs it so the remaining topics fit
+  // into the days left (last 14 days kept for revision and mocks). Exam day: nothing new.
   function perDay(kit, state, today) {
     var left = kit.topics.filter(function (t) { return topicState(state, t.id).s === 0; }).length;
-    var base = (kit.plan && kit.plan.perDay) || 2, c = countdown(kit, today);
+    var base = loadBase(kit, state.load), c = countdown(kit, today, state.target);
+    if (c && c.days === 0) return 0;
     if (c && left) base = Math.max(base, Math.ceil(left / Math.max(1, c.days - 14)));
-    return Math.min(base, 10);
+    return Math.min(base, MAX_PER_DAY);
+  }
+
+  // Welcome "start where you are": topics already studied become Revised (counted as done, revisions keep coming).
+  // Not a study day, so the streak is untouched. Ids not in this kit are ignored.
+  function startWhere(kit, state, ids, day) {
+    var ok = {}, n = 0; kit.topics.forEach(function (t) { ok[t.id] = 1; });
+    (Array.isArray(ids) ? ids : []).forEach(function (id) {
+      if (typeof id !== 'string' || !Object.prototype.hasOwnProperty.call(ok, id) || topicState(state, id).s >= 2) return;
+      state.topics[id] = { s: 2, d: day, r: 1, rd: '' }; n++;
+    });
+    return n;
   }
 
   // Revisions at 1/3/7/21 days after first study. Due = the next step's day has come.
@@ -107,8 +135,9 @@
     return kit.subjects.map(function (s, i) {
       var ts = kit.topics.filter(function (t) { return t.sub === i; }), c = [0, 0, 0, 0];
       ts.forEach(function (t) { c[topicState(state, t.id).s]++; });
-      var started = ts.length - c[0];
-      return { i: i, name: s, total: ts.length, counts: c, started: started, pct: ts.length ? Math.round(100 * started / ts.length) : 0 };
+      var started = ts.length - c[0], done = c[2] + c[3];   // done = revised + confident; "learning" is only started
+      return { i: i, name: s, total: ts.length, counts: c, started: started, done: done,
+        pct: ts.length ? Math.round(100 * started / ts.length) : 0, pctDone: ts.length ? Math.round(100 * done / ts.length) : 0 };
     });
   }
 
@@ -148,6 +177,9 @@
     out.lang = ['en', 'te', 'hi'].indexOf(raw.lang) >= 0 ? raw.lang : out.lang;
     out.theme = ['system', 'light', 'dark'].indexOf(raw.theme) >= 0 ? raw.theme : 'system';
     out.welcomed = true;
+    out.target = isIso(raw.target) ? raw.target : '';
+    out.load = LOADS.indexOf(raw.load) >= 0 ? raw.load : 'normal';
+    out.remind = typeof raw.remind === 'string' && TIME.test(raw.remind) ? raw.remind : '07:00';
     var t = raw.topics && typeof raw.topics === 'object' && !Array.isArray(raw.topics) ? raw.topics : {};
     Object.keys(t).forEach(function (k) {
       if (!Object.prototype.hasOwnProperty.call(ids, k)) return;
@@ -206,10 +238,43 @@
 
   function exportState(state) { return JSON.stringify(state); }
 
+  // Daily study reminder as an .ics file, made on the phone (no server). One daily event with an alarm at the
+  // student's time (floating local time, so it rings at that clock time), plus the exam day(s) with a 1-day alarm.
+  var TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
+  function icsText(s) { return String(s).replace(/[\\;,]/g, function (c) { return '\\' + c; }).replace(/\r?\n|\r/g, '\\n'); }
+  function fold(line) {   // RFC 5545: lines over 75 octets continue on the next line after a space; never split a character
+    var out = '', n = 0;
+    for (var ch of line) {
+      var b = ch.codePointAt(0) < 0x80 ? 1 : ch.codePointAt(0) < 0x800 ? 2 : ch.codePointAt(0) < 0x10000 ? 3 : 4;
+      if (n + b > 75) { out += '\r\n '; n = 1; }
+      out += ch; n += b;
+    }
+    return out;
+  }
+  function stamp(d) { return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); }
+  function reminderIcs(kit, state, o) {   // o = { time: 'HH:MM', today, now (ms), title, body, examTitle }
+    if (!o || !TIME.test(o.time) || !isIso(o.today)) return { ok: false, error: 'rem_bad' };
+    var ds = o.today.replace(/-/g, ''), hm = o.time.replace(':', ''), now = stamp(new Date(o.now || Date.now()));
+    var uid = function (k) { return 'kalpa-' + kit.id.replace(/[^a-z0-9-]/gi, '') + '-' + k + '@kalpa-tracker'; };
+    var c = countdown(kit, o.today, state.target), L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Kalpa Labs//Study tracker//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+      'BEGIN:VEVENT', 'UID:' + uid('daily'), 'DTSTAMP:' + now, 'DTSTART:' + ds + 'T' + hm + '00', 'DURATION:PT30M',
+      'RRULE:FREQ=DAILY' + (c && c.days > 0 ? ';UNTIL=' + c.date.replace(/-/g, '') + 'T235959' : ''),
+      'SUMMARY:' + icsText(o.title), 'DESCRIPTION:' + icsText(o.body),
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:PT0M', 'DESCRIPTION:' + icsText(o.title), 'END:VALARM', 'END:VEVENT'];
+    if (c) {
+      L.push('BEGIN:VEVENT', 'UID:' + uid('exam-' + c.date), 'DTSTAMP:' + now, 'DTSTART;VALUE=DATE:' + c.date.replace(/-/g, ''),
+        'DTEND;VALUE=DATE:' + addDays(c.date, 1).replace(/-/g, ''), 'SUMMARY:' + icsText(o.examTitle), 'TRANSP:TRANSPARENT',
+        'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:-P1D', 'DESCRIPTION:' + icsText(o.examTitle), 'END:VALARM', 'END:VEVENT');
+    }
+    L.push('END:VCALENDAR');
+    return { ok: true, text: L.map(fold).join('\r\n') + '\r\n' };
+  }
+
   var KT = { STATUS: STATUS, REV_PER_DAY: REV_PER_DAY, MAX_IMPORT: MAX_IMPORT, iso: iso, isIso: isIso, addDays: addDays, daysBetween: daysBetween, fresh: fresh,
     topicState: topicState, countdown: countdown, perDay: perDay, revisionsDue: revisionsDue, today: today, learn: learn, revise: revise,
     undo: undo, setStatus: setStatus, streak: streak, subjects: subjects, mockRows: mockRows, checkMock: checkMock,
     importState: importState, exportState: exportState,
-    TIMER_MIN: TIMER_MIN, timerLeft: timerLeft, logMinutes: logMinutes, stopTimer: stopTimer };
+    TIMER_MIN: TIMER_MIN, timerLeft: timerLeft, logMinutes: logMinutes, stopTimer: stopTimer,
+    LOADS: LOADS, MAX_PER_DAY: MAX_PER_DAY, loadBase: loadBase, checkTarget: checkTarget, startWhere: startWhere, reminderIcs: reminderIcs, fold: fold };
   if (typeof module === 'object' && module.exports) module.exports = KT; else root.KT = KT;
 })(this);

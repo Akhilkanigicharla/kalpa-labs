@@ -14,9 +14,9 @@ async function sign(body: string, secret = SECRET) {
   const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   return [...new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(body)))].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
-const payment = (o: Record<string, unknown> = {}) => JSON.stringify({ entity: "event", event: "payment.captured", contains: ["payment"], created_at: 1792000000,
+const payment = (o: Record<string, unknown> = {}) => JSON.stringify({ entity: "event", event: "payment.captured", contains: ["payment"], created_at: Math.floor(Date.now() / 1000) - 60,
   payload: { payment: { entity: Object.assign({ id: "pay_TESTabcdefgh12", amount: 19900, currency: "INR", status: "captured", email: "asha@example.com", contact: "+919800000001",
-    description: "Salary Tax-Regime + SIP Goal Planner 2026-27", notes: { kit: "tax-sip-2026-27", tier: "kit" } }, o) } } });
+    description: "Salary Tax-Regime + SIP Goal Planner 2026-27", notes: { kit: "tax-sip-2026-27", tier: "kit", consent: "yes" } }, o) } } });
 
 describe("delivery", () => {
   test("rejects a missing, wrong or tampered signature, and never logs it", async () => {
@@ -44,10 +44,10 @@ describe("delivery", () => {
 
   test("the product is found from notes, else from the payment page title; unknown goes to review", async () => {
     const e = env();
-    const b1 = payment({ id: "pay_TESTgate000001", amount: 29900, notes: {}, description: "GATE 2027 Final-120-Days Tracker (Kit Pro)" });
+    const b1 = payment({ id: "pay_TESTgate000001", amount: 29900, notes: { consent: "yes" }, description: "GATE 2027 Final-120-Days Tracker (Kit Pro)" });
     expect(await handleWebhook(b1, await sign(b1), "evt_3", e)).toMatchObject({ result: "delivered" });
     expect(JSON.parse((await e.store.get("pay:pay_TESTgate000001"))!)).toMatchObject({ kit: "gate-2027", tier: "pro" });
-    const b2 = payment({ id: "pay_TESTmystery001", amount: 49900, notes: {}, description: "Something else" });
+    const b2 = payment({ id: "pay_TESTmystery001", amount: 49900, notes: { consent: "yes" }, description: "Something else" });
     expect(await handleWebhook(b2, await sign(b2), "evt_4", e)).toMatchObject({ result: "review" });
   });
 
@@ -58,7 +58,8 @@ describe("delivery", () => {
 
   test("the success page gets the copy link only for a paid order; bad IDs and unknown IDs get nothing", async () => {
     const e = env(); const body = payment(); await handleWebhook(body, await sign(body), "evt_6", e);
-    expect(await deliveryStatus("pay_TESTabcdefgh12", e)).toEqual({ state: "paid", kit: "tax-sip-2026-27", tier: "kit", copyUrl: COPY["tax-sip-2026-27:kit"], name: PRODUCTS["tax-sip-2026-27"].name });
+    expect(await deliveryStatus("pay_TESTabcdefgh12", e)).toEqual({ state: "paid", kit: "tax-sip-2026-27", tier: "kit", copyUrl: COPY["tax-sip-2026-27:kit"], name: PRODUCTS["tax-sip-2026-27"].name,
+      guideUrl: expect.stringMatching(/^\/api\/kit-guide\?p=pay_TESTabcdefgh12&exp=\d+&sig=[0-9a-f]{64}$/) });
     expect((await deliveryStatus("pay_UNKNOWN00000001", e)).state).toBe("pending");
     expect((await deliveryStatus("../etc/passwd", e)).state).toBe("invalid");
   });

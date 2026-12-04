@@ -22,6 +22,9 @@ WEB = HERE / "web"
 DIST = HERE / "dist"
 TOKENS = KITS.parent / "00-hq" / "design" / "tokens.css"
 MANUAL = KITS / "manual" / "content.json"     # A369 how-to-use manual (one source for the app screen and the PDFs)
+CONTACT = KITS / "manual" / "contact.json"    # support email + channel link, one config for the app and the PDFs
+TELUGU_FIRST = re.compile(r"^(tgpsc|appsc|tslprb|ts|tg|ap)-")   # TS/AP kits open in Telugu (still changeable)
+EMAIL = re.compile(r"^[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9.-]{1,180}\.[A-Za-z]{2,24}$")
 sys.path.insert(0, str(KITS / "engine"))
 import kit_engine as ke  # noqa: E402  (engine loader + validator, unchanged)
 
@@ -91,6 +94,43 @@ def exams():
                 if x:
                     k["dates"].append(x)
         k["dates"] = sorted({(x["date"], x["exam"] or x["event"]): x for x in reversed(k["dates"])}.values(), key=lambda x: x["date"])   # one row per exam day (the first source wins)
+        k["dates"] = windows(k["dates"])
+    return out
+
+
+def windows(dates):
+    """Exam days with the same wording (GATE: one session per paper on 6 days) become one row with an end date."""
+    out = []
+    for x in dates:
+        if out and x["exam"] and out[-1]["exam"] and out[-1]["event"] == x["event"]:
+            out[-1]["end"] = x["date"]
+        else:
+            out.append(dict(x))
+    return out
+
+
+def contact():
+    c = json.loads(CONTACT.read_text(encoding="utf-8"))
+    mail, chan = str(c.get("support_email") or "").strip(), str(c.get("channel_link") or "").strip()
+    if mail and not EMAIL.match(mail):
+        raise SystemExit(f"contact.json: support_email is not an email: {mail!r}")
+    if chan and not HTTPS.match(chan):
+        raise SystemExit(f"contact.json: channel_link must be an https link: {chan!r}")
+    return {"email": mail, "channel": chan}
+
+
+def fill_line(line, soon, c):
+    """[support contact] -> [[mailto:...]] (the app draws a mail link); a [channel link] line -> 'coming soon' until the channel exists."""
+    if "[channel link]" in line:
+        line = line.replace("[channel link]", c["channel"]) if c["channel"] else soon
+    return line.replace("[support contact]", f"[[mailto:{c['email']}]]") if c["email"] else line
+
+
+def manual_json(man, c):
+    out = {}
+    for lang, m in man.items():
+        secs = [{**x, "items": [{**it, "lines": [fill_line(l, m["channel_soon"], c) for l in it["lines"]]} for it in x["items"]]} for x in m["sections"] if x.get("app")]
+        out[lang] = {**m, "sections": secs}
     return out
 
 
@@ -102,7 +142,8 @@ def kit_json(k):
             raise SystemExit(f"{k['id']}: duplicate topic '{t['en']}'")
         ids.add(i)
         topics.append({"id": i, "n": n, "sub": t["sub"], "en": t["en"], **({"te": t["te"]} if t["te"] else {})})
-    return {"id": k["id"], "short": k["short"], "name": k["name"], "name_te": k["name_te"], "body": k["body"], "official": k["official"], "lang": "en",
+    return {"id": k["id"], "short": k["short"], "name": k["name"], "name_te": k["name_te"], "body": k["body"], "official": k["official"],
+            "lang": "te" if TELUGU_FIRST.match(k["id"]) else "en", "contact": contact()["email"],
             "checked": k["checked"], "plan": k["plan"], "subjects": k["subjects"], "topics": topics, "dates": k["dates"]}
 
 
@@ -127,8 +168,7 @@ def build_one(k, out):
     (o / "kit.json").write_text(json.dumps(kit_json(k), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (o / "manifest.webmanifest").write_text(json.dumps(manifest(k), ensure_ascii=False, indent=1), encoding="utf-8")
     man = json.loads(MANUAL.read_text(encoding="utf-8"))   # A369 "How to use" screen: the manual's app sections, offline
-    (o / "manual.json").write_text(json.dumps({l: {**m, "sections": [x for x in m["sections"] if x.get("app")]} for l, m in man.items()},
-                                              ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (o / "manual.json").write_text(json.dumps(manual_json(man, contact()), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     hsh = hashlib.sha1(b"".join(p.read_bytes() for p in sorted(o.rglob("*")) if p.is_file() and p.name != "sw.js")).hexdigest()[:12]
     sw = o / "sw.js"; sw.write_text(sw.read_text(encoding="utf-8").replace("__VERSION__", hsh), encoding="utf-8")
     return o

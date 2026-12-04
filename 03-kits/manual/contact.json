@@ -1,0 +1,5 @@
+{
+ "_note": "One place for Kalpa's contact details. Fills [support contact] and [channel link] in the manual PDFs (manual/build.py) and the tracker app's More and How-to-use screens (tracker-app/build.py). Empty value = placeholder stays (PDF shows it in red; channel shows 'coming soon').",
+ "support_email": "hustlerlobo29@gmail.com",
+ "channel_link": ""
+}

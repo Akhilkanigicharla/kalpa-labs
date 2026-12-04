@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kalpa exam kits: one payment, no expiry</title><meta name="description" content="Exam planners, trackers and date alerts for TGPSC, SSC, RRB and GATE, Telugu first. ₹199 a kit, ₹499 for all, no expiry.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-zSV3NZHmjDWyWaU7LjgEQ7orRDnd+FjES3VAl3BuEKU='; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'sha256-lr4vY1gSjdIrxoPY1/yK/et0ElCcdqpOkHpdC8a+DV4='; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark"><link rel="canonical" href="https://kits.kalpalabs.dpdns.org/">
 <meta property="og:title" content="Kalpa exam kits: one payment, no expiry"><meta property="og:description" content="Exam planners, trackers and date alerts for TGPSC, SSC, RRB and GATE, Telugu first. ₹199 a kit, ₹499 for all, no expiry.">
 <meta property="og:url" content="https://kits.kalpalabs.dpdns.org/"><meta property="og:image" content="https://kits.kalpalabs.dpdns.org/og.png"><meta property="og:type" content="website">
@@ -69,6 +69,15 @@ td{border-top:1px solid var(--rule);padding:8px;vertical-align:top}
 .CONFIRMED{color:var(--ok)}.EXPECTED{color:var(--warn)}.NOT_ANNOUNCED{color:var(--madder)}
 .note{font-size:13px;color:var(--muted)}
 footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:12px}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 16px}footer nav a{display:inline-flex;align-items:center;min-height:44px}
+.buy{display:grid;grid-template-columns:28px 1fr;column-gap:8px;margin-top:10px}
+.buy .tick{width:24px;height:24px;margin:10px 0 0;accent-color:var(--accent)}
+.consent{display:flex;align-items:center;min-height:44px;font-size:14px;cursor:pointer}
+.buy .hint,.buy .btn{grid-column:1/-1}
+.buy .btn{display:none}.buy .tick:checked~.btn{display:flex}
+.buy .hint{font-size:13px;color:var(--muted);margin-top:4px}.buy .tick:checked~.hint{display:none}
+.soon .btn{margin-top:8px}
+.legal h2{font-size:19px}.legal li{margin:6px 0}
 </style></head><body>
 <header class="hero"><div class="wrap"><h1>Kalpa exam kits</h1>
 <p>Planner, tracker and exam-date alerts for Telangana and central government exams, Telugu first.</p>
@@ -78,11 +87,13 @@ footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:12px}
 <h2>Kits</h2><div class="grid"><div class="card"><h3>TGPSC Group 2</h3><p class="note">88 topics · Telugu + English</p><a class="btn alt" href="/tgpsc-group2/">See the TGPSC Group 2 kit</a></div><div class="card"><h3>TGPSC Group 3</h3><p class="note">70 topics · Telugu + English</p><a class="btn alt" href="/tgpsc-group3/">See the TGPSC Group 3 kit</a></div><div class="card"><h3>GATE 2027 CS</h3><p class="note">65 topics</p><a class="btn alt" href="/gate-2027-cs/">See the GATE 2027 CS kit</a></div><div class="card"><h3>RRB NTPC</h3><p class="note">61 topics</p><a class="btn alt" href="/rrb-ntpc/">See the RRB NTPC kit</a></div><div class="card"><h3>SSC CGL</h3><p class="note">76 topics</p><a class="btn alt" href="/ssc-cgl/">See the SSC CGL kit</a></div></div>
 <h2 id="buy">Prices</h2><div class="grid">
 <div class="card"><h3>One kit</h3><p class="price">₹199</p><p class="note">One payment, no expiry.</p></div>
-<div class="card"><h3>All kits bundle</h3><p class="price">₹499</p><span class="soon">Payment page opens soon. Join the Telegram channel below to hear first.</span></div>
-<div class="card"><h3>Institutes</h3><p class="price">₹99</p><p class="note">a copy, at least 30 copies.</p><span class="soon">Payment page opens soon. Join the Telegram channel below to hear first.</span></div>
+<div class="card"><h3>All kits bundle</h3><p class="price">₹499</p><span class="soon">Payment page opens soon. Nothing to pay yet. <a href="#free">How you will hear when it opens</a></span></div>
+<div class="card"><h3>Institutes</h3><p class="price">₹99</p><p class="note">a copy, at least 30 copies.</p><span class="soon">Payment page opens soon. Nothing to pay yet. <a href="#free">How you will hear when it opens</a></span></div>
 </div>
 <h2 id="free">Free mini-kit for a Telegram follow</h2><div class="card"><p>Follow the Kalpa exam channel and get the free mini-kit: the full syllabus checklist and a countdown to the official date. One message a day at most, leave any time.<span class="te" lang="te">టెలిగ్రామ్ ఛానెల్‌లో చేరండి, ఉచిత మినీ-కిట్ పొందండి.</span></p><span class="soon">Telegram channel opens soon. The mini-kit is free: no payment, no sign-up form.</span></div>
 </main>
 <footer class="wrap"><p class="note">Kalpa Labs, Hyderabad · Udyam UDYAM-TS-02-0382711. Not an official product of any exam body; dates come only from official sites.
-No pass or rank promises. Works-or-refund within 7 days: if the copy fails or a formula is wrong, we fix it within 48 h or refund in full.</p></footer>
+No pass or rank promises. Works-or-refund within 7 days: if the copy fails or a formula is wrong, we fix it within 48 h or refund in full.
+Help or refund: <a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a> with your payment ID.</p>
+<nav aria-label="Legal"><a href="/legal/">Seller details and grievance officer</a><a href="/refunds/">Refund policy</a><a href="/privacy/">Privacy</a></nav></footer>
 </body></html>

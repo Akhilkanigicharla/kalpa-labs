@@ -85,7 +85,7 @@
     var c = document.getElementById('streak'), s = KT.streak(S.days, day());
     c.textContent = ''; c.className = 'chip' + (s.doneToday ? '' : ' cold');
     c.appendChild(svg('flame'));
-    c.appendChild(document.createTextNode(s.count === 1 ? t('streak_1') : t('streak', { n: s.count })));
+    c.appendChild(document.createTextNode(s.count === 0 ? t('streak_0') : s.count === 1 ? t('streak_1') : t('streak', { n: s.count })));
     c.setAttribute('aria-label', (s.count === 1 ? t('streak_1') : t('streak', { n: s.count })) + (s.doneToday ? '' : '. ' + (s.count ? t('streak_keep') : t('streak_0'))));
   }
   function buildTabs() {
@@ -105,7 +105,7 @@
     el.hidden = false; clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { el.hidden = true; }, undoFn ? 10000 : 3500);
   }
-  function go(v) { view = v; render(); window.scrollTo(0, 0); }
+  function go(v) { view = v; clearTimeout(toastTimer); document.getElementById('toast').hidden = true; render(); window.scrollTo(0, 0); }
   function render() {
     applyLang(); streakChip(); buildTabs();
     app.textContent = ''; app.removeAttribute('aria-busy');
@@ -115,16 +115,19 @@
 
   // ---------- Today: one job, tick what you finished ----------
   function hero() {
-    var c = KT.countdown(kit, day());
-    if (!c) return h('section', { class: 'hero' }, [h('div', {}, [h('b', { text: t('no_date') }), h('p', { text: t('no_date_sub') })])]);
+    var c = KT.countdown(kit, day(), S.target), past = S.target && S.target < day();
+    if (!c) return h('section', { class: 'hero' }, [h('div', { class: 'stack' }, [h('b', { text: past ? t('date_past', { date: fmtDate(S.target) }) : t('no_date') }),
+      h('p', { text: t('no_date_sub') }), h('button', { type: 'button', class: 'btn on-hero', text: t('date_add'), on: { click: dateDialog } })])]);
     if (c.days === 0) return h('section', { class: 'hero' }, [h('div', {}, [h('b', { text: t('exam_today') })])]);
+    var tag = c.own ? ' ' + (officialNext() ? t('own_date') : t('tentative')) : tentative(c.date) ? ' ' + t('tentative') : '';   // a guessed date is tentative too
     return h('section', { class: 'hero', 'aria-label': c.days + ' ' + t('days_left') }, [
       h('span', { class: 'big num', text: String(c.days) }),
-      h('div', {}, [h('b', { text: c.days === 1 ? t('days_left_1') : t('days_left') }), h('p', { text: t('exam_on', { date: fmtDate(c.date) }) + (tentative(c.date) ? ' (tentative)' : '') })])]);
+      h('div', {}, [h('b', { text: c.days === 1 ? t('days_left_1') : t('days_left') }), h('p', { text: t('exam_on', { date: fmtDate(c.date) }) + tag })])]);
   }
   function tentative(d) { return kit.dates.some(function (x) { return x.exam && x.date === d && /tentative/i.test(x.event); }); }
+  function officialNext() { return KT.countdown(kit, day(), ''); }
   function today() {
-    var d = day(), plan = KT.today(kit, S, d), c = KT.countdown(kit, d), out = h('div', {});
+    var d = day(), plan = KT.today(kit, S, d), c = KT.countdown(kit, d, S.target), out = h('div', {});
     out.appendChild(hero());
     if (c && c.finalStretch && c.days > 0) out.appendChild(h('p', { class: 'stretch', role: 'note' }, [svg('alert'), h('span', { text: t('final', { n: c.days }) })]));
     out.appendChild(timerCard(plan));
@@ -204,16 +207,17 @@
     return s;
   }
   function progress() {
-    var subs = KT.subjects(kit, S), all = kit.topics.length, started = subs.reduce(function (a, s) { return a + s.started; }, 0);
-    var pct = all ? Math.round(100 * started / all) : 0, out = h('div', {});
+    var subs = KT.subjects(kit, S), all = kit.topics.length, sum = function (k) { return subs.reduce(function (a, s) { return a + s[k]; }, 0); };
+    var started = sum('started'), done = sum('done'), pct = all ? Math.round(100 * done / all) : 0, out = h('div', {});
     out.appendChild(h('h2', { text: t('prog_title') }));
     out.appendChild(h('div', { class: 'card overall' }, [ring(pct, 96, pct + '% ' + t('prog_overall')),
-      h('div', { class: 'tb' }, [h('b', { text: pct + '% ' + t('prog_overall') }), h('span', { class: 'muted num', text: t('prog_topics', { a: started, b: all }) })])]));
+      h('div', { class: 'tb' }, [h('b', { text: pct + '% ' + t('prog_overall') }),
+        h('span', { class: 'muted num', text: t('prog_started', { p: all ? Math.round(100 * started / all) : 0, a: started, b: all }) })])]));
     out.appendChild(h('p', { class: 'muted small', text: t('prog_hint') }));
     subs.forEach(function (s) {
       var det = h('details', { class: 'subj' });
-      det.appendChild(h('summary', {}, [ring(s.pct, 56, s.pct + '%'), h('span', { class: 'tb' }, [h('b', { text: name(kit.subjects[s.i]) }),
-        h('span', { class: 'muted small num', text: t('prog_topics', { a: s.started, b: s.total }) })]), svg('chev', 'chev')]));
+      det.appendChild(h('summary', {}, [ring(s.pctDone, 56, s.pctDone + '%'), h('span', { class: 'tb' }, [h('b', { text: name(kit.subjects[s.i]) }),
+        h('span', { class: 'muted small num', text: t('prog_sub', { d: s.done, a: s.started, b: s.total }) })]), svg('chev', 'chev')]));
       det.addEventListener('toggle', function () { if (det.open && det.children.length === 1) topicsInto(det, s.i); }, { once: false });
       out.appendChild(det);
     });
@@ -234,8 +238,8 @@
   }
   function refreshSummary(det, sub) {
     var s = KT.subjects(kit, S)[sub], old = det.querySelector('summary .ring');
-    old.parentNode.replaceChild(ring(s.pct, 56, s.pct + '%'), old);
-    det.querySelector('summary .small').textContent = t('prog_topics', { a: s.started, b: s.total });
+    old.parentNode.replaceChild(ring(s.pctDone, 56, s.pctDone + '%'), old);
+    det.querySelector('summary .small').textContent = t('prog_sub', { d: s.done, a: s.started, b: s.total });
   }
 
   // ---------- Mock tests: one button to add, a trend chart, a plain list ----------
@@ -254,8 +258,9 @@
       pts.forEach(function (p) { s.appendChild(sv('circle', { cx: p[0], cy: p[1], r: 4.5, class: dot })); });
     }
     line('acc', 'l2', 'd2'); line('score', 'l1', 'd1');
-    [0, n - 1].filter(function (v, i, a) { return a.indexOf(v) === i; }).forEach(function (i) {
-      var tx = sv('text', { x: x(i), y: H - 6, 'text-anchor': n === 1 ? 'middle' : i ? 'end' : 'start', class: 'ax' }); tx.textContent = fmtDate(rows[i].m.date); s.appendChild(tx);
+    var one = rows[0].m.date === last.m.date;   // all on one day: one label in the middle, not the same date twice
+    (one ? [0] : [0, n - 1]).forEach(function (i) {
+      var tx = sv('text', { x: one ? P.l + iw / 2 : x(i), y: H - 6, 'text-anchor': one ? 'middle' : i ? 'end' : 'start', class: 'ax' }); tx.textContent = fmtDate(rows[i].m.date); s.appendChild(tx);
     });
     var hasAcc = rows.some(function (r) { return r.acc != null; });
     return h('section', { class: 'card chart' }, [h('div', { class: 'h' }, [h('h3', { text: t('chart_title') })]), s,
@@ -337,10 +342,14 @@
       seg([['en', L.en.lang_name, 'en'], ['te', L.te.lang_name, 'te'], ['hi', L.hi.lang_name, 'hi']], S.lang, function (v) { S.lang = v; save(); render(); }, t('set_lang')),
       h('h3', { text: t('set_theme') }),
       seg([['system', t('th_system')], ['light', t('th_light')], ['dark', t('th_dark')]], S.theme, function (v) { S.theme = v; save(); applyTheme(); render(); }, t('set_theme'))]));
+    out.appendChild(h('section', { class: 'card stack' }, [h('h3', { text: t('date_title') }), dateNote(),
+      h('button', { type: 'button', class: 'btn wide', text: S.target ? fmtDate(S.target) + ' · ' + t('date_title') : t('date_add'), on: { click: dateDialog } }),
+      h('h3', { text: t('set_load') }), loadSeg(function () { save(); render(); }), loadFit()]));
+    out.appendChild(reminderCard());
     if (installEvt) out.appendChild(h('button', { type: 'button', class: 'btn primary wide', text: t('install'), on: { click: function () {
       installEvt.prompt(); installEvt.userChoice.then(function () { installEvt = null; render(); }, function () {}); } } }));
     var dl = h('ul', { class: 'dates' });
-    kit.dates.forEach(function (x) { dl.appendChild(h('li', {}, [h('span', { text: name({ en: x.event, te: x.event_te }) }), h('b', { text: fmtDate(x.date) })])); });
+    kit.dates.forEach(function (x) { dl.appendChild(h('li', {}, [h('span', { text: name({ en: x.event, te: x.event_te }) }), h('b', { text: fmtDate(x.date) + (x.end ? ' – ' + fmtDate(x.end) : '') })])); });
     out.appendChild(h('section', { class: 'card stack' }, [h('h3', { text: t('dates_title') }), kit.dates.length ? dl : h('p', { class: 'muted', text: t('dates_none') }),
       h('a', { class: 'btn wide', href: kit.official, target: '_blank', rel: 'noopener noreferrer', text: t('official') })]));
     var file = h('input', { type: 'file', accept: 'application/json,.json', hidden: true, 'aria-label': t('restore') });
@@ -348,18 +357,70 @@
     out.appendChild(h('section', { class: 'card stack' }, [h('h3', { text: t('backup_title') }), h('p', { class: 'muted', text: t('backup_note') }),
       h('button', { type: 'button', class: 'btn wide', text: t('backup'), on: { click: exportFile } }),
       h('button', { type: 'button', class: 'btn wide', text: t('restore'), on: { click: function () { file.click(); } } }), file]));
+    if (kit.contact) out.appendChild(h('section', { class: 'card stack' }, [h('h3', { text: t('help_title') }), h('p', { class: 'muted', text: t('help_note') }), mailLink(kit.contact, 'btn wide')]));
     out.appendChild(h('button', { type: 'button', class: 'btn danger wide', text: t('reset'), on: { click: resetAll } }));
     out.appendChild(h('p', { class: 'foot', text: t('privacy') + ' ' + t('not_official', { body: kit.body }) }));
     out.appendChild(h('p', { class: 'foot', text: 'Kalpa Labs · Udyam UDYAM-TS-02-0382711' }));
     return out;
   }
+  function mailLink(email, cls) {
+    return /^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i.test(email) ? h('a', { class: cls, href: 'mailto:' + email, text: email }) : h('span', { text: email });
+  }
+  // ---------- My exam date, daily load, reminder (audit 4 Dec 2026) ----------
+  function dateNote() {
+    var o = officialNext();
+    return h('p', { class: 'muted', text: o ? t('date_off', { date: fmtDate(o.date) }) : t('date_none') });
+  }
+  function dateField(cur) {
+    var o = officialNext();
+    return field('target', t('date_title'), 'date', { value: cur || (o ? o.date : ''), min: day(), max: KT.addDays(day(), 3 * 366) });
+  }
+  function setTarget(v) {   // the official date itself is not stored: if the board moves it, the app follows
+    var o = officialNext();
+    S.target = v && !(o && o.date === v) ? v : '';
+  }
+  function dateDialog() {
+    var f = dateField(S.target);
+    var body = [dateNote(), f.el];
+    if (S.target) body.push(h('button', { type: 'button', class: 'btn wide', text: t('date_clear'), on: { click: function () { S.target = ''; save(); dlg.close(); render(); toast(t('date_saved')); } } }));
+    openDialog(t('date_title'), body, t('date_save'), 'primary', function () {
+      var v = KT.checkTarget(f.inp.value.trim(), day());
+      if (v === null) { f.inp.setAttribute('aria-invalid', 'true'); document.getElementById('f-target-e').textContent = t('err_target'); f.inp.focus(); return false; }
+      setTarget(v); save(); render(); toast(t('date_saved')); return true;
+    }, f.inp);
+  }
+  function loadSeg(after) {
+    return seg(KT.LOADS.map(function (l) { return [l, t('load_' + l)]; }), S.load, function (v) { S.load = v; after(); }, t('set_load'));
+  }
+  function loadFit() {   // plain words for the pace: the load's number, or the higher one the exam date needs
+    var n = KT.perDay(kit, S, day()), base = KT.loadBase(kit, S.load);
+    return h('p', { class: 'muted small', text: n > base ? t('load_fit', { n: n }) : t('load_sub', { n: base }) });
+  }
+  function reminderCard() {
+    var f = field('remind', t('rem_time'), 'time', { value: S.remind || '07:00', step: 60 });
+    return h('section', { class: 'card stack' }, [h('h3', {}, [svg('bell', 'h-ic'), t('rem_title')]), h('p', { class: 'muted', text: t('rem_note') }), f.el,
+      h('button', { type: 'button', class: 'btn primary wide', text: t('rem_btn'), on: { click: function () {
+        var tm = f.inp.value.trim().slice(0, 5), ex = name({ en: kit.short, te: kit.name_te });
+        var r = KT.reminderIcs(kit, S, { time: tm, today: day(), now: Date.now(), title: t('rem_ev', { exam: ex }), body: t('rem_ev_body'), examTitle: t('rem_exam', { exam: ex }) });
+        if (!r.ok) { f.inp.setAttribute('aria-invalid', 'true'); document.getElementById('f-remind-e').textContent = t('rem_bad'); return; }
+        f.inp.setAttribute('aria-invalid', 'false'); document.getElementById('f-remind-e').textContent = '';
+        S.remind = tm; save();
+        download(new Blob([r.text], { type: 'text/calendar;charset=utf-8' }), 'kalpa-' + kit.id + '-study-reminder.ics');
+        toast(t('rem_done'));
+      } } })]);
+  }
+  function download(blob, fname) {
+    var url = URL.createObjectURL(blob), a = h('a', { href: url, download: fname });
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  }
+
   // ---------- How to use (A369): manual.json = 03-kits/manual/content.json (app sections only), cached for offline ----------
   var MAN = null, manFailed = false;
   function rich(str) {   // "{{key}}" = an app button name, "[[text]]" = a word on another app's screen; both shown bold
     var out = [], re = /\{\{(\w+)\}\}|\[\[([^\]]+)\]\]/g, last = 0, m;
     while ((m = re.exec(str))) {
       if (m.index > last) out.push(str.slice(last, m.index));
-      out.push(h('b', { class: 'ui', text: m[1] ? t(m[1]) : m[2] }));
+      out.push(m[2] && m[2].indexOf('mailto:') === 0 ? mailLink(m[2].slice(7), 'ui') : h('b', { class: 'ui', text: m[1] ? t(m[1]) : m[2] }));
       last = re.lastIndex;
     }
     if (last < str.length) out.push(str.slice(last));
@@ -404,9 +465,7 @@
 
   function exportFile() {
     try {
-      var blob = new Blob([KT.exportState(S)], { type: 'application/json' }), url = URL.createObjectURL(blob);
-      var a = h('a', { href: url, download: 'kalpa-' + kit.id + '-backup-' + day() + '.json' });
-      document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      download(new Blob([KT.exportState(S)], { type: 'application/json' }), 'kalpa-' + kit.id + '-backup-' + day() + '.json');
       toast(t('saved_file'));
     } catch (e) { toast(t('load_err')); }
   }
@@ -442,28 +501,73 @@
     (focusEl || no).focus();
   }
 
-  // ---------- first run: 3 steps, every choice has a default ----------
+  // ---------- first run: 4 steps, one choice each, every choice has a default ----------
+  // 1 language (TS/AP kits open in Telugu) · 2 exam date · 3 start where you are · 4 daily load
+  var W = { done: {}, some: false, date: null };
   function welcome(step) {
     var old = document.querySelector('.welcome'); if (old) old.remove();
-    var steps = h('div', { class: 'steps', 'aria-hidden': 'true' }, [1, 2, 3].map(function (n) { return h('i', { class: n <= step ? 'on' : '' }); }));
-    var body = [steps, h('p', { class: 'small', text: t('w_step', { a: step, b: 3 }) })];
-    if (step === 1) body.push(svg('today', 'w-art'), h('h1', { text: t('w1_title', { exam: kit.short }) }), h('p', { text: t('w1_body') }));
-    if (step === 2) {
-      body.push(h('h1', { text: t('w2_title') }));
+    var N = 4, steps = h('div', { class: 'steps', 'aria-hidden': 'true' }, [1, 2, 3, 4].map(function (n) { return h('i', { class: n <= step ? 'on' : '' }); }));
+    var body = [steps, h('p', { class: 'small', text: t('w_step', { a: step, b: N }) })], check = null;
+    if (step === 1) {
+      body.push(h('h1', { text: t('w1_title', { exam: kit.short }) }), h('p', { text: t('w1_body') }), h('h2', { class: 'w-h', text: t('w2_title') }));
       body.push(h('div', { class: 'langs', role: 'group', 'aria-label': t('w2_title') }, ['en', 'te', 'hi'].map(function (l) {
-        return h('button', { type: 'button', lang: l, 'aria-pressed': String(S.lang === l), text: L[l].lang_name, on: { click: function () { S.lang = l; applyLang(); welcome(2); } } });
+        return h('button', { type: 'button', lang: l, 'aria-pressed': String(S.lang === l), text: L[l].lang_name, on: { click: function () { S.lang = l; applyLang(); welcome(1); } } });
       })));
       body.push(h('p', { class: 'small', text: t('w2_body') }));
     }
-    if (step === 3) body.push(svg('check', 'w-art'), h('h1', { text: t('w3_title') }), h('p', { text: t('w3_body') }));
-    var next = h('button', { type: 'button', class: 'btn primary wide', text: step < 3 ? t('next') : t('start'), on: { click: function () {
-      if (step < 3) return welcome(step + 1);
+    if (step === 2) {
+      if (W.date === null) W.date = S.target;
+      var f = dateField(W.date);
+      body.push(svg('today', 'w-art'), h('h1', { text: t('w_date_title') }), dateNote(), f.el, h('p', { class: 'small', text: t('w_date_body') }));
+      check = function () {
+        var v = KT.checkTarget(f.inp.value.trim(), day());
+        if (v === null) { f.inp.setAttribute('aria-invalid', 'true'); document.getElementById('f-target-e').textContent = t('err_target'); f.inp.focus(); return false; }
+        W.date = v; setTarget(v); return true;
+      };
+    }
+    if (step === 3) body.push.apply(body, whereStep());
+    if (step === 4) body.push(h('h1', { text: t('w_load_title') }), loadSeg(function () { welcome(4); }), loadFit(),
+      h('p', { class: 'small', text: t('w3_title') + '. ' + t('w3_body') }));
+    var next = h('button', { type: 'button', class: 'btn primary wide', text: step < N ? t('next') : t('start'), on: { click: function () {
+      if (check && !check()) return;
+      if (step < N) return welcome(step + 1);
+      KT.startWhere(kit, S, W.some ? Object.keys(W.done) : [], day());
       S.welcomed = true; save(); document.querySelector('.welcome').remove(); render(); app.focus();
     } } });
     var actions = step > 1 ? h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', text: t('back'), on: { click: function () { welcome(step - 1); } } }), next]) : next;
     body.push(actions);
     var w = h('section', { class: 'welcome', role: 'dialog', 'aria-modal': 'true', 'aria-label': t('app') }, [h('div', { class: 'w-in' }, body)]);
     document.body.appendChild(w); w.setAttribute('tabindex', '-1'); w.focus({ preventScroll: true });
+  }
+  // Step 3: "I'm starting fresh" (default) or tick whole subjects / single topics already finished.
+  function whereStep() {
+    var out = [h('h1', { text: t('w_where_title') }), h('p', { text: t('w_where_body') }),
+      h('div', { class: 'langs', role: 'group', 'aria-label': t('w_where_title') }, [[false, 'w_fresh'], [true, 'w_some']].map(function (o) {
+        return h('button', { type: 'button', 'aria-pressed': String(W.some === o[0]), text: t(o[1]), on: { click: function () { W.some = o[0]; welcome(3); } } });
+      }))];
+    if (!W.some) return out;
+    var count = h('p', { class: 'small num', role: 'status' });
+    function recount() { count.textContent = t('w_ticked', { n: Object.keys(W.done).length }); }
+    var list = h('div', { class: 'stack' });
+    kit.subjects.forEach(function (sub, i) {
+      var ts = kit.topics.filter(function (x) { return x.sub === i; }), all = function () { return ts.every(function (x) { return W.done[x.id]; }); };
+      var boxes = [], sid = 'ws-' + i;
+      var sb = h('input', { type: 'checkbox', id: sid, class: 'cb' });
+      function sync() { var n = ts.filter(function (x) { return W.done[x.id]; }).length; sb.checked = n === ts.length; sb.indeterminate = n > 0 && n < ts.length; recount(); }
+      sb.addEventListener('change', function () { ts.forEach(function (x, k) { if (sb.checked) W.done[x.id] = 1; else delete W.done[x.id]; boxes[k].checked = sb.checked; }); sync(); });
+      var det = h('details', { class: 'w-sub' }, [h('summary', {}, [h('span', { text: t('w_pick') }), svg('chev', 'chev')])]);
+      ts.forEach(function (x) {
+        var id = 'wt-' + x.id, cb = h('input', { type: 'checkbox', id: id, class: 'cb', checked: !!W.done[x.id] });
+        cb.addEventListener('change', function () { if (cb.checked) W.done[x.id] = 1; else delete W.done[x.id]; sync(); });
+        boxes.push(cb); det.appendChild(h('label', { class: 'w-row', for: id }, [cb, h('span', { text: name(x) })]));
+      });
+      list.appendChild(h('div', { class: 'card w-card' }, [h('label', { class: 'w-row w-subj', for: sid }, [sb, h('span', { class: 'tb' }, [h('b', { text: name(sub) }),
+        h('span', { class: 'muted small num', text: t('sub_count', { n: ts.length }) })])]), det]));
+      sync();
+    });
+    recount();
+    out.push(list, count);
+    return out;
   }
 
   // ---------- start: skeleton is in the HTML until both files arrive ----------

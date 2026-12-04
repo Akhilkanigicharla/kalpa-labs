@@ -6,16 +6,42 @@
     "TRADINGAGENTS_NO_UPDATE_CHECK": "1",
     "HEADROOM_TELEMETRY": "off"
   },
-  "enabledMcpjsonServers": ["playwright"],
+  "enabledMcpjsonServers": [
+    "playwright"
+  ],
   "enableAllProjectMcpServers": false,
   "permissions": {
-    "deny": ["Read(./**/.env)", "Read(./**/.env.*)", "Read(./**/*.pem)", "Read(./**/*.key)",
-             "Bash(sudo:*)", "Bash(ssh:*)", "Bash(chmod 777:*)",
-             "Read(~/.config/google-chrome/**)", "Read(~/.config/chromium/**)", "Read(~/.config/BraveSoftware/**)",
-             "Read(~/.config/microsoft-edge/**)", "Read(~/.mozilla/**)",
-             "Read(~/Library/Application Support/Google/Chrome/**)", "Read(~/Library/Application Support/Firefox/**)",
-             "Edit(~/.config/google-chrome/**)", "Edit(~/.config/chromium/**)", "Edit(~/.mozilla/**)",
-             "mcp__claude-in-chrome"]
+    "deny": [
+      "Read(./**/.env)",
+      "Read(./**/.env.*)",
+      "Read(./**/*.pem)",
+      "Read(./**/*.key)",
+      "Bash(sudo:*)",
+      "Bash(ssh:*)",
+      "Bash(chmod 777:*)",
+      "Read(~/.config/google-chrome/**)",
+      "Read(~/.config/chromium/**)",
+      "Read(~/.config/BraveSoftware/**)",
+      "Read(~/.config/microsoft-edge/**)",
+      "Read(~/.mozilla/**)",
+      "Read(~/Library/Application Support/Google/Chrome/**)",
+      "Read(~/Library/Application Support/Firefox/**)",
+      "Edit(~/.config/google-chrome/**)",
+      "Edit(~/.config/chromium/**)",
+      "Edit(~/.mozilla/**)",
+      "mcp__claude-in-chrome",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git push --force-with-lease:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(git clean -f:*)",
+      "Bash(git clean -fd:*)",
+      "Bash(git checkout -- .)",
+      "Bash(rm -rf /:*)",
+      "Bash(rm -rf ~:*)",
+      "Bash(rm -rf .:*)",
+      "Bash(rm -rf *:*)"
+    ]
   },
   "hooks": {
     "SessionStart": [
@@ -25,6 +51,18 @@
             "type": "command",
             "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/toolkit-status.sh\"",
             "timeout": 20
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/check-edit.py\"",
+            "timeout": 25
           }
         ]
       }

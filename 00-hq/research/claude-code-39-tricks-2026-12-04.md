@@ -23,4 +23,4 @@ The transcript couldn't be read from the cloud box: YouTube blocks it, and Firec
 | Verification points (tests, builds, screenshots) | Already rule 5 and rule 6 (153 checks, quality workflow on every push). |
 | CI autofix / merge-when-ready | Not used. We push to main after local tests; quality.yml is the backstop. |
 | Orchestrator + threads (Claude Code Projects beta) | Our nearest match is the 300-agent runner plus TEAM.md lanes. |
-| Trim CLAUDE.md, drop emphatic "IMPORTANT/NEVER" lines, run the prompt audit | CLAUDE.md holds Akhil's own rules, so it wasn't trimmed without his yes. |
+| Trim CLAUDE.md, drop emphatic "IMPORTANT/NEVER" lines, run the prompt audit | Checked 4 Dec: CLAUDE.md has 0 all-caps IMPORTANT/NEVER/MUST/ALWAYS lines, so there is nothing to trim. |

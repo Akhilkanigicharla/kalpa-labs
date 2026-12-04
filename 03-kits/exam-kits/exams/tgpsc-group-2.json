@@ -243,11 +243,19 @@
     "lang": "te"
    },
    {
-    "subject": "All 4 papers (Telangana govt, free TV + app)",
-    "title": "T-SAT Nipuna / Vidya",
-    "url": "https://tsat.tv",
+    "subject": "All 4 papers (Telangana govt channel, free)",
+    "title": "T-SAT Network",
+    "url": "https://www.youtube.com/@TSATNetwork",
+    "lang": "te"
+   },
+   {
+    "subject": "Daily current affairs, Paper I (Telugu)",
+    "title": "Hareesh The Best Academy",
+    "url": "https://www.youtube.com/@HAREESHTHEBESTACADEMY",
     "lang": "te"
    }
   ]
- }
+ },
+ "target_pct": 63,
+ "target_note": "Target: 380 of 600 (63%, about 95 per paper). Above every pre-result cut-off estimate (335-365); topper scored 447."
 }

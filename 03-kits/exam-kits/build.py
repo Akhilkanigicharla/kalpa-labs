@@ -140,6 +140,32 @@ def build(exam, out, pinned=None):
             mk.cell(row=r, column=c).fill = INPUT; mk.cell(row=r, column=c).border = BOX
         mk.cell(row=r, column=1).number_format = "dd-mmm-yyyy"
         mk.cell(row=r, column=5, value=f'=IF(OR(C{r}="",N(D{r})=0),"",ROUND(C{r}/D{r}*100,1))').border = BOX
+    if exam.get("target_pct"):  # red below the target score, green at or above it
+        tp, er = exam["target_pct"], f"E5:E{4 + MOCK_ROWS}"
+        mk["A3"] = exam.get("target_note", f"Target: {tp}% in every mock."); mk["A3"].font = Font(bold=True, color=HERO)
+        mk["A3"].alignment = Alignment(wrap_text=True, vertical="top"); mk.merge_cells("A3:E3"); mk.row_dimensions[3].height = 30
+        mk.conditional_formatting.add(er, FormulaRule(formula=[f'AND(ISNUMBER(E5),E5<{tp})'], font=Font(color=BAD, bold=True)))
+        mk.conditional_formatting.add(er, FormulaRule(formula=[f'AND(ISNUMBER(E5),E5>={tp})'], font=Font(color=OK, bold=True)))
+
+    # Mistake Notebook: every wrong answer is retried on day 1, 3 and 7 until you get it right
+    mi = wb.create_sheet("Mistakes")
+    head(mi, "Mistake notebook" + (" · తప్పుల పుస్తకం" if te else ""),
+         "Every wrong answer goes here. Retry it WITHOUT looking on the 3 dates shown. Red = a retry is due. Type Yes when you get it right.", 9)
+    cols(mi, 4, ["Date", "Topic", "What I got wrong (short)", "Right answer, in my own words", "Why I got it wrong", "Retry 1", "Retry 2", "Retry 3", "Got it now?"],
+         [13, 34, 40, 40, 22, 11, 11, 11, 11])
+    tdv = DataValidation(type="list", formula1=f"Syllabus!$C${first}:$C${last}", allow_blank=True); mi.add_data_validation(tdv)
+    why = DataValidation(type="list", formula1='"Did not know,Forgot,Misread question,Silly slip,Ran out of time"', allow_blank=True); mi.add_data_validation(why)
+    yes = DataValidation(type="list", formula1='"Yes,No"', allow_blank=True); mi.add_data_validation(yes)
+    for r in range(5, 5 + LOG_ROWS):
+        for c in range(1, 10):
+            mi.cell(row=r, column=c).border = BOX
+            if c not in (6, 7, 8):
+                mi.cell(row=r, column=c).fill = INPUT
+        mi.cell(row=r, column=1).number_format = "dd-mmm-yyyy"
+        for c, d in ((6, 1), (7, 3), (8, 7)):
+            mi.cell(row=r, column=c, value=f'=IF(A{r}="","",A{r}+{d})').number_format = "dd-mmm"
+        tdv.add(f"B{r}"); why.add(f"E{r}"); yes.add(f"I{r}")
+    mi.conditional_formatting.add(f"A5:I{4 + LOG_ROWS}", FormulaRule(formula=[f'AND($A5<>"",$I5<>"Yes",$F5<={T})'], font=Font(color=BAD, bold=True)))
 
     # Dates & alerts
     dt_ = wb.create_sheet("Dates")

@@ -66,8 +66,16 @@ with tempfile.TemporaryDirectory() as tmp:
                     if isinstance(c.value, str) and c.value.startswith("="):
                         for fn in re.findall(r"([A-Z]+)\(", c.value):
                             check(fn in PORTABLE, f"{eid}: non-portable {fn} in {ws.title}!{c.coordinate}")
-        for name in ("Resources", "Exam day", "Mind"):
+        for name in ("Resources", "Exam day", "Mind", "Mistakes"):
             check(name in wb.sheetnames, f"{eid}: sheet {name} missing")
+        # Mistake Notebook: retries on day 1, 3, 7 and a topic list from Syllabus
+        mi = wb["Mistakes"]
+        check(mi["F5"].value == '=IF(A5="","",A5+1)' and mi["H5"].value == '=IF(A5="","",A5+7)', f"{eid}: Mistakes retry formulas wrong: {mi['F5'].value}")
+        check(any("Syllabus!$C$" in (dv.formula1 or "") for dv in mi.data_validations.dataValidation), f"{eid}: Mistakes topic dropdown should come from Syllabus")
+        # target score: every kit with target_pct colours the Mocks % column
+        if e.get("target_pct"):
+            rules = [r for cf in wb["Mocks"].conditional_formatting for r in cf.rules]
+            check(any(str(e["target_pct"]) in "".join(r.formula) for r in rules), f"{eid}: Mocks should colour against target {e['target_pct']}%")
         if res:
             first_topic = rows[0][2]
             h5 = str(wb["Syllabus"]["H5"].value or "")

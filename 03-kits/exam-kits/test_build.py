@@ -157,17 +157,19 @@ with tempfile.TemporaryDirectory() as tmp:
             check(str(ws["D16"].value or "") == "" and "R1:" in str(ws["D11"].value), "7 days: 1-3-7 revision references")
         if days == 30:
             sy, top = wb["Syllabus"], {}
-            for r in range(5, 5 + 65):
-                top[sy[f"B{r}"].value] = r
-            sy[f"C{top['Verbal aptitude']}"] = "Done"                                  # strongest weight, now done → drops
+            r = 5
+            while sy[f"B{r}"].value:
+                top[sy[f"B{r}"].value] = r; r += 1
+            ga = [n for n in top if n.split(':')[0] in ('Verbal aptitude', 'Quantitative aptitude', 'Analytical aptitude', 'Spatial aptitude')]
+            sy[f"C{top[ga[0]]}"] = "Done"                                              # strongest weight, now done → drops
             sy[f"I{top['Turing machines and undecidability']}"] = 1                   # low confidence → above its peers
             m = find(ws, "Score %").row + 1
             ws[f"C{m}"], ws[f"D{m}"], ws[f"F{m}"], ws[f"G{m}"] = 60, 100, 50, 40
             src = pathlib.Path(tmp) / "g30pro-filled.xlsx"; wb.save(src)
             v = recalc(src, tmp)["Final Stretch"]
-            rank = [v.cell(row=r, column=14).value for r in range(9, 9 + 65)]
+            rank = [v.cell(row=r, column=14).value for r in range(9, 9 + len(top))]
             check(v["B5"].value == 30, f"GATE 30 days: days left {v['B5'].value}")
-            check(rank[0] == "Quantitative aptitude" and rank[-1] == "Verbal aptitude", f"GATE weak-first rank: {rank[:2]} … {rank[-1]}")
+            check(rank[-1] == ga[0] and len(set(rank)) == len(top), f"GATE weak-first rank: done topic must drop to last: {rank[:2]} … {rank[-1]}")
             check(rank.index("Turing machines and undecidability") < rank.index("Regular expressions and finite automata"), "confidence 1 should rank higher")
             check(v["B6"].value and v["B6"].value == v["C9"].value, f"today's plan {v['B6'].value!r}")
             check(v[f"E{m}"].value == 60 and v[f"H{m}"].value == 80, f"mock % / accuracy {v[f'E{m}'].value} {v[f'H{m}'].value}")

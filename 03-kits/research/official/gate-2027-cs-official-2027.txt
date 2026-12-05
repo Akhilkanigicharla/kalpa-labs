@@ -1,0 +1,464 @@
+Source: GATE 2027 official documents of the Organizing Institute, IIT Madras (official website https://gate2027.iitm.ac.in). GATE documents carry no notification number.
+(1) GATE 2027 Information Brochure, "Revised version, Date: 17th October 2026", 143 pages: https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf (linked from https://gate2027.iitm.ac.in/download). PDF sha256: 431bb1d9f98b05323b1285aeb281d94471e7a6584db68220e9b31543b4f0522c
+(2) CS Computer Science and Information Technology syllabus, GATE 2027 (PDF created 6 Jul 2026): https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/CS_GATE2027_Syllabus.pdf (linked from https://gate2027.iitm.ac.in/exam_papers_and_syllabus). PDF sha256: 81b23f40417bc1c2069782db7ad5ea0182175c9acb4766ebfdeefbe071a70bc0
+(3) GA General Aptitude syllabus, GATE 2027 (PDF created 6 Jul 2026): https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/GA_GATE2027_Syllabus.pdf (same listing page). PDF sha256: 3708769a165e5019d4fa0d2af95786dee8fbf239976d7d403d810bd54b9d7603
+(4) Official page https://gate2027.iitm.ac.in/important_dates (HTML, read 2026-12-05).
+Downloaded 2026-12-05. The brochure's own Appendix copies of the CS and GA syllabus were compared with PDFs (2) and (3): same words. An older brochure (27 Aug 2026) is still at /static/doc/IB/GATE2027-IB.pdf; its pattern and marking text is the same.
+Negative marking and mode, as the brochure states them: Computer Based Test (CBT), in English; a wrong MCQ answer loses 1/3 mark (1-mark question) or 2/3 mark (2-mark question); no negative marking for MSQ and NAT questions; no partial marking.
+Text below is pdftotext -layout output of the named parts, unedited except for trailing spaces and blank lines; part (4) is the page text with HTML tags removed. Lines starting with "=====" are ours.
+
+===== (1) Information Brochure, section 2: Highlights of GATE 2027 (PDF pages 2-3) =====
+
+                                 2. Highlights of GATE 2027
+•   Indian Institute of Technology Madras (IITM) is the Organizing Institute (OI) for GATE 2027. The
+    official website of GATE 2027 is https://gate2027.iitm.ac.in.
+•   GATE 2027 will be conducted for 30 test papers as Computer Based Test (CBT).
+•   Syllabus of GATE 2027 test papers has been revised. Candidates are advised to check the syllabus.
+•   A new test paper on Robotics & Automation (RA) has been introduced in GATE 2027. Candidates
+    must note that Textile Engineering & Fibre Science (TF) paper will be a part of XE sectional paper
+    (i.e., XE9: Textile Engineering & Fibre Science) from GATE 2027.
+•   Please note the changes in paper codes for sectional papers XE, XH, XL from GATE 2027.
+•   GATE 2027 test papers will be in English.
+•   The types of questions include Multiple Choice Questions (MCQs), Multiple Select Questions
+    (MSQs), and Numerical Answer Type (NAT) questions. In MCQs, only one out of four options is correct.
+    In MSQs, one or more than one out of four options is/are correct; and for NAT questions, the numerical
+    answer must be keyed in using a virtual keypad.
+•   The candidates must use only the on-screen virtual calculator provided for their calculations.
+•   Candidates are allowed to appear for one or two test papers only. The two test paper combinations
+    must be chosen from the given list of combinations of test papers.
+•   Examination for some test papers may be held in multiple sessions. However, a candidate will be
+    required to appear for the examination in only one of the sessions of the test paper on the date and
+    time specified on the Admit Card.
+•   A candidate who is currently studying in the 3 rd or higher years of any undergraduate degree
+    program OR has already completed any UGC/AICTE approved degree program in
+    Engineering/Technology/Architecture/Science/Commerce/Arts/Humanities is eligible to
+    appear for GATE 2027 examination.
+•   A candidate who is currently studying in the 5th/6th/7th semester or higher semester OR has already
+    completed M.B.B.S./B.D.S./B.V.Sc./B.Sc. (Agriculture, Horticulture, Forestry) degree is also
+    eligible to appear for GATE 2027 examination.
+•   There is NO age limit to appear for GATE 2027.
+•   Applications will be accepted only through the GATE 2027 Online Application Processing System
+    (GOAPS), which can be accessed from the GATE 2027 official website.
+•   Applicants are required to provide live facial details during registration process.
+•   It is recommended to register in DigiLocker (verified) to have a smooth process during application
+    registration and at the exam centres. However, candidates have an option to register through
+    unverified DigiLocker account, in which case GATE may request additional documents during
+    application scrutiny. Also, the original documents of the same need to be produced at the
+    examination venue.
+•   Dates* for ONLINE Registration:
+                                                                       August 27, 2026
+                                      Portal opening
+                                                                       September 2, 2026
+              Regular Period
+                                                                       September 27, 2026
+                                      Portal closing
+                                                                       October 5, 2026
+                                                                       October 5, 2026
+              Extended Period         Portal closing with late fee
+                                                                       October 12, 2026
+                                      October 15 2026, 10:30AM
+              Special Window
+                                      to
+              (with late fee)         October 16 2026, 10:29AM
+•   GATE 2027 will be held at several centres spread across 300+ cities in India.
+                                                                                                    Page | 2
+GATE 2027                                                            IIT Madras | Organizing Institute
+
+•     GATE 2027 Examination dates* are February 6, 7, 13, 14, 20 & 21, 2027. The exam will be held
+      in two sessions on these dates – forenoon and afternoon.
+•     GATE 2027 score will remain valid for THREE years from the date of announcement of results.
+•     Code of conduct for GATE 2027 should be adhered to (Appendix C).
+*
+ Dates are liable to change.
+
+===== (1) Information Brochure, section 3: Important Dates (PDF page 3) =====
+
+                                      3. Important Dates*
+
+                                                                     August 14, 2026
+    GATE Online Application Processing System (GOAPS) opens          August 27, 2026
+                                                                     September 2, 2026
+                                                                     September 21, 2026
+    GATE Online Application Processing System (regular) closes       September 27, 2026
+                                                                     October 5, 2026
+                                                                     September 30, 2026
+    End of extended period for GOAPS (with late fee)                 October 5, 2026
+                                                                     October 12, 2026
+                                                                     October 15 2026, 10:30AM
+    Special Window for Registration (with late fee)                  to
+                                                                     October 16 2026, 10:29AM
+    Opening Date of GATE 2027 Application rectification
+                                                                     14th October 2026
+    (Scrutiny Defects)
+    Closing Date of GATE 2027 Application rectification              21st October 2026
+    (Scrutiny Defects)                                               31st October 2026
+    Date of GATE 2027 Application Data correction window
+                                                                     TBA
+    (Candidate Request with fee)
+    Notification of Exam cities to the Candidates                    January 04, 2027
+
+    Admit Cards download                                             To be Announced (TBA)
+
+                                                                     February 06, 2027 (Saturday)
+    GATE 2027 Examination Dates
+                                                                     February 07, 2027 (Sunday)
+                                                                     February 13, 2027 (Saturday)
+    Sessions
+                                                                     February 14, 2027 (Sunday)
+         Forenoon: 9:30 AM to 12:30 PM
+                                                                     February 20, 2027 (Saturday)
+        Afternoon: 2:30 PM to 5:30 PM
+                                                                     February 21, 2027 (Sunday)
+
+    Announcement of results in the GATE Online Application
+                                                                     March 19, 2027
+
+===== (1) Information Brochure, section 4: Pattern of Examination (PDF page 4) =====
+
+                               4. Pattern of Examination
+Particulars                            Details
+Mode of examination                    Computer Based Test (CBT)
+
+Language of examination                English
+
+Duration                               3 hours*
+Number of papers (subjects)            30 test papers
+
+Sections                               General Aptitude (GA) + Candidate’s Selected Subject(s)
+                                       Multiple Choice Question (MCQ)
+Types of questions                     Multiple Select Question (MSQ)
+                                       Numerical Answer Type (NAT)
+                                       Recall
+                                       Comprehension
+Test of abilities
+                                       Application
+                                       Analysis and Synthesis
+
+Number of questions                    10 (General Aptitude) + 55 (Subject) = 65 Questions
+
+                                       General Aptitude: 15 marks
+Distribution of marks in all papers    Engineering Mathematics$: 13 marks
+except AR, CY, DA, EY, GE, GG,
+MA, PH, RA, ST, XH, and XL             Subject Questions: 72 marks
+                                       Total: 100 marks
+
+Distribution of marks in papers AR,
+                                       General Aptitude: 15 marks; Subject Questions: 85 marks;
+CY, DA, EY, GE, GG, MA, PH, RA,
+                                       Total: 100 marks
+ST, XH, and XL
+
+Marking scheme                         Questions carry either 1 mark or 2 marks each
+
+                                       For a wrong answer to an MCQ, there will be negative
+                                       marking.
+                                       For a 1-mark MCQ, 1/3 will be deducted for a wrong
+                                       answer. Likewise, for a 2-mark MCQ, 2/3 will be deducted
+    Negative marking                   for a wrong answer.
+                                       There is no negative marking for wrong answers to MSQ
+                                       and NAT questions.
+                                       There is no partial marking for any question.
+
+*PwD candidates are eligible for compensatory time of 20 minutes per hour as per the guidelines F.
+No. P-13013/75/2023-Policy-DD-III dated August 01, 2025 of Ministry of Social Justice &
+Empowerment. Following the same guidelines, the candidates will have to submit additional
+documents. Please refer to Appendix B for more details.
+$
+XE includes an Engineering Mathematics section XE0 of 15 marks.
+
+===== (1) Information Brochure, section 7 to 7.3.1: Examination Related Information (PDF pages 22-24) =====
+
+             7. GATE 2027 Examination Related Information
+GATE 2027 examination will be conducted for 30 test papers as listed in Table 3. A candidate can
+appear for one or two (as per tentative combinations given in Table 4) of the 30 test papers. The
+examination for all the test papers will be in Computer Based Test (CBT) mode where the candidates
+will be shown the questions on a computer screen.
+A virtual scientific calculator will be available on the computer screen. Calculators, mobile phones,
+bluetooth devices, electronic/communication devices, wallets, books, papers, loose sheets, data or
+handbooks, tables, pen or pencil boxes/pouches, analog/digital/smart watches are strictly prohibited in
+the exam halls and candidates found in possession of such devices will be disqualified regardless of
+whether they use them or not. Moreover, if a candidate is found to be involved in malpractice, the
+GATE committee reserves the rights to ban the candidate from appearing in GATE for the next
+3 years. GATE 2027 will not be responsible for safeguarding the candidates’ personal belongings. Code
+of conduct for GATE 2027 is given in Appendix C.
+Scribble pads will be provided to the candidates for rough work. Candidates must write their name and
+registration number on the scribble pads before using it. A candidate can possess only one scribble pad
+at any point of time. Before taking the second scribble pad, the first scribble pad MUST be returned to
+the invigilator. At the end of the examination, candidates must return scribble pads to the invigilator
+before leaving the hall.
+Syllabus for the test papers, previous years GATE question papers, and mock examination links together
+with the virtual scientific calculator will be accessible through GATE 2027 official website. It is to be
+noted that the syllabi for most of the test papers have been revised for GATE 2027.
+
+7.1 Examination Duration
+All test papers of GATE 2027 will be of three hours duration (a maximum of four hours in case of
+candidates availing compensatory time). After the examination duration has elapsed, the examination
+will terminate automatically.
+Candidates will be permitted to occupy their allotted seats 40 minutes before the scheduled start of the
+examination. Candidates can login and start reading the instructions 20 minutes before the start of
+examination. A candidate will NOT be permitted to login after 15 minutes from the scheduled start of
+the examination. Candidates will NOT be permitted to leave the examination hall before the scheduled
+end of the examination.
+
+7.2 Details of GATE 2027 Question Papers
+7.2.1 Types of Questions
+GATE 2027 test papers contain questions of three types: Multiple Choice Questions (MCQs); Multiple
+Select Questions (MSQs); and Numerical Answer Type (NAT) questions.
+Multiple Choice Question (MCQ) carries 1 or 2 marks each. Each MCQ will have choice of four answers,
+out of which only ONE choice is correct.
+Negative Marking for Wrong Answers: For a wrong answer chosen in a MCQ, there will be negative
+marking. For a 1-mark MCQ, 1/3 of a mark will be deducted for a wrong answer. Likewise, for 2-mark
+MCQ, 2/3 of a mark will be deducted for a wrong answer.
+Example of MCQ
+Which Institute is organizing GATE 2027?
+(A) IIT Bombay (B) IIT Kanpur (C) IIT Madras (D) IIT Kharagpur
+Here, the correct answer is (C) only. Candidate will get full marks only if this answer is selected. The
+candidates will be given NEGATIVE marks for choosing any other option as their answer.
+
+                                                                                                Page | 22
+GATE 2027                                                               IIT Madras | Organizing Institute
+
+Multiple Select Question (MSQ) carries 1 or 2 marks each. Each MSQ will have choice of four answers,
+out of which ONE or MORE than ONE choice(s) is/are correct.
+Note: There is NO negative marking for a wrong answer in MSQ. However, there is NO partial mark
+for choosing partially correct combinations of choices or any single wrong choice.
+Example of MSQ
+Which of the following is/are the Prime factor(s) of 96?
+(A) 2          (B) 3          (C) 6          (D) 15
+Here, the correct answer(s) is/are the combination of (A) and (B). Candidates will get full marks if and
+only if this combination is selected. There are NO partial marks in this type of question. The candidates
+will NOT get any marks for choosing any other option(s) as their answer.
+Numerical Answer Type (NAT) questions carry 1 or 2 marks each. For NAT questions, the answer is a
+signed real number, which must be entered by the candidate using the virtual numeric keypad on the
+monitor (keyboard of the computer will be disabled). No choices will be shown for these types of
+questions. The answer can be a number such as 10 or -10 (an integer only). The answer may be in decimals
+as well, for example, 10.1 (one decimal) or 10.01 (two decimals) or -10.001 (three decimals). The stem or
+main body of the NAT question will indicate the number of decimal places that must be specified in the
+answer. Candidates are advised to round-oﬀ only at the end of the calculation and not at
+intermediate stages of the calculation.
+Note: There is NO negative marking for a wrong answer in NAT questions. Also, there is NO partial
+marking in NAT questions.
+Example of NAT
+If the wire diameter of a compressive helical spring is increased by 2%, the change in spring stiffness
+(in %) is ______ (rounded off to two decimal places).
+7.2.2 Categories of Questions
+The questions in a test paper are designed to assess the following abilities:
+Recall: These questions are based on facts, principles, formulae or laws of the discipline. The candidate
+is expected to be able to obtain the answer either from memory of the subject or at most from a short
+computation.
+Comprehension: These questions test the candidate’s understanding of the basic concepts and require
+the candidate to draw simple conclusions from fundamental ideas.
+Application: These questions test the candidate’s applicability of knowledge either through computation
+or by logical reasoning.
+Analysis and Synthesis: In these questions, the candidate is presented with data, diagrams, images, etc.
+that require analysis before answering a question. A synthesis question might require the candidate to
+compare two or more pieces of information. Questions in this category could, for example, involve the
+candidate being able to recognise unstated assumptions, or separating useful information from irrelevant
+information.
+
+The questions may be a mix of a single standalone statement/phrase/data based questions, combination
+of options, or match the given items type.
+7.3 Marking Scheme - Distribution of Marks and Questions
+Every test paper has 65 questions carrying a total of 100 marks, out of which 10 questions carrying a
+total of 15 marks will be on General Aptitude (GA), which is intended to test typically language and
+analytical skills.
+Table 8 provides a summary of the distribution of marks in various test papers for GATE 2027.
+                                                                                                 Page | 23
+GATE 2027                                                            IIT Madras | Organizing Institute
+
+In test papers AE, AG, BM, BT, CE, CH, CS, EC, EE, ES, IN, ME, MN, MT, NM, PE and PI, the
+General Aptitude section will carry 15 marks and the remaining 85 marks are devoted to the subject
+component, out of which Engineering Mathematics will carry 13 marks.
+XE has a common section, namely, XE0 (Engineering Mathematics), which carries 15 marks.
+In test papers AR, CY, DA, EY, GE, GG, MA, PH, RA, ST, XH and XL, the General Aptitude section carries
+15 marks and the remaining 85 marks are devoted to the subject component.
+7.3.1 General Aptitude (GA) Questions
+In all test papers, GA questions carry a total of 15 marks. The GA section includes 5 questions carrying 1
+mark each and 5 questions carrying 2 marks each.
+
+===== (1) Information Brochure, Table 8, first row (the row that covers CS) (PDF page 26) =====
+
+                Table 8: Distribution of marks in various test papers of GATE 2027
+
+                                                General        Subject         Subject         Total
+                Paper Code                      Aptitude       Common         Section(s)       Marks
+                                              (GA) Marks        Section
+
+ AE, AG, BM, BT, CE, CH, CS, EC, EE,
+ ES, IN, ME, MN, MT, NM, PE, PI;
+ Subject marks in these papers include            15              85                 —           100
+ questions on Engineering Mathematics
+ (13 marks), which are paper-specific.
+
+===== (2) CS syllabus PDF, whole document =====
+
+GATE 2027                                                                              IIT Madras | Organizing Institute
+
+CS     Computer Science and Information Technology
+
+Section 1:       Engineering Mathematics
+  Discrete Mathematics: Propositional and first order logic. Sets, relations, functions, partial orders and
+  lattices. Monoids, Groups. Graphs: connectivity, matching, colouring. Combinatorics: counting, recurrence
+  relations, generating functions.
+
+  Linear Algebra: Matrices, determinants, system of linear equations, eigenvalues and eigenvectors, LU
+  decomposition.
+
+  Calculus: Limits, continuity and differentiability, Maxima and minima, Mean value theorem, Integration.
+
+  Probability and Statistics: Random variables, Uniform, normal, exponential, Poisson and binomial
+  distributions. Mean, median, mode and standard deviation. Conditional probability and Bayes theorem.
+
+Section 2:    Digital Logic
+  Boolean algebra and minimization – algebraic technique, Karnaugh map, tabular method. Design of
+  combinational and sequential circuits. Number representation and arithmetic (fixed and floating point).
+
+Section 3:   Computer Organization and Architecture
+  Instruction set and addressing modes. Design of arithmetic and logic unit (ALU). Design of control unit –
+  hardwired and microprogrammed. Memory interfacing and hierarchy: performance, cache memory mapping.
+  I/O interface (interrupt and DMA). Instruction pipelining, pipeline hazards.
+
+Section 4:    Programming and Data Structures
+  Programming in C. Recursion. Arrays, stacks, queues, linked lists, trees, binary search trees, binary heaps,
+  graphs.
+
+Section 5:    Algorithms
+  Searching, sorting, hashing. Asymptotic worst case time and space complexity. Algorithm design techniques:
+  greedy, dynamic programming and divide‐and‐conquer. Graph traversals, minimum spanning trees, shortest
+  paths.
+
+Section 6:    Theory of Computation
+  Regular expressions and finite automata. Context-free grammars and push-down automata. Regular and
+  context-free languages, pumping lemma. Turing machines and undecidability.
+
+Section 7:    Compiler Design
+  Lexical analysis, parsing, syntax-directed translation. Runtime environments. Intermediate code generation.
+  Local optimisation, Data flow analyses: constant propagation, liveness analysis, common sub expression
+  elimination.
+
+Section 8:    Operating System
+  System calls, processes, threads, inter‐process communication, concurrency and synchronization.
+  Deadlock. CPU and I/O scheduling. Memory management and virtual memory. File systems.
+GATE 2027                                                                               IIT Madras | Organizing Institute
+
+Section 9:    Databases
+  ER‐model. Relational model: relational algebra, tuple calculus, SQL. Integrity constraints, normal forms. File
+  organization, indexing (e.g., B and B+ trees). Transactions and concurrency control.
+
+Section 10:   Computer Networks
+  Principles of Layering; Basics of switching (circuit, packet and virtual circuit) and performance metrics;
+
+  Data link layer: error detection, Medium Access Control, Ethernet; Distance vector and link state routing;
+  IPv4 - Fragmentation, CIDR Notation, Network Address Translation; TCP- flow control and congestion
+  control, socket API; DNS and HTTP.
+
+===== (3) GA syllabus PDF, whole document =====
+
+GATE 2027                                                                              IIT Madras | Organizing Institute
+
+  GA         General Aptitude
+
+Section 1:       Verbal Aptitude
+Basic English grammar: tenses, articles, adjectives, prepositions, conjunctions, verb-noun agreement, and other
+parts of speech.
+
+Basic vocabulary: words, idioms, and phrases in context.
+
+Reading and comprehension, Narrative sequencing.
+
+Section 2:       Quantitative Aptitude
+Data interpretation: data graphs (bar graphs, pie charts, and other graphs representing data), 2-and 3-dimensional
+plots, maps, and tables.
+
+Numerical computation and estimation: ratios, percentages, powers, exponents and logarithms, permutations and
+combinations, and series. Mensuration and geometry, Elementary statistics and probability.
+
+Section 3:       Analytical Aptitude
+Logic: deduction and induction, Analogy, Numerical relations and reasoning.
+
+Section 4:       Spatial Aptitude
+Transformation of shapes: translation, rotation, scaling, mirroring, assembling, and grouping paper folding,
+cutting, and patterns in 2 and 3 dimensions.
+
+===== (4) Official important dates page, text =====
+
+IMPORTANT DATES *
+
+Activity
+Date*
+Day
+
+Opening Date of GATE Online Application Processing System (GOAPS)
+
+14 th August 2026 27 th August 2026 2 nd September 2026
+Friday Thursday Wednesday
+
+Closing Date of REGULAR online registration
+(without late fee)
+
+21 st September 2026 27 th September 2026 5 th October 2026
+Monday Sunday Monday
+
+Closing Date of EXTENDED online registration
+(with late fee)
+
+30 th September 2026 5 th October 2026 12 th October 2026
+Wednesday Monday Monday
+
+Special Window for Registration
+(with late fee)
+
+15 th October 2026, 10:30AM to 16 th October 2026, 10:29AM
+Thursday to Friday
+
+Opening Date of GATE 2027 Application rectification (Scrutiny Defects - without fee)
+
+14 th October 2026
+Wednesday
+
+Closing Date of GATE 2027 Application rectification (Scrutiny Defects - without fee)
+
+31 st October 2026 3 rd November 2026 30 th November 2026
+Saturday Tuesday Monday
+
+Date of GATE 2027 Application Data correction window (Candidate Request with fee)
+
+10 th November 2026 to 14 th November 2026
+Tuesday to Saturday
+
+City allotment notification
+
+4 th January 2027
+Monday
+
+Admit Card download
+
+TBA
+TBA
+
+GATE 2027 Examinations
+
+6 th February 2027
+7 th February 2027
+
+Saturday
+Sunday
+
+13 th February 2027
+14 th February 2027
+
+Saturday
+Sunday
+
+20 th February 2027
+21 st February 2027
+
+Saturday
+Sunday
+
+Announcement of results
+
+19 th March 2027
+Friday
+
+*All dates are liable to change

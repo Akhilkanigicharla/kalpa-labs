@@ -27,32 +27,19 @@ thin = Side(style="thin", color="DCD5C3"); BOX = Border(top=thin, bottom=thin, l
 EXAM_DAYS = ["2027-02-06", "2027-02-07", "2027-02-13", "2027-02-14", "2027-02-20", "2027-02-21"]
 STATUSES = ["Not started", "Learning", "Done"]
 
-# Subjects with 2023 / 2024 / 2025-avg marks (GO Classes) and the CS 2027 subtopics (2027 changes applied).
+# Subjects with 2023 / 2024 / 2025-avg marks (GO Classes, a coaching analysis, not official) and the topics of the official GATE 2027 CS + GA syllabus PDFs.
 SUBJECTS = [
-    ("Engineering Mathematics", (10, 13, 12), ["Discrete Mathematics: propositional and first-order logic", "Sets, relations, functions, partial orders, lattices",
-        "Monoids, groups", "Graphs: connectivity, matching, colouring", "Combinatorics: counting, recurrences, generating functions",
-        "Linear Algebra: matrices, determinants, systems of linear equations", "Eigenvalues and eigenvectors, LU decomposition",
-        "Calculus: limits, continuity, differentiability, maxima and minima, mean value theorem, integration",
-        "Probability: random variables, uniform, normal, exponential, Poisson, binomial", "Mean, median, mode, standard deviation; conditional probability, Bayes"]),
-    ("Digital Logic", (6, 5, 6), ["Boolean algebra", "Combinational circuits", "Sequential circuits", "Minimisation", "Number representations and computer arithmetic (fixed and floating point)"]),
-    ("Computer Organization and Architecture", (12, 9, 8), ["Machine instructions and addressing modes", "ALU, data-path and control unit",
-        "Hardwired control design (2027)", "Microprogrammed control design (2027)", "Instruction pipelining, pipeline hazards",
-        "Memory hierarchy: cache memory", "Cache memory mapping (2027)", "I/O interface (interrupt and DMA mode)"]),
+    ("Engineering Mathematics", (10, 13, 12), ["Discrete Mathematics: propositional and first order logic", "Sets, relations, functions, partial orders and lattices", "Monoids, groups", "Graphs: connectivity, matching, colouring", "Combinatorics: counting, recurrence relations, generating functions", "Linear Algebra: matrices, determinants, system of linear equations", "Eigenvalues and eigenvectors, LU decomposition", "Calculus: limits, continuity and differentiability, maxima and minima, mean value theorem, integration", "Probability and Statistics: random variables; uniform, normal, exponential, Poisson and binomial distributions", "Mean, median, mode and standard deviation", "Conditional probability and Bayes theorem"]),
+    ("Digital Logic", (6, 5, 6), ["Boolean algebra", "Minimization: algebraic technique, Karnaugh map, tabular method", "Design of combinational circuits", "Design of sequential circuits", "Number representation and arithmetic (fixed and floating point)"]),
+    ("Computer Organization and Architecture", (12, 9, 8), ["Instruction set and addressing modes", "Design of arithmetic and logic unit (ALU)", "Design of control unit: hardwired", "Design of control unit: microprogrammed", "Memory interfacing and hierarchy: performance", "Cache memory mapping", "I/O interface (interrupt and DMA)", "Instruction pipelining, pipeline hazards"]),
     ("Programming and Data Structures", (11, 8, 10), ["Programming in C", "Recursion", "Arrays, stacks, queues", "Linked lists", "Trees, binary search trees, binary heaps", "Graphs"]),
-    ("Algorithms", (6, 8, 8), ["Searching, sorting, hashing", "Asymptotic worst-case time and space complexity", "Greedy", "Divide-and-conquer", "Dynamic programming",
-        "Graph traversals, minimum spanning trees, shortest paths"]),
-    ("Theory of Computation", (9, 7, 9), ["Regular expressions and finite automata", "Context-free grammars and push-down automata",
-        "Regular and context-free languages, pumping lemma", "Turing machines and undecidability"]),
-    ("Compiler Design", (5, 8, 5), ["Lexical analysis, parsing, syntax-directed translation", "Runtime environments", "Intermediate code generation",
-        "Local optimisation", "Data flow analyses: constant propagation, liveness analysis, common subexpression elimination"]),
-    ("Operating System", (7, 10, 8), ["System calls, processes, threads, inter-process communication", "Concurrency and synchronisation", "Deadlock",
-        "CPU and I/O scheduling", "Memory management and virtual memory", "File systems"]),
-    ("Databases", (5, 8, 8), ["ER-model", "Relational model: relational algebra, tuple calculus, SQL", "Integrity constraints, normal forms",
-        "File organisation, indexing (B and B+ trees)", "Transactions and concurrency control"]),
-    ("Computer Networks", (8, 9, 8), ["Packet, circuit and virtual circuit switching", "Data link layer: framing, error detection, MAC, Ethernet bridging",
-        "Routing protocols: shortest path, flooding, distance vector, link state", "Fragmentation and IP addressing, IPv4, CIDR notation",
-        "Transport layer: flow control and congestion control, UDP, TCP, sockets", "Application layer: DNS, HTTP (2027: only these two)"]),
-    ("General Aptitude", (15, 15, 15), ["Verbal aptitude", "Quantitative aptitude", "Analytical aptitude", "Spatial aptitude"]),
+    ("Algorithms", (6, 8, 8), ["Searching, sorting, hashing", "Asymptotic worst case time and space complexity", "Algorithm design techniques: greedy", "Algorithm design techniques: dynamic programming", "Algorithm design techniques: divide-and-conquer", "Graph traversals, minimum spanning trees, shortest paths"]),
+    ("Theory of Computation", (9, 7, 9), ["Regular expressions and finite automata", "Context-free grammars and push-down automata", "Regular and context-free languages, pumping lemma", "Turing machines and undecidability"]),
+    ("Compiler Design", (5, 8, 5), ["Lexical analysis, parsing, syntax-directed translation", "Runtime environments", "Intermediate code generation", "Local optimisation", "Data flow analyses: constant propagation, liveness analysis, common sub expression elimination"]),
+    ("Operating System", (7, 10, 8), ["System calls, processes, threads, inter-process communication", "Concurrency and synchronization", "Deadlock", "CPU and I/O scheduling", "Memory management and virtual memory", "File systems"]),
+    ("Databases", (5, 8, 8), ["ER-model", "Relational model: relational algebra, tuple calculus, SQL", "Integrity constraints, normal forms", "File organization, indexing (e.g., B and B+ trees)", "Transactions and concurrency control"]),
+    ("Computer Networks", (8, 9, 8), ["Principles of layering", "Basics of switching (circuit, packet and virtual circuit) and performance metrics", "Data link layer: error detection, Medium Access Control, Ethernet", "Distance vector and link state routing", "IPv4: fragmentation, CIDR notation, Network Address Translation", "TCP: flow control and congestion control, socket API", "DNS and HTTP"]),
+    ("General Aptitude", (15, 15, 15), ["Verbal aptitude: basic English grammar (tenses, articles, adjectives, prepositions, conjunctions, verb-noun agreement, and other parts of speech)", "Verbal aptitude: basic vocabulary (words, idioms, and phrases in context)", "Verbal aptitude: reading and comprehension, narrative sequencing", "Quantitative aptitude: data interpretation: data graphs (bar graphs, pie charts, and other graphs representing data), 2- and 3-dimensional plots, maps, and tables", "Quantitative aptitude: numerical computation and estimation (ratios, percentages, powers, exponents and logarithms, permutations and combinations, and series)", "Quantitative aptitude: mensuration and geometry, elementary statistics and probability", "Analytical aptitude: logic (deduction and induction), analogy, numerical relations and reasoning", "Spatial aptitude: transformation of shapes (translation, rotation, scaling, mirroring, assembling, and grouping); paper folding, cutting, and patterns in 2 and 3 dimensions"]),
 ]
 
 
@@ -211,7 +198,7 @@ def build(tier, out, pinned=None):
     for i, (subj, (a, b, c), _t) in enumerate(SUBJECTS, 6):
         so[f"A{i}"] = subj; so[f"B{i}"] = a; so[f"C{i}"] = b; so[f"D{i}"] = c; so[f"E{i}"] = f"=ROUND(AVERAGE(B{i}:D{i}),1)"
     src = ["Exam dates and organising institute: IIT Madras press release, iitm.ac.in (GATE 2027: 6, 7, 13, 14, 20, 21 Feb 2027; syllabus revised for 2027).",
-           "CS 2027 syllabus changes: aspirantmitraa.com summary; the official syllabus is on gate2027.iitm.ac.in (always check it).",
+           "Topics: the official GATE 2027 CS and General Aptitude syllabus PDFs on gate2027.iitm.ac.in, read 5 Dec 2026 (always check the site).",
            "Subject marks 2023–2025: GO Classes, 'A Strategic Analysis of Subject-wise Weightage Trends in GATE CSE (2023-2025)'. Engineering Mathematics 10 / 13 / 12; General Aptitude 15 every year.",
            "Weights guide your time; any subject can carry more marks in 2027."]
     for i, t in enumerate(src, 19):

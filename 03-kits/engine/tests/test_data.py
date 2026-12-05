@@ -60,7 +60,7 @@ def test_tgpsc_kits_have_telugu(eid):
 def test_gate_data_matches_gate_kit():
     d = E.load(E.EXAMS / "gate-2027-cs.yaml")
     assert [(s["name"], [t["en"] for t in s["topics"]]) for s in d["subjects"]] == [(n, t) for n, _m, t in E.G.SUBJECTS]
-    assert sorted(k["date"] for k in d["key_dates"] if k["status"] == "CONFIRMED") == sorted(E.G.EXAM_DAYS)
+    assert sorted(k["date"] for k in d["key_dates"] if k["status"] == "CONFIRMED" and k["event"].startswith("Exam day")) == sorted(E.G.EXAM_DAYS)
 
 
 BASE = E.load(E.EXAMS / "ssc-cgl.yaml")

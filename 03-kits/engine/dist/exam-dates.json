@@ -3,61 +3,11 @@
   "exam_id": "gate-2027-cs",
   "exam": "GATE 2027 CS",
   "exam_te": "",
-  "event": "Exam day (one session per paper; your paper's day is on the admit card)",
+  "event": "City allotment notification",
   "event_te": "",
   "status": "CONFIRMED",
-  "date": "2027-02-06",
-  "source": "https://gate2027.iitm.ac.in"
- },
- {
-  "exam_id": "gate-2027-cs",
-  "exam": "GATE 2027 CS",
-  "exam_te": "",
-  "event": "Exam day (one session per paper; your paper's day is on the admit card)",
-  "event_te": "",
-  "status": "CONFIRMED",
-  "date": "2027-02-07",
-  "source": "https://gate2027.iitm.ac.in"
- },
- {
-  "exam_id": "gate-2027-cs",
-  "exam": "GATE 2027 CS",
-  "exam_te": "",
-  "event": "Exam day (one session per paper; your paper's day is on the admit card)",
-  "event_te": "",
-  "status": "CONFIRMED",
-  "date": "2027-02-13",
-  "source": "https://gate2027.iitm.ac.in"
- },
- {
-  "exam_id": "gate-2027-cs",
-  "exam": "GATE 2027 CS",
-  "exam_te": "",
-  "event": "Exam day (one session per paper; your paper's day is on the admit card)",
-  "event_te": "",
-  "status": "CONFIRMED",
-  "date": "2027-02-14",
-  "source": "https://gate2027.iitm.ac.in"
- },
- {
-  "exam_id": "gate-2027-cs",
-  "exam": "GATE 2027 CS",
-  "exam_te": "",
-  "event": "Exam day (one session per paper; your paper's day is on the admit card)",
-  "event_te": "",
-  "status": "CONFIRMED",
-  "date": "2027-02-20",
-  "source": "https://gate2027.iitm.ac.in"
- },
- {
-  "exam_id": "gate-2027-cs",
-  "exam": "GATE 2027 CS",
-  "exam_te": "",
-  "event": "Exam day (one session per paper; your paper's day is on the admit card)",
-  "event_te": "",
-  "status": "CONFIRMED",
-  "date": "2027-02-21",
-  "source": "https://gate2027.iitm.ac.in"
+  "date": "2027-01-04",
+  "source": "https://gate2027.iitm.ac.in/important_dates"
  },
  {
   "exam_id": "gate-2027-cs",
@@ -67,7 +17,67 @@
   "event_te": "",
   "status": "NOT_ANNOUNCED",
   "date": null,
-  "source": ""
+  "source": "https://gate2027.iitm.ac.in/important_dates"
+ },
+ {
+  "exam_id": "gate-2027-cs",
+  "exam": "GATE 2027 CS",
+  "exam_te": "",
+  "event": "Exam day (one session per paper; your paper's day is on the admit card)",
+  "event_te": "",
+  "status": "CONFIRMED",
+  "date": "2027-02-06",
+  "source": "https://gate2027.iitm.ac.in/important_dates"
+ },
+ {
+  "exam_id": "gate-2027-cs",
+  "exam": "GATE 2027 CS",
+  "exam_te": "",
+  "event": "Exam day (one session per paper; your paper's day is on the admit card)",
+  "event_te": "",
+  "status": "CONFIRMED",
+  "date": "2027-02-07",
+  "source": "https://gate2027.iitm.ac.in/important_dates"
+ },
+ {
+  "exam_id": "gate-2027-cs",
+  "exam": "GATE 2027 CS",
+  "exam_te": "",
+  "event": "Exam day (one session per paper; your paper's day is on the admit card)",
+  "event_te": "",
+  "status": "CONFIRMED",
+  "date": "2027-02-13",
+  "source": "https://gate2027.iitm.ac.in/important_dates"
+ },
+ {
+  "exam_id": "gate-2027-cs",
+  "exam": "GATE 2027 CS",
+  "exam_te": "",
+  "event": "Exam day (one session per paper; your paper's day is on the admit card)",
+  "event_te": "",
+  "status": "CONFIRMED",
+  "date": "2027-02-14",
+  "source": "https://gate2027.iitm.ac.in/important_dates"
+ },
+ {
+  "exam_id": "gate-2027-cs",
+  "exam": "GATE 2027 CS",
+  "exam_te": "",
+  "event": "Exam day (one session per paper; your paper's day is on the admit card)",
+  "event_te": "",
+  "status": "CONFIRMED",
+  "date": "2027-02-20",
+  "source": "https://gate2027.iitm.ac.in/important_dates"
+ },
+ {
+  "exam_id": "gate-2027-cs",
+  "exam": "GATE 2027 CS",
+  "exam_te": "",
+  "event": "Exam day (one session per paper; your paper's day is on the admit card)",
+  "event_te": "",
+  "status": "CONFIRMED",
+  "date": "2027-02-21",
+  "source": "https://gate2027.iitm.ac.in/important_dates"
  },
  {
   "exam_id": "gate-2027-cs",
@@ -75,9 +85,9 @@
   "exam_te": "",
   "event": "Result",
   "event_te": "",
-  "status": "NOT_ANNOUNCED",
-  "date": null,
-  "source": ""
+  "status": "CONFIRMED",
+  "date": "2027-03-19",
+  "source": "https://gate2027.iitm.ac.in/important_dates"
  },
  {
   "exam_id": "rrb-ntpc",

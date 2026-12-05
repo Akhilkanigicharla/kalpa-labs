@@ -24,6 +24,23 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# Kalpa study tracker under /kits/app/ (Akhil: "go tracker", 6 Dec 2026). Not indexed; only the tracker's own scripts may run there.
+[[headers]]
+  for = "/kits/app/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+    Content-Security-Policy = "default-src 'self'; script-src https://kalpalabs.dpdns.org/kits/app/; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests"
+
+[[headers]]
+  for = "/kits/app/:exam/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/kits/app/:exam/live.json"
+  [headers.values]
+    Cache-Control = "no-store"
+
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild" # A351: inlines core/minor.js from 01-botbhai into chat.mjs

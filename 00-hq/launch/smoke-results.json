@@ -48,6 +48,27 @@
    }
   },
   {
+   "name": "kits-tracker",
+   "url": "https://kalpalabs.dpdns.org/kits/app/",
+   "at": "2026-12-05T18:44:39Z",
+   "ok": true,
+   "detail": "page, headers, tap",
+   "steps": {
+    "page": {
+     "ok": true,
+     "detail": "200 HTML"
+    },
+    "headers": {
+     "ok": true,
+     "detail": "6 headers OK"
+    },
+    "tap": {
+     "ok": true,
+     "detail": "PASS tap sweep"
+    }
+   }
+  },
+  {
    "name": "tab-lifeboat-site",
    "url": "https://akhilkanigicharla.github.io/kalpa-labs/",
    "at": "2026-11-21T16:41:39Z",

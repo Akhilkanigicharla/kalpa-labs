@@ -8,3 +8,4 @@ date_ist,site,deploy_id,why,approx_credits
 2026-11-12 23:35,extension-site (GitHub Pages),run 43274573203,Akhil go: switch guides + Drive privacy text (live tap sweep 5/5 + SEO pass),0
 2026-12-05,kalpa-kits,6b136fda,go kits shop: home + 5 kit pages (new site; still behind Netlify team-login gate),15
 2026-12-05,kalpa-labs,6b13776f,go kits shop + yes: kit shop added under /kits (company site files unchanged: tree of 90b0542f + kits),15
+2026-12-06,kalpa-labs,6b145b0a,go tracker: study tracker for 20 kits added under /kits/app (company site and shop files unchanged: 5 Dec tree + kits/app + 3 header rules),15

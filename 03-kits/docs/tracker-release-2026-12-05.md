@@ -48,3 +48,10 @@ Reading taken: "real time" = a student who already has the app gets new official
 - Everything in the file is treated as hostile: wrong exam, wrong shape, a link that is not https, one odd row, or a broken file and the whole file is refused and nothing changes (tests). Text is shown as text.
 - Honest limit: an update reaches phones as fast as we publish it. The `exam-alerts` job finds a change, a person confirms it, the kits are rebuilt and deployed (the free Netlify plan allows about one deploy a day per site). That is same-day, not to-the-second. There is no push notification: that needs a server and the student's permission, and is not built.
 - Tests: `core.test.js` 48 (2 new), `test_app.py` 55 (3 new: the whole flow in light and dark including offline, own date and refresh; hostile files).
+
+## Live since 6 Dec 2026
+- Akhil, 6 Dec 00:08: "Are you sure about content inside it if are ok then go tracker". Address: https://kalpalabs.dpdns.org/kits/app/ (company site; the separate `kalpa-kits` site is still behind Netlify's login gate).
+- Only the 20 kits checked against official documents are live. Held back until their official PDFs are read: ap-dsc-sa, ap-dsc-sgt, ap-police-constable, ap-tet, appsc-group-1, appsc-group-2, rrb-group-d, rrb-ntpc.
+- The pages are not indexed and are not linked from the shop. Only the tracker's own scripts may run under `/kits/app/` (the host's injected script is refused by the page's policy; it leaves a console line and nothing else).
+- Checked on the live address at 390 px, light and dark: 20 kits listed, note and exam guide open, service worker registered, no tap target under 44 px, nothing off-screen, no page errors. Company home and shop smoke checks pass before and after.
+- Back: redeploy `/tmp`-built tree without `kits/app` (the 5 Dec tree), or the previous Netlify deploy from the Netlify deploy list.

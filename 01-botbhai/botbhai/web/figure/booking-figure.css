@@ -1,0 +1,39 @@
+/* A81 figure: anatomy's tones mapped onto the Kalpa tokens, so light + dark follow the page */
+.bk-wrap.iso{--anatomy-page:var(--bg);--anatomy-card:var(--panel);--anatomy-text:var(--fg);--anatomy-strong:var(--fg);--anatomy-muted:var(--muted);
+--anatomy-paper:var(--panel);--anatomy-face:var(--panel);--anatomy-top:var(--panel);
+--anatomy-shade-0:color-mix(in srgb,var(--fg) 22%,var(--panel));--anatomy-shade-1:color-mix(in srgb,var(--fg) 15%,var(--panel));
+--anatomy-shade-2:color-mix(in srgb,var(--fg) 9%,var(--panel));--anatomy-shade-3:color-mix(in srgb,var(--fg) 4%,var(--panel));
+--anatomy-lit-top:color-mix(in srgb,var(--ok) 30%,var(--panel));--anatomy-lit-shade:color-mix(in srgb,var(--ok) 45%,var(--panel));
+--anatomy-hi:var(--fg);--anatomy-mid:color-mix(in srgb,var(--fg) 55%,var(--panel));--anatomy-lo:color-mix(in srgb,var(--fg) 32%,var(--panel));
+--anatomy-faint:color-mix(in srgb,var(--fg) 16%,var(--panel));--anatomy-lit:var(--ok);--anatomy-halo:#000;--anatomy-halo-opacity:.16;--anatomy-dot:var(--fg);
+--anatomy-mono:var(--f-mono);margin:28px 0}
+.bk-wrap h2{font-family:var(--f-display);font-weight:400;margin:0 0 8px}
+.bk-wrap h2 span{display:block;font:600 1rem var(--f-body);color:var(--muted)}
+.bk-fig{margin:0}
+.bk-fig .iso-plate{border-radius:var(--r-m);box-shadow:0 0 0 1px var(--rule);padding:40px 12px 44px}
+.bk-fig .iso-svg{max-width:640px}
+.bk-cover>.iso-top,.bk-cover>.iso-fill{fill:color-mix(in srgb,var(--world) 70%,var(--panel))}
+.bk-cover>.iso-shade{fill:color-mix(in srgb,var(--world) 85%,#000)}
+.bk-ribbon>.iso-top,.bk-ribbon>.iso-fill{fill:var(--gold)}
+.bk-shutter>.iso-top{fill:color-mix(in srgb,var(--gold) 35%,var(--panel))}
+.bk-knob>.iso-top{fill:var(--gold)}
+[data-slot][data-booked] .bk-slot>.iso-top{fill:color-mix(in srgb,var(--ok) 28%,var(--panel))}
+[data-slot][data-booked] .bk-slot>.iso-edge{stroke:var(--ok)}
+[data-slot][data-shake] .bk-slot>.iso-edge{stroke:var(--bad)}
+[data-move]{transition:transform .7s var(--anatomy-ease)}
+[data-move][data-shut] .bk-shutter>.iso-edge,[data-move][data-shut] .bk-knob>.iso-edge{stroke:var(--ok)}
+[data-bubble]{opacity:0;transition:opacity .4s}
+[data-bubble][data-on]{opacity:1}
+[data-bubble][data-on] .iso-top{fill:color-mix(in srgb,var(--accent) 25%,var(--panel))}
+[data-owner][data-on] .iso-top{fill:color-mix(in srgb,var(--ok) 40%,var(--panel))}
+[data-bell][data-on]{animation:bk-ring .14s 5 alternate}
+@keyframes bk-ring{to{transform:translateX(1.2px)}}
+.bk-readout{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;margin:10px 0 0;min-height:3.2em;font-variant-numeric:tabular-nums}
+.bk-readout b{font-weight:600}.bk-readout span{color:var(--muted)}
+.bk-btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.bk-btns .btn{min-height:44px}
+.bk-steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 16px;margin:8px 0;padding-left:1.4em;font-size:.92rem}
+.bk-steps li{overflow-wrap:anywhere}.bk-steps li span{display:block}.bk-steps li span[lang]{color:var(--muted);font-size:.88rem}
+.bk-steps li[aria-current]{color:var(--accent);font-weight:600}
+.bk-fig .iso-legend{gap:2px}
+@media (prefers-reduced-motion:reduce){[data-move],[data-bubble]{transition:none}[data-bell][data-on]{animation:none}}

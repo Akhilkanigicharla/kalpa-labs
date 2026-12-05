@@ -15,7 +15,13 @@ for k, c in cfgs.items():
 register = "\n".join(f"BotBhai.register({json.dumps(cfgs[s], ensure_ascii=False)});" for s in setups)
 page = (root / "web" / "index.src.html").read_text()
 # A220 strict CSP: the page has no inline script; engine + setups + page script ship as one file, app.js
-app = (root / "core" / "minor.js").read_text() + "\n" + (root / "core" / "engine.js").read_text() + "\n" + register + "\n" + (root / "web" / "page.js").read_text()
+# A81 booking figure: anatomy-kit SVG built by web/figure/build.mjs, its model + live script ride in app.js
+subprocess.check_call(["node", str(root / "web" / "figure" / "build.mjs")], stdout=subprocess.DEVNULL)
+FIG = root / "web" / "figure"
+fig_js = (FIG / "booking-model.js").read_text() + "\n" + (FIG / "booking-live.js").read_text().replace("__TRAVEL__", json.loads((FIG / "booking-travel.json").read_text())["css"])
+assert page.count("<!--BOOKFIG-->") == 1, "index.src.html must hold one <!--BOOKFIG--> marker"
+page = page.replace("<!--BOOKFIG-->", (FIG / "booking-figure.html").read_text())
+app = (root / "core" / "minor.js").read_text() + "\n" + (root / "core" / "engine.js").read_text() + "\n" + register + "\n" + (root / "web" / "page.js").read_text() + "\n" + fig_js
 APP_TAG = '<script src="app.js"></script>'
 assert page.count(APP_TAG) == 1 and "<script>" not in page, "index.src.html must load app.js and carry no inline script"
 # A211 price ladder: rendered from the one price file, so the page can never drift from PLAN.md §2

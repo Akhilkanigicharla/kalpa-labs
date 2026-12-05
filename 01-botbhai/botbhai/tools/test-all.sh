@@ -15,6 +15,8 @@ node core/automations.test.js
 node core/nudges.test.js
 node core/realestate.test.js
 node core/whocomesback.test.js
+node web/figure/booking-model.test.js
+node web/figure/build.mjs --audit | tail -1 | grep -qx "audit passed"  # A81 anatomy geometry audit
 node webhook-door/test.mjs
 node core/lang.test.js
 node core/minor.test.js

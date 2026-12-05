@@ -46,7 +46,7 @@ From `research/debug_checks.py` on the A388 trade list (2R setting).
 - **Not fixable from here:** compiling the EA, the terminal's history depth, and MT5's own Strategy Tester.
 Research only, not investment advice.
 
-## Second pass, same day (A392): every rule that can close an open trade
+## Second pass, same day (A393): every rule that can close an open trade
 Question: apart from stop, target and time limit, what in the EA can close or cut an open trade, and does the
 backtest have it? Found by reading every `ClosePositionByTicket`, `CloseOpenPositionSafely` and
 `EmergencyCloseAll` call (17 calls in 5 files).

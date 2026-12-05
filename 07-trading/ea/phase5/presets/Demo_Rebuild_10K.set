@@ -6,7 +6,7 @@ inp_Stage=1
 inp_Program=8
 inp_AccountSize=10000
 inp_MinProfitDays=0
-; A392: the next four lines stop E8-style day rules from closing the one 0.01-lot trade early (the backtest has no such exits).
+; A393: the next four lines stop E8-style day rules from closing the one 0.01-lot trade early (the backtest has no such exits).
 ; A day's swing of one trade can reach about $360 (from +2R floating back to its stop), so the day stop is $400.
 inp_FirmDailyLossPct=5.0
 inp_FirmMaxLossPct=8

@@ -876,8 +876,8 @@
   "min_items": 8,
   "output": "00-hq/knowledge/K233.md",
   "details": "Roadmap A155. Numbered rows 1-8, one per agent job (ads lead follow-up, referral ask, review request, win-back, appointment no-show, post draft for owner OK, offer reminder, owner inbox summary). Each row: trigger, message sent (opt-in WhatsApp template category: utility or marketing), who approves, which business type it suits, and the rule it must respect (WhatsApp Business opt-in policy, TRAI: no unsolicited calls/SMS, DPDP consent). Name 2 open-source projects (licence MIT/Apache only, with repo URL) whose owner-inbox design is worth copying, e.g. Chatwoot (check its licence; do not copy if not MIT). Write 'unverified' for any fact without a source URL.",
-  "updated": "2026-12-05T12:40:14Z",
-  "tries": 1,
-  "vigil_notes": "FIX:\n- Remove specific reward amounts (₹500, 20%, 30%) and metrics (12 leads) as they are invented facts not in repo files.\n- Mark Chatwoot and Zammad licenses/URLs as UNVERIFIED or remove, as they are not in provided repo files.\n- Ensure \"WhatsApp only with opt-in\" is explicitly stated as a hard requirement for all rows, not just a compliance note.\n- Clarify that \"owner-approved posts\" (Row 6) must not be auto-published without explicit human approval to align with DPDP/consent rules.\n- Remove \"Deploy the table as-is\" instruction; drafts require verification before deployment."
+  "updated": "2026-12-05T14:09:04Z",
+  "tries": 2,
+  "vigil_notes": "FIX: incomplete, 0 of 8 required items. Write all 8, numbered 1 to 8."
  }
 ]

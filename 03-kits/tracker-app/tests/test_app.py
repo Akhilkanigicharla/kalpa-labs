@@ -1157,3 +1157,30 @@ def test_live_update_hostile_or_broken_file_changes_nothing(site, browser):
     finally:
         (out / kid / "live.json").write_text(keep, encoding="utf-8")
 
+
+def test_group3_and_ssc_cgl_carry_the_exam_guide_links_and_notes(site, browser):
+    """Content pass, 5 Dec 2026: Group 3 is at the Group 2 standard; SSC CGL has its guide and links (its topic notes are still to come)."""
+    out, url = site
+    g3 = json.loads((out / "tgpsc-group-3" / "kit.json").read_text(encoding="utf-8")); cgl = json.loads((out / "ssc-cgl" / "kit.json").read_text(encoding="utf-8"))
+    assert all(t.get("mem", {}).get("en") and t["mem"].get("te") for t in g3["topics"]) and len(g3["topics"]) == 79       # a note for every topic, both languages
+    assert g3["target"] == 67 and g3["guide_checked"] == "2026-12-05" and len(g3["res"]["papers"]) == 2 and len(g3["res"]["read"]) == 5
+    assert len(cgl["res"]["channels"]) == 8 and len(cgl["res"]["papers"]) == 3 and cgl["target"] == 0                    # no target without numbers to base it on
+    for kit in (g3, cgl):
+        lines = [it for sec in kit["guide"] for it in sec["items"]]
+        assert len(lines) >= 15 and all(it["en"] and it["te"] for it in lines) and all(sec["en"] and sec["te"] for sec in kit["guide"])
+        assert not re.search(r"guarantee|100%|sure shot", json.dumps(kit["guide"]), re.I)
+    ctx, pg = phone(browser)
+    start_en(pg, url, "tgpsc-group-3")
+    pg.locator(".how").first.click(); expect(pg.locator("#dlg[open] .mem")).to_be_visible(); pg.keyboard.press("Escape")
+    pg.get_by_role("button", name=re.compile("Know your exam")).click()
+    body = pg.locator("main")
+    for fact in ("Total: 450 marks", "1,370 were selected", "Aim for 300 out of 450", "No. 29/2022"):
+        expect(body).to_contain_text(fact)
+    no_sideways(pg); ctx.close()
+    ctx, pg = phone(browser)
+    start_en(pg, url, "ssc-cgl")
+    pg.get_by_role("button", name=re.compile("Know your exam")).click()
+    for fact in ("Each subject has its own 15-minute timer", "Each wrong answer costs 0.50 marks", "30% for unreserved", "30 September to 30 October 2026"):
+        expect(pg.locator("main")).to_contain_text(fact)
+    no_sideways(pg); assert not pg.errors; ctx.close()
+

@@ -387,5 +387,94 @@
    "url": "https://www.youtube.com/watch?v=6fBWo9XKApY",
    "channel": "Simplicrack (free full course)"
   }
+ },
+ "guide": {
+  "checked": "2026-12-05",
+  "sections": [
+   {
+    "h": "The exam",
+    "h_te": "పరీక్ష",
+    "items": [
+     {
+      "en": "Two tiers, both on a computer. Tier I only qualifies you for Tier II. The final merit list uses Tier II marks alone.",
+      "te": "రెండు దశలు, రెండూ కంప్యూటర్‌పైనే. టైర్ I కేవలం టైర్ IIకి అర్హత కోసం. తుది మెరిట్ జాబితా టైర్ II మార్కులతోనే తయారవుతుంది."
+     },
+     {
+      "en": "Tier I: 100 questions, 200 marks, 1 hour. Four subjects of 25 questions each: Reasoning, General Awareness, Quantitative Aptitude, English. Each subject has its own 15-minute timer. Each wrong answer costs 0.50 marks.",
+      "te": "టైర్ I: 100 ప్రశ్నలు, 200 మార్కులు, 1 గంట. నాలుగు సబ్జెక్టులు, ఒక్కోదానిలో 25 ప్రశ్నలు: రీజనింగ్, జనరల్ అవేర్‌నెస్, క్వాంటిటేటివ్ ఆప్టిట్యూడ్, ఇంగ్లీష్. ప్రతి సబ్జెక్టుకు విడిగా 15 నిమిషాల టైమర్ ఉంటుంది. ప్రతి తప్పు జవాబుకు 0.50 మార్కులు తగ్గుతాయి."
+     },
+     {
+      "en": "Tier I questions come in English and Hindi. The English section is in English only.",
+      "te": "టైర్ I ప్రశ్నలు ఇంగ్లీష్, హిందీ భాషల్లో ఉంటాయి. ఇంగ్లీష్ విభాగం ఇంగ్లీష్‌లో మాత్రమే."
+     },
+     {
+      "en": "Tier II Paper I is for every post. Section I (Maths, Reasoning): 60 questions, 180 marks. Section II (English, General Awareness): 70 questions, 210 marks. Each wrong answer costs 1 mark.",
+      "te": "టైర్ II పేపర్ I అన్ని పోస్టులకూ ఉంటుంది. సెక్షన్ I (మ్యాథ్స్, రీజనింగ్): 60 ప్రశ్నలు, 180 మార్కులు. సెక్షన్ II (ఇంగ్లీష్, జనరల్ అవేర్‌నెస్): 70 ప్రశ్నలు, 210 మార్కులు. ప్రతి తప్పు జవాబుకు 1 మార్కు తగ్గుతుంది."
+     },
+     {
+      "en": "The Computer Knowledge test (20 questions, 60 marks) and the Data Entry Speed Test only need a pass. Their marks are not added to the merit.",
+      "te": "కంప్యూటర్ నాలెడ్జ్ టెస్ట్ (20 ప్రశ్నలు, 60 మార్కులు), డేటా ఎంట్రీ స్పీడ్ టెస్ట్‌లలో అర్హత సాధిస్తే చాలు. వాటి మార్కులు మెరిట్‌లో కలపరు."
+     },
+     {
+      "en": "Minimum marks to qualify, in Tier I and in each merit section of Tier II: 30% for unreserved, 25% for OBC and EWS, 20% for all other categories.",
+      "te": "అర్హతకు కనీస మార్కులు, టైర్ Iలోనూ టైర్ II మెరిట్ సెక్షన్లలోనూ: అన్‌రిజర్వ్‌డ్‌కు 30%, ఓబీసీ, ఈడబ్ల్యూఎస్‌కు 25%, మిగతా అన్ని కేటగిరీలకు 20%."
+     },
+     {
+      "en": "The exam runs in many shifts. SSC normalises the marks of the shifts by its published method before it fixes cut-offs.",
+      "te": "పరీక్ష అనేక షిఫ్టుల్లో జరుగుతుంది. కట్-ఆఫ్‌లు నిర్ణయించే ముందు SSC తాను ప్రకటించిన పద్ధతిలో షిఫ్టుల మార్కులను నార్మలైజ్ చేస్తుంది."
+     },
+     {
+      "en": "Paper II (Statistics) is only for the Junior Statistical Officer and Statistical Investigator posts. Not applying for them? Untick it under My papers.",
+      "te": "పేపర్ II (స్టాటిస్టిక్స్) జూనియర్ స్టాటిస్టికల్ ఆఫీసర్, స్టాటిస్టికల్ ఇన్వెస్టిగేటర్ పోస్టులకు మాత్రమే. వాటికి దరఖాస్తు చేయడం లేదా? 'నా పేపర్లు'లో దాని టిక్ తీసేయండి."
+     }
+    ]
+   },
+   {
+    "h": "Latest news",
+    "h_te": "తాజా సమాచారం",
+    "items": [
+     {
+      "en": "Tier I of CGL 2026 was held from 30 September to 30 October 2026.",
+      "te": "CGL 2026 టైర్ I పరీక్ష 2026 సెప్టెంబర్ 30 నుంచి అక్టోబర్ 30 వరకు జరిగింది."
+     },
+     {
+      "en": "We could not find a Tier II date on ssc.gov.in on 5 December 2026. Trust only ssc.gov.in for dates, admit cards and results.",
+      "te": "2026 డిసెంబర్ 5న ssc.gov.in లో టైర్ II తేదీ మాకు కనిపించలేదు. తేదీలు, అడ్మిట్ కార్డులు, ఫలితాలకు ssc.gov.in ను మాత్రమే నమ్మండి."
+     },
+     {
+      "en": "The syllabus in this app follows SSC's notice for CGL 2026. A new notice can change it.",
+      "te": "ఈ యాప్‌లోని సిలబస్ CGL 2026 కోసం SSC ఇచ్చిన నోటీసును అనుసరిస్తుంది. కొత్త నోటీసుతో అది మారవచ్చు."
+     }
+    ]
+   },
+   {
+    "h": "In the exam hall",
+    "h_te": "పరీక్ష హాల్‌లో",
+    "items": [
+     {
+      "en": "In Tier I each subject has its own clock: 25 questions in 15 minutes, 36 seconds a question on average. Practise every subject against a 15-minute timer.",
+      "te": "టైర్ Iలో ప్రతి సబ్జెక్టుకు విడి గడియారం ఉంటుంది: 15 నిమిషాల్లో 25 ప్రశ్నలు, సగటున ఒక్కో ప్రశ్నకు 36 సెకన్లు. ప్రతి సబ్జెక్టును 15 నిమిషాల టైమర్ పెట్టుకుని సాధన చేయండి."
+     },
+     {
+      "en": "It is a computer test. Practise your mock tests on a screen with a mouse, not only on paper.",
+      "te": "ఇది కంప్యూటర్ పరీక్ష. మాక్ టెస్టులను పేపర్‌పైనే కాకుండా, స్క్రీన్‌పై మౌస్‌తో కూడా సాధన చేయండి."
+     },
+     {
+      "en": "Follow the reporting time and the rules printed on your own admit card.",
+      "te": "మీ అడ్మిట్ కార్డుపై ఉన్న రిపోర్టింగ్ సమయాన్ని, నిబంధనలను పాటించండి."
+     }
+    ]
+   },
+   {
+    "h": "Where these facts come from",
+    "h_te": "ఈ వివరాల మూలాలు",
+    "items": [
+     {
+      "en": "Pattern, minus marks, qualifying marks and selection: SSC's notice for the Combined Graduate Level Examination, 2026 (paragraphs 13 and 16). Tier I dates: SSC's notice of 12 September 2026, as reported by Careers360, Testbook, Adda247 and Physics Wallah.",
+      "te": "పరీక్ష విధానం, మైనస్ మార్కులు, అర్హత మార్కులు, ఎంపిక: కంబైన్డ్ గ్రాడ్యుయేట్ లెవెల్ ఎగ్జామినేషన్, 2026 కోసం SSC నోటీసు (పేరా 13, 16). టైర్ I తేదీలు: 2026 సెప్టెంబర్ 12 నాటి SSC నోటీసు (Careers360, Testbook, Adda247, Physics Wallah వార్తల ప్రకారం)."
+     }
+    ]
+   }
+  ]
  }
 }

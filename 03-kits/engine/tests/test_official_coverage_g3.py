@@ -91,4 +91,11 @@ def test_memory_notes_only_on_real_topics_and_copied_unchanged():
     g2 = {(n["en"], n["te"]) for n in json.loads((ROOT / "exam-kits/memory/tgpsc-group-2.json").read_text(encoding="utf-8"))["notes"]}
     mem = json.loads((ROOT / "exam-kits/memory/tgpsc-group-3.json").read_text(encoding="utf-8"))["notes"]
     names = {t["en"] for s in YAML["subjects"] for t in s["topics"]}
-    assert all(n["topic"] in names for n in mem) and all((n["en"], n["te"]) in g2 for n in mem) and len(mem) >= 60
+    assert all(n["topic"] in names for n in mem) and {n["topic"] for n in mem} == names         # one note for every topic, none for a topic that is not there
+    new = [n for n in mem if (n["en"], n["te"]) not in g2]
+    assert len(mem) - len(new) == 70 and len(new) == 9                                          # 70 copied unchanged, 9 written for Group 3 (5 Dec 2026)
+    checked = " ".join(e for e, _ in g2)                                                        # the fact-checked Group 2 notes
+    for n in new:                                                                               # a new note may not bring in a number or year of its own
+        nums = re.findall(r"\d(?:[\d,]*\d)?", n["en"])
+        assert all(x in checked for x in nums if len(x) >= 3), (n["topic"], [x for x in nums if len(x) >= 3 and x not in checked])
+        assert n["te"] and all(x in n["te"] for x in nums if len(x) >= 3), n["topic"]            # Telugu carries the same years

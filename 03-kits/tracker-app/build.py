@@ -152,7 +152,7 @@ def extras(e, y, subjects):
                 subjects[i]["p"] = pi; subjects[i]["m"] = int(x.get("marks") or 0); i += 1
     r = e.get("resources") or {}
     res = {"papers": [x for x in (link(m.get("title"), m.get("url"), te=str(m.get("title_te", ""))[:160]) for m in r.get("mocks", [])) if x],
-           "channels": [x for x in (link(c.get("title"), c.get("url"), s=str(c.get("subject", ""))[:80], s_te=str(c.get("subject_te", ""))[:80]) for c in r.get("channels", [])) if x],
+           "channels": [x for x in (link(c.get("title") or c.get("name"), c.get("url"), s=str(c.get("subject", ""))[:80], s_te=str(c.get("subject_te", ""))[:80]) for c in r.get("channels", [])) if x],
            "read": [x for x in (link(c.get("title"), c.get("url"), te=str(c.get("title_te", ""))[:140], p=str(c.get("paper", ""))[:20]) for c in r.get("read", [])) if x]}
     g = e.get("guide") or {}
     guide = [{"en": str(sec.get("h", ""))[:80], "te": str(sec.get("h_te", ""))[:80],

@@ -1,0 +1,59 @@
+; Kalpa gold EA - all-timeframes brain, DEMO account only, $10K (A420, 5 Dec 2026). Not for a paid or real-money account, and not for a prop challenge.
+; 12h buy (all sessions) + Donchian H4 / H1 / M30 with the H4 trend (Asia + London) + M15 and M5 pullback entries held until the H4 trend ends + news drift (New York).
+; Backtest 2009-2026 (risk-weighted): about 531 trades a year, +21.8R a year, worst drop 81.9R, 16 of 18 years up, 2026 +49.0R (all-timeframes-brain-2026-12-05.md).
+; On E8 rules it is close to a coin flip: 110 of 186 replayed challenges passed and 76 failed at 0.50% risk. All its trend parts lose together when gold goes sideways.
+; The M15 and M5 trades win about 1 in 8 and 1 in 11; their profit comes from a few very large winners. Long losing runs are normal for them.
+; Risk: always 0.01 lot; a trade is skipped when 0.01 lot would risk more than 1.5 x its budget (budget = 0.80% x weight: H1 0.5, M30 0.35, M15 0.25, M5 0.125).
+inp_Stage=1
+inp_Program=8
+inp_AccountSize=10000
+inp_MinProfitDays=0
+; A393: the next four lines stop E8-style day rules from closing the one 0.01-lot trade early (the backtest has no such exits).
+; A day's swing of one trade can reach about $360 (from +2R floating back to its stop), so the day stop is $400.
+inp_FirmDailyLossPct=5.0
+inp_FirmMaxLossPct=8
+inp_PropDailyStopPct=4.0
+inp_DailyProfitCapPct=0.0
+inp_MetalLeverage=15
+inp_ProfitTarget=10850
+inp_EquityFloor=0
+inp_RiskPct=0.30
+; A389: 1.5 made the Friday rule close every position held over a weekend once gold is above $4,000
+; (3.75% gap x price x 0.01 lot > $150). 2.5 lets one 0.01-lot trade stay open up to about $6,600, as in the backtest.
+inp_WeekendLossBudgetPct=2.5
+inp_DailyLossLimit=400
+inp_NewsDeriskMin=0
+; A389: 12h stops grew with gold (median $32 in 2025, $74 in 2026, up to $172). At 0.45 the EA skipped 64% of 2026 setups.
+; 0.80 with the lot capped at 0.01 takes every setup with a stop up to $120; the money at risk is the stop itself.
+inp_MixRiskPct=0.80
+inp_MixMaxLot=0.01
+; A376 (5 Dec 2026): EA-order retest. Only MSNR fresh_v long H12 passed; every other strategy is off.
+inp_W_FreshLongH1=0.0
+inp_W_QmLongH1=0.0
+inp_W_QmShortH1=0.0
+inp_W_Ema9H2=0.0
+inp_W_FreshLongH2=0.0
+inp_W_FreshShortH2=0.0
+inp_W_QmLongH2=0.0
+inp_W_Ema9H4=0.0
+inp_W_FreshLongH4=0.0
+inp_W_FreshShortH4=0.0
+inp_W_QmLongH4=0.0
+inp_W_QmShortH4=0.0
+inp_W_FreshLongH12=1.0
+; A402: Donchian H4 trend breakout on
+inp_W_DonchH4=1.0
+; A419: Donchian entries in Asia + London only; news drift on
+inp_DonchLastEntryHour=15
+inp_W_NewsDrift=1.0
+; A420: the lower timeframes, at reduced risk weights
+inp_W_DonchH1=0.5
+inp_W_DonchM30=0.35
+inp_W_PullM15=0.25
+inp_W_PullM5=0.125
+; brain v3: no picking filter
+inp_BrainMin=0.0
+inp_MixStreakSizing=false
+inp_MainWeight=0.0
+; demo money only: send orders
+inp_DryRun=false

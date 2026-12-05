@@ -61,17 +61,22 @@ input double   inp_W_QmShortM15      = 0.0;    // MSNR qm short M15 scalp (A395;
 input double   inp_W_DonchH4         = 0.0;    // Donchian 20/10 trend breakout H4 (A401/A403: +0.141R over 753 trades; off unless a preset turns it on)
 input double   inp_W_NewsDrift       = 0.0;    // News drift (A410/A419: +0.129R over 334 trades, fading since 2018; off unless a preset turns it on)
 input int      inp_DonchLastEntryHour = 24;    // A419: Donchian entries only up to this server hour (15 = Asia + London sessions; 24 = any hour)
+input double   inp_W_DonchH1         = 0.0;    // A420: Donchian 20/10 on H1, only with the H4 trend (A413: +0.064R)
+input double   inp_W_DonchM30        = 0.0;    // A420: Donchian 20/10 on M30, only with the H4 trend (A413: +0.036R, no margin for a wider spread)
+input double   inp_W_PullM15         = 0.0;    // A420: M15 pullback entry with the H4 trend, exit when the H4 trend ends (A414: +0.112R, wins 1 trade in 8)
+input double   inp_W_PullM5          = 0.0;    // A420: the same on M5 (A414: +0.093R, wins 1 trade in 11, negative at doubled spread)
 input bool     inp_MixStreakSizing   = false;  // A376: 1.5x after a win / 0.75x after a loss (off: not part of the EA-order test)
 input double   inp_MixTargetR        = 2.0;    // A387: target of the limit-order strategies in R (2.0 = as tested since A376; 1.0 = more winners, less profit)
 input bool     inp_MixKeepSlow       = false;  // A389: true = 12h+ limit orders rest through rollover/news/spike gates (A376). Off: the live-matched backtests (A386, A388) cancel on every gate, and that tested better
 input double   inp_BrainMin          = 0.0;    // A394: quant brain filter. Above 0 = place a limit order only when the brain's score is at least this (0 = off)
 
-#define MIX_N 23
+#define MIX_N 27
 #define MIX_FRESH 0
 #define MIX_QM    1
 #define MIX_EMA9  2
 #define MIX_DONCH 3   // A402: Donchian trend breakout (market order, exit on the opposite 10-bar channel)
 #define MIX_NEWS  4   // A419: news drift (125 minutes after a scheduled US release, with the move, 24-hour hold)
+#define MIX_PULL  5   // A420: small-chart pullback entry with the H4 trend, exit when that H4 trend ends
 
 struct MixStrat
 {
@@ -275,6 +280,72 @@ private:
       for(int j = k - 10; j <= k - 1; j++) { hh = MathMax(hh, b.h[j]); ll = MathMin(ll, b.l[j]); }
       if(side == 1) return (b.c[k] < ll) ? 1 : 0;
       return (b.c[k] > hh) ? 1 : 0;
+   }
+
+   //--- A420 H4 trend state (research/scalp_trend.py::h4_state): +1 / -1 from the close of an H4 20-bar breakout until
+   //    the close of the bar that exits it (close beyond the opposite 10-bar channel), else 0. Replayed over the loaded bars.
+   int H4State()
+   {
+      MixBars b;
+      if(!Load(PERIOD_H4, false, b)) return 0;
+      int s = 0;
+      for(int k = 20; k < b.n; k++)
+      {
+         double hh20 = b.h[k - 1], ll20 = b.l[k - 1], hh10 = b.h[k - 1], ll10 = b.l[k - 1];
+         for(int j = k - 20; j <= k - 1; j++)
+         {
+            hh20 = MathMax(hh20, b.h[j]); ll20 = MathMin(ll20, b.l[j]);
+            if(j >= k - 10) { hh10 = MathMax(hh10, b.h[j]); ll10 = MathMin(ll10, b.l[j]); }
+         }
+         if(s == 1 && b.c[k] < ll10) s = 0;
+         else if(s == -1 && b.c[k] > hh10) s = 0;
+         if(s == 0) s = (b.c[k] > hh20) ? 1 : ((b.c[k] < ll20) ? -1 : 0);
+      }
+      return s;
+   }
+
+   //--- A420 pullback with the trend (research/brain_v7.py::entry_exit): the last closed bar closes outside the Bollinger
+   //    band (20, 2.0) against the H4 trend; stop distance = 2 x ATR(20) of this chart
+   bool PullSignal(const MixBars &b, int h4, int &side, double &dist)
+   {
+      int k = b.n - 1;
+      side = 0; dist = 0.0;
+      if(k < 20 || h4 == 0) return false;
+      double sum = 0.0, sq = 0.0, tr = 0.0;
+      for(int j = k - 19; j <= k; j++)
+      {
+         sum += b.c[j];
+         tr  += MathMax(b.h[j] - b.l[j], MathMax(MathAbs(b.h[j] - b.c[j - 1]), MathAbs(b.l[j] - b.c[j - 1])));
+      }
+      double sma = sum / 20.0;
+      for(int j = k - 19; j <= k; j++) sq += (b.c[j] - sma) * (b.c[j] - sma);
+      double sd = MathSqrt(sq / 20.0);
+      dist = 2.0 * tr / 20.0;
+      if(h4 == 1 && b.c[k] < sma - 2.0 * sd) side = 1;
+      if(h4 == -1 && b.c[k] > sma + 2.0 * sd) side = -1;
+      return (side != 0 && dist > 0.0);
+   }
+
+   //--- A420 one market order with a stop and no target, behind the same sizing, risk-room, order and dry-run checks
+   void SendMarket(int i, datetime bar, int side, double dist)
+   {
+      string why;
+      MqlTick tk; if(!SymbolInfoTick(EA_SYMBOL, tk)) return;
+      double en = (side == 1) ? tk.ask : tk.bid;
+      double st = en - side * dist;
+      double r_usd; double lot = Lot(i, dist, r_usd);
+      if(lot <= 0 || !RoomFor(r_usd)) return;
+      if(!OrderAllowed(side, lot, en, why)) { Logger.Info("MIX", m_s[i].name + " skipped: " + why); return; }
+      string cm = StringFormat("m%d|%.2f|%I64d", i, r_usd, (long)bar);
+      if(Config.DryRun)
+      {
+         Logger.Info("MIX", StringFormat("DRY-RUN %s %s market lot=%.2f sl=%.2f no tp (not sent)", m_s[i].name, side == 1 ? "BUY" : "SELL", lot, st));
+         return;
+      }
+      m_trade.SetExpertMagicNumber(Magic(i));
+      bool ok = (side == 1) ? m_trade.Buy(lot, EA_SYMBOL, 0, NormalizeDouble(st, _Digits), 0, cm)
+                            : m_trade.Sell(lot, EA_SYMBOL, 0, NormalizeDouble(st, _Digits), 0, cm);
+      Logger.Info("MIX", StringFormat("%s %s market lot=%.2f sl=%.2f no tp ok=%d rc=%d", m_s[i].name, side == 1 ? "BUY" : "SELL", lot, st, (int)ok, m_trade.ResultRetcode()));
    }
 
    bool Ema9Signal(const MixBars &b, int &side, double &stop)
@@ -594,6 +665,7 @@ private:
          if(!Load(m_s[i].tf, false, b)) return;
          int dside = 0; double ddist = 0;
          if(!DonchSignal(b, dside, ddist)) return;
+         if(m_s[i].tf != PERIOD_H4 && H4State() != dside) return;             // A420: H1 and M30 breakouts only with the H4 trend
          MqlTick dtk; if(!SymbolInfoTick(EA_SYMBOL, dtk)) return;
          double den = (dside == 1) ? dtk.ask : dtk.bid;
          double dst = den - dside * ddist;
@@ -610,6 +682,17 @@ private:
          bool dok = (dside == 1) ? m_trade.Buy(dlot, EA_SYMBOL, 0, NormalizeDouble(dst, _Digits), 0, dcm)
                                  : m_trade.Sell(dlot, EA_SYMBOL, 0, NormalizeDouble(dst, _Digits), 0, dcm);
          Logger.Info("MIX", StringFormat("%s %s market lot=%.2f sl=%.2f no tp ok=%d rc=%d", m_s[i].name, dside == 1 ? "BUY" : "SELL", dlot, dst, (int)dok, m_trade.ResultRetcode()));
+         return;
+      }
+      if(m_s[i].kind == MIX_PULL)                               // A420: small-chart entry, H4-trend exit
+      {
+         if(TimeCurrent() - (bar + PeriodSeconds(m_s[i].tf)) > 300) return;   // as tested: an entry minute with the gate shut is lost
+         MqlDateTime pnow; TimeToStruct(TimeCurrent(), pnow);
+         if(pnow.hour > inp_DonchLastEntryHour) return;                       // the same session switch as the Donchian entries
+         if(!Load(m_s[i].tf, false, b)) return;
+         int pside = 0; double pdist = 0;
+         if(!PullSignal(b, H4State(), pside, pdist)) return;
+         SendMarket(i, bar, pside, pdist);
          return;
       }
       if(m_s[i].kind == MIX_NEWS)                               // A419: research/brain_v5.py news_moves + news_signals (drift)
@@ -765,6 +848,26 @@ private:
                Logger.Error("MIX", StringFormat("%s channel exit FAILED ticket=%I64u rc=%d (retry in 10 s)", m_s[i].name, tk, xrc));
             continue;
          }
+         if(m_s[i].kind == MIX_PULL)                               // A420: closed when the H4 trend that allowed it ends; checked once per new H4 bar
+         {
+            datetime hbar = iTime(EA_SYMBOL, PERIOD_H4, 1);
+            if(hbar == 0 || hbar == m_s[i].exit_bar) continue;
+            int pos_side = (PositionGetInteger(POSITION_TYPE) == POSITION_TYPE_BUY) ? 1 : -1;
+            if(H4State() == pos_side) { m_s[i].exit_bar = hbar; continue; }
+            if(Throttled(tk)) continue;
+            MarkTry(tk);
+            m_trade.SetExpertMagicNumber(Magic(i));
+            bool pok = m_trade.PositionClose(tk);
+            uint prc = m_trade.ResultRetcode();
+            if(pok && (prc == TRADE_RETCODE_DONE || prc == TRADE_RETCODE_DONE_PARTIAL))
+            {
+               m_s[i].exit_bar = hbar;
+               Logger.Info("MIX", m_s[i].name + " trend exit (the H4 trend ended)");
+            }
+            else
+               Logger.Error("MIX", StringFormat("%s trend exit FAILED ticket=%I64u rc=%d (retry in 10 s)", m_s[i].name, tk, prc));
+            continue;
+         }
          datetime opened = (datetime)PositionGetInteger(POSITION_TIME);
          if(TimeCurrent() - opened >= m_s[i].hold * PeriodSeconds(m_s[i].tf))
          {
@@ -861,6 +964,10 @@ public:
       Def(20, "MSNR qm short M15",      PERIOD_M15, MIX_QM,    -1, 20, 48, inp_W_QmShortM15);
       Def(21, "Donchian H4",            PERIOD_H4,  MIX_DONCH,  0,  1, 20000, inp_W_DonchH4);   // A402: no time exit (20,000 bars); the channel exit closes it
       Def(22, "News drift",             PERIOD_M5,  MIX_NEWS,   0,  1, 288,   inp_W_NewsDrift); // A419: time exit after 288 M5 bars = 24 hours
+      Def(23, "Donchian H1",            PERIOD_H1,  MIX_DONCH,  0,  1, 20000, inp_W_DonchH1);   // A420: needs the H4 trend on its side
+      Def(24, "Donchian M30",           PERIOD_M30, MIX_DONCH,  0,  1, 20000, inp_W_DonchM30);
+      Def(25, "Pullback M15",           PERIOD_M15, MIX_PULL,   0,  1, 20000, inp_W_PullM15);   // A420: closed by the H4 trend's end or its stop
+      Def(26, "Pullback M5",            PERIOD_M5,  MIX_PULL,   0,  1, 20000, inp_W_PullM5);
       m_atr15 = iATR(EA_SYMBOL, PERIOD_M15, 14);
       m_trade.SetTypeFillingBySymbol(EA_SYMBOL);
       m_trade.SetDeviationInPoints((ulong)MathMax(1.0, MathRound(Config.PipsToPoints(Config.SlippageMax))));

@@ -1,0 +1,56 @@
+; Kalpa gold EA - quant brain with scalping, 60% win-rate setting, DEMO account only, $10K (A396, 5 Dec 2026). NOT production grade. Not for a paid or real-money account.
+; 19 limit-order strategies are on: 8 scalping (M5, M15) and 11 slower (H1, H2, H4, H12). The brain scores every setup and trades those at or above inp_BrainMin.
+; Target 0.5R (half the risk), always 0.01 lot. Backtest 2013-2026 with live rules: about 70 trades a week, 61.4% wins, -0.069R a trade (-$11,989).
+; It wins 6 trades in 10 and still loses: a win pays half of what a loss costs, so break-even needs 66.7% wins plus spread. Last two years: 61.3% wins, -$6,009. Shuffled-label brain: 60.7%, -0.082R.
+; Risk: always 0.01 lot. A trade risks its stop distance: about $3-$10 on M5, $6-$17 on M15, $10-$40 on H1-H4, up to $120 on H12. Several trades can be open at once.
+inp_Stage=1
+inp_Program=8
+inp_AccountSize=10000
+inp_MinProfitDays=0
+; A393: the next four lines stop E8-style day rules from closing the one 0.01-lot trade early (the backtest has no such exits).
+; A day's swing of one trade can reach about $360 (from +2R floating back to its stop), so the day stop is $400.
+inp_FirmDailyLossPct=5.0
+inp_FirmMaxLossPct=8
+inp_PropDailyStopPct=4.0
+inp_DailyProfitCapPct=0.0
+inp_MetalLeverage=15
+inp_ProfitTarget=10850
+inp_EquityFloor=0
+inp_RiskPct=0.30
+; A389: 1.5 made the Friday rule close every position held over a weekend once gold is above $4,000
+; (3.75% gap x price x 0.01 lot > $150). 2.5 lets one 0.01-lot trade stay open up to about $6,600, as in the backtest.
+inp_WeekendLossBudgetPct=2.5
+inp_DailyLossLimit=400
+inp_NewsDeriskMin=0
+; A389: 12h stops grew with gold (median $32 in 2025, $74 in 2026, up to $172). At 0.45 the EA skipped 64% of 2026 setups.
+; 0.80 with the lot capped at 0.01 takes every setup with a stop up to $120; the money at risk is the stop itself.
+inp_MixRiskPct=0.80
+inp_MixMaxLot=0.01
+; A376 (5 Dec 2026): EA-order retest. Only MSNR fresh_v long H12 passed; every other strategy is off.
+inp_W_FreshLongH1=1.0
+inp_W_QmLongH1=1.0
+inp_W_QmShortH1=1.0
+inp_W_Ema9H2=0.0
+inp_W_FreshLongH2=1.0
+inp_W_FreshShortH2=1.0
+inp_W_QmLongH2=1.0
+inp_W_Ema9H4=0.0
+inp_W_FreshLongH4=1.0
+inp_W_FreshShortH4=1.0
+inp_W_QmLongH4=1.0
+inp_W_QmShortH4=1.0
+inp_W_FreshLongH12=1.0
+inp_W_FreshLongM5=1.0
+inp_W_FreshShortM5=1.0
+inp_W_QmLongM5=1.0
+inp_W_QmShortM5=1.0
+inp_W_FreshLongM15=1.0
+inp_W_FreshShortM15=1.0
+inp_W_QmLongM15=1.0
+inp_W_QmShortM15=1.0
+inp_MixStreakSizing=false
+inp_MainWeight=0.0
+; demo money only: send orders
+inp_DryRun=false
+inp_MixTargetR=0.5
+inp_BrainMin=0.4875

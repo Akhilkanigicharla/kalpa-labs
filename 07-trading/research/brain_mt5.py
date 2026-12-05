@@ -99,12 +99,12 @@ def walk_forward(pool: pd.DataFrame, shuffle: bool = False) -> np.ndarray:
     return keep
 
 
-def simulate(m1s, gs, ge, pool: pd.DataFrame, mask: np.ndarray) -> pd.DataFrame:
+def simulate(m1s, gs, ge, pool: pd.DataFrame, mask: np.ndarray, rr: float = RR) -> pd.DataFrame:
     out = []
     for sid, (setup, side, tf) in enumerate(STREAMS):
         me = pool.sid.values == sid; k = np.zeros(int(me.sum()), bool); k[pool.zi.values[me & mask]] = True
         if k.any():
-            out.append(L.run(m1s, gs, ge, setup, side, tf, rr=RR, max_stop=MAX_STOP, spread=L.SPREAD, cost=0.0, keep=k))
+            out.append(L.run(m1s, gs, ge, setup, side, tf, rr=rr, max_stop=MAX_STOP, spread=L.SPREAD, cost=0.0, keep=k))
     t = pd.concat(out, ignore_index=True)
     return t[t.t_in >= f"{FIRST_YEAR}-01-01"].sort_values("t_in").reset_index(drop=True)
 

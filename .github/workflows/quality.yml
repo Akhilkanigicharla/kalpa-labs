@@ -65,6 +65,8 @@ jobs:
         run: python3 00-hq/tools/eng_check.py | tee -a "$GITHUB_STEP_SUMMARY"
       - name: eng_check world ids b1–b7 (A328)
         run: python3 00-hq/tools/test_eng_check.py
+      - name: Security headers of every site (A266; reads the Deals pages built above)
+        run: python3 00-hq/site/test_headers.py
       - name: Openverse image helper tests (A209, offline)
         run: python3 00-hq/tools/test_openverse_images.py
       - name: Render free hours budget (A225; n8n keep-awake must fit 750 h)

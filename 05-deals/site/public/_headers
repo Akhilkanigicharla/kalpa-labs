@@ -1,6 +1,7 @@
 # Security headers for every page (Cloudflare Pages / Netlify both read this file). Standard: 00-hq/design/ENGINEERING-CHECKS.md
+# style-src keeps 'unsafe-inline' because Astro inlines the components' <style> blocks; scripts never get it.
 /*
-  Strict-Transport-Security: max-age=31536000
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY

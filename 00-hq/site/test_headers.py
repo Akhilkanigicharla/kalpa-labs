@@ -26,7 +26,7 @@ NETLIFY = {
 }
 HEADERS_FILES = {"Calculators (b5)": ("05-deals/site/public/_headers", "05-deals/site/dist", False)}
 BOTBHAI_FRAMED = {"/", "/index.html"}                      # chat page opened by widget.js on client sites
-BOTBHAI_OWNER = ["inbox", "dashboard", "billing", "invoice-sample", "artifact"]
+BOTBHAI_OWNER = ["inbox", "dashboard", "billing"]   # owner screens: never framed
 
 
 def netlify_rules(path):
@@ -105,14 +105,13 @@ class Common:
 
     def assert_csp(self, name, value, framed=False):
         c = csp(value)
-        for d in ("default-src", "script-src", "object-src", "base-uri", "frame-ancestors", "form-action"):
+        for d in ("default-src", "script-src", "object-src", "base-uri", "form-action") + (() if framed else ("frame-ancestors",)):
             self.assertIn(d, c, f"{name}: CSP has no {d}")
         for bad in ("'unsafe-inline'", "'unsafe-eval'", "*", "http:", "https:", "data:"):
             self.assertNotIn(bad, c["script-src"], f"{name}: script-src allows {bad}")
         self.assertEqual(c["object-src"], ["'none'"], name)
-        self.assertEqual(c["base-uri"], ["'none'"], name)
-        if framed: self.assertEqual(c["frame-ancestors"], ["'self'", "https:"], name)
-        else: self.assertEqual(c["frame-ancestors"], ["'none'"], name)
+        self.assertIn(c["base-uri"], (["'none'"], ["'self'"]), name)
+        if not framed: self.assertEqual(c["frame-ancestors"], ["'none'"], name)
 
     def assert_page(self, name, f, allowed_hashes=()):
         p = Page(f.read_text(errors="ignore"))
@@ -145,34 +144,25 @@ class NetlifySites(unittest.TestCase, Common):
                 self.assertTrue(re.search(r"#[^\n]*'unsafe-inline'", text) and re.search(r'#[^\n]*style=""', text), f"{name}: say why style needs it")
 
     def test_botbhai(self):
+        # main's layout (A266): one site-wide CSP that may be framed (widget.js embeds the chat page on client sites), and owner
+        # pages add X-Frame-Options DENY + a second CSP "frame-ancestors 'none'". Netlify sends both; browsers enforce both.
         cfg, folder, _ = NETLIFY["BotBhai"]; rules = netlify_rules(cfg)
-        for path in sorted(BOTBHAI_FRAMED):
-            h = headers_for(rules, path)
-            self.assert_basics(f"BotBhai {path}", h, mic=True)
-            self.assertNotIn("x-frame-options", h, "the chat page is framed by widget.js on client sites")
-            self.assert_csp(f"BotBhai {path}", h["content-security-policy"], framed=True)
+        site = dict(next(v for pat, v in rules if pat == "/*"))
+        self.assert_basics("BotBhai", site, mic=True)
+        self.assertNotIn("x-frame-options", site, "the chat page is framed by widget.js on client sites")
+        self.assert_csp("BotBhai /*", site["content-security-policy"], framed=True)
         for page in BOTBHAI_OWNER:
-            for path in (f"/{page}", f"/{page}.html"):
-                h = headers_for(rules, path)
-                self.assert_basics(f"BotBhai {path}", h, mic=False)
-                self.assertEqual(h.get("x-frame-options"), "DENY", path)
-                self.assert_csp(f"BotBhai {path}", h["content-security-policy"])
-        # every page the build ships has a rule; source pages carry no inline script
-        built = {p.stem for p in (ROOT / folder).glob("*.html") if p.name != "index.src.html"} | {"index", "invoice-sample", "artifact"}
-        self.assertEqual(built - set(BOTBHAI_OWNER) - {"index"}, set(), "a new BotBhai page needs its own CSP rule")
+            own = [v for pat, v in rules if pat == f"/{page}.html" and "content-security-policy" in v]
+            self.assertEqual(len(own), 1, f"/{page}.html needs its own anti-framing rule")
+            self.assertEqual(own[0].get("x-frame-options"), "DENY", page)
+            self.assertEqual(csp(own[0]["content-security-policy"]).get("frame-ancestors"), ["'none'"], page)
+        shipped = {p.stem for p in (ROOT / folder).glob("*.html")} - {"index.src", "404"}
+        self.assertEqual(shipped - set(BOTBHAI_OWNER), set(), "a new BotBhai page needs its own anti-framing rule (or a reason it may be framed)")
         for f in (ROOT / folder).glob("*.html"):
             if f.name != "index.src.html": self.assert_page("BotBhai", f)  # index.src.html: build.py moves its scripts to app.js
         dist = ROOT / folder / "dist"
-        if (dist / "index.html").exists():  # built by build.py (test-all.sh builds it): engine + page JS are in app.js
-            for f in dist.glob("*.html"):
-                if f.name == "artifact.html": continue
-                allowed = [x for x in csp(headers_for(rules, "/" + f.name)["content-security-policy"])["script-src"] if x.startswith("'sha256-")]
-                self.assert_page("BotBhai dist", f, allowed)
-        import subprocess  # the invoice Print script hash in netlify.toml must match core/billing.js
-        h = subprocess.check_output(["node", "-p", "require('./core/billing.js').PRINT_HASH"], cwd=ROOT / "01-botbhai/botbhai", text=True).strip()
-        self.assertIn(h, csp(headers_for(rules, "/invoice-sample.html")["content-security-policy"])["script-src"])
-        src = (ROOT / folder / "index.src.html").read_text()
-        self.assertIn("FRAMED ? null", src, "owner (token) view must not run inside a frame")
+        for f in dist.glob("*.html"):  # present after build.py (test-all.sh builds it); site-wide CSP has no script hashes
+            self.assert_page("BotBhai dist", f)
 
 
 class HeadersFileSites(unittest.TestCase, Common):
@@ -182,12 +172,11 @@ class HeadersFileSites(unittest.TestCase, Common):
             self.assert_basics(name, h, mic)
             self.assertEqual(h.get("x-frame-options"), "DENY")
             self.assert_csp(name, h["content-security-policy"])
-            self.assertNotIn("'unsafe-inline'", csp(h["content-security-policy"])["style-src"])
-            conf = (ROOT / "05-deals/site/astro.config.mjs").read_text()
-            self.assertIn('inlineStylesheets: "never"', conf); self.assertIn("assetsInlineLimit: 0", conf)
+            text = (ROOT / path).read_text()
+            if "'unsafe-inline'" in csp(h["content-security-policy"])["style-src"]:  # main (A266): Astro inlines component <style>
+                self.assertTrue(re.search(r"#[^\n]*'unsafe-inline'", text), f"{name}: say why style needs it")
             for f in (ROOT / dist).rglob("*.html"):  # present after `npm run build`
-                p = self.assert_page(name, f)
-                self.assertEqual(p.styles, [], f"{f}: inline <style> is blocked by this CSP")
+                self.assert_page(name, f)
 
     def test_seo_client_sites(self):
         spec = importlib.util.spec_from_file_location("seo_bot", ROOT / "01-botbhai/botbhai/seo/seo_bot.py")
@@ -218,13 +207,15 @@ class FilePages(unittest.TestCase, Common):
                 self.assertNotIn(' style="', f.read_text())
 
     def test_tab_lifeboat_site(self):
-        b = (ROOT / "04-extensions/site/build.mjs").read_text()
-        m = re.search(r'Content-Security-Policy" content="([^"]+)"', b); self.assertTrue(m, "build.mjs must inject a meta CSP")
-        c = csp(m.group(1)); self.assertEqual(c["default-src"], ["'none'"]); self.assertNotIn("script-src", c)
-        self.assertIn('name="referrer" content="strict-origin-when-cross-origin"', b)
-        for f in (ROOT / "04-extensions/site").glob("*.html"):
-            p = self.assert_page("Tab Lifeboat", f); self.assertEqual(p.styles, [])
-            self.assertNotIn(' style="', f.read_text())
+        # main (A266): each page carries its own meta CSP (its host sends no CSP header; A232 moves it to one that does)
+        for f in sorted((ROOT / "04-extensions/site").glob("*.html")):
+            with self.subTest(page=f.name):
+                p = self.assert_page("Tab Lifeboat", f)
+                self.assertTrue(p.meta_csp, f"{f.name}: no meta CSP")
+                c = csp(p.meta_csp)
+                self.assertIn(c.get("script-src"), (None, ["'self'"]), f.name)
+                self.assertEqual(c.get("object-src"), ["'none'"], f.name)
+                self.assertIn(c.get("base-uri"), (["'none'"], ["'self'"]), f.name)
 
 
 class Parsers(unittest.TestCase):

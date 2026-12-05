@@ -1436,5 +1436,24 @@
    "01-botbhai/design/load-pen-test.md"
   ],
   "output": "00-hq/knowledge/K234.md"
+ },
+ {
+  "id": "K235",
+  "world": "hq",
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-05T16:10:00Z",
+  "updated": "2026-12-05T16:10:00Z",
+  "context_chars": 4000,
+  "owner": "HQ",
+  "tries": 0,
+  "title": "A270 prep: PostHog cookieless analytics on the HQ site, notes + privacy line",
+  "details": "For roadmap A270 (PostHog cookieless pageviews on https://kalpalabs.dpdns.org, EU cloud): (1) from PostHog's own docs, list the exact posthog-js init options for cookieless / no-persistence tracking (persistence 'memory', autocapture off, no session recording, IP handling), the EU ingestion and asset hosts that CSP connect-src and script-src must allow, and the docs URLs used; (2) draft a 2-sentence privacy-page line in plain English and in Telugu script: we count page visits without cookies or personal data, through PostHog in the EU. Under 300 words. Write 'unverified' for anything not on a PostHog page.",
+  "read": [
+   "00-hq/ROADMAP.md",
+   "00-hq/site/netlify.toml",
+   "00-hq/site/privacy.html"
+  ],
+  "output": "00-hq/knowledge/K235.md"
  }
 ]

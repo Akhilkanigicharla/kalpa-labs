@@ -10,6 +10,7 @@ For one client it generates (into --out):
                                   ("local": {"Jubilee Hills": {"directions", "landmarks", "photos", "reviews"}}); at most
                                   12 pages in all, and an area whose text copies another page is skipped (no doorway pages)
   site/sitemap.xml, robots.txt, llms.txt   for Google and AI crawlers
+  site/_headers                   security headers (Netlify / Cloudflare Pages): no scripts run, the one <style> allowed by hash
   gbp_posts.csv                   12 weeks of Google Business Profile posts (offers, tips, festivals)
   citations.csv                   free listings to create, with the exact NAP to paste everywhere
   keywords.csv                    the search phrases each page targets
@@ -18,7 +19,7 @@ For one client it generates (into --out):
 Usage: python seo/seo_bot.py --setup salon --config client.json --out build/glow-studio
        (client.json overrides the setup's bot.config.json: business, address, phone, whatsapp, areas, site_url)
 """
-import argparse, csv, datetime as dt, html, json, pathlib, re, sys, urllib.parse
+import argparse, base64, csv, hashlib, datetime as dt, html, json, pathlib, re, sys, urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SCHEMA_TYPE = {"salon": "BeautySalon", "gym": "ExerciseGym", "realestate": "RealEstateAgent", "examkits": "EducationalOrganization"}
@@ -115,6 +116,17 @@ def page(setup, cfg, title, desc, body, url, service=None, area=None):
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{url}">
 <meta property="og:image" content="{og_image(cfg)}"><meta property="og:image:alt" content="{html.escape(cfg['business'])}"><meta name="twitter:card" content="summary_large_image">
 {FONTS}<style>{CSS}</style>{ld}</head><body><main>{body}</main><a class="wa" href="{wa}">Book on WhatsApp</a></body></html>"""
+
+def headers_file():
+    """_headers for a client site (A266): HSTS, nosniff, no framing, and a CSP where no script runs (JSON-LD is data) and
+    only our one <style> block (by hash) and Google Fonts may style the page."""
+    style = "'sha256-" + base64.b64encode(hashlib.sha256(CSS.encode()).digest()).decode() + "'"
+    policy = (f"default-src 'none'; script-src 'none'; style-src {style} https://fonts.googleapis.com; font-src https://fonts.gstatic.com; "
+              "img-src 'self' https: data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests")
+    h = {"Strict-Transport-Security": "max-age=31536000; includeSubDomains", "X-Content-Type-Options": "nosniff",
+         "Referrer-Policy": "strict-origin-when-cross-origin", "X-Frame-Options": "DENY",
+         "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()", "Content-Security-Policy": policy}
+    return "/*\n" + "".join(f"  {k}: {v}\n" for k, v in h.items())
 
 def og_image(cfg):
     """The client's own cover photo when the config has one (https or a path on their site), else our plain card."""
@@ -216,6 +228,7 @@ def build(setup, cfg, out):
     if not (cfg.get("cover_photo") or "").strip():
         (site / "og.png").write_bytes(og_card_png())  # fallback share card; a real cover_photo replaces it
     (site / "favicon.svg").write_text(favicon(cfg))  # stops the /favicon 404 that Lighthouse logged as a console error
+    (site / "_headers").write_text(headers_file())
     (site / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {cfg['site_url']}/sitemap.xml\n")
     (site / "llms.txt").write_text(f"# {cfg['business']}\n\n> {cfg['address']}. {cfg['hours']}. Phone/WhatsApp {cfg['phone']}.\n\n## {cfg['catalogTitle']}\n" + "\n".join(f"- {c['name']}: {c['price']}" for c in cfg["catalog"]) + "\n")
     with open(out / "keywords.csv", "w", newline="", encoding="utf-8-sig") as f:

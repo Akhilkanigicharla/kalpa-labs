@@ -85,7 +85,7 @@ def fit(X, y):
     return HistGradientBoostingClassifier(**MODEL).fit(X, y)
 
 
-def walk_forward(pool: pd.DataFrame, shuffle: bool = False) -> np.ndarray:
+def walk_forward(pool: pd.DataFrame, shuffle: bool = False, pick: float = PICK) -> np.ndarray:
     """True for every setup from FIRST_YEAR on that the brain of its year lets through."""
     valid = pool[FEATURES].notna().all(axis=1).values; lab = valid & pool.ok.values; y = (pool.r.values > 0).astype(int)
     yr = pool.t.dt.year.values; keep = np.zeros(len(pool), bool); rng = np.random.default_rng(0); V = pool[FEATURES].values
@@ -94,7 +94,7 @@ def walk_forward(pool: pd.DataFrame, shuffle: bool = False) -> np.ndarray:
         if te.sum() == 0 or tr.sum() < 1000:
             continue
         m = fit(V[tr], rng.permutation(y[tr]) if shuffle else y[tr])
-        cut = np.quantile(m.predict_proba(V[tr])[:, 1], PICK)
+        cut = np.quantile(m.predict_proba(V[tr])[:, 1], pick)
         keep[np.flatnonzero(te)] = m.predict_proba(V[te])[:, 1] >= cut
     return keep
 

@@ -186,7 +186,7 @@
  {
   "priority": "P2",
   "context_chars": 8000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-11-28T05:30:00Z",
   "world": "b7",
   "id": "K198",
@@ -198,14 +198,13 @@
   ],
   "output": "00-hq/knowledge/K198.md",
   "min_items": 2,
-  "updated": "2026-12-05T08:51:47Z",
-  "tries": 1,
-  "vigil_notes": "FIX: incomplete, 0 of 2 required items. Write all 2, numbered 1 to 2."
+  "updated": "2026-12-05T08:59:43Z",
+  "tries": 1
  },
  {
   "priority": "P2",
   "context_chars": 8000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-11-28T05:30:00Z",
   "world": "b7",
   "id": "K199",
@@ -215,7 +214,8 @@
   "read": [
    "00-hq/ROADMAP.md"
   ],
-  "output": "00-hq/knowledge/K199.md"
+  "output": "00-hq/knowledge/K199.md",
+  "updated": "2026-12-05T09:01:45Z"
  },
  {
   "priority": "P2",

@@ -81,6 +81,6 @@ If the server is ever stopped, every open trade still has its stop-loss and targ
 - `journalctl -u kalpa-mt5 -n 50`: last 50 log lines
 - `sudo systemctl stop kalpa-mt5`: stop the bot (open trades keep their stop-loss)
 - `sudo PRESET=E8_Pro_10K_challenge.set bash setup_mt5_free_cloud.sh NEW_ZIP`: install a new EA version (asks for the login again, then restarts MT5)
-- **Rebuilt EA (A376, 5 Dec 2026), demo only:** `sudo PRESET=Demo_Rebuild_10K.set bash setup_mt5_free_cloud.sh EA_XAUUSD_rebuild_2026-12-05d.zip`. It runs one strategy (buy limits on the 12-hour chart, about 3 trades a month). The E8 and The5ers presets are log-only now: do not use them on a paid account (`07-trading/research/validation/rebuild-ea-order-2026-12-05.md`).
-- 54%-win variant (A387, same strategy with a 1R target, demo only): `sudo PRESET=Demo_Rebuild_10K_win54.set bash setup_mt5_free_cloud.sh EA_XAUUSD_rebuild_2026-12-05d.zip`
-- 61%-win variant (A391, 0.7R target, demo only; lost about $50 at 0.01 lot over Dec 2024–Dec 2026): `sudo PRESET=Demo_Rebuild_10K_win60.set bash setup_mt5_free_cloud.sh EA_XAUUSD_rebuild_2026-12-05d.zip`
+- **Rebuilt EA (A376, 5 Dec 2026), demo only:** `sudo PRESET=Demo_Rebuild_10K.set bash setup_mt5_free_cloud.sh EA_XAUUSD_rebuild_2026-12-05e.zip`. It runs one strategy (buy limits on the 12-hour chart, about 3 trades a month). The E8 and The5ers presets are log-only now: do not use them on a paid account (`07-trading/research/validation/rebuild-ea-order-2026-12-05.md`).
+- 54%-win variant (A387, same strategy with a 1R target, demo only): `sudo PRESET=Demo_Rebuild_10K_win54.set bash setup_mt5_free_cloud.sh EA_XAUUSD_rebuild_2026-12-05e.zip`
+- 61%-win variant (A391, 0.7R target, demo only; lost about $50 at 0.01 lot over Dec 2024–Dec 2026): `sudo PRESET=Demo_Rebuild_10K_win60.set bash setup_mt5_free_cloud.sh EA_XAUUSD_rebuild_2026-12-05e.zip`

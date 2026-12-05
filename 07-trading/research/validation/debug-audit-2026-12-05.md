@@ -45,3 +45,23 @@ From `research/debug_checks.py` on the A388 trade list (2R setting).
   is what check 3 enforces. One more reason not to buy that challenge.
 - **Not fixable from here:** compiling the EA, the terminal's history depth, and MT5's own Strategy Tester.
 Research only, not investment advice.
+
+## Second pass, same day (A392): every rule that can close an open trade
+Question: apart from stop, target and time limit, what in the EA can close or cut an open trade, and does the
+backtest have it? Found by reading every `ClosePositionByTicket`, `CloseOpenPositionSafely` and
+`EmergencyCloseAll` call (17 calls in 5 files).
+| Rule in the EA | What it does | In the backtest? | Demo presets now |
+|---|---|---|---|
+| News de-risk (A346, `inp_NewsDeriskMin=120`) | 2 hours before CPI / jobs / Fed and other high-impact US news it closes positions if a sudden 3% move would cost more than $200 minus the day's loss. One 0.01-lot trade is closed when it is already down about $88 or more that day | No | Off (`inp_NewsDeriskMin=0`) |
+| Daily profit cap (E8, 2% = $200) | Closes everything when equity is $200 above the day's start balance. A 2R trade with a stop over $100 would be closed at +$200, before its target | No | Off (`inp_DailyProfitCapPct=0`) |
+| Daily loss buffer (1.5% = $150 below the day's base) and daily loss limit ($150) | Closes everything and pauses for the day. A trade that falls from a floating profit back toward its stop can lose more than $150 in a day and would be closed early | No | $400 (`inp_PropDailyStopPct=4.0`, `inp_FirmDailyLossPct=5.0`, `inp_DailyLossLimit=400`) |
+| Friday weekend cut | Fixed in the first pass (budget 2.5%) | No | 2.5% |
+| Profit target reached (`inp_ProfitTarget=10850`) | Closes and stops trading when the balance reaches $10,850 | No | Unchanged: far away; raise it if the demo ever gets near |
+| Account-level stops (max loss 8%, fatal guards) | Close everything | No, and not wanted in a strategy test | Unchanged: they are the last safety net |
+| Time limit of the strategy (20 bars) | Closes the trade | Yes | Unchanged |
+These day rules exist for a prop-firm challenge. They are right for that and wrong for a test of whether the
+strategy behaves like its backtest, so the three `Demo_Rebuild_10K*` presets no longer use them. The E8 and
+The5ers presets are untouched and stay in dry-run.
+Not found in this pass: any trailing stop, break-even move or partial close acting on the mix strategies (the
+`Trail*` settings belong to the main engine, which is off with `inp_MainWeight=0`).
+Still open after two passes: the EA has not been compiled, and MT5's Strategy Tester has not been run.

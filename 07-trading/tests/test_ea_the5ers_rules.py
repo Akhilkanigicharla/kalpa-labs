@@ -282,7 +282,10 @@ def test_a389_demo_presets_take_every_tested_setup_at_minimum_lot_and_hold_weeke
         assert lot == 0.01                                                  # never more than the smallest order
         assert 1.5 * 10000 * risk / 100 >= 120                              # sizing rule accepts stops up to $120 (2026 median $74)
         assert 10000 * wk / 100 > 0.0375 * 5500 * 0.01 * 100                # one 0.01-lot trade survives the Friday gap check up to $5,500 gold
-        assert float(kv["inp_FirmDailyLossPct"]) * 100 > 120                # a full stop-out stays inside the daily loss limit ($250)
+        # A392: no E8-style day rule may close the single 0.01-lot trade before its stop, target or time limit
+        assert kv["inp_NewsDeriskMin"] == "0" and float(kv["inp_DailyProfitCapPct"]) == 0.0
+        day_stop = min(float(kv["inp_PropDailyStopPct"]), float(kv["inp_FirmDailyLossPct"]) - 1.0) * 100      # EA caps it at firm limit - 1%
+        assert day_stop >= 3 * 120 and float(kv["inp_DailyLossLimit"]) >= 3 * 120    # +2R floating back to a $120 stop is a $360 day
 
 
 def _ea(rel):

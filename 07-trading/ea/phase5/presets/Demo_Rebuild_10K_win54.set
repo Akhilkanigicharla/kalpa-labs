@@ -8,10 +8,12 @@ inp_Stage=1
 inp_Program=8
 inp_AccountSize=10000
 inp_MinProfitDays=0
-inp_FirmDailyLossPct=2.5
+; A392: the next four lines stop E8-style day rules from closing the one 0.01-lot trade early (the backtest has no such exits).
+; A day's swing of one trade can reach about $360 (from +2R floating back to its stop), so the day stop is $400.
+inp_FirmDailyLossPct=5.0
 inp_FirmMaxLossPct=8
-inp_PropDailyStopPct=1.5
-inp_DailyProfitCapPct=2.0
+inp_PropDailyStopPct=4.0
+inp_DailyProfitCapPct=0.0
 inp_MetalLeverage=15
 inp_ProfitTarget=10850
 inp_EquityFloor=0
@@ -19,7 +21,8 @@ inp_RiskPct=0.30
 ; A389: 1.5 made the Friday rule close every position held over a weekend once gold is above $4,000
 ; (3.75% gap x price x 0.01 lot > $150). 2.5 lets one 0.01-lot trade stay open up to about $6,600, as in the backtest.
 inp_WeekendLossBudgetPct=2.5
-inp_DailyLossLimit=150
+inp_DailyLossLimit=400
+inp_NewsDeriskMin=0
 ; A389: 12h stops grew with gold (median $32 in 2025, $74 in 2026, up to $172). At 0.45 the EA skipped 64% of 2026 setups.
 ; 0.80 with the lot capped at 0.01 takes every setup with a stop up to $120; the money at risk is the stop itself.
 inp_MixRiskPct=0.80

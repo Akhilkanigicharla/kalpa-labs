@@ -189,9 +189,16 @@ def summary(t: pd.DataFrame) -> dict:
 
 
 def load(path):
+    """Bars indexed by broker server time. A file with a `time_srv` column is already on the server clock (A388: the
+    MetaQuotes-Demo export is stamped server time minus 2 hours all year, so it is NOT UTC in summer); otherwise the
+    file is true UTC and is converted."""
     import scalp14 as S
     from winner_anatomy import utc_to_srv
-    m = S.load_m1(path); m.index = utc_to_srv(m.index)
+    d = pd.read_parquet(path)
+    if "time_srv" in d.columns:
+        m = d.set_index(pd.DatetimeIndex(d.pop("time_srv")))[["open", "high", "low", "close"]]
+    else:
+        m = S.load_m1(path); m.index = utc_to_srv(m.index)
     return m[~m.index.duplicated()].sort_index()
 
 

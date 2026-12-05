@@ -100,3 +100,7 @@ What would settle it: the 9 live trades (MT5 History for the week). Each can the
 unmatched rows explained gate by gate.
 Also asked: "earlier 48.9%, now 46.8%". Both are the same brain. 48.9% is its average over 2013–2026 (A381, 1R,
 best 10%; 49.5% in A382); 46.8% is 2026 alone, a year it had not seen. No setting was changed between them.
+
+
+## Correction, 5 Dec 2026 (A388)
+The MetaQuotes-Demo export used for 2026 is stamped server time minus 2 hours, not UTC, so March–October 2026 bars were one hour off in this run. Re-run on the corrected clock: no verdict changed; 2026 figures moved (12-hour buys at 2R −7.4R instead of −4.2R; rebuilt-EA order handling −15.9R instead of −10.8R; old live mix −57.6R instead of −51.2R); the 9-of-9 live match (winter week) is unchanged. Details: `broker-data-backtest-2026-12-05.md` section 1a.

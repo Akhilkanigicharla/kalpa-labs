@@ -90,3 +90,7 @@ Old live mix, seven streams together: 17,791 trades, -342.8R over 2009–2026 (-
 - The news list is still a stand-in for MT5's calendar; spread is one fixed number; the circuit breaker, daily caps and the EA+MSNR engine are not modelled.
 
 Run again: `cd 07-trading && python3 research/live_gates.py /tmp/gold_m1_stitched.parquet` (about 4 minutes). Numbers: `reports/live-match-2026-12-05.json`. Research only, not investment advice.
+
+
+## Correction, 5 Dec 2026 (A388)
+The MetaQuotes-Demo export used for 2026 is stamped server time minus 2 hours, not UTC, so March–October 2026 bars were one hour off in this run. Re-run on the corrected clock: no verdict changed; 2026 figures moved (12-hour buys at 2R −7.4R instead of −4.2R; rebuilt-EA order handling −15.9R instead of −10.8R; old live mix −57.6R instead of −51.2R); the 9-of-9 live match (winter week) is unchanged. Details: `broker-data-backtest-2026-12-05.md` section 1a.

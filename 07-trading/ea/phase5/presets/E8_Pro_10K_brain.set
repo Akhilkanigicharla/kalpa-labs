@@ -1,0 +1,51 @@
+; Kalpa gold EA - quant brain with scalping on E8 Markets "E8 Pro" $10K rules (A399, 5 Dec 2026). LOG-ONLY: sends no orders until the line inp_DryRun is changed.
+; Guard rails are E8_Pro_10K_challenge.set unchanged: risk 0.30% a trade, EA day stop 1.5%, day profit cap 2%, closed-loss cap $150, firm limits 2.5% a day and 8% total.
+; Bot: 19 strategies (8 scalping M5/M15 + 11 slower), brain cut-off 0.4875, target 0.3R (A398: 70.7% wins, -0.072R a trade; break-even is 76.9%).
+; E8 replay of that trade list, 162 challenges started monthly 2013-2026: 0 passed, 162 failed, median 60 days to the 8% loss line (production-e8-2026-12-05.md).
+; The gate for real orders (compile + replay + positive average R + two demo weeks matching) is NOT met. inp_DryRun=true makes the EA log every order it would send.
+; To arm it, change inp_DryRun to false. That is Akhil's decision and his line to change. Not investment advice.
+inp_Stage=1
+inp_Program=8
+inp_AccountSize=10000
+inp_MinProfitDays=0
+inp_FirmDailyLossPct=2.5
+inp_FirmMaxLossPct=8
+inp_PropDailyStopPct=1.5
+inp_DailyProfitCapPct=2.0
+inp_MetalLeverage=15
+inp_ProfitTarget=10850
+inp_EquityFloor=0
+inp_MixRiskPct=0.30
+inp_RiskPct=0.30
+; Audit 26 Nov 2026: a weekend gap is booked against Monday's 2.5% daily limit, so keep the worst-case gap loss inside the EA's 1.5% daily stop (default 3% > 2.5%).
+inp_WeekendLossBudgetPct=1.5
+; Recheck 27 Nov 2026: E8 breaches on BALANCE as well as equity (help centre, Daily Drawdown). The EA's 1.5% stop watches equity,
+; so a closed loss can pass $250 while open winners hide it. Cap the day's closed loss at $150 (default $300 > E8's $250).
+inp_DailyLossLimit=150
+inp_DryRun=true
+inp_W_FreshLongH1=1.0
+inp_W_QmLongH1=1.0
+inp_W_QmShortH1=1.0
+inp_W_Ema9H2=0.0
+inp_W_FreshLongH2=1.0
+inp_W_FreshShortH2=1.0
+inp_W_QmLongH2=1.0
+inp_W_Ema9H4=0.0
+inp_W_FreshLongH4=1.0
+inp_W_FreshShortH4=1.0
+inp_W_QmLongH4=1.0
+inp_W_QmShortH4=1.0
+inp_W_FreshLongH12=1.0
+inp_W_FreshLongM5=1.0
+inp_W_FreshShortM5=1.0
+inp_W_QmLongM5=1.0
+inp_W_QmShortM5=1.0
+inp_W_FreshLongM15=1.0
+inp_W_FreshShortM15=1.0
+inp_W_QmLongM15=1.0
+inp_W_QmShortM15=1.0
+; A395/A398: the brain (CBrainModel.mqh) trades setups scoring at or above this; target 0.3 x risk
+inp_MixTargetR=0.3
+inp_BrainMin=0.4875
+inp_MixStreakSizing=false
+inp_MainWeight=0.0

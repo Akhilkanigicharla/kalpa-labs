@@ -188,12 +188,12 @@
   "context_chars": 6000,
   "details": "List 8 calculators a Telugu deals channel could offer (for example EMI vs full price, no-cost EMI real cost, card offer savings, cashback vs discount, exchange offer value, price-drop tracker math, bundle vs single, GST-inclusive price). One numbered row each: what the buyer types, what it shows, which deal posts it helps (from 05-deals/PLAN.md only), a keep/drop suggestion with one reason, and any RBI or ASCI rule it must respect (say UNVERIFIED unless you quote the rule's own page). No sign-ups, no posting.",
   "min_items": 8,
-  "status": "todo",
+  "status": "rejected",
   "priority": "P2",
   "created": "2026-12-03T18:45:00Z",
   "output": "00-hq/knowledge/K213.md",
-  "updated": "2026-12-05T09:00:42Z",
-  "tries": 2,
+  "updated": "2026-12-05T09:03:29Z",
+  "tries": 3,
   "vigil_notes": "FIX: incomplete, 0 of 8 required items. Write all 8, numbered 1 to 8."
  }
 ]

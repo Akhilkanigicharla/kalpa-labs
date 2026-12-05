@@ -17,7 +17,7 @@ def test_saved_list_adds_up():
     t = pd.read_csv(W.CSV)
     assert set(t.setting) == {"2R", "1R"} and (t.stop_usd - (t.entry - t.stop)).abs().max() < 0.011
     rr = t.setting.str.rstrip("R").astype(float)
-    assert ((t.target - (t.entry + rr * (t.entry - t.stop))).abs() < 0.011).all()
+    assert ((t.target - (t.entry + rr * (t.entry - t.stop))).abs() < 0.035).all()     # prices are rounded to cents after the sum
     tr = t[t.status == "TRADE"]
     assert len(tr) == 2 and (tr.stop_usd <= W.MAX_STOP).all()
     assert ((tr.usd_at_001_lot - (tr.exit - tr.entry_fill)).abs() < 0.011).all()        # 0.01 lot: USD = price move

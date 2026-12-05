@@ -234,7 +234,7 @@ def test_strategy_weights_a376_ea_order_rebuild():
     for k, v in want.items():
         assert re.search(r"input double\s+inp_W_%s\s*=\s*%s;" % (k, re.escape(v)), m), k
         assert "inp_W_%s);" % k in m, k                                  # wired into Def()
-    assert "#define MIX_N 13" in m and 'Def(12, "MSNR fresh_v long H12", PERIOD_H12, MIX_FRESH, 1, 10, 20,' in m
+    assert "#define MIX_N 21" in m and 'Def(12, "MSNR fresh_v long H12", PERIOD_H12, MIX_FRESH, 1, 10, 20,' in m
     assert "m_s[i].weight" in body(m, "double Lot(int i", 600)
     assert "if(m_s[i].weight <= 0) continue;" in m
     assert re.search(r"input bool\s+inp_MixStreakSizing\s*=\s*false;", m) and "!inp_MixStreakSizing ? 1.0 :" in m

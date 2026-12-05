@@ -50,12 +50,20 @@ input double   inp_W_FreshShortH4    = 0.0;    // MSNR fresh_v short H4 (off)
 input double   inp_W_QmLongH4        = 0.0;    // MSNR qm long H4 (off: A376 lost in EA order)
 input double   inp_W_QmShortH4       = 0.0;    // MSNR qm short H4 (off)
 input double   inp_W_FreshLongH12    = 1.0;    // MSNR fresh_v long H12 (A376: the one sleeve that passed the EA-order retest)
+input double   inp_W_FreshLongM5     = 0.0;    // MSNR fresh_v long M5 scalp (A395; off: loses about 0.08R a trade after spread in the backtest)
+input double   inp_W_FreshShortM5    = 0.0;    // MSNR fresh_v short M5 scalp (A395; off: loses about 0.08R a trade after spread in the backtest)
+input double   inp_W_QmLongM5        = 0.0;    // MSNR qm long M5 scalp (A395; off: loses about 0.08R a trade after spread in the backtest)
+input double   inp_W_QmShortM5       = 0.0;    // MSNR qm short M5 scalp (A395; off: loses about 0.08R a trade after spread in the backtest)
+input double   inp_W_FreshLongM15    = 0.0;    // MSNR fresh_v long M15 scalp (A395; off: loses about 0.08R a trade after spread in the backtest)
+input double   inp_W_FreshShortM15   = 0.0;    // MSNR fresh_v short M15 scalp (A395; off: loses about 0.08R a trade after spread in the backtest)
+input double   inp_W_QmLongM15       = 0.0;    // MSNR qm long M15 scalp (A395; off: loses about 0.08R a trade after spread in the backtest)
+input double   inp_W_QmShortM15      = 0.0;    // MSNR qm short M15 scalp (A395; off: loses about 0.08R a trade after spread in the backtest)
 input bool     inp_MixStreakSizing   = false;  // A376: 1.5x after a win / 0.75x after a loss (off: not part of the EA-order test)
 input double   inp_MixTargetR        = 2.0;    // A387: target of the limit-order strategies in R (2.0 = as tested since A376; 1.0 = more winners, less profit)
 input bool     inp_MixKeepSlow       = false;  // A389: true = 12h+ limit orders rest through rollover/news/spike gates (A376). Off: the live-matched backtests (A386, A388) cancel on every gate, and that tested better
 input double   inp_BrainMin          = 0.0;    // A394: quant brain filter. Above 0 = place a limit order only when the brain's score is at least this (0 = off)
 
-#define MIX_N 13
+#define MIX_N 21
 #define MIX_FRESH 0
 #define MIX_QM    1
 #define MIX_EMA9  2
@@ -717,6 +725,14 @@ public:
       Def(10, "MSNR qm long H4",       PERIOD_H4, MIX_QM,     1, 10, 20, inp_W_QmLongH4);
       Def(11, "MSNR qm short H4",      PERIOD_H4, MIX_QM,    -1, 10, 20, inp_W_QmShortH4);
       Def(12, "MSNR fresh_v long H12", PERIOD_H12, MIX_FRESH, 1, 10, 20, inp_W_FreshLongH12);   // A376
+      Def(13, "MSNR fresh_v long M5",   PERIOD_M5,  MIX_FRESH,  1, 20, 48, inp_W_FreshLongM5);   // A395: scalping, the 1h strategies' wait and hold in bars
+      Def(14, "MSNR fresh_v short M5",  PERIOD_M5,  MIX_FRESH, -1, 20, 48, inp_W_FreshShortM5);
+      Def(15, "MSNR qm long M5",        PERIOD_M5,  MIX_QM,     1, 20, 48, inp_W_QmLongM5);
+      Def(16, "MSNR qm short M5",       PERIOD_M5,  MIX_QM,    -1, 20, 48, inp_W_QmShortM5);
+      Def(17, "MSNR fresh_v long M15",  PERIOD_M15, MIX_FRESH,  1, 20, 48, inp_W_FreshLongM15);
+      Def(18, "MSNR fresh_v short M15", PERIOD_M15, MIX_FRESH, -1, 20, 48, inp_W_FreshShortM15);
+      Def(19, "MSNR qm long M15",       PERIOD_M15, MIX_QM,     1, 20, 48, inp_W_QmLongM15);
+      Def(20, "MSNR qm short M15",      PERIOD_M15, MIX_QM,    -1, 20, 48, inp_W_QmShortM15);
       m_atr15 = iATR(EA_SYMBOL, PERIOD_M15, 14);
       m_trade.SetTypeFillingBySymbol(EA_SYMBOL);
       m_trade.SetDeviationInPoints((ulong)MathMax(1.0, MathRound(Config.PipsToPoints(Config.SlippageMax))));

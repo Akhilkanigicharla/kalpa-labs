@@ -67,14 +67,31 @@ def test_brain_is_off_by_default_and_gates_only_limit_orders():
     assert act.index("if(!got) return;") < act.index("if(inp_BrainMin > 0.0)") < act.index("double rr_t =")
     assert "skipped by brain: score" in act and "passed brain: score" in act
     defs = re.findall(r'Def\(\d+,\s*"([^"]+)",\s*PERIOD_(\w+),\s*MIX_(\w+),\s*(-?\d)', MIX)
-    limit = {(("fresh_v" if k == "FRESH" else "qm"), ("long" if s == "1" else "short"), tf[1:] + "h") for _, tf, k, s in defs if k != "EMA9"}
-    assert limit == set(B.STREAMS) and len(B.STREAMS) == 11
+    tfname = {"M5": "5min", "M15": "15min"}
+    limit = {(("fresh_v" if k == "FRESH" else "qm"), ("long" if s == "1" else "short"), tfname.get(tf, tf[1:] + "h")) for _, tf, k, s in defs if k != "EMA9"}
+    assert limit == set(B.STREAMS) and len(B.STREAMS) == 19 and len(B.SCALP) == 8 and "#define MIX_N 21" in MIX
+    order = [(("fresh_v" if k == "FRESH" else "qm"), ("long" if s == "1" else "short"), tfname[tf]) for _, tf, k, s in defs if tf in tfname]
+    assert order == B.SCALP                                          # EA indices 13-20 in the model's stream order
+    assert all(re.search(rf'Def\({13 + n}, "[^"]+",\s*PERIOD_M1?5,\s*MIX_\w+,\s*-?1, 20, 48, inp_W_\w+M1?5\);', MIX) for n in range(8))
 
 
-def test_brain_preset_turns_on_the_11_streams_with_the_models_cut_off():
+def test_brain_preset_turns_on_the_19_streams_with_the_models_cut_off():
     kv = dict(l.split("=", 1) for l in (ROOT / "ea" / "phase5" / "presets" / "Demo_Brain_10K.set").read_text().splitlines() if "=" in l and not l.startswith(";"))
     cut = json.loads(B.VEC.read_text())["cut"]
     assert float(kv["inp_BrainMin"]) == cut and kv["inp_MixTargetR"] == "1.0" and kv["inp_MixMaxLot"] == "0.01" and kv["inp_DryRun"] == "false"
     on = [k for k, v in kv.items() if k.startswith("inp_W_") and float(v) > 0]
-    assert len(on) == 11 and not any("Ema9" in k for k in on) and float(kv["inp_MainWeight"]) == 0.0
+    assert len(on) == 19 and sum(k.endswith(("M5", "M15")) for k in on) == 8 and not any("Ema9" in k for k in on) and float(kv["inp_MainWeight"]) == 0.0
     assert f"{cut:.4f}" in B.MQH.read_text()
+
+
+def test_scalping_is_off_unless_a_preset_turns_it_on():
+    assert len(re.findall(r"input double   inp_W_\w+M1?5\s*= 0\.0;", MIX)) == 8
+    for name in ("Demo_Rebuild_10K.set", "Demo_Rebuild_10K_win54.set", "Demo_Rebuild_10K_win60.set"):
+        assert "M5=" not in (ROOT / "ea" / "phase5" / "presets" / name).read_text() and "M15=" not in (ROOT / "ea" / "phase5" / "presets" / name).read_text()
+
+
+def test_setups_with_a_stop_the_ea_refuses_are_never_scored():
+    assert B.MIN_STOP == 1.50 and "input double   inp_MinStopUsd        = 1.50;" in MIX
+    import inspect
+    src = inspect.getsource(B.build)
+    assert '(top - stop) if side == "long" else (1 / stop - 1 / top)) < MIN_STOP, FEATURES] = np.nan' in src

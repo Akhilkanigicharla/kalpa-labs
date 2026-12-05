@@ -1,8 +1,8 @@
-; Kalpa gold EA - quant brain, DEMO account only, $10K (A394, 5 Dec 2026). Not for a paid or real-money account.
-; All 11 limit-order strategies are on (H1, H2, H4, H12); the brain scores every setup and trades those at or above inp_BrainMin.
-; Target 1R, always 0.01 lot. Backtest 2013-2026 with live rules: about 10 trades a week, 48.2% wins, -0.036R a trade (-$2,047).
-; A brain trained on shuffled labels did the same (48.0%, -0.038R): this filter has no measured skill. It is here to be watched live.
-; Risk: always 0.01 lot. A trade risks its stop distance: about $10-$40 on H1-H4, up to $120 on H12. Several trades can be open at once.
+; Kalpa gold EA - quant brain with scalping, DEMO account only, $10K (A394 + A395, 5 Dec 2026). Not for a paid or real-money account.
+; 19 limit-order strategies are on: 8 scalping (M5, M15) and 11 slower (H1, H2, H4, H12). The brain scores every setup and trades those at or above inp_BrainMin.
+; Target 1R, always 0.01 lot. Backtest 2013-2026 with live rules: about 64 trades a week (52 of them scalps), 46.8% wins, -0.066R a trade (-$10,719).
+; Scalps alone: 46.5% wins, -0.072R a trade. A brain trained on shuffled labels: 46.0%, -0.080R. No measured skill. It is here to be watched live.
+; Risk: always 0.01 lot. A trade risks its stop distance: about $3-$10 on M5, $6-$17 on M15, $10-$40 on H1-H4, up to $120 on H12. Several trades can be open at once.
 inp_Stage=1
 inp_Program=8
 inp_AccountSize=10000
@@ -40,9 +40,17 @@ inp_W_FreshShortH4=1.0
 inp_W_QmLongH4=1.0
 inp_W_QmShortH4=1.0
 inp_W_FreshLongH12=1.0
+inp_W_FreshLongM5=1.0
+inp_W_FreshShortM5=1.0
+inp_W_QmLongM5=1.0
+inp_W_QmShortM5=1.0
+inp_W_FreshLongM15=1.0
+inp_W_FreshShortM15=1.0
+inp_W_QmLongM15=1.0
+inp_W_QmShortM15=1.0
 inp_MixStreakSizing=false
 inp_MainWeight=0.0
 ; demo money only: send orders
 inp_DryRun=false
 inp_MixTargetR=1.0
-inp_BrainMin=0.4913
+inp_BrainMin=0.4875

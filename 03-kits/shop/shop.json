@@ -1,7 +1,7 @@
 {
   "_note": "A212 kit shop settings. Prices approved by Akhil 11 Nov 2026 ('prices all ok'). Links stay empty until Akhil makes the Razorpay Payment Pages (K-01) and the Telegram channel (K-04); empty = the page says 'opens soon' instead of a dead button. Mock links: checked live 14 Nov 2026 (HTTP 200, page title names the exam and offers free tests). Kalpa is not affiliated with them.",
   "base": "https://kalpalabs.dpdns.org/kits",
-  "official_checked": ["tgpsc-group2", "tgpsc-group3", "gate-2027-cs"],
+  "official_checked": ["tgpsc-group2", "tgpsc-group3", "gate-2027-cs", "ssc-cgl"],
   "prices": {"kit": 199, "bundle": 499, "institute": 99, "institute_min": 30},
   "pay_url": {"kit": "", "bundle": "", "institute": ""},
   "telegram_url": "",

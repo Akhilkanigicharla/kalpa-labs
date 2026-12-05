@@ -180,10 +180,17 @@ def exam_flags(pattern):
     """How the paper is taken, read from the kit's checked pattern line. Unknown or mixed stays unknown, so the app says nothing it cannot back."""
     p = pattern or ""
     omr = bool(re.search(r"\bOMR\b", p))
-    cbt = bool(re.search(r"\bCBT\b|computer-based|online test", p, re.I))
+    cbt = bool(re.search(r"\bCBT\b|computer-based|online (?:test|exam)", p, re.I))
     none = bool(re.search(r"no negative", p, re.I))
-    cut = bool(re.search(r"[−-]\s?(?:0\.\d+|1/3|1)\s+per wrong", p))
+    cut = bool(re.search(r"[−-]\s?(?:0\.\d+|1/3|1)\s+per wrong|wrong answer[^.]*costs one fourth", p))
     return {"omr": omr, "cbt": cbt, "neg": 0 if none and not cut else 1 if cut and not none else -1}
+
+
+def official_checked(kid):
+    """True when the kit was rebuilt from its official document (the saved text is in research/official/).
+    Only then may the app give advice that depends on the exam's rules (OMR or computer, marks for wrong answers)."""
+    names = (kid + "-", kid.replace("group-", "group") + "-")
+    return any(f.name.startswith(names) for f in (KITS / "research" / "official").glob("*.txt"))
 
 
 def kit_json(k):
@@ -203,7 +210,7 @@ def kit_json(k):
             "checked": k["checked"], "plan": k["plan"], "subjects": k["subjects"], "topics": topics, "dates": k["dates"],
             "papers": k.get("papers", []), "res": k.get("res", {"papers": [], "channels": [], "read": []}), "guide": k.get("guide", []),
             "guide_checked": k.get("guide_checked", ""), "pattern": k.get("pattern", ""), "target": k.get("target", 0),
-            "x": exam_flags(k.get("pattern", ""))}
+            "x": exam_flags(k.get("pattern", "") if official_checked(k["id"]) else "")}
 
 
 def manifest(k):

@@ -1,5 +1,6 @@
 # SSC CGL · Kalpa exam kit data. How to edit: see ../README.md.
-# Syllabus: Tier 1 + Tier 2 subjects as in recent SSC CGL notices. Re-check against the new notice before selling (data gap CGL-1).
+# Syllabus: built line by line from the SSC Notice "Combined Graduate Level Examination, 2026" (F. No. HQ-C11018/1/2026-C-1, on ssc.gov.in 21-05-2026), Paras 13.8 to 13.11 (research/official/ssc-cgl-official-2026.txt).
+# Tier-I and Tier-II rows are that Notice's own lists (13.10 and 13.11). Tier-II Paper-III (Finance and Economics, only for Assistant Audit/Accounts Officer) is not in this kit. Tests: engine/tests/test_official_coverage_ssccgl.py.
 id: ssc-cgl
 short: SSC CGL
 name: SSC Combined Graduate Level Examination
@@ -7,21 +8,21 @@ body: Staff Selection Commission (SSC)
 category: central-govt
 official_site: https://ssc.gov.in
 languages: [en]
-checked_on: 2026-11-07
+checked_on: 2026-12-05
 
 stages:
-  - {name: "Tier 1 · CBT: Reasoning, General Awareness, Quantitative Aptitude, English (screening)"}
-  - {name: "Tier 2 · Paper I: Maths, Reasoning, English, General Awareness, Computer Knowledge, Data Entry Speed Test"}
-  - {name: "Tier 2 · Paper II: Statistics (only for JSO posts)"}
-  - {name: "Document verification and post preference"}
+  - {name: "Tier-I · Computer Based Examination, 1 hour: General Intelligence and Reasoning, General Awareness, Quantitative Aptitude, English Comprehension (25 questions, 50 marks and a 15-minute sectional timer each); 0.50 marks cut for each wrong answer; shortlists for Tier-II"}
+  - {name: "Tier-II · Paper-I, Session-I (2 hours 15 minutes, all posts): Section-I Mathematical Abilities 30 + Reasoning and General Intelligence 30 questions (180 marks, 1 hour, 30-minute sectional timer for each subject); Section-II English Language and Comprehension 45 + General Awareness 25 questions (210 marks, 1 hour: 40 minutes for English, 20 minutes for General Awareness); Section-III Computer Knowledge Test 20 questions (60 marks, 15 minutes, qualifying); 1 mark cut for each wrong answer"}
+  - {name: "Tier-II · Paper-I, Session-II (15 minutes, all posts): Section-IV Data Entry Speed Test, one data entry task of about 2000 key depressions (qualifying)"}
+  - {name: "Tier-II · Paper-II: Statistics, 100 questions, 200 marks, 2 hours, 0.50 marks cut for each wrong answer (only for Junior Statistical Officer and Statistical Investigator Grade-II)"}
+  - {name: "Tier-II · Paper-III: General Studies (Finance and Economics), 100 questions, 200 marks, 2 hours, 0.50 marks cut for each wrong answer (only for Assistant Audit Officer / Assistant Accounts Officer; its syllabus is not in this kit)"}
+  - {name: "Post preference (online option form) and document verification by the user departments"}
 
 key_dates:
-  - {event: "Notification (next CGL cycle)", status: NOT_ANNOUNCED, date: null, source: "https://ssc.gov.in", note: "Check the SSC exam calendar and notice board on ssc.gov.in."}
-  - {event: "Last date to apply", status: NOT_ANNOUNCED, date: null, source: null, note: "Given in the notice."}
-  - {event: "Tier 1 exam", status: NOT_ANNOUNCED, date: null, source: null, note: ""}
-  - {event: "Tier 1 result", status: NOT_ANNOUNCED, date: null, source: null, note: ""}
-  - {event: "Tier 2 exam", status: NOT_ANNOUNCED, date: null, source: null, note: ""}
-  - {event: "Final result", status: NOT_ANNOUNCED, date: null, source: null, note: ""}
+  - {event: "Result: CGL 2026 Tier-I", status: NOT_ANNOUNCED, date: null, source: "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/writeup_04112026.pdf", note: "Tier-I was held from 30 Sep to 28 Oct 2026; tentative answer keys came on 4 Nov 2026 and challenges closed on 7 Nov 2026 (SSC notice of 04.11.2026, linked). No result on the ssc.gov.in notice board or results list on 5 Dec 2026."}
+  - {event: "Tier-II exam: CGL 2026", status: NOT_ANNOUNCED, date: null, source: "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf", note: "The Notice (linked) says only 'December, 2026' (tentative). No notice giving the days was on ssc.gov.in on 5 Dec 2026."}
+  - {event: "Final result: CGL 2026", status: NOT_ANNOUNCED, date: null, source: "https://ssc.gov.in/home/notice-board", note: ""}
+  - {event: "Notification: next cycle (CGL 2027)", status: NOT_ANNOUNCED, date: null, source: "https://ssc.gov.in/home/notice-board", note: "No CGL 2027 notice or calendar entry on ssc.gov.in on 5 Dec 2026. The CGL 2026 Notice came on 21 May 2026 and applications closed on 25 June 2026 (first 22 June, reopened by the SSC notice of 23.06.2026)."}
 
 plan: {topics_per_day: 2, reminder_time: "07:00", revision_days: [1, 3, 7, 21]}
 
@@ -36,115 +37,183 @@ youtube:
   query_template: "SSC CGL {topic}"
 
 subjects:
-  - name: Quantitative Aptitude
-    paper: Tier 1 + Tier 2
-    videos:
-      - {query: "SSC CGL maths arithmetic full chapter", status: TO_CURATE, url: null}
-      - {query: "SSC CGL advanced maths geometry trigonometry", status: TO_CURATE, url: null}
-    topics:
-      - {en: "Number system"}
-      - {en: "Simplification and BODMAS"}
-      - {en: "Percentages"}
-      - {en: "Ratio and proportion"}
-      - {en: "Averages"}
-      - {en: "Profit, loss and discount"}
-      - {en: "Simple and compound interest"}
-      - {en: "Time and work"}
-      - {en: "Pipes and cisterns"}
-      - {en: "Time, speed and distance"}
-      - {en: "Mixture and alligation"}
-      - {en: "Algebra: identities and linear equations"}
-      - {en: "Geometry: triangles, congruence and similarity"}
-      - {en: "Geometry: circles, chords and tangents"}
-      - {en: "Mensuration: 2D figures"}
-      - {en: "Mensuration: 3D solids"}
-      - {en: "Trigonometry: ratios and identities"}
-      - {en: "Heights and distances"}
-      - {en: "Data interpretation: tables, bar, pie and line charts"}
-      - {en: "Statistics basics: mean, median, mode"}
-  - name: General Intelligence and Reasoning
-    paper: Tier 1 + Tier 2
+  - name: "General Intelligence and Reasoning"
+    paper: Tier-I
     videos:
       - {query: "SSC CGL reasoning verbal full course", status: TO_CURATE, url: null}
       - {query: "SSC CGL non verbal reasoning", status: TO_CURATE, url: null}
     topics:
-      - {en: "Analogy"}
-      - {en: "Classification (odd one out)"}
-      - {en: "Number and letter series"}
-      - {en: "Coding-decoding"}
-      - {en: "Blood relations"}
-      - {en: "Direction and distance"}
-      - {en: "Order and ranking"}
-      - {en: "Syllogism"}
+      - {en: "Analogies: semantic analogy, symbolic/number analogy and figural analogy"}
+      - {en: "Similarities and differences"}
+      - {en: "Classification: semantic classification, symbolic/number classification and figural classification"}
+      - {en: "Series: semantic series, arithmetic number series, figural series and non-verbal series"}
+      - {en: "Problem solving, analysis, judgment and decision making"}
+      - {en: "Visual memory, discrimination and observation"}
+      - {en: "Relationship concepts"}
+      - {en: "Arithmetical reasoning"}
+      - {en: "Statement conclusion and syllogistic reasoning"}
+      - {en: "Word building"}
+      - {en: "Coding and de-coding"}
+      - {en: "Numerical operations and symbolic operations"}
+      - {en: "Trends"}
+      - {en: "Space orientation (spatial orientation) and space visualization"}
       - {en: "Venn diagrams"}
-      - {en: "Mathematical operations and symbol substitution"}
-      - {en: "Missing number and matrix"}
-      - {en: "Paper folding and cutting"}
-      - {en: "Mirror and water images"}
-      - {en: "Embedded figures and figure counting"}
-      - {en: "Dice and cubes"}
-      - {en: "Seating arrangement and puzzles"}
-  - name: English Comprehension
-    paper: Tier 1 + Tier 2
-    videos:
-      - {query: "SSC CGL English grammar full course", status: TO_CURATE, url: null}
-      - {query: "SSC CGL English vocabulary", status: TO_CURATE, url: null}
-    topics:
-      - {en: "Reading comprehension"}
-      - {en: "Cloze test"}
-      - {en: "Spot the error"}
-      - {en: "Sentence improvement"}
-      - {en: "Fill in the blanks"}
-      - {en: "Synonyms"}
-      - {en: "Antonyms"}
-      - {en: "Idioms and phrases"}
-      - {en: "One-word substitution"}
-      - {en: "Spelling correction"}
-      - {en: "Active and passive voice"}
-      - {en: "Direct and indirect speech"}
-      - {en: "Sentence rearrangement (para jumbles)"}
-  - name: General Awareness
-    paper: Tier 1 + Tier 2
+      - {en: "Drawing inferences"}
+      - {en: "Punched hole / pattern-folding and un-folding"}
+      - {en: "Figural pattern-folding and completion"}
+      - {en: "Indexing, address matching, date and city matching"}
+      - {en: "Classification of centre codes/roll numbers"}
+      - {en: "Small and capital letters/numbers coding, decoding and classification"}
+      - {en: "Embedded figures"}
+      - {en: "Critical thinking"}
+      - {en: "Emotional intelligence and social intelligence"}
+  - name: "General Awareness"
+    paper: Tier-I
     videos:
       - {query: "SSC CGL general awareness static GK", status: TO_CURATE, url: null}
       - {query: "SSC CGL current affairs", status: TO_CURATE, url: null}
     topics:
-      - {en: "Ancient and medieval Indian history"}
-      - {en: "Modern Indian history and the freedom struggle"}
-      - {en: "Indian polity and Constitution"}
-      - {en: "Indian economy"}
-      - {en: "Geography: India and the world"}
-      - {en: "Physics basics"}
-      - {en: "Chemistry basics"}
-      - {en: "Biology basics"}
-      - {en: "Art and culture"}
-      - {en: "Static GK: awards, books, important days"}
-      - {en: "Sports"}
-      - {en: "Government schemes"}
-      - {en: "Current affairs (last 6–12 months)"}
-  - name: Computer Knowledge
-    paper: Tier 2 Paper I
+      - {en: "General awareness of the environment and its application to society"}
+      - {en: "Knowledge of current events"}
+      - {en: "Matters of every day observations and experience in their scientific aspect, as may be expected of any educated person"}
+      - {en: "India and its neighboring countries: History"}
+      - {en: "India and its neighboring countries: Culture"}
+      - {en: "India and its neighboring countries: Geography"}
+      - {en: "India and its neighboring countries: Economic Scene"}
+      - {en: "India and its neighboring countries: General Policy"}
+      - {en: "India and its neighboring countries: Scientific Research"}
+  - name: "Quantitative Aptitude"
+    paper: Tier-I
+    videos:
+      - {query: "SSC CGL maths arithmetic full chapter", status: TO_CURATE, url: null}
+      - {query: "SSC CGL advanced maths geometry trigonometry", status: TO_CURATE, url: null}
+    topics:
+      - {en: "Computation of whole numbers, decimals and fractions"}
+      - {en: "Relationships between numbers"}
+      - {en: "Percentages"}
+      - {en: "Ratio and proportion"}
+      - {en: "Square roots"}
+      - {en: "Averages"}
+      - {en: "Interest"}
+      - {en: "Profit and loss"}
+      - {en: "Discount"}
+      - {en: "Partnership business"}
+      - {en: "Mixture and alligation"}
+      - {en: "Time and distance"}
+      - {en: "Time and work"}
+      - {en: "Basic algebraic identities of school algebra and elementary surds"}
+      - {en: "Graphs of linear equations"}
+      - {en: "Triangle and its various kinds of centres"}
+      - {en: "Congruence and similarity of triangles"}
+      - {en: "Circle and its chords, tangents, angles subtended by chords of a circle, common tangents to two or more circles"}
+      - {en: "Triangle, quadrilaterals, regular polygons and circle"}
+      - {en: "Right prism, right circular cone and right circular cylinder"}
+      - {en: "Sphere, hemispheres and rectangular parallelepiped"}
+      - {en: "Regular right pyramid with triangular or square base"}
+      - {en: "Trigonometric ratio, degree and radian measures"}
+      - {en: "Standard identities and complementary angles"}
+      - {en: "Heights and distances"}
+      - {en: "Histogram, frequency polygon, bar diagram and pie chart"}
+  - name: "English Comprehension"
+    paper: Tier-I
+    videos:
+      - {query: "SSC CGL English grammar full course", status: TO_CURATE, url: null}
+      - {query: "SSC CGL English vocabulary", status: TO_CURATE, url: null}
+    topics:
+      - {en: "Ability to understand correct English"}
+      - {en: "Basic comprehension"}
+      - {en: "Writing ability"}
+  - name: "Section-I A: Mathematical Abilities"
+    paper: Tier-II Paper-I
+    videos:
+      - {query: "SSC CGL tier 2 maths mathematical abilities", status: TO_CURATE, url: null}
+      - {query: "SSC CGL tier 2 maths statistics and probability", status: TO_CURATE, url: null}
+    topics:
+      - {en: "Number Systems: computation of whole number, decimal and fractions; relationship between numbers"}
+      - {en: "Fundamental arithmetical operations: percentages, ratio and proportion, square roots, averages, interest (simple and compound)"}
+      - {en: "Fundamental arithmetical operations: profit and loss, discount, partnership business, mixture and alligation, time and distance, time and work"}
+      - {en: "Algebra: basic algebraic identities of school algebra and elementary surds (simple problems) and graphs of linear equations"}
+      - {en: "Geometry: familiarity with elementary geometric figures and facts: triangle and its various kinds of centres, congruence and similarity of triangles, circle and its chords, tangents, angles subtended by chords of a circle, common tangents to two or more circles"}
+      - {en: "Mensuration: triangle, quadrilaterals, regular polygons, circle, right prism, right circular cone, right circular cylinder, sphere, hemispheres, rectangular parallelepiped, regular right pyramid with triangular or square base"}
+      - {en: "Trigonometry: trigonometric ratios, complementary angles, height and distances (simple problems only), standard identities like sin²θ + cos²θ = 1 etc."}
+      - {en: "Statistics and probability: use of tables and graphs: histogram, frequency polygon, bar-diagram, pie-chart"}
+      - {en: "Statistics and probability: measures of central tendency: mean, median, mode, standard deviation"}
+      - {en: "Statistics and probability: calculation of simple probabilities"}
+  - name: "Section-I B: Reasoning and General Intelligence"
+    paper: Tier-II Paper-I
+    videos:
+      - {query: "SSC CGL tier 2 reasoning and general intelligence", status: TO_CURATE, url: null}
+    topics:
+      - {en: "Tier-II reasoning: semantic analogy, symbolic/number analogy and figural analogy"}
+      - {en: "Tier-II reasoning: semantic classification, symbolic/number classification and figural classification"}
+      - {en: "Tier-II reasoning: semantic series, number series, figural series and trends"}
+      - {en: "Tier-II reasoning: symbolic operations, numerical operations, word building, coding and de-coding"}
+      - {en: "Tier-II reasoning: space orientation, Venn diagrams, drawing inferences, punched hole / pattern-folding and unfolding, figural pattern-folding and completion, embedded figures"}
+      - {en: "Tier-II reasoning: critical thinking, problem solving, emotional intelligence, social intelligence, other sub-topics, if any"}
+  - name: "Section-II A: English Language and Comprehension"
+    paper: Tier-II Paper-I
+    videos:
+      - {query: "SSC CGL tier 2 English language and comprehension", status: TO_CURATE, url: null}
+      - {query: "SSC CGL tier 2 English comprehension passage cloze", status: TO_CURATE, url: null}
+    topics:
+      - {en: "Vocabulary"}
+      - {en: "Grammar"}
+      - {en: "Sentence structure"}
+      - {en: "Synonyms / homonyms and their correct usage"}
+      - {en: "Antonyms and their correct usage"}
+      - {en: "Spot the error"}
+      - {en: "Fill in the blanks"}
+      - {en: "Spellings / detecting mis-spelt words"}
+      - {en: "Idioms and phrases"}
+      - {en: "One word substitution"}
+      - {en: "Improvement of sentences"}
+      - {en: "Active / passive voice of verbs"}
+      - {en: "Conversion into direct / indirect narration"}
+      - {en: "Shuffling of sentence parts"}
+      - {en: "Shuffling of sentences in a passage"}
+      - {en: "Cloze passage"}
+      - {en: "Comprehension passage: three or more paragraphs; at least one simple one based on a book or a story, the other two on current affairs, based on a report or an editorial"}
+  - name: "Section-II B: General Awareness"
+    paper: Tier-II Paper-I
+    videos:
+      - {query: "SSC CGL tier 2 general awareness", status: TO_CURATE, url: null}
+    topics:
+      - {en: "Tier-II general awareness of the environment around the candidates and its application to society"}
+      - {en: "Tier-II general awareness: knowledge of current events and of such matters of everyday observation and experience in their scientific aspect as may be expected of an educated person"}
+      - {en: "Tier-II general awareness: India and its neighboring countries, especially History, Culture, Geography, Economic Scene, General policy and scientific research"}
+  - name: "Section-III: Computer Knowledge Test"
+    paper: Tier-II Paper-I
     videos:
       - {query: "SSC CGL computer knowledge tier 2", status: TO_CURATE, url: null}
       - {query: "SSC CGL MS Office basics", status: TO_CURATE, url: null}
     topics:
-      - {en: "Computer fundamentals and hardware"}
-      - {en: "Software and operating systems"}
-      - {en: "MS Office: Word, Excel, PowerPoint"}
-      - {en: "Internet and email"}
-      - {en: "Networking basics"}
-      - {en: "Computer security: viruses, firewalls"}
-      - {en: "Data Entry Speed Test practice (typing)"}
-  - name: Statistics (JSO only)
-    paper: Tier 2 Paper II
+      - {en: "Computer Basics: organization of a computer, Central Processing Unit (CPU), input/output devices"}
+      - {en: "Computer Basics: computer memory, memory organization, back up devices, PORTs, Windows Explorer, keyboard shortcuts"}
+      - {en: "Software: Windows Operating system including basics of Microsoft Office like MS Word, MS Excel and Power Point etc."}
+      - {en: "Working with Internet and e-mails: web browsing and searching, downloading and uploading, managing an e-mail account, e-banking"}
+      - {en: "Basics of networking and cyber security: networking devices and protocols"}
+      - {en: "Basics of networking and cyber security: network and information security threats (like hacking, virus, worms, Trojan etc.) and preventive measures"}
+  - name: "Section-IV: Data Entry Speed Test"
+    paper: Tier-II Paper-I
+    videos:
+      - {query: "SSC CGL DEST data entry speed test typing practice", status: TO_CURATE, url: null}
+    topics:
+      - {en: "Data Entry Speed Test (DEST): a passage of about 2000 key depressions for a duration of 15 minutes"}
+  - name: "Statistics (only for Junior Statistical Officer and Statistical Investigator Grade-II)"
+    paper: Tier-II Paper-II
     videos:
       - {query: "SSC CGL JSO statistics paper 2", status: TO_CURATE, url: null}
       - {query: "SSC CGL statistics correlation regression", status: TO_CURATE, url: null}
     topics:
-      - {en: "Collection, classification and presentation of data"}
-      - {en: "Measures of central tendency"}
-      - {en: "Measures of dispersion"}
-      - {en: "Correlation and regression"}
-      - {en: "Probability theory and distributions"}
-      - {en: "Sampling theory"}
-      - {en: "Index numbers and time series"}
+      - {en: "Collection, Classification and Presentation of Statistical Data: primary and secondary data, methods of data collection; tabulation of data; graphs and charts; frequency distributions; diagrammatic presentation of frequency distributions"}
+      - {en: "Measures of Central Tendency: common measures of central tendency (mean, median and mode); partition values (quartiles, deciles, percentiles)"}
+      - {en: "Measures of Dispersion: common measures of dispersion (range, quartile deviations, mean deviation and standard deviation); measures of relative dispersion"}
+      - {en: "Moments, Skewness and Kurtosis: different types of moments and their relationship; meaning of skewness and kurtosis; different measures of skewness and kurtosis"}
+      - {en: "Correlation and Regression: scatter diagram; simple correlation coefficient; simple regression lines; Spearman's rank correlation; measures of association of attributes; multiple regression; multiple and partial correlation (for three variables only)"}
+      - {en: "Probability Theory: meaning of probability; different definitions of probability; conditional probability; compound probability; independent events; Bayes' theorem"}
+      - {en: "Random Variable and Probability Distributions: random variable; probability functions; expectation and variance of a random variable; higher moments of a random variable; Binomial, Poisson, Normal and Exponential distributions; joint distribution of two random variable (discrete)"}
+      - {en: "Sampling Theory: concept of population and sample; parameter and statistic, sampling and non-sampling errors; probability and non-probability sampling techniques (simple random sampling, stratified sampling, multistage sampling, multiphase sampling, cluster sampling, systematic sampling, purposive sampling, convenience sampling and quota sampling); sampling distribution (statement only); sample size decisions"}
+      - {en: "Statistical Inference: point estimation and interval estimation, properties of a good estimator, methods of estimation (moments method, maximum likelihood method, least squares method), testing of hypothesis, basic concept of testing, small sample and large sample tests, tests based on Z, t, Chi-square and F statistic, confidence intervals"}
+      - {en: "Analysis of Variance: analysis of one-way classified data and two-way classified data"}
+      - {en: "Time Series Analysis: components of time series, determinations of trend component by different methods, measurement of seasonal variation by different methods"}
+      - {en: "Index Numbers: meaning of index numbers, problems in the construction of index numbers, types of index number, different formulae, base shifting and splicing of index numbers, cost of living index numbers, uses of index numbers"}

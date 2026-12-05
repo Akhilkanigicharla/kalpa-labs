@@ -1,0 +1,218 @@
+Source: Institute of Banking Personnel Selection (IBPS), NOTIFICATION "CRP PO/MT -XVI: Common Recruitment Process (CRP) for Recruitment of Probationary Officers/ Management Trainees in Participating Banks (Vacancies of 2027-28)", signed "Mumbai, Date: 01.07.2026, DIRECTOR" (54 pages). IBPS notifications carry no advertisement number; the number is the CRP number, PO/MT-XVI.
+URL: https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf
+Listing: https://www.ibps.in/index.php/management-trainees-xvi/ entry "01 Jul 2026 Notification for Common Recruitment Process for CRP- PO/MTs-XVI". https://www.ibps.in/index.php/management-trainees/ lists XVI as the newest PO/MT process (X to XVI) and https://www.ibps.in/index.php/crp-updates has nothing newer (read 2026-12-05). The three later papers on the XVI page (corrigenda of 20.07.2026 and 27.08.2026, PwBD notice of 07.08.2026) change vacancies and disability categories only; both corrigenda say "All other terms & conditions as mentioned in the Detailed Notification dated 01.07.2026 remain unchanged."
+Downloaded: 2026-12-05
+PDF sha256: 9379acfcad5750585ead182b5b0660fde89b324a8a2fa79dce9a9a9e69f73ebe
+Negative marking, as the Notification states it: Clause E "PENALTY FOR WRONG ANSWERS (Applicable to both – Online Preliminary and Online Main Examination)": "one fourth or 0.25 of the marks assigned to that question will be deducted as penalty"; no penalty for a question left blank. It applies to the Objective Tests; the Notification states no penalty rule for the Descriptive Paper.
+Exam mode, as the Notification states it: Clause D "The structure of the Examinations which will be conducted online"; Clause H "The examination will be conducted online in venues across many centres in India."
+Syllabus: the whole Notification was searched for "syllabus" and "topic": it gives the names of the tests only and NO topic-level syllabus. The only subject detail is the footnote to the Descriptive Paper ("May be broadly based on Economic and Social issues, emerging trends in Banking and Technology, Current events, Ethics etc."). It says other details come in an "Information Handout" issued with the call letters; that handout is not in this file.
+Text below is pdftotext -layout output of three parts of that PDF, unedited except for trailing spaces and blank lines: EXTRACT 1 = page 1 down to the index; EXTRACT 2 = Clauses D to J (structure of examination, penalty for wrong answers, cut-off score, scores, examination centres, pre-examination training, interview) up to the list of documents; EXTRACT 3 = the signature and date at the end of the Notification text.
+
+===== EXTRACT 1: page 1 (title and important dates) =====
+
+-----------------------------------
+
+                                                                          NOTIFICATION
+
+                                                                           CRP PO/MT -XVI
+                                                  COMMON RECRUITMENT PROCESS (CRP) FOR
+                                      RECRUITMENT OF PROBATIONARY OFFICERS/MANAGEMENT TRAINEES IN
+                                                                     PARTICIPATING BANKS
+                                                                    (Vacancies of 2027-28)
+                                                                Official Website: www.ibps.in
+                                             In case of queries / complaints please log in to http://cgrs.ibps.in
+
+                                      The online examination (Preliminary and Main) for the upcoming Common Recruitment
+                                      Process (CRP) for Recruitment and Selection of Personnel for Probationary Officers/
+                                      Management Trainees (PO/MT) post in the Participating Public Sector Banks will be conducted
+                                      by the Institute of Banking Personnel Selection (IBPS) as per the tentative schedule provided
+                                      below:
+                                                                         IMPORTANT DATES
+                                                                Activity                               Tentative Schedule
+                                      Online Registration including Edit/Modification          01-07-2026 to 21-07-2026
+                                      of Application by candidates
+                                      Payment of Application Fees/Intimation Charges           01-07-2026 to 21-07-2026
+                                      (Online)
+                                      Edit window for Modification of Application by           For 2 days after closing of Registration
+                                      Candidates (will be notified on Official IBPS website)   (will be notified on Official IBPS website)
+                                      Conduct of Pre-Examination Training (PET)                August, 2026
+                                      Download of call letters for Online examination –        August, 2026
+                                      Preliminary
+                                      Online Examination – Preliminary                         August, 2026
+                                      Result of Online examination – Preliminary               September, 2026
+                                      Download of Call letter for Online examination –         September, 2026
+                                      Main
+                                      Online Examination – Main                                October, 2026
+                                      Declaration of Result- Main Examination                  November, 2026
+                                      Personality Test                                         November, 2026
+                                      Conduct of Interview                                     November/ December, 2026
+                                      Provisional Allotment                                    January, 2027
+
+===== EXTRACT 2: Clauses D to J =====
+
+                                D.     STRUCTURE OF EXAMINATION
+
+The structure of the Examinations which will be conducted online are as follows:
+
+ a. Preliminary Examination (Objective Test)
+   Sr.      Name of Tests             No. of      Maximum         Medium of       Time allotted for
+   No.                               Questions     Marks           Exam               each test
+                                                                                 (Separately timed)
+      1     English Language            30            30         English             20 minutes
+      2     Quantitative                35            30         English and         20 minutes
+            Aptitude                                             Hindi
+      3     Reasoning Ability           35            40         English and         20 minutes
+                                                                 Hindi
+            Total                      100            100                            60 Minutes
+
+Candidates have to qualify in each of the three tests by securing minimum cut-off marks to be
+decided by IBPS. Adequate number of candidates in each category as decided by IBPS
+depending upon requirements will be shortlisted for Online Main Examination.
+
+ b. Main Examination (Objective and Descriptive)
+  Sr.       Name of Tests              No. of        Maximu      Medium of        Time allotted for
+  No.       (NOT BY                   Questions        m         Exam                each test
+            SEQUENCE)                                Marks                       (Separately timed)
+  1         Reasoning                     40            60       English &           45 minutes
+                                                                 Hindi
+  2         General/ Economy/             50            60       English &           35 minutes
+            Banking                                              Hindi
+            Awareness /
+            Digital/ Financial
+            Awareness
+            including RBI
+            circulars
+  3         English Language              40            20       English             35 minutes
+
+  4         Data Analysis &               40            60       English &           45 minutes
+            Interpretation                                       Hindi
+            TOTAL                        170            200                         160 minutes
+
+                                         GO TO INDEX                                                  12
+5     Descriptive                02          25       English            30 minutes
+      Paper* (Essay and
+      Comprehension)
+* May be broadly based on Economic and Social issues, emerging trends in Banking and
+Technology, Current events, Ethics etc.
+
+Any change in the structure of the examination will be intimated through official IBPS website
+www.ibps.in. Other detailed information regarding the examination will be given in an
+Information Handout, which will be made available for the candidates to download along
+with the call letters on the official IBPS website www.ibps.in.
+
+Descriptive Paper may be evaluated by an automated scoring mechanism for identifying
+features related to writing proficiency. This scoring mechanism is duly validated and evaluates
+proficiency of test takers.
+
+c.     Personality Test:
+Candidates who qualify in the Main examination will be called for a Personality Test (self-report).
+Personality Profile of the candidates will be placed before the Interview panel. The Personality Test
+will be non-qualifying in nature. However, appearing in the Personality Test will be mandatory for
+being eligible for appearing for the Interview process. Personality test may be conducted through
+proctored mode or at identified examination centres, as decided by IBPS.
+
+PLEASE NOTE:
+
+    Please note that candidates will not be permitted to appear for the Online Preliminary as
+    well as Online Main Examination without the following documents:
+     (1) Valid Call Letter for the respective date and session of Examination. Those candidates who
+         are called for Main Exam will also be required to bring authenticated/stamped call letter of
+         Preliminary Exam (along with authenticated/ stamped copy of the ID proof)
+     (2) Photo-identity proof (as specified) in original bearing the same name as it appears on the call
+         letter/ application form.
+     (3) Candidates reporting late i.e. after the reporting time specified on the call letter for
+         Examination will not be permitted to take the examination. The reporting time
+         mentioned on the call letter is prior to the Start time of the test.
+     (4) Though the duration of the Online Preliminary examination is 1 hour, candidates may be
+         required to be at the venue for about 2 hours or more including the time required for
+         completion of various formalities such as verification and collection of various requisite
+         documents, logging in, giving of instructions etc.
+     (5) For the Online Main examination the duration of the examination is 3 hours 10 minutes,
+         candidates may be required to be at the venue for about 4 hours or more including the time
+         required for completion of various formalities such as verification and collection of various
+         requisite documents, logging in, giving of instructions etc.
+
+                                       GO TO INDEX                                                         13
+E.     PENALTY FOR WRONG ANSWERS (Applicable to both – Online Preliminary and
+       Online Main Examination)
+There will be penalty for wrong answers marked in the Objective Tests. For each question for which
+a wrong answer has been given by the candidate one fourth or 0.25 of the marks assigned to that
+question will be deducted as penalty to arrive at corrected score. If a question is left blank, i.e. no
+answer is marked by the candidate, there will be no penalty for that question.
+
+                       F.     CUT-OFF SCORE (Online Main Examination)
+Each candidate will be required to obtain a minimum score in each test of Online Main examination
+and also a minimum total score to be considered to be shortlisted for personality test and interview.
+Depending on the number of vacancies available, cut-offs will be decided and candidates will be
+shortlisted for personality test and interview. Prior to the completion of the interview process, scores
+obtained in the Online Main examination will not be shared with the candidates shortlisted for
+personality test and interview.
+Decision of IBPS in shortlisting and calling number of candidates for personality test and common
+interviews/ provisional allotment shall be final.
+
+ MARKS OBTAINED IN THE ONLINE MAIN EXAMINATION ONLY WILL BE
+ CONSIDERED FOR SHORTLISTING FOR PERSONALITY TEST & INTERVIEW AND
+ ALSO FOR FINAL MERIT LISTING
+
+                                          G.      SCORES
+ The corrected scores obtained by each of the candidates in different sessions (if held) will be
+  normalized using equi-percentile method.
+ Scores up to two decimal points shall be taken for the purpose of calculations
+
+                                  H.     EXAMINATION CENTRES
+ (i) The examination will be conducted online in venues across many centres in India. The tentative
+       list of Examination centres for the Online Preliminary examination and those for Online Main
+       examination is available in Annexure II.
+ (ii) No request for change of centre for Examination shall be entertained.
+ (iii) IBPS, however, reserves the right to cancel any of the Examination Centres and/ or add some
+       other Centres, at its discretion, depending upon the response, administrative feasibility, etc.
+ (iv) IBPS also reserves the right to allot the candidate to any centre other than the one he/she has
+       opted for.
+ (v) Candidate will appear for the examination at the Examination Centre at his/her own risk and
+       expenses and IBPS will not be responsible for any injury or losses etc. of any nature.
+ (vi) Any unruly behaviour/misbehaviour in the examination hall may result in cancellation of
+       candidature/ disqualification from this exam and also from the future exams conducted by IBPS.
+
+                             I.        PRE-EXAMINATION TRAINING
+
+Pre-Examination Training may be arranged in Online Mode to a limited number of candidates belonging
+to Scheduled Caste/ Scheduled Tribes/ Other Backward Classes/ Minority Communities.
+All eligible candidates who opt for and wish to avail of Pre-Examination Training should fill in the
+relevant column in the ON-LINE APPLICATION.
+                                     GO TO INDEX                                                  14
+By merely attending the Pre-Examination Training, no candidate acquires any right to be selected in any
+of the Participating Banks mentioned.
+
+                                         J.      INTERVIEW
+
+Candidates who have been shortlisted in the Online Main examination and appear for Personality Test
+for CRP- PO/MT-XVI will subsequently be called for an Interview to be conducted by the Participating
+Banks and coordinated by the Nodal Bank in each State/ UT/ Region with the help of IBPS.
+
+     Interviews will be conducted at select centres. The centre, address of the venue, time & date of
+      Interview will be informed to the shortlisted candidates in the call letter.
+     Candidates are required to download their interview call letters from official IBPS website
+      www.ibps.in. Please note that any request regarding change in date, centre etc. of interview
+      will not be entertained. However, IBPS reserves the right to change the date/ venue/ time/ centre
+      etc. of interview or hold supplementary process for particular date / session / venue / centre / set
+      of candidates at its discretion, under unforeseen circumstances, if any.
+     The total marks allotted for Interview are 100. The minimum qualifying marks in interview will
+      not be less than 40% (35% for SC/ST/OBC/PwBD candidates).
+     The relative weightage (ratio) of Online Main Exam and interview will be 80:20 respectively.
+     The combined final score of candidates shall be arrived at on the basis of scores obtained by the
+      candidates in the Online Main Examination of CRP- PO/MT-XVI and Interview.
+     Interview score of the candidates failing to secure minimum qualifying marks or otherwise barred
+      from the interview or further process shall not be disclosed.
+     A candidate should qualify both in the Online Main Exam and interview and be sufficiently high
+      in the merit to be shortlisted for subsequent provisional allotment process, details of which will
+      be made available subsequently on official IBPS website www.ibps.in.
+     While appearing for the Interview, the candidate should produce valid prescribed
+      documents given below.
+     In the absence of valid documents candidature of the candidates shall be cancelled. IBPS/
+      Nodal Bank/ Participating Bank take no responsibility to receive/ collect any
+      certificate/remittance/ document sent separately.
+
+===== EXTRACT 3: signature and date =====
+
+  Mumbai                                                                      DIRECTOR
+  Date: 01.07.2026

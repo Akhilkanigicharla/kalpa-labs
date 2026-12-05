@@ -774,9 +774,11 @@ def test_memory_note_per_topic_and_daily_method(site, browser):
 
 def test_methods_are_worded_for_each_exam(site, browser):
     out, url = site
-    x = {e: json.loads((out / e / "kit.json").read_text(encoding="utf-8"))["x"] for e in (G2, "ssc-gd", "ctet", "ssc-mts", "ap-police-constable")}
-    assert x["ssc-gd"] == {"omr": False, "cbt": True, "neg": 1} and x["ctet"]["neg"] == 0 and x["ap-police-constable"]["omr"]
-    assert x[G2] == {"omr": False, "cbt": False, "neg": -1} and x["ssc-mts"]["neg"] == -1      # not stated or mixed: say nothing
+    x = {e: json.loads((out / e / "kit.json").read_text(encoding="utf-8"))["x"] for e in (G2, "ibps-po", "ctet", "tslprb-constable", "sbi-po", "ap-tet")}
+    assert x["ibps-po"] == {"omr": False, "cbt": True, "neg": 1} and x["ctet"]["neg"] == 0 and x["tslprb-constable"]["omr"]
+    assert x[G2] == {"omr": False, "cbt": False, "neg": -1} and x["tslprb-constable"]["neg"] == -1      # not stated or stated for one stage only: say nothing
+    silent = {"omr": False, "cbt": False, "neg": -1}                     # kits not yet rebuilt from the official document give no rule-based advice
+    assert x["sbi-po"] == silent and x["ap-tet"] == silent
     L = json.loads((HERE / "web/labels.json").read_text(encoding="utf-8"))
     for lang in L:
         text = " ".join(v for k, v in L[lang].items() if re.match(r"m\d+_|meth_|mis_[ch]", k))
@@ -794,10 +796,11 @@ def test_methods_are_worded_for_each_exam(site, browser):
     no_sideways(pg)
     pg.locator(".btn.back").click(); expect(pg.locator(".tip")).to_have_count(1)
     assert not pg.errors; ctx.close()
-    for exam, yes, no in (("ssc-gd", ["On the computer", "costs marks"], ["OMR sheet", "leave no question blank"]),
+    for exam, yes, no in (("ibps-po", ["On the computer", "costs marks"], ["OMR sheet", "leave no question blank"]),
                           ("ctet", ["leave no question blank"], ["costs marks"]),
-                          ("ap-police-constable", ["On the OMR sheet"], ["On the computer"])):
-        ctx, pg = phone(browser); start_en(pg, url, exam) if exam.startswith("ap-") else start(pg, url, exam)
+                          ("tslprb-constable", ["On the OMR sheet"], ["On the computer", "costs marks", "leave no question blank"]),
+                          ("sbi-po", [], ["OMR sheet", "On the computer", "costs marks", "leave no question blank"])):
+        ctx, pg = phone(browser); start_en(pg, url, exam) if exam.startswith("ts") else start(pg, url, exam)
         pg.locator(".tip .btn").click(); body = pg.locator("#app").inner_text()
         assert all(y in body for y in yes) and not any(n in body for n in no), exam
         ctx.close()
@@ -824,4 +827,6 @@ def test_paper_with_either_or_sections_shows_its_own_total(site):
     out, _ = site                                   # TG TET Paper II: 90 common + option (a) 60 or option (b) 60 = 150, not 210
     k = json.loads((out / "tg-tet" / "kit.json").read_text(encoding="utf-8"))
     assert [p["m"] for p in k["papers"]] == [150, 150] and k["x"] == {"omr": False, "cbt": True, "neg": 0}
+    for exam in ("ibps-po", "ibps-clerk"):                       # "Online exam … a wrong answer costs one fourth" in the official pattern line
+        assert json.loads((out / exam / "kit.json").read_text(encoding="utf-8"))["x"] == {"omr": False, "cbt": True, "neg": 1}, exam
 

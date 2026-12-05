@@ -9,106 +9,213 @@
   "hi",
   "te"
  ],
- "pattern": "Tier 1 (qualifying): 4 sections × 25 questions × 50 marks = 200 marks, −0.50 per wrong answer, sectional timing. Tier 2 Paper 1 decides merit (all posts); Paper 2 only for statistics posts.",
+ "pattern": "Computer-based, objective multiple-choice (CGL 2026). Tier-I: 4 subjects × 25 questions × 50 marks, 1 hour, −0.50 per wrong answer. Tier-II Paper-I, all posts, −1 per wrong answer: Section-I 60 questions (180 marks) and Section-II 70 questions (210 marks) count for merit; Computer test (20 questions, 60 marks) and Data Entry Speed Test only qualify. Paper-II Statistics and Paper-III Finance and Economics (200 marks each, −0.50 per wrong answer) are post-specific; Paper-III is not in this kit.",
  "papers": [
   {
-   "name": "Tier 1",
+   "name": "Tier-I",
    "sections": [
     {
-     "name": "General intelligence & reasoning",
+     "name": "General Intelligence and Reasoning",
      "questions": 25,
      "marks": 50,
      "topics": [
-      "Analogy, classification, series",
-      "Coding-decoding, blood relations, directions",
-      "Venn diagrams, syllogism",
-      "Non-verbal: mirror, paper folding, embedded figures"
+      "Analogies: semantic analogy, symbolic/number analogy and figural analogy",
+      "Similarities and differences",
+      "Classification: semantic classification, symbolic/number classification and figural classification",
+      "Series: semantic series, arithmetic number series, figural series and non-verbal series",
+      "Problem solving, analysis, judgment and decision making",
+      "Visual memory, discrimination and observation",
+      "Relationship concepts",
+      "Arithmetical reasoning",
+      "Statement conclusion and syllogistic reasoning",
+      "Word building",
+      "Coding and de-coding",
+      "Numerical operations and symbolic operations",
+      "Trends",
+      "Space orientation (spatial orientation) and space visualization",
+      "Venn diagrams",
+      "Drawing inferences",
+      "Punched hole / pattern-folding and un-folding",
+      "Figural pattern-folding and completion",
+      "Indexing, address matching, date and city matching",
+      "Classification of centre codes/roll numbers",
+      "Small and capital letters/numbers coding, decoding and classification",
+      "Embedded figures",
+      "Critical thinking",
+      "Emotional intelligence and social intelligence"
      ]
     },
     {
-     "name": "General awareness",
+     "name": "General Awareness",
      "questions": 25,
      "marks": 50,
      "topics": [
-      "History, culture, polity",
-      "Geography and economy",
-      "General science",
-      "Current affairs, schemes, sports, awards"
+      "General awareness of the environment and its application to society",
+      "Knowledge of current events",
+      "Matters of every day observations and experience in their scientific aspect, as may be expected of any educated person",
+      "India and its neighboring countries: History",
+      "India and its neighboring countries: Culture",
+      "India and its neighboring countries: Geography",
+      "India and its neighboring countries: Economic Scene",
+      "India and its neighboring countries: General Policy",
+      "India and its neighboring countries: Scientific Research"
      ]
     },
     {
-     "name": "Quantitative aptitude",
+     "name": "Quantitative Aptitude",
      "questions": 25,
      "marks": 50,
      "topics": [
-      "Number system, simplification",
-      "Percentage, ratio, average, profit-loss, interest",
-      "Time-work, speed-distance",
-      "Algebra, geometry, mensuration, trigonometry",
-      "Data interpretation"
+      "Computation of whole numbers, decimals and fractions",
+      "Relationships between numbers",
+      "Percentages",
+      "Ratio and proportion",
+      "Square roots",
+      "Averages",
+      "Interest",
+      "Profit and loss",
+      "Discount",
+      "Partnership business",
+      "Mixture and alligation",
+      "Time and distance",
+      "Time and work",
+      "Basic algebraic identities of school algebra and elementary surds",
+      "Graphs of linear equations",
+      "Triangle and its various kinds of centres",
+      "Congruence and similarity of triangles",
+      "Circle and its chords, tangents, angles subtended by chords of a circle, common tangents to two or more circles",
+      "Triangle, quadrilaterals, regular polygons and circle",
+      "Right prism, right circular cone and right circular cylinder",
+      "Sphere, hemispheres and rectangular parallelepiped",
+      "Regular right pyramid with triangular or square base",
+      "Trigonometric ratio, degree and radian measures",
+      "Standard identities and complementary angles",
+      "Heights and distances",
+      "Histogram, frequency polygon, bar diagram and pie chart"
      ]
     },
     {
-     "name": "English comprehension",
+     "name": "English Comprehension",
      "questions": 25,
      "marks": 50,
      "topics": [
-      "Reading comprehension and cloze",
-      "Error spotting, fill-ups",
-      "Vocabulary: synonyms, antonyms, idioms, one-word",
-      "Voice, narration, sentence improvement"
+      "Ability to understand correct English",
+      "Basic comprehension",
+      "Writing ability"
      ]
     }
    ]
   },
   {
-   "name": "Tier 2 Paper 1",
+   "name": "Tier-II Paper-I",
    "sections": [
     {
-     "name": "Mathematical abilities",
-     "questions": null,
-     "marks": null,
+     "name": "Section-I A: Mathematical Abilities",
+     "questions": 30,
+     "marks": 90,
      "topics": [
-      "Arithmetic",
-      "Algebra and geometry",
-      "Mensuration and trigonometry",
-      "Statistics and probability basics"
+      "Number Systems: computation of whole number, decimal and fractions; relationship between numbers",
+      "Fundamental arithmetical operations: percentages, ratio and proportion, square roots, averages, interest (simple and compound)",
+      "Fundamental arithmetical operations: profit and loss, discount, partnership business, mixture and alligation, time and distance, time and work",
+      "Algebra: basic algebraic identities of school algebra and elementary surds (simple problems) and graphs of linear equations",
+      "Geometry: familiarity with elementary geometric figures and facts: triangle and its various kinds of centres, congruence and similarity of triangles, circle and its chords, tangents, angles subtended by chords of a circle, common tangents to two or more circles",
+      "Mensuration: triangle, quadrilaterals, regular polygons, circle, right prism, right circular cone, right circular cylinder, sphere, hemispheres, rectangular parallelepiped, regular right pyramid with triangular or square base",
+      "Trigonometry: trigonometric ratios, complementary angles, height and distances (simple problems only), standard identities like sin²θ + cos²θ = 1 etc.",
+      "Statistics and probability: use of tables and graphs: histogram, frequency polygon, bar-diagram, pie-chart",
+      "Statistics and probability: measures of central tendency: mean, median, mode, standard deviation",
+      "Statistics and probability: calculation of simple probabilities"
      ]
     },
     {
-     "name": "Reasoning & general intelligence",
-     "questions": null,
-     "marks": null,
+     "name": "Section-I B: Reasoning and General Intelligence",
+     "questions": 30,
+     "marks": 90,
      "topics": [
-      "Verbal and non-verbal reasoning",
-      "Puzzles and critical thinking"
+      "Tier-II reasoning: semantic analogy, symbolic/number analogy and figural analogy",
+      "Tier-II reasoning: semantic classification, symbolic/number classification and figural classification",
+      "Tier-II reasoning: semantic series, number series, figural series and trends",
+      "Tier-II reasoning: symbolic operations, numerical operations, word building, coding and de-coding",
+      "Tier-II reasoning: space orientation, Venn diagrams, drawing inferences, punched hole / pattern-folding and unfolding, figural pattern-folding and completion, embedded figures",
+      "Tier-II reasoning: critical thinking, problem solving, emotional intelligence, social intelligence, other sub-topics, if any"
      ]
     },
     {
-     "name": "English language & comprehension",
-     "questions": null,
-     "marks": null,
+     "name": "Section-II A: English Language and Comprehension",
+     "questions": 45,
+     "marks": 135,
      "topics": [
-      "Grammar and vocabulary",
-      "Comprehension"
+      "Vocabulary",
+      "Grammar",
+      "Sentence structure",
+      "Synonyms / homonyms and their correct usage",
+      "Antonyms and their correct usage",
+      "Spot the error",
+      "Fill in the blanks",
+      "Spellings / detecting mis-spelt words",
+      "Idioms and phrases",
+      "One word substitution",
+      "Improvement of sentences",
+      "Active / passive voice of verbs",
+      "Conversion into direct / indirect narration",
+      "Shuffling of sentence parts",
+      "Shuffling of sentences in a passage",
+      "Cloze passage",
+      "Comprehension passage: three or more paragraphs; at least one simple one based on a book or a story, the other two on current affairs, based on a report or an editorial"
      ]
     },
     {
-     "name": "General awareness",
-     "questions": null,
-     "marks": null,
+     "name": "Section-II B: General Awareness",
+     "questions": 25,
+     "marks": 75,
      "topics": [
-      "Static GK",
-      "Current affairs"
+      "Tier-II general awareness of the environment around the candidates and its application to society",
+      "Tier-II general awareness: knowledge of current events and of such matters of everyday observation and experience in their scientific aspect as may be expected of an educated person",
+      "Tier-II general awareness: India and its neighboring countries, especially History, Culture, Geography, Economic Scene, General policy and scientific research"
      ]
     },
     {
-     "name": "Computer knowledge & DEST (qualifying)",
+     "name": "Section-III: Computer Knowledge Test",
+     "questions": 20,
+     "marks": 60,
+     "topics": [
+      "Computer Basics: organization of a computer, Central Processing Unit (CPU), input/output devices",
+      "Computer Basics: computer memory, memory organization, back up devices, PORTs, Windows Explorer, keyboard shortcuts",
+      "Software: Windows Operating system including basics of Microsoft Office like MS Word, MS Excel and Power Point etc.",
+      "Working with Internet and e-mails: web browsing and searching, downloading and uploading, managing an e-mail account, e-banking",
+      "Basics of networking and cyber security: networking devices and protocols",
+      "Basics of networking and cyber security: network and information security threats (like hacking, virus, worms, Trojan etc.) and preventive measures"
+     ]
+    },
+    {
+     "name": "Section-IV: Data Entry Speed Test",
      "questions": null,
      "marks": null,
      "topics": [
-      "Computer basics, MS Office, internet",
-      "Data entry speed test"
+      "Data Entry Speed Test (DEST): a passage of about 2000 key depressions for a duration of 15 minutes"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Tier-II Paper-II: Statistics",
+   "sections": [
+    {
+     "name": "Statistics (only for Junior Statistical Officer and Statistical Investigator Grade-II)",
+     "questions": 100,
+     "marks": 200,
+     "topics": [
+      "Collection, Classification and Presentation of Statistical Data: primary and secondary data, methods of data collection; tabulation of data; graphs and charts; frequency distributions; diagrammatic presentation of frequency distributions",
+      "Measures of Central Tendency: common measures of central tendency (mean, median and mode); partition values (quartiles, deciles, percentiles)",
+      "Measures of Dispersion: common measures of dispersion (range, quartile deviations, mean deviation and standard deviation); measures of relative dispersion",
+      "Moments, Skewness and Kurtosis: different types of moments and their relationship; meaning of skewness and kurtosis; different measures of skewness and kurtosis",
+      "Correlation and Regression: scatter diagram; simple correlation coefficient; simple regression lines; Spearman's rank correlation; measures of association of attributes; multiple regression; multiple and partial correlation (for three variables only)",
+      "Probability Theory: meaning of probability; different definitions of probability; conditional probability; compound probability; independent events; Bayes' theorem",
+      "Random Variable and Probability Distributions: random variable; probability functions; expectation and variance of a random variable; higher moments of a random variable; Binomial, Poisson, Normal and Exponential distributions; joint distribution of two random variable (discrete)",
+      "Sampling Theory: concept of population and sample; parameter and statistic, sampling and non-sampling errors; probability and non-probability sampling techniques (simple random sampling, stratified sampling, multistage sampling, multiphase sampling, cluster sampling, systematic sampling, purposive sampling, convenience sampling and quota sampling); sampling distribution (statement only); sample size decisions",
+      "Statistical Inference: point estimation and interval estimation, properties of a good estimator, methods of estimation (moments method, maximum likelihood method, least squares method), testing of hypothesis, basic concept of testing, small sample and large sample tests, tests based on Z, t, Chi-square and F statistic, confidence intervals",
+      "Analysis of Variance: analysis of one-way classified data and two-way classified data",
+      "Time Series Analysis: components of time series, determinations of trend component by different methods, measurement of seasonal variation by different methods",
+      "Index Numbers: meaning of index numbers, problems in the construction of index numbers, types of index number, different formulae, base shifting and splicing of index numbers, cost of living index numbers, uses of index numbers"
      ]
     }
    ]
@@ -116,11 +223,11 @@
  ],
  "sources": [
   "https://ssc.gov.in",
-  "https://www.mahendras.org/blogs/ssc-cgl-syllabus-and-exam-pattern-tier-1-and-tier-2",
-  "https://onlineresult.in/article/ssc-cgl-exam-pattern"
+  "https://ssc.gov.in/home/notice-board",
+  "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
  ],
  "id": "ssc-cgl",
- "checked": "2026-11-06",
+ "checked": "2026-12-05",
  "resources": {
   "checked": "2026-11-07",
   "official": [
@@ -129,7 +236,7 @@
     "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
    },
    {
-    "title": "Official CGL syllabus (PDF)",
+    "title": "CGL 2024 scheme and syllabus (PDF on the SSC syllabus page; older than the 2026 notice above)",
     "url": "https://ssc.gov.in/api/attachment/uploads/masterData/Syllabus/CGL-syllabus-169635-.pdf"
    },
    {
@@ -212,115 +319,71 @@
   ]
  },
  "topic_videos": {
-  "Analogy, classification, series": {
+  "Analogies: semantic analogy, symbolic/number analogy and figural analogy": {
    "url": "https://www.youtube.com/watch?v=R8LRbeFFw5o",
    "channel": "Adda247 SSC CGL"
   },
-  "Coding-decoding, blood relations, directions": {
-   "url": "https://www.youtube.com/watch?v=2SdsGoV9e8Q",
-   "channel": "Adda247 SSC CGL"
-  },
-  "Venn diagrams, syllogism": {
+  "Statement conclusion and syllogistic reasoning": {
    "url": "https://www.youtube.com/watch?v=SG7tkRjaCac",
    "channel": "Adda247 SSC CGL"
   },
-  "Non-verbal: mirror, paper folding, embedded figures": {
-   "url": "https://www.youtube.com/watch?v=Lw7OPUWicQ8",
-   "channel": "Adda247 SSC CGL"
+  "Knowledge of current events": {
+   "url": "https://www.youtube.com/watch?v=zEw2EL6pcNU",
+   "channel": "Parcham Classes (watch the latest month)"
   },
-  "History, culture, polity": {
+  "India and its neighboring countries: History": {
    "url": "https://www.youtube.com/watch?v=LPuWoqQNUuM",
    "channel": "PARMAR SSC"
   },
-  "Geography and economy": {
+  "India and its neighboring countries: Geography": {
    "url": "https://www.youtube.com/watch?v=2hQPfIfCaxU",
    "channel": "Parcham Classes"
   },
-  "General science": {
-   "url": "https://www.youtube.com/watch?v=__NMMy6CBLk",
-   "channel": "Abhinay Maths (science marathon)"
-  },
-  "Current affairs, schemes, sports, awards": {
-   "url": "https://www.youtube.com/watch?v=zEw2EL6pcNU",
-   "channel": "Parcham Classes (watch the latest month)"
-  },
-  "Number system, simplification": {
+  "Computation of whole numbers, decimals and fractions": {
    "url": "https://www.youtube.com/watch?v=5rZBdmYZdpo",
    "channel": "Feel Free to Learn"
   },
-  "Percentage, ratio, average, profit-loss, interest": {
+  "Percentages": {
    "url": "https://www.youtube.com/watch?v=6zejYctLMzM",
    "channel": "Viral Maths (zero to advanced)"
   },
-  "Time-work, speed-distance": {
+  "Time and distance": {
    "url": "https://www.youtube.com/watch?v=ZMBRPmtPWXs",
    "channel": "Rakesh Yadav"
   },
-  "Algebra, geometry, mensuration, trigonometry": {
-   "url": "https://www.youtube.com/watch?v=2mVySszNijg",
-   "channel": "Abhishek Ojha"
-  },
-  "Data interpretation": {
+  "Histogram, frequency polygon, bar diagram and pie chart": {
    "url": "https://www.youtube.com/watch?v=CxuYpoEyK5M",
    "channel": "Vidyagram (Aditya Ranjan)"
   },
-  "Reading comprehension and cloze": {
-   "url": "https://www.youtube.com/watch?v=iEPjTlDfjME",
-   "channel": "English Neetu Singh"
-  },
-  "Error spotting, fill-ups": {
-   "url": "https://www.youtube.com/watch?v=3MLPpnWwwxQ",
-   "channel": "SSC Wallah (zero to hero)"
-  },
-  "Vocabulary: synonyms, antonyms, idioms, one-word": {
-   "url": "https://www.youtube.com/watch?v=itqTHe1Qsjo",
-   "channel": "SSC Wallah (series)"
-  },
-  "Voice, narration, sentence improvement": {
-   "url": "https://www.youtube.com/watch?v=ebGnEqRmu0M",
-   "channel": "Aman Sir English"
-  },
-  "Arithmetic": {
-   "url": "https://www.youtube.com/watch?v=6zejYctLMzM",
-   "channel": "Viral Maths"
-  },
-  "Algebra and geometry": {
+  "Geometry: familiarity with elementary geometric figures and facts: triangle and its various kinds of centres, congruence and similarity of triangles, circle and its chords, tangents, angles subtended by chords of a circle, common tangents to two or more circles": {
    "url": "https://www.youtube.com/watch?v=2mVySszNijg",
    "channel": "Abhishek Ojha"
   },
-  "Mensuration and trigonometry": {
+  "Trigonometry: trigonometric ratios, complementary angles, height and distances (simple problems only), standard identities like sin²θ + cos²θ = 1 etc.": {
    "url": "https://www.youtube.com/watch?v=YPpPOKf5p8g",
    "channel": "Adda247 SSC CGL"
   },
-  "Statistics and probability basics": {
+  "Statistics and probability: measures of central tendency: mean, median, mode, standard deviation": {
    "url": "https://www.youtube.com/watch?v=dAAUe1BntHc",
    "channel": "Gagan Pratap Maths"
   },
-  "Verbal and non-verbal reasoning": {
-   "url": "https://www.youtube.com/watch?v=R8LRbeFFw5o",
-   "channel": "Adda247 SSC CGL"
+  "Synonyms / homonyms and their correct usage": {
+   "url": "https://www.youtube.com/watch?v=itqTHe1Qsjo",
+   "channel": "SSC Wallah (series)"
   },
-  "Puzzles and critical thinking": {
-   "url": "https://www.youtube.com/watch?v=0C8hPiXs1bI",
-   "channel": "PARMAR SSC"
-  },
-  "Grammar and vocabulary": {
+  "Spot the error": {
    "url": "https://www.youtube.com/watch?v=3MLPpnWwwxQ",
-   "channel": "SSC Wallah"
+   "channel": "SSC Wallah (zero to hero)"
   },
-  "Comprehension": {
+  "Active / passive voice of verbs": {
+   "url": "https://www.youtube.com/watch?v=ebGnEqRmu0M",
+   "channel": "Aman Sir English"
+  },
+  "Cloze passage": {
    "url": "https://www.youtube.com/watch?v=iEPjTlDfjME",
    "channel": "English Neetu Singh"
   },
-  "Static GK": {
-   "url": "https://www.youtube.com/watch?v=LPuWoqQNUuM",
-   "channel": "PARMAR SSC"
-  },
-  "Current affairs": {
-   "url": "https://www.youtube.com/watch?v=zEw2EL6pcNU",
-   "channel": "Parcham Classes (watch the latest month)"
-  },
-  "Computer basics, MS Office, internet": {
+  "Computer Basics: organization of a computer, Central Processing Unit (CPU), input/output devices": {
    "url": "https://www.youtube.com/watch?v=6fBWo9XKApY",
    "channel": "Simplicrack (free full course)"
   }

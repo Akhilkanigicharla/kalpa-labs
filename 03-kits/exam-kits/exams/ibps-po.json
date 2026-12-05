@@ -9,93 +9,114 @@
   "hi",
   "te"
  ],
- "pattern": "Prelims: 100 questions, 100 marks, 60 minutes, 3 sections, 20 min each, −0.25 per wrong answer (qualifying). Mains: 4 objective sections + descriptive English. Final merit = Mains 80% + Interview 20%.",
+ "pattern": "Online exam (IBPS CRP PO/MT-XVI notification, 01.07.2026). Preliminary: 3 objective tests of 20 minutes each, 100 marks. Main: 4 objective tests, 200 marks, 160 minutes, plus a Descriptive Paper, 25 marks, 30 minutes; then a Personality Test and an Interview of 100 marks (Main and Interview weigh 80:20). A wrong answer in an objective test costs one fourth (0.25) of that question's marks. The notification gives the test names only, no topic-wise syllabus.",
  "papers": [
   {
-   "name": "Prelims",
+   "name": "Preliminary Examination (Objective Test)",
    "sections": [
     {
-     "name": "English language",
+     "name": "English Language",
      "questions": 30,
      "marks": 30,
      "topics": [
-      "Reading comprehension",
-      "Cloze test and fillers",
-      "Error spotting and para jumbles"
+      "English Language"
      ]
     },
     {
-     "name": "Quantitative aptitude",
-     "questions": null,
-     "marks": null,
+     "name": "Quantitative Aptitude",
+     "questions": 35,
+     "marks": 30,
      "topics": [
-      "Simplification and approximation",
-      "Number series and quadratic equations",
-      "Data interpretation",
-      "Arithmetic: percentage, profit-loss, SI-CI, time-work, speed-distance"
+      "Quantitative Aptitude"
      ]
     },
     {
-     "name": "Reasoning ability",
-     "questions": null,
-     "marks": null,
+     "name": "Reasoning Ability",
+     "questions": 35,
+     "marks": 40,
      "topics": [
-      "Puzzles and seating arrangement",
-      "Syllogism and inequality",
-      "Blood relations, direction, coding-decoding"
+      "Reasoning Ability"
      ]
     }
    ]
   },
   {
-   "name": "Mains",
+   "name": "Main Examination (Objective and Descriptive)",
    "sections": [
     {
      "name": "Reasoning",
-     "questions": null,
-     "marks": null,
+     "questions": 40,
+     "marks": 60,
      "topics": [
-      "Advanced puzzles",
-      "Input-output, data sufficiency",
-      "Logical reasoning and critical reasoning"
+      "Reasoning"
      ]
     },
     {
-     "name": "Data analysis & interpretation",
-     "questions": null,
-     "marks": null,
+     "name": "General/ Economy/ Banking Awareness/ Digital/ Financial Awareness including RBI circulars",
+     "questions": 50,
+     "marks": 60,
      "topics": [
-      "Tables, bar, line, pie and caselet DI",
-      "Data sufficiency and probability"
+      "General Awareness",
+      "Economy Awareness",
+      "Banking Awareness",
+      "Digital Awareness",
+      "Financial Awareness",
+      "RBI circulars"
      ]
     },
     {
-     "name": "General, economy & banking awareness",
-     "questions": null,
-     "marks": null,
+     "name": "English Language",
+     "questions": 40,
+     "marks": 20,
      "topics": [
-      "Current affairs (last 6 months)",
-      "Banking and financial awareness",
-      "Indian economy and RBI policies"
+      "English Language"
      ]
     },
     {
-     "name": "English language",
-     "questions": null,
-     "marks": null,
+     "name": "Data Analysis & Interpretation",
+     "questions": 40,
+     "marks": 60,
      "topics": [
-      "Reading comprehension",
-      "Vocabulary and grammar",
-      "Para jumbles and sentence correction"
+      "Data Analysis & Interpretation"
      ]
     },
     {
-     "name": "Descriptive test",
+     "name": "Descriptive Paper (Essay and Comprehension)",
+     "questions": 2,
+     "marks": 25,
+     "topics": [
+      "Essay",
+      "Comprehension",
+      "May be based on: Economic and Social issues",
+      "May be based on: emerging trends in Banking and Technology",
+      "May be based on: Current events",
+      "May be based on: Ethics"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Personality Test",
+   "sections": [
+    {
+     "name": "Personality Test (self-report)",
      "questions": null,
      "marks": null,
      "topics": [
-      "Letter writing",
-      "Essay writing"
+      "Personality Test (self-report)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Interview",
+   "sections": [
+    {
+     "name": "Interview",
+     "questions": null,
+     "marks": 100,
+     "topics": [
+      "Interview"
      ]
     }
    ]
@@ -103,9 +124,9 @@
  ],
  "sources": [
   "https://www.ibps.in",
-  "https://www.sreedharscce.com/blogs/ibps-po-syllabus-and-exam-pattern/",
-  "https://www.pw.live/banking/exams/ibps-po-syllabus"
+  "https://www.ibps.in/index.php/management-trainees-xvi/",
+  "https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf"
  ],
  "id": "ibps-po",
- "checked": "2026-11-06"
+ "checked": "2026-12-05"
 }

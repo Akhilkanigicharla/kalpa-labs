@@ -1,0 +1,263 @@
+Source: Institute of Banking Personnel Selection (IBPS), NOTIFICATION "CRP CSA -XVI: Common Recruitment Process (CRP) for Recruitment of Customer Service Associates (CSA) in Participating Public Sector Banks (Vacancies of 2027-28)", signed "Mumbai, Date: 01.08.2026, Director" (74 pages). The Notification itself describes the post as "Customer Service Associates (Clerical cadre posts)", and ibps.in lists it under "CRP - CLERKS". IBPS notifications carry no advertisement number; the number is the CRP number, CSA-XVI.
+URL: https://www.ibps.in/wp-content/uploads/Notification_CRP_CSA_XVI-Final.pdf
+Listing: https://www.ibps.in/index.php/clerical-cadre-xvi/ entry "01 Aug 2026 Notification for Common Recruitment Process for CRP-CSA-XVI". https://www.ibps.in/index.php/clerical-cadre/ lists XVI as the newest CSA/Clerk process (X to XVI) and https://www.ibps.in/index.php/crp-updates has nothing newer (read 2026-12-05). The one later paper on the XVI page (corrigendum of 29.09.2026) updates vacancies only and says "All other terms & conditions as mentioned in the Detailed Notification dated 01.08.2026 remain unchanged."
+Downloaded: 2026-12-05
+PDF sha256: 1c10773a0e692e0bfd7e0565724420ed4d05756420a88eb5805c684876c0f084
+Negative marking, as the Notification states it: Clause E "Penalty for Wrong Answers (Applicable to both – Online Preliminary and Online Main Examination)": "one fourth or 0.25 of the marks assigned to that question will be deducted as penalty"; no penalty for a question left blank.
+Exam mode, as the Notification states it: Clause D "The structure of the Examinations which will be conducted online"; Clause I "The examination will be conducted online in venues across many centres in India." There is no interview and no descriptive test in this Notification; the Local Language Proficiency Test is "marks based and qualifying" but its marks, duration and format are not stated.
+Syllabus: the whole Notification was searched for "syllabus" and "topic": it gives the names of the tests only and NO topic-level syllabus. It says other details come in an "Information Handout" issued with the call letters; that handout is not in this file.
+Text below is pdftotext -layout output of four parts of that PDF, unedited except for trailing spaces and blank lines: EXTRACT 1 = page 1 down to the index; EXTRACT 2 = Clauses D to J and the first paragraph of Clause K (structure of examination, medium of examination by State/UT, penalty for wrong answers, cut-off score, scores, Local Language Proficiency Test, examination centres, pre-examination training, marks for provisional allotment); EXTRACT 3 = the paragraph of Clause K on the local language test; EXTRACT 4 = the signature and date at the end of the Notification text.
+
+===== EXTRACT 1: page 1 (title and important dates) =====
+
+                                         NOTIFICATION
+                                           CRP CSA -XVI
+                       COMMON RECRUITMENT PROCESS (CRP) FOR
+                  RECRUITMENT OF CUSTOMER SERVICE ASSOCIATES (CSA)
+                IN PARTICIPATING PUBLIC SECTOR BANKS (Vacancies of 2027-28)
+                                   Official Website: www.ibps.in
+                      In case of queries / complaints please log in to https://cgrs.ibps.in
+
+The Online Examination (Preliminary and Main) for the upcoming Common Recruitment Process (CRP
+CSA XVI) for Recruitment and Selection of Personnel for Customer Service Associate (CSA) Post in the
+Participating Public Sector Banks will be conducted by the Institute of Banking Personnel Selection
+(IBPS) as per the tentative schedule provided below.
+
+                                       IMPORTANT DATES
+                              Activity                                Tentative Schedule
+  Online Registration by Candidates                                   01.8.2026 to 21.08.2026
+
+  Payment of Application Fees/Intimation Charges (Online)             01.8.2026 to 21.08.2026
+  Edit Window for Candidates to Modify/ Correct Application           For 2 days after closure of
+  Form (including online payment for Edit)                            Registration (will be notified on
+                                                                      Official IBPS website)
+  Conduct of Pre-Examination Training (PET)                           September, 2026
+  Download of call letters for Online examination – Preliminary       September, 2026
+  Online Examination – Preliminary                                    October, 2026
+  Result of Online examination – Preliminary                          November, 2026
+  Download of Call letter for Online examination – Main               November, 2026
+  Online Examination – Main                                           December, 2026
+
+  Provisional Allotment                                               March, 2027
+
+===== EXTRACT 2: Clauses D to J and the first paragraph of Clause K =====
+
+                                                 Go to Index
+                                                      13
+                                  D. Structure of Examination
+I.   The structure of the Examinations which will be conducted online are as follows:
+
+     a. Preliminary Examination (Objective Test)
+
+     Sr.    Name of Tests         Medium of          No. of          Maximum        Time allotted for
+     No.                         Examination        Questions         Marks             each test
+                                                                                   (Separately timed)
+      1     English                English             30              30              20 minutes
+            Language
+      2     Numerical                 *                35              35             20 minutes
+            Ability
+      3     Reasoning                 *                35              35             20 minutes
+            Ability
+            Total                                      100             100            60 minutes
+
+          Candidates have to qualify in each of the three tests by securing cut-off marks to
+          be decided by IBPS. Adequate number of candidates in each category as decided
+          by IBPS depending upon requirements will be shortlisted for Online Main
+          examination.
+
+     b. Main Examination (Objective Test)
+
+     Sr.       Name of Tests         Medium of            No. of        Maximum         Time allotted
+     No.        (NOT BY             Examination          Questions       Marks          for each test
+               SEQUENCE)                                                                 (Separately
+                                                                                            timed)
+      1     General/ Financial               *                 40            50           20 minutes
+            Awareness
+      2     General English               English              40            40          35 minutes
+      3     Reasoning Ability               *                  40            60          35 minutes
+      4     Quantitative                    *                  40            50          35 minutes
+            Aptitude
+            Total                                              160           200         125 minutes
+
+     Any change in the structure of the examination will be intimated through official IBPS
+     website www.ibps.in. Other detailed information regarding the examination will be
+     given in an Information Handout, which will be made available for the candidates to
+     download along with the call letters from the official IBPS website www.ibps.in
+
+                                                 Go to Index
+                                                      14
+    * List of Version of tests (Medium of examination) for CRP CSA XVI according to State/
+      UT Applied for
+
+           Sr.   Name of State/ UT           Version of tests (Medium of examination)
+           No.
+           1     Andaman & Nicobar           English and Hindi
+           2     Andhra Pradesh              English, Hindi and Telugu
+           3     Arunachal Pradesh           English and Hindi
+           4     Assam                       English, Hindi and Assamese
+           5     Bihar                       English and Hindi
+           6     Chandigarh                  English & Hindi
+           7     Chhattisgarh                English and Hindi
+           8     Dadra & Nagar Haveli and    English, Hindi, Gujarati, Marathi and
+                 Daman & Diu                 Konkani
+           9     Delhi (NCT)                 English and Hindi
+           10    Goa                         English, Hindi and Konkani
+           11    Gujarat                     English, Hindi and Gujarati
+           12    Haryana                     English and Hindi
+           13    Himachal Pradesh            English and Hindi
+           14    Jammu & Kashmir             English, Hindi and Urdu
+           15    Jharkhand                   English and Hindi
+           16    Karnataka                   English, Hindi, Kannada and Konkani
+           17    Kerala                      English, Hindi and Malayalam
+           18    Ladakh                      English and Hindi
+           19    Lakshadweep                 English, Hindi and Malayalam
+           20    Madhya Pradesh              English and Hindi
+           21    Maharashtra                 English, Hindi, Marathi and Konkani
+           22    Manipur                     English, Hindi and Manipuri
+           23    Meghalaya                   English and Hindi
+           24    Mizoram                     English and Hindi
+           25    Nagaland                    English and Hindi
+           26    Odisha                      English, Hindi and Odia
+           27                                English, Hindi, Tamil, Telugu and
+                 Puducherry
+                                             Malayalam
+           28    Punjab                      English, Hindi and Punjabi
+           29    Rajasthan                   English and Hindi
+           30    Sikkim                      English and Hindi
+           31    Tamil Nadu                  English, Hindi and Tamil
+           32    Telangana                   English, Hindi, Telugu and Urdu
+           33    Tripura                     English, Hindi and Bengali
+           34    Uttar Pradesh               English, Hindi and Urdu
+           35    Uttarakhand                 English and Hindi
+           36    West Bengal                 English, Hindi and Bengali
+
+In case of discrepancy between English version and the translated version, English version will
+prevail.
+
+In the Online Application, candidates will be provided the option to indicate the Version of
+Tests (Medium of Examination) as applicable above. Candidates should be careful in exercising
+this option of indicating the Medium of Examination.
+
+                                            Go to Index
+                                                 15
+Please note that candidates will not be permitted to appear for the Online Preliminary as
+well as Online Main Examination without the following documents:
+ (1) Valid Call Letter for the respective date and session of Examination. Those candidates who
+    are called for Main Exam will also be required to bring authenticated/stamped call letter of
+    Online Preliminary Exam (along with authenticated/ stamped copy of the ID proof)
+ (2) Photo-identity proof (as specified) in original bearing the same name as it appears on the
+    call letter/ application form.
+ (3) Candidates reporting late i.e. after the reporting time specified on the call letter for
+    Examination will not be permitted to take the examination. The reporting time
+    mentioned on the call letter is prior to the Start time of the test.
+ (4) Though the duration of the Online Preliminary Examination is 1 hour the candidates may
+    be required to be at the venue for about 2 hours or more including the time required for
+    completion of various formalities such as verification and collection of various requisite
+    documents, logging in, giving of instructions etc.
+ (5) For the Online Main Examination though the duration of the examination is 125 minutes,
+    candidates may be required to be at the venue for about 3 hours or more including the time
+    required for completion of various formalities such as verification and collection of various
+    requisite documents, logging in, giving of instructions etc.
+
+E. Penalty for Wrong Answers (Applicable to both – Online Preliminary and Online Main
+                                     Examination)
+
+  There will be penalty for wrong answers marked in the Objective Tests. For each question
+  for which a wrong answer has been given by the candidate one fourth or 0.25 of the marks
+  assigned to that question will be deducted as penalty to arrive at corrected score. If a question
+  is left blank, i.e. no answer is marked by the candidate, there will be no penalty for that
+  question.
+
+                        F. Cut-off Score (Online Main examination)
+
+   Each candidate will be required to obtain a minimum score in each test of Online Main
+   Examination and also a minimum total score to be considered for further process.
+   Depending on number of the State/ UT wise vacancies available, cut-offs will be decided
+   and candidates will be considered for provisional allotment. Prior to the completion of
+   provisional allotment process scores obtained in the Online Main Examination will not be
+   shared with the candidates.
+   Decision of IBPS in shortlisting and provisional allotment shall be final.
+
+   MARKS OBTAINED IN THE ONLINE MAIN EXAMINATION ONLY WILL BE
+   CONSIDERED FOR FINAL MERIT LISTING.
+
+                                             Go to Index
+                                                  16
+                          G. Scores obtained in the Online Examination
+
+       The corrected scores obtained by each of the candidates in different sessions (if held) will
+        be normalized using equi-percentile method.
+       Scores up to two decimal points shall be taken for the purpose of calculations.
+
+                           H. Local Language Proficiency Test (LLPT)
+
+     The candidates applying for vacancies of a particular State/UT, should be proficient in
+      (reading, writing, speaking and understanding) the specified / opted local language of that
+      State/UT (mentioned in the list provided for each Sate/ UT as per Annexure III).
+     Candidate has to opt for ONE language at the time of online application for local language
+      test from the list provided for each State/ UT as per Annexure III.
+     Candidates who produce 10th standard or above mark sheet/ certificate evidencing having
+      studied the specified/ opted local language will not be required to undergo the language test.
+     The test will be conducted after qualifying the Online Main examination/ Provisional
+      Allotment but before joining the Bank.
+     The test for knowledge of specified/ opted local language will be conducted as a part of
+      selection process by an independent body or by the Bank and will be marks based and
+      qualifying in nature.
+     Candidates who fail to qualify this test will not be offered appointment and will be disqualified
+      from the process.
+
+                                      I. Examination Centres
+
+(i)   The examination will be conducted online in venues across many centres in India. The
+      tentative list of Examination centres for the Online Preliminary exams and those for
+      Online Main exams is available in Annexure II.
+(ii) No request for change of centre for Examination shall be entertained.
+(iii) IBPS, however, reserves the right to cancel any of the Examination Centres and/ or add
+      some other Centres, at its discretion, depending upon the response, administrative
+      feasibility, etc.
+(iv) IBPS also reserves the right to allot the candidate to any centre other than the one he/she
+      has opted for and a candidate may be allocated a centre of exam outside the State/UT
+      for which vacancies he/she is applying.
+(v) Candidate will appear for the examination at the Examination Centre at his/her own risk
+      and expenses and IBPS will not be responsible for any injury or losses etc. of any nature.
+(vi) Any unruly behaviour/misbehaviour in the examination hall may result in cancellation of
+      candidature/ disqualification from this exam and also from the future exams conducted
+      by IBPS.
+
+                                               Go to Index
+                                                    17
+                        J. Pre - Examination Training (PET)
+
+Pre-Examination Training may be arranged in Online Mode to a limited number of candidates
+belonging to Scheduled Caste/ Scheduled Tribes/ Other Backward Classes/ Minority
+Communities/ Ex-Servicemen/ Persons with Benchmark Disabilities.
+All eligible candidates who opt for and wish to avail of Pre-Examination Training should fill
+in the relevant column in the ON-LINE APPLICATION.
+By merely attending the Pre-Examination Training, no candidate acquires any right to be
+selected in any of the Participating Banks mentioned.
+
+                          K. PROVISIONAL ALLOTMENT
+
+The total marks allotted for Online Main Examination are 200. Marks will be converted out
+of 100 for Provisional allotment. A candidate should qualify in the Online Main Examination
+and be sufficiently high in the merit to be considered for subsequent provisional allotment
+process, details of which will be made available subsequently on official IBPS website
+www.ibps.in.
+
+===== EXTRACT 3: Clause K, paragraph on the local language test =====
+
+The test for knowledge of specified/ opted local language will be conducted as a part of
+selection process by an independent body or by the Bank and will be marks based and
+qualifying in nature. The test will be conducted after qualifying the Online Main Examination/
+Provisional Allotment but before joining the Allotted Bank. Candidates who fail to qualify
+this test will not be offered appointment and will be disqualified from the process. The
+Allotted Bank reserves the right to cancel the candidature on account of not qualifying the
+local language proficiency test/ not having required certificate. Decision of the Allotted Bank
+here shall be final and binding upon the candidates. In case it is detected at any stage of the
+recruitment process that, the candidate does not satisfy the eligibility criteria his/her
+candidature/ chance in the process shall stand forfeited.
+
+===== EXTRACT 4: signature and date =====
+
+Mumbai                                                                                Director
+Date: 01.08.2026

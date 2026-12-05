@@ -9,84 +9,87 @@
   "hi",
   "te"
  ],
- "pattern": "Prelims: English 30 + Numerical Ability 35 + Reasoning 35 = 100 marks, 20 minutes each, −0.25 per wrong answer. Mains: 4 sections, 200 marks. No interview; a local language test where applicable.",
+ "pattern": "Online exam (IBPS CRP CSA-XVI notification, 01.08.2026). Preliminary: 3 objective tests of 20 minutes each, 100 marks. Main: 4 objective tests, 200 marks, 125 minutes; only Main marks count for the merit list. A wrong answer costs one fourth (0.25) of that question's marks. The notification lists no interview; a qualifying Local Language Proficiency Test follows (its marks and format are not stated). It gives the test names only, no topic-wise syllabus.",
  "papers": [
   {
-   "name": "Prelims",
+   "name": "Preliminary Examination (Objective Test)",
    "sections": [
     {
-     "name": "English language",
+     "name": "English Language",
      "questions": 30,
      "marks": 30,
      "topics": [
-      "Reading comprehension",
-      "Cloze test and fillers",
-      "Error spotting and para jumbles"
+      "English Language"
      ]
     },
     {
-     "name": "Numerical ability",
+     "name": "Numerical Ability",
      "questions": 35,
      "marks": 35,
      "topics": [
-      "Simplification and approximation",
-      "Number series and quadratic equations",
-      "Data interpretation",
-      "Arithmetic: percentage, profit-loss, SI-CI, time-work, speed-distance"
+      "Numerical Ability"
      ]
     },
     {
-     "name": "Reasoning ability",
+     "name": "Reasoning Ability",
      "questions": 35,
      "marks": 35,
      "topics": [
-      "Puzzles and seating arrangement",
-      "Syllogism and inequality",
-      "Blood relations, direction, coding-decoding, order and ranking"
+      "Reasoning Ability"
      ]
     }
    ]
   },
   {
-   "name": "Mains",
+   "name": "Main Examination (Objective Test)",
    "sections": [
     {
-     "name": "General / financial awareness",
-     "questions": null,
-     "marks": null,
+     "name": "General/ Financial Awareness",
+     "questions": 40,
+     "marks": 50,
      "topics": [
-      "Current affairs",
-      "Banking and financial awareness",
-      "Static GK"
+      "General Awareness",
+      "Financial Awareness"
      ]
     },
     {
      "name": "General English",
-     "questions": null,
-     "marks": null,
+     "questions": 40,
+     "marks": 40,
      "topics": [
-      "Reading comprehension",
-      "Grammar and vocabulary"
+      "General English"
      ]
     },
     {
-     "name": "Reasoning ability & computer aptitude",
-     "questions": null,
-     "marks": null,
+     "name": "Reasoning Ability",
+     "questions": 40,
+     "marks": 60,
      "topics": [
-      "Puzzles and arrangements",
-      "Logical reasoning",
-      "Computer basics"
+      "Reasoning Ability"
      ]
     },
     {
-     "name": "Quantitative aptitude",
+     "name": "Quantitative Aptitude",
+     "questions": 40,
+     "marks": 50,
+     "topics": [
+      "Quantitative Aptitude"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Local Language Proficiency Test (LLPT)",
+   "sections": [
+    {
+     "name": "Specified/ opted local language of the State/UT",
      "questions": null,
      "marks": null,
      "topics": [
-      "Data interpretation",
-      "Arithmetic",
-      "Number series and quadratic equations"
+      "Reading the local language",
+      "Writing the local language",
+      "Speaking the local language",
+      "Understanding the local language"
      ]
     }
    ]
@@ -94,9 +97,9 @@
  ],
  "sources": [
   "https://www.ibps.in",
-  "https://www.pw.live/exams/bank-jobs/ibps-clerk-syllabus/",
-  "https://www.sreedharscce.com/blogs/ibps-clerk-syllabus-and-exam-pattern/"
+  "https://www.ibps.in/index.php/clerical-cadre-xvi/",
+  "https://www.ibps.in/wp-content/uploads/Notification_CRP_CSA_XVI-Final.pdf"
  ],
  "id": "ibps-clerk",
- "checked": "2026-11-06"
+ "checked": "2026-12-05"
 }

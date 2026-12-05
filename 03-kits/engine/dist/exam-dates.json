@@ -153,61 +153,41 @@
   "exam_id": "ssc-cgl",
   "exam": "SSC CGL",
   "exam_te": "",
-  "event": "Notification (next CGL cycle)",
+  "event": "Result: CGL 2026 Tier-I",
   "event_te": "",
   "status": "NOT_ANNOUNCED",
   "date": null,
-  "source": "https://ssc.gov.in"
+  "source": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/writeup_04112026.pdf"
  },
  {
   "exam_id": "ssc-cgl",
   "exam": "SSC CGL",
   "exam_te": "",
-  "event": "Last date to apply",
+  "event": "Tier-II exam: CGL 2026",
   "event_te": "",
   "status": "NOT_ANNOUNCED",
   "date": null,
-  "source": ""
+  "source": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
  },
  {
   "exam_id": "ssc-cgl",
   "exam": "SSC CGL",
   "exam_te": "",
-  "event": "Tier 1 exam",
+  "event": "Final result: CGL 2026",
   "event_te": "",
   "status": "NOT_ANNOUNCED",
   "date": null,
-  "source": ""
+  "source": "https://ssc.gov.in/home/notice-board"
  },
  {
   "exam_id": "ssc-cgl",
   "exam": "SSC CGL",
   "exam_te": "",
-  "event": "Tier 1 result",
+  "event": "Notification: next cycle (CGL 2027)",
   "event_te": "",
   "status": "NOT_ANNOUNCED",
   "date": null,
-  "source": ""
- },
- {
-  "exam_id": "ssc-cgl",
-  "exam": "SSC CGL",
-  "exam_te": "",
-  "event": "Tier 2 exam",
-  "event_te": "",
-  "status": "NOT_ANNOUNCED",
-  "date": null,
-  "source": ""
- },
- {
-  "exam_id": "ssc-cgl",
-  "exam": "SSC CGL",
-  "exam_te": "",
-  "event": "Final result",
-  "event_te": "",
-  "status": "NOT_ANNOUNCED",
-  "date": null,
-  "source": ""
+  "source": "https://ssc.gov.in/home/notice-board"
  },
  {
   "exam_id": "tgpsc-group2",

@@ -1,0 +1,868 @@
+Source: Staff Selection Commission (Government of India), NOTICE "Combined Graduate Level Examination, 2026", F. No. HQ-C11018/1/2026-C-1, uploaded on https://ssc.gov.in on 21-05-2026 (132 pages). This is the latest CGL notice on 5 Dec 2026.
+URL: https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf
+Listing: https://ssc.gov.in/home/notice-board, entry "Notice of Combined Graduate Level Examination, 2026" dated 21-05-2026. The whole notice board (739 entries, newest 04-12-2026) was read on 2026-12-05: there is no CGL 2027 notice and no corrigendum to the scheme or syllabus. The only later change to this Notice is the Important Notice dated 23.06.2026 (applications reopened till 25.06.2026; "All other terms and conditions contained in the Notice ... shall remain unchanged").
+Downloaded: 2026-12-05
+PDF sha256: 54a01dda220cb8836f19983908e1f3fd14ddba8286781765a02765728a89e070
+Negative marking, as the Notice states it: Para 13.8.2 "There will be negative marking of 0.50 marks for each wrong answer." (Tier-I) and Para 13.9.8 "There will be negative marking of 1 mark for each wrong answer in Section-I, Section-II and Section-III of Paper-I and of 0.50 marks for each wrong answer in Paper-II and Paper-III." (Tier-II).
+Exam mode, as the Notice states it: both tiers are a "Computer Based Examination" (page 1 and Para 13.1); Tier-I and Tier-II are "Objective Type, Multiple choice questions" except Section-IV of Paper-I, the Data Entry Speed Test (Paras 13.8.1, 13.9.7).
+Text below is pdftotext -layout output, unedited except for trailing spaces and blank lines. From the Notice: EXTRACT 1 = page 1 and the opening paragraph of page 2; EXTRACT 2 = Para 13, Scheme of the Examination with the Indicative Syllabus (pages 24 to 36), complete; EXTRACT 3 = Paras 16 to 16.14, Mode of Selection (pages 41 to 43). Dates after the Notice come from three later SSC notices, each given whole with its own URL and sha256: EXTRACT 4 (23.06.2026, applications reopened), EXTRACT 5 (12.09.2026, Tier-I schedule), EXTRACT 6 (04.11.2026, Tier-I answer keys; it says when Tier-I was actually held). All downloaded 2026-12-05. The "===== EXTRACT" lines are ours, not the Commission's.
+Dates not found on ssc.gov.in on 2026-12-05 (notice board, results list, answer-key list and SSC calendar all read): CGL 2026 Tier-I result, a day for Tier-II (the Notice says only "December, 2026", tentative), the final result, and any CGL 2027 notice or calendar entry.
+
+===== EXTRACT 1: page 1 and start of page 2 =====
+
+(To be uploaded on the website of the Commission; i.e. https://ssc.gov.in on 21-05-2026)
+
+                         भारत सरकार,                       Government of India,
+   कार्मिक, लोक र्िकायत तथा पें िन                         Ministry of Personnel, Public
+                               मंत्रालय,                   Grievances & Pensions,
+                                                           Department of Personnel and
+         कार्मिक एवं प्रर्िक्षण र्वभाग,
+                                                           Training,
+               कमिचारी चयन आयोग,                           Staff Selection Commission,
+ब्लॉक स21-,केन्द्रीय कायािलय पररसर,                        Block No. 12, CGO Complex, Lodhi
+        लोधी रोड, नई र्दल्ली-110003.                       Road, New Delhi - 110003.
+
+                        (Website of the Commission: https://ssc.gov.in)
+
+                                            NOTICE
+
+                        Combined Graduate Level Examination, 2026
+
+ Dates for submission of online applications                      21.05.2026 to 22.06.2026
+ Last date and time for receipt of online applications            22.06.2026 (23:00 hours)
+ Last date and time for making online fee payment                 23.06.2026 (23:00 hours)
+ Dates of „Window for Application Form Correction‟                29.06.2026 to 01.07.2026
+ including online payment.                                              (23:00 hours)
+ Tentative Schedule of Tier-I (Computer Based
+                                                                  August-September, 2026
+ Examination)
+ Tentative Schedule of Tier-II (Computer Based
+                                                                      December, 2026
+ Examination)
+
+ Toll Free Helpline Number to be called in case of
+                                                                 1800 309 3063 (Toll Free)
+ any difficulty in filling up the Application Form
+
+             “GOVERNMENT STRIVES TO HAVE A WORKFORCE WHICH
+            REFLECTS GENDER BALANCE AND WOMEN CANDIDATES ARE
+                          ENCOURAGED TO APPLY”
+
+                                           Page 1 of 132
+F. No. HQ-C11018/1/2026-C-1: Staff Selection Commission will hold Combined Graduate
+Level Examination, 2026 for filling up of various Group „B‟ and Group „C‟ posts in different
+Ministries/ Departments/ Organizations of Government of India and various Constitutional
+Bodies/Statutory Bodies/ Tribunals, etc. The details of the examination are as follows:
+
+===== EXTRACT 2: Para 13, Scheme of the Examination and Indicative Syllabus (pages 24-36) =====
+
+13.   Scheme of the Examination:
+
+      13.1       The Computer Based Examination will be conducted in two tiers as
+      indicated below:
+              13.1.1       Tier-I
+              13.1.2       Tier-II
+
+      13.2       Marks scored by the candidates in Computer Based Examination, if
+      conducted in multiple shifts, will be normalized by using the procedure published
+      by the Commission vide Notice dated 02-06-2025 and such normalized scores will
+      be used to determine final merit and cut-off marks.
+
+      13.3        Tentative Answer Keys of the Computer Based Examinations will be
+      placed on the website of the Commission after the Examination. Candidates may
+      go through the Answer Keys and submit online representations, if any, within the
+      stipulated time limit on payment of ₹ 100/- per question, which is non-refundable.
+      Representations received through any other mode e.g. letter, application, email,
+      etc. will not be entertained. Representations regarding the Tentative Answer Keys
+      will be scrutinized before finalizing the Answer Keys and the decision of the
+      Commission in this regard will be final. The Final Answer Keys will be used for
+      processing the result of Computer Based Examination and the same will be
+      uploaded on the website of the Commission after the declaration of result of
+      Computer Based Examination.
+
+      13.4       The Commission has published „Guidelines regarding Challenge /
+      Objection Management System‟ vide its Notice dated 10.04.2026 on its website.
+      The candidates are advised to go through the guidelines carefully as these will be
+      applicable for this Examination.
+
+      13.5      The schedule of examinations indicated in the Notice is tentative. Any
+      change in the schedule of examinations or any other information about the
+      examination will be communicated to candidates only through the website of the
+      Commission.
+
+      13.6      In the question papers, wherever necessary, the Metric systems of
+      weights and measures will be used.
+
+      13.7      There shall be no provision for re-evaluation/ re-checking of the scores
+      of any stage/ Tier(s) of the examination. No correspondence in this regard shall be
+      entertained.
+
+                                  Page 24 of 132
+            13.8       Scheme of Tier-I Examination:
+
+                                         Number of Maximum
+Tier                 Subject                                              Time allowed
+                                         Questions  Marks
+           A. General Intelligence                                  1 hour (with sectional
+              and Reasoning                   25             50
+                                                                    timer of 15 minutes for
+                                                                    each subject)
+           B. General Awareness               25             50
+                                                                    (1 hour and 20 minutes
+                                                                    (with sectional timer of
+           C. Quantitative Aptitude           25             50     15+5=20 minutes for
+I                                                                   each subject) for the
+           D. English                                               candidates eligible for
+              Comprehension                   25             50     scribe as per Para-7.1, 7.2
+                                                                    and 7.3)
+
+            13.8.1    Tier-I will consist of Objective Type, Multiple choice questions. The
+            questions will be set both in English & Hindi except for English Comprehension.
+
+            13.8.2     There will be negative marking of 0.50 marks for each wrong answer.
+
+            13.9       Scheme of Tier-II Examination:
+
+                                          Number
+                                                    Maximum
+Tier Paper Session             Subject       of                          Time allowed
+                                                     Marks
+                                          Questions
+
+                                                                   1 hour (with sectional
+                                                                   timer of 30 minutes for
+                                                                   each subject)
+                         Section-I:
+                                                                   (1 hours and 20 minutes
+              Session- A:
+                                                                   (with sectional timer of
+              I        Mathematical            30
+       Paper-                                              60*3    30+10=40 minutes for each
+    II
+       I:     (2 hours Abilities                                   subject) for the candidates
+              and 15 B: Reasoning              30          = 180   eligible for scribe as per
+              minutes) and      General                            Para-7.1, 7.2 and 7.3)
+                                             Total =
+                         Intelligence.
+                                               60
+
+                                          Page 25 of 132
+                                          1 hour (with sectional
+                                          timer of 40 minutes for
+                                          Subject A i.e. English
+                                          Language               &
+                                          Comprehension and 20
+                                          minutes for Subject B i.e.
+                                          General Awareness)
+
+                                          (1     hours     and      20
+                                          minutes(with       sectional
+                                          timer      of     40+15=55
+Section-II:
+                                          minutes for Subject A i.e.
+A:     English                            English      Language     &
+                      45
+Language and                              Comprehension           and
+                                  70*3    20+5=25       minutes    for
+Comprehension
+                      25          = 210   Subject B i.e. General
+B:    General                             Awareness)
+Awareness           Total =                for the candidates eligible
+                      70                  for scribe as per Para-7.1,
+                                          7.2 and 7.3)
+
+Section-III:                              15 Minutes
+Computer                          20*3    (For Section-III & IV each)
+                      20
+Knowledge
+Test                              = 60
+                                          (20    minutes     for    the
+
+                 Page 26 of 132
+    Session-                                                 candidates eligible for scribe
+    II       Section-IV:    One Data                         as per Para-7.1, 7.2 and 7.3)
+             Data     Entry  Entry                      -
+    (15      Speed Test      Task
+    minutes)
+
+                                                      100*2 2 hours
+                                                            (2 hours and 40 minutes for
+Paper-II             Statistics                       = 200
+                                         100                the candidates eligible for
+                                                            scribe as per Para-7.1, 7.2
+                                                            and 7.3)
+
+                                                             2 hours
+                General Studies                             (2 hours and 40 minutes for
+Paper-III        (Finance and            100          100*2 the candidates eligible for
+                  Economics)                          = 200 scribe as per Para-7.1, 7.2
+                                                            and 7.3)
+
+            13.9.1           Tier-II will include conducting of Paper-I, Paper-II &
+            Paper-III in separate shift(s)/ day(s).
+
+            13.9.2           Paper-I is compulsory for all the posts.
+
+            13.9.3            Paper-II will be for only those candidates who have
+            applied and shortlisted for the posts of Junior Statistical Officer (JSO) in
+            the Ministry of Statistics and Programme Implementation and Statistical
+            Investigator Grade-II in the office of Registrar General and Census
+            Commissioner of India (M/o Home Affairs) and who are shortlisted in
+            Tier-I for these Posts. Paper-III will be for only those candidates who are
+            shortlisted in Tier-I for the posts of Assistant Audit Officer/ Assistant
+            Accounts Officer.
+
+            13.9.4            Paper-I will include following four sections as under:
+
+               13.9.4.1           Section-I:
+
+                        13.9.4.1.1             A: Mathematical Abilities
+                        13.9.4.1.2             B: Reasoning and General Intelligence.
+
+               13.9.4.2       Section-II:
+                       13.9.4.2.1         A: English Language and Comprehension
+
+                                     Page 27 of 132
+          13.9.4.2.2             B: General Awareness
+
+   13.9.4.3     Section-III: Computer Knowledge Test
+
+   13.9.4.4     Section-IV: Data Entry Speed Test
+
+13.9.5           Paper-I will be conducted in two Sessions: Session-I &
+Session-II, on the same day.
+
+   13.9.5.1      Session-I will include conducting of Section-I, Section-
+   II and Section-III. Therefore, duration of Session-I will be 2 hours
+   and 15 minutes.
+
+   13.9.5.2       Section-I has two Parts viz. A (Mathematical Abilities)
+   and B (Reasoning and General Intelligence). The candidates will get
+   one hour to complete this section. On completion of one hour, this
+   section will get automatically closed.
+
+   13.9.5.3       Immediately after completion of Section-I, the two
+   Parts of Section-II viz. A (English Language and Comprehension)
+   and B (General Awareness), will start. Section-II will also be for one
+   hour and immediately on completion of one hour, this section will get
+   automatically closed.
+
+   13.9.5.4        Section-III viz. Computer Knowledge Test will
+   commence immediately after completion of Section-II and will be for
+   duration of 15 minutes. On completion of Section-III, Session-I will
+   come to an end.
+
+   13.9.5.5       After the completion of Session-I, the candidates will
+   get a break for re-registration for Session-II.
+
+   13.9.5.6       Session-II will include conducting of Section-IV of
+   Paper-I i.e. Data Entry Speed Test. Therefore, duration of Session-II
+   will be 15 minutes only. After completion of Session-II, Paper-I will
+   come to an end.
+
+13.9.6          It will be mandatory for the candidates to qualify all
+the Sections of Paper-I separately.
+
+13.9.7         Tier-II (Paper-I, Paper-II & Paper-III) will consist of
+Objective Type, Multiple choice questions, except for Section-IV of
+Paper-I. The questions will be set both in English & Hindi except for
+English Language and Comprehension Part in Section-II of Paper-I.
+
+                       Page 28 of 132
+13.9.8         There will be negative marking of 1 mark for each wrong
+answer in Section-I, Section-II and Section-III of Paper-I and of 0.50
+marks for each wrong answer in Paper-II and Paper-III.
+
+13.9.9     Section-III of Paper-I i.e. Computer Knowledge Test:
+
+a. Section-III is mandatory for all posts but qualifying in nature.
+
+b. Requirement of Higher Standards: While shortlisting the candidates
+for the posts where Computer Proficiency is prescribed viz. Assistant
+Section Officer in CSS, MEA & AFHQ, Assistant in Serious Fraud
+Investigation Office (SFIO) under the Ministry of Corporate Affairs,
+Assistant (GSI) in the Ministry of Mines, Assistant in Indian
+Meteorological Department (Ministry of Earth Sciences), Inspector (CGST
+&Central Excise), Inspector (Preventive Officer), Inspector (Examiner) &
+Executive Assistant in CBIC and Postal Assistant/ Sorting Assistant in
+Department of Post etc., higher qualifying standards of both CKT and
+DEST will be set in comparison to other posts.
+
+13.9.10         Section-IV of Paper-I i.e. Data Entry Speed Test
+(DEST):
+
+   13.9.10.1    Section-IV of Paper-I will include conducting of a Data
+   Entry Speed Test (DEST) for a duration of 15 minutes in Session-II
+   on the same day.
+   13.9.10.2     The “Data Entry Speed Test” (DEST) Skill Test will be
+   conducted for a passage of about 2000 (two thousand) key depressions
+   for a duration of 15 (fifteen) minutes. Detailed instructions regarding
+   Skill Test will be provided by the Regional Offices of the Commission.
+   Information about evaluation of Typing Test/DEST is available on the
+   Commission‟s new website https://ssc.gov.in („For Candidates‟).
+   13.9.10.3    DEST will be mandatory for all the posts; however, it
+   will be qualifying in nature.
+   13.9.10.4     Requirement of Higher Standards: While shortlisting
+   the candidates for the posts where DEST is prescribed viz. Tax
+   Assistant in CBIC, Tax Assistant in CBDT, and UDC/ SSA in Central
+   Bureau of Narcotics (Ministry of Finance) etc., higher qualifying
+   standards of DEST will be set in comparison to other posts.
+   Additionally, higher standards of DEST will also be required for
+   the posts mentioned in Para 13.9.9 above.
+   13.9.10.5  DEST will be conducted in the manner decided by the
+   Commission for the purpose.
+
+                      Page 29 of 132
+          13.9.10.6      PwBD-OH candidates are eligible for exemption from
+          attempting DEST, provided such candidates submit a Certificate in the
+          prescribed format (Annexure-XIV) to the Commission from the
+          competent Medical Authority, i.e., the Civil Surgeon of a Government
+          Health Care Institution declaring him to be permanently unfit for the
+          Typing Test because of a physical disability. However, such
+          exemption is not available for the posts where either Computer
+          Proficiency is prescribed (as mentioned at Para 13.9.9) or where
+          DEST is prescribed (as mentioned at Para 13.9.10.4) except for the
+          post of the Tax Assistant in CBDT, for which exemption from
+          attempting DEST is available. All other PwBD candidates are not
+          eligible for exemption from DEST.
+          13.9.10.7    PwBD/ PwD candidates who are eligible for scribes as
+          per Para-7.1, 7.2 and 7.3 of the Notice of Examination will be allowed
+          additional compensatory time of 5 (five) minutes in DEST. Only those
+          VH candidates who opt for scribes in the written examination will be
+          provided passage reader at the time of DEST.
+
+13.10 Indicative Syllabus (Tier-I):
+
+       13.10.1     General Intelligence & Reasoning: It would include
+       questions of both verbal and non-verbal type. This component may
+       include questions on analogies, similarities and differences, space
+       visualization, spatial orientation, problem solving, analysis, judgment,
+       decision making, visual memory, discrimination, observation, relationship
+       concepts, arithmetical reasoning and figural classification, arithmetic
+       number series, non-verbal series, coding and decoding, statement
+       conclusion, syllogistic reasoning etc. The topics are, Semantic Analogy,
+       Symbolic/Number Analogy, Figural Analogy, Semantic Classification,
+       Symbolic/Number Classification, Figural Classification, Semantic Series,
+       Number Series, Figural Series, Problem Solving, Word Building, Coding
+       & de-coding, Numerical Operations, symbolic Operations, Trends, Space
+       Orientation, Space Visualization, Venn Diagrams, Drawing inferences,
+       Punched hole/ pattern- folding& un-folding, Figural Pattern-folding and
+       completion, Indexing, Address matching, Date & city matching,
+       Classification of centre codes/roll numbers, Small & Capital
+       letters/numbers coding, decoding and classification, Embedded Figures,
+       Critical thinking, Emotional Intelligence, Social Intelligence.
+
+       13.10.2    General Awareness: Questions in this component will be
+       aimed at testing the candidates‟ general awareness of the environment
+       around him and its application to society. Questions will also be designed
+       to test knowledge of current events and of such matters of every day
+       observations and experience in their scientific aspect as may be expected
+       of any educated person. The test will also include questions relating to
+
+                            Page 30 of 132
+        India and its neighboring countries especially pertaining History, Culture,
+        Geography, Economic Scene, General Policy & Scientific Research.
+
+        13.10.3     Quantitative Aptitude: The questions will be designed to test
+        the ability of appropriate use of numbers and number sense of the
+        candidate. The scope of the test will be computation of whole numbers,
+        decimals, fractions and relationships between numbers, Percentage. Ratio
+        & Proportion, Square roots, Averages, Interest, Profit and Loss, Discount,
+        Partnership Business, Mixture and Alligation, Time and distance, Time &
+        Work, Basic algebraic identities of School Algebra & Elementary surds,
+        Graphs of Linear Equations, Triangle and its various kinds of centres,
+        Congruence and similarity of triangles, Circle and its chords, tangents,
+        angles subtended by chords of a circle, common tangents to two or more
+        circles, Triangle, Quadrilaterals, Regular Polygons, Circle, Right Prism,
+        Right Circular Cone, Right Circular Cylinder, Sphere, Hemispheres,
+        Rectangular Parallelepiped, Regular Right Pyramid with triangular or
+        square base, Trigonometric ratio, Degree and Radian Measures, Standard
+        Identities, Complementary angles, Heights and Distances, Histogram,
+        Frequency polygon, Bar diagram & Pie chart.
+
+        13.10.4    English Comprehension: Candidates‟ ability to understand
+        correct English, his basic comprehension and writing ability, etc. would be
+        tested.
+
+        13.10.5    The questions in Parts A, B, & D will be of a level
+        commensurate with the essential qualification viz. Graduation and
+        questions in Part-C will be of 10th standard level.
+
+13.11    Indicative Syllabus (Tier-II):
+
+        13.11.1       Part A of Section-I of Paper-I (Mathematical Abilities):
+
+           13.11.1.1    Number Systems: Computation of Whole Number,
+           Decimal and Fractions, Relationship between numbers.
+
+           13.11.1.2     Fundamental arithmetical operations: Percentages,
+           Ratio and Proportion, Square roots, Averages, Interest (Simple and
+           Compound), Profit and Loss, Discount, Partnership Business, Mixture
+           and Alligation, Time and distance, Time and work.
+
+           13.11.1.3   Algebra: Basic algebraic identities of School Algebra and
+           Elementary surds (simple problems) and Graphs of Linear Equations.
+
+           13.11.1.4     Geometry: Familiarity with elementary geometric figures
+           and facts: Triangle and its various kinds of centres, Congruence and
+           similarity of triangles, Circle and its chords, tangents, angles subtended
+           by chords of a circle, common tangents to two or more circles.
+
+                             Page 31 of 132
+   13.11.1.5     Mensuration: Triangle, Quadrilaterals, Regular
+   Polygons, Circle, Right Prism, Right Circular Cone, Right Circular
+   Cylinder, Sphere, Hemispheres, Rectangular Parallelepiped, Regular
+   Right Pyramid with triangular or square Base.
+
+   13.11.1.6     Trigonometry: Trigonometry, Trigonometric ratios,
+   Complementary angles, Height and distances (simple problems only)
+   Standard Identities like sin2𝜃 + cos2𝜃=1 etc.
+
+   13.11.1.7    Statistics and probability: Use of Tables and Graphs:
+   Histogram, Frequency polygon, Bar-diagram, Pie-chart; Measures of
+   central tendency: mean, median, mode, standard deviation; calculation
+   of simple probabilities.
+
+13.11.2        Part B of Section-I of Paper-I (Reasoning and General
+Intelligence):
+
+   13.11.2.1     Questions of both verbal and non-verbal type. These will
+   include questions on Semantic Analogy, Symbolic operations,
+   Symbolic/ Number Analogy, Trends, Figural Analogy, Space
+   Orientation, Semantic Classification, Venn Diagrams, Symbolic/
+   Number Classification, Drawing inferences, Figural Classification,
+   Punched hole/ pattern-folding & unfolding, Semantic Series, Figural
+   Pattern-folding and completion, Number Series, Embedded figures,
+   Figural Series, Critical Thinking, Problem Solving, Emotional
+   Intelligence, Word Building, Social Intelligence, Coding and de-
+   coding, Numerical operations, Other sub-topics, if any.
+
+13.11.3     Part A of Section-II of Paper-I (English Language and
+Comprehension):
+
+   13.11.3.1      Vocabulary, grammar, sentence structure, synonyms,
+   antonyms and their correct usage; Spot the Error, Fill in the Blanks,
+   Synonyms/ Homonyms, Antonyms, Spellings/ Detecting mis-spelt
+   words, Idioms & Phrases, One word substitution, Improvement of
+   Sentences, Active/ Passive Voice of Verbs, Conversion into Direct/
+   Indirect narration, Shuffling of Sentence parts, Shuffling of Sentences
+   in a passage, Cloze Passage, Comprehension Passage. To test
+   comprehension, three or more paragraphs will be given and questions
+   based on those will be asked. At least one paragraph should be a
+   simple one based on a book or a story and the other two paragraphs
+   should be on current affairs, based on a report or an editorial.
+
+13.11.4       Part B of Section-II of Paper-I (General Awareness):
+
+                    Page 32 of 132
+   13.11.4.1      Questions are designed to test the candidates‟ general
+   awareness of the environment around them and its application to
+   society. Questions are also designed to test knowledge of current
+   events and of such matters of everyday observation and experience in
+   their scientific aspect as may be expected of an educated person. The
+   test will also include questions relating to India and its neighboring
+   countries especially pertaining to History, Culture, Geography,
+   Economic Scene, General policy and scientific research.
+
+13.11.5           Section-III   of     Paper-I   (Computer   Knowledge/
+Proficiency):
+
+   13.11.5.1   Computer Basics: Organization of a computer, Central
+   Processing Unit (CPU), input/ output devices, computer memory,
+   memory organization, back up devices, PORTs, Windows Explorer.
+   Keyboard shortcuts.
+
+   13.11.5.2   Software: Windows Operating system including basics of
+   Microsoft Office like MS word, MS Excel and Power Point etc.
+
+   13.11.5.3   Working with Internet and e-mails: Web Browsing &
+   Searching, Downloading & Uploading, Managing an E-mail Account,
+   e-Banking.
+
+   13.11.5.4    Basics of networking and cyber security: Networking
+   devices and protocols, Network and information security threats (like
+   hacking, virus, worms, Trojan etc.) and preventive measures.
+
+13.11.6         Paper-II (Statistics):
+
+     13.11.6.1         Collection, Classification and Presentation of
+     Statistical Data – Primary and Secondary data, Methods of data
+     collection; Tabulation of data; Graphs and charts; Frequency
+     distributions; Diagrammatic presentation of frequency distributions.
+
+     13.11.6.2           Measures of Central Tendency- Common
+     measures of central tendency – mean median and mode; Partition
+     values- quartiles, deciles, percentiles.
+
+     13.11.6.3         Measures of Dispersion- Common measures
+     dispersion – range, quartile deviations, mean deviation and standard
+     deviation; Measures of relative dispersion.
+
+     13.11.6.4          Moments, Skewness and Kurtosis – Different
+     types of moments and their relationship; meaning of skewness and
+     kurtosis; different measures of skewness and kurtosis.
+
+                      Page 33 of 132
+ 13.11.6.5        Correlation and Regression – Scatter diagram;
+ simple correlation coefficient; simple regression lines; Spearman‟s
+ rank correlation; Measures of association of attributes; Multiple
+ regression; Multiple and partial correlation (For three variables only).
+
+ 13.11.6.6        Probability Theory – Meaning of probability;
+ Different definitions of probability; Conditional probability;
+ Compound probability; Independent events; Bayes‟ theorem.
+
+ 13.11.6.7         Random Variable and Probability Distributions
+ – Random variable; Probability functions; Expectation and Variance
+ of a random variable; Higher moments of a random variable;
+ Binomial, Poisson, Normal and Exponential distributions; Joint
+ distribution of two random variable (discrete).
+
+ 13.11.6.8          Sampling Theory – Concept of population and
+ sample; Parameter and statistic, Sampling and non-sampling errors;
+ Probability and non-probability sampling techniques (simple random
+ sampling, stratified sampling, multistage sampling, multiphase
+ sampling, cluster sampling, systematic sampling, purposive
+ sampling, convenience sampling and quota sampling); Sampling
+ distribution (statement only); Sample size decisions.
+
+ 13.11.6.9        Statistical Inference - Point estimation and interval
+ estimation, Properties of a good estimator, Methods of estimation
+ (Moments method, Maximum likelihood method, Least squares
+ method), Testing of hypothesis, Basic concept of testing, Small
+ sample and large sample tests, Tests based on Z, t, Chi-square and
+ F statistic, Confidence intervals.
+
+ 13.11.6.10        Analysis of Variance - Analysis of one-way
+ classified data and two-way classified data.
+
+ 13.11.6.11    Time Series Analysis - Components of time series,
+ Determinations of trend component by different methods,
+ Measurement of seasonal variation by different methods.
+
+ 13.11.6.12     Index Numbers - Meaning of Index Numbers,
+ Problems in the construction of index numbers, Types of index
+ number, Different formulae, Base shifting and splicing of index
+ numbers, Cost of living Index Numbers, Uses of Index Numbers.
+
+13.11.7 Paper-III (General Studies-Finance and Economics):
+
+      13.11.7.1 Part A: Finance and Accounts-(80 marks):
+
+            13.11.7.1.1 Fundamental           principles    and    basic
+      concept of Accounting:
+                 Page 34 of 132
+   13.11.7.1.1.1 Financial Accounting: Nature and scope,
+   Limitations of Financial Accounting, Basic concepts and
+   Conventions, Generally Accepted Accounting Principles.
+
+   13.11.7.1.1.2 Basic concepts of accounting: Single and
+   double entry, Books of original Entry, Bank Reconciliation,
+   Journal, ledgers, Trial Balance, Rectification of Errors,
+   Manufacturing, Trading, Profit & loss Appropriation
+   Accounts, Balance Sheet Distinction between Capital and
+   Revenue Expenditure, Depreciation Accounting, Valuation
+   of Inventories, Non-profit organisations Accounts, Receipts
+   and Payments and Income &Expenditure Accounts, Bills of
+   Exchange, Self-Balancing Ledgers.
+
+13.11.7.2 Part B: Economics and Governance-(120 marks):
+
+13.11.7.2.1    Comptroller & Auditor General of India-
+Constitutional provisions, Role and responsibility.
+
+13.11.7.2.2   Finance Commission- Role and functions.
+
+13.11.7.2.3  Basic Concept of Economics and introduction
+to Micro Economics: Definition, scope and nature of
+Economics, Methods of economic study and Central problems
+of an economy and Production possibilities curve.
+
+13.11.7.2.4 Theory of Demand and Supply: Meaning and
+determinants of demand, Law of demand and Elasticity of
+demand, Price, income and cross elasticity; Theory of
+consumer‟s behaviour- Marshallian approach and Indifference
+curve approach, Meaning and determinants of supply, Law of
+supply and Elasticity of Supply.
+
+13.11.7.2.5 Theory of Production and cost: Meaning and
+Factors of production; Laws of production- Law of variable
+proportions and Laws of returns to scale.
+
+13.11.7.2.6 Forms of Market and price determination in
+different markets: Various forms of markets-Perfect
+Competition, Monopoly, Monopolistic Competition and
+Oligopoly and Price determination in these markets.
+
+13.11.7.2.7   Indian Economy:
+
+       13.11.7.2.7.1 Nature of the Indian Economy Role of
+       different sectors- Role of Agriculture, Industry and
+       Services-their problems and growth;
+         Page 35 of 132
+                                13.11.7.2.7.2 National Income of India-Concepts of
+                                national income, Different methods of measuring
+                                national income.
+
+                                13.11.7.2.7.3 Population-Its size, rate of growth and its
+                                implication on economic growth.
+
+                                13.11.7.2.7.4 Poverty and unemployment- Absolute and
+                                relative poverty, types, causes and incidence of
+                                unemployment.
+
+                                13.11.7.2.7.5 Infrastructure-Energy,       Transportation,
+                                Communication.
+
+                        13.11.7.2.8 Economic Reforms in India: Economic reforms
+                        since    1991; Liberalisation, Privatisation, Globalisation and
+                        Disinvestment.
+
+                        13.11.7.2.9 Money and Banking:
+
+                                13.11.7.2.9.1 Monetary/ Fiscal policy- Role and
+                                functions of Reserve Bank of India; functions of
+                                commercial Banks/RRB/Payment Banks.
+
+                                13.11.7.2.9.2 Budget and Fiscal deficits and Balance of
+                                payments.
+
+                                13.11.7.2.9.3 Fiscal Responsibility         and    Budget
+                                Management Act, 2003.
+
+                       13.11.7.2.10     Role    of    Information       Technology      in
+                 Governance.
+
+             13.11.8         Questions in Part A of Section- I of Paper-I (Mathematical
+             Abilities) will be of Matriculation Level, in Part A of Section- II of Paper-I
+             (English Language and Comprehension) of 10+2 Level and in Paper-II and
+             Paper-III of Graduation Level.
+
+===== EXTRACT 3: Paras 16 to 16.14, Mode of Selection (pages 41-43) =====
+
+16.     Mode of Selection:
+
+        16.1      Minimum qualifying marks in Tier-I; Section-I, Section-II & Section-
+        III of Paper-I of Tier-II, Paper-II & Paper-III of Tier-II Examination are as
+        follows:
+               16.1.1          UR                                 :      30%
+               16.1.2          OBC/ EWS                           :      25%
+               16.1.3          All other categories               :       20%
+
+        16.2       Maximum percentage of errors allowed (i.e. minimum qualifying
+        standards) in Section-IV of Paper-I of Tier-II Examination i.e. DEST are as
+        follows:
+               16.2.1          UR                                 :      20%
+               16.2.2          OBC/ EWS                           :      25%
+               16.2.3          All other categories               :       30%
+
+        16.3        Based on the marks scored in Tier-I i.e. Computer Based Examination,
+        candidates will be shortlisted, category-wise, to appear in Tier-II Examination.
+        Separate cut-offs will be fixed for the post of Junior Statistical Officer and
+        Statistical Investigator Grade-II for appearing in Paper-I & Paper-II of Tier-II,
+        for the posts of Assistant Audit Officer and Assistant Accounts Officer for
+        appearing in Paper-I & Paper-III of Tier-II and for all other posts for appearing
+        in Paper-I of Tier-II.
+
+                                     Page 41 of 132
+16.4       Tier-II Examination will be conducted for all the candidates qualified
+in Tier-I. In Tier-II, all the candidates will be required to appear in all four
+sections of Paper-I. However, candidates who are exempted from DEST will not
+be required to appear in Section-IV of Paper-I. Further, only those candidates
+who are shortlisted for the posts of Junior Statistical Officer/ Statistical
+Investigator Grade-II and Assistant Audit Officer/ Assistant Accounts Officer
+will be required to appear in Paper-II and Paper-III respectively.
+
+16.5       In Paper-I of Tier-II, it will be mandatory for the candidates to qualify
+all the Sections.
+
+16.6        Section-III and Section IV of Paper-I of Tier-II i.e. Computer
+Knowledge Test and DEST respectively are qualifying in nature. However, in
+Section-III, a separate higher cut-off, as decided by the Commission, will be
+fixed for the posts where Computer Proficiency is prescribed (as mentioned at
+Para 13.9.9) in comparison to other posts. Similarly, in Section-IV i.e. DEST, a
+separate higher standard/ cut-off, as decided by the Commission, will be fixed
+for the posts where either Computer Proficiency or DEST is prescribed (as
+mentioned at Para 13.9.10.4) in comparison to other posts.
+
+16.7       Preference for various posts and departments will be taken from the
+candidates through Online Option Form on the website of the Commission before
+declaration of FRTA/result. A candidate will not be considered for a Post and
+Ministry/Department/Organization, if he has not indicated his preference for it.
+Options once submitted shall be treated as final and will not be changed
+subsequently under any circumstances. Therefore, candidates must be careful
+in exercise of such options.
+
+16.8       Candidates, who do not submit their post preference(s) on the
+website of the Commission within the stipulated time, will not be considered
+for any post in the FRTA/result. Such candidates shall not be provided with
+another opportunity to exercise preference for posts and will be solely
+responsible for the same. Any grievance received in this regard in any form like
+Post, Fax, Email, by hand, etc. shall not be entertained by the Commission and
+will be summarily rejected.
+
+16.9    Posts listed at Para-15.8 have mandatory requirements of physical and
+medical standards including Physical Efficiency Test (Details of such
+requirements are available at Annexure-XV & XVI). Examination of such
+physical and medical standards will be conducted after the final selection of
+candidates by the User Department concerned. If a candidate fails in such tests,
+his candidature may not be subsequently considered for any other post/
+department. Candidates are therefore required to carefully go through these
+requirements and give their considered preference of posts.
+
+16.10    Merit list (FRTA/Final Selection) will be prepared on the basis of
+overall performance of candidates in Tier-II Examination only.
+                             Page 42 of 132
+16.11.1    Merit List (FRTA/Final Selection) for the post of Junior Statistical
+Officer (JSO) and Statistical Investigator Grade-II will be prepared on the basis
+of aggregate marks scored in Section-I & Section-II of Paper-I and Paper-II of
+Tier-II examination subject to qualifying Section-III & Section-IV of Paper-I of
+Tier-II.
+
+16.11.2     Merit List (FRTA/Final Selection) for the post of Assistant Audit
+Officer and Assistant Accounts Officer will be prepared on the basis of aggregate
+marks scored in Section-I & Section-II of Paper-I and Paper-III of Tier-II
+examination subject to qualifying Section-III (both modules) of Paper-I of Tier-
+II.
+16.12      Merit List (FRTA/Final Selection) for the posts, where DEST is
+prescribed (as mentioned at Para 13.9.10.4), will be prepared on the basis of
+aggregate marks scored in Section-I & Section-II of Paper-I of Tier-II
+examination subject to qualifying Section-III (i.e. Computer Knowledge Test) of
+Paper-I of Tier-II at normal standards and Section-IV (i.e. DEST) of Paper-I of
+Tier-II at higher standards.
+
+16.13     Merit List (FRTA/Final Selection) for the posts, where Computer
+Proficiency is prescribed (as mentioned at Para 13.9.9), will be prepared on the
+basis of aggregate marks scored in Section-I & Section-II of Paper-I of Tier-II
+examination subject to qualifying of Section-III (i.e. Computer Knowledge Test)
+& Section-IV (i.e. DEST) of Paper-I of Tier-II at higher standards.
+
+16.14     Merit List (FRTA/Final Selection) for all other posts will be prepared
+on the basis of aggregate marks scored in Section-I & Section-II of Paper-I of
+Tier-II examination only subject to qualifying Section-III & Section-IV of Paper-
+I of Tier-II.
+
+===== EXTRACT 4: Important Notice dated 23.06.2026, reopening of the online application window | https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/CGLE_Reopen_23062026.pdf | sha256 6a9f0cd5b4ecd3f027835567ab6a9a2a35a4b2446997b6ce4382d8bd6fcba563 =====
+
+                        भारत सरकार,                          Government of India,
+   कार्मिक, लोक र्िकायत तथा पेंिन                            Ministry   of     Personnel,   Public
+                               मंत्रालय,                     Grievances & Pensions,
+         कार्मिक एवं प्रर्िक्षण र्वभाग,                      Department of Personnel and Training,
+               कमिचारी चयन आयोग,                             Staff     Selection      Commission,
+ब्लॉक सं-12,केन्द्रीय कायाि लय पररसर,                        Block No. 12, CGO Complex, Lodhi
+                                                             Road, New Delhi – 110003
+        लोधी रोड, नई र्दल्ली-110003
+
+                                           IMPORTANT NOTICE
+                   COMBINED GRADUATE LEVEL EXAMINATION, 2026
+
+ Subject: Reopening of Online Applications Form Window for Combined Graduate
+ Level Examination, 2026 – reg.
+
+ F. No. HQ-C11018/1/2026-C-1: The Notice of the Combined Graduate Level Examination,
+ 2026 was published on 21.05.2026 and the online application window was kept open from
+ 21.05.2026 to 22.06.2026. During this period, more than 28 lakh candidates have
+ successfully submitted their applications for the aforesaid examination.
+
+ 2.      However, the Commission has received a number of representations from candidates
+ stating that they were unable to submit their applications within the stipulated period due to
+ various reasons.
+
+ 3.     Taking a considerate view of the matter and in the interest of candidates, the
+ Commission has decided to re-open the window for submission of online applications for the
+ Combined Graduate Level Examination, 2026 for two days i.e. from 23.06.2026 (23:00
+ hours) to 25.06.2026 (23:00 hours).
+
+ 4.     The relevant part in the Notice of Examination where the closing date was treated as a
+ crucial date for ascertaining eligibility will now be as per the new closing date i.e.
+ 25.06.2026. The last date for making the online fee payment will be 26.06.2026 (23:00
+ hours). Accordingly, the ‘Window for Application Form Correction’ will now be opened
+ from 01.07.2026 to 03.07.2026 (23:00 hours).
+
+ 5.     All other terms and conditions contained in the Notice of the Combined Graduate
+ Level Examination, 2026 dated 21.05.2026 shall remain unchanged.
+
+                                                  Under Secretary to the Government of India
+                                                                            Dated: 23.06.2026
+
+===== EXTRACT 5: Important Notice dated 12.09.2026, schedule of Tier-I | https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Important%20Notice%202026_cgle_2026_12092026.pdf | sha256 38fa50902e9d45203918f1e3d47a30a8e8df6cbbdb932c2546aa2f848aabe8cf =====
+
+                                    F.No. HQ-EC033/7/2025-EC
+                                     Staff Selection Commission
+                                                 *****
+
+                                        IMPORTANT NOTICE
+
+           The Commission has decided to conduct the following examination as per the
+     given schedule:
+               S. Name of Examination                Tier/Mode Schedule             of
+               No.                                             Examination
+               1. Combined       Graduate      Level Tier-I    30th September, 2026 to
+                   Examination, 2026                 (CBE)     30th October, 2026
+
+     2.     The candidates are advised to visit the website of the Commission at regular
+     intervals for further updates.
+
+                                            Under Secretary to the Government of India
+                                                                          12.09.2026
+
+Confidential
+
+===== EXTRACT 6: Notice dated 04.11.2026, Tier-I tentative answer keys | https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/writeup_04112026.pdf | sha256 ace3291a6c175b9a30db4af0e85567cc854b3fbcd9b025caaf51399b2722bd64 =====
+
+                 No. HQ-C11018/5/2026-C-1 (E-16368)
+                        Government of India
+                 Department of Personnel & Training
+                     Staff Selection Commission
+                                *****
+
+Subject: Uploading of Tentative Answer Keys along with
+Candidates’ Response Sheet(s) of Combined Graduate Level
+Examination, 2026 (Tier-I) – reg.
+
+   Tier-I of Combined Graduate Level Examination, 2026 was conducted
+by the Commission from 30.09.2026 to 28.10.2026 at different centres all
+over the country.
+
+ 2. The Candidates’ Response Sheet(s) along with the Tentative Answer
+Key(s) are now available and the same can be accessed through the
+website of the Commission (i.e. https://ssc.gov.in). The candidates may
+log in by using their Registration Number and Password during the period
+specified below.
+
+3.    Candidates may note that in the challenge module, the sequence of
+the questions and the options may be different from how it appeared
+during the examination. This is because in the challenge module the
+sequence of the questions as well as the answers will be the same for all
+the candidates who appeared in a particular shift whereas during the
+actual examination these sequences were different for different
+candidates. However, the answers selected by the candidates during the
+examination will exactly be reflected in the challenge module. Further,
+the candidates are advised to go through the detailed guidelines
+regarding the Challenge/ Objection Management System issued by the
+Commission vide notice dated 10.04.2026 on its website.
+
+4. The representations/challenges against the Tentative Answer Keys, if
+any, may be submitted online from 04.11.2026 (09:00 PM) to
+07.11.2026 (09:00 PM) on payment of Rs.50/-per question/answer
+challenged. Representations received after 09:00 PM on 07.11.2026 will
+not    be     entertained    under     any    circumstances.  Further,
+representation/challenges submitted in any other mode will not be
+entertained.
+
+5.    Candidates may note that the saved Question Paper is strictly for
+their personal use and self-analysis only. An undertaking to this effect has
+been included in the Challenge Management portal which will be visible to
+the candidates when they will log in into the same. Further, the
+candidates are advised to go through the detailed guidelines regarding
+the Challenge/Objection Management System issued by the Commission
+vide notice dated 10.04.2026 on its website.
+
+6.   Response Sheet(s)/Tentative Answer Keys will not be available after
+the above specified time limit. Any individual request for providing
+Response Sheet(s)/Tentative Answer Keys will not be entertained in
+future under any circumstances.
+
+                             Under Secretary to the Government of India
+                                       Staff Selection Commission (HQ)
+                                                     Dated: 04.11.2026

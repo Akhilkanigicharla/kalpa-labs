@@ -1,0 +1,497 @@
+Source: Central Board of Secondary Education (CBSE), Central Teacher Eligibility Test Unit: "INFORMATION BULLETIN CTET-SEPTEMBER, 2026" (34 pages; the bulletin for the 22nd edition of CTET; it carries no document number of its own).
+URL: https://cdnbbsr.s3waas.gov.in/s3443dec3062d0286986e21dc0631734c9/uploads/2026/05/202605111250310617.pdf (linked as "CTET SEPT 2026 INFORMATION BULLETIN" on https://ctet.nic.in and https://ctet.nic.in/documents/).
+Downloaded 2026-12-05. PDF sha256: c0a090661789d33489953dbee37efb5b06db326babae4b2efdb64013a89b87d4
+Notices it belongs to: Public Notice F. No. CBSE/CTET/ Sept./2026/e-73233 dated 08.05.2026 (22nd edition, exam first set for 06.09.2026); Public Notice dated 14th September 2026 (F. No. CBSE/CTET/ 2026) moved the 22nd edition to 12th and 13th December 2026. Neither notice changes the structure or syllabus. No newer bulletin is listed on ctet.nic.in (home page, /documents/, /information-bulletin/) on 2026-12-05.
+Negative marking and mode: the whole bulletin text was searched for "negative", "wrong answer", "deduct", "0.25", "OMR", "Computer Based", "CBT". Paragraph 7 says "Each carrying one mark and there will be no negative marking." Paragraph 4 is headed "SCHEDULE AND MODE OF EXAMINATION" but gives only the schedule; the words "offline" or "pen and paper" are not used for the test, and "Computer Based" / "CBT" appear nowhere. Appendix II and the pages after it tell candidates to mark answers on an OMR Sheet with a ball point pen (extract 4).
+Qualifying marks: paragraph 9 says a person who scores 60% or more will be considered as TET pass and that school managements may consider concessions for SC/ST, OBC, differently abled persons etc.; the bulletin gives no other cut-off figure.
+The syllabus (Appendix I) is word for word the same as in the earlier "INFORMATION BULLETIN CTET Feb-2026" (compared 2026-12-05).
+Text below is pdftotext -layout output of those parts, unedited except for trailing spaces and blank lines. Page footers ("Page8") and page headers ("CTET– SEPTEMBER, 2026") are part of the extraction.
+
+===== EXTRACT 1: paragraph 4, SCHEDULE AND MODE OF EXAMINATION (PDF page 7) =====
+
+4.   SCHEDULE AND MODE OF EXAMINATION
+     THE SCHEDULE OF CTET-SEPTEMBER, 2026 IS GIVEN BELOW:
+       DATE OF             Paper Code         SHIFT                    TIMING                DURATION
+     EXAMINATION
+                            Paper-II         Morning            09:30 AM to 12:00 NOON       2:30 HOURS
+     06.09.2026
+                            Paper-I          Evening             02:30 PM to 05:00 PM        2:30 HOURS
+
+                                                                                                      th
+     In case number of candidates increases, the exam may also be conducted on 05                          September,
+     2026 (Saturday).
+
+===== EXTRACT 2: paragraphs 7, 8 and 9, STRUCTURE AND CONTENT OF CTET, LANGUAGE, QUALIFYING MARKS (PDF pages 9-10) =====
+
+7.   STRUCTURE AND CONTENT OF CTET
+
+     All questions in CTET will be Multiple Choice Questions (MCQs), with four alternatives out of which
+     one answer will be most appropriate. Each carrying one mark and there will be no negative marking.
+
+     There will be two papers of CTET.
+
+     (i)    Paper I will be for a person who intends to be a teacher for classes I to V.
+
+     (ii)   Paper II will be for a person who intends to be a teacher for classes VI to VIII.
+
+Note: A person who intends to be a teacher for both levels (classes I to V and classes VI to VIII) will have to
+     appear in both the papers (Paper I and Paper II).
+     Paper I (for Classes I to V) Primary Stage; Duration of examination-Two-and-a-half hours
+     Structure and Content (All Compulsory): (Appendix I)
+
+     (i)    Child Development and Pedagogy (compu lso ry)                         30 MCQs                 30 Marks
+
+     (ii)   Mathemat ics (compu lsory)                                            30 MCQs                 30 Marks
+
+     (iii) E nv iron me n tal Studies (compu lsory)                               30 MCQs                 30 Marks
+
+     (iv) Language I (compulsory)                                                 30 MCQs                 30 Marks
+
+     (v)    Language II (compulsory)                                              30 MCQs                 30 Marks
+
+            Total                                                                 150 MCQs                150 Marks
+
+     Nature and standard of questions:
+         The test items on Child Development and Pedagogy will focus on educational psychology of teaching
+            and learning relevant to the age group of 6-11 years. They will focus on understanding the
+            characteristics and needs of diverse learners, interaction with learners and the attributes and qualities
+            of a good facilitator of learning.
+           The Test items in Language I will focus on the proficiencies related to the medium of instruction.
+           The Test items in Language II will focus on the elements of language, communication and
+            comprehension abilities.
+           Language II will be a language other than Language I. A candidate may choose any one language as
+            Language I and other as Language II from the available language options and will be required to
+            specify the same in the Confirmation Page.
+           Opt two languages in which you wish to appear for CTET: List of languages and code are as follows:
+            Language Code No.       Language     Code      Language       Code No.   Language        Code No.
+                                                 No.
+              English      01         Khasi       08         Punjabi       15        Dogri           22
+               Hindi       02       Malayalam     09        Sanskrit       16        Kashmiri        23
+             Assamese      03        Manipuri     10         Tamil         17        Konkani         24
+              Bengali      04         Marathi     11         Telugu        18        Maithili        25
+               Garo        05          Mizo       12         Tibetan       19        Santhali        26
+              Gujarati     06         Nepali      13          Urdu         20        Sindhi          27
+              Kannada      07          Odia       14          Bodo         21
+
+           The Test items in Mathematics and Environmental Studies will focus on the concepts, problem
+            solving abilities and pedagogical understanding and applications of the subjects. In all these
+            subject areas, the test items will be evenly distributed over different divisions of the syllabus of
+            that subject prescribed for classes I-V by the NCERT.
+           The questions in the test for Paper I will be based on the topics prescribed in syllabus of the
+            NCERT for classes I - V but their difficulty standard as well as linkages, could be up to the
+            Secondary stage.
+
+                                                   Page3
+                                                  CTET– SEPTEMBER, 2026
+
+     Paper II (for Classes VI to VIII) Elementary Stage: Duration of examination-Two-and-a-half hours
+     Structure and Content (All Compulsory): (Appendix I)
+
+     (i)     Child Development & Pedagogy (compulsory)                  30 MCQs              30 Marks
+     (ii)    Mathematics and Science                                    60 MCQs              60 Marks
+             (for Mathematics and Science teacher)
+                          OR
+     (iii)   Social Studies/Social Science                              60 MCQs              60 Marks
+             (for Social Studies/Social Science teacher)
+     (iv)    Language I (compulsory)                                    30 MCQs              30 Marks
+     (v)     Language II (compulsory)                                   30 MCQs              30 Marks
+          *For any other teacher-either (ii) or (iii)
+          Total                                                         150 MCQs             150 Marks
+     Nature and standard of questions:
+            The test items on Child Development and Pedagogy will focus on educational psychology of
+             teaching and learning, relevant to the age group of 11-14 years. They will focus on understanding
+             the characteristics, needs and psychology of diverse learners, interaction with learners and the
+             attributes and qualities of a good facilitator of learning.
+            The Test items in Language I will focus on the proficiencies related to the medium of instruction.
+            The Test items in Language II will focus on the elements of language, communication and
+             comprehension abilities.
+            Language II will be a language other than Language I. A candidate may choose any one language
+             as Language I and other as Language II from the available language options and will be required
+             to specify the same in the Confirmation Page.
+            Opt two languages in which you wish to appear for CTET : List of languages and code are as
+             follows:
+             Language Code No.      Language       Code     Language   Code No.   Language      Code No.
+                                                   No.
+               English     01           Khasi       08       Punjabi    15        Dogri         22
+                Hindi      02       Malayalam       09      Sanskrit    16        Kashmiri      23
+              Assamese     03        Manipuri       10       Tamil      17        Konkani       24
+               Bengali     04           Marathi     11       Telugu     18        Maithili      25
+                Garo       05            Mizo       12       Tibetan    19        Santhali      26
+               Gujarati    06           Nepali      13        Urdu      20        Sindhi        27
+              Kannada      07            Odia       14        Bodo      21
+
+            The Test items in Mathematics and Science, and Social Studies/Social Science will focus on the
+             concepts, problem solving abilities and pedagogical understanding and applications of the
+             subjects. The test items of Mathematics and Science will be of 30 marks each. The test items will
+             be evenly distributed over different divisions of the syllabus of that subject as prescribed for
+             classes VI-Vlll by the NCERT.
+            The questions in the test for Paper II will be based on the topics prescribed in syllabus of the
+             NCERT for classes VI-VIII but their difficulty standard as well as linkages, could be up to the
+             Senior Secondary stage.
+8.   LANGUAGE OF THE QUESTION PAPER;
+     Main question paper shall be Bilingual (Hindi/English).
+9.   QUALIFYING MARKS AND AWARD OF CTET CERTIFICATE
+     As per NCTE Notification No.76-4/2010/NCTE/Acad dated 11.02.2011: A person who scores 60% or
+     more in the TET exam will be considered as TET pass.
+     (a)     School managements (Government, local bodies, government aided and unaided) may consider
+             giving concessions to person belonging to SC/ST, OBC, differently abled persons, etc., in
+             accordance with their extant reservation policy.
+     (b)     Should give weightage to the CTET scores in the recruitment process however, qualifying the
+             CTET would not confer a right on any person for recruitment/employment as it is only one of the
+             eligibility criteria for appointment.
+
+===== EXTRACT 3: APPENDIX-I, STRUCTURE AND CONTENT OF SYLLABUS (PDF pages 14-20) =====
+
+                                                                                                               APPENDIX-I
+                                         STRUCTURE AND CONTENT OF SYLLABUS
+                                                 (Paper I and Paper II)
+
+                                      Paper I (for classes 1 to V) Primary Stage
+
+I.   Child Development and Pedagogy                                                                           30 Questions
+a)   Child Development (Primary School Child)                                                                 15 Questions
+                    •   Concept of development and its relationship with learning
+                    •   Principles of the development of children
+                    •   Influence of Heredity& Environment
+                    •   Socialization processes: Social world & children (Teacher, Parents, Peers)
+                    •   Piaget, Kohlberg and Vygotsky: constructs and critical perspectives
+                    •   Concepts of child-centered and progressive education
+                    •   Critical perspective of the construct of Intelligence
+                    •   Multi-Dimensional Intelligence
+                    •   Language & Thought
+                    •   Gender as a social construct; gender roles,gender -bias and educational practice.
+                    •   Individual differences among learners, understanding differences based on diversity of
+                        language, caste, gender, community, religion etc.
+                    •   Distinction between Assessment for learning and assessment of learning; School-Based
+                        Assessment, Continuous & Comprehensive Evaluation: perspective and practice
+                    •   Formulating appropriate questions for assessing readiness levels of learners; for enhancing
+                        learning and critical thinking in the classroom and for assessing learner achievement.
+b)   Concept of Inclusive education and understanding children with special needs 5 Questions
+                    •   Addressing learners from diverse back grounds including disadvantaged and deprived
+                    •   Addressing the needs of children with learning difficulties, “impairment” etc.
+                    •   Addressing the Talented, Creative, Specially baled Learners
+c)   Learning and Pedagogy                                                                                    10 Questions
+                    •   How children think and learn; how and why children “fail” to achieve success in school
+                        performance.
+                    •   Basic processes of teaching and learning; children’s strategies of learning; learning as a social
+                        activity; social context of learning.
+                    •   Child as a problem solver and a“ scientific investigator”
+                    •   Alternative conceptions of learning in children, understanding children’s “errors” as significant
+                        steps in the learning process.
+                    •   Cognition & Emotions
+                    •   Motivation and learning
+                    •   Factors contributing to learning-personal& environmental
+
+II   Mathematics                                                                                            30 Questions
+a)   Content                                                                                                15 Questions
+                         •   Geometry
+                         •   Shapes & Spatial Understanding
+                         •   Solids around Us
+                         •   Numbers
+                         •   Addition and Subtraction
+                         •   Multiplication
+                         •   Division
+                         •   Measurement
+                         •   Weight
+                         •   Time
+                                                               Page8
+                                                            CTET– SEPTEMBER, 2026
+                             •    Volume
+                             •    Data Handling
+                             •    Patterns
+                             •    Money
+  b)   Pedagogical issues                                                                               15 Questions
+                             •    Nature of Mathematics/ Logical thinking; understanding children’s thinking
+                                  and reasoning patterns and strategies of making meaning and learning
+                             •    Place of Mathematics in Curriculum
+                             •    Language of Mathematics
+                             •    Community Mathematics
+                             •    Evaluation through formal and informal methods
+                             •    Problems of Teaching
+                             •    Error analysis and related aspects of learning and teaching
+                             •    Diagnostic and Remedial Teaching
+III.   Environmental Studies                                                                            30 Questions
+  a)   Content                                                                                          15 Questions
+                      i.    Family and Friends:
+                      Relationships
+
+                      Work and Play
+                      Animals
+
+                      Plants
+                      ii. Food
+                      iii. Shelter
+                      iv. Water
+                      v. Travel
+                      vi. Things We Make and Do
+  b)   Pedagogical Issues                                                                              15 Questions
+                      •     Concept and scope of EVS
+                      •     Significance of EVS, integrated EVS
+                      •     Environmental Studies & Environmental Education
+                      •     Learning Principles
+                      •     Scope & relation to Science & Social Science
+                      •     Approaches of presenting concepts
+                      •     Activities
+                      •     Experimentation/Practical Work
+                      •     Discussion
+                      •     CCE
+                      •     Teaching material/Aids
+                      •     Problems
+
+  IV. Language I                                                                                        30 Questions
+  a)   Language Comprehension                                                                           15 Questions
+                      •     Reading unseen passages - two passages one prose or drama and one poem with questions
+                            on comprehension, inference, grammar and verbal ability (Prose passage may be literary,
+                            scientific, narrative or discursive)
+  b)   Pedagogy of Language Development                                                                 15 Questions
+                      •     Learning and acquisition
+                      •     Principles of language Teaching
+                      •     Role of listening and speaking; function of language and how children use it as a tool
+                      •     Critical perspective on the role of grammar in learning a language for communicating ideas
+                            verbally and in written form      Page9
+                                                     CTET– SEPTEMBER, 2026
+                   •   Challenges of teaching language in a diverse classroom; language difficulties, errors and
+                       disorders
+                   •   Language Skills
+                   •   Evaluating language comprehension and proficiency: speaking, listening, reading and writing
+                   •   Teaching-learning materials: Textbook, multi-media materials, multi lingual resource of the
+                       classroom
+                   •   Remedial Teaching
+V.   Language-II                                                                                   30 Questions
+a)   Comprehension                                                                                 15 Questions
+                   •   Two unseen prose passages (discursive or literary or narrative or scientific) with question on
+                       comprehension, grammar and verbal ability
+b)   Pedagogy of Language Development                                                              15 Questions
+                   •   Learning and acquisition
+                   •   Principles of language Teaching
+                   •   Role of listening and speaking; function of language and how children use it as a tool
+                   •   Critical perspective on the role of grammar in learning a language for communicating ideas
+                       verbally and in written form;
+                   •   Challenges of teaching language in a diverse classroom; language difficulties, errors and
+                       disorders
+                   •   Language Skills
+                   •   Evaluating language comprehension and proficiency: speaking, listening, reading and writing
+                   •   Teaching - learning materials: Textbook, multi-media materials, multilingual resource of the
+                       classroom
+                   •   Remedial Teaching
+
+                                                         Page10
+                                                   CTET– SEPTEMBER, 2026
+
+                         Paper II (for classes VI to VIII) Elementary Stage
+I.    Child Development and Pedagogy                                                               30 Questions
+      a)   Child Development(Elementary School Child)                                              15 Questions
+           •    Concept of development and its relationship with learning
+           •    Principles of the development of children
+           •    Influence of Heredity & Environment
+           •    Socialization processes: Social world &children(Teacher, Parents, Peers)
+           •    Piaget, Kohlberg and Vygotsky: constructs and critical perspectives
+           •    Concepts of child-centered and progressive education
+           •    Critical perspective of the construct of Intelligence
+           •    Multi-Dimensional Intelligence
+           •    Language & Thought
+           •    Gender as a social construct; gender roles, gender-bias and educational practice
+           •    Individual differences among learners, understanding differences based on diversity of
+                language, caste, gender, community, religion etc.
+           •    Distinction between Assessment for learning and assessment of learning; School-Based
+                Assessment, Continuous & Comprehensive Evaluation: perspective and practice
+           •    Formulating appropriate questions for assessing readiness levels of learners; for enhancing
+                learning and critical thinking in the classroom and for assessing learner achievement.
+      b)   Concept of Inclusive education and understanding children with special needs
+                                                                                    5 Questions
+           •    Addressing learners from diverse back grounds including disadvantaged and deprived
+           •    Addressing the needs of children with learning difficulties, “impairment‟ etc.
+           •    Addressing the Talented, Creative, Specially abled Learners
+      c)   Learning and Pedagogy                                                                   10 Questions
+           •    How children think and learn; how and why children„ fail‟ to achieve success in school
+                performance.
+           •    Basic processes of teaching and learning; children’s strategies of learning; learning as a social
+                activity; social context of learning.
+           •    Child as a problem solve rand a “scientific investigator‟
+           •    Alternative conceptions of learning in children, understanding children’s “errors‟ as significant
+                steps in the learning process.
+           •    Cognition & Emotions
+           •    Motivation and learning
+           •    Factors contributing to learning-personal & environmental
+
+II.   Mathematics and Science                                                                      60 Questions
+      (i) Mathematics                                                                              30 Questions
+      a) Content                                                                                   20 Questions
+
+      Number System
+
+                •   Knowing our Numbers
+                •   Playing with Numbers
+                •   Whole Numbers
+                •   Negative Numbers and Integers
+                •   Fractions
+      Algebra
+                   Introduction to Algebra
+                   Ratio and Proportion
+
+                                                       Page11
+                                                 CTET– SEPTEMBER, 2026
+Geometry
+                Basic geometrical ideas (2-D)
+                Understanding Elementary Shapes (2-Dand3-D)
+                Symmetry: (reflection)
+                Construction (using Straight edge Scale, protractor, compasses)
+                Mensuration
+                Data handling
+
+b) Pedagogical issues                                                              10 Questions
+
+         •       Nature of Mathematics/Logical thinking
+         •       Place of Mathematics in Curriculum
+         •       Language of Mathematics
+         •       Community Mathematics
+         •       Evaluation
+         •       Remedial Teaching
+         •       Problem of Teaching
+ii)   Science                                                                       30 Questions
+(a) Content                                                                         20 Questions
+       Food
+         •       Sources of food
+         •       Components of food
+         •       Cleaning food
+       Materials
+             •   Materials of daily use
+        The World of the Living
+       Moving Things People and Ideas
+       How things work
+         •       Electric current and circuits
+         •       Magnets
+       Natural Phenomena
+       Natural Resources
+b)    Pedagogical issues                                                            10 Questions
+         •       Nature & Structure of Sciences
+         •       Natural Science/Aims & objectives
+         •       Understanding & Appreciating Science
+         •       Approaches/Integrated Approach
+         •       Observation/Experiment/Discovery(Method of Science)
+         •       Innovation
+         •       Text Material/Aids
+         •       Evaluation-cognitive/psycho-motor/affective
+         •       Problems
+         •       Remedial Teaching
+
+                                                   Page12
+                                                   CTET– SEPTEMBER, 2026
+
+ III.   Social Studies/Social Sciences                                              60 Questions
+a)      Content                                                                     40 Questions
+             History
+                •      When, Where and How
+                •      The Earliest Societies
+                •      The First Farmers and Herders
+                •      The First Cities
+                •      Early States
+                •      New Ideas
+                •      the first Empire
+                •      Contacts with Distant lands
+                •      Political Developments
+                •      Culture and Science
+                •      New Kings and Kingdoms
+                •      Sultans of Delhi
+                •      Architecture
+                •      Creation of an Empire
+                •      Social Change
+                •      Regional Cultures
+                •      The Establishment of Company Power
+                •      Rural Life and Society
+                •      Colonialism and Tribal Societies
+                •      The Revolt of 1857-58
+                •      Women and reform
+                •      Challenging the Caste System
+                •      The Nationalist Movement
+                •      India After Independence
+
+             Geography
+                •      Geography as a social study and as a science
+                •      Planet: Earth in the solar system
+                •      Globe
+                •      Environment in its totality: natural and human environment
+                •      Air
+                •      Water
+                •      Human Environment: settlement, transport and communication
+                •      Resources: Types-Natural and Human
+                •      Agriculture
+
+                   Social and Political Life
+                •      Diversity
+                •      Government
+                •      Local Government
+                •      Making a Living
+                •      Democracy
+                •      State Government
+                •      Understanding Media
+                •      Unpacking Gender                Page13
+                                                       CTET– SEPTEMBER, 2026
+                    •       The Constitution
+                    •       Parliamentary Government
+                    •       The Judiciary
+                    •       Social Justice and the Marginalised
+
+II.   Pedagogical issues                                                                                20 Questions
+                    •       Concept & Nature of Social Science/Social Studies
+                    •       Class Room Processes, activities and discourse
+                    •       Developing Critical thinking
+                    •       Enquiry/Empirical Evidence
+                    •       Problems of teaching Social Science/Social Studies
+                    •       Sources- Primary & Secondary
+                    •       Projects Work
+                    •       Evaluation
+         IV.   Language I                                                                           30 Questions
+                                            •   Language Comprehension                                  15 Questions
+            Reading unseen passages-two passages one prose or drama and one poem with questions on
+            comprehension, inference, grammar and verbal ability (Prose passage may be literary, scientific,
+            narrative or discursive)
+                    •       Pedagogy of Language Development                                              15 Questions
+                    •       Learning and acquisition
+                    •       Principles of language Teaching
+                    •       Role of listening and speaking; function of language and how children use
+                    •       IT as a tool
+                    •       Critical perspective on the role of grammar in learning a language for communicating ideas verbally and
+                            in written form;
+                    •       Challenges of teaching language in a diverse classroom; language difficulties, errors and disorders
+                    •       Language Skills
+                    •       Evaluating language comprehension and proficiency: speaking, listening, reading and writing
+                    •       Teaching-learning materials: Textbook, multi-media materials, multi lingual resource of the classroom
+                    •       Remedial Teaching
+               V.       Language-II                                                                     30 Questions
+                                            •   Comprehension                                           15 Questions
+                        •     Two unseen prose passages (discursive or literary or narrative or scientific) with
+                              question on comprehension, grammar and verbal ability
+                    •       Pedagogy of Language Development                                              15 Questions
+                    •       Learning and acquisition
+                    •       Principles of language Teaching
+                    •       Role of listening and speaking; function of language and how children use it as a tool
+                    •       Critical perspective on the role of grammar in learning a language for communicating ideas verbally and
+                            in written form;
+                    •       Challenges of teaching language in a diverse classroom ; language difficulties, errors and disorders
+                    •       Language Skills
+                    •       Evaluating language comprehension and proficiency: speaking, listening, reading and writing
+                    •       Teaching- learning materials: Textbook, multi-media materials, multi lingual resource of the classroom
+                    •       Remedial Teaching
+
+            Note: For Detailed syllabus of classes l-VIII, please refer to NCERT syllabus and text books
+
+===== EXTRACT 4: INSTRUCTIONS FOR USE OF TEST BOOKLET AND OMR SHEET, first lines (PDF page 24) =====
+
+         INSTRUCTIONS FOR USE OF TEST BOOKLET AND OMR SHEET
+
+    1    The candidates will find the OMR Sheet placed inside the sealed Test Booklet. The seal will
+         be broken/ opened by the candidates after the announcement by the invigilator and the OMR
+         Sheet shall be taken out from the Test Booklet. Do not open/break the seal before the
+         announcement.
+
+    2    Code like A, B, C or D printed on OMR sheet will be same as mentioned on Test Booklet.
+
+    3    The OMR Sheet used will be of special type which will be scanned on Optical Scanner. The
+         candidates should ensure that the OMR Sheet is not folded. Do not make any stray marks
+         on the OMR Sheet. Do not write your Roll No. anywhere else except in the specified space
+         in the OMR Sheet
+
+Side 1   The side 1 of OMR Sheet contains the following columns which are to be filled in neatly and
+         accurately by the candidate with their own Ball Point Pen (Black/Blue). Use of pencil is
+         strictly prohibited.

@@ -83,7 +83,8 @@ def test_build_every_exam(site):
     assert len(tg["topics"]) >= 80 and all(t.get("te") for t in tg["topics"])       # richer engine syllabus, Telugu names
     gate = json.loads((out / "gate-2027-cs" / "kit.json").read_text(encoding="utf-8"))
     assert [d["date"] for d in gate["dates"] if d["exam"]][0] == "2027-02-06"
-    assert len(gate["dates"]) == 1 and gate["dates"][0]["end"] == "2027-02-21"      # six same-worded exam days -> one window row
+    win = [d for d in gate["dates"] if d.get("end")]
+    assert len(gate["dates"]) == 3 and len(win) == 1 and win[0]["end"] == "2027-02-21"     # six same-worded exam days -> one window row; plus city allotment and result
     assert tg["lang"] == "te" and gate["lang"] == "en"                              # Telugu first for TS/AP kits
     assert all(json.loads((out / i / "kit.json").read_text(encoding="utf-8"))["lang"] == "te" for i in ids if re.match(r"(tgpsc|appsc|tslprb|ts|tg|ap)-", i))
     assert gate["contact"] == build.contact()["email"]
@@ -444,8 +445,8 @@ def test_gate_own_paper_day_overrides_official(site, browser):
     ctx, pg = phone(browser)
     start(pg, url)
     pg.get_by_role("button", name="More").click()
-    expect(pg.locator(".dates li")).to_have_count(1)                           # one GATE exam-window row
-    expect(pg.locator(".dates li")).to_contain_text("–")
+    expect(pg.locator(".dates li")).to_have_count(3)                           # city allotment, one exam-window row, result (all official)
+    expect(pg.locator(".dates li").filter(has_text="–")).to_have_count(1)
     pg.locator(".card").filter(has_text="My exam date").get_by_role("button").first.click()
     pg.locator("#dlg").get_by_label("My exam date").fill("2027-02-14"); pg.get_by_role("button", name="Save date").click()
     pg.get_by_role("button", name="Today").click()

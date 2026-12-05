@@ -9,99 +9,405 @@
   "hi",
   "te"
  ],
- "pattern": "Each paper: 150 questions, 150 marks, 2½ hours, no negative marking. Paper 1 = classes I–V; Paper 2 = classes VI–VIII.",
+ "pattern": "Paper I (for classes I to V) and Paper II (for classes VI to VIII): each has 150 multiple-choice questions of one mark each, lasts two and a half hours and has no negative marking; answers are marked on an OMR sheet with a ball point pen. In Paper II a candidate takes either Mathematics and Science or Social Studies/Social Science (60 questions), not both; a score of 60% or more counts as TET pass (CTET-September 2026 Information Bulletin).",
  "papers": [
   {
-   "name": "Paper 1 (classes I–V)",
+   "name": "Paper I (for Classes I to V) Primary Stage",
    "sections": [
     {
-     "name": "Child development & pedagogy",
-     "questions": 30,
-     "marks": 30,
+     "name": "Child Development and Pedagogy: Child Development (Primary School Child)",
+     "questions": 15,
+     "marks": 15,
      "topics": [
-      "Child development (primary school child)",
-      "Inclusive education and children with special needs",
-      "Learning and pedagogy"
+      "Concept of development and its relationship with learning",
+      "Principles of the development of children",
+      "Influence of Heredity & Environment",
+      "Socialization processes: Social world & children (Teacher, Parents, Peers)",
+      "Piaget, Kohlberg and Vygotsky: constructs and critical perspectives",
+      "Concepts of child-centered and progressive education",
+      "Critical perspective of the construct of Intelligence",
+      "Multi-Dimensional Intelligence",
+      "Language & Thought",
+      "Gender as a social construct; gender roles, gender-bias and educational practice",
+      "Individual differences among learners, understanding differences based on diversity of language, caste, gender, community, religion etc.",
+      "Distinction between Assessment for learning and assessment of learning; School-Based Assessment, Continuous & Comprehensive Evaluation: perspective and practice",
+      "Formulating appropriate questions for assessing readiness levels of learners; for enhancing learning and critical thinking in the classroom and for assessing learner achievement"
      ]
     },
     {
-     "name": "Language I",
-     "questions": 30,
-     "marks": 30,
+     "name": "Child Development and Pedagogy: Concept of Inclusive education and understanding children with special needs",
+     "questions": 5,
+     "marks": 5,
      "topics": [
-      "Reading comprehension (unseen passages)",
-      "Pedagogy of language development"
+      "Addressing learners from diverse backgrounds including disadvantaged and deprived",
+      "Addressing the needs of children with learning difficulties, “impairment” etc.",
+      "Addressing the Talented, Creative, Specially abled Learners"
      ]
     },
     {
-     "name": "Language II",
-     "questions": 30,
-     "marks": 30,
+     "name": "Child Development and Pedagogy: Learning and Pedagogy",
+     "questions": 10,
+     "marks": 10,
      "topics": [
-      "Comprehension and grammar",
-      "Pedagogy of language development"
+      "How children think and learn; how and why children “fail” to achieve success in school performance",
+      "Basic processes of teaching and learning; children’s strategies of learning; learning as a social activity; social context of learning",
+      "Child as a problem solver and a “scientific investigator”",
+      "Alternative conceptions of learning in children, understanding children’s “errors” as significant steps in the learning process",
+      "Cognition & Emotions",
+      "Motivation and learning",
+      "Factors contributing to learning - personal & environmental"
      ]
     },
     {
-     "name": "Mathematics",
-     "questions": 30,
-     "marks": 30,
+     "name": "Mathematics: Content",
+     "questions": 15,
+     "marks": 15,
      "topics": [
-      "Content: numbers, shapes, measurement, data, patterns",
-      "Pedagogical issues in mathematics"
+      "Geometry",
+      "Shapes & Spatial Understanding",
+      "Solids around Us",
+      "Numbers",
+      "Addition and Subtraction",
+      "Multiplication",
+      "Division",
+      "Measurement",
+      "Weight",
+      "Time",
+      "Volume",
+      "Data Handling",
+      "Patterns",
+      "Money"
      ]
     },
     {
-     "name": "Environmental studies",
-     "questions": 30,
-     "marks": 30,
+     "name": "Mathematics: Pedagogical issues",
+     "questions": 15,
+     "marks": 15,
      "topics": [
-      "Content: family, food, shelter, water, travel, things we make",
-      "Pedagogical issues in EVS"
+      "Nature of Mathematics/Logical thinking; understanding children’s thinking and reasoning patterns and strategies of making meaning and learning",
+      "Place of Mathematics in Curriculum",
+      "Language of Mathematics",
+      "Community Mathematics",
+      "Evaluation through formal and informal methods",
+      "Problems of Teaching",
+      "Error analysis and related aspects of learning and teaching",
+      "Diagnostic and Remedial Teaching"
+     ]
+    },
+    {
+     "name": "Environmental Studies: Content",
+     "questions": 15,
+     "marks": 15,
+     "topics": [
+      "Family and Friends: Relationships",
+      "Family and Friends: Work and Play",
+      "Family and Friends: Animals",
+      "Family and Friends: Plants",
+      "Food",
+      "Shelter",
+      "Water",
+      "Travel",
+      "Things We Make and Do"
+     ]
+    },
+    {
+     "name": "Environmental Studies: Pedagogical Issues",
+     "questions": 15,
+     "marks": 15,
+     "topics": [
+      "Concept and scope of EVS",
+      "Significance of EVS, integrated EVS",
+      "Environmental Studies & Environmental Education",
+      "Learning Principles",
+      "Scope & relation to Science & Social Science",
+      "Approaches of presenting concepts",
+      "Activities",
+      "Experimentation/Practical Work",
+      "Discussion",
+      "CCE",
+      "Teaching material/Aids",
+      "Problems"
+     ]
+    },
+    {
+     "name": "Language I: Language Comprehension",
+     "questions": 15,
+     "marks": 15,
+     "topics": [
+      "Reading unseen passages - two passages one prose or drama and one poem with questions on comprehension, inference, grammar and verbal ability (Prose passage may be literary, scientific, narrative or discursive)"
+     ]
+    },
+    {
+     "name": "Language I: Pedagogy of Language Development",
+     "questions": 15,
+     "marks": 15,
+     "topics": [
+      "Learning and acquisition",
+      "Principles of language Teaching",
+      "Role of listening and speaking; function of language and how children use it as a tool",
+      "Critical perspective on the role of grammar in learning a language for communicating ideas verbally and in written form",
+      "Challenges of teaching language in a diverse classroom; language difficulties, errors and disorders",
+      "Language Skills",
+      "Evaluating language comprehension and proficiency: speaking, listening, reading and writing",
+      "Teaching-learning materials: Textbook, multi-media materials, multilingual resource of the classroom",
+      "Remedial Teaching"
+     ]
+    },
+    {
+     "name": "Language II: Comprehension",
+     "questions": 15,
+     "marks": 15,
+     "topics": [
+      "Two unseen prose passages (discursive or literary or narrative or scientific) with question on comprehension, grammar and verbal ability"
+     ]
+    },
+    {
+     "name": "Language II: Pedagogy of Language Development",
+     "questions": 15,
+     "marks": 15,
+     "topics": [
+      "Learning and acquisition",
+      "Principles of language Teaching",
+      "Role of listening and speaking; function of language and how children use it as a tool",
+      "Critical perspective on the role of grammar in learning a language for communicating ideas verbally and in written form",
+      "Challenges of teaching language in a diverse classroom; language difficulties, errors and disorders",
+      "Language Skills",
+      "Evaluating language comprehension and proficiency: speaking, listening, reading and writing",
+      "Teaching-learning materials: Textbook, multi-media materials, multilingual resource of the classroom",
+      "Remedial Teaching"
      ]
     }
    ]
   },
   {
-   "name": "Paper 2 (classes VI–VIII)",
+   "name": "Paper II (for Classes VI to VIII) Elementary Stage",
+   "marks": 150,
    "sections": [
     {
-     "name": "Child development & pedagogy",
-     "questions": 30,
-     "marks": 30,
+     "name": "Child Development and Pedagogy: Child Development (Elementary School Child)",
+     "questions": 15,
+     "marks": 15,
      "topics": [
-      "Child development (elementary school child)",
-      "Inclusive education",
-      "Learning and pedagogy"
+      "Concept of development and its relationship with learning",
+      "Principles of the development of children",
+      "Influence of Heredity & Environment",
+      "Socialization processes: Social world & children (Teacher, Parents, Peers)",
+      "Piaget, Kohlberg and Vygotsky: constructs and critical perspectives",
+      "Concepts of child-centered and progressive education",
+      "Critical perspective of the construct of Intelligence",
+      "Multi-Dimensional Intelligence",
+      "Language & Thought",
+      "Gender as a social construct; gender roles, gender-bias and educational practice",
+      "Individual differences among learners, understanding differences based on diversity of language, caste, gender, community, religion etc.",
+      "Distinction between Assessment for learning and assessment of learning; School-Based Assessment, Continuous & Comprehensive Evaluation: perspective and practice",
+      "Formulating appropriate questions for assessing readiness levels of learners; for enhancing learning and critical thinking in the classroom and for assessing learner achievement"
      ]
     },
     {
-     "name": "Language I",
-     "questions": 30,
-     "marks": 30,
+     "name": "Child Development and Pedagogy: Concept of Inclusive education and understanding children with special needs",
+     "questions": 5,
+     "marks": 5,
      "topics": [
-      "Reading comprehension",
-      "Pedagogy of language development"
+      "Addressing learners from diverse backgrounds including disadvantaged and deprived",
+      "Addressing the needs of children with learning difficulties, “impairment” etc.",
+      "Addressing the Talented, Creative, Specially abled Learners"
      ]
     },
     {
-     "name": "Language II",
-     "questions": 30,
-     "marks": 30,
+     "name": "Child Development and Pedagogy: Learning and Pedagogy",
+     "questions": 10,
+     "marks": 10,
      "topics": [
-      "Comprehension and grammar",
-      "Pedagogy of language development"
+      "How children think and learn; how and why children “fail” to achieve success in school performance",
+      "Basic processes of teaching and learning; children’s strategies of learning; learning as a social activity; social context of learning",
+      "Child as a problem solver and a “scientific investigator”",
+      "Alternative conceptions of learning in children, understanding children’s “errors” as significant steps in the learning process",
+      "Cognition & Emotions",
+      "Motivation and learning",
+      "Factors contributing to learning - personal & environmental"
      ]
     },
     {
-     "name": "Mathematics & Science OR Social Studies (choose one)",
-     "questions": 60,
-     "marks": 60,
+     "name": "Either Mathematics and Science: Mathematics: Content",
+     "questions": 20,
+     "marks": 20,
      "topics": [
-      "Maths content and pedagogy",
-      "Science content and pedagogy",
-      "Social studies: history, geography, social and political life",
-      "Social studies pedagogy"
+      "Number System: Knowing our Numbers",
+      "Number System: Playing with Numbers",
+      "Number System: Whole Numbers",
+      "Number System: Negative Numbers and Integers",
+      "Number System: Fractions",
+      "Algebra: Introduction to Algebra",
+      "Algebra: Ratio and Proportion",
+      "Geometry: Basic geometrical ideas (2-D)",
+      "Geometry: Understanding Elementary Shapes (2-D and 3-D)",
+      "Geometry: Symmetry: (reflection)",
+      "Geometry: Construction (using Straight edge Scale, protractor, compasses)",
+      "Mensuration",
+      "Data handling"
+     ]
+    },
+    {
+     "name": "Either Mathematics and Science: Mathematics: Pedagogical issues",
+     "questions": 10,
+     "marks": 10,
+     "topics": [
+      "Nature of Mathematics/Logical thinking",
+      "Place of Mathematics in Curriculum",
+      "Language of Mathematics",
+      "Community Mathematics",
+      "Evaluation",
+      "Remedial Teaching",
+      "Problem of Teaching"
+     ]
+    },
+    {
+     "name": "Either Mathematics and Science: Science: Content",
+     "questions": 20,
+     "marks": 20,
+     "topics": [
+      "Food: Sources of food",
+      "Food: Components of food",
+      "Food: Cleaning food",
+      "Materials: Materials of daily use",
+      "The World of the Living",
+      "Moving Things People and Ideas",
+      "How things work: Electric current and circuits",
+      "How things work: Magnets",
+      "Natural Phenomena",
+      "Natural Resources"
+     ]
+    },
+    {
+     "name": "Either Mathematics and Science: Science: Pedagogical issues",
+     "questions": 10,
+     "marks": 10,
+     "topics": [
+      "Nature & Structure of Sciences",
+      "Natural Science/Aims & objectives",
+      "Understanding & Appreciating Science",
+      "Approaches/Integrated Approach",
+      "Observation/Experiment/Discovery (Method of Science)",
+      "Innovation",
+      "Text Material/Aids",
+      "Evaluation - cognitive/psycho-motor/affective",
+      "Problems",
+      "Remedial Teaching"
+     ]
+    },
+    {
+     "name": "Or Social Studies/Social Science: Content",
+     "questions": 40,
+     "marks": 40,
+     "topics": [
+      "History: When, Where and How",
+      "History: The Earliest Societies",
+      "History: The First Farmers and Herders",
+      "History: The First Cities",
+      "History: Early States",
+      "History: New Ideas",
+      "History: The First Empire",
+      "History: Contacts with Distant lands",
+      "History: Political Developments",
+      "History: Culture and Science",
+      "History: New Kings and Kingdoms",
+      "History: Sultans of Delhi",
+      "History: Architecture",
+      "History: Creation of an Empire",
+      "History: Social Change",
+      "History: Regional Cultures",
+      "History: The Establishment of Company Power",
+      "History: Rural Life and Society",
+      "History: Colonialism and Tribal Societies",
+      "History: The Revolt of 1857-58",
+      "History: Women and reform",
+      "History: Challenging the Caste System",
+      "History: The Nationalist Movement",
+      "History: India After Independence",
+      "Geography: Geography as a social study and as a science",
+      "Geography: Planet: Earth in the solar system",
+      "Geography: Globe",
+      "Geography: Environment in its totality: natural and human environment",
+      "Geography: Air",
+      "Geography: Water",
+      "Geography: Human Environment: settlement, transport and communication",
+      "Geography: Resources: Types - Natural and Human",
+      "Geography: Agriculture",
+      "Social and Political Life: Diversity",
+      "Social and Political Life: Government",
+      "Social and Political Life: Local Government",
+      "Social and Political Life: Making a Living",
+      "Social and Political Life: Democracy",
+      "Social and Political Life: State Government",
+      "Social and Political Life: Understanding Media",
+      "Social and Political Life: Unpacking Gender",
+      "Social and Political Life: The Constitution",
+      "Social and Political Life: Parliamentary Government",
+      "Social and Political Life: The Judiciary",
+      "Social and Political Life: Social Justice and the Marginalised"
+     ]
+    },
+    {
+     "name": "Or Social Studies/Social Science: Pedagogical issues",
+     "questions": 20,
+     "marks": 20,
+     "topics": [
+      "Concept & Nature of Social Science/Social Studies",
+      "Class Room Processes, activities and discourse",
+      "Developing Critical thinking",
+      "Enquiry/Empirical Evidence",
+      "Problems of teaching Social Science/Social Studies",
+      "Sources - Primary & Secondary",
+      "Projects Work",
+      "Evaluation"
+     ]
+    },
+    {
+     "name": "Language I: Language Comprehension",
+     "questions": 15,
+     "marks": 15,
+     "topics": [
+      "Reading unseen passages - two passages one prose or drama and one poem with questions on comprehension, inference, grammar and verbal ability (Prose passage may be literary, scientific, narrative or discursive)"
+     ]
+    },
+    {
+     "name": "Language I: Pedagogy of Language Development",
+     "questions": 15,
+     "marks": 15,
+     "topics": [
+      "Learning and acquisition",
+      "Principles of language Teaching",
+      "Role of listening and speaking; function of language and how children use it as a tool",
+      "Critical perspective on the role of grammar in learning a language for communicating ideas verbally and in written form",
+      "Challenges of teaching language in a diverse classroom; language difficulties, errors and disorders",
+      "Language Skills",
+      "Evaluating language comprehension and proficiency: speaking, listening, reading and writing",
+      "Teaching-learning materials: Textbook, multi-media materials, multilingual resource of the classroom",
+      "Remedial Teaching"
+     ]
+    },
+    {
+     "name": "Language II: Comprehension",
+     "questions": 15,
+     "marks": 15,
+     "topics": [
+      "Two unseen prose passages (discursive or literary or narrative or scientific) with question on comprehension, grammar and verbal ability"
+     ]
+    },
+    {
+     "name": "Language II: Pedagogy of Language Development",
+     "questions": 15,
+     "marks": 15,
+     "topics": [
+      "Learning and acquisition",
+      "Principles of language Teaching",
+      "Role of listening and speaking; function of language and how children use it as a tool",
+      "Critical perspective on the role of grammar in learning a language for communicating ideas verbally and in written form",
+      "Challenges of teaching language in a diverse classroom; language difficulties, errors and disorders",
+      "Language Skills",
+      "Evaluating language comprehension and proficiency: speaking, listening, reading and writing",
+      "Teaching-learning materials: Textbook, multi-media materials, multilingual resource of the classroom",
+      "Remedial Teaching"
      ]
     }
    ]
@@ -109,9 +415,9 @@
  ],
  "sources": [
   "https://ctet.nic.in",
-  "https://www.careerpower.in/blog/?p=269874",
-  "https://www.cbseguidanceweb.com/ctet-exam-pattern-and-syllabus-pdf-download/"
+  "https://ctet.nic.in/documents/",
+  "https://cdnbbsr.s3waas.gov.in/s3443dec3062d0286986e21dc0631734c9/uploads/2026/05/202605111250310617.pdf"
  ],
  "id": "ctet",
- "checked": "2026-11-06"
+ "checked": "2026-12-05"
 }

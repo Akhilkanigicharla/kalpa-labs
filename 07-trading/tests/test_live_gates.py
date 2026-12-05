@@ -18,10 +18,10 @@ def _market(dip_at=300, dip=99.0, n=600):
     return mt, p.copy(), p + 0.01, p - 0.01, p.copy()
 
 
-def _one(gs, ge, level=99.5, t0=600, market=None, spread=0.0):
+def _one(gs, ge, level=99.5, t0=600, market=None, spread=0.0, cs=None):
     mt, mo, mh, ml, mc = market or _market()
     a = lambda x: np.array([x], dtype=float)
-    return L._sim(mt, mo, mh, ml, mc, np.array([t0], np.int64), a(level), a(98.0), a(102.5), True, gs, ge, 3600, 20 * 3600, 48 * 3600, 1e12, spread)
+    return L._sim(mt, mo, mh, ml, mc, np.array([t0], np.int64), a(level), a(98.0), a(102.5), True, gs, ge, gs if cs is None else cs, 3600, 20 * 3600, 48 * 3600, 1e12, spread)
 
 
 def test_buy_limit_fills_on_the_dip_and_reaches_target_when_no_gate_closes():
@@ -33,6 +33,12 @@ def test_a_gate_closing_before_the_dip_cancels_the_resting_order():
     gs = np.array([200 * 60], np.int64); ge = gs + 15 * 60
     zi, fi, xi, en, xp, placed, cancelled = _one(gs, ge)
     assert (len(zi), placed, cancelled) == (0, 1, 1)
+
+
+def test_keep_rule_lets_the_order_rest_through_a_soft_gate():
+    gs = np.array([200 * 60], np.int64); ge = gs + 15 * 60
+    zi, fi, xi, en, xp, placed, cancelled = _one(gs, ge, cs=FAR)      # only a far-off weekend would cancel it
+    assert (len(zi), fi[0], cancelled) == (1, 300, 0)
 
 
 def test_setup_during_a_shut_gate_waits_for_it_to_open_or_is_dropped():

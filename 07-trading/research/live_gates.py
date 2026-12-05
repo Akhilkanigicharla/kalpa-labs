@@ -80,7 +80,7 @@ def gates(m1s: pd.DataFrame, events_csv: str = EVENTS, extended: bool = False, n
 
 
 @njit(cache=True)
-def _sim(mt, mo, mh, ml, mc, t0, level, stop, target, long, gs, ge, step, wait_s, hold_s, max_stop, spread):
+def _sim(mt, mo, mh, ml, mc, t0, level, stop, target, long, gs, ge, cs, step, wait_s, hold_s, max_stop, spread):
     """One strategy. Prices are real (shorts: stop above, target below). Returns per trade: zone index, fill and
     exit minute index, entry and exit price; plus how many setups were placed and how many pendings a gate cancelled."""
     n = len(mt); nz = len(t0)
@@ -101,8 +101,8 @@ def _sim(mt, mo, mh, ml, mc, t0, level, stop, target, long, gs, ge, step, wait_s
         if i < n and ((long and mo[i] + spread <= level[z]) or ((not long) and mo[i] >= level[z])):
             continue                                          # market already through the level: MT5 rejects the limit order
         placed += 1
-        gn = np.searchsorted(gs, t, side="right")
-        cancel = gs[gn] if gn < len(gs) else mt[n - 1] + 1
+        gn = np.searchsorted(cs, t, side="right")             # cs: starts of the gate closures that cancel a resting order
+        cancel = cs[gn] if gn < len(cs) else mt[n - 1] + 1
         expire = min(t + wait_s, cancel)
         f = -1
         while i < n and mt[i] < expire:
@@ -144,7 +144,14 @@ def _sim(mt, mo, mh, ml, mc, t0, level, stop, target, long, gs, ge, step, wait_s
     return zi[:m], fi[:m], xi[:m], en[:m], xp[:m], placed, cancelled
 
 
-def run(m1s, gs, ge, setup, side, tf, rr=RR, max_stop=1e12, spread=0.0, cost=COST) -> pd.DataFrame:
+def weekend_starts(m1s: pd.DataFrame) -> np.ndarray:
+    """Server-time seconds of every Friday 20:00 GMT: the only closure that cancels an order under A376's keep rule."""
+    from winner_anatomy import utc_to_srv
+    days = pd.date_range(m1s.index[0].normalize(), m1s.index[-1].normalize() + pd.Timedelta("1D"), freq="1D")
+    return _sec(utc_to_srv(days[days.dayofweek == 4] + pd.Timedelta("20h")))
+
+
+def run(m1s, gs, ge, setup, side, tf, rr=RR, max_stop=1e12, spread=0.0, cost=COST, keep_soft=False) -> pd.DataFrame:
     import ea_order as EO, scalp14 as S
     d = EO.oriented(m1s.resample(tf).agg(S.AGG).dropna(), side); zk, top, stop = EO.zones(d, setup)
     step = int(pd.Timedelta(tf).total_seconds()); wait, hold = EO.PARAMS[tf]; long = side == "long"
@@ -152,7 +159,8 @@ def run(m1s, gs, ge, setup, side, tf, rr=RR, max_stop=1e12, spread=0.0, cost=COS
     lv, st, tg = (top, stop, tgt) if long else (1 / top, 1 / stop, 1 / tgt)       # the EA mirrors shorts the same way
     t0 = _sec(d.index[zk]) + step
     zi, fi, xi, en, xp, placed, cancelled = _sim(_sec(m1s.index), m1s.open.values, m1s.high.values, m1s.low.values, m1s.close.values,
-                                                 t0, lv, st, tg, long, gs, ge, step, wait * step, hold * step, max_stop, spread)
+                                                 t0, lv, st, tg, long, gs, ge, weekend_starts(m1s) if keep_soft else gs, step,
+                                                 wait * step, hold * step, max_stop, spread)
     sgn = 1.0 if long else -1.0; risk = np.abs(en - st[zi])
     t = pd.DataFrame(dict(stream=f"{setup} {side} {tf}", side="buy" if long else "sell", zone_bar=d.index[zk[zi]], t_in=m1s.index[fi], entry=np.round(en, 2),
                           stop=np.round(st[zi], 2), target=np.round(tg[zi], 2), t_out=m1s.index[xi], exit=np.round(xp, 2),

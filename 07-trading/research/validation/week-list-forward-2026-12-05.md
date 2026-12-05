@@ -81,3 +81,22 @@ Gold on this server closed near 4,318 at the end of 2025, 5,279 at the end of Fe
 - One qm long 1h trade on 4 Dec shows a stop $285 away; that is what the qm rule produces there, and it is one reason qm streams are erratic.
 
 Run again: `cd 07-trading && python3 research/week_list.py /tmp/gold_m1_stitched.parquet /tmp/hx` (about 5 minutes; the stitched file is our M1 file + HF `bnq-ii/MT5_MetaQuotes-Demo_XAUUSD` 1m and 5m bars). Research only, not investment advice.
+
+## 2. Follow-up, same day: why the live account shows 9 trades and this list shows 25
+Akhil checked the list against the live account: the live bot took 9 trades in the week, the list has 25.
+He is right that these are different things, and section 1a's label ("old live mix") read as if the list were the
+live account. It is a simulation of the entry rules alone. What is known about the gap:
+1. **Sizing rule (checked from the EA source and the 0.30% preset):** the EA skips a trade when the smallest lot
+   (0.01) would risk more than 1.5 × its risk budget ($30 × strategy weight on $10K). That removes 6 of the 25
+   (all four fresh_v long 4h trades and both qm long 1h trades, stops $36 to $285). 19 remain; the CSV now has a
+   `live_size_rule` column marking them. This assumes the server runs the 0.30% preset.
+2. **Gates the simulator does not have:** rollover, session close, spread, circuit breaker, news guard and
+   blackout, daily loss / profit caps, market-calm check; and the EA cancels its pending orders whenever a gate
+   closes. These explain some or all of the remaining 19 → 9, but which trades they removed can only be read
+   from the live account's history or the EA's log on the server. Neither is reachable from here.
+3. **Dollar amounts:** the list shows dollars per 0.01 lot for every trade; the live bot's lot can differ per
+   trade, so dollars will not add up to the account's; prices, direction and R should be comparable.
+What would settle it: the 9 live trades (MT5 History for the week). Each can then be matched to a row, and the
+unmatched rows explained gate by gate.
+Also asked: "earlier 48.9%, now 46.8%". Both are the same brain. 48.9% is its average over 2013–2026 (A381, 1R,
+best 10%; 49.5% in A382); 46.8% is 2026 alone, a year it had not seen. No setting was changed between them.

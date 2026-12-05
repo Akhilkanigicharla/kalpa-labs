@@ -1368,5 +1368,16 @@
   "created": "2026-11-27T16:55:00Z",
   "updated": "2026-11-27T16:55:00Z",
   "output": "00-hq/knowledge/K188.md"
- }
+ },
+  {
+    "id": "K229",
+    "world": "hq",
+    "priority": "P2",
+    "status": "todo",
+    "created": "2026-12-05T13:00:00Z",
+    "context_chars": 8000,
+    "owner": "HQ",
+    "title": "A173 prep: Cloudflare Workers AI free allowance and models",
+    "details": "From developers.cloudflare.com (workers-ai pricing and limits pages) plus one second source: the daily free neuron allowance on the Workers Free plan, what happens when it runs out, which text models are available and their neuron cost per 1k tokens, rate limits, and which API token permissions are needed. Quote the page and give the URL for each fact; 'unverified' if only one source."
+  }
 ]

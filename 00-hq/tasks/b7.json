@@ -327,5 +327,28 @@
     "min_items": 19,
     "title": "A249 prep: one line per Critical Trading video saying if it is a rule-based daily-bar strategy",
     "details": "Read 07-trading/research/critical-trading-playlist-2026-11-28.md. For each of the 19 titles write: title | rule-based daily-bar strategy? yes/no | the rule in one sentence if yes (entry, exit, stop) | testable on NSE ETFs? yes/no. Do not invent rules not in the title or description; write 'unknown' instead. Paper research, no tips."
+  },
+  {
+    "id": "K227",
+    "world": "b7",
+    "priority": "P2",
+    "status": "todo",
+    "created": "2026-12-05T13:00:00Z",
+    "context_chars": 8000,
+    "owner": "Trading",
+    "min_items": 40,
+    "title": "A119 follow-up: past event dates 2015-2026 for the paper event-day filter",
+    "details": "List every RBI MPC policy decision date, India CPI release date and US FOMC decision date from Jan 2015 to Nov 2026. One row each: date (YYYY-MM-DD) | event | source 1 URL | source 2 URL. Official sites first (rbi.org.in, mospi.gov.in, federalreserve.gov). If you cannot find two sources write 'unverified'. Do not guess dates. Paper research only, no tips."
+  },
+  {
+    "id": "K228",
+    "world": "b7",
+    "priority": "P2",
+    "status": "todo",
+    "created": "2026-12-05T13:00:00Z",
+    "context_chars": 8000,
+    "owner": "Trading",
+    "title": "A181 prep: free and legal sources of several years of NSE intraday bars",
+    "details": "Find sources of NSE stock/index intraday bars (5-minute to 1-hour) covering at least 3 years that are free (no card, no trial credit) and whose terms allow personal research use. For each: name | URL | bar size | years covered | free limits | terms quote allowing or forbidding download | second source confirming. Exclude scraping of NSE website pages. Write 'unverified' where a fact has only one source."
   }
 ]

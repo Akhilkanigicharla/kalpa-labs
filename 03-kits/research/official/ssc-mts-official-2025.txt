@@ -1,0 +1,274 @@
+Source: Staff Selection Commission (Government of India), Notice "Multi-Tasking (Non-Technical) Staff and Havaldar (CBIC & CBN) Examination, 2025", F.No.- E/15/2025-C-2 SECTION, uploaded on https://ssc.gov.in on 26-06-2025 (87 pages). This is the latest MTS and Havaldar notice on 5 Dec 2026: no notice for the 2026 examination has been issued.
+URL: https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_mts_2025.pdf
+Listing: https://ssc.gov.in/home/notice-board, entry "Notice of Multi-Tasking (Non-Technical) Staff and Havaldar (CBIC and CBN) Examination, 2025" dated 26-06-2025. The whole notice board (739 entries, newest 04-12-2026) was read on 2026-12-05: there is no notice of a 2026 or 2027 MTS and Havaldar examination (the Commission's calendar on the same site only lists "Multi-Tasking (Non-Technical) Staff & Havaldar (CBIC & CBN) Examination, 2026" as planned), and no corrigendum to the scheme or syllabus of the 2025 Notice. The two Important Notices on it change only the vacancies (28.07.2025) and the correction-window dates (29.07.2025); both say the other terms and conditions of the Notice dated 26.06.2025 remain unchanged.
+Downloaded: 2026-12-05
+PDF sha256: 72d2f8ac950580af62b46bfb343ed7d7c73885f0ea3a0fdd691e7d1777c41a44
+Negative marking, as the Notice states it: Para 14.5.5 "There will be no negative marking in Session-I. In Session-II, there will be negative marking of one mark for each wrong answer."
+Exam mode, as the Notice states it: a "Computer Based Examination (CBE)" for MTS, and CBE plus "Physical Efficiency Test (PET)/Physical Standard Test (PST)" for Havaldar (Para 14.1); the CBE "will consist of Objective Type, Multiple choice questions" (Para 14.5.4) in two Sessions on the same day (Para 14.5.1).
+Text below is pdftotext -layout output of three parts of that PDF, unedited except for trailing spaces and blank lines: EXTRACT 1 = page 1; EXTRACT 2 = Para 14, Scheme of Examination with the Indicative Syllabus and the PET/PST standards (pages 19 to 23), complete; EXTRACT 3 = Paras 18 to 18.11, Mode of selection (pages 28 to 29). The three "===== EXTRACT" lines are ours, not the Commission's.
+
+===== EXTRACT 1: page 1 =====
+
+ (To be uploaded on the website of the Commission; i.e. https://ssc.gov.in on 26-06-2025)
+
+                            भारत सरकार,               Government of India,
+                                                      Ministry of Personnel, Public
+   का मक, लोक शकायत तथा पशन मं ालय,
+                                                      Grievances & Pensions,
+              का मक एवं    श ण वभाग,                  Department of Personnel and Training,
+                      कमचार चयन आयोग,                 Staff Selection Commission,
+      लॉक सं-12, के     य कायालय प रसर,               Block No. 12, CGO Complex,
+                                                      Lodhi Road, New Delhi - 110003.
+            लोधी रोड, नई द ल -110003
+                         (Website of the Commission: https://ssc.gov.in)
+
+                                           Notice
+       Multi-Tasking (Non-Technical) Staff and Havaldar (CBIC & CBN)
+                            Examination, 2025
+
+Dates for submission of online applications                     26-06-2025 to 24-07-2025
+Last date and time for receipt of online applications           24-07-2025 (23:00 hrs)
+Last date and time for making online fee payment                25-07-2025 (23:00 hrs)
+Dates of ‘Window for Application Form Correction’               29-07-2025 to 31-07-2025
+and online payment of Correction Charges                        (23:00 hrs)
+Schedule of Computer Based Examination                          20 Sep – 24 Oct 2025
+Toll-Free Helpline Number to be called in case of any
+                                                                1800 309 3063 (Toll Free)
+difficulty in filling up the Online Application Form
+
+    “GOVERNMENT STRIVES TO HAVE A WORKFORCE WHICH REFLECTS GENDER
+         BALANCE AND WOMEN CANDIDATES ARE ENCOURAGED TO APPLY”
+
+F.No.- E/15/2025-C-2 SECTION -The Staff Selection Commission will hold a competitive
+examination for recruitment of Multi-Tasking (Non-Technical) Staff (in Pay Level-1 as
+per Pay Matrix of 7th Pay Commission), a General Central Service Group ‘C’ Non-
+Gazetted, Non-Ministerial post in various Ministries/Departments/ Offices of the
+Government of India and various Constitutional Bodies/ Statutory Bodies/ Tribunals,
+etc., in different States/ Union Territories and Havaldar (in Pay Level-1 as per Pay Matrix
+of 7th Pay Commission), a General Central Service Group ‘C’ Non-Gazetted, Non-
+Ministerial post in Central Board of Indirect Taxes and Customs (CBIC) and Central
+Bureau of Narcotics (CBN) under Department of Revenue, Ministry of Finance.
+
+                                           Page 1 of 87
+
+===== EXTRACT 2: Para 14, Scheme of Examination, Indicative Syllabus and PET/PST (pages 19-23) =====
+
+14   Scheme of Examination:
+     14.1 For the post of MTS, the examination will consist of a Computer Based
+          Examination (CBE) and for the post of Havaldar, the examination will consist
+          of CBE and Physical Efficiency Test (PET)/Physical Standard Test (PST).
+     14.2 The Computer Based Examination will be conducted in Hindi, English
+          and in 13 regional languages viz. (i) Assamese, (ii) Bengali, (iii) Gujarati, (iv)
+          Kannada, (v) Konkani, (vi) Malayalam, (vii) Manipuri (Metei or Meithei), (viii)
+          Marathi, (ix) Odia (Oriya), (x) Punjabi, (xi) Tamil, (xii) Telugu and (xiii) Urdu.
+     14.3 The schedule of examinations indicated in the Notice is tentative. Any change
+          in the schedule of examinations will be informed to candidates only through
+          the website of the Commission.
+     14.4 There shall be no provision for re-evaluation/ re-checking of the scores. No
+          correspondence in this regard shall be entertained.
+     14.5 Computer Based Examination:
+      Part     Subject                 Number of                 Time Duration
+                                       Questions/ Maximum        (For all four Parts)
+                                       Marks
+      Session-I                                                  45 Minutes (60 Minutes
+        I    Numerical and                      20/60            for candidates eligible for
+             Mathematical Ability                                scribes as per para 8)
+        II   Reasoning Ability and              20/60
+             Problem Solving
+      Session-II                                                 45 Minutes (60 Minutes
+        I    General Awareness                  25/75            for candidates eligible for
+                                                                 scribes as per para 8)
+        II    English Language and              25/75
+              Comprehension
+
+         14.5.1    Computer Based Examination will be conducted in two Sessions:
+
+                                       Page 19 of 87
+            Session-I and Session-II, on the same day and both the Sessions will
+            be mandatory.
+   14.5.2   The candidates will get 45 minutes to complete Session-I. On
+            completion of 45 minutes, Session-I will get automatically closed.
+   14.5.3   Immediately after completion of Session-I, Session-II will start.
+            Session-II will also be for 45 minutes and immediately on completion
+            of 45 minutes of Session-II, the Computer Based Examination will
+            come to an end.
+   14.5.4   Computer Based Examination will consist of Objective Type, Multiple
+            choice questions. The questions will be set in English, Hindi, and in
+            13 regional languages (as per para 14.2) for Session-I and the General
+            Awareness Section of Session-II.
+   14.5.5   There will be no negative marking in Session-I. In Session-II, there will
+            be negative marking of one mark for each wrong answer. Candidates
+            are, therefore, advised to keep this in mind while answering the
+            questions.
+   14.5.6   Marks scored by candidates in Computer Based Examination, if
+            conducted in multiple shifts, will be normalized by using the formula
+            published by the Commission vide Notice dated 02-06-2025 and such
+            normalized scores will be used to determine final merit and cut-off
+            marks.
+   14.5.7   Tentative Answer Keys of the Computer Based Examination will be
+            placed on the website of the Commission after the Examination.
+            Candidates may go through the Answer Keys and submit online
+            representations, if any, within the time limit given by the Commission,
+            on payment of Rs 100/- per question, which is non-refundable.
+            Representations received through any other mode e.g. letter,
+            application, email, etc. will not be entertained. Representations
+            regarding the Answer Keys will be scrutinized by the experts before
+            finalizing the Answer Keys and the decision of the Commission in this
+            regard will be final. The Final Answer Keys will be used for processing
+            the result of Computer Based Examination and the same will be
+            uploaded on the website of the Commission after the declaration of
+            result of Computer Based Examination.
+   14.5.8   There shall be no provision for re-evaluation/ re-checking of scores of
+            any stage/ paper(s) of the Examination. No correspondence in this
+            regard shall be entertained.
+
+14.6 Indicative Syllabus for Computer Based Examination:
+  14.6.1 Numerical and Mathematical Ability: It will include questions on
+
+                                Page 20 of 87
+          problems relating to Integers and Whole Numbers, LCM and HCF,
+          Decimals and Fractions, Relationship between numbers, Fundamental
+          Arithmetic Operations and BODMAS, Percentage, Ratio and Proportions,
+          Work and Time, Direct and inverse Proportions, Averages, Simple
+          Interest, Profit and Loss, Discount, Area and Perimeter of Basic
+          Geometric Figures, Distance and Time, Lines and Angles, Interpretation
+          of simple Graphs and Data, Square and Square roots etc.
+  14.6.2 Reasoning Ability and Problem Solving: The questions in this part
+         intend to measure the candidates’ general learning ability. The questions
+         will be broadly based on Alpha-Numeric Series, Coding and Decoding,
+         Analogy, Following Directions, Similarities and Differences, Jumbling,
+         Problem Solving and Analysis, Non-verbal Reasoning based on diagrams,
+         age Calculations, Calendar and Clock, etc.
+  14.6.3 General Awareness: The broad coverage of the test will be on Social
+         Studies (History, Geography, Art and Culture, Civics, Economics),
+         General Science and Environmental studies up to 10th Standard.
+  14.6.4 English Language and Comprehension: Candidates' understanding of
+         the basics of English Language, its vocabulary, grammar, sentence
+         structure, synonyms, antonyms and its correct usage, etc. and to test
+         comprehension, a simple paragraph may be given and question based on
+         the paragraph to be asked.
+  14.6.5 For VH candidates of 40% and above visual disability, there will be no
+         component of Maps/Graphs/Diagrams/Statistical Data in the Paper.
+14.7 Physical Efficiency Test (PET)/ Physical Standard Test (PST) for the post
+     of Havaldar in CBIC and CBN: Followings are the PET/ PST standards for
+     the post of Havaldar in CBIC and CBN:
+  14.7.1 Physical Efficiency Test (PET):
+                          Male                      Female
+   Walking                1600 meters in 15         1 Km in 20 minutes
+                          minutes.
+
+  14.7.2 A woman candidate, who as a result of tests is found to be pregnant of
+         12 weeks standing or over, shall be declared temporarily unfit and her
+         candidature will be held in abeyance until the confinement is over.
+         Vacancies against temporary unfit candidates will be kept unfilled in the
+         final result. Such female candidates will be re-examined for Physical
+         Efficiency Test (PET) six weeks after the date of confinement, subject to
+         the production of medical certificate of fitness from a registered medical
+         practitioner. If found fit, they may be appointed against the vacancies
+         kept reserved for and allowed the benefit of seniority in accordance with
+         the instructions of the government, as amended from time to time.
+                                Page 21 of 87
+14.7.3 Physical Standard Test (PST):The minimum physical standards for the
+       post of Havaldar in CBIC and CBN are as follows:
+        14.7.3.1     Male:
+        Height                                    Chest
+        157.5 cms. (relaxable by 5 cms. in        Chest-81 cms. (fully expanded
+        the case of Garhwalis, Assamese,          with
+        Gorkhas and members of Schedule           minimum expansion of 5 cms.)
+        Tribes)
+
+        14.7.3.2     Female:
+
+        Height                                 Weight
+        152 cms. (relaxable by 2.5 Cms in      48 kg (relaxable by 2 Kg in the case
+        the case of Garhwalis, Assamese,       of Garhwalis, Assamese, Gorkhas
+        Gorkhas     and    members     of      and members of Schedule Tribes)
+        Schedule Tribes)
+
+14.7.4 PET/ PST will be conducted by CBIC/CBN at various centres finalized
+       by them. The candidates may be called for PET/ PST to any centre across
+       the country.
+14.7.5 Candidates may note that they must fulfill the requirements for PET/PST
+       as prescribed in the Recruitment Rules (RRs), subject to exemption for
+       PwBD candidates. The following exemptions are admissible to PwBD
+       Candidates from certain PET/ PST conditions for the permissible
+       disabilities for the post of Havaldar.
+         S.    Suitable   category  for        Exemption in PET/PST
+         No.   benchmark disability for
+               post of Havaldar
+         1.    HH                          No exemption
+         2.    OA                          No exemption
+         3.    OL                          May be exempted from Walking
+         4.    OAL                         May be exempted from Walking
+         5.    LC                          May be exempted from Walking
+         6.    AAV                         No exemption. However, if due to
+                                           acid attack the candidate suffers
+                                           from orthopaedic disability i.e. OA,
+                                           OL, OAL, then above exemption for
+                                           OA , OL and OAL will apply
+         7.    MD     involving      above Above exemption for HH ,OA , OL ,
+               categories                  OAL , LC , and AAV will apply
+
+                               Page 22 of 87
+                  Abbreviations used: HH = Hard of Hearing, OA= One Arm Affected,
+                  OL= One Leg Affected, OAL= One Arm & One Leg Affected, LC=
+                  Leprosy Cured, AAV = Acid Attack Victim, MD = Multiple Disabilities.
+        14.7.6 Exemptions as mentioned are subject to the production of medical
+               Certificate by PwBD candidates from a Government Medical Officer /
+               Medical Board certifying that candidate is not able to walk.
+        14.7.7 The candidates who wish to avail any relaxation in PST, the requisite
+               documents must be carried by them while appearing for PET/ PST. The
+               scrutiny of such documents will be carried out by CBIC/CBN at the time
+               of PET/ PST.
+
+===== EXTRACT 3: Paras 18 to 18.11, Mode of selection (pages 28-29) =====
+
+18   Mode of selection:
+     18.1   The recruitment process will consist of Session-I and Session-II in Computer
+            Based Examination (CBE).
+     18.2   The performance of the candidate in Session-I will be evaluated first and
+            performance in Session-II would be evaluated only if a candidate qualifies
+            in Session-I.
+     18.3   Minimum qualifying marks in Session-I and as well as in Session-II of
+            Computer Based Examination are as follows:
+               18.3.1     UR                          :      30%
+               18.3.2     OBC/ EWS                    :      25%
+
+                                      Page 28 of 87
+           18.3.3     All other categories         :     20%
+18.4    The recruitment process for the post of Havaldar will consist of Computer
+        Based Examination (CBE) [as per Para 18.1 and 18.2], Physical Efficiency
+        Test (PET)/ Physical Standard Test (PST).
+18.5    For the post of MTS, there will be separate category-wise, State/ UT-wise
+        cut-offs in Session-II. As the vacancies for MTS are in two age groups i.e. (i)
+        18 to 25 years and (ii) 18 to 27 years, the Commission may fix separate age
+        group-wise, category-wise and State/ UT-wise cut-offs in CBE.
+18.6    For the post of MTS, candidates will be shortlisted on the basis of their
+        performance in Session-II of CBE. Normalized scores of the candidates will
+        be used to determine merit in CBE. The merit list would be prepared solely
+        based on performance in Session-II.
+18.7    For the post of Havaldar, candidates will be shortlisted in the ratio of 1:7
+        (vacancies: candidates) for appearing in PET/ PST and on the basis of their
+        performance in Session-II of CBE. Normalized scores of the candidates will
+        be used to determine merit in CBE. The Commission may fix CCA-wise and
+        category wise cut offs in Session-II of CBE.
+18.8    The candidates who fail to qualify PET/ PST will not be considered for the
+        post of Havaldar. However, as per their merit in the CBE, their candidature
+        will remain valid for the post of MTS.
+18.9    For the post of MTS, based on the performance in Session-II of CBE and
+        preference of “post cum State/UT/CCA” exercised by them, candidates will
+        be considered for final merit list.
+18.10 For the post of Havaldar, based on performance in Session-II of CBE,
+      preference of “post cum State/UT/CCA” exercised by them, and subject to
+      qualifying in PET/PST, candidates will be considered for final merit list.
+18.11 Final selection and allocation of Post-cum-States/ UTs/ CCAs will be made
+      on the basis of performance of the candidates in Session-II of CBE, the
+      preference of Post-cum-States/ UTs/ CCAs given by them in the online
+      Application Form and the age-group of the candidates. Normalized scores of
+      the candidates in Session-II will be used to determine merit and the
+      candidates will only be considered against the vacancies of Post-cum-
+      States/ UTs/ CCAs for which they have given their preference in the online
+      Application Form. In the final result, there will be a single select list for all
+      the posts. Once a Post-cum-State/ UT/ CCA is allocated, no change will be
+      made by the Commission due to non-fulfillment of any post specific
+      requirements of physical/ medical/ educational standards.

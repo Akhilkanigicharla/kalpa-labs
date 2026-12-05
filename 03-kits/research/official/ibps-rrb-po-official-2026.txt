@@ -1,0 +1,366 @@
+Source: Institute of Banking Personnel Selection (IBPS), detailed Notification "CRP RRBs XV: Common Recruitment Process for Recruitment of Officers (Scale-I, II & III) and Office Assistants (Multipurpose) in Regional Rural Banks (RRBs)", signed Mumbai, Director, Date: 01.09.2026 (76 pages; IBPS gives its notifications no number other than the CRP number, XV): introduction (PDF page 2), clause B.VI qualifications for Officer Scale-I (pages 17-19), clause D "Online Examination Structure", E "Penalty for wrong answers", F "Cutoff score", G "Scores" (pages 20-24) and clause J "Interview" (page 25). Post covered by this file: Officer Scale-I.
+URL: https://www.ibps.in/wp-content/uploads/CRP-RRBs-XV-notification_Revised.pdf
+Downloaded 2026-12-05 from www.ibps.in > CRP RRBs > CRP Regional Rural Banks XV (https://www.ibps.in/index.php/rural-bank-xv/), row "01 Sep 2026 Notification for Common Recruitment Process for CRP-RRB-XV".
+PDF sha256: ae98e1b38b87281940c6ecdfad643f5c73d2656ad7881751253e8730247e269e
+Latest check 2026-12-05: the IBPS listing https://www.ibps.in/index.php/regional-rural-bank/ shows CRP Regional Rural Banks XV as the newest (above XIV); one web search found no CRP RRBs XVI.
+Negative marking: stated. Clause E applies to Preliminary, Main and Single Level examinations: "one fourth or 0.25 of the marks assigned to that question will be deducted as penalty"; "If a question is left blank ... there will be no penalty for that question."
+Exam mode: stated. Clause D: "The structure of the Examinations which will be conducted online"; all tests are "(objective)". The word OMR does not appear in the notification.
+Syllabus: NOT stated. The word "syllabus" does not appear anywhere in the 76 pages. The notification gives the names of the tests, medium, number of questions, marks and duration only; there is no topic list for any test.
+Also read on 2026-12-05: the four CRP RRBs XV corrigenda on the same page (09.09.2026, 15.09.2026 and 25.09.2026 update vacancies in Annexure I; 21.09.2026 extends registration to 27.09.2026); each says all other terms of the Detailed Notification dated 01.09.2026 remain unchanged. The first-issued copy (https://www.ibps.in/wp-content/uploads/CRP-RRBs-XV-notification.pdf, sha256 105b0652fb7f2564adc452685248734e8546235b332b84c93f81acdb1b760508) differs from this "Revised" copy in one schedule line only (Main / Single examination "December, 2026/ February, 2027" became "December, 2026/ January, 2027"); clauses D to J are the same in both.
+Interview: stated for Officers. Clause J: 100 marks; minimum qualifying marks not less than 40% (35% for SC/ST/OBC/PwBD); Online Main Examination and Interview weighted 80:20.
+Not yet issued on 2026-12-05: no Information Handout for Officer Scale-I under CRP RRBs XV was listed on the CRP RRBs XV page.
+Text below is pdftotext -layout output of those parts, unedited except for trailing spaces and blank lines; a dashed line marks where lines between two parts were left out.
+
+                                     CRP RRBs XV
+                          Common Recruitment Process for
+   Recruitment of Officers (Scale-I, II & III) and Office Assistants (Multipurpose) in
+                             Regional Rural Banks (RRBs)
+                             Official Website: www.ibps.in
+          In case of queries / complaints please log on to https://cgrs.ibps.in
+
+The online examinations for the upcoming Common Recruitment Process for RRBs (CRP RRBs XV)
+for recruitment of Group “A”- Officers (Scale-I, II & III) and Group “B”- Office Assistants
+(Multipurpose) will be conducted by the Institute of Banking Personnel Selection (IBPS) as per the
+tentative schedule provided below. The interviews for recruitment of Group “A”- Officers (Scale-I,
+II & III) under the same process will be coordinated by the Nodal Regional Rural Banks with the
+assistance of NABARD and IBPS in consultation with the appropriate authority and is tentatively
+scheduled in the month of January/ February 2027.
+----------------------------------------------------------------------------------------------------
+ Posts: Group “A”-Officers (Scale-I, II & III) & Group “B”-Office Assistants
+ (Multipurpose)
+ For the posts of Officers Scale I and Office Assistants (Multi-purpose) the examination will
+ be two tier i.e. the Online Examination will be held in two phases, Preliminary and Main
+ Examinations.
+ For the post of Office Assistants (Multipurpose), candidates who qualify in Online
+ Preliminary Examination and shortlisted will have to appear for Online Main Examination.
+ They will be provisionally allotted on the basis of the marks obtained by them in the Online
+ Main Examination and the actual vacancies reported by the RRB of the State/ UT applied for.
+ For the post of Officers Scale I, candidates who qualify in the Online Preliminary
+ Examination and shortlisted will have to appear for the Online Main Examination and
+ shortlisted candidates in the Online Main Examination will subsequently be called for a
+ Common Interview to be coordinated by the Nodal Regional Rural Banks with the assistance
+ of NABARD and IBPS in consultation with appropriate authority.
+ For the post of Officers Scale II (Generalist and Specialists) and Scale III, candidates will
+ appear for Single Online Examination and shortlisted candidates in the Single Online
+ Examination will subsequently be called for a Common Interview to be coordinated by the
+ Nodal Regional Rural Banks with the assistance of NABARD and IBPS in consultation with
+ appropriate authority.
+----------------------------------------------------------------------------------------------------
+This system of Common Recruitment Process (Online examination, Common Interview and
+Provisional Allotment in Regional Rural Banks) has the approval of the appropriate authorities.
+IBPS, an autonomous body, has received a mandate from the participating RRBs mentioned at
+Table A, to conduct the recruitment process as mentioned above, once a year. IBPS will make
+arrangements for conducting Online Preliminary Examination for Officers Scale I and Office
+Assistants (Multipurpose) and declare result of Online Preliminary Examination. IBPS will inform
+the shortlisted candidates about the Online Main Examination. There will be a Single Level
+Examination for Officers Scale II and Officers Scale III. IBPS will declare the results of the Main
+/ Single Examination and inform the shortlisted candidates about the interview in the case of
+Officers Scale I, II and III.
+
+Interviews will be coordinated by Nodal Regional Rural Banks with the assistance of NABARD
+and IBPS in consultation with appropriate authority. For Office Assistants (Multipurpose), the
+provisional allotment will be done on the basis of the candidate’s performance in the Online Main
+Examination and the actual vacancies reported by the RRBs. Prospective candidates will have to
+apply at official IBPS website www.ibps.in after carefully reading the notification regarding the
+process of examinations, interview (wherever applicable) and provisional allotment, eligibility
+criteria, online registration processes, payment of prescribed application fee/intimation charges,
+pattern of examination, issuance of call letters etc. and ensure that they fulfil the stipulated criteria
+and follow the prescribed processes.
+----------------------------------------------------------------------------------------------------
+VI. EDUCATIONAL QUALIFICATIONS & POST QUALIFICATION EXPERIENCE
+    (as on the last date of Online Registration i.e. 21.09.2026)
+
+          Post                   Essential Educational                        Post Qualification
+                                 Qualification                                Experience
+  Office Assistants      Bachelor’s degree in any discipline from a                ----
+  (Multipurpose)         recognized University or its equivalent
+                         (a) Proficiency in local language as
+                         prescribed by the participating RRB/s*
+                         (b) Desirable: Working knowledge of
+                         Computer.
+  Officer Scale-I        Bachelor’s degree in any discipline from a                 ----
+  (Assistant             recognized University or its equivalent
+  Manager)               Preference will be given to the candidates
+                         having degree in Agriculture,
+                         Horticulture, Forestry, Animal
+                         Husbandry, Veterinary Science,
+                         Agricultural Engineering, Pisciculture,
+
+                                      GO TO INDEX                                                   16
+
+                    Agricultural Marketing and Cooperation,
+                    Information Technology, Management,
+                    Law, Economics or Accountancy;
+                    Proficiency in local language as
+                    prescribed by the participating RRB/s*
+                    Desirable: Working knowledge of
+                    Computer.
+----------------------------------------------------------------------------------------------------
+     *Proficiency in local language – For recruitment of Officer Scale I & Office Assistants
+     (Multipurpose), proficiency in local language as specified below shall be an essential
+     qualification:
+                                    GO TO INDEX                                                 18
+
+         o Candidates who have already studied the language of the State in standard VIII or any
+           level above standard VIII in Government recognized Boards of Education/ School or
+           having any certificate to the effect for standard VIII or any level above standard VIII
+           would be considered proficient in that local language.
+         o Where the candidate does not meet the aforesaid requirement in local language at the
+           time of selection, he will be given a time of six months from the date of joining to
+           acquire the proficiency. This period can be extended by the Boards of RRBs within
+           the framework of the rules and provided that such extension should not be beyond
+           the probation period.
+----------------------------------------------------------------------------------------------------
+                      D.     ONLINE EXAMINATION STRUCTURE
+The structure of the Examinations which will be conducted online are as follows:
+                           Preliminary Examination (objective) **
+Office Assistants (Multipurpose)
+
+  Sr.    Name of Tests           Medium of        No. of Qs      Maximum           Duration
+  No.                            Exam                             Marks
+   1     Reasoning                     *              40            40            25 minutes
+   2     Numerical Ability             *              40            40            20 minutes
+         Total                                        80            80            45 minutes
+
+Officer Scale-I
+
+   Sr.   Name of Tests           Medium of        No. of Qs      Maximum           Duration
+   No.                           Exam                             Marks
+    1    Reasoning                     *              40            40            25 minutes
+    2    Quantitative                  *              40            40            20 minutes
+         Aptitude
+         Total                                        80             80           45 minutes
+
+** Candidates (for both posts) have to qualify in both the tests by securing minimum cut-
+off marks. Adequate number of candidates in each category, depending upon
+requirements, will be shortlisted for Online Main Examination.
+
+                                     GO TO INDEX                                               19
+
+                                  Main Examination (objective)
+
+Office Assistants (Multipurpose)
+
+    Sr.     Name of Tests            Medium of         No. of         Maximum           Duration
+   No.                               Exam             Questions        Marks
+    1       Reasoning                *                   40              50          30 minutes
+    2       Computer Knowledge       *                   40              20          15 minutes
+    3       General Awareness        *                   40              40          15 minutes
+   4 a•     English Language         English             40              40          30 minutes
+   4 b•     Hindi Language           Hindi               40              40          30 minutes
+    5       Numerical Ability        *                   40              50          30 minutes
+            Total                                       200             200          120 minutes
+
+Officer Scale-I
+
+  Sr.       Name of Tests              Medium of          No. of       Maximum          Duration
+  No.                                  Exam              Questions      Marks
+    1       Reasoning                  *                    40            50          30 minutes
+    2       Computer Knowledge         *                    40            20          15 minutes
+    3       General Awareness          *                    40            40          15 minutes
+   4 a•     English Language           English              40            40          30 minutes
+   4 b•     Hindi Language             Hindi                40            40          30 minutes
+    5       Quantitative Aptitude      *                    40            50          30 minutes
+            Total                                          200           200          120 minutes
+         Candidates can opt either 4 a or 4 b.
+
+At any point, IBPS reserves the right to modify the structure (including duration) of the test.
+Any change in the structure of the examination will be intimated through official IBPS website
+www.ibps.in. Other detailed information regarding the online examination will be given in
+Information Handout, on official IBPS website www.ibps.in which will be made available for
+the candidates to download along with the call letter.
+
+PLEASE NOTE:
+  For Office Scale-I and Office Assistants (Multipurpose):
+  Call letter for Preliminary Exam will not be collected at the examination venue. However, it will
+  be duly authenticated/stamped by the exam centre staff. Candidate will need to retain the call letter
+  (along with authenticated/ stamped copy of the ID proof) safely. Those candidates who are called
+  for Main Exam will be required to bring this call letter along with Main Exam call letter and other
+  requisite documents as per information provided in the “information handout” and call letter.
+  However, scribe form (wherever applicable) will be collected during the Preliminary Exam.
+  Candidates need to bring one additional photograph (same as pasted by the candidate on call letter)
+  along-with the call letter and other requisite documents as per information provided in the
+  “information handout” and call letter.
+  For Officers Scale II and III:
+  Candidates need to submit call letter with the ID proof copy duly stapled together after the
+  examination. Those candidates who avail the services of scribe should submit scribe form along
+  with the call letter and ID proof copy.
+
+                                      GO TO INDEX                                                  20
+
+  Candidates need to bring one additional photograph (same as pasted by the candidate on call letter)
+  along-with the call letter and other requisite documents as per information provided in the
+  “information handout” and call letter.
+
+  * List of Version of tests (Medium of examination) for CRP RRB XV for posts of Office
+  Assistants (Multipurpose) and Officer Scale I
+         Sr.      Name of State/UT        Version of tests (Medium of examination)
+         No.
+         1        Andhra Pradesh          English, Hindi and Telugu
+         2        Arunachal Pradesh       English and Hindi
+         3        Assam                   English, Hindi and Assamese
+         4        Bihar                   English and Hindi
+         5        Chhattisgarh            English and Hindi
+         6        Gujarat                 English, Hindi and Gujarati
+         7        Haryana                 English and Hindi
+         8        Himachal Pradesh        English and Hindi
+         9        Jammu & Kashmir         English, Hindi and Urdu
+         10       Jharkhand               English and Hindi
+         11       Karnataka               English, Hindi, Kannada and Konkani
+         12       Kerala                  English, Hindi and Malayalam
+         13       Madhya Pradesh          English and Hindi
+         14       Maharashtra             English, Hindi, Marathi and Konkani
+         15       Manipur                 English, Hindi and Manipuri
+         16       Meghalaya               English and Hindi
+         17       Mizoram                 English and Hindi
+         18       Nagaland                English and Hindi
+         19       Odisha                  English, Hindi and Odia
+         20                               English, Hindi, Tamil, Telugu and
+                  Puducherry
+                                          Malayalam
+         21       Punjab                  English, Hindi and Punjabi
+         22       Rajasthan               English and Hindi
+         23       Tamil Nadu              English, Hindi and Tamil
+         24       Telangana               English, Hindi, Telugu and Urdu
+         25       Tripura                 English, Hindi and Bengali
+         26       Uttar Pradesh           English, Hindi and Urdu
+         27       Uttarakhand             English and Hindi
+         28       West Bengal             English, Hindi and Bengali
+
+In case of discrepancy between English version and the translated version, English version will
+prevail.
+In the Online Application, candidates will be provided the option to select the Version of Tests
+(Medium of Examination) as applicable above. Candidates should be careful in exercising this
+option of Medium of Examination.
+
+                                     GO TO INDEX                                                 21
+
+Single level Examination (objective)
+
+Officer Scale-II (General Banking Officer)
+ Sr.   Name of the Tests                     Medium of       No. of   Maximu     Duration
+ No.                                         Exam             Qs.     m Marks
+  1    Reasoning                             Hindi/English    40        50       30 minutes
+  2    Computer Knowledge                    Hindi/English    40        20       15 minutes
+  3    Financial Awareness                   Hindi/English    40        40       15 minutes
+ 4a•   English Language                      English          40        40       30 minutes
+ 4b•   Hindi Language                        Hindi            40        40       30 minutes
+  5    Quantitative Aptitude & Data          Hindi/English    40        50       30 minutes
+       Interpretation
+       TOTAL                                                  200       200      120 minutes
+
+Officer Scale-II (Specialist Cadre)
+ Sr.   Name of the Tests                     Medium of        No. of Maximu        Duration
+ No.                                         Exam              Qs. m Marks
+  1    Professional Knowledge                Hindi/English     40      40        30 minutes
+  2    Reasoning                             Hindi/English     40      40        30 minutes
+  3    Financial Awareness                   Hindi/English     40      40        15 minutes
+ 4a•   English Language                      English           40      20        30 minutes
+ 4b•   Hindi Language                        Hindi             40      20        30 minutes
+  5    Computer Knowledge                    Hindi/English     40      20        15 minutes
+  6    Quantitative Aptitude & Data          Hindi/English     40      40        30 minutes
+       Interpretation
+       TOTAL                                                   240      200      150 minutes
+
+Officer Scale- III
+ Sr.   Name of the Tests                  Medium of          No. of   Maximum    Duration
+ No.                                      Exam                Qs.      Marks
+  1    Reasoning                          Hindi/English       40         50      30 minutes
+  2    Computer Knowledge                 Hindi/English       40         20      15 minutes
+  3    Financial Awareness                Hindi/English       40         40      15 minutes
+ 4a•   English Language                   English             40         40      30 minutes
+ 4b•   Hindi Language                     Hindi               40         40      30 minutes
+  5    Quantitative Aptitude & Data       Hindi/English       40         50      30 minutes
+       Interpretation
+       TOTAL                                                  200       200      120 minutes
+
+     Candidates can opt either 4 a or 4 b.
+At any point, IBPS reserves the right to modify the structure (including duration) of the test.
+Any change in the structure of the examination will be intimated through official IBPS website
+www.ibps.in. Other detailed information regarding the online examination will be given in
+Information Handout, on official IBPS website www.ibps.in which will be made available for
+the candidates to download along with the call letter.
+
+                                      GO TO INDEX                                           22
+
+E.       PENALTY FOR WRONG ANSWERS (APPLICABLE TO ALL – PRELIMINARY,
+                  MAIN AND SINGLE LEVEL EXAMINATIONS)
+
+ There will be penalty for wrong answers marked in the Objective Tests. For each question for
+ which a wrong answer has been given by the candidate one fourth or 0.25 of the marks assigned
+ to that question will be deducted as penalty to arrive at corrected score. If a question is left blank,
+ i.e. no answer is marked by the candidate; there will be no penalty for that question.
+
+                                    F.   CUTOFF SCORE
+ For Office Assistants (Multipurpose) – Each candidate will be required to obtain a minimum
+ score in each test of Online Main examination to be considered to be shortlisted for provisional
+ allotment. Depending on the number of vacancies available in each state, candidates will be
+ shortlisted for provisional allotment.
+
+ For Officers Scale I – Each candidate will be required to obtain a minimum score in each test
+ of Online Main Examination to be considered to be shortlisted for interview. Depending on the
+ number of vacancies available, adequate number of candidates in each category not exceeding
+ three times of the declared vacancies in each state shall be called for interview, subject to
+ availability. Prior to the completion of the interview process, scores obtained in the Online Main
+ Examination will not be shared with the candidates shortlisted for interview.
+ For Officers Scale II and III – Each candidate will be required to obtain a minimum score in
+ each test of Online Single Examination to be considered to be shortlisted for interview.
+ Depending on the number of vacancies available, adequate number of candidates in each
+ category not exceeding three times of the declared vacancies shall be called for interview, subject
+ to availability. Prior to the completion of the interview process, scores obtained in the Online
+ Main Examination will not be shared with the candidates shortlisted for interview.
+
+ Merely passing in individual tests may not be sufficient as candidates should also score sufficiently
+ high on Total score in order of merit to be called for Common Interview / Provisional Allotment.
+ Decision of IBPS in short-listing number of candidates for Common Interview / Provisional
+ Allotment shall be Final.
+
+G. SCORES OBTAINED IN THE ONLINE EXAMINATION (Preliminary / Main / Single)
+ The corrected scores obtained by each of the candidates in different sessions (if held) will be
+ normalized using equi-percentile method.
+ Scores upto two decimal points shall be taken for the purpose of calculation.
+ For the post of Office Assistants (Multipurpose) – Marks obtained only in the online main
+ examination will be considered for final merit listing.
+
+ For the post of Officers Scale I– Marks obtained only in the online main examination will be
+ considered for shortlisting for interview and final merit listing.
+
+ For the post of Officers Scale II (Generalist and Specialist) and Scale III – Marks obtained
+ in the single level online examination will be considered for shortlisting for interview and
+ final merit listing.
+----------------------------------------------------------------------------------------------------
+                                 J.    INTERVIEW
+
+                     (Applicable Only for Post of Officers - Scale I, II and III)
+Candidates who have been shortlisted in the Online Main examination for the post of Officers Scale
+I and in the Single level examination for the post of Officers Scale II and III under CRP- RRBs- XV,
+will subsequently be called for an Interview to be co-ordinated by the Nodal Regional Rural Bank
+with the assistance of NABARD and IBPS in consultation with the appropriate authority.
+
+       Interviews will be conducted at select centres. The centre, address of the venue, time & date
+        of Interview will be informed to the shortlisted candidates in the call letter.
+       Candidates are required to download their interview call letters from official IBPS website
+        www.ibps.in. Please note that any request regarding change in date, centre etc. of
+        interview will not be entertained. However, IBPS reserves the right to change the date/
+        venue/ time/ centre etc. of interview or hold supplementary process for particular date / session
+        / venue / centre / set of candidates at its discretion, under unforeseen circumstances, if any.
+       The total marks allotted for Interview are 100. Minimum qualifying marks in interview will
+        not be less than 40% (35% for SC /ST /OBC /PwBD candidates).
+       The relative weightage (ratio) of Online Examination and Interview will be 80:20 respectively
+        for the Officers cadre.
+       The combined final score of candidates shall be arrived at on the basis of scores obtained by
+        the candidates in the Online Main Examination for the post of Officers Scale I and in the
+        Single Level Examination for the post of Officers Scale II and III under CRP for RRBs- XV
+        and Interview.
+       Interview score of the candidates failing to secure minimum qualifying marks or otherwise
+        barred from the interview or further process shall not be disclosed.
+       A candidate should qualify both in the Online Examination (Main / Single) and Common
+        Interview and be sufficiently high in the merit to be shortlisted for subsequent provisional
+                                         GO TO INDEX                                                 24
+
+           allotment process, details of which will be made available subsequently on official IBPS
+           website www.ibps.in.
+----------------------------------------------------------------------------------------------------
+ Mumbai                                                                             Director
+
+ Date: 01.09.2026

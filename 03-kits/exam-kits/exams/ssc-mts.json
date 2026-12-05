@@ -9,53 +9,99 @@
   "hi",
   "te"
  ],
- "pattern": "One CBT in 2 sessions on the same day. Session 1: Numerical & Maths 20 + Reasoning 20, no negative marking, qualifying. Session 2: General Awareness 25 + English 25, −1 per wrong answer. Havaldar also has PET/PST.",
+ "pattern": "Computer-based, objective multiple-choice, two Sessions on the same day, both mandatory (MTS and Havaldar 2025 Notice; no 2026 Notice issued by 5 Dec 2026). Session-I: Numerical and Mathematical Ability 20 questions/60 marks + Reasoning Ability and Problem Solving 20 questions/60 marks, 45 minutes, no negative marking; Session-II: General Awareness 25 questions/75 marks + English Language and Comprehension 25 questions/75 marks, 45 minutes, −1 per wrong answer. Session-II is evaluated only if the candidate qualifies in Session-I, and the merit list is based solely on Session-II; Havaldar also has PET/ PST.",
  "papers": [
   {
-   "name": "Session 1",
+   "name": "Session-I",
    "sections": [
     {
-     "name": "Numerical & mathematical ability",
+     "name": "Numerical and Mathematical Ability",
      "questions": 20,
-     "marks": null,
+     "marks": 60,
      "topics": [
-      "Integers, decimals, fractions, percentage",
-      "Ratio, average, interest, profit-loss",
-      "Time-work, speed-distance, mensuration"
+      "Integers and Whole Numbers",
+      "LCM and HCF",
+      "Decimals and Fractions",
+      "Relationship between numbers",
+      "Fundamental Arithmetic Operations and BODMAS",
+      "Percentage",
+      "Ratio and Proportions",
+      "Work and Time",
+      "Direct and inverse Proportions",
+      "Averages",
+      "Simple Interest",
+      "Profit and Loss",
+      "Discount",
+      "Area and Perimeter of Basic Geometric Figures",
+      "Distance and Time",
+      "Lines and Angles",
+      "Interpretation of simple Graphs and Data",
+      "Square and Square roots"
      ]
     },
     {
-     "name": "Reasoning ability & problem solving",
+     "name": "Reasoning Ability and Problem Solving",
      "questions": 20,
-     "marks": null,
+     "marks": 60,
      "topics": [
-      "Analogy, series, coding-decoding",
-      "Directions, blood relations, Venn diagrams",
-      "Non-verbal reasoning"
+      "Alpha-Numeric Series",
+      "Coding and Decoding",
+      "Analogy",
+      "Following Directions",
+      "Similarities and Differences",
+      "Jumbling",
+      "Problem Solving and Analysis",
+      "Non-verbal Reasoning based on diagrams",
+      "Age Calculations",
+      "Calendar and Clock"
      ]
     }
    ]
   },
   {
-   "name": "Session 2",
+   "name": "Session-II",
    "sections": [
     {
-     "name": "General awareness",
+     "name": "General Awareness",
      "questions": 25,
-     "marks": null,
+     "marks": 75,
      "topics": [
-      "History, geography, polity, economy",
-      "General science",
-      "Current affairs"
+      "Social Studies: History",
+      "Social Studies: Geography",
+      "Social Studies: Art and Culture",
+      "Social Studies: Civics",
+      "Social Studies: Economics",
+      "General Science",
+      "Environmental studies up to 10th Standard"
      ]
     },
     {
-     "name": "English language & comprehension",
+     "name": "English Language and Comprehension",
      "questions": 25,
+     "marks": 75,
+     "topics": [
+      "Basics of English Language: vocabulary",
+      "Basics of English Language: grammar",
+      "Basics of English Language: sentence structure",
+      "Basics of English Language: synonyms",
+      "Basics of English Language: antonyms",
+      "Basics of English Language: its correct usage",
+      "Comprehension: a simple paragraph may be given, with questions based on the paragraph"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Physical Efficiency Test (PET)/ Physical Standard Test (PST) for the post of Havaldar in CBIC and CBN",
+   "sections": [
+    {
+     "name": "PET/ PST standards (Havaldar only)",
+     "questions": null,
      "marks": null,
      "topics": [
-      "Vocabulary, grammar, sentence structure",
-      "Comprehension"
+      "Physical Efficiency Test (PET), Walking: Male 1600 meters in 15 minutes; Female 1 Km in 20 minutes",
+      "Physical Standard Test (PST), Male: Height 157.5 cms (relaxable by 5 cms in the case of Garhwalis, Assamese, Gorkhas and members of Scheduled Tribes); Chest 81 cms (fully expanded with minimum expansion of 5 cms)",
+      "Physical Standard Test (PST), Female: Height 152 cms (relaxable by 2.5 cms in the case of Garhwalis, Assamese, Gorkhas and members of Scheduled Tribes); Weight 48 kg (relaxable by 2 Kg in the case of Garhwalis, Assamese, Gorkhas and members of Scheduled Tribes)"
      ]
     }
    ]
@@ -63,9 +109,9 @@
  ],
  "sources": [
   "https://ssc.gov.in",
-  "https://store.pw.live/blogs/ssc-exams/ssc-mts-syllabus",
-  "https://www.oliveboard.in/blog/ssc-mts-syllabus-2023/"
+  "https://ssc.gov.in/home/notice-board",
+  "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_mts_2025.pdf"
  ],
  "id": "ssc-mts",
- "checked": "2026-11-06"
+ "checked": "2026-12-05"
 }

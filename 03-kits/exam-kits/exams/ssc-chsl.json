@@ -9,81 +9,191 @@
   "hi",
   "te"
  ],
- "pattern": "Tier 1: 4 sections × 25 questions × 50 marks = 200 marks, 60 minutes, −0.50 per wrong answer. Tier 2: module-wise test (−1 per wrong answer) plus skill/typing test.",
+ "pattern": "Computer-based (CHSL 2026 Notice). Tier-I: objective multiple-choice, 4 parts of 25 questions and 50 marks each, 60 minutes with a 15-minute timer for each subject, −0.50 per wrong answer. Tier-II, two sessions on the same day: Section-I (60 questions, 180 marks, 1 hour) and Section-II (60 questions, 180 marks, 1 hour) decide merit, Section-III Computer Knowledge Test (15 questions, 45 marks, 15 minutes) only qualifies, −1 per wrong answer in these three sections; Section-IV Skill Test (15 minutes, Data Entry Operators) or Typing Test (10 minutes, LDC/ JSA) only qualifies and the Notice gives no wrong-answer rule for it.",
  "papers": [
   {
-   "name": "Tier 1",
+   "name": "Tier-I",
    "sections": [
     {
-     "name": "General intelligence",
+     "name": "English Language (Basic Knowledge)",
      "questions": 25,
      "marks": 50,
      "topics": [
-      "Analogy, classification, series",
-      "Coding-decoding, blood relations, directions",
-      "Venn diagrams, non-verbal reasoning"
+      "Spot the Error",
+      "Fill in the Blanks",
+      "Synonyms/ Homonyms",
+      "Antonyms",
+      "Spellings/ Detecting mis-spelt words",
+      "Idioms & Phrases",
+      "One word substitution",
+      "Improvement of Sentences",
+      "Active/ Passive Voice of Verbs",
+      "Conversion into Direct/ Indirect narration",
+      "Shuffling of Sentence parts",
+      "Shuffling of Sentences in a passage",
+      "Cloze Passage",
+      "Comprehension Passage"
      ]
     },
     {
-     "name": "General awareness",
+     "name": "General Intelligence",
      "questions": 25,
      "marks": 50,
      "topics": [
-      "History, polity, geography, economy",
-      "General science",
-      "Current affairs"
+      "Semantic Analogy",
+      "Symbolic operations",
+      "Symbolic/ Number Analogy",
+      "Trends",
+      "Figural Analogy",
+      "Space Orientation",
+      "Semantic Classification",
+      "Venn Diagrams",
+      "Symbolic/ Number Classification",
+      "Drawing inferences",
+      "Figural Classification",
+      "Punched hole/ pattern-folding & unfolding",
+      "Semantic Series",
+      "Figural Pattern-folding and completion",
+      "Number Series",
+      "Embedded figures",
+      "Figural Series",
+      "Critical Thinking",
+      "Problem Solving",
+      "Emotional Intelligence",
+      "Word Building",
+      "Social Intelligence",
+      "Coding and de-coding",
+      "Numerical operations"
      ]
     },
     {
-     "name": "Quantitative aptitude (basic arithmetic)",
+     "name": "Quantitative Aptitude (Basic Arithmetic Skill)",
      "questions": 25,
      "marks": 50,
      "topics": [
-      "Number system, percentage, ratio, average",
-      "Profit-loss, interest, time-work, speed-distance",
-      "Algebra, geometry, mensuration, trigonometry, DI"
+      "Number Systems: Computation of Whole Number, Decimal and Fractions, Relationship between numbers",
+      "Fundamental arithmetical operations: Percentages, Ratio and Proportion, Square roots, Averages, Interest (Simple and Compound), Profit and Loss, Discount, Partnership Business, Mixture and Alligation, Time and distance, Time and work",
+      "Algebra: Basic algebraic identities of School Algebra and Elementary surds (simple problems) and Graphs of Linear Equations",
+      "Geometry: Familiarity with elementary geometric figures and facts: Triangle and its various kinds of centres, Congruence and similarity of triangles, Circle and its chords, tangents, angles subtended by chords of a circle, common tangents to two or more circles",
+      "Mensuration: Triangle, Quadrilaterals, Regular Polygons, Circle, Right Prism, Right Circular Cone, Right Circular Cylinder, Sphere, Hemispheres, Rectangular Parallelepiped, Regular Right Pyramid with triangular or square Base",
+      "Trigonometry: Trigonometry, Trigonometric ratios, Complementary angles, Height and distances (simple problems only), Standard Identities like sin²θ + cos²θ = 1 etc.",
+      "Statistical Charts: Use of Tables and Graphs: Histogram, Frequency polygon, Bar-diagram, Pie-chart"
      ]
     },
     {
-     "name": "English language",
+     "name": "General Awareness",
      "questions": 25,
      "marks": 50,
      "topics": [
-      "Comprehension and cloze",
-      "Error spotting, fill-ups, vocabulary",
-      "Voice, narration, sentence improvement"
+      "General awareness of the environment around the candidate and its application to society",
+      "Knowledge of current events and of such matters of everyday observation and experience in their scientific aspect as may be expected of an educated person",
+      "India and its neighboring countries, especially pertaining to History, Culture, Geography, Economic Scene, General policy and scientific research"
      ]
     }
    ]
   },
   {
-   "name": "Tier 2",
+   "name": "Tier-II",
    "sections": [
     {
-     "name": "Mathematical abilities & reasoning",
-     "questions": null,
-     "marks": null,
+     "name": "Section-I A: Mathematical Abilities",
+     "questions": 30,
+     "marks": 90,
      "topics": [
-      "Arithmetic and advanced maths",
-      "Reasoning and general intelligence"
+      "Number Systems: Computation of Whole Number, Decimal and Fractions, Relationship between numbers (Tier-II)",
+      "Fundamental arithmetical operations: Percentages, Ratio and Proportion, Square roots, Averages, Interest (Simple and Compound), Profit and Loss, Discount, Partnership Business, Mixture and Alligation, Time and distance, Time and work (Tier-II)",
+      "Algebra: Basic algebraic identities of School Algebra and Elementary surds (simple problems) and Graphs of Linear Equations (Tier-II)",
+      "Geometry: Familiarity with elementary geometric figures and facts: Triangle and its various kinds of centres, Congruence and similarity of triangles, Circle and its chords, tangents, angles subtended by chords of a circle, common tangents to two or more circles (Tier-II)",
+      "Mensuration: Triangle, Quadrilaterals, Regular Polygons, Circle, Right Prism, Right Circular Cone, Right Circular Cylinder, Sphere, Hemispheres, Rectangular Parallelepiped, Regular Right Pyramid with triangular or square Base (Tier-II)",
+      "Trigonometry: Trigonometry, Trigonometric ratios, Complementary angles, Height and distances (simple problems only), Standard Identities like sin²θ + cos²θ = 1 etc. (Tier-II)",
+      "Statistics and probability: Use of Tables and Graphs: Histogram, Frequency polygon, Bar-diagram, Pie-chart; Measures of central tendency: mean, median, mode, standard deviation; calculation of simple probabilities"
      ]
     },
     {
-     "name": "English & general awareness",
-     "questions": null,
-     "marks": null,
+     "name": "Section-I B: Reasoning and General Intelligence",
+     "questions": 30,
+     "marks": 90,
      "topics": [
-      "Grammar, vocabulary, comprehension",
-      "Static GK and current affairs"
+      "Semantic Analogy (Tier-II)",
+      "Symbolic operations (Tier-II)",
+      "Symbolic/ Number Analogy (Tier-II)",
+      "Trends (Tier-II)",
+      "Figural Analogy (Tier-II)",
+      "Space Orientation (Tier-II)",
+      "Semantic Classification (Tier-II)",
+      "Venn Diagrams (Tier-II)",
+      "Symbolic/ Number Classification (Tier-II)",
+      "Drawing inferences (Tier-II)",
+      "Figural Classification (Tier-II)",
+      "Punched hole/ pattern-folding & unfolding (Tier-II)",
+      "Semantic Series (Tier-II)",
+      "Figural Pattern-folding and completion (Tier-II)",
+      "Number Series (Tier-II)",
+      "Embedded figures (Tier-II)",
+      "Figural Series (Tier-II)",
+      "Critical Thinking (Tier-II)",
+      "Problem Solving (Tier-II)",
+      "Emotional Intelligence (Tier-II)",
+      "Word Building (Tier-II)",
+      "Social Intelligence (Tier-II)",
+      "Coding and de-coding (Tier-II)",
+      "Numerical operations (Tier-II)"
      ]
     },
     {
-     "name": "Computer knowledge & skill/typing test",
+     "name": "Section-II A: English Language and Comprehension",
+     "questions": 40,
+     "marks": 120,
+     "topics": [
+      "Vocabulary",
+      "Grammar",
+      "Sentence structure",
+      "Synonyms, antonyms and their correct usage",
+      "Spot the Error (Tier-II)",
+      "Fill in the Blanks (Tier-II)",
+      "Synonyms/ Homonyms (Tier-II)",
+      "Antonyms (Tier-II)",
+      "Spellings/ Detecting mis-spelt words (Tier-II)",
+      "Idioms & Phrases (Tier-II)",
+      "One word substitution (Tier-II)",
+      "Improvement of Sentences (Tier-II)",
+      "Active/ Passive Voice of Verbs (Tier-II)",
+      "Conversion into Direct/ Indirect narration (Tier-II)",
+      "Shuffling of Sentence parts (Tier-II)",
+      "Shuffling of Sentences in a passage (Tier-II)",
+      "Cloze Passage (Tier-II)",
+      "Comprehension Passage: two or more paragraphs will be given and questions based on those will be asked; at least one paragraph a simple one based on a book or a story and the other based on current affairs editorial or a report"
+     ]
+    },
+    {
+     "name": "Section-II B: General Awareness",
+     "questions": 20,
+     "marks": 60,
+     "topics": [
+      "General awareness of the environment around the candidate and its application to society (Tier-II)",
+      "Knowledge of current events and of such matters of everyday observation and experience in their scientific aspect as may be expected of an educated person (Tier-II)",
+      "India and its neighboring countries, especially pertaining to History, Culture, Geography, Economic Scene, General policy and scientific research (Tier-II)"
+     ]
+    },
+    {
+     "name": "Section-III: Computer Knowledge Test",
+     "questions": 15,
+     "marks": 45,
+     "topics": [
+      "Computer Basics: Organization of a computer, Central Processing Unit (CPU), input/ output devices, computer memory, memory organization, back-up devices, PORTs, Windows Explorer, Keyboard shortcuts",
+      "Software: Windows Operating system including basics of Microsoft Office like MS Word, MS Excel and Power Point etc.",
+      "Working with Internet and e-mails: Web Browsing & Searching, Downloading & Uploading, Managing an E-mail Account, e-Banking",
+      "Basics of networking and cyber security: Networking devices and protocols, Network and information security threats (like hacking, virus, worms, Trojan etc.) and preventive measures"
+     ]
+    },
+    {
+     "name": "Section-IV: Skill Test/ Typing Test",
      "questions": null,
      "marks": null,
      "topics": [
-      "Computer basics, MS Office, internet",
-      "Typing / data entry skill test"
+      "Part A - Skill Test for DEO/ DEO Grade 'A' in Department/ Ministry mentioned at Para 8.1: speed of 15000 Key Depressions per hour on Computer; 15 minutes; printed matter in English containing about 3700-4000 key-depressions",
+      "Part B - Skill Test for DEO/ DEO Grade 'A' except in Department/ Ministry mentioned at Para 8.1: Data Entry Speed of 8,000 Key Depressions per hour on Computer; 15 minutes; printed matter in English containing about 2000-2200 key-depressions",
+      "Part C - Typing Test for LDC/ JSA: English medium 35 words per minute or Hindi medium 30 words per minute (Hindi in Mangal Font only); a given text passage in 10 minutes"
      ]
     }
    ]
@@ -91,9 +201,9 @@
  ],
  "sources": [
   "https://ssc.gov.in",
-  "https://www.pw.live/ssc/exams/ssc-chsl-syllabus",
-  "https://www.adda247.com/jobs/ssc-chsl-exam-syllabus/"
+  "https://ssc.gov.in/home/notice-board",
+  "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_chsle_2026.pdf"
  ],
  "id": "ssc-chsl",
- "checked": "2026-11-06"
+ "checked": "2026-12-05"
 }

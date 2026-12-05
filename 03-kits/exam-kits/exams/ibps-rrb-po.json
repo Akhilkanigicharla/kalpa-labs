@@ -10,86 +10,100 @@
   "hi",
   "te"
  ],
- "pattern": "Prelims: 80 questions, 80 marks, 45 minutes (reasoning 40 in 25 min, numerical ability 40 in 20 min), sectional timing. Mains: 200 questions, 200 marks, 120 minutes (reasoning 40/50, general awareness 40/40, numerical ability 40/50, English or Hindi 40/40, computer knowledge 40/20), then interview. Last cycle's pattern; negative marking and cut-offs: confirm in the CRP RRB notice on ibps.in.",
+ "pattern": "Online exam (IBPS CRP RRBs XV notification, 01.09.2026). Preliminary: 2 objective tests, 80 questions, 80 marks, 45 minutes. Main: 5 objective tests, 200 questions, 200 marks, 120 minutes; only Main marks count for the interview shortlist and final merit. Then a Common Interview of 100 marks (Main and Interview weigh 80:20). A wrong answer costs one fourth (0.25) of that question's marks; a blank costs nothing. The notification gives the test names only, no topic-wise syllabus. Test versions for Telangana: English, Hindi, Telugu and Urdu; for Andhra Pradesh: English, Hindi and Telugu.",
  "papers": [
   {
-   "name": "Prelims",
+   "name": "Preliminary Examination (objective)",
    "sections": [
     {
      "name": "Reasoning",
      "questions": 40,
      "marks": 40,
      "topics": [
-      "Puzzles and seating arrangement",
-      "Coding-decoding, blood relations, direction sense",
-      "Syllogism, inequality, alphabet and number series",
-      "Statement-assumption, cause-effect"
+      "Reasoning (Preliminary Examination test 1): 40 questions, 40 marks, 25 minutes"
      ]
     },
     {
-     "name": "Numerical ability",
+     "name": "Quantitative Aptitude",
      "questions": 40,
      "marks": 40,
      "topics": [
-      "Simplification and approximation",
-      "Number series",
-      "Data interpretation (bar, line, pie, tables)",
-      "Percentage, ratio, average, profit and loss",
-      "Interest, time-work, time-distance, mensuration",
-      "Permutation, combination, probability"
+      "Quantitative Aptitude (Preliminary Examination test 2): 40 questions, 40 marks, 20 minutes"
      ]
     }
    ]
   },
   {
-   "name": "Mains",
+   "name": "Main Examination (objective)",
    "sections": [
     {
-     "name": "Reasoning (mains level)",
+     "name": "Reasoning",
      "questions": 40,
      "marks": 50,
      "topics": [
-      "Mixed and multi-variable puzzles",
-      "Input-output, data sufficiency"
+      "Reasoning (Main Examination test 1): 40 questions, 50 marks, 30 minutes"
      ]
     },
     {
-     "name": "Numerical ability (mains level)",
-     "questions": 40,
-     "marks": 50,
-     "topics": [
-      "Caselet and arithmetic DI",
-      "Quadratic equations, quantity comparison"
-     ]
-    },
-    {
-     "name": "General awareness",
-     "questions": 40,
-     "marks": 40,
-     "topics": [
-      "Banking awareness and RBI",
-      "Current affairs (last 6 months), schemes, awards",
-      "Static GK: currencies, capitals, national parks"
-     ]
-    },
-    {
-     "name": "English or Hindi language",
-     "questions": 40,
-     "marks": 40,
-     "topics": [
-      "Reading comprehension, cloze test",
-      "Error spotting, fill in the blanks, rearrangement",
-      "Vocabulary: synonyms, antonyms, idioms"
-     ]
-    },
-    {
-     "name": "Computer knowledge",
+     "name": "Computer Knowledge",
      "questions": 40,
      "marks": 20,
      "topics": [
-      "Computer fundamentals, input and output devices",
-      "MS Office, internet, networking",
-      "Security: virus, hacking, shortcut keys"
+      "Computer Knowledge (Main Examination test 2): 40 questions, 20 marks, 15 minutes"
+     ]
+    },
+    {
+     "name": "General Awareness",
+     "questions": 40,
+     "marks": 40,
+     "topics": [
+      "General Awareness (Main Examination test 3): 40 questions, 40 marks, 15 minutes"
+     ]
+    },
+    {
+     "name": "English Language or Hindi Language (opt either 4 a or 4 b)",
+     "questions": 40,
+     "marks": 40,
+     "topics": [
+      "English Language (Main Examination test 4 a, medium English): 40 questions, 40 marks, 30 minutes",
+      "Hindi Language (Main Examination test 4 b, medium Hindi): 40 questions, 40 marks, 30 minutes"
+     ]
+    },
+    {
+     "name": "Quantitative Aptitude",
+     "questions": 40,
+     "marks": 50,
+     "topics": [
+      "Quantitative Aptitude (Main Examination test 5): 40 questions, 50 marks, 30 minutes"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Interview (Officers only)",
+   "sections": [
+    {
+     "name": "Common Interview",
+     "marks": 100,
+     "topics": [
+      "Common Interview: 100 marks; minimum qualifying marks not less than 40% (35% for SC / ST / OBC / PwBD candidates)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Qualifications named in the notification (not tests)",
+   "sections": [
+    {
+     "name": "Proficiency in local language (essential qualification)",
+     "topics": [
+      "Proficiency in local language as prescribed by the participating RRB/s: studied the language of the State in standard VIII or above, or six months from the date of joining to acquire the proficiency"
+     ]
+    },
+    {
+     "name": "Working knowledge of Computer (desirable)",
+     "topics": [
+      "Working knowledge of Computer (desirable; this is not a test)"
      ]
     }
    ]
@@ -97,9 +111,9 @@
  ],
  "sources": [
   "https://www.ibps.in",
-  "https://www.makemyexam.in/ibps-rrb-2025-exam-pattern-and-syllabus-36080",
-  "https://edutap.in/rrb-po/pattern/",
-  "https://www.bankersadda.com/ibps-rrb-po-exam-analysis-2025-shift-1-22-november/"
+  "https://www.ibps.in/index.php/regional-rural-bank/",
+  "https://www.ibps.in/index.php/rural-bank-xv/",
+  "https://www.ibps.in/wp-content/uploads/CRP-RRBs-XV-notification_Revised.pdf"
  ],
- "checked": "2026-12-03"
+ "checked": "2026-12-05"
 }

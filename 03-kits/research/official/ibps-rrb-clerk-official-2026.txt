@@ -1,0 +1,529 @@
+Source: Institute of Banking Personnel Selection (IBPS), detailed Notification "CRP RRBs XV: Common Recruitment Process for Recruitment of Officers (Scale-I, II & III) and Office Assistants (Multipurpose) in Regional Rural Banks (RRBs)", signed Mumbai, Director, Date: 01.09.2026 (76 pages; IBPS gives its notifications no number other than the CRP number, XV): introduction (PDF page 2), clause B.VI qualifications for Office Assistants (Multipurpose) (pages 17-19), clause D "Online Examination Structure", E "Penalty for wrong answers", F "Cutoff score", G "Scores" (pages 20-24). Post covered by this file: Office Assistants (Multipurpose).
+URL: https://www.ibps.in/wp-content/uploads/CRP-RRBs-XV-notification_Revised.pdf
+Downloaded 2026-12-05 from www.ibps.in > CRP RRBs > CRP Regional Rural Banks XV (https://www.ibps.in/index.php/rural-bank-xv/), row "01 Sep 2026 Notification for Common Recruitment Process for CRP-RRB-XV".
+PDF sha256: ae98e1b38b87281940c6ecdfad643f5c73d2656ad7881751253e8730247e269e
+Latest check 2026-12-05: the IBPS listing https://www.ibps.in/index.php/regional-rural-bank/ shows CRP Regional Rural Banks XV as the newest (above XIV); one web search found no CRP RRBs XVI.
+Negative marking: stated. Clause E applies to Preliminary, Main and Single Level examinations: "one fourth or 0.25 of the marks assigned to that question will be deducted as penalty"; "If a question is left blank ... there will be no penalty for that question."
+Exam mode: stated. Clause D: "The structure of the Examinations which will be conducted online"; all tests are "(objective)". The word OMR does not appear in the notification.
+Syllabus: NOT stated. The word "syllabus" does not appear anywhere in the 76 pages. The notification gives the names of the tests, medium, number of questions, marks and duration only; there is no topic list for any test.
+Also read on 2026-12-05: the four CRP RRBs XV corrigenda on the same page (09.09.2026, 15.09.2026 and 25.09.2026 update vacancies in Annexure I; 21.09.2026 extends registration to 27.09.2026); each says all other terms of the Detailed Notification dated 01.09.2026 remain unchanged. The first-issued copy (https://www.ibps.in/wp-content/uploads/CRP-RRBs-XV-notification.pdf, sha256 105b0652fb7f2564adc452685248734e8546235b332b84c93f81acdb1b760508) differs from this "Revised" copy in one schedule line only (Main / Single examination "December, 2026/ February, 2027" became "December, 2026/ January, 2027"); clauses D to J are the same in both.
+Interview: none for this post. Introduction: "For Office Assistants (Multipurpose), the provisional allotment will be done on the basis of the candidate’s performance in the Online Main Examination"; clause J says "Applicable Only for Post of Officers - Scale I, II and III".
+Second document (after the last dashed line): IBPS "CRP RRBs - XV Information Handout, Online Preliminary Examination for Recruitment for the Post of Office Assistants (Multipurpose) in Regional Rural Banks", listed 28 Nov 2026 at https://www.ibps.in/index.php/information-handout-for-online-preliminary-exam-for-crp-rrbs-xv-office-assistant-multipurpose-english-28nov26/ ; file https://www.ibps.in/wp-content/uploads/RRBs-XV-Office-Assistant-PRE-IH-EN-2026.pdf ; PDF sha256: 5d1fcdced56915e5255e0de4ef21829715073cda6ae96c12012bea68a3b65a8f ; pages 1-5 (up to "General Instructions"). It adds: the two tests are "Separately timed", each question has five answers, and its sample questions "are only illustrative and not exhaustive". It has no syllabus either. The Main examination handout was not yet issued on 2026-12-05.
+Text below is pdftotext -layout output of those parts, unedited except for trailing spaces and blank lines; a dashed line marks where lines between two parts were left out.
+
+                                     CRP RRBs XV
+                          Common Recruitment Process for
+   Recruitment of Officers (Scale-I, II & III) and Office Assistants (Multipurpose) in
+                             Regional Rural Banks (RRBs)
+                             Official Website: www.ibps.in
+          In case of queries / complaints please log on to https://cgrs.ibps.in
+
+The online examinations for the upcoming Common Recruitment Process for RRBs (CRP RRBs XV)
+for recruitment of Group “A”- Officers (Scale-I, II & III) and Group “B”- Office Assistants
+(Multipurpose) will be conducted by the Institute of Banking Personnel Selection (IBPS) as per the
+tentative schedule provided below. The interviews for recruitment of Group “A”- Officers (Scale-I,
+II & III) under the same process will be coordinated by the Nodal Regional Rural Banks with the
+assistance of NABARD and IBPS in consultation with the appropriate authority and is tentatively
+scheduled in the month of January/ February 2027.
+----------------------------------------------------------------------------------------------------
+ Posts: Group “A”-Officers (Scale-I, II & III) & Group “B”-Office Assistants
+ (Multipurpose)
+ For the posts of Officers Scale I and Office Assistants (Multi-purpose) the examination will
+ be two tier i.e. the Online Examination will be held in two phases, Preliminary and Main
+ Examinations.
+ For the post of Office Assistants (Multipurpose), candidates who qualify in Online
+ Preliminary Examination and shortlisted will have to appear for Online Main Examination.
+ They will be provisionally allotted on the basis of the marks obtained by them in the Online
+ Main Examination and the actual vacancies reported by the RRB of the State/ UT applied for.
+ For the post of Officers Scale I, candidates who qualify in the Online Preliminary
+ Examination and shortlisted will have to appear for the Online Main Examination and
+ shortlisted candidates in the Online Main Examination will subsequently be called for a
+ Common Interview to be coordinated by the Nodal Regional Rural Banks with the assistance
+ of NABARD and IBPS in consultation with appropriate authority.
+ For the post of Officers Scale II (Generalist and Specialists) and Scale III, candidates will
+ appear for Single Online Examination and shortlisted candidates in the Single Online
+ Examination will subsequently be called for a Common Interview to be coordinated by the
+ Nodal Regional Rural Banks with the assistance of NABARD and IBPS in consultation with
+ appropriate authority.
+----------------------------------------------------------------------------------------------------
+This system of Common Recruitment Process (Online examination, Common Interview and
+Provisional Allotment in Regional Rural Banks) has the approval of the appropriate authorities.
+IBPS, an autonomous body, has received a mandate from the participating RRBs mentioned at
+Table A, to conduct the recruitment process as mentioned above, once a year. IBPS will make
+arrangements for conducting Online Preliminary Examination for Officers Scale I and Office
+Assistants (Multipurpose) and declare result of Online Preliminary Examination. IBPS will inform
+the shortlisted candidates about the Online Main Examination. There will be a Single Level
+Examination for Officers Scale II and Officers Scale III. IBPS will declare the results of the Main
+/ Single Examination and inform the shortlisted candidates about the interview in the case of
+Officers Scale I, II and III.
+
+Interviews will be coordinated by Nodal Regional Rural Banks with the assistance of NABARD
+and IBPS in consultation with appropriate authority. For Office Assistants (Multipurpose), the
+provisional allotment will be done on the basis of the candidate’s performance in the Online Main
+Examination and the actual vacancies reported by the RRBs. Prospective candidates will have to
+apply at official IBPS website www.ibps.in after carefully reading the notification regarding the
+process of examinations, interview (wherever applicable) and provisional allotment, eligibility
+criteria, online registration processes, payment of prescribed application fee/intimation charges,
+pattern of examination, issuance of call letters etc. and ensure that they fulfil the stipulated criteria
+and follow the prescribed processes.
+----------------------------------------------------------------------------------------------------
+VI. EDUCATIONAL QUALIFICATIONS & POST QUALIFICATION EXPERIENCE
+    (as on the last date of Online Registration i.e. 21.09.2026)
+
+          Post                   Essential Educational                        Post Qualification
+                                 Qualification                                Experience
+  Office Assistants      Bachelor’s degree in any discipline from a                ----
+  (Multipurpose)         recognized University or its equivalent
+                         (a) Proficiency in local language as
+                         prescribed by the participating RRB/s*
+                         (b) Desirable: Working knowledge of
+                         Computer.
+  Officer Scale-I        Bachelor’s degree in any discipline from a                 ----
+  (Assistant             recognized University or its equivalent
+  Manager)               Preference will be given to the candidates
+                         having degree in Agriculture,
+                         Horticulture, Forestry, Animal
+                         Husbandry, Veterinary Science,
+                         Agricultural Engineering, Pisciculture,
+
+                                      GO TO INDEX                                                   16
+
+                    Agricultural Marketing and Cooperation,
+                    Information Technology, Management,
+                    Law, Economics or Accountancy;
+                    Proficiency in local language as
+                    prescribed by the participating RRB/s*
+                    Desirable: Working knowledge of
+                    Computer.
+----------------------------------------------------------------------------------------------------
+     *Proficiency in local language – For recruitment of Officer Scale I & Office Assistants
+     (Multipurpose), proficiency in local language as specified below shall be an essential
+     qualification:
+                                    GO TO INDEX                                                 18
+
+         o Candidates who have already studied the language of the State in standard VIII or any
+           level above standard VIII in Government recognized Boards of Education/ School or
+           having any certificate to the effect for standard VIII or any level above standard VIII
+           would be considered proficient in that local language.
+         o Where the candidate does not meet the aforesaid requirement in local language at the
+           time of selection, he will be given a time of six months from the date of joining to
+           acquire the proficiency. This period can be extended by the Boards of RRBs within
+           the framework of the rules and provided that such extension should not be beyond
+           the probation period.
+----------------------------------------------------------------------------------------------------
+                      D.     ONLINE EXAMINATION STRUCTURE
+The structure of the Examinations which will be conducted online are as follows:
+                           Preliminary Examination (objective) **
+Office Assistants (Multipurpose)
+
+  Sr.    Name of Tests           Medium of        No. of Qs      Maximum           Duration
+  No.                            Exam                             Marks
+   1     Reasoning                     *              40            40            25 minutes
+   2     Numerical Ability             *              40            40            20 minutes
+         Total                                        80            80            45 minutes
+
+Officer Scale-I
+
+   Sr.   Name of Tests           Medium of        No. of Qs      Maximum           Duration
+   No.                           Exam                             Marks
+    1    Reasoning                     *              40            40            25 minutes
+    2    Quantitative                  *              40            40            20 minutes
+         Aptitude
+         Total                                        80             80           45 minutes
+
+** Candidates (for both posts) have to qualify in both the tests by securing minimum cut-
+off marks. Adequate number of candidates in each category, depending upon
+requirements, will be shortlisted for Online Main Examination.
+
+                                     GO TO INDEX                                               19
+
+                                  Main Examination (objective)
+
+Office Assistants (Multipurpose)
+
+    Sr.     Name of Tests            Medium of         No. of         Maximum           Duration
+   No.                               Exam             Questions        Marks
+    1       Reasoning                *                   40              50          30 minutes
+    2       Computer Knowledge       *                   40              20          15 minutes
+    3       General Awareness        *                   40              40          15 minutes
+   4 a•     English Language         English             40              40          30 minutes
+   4 b•     Hindi Language           Hindi               40              40          30 minutes
+    5       Numerical Ability        *                   40              50          30 minutes
+            Total                                       200             200          120 minutes
+
+Officer Scale-I
+
+  Sr.       Name of Tests              Medium of          No. of       Maximum          Duration
+  No.                                  Exam              Questions      Marks
+    1       Reasoning                  *                    40            50          30 minutes
+    2       Computer Knowledge         *                    40            20          15 minutes
+    3       General Awareness          *                    40            40          15 minutes
+   4 a•     English Language           English              40            40          30 minutes
+   4 b•     Hindi Language             Hindi                40            40          30 minutes
+    5       Quantitative Aptitude      *                    40            50          30 minutes
+            Total                                          200           200          120 minutes
+         Candidates can opt either 4 a or 4 b.
+
+At any point, IBPS reserves the right to modify the structure (including duration) of the test.
+Any change in the structure of the examination will be intimated through official IBPS website
+www.ibps.in. Other detailed information regarding the online examination will be given in
+Information Handout, on official IBPS website www.ibps.in which will be made available for
+the candidates to download along with the call letter.
+
+PLEASE NOTE:
+  For Office Scale-I and Office Assistants (Multipurpose):
+  Call letter for Preliminary Exam will not be collected at the examination venue. However, it will
+  be duly authenticated/stamped by the exam centre staff. Candidate will need to retain the call letter
+  (along with authenticated/ stamped copy of the ID proof) safely. Those candidates who are called
+  for Main Exam will be required to bring this call letter along with Main Exam call letter and other
+  requisite documents as per information provided in the “information handout” and call letter.
+  However, scribe form (wherever applicable) will be collected during the Preliminary Exam.
+  Candidates need to bring one additional photograph (same as pasted by the candidate on call letter)
+  along-with the call letter and other requisite documents as per information provided in the
+  “information handout” and call letter.
+  For Officers Scale II and III:
+  Candidates need to submit call letter with the ID proof copy duly stapled together after the
+  examination. Those candidates who avail the services of scribe should submit scribe form along
+  with the call letter and ID proof copy.
+
+                                      GO TO INDEX                                                  20
+
+  Candidates need to bring one additional photograph (same as pasted by the candidate on call letter)
+  along-with the call letter and other requisite documents as per information provided in the
+  “information handout” and call letter.
+
+  * List of Version of tests (Medium of examination) for CRP RRB XV for posts of Office
+  Assistants (Multipurpose) and Officer Scale I
+         Sr.      Name of State/UT        Version of tests (Medium of examination)
+         No.
+         1        Andhra Pradesh          English, Hindi and Telugu
+         2        Arunachal Pradesh       English and Hindi
+         3        Assam                   English, Hindi and Assamese
+         4        Bihar                   English and Hindi
+         5        Chhattisgarh            English and Hindi
+         6        Gujarat                 English, Hindi and Gujarati
+         7        Haryana                 English and Hindi
+         8        Himachal Pradesh        English and Hindi
+         9        Jammu & Kashmir         English, Hindi and Urdu
+         10       Jharkhand               English and Hindi
+         11       Karnataka               English, Hindi, Kannada and Konkani
+         12       Kerala                  English, Hindi and Malayalam
+         13       Madhya Pradesh          English and Hindi
+         14       Maharashtra             English, Hindi, Marathi and Konkani
+         15       Manipur                 English, Hindi and Manipuri
+         16       Meghalaya               English and Hindi
+         17       Mizoram                 English and Hindi
+         18       Nagaland                English and Hindi
+         19       Odisha                  English, Hindi and Odia
+         20                               English, Hindi, Tamil, Telugu and
+                  Puducherry
+                                          Malayalam
+         21       Punjab                  English, Hindi and Punjabi
+         22       Rajasthan               English and Hindi
+         23       Tamil Nadu              English, Hindi and Tamil
+         24       Telangana               English, Hindi, Telugu and Urdu
+         25       Tripura                 English, Hindi and Bengali
+         26       Uttar Pradesh           English, Hindi and Urdu
+         27       Uttarakhand             English and Hindi
+         28       West Bengal             English, Hindi and Bengali
+
+In case of discrepancy between English version and the translated version, English version will
+prevail.
+In the Online Application, candidates will be provided the option to select the Version of Tests
+(Medium of Examination) as applicable above. Candidates should be careful in exercising this
+option of Medium of Examination.
+
+                                     GO TO INDEX                                                 21
+
+Single level Examination (objective)
+
+Officer Scale-II (General Banking Officer)
+ Sr.   Name of the Tests                     Medium of       No. of   Maximu     Duration
+ No.                                         Exam             Qs.     m Marks
+  1    Reasoning                             Hindi/English    40        50       30 minutes
+  2    Computer Knowledge                    Hindi/English    40        20       15 minutes
+  3    Financial Awareness                   Hindi/English    40        40       15 minutes
+ 4a•   English Language                      English          40        40       30 minutes
+ 4b•   Hindi Language                        Hindi            40        40       30 minutes
+  5    Quantitative Aptitude & Data          Hindi/English    40        50       30 minutes
+       Interpretation
+       TOTAL                                                  200       200      120 minutes
+
+Officer Scale-II (Specialist Cadre)
+ Sr.   Name of the Tests                     Medium of        No. of Maximu        Duration
+ No.                                         Exam              Qs. m Marks
+  1    Professional Knowledge                Hindi/English     40      40        30 minutes
+  2    Reasoning                             Hindi/English     40      40        30 minutes
+  3    Financial Awareness                   Hindi/English     40      40        15 minutes
+ 4a•   English Language                      English           40      20        30 minutes
+ 4b•   Hindi Language                        Hindi             40      20        30 minutes
+  5    Computer Knowledge                    Hindi/English     40      20        15 minutes
+  6    Quantitative Aptitude & Data          Hindi/English     40      40        30 minutes
+       Interpretation
+       TOTAL                                                   240      200      150 minutes
+
+Officer Scale- III
+ Sr.   Name of the Tests                  Medium of          No. of   Maximum    Duration
+ No.                                      Exam                Qs.      Marks
+  1    Reasoning                          Hindi/English       40         50      30 minutes
+  2    Computer Knowledge                 Hindi/English       40         20      15 minutes
+  3    Financial Awareness                Hindi/English       40         40      15 minutes
+ 4a•   English Language                   English             40         40      30 minutes
+ 4b•   Hindi Language                     Hindi               40         40      30 minutes
+  5    Quantitative Aptitude & Data       Hindi/English       40         50      30 minutes
+       Interpretation
+       TOTAL                                                  200       200      120 minutes
+
+     Candidates can opt either 4 a or 4 b.
+At any point, IBPS reserves the right to modify the structure (including duration) of the test.
+Any change in the structure of the examination will be intimated through official IBPS website
+www.ibps.in. Other detailed information regarding the online examination will be given in
+Information Handout, on official IBPS website www.ibps.in which will be made available for
+the candidates to download along with the call letter.
+
+                                      GO TO INDEX                                           22
+
+E.       PENALTY FOR WRONG ANSWERS (APPLICABLE TO ALL – PRELIMINARY,
+                  MAIN AND SINGLE LEVEL EXAMINATIONS)
+
+ There will be penalty for wrong answers marked in the Objective Tests. For each question for
+ which a wrong answer has been given by the candidate one fourth or 0.25 of the marks assigned
+ to that question will be deducted as penalty to arrive at corrected score. If a question is left blank,
+ i.e. no answer is marked by the candidate; there will be no penalty for that question.
+
+                                    F.   CUTOFF SCORE
+ For Office Assistants (Multipurpose) – Each candidate will be required to obtain a minimum
+ score in each test of Online Main examination to be considered to be shortlisted for provisional
+ allotment. Depending on the number of vacancies available in each state, candidates will be
+ shortlisted for provisional allotment.
+
+ For Officers Scale I – Each candidate will be required to obtain a minimum score in each test
+ of Online Main Examination to be considered to be shortlisted for interview. Depending on the
+ number of vacancies available, adequate number of candidates in each category not exceeding
+ three times of the declared vacancies in each state shall be called for interview, subject to
+ availability. Prior to the completion of the interview process, scores obtained in the Online Main
+ Examination will not be shared with the candidates shortlisted for interview.
+ For Officers Scale II and III – Each candidate will be required to obtain a minimum score in
+ each test of Online Single Examination to be considered to be shortlisted for interview.
+ Depending on the number of vacancies available, adequate number of candidates in each
+ category not exceeding three times of the declared vacancies shall be called for interview, subject
+ to availability. Prior to the completion of the interview process, scores obtained in the Online
+ Main Examination will not be shared with the candidates shortlisted for interview.
+
+ Merely passing in individual tests may not be sufficient as candidates should also score sufficiently
+ high on Total score in order of merit to be called for Common Interview / Provisional Allotment.
+ Decision of IBPS in short-listing number of candidates for Common Interview / Provisional
+ Allotment shall be Final.
+
+G. SCORES OBTAINED IN THE ONLINE EXAMINATION (Preliminary / Main / Single)
+ The corrected scores obtained by each of the candidates in different sessions (if held) will be
+ normalized using equi-percentile method.
+ Scores upto two decimal points shall be taken for the purpose of calculation.
+ For the post of Office Assistants (Multipurpose) – Marks obtained only in the online main
+ examination will be considered for final merit listing.
+
+ For the post of Officers Scale I– Marks obtained only in the online main examination will be
+ considered for shortlisting for interview and final merit listing.
+
+ For the post of Officers Scale II (Generalist and Specialist) and Scale III – Marks obtained
+ in the single level online examination will be considered for shortlisting for interview and
+ final merit listing.
+----------------------------------------------------------------------------------------------------
+ Mumbai                                                                             Director
+
+ Date: 01.09.2026
+----------------------------------------------------------------------------------------------------
+         CRP RRBs - XV
+
+      INFORMATION HANDOUT
+
+ONLINE PRELIMINARY EXAMINATION FOR
+   RECRUITMENT FOR THE POST OF
+ OFFICE ASSISTANTS (MULTIPURPOSE)
+     IN REGIONAL RURAL BANKS
+
+                                                    INTRODUCTION
+
+This booklet contains details pertaining to various aspects of the Online Preliminary Examination you are going to take
+and important instructions about related matters. The answers will be indicated online, hence you should carefully
+read instructions regarding the method of indicating answers. You are advised to study this booklet carefully as it
+will help you in preparing for the examination.
+Before appearing for the examination you should strictly ensure yourself that you fulfill the eligibility criteria stipulated in
+the notification in all respects.
+Please note that since this is a competitive examination, mere passing is not adequate. You have to obtain a high rank
+in the order of merit to get eligibility for further selection process. You should, therefore, put in best efforts in the
+examination.
+The examination will comprise the following objective type multiple choice tests as stated below :
+                                                                                                Time allotted
+                                              Medium of         Number of      Maximum
+           Sr. No.    Name of the Test                                                           for each test
+                                             Examination        Questions       Marks
+                                                                                              (Separately timed)
+              1.      Reasoning                     *               40              40             25 minutes
+              2.      Numerical Ability             *               40              40             20 minutes
+                             Total                                  80              80            45 minutes
+
+          * List of Version of tests (Medium of examination)
+                   Sr. No.       Name of State/UT           Version of tests (Medium of examination)
+                      1       Andhra Pradesh               English, Hindi and Telugu
+                      2       Arunachal Pradesh            English and Hindi
+                      3       Assam                        English, Hindi and Assamese
+                      4       Bihar                        English and Hindi
+                      5       Chhattisgarh                 English and Hindi
+                      6       Gujarat                      English, Hindi and Gujarati
+                      7       Haryana                      English and Hindi
+                      8       Himachal Pradesh             English and Hindi
+                      9       Jammu & Kashmir              English, Hindi and Urdu
+                     10       Jharkhand                    English and Hindi
+                     11       Karnataka                    English, Hindi, Kannada and Konkani
+                     12       Kerala                       English, Hindi and Malayalam
+                     13       Madhya Pradesh               English and Hindi
+                     14       Maharashtra                  English, Hindi, Marathi and Konkani
+                     15       $ Manipur                    English, Hindi and Manipuri
+                     16       Meghalaya                    English and Hindi
+                     17       Mizoram                      English and Hindi
+                     18       Nagaland                     English and Hindi
+                     19       Odisha                       English, Hindi and Odia
+                     20       Puducherry                   English, Hindi, Tamil, Telugu and Malayalam
+                     21       Punjab                       English, Hindi and Punjabi
+                     22       Rajasthan                    English and Hindi
+                     23       Tamil Nadu                   English, Hindi and Tamil
+                     24       Telangana                    English, Hindi, Telugu and Urdu
+                     25       Tripura                      English, Hindi and Bengali
+                     26       Uttar Pradesh                English, Hindi and Urdu
+                     27       Uttarakhand                  English and Hindi
+                     28       West Bengal                  English, Hindi and Bengali
+
+$ No Vacancy for CRP RRBs XV.
+
+The version of tests will be English and language as applicable to the state (under which application is
+registered). The questions will appear in English and the selected language as applicable to the state.
+
+                                                               2
+
+In case of any discrepancy between the English and translated version/language, the translated version/
+language shall be deemed as reference and English version shall prevail.
+Candidates have to qualify in both the tests by securing minimum cut-off marks. Adequate number of
+candidates in each category, depending upon requirements, will be shortlisted for Online Main Examination.
+The time for the test is 45 minutes however you may have to be at the venue for approximately 110 minutes including
+the time required for entry, logging in, authentication/stamping, going through the instructions, exiting the lab etc. You
+can attempt any question at any point of time within the given duration in each test. Out of the five answers to a question
+only one will be the correct answer. You have to select the most appropriate answer and ‘mouse click’ that
+alternative which you feel is appropriate/correct. The alternative/ option that you have clicked on will be treated
+as your answer to that question. There will be penalty for wrong answers marked by you. For every wrong
+answer marked by you, 1/4 of the marks assigned to that question will be deducted as penalty.
+Please note that the types of questions in this handout are only illustrative and not exhaustive. In the actual
+examination you will find questions of a higher difficulty level on some or all of these types and also questions
+on the types not mentioned here.
+Some sample questions are given below.
+                                                     SAMPLE QUESTIONS
+                                                           REASONING
+
+Q.1.    If the letters in the word TOPS can be rearranged to form a meaningful word beginning with O, the last letter
+        of that word is your answer. If more than one such word can be formed, M is the answer and if no such word
+        can be formed, X is the answer.
+        (1) T                (2) P          (3) M            (4) S           (5) X
+Q.2.    The town of Paranda is located on Green lake. The town of Akram is West of Paranda. Tokhada is East of
+        Akram but West of Paranda. Kakran is East of Bopri but West of Tokhada and Akram. If they are all in the
+        same district, which town is the farthest West ?
+        (1) Paranda       (2) Kakran         (3) Akram     (4) Tokhada      (5) Bopri
+Q.3.    In a row of girls, if Seeta who is 10th from the left and Lina who is 9th from the right interchange their seats,
+        Seeta becomes 15th from the left. How many girls are there in the row ?
+        (1) 16          (2) 18        (3) 19         (4) 22         (5) Other than those given as options
+Q.4.    If the first and the second letters in the word ‘DEPRESSION’ were interchanged, also the third and the fourth
+        letters, the fifth and sixth letters and so on, which of the following would be the seventh letter from the right ?
+        (1) R            (2) O           (3) S        (4) I          (5) Other than those given as options
+Q.5.    Madhav ranks seventeenth in a class of thirty-one. What is his rank from the last ?
+        (1) 13         (2) 14            (3) 15             (4) 16             (5) 17
+
+                                                     NUMERICAL ABILITY
+
+Q.1.    If the profit made by selling a pen for Rs.10 is as much as its cost, what is the cost price of the pen ?
+        (1) Rs.3/-     (2) Rs.5/-    (3) Rs.10    (4) Rs.20/- (5) Other than those given as options
+Q.2.    Which of the following can be exact multiple of 4 ?
+        (1) 27114      (2) 58204     (3) 48402      (4) 32286           (5) Other than those given as options
+Q.3-5. Directions : In each of the following questions one number is missing. The place where the number is missing
+       is shown by a question mark (?). You have to find out which one of the answers shown against 1, 2, 3 and 4 can
+       replace the question mark. If none of these four can replace the question mark, you will indicate (5) i.e. ‘Other
+       than those given as options’ as your answer.
+
+Q.3.    0.7 x 0.5 = ?
+        (1) 35             (2) 0.35         (3) 0.0035      (4) 0.035   (5) Other than those given as options
+
+Q.4.    (27 + 498) ÷ 25 = ?
+        (1) 17       (2) 25                 (3) 21          (4) 12      (5) Other than those given as options
+
+       24         13       5
+Q.5.         ×         ×       = ?
+       65         56       7
+             3                        15                   3                  15
+       (1)                      (2)                  (3)                (4)        (5) Other than those given as options
+             49                       245                  77                 56
+
+                                                                  3
+
+                             DETAILS OF THE ONLINE EXAMINATION PATTERN
+
+1.    A login screen will be displayed to the candidate. The candidate has to log in using his/her User ID and Password
+      which is provided on the Call Letter.
+2.    Total duration of examination is 45 minutes. [20 minutes compensatory time for every 60 minutes (1 hour) of the
+      examination time for candidates with disability eligible for compensatory time.]
+3.    The clock will be set at the server. The countdown timer in the top right corner of screen will display the remaining
+      time available for you to complete the examination. When the timer reaches zero, the examination will end by
+      itself. You will not be required to end or submit your examination.
+4.    The version of tests will be English and language as applicable to the state (under which application is
+      registered). The questions will appear in English and the selected language as applicable to the state.
+5.    The Question Palette displayed on the right side of screen will show the status of each question using one of the
+      following symbols :
+
+      The Marked for Review status for a question simply indicates that you would like to look at that question again. If
+      a question is answered and Marked for Review, your answer for that question will be considered in the evaluation.
+6.    You can click on the “>” arrow which appears to the left of question palette to collapse the question palette thereby
+      maximizing the question window. To view the question palette again, you can click on “<“ which appears on the
+      right side of question window.
+7.    You can click on your “Profile” image on top right corner of your screen to change the language during the exam
+      for entire question paper. On clicking of Profile image you will get a drop-down to change the question content to
+      the desired language.
+8.    You can click on        to navigate to the bottom and         to navigate to the top of the question area, without
+      scrolling.
+Navigating to a Question:
+9.    To answer a question, do the following:
+      a. Click on the question number in the Question Palette at the right of your screen to go to that numbered
+          question directly. Note that using this option does NOT save your answer to the current question.
+      b. Click on Save & Next to save your answer for the current question and then go to the next question.
+      c. Click on Mark for Review & Next to save your answer for the current question, mark it for review, and then
+          go to the next question.
+
+Answering a Question :
+10.   Procedure for answering a multiple choice type question:
+      a. To select your answer, click on the button of one of the options
+      b. To deselect your chosen answer, click on the button of the chosen option again or click on the Clear
+           Response button
+      c. To change your chosen answer, click on the button of another option
+      d. To save your answer, you MUST click on the Save & Next button
+      e. To mark the question for review, click on the Mark for Review & Next button. If an answer is selected for a
+           question that is Marked for Review, that answer will be considered in the evaluation.
+11.   To change your answer to a question that has already been answered, first select that question for answering
+      and then follow the procedure for answering that type of question.
+12.   Note that ONLY Questions for which answers are saved or marked for review after answering will be considered
+      for evaluation.
+Navigating through sections:
+
+                                                            4
+
+13. Sections in this question paper are displayed on the top bar of the screen. Questions in a section can be viewed
+    by clicking on the section name. The section you are currently viewing is highlighted.
+14. You can shuffle between questions of a particular test as per your convenience only during the time stipulated for
+    each test.
+15. Candidate can view the corresponding section summary as part of the legend that appears in every section above
+    the question palette.
+Submitting the exam:
+
+16.    After the expiry of time the candidates will not be able to attempt any question or check their answers. On
+       completion of test time, answers of the candidates would be saved automatically by the computer system even if
+       they have not clicked the “Submit” button.
+17.    Please note :
+       a) Candidates will not be allowed to “finally submit” unless they have exhausted the actual test time of the
+           examination.
+       b) Under no circumstances should a candidate click on any of the ‘keyboard keys’ during the test once the exam
+           starts as this will lock the exam.

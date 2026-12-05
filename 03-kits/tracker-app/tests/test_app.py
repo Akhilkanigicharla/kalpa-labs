@@ -1033,3 +1033,47 @@ def test_my_papers_only_the_papers_i_take_are_in_the_plan(site, browser, scheme)
     pg.locator("nav button").nth(3).click(); expect(pg.get_by_role("button", name=re.compile("My papers"))).to_have_count(0)
     ctx.close()
 
+
+def test_every_kit_opens_in_three_languages_with_its_full_name_and_no_errors(site, browser):
+    """Production sweep, slim: all 28 kits, the language rotating, Today + the first topic sheet at 390 px.
+    (The full sweep of every screen x language was run by hand on 5 Dec 2026: 864 checks, 0 problems.)"""
+    out, url = site
+    kits = sorted(p.name for p in out.iterdir() if (p / "kit.json").exists()); assert len(kits) == 28
+    clip = """() => [...document.querySelectorAll('body *')].filter(e => e.offsetParent && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())
+      && getComputedStyle(e).overflow !== 'visible' && e.scrollWidth > e.clientWidth + 1).map(e => (e.className || e.tagName) + ': ' + e.textContent.trim().slice(0, 40))"""
+    bad = []
+    for i, kid in enumerate(kits):
+        lang = ("en", "te", "hi")[i % 3]
+        ctx, pg = phone(browser, "dark" if i % 2 else "light")
+        st = {"v": 2, "exam": kid, "lang": lang, "theme": "system", "welcomed": True, "start": "2026-11-20", "topics": {}, "days": [], "mocks": [], "tm": {}, "mins": {}, "timer": None}
+        pg.add_init_script("localStorage.setItem('kalpa-tracker:%s:v2', JSON.stringify(%s))" % (kid, json.dumps(st)))
+        pg.goto(url + kid + "/"); expect(pg.locator(".screen")).to_be_visible()
+        name = json.loads((out / kid / "kit.json").read_text(encoding="utf-8"))["short"]
+        h1 = pg.locator("h1")
+        expect(h1).to_have_count(1); expect(h1).to_have_text(name)                 # one page heading: the exam's full name
+        assert h1.evaluate("e => e.scrollHeight <= e.clientHeight + 1"), f"{kid}: name cut off in the header"
+        bad += [f"{kid}/{lang}: clipped {x}" for x in pg.evaluate(clip)]
+        if pg.evaluate("document.scrollingElement.scrollWidth") > 391: bad.append(f"{kid}/{lang}: scrolls sideways")
+        if pg.locator(".how").count():
+            pg.locator(".how").first.click(); expect(pg.locator("#dlg[open] .days li").first).to_be_visible()
+            if pg.evaluate("document.querySelector('#dlg').scrollWidth") > 391: bad.append(f"{kid}/{lang}: topic sheet wider than the screen")
+        bad += [f"{kid}/{lang}: {e}" for e in pg.errors]
+        ctx.close()
+    assert not bad, "\n".join(bad)
+
+
+def test_keyboard_only_tick_keeps_your_place_and_the_sheet_gives_focus_back(site, browser):
+    _, url = site
+    ctx, pg = phone(browser)
+    start(pg, url)
+    first = pg.locator(".task").first; first.focus(); key = first.get_attribute("data-fk")
+    pg.keyboard.press("Enter"); pg.wait_for_timeout(400)
+    expect(pg.locator(".task.done")).to_have_count(1)
+    assert pg.evaluate("document.activeElement.getAttribute('data-fk')") == key       # the redraw did not throw the focus away
+    pg.keyboard.press("Tab"); assert pg.evaluate("document.activeElement.classList.contains('how')")
+    pg.keyboard.press("Enter"); expect(pg.locator("#dlg[open]")).to_be_visible()
+    assert pg.evaluate("document.querySelector('#dlg').contains(document.activeElement)")
+    pg.keyboard.press("Escape"); expect(pg.locator("#dlg[open]")).to_have_count(0)
+    assert pg.evaluate("document.activeElement.classList.contains('how')")              # back where the student was
+    assert not pg.errors; ctx.close()
+

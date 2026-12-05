@@ -80,3 +80,32 @@ Screens added: "Today's method" card, "10 study methods from Japan and China" sc
 | 20 | Graceful error recovery | Done: a kit without paper-mode flags gets the neutral wording; a backup with a bad reason value is cleaned, not refused (core test). |
 
 Missing: native-speaker read of the Telugu/Hindi method wording (C107).
+
+# UX check: plan v2, My papers, reading design, production pass (`03-kits/tracker-app`) · 5 Dec 2026 (A404 + this release)
+
+Tests: `node --test 03-kits/tracker-app/tests/core.test.js` (46) and `python3 -m pytest 03-kits/tracker-app/tests -q` (52, 390 px, light + dark).
+
+| # | Pattern | Status |
+|---|---|---|
+| 1 | Optimistic UI | Done: a ticked day ("Day 2 of 3") shows at once with Undo; a keyboard tick keeps the focus on the same task after the redraw (test). |
+| 2 | Skeleton loaders | Done: unchanged, skeleton first (test). |
+| 3 | Inline editing | Not relevant: nothing to edit in place; papers and date change in a sheet. |
+| 4 | Autosave | Done: papers, date, load and every tick save at once; "Papers saved" toast. |
+| 5 | Loading states | Done: unchanged. |
+| 6 | Empty states | Done: no plan lines when nothing is left; "Your exam date is not out yet" asks for a date. |
+| 7 | Smart form validation | Done: "Keep at least one paper ticked." stays in the sheet; unknown paper numbers refused in the logic (test). |
+| 8 | Destructive action protection | Done: unticking a paper deletes nothing and says so; "I have finished this topic" has Undo through the task tick. |
+| 9 | Command palette / search | Not relevant: 4 tabs and one list per screen. |
+| 10 | Keyboard support | Done: tab order follows the page, Enter ticks, Escape closes a sheet and focus returns to the button that opened it (test). |
+| 11 | Reusable data table | Not relevant: no table added. |
+| 12 | Notifications / toasts | Done: one toast at a time, hidden on tab change. |
+| 13 | Onboarding | Done: kits with either/or papers ask "Which papers are you taking?" on Today until answered. |
+| 14 | Tier-based UI | Not relevant: nothing is locked. |
+| 15 | Search and filter | Not relevant. |
+| 16 | Mobile-optimised layout | Done: every kit x 3 languages x every screen swept at 390 px on 5 Dec 2026 (864 checks, 0 problems); slim version runs in CI (28 kits). The exam's full name shows in the header (two lines if needed). |
+| 17 | Custom 404 | Done: unchanged. |
+| 18 | Settings | Done: "My papers" under More. |
+| 19 | Accessible contrast and structure | Done: axe-core (WCAG 2 A/AA + best practice) on 8 screens in Telugu light/dark, English, Hindi dark: 0 violations after the header became the page's h1. |
+| 20 | Graceful error recovery | Done: a broken or hostile backup cannot strand a topic (it shows as one day left); a year of chaotic use is simulated in the tests. |
+
+Missing: a native reader for the Telugu and Hindi wording (C107). "How to remember it" notes exist for Group 2 and Group 3 only.

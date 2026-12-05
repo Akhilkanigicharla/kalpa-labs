@@ -81,10 +81,11 @@
   //  - Exam date known and time to spare: each new topic gets `depth` days (cap 5) instead of the plan running dry.
   //  - No date: the load pace. `finish` is the day the first round ends if the pace is kept ('' when it cannot fit).
   function plan(kit, state, today) {
-    var fresh_ = 0, open = 0, owed = 0;
+    var fresh_ = 0, open = 0, owed = 0, used = 0;                  // used = sittings already done today
     kit.topics.forEach(function (t) {
       var x = topicState(state, t.id);
-      if (x.s === 0) fresh_++; else if (isOpen(x)) { open++; owed += openQ(x) - openK(x); }
+      if (x.s === 0) fresh_++; else if (isOpen(x)) { open++; owed += openQ(x) - openK(x); if (x.kd === today) used++; }
+      else if (x.d === today && x.r === 0) used++;
     });
     var m = loadBase(kit, state.load), c = countdown(kit, today, state.target);
     var out = { left: fresh_ + open, days: c ? c.days : null, date: c ? c.date : '', load: m, perDay: Math.min(m, MAX_PER_DAY), depth: 1, tight: false, unfit: 0, finish: '', sittings: fresh_ + owed };
@@ -95,8 +96,9 @@
         if (fresh_ + open > m * D) { out.tight = true; out.perDay = Math.min(Math.ceil((fresh_ + open) / D), MAX_PER_DAY); }
         out.sittings = fresh_ + open;
         out.unfit = Math.max(0, out.sittings - MAX_PER_DAY * c.days);
-      } else if (fresh_) {
-        out.depth = Math.max(1, Math.min(DEPTH_MAX, Math.floor((m * D - owed) / fresh_)));
+      } else if (fresh_) {                                         // extra days per topic come only out of the days before the last 14, never out of them
+        var Ds = Math.max(0, c.days - BUFFER);                    // a topic gets one sitting a day, so it cannot have more days than are left
+        out.depth = Math.max(1, Math.min(DEPTH_MAX, Ds, Math.floor((m * Ds - used - owed) / fresh_)));
         out.sittings = owed + fresh_ * out.depth;
       }
     }

@@ -207,7 +207,7 @@
         h('span', { text: x.topic.part ? partLabel(x.topic) : name(kit.subjects[x.topic.sub]) })];
       if (x.kind === 'revise' && x.done) meta[0].textContent = t('tag_rev', { a: KT.topicState(S, x.topic.id).r, b: kit.plan.revision.length });
       if (x.late > 0 && !x.done) meta.push(h('span', { class: 'late', text: t('tag_late', { n: x.late }) }));
-      var b = h('button', { type: 'button', class: 'task' + (x.done ? ' done' : ''), 'aria-pressed': x.done ? 'true' : 'false',
+      var b = h('button', { type: 'button', class: 'task' + (x.done ? ' done' : ''), 'aria-pressed': x.done ? 'true' : 'false', 'data-fk': x.kind + ':' + x.topic.id,
         on: { click: function () { tap(x, b); } } }, [h('span', { class: 'tick' }, [svg('check')]), h('span', { class: 'tb' }, [h('span', { class: 'tn', text: name(x.topic) }), h('span', { class: 'tm' }, meta)])]);
       list.appendChild(h('li', { class: 'trow' }, [b, h('button', { type: 'button', class: 'icon-btn how', 'aria-label': t('g_btn') + ': ' + name(x.topic),
         on: { click: function () { topicGuide(x.topic, x); } } }, [svg('book'), h('span', { text: t('g_short') })])]));
@@ -399,7 +399,12 @@
         save(); render();
       });
     }
-    setTimeout(render, 260);
+    var kept = document.activeElement === btn ? btn.getAttribute('data-fk') : '';   // keyboard users: the list is redrawn, keep their place
+    setTimeout(function () {
+      render();
+      var again = kept && [].filter.call(app.querySelectorAll('.task'), function (e) { return e.getAttribute('data-fk') === kept; })[0];
+      if (again) again.focus({ preventScroll: true });
+    }, 260);
   }
 
   // ---------- Progress: rings per subject, open one to change a topic ----------

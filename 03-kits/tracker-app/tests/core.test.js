@@ -516,3 +516,42 @@ test('day roles: every day with a topic has a job, in the same order, for 1 to 5
   assert.deepEqual(KT.dayRoles(5), ['try', 'aloud', 'solve', 'fix', 'timed']);
   for (const bad of [0, -3, 99, 2.5, '3', null, undefined, {}]) assert.equal(KT.dayRoles(bad).length, bad === 99 ? 5 : 1, String(bad));
 });
+
+test('plan: extra days per topic never push the first round into the last 14 days', () => {
+  for (const [n, days, load] of [[120, 100, 'normal'], [593, 400, 'normal'], [60, 200, 'light'], [106, 300, 'intense']]) {
+    const k = big(n), s = KT.fresh(k, '2026-12-05'); s.load = load; s.target = KT.addDays('2026-12-05', days);
+    let first = 0;
+    for (let i = 0; i < days && !first; i++) {
+      const d = KT.addDays('2026-12-05', i);
+      KT.today(k, s, d).tasks.forEach(x => { if (x.kind === 'learn') KT.study(k, s, x.topic.id, d); else KT.revise(k, s, x.topic.id, d); });
+      if (KT.plan(k, s, d).left === 0) first = i + 1;
+    }
+    assert.ok(first > 0 && first <= days - 14, `${n} topics, ${days} days, ${load}: first round ended on day ${first}`);
+  }
+});
+
+test('a chaotic year: skipped days, undo, changed dates, loads, papers and backups never break the plan', () => {
+  const k = { ...big(90), papers: [{ en: 'P1' }, { en: 'P2' }, { en: 'P3' }], subjects: [{ en: 'A', p: 0 }, { en: 'B', p: 1 }, { en: 'C', p: 2 }] };
+  k.topics = k.topics.map((t, i) => ({ ...t, sub: i % 3 }));
+  for (let seed = 1; seed <= 6; seed++) {
+    let x = seed * 7919; const r = () => (x = (x * 1664525 + 1013904223) % 4294967296) / 4294967296;
+    let s = KT.fresh(k, '2026-12-05'); s.welcomed = true;
+    for (let i = 0; i < 200; i++) {
+      const d = KT.addDays('2026-12-05', i), mine = KT.scope(k, s.skip, s.skipSub), t = KT.today(mine, s, d), p = KT.plan(mine, s, d);
+      const ids = t.tasks.map(q => q.topic.id);
+      assert.equal(new Set(ids).size, ids.length, `seed ${seed} day ${i}: a topic appears twice`);
+      assert.ok(t.later >= 0 && p.left >= 0 && p.unfit >= 0 && p.depth >= 1 && p.depth <= 5 && p.perDay >= 0 && p.perDay <= 10, `seed ${seed} day ${i}: ${JSON.stringify(p)}`);
+      assert.ok(!p.finish || p.finish >= d); assert.ok(t.tasks.every(q => q.kind !== 'learn' || q.done || (q.sit >= 1 && q.sit <= q.of)));
+      for (const q of t.tasks) {
+        if (q.done || r() < 0.3) continue;
+        if (q.kind === 'learn') KT.study(mine, s, q.topic.id, d); else KT.revise(k, s, q.topic.id, d);
+        if (r() < 0.1) KT.undo(s, q.topic.id, q.kind, d);
+      }
+      if (r() < 0.06) s.load = ['light', 'normal', 'intense'][Math.floor(r() * 3)];
+      if (r() < 0.05) s.target = r() < 0.3 ? '' : KT.addDays(d, Math.floor(r() * 120));
+      if (r() < 0.04) s.skip = KT.checkSkip([Math.floor(r() * 3)], k);
+      if (r() < 0.03) KT.setStatus(s, k.topics[Math.floor(r() * 90)].id, Math.floor(r() * 4), d);
+      if (r() < 0.05) { const back = KT.importState(KT.exportState(s), k); assert.ok(back.state, 'backup loads'); s = back.state; }
+    }
+  }
+});

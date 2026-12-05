@@ -135,7 +135,7 @@ def kit_page(d, base):
 <h1>{_h(d['short'])} exam kit</h1><p>{_h(d['name'])}{(' · <span lang=te>' + _h(d['name_te']) + '</span>') if te and d.get('name_te') else ''}</p>
 <p class="once">One payment, no expiry</p>{t('once')}</div></header><div class="vine" aria-hidden="true"></div>
 <main class="wrap">
-<p>Mock-test passes stop working when they expire. This kit is yours for good: a plan, a tracker and date alerts for {_h(d['short'])}, built from the official syllabus ({n} topics).</p>
+<p>Mock-test passes stop working when they expire. This kit is yours for good: a plan, a tracker and date alerts for {_h(d['short'])}, {'built from the official syllabus' if d['id'] in CFG.get('official_checked', []) else 'with a syllabus list that is being re-checked against the official notice'} ({n} topics).</p>
 <h2>What you get</h2><ul class="ticks">
 <li><b>Study planner:</b> a daily plan of {d['plan']['topics_per_day']} topics, with revisions on days {', '.join(map(str, d['plan']['revision_days']))}, in your phone calendar.{t('plan')}</li>
 <li><b>Tracker:</b> a Google Sheet copy plus a phone page; tick topics and see % done per subject.{t('track')}</li>

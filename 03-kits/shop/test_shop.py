@@ -116,3 +116,11 @@ def test_tap_sweep_390_light_and_dark(site):
     finally:
         srv.shutdown()
     assert not bad, bad[:8]
+
+
+def test_only_checked_kits_claim_the_official_syllabus(site):
+    out, _ = site
+    for kid in ("tgpsc-group2", "tgpsc-group3", "gate-2027-cs", "ssc-cgl", "rrb-ntpc"):
+        html = (out / kid / "index.html").read_text(encoding="utf-8")
+        checked = kid in S.CFG.get("official_checked", [])
+        assert ("built from the official syllabus" in html) == checked and ("being re-checked against the official notice" in html) == (not checked), kid

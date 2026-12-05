@@ -63,6 +63,7 @@ All artifacts are listed at https://claude.ai/code/artifacts
 - **Kalpa Ledger** Google Sheet (C06, business Google account): https://docs.google.com/spreadsheets/d/1a4Fb2HBcezo3uMSX_9rXRwsxBEQMc3dTkE_8jrjh3hM/edit
 - Accounts (Akhil, 24 Oct): Kalpa Labs business items live in the separate business Gmail; the dev tools (GitHub, n8n, Supabase, Meta, HF) are on his personal Gmail.
 
+- **Kalpa exam kit shop** (03-kits/shop, Netlify site `kalpa-kits`, id 411a80dc): https://kalpa-kits.netlify.app (deployed 5 Dec 2026 on Akhil's "go kits shop"; **returns 401 until Akhil turns off "Visitor access: team login" for this site in Netlify**; custom address kits.kalpalabs.dpdns.org needs his DNS record; buy buttons say "opens soon" until the Razorpay links are in `03-kits/shop/shop.json`).
 - **Kalpa Labs company site** (00-hq/site, Netlify site 187b4397): https://kalpalabs.dpdns.org (free DigitalPlat domain, primary since 29 Oct; www redirects; HTTPS live 29 Oct) and https://kalpa-labs.netlify.app (renamed from inquisitive-llama-a4a459 on 24 Oct 2026, Akhil: "rename it"). Live = 18 Oct version; 22 Oct Kalpavruksha version waits for "go".
 
 - **BotBhai language review** Google Sheet (C46, business Gmail): https://docs.google.com/spreadsheets/d/1e93kPkw7YkwWROftY8J-w_Yf5sfewdgdkBWBhXkxQTw/edit

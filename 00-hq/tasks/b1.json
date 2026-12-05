@@ -809,12 +809,11 @@
   "details": "For an interactive figure on the BotBhai page showing an appointment book whose slot locks when a customer books on WhatsApp: write 8 short labels (max 5 words each) for the steps (customer asks, bot shows free slots, customer picks, slot locks, owner sees it, reminder sent, customer arrives, review asked) and a 1-sentence caption, in English and Telugu script. Plain words a salon owner uses.",
   "min_items": 9,
   "tries": 1,
-  "status": "todo",
+  "status": "review",
   "priority": "P2",
   "created": "2026-12-04T16:30:00Z",
-  "updated": "2026-12-05T11:37:33Z",
-  "output": "00-hq/knowledge/K221.md",
-  "vigil_notes": "FIX: incomplete, 8 of 9 required items. Write all 9, numbered 1 to 9."
+  "updated": "2026-12-05T11:39:51Z",
+  "output": "00-hq/knowledge/K221.md"
  },
  {
   "id": "K223",
@@ -827,12 +826,13 @@
   "context_chars": 4000,
   "details": "Text for an A4 counter poster for a BotBhai Starter customer (salon or gym): headline, one line 'scan to chat with us on WhatsApp', 3 short things the customer can ask (book, timings, prices), and a privacy line 'we reply only to messages you send'. Write each in English, Telugu script, Hindi script, Tenglish and Hinglish. Max 12 words per line. No offers or prices.",
   "min_items": 5,
-  "tries": 0,
+  "tries": 1,
   "status": "todo",
   "priority": "P2",
   "created": "2026-12-05T00:00:00Z",
-  "updated": "2026-12-05T00:00:00Z",
-  "output": "00-hq/knowledge/K223.md"
+  "updated": "2026-12-05T11:41:09Z",
+  "output": "00-hq/knowledge/K223.md",
+  "vigil_notes": "FIX: incomplete, 0 of 5 required items. Write all 5, numbered 1 to 5."
  },
  {
   "id": "K226",

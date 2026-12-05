@@ -333,7 +333,7 @@
  {
   "priority": "P2",
   "context_chars": 8000,
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-11-28T03:20:00Z",
   "id": "K197",
   "owner": "Lifeboat",
@@ -345,9 +345,9 @@
    "00-hq/tools/eng_check.py"
   ],
   "output": "00-hq/knowledge/K197.md",
-  "updated": "2026-12-05T09:46:36Z",
-  "tries": 2,
-  "vigil_notes": "FIX:\n- Drop invented “read 2024‑06‑01” dates; never invent dates.\n- Drop invented limits (300 deploys/month, 100 GB bandwidth, 200 headers per page) or mark UNVERIFIED.\n- Mark Cloudflare Pages claims UNVERIFIED; not present in repo files.\n- Remove external blog/community “second sources”; not in repo files.\n- Keep only repo-verified facts: Netlify [[headers]] in netlify.toml or public/_headers; GitHub Pages supports only <meta http-equiv>, no real HTTP headers."
+  "updated": "2026-12-05T10:00:37Z",
+  "tries": 3,
+  "vigil_notes": "FIX: incomplete, 0 of 3 required items. Write all 3, numbered 1 to 3."
  },
  {
   "id": "K209",
@@ -364,7 +364,10 @@
   "status": "todo",
   "priority": "P2",
   "created": "2026-12-03T14:50:00Z",
-  "output": "00-hq/knowledge/K209.md"
+  "output": "00-hq/knowledge/K209.md",
+  "updated": "2026-12-05T10:01:57Z",
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Row 11 (fazier.com) and Row 12 (tinylaunch.io) are invented sites; remove them to avoid hallucinated facts.\n- Specific character limits (e.g., \"max 500 chars\", \"≤ 200 chars\") and specific field lists for external sites are not in the repo files; mark these details as UNVERIFIED or remove specific numbers.\n- Claims about specific submission rules (e.g., \"Must be a *new* product\", \"no duplicate posts\") for external sites are not in the repo files; mark as UNVERIFIED.\n- The draft claims fields are \"shown on the public submission page\" which implies verification not present in the provided repo files; clarify these are general assumptions or mark UNVERIFIED.\n- Ensure the \"1-sentence listing text\" column explicitly states it is UNVERIFIED because `04-extensions/store/listing.md` is not in the provided repo files."
  },
  {
   "id": "K222",

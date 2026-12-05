@@ -906,12 +906,13 @@
   ],
   "details": "Translate the 5 owner-report lines built by monthlyRoi() and the weekly line from weeklyCostLine() in 01-botbhai/botbhai/core/costmeter.js into Telugu script, Hindi script, Tenglish and Hinglish. Keep {placeholders} for numbers and the business name, keep the ₹ sign and the words \"before GST\" meaning. Plain words a salon or gym owner uses. Output a table: line key | English | Telugu | Hindi | Tenglish | Hinglish.",
   "min_items": 6,
-  "tries": 0,
+  "tries": 1,
   "status": "todo",
   "priority": "P2",
   "created": "2026-12-05T22:45:00Z",
-  "updated": "2026-12-05T22:45:00Z",
-  "output": "00-hq/knowledge/K238.md"
+  "updated": "2026-12-05T22:48:15Z",
+  "output": "00-hq/knowledge/K238.md",
+  "vigil_notes": "FIX: incomplete, 0 of 6 required items. Write all 6, numbered 1 to 6."
  },
  {
   "id": "K239",
@@ -924,11 +925,12 @@
   ],
   "details": "Fact-check the RATES block in 01-botbhai/botbhai/core/costmeter.js against Meta pricing (developers.facebook.com/docs/whatsapp/pricing) and one independent source: India INR list rates per category, that service messages are charged after 1,000 free per business number per month since 1 Oct 2026, that utility templates inside the customer service window are charged since 1 Oct 2026, and any INR rate change announced for 1 Jan 2027. One row per fact: fact | value | source 1 | source 2 | verdict (MATCH / DIFFERENT / UNVERIFIED).",
   "min_items": 5,
-  "tries": 0,
+  "tries": 1,
   "status": "todo",
   "priority": "P2",
   "created": "2026-12-05T22:45:00Z",
-  "updated": "2026-12-05T22:45:00Z",
-  "output": "00-hq/knowledge/K239.md"
+  "updated": "2026-12-05T22:49:04Z",
+  "output": "00-hq/knowledge/K239.md",
+  "vigil_notes": "FIX: incomplete, 0 of 5 required items. Write all 5, numbered 1 to 5."
  }
 ]

@@ -62,4 +62,6 @@ jobs:
         with: { name: p1-langfuse-demo, path: "/tmp/usage.csv\n/tmp/p1-report.md", retention-days: 7, if-no-files-found: ignore }
       - name: Stop demo Langfuse
         if: always()
-        run: cd /tmp/lf && docker compose down -v || true
+        run: |
+          cd /tmp/lf || exit 0
+          docker compose down -v || true

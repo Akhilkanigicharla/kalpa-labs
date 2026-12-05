@@ -113,6 +113,11 @@ def run_py(name):
     return res
 
 
+def blank_without_noopener(html):
+    """True if any tag has target="_blank" but no rel containing noopener (rel may come before or after target)."""
+    return any('target="_blank"' in t and not re.search(r'rel="[^"]*noopener', t) for t in re.findall(r"<[a-zA-Z][^>]*>", html))
+
+
 def run(name):
     if name in PY:
         return run_py(name)
@@ -146,7 +151,7 @@ def run(name):
         spa = re.search(r'from = "/\*"\s*\n\s*to = "/index\.html"\s*\n\s*status = 200', conf)
         has404 = bool(spa) or any(p.name.startswith("404") for p in pages) or (ROOT / web / "404.html").exists() or (ROOT / web / "pages/404.astro").exists()
         add("Custom 404 page", has404, "single-page app: unknown paths open the app" if spa else "" if has404 else "add a 404 page")
-    blank = [p.name for p in pages if re.search(r'target="_blank"(?![^>]*rel="[^"]*noopener)', p.read_text(encoding="utf-8", errors="ignore"))]
+    blank = [p.name for p in pages if blank_without_noopener(p.read_text(encoding="utf-8", errors="ignore"))]
     add("target=_blank has rel=noopener", not blank, ", ".join(blank[:4]))
     plain = [p.name for p in pages if re.search(r'(href|src)="http://(?!localhost|127\.)', p.read_text(encoding="utf-8", errors="ignore"))]
     add("Encryption in Transit (no http:// links)", not plain, ", ".join(plain[:4]))

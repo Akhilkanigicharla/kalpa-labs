@@ -61,6 +61,7 @@ jobs:
       - name: Build the Ledger Peaks site (A192, stdlib only)
         run: python3 06-finops/site/build.py
       - name: Engineering checks, all worlds
+        shell: bash  # bash -eo pipefail, so a FAIL is not hidden by tee (A392)
         run: python3 00-hq/tools/eng_check.py | tee -a "$GITHUB_STEP_SUMMARY"
       - name: eng_check world ids b1–b7 (A328)
         run: python3 00-hq/tools/test_eng_check.py
@@ -139,7 +140,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: sudo apt-get update -q && sudo apt-get install -y -q poppler-utils postgresql-client ffmpeg
-      - run: pip install openpyxl==3.1.5 pillow==12.3.0 playwright==1.56.0 opencv-python-headless==5.0.0.93 numpy==2.5.4
+      - run: pip install openpyxl==3.1.5 pillow==12.3.0 playwright==1.56.0 opencv-python-headless==5.0.0.93 numpy==2.5.4 pypdf==6.17.0   # pypdf: test_inbox_pwa reads the PDF export (A392)
       - run: python -m playwright install --with-deps chromium
       - run: bash 01-botbhai/botbhai/tools/test-all.sh
 
@@ -153,7 +154,7 @@ jobs:
       - name: b7 Trading Lab
         working-directory: 07-trading
         run: |
-          pip install numpy==2.5.4 pandas==3.0.6 pyarrow==26.0.0 pytest==9.1.1 scikit-learn==1.9.1
+          pip install numpy==2.5.4 pandas==3.0.6 pyarrow==26.0.0 pytest==9.1.1 scikit-learn==1.9.1 numba==0.68.1
           python -m pytest -q
       - name: b6 Ledger Peaks
         working-directory: 06-finops

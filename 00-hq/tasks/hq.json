@@ -1364,7 +1364,7 @@
   "min_items": 5,
   "status": "todo",
   "tries": 0,
-  "priority": "P3",
+  "priority": "P2",
   "created": "2026-11-27T16:55:00Z",
   "updated": "2026-11-27T16:55:00Z",
   "output": "00-hq/knowledge/K188.md"
@@ -1397,5 +1397,23 @@
     "00-hq/ROADMAP.md"
   ],
   "output": "00-hq/knowledge/K230.md"
+},
+{
+  "id": "K232",
+  "world": "hq",
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-05T09:30:00Z",
+  "updated": "2026-12-05T09:30:00Z",
+  "context_chars": 4000,
+  "owner": "HQ",
+  "tries": 0,
+  "title": "A392 follow-up: lesson note on 15 days of red Kalpa quality CI",
+  "details": "Write a short plain-English note (under 300 words) for Akhil: what broke on main from 20 Nov to 5 Dec (missing test packages pypdf and numba, a checker regex, shellcheck warnings, spacing drift off the 4-point scale), why nobody noticed for 15 days, and 3 cheap ways to catch a red main run within a day using only free GitHub features. No new accounts or paid tools. Mark anything not in the read files as unverified.",
+  "read": [
+    "00-hq/audit/2026-12-05-1245.md",
+    "00-hq/ROADMAP.md"
+  ],
+  "output": "00-hq/knowledge/K232.md"
 }
 ]

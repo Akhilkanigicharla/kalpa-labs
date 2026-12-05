@@ -10,7 +10,7 @@
 .stars input:checked + span { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
 .scale { display: flex; justify-content: space-between; margin-top: 4px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chips .c { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--rule); background: var(--bg); font: 600 13px var(--f-body); color: var(--fg); }
+.chips .c { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--rule); background: var(--bg); font: 600 13px var(--f-body); color: var(--fg); }
 .chips input:checked + .c { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--panel)); color: var(--accent); }
 .fb textarea { font: 15px/1.5 var(--f-body); min-height: 140px; resize: vertical; }
 .fb .field { margin-top: 8px; }

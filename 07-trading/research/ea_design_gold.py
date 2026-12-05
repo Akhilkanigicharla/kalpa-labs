@@ -378,8 +378,8 @@ PAPER_START = pd.Timestamp("2026-11-21")
 def ladder_run(h1=None):
     """2-year H1 test of the loose A315 version with the 3-trade ladder vs the doc's own exits."""
     global SCALED, DROP, LADDER
-    import yfinance as yf
     if h1 is None:
+        import yfinance as yf                          # only for the live download, so tests need no yfinance
         h1 = _ohlc(yf.download("GC=F", period="730d", interval="1h", progress=False, auto_adjust=False))
     SCALED, DROP = True, set(LOOSE)                    # must be set BEFORE the features are built
     h4 = resample(h1, "4h")

@@ -34,3 +34,9 @@ if __name__ == "__main__":
         if name.startswith("test_"):
             fn()
     print("eng_check tests: 4 passed")
+
+
+def test_noopener_either_order():   # A392 (4): rel before target is fine
+    assert not e.blank_without_noopener('<a rel="noopener" target="_blank" href="x">')
+    assert not e.blank_without_noopener('<a target="_blank" rel="noopener noreferrer" href="x">')
+    assert e.blank_without_noopener('<a target="_blank" href="x">y</a><a rel="noopener">z</a>')

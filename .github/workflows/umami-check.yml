@@ -27,7 +27,7 @@ jobs:
             -e DATABASE_URL=postgresql://umami:umami@localhost:5432/umami \
             -e APP_SECRET="$(openssl rand -hex 32)" \
             ghcr.io/umami-software/umami:3.5
-          for i in $(seq 1 90); do curl -fs http://localhost:3000/api/heartbeat >/dev/null && break; sleep 2; done
+          for _ in $(seq 1 90); do curl -fs http://localhost:3000/api/heartbeat >/dev/null && break; sleep 2; done
           curl -fs http://localhost:3000/api/heartbeat || (docker logs umami | tail -40; exit 1)
           docker exec umami cat package.json | grep '"version"'
       - run: node 01-botbhai/botbhai/core/whocomesback.test.js

@@ -71,13 +71,13 @@ Each candidate is scored 1–5, where 5 is best. For competition and policy risk
 
 ## 3. Unit economics
 
-**Dodo fees** (checked on dodopayments.com/pricing, 2026-10-13): 4% + $0.40 per card payment, plus 1.5% for cards outside the US. Indian UPI and RuPay payments cost 4% + 15¢. Refunds cost $1 and disputes $30.
+**Dodo fees** (checked on dodopayments.com/pricing, 2026-10-13): 4% + $0.40 per card payment, plus 1.5% for cards outside the US. Indian UPI and RuPay payments cost 4% + 15¢ plus international payment fees (about 1.5%; re-checked 2026-12-05, audit `00-hq/audit/2026-12-05-1245.md`). Refunds cost $1 and disputes $30.
 
 | Sale | Fee | Net | Margin |
 |---|---|---|---|
 | $12 yearly, international card | $1.06 | $10.94 | 91% |
 | $29 lifetime, international card | $2.00 | $27.00 | 93% |
-| ₹499 yearly, UPI | ≈ ₹33 | ≈ ₹466 | 93% |
+| ₹499 yearly, UPI | ≈ ₹40 | ≈ ₹459 | 92% |
 
 - **Cost to serve per customer per month: ₹0.** The extension runs on the user's PC. Backups go to the user's own Drive. The licence check is a free public Dodo endpoint. The landing and privacy pages run on GitHub Pages, and builds and tests run on GitHub Actions free minutes.
 - **Where the free tiers run out:** effectively never at this scale. Actions gives 2,000 free minutes a month for a private repo, and one CI run takes under 3 minutes. The real cost is support time.

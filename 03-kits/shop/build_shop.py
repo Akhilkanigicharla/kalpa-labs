@@ -31,7 +31,7 @@ CSS = """
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--f-body);overflow-wrap:anywhere}
 a{color:var(--accent)}
 .wrap{max-width:720px;margin:0 auto;padding:0 16px 40px}
-.hero{background:var(--hero);color:var(--hero-fg);padding:22px 0 18px}
+.hero{background:var(--hero);color:var(--hero-fg);padding:24px 0 16px}
 .hero .wrap{padding-bottom:0}
 .hero h1{font:400 30px/1.12 var(--f-display);margin:0 0 8px}
 .hero p{margin:4px 0;color:var(--hero-mute)}
@@ -42,7 +42,7 @@ a{color:var(--accent)}
 h2{font:400 22px/1.2 var(--f-display);margin:28px 0 8px}
 h3{font-size:17px;margin:0 0 4px}
 .te{font-family:"Anek Telugu",var(--f-body);color:var(--muted);display:block;font-size:15px}
-.card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-m);padding:14px;margin:10px 0;box-shadow:var(--shadow)}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-m);padding:16px;margin:10px 0;box-shadow:var(--shadow)}
 .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .price{font:600 28px/1.1 var(--f-mono);color:var(--l3)}
 .btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 16px;border-radius:var(--r-s);background:var(--accent);color:var(--accent-fg);font-weight:700;text-decoration:none;margin-top:10px}

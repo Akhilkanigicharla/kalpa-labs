@@ -100,7 +100,7 @@ jobs:
           AGE_KEY: ${{ secrets.BACKUP_AGE_KEY }}
           PG_RESTORE: docker run --rm -i --network host -v /tmp:/tmp -e PGHOST -e PGUSER -e PGPASSWORD -e PGOPTIONS postgres:17.12-alpine pg_restore
         run: |
-          f=$(ls in/*.tar.age 2>/dev/null | head -1)
+          f=$(find in -maxdepth 1 -name "*.tar.age" 2>/dev/null | head -1)
           if [ -z "$f" ] || [ -z "$AGE_KEY" ]; then echo "::warning::${{ matrix.world }}: restore check skipped (no backup or no key yet)"; exit 0; fi
           umask 077; printf '%s\n' "$AGE_KEY" > "$RUNNER_TEMP/age.key"
           AGE_KEY_FILE="$RUNNER_TEMP/age.key" bash 00-hq/backups/restore_check.sh "$f" "${{ matrix.sb }}"

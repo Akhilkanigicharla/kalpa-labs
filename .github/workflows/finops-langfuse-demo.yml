@@ -48,7 +48,7 @@ jobs:
         working-directory: 06-finops/consulting
         run: |
           FROM=$(date -u -d yesterday +%F); TO=$(date -u -d tomorrow +%F)
-          for i in $(seq 1 24); do   # ingestion is async: wait until all 60 calls are queryable
+          for _ in $(seq 1 24); do   # ingestion is async: wait until all 60 calls are queryable
             python p1_cost_audit/langfuse_pull.py --from "$FROM" --to "$TO" --out /tmp/usage.csv --synthetic || true
             n=$(python -c "import csv;print(sum(int(r['requests']) for r in csv.DictReader(l for l in open('/tmp/usage.csv') if not l.startswith('#'))))" 2>/dev/null || echo 0)
             echo "seen $n of 60"; [ "$n" -ge 60 ] && break; sleep 10

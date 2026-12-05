@@ -271,8 +271,7 @@ def kit_json(k):
     ids, topics = set(), []
     for t in k["topics"]:
         sub = k["subjects"][t["sub"]]["en"]
-        whole = bool(t["te"]) or t["en"] in mem                       # a line with Telugu text or a memory note stays whole
-        parts = [t["en"]] if whole else split_parts(t["en"])
+        parts = [t["en"]] if t["te"] else split_parts(t["en"])        # a line with Telugu text stays whole; a note goes on every portion
         for pi, part in enumerate(parts, 1):
             i = tid(sub, t["en"] if len(parts) == 1 else f"{t['en']}#{pi}")
             if i in ids:

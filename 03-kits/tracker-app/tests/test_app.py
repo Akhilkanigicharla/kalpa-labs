@@ -141,6 +141,7 @@ def test_no_foreign_words_reach_the_student():
     for e in build.exams():                                    # kit text the app adds around the official syllabus (memory notes, guide, plan)
         kit = build.kit_json(e)
         extra = json.dumps([kit.get("guide"), kit.get("plan"), kit.get("x"), [t.get("mem") for t in kit["topics"]]], ensure_ascii=False)
+        extra = extra.replace("పాకిస్తాన్, ఆఫ్ఘనిస్తాన్, చైనా, నేపాల్", "")   # India's neighbours in a geography note: a map fact, not a study-method label
         assert not bad.search(extra), (e["id"], bad.search(extra).group(0))
     app = (HERE / "web/app.js").read_text(encoding="utf-8")
     assert "_o'" not in app and "ROLE_O" not in app             # no "where it comes from" line is drawn
@@ -1159,12 +1160,14 @@ def test_live_update_hostile_or_broken_file_changes_nothing(site, browser):
 
 
 def test_group3_and_ssc_cgl_carry_the_exam_guide_links_and_notes(site, browser):
-    """Content pass, 5 Dec 2026: Group 3 is at the Group 2 standard; SSC CGL has its guide and links (its topic notes are still to come)."""
+    """Content pass, 5 Dec 2026: Group 3 is at the Group 2 standard; SSC CGL has its guide, links and a note on every portion."""
     out, url = site
     g3 = json.loads((out / "tgpsc-group-3" / "kit.json").read_text(encoding="utf-8")); cgl = json.loads((out / "ssc-cgl" / "kit.json").read_text(encoding="utf-8"))
     assert all(t.get("mem", {}).get("en") and t["mem"].get("te") for t in g3["topics"]) and len(g3["topics"]) == 79       # a note for every topic, both languages
     assert g3["target"] == 67 and g3["guide_checked"] == "2026-12-05" and len(g3["res"]["papers"]) == 2 and len(g3["res"]["read"]) == 5
     assert len(cgl["res"]["channels"]) == 8 and len(cgl["res"]["papers"]) == 3 and cgl["target"] == 0                    # no target without numbers to base it on
+    assert len(cgl["topics"]) == 126 and all(t.get("mem", {}).get("en") and t["mem"].get("te") for t in cgl["topics"])    # a split line carries its note on every portion
+    two = [t for t in cgl["topics"] if t.get("part")]; assert len(two) == 17 and two[0]["mem"] == two[1]["mem"]
     for kit in (g3, cgl):
         lines = [it for sec in kit["guide"] for it in sec["items"]]
         assert len(lines) >= 15 and all(it["en"] and it["te"] for it in lines) and all(sec["en"] and sec["te"] for sec in kit["guide"])
@@ -1179,6 +1182,8 @@ def test_group3_and_ssc_cgl_carry_the_exam_guide_links_and_notes(site, browser):
     no_sideways(pg); ctx.close()
     ctx, pg = phone(browser)
     start_en(pg, url, "ssc-cgl")
+    pg.locator(".how").first.click(); note = pg.locator("#dlg[open] .mem p"); expect(note).to_be_visible()
+    assert len(note.inner_text()) > 60 and note.evaluate("e => e.scrollWidth <= e.clientWidth + 1"); pg.keyboard.press("Escape")
     pg.get_by_role("button", name=re.compile("Know your exam")).click()
     for fact in ("Each subject has its own 15-minute timer", "Each wrong answer costs 0.50 marks", "30% for unreserved", "30 September to 30 October 2026"):
         expect(pg.locator("main")).to_contain_text(fact)

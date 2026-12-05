@@ -218,3 +218,25 @@ def test_sheet_and_app_carry_the_same_kit():
     assert SHEET["sources"][0] == SHEET["official_url"] == "https://ssc.gov.in" and len(SHEET["sources"]) == 3
     assert all(u.startswith("https://ssc.gov.in") for u in SHEET["sources"]) and SHEET["sources"][2].endswith("Notice_of_adv_cgl_2026.pdf")
     assert set(SHEET["topic_videos"]) <= {t for _, s in _sections() for t in s["topics"]}
+
+
+def test_memory_notes_one_for_every_topic_in_both_languages():
+    """A 'how to remember it' note for each of the 117 official lines (5 Dec 2026): real topics only, English + Telugu, short, no promises."""
+    doc = json.loads((ROOT / "exam-kits/memory/ssc-cgl.json").read_text(encoding="utf-8"))
+    mem, names = doc["notes"], [t for _, s in _sections() for t in s["topics"]]
+    assert [n["topic"] for n in mem] == names and len(mem) == 117                               # same lines, same order, none extra
+    assert doc["review"]["open"]                                                                # stays said until a second reviewer has read them
+    for n in mem:
+        en, te = n["en"], n["te"]
+        assert 40 <= len(en) <= 400 and 40 <= len(te) <= 400, (n["topic"], len(en), len(te))    # the app cuts a note at 400 characters
+        assert re.search(r"[\u0c00-\u0c7f]", te) and not re.search(r"[\u0c00-\u0c7f]", en), n["topic"]
+        assert not re.search(r"!|guarantee|sure shot|[\u3040-\u30ff\u4e00-\u9fff]", en + te, re.I), n["topic"]
+        nums = [x for x in re.findall(r"\d(?:[\d,.]*\d)?", en) if len(x) >= 3]
+        assert all(x in te for x in nums), (n["topic"], [x for x in nums if x not in te])        # Telugu carries the same figures
+    checked = " ".join(n["en"] for n in json.loads((ROOT / "exam-kits/memory/tgpsc-group-2.json").read_text(encoding="utf-8"))["notes"])
+    ga = [n for n in mem if "general awareness" in n["topic"].lower() or n["topic"].startswith(("India and its", "Knowledge of current", "Matters of every"))]
+    assert len(ga) == 12
+    for n in ga:                                                                                # a year in a General Awareness note is a checked one
+        years = set(re.findall(r"\b(?:1[5-9]|20)\d\d\b", n["en"]))
+        assert all(y in checked or y == "2017" for y in years), (n["topic"], years)              # 2017 = GST, checked against PIB on 5 Dec 2026
+

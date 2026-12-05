@@ -1,0 +1,595 @@
+{
+ "exam": "ssc-cgl",
+ "checked": "2026-12-05",
+ "review": {
+  "source": "117 notes written 5 Dec 2026, one for each line of the official SSC CGL 2026 syllabus. Maths and statistics formulas were each run as a numeric check (58 checks). Reasoning, English and computer notes are working methods and standard rules. The dated or counted facts in the General Awareness notes are the ones already in the fact-checked Group 2 notes, plus three checked on 5 Dec 2026 against official pages and a second source: seven land neighbours (Ministry of Home Affairs), GST from 1 July 2017 (PIB), eight classical dances (Sangeet Natak Akademi).",
+  "open": "A second reviewer has not yet read these notes. Hindi versions are not written yet."
+ },
+ "notes": [
+  {
+   "topic": "Analogies: semantic analogy, symbolic/number analogy and figural analogy",
+   "en": "Say the link between the first pair as a full sentence, then use the same sentence on the second pair: 'a doctor treats a patient', so 'a teacher teaches a student'. For numbers, test square, cube, +n and ×n before anything harder.",
+   "te": "మొదటి జంట మధ్య సంబంధాన్ని ఒక పూర్తి వాక్యంగా చెప్పండి; అదే వాక్యాన్ని రెండో జంటకు వాడండి: 'డాక్టర్ రోగికి చికిత్స చేస్తాడు', కాబట్టి 'టీచర్ విద్యార్థికి బోధిస్తాడు'. సంఖ్యల్లో ముందు వర్గం, ఘనం, +n, ×n చూడండి; తర్వాతే కష్టమైనవి."
+  },
+  {
+   "topic": "Similarities and differences",
+   "en": "Find the one rule that three options share; the fourth breaks it. Check in this order: meaning, number property (odd, even, prime, square), then letter positions.",
+   "te": "మూడు ఆప్షన్లకు ఉమ్మడిగా ఉన్న ఒక నియమాన్ని కనుక్కోండి; నాలుగోది దాన్ని తప్పుతుంది. ఈ వరుసలో చూడండి: అర్థం, సంఖ్య లక్షణం (బేసి, సరి, ప్రధాన, వర్గ సంఖ్య), తర్వాత అక్షరాల స్థానాలు."
+  },
+  {
+   "topic": "Classification: semantic classification, symbolic/number classification and figural classification",
+   "en": "Odd one out: name the group aloud before you look at the options again. For numbers check prime, square, cube and digit sum. For letters write their positions (A = 1 to Z = 26).",
+   "te": "భిన్నమైనది కనుక్కోవడానికి: ఆప్షన్లు మళ్లీ చూసే ముందు ఆ గుంపు పేరు పైకి చెప్పండి. సంఖ్యలకు ప్రధాన, వర్గ, ఘన సంఖ్యలు, అంకెల మొత్తం చూడండి. అక్షరాలకు వాటి స్థానాలు రాయండి (A = 1 నుంచి Z = 26)."
+  },
+  {
+   "topic": "Series: semantic series, arithmetic number series, figural series and non-verbal series",
+   "en": "Write the differences between neighbours on a second line. If they are not steady, take the differences of the differences, then try ×, squares, cubes and alternate terms. For letter series, change the letters to numbers first.",
+   "te": "పక్కపక్క సంఖ్యల తేడాలను రెండో వరుసలో రాయండి. అవి స్థిరంగా లేకపోతే తేడాల తేడాలు తీయండి; తర్వాత ×, వర్గాలు, ఘనాలు, ఒకటి విడిచి ఒకటి పదాలు చూడండి. అక్షర శ్రేణుల్లో ముందు అక్షరాలను సంఖ్యలుగా మార్చండి."
+  },
+  {
+   "topic": "Problem solving, analysis, judgment and decision making",
+   "en": "Read the question line first, then the data. Mark what is given, what is asked and what is not said. Never bring in a fact from outside the passage.",
+   "te": "ముందు ప్రశ్న వాక్యం చదవండి, తర్వాత సమాచారం. ఇచ్చినది, అడిగినది, చెప్పనిది గుర్తించండి. ప్యాసేజీలో లేని విషయాన్ని బయటి నుంచి తేవద్దు."
+  },
+  {
+   "topic": "Visual memory, discrimination and observation",
+   "en": "Compare figures in a fixed order: outline, inside marks, count, direction. Move your finger corner by corner; the eye skips, the finger does not.",
+   "te": "బొమ్మలను ఒకే వరుసలో పోల్చండి: బయటి ఆకారం, లోపలి గుర్తులు, లెక్క, దిశ. వేలిని మూల మూలకు కదిలించండి; కన్ను దాటవేస్తుంది, వేలు దాటవేయదు."
+  },
+  {
+   "topic": "Relationship concepts",
+   "en": "Draw the family tree as you read: one generation in each row, your own marks for male and female, a double line for a married pair. Never solve a blood-relation question in your head.",
+   "te": "చదువుతూనే వంశవృక్షం గీయండి: ప్రతి తరానికి ఒక వరుస, పురుషుడికి, స్త్రీకి మీ సొంత గుర్తులు, భార్యాభర్తలకు రెండు గీతలు. రక్తసంబంధ ప్రశ్నను మనసులోనే పరిష్కరించవద్దు."
+  },
+  {
+   "topic": "Arithmetical reasoning",
+   "en": "Turn the story into one equation before you calculate. For ages, write today's ages with x and move forward or back. Check the answer against the story once.",
+   "te": "లెక్కించే ముందు కథను ఒక సమీకరణంగా మార్చండి. వయసుల ప్రశ్నల్లో నేటి వయసులను x తో రాసి ముందుకు లేదా వెనక్కి వెళ్లండి. జవాబును కథతో ఒకసారి సరిచూసుకోండి."
+  },
+  {
+   "topic": "Statement conclusion and syllogistic reasoning",
+   "en": "Draw circles for every statement. 'All A are B': A inside B. 'Some A are B': the circles overlap. 'No A is B': the circles stay apart. A conclusion is true only if it holds in every picture you can draw.",
+   "te": "ప్రతి వాక్యానికి వృత్తాలు గీయండి. 'అన్ని A లు B లు': A, B లోపల. 'కొన్ని A లు B లు': వృత్తాలు కలుస్తాయి. 'ఏ A కూడా B కాదు': వృత్తాలు విడిగా ఉంటాయి. మీరు గీయగల ప్రతి బొమ్మలోనూ నిజమైతేనే ఆ నిర్ధారణ సరైనది."
+  },
+  {
+   "topic": "Word building",
+   "en": "Cross out each letter of the given word as you use it. A letter can be used only as many times as it appears. Check the doubled letters first; wrong options often fail there.",
+   "te": "ఇచ్చిన పదంలోని ప్రతి అక్షరాన్ని వాడినప్పుడు కొట్టేయండి. ఒక అక్షరం పదంలో ఎన్నిసార్లు ఉందో అన్నిసార్లే వాడవచ్చు. ముందు రెండుసార్లు వచ్చే అక్షరాలు చూడండి; తప్పు ఆప్షన్లు తరచూ అక్కడే దొరుకుతాయి."
+  },
+  {
+   "topic": "Coding and de-coding",
+   "en": "Write A to Z with 1 to 26 once on your rough sheet. Remember EJOTY = 5, 10, 15, 20, 25. Opposite letters add up to 27: A and Z, B and Y, M and N.",
+   "te": "రఫ్ పేపర్‌పై A నుంచి Z వరకు 1 నుంచి 26 సంఖ్యలతో ఒకసారి రాసుకోండి. EJOTY = 5, 10, 15, 20, 25 అని గుర్తుంచుకోండి. ఎదురెదురు అక్షరాల మొత్తం 27: A, Z; B, Y; M, N."
+  },
+  {
+   "topic": "Numerical operations and symbolic operations",
+   "en": "First replace every symbol with its real sign and write the line again. Then follow BODMAS: brackets, orders, division, multiplication, addition, subtraction.",
+   "te": "ముందు ప్రతి గుర్తు స్థానంలో అసలు గుర్తు పెట్టి వరుసను మళ్లీ రాయండి. తర్వాత BODMAS పాటించండి: బ్రాకెట్లు, ఘాతాలు, భాగహారం, గుణకారం, కూడిక, తీసివేత."
+  },
+  {
+   "topic": "Trends",
+   "en": "Read a table by row and by column: is it rising, falling or turning? Put an up or down arrow between neighbours; the pattern of arrows is the trend.",
+   "te": "పట్టికను అడ్డంగా, నిలువుగా చదవండి: పెరుగుతోందా, తగ్గుతోందా, మలుపు తిరుగుతోందా? పక్కపక్క విలువల మధ్య పైకి లేదా కిందికి బాణం గీయండి; ఆ బాణాల వరుసే ధోరణి."
+  },
+  {
+   "topic": "Space orientation (spatial orientation) and space visualization",
+   "en": "Draw the compass first: North up, East to the right. Mark each move with an arrow and its length. For 'how far from the start', use the right-angle triples 3-4-5 and 5-12-13.",
+   "te": "ముందు దిక్కులు గీయండి: ఉత్తరం పైన, తూర్పు కుడివైపు. ప్రతి కదలికను బాణంతో, దూరంతో గుర్తించండి. 'మొదలు నుంచి ఎంత దూరం' అంటే లంబకోణ త్రికాలు వాడండి: 3-4-5, 5-12-13."
+  },
+  {
+   "topic": "Venn diagrams",
+   "en": "Ask three questions: is one group fully inside another, do they share a part, or do they never meet? Example: women, mothers, doctors: mothers sit inside women; doctors cut across both.",
+   "te": "మూడు ప్రశ్నలు వేసుకోండి: ఒక గుంపు మరొకదాని లోపల పూర్తిగా ఉందా, కొంత భాగం ఉమ్మడిగా ఉందా, అసలు కలవవా? ఉదాహరణ: స్త్రీలు, తల్లులు, డాక్టర్లు: తల్లులు స్త్రీల లోపల; డాక్టర్లు రెండింటినీ కొంత కోస్తారు."
+  },
+  {
+   "topic": "Drawing inferences",
+   "en": "An inference must follow from the lines given, with no outside knowledge. Be careful with options that say 'all', 'only' or 'always' when the passage does not say so.",
+   "te": "అనుమితి ఇచ్చిన వాక్యాల నుంచే రావాలి; బయటి జ్ఞానం వాడకూడదు. ప్యాసేజీ చెప్పనప్పుడు 'అన్నీ', 'మాత్రమే', 'ఎప్పుడూ' అనే ఆప్షన్ల విషయంలో జాగ్రత్త."
+  },
+  {
+   "topic": "Punched hole / pattern-folding and un-folding",
+   "en": "Unfold in the reverse order of folding. Each unfold mirrors the holes across the fold line. One hole through a paper folded twice gives four holes, unless the hole sits on a fold.",
+   "te": "మడిచిన వరుసకు వ్యతిరేక వరుసలో విప్పండి. ప్రతి విప్పులో రంధ్రాలు మడత గీతకు అవతల అద్దంలోలా వస్తాయి. రెండుసార్లు మడిచిన కాగితంలో ఒక రంధ్రం నాలుగు రంధ్రాలవుతుంది (రంధ్రం మడతపైనే ఉంటే తప్ప)."
+  },
+  {
+   "topic": "Figural pattern-folding and completion",
+   "en": "Complete a pattern by symmetry: check the top half against the bottom and the left against the right. For a cube opened flat: in a straight row of faces, faces that are next but one are opposite each other.",
+   "te": "నమూనాను సౌష్ఠవంతో పూర్తి చేయండి: పై సగాన్ని కింది సగంతో, ఎడమను కుడితో పోల్చండి. విప్పిన ఘనంలో: ఒకే వరుసలో ఉన్న ముఖాల్లో ఒకటి విడిచి ఒకటి ఎదురెదురు ముఖాలు."
+  },
+  {
+   "topic": "Indexing, address matching, date and city matching",
+   "en": "Compare in small pieces from left to right: house number, street, city, PIN. Put a finger on each piece. Traps usually change one digit or swap two neighbours.",
+   "te": "ఎడమ నుంచి కుడికి చిన్న ముక్కలుగా పోల్చండి: ఇంటి నంబర్, వీధి, ఊరు, పిన్. ప్రతి ముక్కపై వేలు పెట్టండి. సాధారణంగా ఒక అంకెను మార్చడం లేదా పక్కపక్క రెండింటిని తారుమారు చేయడమే ఉచ్చు."
+  },
+  {
+   "topic": "Classification of centre codes/roll numbers",
+   "en": "Break a long number into groups of three or four and say each group in your mind while you compare. Check the middle digits as carefully as the ends.",
+   "te": "పొడవైన సంఖ్యను మూడు లేదా నాలుగు అంకెల గుంపులుగా విడదీసి, పోల్చేటప్పుడు ప్రతి గుంపును మనసులో చదవండి. మధ్య అంకెలను చివరి అంకెలంత జాగ్రత్తగా చూడండి."
+  },
+  {
+   "topic": "Small and capital letters/numbers coding, decoding and classification",
+   "en": "Write the code table once at the top of your rough sheet and go one character at a time. Watch the look-alikes: small l and the digit 1, capital O and zero, b and d.",
+   "te": "కోడ్ పట్టికను రఫ్ పేపర్ పైభాగంలో ఒకసారి రాసుకుని, ఒక్కో అక్షరం చొప్పున వెళ్లండి. ఒకేలా కనిపించేవాటితో జాగ్రత్త: చిన్న l, అంకె 1; పెద్ద O, సున్నా; b, d."
+  },
+  {
+   "topic": "Embedded figures",
+   "en": "Trace the small figure with your eyes, then hunt for its longest straight line or sharpest corner inside the big figure. Size and direction must be the same unless the question allows turning.",
+   "te": "చిన్న బొమ్మను కళ్లతో గీసుకుని, దాని పొడవైన సరళరేఖను లేదా పదునైన మూలను పెద్ద బొమ్మలో వెతకండి. ప్రశ్న అనుమతిస్తే తప్ప పరిమాణం, దిశ అవే ఉండాలి."
+  },
+  {
+   "topic": "Critical thinking",
+   "en": "Split every argument into claim, reason and hidden assumption. Ask: if the reason were false, would the claim fall? A strong argument is about the topic and gives a reason, not a feeling.",
+   "te": "ప్రతి వాదనను వాదం, కారణం, దాగి ఉన్న ఊహగా విడదీయండి. ఇలా అడగండి: కారణం తప్పైతే వాదం పడిపోతుందా? బలమైన వాదన విషయానికి సంబంధించినది; అది కారణం ఇస్తుంది, భావోద్వేగం కాదు."
+  },
+  {
+   "topic": "Emotional intelligence and social intelligence",
+   "en": "Choose the answer that stays calm, respects the other person and solves the problem. Options that hit back, run away or blame others are rarely right.",
+   "te": "ప్రశాంతంగా ఉండే, ఎదుటివారిని గౌరవించే, సమస్యను పరిష్కరించే జవాబును ఎంచుకోండి. ఎదురుదాడి చేసే, తప్పించుకునే, ఇతరులను నిందించే ఆప్షన్లు అరుదుగా సరైనవి."
+  },
+  {
+   "topic": "General awareness of the environment and its application to society",
+   "en": "Tie each idea to one thing you see every day: plastic to blocked drains, trees to shade and rain, vehicles to smog. Then write one law or body from your book next to each, such as the Environment (Protection) Act, 1986.",
+   "te": "ప్రతి అంశాన్ని రోజూ చూసే ఒక విషయంతో ముడిపెట్టండి: ప్లాస్టిక్‌ను మూసుకుపోయిన మురుగు కాలువలతో, చెట్లను నీడ, వానతో, వాహనాలను పొగమంచుతో. తర్వాత ఒక్కోదాని పక్కన మీ పుస్తకం నుంచి ఒక చట్టం లేదా సంస్థ రాయండి; ఉదా: పర్యావరణ (పరిరక్షణ) చట్టం, 1986."
+  },
+  {
+   "topic": "Knowledge of current events",
+   "en": "Keep one page a week: five headlines, each as who, what, where. On Sunday cover the page and say all five aloud. Give awards, sports winners, appointments and summits a box each.",
+   "te": "వారానికి ఒక పేజీ పెట్టుకోండి: ఐదు వార్తలు, ప్రతిదీ ఎవరు, ఏమిటి, ఎక్కడ అని. ఆదివారం పేజీ మూసి ఐదూ పైకి చెప్పండి. అవార్డులు, క్రీడా విజేతలు, నియామకాలు, సదస్సులకు ఒక్కో పెట్టె ఇవ్వండి."
+  },
+  {
+   "topic": "Matters of every day observations and experience in their scientific aspect, as may be expected of any educated person",
+   "en": "Sort every fact under Physics, Chemistry or Biology and tie it to something at home: a pressure cooker cooks faster because water boils at a higher temperature under pressure; baking soda is sodium bicarbonate.",
+   "te": "ప్రతి విషయాన్ని భౌతిక, రసాయన లేదా జీవశాస్త్రం కింద పెట్టి, ఇంట్లోని ఒకదానితో ముడిపెట్టండి: ప్రెషర్ కుక్కర్‌లో పీడనం వల్ల నీరు ఎక్కువ ఉష్ణోగ్రత వద్ద మరుగుతుంది, అందుకే త్వరగా ఉడుకుతుంది; బేకింగ్ సోడా అంటే సోడియం బైకార్బోనేట్."
+  },
+  {
+   "topic": "India and its neighboring countries: History",
+   "en": "Tie 7 knots on a rope: 1885 Congress founded, 1905 Partition of Bengal, 1919 Jallianwala Bagh, 1920 Non-Cooperation, 1930 Dandi March, 1942 Quit India, 1947 Independence. Hang every other event between two knots.",
+   "te": "ఒక తాడుపై 7 ముడులు వేయండి: 1885 కాంగ్రెస్ స్థాపన, 1905 బెంగాల్ విభజన, 1919 జలియన్‌వాలాబాగ్, 1920 సహాయ నిరాకరణ, 1930 దండి యాత్ర, 1942 క్విట్ ఇండియా, 1947 స్వాతంత్ర్యం. మిగతా ప్రతి సంఘటనను రెండు ముడుల మధ్య పెట్టండి."
+  },
+  {
+   "topic": "India and its neighboring countries: Culture",
+   "en": "Make a table of the eight classical dances recognised by the Sangeet Natak Akademi and say it across: Bharatanatyam, Tamil Nadu; Kathak, North India; Kathakali and Mohiniyattam, Kerala; Kuchipudi, Andhra Pradesh; Odissi, Odisha; Manipuri, Manipur; Sattriya, Assam.",
+   "te": "సంగీత నాటక అకాడమీ గుర్తించిన ఎనిమిది శాస్త్రీయ నృత్యాలను వాటి ప్రాంతాలతో పట్టికగా రాసి అడ్డంగా చెప్పండి: భరతనాట్యం, తమిళనాడు; కథక్, ఉత్తర భారతం; కథాకళి, మోహినియాట్టం, కేరళ; కూచిపూడి, ఆంధ్రప్రదేశ్; ఒడిస్సీ, ఒడిశా; మణిపురి, మణిపూర్; సత్రియా, అస్సాం."
+  },
+  {
+   "topic": "India and its neighboring countries: Geography",
+   "en": "Learn the map by its borders. India counts seven land neighbours: Pakistan, Afghanistan, China, Nepal, Bhutan, Myanmar, Bangladesh. Sri Lanka and the Maldives are neighbours across the sea. Say them while you point at a blank map.",
+   "te": "పటాన్ని సరిహద్దులతో నేర్చుకోండి. భారత్ లెక్కలో భూ సరిహద్దు ఉన్న దేశాలు ఏడు: పాకిస్తాన్, ఆఫ్ఘనిస్తాన్, చైనా, నేపాల్, భూటాన్, మయన్మార్, బంగ్లాదేశ్. శ్రీలంక, మాల్దీవులు సముద్రం అవతలి పొరుగు దేశాలు. ఖాళీ పటంపై చూపిస్తూ చెప్పండి."
+  },
+  {
+   "topic": "India and its neighboring countries: Economic Scene",
+   "en": "Start every answer from the three sectors: agriculture, industry, services. Know who does what: the Reserve Bank of India looks after money and banks; the Finance Ministry presents the Union Budget; GST began on 1 July 2017.",
+   "te": "ప్రతి జవాబును మూడు రంగాలతో మొదలుపెట్టండి: వ్యవసాయం, పరిశ్రమ, సేవలు. ఎవరు ఏం చేస్తారో తెలుసుకోండి: భారతీయ రిజర్వ్ బ్యాంక్ ద్రవ్యం, బ్యాంకులను చూస్తుంది; కేంద్ర బడ్జెట్‌ను ఆర్థిక మంత్రిత్వ శాఖ ప్రవేశపెడుతుంది; GST 2017 జూలై 1న మొదలైంది."
+  },
+  {
+   "topic": "India and its neighboring countries: General Policy",
+   "en": "Start from the Constitution, in force from 26 January 1950. Fundamental Rights are Articles 12 to 35, Directive Principles are Articles 36 to 51, and Fundamental Duties are in Article 51A.",
+   "te": "రాజ్యాంగంతో మొదలుపెట్టండి; అది 1950 జనవరి 26 నుంచి అమల్లో ఉంది. ప్రాథమిక హక్కులు ఆర్టికల్ 12 నుంచి 35, ఆదేశిక సూత్రాలు ఆర్టికల్ 36 నుంచి 51, ప్రాథమిక విధులు ఆర్టికల్ 51Aలో ఉన్నాయి."
+  },
+  {
+   "topic": "India and its neighboring countries: Scientific Research",
+   "en": "Pair each body with its work: ISRO, space; DRDO, defence; ICMR, medical research; CSIR, industrial research; ICAR, farm research. Add one recent mission or product from the news next to each.",
+   "te": "ప్రతి సంస్థను దాని పనితో జత చేయండి: ISRO, అంతరిక్షం; DRDO, రక్షణ; ICMR, వైద్య పరిశోధన; CSIR, పారిశ్రామిక పరిశోధన; ICAR, వ్యవసాయ పరిశోధన. ఒక్కోదాని పక్కన వార్తల్లో వచ్చిన ఒక తాజా ప్రయోగం లేదా ఉత్పత్తి రాయండి."
+  },
+  {
+   "topic": "Computation of whole numbers, decimals and fractions",
+   "en": "Keep the common fractions as percentages: 1/2 = 50%, 1/3 = 33.33%, 1/4 = 25%, 1/5 = 20%, 1/6 = 16.67%, 1/8 = 12.5%, 1/9 = 11.11%. Divisibility: by 3 if the digit sum divides by 3; by 9 if it divides by 9; by 11 if the difference of the alternate digit sums is 0 or a multiple of 11.",
+   "te": "సాధారణ భిన్నాలను శాతాలుగా గుర్తుంచుకోండి: 1/2 = 50%, 1/3 = 33.33%, 1/4 = 25%, 1/5 = 20%, 1/6 = 16.67%, 1/8 = 12.5%, 1/9 = 11.11%. భాజనీయత: అంకెల మొత్తం 3తో భాగిస్తే 3తో; 9తో భాగిస్తే 9తో; ఒకటి విడిచి ఒకటి అంకెల మొత్తాల తేడా 0 లేదా 11 గుణిజమైతే 11తో భాగించవచ్చు."
+  },
+  {
+   "topic": "Relationships between numbers",
+   "en": "HCF × LCM = product of the two numbers. For fractions in lowest terms: LCM = LCM of numerators ÷ HCF of denominators; HCF = HCF of numerators ÷ LCM of denominators. Last digits of powers repeat every 4: for 2 it is 2, 4, 8, 6; for 3 it is 3, 9, 7, 1; for 7 it is 7, 9, 3, 1; for 8 it is 8, 4, 2, 6.",
+   "te": "గ.సా.భా × క.సా.గు = ఆ రెండు సంఖ్యల లబ్ధం. కనిష్ఠ రూపంలోని భిన్నాలకు: క.సా.గు = లవాల క.సా.గు ÷ హారాల గ.సా.భా; గ.సా.భా = లవాల గ.సా.భా ÷ హారాల క.సా.గు. ఘాతాల చివరి అంకెలు ప్రతి 4కు తిరిగి వస్తాయి: 2కు 2, 4, 8, 6; 3కు 3, 9, 7, 1; 7కు 7, 9, 3, 1; 8కు 8, 4, 2, 6."
+  },
+  {
+   "topic": "Percentages",
+   "en": "x% of y = y% of x, so 16% of 25 = 25% of 16 = 4. Two changes in a row of a% and b% give a + b + ab/100 (use a minus sign for a fall): +20% then −20% is −4%, not zero. If a price rises by r%, cut use by r/(100 + r) × 100% to keep the spend the same.",
+   "te": "y లో x% = x లో y%; కాబట్టి 25లో 16% = 16లో 25% = 4. వరుసగా a%, b% మార్పులు a + b + ab/100 ఇస్తాయి (తగ్గుదలకు మైనస్ గుర్తు): +20% తర్వాత −20% అంటే −4%, సున్నా కాదు. ధర r% పెరిగితే, ఖర్చు అదే ఉండాలంటే వాడకాన్ని r/(100 + r) × 100% తగ్గించాలి."
+  },
+  {
+   "topic": "Ratio and proportion",
+   "en": "If a : b = 2 : 3 and b : c = 4 : 5, make b the same in both: a : b : c = 8 : 12 : 15. If a/b = c/d then (a + b)/(a − b) = (c + d)/(c − d). The mean proportional of a and b is √(ab).",
+   "te": "a : b = 2 : 3, b : c = 4 : 5 అయితే రెండింటిలో b ని సమానం చేయండి: a : b : c = 8 : 12 : 15. a/b = c/d అయితే (a + b)/(a − b) = (c + d)/(c − d). a, b ల మధ్యమ అనుపాతం √(ab)."
+  },
+  {
+   "topic": "Square roots",
+   "en": "Say the squares of 1 to 30 and the cubes of 1 to 15 aloud until they come without thinking. A perfect square never ends in 2, 3, 7 or 8. A number ending in 5 squares fast: 65² = (6 × 7) followed by 25 = 4225.",
+   "te": "1 నుంచి 30 వరకు వర్గాలు, 1 నుంచి 15 వరకు ఘనాలు ఆలోచించకుండానే వచ్చేదాకా పైకి చెప్పండి. పరిపూర్ణ వర్గం ఎప్పుడూ 2, 3, 7, 8 తో ముగియదు. 5తో ముగిసే సంఖ్య వర్గం త్వరగా వస్తుంది: 65² = (6 × 7) తర్వాత 25 = 4225."
+  },
+  {
+   "topic": "Averages",
+   "en": "Average = total ÷ count, so total = average × count; most questions open up from the total. The average of the first n natural numbers is (n + 1)/2. Equal distances at speeds x and y: average speed is 2xy/(x + y), not (x + y)/2.",
+   "te": "సగటు = మొత్తం ÷ సంఖ్య; కాబట్టి మొత్తం = సగటు × సంఖ్య; చాలా ప్రశ్నలు మొత్తం నుంచే విడిపోతాయి. మొదటి n సహజ సంఖ్యల సగటు (n + 1)/2. సమాన దూరాలను x, y వేగాలతో వెళ్తే సగటు వేగం 2xy/(x + y); (x + y)/2 కాదు."
+  },
+  {
+   "topic": "Interest",
+   "en": "Simple interest = P × R × T/100. Compound amount = P(1 + R/100)^T. For 2 years the gap between compound and simple interest is P(R/100)²; for 3 years it is P(R/100)²(3 + R/100). Check: 1000 at 10% for 2 years gives simple interest 200, compound interest 210, gap 10.",
+   "te": "బారువడ్డీ = P × R × T/100. చక్రవడ్డీ మొత్తం = P(1 + R/100)^T. 2 ఏళ్లకు చక్రవడ్డీ, బారువడ్డీ తేడా P(R/100)²; 3 ఏళ్లకు P(R/100)²(3 + R/100). సరిచూడండి: 1000కు 10% చొప్పున 2 ఏళ్లకు బారువడ్డీ 200, చక్రవడ్డీ 210, తేడా 10."
+  },
+  {
+   "topic": "Profit and loss",
+   "en": "Profit % and loss % are always on cost price. Selling price = cost price × (100 + profit %)/100. Two things sold at the same price, one at x% gain and one at x% loss: the result is always a loss of x²/100 %. False weight: gain % = error ÷ (true weight − error) × 100.",
+   "te": "లాభ శాతం, నష్ట శాతం ఎప్పుడూ కొన్న ధరపైనే. అమ్మిన ధర = కొన్న ధర × (100 + లాభ శాతం)/100. రెండు వస్తువులను ఒకే ధరకు అమ్మి, ఒకదానిపై x% లాభం, మరొకదానిపై x% నష్టం వస్తే ఫలితం ఎప్పుడూ x²/100 % నష్టమే. తప్పుడు తూకం: లాభ శాతం = లోపం ÷ (అసలు బరువు − లోపం) × 100."
+  },
+  {
+   "topic": "Discount",
+   "en": "Discount is always on marked price. Two discounts in a row of a% and b% equal one discount of a + b − ab/100: 20% and 10% make 28%, not 30%. Link to remember: marked price ÷ cost price = (100 + profit %) ÷ (100 − discount %).",
+   "te": "డిస్కౌంట్ ఎప్పుడూ ప్రకటిత ధరపైనే. వరుసగా a%, b% డిస్కౌంట్లు a + b − ab/100 అనే ఒకే డిస్కౌంట్‌కు సమానం: 20%, 10% కలిపి 28%, 30% కాదు. గుర్తుంచుకోవాల్సిన సంబంధం: ప్రకటిత ధర ÷ కొన్న ధర = (100 + లాభ శాతం) ÷ (100 − డిస్కౌంట్ శాతం)."
+  },
+  {
+   "topic": "Partnership business",
+   "en": "Profit is shared in the ratio of money × time. A puts in 5000 for 12 months and B puts in 6000 for 10 months: 60000 : 60000, so they share equally. A working partner's salary is taken out before the rest of the profit is shared.",
+   "te": "లాభాన్ని పెట్టుబడి × కాలం నిష్పత్తిలో పంచుతారు. A 5000ను 12 నెలలు, B 6000ను 10 నెలలు పెడితే: 60000 : 60000, కాబట్టి సమానంగా పంచుకుంటారు. పని చేసే భాగస్వామి జీతాన్ని ముందు తీసి, మిగిలిన లాభాన్ని పంచుతారు."
+  },
+  {
+   "topic": "Mixture and alligation",
+   "en": "Draw the cross: cheaper price c and dearer price d on top, mean price m in the middle. Cheaper : dearer = (d − m) : (m − c). Taking out and replacing n times: original left = starting amount × (1 − amount taken/total)^n.",
+   "te": "క్రాస్ గీయండి: పైన తక్కువ ధర c, ఎక్కువ ధర d; మధ్యలో సగటు ధర m. తక్కువది : ఎక్కువది = (d − m) : (m − c). n సార్లు తీసి, నింపితే: మిగిలిన అసలు ద్రవం = మొదటి పరిమాణం × (1 − తీసినది/మొత్తం)^n."
+  },
+  {
+   "topic": "Time and distance",
+   "en": "km/h to m/s: × 5/18; m/s to km/h: × 18/5. Opposite directions: add the speeds; same direction: subtract. A train passing a pole covers its own length; passing a platform it covers train + platform. Boats: downstream = b + s, upstream = b − s; b is half their sum and s is half their difference.",
+   "te": "km/h నుంచి m/s కు: × 5/18; m/s నుంచి km/h కు: × 18/5. ఎదురెదురు దిశలు: వేగాలు కలపండి; ఒకే దిశ: తీసివేయండి. స్తంభాన్ని దాటే రైలు తన పొడవు ప్రయాణిస్తుంది; ప్లాట్‌ఫామ్‌ను దాటితే రైలు + ప్లాట్‌ఫామ్ పొడవు. పడవలు: ప్రవాహ దిశలో b + s, ఎదురుగా b − s; b వాటి మొత్తంలో సగం, s వాటి తేడాలో సగం."
+  },
+  {
+   "topic": "Time and work",
+   "en": "Take the total work as the LCM of the days. A takes 10 days and B takes 15: work = 30 units, A does 3 a day, B does 2, together 5 a day, so 6 days. Pipes are the same sum; a leak is a worker with a minus sign. M1 × D1 × H1 ÷ W1 = M2 × D2 × H2 ÷ W2.",
+   "te": "మొత్తం పనిని రోజుల క.సా.గు గా తీసుకోండి. A కు 10 రోజులు, B కు 15 రోజులు: పని = 30 యూనిట్లు; A రోజుకు 3, B రోజుకు 2, కలిసి రోజుకు 5; కాబట్టి 6 రోజులు. పైపుల లెక్కలూ ఇదే; లీకేజీ అంటే మైనస్ గుర్తుతో పనివాడు. M1 × D1 × H1 ÷ W1 = M2 × D2 × H2 ÷ W2."
+  },
+  {
+   "topic": "Basic algebraic identities of school algebra and elementary surds",
+   "en": "(a ± b)² = a² ± 2ab + b²; a² − b² = (a + b)(a − b); a³ + b³ = (a + b)(a² − ab + b²); a³ − b³ = (a − b)(a² + ab + b²). If x + 1/x = k then x² + 1/x² = k² − 2 and x³ + 1/x³ = k³ − 3k. If a + b + c = 0 then a³ + b³ + c³ = 3abc. To clear 1/(√a + √b), multiply top and bottom by √a − √b.",
+   "te": "(a ± b)² = a² ± 2ab + b²; a² − b² = (a + b)(a − b); a³ + b³ = (a + b)(a² − ab + b²); a³ − b³ = (a − b)(a² + ab + b²). x + 1/x = k అయితే x² + 1/x² = k² − 2, x³ + 1/x³ = k³ − 3k. a + b + c = 0 అయితే a³ + b³ + c³ = 3abc. 1/(√a + √b) ను సరళం చేయడానికి లవం, హారాలను √a − √b తో గుణించండి."
+  },
+  {
+   "topic": "Graphs of linear equations",
+   "en": "For ax + by = c: put y = 0 to get the cut on the x-axis (c/a); put x = 0 to get the cut on the y-axis (c/b). The triangle it makes with the axes has area ½ × |c/a| × |c/b|. Two lines: one answer if a1/a2 ≠ b1/b2; no answer if a1/a2 = b1/b2 ≠ c1/c2; endless answers if all three ratios are equal.",
+   "te": "ax + by = c కు: y = 0 పెడితే x-అక్షంపై ఖండన (c/a); x = 0 పెడితే y-అక్షంపై ఖండన (c/b). ఇది అక్షాలతో చేసే త్రిభుజ వైశాల్యం ½ × |c/a| × |c/b|. రెండు రేఖలు: a1/a2 ≠ b1/b2 అయితే ఒకే సాధన; a1/a2 = b1/b2 ≠ c1/c2 అయితే సాధన లేదు; మూడు నిష్పత్తులూ సమానమైతే అనంత సాధనలు."
+  },
+  {
+   "topic": "Triangle and its various kinds of centres",
+   "en": "Centroid: medians meet, cut 2 : 1 from the corner. Incentre: angle bisectors meet. Circumcentre: perpendicular bisectors of the sides meet. Orthocentre: altitudes meet. Inradius r = area ÷ s, where s is half the perimeter. Circumradius R = abc ÷ (4 × area). Equilateral triangle of side a: r = a/(2√3), R = a/√3.",
+   "te": "గురుత్వ కేంద్రం: మధ్యగత రేఖలు కలుస్తాయి, శీర్షం నుంచి 2 : 1 గా విభజిస్తుంది. అంతర కేంద్రం: కోణ సమద్విఖండన రేఖలు కలుస్తాయి. పరికేంద్రం: భుజాల లంబ సమద్విఖండన రేఖలు కలుస్తాయి. లంబ కేంద్రం: ఎత్తులు కలుస్తాయి. అంతర వ్యాసార్ధం r = వైశాల్యం ÷ s (s = చుట్టుకొలతలో సగం). పరివ్యాసార్ధం R = abc ÷ (4 × వైశాల్యం). భుజం a గల సమబాహు త్రిభుజం: r = a/(2√3), R = a/√3."
+  },
+  {
+   "topic": "Congruence and similarity of triangles",
+   "en": "Congruent: SSS, SAS, ASA, AAS, RHS (SSA and AAA do not prove it). Similar: AA, SAS, SSS. In similar triangles the sides, heights, medians and perimeters are in the same ratio k, and the areas are in the ratio k². A line parallel to one side cuts the other two sides in the same ratio.",
+   "te": "సర్వసమానత్వం: SSS, SAS, ASA, AAS, RHS (SSA, AAA తో నిరూపించలేం). సరూపత: AA, SAS, SSS. సరూప త్రిభుజాల్లో భుజాలు, ఎత్తులు, మధ్యగత రేఖలు, చుట్టుకొలతలు ఒకే నిష్పత్తి k లో ఉంటాయి; వైశాల్యాలు k² నిష్పత్తిలో ఉంటాయి. ఒక భుజానికి సమాంతరంగా గీసిన రేఖ మిగతా రెండు భుజాలను ఒకే నిష్పత్తిలో విభజిస్తుంది."
+  },
+  {
+   "topic": "Circle and its chords, tangents, angles subtended by chords of a circle, common tangents to two or more circles",
+   "en": "The perpendicular from the centre bisects a chord; equal chords are equally far from the centre. Angle at the centre = 2 × angle at the circle on the same arc; angle in a semicircle = 90°. A tangent is at 90° to the radius; two tangents from one point are equal. Centres d apart, radii r1 and r2: direct common tangent = √(d² − (r1 − r2)²), transverse = √(d² − (r1 + r2)²).",
+   "te": "కేంద్రం నుంచి గీసిన లంబం జ్యాను సమద్విఖండన చేస్తుంది; సమాన జ్యాలు కేంద్రం నుంచి సమాన దూరంలో ఉంటాయి. కేంద్రం వద్ద కోణం = అదే చాపంపై వృత్తం వద్ద కోణానికి 2 రెట్లు; అర్ధవృత్తంలో కోణం = 90°. స్పర్శరేఖ వ్యాసార్ధానికి 90°లో ఉంటుంది; ఒకే బిందువు నుంచి రెండు స్పర్శరేఖలు సమానం. కేంద్రాల దూరం d, వ్యాసార్ధాలు r1, r2: ప్రత్యక్ష ఉమ్మడి స్పర్శరేఖ = √(d² − (r1 − r2)²), తిర్యక్ = √(d² − (r1 + r2)²)."
+  },
+  {
+   "topic": "Triangle, quadrilaterals, regular polygons and circle",
+   "en": "Triangle area = ½ × base × height = √(s(s − a)(s − b)(s − c)); equilateral = (√3/4)a². Parallelogram = base × height; rhombus = ½ × d1 × d2; trapezium = ½ × (sum of parallel sides) × height. Circle: area πr², circumference 2πr. Regular polygon of n sides: each interior angle = (n − 2) × 180°/n; exterior angles total 360°; diagonals = n(n − 3)/2.",
+   "te": "త్రిభుజ వైశాల్యం = ½ × భూమి × ఎత్తు = √(s(s − a)(s − b)(s − c)); సమబాహు = (√3/4)a². సమాంతర చతుర్భుజం = భూమి × ఎత్తు; రాంబస్ = ½ × d1 × d2; ట్రెపీజియం = ½ × (సమాంతర భుజాల మొత్తం) × ఎత్తు. వృత్తం: వైశాల్యం πr², పరిధి 2πr. n భుజాల క్రమ బహుభుజి: ప్రతి అంతర కోణం = (n − 2) × 180°/n; బాహ్య కోణాల మొత్తం 360°; కర్ణాలు = n(n − 3)/2."
+  },
+  {
+   "topic": "Right prism, right circular cone and right circular cylinder",
+   "en": "Prism: volume = base area × height; side surface = base perimeter × height. Cylinder: volume πr²h, curved surface 2πrh, total surface 2πr(r + h). Cone: slant height l = √(r² + h²), volume ⅓πr²h, curved surface πrl, total surface πr(r + l). A cone holds one third of the cylinder with the same base and height.",
+   "te": "పట్టకం: ఘనపరిమాణం = భూ వైశాల్యం × ఎత్తు; పక్కతల వైశాల్యం = భూ చుట్టుకొలత × ఎత్తు. స్థూపం: ఘనపరిమాణం πr²h, వక్రతల వైశాల్యం 2πrh, సంపూర్ణతల వైశాల్యం 2πr(r + h). శంకువు: ఏటవాలు ఎత్తు l = √(r² + h²), ఘనపరిమాణం ⅓πr²h, వక్రతలం πrl, సంపూర్ణతలం πr(r + l). అదే భూమి, ఎత్తు గల స్థూపంలో మూడో వంతు శంకువు."
+  },
+  {
+   "topic": "Sphere, hemispheres and rectangular parallelepiped",
+   "en": "Sphere: volume (4/3)πr³, surface 4πr². Hemisphere: volume (2/3)πr³, curved surface 2πr², total surface 3πr². Cuboid: volume lbh, surface 2(lb + bh + hl), diagonal √(l² + b² + h²). Cube: volume a³, surface 6a², diagonal a√3. When a solid is melted and recast, the volume stays the same.",
+   "te": "గోళం: ఘనపరిమాణం (4/3)πr³, ఉపరితలం 4πr². అర్ధగోళం: ఘనపరిమాణం (2/3)πr³, వక్రతలం 2πr², సంపూర్ణతలం 3πr². దీర్ఘఘనం: ఘనపరిమాణం lbh, ఉపరితలం 2(lb + bh + hl), కర్ణం √(l² + b² + h²). ఘనం: ఘనపరిమాణం a³, ఉపరితలం 6a², కర్ణం a√3. ఒక ఘనవస్తువును కరిగించి మరో ఆకారంలో పోస్తే ఘనపరిమాణం మారదు."
+  },
+  {
+   "topic": "Regular right pyramid with triangular or square base",
+   "en": "Volume = ⅓ × base area × height. Side surface = ½ × base perimeter × slant height. Total surface = side surface + base area. Square base of side a and height h: slant height = √(h² + (a/2)²). Regular tetrahedron of edge a: volume a³/(6√2), total surface √3 a².",
+   "te": "ఘనపరిమాణం = ⅓ × భూ వైశాల్యం × ఎత్తు. పక్కతల వైశాల్యం = ½ × భూ చుట్టుకొలత × ఏటవాలు ఎత్తు. సంపూర్ణతలం = పక్కతలం + భూ వైశాల్యం. భుజం a గల చతురస్ర భూమి, ఎత్తు h: ఏటవాలు ఎత్తు = √(h² + (a/2)²). అంచు a గల క్రమ చతుర్ముఖి: ఘనపరిమాణం a³/(6√2), సంపూర్ణతలం √3 a²."
+  },
+  {
+   "topic": "Trigonometric ratio, degree and radian measures",
+   "en": "sin = opposite/hypotenuse, cos = adjacent/hypotenuse, tan = opposite/adjacent. sin of 0°, 30°, 45°, 60°, 90° = 0, 1/2, 1/√2, √3/2, 1; cos is the same list backwards; tan = 0, 1/√3, 1, √3, not defined. π radians = 180°, so 1 radian is about 57.3°. Signs by quadrant: all positive in I, only sin in II, only tan in III, only cos in IV.",
+   "te": "sin = ఎదుటి భుజం/కర్ణం, cos = ఆసన్న భుజం/కర్ణం, tan = ఎదుటి భుజం/ఆసన్న భుజం. 0°, 30°, 45°, 60°, 90° లకు sin = 0, 1/2, 1/√2, √3/2, 1; cos కు ఇదే వరుస వెనక నుంచి; tan = 0, 1/√3, 1, √3, నిర్వచించలేదు. π రేడియన్లు = 180°; కాబట్టి 1 రేడియన్ సుమారు 57.3°. పాదాల వారీ గుర్తులు: I లో అన్నీ ధనాత్మకం, II లో sin మాత్రమే, III లో tan మాత్రమే, IV లో cos మాత్రమే."
+  },
+  {
+   "topic": "Standard identities and complementary angles",
+   "en": "sin²θ + cos²θ = 1; 1 + tan²θ = sec²θ; 1 + cot²θ = cosec²θ. Complementary angles: sin(90° − θ) = cos θ, tan(90° − θ) = cot θ, sec(90° − θ) = cosec θ. So if A + B = 90°, then tan A × tan B = 1 and sin²A + sin²B = 1.",
+   "te": "sin²θ + cos²θ = 1; 1 + tan²θ = sec²θ; 1 + cot²θ = cosec²θ. పూరక కోణాలు: sin(90° − θ) = cos θ, tan(90° − θ) = cot θ, sec(90° − θ) = cosec θ. కాబట్టి A + B = 90° అయితే tan A × tan B = 1, sin²A + sin²B = 1."
+  },
+  {
+   "topic": "Heights and distances",
+   "en": "Draw the right triangle first. The angle of elevation is measured up from the horizontal and the angle of depression down from it; for the same two points they are equal. Sides: 45° gives 1 : 1 : √2; 30° and 60° give 1 : √3 : 2. At 60° a tower is √3 times your distance from it; at 30° it is your distance ÷ √3.",
+   "te": "ముందు లంబకోణ త్రిభుజం గీయండి. ఊర్ధ్వ కోణాన్ని క్షితిజ సమాంతర రేఖ నుంచి పైకి, నిమ్న కోణాన్ని కిందికి కొలుస్తారు; అవే రెండు బిందువులకు ఈ రెండూ సమానం. భుజాలు: 45° కు 1 : 1 : √2; 30°, 60° లకు 1 : √3 : 2. 60° వద్ద గోపురం ఎత్తు మీ దూరానికి √3 రెట్లు; 30° వద్ద మీ దూరం ÷ √3."
+  },
+  {
+   "topic": "Histogram, frequency polygon, bar diagram and pie chart",
+   "en": "Pie chart: 360° = 100%, so 1% = 3.6° and 18° = 5%. Bar diagram: bars with gaps; compare the heights. Histogram: bars touch, class intervals on the x-axis, area shows frequency. Frequency polygon: join the mid-points of the tops of the histogram bars. Read the title, the units and the scale before the first question.",
+   "te": "పై చార్ట్: 360° = 100%; కాబట్టి 1% = 3.6°, 18° = 5%. బార్ చిత్రం: బార్ల మధ్య ఖాళీ ఉంటుంది; ఎత్తులు పోల్చండి. హిస్టోగ్రామ్: బార్లు ఒకదానికొకటి తాకుతాయి, x-అక్షంపై తరగతి అంతరాలు, వైశాల్యం పౌనఃపున్యాన్ని చూపుతుంది. పౌనఃపున్య బహుభుజి: హిస్టోగ్రామ్ బార్ల పైభాగాల మధ్య బిందువులను కలపండి. మొదటి ప్రశ్నకు ముందు శీర్షిక, యూనిట్లు, స్కేలు చదవండి."
+  },
+  {
+   "topic": "Ability to understand correct English",
+   "en": "Check a sentence in this order: subject and verb agree, the tense stays the same, the pronoun matches its noun, the preposition is right, the article is right. 'Each', 'every', 'either' and 'neither' take a singular verb. With 'neither … nor', the verb follows the nearer subject.",
+   "te": "వాక్యాన్ని ఈ వరుసలో సరిచూడండి: కర్త, క్రియ పొందిక; కాలం (tense) మారకపోవడం; సర్వనామం తన నామవాచకానికి సరిపోవడం; సరైన preposition; సరైన article. 'Each', 'every', 'either', 'neither' తర్వాత ఏకవచన క్రియ వస్తుంది. 'neither … nor' లో క్రియ దగ్గరి కర్తను అనుసరిస్తుంది."
+  },
+  {
+   "topic": "Basic comprehension",
+   "en": "Read the questions first, then the passage. Mark names, numbers and turning words such as 'but', 'however' and 'therefore'. The answer must rest on a line in the passage; if you cannot point to the line, it is not the answer.",
+   "te": "ముందు ప్రశ్నలు చదవండి, తర్వాత ప్యాసేజీ. పేర్లు, సంఖ్యలు, 'but', 'however', 'therefore' లాంటి మలుపు పదాలను గుర్తించండి. జవాబుకు ప్యాసేజీలోని ఒక వాక్యం ఆధారంగా ఉండాలి; ఆ వాక్యాన్ని చూపించలేకపోతే అది జవాబు కాదు."
+  },
+  {
+   "topic": "Writing ability",
+   "en": "Tier I is multiple choice, so practise writing through sentence order and sentence improvement questions. A good paragraph has a topic sentence, supporting lines in order and a closing line. Linking words show the order: first, then, however, therefore, finally.",
+   "te": "టైర్ I బహుళైచ్ఛిక పరీక్ష; కాబట్టి రాత నైపుణ్యాన్ని వాక్య క్రమం, వాక్య మెరుగుదల ప్రశ్నలతో సాధన చేయండి. మంచి పేరాలో అంశాన్ని చెప్పే వాక్యం, వరుసలో బలపరిచే వాక్యాలు, ముగింపు వాక్యం ఉంటాయి. అనుసంధాన పదాలు క్రమాన్ని చూపుతాయి: first, then, however, therefore, finally."
+  },
+  {
+   "topic": "Number Systems: computation of whole number, decimal and fractions; relationship between numbers",
+   "en": "Number of factors of N = p^a × q^b is (a + 1)(b + 1): 72 = 2³ × 3² has 12. The remainder of a product is the product of the remainders. Sum of the first n natural numbers is n(n + 1)/2; of the first n odd numbers n²; of the first n even numbers n(n + 1). Recurring decimals: 0.333… = 3/9 and 0.2727… = 27/99.",
+   "te": "N = p^a × q^b కు కారణాంకాల సంఖ్య (a + 1)(b + 1): 72 = 2³ × 3² కు 12. లబ్ధం శేషం = శేషాల లబ్ధం (శేషం). మొదటి n సహజ సంఖ్యల మొత్తం n(n + 1)/2; మొదటి n బేసి సంఖ్యల మొత్తం n²; మొదటి n సరి సంఖ్యల మొత్తం n(n + 1). ఆవర్తన దశాంశాలు: 0.333… = 3/9, 0.2727… = 27/99."
+  },
+  {
+   "topic": "Fundamental arithmetical operations: percentages, ratio and proportion, square roots, averages, interest (simple and compound)",
+   "en": "Write every change as a multiplying fraction: +25% is × 5/4, −20% is × 4/5, 10% compound for 2 years is × (11/10)². Interest paid half-yearly: use half the rate for twice the number of periods. Money doubles at compound interest in about 72 ÷ rate years. New average after adding one item = old average + (new item − old average) ÷ new count.",
+   "te": "ప్రతి మార్పును గుణించే భిన్నంగా రాయండి: +25% అంటే × 5/4, −20% అంటే × 4/5, 10% చక్రవడ్డీ 2 ఏళ్లకు × (11/10)². అర్ధ సంవత్సరానికి వడ్డీ కడితే: రేటులో సగం, కాలావధులు రెట్టింపు. చక్రవడ్డీలో డబ్బు సుమారు 72 ÷ రేటు ఏళ్లలో రెట్టింపవుతుంది. ఒక అంశం కలిపాక కొత్త సగటు = పాత సగటు + (కొత్త అంశం − పాత సగటు) ÷ కొత్త సంఖ్య."
+  },
+  {
+   "topic": "Fundamental arithmetical operations: profit and loss, discount, partnership business, mixture and alligation, time and distance, time and work",
+   "en": "Choose a base number that removes fractions: cost price = 100 for profit and discount; total work = LCM of the days; distance = LCM of the speeds. Example: cost 100, marked 150, discount 20%, so it sells at 120 and the profit is 20%. Two people who start together cover distances in the ratio of their speeds. Wages are shared in the ratio of work done.",
+   "te": "భిన్నాలు రాకుండా చేసే ఆధార సంఖ్యను ఎంచుకోండి: లాభం, డిస్కౌంట్‌కు కొన్న ధర = 100; మొత్తం పని = రోజుల క.సా.గు; దూరం = వేగాల క.సా.గు. ఉదాహరణ: కొన్న ధర 100, ప్రకటిత ధర 150, డిస్కౌంట్ 20%; అమ్మిన ధర 120, లాభం 20%. ఒకేసారి బయలుదేరిన ఇద్దరు తమ వేగాల నిష్పత్తిలో దూరాలు ప్రయాణిస్తారు. కూలీని చేసిన పని నిష్పత్తిలో పంచుతారు."
+  },
+  {
+   "topic": "Algebra: basic algebraic identities of school algebra and elementary surds (simple problems) and graphs of linear equations",
+   "en": "Three moves solve most questions. One: put easy values (x = 1, or a = b = c) and test the options. Two: x + 1/x = 2 means x = 1; x + 1/x = −2 means x = −1. Three: a² + b² + c² − ab − bc − ca = 0 means a = b = c. Surds: √a × √b = √(ab) and (√a + √b)(√a − √b) = a − b. The line y = mx + c has slope m and cuts the y-axis at c.",
+   "te": "మూడు పద్ధతులతో చాలా ప్రశ్నలు వస్తాయి. ఒకటి: సులభ విలువలు (x = 1, లేదా a = b = c) పెట్టి ఆప్షన్లను పరీక్షించండి. రెండు: x + 1/x = 2 అంటే x = 1; x + 1/x = −2 అంటే x = −1. మూడు: a² + b² + c² − ab − bc − ca = 0 అంటే a = b = c. కరణులు: √a × √b = √(ab), (√a + √b)(√a − √b) = a − b. y = mx + c రేఖ వాలు m; అది y-అక్షాన్ని c వద్ద ఖండిస్తుంది."
+  },
+  {
+   "topic": "Geometry: familiarity with elementary geometric figures and facts: triangle and its various kinds of centres, congruence and similarity of triangles, circle and its chords, tangents, angles subtended by chords of a circle, common tangents to two or more circles",
+   "en": "The angles of a triangle add up to 180°; an exterior angle equals the two opposite interior angles. For triangle ABC: angle BIC = 90° + A/2 at the incentre, angle BOC = 2A at the circumcentre, angle BHC = 180° − A at the orthocentre. Right triangle: the circumcentre is the mid-point of the hypotenuse. The angle between a tangent and a chord equals the angle in the alternate segment.",
+   "te": "త్రిభుజ కోణాల మొత్తం 180°; బాహ్య కోణం ఎదుటి రెండు అంతర కోణాల మొత్తానికి సమానం. త్రిభుజం ABC లో: అంతర కేంద్రం వద్ద కోణం BIC = 90° + A/2, పరికేంద్రం వద్ద కోణం BOC = 2A, లంబ కేంద్రం వద్ద కోణం BHC = 180° − A. లంబకోణ త్రిభుజంలో పరికేంద్రం కర్ణం మధ్య బిందువు. స్పర్శరేఖ, జ్యా మధ్య కోణం ఏకాంతర వృత్తఖండంలోని కోణానికి సమానం."
+  },
+  {
+   "topic": "Mensuration: triangle, quadrilaterals, regular polygons, circle, right prism, right circular cone, right circular cylinder, sphere, hemispheres, rectangular parallelepiped, regular right pyramid with triangular or square base",
+   "en": "Scale rule: if every length is multiplied by k, area is multiplied by k² and volume by k³. Radius up 10%: circle area up 21%, sphere volume up 33.1%. Melting and recasting: number of small pieces = big volume ÷ small volume. A sheet rolled into a cylinder: one side of the sheet becomes the circumference. Path of width w around an l × b field: area = 2w(l + b + 2w).",
+   "te": "స్కేలు నియమం: ప్రతి పొడవును k తో గుణిస్తే వైశాల్యం k² రెట్లు, ఘనపరిమాణం k³ రెట్లు అవుతుంది. వ్యాసార్ధం 10% పెరిగితే: వృత్త వైశాల్యం 21%, గోళ ఘనపరిమాణం 33.1% పెరుగుతుంది. కరిగించి పోయడం: చిన్న ముక్కల సంఖ్య = పెద్ద ఘనపరిమాణం ÷ చిన్న ఘనపరిమాణం. రేకును స్థూపంగా చుడితే: రేకు ఒక భుజం పరిధి అవుతుంది. l × b పొలం చుట్టూ w వెడల్పు బాట: వైశాల్యం = 2w(l + b + 2w)."
+  },
+  {
+   "topic": "Trigonometry: trigonometric ratios, complementary angles, height and distances (simple problems only), standard identities like sin²θ + cos²θ = 1 etc.",
+   "en": "When a result must hold for every θ, test the options with θ = 45° or 0°. a sin θ + b cos θ lies between −√(a² + b²) and +√(a² + b²). a sin²θ + b cos²θ lies between a and b. If sin θ + cos θ = k then sin θ cos θ = (k² − 1)/2. If sec θ + tan θ = p then sec θ − tan θ = 1/p.",
+   "te": "ప్రతి θ కు నిజమయ్యే ఫలితమైతే θ = 45° లేదా 0° పెట్టి ఆప్షన్లను పరీక్షించండి. a sin θ + b cos θ విలువ −√(a² + b²), +√(a² + b²) మధ్య ఉంటుంది. a sin²θ + b cos²θ విలువ a, b మధ్య ఉంటుంది. sin θ + cos θ = k అయితే sin θ cos θ = (k² − 1)/2. sec θ + tan θ = p అయితే sec θ − tan θ = 1/p."
+  },
+  {
+   "topic": "Statistics and probability: use of tables and graphs: histogram, frequency polygon, bar-diagram, pie-chart",
+   "en": "For every table or graph: read the title, the units and the total first. Percentage change = (new − old) ÷ old × 100. Pie chart: value = angle ÷ 360 × total. Round the numbers to two figures to choose between options, and calculate exactly only when two options are close.",
+   "te": "ప్రతి పట్టిక లేదా గ్రాఫ్‌లో ముందు శీర్షిక, యూనిట్లు, మొత్తం చదవండి. శాతం మార్పు = (కొత్తది − పాతది) ÷ పాతది × 100. పై చార్ట్: విలువ = కోణం ÷ 360 × మొత్తం. ఆప్షన్ల మధ్య ఎంచుకోవడానికి సంఖ్యలను రెండు అంకెలకు సవరించండి; రెండు ఆప్షన్లు దగ్గరగా ఉన్నప్పుడే ఖచ్చితంగా లెక్కించండి."
+  },
+  {
+   "topic": "Statistics and probability: measures of central tendency: mean, median, mode, standard deviation",
+   "en": "Mean = sum ÷ count. Median: sort first; odd count gives the middle value, even count gives the mean of the two middle values. Mode = the most frequent value. Rough link: mode = 3 × median − 2 × mean. Standard deviation = √(mean of the squared gaps from the mean). Add a constant to every value: the mean shifts, the SD stays. Multiply every value by k: the mean is × k and the SD is × |k|.",
+   "te": "సగటు = మొత్తం ÷ సంఖ్య. మధ్యగతం: ముందు వరుసలో పెట్టండి; బేసి సంఖ్య అయితే మధ్య విలువ, సరి సంఖ్య అయితే మధ్య రెండు విలువల సగటు. బాహుళకం = ఎక్కువసార్లు వచ్చే విలువ. సుమారు సంబంధం: బాహుళకం = 3 × మధ్యగతం − 2 × సగటు. ప్రామాణిక విచలనం = √(సగటు నుంచి తేడాల వర్గాల సగటు). ప్రతి విలువకు స్థిరాంకం కలిపితే సగటు మారుతుంది, SD మారదు. ప్రతి విలువను k తో గుణిస్తే సగటు × k, SD × |k|."
+  },
+  {
+   "topic": "Statistics and probability: calculation of simple probabilities",
+   "en": "Probability = favourable outcomes ÷ all outcomes, always between 0 and 1. P(not A) = 1 − P(A). One die has 6 outcomes; two dice have 36, and a sum of 7 comes in 6 ways, so 1/6. A pack has 52 cards: 4 suits of 13, 26 red, 26 black, 12 face cards, 4 aces. 'At least one' = 1 − P(none).",
+   "te": "సంభావ్యత = అనుకూల ఫలితాలు ÷ మొత్తం ఫలితాలు; ఎప్పుడూ 0, 1 మధ్య ఉంటుంది. P(A కాదు) = 1 − P(A). ఒక పాచికకు 6 ఫలితాలు; రెండు పాచికలకు 36; మొత్తం 7 రావడానికి 6 మార్గాలు, కాబట్టి 1/6. పేకలో 52 ముక్కలు: 13 చొప్పున 4 రకాలు, 26 ఎరుపు, 26 నలుపు, 12 బొమ్మ ముక్కలు, 4 ఆసులు. 'కనీసం ఒకటి' = 1 − P(ఏదీ కాదు)."
+  },
+  {
+   "topic": "Tier-II reasoning: semantic analogy, symbolic/number analogy and figural analogy",
+   "en": "Test the usual links in order: worker and tool, part and whole, cause and effect, place and thing, degree (warm : hot), opposite. Number pairs: ×, +, n², n³, n² + 1, n² − 1, n(n + 1). Figures: check turn (steps of 90°), flip (mirror), count and shading, one at a time.",
+   "te": "సాధారణ సంబంధాలను వరుసలో పరీక్షించండి: పనివాడు, పనిముట్టు; భాగం, మొత్తం; కారణం, ఫలితం; స్థలం, వస్తువు; స్థాయి (warm : hot); వ్యతిరేకం. సంఖ్యా జంటలు: ×, +, n², n³, n² + 1, n² − 1, n(n + 1). బొమ్మలు: తిప్పడం (90° చొప్పున), అద్దం ప్రతిబింబం, లెక్క, షేడింగ్ ఒక్కొక్కటిగా చూడండి."
+  },
+  {
+   "topic": "Tier-II reasoning: semantic classification, symbolic/number classification and figural classification",
+   "en": "Three of the four share a rule; prove it for all three before you mark. Number pairs: test the same operation in each pair (difference, ratio, square). Letter groups: write the gaps between the letters (+2, +3 …); the group with a different gap pattern is the odd one. Figures: count sides, lines and dots.",
+   "te": "నాలుగింటిలో మూడింటికి ఒకే నియమం ఉంటుంది; గుర్తించే ముందు ఆ మూడింటికీ నిరూపించండి. సంఖ్యా జంటలు: ప్రతి జంటలో అదే క్రియను పరీక్షించండి (తేడా, నిష్పత్తి, వర్గం). అక్షర గుంపులు: అక్షరాల మధ్య దూరాలు రాయండి (+2, +3 …); దూరాల నమూనా వేరుగా ఉన్న గుంపే భిన్నమైనది. బొమ్మలు: భుజాలు, గీతలు, చుక్కలు లెక్కించండి."
+  },
+  {
+   "topic": "Tier-II reasoning: semantic series, number series, figural series and trends",
+   "en": "Keep four lists ready: squares 1, 4, 9, 16, 25; cubes 1, 8, 27, 64, 125; primes 2, 3, 5, 7, 11, 13; triangular numbers 1, 3, 6, 10, 15. If one line of differences does not explain a series, split it into odd and even places. Word series follow dictionary order. Figure series: follow one element at a time through all the frames.",
+   "te": "నాలుగు జాబితాలు సిద్ధంగా ఉంచుకోండి: వర్గాలు 1, 4, 9, 16, 25; ఘనాలు 1, 8, 27, 64, 125; ప్రధాన సంఖ్యలు 2, 3, 5, 7, 11, 13; త్రిభుజ సంఖ్యలు 1, 3, 6, 10, 15. ఒక వరుస తేడాలతో శ్రేణి తేలకపోతే, దాన్ని బేసి, సరి స్థానాలుగా విడదీయండి. పదాల శ్రేణి నిఘంటువు క్రమంలో ఉంటుంది. బొమ్మల శ్రేణి: అన్ని ఫ్రేముల్లో ఒక్కో అంశాన్ని విడిగా అనుసరించండి."
+  },
+  {
+   "topic": "Tier-II reasoning: symbolic operations, numerical operations, word building, coding and de-coding",
+   "en": "Interchange questions: swap the two signs or numbers first, write the new line, then use BODMAS. Coding by sentence: the word common to two sentences has the code common to both. Letter-shift codes: write the shift under each letter (+1, +2 …) and apply the same shifts to the new word. Word building: cross out each letter as you use it.",
+   "te": "మార్పిడి ప్రశ్నలు: ముందు ఆ రెండు గుర్తులను లేదా సంఖ్యలను మార్చి, కొత్త వరుస రాసి, తర్వాత BODMAS వాడండి. వాక్యాల కోడింగ్: రెండు వాక్యాల్లో ఉమ్మడిగా ఉన్న పదానికి రెండింటిలో ఉమ్మడిగా ఉన్న కోడ్. అక్షరాల మార్పు కోడ్‌లు: ప్రతి అక్షరం కింద మార్పు రాసి (+1, +2 …), అవే మార్పులను కొత్త పదానికి వాడండి. పద నిర్మాణం: వాడిన ప్రతి అక్షరాన్ని కొట్టేయండి."
+  },
+  {
+   "topic": "Tier-II reasoning: space orientation, Venn diagrams, drawing inferences, punched hole / pattern-folding and unfolding, figural pattern-folding and completion, embedded figures",
+   "en": "Mirror image: left and right swap; top and bottom stay. Water image: top and bottom swap; left and right stay. Directions: draw North up and mark every turn. Paper folding: unfold in the reverse order and mirror the holes across each fold. Venn diagrams: ask whether one group is inside another, overlaps it or stays apart. Embedded figure: look for its longest line first.",
+   "te": "అద్దం ప్రతిబింబం: ఎడమ, కుడి మారతాయి; పైన, కింద మారవు. నీటి ప్రతిబింబం: పైన, కింద మారతాయి; ఎడమ, కుడి మారవు. దిశలు: ఉత్తరాన్ని పైన గీసి ప్రతి మలుపును గుర్తించండి. కాగితం మడత: వ్యతిరేక వరుసలో విప్పి, ప్రతి మడతకు అవతల రంధ్రాలను ప్రతిబింబించండి. వెన్ చిత్రాలు: ఒక గుంపు మరొకదాని లోపల ఉందా, కొంత కలుస్తోందా, విడిగా ఉందా అని అడగండి. దాగిన బొమ్మ: ముందు దాని పొడవైన గీతను వెతకండి."
+  },
+  {
+   "topic": "Tier-II reasoning: critical thinking, problem solving, emotional intelligence, social intelligence, other sub-topics, if any",
+   "en": "Assumption: something the speaker must believe for the statement to make sense. Course of action: choose the step that is practical and deals with the cause, not an extreme step. Cause and effect: the cause comes first in time. People questions: listen, stay fair, follow the rules, and take the matter to the right person.",
+   "te": "ఊహ (assumption): వాక్యం అర్థవంతం కావాలంటే మాట్లాడే వ్యక్తి నమ్మి ఉండాల్సిన విషయం. చర్య (course of action): ఆచరణ సాధ్యమైన, కారణాన్ని పరిష్కరించే చర్యను ఎంచుకోండి; తీవ్రమైన చర్యను కాదు. కారణం, ఫలితం: కాలంలో కారణమే ముందు వస్తుంది. వ్యక్తుల ప్రశ్నలు: వినండి, న్యాయంగా ఉండండి, నియమాలు పాటించండి, విషయాన్ని సరైన వ్యక్తి దగ్గరకు తీసుకెళ్లండి."
+  },
+  {
+   "topic": "Vocabulary",
+   "en": "Learn words in families from one root: 'bene' (good) gives benefit, benevolent, benefactor; 'mal' (bad) gives malice, malfunction, malnutrition. Write ten new words a day with one sentence of your own for each. Cover the meanings and test yourself the next morning, after three days and after a week.",
+   "te": "ఒకే మూలం నుంచి వచ్చే పదాలను కుటుంబాలుగా నేర్చుకోండి: 'bene' (మంచి) నుంచి benefit, benevolent, benefactor; 'mal' (చెడు) నుంచి malice, malfunction, malnutrition. రోజుకు పది కొత్త పదాలను, ఒక్కోదానికి మీ సొంత వాక్యంతో రాయండి. అర్థాలను మూసి మరుసటి ఉదయం, మూడు రోజుల తర్వాత, వారం తర్వాత మిమ్మల్ని పరీక్షించుకోండి."
+  },
+  {
+   "topic": "Grammar",
+   "en": "Eight parts of speech: noun, pronoun, verb, adjective, adverb, preposition, conjunction, interjection. Rules asked most: 'one of the' + plural noun + singular verb; after 'did' use the base verb; 'if I were', not 'if I was', for an unreal wish; 'since' with a point of time and 'for' with a length of time.",
+   "te": "ఎనిమిది భాషాభాగాలు: noun, pronoun, verb, adjective, adverb, preposition, conjunction, interjection. ఎక్కువగా అడిగే నియమాలు: 'one of the' + బహువచన నామవాచకం + ఏకవచన క్రియ; 'did' తర్వాత క్రియ మూల రూపం; నిజం కాని కోరికకు 'if I were', 'if I was' కాదు; కాల బిందువుతో 'since', కాల వ్యవధితో 'for'."
+  },
+  {
+   "topic": "Sentence structure",
+   "en": "Simple sentence: one clause. Compound: two main clauses joined by for, and, nor, but, or, yet, so. Complex: one main clause and one or more clauses that begin with because, although, when, if, who, which or that. Find the verb first, then ask 'who?' to find the subject.",
+   "te": "Simple వాక్యం: ఒకే clause. Compound: for, and, nor, but, or, yet, so లతో కలిపిన రెండు ప్రధాన clauses. Complex: ఒక ప్రధాన clause, దానితో because, although, when, if, who, which, that లతో మొదలయ్యే ఒకటి లేదా ఎక్కువ clauses. ముందు క్రియను కనుక్కోండి; తర్వాత 'ఎవరు?' అని అడిగి కర్తను కనుక్కోండి."
+  },
+  {
+   "topic": "Synonyms / homonyms and their correct usage",
+   "en": "Learn sound-alike pairs with one sentence each: accept (take), except (leaving out); affect (verb), effect (noun); principal (head, main), principle (rule); stationary (not moving), stationery (paper and pens); complement (completes), compliment (praise). For synonyms, put the option into the sentence: the right one keeps both the meaning and the tone.",
+   "te": "ఒకేలా వినిపించే జంటలను ఒక్కో వాక్యంతో నేర్చుకోండి: accept (తీసుకోవడం), except (మినహా); affect (క్రియ), effect (నామవాచకం); principal (అధిపతి, ముఖ్యమైన), principle (సూత్రం); stationary (కదలని), stationery (కాగితం, పెన్నులు); complement (పూర్తి చేసేది), compliment (ప్రశంస). సమానార్థకాలకు ఆప్షన్‌ను వాక్యంలో పెట్టి చూడండి: సరైనది అర్థాన్నీ, ధ్వనినీ మార్చదు."
+  },
+  {
+   "topic": "Antonyms and their correct usage",
+   "en": "Prefixes that flip the meaning: un- (unhappy), in- (inactive), im- (impossible), il- (illegal), ir- (irregular), dis- (dislike), non- (non-stop). First fix the meaning of the given word in its sentence, then look for the opposite. The trap option is often a synonym.",
+   "te": "అర్థాన్ని తిప్పే ఉపసర్గలు: un- (unhappy), in- (inactive), im- (impossible), il- (illegal), ir- (irregular), dis- (dislike), non- (non-stop). ముందు ఇచ్చిన పదానికి ఆ వాక్యంలో ఉన్న అర్థాన్ని నిర్ధారించుకోండి; తర్వాత వ్యతిరేకార్థం వెతకండి. ఉచ్చు ఆప్షన్ తరచూ సమానార్థకమే."
+  },
+  {
+   "topic": "Spot the error",
+   "en": "Read the sentence part by part and check: the verb agrees with the subject; the tense is steady; pronoun case ('between you and me'); comparison ('senior to', not 'senior than'); no double negative; the right preposition ('discuss the matter', not 'discuss about'). If every part is right, mark 'No error'.",
+   "te": "వాక్యాన్ని భాగాలుగా చదివి సరిచూడండి: క్రియ కర్తతో పొందిక; కాలం మారకపోవడం; సర్వనామ రూపం ('between you and me'); పోలిక ('senior to', 'senior than' కాదు); రెండు నిషేధాలు వద్దు; సరైన preposition ('discuss the matter', 'discuss about' కాదు). ప్రతి భాగం సరిగ్గా ఉంటే 'No error' గుర్తించండి."
+  },
+  {
+   "topic": "Fill in the blanks",
+   "en": "Read the whole sentence before the options. Look for the clue word: 'but' and 'although' ask for a contrast; 'and' and 'because' keep the same direction. Fixed pairs: either … or, neither … nor, not only … but also, hardly … when, no sooner … than.",
+   "te": "ఆప్షన్లకు ముందు పూర్తి వాక్యం చదవండి. సూచన పదాన్ని వెతకండి: 'but', 'although' వ్యతిరేక భావాన్ని కోరతాయి; 'and', 'because' అదే దిశను కొనసాగిస్తాయి. స్థిర జంటలు: either … or, neither … nor, not only … but also, hardly … when, no sooner … than."
+  },
+  {
+   "topic": "Spellings / detecting mis-spelt words",
+   "en": "'i before e except after c' when the sound is 'ee': believe, receive. Double letters to learn: accommodate (cc, mm), committee (mm, tt, ee), occurrence (cc, rr), embarrass (rr, ss), necessary (one c, two s). Write each hard word three times today and once from memory tomorrow.",
+   "te": "'ee' శబ్దం ఉన్నప్పుడు 'c తర్వాత తప్ప e కు ముందు i': believe, receive. నేర్చుకోవాల్సిన జంట అక్షరాలు: accommodate (cc, mm), committee (mm, tt, ee), occurrence (cc, rr), embarrass (rr, ss), necessary (ఒక c, రెండు s). ప్రతి కష్టమైన పదాన్ని ఈ రోజు మూడుసార్లు, రేపు చూడకుండా ఒకసారి రాయండి."
+  },
+  {
+   "topic": "Idioms and phrases",
+   "en": "Learn idioms as small pictures, five a day, with one sentence each: 'a piece of cake' (very easy), 'once in a blue moon' (very rarely), 'break the ice' (start a conversation), 'hit the nail on the head' (say exactly the right thing), 'burn the midnight oil' (work late into the night).",
+   "te": "జాతీయాలను చిన్న బొమ్మలుగా, రోజుకు ఐదు, ఒక్కో వాక్యంతో నేర్చుకోండి: 'a piece of cake' (చాలా సులభం), 'once in a blue moon' (చాలా అరుదుగా), 'break the ice' (సంభాషణ మొదలుపెట్టడం), 'hit the nail on the head' (సరిగ్గా సరైన మాట చెప్పడం), 'burn the midnight oil' (అర్ధరాత్రి దాకా పనిచేయడం)."
+  },
+  {
+   "topic": "One word substitution",
+   "en": "Group by ending. -cide (killing): homicide, of a person; genocide, of a people; pesticide, of pests. -cracy (rule by): democracy, the people; autocracy, one person; bureaucracy, officials. -phobia (fear of): hydrophobia, water; claustrophobia, closed places. -logy (study of): biology, life; geology, the earth.",
+   "te": "చివరి భాగం ప్రకారం గుంపులు చేయండి. -cide (చంపడం): homicide, మనిషిని; genocide, ఒక జాతిని; pesticide, చీడలను. -cracy (పాలన): democracy, ప్రజల; autocracy, ఒక వ్యక్తి; bureaucracy, అధికారుల. -phobia (భయం): hydrophobia, నీరు; claustrophobia, మూసి ఉన్న ప్రదేశాలు. -logy (అధ్యయనం): biology, జీవం; geology, భూమి."
+  },
+  {
+   "topic": "Improvement of sentences",
+   "en": "Check the underlined part for: tense, agreement, parallel form ('to read, to write and to speak'), the right pair word, and extra words ('return back', 'repeat again'). If the original is right, choose 'No improvement'; do not change a correct sentence.",
+   "te": "గీత గీసిన భాగంలో చూడండి: కాలం, పొందిక, సమాంతర రూపం ('to read, to write and to speak'), సరైన జంట పదం, అనవసర పదాలు ('return back', 'repeat again'). అసలు వాక్యం సరిగ్గా ఉంటే 'No improvement' ఎంచుకోండి; సరైన వాక్యాన్ని మార్చవద్దు."
+  },
+  {
+   "topic": "Active / passive voice of verbs",
+   "en": "Active to passive: the object comes first, the verb becomes a 'be' form + third form, and the subject goes after 'by'. 'She writes a letter' becomes 'A letter is written by her'. The tense stays: is writing → is being written; wrote → was written; has written → has been written; will write → will be written.",
+   "te": "Active నుంచి passive కు: object ముందుకు వస్తుంది, క్రియ 'be' రూపం + మూడో రూపం అవుతుంది, subject 'by' తర్వాత వెళ్తుంది. 'She writes a letter' → 'A letter is written by her'. కాలం మారదు: is writing → is being written; wrote → was written; has written → has been written; will write → will be written."
+  },
+  {
+   "topic": "Conversion into direct / indirect narration",
+   "en": "'Said to' becomes 'told'. Drop the quotation marks and add 'that'; for a question use 'if' or the question word; for an order use 'to'. When the reporting verb is in the past, the tense goes one step back: is → was, will → would, has → had. Words shift: now → then, today → that day, tomorrow → the next day, here → there, this → that.",
+   "te": "'Said to' → 'told'. కొటేషన్ గుర్తులు తీసి 'that' చేర్చండి; ప్రశ్నకు 'if' లేదా ప్రశ్న పదం; ఆజ్ఞకు 'to'. Reporting verb భూతకాలంలో ఉంటే కాలం ఒక మెట్టు వెనక్కి వెళ్తుంది: is → was, will → would, has → had. పదాలు మారతాయి: now → then, today → that day, tomorrow → the next day, here → there, this → that."
+  },
+  {
+   "topic": "Shuffling of sentence parts",
+   "en": "Find the part with the subject first; it usually opens the sentence. Then join the verb, then the object, then time and place. Linked pairs sit together: a preposition and its noun, and 'who' or 'which' right after the noun it describes.",
+   "te": "ముందు కర్త ఉన్న భాగాన్ని కనుక్కోండి; సాధారణంగా వాక్యం దానితోనే మొదలవుతుంది. తర్వాత క్రియ, ఆపై కర్మ, ఆ తర్వాత కాలం, స్థలం కలపండి. జత పదాలు కలిసే ఉంటాయి: preposition, దాని నామవాచకం; 'who' లేదా 'which' అది వర్ణించే నామవాచకం వెంటనే వస్తుంది."
+  },
+  {
+   "topic": "Shuffling of sentences in a passage",
+   "en": "The opening sentence introduces the topic and has no 'he', 'it', 'this' or 'however'. Then chain the rest: a noun comes before the pronoun that points to it; 'but', 'so', 'also' and 'therefore' need a sentence before them. Find one sure pair and drop the options that break it.",
+   "te": "మొదటి వాక్యం అంశాన్ని పరిచయం చేస్తుంది; అందులో 'he', 'it', 'this', 'however' ఉండవు. తర్వాత మిగతావి గొలుసుగా కలపండి: నామవాచకం దాన్ని సూచించే సర్వనామానికి ముందు వస్తుంది; 'but', 'so', 'also', 'therefore' లకు ముందు ఒక వాక్యం ఉండాలి. ఖచ్చితమైన ఒక జంటను కనుక్కుని, దాన్ని విడగొట్టే ఆప్షన్లను తీసేయండి."
+  },
+  {
+   "topic": "Cloze passage",
+   "en": "Read the whole passage once without filling anything, to catch the topic and the tense. Fill the sure blanks first. For the rest, test each option for grammar (does it fit the words before and after?) and for meaning (does it fit the passage?). Read it once more at the end.",
+   "te": "అంశం, కాలం పట్టుకోవడానికి ముందు ఏ ఖాళీనీ నింపకుండా ప్యాసేజీ మొత్తం ఒకసారి చదవండి. ఖచ్చితంగా తెలిసిన ఖాళీలను ముందు నింపండి. మిగతావాటికి ప్రతి ఆప్షన్‌ను వ్యాకరణం (ముందు, వెనక పదాలకు సరిపోతుందా?), అర్థం (ప్యాసేజీకి సరిపోతుందా?) పరంగా పరీక్షించండి. చివర్లో మరోసారి చదవండి."
+  },
+  {
+   "topic": "Comprehension passage: three or more paragraphs; at least one simple one based on a book or a story, the other two on current affairs, based on a report or an editorial",
+   "en": "Three kinds of question: fact (find the line), meaning of a word (read the sentence before and after it), and main idea or title (it must cover the whole passage, not one paragraph). Read the questions first. For passages on current affairs, answer only from the passage, even if you know more.",
+   "te": "మూడు రకాల ప్రశ్నలు: వాస్తవం (ఆ వాక్యాన్ని కనుక్కోండి), పదం అర్థం (దాని ముందు, వెనక వాక్యాలు చదవండి), ప్రధాన భావం లేదా శీర్షిక (ఒక పేరా కాదు, ప్యాసేజీ మొత్తానికి సరిపోవాలి). ముందు ప్రశ్నలు చదవండి. వర్తమాన అంశాల ప్యాసేజీల్లో మీకు ఇంకా ఎక్కువ తెలిసినా, ప్యాసేజీ నుంచే జవాబు ఇవ్వండి."
+  },
+  {
+   "topic": "Tier-II general awareness of the environment around the candidates and its application to society",
+   "en": "Learn each idea as a chain: cause, effect, what people do about it. Burning coal and oil gives more carbon dioxide, which warms the air, so countries move to solar and wind power. Cutting forests loosens the soil, which adds to floods, so people plant trees. For each chain add one example from your book or the news.",
+   "te": "ప్రతి అంశాన్ని గొలుసుగా నేర్చుకోండి: కారణం, ఫలితం, దానికి ప్రజలు చేసే పని. బొగ్గు, చమురు మండిస్తే కార్బన్ డయాక్సైడ్ పెరుగుతుంది; అది గాలిని వేడెక్కిస్తుంది; అందుకే దేశాలు సౌర, పవన విద్యుత్ వైపు మళ్లుతున్నాయి. అడవులు నరికితే నేల వదులవుతుంది; వరదలు పెరుగుతాయి; అందుకే మొక్కలు నాటుతారు. ప్రతి గొలుసుకు మీ పుస్తకం లేదా వార్తల నుంచి ఒక ఉదాహరణ చేర్చండి."
+  },
+  {
+   "topic": "Tier-II general awareness: knowledge of current events and of such matters of everyday observation and experience in their scientific aspect as may be expected of an educated person",
+   "en": "Keep two notebooks. Current events: one page a month under the headings national, international, economy, sports, awards and science; go back over the last six months before the exam. Everyday science: one 'why' line for each fact: iron rusts in air and water; salt lowers the temperature at which ice melts; sound needs a medium, light does not.",
+   "te": "రెండు నోట్‌బుక్‌లు పెట్టుకోండి. వర్తమాన అంశాలు: నెలకు ఒక పేజీ; జాతీయ, అంతర్జాతీయ, ఆర్థిక, క్రీడలు, అవార్డులు, సైన్స్ అనే శీర్షికలతో; పరీక్షకు ముందు గత ఆరు నెలలవి మళ్లీ చూడండి. నిత్యజీవిత సైన్స్: ప్రతి విషయానికి ఒక 'ఎందుకు' వాక్యం: గాలి, నీరు తగిలితే ఇనుము తుప్పు పడుతుంది; ఉప్పు మంచు కరిగే ఉష్ణోగ్రతను తగ్గిస్తుంది; ధ్వనికి మాధ్యమం కావాలి, కాంతికి అక్కర్లేదు."
+  },
+  {
+   "topic": "Tier-II general awareness: India and its neighboring countries, especially History, Culture, Geography, Economic Scene, General policy and scientific research",
+   "en": "Make one page for each of the six areas named in the syllabus: history, culture, geography, economy, policy and science. Keep one map or one timeline on each page and say it from memory once a week. For each neighbour write its capital: Nepal, Kathmandu; Bhutan, Thimphu; Bangladesh, Dhaka; Maldives, Malé.",
+   "te": "సిలబస్‌లో చెప్పిన ఆరు రంగాలకు ఒక్కో పేజీ పెట్టండి: చరిత్ర, సంస్కృతి, భూగోళం, ఆర్థిక వ్యవస్థ, విధానం, సైన్స్. ప్రతి పేజీలో ఒక పటం లేదా ఒక కాలరేఖ ఉంచి, వారానికి ఒకసారి చూడకుండా చెప్పండి. ప్రతి పొరుగు దేశానికి రాజధాని రాయండి: నేపాల్, ఖాట్మండు; భూటాన్, థింఫు; బంగ్లాదేశ్, ఢాకా; మాల్దీవులు, మాలే."
+  },
+  {
+   "topic": "Computer Basics: organization of a computer, Central Processing Unit (CPU), input/output devices",
+   "en": "A computer works as input → process → output. The CPU has an Arithmetic Logic Unit (does sums and comparisons), a Control Unit (directs the other parts) and registers (hold the data in use). Input devices: keyboard, mouse, scanner, microphone. Output devices: monitor, printer, speaker. A touch screen is both.",
+   "te": "కంప్యూటర్ పని తీరు: ఇన్‌పుట్ → ప్రాసెస్ → అవుట్‌పుట్. CPU లో Arithmetic Logic Unit (లెక్కలు, పోలికలు చేస్తుంది), Control Unit (మిగతా భాగాలను నడిపిస్తుంది), registers (వాడుకలో ఉన్న డేటాను ఉంచుతాయి) ఉంటాయి. ఇన్‌పుట్ పరికరాలు: కీబోర్డ్, మౌస్, స్కానర్, మైక్రోఫోన్. అవుట్‌పుట్ పరికరాలు: మానిటర్, ప్రింటర్, స్పీకర్. టచ్ స్క్రీన్ రెండూ."
+  },
+  {
+   "topic": "Computer Basics: computer memory, memory organization, back up devices, PORTs, Windows Explorer, keyboard shortcuts",
+   "en": "1 byte = 8 bits; 1 KB = 1024 bytes; 1 MB = 1024 KB; 1 GB = 1024 MB; 1 TB = 1024 GB. RAM forgets when the power goes; ROM keeps its data. Back-up: pen drive, external hard disk, cloud. Ports: USB, HDMI, Ethernet. Keys: Ctrl + C copy, Ctrl + V paste, Ctrl + X cut, Ctrl + Z undo, Ctrl + S save, Ctrl + A select all, F2 rename, Alt + Tab switch windows, Windows key + E opens File Explorer.",
+   "te": "1 byte = 8 bits; 1 KB = 1024 bytes; 1 MB = 1024 KB; 1 GB = 1024 MB; 1 TB = 1024 GB. కరెంట్ పోతే RAM డేటాను మరచిపోతుంది; ROM ఉంచుకుంటుంది. బ్యాకప్: పెన్ డ్రైవ్, హార్డ్ డిస్క్, క్లౌడ్. పోర్టులు: USB, HDMI, Ethernet. కీలు: Ctrl + C కాపీ, Ctrl + V పేస్ట్, Ctrl + X కట్, Ctrl + Z అన్‌డూ, Ctrl + S సేవ్, Ctrl + A అన్నీ ఎంచుకోవడం, F2 పేరు మార్చడం, Alt + Tab విండో మార్చడం, Windows + E ఫైల్ ఎక్స్‌ప్లోరర్."
+  },
+  {
+   "topic": "Software: Windows Operating system including basics of Microsoft Office like MS Word, MS Excel and Power Point etc.",
+   "en": "Word: Ctrl + B bold, Ctrl + I italic, Ctrl + U underline, Ctrl + P print, Ctrl + F find, Ctrl + H replace; files end in .docx. Excel: every formula starts with =, such as =SUM(A1:A5) and =AVERAGE(A1:A5); a cell is named by its column letter and row number (B3); files end in .xlsx. PowerPoint: F5 starts the slide show from the first slide; files end in .pptx.",
+   "te": "Word: Ctrl + B బోల్డ్, Ctrl + I ఇటాలిక్, Ctrl + U అండర్‌లైన్, Ctrl + P ప్రింట్, Ctrl + F వెతకడం, Ctrl + H మార్చడం; ఫైళ్లు .docx తో ముగుస్తాయి. Excel: ప్రతి ఫార్ములా = తో మొదలవుతుంది, ఉదా: =SUM(A1:A5), =AVERAGE(A1:A5); సెల్ పేరు నిలువు వరుస అక్షరం, అడ్డు వరుస సంఖ్య (B3); ఫైళ్లు .xlsx. PowerPoint: F5 మొదటి స్లైడ్ నుంచి స్లైడ్ షో మొదలుపెడుతుంది; ఫైళ్లు .pptx."
+  },
+  {
+   "topic": "Working with Internet and e-mails: web browsing and searching, downloading and uploading, managing an e-mail account, e-banking",
+   "en": "A web address has parts: https:// (the protocol), the domain name such as ssc.gov.in, then the page. 'https' with the lock sign means the link is encrypted. E-mail: To (main reader), Cc (copy that everyone can see), Bcc (hidden copy). Download = from the internet to your computer; upload = the other way. E-banking: never share an OTP, PIN or password, and type the bank's address yourself.",
+   "te": "వెబ్ చిరునామాలో భాగాలు: https:// (ప్రోటోకాల్), ssc.gov.in లాంటి డొమైన్ పేరు, తర్వాత పేజీ. తాళం గుర్తుతో 'https' ఉంటే లింక్ ఎన్‌క్రిప్ట్ అయిందని అర్థం. ఈ-మెయిల్: To (ప్రధాన పాఠకుడు), Cc (అందరికీ కనిపించే కాపీ), Bcc (దాచిన కాపీ). డౌన్‌లోడ్ = ఇంటర్నెట్ నుంచి మీ కంప్యూటర్‌కు; అప్‌లోడ్ = దానికి వ్యతిరేకం. ఈ-బ్యాంకింగ్: OTP, PIN, పాస్‌వర్డ్ ఎవరికీ చెప్పవద్దు; బ్యాంక్ చిరునామాను మీరే టైప్ చేయండి."
+  },
+  {
+   "topic": "Basics of networking and cyber security: networking devices and protocols",
+   "en": "Devices: a hub sends data to every port; a switch sends it only to the right device; a router joins different networks; a modem joins you to the internet line. Sizes: LAN (a building), MAN (a city), WAN (across countries). Protocols: HTTP and HTTPS for web pages, FTP for files, SMTP to send mail, POP3 and IMAP to receive mail, TCP/IP for the internet; DNS turns names into IP addresses.",
+   "te": "పరికరాలు: hub డేటాను ప్రతి పోర్టుకు పంపుతుంది; switch సరైన పరికరానికే పంపుతుంది; router వేర్వేరు నెట్‌వర్క్‌లను కలుపుతుంది; modem ఇంటర్నెట్ లైన్‌కు కలుపుతుంది. పరిమాణాలు: LAN (భవనం), MAN (నగరం), WAN (దేశాల మధ్య). ప్రోటోకాల్‌లు: వెబ్ పేజీలకు HTTP, HTTPS; ఫైళ్లకు FTP; మెయిల్ పంపడానికి SMTP; అందుకోవడానికి POP3, IMAP; ఇంటర్నెట్‌కు TCP/IP; DNS పేర్లను IP చిరునామాలుగా మారుస్తుంది."
+  },
+  {
+   "topic": "Basics of networking and cyber security: network and information security threats (like hacking, virus, worms, Trojan etc.) and preventive measures",
+   "en": "Virus: attaches to a file and spreads when the file is opened. Worm: spreads by itself over a network. Trojan: looks like a useful program but hides harm. Ransomware: locks your files and asks for money. Phishing: a fake mail or site that steals passwords. Protection: antivirus, firewall, updates, strong passwords, two-step login and back-ups.",
+   "te": "వైరస్: ఫైల్‌కు అతుక్కుని, ఆ ఫైల్ తెరిచినప్పుడు వ్యాపిస్తుంది. వార్మ్: నెట్‌వర్క్‌లో తనంతట తానే వ్యాపిస్తుంది. ట్రోజన్: ఉపయోగకరమైన ప్రోగ్రామ్‌లా కనిపిస్తూ హానిని దాచిపెడుతుంది. రాన్సమ్‌వేర్: మీ ఫైళ్లను లాక్ చేసి డబ్బు అడుగుతుంది. ఫిషింగ్: పాస్‌వర్డ్‌లు దొంగిలించే నకిలీ మెయిల్ లేదా సైట్. రక్షణ: యాంటీవైరస్, ఫైర్‌వాల్, అప్‌డేట్‌లు, బలమైన పాస్‌వర్డ్‌లు, రెండు దశల లాగిన్, బ్యాకప్‌లు."
+  },
+  {
+   "topic": "Data Entry Speed Test (DEST): a passage of about 2000 key depressions for a duration of 15 minutes",
+   "en": "2000 key depressions in 15 minutes is about 133 key presses a minute. Accuracy comes before speed: practise 15 minutes a day on plain passages with a timer, eyes on the text and not on the keys. Home row: left hand on A S D F, right hand on J K L ;. Read the official notice for the mistakes allowed.",
+   "te": "15 నిమిషాల్లో 2000 key depressions అంటే నిమిషానికి సుమారు 133 కీ నొక్కులు. వేగం కంటే ముందు ఖచ్చితత్వం: రోజూ 15 నిమిషాలు టైమర్‌తో సాదా ప్యాసేజీలపై సాధన చేయండి; కళ్లు కీలపై కాదు, పాఠంపై ఉండాలి. హోమ్ రో: ఎడమ చేయి A S D F పై, కుడి చేయి J K L ; పై. అనుమతించే తప్పుల పరిమితికి అధికారిక నోటిఫికేషన్ చదవండి."
+  },
+  {
+   "topic": "Collection, Classification and Presentation of Statistical Data: primary and secondary data, methods of data collection; tabulation of data; graphs and charts; frequency distributions; diagrammatic presentation of frequency distributions",
+   "en": "Primary data: collected first-hand for this purpose (survey, interview, questionnaire). Secondary data: already collected by someone else (census reports, journals). Classify by quality, quantity, time or place. A table needs a number, title, column heads, row heads, body and source note. Class mark = (lower limit + upper limit)/2. An ogive is the graph of cumulative frequency.",
+   "te": "ప్రాథమిక డేటా: ఈ ప్రయోజనం కోసం నేరుగా సేకరించినది (సర్వే, ఇంటర్వ్యూ, ప్రశ్నావళి). ద్వితీయ డేటా: ఇంతకుముందే వేరొకరు సేకరించినది (జనగణన నివేదికలు, పత్రికలు). వర్గీకరణ: గుణం, పరిమాణం, కాలం లేదా స్థలం ప్రకారం. పట్టికకు సంఖ్య, శీర్షిక, నిలువు శీర్షికలు, అడ్డు శీర్షికలు, ప్రధాన భాగం, మూలం గమనిక కావాలి. తరగతి మధ్య విలువ = (దిగువ అవధి + ఎగువ అవధి)/2. ఓజీవ్ సంచిత పౌనఃపున్య గ్రాఫ్."
+  },
+  {
+   "topic": "Measures of Central Tendency: common measures of central tendency (mean, median and mode); partition values (quartiles, deciles, percentiles)",
+   "en": "Grouped data: mean = Σfx/Σf. Median = L + ((N/2 − cf)/f) × h. Mode = L + ((f1 − f0)/(2f1 − f0 − f2)) × h. Quartiles cut the data into 4 parts, deciles into 10 and percentiles into 100, so Q2 = D5 = P50 = median. For positive values AM ≥ GM ≥ HM, and for two numbers GM² = AM × HM.",
+   "te": "వర్గీకృత డేటా: సగటు = Σfx/Σf. మధ్యగతం = L + ((N/2 − cf)/f) × h. బాహుళకం = L + ((f1 − f0)/(2f1 − f0 − f2)) × h. చతుర్థకాలు డేటాను 4 భాగాలుగా, దశమకాలు 10 భాగాలుగా, శతమకాలు 100 భాగాలుగా విభజిస్తాయి; కాబట్టి Q2 = D5 = P50 = మధ్యగతం. ధనాత్మక విలువలకు AM ≥ GM ≥ HM; రెండు సంఖ్యలకు GM² = AM × HM."
+  },
+  {
+   "topic": "Measures of Dispersion: common measures of dispersion (range, quartile deviations, mean deviation and standard deviation); measures of relative dispersion",
+   "en": "Range = largest − smallest. Quartile deviation = (Q3 − Q1)/2. Mean deviation = average of the absolute gaps; it is smallest when taken from the median. Standard deviation σ = √(Σ(x − mean)²/N); variance = σ². Relative measure: coefficient of variation = σ/mean × 100; the set with the lower CV is the more consistent.",
+   "te": "వ్యాప్తి = గరిష్ఠం − కనిష్ఠం. చతుర్థక విచలనం = (Q3 − Q1)/2. సగటు విచలనం = పరమ తేడాల సగటు; మధ్యగతం నుంచి తీసుకుంటే ఇది కనిష్ఠం. ప్రామాణిక విచలనం σ = √(Σ(x − సగటు)²/N); విస్తృతి = σ². సాపేక్ష కొలత: విచరణ గుణకం (CV) = σ/సగటు × 100; CV తక్కువగా ఉన్న సమితే ఎక్కువ నిలకడ గలది."
+  },
+  {
+   "topic": "Moments, Skewness and Kurtosis: different types of moments and their relationship; meaning of skewness and kurtosis; different measures of skewness and kurtosis",
+   "en": "Central moments: μ1 = 0 and μ2 = variance; μ3 shows skewness and μ4 shows kurtosis. β1 = μ3²/μ2³ and β2 = μ4/μ2². Normal curve: β1 = 0 and β2 = 3 (mesokurtic); β2 above 3 is leptokurtic (peaked) and below 3 is platykurtic (flat). Karl Pearson's skewness = (mean − mode)/σ; Bowley's = (Q3 + Q1 − 2 × median)/(Q3 − Q1). A longer right tail is positive skew.",
+   "te": "కేంద్రీయ భ్రామకాలు: μ1 = 0, μ2 = విస్తృతి; μ3 వైషమ్యాన్ని, μ4 కకుదత్వాన్ని చూపుతాయి. β1 = μ3²/μ2³, β2 = μ4/μ2². సామాన్య వక్రం: β1 = 0, β2 = 3 (mesokurtic); β2 3 కంటే ఎక్కువైతే leptokurtic (కోసుగా), తక్కువైతే platykurtic (చదునుగా). కార్ల్ పియర్సన్ వైషమ్యం = (సగటు − బాహుళకం)/σ; బౌలీ = (Q3 + Q1 − 2 × మధ్యగతం)/(Q3 − Q1). కుడి తోక పొడవుగా ఉంటే ధనాత్మక వైషమ్యం."
+  },
+  {
+   "topic": "Correlation and Regression: scatter diagram; simple correlation coefficient; simple regression lines; Spearman's rank correlation; measures of association of attributes; multiple regression; multiple and partial correlation (for three variables only)",
+   "en": "r = cov(x, y)/(σx σy), always between −1 and +1; a change of origin or scale does not change its size. Regression of y on x has slope byx = r σy/σx; of x on y, bxy = r σx/σy; r² = byx × bxy and r takes their sign; both lines pass through (mean of x, mean of y). Spearman's rank correlation = 1 − 6Σd²/(n(n² − 1)). Yule's Q for attributes = (ad − bc)/(ad + bc).",
+   "te": "r = cov(x, y)/(σx σy); ఎప్పుడూ −1, +1 మధ్య ఉంటుంది; మూలం లేదా స్కేలు మార్చినా దాని పరిమాణం మారదు. x పై y ప్రతిగమన రేఖ వాలు byx = r σy/σx; y పై x కు bxy = r σx/σy; r² = byx × bxy, r కు వాటి గుర్తే వస్తుంది; రెండు రేఖలూ (x సగటు, y సగటు) గుండా వెళ్తాయి. స్పియర్‌మన్ ర్యాంక్ సహసంబంధం = 1 − 6Σd²/(n(n² − 1)). గుణాలకు యూల్ Q = (ad − bc)/(ad + bc)."
+  },
+  {
+   "topic": "Probability Theory: meaning of probability; different definitions of probability; conditional probability; compound probability; independent events; Bayes' theorem",
+   "en": "P(A or B) = P(A) + P(B) − P(A and B). Conditional: P(A | B) = P(A and B)/P(B). Independent events: P(A and B) = P(A) × P(B). Mutually exclusive events: P(A and B) = 0. Bayes: P(Ai | B) = P(Ai)P(B | Ai) ÷ ΣP(Aj)P(B | Aj). Three definitions: classical (equally likely cases), relative frequency (long-run share) and axiomatic (Kolmogorov's rules).",
+   "te": "P(A లేదా B) = P(A) + P(B) − P(A మరియు B). నియత సంభావ్యత: P(A | B) = P(A మరియు B)/P(B). స్వతంత్ర ఘటనలు: P(A మరియు B) = P(A) × P(B). పరస్పర వివర్జిత ఘటనలు: P(A మరియు B) = 0. బేయస్: P(Ai | B) = P(Ai)P(B | Ai) ÷ ΣP(Aj)P(B | Aj). మూడు నిర్వచనాలు: సాంప్రదాయిక (సమ సంభవ సందర్భాలు), సాపేక్ష పౌనఃపున్యం (దీర్ఘకాల వాటా), స్వీకృత (కొల్మొగొరోవ్ నియమాలు)."
+  },
+  {
+   "topic": "Random Variable and Probability Distributions: random variable; probability functions; expectation and variance of a random variable; higher moments of a random variable; Binomial, Poisson, Normal and Exponential distributions; joint distribution of two random variable (discrete)",
+   "en": "E(aX + b) = aE(X) + b; Var(aX + b) = a²Var(X); Var(X) = E(X²) − (E(X))². Binomial(n, p): mean np, variance npq (mean > variance). Poisson(λ): mean = variance = λ. Normal: mean = median = mode; about 68%, 95% and 99.7% of values lie within 1, 2 and 3 σ. Exponential(λ): mean 1/λ, variance 1/λ². In a joint table, the row and column totals give each variable's own distribution.",
+   "te": "E(aX + b) = aE(X) + b; Var(aX + b) = a²Var(X); Var(X) = E(X²) − (E(X))². ద్విపద (n, p): సగటు np, విస్తృతి npq; కాబట్టి సగటు విస్తృతి కంటే ఎక్కువ. పాయిజాన్ (λ): సగటు = విస్తృతి = λ. సామాన్య విభాజనం: సగటు = మధ్యగతం = బాహుళకం; సుమారు 68%, 95%, 99.7% విలువలు 1, 2, 3 σ లోపల ఉంటాయి. ఘాతీయ (λ): సగటు 1/λ, విస్తృతి 1/λ². రెండు చలరాశులకు ఉమ్మడి పట్టికలోని అంచు మొత్తాలు ఒక్కోదాని విభాజనాన్ని ఇస్తాయి."
+  },
+  {
+   "topic": "Sampling Theory: concept of population and sample; parameter and statistic, sampling and non-sampling errors; probability and non-probability sampling techniques (simple random sampling, stratified sampling, multistage sampling, multiphase sampling, cluster sampling, systematic sampling, purposive sampling, convenience sampling and quota sampling); sampling distribution (statement only); sample size decisions",
+   "en": "A parameter describes the population (μ, σ); a statistic describes the sample. Sampling error falls as the sample grows; non-sampling error does not. Probability methods: simple random, stratified, systematic (every k-th unit), cluster, multistage. Non-probability methods: purposive, convenience, quota. Standard error of the mean = σ/√n; without replacement multiply by √((N − n)/(N − 1)).",
+   "te": "పరామితి జనాభాను వర్ణిస్తుంది (μ, σ); ప్రతిదర్శజం ప్రతిదర్శను వర్ణిస్తుంది. ప్రతిదర్శ పెరిగితే ప్రతిచయన దోషం తగ్గుతుంది; ప్రతిచయనేతర దోషం తగ్గదు. సంభావ్యతా పద్ధతులు: సరళ యాదృచ్ఛిక, స్తరిత, క్రమబద్ధ (ప్రతి k-వ యూనిట్), గుచ్ఛ, బహుళ దశ. సంభావ్యతేతర పద్ధతులు: ఉద్దేశపూర్వక, సౌలభ్య, కోటా. సగటు ప్రామాణిక దోషం = σ/√n; తిరిగి పెట్టకుండా తీస్తే √((N − n)/(N − 1)) తో గుణించండి."
+  },
+  {
+   "topic": "Statistical Inference: point estimation and interval estimation, properties of a good estimator, methods of estimation (moments method, maximum likelihood method, least squares method), testing of hypothesis, basic concept of testing, small sample and large sample tests, tests based on Z, t, Chi-square and F statistic, confidence intervals",
+   "en": "A good estimator is unbiased, consistent, efficient and sufficient. H0 says 'no difference'. Type I error: rejecting a true H0 (probability α). Type II error: accepting a false H0 (β); power = 1 − β. Large sample or known σ: Z test. Small sample, unknown σ: t test. Two variances: F test. Counts in a table: chi-square with (r − 1)(c − 1) degrees of freedom. 95% interval for a mean: x̄ ± 1.96 σ/√n.",
+   "te": "మంచి అంచనాకారి నిష్పాక్షికం, సుసంగతం, సమర్థం, పర్యాప్తం. H0 అంటే 'తేడా లేదు'. మొదటి రకం దోషం: నిజమైన H0 ను తిరస్కరించడం (సంభావ్యత α). రెండో రకం దోషం: తప్పు H0 ను అంగీకరించడం (β); శక్తి = 1 − β. పెద్ద ప్రతిదర్శ లేదా σ తెలిస్తే: Z పరీక్ష. చిన్న ప్రతిదర్శ, σ తెలియకపోతే: t పరీక్ష. రెండు విస్తృతులు: F పరీక్ష. పట్టిక లెక్కలు: (r − 1)(c − 1) స్వేచ్ఛా మాత్రలతో chi-square. సగటుకు 95% అంతరం: x̄ ± 1.96 σ/√n."
+  },
+  {
+   "topic": "Analysis of Variance: analysis of one-way classified data and two-way classified data",
+   "en": "Total variation = between groups + within groups. One-way, with k groups and N values: degrees of freedom are k − 1 between, N − k within and N − 1 in total. F = mean square between ÷ mean square within; a large F says the group means differ. Two-way, with r rows, c columns and one value in each cell: rows r − 1, columns c − 1, error (r − 1)(c − 1). It assumes normal data with equal variances.",
+   "te": "మొత్తం విచరణ = గుంపుల మధ్య + గుంపుల లోపల. ఏక మార్గ, k గుంపులు, N విలువలు: స్వేచ్ఛా మాత్రలు గుంపుల మధ్య k − 1, లోపల N − k, మొత్తం N − 1. F = గుంపుల మధ్య సగటు వర్గం ÷ గుంపుల లోపల సగటు వర్గం; F పెద్దదైతే గుంపుల సగటులు వేరని అర్థం. ద్వి మార్గ, r అడ్డు వరుసలు, c నిలువు వరుసలు, ప్రతి గడిలో ఒక విలువ: అడ్డు వరుసలు r − 1, నిలువు వరుసలు c − 1, దోషం (r − 1)(c − 1). ఊహలు: సామాన్య డేటా, సమాన విస్తృతులు."
+  },
+  {
+   "topic": "Time Series Analysis: components of time series, determinations of trend component by different methods, measurement of seasonal variation by different methods",
+   "en": "Four components: trend (T, the long-run direction), seasonal (S, repeats within a year), cyclical (C, swings over several years) and irregular (I, chance). Models: additive Y = T + S + C + I; multiplicative Y = T × S × C × I. Trend methods: freehand curve, semi-averages, moving averages, least squares. Seasonal methods: simple averages, ratio to trend, ratio to moving average, link relatives.",
+   "te": "నాలుగు అంశాలు: ధోరణి (T, దీర్ఘకాల దిశ), ఋతుసంబంధ (S, ఏడాదిలోపు తిరిగి వచ్చేది), చక్రీయ (C, కొన్నేళ్ల వ్యవధిలో పెరుగుదల, తగ్గుదల), అక్రమ (I, యాదృచ్ఛికం). నమూనాలు: సంకలన Y = T + S + C + I; గుణకార Y = T × S × C × I. ధోరణి పద్ధతులు: చేతి గీత వక్రం, అర్ధ సగటులు, చలన సగటులు, కనిష్ఠ వర్గాలు. ఋతు పద్ధతులు: సరళ సగటులు, ధోరణికి నిష్పత్తి, చలన సగటుకు నిష్పత్తి, లింక్ రిలేటివ్‌లు."
+  },
+  {
+   "topic": "Index Numbers: meaning of index numbers, problems in the construction of index numbers, types of index number, different formulae, base shifting and splicing of index numbers, cost of living index numbers, uses of index numbers",
+   "en": "Laspeyres uses base-year quantities: ΣP1Q0/ΣP0Q0 × 100. Paasche uses current-year quantities: ΣP1Q1/ΣP0Q1 × 100. Fisher = √(Laspeyres × Paasche); it is called 'ideal' because it passes the time reversal and factor reversal tests. Base shifting: divide each index by the index of the new base year and multiply by 100. Cost of living index = Σ(price relative × weight)/Σ(weights).",
+   "te": "లాస్పేయర్ ఆధార సంవత్సర పరిమాణాలను వాడుతుంది: ΣP1Q0/ΣP0Q0 × 100. పాషే ప్రస్తుత సంవత్సర పరిమాణాలను వాడుతుంది: ΣP1Q1/ΣP0Q1 × 100. ఫిషర్ = √(లాస్పేయర్ × పాషే); కాల విపర్యయ, కారక విపర్యయ పరీక్షల్లో నెగ్గుతుంది కాబట్టి దీన్ని 'ఆదర్శ' సూచీ అంటారు. ఆధారం మార్చడం: ప్రతి సూచీని కొత్త ఆధార సంవత్సర సూచీతో భాగించి 100తో గుణించండి. జీవన వ్యయ సూచీ = Σ(ధర సాపేక్షం × భారం)/Σ(భారాలు)."
+  }
+ ]
+}

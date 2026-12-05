@@ -3,7 +3,8 @@
  "checked": "2026-12-06",
  "review": {
   "source": "16 notes, 6 Dec 2026. 14 are copied unchanged from notes that were already fact-checked and second-reviewed (tgpsc-group-2.json, ssc-cgl.json; the field 'from' names the note). 2 are new layout notes for lines that bundle several subjects; their years are years already in the checked Group 2 notes.",
-  "open": "A second reviewer has not yet read the new notes or checked that each copied note fits its line."
+  "open": "No subject teacher has read these notes yet.",
+  "second_review": "6 Dec 2026: a second reviewer with no context read all 16 notes: no finding; every copied note fits its line."
  },
  "notes": [
   {

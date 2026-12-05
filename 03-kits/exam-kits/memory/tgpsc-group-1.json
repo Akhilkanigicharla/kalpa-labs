@@ -2,8 +2,9 @@
  "exam": "tgpsc-group-1",
  "checked": "2026-12-06",
  "review": {
-  "source": "133 notes, 6 Dec 2026. 89 are copied unchanged from notes that were already fact-checked and second-reviewed (tgpsc-group-2.json, ssc-cgl.json; the field 'from' names the note). 44 are new: they tell the candidate how to lay the official line out as a descriptive answer and add only standard definitions; a year or count appears only if it is in the syllabus line or in the checked notes (one exception, stated in the test: the 200 nautical mile EEZ).",
-  "open": "A second reviewer has not yet read the new notes or checked that each copied note fits its line."
+  "source": "133 notes, 6 Dec 2026. 83 are copied unchanged from notes that were already fact-checked and second-reviewed (tgpsc-group-2.json, ssc-cgl.json; the field 'from' names the note). 50 are new: they tell the candidate how to lay the official line out as a descriptive answer and add only standard definitions; a year or count appears only if it is in the syllabus line or in the checked notes (stated exceptions in the test).",
+  "second_review": "6 Dec 2026: a second reviewer with no context read all 133 notes (the new ones for facts and Telugu, the copied ones for fit). 6 copied notes did not fit their line and were replaced with new notes; 9 new notes were tightened (ministry and department roles, audit as legislative control, large hydel, committed bureaucracy, waste streams, the 48-hour RTI rule, the EEZ baseline, names in letters, which Andhra Mahila Sabha).",
+  "open": "No subject teacher has read these notes yet. Topic lines are in English only."
  },
  "notes": [
   {
@@ -92,9 +93,9 @@
   },
   {
    "topic": "Fill in the blanks – Prepositions; Conjunctions; Verb tenses",
-   "en": "Read the whole sentence before the options. Look for the clue word: 'but' and 'although' ask for a contrast; 'and' and 'because' keep the same direction. Fixed pairs: either … or, neither … nor, not only … but also, hardly … when, no sooner … than.",
-   "te": "ఆప్షన్లకు ముందు పూర్తి వాక్యం చదవండి. సూచన పదాన్ని వెతకండి: 'but', 'although' వ్యతిరేక భావాన్ని కోరతాయి; 'and', 'because' అదే దిశను కొనసాగిస్తాయి. స్థిర జంటలు: either … or, neither … nor, not only … but also, hardly … when, no sooner … than.",
-   "from": "ssc-cgl#85"
+   "en": "Prepositions: 'at' for a point (at 5 o'clock, at the gate), 'on' for a day or a surface (on Monday), 'in' for a period or a space (in July, in the room). Conjunction pairs: either … or, neither … nor, not only … but also, no sooner … than. Tenses: the time word decides: 'yesterday' takes the simple past, 'since' and 'for' take the perfect, 'now' takes the continuous.",
+   "te": "Prepositions: ఒక బిందువుకు 'at' (at 5 o'clock, at the gate), రోజుకు లేదా ఉపరితలానికి 'on' (on Monday), కాల వ్యవధికి లేదా స్థలానికి 'in' (in July, in the room). Conjunction జంటలు: either … or, neither … nor, not only … but also, no sooner … than. Tenses: కాల సూచక పదమే నిర్ణయిస్తుంది: 'yesterday' తో simple past, 'since', 'for' తో perfect, 'now' తో continuous.",
+   "from": "new"
   },
   {
    "topic": "Re-writing sentences – Active and Passive voice; Direct & Reported Speech; Usage of Vocabulary",
@@ -104,9 +105,9 @@
   },
   {
    "topic": "Jumbled sentences",
-   "en": "The opening sentence introduces the topic and has no 'he', 'it', 'this' or 'however'. Then chain the rest: a noun comes before the pronoun that points to it; 'but', 'so', 'also' and 'therefore' need a sentence before them. Find one sure pair and drop the options that break it.",
-   "te": "మొదటి వాక్యం అంశాన్ని పరిచయం చేస్తుంది; అందులో 'he', 'it', 'this', 'however' ఉండవు. తర్వాత మిగతావి గొలుసుగా కలపండి: నామవాచకం దాన్ని సూచించే సర్వనామానికి ముందు వస్తుంది; 'but', 'so', 'also', 'therefore' లకు ముందు ఒక వాక్యం ఉండాలి. ఖచ్చితమైన ఒక జంటను కనుక్కుని, దాన్ని విడగొట్టే ఆప్షన్లను తీసేయండి.",
-   "from": "ssc-cgl#93"
+   "en": "Find the opening sentence: it introduces the topic and has no 'he', 'it', 'this' or 'however'. Then chain the rest: a noun comes before the pronoun that points to it; 'but', 'so' and 'therefore' need a sentence before them. Write out the full order, then read it once as a paragraph to check that it flows.",
+   "te": "మొదటి వాక్యాన్ని కనుక్కోండి: అది అంశాన్ని పరిచయం చేస్తుంది; అందులో 'he', 'it', 'this', 'however' ఉండవు. తర్వాత మిగతావి గొలుసుగా కలపండి: నామవాచకం దాన్ని సూచించే సర్వనామానికి ముందు వస్తుంది; 'but', 'so', 'therefore' లకు ముందు ఒక వాక్యం ఉండాలి. పూర్తి క్రమాన్ని రాసి, అది సాఫీగా సాగుతోందో లేదో పేరాగా ఒకసారి చదవండి.",
+   "from": "new"
   },
   {
    "topic": "Comprehension",
@@ -128,8 +129,8 @@
   },
   {
    "topic": "Letter Writing",
-   "en": "Formal letter, in order: your address, date, the receiver's designation and address, subject line, salutation (Sir or Madam), body in three short paragraphs (purpose, details, request), 'Yours faithfully', signature. Informal letter: address, date, 'Dear …', friendly body, 'Yours sincerely'. If the question tells you how to sign, sign that way.",
-   "te": "అధికారిక లేఖ వరుస: మీ చిరునామా, తేదీ, గ్రహీత హోదా, చిరునామా, విషయం (subject), సంబోధన (Sir లేదా Madam), మూడు చిన్న పేరాల్లో విషయం (ఉద్దేశం, వివరాలు, అభ్యర్థన), 'Yours faithfully', సంతకం. వ్యక్తిగత లేఖ: చిరునామా, తేదీ, 'Dear …', స్నేహపూర్వక విషయం, 'Yours sincerely'. ఎలా సంతకం చేయాలో ప్రశ్న చెబితే అలాగే చేయండి.",
+   "en": "Formal letter, in order: the sender's address, date, the receiver's designation and address, subject line, salutation (Sir or Madam), body in three short paragraphs (purpose, details, request), 'Yours faithfully', signature. Informal letter: address, date, 'Dear …', friendly body, 'Yours sincerely'. If the question gives a name and address, use only those, never your own.",
+   "te": "అధికారిక లేఖ వరుస: పంపేవారి చిరునామా, తేదీ, గ్రహీత హోదా, చిరునామా, విషయం (subject), సంబోధన (Sir లేదా Madam), మూడు చిన్న పేరాల్లో విషయం (ఉద్దేశం, వివరాలు, అభ్యర్థన), 'Yours faithfully', సంతకం. వ్యక్తిగత లేఖ: చిరునామా, తేదీ, 'Dear …', స్నేహపూర్వక విషయం, 'Yours sincerely'. ప్రశ్నలో పేరు, చిరునామా ఇస్తే వాటినే వాడండి; మీ సొంతవి రాయవద్దు.",
    "from": "new"
   },
   {
@@ -272,8 +273,8 @@
   },
   {
    "topic": "II.4 (part 2 of 3): Establishment of Nizam Rashtra Andhra Jana Sangham – Andhra Mahasabha – Social Reform Movements – Brahma Samaj, Arya Samaj and Adi-Hindu and Dalit Movements, Role of Bhagyareddy Varma – Andhra Mahila Sabha and the growth of Women’s Movement [II. History and Cultural Heritage of Telangana]",
-   "en": "Draw the organisations in the order of the line. First: Nizam Rashtra Andhra Jana Sangham, then Andhra Mahasabha. Reform stream: Brahma Samaj, Arya Samaj, the Adi-Hindu and Dalit movements (Bhagya Reddy Varma). Women's stream: Andhra Mahila Sabha. For each write founder or leader, aim and one result.",
-   "te": "సంస్థలను సిలబస్ వరుసలో గీయండి. మొదట: నిజాం రాష్ట్ర ఆంధ్ర జన సంఘం, తర్వాత ఆంధ్ర మహాసభ. సంస్కరణ ధార: బ్రహ్మ సమాజం, ఆర్య సమాజం, ఆది-హిందూ, దళిత ఉద్యమాలు (భాగ్యరెడ్డి వర్మ). మహిళా ధార: ఆంధ్ర మహిళా సభ. ప్రతిదానికి స్థాపకుడు లేదా నాయకుడు, లక్ష్యం, ఒక ఫలితం రాయండి.",
+   "en": "Draw the organisations in the order of the line. First: Nizam Rashtra Andhra Jana Sangham, then Andhra Mahasabha. Reform stream: Brahma Samaj, Arya Samaj, the Adi-Hindu and Dalit movements (Bhagya Reddy Varma). Women's stream: the Andhra Mahila Sabha that met alongside the Andhra Mahasabha in Hyderabad State (not the Madras body). For each write founder or leader, aim and one result.",
+   "te": "సంస్థలను సిలబస్ వరుసలో గీయండి. మొదట: నిజాం రాష్ట్ర ఆంధ్ర జన సంఘం, తర్వాత ఆంధ్ర మహాసభ. సంస్కరణ ధార: బ్రహ్మ సమాజం, ఆర్య సమాజం, ఆది-హిందూ, దళిత ఉద్యమాలు (భాగ్యరెడ్డి వర్మ). మహిళా ధార: హైదరాబాద్ రాష్ట్రంలో ఆంధ్ర మహాసభతో పాటు సమావేశమైన ఆంధ్ర మహిళా సభ (మద్రాసులోని అదే పేరు గల సంస్థ కాదు). ప్రతిదానికి స్థాపకుడు లేదా నాయకుడు, లక్ష్యం, ఒక ఫలితం రాయండి.",
    "from": "new"
   },
   {
@@ -302,8 +303,8 @@
   },
   {
    "topic": "III.1 (part 3 of 3): Marine Resources – Economic significance, EEZ. Water resources – availability, problems of inter-state Water sharing, Conservation Measures [III. Geography of India and Telangana]",
-   "en": "Marine: list what the sea gives (fish, oil and gas, minerals, trade routes) and define the EEZ: the Exclusive Economic Zone runs 200 nautical miles from the coast. Water: availability (rain, rivers, groundwater); inter-state disputes (name the river and the States); conservation (rainwater harvesting, watershed work, micro-irrigation).",
-   "te": "సముద్ర వనరులు: సముద్రం ఇచ్చేవి రాయండి (చేపలు, చమురు, గ్యాస్, ఖనిజాలు, వాణిజ్య మార్గాలు); EEZ ను నిర్వచించండి: ప్రత్యేక ఆర్థిక మండలం తీరం నుంచి 200 నాటికల్ మైళ్ల వరకు ఉంటుంది. నీరు: లభ్యత (వర్షం, నదులు, భూగర్భ జలం); అంతర్రాష్ట్ర వివాదాలు (నది, రాష్ట్రాల పేర్లు); పరిరక్షణ (వాన నీటి సంరక్షణ, వాటర్‌షెడ్ పనులు, సూక్ష్మ సేద్యం).",
+   "en": "Marine: what the sea gives (fish, oil and gas, minerals, trade routes); the EEZ: the Exclusive Economic Zone runs up to 200 nautical miles from the coastal baseline, and the country has rights over its resources. Water: availability (rain, rivers, groundwater); inter-state disputes (name the river and the States); conservation (rainwater harvesting, watershed work, micro-irrigation).",
+   "te": "సముద్ర వనరులు: చేపలు, చమురు, గ్యాస్, ఖనిజాలు, వాణిజ్య మార్గాలు; EEZ: ప్రత్యేక ఆర్థిక మండలం తీర ఆధార రేఖ నుంచి 200 నాటికల్ మైళ్ల వరకు ఉంటుంది; అందులోని వనరులపై దేశానికి హక్కులు ఉంటాయి. నీరు: లభ్యత (వర్షం, నదులు, భూగర్భ జలం); అంతర్రాష్ట్ర వివాదాలు (నది, రాష్ట్రాల పేర్లు); పరిరక్షణ (వాన నీటి సంరక్షణ, వాటర్‌షెడ్ పనులు, సూక్ష్మ సేద్యం).",
    "from": "new"
   },
   {
@@ -386,9 +387,9 @@
   },
   {
    "topic": "I.4 (part 2 of 2): (b) Social Movements in Telangana [I. Indian Society, Structure, Issues and Social Movements]",
-   "en": "Give every movement a place and a name: Santhal rising, 1855; Birsa Munda's Ulgulan; Tebhaga in Bengal; Telangana armed struggle in Nalgonda and Warangal; Dalit Panthers in Maharashtra, 1972. Then sort them: peasant, tribal, backward classes, Dalit.",
-   "te": "ప్రతి ఉద్యమానికి ఒక ప్రాంతం, ఒక పేరు ఇవ్వండి: సంతాల్ తిరుగుబాటు, 1855; బిర్సా ముండా ఉల్గులాన్; బెంగాల్‌లో తెభాగా; నల్గొండ, వరంగల్‌లో తెలంగాణ సాయుధ పోరాటం; మహారాష్ట్రలో దళిత్ పాంథర్స్, 1972. తర్వాత వర్గీకరించండి: రైతు, గిరిజన, వెనుకబడిన తరగతుల, దళిత.",
-   "from": "tgpsc-group-2#53"
+   "en": "List Telangana's movements by type, from your book: peasant (the armed struggle against the landlords and the Nizam's rule); tribal (Ramji Gond, Kumaram Bheemu; 'Jal, Jungle, Jameen'); Dalit (the Adi-Hindu movement, Madiga Dandora); women's; and the movement for a separate State. For each write cause, leaders, methods and result.",
+   "te": "తెలంగాణ ఉద్యమాలను మీ పుస్తకం నుంచి రకాల వారీగా రాయండి: రైతు (భూస్వాములకు, నిజాం పాలనకు వ్యతిరేకంగా సాయుధ పోరాటం); గిరిజన (రాంజీ గోండు, కుమురం భీము; 'జల్, జంగల్, జమీన్'); దళిత (ఆది-హిందూ ఉద్యమం, మాదిగ దండోరా); మహిళా; ప్రత్యేక రాష్ట్ర ఉద్యమం. ప్రతిదానికి కారణం, నాయకులు, పద్ధతులు, ఫలితం రాయండి.",
+   "from": "new"
   },
   {
    "topic": "I.5 (part 1 of 2): Social Policies and Programmes in India and Telangana: Policies for Women, Children, Aged and Disabled; Policies for Scheduled Castes, Scheduled Tribes, Backward Classes and Minorities; Environmental Policy; Population Policy; Policy on Education; Policy on Health [I. Indian Society, Structure, Issues and Social Movements]",
@@ -434,8 +435,8 @@
   },
   {
    "topic": "III.1 (part 1 of 3): Governance and Good Governance, E-Governance – Applications and Models; Governance at Union level – Cabinet Secretariat, Prime Minister's Office (PMO), Central Secretariat, Ministries and Departments [III. Governance]",
-   "en": "Good governance in eight words: participatory, lawful, transparent, responsive, consensus-seeking, equitable, effective, accountable. E-governance models: G2C (citizen), G2B (business), G2G (government), G2E (employee). Union level: the Cabinet Secretariat coordinates the ministries; the PMO assists the Prime Minister; ministries make policy and their departments carry it out.",
-   "te": "సుపరిపాలన ఎనిమిది మాటల్లో: భాగస్వామ్యం, చట్టబద్ధత, పారదర్శకత, స్పందన, ఏకాభిప్రాయం, సమన్యాయం, సమర్థత, జవాబుదారీతనం. ఈ-పాలన నమూనాలు: G2C (పౌరుడు), G2B (వ్యాపారం), G2G (ప్రభుత్వం), G2E (ఉద్యోగి). కేంద్ర స్థాయి: క్యాబినెట్ సెక్రటేరియట్ మంత్రిత్వ శాఖలను సమన్వయం చేస్తుంది; PMO ప్రధానికి సహాయపడుతుంది; మంత్రిత్వ శాఖలు విధానం రూపొందిస్తాయి, వాటి విభాగాలు అమలు చేస్తాయి.",
+   "en": "Good governance: participatory, lawful, transparent, responsive, consensus-seeking, equitable, effective, accountable. E-governance models: G2C (citizen), G2B (business), G2G (government), G2E (employee). Union level: the Cabinet Secretariat coordinates the ministries; the PMO assists the Prime Minister; ministries and their departments make policy; attached and subordinate offices carry it out.",
+   "te": "సుపరిపాలన: భాగస్వామ్యం, చట్టబద్ధత, పారదర్శకత, స్పందన, ఏకాభిప్రాయం, సమన్యాయం, సమర్థత, జవాబుదారీతనం. ఈ-పాలన నమూనాలు: G2C (పౌరుడు), G2B (వ్యాపారం), G2G (ప్రభుత్వం), G2E (ఉద్యోగి). కేంద్ర స్థాయి: క్యాబినెట్ సెక్రటేరియట్ సమన్వయం చేస్తుంది; PMO ప్రధానికి సహాయపడుతుంది; మంత్రిత్వ శాఖలు, వాటి విభాగాలు విధానం రూపొందిస్తాయి; అనుబంధ, అధీన కార్యాలయాలు అమలు చేస్తాయి.",
    "from": "new"
   },
   {
@@ -464,8 +465,8 @@
   },
   {
    "topic": "III.2 (part 3 of 3): Development Corporations for SCs, STs, B.Cs, Minorities and Disabled Welfare; Control over Administration – Legislative, Executive and Judicial Control [III. Governance]",
-   "en": "Two boxes. Development corporations: for each group in the line (SC, ST, BC, minorities, disabled) write what its corporation gives: loans, subsidy, training. Control over administration: legislative (questions, debates, committees, budget); executive (ministers, hierarchy, audit); judicial (writs, judicial review, tribunals). Give one example of each kind.",
-   "te": "రెండు పెట్టెలు. అభివృద్ధి కార్పొరేషన్లు: సిలబస్‌లోని ప్రతి వర్గానికి (ఎస్సీ, ఎస్టీ, బీసీ, మైనారిటీలు, దివ్యాంగులు) కార్పొరేషన్ ఇచ్చేవి రాయండి: రుణాలు, సబ్సిడీ, శిక్షణ. పరిపాలనపై నియంత్రణ: శాసన (ప్రశ్నలు, చర్చలు, కమిటీలు, బడ్జెట్); కార్యనిర్వాహక (మంత్రులు, అధికార శ్రేణి, ఆడిట్); న్యాయ (రిట్‌లు, న్యాయ సమీక్ష, ట్రిబ్యునళ్లు). ప్రతి రకానికి ఒక ఉదాహరణ ఇవ్వండి.",
+   "en": "Two boxes. Development corporations: for each group in the line (SC, ST, BC, minorities, disabled) write what its corporation gives: loans, subsidy, training. Control over administration: legislative (questions, debates, committees, budget, audit reports); executive (ministers' orders, rules, hierarchy); judicial (writs, judicial review, tribunals). Give one example of each kind.",
+   "te": "రెండు పెట్టెలు. అభివృద్ధి కార్పొరేషన్లు: సిలబస్‌లోని ప్రతి వర్గానికి (ఎస్సీ, ఎస్టీ, బీసీ, మైనారిటీలు, దివ్యాంగులు) కార్పొరేషన్ ఇచ్చేవి రాయండి: రుణాలు, సబ్సిడీ, శిక్షణ. పరిపాలనపై నియంత్రణ: శాసన (ప్రశ్నలు, చర్చలు, కమిటీలు, బడ్జెట్, ఆడిట్ నివేదికలు); కార్యనిర్వాహక (మంత్రుల ఆదేశాలు, నియమాలు, అధికార శ్రేణి); న్యాయ (రిట్‌లు, న్యాయ సమీక్ష, ట్రిబ్యునళ్లు).",
    "from": "new"
   },
   {
@@ -482,14 +483,14 @@
   },
   {
    "topic": "III.5 (part 1 of 2): Ethics and Values of Administration; Neutrality of Civil Services, Committed Bureaucracy, Politician and Civil Servant Relations; Citizen Charters, Gender Sensitization; Transparency and Accountability of Administration [III. Governance]",
-   "en": "Learn the pairs. Neutrality: a civil servant serves any elected government without party bias. Committed bureaucracy: commitment to the Constitution and to the programme, not to a party. Citizen's charter: a public promise of service standards and time limits. Transparency: people can see; accountability: someone must answer. Add one example of each from the news.",
-   "te": "జంటలుగా నేర్చుకోండి. తటస్థత: సివిల్ సర్వెంట్ ఎన్నికైన ఏ ప్రభుత్వానికైనా పార్టీ పక్షపాతం లేకుండా సేవ చేస్తాడు. నిబద్ధ ఉద్యోగస్వామ్యం: రాజ్యాంగానికి, కార్యక్రమానికి నిబద్ధత; పార్టీకి కాదు. పౌర హక్కుల పత్రం (Citizen's charter): సేవా ప్రమాణాలు, కాల పరిమితులపై బహిరంగ హామీ. పారదర్శకత: ప్రజలు చూడగలరు; జవాబుదారీతనం: ఎవరో ఒకరు జవాబు చెప్పాలి. ప్రతిదానికి వార్తల నుంచి ఒక ఉదాహరణ చేర్చండి.",
+   "en": "Learn the pairs. Neutrality: a civil servant serves any elected government without party bias. Committed bureaucracy: the accepted meaning is commitment to the Constitution and the programme; loyalty to the party in power is the meaning that is criticised. Citizen's charter: a public promise of service standards and time limits. Transparency: people can see; accountability: someone must answer.",
+   "te": "జంటలుగా నేర్చుకోండి. తటస్థత: సివిల్ సర్వెంట్ ఎన్నికైన ఏ ప్రభుత్వానికైనా పార్టీ పక్షపాతం లేకుండా సేవ చేస్తాడు. నిబద్ధ ఉద్యోగస్వామ్యం: ఆమోదిత అర్థం రాజ్యాంగానికి, కార్యక్రమానికి నిబద్ధత; అధికార పార్టీకి విధేయత అనే అర్థాన్ని విమర్శిస్తారు. పౌర పట్టిక (Citizen's charter): సేవా ప్రమాణాలు, కాల పరిమితులపై బహిరంగ హామీ. పారదర్శకత: ప్రజలు చూడగలరు; జవాబుదారీతనం: ఎవరో ఒకరు జవాబు చెప్పాలి.",
    "from": "new"
   },
   {
    "topic": "III.5 (part 2 of 2): Prevention of Corruption in Administration – Central Vigilance Commission, Central Bureau of Investigation, Lokpal, Lokayuktha, ACB and Consumer Protection Mechanisms; Application and Impact of Right to Information Act-2005; Administrative Reforms [III. Governance]",
-   "en": "Make a table: body, level, work. Central Vigilance Commission: advises on and supervises vigilance in central bodies. CBI: investigates. Lokpal: complaints against central public servants; Lokayukta: the same in a State. ACB: the State's anti-corruption bureau. Right to Information Act, 2005: a citizen can ask a public authority for information, and the reply is due in 30 days.",
-   "te": "పట్టిక చేయండి: సంస్థ, స్థాయి, పని. కేంద్ర విజిలెన్స్ కమిషన్: కేంద్ర సంస్థల్లో విజిలెన్స్‌పై సలహా, పర్యవేక్షణ. CBI: దర్యాప్తు చేస్తుంది. లోక్‌పాల్: కేంద్ర ప్రభుత్వ ఉద్యోగులపై ఫిర్యాదులు; లోకాయుక్త: రాష్ట్రంలో అదే పని. ACB: రాష్ట్ర అవినీతి నిరోధక శాఖ. సమాచార హక్కు చట్టం, 2005: పౌరుడు ప్రభుత్వ సంస్థను సమాచారం అడగవచ్చు; జవాబు 30 రోజుల్లో ఇవ్వాలి.",
+   "en": "Central Vigilance Commission: advises on and supervises vigilance in central bodies. CBI: investigates. Lokpal: complaints against central public servants; Lokayukta: the same in a State. ACB: the State's anti-corruption bureau. Right to Information Act, 2005: a citizen can ask a public authority for information, and the reply is due in 30 days (48 hours if life or liberty is at stake).",
+   "te": "కేంద్ర విజిలెన్స్ కమిషన్: కేంద్ర సంస్థల్లో విజిలెన్స్‌పై సలహా, పర్యవేక్షణ. CBI: దర్యాప్తు చేస్తుంది. లోక్‌పాల్: కేంద్ర ప్రజా సేవకులపై ఫిర్యాదులు; లోకాయుక్త: రాష్ట్రంలో అదే పని. ACB: రాష్ట్ర అవినీతి నిరోధక శాఖ. సమాచార హక్కు చట్టం, 2005: పౌరుడు ప్రభుత్వ సంస్థను సమాచారం అడగవచ్చు; జవాబు 30 రోజుల్లో ఇవ్వాలి (ప్రాణం లేదా స్వేచ్ఛకు సంబంధించినదైతే 48 గంటల్లో).",
    "from": "new"
   },
   {
@@ -572,14 +573,14 @@
   },
   {
    "topic": "III.3: Eco systems and Bio-diversity: Ecology and Eco-system; Food chains in Eco systems, Typology of eco system; Bio diversity and its conservation, Types of Bio diversity, threat to Bio diversity [III. Development and Environmental Problems]",
-   "en": "Three meetings as a chain: Stockholm 1972, Rio Earth Summit 1992, Paris Agreement 2015. Two protocols: Montreal 1987 is for the ozone layer, Kyoto 1997 is for greenhouse gases.",
-   "te": "మూడు సమావేశాలు గొలుసుగా: స్టాక్‌హోమ్ 1972, రియో ధరిత్రీ సదస్సు 1992, పారిస్ ఒప్పందం 2015. రెండు ప్రోటోకాల్‌లు: మాంట్రియల్ 1987 ఓజోన్ పొర కోసం, క్యోటో 1997 హరితగృహ వాయువుల కోసం.",
-   "from": "tgpsc-group-2#8"
+   "en": "An ecosystem is living things and their surroundings working together. Food chain: producers (plants), then herbivores, then carnivores; decomposers return the nutrients. Only about a tenth of the energy passes to the next level. Types: land (forest, desert) and water (pond, sea). Biodiversity has three levels: genes, species, ecosystems. Conserve in place (national parks) or outside (seed banks).",
+   "te": "ఆవరణ వ్యవస్థ అంటే జీవులు, వాటి పరిసరాలు కలిసి పనిచేయడం. ఆహార గొలుసు: ఉత్పత్తిదారులు (మొక్కలు), శాకాహారులు, మాంసాహారులు; విచ్ఛిన్నకారులు పోషకాలను తిరిగి ఇస్తాయి. శక్తిలో సుమారు పదో వంతే తర్వాతి స్థాయికి చేరుతుంది. రకాలు: భూ (అడవి, ఎడారి), జల (చెరువు, సముద్రం). జీవవైవిధ్యం మూడు స్థాయిల్లో: జన్యువులు, జాతులు, ఆవరణ వ్యవస్థలు. సంరక్షణ: సహజ స్థలంలో (జాతీయ పార్కులు) లేదా బయట (విత్తన బ్యాంకులు).",
+   "from": "new"
   },
   {
    "topic": "III.4: Environment pollution and solid waste management, types of solid waste, factors affecting solid waste generation, impact of solid waste, recycling and reuse [III. Development and Environmental Problems]",
-   "en": "Types of solid waste: household, industrial, biomedical, electronic, construction. What raises waste: population, income, packaging, city life. Impact: disease, dirty water and air, blocked drains. The answer in order: reduce, reuse, recycle, then recover energy, and landfill last. Segregate at source into wet and dry waste.",
-   "te": "ఘన వ్యర్థాల రకాలు: గృహ, పారిశ్రామిక, బయోమెడికల్, ఎలక్ట్రానిక్, నిర్మాణ వ్యర్థాలు. వ్యర్థాలను పెంచేవి: జనాభా, ఆదాయం, ప్యాకేజింగ్, నగర జీవనం. ప్రభావం: వ్యాధులు, కలుషిత నీరు, గాలి, మూసుకుపోయిన కాలువలు. పరిష్కారం వరుసలో: తగ్గించడం, తిరిగి వాడడం, రీసైకిల్ చేయడం, తర్వాత శక్తి ఉత్పత్తి, చివరగా ల్యాండ్‌ఫిల్. మూలం వద్దే తడి, పొడి చెత్తను వేరు చేయండి.",
+   "en": "Types of solid waste: household, industrial, biomedical, electronic, construction. What raises waste: population, income, packaging, city life. Impact: disease, dirty water and air, blocked drains. The answer in order: reduce, reuse, recycle, then recover energy, and landfill last. Segregate at source: wet, dry and hazardous household waste; check the current rules.",
+   "te": "ఘన వ్యర్థాల రకాలు: గృహ, పారిశ్రామిక, బయోమెడికల్, ఎలక్ట్రానిక్, నిర్మాణ వ్యర్థాలు. వ్యర్థాలను పెంచేవి: జనాభా, ఆదాయం, ప్యాకేజింగ్, నగర జీవనం. ప్రభావం: వ్యాధులు, కలుషిత నీరు, గాలి, మూసుకుపోయిన కాలువలు. పరిష్కారం వరుసలో: తగ్గించడం, తిరిగి వాడడం, రీసైకిల్ చేయడం, తర్వాత శక్తి ఉత్పత్తి, చివరగా ల్యాండ్‌ఫిల్. మూలం వద్దే వేరు చేయండి: తడి, పొడి, ప్రమాదకర గృహ వ్యర్థాలు; ప్రస్తుత నిబంధనలు చూసుకోండి.",
    "from": "new"
   },
   {
@@ -614,8 +615,8 @@
   },
   {
    "topic": "I.5: Energy Resources: Energy demands, Indian energy scenario – hydel, thermal and nuclear. Importance of renewable resources – Solar, Wind, small/Mini/Micro hydel, Biomass, waste based, geothermal, tidal & fuel cells. Energy security – Role of Science & Technology, Bio-fuel cultivation and extraction [I. The role and impact of Science and Technology]",
-   "en": "Sort every source into two lists. Conventional: thermal (coal, gas), large hydel, nuclear. Renewable: solar, wind, small hydel, biomass, waste, geothermal, tidal, fuel cells. For each write the source, one advantage and one limit. Energy security means enough energy, at a fair price, without a break. Bio-fuel: crop or waste, then extraction, then blending with petrol or diesel.",
-   "te": "ప్రతి వనరును రెండు జాబితాల్లో పెట్టండి. సంప్రదాయ: థర్మల్ (బొగ్గు, గ్యాస్), భారీ జల విద్యుత్, అణు విద్యుత్. పునరుత్పాదక: సౌర, పవన, చిన్న జల విద్యుత్, బయోమాస్, వ్యర్థాలు, భూఉష్ణ, అలల శక్తి, ఫ్యూయల్ సెల్స్. ప్రతిదానికి మూలం, ఒక ప్రయోజనం, ఒక పరిమితి రాయండి. ఇంధన భద్రత అంటే సరిపడా ఇంధనం, సరసమైన ధరకు, ఆటంకం లేకుండా. జీవ ఇంధనం: పంట లేదా వ్యర్థం, తర్వాత వెలికితీత, ఆపై పెట్రోల్ లేదా డీజిల్‌లో కలపడం.",
+   "en": "Two lists. Conventional: thermal (coal, gas), large hydel (conventional, yet renewable), nuclear. New and renewable: solar, wind, small hydel, biomass, waste, geothermal, tidal, fuel cells. For each write the source, one advantage and one limit. Energy security means enough energy, at a fair price, without a break. Bio-fuel: crop or waste, then extraction, then blending with petrol or diesel.",
+   "te": "రెండు జాబితాలు. సంప్రదాయ: థర్మల్ (బొగ్గు, గ్యాస్), భారీ జల విద్యుత్ (సంప్రదాయమే అయినా పునరుత్పాదకం), అణు విద్యుత్. నూతన, పునరుత్పాదక: సౌర, పవన, చిన్న జల విద్యుత్, బయోమాస్, వ్యర్థాలు, భూఉష్ణ, ఆటుపోట్ల శక్తి, ఫ్యూయల్ సెల్స్. ప్రతిదానికి ఒక ప్రయోజనం, ఒక పరిమితి రాయండి. ఇంధన భద్రత అంటే సరిపడా ఇంధనం, సరసమైన ధరకు, ఆటంకం లేకుండా. జీవ ఇంధనం: పంట లేదా వ్యర్థం, వెలికితీత, పెట్రోల్ లేదా డీజిల్‌లో కలపడం.",
    "from": "new"
   },
   {
@@ -638,9 +639,9 @@
   },
   {
    "topic": "II.4: Microbial infections; Introduction to bacterial, viral, protozoal and fungal infections. Basic knowledge of infections caused by different groups of micro organisms – diarrhoea, dysentery, cholera, tuberculosis, malaria, viral infections like HIV, encephalitis, chikungunya, bird flu – preventive measures during out breaks [II. Modern Trends in application of knowledge of Science]",
-   "en": "Vitamins and what happens without them, in A-B-C-D-K order: A night blindness, B1 beriberi, C scurvy, D rickets, K slow blood clotting. Say it like a rhyme.",
-   "te": "విటమిన్లు, అవి లోపిస్తే వచ్చేవి, A-B-C-D-K వరుసలో: A రేచీకటి, B1 బెరిబెరి, C స్కర్వీ, D రికెట్స్, K రక్తం గడ్డకట్టడం ఆలస్యం. పద్యంలా చెప్పుకోండి.",
-   "from": "tgpsc-group-2#6"
+   "en": "Sort the diseases in the line by germ. Bacteria: cholera, tuberculosis, bacillary dysentery. Viruses: HIV, encephalitis, chikungunya, bird flu. Protozoa: malaria, amoebic dysentery. Fungi: ringworm. For each write how it spreads, one sign and how to prevent it. In an outbreak: safe water, hand washing, mosquito control, vaccination, isolation. Antibiotics act on bacteria, not on viruses.",
+   "te": "వ్యాధులను క్రిమి ప్రకారం విడదీయండి. బ్యాక్టీరియా: కలరా, క్షయ, బాసిల్లరీ డిసెంట్రీ. వైరస్‌లు: HIV, మెదడువాపు, చికున్‌గున్యా, బర్డ్ ఫ్లూ. ప్రోటోజోవా: మలేరియా, అమీబిక్ డిసెంట్రీ. శిలీంధ్రాలు: తామర. ప్రతిదానికి వ్యాప్తి, ఒక లక్షణం, నివారణ రాయండి. వ్యాధి ప్రబలినప్పుడు: సురక్షిత నీరు, చేతులు కడుక్కోవడం, దోమల నియంత్రణ, టీకాలు, వేరుగా ఉంచడం. యాంటీబయాటిక్స్ బ్యాక్టీరియాపై పనిచేస్తాయి; వైరస్‌లపై కాదు.",
+   "from": "new"
   },
   {
    "topic": "II.5: Vaccines: Introduction to immunity, Fundamental concepts in vaccination and traditional methods of vaccine production (production of DPT and Rabies vaccine), Production of modern vaccines (production of Hepatitis Vaccine) [II. Modern Trends in application of knowledge of Science]",
@@ -752,9 +753,9 @@
   },
   {
    "topic": "II.3 (part 2 of 2): Dominant Culture and its implications for Telangana self respect, Dialect, Language and Culture [II. Mobilizational Phase (1971-1990)]",
-   "en": "Telugu Desam Party: founded by N.T. Rama Rao on 29 March 1982 and in power from January 1983 on the call of Telugu self-respect. The syllabus asks how one 'Telugu Jathi' idea pressed down Telangana's own identity. The 2024 Paper IV had a few questions on the TDP years, so prepare this point.",
-   "te": "తెలుగుదేశం పార్టీ: 1982 మార్చి 29న ఎన్.టి. రామారావు స్థాపించారు, తెలుగువారి ఆత్మగౌరవం నినాదంతో 1983 జనవరిలో అధికారంలోకి వచ్చింది. ఒకే 'తెలుగు జాతి' భావన తెలంగాణ సొంత అస్తిత్వాన్ని ఎలా అణచిందో సిలబస్ అడుగుతుంది. 2024 పేపర్ IVలో టీడీపీ కాలంపై కొన్ని ప్రశ్నలు వచ్చాయి, కాబట్టి ఈ అంశం సిద్ధం చేసుకోండి.",
-   "from": "tgpsc-group-2#94"
+   "en": "Three boxes: dialect, language, culture. In each write how the dominant form was treated as the standard in films, media, textbooks and offices, and how the Telangana form was shown as lower. Then the response: the writers, singers and festivals that asserted Telangana's own speech and culture. Close with self-respect as one of the causes of the movement.",
+   "te": "మూడు పెట్టెలు: మాండలికం, భాష, సంస్కృతి. ప్రతిదానిలో ఆధిపత్య రూపాన్ని సినిమాలు, మీడియా, పాఠ్యపుస్తకాలు, కార్యాలయాల్లో ప్రమాణంగా ఎలా చూశారో, తెలంగాణ రూపాన్ని తక్కువగా ఎలా చూపారో రాయండి. తర్వాత ప్రతిస్పందన: తెలంగాణ సొంత భాషను, సంస్కృతిని నిలబెట్టిన రచయితలు, గాయకులు, పండుగలు. ఆత్మగౌరవం ఉద్యమ కారణాల్లో ఒకటని చెప్పి ముగించండి.",
+   "from": "new"
   },
   {
    "topic": "II.4: Liberalization and Privatisation Policies in 1990’s and their consequences – Emergence of regional disparities and imbalances in political power, administration, education, employment – Madiga Dandora and Tudum Debba movement – Agrarian crisis and decline of Handicrafts in Telangana and its impact on Telangana Society and economy [II. Mobilizational Phase (1971-1990)]",

@@ -16,7 +16,7 @@ J = lambda p: json.loads((ROOT / p).read_text(encoding="utf-8"))
 SRC = {"tgpsc-group-2": J("exam-kits/memory/tgpsc-group-2.json")["notes"], "ssc-cgl": J("exam-kits/memory/ssc-cgl.json")["notes"]}
 CHECKED = " ".join(n["en"] for n in SRC["tgpsc-group-2"])
 ALLOWED = {"200"}                                           # EEZ = 200 nautical miles (UN Convention on the Law of the Sea, Article 57)
-KITS = {"tgpsc-group-1": (133, 44), "tgpsc-group-4": (16, 2)}
+KITS = {"tgpsc-group-1": (133, 50), "tgpsc-group-4": (16, 2)}
 
 
 def _lines(kit):

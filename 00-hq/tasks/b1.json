@@ -827,23 +827,24 @@
   "details": "Text for an A4 counter poster for a BotBhai Starter customer (salon or gym): headline, one line 'scan to chat with us on WhatsApp', 3 short things the customer can ask (book, timings, prices), and a privacy line 'we reply only to messages you send'. Write each in English, Telugu script, Hindi script, Tenglish and Hinglish. Max 12 words per line. No offers or prices.",
   "min_items": 5,
   "tries": 1,
-  "status": "todo",
+  "status": "review",
   "priority": "P2",
   "created": "2026-12-05T00:00:00Z",
-  "updated": "2026-12-05T11:41:09Z",
-  "output": "00-hq/knowledge/K223.md",
-  "vigil_notes": "FIX: incomplete, 0 of 5 required items. Write all 5, numbered 1 to 5."
+  "updated": "2026-12-05T11:56:06Z",
+  "output": "00-hq/knowledge/K223.md"
  },
  {
   "id": "K226",
   "world": "b1",
   "priority": "P2",
   "owner": "Kavi",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-05T10:00:00Z",
   "context_chars": 6000,
   "title": "A313 prep: load + pen test plan draft for BotBhai preview deploy",
-  "details": "Read 00-hq/design/ENGINEERING-CHECKS.md rows 64 and 107. Draft a one-page test plan: 50 parallel chat users, signed fake webhooks, OWASP ZAP baseline scan, on a preview deploy only (never production). List steps, pass rules (0 high findings unfixed), and what to save in design/. No real customer data."
+  "details": "Read 00-hq/design/ENGINEERING-CHECKS.md rows 64 and 107. Draft a one-page test plan: 50 parallel chat users, signed fake webhooks, OWASP ZAP baseline scan, on a preview deploy only (never production). List steps, pass rules (0 high findings unfixed), and what to save in design/. No real customer data.",
+  "updated": "2026-12-05T11:57:25Z",
+  "output": "00-hq/knowledge/K226.md"
  },
  {
   "id": "K231",

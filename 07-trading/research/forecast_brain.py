@@ -60,11 +60,14 @@ def inputs(b: pd.DataFrame, step: str, ev: np.ndarray, h4_times, h4_state) -> pd
     return x[FEATURES]
 
 
-def walk_forward(X: pd.DataFrame, c: np.ndarray, end: np.ndarray, shuffle: bool = False) -> np.ndarray:
-    """Out-of-sample P(close 4 bars ahead > close), NaN where there is no model. Trained on the TRAIN_YEARS before each year."""
+def walk_forward(X: pd.DataFrame, c: np.ndarray, end: np.ndarray, shuffle: bool = False, y=None, known=None) -> np.ndarray:
+    """Out-of-sample P(close 4 bars ahead > close), NaN where there is no model. Trained on the TRAIN_YEARS before each year.
+    A409: another 0/1 target can be passed as y (NaN = not used) with `known`, the time each answer is known."""
     from sklearn.ensemble import HistGradientBoostingClassifier
-    n = len(c); y = np.full(n, np.nan); y[:n - HORIZON] = (c[HORIZON:] > c[:n - HORIZON]).astype(float)
-    known = np.empty(n, dtype="datetime64[ns]"); known[:n - HORIZON] = end[HORIZON:]; known[n - HORIZON:] = np.datetime64("2262-01-01")      # when the label is known
+    n = len(c)
+    if y is None:
+        y = np.full(n, np.nan); y[:n - HORIZON] = (c[HORIZON:] > c[:n - HORIZON]).astype(float)
+        known = np.empty(n, dtype="datetime64[ns]"); known[:n - HORIZON] = end[HORIZON:]; known[n - HORIZON:] = np.datetime64("2262-01-01")      # when the label is known
     V = X.values; ok = ~np.isnan(V).any(axis=1); p = np.full(n, np.nan); yr = pd.DatetimeIndex(end).year.values; rng = np.random.default_rng(0)
     for Y in range(FIRST_YEAR, int(yr.max()) + 1):
         start = np.datetime64(f"{Y}-01-01"); tr = ok & ~np.isnan(y) & (known < start) & (end >= np.datetime64(f"{Y - TRAIN_YEARS}-01-01")); te = ok & (yr == Y)

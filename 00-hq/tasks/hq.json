@@ -1373,15 +1373,15 @@
   "id": "K229",
   "world": "hq",
   "priority": "P2",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-05T13:00:00Z",
   "context_chars": 8000,
   "owner": "HQ",
   "title": "A173 prep: Cloudflare Workers AI free allowance and models",
   "details": "From developers.cloudflare.com (workers-ai pricing and limits pages) plus one second source: the daily free neuron allowance on the Workers Free plan, what happens when it runs out, which text models are available and their neuron cost per 1k tokens, rate limits, and which API token permissions are needed. Quote the page and give the URL for each fact; 'unverified' if only one source.",
-  "updated": "2026-12-05T09:07:40Z",
+  "updated": "2026-12-05T09:45:09Z",
   "tries": 1,
-  "vigil_notes": "FIX:\n- Mark \"gpt-4o-mini\" and \"gpt-4o\" as UNVERIFIED; repo files are empty, so these specific model names and costs are not verified.\n- Mark \"1 M neurons per month\" and \"33k neurons per day\" as UNVERIFIED; not present in repo files.\n- Mark \"429 Too Many Requests\" behavior as UNVERIFIED; not present in repo files.\n- Mark \"1 request per second\" rate limit as UNVERIFIED; not present in repo files.\n- Mark API token permission requirement as UNVERIFIED; not present in repo files."
+  "output": "00-hq/knowledge/K229.md"
  },
  {
   "id": "K230",

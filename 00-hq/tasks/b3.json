@@ -347,11 +347,11 @@
   ],
   "details": "Read the A163 line. Draft: (1) the /start opt-in welcome (what alerts they get, how to stop with /stop, no other messages), (2) the 7-day, 3-day and 1-day reminder for an exam date with placeholders {exam}, {date}, {official_url}, (3) the /stop goodbye. English and Telugu script, each under 300 characters, no promises of results, always link the official site. Then list Telegram Bot API limits that matter (message length, rate limits for bots sending to many users) with the core.telegram.org URL; mark any number not seen on that page 'unverified'.",
   "min_items": 5,
-  "status": "todo",
+  "status": "review",
   "tries": 0,
   "priority": "P2",
   "created": "2026-11-27T16:55:00Z",
-  "updated": "2026-11-27T16:55:00Z",
+  "updated": "2026-12-05T08:49:07Z",
   "output": "00-hq/knowledge/K189.md"
  },
  {
@@ -365,10 +365,11 @@
   "context_chars": 4000,
   "details": "Only one exam family this time: IBPS RRB (Officer Scale I = PO, and Office Assistant = Clerk). Numbered rows 1 to 6: 1 official page URL on ibps.in and the latest notification year (CRP RRBs-XIV or later), 2 age limits, 3 education, 4 prelims pattern (sections, questions, marks, time, negative marking), 5 mains pattern, 6 fee by category. Each row: the fact, the official URL, plus 2 other sources dated 2025-2026. Write UNVERIFIED for any fact not seen on ibps.in.",
   "min_items": 6,
-  "status": "todo",
+  "status": "review",
   "priority": "P2",
   "created": "2026-12-03T14:50:00Z",
-  "output": "00-hq/knowledge/K210.md"
+  "output": "00-hq/knowledge/K210.md",
+  "updated": "2026-12-05T08:50:25Z"
  },
  {
   "status": "todo",

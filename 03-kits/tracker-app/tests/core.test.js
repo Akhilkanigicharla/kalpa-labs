@@ -58,7 +58,8 @@ test('a missed revision stays due (late) until done, oldest first', () => {
 
 test('pace rises when the exam is near (last 14 days kept for mocks), capped at 10', () => {
   assert.equal(KT.perDay(kit, S(), '2026-12-01'), 2);
-  assert.equal(KT.perDay(kit, S(), '2027-01-20'), 4);            // 10 left, 17 days, minus 14 = 3 days
+  assert.equal(KT.perDay(kit, S(), '2027-01-20'), 2);            // 10 left, 17 days: under 28 days the first half (9 days) is for new topics
+  assert.equal(KT.perDay(kit, S(), '2027-02-03'), 5);            // 3 days left: 2 study days
   const big = { ...kit, topics: Array.from({ length: 400 }, (_, i) => ({ id: 'x' + i, n: i + 1, sub: 0, en: 'x' })) };
   assert.equal(KT.perDay(big, KT.fresh(big, '2027-01-30'), '2027-01-30'), 10);
 });
@@ -236,7 +237,7 @@ test('start where you are: fresh vs partly done; done topics are revised, not ne
   assert.deepEqual(part.days, []); assert.equal(KT.streak(part.days, day).count, 0);
   const p = KT.subjects(k, part); assert.equal(p[0].done + p[1].done, 60);
   assert.equal(KT.revisionsDue(k, part, KT.addDays(day, 3)).length, 60);                  // they come back as revisions
-  assert.equal(KT.today(k, part, KT.addDays(day, 3)).tasks.filter(x => x.kind === 'revise').length, KT.REV_PER_DAY);
+  assert.equal(KT.today(k, part, KT.addDays(day, 3)).tasks.filter(x => x.kind === 'revise').length, 12);   // 2 new a day makes 8 revisions a day; up to 12 are shown
   assert.equal(KT.startWhere(k, part, 'b1', day), 0); assert.equal(KT.startWhere(k, part, null, day), 0);
 });
 
@@ -349,4 +350,160 @@ test('mocks: paper is kept when valid; weakest paper needs scores in 2+ papers',
   assert.equal(w.p, 1); assert.equal(w.avg, 52);
   const old = JSON.parse(KT.exportState(Object.assign(S(), { mocks: [m('1', 90)] })));
   assert.equal(KT.importState(JSON.stringify(old), k2).state.mocks[0].p, 1);
+});
+
+// ---------- plan v2: a plan that fits the exam date and gives a topic more than one day when there is time ----------
+test('plan: no date keeps the load pace and gives a finish date for the first round', () => {
+  const k = big(90), s = KT.fresh(k, '2026-12-04'), p = KT.plan(k, s, '2026-12-04');
+  assert.deepEqual([p.left, p.perDay, p.depth, p.tight, p.unfit, p.days], [90, 2, 1, false, 0, null]);
+  assert.equal(p.finish, KT.addDays('2026-12-04', 44));                 // 90 topics, 2 a day: day 45
+  s.load = 'intense'; assert.equal(KT.plan(k, s, '2026-12-04').finish, KT.addDays('2026-12-04', 22));
+});
+
+test('plan: time to spare gives each topic several days (never more than 5), still inside the days left', () => {
+  const k = big(10), s = KT.fresh(k, '2026-12-04');
+  s.target = KT.addDays('2026-12-04', 44);                               // 30 study days, 2 sittings a day, 10 topics: 6 each, capped at 5
+  let p = KT.plan(k, s, '2026-12-04');
+  assert.deepEqual([p.perDay, p.depth, p.tight, p.unfit], [2, 5, false, 0]);
+  assert.equal(p.finish, KT.addDays('2026-12-04', 24));                 // 50 sittings, 2 a day
+  s.target = KT.addDays('2026-12-04', 14 + 15); p = KT.plan(k, s, '2026-12-04');   // 15 study days: 30 sittings / 10 topics = 3 days each
+  assert.equal(p.depth, 3); assert.ok(p.finish <= KT.addDays('2026-12-04', 14));
+  s.load = 'light'; assert.equal(KT.plan(k, s, '2026-12-04').depth, 1);  // 15 sittings for 10 topics: one day each
+});
+
+test('plan: too little time raises the pace, and says how many topics cannot fit even at 10 a day', () => {
+  const k = big(90), s = KT.fresh(k, '2026-12-04');
+  s.target = KT.addDays('2026-12-04', 44); let p = KT.plan(k, s, '2026-12-04');    // 90 topics / 30 days = 3 a day, load says 2
+  assert.deepEqual([p.perDay, p.depth, p.tight, p.unfit], [3, 1, true, 0]);
+  s.target = KT.addDays('2026-12-04', 14 + 5); p = KT.plan(k, s, '2026-12-04');    // 19 days: 10 study days, 9 a day
+  assert.deepEqual([p.perDay, p.tight, p.unfit, p.finish], [9, true, 0, KT.addDays('2026-12-04', 9)]);
+  s.target = KT.addDays('2026-12-04', 15); p = KT.plan(k, s, '2026-12-04');        // day 15 is not a one-day cram: 8 study days
+  assert.deepEqual([KT.plan(big(11), s, '2026-12-04').perDay, p.perDay], [2, 10]);
+  s.target = KT.addDays('2026-12-04', 3); p = KT.plan(k, s, '2026-12-04');         // 3 days to the exam: 30 fit, 60 cannot
+  assert.deepEqual([p.perDay, p.tight, p.unfit, p.finish], [10, true, 60, '']);       // no finish date is promised
+  s.target = '2026-12-04'; p = KT.plan(k, s, '2026-12-04');                          // exam day: nothing new, no finish date
+  assert.deepEqual([p.perDay, p.finish], [0, '']);
+});
+
+test('study: a topic with 3 days is ticked on 3 days, then counts as studied and revisions start', () => {
+  const k = big(10), s = KT.fresh(k, '2026-12-04'), d0 = '2026-12-04';
+  s.target = KT.addDays(d0, 29);                                          // depth 3
+  let t = KT.today(k, s, d0);
+  assert.deepEqual(t.tasks.map(x => [x.topic.id, x.kind, x.done, x.sit, x.of]), [['b0', 'learn', false, 1, 3], ['b1', 'learn', false, 1, 3]]);
+  KT.study(k, s, 'b0', d0);
+  assert.deepEqual(s.topics.b0, { s: 1, d: '', r: 0, rd: '', k: 1, q: 3, kd: d0 });
+  t = KT.today(k, s, d0);                                                 // done for today, not replaced by a new topic
+  assert.deepEqual(t.tasks.map(x => [x.topic.id, x.done, x.sit, x.of]), [['b0', true, 1, 3], ['b1', false, 1, 3]]);
+  assert.deepEqual(s.days, [d0]);
+  const d1 = KT.addDays(d0, 1); t = KT.today(k, s, d1);                   // next day: day 2 of 3 comes first, plus one more topic
+  assert.deepEqual(t.tasks.map(x => [x.topic.id, x.done, x.sit, x.of]), [['b0', false, 2, 3], ['b1', false, 1, 2]]);   // one sitting was skipped yesterday: topics not yet started now get 2 days
+  assert.equal(KT.revisionsDue(k, s, KT.addDays(d0, 9)).length, 0);       // no revision while the topic is still open
+  KT.study(k, s, 'b0', d1); KT.study(k, s, 'b0', KT.addDays(d0, 2));
+  assert.deepEqual(s.topics.b0, { s: 1, d: KT.addDays(d0, 2), r: 0, rd: '', k: 3, q: 3 });
+  assert.deepEqual(KT.revisionsDue(k, s, KT.addDays(d0, 3)).map(x => x.topic.id), ['b0']);
+  assert.equal(KT.subjects(k, s)[0].started, 1);
+});
+
+test('study: a skipped week keeps the open topic; a date moved close closes it at the next sitting', () => {
+  const k = big(10), s = KT.fresh(k, '2026-12-04'), d0 = '2026-12-04';
+  s.target = KT.addDays(d0, 29); KT.study(k, s, 'b0', d0);               // started with 3 days
+  const late = KT.addDays(d0, 8); let t = KT.today(k, s, late);          // a week away: the open topic is still there, day 2 of 3
+  assert.deepEqual([t.tasks[0].topic.id, t.tasks[0].sit, t.tasks[0].of, t.tasks[0].done], ['b0', 2, 3, false]);
+  s.target = KT.addDays(d0, 6);                                           // date moved close: 3 study days for 9 new topics + the open one
+  const p = KT.plan(k, s, d0);
+  assert.deepEqual([p.left, p.depth, p.perDay, p.tight], [10, 1, 4, true]);   // no time for extra days: the open topic needs 1 more sitting
+  t = KT.today(k, s, KT.addDays(d0, 1));
+  assert.deepEqual([t.tasks[0].topic.id, t.tasks[0].sit, t.tasks[0].of], ['b0', 2, 2]);
+  s.target = ''; assert.equal(KT.today(k, s, late).tasks[0].of, 3);       // date removed: the open topic keeps its 3 days
+  s.target = KT.addDays(d0, 6); KT.study(k, s, 'b0', KT.addDays(d0, 1));
+  assert.equal(s.topics.b0.d, KT.addDays(d0, 1));                         // closed by that sitting, revisions start
+  KT.study(k, s, 'b1', d0); s.target = KT.addDays(d0, 29); KT.study(k, s, 'b2', d0);
+  KT.learn(s, 'b2', late);                                                // "finished early" button
+  assert.deepEqual(s.topics.b2, { s: 1, d: late, r: 0, rd: '' });
+  assert.equal(KT.today(k, s, late).finished, false);
+});
+
+test('study: undo takes back exactly one day, on a middle day and on the last day', () => {
+  const k = big(10), s = KT.fresh(k, '2026-12-04'), d0 = '2026-12-04', d1 = '2026-12-05';
+  s.target = KT.addDays(d0, 24);                                          // depth 2
+  KT.study(k, s, 'b0', d0); KT.undo(s, 'b0', 'learn', d0);
+  assert.equal(s.topics.b0, undefined);                                   // first day undone: back to not started
+  KT.study(k, s, 'b0', d0); KT.study(k, s, 'b0', d1);
+  assert.equal(s.topics.b0.d, d1);
+  KT.undo(s, 'b0', 'learn', d1);                                          // last day undone: open again at day 1 of 2
+  assert.deepEqual(s.topics.b0, { s: 1, d: '', r: 0, rd: '', k: 1, q: 2, kd: '' });
+  assert.deepEqual(KT.today(k, s, d1).tasks[0].sit, 2);
+  KT.undo(s, 'b0', 'learn', d1);                                          // nothing done today any more: undo changes nothing
+  assert.equal(s.topics.b0.k, 1);
+});
+
+test('today: finished only when no topic is new or still open', () => {
+  const k = big(2), s = KT.fresh(k, '2026-12-04'), d0 = '2026-12-04';
+  s.target = KT.addDays(d0, 24); KT.study(k, s, 'b0', d0); KT.study(k, s, 'b1', d0);
+  assert.equal(KT.today(k, s, d0).finished, false);                       // both open at day 1 of 5
+  assert.equal(KT.today(k, s, d0).left, 0);
+  assert.equal(KT.plan(k, s, d0).left, 2);
+});
+
+test('backup: open topics survive export and import; hostile values for the new fields are dropped', () => {
+  const k = big(10), s = KT.fresh(k, '2026-12-04'); s.welcomed = true;
+  s.target = KT.addDays('2026-12-04', 29); KT.study(k, s, 'b0', '2026-12-04');
+  const back = KT.importState(KT.exportState(s), k);
+  assert.deepEqual(back.state.topics.b0, s.topics.b0);
+  const bad = JSON.parse(KT.exportState(s));
+  bad.topics.b0 = { s: 1, d: '', r: 0, rd: '', k: 1e9, q: '<img src=x onerror=1>', kd: 'tomorrow', evil: { a: 1 } };
+  bad.topics.b1 = { s: 1, d: '', r: 0, rd: '', k: 7, q: 3, kd: '2026-12-04' };       // more days done than planned
+  bad.topics.b2 = { s: 1, d: '2026-12-04', r: 0, rd: '', k: -1, q: 99, kd: '2026-13-40' };
+  const r = KT.importState(JSON.stringify(bad), k);
+  assert.deepEqual(r.state.topics.b0, { s: 1, d: '', r: 0, rd: '' });
+  assert.deepEqual(r.state.topics.b1, { s: 1, d: '', r: 0, rd: '' });
+  assert.deepEqual(r.state.topics.b2, { s: 1, d: '2026-12-04', r: 0, rd: '' });
+  assert.doesNotThrow(() => KT.today(k, r.state, '2026-12-05'));
+});
+
+test('revisions: a student who does every task never falls behind at light, normal or intense load', () => {
+  for (const load of ['light', 'normal', 'intense']) {
+    const k = big(106), s = KT.fresh(k, '2026-12-01'); s.load = load;
+    let waiting = 0, late = 0;
+    for (let i = 0; i < 150; i++) {
+      const d = KT.addDays('2026-12-01', i), t = KT.today(k, s, d);
+      waiting = Math.max(waiting, t.later);
+      t.tasks.forEach(x => { late = Math.max(late, x.late || 0); if (x.kind === 'learn') KT.study(k, s, x.topic.id, d); else KT.revise(k, s, x.topic.id, d); });
+    }
+    assert.deepEqual([load, waiting, late], [load, 0, 0]);
+    assert.equal(k.topics.filter(x => KT.topicState(s, x.id).s === 3).length, 106);      // every topic revised 4 times
+  }
+  const k = big(400), s = KT.fresh(k, '2026-12-01'); s.target = KT.addDays('2026-12-01', 54);   // 10 a day: 40 revisions a day cannot be shown
+  const p = KT.plan(k, s, '2026-12-01');
+  assert.deepEqual([p.perDay, p.revs, p.revLate, KT.revCap(k, p)], [10, 40, true, 20]);
+  assert.deepEqual([KT.plan(big(90), KT.fresh(big(90), '2026-12-01'), '2026-12-01').revs, KT.revCap(big(90), KT.plan(big(90), KT.fresh(big(90), '2026-12-01'), '2026-12-01'))], [8, 12]);
+});
+
+test('my papers: an unticked paper leaves the plan, today and progress; nothing is deleted; junk is refused', () => {
+  const k = { ...big(12), papers: [{ en: 'Common' }, { en: 'Maths' }, { en: 'Biology' }],
+    subjects: [{ en: 'GK', p: 0 }, { en: 'Maths content', p: 1 }, { en: 'Bio content', p: 2 }] };
+  k.topics = k.topics.map((t, i) => ({ ...t, sub: i % 3 }));
+  const s = KT.fresh(k, '2026-12-04');
+  assert.deepEqual(s.skip, []); assert.equal(KT.scope(k, s.skip), k);                       // nothing unticked: the kit itself
+  KT.learn(s, 'b2', '2026-12-04');                                                           // a Biology topic studied before unticking
+  s.skip = KT.checkSkip([2], k); assert.deepEqual(s.skip, [2]);
+  const mine = KT.scope(k, s.skip);
+  assert.deepEqual(mine.topics.map(t => t.id), ['b0', 'b1', 'b3', 'b4', 'b6', 'b7', 'b9', 'b10']);
+  assert.equal(k.topics.length, 12); assert.equal(KT.plan(mine, s, '2026-12-04').left, 8);
+  assert.equal(KT.revisionsDue(mine, s, '2026-12-05').length, 0);                            // its revisions stop coming
+  assert.equal(s.topics.b2.d, '2026-12-04');                                                 // but the record stays
+  assert.equal(KT.revisionsDue(KT.scope(k, []), s, '2026-12-05').length, 1);                 // tick the paper again: it is back
+  assert.deepEqual(KT.subjects(mine, s).map(x => x.total), [4, 4, 0]);
+  for (const bad of [[0, 1, 2], [7], [-1], ['1'], [1.5], 'x', null, { 0: 1 }, [2, 2, 2]])
+    assert.deepEqual(KT.checkSkip(bad, k), Array.isArray(bad) && bad[0] === 2 ? [2] : [], JSON.stringify(bad));   // never every paper, never unknown ones
+  assert.deepEqual(KT.checkSkip([1], big(5)), []);                                           // a kit without papers has nothing to untick
+  assert.deepEqual(KT.scope(k, [], KT.checkSkip([1], k, true)).topics.map(t => t.id), ['b0', 'b2', 'b3', 'b5', 'b6', 'b8', 'b9', 'b11']);   // one section left out
+  assert.deepEqual(KT.scope(k, [2], [1]).topics.length, 4); assert.equal(KT.scope(k, [1, 2], [0]), k);   // a choice that leaves nothing is ignored
+  assert.deepEqual(KT.checkSkip([0, 1, 2], k, true), []); assert.deepEqual(KT.checkSkip([5, 'x'], k, true), []);
+  s.skipSub = [1];
+  const exp = JSON.parse(KT.exportState(s)); assert.deepEqual(exp.skip, [2]);
+  assert.deepEqual(KT.importState(JSON.stringify(exp), k).state.skip, [2]);
+  assert.deepEqual(KT.importState(JSON.stringify(exp), k).state.skipSub, [1]);
+  exp.skip = [0, 1, 2, '<script>']; exp.skipSub = { evil: 1 }; assert.deepEqual(KT.importState(JSON.stringify(exp), k).state.skip, []);
+  assert.deepEqual(KT.importState(JSON.stringify(exp), k).state.skipSub, []);
 });

@@ -144,7 +144,16 @@
      {"title": "Who can see my progress?", "lines": [
       "Only you. No account, no tracking. Your progress stays on your phone.",
       "Your Sheets copy is in your own Google Drive. We cannot see it.",
-      "Careful: deleting site data in Chrome with [[Clear browsing data]] also deletes the app's progress. Save a backup first."]}
+      "Careful: deleting site data in Chrome with [[Clear browsing data]] also deletes the app's progress. Save a backup first."]},
+     {"title": "A topic says “Day 2 of 3”. What does that mean?", "lines": [
+      "When your exam is far away, the plan gives a topic more than one day. Tick it on each day you work on it.",
+      "After its last day the topic starts coming back for revision. Done sooner? Tap the book button next to it, then {{g_done_early}}."]},
+     {"title": "The app shows papers I am not taking.", "lines": [
+      "{{nav_more}} → {{pick_h}}. Untick the papers you are not taking.",
+      "Their topics leave your plan. Nothing is deleted, and you can tick a paper again any time."]},
+     {"title": "The app says there are not enough days.", "lines": [
+      "The app counts your topics and the days to your exam. It tells you plainly when they do not fit.",
+      "Decide what to leave for last. Or change your date: {{nav_more}} → {{date_title}}."]}
     ]},
    {"id": "help", "app": true, "kind": "cards", "title": "Need help?",
     "items": [
@@ -301,7 +310,16 @@
      {"title": "నా ప్రగతి ఎవరికి కనిపిస్తుంది?", "lines": [
       "మీకు మాత్రమే. అకౌంట్ లేదు, ట్రాకింగ్ లేదు. మీ ప్రగతి మీ ఫోన్‌లోనే ఉంటుంది.",
       "మీ Sheets కాపీ మీ సొంత Google Driveలో ఉంటుంది. మేము దాన్ని చూడలేము.",
-      "జాగ్రత్త: Chromeలో [[Clear browsing data]]తో సైట్ డేటా తీసేస్తే యాప్ ప్రగతి కూడా పోతుంది. ముందే బ్యాకప్ తీసుకోండి."]}
+      "జాగ్రత్త: Chromeలో [[Clear browsing data]]తో సైట్ డేటా తీసేస్తే యాప్ ప్రగతి కూడా పోతుంది. ముందే బ్యాకప్ తీసుకోండి."]},
+     {"title": "టాపిక్ పక్కన “3 రోజుల్లో 2వ రోజు” అని ఉంది. దాని అర్థం ఏమిటి?", "lines": [
+      "పరీక్షకు చాలా సమయం ఉంటే, ప్లాన్ ఒక టాపిక్‌కు ఒకటి కంటే ఎక్కువ రోజులు ఇస్తుంది. చదివిన ప్రతి రోజూ టిక్ చేయండి.",
+      "చివరి రోజు తర్వాత ఆ టాపిక్ రివిజన్‌కు తిరిగి వస్తుంది. ముందే పూర్తయిందా? పక్కనున్న పుస్తకం బటన్ నొక్కి, {{g_done_early}} నొక్కండి."]},
+     {"title": "నేను రాయని పేపర్లు యాప్‌లో కనిపిస్తున్నాయి.", "lines": [
+      "{{nav_more}} → {{pick_h}}. మీరు రాయని పేపర్ల టిక్ తీసేయండి.",
+      "వాటి టాపిక్‌లు మీ ప్లాన్ నుంచి తొలగుతాయి. ఏదీ డిలీట్ కాదు; ఎప్పుడైనా మళ్లీ టిక్ చేయవచ్చు."]},
+     {"title": "రోజులు సరిపోవని యాప్ చెబుతోంది.", "lines": [
+      "యాప్ మీ టాపిక్‌లను, పరీక్షకు ఉన్న రోజులను లెక్కిస్తుంది. అవి సరిపోకపోతే ఆ విషయం సూటిగా చెబుతుంది.",
+      "చివరికి ఏవి వదిలేయాలో నిర్ణయించుకోండి. లేదా మీ తేదీ మార్చండి: {{nav_more}} → {{date_title}}."]}
     ]},
    {"id": "help", "app": true, "kind": "cards", "title": "సహాయం కావాలా?",
     "items": [
@@ -458,7 +476,16 @@
      {"title": "मेरी प्रगति कौन देख सकता है?", "lines": [
       "सिर्फ़ आप। न अकाउंट, न ट्रैकिंग। प्रगति आपके फ़ोन में ही रहती है।",
       "आपकी Sheets कॉपी आपकी अपनी Google Drive में है। हम उसे नहीं देख सकते।",
-      "ध्यान दें: Chrome में [[Clear browsing data]] से साइट का डेटा मिटाया तो ऐप की प्रगति भी मिट जाएगी। पहले बैकअप ले लें।"]}
+      "ध्यान दें: Chrome में [[Clear browsing data]] से साइट का डेटा मिटाया तो ऐप की प्रगति भी मिट जाएगी। पहले बैकअप ले लें।"]},
+     {"title": "टॉपिक के पास “3 में से दिन 2” लिखा है। इसका क्या मतलब है?", "lines": [
+      "परीक्षा दूर हो तो प्लान एक टॉपिक को एक से ज़्यादा दिन देता है। जिस दिन पढ़ें, उस दिन टिक करें।",
+      "आखिरी दिन के बाद वह टॉपिक दोहराने के लिए वापस आता है। पहले पूरा हो गया? पास का किताब वाला बटन दबाएँ, फिर {{g_done_early}}।"]},
+     {"title": "ऐप में वे पेपर दिख रहे हैं जो मैं नहीं दे रहा।", "lines": [
+      "{{nav_more}} → {{pick_h}}। जो पेपर आप नहीं दे रहे, उनका टिक हटा दें।",
+      "उनके टॉपिक आपके प्लान से हट जाते हैं। कुछ भी डिलीट नहीं होता; कभी भी फिर टिक कर सकते हैं।"]},
+     {"title": "ऐप कह रहा है कि दिन कम हैं।", "lines": [
+      "ऐप आपके टॉपिक और परीक्षा तक के दिन गिनता है। जब वे पूरे नहीं बैठते, तो साफ़ बता देता है।",
+      "तय करें कि आखिर में क्या छोड़ना है। या अपनी तारीख बदलें: {{nav_more}} → {{date_title}}।"]}
     ]},
    {"id": "help", "app": true, "kind": "cards", "title": "मदद चाहिए?",
     "items": [

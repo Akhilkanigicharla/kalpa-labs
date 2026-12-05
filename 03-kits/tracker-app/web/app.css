@@ -264,3 +264,12 @@ input[type=date],input[type=time]{min-height:52px}
 .h .num{white-space:nowrap;flex:none}
 .mem{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:var(--r-m);background:color-mix(in srgb,var(--world) 9%,var(--panel));box-shadow:0 0 0 1px color-mix(in srgb,var(--world) 30%,transparent)}
 .mem p,.tip p{margin:0;line-height:1.5}.tip .btn{margin-top:4px}
+.pt{display:block;font-weight:400;overflow-wrap:anywhere}
+.plan .stretch{font-size:15px}
+.paper>.num,.paper>.small{flex:none;white-space:nowrap}
+.paper.off>span:first-child{color:var(--muted)}
+.pk{border-top:1px solid var(--rule)}
+.pk:first-child{border-top:0}
+.pks{padding-left:36px}
+.subj-off{margin:8px 4px}
+

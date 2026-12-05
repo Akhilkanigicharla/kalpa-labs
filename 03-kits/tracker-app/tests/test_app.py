@@ -94,6 +94,38 @@ def test_build_every_exam(site):
     assert "{{" not in (out / "gate-2027-cs" / "index.html").read_text(encoding="utf-8")
 
 
+def test_long_official_lines_become_day_size_parts_and_no_character_is_lost():
+    """The app cuts a long official line into parts; the official words must come through untouched."""
+    cut = 0
+    for e in build.exams():
+        kit = build.kit_json(e); rows = iter(kit["topics"])
+        assert [t["n"] for t in kit["topics"]] == list(range(1, len(kit["topics"]) + 1)) and len({t["id"] for t in kit["topics"]}) == len(kit["topics"])
+        for t in e["topics"]:
+            parts = build.split_parts(t["en"])
+            assert "".join(parts) == t["en"], (e["id"], t["en"][:60])                 # nothing lost, added or reordered
+            if len(t["en"]) <= build.PART_MAX:
+                assert parts == [t["en"]]
+            if t["te"] or len(parts) == 1:                                             # Telugu lines and short lines stay one topic
+                row = next(rows); assert row["en"] == t["en"] and "part" not in row
+                continue
+            cut += 1
+            for i, p in enumerate(parts, 1):
+                row = next(rows)
+                assert row["part"] == [i, len(parts)] and row["sub"] == t["sub"] and 3 <= len(row["head"]) <= 61
+                assert row["en"] and row["en"] in t["en"] and len(p) >= build.PART_MIN, (e["id"], p)
+                assert len(p) <= build.PART_MAX or not any(r < 3 for c, r in build._cuts(p) if build.PART_MIN <= c <= len(p) - build.PART_MIN), (e["id"], len(p), p[:80])
+        assert next(rows, None) is None
+    assert cut > 300                                                                   # the long TS DSC, Group 1 and TET lines really are cut
+    assert build.split_parts("x" * 500) == ["x" * 500]                                 # nowhere safe to cut: left whole
+    s = "Units and measurement, e.g. the S.I. system of Dr. A. Kumar (mass, length, time), accuracy to 2.5 per cent. " * 4
+    for p in build.split_parts(s):                                                     # never after e.g. / Dr. / an initial / a decimal
+        assert not re.search(r"(e\.g\.|Dr\.|S\.I\.|\bA\.|2\.) $", p) and p.count("(") == p.count(")"), p
+    r = "Freedom struggle from 1857 – 1947 for Classes VI - X, ending on 15 August, 1947 with the pollution of air, water and soil. " * 3
+    for p in build.split_parts(r)[:-1]:                                                # not inside a year range, a class range or a date
+        assert not re.search(r"(1857|VI|August,) $", p), p
+    assert build.part_head("Child – Development and Learning: Stages and Dimensions of Development") == "Child – Development and Learning"
+
+
 def test_labels_complete():
     L = json.loads((HERE / "web/labels.json").read_text(encoding="utf-8"))
     assert set(L) == {"en", "te", "hi"} and set(L["en"]) == set(L["te"]) == set(L["hi"])
@@ -467,7 +499,7 @@ def test_start_where_you_are_counts_done_and_skips_them(site, browser):
     expect(pg.get_by_role("status")).to_contain_text(f"{len(sub0)} topics ticked")
     pg.get_by_role("button", name="Next").click()
     pg.get_by_role("button", name="Intense").click()
-    expect(pg.locator(".welcome")).to_contain_text("4 new topics a day")
+    expect(pg.locator(".welcome")).to_contain_text("You work on 4 topics a day")   # 64 days for the topics left: each gets more than one day
     pg.get_by_role("button", name="Start studying").click()
     names = pg.locator(".task .tn").all_inner_texts()
     assert len(names) == 4 and not set(names) & {t["en"] for t in sub0}         # done topics are not new again
@@ -851,5 +883,121 @@ def test_reload_stays_on_the_same_screen_and_back_goes_one_screen_back(site, bro
     assert not pg.errors; ctx.close()
     ctx, pg = phone(browser)                                  # first visit with a deep link: the welcome still comes first, then the asked screen
     pg.goto(url + G2 + "/#mocks"); expect(pg.locator(".welcome")).to_be_visible(); expect(pg.locator("nav button")).to_have_count(0)
+    ctx.close()
+
+
+def set_date(pg, date):
+    pg.get_by_role("button", name="Add my exam date").click()
+    pg.locator("#dlg").get_by_label("My exam date").fill(date); pg.get_by_role("button", name="Save date").click()
+    expect(pg.locator("#dlg")).not_to_be_visible()
+
+
+@pytest.mark.parametrize("scheme", ["light", "dark"])
+def test_plan_gives_a_topic_more_days_when_there_is_time(site, browser, scheme):
+    _, url = site
+    ctx, pg = phone(browser, scheme)
+    start(pg, url, "upsc-cse")
+    pg.get_by_role("button", name="Progress").click()                          # no date: load pace, honest finish date, ask for a date
+    card = pg.locator(".card.plan")
+    expect(card).to_contain_text("Your plan"); expect(card).to_contain_text("2 new topics a day, plus revisions")
+    expect(card).to_contain_text("expect about 8 short revisions a day")
+    expect(card).to_contain_text("first round of every topic ends around 25 Jan 2027")   # 105 topics, 2 a day, from 4 Dec
+    expect(card).to_contain_text("No exam date yet"); no_sideways(pg)
+    pg.locator("nav button").nth(0).click(); set_date(pg, "2027-04-03")         # 120 days: 106 study days x 2 for 105 topics = 2 days each
+    first = pg.locator(".task").first
+    expect(first).to_contain_text("Day 1 of 2"); name = first.locator(".tn").inner_text()
+    first.click(); pg.wait_for_timeout(350)
+    expect(pg.locator(".task.done")).to_have_count(1); expect(pg.locator(".task")).to_have_count(2)   # not replaced by a third topic
+    pg.clock.set_fixed_time("2026-12-05T09:00:00"); pg.reload()
+    first = pg.locator(".task").first
+    expect(first).to_contain_text("Day 2 of 2"); expect(first.locator(".tn")).to_have_text(name)
+    expect(pg.locator(".task", has_text="Revise")).to_have_count(0)             # no revision while the topic is still open
+    first.click(); pg.wait_for_timeout(350)
+    pg.clock.set_fixed_time("2026-12-06T09:00:00"); pg.reload()
+    expect(pg.locator(".task").first).to_contain_text("Revise · round 1 of 4"); expect(pg.locator(".task .tn").first).to_have_text(name)
+    other = pg.locator(".trow", has_text="Day 1 of 2").first                    # finished a topic sooner: one tap in its help sheet
+    oname = other.locator(".tn").inner_text(); other.locator(".how").click()
+    btn = pg.get_by_role("button", name="I have finished this topic")
+    expect(pg.locator("#dlg")).to_contain_text("The plan gives this topic 2 days."); box = btn.bounding_box()
+    assert box["height"] >= 44 and box["x"] >= 0 and box["x"] + box["width"] <= 390
+    btn.click(); expect(pg.locator("#dlg")).not_to_be_visible()
+    expect(pg.locator(".task.done", has_text=oname)).to_have_count(1)
+    pg.get_by_role("button", name="Progress").click()
+    expect(pg.locator(".card.plan")).to_contain_text("each new topic gets 2 days. You work on 2 topics a day")
+    expect(pg.locator(".card.plan")).to_contain_text("The days after that are for revision, mock tests and your mistakes list.")
+    no_sideways(pg); assert not pg.errors
+    ctx.close()
+
+
+@pytest.mark.parametrize("scheme", ["light", "dark"])
+def test_plan_says_plainly_when_the_days_are_too_few_and_long_lines_come_in_portions(site, browser, scheme):
+    _, url = site
+    ctx, pg = phone(browser, scheme)
+    start_en(pg, url, "ts-dsc-sa")
+    kit = json.loads(pg.evaluate("fetch('kit.json').then(r=>r.text())"))
+    parts = [t for t in kit["topics"] if t.get("part")]
+    assert len(kit["topics"]) > 500 and len(parts) > 300 and max(len(t["en"]) for t in parts) <= 240
+    set_date(pg, "2026-12-14")                                                  # 10 days for 591 topics: 100 fit, 491 cannot
+    warn = pg.locator("p.stretch", has_text="Not enough days")
+    expect(warn).to_contain_text(f"even at 10 topics a day, about {len(kit['topics']) - 100} topics will not fit before 14 Dec 2026")
+    expect(pg.locator(".task")).to_have_count(10); no_sideways(pg)
+    pg.get_by_role("button", name="Progress").click()
+    card = pg.locator(".card.plan")
+    expect(card).to_contain_text("at least 10 new topics a day"); expect(card).to_contain_text("more revisions than a day can hold")
+    expect(card).not_to_contain_text("ends around")                              # no finish date is promised when it cannot fit
+    sub = next(i for i, x in enumerate(kit["subjects"]) if any(t["sub"] == i and t.get("part") for t in kit["topics"]))
+    det = pg.locator("details.subj").nth(sub); det.locator("summary").click()
+    p0 = next(t for t in kit["topics"] if t["sub"] == sub and t.get("part"))
+    expect(det.locator(".pt").first).to_have_text(f"{p0['head']} · portion 1 of {p0['part'][1]}"); no_sideways(pg)
+    assert not pg.errors
+    ctx.close()
+
+
+@pytest.mark.parametrize("scheme", ["light", "dark"])
+def test_my_papers_only_the_papers_i_take_are_in_the_plan(site, browser, scheme):
+    _, url = site
+    ctx, pg = phone(browser, scheme)
+    start_en(pg, url, "ts-dsc-sa")                                             # 7 papers: the common parts + six subjects; a candidate takes one subject
+    kit = json.loads(pg.evaluate("fetch('kit.json').then(r=>r.text())"))
+    per = [sum(1 for t in kit["topics"] if kit["subjects"][t["sub"]]["p"] == i) for i in range(len(kit["papers"]))]
+    assert kit["pick"] and len(kit["papers"]) == 7
+    expect(pg.locator(".card.pick")).to_contain_text("This kit covers 7 papers")
+    pg.get_by_role("button", name="Choose my papers").click()
+    boxes = pg.locator("#dlg input[id^='pk-']")
+    expect(boxes).to_have_count(7)
+    for row in pg.locator("#dlg label.pk").all():                              # every row is a full-size tap target inside the screen
+        b = row.bounding_box(); assert b["height"] >= 44 and b["x"] >= 0 and b["x"] + b["width"] <= 390, b
+    for i in range(7):
+        boxes.nth(i).uncheck()
+    pg.get_by_role("button", name="Save my papers").click()
+    expect(pg.locator("#dlg")).to_contain_text("Keep at least one paper ticked.")   # nothing ticked: refused, dialog stays
+    boxes.nth(0).check(); boxes.nth(1).check()                                  # common parts + Mathematics
+    pg.get_by_role("button", name="Save my papers").click(); expect(pg.locator("#dlg")).not_to_be_visible()
+    expect(pg.locator(".card.pick")).to_have_count(0)
+    pg.get_by_role("button", name="Progress").click()
+    expect(pg.locator(".overall")).to_contain_text(f"of {per[0] + per[1]} topics")
+    expect(pg.get_by_role("button", name="My papers: 2 of 7")).to_be_visible()
+    expect(pg.locator("h3.paper.off")).to_have_count(5); expect(pg.locator("h3.paper.off").first).to_contain_text("Not in your plan")
+    expect(pg.locator(".card.plan")).to_contain_text("ends around"); no_sideways(pg)
+    pg.reload(); expect(pg.locator(".overall")).to_contain_text(f"of {per[0] + per[1]} topics")   # the choice is saved
+    pg.locator("nav button").nth(3).click(); pg.get_by_role("button", name="My papers: 2 of 7").click()
+    pg.locator("#dlg input[id^='pk-']").nth(2).check(); pg.get_by_role("button", name="Save my papers").click()
+    pg.locator("nav button").nth(1).click(); expect(pg.locator(".overall")).to_contain_text(f"of {per[0] + per[1] + per[2]} topics")   # ticked again: back in the plan
+    assert not pg.errors; ctx.close()
+    ctx, pg = phone(browser, scheme)
+    start_en(pg, url, "tg-tet")                                                # Paper II: Mathematics and Science OR Social Studies
+    kit = json.loads(pg.evaluate("fetch('kit.json').then(r=>r.text())"))
+    soc = next(i for i, x in enumerate(kit["subjects"]) if "Social" in x["en"] and x["p"] == 1)
+    n_soc = sum(1 for t in kit["topics"] if t["sub"] == soc)
+    pg.get_by_role("button", name="Choose my papers").click()
+    pg.locator(f"#pks-{soc}").uncheck(); pg.get_by_role("button", name="Save my papers").click()
+    pg.get_by_role("button", name="Progress").click()
+    expect(pg.locator(".overall")).to_contain_text(f"of {len(kit['topics']) - n_soc} topics")
+    expect(pg.locator(".subj-off")).to_contain_text("Not in your plan"); no_sideways(pg)
+    assert not pg.errors; ctx.close()
+    ctx, pg = phone(browser, scheme)
+    start(pg, url)                                                             # GATE: one paper, nothing to choose
+    expect(pg.locator(".card.pick")).to_have_count(0)
+    pg.locator("nav button").nth(3).click(); expect(pg.get_by_role("button", name=re.compile("My papers"))).to_have_count(0)
     ctx.close()
 

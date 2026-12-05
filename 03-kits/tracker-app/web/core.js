@@ -4,7 +4,7 @@
   'use strict';
   var STATUS = ['not', 'learning', 'revised', 'confident'];
   var MAX_IMPORT = 2 * 1024 * 1024;      // a real backup is a few KB; anything over 2 MB is not ours
-  var REV_PER_DAY = 5;                    // a missed week must not bury the student: oldest 5 today, the rest tomorrow
+  var REV_PER_DAY = 5, REV_MAX = 20;      // a missed week must not bury the student: oldest first, the rest tomorrow (see revCap)
   var MAX_MOCKS = 500, MAX_DAYS = 3700, NAME_MAX = 60, NUM_MAX = 10000;
   var ISO = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -20,7 +20,27 @@
 
   function fresh(kit, today) {
     return { v: 2, exam: kit.id, lang: kit.lang || 'en', theme: 'system', welcomed: false, start: today, topics: {}, days: [], mocks: [], tm: {}, mins: {}, timer: null,
-      target: '', load: 'normal', remind: '07:00', mistakes: [] };
+      target: '', load: 'normal', remind: '07:00', mistakes: [], skip: [], skipSub: [], picked: false };
+  }
+  // "My papers": some kits hold papers a student does not take (TS DSC School Assistant: one subject of six; TET: Paper I or II).
+  // skip = paper numbers left out of the plan. Never every paper, never an unknown one. Records of a skipped paper are kept.
+  // skipSub does the same for one section inside a paper (TET Paper II: Mathematics and Science, or Social Studies).
+  function checkSkip(v, kit, subs) {
+    var n = subs ? (kit && kit.subjects ? kit.subjects.length : 0) : kit && kit.papers ? kit.papers.length : 0, seen = {}, out = [];
+    (Array.isArray(v) ? v : []).forEach(function (i) { if (Number.isInteger(i) && i >= 0 && i < n && !seen[i]) { seen[i] = 1; out.push(i); } });
+    return out.length && out.length < n && out.length === (Array.isArray(v) ? v.filter(function (x, j) { return v.indexOf(x) === j; }).length : -1) ? out.sort(function (a, b) { return a - b; }) : [];
+  }
+  function scope(kit, skip, skipSub) {   // the kit as this student takes it: same kit when nothing is skipped
+    skip = skip || []; skipSub = skipSub || [];
+    if (!skip.length && !skipSub.length) return kit;
+    var off = {}, sub = {}, copy = {};
+    skip.forEach(function (i) { off[i] = 1; }); skipSub.forEach(function (i) { sub[i] = 1; });
+    kit.subjects.forEach(function (x, i) { if (x && off[x.p]) sub[i] = 1; });
+    var mine = kit.topics.filter(function (t) { return !sub[t.sub]; });
+    if (!mine.length) return kit;                                  // a choice that leaves nothing is ignored
+    Object.keys(kit).forEach(function (k) { copy[k] = kit[k]; });
+    copy.topics = mine;
+    return copy;
   }
   function topicState(state, id) { return state.topics[id] || { s: 0, d: '', r: 0, rd: '' }; }
   function markActive(state, today) { if (state.days.indexOf(today) < 0) state.days.push(today); }
@@ -42,21 +62,55 @@
   }
 
   // Daily load picked at welcome: normal = the kit's pace, light one less, intense double.
-  var LOADS = ['light', 'normal', 'intense'], MAX_PER_DAY = 10;
+  var LOADS = ['light', 'normal', 'intense'], MAX_PER_DAY = 10, DEPTH_MAX = 5, BUFFER = 14;
   function loadBase(kit, load) {
     var n = (kit.plan && kit.plan.perDay) || 2;
     return load === 'light' ? Math.max(1, n - 1) : load === 'intense' ? n * 2 : n;
   }
 
-  // New topics a day: the chosen load, raised when the exam date needs it so the remaining topics fit
-  // into the days left (last 14 days kept for revision and mocks). Exam day: nothing new.
-  function perDay(kit, state, today) {
-    var left = kit.topics.filter(function (t) { return topicState(state, t.id).s === 0; }).length;
-    var base = loadBase(kit, state.load), c = countdown(kit, today, state.target);
-    if (c && c.days === 0) return 0;
-    if (c && left) base = Math.max(base, Math.ceil(left / Math.max(1, c.days - 14)));
-    return Math.min(base, MAX_PER_DAY);
+  // A topic is OPEN when it has been started but its days are not all done: status "learning" with no first-study
+  // date, so no revision is scheduled yet. k = days done, q = days planned (fixed when started), kd = day of the last one.
+  // (A backup with a broken date lands here too, with one day left, instead of being stranded.)
+  function isOpen(x) { return !!x && x.s === 1 && !x.d; }
+  function openK(x) { return Number.isInteger(x.k) && x.k > 0 ? x.k : 0; }
+  function openQ(x) { return Number.isInteger(x.q) && x.q > openK(x) ? x.q : openK(x) + 1; }
+
+  // The plan. A SITTING is one day's work on one topic; the load is sittings a day (1 / 2 / 4).
+  //  - Exam date known and short of time: the pace rises so everything fits before the last 14 days, or the first half when under 28 days are left (cap 10 a day);
+  //    `tight` says so, `unfit` counts what cannot fit even at the cap before the exam itself.
+  //  - Exam date known and time to spare: each new topic gets `depth` days (cap 5) instead of the plan running dry.
+  //  - No date: the load pace. `finish` is the day the first round ends if the pace is kept ('' when it cannot fit).
+  function plan(kit, state, today) {
+    var fresh_ = 0, open = 0, owed = 0;
+    kit.topics.forEach(function (t) {
+      var x = topicState(state, t.id);
+      if (x.s === 0) fresh_++; else if (isOpen(x)) { open++; owed += openQ(x) - openK(x); }
+    });
+    var m = loadBase(kit, state.load), c = countdown(kit, today, state.target);
+    var out = { left: fresh_ + open, days: c ? c.days : null, date: c ? c.date : '', load: m, perDay: Math.min(m, MAX_PER_DAY), depth: 1, tight: false, unfit: 0, finish: '', sittings: fresh_ + owed };
+    if (c && c.days === 0) { out.perDay = 0; return out; }
+    if (c) {
+      var D = Math.max(1, c.days - BUFFER, Math.ceil(c.days / 2));   // study days: all but the last 14, or half the days when under 28 are left (no one-day cram at day 15)
+      if (fresh_ + owed > m * D) {                                 // not enough sittings: one day per topic, open topics close at their next sitting
+        if (fresh_ + open > m * D) { out.tight = true; out.perDay = Math.min(Math.ceil((fresh_ + open) / D), MAX_PER_DAY); }
+        out.sittings = fresh_ + open;
+        out.unfit = Math.max(0, out.sittings - MAX_PER_DAY * c.days);
+      } else if (fresh_) {
+        out.depth = Math.max(1, Math.min(DEPTH_MAX, Math.floor((m * D - owed) / fresh_)));
+        out.sittings = owed + fresh_ * out.depth;
+      }
+    }
+    out.squeeze = !!c && out.sittings === fresh_ + open && owed > open;   // open topics lose their extra days
+    out.revs = Math.round(revNeed(kit, out)); out.revLate = revNeed(kit, out) > REV_MAX;   // revisions a day this pace creates; over 20 they will run late
+    if (out.sittings && !out.unfit) out.finish = addDays(today, Math.ceil(out.sittings / out.perDay) - 1);
+    return out;
   }
+  function perDay(kit, state, today) { return plan(kit, state, today).perDay; }
+  // Revisions shown in a day. Every studied topic comes back 4 times, so a student who studies 2 new topics a day owes
+  // about 8 revisions a day; a flat cap of 5 made the pile grow for ever. The cap is 1.5 x what the pace creates
+  // (room to catch up after a missed day), never under 5 and never over 20.
+  function revNeed(kit, p) { return ((kit.plan && kit.plan.revision) || [1, 3, 7, 21]).length * p.perDay / p.depth; }
+  function revCap(kit, p) { return Math.max(REV_PER_DAY, Math.min(REV_MAX, Math.ceil(1.5 * revNeed(kit, p)))); }
 
   // Welcome "start where you are": topics already studied become Revised (counted as done, revisions keep coming).
   // Not a study day, so the streak is untouched. Ids not in this kit are ignored.
@@ -84,24 +138,38 @@
 
   // Today's list: what was studied/revised today (shown ticked) + what is still to do.
   function today(kit, state, day) {
+    var p = plan(kit, state, day), sat = [], open = [];
     var learnt = kit.topics.filter(function (t) { var x = state.topics[t.id]; return x && x.d === day && x.r === 0; });
-    var need = Math.max(0, perDay(kit, state, day) - learnt.length);
+    kit.topics.forEach(function (t) { var x = state.topics[t.id]; if (isOpen(x)) (x.kd === day ? sat : open).push(t); });
+    var need = Math.max(0, p.perDay - learnt.length - sat.length - open.length);
     var fresh_ = kit.topics.filter(function (t) { return topicState(state, t.id).s === 0; }).slice(0, need);
+    function of(x) { return p.squeeze ? openK(x) + 1 : openQ(x); }
     var revised = kit.topics.filter(function (t) { var x = state.topics[t.id]; return x && x.rd === day; });
-    var allDue = revisionsDue(kit, state, day), due = allDue.slice(0, Math.max(0, REV_PER_DAY - revised.length));
+    var allDue = revisionsDue(kit, state, day), due = allDue.slice(0, Math.max(0, revCap(kit, p) - revised.length));
     var tasks = [];
     revised.forEach(function (t) { tasks.push({ kind: 'revise', topic: t, done: true }); });
     due.forEach(function (d) { tasks.push({ kind: 'revise', topic: d.topic, done: false, step: d.step, late: d.late }); });
-    learnt.forEach(function (t) { tasks.push({ kind: 'learn', topic: t, done: true }); });
-    fresh_.forEach(function (t) { tasks.push({ kind: 'learn', topic: t, done: false }); });
+    learnt.forEach(function (t) { var x = state.topics[t.id], q = x.q > 1 ? x.q : 1; tasks.push({ kind: 'learn', topic: t, done: true, sit: q, of: q }); });
+    sat.forEach(function (t) { var x = state.topics[t.id]; tasks.push({ kind: 'learn', topic: t, done: true, sit: openK(x), of: Math.max(of(x), openK(x) + 1) }); });
+    open.forEach(function (t) { var x = state.topics[t.id]; tasks.push({ kind: 'learn', topic: t, done: false, sit: openK(x) + 1, of: of(x) }); });
+    fresh_.forEach(function (t) { tasks.push({ kind: 'learn', topic: t, done: false, sit: 1, of: p.depth }); });
     var left = tasks.filter(function (x) { return !x.done; }).length;
     return { tasks: tasks, left: left, done: tasks.length - left, later: allDue.length - due.length,
-      finished: kit.topics.every(function (t) { return topicState(state, t.id).s > 0; }) && !allDue.length };
+      finished: !p.left && !allDue.length };
   }
 
   function learn(state, id, day) {
     var x = topicState(state, id);
     state.topics[id] = { s: Math.max(x.s, 1), d: day, r: 0, rd: '' };
+    markActive(state, day);
+  }
+  // One day's work on a topic. The last planned day (or any day when time is short) closes it: first-study date set, revisions start.
+  function study(kit, state, id, day) {
+    var x = topicState(state, id);
+    if (x.s > 1 || x.d) return learn(state, id, day);
+    var p = plan(kit, state, day), k = openK(x) + 1, q = isOpen(x) ? (p.squeeze ? k : openQ(x)) : p.depth;
+    if (k >= q) { learn(state, id, day); if (q > 1) { state.topics[id].k = q; state.topics[id].q = q; } return; }
+    state.topics[id] = { s: 1, d: '', r: 0, rd: '', k: k, q: q, kd: day };
     markActive(state, day);
   }
   function revise(kit, state, id, day) {
@@ -113,7 +181,11 @@
   }
   function undo(state, id, kind, day) {   // untick a task done by mistake today
     var x = state.topics[id]; if (!x) return;
-    if (kind === 'learn' && x.d === day && x.r === 0) delete state.topics[id];
+    if (kind === 'learn' && x.d === day && x.r === 0) {            // the closing day: back to open with one day less, or to not started
+      if (x.q > 1) state.topics[id] = { s: 1, d: '', r: 0, rd: '', k: x.q - 1, q: x.q, kd: '' }; else delete state.topics[id];
+    } else if (kind === 'learn' && isOpen(x) && x.kd === day) {
+      if (openK(x) > 1) { x.k = openK(x) - 1; x.kd = ''; } else delete state.topics[id];
+    }
     else if (kind === 'revise' && x.rd === day) { x.r = Math.max(0, x.r - 1); x.rd = ''; x.s = x.r ? 2 : 1; }
   }
   function setStatus(state, id, s, day) {
@@ -233,6 +305,7 @@
     out.target = isIso(raw.target) ? raw.target : '';
     out.load = LOADS.indexOf(raw.load) >= 0 ? raw.load : 'normal';
     out.remind = typeof raw.remind === 'string' && TIME.test(raw.remind) ? raw.remind : '07:00';
+    out.skip = checkSkip(raw.skip, kit); out.skipSub = checkSkip(raw.skipSub, kit, true); out.picked = raw.picked === true;
     var t = raw.topics && typeof raw.topics === 'object' && !Array.isArray(raw.topics) ? raw.topics : {};
     Object.keys(t).forEach(function (k) {
       if (!Object.prototype.hasOwnProperty.call(ids, k)) return;
@@ -240,6 +313,11 @@
       var s = x.s, r = x.r;
       if (!(s === 1 || s === 2 || s === 3)) return;
       out.topics[k] = { s: s, d: isIso(x.d) ? x.d : '', r: Number.isInteger(r) && r >= 0 && r <= 10 ? r : 0, rd: isIso(x.rd) ? x.rd : '' };
+      var q = x.q, n = x.k, open = s === 1 && !out.topics[k].d;   // days-per-topic fields: whole numbers in range or not at all
+      if (Number.isInteger(q) && q >= 2 && q <= DEPTH_MAX && Number.isInteger(n) && n >= 1 && (open ? n < q : n === q)) {
+        out.topics[k].k = n; out.topics[k].q = q;
+        if (open) out.topics[k].kd = isIso(x.kd) ? x.kd : '';
+      }
     });
     var seen = {};
     (Array.isArray(raw.days) ? raw.days : []).slice(0, MAX_DAYS * 2).forEach(function (d) { if (isIso(d) && !seen[d]) { seen[d] = 1; out.days.push(d); } });
@@ -334,7 +412,7 @@
   }
 
   var KT = { MISTAKE_GAPS: MISTAKE_GAPS, MAX_MISTAKES: MAX_MISTAKES, checkMistake: checkMistake, addMistake: addMistake, mistakesDue: mistakesDue, mistakeCauses: mistakeCauses, retryMistake: retryMistake, mistakeCount: mistakeCount, weakestPaper: weakestPaper, STATUS: STATUS, REV_PER_DAY: REV_PER_DAY, MAX_IMPORT: MAX_IMPORT, iso: iso, isIso: isIso, addDays: addDays, daysBetween: daysBetween, fresh: fresh,
-    topicState: topicState, countdown: countdown, perDay: perDay, revisionsDue: revisionsDue, today: today, learn: learn, revise: revise,
+    topicState: topicState, countdown: countdown, perDay: perDay, plan: plan, study: study, checkSkip: checkSkip, scope: scope, revCap: revCap, isOpen: isOpen, DEPTH_MAX: DEPTH_MAX, revisionsDue: revisionsDue, today: today, learn: learn, revise: revise,
     undo: undo, setStatus: setStatus, streak: streak, subjects: subjects, mockRows: mockRows, checkMock: checkMock,
     importState: importState, exportState: exportState,
     TIMER_MIN: TIMER_MIN, timerLeft: timerLeft, logMinutes: logMinutes, stopTimer: stopTimer,

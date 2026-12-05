@@ -130,12 +130,60 @@
       h('span', { class: 'big num', text: String(c.days) }),
       h('div', {}, [h('b', { text: c.days === 1 ? t('days_left_1') : t('days_left') }), h('p', { text: t('exam_on', { date: fmtDate(c.date) }) + tag })])]);
   }
+  // "My papers": the kit as this student takes it (a paper they do not take leaves the plan; nothing is deleted).
+  function K() { return KT.scope(kit, (S && S.skip) || [], (S && S.skipSub) || []); }
+  function subTopics(i) { return kit.topics.filter(function (x) { return x.sub === i; }).length; }
+  function papersDialog() {
+    var offP = {}, offS = {}, pb = [], sb = [], err = h('span', { class: 'err', role: 'alert' }), rows = [];
+    (S.skip || []).forEach(function (i) { offP[i] = 1; }); (S.skipSub || []).forEach(function (i) { offS[i] = 1; });
+    kit.papers.forEach(function (pp, i) {
+      var subs = kit.subjects.map(function (x, j) { return x.p === i ? j : -1; }).filter(function (j) { return j >= 0; });
+      var id = 'pk-' + i, cb = h('input', { type: 'checkbox', id: id, class: 'cb', checked: !offP[i] }), mine = [];
+      pb.push(cb);
+      rows.push(h('label', { class: 'w-row pk', for: id }, [cb, h('span', { class: 'tb' }, [h('b', { text: name(pp) }),
+        h('span', { class: 'muted small num', text: (pp.m ? t('marks_n', { m: pp.m }) + ' · ' : '') + t('sub_count', { n: subs.reduce(function (a, j) { return a + subTopics(j); }, 0) }) })])]));
+      if (kit.pick && subs.length > 1) subs.forEach(function (j) {          // sections of a paper, where a kit has either/or sections
+        var sid = 'pks-' + j, c2 = h('input', { type: 'checkbox', id: sid, class: 'cb', checked: !offP[i] && !offS[j], disabled: !!offP[i] });
+        sb.push([j, c2, cb]); mine.push(c2);
+        rows.push(h('label', { class: 'w-row pk pks', for: sid }, [c2, h('span', { class: 'tb' }, [h('span', { text: name(kit.subjects[j]) }), h('span', { class: 'muted small num', text: t('sub_count', { n: subTopics(j) }) })])]));
+      });
+      cb.addEventListener('change', function () { mine.forEach(function (c) { c.disabled = !cb.checked; c.checked = cb.checked; }); });
+    });
+    openDialog(t('pick_title'), [h('p', { class: 'muted', text: t('pick_sub') }), h('div', { class: 'card w-card' }, rows), err], t('pick_save'), 'primary', function () {
+      var skip = pb.map(function (b, i) { return b.checked ? -1 : i; }).filter(function (i) { return i >= 0; });
+      var skipSub = sb.filter(function (x) { return x[2].checked && !x[1].checked; }).map(function (x) { return x[0]; });
+      if (KT.scope(kit, skip, skipSub) === kit && (skip.length || skipSub.length)) { err.textContent = t('pick_one'); pb[0].focus(); return false; }
+      S.skip = KT.checkSkip(skip, kit); S.skipSub = KT.checkSkip(skipSub, kit, true); S.picked = true; save(); render(); toast(t('pick_saved')); return true;
+    }, pb[0]);
+  }
+  function papersBtn() {
+    var on = kit.papers.length - (S.skip || []).length;
+    return h('button', { type: 'button', class: 'btn wide', text: t('pick_state', { a: on, b: kit.papers.length }), on: { click: papersDialog } });
+  }
+  function partLabel(tp) { return t('part_of', { head: tp.head, a: tp.part[0], b: tp.part[1] }); }   // a long official line is cut into portions; this keeps its heading
+  // The plan in plain words: pace, revisions a day, where the first round ends, and a straight warning when the days are too few.
+  function planLines() {
+    var p = KT.plan(K(), S, day()), out = [], k = (kit.plan.revision || []).length;
+    function line(text, warn) { out.push(h('p', { class: warn ? 'stretch' : 'muted small', role: warn ? 'note' : null }, warn ? [svg('alert'), h('span', { text: text })] : [text])); }
+    if (!p.left || !p.perDay) return out;
+    line(p.tight ? t('load_fit', { n: p.perDay }) : p.depth > 1 ? t('plan_deep', { q: p.depth, n: p.perDay }) : t('load_sub', { n: p.perDay }));
+    if (p.revs >= 1) line(t('plan_revs', { k: k, n: p.revs }));
+    if (p.revLate) line(t('plan_rev_late'), true);
+    if (p.unfit) line(t('plan_unfit', { n: p.perDay, x: p.unfit, date: fmtDate(p.date) }), true);
+    else if (p.finish) line(t(p.days === null ? 'plan_finish' : p.finish <= KT.addDays(p.date, -14) ? 'plan_finish_ok' : 'plan_finish_late', { date: fmtDate(p.finish) }));
+    if (p.days === null) line(t('plan_nodate'));
+    return out;
+  }
   function tentative(d) { return kit.dates.some(function (x) { return x.exam && x.date === d && /tentative/i.test(x.event); }); }
   function officialNext() { return KT.countdown(kit, day(), ''); }
   function today() {
-    var d = day(), plan = KT.today(kit, S, d), c = KT.countdown(kit, d, S.target), out = h('div', {});
+    var d = day(), plan = KT.today(K(), S, d), c = KT.countdown(kit, d, S.target), out = h('div', {});
     out.appendChild(hero());
     if (c && c.finalStretch && c.days > 0) out.appendChild(h('p', { class: 'stretch', role: 'note' }, [svg('alert'), h('span', { text: t('final', { n: c.days }) })]));
+    var pl = KT.plan(K(), S, d);
+    if (kit.pick && !S.picked) out.appendChild(h('section', { class: 'card stack pick' }, [h('b', { text: t('pick_title') }), h('p', { class: 'muted', text: t('pick_prompt', { n: kit.papers.length }) }),
+      h('button', { type: 'button', class: 'btn primary wide', text: t('pick_btn'), on: { click: papersDialog } })]));
+    if (pl.unfit) out.appendChild(h('p', { class: 'stretch', role: 'note' }, [svg('alert'), h('span', { text: t('plan_unfit', { n: pl.perDay, x: pl.unfit, date: fmtDate(pl.date) }) })]));
     out.appendChild(h('button', { type: 'button', class: 'btn wide know', on: { click: function () { go('guide'); } } }, [svg('book'), h('span', { text: t('guide_title') + ': ' + t('guide_sub') }), svg('chev', 'go')]));
     out.appendChild(timerCard(plan));
     var due = KT.mistakesDue(S, d);
@@ -153,8 +201,8 @@
     }
     var list = h('ul', { class: 'tasks' });
     plan.tasks.forEach(function (x) {
-      var meta = [h('span', { class: 'tag' + (x.kind === 'revise' ? ' rev' : ''), text: x.kind === 'learn' ? t('tag_new') : t('tag_rev', { a: x.step || '', b: (kit.plan.revision || []).length }) }),
-        h('span', { text: name(kit.subjects[x.topic.sub]) })];
+      var meta = [h('span', { class: 'tag' + (x.kind === 'revise' ? ' rev' : ''), text: x.kind === 'learn' ? (x.of > 1 ? t('tag_sit', { a: x.sit, b: x.of }) : t('tag_new')) : t('tag_rev', { a: x.step || '', b: (kit.plan.revision || []).length }) }),
+        h('span', { text: x.topic.part ? partLabel(x.topic) : name(kit.subjects[x.topic.sub]) })];
       if (x.kind === 'revise' && x.done) meta[0].textContent = t('tag_rev', { a: KT.topicState(S, x.topic.id).r, b: kit.plan.revision.length });
       if (x.late > 0 && !x.done) meta.push(h('span', { class: 'late', text: t('tag_late', { n: x.late }) }));
       var b = h('button', { type: 'button', class: 'task' + (x.done ? ' done' : ''), 'aria-pressed': x.done ? 'true' : 'false',
@@ -236,7 +284,11 @@
     kit.res.papers.slice(0, 2).forEach(function (r) { s2.push(ext(lt(r), r.u)); });
     var s3 = [h('b', { text: t('g3') }), h('p', { text: t('g3_body') })];
     var mem = tp.mem ? h('section', { class: 'mem' }, [h('b', { text: t('mem_title') }), h('p', { text: name(tp.mem) })]) : null;
-    openDialog(name(tp), [h('p', { class: 'muted small', text: where }), marks ? h('p', { class: 'marks num', text: marks }) : null, mem,
+    var st = KT.topicState(S, tp.id), q = KT.isOpen(st) ? Math.max(st.q || 0, (st.k || 0) + 1) : st.s === 0 ? KT.plan(K(), S, day()).depth : 1;
+    var early = q > 1 ? h('section', { class: 'stack early' }, [h('p', { class: 'muted small', text: t('g_done_early_sub', { q: q }) }),
+      h('button', { type: 'button', class: 'btn wide', text: t('g_done_early'), on: { click: function () { KT.learn(S, tp.id, day()); save(); dlg.close(); render(); toast(t('marked')); } } })]) : null;
+    if (tp.part) where = partLabel(tp) + ' · ' + where;
+    openDialog(name(tp), [h('p', { class: 'muted small', text: where }), marks ? h('p', { class: 'marks num', text: marks }) : null, mem, early,
       h('ol', { class: 'steps' }, [h('li', {}, s1), h('li', {}, s2), h('li', {}, s3)]), h('p', { class: 'muted small', text: t('g_wrong') })].filter(Boolean),
       t('mis_add'), 'primary', function () { setTimeout(function () { mistakeForm(tp.id); }, 0); return true; }, null, t('close'));
     dlg.scrollTop = 0; if (dlg.firstChild) dlg.firstChild.scrollTop = 0;   // focus lands on Close at the bottom; show the topic and step 1 first
@@ -324,7 +376,7 @@
     if (x.done) { KT.undo(S, id, x.kind, d); save(); toast(t('unmarked')); }
     else {
       var before = JSON.stringify(S.topics[id] || null), hadDay = S.days.indexOf(d) >= 0;
-      if (x.kind === 'learn') KT.learn(S, id, d); else KT.revise(kit, S, id, d);
+      if (x.kind === 'learn') KT.study(K(), S, id, d); else KT.revise(kit, S, id, d);
       save();
       toast(t('marked'), function () {
         var b = JSON.parse(before); if (b) S.topics[id] = b; else delete S.topics[id];
@@ -345,17 +397,23 @@
     return s;
   }
   function progress() {
-    var subs = KT.subjects(kit, S), all = kit.topics.length, sum = function (k) { return subs.reduce(function (a, s) { return a + s[k]; }, 0); };
+    var subs = KT.subjects(K(), S), all = K().topics.length, sum = function (k) { return subs.reduce(function (a, s) { return a + s[k]; }, 0); };
     var started = sum('started'), done = sum('done'), pct = all ? Math.round(100 * done / all) : 0, out = h('div', {});
     out.appendChild(h('h2', { text: t('prog_title') }));
     out.appendChild(h('div', { class: 'card overall' }, [ring(pct, 96, pct + '% ' + t('prog_overall')),
       h('div', { class: 'tb' }, [h('b', { text: pct + '% ' + t('prog_overall') }),
         h('span', { class: 'muted num', text: t('prog_started', { p: all ? Math.round(100 * started / all) : 0, a: started, b: all }) })])]));
     out.appendChild(h('p', { class: 'muted small', text: t('prog_hint') }));
+    if (kit.papers.length > 1 && (kit.pick || (S.skip || []).length)) out.appendChild(papersBtn());
+    var lines = planLines();
+    if (lines.length) out.appendChild(h('section', { class: 'card stack plan' }, [h('h3', { text: t('plan_title') })].concat(lines)));
     var lastP = -2;
     subs.forEach(function (s) {
       var sj = kit.subjects[s.i], pp = paperOf(sj);
-      if (pp && sj.p !== lastP) { lastP = sj.p; out.appendChild(h('h3', { class: 'paper' }, [h('span', { text: name(pp) }), pp.m ? h('span', { class: 'num muted', text: t('marks_n', { m: pp.m }) }) : null])); }
+      var off = (S.skip || []).indexOf(sj.p) >= 0;                    // a paper this student does not take: named, not listed
+      if (pp && sj.p !== lastP) { lastP = sj.p; out.appendChild(h('h3', { class: 'paper' + (off ? ' off' : '') }, [h('span', { text: name(pp) }), off ? h('span', { class: 'muted small', text: t('pick_off') }) : pp.m ? h('span', { class: 'num muted', text: t('marks_n', { m: pp.m }) }) : null])); }
+      if (off) return;
+      if ((S.skipSub || []).indexOf(s.i) >= 0) { out.appendChild(h('p', { class: 'muted small subj-off', text: name(sj) + ' · ' + t('pick_off') })); return; }
       var det = h('details', { class: 'subj' });
       det.appendChild(h('summary', {}, [ring(s.pctDone, 56, s.pctDone + '%'), h('span', { class: 'tb' }, [h('b', { text: name(kit.subjects[s.i]) }),
         h('span', { class: 'muted small num', text: (sj.m ? t('marks_n', { m: sj.m }) + ' · ' : '') + t('prog_sub', { d: s.done, a: s.started, b: s.total }) })]), svg('chev', 'chev')]));
@@ -374,11 +432,11 @@
         var r = KT.topicState(S, x.id).r; Array.prototype.forEach.call(dots.children, function (d, n) { d.className = n < r ? 'on' : ''; });
         streakChip(); refreshSummary(det, sub);
       });
-      det.appendChild(h('div', { class: 'topic' }, [h('label', { for: id, text: name(x) }), dots, sel]));
+      det.appendChild(h('div', { class: 'topic' }, [h('label', { for: id }, [x.part ? h('span', { class: 'muted small pt', text: partLabel(x) }) : null, h('span', { text: name(x) })]), dots, sel]));
     });
   }
   function refreshSummary(det, sub) {
-    var s = KT.subjects(kit, S)[sub], old = det.querySelector('summary .ring');
+    var s = KT.subjects(K(), S)[sub], old = det.querySelector('summary .ring');
     old.parentNode.replaceChild(ring(s.pctDone, 56, s.pctDone + '%'), old);
     det.querySelector('summary .small').textContent = t('prog_sub', { d: s.done, a: s.started, b: s.total });
   }
@@ -500,6 +558,7 @@
     out.appendChild(h('section', { class: 'card stack' }, [h('h3', { text: t('date_title') }), dateNote(),
       h('button', { type: 'button', class: 'btn wide', text: S.target ? fmtDate(S.target) + ' · ' + t('date_title') : t('date_add'), on: { click: dateDialog } }),
       h('h3', { text: t('set_load') }), loadSeg(function () { save(); render(); }), loadFit()]));
+    if (kit.papers.length > 1) out.appendChild(h('section', { class: 'card stack' }, [h('h3', { text: t('pick_h') }), h('p', { class: 'muted', text: t('pick_sub') }), papersBtn()]));
     out.appendChild(reminderCard());
     if (installEvt) out.appendChild(h('button', { type: 'button', class: 'btn primary wide', text: t('install'), on: { click: function () {
       installEvt.prompt(); installEvt.userChoice.then(function () { installEvt = null; render(); }, function () {}); } } }));
@@ -547,10 +606,7 @@
   function loadSeg(after) {
     return seg(KT.LOADS.map(function (l) { return [l, t('load_' + l)]; }), S.load, function (v) { S.load = v; after(); }, t('set_load'));
   }
-  function loadFit() {   // plain words for the pace: the load's number, or the higher one the exam date needs
-    var n = KT.perDay(kit, S, day()), base = KT.loadBase(kit, S.load);
-    return h('p', { class: 'muted small', text: n > base ? t('load_fit', { n: n }) : t('load_sub', { n: base }) });
-  }
+  function loadFit() { return h('div', { class: 'stack plan' }, planLines()); }   // plain words for the pace under the load picker
   function reminderCard() {
     var f = field('remind', t('rem_time'), 'time', { value: S.remind || '07:00', step: 60 });
     return h('section', { class: 'card stack' }, [h('h3', {}, [svg('bell', 'h-ic'), t('rem_title')]), h('p', { class: 'muted', text: t('rem_note') }), f.el,

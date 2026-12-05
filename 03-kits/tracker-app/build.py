@@ -43,6 +43,70 @@ def tid(sub, topic):
     return "t" + hashlib.sha1(f"{sub}|{topic}".encode("utf-8")).hexdigest()[:10]
 
 
+# Day-size parts: a long official line is cut into parts the student can study in one sitting. Cuts fall only on a
+# separator that is already in the official text and never inside brackets; joining the parts gives the line back
+# character for character (tests/test_app.py checks every kit). Size is a proxy for work: no official document gives hours.
+PART_MAX, PART_TARGET, PART_MIN = 220, 180, 60
+_NO_STOP = re.compile(r"(?:\b(?:e\.g|i\.e|etc|viz|vs|Dr|Mr|Mrs|Sri|Smt|St|No|Nos|Art|Sec|cf|Prof|Jr|Sr|[A-Za-z]|\d+))$")
+
+
+_RANGE_L, _RANGE_R = re.compile(r"(?:\d|\b[IVXLC]{1,4})$"), re.compile(r"(?:\d|[IVXLC]{1,4}\b)")
+
+
+def _cuts(text):
+    """(index, rank) where a new part may start. Rank 1: after '; ', or after ', ' when a capital follows. Rank 2: after
+    another comma, after a full stop that ends a sentence, or before ' - ' / ' – ' (the dash stays with what it
+    introduces). Rank 3: after a comma inside brackets."""
+    out, depth = [], 0
+    for i, ch in enumerate(text):
+        if ch in "([{":
+            depth += 1
+        elif ch in ")]}":
+            depth = max(0, depth - 1)
+        elif ch == " " and 0 < i < len(text) - 1 and text[i + 1] != " ":
+            prev, nxt = text[i - 1], text[i + 1]
+            if depth:                                                # inside brackets: only between list items, and only as a last resort
+                if prev == ",":
+                    out.append((i + 1, 3))
+            elif prev in ",;":
+                if not nxt.isdigit():                                # "15 August, 1947" stays together
+                    out.append((i + 1, 1 if prev == ";" or nxt.isupper() or not nxt.isascii() else 2))   # a capital usually opens a new item; "air, water and soil" is a last choice
+            elif prev == "." and nxt.isupper() and not _NO_STOP.search(text[:i - 1]):
+                out.append((i + 1, 2))
+            elif nxt in "-–" and text[i + 2:i + 3] == " " and not _RANGE_L.search(text[:i]) and not _RANGE_R.match(text[i + 3:]):
+                out.append((i + 1, 2))                               # not inside "1857 – 1947" or "Classes VI - X"
+    return out
+
+
+def split_parts(text):
+    """The official line as a list of parts; one part when it is short or has nowhere safe to cut."""
+    if len(text) <= PART_MAX:
+        return [text]
+    cuts, parts, start = _cuts(text), [], 0
+    while len(text) - start > PART_MAX:
+        n = -(-(len(text) - start) // PART_TARGET)                  # parts still to make, so the last one is not a stub
+        ideal = start + (len(text) - start) / n
+        ok = [(c, r) for c, r in cuts if c - start >= PART_MIN and len(text) - c >= PART_MIN]
+        near = [(c, r) for c, r in ok if c - start <= PART_MAX]
+        pool = [c for c, r in near if r == 1] or [c for c, r in near if r == 2] or [c for c, r in near] or [c for c, r in ok if r < 3][:1]
+        if not pool:
+            break
+        cut = min(pool, key=lambda c: abs(c - ideal))
+        parts.append(text[start:cut]); start = cut
+    parts.append(text[start:])
+    return parts
+
+
+def part_head(text):
+    """A few lead words of the whole line, so 'Part 3 of 7' keeps its context."""
+    for sep in (r":\s", r"\s[–-]\s", r",\s"):                    # "Child – Development and Learning: ..." keeps the whole heading
+        m = re.match(r"^(.{3,60}?)" + sep, text)
+        if m:
+            return m.group(1).strip()
+    cut = text[:48].rsplit(" ", 1)[0]
+    return cut.rstrip(" ,;:-–") + "…"
+
+
 def date_row(date, event, source, event_te=""):
     if not (isinstance(date, str) and ISO.match(date) and HTTPS.match(str(source or ""))):
         return None
@@ -193,24 +257,38 @@ def official_checked(kid):
     return any(f.name.startswith(names) for f in (KITS / "research" / "official").glob("*.txt"))
 
 
+# Kits whose papers are alternatives: the app asks "Which papers are you taking?" so the plan counts only those.
+# TS DSC School Assistant: one subject of six (+ the common parts). TET / CTET: Paper I, Paper II or both.
+# SSC CGL: Tier-II Paper-II (Statistics) is only for the statistical posts.
+PICK = {"ts-dsc-sa", "tg-tet", "ctet", "ap-tet", "ssc-cgl"}
+
+
 def kit_json(k):
     mem = memory(k["id"])
     lost = set(mem) - {t["en"] for t in k["topics"]}
     if lost:
         raise SystemExit(f"{k['id']}: memory notes for topics that do not exist: {sorted(lost)[:3]}")
     ids, topics = set(), []
-    for n, t in enumerate(k["topics"], 1):
-        i = tid(k["subjects"][t["sub"]]["en"], t["en"])
-        if i in ids:
-            raise SystemExit(f"{k['id']}: duplicate topic '{t['en']}'")
-        ids.add(i)
-        topics.append({"id": i, "n": n, "sub": t["sub"], "en": t["en"], **({"te": t["te"]} if t["te"] else {}), **({"mem": mem[t["en"]]} if t["en"] in mem else {})})
+    for t in k["topics"]:
+        sub = k["subjects"][t["sub"]]["en"]
+        whole = bool(t["te"]) or t["en"] in mem                       # a line with Telugu text or a memory note stays whole
+        parts = [t["en"]] if whole else split_parts(t["en"])
+        for pi, part in enumerate(parts, 1):
+            i = tid(sub, t["en"] if len(parts) == 1 else f"{t['en']}#{pi}")
+            if i in ids:
+                raise SystemExit(f"{k['id']}: duplicate topic '{t['en']}'")
+            ids.add(i)
+            row = {"id": i, "n": len(topics) + 1, "sub": t["sub"], "en": part.strip().rstrip(",;").lstrip("–-").strip() if len(parts) > 1 else part}
+            if len(parts) > 1:
+                row["part"] = [pi, len(parts)]; row["head"] = part_head(t["en"])
+            topics.append({**row, **({"te": t["te"]} if t["te"] else {}), **({"mem": mem[t["en"]]} if t["en"] in mem else {})})
     return {"id": k["id"], "short": k["short"], "name": k["name"], "name_te": k["name_te"], "body": k["body"], "official": k["official"],
             "lang": "te" if TELUGU_FIRST.match(k["id"]) else "en", "contact": contact()["email"],
             "checked": k["checked"], "plan": k["plan"], "subjects": k["subjects"], "topics": topics, "dates": k["dates"],
             "papers": k.get("papers", []), "res": k.get("res", {"papers": [], "channels": [], "read": []}), "guide": k.get("guide", []),
             "guide_checked": k.get("guide_checked", ""), "pattern": k.get("pattern", ""), "target": k.get("target", 0),
-            "x": exam_flags(k.get("pattern", "") if official_checked(k["id"]) else "")}
+            "x": exam_flags(k.get("pattern", "") if official_checked(k["id"]) else ""),
+            "pick": k["id"] in PICK and len(k.get("papers", [])) > 1}
 
 
 def manifest(k):

@@ -261,6 +261,18 @@ def test_e8_daily_profit_cap_closes_and_stops_for_day():
 
 
 # --- A337: E8 Pro support -------------------------------------------------------------------------
+def test_a387_target_is_an_input_and_the_win54_preset_only_changes_the_target():
+    mix = _ea("EA_XAUUSD/Execution/CMixEngine.mqh")
+    assert "input double   inp_MixTargetR        = 2.0;" in mix                     # default keeps the tested 2R
+    assert "double rr_t = MathMax(0.25, MathMin(5.0, inp_MixTargetR));" in mix and "top + rr_t * (top - stop)" in mix
+    assert "top + 2.0 * (top - stop)" not in mix
+    presets = Path(__file__).resolve().parents[1] / "ea" / "phase5" / "presets"
+    kv = lambda name: dict(l.split("=", 1) for l in (presets / name).read_text().splitlines() if "=" in l and not l.startswith(";"))
+    base, win = kv("Demo_Rebuild_10K.set"), kv("Demo_Rebuild_10K_win54.set")
+    assert win.pop("inp_MixTargetR") == "1.0" and win == base                         # nothing else differs
+    assert "inp_MixTargetR" not in base and win["inp_W_FreshLongH12"] == "1.0" and win["inp_DryRun"] == "false"
+
+
 def _ea(rel):
     import pathlib
     return (pathlib.Path(__file__).resolve().parents[1] / "ea/phase5" / rel).read_text(encoding="utf-8", errors="ignore")

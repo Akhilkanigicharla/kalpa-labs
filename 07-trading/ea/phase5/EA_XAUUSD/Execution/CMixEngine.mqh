@@ -50,6 +50,7 @@ input double   inp_W_QmLongH4        = 0.0;    // MSNR qm long H4 (off: A376 los
 input double   inp_W_QmShortH4       = 0.0;    // MSNR qm short H4 (off)
 input double   inp_W_FreshLongH12    = 1.0;    // MSNR fresh_v long H12 (A376: the one sleeve that passed the EA-order retest)
 input bool     inp_MixStreakSizing   = false;  // A376: 1.5x after a win / 0.75x after a loss (off: not part of the EA-order test)
+input double   inp_MixTargetR        = 2.0;    // A387: target of the limit-order strategies in R (2.0 = as tested since A376; 1.0 = more winners, less profit)
 
 #define MIX_N 13
 #define MIX_FRESH 0
@@ -528,7 +529,8 @@ private:
       bool got = (m_s[i].kind == MIX_FRESH) ? FreshZone(b, top, stop) : QmZone(b, top, stop);
       if(!got) return;
       double en, sl, tp;
-      double tp_m = top + 2.0 * (top - stop);                  // python: target = px + 2 (px - stop)
+      double rr_t = MathMax(0.25, MathMin(5.0, inp_MixTargetR));  // A387: bad input cannot give a zero or absurd target
+      double tp_m = top + rr_t * (top - stop);                  // python: target = px + rr (px - stop)
       if(!mirror) { en = top; sl = stop; tp = tp_m; }
       else        { en = 1.0 / top; sl = 1.0 / stop; tp = 1.0 / tp_m; }
       double dist = MathAbs(en - sl);

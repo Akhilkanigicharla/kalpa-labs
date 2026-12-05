@@ -3,7 +3,8 @@
  "checked": "2026-12-05",
  "review": {
   "source": "71 notes written 5 Dec 2026, one for each line of the official GATE 2027 CS and General Aptitude syllabus. They are standard textbook results (definitions, formulas, running times); the counting, logic-gate, number-format and series formulas were also run as code checks. English only, because the exam is in English.",
-  "open": "A second reviewer has not yet read these notes."
+  "open": "No subject teacher has read these notes yet.",
+  "second_review": "5 Dec 2026: a second reviewer with no context read all 71 notes and found no wrong statement; 3 notes were tightened because a rule was stated without its condition (mean value theorem, sizeof of an array parameter, SJF against SRTF)."
  },
  "notes": [
   {
@@ -43,7 +44,7 @@
   },
   {
    "topic": "Calculus: limits, continuity and differentiability, maxima and minima, mean value theorem, integration",
-   "en": "Continuous at a: left limit = right limit = f(a). Differentiable implies continuous, not the other way (|x| at 0). Maxima and minima: solve f′(x) = 0; f″ < 0 is a maximum and f″ > 0 a minimum; on a closed interval also check the end points. Mean value theorem: some c in (a, b) has f′(c) = (f(b) − f(a))/(b − a). L'Hôpital's rule is only for 0/0 or ∞/∞. By parts: ∫u dv = uv − ∫v du.",
+   "en": "Differentiable implies continuous, not the other way (|x| at 0). Maxima and minima: solve f′(x) = 0; f″ < 0 is a maximum and f″ > 0 a minimum; on a closed interval also check the end points. Mean value theorem (f continuous on [a, b], differentiable on (a, b)): some c in (a, b) has f′(c) = (f(b) − f(a))/(b − a). L'Hôpital's rule is only for 0/0 or ∞/∞. By parts: ∫u dv = uv − ∫v du.",
    "te": ""
   },
   {
@@ -128,7 +129,7 @@
   },
   {
    "topic": "Programming in C",
-   "en": "Trace code with a table of variables, one row per step. a[i] is *(a + i). sizeof(array) is the whole array, but sizeof(pointer) is one pointer. A static variable keeps its value between calls. Arguments are passed by value, so pass a pointer to change the caller's variable. i++ gives the old value and ++i the new one. Changing one variable twice in one expression is undefined.",
+   "en": "Trace code with a table of variables. a[i] is *(a + i). sizeof(array) is the whole array, but an array passed to a function is a pointer there. Arguments are passed by value, so pass a pointer to change the caller's variable. i++ gives the old value and ++i the new one. Changing one variable twice with no sequence point between, as in i = i++, is undefined.",
    "te": ""
   },
   {
@@ -248,7 +249,7 @@
   },
   {
    "topic": "CPU and I/O scheduling",
-   "en": "Turnaround time = completion − arrival; waiting time = turnaround − burst. FCFS suffers from the convoy effect. SJF gives the lowest average waiting time; its pre-emptive form is SRTF; both can starve long jobs. Round robin: a small quantum means more context switches; a huge one becomes FCFS. Disk: SSTF picks the nearest request; SCAN sweeps to the end and back; C-SCAN serves one way only.",
+   "en": "Turnaround = completion − arrival; waiting = turnaround − burst. FCFS has the convoy effect. SJF gives the lowest average waiting time when all jobs arrive together; with different arrival times its pre-emptive form, SRTF, does; both can starve long jobs. Round robin with a huge quantum becomes FCFS. Disk: SSTF picks the nearest request; SCAN sweeps to the end and back; C-SCAN serves one way only.",
    "te": ""
   },
   {

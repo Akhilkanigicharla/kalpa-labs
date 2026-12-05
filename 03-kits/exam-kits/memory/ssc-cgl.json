@@ -3,7 +3,8 @@
  "checked": "2026-12-05",
  "review": {
   "source": "117 notes written 5 Dec 2026, one for each line of the official SSC CGL 2026 syllabus. Maths and statistics formulas were each run as a numeric check (58 checks). Reasoning, English and computer notes are working methods and standard rules. The dated or counted facts in the General Awareness notes are the ones already in the fact-checked Group 2 notes, plus three checked on 5 Dec 2026 against official pages and a second source: seven land neighbours (Ministry of Home Affairs), GST from 1 July 2017 (PIB), eight classical dances (Sangeet Natak Akademi).",
-  "open": "A second reviewer has not yet read these notes. Hindi versions are not written yet."
+  "open": "Hindi versions are not written yet. The Telugu wording has not been read by a native speaker.",
+  "second_review": "5 Dec 2026: a second reviewer with no context read all 117 English notes, compared every figure in the Telugu with the English by script, and found no wrong statement; 6 notes were tightened because a rule was stated without its condition or exception (BODMAS order, remainders, circumcentre and orthocentre angles, 'i before e', reported speech, the count of classical dances)."
  },
  "notes": [
   {
@@ -63,8 +64,8 @@
   },
   {
    "topic": "Numerical operations and symbolic operations",
-   "en": "First replace every symbol with its real sign and write the line again. Then follow BODMAS: brackets, orders, division, multiplication, addition, subtraction.",
-   "te": "ముందు ప్రతి గుర్తు స్థానంలో అసలు గుర్తు పెట్టి వరుసను మళ్లీ రాయండి. తర్వాత BODMAS పాటించండి: బ్రాకెట్లు, ఘాతాలు, భాగహారం, గుణకారం, కూడిక, తీసివేత."
+   "en": "First replace every symbol with its real sign and write the line again. Then follow BODMAS: brackets, orders, then division and multiplication from left to right, then addition and subtraction from left to right (10 − 3 + 2 = 9).",
+   "te": "ముందు ప్రతి గుర్తు స్థానంలో అసలు గుర్తు పెట్టి వరుసను మళ్లీ రాయండి. తర్వాత BODMAS పాటించండి: బ్రాకెట్లు, ఘాతాలు; ఆపై భాగహారం, గుణకారం ఎడమ నుంచి కుడికి; ఆపై కూడిక, తీసివేత ఎడమ నుంచి కుడికి (10 − 3 + 2 = 9)."
   },
   {
    "topic": "Trends",
@@ -148,8 +149,8 @@
   },
   {
    "topic": "India and its neighboring countries: Culture",
-   "en": "Make a table of the eight classical dances recognised by the Sangeet Natak Akademi and say it across: Bharatanatyam, Tamil Nadu; Kathak, North India; Kathakali and Mohiniyattam, Kerala; Kuchipudi, Andhra Pradesh; Odissi, Odisha; Manipuri, Manipur; Sattriya, Assam.",
-   "te": "సంగీత నాటక అకాడమీ గుర్తించిన ఎనిమిది శాస్త్రీయ నృత్యాలను వాటి ప్రాంతాలతో పట్టికగా రాసి అడ్డంగా చెప్పండి: భరతనాట్యం, తమిళనాడు; కథక్, ఉత్తర భారతం; కథాకళి, మోహినియాట్టం, కేరళ; కూచిపూడి, ఆంధ్రప్రదేశ్; ఒడిస్సీ, ఒడిశా; మణిపురి, మణిపూర్; సత్రియా, అస్సాం."
+   "en": "Make a table of the eight classical dances recognised by the Sangeet Natak Akademi and say it across: Bharatanatyam, Tamil Nadu; Kathak, North India; Kathakali and Mohiniyattam, Kerala; Kuchipudi, Andhra Pradesh; Odissi, Odisha; Manipuri, Manipur; Sattriya, Assam. The Culture Ministry's list adds Chhau as a ninth.",
+   "te": "సంగీత నాటక అకాడమీ గుర్తించిన ఎనిమిది శాస్త్రీయ నృత్యాలను వాటి ప్రాంతాలతో పట్టికగా రాసి అడ్డంగా చెప్పండి: భరతనాట్యం, తమిళనాడు; కథక్, ఉత్తర భారతం; కథాకళి, మోహినియాట్టం, కేరళ; కూచిపూడి, ఆంధ్రప్రదేశ్; ఒడిస్సీ, ఒడిశా; మణిపురి, మణిపూర్; సత్రియా, అస్సాం. సాంస్కృతిక మంత్రిత్వ శాఖ జాబితాలో ఛౌ తొమ్మిదోది."
   },
   {
    "topic": "India and its neighboring countries: Geography",
@@ -318,8 +319,8 @@
   },
   {
    "topic": "Number Systems: computation of whole number, decimal and fractions; relationship between numbers",
-   "en": "Number of factors of N = p^a × q^b is (a + 1)(b + 1): 72 = 2³ × 3² has 12. The remainder of a product is the product of the remainders. Sum of the first n natural numbers is n(n + 1)/2; of the first n odd numbers n²; of the first n even numbers n(n + 1). Recurring decimals: 0.333… = 3/9 and 0.2727… = 27/99.",
-   "te": "N = p^a × q^b కు కారణాంకాల సంఖ్య (a + 1)(b + 1): 72 = 2³ × 3² కు 12. లబ్ధం శేషం = శేషాల లబ్ధం (శేషం). మొదటి n సహజ సంఖ్యల మొత్తం n(n + 1)/2; మొదటి n బేసి సంఖ్యల మొత్తం n²; మొదటి n సరి సంఖ్యల మొత్తం n(n + 1). ఆవర్తన దశాంశాలు: 0.333… = 3/9, 0.2727… = 27/99."
+   "en": "Number of factors of N = p^a × q^b is (a + 1)(b + 1): 72 = 2³ × 3² has 12. The remainder of a product is the remainder of the product of the remainders (7 × 8 ÷ 5: 2 × 3 = 6, so 1). Sum of the first n natural numbers is n(n + 1)/2; of the first n odd numbers n²; of the first n even numbers n(n + 1). 0.333… = 3/9 and 0.2727… = 27/99.",
+   "te": "N = p^a × q^b కు కారణాంకాల సంఖ్య (a + 1)(b + 1): 72 = 2³ × 3² కు 12. లబ్ధం శేషం = శేషాల లబ్ధానికి వచ్చే శేషం (7 × 8 ÷ 5: 2 × 3 = 6, కాబట్టి 1). మొదటి n సహజ సంఖ్యల మొత్తం n(n + 1)/2; మొదటి n బేసి సంఖ్యల మొత్తం n²; మొదటి n సరి సంఖ్యల మొత్తం n(n + 1). 0.333… = 3/9, 0.2727… = 27/99."
   },
   {
    "topic": "Fundamental arithmetical operations: percentages, ratio and proportion, square roots, averages, interest (simple and compound)",
@@ -338,8 +339,8 @@
   },
   {
    "topic": "Geometry: familiarity with elementary geometric figures and facts: triangle and its various kinds of centres, congruence and similarity of triangles, circle and its chords, tangents, angles subtended by chords of a circle, common tangents to two or more circles",
-   "en": "The angles of a triangle add up to 180°; an exterior angle equals the two opposite interior angles. For triangle ABC: angle BIC = 90° + A/2 at the incentre, angle BOC = 2A at the circumcentre, angle BHC = 180° − A at the orthocentre. Right triangle: the circumcentre is the mid-point of the hypotenuse. The angle between a tangent and a chord equals the angle in the alternate segment.",
-   "te": "త్రిభుజ కోణాల మొత్తం 180°; బాహ్య కోణం ఎదుటి రెండు అంతర కోణాల మొత్తానికి సమానం. త్రిభుజం ABC లో: అంతర కేంద్రం వద్ద కోణం BIC = 90° + A/2, పరికేంద్రం వద్ద కోణం BOC = 2A, లంబ కేంద్రం వద్ద కోణం BHC = 180° − A. లంబకోణ త్రిభుజంలో పరికేంద్రం కర్ణం మధ్య బిందువు. స్పర్శరేఖ, జ్యా మధ్య కోణం ఏకాంతర వృత్తఖండంలోని కోణానికి సమానం."
+   "en": "An exterior angle of a triangle equals the two opposite interior angles. For triangle ABC: angle BIC = 90° + A/2 at the incentre; in an acute triangle, angle BOC = 2A at the circumcentre and angle BHC = 180° − A at the orthocentre. Right triangle: the circumcentre is the mid-point of the hypotenuse. The angle between a tangent and a chord equals the angle in the alternate segment.",
+   "te": "త్రిభుజ బాహ్య కోణం ఎదుటి రెండు అంతర కోణాల మొత్తానికి సమానం. త్రిభుజం ABC లో: అంతర కేంద్రం వద్ద కోణం BIC = 90° + A/2; అల్పకోణ త్రిభుజంలో పరికేంద్రం వద్ద కోణం BOC = 2A, లంబ కేంద్రం వద్ద కోణం BHC = 180° − A. లంబకోణ త్రిభుజంలో పరికేంద్రం కర్ణం మధ్య బిందువు. స్పర్శరేఖ, జ్యా మధ్య కోణం ఏకాంతర వృత్తఖండంలోని కోణానికి సమానం."
   },
   {
    "topic": "Mensuration: triangle, quadrilaterals, regular polygons, circle, right prism, right circular cone, right circular cylinder, sphere, hemispheres, rectangular parallelepiped, regular right pyramid with triangular or square base",
@@ -433,8 +434,8 @@
   },
   {
    "topic": "Spellings / detecting mis-spelt words",
-   "en": "'i before e except after c' when the sound is 'ee': believe, receive. Double letters to learn: accommodate (cc, mm), committee (mm, tt, ee), occurrence (cc, rr), embarrass (rr, ss), necessary (one c, two s). Write each hard word three times today and once from memory tomorrow.",
-   "te": "'ee' శబ్దం ఉన్నప్పుడు 'c తర్వాత తప్ప e కు ముందు i': believe, receive. నేర్చుకోవాల్సిన జంట అక్షరాలు: accommodate (cc, mm), committee (mm, tt, ee), occurrence (cc, rr), embarrass (rr, ss), necessary (ఒక c, రెండు s). ప్రతి కష్టమైన పదాన్ని ఈ రోజు మూడుసార్లు, రేపు చూడకుండా ఒకసారి రాయండి."
+   "en": "'i before e except after c' when the sound is 'ee': believe, receive. Exceptions to learn: seize, weird, species. Double letters to learn: accommodate (cc, mm), committee (mm, tt, ee), occurrence (cc, rr), embarrass (rr, ss), necessary (one c, two s). Write each hard word three times today and once from memory tomorrow.",
+   "te": "'ee' శబ్దం ఉన్నప్పుడు 'c తర్వాత తప్ప e కు ముందు i': believe, receive. మినహాయింపులు: seize, weird, species. నేర్చుకోవాల్సిన జంట అక్షరాలు: accommodate (cc, mm), committee (mm, tt, ee), occurrence (cc, rr), embarrass (rr, ss), necessary (ఒక c, రెండు s). ప్రతి కష్టమైన పదాన్ని ఈ రోజు మూడుసార్లు, రేపు చూడకుండా ఒకసారి రాయండి."
   },
   {
    "topic": "Idioms and phrases",
@@ -458,8 +459,8 @@
   },
   {
    "topic": "Conversion into direct / indirect narration",
-   "en": "'Said to' becomes 'told'. Drop the quotation marks and add 'that'; for a question use 'if' or the question word; for an order use 'to'. When the reporting verb is in the past, the tense goes one step back: is → was, will → would, has → had. Words shift: now → then, today → that day, tomorrow → the next day, here → there, this → that.",
-   "te": "'Said to' → 'told'. కొటేషన్ గుర్తులు తీసి 'that' చేర్చండి; ప్రశ్నకు 'if' లేదా ప్రశ్న పదం; ఆజ్ఞకు 'to'. Reporting verb భూతకాలంలో ఉంటే కాలం ఒక మెట్టు వెనక్కి వెళ్తుంది: is → was, will → would, has → had. పదాలు మారతాయి: now → then, today → that day, tomorrow → the next day, here → there, this → that."
+   "en": "'Said to' becomes 'told'. Add 'that'; for a question use 'if' or the question word; for an order use 'to'. When the reporting verb is in the past, the tense goes one step back: is → was, will → would, has → had. A universal truth keeps its tense (He said that the earth moves round the sun). Words shift: now → then, today → that day, tomorrow → the next day, here → there, this → that.",
+   "te": "'Said to' → 'told'. 'that' చేర్చండి; ప్రశ్నకు 'if' లేదా ప్రశ్న పదం; ఆజ్ఞకు 'to'. Reporting verb భూతకాలంలో ఉంటే కాలం ఒక మెట్టు వెనక్కి వెళ్తుంది: is → was, will → would, has → had. సార్వత్రిక సత్యానికి కాలం మారదు (He said that the earth moves round the sun). పదాలు మారతాయి: now → then, today → that day, tomorrow → the next day, here → there, this → that."
   },
   {
    "topic": "Shuffling of sentence parts",

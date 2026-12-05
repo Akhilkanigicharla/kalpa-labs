@@ -158,7 +158,7 @@ def test_memory_notes_one_for_every_topic():
     doc = json.loads((ROOT / "exam-kits/memory/gate-2027-cs.json").read_text(encoding="utf-8"))
     names = [t["en"] for s in YAML["subjects"] for t in s["topics"]]
     assert [n["topic"] for n in doc["notes"]] == names and len(names) == 71
-    assert doc["review"]["open"]                                                                # stays said until a second reviewer has read them
+    assert doc["review"]["open"]                                                                # what is still not done stays written in the file
     for n in doc["notes"]:
         assert 120 <= len(n["en"]) <= 400 and n["te"] == "", (n["topic"], len(n["en"]))        # the app cuts a note at 400 characters
         assert not re.search(r"guarantee|sure shot|[\u3040-\u30ff\u4e00-\u9fff]", n["en"], re.I), n["topic"]

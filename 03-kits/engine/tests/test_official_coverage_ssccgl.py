@@ -225,7 +225,7 @@ def test_memory_notes_one_for_every_topic_in_both_languages():
     doc = json.loads((ROOT / "exam-kits/memory/ssc-cgl.json").read_text(encoding="utf-8"))
     mem, names = doc["notes"], [t for _, s in _sections() for t in s["topics"]]
     assert [n["topic"] for n in mem] == names and len(mem) == 117                               # same lines, same order, none extra
-    assert doc["review"]["open"]                                                                # stays said until a second reviewer has read them
+    assert doc["review"]["open"]                                                                # what is still not done stays written in the file
     for n in mem:
         en, te = n["en"], n["te"]
         assert 40 <= len(en) <= 400 and 40 <= len(te) <= 400, (n["topic"], len(en), len(te))    # the app cuts a note at 400 characters

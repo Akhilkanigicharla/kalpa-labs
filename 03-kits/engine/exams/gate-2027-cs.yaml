@@ -175,3 +175,58 @@ subjects:
       - {en: "Quantitative aptitude: mensuration and geometry, elementary statistics and probability"}
       - {en: "Analytical aptitude: logic (deduction and induction), analogy, numerical relations and reasoning"}
       - {en: "Spatial aptitude: transformation of shapes (translation, rotation, scaling, mirroring, assembling, and grouping); paper folding, cutting, and patterns in 2 and 3 dimensions"}
+
+# Exam guide and checked links for the tracker app (5 Dec 2026). Every line is from the GATE 2027 Information Brochure
+# (research/official/gate-2027-cs-official-2027.txt) or, for the last exam's numbers, IIT Guwahati's GATE 2026 cut-off page
+# (https://gate2026.iitg.ac.in/cut-off.html; same marks in Careers360, PW and Shiksha). English only: the exam is in English.
+guide:
+  checked: "2026-12-05"
+  sections:
+    - h: "The exam"
+      items:
+        - en: "One computer-based test in English: 3 hours, 65 questions, 100 marks."
+        - en: "General Aptitude: 10 questions for 15 marks (5 of 1 mark and 5 of 2 marks). CS part: 55 questions for 85 marks, and 13 of those marks are Engineering Mathematics."
+        - en: "Every question carries 1 or 2 marks. 55 questions for 85 marks works out to 25 one-mark and 30 two-mark questions in the CS part."
+        - en: "Exam days: 6, 7, 13, 14, 20 and 21 February 2027, forenoon and afternoon sessions. Your day and session come on the admit card. The dates can change, so check gate2027.iitm.ac.in."
+        - en: "The GATE 2027 score stays valid for three years from the day the results are announced."
+    - h: "Question types and marks"
+      items:
+        - en: "MCQ: one of four options is right. A wrong answer loses 1/3 mark on a 1-mark question and 2/3 mark on a 2-mark question."
+        - en: "MSQ: one or more of the four options are right. No minus marks and no partial marks: you get the marks only when you pick every right option and no wrong one."
+        - en: "NAT: you type a number with the on-screen keypad and no options are shown. No minus marks and no partial marks. The question says how many decimal places to give; round off only at the end of the calculation."
+        - en: "So never leave an MSQ or a NAT blank: a wrong answer costs nothing. On an MCQ a blind guess gains nothing on average, so rule out at least one option before you guess."
+    - h: "In the exam hall"
+      items:
+        - en: "Only the on-screen virtual scientific calculator is allowed. Use the official mock test to get used to it before the exam."
+        - en: "Your own calculator, phone, watch, wallet, books, papers and pen boxes are not allowed. Having one in the hall can disqualify you even if you do not use it."
+        - en: "The keyboard is switched off; you answer with the mouse and the on-screen keypad."
+        - en: "You get a scribble pad for rough work. Write your name and registration number on it. You can hold only one pad at a time and must return it before you leave."
+    - h: "Last exam's numbers (GATE 2026, CS paper)"
+      items:
+        - en: "2,59,922 people registered for the CS paper and 2,11,020 wrote it."
+        - en: "Qualifying marks out of 100: 30 for General, 27 for OBC-NCL and EWS, 20 for SC, ST and PwD."
+        - en: "Qualifying is the floor, not the goal. The organisers' own page says that qualifying in GATE does not guarantee admission, a scholarship or a job. Each institute and employer sets its own, higher cut-off."
+    - h: "How to use this kit"
+      items:
+        - en: "180 minutes for 65 questions is under 3 minutes a question. Time every mock, and write down where the minutes went."
+        - en: "General Aptitude and Engineering Mathematics together carry 28 of the 100 marks. Give them a fixed slot every week."
+        - en: "Solve the official papers of 2021 to 2026 as timed papers and mark them with the official answer keys."
+resources:
+  mocks:
+    - title: "GATE 2027 official mock tests (CS-1 and CS-2)"
+      url: "https://gate2027.iitm.ac.in/mock_test_links"
+    - title: "GATE 2026 CS paper, session 1 (official PDF)"
+      url: "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/CS1.pdf"
+    - title: "GATE 2026 CS answer key, session 1 (official PDF)"
+      url: "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/CS1_Keys.pdf"
+    - title: "All official papers and answer keys, 2021 to 2026"
+      url: "https://gate2027.iitm.ac.in/download"
+  read:
+    - title: "Official CS syllabus, GATE 2027 (PDF)"
+      url: "https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/CS_GATE2027_Syllabus.pdf"
+    - title: "Official question paper pattern"
+      url: "https://gate2027.iitm.ac.in/question_paper_pattern"
+    - title: "GATE 2027 Information Brochure (PDF)"
+      url: "https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf"
+    - title: "NPTEL: free courses from the IITs and IISc"
+      url: "https://nptel.ac.in"

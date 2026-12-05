@@ -1,0 +1,365 @@
+{
+ "exam": "gate-2027-cs",
+ "checked": "2026-12-05",
+ "review": {
+  "source": "71 notes written 5 Dec 2026, one for each line of the official GATE 2027 CS and General Aptitude syllabus. They are standard textbook results (definitions, formulas, running times); the counting, logic-gate, number-format and series formulas were also run as code checks. English only, because the exam is in English.",
+  "open": "A second reviewer has not yet read these notes."
+ },
+ "notes": [
+  {
+   "topic": "Discrete Mathematics: propositional and first order logic",
+   "en": "p → q is false only when p is true and q is false; it equals ¬p ∨ q and its contrapositive ¬q → ¬p. De Morgan: ¬(p ∧ q) = ¬p ∨ ¬q. Quantifiers: ¬∀x P(x) = ∃x ¬P(x) and ¬∃x P(x) = ∀x ¬P(x). ∀x∃y is not the same as ∃y∀x: say both in words before you answer.",
+   "te": ""
+  },
+  {
+   "topic": "Sets, relations, functions, partial orders and lattices",
+   "en": "A set of n elements has 2^n subsets, 2^(n²) relations, 2^(n² − n) reflexive relations and 2^(n(n + 1)/2) symmetric relations. Equivalence relation = reflexive + symmetric + transitive. Partial order = reflexive + antisymmetric + transitive. Functions from m elements to n elements: n^m. A lattice is a partial order in which every pair has a least upper bound and a greatest lower bound.",
+   "te": ""
+  },
+  {
+   "topic": "Monoids, groups",
+   "en": "Add one property at a time: closure, then associativity (semigroup), then an identity (monoid), then an inverse for every element (group), then commutativity (abelian group). Lagrange: the order of a subgroup divides the order of the group. So a group of prime order is cyclic, and its only subgroups are the identity alone and the whole group.",
+   "te": ""
+  },
+  {
+   "topic": "Graphs: connectivity, matching, colouring",
+   "en": "Sum of degrees = 2 × edges, so the number of odd-degree vertices is even. A tree on n vertices has n − 1 edges. Connected planar graph: v − e + f = 2 and, for v ≥ 3, e ≤ 3v − 6. Bipartite means no odd cycle, and 2 colours are enough. The complete graph K_n has n(n − 1)/2 edges and needs n colours. A perfect matching needs an even number of vertices.",
+   "te": ""
+  },
+  {
+   "topic": "Combinatorics: counting, recurrence relations, generating functions",
+   "en": "Order matters: nPr = n!/(n − r)!. Order does not matter: nCr = n!/(r!(n − r)!). n identical things into r boxes: C(n + r − 1, r − 1). Derangements of n things: n!(1 − 1/1! + 1/2! − … ± 1/n!). Recurrences: a(n) = a(n − 1) + a(n − 2) is Fibonacci; T(n) = 2T(n/2) + n gives n log n. The generating function of 1, 1, 1, … is 1/(1 − x).",
+   "te": ""
+  },
+  {
+   "topic": "Linear Algebra: matrices, determinants, system of linear equations",
+   "en": "det(AB) = det(A) × det(B); det(Aᵀ) = det(A); det(kA) = k^n det(A) for an n × n matrix. A is invertible exactly when det(A) ≠ 0, that is, when its rank is n. Ax = b has a solution when rank(A) = rank([A|b]); it is unique when that rank equals the number of unknowns, otherwise there are infinitely many. Ax = 0 has a non-zero solution exactly when det(A) = 0.",
+   "te": ""
+  },
+  {
+   "topic": "Eigenvalues and eigenvectors, LU decomposition",
+   "en": "Sum of eigenvalues = trace; product of eigenvalues = determinant. The eigenvalues of A^k are λ^k, of A⁻¹ are 1/λ and of A + cI are λ + c. A triangular matrix has its diagonal entries as eigenvalues. A real symmetric matrix has real eigenvalues. LU decomposition: A = LU with L lower triangular and U upper triangular; solve Ly = b first, then Ux = y.",
+   "te": ""
+  },
+  {
+   "topic": "Calculus: limits, continuity and differentiability, maxima and minima, mean value theorem, integration",
+   "en": "Continuous at a: left limit = right limit = f(a). Differentiable implies continuous, not the other way (|x| at 0). Maxima and minima: solve f′(x) = 0; f″ < 0 is a maximum and f″ > 0 a minimum; on a closed interval also check the end points. Mean value theorem: some c in (a, b) has f′(c) = (f(b) − f(a))/(b − a). L'Hôpital's rule is only for 0/0 or ∞/∞. By parts: ∫u dv = uv − ∫v du.",
+   "te": ""
+  },
+  {
+   "topic": "Probability and Statistics: random variables; uniform, normal, exponential, Poisson and binomial distributions",
+   "en": "Uniform(a, b): mean (a + b)/2, variance (b − a)²/12. Binomial(n, p): mean np, variance np(1 − p). Poisson(λ): mean = variance = λ. Exponential(λ): mean 1/λ, variance 1/λ², and it is memoryless. Normal(μ, σ²): about 68%, 95% and 99.7% of values lie within 1, 2 and 3 σ of the mean. E(aX + b) = aE(X) + b and Var(aX + b) = a²Var(X).",
+   "te": ""
+  },
+  {
+   "topic": "Mean, median, mode and standard deviation",
+   "en": "Mean = sum ÷ count. Median = the middle value after sorting (the mean of the two middle values for an even count). Mode = the most frequent value. Variance = E(X²) − (E(X))²; standard deviation = √variance. Adding a constant to every value shifts the mean and leaves the standard deviation alone; multiplying every value by k multiplies the mean by k and the standard deviation by |k|.",
+   "te": ""
+  },
+  {
+   "topic": "Conditional probability and Bayes theorem",
+   "en": "P(A | B) = P(A ∩ B)/P(B). Independent events: P(A ∩ B) = P(A)P(B). Total probability: P(B) = ΣP(Ai)P(B | Ai). Bayes: P(Ai | B) = P(Ai)P(B | Ai)/P(B). Draw a tree: the first branches are the causes and the second branches the evidence; the answer is one path ÷ the sum of all paths that reach the evidence. 'At least one' = 1 − P(none).",
+   "te": ""
+  },
+  {
+   "topic": "Boolean algebra",
+   "en": "De Morgan: (A + B)′ = A′B′ and (AB)′ = A′ + B′. Absorption: A + AB = A and A + A′B = A + B. Consensus: AB + A′C + BC = AB + A′C. XOR is 1 when the two inputs differ. NAND alone, or NOR alone, can build every function. With n variables there are 2^(2^n) Boolean functions.",
+   "te": ""
+  },
+  {
+   "topic": "Minimization: algebraic technique, Karnaugh map, tabular method",
+   "en": "Karnaugh map: neighbouring cells differ in one bit, so label rows and columns 00, 01, 11, 10. Group the 1s in rectangles of 1, 2, 4 or 8 cells, as large as possible; the edges wrap around. A group of 2^k cells removes k variables. Take essential prime implicants first: each covers a 1 that no other prime implicant covers. The tabular method does the same pairing in a table.",
+   "te": ""
+  },
+  {
+   "topic": "Design of combinational circuits",
+   "en": "The output depends only on the present inputs. Half adder: sum = A ⊕ B, carry = AB. Full adder: sum = A ⊕ B ⊕ C, carry = AB + BC + CA. A 2^n-to-1 multiplexer has n select lines and can build any function of n + 1 variables. An n-to-2^n decoder with an OR gate builds any function of n variables. Carry look-ahead finds carries from generate (AB) and propagate (A ⊕ B) and is faster than ripple carry.",
+   "te": ""
+  },
+  {
+   "topic": "Design of sequential circuits",
+   "en": "The output depends on the inputs and the stored state. Next state: D: Q⁺ = D. T: Q⁺ = T ⊕ Q. JK: Q⁺ = JQ′ + K′Q. SR: Q⁺ = S + R′Q, with S = R = 1 not allowed. n flip-flops give at most 2^n states; a mod-N counter needs ⌈log₂ N⌉ flip-flops. A ring counter with n flip-flops has n states and a Johnson counter 2n. Mealy output depends on state and input; Moore output on state only.",
+   "te": ""
+  },
+  {
+   "topic": "Number representation and arithmetic (fixed and floating point)",
+   "en": "n-bit two's complement holds −2^(n−1) to 2^(n−1) − 1; to negate, flip the bits and add 1. Overflow in addition: both numbers have the same sign and the result has the other sign. IEEE 754 single precision: 1 sign bit, 8 exponent bits (bias 127), 23 fraction bits; double precision: 1, 11 (bias 1023), 52. A normal number is (−1)^s × 1.fraction × 2^(exponent − bias).",
+   "te": ""
+  },
+  {
+   "topic": "Instruction set and addressing modes",
+   "en": "Ask where the operand is. Immediate: in the instruction itself. Register: in a register. Direct: the instruction holds the memory address. Indirect: it holds the address of the address. Indexed: base address + index register (arrays). Relative: program counter + offset (branches). Base register: base register + offset (relocation). Auto-increment suits stepping through an array.",
+   "te": ""
+  },
+  {
+   "topic": "Design of arithmetic and logic unit (ALU)",
+   "en": "An ALU is combinational: it has no memory. Subtraction is addition of the two's complement: A − B = A + B′ + 1. Flags: zero, carry, sign, overflow; signed overflow = carry into the sign bit XOR carry out of it. Booth's algorithm multiplies signed numbers by reading bit pairs (current bit, bit to its right): 10 subtract, 01 add, 00 and 11 only shift.",
+   "te": ""
+  },
+  {
+   "topic": "Design of control unit: hardwired",
+   "en": "Hardwired control makes the control signals with gates, flip-flops, a decoder and a step counter. Each signal is a Boolean function of the opcode, the step count and the flags. It is fast and hard to change, and is the usual choice in RISC processors. Compare it with microprogrammed control (the next topic): speed against ease of change.",
+   "te": ""
+  },
+  {
+   "topic": "Design of control unit: microprogrammed",
+   "en": "Control signals are read from a control memory, one control word for each micro-operation. Horizontal microprogramming: one bit per signal, wide words, no decoding, many signals at once. Vertical: signals are encoded in fields, narrow words, decoders needed, slower. A field of m signals of which at most one is on needs ⌈log₂(m + 1)⌉ bits. Easy to change, slower than hardwired control.",
+   "te": ""
+  },
+  {
+   "topic": "Memory interfacing and hierarchy: performance",
+   "en": "Faster means smaller and dearer: registers, cache, main memory, disk. If the cache is checked first (hierarchical access): average time = hit rate × cache time + (1 − hit rate) × (cache time + memory time). If both are tried together (simultaneous access): hit rate × cache time + (1 − hit rate) × memory time. Read which one the question means.",
+   "te": ""
+  },
+  {
+   "topic": "Cache memory mapping",
+   "en": "Split the address into tag | index | block offset. Offset bits = log₂(block size). Direct mapped: index bits = log₂(number of lines). k-way set associative: index bits = log₂(lines ÷ k). Fully associative: no index. Tag bits = address bits − index bits − offset bits. Comparators: 1 for direct mapped, k for k-way, one for every line when fully associative.",
+   "te": ""
+  },
+  {
+   "topic": "I/O interface (interrupt and DMA)",
+   "en": "Programmed I/O: the CPU keeps polling the device. Interrupt-driven I/O: the device signals the CPU, which finishes the current instruction, saves its state and runs the service routine. DMA: a controller moves a block between the device and memory and interrupts the CPU once at the end. Cycle stealing takes the bus for one transfer at a time; burst mode holds it for the whole block.",
+   "te": ""
+  },
+  {
+   "topic": "Instruction pipelining, pipeline hazards",
+   "en": "Speed-up = time without the pipeline ÷ time with it; the ideal value is the number of stages. Clock period = slowest stage delay + latch delay. n instructions on k stages take (k + n − 1) clock periods. Hazards: structural (two stages want one resource), data (an instruction needs a result not yet written; fixed by forwarding or stalls) and control (branches; handled by prediction).",
+   "te": ""
+  },
+  {
+   "topic": "Programming in C",
+   "en": "Trace code with a table of variables, one row per step. a[i] is *(a + i). sizeof(array) is the whole array, but sizeof(pointer) is one pointer. A static variable keeps its value between calls. Arguments are passed by value, so pass a pointer to change the caller's variable. i++ gives the old value and ++i the new one. Changing one variable twice in one expression is undefined.",
+   "te": ""
+  },
+  {
+   "topic": "Recursion",
+   "en": "Every recursive function needs a base case and a step that moves towards it. Draw the recursion tree: count the calls for time and the depth for stack space. Tail recursion (the call is the last action) can be turned into a loop. Naive Fibonacci makes an exponential number of calls; with memoisation it makes about n. Towers of Hanoi with n discs needs 2^n − 1 moves.",
+   "te": ""
+  },
+  {
+   "topic": "Arrays, stacks, queues",
+   "en": "Row-major 2-D array: address of a[i][j] = base + (i × columns + j) × element size, with indexes from 0. Stack: last in, first out; used for function calls, bracket matching and postfix evaluation. Queue: first in, first out. A circular queue in an array of size n that keeps one slot empty is full when (rear + 1) mod n = front. A queue can be built from two stacks.",
+   "te": ""
+  },
+  {
+   "topic": "Linked lists",
+   "en": "No random access: reaching node k costs O(k). Inserting or deleting after a known node is O(1); finding the node is the cost. Singly linked: deleting a node needs its predecessor. Doubly linked: two pointers per node, and a node can be deleted in O(1) given only that node. Find a loop with a slow pointer (1 step) and a fast pointer (2 steps): they meet only if there is a loop.",
+   "te": ""
+  },
+  {
+   "topic": "Trees, binary search trees, binary heaps",
+   "en": "A binary tree with n nodes has n − 1 edges and n + 1 null links; height h holds at most 2^(h+1) − 1 nodes (root at height 0). Inorder traversal of a binary search tree gives sorted order; its search, insert and delete cost O(height). Binary heap in an array from index 1: children of i are 2i and 2i + 1, parent is ⌊i/2⌋; insert and delete-min are O(log n); building a heap is O(n).",
+   "te": ""
+  },
+  {
+   "topic": "Graphs",
+   "en": "Adjacency matrix: V² space, edge test in O(1). Adjacency list: V + E space, good for sparse graphs. BFS uses a queue and finds shortest paths in an unweighted graph; DFS uses a stack or recursion; both run in O(V + E) on adjacency lists. A directed graph has a topological order exactly when it has no cycle. In DFS a back edge means a cycle.",
+   "te": ""
+  },
+  {
+   "topic": "Searching, sorting, hashing",
+   "en": "Binary search: O(log n) on a sorted array. No comparison sort beats n log n in the worst case. Merge sort: n log n always, extra space, stable. Heap sort: n log n, in place, not stable. Quick sort: n log n on average, n² in the worst case. Insertion sort: n², but n on nearly sorted input, stable. Hashing: load factor = keys ÷ slots; linear probing causes clustering.",
+   "te": ""
+  },
+  {
+   "topic": "Asymptotic worst case time and space complexity",
+   "en": "Growth order: 1 < log n < √n < n < n log n < n² < n³ < 2^n < n!. O is an upper bound, Ω a lower bound, Θ both. Master theorem for T(n) = aT(n/b) + f(n): compare f(n) with n^(log_b a). f smaller by a polynomial factor: Θ(n^(log_b a)). Equal: multiply by log n. f larger (and regular): Θ(f(n)). So T(n) = 2T(n/2) + n is n log n and T(n) = T(n/2) + 1 is log n.",
+   "te": ""
+  },
+  {
+   "topic": "Algorithm design techniques: greedy",
+   "en": "Greedy takes the best-looking choice now and never undoes it; it is right only when the choice can be proved safe. It works for fractional knapsack (by value ÷ weight), activity selection (earliest finish first), Huffman coding (merge the two smallest weights), Kruskal's and Prim's minimum spanning trees, and Dijkstra's shortest paths with non-negative weights. It fails for 0/1 knapsack.",
+   "te": ""
+  },
+  {
+   "topic": "Algorithm design techniques: dynamic programming",
+   "en": "Use dynamic programming when sub-problems repeat and the best answer is built from best answers to sub-problems. Write three things: what one table cell means, the recurrence and the base cases. Costs to remember: longest common subsequence O(mn); 0/1 knapsack O(nW); matrix chain multiplication O(n³); Floyd-Warshall O(V³); Bellman-Ford O(VE).",
+   "te": ""
+  },
+  {
+   "topic": "Algorithm design techniques: divide-and-conquer",
+   "en": "Split, solve the parts, combine; the cost is a recurrence. Binary search: T(n) = T(n/2) + 1 = log n. Merge sort: T(n) = 2T(n/2) + n = n log n. Quick sort, worst case: T(n) = T(n − 1) + n = n². Strassen's matrix multiplication: T(n) = 7T(n/2) + n² = about n^2.81. Karatsuba multiplication: T(n) = 3T(n/2) + n = about n^1.585. Finding both the maximum and the minimum needs about 3n/2 comparisons.",
+   "te": ""
+  },
+  {
+   "topic": "Graph traversals, minimum spanning trees, shortest paths",
+   "en": "BFS and DFS: O(V + E). Kruskal sorts the edges and uses union-find: O(E log E). Prim grows one tree with a priority queue: O(E log V). A minimum spanning tree has V − 1 edges and is unique when all edge weights differ. Dijkstra: O((V + E) log V) with a binary heap, no negative edges. Bellman-Ford: O(VE), allows negative edges and detects negative cycles. Floyd-Warshall: O(V³) for all pairs.",
+   "te": ""
+  },
+  {
+   "topic": "Regular expressions and finite automata",
+   "en": "DFAs, NFAs and regular expressions describe exactly the same languages. An NFA with n states becomes a DFA with at most 2^n states. Every regular language has one minimal DFA, apart from the names of the states. Regular languages are closed under union, intersection, complement, concatenation, star and reversal. A finite automaton cannot count without limit, so {aⁿbⁿ} is not regular.",
+   "te": ""
+  },
+  {
+   "topic": "Context-free grammars and push-down automata",
+   "en": "Context-free grammars and push-down automata describe the same languages. A PDA is a finite automaton with one stack. Deterministic PDAs accept fewer languages than non-deterministic ones: {wwᴿ} needs non-determinism. Chomsky normal form (A → BC or A → a): a string of length n ≥ 1 is derived in exactly 2n − 1 steps. A grammar is ambiguous if some string has two parse trees. CYK parsing is O(n³).",
+   "te": ""
+  },
+  {
+   "topic": "Regular and context-free languages, pumping lemma",
+   "en": "The pumping lemma can only show that a language is NOT regular (or not context-free); never that it is. Context-free languages are closed under union, concatenation and star, but not under intersection or complement; the intersection with a regular language is context-free. {aⁿbⁿ} is context-free and not regular; {aⁿbⁿcⁿ} is not context-free. Regular ⊂ deterministic context-free ⊂ context-free.",
+   "te": ""
+  },
+  {
+   "topic": "Turing machines and undecidability",
+   "en": "Regular ⊂ context-free ⊂ recursive (decidable) ⊂ recursively enumerable. Recursive: some Turing machine always halts with yes or no. Recursively enumerable: it halts on yes and may loop on no. The halting problem is undecidable but recursively enumerable. Rice's theorem: every non-trivial property of the language of a Turing machine is undecidable.",
+   "te": ""
+  },
+  {
+   "topic": "Lexical analysis, parsing, syntax-directed translation",
+   "en": "Phases: lexical (tokens), syntax (parse tree), semantic, intermediate code, optimisation, code generation. LL(1) is top-down and needs no left recursion; use FIRST and FOLLOW. Bottom-up power: LR(0) < SLR(1) < LALR(1) < CLR(1); SLR(1) and LALR(1) have the same number of states. S-attributed definitions use only synthesised attributes; L-attributed also allow inherited attributes from the left.",
+   "te": ""
+  },
+  {
+   "topic": "Runtime environments",
+   "en": "An activation record (stack frame) holds the return address, parameters, local variables and saved registers; one is pushed at every call and popped on return. Storage: static (globals), stack (locals) and heap (malloc). Call by value copies the argument; call by reference passes its address. The control link points to the caller's record and the access link to the enclosing scope.",
+   "te": ""
+  },
+  {
+   "topic": "Intermediate code generation",
+   "en": "Three-address code has at most one operator on the right side: t1 = b * c; t2 = a + t1. It is stored as quadruples (op, arg1, arg2, result), triples (results are referred to by position) or indirect triples (a list of pointers to triples). Static single assignment gives every variable exactly one assignment and uses φ functions where paths join. A DAG shares common sub-expressions.",
+   "te": ""
+  },
+  {
+   "topic": "Local optimisation",
+   "en": "Local means inside one basic block: a straight run of code with one entry and one exit. Leaders start blocks: the first statement, any target of a jump and any statement right after a jump. Local optimisations: constant folding (2 * 3 → 6), common sub-expression elimination, copy propagation, dead code elimination, strength reduction (x * 2 → x + x) and algebraic simplification (x + 0 → x).",
+   "te": ""
+  },
+  {
+   "topic": "Data flow analyses: constant propagation, liveness analysis, common sub expression elimination",
+   "en": "Liveness is a backward analysis: IN[B] = USE[B] ∪ (OUT[B] − DEF[B]), and OUT[B] is the union of IN of the successors. A variable is live at a point if its value may be used later before it is overwritten. Constant propagation and available expressions (used for common sub-expression elimination) are forward analyses; available expressions joins paths by intersection.",
+   "te": ""
+  },
+  {
+   "topic": "System calls, processes, threads, inter-process communication",
+   "en": "A process has its own address space; threads of one process share code, data and open files, but each has its own stack and registers. A system call switches from user mode to kernel mode. fork() returns 0 in the child and the child's id in the parent; n fork() calls in a row make 2^n processes in all. Inter-process communication: pipes, message queues, shared memory, sockets.",
+   "te": ""
+  },
+  {
+   "topic": "Concurrency and synchronization",
+   "en": "A critical-section solution needs mutual exclusion, progress and bounded waiting. A semaphore is an integer with two atomic operations: wait (P) decrements and may block; signal (V) increments and may wake a process. A binary semaphore used as a lock starts at 1. When a counting semaphore is negative, its size is the number of waiting processes.",
+   "te": ""
+  },
+  {
+   "topic": "Deadlock",
+   "en": "Four conditions must all hold: mutual exclusion, hold and wait, no pre-emption, circular wait; break one to prevent it. Banker's algorithm: Need = Max − Allocation; grant a request only if a safe sequence still exists. With n processes that each need at most k units of one resource, deadlock is impossible when there are at least n(k − 1) + 1 units. An unsafe state is not always a deadlock.",
+   "te": ""
+  },
+  {
+   "topic": "CPU and I/O scheduling",
+   "en": "Turnaround time = completion − arrival; waiting time = turnaround − burst. FCFS suffers from the convoy effect. SJF gives the lowest average waiting time; its pre-emptive form is SRTF; both can starve long jobs. Round robin: a small quantum means more context switches; a huge one becomes FCFS. Disk: SSTF picks the nearest request; SCAN sweeps to the end and back; C-SCAN serves one way only.",
+   "te": ""
+  },
+  {
+   "topic": "Memory management and virtual memory",
+   "en": "Logical address = page number | offset; offset bits = log₂(page size). Page table entries = virtual address space ÷ page size. Effective access time = (1 − p) × memory time + p × page-fault time. A TLB caches page-table entries. FIFO replacement can show Belady's anomaly (more frames, more faults); LRU and Optimal cannot. Paging has internal fragmentation; segmentation has external fragmentation.",
+   "te": ""
+  },
+  {
+   "topic": "File systems",
+   "en": "Allocation: contiguous (fast, external fragmentation), linked (no random access; FAT keeps the links in a table) and indexed (an index block per file). Unix inode with d direct pointers and one single, one double and one triple indirect block, where a block holds p pointers: largest file = (d + p + p² + p³) × block size. A hard link shares the inode; a soft link stores a path.",
+   "te": ""
+  },
+  {
+   "topic": "ER-model",
+   "en": "Entity set → table. Weak entity: no key of its own; its table takes the owner's key plus its partial key. Many-to-many relationship → its own table whose key joins both keys. One-to-many → put the key of the 'one' side as a foreign key on the 'many' side. Multi-valued attribute → a separate table. Total participation is drawn with a double line.",
+   "te": ""
+  },
+  {
+   "topic": "Relational model: relational algebra, tuple calculus, SQL",
+   "en": "Basic operations: select σ (rows), project π (columns, removes duplicates), union, set difference, Cartesian product, rename. SQL is evaluated as FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY: WHERE filters rows before grouping and HAVING filters groups. COUNT(*) counts rows; COUNT(column) skips NULLs. Safe tuple calculus has the same power as relational algebra.",
+   "te": ""
+  },
+  {
+   "topic": "Integrity constraints, normal forms",
+   "en": "Find candidate keys with attribute closure. 2NF: no non-prime attribute depends on part of a candidate key. 3NF: for every X → A, X is a superkey or A is a prime attribute. BCNF: for every non-trivial X → A, X is a superkey. A lossless, dependency-preserving 3NF decomposition always exists; BCNF may lose dependencies. Splitting R into R1 and R2 is lossless if R1 ∩ R2 is a superkey of R1 or of R2.",
+   "te": ""
+  },
+  {
+   "topic": "File organization, indexing (e.g., B and B+ trees)",
+   "en": "A dense index has an entry for every record; a sparse index has one per block and needs a sorted file. Secondary index: on a non-ordering field, always dense. B-tree of order p (at most p children): a node holds at most p − 1 keys, every node except the root is at least half full, and all leaves are at one level. B+ tree: data pointers only in the leaves, and the leaves are linked.",
+   "te": ""
+  },
+  {
+   "topic": "Transactions and concurrency control",
+   "en": "ACID: atomicity, consistency, isolation, durability. A schedule is conflict serialisable exactly when its precedence graph has no cycle; every such schedule is also view serialisable, not the other way round. Two-phase locking (a growing phase, then a shrinking phase) ensures conflict serialisability but can deadlock. Strict 2PL holds exclusive locks until commit and avoids cascading rollback.",
+   "te": ""
+  },
+  {
+   "topic": "Principles of layering",
+   "en": "OSI has seven layers: physical, data link, network, transport, session, presentation, application. TCP/IP is usually drawn with four: link, internet, transport, application. A layer adds its header going down and removes it going up. Units: bits, frames, packets, segments. Devices: hub and repeater at the physical layer, switch and bridge at the data link layer, router at the network layer.",
+   "te": ""
+  },
+  {
+   "topic": "Basics of switching (circuit, packet and virtual circuit) and performance metrics",
+   "en": "Circuit switching reserves a path first. Packet switching stores and forwards each packet. Virtual circuit: packets follow one path set up in advance and arrive in order. Transmission delay = packet length ÷ bandwidth; propagation delay = distance ÷ signal speed. One packet over k equal links, store and forward: k × (transmission delay + propagation delay), before queueing and processing.",
+   "te": ""
+  },
+  {
+   "topic": "Data link layer: error detection, Medium Access Control, Ethernet",
+   "en": "A CRC generator of degree r adds r check bits and catches every burst error of length up to r. Hamming distance d detects d − 1 errors and corrects ⌊(d − 1)/2⌋. Best efficiency: pure ALOHA 18.4%, slotted ALOHA 36.8%. CSMA/CD needs frame time ≥ 2 × propagation delay, so minimum frame size = 2 × propagation delay × bandwidth. Ethernet: 48-bit MAC address, 64-byte minimum frame.",
+   "te": ""
+  },
+  {
+   "topic": "Distance vector and link state routing",
+   "en": "Distance vector: each router tells only its neighbours its distances to every destination; it uses the Bellman-Ford equation and can count to infinity; split horizon reduces that. RIP is a distance vector protocol. Link state: each router floods the state of its own links to all routers, so all hold the same map and each runs Dijkstra. OSPF is a link state protocol.",
+   "te": ""
+  },
+  {
+   "topic": "IPv4: fragmentation, CIDR notation, Network Address Translation",
+   "en": "The IPv4 header is 20 to 60 bytes. Fragment offset is counted in units of 8 bytes, so the data of every fragment except the last is a multiple of 8 bytes. CIDR /n: n network bits and 2^(32 − n) addresses, 2 of them not usable for hosts. With overlapping routes use the longest prefix match. NAT rewrites private addresses and ports to a public address.",
+   "te": ""
+  },
+  {
+   "topic": "TCP: flow control and congestion control, socket API",
+   "en": "The sender's window is the smaller of the receiver's advertised window and the congestion window. Slow start doubles the congestion window every round trip up to the threshold; then congestion avoidance adds one segment per round trip. On a timeout: threshold = half the window, window back to 1 segment. Server sockets: socket, bind, listen, accept. Client: socket, connect.",
+   "te": ""
+  },
+  {
+   "topic": "DNS and HTTP",
+   "en": "DNS turns names into addresses, mostly over UDP port 53; a resolver goes from a root server to a top-level domain server to the authoritative server. Records: A (IPv4), AAAA (IPv6), CNAME (alias), MX (mail), NS (name server). HTTP runs over TCP port 80 (HTTPS on 443) and is stateless; cookies carry state. HTTP/1.1 keeps connections open by default. Methods: GET, POST, PUT, DELETE, HEAD.",
+   "te": ""
+  },
+  {
+   "topic": "Verbal aptitude: basic English grammar (tenses, articles, adjectives, prepositions, conjunctions, verb-noun agreement, and other parts of speech)",
+   "en": "Check a sentence in this order: subject and verb agree; the tense stays the same; the article fits; the preposition fits; the pronoun matches its noun. 'Each', 'every', 'either' and 'neither' take a singular verb. With 'neither … nor', the verb follows the nearer subject. 'Since' goes with a point of time and 'for' with a length of time.",
+   "te": ""
+  },
+  {
+   "topic": "Verbal aptitude: basic vocabulary (words, idioms, and phrases in context)",
+   "en": "Learn words in families from one root: 'bene' (good) gives benefit, benevolent, benefactor; 'mal' (bad) gives malice, malfunction, malnutrition. For a word in context, put each option into the sentence: the right one keeps both the meaning and the tone. Write ten new words a day with a sentence of your own, and test yourself the next morning, after three days and after a week.",
+   "te": ""
+  },
+  {
+   "topic": "Verbal aptitude: reading and comprehension, narrative sequencing",
+   "en": "Read the questions first, then the passage; the answer must rest on a line you can point to. For ordering sentences: the opening sentence introduces the topic and has no 'he', 'it', 'this' or 'however'; a noun comes before the pronoun that points to it; 'but', 'so' and 'therefore' need a sentence before them. Find one sure pair and drop the options that break it.",
+   "te": ""
+  },
+  {
+   "topic": "Quantitative aptitude: data interpretation: data graphs (bar graphs, pie charts, and other graphs representing data), 2- and 3-dimensional plots, maps, and tables",
+   "en": "Read the title, the axes, the units and the legend before the first question. Percentage change = (new − old) ÷ old × 100. Pie chart: 360° = 100%, so 1% = 3.6°. Round the numbers to two figures to choose between options, and calculate exactly only when two options are close. For maps and 3-D plots, find the scale first.",
+   "te": ""
+  },
+  {
+   "topic": "Quantitative aptitude: numerical computation and estimation (ratios, percentages, powers, exponents and logarithms, permutations and combinations, and series)",
+   "en": "Write a percentage change as a multiplying fraction: +25% is × 5/4 and −20% is × 4/5. Logs: log(ab) = log a + log b; log(a^n) = n log a; log_a b = log b ÷ log a. nPr = n!/(n − r)!; nCr = n!/(r!(n − r)!). Arithmetic series: sum = n/2 × (first + last). Geometric series: sum = a(r^n − 1)/(r − 1); when |r| < 1 the infinite sum is a/(1 − r).",
+   "te": ""
+  },
+  {
+   "topic": "Quantitative aptitude: mensuration and geometry, elementary statistics and probability",
+   "en": "Circle: area πr², circumference 2πr. Sphere: volume (4/3)πr³, surface 4πr². Cylinder: volume πr²h. Cone: volume ⅓πr²h. If every length is multiplied by k, area is multiplied by k² and volume by k³. Triangles with sides 3-4-5 and 5-12-13 are right-angled. Probability = favourable ÷ total; 'at least one' = 1 − P(none). Mean = sum ÷ count; median = the middle value after sorting.",
+   "te": ""
+  },
+  {
+   "topic": "Analytical aptitude: logic (deduction and induction), analogy, numerical relations and reasoning",
+   "en": "Deduction goes from a rule to a case and is certain; induction goes from cases to a rule and is only likely. Draw circles for 'all', 'some' and 'none' statements; a conclusion is valid only if it holds in every drawing you can make. For number relations, test differences, ratios, squares and cubes. For an analogy, say the link between the first pair as a full sentence and reuse that sentence.",
+   "te": ""
+  },
+  {
+   "topic": "Spatial aptitude: transformation of shapes (translation, rotation, scaling, mirroring, assembling, and grouping); paper folding, cutting, and patterns in 2 and 3 dimensions",
+   "en": "A rotation keeps the shape and its handedness; a mirror image swaps left and right. A turn of 180° is the same as flipping both left-right and top-bottom. Paper folding: unfold in the reverse order and mirror the cuts across each fold line; one hole through a sheet folded twice gives four holes, unless the hole is on a fold. Cube nets: in a straight row, faces that are next but one are opposite.",
+   "te": ""
+  }
+ ]
+}

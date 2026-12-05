@@ -184,7 +184,8 @@ def exams():
     for y in yml.values():
         subjects, topics, dates, plan = from_yaml(y)
         out.append({"id": y["id"], "short": y["short"], "name": y["name"], "name_te": y.get("name_te", ""), "body": y["body"], "official": y["official_site"],
-                    "subjects": subjects, "topics": topics, "dates": dates, "plan": plan, "checked": y["checked_on"]})
+                    "subjects": subjects, "topics": topics, "dates": dates, "plan": plan, "checked": y["checked_on"],
+                    **extras({"papers": [], **{f: y[f] for f in ("guide", "resources") if f in y}}, None, subjects)})   # a YAML-only kit keeps its guide and links in the YAML
     for k in out:   # dates.json rows: same exam id, or the exam family (gate-2027 -> gate-2027-cs)
         for r in rows:
             if r.get("exam") == k["id"] or k["id"].startswith(str(r.get("exam")) + "-"):

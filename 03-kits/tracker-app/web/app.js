@@ -344,7 +344,7 @@
   function roleName(r) { return r === 'fix' ? t('m2_n') : t('r_' + r + '_n'); }
   function roleText(r) {
     var x = kit.x || {};
-    return t('r_' + r + '_d', { exam: kit.short, start: t('timer_start'), neg: x.neg === 0 || x.neg === 1 ? t('m10_neg' + x.neg) : '',
+    return t('r_' + r + '_d', { exam: kit.short.replace(/\s*\b20\d\d\b/, ''), start: t('timer_start'), neg: x.neg === 0 || x.neg === 1 ? t('m10_neg' + x.neg) : '',
       mark: x.omr !== x.cbt ? t(x.omr ? 'm10_d_omr' : 'm10_d_cbt') : '' }).replace(/\s{2,}/g, ' ').trim();
   }
   function topicGuide(tp, task) {

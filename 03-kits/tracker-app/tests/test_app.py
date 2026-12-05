@@ -825,7 +825,7 @@ def test_memory_note_per_topic_and_daily_method(site, browser):
     pg.locator(".how").first.click()
     assert re.search(r"[ఀ-౿]", pg.locator("#dlg[open] .mem p").inner_text()); no_sideways(pg)
     ctx.close()
-    ctx, pg = phone(browser); start(pg, url)                                 # a kit with no notes yet: no empty box
+    ctx, pg = phone(browser); start(pg, url, "upsc-cse")                     # a kit with no notes yet: no empty box
     pg.locator(".how").first.click(); assert pg.locator("#dlg[open] .mem").count() == 0
     ctx.close()
 
@@ -1186,6 +1186,17 @@ def test_group3_and_ssc_cgl_carry_the_exam_guide_links_and_notes(site, browser):
     assert len(note.inner_text()) > 60 and note.evaluate("e => e.scrollWidth <= e.clientWidth + 1"); pg.keyboard.press("Escape")
     pg.get_by_role("button", name=re.compile("Know your exam")).click()
     for fact in ("Each subject has its own 15-minute timer", "Each wrong answer costs 0.50 marks", "30% for unreserved", "30 September to 30 October 2026"):
+        expect(pg.locator("main")).to_contain_text(fact)
+    no_sideways(pg); assert not pg.errors; ctx.close()
+    gate = json.loads((out / "gate-2027-cs" / "kit.json").read_text(encoding="utf-8"))      # a YAML-only kit carries its guide, links and notes too
+    assert len(gate["guide"]) == 5 and len(gate["res"]["papers"]) == 4 and len(gate["res"]["read"]) == 4 and gate["target"] == 0
+    assert len(gate["topics"]) == 71 and all(t.get("mem", {}).get("en") for t in gate["topics"])
+    ctx, pg = phone(browser, "dark")
+    start(pg, url)
+    pg.locator(".how").first.click(); expect(pg.locator("#dlg[open] .mem p")).to_be_visible()
+    expect(pg.locator("#dlg[open]")).to_contain_text("real GATE CS questions"); pg.keyboard.press("Escape")   # past papers: no year in "real ... questions"
+    pg.get_by_role("button", name=re.compile("Know your exam")).click()
+    for fact in ("3 hours, 65 questions, 100 marks", "loses 1/3 mark", "30 for General", "does not guarantee admission"):
         expect(pg.locator("main")).to_contain_text(fact)
     no_sideways(pg); assert not pg.errors; ctx.close()
 

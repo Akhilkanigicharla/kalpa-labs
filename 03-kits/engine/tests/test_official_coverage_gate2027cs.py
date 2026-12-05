@@ -128,3 +128,38 @@ def test_dates_are_the_official_ones():
     assert "Admit Cards download To be Announced (TBA)" in FLAT and re.search(r"Admit Card download\s+TBA", _part(4))
     assert "Forenoon: 9:30 AM to 12:30 PM" in FLAT and "Afternoon: 2:30 PM to 5:30 PM" in FLAT
     assert str(YAML["checked_on"]) == "2026-12-05" and YAML["official_site"] == SITE
+
+
+def test_exam_guide_says_only_what_the_brochure_and_the_2026_cut_off_page_say():
+    """Guide added 5 Dec 2026. Pattern lines from the brochure text above; last exam's numbers from gate2026.iitg.ac.in/cut-off.html
+    (CS row read 5 Dec 2026: 259922 registered, 211020 appeared, cut-off 30 / 27 / 20; same marks in three other sources)."""
+    g = YAML["guide"]; lines = [it["en"] for sec in g["sections"] for it in sec["items"]]; text = " ".join(lines)
+    assert str(g["checked"]) == "2026-12-05" and len(g["sections"]) == 5 and len(lines) == 19 and all(len(x) <= 400 for x in lines)
+    for said, official in (("3 hours, 65 questions, 100 marks", "10 (General Aptitude) + 55 (Subject) = 65 Questions"),
+                           ("5 of 1 mark and 5 of 2 marks", "5 questions carrying 1 mark each and 5 questions carrying 2 marks each"),
+                           ("13 of those marks are Engineering Mathematics", "out of which Engineering Mathematics will carry 13 marks"),
+                           ("loses 1/3 mark on a 1-mark question and 2/3 mark on a 2-mark question", "For a 1-mark MCQ, 1/3 will be deducted"),
+                           ("valid for three years", "will remain valid for THREE years"),
+                           ("round off only at the end", "only at the end of the calculation"),
+                           ("keyboard is switched off", "keyboard of the computer will be disabled"),
+                           ("only one pad at a time", "can possess only one scribble pad"),
+                           ("6, 7, 13, 14, 20 and 21 February 2027", "February 6, 7, 13, 14, 20 & 21, 2027")):
+        assert said in text and official in FLAT, (said, official)
+    assert 25 + 30 == 55 and 25 * 1 + 30 * 2 == 85                                              # the "works out to" line is this sum
+    assert "2,59,922" in text and "2,11,020" in text and "30 for General, 27 for OBC-NCL and EWS, 20 for SC, ST and PwD" in text
+    assert not re.search(r"guarantee[sd]? (?:a |you)|sure shot|crack", text, re.I) and "does not guarantee" in text
+    links = [m["url"] for kind in YAML["resources"].values() for m in kind]
+    assert len(links) == 8 and all(u.startswith(("https://gate2027.iitm.ac.in", "https://gate2027ib.iitm.ac.in", "https://nptel.ac.in")) for u in links)
+
+
+def test_memory_notes_one_for_every_topic():
+    """A 'how to remember it' note for each of the 71 official lines (5 Dec 2026): same lines, same order, short, English."""
+    import json
+    doc = json.loads((ROOT / "exam-kits/memory/gate-2027-cs.json").read_text(encoding="utf-8"))
+    names = [t["en"] for s in YAML["subjects"] for t in s["topics"]]
+    assert [n["topic"] for n in doc["notes"]] == names and len(names) == 71
+    assert doc["review"]["open"]                                                                # stays said until a second reviewer has read them
+    for n in doc["notes"]:
+        assert 120 <= len(n["en"]) <= 400 and n["te"] == "", (n["topic"], len(n["en"]))        # the app cuts a note at 400 characters
+        assert not re.search(r"guarantee|sure shot|[\u3040-\u30ff\u4e00-\u9fff]", n["en"], re.I), n["topic"]
+

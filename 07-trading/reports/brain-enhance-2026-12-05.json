@@ -1,0 +1,569 @@
+{
+ "rows": {
+  "session brain": {
+   "trades": 1240,
+   "per_year": 69.4,
+   "total_r": 237.3,
+   "years": 18,
+   "r_a_year": 13.2,
+   "worst_drop_r": 16.6,
+   "years_up": 15,
+   "r_2026": -0.8,
+   "e8": {
+    "0.50%": {
+     "starts": 186,
+     "passed": 185,
+     "failed": 0,
+     "still_open": 1,
+     "median_days_to_fail": null,
+     "median_days_to_pass": 378.7,
+     "median_trades": 69.5,
+     "idle": 0
+    },
+    "0.30%": {
+     "starts": 186,
+     "passed": 181,
+     "failed": 0,
+     "still_open": 0,
+     "median_days_to_fail": null,
+     "median_days_to_pass": 685.2,
+     "median_trades": 125.0,
+     "idle": 5
+    }
+   }
+  },
+  "session brain + cushion sizing": {
+   "trades": 1240,
+   "per_year": 69.4,
+   "total_r": 237.3,
+   "years": 18,
+   "r_a_year": 13.2,
+   "worst_drop_r": 16.6,
+   "years_up": 15,
+   "r_2026": -0.8,
+   "e8": {
+    "0.50%": {
+     "starts": 186,
+     "passed": 185,
+     "failed": 0,
+     "still_open": 1,
+     "median_days_to_fail": null,
+     "median_days_to_pass": 414.0,
+     "median_trades": 74.5,
+     "idle": 0
+    },
+    "0.30%": {
+     "starts": 186,
+     "passed": 181,
+     "failed": 0,
+     "still_open": 0,
+     "median_days_to_fail": null,
+     "median_days_to_pass": 711.0,
+     "median_trades": 128.5,
+     "idle": 5
+    }
+   }
+  },
+  "all-timeframes brain (A420)": {
+   "trades": 9493,
+   "per_year": 531.0,
+   "total_r": 392.0,
+   "years": 18,
+   "r_a_year": 21.8,
+   "worst_drop_r": 81.9,
+   "years_up": 16,
+   "r_2026": 49.0,
+   "e8": {
+    "0.50%": {
+     "starts": 186,
+     "passed": 110,
+     "failed": 76,
+     "still_open": 0,
+     "median_days_to_fail": 121.55000000000001,
+     "median_days_to_pass": 118.2,
+     "median_trades": 182.0,
+     "idle": 0
+    },
+    "0.30%": {
+     "starts": 186,
+     "passed": 133,
+     "failed": 49,
+     "still_open": 0,
+     "median_days_to_fail": 340.6,
+     "median_days_to_pass": 290.1,
+     "median_trades": 406.0,
+     "idle": 4
+    }
+   }
+  },
+  "earned size": {
+   "trades": 7494,
+   "per_year": 419.2,
+   "total_r": 248.6,
+   "years": 18,
+   "r_a_year": 13.8,
+   "worst_drop_r": 46.6,
+   "years_up": 16,
+   "r_2026": 8.4,
+   "e8": {
+    "0.50%": {
+     "starts": 186,
+     "passed": 147,
+     "failed": 39,
+     "still_open": 0,
+     "median_days_to_fail": 409.7,
+     "median_days_to_pass": 283.7,
+     "median_trades": 190.0,
+     "idle": 0
+    },
+    "0.30%": {
+     "starts": 186,
+     "passed": 172,
+     "failed": 9,
+     "still_open": 0,
+     "median_days_to_fail": 606.4,
+     "median_days_to_pass": 596.65,
+     "median_trades": 308.5,
+     "idle": 5
+    }
+   }
+  },
+  "ADX gate": {
+   "trades": 4912,
+   "per_year": 274.7,
+   "total_r": 308.9,
+   "years": 18,
+   "r_a_year": 17.2,
+   "worst_drop_r": 54.3,
+   "years_up": 15,
+   "r_2026": 18.3,
+   "e8": {
+    "0.50%": {
+     "starts": 186,
+     "passed": 126,
+     "failed": 60,
+     "still_open": 0,
+     "median_days_to_fail": 233.75,
+     "median_days_to_pass": 203.25,
+     "median_trades": 156.0,
+     "idle": 0
+    },
+    "0.30%": {
+     "starts": 186,
+     "passed": 154,
+     "failed": 29,
+     "still_open": 0,
+     "median_days_to_fail": 497.6,
+     "median_days_to_pass": 404.3,
+     "median_trades": 304.5,
+     "idle": 3
+    }
+   }
+  },
+  "cushion sizing": {
+   "trades": 9493,
+   "per_year": 531.0,
+   "total_r": 392.0,
+   "years": 18,
+   "r_a_year": 21.8,
+   "worst_drop_r": 81.9,
+   "years_up": 16,
+   "r_2026": 49.0,
+   "e8": {
+    "0.50%": {
+     "starts": 186,
+     "passed": 129,
+     "failed": 0,
+     "still_open": 0,
+     "median_days_to_fail": null,
+     "median_days_to_pass": 196.4,
+     "median_trades": 394.5,
+     "idle": 57
+    },
+    "0.30%": {
+     "starts": 186,
+     "passed": 128,
+     "failed": 0,
+     "still_open": 0,
+     "median_days_to_fail": null,
+     "median_days_to_pass": 307.85,
+     "median_trades": 579.0,
+     "idle": 58
+    }
+   }
+  },
+  "earned size + ADX gate": {
+   "trades": 3510,
+   "per_year": 196.3,
+   "total_r": 238.7,
+   "years": 18,
+   "r_a_year": 13.3,
+   "worst_drop_r": 28.5,
+   "years_up": 16,
+   "r_2026": 4.0,
+   "e8": {
+    "0.50%": {
+     "starts": 186,
+     "passed": 162,
+     "failed": 24,
+     "still_open": 0,
+     "median_days_to_fail": 452.20000000000005,
+     "median_days_to_pass": 338.0,
+     "median_trades": 138.5,
+     "idle": 0
+    },
+    "0.30%": {
+     "starts": 186,
+     "passed": 181,
+     "failed": 0,
+     "still_open": 0,
+     "median_days_to_fail": null,
+     "median_days_to_pass": 669.0,
+     "median_trades": 233.0,
+     "idle": 5
+    }
+   }
+  },
+  "earned size + cushion sizing": {
+   "trades": 7494,
+   "per_year": 419.2,
+   "total_r": 248.6,
+   "years": 18,
+   "r_a_year": 13.8,
+   "worst_drop_r": 46.6,
+   "years_up": 16,
+   "r_2026": 8.4,
+   "e8": {
+    "0.50%": {
+     "starts": 186,
+     "passed": 185,
+     "failed": 0,
+     "still_open": 1,
+     "median_days_to_fail": null,
+     "median_days_to_pass": 360.2,
+     "median_trades": 222.0,
+     "idle": 0
+    },
+    "0.30%": {
+     "starts": 186,
+     "passed": 181,
+     "failed": 0,
+     "still_open": 0,
+     "median_days_to_fail": null,
+     "median_days_to_pass": 643.2,
+     "median_trades": 290.5,
+     "idle": 5
+    }
+   }
+  },
+  "ADX gate + cushion sizing": {
+   "trades": 4912,
+   "per_year": 274.7,
+   "total_r": 308.9,
+   "years": 18,
+   "r_a_year": 17.2,
+   "worst_drop_r": 54.3,
+   "years_up": 15,
+   "r_2026": 18.3,
+   "e8": {
+    "0.50%": {
+     "starts": 186,
+     "passed": 134,
+     "failed": 0,
+     "still_open": 0,
+     "median_days_to_fail": null,
+     "median_days_to_pass": 241.25,
+     "median_trades": 250.0,
+     "idle": 52
+    },
+    "0.30%": {
+     "starts": 186,
+     "passed": 136,
+     "failed": 0,
+     "still_open": 0,
+     "median_days_to_fail": null,
+     "median_days_to_pass": 408.3,
+     "median_trades": 353.5,
+     "idle": 50
+    }
+   }
+  },
+  "earned size + ADX gate + cushion sizing": {
+   "trades": 3510,
+   "per_year": 196.3,
+   "total_r": 238.7,
+   "years": 18,
+   "r_a_year": 13.3,
+   "worst_drop_r": 28.5,
+   "years_up": 16,
+   "r_2026": 4.0,
+   "e8": {
+    "0.50%": {
+     "starts": 186,
+     "passed": 185,
+     "failed": 0,
+     "still_open": 1,
+     "median_days_to_fail": null,
+     "median_days_to_pass": 395.2,
+     "median_trades": 140.5,
+     "idle": 0
+    },
+    "0.30%": {
+     "starts": 186,
+     "passed": 181,
+     "failed": 0,
+     "still_open": 0,
+     "median_days_to_fail": null,
+     "median_days_to_pass": 715.7,
+     "median_trades": 241.0,
+     "idle": 5
+    }
+   }
+  }
+ },
+ "adx_days_above": 0.458,
+ "winners": [
+  "earned size + cushion sizing",
+  "earned size + ADX gate + cushion sizing"
+ ],
+ "pick": "earned size + cushion sizing",
+ "most_passes": "earned size + cushion sizing",
+ "weights_by_year": {
+  "2010": {
+   "Donchian H1 (H4 trend, Asia/London)": 0.0,
+   "Donchian M30 (H4 trend, Asia/London)": 0.0,
+   "X 15min entry, H4 exit": 0.0,
+   "X 5min entry, H4 exit": 0.0
+  },
+  "2011": {
+   "Donchian H1 (H4 trend, Asia/London)": 0.0,
+   "Donchian M30 (H4 trend, Asia/London)": 0.0,
+   "X 15min entry, H4 exit": 0.0,
+   "X 5min entry, H4 exit": 0.0
+  },
+  "2012": {
+   "Donchian H1 (H4 trend, Asia/London)": 0.0,
+   "Donchian M30 (H4 trend, Asia/London)": 0.0,
+   "X 15min entry, H4 exit": 0.0,
+   "X 5min entry, H4 exit": 0.0
+  },
+  "2013": {
+   "Donchian H1 (H4 trend, Asia/London)": 0.0,
+   "Donchian M30 (H4 trend, Asia/London)": 0.0,
+   "X 15min entry, H4 exit": 0.0118,
+   "X 5min entry, H4 exit": 0.0261
+  },
+  "2014": {
+   "Donchian H1 (H4 trend, Asia/London)": 0.0595,
+   "Donchian M30 (H4 trend, Asia/London)": 0.0075,
+   "X 15min entry, H4 exit": 0.0443,
+   "X 5min entry, H4 exit": 0.0367
+  },
+  "2015": {
+   "Donchian H1 (H4 trend, Asia/London)": 0.0199,
+   "Donchian M30 (H4 trend, Asia/London)": 0.0109,
+   "X 15min entry, H4 exit": 0.0685,
+   "X 5min entry, H4 exit": 0.0386
+  },
+  "2016": {
+   "Donchian H1 (H4 trend, Asia/London)": 0.3255,
+   "Donchian M30 (H4 trend, Asia/London)": 0.0786,
+   "X 15min entry, H4 exit": 0.0879,
+   "X 5min entry, H4 exit": 0.1057
+  },
+  "2017": {
+   "Donchian H1 (H4 trend, Asia/London)": 0.5336,
+   "Donchian M30 (H4 trend, Asia/London)": 0.0966,
+   "X 15min entry, H4 exit": 0.1485,
+   "X 5min entry, H4 exit": 0.1165
+  },
+  "2018": {
+   "Donchian H1 (H4 trend, Asia/London)": 0.3357,
+   "Donchian M30 (H4 trend, Asia/London)": 0.0994,
+   "X 15min entry, H4 exit": 0.1036,
+   "X 5min entry, H4 exit": 0.0714
+  },
+  "2019": {
+   "Donchian H1 (H4 trend, Asia/London)": 0.2153,
+   "Donchian M30 (H4 trend, Asia/London)": 0.0128,
+   "X 15min entry, H4 exit": 0.0635,
+   "X 5min entry, H4 exit": 0.0548
+  },
+  "2020": {
+   "Donchian H1 (H4 trend, Asia/London)": 0.2669,
+   "Donchian M30 (H4 trend, Asia/London)": 0.0995,
+   "X 15min entry, H4 exit": 0.0354,
+   "X 5min entry, H4 exit": 0.036
+  },
+  "2021": {
+   "Donchian H1 (H4 trend, Asia/London)": 0.3732,
+   "Donchian M30 (H4 trend, Asia/London)": 0.1296,
+   "X 15min entry, H4 exit": 0.0378,
+   "X 5min entry, H4 exit": 0.0195
+  },
+  "2022": {
+   "Donchian H1 (H4 trend, Asia/London)": 0.3436,
+   "Donchian M30 (H4 trend, Asia/London)": 0.1404,
+   "X 15min entry, H4 exit": 0.0158,
+   "X 5min entry, H4 exit": 0.0414
+  },
+  "2023": {
+   "Donchian H1 (H4 trend, Asia/London)": 0.3081,
+   "Donchian M30 (H4 trend, Asia/London)": 0.0924,
+   "X 15min entry, H4 exit": 0.0475,
+   "X 5min entry, H4 exit": 0.0561
+  },
+  "2024": {
+   "Donchian H1 (H4 trend, Asia/London)": 0.2326,
+   "Donchian M30 (H4 trend, Asia/London)": 0.0747,
+   "X 15min entry, H4 exit": 0.0517,
+   "X 5min entry, H4 exit": 0.0423
+  },
+  "2025": {
+   "Donchian H1 (H4 trend, Asia/London)": 0.1714,
+   "Donchian M30 (H4 trend, Asia/London)": 0.0424,
+   "X 15min entry, H4 exit": 0.0433,
+   "X 5min entry, H4 exit": 0.0368
+  },
+  "2026": {
+   "Donchian H1 (H4 trend, Asia/London)": 0.1425,
+   "Donchian M30 (H4 trend, Asia/London)": 0.0353,
+   "X 15min entry, H4 exit": 0.0436,
+   "X 5min entry, H4 exit": 0.027
+  },
+  "2027": {
+   "Donchian H1 (H4 trend, Asia/London)": 0.1957,
+   "Donchian M30 (H4 trend, Asia/London)": 0.0837,
+   "X 15min entry, H4 exit": 0.0579,
+   "X 5min entry, H4 exit": 0.0388
+  }
+ },
+ "weights_by_year_gated": {
+  "2010": {
+   "Donchian H1 (H4 trend, Asia/London)": 0.0,
+   "Donchian M30 (H4 trend, Asia/London)": 0.0,
+   "X 15min entry, H4 exit": 0.0,
+   "X 5min entry, H4 exit": 0.0
+  },
+  "2011": {
+   "Donchian H1 (H4 trend, Asia/London)": 0.0,
+   "Donchian M30 (H4 trend, Asia/London)": 0.0,
+   "X 15min entry, H4 exit": 0.0,
+   "X 5min entry, H4 exit": 0.0
+  },
+  "2012": {
+   "Donchian H1 (H4 trend, Asia/London)": 0.0,
+   "Donchian M30 (H4 trend, Asia/London)": 0.0,
+   "X 15min entry, H4 exit": 0.0,
+   "X 5min entry, H4 exit": 0.0
+  },
+  "2013": {
+   "Donchian H1 (H4 trend, Asia/London)": 0.0,
+   "Donchian M30 (H4 trend, Asia/London)": 0.0,
+   "X 15min entry, H4 exit": 0.0565,
+   "X 5min entry, H4 exit": 0.0199
+  },
+  "2014": {
+   "Donchian H1 (H4 trend, Asia/London)": 0.0942,
+   "Donchian M30 (H4 trend, Asia/London)": 0.0681,
+   "X 15min entry, H4 exit": 0.0662,
+   "X 5min entry, H4 exit": 0.0
+  },
+  "2015": {
+   "Donchian H1 (H4 trend, Asia/London)": 0.0533,
+   "Donchian M30 (H4 trend, Asia/London)": 0.0801,
+   "X 15min entry, H4 exit": 0.1011,
+   "X 5min entry, H4 exit": 0.01
+  },
+  "2016": {
+   "Donchian H1 (H4 trend, Asia/London)": 0.3082,
+   "Donchian M30 (H4 trend, Asia/London)": 0.148,
+   "X 15min entry, H4 exit": 0.1457,
+   "X 5min entry, H4 exit": 0.0773
+  },
+  "2017": {
+   "Donchian H1 (H4 trend, Asia/London)": 0.4402,
+   "Donchian M30 (H4 trend, Asia/London)": 0.1876,
+   "X 15min entry, H4 exit": 0.175,
+   "X 5min entry, H4 exit": 0.0178
+  },
+  "2018": {
+   "Donchian H1 (H4 trend, Asia/London)": 0.2466,
+   "Donchian M30 (H4 trend, Asia/London)": 0.1617,
+   "X 15min entry, H4 exit": 0.1169,
+   "X 5min entry, H4 exit": 0.0003
+  },
+  "2019": {
+   "Donchian H1 (H4 trend, Asia/London)": 0.1106,
+   "Donchian M30 (H4 trend, Asia/London)": 0.1463,
+   "X 15min entry, H4 exit": 0.1062,
+   "X 5min entry, H4 exit": 0.0
+  },
+  "2020": {
+   "Donchian H1 (H4 trend, Asia/London)": 0.0713,
+   "Donchian M30 (H4 trend, Asia/London)": 0.2182,
+   "X 15min entry, H4 exit": 0.0946,
+   "X 5min entry, H4 exit": 0.0
+  },
+  "2021": {
+   "Donchian H1 (H4 trend, Asia/London)": 0.184,
+   "Donchian M30 (H4 trend, Asia/London)": 0.2329,
+   "X 15min entry, H4 exit": 0.0955,
+   "X 5min entry, H4 exit": 0.0
+  },
+  "2022": {
+   "Donchian H1 (H4 trend, Asia/London)": 0.1717,
+   "Donchian M30 (H4 trend, Asia/London)": 0.2531,
+   "X 15min entry, H4 exit": 0.0759,
+   "X 5min entry, H4 exit": 0.0369
+  },
+  "2023": {
+   "Donchian H1 (H4 trend, Asia/London)": 0.1231,
+   "Donchian M30 (H4 trend, Asia/London)": 0.2355,
+   "X 15min entry, H4 exit": 0.0619,
+   "X 5min entry, H4 exit": 0.0337
+  },
+  "2024": {
+   "Donchian H1 (H4 trend, Asia/London)": 0.0242,
+   "Donchian M30 (H4 trend, Asia/London)": 0.1962,
+   "X 15min entry, H4 exit": 0.0543,
+   "X 5min entry, H4 exit": 0.0
+  },
+  "2025": {
+   "Donchian H1 (H4 trend, Asia/London)": 0.0104,
+   "Donchian M30 (H4 trend, Asia/London)": 0.1797,
+   "X 15min entry, H4 exit": 0.0382,
+   "X 5min entry, H4 exit": 0.0
+  },
+  "2026": {
+   "Donchian H1 (H4 trend, Asia/London)": 0.0509,
+   "Donchian M30 (H4 trend, Asia/London)": 0.1863,
+   "X 15min entry, H4 exit": 0.0378,
+   "X 5min entry, H4 exit": 0.0
+  },
+  "2027": {
+   "Donchian H1 (H4 trend, Asia/London)": 0.0682,
+   "Donchian M30 (H4 trend, Asia/London)": 0.2297,
+   "X 15min entry, H4 exit": 0.0539,
+   "X 5min entry, H4 exit": 0.0
+  }
+ },
+ "kept_by_gate": {
+  "Donchian H1 (H4 trend, Asia/London)": [
+   470,
+   966
+  ],
+  "Donchian M30 (H4 trend, Asia/London)": [
+   822,
+   1835
+  ],
+  "X 15min entry, H4 exit": [
+   945,
+   2289
+  ],
+  "X 5min entry, H4 exit": [
+   1435,
+   3163
+  ]
+ }
+}

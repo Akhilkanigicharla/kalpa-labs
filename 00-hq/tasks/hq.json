@@ -1363,42 +1363,44 @@
   "details": "Read BUSY_TEXT in chat.mjs (en, te, hi, te-latn, hi-latn). For each: is it natural, polite, short, and in the right script (Telugu script / Devanagari / English letters only for te-latn and hi-latn)? Give a corrected line only if a native speaker would change it, with one-line reason. Keep meaning: assistant busy, try in a minute, or use the form below the chat.",
   "min_items": 5,
   "status": "todo",
-  "tries": 0,
+  "tries": 1,
   "priority": "P2",
   "created": "2026-11-27T16:55:00Z",
-  "updated": "2026-11-27T16:55:00Z",
-  "output": "00-hq/knowledge/K188.md"
+  "updated": "2026-12-05T08:49:05Z",
+  "output": "00-hq/knowledge/K188.md",
+  "vigil_notes": "FIX: incomplete, 0 of 5 required items. Write all 5, numbered 1 to 5."
  },
-  {
-    "id": "K229",
-    "world": "hq",
-    "priority": "P2",
-    "status": "todo",
-    "created": "2026-12-05T13:00:00Z",
-    "context_chars": 8000,
-    "owner": "HQ",
-    "title": "A173 prep: Cloudflare Workers AI free allowance and models",
-    "details": "From developers.cloudflare.com (workers-ai pricing and limits pages) plus one second source: the daily free neuron allowance on the Workers Free plan, what happens when it runs out, which text models are available and their neuron cost per 1k tokens, rate limits, and which API token permissions are needed. Quote the page and give the URL for each fact; 'unverified' if only one source."
-  },
-{
+ {
+  "id": "K229",
+  "world": "hq",
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-05T13:00:00Z",
+  "context_chars": 8000,
+  "owner": "HQ",
+  "title": "A173 prep: Cloudflare Workers AI free allowance and models",
+  "details": "From developers.cloudflare.com (workers-ai pricing and limits pages) plus one second source: the daily free neuron allowance on the Workers Free plan, what happens when it runs out, which text models are available and their neuron cost per 1k tokens, rate limits, and which API token permissions are needed. Quote the page and give the URL for each fact; 'unverified' if only one source."
+ },
+ {
   "id": "K230",
   "world": "hq",
   "priority": "P2",
   "status": "todo",
   "created": "2026-12-05T05:30:00Z",
-  "updated": "2026-12-05T05:30:00Z",
+  "updated": "2026-12-05T08:50:23Z",
   "context_chars": 6000,
   "owner": "HQ",
-  "tries": 0,
+  "tries": 1,
   "title": "A83 prep: Caveman 'read less' skill facts and a fair 3-task trial plan",
   "details": "From the Caveman project's own GitHub page plus one second source: its licence (expect Apache-2.0; say if different), what it changes in how Claude reads files, how to switch it on and off in one Claude Code session, and any known downsides. Then write a fair trial plan: the same 3 small Kalpa build tasks run with and without it, what to count (tokens from 00-hq/tools/run_tokens.py, tests passing, wrong edits), and the adopt rule (>= 20% fewer tokens and no extra test failures). Mark anything not on the source page as unverified.",
   "min_items": 4,
   "read": [
-    "00-hq/ROADMAP.md"
+   "00-hq/ROADMAP.md"
   ],
-  "output": "00-hq/knowledge/K230.md"
-},
-{
+  "output": "00-hq/knowledge/K230.md",
+  "vigil_notes": "FIX:\n- Mark \"Caveman\" feature details (Apache-2.0, 4KB chunks, 30% savings, env var, downsides) as UNVERIFIED or remove if not in repo.\n- Verify `00-hq/tools/run_tokens.py` exists; if not, mark UNVERIFIED or remove reference.\n- Verify `00-hq/research/reel-trials.md` exists; if not, mark UNVERIFIED or remove reference.\n- Ensure \"Caveman\" is not presented as an existing Kalpa Labs feature without repo evidence.\n- Clarify that A182, A184, A185 are completed items (per repo) and specify if trial is retrospective or hypothetical."
+ },
+ {
   "id": "K232",
   "world": "hq",
   "priority": "P2",
@@ -1411,9 +1413,9 @@
   "title": "A392 follow-up: lesson note on 15 days of red Kalpa quality CI",
   "details": "Write a short plain-English note (under 300 words) for Akhil: what broke on main from 20 Nov to 5 Dec (missing test packages pypdf and numba, a checker regex, shellcheck warnings, spacing drift off the 4-point scale), why nobody noticed for 15 days, and 3 cheap ways to catch a red main run within a day using only free GitHub features. No new accounts or paid tools. Mark anything not in the read files as unverified.",
   "read": [
-    "00-hq/audit/2026-12-05-1245.md",
-    "00-hq/ROADMAP.md"
+   "00-hq/audit/2026-12-05-1245.md",
+   "00-hq/ROADMAP.md"
   ],
   "output": "00-hq/knowledge/K232.md"
-}
+ }
 ]

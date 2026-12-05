@@ -1,7 +1,7 @@
 ; Kalpa gold EA - DEMO account only, $10K (A376 rebuild, 5 Dec 2026). Not for a paid or real-money account.
 ; Runs one strategy: MSNR fresh_v long H12 (buy limits on the 12-hour chart), about 3 trades a month.
 ; Guard rails are the E8 challenge ones (daily stop, equity floor, news and spread gates).
-; Risk: the smallest order (0.01 lot) with a 12h stop of about $40 risks about $40, so 0.45% lets the EA place it.
+; Risk: always 0.01 lot. One trade risks its stop distance in dollars: about $20-$120 (0.2%-1.2% of $10K), median $74 in 2026.
 inp_Stage=1
 inp_Program=8
 inp_AccountSize=10000
@@ -14,9 +14,14 @@ inp_MetalLeverage=15
 inp_ProfitTarget=10850
 inp_EquityFloor=0
 inp_RiskPct=0.30
-inp_WeekendLossBudgetPct=1.5
+; A389: 1.5 made the Friday rule close every position held over a weekend once gold is above $4,000
+; (3.75% gap x price x 0.01 lot > $150). 2.5 lets one 0.01-lot trade stay open up to about $6,600, as in the backtest.
+inp_WeekendLossBudgetPct=2.5
 inp_DailyLossLimit=150
-inp_MixRiskPct=0.45
+; A389: 12h stops grew with gold (median $32 in 2025, $74 in 2026, up to $172). At 0.45 the EA skipped 64% of 2026 setups.
+; 0.80 with the lot capped at 0.01 takes every setup with a stop up to $120; the money at risk is the stop itself.
+inp_MixRiskPct=0.80
+inp_MixMaxLot=0.01
 ; A376 (5 Dec 2026): EA-order retest. Only MSNR fresh_v long H12 passed; every other strategy is off.
 inp_W_FreshLongH1=0.0
 inp_W_QmLongH1=0.0

@@ -51,6 +51,7 @@ input double   inp_W_QmShortH4       = 0.0;    // MSNR qm short H4 (off)
 input double   inp_W_FreshLongH12    = 1.0;    // MSNR fresh_v long H12 (A376: the one sleeve that passed the EA-order retest)
 input bool     inp_MixStreakSizing   = false;  // A376: 1.5x after a win / 0.75x after a loss (off: not part of the EA-order test)
 input double   inp_MixTargetR        = 2.0;    // A387: target of the limit-order strategies in R (2.0 = as tested since A376; 1.0 = more winners, less profit)
+input bool     inp_MixKeepSlow       = false;  // A389: true = 12h+ limit orders rest through rollover/news/spike gates (A376). Off: the live-matched backtests (A386, A388) cancel on every gate, and that tested better
 
 #define MIX_N 13
 #define MIX_FRESH 0
@@ -687,7 +688,7 @@ public:
       if(!gate)
       {
          if(why != m_gate_logged) { Logger.Info("MIX", "gate closed: " + why); m_gate_logged = why; }
-         m_keep_slow = !m_gate_hard;                          // A376: a 12h+ limit order rests through rollover, spread, news and spike gates (as tested)
+         m_keep_slow = inp_MixKeepSlow && !m_gate_hard;                          // A376: a 12h+ limit order rests through rollover, spread, news and spike gates (as tested)
          CancelPendings("gate:" + why);
       }
       else m_gate_logged = "";

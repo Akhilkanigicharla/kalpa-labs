@@ -251,7 +251,8 @@ def test_a376_slow_limit_orders_rest_through_soft_gates_only():
     assert 'why = "rollover"; }' in g and 'why = "spread"; }' in g and "m_gate_hard = hard;" in g
     c = body(m, "void CancelPendings(string why)", 900)
     assert "bool keep = m_keep_slow;" in c and "m_keep_slow = false;" in c and ">= 43200) continue;" in c
-    assert m.count("m_keep_slow = !m_gate_hard;") == 1               # only the gate path in OnTick may keep them
+    assert m.count("m_keep_slow = inp_MixKeepSlow && !m_gate_hard;") == 1   # only the gate path in OnTick may keep them
+    assert "input bool     inp_MixKeepSlow       = false;" in m          # A389: off by default, as in the live-matched backtests
 
 
 def test_e8_daily_profit_cap_closes_and_stops_for_day():
@@ -271,6 +272,17 @@ def test_a387_target_is_an_input_and_the_win54_preset_only_changes_the_target():
     base, win = kv("Demo_Rebuild_10K.set"), kv("Demo_Rebuild_10K_win54.set")
     assert win.pop("inp_MixTargetR") == "1.0" and win == base                         # nothing else differs
     assert "inp_MixTargetR" not in base and win["inp_W_FreshLongH12"] == "1.0" and win["inp_DryRun"] == "false"
+
+
+def test_a389_demo_presets_take_every_tested_setup_at_minimum_lot_and_hold_weekends():
+    presets = Path(__file__).resolve().parents[1] / "ea" / "phase5" / "presets"
+    for name in ("Demo_Rebuild_10K.set", "Demo_Rebuild_10K_win54.set"):
+        kv = dict(l.split("=", 1) for l in (presets / name).read_text().splitlines() if "=" in l and not l.startswith(";"))
+        risk, lot, wk = float(kv["inp_MixRiskPct"]), float(kv["inp_MixMaxLot"]), float(kv["inp_WeekendLossBudgetPct"])
+        assert lot == 0.01                                                  # never more than the smallest order
+        assert 1.5 * 10000 * risk / 100 >= 120                              # sizing rule accepts stops up to $120 (2026 median $74)
+        assert 10000 * wk / 100 > 0.0375 * 5500 * 0.01 * 100                # one 0.01-lot trade survives the Friday gap check up to $5,500 gold
+        assert float(kv["inp_FirmDailyLossPct"]) * 100 > 120                # a full stop-out stays inside the daily loss limit ($250)
 
 
 def _ea(rel):

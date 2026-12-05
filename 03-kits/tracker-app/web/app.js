@@ -179,8 +179,8 @@
   function today() {
     var d = day(), plan = KT.today(K(), S, d), c = KT.countdown(kit, d, S.target), out = h('div', {});
     out.appendChild(hero());
-    if (c && c.finalStretch && c.days > 0) out.appendChild(h('p', { class: 'stretch', role: 'note' }, [svg('alert'), h('span', { text: t('final', { n: c.days }) })]));
     var pl = KT.plan(K(), S, d);
+    if (c && c.finalStretch && c.days > 0 && !pl.unfit) out.appendChild(h('p', { class: 'stretch', role: 'note' }, [svg('alert'), h('span', { text: t('final', { n: c.days }) })]));
     if (kit.pick && !S.picked) out.appendChild(h('section', { class: 'card stack pick' }, [h('b', { text: t('pick_title') }), h('p', { class: 'muted', text: t('pick_prompt', { n: kit.papers.length }) }),
       h('button', { type: 'button', class: 'btn primary wide', text: t('pick_btn'), on: { click: papersDialog } })]));
     if (pl.unfit) out.appendChild(h('p', { class: 'stretch', role: 'note' }, [svg('alert'), h('span', { text: t('plan_unfit', { n: pl.perDay, x: pl.unfit, date: fmtDate(pl.date) }) })]));
@@ -199,16 +199,18 @@
       out.appendChild(h('div', { class: 'card empty' }, [svg('party'), h('b', { text: plan.finished ? t('finished') : t('all_done') }),
         h('p', { class: 'muted', text: plan.finished ? t('finished_sub') : t('all_done_sub') })]));
     }
+    var nNew = plan.tasks.filter(function (x) { return !x.done && x.kind === 'learn'; }).length, nRev = plan.left - nNew;
+    if (plan.left) out.appendChild(h('p', { class: 'muted coach', text: t(nNew && nRev ? 'coach' : nNew ? 'coach_new' : 'coach_rev', { a: nNew, b: nRev }) }));
     var list = h('ul', { class: 'tasks' });
     plan.tasks.forEach(function (x) {
-      var meta = [h('span', { class: 'tag' + (x.kind === 'revise' ? ' rev' : ''), text: x.kind === 'learn' ? (x.of > 1 ? t('tag_sit', { a: x.sit, b: x.of }) : t('tag_new')) : t('tag_rev', { a: x.step || '', b: (kit.plan.revision || []).length }) }),
+      var meta = [h('span', { class: 'tag' + (x.kind === 'revise' ? ' rev' : ''), text: x.kind === 'learn' ? (x.of > 1 ? t('tag_sit', { a: x.sit, b: x.of }) + ' · ' + roleName(KT.dayRoles(x.of)[Math.min(x.sit, x.of) - 1]) : t('tag_new')) : t('tag_rev', { a: x.step || '', b: (kit.plan.revision || []).length }) }),
         h('span', { text: x.topic.part ? partLabel(x.topic) : name(kit.subjects[x.topic.sub]) })];
       if (x.kind === 'revise' && x.done) meta[0].textContent = t('tag_rev', { a: KT.topicState(S, x.topic.id).r, b: kit.plan.revision.length });
       if (x.late > 0 && !x.done) meta.push(h('span', { class: 'late', text: t('tag_late', { n: x.late }) }));
       var b = h('button', { type: 'button', class: 'task' + (x.done ? ' done' : ''), 'aria-pressed': x.done ? 'true' : 'false',
         on: { click: function () { tap(x, b); } } }, [h('span', { class: 'tick' }, [svg('check')]), h('span', { class: 'tb' }, [h('span', { class: 'tn', text: name(x.topic) }), h('span', { class: 'tm' }, meta)])]);
       list.appendChild(h('li', { class: 'trow' }, [b, h('button', { type: 'button', class: 'icon-btn how', 'aria-label': t('g_btn') + ': ' + name(x.topic),
-        on: { click: function () { topicGuide(x.topic); } } }, [svg('book'), h('span', { text: t('g_short') })])]));
+        on: { click: function () { topicGuide(x.topic, x); } } }, [svg('book'), h('span', { text: t('g_short') })])]));
     });
     if (plan.tasks.length) out.appendChild(list);
     if (plan.later) out.appendChild(h('p', { class: 'muted small', text: t('later', { n: plan.later }) }));
@@ -273,23 +275,36 @@
     var p = paperOf(sub), pn = p ? p.en : '';
     return kit.res.read.filter(function (r) { return !r.p || (pn && (pn === r.p || pn.indexOf(r.p + ':') === 0)); });
   }
-  function topicGuide(tp) {
+  // What each day with a topic is for: the kit's Japanese and Chinese methods, worded for this exam (paper mode and negative marking come from the kit).
+  var ROLE_O = { one: 'm1_o', 'try': 'm1_o', aloud: 'm7_o', solve: 'm1_o', fix: 'm2_o', timed: 'm8_o', rev: 'm4_o' };
+  function roleName(r) { return r === 'fix' ? t('m2_n') : t('r_' + r + '_n'); }
+  function roleText(r) {
+    var x = kit.x || {};
+    return t('r_' + r + '_d', { exam: kit.short, start: t('timer_start'), neg: x.neg === 0 || x.neg === 1 ? t('m10_neg' + x.neg) : '',
+      mark: x.omr !== x.cbt ? t(x.omr ? 'm10_d_omr' : 'm10_d_cbt') : '' }).replace(/\s{2,}/g, ' ').trim();
+  }
+  function topicGuide(tp, task) {
     var sub = kit.subjects[tp.sub], p = paperOf(sub), n = kit.topics.filter(function (x) { return x.sub === tp.sub; }).length;
     var where = [p ? name(p) : '', name(sub)].filter(Boolean).join(' · ');
     var marks = sub.m ? t('g_marks', { m: sub.m, n: n }) : p && p.m ? t('g_marks_paper', { m: p.m }) : '';
     var yt = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(name(tp) + ' ' + kit.short);
-    var s1 = [h('b', { text: t('g1') }), h('p', { text: t('g1_body') }), ext(t('g_yt'), yt)];
-    readLinks(sub).forEach(function (r) { s1.push(ext(lt(r), r.u)); });
-    var s2 = [h('b', { text: t('g2') }), h('p', { text: t('g2_body') })];
-    kit.res.papers.slice(0, 2).forEach(function (r) { s2.push(ext(lt(r), r.u)); });
-    var s3 = [h('b', { text: t('g3') }), h('p', { text: t('g3_body') })];
+    var st = KT.topicState(S, tp.id), studied = st.s > 0 && !!st.d && !(task && task.kind === 'learn');
+    var q = studied ? 0 : task && task.of ? task.of : KT.isOpen(st) ? Math.max(st.q || 0, (st.k || 0) + 1) : KT.plan(K(), S, day()).depth;
+    var now = studied ? 0 : task && task.sit ? task.sit : (st.k || 0) + 1, roles = studied ? ['rev'] : KT.dayRoles(q);
+    var days = h('ol', { class: 'steps days' }, roles.map(function (r, i) {
+      var li = [h('b', {}, [roles.length > 1 ? t('r_day', { a: i + 1 }) + ' · ' : '', roleName(r), roles.length > 1 && i + 1 === now ? h('span', { class: 'now-tag', text: t('r_now') }) : null]),
+        h('span', { class: 'muted small', lang: 'en', text: t(ROLE_O[r]) }), h('p', { text: roleText(r) })];
+      if (r === 'try' || r === 'one') { li.push(ext(t('g_yt'), yt)); readLinks(sub).forEach(function (x) { li.push(ext(lt(x), x.u)); }); }
+      if (r === 'solve' || r === 'one' || r === 'timed' || r === 'rev') kit.res.papers.slice(0, 2).forEach(function (x) { li.push(ext(lt(x), x.u)); });
+      return h('li', { class: roles.length > 1 && i + 1 === now ? 'now' : '' }, li);
+    }));
     var mem = tp.mem ? h('section', { class: 'mem' }, [h('b', { text: t('mem_title') }), h('p', { text: name(tp.mem) })]) : null;
-    var st = KT.topicState(S, tp.id), q = KT.isOpen(st) ? Math.max(st.q || 0, (st.k || 0) + 1) : st.s === 0 ? KT.plan(K(), S, day()).depth : 1;
     var early = q > 1 ? h('section', { class: 'stack early' }, [h('p', { class: 'muted small', text: t('g_done_early_sub', { q: q }) }),
       h('button', { type: 'button', class: 'btn wide', text: t('g_done_early'), on: { click: function () { KT.learn(S, tp.id, day()); save(); dlg.close(); render(); toast(t('marked')); } } })]) : null;
     if (tp.part) where = partLabel(tp) + ' · ' + where;
-    openDialog(name(tp), [h('p', { class: 'muted small', text: where }), marks ? h('p', { class: 'marks num', text: marks }) : null, mem, early,
-      h('ol', { class: 'steps' }, [h('li', {}, s1), h('li', {}, s2), h('li', {}, s3)]), h('p', { class: 'muted small', text: t('g_wrong') })].filter(Boolean),
+    openDialog(name(tp), [h('p', { class: 'muted small', text: where }), marks ? h('p', { class: 'marks num', text: marks }) : null, mem,
+      h('h3', { class: 'days-h', text: q > 1 ? t('r_title', { q: q }) : studied ? roleName('rev') : t('r_title_1') }), days, early,
+      h('p', { class: 'muted small', text: t('g_wrong') }), studied ? null : h('p', { class: 'muted small', text: t('r_note') })].filter(Boolean),
       t('mis_add'), 'primary', function () { setTimeout(function () { mistakeForm(tp.id); }, 0); return true; }, null, t('close'));
     dlg.scrollTop = 0; if (dlg.firstChild) dlg.firstChild.scrollTop = 0;   // focus lands on Close at the bottom; show the topic and step 1 first
   }

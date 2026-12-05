@@ -106,6 +106,14 @@
     return out;
   }
   function perDay(kit, state, today) { return plan(kit, state, today).perDay; }
+  // What each day with a topic is for. The methods are the kit's 10 sourced ones (research/study-methods-japan-china);
+  // putting them in this order over the days is the kit's own plan: try real questions and learn (kakomon), say it and
+  // recall with the book closed (ondoku), solve past questions, work through the mistakes (cuotiben), one timed round (Kumon).
+  var ROLES = ['try', 'aloud', 'solve', 'fix', 'timed'];
+  function dayRoles(q) {
+    q = Number.isInteger(q) && q > 0 ? Math.min(q, DEPTH_MAX) : 1;
+    return q === 1 ? ['one'] : q === 2 ? ['try', 'solve'] : ROLES.slice(0, q);
+  }
   // Revisions shown in a day. Every studied topic comes back 4 times, so a student who studies 2 new topics a day owes
   // about 8 revisions a day; a flat cap of 5 made the pile grow for ever. The cap is 1.5 x what the pace creates
   // (room to catch up after a missed day), never under 5 and never over 20.
@@ -412,7 +420,7 @@
   }
 
   var KT = { MISTAKE_GAPS: MISTAKE_GAPS, MAX_MISTAKES: MAX_MISTAKES, checkMistake: checkMistake, addMistake: addMistake, mistakesDue: mistakesDue, mistakeCauses: mistakeCauses, retryMistake: retryMistake, mistakeCount: mistakeCount, weakestPaper: weakestPaper, STATUS: STATUS, REV_PER_DAY: REV_PER_DAY, MAX_IMPORT: MAX_IMPORT, iso: iso, isIso: isIso, addDays: addDays, daysBetween: daysBetween, fresh: fresh,
-    topicState: topicState, countdown: countdown, perDay: perDay, plan: plan, study: study, checkSkip: checkSkip, scope: scope, revCap: revCap, isOpen: isOpen, DEPTH_MAX: DEPTH_MAX, revisionsDue: revisionsDue, today: today, learn: learn, revise: revise,
+    topicState: topicState, countdown: countdown, perDay: perDay, plan: plan, study: study, dayRoles: dayRoles, checkSkip: checkSkip, scope: scope, revCap: revCap, isOpen: isOpen, DEPTH_MAX: DEPTH_MAX, revisionsDue: revisionsDue, today: today, learn: learn, revise: revise,
     undo: undo, setStatus: setStatus, streak: streak, subjects: subjects, mockRows: mockRows, checkMock: checkMock,
     importState: importState, exportState: exportState,
     TIMER_MIN: TIMER_MIN, timerLeft: timerLeft, logMinutes: logMinutes, stopTimer: stopTimer,

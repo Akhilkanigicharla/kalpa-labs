@@ -130,7 +130,8 @@ def test_labels_complete():
     L = json.loads((HERE / "web/labels.json").read_text(encoding="utf-8"))
     assert set(L) == {"en", "te", "hi"} and set(L["en"]) == set(L["te"]) == set(L["hi"])
     used = set(re.findall(r"\bt\('(\w+)'", (HERE / "web/app.js").read_text(encoding="utf-8")))
-    used = (used - {'st', 'load_'}) | {'st0', 'st1', 'st2', 'st3', 'load_light', 'load_normal', 'load_intense'}
+    used = (used - {'st', 'load_', 'r_', 'm10_neg'}) | {'st0', 'st1', 'st2', 'st3', 'load_light', 'load_normal', 'load_intense'}
+    used |= {f'r_{r}_{p}' for r in ('one', 'try', 'aloud', 'solve', 'timed', 'rev') for p in 'nd'} | {'r_fix_d'}   # t('r_' + role + '_n' / '_d'); the mistake day is named by m2_n
     used |= {f'm{i}_{p}' for i in range(1, 11) for p in 'nodw'} | {'m10_d_omr', 'm10_d_cbt', 'm10_neg0', 'm10_neg1'} | {f'mis_c{i}' for i in range(5)} | {f'mis_h{i}' for i in range(1, 5)}
     assert not [k for k in L['en'] if k.startswith('tip_')]      # t('st' + n), t('load_' + l), t('tip_' + n)
     assert used <= set(L["en"]), used - set(L["en"])
@@ -648,7 +649,9 @@ def test_topic_guide_then_mistake_comes_back_until_learnt(site, browser):
     start_en(pg, url)
     pg.locator(".how").first.click()
     d = pg.locator("#dlg[open]")
-    expect(d).to_contain_text("This paper: 150 marks"); expect(d).to_contain_text("3. Check yourself, then tick")
+    expect(d).to_contain_text("This paper: 150 marks"); expect(d).to_contain_text("How to study this topic")
+    expect(d).to_contain_text("This topic in one sitting"); expect(d).to_contain_text("Japan · 過去問 (kakomon)")   # the method and where it comes from
+    expect(d).to_contain_text("Try 3 real TGPSC Group 2 questions on this topic first.")                              # worded for this exam
     expect(d.get_by_text("This paper: 150 marks")).to_be_in_viewport()       # opens at the top, not scrolled to the buttons
     hrefs = [a.get_attribute("href") for a in d.locator("a").all()]
     assert hrefs[0].startswith("https://www.youtube.com/results?search_query=") and "TGPSC" in hrefs[0] and len(hrefs) >= 3
@@ -902,19 +905,31 @@ def test_plan_gives_a_topic_more_days_when_there_is_time(site, browser, scheme):
     expect(card).to_contain_text("Your plan"); expect(card).to_contain_text("2 new topics a day, plus revisions")
     expect(card).to_contain_text("expect about 8 short revisions a day")
     expect(card).to_contain_text("first round of every topic ends around 25 Jan 2027")   # 105 topics, 2 a day, from 4 Dec
-    expect(card).to_contain_text("No exam date yet"); no_sideways(pg)
+    expect(card).to_contain_text("Your exam date is not out yet"); no_sideways(pg)
     pg.locator("nav button").nth(0).click(); set_date(pg, "2027-04-03")         # 120 days: 106 study days x 2 for 105 topics = 2 days each
     first = pg.locator(".task").first
-    expect(first).to_contain_text("Day 1 of 2"); name = first.locator(".tn").inner_text()
+    expect(first).to_contain_text("Day 1 of 2 · Try first, then learn"); name = first.locator(".tn").inner_text()
+    expect(pg.locator(".coach")).to_have_text("Today: 2 topics. Small steps, every day.")
     first.click(); pg.wait_for_timeout(350)
     expect(pg.locator(".task.done")).to_have_count(1); expect(pg.locator(".task")).to_have_count(2)   # not replaced by a third topic
     pg.clock.set_fixed_time("2026-12-05T09:00:00"); pg.reload()
     first = pg.locator(".task").first
-    expect(first).to_contain_text("Day 2 of 2"); expect(first.locator(".tn")).to_have_text(name)
+    expect(first).to_contain_text("Day 2 of 2 · Solve real exam questions"); expect(first.locator(".tn")).to_have_text(name)
+    pg.locator(".how").first.click(); d = pg.locator("#dlg[open]")              # the help sheet shows both days, today marked
+    expect(d).to_contain_text("Your 2 days with this topic"); expect(d.locator(".days li")).to_have_count(2)
+    expect(d.locator(".days li.now")).to_contain_text("Day 2 · Solve real exam questions"); expect(d.locator(".days li.now .now-tag")).to_have_text("Today")
+    expect(d.locator(".days li.now")).to_contain_text("Solve 10 to 20 past UPSC Civil Services (IAS/IPS) questions on this topic.")
+    expect(d).to_contain_text("Spreading them over these days is our own plan, not a research result.")
+    assert pg.evaluate("document.querySelector('#dlg').scrollWidth") <= 391
+    pg.get_by_role("button", name="Close").click()
     expect(pg.locator(".task", has_text="Revise")).to_have_count(0)             # no revision while the topic is still open
     first.click(); pg.wait_for_timeout(350)
     pg.clock.set_fixed_time("2026-12-06T09:00:00"); pg.reload()
     expect(pg.locator(".task").first).to_contain_text("Revise · round 1 of 4"); expect(pg.locator(".task .tn").first).to_have_text(name)
+    expect(pg.locator(".coach")).to_contain_text("1 short revisions. Old ones first, then the new.")
+    pg.locator(".how").first.click(); d = pg.locator("#dlg[open]")              # a studied topic: how to revise it
+    expect(d).to_contain_text("Revision: old before new"); expect(d).to_contain_text("China · 温故而知新"); expect(d).to_contain_text("say the 5 points from memory")
+    pg.get_by_role("button", name="Close").click()
     other = pg.locator(".trow", has_text="Day 1 of 2").first                    # finished a topic sooner: one tap in its help sheet
     oname = other.locator(".tn").inner_text(); other.locator(".how").click()
     btn = pg.get_by_role("button", name="I have finished this topic")

@@ -507,3 +507,12 @@ test('my papers: an unticked paper leaves the plan, today and progress; nothing 
   exp.skip = [0, 1, 2, '<script>']; exp.skipSub = { evil: 1 }; assert.deepEqual(KT.importState(JSON.stringify(exp), k).state.skip, []);
   assert.deepEqual(KT.importState(JSON.stringify(exp), k).state.skipSub, []);
 });
+
+test('day roles: every day with a topic has a job, in the same order, for 1 to 5 days and for junk', () => {
+  assert.deepEqual(KT.dayRoles(1), ['one']);
+  assert.deepEqual(KT.dayRoles(2), ['try', 'solve']);
+  assert.deepEqual(KT.dayRoles(3), ['try', 'aloud', 'solve']);
+  assert.deepEqual(KT.dayRoles(4), ['try', 'aloud', 'solve', 'fix']);
+  assert.deepEqual(KT.dayRoles(5), ['try', 'aloud', 'solve', 'fix', 'timed']);
+  for (const bad of [0, -3, 99, 2.5, '3', null, undefined, {}]) assert.equal(KT.dayRoles(bad).length, bad === 99 ? 5 : 1, String(bad));
+});

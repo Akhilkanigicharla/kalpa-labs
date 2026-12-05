@@ -272,4 +272,9 @@ input[type=date],input[type=time]{min-height:52px}
 .pk:first-child{border-top:0}
 .pks{padding-left:36px}
 .subj-off{margin:8px 4px}
+.days li{padding:12px 14px;border-radius:var(--r-m);background:var(--panel);box-shadow:0 0 0 1px var(--rule)}
+.days li.now{box-shadow:0 0 0 2px var(--accent)}
+.now-tag{margin-left:8px;padding:2px 8px;border-radius:999px;background:var(--accent);color:var(--accent-fg);font-size:12px;font-weight:700;vertical-align:middle}
+.days-h{margin:6px 0 0;font-size:17px}
+.coach{margin:2px 2px 10px}
 

@@ -58,3 +58,11 @@ Found while looking at the screens:
 Not taken:
 - "Do not split, give a long line more days instead": the student would still face a 1,400-character task and a useless video search. Parts stay.
 - **Open point before the first sale:** part ids come from the text of the cut. Changing the cutter later would orphan saved ticks for split lines. No customer has the app yet; freeze the ids (a checked-in id list + test) before the tracker is sold.
+
+## Second pass, same day (Akhil: "not friendly", "psychology of Japanese", "content with detailing")
+The first build counted days but did not say what to do on them, and it spoke like a machine. Changed:
+- **Every day with a topic has a job, taken from the kit's 10 sourced methods** (`research/study-methods-japan-china-2026-12-05.md`): Day 1 try real questions, then learn (過去問 kakomon); Day 2 say it aloud, then recall with the book closed (音読 ondoku); Day 3 solve past questions; Day 4 mistake notebook (错题本 cuotiben); Day 5 one timed round (公文 Kumon, plus point-and-say for OMR or CBT). One-day topics get all of it in one sitting; a studied topic shows how to revise (温故而知新). Text is worded for the exam: its name, negative marking, OMR or computer.
+- The task says the job ("Day 2 of 4 · Say it, then close the book"); the topic's help sheet lists all its days with today marked, the method's home and name, and the free links on the day they are used.
+- **Honest label in the app:** each method has a checked source; spreading them over the days is our own plan, not a research result.
+- **Friendlier words** in English, Telugu and Hindi: a short line for the day ("Today: 2 topics and 3 short revisions. Old ones first, then the new. Small steps, every day."), good news when there is time, "do not panic" with clear choices when there is not, and one warning at a time on Today.
+- **Still missing, said plainly:** "How to remember it" notes exist for TGPSC Group 2 (106) and Group 3 (70) only. The other kits show the method for each day but no topic-by-topic memory note yet.

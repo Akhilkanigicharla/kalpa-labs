@@ -23,3 +23,6 @@ Akhil, 5 Dec 2026: "Combine all the best ... profit in all the time zones and bu
 In-sample warning, said now: the session split and the news drift were both found in this data today; a pass here is weaker evidence than its numbers look.
 
 Research only, not investment advice.
+
+### Added after the first run, before its own result (trial 429): the version the EA can run exactly
+The first run's session brain meets the rule. Building it showed one part the EA cannot do as tested: the 12h strategy uses resting limit orders that wait up to 10 days, and "entered in Asia or London" was measured at the fill, so the EA would have to pull and restore those orders at every session change. **Variant to build**: Donchian H4 entries in Asia and London only (a market order, so the session is known when it is sent); the 12h buy in all sessions as it runs today; news drift in New York at full risk. Same test, same more-money rule. If this variant does not meet the rule, nothing is built and brain v3 stays.

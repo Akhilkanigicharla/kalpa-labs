@@ -11,6 +11,26 @@
   var frag = /(?:^|[#&])key=([a-f0-9-]{36})/i.exec(location.hash);
   if (frag) { store.set(frag[1]); history.replaceState(null, "", location.pathname + location.search); }
 
+  // Unread (A286): per phone, the time of the newest customer message you have seen in each chat. Only chats that are with
+  // you (status human) or that nobody has answered yet count, so bot-handled chats don't nag. Demo keeps it in memory.
+  var SEEN_KEY = "botbhai.inbox.seen", demoSeen = {};
+  var seen = {
+    all: function () { if (DEMO) return demoSeen; try { var o = JSON.parse(localStorage.getItem(SEEN_KEY) || "{}"); return o && typeof o === "object" ? o : {}; } catch (e) { return {}; } },
+    mark: function (contact, at) {
+      if (!contact || !at) return; var o = seen.all(); if (o[contact] && new Date(o[contact]) >= new Date(at)) return;
+      o[contact] = at; var ks = Object.keys(o); if (ks.length > 300) ks.sort(function (a, b) { return String(o[a]).localeCompare(String(o[b])); }).slice(0, ks.length - 300).forEach(function (k) { delete o[k]; });
+      if (DEMO) { demoSeen = o; return; } try { localStorage.setItem(SEEN_KEY, JSON.stringify(o)); } catch (e) {}
+    },
+  };
+  function isUnread(c) {
+    if (!c || !c.last_inbound_at || isNaN(new Date(c.last_inbound_at))) return false;
+    if (!(c.status === "human" || (c.last && c.last.direction === "in"))) return false;
+    var at = seen.all()[c.contact]; return !at || new Date(c.last_inbound_at) > new Date(at);
+  }
+  function badge(n) {  // home-screen icon badge where the phone supports it (Badging API); silent elsewhere
+    try { if (n && navigator.setAppBadge) navigator.setAppBadge(n).catch(function () {}); else if (navigator.clearAppBadge) navigator.clearAppBadge().catch(function () {}); } catch (e) {}
+  }
+
   var S = { key: store.get(), filter: "human", list: [], open: null, thread: null, client: null, timer: null, busy: false };
 
   // ---------- helpers
@@ -54,10 +74,13 @@
     }).catch(function () { toast("You're offline. Retrying soon."); });
   }
   function openChat(contact, quiet) {
-    S.open = contact; $("split").classList.add("open"); renderList();
+    S.open = contact; $("split").classList.add("open");
+    S.list.forEach(function (c) { if (c.contact === contact) seen.mark(contact, c.last_inbound_at); });
+    renderHead(); renderList();
     return call("GET", null, { contact: contact }).then(function (r) {
       if (r.status !== 200) { if (!quiet) toast("Couldn't open that chat."); return; }
       S.thread = r.data; renderThread(quiet);
+      if (S.thread.conversation && S.thread.conversation.last_inbound_at) { seen.mark(contact, S.thread.conversation.last_inbound_at); renderHead(); renderList(); }
     });
   }
   function act(action, extra) {
@@ -80,7 +103,9 @@
     var counts = $("counts"); counts.textContent = "";
     counts.appendChild(el("span", { class: "count" }, [el("b", { text: String(n.human) }), " need you"]));
     counts.appendChild(el("span", { class: "count" }, [el("b", { text: String(n.bot) }), " with bot"]));
-    document.title = (n.human ? "(" + n.human + ") " : "") + "BotBhai Inbox";
+    var u = S.list.filter(isUnread).length;
+    if (u) counts.appendChild(el("span", { class: "count new" }, [el("b", { text: String(u) }), " new"]));
+    document.title = (u ? "(" + u + ") " : n.human ? "(" + n.human + ") " : "") + "BotBhai Inbox"; badge(u);
   }
   function renderList() {
     var ul = $("convos"); ul.textContent = ""; ul.removeAttribute("aria-busy");
@@ -88,9 +113,10 @@
     if (!rows.length) { ul.appendChild(el("li", { class: "empty", text: S.filter === "human" ? "Nobody is waiting for you. The bot has it." : "No chats here yet." })); return; }
     rows.forEach(function (c) {
       var prev = c.last ? (c.last.author === "staff" ? "You: " : c.last.author === "ai" ? "AI: " : c.last.author === "bot" ? "Bot: " : "") + c.last.body : "";
-      ul.appendChild(el("li", null, [el("button", { class: "convo", "aria-current": String(S.open === c.contact), onclick: function () { openChat(c.contact); } }, [
+      var unread = isUnread(c);
+      ul.appendChild(el("li", null, [el("button", { class: "convo" + (unread ? " unread" : ""), "aria-current": String(S.open === c.contact), onclick: function () { openChat(c.contact); } }, [
         el("span", { class: "av", "aria-hidden": "true", text: initial(c) }),
-        el("span", { style: "min-width:0" }, [el("span", { class: "who" }, [el("b", { text: label(c) }), c.assigned_to ? el("span", { class: "tag", text: "· " + c.assigned_to }) : null]), el("span", { class: "prev", text: prev })]),
+        el("span", { style: "min-width:0" }, [el("span", { class: "who" }, [unread ? el("span", { class: "dot", role: "img", "aria-label": "New message" }) : null, el("b", { text: label(c) }), c.assigned_to ? el("span", { class: "tag", text: "· " + c.assigned_to }) : null]), el("span", { class: "prev", text: prev })]),
         el("span", { class: "side" }, [el("time", { text: when(c.last ? c.last.created_at : c.updated_at) }), el("span", { class: "pill " + c.status, text: STATUS[c.status] })]),
       ])]));
     });
@@ -212,7 +238,7 @@
       var last = d.msgs[d.msgs.length - 1];
       return { contact: d.contact, name: d.name, status: d.status === "human" && new Date(d.human_until) < new Date() ? "bot" : d.status, human_until: d.human_until || null,
         assigned_to: d.assigned_to || null, notes: d.notes || "", opted_out: false, channel: d.contact.indexOf("web:") === 0 ? "web" : "whatsapp",
-        window_open: Date.now() - new Date(d.last_inbound_at).getTime() < 864e5, updated_at: m(last[3]),
+        window_open: Date.now() - new Date(d.last_inbound_at).getTime() < 864e5, last_inbound_at: d.last_inbound_at, updated_at: m(last[3]),
         last: { direction: last[0], author: last[1], body: last[2], created_at: m(last[3]) } };
     }
     var rank = { human: 0, bot: 1, resolved: 2 };
@@ -236,6 +262,10 @@
     return { call: call };
   })();
 
+  // Installable phone app (A286): the service worker keeps the shell for offline opening; https (or localhost) only.
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+    navigator.serviceWorker.register("inbox-sw.js", { scope: "inbox.html" }).catch(function () {});
+  }
   if (DEMO) start(); else if (S.key) start(); else showSignin();
   if (DEMO && params.get("open")) openChat(params.get("open"));
 })();

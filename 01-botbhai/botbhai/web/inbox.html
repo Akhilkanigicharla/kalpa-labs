@@ -6,6 +6,10 @@
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <title>BotBhai Inbox</title>
+<link rel="manifest" href="inbox.webmanifest">
+<meta name="theme-color" content="#1D3A25">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Inbox">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Anek+Latin:wght@400;500;600;700&family=Anek+Telugu:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -88,6 +92,11 @@ h1{font-family:var(--f-display);font-weight:400;font-size:clamp(26px,6vw,36px);l
 .pill.human{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
 .pill.bot{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
 .pill.resolved{background:var(--soft);color:var(--muted)}
+/* unread (A286): new customer message since you last opened the chat on this phone */
+.convo.unread .who b{font-weight:700}
+.convo.unread .prev{color:var(--fg)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--gold);flex:none;align-self:center}
+.count.new b{color:var(--flame)}
 .tag{font:600 11px var(--f-mono);color:var(--muted)}
 .empty{padding:28px 16px;text-align:center;color:var(--muted)}
 /* thread */

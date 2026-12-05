@@ -29,7 +29,7 @@ Test suite: `bash 01-botbhai/botbhai/tools/test-all.sh` (all green on 14 Nov 202
 | Owner alerts, 9:30 AM daily list, close-the-day (P1-M2-04) | built | `core/functions/dayclose.js`, `agents.test.js` |
 | Slot engine phase 1 + 2 (hours, holidays, durations, stylist capacity) | built | `core/slots.js`, `slots.test.js`, `slots.fuzz.test.js` |
 | Shared inbox phase 1 + assignment and notes | built | `web/inbox.html`, `core/functions/inbox.js` |
-| Inbox phase 2 rest: phone PWA install, unread badge (P1-M2-05) | missing | no manifest / unread count; A286 |
+| Inbox phase 2 rest: phone PWA install, unread badge (P1-M2-05) | built | `web/inbox.webmanifest`, `web/inbox-sw.js` (offline shell, API never cached), icons, unread dots + "new" count + home-screen badge; `tools/test_inbox_pwa.py`; A286 |
 | Owner dashboard + Excel/CSV export | built | `web/dashboard.html`, `web/dashboard.js` |
 | Manual billing: invoice + UPI QR + paid flag | built | `core/billing.js`, `billing.test.js`, Postgres invoice test |
 | Message cost meter in the owner report (P1-M2-03) | missing | no per-template cost tracking; A287 |
@@ -44,7 +44,7 @@ Test suite: `bash 01-botbhai/botbhai/tools/test-all.sh` (all green on 14 Nov 202
 | Meta ads bot (Pro) | built | `core/functions/adsbot.js`, `agents.test.js` |
 | SEO mini-site per client | built | `seo/seo_bot.py`, 20 SEO checks per setup in `test-all.sh` |
 | Voice: web (Standard), phone receptionist (Pro) | built in code, phone unproven | `voice/agent.py`, `voice/test_turns.py`; phone needs a client-paid number (P1-M3-07) |
-| Starter tier: chat link + QR poster + quick replies | partial | QR in `core/billing.js`, counter poster not built; A286 |
+| Starter tier: chat link + QR poster + quick replies | built (poster) | A4 counter poster `core/poster.js` (wa.me QR, 5 languages), sample `design/poster-sample.pdf`; quick replies as before; A286 |
 | BotBhai's own lead finder | built | `leadfinder/`, `leadfinder.yml` |
 
 **Status: 4 rows missing, 2 partial → A87 stays `[~]` until A284–A288 are done.**

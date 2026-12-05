@@ -50,7 +50,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py botbhai --md`; the rest
 | Input caps: 01-botbhai/botbhai/core/functions/morning.js | PASS | no input length cap |
 | Pagination + Limits (every list read has limit= or pages) | PASS | no unbounded list reads |
 | Failover (AI calls fall back to another model or a fixed reply) | PASS | 1 file(s) call AI, all with fallback |
-| Graceful Degradation (browser fetch failures are caught) | PASS | 4 file(s) call the server, all catch errors |
+| Graceful Degradation (browser fetch failures are caught) | PASS | 5 file(s) call the server, all catch errors |
 | Performance Budgets (page + JS < 250 KB) | PASS | booking-figure.html: 126 KB |
 
 ## All 113 items (fill: done / not relevant + why / missing + roadmap id)

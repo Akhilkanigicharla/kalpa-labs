@@ -841,5 +841,16 @@
   "context_chars": 6000,
   "title": "A313 prep: load + pen test plan draft for BotBhai preview deploy",
   "details": "Read 00-hq/design/ENGINEERING-CHECKS.md rows 64 and 107. Draft a one-page test plan: 50 parallel chat users, signed fake webhooks, OWASP ZAP baseline scan, on a preview deploy only (never production). List steps, pass rules (0 high findings unfixed), and what to save in design/. No real customer data."
+ },
+ {
+  "id": "K231",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Kavi",
+  "status": "todo",
+  "created": "2026-12-05T12:20:00Z",
+  "context_chars": 6000,
+  "title": "A288 prep: does A310's nightly backup already cover A288? gap list",
+  "details": "Read 00-hq/backups/ (README and workflow) built for A310 and the A288 line in 00-hq/ROADMAP.md (nightly encrypted Supabase backup + restore drill for BotBhai). List in a table which A288 parts A310 already does, which are missing, and the smallest change for each gap. Cite file paths. No secrets, no real data."
  }
 ]

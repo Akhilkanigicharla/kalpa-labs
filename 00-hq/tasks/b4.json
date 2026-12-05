@@ -365,9 +365,9 @@
   "priority": "P2",
   "created": "2026-12-03T14:50:00Z",
   "output": "00-hq/knowledge/K209.md",
-  "updated": "2026-12-05T10:01:57Z",
-  "tries": 1,
-  "vigil_notes": "FIX:\n- Row 11 (fazier.com) and Row 12 (tinylaunch.io) are invented sites; remove them to avoid hallucinated facts.\n- Specific character limits (e.g., \"max 500 chars\", \"≤ 200 chars\") and specific field lists for external sites are not in the repo files; mark these details as UNVERIFIED or remove specific numbers.\n- Claims about specific submission rules (e.g., \"Must be a *new* product\", \"no duplicate posts\") for external sites are not in the repo files; mark as UNVERIFIED.\n- The draft claims fields are \"shown on the public submission page\" which implies verification not present in the provided repo files; clarify these are general assumptions or mark UNVERIFIED.\n- Ensure the \"1-sentence listing text\" column explicitly states it is UNVERIFIED because `04-extensions/store/listing.md` is not in the provided repo files."
+  "updated": "2026-12-05T10:24:34Z",
+  "tries": 2,
+  "vigil_notes": "FIX:\n- Remove rows 7-12; only 5 items allowed per list.\n- Mark specific URLs (e.g., /submit, /add) as UNVERIFIED if not in repo files.\n- Mark \"Free listing\" status as UNVERIFIED for all sites (not in repo).\n- Mark \"Self-promotion/queue rules\" as UNVERIFIED (not in repo).\n- Mark \"Listing-form fields\" as UNVERIFIED (not in repo)."
  },
  {
   "id": "K222",
@@ -385,7 +385,8 @@
   "priority": "P2",
   "created": "2026-12-05T00:00:00Z",
   "output": "00-hq/knowledge/K222.md",
-  "tries": 0,
-  "updated": "2026-12-05T00:00:00Z"
+  "tries": 1,
+  "updated": "2026-12-05T10:25:51Z",
+  "vigil_notes": "FIX: incomplete, 0 of 9 required items. Write all 9, numbered 1 to 9."
  }
 ]

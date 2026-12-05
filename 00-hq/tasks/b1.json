@@ -865,7 +865,7 @@
   "world": "b1",
   "priority": "P2",
   "owner": "Quill",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-05T13:30:00Z",
   "context_chars": 6000,
   "title": "A155 prep: opt-in growth agents for gyms, salons, real estate (lead follow-up, referral, review request, owner-approved posts)",
@@ -876,8 +876,7 @@
   "min_items": 8,
   "output": "00-hq/knowledge/K233.md",
   "details": "Roadmap A155. Numbered rows 1-8, one per agent job (ads lead follow-up, referral ask, review request, win-back, appointment no-show, post draft for owner OK, offer reminder, owner inbox summary). Each row: trigger, message sent (opt-in WhatsApp template category: utility or marketing), who approves, which business type it suits, and the rule it must respect (WhatsApp Business opt-in policy, TRAI: no unsolicited calls/SMS, DPDP consent). Name 2 open-source projects (licence MIT/Apache only, with repo URL) whose owner-inbox design is worth copying, e.g. Chatwoot (check its licence; do not copy if not MIT). Write 'unverified' for any fact without a source URL.",
-  "updated": "2026-12-05T14:09:04Z",
-  "tries": 2,
-  "vigil_notes": "FIX: incomplete, 0 of 8 required items. Write all 8, numbered 1 to 8."
+  "updated": "2026-12-05T14:09:28Z",
+  "tries": 2
  }
 ]

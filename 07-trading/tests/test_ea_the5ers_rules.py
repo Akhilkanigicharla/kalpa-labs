@@ -154,9 +154,9 @@ def test_13_dry_run_stops_mix_orders():
     act = m[m.index("void Act(int i, datetime bar)"):m.index("void Housekeep()")]
     for marker in ["m_trade.Buy(", "SendLimit("]:
         assert act.index("if(Config.DryRun)") < act.index(marker)
-    assert act.count("if(Config.DryRun)") == 3                       # A402: Donchian, EMA9 and limit paths each stop before sending
+    assert act.count("if(Config.DryRun)") == 4                       # A402/A419: Donchian, news, EMA9 and limit paths each stop before sending
     sends = [x.start() for x in re.finditer(r"m_trade\.Buy\(|SendLimit\(", act)]; guards = [x.start() for x in re.finditer(r"if\(Config\.DryRun\)", act)]
-    assert len(sends) == 3 and all(g < s_ for g, s_ in zip(guards, sends)) and all(s_ < g for s_, g in zip(sends, guards[1:]))
+    assert len(sends) == 4 and all(g < s_ for g, s_ in zip(guards, sends)) and all(s_ < g for s_, g in zip(sends, guards[1:]))
 
 
 def test_14_profitable_days_official_formula():
@@ -236,7 +236,7 @@ def test_strategy_weights_a376_ea_order_rebuild():
     for k, v in want.items():
         assert re.search(r"input double\s+inp_W_%s\s*=\s*%s;" % (k, re.escape(v)), m), k
         assert "inp_W_%s);" % k in m, k                                  # wired into Def()
-    assert "#define MIX_N 22" in m and 'Def(12, "MSNR fresh_v long H12", PERIOD_H12, MIX_FRESH, 1, 10, 20,' in m
+    assert "#define MIX_N 23" in m and 'Def(12, "MSNR fresh_v long H12", PERIOD_H12, MIX_FRESH, 1, 10, 20,' in m
     assert "m_s[i].weight" in body(m, "double Lot(int i", 600)
     assert "if(m_s[i].weight <= 0) continue;" in m
     assert re.search(r"input bool\s+inp_MixStreakSizing\s*=\s*false;", m) and "!inp_MixStreakSizing ? 1.0 :" in m

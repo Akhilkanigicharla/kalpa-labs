@@ -59,9 +59,9 @@ def test_mql_source_has_the_same_loops():
 
 
 def test_wiring_off_by_default_market_order_no_target_channel_exit():
-    assert "#define MIX_N 22" in MIX and "#define MIX_DONCH 3" in MIX and "input double   inp_W_DonchH4         = 0.0;" in MIX
+    assert "#define MIX_N 23" in MIX and "#define MIX_DONCH 3" in MIX and "input double   inp_W_DonchH4         = 0.0;" in MIX
     assert re.search(r'Def\(21, "Donchian H4",\s*PERIOD_H4,\s*MIX_DONCH,\s*0,\s*1, 20000, inp_W_DonchH4\);', MIX)
-    act = MIX[MIX.index("void Act(int i, datetime bar)"):MIX.index("void Housekeep()")]; d = act[act.index("if(m_s[i].kind == MIX_DONCH)"):act.index("if(m_s[i].kind == MIX_EMA9)")]
+    act = MIX[MIX.index("void Act(int i, datetime bar)"):MIX.index("void Housekeep()")]; d = act[act.index("if(m_s[i].kind == MIX_DONCH)"):act.index("if(m_s[i].kind == MIX_NEWS)")]
     for piece in ("> 300) return;", "DonchSignal(b, dside, ddist)", "Lot(i, ddist, dr_usd)", "RoomFor(dr_usd)", "OrderAllowed(dside, dlot, den, why)", "if(Config.DryRun)",
                   "m_trade.Buy(dlot, EA_SYMBOL, 0, NormalizeDouble(dst, _Digits), 0, dcm)", "m_trade.Sell(dlot, EA_SYMBOL, 0, NormalizeDouble(dst, _Digits), 0, dcm)"):
         assert piece in d, piece

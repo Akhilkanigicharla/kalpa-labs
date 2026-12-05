@@ -1,9 +1,9 @@
-; Kalpa gold EA - quant brain v3 on E8 Markets "E8 Pro" $10K rules (A414, 5 Dec 2026). LOG-ONLY: sends no orders until the line inp_DryRun is changed.
+; Kalpa gold EA - session brain on E8 Markets "E8 Pro" $10K rules (A419, 5 Dec 2026). LOG-ONLY: sends no orders until the line inp_DryRun is changed.
 ; Guard rails are E8_Pro_10K_challenge.set unchanged: risk 0.30% a trade, EA day stop 1.5%, day profit cap 2%, closed-loss cap $150, firm limits 2.5% a day and 8% total.
-; Bot: brain v3 = MSNR fresh_v long H12 (2R target) + Donchian 20/10 trend breakout H4. Backtest 2009-2026: 1,351 trades, +0.143R a trade, 15 of 18 years up.
-; E8 replay, 186 challenges started monthly 2010-2025: at 0.30% risk 175 passed, 0 failed, 11 idle, median 2.8 years; at 0.50% risk 179 of 186 passed, 5 failed, median 1.6 years.
+; Bot: session brain = Donchian H4 in Asia + London, MSNR fresh_v long H12 (2R) in all sessions, news drift in New York. Backtest 2009-2026: 1,240 trades, +13.2R a year, worst drop 16.6R.
+; E8 replay, 186 challenges started monthly 2010-2025: at 0.30% risk 181 passed, 0 failed, 5 idle, median 1.9 years; at 0.50% risk 185 of 186 passed, 0 failed, median 1.0 year.
 ; Gate for real orders: compile PASS, replay PASS, average R above zero PASS, two demo weeks matching the simulator NOT DONE. Until then inp_DryRun=true: it logs every order it would send.
-; To arm it, change inp_DryRun to false. That is Akhil's decision and his line to change. The replay is a ceiling (strategies chosen on this data), not a promise. Not investment advice.
+; To arm it, change inp_DryRun to false. That is Akhil's decision and his line to change. The replay is a ceiling (session split and news drift were found in this data), not a promise. Not investment advice.
 inp_Stage=1
 inp_Program=8
 inp_AccountSize=10000
@@ -38,6 +38,8 @@ inp_W_QmShortH4=0.0
 inp_W_FreshLongH12=1.0
 ; A402: Donchian H4 trend breakout on; brain v3 has no picking filter and uses the 12h strategy's 2R target
 inp_W_DonchH4=1.0
+inp_DonchLastEntryHour=15
+inp_W_NewsDrift=1.0
 inp_MixTargetR=2.0
 inp_BrainMin=0.0
 inp_MixStreakSizing=false

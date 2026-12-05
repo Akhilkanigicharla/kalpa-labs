@@ -817,3 +817,10 @@ def test_mistake_reason_is_kept_and_summed_up(site, browser):
     expect(pg.locator(".mis-row").first).to_contain_text("I misread the question")
     pg.reload(); pg.locator("nav button").nth(2).click(); expect(pg.locator(".cause")).to_be_visible(); no_sideways(pg)
     assert not pg.errors; ctx.close()
+
+
+def test_paper_with_either_or_sections_shows_its_own_total(site):
+    out, _ = site                                   # TG TET Paper II: 90 common + option (a) 60 or option (b) 60 = 150, not 210
+    k = json.loads((out / "tg-tet" / "kit.json").read_text(encoding="utf-8"))
+    assert [p["m"] for p in k["papers"]] == [150, 150] and k["x"] == {"omr": False, "cbt": True, "neg": 0}
+

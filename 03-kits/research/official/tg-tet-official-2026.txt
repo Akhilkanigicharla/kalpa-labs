@@ -1,0 +1,836 @@
+Source: Government of Telangana, School Education Department, TGTET Cell (O/o the Director, SCERT): Telangana Teacher Eligibility Test TGTET-January-2027.
+Document 1 (scheme): "TGTET-January-2027 Information Bulletin" (16 pages), paragraphs 5, 8 and 9. URL: https://tgtet.aptonline.in/Documents/TGTET-Janury-2027-Information%20Bulletin.pdf  PDF sha256: 8981d8392582b532ecdf8208e7102e55a1bdb5eb89e3f94ff4630c96343fc9d9
+Document 2 (syllabus): "TGTET-January-2027 PAPER I SYLLABUS (Telugu)" (5 pages), file TGTET-January-2027_PAPER_I_SYLLABUS_Telugu.pdf, row 1 "Paper-I (Telugu)" of https://tgtet.aptonline.in/UI/HomePage/Syllabus.aspx (a Download button, no direct link). PDF sha256: 9922e2448af3287ded58038f2a7edb8dbb641e822ef24a67e000b26a61adf5bd
+Document 3 (syllabus): "TGTET-January-2027 PAPER II SYLLABUS (Telugu)" (8 pages), file TGTET-January-2027_PAPER_II_SYLLABUS_Telugu.pdf, row 9 "Paper-II (Telugu)" of the same page. PDF sha256: 882d33efcdeba799d767ea9f45eb48fcbbf467f729d6647cec158f5c5f0ebae3
+Notification these belong to: Rc.No. 555/TGTET-January-2027/2026, Dt.13.11.2026, "TGTET-January-2027 - Notification for Online Applications" (4 pages). URL: https://tgtet.aptonline.in/Documents/TGTET-Janury-2027-Notificaiton.pdf  PDF sha256: 79e7d38042c94145ade216984d73693f3b0f02dfc5887ccef4fd83e065977992
+Papers and classes: notification para 4 says candidates who intend to be teachers for classes I to V appear for Paper-I and for classes VI to VIII for Paper-II.
+Downloaded 2026-12-05 from tgtet.aptonline.in (TG-TET January 2027 > Notification / Information Bulletin / Syllabus). The notification and bulletin name https://schooledu.telangana.gov.in as the website; that address did not open from the build machine on 2026-12-05.
+Negative marking and mode: all four texts were searched for "negative", "wrong answer", "deduct", "0.25", "OMR", "Computer Based". The bulletin (para 8) says "There will be no negative marking."; the notification and bulletin say the test is "conducted Online as Computer Based Test (CBT)"; OMR is not mentioned anywhere; the two syllabus PDFs say nothing about negative marking or mode.
+The site gives one syllabus PDF per Language-I medium (Paper I: Telugu, Hindi, Kannada, Marathi, Tamil, Gujarathi, Bengali, Urdu; Paper II: Telugu, Sanskrit, Hindi, Kannada, Marathi, Tamil, Urdu). All 15 were downloaded and compared: outside the Language-I part their text is word for word the same. Only the Telugu ones are kept here.
+Telugu script: pdftotext drops parts of joined Telugu letters in the Language-I part (for example the PDF page shows "సంస్కృతి", the text below has "సంసకృతి"). The kit's Language-I topics were read from the PDF pages rendered as images, not from this broken text.
+Text below is pdftotext -layout output of those parts, unedited except for trailing spaces and blank lines.
+
+===== DOCUMENT 1: INFORMATION BULLETIN, paragraphs 5, 8 and 9 =====
+
+5.      SCHEDULE OF EXAMINATION
+
+        TGTET-January-2027 shall be conducted Online as Computer Based Test (CBT) on the
+        dates as given below in Two sessions per day.
+
+     Dates of Exam              Morning Session Timings            Afternoon Session Timings
+     Between 03.01.2027         09.00 AM to 11.30 AM               2.00 PM to 4.30 PM
+     and 15.01.2027             (2 Hours 30 Minutes)               (2 Hours 30 Minutes)
+
+Paper-wise detailed schedule shall be notified later.
+
+8.     STRUCTURE AND CONTENT OF TGTET:
+
+       The structure and content of the TGTET is given in the following paragraphs. All
+       questions will be Multiple Choice Questions (MCQs), each carrying one mark, with
+       four alternatives out of which one answer will be correct. There will be no negative
+       marking.
+
+(a)    Paper- I: No. of Multiple-Choice Questions (MCQs) – 150
+
+       Duration of Examination: 2 hours and 30 minutes
+
+       Structure and Content (All Compulsory)
+
+               S.                Subject             No. of MCQs          Marks
+               No.
+                      Child Development and
+                i     Pedagogy                          30 MCQs          30 Marks
+                 ii   Language I                        30 MCQs          30 Marks
+                iii   Language II (English)             30 MCQs          30 Marks
+                iv    Mathematics                       30 MCQs          30 Marks
+                V     Environmental Studies             30 MCQs          30 Marks
+                                    Total              150 MCQs         150 Marks
+
+Note (1):   The test items on Child Development & Pedagogy will focus on Educational
+            Psychology of teaching and learning relevant to the primary level.
+
+Note (2):   How to choose language – I of TGTET Paper-I: The following 8 languages are
+            offered under first Language in schools under State Syllabus viz., Telugu, Urdu,
+            Hindi, Bengali, Kannada, Marati, Tamil and Gujarati. A Candidate has to choose
+
+                                              6
+
+             one of these 8 languages under Language-I of TGTET and those candidates
+             should have compulsorily studied that language either as medium of study or as
+             first language at least up to Class X. The candidates who studied CBSE/ICSE
+             curriculum can choose the language which they have studied up to Class X.
+
+Note (3):    The Language-II shall be English for all candidates.
+
+Note (4):    The syllabi for Mathematics & Environmental Studies are designed on the basis of
+             topics of Classes I to V. The difficulty standard as well as linkages of
+             content/topics could be up to Secondary Stage (up to Class X) for testing. The test
+             items in Mathematics and Environmental Studies will contain Multiple Choice
+             Questions (MCQs) on content and Pedagogy. In Mathematics 24 MCQs will be
+             on Content and 6 MCQs on Pedagogy. Similarly in Environmental Studies 24
+             MCQs will be on content and 6 MCQs on Pedagogy.
+
+Note (5):    The syllabi for Language I & II shall be based on Proficiency in the Language,
+             Elements of language, Communication and Comprehension abilities (standard up
+             to Class X level).
+
+Note (6):    In 30 MCQs under Language I & II, each shall include 6 questions on Pedagogy
+             of a Language.
+
+Note (7):    The detailed syllabus for all subjects shall be designed by the SCERT and the
+             same shall be issued along with Notification.
+
+(b)    Paper II : No. of Multiple Choice Questions (MCQs)– 150:
+
+       Duration of Examination: 2 hours and 30 minutes
+
+       Structure and Content (All Compulsory):
+          S.                   Subject                               No. of          Marks
+         No.                                                         MCQs
+           i    Child Development & Pedagogy                        30 MCQs         30 marks
+            ii     Language I                                       30 MCQs         30 marks
+            iii    Language II (English)                            30 MCQs         30 marks
+                   a) For Mathematics and Science teachers:
+                      Mathematics and Science.
+                   b) For Social Studies Teacher: Social
+            iv        Studies
+                   c) for any other teacher – either iv (a) or      60 MCQs         60 marks
+                      iv (b)
+
+                                     Total                          150 MCQs       150 Marks
+
+Note :(1)    The test items on Child Development & Pedagogy will focus on Educational
+             Psychology of teaching and learning relevant to the elementary level.
+
+                                               7
+
+Note:(2)     How to choose language – I of TGTET Paper-II: The following 7 languages are
+             offered under first Language in secondary schools under State Syllabus viz.,
+             Telugu, Urdu, Hindi, Kannada, Marathi, Tamil and Sanskrit. A Candidate (other
+             than language pandit candidate) has to choose one of these 7 languages under
+             Language I of TGTET and those candidates should have compulsorily studied that
+             language either as medium of study or first language at least up to Class-X.
+             The candidates who studied CBSE/ICSE curriculum can choose the language
+             which they have studied up to Class X. Language pandit candidates have to
+             choose the language of their study in pandit training concerned under language-I
+             of TGTET Paper-II.
+
+Note (3):    The Language-II shall be English for all candidates.
+
+Note (4):    For Paper II Mathematics & Science sections, questions will be as follows:
+             (i)   Mathematics -      30 MCQs (Content 24; Pedagogy 06)
+             (ii) Science        -    30 MCQs (Content 24; Pedagogy 06)
+                   a)   Content - Physical Science       -    12 MCQs
+                   b)   Content - Biological Science     -    12 MCQs
+                   c)   Science Pedagogy                 -    06 MCQs.
+
+Note (5):    For Paper II Social Studies, the syllabus will cover the sections/areas namely,
+             History, Geography, Civics and Economics. Out of 60 marks, 48 will be on
+             content and the remaining 12 on Pedagogy.
+
+Note (6):    For Paper II, the syllabi for TGTET of Mathematics & Sciences, Social Studies
+             are based on topics of Classes VI to VIII. The difficulty standard of questions as
+                                                                             th
+             well as their linkages could be up to Senior Secondary Level (12 class).
+
+Note (7):    The syllabi for Language I & II shall be based on proficiency in the language,
+             elements of language, communication and comprehension abilities (standard up to
+                                         th
+             Senior Secondary Level - 12 Class).
+
+9.     MEDIUM OF QUESTION PAPER:
+
+       The question paper shall be bilingual i.e. English followed by the Language-I chosen
+       by the candidates for all languages except Sanskrit. For the candidates choosing
+       Sanskrit, the questions shall be in Telugu followed by Sanskrit (Devanagari script).
+
+===== DOCUMENT 2: PAPER I SYLLABUS (Telugu) =====
+
+                                                                                                           1
+
+                                 TEACHER ELIGIBILITY TEST
+                                    TGTET-January-2027
+                                   PAPER I – SYLLABUS
+
+I. CHILD DEVELOPMENT AND PEDAGOGY (Marks: 30)
+1. DEVELOPMENT OF CHILD
+    - Development, Growth & Maturation - Concept & Nature
+    - Principles of Development & their educational implications
+    - Factors influencing Development - Biological, Psychological, Sociological
+    - Dimensions of Development and their interrelationships - Physical & Motor, Cognitive,
+        Emotional, Social, Moral, Language relating to Infancy, early Childhood, late Child hood,
+        Adolescence.
+    - Understanding Development - Piaget, Kohlberg, Chomsky, Carl Rogers and Erikson
+    - Individual differences - Intra & Inter Individual differences in the areas of Attitudes, Aptitude,
+    - Interest, Habits, Thinking (Divergent & Convergent), Intelligence and their Assessment
+    - Development of Personality - Concept, Factors effecting development of Personality, Child
+        Rearing Practices, Self-Concept
+    - Adjustment, Behavioural problems, Defense Mechanisms, Mental Health
+    - Methods and Approaches of Child Development – Introspection, Observation, Interview, Case
+        study, Experimental, Rating Scales, Anecdotal Records, Questionnaire, Cross sectional and
+        Longitudinal
+    - Developmental tasks and Hazards
+2. UNDERSTANDING LEARNING
+    - Concept, Nature of Learning - Input - Process - Outcome
+    - Factors of Learning - Personal and Environmental
+    - Approaches to Learning and their applicability - Behaviourism (Skinner, Pavlov, Thorndike),
+        Constructivism (Piaget, Vygotsky), Gestalt (Kohler, Koffka) and Observational (Bandura)
+    - Dimensions of Learning - Cognitive, Affective and Performance
+    - Motivation and Sustenance -its role in learning.
+    - Memory & Forgetting
+    - Transfer of Learning
+3. PEDAGOGICAL CONCERNS
+    - Teaching and its relationship with learning and learner
+    - Learners in Contexts: Situating learner in the socio-political and cultural context
+    - Children from diverse contexts - Children With Special Needs (CWSN), Inclusive Education
+    - Understanding of Pedagogic methods - Enquiry based learning, Project based learning,
+        Survey, Observation and Activity based learning, Co-operative & Collaborative learning
+    - Individual and Group learning: Issues and concerns with respect to organizing learning in class
+        room like Study habits, Self learning and Learning to learn skills
+    - Organizing learning in heterogeneous class room groups - Socio-economic background,
+        Abilities and Interest
+    - Paradigms of organizing Learning - Teacher centric, Subject centric and Learner centric
+    - Theory of Instruction - Bruner
+    - Teaching as Planned activity - Elements of Planning
+    - Phases of Teaching - Pre active, Interactive and Post active
+    - General and Subject related skills, competencies required in teaching and attributes of good
+        facilitator
+    - Learning resources - Self, Home, School, Play, Community, Technology
+    - Class room Management: Role of student, teacher, Leadership style of teacher, Creation of
+        non-threatening learning environment, Managing behavioural problems, Guidance &
+        Counselling, Child Abuse, Punishment and its legal implications, Rights of a child, Time
+        Management.
+    - Distinction between Assessment for Learning & Assessment of Learning, School based
+        Assessment, Continuous & Comprehensive Evaluation: Perspective & Practice
+    - Understanding teaching & learning in the context of NCF, 2005 & Right to Education Act, 2009.
+
+                                                                 Paper I, TGTET-January-2027
+
+                                                                                                       2
+
+II. LANGUAGE - I - Telugu (Marks: 30)
+                                          తెలుగు పేపర్ - 1
+   ఎ) విషయం
+       1. పఠనావగాహన (పద్యం, గద్యం)
+       2. తెలంగాణ సాహిత్యం, సంసకృతి (ప్రాచీనం, ఆధునికం)
+          2015 లో రూపందంచిన పాఠయ పుసతకాల ఆధారంగా
+              తెలంగాణ కవులు, రచయిత్లు, నూత్న పాఠయ పుసతకాలలోని ఇత్ర తెలుగు కవులు, రచయిత్లు
+              ప్రక్రియలు
+              శత్కాలు
+              కళలు, కళాకారులు
+              వేడుకలు
+              క్రీడలు/పాటలు
+       3. పద్జాలం
+              సామెత్లు
+              జాతీయాలు
+              పడుపు కథలు
+              తెలంగాణ పద్జాలం
+              అర్థాలు
+              నానార్థాలు
+              పర్థయయ పదాలు
+              వుయత్పత్యర్థాలు
+              ప్రకృతి వికృతులు
+       4. భాషంశాలు
+          దిత్ి, సంయుకత, సంశ్లేష అక్షర్థలు, వాకాయలు, వరగ యుక్కకలు, పరుషలు, సరళాలు, భాష భాగాలు,
+          లంగాలు, వచనాలు, కాలాలు, విభక్కతలు, అవయయాలు, విర్థమ చిహ్నాలు, తెలుగు సంసకృత్ సంధులు,
+          సమాసాలు, క్రియలు ( సమాపక, అసమాపక), వాకాయలు రకాలు – ఆశచర్థయరాక, విధ్య రాక, ప్రశాారాక,
+          సందేహ్నరాక, అనుమత్యరాక, నిషేధారాక, ప్రత్యక్ష పరోక్ష, కరతరి – కరమణి – చంధ్స్సు, అలంకార్థలు,
+          అరావిపరిణామం
+   బి) బోధనా పద్ధతులు :
+       1. భాష, మాత్ృభాష, మాత్ృభాష బోధ్న లక్ష్యయలు
+       2. భాష – వివిధ్ భావనలు, సిభావం, త్రగతి గద అనియం.
+       3. భాష నైపుణాయలు/సాధంచాలున సామర్థాాలు, త్రగతి గద అనియం.
+
+                                                               Paper I, TGTET-January-2027
+
+                                                                                                          3
+
+       4. బోధ్న పద్ధతులు.
+       5. ప్రణాళిక రచన, వనరుల వినియోగం, సహ పాఠయ కారయక్రమం.
+       6. బోధ్నాభయసన ఉపకరణాలు.
+       7. నిరంత్ర సమగ్ర మూలాయంకనం- నిర్థమణాత్మక మూలాయంకనం-సంగ్రహణాత్మక మూలాయంకనం.
+
+III. LANGUAGE - II (ENGLISH) (Marks: 30)
+
+CONTENT (Marks: 24)
+
+   1. Parts of Speech 2. Tenses 3.Types of Sentences 4.Prepositions & Articles
+   5. Degrees of Comparison 6. Direct and Indirect Speech 7. Questions and question tags,
+   8. Active & Passive voice 9. Phrasal verbs 10. Reading Comprehension
+   11.Composition 12.Vocabulary, 13. Meaning of idiomatic expressions, 14. Correction of Sentences,
+   15. Sequencing of the Sentences in the given paragraph 16. Error identification within a sentence.
+
+PEDAGOGY (Marks: 06)
+
+   1. Aspects of English:- (a) English language - History, nature, importance, principles of English as
+       second language (b) Problems of teaching / learning English
+   2. Objectives of teaching English.
+   3. Phonetics
+   4. Development of Language skills:-
+       (a) Listening, Speaking, Reading & Writing (LSRW).
+       (b) Communicative skills.
+   5. Approaches, Methods, Techniques of teaching English.
+       (a) Introduction, Definition and Types of approaches methods and techniques of teaching
+       English
+       (b)Remedial teaching.
+   6. Teaching of structures and vocabulary items.
+   7. Teaching learning materials in English
+   8. Lesson Planning
+   9. Curriculum & Textbooks
+   10. Evaluation in English language Teaching – CCE
+
+IV. MATHEMATICS (Marks: 30)
+
+CONTENT (Marks: 24)
+
+   1. Number System:
+      Natural Numbers, Whole Numbers, Integers, Rational Numbers & their fundamental operations
+      (addition, subtraction, multiplication and division). Primes Composite Numbers, Co-Primes,
+      Twin Primes, Relationship between LCM & GCD, Indian currency, Representation of Natural,
+      Whole, integers and rational numbers on a number line. Terminating and Non-terminating
+      decimals, Non-terminating but recurring decimals, square, square root, cube, cube roots of
+      numbers, Pythagorean triplets. Applications on number system
+
+   2. Fractions:
+      Concept of Fractions, Proper Fractions, Improper Fractions, Mixed Fractions, Decimal
+
+                                                                Paper I, TGTET-January-2027
+
+                                                                                                             4
+
+        Fractions, Comparison, Fundamental operations on fractions (addition, subtraction,
+        multiplication and division), Representation of a fraction in pictorial form and on a number line,
+        reciprocal of fraction, uses of fractions in daily life
+
+   3. Arithmetic:
+      Unitary method, percentages, profit and loss, ratio and proportion, direct proportion, discount,
+      simple interest, compound interest, time and work, time and distance, tax (Vat).
+
+   4. Geometry:
+      Basic idea of geometry (2D & 3D shapes), types of angles, construction and measurement of
+      angles, types of angles, lines, triangles, types of triangles, quadrilaterals, types of
+      quadrilaterals, congruence, property of congruencies of triangles (SAS, SSS, ASA, RHS),
+      construction of triangles and quadrilaterals, patterns with geometrical shapes, representing 3D
+      Shapes into 2D Shapes, Euler’s relation, Properties of triangles, parallelogram, trapezium,
+      Rhombus, Rectangle, Square and Kite, Concept of Circles, Symmetry.
+
+   5. Measurements:
+      Length, Weight, Capacity, Time and their Standard Units, Surface Area and volume of a cube
+      and a cuboids, perimeter and area of triangle, quadrilateral, parallelogram, rectangle,
+      Rhombus, Square and Trapezium. Circumference of a circle, Area of Circle, Circular paths,
+      other polygons and sector in a circle.
+
+   6. Data Applications:
+      Introduction to Data, Data Presentation, Preparation of Frequency distribution table, Bar Graph,
+      Pictograph, Histogram, Mean, Median and Mode of ungrouped data, determination of Mean by
+      deviation method, Cumulative Frequency Distribution Table, Frequency Polygon, Frequency
+      Curve and Cumulative Frequency Curves.
+
+   7. Algebra:
+      Introduction to Algebra, Simple equations, solving linear equation in one variable, exponents
+      and powers, Algebraic expressions, Addition, Subtraction, Multiplication, Division and
+      Factorisation of algebraic expressions, algebraic identities.
+
+PEDAGOGY (Marks: 06)
+
+   1.  Definitions and Nature of Mathematics
+   2.  Aims, values, instructional objectives of teaching Mathematics and Academic Standards
+   3.  Methods of Teaching Mathematics
+   4.  Instructional material in Mathematics - TLM in Mathematics
+   5.  Instructional Planning
+   6.  Continuous Comprehensive Evaluation (CCE) – Formative Assessment, Summative
+       Assessment – Processes and procedures
+   7. Designing, Administration, Analysis of scholastic Achievement test (SAT)
+   8. Diagnostic and Remedial Teaching
+   9. The Mathematics Teacher
+   10. Resource Utilization
+   11. Curriculum and Text Book
+
+                                                                  Paper I, TGTET-January-2027
+
+                                                                                                               5
+
+V. ENVIRONMENTAL STUDIES (Marks: 30)
+
+CONTENT (Marks: 24)
+
+   1. My Family - My Family - Family tree, migration, changing structures of family -nuclear and joint
+      families, festivals.
+   2. Work & Play - Occupations, Child labour, Games - Local, National and International, Marshal
+      Arts, Effects of games on respiration and breathing, fairs, Circus.
+   3. Plants and Animals-Plants & animals in our surroundings, Plant & Animal products, parts of a
+      plant, photosynthesis, parts of a flower, pollination, fertilization, fruits, seeds. Wild & cultivated
+      plants, wild & domestic animals their food, arrangement of teeth in animals.
+   4. Our Food - Different types of food, storage of grains and vegetables, storage of food, Food –
+      animal husbandry, Nutrients of food, deficiency diseases.
+   5. Shelter - Need, different types of houses, electrical appliances - their use, social life in ants
+      and honey bees, Animals shelter - variation.
+   6. Air - Importance of air, composition of air, atmospheric pressure, diseases spread through air
+      and their prevention, air pollution - causes, its impact, and measures to prevent, Green House
+      effect.
+   7. Energy - Renewable, Non-renewable, Future Energy.
+
+   8. Water - Importance, water resources, tanks, aquatic flora and fauna, measurement of liquids,
+       Water pollution - causes, impact, measures to prevent, purification of water, drought, floods.
+   9. Our Body - Health - Cleanliness - External, Internal parts of our body, Bones, Muscles, Sense
+       organs, Digestion, Respiration, Nervous system, Excretory system, Circulatory system, First
+       Aid.
+   10. Mapping - Direction, Mandal, District, State, India
+   11. History and culture of India - Evolution of Man, Pre-historic period, Indian culture and
+       Heritage, Civilization, Medieval period culture, Ancient monuments, Religious movements:
+       Jainism, Buddhism, Bhakti movement, Great personalities, Indian freedom movement, Modern
+       India.
+   12. Our country (India) - Location, Area, Physical features, Climate, Natural resources, Continents
+       and Oceans, Historical places in India, Population.
+   13. Our state (Telangana) - Culture, State Government, Gram Panchayat, Mandal Parishad,
+       Municipality, Municipal Corporation, Local Emergency services, our state symbols, Livelihood,
+       Civilization - Impact of rivers.
+   14. Indian constitution – Preamble, Major concepts, Fundamental rights, Fundamental duties,
+       Child Rights
+   15. Security – Earth Quakes, Floods, Fire, First Aid, 108, 104 Vehicles
+
+PEDAGOGY (Marks: 06)
+   1. Concept and scope of Environmental Studies (Science & Social Studies)
+   2. Aims & Objectives of teaching Environmental Studies (Science & Social Studies) Academic
+      Standards of Teaching EVS
+   3. Relation to Science and Social Studies
+   4. Curriculum and its transaction
+   5. Learning Environment
+   6. CCE
+
+                                                                   Paper I, TGTET-January-2027
+
+===== DOCUMENT 3: PAPER II SYLLABUS (Telugu) =====
+
+                                                                                                           1
+                                   TEACHER ELIGIBILITY TEST
+                                      TGTET-January-2027
+                                     PAPER II – SYLLABUS
+
+I. CHILD DEVELOPMENT AND PEDAGOGY (Marks: 30)
+1. DEVELOPMENT OF CHILD
+    - Development, Growth & Maturation - Concept & Nature
+    - Principles of development & their implications
+    - Factors influencing Development - Biological, Psychological, Sociological
+    - Dimensions of Development and their interrelationships - Physical & Motor, Cognitive, Emotional,
+       Social, Moral, Language relating to Infancy, early Childhood, late Child hood, Adolescence.
+    - Understanding Development - Piaget, Kohlberg, Chomsky, Carl Rogers and Erikson
+    - Individual differences - Intra & Inter Individual differences in the areas of Attitudes, Aptitude,
+       Interest, Habits, Thinking (Divergent & Convergent), Intelligence and their Assessment
+    - Development of Personality - Concept, Factors effecting development of Personality, Child
+       Rearing Practices, Self-Concept
+    - Adjustment, Behavioural problems, Defense Mechanisms, Mental Health
+    - Methods and Approaches of Child Development – Introspection, Observation, Interview, Case
+       study, Experimental. Anecdotal Records, Questionnaire, Rating Scales, Cross sectional and
+       Longitudinal - Developmental tasks and Hazards
+2. UNDERSTANDING LEARNING
+    -   Concept, Nature of Learning - input - process - outcome
+    -   Factors of Learning - Personal and Environmental
+    -   Approaches to Learning and their applicability-Behaviourism (Skinner, Pavlov, Thorndike),
+        Constructivism (Piaget, Vygotsky), Gestalt(Kohler, Koffka) and Observational (Bandura)
+    -   Dimensions of Learning - Cognitive, Affective and Performance
+    -   Motivation and Sustenance -its role in learning.
+    -   Memory & Forgetting
+    -   Transfer of Learning
+3. PEDAGOGICAL CONCERNS
+    - Teaching and its relationship with learning and learner
+    - Learners in Contexts: Situating learner in the socio-political and cultural context
+    - Children from diverse contexts-Children With Special Needs (CWSN), Inclusive Education
+    - Understanding of pedagogic methods - Enquiry based learning, Project based learning, Survey,
+        Observation and Activity based learning, Co-operative & Collaborative Learning
+    -   Individual and Group learning: Issues and concerns with respect to organizing learning in class
+        room like Study habits, Self learning and Learning to learn skills
+    -   Organizing learning in heterogeneous class room groups - Socio-economic background, Abilities
+        and Interest
+    -   Paradigms of organizing Learning-Teacher centric, Subject centric and Learner centric
+    -   Theory of Instruction - Bruner
+    -   Teaching as Planned activity - Elements of Planning
+    -   Phases of Teaching - Pre active, Interactive and Post active
+    -   General and Subject related skills, competencies required in teaching and attributes of good
+        facilitator
+    -   Learning resources - Self, Home, School, Play, Community, Technology
+    -   Class room Management: Role of student, teacher, Leadership style of teacher, Creation of non-
+        threatening learning environment, Managing behaviour problems, Guidance & Counselling, Child
+        abuse, Punishment and its legal implications, Rights of a child, Time Management.
+    -   Distinction between Assessment for Learning & Assessment of Learning, School based
+        Assessment, Continuous & Comprehensive Evaluation: Perspective & Practice
+    -   Understanding teaching & learning in the context of NCF, 2005 & Right To Education Act, 2009.
+
+                                                                           Paper II, TGTET-January-2027
+
+                                                                                                       2
+II. LANGUAGE - I Telugu (Marks : 30)
+
+   ఎ) విషయం
+      1. పఠనావగాహన (పద్యం, గద్యం)
+      2. తెలంగాణ సాహిత్యం, సంసకృతి (ప్రాచీనం, ఆధునికం) 2015 లో రూపందంచిన పాఠయ పుసతకాల
+         ఆధారంగా
+             తెలంగాణ కవులు, రచయిత్లు, నూత్న పాఠయ పుసతకాలలోని ఇత్ర తెలుగు కవులు, రచయిత్లు
+             ప్రక్రియలు
+             శత్కాలు
+             కళలు, కళాకారులు
+             వేడుకలు
+             క్రీడలు/పాటలు
+      3. పద్జాలం
+             సామెత్లు
+             జాతీయాలు
+             పడుపు కథలు
+             తెలంగాణ పద్జాలం
+             అర్థాలు
+             నానార్థాలు
+             పర్థయయ పదాలు
+             వుయత్పత్యర్థాలు
+             ప్రకృతి వికృతులు
+      4. భాషంశాలు
+         దిత్ి, సంయుకత, సంశ్లేష అక్షర్థలు, వాకాయలు, వరగ యుక్కకలు, పరుషలు, సరళాలు, భాష భాగాలు,
+         లంగాలు, వచనాలు, కాలాలు, విభక్కతలు, అవయయాలు, విర్థమ చిహ్నాలు, తెలుగు, సంసకృత్ సంధులు,
+         సమాసాలు, క్రియలు ( సమాపక, అసమాపక), వాకాయలు రకాలు – ఆశచర్థయరాక, విధ్య రాక, ప్రశాారాక,
+         సందేహ్నరాక, అనుమత్యరాక, నిషేధారాక, ప్రత్యక్ష, పరోక్ష, కరతరి – కరమణి – చంధ్స్సు, అలంకార్థలు,
+         అరావిపరిణామం
+   బి) బోధనా పద్ధతులు :
+      1. భాష, మాత్ృభాష, మాత్ృభాష బోధ్న లక్ష్యయలు
+      2. భాష – వివిధ్ భావనలు, సిభావం, త్రగతి గద అనియం.
+      3. భాష నైపుణాయలు/సాధంచాలున సామర్థాాలు, త్రగతి గద అనియం.
+      4. ప్రణాళిక రచన – పాఠయ గ్రంథాలు.
+      5. సాహిత్య ప్రక్రియలు – బోధ్న పద్ధతులు, బోధ్నలో ఆధునిక ధోరణులు, బోధ్న నైపుణాయలు.
+
+                                                                          Paper II, TGTET-January-2027
+
+                                                                                                                3
+         6. బోధ్నాభయసన సామాగ్రి.
+           7. నిరంత్ర సమగ్ర మూలాయంకనం- నిర్థమణాత్మక మూలాయంకనం-సంగ్రహణాత్మక మూలాయంకనం.
+
+III. LANGUAGE - II (ENGLISH) (Marks: 30)
+
+CONTENT (Marks: 24)
+
+     (1) Parts of Speech (2) Tenses (3) Active voice & Passive voice (4) Prepositions and Articles
+     (5) Degrees of comparison (6) Clauses (7) Verbs - Main Verbs - Auxiliary Verbs (8) Adverbs - Types
+     of Adverbs (9) Conjunction - coordinating conjunction - subordinating conjunction. (10) Direct and
+     Indirect speech (11) Questions and question tags (12) Types of sentences - simple, compound and
+     complex - synthesis of sentences (13) Phrases - uses of phrases. (14) Composition - letter writing –
+     precise writing (15) Comprehension (16) Vocabulary - Antonyms, Synonyms and Spellings (17)
+     Meaning of idiomatic expressions, (18) Correction of Sentences, (19) Sequencing of the Sentences in
+     the given paragraph (20) Error identification within a sentence
+
+PEDAGOGY (Marks: 06)
+
+1.  Aspects of English:- (a) English language - History, nature, importance, principles of English as second
+    language. (b) Problems of teaching / learning English.
+2. Objectives of teaching English.
+3. Phonetics / Transcription.
+4. Development of Language skills:- (a) Listening, Speaking, Reading & Writing (LSRW). (b)
+    Communicative skills - Imparting values through Communication.
+5. Approaches, Methods, Techniques of teaching English:- (a) Introduction, definition & types of
+    Approaches, Methods &Techniques of teaching English (b) Remedial teaching.
+6. Teaching of structures and vocabulary.
+7. Teaching learning materials in English Language Teaching.
+8. Lesson Planning.
+9. Curriculum & Textbooks - Importance and its need.
+10. Evaluation in English Language Teaching - CCE
+
+IVa. MATHEMATICS & SCIENCE (Marks: 60)
+
+CONTENT (Marks: 24)
+
+1.   Number System - Prime and Composite Numbers, Tests of divisibility, whole numbers, integers,
+     fractions, decimal fractions, L.C.M. and G.C.D. rational numbers and irrational numbers. Properties of
+     numbers, Real numbers; laws of exponents, squares, square roots, cubes, cube roots, finding missing
+     number represented as alphabets in sums involving array of four operations, number patterns, number
+     puzzles, Euclid division lemma, concept of logarithms.
+2.   Arithmetic - Ratio and proportion, simple interest, compound interest, Time and distance, Discount,
+     tax, time and work, profit and loss
+3.   Sets - Concept of set, set language, empty set, finite and infinite sets, subset and equality of sets,
+     cardinal number of set, set operations, representation of sets, Venn diagrams and their properties
+4.   Algebra -Introduction to Algebra, expressions, exponents and powers, Factorization special products
+     and expansions, linear equations and their graphs, polynomials, Quadratic equations and its
+     applications, concept of progressions, progressions (AP and GP).nth term and sum of the first n terms
+     in AP, nth term of GP
+5.   Geometry - History of Geometry, Contribution of India in the Development of Geometry, Euclid
+     Geometry, Lines and Angles, Similar Triangles, Pythagoras theorem, congruency of triangles,
+     Properties of Circles, Triangles, Quadrilaterals and polygons, Parts of Circle : Construction of Circle,
+     Triangles and Quadrilaterals, Circles and concurrent lines in triangles, Co-ordinate Geometry, Co-
+     ordinates of a point, plotting of points, representing of linear equations in two variables (of the form
+     ax+by+c=0) in the Cartesian coordination system). Linear equations with 2 variables, slope of a line,
+     distance between two points in a plane, section formula, Area of a triangle, collinearity of points in a
+     co-ordinate plane, centroid of a triangle, symmetry,
+
+                                                                             Paper II, TGTET-January-2027
+
+                                                                                                                        4
+6.   Mensuration - Perimeter and Area of a Square and Rectangle. Area of Triangle, Circle, Ring and
+     Quadrilaterals. Surface area and volume of Cube, Cuboid, Lateral & total Surface area and volume of
+     a cylinder, cone, sphere and hemisphere, conversion of one solid to another shape, surface area and
+     volume of combination of solids.
+7.   Data Handling - Collection and Classification of Data, Frequency distribution table, Tally marks, Bar
+     graph, Pictograph and Pie diagrams, mean, median and mode for un-grouped and grouped data,
+     cumulative frequency table and ogive curves, concept of probability, simple problems (day to day life
+     situation) on single events, concept of complementary events.
+8.   Trigonometry – Introduction of Trigonometry, Relationship between ratios, values of trigonometric
+     ratios, (0o, 30o, 45o, 60o and 90o) Trigonometric identities, trigonometric ratios of complementary angles,
+     applications of trigonometry, Angle of elevation and depression, simple problems.
+
+PEDAGOGY (Marks: 06)
+
+1.  Definition and Nature of Mathematics
+2.  Aims, values, instructional objectives of teaching Mathematics and Academic Standards
+3.  Methods of Teaching Mathematics
+4.  Instructional material in Mathematics - TLM in Mathematics
+5.  Instructional Planning
+6.  Continuous Comprehensive Evaluation (CCE) – Formative Assessment, Summative Assessment –
+    Processes and procedures
+7. Designing, Administration, Analysis of scholastic Achievement Test (SAT)
+8. Diagnostic and Remedial Teaching
+9. The Mathematics Teacher
+10. Resource Utilization
+11. Curriculum and Text Book
+
+IV(a). SCIENCE
+
+CONTENT (Marks: 24)
+
+1. Natural Resources - Air, Water: Water pollution, Harnessing of water, States of water, Hardness of
+   water, water pressure
+   Air pollution, Atmospheric Pressure, Air pressure, Archimedes' principle, Pascal's law, Bernoulli's
+   Principle, Hydrometer, Barometer.
+   - Laws of floatation, Specific gravity, Surface tension, Fluid Mechanics.
+2. Our Universe: Solar eclipse – lunar eclipse - Constellation - Zodiac, Space travel; Solar system,
+   Satellites, stars, comets; Earth.
+3. Natural Phenomenon:
+   Light: How can we see objects – shadows – Reflection of light – laws of reflection – plane mirrors and
+   images – Virtual image, real image, pinhole camera, periscope, kaleidoscope – spherical mirrors and
+   images – Fermat’s Principal – Applications of reflection of light – Refraction of light – laws of refraction
+   – refractive index, Snell’s law – total internal reflection and its applications – refraction through glass
+   prisms and slabs – refraction at curved surfaces and through lenses – images formed by lenses and
+   ray diagrams – construction of human eye – least distinct vision – defects of vision-formation of rainbow-
+   dispersion of light.
+   Sound: Sources of sound, Production and propagation of sound – construction of human ear and its
+   working – Properties of sound – auditable range - Sound Pollution, Sound Waves, Kinds of Sound
+   Waves, characteristics of sound waves – reflection of sound – echo – uses of ultrasonic sounds -
+   Musical instruments.
+   Heat: Concept of heat and temperature – thermal equilibrium - Measurement of Temperature – Types
+   of Thermometers – specific heat and its applications in daily life – methods of mixtures – evaporation
+   – condensation – boiling point – melting point.
+4. Mechanics - Kinematics, Dynamics: Concept of motion and rest.
+   Types of Motion; Speed, Velocity, Acceleration, Newton's Laws of Motion, force – types of force –
+   resultant force – Friction - types of friction – factors influencing the friction – fluid friction – gravitation –
+   Newton’s law of gravitation – centre of gravity and stability. Work and energy – types of energy –
+   conservation of energy.
+5. Magnetism and Electricity:
+   Magnetism: Natural Magnets and Artificial Magnets, properties of Magnets, uses magnets – methods
+   of magnetization - Magnetic Induction – magnetic field – Magnetic lines of force.
+
+                                                                                  Paper II, TGTET-January-2027
+
+                                                                                                                5
+    Electricity: Electric Circuit - Primary Cells – conductors and insulators – electric charge – electric
+    field – electric potential – potential difference – EMF – Ohm’s law – resistance – specific resistance –
+    resistances in series and parallel – heating effects of electric current – electric power – magnetic
+    effects of electric current – solenoid – Fleming’s left hand rule – electric motor – electromagnetic
+    induction – electric generator – electrical conductivity of liquids – electro plating – Faraday’s laws of
+    electrolysis.
+6. Matter around us: States of matter – properties of matter – substances and mixtures – methods of
+    separation of mixtures – fibers – types of fibers, plastics – types of plastics – use of plastics and
+    environment.
+    Acids, bases and salts – neutralization - metals and non metals – physical and chemical properties of
+    metals and non-metals – Coal and petroleum – combustion and fuels – types of combustion –
+    temperature of combustion – calorific value.
+7. Laws of Chemical Combination and Chemical Calculations: Physical change, chemical change
+    Laws of chemical combination, chemical reactions and calculations. Types of chemical reactions.
+8. Atomic Structure : Atoms and molecules – elements – atomicity – Dalton’s atomic theory – Ions –
+    atomic mass – valency – molecular mass – concept of mole – molar mass – Thomson model of atom,
+    Rutherford model of atom – Bohr’s model of atom – atomic number – Isotopes – quantum numbers –
+    electronic configuration.
+9. Periodic classification and chemical bonding : Dobenier triads – Newlands law of octave –
+    Mendaliev’s periodic table – long form of periodic table – changes of properties of elements in groups
+    and periods.
+    Chemical Bond – ionic bond – covalent bond – shapes of molecules – electron valency theory –
+    properties of ionic and covalent substances.
+10. Metallurgy : Extraction of metals and steps – reactivity of metals and its role in extraction of metals –
+    various methods of extraction of metals.
+11. Biology: Its importance in everyday life
+12. Living World - Characteristics: Classification of Plants and Animals and their characteristics.
+    a) Cell: Concept, Cell theory, differences between Plant cell and Animal cell, Cell divisions, Cell
+    organelles.
+    b) Tissues - Animal tissues, plant tissues.
+13. Plant World - Types of plants: Parts of a plant - their functions, seed dispersal, fibers from plants.
+    Reproduction - Asexual, Sexual, Vegetative propagation, Nutrition, Photosynthesis, Excretion,
+    Respiration, Economic importance of plants.
+    Economic importance of Plants, Agriculture, Crop diseases & pest control measure.
+14. Animal World: Movements, Organ systems and their functions including man
+    Digestive system, Respiratory system, Circulatory system, Excretory system, Nervous system,
+    Endocrine system, Skelton system, Reproductive system, Sense organs in man, Nutrition
+    Deficiency diseases in man, First Aid, HIV/ AIDS, animal behaviour
+    Economic importance of Animals, Animal husbandry, Pisciculture, Sericulture.
+15. Microbes: Bacteria, Viruses, Fungi, Protozoan
+    — useful and harmful microbes, microbial diseases in plants & animals
+16. Our Environment: Biotic & Abiotic factors, Natural resources, Biodiversity, different eco systems, air
+    pollution, water pollution, soil pollution, carbon cycle, nitrogen cycle, oxygen cycle.
+17. Recent trends in Biology: -Hybridization, Genetic engineering, Gene banks, Gene therapy, Tissue
+    Culture
+
+PEDAGOGY (Marks: 06)
+     1. Definition, Nature, Structure and History of Science
+     2. Aims, Values , Instructional Objectives of teaching Science and Academic Standards in Science
+     3. Methods of Teaching Science
+     4. Instructional Material in Teaching Science - TLM in Science.
+     5. Instructional Planning
+     6. Science Laboratory
+     7. Science Teacher - Changing Roles
+     8. Science Curriculum and its transaction, NCF-2005, SCF-2011
+     9. Science Textbooks.
+     10. Evaluation - CCE - Formative Assessment, Summative Assessment - Designing and
+     Administration- Analysis of Scholastic Achievement Test (SAT)
+
+                                                                             Paper II, TGTET-January-2027
+
+                                                                                                                   6
+
+IVb. SOCIAL STUDIES (Marks : 60)
+
+CONTENT (Marks 48)
+
+I. DIVERSITY ON THE EARTH
+
+1. Maps - scale - cardinal points - types of maps - evolution of maps - conventional signs - contour lines
+2. Globe - oceans and continents - latitudes and longitudes - origin of earth - realms of the earth
+   (lithosphere, atmosphere, hydrosphere, biosphere) - landforms - movements of the earth and its effect
+   - seasons - interior of the earth
+3. Solar Energy - insolation - temperature and its measuring - terrestrial radiation - polar regions
+4. Elements of climate - types of rainfall.
+5. Europe, Africa - location - physical features - climate - forests and wild life - population - agriculture –
+   minerals - industries - transportation - trade, exports and imports.
+6. Geography of India and Telangana - physical features - rivers and other water sources - seasons –
+   forests - climate and its factors affecting - floods and droughts - forests and animal wealth - soils –
+   electricity - agriculture - mineral wealth - industries - population, literacy rate - density of population –
+   settlements and migration - transportation.
+
+II. PRODUCTION – EXCHANGE AND LIVELIHOODS
+
+1. Livelihood of earliest people – sites in Telangana – domestication – settled life Agriculture – types of
+    farming – crop seasons – problems of agriculture and agricultural labourers and small farmers –
+    contract farming – agriculture in Telangana – trade and marketing – Self Help Groups – agricultural
+    markets yards – Minimum Support Price – trading paddy in Telangana – land holdings – phases in
+    agricultural development – green revolution – organic farming.
+2. Production – handicrafts and handlooms – cooperative societies and their role – industrial revolution
+    – sources of energy – trade in industrial products – urbanization and slums – production in a paper
+    factory – process of making paper – transport system in Telangana – employment in transport –
+    congestion and pollution.
+3. Industries – factors of location – agro based and mineral based industries – automobile industries and
+    IT – phases in industrial development – Industrial policies – growth in production – environmental
+    problems.
+4. Service Activities – categories – importance – challenges.
+5. Money and Banking – Barter System – exchange with money – evolution of money – emergence of
+    banks – commercial banking – types of deposits – Cheques and Demand Drafts – loans – Internet
+    Banking – credit in the financial system – financial literacy.
+6. Prices and Cost of Living – price’s effect on people – inflation – consumer price index – regulation of
+    prices – government budget and taxation – VAT.
+7. Production and Employment – sectors of the economy – National Income (GDP) – Percapita Income
+    – HDI – employment – organized and unorganized sectors – impact of technology on three sectors of
+    the economy.
+8. Public Health and Government – health care services – public and private health insurance.
+9. Globalization – flows in economic exchange – MNCs – Foreign trade – factors enabling globalization
+    – WTO, IMF impact.
+10. Food Security and Nutritional Status of India – PDS – sustainable development meaning – sustainable
+    development with equity.
+
+III. POLITICAL SYSTEMS AND GOVERNANCE
+
+1. Tribal Panchayat system - present local body system (Gram Panchayat, Mandal Parishad and Zilla
+   Parishad) & Urban Governments - formation and functions.
+2. Emergence of kingdoms and republics - first empires - Mouryas - Rajputs - Rastrakutas – Cholas –
+   Deccan kingdoms - Satavahana - Kushants - Guptas.
+3. Regional Kingdoms : Kakatiyas - Vijayanagara Empires - Qutubshahis.
+4. Moghals - Asafjahis - British Empire - landlords and tenants under the British and Nizams and Moghals
+   - peasant movement in Hyderabad.
+5. National Movement in India - Muslim League - partition and migration - merging of princely states - and
+   Freedom Movement in Hyderabad State.
+
+                                                                               Paper II, TGTET-January-2027
+
+                                                                                                                      7
+6. Making of laws and implementation of laws - Assembly - Council and Parliament - Election process -
+    WALTA Act-2002.
+7. Indian Constitution - formation - features and preamble - Justice - Rule of Law - Judicial System - civil
+    and criminal laws - levels of courts.
+8. Changing cultural traditions in Europe 1300-1800 - renaissance - reformation - modern science.
+9. Democratic and National Movements - England, American and French revolutions - unification of
+    Germany and Italy. Expansion of Democracy in Myanmar and Libya - Civil Liberties.
+10. Industrialization and social change - Britain, Germany and France - movements of women, workers
+    (Socialism).
+11. Colonialism in Latin America, Asia and Africa - impact on India and other regional movements.
+12. World Wars I and II - reasons -Treaty of Versailles - League of Nations Holocaust - Nazism - Facism,
+    consequences - Great depression.
+13. National Liberation Movements in China, Vietnam and Nigeria
+14. Post War World and India - UNO - NAM - west Asian conflicts - peace movements and collapse of
+    USSR.
+15. Independent India - first general elections - SRC - Relation with neighboring countries – regional
+    agitations and formation of parties - coalition governments - Emergency period - Mandal commission -
+    economic liberalism.
+16. The Movement for the formation of Telangana - gentle men's agreement - reasons for Telangana
+    demand - different JACs - TRS - achieving Telangana.
+17. Disaster management - types of disasters - drought - accident related - threat of terrorism - human
+    induced disasters
+18. Traffic Education - traffic signals - signs - necessary documents
+
+IV. SOCIAL ORGANIZATION AND INEQUITIES
+
+1.   Diversity in India - gender inequalities - sex ratio - employment - status of women and their work with
+     wages - women protection acts.
+2.   Caste discriminations - reformers initiations.
+3.   Abolition of Zamindari System - Rural poverty at the time of independence - Land ceiling - Bhoodan
+     Movement.
+4.   Poverty – distress in rural areas – poverty as chronic hunger – food inequality – elimination of poverty
+     – access to affordable food – the right to life
+5.   Human Rights and Fundamental Rights - Right to Information - Right to Education - Lok Adalat.
+6.   Social Movements - Civil Rights movement in USA - Green Peace movements - Bhopal gas disaster –
+     NBM - meria paibi - Human Rights Movement in USSR.
+
+V. RELIGION AND SOCIETY
+
+1.   Religion and society in early times - Indus Valley Civilization - Vedas – Hinduism, Buddism, Jainism,
+     Christionity, Islam Bhakti movement, new religious developments in India.
+2.   Folk - religion – communal worship of folk deities. The antiquity of folk traditions – inter mixing of village
+     deities and high religious traditions
+3.   Social and Religious Reforms Movement – Christian Missionaries and Oriental Scholars – Religious
+     Movements of Bengal and Punjab – Reform and Education among Muslims – Reform Movements in
+     Nizam Dominions – Women and Dalits in freedom movements.
+4.   Understanding Secularism.
+
+VI. CULTURE AND COMMUNICATION
+
+1.   Indian Heritage and Culture - Historical sites
+2.   Language, writing and script – Vedas – epics – jataka stories – sangam literature in Tamil.
+3.   culpture and Buildings – Harappan cities – Buddhist Stupas and Viharas – rock cut chaityas.
+4.   Rulers and Buildings – Engineering skills and construction (temples, mosques, tombs, forts and tanks)
+     destruction of temples – imperial style of Vijayanagara period.
+5.   Performing arts - Film and Print Media – Evolution of cinema – influence of films on the society – role
+     of newspapers in cultural awakening and freedom movement.
+6.   Sports: Nationalism and Commerce
+
+                                                                                 Paper II, TGTET-January-2027
+
+                                                                                                            8
+
+PEDAGOGY (Marks: 12)
+
+1.  Social Sciences as on integrating area of study: Context and concerns
+    - Distinguishing between Natural and Social Sciences - Social Studies and various Social Sciences –
+    contributions of some eminent Social Scientists
+2. Aims and objectives of learning Social Sciences
+    - values through Social Sciences - learning objectives and illustrations - learning objectives in
+    constructivist approach - Academic Standards
+3. School curriculum and resources in Social Sciences
+    - NCF-2005, RTE-2009, SCF-2011 - syllabus - Resources - Dale’s Cone of Experience
+4. Teaching – Learning Geography – space, resources and development
+5. Teaching – Learning Economics – State, market and development
+6. Approaches and strategies for learning Social Sciences
+    - collaborative learning approach – 5E learning model – problem solving approach – planning – concept
+    mapping
+7. Teaching – Learning History
+8. Teaching – Learning of Political Science, Democracy and Development
+9. Community Resources and Social Sciences Laboratory
+10. Tools and techniques of assessment for learning: Social Sciences
+    Evaluation – CCE – assessment framework – assessment learning of students with special needs
+
+                                                                          Paper II, TGTET-January-2027

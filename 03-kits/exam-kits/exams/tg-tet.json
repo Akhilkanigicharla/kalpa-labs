@@ -8,98 +8,449 @@
   "en",
   "te"
  ],
- "pattern": "Each paper: 150 questions, 150 marks, 2½ hours, no negative marking. Paper 1 = classes I–V; Paper 2 = classes VI–VIII (Maths & Science OR Social Studies, 60 marks).",
+ "pattern": "Computer-based test: each paper has 150 multiple-choice questions of one mark each, 2 hours 30 minutes, and no negative marking (TGTET-January-2027 Information Bulletin). Paper I is for classes I to V; Paper II is for classes VI to VIII, where the 60-mark Part IV is either (a) Mathematics and Science or (b) Social Studies; Language I in this kit is Telugu.",
  "papers": [
   {
-   "name": "Paper 1 (classes I–V)",
+   "name": "Paper I (Classes I to V)",
    "sections": [
     {
-     "name": "Child development & pedagogy",
+     "name": "Child Development and Pedagogy",
      "questions": 30,
      "marks": 30,
      "topics": [
-      "Child development (primary school child)",
-      "Inclusive education and children with special needs",
-      "Learning and pedagogy; learning theories"
+      "Development of child: Development, Growth & Maturation - Concept & Nature",
+      "Development of child: Principles of Development & their educational implications",
+      "Development of child: Factors influencing Development - Biological, Psychological, Sociological",
+      "Development of child: Dimensions of Development and their interrelationships - Physical & Motor, Cognitive, Emotional, Social, Moral, Language relating to Infancy, early Childhood, late Childhood, Adolescence",
+      "Development of child: Understanding Development - Piaget, Kohlberg, Chomsky, Carl Rogers and Erikson",
+      "Development of child: Individual differences - Intra & Inter Individual differences in the areas of Attitudes, Aptitude, Interest, Habits, Thinking (Divergent & Convergent), Intelligence and their Assessment",
+      "Development of child: Development of Personality - Concept, Factors affecting development of Personality, Child Rearing Practices, Self-Concept",
+      "Development of child: Adjustment, Behavioural problems, Defense Mechanisms, Mental Health",
+      "Development of child: Methods and Approaches of Child Development – Introspection, Observation, Interview, Case study, Experimental, Rating Scales, Anecdotal Records, Questionnaire, Cross sectional and Longitudinal",
+      "Development of child: Developmental tasks and Hazards",
+      "Understanding learning: Concept, Nature of Learning - Input - Process - Outcome",
+      "Understanding learning: Factors of Learning - Personal and Environmental",
+      "Understanding learning: Approaches to Learning and their applicability - Behaviourism (Skinner, Pavlov, Thorndike), Constructivism (Piaget, Vygotsky), Gestalt (Kohler, Koffka) and Observational (Bandura)",
+      "Understanding learning: Dimensions of Learning - Cognitive, Affective and Performance",
+      "Understanding learning: Motivation and Sustenance - its role in learning",
+      "Understanding learning: Memory & Forgetting",
+      "Understanding learning: Transfer of Learning",
+      "Pedagogical concerns: Teaching and its relationship with learning and learner",
+      "Pedagogical concerns: Learners in Contexts: Situating learner in the socio-political and cultural context",
+      "Pedagogical concerns: Children from diverse contexts - Children With Special Needs (CWSN), Inclusive Education",
+      "Pedagogical concerns: Understanding of Pedagogic methods - Enquiry based learning, Project based learning, Survey, Observation and Activity based learning, Co-operative & Collaborative learning",
+      "Pedagogical concerns: Individual and Group learning: Issues and concerns with respect to organizing learning in class room like Study habits, Self learning and Learning to learn skills",
+      "Pedagogical concerns: Organizing learning in heterogeneous class room groups - Socio-economic background, Abilities and Interest",
+      "Pedagogical concerns: Paradigms of organizing Learning - Teacher centric, Subject centric and Learner centric",
+      "Pedagogical concerns: Theory of Instruction - Bruner",
+      "Pedagogical concerns: Teaching as Planned activity - Elements of Planning",
+      "Pedagogical concerns: Phases of Teaching - Pre active, Interactive and Post active",
+      "Pedagogical concerns: General and Subject related skills, competencies required in teaching and attributes of good facilitator",
+      "Pedagogical concerns: Learning resources - Self, Home, School, Play, Community, Technology",
+      "Pedagogical concerns: Class room Management: Role of student, teacher, Leadership style of teacher, Creation of non-threatening learning environment, Managing behavioural problems, Guidance & Counselling, Child Abuse, Punishment and its legal implications, Rights of a child, Time Management",
+      "Pedagogical concerns: Distinction between Assessment for Learning & Assessment of Learning, School based Assessment, Continuous & Comprehensive Evaluation: Perspective & Practice",
+      "Pedagogical concerns: Understanding teaching & learning in the context of NCF, 2005 & Right to Education Act, 2009"
      ]
     },
     {
-     "name": "Language I (Telugu / Urdu / Hindi etc.)",
-     "questions": 30,
-     "marks": 30,
+     "name": "Language I (Telugu): Content",
+     "questions": 24,
+     "marks": 24,
      "topics": [
-      "Reading comprehension and grammar",
-      "Pedagogy of language development"
+      "Reading comprehension (poetry, prose)",
+      "Telangana literature and culture (ancient, modern), based on the textbooks designed in 2015: Telangana poets and writers, other Telugu poets and writers in the new textbooks, literary forms (prakriyalu), satakams, arts and artists, celebrations, games/songs",
+      "Vocabulary: proverbs, idioms, riddles, Telangana vocabulary, meanings, words with several meanings (nanarthalu), synonyms, etymological meanings (vyutpattyarthalu), prakruti-vikrutulu",
+      "Language elements: dvitva, samyukta and samslesha letters, sentences, varga yukkulu, parushalu, saralalu, parts of speech, genders, numbers, tenses, case markers (vibhaktulu), indeclinables (avyayalu), punctuation marks, Telugu and Sanskrit sandhis, samasalu, verbs (finite, non-finite), types of sentences (exclamatory, imperative, interrogative, doubt, permission, prohibitive), direct and indirect speech, active and passive voice (kartari, karmani), prosody (chandassu), figures of speech (alankaralu), change of meaning (artha viparinamam)"
      ]
     },
     {
-     "name": "Language II (English)",
-     "questions": 30,
-     "marks": 30,
+     "name": "Language I (Telugu): Pedagogy",
+     "questions": 6,
+     "marks": 6,
      "topics": [
-      "Comprehension, grammar and vocabulary",
-      "Pedagogy of English teaching"
+      "Language, mother tongue, aims of teaching the mother tongue",
+      "Language: different concepts, nature, classroom application",
+      "Language skills / competencies to be achieved, classroom application",
+      "Teaching methods",
+      "Planning (writing plans), use of resources, co-curricular programme",
+      "Teaching-learning aids",
+      "Continuous comprehensive evaluation: formative evaluation, summative evaluation"
      ]
     },
     {
-     "name": "Mathematics",
-     "questions": 30,
-     "marks": 30,
+     "name": "Language II (English): Content",
+     "questions": 24,
+     "marks": 24,
      "topics": [
-      "Content: numbers, arithmetic, geometry, measurement, data",
-      "Pedagogy of mathematics"
+      "Parts of Speech",
+      "Tenses",
+      "Types of Sentences",
+      "Prepositions & Articles",
+      "Degrees of Comparison",
+      "Direct and Indirect Speech",
+      "Questions and question tags",
+      "Active & Passive voice",
+      "Phrasal verbs",
+      "Reading Comprehension",
+      "Composition",
+      "Vocabulary",
+      "Meaning of idiomatic expressions",
+      "Correction of Sentences",
+      "Sequencing of the Sentences in the given paragraph",
+      "Error identification within a sentence"
      ]
     },
     {
-     "name": "Environmental studies",
-     "questions": 30,
-     "marks": 30,
+     "name": "Language II (English): Pedagogy",
+     "questions": 6,
+     "marks": 6,
      "topics": [
-      "Content: family, health, plants, animals, water, environment",
-      "Pedagogy of EVS"
+      "Aspects of English: (a) English language - History, nature, importance, principles of English as second language (b) Problems of teaching / learning English",
+      "Objectives of teaching English",
+      "Phonetics",
+      "Development of Language skills: (a) Listening, Speaking, Reading & Writing (LSRW). (b) Communicative skills",
+      "Approaches, Methods, Techniques of teaching English. (a) Introduction, Definition and Types of approaches methods and techniques of teaching English (b) Remedial teaching",
+      "Teaching of structures and vocabulary items",
+      "Teaching learning materials in English",
+      "Lesson Planning",
+      "Curriculum & Textbooks",
+      "Evaluation in English language Teaching – CCE"
+     ]
+    },
+    {
+     "name": "Mathematics: Content",
+     "questions": 24,
+     "marks": 24,
+     "topics": [
+      "Number System: Natural Numbers, Whole Numbers, Integers, Rational Numbers & their fundamental operations (addition, subtraction, multiplication and division)",
+      "Number System: Primes Composite Numbers, Co-Primes, Twin Primes, Relationship between LCM & GCD, Indian currency, Representation of Natural, Whole, integers and rational numbers on a number line",
+      "Number System: Terminating and Non-terminating decimals, Non-terminating but recurring decimals, square, square root, cube, cube roots of numbers, Pythagorean triplets. Applications on number system",
+      "Fractions: Concept of Fractions, Proper Fractions, Improper Fractions, Mixed Fractions, Decimal Fractions, Comparison, Fundamental operations on fractions (addition, subtraction, multiplication and division), Representation of a fraction in pictorial form and on a number line, reciprocal of fraction, uses of fractions in daily life",
+      "Arithmetic: Unitary method, percentages, profit and loss, ratio and proportion, direct proportion, discount, simple interest, compound interest, time and work, time and distance, tax (VAT)",
+      "Geometry: Basic idea of geometry (2D & 3D shapes), types of angles, construction and measurement of angles, types of angles, lines, triangles, types of triangles, quadrilaterals, types of quadrilaterals, congruence, property of congruencies of triangles (SAS, SSS, ASA, RHS), construction of triangles and quadrilaterals, patterns with geometrical shapes, representing 3D Shapes into 2D Shapes, Euler’s relation, Properties of triangles, parallelogram, trapezium, Rhombus, Rectangle, Square and Kite, Concept of Circles, Symmetry",
+      "Measurements: Length, Weight, Capacity, Time and their Standard Units, Surface Area and volume of a cube and a cuboid, perimeter and area of triangle, quadrilateral, parallelogram, rectangle, Rhombus, Square and Trapezium",
+      "Measurements: Circumference of a circle, Area of Circle, Circular paths, other polygons and sector in a circle",
+      "Data Applications: Introduction to Data, Data Presentation, Preparation of Frequency distribution table, Bar Graph, Pictograph, Histogram, Mean, Median and Mode of ungrouped data, determination of Mean by deviation method, Cumulative Frequency Distribution Table, Frequency Polygon, Frequency Curve and Cumulative Frequency Curves",
+      "Algebra: Introduction to Algebra, Simple equations, solving linear equation in one variable, exponents and powers, Algebraic expressions, Addition, Subtraction, Multiplication, Division and Factorisation of algebraic expressions, algebraic identities"
+     ]
+    },
+    {
+     "name": "Mathematics: Pedagogy",
+     "questions": 6,
+     "marks": 6,
+     "topics": [
+      "Definitions and Nature of Mathematics",
+      "Aims, values, instructional objectives of teaching Mathematics and Academic Standards",
+      "Methods of Teaching Mathematics",
+      "Instructional material in Mathematics - TLM in Mathematics",
+      "Instructional Planning",
+      "Continuous Comprehensive Evaluation (CCE) – Formative Assessment, Summative Assessment – Processes and procedures",
+      "Designing, Administration, Analysis of scholastic Achievement test (SAT)",
+      "Diagnostic and Remedial Teaching",
+      "The Mathematics Teacher",
+      "Resource Utilization",
+      "Curriculum and Text Book"
+     ]
+    },
+    {
+     "name": "Environmental Studies: Content",
+     "questions": 24,
+     "marks": 24,
+     "topics": [
+      "My Family: Family tree, migration, changing structures of family - nuclear and joint families, festivals",
+      "Work & Play: Occupations, Child labour, Games - Local, National and International, Martial Arts, Effects of games on respiration and breathing, fairs, Circus",
+      "Plants and Animals: Plants & animals in our surroundings, Plant & Animal products, parts of a plant, photosynthesis, parts of a flower, pollination, fertilization, fruits, seeds. Wild & cultivated plants, wild & domestic animals their food, arrangement of teeth in animals",
+      "Our Food: Different types of food, storage of grains and vegetables, storage of food, Food – animal husbandry, Nutrients of food, deficiency diseases",
+      "Shelter: Need, different types of houses, electrical appliances - their use, social life in ants and honey bees, Animals shelter - variation",
+      "Air: Importance of air, composition of air, atmospheric pressure, diseases spread through air and their prevention, air pollution - causes, its impact, and measures to prevent, Green House effect",
+      "Energy: Renewable, Non-renewable, Future Energy",
+      "Water: Importance, water resources, tanks, aquatic flora and fauna, measurement of liquids, Water pollution - causes, impact, measures to prevent, purification of water, drought, floods",
+      "Our Body: Health - Cleanliness - External, Internal parts of our body, Bones, Muscles, Sense organs, Digestion, Respiration, Nervous system, Excretory system, Circulatory system, First Aid",
+      "Mapping: Direction, Mandal, District, State, India",
+      "History and culture of India: Evolution of Man, Pre-historic period, Indian culture and Heritage, Civilization, Medieval period culture, Ancient monuments, Religious movements: Jainism, Buddhism, Bhakti movement, Great personalities, Indian freedom movement, Modern India",
+      "Our country (India): Location, Area, Physical features, Climate, Natural resources, Continents and Oceans, Historical places in India, Population",
+      "Our state (Telangana): Culture, State Government, Gram Panchayat, Mandal Parishad, Municipality, Municipal Corporation, Local Emergency services, our state symbols, Livelihood, Civilization - Impact of rivers",
+      "Indian constitution: Preamble, Major concepts, Fundamental rights, Fundamental duties, Child Rights",
+      "Security: Earth Quakes, Floods, Fire, First Aid, 108, 104 Vehicles"
+     ]
+    },
+    {
+     "name": "Environmental Studies: Pedagogy",
+     "questions": 6,
+     "marks": 6,
+     "topics": [
+      "Concept and scope of Environmental Studies (Science & Social Studies)",
+      "Aims & Objectives of teaching Environmental Studies (Science & Social Studies), Academic Standards of Teaching EVS",
+      "Relation to Science and Social Studies",
+      "Curriculum and its transaction",
+      "Learning Environment",
+      "CCE"
      ]
     }
    ]
   },
   {
-   "name": "Paper 2 (classes VI–VIII)",
+   "name": "Paper II (Classes VI to VIII)",
+   "marks": 150,
    "sections": [
     {
-     "name": "Child development & pedagogy",
+     "name": "Child Development and Pedagogy",
      "questions": 30,
      "marks": 30,
      "topics": [
-      "Child development (elementary school child)",
-      "Inclusive education and children with special needs",
-      "Learning and pedagogy; learning theories"
+      "Development of child: Development, Growth & Maturation - Concept & Nature",
+      "Development of child: Principles of development & their implications",
+      "Development of child: Factors influencing Development - Biological, Psychological, Sociological",
+      "Development of child: Dimensions of Development and their interrelationships - Physical & Motor, Cognitive, Emotional, Social, Moral, Language relating to Infancy, early Childhood, late Childhood, Adolescence",
+      "Development of child: Understanding Development - Piaget, Kohlberg, Chomsky, Carl Rogers and Erikson",
+      "Development of child: Individual differences - Intra & Inter Individual differences in the areas of Attitudes, Aptitude, Interest, Habits, Thinking (Divergent & Convergent), Intelligence and their Assessment",
+      "Development of child: Development of Personality - Concept, Factors affecting development of Personality, Child Rearing Practices, Self-Concept",
+      "Development of child: Adjustment, Behavioural problems, Defense Mechanisms, Mental Health",
+      "Development of child: Methods and Approaches of Child Development – Introspection, Observation, Interview, Case study, Experimental. Anecdotal Records, Questionnaire, Rating Scales, Cross sectional and Longitudinal",
+      "Development of child: Developmental tasks and Hazards",
+      "Understanding learning: Concept, Nature of Learning - input - process - outcome",
+      "Understanding learning: Factors of Learning - Personal and Environmental",
+      "Understanding learning: Approaches to Learning and their applicability - Behaviourism (Skinner, Pavlov, Thorndike), Constructivism (Piaget, Vygotsky), Gestalt (Kohler, Koffka) and Observational (Bandura)",
+      "Understanding learning: Dimensions of Learning - Cognitive, Affective and Performance",
+      "Understanding learning: Motivation and Sustenance - its role in learning",
+      "Understanding learning: Memory & Forgetting",
+      "Understanding learning: Transfer of Learning",
+      "Pedagogical concerns: Teaching and its relationship with learning and learner",
+      "Pedagogical concerns: Learners in Contexts: Situating learner in the socio-political and cultural context",
+      "Pedagogical concerns: Children from diverse contexts - Children With Special Needs (CWSN), Inclusive Education",
+      "Pedagogical concerns: Understanding of pedagogic methods - Enquiry based learning, Project based learning, Survey, Observation and Activity based learning, Co-operative & Collaborative Learning",
+      "Pedagogical concerns: Individual and Group learning: Issues and concerns with respect to organizing learning in class room like Study habits, Self learning and Learning to learn skills",
+      "Pedagogical concerns: Organizing learning in heterogeneous class room groups - Socio-economic background, Abilities and Interest",
+      "Pedagogical concerns: Paradigms of organizing Learning - Teacher centric, Subject centric and Learner centric",
+      "Pedagogical concerns: Theory of Instruction - Bruner",
+      "Pedagogical concerns: Teaching as Planned activity - Elements of Planning",
+      "Pedagogical concerns: Phases of Teaching - Pre active, Interactive and Post active",
+      "Pedagogical concerns: General and Subject related skills, competencies required in teaching and attributes of good facilitator",
+      "Pedagogical concerns: Learning resources - Self, Home, School, Play, Community, Technology",
+      "Pedagogical concerns: Class room Management: Role of student, teacher, Leadership style of teacher, Creation of non-threatening learning environment, Managing behaviour problems, Guidance & Counselling, Child abuse, Punishment and its legal implications, Rights of a child, Time Management",
+      "Pedagogical concerns: Distinction between Assessment for Learning & Assessment of Learning, School based Assessment, Continuous & Comprehensive Evaluation: Perspective & Practice",
+      "Pedagogical concerns: Understanding teaching & learning in the context of NCF, 2005 & Right To Education Act, 2009"
      ]
     },
     {
-     "name": "Language I (Telugu / Urdu / Hindi etc.)",
+     "name": "Language I (Telugu)",
      "questions": 30,
      "marks": 30,
      "topics": [
-      "Reading comprehension and grammar",
-      "Pedagogy of language development"
+      "Reading comprehension (poetry, prose)",
+      "Telangana literature and culture (ancient, modern), based on the textbooks designed in 2015: Telangana poets and writers, other Telugu poets and writers in the new textbooks, literary forms (prakriyalu), satakams, arts and artists, celebrations, games/songs",
+      "Vocabulary: proverbs, idioms, riddles, Telangana vocabulary, meanings, words with several meanings (nanarthalu), synonyms, etymological meanings (vyutpattyarthalu), prakruti-vikrutulu",
+      "Language elements: dvitva, samyukta and samslesha letters, sentences, varga yukkulu, parushalu, saralalu, parts of speech, genders, numbers, tenses, case markers (vibhaktulu), indeclinables (avyayalu), punctuation marks, Telugu and Sanskrit sandhis, samasalu, verbs (finite, non-finite), types of sentences (exclamatory, imperative, interrogative, doubt, permission, prohibitive), direct and indirect speech, active and passive voice (kartari, karmani), prosody (chandassu), figures of speech (alankaralu), change of meaning (artha viparinamam)",
+      "Pedagogy: language, mother tongue, aims of teaching the mother tongue",
+      "Pedagogy: language: different concepts, nature, classroom application",
+      "Pedagogy: language skills / competencies to be achieved, classroom application",
+      "Pedagogy: planning (writing plans), textbooks",
+      "Pedagogy: literary forms: teaching methods, modern trends in teaching, teaching skills",
+      "Pedagogy: teaching-learning material",
+      "Pedagogy: continuous comprehensive evaluation: formative evaluation, summative evaluation"
      ]
     },
     {
-     "name": "Language II (English)",
-     "questions": 30,
-     "marks": 30,
+     "name": "Language II (English): Content",
+     "questions": 24,
+     "marks": 24,
      "topics": [
-      "Comprehension, grammar and vocabulary",
-      "Pedagogy of English teaching"
+      "Parts of Speech",
+      "Tenses",
+      "Active voice & Passive voice",
+      "Prepositions and Articles",
+      "Degrees of comparison",
+      "Clauses",
+      "Verbs - Main Verbs - Auxiliary Verbs",
+      "Adverbs - Types of Adverbs",
+      "Conjunction - coordinating conjunction - subordinating conjunction",
+      "Direct and Indirect speech",
+      "Questions and question tags",
+      "Types of sentences - simple, compound and complex - synthesis of sentences",
+      "Phrases - uses of phrases",
+      "Composition - letter writing – precise writing",
+      "Comprehension",
+      "Vocabulary - Antonyms, Synonyms and Spellings",
+      "Meaning of idiomatic expressions",
+      "Correction of Sentences",
+      "Sequencing of the Sentences in the given paragraph",
+      "Error identification within a sentence"
      ]
     },
     {
-     "name": "Mathematics & Science OR Social Studies (choose one)",
-     "questions": 60,
-     "marks": 60,
+     "name": "Language II (English): Pedagogy",
+     "questions": 6,
+     "marks": 6,
      "topics": [
-      "Mathematics content and pedagogy",
-      "Science content and pedagogy",
-      "Social studies content and pedagogy"
+      "Aspects of English: (a) English language - History, nature, importance, principles of English as second language. (b) Problems of teaching / learning English",
+      "Objectives of teaching English",
+      "Phonetics / Transcription",
+      "Development of Language skills: (a) Listening, Speaking, Reading & Writing (LSRW). (b) Communicative skills - Imparting values through Communication",
+      "Approaches, Methods, Techniques of teaching English: (a) Introduction, definition & types of Approaches, Methods & Techniques of teaching English (b) Remedial teaching",
+      "Teaching of structures and vocabulary",
+      "Teaching learning materials in English Language Teaching",
+      "Lesson Planning",
+      "Curriculum & Textbooks - Importance and its need",
+      "Evaluation in English Language Teaching - CCE"
+     ]
+    },
+    {
+     "name": "Part IV option (a) Mathematics: Content",
+     "questions": 24,
+     "marks": 24,
+     "topics": [
+      "Number System: Prime and Composite Numbers, Tests of divisibility, whole numbers, integers, fractions, decimal fractions, L.C.M. and G.C.D., rational numbers and irrational numbers",
+      "Number System: Properties of numbers, Real numbers; laws of exponents, squares, square roots, cubes, cube roots, finding missing number represented as alphabets in sums involving array of four operations, number patterns, number puzzles, Euclid division lemma, concept of logarithms",
+      "Arithmetic: Ratio and proportion, simple interest, compound interest, Time and distance, Discount, tax, time and work, profit and loss",
+      "Sets: Concept of set, set language, empty set, finite and infinite sets, subset and equality of sets, cardinal number of set, set operations, representation of sets, Venn diagrams and their properties",
+      "Algebra: Introduction to Algebra, expressions, exponents and powers, Factorization special products and expansions, linear equations and their graphs, polynomials, Quadratic equations and its applications, concept of progressions, progressions (AP and GP). nth term and sum of the first n terms in AP, nth term of GP",
+      "Geometry: History of Geometry, Contribution of India in the Development of Geometry, Euclid Geometry, Lines and Angles, Similar Triangles, Pythagoras theorem, congruency of triangles, Properties of Circles, Triangles, Quadrilaterals and polygons, Parts of Circle: Construction of Circle, Triangles and Quadrilaterals, Circles and concurrent lines in triangles, Co-ordinate Geometry, Co-ordinates of a point, plotting of points, representing of linear equations in two variables (of the form ax+by+c=0) in the Cartesian coordination system)",
+      "Geometry: Linear equations with 2 variables, slope of a line, distance between two points in a plane, section formula, Area of a triangle, collinearity of points in a co-ordinate plane, centroid of a triangle, symmetry",
+      "Mensuration: Perimeter and Area of a Square and Rectangle. Area of Triangle, Circle, Ring and Quadrilaterals",
+      "Mensuration: Surface area and volume of Cube, Cuboid, Lateral & total Surface area and volume of a cylinder, cone, sphere and hemisphere, conversion of one solid to another shape, surface area and volume of combination of solids",
+      "Data Handling: Collection and Classification of Data, Frequency distribution table, Tally marks, Bar graph, Pictograph and Pie diagrams, mean, median and mode for un-grouped and grouped data, cumulative frequency table and ogive curves, concept of probability, simple problems (day to day life situation) on single events, concept of complementary events",
+      "Trigonometry: Introduction of Trigonometry, Relationship between ratios, values of trigonometric ratios, (0°, 30°, 45°, 60° and 90°) Trigonometric identities, trigonometric ratios of complementary angles, applications of trigonometry, Angle of elevation and depression, simple problems"
+     ]
+    },
+    {
+     "name": "Part IV option (a) Mathematics: Pedagogy",
+     "questions": 6,
+     "marks": 6,
+     "topics": [
+      "Definition and Nature of Mathematics",
+      "Aims, values, instructional objectives of teaching Mathematics and Academic Standards",
+      "Methods of Teaching Mathematics",
+      "Instructional material in Mathematics - TLM in Mathematics",
+      "Instructional Planning",
+      "Continuous Comprehensive Evaluation (CCE) – Formative Assessment, Summative Assessment – Processes and procedures",
+      "Designing, Administration, Analysis of scholastic Achievement Test (SAT)",
+      "Diagnostic and Remedial Teaching",
+      "The Mathematics Teacher",
+      "Resource Utilization",
+      "Curriculum and Text Book"
+     ]
+    },
+    {
+     "name": "Part IV option (a) Science: Content",
+     "questions": 24,
+     "marks": 24,
+     "topics": [
+      "Natural Resources (Air, Water): Water pollution, Harnessing of water, States of water, Hardness of water, water pressure; Air pollution, Atmospheric Pressure, Air pressure, Archimedes' principle, Pascal's law, Bernoulli's Principle, Hydrometer, Barometer",
+      "Natural Resources (Air, Water): Laws of floatation, Specific gravity, Surface tension, Fluid Mechanics",
+      "Our Universe: Solar eclipse – lunar eclipse - Constellation - Zodiac, Space travel; Solar system, Satellites, stars, comets; Earth",
+      "Natural Phenomenon: Light: How can we see objects – shadows – Reflection of light – laws of reflection – plane mirrors and images – Virtual image, real image, pinhole camera, periscope, kaleidoscope – spherical mirrors and images – Fermat’s Principle – Applications of reflection of light – Refraction of light – laws of refraction – refractive index, Snell’s law – total internal reflection and its applications – refraction through glass prisms and slabs – refraction at curved surfaces and through lenses – images formed by lenses and ray diagrams – construction of human eye – least distinct vision – defects of vision - formation of rainbow - dispersion of light",
+      "Natural Phenomenon: Sound: Sources of sound, Production and propagation of sound – construction of human ear and its working – Properties of sound – audible range - Sound Pollution, Sound Waves, Kinds of Sound Waves, characteristics of sound waves – reflection of sound – echo – uses of ultrasonic sounds - Musical instruments",
+      "Natural Phenomenon: Heat: Concept of heat and temperature – thermal equilibrium - Measurement of Temperature – Types of Thermometers – specific heat and its applications in daily life – methods of mixtures – evaporation – condensation – boiling point – melting point",
+      "Mechanics (Kinematics, Dynamics): Concept of motion and rest. Types of Motion; Speed, Velocity, Acceleration, Newton's Laws of Motion, force – types of force – resultant force – Friction - types of friction – factors influencing the friction – fluid friction – gravitation – Newton’s law of gravitation – centre of gravity and stability",
+      "Mechanics (Kinematics, Dynamics): Work and energy – types of energy – conservation of energy",
+      "Magnetism and Electricity: Magnetism: Natural Magnets and Artificial Magnets, properties of Magnets, uses of magnets – methods of magnetization - Magnetic Induction – magnetic field – Magnetic lines of force",
+      "Magnetism and Electricity: Electricity: Electric Circuit - Primary Cells – conductors and insulators – electric charge – electric field – electric potential – potential difference – EMF – Ohm’s law – resistance – specific resistance – resistances in series and parallel – heating effects of electric current – electric power – magnetic effects of electric current – solenoid – Fleming’s left hand rule – electric motor – electromagnetic induction – electric generator – electrical conductivity of liquids – electro plating – Faraday’s laws of electrolysis",
+      "Matter around us: States of matter – properties of matter – substances and mixtures – methods of separation of mixtures – fibers – types of fibers, plastics – types of plastics – use of plastics and environment",
+      "Matter around us: Acids, bases and salts – neutralization - metals and non metals – physical and chemical properties of metals and non-metals – Coal and petroleum – combustion and fuels – types of combustion – temperature of combustion – calorific value",
+      "Laws of Chemical Combination and Chemical Calculations: Physical change, chemical change; Laws of chemical combination, chemical reactions and calculations. Types of chemical reactions",
+      "Atomic Structure: Atoms and molecules – elements – atomicity – Dalton’s atomic theory – Ions – atomic mass – valency – molecular mass – concept of mole – molar mass – Thomson model of atom, Rutherford model of atom – Bohr’s model of atom – atomic number – Isotopes – quantum numbers – electronic configuration",
+      "Periodic classification and chemical bonding: Dobereiner triads – Newlands’ law of octaves – Mendeleev’s periodic table – long form of periodic table – changes of properties of elements in groups and periods",
+      "Periodic classification and chemical bonding: Chemical Bond – ionic bond – covalent bond – shapes of molecules – electron valency theory – properties of ionic and covalent substances",
+      "Metallurgy: Extraction of metals and steps – reactivity of metals and its role in extraction of metals – various methods of extraction of metals",
+      "Biology: Its importance in everyday life",
+      "Living World - Characteristics: Classification of Plants and Animals and their characteristics. a) Cell: Concept, Cell theory, differences between Plant cell and Animal cell, Cell divisions, Cell organelles. b) Tissues - Animal tissues, plant tissues",
+      "Plant World: Types of plants: Parts of a plant - their functions, seed dispersal, fibers from plants",
+      "Plant World: Reproduction - Asexual, Sexual, Vegetative propagation, Nutrition, Photosynthesis, Excretion, Respiration, Economic importance of plants. Economic importance of Plants, Agriculture, Crop diseases & pest control measure",
+      "Animal World: Movements, Organ systems and their functions including man; Digestive system, Respiratory system, Circulatory system, Excretory system, Nervous system, Endocrine system, Skeletal system, Reproductive system, Sense organs in man, Nutrition; Deficiency diseases in man, First Aid, HIV/AIDS, animal behaviour; Economic importance of Animals, Animal husbandry, Pisciculture, Sericulture",
+      "Microbes: Bacteria, Viruses, Fungi, Protozoan — useful and harmful microbes, microbial diseases in plants & animals",
+      "Our Environment: Biotic & Abiotic factors, Natural resources, Biodiversity, different eco systems, air pollution, water pollution, soil pollution, carbon cycle, nitrogen cycle, oxygen cycle",
+      "Recent trends in Biology: Hybridization, Genetic engineering, Gene banks, Gene therapy, Tissue Culture"
+     ]
+    },
+    {
+     "name": "Part IV option (a) Science: Pedagogy",
+     "questions": 6,
+     "marks": 6,
+     "topics": [
+      "Definition, Nature, Structure and History of Science",
+      "Aims, Values, Instructional Objectives of teaching Science and Academic Standards in Science",
+      "Methods of Teaching Science",
+      "Instructional Material in Teaching Science - TLM in Science",
+      "Instructional Planning",
+      "Science Laboratory",
+      "Science Teacher - Changing Roles",
+      "Science Curriculum and its transaction, NCF-2005, SCF-2011",
+      "Science Textbooks",
+      "Evaluation - CCE - Formative Assessment, Summative Assessment - Designing and Administration - Analysis of Scholastic Achievement Test (SAT)"
+     ]
+    },
+    {
+     "name": "Part IV option (b) Social Studies: Content",
+     "questions": 48,
+     "marks": 48,
+     "topics": [
+      "Diversity on the Earth: Maps - scale - cardinal points - types of maps - evolution of maps - conventional signs - contour lines",
+      "Diversity on the Earth: Globe - oceans and continents - latitudes and longitudes - origin of earth - realms of the earth (lithosphere, atmosphere, hydrosphere, biosphere) - landforms - movements of the earth and its effect - seasons - interior of the earth",
+      "Diversity on the Earth: Solar Energy - insolation - temperature and its measuring - terrestrial radiation - polar regions",
+      "Diversity on the Earth: Elements of climate - types of rainfall",
+      "Diversity on the Earth: Europe, Africa - location - physical features - climate - forests and wild life - population - agriculture – minerals - industries - transportation - trade, exports and imports",
+      "Diversity on the Earth: Geography of India and Telangana - physical features - rivers and other water sources - seasons – forests - climate and its factors affecting - floods and droughts - forests and animal wealth - soils – electricity - agriculture - mineral wealth - industries - population, literacy rate - density of population – settlements and migration - transportation",
+      "Production, exchange and livelihoods: Livelihood of earliest people – sites in Telangana – domestication – settled life – Agriculture – types of farming – crop seasons – problems of agriculture and agricultural labourers and small farmers – contract farming – agriculture in Telangana – trade and marketing – Self Help Groups – agricultural markets yards – Minimum Support Price – trading paddy in Telangana – land holdings – phases in agricultural development – green revolution – organic farming",
+      "Production, exchange and livelihoods: Production – handicrafts and handlooms – cooperative societies and their role – industrial revolution – sources of energy – trade in industrial products – urbanization and slums – production in a paper factory – process of making paper – transport system in Telangana – employment in transport – congestion and pollution",
+      "Production, exchange and livelihoods: Industries – factors of location – agro based and mineral based industries – automobile industries and IT – phases in industrial development – Industrial policies – growth in production – environmental problems",
+      "Production, exchange and livelihoods: Service Activities – categories – importance – challenges",
+      "Production, exchange and livelihoods: Money and Banking – Barter System – exchange with money – evolution of money – emergence of banks – commercial banking – types of deposits – Cheques and Demand Drafts – loans – Internet Banking – credit in the financial system – financial literacy",
+      "Production, exchange and livelihoods: Prices and Cost of Living – price’s effect on people – inflation – consumer price index – regulation of prices – government budget and taxation – VAT",
+      "Production, exchange and livelihoods: Production and Employment – sectors of the economy – National Income (GDP) – Per capita Income – HDI – employment – organized and unorganized sectors – impact of technology on three sectors of the economy",
+      "Production, exchange and livelihoods: Public Health and Government – health care services – public and private health insurance",
+      "Production, exchange and livelihoods: Globalization – flows in economic exchange – MNCs – Foreign trade – factors enabling globalization – WTO, IMF impact",
+      "Production, exchange and livelihoods: Food Security and Nutritional Status of India – PDS – sustainable development meaning – sustainable development with equity",
+      "Political systems and governance: Tribal Panchayat system - present local body system (Gram Panchayat, Mandal Parishad and Zilla Parishad) & Urban Governments - formation and functions",
+      "Political systems and governance: Emergence of kingdoms and republics - first empires - Mauryas - Rajputs - Rashtrakutas – Cholas – Deccan kingdoms - Satavahana - Kushans - Guptas",
+      "Political systems and governance: Regional Kingdoms: Kakatiyas - Vijayanagara Empire - Qutubshahis",
+      "Political systems and governance: Mughals - Asafjahis - British Empire - landlords and tenants under the British and Nizams and Mughals - peasant movement in Hyderabad",
+      "Political systems and governance: National Movement in India - Muslim League - partition and migration - merging of princely states - and Freedom Movement in Hyderabad State",
+      "Political systems and governance: Making of laws and implementation of laws - Assembly - Council and Parliament - Election process - WALTA Act-2002",
+      "Political systems and governance: Indian Constitution - formation - features and preamble - Justice - Rule of Law - Judicial System - civil and criminal laws - levels of courts",
+      "Political systems and governance: Changing cultural traditions in Europe 1300-1800 - renaissance - reformation - modern science",
+      "Political systems and governance: Democratic and National Movements - England, American and French revolutions - unification of Germany and Italy. Expansion of Democracy in Myanmar and Libya - Civil Liberties",
+      "Political systems and governance: Industrialization and social change - Britain, Germany and France - movements of women, workers (Socialism)",
+      "Political systems and governance: Colonialism in Latin America, Asia and Africa - impact on India and other regional movements",
+      "Political systems and governance: World Wars I and II - reasons - Treaty of Versailles - League of Nations - Holocaust - Nazism - Fascism, consequences - Great depression",
+      "Political systems and governance: National Liberation Movements in China, Vietnam and Nigeria",
+      "Political systems and governance: Post War World and India - UNO - NAM - west Asian conflicts - peace movements and collapse of USSR",
+      "Political systems and governance: Independent India - first general elections - SRC - Relation with neighboring countries – regional agitations and formation of parties - coalition governments - Emergency period - Mandal commission - economic liberalism",
+      "Political systems and governance: The Movement for the formation of Telangana - Gentlemen's Agreement - reasons for Telangana demand - different JACs - TRS - achieving Telangana",
+      "Political systems and governance: Disaster management - types of disasters - drought - accident related - threat of terrorism - human induced disasters",
+      "Political systems and governance: Traffic Education - traffic signals - signs - necessary documents",
+      "Social organization and inequities: Diversity in India - gender inequalities - sex ratio - employment - status of women and their work with wages - women protection acts",
+      "Social organization and inequities: Caste discriminations - reformers initiations",
+      "Social organization and inequities: Abolition of Zamindari System - Rural poverty at the time of independence - Land ceiling - Bhoodan Movement",
+      "Social organization and inequities: Poverty – distress in rural areas – poverty as chronic hunger – food inequality – elimination of poverty – access to affordable food – the right to life",
+      "Social organization and inequities: Human Rights and Fundamental Rights - Right to Information - Right to Education - Lok Adalat",
+      "Social organization and inequities: Social Movements - Civil Rights movement in USA - Green Peace movements - Bhopal gas disaster – NBM - Meira Paibi - Human Rights Movement in USSR",
+      "Religion and society: Religion and society in early times - Indus Valley Civilization - Vedas – Hinduism, Buddhism, Jainism, Christianity, Islam, Bhakti movement, new religious developments in India",
+      "Religion and society: Folk - religion – communal worship of folk deities. The antiquity of folk traditions – inter mixing of village deities and high religious traditions",
+      "Religion and society: Social and Religious Reforms Movement – Christian Missionaries and Oriental Scholars – Religious Movements of Bengal and Punjab – Reform and Education among Muslims – Reform Movements in Nizam Dominions – Women and Dalits in freedom movements",
+      "Religion and society: Understanding Secularism",
+      "Culture and communication: Indian Heritage and Culture - Historical sites",
+      "Culture and communication: Language, writing and script – Vedas – epics – jataka stories – sangam literature in Tamil",
+      "Culture and communication: Sculpture and Buildings – Harappan cities – Buddhist Stupas and Viharas – rock cut chaityas",
+      "Culture and communication: Rulers and Buildings – Engineering skills and construction (temples, mosques, tombs, forts and tanks) – destruction of temples – imperial style of Vijayanagara period",
+      "Culture and communication: Performing arts - Film and Print Media – Evolution of cinema – influence of films on the society – role of newspapers in cultural awakening and freedom movement",
+      "Culture and communication: Sports: Nationalism and Commerce"
+     ]
+    },
+    {
+     "name": "Part IV option (b) Social Studies: Pedagogy",
+     "questions": 12,
+     "marks": 12,
+     "topics": [
+      "Social Sciences as an integrating area of study: Context and concerns - Distinguishing between Natural and Social Sciences - Social Studies and various Social Sciences – contributions of some eminent Social Scientists",
+      "Aims and objectives of learning Social Sciences - values through Social Sciences - learning objectives and illustrations - learning objectives in constructivist approach - Academic Standards",
+      "School curriculum and resources in Social Sciences - NCF-2005, RTE-2009, SCF-2011 - syllabus - Resources - Dale’s Cone of Experience",
+      "Teaching – Learning Geography – space, resources and development",
+      "Teaching – Learning Economics – State, market and development",
+      "Approaches and strategies for learning Social Sciences - collaborative learning approach – 5E learning model – problem solving approach – planning – concept mapping",
+      "Teaching – Learning History",
+      "Teaching – Learning of Political Science, Democracy and Development",
+      "Community Resources and Social Sciences Laboratory",
+      "Tools and techniques of assessment for learning: Social Sciences - Evaluation – CCE – assessment framework – assessment learning of students with special needs"
      ]
     }
    ]
@@ -107,9 +458,11 @@
  ],
  "sources": [
   "https://schooledu.telangana.gov.in",
-  "https://www.pw.live/teaching/exams/tg-tet-syllabus",
-  "https://www.careerpower.in/ts-tet-syllabus.html"
+  "https://tgtet.aptonline.in/UI/HomePage/HomePage.aspx",
+  "https://tgtet.aptonline.in/UI/HomePage/Syllabus.aspx",
+  "https://tgtet.aptonline.in/Documents/TGTET-Janury-2027-Information%20Bulletin.pdf",
+  "https://tgtet.aptonline.in/Documents/TGTET-Janury-2027-Notificaiton.pdf"
  ],
  "id": "tg-tet",
- "checked": "2026-11-06"
+ "checked": "2026-12-05"
 }

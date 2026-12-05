@@ -74,7 +74,7 @@ def link(title, url, **more):
 def extras(e, y, subjects):
     """What makes the app more than a checklist: marks per paper, the target score, free links and the exam guide.
     Everything comes from the kit JSON (checked facts); nothing is made up here."""
-    papers = [{"en": p["name"], "te": p.get("name_te", ""), "m": sum(int(x.get("marks") or 0) for x in p["sections"])} for p in e["papers"]]
+    papers = [{"en": p["name"], "te": p.get("name_te", ""), "m": int(p.get("marks") or 0) or sum(int(x.get("marks") or 0) for x in p["sections"])} for p in e["papers"]]   # a paper with either/or sections states its own total
     marks = {x["name"]: int(x.get("marks") or 0) for p in e["papers"] for x in p["sections"]}
     if y:   # YAML subjects carry "Paper II"; the JSON paper is "Paper II: History, Polity & Society"
         for sub, ys in zip(subjects, y["subjects"]):

@@ -1,0 +1,156 @@
+Source: Telangana State Level Police Recruitment Board (TSLPRB) NOTIFICATION Rc No. 189 / Rect. / Rect.2 / 2026 dated 29th July 2026, SCT Police Constable (Civil) and equivalent posts (57 pages): para 16 "Selection Procedure / Scheme" (PDF pages 25-30), Annexure II (page 44) and Annexure III (page 45).
+URL: https://doc.tgprb.in/PC+(Civil+et+al)+2026+Notification+dated+29-07-2026.pdf
+Downloaded 2026-12-05 from www.tgprb.in (home page > Police Recruitment — 2026 > SCT PC Civil and / or Equivalent > Notification).
+PDF sha256: 12287d8a9a96a3583d7fe42f3d79a2fe615c7971917f48d1a0a6a06f078814b7
+Negative marking: the whole notification text has the word "negative" once, for the Preliminary Written Test only: "In all other cases, 20% of full marks shall be awarded as negative mark for that question." The Final Written Examination notes state no negative-marking rule.
+Exam mode: stated for both tests: "Candidates have to answer the questions on an OMR answer sheet using Blue / Black Ball Point pen only." No computer-based test is mentioned.
+Also read on 2026-12-05: Supplementary Notification dated 15-08-2026 and Second Supplementary Notification dated 10-09-2026 (both change the upper age limit only), and the board's press notes up to 29-11-2026: none changes the scheme or syllabus.
+Text below is pdftotext -layout output of those parts, unedited except for trailing spaces and blank lines; a dashed line marks where lines between two parts were left out.
+
+   16. SELECTION PROCEDURE / SCHEME
+   The Selection Procedure/Scheme of the Examination will be as follows --
+
+   A) Preliminary Written Test (PWT): All the eligible registered Candidates shall
+   be required to appear for the Preliminary Written Test in one paper (three hours
+   duration) for 200 marks (200 Questions). Hall Ticket will be issued Online for
+   this purpose. Syllabus for the PWT is given at Annexure - II.
+
+   Note:
+
+Rc No. 189 / Rect. / Rect-2 / 2026 dated 29th July 2026                       Page 25 of 57
+   1) The minimum marks to be secured by the Candidates in order to qualify in the
+   Preliminary Written Test paper is 30% for OCs including EWS, 25% for BCs and
+   20% for SCs / STs / Ex-Servicemen / Home guards.
+   2) Questions in the Paper shall be objective in nature. Candidates have to answer
+   the questions on an OMR answer sheet using Blue / Black Ball Point pen only.
+   3) For each question, the Candidate shall be awarded full marks, assigned to that
+   question, if he / she darkened only one bubble that corresponds to the correct
+   answer. In case the Candidate has not darkened any bubble, the Candidate shall
+   be awarded zero mark for that question. In all other cases, 20% of full marks shall
+   be awarded as negative mark for that question.
+   4) Questions in the Written Test shall be set in English-Telugu & English Urdu
+   languages and in case of terminology of Science technology / Management
+   transliteration will be employed at the experts discretion. In case of any ambiguity
+   or spelling mistake in Translation / Transliteration in any Question in Telugu or
+   Urdu language, English version shall be considered as final and the correct
+   version.
+
+   5) Wherever any question/s are deleted in the final Answer key in Preliminary
+   Written Test, each Candidate will be compensated with reference to deleted
+   questions in proportion to percentage of the marks obtained by him / her in the
+   other questions (which remain undeleted).
+
+- - - - - - - - - - (lines left out here) - - - - - - - - - -
+
+   B) Sequence of Physical Efficiency Test and Physical Measurements:-
+   Candidates who qualify in the above Preliminary Written Test, shall be required
+   to undergo the following tests and qualify as specified below:
+
+- - - - - - - - - - (lines left out here) - - - - - - - - - -
+
+   C) Final Written Examination (FWE): Candidates who qualify in the above
+   Physical Efficiency Test shall be required to appear for the Final Written
+   Examination for 1(one) paper of 3 (three) hours duration, as described below.
+   Syllabus for this exam is given in Annexure - III.
+
+                               Post Code Nos                Max. Marks
+
+                   Post Code Nos. 21, 26, 27 and 28              200
+                   Post Code Nos. 22, 23 and 25                  100
+   Note:-
+   1) The minimum marks to be secured by the candidates in order to qualify in the final
+   written examination in the paper is 40% for OCs including EWS, 35% for BCs and 30%
+   for SCs / STs / Ex-Servicemen. The same minimum qualifying marks shall apply to the
+   Candidates who belong to special categories referred at para 21 in respect of their open
+   / social categories.
+
+   2) Questions in written examination will be objective in nature. Candidates have to
+   answer the questions on an OMR answer sheet using Blue / Black Ball Point pen only.
+
+   3) Questions in the Written Examination shall be set in English-Telugu & English Urdu
+   languages and in case of terminology of Science technology / Management
+   transliteration will be employed at the experts discretion. In case of any ambiguity or
+
+Rc No. 189 / Rect. / Rect-2 / 2026 dated 29th July 2026                         Page 29 of 57
+   spelling mistake in Translation / Transliteration in any Question in Telugu or Urdu
+   language, English version shall be considered as final and the correct version.
+
+   4) While evaluating Objective type Papers, the marks for the deleted questions, if any,
+   will be awarded to each Candidate proportionately and the marks would be considered
+   up to 3 (three) decimal places, to determine the merit of the Candidate. Thus, with
+   reference to deleted questions, each Candidate will be compensated in proportion to his
+   / her percentage of marks obtained in the rest of the questions (which remain undeleted).
+
+   5) Appearance in all the Test(s) and Written Examination(s) is compulsory. Absence in
+   any of the above Test(s) / Examination(s) shall automatically render a Candidate
+   disqualified
+
+   6) Mere securing of minimum qualifying marks does not vest any right in a Candidate
+   to be considered for selection
+
+   D) No Postponement / Reconsideration of Tests including PMT / PET during
+   recruitment process:- Candidates should be fit in all aspects at all stages of
+   recruitments including PMT / PET. No Postponement / reconsideration of stages under
+   any circumstances shall be allowed. A Candidate has to undergo the tests including PMT
+   / PET on the designated day in the sequential order as prescribed above.
+
+- - - - - - - - - - (lines left out here) - - - - - - - - - -
+
+   E) Final Selection:
+   i) For Post Code No. 21: The final selection of the Candidates will be made
+   strictly on relative merit, as obtained by them based on their score in the Final
+   Written Examination. 95% of the vacancies of SCT PC (Civil) in the Police
+   Districts / Commissionerates as organised under “The Telangana Public
+   Employment (Organization of Local Cadres and Regulation of Direct
+   Recruitment) Order, 2018” r/w GO Ms No 170, GA (SPF.II) Department, dated
+   04-08-2021 shall be filled up from the local Candidates of the respective Police
+   Districts / Commissionerates.
+
+- - - - - - - - - - (lines left out here) - - - - - - - - - -
+
+                                     ANNEXURE - II
+              SYLLABUS FOR PRELIMINARY WRITTEN TEST
+       (INTERMEDIATE STANDARD) (OBJECTIVE TYPE) (200 QUESTIONS)
+
+      1. English*
+      2. Arithmetic
+      3. General Science
+      4. History of India, Indian culture, Indian National Movement
+      5. Principles of Geography, Indian Geography, Polity and Economy
+      6. Current events of national and international importance
+      7. Test of Reasoning / Mental Ability
+      8. Contents pertaining to the State of Telangana.
+
+   * The questions relating to English Language in the syllabus will be set in English
+   only in the Telugu/Urdu versions of the question paper also.
+
+   Note: In case any dispute about any question or answer, the decision taken by the
+   Subject Expert Committee shall be final. The Board does not prescribe any
+   particular textbook or publication and is not bound by the material appearing in
+   any book or publication.
+
+                                          ******
+
+Rc No. 189 / Rect. / Rect-2 / 2026 dated 29th July 2026                    Page 44 of 57
+                                     ANNEXURE - III
+             SYLLABUS FOR FINALWRITTEN EXAMINATION
+       (INTERMEDIATE STANDARD) (OBJECTIVE TYPE) (200 QUESTIONS)
+
+      1. English*
+      2. Arithmetic
+      3. General Science
+      4. History of India, Indian Culture, Indian National Movement
+      5. Principles of Geography, Indian Geography, Polity and Economy
+      6. Current events of national and international importance
+      7. Test of Reasoning / Mental Ability
+      8. Personality test (the questions will be from Ethics, Sensitivity to Gender
+          and weaker sections, social awareness, Emotional Intelligence)
+      9. Contents pertaining to the State of Telangana
+
+   *The questions relating to English Language in the syllabus will be set in English
+   only in the Telugu / Urdu versions of the question paper also.
+
+   Note: In case any dispute about any question or answer, the decision taken by the
+   Subject Expert Committee shall be final. The Board does not prescribe any
+   particular textbook or publication and is not bound by the material appearing in
+   any book or publication.

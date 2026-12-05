@@ -1,6 +1,8 @@
 Source: TGPSC Notification No. 02/2024, Group-I Services, Annexure-II "Scheme and Syllabus".
 Downloaded 2026-12-05 from websitenew.tgpsc.gov.in > Direct Recruitment > 02/2024 - GROUP-I SERVICES.
 PDF sha256: 14677658797210c4e6dadbcfdb5236a7f378b375b965dce30a6bc92082cc49e8
+URL: https://websitenew.tgpsc.gov.in/preview/RElSRUNUUkVDUlVJVE1FTlROT1RJL05PVElGSUNBVElPTl9OT18wMi0yMDI0X0dyb3VwLUlfU2VydmljZXMgKDEpMjAyNDAyMjAxNDA3MzcucGRmr95v17a0y2d8i13v (notification dated 19/02/2024, 50 pages; Annexure-II is PDF pages 26-35; sha256 re-checked 2026-12-05).
+Negative marking and mode: the whole notification was searched for "negative", "wrong answer", "incorrect", "deduct", "penalty", "0.25", "1/4", "1/3": no negative-marking rule is stated anywhere in it. Para 1.6: the Preliminary Test (objective type) will be held in OMR based offline mode or Computer Based Recruitment Test (CBRT) mode, as the Commission decides. Para 1.8: the Main Examination is descriptive type, with digital display or conventional hard copy question paper. Para 12.1: both stages are in English, Telugu and Urdu; General English is qualifying and its marks are not counted for ranking.
 Text below is pdftotext output of that annexure, unedited except for trailing spaces and blank lines.
 
                                ANNEXURE-II

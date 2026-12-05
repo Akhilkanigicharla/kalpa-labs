@@ -298,11 +298,13 @@
   "world": "b6",
   "priority": "P2",
   "owner": "FinOps",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-03T10:30:00Z",
   "context_chars": 4000,
   "title": "A149 prep: TimesFM licence, model size and CPU run time, with sources",
-  "details": "For google-research/timesfm: (1) the licence of the code and of the model weights on Hugging Face (quote the licence line and link both pages); (2) the smallest current checkpoint name and its size in MB; (3) any published CPU-only inference time for a 30-step forecast; (4) the minimal Python install line. Two sources per fact, write 'unverified' if only one. Do not invent numbers."
+  "details": "For google-research/timesfm: (1) the licence of the code and of the model weights on Hugging Face (quote the licence line and link both pages); (2) the smallest current checkpoint name and its size in MB; (3) any published CPU-only inference time for a 30-step forecast; (4) the minimal Python install line. Two sources per fact, write 'unverified' if only one. Do not invent numbers.",
+  "updated": "2026-12-05T08:49:11Z",
+  "output": "00-hq/knowledge/K207.md"
  },
  {
   "id": "K208",
@@ -313,6 +315,9 @@
   "created": "2026-12-03T10:30:00Z",
   "context_chars": 8000,
   "title": "A91 prep: Ledger Peaks DEPTH.md gap list",
-  "details": "Read 06-finops/DEPTH.md and 06-finops/PLAN.md. List every DEPTH item that is not marked built, one line each with the file or test that would prove it, in DEPTH order. Max 20 lines. Do not mark anything built."
+  "details": "Read 06-finops/DEPTH.md and 06-finops/PLAN.md. List every DEPTH item that is not marked built, one line each with the file or test that would prove it, in DEPTH order. Max 20 lines. Do not mark anything built.",
+  "updated": "2026-12-05T08:50:57Z",
+  "tries": 1,
+  "vigil_notes": "FIX:\n*   Repo files are empty; do not ask for input, state that the gap list is UNVERIFIED due to missing data.\n*   Remove the offer to \"pull the list\" as no source data exists in the provided context.\n*   Ensure the response explicitly marks the status as UNVERIFIED per Kalpa rules."
  }
 ]

@@ -23,7 +23,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py kit-tracker-site --md`;
 | Pagination + Limits (every list read has limit= or pages) | PASS | no unbounded list reads |
 | Failover (AI calls fall back to another model or a fixed reply) | PASS | no AI calls |
 | Graceful Degradation (browser fetch failures are caught) | PASS | 2 file(s) call the server, all catch errors |
-| Performance Budgets (page + JS < 250 KB) | PASS | index.html: 102 KB |
+| Performance Budgets (page + JS < 250 KB) | PASS | index.html: 117 KB |
 
 ## All 113 items (fill: done / not relevant + why / missing + roadmap id)
 

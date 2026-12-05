@@ -106,7 +106,7 @@
     toastTimer = setTimeout(function () { el.hidden = true; }, undoFn ? 10000 : 3500);
   }
   // The screen's name lives in the address (#mocks), so a reload stays on the same screen and the phone's Back button goes one screen back.
-  var VIEWS = ['today', 'progress', 'mocks', 'more', 'help', 'guide', 'methods'];
+  var VIEWS = ['today', 'progress', 'mocks', 'more', 'help', 'guide', 'methods', 'test'];
   function fromHash() { var v = location.hash.slice(1); return VIEWS.indexOf(v) >= 0 ? v : 'today'; }
   function go(v) {
     if (v !== fromHash()) { try { history.pushState(null, '', v === 'today' ? location.pathname + location.search : '#' + v); } catch (e) { /* file: pages: stay without it */ } }
@@ -115,7 +115,8 @@
   function render() {
     applyLang(); streakChip(); buildTabs();
     app.textContent = ''; app.removeAttribute('aria-busy');
-    var screen = { today: today, progress: progress, mocks: mocks, more: more, help: help, guide: guide, methods: methods }[view]();
+    clearInterval(tTimer); tTimer = null;
+    var screen = { today: today, progress: progress, mocks: mocks, more: more, help: help, guide: guide, methods: methods, test: testView }[view]();
     screen.classList.add('screen'); app.appendChild(screen);
   }
 
@@ -223,7 +224,7 @@
     if (navigator.onLine === false) txt = t('live_off') + (when ? ' ' + txt : '');
     return h('p', { class: 'muted small live-status', text: txt });
   }
-  function partLabel(tp) { return t('part_of', { head: tp.head, a: tp.part[0], b: tp.part[1] }); }   // a long official line is cut into portions; this keeps its heading
+  function partLabel(tp) { return t('part_of', { head: S.lang === 'te' && tp.head_te ? tp.head_te : tp.head, a: tp.part[0], b: tp.part[1] }); }   // a long official line is cut into portions; this keeps its heading
   // The plan in plain words: pace, revisions a day, where the first round ends, and a straight warning when the days are too few.
   function planLines() {
     var p = KT.plan(K(), S, day()), out = [], k = (kit.plan.revision || []).length;
@@ -557,7 +558,8 @@
     var rows = KT.mockRows(S.mocks), out = h('div', {});
     out.appendChild(h('h2', { text: t('mock_title') }));
     if (kit.target) out.appendChild(h('p', { class: 'target', role: 'note' }, [svg('alert'), h('span', { text: t('mock_target', { p: kit.target }) })]));
-    out.appendChild(h('button', { type: 'button', class: 'btn primary wide', on: { click: mockForm } }, [svg('plus'), t('add_mock')]));
+    (kit.tests || []).forEach(function (x) { out.appendChild(testCard(x)); });
+    out.appendChild(h('button', { type: 'button', class: 'btn' + ((kit.tests || []).length ? '' : ' primary') + ' wide', on: { click: mockForm } }, [svg('plus'), t('add_mock')]));
     if (!rows.length) {
       out.appendChild(h('div', { class: 'card empty' }, [svg('mocks'), h('b', { text: t('mock_empty') }), h('p', { class: 'muted', text: t('mock_empty_sub') })]));
       out.appendChild(notebook());
@@ -577,6 +579,148 @@
     });
     out.appendChild(list);
     out.appendChild(notebook());
+    return out;
+  }
+  // ---------- Practice paper: a timed test inside the app (the paper file is fetched once, then works offline) ----------
+  var PAPER = {}, tTimer = null, tCur = null;
+  function tKey(id) { return KEY + ':test:' + id; }
+  function tGet(id) {
+    try { var x = JSON.parse(localStorage.getItem(tKey(id)) || 'null'); if (x && typeof x === 'object' && x.ans && typeof x.ans === 'object') return x; } catch (e) { /* storage off */ }
+    return { used: 0, ans: {}, cur: 0, done: false, mock: '' };
+  }
+  function tSet(id, x) { try { localStorage.setItem(tKey(id), JSON.stringify(x)); } catch (e) { warn(t('nosave')); } }
+  function nAns(x) { return Object.keys(x.ans).length; }
+  function testCard(x) {
+    var st = tGet(x.id), n = nAns(st);
+    var btn = st.done ? t('test_result_btn') : n || st.used ? t('test_continue', { n: n }) : t('test_start');
+    return h('section', { class: 'card stack tcard' }, [h('div', { class: 'h' }, [svg('book'), h('h3', { text: name(x.title) })]),
+      h('p', { class: 'muted small num', text: t('test_meta', { n: x.n, m: x.minutes }) }),
+      h('button', { type: 'button', class: 'btn primary wide', on: { click: function () { tCur = x.id; go('test'); } } }, [btn])]);
+  }
+  function loadPaper(x, cb) {
+    if (PAPER[x.id]) return cb(PAPER[x.id]);
+    fetch(x.file, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (raw) {
+      var p = raw && KT.checkPaper(raw, kit); if (p) PAPER[x.id] = p; cb(p);
+    }).catch(function () { cb(null); });
+  }
+  function tClock(sec) { sec = Math.max(0, Math.round(sec)); var m = Math.floor(sec / 60), s2 = sec % 60; return m + ':' + (s2 < 10 ? '0' : '') + s2; }
+  function bt(x) { return S.lang === 'te' && x.te ? x.te : x.en; }   // the paper is written in English and Telugu
+  function testView() {
+    var x = (kit.tests || []).filter(function (y) { return y.id === tCur; })[0] || (kit.tests || [])[0], out = h('div', { class: 'test' });
+    if (!x) { setTimeout(function () { go('mocks'); }); return out; }
+    tCur = x.id;
+    out.appendChild(h('p', { class: 'muted', role: 'status', text: t('test_loading') }));
+    loadPaper(x, function (p) {
+      if (view !== 'test' || tCur !== x.id) return;
+      out.textContent = '';
+      if (!p) {
+        out.appendChild(h('div', { class: 'card stack' }, [h('p', { role: 'alert', text: t('test_fail') }),
+          h('button', { type: 'button', class: 'btn primary wide', text: t('retry'), on: { click: function () { render(); } } }),
+          h('button', { type: 'button', class: 'btn wide', text: t('test_back'), on: { click: function () { go('mocks'); } } })]));
+        return;
+      }
+      var st = tGet(x.id);
+      out.appendChild(st.done ? testResult(p, st) : testScreen(p, st));
+    });
+    return out;
+  }
+  function testSubmit(p, st, timeUp) {
+    st.done = true; st.at = Date.now();
+    var sc = KT.scoreTest(p, st.ans);
+    if (!st.mock) {
+      var c = KT.checkMock({ name: bt(p.title).slice(0, 60), date: day(), got: sc.right, total: sc.n, tried: sc.right + sc.wrong, right: sc.right, paper: p.paper >= 0 ? String(p.paper) : '' }, day(), kit);
+      if (c.ok) { S.mocks.push(c.mock); if (S.mocks.length > 500) S.mocks.shift(); st.mock = c.mock.id; if (S.days.indexOf(day()) < 0) S.days.push(day()); save(); }
+    }
+    tSet(p.id, st); render(); window.scrollTo(0, 0);
+    toast(timeUp ? t('test_timeup') : t('test_saved_mock'));
+  }
+  function testScreen(p, st) {
+    var total = p.minutes * 60, N = p.questions.length, wrap = h('div', { class: 'stack' });
+    if (st.cur < 0 || st.cur >= N) st.cur = 0;
+    var clock = h('span', { class: 'tclock num', role: 'timer', 'aria-label': t('test_left') }, [tClock(total - st.used)]);
+    function store() { tSet(p.id, st); }
+    tTimer = setInterval(function () {
+      if (document.hidden || view !== 'test') return;
+      st.used++; clock.textContent = tClock(total - st.used);
+      if (total - st.used === 300) clock.classList.add('low');
+      if (st.used % 10 === 0) store();
+      if (st.used >= total) { clearInterval(tTimer); testSubmit(p, st, true); }
+    }, 1000);
+    function draw(focus) {
+      wrap.textContent = '';
+      var q = p.questions[st.cur], pick = Object.prototype.hasOwnProperty.call(st.ans, st.cur) ? st.ans[st.cur] : null;
+      wrap.appendChild(h('div', { class: 'tbar' }, [
+        h('button', { type: 'button', class: 'btn tleave', on: { click: function () { store(); go('mocks'); } } }, [svg('back'), t('test_leave')]),
+        h('span', { class: 'tb' }, [h('span', { class: 'muted small', text: t('test_left') }), clock])]));
+      wrap.appendChild(h('p', { class: 'muted small num', text: t('test_q', { a: st.cur + 1, b: N }) + ' · ' + bt(p.sections[q.s]) }));
+      if (q.p != null) wrap.appendChild(h('details', { class: 'card tpass', open: true }, [h('summary', { text: t('test_passage') }), h('p', { text: bt(p.passages[q.p]) })]));
+      var qh = h('h2', { class: 'tq', tabindex: '-1', text: bt(q.q) });
+      wrap.appendChild(qh);
+      if (q.l) wrap.appendChild(h('ul', { class: 'card tlines' }, (S.lang === 'te' && q.l.te.length ? q.l.te : q.l.en).map(function (line) { return h('li', { text: line }); })));
+      var grp = h('div', { class: 'topts', role: 'radiogroup', 'aria-label': bt(q.q).slice(0, 120) });
+      q.o.forEach(function (o, i) {
+        grp.appendChild(h('button', { type: 'button', role: 'radio', class: 'topt', 'aria-checked': String(pick === i), 'data-i': String(i),
+          on: { click: function () { st.ans[st.cur] = i; store(); draw(i); } } }, [h('b', { text: 'ABCD'[i] }), h('span', { text: bt(o) })]));
+      });
+      wrap.appendChild(grp);
+      wrap.appendChild(h('div', { class: 'tnav' }, [
+        h('button', { type: 'button', class: 'btn', disabled: st.cur === 0, text: t('test_prev'), on: { click: function () { st.cur--; store(); draw(); } } }),
+        pick !== null ? h('button', { type: 'button', class: 'btn', text: t('test_clear'), on: { click: function () { delete st.ans[st.cur]; store(); draw(); } } }) : h('span'),
+        h('button', { type: 'button', class: 'btn primary', disabled: st.cur === N - 1, text: t('test_next'), on: { click: function () { st.cur++; store(); draw(); window.scrollTo(0, 0); } } })]));
+      wrap.appendChild(h('div', { class: 'tnav two' }, [
+        h('button', { type: 'button', class: 'btn', text: t('test_list'), on: { click: grid } }),
+        h('button', { type: 'button', class: 'btn danger', text: t('test_submit'), on: { click: ask } })]));
+      if (focus != null) { var b = grp.querySelector('[data-i="' + focus + '"]'); if (b) b.focus(); } else qh.focus({ preventScroll: true });
+    }
+    function grid() {
+      var cells = p.questions.map(function (q, i) {
+        var done = Object.prototype.hasOwnProperty.call(st.ans, i);
+        return h('button', { type: 'button', class: 'tcell num' + (done ? ' on' : '') + (i === st.cur ? ' cur' : ''), 'aria-label': t('test_q', { a: i + 1, b: N }) + ', ' + (done ? t('test_done') : t('test_none')),
+          text: String(i + 1), on: { click: function () { st.cur = i; store(); dlg.close(); draw(); window.scrollTo(0, 0); } } });
+      });
+      openDialog(t('test_list'), [h('p', { class: 'muted small num', text: t('test_count', { a: nAns(st), b: N }) }), h('div', { class: 'tgrid' }, cells)], t('test_close'), 'primary', function () { return true; });
+    }
+    function ask() {
+      openDialog(t('test_submit_q', { a: nAns(st), b: N }), [h('p', { class: 'muted', text: t('test_submit_sub') })], t('test_submit'), 'primary', function () { clearInterval(tTimer); testSubmit(p, st, false); return true; });
+    }
+    draw();
+    return wrap;
+  }
+  function testResult(p, st) {
+    var sc = KT.scoreTest(p, st.ans), out = h('div', { class: 'stack' }), filt = 'wrong', list = h('div', { class: 'stack' });
+    out.appendChild(h('h2', { text: bt(p.title) }));
+    out.appendChild(h('section', { class: 'card stack tres' }, [h('b', { class: 'big num', text: sc.right + ' / ' + sc.n }), h('p', { text: t('test_score', { r: sc.right, n: sc.n }) }),
+      h('p', { class: 'muted small num', text: t('test_stats', { a: sc.right + sc.wrong, w: sc.wrong, s: sc.left, m: Math.round(st.used / 60) }) })]));
+    out.appendChild(h('section', { class: 'card stack' }, [h('h3', { text: t('test_by_sec') })].concat(p.sections.map(function (x, i) {
+      var b = sc.bySec[i]; return h('p', { class: 'trow' }, [h('span', { text: bt(x) }), h('b', { class: 'num', text: b.right + ' / ' + b.n })]);
+    }))));
+    if (p.note) out.appendChild(h('p', { class: 'muted small', text: bt(p.note) }));
+    out.appendChild(h('h3', { text: t('test_review') }));
+    var FL = [['wrong', t('test_f_wrong')], ['left', t('test_f_left')], ['all', t('test_f_all')]], bar = h('div');
+    function pickF(v) { filt = v; bar.textContent = ''; bar.appendChild(seg(FL, filt, pickF, t('test_review'))); fill(); var b = bar.querySelector('[aria-pressed=true]'); if (b) b.focus(); }
+    bar.appendChild(seg(FL, filt, pickF, t('test_review'))); out.appendChild(bar);
+    function fill() {
+      list.textContent = ''; var shown = 0;
+      p.questions.forEach(function (q, i) {
+        var a = Object.prototype.hasOwnProperty.call(st.ans, i) ? st.ans[i] : null, ok = a === q.a;
+        if ((filt === 'wrong' && (a === null || ok)) || (filt === 'left' && a !== null)) return;
+        shown++;
+        list.appendChild(h('article', { class: 'card stack trev' + (ok ? ' ok' : '') }, [
+          h('p', { class: 'muted small num', text: t('test_q', { a: i + 1, b: sc.n }) + ' · ' + bt(p.sections[q.s]) }),
+          q.p != null ? h('details', { class: 'tpass' }, [h('summary', { text: t('test_passage') }), h('p', { text: bt(p.passages[q.p]) })]) : null,
+          h('b', { text: bt(q.q) }),
+          q.l ? h('ul', { class: 'tlines' }, (S.lang === 'te' && q.l.te.length ? q.l.te : q.l.en).map(function (line) { return h('li', { text: line }); })) : null,
+          h('p', { class: a === null ? 'muted' : ok ? 'tok' : 'tbad' }, [h('span', { class: 'small', text: t('test_yours') + ': ' }), a === null ? t('test_none') : 'ABCD'[a] + '. ' + bt(q.o[a])]),
+          ok ? null : h('p', { class: 'tok' }, [h('span', { class: 'small', text: t('test_right') + ': ' }), 'ABCD'[q.a] + '. ' + bt(q.o[q.a])]),
+          h('p', { class: 'small' }, [h('b', { text: t('test_why') + ': ' }), bt(q.e)])]));
+      });
+      if (!shown) list.appendChild(h('p', { class: 'muted', text: t('test_none_review') }));
+    }
+    fill(); out.appendChild(list);
+    out.appendChild(h('button', { type: 'button', class: 'btn wide', text: t('test_again'), on: { click: function () {
+      openDialog(t('test_again_q'), [], t('test_again'), 'primary', function () { tSet(p.id, { used: 0, ans: {}, cur: 0, done: false, mock: '' }); render(); return true; });
+    } } }));
+    out.appendChild(h('button', { type: 'button', class: 'btn wide', text: t('test_back'), on: { click: function () { go('mocks'); } } }));
     return out;
   }
   function field(key, label, type, attrs) {

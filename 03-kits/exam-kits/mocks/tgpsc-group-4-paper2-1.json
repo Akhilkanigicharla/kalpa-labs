@@ -1,0 +1,5162 @@
+{
+ "v": 1,
+ "exam": "tgpsc-group-4",
+ "id": "p2-1",
+ "paper": 1,
+ "minutes": 150,
+ "checked": "2026-12-06",
+ "title": {
+  "en": "Practice paper 1: Paper II, Secretarial Abilities",
+  "te": "అభ్యాస పత్రం 1: పేపర్ II, సెక్రటేరియల్ ఎబిలిటీస్"
+ },
+ "note": {
+  "en": "Made by Kalpa Labs to the official pattern (150 questions, 150 minutes). Not a TGPSC paper. The split of questions between the five topics is ours. No picture questions in this paper.",
+  "te": "అధికారిక విధానం ప్రకారం (150 ప్రశ్నలు, 150 నిమిషాలు) కల్ప ల్యాబ్స్ తయారుచేసింది. ఇది TGPSC పత్రం కాదు. ఐదు అంశాల మధ్య ప్రశ్నల విభజన మాది. ఈ పత్రంలో బొమ్మల ప్రశ్నలు లేవు."
+ },
+ "sections": [
+  {
+   "en": "Mental ability (verbal and non-verbal)",
+   "te": "మానసిక సామర్థ్యం (శాబ్దిక, అశాబ్దిక)"
+  },
+  {
+   "en": "Logical reasoning",
+   "te": "తార్కిక వివేచన"
+  },
+  {
+   "en": "Comprehension",
+   "te": "అవగాహన (కాంప్రహెన్షన్)"
+  },
+  {
+   "en": "Re-arrangement of sentences",
+   "te": "వాక్యాల పునర్వ్యవస్థీకరణ"
+  },
+  {
+   "en": "Numerical and arithmetical abilities",
+   "te": "సంఖ్యా, అంకగణిత సామర్థ్యాలు"
+  }
+ ],
+ "passages": [
+  {
+   "en": "A village in Telangana had an old tank that had filled with silt over the years. Every summer the wells went dry, and women walked two kilometres to fetch water. One year the gram panchayat called a meeting. The villagers agreed to remove the silt themselves, and the farmers carried it to their fields as manure. The panchayat repaired the inlet channel with money from a government scheme. When the monsoon came, the tank filled to the brim for the first time in fifteen years. The water level in the wells rose, and farmers could grow a second crop. Now the villagers meet every year before the rains to clean the channel, because they have learned that a tank looked after by everyone lasts longer.",
+   "te": "తెలంగాణలోని ఒక గ్రామంలో పాత చెరువు ఏళ్లుగా పూడికతో నిండిపోయింది. ప్రతి వేసవిలో బావులు ఎండిపోయేవి; మహిళలు నీళ్ల కోసం రెండు కిలోమీటర్లు నడిచేవారు. ఒక ఏడాది గ్రామ పంచాయతీ సమావేశం ఏర్పాటు చేసింది. పూడికను తామే తీయడానికి గ్రామస్తులు అంగీకరించారు; రైతులు ఆ మట్టిని ఎరువుగా తమ పొలాలకు తీసుకెళ్లారు. ఒక ప్రభుత్వ పథకం నిధులతో పంచాయతీ నీటి సరఫరా కాలువను బాగు చేసింది. వర్షాకాలం రాగానే పదిహేనేళ్లలో మొదటిసారి చెరువు అంచుల వరకు నిండింది. బావుల్లో నీటి మట్టం పెరిగింది; రైతులు రెండో పంట వేయగలిగారు. అందరూ కలిసి చూసుకునే చెరువు ఎక్కువ కాలం నిలుస్తుందని నేర్చుకున్న గ్రామస్తులు ఇప్పుడు ప్రతి ఏడాది వర్షాలకు ముందు కలిసి కాలువను శుభ్రం చేస్తున్నారు."
+  },
+  {
+   "en": "Twelve women in a small town formed a self-help group. Each of them saved fifty rupees a month. After a year the bank, seeing their regular savings, gave the group a loan to buy six buffaloes. The women took turns to feed the animals and to carry the milk to the collection centre. Within three years they had repaid the loan and bought four more buffaloes. Some members used their income to send their daughters to college. The group's leader says that the money was important, but the greater change was that the women now speak with confidence at village meetings.",
+   "te": "ఒక చిన్న పట్టణంలోని పన్నెండు మంది మహిళలు స్వయం సహాయక సంఘంగా ఏర్పడ్డారు. ప్రతి ఒక్కరూ నెలకు యాభై రూపాయలు పొదుపు చేశారు. ఒక ఏడాది తర్వాత, వారి క్రమమైన పొదుపును చూసి బ్యాంకు ఆరు గేదెలు కొనడానికి సంఘానికి రుణం ఇచ్చింది. మహిళలు వంతుల వారీగా పశువులకు మేత వేశారు, పాలను సేకరణ కేంద్రానికి తీసుకెళ్లారు. మూడేళ్లలోనే వారు రుణం తీర్చి, మరో నాలుగు గేదెలు కొన్నారు. కొందరు సభ్యులు తమ ఆదాయంతో కూతుళ్లను కాలేజీకి పంపారు. డబ్బు ముఖ్యమే, కానీ మహిళలు ఇప్పుడు గ్రామ సమావేశాల్లో ధైర్యంగా మాట్లాడటమే అసలైన మార్పు అని సంఘ నాయకురాలు అంటారు."
+  },
+  {
+   "en": "Reading for twenty minutes a day can change a student's year. A student who reads this much spends more than a hundred hours a year with books. Reading widens vocabulary, because words met in a story are remembered better than words learnt from a list. It also trains attention, since a reader must hold an idea in mind until the end of a long sentence. The habit is easiest to build at a fixed time, such as just before sleep, and with books the reader enjoys. Teachers often say that the choice of book matters less than the daily habit.",
+   "te": "రోజుకు ఇరవై నిమిషాలు చదవడం ఒక విద్యార్థి సంవత్సరాన్నే మార్చగలదు. ఇంత చదివే విద్యార్థి ఏడాదిలో వంద గంటలకు పైగా పుస్తకాలతో గడుపుతాడు. చదవడం పదసంపదను పెంచుతుంది; ఎందుకంటే జాబితా నుంచి నేర్చుకున్న పదాల కంటే కథలో ఎదురైన పదాలు బాగా గుర్తుంటాయి. పొడవైన వాక్యం చివరి వరకు ఒక భావాన్ని మనసులో ఉంచుకోవాలి కాబట్టి చదవడం ఏకాగ్రతకు కూడా శిక్షణ ఇస్తుంది. నిద్రకు ముందు లాంటి ఒక నిర్ణీత సమయంలో, ఇష్టమైన పుస్తకాలతో ఈ అలవాటు సులభంగా ఏర్పడుతుంది. పుస్తకం ఎంపిక కంటే రోజువారీ అలవాటే ముఖ్యమని ఉపాధ్యాయులు తరచూ చెబుతారు."
+  },
+  {
+   "en": "When the weather office issues a cyclone warning, the first hours matter most. Fishermen are told not to go to sea, and boats already out are called back. People living in low-lying areas near the coast are moved to cyclone shelters, which are built on raised ground with strong walls. Officials check that the shelters have drinking water, food and medicines. After the storm passes, teams first clear the roads so that relief can reach the villages. Experience has shown that early warning and quick evacuation save far more lives than relief work after the disaster.",
+   "te": "వాతావరణ శాఖ తుఫాను హెచ్చరిక జారీ చేసినప్పుడు మొదటి గంటలే అత్యంత ముఖ్యమైనవి. మత్స్యకారులను సముద్రంలోకి వెళ్లవద్దని చెబుతారు; ఇప్పటికే బయట ఉన్న పడవలను వెనక్కి పిలుస్తారు. తీరానికి దగ్గరగా లోతట్టు ప్రాంతాల్లో నివసించేవారిని తుఫాను ఆశ్రయ కేంద్రాలకు తరలిస్తారు; ఇవి బలమైన గోడలతో ఎత్తైన ప్రదేశాల్లో నిర్మించినవి. ఆశ్రయ కేంద్రాల్లో తాగునీరు, ఆహారం, మందులు ఉన్నాయో లేదో అధికారులు చూస్తారు. తుఫాను దాటిన తర్వాత, సహాయం గ్రామాలకు చేరేలా బృందాలు మొదట రోడ్లను శుభ్రం చేస్తాయి. విపత్తు తర్వాతి సహాయక చర్యల కంటే ముందస్తు హెచ్చరిక, వేగవంతమైన తరలింపు ఎన్నో ఎక్కువ ప్రాణాలను కాపాడతాయని అనుభవం చెబుతోంది."
+  },
+  {
+   "en": "A vegetable seller in a town market once took only cash. Customers often had no change, and she lost sales. Her son helped her put up a QR code linked to her bank account. Now customers scan the code and pay the exact amount. At the end of the day she checks the payments on her phone. She still keeps some cash, because a few older customers prefer it. She has also learned never to share her PIN or a one-time password, even with someone who says he is calling from the bank.",
+   "te": "ఒక పట్టణ మార్కెట్‌లోని కూరగాయల వ్యాపారి ఒకప్పుడు నగదు మాత్రమే తీసుకునేది. చాలాసార్లు కొనుగోలుదారుల దగ్గర చిల్లర ఉండేది కాదు; ఆమె అమ్మకాలు కోల్పోయేది. ఆమె కొడుకు ఆమె బ్యాంకు ఖాతాకు అనుసంధానమైన QR కోడ్ పెట్టడానికి సహాయం చేశాడు. ఇప్పుడు కొనుగోలుదారులు కోడ్ స్కాన్ చేసి సరిగ్గా ఉన్న మొత్తం చెల్లిస్తున్నారు. రోజు చివర ఆమె తన ఫోన్‌లో చెల్లింపులను చూసుకుంటుంది. కొందరు వృద్ధ కొనుగోలుదారులు నగదునే ఇష్టపడతారు కాబట్టి ఆమె ఇప్పటికీ కొంత నగదు ఉంచుకుంటుంది. బ్యాంకు నుంచి ఫోన్ చేస్తున్నానని ఎవరైనా చెప్పినా తన PIN గానీ, వన్-టైమ్ పాస్‌వర్డ్ గానీ ఎప్పుడూ చెప్పకూడదని కూడా ఆమె నేర్చుకుంది."
+  }
+ ],
+ "questions": [
+  {
+   "n": 1,
+   "s": 0,
+   "q": {
+    "en": "What comes next in the series? 3, 7, 15, 31, 63, ?",
+    "te": "శ్రేణిలో తర్వాత వచ్చేది ఏది? 3, 7, 15, 31, 63, ?"
+   },
+   "o": [
+    {
+     "en": "129",
+     "te": "129"
+    },
+    {
+     "en": "127",
+     "te": "127"
+    },
+    {
+     "en": "126",
+     "te": "126"
+    },
+    {
+     "en": "125",
+     "te": "125"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "Each term is double the previous one plus 1: 63 × 2 + 1 = 127.",
+    "te": "ప్రతి పదం = ముందు పదం × 2 + 1: 63 × 2 + 1 = 127."
+   }
+  },
+  {
+   "n": 2,
+   "s": 0,
+   "q": {
+    "en": "What comes next in the series? 2, 6, 12, 20, 30, ?",
+    "te": "శ్రేణిలో తర్వాత వచ్చేది ఏది? 2, 6, 12, 20, 30, ?"
+   },
+   "o": [
+    {
+     "en": "42",
+     "te": "42"
+    },
+    {
+     "en": "36",
+     "te": "36"
+    },
+    {
+     "en": "44",
+     "te": "44"
+    },
+    {
+     "en": "40",
+     "te": "40"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "The terms are 1×2, 2×3, 3×4, 4×5, 5×6, so next is 6×7 = 42.",
+    "te": "పదాలు 1×2, 2×3, 3×4, 4×5, 5×6; తర్వాతిది 6×7 = 42."
+   }
+  },
+  {
+   "n": 3,
+   "s": 0,
+   "q": {
+    "en": "What comes next in the series? 4, 9, 25, 49, 121, ?",
+    "te": "శ్రేణిలో తర్వాత వచ్చేది ఏది? 4, 9, 25, 49, 121, ?"
+   },
+   "o": [
+    {
+     "en": "144",
+     "te": "144"
+    },
+    {
+     "en": "225",
+     "te": "225"
+    },
+    {
+     "en": "196",
+     "te": "196"
+    },
+    {
+     "en": "169",
+     "te": "169"
+    }
+   ],
+   "a": 3,
+   "e": {
+    "en": "Squares of the prime numbers 2, 3, 5, 7, 11; the next prime is 13 and 13² = 169.",
+    "te": "ప్రధాన సంఖ్యలు 2, 3, 5, 7, 11 ల వర్గాలు; తర్వాతి ప్రధాన సంఖ్య 13, 13² = 169."
+   }
+  },
+  {
+   "n": 4,
+   "s": 0,
+   "q": {
+    "en": "What comes next in the series? 7, 10, 16, 25, 37, ?",
+    "te": "శ్రేణిలో తర్వాత వచ్చేది ఏది? 7, 10, 16, 25, 37, ?"
+   },
+   "o": [
+    {
+     "en": "49",
+     "te": "49"
+    },
+    {
+     "en": "50",
+     "te": "50"
+    },
+    {
+     "en": "52",
+     "te": "52"
+    },
+    {
+     "en": "55",
+     "te": "55"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "Differences are 3, 6, 9, 12, so the next difference is 15: 37 + 15 = 52.",
+    "te": "తేడాలు 3, 6, 9, 12; తర్వాతి తేడా 15: 37 + 15 = 52."
+   }
+  },
+  {
+   "n": 5,
+   "s": 0,
+   "q": {
+    "en": "Find the wrong number in the series: 2, 5, 10, 17, 26, 38, 50",
+    "te": "శ్రేణిలో తప్పు సంఖ్యను కనుక్కోండి: 2, 5, 10, 17, 26, 38, 50"
+   },
+   "o": [
+    {
+     "en": "17",
+     "te": "17"
+    },
+    {
+     "en": "38",
+     "te": "38"
+    },
+    {
+     "en": "26",
+     "te": "26"
+    },
+    {
+     "en": "50",
+     "te": "50"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "The terms are n² + 1: 2, 5, 10, 17, 26, 37, 50. So 38 should be 37.",
+    "te": "పదాలు n² + 1: 2, 5, 10, 17, 26, 37, 50. కాబట్టి 38 స్థానంలో 37 ఉండాలి."
+   }
+  },
+  {
+   "n": 6,
+   "s": 0,
+   "q": {
+    "en": "What comes next in the series? A, C, F, J, O, ?",
+    "te": "శ్రేణిలో తర్వాత వచ్చేది ఏది? A, C, F, J, O, ?"
+   },
+   "o": [
+    {
+     "en": "U",
+     "te": "U"
+    },
+    {
+     "en": "V",
+     "te": "V"
+    },
+    {
+     "en": "T",
+     "te": "T"
+    },
+    {
+     "en": "S",
+     "te": "S"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "Letter positions 1, 3, 6, 10, 15 grow by 2, 3, 4, 5; next is 15 + 6 = 21 = U.",
+    "te": "అక్షర స్థానాలు 1, 3, 6, 10, 15 (తేడాలు 2, 3, 4, 5); తర్వాతిది 15 + 6 = 21 = U."
+   }
+  },
+  {
+   "n": 7,
+   "s": 0,
+   "q": {
+    "en": "What comes next in the series? AZ, BY, CX, DW, ?",
+    "te": "శ్రేణిలో తర్వాత వచ్చేది ఏది? AZ, BY, CX, DW, ?"
+   },
+   "o": [
+    {
+     "en": "EV",
+     "te": "EV"
+    },
+    {
+     "en": "FV",
+     "te": "FV"
+    },
+    {
+     "en": "EW",
+     "te": "EW"
+    },
+    {
+     "en": "EU",
+     "te": "EU"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "The first letter moves forward (A, B, C, D, E) and the second moves back (Z, Y, X, W, V).",
+    "te": "మొదటి అక్షరం ముందుకు (A, B, C, D, E), రెండోది వెనక్కి (Z, Y, X, W, V) కదులుతుంది."
+   }
+  },
+  {
+   "n": 8,
+   "s": 0,
+   "q": {
+    "en": "What comes next in the series? BDF, HJL, NPR, ?",
+    "te": "శ్రేణిలో తర్వాత వచ్చేది ఏది? BDF, HJL, NPR, ?"
+   },
+   "o": [
+    {
+     "en": "SUW",
+     "te": "SUW"
+    },
+    {
+     "en": "TUV",
+     "te": "TUV"
+    },
+    {
+     "en": "UWY",
+     "te": "UWY"
+    },
+    {
+     "en": "TVX",
+     "te": "TVX"
+    }
+   ],
+   "a": 3,
+   "e": {
+    "en": "Every letter is 2 places after the one before it: B D F H J L N P R T V X.",
+    "te": "ప్రతి అక్షరం ముందుదానికి 2 స్థానాల తర్వాత: B D F H J L N P R T V X."
+   }
+  },
+  {
+   "n": 9,
+   "s": 0,
+   "q": {
+    "en": "3 : 27 :: 5 : ?",
+    "te": "3 : 27 :: 5 : ?"
+   },
+   "o": [
+    {
+     "en": "125",
+     "te": "125"
+    },
+    {
+     "en": "225",
+     "te": "225"
+    },
+    {
+     "en": "25",
+     "te": "25"
+    },
+    {
+     "en": "15",
+     "te": "15"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "27 = 3³, so the answer is 5³ = 125.",
+    "te": "27 = 3³; కాబట్టి జవాబు 5³ = 125."
+   }
+  },
+  {
+   "n": 10,
+   "s": 0,
+   "q": {
+    "en": "ACE : BDF :: GIK : ?",
+    "te": "ACE : BDF :: GIK : ?"
+   },
+   "o": [
+    {
+     "en": "HJL",
+     "te": "HJL"
+    },
+    {
+     "en": "HIJ",
+     "te": "HIJ"
+    },
+    {
+     "en": "IKM",
+     "te": "IKM"
+    },
+    {
+     "en": "GHI",
+     "te": "GHI"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "Each letter moves one place forward: G→H, I→J, K→L.",
+    "te": "ప్రతి అక్షరం ఒక స్థానం ముందుకు: G→H, I→J, K→L."
+   }
+  },
+  {
+   "n": 11,
+   "s": 0,
+   "q": {
+    "en": "Doctor : Hospital :: Teacher : ?",
+    "te": "డాక్టర్ : ఆసుపత్రి :: ఉపాధ్యాయుడు : ?"
+   },
+   "o": [
+    {
+     "en": "Student",
+     "te": "విద్యార్థి"
+    },
+    {
+     "en": "Lesson",
+     "te": "పాఠం"
+    },
+    {
+     "en": "School",
+     "te": "పాఠశాల"
+    },
+    {
+     "en": "Book",
+     "te": "పుస్తకం"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "A doctor works in a hospital; a teacher works in a school.",
+    "te": "డాక్టర్ ఆసుపత్రిలో పనిచేస్తారు; ఉపాధ్యాయుడు పాఠశాలలో పనిచేస్తారు."
+   }
+  },
+  {
+   "n": 12,
+   "s": 0,
+   "q": {
+    "en": "Find the odd one out: 17, 23, 29, 35, 41",
+    "te": "భిన్నమైనదాన్ని గుర్తించండి: 17, 23, 29, 35, 41"
+   },
+   "o": [
+    {
+     "en": "23",
+     "te": "23"
+    },
+    {
+     "en": "35",
+     "te": "35"
+    },
+    {
+     "en": "41",
+     "te": "41"
+    },
+    {
+     "en": "29",
+     "te": "29"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "All are prime except 35 = 5 × 7.",
+    "te": "35 = 5 × 7 తప్ప మిగతావన్నీ ప్రధాన సంఖ్యలు."
+   }
+  },
+  {
+   "n": 13,
+   "s": 0,
+   "q": {
+    "en": "Find the odd one out: Apple, Mango, Potato, Banana",
+    "te": "భిన్నమైనదాన్ని గుర్తించండి: ఆపిల్, మామిడి, బంగాళదుంప, అరటి"
+   },
+   "o": [
+    {
+     "en": "Banana",
+     "te": "అరటి"
+    },
+    {
+     "en": "Potato",
+     "te": "బంగాళదుంప"
+    },
+    {
+     "en": "Apple",
+     "te": "ఆపిల్"
+    },
+    {
+     "en": "Mango",
+     "te": "మామిడి"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "Potato is a vegetable that grows under the ground; the others are fruits.",
+    "te": "బంగాళదుంప భూమి లోపల పెరిగే కూరగాయ; మిగతావి పండ్లు."
+   }
+  },
+  {
+   "n": 14,
+   "s": 0,
+   "q": {
+    "en": "Find the odd one out: 121, 144, 169, 190, 196",
+    "te": "భిన్నమైనదాన్ని గుర్తించండి: 121, 144, 169, 190, 196"
+   },
+   "o": [
+    {
+     "en": "169",
+     "te": "169"
+    },
+    {
+     "en": "190",
+     "te": "190"
+    },
+    {
+     "en": "196",
+     "te": "196"
+    },
+    {
+     "en": "121",
+     "te": "121"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "121, 144, 169 and 196 are squares of 11, 12, 13 and 14; 190 is not a perfect square.",
+    "te": "121, 144, 169, 196 లు 11, 12, 13, 14 ల వర్గాలు; 190 పరిపూర్ణ వర్గం కాదు."
+   }
+  },
+  {
+   "n": 15,
+   "s": 0,
+   "q": {
+    "en": "If CAT is written as DBU, how is DOG written in that code?",
+    "te": "ఒక కోడ్‌లో CAT ను DBU అని రాస్తే, DOG ను ఎలా రాస్తారు?"
+   },
+   "o": [
+    {
+     "en": "EPG",
+     "te": "EPG"
+    },
+    {
+     "en": "EOH",
+     "te": "EOH"
+    },
+    {
+     "en": "CNF",
+     "te": "CNF"
+    },
+    {
+     "en": "EPH",
+     "te": "EPH"
+    }
+   ],
+   "a": 3,
+   "e": {
+    "en": "Each letter moves one place forward: D→E, O→P, G→H.",
+    "te": "ప్రతి అక్షరం ఒక స్థానం ముందుకు: D→E, O→P, G→H."
+   }
+  },
+  {
+   "n": 16,
+   "s": 0,
+   "q": {
+    "en": "If SCHOOL is written as TDIPPM, how is CLASS written in that code?",
+    "te": "SCHOOL ను TDIPPM అని రాస్తే, CLASS ను ఎలా రాస్తారు?"
+   },
+   "o": [
+    {
+     "en": "BKZRR",
+     "te": "BKZRR"
+    },
+    {
+     "en": "DMBST",
+     "te": "DMBST"
+    },
+    {
+     "en": "DLBTT",
+     "te": "DLBTT"
+    },
+    {
+     "en": "DMBTT",
+     "te": "DMBTT"
+    }
+   ],
+   "a": 3,
+   "e": {
+    "en": "Each letter moves one place forward: C→D, L→M, A→B, S→T, S→T.",
+    "te": "ప్రతి అక్షరం ఒక స్థానం ముందుకు: C→D, L→M, A→B, S→T, S→T."
+   }
+  },
+  {
+   "n": 17,
+   "s": 0,
+   "q": {
+    "en": "If MANGO is written as OCPIQ, how is APPLE written in that code?",
+    "te": "MANGO ను OCPIQ అని రాస్తే, APPLE ను ఎలా రాస్తారు?"
+   },
+   "o": [
+    {
+     "en": "CRRNG",
+     "te": "CRRNG"
+    },
+    {
+     "en": "CRRMG",
+     "te": "CRRMG"
+    },
+    {
+     "en": "CQRNG",
+     "te": "CQRNG"
+    },
+    {
+     "en": "BQQMF",
+     "te": "BQQMF"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "Each letter moves two places forward: A→C, P→R, P→R, L→N, E→G.",
+    "te": "ప్రతి అక్షరం రెండు స్థానాలు ముందుకు: A→C, P→R, P→R, L→N, E→G."
+   }
+  },
+  {
+   "n": 18,
+   "s": 0,
+   "q": {
+    "en": "If A = 1, B = 2, … Z = 26, what is the sum of the letters of TELANGANA?",
+    "te": "A = 1, B = 2, … Z = 26 అయితే TELANGANA లోని అక్షరాల విలువల మొత్తం ఎంత?"
+   },
+   "o": [
+    {
+     "en": "80",
+     "te": "80"
+    },
+    {
+     "en": "73",
+     "te": "73"
+    },
+    {
+     "en": "77",
+     "te": "77"
+    },
+    {
+     "en": "75",
+     "te": "75"
+    }
+   ],
+   "a": 3,
+   "e": {
+    "en": "T20 + E5 + L12 + A1 + N14 + G7 + A1 + N14 + A1 = 75.",
+    "te": "T20 + E5 + L12 + A1 + N14 + G7 + A1 + N14 + A1 = 75."
+   }
+  },
+  {
+   "n": 19,
+   "s": 0,
+   "q": {
+    "en": "Pointing to a boy, Ravi said, \"He is the son of my father's only son.\" How is the boy related to Ravi?",
+    "te": "ఒక అబ్బాయిని చూపిస్తూ రవి ఇలా అన్నాడు: \"ఇతను మా నాన్నకు ఉన్న ఒక్కగానొక్క కొడుకు కొడుకు.\" ఆ అబ్బాయి రవికి ఏమవుతాడు?"
+   },
+   "o": [
+    {
+     "en": "Son",
+     "te": "కొడుకు"
+    },
+    {
+     "en": "Brother",
+     "te": "సోదరుడు"
+    },
+    {
+     "en": "Nephew",
+     "te": "మేనల్లుడు"
+    },
+    {
+     "en": "Cousin",
+     "te": "కజిన్ (వరుసకు సోదరుడు)"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "Ravi's father's only son is Ravi himself, so the boy is Ravi's son.",
+    "te": "రవి తండ్రికి ఉన్న ఒక్కగానొక్క కొడుకు రవే; కాబట్టి ఆ అబ్బాయి రవి కొడుకు."
+   }
+  },
+  {
+   "n": 20,
+   "s": 0,
+   "q": {
+    "en": "A is B's sister. C is B's mother. D is C's father. How is A related to D?",
+    "te": "A, B కి సోదరి. C, B కి తల్లి. D, C కి తండ్రి. A, D కి ఏమవుతుంది?"
+   },
+   "o": [
+    {
+     "en": "Grandmother",
+     "te": "అమ్మమ్మ"
+    },
+    {
+     "en": "Daughter",
+     "te": "కూతురు"
+    },
+    {
+     "en": "Granddaughter",
+     "te": "మనవరాలు"
+    },
+    {
+     "en": "Niece",
+     "te": "మేనకోడలు"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "A is C's daughter, and D is C's father, so A is D's granddaughter.",
+    "te": "A, C కి కూతురు; D, C కి తండ్రి; కాబట్టి A, D కి మనవరాలు."
+   }
+  },
+  {
+   "n": 21,
+   "s": 0,
+   "q": {
+    "en": "P is the brother of Q. Q is the daughter of R. S is R's husband. How is P related to S?",
+    "te": "P, Q కి సోదరుడు. Q, R కి కూతురు. S, R భర్త. P, S కి ఏమవుతాడు?"
+   },
+   "o": [
+    {
+     "en": "Nephew",
+     "te": "మేనల్లుడు"
+    },
+    {
+     "en": "Father",
+     "te": "తండ్రి"
+    },
+    {
+     "en": "Brother",
+     "te": "సోదరుడు"
+    },
+    {
+     "en": "Son",
+     "te": "కొడుకు"
+    }
+   ],
+   "a": 3,
+   "e": {
+    "en": "P and Q are children of R; S is R's husband, so P is S's son.",
+    "te": "P, Q లు R పిల్లలు; S, R భర్త; కాబట్టి P, S కి కొడుకు."
+   }
+  },
+  {
+   "n": 22,
+   "s": 0,
+   "q": {
+    "en": "Raju walks 5 km north, turns right and walks 3 km, then turns right again and walks 5 km. How far is he from the start, and in which direction?",
+    "te": "రాజు ఉత్తరం వైపు 5 కి.మీ. నడిచి, కుడికి తిరిగి 3 కి.మీ. నడిచి, మళ్లీ కుడికి తిరిగి 5 కి.మీ. నడిచాడు. మొదలైన చోటు నుంచి అతను ఎంత దూరంలో, ఏ దిశలో ఉన్నాడు?"
+   },
+   "o": [
+    {
+     "en": "3 km west",
+     "te": "పడమరన 3 కి.మీ."
+    },
+    {
+     "en": "5 km east",
+     "te": "తూర్పున 5 కి.మీ."
+    },
+    {
+     "en": "13 km north",
+     "te": "ఉత్తరాన 13 కి.మీ."
+    },
+    {
+     "en": "3 km east",
+     "te": "తూర్పున 3 కి.మీ."
+    }
+   ],
+   "a": 3,
+   "e": {
+    "en": "North 5, east 3, south 5: he ends 3 km east of the start.",
+    "te": "ఉత్తరం 5, తూర్పు 3, దక్షిణం 5: చివరకు మొదలు నుంచి తూర్పున 3 కి.మీ."
+   }
+  },
+  {
+   "n": 23,
+   "s": 0,
+   "q": {
+    "en": "A man walks 6 km east and then 8 km north. What is the shortest distance from his starting point?",
+    "te": "ఒక వ్యక్తి తూర్పుకు 6 కి.మీ., తర్వాత ఉత్తరానికి 8 కి.మీ. నడిచాడు. మొదలైన చోటు నుంచి కనిష్ఠ దూరం ఎంత?"
+   },
+   "o": [
+    {
+     "en": "2 km",
+     "te": "2 కి.మీ."
+    },
+    {
+     "en": "12 km",
+     "te": "12 కి.మీ."
+    },
+    {
+     "en": "10 km",
+     "te": "10 కి.మీ."
+    },
+    {
+     "en": "14 km",
+     "te": "14 కి.మీ."
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "√(6² + 8²) = √100 = 10 km.",
+    "te": "√(6² + 8²) = √100 = 10 కి.మీ."
+   }
+  },
+  {
+   "n": 24,
+   "s": 0,
+   "q": {
+    "en": "Sita faces north. She turns 90° clockwise and then 135° anticlockwise. Which direction does she face now?",
+    "te": "సీత ఉత్తరం వైపు చూస్తోంది. ఆమె సవ్యదిశలో 90°, తర్వాత అపసవ్యదిశలో 135° తిరిగింది. ఇప్పుడు ఏ దిశ వైపు చూస్తోంది?"
+   },
+   "o": [
+    {
+     "en": "West",
+     "te": "పడమర"
+    },
+    {
+     "en": "North-east",
+     "te": "ఈశాన్యం"
+    },
+    {
+     "en": "North-west",
+     "te": "వాయవ్యం"
+    },
+    {
+     "en": "South-west",
+     "te": "నైరుతి"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "90° clockwise makes her face east; 135° anticlockwise from east is north-west.",
+    "te": "సవ్యదిశలో 90° తిరిగితే తూర్పు; తూర్పు నుంచి అపసవ్యదిశలో 135° అంటే వాయవ్యం."
+   }
+  },
+  {
+   "n": 25,
+   "s": 0,
+   "q": {
+    "en": "Ravi is 12th from the top and 18th from the bottom in his class. How many students are in the class?",
+    "te": "రవి తరగతిలో పై నుంచి 12వ, కింద నుంచి 18వ స్థానంలో ఉన్నాడు. తరగతిలో ఎంత మంది విద్యార్థులు ఉన్నారు?"
+   },
+   "o": [
+    {
+     "en": "30",
+     "te": "30"
+    },
+    {
+     "en": "31",
+     "te": "31"
+    },
+    {
+     "en": "29",
+     "te": "29"
+    },
+    {
+     "en": "28",
+     "te": "28"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "12 + 18 − 1 = 29 (Ravi is counted twice).",
+    "te": "12 + 18 − 1 = 29 (రవిని రెండుసార్లు లెక్కించాం)."
+   }
+  },
+  {
+   "n": 26,
+   "s": 0,
+   "q": {
+    "en": "In a row of 40 students, Sita is 15th from the left. What is her position from the right?",
+    "te": "40 మంది విద్యార్థుల వరుసలో సీత ఎడమ నుంచి 15వ స్థానంలో ఉంది. కుడి నుంచి ఆమె స్థానం ఎంత?"
+   },
+   "o": [
+    {
+     "en": "24",
+     "te": "24"
+    },
+    {
+     "en": "25",
+     "te": "25"
+    },
+    {
+     "en": "27",
+     "te": "27"
+    },
+    {
+     "en": "26",
+     "te": "26"
+    }
+   ],
+   "a": 3,
+   "e": {
+    "en": "40 − 15 + 1 = 26.",
+    "te": "40 − 15 + 1 = 26."
+   }
+  },
+  {
+   "n": 27,
+   "s": 0,
+   "q": {
+    "en": "What is the angle between the hour hand and the minute hand of a clock at 3:40?",
+    "te": "3:40 సమయంలో గడియారంలోని గంటల ముల్లు, నిమిషాల ముల్లు మధ్య కోణం ఎంత?"
+   },
+   "o": [
+    {
+     "en": "120°",
+     "te": "120°"
+    },
+    {
+     "en": "150°",
+     "te": "150°"
+    },
+    {
+     "en": "130°",
+     "te": "130°"
+    },
+    {
+     "en": "140°",
+     "te": "140°"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "Angle = |30 × 3 − 5.5 × 40| = |90 − 220| = 130°.",
+    "te": "కోణం = |30 × 3 − 5.5 × 40| = |90 − 220| = 130°."
+   }
+  },
+  {
+   "n": 28,
+   "s": 0,
+   "q": {
+    "en": "1 January 2025 was a Wednesday. What day of the week was 1 January 2026?",
+    "te": "2025 జనవరి 1 బుధవారం. 2026 జనవరి 1 ఏ వారం?"
+   },
+   "o": [
+    {
+     "en": "Wednesday",
+     "te": "బుధవారం"
+    },
+    {
+     "en": "Tuesday",
+     "te": "మంగళవారం"
+    },
+    {
+     "en": "Friday",
+     "te": "శుక్రవారం"
+    },
+    {
+     "en": "Thursday",
+     "te": "గురువారం"
+    }
+   ],
+   "a": 3,
+   "e": {
+    "en": "2025 is not a leap year: 365 days = 52 weeks + 1 day, so one day later: Thursday.",
+    "te": "2025 లీపు సంవత్సరం కాదు: 365 రోజులు = 52 వారాలు + 1 రోజు; కాబట్టి ఒక రోజు తర్వాత: గురువారం."
+   }
+  },
+  {
+   "n": 29,
+   "s": 0,
+   "q": {
+    "en": "A clock shows 4:20. What time does its mirror image show?",
+    "te": "ఒక గడియారం 4:20 చూపుతోంది. దాని అద్దం ప్రతిబింబం ఏ సమయం చూపుతుంది?"
+   },
+   "o": [
+    {
+     "en": "7:20",
+     "te": "7:20"
+    },
+    {
+     "en": "7:40",
+     "te": "7:40"
+    },
+    {
+     "en": "8:20",
+     "te": "8:20"
+    },
+    {
+     "en": "8:40",
+     "te": "8:40"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "Mirror time = 11:60 − 4:20 = 7:40.",
+    "te": "అద్దం సమయం = 11:60 − 4:20 = 7:40."
+   }
+  },
+  {
+   "n": 30,
+   "s": 0,
+   "q": {
+    "en": "Find the odd one out: ABC, DEF, GHJ, KLM",
+    "te": "భిన్నమైనదాన్ని గుర్తించండి: ABC, DEF, GHJ, KLM"
+   },
+   "o": [
+    {
+     "en": "DEF",
+     "te": "DEF"
+    },
+    {
+     "en": "ABC",
+     "te": "ABC"
+    },
+    {
+     "en": "GHJ",
+     "te": "GHJ"
+    },
+    {
+     "en": "KLM",
+     "te": "KLM"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "The others are three letters in a row; GHJ skips I.",
+    "te": "మిగతావి వరుసగా ఉన్న మూడు అక్షరాలు; GHJ లో I లేదు."
+   }
+  },
+  {
+   "n": 31,
+   "s": 1,
+   "q": {
+    "en": "Statements: All pens are books. All books are bags. Conclusions: I. All pens are bags. II. Some bags are pens.",
+    "te": "ప్రకటనలు: అన్ని పెన్నులు పుస్తకాలు. అన్ని పుస్తకాలు సంచులు. నిర్ధారణలు: I. అన్ని పెన్నులు సంచులు. II. కొన్ని సంచులు పెన్నులు."
+   },
+   "o": [
+    {
+     "en": "Only II follows",
+     "te": "II మాత్రమే అనుసరిస్తుంది"
+    },
+    {
+     "en": "Both I and II follow",
+     "te": "I, II రెండూ అనుసరిస్తాయి"
+    },
+    {
+     "en": "Neither I nor II follows",
+     "te": "I గానీ II గానీ అనుసరించవు"
+    },
+    {
+     "en": "Only I follows",
+     "te": "I మాత్రమే అనుసరిస్తుంది"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "Pens sit inside books and books inside bags, so all pens are bags, and those pens are some of the bags.",
+    "te": "పెన్నులు పుస్తకాల లోపల, పుస్తకాలు సంచుల లోపల; కాబట్టి అన్ని పెన్నులు సంచులు; ఆ పెన్నులే కొన్ని సంచులు."
+   }
+  },
+  {
+   "n": 32,
+   "s": 1,
+   "q": {
+    "en": "Statements: Some cats are dogs. No dog is a rat. Conclusions: I. Some cats are not rats. II. No cat is a rat.",
+    "te": "ప్రకటనలు: కొన్ని పిల్లులు కుక్కలు. ఏ కుక్కా ఎలుక కాదు. నిర్ధారణలు: I. కొన్ని పిల్లులు ఎలుకలు కావు. II. ఏ పిల్లీ ఎలుక కాదు."
+   },
+   "o": [
+    {
+     "en": "Neither I nor II follows",
+     "te": "I గానీ II గానీ అనుసరించవు"
+    },
+    {
+     "en": "Both I and II follow",
+     "te": "I, II రెండూ అనుసరిస్తాయి"
+    },
+    {
+     "en": "Only I follows",
+     "te": "I మాత్రమే అనుసరిస్తుంది"
+    },
+    {
+     "en": "Only II follows",
+     "te": "II మాత్రమే అనుసరిస్తుంది"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "The cats that are dogs cannot be rats, so some cats are not rats. Other cats may still be rats, so II does not follow.",
+    "te": "కుక్కలైన పిల్లులు ఎలుకలు కావు; కాబట్టి కొన్ని పిల్లులు ఎలుకలు కావు. మిగతా పిల్లులు ఎలుకలు కావచ్చు; కాబట్టి II అనుసరించదు."
+   }
+  },
+  {
+   "n": 33,
+   "s": 1,
+   "q": {
+    "en": "Statements: No tree is a flower. All flowers are leaves. Conclusions: I. No leaf is a tree. II. Some leaves are not trees.",
+    "te": "ప్రకటనలు: ఏ చెట్టూ పువ్వు కాదు. అన్ని పువ్వులు ఆకులు. నిర్ధారణలు: I. ఏ ఆకూ చెట్టు కాదు. II. కొన్ని ఆకులు చెట్లు కావు."
+   },
+   "o": [
+    {
+     "en": "Only II follows",
+     "te": "II మాత్రమే అనుసరిస్తుంది"
+    },
+    {
+     "en": "Neither I nor II follows",
+     "te": "I గానీ II గానీ అనుసరించవు"
+    },
+    {
+     "en": "Only I follows",
+     "te": "I మాత్రమే అనుసరిస్తుంది"
+    },
+    {
+     "en": "Both I and II follow",
+     "te": "I, II రెండూ అనుసరిస్తాయి"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "The leaves that are flowers are not trees, so some leaves are not trees. Other leaves may be trees, so I does not follow.",
+    "te": "పువ్వులైన ఆకులు చెట్లు కావు; కాబట్టి కొన్ని ఆకులు చెట్లు కావు. మిగతా ఆకులు చెట్లు కావచ్చు; కాబట్టి I అనుసరించదు."
+   }
+  },
+  {
+   "n": 34,
+   "s": 1,
+   "q": {
+    "en": "Statements: All students are boys. No boy is tall. Conclusions: I. No student is tall. II. Some boys are students.",
+    "te": "ప్రకటనలు: అందరు విద్యార్థులు అబ్బాయిలు. ఏ అబ్బాయీ పొడవు కాదు. నిర్ధారణలు: I. ఏ విద్యార్థీ పొడవు కాదు. II. కొందరు అబ్బాయిలు విద్యార్థులు."
+   },
+   "o": [
+    {
+     "en": "Only I follows",
+     "te": "I మాత్రమే అనుసరిస్తుంది"
+    },
+    {
+     "en": "Neither I nor II follows",
+     "te": "I గానీ II గానీ అనుసరించవు"
+    },
+    {
+     "en": "Both I and II follow",
+     "te": "I, II రెండూ అనుసరిస్తాయి"
+    },
+    {
+     "en": "Only II follows",
+     "te": "II మాత్రమే అనుసరిస్తుంది"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "Students are inside boys and no boy is tall, so no student is tall; and the students are some of the boys.",
+    "te": "విద్యార్థులు అబ్బాయిల లోపల ఉన్నారు, ఏ అబ్బాయీ పొడవు కాదు; కాబట్టి ఏ విద్యార్థీ పొడవు కాదు; విద్యార్థులే కొందరు అబ్బాయిలు."
+   }
+  },
+  {
+   "n": 35,
+   "s": 1,
+   "q": {
+    "en": "Statements: Some chairs are tables. Some tables are doors. Conclusions: I. Some chairs are doors. II. No door is a chair.",
+    "te": "ప్రకటనలు: కొన్ని కుర్చీలు బల్లలు. కొన్ని బల్లలు తలుపులు. నిర్ధారణలు: I. కొన్ని కుర్చీలు తలుపులు. II. ఏ తలుపూ కుర్చీ కాదు."
+   },
+   "o": [
+    {
+     "en": "Either I or II follows",
+     "te": "I లేదా II లో ఏదో ఒకటి అనుసరిస్తుంది"
+    },
+    {
+     "en": "Neither I nor II follows",
+     "te": "I గానీ II గానీ అనుసరించవు"
+    },
+    {
+     "en": "Only II follows",
+     "te": "II మాత్రమే అనుసరిస్తుంది"
+    },
+    {
+     "en": "Only I follows",
+     "te": "I మాత్రమే అనుసరిస్తుంది"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "Neither is certain on its own, but one of them must be true: either some chairs are doors, or none are.",
+    "te": "ఏదీ ఒంటరిగా ఖచ్చితం కాదు; కానీ రెండింటిలో ఒకటి తప్పక నిజం: కొన్ని కుర్చీలు తలుపులు, లేదా ఏవీ కావు."
+   }
+  },
+  {
+   "n": 36,
+   "s": 1,
+   "q": {
+    "en": "Statements: All roses are red. Some red things are cars. Conclusions: I. Some roses are cars. II. Some cars are red.",
+    "te": "ప్రకటనలు: అన్ని గులాబీలు ఎర్రవి. కొన్ని ఎర్రని వస్తువులు కార్లు. నిర్ధారణలు: I. కొన్ని గులాబీలు కార్లు. II. కొన్ని కార్లు ఎర్రవి."
+   },
+   "o": [
+    {
+     "en": "Only II follows",
+     "te": "II మాత్రమే అనుసరిస్తుంది"
+    },
+    {
+     "en": "Both I and II follow",
+     "te": "I, II రెండూ అనుసరిస్తాయి"
+    },
+    {
+     "en": "Neither I nor II follows",
+     "te": "I గానీ II గానీ అనుసరించవు"
+    },
+    {
+     "en": "Only I follows",
+     "te": "I మాత్రమే అనుసరిస్తుంది"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "Some red things are cars, so some cars are red. The red cars need not be roses, so I does not follow.",
+    "te": "కొన్ని ఎర్రని వస్తువులు కార్లు; కాబట్టి కొన్ని కార్లు ఎర్రవి. ఎర్రని కార్లు గులాబీలు కానక్కర్లేదు; కాబట్టి I అనుసరించదు."
+   }
+  },
+  {
+   "n": 37,
+   "s": 1,
+   "q": {
+    "en": "Statements: No pen is a pencil. No pencil is an eraser. Conclusions: I. No pen is an eraser. II. Some erasers are pens.",
+    "te": "ప్రకటనలు: ఏ పెన్నూ పెన్సిల్ కాదు. ఏ పెన్సిలూ రబ్బరు కాదు. నిర్ధారణలు: I. ఏ పెన్నూ రబ్బరు కాదు. II. కొన్ని రబ్బర్లు పెన్నులు."
+   },
+   "o": [
+    {
+     "en": "Either I or II follows",
+     "te": "I లేదా II లో ఏదో ఒకటి అనుసరిస్తుంది"
+    },
+    {
+     "en": "Both I and II follow",
+     "te": "I, II రెండూ అనుసరిస్తాయి"
+    },
+    {
+     "en": "Only II follows",
+     "te": "II మాత్రమే అనుసరిస్తుంది"
+    },
+    {
+     "en": "Only I follows",
+     "te": "I మాత్రమే అనుసరిస్తుంది"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "Two 'no' statements say nothing about pens and erasers, but one of the two must be true: either some erasers are pens, or none are.",
+    "te": "రెండు 'కాదు' ప్రకటనలు పెన్నులు, రబ్బర్ల గురించి ఏమీ చెప్పవు; కానీ ఒకటి తప్పక నిజం: కొన్ని రబ్బర్లు పెన్నులు, లేదా ఏవీ కావు."
+   }
+  },
+  {
+   "n": 38,
+   "s": 1,
+   "q": {
+    "en": "Statements: All farmers are workers. Some workers are singers. Conclusions: I. Some farmers are singers. II. All singers are workers.",
+    "te": "ప్రకటనలు: అందరు రైతులు శ్రామికులు. కొందరు శ్రామికులు గాయకులు. నిర్ధారణలు: I. కొందరు రైతులు గాయకులు. II. అందరు గాయకులు శ్రామికులు."
+   },
+   "o": [
+    {
+     "en": "Only II follows",
+     "te": "II మాత్రమే అనుసరిస్తుంది"
+    },
+    {
+     "en": "Only I follows",
+     "te": "I మాత్రమే అనుసరిస్తుంది"
+    },
+    {
+     "en": "Neither I nor II follows",
+     "te": "I గానీ II గానీ అనుసరించవు"
+    },
+    {
+     "en": "Both I and II follow",
+     "te": "I, II రెండూ అనుసరిస్తాయి"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "The singing workers need not be farmers, and only some singers are known to be workers, so neither follows.",
+    "te": "పాడే శ్రామికులు రైతులు కానక్కర్లేదు; కొందరు గాయకులే శ్రామికులని తెలుసు; కాబట్టి ఏదీ అనుసరించదు."
+   }
+  },
+  {
+   "n": 39,
+   "s": 1,
+   "q": {
+    "en": "Statement: \"Use our toothpaste for whiter teeth,\" says an advertisement. Assumptions: I. People want whiter teeth. II. People notice advertisements.",
+    "te": "ప్రకటన: \"తెల్లని పళ్ల కోసం మా టూత్‌పేస్ట్ వాడండి\" అని ఒక వాణిజ్య ప్రకటన చెబుతోంది. ఊహలు: I. ప్రజలు తెల్లని పళ్లు కోరుకుంటారు. II. ప్రజలు వాణిజ్య ప్రకటనలను గమనిస్తారు."
+   },
+   "o": [
+    {
+     "en": "Neither is implicit",
+     "te": "ఏదీ అంతర్లీనం కాదు"
+    },
+    {
+     "en": "Only II is implicit",
+     "te": "II మాత్రమే అంతర్లీనం"
+    },
+    {
+     "en": "Both I and II are implicit",
+     "te": "I, II రెండూ అంతర్లీనం"
+    },
+    {
+     "en": "Only I is implicit",
+     "te": "I మాత్రమే అంతర్లీనం"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "The company advertises because it believes people want whiter teeth and that they will see the advertisement.",
+    "te": "ప్రజలు తెల్లని పళ్లు కోరుకుంటారని, ప్రకటనను చూస్తారని నమ్మే సంస్థ ప్రకటన ఇస్తుంది."
+   }
+  },
+  {
+   "n": 40,
+   "s": 1,
+   "q": {
+    "en": "Statement: \"Children should be given food rich in proteins.\" Assumptions: I. Proteins help children grow. II. Children do not like proteins.",
+    "te": "ప్రకటన: \"పిల్లలకు మాంసకృత్తులు (ప్రొటీన్లు) ఎక్కువగా ఉన్న ఆహారం ఇవ్వాలి.\" ఊహలు: I. ప్రొటీన్లు పిల్లల ఎదుగుదలకు సహాయపడతాయి. II. పిల్లలకు ప్రొటీన్లు ఇష్టం ఉండదు."
+   },
+   "o": [
+    {
+     "en": "Both I and II are implicit",
+     "te": "I, II రెండూ అంతర్లీనం"
+    },
+    {
+     "en": "Only I is implicit",
+     "te": "I మాత్రమే అంతర్లీనం"
+    },
+    {
+     "en": "Neither is implicit",
+     "te": "ఏదీ అంతర్లీనం కాదు"
+    },
+    {
+     "en": "Only II is implicit",
+     "te": "II మాత్రమే అంతర్లీనం"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "The advice makes sense only if proteins help children grow. Nothing in it is about what children like.",
+    "te": "ప్రొటీన్లు ఎదుగుదలకు సహాయపడితేనే ఈ సలహాకు అర్థం ఉంటుంది. పిల్లల ఇష్టాల గురించి ఇందులో ఏమీ లేదు."
+   }
+  },
+  {
+   "n": 41,
+   "s": 1,
+   "q": {
+    "en": "Statement: Many students failed in mathematics in the board exam. Courses of action: I. Mathematics teachers should get training in better teaching methods. II. Every student who failed should be stopped from further study.",
+    "te": "ప్రకటన: బోర్డు పరీక్షలో చాలా మంది విద్యార్థులు గణితంలో ఫెయిలయ్యారు. చర్యలు: I. గణిత ఉపాధ్యాయులకు మెరుగైన బోధనా పద్ధతుల్లో శిక్షణ ఇవ్వాలి. II. ఫెయిలైన ప్రతి విద్యార్థినీ తదుపరి చదువు నుంచి ఆపేయాలి."
+   },
+   "o": [
+    {
+     "en": "Only I follows",
+     "te": "I మాత్రమే అనుసరించదగినది"
+    },
+    {
+     "en": "Only II follows",
+     "te": "II మాత్రమే అనుసరించదగినది"
+    },
+    {
+     "en": "Both I and II follow",
+     "te": "I, II రెండూ అనుసరించదగినవి"
+    },
+    {
+     "en": "Neither follows",
+     "te": "ఏదీ అనుసరించదగినది కాదు"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "Training teachers deals with the cause. Stopping students' studies is harsh and does not solve the problem.",
+    "te": "ఉపాధ్యాయ శిక్షణ కారణాన్ని పరిష్కరిస్తుంది. విద్యార్థుల చదువును ఆపడం కఠినమైనది; సమస్యను పరిష్కరించదు."
+   }
+  },
+  {
+   "n": 42,
+   "s": 1,
+   "q": {
+    "en": "Statements: I. The river overflowed after heavy rain in the hills. II. Many villages near the river were flooded.",
+    "te": "ప్రకటనలు: I. కొండల్లో భారీ వర్షం తర్వాత నది పొంగిపొర్లింది. II. నది దగ్గరి చాలా గ్రామాలు వరదలో మునిగాయి."
+   },
+   "o": [
+    {
+     "en": "Both are effects of separate causes",
+     "te": "రెండూ వేర్వేరు కారణాల ఫలితాలు"
+    },
+    {
+     "en": "II is the cause and I is its effect",
+     "te": "II కారణం, I దాని ఫలితం"
+    },
+    {
+     "en": "I is the cause and II is its effect",
+     "te": "I కారణం, II దాని ఫలితం"
+    },
+    {
+     "en": "Both are independent causes",
+     "te": "రెండూ స్వతంత్ర కారణాలు"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "The river overflowing is what flooded the villages.",
+    "te": "నది పొంగడం వల్లే గ్రామాలు మునిగాయి."
+   }
+  },
+  {
+   "n": 43,
+   "s": 1,
+   "q": {
+    "en": "Statement: \"Only those who have a valid ticket will be allowed into the stadium.\" Conclusions: I. Some people may not be allowed into the stadium. II. Tickets are costly.",
+    "te": "ప్రకటన: \"చెల్లుబాటయ్యే టికెట్ ఉన్నవారిని మాత్రమే స్టేడియంలోకి అనుమతిస్తారు.\" నిర్ధారణలు: I. కొందరిని స్టేడియంలోకి అనుమతించకపోవచ్చు. II. టికెట్లు ఖరీదైనవి."
+   },
+   "o": [
+    {
+     "en": "Only I follows",
+     "te": "I మాత్రమే అనుసరిస్తుంది"
+    },
+    {
+     "en": "Both I and II follow",
+     "te": "I, II రెండూ అనుసరిస్తాయి"
+    },
+    {
+     "en": "Neither I nor II follows",
+     "te": "I గానీ II గానీ అనుసరించవు"
+    },
+    {
+     "en": "Only II follows",
+     "te": "II మాత్రమే అనుసరిస్తుంది"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "Those without a ticket will not be allowed in, so I follows. The statement says nothing about price.",
+    "te": "టికెట్ లేనివారిని అనుమతించరు; కాబట్టి I అనుసరిస్తుంది. ధర గురించి ప్రకటనలో ఏమీ లేదు."
+   }
+  },
+  {
+   "n": 44,
+   "s": 1,
+   "q": {
+    "en": "Six friends P, Q, R, S, T and U sit in a row facing north. P sits at one end. R sits second to the right of P. S sits next to R. T does not sit next to P but sits at an end. U sits immediately to the right of Q. Who sits at the right end?",
+    "te": "P, Q, R, S, T, U అనే ఆరుగురు స్నేహితులు ఉత్తరం వైపు చూస్తూ ఒకే వరుసలో కూర్చున్నారు. P ఒక చివర కూర్చున్నాడు. R, P కి కుడివైపు రెండో స్థానంలో ఉన్నాడు. S, R పక్కన కూర్చున్నాడు. T, P పక్కన కూర్చోలేదు, కానీ ఒక చివర కూర్చున్నాడు. U, Q కి వెంటనే కుడివైపు ఉన్నాడు. కుడి చివర ఎవరు కూర్చున్నారు?"
+   },
+   "o": [
+    {
+     "en": "T",
+     "te": "T"
+    },
+    {
+     "en": "Q",
+     "te": "Q"
+    },
+    {
+     "en": "U",
+     "te": "U"
+    },
+    {
+     "en": "S",
+     "te": "S"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "The only order that fits every clue, left to right: P S R Q U T.",
+    "te": "అన్ని సూచనలకు సరిపోయే ఒకే ఒక క్రమం, ఎడమ నుంచి కుడికి: P S R Q U T."
+   }
+  },
+  {
+   "n": 45,
+   "s": 1,
+   "q": {
+    "en": "Six friends P, Q, R, S, T and U sit in a row facing north. P sits at one end. R sits second to the right of P. S sits next to R. T does not sit next to P but sits at an end. U sits immediately to the right of Q. Who sits between P and R?",
+    "te": "P, Q, R, S, T, U అనే ఆరుగురు స్నేహితులు ఉత్తరం వైపు చూస్తూ ఒకే వరుసలో కూర్చున్నారు. P ఒక చివర కూర్చున్నాడు. R, P కి కుడివైపు రెండో స్థానంలో ఉన్నాడు. S, R పక్కన కూర్చున్నాడు. T, P పక్కన కూర్చోలేదు, కానీ ఒక చివర కూర్చున్నాడు. U, Q కి వెంటనే కుడివైపు ఉన్నాడు. P, R ల మధ్య ఎవరు కూర్చున్నారు?"
+   },
+   "o": [
+    {
+     "en": "U",
+     "te": "U"
+    },
+    {
+     "en": "S",
+     "te": "S"
+    },
+    {
+     "en": "T",
+     "te": "T"
+    },
+    {
+     "en": "Q",
+     "te": "Q"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "Left to right: P S R Q U T.",
+    "te": "ఎడమ నుంచి కుడికి: P S R Q U T."
+   }
+  },
+  {
+   "n": 46,
+   "s": 1,
+   "q": {
+    "en": "Six friends P, Q, R, S, T and U sit in a row facing north. P sits at one end. R sits second to the right of P. S sits next to R. T does not sit next to P but sits at an end. U sits immediately to the right of Q. How many people sit between P and T?",
+    "te": "P, Q, R, S, T, U అనే ఆరుగురు స్నేహితులు ఉత్తరం వైపు చూస్తూ ఒకే వరుసలో కూర్చున్నారు. P ఒక చివర కూర్చున్నాడు. R, P కి కుడివైపు రెండో స్థానంలో ఉన్నాడు. S, R పక్కన కూర్చున్నాడు. T, P పక్కన కూర్చోలేదు, కానీ ఒక చివర కూర్చున్నాడు. U, Q కి వెంటనే కుడివైపు ఉన్నాడు. P, T ల మధ్య ఎంత మంది కూర్చున్నారు?"
+   },
+   "o": [
+    {
+     "en": "4",
+     "te": "4"
+    },
+    {
+     "en": "1",
+     "te": "1"
+    },
+    {
+     "en": "3",
+     "te": "3"
+    },
+    {
+     "en": "2",
+     "te": "2"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "Left to right: P S R Q U T.",
+    "te": "ఎడమ నుంచి కుడికి: P S R Q U T."
+   }
+  },
+  {
+   "n": 47,
+   "s": 1,
+   "q": {
+    "en": "Six people A, B, C, D, E and F sit around a round table, facing the centre. D sits opposite A. B sits to the immediate left of A. C sits to the immediate right of D. F sits to the immediate right of A. Who sits opposite E?",
+    "te": "A, B, C, D, E, F అనే ఆరుగురు గుండ్రని బల్ల చుట్టూ మధ్య వైపు చూస్తూ కూర్చున్నారు. D, A కి ఎదురుగా ఉన్నాడు. B, A కి వెంటనే ఎడమవైపు ఉన్నాడు. C, D కి వెంటనే కుడివైపు ఉన్నాడు. F, A కి వెంటనే కుడివైపు ఉన్నాడు. E కి ఎదురుగా ఎవరు కూర్చున్నారు?"
+   },
+   "o": [
+    {
+     "en": "B",
+     "te": "B"
+    },
+    {
+     "en": "D",
+     "te": "D"
+    },
+    {
+     "en": "C",
+     "te": "C"
+    },
+    {
+     "en": "F",
+     "te": "F"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "Going to the left (clockwise) from A: A → B → C → D → E → F.",
+    "te": "A నుంచి ఎడమవైపు (సవ్యదిశ) వెళ్తే: A → B → C → D → E → F."
+   }
+  },
+  {
+   "n": 48,
+   "s": 1,
+   "q": {
+    "en": "Six people A, B, C, D, E and F sit around a round table, facing the centre. D sits opposite A. B sits to the immediate left of A. C sits to the immediate right of D. F sits to the immediate right of A. Who sits to the immediate left of F?",
+    "te": "A, B, C, D, E, F అనే ఆరుగురు గుండ్రని బల్ల చుట్టూ మధ్య వైపు చూస్తూ కూర్చున్నారు. D, A కి ఎదురుగా ఉన్నాడు. B, A కి వెంటనే ఎడమవైపు ఉన్నాడు. C, D కి వెంటనే కుడివైపు ఉన్నాడు. F, A కి వెంటనే కుడివైపు ఉన్నాడు. F కి వెంటనే ఎడమవైపు ఎవరు కూర్చున్నారు?"
+   },
+   "o": [
+    {
+     "en": "A",
+     "te": "A"
+    },
+    {
+     "en": "B",
+     "te": "B"
+    },
+    {
+     "en": "E",
+     "te": "E"
+    },
+    {
+     "en": "C",
+     "te": "C"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "Going to the left from A: A → B → C → D → E → F.",
+    "te": "A నుంచి ఎడమవైపు వెళ్తే: A → B → C → D → E → F."
+   }
+  },
+  {
+   "n": 49,
+   "s": 1,
+   "q": {
+    "en": "Six people A, B, C, D, E and F sit around a round table, facing the centre. D sits opposite A. B sits to the immediate left of A. C sits to the immediate right of D. F sits to the immediate right of A. Who are the two neighbours of E?",
+    "te": "A, B, C, D, E, F అనే ఆరుగురు గుండ్రని బల్ల చుట్టూ మధ్య వైపు చూస్తూ కూర్చున్నారు. D, A కి ఎదురుగా ఉన్నాడు. B, A కి వెంటనే ఎడమవైపు ఉన్నాడు. C, D కి వెంటనే కుడివైపు ఉన్నాడు. F, A కి వెంటనే కుడివైపు ఉన్నాడు. E కి ఇరువైపులా ఎవరు కూర్చున్నారు?"
+   },
+   "o": [
+    {
+     "en": "B and D",
+     "te": "B, D"
+    },
+    {
+     "en": "A and C",
+     "te": "A, C"
+    },
+    {
+     "en": "D and F",
+     "te": "D, F"
+    },
+    {
+     "en": "B and F",
+     "te": "B, F"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "Going to the left from A: A → B → C → D → E → F.",
+    "te": "A నుంచి ఎడమవైపు వెళ్తే: A → B → C → D → E → F."
+   }
+  },
+  {
+   "n": 50,
+   "s": 1,
+   "q": {
+    "en": "Five friends A, B, C, D and E differ in height. B is taller than D but shorter than A. C is the shortest. E is taller than A. Who is the tallest?",
+    "te": "A, B, C, D, E అనే ఐదుగురు స్నేహితుల ఎత్తులు వేర్వేరు. B, D కంటే పొడవు, A కంటే పొట్టి. C అందరికంటే పొట్టి. E, A కంటే పొడవు. అందరికంటే పొడవు ఎవరు?"
+   },
+   "o": [
+    {
+     "en": "D",
+     "te": "D"
+    },
+    {
+     "en": "B",
+     "te": "B"
+    },
+    {
+     "en": "A",
+     "te": "A"
+    },
+    {
+     "en": "E",
+     "te": "E"
+    }
+   ],
+   "a": 3,
+   "e": {
+    "en": "Tallest to shortest: E > A > B > D > C.",
+    "te": "పొడవు నుంచి పొట్టి వరకు: E > A > B > D > C."
+   }
+  },
+  {
+   "n": 51,
+   "s": 1,
+   "q": {
+    "en": "Five friends A, B, C, D and E differ in height. B is taller than D but shorter than A. C is the shortest. E is taller than A. Who is in the middle?",
+    "te": "A, B, C, D, E అనే ఐదుగురు స్నేహితుల ఎత్తులు వేర్వేరు. B, D కంటే పొడవు, A కంటే పొట్టి. C అందరికంటే పొట్టి. E, A కంటే పొడవు. మధ్యలో ఎవరు ఉన్నారు?"
+   },
+   "o": [
+    {
+     "en": "E",
+     "te": "E"
+    },
+    {
+     "en": "A",
+     "te": "A"
+    },
+    {
+     "en": "D",
+     "te": "D"
+    },
+    {
+     "en": "B",
+     "te": "B"
+    }
+   ],
+   "a": 3,
+   "e": {
+    "en": "Tallest to shortest: E > A > B > D > C.",
+    "te": "పొడవు నుంచి పొట్టి వరకు: E > A > B > D > C."
+   }
+  },
+  {
+   "n": 52,
+   "s": 1,
+   "q": {
+    "en": "Five friends A, B, C, D and E differ in height. B is taller than D but shorter than A. C is the shortest. E is taller than A. Who is the second shortest?",
+    "te": "A, B, C, D, E అనే ఐదుగురు స్నేహితుల ఎత్తులు వేర్వేరు. B, D కంటే పొడవు, A కంటే పొట్టి. C అందరికంటే పొట్టి. E, A కంటే పొడవు. పొట్టివారిలో రెండో వారు ఎవరు?"
+   },
+   "o": [
+    {
+     "en": "D",
+     "te": "D"
+    },
+    {
+     "en": "B",
+     "te": "B"
+    },
+    {
+     "en": "C",
+     "te": "C"
+    },
+    {
+     "en": "A",
+     "te": "A"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "Tallest to shortest: E > A > B > D > C.",
+    "te": "పొడవు నుంచి పొట్టి వరకు: E > A > B > D > C."
+   }
+  },
+  {
+   "n": 53,
+   "s": 1,
+   "q": {
+    "en": "Five friends A, B, C, D and E differ in height. B is taller than D but shorter than A. C is the shortest. E is taller than A. How many friends are taller than B?",
+    "te": "A, B, C, D, E అనే ఐదుగురు స్నేహితుల ఎత్తులు వేర్వేరు. B, D కంటే పొడవు, A కంటే పొట్టి. C అందరికంటే పొట్టి. E, A కంటే పొడవు. B కంటే ఎంత మంది పొడవు?"
+   },
+   "o": [
+    {
+     "en": "4",
+     "te": "4"
+    },
+    {
+     "en": "1",
+     "te": "1"
+    },
+    {
+     "en": "2",
+     "te": "2"
+    },
+    {
+     "en": "3",
+     "te": "3"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "Tallest to shortest: E > A > B > D > C.",
+    "te": "పొడవు నుంచి పొట్టి వరకు: E > A > B > D > C."
+   }
+  },
+  {
+   "n": 54,
+   "s": 1,
+   "q": {
+    "en": "Statement: P > Q ≥ R = S < T. Conclusions: I. P > S, II. T > Q",
+    "te": "ప్రకటన: P > Q ≥ R = S < T. నిర్ధారణలు: I. P > S, II. T > Q"
+   },
+   "o": [
+    {
+     "en": "Both I and II follow",
+     "te": "I, II రెండూ అనుసరిస్తాయి"
+    },
+    {
+     "en": "Only II follows",
+     "te": "II మాత్రమే అనుసరిస్తుంది"
+    },
+    {
+     "en": "Neither I nor II follows",
+     "te": "I గానీ II గానీ అనుసరించవు"
+    },
+    {
+     "en": "Only I follows",
+     "te": "I మాత్రమే అనుసరిస్తుంది"
+    }
+   ],
+   "a": 3,
+   "e": {
+    "en": "P > Q ≥ R = S gives P > S. T and Q are not linked in one direction.",
+    "te": "P > Q ≥ R = S నుంచి P > S. T, Q ఒకే దిశలో అనుసంధానం కాలేదు."
+   }
+  },
+  {
+   "n": 55,
+   "s": 1,
+   "q": {
+    "en": "Statement: A ≥ B = C ≥ D. Conclusions: I. A ≥ D, II. B > D",
+    "te": "ప్రకటన: A ≥ B = C ≥ D. నిర్ధారణలు: I. A ≥ D, II. B > D"
+   },
+   "o": [
+    {
+     "en": "Neither I nor II follows",
+     "te": "I గానీ II గానీ అనుసరించవు"
+    },
+    {
+     "en": "Only II follows",
+     "te": "II మాత్రమే అనుసరిస్తుంది"
+    },
+    {
+     "en": "Both I and II follow",
+     "te": "I, II రెండూ అనుసరిస్తాయి"
+    },
+    {
+     "en": "Only I follows",
+     "te": "I మాత్రమే అనుసరిస్తుంది"
+    }
+   ],
+   "a": 3,
+   "e": {
+    "en": "A ≥ B = C ≥ D gives A ≥ D; B may equal D, so II is not certain.",
+    "te": "A ≥ B = C ≥ D నుంచి A ≥ D; B, D సమానం కావచ్చు; కాబట్టి II ఖచ్చితం కాదు."
+   }
+  },
+  {
+   "n": 56,
+   "s": 1,
+   "q": {
+    "en": "Statement: M < N ≤ O < P. Conclusions: I. M < P, II. N < P",
+    "te": "ప్రకటన: M < N ≤ O < P. నిర్ధారణలు: I. M < P, II. N < P"
+   },
+   "o": [
+    {
+     "en": "Both I and II follow",
+     "te": "I, II రెండూ అనుసరిస్తాయి"
+    },
+    {
+     "en": "Only I follows",
+     "te": "I మాత్రమే అనుసరిస్తుంది"
+    },
+    {
+     "en": "Neither I nor II follows",
+     "te": "I గానీ II గానీ అనుసరించవు"
+    },
+    {
+     "en": "Only II follows",
+     "te": "II మాత్రమే అనుసరిస్తుంది"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "M < N ≤ O < P gives both M < P and N < P.",
+    "te": "M < N ≤ O < P నుంచి M < P, N < P రెండూ వస్తాయి."
+   }
+  },
+  {
+   "n": 57,
+   "s": 1,
+   "q": {
+    "en": "Statement: X > Y < Z. Conclusions: I. X > Z, II. Z > X",
+    "te": "ప్రకటన: X > Y < Z. నిర్ధారణలు: I. X > Z, II. Z > X"
+   },
+   "o": [
+    {
+     "en": "Neither I nor II follows",
+     "te": "I గానీ II గానీ అనుసరించవు"
+    },
+    {
+     "en": "Only I follows",
+     "te": "I మాత్రమే అనుసరిస్తుంది"
+    },
+    {
+     "en": "Both I and II follow",
+     "te": "I, II రెండూ అనుసరిస్తాయి"
+    },
+    {
+     "en": "Only II follows",
+     "te": "II మాత్రమే అనుసరిస్తుంది"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "Y is smaller than both, so X and Z are not compared. Either X > Z, or Z ≥ X, so neither 'greater than' is certain.",
+    "te": "Y రెండింటికంటే చిన్నది; X, Z పోల్చలేం; కాబట్టి ఏ 'పెద్దది' ఖచ్చితం కాదు."
+   }
+  },
+  {
+   "n": 58,
+   "s": 1,
+   "q": {
+    "en": "Statement: K = L ≥ M > N. Conclusions: I. K > N, II. L > M",
+    "te": "ప్రకటన: K = L ≥ M > N. నిర్ధారణలు: I. K > N, II. L > M"
+   },
+   "o": [
+    {
+     "en": "Only II follows",
+     "te": "II మాత్రమే అనుసరిస్తుంది"
+    },
+    {
+     "en": "Only I follows",
+     "te": "I మాత్రమే అనుసరిస్తుంది"
+    },
+    {
+     "en": "Both I and II follow",
+     "te": "I, II రెండూ అనుసరిస్తాయి"
+    },
+    {
+     "en": "Neither I nor II follows",
+     "te": "I గానీ II గానీ అనుసరించవు"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "K = L ≥ M > N gives K > N; L may equal M, so II is not certain.",
+    "te": "K = L ≥ M > N నుంచి K > N; L, M సమానం కావచ్చు; కాబట్టి II ఖచ్చితం కాదు."
+   }
+  },
+  {
+   "n": 59,
+   "s": 1,
+   "q": {
+    "en": "What is Anil's age? I. Anil is 5 years older than Bala. II. Bala is 20 years old.",
+    "te": "అనిల్ వయసు ఎంత? I. అనిల్, బాల కంటే 5 ఏళ్లు పెద్ద. II. బాల వయసు 20 ఏళ్లు."
+   },
+   "o": [
+    {
+     "en": "Both together are not enough",
+     "te": "రెండూ కలిపినా సరిపోవు"
+    },
+    {
+     "en": "Both statements together are needed",
+     "te": "రెండు ప్రకటనలూ కలిపి కావాలి"
+    },
+    {
+     "en": "Statement I alone is enough",
+     "te": "ప్రకటన I ఒక్కటే చాలు"
+    },
+    {
+     "en": "Statement II alone is enough",
+     "te": "ప్రకటన II ఒక్కటే చాలు"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "I gives only the gap and II gives only Bala's age; together: 20 + 5 = 25.",
+    "te": "I తేడాను మాత్రమే, II బాల వయసును మాత్రమే ఇస్తాయి; రెండూ కలిపి: 20 + 5 = 25."
+   }
+  },
+  {
+   "n": 60,
+   "s": 1,
+   "q": {
+    "en": "On which day of the week is Rani's birthday this year? I. Her birthday is two days after Monday. II. Her brother's birthday is on Friday.",
+    "te": "ఈ ఏడాది రాణి పుట్టినరోజు ఏ వారం? I. ఆమె పుట్టినరోజు సోమవారం తర్వాత రెండో రోజు. II. ఆమె సోదరుడి పుట్టినరోజు శుక్రవారం."
+   },
+   "o": [
+    {
+     "en": "Both statements together are needed",
+     "te": "రెండు ప్రకటనలూ కలిపి కావాలి"
+    },
+    {
+     "en": "Statement II alone is enough",
+     "te": "ప్రకటన II ఒక్కటే చాలు"
+    },
+    {
+     "en": "Both together are not enough",
+     "te": "రెండూ కలిపినా సరిపోవు"
+    },
+    {
+     "en": "Statement I alone is enough",
+     "te": "ప్రకటన I ఒక్కటే చాలు"
+    }
+   ],
+   "a": 3,
+   "e": {
+    "en": "I alone gives Wednesday. II is about her brother and does not help.",
+    "te": "I ఒక్కటే బుధవారం అని చెబుతుంది. II ఆమె సోదరుడి గురించి; సహాయపడదు."
+   }
+  },
+  {
+   "n": 61,
+   "s": 2,
+   "q": {
+    "en": "Why did the women walk two kilometres?",
+    "te": "మహిళలు రెండు కిలోమీటర్లు ఎందుకు నడిచేవారు?"
+   },
+   "o": [
+    {
+     "en": "The tank was too far from the village",
+     "te": "చెరువు గ్రామానికి చాలా దూరంలో ఉంది"
+    },
+    {
+     "en": "The panchayat asked them to",
+     "te": "పంచాయతీ అలా చెప్పింది"
+    },
+    {
+     "en": "The wells went dry every summer",
+     "te": "ప్రతి వేసవిలో బావులు ఎండిపోయేవి"
+    },
+    {
+     "en": "They worked in the fields",
+     "te": "వారు పొలాల్లో పనిచేసేవారు"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "Line 2: every summer the wells went dry.",
+    "te": "రెండో వాక్యం: ప్రతి వేసవిలో బావులు ఎండిపోయేవి."
+   },
+   "p": 0
+  },
+  {
+   "n": 62,
+   "s": 2,
+   "q": {
+    "en": "What did the farmers do with the silt?",
+    "te": "పూడిక మట్టిని రైతులు ఏం చేశారు?"
+   },
+   "o": [
+    {
+     "en": "Dumped it near the road",
+     "te": "రోడ్డు పక్కన పడేశారు"
+    },
+    {
+     "en": "Built the inlet channel with it",
+     "te": "దానితో కాలువ కట్టారు"
+    },
+    {
+     "en": "Used it as manure in their fields",
+     "te": "ఎరువుగా తమ పొలాల్లో వాడారు"
+    },
+    {
+     "en": "Sold it to brick makers",
+     "te": "ఇటుకల తయారీదారులకు అమ్మారు"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "The farmers carried the silt to their fields as manure.",
+    "te": "రైతులు ఆ మట్టిని ఎరువుగా తమ పొలాలకు తీసుకెళ్లారు."
+   },
+   "p": 0
+  },
+  {
+   "n": 63,
+   "s": 2,
+   "q": {
+    "en": "How was the inlet channel repaired?",
+    "te": "నీటి సరఫరా కాలువను ఎలా బాగు చేశారు?"
+   },
+   "o": [
+    {
+     "en": "It was not repaired",
+     "te": "బాగు చేయలేదు"
+    },
+    {
+     "en": "By the farmers, with their own money",
+     "te": "రైతులు సొంత డబ్బుతో"
+    },
+    {
+     "en": "By the panchayat, with money from a government scheme",
+     "te": "ప్రభుత్వ పథకం నిధులతో పంచాయతీ"
+    },
+    {
+     "en": "By a private company",
+     "te": "ఒక ప్రైవేట్ సంస్థ"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "The panchayat repaired it with money from a government scheme.",
+    "te": "ప్రభుత్వ పథకం నిధులతో పంచాయతీ బాగు చేసింది."
+   },
+   "p": 0
+  },
+  {
+   "n": 64,
+   "s": 2,
+   "q": {
+    "en": "What changed for the farmers after the tank filled?",
+    "te": "చెరువు నిండిన తర్వాత రైతులకు ఏం మారింది?"
+   },
+   "o": [
+    {
+     "en": "They moved to the town",
+     "te": "పట్టణానికి వెళ్లిపోయారు"
+    },
+    {
+     "en": "They could grow a second crop",
+     "te": "రెండో పంట వేయగలిగారు"
+    },
+    {
+     "en": "They bought tractors",
+     "te": "ట్రాక్టర్లు కొన్నారు"
+    },
+    {
+     "en": "They stopped farming",
+     "te": "వ్యవసాయం మానేశారు"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "The water level rose and farmers could grow a second crop.",
+    "te": "నీటి మట్టం పెరిగి రైతులు రెండో పంట వేయగలిగారు."
+   },
+   "p": 0
+  },
+  {
+   "n": 65,
+   "s": 2,
+   "q": {
+    "en": "What is the main idea of the passage?",
+    "te": "ఈ ప్యాసేజీ ప్రధాన భావం ఏమిటి?"
+   },
+   "o": [
+    {
+     "en": "Silt is the best manure",
+     "te": "పూడిక మట్టే ఉత్తమ ఎరువు"
+    },
+    {
+     "en": "Women should not fetch water",
+     "te": "మహిళలు నీళ్లు తేకూడదు"
+    },
+    {
+     "en": "A shared resource lasts when everyone takes care of it",
+     "te": "అందరూ కలిసి చూసుకుంటే ఉమ్మడి వనరు నిలుస్తుంది"
+    },
+    {
+     "en": "Government schemes alone solve water problems",
+     "te": "ప్రభుత్వ పథకాలే నీటి సమస్యలను తీరుస్తాయి"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "The last line gives the lesson: a tank looked after by everyone lasts longer.",
+    "te": "చివరి వాక్యమే పాఠం: అందరూ కలిసి చూసుకునే చెరువు ఎక్కువ కాలం నిలుస్తుంది."
+   },
+   "p": 0
+  },
+  {
+   "n": 66,
+   "s": 2,
+   "q": {
+    "en": "In the passage, \"filled to the brim\" means:",
+    "te": "ప్యాసేజీలో \"అంచుల వరకు నిండింది\" అంటే:"
+   },
+   "o": [
+    {
+     "en": "Slowly emptied",
+     "te": "నెమ్మదిగా ఖాళీ అయింది"
+    },
+    {
+     "en": "Completely full",
+     "te": "పూర్తిగా నిండింది"
+    },
+    {
+     "en": "Overflowing and broken",
+     "te": "పొంగి తెగిపోయింది"
+    },
+    {
+     "en": "Half full",
+     "te": "సగం నిండింది"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "The brim is the top edge; full to the top edge means completely full.",
+    "te": "అంచు అంటే పై అంచు; అంచుల వరకు అంటే పూర్తిగా నిండటం."
+   },
+   "p": 0
+  },
+  {
+   "n": 67,
+   "s": 2,
+   "q": {
+    "en": "How much did each member save every month?",
+    "te": "ప్రతి సభ్యురాలు నెలకు ఎంత పొదుపు చేశారు?"
+   },
+   "o": [
+    {
+     "en": "₹100",
+     "te": "₹100"
+    },
+    {
+     "en": "₹600",
+     "te": "₹600"
+    },
+    {
+     "en": "₹12",
+     "te": "₹12"
+    },
+    {
+     "en": "₹50",
+     "te": "₹50"
+    }
+   ],
+   "a": 3,
+   "e": {
+    "en": "Each of them saved fifty rupees a month.",
+    "te": "ప్రతి ఒక్కరూ నెలకు యాభై రూపాయలు పొదుపు చేశారు."
+   },
+   "p": 1
+  },
+  {
+   "n": 68,
+   "s": 2,
+   "q": {
+    "en": "Why did the bank give the group a loan?",
+    "te": "బ్యాంకు సంఘానికి రుణం ఎందుకు ఇచ్చింది?"
+   },
+   "o": [
+    {
+     "en": "The panchayat asked it to",
+     "te": "పంచాయతీ కోరింది కాబట్టి"
+    },
+    {
+     "en": "They had a dairy already",
+     "te": "వారికి ఇప్పటికే డెయిరీ ఉంది కాబట్టి"
+    },
+    {
+     "en": "They owned land",
+     "te": "వారికి భూమి ఉంది కాబట్టి"
+    },
+    {
+     "en": "It saw their regular savings",
+     "te": "వారి క్రమమైన పొదుపును చూసి"
+    }
+   ],
+   "a": 3,
+   "e": {
+    "en": "The bank gave the loan after seeing their regular savings.",
+    "te": "క్రమమైన పొదుపును చూసి బ్యాంకు రుణం ఇచ్చింది."
+   },
+   "p": 1
+  },
+  {
+   "n": 69,
+   "s": 2,
+   "q": {
+    "en": "How many buffaloes did the group have after three years?",
+    "te": "మూడేళ్ల తర్వాత సంఘం దగ్గర ఎన్ని గేదెలు ఉన్నాయి?"
+   },
+   "o": [
+    {
+     "en": "6",
+     "te": "6"
+    },
+    {
+     "en": "10",
+     "te": "10"
+    },
+    {
+     "en": "4",
+     "te": "4"
+    },
+    {
+     "en": "12",
+     "te": "12"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "Six bought with the loan and four more later: 6 + 4 = 10.",
+    "te": "రుణంతో ఆరు, తర్వాత మరో నాలుగు: 6 + 4 = 10."
+   },
+   "p": 1
+  },
+  {
+   "n": 70,
+   "s": 2,
+   "q": {
+    "en": "What did some members do with their income?",
+    "te": "కొందరు సభ్యులు తమ ఆదాయంతో ఏం చేశారు?"
+   },
+   "o": [
+    {
+     "en": "Bought land",
+     "te": "భూమి కొన్నారు"
+    },
+    {
+     "en": "Repaid other loans",
+     "te": "ఇతర రుణాలు తీర్చారు"
+    },
+    {
+     "en": "Opened a shop",
+     "te": "దుకాణం తెరిచారు"
+    },
+    {
+     "en": "Sent their daughters to college",
+     "te": "కూతుళ్లను కాలేజీకి పంపారు"
+    }
+   ],
+   "a": 3,
+   "e": {
+    "en": "Some members used their income to send their daughters to college.",
+    "te": "కొందరు సభ్యులు ఆదాయంతో కూతుళ్లను కాలేజీకి పంపారు."
+   },
+   "p": 1
+  },
+  {
+   "n": 71,
+   "s": 2,
+   "q": {
+    "en": "According to the leader, what was the greater change?",
+    "te": "నాయకురాలి ప్రకారం అసలైన మార్పు ఏమిటి?"
+   },
+   "o": [
+    {
+     "en": "They own more buffaloes",
+     "te": "వారి దగ్గర ఎక్కువ గేదెలు ఉండటం"
+    },
+    {
+     "en": "The bank trusts them",
+     "te": "బ్యాంకు వారిని నమ్మడం"
+    },
+    {
+     "en": "The women speak with confidence at village meetings",
+     "te": "మహిళలు గ్రామ సమావేశాల్లో ధైర్యంగా మాట్లాడటం"
+    },
+    {
+     "en": "The women earn more money",
+     "te": "మహిళలు ఎక్కువ డబ్బు సంపాదించడం"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "The leader says the greater change was confidence at village meetings.",
+    "te": "గ్రామ సమావేశాల్లో ధైర్యమే అసలైన మార్పు అని నాయకురాలు అంటారు."
+   },
+   "p": 1
+  },
+  {
+   "n": 72,
+   "s": 2,
+   "q": {
+    "en": "In the passage, \"repaid the loan\" means:",
+    "te": "ప్యాసేజీలో \"రుణం తీర్చి\" అంటే:"
+   },
+   "o": [
+    {
+     "en": "Took a new loan",
+     "te": "కొత్త రుణం తీసుకుని"
+    },
+    {
+     "en": "Asked for more time",
+     "te": "మరింత గడువు అడిగి"
+    },
+    {
+     "en": "Forgot the loan",
+     "te": "రుణం మర్చిపోయి"
+    },
+    {
+     "en": "Paid the loan back",
+     "te": "రుణం తిరిగి చెల్లించి"
+    }
+   ],
+   "a": 3,
+   "e": {
+    "en": "To repay is to pay back.",
+    "te": "తీర్చడం అంటే తిరిగి చెల్లించడం."
+   },
+   "p": 1
+  },
+  {
+   "n": 73,
+   "s": 2,
+   "q": {
+    "en": "How much time does a student who reads twenty minutes a day spend with books in a year?",
+    "te": "రోజుకు ఇరవై నిమిషాలు చదివే విద్యార్థి ఏడాదిలో పుస్తకాలతో ఎంత సమయం గడుపుతాడు?"
+   },
+   "o": [
+    {
+     "en": "Exactly a thousand hours",
+     "te": "సరిగ్గా వెయ్యి గంటలు"
+    },
+    {
+     "en": "Less than fifty hours",
+     "te": "యాభై గంటల లోపు"
+    },
+    {
+     "en": "About twenty hours",
+     "te": "సుమారు ఇరవై గంటలు"
+    },
+    {
+     "en": "More than a hundred hours",
+     "te": "వంద గంటలకు పైగా"
+    }
+   ],
+   "a": 3,
+   "e": {
+    "en": "The passage says more than a hundred hours (20 × 365 = 7,300 minutes, about 122 hours).",
+    "te": "ప్యాసేజీ వంద గంటలకు పైగా అంటుంది (20 × 365 = 7,300 నిమిషాలు, సుమారు 122 గంటలు)."
+   },
+   "p": 2
+  },
+  {
+   "n": 74,
+   "s": 2,
+   "q": {
+    "en": "According to the passage, which words are remembered better?",
+    "te": "ప్యాసేజీ ప్రకారం ఏ పదాలు బాగా గుర్తుంటాయి?"
+   },
+   "o": [
+    {
+     "en": "Words a teacher writes on the board",
+     "te": "ఉపాధ్యాయుడు బోర్డుపై రాసిన పదాలు"
+    },
+    {
+     "en": "Words met in a story",
+     "te": "కథలో ఎదురైన పదాలు"
+    },
+    {
+     "en": "Long words",
+     "te": "పొడవైన పదాలు"
+    },
+    {
+     "en": "Words learnt from a list",
+     "te": "జాబితా నుంచి నేర్చుకున్న పదాలు"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "Line 3 compares story words with words learnt from a list.",
+    "te": "మూడో వాక్యం కథలోని పదాలను జాబితా పదాలతో పోలుస్తుంది."
+   },
+   "p": 2
+  },
+  {
+   "n": 75,
+   "s": 2,
+   "q": {
+    "en": "How does reading train attention?",
+    "te": "చదవడం ఏకాగ్రతకు ఎలా శిక్షణ ఇస్తుంది?"
+   },
+   "o": [
+    {
+     "en": "The reader reads aloud",
+     "te": "పైకి చదువుతారు"
+    },
+    {
+     "en": "The reader must hold an idea in mind until a long sentence ends",
+     "te": "పొడవైన వాక్యం ముగిసేవరకు భావాన్ని మనసులో ఉంచుకోవాలి"
+    },
+    {
+     "en": "The reader reads fast",
+     "te": "వేగంగా చదువుతారు"
+    },
+    {
+     "en": "The reader writes notes",
+     "te": "నోట్స్ రాస్తారు"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "Line 4 gives the reason.",
+    "te": "నాలుగో వాక్యం కారణం చెబుతుంది."
+   },
+   "p": 2
+  },
+  {
+   "n": 76,
+   "s": 2,
+   "q": {
+    "en": "When is the habit easiest to build?",
+    "te": "ఈ అలవాటు ఎప్పుడు సులభంగా ఏర్పడుతుంది?"
+   },
+   "o": [
+    {
+     "en": "Only during holidays",
+     "te": "సెలవుల్లో మాత్రమే"
+    },
+    {
+     "en": "At any time, with any book",
+     "te": "ఏ సమయంలోనైనా, ఏ పుస్తకంతోనైనా"
+    },
+    {
+     "en": "With the hardest books",
+     "te": "అత్యంత కష్టమైన పుస్తకాలతో"
+    },
+    {
+     "en": "At a fixed time, with books the reader enjoys",
+     "te": "నిర్ణీత సమయంలో, ఇష్టమైన పుస్తకాలతో"
+    }
+   ],
+   "a": 3,
+   "e": {
+    "en": "Line 5: at a fixed time and with books the reader enjoys.",
+    "te": "ఐదో వాక్యం: నిర్ణీత సమయంలో, ఇష్టమైన పుస్తకాలతో."
+   },
+   "p": 2
+  },
+  {
+   "n": 77,
+   "s": 2,
+   "q": {
+    "en": "According to teachers, what matters more than the choice of book?",
+    "te": "ఉపాధ్యాయుల ప్రకారం పుస్తకం ఎంపిక కంటే ఏది ముఖ్యం?"
+   },
+   "o": [
+    {
+     "en": "The language of the book",
+     "te": "పుస్తకం భాష"
+    },
+    {
+     "en": "The price of the book",
+     "te": "పుస్తకం ధర"
+    },
+    {
+     "en": "The size of the book",
+     "te": "పుస్తకం పరిమాణం"
+    },
+    {
+     "en": "The daily habit",
+     "te": "రోజువారీ అలవాటు"
+    }
+   ],
+   "a": 3,
+   "e": {
+    "en": "The last line says so.",
+    "te": "చివరి వాక్యం అదే చెబుతుంది."
+   },
+   "p": 2
+  },
+  {
+   "n": 78,
+   "s": 2,
+   "q": {
+    "en": "Which is the best title for the passage?",
+    "te": "ఈ ప్యాసేజీకి ఉత్తమ శీర్షిక ఏది?"
+   },
+   "o": [
+    {
+     "en": "Sleep and students",
+     "te": "నిద్ర, విద్యార్థులు"
+    },
+    {
+     "en": "The power of a daily reading habit",
+     "te": "రోజువారీ పఠన అలవాటు శక్తి"
+    },
+    {
+     "en": "Words in a list",
+     "te": "జాబితాలో పదాలు"
+    },
+    {
+     "en": "How to choose a book",
+     "te": "పుస్తకాన్ని ఎలా ఎంచుకోవాలి"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "Every line is about what a daily reading habit does.",
+    "te": "ప్రతి వాక్యం రోజువారీ పఠనం గురించే."
+   },
+   "p": 2
+  },
+  {
+   "n": 79,
+   "s": 2,
+   "q": {
+    "en": "What are fishermen told when a cyclone warning is issued?",
+    "te": "తుఫాను హెచ్చరిక వచ్చినప్పుడు మత్స్యకారులకు ఏం చెబుతారు?"
+   },
+   "o": [
+    {
+     "en": "Not to go to sea",
+     "te": "సముద్రంలోకి వెళ్లవద్దని"
+    },
+    {
+     "en": "To sell their boats",
+     "te": "పడవలు అమ్మేయమని"
+    },
+    {
+     "en": "To move to the hills",
+     "te": "కొండలకు వెళ్లమని"
+    },
+    {
+     "en": "To go further out to sea",
+     "te": "సముద్రంలో ఇంకా దూరం వెళ్లమని"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "Line 2: fishermen are told not to go to sea.",
+    "te": "రెండో వాక్యం: సముద్రంలోకి వెళ్లవద్దని చెబుతారు."
+   },
+   "p": 3
+  },
+  {
+   "n": 80,
+   "s": 2,
+   "q": {
+    "en": "Where are cyclone shelters built?",
+    "te": "తుఫాను ఆశ్రయ కేంద్రాలను ఎక్కడ నిర్మిస్తారు?"
+   },
+   "o": [
+    {
+     "en": "On the beach",
+     "te": "సముద్ర తీరంపై"
+    },
+    {
+     "en": "On raised ground, with strong walls",
+     "te": "బలమైన గోడలతో ఎత్తైన ప్రదేశాల్లో"
+    },
+    {
+     "en": "In low-lying areas",
+     "te": "లోతట్టు ప్రాంతాల్లో"
+    },
+    {
+     "en": "Inside the town hall",
+     "te": "టౌన్ హాల్ లోపల"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "Line 3 describes the shelters.",
+    "te": "మూడో వాక్యం ఆశ్రయ కేంద్రాలను వర్ణిస్తుంది."
+   },
+   "p": 3
+  },
+  {
+   "n": 81,
+   "s": 2,
+   "q": {
+    "en": "What do officials check in the shelters?",
+    "te": "ఆశ్రయ కేంద్రాల్లో అధికారులు ఏం చూస్తారు?"
+   },
+   "o": [
+    {
+     "en": "Only the number of rooms",
+     "te": "గదుల సంఖ్య మాత్రమే"
+    },
+    {
+     "en": "The boats of fishermen",
+     "te": "మత్స్యకారుల పడవలు"
+    },
+    {
+     "en": "Drinking water, food and medicines",
+     "te": "తాగునీరు, ఆహారం, మందులు"
+    },
+    {
+     "en": "The weather office reports",
+     "te": "వాతావరణ శాఖ నివేదికలు"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "Line 4 lists them.",
+    "te": "నాలుగో వాక్యం వాటిని పేర్కొంటుంది."
+   },
+   "p": 3
+  },
+  {
+   "n": 82,
+   "s": 2,
+   "q": {
+    "en": "What is done first after the storm passes?",
+    "te": "తుఫాను దాటిన తర్వాత మొదట ఏం చేస్తారు?"
+   },
+   "o": [
+    {
+     "en": "Roads are cleared so relief can reach the villages",
+     "te": "సహాయం చేరేలా రోడ్లను శుభ్రం చేస్తారు"
+    },
+    {
+     "en": "Shelters are closed",
+     "te": "ఆశ్రయ కేంద్రాలను మూసేస్తారు"
+    },
+    {
+     "en": "Fishermen go back to sea",
+     "te": "మత్స్యకారులు సముద్రంలోకి వెళ్తారు"
+    },
+    {
+     "en": "Houses are rebuilt",
+     "te": "ఇళ్లను తిరిగి కడతారు"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "Line 5: teams first clear the roads.",
+    "te": "ఐదో వాక్యం: బృందాలు మొదట రోడ్లను శుభ్రం చేస్తాయి."
+   },
+   "p": 3
+  },
+  {
+   "n": 83,
+   "s": 2,
+   "q": {
+    "en": "According to the passage, what saves the most lives?",
+    "te": "ప్యాసేజీ ప్రకారం ఏది ఎక్కువ ప్రాణాలను కాపాడుతుంది?"
+   },
+   "o": [
+    {
+     "en": "Clearing roads",
+     "te": "రోడ్లు శుభ్రం చేయడం"
+    },
+    {
+     "en": "Early warning and quick evacuation",
+     "te": "ముందస్తు హెచ్చరిక, వేగవంతమైన తరలింపు"
+    },
+    {
+     "en": "Strong boats",
+     "te": "బలమైన పడవలు"
+    },
+    {
+     "en": "Relief work after the disaster",
+     "te": "విపత్తు తర్వాతి సహాయక చర్యలు"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "The last line says so.",
+    "te": "చివరి వాక్యం అదే చెబుతుంది."
+   },
+   "p": 3
+  },
+  {
+   "n": 84,
+   "s": 2,
+   "q": {
+    "en": "In the passage, \"evacuation\" means:",
+    "te": "ప్యాసేజీలో \"తరలింపు\" అంటే:"
+   },
+   "o": [
+    {
+     "en": "Moving people away from danger",
+     "te": "ప్రజలను ప్రమాదం నుంచి దూరంగా తీసుకెళ్లడం"
+    },
+    {
+     "en": "Giving people food",
+     "te": "ప్రజలకు ఆహారం ఇవ్వడం"
+    },
+    {
+     "en": "Building shelters",
+     "te": "ఆశ్రయాలు నిర్మించడం"
+    },
+    {
+     "en": "Warning people by radio",
+     "te": "రేడియో ద్వారా హెచ్చరించడం"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "People are moved from low-lying areas to shelters: that is evacuation.",
+    "te": "లోతట్టు ప్రాంతాల నుంచి ఆశ్రయాలకు ప్రజలను తీసుకెళ్లడమే తరలింపు."
+   },
+   "p": 3
+  },
+  {
+   "n": 85,
+   "s": 2,
+   "q": {
+    "en": "Why did the seller lose sales when she took only cash?",
+    "te": "నగదు మాత్రమే తీసుకున్నప్పుడు వ్యాపారి అమ్మకాలు ఎందుకు కోల్పోయింది?"
+   },
+   "o": [
+    {
+     "en": "Her prices were high",
+     "te": "ఆమె ధరలు ఎక్కువ"
+    },
+    {
+     "en": "The market closed early",
+     "te": "మార్కెట్ త్వరగా మూసేవారు"
+    },
+    {
+     "en": "Customers often had no change",
+     "te": "కొనుగోలుదారుల దగ్గర తరచూ చిల్లర ఉండేది కాదు"
+    },
+    {
+     "en": "Her vegetables were old",
+     "te": "ఆమె కూరగాయలు పాతవి"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "Line 2 gives the reason.",
+    "te": "రెండో వాక్యం కారణం చెబుతుంది."
+   },
+   "p": 4
+  },
+  {
+   "n": 86,
+   "s": 2,
+   "q": {
+    "en": "Who helped her put up the QR code?",
+    "te": "QR కోడ్ పెట్టడానికి ఆమెకు ఎవరు సహాయం చేశారు?"
+   },
+   "o": [
+    {
+     "en": "A customer",
+     "te": "ఒక కొనుగోలుదారు"
+    },
+    {
+     "en": "A bank officer",
+     "te": "బ్యాంకు అధికారి"
+    },
+    {
+     "en": "Her neighbour",
+     "te": "ఆమె పొరుగువారు"
+    },
+    {
+     "en": "Her son",
+     "te": "ఆమె కొడుకు"
+    }
+   ],
+   "a": 3,
+   "e": {
+    "en": "Line 3: her son helped her.",
+    "te": "మూడో వాక్యం: ఆమె కొడుకు సహాయం చేశాడు."
+   },
+   "p": 4
+  },
+  {
+   "n": 87,
+   "s": 2,
+   "q": {
+    "en": "How does she check the payments?",
+    "te": "ఆమె చెల్లింపులను ఎలా చూసుకుంటుంది?"
+   },
+   "o": [
+    {
+     "en": "She does not check them",
+     "te": "చూసుకోదు"
+    },
+    {
+     "en": "At the bank every week",
+     "te": "ప్రతి వారం బ్యాంకులో"
+    },
+    {
+     "en": "In a notebook",
+     "te": "ఒక నోట్‌బుక్‌లో"
+    },
+    {
+     "en": "On her phone at the end of the day",
+     "te": "రోజు చివర తన ఫోన్‌లో"
+    }
+   ],
+   "a": 3,
+   "e": {
+    "en": "Line 5 says so.",
+    "te": "ఐదో వాక్యం అదే చెబుతుంది."
+   },
+   "p": 4
+  },
+  {
+   "n": 88,
+   "s": 2,
+   "q": {
+    "en": "Why does she still keep some cash?",
+    "te": "ఆమె ఇప్పటికీ కొంత నగదు ఎందుకు ఉంచుకుంటుంది?"
+   },
+   "o": [
+    {
+     "en": "The QR code often fails",
+     "te": "QR కోడ్ తరచూ పనిచేయదు"
+    },
+    {
+     "en": "A few older customers prefer cash",
+     "te": "కొందరు వృద్ధ కొనుగోలుదారులు నగదునే ఇష్టపడతారు"
+    },
+    {
+     "en": "The bank asked her to",
+     "te": "బ్యాంకు అలా చెప్పింది"
+    },
+    {
+     "en": "She does not trust her phone",
+     "te": "ఆమెకు ఫోన్‌పై నమ్మకం లేదు"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "Line 6 gives the reason.",
+    "te": "ఆరో వాక్యం కారణం చెబుతుంది."
+   },
+   "p": 4
+  },
+  {
+   "n": 89,
+   "s": 2,
+   "q": {
+    "en": "What has she learned never to share?",
+    "te": "ఏవి ఎప్పుడూ చెప్పకూడదని ఆమె నేర్చుకుంది?"
+   },
+   "o": [
+    {
+     "en": "Her PIN or a one-time password",
+     "te": "తన PIN, వన్-టైమ్ పాస్‌వర్డ్"
+    },
+    {
+     "en": "Her shop's address",
+     "te": "తన దుకాణం చిరునామా"
+    },
+    {
+     "en": "Her vegetable prices",
+     "te": "తన కూరగాయల ధరలు"
+    },
+    {
+     "en": "Her QR code",
+     "te": "తన QR కోడ్"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "The last line says so.",
+    "te": "చివరి వాక్యం అదే చెబుతుంది."
+   },
+   "p": 4
+  },
+  {
+   "n": 90,
+   "s": 2,
+   "q": {
+    "en": "What is the main point of the passage?",
+    "te": "ఈ ప్యాసేజీ ముఖ్య ఉద్దేశం ఏమిటి?"
+   },
+   "o": [
+    {
+     "en": "Older customers dislike markets",
+     "te": "వృద్ధులకు మార్కెట్లు ఇష్టం ఉండవు"
+    },
+    {
+     "en": "Cash should be banned",
+     "te": "నగదును నిషేధించాలి"
+    },
+    {
+     "en": "Banks call sellers every day",
+     "te": "బ్యాంకులు రోజూ వ్యాపారులకు ఫోన్ చేస్తాయి"
+    },
+    {
+     "en": "Digital payments help a small seller when used carefully",
+     "te": "జాగ్రత్తగా వాడితే డిజిటల్ చెల్లింపులు చిన్న వ్యాపారికి సహాయపడతాయి"
+    }
+   ],
+   "a": 3,
+   "e": {
+    "en": "It shows the gain (exact payments) and the care needed (never share a PIN or OTP).",
+    "te": "లాభాన్ని (సరైన చెల్లింపు), జాగ్రత్తను (PIN, OTP చెప్పకూడదు) రెండింటినీ చూపుతుంది."
+   },
+   "p": 4
+  },
+  {
+   "n": 91,
+   "s": 3,
+   "q": {
+    "en": "Arrange the sentences in the right order.",
+    "te": "వాక్యాలను సరైన క్రమంలో అమర్చండి."
+   },
+   "o": [
+    {
+     "en": "SQPR",
+     "te": "SQPR"
+    },
+    {
+     "en": "QPSR",
+     "te": "QPSR"
+    },
+    {
+     "en": "QSPR",
+     "te": "QSPR"
+    },
+    {
+     "en": "PSQR",
+     "te": "PSQR"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "In order: Ravi woke up early on the day of his exam. He revised his notes once more after breakfast. Then he reached the centre half an hour before time. As a result, he wrote the paper without any hurry.",
+    "te": "సరైన క్రమం: పరీక్ష రోజు రవి త్వరగా నిద్ర లేచాడు. అల్పాహారం తర్వాత అతను నోట్స్‌ను మరోసారి చదువుకున్నాడు. తర్వాత అతను సమయానికి అరగంట ముందే కేంద్రానికి చేరుకున్నాడు. దాంతో అతను ఎలాంటి తొందర లేకుండా పరీక్ష రాశాడు."
+   },
+   "l": {
+    "en": [
+     "P. Then he reached the centre half an hour before time.",
+     "Q. Ravi woke up early on the day of his exam.",
+     "R. As a result, he wrote the paper without any hurry.",
+     "S. He revised his notes once more after breakfast."
+    ],
+    "te": [
+     "P. తర్వాత అతను సమయానికి అరగంట ముందే కేంద్రానికి చేరుకున్నాడు.",
+     "Q. పరీక్ష రోజు రవి త్వరగా నిద్ర లేచాడు.",
+     "R. దాంతో అతను ఎలాంటి తొందర లేకుండా పరీక్ష రాశాడు.",
+     "S. అల్పాహారం తర్వాత అతను నోట్స్‌ను మరోసారి చదువుకున్నాడు."
+    ]
+   }
+  },
+  {
+   "n": 92,
+   "s": 3,
+   "q": {
+    "en": "Arrange the sentences in the right order.",
+    "te": "వాక్యాలను సరైన క్రమంలో అమర్చండి."
+   },
+   "o": [
+    {
+     "en": "SQRP",
+     "te": "SQRP"
+    },
+    {
+     "en": "RSQP",
+     "te": "RSQP"
+    },
+    {
+     "en": "QPSR",
+     "te": "QPSR"
+    },
+    {
+     "en": "RPSQ",
+     "te": "RPSQ"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "In order: A seed needs water, air and warmth to grow. When it gets these, it begins to swell. Soon a small root comes out of it. Later a shoot rises above the soil.",
+    "te": "సరైన క్రమం: విత్తనం మొలకెత్తడానికి నీరు, గాలి, వెచ్చదనం కావాలి. అవి అందినప్పుడు అది ఉబ్బడం మొదలవుతుంది. కొద్ది రోజుల్లో దాని నుంచి చిన్న వేరు బయటకు వస్తుంది. తర్వాత ఒక మొలక నేల పైకి వస్తుంది."
+   },
+   "l": {
+    "en": [
+     "P. Later a shoot rises above the soil.",
+     "Q. When it gets these, it begins to swell.",
+     "R. Soon a small root comes out of it.",
+     "S. A seed needs water, air and warmth to grow."
+    ],
+    "te": [
+     "P. తర్వాత ఒక మొలక నేల పైకి వస్తుంది.",
+     "Q. అవి అందినప్పుడు అది ఉబ్బడం మొదలవుతుంది.",
+     "R. కొద్ది రోజుల్లో దాని నుంచి చిన్న వేరు బయటకు వస్తుంది.",
+     "S. విత్తనం మొలకెత్తడానికి నీరు, గాలి, వెచ్చదనం కావాలి."
+    ]
+   }
+  },
+  {
+   "n": 93,
+   "s": 3,
+   "q": {
+    "en": "Arrange the sentences in the right order.",
+    "te": "వాక్యాలను సరైన క్రమంలో అమర్చండి."
+   },
+   "o": [
+    {
+     "en": "SPRQ",
+     "te": "SPRQ"
+    },
+    {
+     "en": "RPSQ",
+     "te": "RPSQ"
+    },
+    {
+     "en": "SQRP",
+     "te": "SQRP"
+    },
+    {
+     "en": "PQRS",
+     "te": "PQRS"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "In order: The panchayat decided to build a new school. First, it chose a plot near the bus stop. Then the villagers raised part of the money. The school opened its doors the next June.",
+    "te": "సరైన క్రమం: కొత్త పాఠశాల కట్టాలని పంచాయతీ నిర్ణయించింది. ముందుగా బస్టాప్ దగ్గర ఒక స్థలాన్ని ఎంచుకుంది. తర్వాత గ్రామస్తులు కొంత డబ్బు సేకరించారు. మరుసటి జూన్‌లో పాఠశాల ప్రారంభమైంది."
+   },
+   "l": {
+    "en": [
+     "P. The school opened its doors the next June.",
+     "Q. First, it chose a plot near the bus stop.",
+     "R. Then the villagers raised part of the money.",
+     "S. The panchayat decided to build a new school."
+    ],
+    "te": [
+     "P. మరుసటి జూన్‌లో పాఠశాల ప్రారంభమైంది.",
+     "Q. ముందుగా బస్టాప్ దగ్గర ఒక స్థలాన్ని ఎంచుకుంది.",
+     "R. తర్వాత గ్రామస్తులు కొంత డబ్బు సేకరించారు.",
+     "S. కొత్త పాఠశాల కట్టాలని పంచాయతీ నిర్ణయించింది."
+    ]
+   }
+  },
+  {
+   "n": 94,
+   "s": 3,
+   "q": {
+    "en": "Arrange the sentences in the right order.",
+    "te": "వాక్యాలను సరైన క్రమంలో అమర్చండి."
+   },
+   "o": [
+    {
+     "en": "RPQS",
+     "te": "RPQS"
+    },
+    {
+     "en": "PQSR",
+     "te": "PQSR"
+    },
+    {
+     "en": "QSRP",
+     "te": "QSRP"
+    },
+    {
+     "en": "RSPQ",
+     "te": "RSPQ"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "In order: Plastic bags are cheap and easy to carry. However, they do not rot away for a very long time. They block drains and harm the cattle that eat them. That is why many towns have banned thin plastic bags.",
+    "te": "సరైన క్రమం: ప్లాస్టిక్ సంచులు చౌకగా, తీసుకెళ్లడానికి సులువుగా ఉంటాయి. అయితే అవి చాలా కాలం వరకు కుళ్లిపోవు. అవి మురుగు కాలువలను మూసేస్తాయి; వాటిని తినే పశువులకు హాని చేస్తాయి. అందుకే చాలా పట్టణాలు పలుచని ప్లాస్టిక్ సంచులను నిషేధించాయి."
+   },
+   "l": {
+    "en": [
+     "P. That is why many towns have banned thin plastic bags.",
+     "Q. Plastic bags are cheap and easy to carry.",
+     "R. They block drains and harm the cattle that eat them.",
+     "S. However, they do not rot away for a very long time."
+    ],
+    "te": [
+     "P. అందుకే చాలా పట్టణాలు పలుచని ప్లాస్టిక్ సంచులను నిషేధించాయి.",
+     "Q. ప్లాస్టిక్ సంచులు చౌకగా, తీసుకెళ్లడానికి సులువుగా ఉంటాయి.",
+     "R. అవి మురుగు కాలువలను మూసేస్తాయి; వాటిని తినే పశువులకు హాని చేస్తాయి.",
+     "S. అయితే అవి చాలా కాలం వరకు కుళ్లిపోవు."
+    ]
+   }
+  },
+  {
+   "n": 95,
+   "s": 3,
+   "q": {
+    "en": "Arrange the sentences in the right order.",
+    "te": "వాక్యాలను సరైన క్రమంలో అమర్చండి."
+   },
+   "o": [
+    {
+     "en": "PSQR",
+     "te": "PSQR"
+    },
+    {
+     "en": "RPQS",
+     "te": "RPQS"
+    },
+    {
+     "en": "SPQR",
+     "te": "SPQR"
+    },
+    {
+     "en": "RSPQ",
+     "te": "RSPQ"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "In order: Sita wanted to open a savings account. She went to the nearest bank with her documents. The officer helped her fill in the form. Within a week she received her passbook.",
+    "te": "సరైన క్రమం: సీత పొదుపు ఖాతా తెరవాలనుకుంది. ఆమె తన పత్రాలతో దగ్గరలోని బ్యాంకుకు వెళ్లింది. అధికారి ఆమెకు దరఖాస్తు నింపడంలో సహాయం చేశారు. వారం రోజుల్లో ఆమెకు పాస్‌బుక్ అందింది."
+   },
+   "l": {
+    "en": [
+     "P. She went to the nearest bank with her documents.",
+     "Q. The officer helped her fill in the form.",
+     "R. Within a week she received her passbook.",
+     "S. Sita wanted to open a savings account."
+    ],
+    "te": [
+     "P. ఆమె తన పత్రాలతో దగ్గరలోని బ్యాంకుకు వెళ్లింది.",
+     "Q. అధికారి ఆమెకు దరఖాస్తు నింపడంలో సహాయం చేశారు.",
+     "R. వారం రోజుల్లో ఆమెకు పాస్‌బుక్ అందింది.",
+     "S. సీత పొదుపు ఖాతా తెరవాలనుకుంది."
+    ]
+   }
+  },
+  {
+   "n": 96,
+   "s": 3,
+   "q": {
+    "en": "Arrange the sentences in the right order.",
+    "te": "వాక్యాలను సరైన క్రమంలో అమర్చండి."
+   },
+   "o": [
+    {
+     "en": "PQRS",
+     "te": "PQRS"
+    },
+    {
+     "en": "PQSR",
+     "te": "PQSR"
+    },
+    {
+     "en": "QRSP",
+     "te": "QRSP"
+    },
+    {
+     "en": "RSPQ",
+     "te": "RSPQ"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "In order: Water boils at 100 °C at sea level. On a high mountain, the air pressure is lower. So water there boils at a lower temperature. This is why food takes longer to cook in the hills.",
+    "te": "సరైన క్రమం: సముద్ర మట్టం వద్ద నీరు 100 °C వద్ద మరుగుతుంది. ఎత్తైన పర్వతంపై గాలి పీడనం తక్కువగా ఉంటుంది. కాబట్టి అక్కడ నీరు తక్కువ ఉష్ణోగ్రత వద్దే మరుగుతుంది. అందుకే కొండ ప్రాంతాల్లో వంట ఉడకడానికి ఎక్కువ సమయం పడుతుంది."
+   },
+   "l": {
+    "en": [
+     "P. Water boils at 100 °C at sea level.",
+     "Q. On a high mountain, the air pressure is lower.",
+     "R. This is why food takes longer to cook in the hills.",
+     "S. So water there boils at a lower temperature."
+    ],
+    "te": [
+     "P. సముద్ర మట్టం వద్ద నీరు 100 °C వద్ద మరుగుతుంది.",
+     "Q. ఎత్తైన పర్వతంపై గాలి పీడనం తక్కువగా ఉంటుంది.",
+     "R. అందుకే కొండ ప్రాంతాల్లో వంట ఉడకడానికి ఎక్కువ సమయం పడుతుంది.",
+     "S. కాబట్టి అక్కడ నీరు తక్కువ ఉష్ణోగ్రత వద్దే మరుగుతుంది."
+    ]
+   }
+  },
+  {
+   "n": 97,
+   "s": 3,
+   "q": {
+    "en": "Arrange the sentences in the right order.",
+    "te": "వాక్యాలను సరైన క్రమంలో అమర్చండి."
+   },
+   "o": [
+    {
+     "en": "SRPQ",
+     "te": "SRPQ"
+    },
+    {
+     "en": "PQSR",
+     "te": "PQSR"
+    },
+    {
+     "en": "QSRP",
+     "te": "QSRP"
+    },
+    {
+     "en": "RQSP",
+     "te": "RQSP"
+    }
+   ],
+   "a": 3,
+   "e": {
+    "en": "In order: The farmer had the soil of his field tested. The report showed that it lacked nitrogen. He added the right amount of fertiliser. His crop that year was much better.",
+    "te": "సరైన క్రమం: రైతు తన పొలం మట్టిని పరీక్ష చేయించాడు. దానిలో నత్రజని తక్కువగా ఉందని నివేదిక చూపింది. అతను సరైన మోతాదులో ఎరువు వేశాడు. ఆ ఏడాది అతని పంట చాలా బాగా వచ్చింది."
+   },
+   "l": {
+    "en": [
+     "P. His crop that year was much better.",
+     "Q. The report showed that it lacked nitrogen.",
+     "R. The farmer had the soil of his field tested.",
+     "S. He added the right amount of fertiliser."
+    ],
+    "te": [
+     "P. ఆ ఏడాది అతని పంట చాలా బాగా వచ్చింది.",
+     "Q. దానిలో నత్రజని తక్కువగా ఉందని నివేదిక చూపింది.",
+     "R. రైతు తన పొలం మట్టిని పరీక్ష చేయించాడు.",
+     "S. అతను సరైన మోతాదులో ఎరువు వేశాడు."
+    ]
+   }
+  },
+  {
+   "n": 98,
+   "s": 3,
+   "q": {
+    "en": "Arrange the sentences in the right order.",
+    "te": "వాక్యాలను సరైన క్రమంలో అమర్చండి."
+   },
+   "o": [
+    {
+     "en": "PRQS",
+     "te": "PRQS"
+    },
+    {
+     "en": "SPRQ",
+     "te": "SPRQ"
+    },
+    {
+     "en": "PSRQ",
+     "te": "PSRQ"
+    },
+    {
+     "en": "SRPQ",
+     "te": "SRPQ"
+    }
+   ],
+   "a": 3,
+   "e": {
+    "en": "In order: Our class planned a trip to Warangal. We visited the Thousand Pillar Temple in the morning. After lunch we walked around the fort. In the evening we returned home, tired but happy.",
+    "te": "సరైన క్రమం: మా తరగతి వరంగల్ విహారయాత్రకు ప్లాన్ చేసింది. ఉదయం మేం వేయి స్తంభాల గుడిని చూశాం. భోజనం తర్వాత కోట చుట్టూ నడిచాం. సాయంత్రం అలసిపోయినా సంతోషంగా ఇంటికి తిరిగి వచ్చాం."
+   },
+   "l": {
+    "en": [
+     "P. After lunch we walked around the fort.",
+     "Q. In the evening we returned home, tired but happy.",
+     "R. We visited the Thousand Pillar Temple in the morning.",
+     "S. Our class planned a trip to Warangal."
+    ],
+    "te": [
+     "P. భోజనం తర్వాత కోట చుట్టూ నడిచాం.",
+     "Q. సాయంత్రం అలసిపోయినా సంతోషంగా ఇంటికి తిరిగి వచ్చాం.",
+     "R. ఉదయం మేం వేయి స్తంభాల గుడిని చూశాం.",
+     "S. మా తరగతి వరంగల్ విహారయాత్రకు ప్లాన్ చేసింది."
+    ]
+   }
+  },
+  {
+   "n": 99,
+   "s": 3,
+   "q": {
+    "en": "Arrange the sentences in the right order.",
+    "te": "వాక్యాలను సరైన క్రమంలో అమర్చండి."
+   },
+   "o": [
+    {
+     "en": "SPRQ",
+     "te": "SPRQ"
+    },
+    {
+     "en": "RPSQ",
+     "te": "RPSQ"
+    },
+    {
+     "en": "RQPS",
+     "te": "RQPS"
+    },
+    {
+     "en": "QPSR",
+     "te": "QPSR"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "In order: Washing hands is a simple habit. Yet it stops many diseases from spreading. Doctors advise washing them with soap for twenty seconds. This should be done before meals and after using the toilet.",
+    "te": "సరైన క్రమం: చేతులు కడుక్కోవడం ఒక సులభమైన అలవాటు. అయినా అది చాలా వ్యాధులు వ్యాపించకుండా ఆపుతుంది. సబ్బుతో ఇరవై సెకన్ల పాటు కడుక్కోవాలని వైద్యులు సూచిస్తారు. భోజనానికి ముందు, మరుగుదొడ్డి వాడిన తర్వాత ఇలా చేయాలి."
+   },
+   "l": {
+    "en": [
+     "P. Yet it stops many diseases from spreading.",
+     "Q. This should be done before meals and after using the toilet.",
+     "R. Washing hands is a simple habit.",
+     "S. Doctors advise washing them with soap for twenty seconds."
+    ],
+    "te": [
+     "P. అయినా అది చాలా వ్యాధులు వ్యాపించకుండా ఆపుతుంది.",
+     "Q. భోజనానికి ముందు, మరుగుదొడ్డి వాడిన తర్వాత ఇలా చేయాలి.",
+     "R. చేతులు కడుక్కోవడం ఒక సులభమైన అలవాటు.",
+     "S. సబ్బుతో ఇరవై సెకన్ల పాటు కడుక్కోవాలని వైద్యులు సూచిస్తారు."
+    ]
+   }
+  },
+  {
+   "n": 100,
+   "s": 3,
+   "q": {
+    "en": "Arrange the sentences in the right order.",
+    "te": "వాక్యాలను సరైన క్రమంలో అమర్చండి."
+   },
+   "o": [
+    {
+     "en": "QPSR",
+     "te": "QPSR"
+    },
+    {
+     "en": "RQPS",
+     "te": "RQPS"
+    },
+    {
+     "en": "QSPR",
+     "te": "QSPR"
+    },
+    {
+     "en": "PQRS",
+     "te": "PQRS"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "In order: The bus broke down halfway to the city. The driver called the depot for help. An hour later a second bus arrived. The passengers reached the city by noon.",
+    "te": "సరైన క్రమం: నగరానికి వెళ్లే దారిలో సగంలో బస్సు చెడిపోయింది. డ్రైవర్ సహాయం కోసం డిపోకు ఫోన్ చేశాడు. గంట తర్వాత మరో బస్సు వచ్చింది. మధ్యాహ్నానికి ప్రయాణికులు నగరానికి చేరుకున్నారు."
+   },
+   "l": {
+    "en": [
+     "P. An hour later a second bus arrived.",
+     "Q. The driver called the depot for help.",
+     "R. The bus broke down halfway to the city.",
+     "S. The passengers reached the city by noon."
+    ],
+    "te": [
+     "P. గంట తర్వాత మరో బస్సు వచ్చింది.",
+     "Q. డ్రైవర్ సహాయం కోసం డిపోకు ఫోన్ చేశాడు.",
+     "R. నగరానికి వెళ్లే దారిలో సగంలో బస్సు చెడిపోయింది.",
+     "S. మధ్యాహ్నానికి ప్రయాణికులు నగరానికి చేరుకున్నారు."
+    ]
+   }
+  },
+  {
+   "n": 101,
+   "s": 3,
+   "q": {
+    "en": "Arrange the sentences in the right order.",
+    "te": "వాక్యాలను సరైన క్రమంలో అమర్చండి."
+   },
+   "o": [
+    {
+     "en": "RSPQ",
+     "te": "RSPQ"
+    },
+    {
+     "en": "PQRS",
+     "te": "PQRS"
+    },
+    {
+     "en": "QSPR",
+     "te": "QSPR"
+    },
+    {
+     "en": "SPRQ",
+     "te": "SPRQ"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "In order: Rain was scarce in the district this year. By March the wells had begun to dry up. The government sent water tankers to the villages. It also began work on a new pipeline.",
+    "te": "సరైన క్రమం: ఈ ఏడాది జిల్లాలో వర్షాలు తక్కువగా కురిశాయి. మార్చి నాటికి బావులు ఎండిపోవడం మొదలైంది. ప్రభుత్వం గ్రామాలకు నీటి ట్యాంకర్లు పంపింది. కొత్త పైప్‌లైన్ పనిని కూడా ప్రారంభించింది."
+   },
+   "l": {
+    "en": [
+     "P. The government sent water tankers to the villages.",
+     "Q. Rain was scarce in the district this year.",
+     "R. It also began work on a new pipeline.",
+     "S. By March the wells had begun to dry up."
+    ],
+    "te": [
+     "P. ప్రభుత్వం గ్రామాలకు నీటి ట్యాంకర్లు పంపింది.",
+     "Q. ఈ ఏడాది జిల్లాలో వర్షాలు తక్కువగా కురిశాయి.",
+     "R. కొత్త పైప్‌లైన్ పనిని కూడా ప్రారంభించింది.",
+     "S. మార్చి నాటికి బావులు ఎండిపోవడం మొదలైంది."
+    ]
+   }
+  },
+  {
+   "n": 102,
+   "s": 3,
+   "q": {
+    "en": "Arrange the sentences in the right order.",
+    "te": "వాక్యాలను సరైన క్రమంలో అమర్చండి."
+   },
+   "o": [
+    {
+     "en": "PQSR",
+     "te": "PQSR"
+    },
+    {
+     "en": "RQSP",
+     "te": "RQSP"
+    },
+    {
+     "en": "RQPS",
+     "te": "RQPS"
+    },
+    {
+     "en": "RSPQ",
+     "te": "RSPQ"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "In order: Mobile phones have made banking easier. People can now send money in seconds. But fraudsters also use phones to cheat people. So one must never share an OTP with anyone.",
+    "te": "సరైన క్రమం: మొబైల్ ఫోన్లు బ్యాంకింగ్‌ను సులభం చేశాయి. ప్రజలు ఇప్పుడు క్షణాల్లో డబ్బు పంపగలుగుతున్నారు. కానీ మోసగాళ్లు కూడా ప్రజలను మోసం చేయడానికి ఫోన్లు వాడుతున్నారు. కాబట్టి OTP ని ఎవరికీ ఎప్పుడూ చెప్పకూడదు."
+   },
+   "l": {
+    "en": [
+     "P. Mobile phones have made banking easier.",
+     "Q. People can now send money in seconds.",
+     "R. So one must never share an OTP with anyone.",
+     "S. But fraudsters also use phones to cheat people."
+    ],
+    "te": [
+     "P. మొబైల్ ఫోన్లు బ్యాంకింగ్‌ను సులభం చేశాయి.",
+     "Q. ప్రజలు ఇప్పుడు క్షణాల్లో డబ్బు పంపగలుగుతున్నారు.",
+     "R. కాబట్టి OTP ని ఎవరికీ ఎప్పుడూ చెప్పకూడదు.",
+     "S. కానీ మోసగాళ్లు కూడా ప్రజలను మోసం చేయడానికి ఫోన్లు వాడుతున్నారు."
+    ]
+   }
+  },
+  {
+   "n": 103,
+   "s": 3,
+   "q": {
+    "en": "Arrange the sentences in the right order.",
+    "te": "వాక్యాలను సరైన క్రమంలో అమర్చండి."
+   },
+   "o": [
+    {
+     "en": "SPRQ",
+     "te": "SPRQ"
+    },
+    {
+     "en": "QPRS",
+     "te": "QPRS"
+    },
+    {
+     "en": "SRQP",
+     "te": "SRQP"
+    },
+    {
+     "en": "RSPQ",
+     "te": "RSPQ"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "In order: Kumar started a small tailoring shop. At first he had very few customers. Slowly his neat work became known in the area. Today he employs three other tailors.",
+    "te": "సరైన క్రమం: కుమార్ ఒక చిన్న దర్జీ దుకాణం ప్రారంభించాడు. మొదట్లో అతనికి చాలా తక్కువ మంది కస్టమర్లు ఉండేవారు. నెమ్మదిగా అతని చక్కని పని ఆ ప్రాంతంలో పేరు తెచ్చుకుంది. ఈ రోజు అతని దగ్గర మరో ముగ్గురు దర్జీలు పనిచేస్తున్నారు."
+   },
+   "l": {
+    "en": [
+     "P. At first he had very few customers.",
+     "Q. Kumar started a small tailoring shop.",
+     "R. Slowly his neat work became known in the area.",
+     "S. Today he employs three other tailors."
+    ],
+    "te": [
+     "P. మొదట్లో అతనికి చాలా తక్కువ మంది కస్టమర్లు ఉండేవారు.",
+     "Q. కుమార్ ఒక చిన్న దర్జీ దుకాణం ప్రారంభించాడు.",
+     "R. నెమ్మదిగా అతని చక్కని పని ఆ ప్రాంతంలో పేరు తెచ్చుకుంది.",
+     "S. ఈ రోజు అతని దగ్గర మరో ముగ్గురు దర్జీలు పనిచేస్తున్నారు."
+    ]
+   }
+  },
+  {
+   "n": 104,
+   "s": 3,
+   "q": {
+    "en": "Arrange the sentences in the right order.",
+    "te": "వాక్యాలను సరైన క్రమంలో అమర్చండి."
+   },
+   "o": [
+    {
+     "en": "PQRS",
+     "te": "PQRS"
+    },
+    {
+     "en": "RSPQ",
+     "te": "RSPQ"
+    },
+    {
+     "en": "SRQP",
+     "te": "SRQP"
+    },
+    {
+     "en": "PSRQ",
+     "te": "PSRQ"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "In order: A good letter begins with a clear subject. The first paragraph states the purpose. The next paragraph gives the details. It ends with a polite request and the signature.",
+    "te": "సరైన క్రమం: మంచి లేఖ స్పష్టమైన విషయంతో మొదలవుతుంది. మొదటి పేరా ఉద్దేశాన్ని చెబుతుంది. తర్వాతి పేరా వివరాలు ఇస్తుంది. మర్యాదపూర్వక అభ్యర్థన, సంతకంతో లేఖ ముగుస్తుంది."
+   },
+   "l": {
+    "en": [
+     "P. The next paragraph gives the details.",
+     "Q. It ends with a polite request and the signature.",
+     "R. A good letter begins with a clear subject.",
+     "S. The first paragraph states the purpose."
+    ],
+    "te": [
+     "P. తర్వాతి పేరా వివరాలు ఇస్తుంది.",
+     "Q. మర్యాదపూర్వక అభ్యర్థన, సంతకంతో లేఖ ముగుస్తుంది.",
+     "R. మంచి లేఖ స్పష్టమైన విషయంతో మొదలవుతుంది.",
+     "S. మొదటి పేరా ఉద్దేశాన్ని చెబుతుంది."
+    ]
+   }
+  },
+  {
+   "n": 105,
+   "s": 3,
+   "q": {
+    "en": "Arrange the sentences in the right order.",
+    "te": "వాక్యాలను సరైన క్రమంలో అమర్చండి."
+   },
+   "o": [
+    {
+     "en": "PQSR",
+     "te": "PQSR"
+    },
+    {
+     "en": "RQPS",
+     "te": "RQPS"
+    },
+    {
+     "en": "SPQR",
+     "te": "SPQR"
+    },
+    {
+     "en": "SRQP",
+     "te": "SRQP"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "In order: The library bought fifty new books. The librarian displayed them near the entrance. Many students borrowed them in the first week. So the library ordered fifty more.",
+    "te": "సరైన క్రమం: గ్రంథాలయం యాభై కొత్త పుస్తకాలు కొన్నది. గ్రంథపాలకుడు వాటిని ప్రవేశ ద్వారం దగ్గర ప్రదర్శించాడు. మొదటి వారంలోనే చాలా మంది విద్యార్థులు వాటిని తీసుకెళ్లారు. దాంతో గ్రంథాలయం మరో యాభై పుస్తకాలకు ఆర్డర్ ఇచ్చింది."
+   },
+   "l": {
+    "en": [
+     "P. The librarian displayed them near the entrance.",
+     "Q. Many students borrowed them in the first week.",
+     "R. So the library ordered fifty more.",
+     "S. The library bought fifty new books."
+    ],
+    "te": [
+     "P. గ్రంథపాలకుడు వాటిని ప్రవేశ ద్వారం దగ్గర ప్రదర్శించాడు.",
+     "Q. మొదటి వారంలోనే చాలా మంది విద్యార్థులు వాటిని తీసుకెళ్లారు.",
+     "R. దాంతో గ్రంథాలయం మరో యాభై పుస్తకాలకు ఆర్డర్ ఇచ్చింది.",
+     "S. గ్రంథాలయం యాభై కొత్త పుస్తకాలు కొన్నది."
+    ]
+   }
+  },
+  {
+   "n": 106,
+   "s": 3,
+   "q": {
+    "en": "Arrange the sentences in the right order.",
+    "te": "వాక్యాలను సరైన క్రమంలో అమర్చండి."
+   },
+   "o": [
+    {
+     "en": "SPRQ",
+     "te": "SPRQ"
+    },
+    {
+     "en": "RSQP",
+     "te": "RSQP"
+    },
+    {
+     "en": "RQPS",
+     "te": "RQPS"
+    },
+    {
+     "en": "QRPS",
+     "te": "QRPS"
+    }
+   ],
+   "a": 3,
+   "e": {
+    "en": "In order: Trees take in carbon dioxide. In daylight they give out oxygen. They also give shade and hold the soil together. Therefore planting trees helps both people and the land.",
+    "te": "సరైన క్రమం: చెట్లు కార్బన్ డయాక్సైడ్‌ను గ్రహిస్తాయి. పగటి వెలుగులో అవి ఆక్సిజన్‌ను విడుదల చేస్తాయి. అవి నీడనిస్తాయి, నేలను పట్టి ఉంచుతాయి. అందువల్ల చెట్లు నాటడం ప్రజలకూ, నేలకూ మేలు చేస్తుంది."
+   },
+   "l": {
+    "en": [
+     "P. They also give shade and hold the soil together.",
+     "Q. Trees take in carbon dioxide.",
+     "R. In daylight they give out oxygen.",
+     "S. Therefore planting trees helps both people and the land."
+    ],
+    "te": [
+     "P. అవి నీడనిస్తాయి, నేలను పట్టి ఉంచుతాయి.",
+     "Q. చెట్లు కార్బన్ డయాక్సైడ్‌ను గ్రహిస్తాయి.",
+     "R. పగటి వెలుగులో అవి ఆక్సిజన్‌ను విడుదల చేస్తాయి.",
+     "S. అందువల్ల చెట్లు నాటడం ప్రజలకూ, నేలకూ మేలు చేస్తుంది."
+    ]
+   }
+  },
+  {
+   "n": 107,
+   "s": 3,
+   "q": {
+    "en": "Arrange the sentences in the right order.",
+    "te": "వాక్యాలను సరైన క్రమంలో అమర్చండి."
+   },
+   "o": [
+    {
+     "en": "QSPR",
+     "te": "QSPR"
+    },
+    {
+     "en": "QSRP",
+     "te": "QSRP"
+    },
+    {
+     "en": "RQSP",
+     "te": "RQSP"
+    },
+    {
+     "en": "RPQS",
+     "te": "RPQS"
+    }
+   ],
+   "a": 3,
+   "e": {
+    "en": "In order: The festival was only a week away. The women of the street began to collect flowers. On the festival day they arranged them in tall stacks. In the evening they sang and danced around the stacks.",
+    "te": "సరైన క్రమం: పండుగకు ఇంకా వారం రోజులే ఉంది. వీధిలోని మహిళలు పూలు సేకరించడం మొదలుపెట్టారు. పండుగ రోజు వారు వాటిని ఎత్తైన దొంతరలుగా పేర్చారు. సాయంత్రం ఆ దొంతరల చుట్టూ పాటలు పాడుతూ ఆడారు."
+   },
+   "l": {
+    "en": [
+     "P. The women of the street began to collect flowers.",
+     "Q. On the festival day they arranged them in tall stacks.",
+     "R. The festival was only a week away.",
+     "S. In the evening they sang and danced around the stacks."
+    ],
+    "te": [
+     "P. వీధిలోని మహిళలు పూలు సేకరించడం మొదలుపెట్టారు.",
+     "Q. పండుగ రోజు వారు వాటిని ఎత్తైన దొంతరలుగా పేర్చారు.",
+     "R. పండుగకు ఇంకా వారం రోజులే ఉంది.",
+     "S. సాయంత్రం ఆ దొంతరల చుట్టూ పాటలు పాడుతూ ఆడారు."
+    ]
+   }
+  },
+  {
+   "n": 108,
+   "s": 3,
+   "q": {
+    "en": "Arrange the sentences in the right order.",
+    "te": "వాక్యాలను సరైన క్రమంలో అమర్చండి."
+   },
+   "o": [
+    {
+     "en": "QSRP",
+     "te": "QSRP"
+    },
+    {
+     "en": "PQRS",
+     "te": "PQRS"
+    },
+    {
+     "en": "QPRS",
+     "te": "QPRS"
+    },
+    {
+     "en": "QPSR",
+     "te": "QPSR"
+    }
+   ],
+   "a": 3,
+   "e": {
+    "en": "In order: The meeting was fixed for ten o'clock. Most members came on time. The secretary read out the report of the last meeting. Then the members discussed the new proposal.",
+    "te": "సరైన క్రమం: సమావేశం పది గంటలకు నిర్ణయించారు. చాలా మంది సభ్యులు సమయానికి వచ్చారు. కార్యదర్శి గత సమావేశ నివేదికను చదివి వినిపించారు. తర్వాత సభ్యులు కొత్త ప్రతిపాదనపై చర్చించారు."
+   },
+   "l": {
+    "en": [
+     "P. Most members came on time.",
+     "Q. The meeting was fixed for ten o'clock.",
+     "R. Then the members discussed the new proposal.",
+     "S. The secretary read out the report of the last meeting."
+    ],
+    "te": [
+     "P. చాలా మంది సభ్యులు సమయానికి వచ్చారు.",
+     "Q. సమావేశం పది గంటలకు నిర్ణయించారు.",
+     "R. తర్వాత సభ్యులు కొత్త ప్రతిపాదనపై చర్చించారు.",
+     "S. కార్యదర్శి గత సమావేశ నివేదికను చదివి వినిపించారు."
+    ]
+   }
+  },
+  {
+   "n": 109,
+   "s": 3,
+   "q": {
+    "en": "Arrange the sentences in the right order.",
+    "te": "వాక్యాలను సరైన క్రమంలో అమర్చండి."
+   },
+   "o": [
+    {
+     "en": "SPQR",
+     "te": "SPQR"
+    },
+    {
+     "en": "RSQP",
+     "te": "RSQP"
+    },
+    {
+     "en": "PQSR",
+     "te": "PQSR"
+    },
+    {
+     "en": "RPQS",
+     "te": "RPQS"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "In order: Lakshmi wanted to learn to use a computer. She joined a free course at the community centre. After three months she could type letters and send e-mail. Now she works in the office of a local trader.",
+    "te": "సరైన క్రమం: లక్ష్మి కంప్యూటర్ వాడటం నేర్చుకోవాలనుకుంది. ఆమె సామాజిక కేంద్రంలో ఉచిత కోర్సులో చేరింది. మూడు నెలల తర్వాత ఆమె లేఖలు టైప్ చేయగలిగింది, ఈ-మెయిల్ పంపగలిగింది. ఇప్పుడు ఆమె ఒక స్థానిక వ్యాపారి కార్యాలయంలో పనిచేస్తోంది."
+   },
+   "l": {
+    "en": [
+     "P. Lakshmi wanted to learn to use a computer.",
+     "Q. She joined a free course at the community centre.",
+     "R. Now she works in the office of a local trader.",
+     "S. After three months she could type letters and send e-mail."
+    ],
+    "te": [
+     "P. లక్ష్మి కంప్యూటర్ వాడటం నేర్చుకోవాలనుకుంది.",
+     "Q. ఆమె సామాజిక కేంద్రంలో ఉచిత కోర్సులో చేరింది.",
+     "R. ఇప్పుడు ఆమె ఒక స్థానిక వ్యాపారి కార్యాలయంలో పనిచేస్తోంది.",
+     "S. మూడు నెలల తర్వాత ఆమె లేఖలు టైప్ చేయగలిగింది, ఈ-మెయిల్ పంపగలిగింది."
+    ]
+   }
+  },
+  {
+   "n": 110,
+   "s": 3,
+   "q": {
+    "en": "Arrange the sentences in the right order.",
+    "te": "వాక్యాలను సరైన క్రమంలో అమర్చండి."
+   },
+   "o": [
+    {
+     "en": "RSQP",
+     "te": "RSQP"
+    },
+    {
+     "en": "PSQR",
+     "te": "PSQR"
+    },
+    {
+     "en": "RQPS",
+     "te": "RQPS"
+    },
+    {
+     "en": "QSRP",
+     "te": "QSRP"
+    }
+   ],
+   "a": 3,
+   "e": {
+    "en": "In order: The river rose suddenly after a heavy downpour. Officials sounded an alarm in the low-lying areas. People moved to the school building on the hill. No one was hurt when the water entered the houses.",
+    "te": "సరైన క్రమం: భారీ వర్షం తర్వాత నది ఒక్కసారిగా పెరిగింది. అధికారులు లోతట్టు ప్రాంతాల్లో హెచ్చరిక మోగించారు. ప్రజలు కొండపై ఉన్న పాఠశాల భవనానికి వెళ్లారు. నీరు ఇళ్లలోకి వచ్చినప్పుడు ఎవరికీ గాయాలు కాలేదు."
+   },
+   "l": {
+    "en": [
+     "P. No one was hurt when the water entered the houses.",
+     "Q. The river rose suddenly after a heavy downpour.",
+     "R. People moved to the school building on the hill.",
+     "S. Officials sounded an alarm in the low-lying areas."
+    ],
+    "te": [
+     "P. నీరు ఇళ్లలోకి వచ్చినప్పుడు ఎవరికీ గాయాలు కాలేదు.",
+     "Q. భారీ వర్షం తర్వాత నది ఒక్కసారిగా పెరిగింది.",
+     "R. ప్రజలు కొండపై ఉన్న పాఠశాల భవనానికి వెళ్లారు.",
+     "S. అధికారులు లోతట్టు ప్రాంతాల్లో హెచ్చరిక మోగించారు."
+    ]
+   }
+  },
+  {
+   "n": 111,
+   "s": 3,
+   "q": {
+    "en": "Arrange the sentences in the right order.",
+    "te": "వాక్యాలను సరైన క్రమంలో అమర్చండి."
+   },
+   "o": [
+    {
+     "en": "QRSP",
+     "te": "QRSP"
+    },
+    {
+     "en": "PRSQ",
+     "te": "PRSQ"
+    },
+    {
+     "en": "PSRQ",
+     "te": "PSRQ"
+    },
+    {
+     "en": "QSPR",
+     "te": "QSPR"
+    }
+   ],
+   "a": 3,
+   "e": {
+    "en": "In order: A candle needs air to burn. If a glass is placed over it, the air inside gets used up. The flame then grows weak. Finally it goes out.",
+    "te": "సరైన క్రమం: కొవ్వొత్తి వెలగడానికి గాలి కావాలి. దానిపై ఒక గ్లాసు బోర్లిస్తే లోపలి గాలి అయిపోతుంది. అప్పుడు మంట బలహీనపడుతుంది. చివరకు అది ఆరిపోతుంది."
+   },
+   "l": {
+    "en": [
+     "P. The flame then grows weak.",
+     "Q. A candle needs air to burn.",
+     "R. Finally it goes out.",
+     "S. If a glass is placed over it, the air inside gets used up."
+    ],
+    "te": [
+     "P. అప్పుడు మంట బలహీనపడుతుంది.",
+     "Q. కొవ్వొత్తి వెలగడానికి గాలి కావాలి.",
+     "R. చివరకు అది ఆరిపోతుంది.",
+     "S. దానిపై ఒక గ్లాసు బోర్లిస్తే లోపలి గాలి అయిపోతుంది."
+    ]
+   }
+  },
+  {
+   "n": 112,
+   "s": 3,
+   "q": {
+    "en": "Arrange the sentences in the right order.",
+    "te": "వాక్యాలను సరైన క్రమంలో అమర్చండి."
+   },
+   "o": [
+    {
+     "en": "RQSP",
+     "te": "RQSP"
+    },
+    {
+     "en": "QSPR",
+     "te": "QSPR"
+    },
+    {
+     "en": "RQPS",
+     "te": "RQPS"
+    },
+    {
+     "en": "SQRP",
+     "te": "SQRP"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "In order: The shopkeeper counted the cash at the end of the day. He found that it was 200 rupees short. He checked his sales book carefully. He saw that he had given a customer the wrong change.",
+    "te": "సరైన క్రమం: దుకాణదారు రోజు చివర నగదు లెక్కించాడు. అందులో 200 రూపాయలు తక్కువగా ఉన్నాయని గమనించాడు. అతను తన అమ్మకాల పుస్తకాన్ని జాగ్రత్తగా పరిశీలించాడు. ఒక కస్టమర్‌కు తప్పు చిల్లర ఇచ్చినట్లు అతనికి తెలిసింది."
+   },
+   "l": {
+    "en": [
+     "P. He checked his sales book carefully.",
+     "Q. The shopkeeper counted the cash at the end of the day.",
+     "R. He saw that he had given a customer the wrong change.",
+     "S. He found that it was 200 rupees short."
+    ],
+    "te": [
+     "P. అతను తన అమ్మకాల పుస్తకాన్ని జాగ్రత్తగా పరిశీలించాడు.",
+     "Q. దుకాణదారు రోజు చివర నగదు లెక్కించాడు.",
+     "R. ఒక కస్టమర్‌కు తప్పు చిల్లర ఇచ్చినట్లు అతనికి తెలిసింది.",
+     "S. అందులో 200 రూపాయలు తక్కువగా ఉన్నాయని గమనించాడు."
+    ]
+   }
+  },
+  {
+   "n": 113,
+   "s": 3,
+   "q": {
+    "en": "Arrange the sentences in the right order.",
+    "te": "వాక్యాలను సరైన క్రమంలో అమర్చండి."
+   },
+   "o": [
+    {
+     "en": "RSQP",
+     "te": "RSQP"
+    },
+    {
+     "en": "RQSP",
+     "te": "RQSP"
+    },
+    {
+     "en": "QRPS",
+     "te": "QRPS"
+    },
+    {
+     "en": "RQPS",
+     "te": "RQPS"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "In order: The new road was opened last year. It joined the village to the main highway. Farmers can now take their produce to the market quickly. As a result, they get better prices.",
+    "te": "సరైన క్రమం: కొత్త రోడ్డును గత ఏడాది ప్రారంభించారు. అది గ్రామాన్ని ప్రధాన రహదారితో కలిపింది. రైతులు ఇప్పుడు తమ పంటను త్వరగా మార్కెట్‌కు తీసుకెళ్లగలుగుతున్నారు. దాంతో వారికి మంచి ధరలు లభిస్తున్నాయి."
+   },
+   "l": {
+    "en": [
+     "P. As a result, they get better prices.",
+     "Q. It joined the village to the main highway.",
+     "R. The new road was opened last year.",
+     "S. Farmers can now take their produce to the market quickly."
+    ],
+    "te": [
+     "P. దాంతో వారికి మంచి ధరలు లభిస్తున్నాయి.",
+     "Q. అది గ్రామాన్ని ప్రధాన రహదారితో కలిపింది.",
+     "R. కొత్త రోడ్డును గత ఏడాది ప్రారంభించారు.",
+     "S. రైతులు ఇప్పుడు తమ పంటను త్వరగా మార్కెట్‌కు తీసుకెళ్లగలుగుతున్నారు."
+    ]
+   }
+  },
+  {
+   "n": 114,
+   "s": 3,
+   "q": {
+    "en": "Arrange the sentences in the right order.",
+    "te": "వాక్యాలను సరైన క్రమంలో అమర్చండి."
+   },
+   "o": [
+    {
+     "en": "PQSR",
+     "te": "PQSR"
+    },
+    {
+     "en": "SPQR",
+     "te": "SPQR"
+    },
+    {
+     "en": "QPRS",
+     "te": "QPRS"
+    },
+    {
+     "en": "QSRP",
+     "te": "QSRP"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "In order: Exercise keeps the body fit. It also helps us sleep well. Doctors suggest walking for at least thirty minutes a day. Even a short walk is better than none.",
+    "te": "సరైన క్రమం: వ్యాయామం శరీరాన్ని దృఢంగా ఉంచుతుంది. అది బాగా నిద్రపట్టడానికీ సహాయపడుతుంది. రోజుకు కనీసం ముప్పై నిమిషాలు నడవాలని వైద్యులు సూచిస్తారు. అసలు నడవకపోవడం కంటే కొద్దిసేపు నడిచినా మేలే."
+   },
+   "l": {
+    "en": [
+     "P. It also helps us sleep well.",
+     "Q. Doctors suggest walking for at least thirty minutes a day.",
+     "R. Even a short walk is better than none.",
+     "S. Exercise keeps the body fit."
+    ],
+    "te": [
+     "P. అది బాగా నిద్రపట్టడానికీ సహాయపడుతుంది.",
+     "Q. రోజుకు కనీసం ముప్పై నిమిషాలు నడవాలని వైద్యులు సూచిస్తారు.",
+     "R. అసలు నడవకపోవడం కంటే కొద్దిసేపు నడిచినా మేలే.",
+     "S. వ్యాయామం శరీరాన్ని దృఢంగా ఉంచుతుంది."
+    ]
+   }
+  },
+  {
+   "n": 115,
+   "s": 3,
+   "q": {
+    "en": "Arrange the sentences in the right order.",
+    "te": "వాక్యాలను సరైన క్రమంలో అమర్చండి."
+   },
+   "o": [
+    {
+     "en": "QRPS",
+     "te": "QRPS"
+    },
+    {
+     "en": "PRSQ",
+     "te": "PRSQ"
+    },
+    {
+     "en": "SRPQ",
+     "te": "SRPQ"
+    },
+    {
+     "en": "PQSR",
+     "te": "PQSR"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "In order: The teacher gave the class a difficult problem. Nobody could solve it at first. Then Ramesh suggested drawing a diagram. With the diagram, the answer became clear.",
+    "te": "సరైన క్రమం: ఉపాధ్యాయుడు తరగతికి ఒక కష్టమైన లెక్క ఇచ్చారు. మొదట ఎవరూ దాన్ని చేయలేకపోయారు. అప్పుడు రమేష్ ఒక చిత్రం గీయమని సూచించాడు. ఆ చిత్రంతో జవాబు స్పష్టమైంది."
+   },
+   "l": {
+    "en": [
+     "P. Then Ramesh suggested drawing a diagram.",
+     "Q. With the diagram, the answer became clear.",
+     "R. Nobody could solve it at first.",
+     "S. The teacher gave the class a difficult problem."
+    ],
+    "te": [
+     "P. అప్పుడు రమేష్ ఒక చిత్రం గీయమని సూచించాడు.",
+     "Q. ఆ చిత్రంతో జవాబు స్పష్టమైంది.",
+     "R. మొదట ఎవరూ దాన్ని చేయలేకపోయారు.",
+     "S. ఉపాధ్యాయుడు తరగతికి ఒక కష్టమైన లెక్క ఇచ్చారు."
+    ]
+   }
+  },
+  {
+   "n": 116,
+   "s": 3,
+   "q": {
+    "en": "Arrange the sentences in the right order.",
+    "te": "వాక్యాలను సరైన క్రమంలో అమర్చండి."
+   },
+   "o": [
+    {
+     "en": "RSPQ",
+     "te": "RSPQ"
+    },
+    {
+     "en": "RQSP",
+     "te": "RQSP"
+    },
+    {
+     "en": "QPSR",
+     "te": "QPSR"
+    },
+    {
+     "en": "SRPQ",
+     "te": "SRPQ"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "In order: A fire broke out in the market at night. A watchman saw the smoke and called the fire service. The fire engines arrived within fifteen minutes. Because of the quick call, only two shops were damaged.",
+    "te": "సరైన క్రమం: రాత్రి మార్కెట్‌లో అగ్ని ప్రమాదం జరిగింది. ఒక కాపలాదారు పొగను చూసి అగ్నిమాపక శాఖకు ఫోన్ చేశాడు. పదిహేను నిమిషాల్లోనే ఫైర్ ఇంజన్లు వచ్చాయి. వెంటనే ఫోన్ చేయడం వల్ల రెండు దుకాణాలు మాత్రమే దెబ్బతిన్నాయి."
+   },
+   "l": {
+    "en": [
+     "P. The fire engines arrived within fifteen minutes.",
+     "Q. Because of the quick call, only two shops were damaged.",
+     "R. A fire broke out in the market at night.",
+     "S. A watchman saw the smoke and called the fire service."
+    ],
+    "te": [
+     "P. పదిహేను నిమిషాల్లోనే ఫైర్ ఇంజన్లు వచ్చాయి.",
+     "Q. వెంటనే ఫోన్ చేయడం వల్ల రెండు దుకాణాలు మాత్రమే దెబ్బతిన్నాయి.",
+     "R. రాత్రి మార్కెట్‌లో అగ్ని ప్రమాదం జరిగింది.",
+     "S. ఒక కాపలాదారు పొగను చూసి అగ్నిమాపక శాఖకు ఫోన్ చేశాడు."
+    ]
+   }
+  },
+  {
+   "n": 117,
+   "s": 3,
+   "q": {
+    "en": "Arrange the sentences in the right order.",
+    "te": "వాక్యాలను సరైన క్రమంలో అమర్చండి."
+   },
+   "o": [
+    {
+     "en": "RQPS",
+     "te": "RQPS"
+    },
+    {
+     "en": "PQSR",
+     "te": "PQSR"
+    },
+    {
+     "en": "QPRS",
+     "te": "QPRS"
+    },
+    {
+     "en": "PSRQ",
+     "te": "PSRQ"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "In order: Honey bees live in large colonies. The queen bee lays the eggs. Worker bees collect nectar and build the comb. Together they make honey for the whole hive.",
+    "te": "సరైన క్రమం: తేనెటీగలు పెద్ద సమూహాలుగా జీవిస్తాయి. రాణి ఈగ గుడ్లు పెడుతుంది. కూలి ఈగలు మకరందాన్ని సేకరించి, తేనెపట్టును నిర్మిస్తాయి. అన్నీ కలిసి మొత్తం తేనెపట్టు కోసం తేనెను తయారు చేస్తాయి."
+   },
+   "l": {
+    "en": [
+     "P. Worker bees collect nectar and build the comb.",
+     "Q. The queen bee lays the eggs.",
+     "R. Honey bees live in large colonies.",
+     "S. Together they make honey for the whole hive."
+    ],
+    "te": [
+     "P. కూలి ఈగలు మకరందాన్ని సేకరించి, తేనెపట్టును నిర్మిస్తాయి.",
+     "Q. రాణి ఈగ గుడ్లు పెడుతుంది.",
+     "R. తేనెటీగలు పెద్ద సమూహాలుగా జీవిస్తాయి.",
+     "S. అన్నీ కలిసి మొత్తం తేనెపట్టు కోసం తేనెను తయారు చేస్తాయి."
+    ]
+   }
+  },
+  {
+   "n": 118,
+   "s": 3,
+   "q": {
+    "en": "Arrange the sentences in the right order.",
+    "te": "వాక్యాలను సరైన క్రమంలో అమర్చండి."
+   },
+   "o": [
+    {
+     "en": "QPRS",
+     "te": "QPRS"
+    },
+    {
+     "en": "SRPQ",
+     "te": "SRPQ"
+    },
+    {
+     "en": "SRQP",
+     "te": "SRQP"
+    },
+    {
+     "en": "QRPS",
+     "te": "QRPS"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "In order: Sunil saved part of his salary every month. After two years he had enough for a down payment. He took a small loan for the rest. He then bought a motorcycle for his work.",
+    "te": "సరైన క్రమం: సునీల్ ప్రతి నెలా జీతంలో కొంత పొదుపు చేశాడు. రెండేళ్ల తర్వాత ముందస్తు చెల్లింపుకు సరిపడా డబ్బు కూడింది. మిగతా మొత్తానికి చిన్న రుణం తీసుకున్నాడు. తర్వాత తన పని కోసం ఒక మోటార్‌సైకిల్ కొన్నాడు."
+   },
+   "l": {
+    "en": [
+     "P. After two years he had enough for a down payment.",
+     "Q. Sunil saved part of his salary every month.",
+     "R. He took a small loan for the rest.",
+     "S. He then bought a motorcycle for his work."
+    ],
+    "te": [
+     "P. రెండేళ్ల తర్వాత ముందస్తు చెల్లింపుకు సరిపడా డబ్బు కూడింది.",
+     "Q. సునీల్ ప్రతి నెలా జీతంలో కొంత పొదుపు చేశాడు.",
+     "R. మిగతా మొత్తానికి చిన్న రుణం తీసుకున్నాడు.",
+     "S. తర్వాత తన పని కోసం ఒక మోటార్‌సైకిల్ కొన్నాడు."
+    ]
+   }
+  },
+  {
+   "n": 119,
+   "s": 3,
+   "q": {
+    "en": "Arrange the sentences in the right order.",
+    "te": "వాక్యాలను సరైన క్రమంలో అమర్చండి."
+   },
+   "o": [
+    {
+     "en": "RSQP",
+     "te": "RSQP"
+    },
+    {
+     "en": "SRQP",
+     "te": "SRQP"
+    },
+    {
+     "en": "QSPR",
+     "te": "QSPR"
+    },
+    {
+     "en": "PQSR",
+     "te": "PQSR"
+    }
+   ],
+   "a": 3,
+   "e": {
+    "en": "In order: The government announced a new scholarship. Students had to apply online before the last date. Many students in villages did not know how to apply. So the school teachers helped them fill in the forms.",
+    "te": "సరైన క్రమం: ప్రభుత్వం కొత్త ఉపకార వేతనాన్ని ప్రకటించింది. విద్యార్థులు చివరి తేదీలోగా ఆన్‌లైన్‌లో దరఖాస్తు చేయాలి. గ్రామాల్లోని చాలా మంది విద్యార్థులకు ఎలా దరఖాస్తు చేయాలో తెలియదు. కాబట్టి పాఠశాల ఉపాధ్యాయులు దరఖాస్తులు నింపడంలో వారికి సహాయం చేశారు."
+   },
+   "l": {
+    "en": [
+     "P. The government announced a new scholarship.",
+     "Q. Students had to apply online before the last date.",
+     "R. So the school teachers helped them fill in the forms.",
+     "S. Many students in villages did not know how to apply."
+    ],
+    "te": [
+     "P. ప్రభుత్వం కొత్త ఉపకార వేతనాన్ని ప్రకటించింది.",
+     "Q. విద్యార్థులు చివరి తేదీలోగా ఆన్‌లైన్‌లో దరఖాస్తు చేయాలి.",
+     "R. కాబట్టి పాఠశాల ఉపాధ్యాయులు దరఖాస్తులు నింపడంలో వారికి సహాయం చేశారు.",
+     "S. గ్రామాల్లోని చాలా మంది విద్యార్థులకు ఎలా దరఖాస్తు చేయాలో తెలియదు."
+    ]
+   }
+  },
+  {
+   "n": 120,
+   "s": 3,
+   "q": {
+    "en": "Arrange the sentences in the right order.",
+    "te": "వాక్యాలను సరైన క్రమంలో అమర్చండి."
+   },
+   "o": [
+    {
+     "en": "QRPS",
+     "te": "QRPS"
+    },
+    {
+     "en": "SPQR",
+     "te": "SPQR"
+    },
+    {
+     "en": "SRPQ",
+     "te": "SRPQ"
+    },
+    {
+     "en": "QRSP",
+     "te": "QRSP"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "In order: Light travels much faster than sound. In a storm, lightning and thunder happen at the same moment. But we see the flash first. We hear the thunder a few seconds later.",
+    "te": "సరైన క్రమం: కాంతి ధ్వని కంటే చాలా వేగంగా ప్రయాణిస్తుంది. తుఫానులో మెరుపు, ఉరుము ఒకే క్షణంలో సంభవిస్తాయి. కానీ మనకు మెరుపు ముందు కనిపిస్తుంది. ఉరుము కొన్ని సెకన్ల తర్వాత వినిపిస్తుంది."
+   },
+   "l": {
+    "en": [
+     "P. In a storm, lightning and thunder happen at the same moment.",
+     "Q. But we see the flash first.",
+     "R. We hear the thunder a few seconds later.",
+     "S. Light travels much faster than sound."
+    ],
+    "te": [
+     "P. తుఫానులో మెరుపు, ఉరుము ఒకే క్షణంలో సంభవిస్తాయి.",
+     "Q. కానీ మనకు మెరుపు ముందు కనిపిస్తుంది.",
+     "R. ఉరుము కొన్ని సెకన్ల తర్వాత వినిపిస్తుంది.",
+     "S. కాంతి ధ్వని కంటే చాలా వేగంగా ప్రయాణిస్తుంది."
+    ]
+   }
+  },
+  {
+   "n": 121,
+   "s": 4,
+   "q": {
+    "en": "What is the HCF of 84 and 126?",
+    "te": "84, 126 ల గ.సా.భా ఎంత?"
+   },
+   "o": [
+    {
+     "en": "14",
+     "te": "14"
+    },
+    {
+     "en": "252",
+     "te": "252"
+    },
+    {
+     "en": "42",
+     "te": "42"
+    },
+    {
+     "en": "21",
+     "te": "21"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "84 = 2² × 3 × 7, 126 = 2 × 3² × 7; HCF = 2 × 3 × 7 = 42.",
+    "te": "84 = 2² × 3 × 7, 126 = 2 × 3² × 7; గ.సా.భా = 2 × 3 × 7 = 42."
+   }
+  },
+  {
+   "n": 122,
+   "s": 4,
+   "q": {
+    "en": "What is the LCM of 12, 18 and 30?",
+    "te": "12, 18, 30 ల క.సా.గు ఎంత?"
+   },
+   "o": [
+    {
+     "en": "60",
+     "te": "60"
+    },
+    {
+     "en": "360",
+     "te": "360"
+    },
+    {
+     "en": "90",
+     "te": "90"
+    },
+    {
+     "en": "180",
+     "te": "180"
+    }
+   ],
+   "a": 3,
+   "e": {
+    "en": "12 = 2² × 3, 18 = 2 × 3², 30 = 2 × 3 × 5; LCM = 2² × 3² × 5 = 180.",
+    "te": "12 = 2² × 3, 18 = 2 × 3², 30 = 2 × 3 × 5; క.సా.గు = 2² × 3² × 5 = 180."
+   }
+  },
+  {
+   "n": 123,
+   "s": 4,
+   "q": {
+    "en": "Simplify: 48 ÷ 6 × 4 + 12 − 5",
+    "te": "సూక్ష్మీకరించండి: 48 ÷ 6 × 4 + 12 − 5"
+   },
+   "o": [
+    {
+     "en": "9",
+     "te": "9"
+    },
+    {
+     "en": "41",
+     "te": "41"
+    },
+    {
+     "en": "39",
+     "te": "39"
+    },
+    {
+     "en": "15",
+     "te": "15"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "Division and multiplication from left to right: 48 ÷ 6 = 8, 8 × 4 = 32; then 32 + 12 − 5 = 39.",
+    "te": "భాగహారం, గుణకారం ఎడమ నుంచి కుడికి: 48 ÷ 6 = 8, 8 × 4 = 32; తర్వాత 32 + 12 − 5 = 39."
+   }
+  },
+  {
+   "n": 124,
+   "s": 4,
+   "q": {
+    "en": "Which value is closest to 39.97% of 600.12?",
+    "te": "600.12 లో 39.97% కు దగ్గరి విలువ ఏది?"
+   },
+   "o": [
+    {
+     "en": "240",
+     "te": "240"
+    },
+    {
+     "en": "260",
+     "te": "260"
+    },
+    {
+     "en": "200",
+     "te": "200"
+    },
+    {
+     "en": "220",
+     "te": "220"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "About 40% of 600 = 240.",
+    "te": "సుమారు 600 లో 40% = 240."
+   }
+  },
+  {
+   "n": 125,
+   "s": 4,
+   "q": {
+    "en": "Which of these numbers is divisible by 11?",
+    "te": "కింది సంఖ్యల్లో 11 తో నిశ్శేషంగా భాగించబడేది ఏది?"
+   },
+   "o": [
+    {
+     "en": "2849",
+     "te": "2849"
+    },
+    {
+     "en": "2851",
+     "te": "2851"
+    },
+    {
+     "en": "2850",
+     "te": "2850"
+    },
+    {
+     "en": "2852",
+     "te": "2852"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "For 2849: (2 + 4) − (8 + 9) = −11, a multiple of 11. Indeed 2849 = 11 × 259.",
+    "te": "2849 కు: (2 + 4) − (8 + 9) = −11, ఇది 11 గుణిజం. నిజానికి 2849 = 11 × 259."
+   }
+  },
+  {
+   "n": 126,
+   "s": 4,
+   "q": {
+    "en": "What is 25% of 480 plus 40% of 150?",
+    "te": "480 లో 25%, 150 లో 40% ల మొత్తం ఎంత?"
+   },
+   "o": [
+    {
+     "en": "180",
+     "te": "180"
+    },
+    {
+     "en": "160",
+     "te": "160"
+    },
+    {
+     "en": "190",
+     "te": "190"
+    },
+    {
+     "en": "170",
+     "te": "170"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "120 + 60 = 180.",
+    "te": "120 + 60 = 180."
+   }
+  },
+  {
+   "n": 127,
+   "s": 4,
+   "q": {
+    "en": "The price of a bag rises from ₹800 to ₹920. What is the percentage increase?",
+    "te": "ఒక సంచి ధర ₹800 నుంచి ₹920 కి పెరిగింది. శాతం పెరుగుదల ఎంత?"
+   },
+   "o": [
+    {
+     "en": "15%",
+     "te": "15%"
+    },
+    {
+     "en": "13%",
+     "te": "13%"
+    },
+    {
+     "en": "12%",
+     "te": "12%"
+    },
+    {
+     "en": "20%",
+     "te": "20%"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "Increase 120; 120 ÷ 800 × 100 = 15%.",
+    "te": "పెరుగుదల 120; 120 ÷ 800 × 100 = 15%."
+   }
+  },
+  {
+   "n": 128,
+   "s": 4,
+   "q": {
+    "en": "₹1,200 is divided between two people in the ratio 3 : 5. What is the larger share?",
+    "te": "₹1,200 ను ఇద్దరి మధ్య 3 : 5 నిష్పత్తిలో పంచారు. పెద్ద వాటా ఎంత?"
+   },
+   "o": [
+    {
+     "en": "₹750",
+     "te": "₹750"
+    },
+    {
+     "en": "₹800",
+     "te": "₹800"
+    },
+    {
+     "en": "₹720",
+     "te": "₹720"
+    },
+    {
+     "en": "₹450",
+     "te": "₹450"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "1200 × 5/8 = 750.",
+    "te": "1200 × 5/8 = 750."
+   }
+  },
+  {
+   "n": 129,
+   "s": 4,
+   "q": {
+    "en": "If a : b = 2 : 3 and b : c = 4 : 5, what is a : c?",
+    "te": "a : b = 2 : 3, b : c = 4 : 5 అయితే a : c ఎంత?"
+   },
+   "o": [
+    {
+     "en": "4 : 3",
+     "te": "4 : 3"
+    },
+    {
+     "en": "6 : 5",
+     "te": "6 : 5"
+    },
+    {
+     "en": "2 : 5",
+     "te": "2 : 5"
+    },
+    {
+     "en": "8 : 15",
+     "te": "8 : 15"
+    }
+   ],
+   "a": 3,
+   "e": {
+    "en": "a/c = (2/3) × (4/5) = 8/15.",
+    "te": "a/c = (2/3) × (4/5) = 8/15."
+   }
+  },
+  {
+   "n": 130,
+   "s": 4,
+   "q": {
+    "en": "What is the average of 12, 15, 18, 21 and 24?",
+    "te": "12, 15, 18, 21, 24 ల సగటు ఎంత?"
+   },
+   "o": [
+    {
+     "en": "18",
+     "te": "18"
+    },
+    {
+     "en": "20",
+     "te": "20"
+    },
+    {
+     "en": "17",
+     "te": "17"
+    },
+    {
+     "en": "19",
+     "te": "19"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "Sum 90 ÷ 5 = 18.",
+    "te": "మొత్తం 90 ÷ 5 = 18."
+   }
+  },
+  {
+   "n": 131,
+   "s": 4,
+   "q": {
+    "en": "The average of five numbers is 40. When one number is removed, the average of the rest is 38. Which number was removed?",
+    "te": "ఐదు సంఖ్యల సగటు 40. ఒక సంఖ్యను తీసేస్తే మిగతా వాటి సగటు 38. తీసేసిన సంఖ్య ఏది?"
+   },
+   "o": [
+    {
+     "en": "38",
+     "te": "38"
+    },
+    {
+     "en": "2",
+     "te": "2"
+    },
+    {
+     "en": "42",
+     "te": "42"
+    },
+    {
+     "en": "48",
+     "te": "48"
+    }
+   ],
+   "a": 3,
+   "e": {
+    "en": "5 × 40 − 4 × 38 = 200 − 152 = 48.",
+    "te": "5 × 40 − 4 × 38 = 200 − 152 = 48."
+   }
+  },
+  {
+   "n": 132,
+   "s": 4,
+   "q": {
+    "en": "An article bought for ₹500 is sold for ₹575. What is the profit percentage?",
+    "te": "₹500 కు కొన్న వస్తువును ₹575 కు అమ్మారు. లాభ శాతం ఎంత?"
+   },
+   "o": [
+    {
+     "en": "12.5%",
+     "te": "12.5%"
+    },
+    {
+     "en": "15%",
+     "te": "15%"
+    },
+    {
+     "en": "13%",
+     "te": "13%"
+    },
+    {
+     "en": "75%",
+     "te": "75%"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "Profit 75; 75 ÷ 500 × 100 = 15%.",
+    "te": "లాభం 75; 75 ÷ 500 × 100 = 15%."
+   }
+  },
+  {
+   "n": 133,
+   "s": 4,
+   "q": {
+    "en": "A shirt marked ₹1,200 is sold at a 15% discount. What is the selling price?",
+    "te": "₹1,200 ప్రకటిత ధర గల చొక్కాను 15% డిస్కౌంట్‌తో అమ్మారు. అమ్మిన ధర ఎంత?"
+   },
+   "o": [
+    {
+     "en": "₹1,020",
+     "te": "₹1,020"
+    },
+    {
+     "en": "₹1,080",
+     "te": "₹1,080"
+    },
+    {
+     "en": "₹1,185",
+     "te": "₹1,185"
+    },
+    {
+     "en": "₹180",
+     "te": "₹180"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "1200 × 0.85 = 1020.",
+    "te": "1200 × 0.85 = 1020."
+   }
+  },
+  {
+   "n": 134,
+   "s": 4,
+   "q": {
+    "en": "Two successive discounts of 20% and 10% are equal to a single discount of:",
+    "te": "వరుసగా 20%, 10% డిస్కౌంట్లు ఏ ఒక్క డిస్కౌంట్‌కు సమానం?"
+   },
+   "o": [
+    {
+     "en": "32%",
+     "te": "32%"
+    },
+    {
+     "en": "25%",
+     "te": "25%"
+    },
+    {
+     "en": "28%",
+     "te": "28%"
+    },
+    {
+     "en": "30%",
+     "te": "30%"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "100 × 0.8 × 0.9 = 72, so the discount is 28%.",
+    "te": "100 × 0.8 × 0.9 = 72; కాబట్టి డిస్కౌంట్ 28%."
+   }
+  },
+  {
+   "n": 135,
+   "s": 4,
+   "q": {
+    "en": "What is the simple interest on ₹5,000 at 8% a year for 3 years?",
+    "te": "₹5,000 పై సంవత్సరానికి 8% చొప్పున 3 ఏళ్లకు బారువడ్డీ ఎంత?"
+   },
+   "o": [
+    {
+     "en": "₹1,260",
+     "te": "₹1,260"
+    },
+    {
+     "en": "₹1,000",
+     "te": "₹1,000"
+    },
+    {
+     "en": "₹1,200",
+     "te": "₹1,200"
+    },
+    {
+     "en": "₹400",
+     "te": "₹400"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "5000 × 8 × 3 ÷ 100 = 1200.",
+    "te": "5000 × 8 × 3 ÷ 100 = 1200."
+   }
+  },
+  {
+   "n": 136,
+   "s": 4,
+   "q": {
+    "en": "What is the compound interest on ₹10,000 at 10% a year for 2 years?",
+    "te": "₹10,000 పై సంవత్సరానికి 10% చొప్పున 2 ఏళ్లకు చక్రవడ్డీ ఎంత?"
+   },
+   "o": [
+    {
+     "en": "₹2,200",
+     "te": "₹2,200"
+    },
+    {
+     "en": "₹2,100",
+     "te": "₹2,100"
+    },
+    {
+     "en": "₹2,000",
+     "te": "₹2,000"
+    },
+    {
+     "en": "₹1,100",
+     "te": "₹1,100"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "10000 × 1.1 × 1.1 = 12100; interest = 2100.",
+    "te": "10000 × 1.1 × 1.1 = 12100; వడ్డీ = 2100."
+   }
+  },
+  {
+   "n": 137,
+   "s": 4,
+   "q": {
+    "en": "A sum doubles in 8 years at simple interest. What is the rate of interest a year?",
+    "te": "బారువడ్డీలో ఒక మొత్తం 8 ఏళ్లలో రెట్టింపు అవుతుంది. సంవత్సర వడ్డీ రేటు ఎంత?"
+   },
+   "o": [
+    {
+     "en": "10%",
+     "te": "10%"
+    },
+    {
+     "en": "12.5%",
+     "te": "12.5%"
+    },
+    {
+     "en": "16%",
+     "te": "16%"
+    },
+    {
+     "en": "8%",
+     "te": "8%"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "Interest = principal in 8 years: 100% ÷ 8 = 12.5%.",
+    "te": "8 ఏళ్లలో వడ్డీ = అసలు: 100% ÷ 8 = 12.5%."
+   }
+  },
+  {
+   "n": 138,
+   "s": 4,
+   "q": {
+    "en": "A can finish a work in 12 days and B in 18 days. In how many days can they finish it together?",
+    "te": "ఒక పనిని A 12 రోజుల్లో, B 18 రోజుల్లో పూర్తి చేస్తారు. ఇద్దరూ కలిసి ఎన్ని రోజుల్లో పూర్తి చేస్తారు?"
+   },
+   "o": [
+    {
+     "en": "8 days",
+     "te": "8 రోజులు"
+    },
+    {
+     "en": "7.2 days",
+     "te": "7.2 రోజులు"
+    },
+    {
+     "en": "6 days",
+     "te": "6 రోజులు"
+    },
+    {
+     "en": "15 days",
+     "te": "15 రోజులు"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "Take the work as 36 units: A does 3 a day, B 2 a day, together 5 a day; 36 ÷ 5 = 7.2 days.",
+    "te": "పనిని 36 యూనిట్లుగా తీసుకోండి: A రోజుకు 3, B రోజుకు 2, కలిసి 5; 36 ÷ 5 = 7.2 రోజులు."
+   }
+  },
+  {
+   "n": 139,
+   "s": 4,
+   "q": {
+    "en": "12 men can build a wall in 15 days. How many days will 18 men take?",
+    "te": "12 మంది 15 రోజుల్లో ఒక గోడ కడతారు. 18 మంది ఎన్ని రోజుల్లో కడతారు?"
+   },
+   "o": [
+    {
+     "en": "12",
+     "te": "12"
+    },
+    {
+     "en": "20",
+     "te": "20"
+    },
+    {
+     "en": "10",
+     "te": "10"
+    },
+    {
+     "en": "9",
+     "te": "9"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "12 × 15 = 18 × d, so d = 10.",
+    "te": "12 × 15 = 18 × d; కాబట్టి d = 10."
+   }
+  },
+  {
+   "n": 140,
+   "s": 4,
+   "q": {
+    "en": "A pipe fills a tank in 6 hours and another empties it in 9 hours. With both open, how long does the empty tank take to fill?",
+    "te": "ఒక పైపు ట్యాంకును 6 గంటల్లో నింపుతుంది; మరొకటి 9 గంటల్లో ఖాళీ చేస్తుంది. రెండూ తెరిస్తే ఖాళీ ట్యాంకు నిండటానికి ఎంత సమయం?"
+   },
+   "o": [
+    {
+     "en": "15 hours",
+     "te": "15 గంటలు"
+    },
+    {
+     "en": "18 hours",
+     "te": "18 గంటలు"
+    },
+    {
+     "en": "12 hours",
+     "te": "12 గంటలు"
+    },
+    {
+     "en": "3 hours",
+     "te": "3 గంటలు"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "1/6 − 1/9 = 1/18 of the tank an hour, so 18 hours.",
+    "te": "గంటకు 1/6 − 1/9 = 1/18 ట్యాంకు; కాబట్టి 18 గంటలు."
+   }
+  },
+  {
+   "n": 141,
+   "s": 4,
+   "q": {
+    "en": "What is 72 km/h in metres per second?",
+    "te": "72 కి.మీ./గం. ను మీటర్లు/సెకనులో చెప్పండి."
+   },
+   "o": [
+    {
+     "en": "36 m/s",
+     "te": "36 మీ./సె."
+    },
+    {
+     "en": "20 m/s",
+     "te": "20 మీ./సె."
+    },
+    {
+     "en": "25 m/s",
+     "te": "25 మీ./సె."
+    },
+    {
+     "en": "7.2 m/s",
+     "te": "7.2 మీ./సె."
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "72 × 5/18 = 20.",
+    "te": "72 × 5/18 = 20."
+   }
+  },
+  {
+   "n": 142,
+   "s": 4,
+   "q": {
+    "en": "A train 240 m long runs at 54 km/h. How long does it take to pass a pole?",
+    "te": "240 మీ. పొడవైన రైలు 54 కి.మీ./గం. వేగంతో వెళ్తోంది. ఒక స్తంభాన్ని దాటడానికి ఎంత సమయం?"
+   },
+   "o": [
+    {
+     "en": "24 seconds",
+     "te": "24 సెకన్లు"
+    },
+    {
+     "en": "16 seconds",
+     "te": "16 సెకన్లు"
+    },
+    {
+     "en": "18 seconds",
+     "te": "18 సెకన్లు"
+    },
+    {
+     "en": "15 seconds",
+     "te": "15 సెకన్లు"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "54 km/h = 15 m/s; 240 ÷ 15 = 16 seconds.",
+    "te": "54 కి.మీ./గం. = 15 మీ./సె.; 240 ÷ 15 = 16 సెకన్లు."
+   }
+  },
+  {
+   "n": 143,
+   "s": 4,
+   "q": {
+    "en": "A car goes from A to B at 40 km/h and returns at 60 km/h. What is its average speed for the whole journey?",
+    "te": "ఒక కారు A నుంచి B కి 40 కి.మీ./గం., తిరిగి 60 కి.మీ./గం. వేగంతో వెళ్లింది. మొత్తం ప్రయాణంలో సగటు వేగం ఎంత?"
+   },
+   "o": [
+    {
+     "en": "48 km/h",
+     "te": "48 కి.మీ./గం."
+    },
+    {
+     "en": "50 km/h",
+     "te": "50 కి.మీ./గం."
+    },
+    {
+     "en": "45 km/h",
+     "te": "45 కి.మీ./గం."
+    },
+    {
+     "en": "52 km/h",
+     "te": "52 కి.మీ./గం."
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "Equal distances: 2 × 40 × 60 ÷ (40 + 60) = 48.",
+    "te": "సమాన దూరాలు: 2 × 40 × 60 ÷ (40 + 60) = 48."
+   }
+  },
+  {
+   "n": 144,
+   "s": 4,
+   "q": {
+    "en": "A boat goes 18 km/h downstream and 12 km/h upstream. What is its speed in still water?",
+    "te": "ఒక పడవ ప్రవాహ దిశలో గంటకు 18 కి.మీ., ఎదురుగా గంటకు 12 కి.మీ. వెళ్తుంది. నిశ్చల నీటిలో దాని వేగం ఎంత?"
+   },
+   "o": [
+    {
+     "en": "30 km/h",
+     "te": "30 కి.మీ./గం."
+    },
+    {
+     "en": "15 km/h",
+     "te": "15 కి.మీ./గం."
+    },
+    {
+     "en": "3 km/h",
+     "te": "3 కి.మీ./గం."
+    },
+    {
+     "en": "6 km/h",
+     "te": "6 కి.మీ./గం."
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "(18 + 12) ÷ 2 = 15.",
+    "te": "(18 + 12) ÷ 2 = 15."
+   }
+  },
+  {
+   "n": 145,
+   "s": 4,
+   "q": {
+    "en": "What is the area of a rectangle 24 m long and 15 m wide?",
+    "te": "24 మీ. పొడవు, 15 మీ. వెడల్పు గల దీర్ఘచతురస్ర వైశాల్యం ఎంత?"
+   },
+   "o": [
+    {
+     "en": "78 m²",
+     "te": "78 m²"
+    },
+    {
+     "en": "39 m²",
+     "te": "39 m²"
+    },
+    {
+     "en": "720 m²",
+     "te": "720 m²"
+    },
+    {
+     "en": "360 m²",
+     "te": "360 m²"
+    }
+   ],
+   "a": 3,
+   "e": {
+    "en": "24 × 15 = 360.",
+    "te": "24 × 15 = 360."
+   }
+  },
+  {
+   "n": 146,
+   "s": 4,
+   "q": {
+    "en": "What is the area of a circle of radius 7 cm? (Take π = 22/7.)",
+    "te": "7 సెం.మీ. వ్యాసార్ధం గల వృత్త వైశాల్యం ఎంత? (π = 22/7 గా తీసుకోండి.)"
+   },
+   "o": [
+    {
+     "en": "49 cm²",
+     "te": "49 cm²"
+    },
+    {
+     "en": "308 cm²",
+     "te": "308 cm²"
+    },
+    {
+     "en": "154 cm²",
+     "te": "154 cm²"
+    },
+    {
+     "en": "44 cm²",
+     "te": "44 cm²"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "22/7 × 7 × 7 = 154.",
+    "te": "22/7 × 7 × 7 = 154."
+   }
+  },
+  {
+   "n": 147,
+   "s": 4,
+   "q": {
+    "en": "What is the volume of a box 8 cm long, 5 cm wide and 4 cm high?",
+    "te": "8 సెం.మీ. పొడవు, 5 సెం.మీ. వెడల్పు, 4 సెం.మీ. ఎత్తు గల పెట్టె ఘనపరిమాణం ఎంత?"
+   },
+   "o": [
+    {
+     "en": "17 cm³",
+     "te": "17 cm³"
+    },
+    {
+     "en": "184 cm³",
+     "te": "184 cm³"
+    },
+    {
+     "en": "160 cm³",
+     "te": "160 cm³"
+    },
+    {
+     "en": "80 cm³",
+     "te": "80 cm³"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "8 × 5 × 4 = 160.",
+    "te": "8 × 5 × 4 = 160."
+   }
+  },
+  {
+   "n": 148,
+   "s": 4,
+   "q": {
+    "en": "Sales of a shop (units): Jan 120, Feb 150, Mar 135, Apr 180, May 165. What are the average monthly sales?",
+    "te": "ఒక దుకాణం అమ్మకాలు (యూనిట్లు): జనవరి 120, ఫిబ్రవరి 150, మార్చి 135, ఏప్రిల్ 180, మే 165. నెలసరి సగటు అమ్మకాలు ఎంత?"
+   },
+   "o": [
+    {
+     "en": "150",
+     "te": "150"
+    },
+    {
+     "en": "145",
+     "te": "145"
+    },
+    {
+     "en": "160",
+     "te": "160"
+    },
+    {
+     "en": "155",
+     "te": "155"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "Total 750 ÷ 5 = 150.",
+    "te": "మొత్తం 750 ÷ 5 = 150."
+   }
+  },
+  {
+   "n": 149,
+   "s": 4,
+   "q": {
+    "en": "Sales of a shop (units): Jan 120, Feb 150, Mar 135, Apr 180, May 165. By what percentage did sales rise from March to April?",
+    "te": "ఒక దుకాణం అమ్మకాలు (యూనిట్లు): జనవరి 120, ఫిబ్రవరి 150, మార్చి 135, ఏప్రిల్ 180, మే 165. మార్చి నుంచి ఏప్రిల్‌కు అమ్మకాలు ఎంత శాతం పెరిగాయి?"
+   },
+   "o": [
+    {
+     "en": "25%",
+     "te": "25%"
+    },
+    {
+     "en": "45%",
+     "te": "45%"
+    },
+    {
+     "en": "30%",
+     "te": "30%"
+    },
+    {
+     "en": "33⅓%",
+     "te": "33⅓%"
+    }
+   ],
+   "a": 3,
+   "e": {
+    "en": "Rise 45; 45 ÷ 135 = 1/3 = 33⅓%.",
+    "te": "పెరుగుదల 45; 45 ÷ 135 = 1/3 = 33⅓%."
+   }
+  },
+  {
+   "n": 150,
+   "s": 4,
+   "q": {
+    "en": "Sales of a shop (units): Jan 120, Feb 150, Mar 135, Apr 180, May 165. What is the ratio of February sales to May sales?",
+    "te": "ఒక దుకాణం అమ్మకాలు (యూనిట్లు): జనవరి 120, ఫిబ్రవరి 150, మార్చి 135, ఏప్రిల్ 180, మే 165. ఫిబ్రవరి అమ్మకాలకు, మే అమ్మకాలకు నిష్పత్తి ఎంత?"
+   },
+   "o": [
+    {
+     "en": "5 : 6",
+     "te": "5 : 6"
+    },
+    {
+     "en": "10 : 11",
+     "te": "10 : 11"
+    },
+    {
+     "en": "11 : 10",
+     "te": "11 : 10"
+    },
+    {
+     "en": "6 : 5",
+     "te": "6 : 5"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "150 : 165 = 10 : 11 (divide by 15).",
+    "te": "150 : 165 = 10 : 11 (15 తో భాగించండి)."
+   }
+  }
+ ]
+}

@@ -294,3 +294,30 @@ input[type=date],input[type=time]{min-height:52px}
 .live-rows li{display:flex;flex-direction:column;gap:2px}
 .live-rows a{min-height:44px;display:inline-flex;align-items:center}
 
+/* Practice paper (timed test inside the app) */
+.tcard .h{display:flex;align-items:center;gap:10px}.tcard .h svg{width:22px;height:22px;color:var(--world)}
+.tbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tbar .tb{display:flex;flex-direction:column;align-items:flex-end}
+.btn.tleave{min-height:48px;padding:8px 14px;font-size:15px}
+.tclock{font:600 24px/1.1 var(--f-body);font-variant-numeric:tabular-nums;color:var(--fg)}
+.tclock.low{color:var(--bad)}
+.tq{font-size:19px;line-height:1.5;font-weight:600;outline:none}
+.tpass summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+.tpass p{line-height:1.7;margin-top:8px}
+.tlines{list-style:none;padding:12px 16px;display:grid;gap:8px;line-height:1.6}
+.topts{display:grid;gap:10px}
+.topt{display:flex;align-items:flex-start;gap:12px;width:100%;min-height:56px;padding:12px 14px;text-align:left;border-radius:var(--r-m);background:var(--panel);box-shadow:0 0 0 1px var(--rule);font-size:17px;line-height:1.5;color:var(--fg)}
+.topt b{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--soft);font-size:15px}
+.topt[aria-checked=true]{box-shadow:0 0 0 2px var(--world);background:color-mix(in srgb,var(--world) 8%,var(--panel))}
+.topt[aria-checked=true] b{background:var(--world);color:var(--panel)}
+.tnav{display:grid;grid-template-columns:1fr auto 1fr;gap:8px}.tnav.two{grid-template-columns:1fr 1fr}
+.tnav .btn{padding-left:12px;padding-right:12px}
+.tnav .btn[disabled]{opacity:.45}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px;max-height:55vh;overflow:auto;padding:2px}
+.tcell{min-height:48px;border-radius:var(--r-s);box-shadow:0 0 0 1px var(--rule);font-weight:600;color:var(--muted)}
+.tcell.on{background:var(--world);color:var(--panel);box-shadow:none}
+.tcell.cur{outline:2px solid var(--fg);outline-offset:1px}
+.tres .big{font:600 40px/1.1 var(--f-body);color:var(--world)}
+.trow{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--rule)}.trow:last-child{border-bottom:0}
+.trev .tok{color:var(--ok)}.trev .tbad{color:var(--bad)}
+.trev p{line-height:1.6}

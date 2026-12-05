@@ -1,7 +1,7 @@
 // Offline shell for one exam tracker: our own files only, never anything cross-origin.
 // build.py writes the real VERSION (a hash of the files), so a new build replaces the old cache.
 const VERSION = 'kalpa-tracker-__VERSION__';
-const SHELL = ['./', 'index.html', '404.html', 'app.css', 'tokens.css', 'core.js', 'app.js', 'kit.json', 'labels.json', 'manual.json', 'manifest.webmanifest', 'icon.svg',
+const SHELL = ['./', 'index.html', '404.html', 'app.css', 'tokens.css', 'core.js', 'app.js', 'kit.json', 'labels.json', 'manual.json', 'manifest.webmanifest', 'icon.svg', /*TESTS*/
   'fonts/noto-sans-latin-400-normal.woff2', 'fonts/noto-sans-latin-600-normal.woff2', 'fonts/noto-serif-latin-600-normal.woff2',
   'fonts/noto-sans-telugu-telugu-400-normal.woff2', 'fonts/noto-sans-telugu-telugu-600-normal.woff2', 'fonts/noto-serif-telugu-telugu-600-normal.woff2',
   'fonts/noto-sans-devanagari-devanagari-400-normal.woff2', 'fonts/noto-sans-devanagari-devanagari-600-normal.woff2', 'fonts/noto-serif-devanagari-devanagari-600-normal.woff2'];

@@ -581,3 +581,39 @@ test('live: what is new for the student, and nothing when the app is already up 
   const n = KT.liveNews(k, moved);
   assert.deepEqual([n.added.length, n.gone, n.build], [1, k.dates.length, true]);     // old rows gone, a new one, and the syllabus list changed too
 });
+
+test('a line broken into sub-topics keeps saved work: the old record moves to every sub-topic', () => {
+  const kit = { id: 'x', topics: [{ id: 'tn1', sub: 0 }, { id: 'tn2', sub: 0 }, { id: 'tk', sub: 0 }], subjects: [{ en: 'S' }], plan: { revision: [] }, dates: [], papers: [], moved: { told: ['tn1', 'tn2'] } };
+  const saved = { v: 2, exam: 'x', start: '2026-12-01', topics: { told: { s: 2, d: '2026-12-02', r: 1, rd: '2026-12-03' }, tk: { s: 1, d: '', r: 0, rd: '' } } };
+  const r = KT.importState(JSON.stringify(saved), kit);
+  assert.ok(r.ok);
+  assert.deepStrictEqual(r.state.topics.tn1, saved.topics.told); assert.deepStrictEqual(r.state.topics.tn2, saved.topics.told);
+  assert.strictEqual(r.state.topics.told, undefined); assert.deepStrictEqual(r.state.topics.tk, saved.topics.tk);
+  const own = { v: 2, exam: 'x', start: '2026-12-01', topics: { told: { s: 2, d: '2026-12-02', r: 0, rd: '' }, tn1: { s: 1, d: '', r: 0, rd: '' } } };
+  const r2 = KT.importState(JSON.stringify(own), kit);   // a sub-topic with its own record keeps it
+  assert.strictEqual(r2.state.topics.tn1.s, 1); assert.strictEqual(r2.state.topics.tn2.s, 2);
+  const bad = Object.assign({}, kit, { moved: { told: 'tn1' } });   // a broken map is ignored, never a crash
+  assert.ok(KT.importState(JSON.stringify(saved), bad).ok);
+});
+
+test('practice paper: a good paper is kept, any bad part refuses the whole file, scoring has no minus marks', () => {
+  const paper = require('../../exam-kits/mocks/tgpsc-group-4-paper2-1.json');
+  const kit4 = { id: 'tgpsc-group-4' };
+  const p = KT.checkPaper(paper, kit4);
+  assert.ok(p); assert.strictEqual(p.questions.length, 150); assert.strictEqual(p.minutes, 150);
+  assert.strictEqual(KT.checkPaper(paper, { id: 'ssc-cgl' }), null);                       // another exam's paper
+  const bad = (f) => { const x = JSON.parse(JSON.stringify(paper)); f(x); return KT.checkPaper(x, kit4); };
+  assert.strictEqual(bad((x) => { x.questions[7].a = 4; }), null);
+  assert.strictEqual(bad((x) => { x.questions[7].o.pop(); }), null);
+  assert.strictEqual(bad((x) => { x.questions[7].p = 99; }), null);
+  assert.strictEqual(bad((x) => { x.questions[7].q = '<img src=x onerror=alert(1)>'; }), null);  // must be {en, te}
+  assert.strictEqual(bad((x) => { x.minutes = 'all'; }), null);
+  assert.strictEqual(bad((x) => { x.id = '../../x'; }), null);
+  assert.strictEqual(KT.checkPaper(null, kit4), null); assert.strictEqual(KT.checkPaper([], kit4), null);
+  const ans = {}; p.questions.forEach((q, i) => { if (i < 60) ans[i] = q.a; else if (i < 100) ans[i] = (q.a + 1) % 4; });
+  ans[149] = 7;                                                                               // a broken saved answer counts as blank
+  const sc = KT.scoreTest(p, ans);
+  assert.deepStrictEqual([sc.right, sc.wrong, sc.left, sc.n], [60, 40, 50, 150]);
+  assert.strictEqual(sc.bySec.reduce((a, b) => a + b.n, 0), 150);
+});
+

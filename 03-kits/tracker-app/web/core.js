@@ -42,6 +42,17 @@
     copy.topics = mine;
     return copy;
   }
+  // A line that was later broken into sub-topics keeps the student's work: its saved record is copied to each sub-topic
+  // that has none of its own (kit.moved = {old id: [new ids]}, written by build.py).
+  function moveOld(t, kit) {
+    var mv = kit.moved && typeof kit.moved === 'object' ? kit.moved : {}, out = Object.assign({}, t);
+    Object.keys(mv).forEach(function (old) {
+      if (!Object.prototype.hasOwnProperty.call(t, old) || !Array.isArray(mv[old])) return;
+      mv[old].forEach(function (n) { if (!Object.prototype.hasOwnProperty.call(out, n)) out[n] = JSON.parse(JSON.stringify(t[old])); });
+      delete out[old];
+    });
+    return out;
+  }
   function topicState(state, id) { return state.topics[id] || { s: 0, d: '', r: 0, rd: '' }; }
   function markActive(state, today) { if (state.days.indexOf(today) < 0) state.days.push(today); }
 
@@ -300,6 +311,46 @@
       got: got, total: total, tried: tried == null ? 0 : tried, right: right == null ? 0 : right, p: paperIndex(f.paper, kit) } };
   }
 
+  // Practice paper (a timed test the student takes inside the app). The file comes over the network, so it is
+  // hostile until checked: a wrong shape anywhere and the whole paper is refused; strings are cut to a safe length.
+  var TXT = 1200;
+  function bi(x, max) {
+    if (!x || typeof x !== 'object' || typeof x.en !== 'string' || !x.en.trim()) return null;
+    return { en: x.en.slice(0, max || TXT), te: typeof x.te === 'string' ? x.te.slice(0, max || TXT) : '' };
+  }
+  function checkPaper(raw, kit) {
+    if (!raw || typeof raw !== 'object' || raw.v !== 1 || raw.exam !== kit.id || typeof raw.id !== 'string' || !/^[a-z0-9-]{1,20}$/.test(raw.id)) return null;
+    var mins = raw.minutes, secs = Array.isArray(raw.sections) ? raw.sections.map(function (x) { return bi(x, 120); }) : null;
+    var pas = Array.isArray(raw.passages) ? raw.passages.map(function (x) { return bi(x, 4000); }) : [];
+    if (typeof mins !== 'number' || mins < 1 || mins > 600 || mins % 1 || !secs || !secs.length || secs.length > 20 || secs.indexOf(null) >= 0 || pas.indexOf(null) >= 0 || pas.length > 40) return null;
+    if (!Array.isArray(raw.questions) || !raw.questions.length || raw.questions.length > 300) return null;
+    var qs = [];
+    for (var i = 0; i < raw.questions.length; i++) {
+      var q = raw.questions[i], o = q && Array.isArray(q.o) && q.o.length === 4 ? q.o.map(function (x) { return bi(x, 400); }) : null;
+      if (!q || !o || o.indexOf(null) >= 0 || [0, 1, 2, 3].indexOf(q.a) < 0 || typeof q.s !== 'number' || !secs[q.s]) return null;
+      var qq = bi(q.q), e = bi(q.e); if (!qq || !e) return null;
+      if (q.p != null && (typeof q.p !== 'number' || !pas[q.p])) return null;
+      var l = null;
+      if (q.l != null) {
+        if (!Array.isArray(q.l.en) || q.l.en.length > 8 || q.l.en.some(function (x) { return typeof x !== 'string'; })) return null;
+        l = { en: q.l.en.map(function (x) { return x.slice(0, 400); }), te: Array.isArray(q.l.te) && q.l.te.length === q.l.en.length ? q.l.te.map(function (x) { return String(x).slice(0, 400); }) : [] };
+      }
+      qs.push({ n: i + 1, s: q.s, q: qq, o: o, a: q.a, e: e, p: q.p == null ? null : q.p, l: l });
+    }
+    return { id: raw.id, paper: typeof raw.paper === 'number' && raw.paper >= 0 && raw.paper % 1 === 0 ? raw.paper : -1, minutes: mins,
+      title: bi(raw.title, 120) || { en: 'Practice paper', te: '' }, note: bi(raw.note, 600), sections: secs, passages: pas, questions: qs };
+  }
+  // Score: one mark a right answer, nothing taken off (the official notification states no minus marks).
+  function scoreTest(paper, ans) {
+    var out = { right: 0, wrong: 0, left: 0, n: paper.questions.length, bySec: paper.sections.map(function () { return { right: 0, n: 0 }; }) };
+    paper.questions.forEach(function (q, i) {
+      var a = ans && Object.prototype.hasOwnProperty.call(ans, i) ? ans[i] : null, b = out.bySec[q.s];
+      b.n++;
+      if (a === null || [0, 1, 2, 3].indexOf(a) < 0) out.left++; else if (a === q.a) { out.right++; b.right++; } else out.wrong++;
+    });
+    return out;
+  }
+
   // Live updates. The host serves a small live.json per exam (dates + the build's fingerprints). Everything in it is
   // hostile until checked: wrong shape, a non-https link or one odd row and the whole file is refused; unknown keys are dropped.
   var REV = /^[a-f0-9]{6,40}$/;
@@ -347,6 +398,7 @@
     out.remind = typeof raw.remind === 'string' && TIME.test(raw.remind) ? raw.remind : '07:00';
     out.skip = checkSkip(raw.skip, kit); out.skipSub = checkSkip(raw.skipSub, kit, true); out.picked = raw.picked === true;
     var t = raw.topics && typeof raw.topics === 'object' && !Array.isArray(raw.topics) ? raw.topics : {};
+    t = moveOld(t, kit);
     Object.keys(t).forEach(function (k) {
       if (!Object.prototype.hasOwnProperty.call(ids, k)) return;
       var x = t[k]; if (!x || typeof x !== 'object') return;
@@ -452,7 +504,7 @@
   }
 
   var KT = { MISTAKE_GAPS: MISTAKE_GAPS, MAX_MISTAKES: MAX_MISTAKES, checkMistake: checkMistake, addMistake: addMistake, mistakesDue: mistakesDue, mistakeCauses: mistakeCauses, retryMistake: retryMistake, mistakeCount: mistakeCount, weakestPaper: weakestPaper, STATUS: STATUS, REV_PER_DAY: REV_PER_DAY, MAX_IMPORT: MAX_IMPORT, iso: iso, isIso: isIso, addDays: addDays, daysBetween: daysBetween, fresh: fresh,
-    topicState: topicState, countdown: countdown, perDay: perDay, plan: plan, study: study, checkLive: checkLive, liveNews: liveNews, dayRoles: dayRoles, checkSkip: checkSkip, scope: scope, revCap: revCap, isOpen: isOpen, DEPTH_MAX: DEPTH_MAX, revisionsDue: revisionsDue, today: today, learn: learn, revise: revise,
+    topicState: topicState, countdown: countdown, perDay: perDay, plan: plan, study: study, moveOld: moveOld, checkPaper: checkPaper, scoreTest: scoreTest, checkLive: checkLive, liveNews: liveNews, dayRoles: dayRoles, checkSkip: checkSkip, scope: scope, revCap: revCap, isOpen: isOpen, DEPTH_MAX: DEPTH_MAX, revisionsDue: revisionsDue, today: today, learn: learn, revise: revise,
     undo: undo, setStatus: setStatus, streak: streak, subjects: subjects, mockRows: mockRows, checkMock: checkMock,
     importState: importState, exportState: exportState,
     TIMER_MIN: TIMER_MIN, timerLeft: timerLeft, logMinutes: logMinutes, stopTimer: stopTimer,

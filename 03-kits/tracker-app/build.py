@@ -32,6 +32,7 @@ HTTPS = re.compile(r"^https://[a-z0-9.-]+\.[a-z]{2,}(/\S*)?$", re.I)
 ISO = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 EXAM = re.compile(r"\bexam|\bcbt\b|\bprelims?\b|\bmains\b|\bpaper\b|\btest\b|\btier\b", re.I)
 NOT_EXAM = re.compile(r"^\W*(admit|hall ticket|answer key|key|result|apply|application|online application|notification|last date|registration|fee)", re.I)
+MOCKS = HERE.parent / "exam-kits" / "mocks"
 SHELL = ["index.html", "404.html", "app.css", "core.js", "app.js", "labels.json", "sw.js", "icon.svg"]
 
 
@@ -128,7 +129,19 @@ def from_json(e):
     lost = set(te) - {t for _, s in secs for t in s["topics"]}
     if lost:
         raise SystemExit(f"{e['id']}: topics_te for lines that do not exist: {sorted(lost)[:3]}")
-    topics = [{"sub": i, "en": t, "te": str(te.get(t, ""))} for i, (_, s) in enumerate(secs) for t in s["topics"]]
+    det = e.get("topics_detail") or {}                            # optional study sub-topics for an official line (EN + TE)
+    lost = set(det) - {t for _, s in secs for t in s["topics"]}
+    if lost:
+        raise SystemExit(f"{e['id']}: topics_detail for lines that do not exist: {sorted(lost)[:3]}")
+    topics = []
+    for i, (_, s) in enumerate(secs):
+        for t in s["topics"]:
+            rows = [x for x in det.get(t, []) if str(x.get("en", "")).strip()]
+            if not rows:
+                topics.append({"sub": i, "en": t, "te": str(te.get(t, ""))})
+                continue
+            for pi, x in enumerate(rows, 1):                        # each sub-topic is one portion of the official line
+                topics.append({"sub": i, "en": str(x["en"]), "te": str(x.get("te", "")), "line": t, "line_te": str(te.get(t, "")), "pi": pi, "pn": len(rows)})
     return subjects, topics
 
 
@@ -270,12 +283,22 @@ PICK = {"ts-dsc-sa", "tg-tet", "ctet", "ap-tet", "ssc-cgl"}
 
 def kit_json(k):
     mem = memory(k["id"])
-    lost = set(mem) - {t["en"] for t in k["topics"]}
+    lost = set(mem) - {t.get("line", t["en"]) for t in k["topics"]}
     if lost:
         raise SystemExit(f"{k['id']}: memory notes for topics that do not exist: {sorted(lost)[:3]}")
-    ids, topics = set(), []
+    ids, topics, moved = set(), [], {}
     for t in k["topics"]:
         sub = k["subjects"][t["sub"]]["en"]
+        if t.get("line"):                                            # a sub-topic of an official line (topics_detail)
+            i = tid(sub, f"{t['line']}#{t['pi']}")
+            if i in ids:
+                raise SystemExit(f"{k['id']}: duplicate topic '{t['line']}#{t['pi']}'")
+            ids.add(i); moved.setdefault(tid(sub, t["line"]), []).append(i)   # a tick saved on the whole line moves to its sub-topics
+            row = {"id": i, "n": len(topics) + 1, "sub": t["sub"], "en": t["en"], "part": [t["pi"], t["pn"]], "head": t["line"]}
+            if t["line_te"]:
+                row["head_te"] = t["line_te"]
+            topics.append({**row, **({"te": t["te"]} if t["te"] else {}), **({"mem": mem[t["line"]]} if t["line"] in mem else {})})
+            continue
         parts = [t["en"]] if t["te"] else split_parts(t["en"])        # a line with Telugu text stays whole; a note goes on every portion
         for pi, part in enumerate(parts, 1):
             i = tid(sub, t["en"] if len(parts) == 1 else f"{t['en']}#{pi}")
@@ -292,7 +315,7 @@ def kit_json(k):
             "papers": k.get("papers", []), "res": k.get("res", {"papers": [], "channels": [], "read": []}), "guide": k.get("guide", []),
             "guide_checked": k.get("guide_checked", ""), "pattern": k.get("pattern", ""), "target": k.get("target", 0),
             "x": exam_flags(k.get("pattern", "") if official_checked(k["id"]) else ""),
-            "pick": k["id"] in PICK and len(k.get("papers", [])) > 1}
+            "pick": k["id"] in PICK and len(k.get("papers", [])) > 1, **({"moved": moved} if moved else {})}
 
 
 def manifest(k):
@@ -314,6 +337,16 @@ def build_one(k, out):
     page = (o / "index.html").read_text(encoding="utf-8").replace("{{SHORT}}", html.escape(k["short"]))
     (o / "index.html").write_text(page, encoding="utf-8")
     kit = kit_json(k)
+    tests = []                                                         # practice papers made for this exam (exam-kits/mocks/<id>-*.json)
+    for f in sorted(MOCKS.glob(f"{k['id']}-*.json")):
+        pp = json.loads(f.read_text(encoding="utf-8"))
+        if pp.get("exam") != k["id"] or not pp.get("questions"):
+            raise SystemExit(f"{f.name}: not a practice paper for {k['id']}")
+        name = f"test-{pp['id']}.json"
+        (o / name).write_text(json.dumps(pp, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        tests.append({"id": pp["id"], "file": name, "n": len(pp["questions"]), "minutes": pp["minutes"], "title": pp["title"]})
+    if tests:
+        kit["tests"] = tests
     # Fingerprints for live updates: rev = everything the student sees, trev = the topic list (a change there needs a refresh).
     kit["trev"] = hashlib.sha1(json.dumps([[t["id"], t["en"], t.get("te", "")] for t in kit["topics"]], ensure_ascii=False).encode()).hexdigest()[:10]
     kit["rev"] = hashlib.sha1(json.dumps(kit, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:10]
@@ -326,7 +359,7 @@ def build_one(k, out):
     man = json.loads(MANUAL.read_text(encoding="utf-8"))   # A369 "How to use" screen: the manual's app sections, offline
     (o / "manual.json").write_text(json.dumps(manual_json(man, contact()), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     hsh = hashlib.sha1(b"".join(p.read_bytes() for p in sorted(o.rglob("*")) if p.is_file() and p.name not in ("sw.js", "live.json"))).hexdigest()[:12]
-    sw = o / "sw.js"; sw.write_text(sw.read_text(encoding="utf-8").replace("__VERSION__", hsh), encoding="utf-8")
+    sw = o / "sw.js"; sw.write_text(sw.read_text(encoding="utf-8").replace("__VERSION__", hsh).replace("/*TESTS*/", "".join(f"'{x['file']}', " for x in tests)), encoding="utf-8")
     return o
 
 

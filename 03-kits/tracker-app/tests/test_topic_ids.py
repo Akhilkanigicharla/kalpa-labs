@@ -16,7 +16,12 @@ import build  # noqa: E402
 
 
 def current():
-    return {k["id"]: [t["id"] for t in build.kit_json(k)["topics"]] for k in build.exams()}
+    """Ids each kit still serves. An id listed in kit["moved"] counts too: core.js moves its saved work to the new ids."""
+    out = {}
+    for k in build.exams():
+        kj = build.kit_json(k)
+        out[k["id"]] = [t["id"] for t in kj["topics"]] + list(kj.get("moved", {}))
+    return out
 
 
 def missing(frozen, now):

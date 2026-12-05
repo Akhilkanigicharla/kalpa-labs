@@ -104,6 +104,9 @@ def test_long_official_lines_become_day_size_parts_and_no_character_is_lost():
         kit = build.kit_json(e); rows = iter(kit["topics"])
         assert [t["n"] for t in kit["topics"]] == list(range(1, len(kit["topics"]) + 1)) and len({t["id"] for t in kit["topics"]}) == len(kit["topics"])
         for t in e["topics"]:
+            if t.get("line"):                                                          # a written sub-topic (topics_detail): one topic, under its official line
+                row = next(rows); assert row["en"] == t["en"] and row["head"] == t["line"] and row["part"] == [t["pi"], t["pn"]]
+                continue
             parts = build.split_parts(t["en"])
             assert "".join(parts) == t["en"], (e["id"], t["en"][:60])                 # nothing lost, added or reordered
             if len(t["en"]) <= build.PART_MAX:
@@ -1209,7 +1212,7 @@ def test_tgpsc_group1_and_group4_are_complete(site, browser):
         assert all(t.get("mem", {}).get("en") and t["mem"].get("te") for t in kit["topics"]), k
         assert len(kit["guide"]) >= 5 and len(kit["res"]["channels"]) == 5 and len(kit["res"]["read"]) >= 5, k
     g1, g4 = kits["tgpsc-group-1"], kits["tgpsc-group-4"]
-    assert len(g1["topics"]) == 232 and len(g4["topics"]) == 16 and all(t.get("te") for t in g4["topics"]) and g1["target"] == g4["target"] == 0
+    assert len(g1["topics"]) == 232 and len(g4["topics"]) == 90 and all(t.get("te") and t.get("head_te") for t in g4["topics"]) and g1["target"] == g4["target"] == 0
     ctx, pg = phone(browser); pg.goto(url + "tgpsc-group-4/")                 # Telugu first
     for _ in range(4):
         pg.locator(".welcome .btn.primary").click()
@@ -1224,4 +1227,39 @@ def test_tgpsc_group1_and_group4_are_complete(site, browser):
         for fact in facts:
             expect(pg.locator("main")).to_contain_text(fact)
         no_sideways(pg); assert not pg.errors; ctx.close()
+
+
+def test_practice_paper_group4(site, browser):
+    """6 Dec 2026: TGPSC Group 4 has a 150-question practice paper. Start, answer, leave, come back, submit, see the
+    score per topic and the right answers with reasons; the score lands in the mock test list. Light and dark, 390 px."""
+    out, url = site
+    kit = json.loads((out / "tgpsc-group-4" / "kit.json").read_text(encoding="utf-8"))
+    assert kit["tests"] == [{"id": "p2-1", "file": "test-p2-1.json", "n": 150, "minutes": 150, "title": kit["tests"][0]["title"]}]
+    assert "'test-p2-1.json'" in (out / "tgpsc-group-4" / "sw.js").read_text(encoding="utf-8")   # kept for offline use
+    assert "tests" not in json.loads((out / "tgpsc-group-2" / "kit.json").read_text(encoding="utf-8"))
+    for scheme in ("light", "dark"):
+        ctx, pg = phone(browser, scheme); start_en(pg, url, "tgpsc-group-4")
+        pg.get_by_role("button", name="Mock tests").click()
+        pg.get_by_role("button", name="Start the paper").click()
+        expect(pg.locator(".topt")).to_have_count(4); expect(pg.locator(".tclock")).to_have_text("150:00")
+        pg.locator(".topt").nth(0).click(); expect(pg.locator(".topt").nth(0)).to_have_attribute("aria-checked", "true")
+        pg.get_by_role("button", name="Next").click(); expect(pg.locator(".tq")).not_to_have_text("")
+        pg.get_by_role("button", name="All questions").click(); expect(pg.locator(".tcell")).to_have_count(150)
+        pg.locator(".tcell").nth(60).click(); expect(pg.locator(".tpass")).to_be_visible()         # comprehension shows its passage
+        pg.locator(".topt").nth(2).click()
+        pg.get_by_role("button", name="Save and leave").click()
+        expect(pg.get_by_role("button", name=re.compile(r"Continue \(2 answered\)"))).to_be_visible()
+        pg.reload(); pg.get_by_role("button", name=re.compile("Continue")).click()
+        expect(pg.locator(".topt[aria-checked=true]")).to_have_count(1)                          # back on question 61, answer kept
+        pg.get_by_role("button", name="Submit").click(); pg.locator("#dlg .btn.primary").click()
+        expect(pg.locator(".tres")).to_contain_text("/ 150")
+        expect(pg.locator(".trow")).to_have_count(5)
+        expect(pg.locator(".trev").first).to_contain_text("Why")
+        pg.get_by_role("button", name="All", exact=True).click(); expect(pg.locator(".trev")).to_have_count(150)
+        no_sideways(pg)
+        small = pg.evaluate("""() => [...document.querySelectorAll('button,summary')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.height < 43.5 || r.width < 43.5); }).length""")
+        assert small == 0
+        pg.get_by_role("button", name="Back to mock tests").click()
+        expect(pg.locator(".mock")).to_have_count(1)
+        assert not pg.errors; ctx.close()
 

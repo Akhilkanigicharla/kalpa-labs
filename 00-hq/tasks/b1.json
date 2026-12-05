@@ -739,12 +739,11 @@
   "details": "For the BotBhai real-estate owner messages in core/realestate.js, translate each fixed phrase into Telugu script, Hindi script, Tenglish and Hinglish, keeping emoji, numbers and listing names unchanged: \"Today's numbers\", 'New buyers today', '7 days', 'today', 'in 7 days', 'other listings', 'First reply', 'middle', 'within 60 sec', 'slowest', 'buyer still waiting for a first reply', 'Site visits booked today', 'for today', 'Last 7 days', 'came', 'no-show', 'show-up', 'target', 'Good morning! Site visits today', 'No site visits today', 'confirmed', 'not confirmed yet', 'Hot buyers with no visit booked'. One row per phrase: English | Telugu | Hindi | Tenglish | Hinglish. Plain words a Hyderabad property agent uses, no formal Sanskrit-heavy terms.",
   "min_items": 23,
   "tries": 2,
-  "status": "todo",
+  "status": "review",
   "priority": "P2",
   "created": "2026-12-04T07:00:00Z",
-  "updated": "2026-12-05T09:44:41Z",
-  "output": "00-hq/knowledge/K217.md",
-  "vigil_notes": "FIX: incomplete, 22 of 23 required items. Write all 23, numbered 1 to 23."
+  "updated": "2026-12-05T10:01:41Z",
+  "output": "00-hq/knowledge/K217.md"
  },
  {
   "id": "K218",
@@ -756,11 +755,11 @@
   ],
   "details": "For the BotBhai Social Team YouTube uploader: list today's facts with the official URL for each: (1) daily quota units per project and the unit cost of videos.insert, thumbnails.set, captions.insert; (2) whether uploads from unverified API projects are locked to private and what the audit form requires; (3) Shorts rules (max length, aspect ratio, how YouTube decides a Short); (4) title/description/tags length limits; (5) chapters format in descriptions (first at 0:00, minimum count and length); (6) Studio audience-retention CSV export columns. Mark anything not on a google.com/youtube.com page as 'unverified'.",
   "min_items": 6,
-  "tries": 2,
-  "status": "todo",
+  "tries": 3,
+  "status": "rejected",
   "priority": "P2",
   "created": "2026-12-04T07:00:00Z",
-  "updated": "2026-12-05T09:46:00Z",
+  "updated": "2026-12-05T10:02:30Z",
   "output": "00-hq/knowledge/K218.md",
   "vigil_notes": "FIX: incomplete, 0 of 6 required items. Write all 6, numbered 1 to 6."
  },

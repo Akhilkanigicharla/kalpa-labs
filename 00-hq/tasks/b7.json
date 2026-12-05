@@ -372,6 +372,9 @@
   "context_chars": 8000,
   "owner": "Trading",
   "title": "A181 prep: free and legal sources of several years of NSE intraday bars",
-  "details": "Find sources of NSE stock/index intraday bars (5-minute to 1-hour) covering at least 3 years that are free (no card, no trial credit) and whose terms allow personal research use. For each: name | URL | bar size | years covered | free limits | terms quote allowing or forbidding download | second source confirming. Exclude scraping of NSE website pages. Write 'unverified' where a fact has only one source."
+  "details": "Find sources of NSE stock/index intraday bars (5-minute to 1-hour) covering at least 3 years that are free (no card, no trial credit) and whose terms allow personal research use. For each: name | URL | bar size | years covered | free limits | terms quote allowing or forbidding download | second source confirming. Exclude scraping of NSE website pages. Write 'unverified' where a fact has only one source.",
+  "updated": "2026-12-05T11:39:24Z",
+  "tries": 1,
+  "vigil_notes": "FIX:\n*   Mark specific years (e.g., 2015-2020, 2018-2023) as UNVERIFIED; repo files are empty, so these dates are invented.\n*   Mark specific free limits (e.g., \"1000 rows\", \"Unlimited\") as UNVERIFIED; these are invented facts not in the repo.\n*   Mark specific bar sizes (e.g., \"5 min\", \"15 min\") as UNVERIFIED; these are invented facts not in the repo.\n*   Remove specific URLs; they are not in the repo files and constitute invented facts.\n*   Mark \"Second source confirming\" entries as UNVERIFIED; no such sources exist in the provided repo files."
  }
 ]

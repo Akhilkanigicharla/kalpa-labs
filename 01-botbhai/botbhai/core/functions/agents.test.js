@@ -113,5 +113,29 @@ const sign = (b) => "sha256=" + crypto.createHmac("sha256", "appsecret").update(
   const quiet = await require("./morning.js").handler({ queryStringParameters: { date: "2027-03-01" } });
   assert.strictEqual(quiet.body, "morning lists sent 0", "empty day sends nothing");
   console.log("  ✓ A101: 9 PM real-estate numbers (buyers per listing, reply speed, visits) + 7 AM site-visit list");
+  // A287: Monday report carries the WhatsApp cost; the 1st brings last month's ROI (fixed dates, IST)
+  store.wa_charges.push(
+    ...Array.from({ length: 10 }, (_, i) => ({ wamid: "w.m" + i, client_id: "sa1", category: "marketing", billable: true, at: "2026-11-20T06:00:00.000Z" })),
+    ...Array.from({ length: 4 }, (_, i) => ({ wamid: "w.u" + i, client_id: "sa1", category: "utility", billable: true, at: "2026-12-03T06:00:00.000Z" })),
+    { wamid: "w.s0", client_id: "sa1", category: "service", billable: false, at: "2026-12-03T06:00:00.000Z" },
+    { wamid: "w.x0", client_id: "gy1", category: "marketing", billable: true, at: "2026-11-20T06:00:00.000Z" });
+  store.bookings.push({ id: "bk1", client_id: "sa1", service: "Haircut (men)", status: "completed", date_iso: "2026-11-12", slot: "11:00 AM" },
+    { id: "bk2", client_id: "sa1", service: "Haircut (men)", status: "cancelled", date_iso: "2026-11-13", slot: "11:00 AM" },
+    { id: "bk3", client_id: "sa1", service: "Haircut (men)", status: "completed", date_iso: "2026-12-01", slot: "11:00 AM" });
+  const { _ownerReports } = require("./adsbot.js");
+  const toSalon = () => graph.sent.filter((m) => m.to === "919000000003" && m.text).map((m) => m.text.body);
+  let b287 = toSalon().length;
+  await _ownerReports(Date.parse("2026-12-04T03:30:00Z")); // Friday 4 Dec: nothing
+  assert.strictEqual(toSalon().length, b287);
+  await _ownerReports(Date.parse("2026-12-01T03:30:00Z")); // Tuesday 1 Dec 09:00 IST: November ROI only
+  const roi = toSalon().slice(b287); b287 = toSalon().length;
+  assert.strictEqual(roi.length, 1, JSON.stringify(roi));
+  // hand count: 1 counted booking × ₹250; cost 10 × 0.8631 = ₹8.63 (gym's row and December rows excluded); ROI ≈ 29
+  assert.match(roi[0], /Glow Studio — November 2026/); assert.match(roi[0], /Bookings: 1\n/); assert.match(roi[0], /Revenue estimate: ₹250 /);
+  assert.match(roi[0], /WhatsApp cost: ₹8\.63 before GST/); assert.match(roi[0], /about ₹29 of bookings/);
+  await _ownerReports(Date.parse("2026-12-07T03:30:00Z")); // Monday 7 Dec: weekly summary + cost of 30 Nov–7 Dec
+  const wk = toSalon().slice(b287);
+  assert.strictEqual(wk.length, 1); assert.match(wk[0], /last 7 days/); assert.match(wk[0], /💬 WhatsApp cost, last 7 days: ₹0\.46 before GST \(paid: utility 4; 1 free\)/);
+  console.log("  ✓ A287: Monday report shows WhatsApp cost, 1st of month sends ROI (bookings, revenue, cost)");
   console.log("\nagent tests passed");
 })().catch((e) => { console.error(e); process.exit(1); });

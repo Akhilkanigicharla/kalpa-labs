@@ -24,6 +24,7 @@ const { BotBhai } = require("../../setups/index.js");
 const L = require("./_lib.js");
 const AI = require("../aiask.js");
 const Flow = require("../flowform.js"); // A285 WhatsApp Flows booking form
+const Cost = require("../costmeter.js"); // A287 WhatsApp message cost meter
 const { parseDayClose } = require("../automations.js");
 const { humanize, detectLanguage, typingDelayMs, mirrorLanguage } = require("../humanize.js");
 const sleep = (ms) => new Promise((r) => setTimeout(r, process.env.NO_DELAY ? 0 : ms));
@@ -168,6 +169,13 @@ exports.handler = async (event) => {
         if (!client) { console.warn("no client for", pnid); continue; }
         await handleMessage(client, v, msg);
       } catch (err) { console.error(err); await L.opsAlert("whatsapp", err); }
+    }
+    if ((v.statuses || []).length) { // A287 cost meter: Meta's pricing object per delivered message
+      try {
+        const [client] = await L.db(`clients?phone_number_id=eq.${L.enc(pnid)}&select=id&limit=1`);
+        const rows = client ? v.statuses.slice(0, 100).map((s) => Cost.chargeFromStatus(s, client.id)).filter(Boolean) : [];
+        if (rows.length) await L.db("wa_charges?on_conflict=wamid", { method: "POST", prefer: "resolution=ignore-duplicates,return=minimal", body: rows });
+      } catch (err) { console.error("wa_charges", err.message); } // a missed cost row must never break the webhook
     }
   }
   return L.json(200, { ok: true }); // always 200 fast, or Meta retries

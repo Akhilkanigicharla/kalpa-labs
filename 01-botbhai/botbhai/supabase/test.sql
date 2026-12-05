@@ -37,6 +37,12 @@ begin
   insert into messages (client_id, contact, direction, body, author) values (c, '919812345678', 'out', 'AI-chosen reply', 'ai'); -- A87
   begin insert into messages (client_id, contact, direction, body, author) values (c, '919812345678', 'out', 'hi', 'robot'); raise exception 'bad author accepted';
   exception when check_violation then null; end;
+  -- A287: cost meter rows, one per Meta message id
+  insert into wa_charges (wamid, client_id, category, type, billable) values ('wamid.T1', c, 'marketing', 'regular', true);
+  insert into wa_charges (wamid, client_id, category, billable) values ('wamid.T1', c, 'marketing', true) on conflict (wamid) do nothing;
+  select count(*) = 1 into ok from wa_charges where wamid = 'wamid.T1'; if not ok then raise exception 'wa_charges dedupe'; end if;
+  begin insert into wa_charges (wamid, client_id, category) values ('wamid.T2', c, 'spam'); raise exception 'bad category accepted';
+  exception when check_violation then null; end;
 
   -- lock-down: every table has RLS, no policies, and the browser roles can't call the server functions
   select string_agg(relname, ', ') into n from pg_class where relnamespace = 'public'::regnamespace and relkind = 'r' and not relrowsecurity;

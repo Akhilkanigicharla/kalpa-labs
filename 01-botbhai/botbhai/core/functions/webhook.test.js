@@ -152,5 +152,20 @@ const inbound = (msg, from = "919812345678") => {
   assert.strictEqual(sent.list.filter((m, i) => i >= kidN && m.to === KID).length, 0);
   assert.ok(!store.messages.some((m) => m.contact === KID) && !store.leads.some((l) => l.contact === KID));
   console.log("  ✓ A351 under-18 visitor: parent reply, data deleted, bot stays quiet");
+  // A287: delivery webhooks feed the cost meter (one row per message id, no phone number, junk ignored)
+  const statusHook = (statuses, pnid = "PNID") => { const body = JSON.stringify({ entry: [{ changes: [{ value: { metadata: { phone_number_id: pnid }, statuses } }] }] });
+    return handler({ httpMethod: "POST", headers: { "x-hub-signature-256": sign(body) }, body }); };
+  const pr = { billable: true, pricing_model: "PMP", type: "regular", category: "utility" };
+  const sres = await statusHook([{ id: "wamid.S1", status: "sent", timestamp: "1795000000", recipient_id: "919812345678", pricing: pr },
+    { id: "wamid.S1", status: "delivered", timestamp: "1795000001", recipient_id: "919812345678", pricing: pr },
+    { id: "wamid.S1", status: "read", timestamp: "1795000009", recipient_id: "919812345678", pricing: pr },
+    { id: "wamid.S2", status: "delivered", timestamp: "1795000002", pricing: { billable: false, type: "free_customer_service", category: "service", subtype: "free_tier" } },
+    { id: "wamid.S3", status: "failed", timestamp: "1795000003" }, "junk", null]);
+  assert.strictEqual(sres.statusCode, 200);
+  assert.deepStrictEqual(store.wa_charges.map((r) => [r.wamid, r.category, r.billable]), [["wamid.S1", "utility", true], ["wamid.S2", "service", false]]);
+  assert.ok(!JSON.stringify(store.wa_charges).includes("919812345678"), "no phone number stored");
+  assert.strictEqual((await statusHook([{ id: "wamid.S9", status: "delivered", pricing: pr }], "UNKNOWN")).statusCode, 200);
+  assert.strictEqual(store.wa_charges.length, 2, "unknown number: nothing stored, still 200");
+  console.log("  ✓ A287 delivery pricing recorded once per message for the cost meter");
   console.log("\nwebhook tests passed");
 })().catch((e) => { console.error(e); process.exit(1); });

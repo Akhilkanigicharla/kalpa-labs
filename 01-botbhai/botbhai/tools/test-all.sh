@@ -10,6 +10,7 @@ node core/regression.test.js
 node core/smartfill.test.js
 node core/slotadvice.test.js
 node core/receipt.test.js
+node core/costmeter.test.js  # A287 message cost meter + ROI
 python3 tools/test_receipt_ui.py
 node core/bridal.test.js
 node core/automations.test.js

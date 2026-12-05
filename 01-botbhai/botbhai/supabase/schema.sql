@@ -295,6 +295,17 @@ revoke execute on function rotate_dashboard_token(uuid) from public, anon, authe
 revoke execute on function audit_clients() from public, anon, authenticated;
 revoke execute on function audit_invoices() from public, anon, authenticated;
 
+-- A287 message cost meter: Meta's pricing object from each delivery webhook. No phone number, no text.
+create table if not exists wa_charges (
+  wamid text primary key,                         -- Meta message id; delivered + read arrive for one message, kept once
+  client_id uuid references clients(id) on delete cascade,
+  category text not null check (category in ('marketing','utility','authentication','service','other')),
+  type text not null default '',                  -- regular | free_customer_service | free_entry_point
+  billable boolean not null default false,
+  at timestamptz not null default now()
+);
+create index if not exists wa_charges_client_at on wa_charges (client_id, at);
+
 -- Lock everything down: no public access. The anon key can read nothing.
 alter table clients  enable row level security;
 alter table sessions enable row level security;
@@ -309,9 +320,11 @@ alter table rate_hits enable row level security;
 alter table invoice_counters enable row level security;
 alter table invoices enable row level security;
 alter table audit_log enable row level security;
+alter table wa_charges enable row level security;
 revoke all on audit_log from anon, authenticated;
 -- housekeeping (daily): delete from rate_hits where at < now() - interval '1 day';
 -- housekeeping (monthly): delete from processed where at < now() - interval '30 days';
+-- housekeeping (monthly): delete from wa_charges where at < now() - interval '13 months';
 
 -- Data retention (DPDP Act 2023: keep only what you need). Run monthly, or schedule with pg_cron:
 -- delete from messages where created_at < now() - interval '180 days';

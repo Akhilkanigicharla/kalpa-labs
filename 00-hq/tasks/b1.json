@@ -705,10 +705,11 @@
   "details": "For roadmap item A287 (message cost meter in rupees): from Meta's own WhatsApp Business pricing page and rate card (developers.facebook.com/docs/whatsapp/pricing) plus one second source, list for India: price per delivered message for marketing, utility and authentication templates, whether service (customer-initiated) replies are free, whether utility templates inside an open customer service window are free, the currency Meta bills in for India, and the date each fact was checked. One row per fact with both source URLs. Write 'unverified' when the two sources disagree.",
   "min_items": 6,
   "tries": 1,
-  "status": "review",
+  "status": "done",
   "priority": "P2",
   "created": "2026-12-04T02:48:00Z",
-  "updated": "2026-12-05T09:00:42Z",
+  "updated": "2026-12-05T22:45:00Z",
+  "note": "Used by A287 after Claude verified it: free-model table came back all UNVERIFIED; Claude read Meta INR list-rates file (India: marketing 0.8631, utility/auth/service 0.115, eff. 1 Oct 2026) + msg91 pricing page on 6 Dec 2026.",
   "output": "00-hq/knowledge/K215.md"
  },
  {
@@ -893,5 +894,41 @@
   "updated": "2026-12-05T22:10:58Z",
   "tries": 2,
   "vigil_notes": "FIX: incomplete, 0 of 4 required items. Write all 4, numbered 1 to 4."
+ },
+ {
+  "id": "K238",
+  "world": "b1",
+  "owner": "Scribe",
+  "title": "A287 follow-up: owner cost + ROI report lines in Telugu, Hindi, Tenglish, Hinglish",
+  "read": [
+   "01-botbhai/botbhai/core/costmeter.js",
+   "01-botbhai/botbhai/core/automations.js"
+  ],
+  "details": "Translate the 5 owner-report lines built by monthlyRoi() and the weekly line from weeklyCostLine() in 01-botbhai/botbhai/core/costmeter.js into Telugu script, Hindi script, Tenglish and Hinglish. Keep {placeholders} for numbers and the business name, keep the ₹ sign and the words \"before GST\" meaning. Plain words a salon or gym owner uses. Output a table: line key | English | Telugu | Hindi | Tenglish | Hinglish.",
+  "min_items": 6,
+  "tries": 0,
+  "status": "todo",
+  "priority": "P2",
+  "created": "2026-12-05T22:45:00Z",
+  "updated": "2026-12-05T22:45:00Z",
+  "output": "00-hq/knowledge/K238.md"
+ },
+ {
+  "id": "K239",
+  "world": "b1",
+  "owner": "Vigil",
+  "title": "A287 check: Meta India WhatsApp rates and the 1 Oct 2026 charging change",
+  "read": [
+   "00-hq/audit/README.md",
+   "01-botbhai/botbhai/core/costmeter.js"
+  ],
+  "details": "Fact-check the RATES block in 01-botbhai/botbhai/core/costmeter.js against Meta pricing (developers.facebook.com/docs/whatsapp/pricing) and one independent source: India INR list rates per category, that service messages are charged after 1,000 free per business number per month since 1 Oct 2026, that utility templates inside the customer service window are charged since 1 Oct 2026, and any INR rate change announced for 1 Jan 2027. One row per fact: fact | value | source 1 | source 2 | verdict (MATCH / DIFFERENT / UNVERIFIED).",
+  "min_items": 5,
+  "tries": 0,
+  "status": "todo",
+  "priority": "P2",
+  "created": "2026-12-05T22:45:00Z",
+  "updated": "2026-12-05T22:45:00Z",
+  "output": "00-hq/knowledge/K239.md"
  }
 ]

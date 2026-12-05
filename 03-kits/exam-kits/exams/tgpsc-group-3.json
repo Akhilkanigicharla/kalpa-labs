@@ -281,11 +281,13 @@
   "official": [
    {
     "title": "Official Group-III notification with scheme & syllabus (TGPSC PDF)",
-    "url": "https://websitenew.tgpsc.gov.in/preview/RElSRUNUUkVDUlVJVE1FTlROT1RJLzI5LTIwMjItR1JPVVAtSUlJLTIwMjIyMDIzMDEyNDE5NDgyOC5wZGY=r95v17a0y2d8i13v"
+    "url": "https://websitenew.tgpsc.gov.in/preview/RElSRUNUUkVDUlVJVE1FTlROT1RJLzI5LTIwMjItR1JPVVAtSUlJLTIwMjIyMDIzMDEyNDE5NDgyOC5wZGY=r95v17a0y2d8i13v",
+    "bot_blocked": "2026-12-05"
    },
    {
     "title": "TGPSC official website (notifications, keys, results)",
-    "url": "https://websitenew.tgpsc.gov.in/"
+    "url": "https://websitenew.tgpsc.gov.in/",
+    "bot_blocked": "2026-12-05"
    }
   ],
   "mocks": [
@@ -294,14 +296,16 @@
     "url": "https://education.sakshi.com/en/tspsc/education-news/download-tspsc-2024-group-3-master-question-papers-and-final-keys-pdfs-173477",
     "kind": "Real past paper",
     "note": "Free. Solve in 2½ h, then mark with the final key.",
-    "title_te": "2024 గ్రూప్ 3 మాస్టర్ ప్రశ్నపత్రాలు I–III, తుది కీతో (సాక్షి ఎడ్యుకేషన్, ఉచితం)"
+    "title_te": "2024 గ్రూప్ 3 మాస్టర్ ప్రశ్నపత్రాలు I–III, తుది కీతో (సాక్షి ఎడ్యుకేషన్, ఉచితం)",
+    "bot_blocked": "2026-12-05"
    },
    {
     "title": "2024 Group 3 question papers with the first key (Sakshi Education, free). Check the final key before you count marks",
     "url": "https://education.sakshi.com/en/tspsc/education-news/download-tgpsc-group-3-question-papers-key-pdfs-167115",
     "kind": "Real past paper",
     "note": "Free.",
-    "title_te": "2024 గ్రూప్ 3 ప్రశ్నపత్రాలు, ప్రాథమిక కీతో (సాక్షి ఎడ్యుకేషన్, ఉచితం). మార్కులు లెక్కించే ముందు తుది కీ చూడండి"
+    "title_te": "2024 గ్రూప్ 3 ప్రశ్నపత్రాలు, ప్రాథమిక కీతో (సాక్షి ఎడ్యుకేషన్, ఉచితం). మార్కులు లెక్కించే ముందు తుది కీ చూడండి",
+    "bot_blocked": "2026-12-05"
    }
   ],
   "channels": [

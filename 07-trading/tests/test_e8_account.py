@@ -65,9 +65,11 @@ def test_e8_brain_preset_keeps_e8_guard_rails_and_is_log_only():
     assert all(b[k] == base[k] for k in rails)
     assert b["inp_DryRun"] == "true" and b["inp_MixTargetR"] == "2.0" and float(b["inp_BrainMin"]) == 0.0
     on = sorted(k for k, v in b.items() if k.startswith("inp_W_") and float(v) > 0)
-    assert on == ["inp_W_DonchH4", "inp_W_FreshLongH12", "inp_W_NewsDrift"] and b["inp_DonchLastEntryHour"] == "15"      # A419: session brain
-    head = (PRESETS / "E8_Pro_10K_brain.set").read_text().splitlines()[:6]
-    assert "LOG-ONLY" in head[0] and "181 passed, 0 failed" in head[3] and "185 of 186" in head[3] and "NOT DONE" in head[4]
+    full = sorted(k for k in on if float(b[k]) == 1.0)
+    assert full == ["inp_W_DonchH4", "inp_W_FreshLongH12", "inp_W_NewsDrift"] and b["inp_DonchLastEntryHour"] == "15"    # A419: session brain at full size
+    assert sorted(set(on) - set(full)) == ["inp_W_DonchH1", "inp_W_DonchM30", "inp_W_PullM15", "inp_W_PullM5"] and b["inp_MixCushionSizing"] == "true"   # A421
+    head = (PRESETS / "E8_Pro_10K_brain.set").read_text().splitlines()[:7]
+    assert "LOG-ONLY" in head[0] and "181 passed, 0 failed" in head[3] and "185 of 186" in head[3] and "NOT DONE" in head[4] and "too small to place" in head[6]
     assert float(b["inp_MixRiskPct"]) == E.RISK_PCT and float(b["inp_DailyLossLimit"]) == E.EA_DAY_LOSS and float(b["inp_DailyProfitCapPct"]) == E.EA_DAY_PROFIT_PCT
 
 

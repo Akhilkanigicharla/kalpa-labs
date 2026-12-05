@@ -66,6 +66,7 @@ input double   inp_W_DonchM30        = 0.0;    // A420: Donchian 20/10 on M30, o
 input double   inp_W_PullM15         = 0.0;    // A420: M15 pullback entry with the H4 trend, exit when the H4 trend ends (A414: +0.112R, wins 1 trade in 8)
 input double   inp_W_PullM5          = 0.0;    // A420: the same on M5 (A414: +0.093R, wins 1 trade in 11, negative at doubled spread)
 input bool     inp_MixStreakSizing   = false;  // A376: 1.5x after a win / 0.75x after a loss (off: not part of the EA-order test)
+input bool     inp_MixCushionSizing  = false;  // A421: risk x (equity - firm loss limit) / (start size - firm loss limit), never above 1: smaller trades the closer the limit
 input double   inp_MixTargetR        = 2.0;    // A387: target of the limit-order strategies in R (2.0 = as tested since A376; 1.0 = more winners, less profit)
 input bool     inp_MixKeepSlow       = false;  // A389: true = 12h+ limit orders rest through rollover/news/spike gates (A376). Off: the live-matched backtests (A386, A388) cancel on every gate, and that tested better
 input double   inp_BrainMin          = 0.0;    // A394: quant brain filter. Above 0 = place a limit order only when the brain's score is at least this (0 = off)
@@ -472,11 +473,21 @@ private:
 
    //--- lot for a stop distance; min lot used only if real risk stays <= 1.5x target, else 0 (skip)
    //    A336 (#3/#4): spread added to the stop distance, minimum stop distance, hard lot cap
+   // A421 cushion sizing (CPPI): 1.0 at or above the start size, 0 at the firm's loss limit, straight line between.
+   double CushionMult()
+   {
+      if(!inp_MixCushionSizing) return 1.0;
+      double room = inp_AccountSize * inp_FirmMaxLossPct / 100.0;
+      if(room <= 0) return 1.0;
+      double left = AccountInfoDouble(ACCOUNT_EQUITY) - (inp_AccountSize - room);
+      return MathMax(0.0, MathMin(1.0, left / room));
+   }
+
    double Lot(int i, double dist, double &risk_usd)
    {
       double eq = AccountInfoDouble(ACCOUNT_EQUITY);
       double mult = !inp_MixStreakSizing ? 1.0 : ((m_s[i].last_r > 0.05) ? 1.5 : ((m_s[i].last_r < -0.05) ? 0.75 : 1.0));
-      risk_usd = eq * inp_MixRiskPct / 100.0 * m_s[i].weight * mult * StageRiskMult();   // A335 + A336 weight
+      risk_usd = eq * inp_MixRiskPct / 100.0 * m_s[i].weight * mult * StageRiskMult() * CushionMult();   // A335 + A336 weight, A421 cushion
       if(risk_usd <= 0) return 0.0;
       double target = risk_usd;
       double vpp = ValuePerPriceLot();

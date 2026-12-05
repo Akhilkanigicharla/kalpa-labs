@@ -31,7 +31,7 @@ def lots(balance: float, dist: float, risk_pct: float = RISK_PCT) -> int:
     return min(n, MAX_LOTS) if n > 0 else (1 if eff <= 1.5 * budget else 0)
 
 
-def replay(t_in, t_out, dist, usd_001, start, risk_pct: float = RISK_PCT, max_days: float = MAX_DAYS, idle_days: float = 0, weight=None) -> dict:
+def replay(t_in, t_out, dist, usd_001, start, risk_pct: float = RISK_PCT, max_days: float = MAX_DAYS, idle_days: float = 0, weight=None, cushion: bool = False) -> dict:
     """One challenge. Times are int64 seconds; trades sorted by t_in. Closed results only (floating loss is not modelled)."""
     bal = SIZE; day = -1; day_open = bal; day_closed = 0.0; open_ = []; taken = 0; end = start + int(max_days * 86400); last_close = start
     i = int(np.searchsorted(t_in, start)); n = len(t_in)
@@ -62,7 +62,10 @@ def replay(t_in, t_out, dist, usd_001, start, risk_pct: float = RISK_PCT, max_da
         if nxt // 86400 != day:
             day = nxt // 86400; day_open = bal; day_closed = 0.0
         if -EA_DAY_LOSS < day_closed < EA_DAY_PROFIT_PCT / 100.0 * day_open:
-            k = lots(bal, dist[i], risk_pct if weight is None else risk_pct * weight[i])       # A414: a strategy may trade at a fraction of the risk
+            r_ = risk_pct if weight is None else risk_pct * weight[i]                          # A414: a strategy may trade at a fraction of the risk
+            if cushion:                                                                        # A421: risk shrinks with the room left above the loss limit
+                r_ *= min(1.0, max(0.0, (bal - FLOOR) / (SIZE - FLOOR)))
+            k = lots(bal, dist[i], r_)
             if k:
                 heapq.heappush(open_, (int(t_out[i]), k * float(usd_001[i]))); taken += 1
         i += 1

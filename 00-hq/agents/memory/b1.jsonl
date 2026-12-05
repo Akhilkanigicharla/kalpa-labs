@@ -45,3 +45,4 @@
 {"at": "2026-12-05T11:15Z", "task": "K220", "lesson": "Vigil asked: incomplete, 8 of 40 required items. Write all 40, numbered 1 to 40."}
 {"at": "2026-12-05T11:37Z", "task": "K221", "lesson": "Vigil asked: incomplete, 8 of 9 required items. Write all 9, numbered 1 to 9."}
 {"at": "2026-12-05T11:41Z", "task": "K223", "lesson": "Vigil asked: incomplete, 0 of 5 required items. Write all 5, numbered 1 to 5."}
+{"at": "2026-12-05T11:58Z", "task": "K231", "lesson": "Vigil asked: Mark all table rows as UNVERIFIED; no repo files provided to verify A310/A288 status.; Remove specific file paths (e.g., `00-hq/backups/workflow.yml`) as they are not in the provided repo files.; Do not invent specific retention values (e.g., \"30-day\") without verification.; Clarify that \"A310\" and \"A288\" are unverified project identifiers."}

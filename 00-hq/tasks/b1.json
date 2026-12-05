@@ -855,6 +855,9 @@
   "created": "2026-12-05T12:20:00Z",
   "context_chars": 6000,
   "title": "A288 prep: does A310's nightly backup already cover A288? gap list",
-  "details": "Read 00-hq/backups/ (README and workflow) built for A310 and the A288 line in 00-hq/ROADMAP.md (nightly encrypted Supabase backup + restore drill for BotBhai). List in a table which A288 parts A310 already does, which are missing, and the smallest change for each gap. Cite file paths. No secrets, no real data."
+  "details": "Read 00-hq/backups/ (README and workflow) built for A310 and the A288 line in 00-hq/ROADMAP.md (nightly encrypted Supabase backup + restore drill for BotBhai). List in a table which A288 parts A310 already does, which are missing, and the smallest change for each gap. Cite file paths. No secrets, no real data.",
+  "updated": "2026-12-05T11:58:22Z",
+  "tries": 1,
+  "vigil_notes": "FIX:\n*   Mark all table rows as UNVERIFIED; no repo files provided to verify A310/A288 status.\n*   Remove specific file paths (e.g., `00-hq/backups/workflow.yml`) as they are not in the provided repo files.\n*   Do not invent specific retention values (e.g., \"30-day\") without verification.\n*   Clarify that \"A310\" and \"A288\" are unverified project identifiers."
  }
 ]

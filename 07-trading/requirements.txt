@@ -8,5 +8,7 @@ yfinance==1.7.0
 bt==1.4.1          # MIT, portfolio backtests (ADOPT)
 quantstats==0.0.86 # Apache-2.0, tear-sheets (ADOPT)
 pytest==9.1.1
+numba==0.68.1      # BSD-2, speeds up the order-by-order simulators (research/ea_order.py, live_gates.py); tests import it
+scikit-learn==1.9.1 # BSD-3, walk-forward models in research/quant_brain*.py
 # NOT listed on purpose: backtesting.py (AGPL-3.0) and vectorbt (Commons Clause).
 # They were only installed in a throwaway venv for the bake-off; never import them in src/.

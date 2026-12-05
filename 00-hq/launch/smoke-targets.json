@@ -17,5 +17,14 @@
       "tap"
     ],
     "_why": "GitHub Pages cannot send security headers; header gap tracked in A232"
+  },
+  "kits-shop": {
+    "url": "https://kalpalabs.dpdns.org/kits/",
+    "checks": [
+      "page",
+      "headers",
+      "tap"
+    ],
+    "_why": "Kit shop lives under the company site since 5 Dec 2026 (Akhil: go kits shop); buy buttons say 'opens soon' until the Razorpay links are set"
   }
 }

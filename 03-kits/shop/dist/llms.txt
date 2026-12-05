@@ -2,8 +2,8 @@
 
 One-payment, no-expiry exam planners, trackers and date alerts by Kalpa Labs (Hyderabad).
 
-- [TGPSC Group 2 kit](https://kalpa-kits.netlify.app/tgpsc-group2/)
-- [TGPSC Group 3 kit](https://kalpa-kits.netlify.app/tgpsc-group3/)
-- [GATE 2027 CS kit](https://kalpa-kits.netlify.app/gate-2027-cs/)
-- [RRB NTPC kit](https://kalpa-kits.netlify.app/rrb-ntpc/)
-- [SSC CGL kit](https://kalpa-kits.netlify.app/ssc-cgl/)
+- [TGPSC Group 2 kit](https://kalpalabs.dpdns.org/kits/tgpsc-group2/)
+- [TGPSC Group 3 kit](https://kalpalabs.dpdns.org/kits/tgpsc-group3/)
+- [GATE 2027 CS kit](https://kalpalabs.dpdns.org/kits/gate-2027-cs/)
+- [RRB NTPC kit](https://kalpalabs.dpdns.org/kits/rrb-ntpc/)
+- [SSC CGL kit](https://kalpalabs.dpdns.org/kits/ssc-cgl/)

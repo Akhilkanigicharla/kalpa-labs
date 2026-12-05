@@ -124,3 +124,12 @@ def test_only_checked_kits_claim_the_official_syllabus(site):
         html = (out / kid / "index.html").read_text(encoding="utf-8")
         checked = kid in S.CFG.get("official_checked", [])
         assert ("built from the official syllabus" in html) == checked and ("being re-checked against the official notice" in html) == (not checked), kid
+
+
+def test_shop_under_a_sub_path_keeps_its_links_inside_it(tmp_path):
+    out = tmp_path / "kits"; S.build(out, "https://example.org/kits")
+    assert S._pre("https://example.org") == "" and S._pre("https://example.org/kits/") == "/kits"
+    home = (out / "index.html").read_text(encoding="utf-8"); kit = (out / "tgpsc-group2" / "index.html").read_text(encoding="utf-8")
+    assert 'href="/kits/tgpsc-group2/"' in home and 'href="/kits/"' in kit and 'href="/"' not in kit and 'href="/tgpsc-group2/"' not in home
+    assert '<link rel="canonical" href="https://example.org/kits/tgpsc-group2/">' in kit
+

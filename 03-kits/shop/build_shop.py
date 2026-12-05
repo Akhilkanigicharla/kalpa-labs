@@ -91,6 +91,12 @@ def mini(te):
             f'leave any time.{line}</p>{act}</div>')
 
 
+def _pre(base):
+    """Path part of the base address: "" at a domain root, "/kits" when the shop lives under another site."""
+    path = base.split("://", 1)[-1].partition("/")[2].strip("/")
+    return "/" + path if path else ""
+
+
 def page(path, title, desc, body, ld, base):
     url = base + "/" + path.removesuffix("index.html")
     style = "\n" + E.TOKENS.read_text(encoding="utf-8") + CSS
@@ -131,7 +137,7 @@ def kit_page(d, base):
         f'<td>{_h(k["date"]) if k.get("date") else "—"}<br><span class="badge {k["status"]}">{k["status"].replace("_", " ")}</span></td></tr>'
         for k in d["key_dates"])
     mock_html = (f'<a class="btn alt" href="{_h(mock["url"])}" rel="noopener" target="_blank">{_h(mock["title"])}</a>' if mock else "")
-    body = f"""<header class="hero"><div class="wrap"><p class="crumb"><a href="/">All Kalpa exam kits</a></p>
+    body = f"""<header class="hero"><div class="wrap"><p class="crumb"><a href="{_pre(base)}/">All Kalpa exam kits</a></p>
 <h1>{_h(d['short'])} exam kit</h1><p>{_h(d['name'])}{(' · <span lang=te>' + _h(d['name_te']) + '</span>') if te and d.get('name_te') else ''}</p>
 <p class="once">One payment, no expiry</p>{t('once')}</div></header><div class="vine" aria-hidden="true"></div>
 <main class="wrap">
@@ -170,7 +176,7 @@ def home_page(ds, base):
     p = CFG["prices"]
     cards = "".join(
         f'<div class="card"><h3>{_h(d["short"])}</h3><p class="note">{len(E.topics(d))} topics{" · Telugu + English" if "te" in d["languages"] else ""}</p>'
-        f'<a class="btn alt" href="/{d["id"]}/">See the {_h(d["short"])} kit</a></div>' for d in ds)
+        f'<a class="btn alt" href="{_pre(base)}/{d["id"]}/">See the {_h(d["short"])} kit</a></div>' for d in ds)
     body = f"""<header class="hero"><div class="wrap"><h1>Kalpa exam kits</h1>
 <p>Planner, tracker and exam-date alerts for Telangana and central government exams, Telugu first.</p>
 <p class="once">One payment, no expiry</p><span class="te" lang="te">{TE['once']}</span></div></header><div class="vine" aria-hidden="true"></div>

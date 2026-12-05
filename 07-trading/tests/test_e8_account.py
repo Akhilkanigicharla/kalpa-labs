@@ -63,12 +63,11 @@ def test_e8_brain_preset_keeps_e8_guard_rails_and_is_log_only():
     rails = ("inp_Stage", "inp_Program", "inp_AccountSize", "inp_FirmDailyLossPct", "inp_FirmMaxLossPct", "inp_PropDailyStopPct", "inp_DailyProfitCapPct",
              "inp_MetalLeverage", "inp_ProfitTarget", "inp_MixRiskPct", "inp_RiskPct", "inp_WeekendLossBudgetPct", "inp_DailyLossLimit", "inp_MainWeight")
     assert all(b[k] == base[k] for k in rails)
-    assert b["inp_DryRun"] == "true" and b["inp_MixTargetR"] == "0.3"
-    assert b["inp_BrainMin"] == _kv("Demo_Brain_10K.set")["inp_BrainMin"]
-    on = [k for k, v in b.items() if k.startswith("inp_W_") and float(v) > 0]
-    assert len(on) == 19 and not any("Ema9" in k for k in on)
+    assert b["inp_DryRun"] == "true" and b["inp_MixTargetR"] == "2.0" and float(b["inp_BrainMin"]) == 0.0
+    on = sorted(k for k, v in b.items() if k.startswith("inp_W_") and float(v) > 0)
+    assert on == ["inp_W_DonchH4", "inp_W_FreshLongH12"]                          # A414: brain v3 replaced the 19-strategy brain (0 of 162 passed)
     head = (PRESETS / "E8_Pro_10K_brain.set").read_text().splitlines()[:6]
-    assert "LOG-ONLY" in head[0] and "0 passed, 162 failed" in head[3] and "NOT met" in head[4]
+    assert "LOG-ONLY" in head[0] and "175 passed, 0 failed" in head[3] and "179 of 186" in head[3] and "NOT DONE" in head[4]
     assert float(b["inp_MixRiskPct"]) == E.RISK_PCT and float(b["inp_DailyLossLimit"]) == E.EA_DAY_LOSS and float(b["inp_DailyProfitCapPct"]) == E.EA_DAY_PROFIT_PCT
 
 

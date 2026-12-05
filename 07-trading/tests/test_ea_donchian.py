@@ -76,6 +76,6 @@ def test_brain_v3_preset_runs_the_two_strategies_at_demo_size():
     on = sorted(k for k, v in v3.items() if k.startswith("inp_W_") and float(v) > 0)
     assert on == ["inp_W_DonchH4", "inp_W_FreshLongH12"] and float(v3["inp_BrainMin"]) == 0.0 and v3["inp_MixMaxLot"] == "0.01" and v3["inp_DryRun"] == "false"
     assert {k: v for k, v in v3.items() if k not in ("inp_W_DonchH4", "inp_BrainMin")} == base and "inp_MixTargetR" not in v3
-    for name in ("Demo_Rebuild_10K.set", "Demo_Brain_10K.set", "E8_Pro_10K_challenge.set", "E8_Pro_10K_brain.set", "The5ers_HighStakes_10K_step1.set"):
+    for name in ("Demo_Rebuild_10K.set", "Demo_Brain_10K.set", "E8_Pro_10K_challenge.set", "The5ers_HighStakes_10K_step1.set"):      # A414: E8_Pro_10K_brain.set now holds brain v3, log-only
         assert "inp_W_DonchH4" not in (PRESETS / name).read_text()
     assert "DEMO account only" in (PRESETS / "Demo_BrainV3_10K.set").read_text().splitlines()[0]

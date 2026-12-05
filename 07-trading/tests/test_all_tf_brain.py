@@ -90,7 +90,7 @@ def test_weights_preset_and_committed_list():
     assert {k: v for k, v in a.items() if k not in extra} == s and {k: a[k] for k in extra} == extra and a["inp_MixMaxLot"] == "0.01"
     head = (PRESETS / "Demo_AllTF_10K.set").read_text().splitlines()
     assert "DEMO account only" in head[0] and "not for a prop challenge" in head[0] and "110 of 186" in head[3]
-    for name in ("Demo_SessionBrain_10K.set", "Demo_BrainV3_10K.set", "Demo_Rebuild_10K.set"):       # E8_Pro_10K_brain.set carries them at earned size since A421 (test_brain_enhance.py)
+    for name in ("Demo_SessionBrain_10K.set", "E8_Pro_10K_brain.set", "Demo_BrainV3_10K.set", "Demo_Rebuild_10K.set"):
         assert "inp_W_PullM15" not in (PRESETS / name).read_text() and "inp_W_DonchH1" not in (PRESETS / name).read_text()
     t = pd.read_csv(A.CSV); g = t.groupby("timeframe").agg(n=("r", "size"), w=("w", "first"))
     assert len(t) == 9493 and g.n.to_dict() == {"12h": 598, "H1": 966, "H4": 316, "M15": 2289, "M30": 1835, "M5": 3163, "news": 326} and g.w["M5"] == 0.125

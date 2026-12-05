@@ -1,0 +1,50 @@
+; Kalpa gold EA - session brain on E8 Markets "E8 Pro" $100K rules (A422, 6 Dec 2026). LOG-ONLY: sends no orders until the line inp_DryRun is changed. Not a reason to buy a challenge.
+; Guard rails are the $10K preset's with every dollar line and the lot cap x 10: EA day stop 1.5%, day profit cap 2%, closed-loss cap $1,500, firm limits 2.5% a day and 8% total. Risk 0.50% a trade (the A422 pick; 0.30% is the $10K line).
+; Bot: session brain = Donchian H4 in Asia + London, MSNR fresh_v long H12 (2R) in all sessions, news drift in New York. Backtest 2009-2026: 1,240 trades, +13.2R a year, worst drop 16.6R.
+; A422 simulation, 167 starts 2010-2023, 3 years each, daily profit cap and funded stage with payouts modelled, payout requested at 4% new profit: 139 passed, 92 withdrew at least once, 5 lost with nothing withdrawn, 70 still waiting.
+; Gate for real orders: compile PASS, replay PASS, average R above zero PASS, two demo weeks matching the simulator NOT DONE. Until then inp_DryRun=true: it logs every order it would send.
+; To arm it, change inp_DryRun to false. That is Akhil's decision and his line to change. The replay is a ceiling (session split and news drift were found in this data), not a promise. Not investment advice.
+; Money (fee not counted): average paid to the trader $1,696 per start over 3 years (1.7% of the account), median $1,642; first payout a median 653 days after the start; 44 of the 92 paid accounts were lost later, after the loss limit moved to $100,000.
+; The lower-timeframe rules and cushion sizing were tested on $100K too and paid less; they are off here. Untested on a $100K demo: the EA's dollar guard tiers were tuned on $10K.
+inp_Stage=1
+inp_Program=8
+inp_AccountSize=100000
+inp_MinProfitDays=0
+inp_FirmDailyLossPct=2.5
+inp_FirmMaxLossPct=8
+inp_PropDailyStopPct=1.5
+inp_DailyProfitCapPct=2.0
+inp_MetalLeverage=15
+inp_ProfitTarget=108500
+inp_EquityFloor=0
+inp_MixRiskPct=0.50
+inp_RiskPct=0.50
+; Audit 26 Nov 2026: a weekend gap is booked against Monday's 2.5% daily limit, so keep the worst-case gap loss inside the EA's 1.5% daily stop (default 3% > 2.5%).
+inp_WeekendLossBudgetPct=1.5
+; Recheck 27 Nov 2026: E8 breaches on BALANCE as well as equity (help centre, Daily Drawdown). The EA's 1.5% stop watches equity,
+; so a closed loss can pass $2,500 while open winners hide it. Cap the day's closed loss at $1,500.
+inp_DailyLossLimit=1500
+inp_MixMaxLot=1.00
+inp_LotHardCap=1.00
+inp_DryRun=true
+inp_W_FreshLongH1=0.0
+inp_W_QmLongH1=0.0
+inp_W_QmShortH1=0.0
+inp_W_Ema9H2=0.0
+inp_W_FreshLongH2=0.0
+inp_W_FreshShortH2=0.0
+inp_W_QmLongH2=0.0
+inp_W_Ema9H4=0.0
+inp_W_FreshLongH4=0.0
+inp_W_FreshShortH4=0.0
+inp_W_QmLongH4=0.0
+inp_W_QmShortH4=0.0
+inp_W_FreshLongH12=1.0
+; A402: Donchian H4 trend breakout on; brain v3 has no picking filter and uses the 12h strategy's 2R target
+inp_W_DonchH4=1.0
+inp_DonchLastEntryHour=15
+inp_W_NewsDrift=1.0
+inp_MixTargetR=2.0
+inp_BrainMin=0.0
+inp_MixStreakSizing=false
+inp_MainWeight=0.0

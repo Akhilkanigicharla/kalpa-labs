@@ -28,3 +28,62 @@ Akhil, 6 Dec 2026: "100k and enhance brain to next level so that it will make mo
 - Every number is reported, including where the earlier replays turn out to have been too kind.
 
 **Known limits, stated now:** the brains were found on this data; 72 settings on the same lists is a lot of looking, so the pick is a ceiling; no floating loss; margin at 1:15 on metals is not modelled; real payouts are requested by hand, so the timing rule is a guide for Akhil, not something the EA does.
+
+## 1. Results (run 6 Dec 2026; section 0 pushed first in `19e05cb`)
+
+**Short answer: the realistic simulation made every brain look worse, and the simple session brain came out best for withdrawals on both account sizes. On $100K at 0.50% risk, payout asked at 4% new profit: 139 of 167 starts passed the challenge, 92 withdrew at least once within 3 years, 5 lost the account with nothing withdrawn, 70 were still waiting. Average paid to the trader: $1,696 per start over 3 years (1.7% of the account), median $1,642. No setting of the 72 paid as much as 2% of the account in 3 years.**
+
+### 1a. What the daily profit cap removal changes (challenge only, 186 starts, no time limit)
+
+| Brain | Risk | Passed without / with cap removal | Failed without / with |
+|---|---|---|---|
+| session | 0.30% | 181 / 180 | 0 / 0 |
+| session | 0.50% | 185 / 183 | 0 / 0 |
+| earned | 0.30% | 172 / 171 | 9 / 9 |
+| earned | 0.50% | 147 / 125 | 39 / 57 |
+| all-timeframes | 0.30% | 133 / 113 | 49 / 63 |
+| all-timeframes | 0.50% | 110 / 76 | 76 / 110 |
+
+The A399-A421 replays did not remove profit above 2% a day. With it removed, the big-day brains lose the most: the all-timeframes brain at 0.50% falls from 110 to 76 passes. Earlier pass counts for those brains were too kind.
+
+### 1b. Best two settings per brain and size (167 starts, 3 years; columns: passed challenge / withdrew / lost with nothing / still waiting; mean and median paid to the trader)
+
+| Size | Brain | Cushion | Risk | Payout at | Passed | Withdrew | Lost | Waiting | Mean paid | Median paid |
+|---|---|---|---|---|---|---|---|---|---|---|
+| $10K | session | off | 0.50% | 4% | 137 | 84 | 0 | 83 | $146 | $160 |
+| $10K | earned | off | 0.50% | 4% | 110 | 76 | 67 | 24 | $130 | $0 |
+| $10K | session | off | 0.50% | 8% | 137 | 53 | 0 | 114 | $121 | $0 |
+| $10K | earned | on | 0.50% | 4% | 127 | 75 | 1 | 91 | $93 | $0 |
+| $10K | all-timeframes | off | 0.30% | 4% | 103 | 51 | 91 | 25 | $73 | $0 |
+| $10K | all-timeframes | off | 0.30% | 1% | 103 | 85 | 75 | 7 | $59 | $41 |
+| $100K | session | off | 0.50% | 4% | 139 | 92 | 5 | 70 | $1,696 | $1,642 |
+| $100K | session | off | 0.50% | 8% | 139 | 58 | 5 | 104 | $1,430 | $0 |
+| $100K | earned | off | 0.50% | 4% | 102 | 77 | 88 | 2 | $1,181 | $0 |
+| $100K | earned | on | 0.50% | 4% | 108 | 63 | 0 | 104 | $1,037 | $0 |
+| $100K | all-timeframes | off | 0.30% | 4% | 92 | 41 | 107 | 19 | $631 | $0 |
+| $100K | all-timeframes | off | 0.30% | 8% | 92 | 19 | 114 | 34 | $395 | $0 |
+
+- Picks (rule: most mean paid with lost at or below 10%): $10K = session brain, cushion off, 0.50%, payout at 4% ($146 mean, 84 of 167 withdrew); $100K = session brain, cushion off, 0.50%, payout at 4% ($1,696 mean).
+- Cushion sizing never lost an account in the funded stage (0 lost after a payout, against 44 without it on the $100K pick) but paid less on average ($1,095 against $1,696). It is the safer choice, not the richer one.
+- Earned size and the all-timeframes brain paid less on both sizes. On $100K the small-chart trades can be placed, but they are the same trend bet and lose together; with the cap removal and the funded loss limit at the start balance, that costs accounts.
+- Asking for the payout at 1% gives the first money soonest but moves the loss limit to $100,000 when the cushion is only $500, and most of those accounts are later lost (100 of 122 at 0.50% on $100K).
+
+### 1c. Looked at after the grid, not part of the pick: 5 years instead of 3 ($100K, session brain, 0.50%, starts to Nov 2021)
+
+- cushion off, payout at 4%: 107 of 143 withdrew, mean $2,648, median $1,800, lost 7
+- cushion off, payout at 8%: 90 of 143 withdrew, mean $3,232, median $3,331, lost 7
+- cushion on, payout at 4%: 88 of 143 withdrew, mean $1,907, median $1,656, lost 0
+- cushion on, payout at 8%: 75 of 143 withdrew, mean $2,162, median $3,212, lost 0
+
+### 1d. What changed in the bot
+- `E8_Pro_100K_brain.set` (new): session brain, risk 0.50%, every dollar limit and the lot caps x 10. `inp_DryRun=true`. No EA change was needed, so no new compile.
+- `E8_Pro_10K_brain.set`: back to the plain session brain of A419 (the A421 lower-timeframe weights and cushion sizing are taken out); header now gives the cap-corrected counts and the money numbers. Section 0 said only the $10K risk line was off limits; taking the A421 additions out was not written in section 0. It is done because the realistic simulation shows they pay less, and it is stated here so it can be undone. Risk stays 0.30% (C120, C121 are Akhil's).
+- `research/e8_funded.py`, tests `tests/test_e8_funded.py` (old replay reproduced trade for trade when the new parts are off; cap removal; payouts and the loss limit move; second payout needs new profit; presets equal the report).
+
+### 1e. Limits
+- 509 trials to date. The session brain itself was found on this data; these are ceilings, not forecasts.
+- The 80% share, "1% new profit for every later payout" and "funded account one day after the pass" are assumptions where E8's pages are silent. Challenge fees are not counted: on these numbers an average start pays back less than a typical $100K fee would be in some cases; check the real fee before any decision.
+- No floating loss, no margin model, no slippage beyond the $0.20 spread. The EA's guard tiers were tuned on $10K and have never run on a $100K account, even a demo.
+- A payout is requested by hand on E8's site; the EA does not do it.
+
+Run again: `cd 07-trading && python3 research/e8_funded.py` (about 3 minutes). Research only, not investment advice.

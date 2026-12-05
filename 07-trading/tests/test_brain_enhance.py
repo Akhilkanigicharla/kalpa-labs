@@ -92,15 +92,10 @@ def test_ea_cushion_is_the_replay_formula_and_is_off_by_default():
     assert _cushion_mql(9600.0, E.SIZE, 8.0, on=False) == 1.0 and _cushion_mql(9600.0, E.SIZE, 0.0) == 1.0
 
 
-def test_e8_preset_carries_the_pick_and_every_other_preset_is_untouched():
+def test_report_pick_met_the_rule_and_no_preset_uses_cushion_sizing_after_a422():
     import json
     rep = json.loads((ROOT / "reports" / "brain-enhance-2026-12-05.json").read_text()); assert rep["pick"] == "earned size + cushion sizing"
-    kv = lambda n: dict(l.split("=", 1) for l in (PRESETS / n).read_text().splitlines() if "=" in l and not l.startswith(";"))
-    w = rep["weights_by_year"]["2027"]; b = kv("E8_Pro_10K_brain.set")
-    assert float(b["inp_W_DonchH1"]) == w["Donchian H1 (H4 trend, Asia/London)"] and float(b["inp_W_DonchM30"]) == w["Donchian M30 (H4 trend, Asia/London)"]
-    assert float(b["inp_W_PullM15"]) == w["X 15min entry, H4 exit"] and float(b["inp_W_PullM5"]) == w["X 5min entry, H4 exit"]
-    assert b["inp_MixCushionSizing"] == "true" and b["inp_DryRun"] == "true" and float(b["inp_FirmMaxLossPct"]) == 100 * (E.SIZE - E.FLOOR) / E.SIZE
-    for name in ("Demo_AllTF_10K.set", "Demo_SessionBrain_10K.set", "Demo_BrainV3_10K.set", "E8_Pro_10K_challenge.set"):
-        assert "inp_MixCushionSizing" not in kv(name)
     r = rep["rows"]; s, p = r["session brain"], r[rep["pick"]]
     assert p["r_a_year"] > s["r_a_year"] and p["e8"]["0.50%"]["passed"] >= s["e8"]["0.50%"]["passed"] and p["e8"]["0.50%"]["failed"] == 0
+    for f in PRESETS.glob("*.set"):                      # A422: with the daily cap and the funded stage modelled the pick paid less, so it left the E8 preset
+        assert "inp_MixCushionSizing" not in f.read_text() or "inp_MixCushionSizing=false" in f.read_text()

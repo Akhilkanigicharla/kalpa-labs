@@ -275,8 +275,8 @@
     var p = paperOf(sub), pn = p ? p.en : '';
     return kit.res.read.filter(function (r) { return !r.p || (pn && (pn === r.p || pn.indexOf(r.p + ':') === 0)); });
   }
-  // What each day with a topic is for: the kit's Japanese and Chinese methods, worded for this exam (paper mode and negative marking come from the kit).
-  var ROLE_O = { one: 'm1_o', 'try': 'm1_o', aloud: 'm7_o', solve: 'm1_o', fix: 'm2_o', timed: 'm8_o', rev: 'm4_o' };
+  // What each day with a topic is for: the kit's study methods, worded for this exam (paper mode and negative marking come from the kit).
+  // Akhil, 5 Dec 2026: use the techniques, show no foreign words or method names to the student.
   function roleName(r) { return r === 'fix' ? t('m2_n') : t('r_' + r + '_n'); }
   function roleText(r) {
     var x = kit.x || {};
@@ -293,7 +293,7 @@
     var now = studied ? 0 : task && task.sit ? task.sit : (st.k || 0) + 1, roles = studied ? ['rev'] : KT.dayRoles(q);
     var days = h('ol', { class: 'steps days' }, roles.map(function (r, i) {
       var li = [h('b', {}, [roles.length > 1 ? t('r_day', { a: i + 1 }) + ' · ' : '', roleName(r), roles.length > 1 && i + 1 === now ? h('span', { class: 'now-tag', text: t('r_now') }) : null]),
-        h('span', { class: 'muted small', lang: 'en', text: t(ROLE_O[r]) }), h('p', { text: roleText(r) })];
+        h('p', { text: roleText(r) })];
       if (r === 'try' || r === 'one') { li.push(ext(t('g_yt'), yt)); readLinks(sub).forEach(function (x) { li.push(ext(lt(x), x.u)); }); }
       if (r === 'solve' || r === 'one' || r === 'timed' || r === 'rev') kit.res.papers.slice(0, 2).forEach(function (x) { li.push(ext(lt(x), x.u)); });
       return h('li', { class: roles.length > 1 && i + 1 === now ? 'now' : '' }, li);
@@ -310,7 +310,7 @@
   }
 
   // ---------- Know your exam: checked facts, target and free material, in the student's language ----------
-  // 10 study methods from Japan and China, each worded for this exam (paper mode and negative marking come from the kit).
+  // 10 study methods, each worded for this exam (paper mode and negative marking come from the kit).
   var METHODS = 10, CAUSE = ['mis_c0', 'mis_c1', 'mis_c2', 'mis_c3', 'mis_c4'], HINT = ['', 'mis_h1', 'mis_h2', 'mis_h3', 'mis_h4'];
   function mt(i, part, vars) { var key = 'm' + i + '_' + part; return t(key, vars); }
   function methodDo(i) {
@@ -321,7 +321,7 @@
     return s;
   }
   function methodCard(i, brief) {
-    var kids = [brief ? h('span', { class: 'muted small', text: t('meth_today') }) : null, h('b', { text: i + '. ' + mt(i, 'n') }), h('span', { class: 'muted small', lang: 'en', text: mt(i, 'o') }), h('p', { text: methodDo(i) })];
+    var kids = [brief ? h('span', { class: 'muted small', text: t('meth_today') }) : null, h('b', { text: i + '. ' + mt(i, 'n') }), h('p', { text: methodDo(i) })];
     if (brief) kids.push(h('button', { type: 'button', class: 'btn wide', text: t('meth_all'), on: { click: function () { go('methods'); } } }));
     else kids.push(h('p', { class: 'muted small' }, [h('b', { text: t('meth_why') + ' ' }), h('span', { text: mt(i, 'w') })]));
     return h('section', { class: 'card stack tip' }, kids.filter(Boolean));

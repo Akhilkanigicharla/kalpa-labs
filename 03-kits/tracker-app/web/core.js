@@ -106,9 +106,9 @@
     return out;
   }
   function perDay(kit, state, today) { return plan(kit, state, today).perDay; }
-  // What each day with a topic is for. The methods are the kit's 10 sourced ones (research/study-methods-japan-china);
-  // putting them in this order over the days is the kit's own plan: try real questions and learn (kakomon), say it and
-  // recall with the book closed (ondoku), solve past questions, work through the mistakes (cuotiben), one timed round (Kumon).
+  // What each day with a topic is for. The methods are the kit's 10 sourced ones (research/study-methods-…md);
+  // putting them in this order over the days is the kit's own plan: try real questions and learn, say it and recall
+  // with the book closed, solve past questions, work through the mistakes, one timed round.
   var ROLES = ['try', 'aloud', 'solve', 'fix', 'timed'];
   function dayRoles(q) {
     q = Number.isInteger(q) && q > 0 ? Math.min(q, DEPTH_MAX) : 1;

@@ -66,7 +66,7 @@
       "On the Today screen, tap {{guide_title}}. It shows the exam pattern and free study material.",
       "Some exams also show a target score. Then each mock score says {{on_target}} or {{below_target}}.",
       "These facts are checked on the date shown. Always confirm on the official website."]},
-     {"title": "10 methods from Japan and China", "icon": "book", "lines": [
+     {"title": "10 study methods", "icon": "book", "lines": [
       "On the Today screen you see one study method each day. Tap {{meth_all}} to read all ten.",
       "Each one says what to do in your own exam, and where the idea comes from.",
       "When you add a mistake, also pick {{mis_why}}. The notebook then shows your most common reason and what to do about it."]}
@@ -232,7 +232,7 @@
       "ఈరోజు స్క్రీన్‌లో {{guide_title}} నొక్కండి. అది పరీక్ష విధానం, ఉచిత స్టడీ మెటీరియల్ చూపిస్తుంది.",
       "కొన్ని పరీక్షలకు లక్ష్య మార్కులు కూడా ఉంటాయి. అప్పుడు ప్రతి మాక్ మార్కు పక్కన {{on_target}} లేదా {{below_target}} కనిపిస్తుంది.",
       "ఈ వివరాలను అక్కడ చూపిన తేదీన సరిచూశాం. అధికారిక వెబ్‌సైట్‌లో ఎప్పుడూ నిర్ధారించుకోండి."]},
-     {"title": "జపాన్, చైనాల 10 పద్ధతులు", "icon": "book", "lines": [
+     {"title": "10 చదువు పద్ధతులు", "icon": "book", "lines": [
       "ఈరోజు స్క్రీన్‌లో రోజుకు ఒక చదువు పద్ధతి కనిపిస్తుంది. పదీ చదవడానికి {{meth_all}} నొక్కండి.",
       "ప్రతి పద్ధతీ మీ పరీక్షలో ఏం చేయాలో, ఆ ఆలోచన ఎక్కడిదో చెబుతుంది.",
       "తప్పును జోడించేటప్పుడు {{mis_why}} కూడా ఎంచుకోండి. అప్పుడు పుస్తకం మీకు ఎక్కువగా వచ్చే కారణాన్ని, దానికి ఏం చేయాలో చూపిస్తుంది."]}
@@ -398,7 +398,7 @@
       "आज की स्क्रीन पर {{guide_title}} दबाएँ। वह परीक्षा पैटर्न और मुफ़्त अध्ययन सामग्री दिखाता है।",
       "कुछ परीक्षाओं में लक्ष्य अंक भी दिखते हैं। तब हर मॉक के अंक के पास {{on_target}} या {{below_target}} लिखा आता है।",
       "ये तथ्य वहाँ दिखाई गई तारीख को जाँचे गए हैं। आधिकारिक वेबसाइट पर हमेशा पुष्टि करें।"]},
-     {"title": "जापान और चीन के 10 तरीके", "icon": "book", "lines": [
+     {"title": "पढ़ाई के 10 तरीके", "icon": "book", "lines": [
       "आज की स्क्रीन पर हर दिन पढ़ाई का एक तरीका दिखता है। दसों पढ़ने के लिए {{meth_all}} दबाएँ।",
       "हर तरीका बताता है कि आपकी परीक्षा में क्या करना है, और यह विचार कहाँ से आया।",
       "गलती जोड़ते समय {{mis_why}} भी चुनें। तब कॉपी आपका सबसे आम कारण और उसका उपाय दिखाती है।"]}

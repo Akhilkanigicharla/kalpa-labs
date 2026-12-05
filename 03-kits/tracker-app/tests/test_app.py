@@ -126,13 +126,30 @@ def test_long_official_lines_become_day_size_parts_and_no_character_is_lost():
     assert build.part_head("Child – Development and Learning: Stages and Dimensions of Development") == "Child – Development and Learning"
 
 
+def test_no_foreign_words_reach_the_student():
+    """Akhil, 5 Dec 2026: use the techniques, do not show Japanese or Chinese words. Guards the app's words, the manual and every built kit."""
+    bad = re.compile(r"[\u3040-\u30ff\u3400-\u9fff]|kakomon|cuotiben|koujue|goroawase|ondoku|kumon|shisa kanko|akahon|gaokao|analects|confuci|zengzi"
+                     r"|జపాన్|జపనీస్|చైనా|చైనీస్|కుమోన్|గావోకావో|కన్ఫ్యూషి|जापान|चीन|कुमोन|गाओकाओ|कन्फ़्यूशि|कन्फ्यूशि", re.I)
+    L = json.loads((HERE / "web/labels.json").read_text(encoding="utf-8"))
+    hits = [(l, k) for l in L for k, v in L[l].items() if bad.search(v) or re.search(r"\bjapan|\bchina|\bchinese", v, re.I)]
+    assert not hits, hits
+    manual = (HERE.parent / "manual/content.json").read_text(encoding="utf-8")
+    assert not bad.search(manual) and not re.search(r"\bjapan|\bchina\b", manual, re.I)
+    for e in build.exams():                                    # kit text the app adds around the official syllabus (memory notes, guide, plan)
+        kit = build.kit_json(e)
+        extra = json.dumps([kit.get("guide"), kit.get("plan"), kit.get("x"), [t.get("mem") for t in kit["topics"]]], ensure_ascii=False)
+        assert not bad.search(extra), (e["id"], bad.search(extra).group(0))
+    app = (HERE / "web/app.js").read_text(encoding="utf-8")
+    assert "_o'" not in app and "ROLE_O" not in app             # no "where it comes from" line is drawn
+
+
 def test_labels_complete():
     L = json.loads((HERE / "web/labels.json").read_text(encoding="utf-8"))
     assert set(L) == {"en", "te", "hi"} and set(L["en"]) == set(L["te"]) == set(L["hi"])
     used = set(re.findall(r"\bt\('(\w+)'", (HERE / "web/app.js").read_text(encoding="utf-8")))
     used = (used - {'st', 'load_', 'r_', 'm10_neg'}) | {'st0', 'st1', 'st2', 'st3', 'load_light', 'load_normal', 'load_intense'}
     used |= {f'r_{r}_{p}' for r in ('one', 'try', 'aloud', 'solve', 'timed', 'rev') for p in 'nd'} | {'r_fix_d'}   # t('r_' + role + '_n' / '_d'); the mistake day is named by m2_n
-    used |= {f'm{i}_{p}' for i in range(1, 11) for p in 'nodw'} | {'m10_d_omr', 'm10_d_cbt', 'm10_neg0', 'm10_neg1'} | {f'mis_c{i}' for i in range(5)} | {f'mis_h{i}' for i in range(1, 5)}
+    used |= {f'm{i}_{p}' for i in range(1, 11) for p in 'ndw'} | {'m10_d_omr', 'm10_d_cbt', 'm10_neg0', 'm10_neg1'} | {f'mis_c{i}' for i in range(5)} | {f'mis_h{i}' for i in range(1, 5)}
     assert not [k for k in L['en'] if k.startswith('tip_')]      # t('st' + n), t('load_' + l), t('tip_' + n)
     assert used <= set(L["en"]), used - set(L["en"])
 
@@ -650,7 +667,7 @@ def test_topic_guide_then_mistake_comes_back_until_learnt(site, browser):
     pg.locator(".how").first.click()
     d = pg.locator("#dlg[open]")
     expect(d).to_contain_text("This paper: 150 marks"); expect(d).to_contain_text("How to study this topic")
-    expect(d).to_contain_text("This topic in one sitting"); expect(d).to_contain_text("Japan · 過去問 (kakomon)")   # the method and where it comes from
+    expect(d).to_contain_text("This topic in one sitting")
     expect(d).to_contain_text("Try 3 real TGPSC Group 2 questions on this topic first.")                              # worded for this exam
     expect(d.get_by_text("This paper: 150 marks")).to_be_in_viewport()       # opens at the top, not scrolled to the buttons
     hrefs = [a.get_attribute("href") for a in d.locator("a").all()]
@@ -823,7 +840,7 @@ def test_methods_are_worded_for_each_exam(site, browser):
     start_en(pg, url)
     card = pg.locator(".tip"); expect(card).to_contain_text("Today's method")
     card.get_by_role("button", name="See all 10 methods").click()
-    expect(pg.locator("h2")).to_have_text("10 study methods from Japan and China")
+    expect(pg.locator("h2")).to_have_text("10 study methods")
     expect(pg.locator(".tip")).to_have_count(10)
     body = pg.locator("#app").inner_text()
     assert "TGPSC Group 2" in body and "1, 3, 7, 21 days" in body and "{" not in body
@@ -877,9 +894,9 @@ def test_reload_stays_on_the_same_screen_and_back_goes_one_screen_back(site, bro
         pg.reload(); expect(pg.locator("nav button").nth(i)).to_have_attribute("aria-current", "page"); assert pg.url.endswith("#" + name)
     pg.locator("nav button").nth(0).click(); assert "#" not in pg.url
     pg.locator(".tip .btn").click(); assert pg.url.endswith("#methods")
-    pg.reload(); expect(pg.locator("h2")).to_have_text("10 study methods from Japan and China")
+    pg.reload(); expect(pg.locator("h2")).to_have_text("10 study methods")
     pg.go_back(); expect(pg.locator(".tip")).to_have_count(1); assert "#" not in pg.url              # Back: methods -> Today, still inside the app
-    pg.go_forward(); expect(pg.locator("h2")).to_have_text("10 study methods from Japan and China")
+    pg.go_forward(); expect(pg.locator("h2")).to_have_text("10 study methods")
     pg.locator(".btn.back").click(); pg.locator(".know").click(); pg.reload(); assert pg.url.endswith("#guide"); expect(pg.locator(".btn.back")).to_be_visible()
     pg.goto(url + G2 + "/#nope"); expect(pg.locator("nav button").nth(0)).to_have_attribute("aria-current", "page")   # unknown name: Today, no error
     pg.goto(url + G2 + "/#%3Cimg%20src=x%3E"); expect(pg.locator("nav button").nth(0)).to_have_attribute("aria-current", "page")
@@ -928,7 +945,7 @@ def test_plan_gives_a_topic_more_days_when_there_is_time(site, browser, scheme):
     expect(pg.locator(".task").first).to_contain_text("Revise · round 1 of 4"); expect(pg.locator(".task .tn").first).to_have_text(name)
     expect(pg.locator(".coach")).to_contain_text("1 short revisions. Old ones first, then the new.")
     pg.locator(".how").first.click(); d = pg.locator("#dlg[open]")              # a studied topic: how to revise it
-    expect(d).to_contain_text("Revision: old before new"); expect(d).to_contain_text("China · 温故而知新"); expect(d).to_contain_text("say the 5 points from memory")
+    expect(d).to_contain_text("Revision: old before new"); expect(d).to_contain_text("say the 5 points from memory")
     pg.get_by_role("button", name="Close").click()
     other = pg.locator(".trow", has_text="Day 1 of 2").first                    # finished a topic sooner: one tap in its help sheet
     oname = other.locator(".tn").inner_text(); other.locator(".how").click()

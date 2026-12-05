@@ -889,6 +889,9 @@
   "context_chars": 6000,
   "min_items": 4,
   "title": "A349 prep: how long Netlify keeps Forms submissions, function logs, deploy logs and analytics (Free plan)",
-  "details": "For each of the 4 data types give: retention period on the Free plan, whether a user can delete it and how, and two source URLs (Netlify's own docs page first, then a second source). Write 'unverified' where the docs do not say. Markdown table, 4 rows."
+  "details": "For each of the 4 data types give: retention period on the Free plan, whether a user can delete it and how, and two source URLs (Netlify's own docs page first, then a second source). Write 'unverified' where the docs do not say. Markdown table, 4 rows.",
+  "updated": "2026-12-05T21:47:08Z",
+  "tries": 1,
+  "vigil_notes": "FIX: incomplete, 0 of 4 required items. Write all 4, numbered 1 to 4."
  }
 ]

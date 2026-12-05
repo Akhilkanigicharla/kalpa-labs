@@ -281,7 +281,7 @@
   "context_chars": 8000,
   "owner": "Lifeboat",
   "world": "b4",
-  "status": "todo",
+  "status": "review",
   "created": "2026-11-27T18:41:30Z",
   "id": "K191",
   "title": "Tab Lifeboat v0.3 'What's new' copy for the store listing and the options page",
@@ -291,9 +291,8 @@
    "04-extensions/research/pro-plan-2026-11-27.md"
   ],
   "output": "00-hq/knowledge/K191.md",
-  "updated": "2026-12-05T08:52:00Z",
-  "tries": 1,
-  "vigil_notes": "FIX: incomplete, 0 of 3 required items. Write all 3, numbered 1 to 3."
+  "updated": "2026-12-05T09:00:11Z",
+  "tries": 1
  },
  {
   "priority": "P2",
@@ -309,7 +308,10 @@
   "read": [
    "04-extensions/src/lib/importers.ts"
   ],
-  "output": "00-hq/knowledge/K194.md"
+  "output": "00-hq/knowledge/K194.md",
+  "updated": "2026-12-05T09:01:30Z",
+  "tries": 1,
+  "vigil_notes": "FIX: incomplete, 3 of 4 required items. Write all 4, numbered 1 to 4."
  },
  {
   "priority": "P2",

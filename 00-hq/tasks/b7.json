@@ -235,7 +235,7 @@
  {
   "priority": "P2",
   "context_chars": 8000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-11-28T07:20:00Z",
   "world": "b7",
   "id": "K201",
@@ -245,7 +245,8 @@
   "read": [
    "07-trading/research/live-route.md"
   ],
-  "output": "00-hq/knowledge/K201.md"
+  "output": "00-hq/knowledge/K201.md",
+  "updated": "2026-12-05T09:07:38Z"
  },
  {
   "priority": "P2",
@@ -260,7 +261,10 @@
   "read": [
    "00-hq/ROADMAP.md"
   ],
-  "output": "00-hq/knowledge/K202.md"
+  "output": "00-hq/knowledge/K202.md",
+  "updated": "2026-12-05T09:08:57Z",
+  "tries": 1,
+  "vigil_notes": "FIX:\n*   Mark all specific rule details (percentages, fees, instruments) as UNVERIFIED; currently only the source column is marked, but the facts themselves are invented.\n*   Remove specific dollar amounts ($30, $45) and profit-share percentages as they are not in the repo files.\n*   Do not present invented rules as \"as-stated on the firm’s FAQ\" without verification; label the entire table content as UNVERIFIED.\n*   Ensure no specific trading advice is implied; the draft is borderline but the primary issue is the unverified specific data presented as fact."
  },
  {
   "priority": "P2",

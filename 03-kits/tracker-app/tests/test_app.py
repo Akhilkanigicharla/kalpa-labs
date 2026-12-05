@@ -77,8 +77,11 @@ def test_build_every_exam(site):
         assert m["display"] == "standalone" and m["start_url"] == "./"
         sw = (out / i / "sw.js").read_text(encoding="utf-8")
         assert "__VERSION__" not in sw
-        for f in re.findall(r"'([^']+\.(?:woff|css|js|json|svg|html|webmanifest))'", sw):
+        for f in re.findall(r"'([^']+\.(?:woff2?|css|js|json|svg|html|webmanifest))'", sw):
             assert (out / i / f).exists(), f"{i}: sw caches missing {f}"
+        assert "live.json" not in sw.split("const SHELL")[1].split("];")[0] and "live\\.json" in sw          # the live file is never cached, always asked from the network
+        live = json.loads((out / i / "live.json").read_text(encoding="utf-8")); kit = json.loads((out / i / "kit.json").read_text(encoding="utf-8"))
+        assert live["rev"] == kit["rev"] and live["trev"] == kit["trev"] and live["id"] == i and live["dates"] == [{k: v for k, v in d.items() if v not in ("", None)} for d in kit["dates"]]
     tg = json.loads((out / "tgpsc-group-2" / "kit.json").read_text(encoding="utf-8"))
     assert len(tg["topics"]) >= 80 and all(t.get("te") for t in tg["topics"])       # richer engine syllabus, Telugu names
     gate = json.loads((out / "gate-2027-cs" / "kit.json").read_text(encoding="utf-8"))
@@ -147,6 +150,7 @@ def test_labels_complete():
     L = json.loads((HERE / "web/labels.json").read_text(encoding="utf-8"))
     assert set(L) == {"en", "te", "hi"} and set(L["en"]) == set(L["te"]) == set(L["hi"])
     used = set(re.findall(r"\bt\('(\w+)'", (HERE / "web/app.js").read_text(encoding="utf-8")))
+    used |= {'live_title', 'live_none', 'live_off', 'live_fail'}                # picked by state in the 'check now' toast
     used = (used - {'st', 'load_', 'r_', 'm10_neg'}) | {'st0', 'st1', 'st2', 'st3', 'load_light', 'load_normal', 'load_intense'}
     used |= {f'r_{r}_{p}' for r in ('one', 'try', 'aloud', 'solve', 'timed', 'rev') for p in 'nd'} | {'r_fix_d'}   # t('r_' + role + '_n' / '_d'); the mistake day is named by m2_n
     used |= {f'm{i}_{p}' for i in range(1, 11) for p in 'ndw'} | {'m10_d_omr', 'm10_d_cbt', 'm10_neg0', 'm10_neg1'} | {f'mis_c{i}' for i in range(5)} | {f'mis_h{i}' for i in range(1, 5)}
@@ -1076,4 +1080,80 @@ def test_keyboard_only_tick_keeps_your_place_and_the_sheet_gives_focus_back(site
     pg.keyboard.press("Escape"); expect(pg.locator("#dlg[open]")).to_have_count(0)
     assert pg.evaluate("document.activeElement.classList.contains('how')")              # back where the student was
     assert not pg.errors; ctx.close()
+
+
+def live_file(out, kid, **change):
+    f = out / kid / "live.json"; d = json.loads(f.read_text(encoding="utf-8")); d.update(change)
+    f.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+
+
+@pytest.mark.parametrize("scheme", ["light", "dark"])
+def test_live_update_new_official_date_reaches_a_student_who_already_has_the_app(site, browser, scheme):
+    out, url = site
+    kid = "tgpsc-group-4"; keep = (out / kid / "live.json").read_text(encoding="utf-8")
+    try:
+        ctx, pg = phone(browser, scheme)
+        start_en(pg, url, kid)                                                  # first open: app and server agree, nothing to show
+        expect(pg.locator(".card.live")).to_have_count(0)
+        expect(pg.locator(".hero")).to_contain_text("Exam date not announced yet")
+        live_file(out, kid, rev="feedc0de01", dates=[{"date": "2027-03-14", "event": "Exam day", "source": "https://websitenew.tgpsc.gov.in/notifications", "exam": True},
+                                                     {"date": "2027-03-01", "event": "Hall ticket", "source": "https://websitenew.tgpsc.gov.in/notifications", "exam": False}])
+        pg.locator("nav button").nth(3).click()
+        expect(pg.locator(".live-status")).to_contain_text("Checked for official updates: 4 Dec 2026")
+        pg.get_by_role("button", name="Check for updates now").click()           # the student asks; no reload, no reinstall
+        pg.locator("nav button").nth(0).click()
+        card = pg.locator(".card.live")
+        expect(card).to_contain_text("New from the official site"); expect(card).to_contain_text("14 Mar 2027"); expect(card).to_contain_text("Hall ticket")
+        link = card.locator("a").first
+        assert link.get_attribute("href").startswith("https://websitenew.tgpsc.gov.in/") and link.get_attribute("rel") == "noopener noreferrer"
+        expect(pg.locator(".hero")).to_contain_text("100"); expect(pg.locator(".hero")).to_contain_text("days to the exam")   # countdown and plan use it at once
+        for b in card.locator("button, a").all():
+            box = b.bounding_box(); assert box["height"] >= 44 and box["x"] >= 0 and box["x"] + box["width"] <= 390
+        no_sideways(pg)
+        ctx.set_offline(True); pg.reload()                                      # offline next morning: the news and the date are still there
+        expect(pg.locator(".card.live")).to_contain_text("14 Mar 2027"); expect(pg.locator(".hero")).to_contain_text("days to the exam")
+        pg.get_by_role("button", name="Got it").click(); expect(pg.locator(".card.live")).to_have_count(0)
+        pg.reload(); expect(pg.locator(".card.live")).to_have_count(0); expect(pg.locator(".hero")).to_contain_text("days to the exam")   # dismissed, date stays
+        pg.locator("nav button").nth(3).click(); expect(pg.locator(".live-status")).to_contain_text("You are offline. The app works as usual.")
+        pg.get_by_role("button", name="Check for updates now").click(); expect(pg.locator("#toast")).to_contain_text("You are offline")
+        assert not pg.errors; ctx.close()
+        ctx, pg = phone(browser, scheme)                                        # own date + official date: the student chooses; a changed syllabus offers a refresh
+        start_en(pg, url, kid)                                                  # a new student gets the official date straight away
+        expect(pg.locator(".hero")).to_contain_text("days to the exam")
+        pg.get_by_role("button", name="Got it").click()
+        pg.locator("nav button").nth(3).click(); set_date(pg, "2027-05-01")
+        live_file(out, kid, rev="feedc0de02", trev="0000000001")
+        pg.locator("nav button").nth(3).click(); pg.get_by_role("button", name="Check for updates now").click(); pg.locator("nav button").nth(0).click()
+        card = pg.locator(".card.live")
+        expect(card).to_contain_text("You set your own date (1 May 2027)"); expect(card).to_contain_text("The syllabus list was also updated")
+        expect(card.get_by_role("button", name="Refresh the app")).to_be_visible()
+        card.get_by_role("button", name="Use the official date").click()
+        expect(pg.locator(".hero")).to_contain_text("14 Mar 2027")
+        assert not pg.errors; ctx.close()
+    finally:
+        (out / kid / "live.json").write_text(keep, encoding="utf-8")
+
+
+def test_live_update_hostile_or_broken_file_changes_nothing(site, browser):
+    out, url = site
+    kid = "tgpsc-group-4"; keep = (out / kid / "live.json").read_text(encoding="utf-8")
+    try:
+        ctx, pg = phone(browser)
+        start_en(pg, url, kid)
+        evil = [{"date": "2027-03-14", "event": "<img src=x onerror=window.pwned=1>", "source": "javascript:window.pwned=1", "exam": True}]
+        for body in ('{"v":1', "[]", json.dumps({"v": 1, "id": "other-exam", "rev": "aaaaaa", "trev": "bbbbbb", "checked": "2026-12-05", "dates": []}),
+                     json.dumps({"v": 1, "id": kid, "rev": "feedc0de03", "trev": "bbbbbb", "checked": "2026-12-05", "dates": evil}), "x" * 700000):
+            (out / kid / "live.json").write_text(body, encoding="utf-8")
+            pg.locator("nav button").nth(3).click(); pg.get_by_role("button", name="Check for updates now").click()
+            expect(pg.locator("#toast")).to_contain_text("Could not check just now")
+            pg.locator("nav button").nth(0).click()
+            expect(pg.locator(".card.live")).to_have_count(0); expect(pg.locator(".hero")).to_contain_text("Exam date not announced yet")
+        good_but_scripty = [{"date": "2027-03-14", "event": "<b>Exam</b> day & more", "source": "https://websitenew.tgpsc.gov.in/n", "exam": True}]
+        (out / kid / "live.json").write_text(json.dumps({"v": 1, "id": kid, "rev": "feedc0de04", "trev": json.loads(keep)["trev"], "checked": "2026-12-05", "dates": good_but_scripty}), encoding="utf-8")
+        pg.locator("nav button").nth(3).click(); pg.get_by_role("button", name="Check for updates now").click(); pg.locator("nav button").nth(0).click()
+        expect(pg.locator(".card.live")).to_contain_text("<b>Exam</b> day & more")       # shown as text, never run as markup
+        assert pg.evaluate("window.pwned") is None and pg.locator(".card.live b b").count() == 0 and not pg.errors
+        ctx.close()
+    finally:
+        (out / kid / "live.json").write_text(keep, encoding="utf-8")
 

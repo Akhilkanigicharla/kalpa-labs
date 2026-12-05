@@ -38,3 +38,13 @@ Akhil, 5 Dec 2026: "Font is good now prepare full and final production grade tra
 - Build: `python3 03-kits/tracker-app/build.py` writes `tracker-app/dist/<exam>/` (static files, own `_headers`, no server, no account, no tracking).
 - Live needs Akhil's "go", then the usual: `deploy_budget.py`, deploy, `deploys.csv`, smoke, tap sweep on the live URL.
 - Back: redeploy the previous commit's `dist`. Student data lives only on the phone under a versioned key; topic ids are frozen, so an older or newer build reads the same ticks.
+
+## Added the same evening: live updates (Akhil: "Enhance existing one for real time production grade")
+Reading taken: "real time" = a student who already has the app gets new official facts without reinstalling or being told to refresh.
+- Each exam's build now writes a small `live.json` (the dates and two fingerprints of the build). It is never cached (`sw.js` lets it through to the network; `_headers` says `no-store`).
+- When the phone is online the app asks for it: on opening, when the phone wakes, when the network comes back, at most once in 6 hours, or when the student taps "Check for updates now" under More.
+- If the dates are newer than the app's, they are used at once (countdown and plan change straight away) and a card on Today says what is new, each row with a link to the official notice. The accepted file is kept on the phone, so the news survives going offline until the app itself has updated.
+- A student who set an own date keeps it, and is offered "Use the official date". If the topic list changed too, the card offers "Refresh the app"; ticks are safe because topic ids are frozen.
+- Everything in the file is treated as hostile: wrong exam, wrong shape, a link that is not https, one odd row, or a broken file and the whole file is refused and nothing changes (tests). Text is shown as text.
+- Honest limit: an update reaches phones as fast as we publish it. The `exam-alerts` job finds a change, a person confirms it, the kits are rebuilt and deployed (the free Netlify plan allows about one deploy a day per site). That is same-day, not to-the-second. There is no push notification: that needs a server and the student's permission, and is not built.
+- Tests: `core.test.js` 48 (2 new), `test_app.py` 55 (3 new: the whole flow in light and dark including offline, own date and refresh; hostile files).

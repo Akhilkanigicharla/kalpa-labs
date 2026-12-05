@@ -10,3 +10,5 @@
   X-Robots-Tag: noindex
 /*/sw.js
   Cache-Control: no-cache
+/*/live.json
+  Cache-Control: no-store

@@ -160,6 +160,69 @@
     var on = kit.papers.length - (S.skip || []).length;
     return h('button', { type: 'button', class: 'btn wide', text: t('pick_state', { a: on, b: kit.papers.length }), on: { click: papersDialog } });
   }
+  // ---------- live updates: new official dates reach a student who already has the app ----------
+  // When the phone is online the app asks its own host for live.json (small, never cached). If the dates there are newer than
+  // the app's, they are used at once and a card on Today says what changed; a changed topic list offers a refresh.
+  // The accepted file is kept on the phone, so the news is still there offline until the app itself has updated.
+  var LIVE = { busy: false, state: '', news: null }, LIVE_EVERY = 6 * 3600 * 1000;
+  function liveKey() { return KEY + ':live'; }
+  function liveGet() { try { var x = JSON.parse(localStorage.getItem(liveKey()) || '{}'); return x && typeof x === 'object' ? x : {}; } catch (e) { return {}; } }
+  function liveSet(x) { try { localStorage.setItem(liveKey(), JSON.stringify(x)); } catch (e) { /* storage blocked: the check still works for this visit */ } }
+  function liveApply(data) {            // data has passed KT.checkLive
+    var news = KT.liveNews(kit, data);
+    if (!news) { LIVE.news = null; return; }
+    if (!kit.dates0) kit.dates0 = kit.dates;                 // the app's own rows, for "what is new"
+    news = KT.liveNews({ rev: kit.rev, trev: kit.trev, dates: kit.dates0 }, data);
+    kit.dates = data.dates; LIVE.news = news;
+  }
+  function liveBoot() {                 // offline or between checks: use what the phone already accepted for this build
+    var m = liveGet(), d0 = m.data && typeof m.data === 'object' ? m.data : {};          // stored after checking; checked again on the way back in
+    var data = m.base === kit.rev ? KT.checkLive({ v: 1, id: kit.id, rev: d0.rev, trev: d0.trev, checked: d0.checked, dates: d0.dates }, kit) : null;
+    if (data) liveApply(data); else if (m.data) liveSet({ at: m.at, seen: m.seen });
+  }
+  function liveCheck(force, cb) {
+    if (LIVE.busy || !kit.rev || location.protocol === 'file:') return;
+    var m = liveGet(), now = Date.now();
+    if (navigator.onLine === false) { LIVE.state = 'off'; if (cb) cb(); return; }
+    if (!force && m.at && now - m.at < LIVE_EVERY && now >= m.at) return;
+    LIVE.busy = true;
+    getJSON('live.json?t=' + now).then(function (raw) {
+      var data = KT.checkLive(raw, kit);
+      if (!data) throw new Error('bad live file');
+      var had = LIVE.news && LIVE.news.rev;
+      liveSet({ at: now, seen: m.seen, base: kit.rev, data: data.rev === kit.rev ? undefined : data });
+      if (data.rev === kit.rev) { if (kit.dates0) kit.dates = kit.dates0; LIVE.news = null; } else liveApply(data);
+      LIVE.state = 'ok';
+      if (LIVE.news && navigator.serviceWorker && navigator.serviceWorker.getRegistration) navigator.serviceWorker.getRegistration().then(function (r) { if (r) r.update(); }).catch(function () {});
+      if (S.welcomed && !dlg.open && ((LIVE.news && LIVE.news.rev) !== had || view === 'more')) render();
+    }).catch(function () { LIVE.state = navigator.onLine === false ? 'off' : 'fail'; }).then(function () { LIVE.busy = false; if (cb) cb(); });
+  }
+  function liveCard() {
+    var n = LIVE.news, m = liveGet();
+    if (!n || m.seen === n.rev) return null;
+    var rows = n.added.slice(0, 4).map(function (x) {
+      return h('li', {}, [h('b', { class: 'num', text: fmtDate(x.date) + (x.end ? ' – ' + fmtDate(x.end) : '') }), h('span', { text: S.lang === 'te' && x.event_te ? x.event_te : x.event }),
+        h('a', { class: 'small', href: x.source, target: '_blank', rel: 'noopener noreferrer', text: t('live_source') })]);
+    });
+    var c = KT.countdown(kit, day(), ''), kids = [h('b', { text: t('live_title') }), rows.length ? h('ul', { class: 'live-rows' }, rows) : h('p', { class: 'muted', text: t('live_generic') })];
+    if (S.target && c && n.added.some(function (x) { return x.exam; })) kids.push(h('p', { class: 'muted small', text: t('live_own', { date: fmtDate(S.target) }) }),
+      h('button', { type: 'button', class: 'btn wide', text: t('live_use_official'), on: { click: function () { S.target = ''; save(); render(); } } }));
+    if (n.build) kids.push(h('p', { class: 'muted small', text: t('live_refresh_sub') }), h('button', { type: 'button', class: 'btn wide', text: t('live_refresh'), on: { click: liveRefresh } }));
+    kids.push(h('button', { type: 'button', class: 'btn primary wide', text: t('live_ok'), on: { click: function () { var z = liveGet(); z.seen = n.rev; liveSet(z); render(); } } }));
+    return h('section', { class: 'card stack live', role: 'status' }, kids);
+  }
+  function liveRefresh() {              // fetch the new build, then reload once it is in charge (or after 6 s, whichever comes first)
+    var done = false, go = function () { if (!done) { done = true; location.reload(); } };
+    try { navigator.serviceWorker.addEventListener('controllerchange', go); navigator.serviceWorker.getRegistration().then(function (r) { if (r) r.update(); }); } catch (e) {}
+    setTimeout(go, 6000);
+  }
+  function liveStatus() {
+    var m = liveGet(), when = m.at ? new Date(m.at) : null, txt;
+    try { txt = when ? t('live_checked', { when: fmtDate(KT.iso(when)) + ', ' + when.toLocaleTimeString(S.lang === 'en' ? 'en-IN' : S.lang + '-IN', { hour: 'numeric', minute: '2-digit' }) }) : t('live_never'); }
+    catch (e) { txt = t('live_never'); }
+    if (navigator.onLine === false) txt = t('live_off') + (when ? ' ' + txt : '');
+    return h('p', { class: 'muted small live-status', text: txt });
+  }
   function partLabel(tp) { return t('part_of', { head: tp.head, a: tp.part[0], b: tp.part[1] }); }   // a long official line is cut into portions; this keeps its heading
   // The plan in plain words: pace, revisions a day, where the first round ends, and a straight warning when the days are too few.
   function planLines() {
@@ -179,6 +242,7 @@
   function today() {
     var d = day(), plan = KT.today(K(), S, d), c = KT.countdown(kit, d, S.target), out = h('div', {});
     out.appendChild(hero());
+    var news = liveCard(); if (news) out.appendChild(news);
     var pl = KT.plan(K(), S, d);
     if (c && c.finalStretch && c.days > 0 && !pl.unfit) out.appendChild(h('p', { class: 'stretch', role: 'note' }, [svg('alert'), h('span', { text: t('final', { n: c.days }) })]));
     if (kit.pick && !S.picked) out.appendChild(h('section', { class: 'card stack papers-ask' }, [h('b', { text: t('pick_title') }), h('p', { class: 'muted', text: t('pick_prompt', { n: kit.papers.length }) }),
@@ -577,6 +641,8 @@
       seg([['system', t('th_system')], ['light', t('th_light')], ['dark', t('th_dark')]], S.theme, function (v) { S.theme = v; save(); applyTheme(); render(); }, t('set_theme'))]));
     out.appendChild(h('section', { class: 'card stack' }, [h('h3', { text: t('date_title') }), dateNote(),
       h('button', { type: 'button', class: 'btn wide', text: S.target ? fmtDate(S.target) + ' · ' + t('date_title') : t('date_add'), on: { click: dateDialog } }),
+      liveStatus(), kit.rev && location.protocol !== 'file:' ? h('button', { type: 'button', class: 'btn wide', text: t('live_now'), on: { click: function () {
+        liveCheck(true, function () { if (view === 'more') render(); toast(t(LIVE.state === 'ok' ? (LIVE.news ? 'live_title' : 'live_none') : LIVE.state === 'off' ? 'live_off' : 'live_fail')); }); } } }) : null,
       h('h3', { text: t('set_load') }), loadSeg(function () { save(); render(); }), loadFit()]));
     if (kit.papers.length > 1) out.appendChild(h('section', { class: 'card stack' }, [h('h3', { text: t('pick_h') }), h('p', { class: 'muted', text: t('pick_sub') }), papersBtn()]));
     out.appendChild(reminderCard());
@@ -817,14 +883,17 @@
     kit = res[0]; L = res[1]; KEY = 'kalpa-tracker:' + kit.id + ':v2';
     S = load(); applyTheme();
     if (!canSave) warn(t('nosave'));
+    liveBoot();
     view = fromHash();
     if (S.welcomed) render(); else { app.textContent = ''; app.removeAttribute('aria-busy'); applyLang(); welcome(1); }   // nothing tappable behind the welcome
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {}); } catch (e) {}   // ask the phone not to clear our data
+    liveCheck(false);
   }).catch(fail);
 
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installEvt = e; if (S && view === 'more') render(); });
   window.addEventListener('popstate', function () { view = fromHash(); if (S && S.welcomed && !dlg.open) { render(); window.scrollTo(0, 0); } });
   window.addEventListener('offline', function () { if (L) toast(t('offline')); });
-  document.addEventListener('visibilitychange', function () { if (!document.hidden && S && S.welcomed && !dlg.open) render(); });  // a new day when the phone wakes
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && S && S.welcomed && !dlg.open) render(); if (!document.hidden && S) liveCheck(false); });  // a new day when the phone wakes
+  window.addEventListener('online', function () { if (S) liveCheck(false); });
   if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(function () {});
 })();

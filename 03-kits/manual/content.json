@@ -153,7 +153,10 @@
       "Their topics leave your plan. Nothing is deleted, and you can tick a paper again any time."]},
      {"title": "The app says there are not enough days.", "lines": [
       "The app counts your topics and the days to your exam. It tells you plainly when they do not fit.",
-      "Decide what to leave for last. Or change your date: {{nav_more}} → {{date_title}}."]}
+      "Decide what to leave for last. Or change your date: {{nav_more}} → {{date_title}}."]},
+     {"title": "How do I get a new exam date?", "lines": [
+      "When your phone is online, the app checks by itself. A new official date shows at the top of {{nav_today}}, with a link to the notice.",
+      "To check yourself: {{nav_more}} → {{live_now}}. Your ticks and notes stay as they are."]}
     ]},
    {"id": "help", "app": true, "kind": "cards", "title": "Need help?",
     "items": [
@@ -319,7 +322,10 @@
       "వాటి టాపిక్‌లు మీ ప్లాన్ నుంచి తొలగుతాయి. ఏదీ డిలీట్ కాదు; ఎప్పుడైనా మళ్లీ టిక్ చేయవచ్చు."]},
      {"title": "రోజులు సరిపోవని యాప్ చెబుతోంది.", "lines": [
       "యాప్ మీ టాపిక్‌లను, పరీక్షకు ఉన్న రోజులను లెక్కిస్తుంది. అవి సరిపోకపోతే ఆ విషయం సూటిగా చెబుతుంది.",
-      "చివరికి ఏవి వదిలేయాలో నిర్ణయించుకోండి. లేదా మీ తేదీ మార్చండి: {{nav_more}} → {{date_title}}."]}
+      "చివరికి ఏవి వదిలేయాలో నిర్ణయించుకోండి. లేదా మీ తేదీ మార్చండి: {{nav_more}} → {{date_title}}."]},
+     {"title": "కొత్త పరీక్ష తేదీ నాకు ఎలా తెలుస్తుంది?", "lines": [
+      "మీ ఫోన్ ఆన్‌లైన్‌లో ఉన్నప్పుడు యాప్ తనంతట తానే చూస్తుంది. కొత్త అధికారిక తేదీ {{nav_today}} పైన, నోటీసు లింక్‌తో కనిపిస్తుంది.",
+      "మీరే చూడాలంటే: {{nav_more}} → {{live_now}}. మీ టిక్‌లు, నోట్స్ అలాగే ఉంటాయి."]}
     ]},
    {"id": "help", "app": true, "kind": "cards", "title": "సహాయం కావాలా?",
     "items": [
@@ -485,7 +491,10 @@
       "उनके टॉपिक आपके प्लान से हट जाते हैं। कुछ भी डिलीट नहीं होता; कभी भी फिर टिक कर सकते हैं।"]},
      {"title": "ऐप कह रहा है कि दिन कम हैं।", "lines": [
       "ऐप आपके टॉपिक और परीक्षा तक के दिन गिनता है। जब वे पूरे नहीं बैठते, तो साफ़ बता देता है।",
-      "तय करें कि आखिर में क्या छोड़ना है। या अपनी तारीख बदलें: {{nav_more}} → {{date_title}}।"]}
+      "तय करें कि आखिर में क्या छोड़ना है। या अपनी तारीख बदलें: {{nav_more}} → {{date_title}}।"]},
+     {"title": "नई परीक्षा तारीख मुझे कैसे मिलेगी?", "lines": [
+      "जब आपका फ़ोन ऑनलाइन होता है, ऐप खुद जाँच लेता है। नई आधिकारिक तारीख {{nav_today}} में सबसे ऊपर, सूचना के लिंक के साथ दिखती है।",
+      "खुद जाँचने के लिए: {{nav_more}} → {{live_now}}। आपके टिक और नोट्स वैसे ही रहते हैं।"]}
     ]},
    {"id": "help", "app": true, "kind": "cards", "title": "मदद चाहिए?",
     "items": [

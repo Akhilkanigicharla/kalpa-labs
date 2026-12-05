@@ -11,6 +11,7 @@ self.addEventListener('activate', e => e.waitUntil(caches.keys()
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== self.location.origin) return;
+  if (/\/live\.json$/.test(u.pathname)) return;   // the live-update check always goes to the network (and simply fails offline)
   // Cache first (works on a cheap phone with no signal); our files only change with a new VERSION.
   e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(hit => hit || fetch(e.request).then(r => {
     if (r.ok && u.pathname.startsWith(new URL(self.registration.scope).pathname)) { const copy = r.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); }

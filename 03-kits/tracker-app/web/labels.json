@@ -300,7 +300,21 @@
   "r_note": "Each method has a checked source. Spreading them over these days is our own plan, not a research result.",
   "coach": "Today: {a} topics and {b} short revisions. Old ones first, then the new. Small steps, every day.",
   "coach_new": "Today: {a} topics. Small steps, every day.",
-  "coach_rev": "Today: {b} short revisions. Old ones first."
+  "coach_rev": "Today: {b} short revisions. Old ones first.",
+  "live_title": "New from the official site",
+  "live_generic": "The exam dates in this app were updated.",
+  "live_source": "Official notice",
+  "live_own": "You set your own date ({date}). The plan keeps using it.",
+  "live_use_official": "Use the official date",
+  "live_refresh_sub": "The syllabus list was also updated. Refresh to get it. Your ticks stay.",
+  "live_refresh": "Refresh the app",
+  "live_ok": "Got it",
+  "live_checked": "Checked for official updates: {when}",
+  "live_never": "Official updates are checked when you are online.",
+  "live_off": "You are offline. The app works as usual.",
+  "live_now": "Check for updates now",
+  "live_none": "No new official dates.",
+  "live_fail": "Could not check just now. Try again later."
  },
  "te": {
   "lang_name": "తెలుగు",
@@ -603,7 +617,21 @@
   "r_note": "ప్రతి పద్ధతికి సరిచూసిన ఆధారం ఉంది. వాటిని ఈ రోజులకు పంచడం మా సొంత ప్లాన్; అది పరిశోధన ఫలితం కాదు.",
   "coach": "ఈరోజు: {a} టాపిక్‌లు, {b} చిన్న రివిజన్‌లు. ముందు పాతవి, తర్వాత కొత్తవి. ప్రతి రోజూ చిన్న అడుగులు.",
   "coach_new": "ఈరోజు: {a} టాపిక్‌లు. ప్రతి రోజూ చిన్న అడుగులు.",
-  "coach_rev": "ఈరోజు: {b} చిన్న రివిజన్‌లు. ముందు పాతవి."
+  "coach_rev": "ఈరోజు: {b} చిన్న రివిజన్‌లు. ముందు పాతవి.",
+  "live_title": "అధికారిక సైట్ నుంచి కొత్త సమాచారం",
+  "live_generic": "ఈ యాప్‌లోని పరీక్ష తేదీలు మారాయి.",
+  "live_source": "అధికారిక నోటీసు",
+  "live_own": "మీరు మీ సొంత తేదీ ({date}) పెట్టారు. ప్లాన్ అదే వాడుతుంది.",
+  "live_use_official": "అధికారిక తేదీ వాడండి",
+  "live_refresh_sub": "సిలబస్ జాబితా కూడా మారింది. రిఫ్రెష్ చేస్తే అది వస్తుంది. మీ టిక్‌లు అలాగే ఉంటాయి.",
+  "live_refresh": "యాప్ రిఫ్రెష్ చేయండి",
+  "live_ok": "సరే",
+  "live_checked": "అధికారిక మార్పుల కోసం చివరిసారి చూసింది: {when}",
+  "live_never": "మీరు ఆన్‌లైన్‌లో ఉన్నప్పుడు అధికారిక మార్పులు చూస్తాం.",
+  "live_off": "మీరు ఆఫ్‌లైన్‌లో ఉన్నారు. యాప్ ఎప్పటిలాగే పనిచేస్తుంది.",
+  "live_now": "ఇప్పుడే కొత్త సమాచారం చూడండి",
+  "live_none": "కొత్త అధికారిక తేదీలు లేవు.",
+  "live_fail": "ఇప్పుడు చూడలేకపోయాం. కాసేపటి తర్వాత ప్రయత్నించండి."
  },
  "hi": {
   "lang_name": "हिन्दी",
@@ -906,6 +934,20 @@
   "r_note": "हर तरीके का जाँचा हुआ स्रोत है। इन्हें इन दिनों में बाँटना हमारा अपना प्लान है, किसी शोध का नतीजा नहीं।",
   "coach": "आज: {a} टॉपिक और {b} छोटे दोहराव। पहले पुराने, फिर नए। हर दिन छोटे कदम।",
   "coach_new": "आज: {a} टॉपिक। हर दिन छोटे कदम।",
-  "coach_rev": "आज: {b} छोटे दोहराव। पहले पुराने।"
+  "coach_rev": "आज: {b} छोटे दोहराव। पहले पुराने।",
+  "live_title": "आधिकारिक साइट से नई जानकारी",
+  "live_generic": "इस ऐप में परीक्षा की तारीखें बदली गई हैं।",
+  "live_source": "आधिकारिक सूचना",
+  "live_own": "आपने अपनी तारीख ({date}) डाली है। प्लान वही इस्तेमाल करता रहेगा।",
+  "live_use_official": "आधिकारिक तारीख अपनाएँ",
+  "live_refresh_sub": "सिलेबस की सूची भी बदली है। रीफ़्रेश करने पर वह आ जाएगी। आपके टिक बने रहेंगे।",
+  "live_refresh": "ऐप रीफ़्रेश करें",
+  "live_ok": "ठीक है",
+  "live_checked": "आधिकारिक बदलाव आख़िरी बार देखे गए: {when}",
+  "live_never": "जब आप ऑनलाइन होंगे तब आधिकारिक बदलाव देखे जाएँगे।",
+  "live_off": "आप ऑफ़लाइन हैं। ऐप पहले की तरह चलता है।",
+  "live_now": "अभी नई जानकारी देखें",
+  "live_none": "कोई नई आधिकारिक तारीख नहीं।",
+  "live_fail": "अभी जाँच नहीं हो सकी। थोड़ी देर बाद कोशिश करें।"
  }
 }

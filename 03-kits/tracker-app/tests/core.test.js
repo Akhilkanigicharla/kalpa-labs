@@ -555,3 +555,29 @@ test('a chaotic year: skipped days, undo, changed dates, loads, papers and backu
     }
   }
 });
+
+// ---------- live updates: new official dates reach a student who already has the app ----------
+test('live: a good update is accepted; anything odd from the network is refused whole', () => {
+  const good = { v: 1, id: 'demo-exam', rev: 'abc123def0', trev: '0123456789', checked: '2026-12-06',
+    dates: [{ date: '2027-03-14', event: 'Exam day', event_te: 'పరీక్ష రోజు', source: 'https://tgpsc.gov.in/n', exam: true, end: '2027-03-15' }] };
+  const ok = KT.checkLive(good, kit);
+  assert.deepEqual(ok, { rev: 'abc123def0', trev: '0123456789', checked: '2026-12-06', dates: [{ date: '2027-03-14', event: 'Exam day', event_te: 'పరీక్ష రోజు', source: 'https://tgpsc.gov.in/n', exam: true, end: '2027-03-15' }] });
+  const bad = [null, 'x', [], { ...good, v: 2 }, { ...good, id: 'other' }, { ...good, rev: '<script>' }, { ...good, checked: 'today' }, { ...good, dates: 'none' },
+    { ...good, dates: Array(60).fill(good.dates[0]) }, { ...good, dates: [{ ...good.dates[0], source: 'javascript:alert(1)' }] }, { ...good, dates: [{ ...good.dates[0], source: 'http://tgpsc.gov.in' }] },
+    { ...good, dates: [{ ...good.dates[0], date: '2027-13-40' }] }, { ...good, dates: [{ ...good.dates[0], event: 'x'.repeat(400) }] }, { ...good, dates: [{ ...good.dates[0], exam: 'yes' }] },
+    { ...good, dates: [{ ...good.dates[0], end: '2027-03-01' }] }, { ...good, dates: [{ ...good.dates[0], event: { toString() { return 'x'; } } }] }];
+  bad.forEach((b, i) => assert.equal(KT.checkLive(b, kit), null, 'bad case ' + i));
+  const extra = KT.checkLive({ ...good, evil: '<img>', dates: [{ ...good.dates[0], onclick: 'x' }] }, kit);     // unknown keys are dropped, not kept
+  assert.deepEqual(Object.keys(extra).sort(), ['checked', 'dates', 'rev', 'trev']); assert.equal(extra.dates[0].onclick, undefined);
+});
+
+test('live: what is new for the student, and nothing when the app is already up to date', () => {
+  const k = { ...kit, rev: 'aaaaaaaaaa', trev: 'bbbbbbbbbb' };
+  const same = { rev: 'aaaaaaaaaa', trev: 'bbbbbbbbbb', checked: '2026-12-06', dates: k.dates };
+  assert.equal(KT.liveNews(k, same), null);
+  const added = { rev: 'cccccccccc', trev: 'bbbbbbbbbb', checked: '2026-12-06', dates: k.dates.concat([{ date: '2027-01-05', event: 'Admit card', source: 'https://x.gov.in/a', exam: false }]) };
+  assert.deepEqual(KT.liveNews(k, added), { rev: 'cccccccccc', added: [{ date: '2027-01-05', event: 'Admit card', source: 'https://x.gov.in/a', exam: false }], gone: 0, build: false });
+  const moved = { rev: 'dddddddddd', trev: 'eeeeeeeeee', checked: '2026-12-06', dates: [{ date: '2027-03-01', event: 'Exam day', source: 'https://x.gov.in/a', exam: true }] };
+  const n = KT.liveNews(k, moved);
+  assert.deepEqual([n.added.length, n.gone, n.build], [1, k.dates.length, true]);     // old rows gone, a new one, and the syllabus list changed too
+});

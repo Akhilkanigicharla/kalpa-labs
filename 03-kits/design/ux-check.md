@@ -109,3 +109,18 @@ Tests: `node --test 03-kits/tracker-app/tests/core.test.js` (46) and `python3 -m
 | 20 | Graceful error recovery | Done: a broken or hostile backup cannot strand a topic (it shows as one day left); a year of chaotic use is simulated in the tests. |
 
 Missing: a native reader for the Telugu and Hindi wording (C107). "How to remember it" notes exist for Group 2 and Group 3 only.
+
+# UX check: live updates (`03-kits/tracker-app`) · 5 Dec 2026
+
+| # | Pattern | Status |
+|---|---|---|
+| 1 | Optimistic UI | Done: new official dates are used at once; no reload. |
+| 4 | Autosave | Done: the accepted update and "Got it" are kept on the phone. |
+| 5 | Loading states | Done: the check runs in the background; "Check for updates now" answers with a toast (new, none, offline, could not check). |
+| 6 | Empty states | Done: nothing is shown when there is nothing new; the More screen says when the last check was. |
+| 8 | Destructive action protection | Done: an update never touches ticks; the student's own date is kept until they choose the official one. |
+| 12 | Notifications | Done: one card on Today with the date, what it is, and the official link; dismissed with "Got it". |
+| 16 | Mobile layout | Done: card buttons and links 44 px or more, no sideways scroll, light + dark (test). |
+| 20 | Graceful error recovery | Done: offline, broken, oversized or hostile live file changes nothing and shows no error (test). |
+
+Other rows: not relevant to this change (no new form, table, search, tier or page).

@@ -300,6 +300,36 @@
       got: got, total: total, tried: tried == null ? 0 : tried, right: right == null ? 0 : right, p: paperIndex(f.paper, kit) } };
   }
 
+  // Live updates. The host serves a small live.json per exam (dates + the build's fingerprints). Everything in it is
+  // hostile until checked: wrong shape, a non-https link or one odd row and the whole file is refused; unknown keys are dropped.
+  var REV = /^[a-f0-9]{6,40}$/;
+  function checkLive(raw, kit) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw) || raw.v !== 1 || raw.id !== kit.id) return null;
+    if (typeof raw.rev !== 'string' || !REV.test(raw.rev) || typeof raw.trev !== 'string' || !REV.test(raw.trev) || !isIso(raw.checked)) return null;
+    if (!Array.isArray(raw.dates) || raw.dates.length > 40) return null;
+    var dates = [];
+    for (var i = 0; i < raw.dates.length; i++) {
+      var x = raw.dates[i];
+      if (!x || typeof x !== 'object' || !isIso(x.date) || typeof x.event !== 'string' || !x.event || x.event.length > 200 || typeof x.exam !== 'boolean') return null;
+      if (typeof x.source !== 'string' || x.source.length > 300 || !/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/[^\s<>"']*)?$/i.test(x.source)) return null;
+      if (x.event_te !== undefined && (typeof x.event_te !== 'string' || x.event_te.length > 200)) return null;
+      if (x.end !== undefined && (!isIso(x.end) || x.end < x.date)) return null;
+      var row = { date: x.date, event: x.event, source: x.source, exam: x.exam };
+      if (x.event_te) row.event_te = x.event_te;
+      if (x.end) row.end = x.end;
+      dates.push(row);
+    }
+    return { rev: raw.rev, trev: raw.trev, checked: raw.checked, dates: dates };
+  }
+  // What changed for a student whose app holds `kit`: date rows that are new, how many old rows went, and whether the topic list changed (needs a refresh).
+  function liveNews(kit, live) {
+    if (!live || live.rev === kit.rev) return null;
+    function key(x) { return x.date + '|' + (x.end || '') + '|' + x.event; }
+    var old = {}, now = {};
+    (kit.dates || []).forEach(function (x) { old[key(x)] = 1; }); live.dates.forEach(function (x) { now[key(x)] = 1; });
+    return { rev: live.rev, added: live.dates.filter(function (x) { return !old[key(x)]; }), gone: (kit.dates || []).filter(function (x) { return !now[key(x)]; }).length, build: live.trev !== kit.trev };
+  }
+
   // Backup import: everything from a file is hostile until checked. Unknown keys and topics are dropped.
   function importState(text, kit) {
     if (typeof text !== 'string') return { ok: false, error: 'imp_bad' };
@@ -422,7 +452,7 @@
   }
 
   var KT = { MISTAKE_GAPS: MISTAKE_GAPS, MAX_MISTAKES: MAX_MISTAKES, checkMistake: checkMistake, addMistake: addMistake, mistakesDue: mistakesDue, mistakeCauses: mistakeCauses, retryMistake: retryMistake, mistakeCount: mistakeCount, weakestPaper: weakestPaper, STATUS: STATUS, REV_PER_DAY: REV_PER_DAY, MAX_IMPORT: MAX_IMPORT, iso: iso, isIso: isIso, addDays: addDays, daysBetween: daysBetween, fresh: fresh,
-    topicState: topicState, countdown: countdown, perDay: perDay, plan: plan, study: study, dayRoles: dayRoles, checkSkip: checkSkip, scope: scope, revCap: revCap, isOpen: isOpen, DEPTH_MAX: DEPTH_MAX, revisionsDue: revisionsDue, today: today, learn: learn, revise: revise,
+    topicState: topicState, countdown: countdown, perDay: perDay, plan: plan, study: study, checkLive: checkLive, liveNews: liveNews, dayRoles: dayRoles, checkSkip: checkSkip, scope: scope, revCap: revCap, isOpen: isOpen, DEPTH_MAX: DEPTH_MAX, revisionsDue: revisionsDue, today: today, learn: learn, revise: revise,
     undo: undo, setStatus: setStatus, streak: streak, subjects: subjects, mockRows: mockRows, checkMock: checkMock,
     importState: importState, exportState: exportState,
     TIMER_MIN: TIMER_MIN, timerLeft: timerLeft, logMinutes: logMinutes, stopTimer: stopTimer,

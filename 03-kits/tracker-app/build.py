@@ -309,11 +309,19 @@ def build_one(k, out):
     shutil.copy2(TOKENS, o / "tokens.css")
     page = (o / "index.html").read_text(encoding="utf-8").replace("{{SHORT}}", html.escape(k["short"]))
     (o / "index.html").write_text(page, encoding="utf-8")
-    (o / "kit.json").write_text(json.dumps(kit_json(k), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    kit = kit_json(k)
+    # Fingerprints for live updates: rev = everything the student sees, trev = the topic list (a change there needs a refresh).
+    kit["trev"] = hashlib.sha1(json.dumps([[t["id"], t["en"], t.get("te", "")] for t in kit["topics"]], ensure_ascii=False).encode()).hexdigest()[:10]
+    kit["rev"] = hashlib.sha1(json.dumps(kit, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:10]
+    (o / "kit.json").write_text(json.dumps(kit, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    # live.json: the small file a phone asks for when it is online (never cached, see sw.js and _headers).
+    live = {"v": 1, "id": kit["id"], "rev": kit["rev"], "trev": kit["trev"], "checked": kit["checked"],
+            "dates": [{a: b for a, b in d.items() if a in ("date", "event", "event_te", "source", "exam", "end") and b not in ("", None)} for d in kit["dates"]]}
+    (o / "live.json").write_text(json.dumps(live, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (o / "manifest.webmanifest").write_text(json.dumps(manifest(k), ensure_ascii=False, indent=1), encoding="utf-8")
     man = json.loads(MANUAL.read_text(encoding="utf-8"))   # A369 "How to use" screen: the manual's app sections, offline
     (o / "manual.json").write_text(json.dumps(manual_json(man, contact()), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    hsh = hashlib.sha1(b"".join(p.read_bytes() for p in sorted(o.rglob("*")) if p.is_file() and p.name != "sw.js")).hexdigest()[:12]
+    hsh = hashlib.sha1(b"".join(p.read_bytes() for p in sorted(o.rglob("*")) if p.is_file() and p.name not in ("sw.js", "live.json"))).hexdigest()[:12]
     sw = o / "sw.js"; sw.write_text(sw.read_text(encoding="utf-8").replace("__VERSION__", hsh), encoding="utf-8")
     return o
 

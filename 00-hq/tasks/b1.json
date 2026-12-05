@@ -792,12 +792,11 @@
   "details": "For BotBhai real-estate clients posting Shorts cut from a walkthrough (price, parking, sunlight, balcony clips): write 8 Short title templates (max 60 characters, no < or >, placeholders {area} {bhk} {price}) and one 2-line description template, each in English, Telugu script, Hindi script, Tenglish and Hinglish. No guaranteed-return or 'best deal' claims; add a '#ad' line variant for paid promotion (ASCI).",
   "min_items": 40,
   "tries": 1,
-  "status": "todo",
+  "status": "review",
   "priority": "P2",
   "created": "2026-12-04T16:30:00Z",
-  "updated": "2026-12-05T11:15:33Z",
-  "output": "00-hq/knowledge/K220.md",
-  "vigil_notes": "FIX: incomplete, 8 of 40 required items. Write all 40, numbered 1 to 40."
+  "updated": "2026-12-05T11:36:46Z",
+  "output": "00-hq/knowledge/K220.md"
  },
  {
   "id": "K221",
@@ -809,12 +808,13 @@
   ],
   "details": "For an interactive figure on the BotBhai page showing an appointment book whose slot locks when a customer books on WhatsApp: write 8 short labels (max 5 words each) for the steps (customer asks, bot shows free slots, customer picks, slot locks, owner sees it, reminder sent, customer arrives, review asked) and a 1-sentence caption, in English and Telugu script. Plain words a salon owner uses.",
   "min_items": 9,
-  "tries": 0,
+  "tries": 1,
   "status": "todo",
   "priority": "P2",
   "created": "2026-12-04T16:30:00Z",
-  "updated": "2026-12-04T16:30:00Z",
-  "output": "00-hq/knowledge/K221.md"
+  "updated": "2026-12-05T11:37:33Z",
+  "output": "00-hq/knowledge/K221.md",
+  "vigil_notes": "FIX: incomplete, 8 of 9 required items. Write all 9, numbered 1 to 9."
  },
  {
   "id": "K223",

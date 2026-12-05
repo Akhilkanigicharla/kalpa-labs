@@ -338,30 +338,30 @@
   "world": "b7",
   "priority": "P2",
   "owner": "Trading",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-05T10:00:00Z",
   "context_chars": 8000,
   "min_items": 19,
   "title": "A249 prep: one line per Critical Trading video saying if it is a rule-based daily-bar strategy",
   "details": "Read 07-trading/research/critical-trading-playlist-2026-11-28.md. For each of the 19 titles write: title | rule-based daily-bar strategy? yes/no | the rule in one sentence if yes (entry, exit, stop) | testable on NSE ETFs? yes/no. Do not invent rules not in the title or description; write 'unknown' instead. Paper research, no tips.",
-  "updated": "2026-12-05T11:14:42Z",
+  "updated": "2026-12-05T11:36:38Z",
   "tries": 2,
-  "vigil_notes": "FIX:\n*   Replace all \"UNVERIFIED\" titles with the actual video titles from the repo file `07-trading/research/critical-trading-playlist-2026-11-28.md`.\n*   Update the \"Rule-based daily-bar strategy?\" and \"Rule (if any)\" fields based on the content in the repo file, rather than defaulting to \"no\" and \"unknown\".\n*   Verify \"Testable on NSE ETFs?\" against the repo data; do not assume \"no\" without evidence.\n*   Remove the footer note claiming the file was \"not accessible\"; the repo files are provided and must be used."
+  "output": "00-hq/knowledge/K225.md"
  },
  {
   "id": "K227",
   "world": "b7",
   "priority": "P2",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-05T13:00:00Z",
   "context_chars": 8000,
   "owner": "Trading",
   "min_items": 40,
   "title": "A119 follow-up: past event dates 2015-2026 for the paper event-day filter",
   "details": "List every RBI MPC policy decision date, India CPI release date and US FOMC decision date from Jan 2015 to Nov 2026. One row each: date (YYYY-MM-DD) | event | source 1 URL | source 2 URL. Official sites first (rbi.org.in, mospi.gov.in, federalreserve.gov). If you cannot find two sources write 'unverified'. Do not guess dates. Paper research only, no tips.",
-  "updated": "2026-12-05T11:15:30Z",
+  "updated": "2026-12-05T11:37:31Z",
   "tries": 1,
-  "vigil_notes": "FIX: incomplete, 0 of 40 required items. Write all 40, numbered 1 to 40."
+  "output": "00-hq/knowledge/K227.md"
  },
  {
   "id": "K228",

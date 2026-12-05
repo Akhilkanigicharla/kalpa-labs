@@ -176,7 +176,9 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends libreoffice-calc-nogui
-      - run: pip install openpyxl==3.1.5
+      - run: pip install openpyxl==3.1.5 pyyaml==6.0.3 pytest==9.1.1
+      - name: Tracker topic ids stay frozen (A405, saved ticks never orphaned)
+        run: python -m pytest -q 03-kits/tracker-app/tests/test_topic_ids.py
       - name: Tax + SIP kit recalculated in LibreOffice vs the site's tax engine
         run: python 03-kits/tax-sip/test_kit.py
       - name: GATE 2027 kit (Lite/Kit/Pro) recalculated in LibreOffice

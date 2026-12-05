@@ -21,3 +21,29 @@ PASS (worth putting on the demo as the default): more trades than B, and average
 and average R not below B's in either half.
 If a variant only gives more trades at the same or worse result per trade, it is reported as that, and whether
 to switch the demo to it is Akhil's choice. Nothing here is for real money. Research only, not investment advice.
+
+## 1. Results (run 5 Dec 2026; section 0 pushed first in `f59ecc0`)
+
+**Short answer: 0 of 4 pass. The settings do add trades (up to 17% more), and every added trade has the same slightly negative result as the ones the bot already takes. No setting was changed. Trials count is now 256.**
+
+| Variant | Trades 2009–2026 | A week | Win % | Avg R | Total R | To 2017 | From 2018 | 2026 trades | 2026 total R | Week 30 Nov–4 Dec | Verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| B now | 17,791 | 19.2 | 34.6% | -0.019 | -342.7 | -0.029 | -0.009 | 839 | -51.1 | 14 | now |
+| M1 more strategies | 20,159 | 21.8 | 34.7% | -0.020 | -397.3 | -0.023 | -0.016 | 968 | -34.1 | 16 | fail |
+| M2 news block 30 min | 18,486 | 20.0 | 34.6% | -0.018 | -337.6 | -0.026 | -0.011 | 880 | -62.1 | 19 | fail |
+| M3 no spike filter | 17,624 | 19.1 | 34.5% | -0.021 | -369.1 | -0.027 | -0.014 | 826 | -49.4 | 14 | fail |
+| M4 all three | 20,865 | 22.6 | 34.7% | -0.021 | -444.5 | -0.017 | -0.025 | 992 | -48.9 | 22 | fail |
+
+The three strategies M1 adds, over 2009–2026: fresh_v short 4h 1,983 trades at -0.001R; qm long 2h 275 trades at -0.140R; qm short 4h 110 trades at -0.127R.
+
+Notes:
+- These counts have no sizing skip (results are in R, not tied to a $10K account), so the week shows 14 for B where A384's account-sized run showed 12 and the live account 9.
+- The spike filter does not cost trades: without it the bot takes slightly fewer (a filled order keeps its strategy busy).
+- A384's reply to Akhil gave 878 trades for the old mix in 2026; the right sum is 839. The −51R was right.
+
+### What the numbers say
+1. **More trades is easy and changes nothing:** 19 a week now, 23 with everything switched on, all at about −0.02R a trade before any commission.
+2. **Trade count is not what holds the bot back.** Each trade is a coin flip at a 2R target that wins 34.6% of the time; a break-even coin at 2R wins 33.3% and the spread and gaps take the rest.
+3. **Nothing here justifies changing the demo settings**, and nothing is for real money.
+
+Run again: `cd 07-trading && python3 research/more_trades.py /tmp/gold_m1_stitched.parquet` (about 4 minutes). Numbers: `reports/more-trades-2026-12-05.json`. Research only, not investment advice.

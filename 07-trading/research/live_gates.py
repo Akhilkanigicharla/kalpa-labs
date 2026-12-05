@@ -52,7 +52,7 @@ def extra_events(first, last) -> pd.DatetimeIndex:
     return pd.DatetimeIndex(sorted(out))
 
 
-def gates(m1s: pd.DataFrame, events_csv: str = EVENTS, extended: bool = False):
+def gates(m1s: pd.DataFrame, events_csv: str = EVENTS, extended: bool = False, news_min: int = NEWS_MIN, spike: bool = True):
     """Merged [start, end) intervals, in server-time seconds, during which the EA's gate is shut."""
     from winner_anatomy import utc_to_srv
     days = pd.date_range(m1s.index[0].normalize(), m1s.index[-1].normalize() + pd.Timedelta("1D"), freq="1D")
@@ -61,11 +61,12 @@ def gates(m1s: pd.DataFrame, events_csv: str = EVENTS, extended: bool = False):
     if extended:
         eu = eu.append(extra_events(m1s.index[0], m1s.index[-1])).sort_values()
     e = utc_to_srv(eu)
-    e = e[~e.isna()]; iv.append((_sec(e - pd.Timedelta(minutes=NEWS_MIN)), _sec(e + pd.Timedelta(minutes=NEWS_MIN))))   # news
+    e = e[~e.isna()]; iv.append((_sec(e - pd.Timedelta(minutes=news_min)), _sec(e + pd.Timedelta(minutes=news_min))))   # news
     b = m1s.resample("15min").agg({"high": "max", "low": "min", "close": "last"}).dropna()
     pc = b.close.shift(1); tr = pd.concat([b.high - b.low, (b.high - pc).abs(), (b.low - pc).abs()], axis=1).max(axis=1)
-    spike = (b.high - b.low) > SPIKE_ATR * tr.rolling(14).mean().shift(1)                                    # bar k against ATR of bar k-1
-    t = b.index[spike.values] + pd.Timedelta("15min"); iv.append((_sec(t), _sec(t + pd.Timedelta("15min"))))
+    hit = (b.high - b.low) > SPIKE_ATR * tr.rolling(14).mean().shift(1)                                      # bar k against ATR of bar k-1
+    if spike:
+        t = b.index[hit.values] + pd.Timedelta("15min"); iv.append((_sec(t), _sec(t + pd.Timedelta("15min"))))
     fri = days[days.dayofweek == 4]; u0 = fri + pd.Timedelta("20h"); u1 = fri + pd.Timedelta("3D8h")           # Fri 20:00 to Mon 08:00 GMT
     iv.append((_sec(utc_to_srv(u0)), _sec(utc_to_srv(u1))))
     s = np.concatenate([a for a, _ in iv]); x = np.concatenate([b_ for _, b_ in iv]); o = np.argsort(s); s, x = s[o], x[o]

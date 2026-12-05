@@ -311,11 +311,13 @@
   "world": "b7",
   "priority": "P2",
   "owner": "Trading",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-03T10:30:00Z",
   "context_chars": 5000,
   "title": "A297 explainer: why no momentum ETF agent yet (English + Telugu)",
-  "details": "Read 07-trading/research/momentum-etf-a297-2026-12-03.md. Write a 6-line plain-English note for a beginner: what a momentum ETF is, what TER and tracking error mean (one line each), which ETF is cheapest and why, why the gate said no (too little history), when to look again. Then the same in Telugu script. Use only numbers in the note. Paper research, no tips."
+  "details": "Read 07-trading/research/momentum-etf-a297-2026-12-03.md. Write a 6-line plain-English note for a beginner: what a momentum ETF is, what TER and tracking error mean (one line each), which ETF is cheapest and why, why the gate said no (too little history), when to look again. Then the same in Telugu script. Use only numbers in the note. Paper research, no tips.",
+  "updated": "2026-12-05T10:24:31Z",
+  "output": "00-hq/knowledge/K206.md"
  },
  {
   "id": "K224",
@@ -326,7 +328,10 @@
   "created": "2026-12-05T10:00:00Z",
   "context_chars": 6000,
   "title": "A361 explainer: what trading costs do to the gold bot (English + Telugu)",
-  "details": "Read 07-trading/research/validation/cost-check-2026-12-05.md. Write 6 plain-English lines for a beginner: what spread, commission and swap are (one line each), what the bot's cost model assumes ($1.00 per ounce round trip), what was measured ($0.44-0.52), and at what cost the bot stops working ($1.75-2.00). Then the same in Telugu script. Only numbers from the report. Demo research, no tips."
+  "details": "Read 07-trading/research/validation/cost-check-2026-12-05.md. Write 6 plain-English lines for a beginner: what spread, commission and swap are (one line each), what the bot's cost model assumes ($1.00 per ounce round trip), what was measured ($0.44-0.52), and at what cost the bot stops working ($1.75-2.00). Then the same in Telugu script. Only numbers from the report. Demo research, no tips.",
+  "updated": "2026-12-05T10:25:49Z",
+  "tries": 1,
+  "vigil_notes": "FIX:\n*   Mark the specific cost figures ($1.00, $0.44–$0.52, $1.75–$2.00) as UNVERIFIED, as they are not present in the provided (empty) repo files.\n*   Change the list length from 6 items to 5 or fewer to comply with the \"lists of 5 at most\" rule."
  },
  {
   "id": "K225",

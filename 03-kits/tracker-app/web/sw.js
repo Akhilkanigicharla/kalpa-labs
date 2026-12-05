@@ -2,8 +2,9 @@
 // build.py writes the real VERSION (a hash of the files), so a new build replaces the old cache.
 const VERSION = 'kalpa-tracker-__VERSION__';
 const SHELL = ['./', 'index.html', '404.html', 'app.css', 'tokens.css', 'core.js', 'app.js', 'kit.json', 'labels.json', 'manual.json', 'manifest.webmanifest', 'icon.svg',
-  'fonts/rozha-one-latin-400-normal.woff', 'fonts/anek-latin-latin-600-normal.woff', 'fonts/anek-latin-latin-700-normal.woff',
-  'fonts/anek-telugu-telugu-400-normal.woff', 'fonts/anek-telugu-telugu-700-normal.woff', 'fonts/anek-devanagari-devanagari-700-normal.woff'];
+  'fonts/noto-sans-latin-400-normal.woff2', 'fonts/noto-sans-latin-600-normal.woff2', 'fonts/noto-serif-latin-600-normal.woff2',
+  'fonts/noto-sans-telugu-telugu-400-normal.woff2', 'fonts/noto-sans-telugu-telugu-600-normal.woff2', 'fonts/noto-serif-telugu-telugu-600-normal.woff2',
+  'fonts/noto-sans-devanagari-devanagari-400-normal.woff2', 'fonts/noto-sans-devanagari-devanagari-600-normal.woff2', 'fonts/noto-serif-devanagari-devanagari-600-normal.woff2'];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys()
   .then(ks => Promise.all(ks.filter(k => k.startsWith('kalpa-tracker-') && k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())));

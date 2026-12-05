@@ -109,7 +109,7 @@ def test_pdfs_built_with_every_picture(built):
             assert f.exists() and f.stat().st_size > 10_000, f"{lang}: missing picture {src}"
         fonts = {str(fo.get("/BaseFont", "")) for pg in r.pages for fo in (pg.get("/Resources", {}).get("/Font", {}) or {}).values()
                  for fo in [fo.get_object()]}
-        need = {"te": "Telugu", "hi": "Devanagari", "en": "Anek"}[lang]
+        need = {"te": "NotoSansTelugu", "hi": "NotoSansDevanagari", "en": "NotoSans-"}[lang]
         assert any(need in f for f in fonts), f"{lang}: font {need} not embedded: {fonts}"
     for lang in ("en", "te", "hi"):
         for shot in MB.TRACKER_SHOTS:

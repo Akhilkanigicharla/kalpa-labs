@@ -1,18 +1,26 @@
 /* Kalpa study tracker v2. Palette = 00-hq/design/tokens.css only; b3 world colour is --l3. Fonts self-hosted (OFL, see fonts/). */
-@font-face{font-family:"Rozha One";src:url(fonts/rozha-one-latin-400-normal.woff) format("woff");font-weight:400;font-display:swap}
-@font-face{font-family:"Anek Latin";src:url(fonts/anek-latin-latin-600-normal.woff) format("woff");font-weight:400 600;font-display:swap}
-@font-face{font-family:"Anek Latin";src:url(fonts/anek-latin-latin-700-normal.woff) format("woff");font-weight:700;font-display:swap}
-@font-face{font-family:"Anek Telugu";src:url(fonts/anek-telugu-telugu-400-normal.woff) format("woff");font-weight:400 600;font-display:swap}
-@font-face{font-family:"Anek Telugu";src:url(fonts/anek-telugu-telugu-700-normal.woff) format("woff");font-weight:700;font-display:swap}
-@font-face{font-family:"Anek Devanagari";src:url(fonts/anek-devanagari-devanagari-700-normal.woff) format("woff");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Noto Sans";src:url(fonts/noto-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Noto Sans";src:url(fonts/noto-sans-latin-600-normal.woff2) format("woff2");font-weight:500 700;font-display:swap}
+@font-face{font-family:"Noto Sans Telugu";src:url(fonts/noto-sans-telugu-telugu-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Noto Sans Telugu";src:url(fonts/noto-sans-telugu-telugu-600-normal.woff2) format("woff2");font-weight:500 700;font-display:swap}
+@font-face{font-family:"Noto Sans Devanagari";src:url(fonts/noto-sans-devanagari-devanagari-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Noto Sans Devanagari";src:url(fonts/noto-sans-devanagari-devanagari-600-normal.woff2) format("woff2");font-weight:500 700;font-display:swap}
+@font-face{font-family:"Noto Serif";src:url(fonts/noto-serif-latin-600-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Noto Serif Telugu";src:url(fonts/noto-serif-telugu-telugu-600-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Noto Serif Devanagari";src:url(fonts/noto-serif-devanagari-devanagari-600-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+/* Reading set (Akhil, 5 Dec 2026: "people need to read"): Noto Sans for text, Noto Serif for headings, the same family in English,
+   Telugu and Hindi. The heaviest weight is 600; a 700 in a rule below resolves to it. */
 :root{--world:var(--l3);--ease:cubic-bezier(.23,1,.32,1);--tap:48px;--nav:64px;
-  --f-body:"Anek Latin","Anek Telugu","Anek Devanagari",ui-sans-serif,system-ui,sans-serif}
+  --f-body:"Noto Sans","Noto Sans Telugu","Noto Sans Devanagari",ui-sans-serif,system-ui,sans-serif;
+  --f-display:"Noto Serif","Noto Serif Telugu","Noto Serif Devanagari",Georgia,serif}
 *{box-sizing:border-box}
 html{scroll-padding:calc(env(safe-area-inset-top,0px) + 64px) 0 calc(var(--nav) + env(safe-area-inset-bottom,0px) + 16px);-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;background:var(--bg);overscroll-behavior:none}
 body{margin:0;min-height:100dvh;background:var(--bg);color:var(--fg);font:400 17px/1.5 var(--f-body);-webkit-font-smoothing:antialiased;overflow-wrap:anywhere;
   padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom,0px) + 16px)}
-h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.15;text-wrap:balance;margin:0}
-:lang(te) h1,:lang(te) h2,:lang(te) h3,:lang(hi) h1,:lang(hi) h2,:lang(hi) h3{font-family:var(--f-body);font-weight:700}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;line-height:1.25;text-wrap:balance;margin:0}
+:lang(te) .small,:lang(hi) .small{font-size:15px}
+:lang(te) body,:lang(hi) body{line-height:1.65}                 /* Telugu and Hindi carry marks above and below the line */
+:lang(te) h1,:lang(te) h2,:lang(te) h3,:lang(hi) h1,:lang(hi) h2,:lang(hi) h3{line-height:1.45}
 p{margin:0;text-wrap:pretty}
 a{color:var(--accent)}
 button,a,[role=button],summary,select{touch-action:manipulation}
@@ -75,8 +83,9 @@ main{max-width:640px;margin:0 auto;padding:16px 16px 0;outline:none}
 .task.done{background:color-mix(in srgb,var(--world) 7%,var(--panel))}
 .task.done .tn{color:var(--muted);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--muted) 60%,transparent)}
 .tb{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.tn{font-size:17px;font-weight:600;line-height:1.3}
-.tm{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 8px}
+.tn{font-size:17px;font-weight:600;line-height:1.35}
+:lang(te) .tn,:lang(hi) .tn{line-height:1.5}
+.tm{font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:2px}
 .tag{font-weight:600;color:var(--world)}
 .tag.rev{color:var(--l2)}
 .late{color:var(--bad);font-weight:600}
@@ -262,7 +271,7 @@ input[type=date],input[type=time]{min-height:52px}
 .chart .tgt{stroke:var(--warn);stroke-width:1.5;stroke-dasharray:5 4}
 .key i.k3{height:0;background:none;border-top:2px dashed var(--warn);border-radius:0}
 .h .num{white-space:nowrap;flex:none}
-.mem{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:var(--r-m);background:color-mix(in srgb,var(--world) 9%,var(--panel));box-shadow:0 0 0 1px color-mix(in srgb,var(--world) 30%,transparent)}
+.mem{display:flex;flex-direction:column;gap:4px;padding:12px 16px;border-radius:var(--r-m);background:color-mix(in srgb,var(--world) 8%,var(--panel))}
 .mem p,.tip p{margin:0;line-height:1.5}.tip .btn{margin-top:4px}
 .pt{display:block;font-weight:400;overflow-wrap:anywhere}
 .plan .stretch{font-size:15px}
@@ -272,9 +281,11 @@ input[type=date],input[type=time]{min-height:52px}
 .pk:first-child{border-top:0}
 .pks{padding-left:36px}
 .subj-off{margin:8px 4px}
-.days li{padding:12px 14px;border-radius:var(--r-m);background:var(--panel);box-shadow:0 0 0 1px var(--rule)}
-.days li.now{box-shadow:0 0 0 2px var(--accent)}
-.now-tag{margin-left:8px;padding:2px 8px;border-radius:999px;background:var(--accent);color:var(--accent-fg);font-size:12px;font-weight:700;vertical-align:middle}
+.days{gap:0}
+.days li{padding:16px 0;border-top:1px solid var(--rule)}
+.days li.now{padding-left:12px;border-left:3px solid var(--accent)}
+.days .btn.ext{min-height:44px;padding:8px 0;border:0;border-radius:0;background:none;box-shadow:none;font-weight:400;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.now-tag{margin-left:8px;padding:2px 8px;border-radius:var(--r-s);background:var(--accent);color:var(--accent-fg);font:600 12px/1.4 var(--f-body);vertical-align:middle}
 .days-h{margin:6px 0 0;font-size:17px}
 .coach{margin:2px 2px 10px}
 

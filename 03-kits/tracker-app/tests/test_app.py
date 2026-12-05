@@ -993,7 +993,7 @@ def test_my_papers_only_the_papers_i_take_are_in_the_plan(site, browser, scheme)
     kit = json.loads(pg.evaluate("fetch('kit.json').then(r=>r.text())"))
     per = [sum(1 for t in kit["topics"] if kit["subjects"][t["sub"]]["p"] == i) for i in range(len(kit["papers"]))]
     assert kit["pick"] and len(kit["papers"]) == 7
-    expect(pg.locator(".card.pick")).to_contain_text("This kit covers 7 papers")
+    expect(pg.locator(".card.papers-ask")).to_contain_text("This kit covers 7 papers")
     pg.get_by_role("button", name="Choose my papers").click()
     boxes = pg.locator("#dlg input[id^='pk-']")
     expect(boxes).to_have_count(7)
@@ -1005,7 +1005,7 @@ def test_my_papers_only_the_papers_i_take_are_in_the_plan(site, browser, scheme)
     expect(pg.locator("#dlg")).to_contain_text("Keep at least one paper ticked.")   # nothing ticked: refused, dialog stays
     boxes.nth(0).check(); boxes.nth(1).check()                                  # common parts + Mathematics
     pg.get_by_role("button", name="Save my papers").click(); expect(pg.locator("#dlg")).not_to_be_visible()
-    expect(pg.locator(".card.pick")).to_have_count(0)
+    expect(pg.locator(".card.papers-ask")).to_have_count(0)
     pg.get_by_role("button", name="Progress").click()
     expect(pg.locator(".overall")).to_contain_text(f"of {per[0] + per[1]} topics")
     expect(pg.get_by_role("button", name="My papers: 2 of 7")).to_be_visible()
@@ -1029,7 +1029,7 @@ def test_my_papers_only_the_papers_i_take_are_in_the_plan(site, browser, scheme)
     assert not pg.errors; ctx.close()
     ctx, pg = phone(browser, scheme)
     start(pg, url)                                                             # GATE: one paper, nothing to choose
-    expect(pg.locator(".card.pick")).to_have_count(0)
+    expect(pg.locator(".card.papers-ask")).to_have_count(0)
     pg.locator("nav button").nth(3).click(); expect(pg.get_by_role("button", name=re.compile("My papers"))).to_have_count(0)
     ctx.close()
 

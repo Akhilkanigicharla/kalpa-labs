@@ -135,12 +135,12 @@ def tracker_shots(pw, out):
 
 # ------------------------------------------------------------------ pictures: Google Sheets kit (LibreOffice render)
 def lo_fonts(tmp):
-    """The server has no Telugu font, so LibreOffice would draw the sheet's Telugu labels wrongly. Convert our own Anek
+    """The server has no Telugu font, so LibreOffice would draw the sheet's Telugu labels wrongly. Convert our own Noto
     fonts (OFL, woff) to ttf in the temp folder and point a private fontconfig file at them. Nothing is installed."""
     import os
     from fontTools.ttLib import TTFont
     d = tmp / "fonts"; d.mkdir(exist_ok=True)
-    for w in (TRACKER / "web" / "fonts").glob("anek-*.woff"):
+    for w in (HERE / "fonts").glob("noto-sans-*.woff"):
         f = TTFont(str(w)); f.flavor = None; f.save(str(d / (w.stem + ".ttf")))
     conf = tmp / "fonts.conf"
     conf.write_text(f'<?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "fonts.dtd"><fontconfig><include ignore_missing="yes">/etc/fonts/fonts.conf</include>'
@@ -294,23 +294,26 @@ def page_html(lang, M, L, pages=None):
 
 
 CSS = """/* A369 manual, print (A5). Palette = 00-hq/design/tokens.css; b3 world colour --l3; fonts self-hosted (OFL). */
-@font-face{font-family:"Rozha One";src:url(fonts/rozha-one-latin-400-normal.woff) format("woff");font-weight:400}
-@font-face{font-family:"Anek Latin";src:url(fonts/anek-latin-latin-600-normal.woff) format("woff");font-weight:400 600}
-@font-face{font-family:"Anek Latin";src:url(fonts/anek-latin-latin-700-normal.woff) format("woff");font-weight:700}
-@font-face{font-family:"Anek Telugu";src:url(fonts/anek-telugu-telugu-400-normal.woff) format("woff");font-weight:400 600}
-@font-face{font-family:"Anek Telugu";src:url(fonts/anek-telugu-telugu-700-normal.woff) format("woff");font-weight:700}
-@font-face{font-family:"Anek Devanagari";src:url(fonts/anek-devanagari-devanagari-400-normal.woff) format("woff");font-weight:400 600}
-@font-face{font-family:"Anek Devanagari";src:url(fonts/anek-devanagari-devanagari-700-normal.woff) format("woff");font-weight:700}
+@font-face{font-family:"Noto Sans";src:url(fonts/noto-sans-latin-400-normal.woff) format("woff");font-weight:400}
+@font-face{font-family:"Noto Sans";src:url(fonts/noto-sans-latin-600-normal.woff) format("woff");font-weight:500 700}
+@font-face{font-family:"Noto Sans Telugu";src:url(fonts/noto-sans-telugu-telugu-400-normal.woff) format("woff");font-weight:400}
+@font-face{font-family:"Noto Sans Telugu";src:url(fonts/noto-sans-telugu-telugu-600-normal.woff) format("woff");font-weight:500 700}
+@font-face{font-family:"Noto Sans Devanagari";src:url(fonts/noto-sans-devanagari-devanagari-400-normal.woff) format("woff");font-weight:400}
+@font-face{font-family:"Noto Sans Devanagari";src:url(fonts/noto-sans-devanagari-devanagari-600-normal.woff) format("woff");font-weight:500 700}
+@font-face{font-family:"Noto Serif";src:url(fonts/noto-serif-latin-600-normal.woff) format("woff");font-weight:400 700}
+@font-face{font-family:"Noto Serif Telugu";src:url(fonts/noto-serif-telugu-telugu-600-normal.woff) format("woff");font-weight:400 700}
+@font-face{font-family:"Noto Serif Devanagari";src:url(fonts/noto-serif-devanagari-devanagari-600-normal.woff) format("woff");font-weight:400 700}
 @page{size:A5;margin:13mm 12mm 15mm}
 @page:first{margin:0}
-:root{--world:var(--l3);--f-body:"Anek Latin","Anek Telugu","Anek Devanagari",ui-sans-serif,system-ui,sans-serif}
+:root{--world:var(--l3);--f-body:"Noto Sans","Noto Sans Telugu","Noto Sans Devanagari",ui-sans-serif,system-ui,sans-serif;
+  --f-display:"Noto Serif","Noto Serif Telugu","Noto Serif Devanagari",Georgia,serif}
 *{box-sizing:border-box}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{margin:0;background:#fff;color:var(--fg);font:400 10.5pt/1.5 var(--f-body);overflow-wrap:break-word}
 .l-te,.l-hi{font-size:10.5pt;line-height:1.6}
 h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
-h1,h2{font-family:var(--f-display);font-weight:400}
-.l-te h1,.l-te h2,.l-hi h1,.l-hi h2{font-family:var(--f-body);font-weight:700}
+h1,h2{font-family:var(--f-display);font-weight:600}
+.l-te h1,.l-te h2,.l-hi h1,.l-hi h2{line-height:1.4}
 h3{font-size:11.5pt;font-weight:700}
 p{margin:0}
 .ui{font-weight:700;color:var(--accent);background:color-mix(in srgb,var(--world) 10%,#fff);padding:0 .3em;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -360,7 +363,7 @@ a.ui{text-decoration:none}
 .fig.wide img{width:100%;border-radius:2mm;box-shadow:0 0 0 1px var(--rule)}
 
 /* drawn pictures */
-.art .scr{font:600 7pt/1.3 "Anek Latin",sans-serif;color:#202124;background:#fff;display:flex;flex-direction:column}
+.art .scr{font:600 7pt/1.3 "Noto Sans",sans-serif;color:#202124;background:#fff;display:flex;flex-direction:column}
 .art .bar{display:flex;align-items:center;gap:2mm;padding:2mm;background:#F1F3F4}
 .art .url{flex:1;background:#fff;border-radius:6mm;padding:1mm 2mm;color:#5f6368;font-weight:400}
 .art .dots{width:5mm;height:5mm;display:grid;place-items:center;font-size:10pt}
@@ -419,7 +422,7 @@ def assets(out):
     shutil.copy2(TRACKER / "web" / "icon.svg", out / "icon.svg")
     (out / "manual.css").write_text(CSS, encoding="utf-8")
     f = out / "fonts"; f.mkdir(exist_ok=True)
-    for src in list((TRACKER / "web" / "fonts").glob("*.woff")) + list((HERE / "fonts").glob("*.woff")):
+    for src in (HERE / "fonts").glob("*.woff"):
         shutil.copy2(src, f / src.name)
     if (out / "img").resolve() != IMG.resolve():
         if (out / "img").exists():

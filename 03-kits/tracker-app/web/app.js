@@ -181,7 +181,7 @@
     out.appendChild(hero());
     var pl = KT.plan(K(), S, d);
     if (c && c.finalStretch && c.days > 0 && !pl.unfit) out.appendChild(h('p', { class: 'stretch', role: 'note' }, [svg('alert'), h('span', { text: t('final', { n: c.days }) })]));
-    if (kit.pick && !S.picked) out.appendChild(h('section', { class: 'card stack pick' }, [h('b', { text: t('pick_title') }), h('p', { class: 'muted', text: t('pick_prompt', { n: kit.papers.length }) }),
+    if (kit.pick && !S.picked) out.appendChild(h('section', { class: 'card stack papers-ask' }, [h('b', { text: t('pick_title') }), h('p', { class: 'muted', text: t('pick_prompt', { n: kit.papers.length }) }),
       h('button', { type: 'button', class: 'btn primary wide', text: t('pick_btn'), on: { click: papersDialog } })]));
     if (pl.unfit) out.appendChild(h('p', { class: 'stretch', role: 'note' }, [svg('alert'), h('span', { text: t('plan_unfit', { n: pl.perDay, x: pl.unfit, date: fmtDate(pl.date) }) })]));
     out.appendChild(h('button', { type: 'button', class: 'btn wide know', on: { click: function () { go('guide'); } } }, [svg('book'), h('span', { text: t('guide_title') + ': ' + t('guide_sub') }), svg('chev', 'go')]));

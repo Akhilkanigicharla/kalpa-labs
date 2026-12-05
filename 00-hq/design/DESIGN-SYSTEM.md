@@ -28,6 +28,8 @@ The source of truth is [tokens.css](tokens.css). Light and dark themes are both 
 | Body | **Anek Latin** + **Anek Telugu** | Same family across English and Telugu, so mixed Tenglish lines match |
 | Data | **JetBrains Mono** | Eyebrows (uppercase, +0.1em), times, IDs, table numbers (`tabular-nums`) |
 
+**Reading apps (Akhil, 5 Dec 2026: the Telugu in Anek "looks like a machine wrote it"; "people need to read"):** an app that is read for long stretches uses **Noto Sans** for text and **Noto Serif** for headings, each with its Telugu and Devanagari sibling (OFL, self-hosted woff2, heaviest weight 600). First use: the exam tracker (`03-kits/tracker-app/web/app.css`). Marketing pages keep the set above until Akhil says otherwise.
+
 All four are OFL on Google Fonts. Load them with one `<link>` (see the Kingdom head).
 
 ## Signature details

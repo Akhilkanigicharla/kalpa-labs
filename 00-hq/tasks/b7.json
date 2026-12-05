@@ -384,13 +384,13 @@
   "world": "b7",
   "priority": "P2",
   "owner": "Trading",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-06T09:30:00Z",
   "context_chars": 8000,
   "title": "A249 explainer: what the Critical Trading playlist stress tests found, in plain English + Telugu",
   "details": "Read 07-trading/reports/a249-summary-2026-12-06.md. Write 8 short lines in English, then the same in Telugu script, for Akhil (beginner): what was tested, how many ideas passed the gates, why a FAIL means we do not trade it, and that this is paper research only, not advice or tips. Quote only numbers in the file; do not invent any.",
-  "updated": "2026-12-05T21:47:10Z",
+  "updated": "2026-12-05T22:10:57Z",
   "tries": 1,
-  "vigil_notes": "FIX:\n*   Remove specific gate names (data-quality, rule-fit, risk-limit) and failure causes (weak signal, risk cap) as they are not in the repo files; mark as UNVERIFIED or remove.\n*   Remove the specific count of \"three gates\" as it is not in the repo files; mark as UNVERIFIED or remove.\n*   Remove the specific instruction to \"Keep the notebook\" and \"watch... in future back-tests\" as these are not in the repo files; mark as UNVERIFIED or remove.\n*   Ensure all specific procedural details not found in the empty repo files are explicitly marked UNVERIFIED or removed to avoid inventing facts."
+  "output": "00-hq/knowledge/K236.md"
  }
 ]

@@ -878,5 +878,17 @@
   "details": "Roadmap A155. Numbered rows 1-8, one per agent job (ads lead follow-up, referral ask, review request, win-back, appointment no-show, post draft for owner OK, offer reminder, owner inbox summary). Each row: trigger, message sent (opt-in WhatsApp template category: utility or marketing), who approves, which business type it suits, and the rule it must respect (WhatsApp Business opt-in policy, TRAI: no unsolicited calls/SMS, DPDP consent). Name 2 open-source projects (licence MIT/Apache only, with repo URL) whose owner-inbox design is worth copying, e.g. Chatwoot (check its licence; do not copy if not MIT). Write 'unverified' for any fact without a source URL.",
   "updated": "2026-12-05T14:09:28Z",
   "tries": 2
+ },
+ {
+  "id": "K237",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Research",
+  "status": "todo",
+  "created": "2026-12-06T09:30:00Z",
+  "context_chars": 6000,
+  "min_items": 4,
+  "title": "A349 prep: how long Netlify keeps Forms submissions, function logs, deploy logs and analytics (Free plan)",
+  "details": "For each of the 4 data types give: retention period on the Free plan, whether a user can delete it and how, and two source URLs (Netlify's own docs page first, then a second source). Write 'unverified' where the docs do not say. Markdown table, 4 rows."
  }
 ]

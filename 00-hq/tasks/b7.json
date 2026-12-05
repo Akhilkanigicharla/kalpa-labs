@@ -268,7 +268,7 @@
  {
   "priority": "P2",
   "context_chars": 6000,
-  "status": "review",
+  "status": "done",
   "created": "2026-11-28T10:45:00Z",
   "world": "b7",
   "id": "K203",
@@ -276,8 +276,9 @@
   "title": "A249 prep: titles + one-line rule summary of the 19 Critical Trading playlist videos",
   "details": "Research for A249. For the YouTube playlist PLFdGt__jX7eNj9f1xmYRmWuVBJTcMwLX8 (19 videos): list each video's exact title and URL from the playlist page or YouTube Data API, then for each one write one line: is it a rule-based strategy on daily bars (yes/no) and, if yes, its entry, exit and stop rules in plain words as the video states them. Do not invent rules; write 'not stated' when the description does not say. No trading tips or advice (SEBI). Output a markdown table: #, title, url, daily-bar rule-based?, entry, exit, stop.",
   "min_items": 19,
-  "updated": "2026-12-05T09:45:54Z",
-  "output": "00-hq/knowledge/K203.md"
+  "updated": "2026-12-06T09:30:00Z",
+  "output": "00-hq/knowledge/K203.md",
+  "review_note": "A249 (6 Dec): output was all UNVERIFIED (model had no transcripts); not used. Rules taken from transcripts read via Firecrawl instead."
  },
  {
   "id": "K204",
@@ -338,15 +339,16 @@
   "world": "b7",
   "priority": "P2",
   "owner": "Trading",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-05T10:00:00Z",
   "context_chars": 8000,
   "min_items": 19,
   "title": "A249 prep: one line per Critical Trading video saying if it is a rule-based daily-bar strategy",
   "details": "Read 07-trading/research/critical-trading-playlist-2026-11-28.md. For each of the 19 titles write: title | rule-based daily-bar strategy? yes/no | the rule in one sentence if yes (entry, exit, stop) | testable on NSE ETFs? yes/no. Do not invent rules not in the title or description; write 'unknown' instead. Paper research, no tips.",
-  "updated": "2026-12-05T11:36:38Z",
+  "updated": "2026-12-06T09:30:00Z",
   "tries": 2,
-  "output": "00-hq/knowledge/K225.md"
+  "output": "00-hq/knowledge/K225.md",
+  "review_note": "A249 (6 Dec): output was all UNVERIFIED (model had no transcripts); not used. Rules taken from transcripts read via Firecrawl instead."
  },
  {
   "id": "K227",
@@ -376,5 +378,16 @@
   "updated": "2026-12-05T11:55:36Z",
   "tries": 1,
   "output": "00-hq/knowledge/K228.md"
+ },
+ {
+  "id": "K236",
+  "world": "b7",
+  "priority": "P2",
+  "owner": "Trading",
+  "status": "todo",
+  "created": "2026-12-06T09:30:00Z",
+  "context_chars": 8000,
+  "title": "A249 explainer: what the Critical Trading playlist stress tests found, in plain English + Telugu",
+  "details": "Read 07-trading/reports/a249-summary-2026-12-06.md. Write 8 short lines in English, then the same in Telugu script, for Akhil (beginner): what was tested, how many ideas passed the gates, why a FAIL means we do not trade it, and that this is paper research only, not advice or tips. Quote only numbers in the file; do not invent any."
  }
 ]

@@ -324,14 +324,14 @@
   "world": "b7",
   "priority": "P2",
   "owner": "Trading",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-05T10:00:00Z",
   "context_chars": 6000,
   "title": "A361 explainer: what trading costs do to the gold bot (English + Telugu)",
   "details": "Read 07-trading/research/validation/cost-check-2026-12-05.md. Write 6 plain-English lines for a beginner: what spread, commission and swap are (one line each), what the bot's cost model assumes ($1.00 per ounce round trip), what was measured ($0.44-0.52), and at what cost the bot stops working ($1.75-2.00). Then the same in Telugu script. Only numbers from the report. Demo research, no tips.",
-  "updated": "2026-12-05T10:25:49Z",
+  "updated": "2026-12-05T10:52:26Z",
   "tries": 1,
-  "vigil_notes": "FIX:\n*   Mark the specific cost figures ($1.00, $0.44–$0.52, $1.75–$2.00) as UNVERIFIED, as they are not present in the provided (empty) repo files.\n*   Change the list length from 6 items to 5 or fewer to comply with the \"lists of 5 at most\" rule."
+  "output": "00-hq/knowledge/K224.md"
  },
  {
   "id": "K225",
@@ -343,7 +343,10 @@
   "context_chars": 8000,
   "min_items": 19,
   "title": "A249 prep: one line per Critical Trading video saying if it is a rule-based daily-bar strategy",
-  "details": "Read 07-trading/research/critical-trading-playlist-2026-11-28.md. For each of the 19 titles write: title | rule-based daily-bar strategy? yes/no | the rule in one sentence if yes (entry, exit, stop) | testable on NSE ETFs? yes/no. Do not invent rules not in the title or description; write 'unknown' instead. Paper research, no tips."
+  "details": "Read 07-trading/research/critical-trading-playlist-2026-11-28.md. For each of the 19 titles write: title | rule-based daily-bar strategy? yes/no | the rule in one sentence if yes (entry, exit, stop) | testable on NSE ETFs? yes/no. Do not invent rules not in the title or description; write 'unknown' instead. Paper research, no tips.",
+  "updated": "2026-12-05T10:53:12Z",
+  "tries": 1,
+  "vigil_notes": "FIX: incomplete, 0 of 19 required items. Write all 19, numbered 1 to 19."
  },
  {
   "id": "K227",

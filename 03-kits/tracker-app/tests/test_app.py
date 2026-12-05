@@ -774,11 +774,11 @@ def test_memory_note_per_topic_and_daily_method(site, browser):
 
 def test_methods_are_worded_for_each_exam(site, browser):
     out, url = site
-    x = {e: json.loads((out / e / "kit.json").read_text(encoding="utf-8"))["x"] for e in (G2, "ibps-po", "ctet", "tslprb-constable", "sbi-po", "ap-tet")}
+    x = {e: json.loads((out / e / "kit.json").read_text(encoding="utf-8"))["x"] for e in (G2, "ibps-po", "ctet", "tslprb-constable", "rrb-group-d", "ap-tet")}
     assert x["ibps-po"] == {"omr": False, "cbt": True, "neg": 1} and x["ctet"]["neg"] == 0 and x["tslprb-constable"]["omr"]
     assert x[G2] == {"omr": False, "cbt": False, "neg": -1} and x["tslprb-constable"]["neg"] == -1      # not stated or stated for one stage only: say nothing
     silent = {"omr": False, "cbt": False, "neg": -1}                     # kits not yet rebuilt from the official document give no rule-based advice
-    assert x["sbi-po"] == silent and x["ap-tet"] == silent
+    assert x["rrb-group-d"] == silent and x["ap-tet"] == silent
     L = json.loads((HERE / "web/labels.json").read_text(encoding="utf-8"))
     for lang in L:
         text = " ".join(v for k, v in L[lang].items() if re.match(r"m\d+_|meth_|mis_[ch]", k))
@@ -799,7 +799,7 @@ def test_methods_are_worded_for_each_exam(site, browser):
     for exam, yes, no in (("ibps-po", ["On the computer", "costs marks"], ["OMR sheet", "leave no question blank"]),
                           ("ctet", ["leave no question blank"], ["costs marks"]),
                           ("tslprb-constable", ["On the OMR sheet"], ["On the computer", "costs marks", "leave no question blank"]),
-                          ("sbi-po", [], ["OMR sheet", "On the computer", "costs marks", "leave no question blank"])):
+                          ("rrb-group-d", [], ["OMR sheet", "On the computer", "costs marks", "leave no question blank"])):
         ctx, pg = phone(browser); start_en(pg, url, exam) if exam.startswith("ts") else start(pg, url, exam)
         pg.locator(".tip .btn").click(); body = pg.locator("#app").inner_text()
         assert all(y in body for y in yes) and not any(n in body for n in no), exam

@@ -9,48 +9,112 @@
   "hi",
   "te"
  ],
- "pattern": "CBT: 4 parts × 20 questions × 40 marks = 80 questions, 160 marks, 60 minutes, −0.25 per wrong answer. Then PET/PST and a medical exam.",
+ "pattern": "Computer-based (Constable (GD) 2026 Notice; no 2027 Notice issued by 5 Dec 2026): one Objective Type Paper, all questions Objective Multiple-Choice, 80 questions carrying 2 marks each in 4 parts (Part-A to Part-D) of 20 questions and 40 marks each, 60 minutes, −0.25 per wrong answer, questions of Matriculation level, conducted in English, Hindi and 13 Regional languages including Telugu. Candidates shortlisted on merit in the Computer Based Examination then go through PET/ PST, Medical Examination (DME/ RME) and Document Verification; minimum qualifying marks in the Computer Based Examination: UR 30%, OBC/EWS 25%, all other categories 20%.",
  "papers": [
   {
-   "name": "CBT",
+   "name": "Computer Based Examination",
    "sections": [
     {
-     "name": "General intelligence & reasoning",
+     "name": "Part-A: General Intelligence and Reasoning",
      "questions": 20,
      "marks": 40,
      "topics": [
-      "Analogy, classification, series",
-      "Coding-decoding, directions, blood relations",
-      "Non-verbal reasoning"
+      "Analogies",
+      "Similarities and differences",
+      "Spatial visualization",
+      "Spatial orientation",
+      "Visual memory",
+      "Discrimination",
+      "Observation",
+      "Relationship concepts",
+      "Arithmetical reasoning",
+      "Figural classification",
+      "Arithmetic number series",
+      "Non-verbal series",
+      "Coding and decoding"
      ]
     },
     {
-     "name": "General knowledge & general awareness",
+     "name": "Part-B: General Knowledge and General Awareness",
      "questions": 20,
      "marks": 40,
      "topics": [
-      "History, geography, polity, economy",
-      "Sports, culture, current affairs",
-      "General science"
+      "General awareness of the environment around the candidate",
+      "Knowledge of current events",
+      "Matters of everyday observations and experience in their scientific aspect, as may be expected of any educated person",
+      "India and its neighbouring countries: Sports",
+      "India and its neighbouring countries: History",
+      "India and its neighbouring countries: Culture",
+      "India and its neighbouring countries: Geography",
+      "India and its neighbouring countries: Economic Scene",
+      "India and its neighbouring countries: General Polity",
+      "India and its neighbouring countries: Indian Constitution",
+      "India and its neighbouring countries: Scientific Research"
      ]
     },
     {
-     "name": "Elementary mathematics",
+     "name": "Part-C: Elementary Mathematics",
      "questions": 20,
      "marks": 40,
      "topics": [
-      "Number system, percentage, ratio, average",
-      "Profit-loss, interest, time-work, speed-distance",
-      "Mensuration"
+      "Number Systems",
+      "Computation of Whole Numbers",
+      "Decimals and Fractions",
+      "Relationship between Numbers",
+      "Fundamental arithmetical operations",
+      "Percentages",
+      "Ratio and Proportion",
+      "Averages",
+      "Interest",
+      "Profit and Loss",
+      "Discount",
+      "Mensuration",
+      "Time and Distance",
+      "Ratio and Time",
+      "Time and Work"
      ]
     },
     {
-     "name": "English / Hindi",
+     "name": "Part-D: English/ Hindi",
      "questions": 20,
      "marks": 40,
      "topics": [
-      "Grammar and vocabulary",
-      "Comprehension"
+      "Ability to understand basic English/ Hindi",
+      "Basic comprehension (English/ Hindi)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Physical Efficiency Test (PET)/ Physical Standard Test (PST)",
+   "sections": [
+    {
+     "name": "PET/ PST standards",
+     "questions": null,
+     "marks": null,
+     "topics": [
+      "Physical Efficiency Test (PET), Race, for candidates other than those belonging to the Ladakh Region: Male 5 Kms in 24 minutes; Female 1.6 Kms in 8 ½ minutes",
+      "Physical Efficiency Test (PET), Race, for candidates of Ladakh Region: Male 1.6 Kms in 7 minutes; Female 800 metres in 5 minutes",
+      "Physical Standard Test (PST), Height: Male 170 cms; Female 157 cms",
+      "Physical Standard Test (PST), Chest, Male candidates: Un-expanded 80 cms; Minimum expansion 5 cms",
+      "Physical Standard Test (PST), Chest, female candidates: chest measurements will not be taken; it will be ascertained that the chest is well-developed",
+      "Physical Standard Test (PST), Weight: Proportionate to height and age as per medical standards"
+     ]
+    },
+    {
+     "name": "PST relaxations for few categories of candidates",
+     "questions": null,
+     "marks": null,
+     "topics": [
+      "Relaxation in Height, All candidates belonging to Scheduled Tribes: Male 162.5 cms; Female 150.0 cms",
+      "Relaxation in Height, All Scheduled Tribe candidates of North Eastern States (NE States): Male 157.0 cms; Female 147.5 cms",
+      "Relaxation in Height, All Scheduled Tribe candidates of Left-Wing Extremism affected districts: Male 160.0 cms; Female 147.5 cms",
+      "Relaxation in Height, Candidates falling in the categories of Garhwalis, Kumaonis, Dogras, Marathas and candidates belonging to the States/ UTs of Assam, Himachal Pradesh, Jammu & Kashmir and Ladakh: Male 165.0 cms; Female 155.0 cms",
+      "Relaxation in Height, Candidates hailing from the North-Eastern States of Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim and Tripura: Male 162.5 cms; Female 152.5 cms",
+      "Relaxation in Height, Candidates hailing from Gorkha Territorial Administration (GTA) comprising of the three Sub-Divisions of Darjeeling District namely Darjeeling, Kalimpong and Kurseong and the “Mouzas” named in the Notice: Male 157.0 cms; Female 152.5 cms",
+      "Relaxation in Chest, All candidates belonging to Scheduled Tribes: Un-expanded 76 cms; Minimum Expansion 5 cms",
+      "Relaxation in Chest, Candidates falling in the categories of Garhwalis, Kumaonis, Dogras, Marathas and candidates belonging to the States/ UTs of Assam, Himachal Pradesh, Jammu & Kashmir and Ladakh: Un-expanded 78 cms; Minimum Expansion 5 cms",
+      "Relaxation in Chest, Candidates hailing from North-Eastern States of Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim, Tripura and Gorkha Territorial Administration (GTA): Un-expanded 77 cms; Minimum Expansion 5 cms"
      ]
     }
    ]
@@ -58,9 +122,9 @@
  ],
  "sources": [
   "https://ssc.gov.in",
-  "https://store.pw.live/blogs/ssc-exams/ssc-gd-exam-pattern",
-  "https://www.mahendras.org/blogs/ssc-gd-exam-pattern"
+  "https://ssc.gov.in/home/notice-board",
+  "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CTGD_2026.pdf"
  ],
  "id": "ssc-gd",
- "checked": "2026-11-06"
+ "checked": "2026-12-05"
 }

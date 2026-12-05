@@ -1,0 +1,277 @@
+Source: State Bank of India, Central Recruitment & Promotion Department, Corporate Centre, Mumbai: detailed advertisement "RECRUITMENT OF PROBATIONARY OFFICERS (ADVERTISEMENT NO: CRPD/PO/2026-27/09)", signed "Mumbai, Date: 18.06.2026, General Manager (RP&PM)" (16 PDF pages; English version).
+URL: https://sbi.bank.in/documents/77530/57941/18062026_1_Detailed_Adv.2026.pdf/1f1a9532-8a2f-6e59-08a0-616d62a497b1
+Listing: https://sbi.bank.in/web/careers/current-openings (https://sbi.co.in/web/careers redirects to sbi.bank.in), entry "RECRUITMENT OF PROBATIONARY OFFICERS, ADVERTISEMENT NO:CRPD/PO/2026-27/09", link "DOWNLOAD ADVERTISEMENT (English)". Read 2026-12-05: it is the newest Probationary Officers entry on that page (the two others are CRPD/PO/2025-26/04, final result announced, and CRPD/PO/2024-25/22); its own status line reads "INTERVIEW CALL LETTER IS AVAILABLE TO DOWNLOAD". One web search the same day found no newer advertisement number.
+Downloaded: 2026-12-05
+PDF sha256: 22dd33b5141eeb8214937dd4af5121d715bdf85f4a05a2cffdecda3ffe7b509b
+Corrigendum: one corrigendum is listed under the same entry (dated 01.07.2026, sha256 0c6b5acab12d7ed1799609ed627b5a163e230feb98ed29ab66cdc257ee48a024). It only removes the CIBIL clause (page 5 para 5 and page 12 sr. no. 32) and says "All other terms and conditions mentioned in the captioned advertisement shall remain unchanged." It does not touch the examination structure.
+Negative marking, as the advertisement states it: clause 8, "PENALTY FOR WRONG ANSWERS (APPLICABLE TO BOTH - PRELIMINARY & MAIN EXAMINATION)": "1/4th of marks assigned to that question will be deducted as penalty"; no penalty for a question left blank. It applies to "wrong answers marked in Objective Tests"; the advertisement states no penalty rule for the Descriptive Paper, the Psychometric Test, the Group Exercise or the Interview.
+Exam mode, as the advertisement states it: Preliminary Examination "will be conducted online"; "The Main Examination will be conducted online" and candidates "will have to type their Descriptive test answers on the computer"; clause 9 "The examinations will be conducted online at venues across many centres in India." Psychometric tests "may be conducted through proctored mode or at identified examination centres, as decided by the Bank."
+Not stated in the advertisement: marks of each Preliminary test (the three tests share one cell, "Total Maximum Marks 100"); marks, number of questions and duration of the Psychometric Test; number of questions and duration of the Group Exercise and the Interview; any cut-off figure (all "as decided by the Bank").
+Syllabus: the whole advertisement was searched for "syllabus", "topic" and "curricul": no hit. It gives the NAMES of the tests only and NO topic-level syllabus. The only subject detail is the Descriptive Paper line (Emails, Situation Analysis, Reports writing or Precis Writing).
+Supporting official papers under the same listing entry (EXTRACTS 5 and 6, kept for cross-checking; the kit's lines come from the advertisement): "ACQUAINT YOURSELF BOOKLET" for the Online Preliminary Examination, https://sbi.bank.in/documents/77530/57941334/22072026_SBI+%28PO%29+PRE+IH+Eng+2026.pdf/5518888e-7662-47a8-e916-00b1957ca830 (8 pages, sha256 2fe00a51be06ecc6a174869c9b05d0479cdac4effe1efe8392b7ec6c539b5d4b) and "ACQUAINT YOURSELF BOOKLET" (listed as INFORMATION HANDOUT) for the Online Main Examination on 12.09.2026, https://sbi.bank.in/documents/77530/59067274/02092026SBIPOMainsEnglish.pdf (10 pages, sha256 863e3f17d962793eceed28e0c93b05fb55e8e9c6741bfd6d6498107cb84da765). Both repeat the advertisement's structure and penalty rule; the Main booklet adds 10 marks for each of the three descriptive questions and a calculator on screen for Data Analysis & Interpretation. Neither has a syllabus: each gives one sentence about a test and sample questions that it calls "only illustrative and not exhaustive".
+Text below is pdftotext -layout output, unedited except for trailing spaces and blank lines. EXTRACTS 1 to 4 are from the advertisement: 1 = top of page 1 (title, advertisement number, registration dates); 2 = tentative recruitment schedule on page 1; 3 = clause 8 SELECTION PROCEDURE (Phase-I, Phase-II, penalty for wrong answers, Phase-III, final selection) down to clause 9 (i); 4 = place, date and signature at the end. EXTRACT 5 = parts of the Preliminary booklet, EXTRACT 6 = parts of the Main booklet (each part is a run of whole lines; "[...]" marks lines left out, which are sample questions).
+
+===== EXTRACT 1: advertisement, top of page 1 =====
+
+                                                                 State Bank of India
+                                                               Central Recruitment & Promotion Department
+                                                                        Corporate Centre, Mumbai
+                                                                          Email: crpd@sbi.co.in
+Lfor fcall5 5560 40000 0hg44
+
+                               SBI SHINES GOLD WINNER IN 4 CATEGORIES ECONOMIC TIMES
+                                            HUMAN CAPITAL AWARDS 2026
+                                  RECRUITMENT OF PROBATIONARY OFFICERS
+                                   (ADVERTISEMENT NO: CRPD/PO/2026-27/09)
+                           ONLINE REGISTRATION OF APPLICATION & PAYMENT OF FEES:
+                                         FROM 18.06.2026 to 08.07 .2026
+
+===== EXTRACT 2: advertisement, tentative recruitment schedule (page 1) =====
+
+TENTATIVE RECRUITMENT SCHEDULE:
+     Phase-I: Online Preliminary Examination: August 2026
+     Phase-II: Online Main Examination: September 2026
+     Phase-III: Psychometric Test, Group Exercises & Interview: October / November 2026
+
+===== EXTRACT 3: advertisement, clause 8 SELECTION PROCEDURE to clause 9 (i) =====
+
+ 8. SELECTION PROCEDURE:                       The selection for Probationary Officers will be done through a three-Phase process:
+
+ Phase-I: Preliminary Examination: Preliminary Examination consisting of Objective Test for 100 marks will be conducted online. The test will
+ have of 3 Sections (with separate timings for each section) as follows:
+       SL.     Name of test                                 No. of Questions                                 Marks                            Duration
+        1.     English Language                                     40                                                                       20 minutes
+        2.     Quantitative Aptitude                                30                                                                       20 minutes
+                                                                                                 Total Maximum Marks 100
+        3.     Reasoning Ability                                    30                                                                       20 minutes
+               Total                                                100                                                                        1 hour
+
+     SELECTION CRITERIA FOR MAIN EXAMINATION: Category wise merit list will be drawn on the basis of the aggregate marks scored in the
+     Preliminary Examination. There will be no sectional cut-off in preliminary examination. Candidates numbering 10 times (approx.) of the
+     numbers of vacancies in each category will be shortlisted for Main Examination from the top of above merit list.
+
+     PHASE-II: MAIN EXAMINATION: The Main Examination will be conducted online and will consist of Objective tests for 200 marks and
+     Descriptive test for 30 marks. The Descriptive test will be administered immediately after conclusion of the Objective test and candidates will
+     have to type their Descriptive test answers on the computer.
+
+     (i) Objective Test: The duration of objective test is 3 hours and consists of 4 Sections of total 200 marks. There will be separate timing for every
+     section.
+            Test         Name of the test                                                           No. of Qs.      Max. Marks           Duration
+                I        Reasoning & Computer Aptitude                                                   40              60             50 minutes
+               II        Data Analysis & Interpretation                                                  30              60             45 minutes
+              III        General Awareness / Economy/ Banking Knowledge                                  60              60             45 minutes
+              IV         English Language                                                                40              20             40 minutes
+                         Total                                                                          170             200               3 hours
+     (ii) Descriptive Paper: Communication Skills:
+           Emails (1 out of 2 options),
+                                                                                                                                        30 minutes
+           Situation Analysis (1 out of 2 options)                                                      3               30
+           Either Reports writing or Precis Writing (Anyone out of 2 options).
+                                                       Grand Total                                                            230         3 hours 30 minutes
+
+     SELECTION CRITERIA FOR PHASE-III:
+     (A) SECTIONAL CUT OFF IN MAIN EXAMINATION: Each candidate will have to score a minimum qualifying score in each test / section (i.e.
+     Test I, II, III, IV & Descriptive paper, individually). Depending upon the number of vacancies, sectional cut offs will be decided by the Bank.
+
+     (B) MINIMUM AGGREGATE QUALIFYING SCORE: Category wise merit list will be drawn on the basis of the aggregate marks scored in Main
+     Examination. Candidates numbering up to 3 times (approx.) of the category wise vacancies will be shortlisted for Phase-III from the top of the
+     category wise merit list subject to a candidate scoring the minimum aggregate qualifying score in Main exam, as decided by the Bank.
+
+     PENALTY FOR WRONG ANSWERS (APPLICABLE TO BOTH - PRELIMINARY & MAIN EXAMINATION):
+     There will be penalty for wrong answers marked in Objective Tests. For each question for which a wrong answer has been given by the candidate,
+     1/4th of marks assigned to that question will be deducted as penalty to arrive at corrected score. If a question is left blank, i.e. if no answer is marked
+     by candidate, there will be no penalty for that question.
+
+                                                                                                                                             Page 6 of 15
+ PHASE-III: COMPRISE OF PSYCHOMETRIC TEST, GROUP EXERCISE & PERSONAL INTERVIEW
+
+ PSYCHOMETRIC TEST: The Bank will conduct Psychometric test for personality profiling, of those candidates who will be shortlisted for                 Phase-
+ III process. Findings of the test will be placed before the Interview panel to have a thorough perspective on the candidates. Psychometric tests may be
+ conducted through proctored mode or at identified examination centres, as decided by the Bank. All the questions in Psychometric Test are mandatory
+ for candidates to assess the candidates’ profiling.
+
+ GROUP EXERCISE &                   PERSONAL INTERVIEW:
+             TEST STRUCTURE                      GROUP EXERCISE                          INTERVIEW                               TOTAL
+             Maximum Marks                               20                                   30                                   50
+
+ The minimum qualifying marks for Group exercise & Interviews will be as decided by the Bank
+
+ FINAL SELECTION: The candidates will have to qualify both in Phase-II and Phase-III separately. The marks obtained in Main Examination
+ (Phase-II), both in the Objective Test and the Descriptive Test, will be added to the marks obtained in Phase-III for preparing the final merit list.
+ The marks obtained in the Preliminary Examination (Phase-I) will not be added for preparing the final merit list for selection.
+
+ The marks obtained by the candidates in Phase-II (Main Examination both Objective & Descriptive Tests) and Phase-III (Group Exercise &
+ Interview) will be normalized to 100 marks as detailed below.
+
+      Test                  Main Examination (written Test) (objective & descriptive)            Group Exercise & Interview                Total
+      Maximum Marks                                       230                                                  50                          280
+      Normalized Marks                                     75                                                  25                          100
+
+ The final merit list is arrived at after aggregating converted marks (out of 100) of Phase-II and Phase-III. Provisional Selection list will be made from
+ the top merit ranked candidates in each category.
+
+ Result Publication: Results of the Preliminary Exam, Main Exam and the Final Result will be made available on the Bank’s website
+ https://sbi.bank.in/web/careers/current-openings
+
+  9. EXAMINATION CENTERS:
+ i.     The examinations will be conducted online at venues across many centres in India. A tentative list of centres for Online Examination is attached
+        as Annexure I.
+
+===== EXTRACT 4: advertisement, place, date and signature =====
+
+Mumbai
+Date: 18.06.2026                                                                                                                        General Manager (RP&PM)
+
+===== EXTRACT 5: Preliminary Examination Acquaint Yourself Booklet (supporting) =====
+
+  ONLINE PRELIMINARY EXAMINATION FOR
+RECRUITMENT OF PROBATIONARY OFFICERS IN
+          STATE BANK OF INDIA
+             [ CRPD/PO/2026-27/09 ]
+[...]
+Online Preliminary Examination:
+
+Online Preliminary Examination consisting of Objective Tests for 100 marks. This test would be of 1-hour duration
+consisting of 3 Sections (with separate timings for each section) as follows:
+
+            Sr. No.        Name of the Test            Number of         Maximum Marks           Duration
+                                                       Questions
+                1      English Language                   40                                    20 minutes
+                2      Quantitative Aptitude              30              Total Maximum         20 minutes
+                3      Reasoning Ability                  30                  Marks             20 minutes
+                                                                                100
+                       Total                               100                                    1 Hour
+
+                                                            3
+All the questions will have multiple choices. Out of the five answers to a question only one will be the correct answer.
+The questions in objective tests, except for the test of English Language, will be bilingual i.e., English & Hindi.
+
+Penalty for Wrong Answers:
+There will be penalty for wrong answers marked in Objective Tests. For each question for which a wrong answer has
+been given by the candidate, 1/4th of marks assigned to that question will be deducted as penalty to arrive at corrected
+score. If a question is left blank, i.e. if no answer is marked by candidate, there will be no penalty for that question.
+Selection criteria for Main Examination: Category wise merit list will be drawn on the basis of the aggregate marks
+scored in the Preliminary Examination. There will be no sectional cut-off. Candidates numbering 10 times (approx.) the
+numbers of vacancies in each category will be shortlisted for the Main Examination from the top of above merit list.
+Please note that the types of questions in this handout are only illustrative and not exhaustive. In the actual
+examination you will find questions of a higher difficulty level on some or all of these types and also questions
+on the types not mentioned here.
+Some sample questions are given below.
+
+                                                SAMPLE QUESTIONS
+
+Below are given some sample questions for each of these tests. The type of questions are only illustrative and not
+exhaustive. In actual test you may find questions on some or all these types and also questions on the type not
+mentioned here.
+
+                                                    ENGLISH LANGUAGE
+
+This is a test to see how well you know English. Your English language ability would be tested through questions on
+grammar, vocabulary, sentence completion, synonyms, antonyms, comprehension of a passage, etc. Study and answer
+the sample questions given below :
+[...]
+In addition, there will be questions based on passage, to test your comprehension.
+
+                                            QUANTITATIVE APTITUDE
+
+This test is designed to measure how fast and accurate you are in dealing with numbers, viz. computation, quantitative
+reasoning, interpretation of tables and graphs etc.
+[...]
+                                                  REASONING ABILITY
+
+This is a test to see how well you can think and also to judge your aptitude/ knowledge for working with computer. It
+contains questions of various kinds. Here are some sample questions.
+
+===== EXTRACT 6: Main Examination Acquaint Yourself Booklet (supporting) =====
+
+      ONLINE MAIN EXAMINATION FOR
+RECRUITMENT OF PROBATIONARY OFFICERS IN
+          STATE BANK OF INDIA
+              [CRPD/PO/2026-27/09]
+
+      (Online Main Exam on 12.09.2026)
+[...]
+                                        PHASE II : MAIN EXAMINATION
+
+Main Examination will be conducted online and will consist of Objective Tests for 200 marks and Descriptive Test for 30
+marks (Thirty marks). The Descriptive Test will be administered immediately after conclusion of the Objective Test and
+candidates will have to type their Descriptive Test answers on the computer.
+
+(i) Objective Test : The duration of objective test is 3 hours and it consists of 4 Sections of total 200 marks. There will
+    be separate timing for every section.
+
+                                                            4
+                                                                      No. of
+       Test           Name of the Test (Objective Tests)                         Maximum Marks           Duration       Version
+                                                                       Qs.
+         I         Reasoning & Computer Aptitude                       40                  60           50 minutes      Bilingual
+         II        Data Analysis & Interpretation                      30                  60           45 minutes      Bilingual
+                   General Awareness/ Economy/ Banking
+         III                                                           60                  60           45 minutes      Bilingual
+                   Knowledge
+         IV        English Language                                    40                  20           40 minutes       English
+                   TOTAL                                               170                 200            3 hours
+
+  For test of Data Analysis & Interpretation, use of in-built calculator is permitted (which will be made available
+  on the computer screen).
+
+  (ii)         Descriptive Test: The duration of Descriptive Test is 30 minutes for total 30 marks. This test is to be
+               attempted in English language only.
+
+      Test                    Name of the Test                  No. of Qs.           Maximum Marks                  Duration
+    (ii)             Communication Skills :                     3 out of 6                30
+          I          Emails writing                              1 out of 2               10
+         II          Situation Analysis writing                  1 out of 2               10                       30 minutes
+                                                               Anyone out of
+          III        Report writing / Precis Writing                                             10
+                                                                 2 options
+                     Grand Total                                                                 30                30 minutes
+
+SECTIONAL CUT OFF / MINIMUM QUALIFYING MARKS IN MAIN EXAMINATION:
+❖ Each candidate will have to score a minimum score in each test (i.e. Test I, II, III, IV & Descriptive paper individually)
+   in Main Examination.
+❖ Depending on the number of vacancies available, sectional cut offs will be decided and candidates will be shortlisted
+   for Phase III. (for Group exercise & Interviews)
+Selection Criteria for Phase-III: Category wise merit list will be drawn on the basis of the aggregate marks scored in
+Phase-II (Main Exam). Candidates numbering up to 3 times (approx.) of the category wise vacancies will be shortlisted
+for Phase-III from the top of the category wise merit list subject to a candidate scoring the minimum aggregate qualifying
+score, as decided by the Bank.
+Penalty for Wrong Answers:
+There will be penalty for wrong answers marked in Objective Tests. For each question for which a wrong answer has
+been given by the candidate, 1/4th of marks assigned to that question will be deducted as penalty to arrive at corrected
+score. If a question is left blank, i.e. if no answer is marked by candidate, there will be no penalty for that question.
+Some sample questions are given below.
+
+                                                    SAMPLE QUESTIONS
+
+Below are given some sample questions for each of these tests. The type of questions are only illustrative and not
+exhaustive. In actual test you may find questions on some or all these types and also questions on the type not
+mentioned here.
+                                         REASONING & COMPUTER APTITUDE
+
+This is a test to see how well you can think and also to judge your aptitude/ knowledge for working with computer. It
+contains questions of various kinds. Here are some sample questions.
+[...]
+                                     DATA ANALYSIS & INTERPRETATION
+
+This test is designed to measure how fast and accurate you are in dealing with numbers, viz. computation, quantitative
+reasoning, interpretation of tables and graphs etc.
+[...]
+                   GENERAL AWARENESS/ ECONOMY/ BANKING KNOWLEDGE
+
+This test is intended to give an index of your awareness of people and events past and present in different walks of
+life.
+[...]
+                                              ENGLISH LANGUAGE
+
+This is a test to see how well you know English. Your English language ability would be tested through questions on
+grammar, vocabulary, sentence completion, synonyms, antonyms, comprehension of a passage, etc. Study and answer
+the sample questions given below :
+[...]
+                                    DETAILS ABOUT DESCRIPTIVE PAPER
+
+1.   Immediately after online objective test, Descriptive Paper will be administered online.
+2.   Candidates will have to answer Descriptive Paper by typing on the computer.
+3.   Candidates are allowed to use key board to type their answers.
+4.   Spellcheck facility will not be available for candidates.
+5.   Candidates can submit their answer papers after completion of test time i.e. 30 minutes only.

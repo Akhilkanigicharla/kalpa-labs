@@ -1,0 +1,361 @@
+Source: Staff Selection Commission (Government of India), NOTICE "Constable (GD) in Central Armed Police Forces (CAPFs) and SSF, and Rifleman (GD) in Assam Rifles Examination, 2026", F. No. HQ-C-3007/10/2025-C-3, published on https://ssc.gov.in on 01.12.2025 (74 pages). This is the latest Constable (GD) notice on 5 Dec 2026: no notice for the 2027 examination has been issued.
+URL: https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CTGD_2026.pdf
+Listing: https://ssc.gov.in/home/notice-board, entry "Constable (GD) in Central Armed Police Forces (CAPFs) and SSF, and Rifleman (GD) in Assam Rifles Examination, 2026" dated 01-12-2025. The whole notice board (739 entries in 74 pages of 10, newest 04-12-2026) was read on 2026-12-05: there is no notice of a 2027 Constable (GD) examination (the Commission's calendar on the same site only lists "Constables (GD) in Central Armed Police Forces (CAPFs), NIA, SSF and Rifleman (GD) in Assam Rifles Examination, 2027" as planned, with the dates 2026-09-30 to 2026-10-31 and the examination in "January – March 2027"), and no corrigendum to the scheme or syllabus of the 2026 Notice. The later papers on the 2026 examination were read too: Important Notices of 23.12.2025 (apply early) and 09.01.2026 (correction window moved to 10.01.2026 to 13.01.2026; "All other terms and conditions" of the Notice "shall remain the same"), the schedule notices of 17.02.2026, 11.04.2026 and 22.05.2026 (dates only), the Addendum of 24.04.2026 (answer-key challenge guidelines, Para 12.1.6) and the Corrigendum of 29.04.2026 (revised medical guidelines for DME/RME, Para 12.6.2; "All other terms and conditions of the Notice dated 01.12.2025 shall remain unchanged").
+Downloaded: 2026-12-05
+PDF sha256: 0d849077c59287161f27a215c432d7757561f0b4889f03e3fb9dd2a556abae50
+Negative marking, as the Notice states it: Para 12.1.2 "There will be a negative marking of 0.25 marks for each wrong answer."
+Exam mode, as the Notice states it: a "Computer Based Examination" that "will consist of one Objective Type Paper containing 80 questions carrying 2 marks each" (Para 12.1); "All the questions will be of Objective Multiple-Choice Type" (Para 12.1.1), followed by "Physical Efficiency Test (PET), Physical Standard Test (PST), Medical Examination (DME/ RME) and Document Verification" (Para 14.1).
+Text below is pdftotext -layout output of three parts of that PDF, unedited except for trailing spaces and blank lines: EXTRACT 1 = page 1 and Paras 1.3 to 1.4 (pages 1 to 2); EXTRACT 2 = Para 12, Scheme of Examination with the indicative syllabus, the PET/PST standards and the Medical Examination/ Document Verification (pages 15 to 20), complete; EXTRACT 3 = Paras 14 to 14.8, Mode of Selection (pages 22 to 23). The three "===== EXTRACT" lines are ours, not the Commission's.
+
+===== EXTRACT 1: page 1 and Paras 1.3 to 1.4 (pages 1-2) =====
+
+ [To be published on the website of the Commission (https://ssc.gov.in) on 01.12.2025]
+
+                                           भारत सरकार,
+                                       कर्मचारी चयन आयोग,
+                            कार्र्मक, लोक र्िकायत और पेंिन र्ंत्रालय,
+                             ब्लॉक स॰ 12, केन्द्रीय कायामलय पररसर,
+                                   लोधी रोड, नई र्िल्ली – 110003
+
+                                       NOTICE
+Constable (GD) in Central Armed Police Forces (CAPFs) and SSF, and Rifleman (GD)
+                         in Assam Rifles Examination, 2026
+
+  Dates for submission of Online Application Form         01.12.2025 to 31.12.2025
+  Last date and time for receipt of Online Application    31.12.2025 (23:00)
+  Form
+  Last date and time for making Online Fee Payment        01.01.2026 (23:00)
+  Dates of ‘Window for Online Application Form
+  Correction’ including online payment of correction      08.01.2026 to 10.01.2026 (23:00)
+  charges
+  Tentative Schedule of Computer Based Examination        Feb- April, 2026
+
+  “GOVERNMENT STRIVES TO HAVE A WORKFORCE WHICH REFLECTS GENDER
+      BALANCE AND WOMEN CANDIDATES ARE ENCOURAGED TO APPLY”
+
+F. No. HQ-C-3007/10/2025-C-3: As per the Recruitment Scheme formulated by the Ministry
+of Home Affairs (MHA) and as per the Memorandum of Understanding signed between the
+Ministry of Home Affairs (MHA) and the Staff Selection Commission (SSC), the Staff
+Selection Commission will conduct an Open Competitive Examination for recruitment to the
+posts of Constable (General Duty) in Border Security Force (BSF), Central Industrial Security
+Force (CISF), Central Reserve Police Force (CRPF), Indo Tibetan Border Police (ITBP),
+Sashastra Seema Bal (SSB), and Secretariat Security Force (SSF), and Rifleman (General
+Duty) in Assam Rifles (AR). The recruitment process will consist of Computer Based
+Examination (CBE), Physical Standard Test (PST), Physical Efficiency Test (PET), Medical
+Examination and Document Verification. The salient features of the Recruitment Examination
+are as follows:
+
+   1.1.    The Notice of the Examination will be published by the SSC based on the Scheme
+           of Examination and the vacancies provided by the MHA.
+   1.2.    Application Forms will be accepted through online mode only.
+   1.3.    Computer Based Examination (CBE) will be conducted by the Commission in
+           English, Hindi and in 13 Regional Languages viz. (i) Assamese, (ii) Bengali, (iii)
+
+                                          Page 1 of 74
+              Gujarati, (iv) Kannada, (v) Konkani, (vi) Malayalam, (vii) Manipuri, (viii) Marathi,
+              (ix) Odia, (x) Punjabi, (xi) Tamil, (xii) Telugu and (xiii) Urdu.
+     1.4.     Physical Standard Test (PST)/ Physical Efficiency Test (PET), Detailed Medical
+              Examination (DME)/ Review Medical Examination (RME) and Document
+              Verification (DV) will be scheduled and conducted by the CAPFs.
+
+===== EXTRACT 2: Para 12, Scheme of Examination, indicative syllabus, PET/PST and Medical Examination (pages 15-20) =====
+
+12 Scheme of Examination:
+
+   12.1   Computer Based Examination: The Computer Based Examination will consist of
+          one Objective Type Paper containing 80 questions carrying 2 marks each with the
+          following composition:
+              Part    Subject                    Number    of Maximum Duration/Time
+                                                 Questions    Marks   Allowed
+             Part-A    General                        20         40
+                       Intelligence      and
+                       Reasoning
+             Part-B    General Knowledge and              20           40           60 minutes
+                       General Awareness
+             Part -C Elementary                           20           40
+                     Mathematics
+
+             Part-D    English/ Hindi                     20           40
+
+                                          Page 15 of 74
+12.1.1     All the questions will be of Objective Multiple-Choice Type. The Computer
+           Based Examination will be conducted in English, Hindi and 13 Regional
+           languages viz. (i) Assamese, (ii) Bengali, (iii) Gujarati, (iv) Kannada, (v)
+           Konkani, (vi) Malayalam, (vii) Manipuri, (viii) Marathi, (ix) Odia, (x)
+           Punjabi, (xi) Tamil, (xii) Telugu and (xiii) Urdu.
+12.1.2     There will be a negative marking of 0.25 marks for each wrong answer.
+           Candidates are, therefore, advised to keep this in mind while answering the
+           questions.
+12.1.3     The dates of the Computer Based Examination will be informed to
+           candidates only through the website of the Commission.
+12.1.4     There shall be no provision for re-evaluation/ re-checking of the scores. No
+           correspondence in this regard shall be entertained.
+12.1.5     Marks scored by candidates in the Computer Based Examination will be
+           normalized by using the procedure published by the Commission vide
+           Notice dated 02.06.2025 and such normalized scores along with the bonus
+           marks for NCC Certificate holders will be used to determine final merit and
+           cut-off marks.
+12.1.6     Tentative Answer Keys of the Computer Based Examination will be placed
+           on the website of the Commission after the conduct of the Computer Based
+           Examination. Candidates may go through the Tentative Answer Keys and
+           submit online representations, if any, through a provided link within the
+           stipulated time limit on payment of ₹50/- (Rupees Fifty Only) per question.
+           Representations received through any other mode e.g., letter, application,
+           email, etc. will not be entertained. Representations regarding the Tentative
+           Answer Keys will be scrutinized before finalizing the Answer Keys and the
+           decision of the Commission in this regard will be final.
+12.1.7     The Final Answer Keys will be used for processing the result of Computer
+           Based Examination. Final Answer Keys as well as marks will be made
+           available on the website of the Commission after the declaration of the result
+           of the Computer Based Examination.
+12.1.8     The questions in the Computer Based Examination will be of Matriculation
+           level.
+12.1.9     A ‘Mock Test’ on the Computer Based Examination has been provided on
+           the website of the Commission in the ‘Candidate’s Corner’ Section.
+12.1.10    Candidates are not permitted to use calculators and other electronic gadgets.
+           They should not, therefore, bring the same inside the Examination Hall/ Lab.
+12.1.11    The indicative syllabus for the Examination will be as follows:
+
+    12.1.11.1     General Intelligence and Reasoning: Analytical aptitude and
+                  ability to observe and distinguish patterns will be tested through
+                  questions principally of non-verbal type. This component may
+                  include questions on analogies, similarities and differences, spatial
+                  visualization, spatial orientation, visual memory, discrimination,
+                  observation, relationship concepts, arithmetical reasoning and
+                  figural classification, arithmetic number series, non-verbal series,
+                  coding and decoding, etc.
+
+                                   Page 16 of 74
+       12.1.11.2      General Knowledge and General Awareness: Questions in this
+                      component will be aimed at testing the candidate’s general
+                      awareness of the environment around him. Questions will also be
+                      designed to test knowledge of current events and such matters of
+                      everyday observations and experience in their scientific aspect as
+                      may be expected of any educated person. The test will also include
+                      questions relating to India and its neighbouring countries especially
+                      pertaining to sports, History, Culture, Geography, Economic Scene,
+                      General Polity, Indian Constitution, scientific Research etc. These
+                      Questions will be such that they do not require a special study of any
+                      discipline.
+       12.1.11.3      Elementary Mathematics: This Section will include questions on
+                      problems relating to Number Systems, Computation of Whole
+                      Numbers, Decimals and Fractions and the relationship between
+                      Numbers, Fundamental arithmetical operations, Percentages, Ratio
+                      and Proportion, Averages, Interest, Profit and Loss, Discount,
+                      Mensuration, Time and Distance, Ratio and Time, Time and Work,
+                      etc.
+       12.1.11.4      English/ Hindi: Candidates’ ability to understand basic English/
+                      Hindi and their basic comprehension will be tested.
+
+12.2   Physical Efficiency Test (PET)/ Physical Standard Test (PST):
+       Based on the performance in the CBE, candidates will be shortlisted for PET/PST
+       by the Commission. Physical Efficiency Test (PET) and Physical Standard Test
+       (PST) will be conducted at various centres finalized by the CAPFs. Detailed
+       scrutiny of candidates’ eligibility/ documents will be undertaken at the time of
+       DME/ DV. Therefore, it will be the responsibility of the candidates to verify their
+       eligibility as prescribed in this Notice before appearing for CBE/ PET/PST.
+       Candidates shortlisted for PET/PST will be asked to go through biometric
+       verification followed by PET & PST. The PST shall include measurement of height,
+       weight & Chest (as applicable).
+12.3   Ex-Servicemen are exempted from PET/PST. However, Ex-Servicemen, who are
+       shortlisted in the Computer Based Examination for PET/PST, will have to appear
+       in PET/PST for recording of measurement of height, chest and weight for record
+       purposes. PET will not be held for these Ex-servicemen candidates. However, they
+       will have to qualify the Medical Examination.
+12.4   Physical Efficiency Test (PET): Candidates have to clear the race within the
+       following time limits:
+        Event          Male              Female                       Remarks
+                   5 Kms in 24      1.6 Kms in 8           For candidates other than those
+                   minutes.         ½ minutes              belonging to the Ladakh Region.
+        Race
+                   1.6 Kms in 7     800   metres in 5 For candidates of Ladakh Region.
+                   minutes          minutes
+
+   12.4.1 On reporting of female candidates for PET (Physical Efficiency Test /PST
+       (Physical Standard Test), a self-declaration indicating about her pregnancy status
+                                      Page 17 of 74
+       shall be submitted. In case, if she declares that she is not pregnant then, she will be
+       allowed to participate in the PET/PST. In case of false declaration, all the risks for
+       undergoing PET/PST will be of her own. If the female candidate declares that she
+       is pregnant before PST/ PET, then a confirmatory pregnancy test to be done and in
+       case she is found to be pregnant, irrespective of duration of pregnancy, she will be
+       declared temporary unfit and her candidature shall be held in abeyance until the
+       confinement is over. Required vacancies will be kept reserved for temporary unfit
+       candidates. She will be re-examined for PET/PST six weeks after the date of
+       confinement, subject to the production of the medical certificate of fitness from a
+       registered medical practitioner. If she is found fit, she will be appointed to the post
+       kept reserved for and allow the benefit of seniority in accordance with the
+       instructions of the Government, as amended from time to time. In case female
+       candidates is found negative for pregnancy, she may be allowed to participate in the
+       PET/PST.
+
+12.5   Physical Standard Test (PST): Physical Standards for the posts are as follows: -
+   12.5.1      Height:
+       12.5.1.1       Male: 170 cms
+       12.5.1.2       Female: 157 cms
+       12.5.1.3       Few categories of candidates are allowed relaxation in the heights
+                      mentioned above. Relaxed standard of height for such candidates are
+                      as follows:
+            S. No.   Relaxation in Height to few categories of             Male     Female
+                     Candidate                                            (Cms)     (Cms)
+
+             (a)     All candidates belonging to Scheduled Tribes.        162.5      150.0
+             (b)     All Scheduled Tribe candidates of North              157.0      147.5
+                     Eastern States (NE States).
+             (c)     All Scheduled Tribe candidates of Left-Wing          160.0      147.5
+                     Extremism affected districts.
+             (d)     Candidates falling in the categories of              165.0      155.0
+                     Garhwalis, Kumaonis, Dogras, Marathas and
+                     candidates belonging to the States/ UTs of
+                     Assam, Himachal Pradesh, Jammu & Kashmir
+                     and Ladakh.
+             (e)     Candidates hailing from the North-Eastern            162.5      152.5
+                     States of Arunachal Pradesh, Manipur,
+                     Meghalaya, Mizoram, Nagaland, Sikkim and
+                     Tripura.
+             (f)     Candidates hailing from Gorkha Territorial           157.0      152.5
+                     Administration (GTA) comprising of the three
+                     Sub-Divisions of Darjeeling District namely
+                     Darjeeling, Kalimpong and Kurseong and
+                     includes the following “Mouzas” Sub-Division
+                     of these Districts: -
+
+                                       Page 18 of 74
+                  (1)Lohagarh Tea Garden (2) Lohagarh Forest
+                  (3) Rangmohan (4) Barachenga (5) Panighata
+                  (6) ChotaAdalpur (7) Paharu (8) Sukna Forest
+                  (9) Sukna Part-I (10) Pantapati Forest-I (11)
+                  Mahanadi Forest (12) Champasari Forest (13)
+                  SalbariChhat part-II (14) Sitong Forest (15)
+                  Sivoke Hill Forest (16) Sivoke Forest (17)
+                  ChhotaChenga (18) Nipania.
+
+12.5.2      Chest: Male candidates should have the following standards of chest
+            measurement:
+   12.5.2.1        Un-expanded: 80 cms
+   12.5.2.2        Minimum expansion: 5 cms
+   12.5.2.3        Few categories of candidates are allowed relaxation in chest
+                   measurement. Relaxed standards of chest measurement for such
+                   candidates are as follows:
+         S. No.   Relaxation in Chest to few categories of     Un-expanded       Minimum
+                  Candidate                                       (cms)          Expansion
+                                                                                   (cms)
+
+          (a)     All candidates belonging to Scheduled              76               5
+                  Tribes.
+          (b)     Candidates falling in the categories of            78               5
+                  Garhwalis, Kumaonis, Dogras, Marathas
+                  and candidates belonging to the States/
+                  UTs of Assam, Himachal Pradesh, Jammu
+                  & Kashmir and Ladakh.
+          (c)     Candidates hailing from North-Eastern              77               5
+                  States of Arunachal Pradesh, Manipur,
+                  Meghalaya, Mizoram, Nagaland, Sikkim,
+                  Tripura    and    Gorkha    Territorial
+                  Administration (GTA).
+   12.5.2.4        Chest measurements for female candidates will not be taken.
+                   However, it will be ascertained that the chest is well-developed.
+12.5.3      Weight: Proportionate to height and age as per medical standards.
+12.5.4      Scrutiny of eligibility of candidates for relaxations in height and chest
+            measurement will be carried out after qualifying PET (race) and before PST
+            by the CAPF’s PET/PST Boards. Relaxation in height and chest (as the case
+            may be) as mentioned above for the candidates other than those belonging
+            to the ST category will be permissible only on production of certificate at
+            the time of PET/PST in the proforma as prescribed in Annexure-IX from
+            the competent authorities. ST candidates may avail of the relaxation on the
+            production of a valid ST Certificate.
+12.5.5      The candidates, who are declared not qualified in Physical Standards (i.e.,
+            height and chest) may prefer an appeal on the same day, if they so desire, to
+            the Appellate Authority nominated for the Centre through the Presiding
+            Officer (PO). The decision of the Appellate Authority will be final and no
+                                    Page 19 of 74
+                further appeal or representation in this regard will be entertained thereafter.
+                There is no appeal in PET (Race). If candidates are found to be within the
+                prescribed PST standard, they will be forwarded to the PET/PST Board for
+                further recruitment process.
+   12.5.6       Conduct of PET/PST and DME/ RME will be the sole responsibility of the
+                CAPFs. The Commission will not entertain any representation/ appeal/ RTI
+                Applications/ CPGRAMs against the decision of the PET/PST and DME/
+                RME Board.
+12.6   Medical Examination/ Document Verification: Candidates will be shortlisted for
+       Detailed Medical Examination (DME)/ Document Verification from the pool of
+       candidates who qualify the PET/PST.
+       12.6.1          At the time of DME and Document Verification, the following
+                       documents will be verified:
+       12.6.1.1        Matriculation/ Secondary Examination Certificate to prove age,
+                       name and educational qualification.
+       12.6.1.2        Domicile Certificate/ Permanent Resident Certificate (PRC) issued
+                       by the competent authority.
+       12.6.1.3        Valid NCC Certificate, if applicable.
+       12.6.1.4        Certificate from serving defence personnel in the format prescribed
+                       in Annexure-IV of the Notice, if applicable.
+       12.6.1.5        Undertaking in the format prescribed in Annexure-V from Ex-
+                       Servicemen candidates, if applicable.
+       12.6.1.6        Caste Certificate (as applicable) in the format prescribed in
+                       Annexure-VI, Annexure-VII and Annexure-VIII of the Notice
+                       from the candidates seeking reservation/ age relaxation.
+       12.6.1.7        Certificate from candidates who wish to avail of relaxation in height/
+                       chest measurement as prescribed in Annexure-IX of the Notice.
+       12.6.1.8        Certificate from District Collector/ District Magistrate in respect of
+                       dependent applicants of riot victims as mentioned in category 4/ 5/
+                       6 under Para 5.1 of the Examination Notice
+       12.6.1.9        Nativity/ Identity Certificate by West Pakistani Refugee in the
+                       format prescribed in Annexure-XIII of the Notice.
+   12.6.2       The shortlisted candidates will be medically examined by the Medical
+                Boards constituted by the CAPFs to assess their physical and medical
+                fitness. The medical examination of the candidates will be conducted in
+                terms of Uniform Guidelines for recruitment Medical Examination for GOs
+                and NGOs in CAPFs and AR issued vide MHA UO No. A.VI-1/2014-
+                Rectt.(SSB)     dated     20.05.2015       and       MHA       OM       No:
+                E.32012/ADG(Med)/DME&RME/DA-1/2020(Part                 File)/1166     dated
+                31.05.2021 and as amended from time to time by the government. These
+                instructions      are      accessible          at       the       following
+                link:https://www.mha.gov.in/sites/default/files/policedevison_17062021_0
+                .pdf.
+
+                                        Page 20 of 74
+
+===== EXTRACT 3: Paras 14 to 14.8, Mode of Selection (pages 22-23) =====
+
+14 Mode of Selection:
+
+   14.1   The recruitment process will consist of Computer Based Examination (CBE),
+          Physical Efficiency Test (PET), Physical Standard Test (PST), Medical
+          Examination (DME/ RME) and Document Verification.
+   14.2   Candidates scoring the following minimum qualifying marks (without adding
+          bonus marks to NCC Certificate holders) in the Computer Based Examination will
+          be considered eligible for short-listing to the next stage (i.e., PET/PST) of the
+          Examination:
+      14.2.1     UR                        : 30%
+      14.2.2     OBC/EWS                   : 25%
+      14.2.3     All other categories      : 20%
+
+   14.3   NCC Certificate holders will be granted the following incentive/ bonus marks
+          provisionally which will be added to the normalized scores of the candidates:
+      14.3.1     NCC ‘C’ Certificate       :       5% of maximum marks of Examination
+      14.3.2     NCC ‘B’ Certificate       :       3% of maximum marks of Examination
+      14.3.3     NCC ‘A’ Certificate       :       2% of maximum marks of Examination
+
+   14.4   Male and female candidates will be shortlisted state-wise, area-wise and category-
+          wise based on their merit in the Computer Based Examination (including NCC
+          bonus marks, if applicable) for appearing in the PET/PST. The number of
+          candidates shortlisted for PET/PST based on their merit in the Computer Based
+          Examination will be about 8 (Eight) times the number of vacancies to be filled up
+          in the Recruitment Examination. More number of candidates can be shortlisted
+          against the vacancies of SSF.
+   14.5   The candidates, who are successful in the PET/PST, will be considered eligible for
+          shortlisting to the next stage i.e., Detailed Medical Examination (DME)/ Document
+          Verification (DV).
+   14.6   Male and female candidates, who qualify the PET/PST, will be shortlisted state-
+          wise, area-wise and category-wise based on their merit in the Computer Based
+          Examination (including NCC bonus marks, if applicable) for appearing in the DME/
+          DV. The number of candidates shortlisted for the DME/ DV based on their merit in
+          the Computer Based Examination will be about 2 (Two) times the number of
+          vacancies. More number of candidates can be shortlisted against the vacancies of
+          SSF.
+   14.7   Document Verification (i.e., collection of the required eligibility certificates/
+          documents from the candidates and their verification with original documents) will
+          be conducted by the CAPFs along with the Detailed Medical Examination.
+   14.8   If a candidate has claimed to have an NCC Certificate and he is not able to produce
+          a valid NCC Certificate at the time of DV, the incentive/ bonus marks awarded
+          provisionally to the candidate will be withdrawn.

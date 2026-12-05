@@ -1384,9 +1384,9 @@
   "id": "K230",
   "world": "hq",
   "priority": "P2",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-05T05:30:00Z",
-  "updated": "2026-12-05T09:00:59Z",
+  "updated": "2026-12-05T09:02:55Z",
   "context_chars": 6000,
   "owner": "HQ",
   "tries": 2,
@@ -1396,16 +1396,15 @@
   "read": [
    "00-hq/ROADMAP.md"
   ],
-  "output": "00-hq/knowledge/K230.md",
-  "vigil_notes": "FIX: incomplete, 3 of 4 required items. Write all 4, numbered 1 to 4."
+  "output": "00-hq/knowledge/K230.md"
  },
  {
   "id": "K232",
   "world": "hq",
   "priority": "P2",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-05T09:30:00Z",
-  "updated": "2026-12-05T09:30:00Z",
+  "updated": "2026-12-05T09:03:44Z",
   "context_chars": 4000,
   "owner": "HQ",
   "tries": 0,

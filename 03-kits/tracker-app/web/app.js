@@ -105,7 +105,13 @@
     el.hidden = false; clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { el.hidden = true; }, undoFn ? 10000 : 3500);
   }
-  function go(v) { view = v; clearTimeout(toastTimer); document.getElementById('toast').hidden = true; render(); window.scrollTo(0, 0); }
+  // The screen's name lives in the address (#mocks), so a reload stays on the same screen and the phone's Back button goes one screen back.
+  var VIEWS = ['today', 'progress', 'mocks', 'more', 'help', 'guide', 'methods'];
+  function fromHash() { var v = location.hash.slice(1); return VIEWS.indexOf(v) >= 0 ? v : 'today'; }
+  function go(v) {
+    if (v !== fromHash()) { try { history.pushState(null, '', v === 'today' ? location.pathname + location.search : '#' + v); } catch (e) { /* file: pages: stay without it */ } }
+    view = v; clearTimeout(toastTimer); document.getElementById('toast').hidden = true; render(); window.scrollTo(0, 0);
+  }
   function render() {
     applyLang(); streakChip(); buildTabs();
     app.textContent = ''; app.removeAttribute('aria-busy');
@@ -735,11 +741,13 @@
     kit = res[0]; L = res[1]; KEY = 'kalpa-tracker:' + kit.id + ':v2';
     S = load(); applyTheme();
     if (!canSave) warn(t('nosave'));
+    view = fromHash();
     if (S.welcomed) render(); else { app.textContent = ''; app.removeAttribute('aria-busy'); applyLang(); welcome(1); }   // nothing tappable behind the welcome
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {}); } catch (e) {}   // ask the phone not to clear our data
   }).catch(fail);
 
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installEvt = e; if (S && view === 'more') render(); });
+  window.addEventListener('popstate', function () { view = fromHash(); if (S && S.welcomed && !dlg.open) { render(); window.scrollTo(0, 0); } });
   window.addEventListener('offline', function () { if (L) toast(t('offline')); });
   document.addEventListener('visibilitychange', function () { if (!document.hidden && S && S.welcomed && !dlg.open) render(); });  // a new day when the phone wakes
   if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(function () {});

@@ -635,6 +635,7 @@ def test_topic_guide_then_mistake_comes_back_until_learnt(site, browser):
     expect(pg.locator(".mis-row")).to_contain_text("Next retry: 5 Dec 2026"); no_sideways(pg)
     for day, nxt in (("2026-12-05", "8 Dec 2026"), ("2026-12-08", "15 Dec 2026"), ("2026-12-15", None)):
         pg.clock.set_fixed_time(day + "T09:00:00"); pg.reload()
+        pg.locator("nav button").nth(0).click()                               # a reload now stays on the screen you were on; retries live on Today
         card = pg.locator(".mis").first
         expect(pg.get_by_role("heading", name="Retry your mistakes")).to_be_visible()
         expect(card.locator(".ans")).to_be_hidden()                          # answer hidden until you try
@@ -829,4 +830,26 @@ def test_paper_with_either_or_sections_shows_its_own_total(site):
     assert [p["m"] for p in k["papers"]] == [150, 150] and k["x"] == {"omr": False, "cbt": True, "neg": 0}
     for exam in ("ibps-po", "ibps-clerk"):                       # "Online exam … a wrong answer costs one fourth" in the official pattern line
         assert json.loads((out / exam / "kit.json").read_text(encoding="utf-8"))["x"] == {"omr": False, "cbt": True, "neg": 1}, exam
+
+
+def test_reload_stays_on_the_same_screen_and_back_goes_one_screen_back(site, browser):
+    _, url = site
+    ctx, pg = phone(browser)
+    start_en(pg, url)
+    tabs = pg.locator("nav button")
+    for i, name in ((1, "progress"), (2, "mocks"), (3, "more")):
+        tabs.nth(i).click(); assert pg.url.endswith("#" + name), pg.url
+        pg.reload(); expect(pg.locator("nav button").nth(i)).to_have_attribute("aria-current", "page"); assert pg.url.endswith("#" + name)
+    pg.locator("nav button").nth(0).click(); assert "#" not in pg.url
+    pg.locator(".tip .btn").click(); assert pg.url.endswith("#methods")
+    pg.reload(); expect(pg.locator("h2")).to_have_text("10 study methods from Japan and China")
+    pg.go_back(); expect(pg.locator(".tip")).to_have_count(1); assert "#" not in pg.url              # Back: methods -> Today, still inside the app
+    pg.go_forward(); expect(pg.locator("h2")).to_have_text("10 study methods from Japan and China")
+    pg.locator(".btn.back").click(); pg.locator(".know").click(); pg.reload(); assert pg.url.endswith("#guide"); expect(pg.locator(".btn.back")).to_be_visible()
+    pg.goto(url + G2 + "/#nope"); expect(pg.locator("nav button").nth(0)).to_have_attribute("aria-current", "page")   # unknown name: Today, no error
+    pg.goto(url + G2 + "/#%3Cimg%20src=x%3E"); expect(pg.locator("nav button").nth(0)).to_have_attribute("aria-current", "page")
+    assert not pg.errors; ctx.close()
+    ctx, pg = phone(browser)                                  # first visit with a deep link: the welcome still comes first, then the asked screen
+    pg.goto(url + G2 + "/#mocks"); expect(pg.locator(".welcome")).to_be_visible(); expect(pg.locator("nav button")).to_have_count(0)
+    ctx.close()
 

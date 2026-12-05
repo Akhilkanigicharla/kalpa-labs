@@ -53,6 +53,8 @@
     document.querySelectorAll('.tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.view === view)));
     const v = $('view-' + view);
     v.classList.remove('rise'); void v.offsetWidth; v.classList.add('rise');
+    // The tab's name sits in the address (#names) so a reload stays on the same tab.
+    try { history.replaceState(null, '', view === 'star' ? location.pathname + location.search : '#' + view); } catch { /* file: pages */ }
   }
 
   /* ---------- birth star ---------- */
@@ -217,7 +219,7 @@
     $('clear').addEventListener('click', () => {
       store.del(KEY.birth); $('b-remember').checked = false; $('cleared').textContent = t('cleared');
     });
-    show('star');
+    show(['names', 'days', 'about'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'star');
   }
   init();
 })();

@@ -26,6 +26,7 @@
 #define CMIXENGINE_MQH
 #include "../Include/Defines.mqh"
 #include <Trade/Trade.mqh>
+#include "CBrainModel.mqh"          // A394: generated model arrays + BrainScore()
 
 input group    "=== A327 STRATEGY MIX ==="
 input bool     inp_MixEnabled        = true;   // Trade the 12 extra mix strategies
@@ -52,6 +53,7 @@ input double   inp_W_FreshLongH12    = 1.0;    // MSNR fresh_v long H12 (A376: t
 input bool     inp_MixStreakSizing   = false;  // A376: 1.5x after a win / 0.75x after a loss (off: not part of the EA-order test)
 input double   inp_MixTargetR        = 2.0;    // A387: target of the limit-order strategies in R (2.0 = as tested since A376; 1.0 = more winners, less profit)
 input bool     inp_MixKeepSlow       = false;  // A389: true = 12h+ limit orders rest through rollover/news/spike gates (A376). Off: the live-matched backtests (A386, A388) cancel on every gate, and that tested better
+input double   inp_BrainMin          = 0.0;    // A394: quant brain filter. Above 0 = place a limit order only when the brain's score is at least this (0 = off)
 
 #define MIX_N 13
 #define MIX_FRESH 0
@@ -490,6 +492,48 @@ private:
       return ok;
    }
 
+   //--- A394: the brain's 15 inputs for the setup found on the last closed bar, then its score (0..1).
+   //    Mirrors research/brain_mt5.py inputs() line by line; -1 = not enough bars (the setup is then skipped).
+   double BrainScoreOf(const MixBars &b, int i, datetime bar, double top, double stop)
+   {
+      int k = b.n - 1;
+      if(k < 100) return -1.0;
+      double tr14 = 0.0, tr100 = 0.0;
+      for(int j = k - 99; j <= k; j++)
+      {
+         double hl = b.h[j] - b.l[j];
+         double t  = MathMax(hl, MathMax(MathAbs(b.h[j] - b.c[j - 1]), MathAbs(b.l[j] - b.c[j - 1])));
+         tr100 += t;
+         if(j >= k - 13) tr14 += t;
+      }
+      double a = tr14 / 14.0, a100 = tr100 / 100.0;
+      if(a <= 0.0 || top <= 0.0) return -1.0;
+      double e50 = b.c[0];
+      for(int j = 1; j <= k; j++) e50 = (2.0 / 51.0) * b.c[j] + (1.0 - 2.0 / 51.0) * e50;
+      double lo50 = b.l[k], hi50 = b.h[k];
+      for(int j = k - 49; j <= k; j++) { lo50 = MathMin(lo50, b.l[j]); hi50 = MathMax(hi50, b.h[j]); }
+      double rng = b.h[k] - b.l[k];
+      MqlDateTime dt;
+      TimeToStruct(bar + PeriodSeconds(m_s[i].tf), dt);        // the bar's close = when the setup is decided
+      double x[BRAIN_INPUTS];
+      x[0]  = PeriodSeconds(m_s[i].tf) / 60.0;                 // tf_min
+      x[1]  = (m_s[i].kind == MIX_FRESH) ? 0.0 : 1.0;          // setup
+      x[2]  = (m_s[i].side == -1) ? -1.0 : 1.0;                // side
+      x[3]  = (double)dt.hour;                                 // hour (server)
+      x[4]  = (double)((dt.day_of_week + 6) % 7);              // dow, Monday = 0 as in python
+      x[5]  = (top - stop) / a;                                // stop_atr
+      x[6]  = (b.c[k] - top) / a;                              // pull
+      x[7]  = (rng > 0.0) ? MathAbs(b.c[k] - b.o[k]) / rng : 0.0;   // body
+      x[8]  = rng / a;                                         // range
+      x[9]  = (b.c[k] - b.c[k - 10]) / a;                      // run10
+      x[10] = (hi50 > lo50) ? (b.c[k] - lo50) / (hi50 - lo50) : 0.5;   // pos50
+      x[11] = (a100 > 0.0) ? a / a100 : 1.0;                   // comp
+      x[12] = (b.c[k] - e50) / a;                              // ema50
+      x[13] = (b.e[k] - b.e[k - 3]) / a;                       // slope
+      x[14] = (top - stop) / top;                              // stop_pct
+      return BrainScore(x);
+   }
+
    void Act(int i, datetime bar)
    {
       if(Positions(i) > 0 || Pendings(i) > 0) return;        // A336 (#7): one trade OR one pending per strategy
@@ -529,6 +573,16 @@ private:
       if(!Load(m_s[i].tf, mirror, b)) return;
       bool got = (m_s[i].kind == MIX_FRESH) ? FreshZone(b, top, stop) : QmZone(b, top, stop);
       if(!got) return;
+      if(inp_BrainMin > 0.0)                                   // A394: the quant brain decides trade / skip
+      {
+         double sc = BrainScoreOf(b, i, bar, top, stop);
+         if(sc < inp_BrainMin)
+         {
+            Logger.Info("MIX", StringFormat("%s skipped by brain: score %.4f < %.4f", m_s[i].name, sc, inp_BrainMin));
+            return;
+         }
+         Logger.Info("MIX", StringFormat("%s passed brain: score %.4f", m_s[i].name, sc));
+      }
       double en, sl, tp;
       double rr_t = MathMax(0.25, MathMin(5.0, inp_MixTargetR));  // A387: bad input cannot give a zero or absurd target
       double tp_m = top + rr_t * (top - stop);                  // python: target = px + rr (px - stop)

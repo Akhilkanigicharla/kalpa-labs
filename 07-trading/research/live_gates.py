@@ -151,9 +151,11 @@ def weekend_starts(m1s: pd.DataFrame) -> np.ndarray:
     return _sec(utc_to_srv(days[days.dayofweek == 4] + pd.Timedelta("20h")))
 
 
-def run(m1s, gs, ge, setup, side, tf, rr=RR, max_stop=1e12, spread=0.0, cost=COST, keep_soft=False) -> pd.DataFrame:
+def run(m1s, gs, ge, setup, side, tf, rr=RR, max_stop=1e12, spread=0.0, cost=COST, keep_soft=False, keep=None) -> pd.DataFrame:
     import ea_order as EO, scalp14 as S
     d = EO.oriented(m1s.resample(tf).agg(S.AGG).dropna(), side); zk, top, stop = EO.zones(d, setup)
+    if keep is not None:                                   # A394: only the setups a filter (the brain) let through
+        zk, top, stop = zk[keep], top[keep], stop[keep]
     step = int(pd.Timedelta(tf).total_seconds()); wait, hold = EO.PARAMS[tf]; long = side == "long"
     tgt = top + rr * (top - stop)
     lv, st, tg = (top, stop, tgt) if long else (1 / top, 1 / stop, 1 / tgt)       # the EA mirrors shorts the same way

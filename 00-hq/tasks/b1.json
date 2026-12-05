@@ -686,12 +686,13 @@
   ],
   "details": "For roadmap item A286 (an A4 poster a shop puts on its counter with a QR code that opens the shop's BotBhai chat): write the poster text in English, Telugu script, Hindi script, Tenglish and Hinglish. Per language: a headline under 8 words ('Book your slot on WhatsApp'), one line under 14 words saying what the customer can do (prices, timings, booking, any time), and a 3-word scan call to action. No prices, no discounts, no promises of replies from a person. One row per language.",
   "min_items": 5,
-  "tries": 0,
+  "tries": 1,
   "status": "todo",
   "priority": "P2",
   "created": "2026-12-04T09:30:00Z",
-  "updated": "2026-12-04T09:30:00Z",
-  "output": "00-hq/knowledge/K214.md"
+  "updated": "2026-12-05T10:25:22Z",
+  "output": "00-hq/knowledge/K214.md",
+  "vigil_notes": "FIX: incomplete, 0 of 5 required items. Write all 5, numbered 1 to 5."
  },
  {
   "id": "K215",
@@ -773,12 +774,13 @@
   ],
   "details": "Write a short privacy note (max 60 words) for a real-estate listing page that uses Umami cookieless analytics: no cookies, no personal data, counts page views and returning visits by an anonymous daily hash, data kept by the business on its own server, how to contact the business. Give it in English, Telugu script, Hindi script, Tenglish and Hinglish. Also list 3 DPDP Act 2023 points (with section numbers) that show why anonymous counts need no consent, each with a source URL; mark 'unverified' if not from indiacode.nic.in or meity.gov.in.",
   "min_items": 5,
-  "tries": 0,
+  "tries": 1,
   "status": "todo",
   "priority": "P2",
   "created": "2026-12-04T07:00:00Z",
-  "updated": "2026-12-04T07:00:00Z",
-  "output": "00-hq/knowledge/K219.md"
+  "updated": "2026-12-05T10:24:34Z",
+  "output": "00-hq/knowledge/K219.md",
+  "vigil_notes": "FIX: incomplete, 3 of 5 required items. Write all 5, numbered 1 to 5."
  },
  {
   "id": "K220",

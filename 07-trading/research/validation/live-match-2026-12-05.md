@@ -42,3 +42,51 @@ Judged by: how many of the 9 live trades it reproduces (same strategy, entry wit
 minutes) and how many trades it shows that the live bot did not take. Reported whatever the count is.
 Then, with the same simulator: 10 Jan–4 Dec 2026 and 2009–2026 for the seven old-mix streams and the rebuilt
 12h sleeve (no sizing skip there, results in R). Research only, not investment advice.
+
+## 1. Results (5 Dec 2026)
+
+**Short answer: the corrected simulator reproduces all 9 live trades to the cent, with 3 extra trades the live bot did not take. Run over 2009–2026 with the live rules, the old bot has no edge (about −0.02R a trade before any cost) and it lost in 2026.**
+
+### 1a. Steps, in the order they happened
+| Simulator | Trades in the week | Live trades reproduced (of 9) | Simulated but not live |
+|---|---|---|---|
+| A383 (entry rules only) | 25 | 5 | 20 |
+| + sizing skip + gates as written in section 0 (first run, nothing else) | 16 | 6 | 10 |
+| + three US releases, rejected limits, measured spread (see below) | 12 | 9 | 3 |
+
+The last step was made after seeing the first run, so it is a diagnosis, not a blind test. What was added and why:
+1. **More news.** The EA reads MT5's own calendar; our event file has only jobs, CPI and Fed days. Three more releases follow fixed rules and were added by rule for every month: ISM Manufacturing (1st business day, 10:00 New York), ISM Services (3rd business day), ADP (Wednesday before the first Friday, 08:15). In this week they fell on 1, 2 and 3 Dec, exactly where the unexplained differences were.
+2. **Rejected limits.** MT5 refuses a buy limit above the market (or a sell limit below it). When a setup is placed late, after a gate reopens, price can already be through the level; the live bot gets no order, the old simulator filled it.
+3. **Spread, measured from the live stop-outs:** trade 2 was stopped when the bid was $0.12 under the stop, trade 4 was not stopped when the bid was $0.27 under it. So the spread on this demo was between $0.12 and $0.27; $0.20 is used. A buy limit needs the ask, not the bid, to reach it.
+
+With these, every live trade is in the list with the same strategy, entry, stop, target, exit and dollar result. The 3 extra trades are all fresh_v long 1h buys (30 Nov 18:20, 2 Dec 07:55, 2 Dec 20:00 server time); the likely cause is another calendar event or a spread spike the simulator cannot see. They add +$57.20, which is the whole gap between the simulated week (+$35.01) and the live week (−$22.19).
+
+### 1b. Cost on this demo
+All 9 live trades opened and closed exactly at their limit, stop or target price, with zero commission and a swap of $0.05–0.13 a night. The $0.40 a trade assumed in every earlier test is higher than what this demo charges. A real broker or prop firm will differ (A361).
+
+### 1c. The same simulator over the long run (live gates, $0.20 spread, no commission, 2R target)
+
+| Stream | Trades 2009–2026 | Win % | Avg R | Total R | Orders placed | Cancelled by a gate | 2026 trades | 2026 total R |
+|---|---|---|---|---|---|---|---|---|
+| fresh_v long 1h | 6,394 | 33.3% | -0.028 | -181.7 | 8,730 | 2,317 | 302 | -33.3 |
+| fresh_v long 2h | 3,718 | 35.4% | -0.005 | -17.2 | 5,629 | 1,894 | 168 | -27.7 |
+| fresh_v short 2h | 3,832 | 34.4% | -0.031 | -117.5 | 5,525 | 1,685 | 191 | +31.4 |
+| fresh_v long 4h | 2,041 | 36.1% | +0.016 | +33.5 | 3,508 | 1,467 | 96 | -18.1 |
+| qm long 1h | 835 | 35.8% | -0.057 | -47.8 | 2,854 | 2,000 | 39 | -7.3 |
+| qm long 4h | 76 | 42.1% | -0.007 | -0.5 | 1,002 | 926 | 4 | -0.1 |
+| qm short 1h | 895 | 36.4% | -0.013 | -11.6 | 2,847 | 1,947 | 39 | +3.9 |
+| fresh_v long 12h | 594 | 40.4% | +0.164 | +97.6 | 1,347 | 753 | 24 | -4.2 |
+
+Old live mix, seven streams together: 17,791 trades, -342.8R over 2009–2026 (-0.019R a trade), -51.2R in 2026.
+
+### 1d. What the numbers say
+1. **Akhil was right about the list.** A383's 25 was the entry rules alone; 16 of those trades could not have happened on the live account. The simulator now carries the live rules and matches the account.
+2. **A gate cancels 27% to 92% of all orders before they fill, depending on the stream** (rollover every night, news, spike bars). The older simulator let them rest and fill later; that is where most of the phantom trades came from, and it affects every earlier limit-order result (A375–A383), including A376's numbers for the 12-hour sleeve.
+3. **With live rules and no cost at all, the old mix is a coin flip slightly on the losing side.** One week of −$22 on 9 trades is what that looks like.
+4. **The 12-hour buy sleeve is still the only positive stream** over 17 years with live rules, and still negative in 2026.
+
+### 1e. Limits
+- Nine trades in one week validate the mechanics, not the long-run numbers. The clean test is the next week of live trades, predicted before it is seen.
+- The news list is still a stand-in for MT5's calendar; spread is one fixed number; the circuit breaker, daily caps and the EA+MSNR engine are not modelled.
+
+Run again: `cd 07-trading && python3 research/live_gates.py /tmp/gold_m1_stitched.parquet` (about 4 minutes). Numbers: `reports/live-match-2026-12-05.json`. Research only, not investment advice.

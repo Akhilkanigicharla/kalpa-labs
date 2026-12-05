@@ -309,8 +309,8 @@
    "04-extensions/src/lib/importers.ts"
   ],
   "output": "00-hq/knowledge/K194.md",
-  "updated": "2026-12-05T09:01:30Z",
-  "tries": 1,
+  "updated": "2026-12-05T09:08:14Z",
+  "tries": 2,
   "vigil_notes": "FIX: incomplete, 3 of 4 required items. Write all 4, numbered 1 to 4."
  },
  {
@@ -344,7 +344,10 @@
   "read": [
    "00-hq/tools/eng_check.py"
   ],
-  "output": "00-hq/knowledge/K197.md"
+  "output": "00-hq/knowledge/K197.md",
+  "updated": "2026-12-05T09:09:34Z",
+  "tries": 1,
+  "vigil_notes": "FIX: incomplete, 0 of 3 required items. Write all 3, numbered 1 to 3."
  },
  {
   "id": "K209",

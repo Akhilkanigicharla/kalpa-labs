@@ -29,6 +29,7 @@ NO_DELAY=1 node core/functions/webhook.test.js
 NO_DELAY=1 node core/functions/flow.test.js
 NO_DELAY=1 node core/functions/agents.test.js
 NO_DELAY=1 node core/functions/hardening.test.js
+node tools/load_test.js   # A313: 50 web + 50 WhatsApp customers at once, forged webhooks, same-slot race
 node core/functions/opsalert.test.js
 NO_DELAY=1 node core/functions/paging.test.js
 NO_DELAY=1 node core/functions/billing.test.js

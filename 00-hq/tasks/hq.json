@@ -1418,5 +1418,23 @@
    "00-hq/ROADMAP.md"
   ],
   "output": "00-hq/knowledge/K232.md"
+ },
+ {
+  "id": "K234",
+  "world": "hq",
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-05T15:20:00Z",
+  "updated": "2026-12-05T15:20:00Z",
+  "context_chars": 4000,
+  "owner": "HQ",
+  "tries": 0,
+  "title": "A313 prep: OWASP ZAP baseline scan in GitHub Actions, how-to notes",
+  "details": "For roadmap A313 (pen test on our own preview sites, never production): write a short how-to (under 350 words) for running the OWASP ZAP baseline scan in a GitHub Actions job against a site served on localhost inside the same job. Cover: the official zaproxy/action-baseline action (its licence, current version tag, inputs: target, rules_file_name, fail_action, allow_issue_writing), how to read riskcode 3 = High from the JSON report, how to keep it from opening GitHub issues, and typical run time. Name the source page for every fact and mark anything not checked as unverified. No new accounts or paid tools.",
+  "read": [
+   "00-hq/ROADMAP.md",
+   "01-botbhai/design/load-pen-test.md"
+  ],
+  "output": "00-hq/knowledge/K234.md"
  }
 ]

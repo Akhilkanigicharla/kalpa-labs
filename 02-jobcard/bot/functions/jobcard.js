@@ -235,7 +235,7 @@ async function handleMessage(pnid, msg) {
   const [tech] = await db(`technicians?phone=eq.${encodeURIComponent(phone10)}&select=*&limit=1`);
   if (!tech) return sendText(pnid, from, S.en.unknown + "\n\n" + S.te.unknown);
   const lang = tech.language || "te";
-  const [sess] = await db(`bot_sessions?technician_id=eq.${tech.id}&select=pending&limit=1`);
+  const [sess] = await db(`bot_sessions?technician_id=eq.${tech.id}&select=pending,updated_at&limit=1`);
   const pending = sess && sess.pending;
   const keep = (card) => db("bot_sessions?on_conflict=technician_id", { method: "POST", prefer: "resolution=merge-duplicates,return=minimal",
     body: { technician_id: tech.id, pending: card, updated_at: new Date().toISOString() } });
@@ -249,8 +249,11 @@ async function handleMessage(pnid, msg) {
     if (unpriced.length) return sendText(pnid, from, `${say(lang, "needRates")} ${unpriced.map((p) => p.desc).join(", ")}`);
     const cq = cardQuota(tech.plan, (await db(`job_cards?technician_id=eq.${tech.id}&visited_at=gte.${encodeURIComponent(istMonth() + "T00:00:00+05:30")}&select=id`)).length);
     if (cq.blocked) return sendText(pnid, from, say(lang, "cards", { n: cq.limit }));
-    const saved = await saveJob(tech, pending);
-    await keep(null);
+    // Take the card in one UPDATE (compare-and-set on updated_at) so a double-tapped ✅ bills once (A313 load test).
+    const took = await db(`bot_sessions?technician_id=eq.${tech.id}&updated_at=eq.${encodeURIComponent(sess.updated_at)}`, { method: "PATCH", prefer: "return=representation",
+      body: { pending: null, updated_at: new Date().toISOString() } });
+    if (!took || !took.length) return sendText(pnid, from, say(lang, "none"));
+    let saved; try { saved = await saveJob(tech, pending); } catch (e) { await keep(pending); throw e; }
     const amt = rs(saved.t.payable / 100); const bytes = await billPdf(tech, saved);
     if (!bytes) return sendText(pnid, from, say(lang, "noPdf", { no: saved.number, amt }));
     await sendText(pnid, from, say(lang, "saved", { no: saved.number, amt }));

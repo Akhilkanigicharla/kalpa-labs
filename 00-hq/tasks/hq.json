@@ -1362,13 +1362,12 @@
   ],
   "details": "Read BUSY_TEXT in chat.mjs (en, te, hi, te-latn, hi-latn). For each: is it natural, polite, short, and in the right script (Telugu script / Devanagari / English letters only for te-latn and hi-latn)? Give a corrected line only if a native speaker would change it, with one-line reason. Keep meaning: assistant busy, try in a minute, or use the form below the chat.",
   "min_items": 5,
-  "status": "todo",
+  "status": "review",
   "tries": 1,
   "priority": "P2",
   "created": "2026-11-27T16:55:00Z",
-  "updated": "2026-12-05T08:49:05Z",
-  "output": "00-hq/knowledge/K188.md",
-  "vigil_notes": "FIX: incomplete, 0 of 5 required items. Write all 5, numbered 1 to 5."
+  "updated": "2026-12-05T08:59:40Z",
+  "output": "00-hq/knowledge/K188.md"
  },
  {
   "id": "K229",
@@ -1387,10 +1386,10 @@
   "priority": "P2",
   "status": "todo",
   "created": "2026-12-05T05:30:00Z",
-  "updated": "2026-12-05T08:50:23Z",
+  "updated": "2026-12-05T09:00:59Z",
   "context_chars": 6000,
   "owner": "HQ",
-  "tries": 1,
+  "tries": 2,
   "title": "A83 prep: Caveman 'read less' skill facts and a fair 3-task trial plan",
   "details": "From the Caveman project's own GitHub page plus one second source: its licence (expect Apache-2.0; say if different), what it changes in how Claude reads files, how to switch it on and off in one Claude Code session, and any known downsides. Then write a fair trial plan: the same 3 small Kalpa build tasks run with and without it, what to count (tokens from 00-hq/tools/run_tokens.py, tests passing, wrong edits), and the adopt rule (>= 20% fewer tokens and no extra test failures). Mark anything not on the source page as unverified.",
   "min_items": 4,
@@ -1398,7 +1397,7 @@
    "00-hq/ROADMAP.md"
   ],
   "output": "00-hq/knowledge/K230.md",
-  "vigil_notes": "FIX:\n- Mark \"Caveman\" feature details (Apache-2.0, 4KB chunks, 30% savings, env var, downsides) as UNVERIFIED or remove if not in repo.\n- Verify `00-hq/tools/run_tokens.py` exists; if not, mark UNVERIFIED or remove reference.\n- Verify `00-hq/research/reel-trials.md` exists; if not, mark UNVERIFIED or remove reference.\n- Ensure \"Caveman\" is not presented as an existing Kalpa Labs feature without repo evidence.\n- Clarify that A182, A184, A185 are completed items (per repo) and specify if trial is retrospective or hypothetical."
+  "vigil_notes": "FIX: incomplete, 3 of 4 required items. Write all 4, numbered 1 to 4."
  },
  {
   "id": "K232",

@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: KL_RETRY_WAIT=0 python3 00-hq/agents/test_runner.py && python3 00-hq/agents/test_memory.py
+      - run: KL_RETRY_WAIT=0 python3 00-hq/agents/test_runner.py && python3 00-hq/agents/test_memory.py && python3 00-hq/agents/test_save_merge.py
   world:
     needs: test
     runs-on: ubuntu-latest
@@ -41,6 +41,7 @@ jobs:
           - { world: hq, prefer: gemini }
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }  # A397: start from the newest main (the previous run's results), not the push sha
       - name: Agents of ${{ matrix.world }} work their queue
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
@@ -55,4 +56,10 @@ jobs:
           git add 00-hq/tasks/${{ matrix.world }}.json 00-hq/knowledge 00-hq/agents/memory 00-hq/agents/usage || true
           git diff --cached --quiet && exit 0
           git commit -q -m "agents(${{ matrix.world }}): queue run $(date -u +%FT%TZ)"
-          for _ in 1 2 3 4 5; do git pull --rebase -q && git push -q && exit 0; sleep $((RANDOM % 10 + 3)); done; exit 1
+          for _ in 1 2 3 4 5; do
+            git pull --rebase -q && git push -q && exit 0
+            if [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then  # A397: conflict → per-file merge onto main
+              git rebase --abort && python3 00-hq/agents/save_merge.py && git commit -q -m "agents(${{ matrix.world }}): queue run $(date -u +%FT%TZ) (merged)" && git push -q && exit 0
+            fi
+            sleep $((RANDOM % 10 + 3))
+          done; exit 1

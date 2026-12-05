@@ -773,13 +773,13 @@
   ],
   "details": "Write a short privacy note (max 60 words) for a real-estate listing page that uses Umami cookieless analytics: no cookies, no personal data, counts page views and returning visits by an anonymous daily hash, data kept by the business on its own server, how to contact the business. Give it in English, Telugu script, Hindi script, Tenglish and Hinglish. Also list 3 DPDP Act 2023 points (with section numbers) that show why anonymous counts need no consent, each with a source URL; mark 'unverified' if not from indiacode.nic.in or meity.gov.in.",
   "min_items": 5,
-  "tries": 2,
-  "status": "todo",
+  "tries": 3,
+  "status": "rejected",
   "priority": "P2",
   "created": "2026-12-04T07:00:00Z",
-  "updated": "2026-12-05T10:52:28Z",
+  "updated": "2026-12-05T11:14:42Z",
   "output": "00-hq/knowledge/K219.md",
-  "vigil_notes": "FIX:\n*   Replace `privacy@realestate.com` with `aakhiil51458@gmail.com` (verified in repo) or mark as UNVERIFIED.\n*   Mark \"Umami\" usage as UNVERIFIED (not found in repo files).\n*   Mark \"listing pages\" context as UNVERIFIED (repo covers calculators/chat/kits).\n*   Mark \"All data remains on our server\" as UNVERIFIED (repo lists Netlify/Supabase).\n*   Mark \"anonymous daily hash\" mechanism as UNVERIFIED (not in repo)."
+  "vigil_notes": "FIX: incomplete, 3 of 5 required items. Write all 5, numbered 1 to 5."
  },
  {
   "id": "K220",
@@ -791,12 +791,13 @@
   ],
   "details": "For BotBhai real-estate clients posting Shorts cut from a walkthrough (price, parking, sunlight, balcony clips): write 8 Short title templates (max 60 characters, no < or >, placeholders {area} {bhk} {price}) and one 2-line description template, each in English, Telugu script, Hindi script, Tenglish and Hinglish. No guaranteed-return or 'best deal' claims; add a '#ad' line variant for paid promotion (ASCI).",
   "min_items": 40,
-  "tries": 0,
+  "tries": 1,
   "status": "todo",
   "priority": "P2",
   "created": "2026-12-04T16:30:00Z",
-  "updated": "2026-12-04T16:30:00Z",
-  "output": "00-hq/knowledge/K220.md"
+  "updated": "2026-12-05T11:15:33Z",
+  "output": "00-hq/knowledge/K220.md",
+  "vigil_notes": "FIX: incomplete, 8 of 40 required items. Write all 40, numbered 1 to 40."
  },
  {
   "id": "K221",

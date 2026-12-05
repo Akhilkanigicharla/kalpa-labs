@@ -361,13 +361,13 @@
   "context_chars": 6000,
   "details": "List 12 free sites where a new Chrome extension or small web app can be listed (for example Product Hunt, Hacker News Show HN, AlternativeTo, BetaList, Indie Hackers, SaaSHub, Uneed, Peerlist, DevHunt, Microlaunch, Fazier, TinyLaunch). One numbered row per site: site URL, is listing free (yes/no + the page that says so), any rule about self-promotion or a waiting queue, what fields the listing form asks for, and a 1-sentence listing text for Tab Lifeboat written from 04-extensions/store/listing.md (no claims that are not in that file). Mark anything you could not see on the site's own page as UNVERIFIED. No sign-ups, no posting.",
   "min_items": 12,
-  "status": "todo",
+  "status": "rejected",
   "priority": "P2",
   "created": "2026-12-03T14:50:00Z",
   "output": "00-hq/knowledge/K209.md",
-  "updated": "2026-12-05T10:24:34Z",
-  "tries": 2,
-  "vigil_notes": "FIX:\n- Remove rows 7-12; only 5 items allowed per list.\n- Mark specific URLs (e.g., /submit, /add) as UNVERIFIED if not in repo files.\n- Mark \"Free listing\" status as UNVERIFIED for all sites (not in repo).\n- Mark \"Self-promotion/queue rules\" as UNVERIFIED (not in repo).\n- Mark \"Listing-form fields\" as UNVERIFIED (not in repo)."
+  "updated": "2026-12-05T10:52:26Z",
+  "tries": 3,
+  "vigil_notes": "FIX: incomplete, 5 of 12 required items. Write all 12, numbered 1 to 12."
  },
  {
   "id": "K222",
@@ -381,12 +381,11 @@
   "context_chars": 9000,
   "details": "For each site in rows 1-5, 8, 20-22 of launch-sites.md write: a tagline under 60 characters, a 2-sentence short description, 3 tags, and the category to pick. Use only claims found in listing.md (no AI claims, no numbers that are not there, no fake reviews). Product Hunt also gets a 3-line maker comment. No sign-ups, no posting.",
   "min_items": 9,
-  "status": "todo",
+  "status": "review",
   "priority": "P2",
   "created": "2026-12-05T00:00:00Z",
   "output": "00-hq/knowledge/K222.md",
   "tries": 1,
-  "updated": "2026-12-05T10:25:51Z",
-  "vigil_notes": "FIX: incomplete, 0 of 9 required items. Write all 9, numbered 1 to 9."
+  "updated": "2026-12-05T10:53:15Z"
  }
 ]

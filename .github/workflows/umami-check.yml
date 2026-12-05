@@ -1,0 +1,41 @@
+# A103: a listing test page sends page views to a REAL local Umami (MIT) in a throwaway container; checks the
+# "who comes back" count, no cookies and the privacy note at 390 px. Private: nothing is deployed or published.
+name: b1 Umami who-comes-back check
+on:
+  workflow_dispatch:
+  push:
+    paths: ["01-botbhai/botbhai/core/whocomesback*.js", "01-botbhai/botbhai/tools/test_umami_e2e.py", ".github/workflows/umami-check.yml"]
+permissions:
+  contents: read
+jobs:
+  e2e:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      db:
+        image: postgres:16-alpine
+        env: { POSTGRES_USER: umami, POSTGRES_PASSWORD: umami, POSTGRES_DB: umami }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U umami" --health-interval 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Start Umami 3.5 (throwaway, test database only)
+        run: |
+          docker run -d --name umami --network host \
+            -e DATABASE_URL=postgresql://umami:umami@localhost:5432/umami \
+            -e APP_SECRET="$(openssl rand -hex 32)" \
+            ghcr.io/umami-software/umami:3.5
+          for i in $(seq 1 90); do curl -fs http://localhost:3000/api/heartbeat >/dev/null && break; sleep 2; done
+          curl -fs http://localhost:3000/api/heartbeat || (docker logs umami | tail -40; exit 1)
+          docker exec umami cat package.json | grep '"version"'
+      - run: node 01-botbhai/botbhai/core/whocomesback.test.js
+      - name: Page views reach Umami, visitor comes back, no cookies
+        working-directory: 01-botbhai/botbhai
+        run: |
+          pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+          python3 tools/test_umami_e2e.py
+      - if: failure()
+        run: docker logs umami 2>&1 | tail -60

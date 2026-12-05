@@ -14,6 +14,7 @@ node core/bridal.test.js
 node core/automations.test.js
 node core/nudges.test.js
 node core/realestate.test.js
+node core/whocomesback.test.js
 node webhook-door/test.mjs
 node core/lang.test.js
 node core/minor.test.js

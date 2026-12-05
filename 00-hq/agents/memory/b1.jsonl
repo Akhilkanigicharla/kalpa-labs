@@ -40,3 +40,4 @@
 {"at": "2026-12-05T10:02Z", "task": "K218", "lesson": "Vigil asked: incomplete, 0 of 6 required items. Write all 6, numbered 1 to 6."}
 {"at": "2026-12-05T10:24Z", "task": "K219", "lesson": "Vigil asked: incomplete, 3 of 5 required items. Write all 5, numbered 1 to 5."}
 {"at": "2026-12-05T10:25Z", "task": "K214", "lesson": "Vigil asked: incomplete, 0 of 5 required items. Write all 5, numbered 1 to 5."}
+{"at": "2026-12-05T10:52Z", "task": "K219", "lesson": "Vigil asked: Replace `[email]` with `[email]` (verified in repo) or mark as UNVERIFIED.; Mark \"Umami\" usage as UNVERIFIED (not found in repo files).; Mark \"listing pages\" context as UNVERIFIED (repo covers calculators/chat/kits).; Mark \"All data remains on our server\" as UNVERIFIED (repo lists Netlify/Supabase).; Mark \"anonymous daily hash\" mechanism as UNVERIFIED (not in repo)."}

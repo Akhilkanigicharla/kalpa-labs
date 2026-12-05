@@ -58,15 +58,17 @@ input double   inp_W_FreshLongM15    = 0.0;    // MSNR fresh_v long M15 scalp (A
 input double   inp_W_FreshShortM15   = 0.0;    // MSNR fresh_v short M15 scalp (A395; off: loses about 0.08R a trade after spread in the backtest)
 input double   inp_W_QmLongM15       = 0.0;    // MSNR qm long M15 scalp (A395; off: loses about 0.08R a trade after spread in the backtest)
 input double   inp_W_QmShortM15      = 0.0;    // MSNR qm short M15 scalp (A395; off: loses about 0.08R a trade after spread in the backtest)
+input double   inp_W_DonchH4         = 0.0;    // Donchian 20/10 trend breakout H4 (A401/A403: +0.141R over 753 trades; off unless a preset turns it on)
 input bool     inp_MixStreakSizing   = false;  // A376: 1.5x after a win / 0.75x after a loss (off: not part of the EA-order test)
 input double   inp_MixTargetR        = 2.0;    // A387: target of the limit-order strategies in R (2.0 = as tested since A376; 1.0 = more winners, less profit)
 input bool     inp_MixKeepSlow       = false;  // A389: true = 12h+ limit orders rest through rollover/news/spike gates (A376). Off: the live-matched backtests (A386, A388) cancel on every gate, and that tested better
 input double   inp_BrainMin          = 0.0;    // A394: quant brain filter. Above 0 = place a limit order only when the brain's score is at least this (0 = off)
 
-#define MIX_N 21
+#define MIX_N 22
 #define MIX_FRESH 0
 #define MIX_QM    1
 #define MIX_EMA9  2
+#define MIX_DONCH 3   // A402: Donchian trend breakout (market order, exit on the opposite 10-bar channel)
 
 struct MixStrat
 {
@@ -79,6 +81,7 @@ struct MixStrat
    datetime        last_bar;  // open time of the last processed closed bar
    double          last_r;    // R of this strategy's last closed trade (streak sizing)
    double          weight;    // A336: risk weight (0 = strategy off)
+   datetime        exit_bar;  // A402: last closed bar already checked for a channel exit (MIX_DONCH)
 };
 
 struct MixLv { int known; double price; int kind; int origin; };   // kind +1 V (support), -1 A (resistance)
@@ -113,7 +116,7 @@ private:
    void Def(int i, string nm, ENUM_TIMEFRAMES tf, int kind, int side, int wait, int hold, double weight)
    {
       m_s[i].name = nm; m_s[i].tf = tf; m_s[i].kind = kind; m_s[i].side = side;
-      m_s[i].wait = wait; m_s[i].hold = hold; m_s[i].last_bar = 0; m_s[i].last_r = 0.0;
+      m_s[i].wait = wait; m_s[i].hold = hold; m_s[i].last_bar = 0; m_s[i].last_r = 0.0; m_s[i].exit_bar = 0;
       m_s[i].weight = MathMax(0.0, weight);
    }
 
@@ -242,6 +245,35 @@ private:
    }
 
    //--- research/gold_ema9_msnr.setups: signal at the last bar (side, stop). Real prices, both sides.
+   //--- A402 Donchian 20/10 (research/new_families.py::donchian): the last closed bar closes beyond the high/low of the
+   //    20 bars before it; stop distance = 2 x ATR(20) (mean true range of the last 20 closed bars)
+   bool DonchSignal(const MixBars &b, int &side, double &dist)
+   {
+      int k = b.n - 1;
+      side = 0; dist = 0.0;
+      if(k < 21) return false;
+      double hh = b.h[k - 1], ll = b.l[k - 1], tr = 0.0;
+      for(int j = k - 20; j <= k - 1; j++) { hh = MathMax(hh, b.h[j]); ll = MathMin(ll, b.l[j]); }
+      for(int j = k - 19; j <= k; j++)
+         tr += MathMax(b.h[j] - b.l[j], MathMax(MathAbs(b.h[j] - b.c[j - 1]), MathAbs(b.l[j] - b.c[j - 1])));
+      dist = 2.0 * tr / 20.0;
+      side = (b.c[k] > hh) ? 1 : ((b.c[k] < ll) ? -1 : 0);
+      return (side != 0 && dist > 0.0);
+   }
+
+   //--- A402 channel exit: 1 = close the trade (last closed bar closes beyond the opposite 10-bar channel), 0 = keep, -1 = bars not ready
+   int DonchExit(int i, int side)
+   {
+      MixBars b;
+      if(!Load(m_s[i].tf, false, b)) return -1;
+      int k = b.n - 1;
+      if(k < 11) return -1;
+      double hh = b.h[k - 1], ll = b.l[k - 1];
+      for(int j = k - 10; j <= k - 1; j++) { hh = MathMax(hh, b.h[j]); ll = MathMin(ll, b.l[j]); }
+      if(side == 1) return (b.c[k] < ll) ? 1 : 0;
+      return (b.c[k] > hh) ? 1 : 0;
+   }
+
    bool Ema9Signal(const MixBars &b, int &side, double &stop)
    {
       MixLv lv[];
@@ -551,6 +583,30 @@ private:
       MixBars b;
       double top = 0, stop = 0;
       bool mirror = (m_s[i].side == -1);
+      if(m_s[i].kind == MIX_DONCH)                              // A402: market order, stop 2 x ATR(20), no target
+      {
+         if(TimeCurrent() - (bar + PeriodSeconds(m_s[i].tf)) > 300) return;   // as tested: a breakout whose bar closed while the gate was shut is skipped
+         if(!Load(m_s[i].tf, false, b)) return;
+         int dside = 0; double ddist = 0;
+         if(!DonchSignal(b, dside, ddist)) return;
+         MqlTick dtk; if(!SymbolInfoTick(EA_SYMBOL, dtk)) return;
+         double den = (dside == 1) ? dtk.ask : dtk.bid;
+         double dst = den - dside * ddist;
+         double dr_usd; double dlot = Lot(i, ddist, dr_usd);
+         if(dlot <= 0 || !RoomFor(dr_usd)) return;
+         if(!OrderAllowed(dside, dlot, den, why)) { Logger.Info("MIX", m_s[i].name + " skipped: " + why); return; }
+         string dcm = StringFormat("m%d|%.2f|%I64d", i, dr_usd, (long)bar);
+         if(Config.DryRun)
+         {
+            Logger.Info("MIX", StringFormat("DRY-RUN %s %s market lot=%.2f sl=%.2f no tp (not sent)", m_s[i].name, dside == 1 ? "BUY" : "SELL", dlot, dst));
+            return;
+         }
+         m_trade.SetExpertMagicNumber(Magic(i));
+         bool dok = (dside == 1) ? m_trade.Buy(dlot, EA_SYMBOL, 0, NormalizeDouble(dst, _Digits), 0, dcm)
+                                 : m_trade.Sell(dlot, EA_SYMBOL, 0, NormalizeDouble(dst, _Digits), 0, dcm);
+         Logger.Info("MIX", StringFormat("%s %s market lot=%.2f sl=%.2f no tp ok=%d rc=%d", m_s[i].name, dside == 1 ? "BUY" : "SELL", dlot, dst, (int)dok, m_trade.ResultRetcode()));
+         return;
+      }
       if(m_s[i].kind == MIX_EMA9)
       {
          if(!Load(m_s[i].tf, false, b)) return;
@@ -639,6 +695,28 @@ private:
          if(!tk || PositionGetString(POSITION_SYMBOL) != EA_SYMBOL) continue;
          int i = (int)(PositionGetInteger(POSITION_MAGIC) - Config.MagicNumber - MIX_MAGIC_OFFSET);
          if(i < 0 || i >= MIX_N) continue;
+         if(m_s[i].kind == MIX_DONCH)                              // A402: channel exit, checked once per new closed bar
+         {
+            datetime xbar = iTime(EA_SYMBOL, m_s[i].tf, 1);
+            if(xbar == 0 || xbar == m_s[i].exit_bar) continue;
+            int xside = (PositionGetInteger(POSITION_TYPE) == POSITION_TYPE_BUY) ? 1 : -1;
+            int want = DonchExit(i, xside);
+            if(want == 0) m_s[i].exit_bar = xbar;
+            if(want != 1) continue;
+            if(Throttled(tk)) continue;
+            MarkTry(tk);
+            m_trade.SetExpertMagicNumber(Magic(i));
+            bool xok = m_trade.PositionClose(tk);
+            uint xrc = m_trade.ResultRetcode();
+            if(xok && (xrc == TRADE_RETCODE_DONE || xrc == TRADE_RETCODE_DONE_PARTIAL))
+            {
+               m_s[i].exit_bar = xbar;
+               Logger.Info("MIX", m_s[i].name + " channel exit (close beyond the 10-bar channel)");
+            }
+            else
+               Logger.Error("MIX", StringFormat("%s channel exit FAILED ticket=%I64u rc=%d (retry in 10 s)", m_s[i].name, tk, xrc));
+            continue;
+         }
          datetime opened = (datetime)PositionGetInteger(POSITION_TIME);
          if(TimeCurrent() - opened >= m_s[i].hold * PeriodSeconds(m_s[i].tf))
          {
@@ -733,6 +811,7 @@ public:
       Def(18, "MSNR fresh_v short M15", PERIOD_M15, MIX_FRESH, -1, 20, 48, inp_W_FreshShortM15);
       Def(19, "MSNR qm long M15",       PERIOD_M15, MIX_QM,     1, 20, 48, inp_W_QmLongM15);
       Def(20, "MSNR qm short M15",      PERIOD_M15, MIX_QM,    -1, 20, 48, inp_W_QmShortM15);
+      Def(21, "Donchian H4",            PERIOD_H4,  MIX_DONCH,  0,  1, 20000, inp_W_DonchH4);   // A402: no time exit (20,000 bars); the channel exit closes it
       m_atr15 = iATR(EA_SYMBOL, PERIOD_M15, 14);
       m_trade.SetTypeFillingBySymbol(EA_SYMBOL);
       m_trade.SetDeviationInPoints((ulong)MathMax(1.0, MathRound(Config.PipsToPoints(Config.SlippageMax))));

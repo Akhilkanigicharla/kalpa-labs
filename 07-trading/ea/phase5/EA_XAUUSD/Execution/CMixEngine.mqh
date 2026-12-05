@@ -59,16 +59,19 @@ input double   inp_W_FreshShortM15   = 0.0;    // MSNR fresh_v short M15 scalp (
 input double   inp_W_QmLongM15       = 0.0;    // MSNR qm long M15 scalp (A395; off: loses about 0.08R a trade after spread in the backtest)
 input double   inp_W_QmShortM15      = 0.0;    // MSNR qm short M15 scalp (A395; off: loses about 0.08R a trade after spread in the backtest)
 input double   inp_W_DonchH4         = 0.0;    // Donchian 20/10 trend breakout H4 (A401/A403: +0.141R over 753 trades; off unless a preset turns it on)
+input double   inp_W_NewsDrift       = 0.0;    // News drift (A410/A419: +0.129R over 334 trades, fading since 2018; off unless a preset turns it on)
+input int      inp_DonchLastEntryHour = 24;    // A419: Donchian entries only up to this server hour (15 = Asia + London sessions; 24 = any hour)
 input bool     inp_MixStreakSizing   = false;  // A376: 1.5x after a win / 0.75x after a loss (off: not part of the EA-order test)
 input double   inp_MixTargetR        = 2.0;    // A387: target of the limit-order strategies in R (2.0 = as tested since A376; 1.0 = more winners, less profit)
 input bool     inp_MixKeepSlow       = false;  // A389: true = 12h+ limit orders rest through rollover/news/spike gates (A376). Off: the live-matched backtests (A386, A388) cancel on every gate, and that tested better
 input double   inp_BrainMin          = 0.0;    // A394: quant brain filter. Above 0 = place a limit order only when the brain's score is at least this (0 = off)
 
-#define MIX_N 22
+#define MIX_N 23
 #define MIX_FRESH 0
 #define MIX_QM    1
 #define MIX_EMA9  2
 #define MIX_DONCH 3   // A402: Donchian trend breakout (market order, exit on the opposite 10-bar channel)
+#define MIX_NEWS  4   // A419: news drift (125 minutes after a scheduled US release, with the move, 24-hour hold)
 
 struct MixStrat
 {
@@ -586,6 +589,8 @@ private:
       if(m_s[i].kind == MIX_DONCH)                              // A402: market order, stop 2 x ATR(20), no target
       {
          if(TimeCurrent() - (bar + PeriodSeconds(m_s[i].tf)) > 300) return;   // as tested: a breakout whose bar closed while the gate was shut is skipped
+         MqlDateTime dnow; TimeToStruct(TimeCurrent(), dnow);
+         if(dnow.hour > inp_DonchLastEntryHour) return;                       // A419: session switch (15 = no New York entries)
          if(!Load(m_s[i].tf, false, b)) return;
          int dside = 0; double ddist = 0;
          if(!DonchSignal(b, dside, ddist)) return;
@@ -605,6 +610,49 @@ private:
          bool dok = (dside == 1) ? m_trade.Buy(dlot, EA_SYMBOL, 0, NormalizeDouble(dst, _Digits), 0, dcm)
                                  : m_trade.Sell(dlot, EA_SYMBOL, 0, NormalizeDouble(dst, _Digits), 0, dcm);
          Logger.Info("MIX", StringFormat("%s %s market lot=%.2f sl=%.2f no tp ok=%d rc=%d", m_s[i].name, dside == 1 ? "BUY" : "SELL", dlot, dst, (int)dok, m_trade.ResultRetcode()));
+         return;
+      }
+      if(m_s[i].kind == MIX_NEWS)                               // A419: research/brain_v5.py news_moves + news_signals (drift)
+      {
+         if(TimeCurrent() - (bar + PeriodSeconds(m_s[i].tf)) > 300) return;   // as tested: an entry minute with the gate shut is lost
+         long noff = (long)MathRound((double)((long)TimeTradeServer() - (long)TimeGMT()) / 1800.0) * 1800;   // server time - UTC
+         datetime nev = 0;
+         for(int q = 0; q < ArraySize(KALPA_US_EVENTS_UTC); q++)
+            if((datetime)((long)KALPA_US_EVENTS_UTC[q] + noff + 120 * 60) == bar) { nev = (datetime)((long)KALPA_US_EVENTS_UTC[q] + noff); break; }
+         if(nev == 0) return;                                   // the bar that just closed is not the one ending 125 minutes after a release
+         MqlDateTime nnow; TimeToStruct(TimeCurrent(), nnow);
+         if(nnow.hour < 16) return;                             // New York session only, as tested
+         int s_pre = iBarShift(EA_SYMBOL, PERIOD_M5, nev - 600, true), s_post = iBarShift(EA_SYMBOL, PERIOD_M5, nev + 115 * 60, true);
+         int h0 = iBarShift(EA_SYMBOL, PERIOD_H1, nev - 300, false);
+         if(s_pre < 0 || s_post < 0 || h0 < 0) return;
+         double npre = iClose(EA_SYMBOL, PERIOD_M5, s_pre), npost = iClose(EA_SYMBOL, PERIOD_M5, s_post), ntr = 0.0;
+         for(int q = h0 + 1; q <= h0 + 14; q++)                 // ATR(14) of the H1 bars closed before the release
+         {
+            double nh = iHigh(EA_SYMBOL, PERIOD_H1, q), nl = iLow(EA_SYMBOL, PERIOD_H1, q), npc = iClose(EA_SYMBOL, PERIOD_H1, q + 1);
+            if(nh <= 0 || nl <= 0 || npc <= 0) return;
+            ntr += MathMax(nh - nl, MathMax(MathAbs(nh - npc), MathAbs(nl - npc)));
+         }
+         double natr = ntr / 14.0;
+         if(natr <= 0 || npre <= 0 || npost <= 0) return;
+         double nmove = (npost - npre) / natr;
+         if(MathAbs(nmove) < 1.0) { Logger.Info("MIX", StringFormat("%s: news move %.2f ATR, under 1.00: no trade", m_s[i].name, nmove)); return; }
+         int nside = (nmove > 0) ? 1 : -1; double ndist = 2.0 * natr;
+         MqlTick ntk; if(!SymbolInfoTick(EA_SYMBOL, ntk)) return;
+         double nen = (nside == 1) ? ntk.ask : ntk.bid;
+         double nst = nen - nside * ndist;
+         double nr_usd; double nlot = Lot(i, ndist, nr_usd);
+         if(nlot <= 0 || !RoomFor(nr_usd)) return;
+         if(!OrderAllowed(nside, nlot, nen, why)) { Logger.Info("MIX", m_s[i].name + " skipped: " + why); return; }
+         string ncm = StringFormat("m%d|%.2f|%I64d", i, nr_usd, (long)bar);
+         if(Config.DryRun)
+         {
+            Logger.Info("MIX", StringFormat("DRY-RUN %s %s market lot=%.2f sl=%.2f move=%.2f ATR (not sent)", m_s[i].name, nside == 1 ? "BUY" : "SELL", nlot, nst, nmove));
+            return;
+         }
+         m_trade.SetExpertMagicNumber(Magic(i));
+         bool nok = (nside == 1) ? m_trade.Buy(nlot, EA_SYMBOL, 0, NormalizeDouble(nst, _Digits), 0, ncm)
+                                 : m_trade.Sell(nlot, EA_SYMBOL, 0, NormalizeDouble(nst, _Digits), 0, ncm);
+         Logger.Info("MIX", StringFormat("%s %s market lot=%.2f sl=%.2f move=%.2f ATR ok=%d rc=%d", m_s[i].name, nside == 1 ? "BUY" : "SELL", nlot, nst, nmove, (int)nok, m_trade.ResultRetcode()));
          return;
       }
       if(m_s[i].kind == MIX_EMA9)
@@ -812,6 +860,7 @@ public:
       Def(19, "MSNR qm long M15",       PERIOD_M15, MIX_QM,     1, 20, 48, inp_W_QmLongM15);
       Def(20, "MSNR qm short M15",      PERIOD_M15, MIX_QM,    -1, 20, 48, inp_W_QmShortM15);
       Def(21, "Donchian H4",            PERIOD_H4,  MIX_DONCH,  0,  1, 20000, inp_W_DonchH4);   // A402: no time exit (20,000 bars); the channel exit closes it
+      Def(22, "News drift",             PERIOD_M5,  MIX_NEWS,   0,  1, 288,   inp_W_NewsDrift); // A419: time exit after 288 M5 bars = 24 hours
       m_atr15 = iATR(EA_SYMBOL, PERIOD_M15, 14);
       m_trade.SetTypeFillingBySymbol(EA_SYMBOL);
       m_trade.SetDeviationInPoints((ulong)MathMax(1.0, MathRound(Config.PipsToPoints(Config.SlippageMax))));

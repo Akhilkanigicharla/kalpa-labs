@@ -1,0 +1,51 @@
+; Kalpa gold EA - quant brain v3 (the benchmark), DEMO account only, $10K (A402/A403, 5 Dec 2026). Not for a paid or real-money account.
+; Two strategies with positive evidence, run together: MSNR fresh_v long H12 (2R target) and Donchian 20/10 trend breakout H4 (market order, 2 x ATR stop, exit on the 10-bar channel).
+; Backtest March 2009-4 Dec 2026, spread $0.20: 1,351 trades, about 76 a year, 36.8% wins, +0.143R a trade, 15 of 18 years up, worst drop 26.9R (brain-v3-2026-12-05.md).
+; It wins about 1 trade in 3; the gain comes from a few large winners. The trade-picking filter showed no skill and is off (inp_BrainMin=0).
+; Not in the backtest: the Friday rule can close one of two open trades before a weekend; a Donchian entry is skipped if its bar closed while the gate was shut.
+; Risk: always 0.01 lot. A trade risks its stop distance: about $80 on either strategy in 2026, up to $120. Two trades can be open at once.
+inp_Stage=1
+inp_Program=8
+inp_AccountSize=10000
+inp_MinProfitDays=0
+; A393: the next four lines stop E8-style day rules from closing the one 0.01-lot trade early (the backtest has no such exits).
+; A day's swing of one trade can reach about $360 (from +2R floating back to its stop), so the day stop is $400.
+inp_FirmDailyLossPct=5.0
+inp_FirmMaxLossPct=8
+inp_PropDailyStopPct=4.0
+inp_DailyProfitCapPct=0.0
+inp_MetalLeverage=15
+inp_ProfitTarget=10850
+inp_EquityFloor=0
+inp_RiskPct=0.30
+; A389: 1.5 made the Friday rule close every position held over a weekend once gold is above $4,000
+; (3.75% gap x price x 0.01 lot > $150). 2.5 lets one 0.01-lot trade stay open up to about $6,600, as in the backtest.
+inp_WeekendLossBudgetPct=2.5
+inp_DailyLossLimit=400
+inp_NewsDeriskMin=0
+; A389: 12h stops grew with gold (median $32 in 2025, $74 in 2026, up to $172). At 0.45 the EA skipped 64% of 2026 setups.
+; 0.80 with the lot capped at 0.01 takes every setup with a stop up to $120; the money at risk is the stop itself.
+inp_MixRiskPct=0.80
+inp_MixMaxLot=0.01
+; A376 (5 Dec 2026): EA-order retest. Only MSNR fresh_v long H12 passed; every other strategy is off.
+inp_W_FreshLongH1=0.0
+inp_W_QmLongH1=0.0
+inp_W_QmShortH1=0.0
+inp_W_Ema9H2=0.0
+inp_W_FreshLongH2=0.0
+inp_W_FreshShortH2=0.0
+inp_W_QmLongH2=0.0
+inp_W_Ema9H4=0.0
+inp_W_FreshLongH4=0.0
+inp_W_FreshShortH4=0.0
+inp_W_QmLongH4=0.0
+inp_W_QmShortH4=0.0
+inp_W_FreshLongH12=1.0
+; A402: Donchian H4 trend breakout on
+inp_W_DonchH4=1.0
+; brain v3: no picking filter
+inp_BrainMin=0.0
+inp_MixStreakSizing=false
+inp_MainWeight=0.0
+; demo money only: send orders
+inp_DryRun=false

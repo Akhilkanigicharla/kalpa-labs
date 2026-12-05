@@ -1200,3 +1200,28 @@ def test_group3_and_ssc_cgl_carry_the_exam_guide_links_and_notes(site, browser):
         expect(pg.locator("main")).to_contain_text(fact)
     no_sideways(pg); assert not pg.errors; ctx.close()
 
+
+def test_tgpsc_group1_and_group4_are_complete(site, browser):
+    """6 Dec 2026: every TGPSC kit has a note on every portion, an exam guide and links; Group 4 topics are in Telugu too."""
+    out, url = site
+    kits = {k: json.loads((out / k / "kit.json").read_text(encoding="utf-8")) for k in ("tgpsc-group-1", "tgpsc-group-2", "tgpsc-group-3", "tgpsc-group-4")}
+    for k, kit in kits.items():
+        assert all(t.get("mem", {}).get("en") and t["mem"].get("te") for t in kit["topics"]), k
+        assert len(kit["guide"]) >= 5 and len(kit["res"]["channels"]) == 5 and len(kit["res"]["read"]) >= 5, k
+    g1, g4 = kits["tgpsc-group-1"], kits["tgpsc-group-4"]
+    assert len(g1["topics"]) == 232 and len(g4["topics"]) == 16 and all(t.get("te") for t in g4["topics"]) and g1["target"] == g4["target"] == 0
+    ctx, pg = phone(browser); pg.goto(url + "tgpsc-group-4/")                 # Telugu first
+    for _ in range(4):
+        pg.locator(".welcome .btn.primary").click()
+    pg.locator(".how").first.click()
+    dlg = pg.locator("#dlg[open]"); assert re.search(r"[ఀ-౿]", dlg.locator("h2, h3").first.inner_text()) and re.search(r"[ఀ-౿]", dlg.locator(".mem p").inner_text())
+    no_sideways(pg); ctx.close()
+    for exam, facts in (("tgpsc-group-4", ("Total: 300 marks", "7,62,872", "about 93 people", "No. 19/2022")),
+                        ("tgpsc-group-1", ("900 marks", "qualifying paper", "563 posts", "5 February 2026"))):
+        ctx, pg = phone(browser, "dark"); start_en(pg, url, exam)
+        pg.locator(".how").first.click(); expect(pg.locator("#dlg[open] .mem p")).to_be_visible(); pg.keyboard.press("Escape")
+        pg.get_by_role("button", name=re.compile("Know your exam")).click()
+        for fact in facts:
+            expect(pg.locator("main")).to_contain_text(fact)
+        no_sideways(pg); assert not pg.errors; ctx.close()
+

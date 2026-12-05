@@ -1,0 +1,808 @@
+{
+ "exam": "tgpsc-group-1",
+ "checked": "2026-12-06",
+ "review": {
+  "source": "133 notes, 6 Dec 2026. 89 are copied unchanged from notes that were already fact-checked and second-reviewed (tgpsc-group-2.json, ssc-cgl.json; the field 'from' names the note). 44 are new: they tell the candidate how to lay the official line out as a descriptive answer and add only standard definitions; a year or count appears only if it is in the syllabus line or in the checked notes (one exception, stated in the test: the 200 nautical mile EEZ).",
+  "open": "A second reviewer has not yet read the new notes or checked that each copied note fits its line."
+ },
+ "notes": [
+  {
+   "topic": "Current Affairs – Regional, National & International",
+   "en": "Keep one page a week: five headlines, each as who, what, where. On Sunday cover the page and say all five aloud. Give awards, sports winners, appointments and summits a box each.",
+   "te": "వారానికి ఒక పేజీ పెట్టుకోండి: ఐదు వార్తలు, ప్రతిదీ ఎవరు, ఏమిటి, ఎక్కడ అని. ఆదివారం పేజీ మూసి ఐదూ పైకి చెప్పండి. అవార్డులు, క్రీడా విజేతలు, నియామకాలు, సదస్సులకు ఒక్కో పెట్టె ఇవ్వండి.",
+   "from": "ssc-cgl#26"
+  },
+  {
+   "topic": "International Relations and Events",
+   "en": "For each grouping (G20, BRICS, SAARC, ASEAN, Quad) make a 3-column card: members, headquarters or host, India's role. Member lists change, so check them on the grouping's own website.",
+   "te": "ప్రతి కూటమికి (G20, BRICS, SAARC, ASEAN, Quad) 3 నిలువు వరుసల కార్డు చేయండి: సభ్యులు, ప్రధాన కార్యాలయం లేదా ఆతిథ్య దేశం, భారత్ పాత్ర. సభ్యుల జాబితా మారుతుంటుంది, కూటమి సొంత వెబ్‌సైట్‌లో చూసుకోండి.",
+   "from": "tgpsc-group-2#4"
+  },
+  {
+   "topic": "General Science; India’s Achievements in Science and Technology",
+   "en": "Tie each idea to something at home. Pressure cooker: higher pressure raises the boiling point of water. Baking soda is sodium bicarbonate, washing soda is sodium carbonate, vinegar has acetic acid.",
+   "te": "ప్రతి అంశాన్ని ఇంట్లోని వస్తువుతో ముడిపెట్టండి. ప్రెషర్ కుక్కర్: పీడనం పెరిగితే నీటి మరిగే ఉష్ణోగ్రత పెరుగుతుంది. వంట సోడా సోడియం బైకార్బొనేట్, బట్టల సోడా సోడియం కార్బొనేట్, వెనిగర్‌లో ఎసిటిక్ ఆమ్లం ఉంటుంది.",
+   "from": "tgpsc-group-2#5"
+  },
+  {
+   "topic": "Environmental Issues: Disaster Management – Prevention and Mitigation Strategies",
+   "en": "Disaster Management Act, 2005. Three levels, three heads: national authority (NDMA) with the Prime Minister, state authority with the Chief Minister, district authority with the Collector. Remember PM, CM, Collector.",
+   "te": "విపత్తు నిర్వహణ చట్టం, 2005. మూడు స్థాయులు, మూడు అధిపతులు: జాతీయ సంస్థ (NDMA) ప్రధానమంత్రి, రాష్ట్ర సంస్థ ముఖ్యమంత్రి, జిల్లా సంస్థ కలెక్టర్. ప్రధాని, ముఖ్యమంత్రి, కలెక్టర్ అని గుర్తుంచుకోండి.",
+   "from": "tgpsc-group-2#9"
+  },
+  {
+   "topic": "Economic and Social Development of India",
+   "en": "Growth is more income; development is a better life: health, schooling, choices. One line to carry: growth is the plate, development is the meal. Measures to name: per capita income, HDI, multidimensional poverty index.",
+   "te": "వృద్ధి అంటే ఎక్కువ ఆదాయం; అభివృద్ధి అంటే మెరుగైన జీవితం: ఆరోగ్యం, చదువు, అవకాశాలు. గుర్తుంచుకునే ఒక లైన్: వృద్ధి కంచం, అభివృద్ధి భోజనం. చెప్పాల్సిన కొలమానాలు: తలసరి ఆదాయం, మానవాభివృద్ధి సూచీ, బహుముఖ పేదరిక సూచీ.",
+   "from": "tgpsc-group-2#75"
+  },
+  {
+   "topic": "World Geography, Indian Geography and Geography of Telangana state",
+   "en": "Once a week draw the world from memory: 7 continents, 5 oceans, the Equator and the two Tropics. Then mark 5 things you read that week. A map you draw stays longer than a table you read.",
+   "te": "వారానికి ఒకసారి చూడకుండా, జ్ఞాపకం నుంచి ప్రపంచ పటం గీయండి: 7 ఖండాలు, 5 మహాసముద్రాలు, భూమధ్యరేఖ, రెండు అయనరేఖలు (కర్కటరేఖ, మకరరేఖ). తర్వాత ఆ వారం చదివిన 5 విషయాలు గుర్తించండి. చదివిన పట్టిక కంటే గీసిన పటం ఎక్కువ కాలం గుర్తుంటుంది.",
+   "from": "tgpsc-group-2#10"
+  },
+  {
+   "topic": "History and Cultural Heritage of India",
+   "en": "Classical dances in pairs: Bharatanatyam Tamil Nadu, Kathak North India, Kathakali and Mohiniyattam Kerala, Kuchipudi Andhra Pradesh, Odissi Odisha, Manipuri Manipur, Sattriya Assam. Quiz a friend both ways.",
+   "te": "శాస్త్రీయ నృత్యాలు జతలుగా: భరతనాట్యం తమిళనాడు, కథక్ ఉత్తర భారతం, కథకళి, మోహినీయాట్టం కేరళ, కూచిపూడి ఆంధ్రప్రదేశ్, ఒడిస్సీ ఒడిశా, మణిపురి మణిపూర్, సత్రియా అస్సాం. స్నేహితుడితో రెండు వైపులా క్విజ్ ఆడండి.",
+   "from": "tgpsc-group-2#14"
+  },
+  {
+   "topic": "Indian Constitution and Polity",
+   "en": "Three dates: Constituent Assembly first met on 9 December 1946; Constitution adopted on 26 November 1949; in force from 26 January 1950. Drafting Committee chairman: Dr B.R. Ambedkar. 'Socialist' and 'Secular' entered the Preamble by the 42nd Amendment, 1976.",
+   "te": "మూడు తేదీలు: రాజ్యాంగ సభ తొలి సమావేశం 1946 డిసెంబర్ 9; రాజ్యాంగ ఆమోదం 1949 నవంబర్ 26; అమలు 1950 జనవరి 26 నుంచి. ముసాయిదా కమిటీ అధ్యక్షుడు: డా. బి.ఆర్. అంబేద్కర్. 'సామ్యవాద', 'లౌకిక' పదాలు 1976లో 42వ సవరణతో ప్రవేశికలో చేరాయి.",
+   "from": "tgpsc-group-2#39"
+  },
+  {
+   "topic": "Governance and Public Policy in India",
+   "en": "Governance is how decisions are made and carried out; public policy is what the government decides to do about a problem. Follow one policy through five steps: problem, design, law or order, delivery, review. For every scheme you read, note the ministry, who benefits and how it is delivered.",
+   "te": "పాలన అంటే నిర్ణయాలు తీసుకునే, అమలు చేసే తీరు; ప్రభుత్వ విధానం అంటే ఒక సమస్యపై ప్రభుత్వం చేయాలని నిర్ణయించినది. ఒక విధానాన్ని ఐదు దశల్లో అనుసరించండి: సమస్య, రూపకల్పన, చట్టం లేదా ఉత్తర్వు, అమలు, సమీక్ష. మీరు చదివే ప్రతి పథకానికి మంత్రిత్వ శాఖ, లబ్ధిదారులు, అమలు విధానం రాసుకోండి.",
+   "from": "new"
+  },
+  {
+   "topic": "Policies of Telangana State",
+   "en": "Schemes change when governments change. Keep a 4-column table: scheme, year, who gets it, how much. Fill it only from the Socio-Economic Outlook or the department's own website, never from memory of an old book.",
+   "te": "ప్రభుత్వాలు మారితే పథకాలు మారతాయి. 4 నిలువు వరుసల పట్టిక పెట్టుకోండి: పథకం, సంవత్సరం, ఎవరికి, ఎంత. దాన్ని సామాజిక ఆర్థిక ముఖచిత్రం లేదా శాఖ సొంత వెబ్‌సైట్ నుంచే నింపండి, పాత పుస్తకం గుర్తుతో కాదు.",
+   "from": "tgpsc-group-2#17"
+  },
+  {
+   "topic": "Society, Culture, Heritage, Arts and Literature of Telangana",
+   "en": "Bathukamma and Bonalu are the state festivals. The Sammakka Saralamma jatara at Medaram comes once in two years. Crafts by place: Pochampally ikat, Nirmal toys, Karimnagar silver filigree, Pembarthi brass, Gadwal and Narayanpet sarees.",
+   "te": "బతుకమ్మ, బోనాలు రాష్ట్ర పండుగలు. మేడారం సమ్మక్క సారలమ్మ జాతర రెండేళ్లకు ఒకసారి. హస్తకళలు ఊరితో: పోచంపల్లి ఇక్కత్, నిర్మల్ బొమ్మలు, కరీంనగర్ వెండి ఫిలిగ్రీ, పెంబర్తి ఇత్తడి, గద్వాల, నారాయణపేట చీరలు.",
+   "from": "tgpsc-group-2#15"
+  },
+  {
+   "topic": "Social Exclusion: Rights issues such as Gender, Caste, Tribe, Disability etc. and inclusive policies",
+   "en": "Three words in order: exclusion (who is left out), rights (what the law gives), inclusion (what the policy does). Laws to pair: SC/ST Atrocities Act 1989, Disabilities Act 2016, Transgender Persons Act 2019.",
+   "te": "మూడు మాటలు వరుసగా: వెలి (ఎవరు బయట మిగిలిపోయారు), హక్కులు (చట్టం ఏమిస్తుంది), సమ్మిళితం (విధానం ఏం చేస్తుంది). జత చేయాల్సిన చట్టాలు: ఎస్సీ/ఎస్టీ అత్యాచారాల నిరోధక చట్టం 1989, దివ్యాంగుల హక్కుల చట్టం 2016, ట్రాన్స్‌జెండర్ వ్యక్తుల చట్టం 2019.",
+   "from": "tgpsc-group-2#18"
+  },
+  {
+   "topic": "Logical Reasoning: Analytical Ability and Data Interpretation",
+   "en": "Reasoning is a skill, not a memory topic. Do 15 timed questions every day. Keep a list of the question types you got wrong; that list, not the book, is your revision.",
+   "te": "రీజనింగ్ గుర్తుపెట్టుకునే టాపిక్ కాదు, నైపుణ్యం. రోజూ సమయం పెట్టుకుని 15 ప్రశ్నలు చేయండి. తప్పైన ప్రశ్న రకాల జాబితా పెట్టుకోండి; పుస్తకం కాదు, ఆ జాబితానే మీ రివిజన్.",
+   "from": "tgpsc-group-2#19"
+  },
+  {
+   "topic": "Spotting Errors – Spelling; Punctuation",
+   "en": "Spelling: check double letters (accommodate, committee, occurrence, embarrass) and 'ie' or 'ei' (believe, receive). Punctuation: a full stop ends a statement and a question mark ends a question; a comma separates items in a list; an apostrophe shows ownership (the boy's book) or a missing letter (don't). 'Its' owns; 'it's' means 'it is'.",
+   "te": "స్పెల్లింగ్: జంట అక్షరాలు (accommodate, committee, occurrence, embarrass), 'ie' లేదా 'ei' (believe, receive) చూడండి. విరామ చిహ్నాలు: ప్రకటన వాక్యం full stop తో, ప్రశ్న question mark తో ముగుస్తుంది; జాబితాలోని అంశాలను comma విడదీస్తుంది; apostrophe స్వంతాన్ని (the boy's book) లేదా వదిలేసిన అక్షరాన్ని (don't) చూపుతుంది. 'Its' స్వంతం; 'it's' అంటే 'it is'.",
+   "from": "new"
+  },
+  {
+   "topic": "Fill in the blanks – Prepositions; Conjunctions; Verb tenses",
+   "en": "Read the whole sentence before the options. Look for the clue word: 'but' and 'although' ask for a contrast; 'and' and 'because' keep the same direction. Fixed pairs: either … or, neither … nor, not only … but also, hardly … when, no sooner … than.",
+   "te": "ఆప్షన్లకు ముందు పూర్తి వాక్యం చదవండి. సూచన పదాన్ని వెతకండి: 'but', 'although' వ్యతిరేక భావాన్ని కోరతాయి; 'and', 'because' అదే దిశను కొనసాగిస్తాయి. స్థిర జంటలు: either … or, neither … nor, not only … but also, hardly … when, no sooner … than.",
+   "from": "ssc-cgl#85"
+  },
+  {
+   "topic": "Re-writing sentences – Active and Passive voice; Direct & Reported Speech; Usage of Vocabulary",
+   "en": "Active to passive: the object comes first, the verb becomes a 'be' form + third form, and the subject goes after 'by'. 'She writes a letter' becomes 'A letter is written by her'. The tense stays: is writing → is being written; wrote → was written; has written → has been written; will write → will be written.",
+   "te": "Active నుంచి passive కు: object ముందుకు వస్తుంది, క్రియ 'be' రూపం + మూడో రూపం అవుతుంది, subject 'by' తర్వాత వెళ్తుంది. 'She writes a letter' → 'A letter is written by her'. కాలం మారదు: is writing → is being written; wrote → was written; has written → has been written; will write → will be written.",
+   "from": "ssc-cgl#90"
+  },
+  {
+   "topic": "Jumbled sentences",
+   "en": "The opening sentence introduces the topic and has no 'he', 'it', 'this' or 'however'. Then chain the rest: a noun comes before the pronoun that points to it; 'but', 'so', 'also' and 'therefore' need a sentence before them. Find one sure pair and drop the options that break it.",
+   "te": "మొదటి వాక్యం అంశాన్ని పరిచయం చేస్తుంది; అందులో 'he', 'it', 'this', 'however' ఉండవు. తర్వాత మిగతావి గొలుసుగా కలపండి: నామవాచకం దాన్ని సూచించే సర్వనామానికి ముందు వస్తుంది; 'but', 'so', 'also', 'therefore' లకు ముందు ఒక వాక్యం ఉండాలి. ఖచ్చితమైన ఒక జంటను కనుక్కుని, దాన్ని విడగొట్టే ఆప్షన్లను తీసేయండి.",
+   "from": "ssc-cgl#93"
+  },
+  {
+   "topic": "Comprehension",
+   "en": "Read the questions first, then the passage. Mark names, numbers and turning words such as 'but', 'however' and 'therefore'. The answer must rest on a line in the passage; if you cannot point to the line, it is not the answer.",
+   "te": "ముందు ప్రశ్నలు చదవండి, తర్వాత ప్యాసేజీ. పేర్లు, సంఖ్యలు, 'but', 'however', 'therefore' లాంటి మలుపు పదాలను గుర్తించండి. జవాబుకు ప్యాసేజీలోని ఒక వాక్యం ఆధారంగా ఉండాలి; ఆ వాక్యాన్ని చూపించలేకపోతే అది జవాబు కాదు.",
+   "from": "ssc-cgl#61"
+  },
+  {
+   "topic": "Précis Writing",
+   "en": "Read the passage twice and underline the main point of each paragraph. Write the précis in your own words, in one paragraph, in about one third of the original length unless the question gives a limit. Leave out examples, repetition and your own opinion. Keep the order of ideas and give a short title.",
+   "te": "ప్యాసేజీని రెండుసార్లు చదివి, ప్రతి పేరాలోని ప్రధాన అంశం కింద గీత గీయండి. ప్రెసీని మీ సొంత మాటల్లో, ఒకే పేరాలో, ప్రశ్న పరిమితి ఇవ్వకపోతే అసలు నిడివిలో సుమారు మూడో వంతులో రాయండి. ఉదాహరణలు, పునరుక్తి, మీ సొంత అభిప్రాయం వదిలేయండి. భావాల క్రమం మార్చవద్దు; చిన్న శీర్షిక ఇవ్వండి.",
+   "from": "new"
+  },
+  {
+   "topic": "Expansion",
+   "en": "You get one sentence, proverb or idea to expand into a paragraph. Step 1: say what it means in plain words. Step 2: explain why it is true. Step 3: give one example from life, history or the news. Step 4: close with the lesson. Stay on the idea and do not bring in a new topic.",
+   "te": "ఒక వాక్యాన్ని, సామెతను లేదా భావాన్ని పేరాగా విస్తరించమంటారు. దశ 1: దాని అర్థాన్ని సరళమైన మాటల్లో చెప్పండి. దశ 2: అది ఎందుకు నిజమో వివరించండి. దశ 3: జీవితం, చరిత్ర లేదా వార్తల నుంచి ఒక ఉదాహరణ ఇవ్వండి. దశ 4: నేర్చుకోవాల్సిన పాఠంతో ముగించండి. ఆ భావంపైనే ఉండండి; కొత్త అంశం తేవద్దు.",
+   "from": "new"
+  },
+  {
+   "topic": "Letter Writing",
+   "en": "Formal letter, in order: your address, date, the receiver's designation and address, subject line, salutation (Sir or Madam), body in three short paragraphs (purpose, details, request), 'Yours faithfully', signature. Informal letter: address, date, 'Dear …', friendly body, 'Yours sincerely'. If the question tells you how to sign, sign that way.",
+   "te": "అధికారిక లేఖ వరుస: మీ చిరునామా, తేదీ, గ్రహీత హోదా, చిరునామా, విషయం (subject), సంబోధన (Sir లేదా Madam), మూడు చిన్న పేరాల్లో విషయం (ఉద్దేశం, వివరాలు, అభ్యర్థన), 'Yours faithfully', సంతకం. వ్యక్తిగత లేఖ: చిరునామా, తేదీ, 'Dear …', స్నేహపూర్వక విషయం, 'Yours sincerely'. ఎలా సంతకం చేయాలో ప్రశ్న చెబితే అలాగే చేయండి.",
+   "from": "new"
+  },
+  {
+   "topic": "Section-I, topic 1: Contemporary Social Issues and Social Problems",
+   "en": "Spend the first 10 minutes on an outline. Introduction: define the issue and say why it matters now. Body: causes, who is affected, what law and government have done, what is missing, the way forward. Conclusion: a balanced, hopeful line. Keep one page of facts for each issue: one report, one law, one scheme, one example from Telangana.",
+   "te": "మొదటి 10 నిమిషాలు రూపురేఖకు కేటాయించండి. పరిచయం: సమస్యను నిర్వచించి, అది ఇప్పుడు ఎందుకు ముఖ్యమో చెప్పండి. ప్రధాన భాగం: కారణాలు, ఎవరు ప్రభావితులు, చట్టం, ప్రభుత్వం చేసినది, లోటు, ముందు దారి. ముగింపు: సమతుల్యమైన, ఆశాజనక వాక్యం. ప్రతి సమస్యకు ఒక పేజీ వివరాలు ఉంచుకోండి: ఒక నివేదిక, ఒక చట్టం, ఒక పథకం, తెలంగాణ నుంచి ఒక ఉదాహరణ.",
+   "from": "new"
+  },
+  {
+   "topic": "Section-I, topic 2: Issues of Economic Growth and Justice",
+   "en": "Hold the two words together: growth is the size of the cake, justice is how it is shared. Body in order: what has grown; who was left out (region, caste, gender, farm and informal workers); what the State does (taxes, welfare, jobs, education); what should change. Use figures only from the Economic Survey or the Socio-Economic Outlook, and name the source.",
+   "te": "రెండు పదాలను కలిపి పట్టుకోండి: వృద్ధి అంటే కేక్ పరిమాణం, న్యాయం అంటే దాన్ని పంచే తీరు. ప్రధాన భాగం వరుస: ఏది పెరిగింది; ఎవరు వెనకబడ్డారు (ప్రాంతం, కులం, లింగం, వ్యవసాయ, అసంఘటిత కార్మికులు); రాజ్యం ఏం చేస్తోంది (పన్నులు, సంక్షేమం, ఉద్యోగాలు, విద్య); ఏం మారాలి. గణాంకాలను ఆర్థిక సర్వే లేదా Socio-Economic Outlook నుంచే తీసుకుని, మూలం పేరు రాయండి.",
+   "from": "new"
+  },
+  {
+   "topic": "Section-II, topic 1: Dynamics of Indian Politics",
+   "en": "Body in five blocks: Constitution and institutions; parties and coalitions; Centre and States; elections and voters; new forces (regional movements, media, courts). For each block give one change over time and one current example. Stay neutral: describe and weigh, and do not take any party's side.",
+   "te": "ప్రధాన భాగం ఐదు భాగాలుగా: రాజ్యాంగం, సంస్థలు; పార్టీలు, సంకీర్ణాలు; కేంద్రం, రాష్ట్రాలు; ఎన్నికలు, ఓటర్లు; కొత్త శక్తులు (ప్రాంతీయ ఉద్యమాలు, మీడియా, న్యాయస్థానాలు). ప్రతి భాగానికి కాలక్రమంలో వచ్చిన ఒక మార్పు, ఒక ప్రస్తుత ఉదాహరణ ఇవ్వండి. తటస్థంగా ఉండండి: వివరించి, తూచి రాయండి; ఏ పార్టీ పక్షమూ వహించవద్దు.",
+   "from": "new"
+  },
+  {
+   "topic": "Section-II, topic 2: Historical and Cultural Heritage of India",
+   "en": "Arrange by time: ancient, medieval, modern. Under each write four heads: religion and ideas; art and architecture; language and literature; science and learning. Add one line on unity in diversity and one on why heritage matters today (identity, tourism, conservation). Use one Telangana example in every essay.",
+   "te": "కాలం ప్రకారం అమర్చండి: ప్రాచీన, మధ్యయుగ, ఆధునిక. ప్రతిదాని కింద నాలుగు శీర్షికలు రాయండి: మతం, భావాలు; కళ, వాస్తుశిల్పం; భాష, సాహిత్యం; విజ్ఞానం, విద్య. భిన్నత్వంలో ఏకత్వంపై ఒక వాక్యం, వారసత్వం నేడు ఎందుకు ముఖ్యమో (గుర్తింపు, పర్యాటకం, పరిరక్షణ) ఒక వాక్యం చేర్చండి. ప్రతి వ్యాసంలో తెలంగాణ నుంచి ఒక ఉదాహరణ వాడండి.",
+   "from": "new"
+  },
+  {
+   "topic": "Section-III, topic 1: Developments in Science and Technology",
+   "en": "Use one frame for any technology: what it is, how India uses it, benefits, risks, what policy should do. Keep five areas ready: space; digital and artificial intelligence; biotechnology; energy; health. End with access and ethics: who gains, who is left out, and how to make it safe.",
+   "te": "ఏ సాంకేతికతకైనా ఒకే చట్రం వాడండి: అది ఏమిటి, భారత్ ఎలా వాడుతోంది, ప్రయోజనాలు, ప్రమాదాలు, విధానం ఏం చేయాలి. ఐదు రంగాలు సిద్ధంగా ఉంచుకోండి: అంతరిక్షం; డిజిటల్, కృత్రిమ మేధ; బయోటెక్నాలజీ; ఇంధనం; ఆరోగ్యం. అందుబాటు, నైతికతతో ముగించండి: ఎవరికి లాభం, ఎవరు వెనకబడతారు, దాన్ని సురక్షితంగా ఎలా చేయాలి.",
+   "from": "new"
+  },
+  {
+   "topic": "Section-III, topic 2: Education and Human Resource Development",
+   "en": "Body in order: access (enrolment, drop-outs); quality (teachers, learning levels); equity (girls, SC, ST, rural children, children with disabilities); skills and jobs; spending and governance. Link education with health and nutrition to show 'human resource development'. Close with what the State, the school and the family can each do.",
+   "te": "ప్రధాన భాగం వరుస: అందుబాటు (నమోదు, మధ్యలో మానేయడం); నాణ్యత (ఉపాధ్యాయులు, అభ్యసన స్థాయిలు); సమానత్వం (బాలికలు, ఎస్సీ, ఎస్టీ, గ్రామీణ పిల్లలు, దివ్యాంగ పిల్లలు); నైపుణ్యాలు, ఉద్యోగాలు; వ్యయం, పాలన. 'మానవ వనరుల అభివృద్ధి'ని చూపడానికి విద్యను ఆరోగ్యం, పోషణతో ముడిపెట్టండి. రాజ్యం, పాఠశాల, కుటుంబం ఒక్కొక్కరు ఏం చేయగలరో చెప్పి ముగించండి.",
+   "from": "new"
+  },
+  {
+   "topic": "I.1: Early Indian Civilizations – Indus and Vedic; Emergence of Religious Movements in the sixth century BC – Jainism and Buddhism; Indo-Greek Art and Architecture – Gandhara, Mathura and Amaravathi Schools; Social and Cultural condition under the Mauryan, Satavahanas and Guptas [I. History and Culture of India, with special reference to Modern Period (1757 to 1947 A.D.)]",
+   "en": "Harappa and Mohenjo-daro are now in Pakistan. In India remember Lothal (dockyard, Gujarat), Dholavira (Gujarat), Kalibangan (Rajasthan), Rakhigarhi (Haryana). Great Bath: Mohenjo-daro. Start every answer with town planning and drainage.",
+   "te": "హరప్పా, మొహెంజొదారో ఇప్పుడు పాకిస్తాన్‌లో ఉన్నాయి. భారత్‌లో గుర్తుంచుకోండి: లోథాల్ (రేవు, గుజరాత్), ధోలవీర (గుజరాత్), కాళీబంగన్ (రాజస్థాన్), రాఖీగఢీ (హర్యానా). మహా స్నానవాటిక: మొహెంజొదారో. ప్రతి జవాబు పట్టణ ప్రణాళిక, మురుగునీటి వ్యవస్థతో మొదలుపెట్టండి.",
+   "from": "tgpsc-group-2#22"
+  },
+  {
+   "topic": "I.2 (part 1 of 2): Advent of Islam and its impact on Indian Society – Nature and significance of Bhakti and Sufi Movements [I. History and Culture of India, with special reference to Modern Period (1757 to 1947 A.D.)]",
+   "en": "Five dynasties in order: Slave, Khalji, Tughlaq, Sayyid, Lodi. Say S-K-T-S-L. It began in 1206 and ended in 1526 at the First Battle of Panipat. Sufi: Nizamuddin Auliya (Delhi), Moinuddin Chishti (Ajmer). Bhakti: Kabir, Nanak, Mirabai.",
+   "te": "ఐదు వంశాలు వరుసగా: బానిస, ఖిల్జీ, తుగ్లక్, సయ్యద్, లోడీ. బా-ఖి-తు-స-లో అని చెప్పుకోండి. 1206లో మొదలై 1526లో మొదటి పానిపట్ యుద్ధంతో ముగిసింది. సూఫీ: నిజాముద్దీన్ ఔలియా (ఢిల్లీ), మొయినుద్దీన్ చిష్తీ (అజ్మీర్). భక్తి: కబీర్, నానక్, మీరాబాయి.",
+   "from": "tgpsc-group-2#26"
+  },
+  {
+   "topic": "I.2 (part 2 of 2): Contribution of Kakatiya, and Vijayanagara rulers to Language, Literature, Art and Architecture: the contribution of Delhi Sultans and Mughals to Language, Literature, Art, Architecture and Fine Arts, Monuments; Emergence of Composite Culture in the Deccan and India [I. History and Culture of India, with special reference to Modern Period (1757 to 1947 A.D.)]",
+   "en": "Three years to fix: Vijayanagara founded 1336 by Harihara and Bukka; Bahmani kingdom founded 1347; Shivaji crowned at Raigad in 1674. Krishnadevaraya wrote Amuktamalyada. Battle of Talikota, 1565, broke Vijayanagara.",
+   "te": "మూడు సంవత్సరాలు గుర్తుంచుకోండి: విజయనగరం 1336లో హరిహర, బుక్కరాయలు స్థాపించారు; బహమనీ రాజ్యం 1347లో ఏర్పడింది; శివాజీ పట్టాభిషేకం 1674లో రాయగఢ్‌లో. కృష్ణదేవరాయలు ఆముక్తమాల్యద రాశాడు. 1565 తళ్లికోట యుద్ధంతో విజయనగరం పతనమైంది.",
+   "from": "tgpsc-group-2#28"
+  },
+  {
+   "topic": "I.3 (part 1 of 3): The Establishment of British Colonial Rule in India: Carnatic Wars, Battle of Plassey, Anglo-Mysore, Anglo-Maratha and Anglo-Sikh Wars [I. History and Culture of India, with special reference to Modern Period (1757 to 1947 A.D.)]",
+   "en": "Vasco da Gama reached Calicut in 1498. One hook for each Governor-General: Cornwallis, Permanent Settlement 1793; Wellesley, Subsidiary Alliance; Bentinck, sati abolished 1829; Dalhousie, Doctrine of Lapse and the first railway, 1853.",
+   "te": "వాస్కో డ గామా 1498లో కాలికట్ చేరాడు. ప్రతి గవర్నర్ జనరల్‌కు ఒక గుర్తు: కార్న్‌వాలిస్, శాశ్వత శిస్తు నిర్ణయ పద్ధతి 1793; వెల్లస్లీ, సైన్య సహకార పద్ధతి; బెంటింక్, సతీ నిషేధం 1829; డల్హౌసీ, రాజ్యసంక్రమణ సిద్ధాంతం, తొలి రైలు 1853.",
+   "from": "tgpsc-group-2#29"
+  },
+  {
+   "topic": "I.3 (part 2 of 3): Economic Impact of British Colonial Rule: Land Revenue Settlements in British India; Commercialization of Agriculture; Rise of Landless Agrarian Labour; Famines and Poverty; De-industrialization; Decline of Traditional Crafts; Drain of Wealth [I. History and Culture of India, with special reference to Modern Period (1757 to 1947 A.D.)]",
+   "en": "Seven boxes in the order of the syllabus line: land revenue settlements (Permanent, Ryotwari, Mahalwari); commercialisation of agriculture; landless labour; famines and poverty; de-industrialisation; decline of crafts; drain of wealth. For each box write cause, then effect on the peasant or the artisan. Link the drain of wealth to Dadabhai Naoroji.",
+   "te": "సిలబస్ వరుసలో ఏడు పెట్టెలు: భూమి శిస్తు విధానాలు (శాశ్వత, రైత్వారీ, మహల్వారీ); వ్యవసాయ వాణిజ్యీకరణ; భూమిలేని కూలీలు; కరువులు, పేదరికం; పారిశ్రామిక క్షీణత; చేతివృత్తుల క్షీణత; సంపద తరలింపు. ప్రతి పెట్టెకు కారణం, తర్వాత రైతు లేదా చేతివృత్తిదారుపై ప్రభావం రాయండి. సంపద తరలింపును దాదాభాయ్ నౌరోజీతో ముడిపెట్టండి.",
+   "from": "new"
+  },
+  {
+   "topic": "I.3 (part 3 of 3): Growth of Trade and Commerce – Economic Transformation of India; Railroads, Transport and Communication Network – Telegraph and Postal Services [I. History and Culture of India, with special reference to Modern Period (1757 to 1947 A.D.)]",
+   "en": "Three boxes: trade and commerce; railways and roads; telegraph and post. For each write why the British built it (raw materials out, finished goods in, control) and what it changed for Indians (one market, movement of people and ideas, growth of nationalism). Give both sides in every answer: built for the Empire, used by the nation.",
+   "te": "మూడు పెట్టెలు: వర్తక వాణిజ్యం; రైల్వేలు, రోడ్లు; టెలిగ్రాఫ్, తపాలా. ప్రతిదానికి బ్రిటిష్ వారు ఎందుకు నిర్మించారు (ముడిసరుకు బయటకు, తయారీ వస్తువులు లోపలికి, నియంత్రణ), భారతీయులకు ఏం మారింది (ఒకే మార్కెట్, ప్రజల, భావాల కదలిక, జాతీయవాద వృద్ధి) రాయండి. ప్రతి జవాబులో రెండు వైపులూ చెప్పండి: సామ్రాజ్యం కోసం నిర్మించారు, జాతి వాడుకుంది.",
+   "from": "new"
+  },
+  {
+   "topic": "I.4 (part 1 of 3): Anti-British uprisings: Tribal and Peasant revolts in the Nineteenth Century – Causes and Consequences of 1857 revolt. Factors responsible for the rise of Indian Nationalism [I. History and Culture of India, with special reference to Modern Period (1757 to 1947 A.D.)]",
+   "en": "Three parts. Tribal and peasant revolts: for each keep place, leader, cause. The 1857 revolt: causes under four heads (political, economic, social and religious, military), then why it failed, then its consequences. Rise of nationalism: factors as a list (economic exploitation, western education, the press, railways, reform movements, racial discrimination).",
+   "te": "మూడు భాగాలు. గిరిజన, రైతు తిరుగుబాట్లు: ప్రతిదానికి ప్రాంతం, నాయకుడు, కారణం. 1857 తిరుగుబాటు: నాలుగు శీర్షికల కింద కారణాలు (రాజకీయ, ఆర్థిక, సామాజిక-మత, సైనిక), తర్వాత ఎందుకు విఫలమైంది, ఆపై ఫలితాలు. జాతీయవాద ఆవిర్భావం: కారణాల జాబితా (ఆర్థిక దోపిడీ, పాశ్చాత్య విద్య, పత్రికలు, రైల్వేలు, సంస్కరణ ఉద్యమాలు, జాతి వివక్ష).",
+   "from": "new"
+  },
+  {
+   "topic": "I.4 (part 2 of 3): Rise and Growth of Socio-Religious and Anti-Caste Movements: Brahma Samaj, Arya Samaj, Aligarh Movement, Satya Shodak Samaj, Jotiba and Savitribai Phule, Pandita Ramabai, Narayana Guru, Ayyankali, Annie Besant [I. History and Culture of India, with special reference to Modern Period (1757 to 1947 A.D.)]",
+   "en": "Pair each reformer with one organisation: Ram Mohan Roy, Brahmo Samaj; Dayananda, Arya Samaj 1875; Phule, Satyashodhak Samaj 1873; Narayana Guru, SNDP; Ayyankali, Sadhu Jana Paripalana Sangham; Periyar, Self-Respect Movement; Ambedkar, Mahad satyagraha 1927.",
+   "te": "ప్రతి సంస్కర్తను ఒక సంస్థతో జత చేయండి: రామ్మోహన్ రాయ్, బ్రహ్మసమాజం; దయానందుడు, ఆర్యసమాజం 1875; ఫూలే, సత్యశోధక్ సమాజ్ 1873; నారాయణ గురు, ఎస్‌ఎన్‌డీపీ; అయ్యంకాళి, సాధు జన పరిపాలన సంఘం; పెరియార్, ఆత్మగౌరవ ఉద్యమం; అంబేద్కర్, మహాడ్ సత్యాగ్రహం 1927.",
+   "from": "tgpsc-group-2#30"
+  },
+  {
+   "topic": "I.4 (part 3 of 3): Non-Brahmin, Justice and Self-Respect Movements: Periyar, Mahatma Gandhi, Ambedkar and others [I. History and Culture of India, with special reference to Modern Period (1757 to 1947 A.D.)]",
+   "en": "Make a table with four columns: movement, leader, region, main demand. Rows from the line: Non-Brahmin movement, Justice Party, Self-Respect Movement (Periyar), Gandhi's work against untouchability, Ambedkar's struggle for rights and representation. Then write one line on how Gandhi and Ambedkar differed in method.",
+   "te": "నాలుగు నిలువు వరుసల పట్టిక చేయండి: ఉద్యమం, నాయకుడు, ప్రాంతం, ప్రధాన డిమాండ్. సిలబస్ నుంచి అడ్డు వరుసలు: బ్రాహ్మణేతర ఉద్యమం, జస్టిస్ పార్టీ, ఆత్మగౌరవ ఉద్యమం (పెరియార్), అస్పృశ్యతకు వ్యతిరేకంగా గాంధీ కృషి, హక్కులు, ప్రాతినిధ్యం కోసం అంబేద్కర్ పోరాటం. తర్వాత గాంధీ, అంబేద్కర్ పద్ధతుల్లో తేడాపై ఒక వాక్యం రాయండి.",
+   "from": "new"
+  },
+  {
+   "topic": "I.5: Three Phases of Indian Freedom Struggle, 1885-1947. The rise and growth of All India Kisan Sabha, Workers and Tribal movements; Issue of Gender and Women’s movement; Growth of Socialist and Communist Movements; Growth of Communalism; Independence and Partition of India [I. History and Culture of India, with special reference to Modern Period (1757 to 1947 A.D.)]",
+   "en": "Tie 7 knots on a rope: 1885 Congress founded, 1905 Partition of Bengal, 1919 Jallianwala Bagh, 1920 Non-Cooperation, 1930 Dandi March, 1942 Quit India, 1947 Independence. Hang every other event between two knots.",
+   "te": "ఒక తాడుపై 7 ముడులు వేయండి: 1885 కాంగ్రెస్ స్థాపన, 1905 బెంగాల్ విభజన, 1919 జలియన్‌వాలాబాగ్, 1920 సహాయ నిరాకరణ, 1930 దండి యాత్ర, 1942 క్విట్ ఇండియా, 1947 స్వాతంత్ర్యం. మిగతా ప్రతి సంఘటనను రెండు ముడుల మధ్య పెట్టండి.",
+   "from": "tgpsc-group-2#31"
+  },
+  {
+   "topic": "II.1: History and culture of Ancient Telangana – Satavahanas, Ikshvakus and Vishnukundins; Rise and growth of Jainism and Buddhism; Socio-Cultural Conditions – Language, Literature, Art and Architecture [II. History and Cultural Heritage of Telangana]",
+   "en": "Order of rule: Satavahanas, Ikshvakus, Vishnukundins, then the Chalukyas of Mudigonda and Vemulawada. Satavahana hooks: early coins at Kotilingala, Hala wrote Gathasaptasati, Gautamiputra Satakarni the great king. Ikshvaku capital: Vijayapuri (Nagarjunakonda).",
+   "te": "పాలన వరుస: శాతవాహనులు, ఇక్ష్వాకులు, విష్ణుకుండినులు, తర్వాత ముదిగొండ, వేములవాడ చాళుక్యులు. శాతవాహనుల గుర్తులు: కోటిలింగాలలో తొలి నాణేలు, హాలుడు గాథాసప్తశతి రాశాడు, గౌతమీపుత్ర శాతకర్ణి గొప్ప రాజు. ఇక్ష్వాకుల రాజధాని: విజయపురి (నాగార్జునకొండ).",
+   "from": "tgpsc-group-2#32"
+  },
+  {
+   "topic": "II.2 (part 1 of 2): Medieval Telangana and the emergence of composite culture – Kakatiyas and Velama kingdoms and their contribution to Socio-Cultural Development, Literature, Music, Dance, Art and Architecture [II. History and Cultural Heritage of Telangana]",
+   "en": "Kakatiya chain: Ganapatideva, Rudramadevi, Prataparudra; the kingdom fell in 1323. Capital moved from Hanamkonda to Warangal. Ramappa temple became a UNESCO World Heritage Site in 2021. Qutb Shahis ruled from Golconda; Muhammad Quli built Charminar in 1591.",
+   "te": "కాకతీయ గొలుసు: గణపతిదేవుడు, రుద్రమదేవి, ప్రతాపరుద్రుడు; రాజ్యం 1323లో పతనమైంది. రాజధాని హనుమకొండ నుంచి వరంగల్‌కు మారింది. రామప్ప ఆలయం 2021లో యునెస్కో ప్రపంచ వారసత్వ ప్రదేశమైంది. కుతుబ్ షాహీలు గోల్కొండ నుంచి పాలించారు; మహమ్మద్ కులీ 1591లో చార్మినార్ కట్టించాడు.",
+   "from": "tgpsc-group-2#33"
+  },
+  {
+   "topic": "II.2 (part 2 of 2): Qutub Shahis and their contribution to Telugu literature, art and architecture. Protest Movements against Kakatiyas and Qutub Shahis – Sammakka Sarakka and Sarvaipapanna [II. History and Cultural Heritage of Telangana]",
+   "en": "Two halves. Qutb Shahis: their contribution under three heads: Telugu literature, art, architecture; keep one example from your book under each. Protest movements named in the line: Sammakka and Sarakka, and Sarvai Papanna; for each write who, against whom, why, and how people remember them today (for Sammakka and Sarakka, the Medaram Jatara).",
+   "te": "రెండు సగాలు. కుతుబ్ షాహీలు: వారి కృషిని మూడు శీర్షికల కింద రాయండి: తెలుగు సాహిత్యం, కళ, వాస్తుశిల్పం; ప్రతిదాని కింద మీ పుస్తకం నుంచి ఒక ఉదాహరణ. సిలబస్‌లోని నిరసన ఉద్యమాలు: సమ్మక్క, సారక్క; సర్వాయి పాపన్న; ప్రతిదానికి ఎవరు, ఎవరికి వ్యతిరేకంగా, ఎందుకు, నేడు ప్రజలు ఎలా గుర్తుంచుకుంటున్నారు (సమ్మక్క, సారక్కలకు మేడారం జాతర) రాయండి.",
+   "from": "new"
+  },
+  {
+   "topic": "II.3 (part 1 of 3): The Establishment of Asaf Jahi Dynasty – Salar Jung Reforms and Modernization of Telangana [II. History and Cultural Heritage of Telangana]",
+   "en": "Asaf Jahi rule ran from 1724 to 1948 with seven Nizams. First: Nizam-ul-Mulk. Seventh and last: Mir Osman Ali Khan, in whose time Osmania University began (1918). Salar Jung I was Prime Minister from 1853 to 1883: revenue, districts, police, courts.",
+   "te": "అసఫ్ జాహీ పాలన 1724 నుంచి 1948 వరకు, ఏడుగురు నిజాంలు. మొదటివాడు: నిజాం-ఉల్-ముల్క్. ఏడవ, చివరివాడు: మీర్ ఉస్మాన్ అలీఖాన్, ఇతని కాలంలో ఉస్మానియా విశ్వవిద్యాలయం మొదలైంది (1918). మొదటి సాలార్ జంగ్ 1853 నుంచి 1883 వరకు ప్రధానమంత్రి: రెవెన్యూ, జిల్లాలు, పోలీసు, కోర్టులు.",
+   "from": "tgpsc-group-2#35"
+  },
+  {
+   "topic": "II.3 (part 2 of 3): Socio-Economic development under the Nizams – Land Tenures and Social System, Jagirdars, Deshmukhs etc. and Vetti – British Paramountcy and Nizam – Revolt of 1857 in Hyderabad and the role of Turre Baz Khan [II. History and Cultural Heritage of Telangana]",
+   "en": "Draw a ladder from top to bottom: Nizam, jagirdars, deshmukhs and doras, tenants, vetti workers. Vetti is forced unpaid work; bhagela is a bonded farm servant. Once the ladder is drawn, the whole topic sits on it.",
+   "te": "పై నుంచి కిందికి ఒక నిచ్చెన గీయండి: నిజాం, జాగీర్దార్లు, దేశ్‌ముఖ్‌లు, దొరలు, కౌలుదార్లు, వెట్టి కూలీలు. వెట్టి అంటే కూలి లేని బలవంతపు చాకిరీ; భాగేల అంటే కట్టుబానిస జీతగాడు. నిచ్చెన గీస్తే టాపిక్ మొత్తం దానిపైనే కూర్చుంటుంది.",
+   "from": "tgpsc-group-2#36"
+  },
+  {
+   "topic": "II.3 (part 3 of 3): Socio-Economic Development during the rule of the sixth and seventh Nizams – Growth of Railways, Transport and Communication System, Establishment of Industries, Educational Institutions – Monuments of Asaf Jahi period [II. History and Cultural Heritage of Telangana]",
+   "en": "Five boxes from the line: railways; transport and communication; industries; educational institutions; monuments. Under each write two or three names from your book, with the Nizam who built them. Mark which belong to the sixth Nizam, Mir Mahbub Ali Khan, and which to the seventh, Mir Osman Ali Khan.",
+   "te": "సిలబస్ నుంచి ఐదు పెట్టెలు: రైల్వేలు; రవాణా, సమాచార వ్యవస్థ; పరిశ్రమలు; విద్యా సంస్థలు; కట్టడాలు. ప్రతిదాని కింద మీ పుస్తకం నుంచి రెండు మూడు పేర్లు, నిర్మించిన నిజాం పేరుతో రాయండి. ఏవి ఆరో నిజాం మీర్ మహబూబ్ అలీ ఖాన్‌వో, ఏవి ఏడో నిజాం మీర్ ఉస్మాన్ అలీ ఖాన్‌వో గుర్తించండి.",
+   "from": "new"
+  },
+  {
+   "topic": "II.4 (part 1 of 3): Socio-Cultural Awakening in Telangana – Andhra Sarasvath Parishat – Literary and Library Movements [II. History and Cultural Heritage of Telangana]",
+   "en": "Sri Krishna Devaraya Andhra Bhasha Nilayam library opened in Hyderabad in 1901. Andhra Jana Sangham began in 1921. The first Andhra Maha Sabha met at Jogipet in 1930 under Suravaram Pratapa Reddy. Bhagya Reddy Varma led the Adi-Hindu movement.",
+   "te": "శ్రీకృష్ణదేవరాయ ఆంధ్ర భాషా నిలయం గ్రంథాలయం 1901లో హైదరాబాద్‌లో ప్రారంభమైంది. ఆంధ్ర జన సంఘం 1921లో మొదలైంది. తొలి ఆంధ్ర మహాసభ 1930లో జోగిపేటలో సురవరం ప్రతాపరెడ్డి అధ్యక్షతన జరిగింది. భాగ్యరెడ్డి వర్మ ఆది-హిందూ ఉద్యమానికి నాయకత్వం వహించాడు.",
+   "from": "tgpsc-group-2#37"
+  },
+  {
+   "topic": "II.4 (part 2 of 3): Establishment of Nizam Rashtra Andhra Jana Sangham – Andhra Mahasabha – Social Reform Movements – Brahma Samaj, Arya Samaj and Adi-Hindu and Dalit Movements, Role of Bhagyareddy Varma – Andhra Mahila Sabha and the growth of Women’s Movement [II. History and Cultural Heritage of Telangana]",
+   "en": "Draw the organisations in the order of the line. First: Nizam Rashtra Andhra Jana Sangham, then Andhra Mahasabha. Reform stream: Brahma Samaj, Arya Samaj, the Adi-Hindu and Dalit movements (Bhagya Reddy Varma). Women's stream: Andhra Mahila Sabha. For each write founder or leader, aim and one result.",
+   "te": "సంస్థలను సిలబస్ వరుసలో గీయండి. మొదట: నిజాం రాష్ట్ర ఆంధ్ర జన సంఘం, తర్వాత ఆంధ్ర మహాసభ. సంస్కరణ ధార: బ్రహ్మ సమాజం, ఆర్య సమాజం, ఆది-హిందూ, దళిత ఉద్యమాలు (భాగ్యరెడ్డి వర్మ). మహిళా ధార: ఆంధ్ర మహిళా సభ. ప్రతిదానికి స్థాపకుడు లేదా నాయకుడు, లక్ష్యం, ఒక ఫలితం రాయండి.",
+   "from": "new"
+  },
+  {
+   "topic": "II.4 (part 3 of 3): Role of Hyderabad State Congress and Vandemataram Movement [II. History and Cultural Heritage of Telangana]",
+   "en": "Two boxes. Hyderabad State Congress: why it was formed, the ban, the satyagraha, its leaders. Vandemataram movement: the students, the song, what the authorities did, what the students did next. For both write the same three lines: cause, course, result. Take the names and years from your textbook.",
+   "te": "రెండు పెట్టెలు. హైదరాబాద్ స్టేట్ కాంగ్రెస్: ఎందుకు ఏర్పడింది, నిషేధం, సత్యాగ్రహం, నాయకులు. వందేమాతరం ఉద్యమం: విద్యార్థులు, గీతం, అధికారులు ఏం చేశారు, తర్వాత విద్యార్థులు ఏం చేశారు. రెండింటికీ అవే మూడు వాక్యాలు రాయండి: కారణం, గమనం, ఫలితం. పేర్లు, సంవత్సరాలను మీ పాఠ్యపుస్తకం నుంచి తీసుకోండి.",
+   "from": "new"
+  },
+  {
+   "topic": "II.5: Peoples Movement against the Nizam’s Rule – Adivasi revolts – Ramji Gond and Kumaram Bheemu – Telangana Peasants Armed Struggle – Role of Andhra Mahasabha and the Communists – Majlis-Ittehadul-Muslimeen Party, Rajakars and Kasim Razvi – Police Action and the End of Nizam’s Rule – Integration of Hyderabad State into Indian Union [II. History and Cultural Heritage of Telangana]",
+   "en": "Three risings in time order: Ramji Gond (1857 to 1860, Nirmal area); Kumaram Bheem (Jodeghat, 1940, 'Jal, Jungle, Zameen'); the peasant armed struggle (1946 to 1951; Doddi Komaraiah's death in 1946 lit it). Police Action, Operation Polo, began on 13 September 1948; Hyderabad joined India on 17 September.",
+   "te": "మూడు పోరాటాలు కాలక్రమంలో: రాంజీ గోండు (1857 నుంచి 1860, నిర్మల్ ప్రాంతం); కుమురం భీము (జోడేఘాట్, 1940, 'జల్, జంగల్, జమీన్'); రైతాంగ సాయుధ పోరాటం (1946 నుంచి 1951; 1946లో దొడ్డి కొమురయ్య మరణంతో రగిలింది). పోలీస్ చర్య, ఆపరేషన్ పోలో, 1948 సెప్టెంబర్ 13న మొదలైంది; సెప్టెంబర్ 17న హైదరాబాద్ భారత్‌లో కలిసింది.",
+   "from": "tgpsc-group-2#38"
+  },
+  {
+   "topic": "III.1 (part 1 of 3): India – Physical setting, Physiography, Drainage, Climate – Mechanism of Monsoon, effect of El-Nino and La Niño, Rainfall variability – Floods and Drought, Soils, Vegetation and Wildlife – Degradation and Conservation Measures [III. Geography of India and Telangana]",
+   "en": "Rivers by direction. East, into the Bay of Bengal: Mahanadi, Godavari, Krishna, Kaveri. West, into the Arabian Sea: Narmada, Tapi. From the Himalayas: Indus, Ganga, Brahmaputra.",
+   "te": "నదులను దిశతో గుర్తుంచుకోండి. తూర్పుకు, బంగాళాఖాతంలోకి: మహానది, గోదావరి, కృష్ణా, కావేరి. పడమరకు, అరేబియా సముద్రంలోకి: నర్మద, తపతి. హిమాలయాల నుంచి: సింధు, గంగ, బ్రహ్మపుత్ర.",
+   "from": "tgpsc-group-2#11"
+  },
+  {
+   "topic": "III.1 (part 2 of 3): Major Minerals and Energy Resources – distribution and conservation, Energy Crisis – role of non-conventional energy resources [III. Geography of India and Telangana]",
+   "en": "One map for one thing: a minerals map, a crops map, an industries map. Use one colour for each. Do not put everything on one map; the eye remembers a clean picture.",
+   "te": "ఒక పటం ఒకే అంశానికి: ఖనిజాల పటం, పంటల పటం, పరిశ్రమల పటం. ఒక్కోదానికి ఒక్కో రంగు. అన్నీ ఒకే పటంలో పెట్టొద్దు; శుభ్రమైన చిత్రమే కంటికి గుర్తుంటుంది.",
+   "from": "tgpsc-group-2#12"
+  },
+  {
+   "topic": "III.1 (part 3 of 3): Marine Resources – Economic significance, EEZ. Water resources – availability, problems of inter-state Water sharing, Conservation Measures [III. Geography of India and Telangana]",
+   "en": "Marine: list what the sea gives (fish, oil and gas, minerals, trade routes) and define the EEZ: the Exclusive Economic Zone runs 200 nautical miles from the coast. Water: availability (rain, rivers, groundwater); inter-state disputes (name the river and the States); conservation (rainwater harvesting, watershed work, micro-irrigation).",
+   "te": "సముద్ర వనరులు: సముద్రం ఇచ్చేవి రాయండి (చేపలు, చమురు, గ్యాస్, ఖనిజాలు, వాణిజ్య మార్గాలు); EEZ ను నిర్వచించండి: ప్రత్యేక ఆర్థిక మండలం తీరం నుంచి 200 నాటికల్ మైళ్ల వరకు ఉంటుంది. నీరు: లభ్యత (వర్షం, నదులు, భూగర్భ జలం); అంతర్రాష్ట్ర వివాదాలు (నది, రాష్ట్రాల పేర్లు); పరిరక్షణ (వాన నీటి సంరక్షణ, వాటర్‌షెడ్ పనులు, సూక్ష్మ సేద్యం).",
+   "from": "new"
+  },
+  {
+   "topic": "III.2 (part 1 of 3): Agriculture and Irrigation – Major Food and Non-Food crops, Agro Climatic Regions, Green Revolution, recent trends in Agriculture; Major Irrigation Projects and Command Area Development; Industries – Major Industries – Iron and Steel, Cotton Textiles, Cement, Sugar, Automobile, IT, & Food Processing Industries, Localisation Factors, Industrial Corridors & Economic Development [III. Geography of India and Telangana]",
+   "en": "Three seasons: kharif, sown with the monsoon (rice, cotton); rabi, sown in winter (wheat, gram); zaid, the short summer season. Green Revolution: mid-1960s, wheat and rice, M.S. Swaminathan in India and Norman Borlaug abroad.",
+   "te": "మూడు కాలాలు: ఖరీఫ్, రుతుపవనాలతో విత్తుతారు (వరి, పత్తి); రబీ, చలికాలంలో విత్తుతారు (గోధుమ, శనగ); జైద్, చిన్న వేసవి కాలం. హరిత విప్లవం: 1960ల మధ్య, గోధుమ, వరి, భారత్‌లో ఎం.ఎస్. స్వామినాథన్, విదేశాల్లో నార్మన్ బోర్లాగ్.",
+   "from": "tgpsc-group-2#60"
+  },
+  {
+   "topic": "III.2 (part 2 of 3): Transportation: Means of Transportation, Role of Road and Rail Network in Economic Development, Highways and Express Highways; Major Ports – changing trends and direction of India’s Trade – role of WTO; Strategic location of India in the Indian Ocean [III. Geography of India and Telangana]",
+   "en": "Five boxes: road, rail, ports, trade, Indian Ocean. Road and rail: how they join farms, mines, factories and markets. Ports: mark the major ports of each coast on a map. Trade: what India sells and buys, where its trade is moving, and the role of the WTO. Indian Ocean: India lies in the middle of the sea routes between West Asia and East Asia.",
+   "te": "ఐదు పెట్టెలు: రోడ్డు, రైలు, ఓడరేవులు, వాణిజ్యం, హిందూ మహాసముద్రం. రోడ్డు, రైలు: పొలాలు, గనులు, కర్మాగారాలు, మార్కెట్లను ఎలా కలుపుతాయి. ఓడరేవులు: ప్రతి తీరంలోని ప్రధాన ఓడరేవులను పటంలో గుర్తించండి. వాణిజ్యం: భారత్ అమ్మేవి, కొనేవి, వాణిజ్య దిశ, WTO పాత్ర. హిందూ మహాసముద్రం: పశ్చిమ ఆసియా, తూర్పు ఆసియా మధ్య సముద్ర మార్గాల మధ్యలో భారత్ ఉంది.",
+   "from": "new"
+  },
+  {
+   "topic": "III.2 (part 3 of 3): Population – distribution, growth, Demographic characteristics, Demographic dividend and transition, HDI, Population problems and Policies. Urbanisation process – Spatial pattern, growth of Megacities, problems of Urban Growth and Policies, concept of Smart Cities [III. Geography of India and Telangana]",
+   "en": "Census years ended in 1 up to 2011; the next count is Census 2027. Census 2011 on one card: population 121 crore, sex ratio 943, literacy about 74%, density 382 per sq km. 1921 is called the Year of the Great Divide, because population grew steadily after it.",
+   "te": "2011 వరకు జనగణన సంవత్సరాలు 1తో ముగిశాయి; తదుపరి జనగణన 2027. 2011 జనగణనను ఒక కార్డుపై రాయండి: జనాభా 121 కోట్లు, లింగ నిష్పత్తి 943, అక్షరాస్యత సుమారు 74%, జనసాంద్రత చ.కి.మీ.కు 382. 1921ని మహా విభజన సంవత్సరం అంటారు, దాని తర్వాత జనాభా నిలకడగా పెరిగింది.",
+   "from": "tgpsc-group-2#58"
+  },
+  {
+   "topic": "III.3: Geographical extent of Hyderabad State and present Telangana State Physical setting, Relief, Climate, Rivers, Soils, Forest cover and Wild life – distribution, depletion and conservation. Minerals and Energy resources – Coal, Iron and Limestone distribution. Thermal and Hydro Power Projects – Problems and Prospects [III. Geography of India and Telangana]",
+   "en": "Telangana has 33 districts (as of December 2026). Begin your map with two lines: the Godavari across the north and the Krishna along the south. Place every project, town and forest above, between or below these two rivers.",
+   "te": "తెలంగాణలో 33 జిల్లాలు (2026 డిసెంబర్ నాటికి). మీ పటాన్ని రెండు గీతలతో మొదలుపెట్టండి: ఉత్తరాన గోదావరి, దక్షిణాన కృష్ణా. ప్రతి ప్రాజెక్టు, పట్టణం, అడవిని ఈ రెండు నదుల పైన, మధ్య లేదా కింద పెట్టండి.",
+   "from": "tgpsc-group-2#13"
+  },
+  {
+   "topic": "III.4 (part 1 of 3): Agriculture – Rainfed/Dry land Agriculture, Drought prone areas and Mitigation Measures. Sources of Irrigation: Canals, Tanks and Wells, Depletion of Ground Water and its conservation – Mission Kakatiya [III. Geography of India and Telangana]",
+   "en": "Sort every project under G or K. Godavari: Sriram Sagar (Pochampad), Kaleshwaram, Devadula. Krishna: Nagarjuna Sagar, Srisailam, Jurala, Palamuru-Rangareddy. Tanks: Mission Kakatiya, begun in 2015, restores old tanks.",
+   "te": "ప్రతి ప్రాజెక్టును గో లేదా కృ కింద పెట్టండి. గోదావరి: శ్రీరాంసాగర్ (పోచంపాడు), కాళేశ్వరం, దేవాదుల. కృష్ణా: నాగార్జునసాగర్, శ్రీశైలం, జూరాల, పాలమూరు-రంగారెడ్డి. చెరువులు: 2015లో మొదలైన మిషన్ కాకతీయ పాత చెరువులను పునరుద్ధరిస్తుంది.",
+   "from": "tgpsc-group-2#72"
+  },
+  {
+   "topic": "III.4 (part 2 of 3): Industries – Cement, Sugar, Pharma, Electronic, Tourism, IT, ITIR, SEZs. Handicrafts and Household Industries and their problems. Road and Rail Network distribution and role in Economic Development [III. Geography of India and Telangana]",
+   "en": "Three boxes. Industries: for each one in the line (cement, sugar, pharma, electronics, tourism, IT, SEZs) write where it is found and why there. Handicrafts and household industries: name, place and problem (raw material, market, credit). Road and rail: draw the main lines on a map of Telangana and say what they carry.",
+   "te": "మూడు పెట్టెలు. పరిశ్రమలు: సిలబస్‌లోని ప్రతిదానికి (సిమెంట్, చక్కెర, ఫార్మా, ఎలక్ట్రానిక్స్, పర్యాటకం, ఐటీ, సెజ్‌లు) ఎక్కడ ఉంది, అక్కడే ఎందుకు అని రాయండి. హస్తకళలు, కుటీర పరిశ్రమలు: పేరు, ప్రాంతం, సమస్య (ముడిసరుకు, మార్కెట్, రుణం). రోడ్డు, రైలు: తెలంగాణ పటంపై ప్రధాన మార్గాలు గీసి, అవి ఏం తీసుకెళ్తాయో చెప్పండి.",
+   "from": "new"
+  },
+  {
+   "topic": "III.4 (part 3 of 3): Population – distribution, growth, density, demographic characteristics (sex ratio, age, literacy, etc.,) Tribal Population – distribution, problems of Tribal areas and policies for Tribal Area Development [III. Geography of India and Telangana]",
+   "en": "Census 2011 for the Telangana area on one card: population about 3.5 crore, sex ratio 988, literacy about 66.5%. Compare each with the India figure (121 crore, 943, 74%); a number with a partner is easier to keep.",
+   "te": "2011 జనగణనలో తెలంగాణ ప్రాంతం ఒక కార్డుపై: జనాభా సుమారు 3.5 కోట్లు, లింగ నిష్పత్తి 988, అక్షరాస్యత సుమారు 66.5%. ప్రతిదాన్ని దేశ సంఖ్యతో పోల్చండి (121 కోట్లు, 943, 74%); జత ఉన్న సంఖ్య సులభంగా గుర్తుంటుంది.",
+   "from": "tgpsc-group-2#70"
+  },
+  {
+   "topic": "III.5 (part 1 of 2): Urbanisation in Telangana State, Spatio-temporal changes, Urban Growth and Migration [III. Geography of India and Telangana]",
+   "en": "The Land Acquisition Act of 2013 replaced the Act of 1894: fair compensation, consent, resettlement. Migration in two words: push (no work at home) and pull (better wages elsewhere). Tie both to a family you know.",
+   "te": "2013 భూసేకరణ చట్టం 1894 చట్టం స్థానంలో వచ్చింది: న్యాయమైన పరిహారం, సమ్మతి, పునరావాసం. వలసలు రెండు మాటల్లో: నెట్టే కారణం (ఊళ్లో పని లేదు), లాగే కారణం (వేరే చోట మంచి కూలి). రెండింటినీ మీకు తెలిసిన కుటుంబంతో ముడిపెట్టండి.",
+   "from": "tgpsc-group-2#79"
+  },
+  {
+   "topic": "III.5 (part 2 of 2): Evolution and phases of Urban Growth of Hyderabad, transformation from historical to modern cosmopolitan Megapolis, Primacy of Hyderabad in Telangana State, City structure, Industries and Industrial estates, urban infrastructure and transport – ORR and Metro – Problems and Planning – role of GHMC and HUDA (Metropolitan Development Plan – 2031, HMDA), Hyderabad as a Tourist Centre and Global city [III. Geography of India and Telangana]",
+   "en": "Tell it in phases: the old city, the Nizam's modern city, the capital after 1956, the IT city. Then the present: primacy of Hyderabad in the State, city structure, industries, ORR and Metro, problems (traffic, water, housing, floods). Planning bodies named in the syllabus: GHMC and HMDA (Metropolitan Development Plan 2031); check their present form in the news.",
+   "te": "దశలుగా చెప్పండి: పాత నగరం, నిజాం ఆధునిక నగరం, 1956 తర్వాత రాజధాని, ఐటీ నగరం. తర్వాత వర్తమానం: రాష్ట్రంలో హైదరాబాద్ ప్రాధాన్యం, నగర నిర్మాణం, పరిశ్రమలు, ORR, మెట్రో, సమస్యలు (ట్రాఫిక్, నీరు, గృహవసతి, వరదలు). సిలబస్‌లోని ప్రణాళిక సంస్థలు: GHMC, HMDA (మెట్రోపాలిటన్ డెవలప్‌మెంట్ ప్లాన్ 2031); వాటి ప్రస్తుత రూపాన్ని వార్తల్లో చూసుకోండి.",
+   "from": "new"
+  },
+  {
+   "topic": "I.1: Indian Society: Salient features, Unity in Diversity; Family, Marriage, Kinship, Caste, Tribe, Religion, Language; Rural – Urban continuum; Multi-culturalism [I. Indian Society, Structure, Issues and Social Movements]",
+   "en": "Draw your own family tree and label it: family, marriage, kinship. Around it add caste, tribe, religion. Use your own village as the example for every term; an example you have seen is never forgotten.",
+   "te": "మీ సొంత వంశవృక్షం గీసి పేర్లు పెట్టండి: కుటుంబం, వివాహం, బంధుత్వం. దాని చుట్టూ కులం, తెగ, మతం చేర్చండి. ప్రతి పదానికి మీ ఊరినే ఉదాహరణగా వాడండి; చూసిన ఉదాహరణ ఎప్పుడూ మరచిపోరు.",
+   "from": "tgpsc-group-2#50"
+  },
+  {
+   "topic": "I.2: Social Exclusion and Vulnerable Groups: Scheduled Castes, Scheduled Tribes, Backward Classes, Minorities, Women, Children, Aged and Disabled [I. Indian Society, Structure, Issues and Social Movements]",
+   "en": "Three -isms, one line each in your own words: casteism (birth decides), communalism (one religion against another), regionalism (my region first). Add one example from this month's news under each.",
+   "te": "మూడు తత్వాలు, ఒక్కొక్కటి మీ మాటల్లో ఒక లైన్: కులతత్వం (పుట్టుకే నిర్ణయిస్తుంది), మతతత్వం (ఒక మతం మరో మతానికి వ్యతిరేకంగా), ప్రాంతీయతత్వం (నా ప్రాంతమే ముందు). ప్రతిదాని కింద ఈ నెల వార్తల్లోంచి ఒక ఉదాహరణ రాయండి.",
+   "from": "tgpsc-group-2#51"
+  },
+  {
+   "topic": "I.3: Social Issues: Poverty; Unemployment, Child Labour, Violence against Women; Regionalism; Communalism and Secularism; Corruption; Caste Conflicts, Problems of Agricultural Labour; Urbanization; Development and Displacement; Environmental Degradation; Sustainable Development; Population Explosion; Agrarian Distress; Migration [I. Indian Society, Structure, Issues and Social Movements]",
+   "en": "Put the laws in year order: Immoral Traffic (Prevention) Act 1956, Dowry Prohibition Act 1961, Child Labour Act 1986, Domestic Violence Act 2005, Senior Citizens Act 2007, POCSO Act 2012, Disabilities Act 2016, Transgender Persons Act 2019. One law for each group in the topic.",
+   "te": "చట్టాలను సంవత్సరాల వరుసలో పెట్టండి: అనైతిక వ్యాపార (నిరోధక) చట్టం 1956, వరకట్న నిషేధ చట్టం 1961, బాలకార్మిక చట్టం 1986, గృహహింస చట్టం 2005, వయోవృద్ధుల చట్టం 2007, పోక్సో చట్టం 2012, దివ్యాంగుల చట్టం 2016, ట్రాన్స్‌జెండర్ వ్యక్తుల చట్టం 2019. టాపిక్‌లోని ప్రతి వర్గానికి ఒక చట్టం.",
+   "from": "tgpsc-group-2#52"
+  },
+  {
+   "topic": "I.4 (part 1 of 2): (a) Social Issues in Telangana: Vetti; Jogini and Devadasi System; Girl Child; Fluorosis; Child Labour; Migrant Labour; Child Marriages [I. Indian Society, Structure, Issues and Social Movements]",
+   "en": "A problem with a place is easy to recall: fluorosis in Nalgonda; Gulf migration from Karimnagar, Jagtial and Nizamabad; labour migration from Palamuru (Mahabubnagar); weavers' distress in Sircilla. Add one line on vetti, jogini and devadasi from your book.",
+   "te": "సమస్యను ఊరితో కలిపితే సులభంగా గుర్తుంటుంది: నల్గొండలో ఫ్లోరోసిస్; కరీంనగర్, జగిత్యాల, నిజామాబాద్ నుంచి గల్ఫ్ వలసలు; పాలమూరు (మహబూబ్‌నగర్) నుంచి కూలీల వలస; సిరిసిల్లలో నేతన్నల కష్టాలు. వెట్టి, జోగిని, దేవదాసిపై మీ పుస్తకం నుంచి ఒక్కో లైన్ చేర్చండి.",
+   "from": "tgpsc-group-2#57"
+  },
+  {
+   "topic": "I.4 (part 2 of 2): (b) Social Movements in Telangana [I. Indian Society, Structure, Issues and Social Movements]",
+   "en": "Give every movement a place and a name: Santhal rising, 1855; Birsa Munda's Ulgulan; Tebhaga in Bengal; Telangana armed struggle in Nalgonda and Warangal; Dalit Panthers in Maharashtra, 1972. Then sort them: peasant, tribal, backward classes, Dalit.",
+   "te": "ప్రతి ఉద్యమానికి ఒక ప్రాంతం, ఒక పేరు ఇవ్వండి: సంతాల్ తిరుగుబాటు, 1855; బిర్సా ముండా ఉల్గులాన్; బెంగాల్‌లో తెభాగా; నల్గొండ, వరంగల్‌లో తెలంగాణ సాయుధ పోరాటం; మహారాష్ట్రలో దళిత్ పాంథర్స్, 1972. తర్వాత వర్గీకరించండి: రైతు, గిరిజన, వెనుకబడిన తరగతుల, దళిత.",
+   "from": "tgpsc-group-2#53"
+  },
+  {
+   "topic": "I.5 (part 1 of 2): Social Policies and Programmes in India and Telangana: Policies for Women, Children, Aged and Disabled; Policies for Scheduled Castes, Scheduled Tribes, Backward Classes and Minorities; Environmental Policy; Population Policy; Policy on Education; Policy on Health [I. Indian Society, Structure, Issues and Social Movements]",
+   "en": "Article hooks: 15(4) and 16(4) reservations, 46 care for weaker sections, 21A education. Right to Education Act, 2009: free schooling for ages 6 to 14. Four labour codes replaced 29 central labour laws.",
+   "te": "ఆర్టికల్ గుర్తులు: 15(4), 16(4) రిజర్వేషన్లు, 46 బలహీన వర్గాల సంరక్షణ, 21A విద్య. విద్యా హక్కు చట్టం, 2009: 6 నుంచి 14 ఏళ్ల పిల్లలకు ఉచిత విద్య. నాలుగు కార్మిక కోడ్‌లు 29 కేంద్ర కార్మిక చట్టాల స్థానంలో వచ్చాయి.",
+   "from": "tgpsc-group-2#55"
+  },
+  {
+   "topic": "I.5 (part 2 of 2): Poverty Alleviation Programmes; Welfare Schemes for Scheduled Castes, Scheduled Tribes, Backward Classes, Women, Children, Minorities, Aged and Disabled [I. Indian Society, Structure, Issues and Social Movements]",
+   "en": "Write each programme as year, who, what. MGNREGA, 2005: 100 days of work a year for a rural household; from 1 July 2026 the VB-G RAM G Act, 2025 took its place, with 125 days. Food Security Act, 2013: food grain as a legal right. ICDS, 1975: anganwadis for mothers and young children.",
+   "te": "ప్రతి కార్యక్రమాన్ని సంవత్సరం, ఎవరికి, ఏమిటి అని రాయండి. ఉపాధి హామీ చట్టం (MGNREGA), 2005: గ్రామీణ కుటుంబానికి ఏడాదికి 100 రోజుల పని; 2026 జూలై 1 నుంచి దాని స్థానంలో వీబీ-జీ రామ్ జీ చట్టం, 2025 వచ్చింది, 125 రోజులతో. ఆహార భద్రతా చట్టం, 2013: ఆహార ధాన్యం చట్టబద్ధ హక్కు. ఐసీడీఎస్, 1975: తల్లులు, చిన్న పిల్లలకు అంగన్‌వాడీలు.",
+   "from": "tgpsc-group-2#56"
+  },
+  {
+   "topic": "II.1: Evolution of Indian Constitution: Role of the Drafting Committee; Constitutional Philosophy and Preamble; Salient features & Basic Structure; Amendments [II. Constitution of India]",
+   "en": "Three dates: Constituent Assembly first met on 9 December 1946; Constitution adopted on 26 November 1949; in force from 26 January 1950. Drafting Committee chairman: Dr B.R. Ambedkar. 'Socialist' and 'Secular' entered the Preamble by the 42nd Amendment, 1976.",
+   "te": "మూడు తేదీలు: రాజ్యాంగ సభ తొలి సమావేశం 1946 డిసెంబర్ 9; రాజ్యాంగ ఆమోదం 1949 నవంబర్ 26; అమలు 1950 జనవరి 26 నుంచి. ముసాయిదా కమిటీ అధ్యక్షుడు: డా. బి.ఆర్. అంబేద్కర్. 'సామ్యవాద', 'లౌకిక' పదాలు 1976లో 42వ సవరణతో ప్రవేశికలో చేరాయి.",
+   "from": "tgpsc-group-2#39"
+  },
+  {
+   "topic": "II.2: Fundamental Rights: Nature and Scope; Expanding horizons of Fundamental Rights; Enforceability against State and others; Welfare State and Distributive Justice under the Constitution; Directive Principles of State Policy – Rule of Law and Fundamental Duties [II. Constitution of India]",
+   "en": "Part III, Fundamental Rights, Articles 12 to 35. Part IV, Directive Principles, Articles 36 to 51. Part IVA, Fundamental Duties, Article 51A, 11 duties. Remedies: Article 32. Say 'three, four, four-A' as rights, directions, duties.",
+   "te": "భాగం III, ప్రాథమిక హక్కులు, ఆర్టికల్ 12 నుంచి 35. భాగం IV, ఆదేశిక సూత్రాలు, ఆర్టికల్ 36 నుంచి 51. భాగం IVA, ప్రాథమిక విధులు, ఆర్టికల్ 51A, 11 విధులు. పరిహారాలు: ఆర్టికల్ 32. 'మూడు, నాలుగు, నాలుగు-ఎ' అంటే హక్కులు, సూత్రాలు, విధులు.",
+   "from": "tgpsc-group-2#40"
+  },
+  {
+   "topic": "II.3: System of Government: Parliamentary system, Central Government: President, Prime Minister & Council of Ministers; Parliament: Powers and Functions; State Government: Governor, Chief Minister & Council of Ministers; Legislature: Powers and Functions, Legislative Privileges [II. Constitution of India]",
+   "en": "Learn in mirror pairs: President Article 52, Governor Article 153; Council of Ministers Article 74 at the Centre, Article 163 in a State; ordinance by President Article 123, by Governor Article 213. President's Rule: Article 356.",
+   "te": "అద్దంలో జతలుగా నేర్చుకోండి: రాష్ట్రపతి ఆర్టికల్ 52, గవర్నర్ ఆర్టికల్ 153; మంత్రిమండలి కేంద్రంలో ఆర్టికల్ 74, రాష్ట్రంలో ఆర్టికల్ 163; ఆర్డినెన్స్ రాష్ట్రపతి ఆర్టికల్ 123, గవర్నర్ ఆర్టికల్ 213. రాష్ట్రపతి పాలన: ఆర్టికల్ 356.",
+   "from": "tgpsc-group-2#42"
+  },
+  {
+   "topic": "II.4: Judicial System in India: Supreme Court, High Courts & Administrative Tribunals; Subordinate Judiciary; Judicial Review and Judicial Activism; Independence of Judiciary and Judicial Accountability [II. Constitution of India]",
+   "en": "Supreme Court: Article 124. High Courts: Article 214. Writs: Article 32 in the Supreme Court, Article 226 in High Courts. Five writs: habeas corpus, mandamus, prohibition, certiorari, quo warranto. Basic structure: Kesavananda Bharati case, 1973.",
+   "te": "సుప్రీంకోర్టు: ఆర్టికల్ 124. హైకోర్టులు: ఆర్టికల్ 214. రిట్లు: సుప్రీంకోర్టులో ఆర్టికల్ 32, హైకోర్టుల్లో ఆర్టికల్ 226. ఐదు రిట్లు: హెబియస్ కార్పస్, మాండమస్, ప్రొహిబిషన్, సెర్షియోరరీ, కో వారంటో. మౌలిక స్వరూపం: కేశవానంద భారతి కేసు, 1973.",
+   "from": "tgpsc-group-2#46"
+  },
+  {
+   "topic": "II.5: Federal system: Centre-State Relations – Issues and Challenges pertaining to the Federal Structure; Local Self-Government 73rd and 74th Constitutional Amendments for sharing of powers – Panchayat Raj and Municipal Institutions; Resolution of Inter-State disputes with reference to Water Disputes – Challenges of Implementation [II. Constitution of India]",
+   "en": "Seventh Schedule has three lists: Union, State, Concurrent (Article 246). Money: Finance Commission, Article 280; GST Council, Article 279A. Inter-State Council: Article 263. Remember 'three lists, one schedule, the Seventh'.",
+   "te": "ఏడవ షెడ్యూల్‌లో మూడు జాబితాలు: కేంద్ర, రాష్ట్ర, ఉమ్మడి (ఆర్టికల్ 246). డబ్బు: ఆర్థిక సంఘం, ఆర్టికల్ 280; జీఎస్టీ మండలి, ఆర్టికల్ 279A. అంతర్రాష్ట్ర మండలి: ఆర్టికల్ 263. 'మూడు జాబితాలు, ఒకే షెడ్యూల్, ఏడవది' అని గుర్తుంచుకోండి.",
+   "from": "tgpsc-group-2#41"
+  },
+  {
+   "topic": "III.1 (part 1 of 3): Governance and Good Governance, E-Governance – Applications and Models; Governance at Union level – Cabinet Secretariat, Prime Minister's Office (PMO), Central Secretariat, Ministries and Departments [III. Governance]",
+   "en": "Good governance in eight words: participatory, lawful, transparent, responsive, consensus-seeking, equitable, effective, accountable. E-governance models: G2C (citizen), G2B (business), G2G (government), G2E (employee). Union level: the Cabinet Secretariat coordinates the ministries; the PMO assists the Prime Minister; ministries make policy and their departments carry it out.",
+   "te": "సుపరిపాలన ఎనిమిది మాటల్లో: భాగస్వామ్యం, చట్టబద్ధత, పారదర్శకత, స్పందన, ఏకాభిప్రాయం, సమన్యాయం, సమర్థత, జవాబుదారీతనం. ఈ-పాలన నమూనాలు: G2C (పౌరుడు), G2B (వ్యాపారం), G2G (ప్రభుత్వం), G2E (ఉద్యోగి). కేంద్ర స్థాయి: క్యాబినెట్ సెక్రటేరియట్ మంత్రిత్వ శాఖలను సమన్వయం చేస్తుంది; PMO ప్రధానికి సహాయపడుతుంది; మంత్రిత్వ శాఖలు విధానం రూపొందిస్తాయి, వాటి విభాగాలు అమలు చేస్తాయి.",
+   "from": "new"
+  },
+  {
+   "topic": "III.1 (part 2 of 3): Constitutional bodies – Finance Commission, Election Commission, Union Public Service Commission, Comptroller and Auditor General of India, National Human Rights Commission, National Commissions for SCs/ST/Minorities and Women [III. Governance]",
+   "en": "Three are in the Constitution: SC Commission Article 338, ST Commission Article 338A, BC Commission Article 338B. Three are made by law: Women (Act of 1990), Minorities (Act of 1992), Human Rights (Act of 1993).",
+   "te": "మూడు రాజ్యాంగంలో ఉన్నాయి: ఎస్సీ కమిషన్ ఆర్టికల్ 338, ఎస్టీ కమిషన్ ఆర్టికల్ 338A, బీసీ కమిషన్ ఆర్టికల్ 338B. మూడు చట్టంతో ఏర్పడ్డాయి: మహిళా కమిషన్ (1990 చట్టం), మైనారిటీల కమిషన్ (1992 చట్టం), మానవ హక్కుల కమిషన్ (1993 చట్టం).",
+   "from": "tgpsc-group-2#48"
+  },
+  {
+   "topic": "III.1 (part 3 of 3): Parliamentary Committees – Estimates Committee, Public Accounts Committee, Committee on Public Undertakings [III. Governance]",
+   "en": "Three financial committees. Public Accounts Committee: examines the CAG's reports on how money was spent. Estimates Committee: examines the budget estimates and suggests economies; all its members come from the Lok Sabha. Committee on Public Undertakings: examines the reports and accounts of public sector undertakings. Make a table: members, from which House, who chairs, main work.",
+   "te": "మూడు ఆర్థిక కమిటీలు. ప్రభుత్వ ఖాతాల కమిటీ (PAC): డబ్బు ఎలా ఖర్చయిందో చెప్పే CAG నివేదికలను పరిశీలిస్తుంది. అంచనాల కమిటీ: బడ్జెట్ అంచనాలను పరిశీలించి పొదుపు సూచిస్తుంది; దాని సభ్యులంతా లోక్‌సభ వారే. ప్రభుత్వ రంగ సంస్థల కమిటీ: ప్రభుత్వ రంగ సంస్థల నివేదికలు, ఖాతాలను పరిశీలిస్తుంది. పట్టిక చేయండి: సభ్యులు, ఏ సభ నుంచి, అధ్యక్షుడు ఎవరు, ప్రధాన పని.",
+   "from": "new"
+  },
+  {
+   "topic": "III.2 (part 1 of 3): Governance at State and District Levels – Secretariat and Directorates and their relationships; District Administration – Role of Collector, Institutions of Rural and Urban Governance – Powers and Functions, Systems for delivery of Services [III. Governance]",
+   "en": "73 is the village, 74 is the town. 73rd: Panchayats, Part IX, Eleventh Schedule, 29 subjects. 74th: Municipalities, Part IXA, Twelfth Schedule, 18 subjects. State Election Commission: Article 243K. State Finance Commission: Article 243I.",
+   "te": "73 అంటే ఊరు, 74 అంటే పట్టణం. 73వ: పంచాయతీలు, భాగం IX, పదకొండవ షెడ్యూల్, 29 అంశాలు. 74వ: మున్సిపాలిటీలు, భాగం IXA, పన్నెండవ షెడ్యూల్, 18 అంశాలు. రాష్ట్ర ఎన్నికల సంఘం: ఆర్టికల్ 243K. రాష్ట్ర ఆర్థిక సంఘం: ఆర్టికల్ 243I.",
+   "from": "tgpsc-group-2#44"
+  },
+  {
+   "topic": "III.2 (part 2 of 3): Cooperatives, State Finance Commission; Devolution of Powers and Finances – Issues and Challenges [III. Governance]",
+   "en": "Three boxes. Cooperatives: the members own and run them; one member, one vote. State Finance Commission: recommends how the State shares money with panchayats and municipalities. Devolution: learn the three Fs: functions, funds and functionaries; the usual problem is that functions are handed over without the funds and the staff.",
+   "te": "మూడు పెట్టెలు. సహకార సంఘాలు: సభ్యులే యజమానులు, నిర్వాహకులు; ఒక సభ్యుడికి ఒక ఓటు. రాష్ట్ర ఆర్థిక సంఘం: రాష్ట్రం పంచాయతీలు, మున్సిపాలిటీలతో నిధులను ఎలా పంచుకోవాలో సిఫారసు చేస్తుంది. అధికార వికేంద్రీకరణ: మూడు F లు నేర్చుకోండి: functions (విధులు), funds (నిధులు), functionaries (సిబ్బంది); సాధారణ సమస్య: నిధులు, సిబ్బంది ఇవ్వకుండా విధులు అప్పగించడం.",
+   "from": "new"
+  },
+  {
+   "topic": "III.2 (part 3 of 3): Development Corporations for SCs, STs, B.Cs, Minorities and Disabled Welfare; Control over Administration – Legislative, Executive and Judicial Control [III. Governance]",
+   "en": "Two boxes. Development corporations: for each group in the line (SC, ST, BC, minorities, disabled) write what its corporation gives: loans, subsidy, training. Control over administration: legislative (questions, debates, committees, budget); executive (ministers, hierarchy, audit); judicial (writs, judicial review, tribunals). Give one example of each kind.",
+   "te": "రెండు పెట్టెలు. అభివృద్ధి కార్పొరేషన్లు: సిలబస్‌లోని ప్రతి వర్గానికి (ఎస్సీ, ఎస్టీ, బీసీ, మైనారిటీలు, దివ్యాంగులు) కార్పొరేషన్ ఇచ్చేవి రాయండి: రుణాలు, సబ్సిడీ, శిక్షణ. పరిపాలనపై నియంత్రణ: శాసన (ప్రశ్నలు, చర్చలు, కమిటీలు, బడ్జెట్); కార్యనిర్వాహక (మంత్రులు, అధికార శ్రేణి, ఆడిట్); న్యాయ (రిట్‌లు, న్యాయ సమీక్ష, ట్రిబ్యునళ్లు). ప్రతి రకానికి ఒక ఉదాహరణ ఇవ్వండి.",
+   "from": "new"
+  },
+  {
+   "topic": "III.3: Programmes, Agencies and Institutions working for the development of Urban and Rural Areas; People Centred Participatory Development; Poverty Alleviation Programmes; Women Empowerment and Inclusive Growth; Rights related to Health, Food Security and Education – Issues and Challenges [III. Governance]",
+   "en": "Five boxes from the line: agencies for rural and urban development; participatory development (gram sabha, self-help groups); poverty alleviation; women's empowerment and inclusive growth; rights to health, food and education. For each box write one law or scheme, the agency that runs it, one success and one problem.",
+   "te": "సిలబస్ నుంచి ఐదు పెట్టెలు: గ్రామీణ, పట్టణ అభివృద్ధి సంస్థలు; భాగస్వామ్య అభివృద్ధి (గ్రామ సభ, స్వయం సహాయక సంఘాలు); పేదరిక నిర్మూలన; మహిళా సాధికారత, సమ్మిళిత వృద్ధి; ఆరోగ్యం, ఆహారం, విద్య హక్కులు. ప్రతి పెట్టెకు ఒక చట్టం లేదా పథకం, దాన్ని నడిపే సంస్థ, ఒక విజయం, ఒక సమస్య రాయండి.",
+   "from": "new"
+  },
+  {
+   "topic": "III.4: Debates on Development and Development Processes; State and Provision of Services; State and Market; Involvement of Civil Society – Community Based Organizations (CBOs) and NGOs; Self-Help Groups, (SHGs), Charities and Stakeholders, Public-Private Partnerships (PPP); Corporate Social Responsibility [III. Governance]",
+   "en": "The core question: who should provide services: the State, the market or civil society? Write one strength and one limit of each. Then define the actors in the line: CBO (local, run by its members), NGO (non-profit, outside government), SHG (a small savings group), PPP (government and a company share cost and risk), CSR (a company's spending for society).",
+   "te": "మూల ప్రశ్న: సేవలను ఎవరు అందించాలి: రాజ్యమా, మార్కెట్టా, పౌర సమాజమా? ప్రతిదానికి ఒక బలం, ఒక పరిమితి రాయండి. తర్వాత సిలబస్‌లోని పాత్రధారులను నిర్వచించండి: CBO (స్థానికం, సభ్యులే నడుపుతారు), NGO (లాభాపేక్ష లేని, ప్రభుత్వేతర సంస్థ), SHG (చిన్న పొదుపు సంఘం), PPP (ప్రభుత్వం, సంస్థ ఖర్చును, నష్టభయాన్ని పంచుకుంటాయి), CSR (సమాజం కోసం సంస్థ చేసే వ్యయం).",
+   "from": "new"
+  },
+  {
+   "topic": "III.5 (part 1 of 2): Ethics and Values of Administration; Neutrality of Civil Services, Committed Bureaucracy, Politician and Civil Servant Relations; Citizen Charters, Gender Sensitization; Transparency and Accountability of Administration [III. Governance]",
+   "en": "Learn the pairs. Neutrality: a civil servant serves any elected government without party bias. Committed bureaucracy: commitment to the Constitution and to the programme, not to a party. Citizen's charter: a public promise of service standards and time limits. Transparency: people can see; accountability: someone must answer. Add one example of each from the news.",
+   "te": "జంటలుగా నేర్చుకోండి. తటస్థత: సివిల్ సర్వెంట్ ఎన్నికైన ఏ ప్రభుత్వానికైనా పార్టీ పక్షపాతం లేకుండా సేవ చేస్తాడు. నిబద్ధ ఉద్యోగస్వామ్యం: రాజ్యాంగానికి, కార్యక్రమానికి నిబద్ధత; పార్టీకి కాదు. పౌర హక్కుల పత్రం (Citizen's charter): సేవా ప్రమాణాలు, కాల పరిమితులపై బహిరంగ హామీ. పారదర్శకత: ప్రజలు చూడగలరు; జవాబుదారీతనం: ఎవరో ఒకరు జవాబు చెప్పాలి. ప్రతిదానికి వార్తల నుంచి ఒక ఉదాహరణ చేర్చండి.",
+   "from": "new"
+  },
+  {
+   "topic": "III.5 (part 2 of 2): Prevention of Corruption in Administration – Central Vigilance Commission, Central Bureau of Investigation, Lokpal, Lokayuktha, ACB and Consumer Protection Mechanisms; Application and Impact of Right to Information Act-2005; Administrative Reforms [III. Governance]",
+   "en": "Make a table: body, level, work. Central Vigilance Commission: advises on and supervises vigilance in central bodies. CBI: investigates. Lokpal: complaints against central public servants; Lokayukta: the same in a State. ACB: the State's anti-corruption bureau. Right to Information Act, 2005: a citizen can ask a public authority for information, and the reply is due in 30 days.",
+   "te": "పట్టిక చేయండి: సంస్థ, స్థాయి, పని. కేంద్ర విజిలెన్స్ కమిషన్: కేంద్ర సంస్థల్లో విజిలెన్స్‌పై సలహా, పర్యవేక్షణ. CBI: దర్యాప్తు చేస్తుంది. లోక్‌పాల్: కేంద్ర ప్రభుత్వ ఉద్యోగులపై ఫిర్యాదులు; లోకాయుక్త: రాష్ట్రంలో అదే పని. ACB: రాష్ట్ర అవినీతి నిరోధక శాఖ. సమాచార హక్కు చట్టం, 2005: పౌరుడు ప్రభుత్వ సంస్థను సమాచారం అడగవచ్చు; జవాబు 30 రోజుల్లో ఇవ్వాలి.",
+   "from": "new"
+  },
+  {
+   "topic": "I.1: National Income – Concepts and Measurement of National Income – Nominal and Real Income; Structure and growth of Indian economy – Sectoral trends in National Income of India [I. Indian Economy and Development]",
+   "en": "Three small sums: GDP minus depreciation is NDP. GDP plus net income from abroad is GNP. NNP at factor cost is the National Income. Per capita income is national income divided by population. Do each sum once with made-up numbers.",
+   "te": "మూడు చిన్న లెక్కలు: జీడీపీ నుంచి తరుగుదల తీస్తే ఎన్‌డీపీ. జీడీపీకి విదేశాల నుంచి నికర ఆదాయం కలిపితే జీఎన్‌పీ. ఉత్పత్తి కారకాల ధరల్లో ఎన్‌ఎన్‌పీయే జాతీయ ఆదాయం. తలసరి ఆదాయం అంటే జాతీయ ఆదాయాన్ని జనాభాతో భాగించడం. ప్రతి లెక్క ఊహా సంఖ్యలతో ఒకసారి చేయండి.",
+   "from": "tgpsc-group-2#59"
+  },
+  {
+   "topic": "I.2: Poverty and Unemployment: Concepts of Poverty – Income-based Poverty, non-income Poverty – capability approach (Human Poverty Index), Measurement of Poverty and trends in Poverty; Concepts, estimates and trends of Unemployment [I. Indian Economy and Development]",
+   "en": "Poverty committees in order: Lakdawala (1993), Tendulkar (2009), Rangarajan (2014). Job data comes from the Periodic Labour Force Survey (PLFS). Types of unemployment: seasonal, disguised, structural, frictional; give one village example for each.",
+   "te": "పేదరిక కమిటీలు వరుసగా: లక్డావాలా (1993), టెండూల్కర్ (2009), రంగరాజన్ (2014). ఉపాధి గణాంకాలు పీరియాడిక్ లేబర్ ఫోర్స్ సర్వే (PLFS) నుంచి వస్తాయి. నిరుద్యోగ రకాలు: రుతుసంబంధ, ప్రచ్ఛన్న, నిర్మాణాత్మక, సంఘృష్ట; ఒక్కోదానికి ఒక పల్లె ఉదాహరణ ఇవ్వండి.",
+   "from": "tgpsc-group-2#78"
+  },
+  {
+   "topic": "I.3: Money and Banking: Money supply, Structure of Indian Banking and non-banking financial institutions; Reforms in Banking sector; Regulation of credit by RBI [I. Indian Economy and Development]",
+   "en": "Money supply: M1 is mainly currency with the public plus demand deposits; M3 is M1 plus time deposits. Banking as a tree: the RBI at the top; commercial banks (public, private, foreign), regional rural banks and cooperative banks; then NBFCs. The RBI's credit tools: repo rate, reverse repo rate, CRR, SLR and open market operations. It raises rates to cool prices and cuts them to push growth.",
+   "te": "ద్రవ్య సరఫరా: M1 ప్రధానంగా ప్రజల వద్ద కరెన్సీ, డిమాండ్ డిపాజిట్లు; M3 అంటే M1, కాలపరిమితి డిపాజిట్లు. బ్యాంకింగ్ ఒక చెట్టుగా: పైన RBI; వాణిజ్య బ్యాంకులు (ప్రభుత్వ, ప్రైవేట్, విదేశీ), ప్రాంతీయ గ్రామీణ బ్యాంకులు, సహకార బ్యాంకులు; తర్వాత NBFC లు. RBI రుణ నియంత్రణ సాధనాలు: రెపో రేటు, రివర్స్ రెపో రేటు, CRR, SLR, బహిరంగ మార్కెట్ కార్యకలాపాలు. ధరల అదుపుకు రేట్లు పెంచుతుంది; వృద్ధికి తగ్గిస్తుంది.",
+   "from": "new"
+  },
+  {
+   "topic": "I.4: Public Finance: Tax structure, Central and state taxes; Government expenditure in revenue and capital account; Public debt: composition – internal and external debt; Monetary Policy, Fiscal Policy; Union Budget: Budget Analysis [I. Indian Economy and Development]",
+   "en": "Budget is Article 112. Fiscal deficit: total spending minus all receipts except borrowings. Revenue deficit: revenue spending minus revenue receipts. FRBM Act: 2003. Finance Commission: Article 280; the 16th is chaired by Arvind Panagariya.",
+   "te": "బడ్జెట్ అంటే ఆర్టికల్ 112. కోశ లోటు (ద్రవ్య లోటు): మొత్తం వ్యయం నుంచి అప్పులు కాని రాబడులన్నీ తీసేస్తే వచ్చేది. రెవెన్యూ లోటు: రెవెన్యూ వ్యయం నుంచి రెవెన్యూ రాబడి తీసేస్తే వచ్చేది. ఎఫ్ఆర్‌బీఎం చట్టం: 2003. ఆర్థిక సంఘం: ఆర్టికల్ 280; 16వ సంఘం అధ్యక్షుడు అరవింద్ పనగరియా.",
+   "from": "tgpsc-group-2#65"
+  },
+  {
+   "topic": "I.5: Planning in Indian economy: Objectives, Priorities, Strategies, Achievements of Five Year Plans; 12th FYP – Inclusive growth; NITI Aayog; Liberalization, Privatisation, Globalisation: Features and Implications [I. Indian Economy and Development]",
+   "en": "First Plan 1951 to 1956: agriculture. Second Plan 1956 to 1961: heavy industry, Mahalanobis model. Twelfth and last Plan: 2012 to 2017. NITI Aayog replaced the Planning Commission on 1 January 2015; the Prime Minister is its chairperson.",
+   "te": "మొదటి ప్రణాళిక 1951 నుంచి 1956: వ్యవసాయం. రెండో ప్రణాళిక 1956 నుంచి 1961: భారీ పరిశ్రమలు, మహలనోబిస్ నమూనా. పన్నెండవ, చివరి ప్రణాళిక: 2012 నుంచి 2017. 2015 జనవరి 1న ప్రణాళికా సంఘం స్థానంలో నీతి ఆయోగ్ వచ్చింది; ప్రధానమంత్రి దాని అధ్యక్షుడు.",
+   "from": "tgpsc-group-2#64"
+  },
+  {
+   "topic": "II.1: Telangana economy in Hyderabad State (Agriculture, Industry and Trade); Telangana economy in United AP (1956-2014) – Deprivation and Under development; Structure and Growth of Telangana economy: Sectoral trends in GSDP; Per capita income; Income inequalities and Poverty [II. Telangana Economy]",
+   "en": "Three periods on a line: Hyderabad State 1948 to 1956, Andhra Pradesh 1956 to 2014, Telangana from 2 June 2014. The three complaints of the middle period in three Telugu words: neellu, nidhulu, niyamakalu (water, funds, jobs).",
+   "te": "ఒక గీతపై మూడు కాలాలు: హైదరాబాద్ రాష్ట్రం 1948 నుంచి 1956, ఆంధ్రప్రదేశ్ 1956 నుంచి 2014, తెలంగాణ 2014 జూన్ 2 నుంచి. మధ్య కాలపు మూడు ఫిర్యాదులు మూడు మాటల్లో: నీళ్లు, నిధులు, నియామకాలు.",
+   "from": "tgpsc-group-2#66"
+  },
+  {
+   "topic": "II.2: Human resources: Demographic Structure and Transition, Demographic dividend, (sex ratio, fertility rate, mortality rates); Literacy and Occupation structure: Social Sector – Education and Health [II. Telangana Economy]",
+   "en": "Census 2011 for the Telangana area on one card: population about 3.5 crore, sex ratio 988, literacy about 66.5%. Compare each with the India figure (121 crore, 943, 74%); a number with a partner is easier to keep.",
+   "te": "2011 జనగణనలో తెలంగాణ ప్రాంతం ఒక కార్డుపై: జనాభా సుమారు 3.5 కోట్లు, లింగ నిష్పత్తి 988, అక్షరాస్యత సుమారు 66.5%. ప్రతిదాన్ని దేశ సంఖ్యతో పోల్చండి (121 కోట్లు, 943, 74%); జత ఉన్న సంఖ్య సులభంగా గుర్తుంటుంది.",
+   "from": "tgpsc-group-2#70"
+  },
+  {
+   "topic": "II.3: Land reforms: I generation (1947-1970) and II generation land reforms (1970 onwards) – Abolition of Intermediaries: Zamindari, Jagirdari and Inamdari – Tenancy Reforms: Land ceiling; Land alienation in Scheduled areas; Impact of land reforms [II. Telangana Economy]",
+   "en": "Four steps in order: jagirs abolished, 1949; Hyderabad Tenancy and Agricultural Lands Act, 1950 (protected tenants); land ceiling laws, 1961 and 1973. Bhoodan began at Pochampally in 1951 with Vinoba Bhave.",
+   "te": "నాలుగు మెట్లు వరుసగా: జాగీర్ల రద్దు, 1949; హైదరాబాద్ కౌలుదారీ, వ్యవసాయ భూముల చట్టం, 1950 (రక్షిత కౌలుదార్లు); భూ గరిష్ఠ పరిమితి చట్టాలు, 1961, 1973. భూదానోద్యమం 1951లో పోచంపల్లిలో వినోబా భావేతో మొదలైంది.",
+   "from": "tgpsc-group-2#68"
+  },
+  {
+   "topic": "II.4: Agriculture and Allied sectors: Trends in share of crop and allied sectors in GSDP; Distribution of land holdings; Trends in Irrigation; Problems of dry land Agriculture; Dependence on Agriculture; Cropping pattern Trends; Trends in productivity; Agricultural Credit, Extension and Marketing; Cooperatives and Producer Companies [II. Telangana Economy]",
+   "en": "Main crops: paddy, cotton, maize, red gram. Most farmers are small and marginal. Red soils cover the largest area; black soils are found more in the north. Take shares in GSDP and cropped area from this year's Outlook.",
+   "te": "ప్రధాన పంటలు: వరి, పత్తి, మొక్కజొన్న, కంది. రైతుల్లో ఎక్కువ మంది చిన్న, సన్నకారు రైతులే. ఎర్ర నేలలు ఎక్కువ విస్తీర్ణంలో ఉన్నాయి; నల్ల నేలలు ఉత్తరాన ఎక్కువ. జీఎస్‌డీపీలో వాటా, సాగు విస్తీర్ణం ఈ ఏడాది ముఖచిత్రం నుంచి తీసుకోండి.",
+   "from": "tgpsc-group-2#71"
+  },
+  {
+   "topic": "II.5 (part 1 of 2): Industry and Service sectors: Industrial development; Structure and growth of industrial sector, Micro Small and Medium Enterprises (MSME) sector, Revival of sick industries; Industrial infrastructure – Power; Industrial Policy of Telangana [II. Telangana Economy]",
+   "en": "Three sectors to say first: IT, pharma, textiles. TS-iPASS (now TG-iPASS) Act, 2014: single-window approvals for industry with time limits. T-Hub, the start-up incubator in Hyderabad, opened in 2015. Kakatiya Mega Textile Park is in Warangal.",
+   "te": "ముందు చెప్పాల్సిన మూడు రంగాలు: ఐటీ, ఫార్మా, వస్త్ర పరిశ్రమ. టీఎస్-ఐపాస్ (ఇప్పుడు టీజీ-ఐపాస్) చట్టం, 2014: పరిశ్రమలకు నిర్ణీత గడువులో సింగిల్ విండో అనుమతులు. హైదరాబాద్‌లో స్టార్టప్ ఇంక్యుబేటర్ టీ-హబ్ 2015లో ప్రారంభమైంది. కాకతీయ మెగా టెక్స్‌టైల్ పార్క్ వరంగల్‌లో ఉంది.",
+   "from": "tgpsc-group-2#73"
+  },
+  {
+   "topic": "II.5 (part 2 of 2): Structure and growth of service sector; employment trends in Industry and Service sectors; Information and Communication Technology (ICT) Policy of Telangana [II. Telangana Economy]",
+   "en": "Telangana became India's 29th state on 2 June 2014. Services, led by Hyderabad, give the largest share of the state's income. For this year's GSDP and per capita income, copy the figures from the latest Socio-Economic Outlook (the 2026 one, until the next comes with the budget) onto one card.",
+   "te": "తెలంగాణ 2014 జూన్ 2న భారత 29వ రాష్ట్రమైంది. రాష్ట్ర ఆదాయంలో అతిపెద్ద వాటా హైదరాబాద్ నేతృత్వంలోని సేవా రంగానిదే. ఈ ఏడాది జీఎస్‌డీపీ, తలసరి ఆదాయం కోసం తాజా సామాజిక ఆర్థిక ముఖచిత్రంలోని (ఇప్పటికి 2026; తదుపరిది బడ్జెట్‌తో వస్తుంది) సంఖ్యలను ఒక కార్డుపై రాసుకోండి.",
+   "from": "tgpsc-group-2#69"
+  },
+  {
+   "topic": "III.1: Environment vs Development: Definition of Environment, Environmentalism; Environmental Protection Policy, Environmental Policy Instruments [III. Development and Environmental Problems]",
+   "en": "Sustainable development: meet today's needs without harming tomorrow's (Brundtland Report, 1987). There are 17 SDGs, with 2030 as the target year. Indian laws in order: Wildlife 1972, Water 1974, Air 1981, Environment Protection 1986, after Bhopal 1984.",
+   "te": "సుస్థిర అభివృద్ధి: రేపటి అవసరాలకు హాని చేయకుండా నేటి అవసరాలు తీర్చుకోవడం (బ్రంట్‌లాండ్ నివేదిక, 1987). 17 సుస్థిర అభివృద్ధి లక్ష్యాలు, గడువు 2030. భారత చట్టాలు వరుసగా: వన్యప్రాణి 1972, జల 1974, వాయు 1981, పర్యావరణ పరిరక్షణ 1986, 1984 భోపాల్ తర్వాత.",
+   "from": "tgpsc-group-2#80"
+  },
+  {
+   "topic": "III.2: Natural resources: Forest resources – Commercialization of forests – Forest Acts vs Forest dwellers/ users; Water: surface water and groundwater, competing demand for water – drinking, industrial and agriculture; Land resources: competing uses of land – food, feed, fuel, and fibre; Mining and Environment; Sustainability of natural resources [III. Development and Environmental Problems]",
+   "en": "Four boxes: forest, water, land, mining. For each write who uses it, who competes for it, what law governs it and how to use it without using it up. Forest: commercial use against the rights of forest dwellers. Water: drinking, farms and industry compete. Land: food, feed, fuel and fibre compete. Mining: jobs and revenue against displacement and pollution.",
+   "te": "నాలుగు పెట్టెలు: అడవి, నీరు, భూమి, గనులు. ప్రతిదానికి ఎవరు వాడతారు, ఎవరు పోటీ పడతారు, ఏ చట్టం వర్తిస్తుంది, తరిగిపోకుండా ఎలా వాడాలి అని రాయండి. అడవి: వాణిజ్య వినియోగం, అటవీ నివాసుల హక్కుల మధ్య ఘర్షణ. నీరు: తాగునీరు, పొలాలు, పరిశ్రమలు పోటీ పడతాయి. భూమి: ఆహారం, పశుగ్రాసం, ఇంధనం, నార పంటలు పోటీ పడతాయి. గనులు: ఉద్యోగాలు, ఆదాయం ఒకవైపు; నిర్వాసితత్వం, కాలుష్యం మరోవైపు.",
+   "from": "new"
+  },
+  {
+   "topic": "III.3: Eco systems and Bio-diversity: Ecology and Eco-system; Food chains in Eco systems, Typology of eco system; Bio diversity and its conservation, Types of Bio diversity, threat to Bio diversity [III. Development and Environmental Problems]",
+   "en": "Three meetings as a chain: Stockholm 1972, Rio Earth Summit 1992, Paris Agreement 2015. Two protocols: Montreal 1987 is for the ozone layer, Kyoto 1997 is for greenhouse gases.",
+   "te": "మూడు సమావేశాలు గొలుసుగా: స్టాక్‌హోమ్ 1972, రియో ధరిత్రీ సదస్సు 1992, పారిస్ ఒప్పందం 2015. రెండు ప్రోటోకాల్‌లు: మాంట్రియల్ 1987 ఓజోన్ పొర కోసం, క్యోటో 1997 హరితగృహ వాయువుల కోసం.",
+   "from": "tgpsc-group-2#8"
+  },
+  {
+   "topic": "III.4: Environment pollution and solid waste management, types of solid waste, factors affecting solid waste generation, impact of solid waste, recycling and reuse [III. Development and Environmental Problems]",
+   "en": "Types of solid waste: household, industrial, biomedical, electronic, construction. What raises waste: population, income, packaging, city life. Impact: disease, dirty water and air, blocked drains. The answer in order: reduce, reuse, recycle, then recover energy, and landfill last. Segregate at source into wet and dry waste.",
+   "te": "ఘన వ్యర్థాల రకాలు: గృహ, పారిశ్రామిక, బయోమెడికల్, ఎలక్ట్రానిక్, నిర్మాణ వ్యర్థాలు. వ్యర్థాలను పెంచేవి: జనాభా, ఆదాయం, ప్యాకేజింగ్, నగర జీవనం. ప్రభావం: వ్యాధులు, కలుషిత నీరు, గాలి, మూసుకుపోయిన కాలువలు. పరిష్కారం వరుసలో: తగ్గించడం, తిరిగి వాడడం, రీసైకిల్ చేయడం, తర్వాత శక్తి ఉత్పత్తి, చివరగా ల్యాండ్‌ఫిల్. మూలం వద్దే తడి, పొడి చెత్తను వేరు చేయండి.",
+   "from": "new"
+  },
+  {
+   "topic": "III.5: Global Environment Issues: Climate Change, Global Warming and its impact, Sustainable Development [III. Development and Environmental Problems]",
+   "en": "Learn the chain: greenhouse gases (carbon dioxide, methane) trap heat; the earth warms; the climate changes (heat waves, erratic rain, rising seas, melting ice). Impact boxes: farming, water, health, coasts. Sustainable development: meeting today's needs without harming the ability of future generations to meet theirs. End every answer with what India can do and what a citizen can do.",
+   "te": "గొలుసుగా నేర్చుకోండి: గ్రీన్‌హౌస్ వాయువులు (కార్బన్ డయాక్సైడ్, మీథేన్) వేడిని బంధిస్తాయి; భూమి వేడెక్కుతుంది; వాతావరణం మారుతుంది (వడగాలులు, అస్థిర వర్షాలు, సముద్ర మట్టం పెరుగుదల, మంచు కరగడం). ప్రభావ పెట్టెలు: వ్యవసాయం, నీరు, ఆరోగ్యం, తీరప్రాంతాలు. సుస్థిర అభివృద్ధి: భవిష్యత్ తరాల అవసరాలు తీర్చుకునే సామర్థ్యానికి హాని చేయకుండా నేటి అవసరాలు తీర్చుకోవడం. చివర్లో భారత్, పౌరుడు ఏం చేయగలరో రాయండి.",
+   "from": "new"
+  },
+  {
+   "topic": "I.1: Classical and Emerging areas of Science & Technology: Value addition by Science & Technology, Current Science & Technology developments in India and importance of Science & Technology as an engine for National Development; Industrial development & Urbanization [I. The role and impact of Science and Technology]",
+   "en": "ISRO on a rope of years: Aryabhata, India's first satellite, 1975; Chandrayaan-1, 2008; Mangalyaan launched 2013, in Mars orbit 2014; Chandrayaan-3 landed near the Moon's south pole on 23 August 2023.",
+   "te": "ఇస్రోను సంవత్సరాల తాడుపై పెట్టండి: ఆర్యభట్ట, భారత తొలి ఉపగ్రహం, 1975; చంద్రయాన్-1, 2008; మంగళయాన్ ప్రయోగం 2013, అంగారక కక్ష్యలోకి 2014; చంద్రయాన్-3 చంద్రుని దక్షిణ ధ్రువం దగ్గర 2023 ఆగస్టు 23న దిగింది.",
+   "from": "tgpsc-group-2#7"
+  },
+  {
+   "topic": "I.2: National Policy of Science & Technology: changes in Policy from time to time: Technology missions – ICT: Basics in Computers, Robotics, Nano technology and Communication [I. The role and impact of Science and Technology]",
+   "en": "Two halves. Policy: put India's science and technology policies on a time line from your book, write one aim for each, then list the technology missions. ICT basics: a computer takes input, processes, stores and gives output; a robot senses, decides and acts; nanotechnology works at the scale of a billionth of a metre; communication is wired, wireless, satellite or optical fibre.",
+   "te": "విధానం: భారత శాస్త్ర సాంకేతిక విధానాలను కాలరేఖపై పెట్టి, ఒక్కోదానికి ఒక లక్ష్యం రాసి, తర్వాత టెక్నాలజీ మిషన్ల జాబితా రాయండి. ICT మూలాలు: కంప్యూటర్ ఇన్‌పుట్ తీసుకుని, ప్రాసెస్ చేసి, నిల్వ చేసి, అవుట్‌పుట్ ఇస్తుంది; రోబో గ్రహించి, నిర్ణయించి, పని చేస్తుంది; నానోటెక్నాలజీ మీటరులో వంద కోట్లవ వంతు స్థాయిలో పనిచేస్తుంది; సమాచార ప్రసారం తీగ, వైర్‌లెస్, ఉపగ్రహం లేదా ఆప్టికల్ ఫైబర్ ద్వారా.",
+   "from": "new"
+  },
+  {
+   "topic": "I.3: Space program in India and its applications with special reference to industrial, agricultural and other rural development activities, INSAT, IRS systems, EDUSAT and Chandrayaan-1 and future programme [I. The role and impact of Science and Technology]",
+   "en": "Two satellite families: INSAT for communication, television and weather; IRS for remote sensing of crops, water, forests and minerals. EDUSAT was built for education. Chandrayaan-1 was India's first mission to the Moon. For each write one use for farmers, for industry and for villages. Add the latest missions from the news to the same table.",
+   "te": "రెండు ఉపగ్రహ కుటుంబాలు: సమాచారం, టెలివిజన్, వాతావరణం కోసం INSAT; పంటలు, నీరు, అడవులు, ఖనిజాల రిమోట్ సెన్సింగ్ కోసం IRS. EDUSAT ను విద్య కోసం నిర్మించారు. చంద్రయాన్-1 చంద్రుడిపైకి భారత్ తొలి యాత్ర. ప్రతిదానికి రైతులకు, పరిశ్రమకు, గ్రామాలకు ఒక్కో ఉపయోగం రాయండి. వార్తల్లోని తాజా యాత్రలను అదే పట్టికలో చేర్చండి.",
+   "from": "new"
+  },
+  {
+   "topic": "I.4: Application of Space Technology in India with references to Education, Agriculture and Industry. Climatic change, Floods, Cyclone, Tsunami, Natural and Manmade Disaster Management [I. The role and impact of Science and Technology]",
+   "en": "Left column: the sector (education, agriculture, industry). Right column: what satellites do for it (distance education, crop and drought assessment, mapping of resources). Disasters: for flood, cyclone and tsunami write the same three stages: early warning, relief, rebuilding, with the role of satellites in each. Separate natural from man-made disasters with two examples of each.",
+   "te": "ఎడమ వరుస: రంగం (విద్య, వ్యవసాయం, పరిశ్రమ). కుడి వరుస: ఉపగ్రహాలు దానికి చేసేది (దూర విద్య, పంట, కరువు అంచనా, వనరుల మ్యాపింగ్). విపత్తులు: వరద, తుఫాను, సునామీలకు అవే మూడు దశలు రాయండి: ముందస్తు హెచ్చరిక, సహాయం, పునర్నిర్మాణం; ప్రతి దశలో ఉపగ్రహాల పాత్ర. సహజ, మానవ కారక విపత్తులను చెరో రెండు ఉదాహరణలతో వేరు చేయండి.",
+   "from": "new"
+  },
+  {
+   "topic": "I.5: Energy Resources: Energy demands, Indian energy scenario – hydel, thermal and nuclear. Importance of renewable resources – Solar, Wind, small/Mini/Micro hydel, Biomass, waste based, geothermal, tidal & fuel cells. Energy security – Role of Science & Technology, Bio-fuel cultivation and extraction [I. The role and impact of Science and Technology]",
+   "en": "Sort every source into two lists. Conventional: thermal (coal, gas), large hydel, nuclear. Renewable: solar, wind, small hydel, biomass, waste, geothermal, tidal, fuel cells. For each write the source, one advantage and one limit. Energy security means enough energy, at a fair price, without a break. Bio-fuel: crop or waste, then extraction, then blending with petrol or diesel.",
+   "te": "ప్రతి వనరును రెండు జాబితాల్లో పెట్టండి. సంప్రదాయ: థర్మల్ (బొగ్గు, గ్యాస్), భారీ జల విద్యుత్, అణు విద్యుత్. పునరుత్పాదక: సౌర, పవన, చిన్న జల విద్యుత్, బయోమాస్, వ్యర్థాలు, భూఉష్ణ, అలల శక్తి, ఫ్యూయల్ సెల్స్. ప్రతిదానికి మూలం, ఒక ప్రయోజనం, ఒక పరిమితి రాయండి. ఇంధన భద్రత అంటే సరిపడా ఇంధనం, సరసమైన ధరకు, ఆటంకం లేకుండా. జీవ ఇంధనం: పంట లేదా వ్యర్థం, తర్వాత వెలికితీత, ఆపై పెట్రోల్ లేదా డీజిల్‌లో కలపడం.",
+   "from": "new"
+  },
+  {
+   "topic": "II.1: Crop Science in India; Characteristics of Plants – Crop plants, Forest species, Medicinal Aromatic plants, Useful and Harmful plants and utility for mankind [II. Modern Trends in application of knowledge of Science]",
+   "en": "Make a chart with four groups from the line: crop plants (food, oil, fibre, sugar); forest species (timber, fuel); medicinal and aromatic plants; harmful plants (weeds, poisonous plants). Under each write three local examples and their use. For crops add the season: kharif is sown with the monsoon and rabi in winter.",
+   "te": "సిలబస్ నుంచి నాలుగు గుంపుల చార్ట్ చేయండి: పంట మొక్కలు (ఆహారం, నూనె, నార, చక్కెర); అటవీ జాతులు (కలప, వంటచెరకు); ఔషధ, సుగంధ మొక్కలు; హానికర మొక్కలు (కలుపు, విష మొక్కలు). ప్రతిదాని కింద మూడు స్థానిక ఉదాహరణలు, వాటి ఉపయోగం రాయండి. పంటలకు కాలం చేర్చండి: ఖరీఫ్ వర్షాకాలంలో, రబీ చలికాలంలో విత్తుతారు.",
+   "from": "new"
+  },
+  {
+   "topic": "II.2: Concept of Biotechnology and application of genetic engineering and Stem Cell Research. Biotechnology in Agriculture (bio-fertilizers, bio-pesticides, bio-fuels, tissue culture, cloning) and Environment (Biotechnology in Environmental cleanup process) [II. Modern Trends in application of knowledge of Science]",
+   "en": "Genetic engineering: moving a chosen gene from one organism into another. Stem cells: cells that can become many kinds of cell. Farm uses in the line: bio-fertilisers (microbes that feed the plant), bio-pesticides (microbes that kill pests), bio-fuels, tissue culture (many plants from a few cells), cloning (a genetic copy). Environment: microbes that clean up oil and waste.",
+   "te": "జన్యు ఇంజనీరింగ్: ఎంచుకున్న జన్యువును ఒక జీవి నుంచి మరొక జీవిలోకి మార్చడం. మూల కణాలు: అనేక రకాల కణాలుగా మారగల కణాలు. సిలబస్‌లోని వ్యవసాయ ఉపయోగాలు: జీవ ఎరువులు (మొక్కకు పోషణ ఇచ్చే సూక్ష్మజీవులు), జీవ పురుగుమందులు (చీడలను చంపే సూక్ష్మజీవులు), జీవ ఇంధనాలు, కణజాల వర్ధనం (కొన్ని కణాల నుంచి అనేక మొక్కలు), క్లోనింగ్ (జన్యు ప్రతి). పర్యావరణం: చమురు, వ్యర్థాలను శుభ్రం చేసే సూక్ష్మజీవులు.",
+   "from": "new"
+  },
+  {
+   "topic": "II.3: Food bio-technology, Food safety and Food quality standards, Food Laws and Regulations. Recent trends in organic farming and farm mechanization. Safe Drinking Water – Defluoridation and other Techniques [II. Modern Trends in application of knowledge of Science]",
+   "en": "Four boxes. Food safety: FSSAI sets and enforces food standards under the Food Safety and Standards Act. Organic farming: no synthetic fertilisers or pesticides. Farm mechanisation: machines for sowing, harvesting and threshing. Safe drinking water: defluoridation removes excess fluoride; the Nalgonda technique does it with alum and lime.",
+   "te": "నాలుగు పెట్టెలు. ఆహార భద్రత: ఆహార భద్రత, ప్రమాణాల చట్టం కింద FSSAI ఆహార ప్రమాణాలను నిర్ణయించి, అమలు చేస్తుంది. సేంద్రియ సేద్యం: కృత్రిమ ఎరువులు, పురుగుమందులు వాడరు. వ్యవసాయ యాంత్రీకరణ: విత్తడం, కోత, నూర్పిడికి యంత్రాలు. సురక్షిత తాగునీరు: డీఫ్లోరైడేషన్ అదనపు ఫ్లోరైడ్‌ను తొలగిస్తుంది; నల్గొండ పద్ధతిలో పటిక, సున్నం వాడతారు.",
+   "from": "new"
+  },
+  {
+   "topic": "II.4: Microbial infections; Introduction to bacterial, viral, protozoal and fungal infections. Basic knowledge of infections caused by different groups of micro organisms – diarrhoea, dysentery, cholera, tuberculosis, malaria, viral infections like HIV, encephalitis, chikungunya, bird flu – preventive measures during out breaks [II. Modern Trends in application of knowledge of Science]",
+   "en": "Vitamins and what happens without them, in A-B-C-D-K order: A night blindness, B1 beriberi, C scurvy, D rickets, K slow blood clotting. Say it like a rhyme.",
+   "te": "విటమిన్లు, అవి లోపిస్తే వచ్చేవి, A-B-C-D-K వరుసలో: A రేచీకటి, B1 బెరిబెరి, C స్కర్వీ, D రికెట్స్, K రక్తం గడ్డకట్టడం ఆలస్యం. పద్యంలా చెప్పుకోండి.",
+   "from": "tgpsc-group-2#6"
+  },
+  {
+   "topic": "II.5: Vaccines: Introduction to immunity, Fundamental concepts in vaccination and traditional methods of vaccine production (production of DPT and Rabies vaccine), Production of modern vaccines (production of Hepatitis Vaccine) [II. Modern Trends in application of knowledge of Science]",
+   "en": "Immunity is innate (you are born with it) or acquired (after an infection or a vaccine). A vaccine shows the body a harmless form of the germ, so it makes antibodies and memory cells. Traditional vaccines use killed or weakened germs or their toxoids (DPT = diphtheria, pertussis, tetanus). Modern recombinant vaccines: yeast is given a gene to make the antigen (hepatitis B).",
+   "te": "రోగనిరోధకత సహజం (పుట్టుకతో వచ్చేది) లేదా ఆర్జితం (వ్యాధి లేదా టీకా తర్వాత వచ్చేది). టీకా శరీరానికి క్రిమి హానిలేని రూపాన్ని చూపుతుంది; దాంతో శరీరం యాంటీబాడీలు, జ్ఞాపక కణాలు తయారు చేస్తుంది. సంప్రదాయ టీకాలు: చంపిన లేదా బలహీనపరచిన క్రిములు, లేదా వాటి టాక్సాయిడ్లు (DPT = డిఫ్తీరియా, కోరింత దగ్గు, ధనుర్వాతం). ఆధునిక రీకాంబినెంట్ టీకాలు: యాంటిజెన్ తయారీకి ఈస్ట్‌కు ఒక జన్యువు ఇస్తారు (హెపటైటిస్ బి).",
+   "from": "new"
+  },
+  {
+   "topic": "III.1: Data Analysis – Analytical Interpretation of statistical Data, Study of Graphs and Charts – Bar graphs, Line graphs and Pie-charts and drawing conclusions [III. Data Interpretation and Problem Solving]",
+   "en": "Learn these by heart and every table gets faster: 1/2 = 50%, 1/3 = 33.3%, 1/4 = 25%, 1/5 = 20%, 1/6 = 16.7%, 1/8 = 12.5%. Read the question first, then the table.",
+   "te": "ఇవి కంఠస్థం చేస్తే ప్రతి పట్టిక వేగంగా అవుతుంది: 1/2 = 50%, 1/3 = 33.3%, 1/4 = 25%, 1/5 = 20%, 1/6 = 16.7%, 1/8 = 12.5%. ముందు ప్రశ్న చదవండి, తర్వాత పట్టిక.",
+   "from": "tgpsc-group-2#20"
+  },
+  {
+   "topic": "III.2: Problems based on Tabular and Diagrammatical Data – Problems based on Probability Logical Reasoning, Analytical and Mental ability [III. Data Interpretation and Problem Solving]",
+   "en": "Probability = favourable outcomes ÷ all outcomes, always between 0 and 1. P(not A) = 1 − P(A). One die has 6 outcomes; two dice have 36, and a sum of 7 comes in 6 ways, so 1/6. A pack has 52 cards: 4 suits of 13, 26 red, 26 black, 12 face cards, 4 aces. 'At least one' = 1 − P(none).",
+   "te": "సంభావ్యత = అనుకూల ఫలితాలు ÷ మొత్తం ఫలితాలు; ఎప్పుడూ 0, 1 మధ్య ఉంటుంది. P(A కాదు) = 1 − P(A). ఒక పాచికకు 6 ఫలితాలు; రెండు పాచికలకు 36; మొత్తం 7 రావడానికి 6 మార్గాలు, కాబట్టి 1/6. పేకలో 52 ముక్కలు: 13 చొప్పున 4 రకాలు, 26 ఎరుపు, 26 నలుపు, 12 బొమ్మ ముక్కలు, 4 ఆసులు. 'కనీసం ఒకటి' = 1 − P(ఏదీ కాదు).",
+   "from": "ssc-cgl#72"
+  },
+  {
+   "topic": "III.3: Quantitative Aptitude – Number Sequences, Series, Averages, Number Systems, Ratio and Proportion, Profit and Loss [III. Data Interpretation and Problem Solving]",
+   "en": "Write every change as a multiplying fraction: +25% is × 5/4, −20% is × 4/5, 10% compound for 2 years is × (11/10)². Interest paid half-yearly: use half the rate for twice the number of periods. Money doubles at compound interest in about 72 ÷ rate years. New average after adding one item = old average + (new item − old average) ÷ new count.",
+   "te": "ప్రతి మార్పును గుణించే భిన్నంగా రాయండి: +25% అంటే × 5/4, −20% అంటే × 4/5, 10% చక్రవడ్డీ 2 ఏళ్లకు × (11/10)². అర్ధ సంవత్సరానికి వడ్డీ కడితే: రేటులో సగం, కాలావధులు రెట్టింపు. చక్రవడ్డీలో డబ్బు సుమారు 72 ÷ రేటు ఏళ్లలో రెట్టింపవుతుంది. ఒక అంశం కలిపాక కొత్త సగటు = పాత సగటు + (కొత్త అంశం − పాత సగటు) ÷ కొత్త సంఖ్య.",
+   "from": "ssc-cgl#64"
+  },
+  {
+   "topic": "III.4: Time and Work, Speed – Time – Distance, Simple Interest, Analytical and Critical reasoning [III. Data Interpretation and Problem Solving]",
+   "en": "Choose a base number that removes fractions: cost price = 100 for profit and discount; total work = LCM of the days; distance = LCM of the speeds. Example: cost 100, marked 150, discount 20%, so it sells at 120 and the profit is 20%. Two people who start together cover distances in the ratio of their speeds. Wages are shared in the ratio of work done.",
+   "te": "భిన్నాలు రాకుండా చేసే ఆధార సంఖ్యను ఎంచుకోండి: లాభం, డిస్కౌంట్‌కు కొన్న ధర = 100; మొత్తం పని = రోజుల క.సా.గు; దూరం = వేగాల క.సా.గు. ఉదాహరణ: కొన్న ధర 100, ప్రకటిత ధర 150, డిస్కౌంట్ 20%; అమ్మిన ధర 120, లాభం 20%. ఒకేసారి బయలుదేరిన ఇద్దరు తమ వేగాల నిష్పత్తిలో దూరాలు ప్రయాణిస్తారు. కూలీని చేసిన పని నిష్పత్తిలో పంచుతారు.",
+   "from": "ssc-cgl#65"
+  },
+  {
+   "topic": "III.5: Decision Making and Problem Solving: A duly structured situation will be presented to the candidates and they will be asked to analyze and suggest their own solution to the problem arising out of situations [III. Data Interpretation and Problem Solving]",
+   "en": "Answer in five steps: state the problem in one line; list the people affected and what each wants; list the options; weigh each option against law, fairness, cost and time; choose one and say how you would carry it out and check the result. Do not pick an extreme option, and show that you heard every side.",
+   "te": "ఐదు దశల్లో జవాబు రాయండి: సమస్యను ఒక వాక్యంలో చెప్పండి; ప్రభావితులయ్యే వారిని, ఒక్కొక్కరు కోరేదాన్ని రాయండి; ఎంపికలను రాయండి; ప్రతి ఎంపికను చట్టం, న్యాయం, ఖర్చు, సమయంతో తూచండి; ఒకదాన్ని ఎంచుకుని, దాన్ని ఎలా అమలు చేస్తారో, ఫలితాన్ని ఎలా సరిచూస్తారో చెప్పండి. తీవ్రమైన ఎంపిక చేయవద్దు; ప్రతి పక్షాన్ని విన్నారని చూపండి.",
+   "from": "new"
+  },
+  {
+   "topic": "I.1 (part 1 of 3): Historical Background: Telangana as a distinctive cultural unit in Hyderabad Princely State, its geographical, cultural, socio, political and economic features – People of Telangana – castes, tribes, religion, arts, crafts, languages, dialects, fairs, festivals and important places in Telangana [I. The idea of Telangana (1948-1970)]",
+   "en": "Hyderabad State had 16 districts in three language regions: 8 Telugu districts (Telangana), 5 Marathi (Marathwada), 3 Kannada. Remember 8 + 5 + 3. Then list what made Telangana its own unit: dialect, festivals, jataras, food.",
+   "te": "హైదరాబాద్ రాజ్యంలో మూడు భాషా ప్రాంతాల్లో 16 జిల్లాలు ఉండేవి: 8 తెలుగు జిల్లాలు (తెలంగాణ), 5 మరాఠీ (మరాఠ్వాడా), 3 కన్నడ. 8 + 5 + 3 అని గుర్తుంచుకోండి. తర్వాత తెలంగాణను ప్రత్యేకం చేసినవి రాయండి: మాండలికం, పండుగలు, జాతరలు, ఆహారం.",
+   "from": "tgpsc-group-2#81"
+  },
+  {
+   "topic": "I.1 (part 2 of 3): Administration in Hyderabad Princely State and Administrative Reforms of Salar Jung and Origins of the issue of Mulkis-Non-Mulkis; Employment and Civil Services Rules under Mir Osman Ali Khan, VII Nizam’s Farman of 1919 and Definition of Mulki – Establishment of Nizam’s Subjects League known as the Mulki League 1935 and its Significance [I. The idea of Telangana (1948-1970)]",
+   "en": "Mulki means a local. Farman of 1919: the Nizam said a mulki is one born in the state or living there for 15 years, and kept government jobs for mulkis. Mulki League: 1935. The official syllabus itself names these two years.",
+   "te": "ముల్కీ అంటే స్థానికుడు. 1919 ఫర్మానా: రాజ్యంలో పుట్టినవాడు లేదా 15 ఏళ్లు నివసించినవాడు ముల్కీ అని నిజాం ప్రకటించి, ప్రభుత్వ ఉద్యోగాలు ముల్కీలకే అన్నాడు. ముల్కీ లీగ్: 1935. ఈ రెండు సంవత్సరాలనూ అధికారిక సిలబస్సే పేర్కొంటుంది.",
+   "from": "tgpsc-group-2#82"
+  },
+  {
+   "topic": "I.1 (part 3 of 3): Merger of Hyderabad State into Indian Union in 1948; Employment Policies under Military Rule and Vellodi, 1948-1952; Violation of Mulki-Rules and Its Implications [I. The idea of Telangana (1948-1970)]",
+   "en": "17 September 1948: Hyderabad joins India. First a Military Governor, J.N. Chaudhuri, until December 1949; then M.K. Vellodi's civil government until March 1952. Officers brought from outside took jobs meant for locals: that is the 'violation of Mulki rules'.",
+   "te": "1948 సెప్టెంబర్ 17: హైదరాబాద్ భారత్‌లో కలిసింది. ముందు సైనిక గవర్నర్ జె.ఎన్. చౌదరి, 1949 డిసెంబర్ వరకు; తర్వాత 1952 మార్చి వరకు ఎం.కె. వెల్లోడి పౌర ప్రభుత్వం. బయటి నుంచి తెచ్చిన అధికారులు స్థానికుల ఉద్యోగాలు తీసుకున్నారు: అదే 'ముల్కీ నిబంధనల ఉల్లంఘన'.",
+   "from": "tgpsc-group-2#83"
+  },
+  {
+   "topic": "I.2 (part 1 of 2): Hyderabad State in Independent India – Formation of Popular Ministry under Burgula Ramakrishna Rao and 1952 Mulki-Agitation; Demand for Employment of Local people and City College Incident – Its importance [I. The idea of Telangana (1948-1970)]",
+   "en": "1952 holds three things: the first general election, Burgula Ramakrishna Rao as the first elected Chief Minister, and the Mulki agitation ('Non-Mulki go back') with police firing near City College, Hyderabad, in September. Justice Jagan Mohan Reddy inquired into the firing.",
+   "te": "1952లో మూడు విషయాలు: తొలి సాధారణ ఎన్నికలు, తొలి ఎన్నికైన ముఖ్యమంత్రిగా బూర్గుల రామకృష్ణారావు, ముల్కీ ఉద్యమం ('నాన్-ముల్కీ గో బ్యాక్'), దానిలో సెప్టెంబర్‌లో హైదరాబాద్ సిటీ కాలేజీ దగ్గర జరిగిన పోలీసు కాల్పులు. కాల్పులపై జస్టిస్ జగన్మోహన్ రెడ్డి విచారణ జరిపారు.",
+   "from": "tgpsc-group-2#84"
+  },
+  {
+   "topic": "I.2 (part 2 of 2): Justice Jagan Mohan Reddy Committee Report, 1953 – Initial debates and demand for Telangana State – Reasons for the Formation of States Reorganization Commission (SRC) under Fazal Ali in 1953 – Main Provisions and Recommendations of SRC – Dr. B. R. Ambedkar’s views on SRC and smaller states [I. The idea of Telangana (1948-1970)]",
+   "en": "The Commission, set up in 1953, had three members: Fazal Ali (chairman), H.N. Kunzru, K.M. Panikkar. Its 1955 report said: keep Telangana as a separate state for now; merge later only if two-thirds of its Assembly agree. Ambedkar wrote 'Thoughts on Linguistic States' in 1955.",
+   "te": "1953లో ఏర్పడిన కమిషన్‌లో ముగ్గురు సభ్యులు: ఫజల్ అలీ (అధ్యక్షుడు), హెచ్.ఎన్. కుంజ్రూ, కె.ఎం. పణిక్కర్. 1955 నివేదిక: ప్రస్తుతానికి తెలంగాణను ప్రత్యేక రాష్ట్రంగా ఉంచాలి; శాసనసభలో మూడింట రెండొంతులు అంగీకరిస్తేనే తర్వాత విలీనం. అంబేద్కర్ 1955లో 'థాట్స్ ఆన్ లింగ్విస్టిక్ స్టేట్స్' రాశారు.",
+   "from": "tgpsc-group-2#85"
+  },
+  {
+   "topic": "I.3 (part 1 of 2): Formation of Andhra Pradesh, 1956: Gentlemen’s Agreement – its Provisions and Recommendations; Telangana Regional Committee, Composition and Functions – Violation of Safeguards – Migration from Coastal Andhra Region and its Consequences [I. The idea of Telangana (1948-1970)]",
+   "en": "Two dates, about eight months apart: Gentlemen's Agreement, 20 February 1956, signed in Delhi by leaders of both regions; Andhra Pradesh formed, 1 November 1956, with Neelam Sanjiva Reddy as first Chief Minister. The Telangana Regional Committee was to guard the safeguards.",
+   "te": "సుమారు ఎనిమిది నెలల తేడాతో రెండు తేదీలు: పెద్దమనుషుల ఒప్పందం, 1956 ఫిబ్రవరి 20, రెండు ప్రాంతాల నాయకులు ఢిల్లీలో సంతకం చేశారు; ఆంధ్రప్రదేశ్ ఏర్పాటు, 1956 నవంబర్ 1, తొలి ముఖ్యమంత్రి నీలం సంజీవరెడ్డి. రక్షణలను కాపాడే బాధ్యత తెలంగాణ ప్రాంతీయ కమిటీది.",
+   "from": "tgpsc-group-2#86"
+  },
+  {
+   "topic": "I.3 (part 2 of 2): Post-1970 Development Scenario in Telangana – Agriculture, Irrigation, Power, Education, Employment, Medical and Health etc. [I. The idea of Telangana (1948-1970)]",
+   "en": "Use three headings in every answer here: jobs, funds, water. Jobs: posts meant for locals went to others. Funds: Telangana's surplus revenue was the dispute. Water: who gained from the canals. Then add the official phrase: post-1970 development in agriculture, irrigation, power, education, employment, health.",
+   "te": "ఇక్కడ ప్రతి జవాబులో మూడు శీర్షికలు వాడండి: ఉద్యోగాలు, నిధులు, నీళ్లు. ఉద్యోగాలు: స్థానికుల పోస్టులు ఇతరులకు పోయాయి. నిధులు: తెలంగాణ మిగులు ఆదాయంపై వివాదం. నీళ్లు: కాలువల వల్ల ఎవరు లాభపడ్డారు. తర్వాత అధికారిక వాక్యం చేర్చండి: 1970 తర్వాత వ్యవసాయం, నీటిపారుదల, విద్యుత్, విద్య, ఉపాధి, ఆరోగ్య రంగాల్లో అభివృద్ధి.",
+   "from": "tgpsc-group-2#87"
+  },
+  {
+   "topic": "I.4: Violation of Employment and Service Rules: Origins of Telangana Agitation – Protest in Kothagudem and other places, Fast unto Death by Ravindranath; 1969 Agitation for Separate Telangana. Role of Intellectuals, Students, Employees in Jai Telangana Movement [I. The idea of Telangana (1948-1970)]",
+   "en": "It began over jobs for locals at the Kothagudem thermal power station. In January 1969 a student, Ravindranath, went on fast at Khammam. Students of Osmania University and the NGOs (employees) spread it across Telangana. Hundreds died in police firing; 369 is the number most often cited.",
+   "te": "ఇది కొత్తగూడెం థర్మల్ విద్యుత్ కేంద్రంలో స్థానికుల ఉద్యోగాలపై మొదలైంది. 1969 జనవరిలో రవీంద్రనాథ్ అనే విద్యార్థి ఖమ్మంలో నిరాహార దీక్ష చేశాడు. ఉస్మానియా విద్యార్థులు, ఎన్జీవోలు (ఉద్యోగులు) దీన్ని తెలంగాణ అంతటా వ్యాపింపజేశారు. పోలీసు కాల్పుల్లో వందల మంది మరణించారు; ఎక్కువగా చెప్పే సంఖ్య 369.",
+   "from": "tgpsc-group-2#88"
+  },
+  {
+   "topic": "I.5: Formation of Telangana Praja Samithi and Course of Movement – the Spread of Telangana Movement – Major Events, Leaders and Personalities – All Party Accord – G.O. 36 – Suppression of Telangana Movement and its Consequences – The Eight Point and Five-Point Formulas – Implications [I. The idea of Telangana (1948-1970)]",
+   "en": "1969 in order: All Party Accord, 19 January; G.O. 36 to send non-locals back; Eight-Point Formula from Prime Minister Indira Gandhi. Telangana Praja Samithi under Marri Chenna Reddy won 10 of Telangana's 14 Lok Sabha seats in 1971, then merged with Congress. Five-Point Formula: 1972.",
+   "te": "1969 వరుసగా: అఖిలపక్ష ఒప్పందం, జనవరి 19; స్థానికేతరులను వెనక్కి పంపే జీవో 36; ప్రధాని ఇందిరాగాంధీ ఎనిమిది సూత్రాల పథకం. మర్రి చెన్నారెడ్డి నాయకత్వంలోని తెలంగాణ ప్రజా సమితి 1971లో తెలంగాణలోని 14 లోక్‌సభ స్థానాల్లో 10 గెలిచి, తర్వాత కాంగ్రెస్‌లో విలీనమైంది. ఐదు సూత్రాల పథకం: 1972.",
+   "from": "tgpsc-group-2#89"
+  },
+  {
+   "topic": "II.1: Court Judgements on Mulki Rules – Jai Andhra Movement and its Consequences – Six Point Formula 1973, and its Provisions; Article 371-D, Presidential Order, 1975 – Officers (Jayabharat Reddy) Committee Report – G.O. 610 (1985); its Provisions and Violations – Reaction and Representations of Telangana Employees [II. Mobilizational Phase (1971-1990)]",
+   "en": "A chain of cause and effect: October 1972, the Supreme Court upholds the Mulki rules; the Andhra region rises in the Jai Andhra movement; on 21 September 1973 the Six-Point Formula ends the Mulki rules and the Regional Committee.",
+   "te": "కారణం, ఫలితాల గొలుసు: 1972 అక్టోబర్, సుప్రీంకోర్టు ముల్కీ నిబంధనలను సమర్థించింది; ఆంధ్ర ప్రాంతంలో జై ఆంధ్ర ఉద్యమం లేచింది; 1973 సెప్టెంబర్ 21న ఆరు సూత్రాల పథకంతో ముల్కీ నిబంధనలు, ప్రాంతీయ కమిటీ రద్దయ్యాయి.",
+   "from": "tgpsc-group-2#90"
+  },
+  {
+   "topic": "II.2: Rise and Spread of Naxalite Movement, causes and consequences – Anti-Landlord Struggles in Jagityala-Siricilla, North Telangana; Rytu-Cooli Sanghams; Alienation of Tribal Lands and Adivasi Resistance – Jal, Jungle, and Zamin [II. Mobilizational Phase (1971-1990)]",
+   "en": "One date fixes this point: the Jagityal Jaitra Yatra, a great peasant march, on 7 September 1978. Soon after, Jagityal and Sircilla were declared disturbed areas. Rytu-Cooli Sanghams organised farm workers against doras and vetti.",
+   "te": "ఒక్క తేదీతో ఈ అంశం గుర్తుంటుంది: జగిత్యాల జైత్రయాత్ర, గొప్ప రైతాంగ యాత్ర, 1978 సెప్టెంబర్ 7. కొద్ది కాలానికే జగిత్యాల, సిరిసిల్లను కల్లోలిత ప్రాంతాలుగా ప్రకటించారు. రైతు-కూలీ సంఘాలు దొరలకు, వెట్టికి వ్యతిరేకంగా వ్యవసాయ కూలీలను సంఘటితం చేశాయి.",
+   "from": "tgpsc-group-2#92"
+  },
+  {
+   "topic": "II.3 (part 1 of 2): Rise of Regional Parties in 1980’s and Changes in the Political, Socio-Economic and Cultural fabric of Telangana – Notion of Telugu Jathi and suppression of Telangana identity – Expansion of new economy in Hyderabad and other parts of Telangana; Real Estate, Contracts, Finance Companies; Film, Media and Entertainment Industry; Corporate Education and Hospitals etc. [II. Mobilizational Phase (1971-1990)]",
+   "en": "No dates here. Walk through Hyderabad in your mind and pass five businesses in a row: real estate, contracts, finance companies, film and media, corporate colleges and hospitals. For each, ask the syllabus question: who owned it, and what did that do to culture and politics?",
+   "te": "ఇక్కడ తేదీలు లేవు. మనసులో హైదరాబాద్‌లో నడుస్తూ వరుసగా ఐదు వ్యాపారాలు దాటండి: రియల్ ఎస్టేట్; కాంట్రాక్టులు; ఫైనాన్స్ కంపెనీలు; సినిమా-మీడియా; కార్పొరేట్ కాలేజీలు-ఆసుపత్రులు. ప్రతిదానికి సిలబస్ ప్రశ్న అడగండి: యజమానులు ఎవరు, అది సంస్కృతి, రాజకీయాలపై ఏ ప్రభావం చూపింది?",
+   "from": "tgpsc-group-2#95"
+  },
+  {
+   "topic": "II.3 (part 2 of 2): Dominant Culture and its implications for Telangana self respect, Dialect, Language and Culture [II. Mobilizational Phase (1971-1990)]",
+   "en": "Telugu Desam Party: founded by N.T. Rama Rao on 29 March 1982 and in power from January 1983 on the call of Telugu self-respect. The syllabus asks how one 'Telugu Jathi' idea pressed down Telangana's own identity. The 2024 Paper IV had a few questions on the TDP years, so prepare this point.",
+   "te": "తెలుగుదేశం పార్టీ: 1982 మార్చి 29న ఎన్.టి. రామారావు స్థాపించారు, తెలుగువారి ఆత్మగౌరవం నినాదంతో 1983 జనవరిలో అధికారంలోకి వచ్చింది. ఒకే 'తెలుగు జాతి' భావన తెలంగాణ సొంత అస్తిత్వాన్ని ఎలా అణచిందో సిలబస్ అడుగుతుంది. 2024 పేపర్ IVలో టీడీపీ కాలంపై కొన్ని ప్రశ్నలు వచ్చాయి, కాబట్టి ఈ అంశం సిద్ధం చేసుకోండి.",
+   "from": "tgpsc-group-2#94"
+  },
+  {
+   "topic": "II.4: Liberalization and Privatisation Policies in 1990’s and their consequences – Emergence of regional disparities and imbalances in political power, administration, education, employment – Madiga Dandora and Tudum Debba movement – Agrarian crisis and decline of Handicrafts in Telangana and its impact on Telangana Society and economy [II. Mobilizational Phase (1971-1990)]",
+   "en": "1991: economic reforms begin. 1994: Madiga Reservation Porata Samithi (the 'Madiga Dandora') is founded by Manda Krishna Madiga at Edumudi, for sub-classification of SC reservations. Tudum Debba is the adivasi rights movement of the same decade. Farm crisis and the fall of handicrafts belong here.",
+   "te": "1991: ఆర్థిక సంస్కరణలు మొదలు. 1994: ఎస్సీ రిజర్వేషన్ల వర్గీకరణ కోసం మంద కృష్ణ మాదిగ ఈదుముడిలో మాదిగ రిజర్వేషన్ పోరాట సమితి ('మాదిగ దండోరా') స్థాపించారు. తుడుం దెబ్బ అదే దశాబ్దపు ఆదివాసీ హక్కుల ఉద్యమం. వ్యవసాయ సంక్షోభం, హస్తకళల క్షీణత ఇక్కడే వస్తాయి.",
+   "from": "tgpsc-group-2#96"
+  },
+  {
+   "topic": "II.5: Quest for Telangana identity – intellectual discussions and debates – political and ideological efforts – Growth of popular unrest against regional disparities, discrimination and under development of Telangana [II. Mobilizational Phase (1971-1990)]",
+   "en": "This point is the bridge from the 1990s to 2001. Carry one question: whose language, whose history, whose jobs? Name three voices from your book: a thinker (Prof. Jayashankar), a singer (Gaddar), a poet (Kaloji).",
+   "te": "ఈ అంశం 1990ల నుంచి 2001కి వంతెన. ఒక ప్రశ్న గుర్తుంచుకోండి: ఎవరి భాష, ఎవరి చరిత్ర, ఎవరి ఉద్యోగాలు? మీ పుస్తకం నుంచి మూడు గొంతులు చెప్పండి: ఒక ఆలోచనాపరుడు (ప్రొ. జయశంకర్), ఒక గాయకుడు (గద్దర్), ఒక కవి (కాళోజీ).",
+   "from": "tgpsc-group-2#97"
+  },
+  {
+   "topic": "III.1 (part 1 of 2): Public awakening and Intellectual reaction against discrimination – formation of Civil society organisation, Articulation of separate Telangana Identity [III. Towards Formation of Telangana State (1991-2014)]",
+   "en": "Two anchors for the late 1990s: the Bhuvanagiri meeting of March 1997 and the Warangal Declaration of December 1997. Write the syllabus's own list in its order, Information Trust, Aikya Vedika, Bhuvanagiri Sabha, and add each year from your book.",
+   "te": "1990ల చివరికి రెండు గుర్తులు: 1997 మార్చి భువనగిరి సభ, 1997 డిసెంబర్ వరంగల్ డిక్లరేషన్. సిలబస్‌లోని జాబితాను అదే వరుసలో రాయండి, ఇన్ఫర్మేషన్ ట్రస్ట్, ఐక్య వేదిక, భువనగిరి సభ, ప్రతిదాని సంవత్సరం మీ పుస్తకం నుంచి చేర్చండి.",
+   "from": "tgpsc-group-2#98"
+  },
+  {
+   "topic": "III.1 (part 2 of 2): Initial organisations raised the issues of separate Telangana; Telangana Information Trust – Telangana Aikya Vedika, Bhuvanagiri Sabha – Telangana Jana Sabha, Telangana Maha Sabha – Warangal Declaration – Telangana Vidyavanthula Vedika; etc., Efforts of Telangana Congress & BJP in highlighting the issue [III. Towards Formation of Telangana State (1991-2014)]",
+   "en": "Four names in the syllabus's order: Jana Sabha, Maha Sabha, Warangal Declaration, Vidyavanthula Vedika. Make a 3-column table for them: who led it, what it asked, what it did. Students of Osmania and Kakatiya universities are the fifth row.",
+   "te": "సిలబస్ వరుసలో నాలుగు పేర్లు: జనసభ, మహాసభ, వరంగల్ డిక్లరేషన్, విద్యావంతుల వేదిక. వాటికి 3 నిలువు వరుసల పట్టిక చేయండి: నాయకత్వం ఎవరిది, ఏం కోరింది, ఏం చేసింది. ఉస్మానియా, కాకతీయ విశ్వవిద్యాలయాల విద్యార్థులు ఐదో వరుస.",
+   "from": "tgpsc-group-2#99"
+  },
+  {
+   "topic": "III.2: Establishment of Telangana Rashtra Samithi in 2001, Political Realignment and Electoral Alliances in 2004 and later Phase of Telangana Movement – TRS in UPA – Girglani Committee – Telangana Employees Joint Action Committee – Pranab Mukherjee Committee – 2009-Elections – Alliances – Telangana in Election Manifestos – The agitation against Hyderabad as Free-zone – and Demand for separate Statehood – Fast-Unto-Death by K. Chandra Shekar Rao – Formation of Political Joint Action Committee (2009) [III. Towards Formation of Telangana State (1991-2014)]",
+   "en": "TRS was founded by K. Chandrashekar Rao on 27 April 2001. In 2004 it allied with Congress and joined the UPA government. Girglani Commission looked at G.O. 610 violations. Pranab Mukherjee Committee (UPA sub-committee, 2004–05) was to find agreement among parties. TRS became BRS in 2022.",
+   "te": "టీఆర్ఎస్‌ను కె. చంద్రశేఖర్ రావు 2001 ఏప్రిల్ 27న స్థాపించారు. 2004లో కాంగ్రెస్‌తో పొత్తు పెట్టుకుని యూపీఏ ప్రభుత్వంలో చేరింది. గిర్‌గ్లానీ కమిషన్ జీవో 610 ఉల్లంఘనలను పరిశీలించింది. ప్రణబ్ ముఖర్జీ కమిటీ (యూపీఏ ఉపసంఘం, 2004–05) పార్టీల మధ్య ఏకాభిప్రాయం కోసం. టీఆర్ఎస్ 2022లో బీఆర్ఎస్ అయింది.",
+   "from": "tgpsc-group-2#100"
+  },
+  {
+   "topic": "III.3: Role of Political Parties – TRS, Congress, B.J.P., Left parties, T.D.P., M.I.M and other political parties such as Telangana Praja Front, Telangana United Front etc., Dalit-Bahujan Sanghams and Grass roots Movement organisations – Other Joint Action Committees and popular protests – Suicides for the cause of Telangana [III. Towards Formation of Telangana State (1991-2014)]",
+   "en": "Make a table: party, stand, key year. Two rows to start: BJP, 'one vote, two states' resolution at Kakinada, 1997; TDP, letter backing Telangana, 2008. Fill Congress, Left, MIM and the fronts from your book. Put Srikantachari's death in December 2009 under 'suicides for Telangana'.",
+   "te": "ఒక పట్టిక చేయండి: పార్టీ, వైఖరి, ముఖ్య సంవత్సరం. మొదలుపెట్టడానికి రెండు వరుసలు: బీజేపీ, 'ఒక ఓటు, రెండు రాష్ట్రాలు' కాకినాడ తీర్మానం, 1997; టీడీపీ, తెలంగాణకు మద్దతు లేఖ, 2008. కాంగ్రెస్, వామపక్షాలు, ఎంఐఎం, ఫ్రంట్‌లను మీ పుస్తకం నుంచి నింపండి. 2009 డిసెంబర్‌లో శ్రీకాంతాచారి మరణాన్ని 'తెలంగాణ కోసం ఆత్మబలిదానాలు' కింద రాయండి.",
+   "from": "tgpsc-group-2#102"
+  },
+  {
+   "topic": "III.4: Cultural Revivalism in Telangana, other symbolic expressions in Telangana Movement – Literary forms – performing arts and other cultural expressions – writers, poets, singers, intellectuals, Artists, Journalists, Students, Employees, Advocates, Doctors, NRIs, women, Civil society groups, organised and unorganised sectors, castes, communities and other social groups in transforming the agitation into a mass movement – Intensification of Movement, Forms of Protest and Major events: Sakalajanula Samme, Non-Cooperation Movement; Million March, etc. [III. Towards Formation of Telangana State (1991-2014)]",
+   "en": "Dhoom-Dham programmes, from 2002, carried the movement to villages through song and dance. Voices to name: Gaddar, Goreti Venkanna, Rasamayi Balakishan, Vimalakka, and Andesri, whose 'Jaya Jaya He Telangana' is the state song. Bathukamma and Bonalu became signs of protest.",
+   "te": "2002 నుంచి ధూం-ధాం కార్యక్రమాలు పాట, ఆటతో ఉద్యమాన్ని పల్లెలకు తీసుకెళ్లాయి. చెప్పాల్సిన గొంతులు: గద్దర్, గోరేటి వెంకన్న, రసమయి బాలకిషన్, విమలక్క, అందెశ్రీ, ఆయన 'జయ జయహే తెలంగాణ' రాష్ట్ర గీతం. బతుకమ్మ, బోనాలు నిరసనకు గుర్తులయ్యాయి.",
+   "from": "tgpsc-group-2#103"
+  },
+  {
+   "topic": "III.5: Parliamentary Process; UPA Government’s stand on Telangana – All-Party Meeting – Anthony Committee – Statements on Telangana by Central Home Minister – Sri Krishna Committee Report and its Recommendations, AP Assembly and Parliamentary proceedings on Telangana, Declaration of Telangana State in Parliament, Andhra Pradesh State Reorganization Act, 2014 – Elections and victory of Telangana Rashtra Samithi and the first Government of Telangana State [III. Towards Formation of Telangana State (1991-2014)]",
+   "en": "Srikrishna Committee: set up in February 2010, report given on 30 December 2010, with six options. All-party meeting: 28 December 2012. Congress Working Committee resolution for Telangana: 30 July 2013. Antony Committee, 2013: to hear the concerns of the other regions.",
+   "te": "శ్రీకృష్ణ కమిటీ: 2010 ఫిబ్రవరిలో ఏర్పాటు, 2010 డిసెంబర్ 30న నివేదిక, ఆరు ప్రత్యామ్నాయాలతో. అఖిలపక్ష సమావేశం: 2012 డిసెంబర్ 28. తెలంగాణకు కాంగ్రెస్ వర్కింగ్ కమిటీ తీర్మానం: 2013 జూలై 30. ఆంటోనీ కమిటీ, 2013: ఇతర ప్రాంతాల ఆందోళనలు వినడానికి.",
+   "from": "tgpsc-group-2#105"
+  }
+ ]
+}

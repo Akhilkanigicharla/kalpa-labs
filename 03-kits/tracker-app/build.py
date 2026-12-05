@@ -124,7 +124,11 @@ def from_json(e):
     secs = [(p["name"], s) for p in e["papers"] for s in p["sections"]]
     names = [s["name"] for _, s in secs]
     subjects = [{"en": s["name"] if names.count(s["name"]) == 1 else f"{s['name']} · {p}", "te": ""} for p, s in secs]
-    topics = [{"sub": i, "en": t, "te": ""} for i, (_, s) in enumerate(secs) for t in s["topics"]]
+    te = e.get("topics_te") or {}                                 # optional Telugu topic text, keyed by the English line
+    lost = set(te) - {t for _, s in secs for t in s["topics"]}
+    if lost:
+        raise SystemExit(f"{e['id']}: topics_te for lines that do not exist: {sorted(lost)[:3]}")
+    topics = [{"sub": i, "en": t, "te": str(te.get(t, ""))} for i, (_, s) in enumerate(secs) for t in s["topics"]]
     return subjects, topics
 
 

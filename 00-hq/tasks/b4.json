@@ -297,7 +297,7 @@
  {
   "priority": "P2",
   "context_chars": 8000,
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-11-28T01:30:00Z",
   "id": "K194",
   "owner": "Lifeboat",
@@ -309,9 +309,9 @@
    "04-extensions/src/lib/importers.ts"
   ],
   "output": "00-hq/knowledge/K194.md",
-  "updated": "2026-12-05T09:08:14Z",
-  "tries": 2,
-  "vigil_notes": "FIX: incomplete, 3 of 4 required items. Write all 4, numbered 1 to 4."
+  "updated": "2026-12-05T09:44:37Z",
+  "tries": 3,
+  "vigil_notes": "FIX: incomplete, 0 of 4 required items. Write all 4, numbered 1 to 4."
  },
  {
   "priority": "P2",
@@ -345,9 +345,9 @@
    "00-hq/tools/eng_check.py"
   ],
   "output": "00-hq/knowledge/K197.md",
-  "updated": "2026-12-05T09:09:34Z",
-  "tries": 1,
-  "vigil_notes": "FIX: incomplete, 0 of 3 required items. Write all 3, numbered 1 to 3."
+  "updated": "2026-12-05T09:46:36Z",
+  "tries": 2,
+  "vigil_notes": "FIX:\n- Drop invented “read 2024‑06‑01” dates; never invent dates.\n- Drop invented limits (300 deploys/month, 100 GB bandwidth, 200 headers per page) or mark UNVERIFIED.\n- Mark Cloudflare Pages claims UNVERIFIED; not present in repo files.\n- Remove external blog/community “second sources”; not in repo files.\n- Keep only repo-verified facts: Netlify [[headers]] in netlify.toml or public/_headers; GitHub Pages supports only <meta http-equiv>, no real HTTP headers."
  },
  {
   "id": "K209",

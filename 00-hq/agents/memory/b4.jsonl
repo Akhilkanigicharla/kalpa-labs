@@ -23,3 +23,5 @@
 {"at": "2026-12-05T09:01Z", "task": "K194", "lesson": "Vigil asked: incomplete, 3 of 4 required items. Write all 4, numbered 1 to 4."}
 {"at": "2026-12-05T09:08Z", "task": "K194", "lesson": "Vigil asked: incomplete, 3 of 4 required items. Write all 4, numbered 1 to 4."}
 {"at": "2026-12-05T09:09Z", "task": "K197", "lesson": "Vigil asked: incomplete, 0 of 3 required items. Write all 3, numbered 1 to 3."}
+{"at": "2026-12-05T09:44Z", "task": "K194", "lesson": "Vigil asked: incomplete, 0 of 4 required items. Write all 4, numbered 1 to 4."}
+{"at": "2026-12-05T09:46Z", "task": "K197", "lesson": "Vigil asked: Drop invented “read 2024‑06‑01” dates; never invent dates.; Drop invented limits (300 deploys/month, 100 GB bandwidth, 200 headers per page) or mark UNVERIFIED.; Mark Cloudflare Pages claims UNVERIFIED; not present in repo files.; Remove external blog/community “second sources”; not in repo files.; Keep only repo-verified facts: Netlify [[headers]] in netlify.toml or public/_headers; "}

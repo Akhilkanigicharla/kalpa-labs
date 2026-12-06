@@ -1166,7 +1166,7 @@ def test_group3_and_ssc_cgl_carry_the_exam_guide_links_and_notes(site, browser):
     """Content pass, 5 Dec 2026: Group 3 is at the Group 2 standard; SSC CGL has its guide, links and a note on every portion."""
     out, url = site
     g3 = json.loads((out / "tgpsc-group-3" / "kit.json").read_text(encoding="utf-8")); cgl = json.loads((out / "ssc-cgl" / "kit.json").read_text(encoding="utf-8"))
-    assert all(t.get("mem", {}).get("en") and t["mem"].get("te") for t in g3["topics"]) and len(g3["topics"]) == 79       # a note for every topic, both languages
+    assert all(t.get("mem", {}).get("en") and t["mem"].get("te") for t in g3["topics"]) and len(g3["topics"]) == 46       # every official item has notes, both languages
     assert g3["target"] == 67 and g3["guide_checked"] == "2026-12-05" and len(g3["res"]["papers"]) == 2 and len(g3["res"]["read"]) == 5
     assert len(cgl["res"]["channels"]) == 8 and len(cgl["res"]["papers"]) == 3 and cgl["target"] == 0                    # no target without numbers to base it on
     assert len(cgl["topics"]) == 126 and all(t.get("mem", {}).get("en") and t["mem"].get("te") for t in cgl["topics"])    # a split line carries its note on every portion

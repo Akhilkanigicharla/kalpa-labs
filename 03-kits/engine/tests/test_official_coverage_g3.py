@@ -59,11 +59,18 @@ def test_parts_shared_with_group2_have_the_same_official_text():
         assert g3[:len(g2)] == g2 or g2[:len(g3)] == g3, (start, [(a, b) for a, b in zip(g2, g3) if a != b][:5])
 
 
+# The topics are now TGPSC's own words (6 Dec 2026), so these terms appear in the notification's spelling.
+OFFICIAL_SPELLING = {"devarakonda": "deverakonda", "qutb shahis": "qutubshahis", "salar jung": "salarjung", "adi-hindu": "adi- hindu",
+    "women's movement": "women’s movement", "gentlemen's agreement": "gentlemen agreement", "1952–56": "1952-56", "1969–70": "1969-70",
+    "1971–2014": "1971-2014", "anti-defection": "anti defection", "transgender": "trans-gender", "fluorosis": "flourosis",
+    "green revolution": "green revelation", "urbanisation": "urbanization"}
+
+
 def test_every_official_item_is_a_topic():
     polity_society = G2["Paper II"][G2["Paper II"].index("preamble"):]
     paper1 = [t for t in G2["Paper I"]] + ["8th class"]
     want = {"Paper I": paper1, "Paper II": PART_I + polity_society, "Paper III": G2["Paper III"]}
-    missing = [f"{p}: {term}" for p, terms in want.items() for term in terms if not any(term in t for t in _topics(p))]
+    missing = [f"{p}: {term}" for p, terms in want.items() for term in terms if not any(term in t or OFFICIAL_SPELLING.get(term, term) in t for t in _topics(p))]
     assert not missing, f"{len(missing)} official items missing: {missing}"
 
 
@@ -77,10 +84,10 @@ def test_nothing_outside_the_official_syllabus():
 
 def test_papers_match_official_sections():
     assert [s["name"] for s in YAML["subjects"] if s["paper"] != "Paper I"] == [
-        "Socio-cultural history of Telangana and formation of Telangana State", "Overview of the Indian Constitution and politics",
-        "Social structure, issues and public policies", "Indian economy: issues and challenges",
-        "Economy and development of Telangana", "Issues of development and change"]
-    assert [sum(s["marks"] for s in p["sections"]) for p in SHEET["papers"]] == [150, 150, 150]
+        "Paper II · I. Socio-Cultural History of Telangana and Formation of Telangana State", "Paper II · II. Overview of the Indian Constitution and Politics",
+        "Paper II · III. Social Structure, Issues and Public Policies", "Paper III · I. Indian Economy: Issues and Challenges",
+        "Paper III · II. Economy and Development of Telangana", "Paper III · III. Issues of Development and Change"]
+    assert [p.get("marks") or sum(s["marks"] for s in p["sections"]) for p in SHEET["papers"]] == [150, 150, 150]
 
 
 def test_sheet_and_app_have_the_same_topics():

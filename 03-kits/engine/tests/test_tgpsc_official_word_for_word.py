@@ -33,3 +33,17 @@ def test_group2_topics_are_the_official_items_word_for_word():
             assert re.search(r"[ఀ-౿]", te) and te.split(" ")[0] == t["en"].split(" ")[0], t["en"][:30]   # same item number
             for n in re.findall(r"\b(?:1[89]\d\d|20\d\d|371|610)\b", t["en"]):
                 assert n in te, (t["en"][:30], n)
+
+
+def test_group3_topics_are_the_official_items_word_for_word():
+    off = _official(O.G3)
+    y = yaml.safe_load((ROOT / "engine/exams/tgpsc-group3.yaml").read_text(encoding="utf-8"))
+    assert [t["en"] for s in y["subjects"] for t in s["topics"]] == off and len(off) == 46
+    e = json.loads((ROOT / "exam-kits/exams/tgpsc-group-3.json").read_text(encoding="utf-8"))
+    assert [t for p in e["papers"] for s in p["sections"] for t in s["topics"]] == off
+    assert off[10] == "11. Basic English. (8th Class Standard)" and off[11].startswith("1. Satavahanas, Ikshvakus, Vishnukundins, Mudigonda")
+    for s in y["subjects"]:
+        for t in s["topics"]:
+            assert re.search(r"[ఀ-౿]", t["te"]) and t["te"].split(" ")[0] == t["en"].split(" ")[0], t["en"][:30]
+            for n in re.findall(r"\b(?:1[89]\d\d|20\d\d)\b", t["en"]):
+                assert n in t["te"], (t["en"][:30], n)

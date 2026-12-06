@@ -1029,6 +1029,7 @@ def test_my_papers_only_the_papers_i_take_are_in_the_plan(site, browser, scheme)
     kit = json.loads(pg.evaluate("fetch('kit.json').then(r=>r.text())"))
     soc = next(i for i, x in enumerate(kit["subjects"]) if "Social" in x["en"] and x["p"] == 1)
     n_soc = sum(1 for t in kit["topics"] if t["sub"] == soc)
+    expect(pg.locator(".card.papers-ask li")).to_have_text(["Paper I (Classes I to V)", "Paper II (Classes VI to VIII)"])   # both papers named up front
     pg.get_by_role("button", name="Choose my papers").click()
     pg.locator(f"#pks-{soc}").uncheck(); pg.get_by_role("button", name="Save my papers").click()
     pg.get_by_role("button", name="Progress").click()

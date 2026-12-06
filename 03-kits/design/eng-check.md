@@ -10,6 +10,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py kits --md`; the rest ar
 | Secrets Management (no keys in code) | PASS | keys only from environment / GitHub secrets |
 | Timeouts (every HTTP call has timeout=) | PASS |  |
 | Pagination + Limits (every list read has limit=) | PASS | no unbounded list reads |
+| Authentication: login safety (tokens, JWT, roles, OTP, default passwords, account-exists replies) | PASS | no token in localStorage, JWTs verified, no default passwords |
 
 ## All 113 items (fill: done / not relevant + why / missing + roadmap id)
 

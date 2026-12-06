@@ -322,3 +322,4 @@ input[type=date],input[type=time]{min-height:52px}
 .trev .tok{color:var(--ok)}.trev .tbad{color:var(--bad)}
 .trev p{line-height:1.6}
 .mem p{white-space:pre-line}
+.papers-list{margin:0;padding-left:1.2em;display:grid;gap:4px}

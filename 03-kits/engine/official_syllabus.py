@@ -73,3 +73,13 @@ G1 = (_G1, [   # (paper, section, first line, last line) of research/official/tg
 
 def g1_items():
     return [(p, s, items_lines(_G1, a, b)) for p, s, a, b in G1[1]]
+
+
+_G4 = "tgpsc-group4-scheme-syllabus-2022.txt"
+G4 = (_G4, [("Paper I", "Paper-I: General Studies", 27, 37), ("Paper II", "Paper-II: Secretarial Abilities", 41, 45)])
+
+
+def g4_items():
+    """Paper-II numbers its items "1)" in the notification; kept exactly as printed."""
+    t = (OFF / _G4).read_text(encoding="utf-8").split("\n")
+    return [(p, s, [norm(l) for l in t[a - 1:b] if l.strip()]) for p, s, a, b in G4[1]]

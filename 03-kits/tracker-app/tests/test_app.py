@@ -1212,7 +1212,7 @@ def test_tgpsc_group1_and_group4_are_complete(site, browser):
         assert all(t.get("mem", {}).get("en") and t["mem"].get("te") for t in kit["topics"]), k
         assert len(kit["guide"]) >= 5 and len(kit["res"]["channels"]) == 5 and len(kit["res"]["read"]) >= 5, k
     g1, g4 = kits["tgpsc-group-1"], kits["tgpsc-group-4"]
-    assert len(g1["topics"]) == 102 and all(t.get("te") and "part" not in t for t in g1["topics"]) and len(g4["topics"]) == 90 and all(t.get("te") and t.get("head_te") for t in g4["topics"]) and g1["target"] == g4["target"] == 0
+    assert len(g1["topics"]) == 102 and all(t.get("te") and "part" not in t for t in g1["topics"]) and len(g4["topics"]) == 16 and all(t.get("te") and "part" not in t for t in g4["topics"]) and g1["target"] == g4["target"] == 0
     ctx, pg = phone(browser); pg.goto(url + "tgpsc-group-4/")                 # Telugu first
     for _ in range(4):
         pg.locator(".welcome .btn.primary").click()

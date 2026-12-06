@@ -4,104 +4,121 @@
  "review": {
   "source": "16 notes, 6 Dec 2026. 14 are copied unchanged from notes that were already fact-checked and second-reviewed (tgpsc-group-2.json, ssc-cgl.json; the field 'from' names the note). 2 are new layout notes for lines that bundle several subjects; their years are years already in the checked Group 2 notes.",
   "open": "No subject teacher has read these notes yet.",
-  "second_review": "6 Dec 2026: a second reviewer with no context read all 16 notes: no finding; every copied note fits its line."
+  "second_review": "6 Dec 2026: a second reviewer with no context read all 16 notes: no finding; every copied note fits its line.",
+  "syllabus": "6 Dec 2026: topics are now TGPSC's official items, word for word; each note keeps its earlier line in 'line'."
  },
  "notes": [
   {
-   "topic": "Current affairs",
+   "topic": "1. Current affairs.",
    "en": "Keep one page a week: five headlines, each as who, what, where. On Sunday cover the page and say all five aloud. Give awards, sports winners, appointments and summits a box each.",
    "te": "వారానికి ఒక పేజీ పెట్టుకోండి: ఐదు వార్తలు, ప్రతిదీ ఎవరు, ఏమిటి, ఎక్కడ అని. ఆదివారం పేజీ మూసి ఐదూ పైకి చెప్పండి. అవార్డులు, క్రీడా విజేతలు, నియామకాలు, సదస్సులకు ఒక్కో పెట్టె ఇవ్వండి.",
-   "from": "ssc-cgl#26"
+   "from": "ssc-cgl#26",
+   "line": "Current affairs"
   },
   {
-   "topic": "International relations and events",
+   "topic": "2. International Relations and Events.",
    "en": "For each grouping (G20, BRICS, SAARC, ASEAN, Quad) make a 3-column card: members, headquarters or host, India's role. Member lists change, so check them on the grouping's own website.",
    "te": "ప్రతి కూటమికి (G20, BRICS, SAARC, ASEAN, Quad) 3 నిలువు వరుసల కార్డు చేయండి: సభ్యులు, ప్రధాన కార్యాలయం లేదా ఆతిథ్య దేశం, భారత్ పాత్ర. సభ్యుల జాబితా మారుతుంటుంది, కూటమి సొంత వెబ్‌సైట్‌లో చూసుకోండి.",
-   "from": "tgpsc-group-2#4"
+   "from": "tgpsc-group-2#4",
+   "line": "International relations and events"
   },
   {
-   "topic": "General science in everyday life",
+   "topic": "3. General Science in everyday life.",
    "en": "Tie each idea to something at home. Pressure cooker: higher pressure raises the boiling point of water. Baking soda is sodium bicarbonate, washing soda is sodium carbonate, vinegar has acetic acid.",
    "te": "ప్రతి అంశాన్ని ఇంట్లోని వస్తువుతో ముడిపెట్టండి. ప్రెషర్ కుక్కర్: పీడనం పెరిగితే నీటి మరిగే ఉష్ణోగ్రత పెరుగుతుంది. వంట సోడా సోడియం బైకార్బొనేట్, బట్టల సోడా సోడియం కార్బొనేట్, వెనిగర్‌లో ఎసిటిక్ ఆమ్లం ఉంటుంది.",
-   "from": "tgpsc-group-2#5"
+   "from": "tgpsc-group-2#5",
+   "line": "General science in everyday life"
   },
   {
-   "topic": "Environmental issues and disaster management",
+   "topic": "4. Environmental Issues and Disaster Management.",
    "en": "Three meetings as a chain: Stockholm 1972, Rio Earth Summit 1992, Paris Agreement 2015. Two protocols: Montreal 1987 is for the ozone layer, Kyoto 1997 is for greenhouse gases.",
    "te": "మూడు సమావేశాలు గొలుసుగా: స్టాక్‌హోమ్ 1972, రియో ధరిత్రీ సదస్సు 1992, పారిస్ ఒప్పందం 2015. రెండు ప్రోటోకాల్‌లు: మాంట్రియల్ 1987 ఓజోన్ పొర కోసం, క్యోటో 1997 హరితగృహ వాయువుల కోసం.",
-   "from": "tgpsc-group-2#8"
+   "from": "tgpsc-group-2#8",
+   "line": "Environmental issues and disaster management"
   },
   {
-   "topic": "Geography and economy of India and Telangana",
+   "topic": "5. Geography and Economy of India and Telangana.",
    "en": "Four boxes: India's geography, India's economy, Telangana's geography, Telangana's economy. In each geography box learn the map: relief, rivers, climate, soils. In each economy box learn the three sectors: agriculture, industry, services. Take Telangana's figures from the latest Socio-Economic Outlook.",
    "te": "నాలుగు పెట్టెలు: భారత భూగోళం, భారత ఆర్థిక వ్యవస్థ, తెలంగాణ భూగోళం, తెలంగాణ ఆర్థిక వ్యవస్థ. భూగోళం పెట్టెల్లో పటం నేర్చుకోండి: నైసర్గిక స్వరూపం, నదులు, శీతోష్ణస్థితి, నేలలు. ఆర్థిక పెట్టెల్లో మూడు రంగాలు నేర్చుకోండి: వ్యవసాయం, పరిశ్రమ, సేవలు. తెలంగాణ గణాంకాలను తాజా సామాజిక ఆర్థిక ముఖచిత్రం (Socio-Economic Outlook) నుంచి తీసుకోండి.",
-   "from": "new"
+   "from": "new",
+   "line": "Geography and economy of India and Telangana"
   },
   {
-   "topic": "Indian Constitution: salient features",
+   "topic": "6. Indian Constitution: Salient Features.",
    "en": "Three dates: Constituent Assembly first met on 9 December 1946; Constitution adopted on 26 November 1949; in force from 26 January 1950. Drafting Committee chairman: Dr B.R. Ambedkar. 'Socialist' and 'Secular' entered the Preamble by the 42nd Amendment, 1976.",
    "te": "మూడు తేదీలు: రాజ్యాంగ సభ తొలి సమావేశం 1946 డిసెంబర్ 9; రాజ్యాంగ ఆమోదం 1949 నవంబర్ 26; అమలు 1950 జనవరి 26 నుంచి. ముసాయిదా కమిటీ అధ్యక్షుడు: డా. బి.ఆర్. అంబేద్కర్. 'సామ్యవాద', 'లౌకిక' పదాలు 1976లో 42వ సవరణతో ప్రవేశికలో చేరాయి.",
-   "from": "tgpsc-group-2#39"
+   "from": "tgpsc-group-2#39",
+   "line": "Indian Constitution: salient features"
   },
   {
-   "topic": "Indian political system and government",
+   "topic": "7. Indian Political System and Government.",
    "en": "Learn in mirror pairs: President Article 52, Governor Article 153; Council of Ministers Article 74 at the Centre, Article 163 in a State; ordinance by President Article 123, by Governor Article 213. President's Rule: Article 356.",
    "te": "అద్దంలో జతలుగా నేర్చుకోండి: రాష్ట్రపతి ఆర్టికల్ 52, గవర్నర్ ఆర్టికల్ 153; మంత్రిమండలి కేంద్రంలో ఆర్టికల్ 74, రాష్ట్రంలో ఆర్టికల్ 163; ఆర్డినెన్స్ రాష్ట్రపతి ఆర్టికల్ 123, గవర్నర్ ఆర్టికల్ 213. రాష్ట్రపతి పాలన: ఆర్టికల్ 356.",
-   "from": "tgpsc-group-2#42"
+   "from": "tgpsc-group-2#42",
+   "line": "Indian political system and government"
   },
   {
-   "topic": "Modern Indian history with focus on the national movement",
+   "topic": "8. Modern Indian History with a focus on Indian National Movement.",
    "en": "Tie 7 knots on a rope: 1885 Congress founded, 1905 Partition of Bengal, 1919 Jallianwala Bagh, 1920 Non-Cooperation, 1930 Dandi March, 1942 Quit India, 1947 Independence. Hang every other event between two knots.",
    "te": "ఒక తాడుపై 7 ముడులు వేయండి: 1885 కాంగ్రెస్ స్థాపన, 1905 బెంగాల్ విభజన, 1919 జలియన్‌వాలాబాగ్, 1920 సహాయ నిరాకరణ, 1930 దండి యాత్ర, 1942 క్విట్ ఇండియా, 1947 స్వాతంత్ర్యం. మిగతా ప్రతి సంఘటనను రెండు ముడుల మధ్య పెట్టండి.",
-   "from": "tgpsc-group-2#31"
+   "from": "tgpsc-group-2#31",
+   "line": "Modern Indian history with focus on the national movement"
   },
   {
-   "topic": "History of Telangana and the Telangana movement",
+   "topic": "9. History of Telangana and Telangana Movement.",
    "en": "Two halves. History in order: Satavahanas, Kakatiyas, Qutb Shahis, Asaf Jahis (Nizams). Movement in order: merger in 1948, Andhra Pradesh in 1956, the 1969 agitation, Telangana State in 2014. Hang every other name and event on one of these pegs.",
    "te": "రెండు సగాలు. చరిత్ర వరుసలో: శాతవాహనులు, కాకతీయులు, కుతుబ్ షాహీలు, అసఫ్ జాహీలు (నిజాంలు). ఉద్యమం వరుసలో: 1948లో విలీనం, 1956లో ఆంధ్రప్రదేశ్, 1969 ఉద్యమం, 2014లో తెలంగాణ రాష్ట్రం. మిగతా ప్రతి పేరును, సంఘటనను ఈ కొక్కేల్లో ఒకదానికి తగిలించండి.",
-   "from": "new"
+   "from": "new",
+   "line": "History of Telangana and the Telangana movement"
   },
   {
-   "topic": "Society, culture, heritage, arts and literature of Telangana",
+   "topic": "10. Society, Culture, Heritage, Arts and Literature of Telangana.",
    "en": "Bathukamma and Bonalu are the state festivals. The Sammakka Saralamma jatara at Medaram comes once in two years. Crafts by place: Pochampally ikat, Nirmal toys, Karimnagar silver filigree, Pembarthi brass, Gadwal and Narayanpet sarees.",
    "te": "బతుకమ్మ, బోనాలు రాష్ట్ర పండుగలు. మేడారం సమ్మక్క సారలమ్మ జాతర రెండేళ్లకు ఒకసారి. హస్తకళలు ఊరితో: పోచంపల్లి ఇక్కత్, నిర్మల్ బొమ్మలు, కరీంనగర్ వెండి ఫిలిగ్రీ, పెంబర్తి ఇత్తడి, గద్వాల, నారాయణపేట చీరలు.",
-   "from": "tgpsc-group-2#15"
+   "from": "tgpsc-group-2#15",
+   "line": "Society, culture, heritage, arts and literature of Telangana"
   },
   {
-   "topic": "Policies of Telangana State",
+   "topic": "11. Policies of Telangana State.",
    "en": "Schemes change when governments change. Keep a 4-column table: scheme, year, who gets it, how much. Fill it only from the Socio-Economic Outlook or the department's own website, never from memory of an old book.",
    "te": "ప్రభుత్వాలు మారితే పథకాలు మారతాయి. 4 నిలువు వరుసల పట్టిక పెట్టుకోండి: పథకం, సంవత్సరం, ఎవరికి, ఎంత. దాన్ని సామాజిక ఆర్థిక ముఖచిత్రం లేదా శాఖ సొంత వెబ్‌సైట్ నుంచే నింపండి, పాత పుస్తకం గుర్తుతో కాదు.",
-   "from": "tgpsc-group-2#17"
+   "from": "tgpsc-group-2#17",
+   "line": "Policies of Telangana State"
   },
   {
-   "topic": "Mental ability (verbal and non-verbal)",
+   "topic": "1) Mental Ability. (Verbal and non-verbal)",
    "en": "Test the usual links in order: worker and tool, part and whole, cause and effect, place and thing, degree (warm : hot), opposite. Number pairs: ×, +, n², n³, n² + 1, n² − 1, n(n + 1). Figures: check turn (steps of 90°), flip (mirror), count and shading, one at a time.",
    "te": "సాధారణ సంబంధాలను వరుసలో పరీక్షించండి: పనివాడు, పనిముట్టు; భాగం, మొత్తం; కారణం, ఫలితం; స్థలం, వస్తువు; స్థాయి (warm : hot); వ్యతిరేకం. సంఖ్యా జంటలు: ×, +, n², n³, n² + 1, n² − 1, n(n + 1). బొమ్మలు: తిప్పడం (90° చొప్పున), అద్దం ప్రతిబింబం, లెక్క, షేడింగ్ ఒక్కొక్కటిగా చూడండి.",
-   "from": "ssc-cgl#73"
+   "from": "ssc-cgl#73",
+   "line": "Mental ability (verbal and non-verbal)"
   },
   {
-   "topic": "Logical reasoning",
+   "topic": "2) Logical Reasoning.",
    "en": "Reasoning is a skill, not a memory topic. Do 15 timed questions every day. Keep a list of the question types you got wrong; that list, not the book, is your revision.",
    "te": "రీజనింగ్ గుర్తుపెట్టుకునే టాపిక్ కాదు, నైపుణ్యం. రోజూ సమయం పెట్టుకుని 15 ప్రశ్నలు చేయండి. తప్పైన ప్రశ్న రకాల జాబితా పెట్టుకోండి; పుస్తకం కాదు, ఆ జాబితానే మీ రివిజన్.",
-   "from": "tgpsc-group-2#19"
+   "from": "tgpsc-group-2#19",
+   "line": "Logical reasoning"
   },
   {
-   "topic": "Comprehension",
+   "topic": "3) Comprehension.",
    "en": "Read the questions first, then the passage. Mark names, numbers and turning words such as 'but', 'however' and 'therefore'. The answer must rest on a line in the passage; if you cannot point to the line, it is not the answer.",
    "te": "ముందు ప్రశ్నలు చదవండి, తర్వాత ప్యాసేజీ. పేర్లు, సంఖ్యలు, 'but', 'however', 'therefore' లాంటి మలుపు పదాలను గుర్తించండి. జవాబుకు ప్యాసేజీలోని ఒక వాక్యం ఆధారంగా ఉండాలి; ఆ వాక్యాన్ని చూపించలేకపోతే అది జవాబు కాదు.",
-   "from": "ssc-cgl#61"
+   "from": "ssc-cgl#61",
+   "line": "Comprehension"
   },
   {
-   "topic": "Re-arrangement of sentences to improve a passage",
+   "topic": "4) Re-arrangement of sentences with a view to improving analysis of a passage.",
    "en": "The opening sentence introduces the topic and has no 'he', 'it', 'this' or 'however'. Then chain the rest: a noun comes before the pronoun that points to it; 'but', 'so', 'also' and 'therefore' need a sentence before them. Find one sure pair and drop the options that break it.",
    "te": "మొదటి వాక్యం అంశాన్ని పరిచయం చేస్తుంది; అందులో 'he', 'it', 'this', 'however' ఉండవు. తర్వాత మిగతావి గొలుసుగా కలపండి: నామవాచకం దాన్ని సూచించే సర్వనామానికి ముందు వస్తుంది; 'but', 'so', 'also', 'therefore' లకు ముందు ఒక వాక్యం ఉండాలి. ఖచ్చితమైన ఒక జంటను కనుక్కుని, దాన్ని విడగొట్టే ఆప్షన్లను తీసేయండి.",
-   "from": "ssc-cgl#93"
+   "from": "ssc-cgl#93",
+   "line": "Re-arrangement of sentences to improve a passage"
   },
   {
-   "topic": "Numerical and arithmetical abilities",
+   "topic": "5) Numerical and Arithmetical abilities.",
    "en": "Write every change as a multiplying fraction: +25% is × 5/4, −20% is × 4/5, 10% compound for 2 years is × (11/10)². Interest paid half-yearly: use half the rate for twice the number of periods. Money doubles at compound interest in about 72 ÷ rate years. New average after adding one item = old average + (new item − old average) ÷ new count.",
    "te": "ప్రతి మార్పును గుణించే భిన్నంగా రాయండి: +25% అంటే × 5/4, −20% అంటే × 4/5, 10% చక్రవడ్డీ 2 ఏళ్లకు × (11/10)². అర్ధ సంవత్సరానికి వడ్డీ కడితే: రేటులో సగం, కాలావధులు రెట్టింపు. చక్రవడ్డీలో డబ్బు సుమారు 72 ÷ రేటు ఏళ్లలో రెట్టింపవుతుంది. ఒక అంశం కలిపాక కొత్త సగటు = పాత సగటు + (కొత్త అంశం − పాత సగటు) ÷ కొత్త సంఖ్య.",
-   "from": "ssc-cgl#64"
+   "from": "ssc-cgl#64",
+   "line": "Numerical and arithmetical abilities"
   }
  ]
 }

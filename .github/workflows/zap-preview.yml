@@ -1,0 +1,62 @@
+# A313: OWASP ZAP baseline (passive) scan of our own preview builds on localhost inside this job. Never production.
+# ZAP: ghcr.io/zaproxy/zaproxy (Apache-2.0), run unmodified. Any High alert fails the run; reports are uploaded.
+name: zap-preview
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * 1"   # Mondays 08:47 IST
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zap-preview
+  cancel-in-progress: true
+
+jobs:
+  zap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install JobCard build deps
+        run: npm ci --prefix 02-jobcard --no-audit --no-fund
+      - name: Build + serve previews (8601 BotBhai, 8602 JobCard)
+        run: |
+          nohup python3 00-hq/site/tests/zap_preview.py serve > /tmp/serve.log 2>&1 &
+          for i in $(seq 1 60); do
+            curl -fsS -o /dev/null http://127.0.0.1:8601/ && curl -fsS -o /dev/null http://127.0.0.1:8602/ && exit 0
+            sleep 2
+          done
+          cat /tmp/serve.log; exit 1
+      - name: ZAP baseline
+        run: |
+          mkdir -p zap && chmod 777 zap
+          for t in botbhai:8601 jobcard:8602; do
+            id="${t%%:*}"; port="${t##*:}"
+            # -I: warnings never fail here; zap_preview.py report decides (High = fail)
+            docker run --rm --network host -v "$PWD/zap:/zap/wrk:rw" ghcr.io/zaproxy/zaproxy:stable \
+              zap-baseline.py -t "http://127.0.0.1:${port}/" -m 2 -I -J "${id}.json" -r "${id}.html" || echo "zap exit $? for ${id}"
+          done
+          ls -la zap
+      - name: Judge reports
+        run: python3 00-hq/site/tests/zap_preview.py report zap
+      - name: Tables for the design docs
+        if: always()
+        run: |
+          mkdir -p zap/md
+          cp 01-botbhai/design/load-pen-test.md zap/md/botbhai-load-pen-test.md
+          cp 02-jobcard/design/load-pen-test.md zap/md/jobcard-load-pen-test.md
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zap-reports
+          path: zap
+          retention-days: 30

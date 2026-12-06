@@ -18,6 +18,19 @@ Requests: 290 in 5538 ms · status counts `{"forged 401":50,"webhook 200":240}`
 
 **Found and fixed (5 Dec):** a ✅ tapped three times at once made three bills for one job card (130 bills where 110 were due). The ✅ step now takes the card with one compare-and-set UPDATE on `bot_sessions.updated_at` (Postgres re-checks the WHERE after the row lock, so only one tap wins); a failed save puts the card back.
 
-## OWASP ZAP baseline scan
+<!-- zap:start -->
+## OWASP ZAP baseline scan, 2026-12-06 (preview build on localhost, ZAP 2.17.1)
 
-Not run yet: the 5 Dec cloud run had no GitHub API access to start an Actions job. Next: a manual `zap-preview.yml` workflow that serves the built site with its `netlify.toml` headers on localhost and runs the ZAP baseline; high findings fail the run.
+Run: Actions → `zap-preview` (manual), `python3 00-hq/site/tests/zap_preview.py serve` + ZAP container `zap-baseline.py`; any High fails the run.
+
+**JobCard: High 0 · Medium 1 · Low 3 · Info 2**
+
+| Risk | Alert | Plugin | URLs | Roadmap |
+|---|---|---|---|---|
+| Medium | CSP: style-src unsafe-inline | 10055 | 3 | accepted: style="" attributes only; scripts never inline (netlify.toml note) |
+| Low | Cross-Origin-Embedder-Policy Header Missing or Invalid | 90004 | 1 | not needed (Low/Info) |
+| Low | Cross-Origin-Resource-Policy Header Missing or Invalid | 90004 | 5 | not needed (Low/Info) |
+| Low | Server Leaks Version Information via "Server" HTTP Response Header Field | 10036 | 5 | not needed (Low/Info) |
+| Info | Modern Web Application | 10109 | 1 | not needed (Low/Info) |
+| Info | Storable and Cacheable Content | 10049 | 5 | not needed (Low/Info) |
+<!-- zap:end -->

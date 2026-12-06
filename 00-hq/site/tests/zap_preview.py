@@ -22,6 +22,14 @@ TARGETS = [
 ]
 RISK = {"0": "Info", "1": "Low", "2": "Medium", "3": "High"}
 START, END = "<!-- zap:start -->", "<!-- zap:end -->"
+# Medium+ alerts read by a person: accepted with a reason, or the roadmap item that fixes them. New ones show "NEW: triage".
+TRIAGE = {
+    "CSP: Wildcard Directive": "accepted: img-src https: shows customers' own photo links",
+    "CSP: style-src unsafe-inline": "accepted: style=\"\" attributes only; scripts never inline (netlify.toml note)",
+    "CSP: Failure to Define Directive with No Fallback": "A424 (frame-ancestors on the chat page)",
+    "Missing Anti-clickjacking Header": "A424 (chat page is framed by widget.js on purpose; owner pages DENY)",
+    "Sub Resource Integrity Attribute Missing": "A424 (Google Fonts CSS changes per browser, so no SRI: self-host the fonts)",
+}
 
 
 def pairs(rules, path):
@@ -91,7 +99,7 @@ def table(name, rows, version, when):
              f"**{name}: High {counts['High']} · Medium {counts['Medium']} · Low {counts['Low']} · Info {counts['Info']}**", ""]
     if rows:
         lines += ["| Risk | Alert | Plugin | URLs | Roadmap |", "|---|---|---|---|---|"]
-        lines += [f"| {r} | {cell(a)} | {cell(p)} | {n} | {'fix needed' if c >= 2 else 'not needed (Low/Info)'} |"
+        lines += [f"| {r} | {cell(a)} | {cell(p)} | {n} | {cell(TRIAGE.get(a, 'NEW: triage')) if c >= 2 else 'not needed (Low/Info)'} |"
                   for r, c, a, p, n in rows]
     else:
         lines.append("No alerts.")

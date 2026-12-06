@@ -45,7 +45,8 @@ class Report(unittest.TestCase):
         self.assertIn("High 1 · Medium 1 · Low 1", text)
         self.assertLess(text.index("Cross Site"), text.index("Server Leaks"))
         self.assertNotIn("Not run yet", text)
-        self.assertIn("| Medium | CSP: Wildcard   Directive  x  | 10038 | 3 |", text)  # pipes/newlines/backticks neutralised
+        self.assertIn("| Medium | CSP: Wildcard   Directive  x  | 10038 | 3 | NEW: triage |", text)
+        self.assertIn("| High | Cross Site Scripting (Reflected) | 40012 | 2 | NEW: triage |", text)  # pipes/newlines/backticks neutralised
         self.assertIn("## Load test\nok", text)  # rest of the file kept
 
     def test_clean_passes_and_rerun_replaces(self):
@@ -57,6 +58,12 @@ class Report(unittest.TestCase):
         self.assertEqual(text.count(Z.START), 1)
         self.assertIn("2026-12-07", text); self.assertNotIn("2026-12-06", text)
         self.assertIn("No alerts.", self.mds[1].read_text())
+
+    def test_known_medium_shows_reason(self):
+        self.put("botbhai", zap([{"pluginid": "10055", "alert": "CSP: style-src unsafe-inline", "riskcode": "2", "count": "1"}]))
+        self.put("jobcard", zap([]))
+        self.assertEqual(Z.report(self.tmp), 0)
+        self.assertIn("accepted: style=", self.mds[0].read_text())
 
     def test_missing_report(self):
         self.put("botbhai", zap([]))

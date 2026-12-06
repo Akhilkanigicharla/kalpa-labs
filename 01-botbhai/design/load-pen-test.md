@@ -15,6 +15,26 @@ Run: `node 01-botbhai/botbhai/tools/load_test.js [--users 50] [--md this-table.m
 | forged signatures: all 401, nothing saved | PASS | 50/50 x 401, 0 leads saved |
 
 Requests: 590 in 16065 ms · status counts `{"forged 401":50,"chat 200":230,"webhook 200":300,"chat 429":10}`
-## OWASP ZAP baseline scan
 
-Not run yet: the 5 Dec cloud run had no GitHub API access to start an Actions job. Next: a manual `zap-preview.yml` workflow that serves the built site with its `netlify.toml` headers on localhost and runs the ZAP baseline; high findings fail the run.
+<!-- zap:start -->
+## OWASP ZAP baseline scan, 2026-12-06 (preview build on localhost, ZAP 2.17.1)
+
+Run: Actions → `zap-preview` (manual), `python3 00-hq/site/tests/zap_preview.py serve` + ZAP container `zap-baseline.py`; any High fails the run.
+
+**BotBhai: High 0 · Medium 5 · Low 4 · Info 3**
+
+| Risk | Alert | Plugin | URLs | Roadmap |
+|---|---|---|---|---|
+| Medium | CSP: Failure to Define Directive with No Fallback | 10055 | 2 | A424 (frame-ancestors on the chat page) |
+| Medium | CSP: Wildcard Directive | 10055 | 5 | accepted: img-src https: shows customers' own photo links |
+| Medium | CSP: style-src unsafe-inline | 10055 | 5 | accepted: style="" attributes only; scripts never inline (netlify.toml note) |
+| Medium | Missing Anti-clickjacking Header | 10020 | 1 | A424 (chat page is framed by widget.js on purpose; owner pages DENY) |
+| Medium | Sub Resource Integrity Attribute Missing | 90003 | 5 | A424 (Google Fonts CSS changes per browser, so no SRI: self-host the fonts) |
+| Low | Cross-Origin-Embedder-Policy Header Missing or Invalid | 90004 | 4 | not needed (Low/Info) |
+| Low | Cross-Origin-Opener-Policy Header Missing or Invalid | 90004 | 4 | not needed (Low/Info) |
+| Low | Cross-Origin-Resource-Policy Header Missing or Invalid | 90004 | 5 | not needed (Low/Info) |
+| Low | Server Leaks Version Information via "Server" HTTP Response Header Field | 10036 | 5 | not needed (Low/Info) |
+| Info | Information Disclosure - Suspicious Comments | 10027 | 4 | not needed (Low/Info) |
+| Info | Storable and Cacheable Content | 10049 | 5 | not needed (Low/Info) |
+| Info | Storable but Non-Cacheable Content | 10049 | 1 | not needed (Low/Info) |
+<!-- zap:end -->

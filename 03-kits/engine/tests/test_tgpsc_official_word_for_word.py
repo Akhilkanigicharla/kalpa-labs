@@ -62,3 +62,16 @@ def test_group1_topics_are_the_official_items_word_for_word():
             assert re.search(r"[ఀ-౿]", te[t]) and te[t].split(" ")[0] == t.split(" ")[0], t[:30]
             for n in re.findall(r"\b(?:1[89]\d\d|20\d\d|371|610)\b", t):
                 assert n in te[t], (t[:30], n)
+
+
+def test_group4_topics_are_the_official_items_word_for_word():
+    off = O.g4_items()
+    e = json.loads((ROOT / "exam-kits/exams/tgpsc-group-4.json").read_text(encoding="utf-8"))
+    secs = [s for p in e["papers"] for s in p["sections"]]
+    assert [(s["name"], s["topics"]) for s in secs] == [(s, its) for _, s, its in off] and [len(i) for _, _, i in off] == [11, 5]
+    assert "topics_detail" not in e                                               # each official item whole, nothing of ours in its place
+    for t in (x for s in secs for x in s["topics"]):
+        te = e["topics_te"][t]
+        assert re.search(r"[ఀ-౿]", te) and te.split(" ")[0] == t.split(" ")[0], t
+    paper = json.loads((ROOT / "exam-kits/mocks/tgpsc-group-4-paper2-1.json").read_text(encoding="utf-8"))
+    assert [x["en"] for x in paper["sections"]] == off[1][2]                      # the practice paper's sections are Paper-II's items

@@ -10,8 +10,9 @@ from qlib import QS
 import s1, s2, s3, s4, s5                       # noqa: E402,F401  (each file adds 30 questions)
 OUT = HERE.parent.parent / "tgpsc-group-4-paper2-1.json"
 UNIT_TE = [(" days", " రోజులు"), (" hours", " గంటలు"), (" seconds", " సెకన్లు"), (" km/h", " కి.మీ./గం."), (" m/s", " మీ./సె.")]
-SECTIONS = [("Mental ability (verbal and non-verbal)", "మానసిక సామర్థ్యం (శాబ్దిక, అశాబ్దిక)"), ("Logical reasoning", "తార్కిక వివేచన"),
-            ("Comprehension", "అవగాహన (కాంప్రహెన్షన్)"), ("Re-arrangement of sentences", "వాక్యాల పునర్వ్యవస్థీకరణ"), ("Numerical and arithmetical abilities", "సంఖ్యా, అంకగణిత సామర్థ్యాలు")]
+SECTIONS = [("1) Mental Ability. (Verbal and non-verbal)", "1) మానసిక సామర్థ్యం. (శాబ్దిక, అశాబ్దిక)"), ("2) Logical Reasoning.", "2) తార్కిక వివేచన."),   # TGPSC's own words (6 Dec 2026)
+            ("3) Comprehension.", "3) అవగాహన (కాంప్రహెన్షన్)."), ("4) Re-arrangement of sentences with a view to improving analysis of a passage.", "4) ఒక పేరాను బాగా విశ్లేషించేలా వాక్యాల పునర్వ్యవస్థీకరణ."),
+            ("5) Numerical and Arithmetical abilities.", "5) సంఖ్యా, అంకగణిత సామర్థ్యాలు.")]
 
 def build():
     assert len(QS) == 150 and [sum(1 for q in QS if q["s"] == s) for s in range(5)] == [30] * 5

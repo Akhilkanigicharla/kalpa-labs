@@ -14,22 +14,23 @@
    "name": "Paper I: General Studies",
    "sections": [
     {
-     "name": "General studies",
+     "name": "Paper-I: General Studies",
      "questions": 150,
      "marks": 150,
      "topics": [
-      "Current affairs",
-      "International relations and events",
-      "General science in everyday life",
-      "Environmental issues and disaster management",
-      "Geography and economy of India and Telangana",
-      "Indian Constitution: salient features",
-      "Indian political system and government",
-      "Modern Indian history with focus on the national movement",
-      "History of Telangana and the Telangana movement",
-      "Society, culture, heritage, arts and literature of Telangana",
-      "Policies of Telangana State"
-     ]
+      "1. Current affairs.",
+      "2. International Relations and Events.",
+      "3. General Science in everyday life.",
+      "4. Environmental Issues and Disaster Management.",
+      "5. Geography and Economy of India and Telangana.",
+      "6. Indian Constitution: Salient Features.",
+      "7. Indian Political System and Government.",
+      "8. Modern Indian History with a focus on Indian National Movement.",
+      "9. History of Telangana and Telangana Movement.",
+      "10. Society, Culture, Heritage, Arts and Literature of Telangana.",
+      "11. Policies of Telangana State."
+     ],
+     "name_te": "పేపర్-I: సాధారణ అధ్యయనాలు"
     }
    ]
   },
@@ -37,16 +38,17 @@
    "name": "Paper II: Secretarial Abilities",
    "sections": [
     {
-     "name": "Secretarial abilities",
+     "name": "Paper-II: Secretarial Abilities",
      "questions": 150,
      "marks": 150,
      "topics": [
-      "Mental ability (verbal and non-verbal)",
-      "Logical reasoning",
-      "Comprehension",
-      "Re-arrangement of sentences to improve a passage",
-      "Numerical and arithmetical abilities"
-     ]
+      "1) Mental Ability. (Verbal and non-verbal)",
+      "2) Logical Reasoning.",
+      "3) Comprehension.",
+      "4) Re-arrangement of sentences with a view to improving analysis of a passage.",
+      "5) Numerical and Arithmetical abilities."
+     ],
+     "name_te": "పేపర్-II: సెక్రటేరియల్ సామర్థ్యాలు"
     }
    ]
   }
@@ -59,22 +61,22 @@
  "id": "tgpsc-group-4",
  "checked": "2026-12-05",
  "topics_te": {
-  "Current affairs": "వర్తమాన అంశాలు",
-  "International relations and events": "అంతర్జాతీయ సంబంధాలు, సంఘటనలు",
-  "General science in everyday life": "నిత్యజీవితంలో సామాన్య శాస్త్రం",
-  "Environmental issues and disaster management": "పర్యావరణ సమస్యలు, విపత్తు నిర్వహణ",
-  "Geography and economy of India and Telangana": "భారతదేశ, తెలంగాణ భూగోళశాస్త్రం, ఆర్థిక వ్యవస్థ",
-  "Indian Constitution: salient features": "భారత రాజ్యాంగం: ముఖ్య లక్షణాలు",
-  "Indian political system and government": "భారత రాజకీయ వ్యవస్థ, ప్రభుత్వం",
-  "Modern Indian history with focus on the national movement": "ఆధునిక భారతదేశ చరిత్ర, ముఖ్యంగా జాతీయోద్యమం",
-  "History of Telangana and the Telangana movement": "తెలంగాణ చరిత్ర, తెలంగాణ ఉద్యమం",
-  "Society, culture, heritage, arts and literature of Telangana": "తెలంగాణ సమాజం, సంస్కృతి, వారసత్వం, కళలు, సాహిత్యం",
-  "Policies of Telangana State": "తెలంగాణ రాష్ట్ర విధానాలు",
-  "Mental ability (verbal and non-verbal)": "మానసిక సామర్థ్యం (శాబ్దిక, అశాబ్దిక)",
-  "Logical reasoning": "తార్కిక వివేచన",
-  "Comprehension": "అవగాహన (కాంప్రహెన్షన్)",
-  "Re-arrangement of sentences to improve a passage": "పేరా మెరుగుదల కోసం వాక్యాల పునర్వ్యవస్థీకరణ",
-  "Numerical and arithmetical abilities": "సంఖ్యా, అంకగణిత సామర్థ్యాలు"
+  "1. Current affairs.": "1. వర్తమాన అంశాలు.",
+  "2. International Relations and Events.": "2. అంతర్జాతీయ సంబంధాలు, సంఘటనలు.",
+  "3. General Science in everyday life.": "3. నిత్యజీవితంలో సామాన్య శాస్త్రం.",
+  "4. Environmental Issues and Disaster Management.": "4. పర్యావరణ సమస్యలు, విపత్తు నిర్వహణ.",
+  "5. Geography and Economy of India and Telangana.": "5. భారతదేశ, తెలంగాణ భూగోళశాస్త్రం, ఆర్థిక వ్యవస్థ.",
+  "6. Indian Constitution: Salient Features.": "6. భారత రాజ్యాంగం: ముఖ్య లక్షణాలు.",
+  "7. Indian Political System and Government.": "7. భారత రాజకీయ వ్యవస్థ, ప్రభుత్వం.",
+  "8. Modern Indian History with a focus on Indian National Movement.": "8. భారత జాతీయోద్యమంపై దృష్టితో ఆధునిక భారతదేశ చరిత్ర.",
+  "9. History of Telangana and Telangana Movement.": "9. తెలంగాణ చరిత్ర, తెలంగాణ ఉద్యమం.",
+  "10. Society, Culture, Heritage, Arts and Literature of Telangana.": "10. తెలంగాణ సమాజం, సంస్కృతి, వారసత్వం, కళలు, సాహిత్యం.",
+  "11. Policies of Telangana State.": "11. తెలంగాణ రాష్ట్ర విధానాలు.",
+  "1) Mental Ability. (Verbal and non-verbal)": "1) మానసిక సామర్థ్యం. (శాబ్దిక, అశాబ్దిక)",
+  "2) Logical Reasoning.": "2) తార్కిక వివేచన.",
+  "3) Comprehension.": "3) అవగాహన (కాంప్రహెన్షన్).",
+  "4) Re-arrangement of sentences with a view to improving analysis of a passage.": "4) ఒక పేరాను బాగా విశ్లేషించేలా వాక్యాల పునర్వ్యవస్థీకరణ.",
+  "5) Numerical and Arithmetical abilities.": "5) సంఖ్యా, అంకగణిత సామర్థ్యాలు."
  },
  "guide": {
   "checked": "2026-12-06",
@@ -278,400 +280,6 @@
     "title": "Telangana Planning Department: publishes the Socio-Economic Outlook each year (use the 2026 edition)",
     "title_te": "తెలంగాణ ప్రణాళిక శాఖ: ప్రతి ఏటా సామాజిక ఆర్థిక ముఖచిత్రం (Socio-Economic Outlook) ప్రచురిస్తుంది (2026 ఎడిషన్ వాడండి)",
     "url": "https://www.telangana.gov.in/departments/planning/"
-   }
-  ]
- },
- "topics_detail": {
-  "Current affairs": [
-   {
-    "en": "Telangana: government decisions, schemes and events of the last 12 months",
-    "te": "తెలంగాణ: గత 12 నెలల ప్రభుత్వ నిర్ణయాలు, పథకాలు, సంఘటనలు"
-   },
-   {
-    "en": "India: new schemes, laws, appointments and events",
-    "te": "భారత్: కొత్త పథకాలు, చట్టాలు, నియామకాలు, సంఘటనలు"
-   },
-   {
-    "en": "Awards and honours: Bharat Ratna, Padma awards, Nobel prizes, sports and literary awards",
-    "te": "అవార్డులు, పురస్కారాలు: భారతరత్న, పద్మ అవార్డులు, నోబెల్, క్రీడా, సాహిత్య పురస్కారాలు"
-   },
-   {
-    "en": "Sports: tournaments, winners and records",
-    "te": "క్రీడలు: టోర్నమెంట్లు, విజేతలు, రికార్డులు"
-   },
-   {
-    "en": "Science, space and defence news",
-    "te": "సైన్స్, అంతరిక్షం, రక్షణ రంగ వార్తలు"
-   },
-   {
-    "en": "Reports, indices and rankings; books and authors",
-    "te": "నివేదికలు, సూచీలు, ర్యాంకులు; పుస్తకాలు, రచయితలు"
-   }
-  ],
-  "International relations and events": [
-   {
-    "en": "India's foreign policy: Panchsheel, Non-Alignment, Neighbourhood First, Act East",
-    "te": "భారత విదేశాంగ విధానం: పంచశీల, అలీనోద్యమం, నైబర్‌హుడ్ ఫస్ట్, యాక్ట్ ఈస్ట్"
-   },
-   {
-    "en": "India and its neighbours: Pakistan, China, Nepal, Bhutan, Bangladesh, Sri Lanka, Myanmar",
-    "te": "భారత్, పొరుగు దేశాలు: పాకిస్తాన్, చైనా, నేపాల్, భూటాన్, బంగ్లాదేశ్, శ్రీలంక, మయన్మార్"
-   },
-   {
-    "en": "United Nations and its agencies; IMF, World Bank, WTO, WHO",
-    "te": "ఐక్యరాజ్య సమితి, దాని సంస్థలు; IMF, ప్రపంచ బ్యాంకు, WTO, WHO"
-   },
-   {
-    "en": "Groupings: G20, BRICS, SCO, QUAD, SAARC, ASEAN, Commonwealth",
-    "te": "కూటములు: G20, BRICS, SCO, QUAD, SAARC, ASEAN, కామన్వెల్త్"
-   },
-   {
-    "en": "Summits, agreements and international events of the year",
-    "te": "ఈ ఏడాది శిఖరాగ్ర సమావేశాలు, ఒప్పందాలు, అంతర్జాతీయ సంఘటనలు"
-   }
-  ],
-  "General science in everyday life": [
-   {
-    "en": "Physics in daily life: motion, force, work, heat, light, sound, electricity, magnetism",
-    "te": "నిత్యజీవితంలో భౌతికశాస్త్రం: చలనం, బలం, పని, ఉష్ణం, కాంతి, ధ్వని, విద్యుత్, అయస్కాంతత్వం"
-   },
-   {
-    "en": "Chemistry in daily life: acids, bases and salts, metals, fuels, soaps, plastics, fertilisers",
-    "te": "నిత్యజీవితంలో రసాయనశాస్త్రం: ఆమ్లాలు, క్షారాలు, లవణాలు, లోహాలు, ఇంధనాలు, సబ్బులు, ప్లాస్టిక్‌లు, ఎరువులు"
-   },
-   {
-    "en": "Living world: cell, plants, animals, classification",
-    "te": "జీవ ప్రపంచం: కణం, మొక్కలు, జంతువులు, వర్గీకరణ"
-   },
-   {
-    "en": "Human body: organ systems, nutrition, vitamins and minerals",
-    "te": "మానవ శరీరం: అవయవ వ్యవస్థలు, పోషణ, విటమిన్లు, ఖనిజ లవణాలు"
-   },
-   {
-    "en": "Health: communicable and lifestyle diseases, vaccines, public health",
-    "te": "ఆరోగ్యం: అంటువ్యాధులు, జీవనశైలి వ్యాధులు, టీకాలు, ప్రజారోగ్యం"
-   },
-   {
-    "en": "Science and technology in India: space, defence, IT, biotechnology, energy",
-    "te": "భారతదేశంలో సైన్స్, టెక్నాలజీ: అంతరిక్షం, రక్షణ, ఐటీ, బయోటెక్నాలజీ, ఇంధనం"
-   }
-  ],
-  "Environmental issues and disaster management": [
-   {
-    "en": "Ecology: ecosystems, food chains, biodiversity",
-    "te": "ఆవరణశాస్త్రం: ఆవరణ వ్యవస్థలు, ఆహార గొలుసులు, జీవవైవిధ్యం"
-   },
-   {
-    "en": "Conservation: national parks, sanctuaries and tiger reserves of India and Telangana",
-    "te": "సంరక్షణ: భారత్, తెలంగాణలోని జాతీయ పార్కులు, అభయారణ్యాలు, పులుల సంరక్షణ కేంద్రాలు"
-   },
-   {
-    "en": "Pollution: air, water, soil, noise, plastic and e-waste",
-    "te": "కాలుష్యం: గాలి, నీరు, నేల, శబ్ద, ప్లాస్టిక్, ఈ-వ్యర్థాలు"
-   },
-   {
-    "en": "Climate change, ozone depletion and global agreements",
-    "te": "వాతావరణ మార్పు, ఓజోన్ క్షీణత, అంతర్జాతీయ ఒప్పందాలు"
-   },
-   {
-    "en": "Environmental laws and bodies in India",
-    "te": "భారతదేశంలో పర్యావరణ చట్టాలు, సంస్థలు"
-   },
-   {
-    "en": "Disasters: floods, droughts, cyclones, earthquakes, heat waves, lightning, industrial accidents",
-    "te": "విపత్తులు: వరదలు, కరువులు, తుఫానులు, భూకంపాలు, వడగాలులు, పిడుగులు, పారిశ్రామిక ప్రమాదాలు"
-   },
-   {
-    "en": "Disaster management: Disaster Management Act 2005, NDMA, SDMA, NDRF; prevention, preparedness, response",
-    "te": "విపత్తు నిర్వహణ: విపత్తు నిర్వహణ చట్టం 2005, NDMA, SDMA, NDRF; నివారణ, సన్నద్ధత, ప్రతిస్పందన"
-   }
-  ],
-  "Geography and economy of India and Telangana": [
-   {
-    "en": "India: location, physical divisions, rivers, climate, soils, forests",
-    "te": "భారత్: ఉనికి, నైసర్గిక విభాగాలు, నదులు, శీతోష్ణస్థితి, నేలలు, అడవులు"
-   },
-   {
-    "en": "India: agriculture, minerals, industries, transport, population and census",
-    "te": "భారత్: వ్యవసాయం, ఖనిజాలు, పరిశ్రమలు, రవాణా, జనాభా, జనగణన"
-   },
-   {
-    "en": "Indian economy: national income, planning and NITI Aayog, budget and taxes, GST",
-    "te": "భారత ఆర్థిక వ్యవస్థ: జాతీయ ఆదాయం, ప్రణాళికలు, నీతి ఆయోగ్, బడ్జెట్, పన్నులు, GST"
-   },
-   {
-    "en": "Money and banking: RBI, banks, inflation, financial inclusion",
-    "te": "ద్రవ్యం, బ్యాంకింగ్: RBI, బ్యాంకులు, ద్రవ్యోల్బణం, ఆర్థిక సమ్మిళితం"
-   },
-   {
-    "en": "Telangana geography: districts, rivers, climate, soils, forests, minerals",
-    "te": "తెలంగాణ భూగోళం: జిల్లాలు, నదులు, శీతోష్ణస్థితి, నేలలు, అడవులు, ఖనిజాలు"
-   },
-   {
-    "en": "Telangana economy: GSDP, agriculture, irrigation projects, industry and IT, population",
-    "te": "తెలంగాణ ఆర్థిక వ్యవస్థ: GSDP, వ్యవసాయం, సాగునీటి ప్రాజెక్టులు, పరిశ్రమలు, ఐటీ, జనాభా"
-   }
-  ],
-  "Indian Constitution: salient features": [
-   {
-    "en": "Making of the Constitution: Constituent Assembly, drafting committee, sources",
-    "te": "రాజ్యాంగ రచన: రాజ్యాంగ పరిషత్తు, ముసాయిదా కమిటీ, ఆధారాలు"
-   },
-   {
-    "en": "Preamble and salient features",
-    "te": "ప్రవేశిక, ముఖ్య లక్షణాలు"
-   },
-   {
-    "en": "Fundamental Rights and writs",
-    "te": "ప్రాథమిక హక్కులు, రిట్‌లు"
-   },
-   {
-    "en": "Directive Principles and Fundamental Duties",
-    "te": "ఆదేశిక సూత్రాలు, ప్రాథమిక విధులు"
-   },
-   {
-    "en": "Citizenship, Schedules and important Amendments",
-    "te": "పౌరసత్వం, షెడ్యూళ్లు, ముఖ్య సవరణలు"
-   }
-  ],
-  "Indian political system and government": [
-   {
-    "en": "Union executive: President, Vice-President, Prime Minister, Council of Ministers",
-    "te": "కేంద్ర కార్యనిర్వాహక వర్గం: రాష్ట్రపతి, ఉపరాష్ట్రపతి, ప్రధానమంత్రి, మంత్రిమండలి"
-   },
-   {
-    "en": "Parliament: Lok Sabha, Rajya Sabha, law-making, budget process",
-    "te": "పార్లమెంటు: లోక్‌సభ, రాజ్యసభ, శాసన ప్రక్రియ, బడ్జెట్ ప్రక్రియ"
-   },
-   {
-    "en": "State government: Governor, Chief Minister, State Legislature",
-    "te": "రాష్ట్ర ప్రభుత్వం: గవర్నర్, ముఖ్యమంత్రి, రాష్ట్ర శాసనసభ"
-   },
-   {
-    "en": "Judiciary: Supreme Court, High Courts, subordinate courts",
-    "te": "న్యాయవ్యవస్థ: సుప్రీంకోర్టు, హైకోర్టులు, దిగువ కోర్టులు"
-   },
-   {
-    "en": "Centre-State relations and federalism",
-    "te": "కేంద్ర-రాష్ట్ర సంబంధాలు, సమాఖ్య విధానం"
-   },
-   {
-    "en": "Local government: 73rd and 74th Amendments, Telangana Panchayat Raj and municipal bodies",
-    "te": "స్థానిక ప్రభుత్వాలు: 73, 74 సవరణలు, తెలంగాణ పంచాయతీరాజ్, పురపాలక సంస్థలు"
-   },
-   {
-    "en": "Constitutional and statutory bodies: Election Commission, CAG, UPSC, Finance Commission, NHRC, Lokpal; RTI",
-    "te": "రాజ్యాంగ, చట్టబద్ధ సంస్థలు: ఎన్నికల సంఘం, CAG, UPSC, ఆర్థిక సంఘం, NHRC, లోక్‌పాల్; సమాచార హక్కు"
-   }
-  ],
-  "Modern Indian history with focus on the national movement": [
-   {
-    "en": "Arrival of the Europeans and the rise of British power",
-    "te": "యూరోపియన్ల రాక, బ్రిటిష్ అధికార విస్తరణ"
-   },
-   {
-    "en": "British economic policies and their effects; the revolt of 1857",
-    "te": "బ్రిటిష్ ఆర్థిక విధానాలు, వాటి ప్రభావం; 1857 తిరుగుబాటు"
-   },
-   {
-    "en": "Social and religious reform movements",
-    "te": "సాంఘిక, మత సంస్కరణ ఉద్యమాలు"
-   },
-   {
-    "en": "Rise of nationalism: Indian National Congress, moderates and extremists, Swadeshi",
-    "te": "జాతీయవాద ఆవిర్భావం: భారత జాతీయ కాంగ్రెస్, మితవాదులు, అతివాదులు, స్వదేశీ"
-   },
-   {
-    "en": "Gandhian era: Non-Cooperation, Civil Disobedience, Quit India",
-    "te": "గాంధీ యుగం: సహాయ నిరాకరణ, శాసనోల్లంఘన, క్విట్ ఇండియా"
-   },
-   {
-    "en": "Revolutionaries, Subhas Chandra Bose and the INA; independence, partition, integration of the princely states",
-    "te": "విప్లవకారులు, సుభాష్ చంద్రబోస్, INA; స్వాతంత్ర్యం, దేశ విభజన, సంస్థానాల విలీనం"
-   }
-  ],
-  "History of Telangana and the Telangana movement": [
-   {
-    "en": "Ancient Telangana: Satavahanas, Ikshvakus, Vishnukundins",
-    "te": "ప్రాచీన తెలంగాణ: శాతవాహనులు, ఇక్ష్వాకులు, విష్ణుకుండినులు"
-   },
-   {
-    "en": "Medieval Telangana: Kakatiyas, Qutb Shahis",
-    "te": "మధ్యయుగ తెలంగాణ: కాకతీయులు, కుతుబ్ షాహీలు"
-   },
-   {
-    "en": "Asaf Jahi (Nizam) rule; reform and political movements in Hyderabad State",
-    "te": "అసఫ్ జాహీ (నిజాం) పాలన; హైదరాబాద్ రాష్ట్రంలో సంస్కరణ, రాజకీయ ఉద్యమాలు"
-   },
-   {
-    "en": "Telangana armed struggle; merger of Hyderabad State in 1948",
-    "te": "తెలంగాణ సాయుధ పోరాటం; 1948లో హైదరాబాద్ రాష్ట్ర విలీనం"
-   },
-   {
-    "en": "Formation of Andhra Pradesh in 1956, Gentlemen's Agreement, Mulki rules; the 1969 agitation",
-    "te": "1956లో ఆంధ్రప్రదేశ్ ఏర్పాటు, పెద్దమనుషుల ఒప్పందం, ముల్కీ నిబంధనలు; 1969 ఉద్యమం"
-   },
-   {
-    "en": "Movement from the 1990s to 2014: parties, JAC, Sakala Janula Samme; the Andhra Pradesh Reorganisation Act, 2014",
-    "te": "1990ల నుంచి 2014 వరకు ఉద్యమం: పార్టీలు, JAC, సకల జనుల సమ్మె; ఆంధ్రప్రదేశ్ పునర్వ్యవస్థీకరణ చట్టం, 2014"
-   }
-  ],
-  "Society, culture, heritage, arts and literature of Telangana": [
-   {
-    "en": "Festivals and fairs: Bathukamma, Bonalu, Sammakka-Saralamma Jatara, Peerla Panduga",
-    "te": "పండుగలు, జాతరలు: బతుకమ్మ, బోనాలు, సమ్మక్క-సారలమ్మ జాతర, పీర్ల పండుగ"
-   },
-   {
-    "en": "Communities and tribes: Gonds, Koyas, Lambadas, Chenchus and others",
-    "te": "సమాజాలు, గిరిజన తెగలు: గోండులు, కోయలు, లంబాడాలు, చెంచులు, ఇతరులు"
-   },
-   {
-    "en": "Monuments and heritage sites: Ramappa, Thousand Pillar Temple, Warangal Fort, Golconda, Charminar",
-    "te": "కట్టడాలు, వారసత్వ ప్రదేశాలు: రామప్ప, వేయి స్తంభాల గుడి, వరంగల్ కోట, గోల్కొండ, చార్మినార్"
-   },
-   {
-    "en": "Performing arts: Perini, Gussadi, Oggu Katha, Burra Katha and other folk forms",
-    "te": "ప్రదర్శన కళలు: పేరిణి, గుస్సాడీ, ఒగ్గు కథ, బుర్ర కథ, ఇతర జానపద కళలు"
-   },
-   {
-    "en": "Crafts: Pochampally ikat, Gadwal sarees, Nirmal paintings, Cheriyal scrolls, Karimnagar silver filigree, Narayanpet sarees, Bidri ware (made in Hyderabad; first from Bidar)",
-    "te": "హస్తకళలు: పోచంపల్లి ఇకత్, గద్వాల చీరలు, నిర్మల్ చిత్రాలు, చేర్యాల పటాలు, కరీంనగర్ వెండి ఫిలిగ్రీ, నారాయణపేట చీరలు, బిద్రీ కళ (హైదరాబాద్‌లో తయారీ; మూలం బీదర్)"
-   },
-   {
-    "en": "Literature: poets and writers from Palkuriki Somanatha and Pothana to Dasarathi, Kaloji and C. Narayana Reddy",
-    "te": "సాహిత్యం: పాల్కురికి సోమనాథుడు, పోతన నుంచి దాశరథి, కాళోజీ, సి. నారాయణరెడ్డి వరకు కవులు, రచయితలు"
-   }
-  ],
-  "Policies of Telangana State": [
-   {
-    "en": "Agriculture and farmers: investment support, crop loans, insurance, markets",
-    "te": "వ్యవసాయం, రైతులు: పెట్టుబడి సాయం, పంట రుణాలు, బీమా, మార్కెట్లు"
-   },
-   {
-    "en": "Irrigation and drinking water projects",
-    "te": "సాగునీటి, తాగునీటి ప్రాజెక్టులు"
-   },
-   {
-    "en": "Welfare: women, SC, ST, BC, minorities, elderly and disabled",
-    "te": "సంక్షేమం: మహిళలు, ఎస్సీ, ఎస్టీ, బీసీ, మైనారిటీలు, వృద్ధులు, దివ్యాంగులు"
-   },
-   {
-    "en": "Education and health schemes",
-    "te": "విద్య, ఆరోగ్య పథకాలు"
-   },
-   {
-    "en": "Industry and IT policy (TS-iPASS), jobs and skills",
-    "te": "పారిశ్రామిక, ఐటీ విధానం (TS-iPASS), ఉద్యోగాలు, నైపుణ్యాలు"
-   },
-   {
-    "en": "Housing, urban and rural development; the present government's guarantees and new schemes",
-    "te": "గృహనిర్మాణం, పట్టణ, గ్రామీణాభివృద్ధి; ప్రస్తుత ప్రభుత్వ హామీలు, కొత్త పథకాలు"
-   }
-  ],
-  "Mental ability (verbal and non-verbal)": [
-   {
-    "en": "Number and letter series",
-    "te": "సంఖ్యా, అక్షర శ్రేణులు"
-   },
-   {
-    "en": "Analogy and odd one out (words, numbers, letters)",
-    "te": "సాదృశ్యం, భిన్నమైనది (పదాలు, సంఖ్యలు, అక్షరాలు)"
-   },
-   {
-    "en": "Coding and decoding",
-    "te": "కోడింగ్, డీకోడింగ్"
-   },
-   {
-    "en": "Blood relations, directions, ranking and order",
-    "te": "రక్తసంబంధాలు, దిశలు, ర్యాంకింగ్, క్రమం"
-   },
-   {
-    "en": "Clocks and calendars",
-    "te": "గడియారాలు, క్యాలెండర్లు"
-   },
-   {
-    "en": "Non-verbal: figure series, mirror and water images, paper folding, counting figures, cubes and dice",
-    "te": "అశాబ్దిక: బొమ్మల శ్రేణి, అద్దం, నీటి ప్రతిబింబాలు, కాగితం మడత, బొమ్మల లెక్కింపు, ఘనాలు, పాచికలు"
-   }
-  ],
-  "Logical reasoning": [
-   {
-    "en": "Syllogisms and Venn diagrams",
-    "te": "సిలాజిజం, వెన్ చిత్రాలు"
-   },
-   {
-    "en": "Statements: conclusions, assumptions, courses of action, cause and effect",
-    "te": "ప్రకటనలు: నిర్ధారణలు, ఊహలు, చర్యలు, కారణం-ఫలితం"
-   },
-   {
-    "en": "Seating arrangement and puzzles",
-    "te": "కూర్చునే అమరిక, పజిల్స్"
-   },
-   {
-    "en": "Inequalities and data sufficiency",
-    "te": "అసమానతలు, డేటా సమృద్ధి"
-   }
-  ],
-  "Comprehension": [
-   {
-    "en": "Finding facts in a passage",
-    "te": "ప్యాసేజీలో వివరాలు కనుక్కోవడం"
-   },
-   {
-    "en": "Main idea, tone and title",
-    "te": "ప్రధాన భావం, ధోరణి, శీర్షిక"
-   },
-   {
-    "en": "Inference: what the passage implies",
-    "te": "అనుమితి: ప్యాసేజీ సూచించేది"
-   },
-   {
-    "en": "Meaning of words and phrases in context",
-    "te": "సందర్భంలో పదాలు, పదబంధాల అర్థం"
-   }
-  ],
-  "Re-arrangement of sentences to improve a passage": [
-   {
-    "en": "Finding the opening and closing sentences",
-    "te": "మొదటి, చివరి వాక్యాలను కనుక్కోవడం"
-   },
-   {
-    "en": "Linking clues: pronouns, connectives, time order",
-    "te": "అనుసంధాన సూచనలు: సర్వనామాలు, సంధాయకాలు, కాలక్రమం"
-   },
-   {
-    "en": "Ordering parts of a sentence",
-    "te": "వాక్య భాగాలను క్రమపరచడం"
-   }
-  ],
-  "Numerical and arithmetical abilities": [
-   {
-    "en": "Number system, HCF and LCM, divisibility",
-    "te": "సంఖ్యా వ్యవస్థ, గ.సా.భా, క.సా.గు, భాజనీయత"
-   },
-   {
-    "en": "Simplification and approximation",
-    "te": "సూక్ష్మీకరణ, సుమారు విలువలు"
-   },
-   {
-    "en": "Percentage, ratio and proportion, averages",
-    "te": "శాతం, నిష్పత్తి-అనుపాతం, సగటు"
-   },
-   {
-    "en": "Profit and loss, discount, simple and compound interest",
-    "te": "లాభనష్టాలు, డిస్కౌంట్, బారువడ్డీ, చక్రవడ్డీ"
-   },
-   {
-    "en": "Time and work, time, speed and distance",
-    "te": "కాలం-పని, కాలం-వేగం-దూరం"
-   },
-   {
-    "en": "Mensuration: area, perimeter, volume",
-    "te": "క్షేత్రమితి: వైశాల్యం, చుట్టుకొలత, ఘనపరిమాణం"
-   },
-   {
-    "en": "Data interpretation: tables, bar charts, pie charts",
-    "te": "దత్తాంశ విశ్లేషణ: పట్టికలు, బార్ చార్టులు, పై చార్టులు"
    }
   ]
  }

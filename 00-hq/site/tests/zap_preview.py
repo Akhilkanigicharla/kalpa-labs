@@ -26,9 +26,9 @@ START, END = "<!-- zap:start -->", "<!-- zap:end -->"
 TRIAGE = {
     "CSP: Wildcard Directive": "accepted: img-src https: shows customers' own photo links",
     "CSP: style-src unsafe-inline": "accepted: style=\"\" attributes only; scripts never inline (netlify.toml note)",
-    "CSP: Failure to Define Directive with No Fallback": "A424 (frame-ancestors on the chat page)",
-    "Missing Anti-clickjacking Header": "A424 (chat page is framed by widget.js on purpose; owner pages DENY)",
-    "Sub Resource Integrity Attribute Missing": "A424 (Google Fonts CSS changes per browser, so no SRI: self-host the fonts)",
+    "CSP: Failure to Define Directive with No Fallback": "accepted (A424): frame-ancestors 'self' https: is set, ZAP still flags the https: source; any client site must frame the chat page, owner pages send 'none'",
+    "Missing Anti-clickjacking Header": "fix A424: CSP frame-ancestors on every page; owner pages DENY",
+    "Sub Resource Integrity Attribute Missing": "accepted (A424): Google Fonts now self-hosted; left: the widget embed snippet shown as text in app.js (widget.js changes each deploy, so no fixed hash)",
 }
 
 

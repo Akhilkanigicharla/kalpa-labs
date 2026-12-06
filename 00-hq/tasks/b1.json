@@ -930,5 +930,23 @@
   "created": "2026-12-05T22:45:00Z",
   "updated": "2026-12-05T22:56:11Z",
   "output": "00-hq/knowledge/K239.md"
+ },
+ {
+  "id": "K242",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Vigil",
+  "title": "A424 check: SIL OFL 1.1 terms for self-hosting Rozha One, Anek Latin, Anek Telugu, JetBrains Mono on a paid product site",
+  "details": "Fact-check against openfontlicense.org (SIL OFL 1.1) and one independent source: (1) OFL fonts may be bundled and served from our own site for a commercial product, (2) the licence text must travel with the font files, (3) a rename (Reserved Font Name) is only needed when the font is modified (ours are the @fontsource 5.3.0 woff2 files as published), (4) the fonts may not be sold on their own, (5) each family's copyright line (Indian Type Foundry; The Anek Project Authors; JetBrains). One row per fact: fact | value | source 1 | source 2 | verdict (MATCH / DIFFERENT / UNVERIFIED).",
+  "read": [
+   "00-hq/audit/README.md",
+   "01-botbhai/botbhai/web/fonts/OFL.txt"
+  ],
+  "context_chars": 12000,
+  "min_items": 5,
+  "tries": 0,
+  "status": "todo",
+  "created": "2026-12-06T02:20:00Z",
+  "output": "00-hq/knowledge/K242.md"
  }
 ]

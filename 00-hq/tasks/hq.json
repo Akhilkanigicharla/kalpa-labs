@@ -1462,10 +1462,10 @@
   "priority": "P2",
   "status": "todo",
   "created": "2026-12-06T00:50:00Z",
-  "updated": "2026-12-06T00:50:00Z",
+  "updated": "2026-12-06T00:45:33Z",
   "context_chars": 4000,
   "owner": "HQ",
-  "tries": 0,
+  "tries": 1,
   "id": "K240",
   "title": "A313 follow-up: ZAP alert names explained for Akhil (EN + Telugu)",
   "details": "Read 01-botbhai/design/load-pen-test.md and 02-jobcard/design/load-pen-test.md (section 'OWASP ZAP baseline scan'). For each Medium or Low alert name in those tables, write one plain-English line (what it means for a shop owner using the site, risk in one word) and the same line in Telugu script. Use the OWASP ZAP alert pages (zaproxy.org/docs/alerts/<plugin id>/) as the source and give the URL per row; write 'unverified' if the page was not read. Under 350 words.",
@@ -1474,14 +1474,15 @@
    "02-jobcard/design/load-pen-test.md"
   ],
   "output": "00-hq/knowledge/K240.md",
-  "min_items": 3
+  "min_items": 3,
+  "vigil_notes": "FIX: incomplete, 0 of 3 required items. Write all 3, numbered 1 to 3."
  },
  {
   "world": "hq",
   "priority": "P2",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-06T00:50:00Z",
-  "updated": "2026-12-06T00:50:00Z",
+  "updated": "2026-12-06T00:46:22Z",
   "context_chars": 4000,
   "owner": "HQ",
   "tries": 0,

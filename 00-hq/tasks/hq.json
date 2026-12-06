@@ -1460,9 +1460,9 @@
  {
   "world": "hq",
   "priority": "P2",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-06T00:50:00Z",
-  "updated": "2026-12-06T00:45:33Z",
+  "updated": "2026-12-06T00:50:46Z",
   "context_chars": 4000,
   "owner": "HQ",
   "tries": 1,
@@ -1474,8 +1474,7 @@
    "02-jobcard/design/load-pen-test.md"
   ],
   "output": "00-hq/knowledge/K240.md",
-  "min_items": 3,
-  "vigil_notes": "FIX: incomplete, 0 of 3 required items. Write all 3, numbered 1 to 3."
+  "min_items": 3
  },
  {
   "world": "hq",

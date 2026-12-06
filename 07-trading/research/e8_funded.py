@@ -39,7 +39,7 @@ def lots(balance: float, dist: float, risk_pct: float, max_lots: int) -> int:
 
 
 def simulate(t_in, t_out, dist, usd_001, start, size: float = E.SIZE, risk_pct: float = E.RISK_PCT, weight=None, cushion: bool = False, payout_at: float = 0.01,
-             horizon_days: float = HORIZON, idle_days: float = 60, cap_removal: bool = True, funded: bool = True, open_cap_pct: float | None = None) -> dict:
+             horizon_days: float = HORIZON, idle_days: float = 60, cap_removal: bool = True, funded: bool = True, open_cap_pct: float | None = None, usd_001_one=None) -> dict:
     """One account from `start`. Times are int64 seconds of server time; trades sorted by t_in. Closed results only."""
     k = size / E.SIZE; max_lots = int(round(E.MAX_LOTS * k)); ea_day_loss = E.EA_DAY_LOSS * k; cap = DAY_CAP * size; room = MAX_LOSS * size
     s = dict(open_risk=0.0, bal=size, floor=size - room, day=-1, day_open=size, day_closed=0.0, last_close=start, phase="challenge", base=size, paid=0.0, n_pay=0, first_pay=None, taken=0)
@@ -103,7 +103,8 @@ def simulate(t_in, t_out, dist, usd_001, start, size: float = E.SIZE, risk_pct: 
                 if open_cap_pct is not None and s["open_risk"] + rk > open_cap_pct / 100.0 * s["bal"] + 1e-9:
                     q = 0
             if q:
-                heapq.heappush(open_, (int(t_out[i]), q * float(usd_001[i]), rk)); s["open_risk"] += rk; s["taken"] += 1
+                u_ = usd_001[i] if usd_001_one is None or q > 1 else usd_001_one[i]   # A430: a single 0.01 lot cannot be partly closed
+                heapq.heappush(open_, (int(t_out[i]), q * float(u_), rk)); s["open_risk"] += rk; s["taken"] += 1
         i += 1
 
 

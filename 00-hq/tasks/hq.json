@@ -1679,7 +1679,7 @@
  },
  {
   "priority": "P2",
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-07T05:30:00Z",
   "world": "hq",
   "owner": "Vigil",
@@ -1687,12 +1687,12 @@
   "read": [
    "00-hq/design/ENGINEERING-CHECKS.md"
   ],
-  "updated": "2026-12-06T22:40:04Z",
+  "updated": "2026-12-06T22:41:19Z",
   "id": "K259",
   "title": "A428 part 5 prep: PATH-TRAVERSAL, TLS-OFF, SQL-STRING, CMD-INJECTION test cases (JS + Python)",
   "details": "For each of 4 rules write: one plain-English risk line, 2 BAD and 2 GOOD snippets (JS or Python, max 6 lines each: fs path joined from user input without normalise+prefix check; rejectUnauthorized:false / verify=False; SQL built with string concatenation or f-string; child_process.exec / subprocess shell=True with user text), and the OWASP or CWE URL, marked VERIFIED/UNVERIFIED.",
   "min_items": 4,
-  "tries": 2,
+  "tries": 3,
   "vigil_notes": "FIX: incomplete, 0 of 4 required items. Write all 4, numbered 1 to 4."
  },
  {
@@ -1705,12 +1705,12 @@
   "read": [
    "00-hq/design/ENGINEERING-CHECKS.md"
   ],
-  "updated": "2026-12-06T22:40:54Z",
+  "updated": "2026-12-06T22:42:07Z",
   "id": "K260",
   "title": "A428 part 6 prep: UNSAFE-LOAD, TEXT-ENCODING, NAIVE-DATETIME test cases (Python)",
   "details": "For each of 3 rules write: one plain-English risk line, 2 BAD and 2 GOOD Python snippets (max 6 lines each: pickle.load / yaml.load without SafeLoader / torch.load without weights_only on files from outside; open() for text with no encoding=; datetime.now() / utcnow() with no tz), and the OWASP, CWE or Python-docs URL, marked VERIFIED/UNVERIFIED.",
   "min_items": 3,
-  "tries": 1,
+  "tries": 2,
   "vigil_notes": "FIX: incomplete, 0 of 3 required items. Write all 3, numbered 1 to 3."
  }
 ]

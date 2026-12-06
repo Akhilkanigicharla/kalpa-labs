@@ -387,5 +387,21 @@
   "output": "00-hq/knowledge/K222.md",
   "tries": 1,
   "updated": "2026-12-05T10:53:15Z"
+ },
+ {
+  "id": "K245",
+  "world": "b4",
+  "priority": "P2",
+  "owner": "Vigil",
+  "title": "A232 prep: does Netlify's Free plan apply custom response headers (_headers file / netlify.toml) to a static site?",
+  "details": "Fact-check from Netlify's own docs (docs.netlify.com custom headers page) and one independent source: (1) a `_headers` file or `[[headers]]` in netlify.toml sets response headers on the Free plan, (2) Content-Security-Policy with frame-ancestors, X-Content-Type-Options, Permissions-Policy, Referrer-Policy all work this way, (3) any limits (headers on proxied/redirected paths, file size), (4) whether GitHub Pages can set these headers at all (expected: no). For each: claim, VERIFIED/WRONG/UNVERIFIED, both URLs. No sign-ups.",
+  "read": [
+   "00-hq/audit/README.md"
+  ],
+  "context_chars": 12000,
+  "min_items": 4,
+  "status": "todo",
+  "created": "2026-12-06T07:30:00Z",
+  "output": "00-hq/knowledge/K245.md"
  }
 ]

@@ -1526,5 +1526,22 @@
   "title": "A349 prep: how long Netlify keeps form submissions, function logs and access logs",
   "details": "For roadmap A349 (DPDP one-year retention): from Netlify's own docs/pricing pages for the Free plan, how long are (1) Netlify Forms submissions kept, (2) Netlify Functions logs kept, (3) site access/traffic logs kept, and can form submissions be deleted by API. Quote the sentence and URL for each fact plus a second source; write 'unverified' otherwise. Under 300 words.",
   "output": "00-hq/knowledge/K244.md"
+ },
+ {
+  "id": "K246",
+  "world": "hq",
+  "priority": "P2",
+  "owner": "Vigil",
+  "title": "A343 prep: freellmapi licence, personal-use wording and the free tiers it routes to",
+  "details": "Read the freellmapi GitHub repo (README + LICENSE) and report: (1) the licence named in the LICENSE file, (2) the exact README wording about personal use vs production, (3) which providers it routes to and, for Groq, OpenRouter (:free models), Gemini API and Hugging Face, each provider's own page today for the free tier (recurring? card needed? daily/minute limits), plus one second source each, (4) how it is run (docker/node, ports, env vars for keys). Mark each fact VERIFIED/UNVERIFIED with URLs. Never sign up.",
+  "read": [
+   "00-hq/audit/README.md",
+   "00-hq/DELEGATE.md"
+  ],
+  "context_chars": 12000,
+  "min_items": 5,
+  "status": "todo",
+  "created": "2026-12-06T07:30:00Z",
+  "output": "00-hq/knowledge/K246.md"
  }
 ]

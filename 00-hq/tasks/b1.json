@@ -949,5 +949,21 @@
   "created": "2026-12-06T02:20:00Z",
   "output": "00-hq/knowledge/K242.md",
   "updated": "2026-12-06T02:58:53Z"
+ },
+ {
+  "id": "K247",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Vigil",
+  "title": "A349 prep: how long Netlify keeps Forms submissions, function logs and access logs on the Free plan",
+  "details": "From Netlify's own docs/pricing pages today plus one second source: (1) Netlify Forms submission retention and whether they can be deleted by API, (2) function log retention on Free, (3) whether access/request logs exist on Free and for how long (log drains are a paid feature? check), (4) the API endpoint to delete a form submission. Each fact: VERIFIED/UNVERIFIED with both URLs. This feeds DPDP one-year retention (Rule 8(3)); no legal advice, just facts.",
+  "read": [
+   "00-hq/audit/README.md"
+  ],
+  "context_chars": 12000,
+  "min_items": 4,
+  "status": "todo",
+  "created": "2026-12-06T07:30:00Z",
+  "output": "00-hq/knowledge/K247.md"
  }
 ]

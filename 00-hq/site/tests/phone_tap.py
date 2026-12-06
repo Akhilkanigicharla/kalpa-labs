@@ -168,6 +168,18 @@ def drive(h, base, pages, out, theme, max_taps=30, max_scrolls=8, settle=1.5, di
             h["scroll"]("down", 0.5); pause(0.4)
         h["wait_stable"]()
 
+    def steady_ui(tries=4):
+        # Chrome's address bar can still be sliding in or out after a scroll, moving the page under the finger
+        # (A425: a light-mode tap on Excel landed beside the button). Tap only once two reads agree on positions.
+        now = ui()
+        for _ in range(tries):
+            pause(0.5)
+            again = ui()
+            if [(n.get("text"), n["y"]) for n in again] == [(n.get("text"), n["y"]) for n in now]:
+                break
+            now = again
+        return now
+
     for page in pages:
         url, name = base + page, slug(page)
         rec = {"page": page, "theme": theme, "taps": [], "error": ""}
@@ -195,7 +207,7 @@ def drive(h, base, pages, out, theme, max_taps=30, max_scrolls=8, settle=1.5, di
                            "scroll": s, "changed": False, "error": "", "shot": ""}
                     try:
                         open_at(url, s)
-                        now = ui()
+                        now = steady_ui()
                         fresh = [n for n in targets(now, density) if (n["label"], n["class"]) == key]
                         before = texts(now)
                         h["tap_node"](fresh[0] if fresh else t)

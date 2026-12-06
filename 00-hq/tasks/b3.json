@@ -403,6 +403,9 @@
   "min_items": 8,
   "status": "todo",
   "created": "2026-12-06T08:55:00Z",
-  "output": "00-hq/knowledge/K248.md"
+  "output": "00-hq/knowledge/K248.md",
+  "updated": "2026-12-06T08:40:32Z",
+  "tries": 1,
+  "vigil_notes": "FIX: incomplete, 0 of 8 required items. Write all 8, numbered 1 to 8."
  }
 ]

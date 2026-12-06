@@ -90,3 +90,4 @@
 {"at": "2026-12-06T16:46Z", "task": "K255", "lesson": "Vigil asked: Item 5: `HttpOnly` cannot be set via `document.cookie`; move flag setting to server-side headers.; Item 8: Source URL points to \"Insecure Deserialization\" but content is Path Traversal; correct source link.; Item 12: \"GOOD\" example uses `yaml.safe_load` while \"BAD\" uses `pickle`; mismatched libraries. Use `pickle` safe alternative or clarify.; Item 11: `spawn` with `req.query.dir` sti"}
 {"at": "2026-12-06T18:40Z", "task": "K256", "lesson": "Vigil asked: incomplete, 0 of 4 required items. Write all 4, numbered 1 to 4."}
 {"at": "2026-12-06T18:54Z", "task": "K256", "lesson": "Vigil asked: incomplete, 0 of 4 required items. Write all 4, numbered 1 to 4."}
+{"at": "2026-12-06T19:08Z", "task": "K256", "lesson": "Vigil asked: incomplete, 0 of 4 required items. Write all 4, numbered 1 to 4."}

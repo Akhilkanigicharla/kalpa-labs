@@ -1626,7 +1626,7 @@
  },
  {
   "priority": "P2",
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-06T18:50:00Z",
   "world": "hq",
   "owner": "Vigil",
@@ -1638,8 +1638,8 @@
   "title": "A428 part 3 prep: GitHub Actions safety checklist (CI-* rules)",
   "details": "From GitHub's own 'Security hardening for GitHub Actions' docs page, write 4 numbered sections: (1) workflow/job `permissions:` least privilege, (2) pinning third-party actions to a full commit SHA, (3) script injection: `${{ github.event.* }}` (issue title, PR body, head_ref) used directly inside `run:`, and the safe env-variable pattern, (4) `timeout-minutes` on jobs. Each: one plain-English risk line, one BAD and one GOOD YAML snippet (max 8 lines each), the exact docs URL, and VERIFIED/UNVERIFIED. Also list which `github.event` fields GitHub names as untrusted input.",
   "min_items": 4,
-  "updated": "2026-12-06T18:54:12Z",
-  "tries": 2,
+  "updated": "2026-12-06T19:08:43Z",
+  "tries": 3,
   "vigil_notes": "FIX: incomplete, 0 of 4 required items. Write all 4, numbered 1 to 4."
  },
  {

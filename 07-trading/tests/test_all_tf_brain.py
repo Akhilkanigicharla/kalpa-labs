@@ -67,7 +67,7 @@ def test_mql_pullback_signal_equals_the_tested_entries():
 
 
 def test_ea_wiring_for_the_lower_timeframes():
-    assert "#define MIX_N 27" in MIX and "#define MIX_PULL  5" in MIX
+    assert "#define MIX_N 28" in MIX and "#define MIX_PULL  5" in MIX
     for n, name, tf, kind, w in ((23, "Donchian H1", "PERIOD_H1", "MIX_DONCH", "inp_W_DonchH1"), (24, "Donchian M30", "PERIOD_M30", "MIX_DONCH", "inp_W_DonchM30"),
                                  (25, "Pullback M15", "PERIOD_M15", "MIX_PULL", "inp_W_PullM15"), (26, "Pullback M5", "PERIOD_M5", "MIX_PULL", "inp_W_PullM5")):
         assert re.search(rf'Def\({n}, "{name}",\s*{tf},\s*{kind},\s*0,\s*1, 20000, {w}\);', MIX) and re.search(rf"input double   {w}\s*= 0\.0;", MIX)

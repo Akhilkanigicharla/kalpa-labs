@@ -69,7 +69,7 @@ def test_brain_is_off_by_default_and_gates_only_limit_orders():
     defs = re.findall(r'Def\(\d+,\s*"([^"]+)",\s*PERIOD_(\w+),\s*MIX_(\w+),\s*(-?\d)', MIX)
     tfname = {"M5": "5min", "M15": "15min"}
     limit = {(("fresh_v" if k == "FRESH" else "qm"), ("long" if s == "1" else "short"), tfname.get(tf, tf[1:] + "h")) for _, tf, k, s in defs if k not in ("EMA9", "DONCH", "NEWS", "PULL")}
-    assert limit == set(B.STREAMS) and len(B.STREAMS) == 19 and len(B.SCALP) == 8 and "#define MIX_N 27" in MIX
+    assert limit == set(B.STREAMS) and len(B.STREAMS) == 19 and len(B.SCALP) == 8 and "#define MIX_N 28" in MIX
     order = [(("fresh_v" if k == "FRESH" else "qm"), ("long" if s == "1" else "short"), tfname[tf]) for _, tf, k, s in defs if tf in tfname and k in ("FRESH", "QM")]
     assert order == B.SCALP                                          # EA indices 13-20 in the model's stream order
     assert all(re.search(rf'Def\({13 + n}, "[^"]+",\s*PERIOD_M1?5,\s*MIX_\w+,\s*-?1, 20, 48, inp_W_\w+M1?5\);', MIX) for n in range(8))

@@ -64,6 +64,7 @@ input int      inp_DonchLastEntryHour = 24;    // A419: Donchian entries only up
 input double   inp_W_DonchH1         = 0.0;    // A420: Donchian 20/10 on H1, only with the H4 trend (A413: +0.064R)
 input double   inp_W_DonchM30        = 0.0;    // A420: Donchian 20/10 on M30, only with the H4 trend (A413: +0.036R, no margin for a wider spread)
 input double   inp_W_PullM15         = 0.0;    // A420: M15 pullback entry with the H4 trend, exit when the H4 trend ends (A414: +0.112R, wins 1 trade in 8)
+input double   inp_W_Williams        = 0.0;    // A434: Larry Williams volatility breakout (A433: +0.099R, 51% wins, 2.4 a week); bailout exit
 input double   inp_W_PullM5          = 0.0;    // A420: the same on M5 (A414: +0.093R, wins 1 trade in 11, negative at doubled spread)
 input bool     inp_MixStreakSizing   = false;  // A376: 1.5x after a win / 0.75x after a loss (off: not part of the EA-order test)
 input bool     inp_MixCushionSizing  = false;  // A421: risk x (equity - firm loss limit) / (start size - firm loss limit), never above 1: smaller trades the closer the limit
@@ -71,13 +72,14 @@ input double   inp_MixTargetR        = 2.0;    // A387: target of the limit-orde
 input bool     inp_MixKeepSlow       = false;  // A389: true = 12h+ limit orders rest through rollover/news/spike gates (A376). Off: the live-matched backtests (A386, A388) cancel on every gate, and that tested better
 input double   inp_BrainMin          = 0.0;    // A394: quant brain filter. Above 0 = place a limit order only when the brain's score is at least this (0 = off)
 
-#define MIX_N 27
+#define MIX_N 28
 #define MIX_FRESH 0
 #define MIX_QM    1
 #define MIX_EMA9  2
 #define MIX_DONCH 3   // A402: Donchian trend breakout (market order, exit on the opposite 10-bar channel)
 #define MIX_NEWS  4   // A419: news drift (125 minutes after a scheduled US release, with the move, 24-hour hold)
 #define MIX_PULL  5   // A420: small-chart pullback entry with the H4 trend, exit when that H4 trend ends
+#define MIX_WILL  6   // A434: Williams volatility breakout: day open +/- 0.5 x previous day range, stop 0.5 x range, bailout at the first profitable day open, 6-day cap
 
 struct MixStrat
 {
@@ -328,6 +330,31 @@ private:
    }
 
    //--- A420 one market order with a stop and no target, behind the same sizing, risk-room, order and dry-run checks
+   //--- A434: research/world_cup.py williams(). The M1 bar that just closed must be today's FIRST bar to trade through
+   //    open + 0.5 x yesterday's range (buy) or open - 0.5 x range (sell); both in the same minute = no trade; a day whose
+   //    first cross is already past is done (as tested: one candidate a day, lost if the gate was shut).
+   bool WillSignal(datetime bar, int &side, double &dist)
+   {
+      datetime day0 = iTime(EA_SYMBOL, PERIOD_D1, 0);
+      if(day0 == 0 || bar < day0) return false;
+      double rg = iHigh(EA_SYMBOL, PERIOD_D1, 1) - iLow(EA_SYMBOL, PERIOD_D1, 1), op = iOpen(EA_SYMBOL, PERIOD_D1, 0);
+      if(rg <= 0 || op <= 0) return false;
+      double up = op + 0.5 * rg, dn = op - 0.5 * rg;
+      int s_bar = iBarShift(EA_SYMBOL, PERIOD_M1, bar, true);
+      int s_day = iBarShift(EA_SYMBOL, PERIOD_M1, day0, false);
+      if(s_bar < 0 || s_day < 0) return false;
+      if(iTime(EA_SYMBOL, PERIOD_M1, s_day) < day0) s_day--;                  // the first M1 bar of the day (gold opens after midnight)
+      for(int q = s_day; q >= s_bar; q--)
+      {
+         bool u = iHigh(EA_SYMBOL, PERIOD_M1, q) >= up, d = iLow(EA_SYMBOL, PERIOD_M1, q) <= dn;
+         if(!u && !d) continue;
+         if(q != s_bar || (u && d)) return false;
+         side = u ? 1 : -1; dist = MathMax(0.5 * rg, 1.5);
+         return true;
+      }
+      return false;
+   }
+
    void SendMarket(int i, datetime bar, int side, double dist)
    {
       string why;
@@ -706,6 +733,14 @@ private:
          SendMarket(i, bar, pside, pdist);
          return;
       }
+      if(m_s[i].kind == MIX_WILL)                               // A434: Williams volatility breakout, market order at the next minute's open
+      {
+         if(TimeCurrent() - (bar + PeriodSeconds(m_s[i].tf)) > 300) return;
+         int wside = 0; double wdist = 0;
+         if(!WillSignal(bar, wside, wdist)) return;
+         SendMarket(i, bar, wside, wdist);
+         return;
+      }
       if(m_s[i].kind == MIX_NEWS)                               // A419: research/brain_v5.py news_moves + news_signals (drift)
       {
          if(TimeCurrent() - (bar + PeriodSeconds(m_s[i].tf)) > 300) return;   // as tested: an entry minute with the gate shut is lost
@@ -879,6 +914,31 @@ private:
                Logger.Error("MIX", StringFormat("%s trend exit FAILED ticket=%I64u rc=%d (retry in 10 s)", m_s[i].name, tk, prc));
             continue;
          }
+         if(m_s[i].kind == MIX_WILL)                               // A434: bailout at the first profitable day open, or the 6th day's open
+         {
+            datetime dbar = iTime(EA_SYMBOL, PERIOD_D1, 0);
+            if(dbar == 0 || dbar == m_s[i].exit_bar) continue;
+            int wk = iBarShift(EA_SYMBOL, PERIOD_D1, (datetime)PositionGetInteger(POSITION_TIME), false);   // trading days since the entry day
+            if(wk < 1) { m_s[i].exit_bar = dbar; continue; }
+            int wpos = (PositionGetInteger(POSITION_TYPE) == POSITION_TYPE_BUY) ? 1 : -1;
+            double wop = iOpen(EA_SYMBOL, PERIOD_D1, 0), wen = PositionGetDouble(POSITION_PRICE_OPEN);
+            MqlTick wtk; if(!SymbolInfoTick(EA_SYMBOL, wtk)) continue;
+            bool bail = (wpos == 1) ? (wop > wen) : (wop + (wtk.ask - wtk.bid) < wen);
+            if(!bail && wk < 6) { m_s[i].exit_bar = dbar; continue; }
+            if(Throttled(tk)) continue;
+            MarkTry(tk);
+            m_trade.SetExpertMagicNumber(Magic(i));
+            bool wok = m_trade.PositionClose(tk);
+            uint wrc = m_trade.ResultRetcode();
+            if(wok && (wrc == TRADE_RETCODE_DONE || wrc == TRADE_RETCODE_DONE_PARTIAL))
+            {
+               m_s[i].exit_bar = dbar;
+               Logger.Info("MIX", StringFormat("%s %s exit (day %d)", m_s[i].name, bail ? "bailout" : "6-day", wk));
+            }
+            else
+               Logger.Error("MIX", StringFormat("%s exit FAILED ticket=%I64u rc=%d (retry in 10 s)", m_s[i].name, tk, wrc));
+            continue;
+         }
          datetime opened = (datetime)PositionGetInteger(POSITION_TIME);
          if(TimeCurrent() - opened >= m_s[i].hold * PeriodSeconds(m_s[i].tf))
          {
@@ -979,6 +1039,7 @@ public:
       Def(24, "Donchian M30",           PERIOD_M30, MIX_DONCH,  0,  1, 20000, inp_W_DonchM30);
       Def(25, "Pullback M15",           PERIOD_M15, MIX_PULL,   0,  1, 20000, inp_W_PullM15);   // A420: closed by the H4 trend's end or its stop
       Def(26, "Pullback M5",            PERIOD_M5,  MIX_PULL,   0,  1, 20000, inp_W_PullM5);
+      Def(27, "Williams breakout",      PERIOD_M1,  MIX_WILL,   0,  1, 0,     inp_W_Williams);   // A434: exits in Housekeep (bailout), never by bar count
       m_atr15 = iATR(EA_SYMBOL, PERIOD_M15, 14);
       m_trade.SetTypeFillingBySymbol(EA_SYMBOL);
       m_trade.SetDeviationInPoints((ulong)MathMax(1.0, MathRound(Config.PipsToPoints(Config.SlippageMax))));

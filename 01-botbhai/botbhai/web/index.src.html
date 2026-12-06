@@ -49,6 +49,8 @@ header::before{top:0}header::after{bottom:0;transform:scaleY(-1)}
 h1{font-family:var(--f-display);font-weight:400;font-size:clamp(28px,4.4vw,40px);line-height:1.08;margin:0;letter-spacing:.005em;text-wrap:balance}
 h1 span{color:var(--gold)}
 header .sub{color:var(--hero-mute)}
+#x-note:empty{display:none}
+header a{color:var(--hero-fg);text-decoration-color:var(--gold);text-underline-offset:2px}
 .sub{color:var(--muted);margin:8px 0 0;max-width:62ch}
 .niches{display:flex;flex-wrap:wrap;gap:8px}
 .niche{min-height:44px;border:1.5px solid color-mix(in srgb,var(--hero-fg) 35%,transparent);background:transparent;color:var(--hero-fg);border-radius:999px;padding:8px 16px;font:600 14px var(--f-body);cursor:pointer}
@@ -237,6 +239,7 @@ body.embed{padding:0}body.embed header,body.embed .console,body.embed footer,bod
           <button class="btn ghost" id="x-csv">CSV</button>
           <button class="btn ghost" id="x-reset">Reset demo</button>
         </div>
+        <p class="note" id="x-note" role="status" aria-live="polite"></p>
         <div class="tablewrap"><table>
           <thead><tr><th>Score</th><th>Name</th><th>Business</th><th>Wants</th><th>When</th><th>Status</th><th>Source</th><th>Updated</th></tr></thead>
           <tbody id="rows"></tbody>

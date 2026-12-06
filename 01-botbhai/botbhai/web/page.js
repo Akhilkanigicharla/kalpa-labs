@@ -165,13 +165,14 @@ const COLS = ["name", "business", "niche", "score", "status", "service", "quiz_s
 function tableRows() { return filtered().map((l) => Object.fromEntries(COLS.map((c) => [c, l[c] || ""]).concat([["updated", l.updated ? new Date(l.updated).toLocaleString() : ""], ["sample", l.sample ? "yes" : ""]]))); }
 let downloads = null;
 if (window.claude && window.claude.use) window.claude.use("downloads").then((d) => { downloads = d; }).catch(() => {});
+function saved(msg) { $("#x-note").textContent = msg; toast(msg); }   // the note stays: a phone shows no download bar inside the page
 async function offer(filename, data, mime) {
-  if (downloads) { try { await downloads.save({ filename, data }); toast("Saved " + filename); return; } catch (e) { if (e && e.code === "declined") return; } }
-  try { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([data], { type: mime })); a.download = filename; document.body.appendChild(a); a.click(); a.remove(); toast("Downloading " + filename); }
-  catch (e) { toast("Download blocked here. Use the live dashboard."); }
+  if (downloads) { try { await downloads.save({ filename, data }); saved("Saved " + filename); return; } catch (e) { if (e && e.code === "declined") return; } }
+  try { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([data], { type: mime })); a.download = filename; document.body.appendChild(a); a.click(); a.remove(); saved("Saved " + filename + " to your Downloads folder."); }
+  catch (e) { saved("Download blocked here. Use the live dashboard."); }
 }
 $("#x-xlsx").onclick = () => {
-  if (!window.XLSX) return toast("Excel library didn't load. Try CSV.");
+  if (!window.XLSX) return saved("Excel library didn't load. Try CSV.");
   const ws = XLSX.utils.json_to_sheet(tableRows()); ws["!cols"] = COLS.concat(["updated", "sample"]).map((c) => ({ wch: c === "business" ? 26 : c === "name" ? 18 : 12 }));
   const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "Leads");
   const out = XLSX.write(wb, { bookType: "xlsx", type: "array" });

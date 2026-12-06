@@ -81,6 +81,11 @@ jobs:
           PY
       - name: Judge
         run: python3 00-hq/site/tests/phone_tap.py judge phone-tap
+      - name: Exports saved on the phone (A425)
+        run: |
+          adb shell ls -l /sdcard/Download | tee phone-tap/downloads.txt
+          grep -q 'botforge-leads-.*\.xlsx' phone-tap/downloads.txt || { echo "::error::no .xlsx in /sdcard/Download"; exit 1; }
+          grep -q 'botforge-leads-.*\.csv' phone-tap/downloads.txt || { echo "::error::no .csv in /sdcard/Download"; exit 1; }
       - name: Summary
         if: always()
         run: |

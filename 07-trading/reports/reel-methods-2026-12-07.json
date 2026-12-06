@@ -1,0 +1,44 @@
+{
+ "CRT 15m + 1m MSS": {
+  "trades": 26260,
+  "per_week": 28.4,
+  "win": 0.629,
+  "r": -0.095,
+  "r_h1": -0.107,
+  "r_h2": -0.087,
+  "r_recent": -0.06,
+  "usd": -6716.0,
+  "buys": [
+   13338,
+   -0.091
+  ],
+  "sells": [
+   12922,
+   -0.099
+  ],
+  "r_stress": -0.169,
+  "passed": false,
+  "signals": 79797
+ },
+ "Market-profile D-shape breakout": {
+  "trades": 1272,
+  "per_week": 1.4,
+  "win": 0.369,
+  "r": 0.008,
+  "r_h1": 0.032,
+  "r_h2": -0.007,
+  "r_recent": 0.03,
+  "usd": -67.0,
+  "buys": [
+   699,
+   0.058
+  ],
+  "sells": [
+   573,
+   -0.052
+  ],
+  "r_stress": -0.042,
+  "passed": false,
+  "signals": 1888
+ }
+}

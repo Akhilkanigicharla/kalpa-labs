@@ -23,3 +23,17 @@ Akhil sent 8 reel screenshots (00:31-00:50 IST) and asked for one final real-mon
 - Next day, the first 5-minute close above the value-area high is a buy (below the value-area low a sell), entry at the next minute's open; stop at the POC; target 2R; exit at 23:45 server. One trade a day.
 
 **Pass rule (A401):** at least 200 trades; average R above zero before and after 1 Jan 2018, in the last two years, and at doubled spread ($0.40). A pass earns the step-2 funded test of A433/A435 in a new item; nothing changes in the EA in this item.
+
+## 2. Results (run 7 Dec 2026; rules pushed first in `e57994b`)
+
+**Short answer: neither passes. CRT wins 63% of its trades but loses 0.095R a trade on average after the $0.20 spread, in every period; the D-shape breakout is about zero (+0.008R) and negative at doubled spread. Nothing changes in the bot.**
+
+| Method | Trades | A week | Wins | Avg R | Before / after 2018 | Last two years | At $0.40 spread | Sides | Pass |
+|---|---|---|---|---|---|---|---|---|---|
+| CRT 15m + 1m MSS | 26,260 | 28.4 | 63% | -0.095 | -0.107 / -0.087 | -0.060 | -0.169 | buys -0.091, sells -0.099 | no |
+| Market-profile D-shape breakout | 1,272 | 1.4 | 37% | +0.008 | +0.032 / -0.007 | +0.030 | -0.042 | buys +0.058, sells -0.052 | no |
+
+- CRT is the clearest example of a high win rate that loses: the target (the other side of a 15-minute range) is usually reached, but the stop beyond the sweep is often wider than the target, and the spread is a large share of a 15-minute range on gold.
+- 560 trials to date. Research only, not investment advice.
+
+Run again: `cd 07-trading && python3 research/reel_methods.py /tmp/gold_m1_stitched_srv.parquet` (about 5 minutes).

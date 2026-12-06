@@ -1,0 +1,58 @@
+[
+ {
+  "risk": 0.3,
+  "starts": 201,
+  "passed_in_8w": 0.0,
+  "paid_in_8w": 0.0,
+  "account_lost_in_8w": 0.0,
+  "mean_paid": 0.0
+ },
+ {
+  "risk": 0.5,
+  "starts": 201,
+  "passed_in_8w": 0.0,
+  "paid_in_8w": 0.0,
+  "account_lost_in_8w": 0.0,
+  "mean_paid": 0.0
+ },
+ {
+  "risk": 1.0,
+  "starts": 201,
+  "passed_in_8w": 6.0,
+  "paid_in_8w": 0.5,
+  "account_lost_in_8w": 2.5,
+  "mean_paid": 0.3
+ },
+ {
+  "risk": 1.5,
+  "starts": 201,
+  "passed_in_8w": 3.0,
+  "paid_in_8w": 0.0,
+  "account_lost_in_8w": 6.0,
+  "mean_paid": 0.0
+ },
+ {
+  "risk": 2.0,
+  "starts": 201,
+  "passed_in_8w": 2.5,
+  "paid_in_8w": 0.5,
+  "account_lost_in_8w": 7.5,
+  "mean_paid": 0.2
+ },
+ {
+  "risk": 3.0,
+  "starts": 201,
+  "passed_in_8w": 1.5,
+  "paid_in_8w": 0.0,
+  "account_lost_in_8w": 4.5,
+  "mean_paid": 0.0
+ },
+ {
+  "risk": 4.0,
+  "starts": 201,
+  "passed_in_8w": 1.5,
+  "paid_in_8w": 0.0,
+  "account_lost_in_8w": 4.5,
+  "mean_paid": 0.0
+ }
+]

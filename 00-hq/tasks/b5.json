@@ -209,8 +209,9 @@
   ],
   "context_chars": 14000,
   "min_items": 6,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-06T08:55:00Z",
-  "output": "00-hq/knowledge/K249.md"
+  "output": "00-hq/knowledge/K249.md",
+  "updated": "2026-12-06T08:40:03Z"
  }
 ]

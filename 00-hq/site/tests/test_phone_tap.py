@@ -65,6 +65,7 @@ class FakePhone:
 
     def __init__(self):
         self.page, self.scrolled, self.state, self.app, self.log = "", 0, "", P.CHROME, []
+        self.prompt = True      # Chrome's notification prompt over the first page
 
     def shell(self, cmd):
         self.log.append(cmd)
@@ -77,6 +78,8 @@ class FakePhone:
         return ""
 
     def ui(self):
+        if self.prompt:
+            return [node("Chrome notifications", clickable=False), node("No thanks", y=1300)]
         if "404" in self.page:
             raise RuntimeError("uiautomator dump failed")
         ns = [WEB, node("Welcome", clickable=False, y=300)]
@@ -90,6 +93,8 @@ class FakePhone:
 
     def tap_node(self, n):
         self.log.append("tap " + n["text"])
+        if n["text"] == "No thanks":
+            self.prompt = False
         if n["text"] in ("Book", "Footer"):
             self.state = "Booked"
         if n["text"] == "Call":
@@ -116,6 +121,7 @@ class Drive(unittest.TestCase):
             self.assertIn("uiautomator", light[1]["error"])
             self.assertIn("wm density 443", ph.log)
             self.assertIn("cmd uimode night yes", ph.log)
+            self.assertIn("tap No thanks", ph.log)
             self.assertEqual(P.report(d), 1)                                    # 404 page error = FAIL
             rep = (pathlib.Path(d) / "report.md").read_text()
             self.assertIn("tap 'Dead': nothing on screen changed", rep)

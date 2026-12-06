@@ -24,6 +24,7 @@ PAGES = ["index.html", "inbox.html", "dashboard.html", "billing.html", "404.html
 MIN_DP = 44
 WIDTH_DP = 390          # same width as the Playwright sweep
 CHROME = "com.android.chrome"
+DISMISS = ("No thanks", "No, thanks", "Not now", "Dismiss", "Got it", "Don't allow")   # Chrome's own prompts
 DIST = pathlib.Path(__file__).resolve().parents[3] / "01-botbhai/botbhai/web/dist"
 INLINE_IN = ("p", "li", "small", "figcaption")
 
@@ -135,9 +136,10 @@ def setup(h):
     sh(f"wm density {density_for(int(m.group(1)))}")
     sh("echo 'chrome --disable-fre --no-default-browser-check --no-first-run' > /data/local/tmp/chrome-command-line")
     sh(f"am set-debug-app --persistent {CHROME}")
+    sh(f"pm grant {CHROME} android.permission.POST_NOTIFICATIONS")   # else Android 13+ asks over the first page
 
 
-def drive(h, base, pages, out, theme, max_taps=40, max_scrolls=8, settle=1.5, dist=DIST, load_wait=20):
+def drive(h, base, pages, out, theme, max_taps=30, max_scrolls=8, settle=1.5, dist=DIST, load_wait=20):
     """Open each page, tap every target once (re-opening the page and scrolling back before each tap), screenshot
     after every tap. Writes <out>/<theme>.json."""
     sh, ui = h["shell"], h["ui"]
@@ -157,6 +159,9 @@ def drive(h, base, pages, out, theme, max_taps=40, max_scrolls=8, settle=1.5, di
             area = web_area(nodes := ui())
             if area and any(n.get("text") and area[0] < n["y"] < area[1] for n in nodes if n.get("class") != "android.webkit.WebView"):
                 break
+            prompt = [n for n in nodes if n["clickable"] and n.get("text") in DISMISS]
+            if prompt:              # a Chrome prompt covers the page: answer it the way a customer would
+                h["tap_node"](prompt[0])
             pause(1)
         h["wait_stable"]()
         for _ in range(scrolls):

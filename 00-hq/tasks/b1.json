@@ -945,10 +945,9 @@
   "context_chars": 12000,
   "min_items": 5,
   "tries": 1,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-06T02:20:00Z",
   "output": "00-hq/knowledge/K242.md",
-  "updated": "2026-12-06T02:58:10Z",
-  "vigil_notes": "FIX: incomplete, 0 of 5 required items. Write all 5, numbered 1 to 5."
+  "updated": "2026-12-06T02:58:53Z"
  }
 ]

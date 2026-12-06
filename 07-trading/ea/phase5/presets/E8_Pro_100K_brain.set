@@ -1,10 +1,10 @@
 ; Kalpa gold EA - session brain on E8 Markets "E8 Pro" $100K rules (A422, 6 Dec 2026). LOG-ONLY: sends no orders until the line inp_DryRun is changed. Not a reason to buy a challenge.
 ; Guard rails are the $10K preset's with every dollar line and the lot cap x 10: EA day stop 1.5%, day profit cap 2%, closed-loss cap $1,500, firm limits 2.5% a day and 8% total. Risk 0.50% a trade (the A422 pick; 0.30% is the $10K line).
-; Bot: session brain = Donchian H4 in Asia + London, MSNR fresh_v long H12 (2R) in all sessions, news drift in New York. Backtest 2009-2026: 1,240 trades, +13.2R a year, worst drop 16.6R.
-; A422 simulation, 167 starts 2010-2023, 3 years each, daily profit cap and funded stage with payouts modelled, payout requested at 4% new profit: 139 passed, 92 withdrew at least once, 5 lost with nothing withdrawn, 70 still waiting.
+; Bot: session brain = Donchian H4 in Asia + London, MSNR fresh_v long H12 (2R) in all sessions, news drift in New York. Backtest 2009-2026 (release v1.0.1 numbers): 1,240 trades, +12.9R a year, worst drop 16.6R.
+; Release v1.0.1 numbers, 167 starts 2010-2023, 3 years each, daily profit cap, 2% open-risk cap and funded stage with payouts modelled, payout at 4% new profit: 139 passed, 91 withdrew at least once, 5 lost with nothing withdrawn, 71 still waiting.
 ; Gate for real orders: compile PASS, replay PASS, average R above zero PASS, two demo weeks matching the simulator NOT DONE. Until then inp_DryRun=true: it logs every order it would send.
 ; To arm it, change inp_DryRun to false. That is Akhil's decision and his line to change. The replay is a ceiling (session split and news drift were found in this data), not a promise. Not investment advice.
-; Money (fee not counted): average paid to the trader $1,696 per start over 3 years (1.7% of the account), median $1,642; first payout a median 653 days after the start; 44 of the 92 paid accounts were lost later, after the loss limit moved to $100,000.
+; Money (fee not counted): average paid to the trader $1,661 per start over 3 years, median $1,633; first payout a median 662 days after the start; 43 of the 91 paid accounts were lost later. All numbers: reports/release-v1.0.1-numbers.json.
 ; The lower-timeframe rules and cushion sizing were tested on $100K too and paid less; they are off here. Untested on a $100K demo: the EA's dollar guard tiers were tuned on $10K.
 inp_Stage=1
 inp_Program=8

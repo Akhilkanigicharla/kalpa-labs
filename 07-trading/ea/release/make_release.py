@@ -17,11 +17,12 @@ ROOT = HERE.parents[1]                                   # 07-trading
 EA = ROOT / "ea" / "phase5" / "EA_XAUUSD"
 PRESETS = ROOT / "ea" / "phase5" / "presets"
 REPORTS = ROOT / "reports"
-VERSION = "1.0"
-FINAL = {                                                # preset -> (what it is for, account size, risk %)
-    "E8_Pro_10K_brain.set": ("E8 Pro $10K challenge and funded account, log-only until armed", 10_000, 0.30),
-    "E8_Pro_100K_brain.set": ("E8 Pro $100K challenge and funded account, log-only until armed", 100_000, 0.50),
-    "Demo_SessionBrain_10K.set": ("Demo account $10K: the two-week check against the simulator", 10_000, None),
+VERSION = "1.0.1"
+FINAL = {                                                # preset -> (what it is for, account size, risk %, sends orders)
+    "E8_Pro_10K_brain.set": ("E8 Pro $10K challenge and funded account", 10_000, 0.30, False),
+    "E8_Pro_100K_brain.set": ("E8 Pro $100K challenge and funded account", 100_000, 0.50, False),
+    "Demo_E8_10K_check.set": ("Demo account opened with $10,000: the E8 $10K preset, sending orders", 10_000, 0.30, True),
+    "Demo_E8_100K_check.set": ("Demo account opened with $100,000: the E8 $100K preset, sending orders", 100_000, 0.50, True),
 }
 
 
@@ -31,78 +32,91 @@ def files() -> list[tuple[str, Path]]:
 
 
 def numbers() -> dict:
+    """The one set of numbers (A431): written by final_numbers.py from the replayed trades and the final simulator."""
+    n = json.loads((REPORTS / f"release-v{VERSION}-numbers.json").read_text())
     a = json.loads((REPORTS / "all-timeframes-brain-2026-12-05.json").read_text())
-    f = json.loads((REPORTS / "funded-withdrawals-2026-12-06.json").read_text())
-    ml = json.loads((REPORTS / "ml-brain-2026-12-06.json").read_text())
-    g = {(x["brain"], x["size"], x["cushion"], x["risk"], x["payout_at"]): x for x in f["grid"]}
-    c = {(x["brain"], x["risk"], x["cap_removal"]): x for x in f["correction"]}
-    return dict(bt=a["brains"]["session brain"], f10=g[("session", 10_000.0, False, 0.30, 0.04)], f100=g[("session", 100_000.0, False, 0.50, 0.04)],
-                ch10=c[("session", 0.3, True)], ch100=c[("session", 0.5, True)], ml=ml["trials"]["B-filter"]["money"]["f100k_050"],
-                ml_sess=ml["session brain"]["f100k_050"], alltf=a["e8"]["all-timeframes brain"]["0.50%"])
+    ml = json.loads((REPORTS / "ml-brain-v2-2026-12-06.json").read_text()); ex = json.loads((REPORTS / "exits-2026-12-06.json").read_text())
+    return dict(n, alltf=a["e8"]["all-timeframes brain"]["0.50%"], ml=ml["trials"]["T3 + regime model"]["money"]["f100k_050"], ml_sess=ml["session brain"]["f100k_050"],
+                run=ex["rows"]["let the 12h buy run"])
 
 
 def readme(n: dict) -> str:
-    bt, f10, f100, ch10, ch100 = n["bt"], n["f10"], n["f100"], n["ch10"], n["ch100"]
-    rows = "\n".join(f"| `{k}` | {v[0]} | ${v[1]:,} | {'0.01 lot' if v[2] is None else f'{v[2]:.2f}% a trade'} |" for k, v in FINAL.items())
+    bt, c3, c5, f10, f100 = n["backtest"], n["challenge_10k_030"], n["challenge_10k_050"], n["funded_10k_030"], n["funded_100k_050"]
+    rows = "\n".join(f"| `{k}` | {v[0]} | ${v[1]:,} | {v[2]:.2f}% a trade | {'yes (demo only)' if v[3] else 'no, log-only until armed'} |" for k, v in FINAL.items())
+    hist = "\n".join(f"| {h['where']} | {h['shown']} | {h['why']} |" for h in n["history"])
     return f"""# Kalpa gold EA, release v{VERSION} (6 Dec 2026)
 
-One final version: the EA and only the settings that passed every test from A394 to A426. Built from the repository's
-own reports by `make_release.py`; every file is listed with its checksum in `MANIFEST-v{VERSION}.txt`.
-Research only, not investment advice. Nothing here is a reason to buy a challenge or put in real money.
+The final version: the EA and only the settings that passed every test from A394 to A430. The EA code is the same as v1.0;
+v{VERSION} fixes the numbers (one engine for all of them) and adds two demo-check presets. Every file is listed with its
+checksum in `MANIFEST-v{VERSION}.txt`. Research only, not investment advice. Nothing here is a reason to buy a challenge.
 
 ## What it trades (gold, XAUUSD)
 
 - **12h buy** (all sessions): the MSNR fresh_v long on the 12-hour chart, target 2R.
 - **H4 trend breakout** (Asia and London only): close beyond the last 20 H4 bars, exit on a 10-bar break the other way.
-- **News drift** (New York only): 125 minutes after a US jobs, CPI or Fed release, trade in the direction of the move if it was at least one daily ATR; hold 24 hours. The release dates are built in to December 2027; after the last date the EA stops trading news on its own.
+- **News drift** (New York only): 125 minutes after a US jobs, CPI or Fed release, trade in the direction of the move if it was at least one hourly ATR(14); hold 24 hours. Release dates are built in to December 2027; after the last date the EA stops trading news on its own.
 
-## What was tested and left out, and why
+## The presets
 
-| Tried | Result | Why it is not in v{VERSION} |
-|---|---|---|
-| H1, M30, M15, M5 rules (A420) | more R a year | on E8 rules {n['alltf']['passed']} of 186 challenges passed and {n['alltf']['failed']} failed at 0.50% |
-| Earned size, ADX gate, cushion sizing (A421) | small gain on the old simulator | paid less once the daily profit cap was modelled (A422) |
-| ML layer: LightGBM + Chronos-2 (A426) | real but small skill | best version paid ${n['ml']['mean_paid']:,.0f} against ${n['ml_sess']['mean_paid']:,.0f} but lost {n['ml']['lost']} of {n['ml']['starts']} funded accounts against {n['ml_sess']['lost']} |
-| 60%, 67%, 70% win-rate versions, 19-strategy brain, price forecasters | lose money after spread | see A394-A410 |
-
-## The presets in this release
-
-| File | Use | Account | Risk |
-|---|---|---|---|
+| File | Use | Account | Risk | Sends orders |
+|---|---|---|---|---|
 {rows}
 
-The two E8 presets have `inp_DryRun=true`: they log every decision and send no order. Arming one is Akhil's decision
-alone, and only after the demo check below matches the simulator.
+The two demo-check presets are the E8 presets line for line except `inp_DryRun=false`. Run them on demo accounts opened
+with exactly that balance, so the demo shows the same sizes, skips and guard rails the E8 account will.
 
-## Numbers (backtest and simulation, March 2009 to 4 December 2026, spread $0.20)
+## The numbers (one engine: trades replayed minute by minute, E8 daily profit cap, 2% open-risk cap, payouts)
 
-- {bt['trades']:,} trades, about {bt['per_year']:.0f} a year; +{bt['r_a_year']}R a year; worst drop {bt['worst_drop_r']}R; {bt['years_up']} of {bt['years']} years up; 2026 so far {bt['r_2026']:+.1f}R.
-- E8 challenge only (186 monthly starts, daily profit cap modelled): at 0.30% {ch10['passed']} passed, {ch10['failed']} failed, {ch10['idle']} closed for 60 idle days; at 0.50% {ch100['passed']} passed, {ch100['failed']} failed.
-- E8 Pro $100K at 0.50%, 3 years, payout asked at 4% new profit ({f100['starts']} starts): {f100['passed']} passed, {f100['paid']} withdrew at least once, {f100['lost']} lost with nothing withdrawn; mean paid to the trader ${f100['mean_paid']:,.0f}, median ${f100['median_paid']:,.0f}; first payout a median {f100['median_days_to_first_payout']:.0f} days after the start. Fee not counted.
-- E8 Pro $10K at 0.30%, same test: {f10['paid']} of {f10['starts']} withdrew within 3 years, mean paid ${f10['mean_paid']:,.0f}. On $10K at 0.30%, about half of the 2025-26 signals (68 of 132; the H4 breakout only 29%) had stops too wide to place even 0.01 lot, so the EA skipped them.
-- 513 ideas were tried on this same data. Expect real results below these numbers.
+- Backtest {n['first_trade'][:10]} to {n['last_trade'][:10]}, spread $0.20: {bt['trades']:,} trades, about {bt['per_year']:.0f} a year; +{bt['r_a_year']}R a year (+{bt['r_year_first_half']}R before 2018, +{bt['r_year_second_half']}R after); worst drop {bt['worst_drop_r']}R; {bt['years_up']} of {bt['years']} years up; 2026 so far {bt['r_2026']:+.1f}R.
+- E8 $10K challenge ({c3['starts']} monthly starts, no time limit): at 0.30% {c3['passed']} passed, {c3['failed']} failed, {c3['idle']} closed for 60 idle days, median {c3['median_days']:.0f} days to pass; at 0.50% {c5['passed']} passed, {c5['failed']} failed, median {c5['median_days']:.0f} days.
+- E8 Pro $100K at 0.50%, 3 years, payout asked at 4% new profit ({f100['starts']} starts): {f100['passed']} passed, {f100['paid']} withdrew at least once, {f100['lost']} lost with nothing withdrawn, {f100['waiting']} still waiting; mean paid to the trader ${f100['mean_paid']:,.0f}, median ${f100['median_paid']:,.0f}; first payout a median {f100['median_days_to_first_payout']:.0f} days after the start. Fee not counted.
+- E8 Pro $10K at 0.30%, same test: {f10['passed']} passed, {f10['paid']} withdrew, {f10['lost']} lost; mean paid ${f10['mean_paid']:,.0f}. On $10K about half of the recent signals are too wide to place even 0.01 lot at 0.30%.
+- 522 ideas were tried on this same data. Expect real results below these numbers.
 
-## Before any real money (all four needed: three done, one not)
+## Why earlier reports showed other numbers for the same bot
 
-1. The EA compiles with 0 errors (done in GitHub Actions on every change to the EA).
-2. The E8 replay passes (done: numbers above).
-3. Average R above zero in both halves of the data and in the last two years (done; 2026 alone is below zero so far).
-4. **Two weeks on a demo account whose trades match the simulator (not done).** Run `Demo_SessionBrain_10K.set`, then send the MT5 History screenshot.
+| Where | Shown | Why it differs |
+|---|---|---|
+{hist}
+
+## What was tested and left out
+
+| Tried | Why it is not in v{VERSION} |
+|---|---|
+| H1, M30, M15, M5 rules (A420) | on E8 rules {n['alltf']['passed']} of 186 challenges passed and {n['alltf']['failed']} failed at 0.50% |
+| ML layer v1 and v2: LightGBM, XGBoost, ExtraTrees, Chronos-2 (A426, A429) | real but small skill; the best paid ${n['ml']['mean_paid']:,.0f} against ${n['ml_sess']['mean_paid']:,.0f} but lost {n['ml']['lost']} of {n['ml']['starts']} funded accounts against {n['ml_sess']['lost']} |
+| Trailing stops, breakeven, half off (A430) | none paid more; letting the 12h buy trail made +{n['run']['r_a_year']}R a year but lost {n['run']['f100k_050']['lost']} funded accounts under the daily profit cap |
+| Earned size, ADX gate, cushion sizing (A421); 60-70% win-rate versions; price forecasters | paid less or lost money after spread |
+
+## Code checked against the simulator (A431)
+
+News timing (pre close 5 minutes before, post close 120 minutes after, entry at +125), the ATR used for the news move and
+stop, the 24-hour hold (wall clock, so a Friday trade closes at Monday's first price), lot sizing with the 0.01-lot rule
+(skip if 0.01 lot risks more than 1.5 x the budget), the 2% open-risk cap: the EA source matches the simulator. The Donchian
+and trend rules have line-for-line tests (`tests/test_ea_donchian.py`, `tests/test_all_tf_brain.py`).
+
+## Road to an E8 account
+
+1. Compile 0 errors: done in GitHub Actions on every EA change.
+2. E8 replay with no failed challenge: done (above).
+3. Average R above zero before and after 2018 and in the last two years: done; 2026 alone is below zero so far.
+4. **Two weeks of `Demo_E8_10K_check.set` (or the $100K one) on a demo opened with that balance, every trade matching the simulator: not done.** Send the MT5 History.
+5. Only then: the matching E8 preset with `inp_DryRun` changed by Akhil. Buying a challenge and arming are his decisions.
 
 ## Install (on the server, by Akhil)
 
-`sudo PRESET=E8_Pro_10K_brain.set bash setup_mt5_free_cloud.sh Kalpa_Gold_EA_v{VERSION}.zip` (or another preset from the table). Full steps: `07-trading/ea/cloud/README.md`. Akhil types the MT5 password himself; it is never stored in this repository.
+`sudo PRESET=Demo_E8_10K_check.set bash setup_mt5_free_cloud.sh Kalpa_Gold_EA_v{VERSION}.zip`. Full steps: `07-trading/ea/cloud/README.md`. Akhil types the MT5 password himself; it is never stored in this repository.
 
 ## Safety built in
 
-Day loss stop below the firm's daily limit and a cap on the day's closed loss; a 2% daily profit cap on the E8 presets;
-the firm's overall loss limit in the settings; a guard around the broker's daily rollover; no new entries 120 minutes either
-side of big US news (the news drift enters 125 minutes after); from Friday 22:00 server time pending orders are cancelled,
-open risk is cut and no new trades start; a lot cap; log-only mode. No martingale and no grid.
+Day loss stop below the firm's daily limit and a cap on the day's closed loss; a 2% daily profit cap; the firm's overall
+loss limit in the settings; a guard around the broker's daily rollover; no new entries 120 minutes either side of big US
+news (the news drift enters 125 minutes after); from Friday 22:00 server time pending orders are cancelled, open risk is cut
+and no new trades start; at most 2% of equity at risk in open trades; a lot cap; log-only mode. No martingale and no grid.
 
 ## Undo
 
-Remove the EA from the chart, or set `inp_DryRun=true` and restart it: no new orders are sent. Earlier zips stay in the
+Remove the EA from the chart, or set `inp_DryRun=true` and restart it: no new orders are sent. Earlier versions stay in the
 repository history; `git log -- 07-trading/ea` lists every change.
 """
 

@@ -1,11 +1,11 @@
 ; Kalpa gold EA - session brain on E8 Markets "E8 Pro" $10K rules (A419, 5 Dec 2026). LOG-ONLY: sends no orders until the line inp_DryRun is changed.
 ; Guard rails are E8_Pro_10K_challenge.set unchanged: risk 0.30% a trade, EA day stop 1.5%, day profit cap 2%, closed-loss cap $150, firm limits 2.5% a day and 8% total.
-; Bot: session brain = Donchian H4 in Asia + London, MSNR fresh_v long H12 (2R) in all sessions, news drift in New York. Backtest 2009-2026: 1,240 trades, +13.2R a year, worst drop 16.6R.
-; E8 replay, 186 challenges started monthly 2010-2025, no time limit, with E8's daily profit cap removal (A422): at 0.30% risk 180 passed, 0 failed, 6 idle; at 0.50% risk 183 passed, 0 failed. Inside 3 years of the start (167 starts): 126 passed at 0.30%, 137 at 0.50%.
+; Bot: session brain = Donchian H4 in Asia + London, MSNR fresh_v long H12 (2R) in all sessions, news drift in New York. Backtest 2009-2026 (release v1.0.1 numbers): 1,240 trades, +12.9R a year, worst drop 16.6R.
+; E8 challenge, 186 monthly starts 2010-2025, daily profit cap and 2% open-risk cap modelled: at 0.30% risk 180 passed, 0 failed, 6 idle (median 741 days to pass); at 0.50% risk 183 passed, 0 failed (median 516 days).
 ; Gate for real orders: compile PASS, replay PASS, average R above zero PASS, two demo weeks matching the simulator NOT DONE. Until then inp_DryRun=true: it logs every order it would send.
 ; To arm it, change inp_DryRun to false. That is Akhil's decision and his line to change. The replay is a ceiling (session split and news drift were found in this data), not a promise. Not investment advice.
-; A422 (6 Dec 2026): the A421 additions (earned-size lower timeframes, cushion sizing) are taken out again. With the daily profit cap and a 3-year limit modelled, the plain session brain passed more often (126 against 112 of 167 at 0.30%) and paid out more.
-; Money, same simulation with payouts ($10K, 3 years, fee not counted): average paid to the trader $37 to $42 per start at 0.30% risk, $97 to $146 at 0.50%; about half of the starts withdrew nothing in 3 years.
+; All numbers: 07-trading/reports/release-v1.0.1-numbers.json (one engine, A431). Earlier reports showed other figures for the same bot; README-v1.0.1.md explains each.
+; Money ($10K, 0.30%, 3 years, payout at 4%, fee not counted): 126 of 167 passed, 40 withdrew, 0 lost, mean paid $43. About half the signals are too wide to place even 0.01 lot at 0.30% on $10K.
 inp_Stage=1
 inp_Program=8
 inp_AccountSize=10000

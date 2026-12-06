@@ -1,0 +1,87 @@
+{
+ "version": "1.0.1",
+ "trades_file": "release-v1.0.1-trades.csv",
+ "backtest": {
+  "trades": 1240,
+  "per_year": 69.4,
+  "total_r": 232.3,
+  "years": 18,
+  "r_a_year": 12.9,
+  "worst_drop_r": 16.6,
+  "years_up": 15,
+  "r_2026": -0.8,
+  "r_year_first_half": 14.57,
+  "r_year_second_half": 11.34,
+  "r_last_two_years": 38.91
+ },
+ "funded_100k_050": {
+  "starts": 167,
+  "passed": 139,
+  "paid": 91,
+  "lost": 5,
+  "waiting": 71,
+  "lost_share": 0.03,
+  "median_days_to_pass": 443.0,
+  "median_days_to_first_payout": 662.0,
+  "mean_paid": 1661.0,
+  "median_paid": 1633.0,
+  "mean_paid_pct": 1.66,
+  "mean_payouts": 0.9,
+  "funded_lost_after_payout": 43,
+  "alive_at_3y": 94
+ },
+ "funded_10k_030": {
+  "starts": 167,
+  "passed": 126,
+  "paid": 40,
+  "lost": 0,
+  "waiting": 127,
+  "lost_share": 0.0,
+  "median_days_to_pass": 682.35,
+  "median_days_to_first_payout": 927.5,
+  "mean_paid": 43.0,
+  "median_paid": 0.0,
+  "mean_paid_pct": 0.43,
+  "mean_payouts": 0.2,
+  "funded_lost_after_payout": 14,
+  "alive_at_3y": 112
+ },
+ "challenge_10k_030": {
+  "starts": 186,
+  "passed": 180,
+  "failed": 0,
+  "idle": 6,
+  "median_days": 741.3
+ },
+ "challenge_10k_050": {
+  "starts": 186,
+  "passed": 183,
+  "failed": 0,
+  "idle": 0,
+  "median_days": 515.7
+ },
+ "first_trade": "2009-01-09 17:35:00",
+ "last_trade": "2026-11-27 15:20:00",
+ "history": [
+  {
+   "where": "A419/A420 (5 Dec)",
+   "shown": "+13.2R a year",
+   "why": "trade list as first simulated; years counted 2009-2026 including the part year 2009"
+  },
+  {
+   "where": "A422 (6 Dec)",
+   "shown": "$1,696 mean paid on $100K",
+   "why": "no open-risk cap in the simulator; trade list as first simulated"
+  },
+  {
+   "where": "A426, A429 (6 Dec)",
+   "shown": "$1,433 mean paid on $100K",
+   "why": "starts only from 2012 (the ML needed two years of trades to learn from)"
+  },
+  {
+   "where": "A430 (6 Dec)",
+   "shown": "$1,661 mean paid on $100K",
+   "why": "same engine as the final numbers; this file is that run, saved once"
+  }
+ ]
+}

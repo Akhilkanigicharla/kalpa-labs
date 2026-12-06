@@ -97,7 +97,7 @@ def test_100k_preset_is_the_10k_session_brain_scaled_by_ten_at_the_pick_risk_and
     same = set(a) - {"inp_AccountSize", "inp_ProfitTarget", "inp_DailyLossLimit", "inp_MixRiskPct", "inp_RiskPct"}
     assert all(a[k] == b[k] for k in same) and set(b) - set(a) == {"inp_MixMaxLot", "inp_LotHardCap"}
     head = (PRESETS / "E8_Pro_100K_brain.set").read_text().splitlines()[:8]
-    assert "LOG-ONLY" in head[0] and "Not a reason to buy" in head[0] and f"${pick['mean_paid']:,.0f}" in head[6] and f"{pick['paid']} withdrew" in head[3]
+    assert "LOG-ONLY" in head[0] and "Not a reason to buy" in head[0] and "release-v1.0.1-numbers.json" in head[6]     # A431: header numbers come from the release file (tests/test_release.py)
     p10 = rep["picks"]["10000"]; assert p10["brain"] == "session" and p10["cushion"] is False
     on = sorted(k for k, v in a.items() if k.startswith("inp_W_") and float(v) > 0); assert on == ["inp_W_DonchH4", "inp_W_FreshLongH12", "inp_W_NewsDrift"]
 

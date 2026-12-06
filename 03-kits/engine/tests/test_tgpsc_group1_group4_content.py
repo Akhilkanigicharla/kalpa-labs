@@ -27,7 +27,9 @@ def _lines(kit):
 def test_a_note_for_every_line_copied_unchanged_or_new_without_new_numbers(kit):
     doc, (total, fresh) = J(f"exam-kits/memory/{kit}.json"), KITS[kit]
     notes = doc["notes"]
-    assert [n["topic"] for n in notes] == _lines(kit) and len(notes) == total                  # same lines, same order
+    order = {t: i for i, t in enumerate(_lines(kit))}                                         # every line has notes, in syllabus order
+    assert set(n["topic"] for n in notes) == set(order) and len(notes) == total
+    assert [order[n["topic"]] for n in notes] == sorted(order[n["topic"]] for n in notes)
     assert doc["review"]["open"] or doc["review"].get("second_review")
     new = [n for n in notes if n["from"] == "new"]
     assert len(new) == fresh
@@ -67,7 +69,6 @@ def test_group1_guide_says_what_the_notification_and_two_sources_say():
     for said in ("900 marks", "150 objective questions, 150 marks, 2½ hours", "qualifying paper", "English, Telugu or Urdu", "No. 02/2024",
                  "563 posts", "October 2024", "30 March 2025", "5 February 2026"):
         assert said in text, said
-    units = [t.split(":")[0].split(" (")[0] for t in _lines("tgpsc-group-1")[27:]]            # Papers II to VI: I.1 ... III.5 in each
-    assert len(set(units)) == 15 and len(dict.fromkeys(zip(units, units))) == 15
+    assert len(_lines("tgpsc-group-1")[27:]) == 75                                              # Papers II to VI: 5 official items in each of their 15 parts
     assert not kit.get("target_pct") and len(kit["resources"]["mocks"]) == 3                    # 2024 Preliminary Test paper and key, and the past-papers page
     assert not re.search(r"guarantee|sure shot|crack", json.dumps(kit["guide"]), re.I)

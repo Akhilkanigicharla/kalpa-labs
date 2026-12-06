@@ -124,7 +124,7 @@ def from_yaml(d):
 def from_json(e):
     secs = [(p["name"], s) for p in e["papers"] for s in p["sections"]]
     names = [s["name"] for _, s in secs]
-    subjects = [{"en": s["name"] if names.count(s["name"]) == 1 else f"{s['name']} · {p}", "te": ""} for p, s in secs]
+    subjects = [{"en": s["name"] if names.count(s["name"]) == 1 else f"{s['name']} · {p}", "te": str(s.get("name_te", ""))} for p, s in secs]
     te = e.get("topics_te") or {}                                 # optional Telugu topic text, keyed by the English line
     lost = set(te) - {t for _, s in secs for t in s["topics"]}
     if lost:

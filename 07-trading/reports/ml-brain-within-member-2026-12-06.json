@@ -1,0 +1,40 @@
+{
+ "A": [
+  {
+   "12h buy": 0.465,
+   "Donchian H4": 0.564,
+   "Donchian H1 (H4 trend, Asia/London)": 0.506,
+   "Donchian M30 (H4 trend, Asia/London)": 0.553,
+   "X 15min entry, H4 exit": 0.603,
+   "X 5min entry, H4 exit": 0.611,
+   "News drift": 0.46
+  },
+  0.5709
+ ],
+ "A_controls": [
+  0.5027,
+  0.5078,
+  0.5144,
+  0.4728,
+  0.4691
+ ],
+ "B": [
+  {
+   "12h buy": 0.476,
+   "Donchian H4": 0.584,
+   "Donchian H1 (H4 trend, Asia/London)": 0.528,
+   "Donchian M30 (H4 trend, Asia/London)": 0.554,
+   "X 15min entry, H4 exit": 0.611,
+   "X 5min entry, H4 exit": 0.61,
+   "News drift": 0.495
+  },
+  0.5776
+ ],
+ "B_controls": [
+  0.5056,
+  0.4993,
+  0.5131,
+  0.4648,
+  0.4731
+ ]
+}

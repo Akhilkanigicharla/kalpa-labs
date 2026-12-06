@@ -30,6 +30,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py jobcard --md`; the rest
 | Performance Budgets (page + JS < 250 KB) | PASS | index.html: 32 KB |
 | Timeouts (every server fetch() call has signal: AbortSignal.timeout) | PASS | 2 server file(s) checked per call |
 | Authentication: login safety (tokens, JWT, roles, OTP, default passwords, account-exists replies) | PASS | no token in localStorage, JWTs verified, no default passwords |
+| Cookies, logs, redirects (COOKIE-FLAGS, LOG-SECRET, OPEN-REDIRECT) | PASS | no cookie missing HttpOnly/Secure/SameSite, no secret logged, no request-built redirect |
 | Database rules (RLS on every table, security_invoker views, DEFINER functions pin search_path) | PASS | 4 SQL file(s) checked |
 
 ## All 113 items (fill: done / not relevant + why / missing + roadmap id)

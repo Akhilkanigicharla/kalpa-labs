@@ -154,6 +154,28 @@ def test_real_workflows_have_no_fail():
     assert row and row[1] == "PASS", row
 
 
+def test_web_rules(tmp_path):
+    bad = tmp_path / "fn.js"
+    bad.write_text("export default async (req) => {\n"
+                   "  console.log('key', process.env.OPENAI_API_KEY);\n"
+                   "  console.log(req.headers.get('Authorization'));\n"
+                   "  document.cookie = 'sid=' + id;\n"
+                   "  return new Response('', { headers: { 'Set-Cookie': `sid=${id}; Path=/`,\n"
+                   "    'Location': new URL(req.url).searchParams.get('next') } });\n}\n", encoding="utf-8")
+    good = tmp_path / "ok.js"
+    good.write_text("export default async (req) => {\n"
+                    "  console.log('key set:', Boolean(process.env.OPENAI_API_KEY));\n"
+                    "  if (document.cookie === '') {}\n"
+                    "  return new Response('', { headers: { 'Set-Cookie': `sid=${id}; HttpOnly; Secure;\n"
+                    "    SameSite=Lax; Path=/`, 'Location': '/thanks' } });\n}\n", encoding="utf-8")
+    hits = e.web_hits(bad, True)
+    assert {r for r, _ in hits} == {"COOKIE-FLAGS", "COOKIE-JS", "LOG-SECRET", "OPEN-REDIRECT"}, hits
+    assert ("LOG-SECRET", 2) in hits and ("LOG-SECRET", 3) in hits and ("OPEN-REDIRECT", 6) in hits
+    assert e.web_hits(good, True) == []
+    assert {r for r, _ in e.web_hits(bad, False)} == {"COOKIE-JS", "LOG-SECRET"}   # server-only rules skip browser code
+    assert e.web_row([], [bad])[1] == "FAIL" and e.web_row([good], [good])[1] == "PASS"
+
+
 if __name__ == "__main__":   # CI runs this file with plain python3 (quality.yml), so give tmp_path tests a folder
     import inspect, tempfile
     tests = [(n, f) for n, f in list(globals().items()) if n.startswith("test_") and callable(f)]

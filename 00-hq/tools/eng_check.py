@@ -238,6 +238,40 @@ def ci_row(paths):
             "FAIL" if bad else "PASS", ", ".join(bad[:6]) or f"{len(paths)} workflow(s) checked")
 
 
+WEB = [   # A428 rules 11-13 (from eng_audit): (rule, severity, where, pattern); where "server" skips browser code
+    ("COOKIE-FLAGS", "HIGH", "server", r"(?i)[\"']set-cookie[\"']\s*[:,]|\bcookies\.set\(|\bres\.cookie\(|\bserialize\("),
+    ("COOKIE-JS", "MEDIUM", "any", r"\bdocument\.cookie\s*=(?!=)"),
+    ("LOG-SECRET", "HIGH", "any", r"console\.(log|info|warn|error|debug)\(.*((?<!Boolean\()(?<!!!)process\.env\.\w*(KEY|SECRET|TOKEN|PASSWORD)|(?i:headers\.get\(\s*[\"']authorization|headers\.authorization|headers\[\s*[\"']authorization))"),
+    ("OPEN-REDIRECT", "MEDIUM", "server", r"([\"']Location[\"']\s*:|Response\.redirect\()[^,}]*(query|searchParams|queryStringParameters|req\.|event\.|request\.)"),
+]
+
+
+def web_hits(path, server):
+    """(rule, line) for cookie flags, secrets in logs and open redirects in one JS file."""
+    lines = path.read_text(encoding="utf-8", errors="ignore").splitlines()
+    out = []
+    for i, ln in enumerate(lines, 1):
+        if ln.strip().startswith(("//", "*", "/*")) or WAIVE.search(ln):
+            continue
+        for rule, _, where, pat in WEB:
+            if (where == "server" and not server) or not re.search(pat, ln):
+                continue
+            if rule == "COOKIE-FLAGS":   # the flags may sit on the next lines of the same statement
+                stmt = " ".join(lines[i - 1:i + 3]).lower()   # this line + 3 (cookie strings hold ';', so no statement end)
+                if all(f in stmt for f in ("httponly", "secure", "samesite")):
+                    continue
+            out.append((rule, i))
+    return out
+
+
+def web_row(browser, server):
+    sev = {r: s for r, s, _, _ in WEB}
+    hits = [(p, r, n) for files_, srv in ((browser, False), (server, True)) for p in files_ for r, n in web_hits(p, srv)]
+    hard = [h for h in hits if sev[h[1]] == "HIGH"]
+    note = "; ".join(f"{p.name}:{n} {r}" for p, r, n in (hard or hits)[:4]) or "no cookie missing HttpOnly/Secure/SameSite, no secret logged, no request-built redirect"
+    return ("Cookies, logs, redirects (COOKIE-FLAGS, LOG-SECRET, OPEN-REDIRECT)", "FAIL" if hard else ("WARN" if hits else "PASS"), note)
+
+
 def files(folder, exts):
     base = ROOT / folder
     if not base.exists():
@@ -359,6 +393,7 @@ def run(name):
         add("Performance Budgets (page + JS < 250 KB)", size < 250_000, f"{big.name}: {size // 1024} KB")
     res.append(timeout_row(srv))
     res.append(login_row([p for p in js if p.suffix != ".html"], srv))
+    res.append(web_row([p for p in js if p.suffix != ".html"], srv))
     res += [r for r in [sql_row(files(SQL[name], {".sql"})) if name in SQL else None] if r]
     if name == "hq-site":   # A428: the repo's GitHub workflows belong to HQ
         res.append(ci_row(files(".github/workflows", {".yml", ".yaml"})))

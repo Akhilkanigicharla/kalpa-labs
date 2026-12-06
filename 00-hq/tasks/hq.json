@@ -1661,7 +1661,7 @@
  },
  {
   "priority": "P2",
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-07T05:30:00Z",
   "world": "hq",
   "owner": "Vigil",
@@ -1669,13 +1669,13 @@
   "read": [
    "00-hq/design/ENGINEERING-CHECKS.md"
   ],
-  "updated": "2026-12-06T20:40:23Z",
+  "updated": "2026-12-07T06:00:00Z",
   "id": "K258",
   "title": "A428 part 4 prep: COOKIE-FLAGS, LOG-SECRET, OPEN-REDIRECT test cases (JS, Netlify functions)",
   "details": "For each of 3 rules write: one plain-English risk line, 2 BAD and 2 GOOD JavaScript snippets (max 6 lines each, Netlify function style: `Set-Cookie` header without HttpOnly/Secure/SameSite; console.log of a token/secret/password/authorization header; redirect `Location` built from a query parameter without an allow-list), and the OWASP cheat-sheet URL that names the rule, marked VERIFIED/UNVERIFIED.",
   "min_items": 3,
   "tries": 1,
-  "vigil_notes": "FIX: incomplete, 0 of 3 required items. Write all 3, numbered 1 to 3."
+  "vigil_notes": "Superseded: Claude wrote the cases itself in test_web_rules (A428 part 4). No more work needed."
  },
  {
   "priority": "P2",
@@ -1694,5 +1694,21 @@
   "min_items": 4,
   "tries": 1,
   "vigil_notes": "FIX: incomplete, 0 of 4 required items. Write all 4, numbered 1 to 4."
+ },
+ {
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-07T06:00:00Z",
+  "world": "hq",
+  "owner": "Vigil",
+  "context_chars": 12000,
+  "read": [
+   "00-hq/design/ENGINEERING-CHECKS.md"
+  ],
+  "updated": "2026-12-07T06:00:00Z",
+  "id": "K260",
+  "title": "A428 part 6 prep: UNSAFE-LOAD, TEXT-ENCODING, NAIVE-DATETIME test cases (Python)",
+  "details": "For each of 3 rules write: one plain-English risk line, 2 BAD and 2 GOOD Python snippets (max 6 lines each: pickle.load / yaml.load without SafeLoader / torch.load without weights_only on files from outside; open() for text with no encoding=; datetime.now() / utcnow() with no tz), and the OWASP, CWE or Python-docs URL, marked VERIFIED/UNVERIFIED.",
+  "min_items": 3
  }
 ]

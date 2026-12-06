@@ -885,15 +885,15 @@
   "world": "b1",
   "priority": "P2",
   "owner": "Research",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-06T09:30:00Z",
   "context_chars": 6000,
   "min_items": 4,
   "title": "A349 prep: how long Netlify keeps Forms submissions, function logs, deploy logs and analytics (Free plan)",
   "details": "For each of the 4 data types give: retention period on the Free plan, whether a user can delete it and how, and two source URLs (Netlify's own docs page first, then a second source). Write 'unverified' where the docs do not say. Markdown table, 4 rows.",
-  "updated": "2026-12-05T22:10:58Z",
+  "updated": "2026-12-06T00:46:29Z",
   "tries": 2,
-  "vigil_notes": "FIX: incomplete, 0 of 4 required items. Write all 4, numbered 1 to 4."
+  "output": "00-hq/knowledge/K237.md"
  },
  {
   "id": "K238",
@@ -907,12 +907,11 @@
   "details": "Translate the 5 owner-report lines built by monthlyRoi() and the weekly line from weeklyCostLine() in 01-botbhai/botbhai/core/costmeter.js into Telugu script, Hindi script, Tenglish and Hinglish. Keep {placeholders} for numbers and the business name, keep the ₹ sign and the words \"before GST\" meaning. Plain words a salon or gym owner uses. Output a table: line key | English | Telugu | Hindi | Tenglish | Hinglish.",
   "min_items": 6,
   "tries": 2,
-  "status": "todo",
+  "status": "review",
   "priority": "P2",
   "created": "2026-12-05T22:45:00Z",
-  "updated": "2026-12-05T22:55:22Z",
-  "output": "00-hq/knowledge/K238.md",
-  "vigil_notes": "FIX: incomplete, 4 of 6 required items. Write all 6, numbered 1 to 6."
+  "updated": "2026-12-06T00:45:42Z",
+  "output": "00-hq/knowledge/K238.md"
  },
  {
   "id": "K239",

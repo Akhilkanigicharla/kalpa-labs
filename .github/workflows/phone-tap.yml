@@ -1,0 +1,85 @@
+# A296: real-phone tap test. A free Android emulator on this runner opens our own BotBhai preview build in Chrome and
+# taps every link, button and form field, light + dark, with a screenshot after each tap. Never production, never a
+# real phone. Emulator + system image from Google's Android SDK on the runner; phone-harness (MIT) from PyPI, unmodified.
+name: phone-tap
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 3 * * 1"   # Mondays 09:11 IST, after zap-preview
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phone-tap
+  cancel-in-progress: true
+
+env:
+  IMG: "system-images;android-34;google_apis;x86_64"
+  DO_NOT_TRACK: "1"                  # phone-harness sends no telemetry
+  PHONE_HARNESS_NO_UPDATE_CHECK: "1"
+
+jobs:
+  tap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install
+        run: |
+          pip install pillow==12.3.0 phone-harness==0.3.3
+          npm ci --prefix 02-jobcard --no-audit --no-fund   # zap_preview.py serve builds JobCard too
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          echo "$ANDROID_HOME/emulator" >> "$GITHUB_PATH"
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Boot emulator (Pixel 6, Android 14)
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin"
+          yes | "$SDKM/sdkmanager" --licenses > /dev/null || true
+          "$SDKM/sdkmanager" "emulator" "platform-tools" "$IMG" > /dev/null
+          echo no | "$SDKM/avdmanager" create avd -n ph -k "$IMG" -d pixel_6 --force
+          nohup emulator -avd ph -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > /tmp/emu.log 2>&1 &
+          adb wait-for-device
+          for i in $(seq 1 120); do
+            [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" ] && break; sleep 3
+          done
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
+          adb shell pm list packages | grep -q com.android.chrome || { echo "no Chrome on this image"; exit 1; }
+      - name: Build + serve BotBhai preview on 8601
+        run: |
+          nohup python3 00-hq/site/tests/zap_preview.py serve > /tmp/serve.log 2>&1 &
+          for i in $(seq 1 60); do curl -fsS -o /dev/null http://127.0.0.1:8601/ && break; sleep 2; done
+          adb reverse tcp:8601 tcp:8601   # the phone's localhost:8601 = this runner's 127.0.0.1:8601
+      - name: Tap every target (light + dark)
+        run: |
+          phone-harness <<'PY'
+          import sys; sys.path.insert(0, "00-hq/site/tests"); import phone_tap
+          for theme in ("light", "dark"):
+              phone_tap.drive(globals(), "http://localhost:8601/", phone_tap.PAGES, "phone-tap", theme)
+          PY
+      - name: Judge
+        run: python3 00-hq/site/tests/phone_tap.py judge phone-tap
+      - name: Summary
+        if: always()
+        run: |
+          [ -f phone-tap/report.md ] && cat phone-tap/report.md >> "$GITHUB_STEP_SUMMARY"
+          tail -20 /tmp/emu.log || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phone-tap
+          path: phone-tap/
+          retention-days: 30

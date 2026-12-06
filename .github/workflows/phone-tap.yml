@@ -19,6 +19,7 @@ env:
   IMG: "system-images;android-34;google_apis;x86_64"
   DO_NOT_TRACK: "1"                  # phone-harness sends no telemetry
   PHONE_HARNESS_NO_UPDATE_CHECK: "1"
+  ANDROID_AVD_HOME: /home/runner/.android/avd   # avdmanager and emulator must agree on this
 
 jobs:
   tap:
@@ -51,7 +52,9 @@ jobs:
           echo "::group::sdkmanager"; date
           timeout 600 "$SDKM/sdkmanager" "emulator" "platform-tools" "$IMG" | tail -3; date
           echo "::endgroup::"
-          echo no | "$SDKM/avdmanager" create avd -n ph -k "$IMG" -d pixel_6 --force
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo no | "$SDKM/avdmanager" create avd -n ph -k "$IMG" -d pixel_6 --force -p "$ANDROID_AVD_HOME/ph.avd"
+          "$ANDROID_HOME/emulator/emulator" -list-avds
           ls -la /dev/kvm
           nohup "$ANDROID_HOME/emulator/emulator" -avd ph -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > /tmp/emu.log 2>&1 &
           timeout 300 adb wait-for-device || { tail -40 /tmp/emu.log; exit 1; }

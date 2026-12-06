@@ -161,7 +161,7 @@ def extras(e, y, subjects):
         for sub, ys in zip(subjects, y["subjects"]):
             lab = str(ys.get("paper", ""))
             sub["p"] = next((i for i, p in enumerate(papers) if lab and (p["en"] == lab or p["en"].startswith(lab + ":"))), -1)
-            sub["m"] = marks.get(ys["name"], 0)
+            sub["m"] = marks.get(ys["name"]) or marks.get(ys["name"].split(" · ", 1)[-1], 0)   # "Paper II · I. …" names the JSON section "I. …"
     else:
         i = 0
         for pi, p in enumerate(e["papers"]):
@@ -255,7 +255,11 @@ def memory(kid):
     f = KITS / "exam-kits" / "memory" / f"{kid}.json"
     if not f.exists():
         return {}
-    return {n["topic"]: {"en": str(n["en"])[:400], "te": str(n.get("te", ""))[:400]} for n in json.loads(f.read_text(encoding="utf-8"))["notes"]}
+    out = {}                                                           # several notes may sit on one official item: shown one after another
+    for n in json.loads(f.read_text(encoding="utf-8"))["notes"]:
+        m = out.setdefault(n["topic"], {"en": [], "te": []})
+        m["en"].append(str(n["en"])[:400]); m["te"].append(str(n.get("te", ""))[:400])
+    return {k: {"en": "\n\n".join(v["en"]), "te": "\n\n".join(x for x in v["te"] if x)} for k, v in out.items()}
 
 
 def exam_flags(pattern):
@@ -309,13 +313,22 @@ def kit_json(k):
             if len(parts) > 1:
                 row["part"] = [pi, len(parts)]; row["head"] = part_head(t["en"])
             topics.append({**row, **({"te": t["te"]} if t["te"] else {}), **({"mem": mem[t["en"]]} if t["en"] in mem else {})})
-    return {"id": k["id"], "short": k["short"], "name": k["name"], "name_te": k["name_te"], "body": k["body"], "official": k["official"],
+    out = {"id": k["id"], "short": k["short"], "name": k["name"], "name_te": k["name_te"], "body": k["body"], "official": k["official"],
             "lang": "te" if TELUGU_FIRST.match(k["id"]) else "en", "contact": contact()["email"],
             "checked": k["checked"], "plan": k["plan"], "subjects": k["subjects"], "topics": topics, "dates": k["dates"],
             "papers": k.get("papers", []), "res": k.get("res", {"papers": [], "channels": [], "read": []}), "guide": k.get("guide", []),
             "guide_checked": k.get("guide_checked", ""), "pattern": k.get("pattern", ""), "target": k.get("target", 0),
             "x": exam_flags(k.get("pattern", "") if official_checked(k["id"]) else ""),
             "pick": k["id"] in PICK and len(k.get("papers", [])) > 1, **({"moved": moved} if moved else {})}
+    mf = HERE / "moved" / f"{k['id']}.json"                            # old ids from an earlier syllabus layout (saved work moves over)
+    if mf.exists():
+        extra = json.loads(mf.read_text(encoding="utf-8"))["moved"]
+        live = {t["id"] for t in topics}
+        bad = [v for vs in extra.values() for v in vs if v not in live]
+        if bad:
+            raise SystemExit(f"{k['id']}: moved/ points at ids that do not exist: {bad[:3]}")
+        out["moved"] = {**extra, **out.get("moved", {})}
+    return out
 
 
 def manifest(k):

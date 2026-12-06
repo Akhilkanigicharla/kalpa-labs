@@ -44,3 +44,6 @@ WARN triage (all 18 WARN screenshots looked at, 6 Dec):
 
 Found by looking at the screenshots, not by the judge: in light mode the "See prices" link in the hero card is dark blue
 on dark green (hard to read). Fix → A425.
+
+## A425 result (6 Dec 2026)
+Run 47634084986 (commit 0ef44fb): green, 83 taps, 0 FAIL. Excel and CSV taps show the "Saved … to your Downloads folder" note and give no WARN in light or dark; both files are in `/sdcard/Download`. "See prices" in the light hero measured on the phone screenshot: #F4EEDC on #1D3A25 = 10.75:1 (needs 4.5:1). The 18 WARN left are taps that open nothing new by design (selected tabs, empty Send, sign-in gate buttons).

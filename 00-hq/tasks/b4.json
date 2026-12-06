@@ -400,8 +400,9 @@
   ],
   "context_chars": 12000,
   "min_items": 4,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-06T07:30:00Z",
-  "output": "00-hq/knowledge/K245.md"
+  "output": "00-hq/knowledge/K245.md",
+  "updated": "2026-12-06T07:25:40Z"
  }
 ]

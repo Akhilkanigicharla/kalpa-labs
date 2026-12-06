@@ -1581,7 +1581,10 @@
   "details": "For each of the 7 streams in 00-hq/VISION.md write one section: 3 dead look-alike startups (Loot Drop or another public post-mortem source; name, years, why it died, what we must avoid) and 3 matching high-severity user problems (Razorpay Fix My Itch or another public problem board), each with its URL. New ideas go in a final 'ideas for Akhil' list only. Mark each fact VERIFIED (2 sources) or UNVERIFIED. Never sign up.",
   "context_chars": 20000,
   "min_items": 7,
-  "output": "00-hq/knowledge/K253.md"
+  "output": "00-hq/knowledge/K253.md",
+  "updated": "2026-12-06T14:42:51Z",
+  "tries": 1,
+  "vigil_notes": "FIX: incomplete, 5 of 7 required items. Write all 7, numbered 1 to 7."
  },
  {
   "priority": "P2",
@@ -1598,6 +1601,9 @@
   "details": "Report with sources: (1) Nuclei's licence and latest release tag (github.com/projectdiscovery/nuclei LICENSE + releases page); (2) the official GitHub Action (projectdiscovery/nuclei-action): latest tag, inputs for target list, severity filter and output file; (3) how to fail a run on medium+ findings; (4) default templates' rate limit flags so a scan of our own small site stays gentle; (5) any rule in Netlify's or Cloudflare's terms about scanning sites you own. Mark each VERIFIED/UNVERIFIED with URLs.",
   "context_chars": 10000,
   "min_items": 5,
-  "output": "00-hq/knowledge/K254.md"
+  "output": "00-hq/knowledge/K254.md",
+  "updated": "2026-12-06T14:43:43Z",
+  "tries": 1,
+  "vigil_notes": "FIX: incomplete, 0 of 5 required items. Write all 5, numbered 1 to 5."
  }
 ]

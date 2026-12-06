@@ -963,11 +963,10 @@
   ],
   "context_chars": 12000,
   "min_items": 4,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-06T07:30:00Z",
   "output": "00-hq/knowledge/K247.md",
-  "updated": "2026-12-06T08:40:33Z",
-  "tries": 2,
-  "vigil_notes": "FIX:\n*   Mark all Netlify retention details as UNVERIFIED; specific claims like \"kept for a limited time\" or \"short period\" are not in the provided repo files.\n*   Remove the claim that the DELETE endpoint is VERIFIED; this fact is not present in the provided repo files.\n*   Delete the final sentence about DPDP's one-year retention rule; this is an invented legal fact not found in the repo.\n*   Remove specific source URLs (e.g., community.netlify.com, blog.netlify.com) as they are not in the provided repo files and cannot be verified."
+  "updated": "2026-12-06T08:49:43Z",
+  "tries": 2
  }
 ]

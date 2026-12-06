@@ -1559,11 +1559,10 @@
   ],
   "context_chars": 8000,
   "min_items": 7,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-06T13:40:00Z",
   "output": "00-hq/knowledge/K250.md",
-  "updated": "2026-12-06T12:42:01Z",
-  "tries": 1,
-  "vigil_notes": "FIX: incomplete, 0 of 7 required items. Write all 7, numbered 1 to 7."
+  "updated": "2026-12-06T12:42:42Z",
+  "tries": 1
  }
 ]

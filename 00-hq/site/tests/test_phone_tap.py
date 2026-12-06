@@ -128,5 +128,20 @@ class Drive(unittest.TestCase):
             self.assertIn("| index.html | dark | 4 |", rep)
 
 
+    def test_empty_page_gets_one_more_look(self):
+        ph = FakePhone(); ph.prompt = False
+        real, calls = ph.ui, []
+        def flaky():                    # the first read of the page is a half-built tree with no targets
+            calls.append(1)
+            return [WEB, node("Welcome", clickable=False, y=300)] if len(calls) <= 6 else real()
+        h = ph.helpers(); h["ui"] = flaky
+        with tempfile.TemporaryDirectory() as d:
+            P.drive(h, "http://localhost:8601/", ["index.html"], d, "light", settle=0)
+            light = json.loads((pathlib.Path(d) / "light.json").read_text())
+            self.assertEqual(len(light), 1)                     # one record, not a FAIL row plus a retry row
+            self.assertIn("Book", [t["label"] for t in light[0]["taps"]])
+            self.assertGreater(len([c for c in ph.log if c.startswith("am start")]), 2)   # the page was opened again
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

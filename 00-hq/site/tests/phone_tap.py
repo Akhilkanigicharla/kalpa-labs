@@ -180,7 +180,10 @@ def drive(h, base, pages, out, theme, max_taps=30, max_scrolls=8, settle=1.5, di
             now = again
         return now
 
-    for page in pages:
+    todo = list(pages)
+    retried = set()
+    while todo:
+        page = todo.pop(0)
         url, name = base + page, slug(page)
         rec = {"page": page, "theme": theme, "taps": [], "error": ""}
         src = pathlib.Path(dist) / page
@@ -221,6 +224,10 @@ def drive(h, base, pages, out, theme, max_taps=30, max_scrolls=8, settle=1.5, di
                     rec["taps"].append(tap)
         except Exception as e:
             rec["error"] = f"{type(e).__name__}: {e}"[:200]
+        if not rec["taps"] and page not in retried:     # one more look: the emulator sometimes hands back a
+            retried.add(page)                            # half-built page tree (A425: a loaded 404 page, 0 targets)
+            todo.insert(0, page)
+            continue
         results.append(rec)
         print(f"{theme} {page}: {len(rec['taps'])} taps {rec['error']}", flush=True)
     (out / f"{theme}.json").write_text(json.dumps(results, indent=1))

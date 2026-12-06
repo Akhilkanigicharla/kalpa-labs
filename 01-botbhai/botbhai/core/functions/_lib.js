@@ -44,7 +44,7 @@ const opsAlert = (fn, err) => alertOps({ app: "BotBhai", fn, err }, { allow: (ke
 // No secret = "turnstile: off": bookings are paused, unless BOTBHAI_DEMO=1 (a private demo/preview deploy only).
 // `siteverify(fields)` is injectable so tests use a fake verifier; it returns Cloudflare's JSON reply.
 const cloudflareSiteverify = async (fields) => (await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
-  method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(fields).toString() })).json();
+  method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(fields).toString(), signal: AbortSignal.timeout(5000) })).json();
 async function turnstileOk(token, ip, siteverify = cloudflareSiteverify) {
   const secret = process.env.TURNSTILE_SECRET_KEY;
   if (!secret) {
@@ -126,7 +126,7 @@ function inboxStatus(state, nowMs = Date.now()) {
 // ---------- WhatsApp senders
 const GRAPH = "https://graph.facebook.com/v21.0";
 async function graph(path, { method = "GET", token, body } = {}) {
-  const res = await fetch(`${GRAPH}/${path}`, { method, headers: { Authorization: `Bearer ${token || process.env.WA_ACCESS_TOKEN}`, "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+  const res = await fetch(`${GRAPH}/${path}`, { method, headers: { Authorization: `Bearer ${token || process.env.WA_ACCESS_TOKEN}`, "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(10000) });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(`Graph ${res.status}: ${JSON.stringify(data.error || data)}`);
   return data;

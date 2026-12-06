@@ -125,6 +125,37 @@ def login_row(browser, server):
             "FAIL" if hard else ("WARN" if hits else "PASS"), note)
 
 
+def untimed_fetches(path):
+    """A428 (NET-TIMEOUT-JS, from eng_audit): line numbers of server fetch() calls with no `signal`, checked per call."""
+    src = path.read_text(encoding="utf-8", errors="ignore")
+    lines, out = src.split("\n"), []
+    starts = [0]
+    for ln in lines:
+        starts.append(starts[-1] + len(ln) + 1)
+    for m in re.finditer(r"(?<![\w.$])fetch\(", src):
+        i = src.count("\n", 0, m.start())
+        line = lines[i]
+        if line.strip().startswith(("//", "*", "/*")) or "//" in line[:m.start() - starts[i]] or WAIVE.search(line):
+            continue
+        if re.search(r"(async\s+|function\s+)fetch\($", src[starts[i]:m.end()]):
+            continue
+        depth, j = 0, m.end() - 1
+        while j < len(src) and j < m.end() + 3000:   # the call's own (...) span
+            depth += {"(": 1, ")": -1}.get(src[j], 0)
+            if depth == 0:
+                break
+            j += 1
+        if "signal" not in src[m.end():j]:
+            out.append(i + 1)
+    return out
+
+
+def timeout_row(server):
+    bad = [f"{p.name}:{n}" for p in server for n in untimed_fetches(p)]
+    return ("Timeouts (every server fetch() call has signal: AbortSignal.timeout)", "FAIL" if bad else "PASS",
+            ", ".join(bad[:6]) or f"{len(server)} server file(s) checked per call")
+
+
 def files(folder, exts):
     base = ROOT / folder
     if not base.exists():
@@ -222,8 +253,6 @@ def run(name):
             if f.name.startswith("_") or not re.search(r"(export default|exports\.handler|export (async )?function (handler|onRequest))", src):
                 continue
             rel = str(f.relative_to(ROOT))
-            if "fetch(" in src:
-                add(f"Timeouts: {rel}", bool(re.search(r"AbortSignal\.timeout|AbortController|timeout", src)), "fetch without timeout")
             sched = re.search(r'\[functions\."' + re.escape(f.stem) + r'"\]\s*\n\s*schedule', conf) or re.search(r"config\s*=\s*\{\s*schedule", src)
             if sched:
                 add(f"Rate Limiting: {rel}", True, "scheduled job, no public caller")
@@ -245,6 +274,7 @@ def run(name):
         big = max(pages, key=lambda p: p.stat().st_size)
         size = big.stat().st_size + sum(p.stat().st_size for p in files(web, {".js", ".mjs"}) if p.parent == big.parent)
         add("Performance Budgets (page + JS < 250 KB)", size < 250_000, f"{big.name}: {size // 1024} KB")
+    res.append(timeout_row(srv))
     res.append(login_row([p for p in js if p.suffix != ".html"], srv))
     return res
 

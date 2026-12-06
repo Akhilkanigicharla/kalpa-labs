@@ -84,6 +84,21 @@ def test_login_row_severity(tmp_path):
     assert e.login_row([], [])[1] == "PASS"
 
 
+def test_net_timeout_per_call(tmp_path):   # A428: one untimed fetch in a file that also has a timed one
+    f = tmp_path / "_lib.js"
+    f.write_text("const a = await fetch(u, {\n  method: 'POST',\n  signal: AbortSignal.timeout(5000),\n});\n"
+                 "const b = await fetch(u, { method: 'POST' });\n"
+                 "// fetch(u) in a comment\n"
+                 "async function fetch(x) {}\n"
+                 "obj.fetch(u);\n"
+                 "const c = await fetch(u, opts); // eng-check: ok opts carries the signal\n"
+                 "const d = fetch(`${x}/y`, { headers: { a: `${t}` } }).catch(() => {});\n", encoding="utf-8")
+    assert e.untimed_fetches(f) == [5, 10]
+    row = e.timeout_row([f])
+    assert row[0].startswith("Timeouts") and row[1] == "FAIL" and "_lib.js:5" in row[2]
+    assert e.timeout_row([])[1] == "PASS"
+
+
 if __name__ == "__main__":   # CI runs this file with plain python3 (quality.yml), so give tmp_path tests a folder
     import inspect, tempfile
     tests = [(n, f) for n, f in list(globals().items()) if n.startswith("test_") and callable(f)]

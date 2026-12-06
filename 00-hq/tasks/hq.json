@@ -1604,5 +1604,22 @@
   "output": "00-hq/knowledge/K254.md",
   "updated": "2026-12-06T14:45:09Z",
   "tries": 1
+ },
+ {
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-06T17:40:00Z",
+  "read": [
+   "00-hq/design/ENGINEERING-CHECKS.md",
+   "00-hq/DELEGATE.md"
+  ],
+  "id": "K255",
+  "world": "hq",
+  "owner": "Vigil",
+  "title": "A428 prep: plain-English card per remaining code-safety rule",
+  "details": "For each of these 12 rules write one numbered section: RLS-MISSING (Postgres table without row level security), VIEW-DEFINER, DEFINER-SEARCH-PATH, CI workflow permissions/pinned actions/script injection/timeouts, COOKIE-FLAGS, LOG-SECRET, OPEN-REDIRECT, PATH-TRAVERSAL, TLS-OFF, SQL-STRING, CMD-INJECTION (Node child_process), UNSAFE-LOAD (pickle/yaml.load). Each section: one plain-English line on the risk, one short BAD and one GOOD code example (JS, Python, SQL or YAML), and one official source URL (OWASP, PostgreSQL docs, GitHub docs, Python docs). Mark each source VERIFIED or UNVERIFIED.",
+  "context_chars": 12000,
+  "min_items": 12,
+  "output": "00-hq/knowledge/K255.md"
  }
 ]

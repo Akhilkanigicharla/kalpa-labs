@@ -52,6 +52,8 @@ def headers_for(rules, path):
         rx = "^" + re.escape(pat).replace(r"\*", ".*") + "$"
         if re.match(rx, path):
             for k, v in vals.items():
+                if k == "content-security-policy" and k in out and out[k] != v:  # two CSPs = two policies, both enforced;
+                    out[k] += ", " + v; continue                                  # one comma-joined header means the same (CSP3)
                 assert k not in out or out[k] == v, f"{path}: two rules set {k}; Netlify could merge them"
                 out[k] = v
     return out
@@ -221,7 +223,10 @@ class FilePages(unittest.TestCase, Common):
 class Parsers(unittest.TestCase):
     def test_overlap_is_refused(self):
         with self.assertRaises(AssertionError):
-            headers_for([("/*", {"content-security-policy": "a"}), ("/x", {"content-security-policy": "b"})], "/x")
+            headers_for([("/*", {"x-frame-options": "SAMEORIGIN"}), ("/x", {"x-frame-options": "DENY"})], "/x")
+        # two CSPs stay two policies (BotBhai owner pages: site-wide + frame-ancestors 'none'), sent as one comma-joined header
+        self.assertEqual(headers_for([("/*", {"content-security-policy": "a"}), ("/x", {"content-security-policy": "b"})], "/x"),
+                         {"content-security-policy": "a, b"})
 
     def test_inline_script_is_caught(self):
         p = Page('<script type="application/ld+json">{}</script><script>alert(1)</script><a target="_blank" href="x">x</a><b onclick="x()"></b>')

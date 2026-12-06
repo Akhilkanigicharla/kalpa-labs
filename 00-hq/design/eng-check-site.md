@@ -26,6 +26,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py hq-site --md`; the rest
 | Failover (AI calls fall back to another model or a fixed reply) | PASS | 1 file(s) call AI, all with fallback |
 | Graceful Degradation (browser fetch failures are caught) | PASS | 2 file(s) call the server, all catch errors |
 | Performance Budgets (page + JS < 250 KB) | PASS | index.html: 171 KB |
+| Authentication: login safety (tokens, JWT, roles, OTP, default passwords, account-exists replies) | PASS | no token in localStorage, JWTs verified, no default passwords |
 
 ## All 113 items (fill: done / not relevant + why / missing + roadmap id)
 
@@ -35,7 +36,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py hq-site --md`; the rest
 | 2 | Rate Limiting | auto: PASS |
 | 3 | Environment Variables | manual |
 | 4 | Secrets Management | auto: PASS |
-| 5 | Authentication | manual |
+| 5 | Authentication | auto: PASS |
 | 6 | Authorization | manual |
 | 7 | Input Validation | manual |
 | 8 | HTTP Status Codes | manual |

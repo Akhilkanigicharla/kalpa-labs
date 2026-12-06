@@ -406,5 +406,22 @@
   "output": "00-hq/knowledge/K248.md",
   "updated": "2026-12-06T08:49:46Z",
   "tries": 1
+ },
+ {
+  "id": "K251",
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Vigil",
+  "title": "A256 prep: phone calendar (.ics) and Telegram reminders for exam kits",
+  "details": "Report with sources: (1) does tapping a downloaded .ics file add events in Google Calendar on Android Chrome today, and in iPhone Safari (Apple's/Google's own help page + one second source each); (2) RFC 5545 fields needed for an all-day event with a reminder (VALARM) one day before; (3) does Telegram's Bot API allow a bot to message a user who has not pressed Start (core.telegram.org page); (4) the free limits of Telegram bots for messages per second (core.telegram.org FAQ); (5) one example of an Indian exam-prep app that sends reminders by Telegram channel. Mark each fact VERIFIED/UNVERIFIED with URLs. Never sign up.",
+  "read": [
+   "00-hq/audit/README.md",
+   "00-hq/DELEGATE.md"
+  ],
+  "context_chars": 10000,
+  "min_items": 5,
+  "status": "todo",
+  "created": "2026-12-06T13:40:00Z",
+  "output": "00-hq/knowledge/K251.md"
  }
 ]

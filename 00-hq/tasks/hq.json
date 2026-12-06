@@ -1546,5 +1546,21 @@
   "updated": "2026-12-06T08:50:15Z",
   "tries": 3,
   "vigil_notes": "FIX: incomplete, 1 of 5 required items. Write all 5, numbered 1 to 5."
+ },
+ {
+  "id": "K250",
+  "world": "hq",
+  "priority": "P2",
+  "owner": "Quill",
+  "title": "A267: plain-English 'what to do' line for each login-safety finding",
+  "details": "For each of these 7 scanner findings write one row: rule id, one plain-English sentence on why it is dangerous (max 20 words, no jargon), one sentence on the fix (max 20 words). Rules: AUTH-TOKEN-STORAGE (login token in localStorage), JWT-NO-VERIFY (JWT decoded, never verified), JWT-LITERAL-SECRET (JWT key written in code), CLIENT-ROLE-TRUST (role/admin flag read from the request), SECRET-IN-RESPONSE (OTP or reset code returned in an API reply), DEFAULT-CREDS (default admin password in code), USER-ENUM (login reply says whether an account exists). Output a markdown table with exactly 7 rows.",
+  "read": [
+   "00-hq/research/reels-2026-11-13.md"
+  ],
+  "context_chars": 8000,
+  "min_items": 7,
+  "status": "todo",
+  "created": "2026-12-06T13:40:00Z",
+  "output": "00-hq/knowledge/K250.md"
  }
 ]

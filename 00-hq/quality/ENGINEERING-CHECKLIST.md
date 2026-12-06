@@ -5,10 +5,10 @@ Akhil shared a reel of ~100 practices "vibe coders don't know" and said: apply i
 **How to use it**
 - Building or changing anything in a world: read the rows for your group, follow the **Kalpa rule**.
 - **Check** says how we know it holds:
-  - **AUTO `RULE-ID`**: `python3 00-hq/quality/eng_audit.py` finds it (see `report.md`). In CI, CRITICAL fails the build; the rest is the fix list.
+  - **AUTO `RULE-ID`**: a scanner rule. Since A267 (6 Dec 2026) the one scanner is `python3 00-hq/tools/eng_check.py` (runs in CI; any FAIL fails the build). Its login rules (AUTH-TOKEN-STORAGE, JWT-*, CLIENT-ROLE-TRUST, SECRET-IN-RESPONSE, DEFAULT-CREDS, USER-ENUM, WEAK-RANDOM) came from the retired `eng_audit.py`; the other old rule ids are listed in A428 until they move too (old scanner: `git show 40d7106:00-hq/quality/eng_audit.py`).
   - **CI `job`**: an existing job in `.github/workflows/quality.yml` (or the named workflow) tests it.
   - **MANUAL (when)**: a person or Claude checks it at that moment (a new endpoint, before a world goes live, monthly).
-- A rule can be waived only on the line, with a reason: `# eng-audit: ok <reason>`.
+- A rule can be waived only on the line, with a reason: `eng-check: ok <reason>` in a comment (old `eng-audit: ok` waivers still count).
 - **Worlds:** HQ = 00-hq (+ `.github`), b1 = 01-botbhai, b2 = 02-jobcard (incl. `apps/`), b3 = 03-kits, b4 = 04-extensions, b5 = 05-deals, b6 = 06-finops, b7 = 07-trading. "Server worlds" = the ones with server code: b1, b2, b5, b6, HQ (site chat, LLM router).
 - Status on 12 Nov 2026 is in `report.md`; facts below come from the repo as it is today.
 

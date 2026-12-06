@@ -23,6 +23,8 @@ What it checks (per world, where it applies):
   pagination (111)  every database list read (select=) carries a limit= or goes through dbAll/restAll paging
   failover (112)    every server file that calls an AI model has a fallback model or reply
   degradation (113) every browser file that calls the server catches the failure (page keeps working)
+  login safety      token in localStorage, unverified/hard-coded JWT, role from the request, OTP in a reply,
+                    default passwords, 'account not found' replies (A267, from the retired quality/eng_audit.py)
 Items that need a person or a running system (load test, pen test, backups...) stay in the md file as "manual".
 """
 import pathlib, re, sys
@@ -75,6 +77,54 @@ def unpaged(path):
     return bad
 
 
+# Login safety (A267: moved from 00-hq/quality/eng_audit.py; reel "20 vibe-coded login mistakes", 13 Nov 2026).
+# (rule, severity, where: "all" / "server", pattern). Python and JS share one table; JWT-NO-VERIFY is special-cased.
+_ENUM = r"(?i)[`'\"][^`'\"]*\b(email|user|account|phone|number|mobile)\b[^`'\"]{0,20}\b(not found|does ?n[o']t exist|not registered|no such)\b[^`'\"]*[`'\"]"
+LOGIN = [
+    ("AUTH-TOKEN-STORAGE", "HIGH", "all", r"(?i)(local|session)Storage\.setItem\(\s*[`'\"][^`'\"]*(token|jwt|session|auth|refresh|secret|key)"),
+    ("JWT-LITERAL-SECRET", "CRITICAL", "all", r"\bjwt\.(sign|verify|encode|decode)\([^,()]+,\s*[`'\"][^`'\"]{0,40}[`'\"]"),
+    ("DEFAULT-CREDS", "CRITICAL", "all", r"(?i)\b(password|passwd|pwd)\b\s*[:=]\s*[`'\"](admin|admin123|password|123456|changeme|letmein)[`'\"]"),
+    ("CLIENT-ROLE-TRUST", "HIGH", "server", r"(?i)\b(body|params|query|payload|data)\s*(\.|\[\s*['\"])\s*(is_?admin|role|is_?staff|is_?owner)\b"),
+    ("SECRET-IN-RESPONSE", "HIGH", "server", r"(?i)(json\(|JSON\.stringify\(|body\s*:).*\b(otp|otp_?code|verification_?code|reset_?token)\b"),
+    ("USER-ENUM", "MEDIUM", "server", _ENUM),
+    ("WEAK-RANDOM", "MEDIUM", "py", r"(?i)\b\w*(otp|token|reset|verif\w*_?code|secret|password|nonce)\w*\s*=.*\brandom\.(randint|choice|choices|random|randrange|sample|getrandbits)\("),
+]
+WAIVE = re.compile(r"eng-(check|audit):\s*ok\s+\S{3,}", re.I)
+
+
+def login_hits(path, server):
+    """(rule, line) for every login-safety mistake in one file. server=False means code shipped to browsers."""
+    src = path.read_text(encoding="utf-8", errors="ignore")
+    py = path.suffix == ".py"
+    if py:   # Python counts as a server only when it runs a web framework
+        server = server and bool(re.search(r"^\s*(from|import)\s+(fastapi|flask|aiohttp|starlette|http\.server|django)", src, re.M))
+    out = []
+    for i, ln in enumerate(src.splitlines(), 1):
+        s = ln.strip()
+        if s.startswith(("//", "*", "/*", "#")) or WAIVE.search(ln):
+            continue
+        for rule, _, where, pat in LOGIN:
+            if (where == "server" and not server) or (where == "py" and not py):
+                continue
+            if re.search(pat, ln):
+                out.append((rule, i))
+        if py and re.search(r"\bjwt\.decode\(.*(verify\s*=\s*False|['\"]verify_signature['\"]\s*:\s*False)", ln):
+            out.append(("JWT-NO-VERIFY", i))
+        elif not py and server and re.search(r"\bjwt\.decode\(", ln) and not re.search(r"\bjwt\.verify\(", src):
+            out.append(("JWT-NO-VERIFY", i))
+    return out
+
+
+def login_row(browser, server):
+    """One result row: FAIL on any CRITICAL/HIGH login mistake, WARN on MEDIUM only."""
+    sev = {r: s for r, s, _, _ in LOGIN} | {"JWT-NO-VERIFY": "HIGH"}
+    hits = [(p, r, n) for files_, srv in ((browser, False), (server, True)) for p in files_ for r, n in login_hits(p, srv)]
+    hard = [h for h in hits if sev[h[1]] in ("CRITICAL", "HIGH")]
+    note = "; ".join(f"{p.name}:{n} {r}" for p, r, n in (hard or hits)[:4]) or "no token in localStorage, JWTs verified, no default passwords"
+    return ("Authentication: login safety (tokens, JWT, roles, OTP, default passwords, account-exists replies)",
+            "FAIL" if hard else ("WARN" if hits else "PASS"), note)
+
+
 def files(folder, exts):
     base = ROOT / folder
     if not base.exists():
@@ -110,6 +160,7 @@ def run_py(name):
     add("Timeouts (every HTTP call has timeout=)", not nt, ", ".join(sorted(set(nt))[:5]))
     up = [b for p in py if p.suffix == ".py" for b in unpaged(p)]
     add("Pagination + Limits (every list read has limit=)", not up, "; ".join(up[:4]) or "no unbounded list reads")
+    res.append(login_row([], [p for p in py if p.suffix in (".py", ".js")]))
     return res
 
 
@@ -194,6 +245,7 @@ def run(name):
         big = max(pages, key=lambda p: p.stat().st_size)
         size = big.stat().st_size + sum(p.stat().st_size for p in files(web, {".js", ".mjs"}) if p.parent == big.parent)
         add("Performance Budgets (page + JS < 250 KB)", size < 250_000, f"{big.name}: {size // 1024} KB")
+    res.append(login_row([p for p in js if p.suffix != ".html"], srv))
     return res
 
 

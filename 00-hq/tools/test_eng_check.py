@@ -29,14 +29,68 @@ def test_b2_apps_have_no_fail():
         assert res and not [x for x in res if x[1] == "FAIL"], (n, res)
 
 
-if __name__ == "__main__":
-    for name, fn in list(globals().items()):
-        if name.startswith("test_"):
-            fn()
-    print("eng_check tests: 4 passed")
-
-
 def test_noopener_either_order():   # A392 (4): rel before target is fine
     assert not e.blank_without_noopener('<a rel="noopener" target="_blank" href="x">')
     assert not e.blank_without_noopener('<a target="_blank" rel="noopener noreferrer" href="x">')
     assert e.blank_without_noopener('<a target="_blank" href="x">y</a><a rel="noopener">z</a>')
+
+
+# ---- login safety rules, moved from 00-hq/quality/eng_audit.py (A267; reel "20 vibe-coded login mistakes", 13 Nov)
+def _hits(tmp_path, name, text, server):
+    p = tmp_path / name
+    p.write_text(text, encoding="utf-8")
+    return sorted(e.login_hits(p, server))
+
+
+def test_login_safety_js(tmp_path):
+    assert _hits(tmp_path, "app.js", "localStorage.setItem('access_token', t);\nlocalStorage.setItem('theme', 'dark');\n"
+                 "const admin = { password: 'admin123' };\n", server=False) == [("AUTH-TOKEN-STORAGE", 1), ("DEFAULT-CREDS", 3)]
+    assert _hits(tmp_path, "login.js", "const u = jwt.decode(token);\nconst s = jwt.sign(p, 'secret');\nif (body.isAdmin) grant();\n"
+                 "return res.json({ sent: true, otp });\nreturn res.json({ sent: true });\n", server=True) == [
+        ("CLIENT-ROLE-TRUST", 3), ("JWT-LITERAL-SECRET", 2), ("JWT-NO-VERIFY", 1), ("SECRET-IN-RESPONSE", 4)]
+
+
+def test_jwt_verified_elsewhere_is_fine(tmp_path):
+    assert _hits(tmp_path, "me.js", "const claims = jwt.verify(token, process.env.JWT_KEY);\n"
+                 "const h = jwt.decode(token, {complete: true});\n", server=True) == []
+
+
+def test_login_safety_py(tmp_path):
+    assert _hits(tmp_path, "auth.py", "import jwt, os\na = jwt.decode(t, options={'verify_signature': False})\n"
+                 "b = jwt.decode(t, os.environ['K'], algorithms=['HS256'])\nc = jwt.encode(p, 'secret')\n", server=True) == [
+        ("JWT-LITERAL-SECRET", 4), ("JWT-NO-VERIFY", 2)]
+
+
+def test_user_enum_and_weak_codes(tmp_path):
+    assert _hits(tmp_path, "reset.js", "if (!u) return res.status(404).json({ error: 'Email not found' });\n"
+                 "return res.json({ msg: 'If this email is registered, we sent a link' });\n", server=True) == [("USER-ENUM", 1)]
+    assert _hits(tmp_path, "toast.js", "toast('User not found');\n", server=False) == []   # browser copy: not flagged
+    assert _hits(tmp_path, "login.py", "from fastapi import FastAPI\nimport random, secrets\notp = random.randint(100000, 999999)\n"
+                 "otp2 = secrets.randbelow(10**6)\npick = random.choice(colours)\n"
+                 "raise HTTPException(404, 'This phone number is not registered')\n", server=True) == [("USER-ENUM", 6), ("WEAK-RANDOM", 3)]
+
+
+def test_waiver_and_comments_skip(tmp_path):
+    assert _hits(tmp_path, "w.js", "// localStorage.setItem('token', t)\n"
+                 "localStorage.setItem('token', t); // eng-check: ok demo page, no real login\n", server=False) == []
+
+
+def test_login_row_severity(tmp_path):
+    (tmp_path / "a.js").write_text("if (!u) return res.json({ error: 'Email not found' });\n", encoding="utf-8")
+    assert e.login_row([], [tmp_path / "a.js"])[1] == "WARN"          # USER-ENUM alone is medium
+    (tmp_path / "b.js").write_text("const s = jwt.sign(p, 'secret');\n", encoding="utf-8")
+    row = e.login_row([], [tmp_path / "b.js"])
+    assert row[0].startswith("Authentication") and row[1] == "FAIL" and "JWT-LITERAL-SECRET" in row[2]
+    assert e.login_row([], [])[1] == "PASS"
+
+
+if __name__ == "__main__":   # CI runs this file with plain python3 (quality.yml), so give tmp_path tests a folder
+    import inspect, tempfile
+    tests = [(n, f) for n, f in list(globals().items()) if n.startswith("test_") and callable(f)]
+    for name, fn in tests:
+        if "tmp_path" in inspect.signature(fn).parameters:
+            with tempfile.TemporaryDirectory() as d:
+                fn(pathlib.Path(d))
+        else:
+            fn()
+    print(f"eng_check tests: {len(tests)} passed")

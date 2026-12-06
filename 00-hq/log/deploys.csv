@@ -9,3 +9,4 @@ date_ist,site,deploy_id,why,approx_credits
 2026-12-05,kalpa-kits,6b136fda,go kits shop: home + 5 kit pages (new site; still behind Netlify team-login gate),15
 2026-12-05,kalpa-labs,6b13776f,go kits shop + yes: kit shop added under /kits (company site files unchanged: tree of 90b0542f + kits),15
 2026-12-06,kalpa-labs,6b145b0a,go tracker: study tracker for 20 kits added under /kits/app (company site and shop files unchanged: 5 Dec tree + kits/app + 3 header rules),15
+2026-12-07,kalpa-labs,6b15aec3,go all four: TGPSC Groups 1-4 official syllabus word for word + Group 4 practice paper + TET papers card (20 kits rebuilt; rest of site unchanged),15

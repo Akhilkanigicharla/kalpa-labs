@@ -48,7 +48,11 @@
     var mv = kit.moved && typeof kit.moved === 'object' ? kit.moved : {}, out = Object.assign({}, t);
     Object.keys(mv).forEach(function (old) {
       if (!Object.prototype.hasOwnProperty.call(t, old) || !Array.isArray(mv[old])) return;
-      mv[old].forEach(function (n) { if (!Object.prototype.hasOwnProperty.call(out, n)) out[n] = JSON.parse(JSON.stringify(t[old])); });
+      var rank = function (x) { return x && typeof x === 'object' ? (x.s || 0) * 10 + (x.r || 0) : -1; };
+      mv[old].forEach(function (n) {                     // several old lines may meet in one new item: the furthest-along record wins
+        var own = Object.prototype.hasOwnProperty.call(t, n), have = Object.prototype.hasOwnProperty.call(out, n);
+        if (!own && (!have || rank(t[old]) > rank(out[n]))) out[n] = JSON.parse(JSON.stringify(t[old]));
+      });
       delete out[old];
     });
     return out;

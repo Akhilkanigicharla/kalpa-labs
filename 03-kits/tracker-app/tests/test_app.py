@@ -83,7 +83,7 @@ def test_build_every_exam(site):
         live = json.loads((out / i / "live.json").read_text(encoding="utf-8")); kit = json.loads((out / i / "kit.json").read_text(encoding="utf-8"))
         assert live["rev"] == kit["rev"] and live["trev"] == kit["trev"] and live["id"] == i and live["dates"] == [{k: v for k, v in d.items() if v not in ("", None)} for d in kit["dates"]]
     tg = json.loads((out / "tgpsc-group-2" / "kit.json").read_text(encoding="utf-8"))
-    assert len(tg["topics"]) >= 80 and all(t.get("te") for t in tg["topics"])       # richer engine syllabus, Telugu names
+    assert len(tg["topics"]) == 61 and all(t.get("te") for t in tg["topics"])       # TGPSC's 61 official items, word for word, with Telugu
     gate = json.loads((out / "gate-2027-cs" / "kit.json").read_text(encoding="utf-8"))
     assert [d["date"] for d in gate["dates"] if d["exam"]][0] == "2027-02-06"
     win = [d for d in gate["dates"] if d.get("end")]
@@ -663,7 +663,7 @@ def test_v3_data_in_every_kit(site):
             assert r["u"].startswith("https://") and r["t"], (f, r)
     g = json.loads((out / G2 / "kit.json").read_text(encoding="utf-8"))
     assert [p["m"] for p in g["papers"]] == [150, 150, 150, 150] and g["target"] == 63 and len(g["guide"]) >= 5
-    assert all(s["m"] == 50 for s in g["subjects"] if s["p"] > 0) and all(s["p"] == 0 and s["m"] == 0 for s in g["subjects"][:5])
+    assert all(s["m"] == 50 for s in g["subjects"] if s["p"] > 0) and g["subjects"][0]["p"] == 0 and g["subjects"][0]["m"] == 0
     assert all(it["en"] and it["te"] for sec in g["guide"] for it in sec["items"]), "every guide line needs English and Telugu"
     assert not re.search(r"interview 75|guarantee|100%", json.dumps(g["guide"]), re.I)
 

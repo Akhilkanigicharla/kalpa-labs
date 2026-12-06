@@ -321,3 +321,4 @@ input[type=date],input[type=time]{min-height:52px}
 .trow{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--rule)}.trow:last-child{border-bottom:0}
 .trev .tok{color:var(--ok)}.trev .tbad{color:var(--bad)}
 .trev p{line-height:1.6}
+.mem p{white-space:pre-line}

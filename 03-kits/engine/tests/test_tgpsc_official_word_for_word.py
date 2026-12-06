@@ -1,0 +1,35 @@
+"""TGPSC syllabus = TGPSC's own words (Akhil, 6 Dec 2026: an aspirant found our reworded lines did not match the notification).
+
+Every topic the student sees must be one of the official numbered items, word for word, in the official order,
+with nothing added and nothing missing. Telugu sits beside it and keeps every number and year.
+"""
+import json
+import pathlib
+import re
+import sys
+
+import yaml
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "engine"))
+import official_syllabus as O  # noqa: E402
+
+
+def _official(spec):
+    return [it for _, _, its in O.kit_items(spec) for it in its]
+
+
+def test_group2_topics_are_the_official_items_word_for_word():
+    off = _official(O.G2)
+    y = yaml.safe_load((ROOT / "engine/exams/tgpsc-group2.yaml").read_text(encoding="utf-8"))
+    seen = [t["en"] for s in y["subjects"] for t in s["topics"]]
+    assert seen == off and len(off) == 61                                  # same items, same order, nothing added or missing
+    e = json.loads((ROOT / "exam-kits/exams/tgpsc-group-2.json").read_text(encoding="utf-8"))
+    assert [t for p in e["papers"] for s in p["sections"] for t in s["topics"]] == off
+    assert "Current Affairs – Regional, National & International." in off[0] and off[10] == "11. Basic English. ( 10th Class Standard)"
+    for s in y["subjects"]:
+        for t in s["topics"]:
+            te = t["te"]
+            assert re.search(r"[ఀ-౿]", te) and te.split(" ")[0] == t["en"].split(" ")[0], t["en"][:30]   # same item number
+            for n in re.findall(r"\b(?:1[89]\d\d|20\d\d|371|610)\b", t["en"]):
+                assert n in te, (t["en"][:30], n)

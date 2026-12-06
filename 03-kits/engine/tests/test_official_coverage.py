@@ -71,6 +71,22 @@ TERMS = {
                  "first government"],
 }
 # Topics that belong to other exams (Group 1, banking), not to the Group-II syllabus.
+# The topics are now TGPSC's own words (6 Dec 2026), so these terms appear in the notification's spelling.
+OFFICIAL_SPELLING = {
+    "bahmanis": "bahamani", "qutb shahis": "qutub shahis", "asaf jahi": "asafjahi", "nizam-ul-mulk": "nizam –ul- mulk",
+    "osman ali khan": "osaman ali khan", "salar jung": "salarjung", "deshmukhs": "deshmuks", "anti-defection": "anti defection",
+    "transgender": "trans-gender", "women's movement": "women’s movement", "fluorosis": "flourosis",
+    "green revolution": "green revelation", "urbanisation": "urbanization", "distinct cultural unit": "distinctive cultural unit",
+    "states reorganisation commission": "states reorganization commission", "gentlemen's agreement": "gentlemen agreement",
+    "suppression of the movement": "suppression of telangana movement", "eight-point": "eight point", "six-point": "six point",
+    "employees' representations": "representations of telangana employees", "self-respect": "self respect",
+    "liberalisation": "liberalization", "warangal declaration": "warangal decleration", "kakatiya university": "kakatiya universities",
+    "2004 alliances": "alliances in 2004", "2009: elections": "2009-elections", "employees' jac": "employees joint action committee",
+    "free zone": "free-zone", "political jac": "political joint action committee", "bjp": "b.j.p", "tdp": "t.d.p", "mim": "m.i.m",
+    "dalit-bahujan": "dalit- bahujan", "sakala janula samme": "sakalajanula samme", "antony committee": "anthony committee",
+    "srikrishna committee": "sri krishna committee", "reorganisation act, 2014": "reorganization act, 2014",
+}
+
 NOT_IN_SYLLABUS = ["rbi", "monetary policy", "balance of payments", "inflation", "banking"]
 
 
@@ -84,7 +100,7 @@ def test_official_text_is_the_group2_pdf():
 
 def test_every_official_item_is_a_topic():
     missing = [f"{p}: {term}" for p, terms in TERMS.items() for term in terms
-               if not any(term in t for t in _topics(p))]
+               if not any(term in t or OFFICIAL_SPELLING.get(term, term) in t for t in _topics(p))]
     assert not missing, f"{len(missing)} official items missing: {missing}"
 
 
@@ -97,12 +113,12 @@ def test_nothing_outside_the_official_syllabus():
 def test_papers_match_official_sections():
     # Papers II-IV: 3 sections each, in the official order
     names = [(s["paper"], s["name"]) for s in YAML["subjects"] if s["paper"] != "Paper I"]
-    assert [n for _, n in names] == [
-        "Socio-cultural history of India and Telangana", "Overview of the Indian Constitution and politics",
-        "Social structure, issues and public policies", "Indian economy: issues and challenges",
-        "Economy and development of Telangana", "Issues of development and change",
-        "The idea of Telangana (1948–1970)", "Mobilisational phase (1971–1990)",
-        "Towards formation of Telangana State (1991–2014)"]
+    assert [n.split(" · ", 1)[1] for _, n in names] == [
+        "I. Socio-Cultural History of India and Telangana", "II. Overview of the Indian Constitution and Politics",
+        "III. Social Structure, Issues and Public Policies", "I. Indian Economy: Issues and Challenges",
+        "II. Economy and Development of Telangana", "III. Issues of Development and Change",
+        "I. The idea of Telangana (1948-1970)", "II. Mobilisational phase (1971-1990)",
+        "III. Towards Formation of Telangana State (1991-2014)"]
 
 
 def test_sheet_and_app_have_the_same_topics():

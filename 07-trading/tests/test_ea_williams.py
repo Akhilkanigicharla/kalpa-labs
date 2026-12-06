@@ -94,3 +94,24 @@ def test_williams_demo_preset_is_the_demo_check_plus_williams():
     a, b = kv("Demo_E8_10K_check.set"), kv("Demo_E8_10K_williams.set")
     assert set(b) - set(a) == {"inp_W_Williams"} and all(a[k] == b[k] for k in a) and b["inp_W_Williams"] == "1.0" and b["inp_DryRun"] == "false"
     assert "DEMO ACCOUNT ONLY" in (PRESETS / "Demo_E8_10K_williams.set").read_text().splitlines()[0]
+
+
+def test_one_lower_timeframe_trade_at_a_time_in_the_ea_and_the_everything_demo_preset():
+    import json
+    import sys as _s
+    _s.path.insert(0, str(ROOT / "research")); import all_tf_firms as A  # noqa: E402
+    lb = MIX[MIX.index("bool LowerBusy()"):MIX.index("int Positions(int i)")]
+    assert "bool low = (m_s[q].kind == MIX_DONCH && m_s[q].tf != PERIOD_H4) || m_s[q].kind == MIX_PULL;" in lb and "if(low && Positions(q) > 0) return true;" in lb
+    act = MIX[MIX.index("void Act(int i, datetime bar)"):MIX.index("void Housekeep()")]
+    assert act.count("inp_MixLowerOneAtATime && ") == 2 and "if(inp_MixLowerOneAtATime && m_s[i].tf != PERIOD_H4 && LowerBusy()) return;" in act
+    assert re.search(r"input bool\s+inp_MixLowerOneAtATime\s*=\s*false;", MIX)
+    import pandas as pd
+    t = pd.DataFrame(dict(strategy=["X 5min entry, H4 exit", "X 15min entry, H4 exit", "12h buy", "Donchian H1 (H4 trend, Asia/London)"],
+                          t_in=pd.to_datetime(["2020-01-01 01:00", "2020-01-01 02:00", "2020-01-01 03:00", "2020-01-01 06:00"]),
+                          t_out=pd.to_datetime(["2020-01-01 05:00", "2020-01-01 04:00", "2020-01-02 00:00", "2020-01-01 07:00"])))
+    assert list(A.one_at_a_time(t).strategy) == ["X 5min entry, H4 exit", "12h buy", "Donchian H1 (H4 trend, Asia/London)"]
+    kv = lambda n: dict(l.split("=", 1) for l in (PRESETS / n).read_text().splitlines() if "=" in l and not l.startswith(";"))
+    b = kv("Demo_Everything_10K.set"); rep = json.loads((ROOT / "reports" / "all-tf-firms-2026-12-07.json").read_text())["pick"]
+    assert rep["brain"] == "everything, one at a time" and float(b["inp_MixRiskPct"]) == rep["risk"] and b["inp_MixLowerOneAtATime"] == "true"
+    assert [b[k] for k in ("inp_W_FreshLongH12", "inp_W_DonchH4", "inp_W_NewsDrift", "inp_W_Williams", "inp_W_DonchH1", "inp_W_DonchM30", "inp_W_PullM15", "inp_W_PullM5")] == ["1.0", "1.0", "1.0", "1.0", "0.5", "0.35", "0.25", "0.125"]
+    assert b["inp_DryRun"] == "false" and b["inp_DailyProfitCapPct"] == "0.0" and "DEMO ACCOUNT ONLY" in (PRESETS / "Demo_Everything_10K.set").read_text().splitlines()[0]

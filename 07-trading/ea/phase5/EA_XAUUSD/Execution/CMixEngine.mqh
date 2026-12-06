@@ -64,7 +64,8 @@ input int      inp_DonchLastEntryHour = 24;    // A419: Donchian entries only up
 input double   inp_W_DonchH1         = 0.0;    // A420: Donchian 20/10 on H1, only with the H4 trend (A413: +0.064R)
 input double   inp_W_DonchM30        = 0.0;    // A420: Donchian 20/10 on M30, only with the H4 trend (A413: +0.036R, no margin for a wider spread)
 input double   inp_W_PullM15         = 0.0;    // A420: M15 pullback entry with the H4 trend, exit when the H4 trend ends (A414: +0.112R, wins 1 trade in 8)
-input double   inp_W_Williams        = 0.0;    // A434: Larry Williams volatility breakout (A433: +0.099R, 51% wins, 2.4 a week); bailout exit
+input double   inp_W_Williams        = 0.0;
+input bool     inp_MixLowerOneAtATime = false;  // A438: an H1/M30/M15/M5 trend entry is skipped while another of them is open (any side)    // A434: Larry Williams volatility breakout (A433: +0.099R, 51% wins, 2.4 a week); bailout exit
 input double   inp_W_PullM5          = 0.0;    // A420: the same on M5 (A414: +0.093R, wins 1 trade in 11, negative at doubled spread)
 input bool     inp_MixStreakSizing   = false;  // A376: 1.5x after a win / 0.75x after a loss (off: not part of the EA-order test)
 input bool     inp_MixCushionSizing  = false;  // A421: risk x (equity - firm loss limit) / (start size - firm loss limit), never above 1: smaller trades the closer the limit
@@ -436,6 +437,17 @@ private:
    }
 
    //--- open positions / pendings of strategy i
+   //--- A438: is any lower-timeframe trend trade open (Donchian H1/M30, pullback M15/M5)?
+   bool LowerBusy()
+   {
+      for(int q = 0; q < MIX_N; q++)
+      {
+         bool low = (m_s[q].kind == MIX_DONCH && m_s[q].tf != PERIOD_H4) || m_s[q].kind == MIX_PULL;
+         if(low && Positions(q) > 0) return true;
+      }
+      return false;
+   }
+
    int Positions(int i)
    {
       int k = 0;
@@ -700,6 +712,7 @@ private:
          if(TimeCurrent() - (bar + PeriodSeconds(m_s[i].tf)) > 300) return;   // as tested: a breakout whose bar closed while the gate was shut is skipped
          MqlDateTime dnow; TimeToStruct(TimeCurrent(), dnow);
          if(dnow.hour > inp_DonchLastEntryHour) return;                       // A419: session switch (15 = no New York entries)
+         if(inp_MixLowerOneAtATime && m_s[i].tf != PERIOD_H4 && LowerBusy()) return;   // A438: one lower-timeframe trade at a time
          if(!Load(m_s[i].tf, false, b)) return;
          int dside = 0; double ddist = 0;
          if(!DonchSignal(b, dside, ddist)) return;
@@ -724,6 +737,7 @@ private:
       }
       if(m_s[i].kind == MIX_PULL)                               // A420: small-chart entry, H4-trend exit
       {
+         if(inp_MixLowerOneAtATime && LowerBusy()) return;         // A438: one lower-timeframe trade at a time
          if(TimeCurrent() - (bar + PeriodSeconds(m_s[i].tf)) > 300) return;   // as tested: an entry minute with the gate shut is lost
          MqlDateTime pnow; TimeToStruct(TimeCurrent(), pnow);
          if(pnow.hour > inp_DonchLastEntryHour) return;                       // the same session switch as the Donchian entries

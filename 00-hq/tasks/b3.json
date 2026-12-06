@@ -440,6 +440,9 @@
   "details": "Read 00-hq/site/privacy.html. In each of the 5 language sections there is a new paragraph about exam kits right after the 'Under 18' paragraph (English one has id=\"kits\"). Check that the Telugu, Hindi, Tenglish and Hinglish paragraphs say exactly what the English one says (buyer 18+ or parent/guardian agrees, tick at checkout, no delivery without it, only email + payment ID kept, no trackers, no marketing to under-18s). List any meaning that is missing, added or wrong, with a corrected sentence. Do not rewrite anything that is already correct.",
   "context_chars": 40000,
   "min_items": 4,
-  "output": "00-hq/knowledge/K252.md"
+  "output": "00-hq/knowledge/K252.md",
+  "updated": "2026-12-06T14:43:21Z",
+  "tries": 1,
+  "vigil_notes": "FIX: incomplete, 0 of 4 required items. Write all 4, numbered 1 to 4."
  }
 ]

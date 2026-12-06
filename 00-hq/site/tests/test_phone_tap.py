@@ -25,6 +25,16 @@ class Pure(unittest.TestCase):
         got = [t["label"] for t in P.targets(nodes, D)]
         self.assertEqual(got, ["Hi", "Book", "Name"])
 
+    def test_clipped_at_edge_skipped(self):
+        clipped = node("Send", y=2190, h=20)          # tree clips a half-hidden composer to 20 px at the bottom
+        self.assertEqual(P.targets([WEB, clipped], D), [])
+
+    def test_inline_labels_from_source(self):
+        src = ('<p>Read <a href="/p">our privacy notice</a> now</p><p><a class="btn" href="#">Book</a></p>'
+               '<li><small><a href="?demo=1">See a  demo</a></small></li><a href="/x">Alone</a>'
+               '<p><a role="button" href="#">Go</a></p>')
+        self.assertEqual(P.inline_labels(src), {"our privacy notice", "See a demo"})
+
     def test_no_webview_no_targets(self):
         self.assertEqual(P.targets([node("Book")], D), [])
 

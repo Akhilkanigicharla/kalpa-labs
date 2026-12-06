@@ -18,12 +18,44 @@ current_app) arrive as a dict and tests can pass fakes:
 FAIL: a page with no tap targets, a tap that raised, a target under 44 dp tall (inline text links exempt, as in
 test_tap_sweep.py). WARN: a tap after which nothing on screen changed (listed for a person to look at).
 """
-import json, pathlib, re, sys, time
+import html.parser, json, pathlib, re, sys, time
 
 PAGES = ["index.html", "inbox.html", "dashboard.html", "billing.html", "404.html"]
 MIN_DP = 44
 WIDTH_DP = 390          # same width as the Playwright sweep
 CHROME = "com.android.chrome"
+DIST = pathlib.Path(__file__).resolve().parents[3] / "01-botbhai/botbhai/web/dist"
+INLINE_IN = ("p", "li", "small", "figcaption")
+
+
+class _Inline(html.parser.HTMLParser):
+    """Texts of links inside running text (<p>, <li>, <small>, <figcaption>) that are not styled as buttons: the
+    same exemption test_tap_sweep.py makes from the DOM, read here from the page source."""
+
+    def __init__(self):
+        super().__init__(); self.stack, self.link, self.out = [], None, set()
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "a" and any(t in self.stack for t in INLINE_IN) and "btn" not in (a.get("class") or "") \
+                and a.get("role") != "button":
+            self.link = []
+        elif tag not in ("br", "img", "input", "meta", "link"):
+            self.stack.append(tag)
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self.link is not None:
+            self.out.add(" ".join("".join(self.link).split())[:60]); self.link = None
+        elif tag in self.stack:
+            del self.stack[len(self.stack) - 1 - self.stack[::-1].index(tag):]
+
+    def handle_data(self, data):
+        if self.link is not None:
+            self.link.append(data)
+
+
+def inline_labels(source):
+    p = _Inline(); p.feed(source); return p.out
 
 
 def dp(px, density):
@@ -75,8 +107,9 @@ def targets(nodes, density):
             continue
         if not (n["clickable"] or n.get("class") == "android.widget.EditText"):
             continue
-        if n["y"] - n["h"] / 2 < top or n["y"] + n["h"] / 2 > bottom or n["x"] < left or n["x"] > right:
-            continue    # partly off-screen: met again after a scroll
+        n1, n2 = n["y"] - n["h"] / 2, n["y"] + n["h"] / 2
+        if n1 <= top + 2 or n2 >= bottom - 2 or n["x"] < left or n["x"] > right:
+            continue    # cut by the screen edge (the tree clips bounds): met whole after a scroll
         out.append(dict(n, label=label(n), h_dp=round(dp(n["h"], density), 1), inline=_inline(n, nodes, density)))
     return sorted(out, key=lambda n: (n["y"], n["x"]))
 
@@ -104,7 +137,7 @@ def setup(h):
     sh(f"am set-debug-app --persistent {CHROME}")
 
 
-def drive(h, base, pages, out, theme, max_taps=40, max_scrolls=8, settle=1.5):
+def drive(h, base, pages, out, theme, max_taps=40, max_scrolls=8, settle=1.5, dist=DIST, load_wait=20):
     """Open each page, tap every target once (re-opening the page and scrolling back before each tap), screenshot
     after every tap. Writes <out>/<theme>.json."""
     sh, ui = h["shell"], h["ui"]
@@ -117,8 +150,15 @@ def drive(h, base, pages, out, theme, max_taps=40, max_scrolls=8, settle=1.5):
     results = []
 
     def open_at(url, scrolls):
-        sh(f"am start -a android.intent.action.VIEW -d '{url}' {CHROME}")
-        pause(settle); h["wait_stable"]()
+        # one application_id: Chrome reuses the same tab instead of opening a new one each time
+        sh(f"am start -a android.intent.action.VIEW -d '{url}' -e com.android.browser.application_id phone_tap {CHROME}")
+        pause(settle)
+        for _ in range(load_wait):      # wait until the page has drawn text inside the WebView
+            area = web_area(nodes := ui())
+            if area and any(n.get("text") and area[0] < n["y"] < area[1] for n in nodes if n.get("class") != "android.webkit.WebView"):
+                break
+            pause(1)
+        h["wait_stable"]()
         for _ in range(scrolls):
             h["scroll"]("down", 0.5); pause(0.4)
         h["wait_stable"]()
@@ -126,6 +166,8 @@ def drive(h, base, pages, out, theme, max_taps=40, max_scrolls=8, settle=1.5):
     for page in pages:
         url, name = base + page, slug(page)
         rec = {"page": page, "theme": theme, "taps": [], "error": ""}
+        src = pathlib.Path(dist) / page
+        inline = inline_labels(src.read_text(encoding="utf-8")) if src.exists() else set()
         try:
             open_at(url, 0)
             h["screenshot"](str(out / f"{theme}-{name}-00-open.png"))
@@ -143,12 +185,14 @@ def drive(h, base, pages, out, theme, max_taps=40, max_scrolls=8, settle=1.5):
                     if key in seen or len(rec["taps"]) >= max_taps:
                         continue
                     seen.add(key)
-                    tap = {"label": t["label"], "class": t["class"], "h_dp": t["h_dp"], "inline": t["inline"],
+                    tap = {"label": t["label"], "class": t["class"], "h_dp": t["h_dp"],
+                           "inline": t["label"] in inline, "beside_text": t["inline"],   # only the source decides
                            "scroll": s, "changed": False, "error": "", "shot": ""}
                     try:
                         open_at(url, s)
-                        fresh = [n for n in targets(ui(), density) if (n["label"], n["class"]) == key]
-                        before = texts(ui())
+                        now = ui()
+                        fresh = [n for n in targets(now, density) if (n["label"], n["class"]) == key]
+                        before = texts(now)
                         h["tap_node"](fresh[0] if fresh else t)
                         pause(settle); h["wait_stable"]()
                         after = texts(ui()) if h["current_app"]() == CHROME else ["<left Chrome>"]

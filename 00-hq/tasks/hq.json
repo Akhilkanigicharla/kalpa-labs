@@ -1582,13 +1582,13 @@
   "context_chars": 20000,
   "min_items": 7,
   "output": "00-hq/knowledge/K253.md",
-  "updated": "2026-12-06T14:42:51Z",
-  "tries": 1,
+  "updated": "2026-12-06T14:44:20Z",
+  "tries": 2,
   "vigil_notes": "FIX: incomplete, 5 of 7 required items. Write all 7, numbered 1 to 7."
  },
  {
   "priority": "P2",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-06T14:45:00Z",
   "read": [
    "00-hq/audit/README.md",
@@ -1602,8 +1602,7 @@
   "context_chars": 10000,
   "min_items": 5,
   "output": "00-hq/knowledge/K254.md",
-  "updated": "2026-12-06T14:43:43Z",
-  "tries": 1,
-  "vigil_notes": "FIX: incomplete, 0 of 5 required items. Write all 5, numbered 1 to 5."
+  "updated": "2026-12-06T14:45:09Z",
+  "tries": 1
  }
 ]

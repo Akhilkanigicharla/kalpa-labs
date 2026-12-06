@@ -19,3 +19,17 @@ Akhil, 7 Dec 2026: "Use order flow concept ... use order flow to study along wit
 **What ships:** a pass in trial 1 earns a money test (funded simulator, A435 settings) in a new item; a pass in trial 2 earns a step-2 test like A433. Neither changes the EA in this item. MetaTrader 5 has tick data and quote sizes per broker, so a passing proxy can be computed in the EA later.
 
 **Known limits:** five years only; the proxies come from one data feed (likely Dukascopy) that differs from the broker the EA runs on; quote sizes are not trades.
+
+## 1. Results (run 7 Dec 2026; section 0 pushed first in `d082fa6`)
+
+**Short answer: neither order-flow test passed. The proxies add nothing to the brain's grade (within-strategy AUC 0.549 without them, 0.546 with them), and the tick-delta continuation strategy loses money after costs (-0.011R a trade). The bot does not change.**
+
+- Data: 286,823,542 ticks, 2021-05-24 to 2026-05-22, 1,773,331 minute bars.
+- Trial 1 (ML inputs): 1,016 v1.0.1 + Williams trades, first test year 2023; AUC without 0.5493, with 0.5463 (change -0.003; needed +0.020); shuffled controls [0.5151, 0.4928, 0.5076, 0.4815, 0.4928].
+- Trial 2 (strategy): 1,524 trades, 47% wins, -0.011R a trade; before 2024 -0.045R, from 2024 +0.021R, last two years +0.020R, at doubled spread -0.027R. Fails (before-2024 and doubled-spread below zero).
+- Why this is expected: the 'volume' in spot-gold tick data is the dealer's quoted size, not trades; the tick delta mostly re-measures the price change itself, which the brain's inputs already contain.
+
+### Limits
+- 558 trials to date. One feed (the dataset's source, likely Dukascopy), five years. Real order flow (traded volume with aggressor side) exists for COMEX gold futures, not free; testing it would need paid data and Akhil's decision.
+
+Run again: `cd 07-trading && python3 -I research/order_flow.py /tmp/xau_ticks /tmp/gold_m1_stitched_srv.parquet` (download: `huggingface_hub.snapshot_download('CarlosSilva1/xauusd-ticks', repo_type='dataset')`, 2.65 GB; about 10 minutes). Research only, not investment advice.

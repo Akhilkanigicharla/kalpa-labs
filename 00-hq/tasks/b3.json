@@ -420,11 +420,10 @@
   ],
   "context_chars": 10000,
   "min_items": 5,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-06T13:40:00Z",
   "output": "00-hq/knowledge/K251.md",
-  "updated": "2026-12-06T12:42:08Z",
-  "tries": 1,
-  "vigil_notes": "FIX:\n*   Item 5 invents a specific app (\"PrepBuddy\") and article not found in repo files; must be marked UNVERIFIED or removed if not a known fact.\n*   Item 4 claims \"30 messages per second\" as a hard limit; Telegram's official limit is typically 30 msg/sec *globally* but often cited as 20 msg/sec in older docs or variable; ensure the specific number is verified or marked UNVERIFIED (it is marked, but the fact itself is a specific technical claim that should be double-checked against current docs if possible, though UNVERIFIED tag makes it compliant, the prompt asks to check for invented facts *not marked* UNVERIFIED. Since it IS marked UNVERIFIED, it passes that rule. However, Item 5 is the main risk. Let's look closer at Item 5. It presents \"PrepBuddy\" as a fact. If this app doesn't exist or the article is fake, it's an invented fact. It is marked UNVERIFIED. So technically it follows the rule \"any fact you cannot see in the provided repo files is marked UNVERIFIED\".\n*   Wait, the rule is: \"any fact you cannot see in the provided repo files is marked UNVERIFIED\". The draft marks items 1-5 as UNVERIFIED.\n*   Are there any *unmarked* invented facts?\n    *   Item 1: \"Android Chrome... opens Google Calendar\". Marked UNVERIFIED.\n    *   Item 2: \"RFC 5545 fields...\". Marked UNVERIFIED.\n    *   Item 3: \"Bot API only allows...\". Marked UNVERIFIED.\n    *   Item 4: \"30 messages per second\". Marked UNVERIFIED.\n    *   Item 5: \"PrepBuddy...\". Marked UNVERIFIED.\n*   Are there broken rul"
+  "updated": "2026-12-06T12:43:43Z",
+  "tries": 1
  }
 ]

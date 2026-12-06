@@ -109,3 +109,12 @@ def test_report_numbers_quoted_to_akhil():
     best = g.sort_values("mean_paid_pct", ascending=False).iloc[0]; assert best.brain == "session" and best.mean_paid_pct < 2.0     # no setting paid 2% of the account in 3 years
     c = {(x["brain"], x["risk"], x["cap_removal"]): x["passed"] for x in rep["correction"]}
     assert c[("all-timeframes", 0.5, False)] == 110 and c[("all-timeframes", 0.5, True)] == 76 and c[("session", 0.5, True)] == 183 and c[("session", 0.3, True)] == 180
+
+
+def test_open_risk_cap_skips_a_trade_that_would_go_over_two_percent():
+    t_in = np.array([D0 + 3600, D0 + 3700, D0 + 3800]); t_out = t_in + 86400 * 3; dist = np.full(3, 11.0); usd = np.array([22.0, 22.0, 22.0])
+    free = F.simulate(t_in, t_out, dist, usd, D0, risk_pct=0.50, horizon_days=10, funded=False)
+    capped = F.simulate(t_in, t_out, dist, usd, D0, risk_pct=0.50, horizon_days=10, funded=False, open_cap_pct=1.0)
+    assert free["trades"] == 3 and capped["trades"] == 2              # 4 lots x $11.20 = $44.80 each; three would be $134.40 > 1% of $10,000
+    assert capped["balance"] == 10_000.0 + 2 * 4 * 22.0 and free["balance"] == 10_000.0 + 3 * 4 * 22.0
+    later = np.array([D0 + 3600, D0 + 3700, D0 + 4 * 86400]); assert F.simulate(later, later + 86400 * 3, dist, usd, D0, risk_pct=0.50, horizon_days=10, funded=False, open_cap_pct=1.0)["trades"] == 3

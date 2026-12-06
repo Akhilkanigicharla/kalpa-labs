@@ -39,10 +39,10 @@ def lots(balance: float, dist: float, risk_pct: float, max_lots: int) -> int:
 
 
 def simulate(t_in, t_out, dist, usd_001, start, size: float = E.SIZE, risk_pct: float = E.RISK_PCT, weight=None, cushion: bool = False, payout_at: float = 0.01,
-             horizon_days: float = HORIZON, idle_days: float = 60, cap_removal: bool = True, funded: bool = True) -> dict:
+             horizon_days: float = HORIZON, idle_days: float = 60, cap_removal: bool = True, funded: bool = True, open_cap_pct: float | None = None) -> dict:
     """One account from `start`. Times are int64 seconds of server time; trades sorted by t_in. Closed results only."""
     k = size / E.SIZE; max_lots = int(round(E.MAX_LOTS * k)); ea_day_loss = E.EA_DAY_LOSS * k; cap = DAY_CAP * size; room = MAX_LOSS * size
-    s = dict(bal=size, floor=size - room, day=-1, day_open=size, day_closed=0.0, last_close=start, phase="challenge", base=size, paid=0.0, n_pay=0, first_pay=None, taken=0)
+    s = dict(open_risk=0.0, bal=size, floor=size - room, day=-1, day_open=size, day_closed=0.0, last_close=start, phase="challenge", base=size, paid=0.0, n_pay=0, first_pay=None, taken=0)
     open_ = []; end = start + int(horizon_days * 86400); i = int(np.searchsorted(t_in, start)); n = len(t_in); passed = None
 
     def roll(new_day):
@@ -58,7 +58,7 @@ def simulate(t_in, t_out, dist, usd_001, start, size: float = E.SIZE, risk_pct: 
 
     def settle(until):
         while open_ and open_[0][0] <= until:
-            when, pnl = heapq.heappop(open_)
+            when, pnl, rk = heapq.heappop(open_); s["open_risk"] -= rk
             if idle_days and when - s["last_close"] > idle_days * 86400:
                 return "idle", s["last_close"] + int(idle_days * 86400)
             s["last_close"] = when
@@ -82,7 +82,7 @@ def simulate(t_in, t_out, dist, usd_001, start, size: float = E.SIZE, risk_pct: 
         nxt = t_in[i] if i < n else end + 1
         hit = settle(min(nxt, end))
         if hit and hit[0] == "pass" and funded:                                        # a fresh funded account, one day later
-            passed = hit[1]; open_.clear(); t0 = passed + HANDOVER
+            passed = hit[1]; open_.clear(); s["open_risk"] = 0.0; t0 = passed + HANDOVER
             s.update(bal=size, floor=size - room, day=-1, day_open=size, day_closed=0.0, last_close=t0, phase="funded", base=size)
             i = int(np.searchsorted(t_in, t0)); continue
         if hit:
@@ -99,7 +99,11 @@ def simulate(t_in, t_out, dist, usd_001, start, size: float = E.SIZE, risk_pct: 
                 r_ *= min(1.0, max(0.0, (s["bal"] - s["floor"]) / room))
             q = lots(s["bal"], dist[i], r_, max_lots)
             if q:
-                heapq.heappush(open_, (int(t_out[i]), q * float(usd_001[i]))); s["taken"] += 1
+                rk = q * (float(dist[i]) + E.SPREAD)                                   # A429: the EA's open-risk cap (inp_MixMaxOpenRiskPct)
+                if open_cap_pct is not None and s["open_risk"] + rk > open_cap_pct / 100.0 * s["bal"] + 1e-9:
+                    q = 0
+            if q:
+                heapq.heappush(open_, (int(t_out[i]), q * float(usd_001[i]), rk)); s["open_risk"] += rk; s["taken"] += 1
         i += 1
 
 

@@ -77,6 +77,9 @@ jobs:
           phone-harness <<'PY'
           import sys; sys.path.insert(0, "00-hq/site/tests"); import phone_tap
           for theme in ("light", "dark"):
+              # same file names in both themes: clear the light run's exports so Chrome does not stop the
+              # dark run with "Download file again?" (A425)
+              shell("rm -f /sdcard/Download/botforge-leads-*")
               phone_tap.drive(globals(), "http://localhost:8601/", phone_tap.PAGES, "phone-tap", theme)
           PY
       - name: Judge

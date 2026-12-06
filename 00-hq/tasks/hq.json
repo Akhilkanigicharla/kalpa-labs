@@ -1423,9 +1423,9 @@
   "id": "K234",
   "world": "hq",
   "priority": "P2",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-05T15:20:00Z",
-  "updated": "2026-12-05T14:48:08Z",
+  "updated": "2026-12-06T00:50:00Z",
   "context_chars": 4000,
   "owner": "HQ",
   "tries": 0,
@@ -1435,7 +1435,8 @@
    "00-hq/ROADMAP.md",
    "01-botbhai/design/load-pen-test.md"
   ],
-  "output": "00-hq/knowledge/K234.md"
+  "output": "00-hq/knowledge/K234.md",
+  "note": "Read by Claude 6 Dec: not used as written (riskcode 4 does not exist in ZAP; action tag unverified). Built zap-preview.yml with the ZAP container directly instead."
  },
  {
   "id": "K235",
@@ -1455,5 +1456,41 @@
    "00-hq/site/privacy.html"
   ],
   "output": "00-hq/knowledge/K235.md"
+ },
+ {
+  "world": "hq",
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-06T00:50:00Z",
+  "updated": "2026-12-06T00:50:00Z",
+  "context_chars": 4000,
+  "owner": "HQ",
+  "tries": 0,
+  "id": "K240",
+  "title": "A313 follow-up: ZAP alert names explained for Akhil (EN + Telugu)",
+  "details": "Read 01-botbhai/design/load-pen-test.md and 02-jobcard/design/load-pen-test.md (section 'OWASP ZAP baseline scan'). For each Medium or Low alert name in those tables, write one plain-English line (what it means for a shop owner using the site, risk in one word) and the same line in Telugu script. Use the OWASP ZAP alert pages (zaproxy.org/docs/alerts/<plugin id>/) as the source and give the URL per row; write 'unverified' if the page was not read. Under 350 words.",
+  "read": [
+   "01-botbhai/design/load-pen-test.md",
+   "02-jobcard/design/load-pen-test.md"
+  ],
+  "output": "00-hq/knowledge/K240.md",
+  "min_items": 3
+ },
+ {
+  "world": "hq",
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-06T00:50:00Z",
+  "updated": "2026-12-06T00:50:00Z",
+  "context_chars": 4000,
+  "owner": "HQ",
+  "tries": 0,
+  "id": "K241",
+  "title": "A296 prep: phone-harness + free Android emulator in GitHub Actions, how-to notes",
+  "details": "For roadmap A296 (drive the BotBhai web app on a free Android emulator in GitHub Actions like a real customer): from the ShawnPana/phone-harness README and the reactivecircus/android-emulator-runner README, list (1) the licence of each (check the LICENSE file), (2) the minimum workflow steps (runner type, KVM, API level, how to open a URL in Chrome on the emulator), (3) typical run time and any free-tier limits for public vs private repos on GitHub's own docs page. Give the URL for every fact; write 'unverified' otherwise. Under 350 words.",
+  "read": [
+   "00-hq/ROADMAP.md"
+  ],
+  "output": "00-hq/knowledge/K241.md"
  }
 ]

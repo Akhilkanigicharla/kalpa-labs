@@ -26,8 +26,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Install JobCard build deps
-        run: npm ci --prefix 02-jobcard --no-audit --no-fund
+      - name: Install build deps
+        run: |
+          pip install pillow==12.3.0   # BotBhai build.py draws the demo cards with PIL
+          npm ci --prefix 02-jobcard --no-audit --no-fund
       - name: Build + serve previews (8601 BotBhai, 8602 JobCard)
         run: |
           nohup python3 00-hq/site/tests/zap_preview.py serve > /tmp/serve.log 2>&1 &

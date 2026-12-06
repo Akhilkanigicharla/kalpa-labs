@@ -47,6 +47,7 @@ jobs:
           path: 07-trading/out/
   save:
     needs: score
+    timeout-minutes: 10
     if: always()
     runs-on: ubuntu-latest
     permissions:

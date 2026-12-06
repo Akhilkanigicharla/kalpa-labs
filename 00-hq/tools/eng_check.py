@@ -192,6 +192,52 @@ def sql_row(paths):
             "FAIL" if bad else "PASS", ", ".join(bad[:6]) or f"{len(paths)} SQL file(s) checked")
 
 
+CI_INJECT = re.compile(r"\$\{\{\s*github\.event\.(issue|pull_request|comment|review|review_comment|discussion|head_commit|commits)[^}]*\.(title|body|message|name|label|ref)\b")
+
+
+def ci_hits(paths):
+    """A428 (from eng_audit): (rule, file, line) for GitHub workflows: no top-level permissions, pull_request_target,
+    jobs without timeout-minutes (reusable `uses:` jobs exempt), third-party actions not pinned to a SHA,
+    user text expanded straight into the workflow, secrets echoed."""
+    out = []
+    for p in paths:
+        text = p.read_text(encoding="utf-8", errors="ignore")
+        add = lambda rule, n: out.append((rule, p.name, n))
+        if not re.search(r"^permissions:", text, re.M):
+            add("CI-PERMISSIONS", 1)
+        if re.search(r"^\s*pull_request_target\s*:", text, re.M):
+            add("CI-PR-TARGET", 1)
+        in_jobs, job = False, None
+        for i, ln in enumerate(text.splitlines() + ["end:"], 1):
+            top = re.match(r"^\S", ln)
+            head = in_jobs and re.match(r"^  [\w-]+:\s*$", ln)
+            if job and (top or head) and not job[1]:
+                add("CI-TIMEOUT", job[0])
+            if top:
+                in_jobs, job = bool(re.match(r"^jobs:\s*$", ln)), None
+                continue
+            if head:
+                job = [i, False]
+            elif job and re.match(r"^    (timeout-minutes|uses):", ln):
+                job[1] = True
+            m = re.search(r"\buses:\s*['\"]?([^\s'\"#]+)", ln)
+            if m and not m.group(1).startswith(("actions/", "github/", "./", "docker://")) and not re.search(r"@[0-9a-f]{40}$", m.group(1)):
+                add("CI-UNPINNED-ACTION", i)
+            if CI_INJECT.search(ln) and not re.match(r"^\s+(?!run:|script:)[\w-]+:\s*\$\{\{", ln):   # a plain `KEY: ${{ … }}` env/with value is the safe route
+                add("CI-SCRIPT-INJECTION", i)
+            if re.search(r"\becho\b.*\$\{\{\s*secrets\.", ln):
+                add("CI-ECHO-SECRET", i)
+    return out
+
+
+def ci_row(paths):
+    if not paths:
+        return None
+    bad = [f"{r} {f}:{n}" for r, f, n in ci_hits(paths)]
+    return ("CI safety (workflow permissions, job timeouts, SHA-pinned actions, no script injection or echoed secrets)",
+            "FAIL" if bad else "PASS", ", ".join(bad[:6]) or f"{len(paths)} workflow(s) checked")
+
+
 def files(folder, exts):
     base = ROOT / folder
     if not base.exists():
@@ -314,6 +360,8 @@ def run(name):
     res.append(timeout_row(srv))
     res.append(login_row([p for p in js if p.suffix != ".html"], srv))
     res += [r for r in [sql_row(files(SQL[name], {".sql"})) if name in SQL else None] if r]
+    if name == "hq-site":   # A428: the repo's GitHub workflows belong to HQ
+        res.append(ci_row(files(".github/workflows", {".yml", ".yaml"})))
     return res
 
 

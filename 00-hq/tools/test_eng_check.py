@@ -128,6 +128,32 @@ def test_real_sql_has_no_fail():
         assert row and row[1] == "PASS", (n, row)
 
 
+def test_ci_rules(tmp_path):
+    bad = tmp_path / "bad.yml"
+    bad.write_text("on:\n  pull_request_target:\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n"
+                   "      - uses: someone/tool@v2\n"
+                   "      - run: echo \"${{ github.event.issue.title }}\"\n"
+                   "      - run: echo ${{ secrets.TOKEN }}\n"
+                   "  call:\n    uses: ./.github/workflows/x.yml\n", encoding="utf-8")
+    good = tmp_path / "good.yml"
+    good.write_text("on: push\npermissions:\n  contents: read\njobs:\n  build:\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n"
+                    "    steps:\n      - uses: actions/checkout@v4\n"
+                    "      - uses: someone/tool@" + "a" * 40 + "\n"
+                    "      - env:\n          T: ${{ github.event.issue.title }}\n        run: echo \"$T\"\n", encoding="utf-8")
+    hits = e.ci_hits([bad, good])
+    rules = {h[0] for h in hits}
+    assert rules == {"CI-PERMISSIONS", "CI-PR-TARGET", "CI-TIMEOUT", "CI-UNPINNED-ACTION", "CI-SCRIPT-INJECTION", "CI-ECHO-SECRET"}, hits
+    assert all(h[1] == "bad.yml" for h in hits), hits   # env: route, SHA pins, first-party actions and timeouts pass
+    assert ("CI-TIMEOUT", "bad.yml", 4) in hits and len([h for h in hits if h[0] == "CI-TIMEOUT"]) == 1   # reusable 'call' job is exempt
+    assert ("CI-UNPINNED-ACTION", "bad.yml", 7) in hits and ("CI-SCRIPT-INJECTION", "bad.yml", 8) in hits
+    assert e.ci_row([bad])[1] == "FAIL" and e.ci_row([good])[1] == "PASS" and e.ci_row([]) is None
+
+
+def test_real_workflows_have_no_fail():
+    row = e.ci_row(e.files(".github/workflows", {".yml", ".yaml"}))
+    assert row and row[1] == "PASS", row
+
+
 if __name__ == "__main__":   # CI runs this file with plain python3 (quality.yml), so give tmp_path tests a folder
     import inspect, tempfile
     tests = [(n, f) for n, f in list(globals().items()) if n.startswith("test_") and callable(f)]

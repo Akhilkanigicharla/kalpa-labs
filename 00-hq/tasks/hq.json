@@ -1658,5 +1658,37 @@
   "min_items": 6,
   "updated": "2026-12-06T18:40:54Z",
   "output": "00-hq/knowledge/K257.md"
+ },
+ {
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-07T05:30:00Z",
+  "world": "hq",
+  "owner": "Vigil",
+  "context_chars": 12000,
+  "read": [
+   "00-hq/design/ENGINEERING-CHECKS.md"
+  ],
+  "updated": "2026-12-07T05:30:00Z",
+  "id": "K258",
+  "title": "A428 part 4 prep: COOKIE-FLAGS, LOG-SECRET, OPEN-REDIRECT test cases (JS, Netlify functions)",
+  "details": "For each of 3 rules write: one plain-English risk line, 2 BAD and 2 GOOD JavaScript snippets (max 6 lines each, Netlify function style: `Set-Cookie` header without HttpOnly/Secure/SameSite; console.log of a token/secret/password/authorization header; redirect `Location` built from a query parameter without an allow-list), and the OWASP cheat-sheet URL that names the rule, marked VERIFIED/UNVERIFIED.",
+  "min_items": 3
+ },
+ {
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-07T05:30:00Z",
+  "world": "hq",
+  "owner": "Vigil",
+  "context_chars": 12000,
+  "read": [
+   "00-hq/design/ENGINEERING-CHECKS.md"
+  ],
+  "updated": "2026-12-07T05:30:00Z",
+  "id": "K259",
+  "title": "A428 part 5 prep: PATH-TRAVERSAL, TLS-OFF, SQL-STRING, CMD-INJECTION test cases (JS + Python)",
+  "details": "For each of 4 rules write: one plain-English risk line, 2 BAD and 2 GOOD snippets (JS or Python, max 6 lines each: fs path joined from user input without normalise+prefix check; rejectUnauthorized:false / verify=False; SQL built with string concatenation or f-string; child_process.exec / subprocess shell=True with user text), and the OWASP or CWE URL, marked VERIFIED/UNVERIFIED.",
+  "min_items": 4
  }
 ]

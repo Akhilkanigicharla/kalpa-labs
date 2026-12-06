@@ -964,6 +964,9 @@
   "min_items": 4,
   "status": "todo",
   "created": "2026-12-06T07:30:00Z",
-  "output": "00-hq/knowledge/K247.md"
+  "output": "00-hq/knowledge/K247.md",
+  "updated": "2026-12-06T07:25:45Z",
+  "tries": 1,
+  "vigil_notes": "FIX: incomplete, 0 of 4 required items. Write all 4, numbered 1 to 4."
  }
 ]

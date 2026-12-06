@@ -105,43 +105,20 @@ def test_official_syllabus_has_the_expected_shape():
         assert [(u[0], u[2]) for u in OFF[p]] == [(s, n) for s in ("I", "II", "III") for n in range(1, 6)], p
 
 
-def test_prelims_and_general_english_topics_are_the_official_items_one_for_one():
-    for key, name in (("PRELIM", "General Studies and Mental Ability"), ("GE", "General English (Qualifying Test)")):
-        kit = _kit(name)["topics"]
-        assert len(kit) == len(OFF[key])
-        for o, k in zip(OFF[key], kit):
-            assert _words(o[3]) == _words(k), (o[3], k)
+def _sections():
+    return [sec for pp in SHEET["papers"] for sec in pp["sections"]]
 
 
-def test_general_essay_topics_are_the_six_official_ones_in_their_three_sections():
-    kit = [re.fullmatch(r"Section-(I|II|III), topic (\d): (.+)", t).groups() for t in _kit("Paper-I: General Essay")["topics"]]
-    assert len(kit) == 6
-    for o, (sec, n, text) in zip(OFF["I"], kit):
-        assert (o[0], o[2]) == (sec, int(n)) and _words(o[3]) == _words(text), (o, text)
-
-
-def test_every_unit_of_papers_2_to_6_is_in_the_kit_word_for_word_and_in_order():
-    for p in MAIN_PAPERS:
-        kit = _kit_units(p)
-        assert len(kit) == 15, p
-        for o, (sec, n, parts, heading, _) in zip(OFF[p], kit):
-            assert (o[0], o[2]) == (sec, n), (p, o[:3], sec, n)
-            assert _words(o[1]) == _words(heading), (p, o[1], heading)
-            assert _words(o[3]) == [w for part in parts for w in _words(part)], (p, sec, n)
-
-
-def test_long_units_are_split_only_at_the_official_semicolons_and_full_stops():
-    split = 0
-    for p in MAIN_PAPERS:
-        for o, (sec, n, parts, _, _) in zip(OFF[p], _kit_units(p)):
-            assert len(parts) <= 3, (p, sec, n)
-            text, spans = _spans(o[3]); done = 0
-            for part in parts[:-1]:
-                done += len(_words(part)); split += 1
-                gap = text[spans[done - 1].end():spans[done].start()]
-                assert ";" in gap or "." in gap, (p, sec, n, part[-40:], gap)
-    assert split == 31
-    assert sum(len(s["topics"]) for pp in SHEET["papers"] for s in pp["sections"]) == 13 + 8 + 6 + 75 + 31
+def test_every_official_unit_is_one_topic_word_for_word_and_in_order():
+    # 6 Dec 2026: one topic per official numbered item, whole and in TGPSC's words (no splitting, no added labels).
+    secs = _sections()
+    want = [OFF["PRELIM"], OFF["GE"]] + [[u for u in OFF["I"] if u[0] == r] for r in ("I", "II", "III")] \
+        + [[u for u in OFF[p] if u[0] == r] for p in MAIN_PAPERS for r in ("I", "II", "III")]
+    assert len(secs) == len(want) == 20
+    for sec, units in zip(secs, want):
+        assert len(sec["topics"]) == len(units), sec["name"]
+        for o, t in zip(units, sec["topics"]):
+            assert _words(t) == [str(o[2])] + _words(o[3]), (sec["name"], t[:40])
 
 
 def test_papers_and_marks_match_the_scheme():
@@ -150,13 +127,11 @@ def test_papers_and_marks_match_the_scheme():
     prelims, main = SHEET["papers"]
     assert [prelims["name"], main["name"]] == ["Preliminary Test: General Studies & Mental Ability", "Written Examination (Main)"]
     assert [(s["name"], s["questions"], s["marks"]) for s in prelims["sections"]] == [("General Studies and Mental Ability", 150, 150)]
-    assert [s["name"] for s in main["sections"]] == ["General English (Qualifying Test)", "Paper-I: General Essay"] + list(MAIN_NAMES.values())
-    assert all(s["marks"] == 150 and s["questions"] is None for s in main["sections"])
-    assert sum(s["marks"] for s in main["sections"][1:]) == 900            # the qualifying paper is outside the 900
-    for s in main["sections"][1:]:                                          # each kit name is the official heading of that paper
-        number, title = s["name"].split(": ")
-        official_title = next(m.group(2) for m in map(PAPER.fullmatch, map(str.strip, OFFICIAL.split("\n"))) if m and "Paper-" + m.group(1) == number)
-        assert _words(title) == _words(official_title), s["name"]
+    assert main["marks"] == 900                                             # the six papers; the qualifying English paper is outside the 900
+    names = [s["name"] for s in main["sections"]]
+    assert names[0].startswith("General English (Qualifying Test)") and all(n.startswith("Paper-I: General Essay · Section-") for n in names[1:4])
+    for p in MAIN_PAPERS:
+        assert [n.split(" · ")[1].split(".")[0] for n in names if n.startswith(f"Paper-{p} · ")] == ["I", "II", "III"], p
 
 
 def test_pattern_and_sources_claim_only_what_the_notification_states():

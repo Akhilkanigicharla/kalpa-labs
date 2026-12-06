@@ -121,7 +121,7 @@ def test_long_official_lines_become_day_size_parts_and_no_character_is_lost():
                 assert row["en"] and row["en"] in t["en"] and len(p) >= build.PART_MIN, (e["id"], p)
                 assert len(p) <= build.PART_MAX or not any(r < 3 for c, r in build._cuts(p) if build.PART_MIN <= c <= len(p) - build.PART_MIN), (e["id"], len(p), p[:80])
         assert next(rows, None) is None
-    assert cut > 300                                                                   # the long TS DSC, Group 1 and TET lines really are cut
+    assert cut > 250                                                                   # the long TS DSC and TET lines really are cut (TGPSC kits now keep each official item whole)
     assert build.split_parts("x" * 500) == ["x" * 500]                                 # nowhere safe to cut: left whole
     s = "Units and measurement, e.g. the S.I. system of Dr. A. Kumar (mass, length, time), accuracy to 2.5 per cent. " * 4
     for p in build.split_parts(s):                                                     # never after e.g. / Dr. / an initial / a decimal
@@ -1212,7 +1212,7 @@ def test_tgpsc_group1_and_group4_are_complete(site, browser):
         assert all(t.get("mem", {}).get("en") and t["mem"].get("te") for t in kit["topics"]), k
         assert len(kit["guide"]) >= 5 and len(kit["res"]["channels"]) == 5 and len(kit["res"]["read"]) >= 5, k
     g1, g4 = kits["tgpsc-group-1"], kits["tgpsc-group-4"]
-    assert len(g1["topics"]) == 232 and len(g4["topics"]) == 90 and all(t.get("te") and t.get("head_te") for t in g4["topics"]) and g1["target"] == g4["target"] == 0
+    assert len(g1["topics"]) == 102 and all(t.get("te") and "part" not in t for t in g1["topics"]) and len(g4["topics"]) == 90 and all(t.get("te") and t.get("head_te") for t in g4["topics"]) and g1["target"] == g4["target"] == 0
     ctx, pg = phone(browser); pg.goto(url + "tgpsc-group-4/")                 # Telugu first
     for _ in range(4):
         pg.locator(".welcome .btn.primary").click()

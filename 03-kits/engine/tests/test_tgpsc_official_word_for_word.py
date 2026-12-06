@@ -47,3 +47,18 @@ def test_group3_topics_are_the_official_items_word_for_word():
             assert re.search(r"[ఀ-౿]", t["te"]) and t["te"].split(" ")[0] == t["en"].split(" ")[0], t["en"][:30]
             for n in re.findall(r"\b(?:1[89]\d\d|20\d\d)\b", t["en"]):
                 assert n in t["te"], (t["en"][:30], n)
+
+
+def test_group1_topics_are_the_official_items_word_for_word():
+    off = O.g1_items()
+    e = json.loads((ROOT / "exam-kits/exams/tgpsc-group-1.json").read_text(encoding="utf-8"))
+    secs = [s for p in e["papers"] for s in p["sections"]]
+    assert [(s["name"], s["topics"]) for s in secs] == [(s, its) for _, s, its in off]           # every section and item, in order
+    assert [len(its) for _, _, its in off] == [13, 8, 2, 2, 2] + [5] * 15 and e["papers"][1]["marks"] == 900
+    te = e["topics_te"]
+    for s in secs:
+        assert re.search(r"[ఀ-౿]", s["name_te"]), s["name"]
+        for t in s["topics"]:
+            assert re.search(r"[ఀ-౿]", te[t]) and te[t].split(" ")[0] == t.split(" ")[0], t[:30]
+            for n in re.findall(r"\b(?:1[89]\d\d|20\d\d|371|610)\b", t):
+                assert n in te[t], (t[:30], n)

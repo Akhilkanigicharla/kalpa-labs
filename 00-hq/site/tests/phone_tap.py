@@ -192,7 +192,7 @@ def drive(h, base, pages, out, theme, max_taps=30, max_scrolls=8, settle=1.5, di
             for s in range(max_scrolls + 1):
                 if s:
                     open_at(url, s)
-                nodes = ui()
+                nodes = steady_ui()     # a half-drawn tree read gave 'no tap targets' on loaded pages
                 view = texts(nodes)
                 if view == last_view:
                     break       # scrolling no longer moves: end of page

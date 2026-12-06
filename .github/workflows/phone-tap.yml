@@ -70,7 +70,7 @@ jobs:
       - name: Build + serve BotBhai preview on 8601
         run: |
           nohup python3 00-hq/site/tests/zap_preview.py serve > /tmp/serve.log 2>&1 &
-          for i in $(seq 1 60); do curl -fsS -o /dev/null http://127.0.0.1:8601/ && break; sleep 2; done
+          for _ in $(seq 1 60); do curl -fsS -o /dev/null http://127.0.0.1:8601/ && break; sleep 2; done
           adb reverse tcp:8601 tcp:8601   # the phone's localhost:8601 = this runner's 127.0.0.1:8601
       - name: Tap every target (light + dark)
         run: |

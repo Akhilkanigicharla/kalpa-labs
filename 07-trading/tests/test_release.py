@@ -1,0 +1,55 @@
+"""A427: the final release holds the EA and only the presets that passed; every preset line is a real EA input; the
+README numbers come from the reports; the manifest matches the files."""
+import hashlib
+import re
+import subprocess
+import sys
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+REL = ROOT / "ea" / "release"
+sys.path.insert(0, str(REL))
+import make_release as R  # noqa: E402
+
+
+def _inputs():
+    src = "".join(p.read_text(errors="ignore") for p in R.EA.rglob("*.mq*"))
+    return set(re.findall(r"^\s*(?:input|sinput)\s+[\w<>]+\s+(inp_\w+)", src, re.M))
+
+
+def _kv(name):
+    return dict(l.split("=", 1) for l in (R.PRESETS / name).read_text().splitlines() if "=" in l and not l.startswith(";"))
+
+
+def test_every_preset_line_is_an_ea_input_and_risk_matches_the_table():
+    inp = _inputs(); assert len(inp) > 100
+    for name, (_, size, risk) in R.FINAL.items():
+        kv = _kv(name); assert set(kv) <= inp, set(kv) - inp
+        assert float(kv["inp_AccountSize"]) == size
+        if risk is not None:
+            assert float(kv["inp_MixRiskPct"]) == risk and kv["inp_DryRun"] == "true" and float(kv["inp_DailyProfitCapPct"]) == 2.0
+        on = sorted(k for k, v in kv.items() if k.startswith("inp_W_") and float(v) > 0)
+        assert on == ["inp_W_DonchH4", "inp_W_FreshLongH12", "inp_W_NewsDrift"], (name, on)   # session brain only
+        assert kv.get("inp_DonchLastEntryHour") == "15" and kv.get("inp_MixCushionSizing", "false") == "false"
+
+
+def test_readme_numbers_are_the_report_numbers():
+    n = R.numbers(); text = R.readme(n)
+    assert (REL / f"README-v{R.VERSION}.md").read_text() == text            # committed README is current
+    assert f"{n['bt']['trades']:,} trades" in text and f"+{n['bt']['r_a_year']}R a year" in text
+    assert f"{n['f100']['paid']} withdrew at least once" in text and f"${n['f100']['mean_paid']:,.0f}" in text
+    assert n["f100"]["lost_share"] <= 0.10 and n["ch10"]["failed"] == 0 == n["ch100"]["failed"]
+
+
+def test_manifest_matches_files_and_zip(tmp_path):
+    z = tmp_path / "rel.zip"; subprocess.run([sys.executable, str(REL / "make_release.py"), str(z)], check=True, capture_output=True)
+    man = (REL / f"MANIFEST-v{R.VERSION}.txt").read_text().split("\n")[:-1]
+    with zipfile.ZipFile(z) as f:
+        names = set(f.namelist())
+        for line in man:
+            h, a = line.split("  ", 1); assert hashlib.sha256(f.read(a)).hexdigest() == h
+    assert {a.split("/", 1)[1] for a in names if a.startswith("presets/")} == set(R.FINAL)
+    assert "EA_XAUUSD/EA_XAUUSD.mq5" in names and f"MANIFEST-v{R.VERSION}.txt" in names and len(man) == len(names) - 1
+    z2 = tmp_path / "again.zip"; subprocess.run([sys.executable, str(REL / "make_release.py"), str(z2)], check=True, capture_output=True)
+    assert z.read_bytes() == z2.read_bytes()                                 # same files -> same zip, byte for byte

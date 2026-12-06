@@ -156,6 +156,42 @@ def timeout_row(server):
             ", ".join(bad[:6]) or f"{len(server)} server file(s) checked per call")
 
 
+SQL = {"botbhai": "01-botbhai/botbhai/supabase", "jobcard": "02-jobcard/supabase", "finops": "06-finops/src/db"}   # A428: Supabase SQL per world
+
+
+def sql_hits(paths):
+    """A428 (from eng_audit): (rule, file, line) for tables without RLS, owner-rights views, SECURITY DEFINER without search_path.
+    RLS switched on in any file of the same world counts (later migrations)."""
+    items = [(p, re.sub(r"--[^\n]*", "", p.read_text(encoding="utf-8", errors="ignore"))) for p in paths
+             if p.suffix == ".sql" and "stub" not in p.name and not re.match(r"test[-_.]", p.name)]
+    rls = {m.group(1).split(".")[-1].strip('"').lower() for _, t in items for m in re.finditer(
+        r"(?i)alter\s+table\s+(?:if\s+exists\s+)?(?:only\s+)?([\w.\"]+)\s+enable\s+row\s+level\s+security", t)}
+    out = []
+    ln = lambda t, m: t.count("\n", 0, m.start()) + 1
+    for p, t in items:
+        for m in re.finditer(r"(?i)create\s+(?:unlogged\s+)?table\s+(?:if\s+not\s+exists\s+)?([\w.\"]+)", t):
+            full = m.group(1).strip('"')
+            if "." in full and not full.lower().startswith("public."):
+                continue   # private schemas are not exposed by the Supabase API
+            if full.split(".")[-1].strip('"').lower() not in rls:
+                out.append(("RLS-MISSING", p.name, ln(t, m)))
+        for m in re.finditer(r"(?is)create\s+(?:or\s+replace\s+)?view\s+([\w.\"]+)(.{0,200}?)\bas\b", t):
+            if "security_invoker" not in m.group(2).lower():
+                out.append(("VIEW-DEFINER", p.name, ln(t, m)))
+        for m in re.finditer(r"(?is)create\s+(?:or\s+replace\s+)?function\s+([\w.\"]+)(.*?)(?=create\s+(?:or\s+replace\s+)?function|\Z)", t):
+            if re.search(r"(?i)security\s+definer", m.group(2)) and not re.search(r"(?i)search_path", m.group(2)):
+                out.append(("DEFINER-SEARCH-PATH", p.name, ln(t, m)))
+    return out
+
+
+def sql_row(paths):
+    if not paths:
+        return None
+    bad = [f"{r} {f}:{n}" for r, f, n in sql_hits(paths)]
+    return ("Database rules (RLS on every table, security_invoker views, DEFINER functions pin search_path)",
+            "FAIL" if bad else "PASS", ", ".join(bad[:6]) or f"{len(paths)} SQL file(s) checked")
+
+
 def files(folder, exts):
     base = ROOT / folder
     if not base.exists():
@@ -192,6 +228,7 @@ def run_py(name):
     up = [b for p in py if p.suffix == ".py" for b in unpaged(p)]
     add("Pagination + Limits (every list read has limit=)", not up, "; ".join(up[:4]) or "no unbounded list reads")
     res.append(login_row([], [p for p in py if p.suffix in (".py", ".js")]))
+    res += [r for r in [sql_row(files(SQL[name], {".sql"})) if name in SQL else None] if r]
     return res
 
 
@@ -276,6 +313,7 @@ def run(name):
         add("Performance Budgets (page + JS < 250 KB)", size < 250_000, f"{big.name}: {size // 1024} KB")
     res.append(timeout_row(srv))
     res.append(login_row([p for p in js if p.suffix != ".html"], srv))
+    res += [r for r in [sql_row(files(SQL[name], {".sql"})) if name in SQL else None] if r]
     return res
 
 

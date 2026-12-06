@@ -10,6 +10,8 @@ Machine rows come from `python3 00-hq/tools/eng_check.py finops --md`; the rest 
 | Secrets Management (no keys in code) | PASS | keys only from environment / GitHub secrets |
 | Timeouts (every HTTP call has timeout=) | PASS |  |
 | Pagination + Limits (every list read has limit=) | PASS | no unbounded list reads |
+| Authentication: login safety (tokens, JWT, roles, OTP, default passwords, account-exists replies) | PASS | no token in localStorage, JWTs verified, no default passwords |
+| Database rules (RLS on every table, security_invoker views, DEFINER functions pin search_path) | PASS | 6 SQL file(s) checked |
 
 ## All 113 items (fill: done / not relevant + why / missing + roadmap id)
 
@@ -19,7 +21,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py finops --md`; the rest 
 | 2 | Rate Limiting | manual |
 | 3 | Environment Variables | manual |
 | 4 | Secrets Management | auto: PASS |
-| 5 | Authentication | manual |
+| 5 | Authentication | auto: PASS |
 | 6 | Authorization | manual |
 | 7 | Input Validation | manual |
 | 8 | HTTP Status Codes | manual |

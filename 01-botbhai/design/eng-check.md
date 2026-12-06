@@ -24,12 +24,10 @@ Machine rows come from `python3 00-hq/tools/eng_check.py botbhai --md`; the rest
 | Input caps: 01-botbhai/botbhai/core/functions/flow.js | PASS | no input length cap |
 | Rate Limiting: 01-botbhai/botbhai/core/functions/adsbot.js | PASS | scheduled job, no public caller |
 | Input caps: 01-botbhai/botbhai/core/functions/adsbot.js | PASS | no input length cap |
-| Timeouts: 01-botbhai/botbhai/core/functions/telegram.js | PASS | fetch without timeout |
 | Rate Limiting: 01-botbhai/botbhai/core/functions/telegram.js | WARN | webhook: platform-signed, rate set by sender |
 | Input caps: 01-botbhai/botbhai/core/functions/telegram.js | PASS | no input length cap |
 | Rate Limiting: 01-botbhai/botbhai/core/functions/billing.js | PASS | no limit |
 | Input caps: 01-botbhai/botbhai/core/functions/billing.js | PASS | no input length cap |
-| Timeouts: 01-botbhai/botbhai/core/functions/whatsapp.js | PASS | fetch without timeout |
 | Rate Limiting: 01-botbhai/botbhai/core/functions/whatsapp.js | WARN | webhook: platform-signed, rate set by sender |
 | Input caps: 01-botbhai/botbhai/core/functions/whatsapp.js | PASS | no input length cap |
 | Rate Limiting: 01-botbhai/botbhai/core/functions/comments.js | WARN | webhook: platform-signed, rate set by sender |
@@ -51,7 +49,10 @@ Machine rows come from `python3 00-hq/tools/eng_check.py botbhai --md`; the rest
 | Pagination + Limits (every list read has limit= or pages) | PASS | no unbounded list reads |
 | Failover (AI calls fall back to another model or a fixed reply) | PASS | 1 file(s) call AI, all with fallback |
 | Graceful Degradation (browser fetch failures are caught) | PASS | 5 file(s) call the server, all catch errors |
-| Performance Budgets (page + JS < 250 KB) | PASS | booking-figure.html: 126 KB |
+| Performance Budgets (page + JS < 250 KB) | PASS | index.src.html: 105 KB |
+| Timeouts (every server fetch() call has signal: AbortSignal.timeout) | PASS | 16 server file(s) checked per call |
+| Authentication: login safety (tokens, JWT, roles, OTP, default passwords, account-exists replies) | PASS | no token in localStorage, JWTs verified, no default passwords |
+| Database rules (RLS on every table, security_invoker views, DEFINER functions pin search_path) | PASS | 3 SQL file(s) checked |
 
 ## All 113 items (fill: done / not relevant + why / missing + roadmap id)
 

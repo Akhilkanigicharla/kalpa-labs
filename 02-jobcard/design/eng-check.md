@@ -20,16 +20,17 @@ Machine rows come from `python3 00-hq/tools/eng_check.py jobcard --md`; the rest
 | Encryption in Transit (no http:// links) | PASS |  |
 | Secrets Management (no keys in browser code) | PASS |  |
 | XSS sinks (innerHTML/eval with variables) | PASS | reviewed: app.mjs: every value goes through esc() |
-| Timeouts: 02-jobcard/bot/functions/jobcard.js | PASS | fetch without timeout |
 | Rate Limiting: 02-jobcard/bot/functions/jobcard.js | PASS | webhook: platform-signed, rate set by sender |
 | Input caps: 02-jobcard/bot/functions/jobcard.js | PASS | no input length cap |
-| Timeouts: 02-jobcard/bot/functions/reminders.js | PASS | fetch without timeout |
 | Rate Limiting: 02-jobcard/bot/functions/reminders.js | PASS | scheduled job, no public caller |
 | Input caps: 02-jobcard/bot/functions/reminders.js | PASS | no input length cap |
 | Pagination + Limits (every list read has limit= or pages) | PASS | no unbounded list reads |
 | Failover (AI calls fall back to another model or a fixed reply) | PASS | no AI calls |
-| Graceful Degradation (browser fetch failures are caught) | PASS | 2 file(s) call the server, all catch errors |
-| Performance Budgets (page + JS < 250 KB) | PASS | index.html: 34 KB |
+| Graceful Degradation (browser fetch failures are caught) | PASS | 1 file(s) call the server, all catch errors |
+| Performance Budgets (page + JS < 250 KB) | PASS | index.html: 32 KB |
+| Timeouts (every server fetch() call has signal: AbortSignal.timeout) | PASS | 2 server file(s) checked per call |
+| Authentication: login safety (tokens, JWT, roles, OTP, default passwords, account-exists replies) | PASS | no token in localStorage, JWTs verified, no default passwords |
+| Database rules (RLS on every table, security_invoker views, DEFINER functions pin search_path) | PASS | 4 SQL file(s) checked |
 
 ## All 113 items (fill: done / not relevant + why / missing + roadmap id)
 

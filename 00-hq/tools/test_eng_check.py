@@ -99,6 +99,35 @@ def test_net_timeout_per_call(tmp_path):   # A428: one untimed fetch in a file t
     assert e.timeout_row([])[1] == "PASS"
 
 
+# ---- A428 part 2: Supabase SQL rules from eng_audit (RLS-MISSING, VIEW-DEFINER, DEFINER-SEARCH-PATH)
+def test_sql_rules(tmp_path):
+    a = tmp_path / "schema.sql"
+    a.write_text("create table public.shops (id int);\n"
+                 "create table if not exists notes (id int);\n"
+                 "create table private.audit (id int);\n"
+                 "-- create table commented (id int);\n"
+                 "create view v_open as select 1;\n"
+                 "create or replace view v_ok with (security_invoker = on) as select 1;\n"
+                 "create function f_bad() returns int language sql security definer as $$ select 1 $$;\n"
+                 "create function f_ok() returns int language sql security definer set search_path = public, pg_temp as $$ select 1 $$;\n",
+                 encoding="utf-8")
+    b = tmp_path / "0002_rls.sql"   # RLS switched on in a later migration counts
+    b.write_text("alter table public.shops enable row level security;\n", encoding="utf-8")
+    hits = e.sql_hits([a, b])
+    assert ("RLS-MISSING", "schema.sql", 2) in hits and not [h for h in hits if h[0] == "RLS-MISSING" and h[2] != 2]
+    assert ("VIEW-DEFINER", "schema.sql", 5) in hits and len([h for h in hits if h[0] == "VIEW-DEFINER"]) == 1
+    assert ("DEFINER-SEARCH-PATH", "schema.sql", 7) in hits and len([h for h in hits if h[0] == "DEFINER-SEARCH-PATH"]) == 1
+    row = e.sql_row([a, b])
+    assert row[1] == "FAIL" and "RLS-MISSING schema.sql:2" in row[2]
+    assert e.sql_row([b])[1] == "PASS" and e.sql_row([]) is None
+
+
+def test_real_sql_has_no_fail():
+    for n, folder in e.SQL.items():
+        row = e.sql_row(e.files(folder, {".sql"}))
+        assert row and row[1] == "PASS", (n, row)
+
+
 if __name__ == "__main__":   # CI runs this file with plain python3 (quality.yml), so give tmp_path tests a folder
     import inspect, tempfile
     tests = [(n, f) for n, f in list(globals().items()) if n.startswith("test_") and callable(f)]

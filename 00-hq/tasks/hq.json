@@ -1607,7 +1607,7 @@
  },
  {
   "priority": "P2",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-06T17:40:00Z",
   "read": [
    "00-hq/design/ENGINEERING-CHECKS.md",
@@ -1621,8 +1621,7 @@
   "context_chars": 12000,
   "min_items": 12,
   "output": "00-hq/knowledge/K255.md",
-  "updated": "2026-12-06T16:46:11Z",
-  "tries": 1,
-  "vigil_notes": "FIX:\n- Item 5: `HttpOnly` cannot be set via `document.cookie`; move flag setting to server-side headers.\n- Item 8: Source URL points to \"Insecure Deserialization\" but content is Path Traversal; correct source link.\n- Item 12: \"GOOD\" example uses `yaml.safe_load` while \"BAD\" uses `pickle`; mismatched libraries. Use `pickle` safe alternative or clarify.\n- Item 11: `spawn` with `req.query.dir` still allows path traversal if not validated; add input validation or whitelist.\n- Item 4: `actions/checkout@v3.5.2` is not a valid version format (should be `v3` or specific commit SHA); use SHA pinning for security."
+  "updated": "2026-12-06T16:50:25Z",
+  "tries": 1
  }
 ]

@@ -1,8 +1,8 @@
 {
  "calls": {
-  "GROQ_API_KEY|openai/gpt-oss-120b": 18,
+  "GROQ_API_KEY|openai/gpt-oss-120b": 19,
   "GROQ_API_KEY|openai/gpt-oss-20b": 1,
-  "GROQ_API_KEY|qwen/qwen3.8-27b": 8
+  "GROQ_API_KEY|qwen/qwen3.8-27b": 9
  },
  "date": "2026-12-06",
  "spent": []

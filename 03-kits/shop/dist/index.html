@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kalpa exam kits: one payment, no expiry</title><meta name="description" content="Exam planners, trackers and date alerts for TGPSC, SSC, RRB and GATE, Telugu first. ₹199 a kit, ₹499 for all, no expiry.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-Ciuxoocf1S7tQJCOIfcY2ZBKVkwOjzd6X3Aer9ZcWZY='; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-Rmmr065cjpOIc2FFX7154nNctGeUBstS9rz9Ed81SEw='; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark"><link rel="canonical" href="https://kalpalabs.dpdns.org/kits/">
 <meta property="og:title" content="Kalpa exam kits: one payment, no expiry"><meta property="og:description" content="Exam planners, trackers and date alerts for TGPSC, SSC, RRB and GATE, Telugu first. ₹199 a kit, ₹499 for all, no expiry.">
 <meta property="og:url" content="https://kalpalabs.dpdns.org/kits/"><meta property="og:image" content="https://kalpalabs.dpdns.org/kits/og.png"><meta property="og:type" content="website">
@@ -61,6 +61,11 @@ h3{font-size:17px;margin:0 0 4px}
 .price{font:600 28px/1.1 var(--f-mono);color:var(--l3)}
 .btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 16px;border-radius:var(--r-s);background:var(--accent);color:var(--accent-fg);font-weight:700;text-decoration:none;margin-top:10px}
 .btn.alt{background:var(--panel);color:var(--accent);border:1px solid var(--accent)}
+.buy{display:grid;grid-template-columns:24px 1fr;gap:8px 12px;align-items:center;margin-top:12px}
+.agechk{width:24px;height:24px;margin:0;accent-color:var(--accent)}
+.age{min-height:44px;display:flex;align-items:center;font-size:14px}
+.buy .pay{grid-column:1/-1}
+.agechk:not(:checked)~.pay{opacity:.5;pointer-events:none}
 .soon{display:block;margin-top:10px;padding:10px;border:1px dashed var(--rule);border-radius:var(--r-s);font-size:14px;color:var(--muted)}
 ul.ticks{padding-left:20px}ul.ticks li{margin:8px 0}
 table{width:100%;border-collapse:collapse;font-size:14px}
@@ -75,7 +80,7 @@ footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:12px}
 <p class="once">One payment, no expiry</p><span class="te" lang="te">ఒకే చెల్లింపు, గడువు ముగింపు లేదు.</span></div></header><div class="vine" aria-hidden="true"></div>
 <main class="wrap">
 <p>Mock-test apps sell tests by the month. We sell the plan: what to study each day, what to revise, and a nudge when the official date is out. Pair it with any free mock test.</p>
-<h2>Kits</h2><div class="grid"><div class="card"><h3>TGPSC Group 2</h3><p class="note">106 topics · Telugu + English</p><a class="btn alt" href="/kits/tgpsc-group2/">See the TGPSC Group 2 kit</a></div><div class="card"><h3>TGPSC Group 3</h3><p class="note">79 topics · Telugu + English</p><a class="btn alt" href="/kits/tgpsc-group3/">See the TGPSC Group 3 kit</a></div><div class="card"><h3>GATE 2027 CS</h3><p class="note">71 topics</p><a class="btn alt" href="/kits/gate-2027-cs/">See the GATE 2027 CS kit</a></div><div class="card"><h3>RRB NTPC</h3><p class="note">61 topics</p><a class="btn alt" href="/kits/rrb-ntpc/">See the RRB NTPC kit</a></div><div class="card"><h3>SSC CGL</h3><p class="note">117 topics</p><a class="btn alt" href="/kits/ssc-cgl/">See the SSC CGL kit</a></div></div>
+<h2>Kits</h2><div class="grid"><div class="card"><h3>TGPSC Group 2</h3><p class="note">61 topics · Telugu + English</p><a class="btn alt" href="/kits/tgpsc-group2/">See the TGPSC Group 2 kit</a></div><div class="card"><h3>TGPSC Group 3</h3><p class="note">46 topics · Telugu + English</p><a class="btn alt" href="/kits/tgpsc-group3/">See the TGPSC Group 3 kit</a></div><div class="card"><h3>GATE 2027 CS</h3><p class="note">71 topics</p><a class="btn alt" href="/kits/gate-2027-cs/">See the GATE 2027 CS kit</a></div><div class="card"><h3>RRB NTPC</h3><p class="note">61 topics</p><a class="btn alt" href="/kits/rrb-ntpc/">See the RRB NTPC kit</a></div><div class="card"><h3>SSC CGL</h3><p class="note">117 topics</p><a class="btn alt" href="/kits/ssc-cgl/">See the SSC CGL kit</a></div></div>
 <h2 id="buy">Prices</h2><div class="grid">
 <div class="card"><h3>One kit</h3><p class="price">₹199</p><p class="note">One payment, no expiry.</p></div>
 <div class="card"><h3>All kits bundle</h3><p class="price">₹499</p><span class="soon">Payment page opens soon. Join the Telegram channel below to hear first.</span></div>
@@ -84,5 +89,7 @@ footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:12px}
 <h2 id="free">Free mini-kit for a Telegram follow</h2><div class="card"><p>Follow the Kalpa exam channel and get the free mini-kit: the full syllabus checklist and a countdown to the official date. One message a day at most, leave any time.<span class="te" lang="te">టెలిగ్రామ్ ఛానెల్‌లో చేరండి, ఉచిత మినీ-కిట్ పొందండి.</span></p><span class="soon">Telegram channel opens soon. The mini-kit is free: no payment, no sign-up form.</span></div>
 </main>
 <footer class="wrap"><p class="note">Kalpa Labs, Hyderabad · Udyam UDYAM-TS-02-0382711. Not an official product of any exam body; dates come only from official sites.
-No pass or rank promises. Works-or-refund within 7 days: if the copy fails or a formula is wrong, we fix it within 48 h or refund in full.</p></footer>
+No pass or rank promises. Works-or-refund within 7 days: if the copy fails or a formula is wrong, we fix it within 48 h or refund in full.
+Under 18? A parent or guardian buys for you. We keep only the buyer's email and payment ID, use no trackers, and send no marketing to students under 18:
+<a href="https://kalpalabs.dpdns.org/privacy.html#kits">privacy notice</a>.</p></footer>
 </body></html>

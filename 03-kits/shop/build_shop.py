@@ -47,6 +47,11 @@ h3{font-size:17px;margin:0 0 4px}
 .price{font:600 28px/1.1 var(--f-mono);color:var(--l3)}
 .btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 16px;border-radius:var(--r-s);background:var(--accent);color:var(--accent-fg);font-weight:700;text-decoration:none;margin-top:10px}
 .btn.alt{background:var(--panel);color:var(--accent);border:1px solid var(--accent)}
+.buy{display:grid;grid-template-columns:24px 1fr;gap:8px 12px;align-items:center;margin-top:12px}
+.agechk{width:24px;height:24px;margin:0;accent-color:var(--accent)}
+.age{min-height:44px;display:flex;align-items:center;font-size:14px}
+.buy .pay{grid-column:1/-1}
+.agechk:not(:checked)~.pay{opacity:.5;pointer-events:none}
 .soon{display:block;margin-top:10px;padding:10px;border:1px dashed var(--rule);border-radius:var(--r-s);font-size:14px;color:var(--muted)}
 ul.ticks{padding-left:20px}ul.ticks li{margin:8px 0}
 table{width:100%;border-collapse:collapse;font-size:14px}
@@ -74,10 +79,15 @@ def rupees(n):
     return f"₹{n}"
 
 
+AGE_LINE = "I am 18 or older, or I am the parent or guardian buying for a student under 18."
+
+
 def pay(kind, label):
     url = CFG["pay_url"].get(kind, "")
-    if url:
-        return f'<a class="btn" href="{_h(url)}" rel="noopener">{_h(label)}</a>'
+    if url:  # A175 (DPDP): the buy link stays greyed until the 18+ / parent-guardian box is ticked (CSS only, no script)
+        return (f'<div class="buy"><input type="checkbox" class="agechk" id="age-{kind}" name="age_consent" value="yes">'
+                f'<label class="age" for="age-{kind}">{AGE_LINE}</label>'
+                f'<a class="btn pay" href="{_h(url)}" rel="noopener">{_h(label)}</a></div>')
     return '<span class="soon">Payment page opens soon. Join the Telegram channel below to hear first.</span>'
 
 
@@ -95,6 +105,12 @@ def _pre(base):
     """Path part of the base address: "" at a domain root, "/kits" when the shop lives under another site."""
     path = base.split("://", 1)[-1].partition("/")[2].strip("/")
     return "/" + path if path else ""
+
+
+def _origin(base):
+    """https://host part of the base address (the privacy notice lives at the site root)."""
+    scheme, _, rest = base.partition("://")
+    return f"{scheme}://{rest.partition('/')[0]}"
 
 
 def page(path, title, desc, body, ld, base):
@@ -115,7 +131,9 @@ def page(path, title, desc, body, ld, base):
 <style>{style}</style></head><body>
 {body}
 <footer class="wrap"><p class="note">Kalpa Labs, Hyderabad · Udyam {UDYAM}. Not an official product of any exam body; dates come only from official sites.
-No pass or rank promises. Works-or-refund within 7 days: if the copy fails or a formula is wrong, we fix it within 48 h or refund in full.</p></footer>
+No pass or rank promises. Works-or-refund within 7 days: if the copy fails or a formula is wrong, we fix it within 48 h or refund in full.
+Under 18? A parent or guardian buys for you. We keep only the buyer's email and payment ID, use no trackers, and send no marketing to students under 18:
+<a href="{_h(_origin(base))}/privacy.html#kits">privacy notice</a>.</p></footer>
 </body></html>
 """
 

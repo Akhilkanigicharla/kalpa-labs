@@ -16,7 +16,7 @@ async function sign(body: string, secret = SECRET) {
 }
 const payment = (o: Record<string, unknown> = {}) => JSON.stringify({ entity: "event", event: "payment.captured", contains: ["payment"], created_at: 1792000000,
   payload: { payment: { entity: Object.assign({ id: "pay_TESTabcdefgh12", amount: 19900, currency: "INR", status: "captured", email: "asha@example.com", contact: "+919800000001",
-    description: "Salary Tax-Regime + SIP Goal Planner 2026-27", notes: { kit: "tax-sip-2026-27", tier: "kit" } }, o) } } });
+    description: "Salary Tax-Regime + SIP Goal Planner 2026-27", notes: { kit: "tax-sip-2026-27", tier: "kit", age_consent: "yes" } }, o) } } });
 
 describe("delivery", () => {
   test("rejects a missing, wrong or tampered signature, and never logs it", async () => {
@@ -44,11 +44,25 @@ describe("delivery", () => {
 
   test("the product is found from notes, else from the payment page title; unknown goes to review", async () => {
     const e = env();
-    const b1 = payment({ id: "pay_TESTgate000001", amount: 29900, notes: {}, description: "GATE 2027 Final-120-Days Tracker (Kit Pro)" });
+    const b1 = payment({ id: "pay_TESTgate000001", amount: 29900, notes: { age_consent: "I am 18 or older" }, description: "GATE 2027 Final-120-Days Tracker (Kit Pro)" });
     expect(await handleWebhook(b1, await sign(b1), "evt_3", e)).toMatchObject({ result: "delivered" });
     expect(JSON.parse((await e.store.get("pay:pay_TESTgate000001"))!)).toMatchObject({ kit: "gate-2027", tier: "pro" });
     const b2 = payment({ id: "pay_TESTmystery001", amount: 49900, notes: {}, description: "Something else" });
     expect(await handleWebhook(b2, await sign(b2), "evt_4", e)).toMatchObject({ result: "review" });
+  });
+
+  test("A175 DPDP: no '18+ or parent/guardian consents' tick means no delivery, held for review", async () => {
+    const e = env();
+    for (const [i, notes] of [{ kit: "tax-sip-2026-27", tier: "kit" }, { kit: "tax-sip-2026-27", tier: "kit", age_consent: "no" }, { kit: "tax-sip-2026-27", tier: "kit", age_consent: "  " }].entries()) {
+      const id = `pay_TESTnotick00${i}`; const b = payment({ id, notes });
+      expect(await handleWebhook(b, await sign(b), `evt_nt${i}`, e)).toMatchObject({ status: 200, result: "review" });
+      expect(JSON.parse((await e.store.get(`pay:${id}`))!)).toMatchObject({ status: "review", reason: "no 18+ or parent/guardian consent" });
+      expect((await deliveryStatus(id, e)).state).toBe("review");
+    }
+    for (const [i, v] of ["Yes", "true", "My parent/guardian is buying", "18+"].entries()) {
+      const id = `pay_TESTtick000${i}`; const b = payment({ id, notes: { kit: "tax-sip-2026-27", tier: "kit", age_consent: v } });
+      expect(await handleWebhook(b, await sign(b), `evt_t${i}`, e)).toMatchObject({ result: "delivered" });
+    }
   });
 
   test("other events are acknowledged and ignored", async () => {

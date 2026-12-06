@@ -12,7 +12,7 @@ async function sign(body: string, secret: string) {
 
 test("webhook → status → stamped guide, end to end through the Pages handlers", async () => {
   const env = { KITS_KV: kv(), RAZORPAY_WEBHOOK_SECRET: "fake_secret_123", KIT_COPY_URLS: JSON.stringify({ "gate-2027:kit": "https://docs.google.com/spreadsheets/d/FAKE/copy" }) };
-  const body = JSON.stringify({ event: "payment.captured", payload: { payment: { entity: { id: "pay_TESTe2e0000001", amount: 19900, currency: "INR", email: "ravi@example.com", notes: { kit: "gate-2027", tier: "kit" } } } } });
+  const body = JSON.stringify({ event: "payment.captured", payload: { payment: { entity: { id: "pay_TESTe2e0000001", amount: 19900, currency: "INR", email: "ravi@example.com", notes: { kit: "gate-2027", tier: "kit", age_consent: "yes" } } } } });
   const before = await (await kit({ request: new Request("https://x/api/kit?p=pay_TESTe2e0000001"), env })).json();
   expect(before.state).toBe("pending");
   const res = await onRequestPost({ request: new Request("https://x/api/razorpay-webhook", { method: "POST", body, headers: { "x-razorpay-signature": await sign(body, "fake_secret_123"), "x-razorpay-event-id": "evt_e2e" } }), env });

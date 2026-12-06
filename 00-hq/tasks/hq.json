@@ -1564,5 +1564,40 @@
   "output": "00-hq/knowledge/K250.md",
   "updated": "2026-12-06T12:42:42Z",
   "tries": 1
+ },
+ {
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-06T14:45:00Z",
+  "read": [
+   "00-hq/VISION.md",
+   "00-hq/research/reel-2026-11-07-startup-tools.md",
+   "00-hq/audit/README.md"
+  ],
+  "id": "K253",
+  "world": "hq",
+  "owner": "Vigil",
+  "title": "A176 prep: failure + demand check for the 7 worlds",
+  "details": "For each of the 7 streams in 00-hq/VISION.md write one section: 3 dead look-alike startups (Loot Drop or another public post-mortem source; name, years, why it died, what we must avoid) and 3 matching high-severity user problems (Razorpay Fix My Itch or another public problem board), each with its URL. New ideas go in a final 'ideas for Akhil' list only. Mark each fact VERIFIED (2 sources) or UNVERIFIED. Never sign up.",
+  "context_chars": 20000,
+  "min_items": 7,
+  "output": "00-hq/knowledge/K253.md"
+ },
+ {
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-06T14:45:00Z",
+  "read": [
+   "00-hq/audit/README.md",
+   "00-hq/DELEGATE.md"
+  ],
+  "id": "K254",
+  "world": "hq",
+  "owner": "Vigil",
+  "title": "A179 prep: Nuclei scanner in GitHub Actions, facts",
+  "details": "Report with sources: (1) Nuclei's licence and latest release tag (github.com/projectdiscovery/nuclei LICENSE + releases page); (2) the official GitHub Action (projectdiscovery/nuclei-action): latest tag, inputs for target list, severity filter and output file; (3) how to fail a run on medium+ findings; (4) default templates' rate limit flags so a scan of our own small site stays gentle; (5) any rule in Netlify's or Cloudflare's terms about scanning sites you own. Mark each VERIFIED/UNVERIFIED with URLs.",
+  "context_chars": 10000,
+  "min_items": 5,
+  "output": "00-hq/knowledge/K254.md"
  }
 ]

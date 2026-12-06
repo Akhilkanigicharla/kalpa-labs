@@ -35,6 +35,13 @@ export function resolveProduct(p: { notes?: Record<string, string> | unknown[]; 
   return k ? { kit: k.slug, tier: /\bpro\b/.test(d) ? "pro" : "kit" } : null;
 }
 
+/** A175 (DPDP): the Payment Page's required "age_consent" field must say the buyer is 18+ or a parent/guardian consents. */
+export function hasAgeConsent(p: { notes?: Record<string, string> | unknown[] }) {
+  const notes = (p.notes && !Array.isArray(p.notes) ? p.notes : {}) as Record<string, unknown>;
+  const v = String(notes.age_consent ?? "").trim().toLowerCase();
+  return /^(?:(?:yes|true|on|1|agreed?|i agree|i am 18|i'm 18|my parent|parent|guardian)\b|18\+)/.test(v);
+}
+
 export async function handleWebhook(raw: string, signature: string, eventId: string, env: Env) {
   const secret = env.RAZORPAY_WEBHOOK_SECRET || "";
   if (secret.length < 8 || !signature || !sameString(await hmac(secret, raw), signature.trim().toLowerCase())) return { status: 401, result: "bad signature" };
@@ -46,9 +53,11 @@ export async function handleWebhook(raw: string, signature: string, eventId: str
   if (await env.store.get(`pay:${p.id}`)) { if (eventId) await env.store.put(`evt:${eventId}`, "1"); return { status: 200, result: "duplicate" }; }
   const prod = resolveProduct(p);
   const price = prod ? PRODUCTS[prod.kit].prices[prod.tier] : undefined;
-  const ok = !!prod && price !== undefined && p.currency === "INR" && p.amount === price * 100;
+  const priced = !!prod && price !== undefined && p.currency === "INR" && p.amount === price * 100;
+  const consent = hasAgeConsent(p);
+  const ok = priced && consent;
   const order = { paymentId: p.id, kit: prod?.kit ?? null, tier: prod?.tier ?? null, amount: p.amount, email: p.email || "", status: ok ? "paid" : "review",
-    reason: ok ? "" : !prod ? "unknown product" : "amount does not match the price", at: new Date().toISOString() };
+    reason: ok ? "" : !prod ? "unknown product" : !priced ? "amount does not match the price" : "no 18+ or parent/guardian consent", at: new Date().toISOString() };
   await env.store.put(`pay:${p.id}`, JSON.stringify(order));
   if (eventId) await env.store.put(`evt:${eventId}`, "1");
   return { status: 200, result: ok ? "delivered" : "review" };

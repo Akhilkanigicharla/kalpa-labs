@@ -16,13 +16,15 @@
 - verify the raw body with HMAC-SHA256;
 - de-duplicate with `x-razorpay-event-id`;
 - deliver only on `payment.captured` / `order.paid`;
-- the amount must equal the page price.
+- the amount must equal the page price;
+- the buyer ticked "18 or older, or parent/guardian" (`notes.age_consent`, A175); no tick → review, no copy link.
 
 ## Akhil: switch it on (20 min, after Razorpay KYC and C10 Cloudflare Pages)
 1. Cloudflare → Workers & Pages → KV → create a namespace `kits`. In the Pages project → Settings → Functions → KV bindings, add `KITS_KV` = `kits`.
 2. Razorpay → each kit's Payment Page:
    - add a hidden note, or put the kit name in the page title, exactly as on the site (for example "GATE 2027 Final-120-Days Tracker (Kit Pro)");
    - set **Redirect after payment** to `https://<your site>/kits/thanks/`.
+   - add a **required** field named exactly `age_consent` (A175, DPDP), labelled "I am 18 or older, or I am the parent or guardian buying for a student under 18", with the answer `yes`. A payment without it is held for review, not delivered.
 3. Razorpay → Settings → Webhooks → add `https://<your site>/api/razorpay-webhook`, events `payment.captured` and `order.paid`, and make a secret there.
 4. Cloudflare Pages → Settings → Environment variables (encrypted):
    - `RAZORPAY_WEBHOOK_SECRET` = that secret;

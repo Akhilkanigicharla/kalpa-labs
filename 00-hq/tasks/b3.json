@@ -387,5 +387,22 @@
   "output": "00-hq/knowledge/K211.md",
   "details": "Write short Telegram reminder messages a student gets before an exam date: 3 moments (7 days, 3 days, 1 day before) x 5 languages (English, Telugu script, Hindi script, Tenglish, Hinglish) = 15 numbered rows. Each under 200 characters, with placeholders {exam} and {date}, one practical action (7 days: download admit card; 3 days: revise weak topics + one mock; 1 day: check centre, sleep 7-8 hours), no emojis spam (max 1), no promises of results, and a last line 'Reply STOP to stop reminders' in the same language.",
   "updated": "2026-12-05T09:00:12Z"
+ },
+ {
+  "id": "K248",
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Kavi",
+  "title": "A88 prep: Kits + Skill pack depth gap list (draft DEPTH.md)",
+  "details": "Read 03-kits/PLAN.md and the A88 line in 00-hq/ROADMAP.md. Draft a DEPTH.md table for the Kits world like 01-botbhai/docs/DEPTH.md: every promised feature (tracker, xlsx kit, practice papers, skill pack, shop page, payments) with columns feature, where in the repo (file path you actually saw), built yes/no/partial, test that proves it, missing piece. Only list paths you read; write UNVERIFIED otherwise. No prices, no legal advice.",
+  "read": [
+   "03-kits/PLAN.md",
+   "01-botbhai/docs/DEPTH.md"
+  ],
+  "context_chars": 14000,
+  "min_items": 8,
+  "status": "todo",
+  "created": "2026-12-06T08:55:00Z",
+  "output": "00-hq/knowledge/K248.md"
  }
 ]

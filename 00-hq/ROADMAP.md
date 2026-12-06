@@ -375,7 +375,7 @@ Build sprints rotate: one world per run in this order, then repeat. Each item ha
 - [x] **A285** b1 · (claimed: lane B, 2026-12-04) WhatsApp Flows booking form (P1-M2-01; Meta `book-appointment` example, MIT) in `core/functions/flow.js`, chat steps kept as fallback. Check: flow JSON validates; webhook test books through the flow. (done 2026-12-04, 8a4dbfc)
 - [x] **A286** b1 · (claimed: lane B, 2026-12-05) Inbox phase 2 rest: installable phone PWA (manifest + icons), unread badge; Starter tier counter QR poster (A4 PDF from the chat link). Check: 390 px tap test light + dark; poster renders. (done 2026-12-05, 1c48d72)
 - [x] **A287** b1 · Message cost meter (template category per message → ₹ in the owner's weekly report) + monthly ROI report (bookings, revenue estimate, message cost). Check: report test against a fake month within 10% of hand count. (done 2026-12-06, 03500e1)
-- [ ] **A288** b1 · Nightly encrypted Supabase backup via GitHub Actions + a restore drill into a throwaway Postgres. Check: workflow green; restore test passes.
+- [!] **A288** b1 · (6 Dec: same work as A310, already built 21 Nov: nightly age-encrypted pg_dump in `db-backup.yml`, monthly restore check, `00-hq/backups/test.sh` incl. a real restore drill; waits C93 secrets like A310, tick both together) Nightly encrypted Supabase backup via GitHub Actions + a restore drill into a throwaway Postgres. Check: workflow green; restore test passes.
 - [ ] **A88** b3 · Depth: Kits + Skill pack. Check: DEPTH.md all built; kits tests green.
 - [ ] **A89** b5 · Depth: Telugu Deals (calculators + channel). Check: DEPTH.md all built; deals tests green.
 - [ ] **A90** b4 · Depth: Tab Lifeboat extension. Check: DEPTH.md all built; extension tests green.

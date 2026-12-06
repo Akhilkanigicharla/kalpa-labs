@@ -195,5 +195,22 @@
   "updated": "2026-12-05T09:03:29Z",
   "tries": 3,
   "vigil_notes": "FIX: incomplete, 0 of 8 required items. Write all 8, numbered 1 to 8."
+ },
+ {
+  "id": "K249",
+  "world": "b5",
+  "priority": "P2",
+  "owner": "Kavi",
+  "title": "A89 prep: Telugu Deals depth gap list (draft DEPTH.md)",
+  "details": "Read 05-deals/PLAN.md and the A89 line in 00-hq/ROADMAP.md. Draft a DEPTH.md table for Telugu Deals like 01-botbhai/docs/DEPTH.md: every promised piece (calculators, channel posts, affiliate disclosure per ASCI, site pages, tests) with columns feature, repo path you actually saw, built yes/no/partial, test that proves it, missing piece. Only list paths you read; write UNVERIFIED otherwise.",
+  "read": [
+   "05-deals/PLAN.md",
+   "01-botbhai/docs/DEPTH.md"
+  ],
+  "context_chars": 14000,
+  "min_items": 6,
+  "status": "todo",
+  "created": "2026-12-06T08:55:00Z",
+  "output": "00-hq/knowledge/K249.md"
  }
 ]

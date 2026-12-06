@@ -1513,9 +1513,9 @@
  {
   "world": "hq",
   "priority": "P2",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-06T09:30:00Z",
-  "updated": "2026-12-06T04:58:30Z",
+  "updated": "2026-12-06T06:25:57Z",
   "context_chars": 4000,
   "owner": "Vigil",
   "tries": 1,
@@ -1525,7 +1525,6 @@
   "id": "K244",
   "title": "A349 prep: how long Netlify keeps form submissions, function logs and access logs",
   "details": "For roadmap A349 (DPDP one-year retention): from Netlify's own docs/pricing pages for the Free plan, how long are (1) Netlify Forms submissions kept, (2) Netlify Functions logs kept, (3) site access/traffic logs kept, and can form submissions be deleted by API. Quote the sentence and URL for each fact plus a second source; write 'unverified' otherwise. Under 300 words.",
-  "output": "00-hq/knowledge/K244.md",
-  "vigil_notes": "FIX:\n- Mark all specific retention days (30/7) and API endpoints as UNVERIFIED; they are not in the provided repo files.\n- Remove invented URLs and quotes; they are not in the provided repo files.\n- Do not claim facts are \"verified\" or \"taken from official docs\" when they are absent from the repo.\n- Ensure no personal data or scraping of restricted platforms is implied (community threads are borderline, but the main issue is unverified facts)."
+  "output": "00-hq/knowledge/K244.md"
  }
 ]

@@ -42,13 +42,17 @@ jobs:
           curl -sSfL -o nuclei.zip "https://github.com/projectdiscovery/nuclei/releases/download/v${NUCLEI_VERSION}/nuclei_${NUCLEI_VERSION}_linux_amd64.zip"
           echo "${NUCLEI_SHA256}  nuclei.zip" | sha256sum -c -
           unzip -oq nuclei.zip nuclei && ./nuclei -version
+      - name: Get the default templates (MIT, projectdiscovery/nuclei-templates)
+        run: |
+          git clone -q --depth 1 https://github.com/projectdiscovery/nuclei-templates "$HOME/nuclei-templates"
+          echo "templates commit: $(git -C "$HOME/nuclei-templates" rev-parse --short HEAD)"
       - name: Scan
         env:
           URL: ${{ steps.t.outputs.url }}
         run: |
           ./nuclei -u "$URL" -jsonl -o out.jsonl -no-color \
             -severity low,medium,high,critical \
-            -etags intrusive,dos,fuzz,bruteforce -ni \
+            -etags intrusive,dos,fuzz,bruteforce -ni -duc \
             -rl 10 -c 5 -timeout 10 -retries 1 2>&1 | tee scan.log
           # proof the scan really ran: Nuclei prints how many templates it loaded
           grep -E "Templates loaded for current scan: [1-9]" scan.log || { echo "No templates loaded"; exit 1; }

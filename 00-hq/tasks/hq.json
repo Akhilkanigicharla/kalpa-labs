@@ -1747,8 +1747,8 @@
   "details": "For A126: in 5 numbered rows give (1) the licence of github.com/AgriciDaniel/claude-seo with the LICENSE URL, (2) latest release or commit date, (3) the list of checks it runs (crawl, speed, schema, AI-search access), (4) how it runs in a cloud session or GitHub Action (no install on Akhil's PC), (5) anything it sends to third parties. Each row: the exact quote and its URL; write UNVERIFIED where you cannot quote the page.",
   "min_items": 5,
   "output": "00-hq/knowledge/K270.md",
-  "updated": "2026-12-07T12:46:40Z",
-  "tries": 1,
+  "updated": "2026-12-07T14:09:45Z",
+  "tries": 2,
   "vigil_notes": "FIX: incomplete, 0 of 5 required items. Write all 5, numbered 1 to 5."
  }
 ]

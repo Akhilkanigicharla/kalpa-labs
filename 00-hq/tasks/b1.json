@@ -991,7 +991,7 @@
   "world": "b1",
   "priority": "P2",
   "owner": "Research",
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-07T17:00:00Z",
   "context_chars": 4000,
   "read": [
@@ -1000,8 +1000,8 @@
   "title": "A131 prep: plain-English role table for BotBhai owner logins",
   "details": "For A131 (owner/staff/kalpa_admin roles in the BotBhai dashboard): write a table with one row per screen (bookings, inbox, customers, reminders, billing, settings, audit log) and three columns owner / staff / kalpa_admin saying view, edit or none, plus one sentence per role in English and Telugu script explaining what that person can do. No prices, no provider claims.",
   "min_items": 7,
-  "updated": "2026-12-07T16:41:26Z",
-  "tries": 2,
-  "vigil_notes": "FIX:\n- Mark the entire permission matrix as UNVERIFIED; specific permissions (e.g., Staff view on Bookings) are not present in the provided repo files.\n- Remove the claim that statements are \"based on the current BotBhai codebase\" since the codebase is not provided in the repo files.\n- Ensure the \"Note – Language switcher\" does not imply a feature exists if not verified in the provided files (mark as UNVERIFIED or remove).\n- Verify that \"Kalpa Admin\" role and its specific permissions are defined in the provided files; if not, mark as UNVERIFIED.\n- Confirm that \"Staff\" role permissions (view-only on core screens) are explicitly stated in the provided files; if not, mark as UNVERIFIED."
+  "updated": "2026-12-07T18:40:01Z",
+  "tries": 3,
+  "vigil_notes": "FIX: incomplete, 0 of 7 required items. Write all 7, numbered 1 to 7."
  }
 ]

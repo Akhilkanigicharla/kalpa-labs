@@ -87,5 +87,26 @@ class Report(unittest.TestCase):
         self.assertLess(md.index("| critical |"), md.index("| low |"))
 
 
+class CheckLog(unittest.TestCase):
+    """Run #4 (7 Dec) was green after executing 1 template: a fake pass."""
+    def test_real_scan_passes(self):
+        log = "[INF] Templates loaded for current scan: 1650\n[INF] Executing 1650 signed templates\n"
+        self.assertEqual(n.check_log(log), "")
+
+    def test_one_template_fails(self):
+        log = ("[INF] Templates loaded for current scan: 6941\n[INF] Executing 6941 signed templates\n"
+               "[INF] Executing 1 templates on https://kalpalabs.dpdns.org/\n")
+        self.assertIn("only 1", n.check_log(log))
+
+    def test_no_templates_fails(self):
+        self.assertIn("no templates", n.check_log("[INF] Targets loaded for current scan: 1\n"))
+        self.assertIn("no templates", n.check_log("[INF] Templates loaded for current scan: 0\n"))
+
+    def test_unresponsive_fails(self):
+        log = ("[INF] Executing 1650 signed templates\n"
+               "[INF] Skipped kalpalabs.dpdns.org:443 from target list as found unresponsive 31 times\n")
+        self.assertIn("stopped answering", n.check_log(log))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -50,14 +50,17 @@ jobs:
         env:
           URL: ${{ steps.t.outputs.url }}
         run: |
+          # ~1,800 templates that fit a static site (misconfig, exposures, generic vulns, TLS, DNS);
+          # all 6,941 did not finish in 75 min and -as ran only 1 (fake pass, 7 Dec run #4)
+          T="$HOME/nuclei-templates"
           ./nuclei -u "$URL" -jsonl -o out.jsonl -no-color \
             -severity low,medium,high,critical \
             -etags intrusive,dos,fuzz,bruteforce -ni -duc \
-            -rl 6 -c 3 -timeout 15 -retries 2 -mhe 200 -as 2>&1 | tee scan.log
-          # proof the scan really ran: Nuclei prints how many templates it loaded
-          grep -E "Templates loaded for current scan: [1-9]" scan.log || { echo "No templates loaded"; exit 1; }
-          # a host that stopped answering means the scan is incomplete, not clean
-          if grep -E "Skipped .* unresponsive" scan.log; then echo "Scan incomplete: site stopped answering"; exit 1; fi
+            -rl 6 -c 3 -timeout 15 -retries 2 -mhe 200 \
+            -t "$T/http/misconfiguration" -t "$T/http/exposures" -t "$T/http/vulnerabilities/generic" \
+            -t "$T/ssl" -t "$T/dns" 2>&1 | tee scan.log
+          # proof the scan really ran (100+ templates executed) and the host kept answering
+          python3 00-hq/tools/nuclei_scan.py checklog scan.log
           # a clean run with no findings may write no file; a crashed run leaves none, so the report fails it
           [ -f out.jsonl ] || touch out.jsonl
       - name: Report

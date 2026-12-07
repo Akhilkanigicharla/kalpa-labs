@@ -73,7 +73,28 @@ def report(jsonl, site, url, date):
     return out, fail
 
 
+MIN_TEMPLATES = 100
+
+
+def check_log(text, minimum=MIN_TEMPLATES):
+    """'' if the scan really ran; else why not (A179: 0 or 1 template = fake pass)."""
+    import re
+    if re.search(r"Skipped .* unresponsive", text):
+        return "scan incomplete: site stopped answering"
+    runs = [int(x) for x in re.findall(r"Executing (\d+) (?:signed )?templates", text)]
+    if not runs or runs[-1] == 0:
+        return "no templates ran"
+    if runs[-1] < minimum:
+        return f"only {runs[-1]} templates ran (need {minimum}+)"
+    return ""
+
+
 def main(argv):
+    if len(argv) == 2 and argv[0] == "checklog":
+        with open(argv[1], encoding="utf-8", errors="replace") as f:
+            why = check_log(f.read())
+        print(why or "scan ran", file=sys.stderr if why else sys.stdout)
+        return 1 if why else 0
     if len(argv) >= 2 and argv[0] == "target":
         try:
             print(target(argv[1], load_allow()))

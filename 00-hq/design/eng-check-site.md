@@ -28,7 +28,9 @@ Machine rows come from `python3 00-hq/tools/eng_check.py hq-site --md`; the rest
 | Performance Budgets (page + JS < 250 KB) | PASS | index.html: 171 KB |
 | Timeouts (every server fetch() call has signal: AbortSignal.timeout) | PASS | 1 server file(s) checked per call |
 | Authentication: login safety (tokens, JWT, roles, OTP, default passwords, account-exists replies) | PASS | no token in localStorage, JWTs verified, no default passwords |
-| CI safety (workflow permissions, job timeouts, SHA-pinned actions, no script injection or echoed secrets) | PASS | 43 workflow(s) checked |
+| Cookies, logs, redirects (COOKIE-FLAGS, LOG-SECRET, OPEN-REDIRECT) | PASS | no cookie missing HttpOnly/Secure/SameSite, no secret logged, no request-built redirect |
+| Injection (PATH-TRAVERSAL, TLS-OFF, SQL-STRING, CMD-INJECTION) | PASS | no request-built file path, TLS check left on, no string-built SQL or shell command |
+| CI safety (workflow permissions, job timeouts, SHA-pinned actions, no script injection or echoed secrets) | PASS | 45 workflow(s) checked |
 
 ## All 113 items (fill: done / not relevant + why / missing + roadmap id)
 

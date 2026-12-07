@@ -1750,5 +1750,21 @@
   "updated": "2026-12-07T14:10:15Z",
   "tries": 3,
   "vigil_notes": "FIX: incomplete, 0 of 5 required items. Write all 5, numbered 1 to 5."
+ },
+ {
+  "id": "K271",
+  "world": "hq",
+  "priority": "P2",
+  "owner": "Research",
+  "status": "todo",
+  "created": "2026-12-07T15:30:00Z",
+  "context_chars": 4000,
+  "read": [
+   "00-hq/audit/nuclei/hq-site-2026-12-07.md",
+   ".github/workflows/nuclei.yml"
+  ],
+  "title": "A179 prep: how to read low/medium Nuclei findings on a static Netlify site",
+  "details": "For A179: in 5 numbered rows, name 5 Nuclei template ids from http/misconfiguration or http/exposures that commonly fire on static sites hosted on Netlify (e.g. missing security headers, exposed .well-known files), and for each say: severity, what it means in one plain sentence, whether it is a real risk on a static site, and the fix in netlify.toml. Give the template file URL on github.com/projectdiscovery/nuclei-templates for each row. Write 'unverified' where you are not sure.",
+  "min_items": 5
  }
 ]

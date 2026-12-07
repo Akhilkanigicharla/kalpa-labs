@@ -501,9 +501,9 @@
  },
  {
   "world": "b3",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-07T07:00:00Z",
-  "updated": "2026-12-07T06:42:36Z",
+  "updated": "2026-12-07T07:10:18Z",
   "tries": 1,
   "id": "K264",
   "priority": "P2",
@@ -515,7 +515,6 @@
   ],
   "context_chars": 30000,
   "min_items": 8,
-  "output": "00-hq/knowledge/K264.md",
-  "vigil_notes": "FIX: incomplete, 5 of 8 required items. Write all 8, numbered 1 to 8."
+  "output": "00-hq/knowledge/K264.md"
  }
 ]

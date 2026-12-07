@@ -33,7 +33,7 @@ jobs:
       - name: Build + serve previews (8601 BotBhai, 8602 JobCard)
         run: |
           nohup python3 00-hq/site/tests/zap_preview.py serve > /tmp/serve.log 2>&1 &
-          for i in $(seq 1 60); do
+          for _ in $(seq 1 60); do
             curl -fsS -o /dev/null http://127.0.0.1:8601/ && curl -fsS -o /dev/null http://127.0.0.1:8602/ && exit 0
             sleep 2
           done

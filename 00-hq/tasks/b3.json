@@ -446,9 +446,9 @@
  },
  {
   "world": "b3",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-07T04:30:00Z",
-  "updated": "2026-12-07T04:30:00Z",
+  "updated": "2026-12-07T04:43:25Z",
   "tries": 0,
   "id": "K261",
   "priority": "P1",
@@ -466,8 +466,8 @@
   "world": "b3",
   "status": "todo",
   "created": "2026-12-07T04:30:00Z",
-  "updated": "2026-12-07T04:30:00Z",
-  "tries": 0,
+  "updated": "2026-12-07T04:44:13Z",
+  "tries": 1,
   "id": "K262",
   "priority": "P2",
   "owner": "Echo",
@@ -478,7 +478,8 @@
   ],
   "context_chars": 4000,
   "min_items": 3,
-  "output": "00-hq/knowledge/K262.md"
+  "output": "00-hq/knowledge/K262.md",
+  "vigil_notes": "FIX: incomplete, 0 of 3 required items. Write all 3, numbered 1 to 3."
  },
  {
   "world": "b3",

@@ -125,5 +125,38 @@ class CheckLog(unittest.TestCase):
         self.assertIn("b: scan incomplete", n.check_log(log))
 
 
+class WaitUp(unittest.TestCase):
+    """Run #6: Netlify stopped answering the runner after ~1,100 requests; wait it out between parts."""
+    def run_wait(self, answers):
+        calls, naps = [], []
+        def fetch(url):
+            calls.append(url)
+            a = answers[len(calls) - 1]
+            if isinstance(a, Exception):
+                raise a
+            return a
+        ok = n.wait_up("https://x/", tries=len(answers), first=10, cap=40, fetch=fetch, sleep=naps.append)
+        return ok, calls, naps
+
+    def test_answers_at_once(self):
+        ok, calls, naps = self.run_wait([200])
+        self.assertTrue(ok); self.assertEqual(naps, [])
+
+    def test_backs_off_then_answers(self):
+        ok, calls, naps = self.run_wait([OSError("timeout"), 503, 429, 200])
+        self.assertTrue(ok); self.assertEqual(naps, [10, 20, 40])
+
+    def test_backoff_is_capped_and_gives_up(self):
+        ok, calls, naps = self.run_wait([OSError("x")] * 5)
+        self.assertFalse(ok); self.assertEqual(naps, [10, 20, 40, 40])
+
+    def test_404_counts_as_answering(self):
+        ok, _, _ = self.run_wait([404])
+        self.assertTrue(ok)
+
+    def test_waitup_cli_refuses_non_kalpa(self):
+        self.assertEqual(n.main(["waitup", "https://evil.example/"]), 2)
+
+
 if __name__ == "__main__":
     unittest.main()

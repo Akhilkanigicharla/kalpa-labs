@@ -18,7 +18,7 @@ concurrency:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     env:
       NUCLEI_VERSION: "3.11.1"
       NUCLEI_SHA256: "ea63d4ae232808cd7c6bc00d0142428e231fab59dae01042246097d195835ab6"
@@ -56,7 +56,14 @@ jobs:
           # part now gets its own error budget; -elog keeps the errors so the cause is visible.
           T="$HOME/nuclei-templates"
           : > scan.log; : > out.jsonl
-          for part in misconfiguration exposures generic tls-dns; do
+          # Run #6: misconfiguration (~1,100 requests) ran fine, then Netlify stopped answering the
+          # runner for the next parts. Small parts first, the big one last, a pause + waitup
+          # (backoff, max ~12 min) before each part, and half the request rate.
+          first=1
+          for part in tls-dns exposures generic misconfiguration; do
+            [ "$first" = 1 ] || sleep 60
+            first=0
+            python3 00-hq/tools/nuclei_scan.py waitup "$URL" || { echo "== part $part ==" >> scan.log; echo "[INF] Skipped $URL from target list as found unresponsive (waitup)" >> scan.log; continue; }
             case $part in
               generic) dirs="-t $T/http/vulnerabilities/generic" ;;
               tls-dns) dirs="-t $T/ssl -t $T/dns" ;;
@@ -66,7 +73,7 @@ jobs:
             ./nuclei -u "$URL" -jsonl -o "out-$part.jsonl" -elog "err-$part.jsonl" -no-color \
               -severity low,medium,high,critical \
               -etags intrusive,dos,fuzz,bruteforce -ni -duc \
-              -rl 6 -c 3 -timeout 15 -retries 2 -mhe 200 \
+              -rl 3 -c 2 -timeout 15 -retries 2 -mhe 200 \
               $dirs 2>&1 | tee -a scan.log
             [ -f "out-$part.jsonl" ] && cat "out-$part.jsonl" >> out.jsonl
             if [ -s "err-$part.jsonl" ]; then

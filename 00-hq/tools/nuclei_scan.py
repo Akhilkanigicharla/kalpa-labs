@@ -2,6 +2,7 @@
 
   python3 00-hq/tools/nuclei_scan.py target <site name or url>   -> prints the URL, exit 2 if not allowed
   python3 00-hq/tools/nuclei_scan.py report <out.jsonl> <site> <url> <report.md>   -> exit 1 on medium+
+  python3 00-hq/tools/nuclei_scan.py waitup <site or url>   -> waits (backoff, max ~12 min) until it answers; exit 1 if never
 
 The allow-list (00-hq/audit/nuclei/allow-list.json) is the only place a scan target can come from.
 Run by .github/workflows/nuclei.yml (manual, and before each Depth tick A87-A94).
@@ -97,6 +98,36 @@ def check_log(text, minimum=MIN_TEMPLATES):
     return ""
 
 
+def _get(url):
+    import urllib.request, urllib.error
+    req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "kalpa-nuclei-waitup"})
+    try:
+        with urllib.request.urlopen(req, timeout=15) as r:
+            return r.status
+    except urllib.error.HTTPError as e:
+        return e.code
+
+
+def wait_up(url, tries=8, first=30, cap=120, fetch=_get, sleep=None):
+    """True once the site answers (any status below 429 or a 4xx other than 429).
+    Run #6 (7 Dec): Netlify stopped answering the runner after ~1,100 requests, so the
+    next parts were skipped; each part now starts only after the host is back."""
+    import time
+    sleep = sleep or time.sleep
+    wait = first
+    for i in range(tries):
+        try:
+            code = fetch(url)
+            if code < 500 and code != 429:
+                return True
+        except OSError:
+            pass
+        if i < tries - 1:
+            sleep(wait)
+            wait = min(wait * 2, cap)
+    return False
+
+
 def main(argv):
     if len(argv) == 2 and argv[0] == "checklog":
         with open(argv[1], encoding="utf-8", errors="replace") as f:
@@ -110,6 +141,16 @@ def main(argv):
         except ValueError as e:
             print(e, file=sys.stderr)
             return 2
+    if len(argv) == 2 and argv[0] == "waitup":
+        try:
+            url = target(argv[1], load_allow())
+        except ValueError as e:
+            print(e, file=sys.stderr)
+            return 2
+        ok = wait_up(url)
+        print(f"{url} answers" if ok else f"{url} did not answer after ~12 min",
+              file=sys.stdout if ok else sys.stderr)
+        return 0 if ok else 1
     if len(argv) == 5 and argv[0] == "report":
         import datetime as dt
         md, fail = report(argv[1], argv[2], argv[3], dt.date.today().isoformat())

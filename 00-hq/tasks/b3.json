@@ -519,9 +519,9 @@
  },
  {
   "world": "b3",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-07T10:20:00Z",
-  "updated": "2026-12-07T10:41:36Z",
+  "updated": "2026-12-07T10:43:25Z",
   "tries": 1,
   "priority": "P2",
   "id": "K267",
@@ -534,14 +534,13 @@
   ],
   "context_chars": 30000,
   "min_items": 6,
-  "output": "00-hq/knowledge/K267.md",
-  "vigil_notes": "FIX: incomplete, 5 of 6 required items. Write all 6, numbered 1 to 6."
+  "output": "00-hq/knowledge/K267.md"
  },
  {
   "world": "b3",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-07T10:20:00Z",
-  "updated": "2026-12-07T10:42:25Z",
+  "updated": "2026-12-07T10:44:15Z",
   "tries": 1,
   "priority": "P2",
   "id": "K268",
@@ -553,7 +552,6 @@
   ],
   "context_chars": 30000,
   "min_items": 20,
-  "output": "00-hq/knowledge/K268.md",
-  "vigil_notes": "FIX: incomplete, 0 of 20 required items. Write all 20, numbered 1 to 20."
+  "output": "00-hq/knowledge/K268.md"
  }
 ]

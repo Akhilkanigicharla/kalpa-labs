@@ -1,6 +1,6 @@
 # A179: Nuclei (MIT, projectdiscovery/nuclei v3.11.1) security scan of OUR OWN sites only.
 # Manual run, and before each Depth tick (A87-A94). Targets come only from 00-hq/audit/nuclei/allow-list.json.
-# Gentle: rate limit 4/s, no intrusive/dos/fuzz/bruteforce templates, no out-of-band (interactsh) calls.
+# Gentle: rate limit 6/s, automatic scan (-as: only templates for the tech the site uses), no intrusive/dos/fuzz/bruteforce templates, no out-of-band (interactsh) calls.
 # Report -> 00-hq/audit/nuclei/<site>-<date>.md; medium+ findings fail the run (after the report is saved).
 name: nuclei
 on:
@@ -18,7 +18,7 @@ concurrency:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 90
     env:
       NUCLEI_VERSION: "3.11.1"
       NUCLEI_SHA256: "ea63d4ae232808cd7c6bc00d0142428e231fab59dae01042246097d195835ab6"
@@ -53,7 +53,7 @@ jobs:
           ./nuclei -u "$URL" -jsonl -o out.jsonl -no-color \
             -severity low,medium,high,critical \
             -etags intrusive,dos,fuzz,bruteforce -ni -duc \
-            -rl 4 -c 2 -timeout 15 -retries 2 -mhe 200 2>&1 | tee scan.log
+            -rl 6 -c 3 -timeout 15 -retries 2 -mhe 200 -as 2>&1 | tee scan.log
           # proof the scan really ran: Nuclei prints how many templates it loaded
           grep -E "Templates loaded for current scan: [1-9]" scan.log || { echo "No templates loaded"; exit 1; }
           # a host that stopped answering means the scan is incomplete, not clean

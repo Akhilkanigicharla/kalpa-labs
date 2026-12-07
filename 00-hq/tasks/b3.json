@@ -465,9 +465,9 @@
  },
  {
   "world": "b3",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-07T04:30:00Z",
-  "updated": "2026-12-07T04:44:13Z",
+  "updated": "2026-12-07T06:40:30Z",
   "tries": 1,
   "id": "K262",
   "priority": "P2",
@@ -479,15 +479,14 @@
   ],
   "context_chars": 4000,
   "min_items": 3,
-  "output": "00-hq/knowledge/K262.md",
-  "vigil_notes": "FIX: incomplete, 0 of 3 required items. Write all 3, numbered 1 to 3."
+  "output": "00-hq/knowledge/K262.md"
  },
  {
   "world": "b3",
   "status": "todo",
   "created": "2026-12-07T04:30:00Z",
-  "updated": "2026-12-07T04:30:00Z",
-  "tries": 0,
+  "updated": "2026-12-07T06:41:19Z",
+  "tries": 1,
   "id": "K263",
   "priority": "P2",
   "owner": "Kavi",
@@ -498,7 +497,8 @@
   ],
   "context_chars": 12000,
   "min_items": 6,
-  "output": "00-hq/knowledge/K263.md"
+  "output": "00-hq/knowledge/K263.md",
+  "vigil_notes": "FIX: incomplete, 0 of 6 required items. Write all 6, numbered 1 to 6."
  },
  {
   "world": "b3",

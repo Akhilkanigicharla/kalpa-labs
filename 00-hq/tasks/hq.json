@@ -1588,7 +1588,7 @@
  },
  {
   "priority": "P2",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-06T14:45:00Z",
   "read": [
    "00-hq/audit/README.md",
@@ -1602,8 +1602,9 @@
   "context_chars": 10000,
   "min_items": 5,
   "output": "00-hq/knowledge/K254.md",
-  "updated": "2026-12-06T14:45:09Z",
-  "tries": 1
+  "updated": "2026-12-07T13:05:00Z",
+  "tries": 1,
+  "claude_notes": "Checked 7 Dec: facts were wrong (licence is MIT, latest v3.11.1); A179 used the release page, LICENSE.md and checksums file fetched today instead."
  },
  {
   "priority": "P2",
@@ -1729,5 +1730,23 @@
   "min_items": 5,
   "updated": "2026-12-07T10:40:53Z",
   "output": "00-hq/knowledge/K265.md"
+ },
+ {
+  "id": "K270",
+  "world": "hq",
+  "priority": "P2",
+  "owner": "Research",
+  "status": "todo",
+  "created": "2026-12-07T13:05:00Z",
+  "context_chars": 6000,
+  "read": [
+   "00-hq/ROADMAP.md",
+   "00-hq/audit/README.md"
+  ],
+  "title": "A126 prep: AgriciDaniel/claude-seo facts (licence, what it checks, how to run without installing on a PC)",
+  "details": "For A126: in 5 numbered rows give (1) the licence of github.com/AgriciDaniel/claude-seo with the LICENSE URL, (2) latest release or commit date, (3) the list of checks it runs (crawl, speed, schema, AI-search access), (4) how it runs in a cloud session or GitHub Action (no install on Akhil's PC), (5) anything it sends to third parties. Each row: the exact quote and its URL; write UNVERIFIED where you cannot quote the page.",
+  "min_items": 5,
+  "output": "00-hq/knowledge/K270.md",
+  "updated": "2026-12-07T13:05:00Z"
  }
 ]

@@ -968,5 +968,22 @@
   "output": "00-hq/knowledge/K247.md",
   "updated": "2026-12-06T08:49:43Z",
   "tries": 2
+ },
+ {
+  "id": "K269",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Echo",
+  "status": "todo",
+  "created": "2026-12-07T13:05:00Z",
+  "context_chars": 6000,
+  "read": [
+   "01-botbhai/PLAN.md"
+  ],
+  "title": "A122 prep: 'payment received' receipt message in 5 languages",
+  "details": "For A122 (owner marks a booking paid; customer gets a receipt on WhatsApp): write the short receipt message a salon sends after cash/UPI payment, with placeholders {shop}, {name}, {service}, {amount}, {receipt_no}, {date}. Give 5 numbered versions: English, Telugu script, Hindi script, Tenglish, Hinglish. Under 300 characters each, polite, no marketing, no emoji overload, keep every placeholder unchanged.",
+  "min_items": 5,
+  "output": "00-hq/knowledge/K269.md",
+  "updated": "2026-12-07T13:05:00Z"
  }
 ]

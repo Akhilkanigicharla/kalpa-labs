@@ -46,10 +46,12 @@ jobs:
         env:
           URL: ${{ steps.t.outputs.url }}
         run: |
-          ./nuclei -u "$URL" -jsonl -o out.jsonl -silent -no-color \
+          ./nuclei -u "$URL" -jsonl -o out.jsonl -no-color \
             -severity low,medium,high,critical \
             -etags intrusive,dos,fuzz,bruteforce -ni \
-            -rl 10 -c 5 -timeout 10 -retries 1
+            -rl 10 -c 5 -timeout 10 -retries 1 2>&1 | tee scan.log
+          # proof the scan really ran: Nuclei prints how many templates it loaded
+          grep -E "Templates loaded for current scan: [1-9]" scan.log || { echo "No templates loaded"; exit 1; }
           # a clean run with no findings may write no file; a crashed run leaves none, so the report fails it
           [ -f out.jsonl ] || touch out.jsonl
       - name: Report

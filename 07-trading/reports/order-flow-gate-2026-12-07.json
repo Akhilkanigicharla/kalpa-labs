@@ -1,0 +1,15 @@
+{
+ "trades": 2614,
+ "first_test_year": 2023,
+ "auc_without": 0.5633,
+ "auc_with": 0.5476,
+ "gain": -0.0157,
+ "controls": [
+  0.5062,
+  0.5135,
+  0.4531,
+  0.5043,
+  0.5371
+ ],
+ "passed": false
+}

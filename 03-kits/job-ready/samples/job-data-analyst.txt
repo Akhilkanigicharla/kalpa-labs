@@ -1,0 +1,9 @@
+Junior Data Analyst at Sample Analytics Pvt Ltd (sample post, made up for testing)
+Location: Hyderabad
+Freshers welcome.
+Requirements:
+- Strong SQL and Excel
+- Python for data analysis
+- Good communication and teamwork
+Nice to have:
+- Power BI or Tableau

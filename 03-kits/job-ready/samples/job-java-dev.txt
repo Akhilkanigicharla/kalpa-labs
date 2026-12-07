@@ -1,0 +1,8 @@
+Java Developer at Sample Soft Solutions (sample post, made up for testing)
+Location: Bengaluru
+Experience: 2-4 years
+Must have:
+- Java, Spring Boot, SQL, Git
+- Problem solving
+Good to have:
+- AWS, Docker

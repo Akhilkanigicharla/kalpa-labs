@@ -443,5 +443,59 @@
   "output": "00-hq/knowledge/K252.md",
   "updated": "2026-12-06T14:47:45Z",
   "tries": 1
+ },
+ {
+  "world": "b3",
+  "status": "todo",
+  "created": "2026-12-07T04:30:00Z",
+  "updated": "2026-12-07T04:30:00Z",
+  "tries": 0,
+  "id": "K261",
+  "priority": "P1",
+  "owner": "Vigil",
+  "title": "A140 check: Job-Ready Kit question bank, tips and Telugu labels",
+  "details": "Read 03-kits/job-ready/jobready.py. (1) For each of the 20 entries in QS, say if the question is a real, common question in Indian fresher interviews and if the tip is correct and useful; give a better tip where weak. (2) For every key in T['te'], say if the Telugu reads naturally for a Telangana/AP graduate and means the same as T['en']; give a corrected Telugu line where not. One numbered row per QS entry and per T key. Do not invent facts, links or company names.",
+  "read": [
+   "03-kits/job-ready/jobready.py"
+  ],
+  "context_chars": 30000,
+  "min_items": 20,
+  "output": "00-hq/knowledge/K261.md"
+ },
+ {
+  "world": "b3",
+  "status": "todo",
+  "created": "2026-12-07T04:30:00Z",
+  "updated": "2026-12-07T04:30:00Z",
+  "tries": 0,
+  "id": "K262",
+  "priority": "P2",
+  "owner": "Echo",
+  "title": "A140 next: 3 more realistic sample job posts for the Job-Ready Kit tests",
+  "details": "Write 3 made-up but realistic Indian job posts for freshers/1-2 years (customer support with Telugu+Hindi, manual tester with Selenium nice-to-have, sales executive in Warangal). Each starts with a title line 'Role at Company (sample post, made up for testing)', then 'Location:', an experience line, a 'Requirements:' list and a 'Nice to have:' list. Use fake company names starting with 'Sample'. No real people, phone numbers or emails.",
+  "read": [
+   "03-kits/job-ready/samples/job-java-dev.txt"
+  ],
+  "context_chars": 4000,
+  "min_items": 3,
+  "output": "00-hq/knowledge/K262.md"
+ },
+ {
+  "world": "b3",
+  "status": "todo",
+  "created": "2026-12-07T04:30:00Z",
+  "updated": "2026-12-07T04:30:00Z",
+  "tries": 0,
+  "id": "K263",
+  "priority": "P2",
+  "owner": "Kavi",
+  "title": "A256 prep: phone reminder texts for exam kits (.ics + Telegram), English + Telugu",
+  "details": "For the exam kits (see 03-kits/README.md), draft short reminder texts a student gets on the phone: 'application opens', 'last date to apply', 'admit card out', 'exam in 7 days', 'exam tomorrow', 'result out'. For each: a calendar event title (max 50 characters), a 1-line description, and a Telegram message (max 200 characters), each in English and Telugu. Use placeholders {exam}, {date}, {link}; no real dates.",
+  "read": [
+   "03-kits/README.md"
+  ],
+  "context_chars": 12000,
+  "min_items": 6,
+  "output": "00-hq/knowledge/K263.md"
  }
 ]

@@ -1,0 +1,6 @@
+{"name": "Sample Student", "city": "Hyderabad", "email": "student@example.com",
+ "headline": "B.Tech (CSE) 2026 graduate",
+ "education": ["B.Tech Computer Science, Sample Engineering College, 2026, 7.8 CGPA"],
+ "skills": ["Python", "SQL", "MS Excel", "Git", "HTML"], "soft_skills": ["communication", "teamwork"],
+ "projects": [{"title": "College canteen sales dashboard", "skills": ["Python", "SQL"], "line": "cleaned 6 months of sales data and found the 3 slowest items"}],
+ "experience_years": 0, "target_roles": ["data analyst"], "languages": ["English", "Telugu", "Hindi"], "willing_to_relocate": false}

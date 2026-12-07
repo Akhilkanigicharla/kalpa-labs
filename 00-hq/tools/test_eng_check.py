@@ -176,6 +176,43 @@ def test_web_rules(tmp_path):
     assert e.web_row([], [bad])[1] == "FAIL" and e.web_row([good], [good])[1] == "PASS"
 
 
+
+def test_injection_rules(tmp_path):   # A428 rules 14-17, JS + Python, one bad line each and safe twins
+    bad = tmp_path / "bad.js"
+    bad.write_text("export default async (req) => {\n"
+                   "  const f = fs.readFileSync('/data/' + req.query.name);\n"
+                   "  const a = new https.Agent({ rejectUnauthorized: false });\n"
+                   "  await db.query(`select * from users where id = ${req.query.id}`);\n"
+                   "  execSync(`convert ${req.query.file} out.png`);\n}\n", encoding="utf-8")
+    good = tmp_path / "ok.js"
+    good.write_text("export default async (req) => {\n"
+                    "  const f = fs.readFileSync(path.join(DIR, 'menu.json'));\n"
+                    "  const a = new https.Agent({ rejectUnauthorized: true });\n"
+                    "  await db.query('select * from users where id = $1', [id]);\n"
+                    "  execFile('convert', [name, 'out.png']);\n}\n", encoding="utf-8")
+    hits = e.web_hits(bad, True, e.INJ)
+    assert hits == [("PATH-TRAVERSAL", 2), ("TLS-OFF", 3), ("SQL-STRING", 4), ("CMD-INJECTION", 5)], hits
+    assert e.web_hits(good, True, e.INJ) == []
+    assert ("PATH-TRAVERSAL", 2) not in e.web_hits(bad, False, e.INJ)   # browser code has no file system
+    assert e.inj_row([], [bad])[1] == "FAIL" and e.inj_row([good], [good])[1] == "PASS"
+    badpy = tmp_path / "bad.py"
+    badpy.write_text("def view(request):\n"
+                     "    data = open(request.args['name']).read()\n"
+                     "    r = requests.get(URL, verify=False, timeout=10)\n"
+                     "    cur.execute(f\"select * from t where id = {uid}\")\n"
+                     "    os.system('rm ' + name)\n", encoding="utf-8")
+    goodpy = tmp_path / "ok.py"
+    goodpy.write_text("def view(request):\n"
+                      "    data = open(BASE / 'menu.json', encoding='utf-8').read()\n"
+                      "    r = requests.get(URL, timeout=10)\n"
+                      "    cur.execute('select * from t where id = %s', (uid,))\n"
+                      "    # os.system('rm ' + name) is banned\n"
+                      "    subprocess.run(['rm', name], check=True)\n", encoding="utf-8")
+    hits = e.web_hits(badpy, True, e.INJ_PY)
+    assert hits == [("PATH-TRAVERSAL", 2), ("TLS-OFF", 3), ("SQL-STRING", 4), ("CMD-INJECTION", 5)], hits
+    assert e.web_hits(goodpy, True, e.INJ_PY) == []
+    assert e.inj_row([], [goodpy], e.INJ_PY)[1] == "PASS"
+
 if __name__ == "__main__":   # CI runs this file with plain python3 (quality.yml), so give tmp_path tests a folder
     import inspect, tempfile
     tests = [(n, f) for n, f in list(globals().items()) if n.startswith("test_") and callable(f)]

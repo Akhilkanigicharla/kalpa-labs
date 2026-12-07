@@ -246,14 +246,28 @@ WEB = [   # A428 rules 11-13 (from eng_audit): (rule, severity, where, pattern);
 ]
 
 
-def web_hits(path, server):
-    """(rule, line) for cookie flags, secrets in logs and open redirects in one JS file."""
+INJ = [   # A428 rules 14-17 (from eng_audit), JS: same shape as WEB
+    ("PATH-TRAVERSAL", "HIGH", "server", r"\bfs\.(readFile|readFileSync|createReadStream|writeFile|writeFileSync|unlink|readdir)\w*\(.*(\b(event|req|request)\.|queryStringParameters|searchParams|\bparams\b|\bbody\b)"),
+    ("TLS-OFF", "HIGH", "any", r"\brejectUnauthorized\s*:\s*false|NODE_TLS_REJECT_UNAUTHORIZED"),
+    ("SQL-STRING", "HIGH", "any", r"(?i)\b(query|execute|raw|unsafe|exec)\s*\(\s*`[^`]*\b(select|insert|update|delete|drop)\b[^`]*\$\{|[\"'`]\s*(select|insert into|update|delete from)\b[^\"'`]*[\"'`]\s*\+\s*\w"),
+    ("CMD-INJECTION", "HIGH", "any", r"\b(exec|execSync)\(\s*(`[^`]*\$\{|[^)'\"`]*\+)|\bshell:\s*true\b"),
+]
+INJ_PY = [   # the same four rules for Python scripts (all treated as server code)
+    ("PATH-TRAVERSAL", "HIGH", "server", r"\b(open|send_file|FileResponse)\(\s*[^)]*\b(request|req)\.(args|form|json|files|values|query_params|path_params|GET|POST)"),
+    ("TLS-OFF", "HIGH", "any", r"\bverify\s*=\s*False\b|_create_unverified_context\("),
+    ("SQL-STRING", "HIGH", "any", r"(?i)\.(execute|executemany|executescript|mogrify)\(\s*(f[\"']|[\"'][^\"']*\b(select|insert|update|delete)\b[^\"']*[\"']\s*(%|\+|\.format\())"),
+    ("CMD-INJECTION", "HIGH", "any", r"\bos\.(system|popen)\((?!\s*[\"'][^\"']*[\"']\s*\))"),   # anything but one constant string
+]
+
+
+def web_hits(path, server, rules=WEB):
+    """(rule, line) for one rule table (default: cookie flags, secrets in logs, open redirects) in one JS or Python file."""
     lines = path.read_text(encoding="utf-8", errors="ignore").splitlines()
     out = []
     for i, ln in enumerate(lines, 1):
-        if ln.strip().startswith(("//", "*", "/*")) or WAIVE.search(ln):
+        if ln.strip().startswith(("//", "*", "/*", "#")) or WAIVE.search(ln):
             continue
-        for rule, _, where, pat in WEB:
+        for rule, _, where, pat in rules:
             if (where == "server" and not server) or not re.search(pat, ln):
                 continue
             if rule == "COOKIE-FLAGS":   # the flags may sit on the next lines of the same statement
@@ -270,6 +284,12 @@ def web_row(browser, server):
     hard = [h for h in hits if sev[h[1]] == "HIGH"]
     note = "; ".join(f"{p.name}:{n} {r}" for p, r, n in (hard or hits)[:4]) or "no cookie missing HttpOnly/Secure/SameSite, no secret logged, no request-built redirect"
     return ("Cookies, logs, redirects (COOKIE-FLAGS, LOG-SECRET, OPEN-REDIRECT)", "FAIL" if hard else ("WARN" if hits else "PASS"), note)
+
+
+def inj_row(browser, server, rules=INJ):
+    hits = [(p, r, n) for files_, srv in ((browser, False), (server, True)) for p in files_ for r, n in web_hits(p, srv, rules)]
+    note = "; ".join(f"{p.name}:{n} {r}" for p, r, n in hits[:4]) or "no request-built file path, TLS check left on, no string-built SQL or shell command"
+    return ("Injection (PATH-TRAVERSAL, TLS-OFF, SQL-STRING, CMD-INJECTION)", "FAIL" if hits else "PASS", note)
 
 
 def files(folder, exts):
@@ -308,6 +328,7 @@ def run_py(name):
     up = [b for p in py if p.suffix == ".py" for b in unpaged(p)]
     add("Pagination + Limits (every list read has limit=)", not up, "; ".join(up[:4]) or "no unbounded list reads")
     res.append(login_row([], [p for p in py if p.suffix in (".py", ".js")]))
+    res.append(inj_row([], [p for p in py if p.suffix == ".py"], INJ_PY))
     res += [r for r in [sql_row(files(SQL[name], {".sql"})) if name in SQL else None] if r]
     return res
 
@@ -394,6 +415,7 @@ def run(name):
     res.append(timeout_row(srv))
     res.append(login_row([p for p in js if p.suffix != ".html"], srv))
     res.append(web_row([p for p in js if p.suffix != ".html"], srv))
+    res.append(inj_row([p for p in js if p.suffix != ".html"], srv))
     res += [r for r in [sql_row(files(SQL[name], {".sql"})) if name in SQL else None] if r]
     if name == "hq-site":   # A428: the repo's GitHub workflows belong to HQ
         res.append(ci_row(files(".github/workflows", {".yml", ".yaml"})))

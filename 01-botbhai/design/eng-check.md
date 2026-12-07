@@ -53,6 +53,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py botbhai --md`; the rest
 | Timeouts (every server fetch() call has signal: AbortSignal.timeout) | PASS | 16 server file(s) checked per call |
 | Authentication: login safety (tokens, JWT, roles, OTP, default passwords, account-exists replies) | PASS | no token in localStorage, JWTs verified, no default passwords |
 | Cookies, logs, redirects (COOKIE-FLAGS, LOG-SECRET, OPEN-REDIRECT) | PASS | no cookie missing HttpOnly/Secure/SameSite, no secret logged, no request-built redirect |
+| Injection (PATH-TRAVERSAL, TLS-OFF, SQL-STRING, CMD-INJECTION) | PASS | no request-built file path, TLS check left on, no string-built SQL or shell command |
 | Database rules (RLS on every table, security_invoker views, DEFINER functions pin search_path) | PASS | 3 SQL file(s) checked |
 
 ## All 113 items (fill: done / not relevant + why / missing + roadmap id)

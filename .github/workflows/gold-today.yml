@@ -1,0 +1,33 @@
+# A439: one-off fetch of recent gold 1-minute prices (Yahoo Finance via yfinance) so the gold bot can be replayed on the
+# last days. Read-only: no secrets, no orders, no push; the CSV is an artifact kept 3 days. Started by hand only.
+name: Gold prices, last 7 days (1-minute)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pandas==3.0.6 yfinance==1.7.0
+      - name: Download GC=F (COMEX gold futures) 1-minute bars, last 7 days
+        run: |
+          python - <<'PY'
+          import yfinance as yf
+          for sym in ("GC=F", "XAUUSD=X"):
+              try:
+                  d = yf.download(sym, period="7d", interval="1m", progress=False, auto_adjust=False)
+                  d.columns = [c[0] if isinstance(c, tuple) else c for c in d.columns]
+                  name = sym.replace("=", "_")
+                  d.to_csv(f"{name}.csv"); print(sym, len(d), d.index.min(), d.index.max())
+              except Exception as e:
+                  print(sym, "failed", e)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gold-1m
+          path: "*.csv"
+          retention-days: 3

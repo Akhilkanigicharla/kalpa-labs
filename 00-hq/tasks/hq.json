@@ -1756,7 +1756,7 @@
   "world": "hq",
   "priority": "P2",
   "owner": "Research",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-07T15:30:00Z",
   "context_chars": 4000,
   "read": [
@@ -1768,6 +1768,7 @@
   "min_items": 5,
   "updated": "2026-12-07T14:59:08Z",
   "tries": 1,
-  "output": "00-hq/knowledge/K271.md"
+  "output": "00-hq/knowledge/K271.md",
+  "note": "Checked 7 Dec by Build sprint: template ids, severities and fixes are guesses (rows 2, 3, 5 look wrong); not used. The real scan report will name the real template ids."
  }
 ]

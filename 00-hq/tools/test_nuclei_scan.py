@@ -107,6 +107,23 @@ class CheckLog(unittest.TestCase):
                "[INF] Skipped kalpalabs.dpdns.org:443 from target list as found unresponsive 31 times\n")
         self.assertIn("stopped answering", n.check_log(log))
 
+    def test_parts_add_up(self):
+        """Run #5: one 45-min scan hit 200 host errors; parts get their own budget."""
+        log = ("== part misconfig ==\n[INF] Executing 80 signed templates\n"
+               "== part tls-dns ==\n[INF] Executing 40 signed templates\n")
+        self.assertEqual(n.check_log(log), "")
+
+    def test_empty_part_fails(self):
+        log = ("== part misconfig ==\n[INF] Executing 900 signed templates\n"
+               "== part tls-dns ==\n[INF] Targets loaded for current scan: 1\n")
+        self.assertIn("tls-dns: no templates", n.check_log(log))
+
+    def test_one_part_unresponsive_fails(self):
+        log = ("== part a ==\n[INF] Executing 900 signed templates\n"
+               "== part b ==\n[INF] Executing 90 signed templates\n"
+               "[INF] Skipped x:443 from target list as found unresponsive 200 times\n")
+        self.assertIn("b: scan incomplete", n.check_log(log))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,6 +1,6 @@
 # A179: Nuclei (MIT, projectdiscovery/nuclei v3.11.1) security scan of OUR OWN sites only.
 # Manual run, and before each Depth tick (A87-A94). Targets come only from 00-hq/audit/nuclei/allow-list.json.
-# Gentle: rate limit 6/s, automatic scan (-as: only templates for the tech the site uses), no intrusive/dos/fuzz/bruteforce templates, no out-of-band (interactsh) calls.
+# Gentle: rate limit 6/s, ~1,800 static-site templates in 4 parts (own error budget each), no intrusive/dos/fuzz/bruteforce templates, no out-of-band (interactsh) calls.
 # Report -> 00-hq/audit/nuclei/<site>-<date>.md; medium+ findings fail the run (after the report is saved).
 name: nuclei
 on:
@@ -51,18 +51,31 @@ jobs:
           URL: ${{ steps.t.outputs.url }}
         run: |
           # ~1,800 templates that fit a static site (misconfig, exposures, generic vulns, TLS, DNS);
-          # all 6,941 did not finish in 75 min and -as ran only 1 (fake pass, 7 Dec run #4)
+          # all 6,941 did not finish in 75 min and -as ran only 1 (fake pass, 7 Dec run #4).
+          # Run #5: one 45-min scan of 1,211 templates hit 200 host errors and skipped the site, so each
+          # part now gets its own error budget; -elog keeps the errors so the cause is visible.
           T="$HOME/nuclei-templates"
-          ./nuclei -u "$URL" -jsonl -o out.jsonl -no-color \
-            -severity low,medium,high,critical \
-            -etags intrusive,dos,fuzz,bruteforce -ni -duc \
-            -rl 6 -c 3 -timeout 15 -retries 2 -mhe 200 \
-            -t "$T/http/misconfiguration" -t "$T/http/exposures" -t "$T/http/vulnerabilities/generic" \
-            -t "$T/ssl" -t "$T/dns" 2>&1 | tee scan.log
-          # proof the scan really ran (100+ templates executed) and the host kept answering
+          : > scan.log; : > out.jsonl
+          for part in misconfiguration exposures generic tls-dns; do
+            case $part in
+              generic) dirs="-t $T/http/vulnerabilities/generic" ;;
+              tls-dns) dirs="-t $T/ssl -t $T/dns" ;;
+              *) dirs="-t $T/http/$part" ;;
+            esac
+            echo "== part $part ==" >> scan.log
+            ./nuclei -u "$URL" -jsonl -o "out-$part.jsonl" -elog "err-$part.jsonl" -no-color \
+              -severity low,medium,high,critical \
+              -etags intrusive,dos,fuzz,bruteforce -ni -duc \
+              -rl 6 -c 3 -timeout 15 -retries 2 -mhe 200 \
+              $dirs 2>&1 | tee -a scan.log
+            [ -f "out-$part.jsonl" ] && cat "out-$part.jsonl" >> out.jsonl
+            if [ -s "err-$part.jsonl" ]; then
+              echo "$part: $(wc -l < "err-$part.jsonl") request errors; most common:"
+              jq -r '.error // .kind // "?"' "err-$part.jsonl" 2>/dev/null | cut -c1-90 | sort | uniq -c | sort -rn | head -5 || true
+            fi
+          done
+          # proof the scan really ran (100+ templates in all, every part ran) and the host kept answering
           python3 00-hq/tools/nuclei_scan.py checklog scan.log
-          # a clean run with no findings may write no file; a crashed run leaves none, so the report fails it
-          [ -f out.jsonl ] || touch out.jsonl
       - name: Report
         id: r
         env:

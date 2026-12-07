@@ -77,15 +77,23 @@ MIN_TEMPLATES = 100
 
 
 def check_log(text, minimum=MIN_TEMPLATES):
-    """'' if the scan really ran; else why not (A179: 0 or 1 template = fake pass)."""
+    """'' if the scan really ran; else why not (A179: 0 or 1 template = fake pass).
+    A log split by '== part <name> ==' lines (run #5: one long scan ran out of host-error
+    budget) passes only if every part ran and kept the host answering, and the parts add up."""
     import re
-    if re.search(r"Skipped .* unresponsive", text):
-        return "scan incomplete: site stopped answering"
-    runs = [int(x) for x in re.findall(r"Executing (\d+) (?:signed )?templates", text)]
-    if not runs or runs[-1] == 0:
-        return "no templates ran"
-    if runs[-1] < minimum:
-        return f"only {runs[-1]} templates ran (need {minimum}+)"
+    parts = re.split(r"^== part (\S+) ==$", text, flags=re.M)
+    named = list(zip(parts[1::2], parts[2::2])) if len(parts) > 1 else [("", text)]
+    total = 0
+    for name, body in named:
+        tag = f"{name}: " if name else ""
+        if re.search(r"Skipped .* unresponsive", body):
+            return tag + "scan incomplete: site stopped answering"
+        runs = [int(x) for x in re.findall(r"Executing (\d+) (?:signed )?templates", body)]
+        if not runs or runs[-1] == 0:
+            return tag + "no templates ran"
+        total += runs[-1]
+    if total < minimum:
+        return f"only {total} templates ran (need {minimum}+)"
     return ""
 
 

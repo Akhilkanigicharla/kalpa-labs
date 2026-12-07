@@ -1,171 +1,188 @@
 [
- {
-  "id": "K019",
-  "world": "b2",
-  "priority": "P1",
-  "owner": "Forge",
-  "playbook": "product-trend-researcher",
-  "title": "JobCard: the 15 job types an AC/fridge/washing-machine technician in Hyderabad handles, with typical parts and labour lines for the job card (Telugu + English names)",
-  "details": "Mark every price as UNVERIFIED example. Feeds the JobCard voice-to-card parser.",
-  "read": [
-   "02-jobcard/PLAN.md"
-  ],
-  "status": "rejected",
-  "created": "2026-11-04T08:30:00Z",
-  "updated": "2026-11-04T16:24:33Z",
-  "last_error": "no model answered",
-  "output": "00-hq/knowledge/K019.md",
-  "akhil_note": "6 Nov: JobCard parked, not in Akhil's plan"
- },
- {
-  "id": "K020",
-  "world": "b2",
-  "priority": "P2",
-  "owner": "Forge",
-  "playbook": "marketing-content-creator",
-  "title": "JobCard tester invite kit: WhatsApp voice-note script (Telugu), 1-page how-to for February testers, 5 feedback questions",
-  "details": "Free 2-week test in Feb 2027.",
-  "read": [
-   "02-jobcard/PLAN.md"
-  ],
-  "status": "rejected",
-  "created": "2026-11-04T08:30:00Z",
-  "updated": "2026-11-04T08:09:10Z",
-  "output": "00-hq/knowledge/K020.md",
-  "akhil_note": "6 Nov: JobCard parked, not in Akhil's plan"
- },
- {
-  "id": "K026",
-  "world": "b2",
-  "priority": "P1",
-  "owner": "Forge",
-  "playbook": "product-trend-researcher",
-  "title": "JobCard Tenglish/Hinglish voice phrases: 40 ways technicians say parts, labour and amounts in Tenglish and Hinglish (e.g. 'gas fill chesa 2500'), with the parsed line item for each",
-  "details": "Feeds the voice-to-card parser tests.",
-  "read": [
-   "02-jobcard/PLAN.md"
-  ],
-  "status": "rejected",
-  "created": "2026-11-06T13:20:00Z",
-  "updated": "2026-11-06T12:31:12Z",
-  "tries": 1,
-  "vigil_notes": "FIX:\n- Draft is incomplete; it cuts off at Test Case 15 and only contains 15 of the required 40 phrases.\n- Test Case 01 misclassifies \"gas fill\" as \"labour\"; refrigerant gas is a consumable part, so the type should be \"part\".\n- Test Case 08 mixes unrelated services (fan motor and gas topup) in a single voice note, which is unrealistic for a single job card context.\n- Test Case 04 misclassifies \"gas charging\" as \"labour\"; gas is a material/consumable, so the type should be \"part\".\n- Test Case 13 misclassifies \"gas refilling\" as \"labour\"; gas is a material/consumable, so the type should be \"part\".",
-  "akhil_note": "6 Nov: JobCard parked, not in Akhil's plan"
- },
- {
-  "id": "K038",
-  "world": "b2",
-  "priority": "P1",
-  "owner": "Goldfish",
-  "title": "Elephant-Goldfish review of 02-jobcard/PLAN.md: you are a zero-context goldfish reviewer",
-  "details": "Follow the two EGM reviewer prompts given (zoom-out + implementation readiness). Read ONLY the plan text. Output: 1) up to 10 findings, each with severity (blocker/major/minor), the exact plan line it is about, and a one-line fix; 2) unstated assumptions; 3) open questions only Akhil can answer. Do not invent facts about the code; say UNVERIFIED where unsure. Plain short English.",
-  "read": [
-   "00-hq/vendor/egm/agents/zoom_out.md",
-   "00-hq/vendor/egm/agents/implementation_readiness.md",
-   "02-jobcard/PLAN.md"
-  ],
-  "context_chars": 38000,
-  "status": "review",
-  "created": "2026-11-06T19:05:00Z",
-  "updated": "2026-11-06T18:55:01Z",
-  "output": "00-hq/knowledge/K038.md"
- },
- {
-  "id": "K050",
-  "world": "b2",
-  "priority": "P1",
-  "owner": "Forge",
-  "title": "JobCard app screens UX pattern audit",
-  "details": "Audit this UI against the 20 Kalpa UX patterns in 00-hq/design/UX-PATTERNS.md. Output the per-UI table from that file (all 20 rows): for each pattern write done / not relevant (why) / missing, with the file and a short quote or line as evidence. You only see part of long files: anything you cannot see is UNVERIFIED, never guessed. Then list the top 5 missing patterns in fix order, each with a 1-2 line fix plan that uses the Kalpa design system (no new colours or fonts). Plain short English. No code longer than 10 lines.",
-  "read": [
-   "00-hq/design/UX-PATTERNS.md",
-   "02-jobcard/src/src/app/login.tsx",
-   "02-jobcard/src/src/app/onboarding.tsx",
-   "02-jobcard/src/src/app/(app)/index.tsx",
-   "02-jobcard/src/src/app/(app)/settings.tsx",
-   "02-jobcard/src/src/app/(app)/_layout.tsx"
-  ],
-  "min_items": 20,
-  "context_chars": 38000,
-  "status": "done",
-  "created": "2026-11-08T12:45:00Z",
-  "output": "00-hq/knowledge/K050.md",
-  "updated": "2026-11-08T15:21:28Z"
- },
- {
-  "id": "K159",
-  "world": "b2",
-  "priority": "P2",
-  "owner": "Forge",
-  "title": "A328 goldfish review: Bhasha Kids UX check vs its code",
-  "details": "You are a fresh reviewer with no other context. Read 02-jobcard/apps/bhasha-kids/design/ux-check.md (20 rows) and the app code. For each row say AGREE or DISAGREE, with the file and a short quote as evidence. Anything you cannot see is UNVERIFIED, never guessed. Then list up to 5 rows that are wrong or weak, most important first, with a 1-line fix. Plain short English.",
-  "read": [
-   "00-hq/design/UX-PATTERNS.md",
-   "02-jobcard/apps/bhasha-kids/design/ux-check.md",
-   "02-jobcard/apps/bhasha-kids/app.js",
-   "02-jobcard/apps/bhasha-kids/index.html",
-   "02-jobcard/apps/bhasha-kids/src/speech.js"
-  ],
-  "min_items": 20,
-  "context_chars": 38000,
-  "status": "review",
-  "created": "2026-11-21T10:55:00Z",
-  "updated": "2026-11-21T16:45:24Z",
-  "output": "00-hq/knowledge/K159.md"
- },
- {
-  "id": "K160",
-  "world": "b2",
-  "priority": "P2",
-  "owner": "Forge",
-  "title": "A331 prep: accessibility check list for 3 phone web apps (kids, photo, astrology)",
-  "details": "Write a check list of 15 accessibility checks a person can run by hand on a phone web app at 390 px (screen reader labels, focus order, colour contrast 4.5:1, text zoom 200%, reduced motion, form error messages, touch targets 44 px, language attribute for Telugu/Hindi text, etc.). For each: what to do, what passes, which WCAG 2.2 criterion number. Then one line per app (02-jobcard/apps/jyotish, photo-studio, bhasha-kids) naming the 3 checks most likely to fail, using the index.html you can see as evidence; anything you cannot see is UNVERIFIED. Plain short English.",
-  "read": [
-   "02-jobcard/apps/jyotish/index.html",
-   "02-jobcard/apps/photo-studio/index.html",
-   "02-jobcard/apps/bhasha-kids/index.html"
-  ],
-  "min_items": 15,
-  "context_chars": 30000,
-  "status": "review",
-  "created": "2026-11-21T10:55:00Z",
-  "updated": "2026-11-21T16:47:13Z",
-  "output": "00-hq/knowledge/K160.md"
- },
- {
-  "priority": "P2",
-  "tries": 3,
-  "status": "rejected",
-  "created": "2026-11-21T12:42:07Z",
-  "updated": "2026-11-21T20:41:51Z",
-  "context_chars": 8000,
-  "owner": "Quill",
-  "id": "K161",
-  "world": "b2",
-  "title": "A334 prep: free uptime checks for 3 static Netlify apps, facts with sources",
-  "read": [
-   "00-hq/ROADMAP.md",
-   "00-hq/audit/README.md"
-  ],
-  "min_items": 4,
-  "details": "Read the A334 line. Compare 4 uptime-check options that need no card: GitHub Actions scheduled curl, UptimeRobot free, Better Stack free, Cloudflare Worker cron. Per option: checks per month, interval, alert channels (Telegram?), whether a card is required, licence if self-run, and the provider page URL you used. Mark anything you could not confirm on the provider's own page as unverified.",
-  "vigil_notes": "FIX: incomplete, 3 of 4 required items. Write all 4, numbered 1 to 4."
- },
- {
-  "status": "review",
-  "priority": "P2",
-  "created": "2026-12-03T17:00:00Z",
-  "context_chars": 4000,
-  "id": "K212",
-  "world": "b2",
-  "owner": "Quill",
-  "title": "A152 prep: 10 paid mobile app ideas with demand evidence (India + worldwide)",
-  "read": [
-   "00-hq/ROADMAP.md"
-  ],
-  "min_items": 10,
-  "output": "00-hq/knowledge/K212.md",
-  "details": "Roadmap A152. List 10 mobile app ideas where people already pay (top-grossing categories, subscription niches). Numbered rows 1-10, each: idea in one line, who pays and how much (real price of 2 existing apps with their store URLs), demand signal (store ranking, installs or review count with URL), main competitor complaint from reviews, build effort (S/M/L), and promotion route that needs no paid ads. Use only sources dated 2025-2026; write UNVERIFIED for any number you could not see on a page.",
-  "updated": "2026-12-05T08:49:54Z"
- }
+  {
+    "id": "K019",
+    "world": "b2",
+    "priority": "P1",
+    "owner": "Forge",
+    "playbook": "product-trend-researcher",
+    "title": "JobCard: the 15 job types an AC/fridge/washing-machine technician in Hyderabad handles, with typical parts and labour lines for the job card (Telugu + English names)",
+    "details": "Mark every price as UNVERIFIED example. Feeds the JobCard voice-to-card parser.",
+    "read": [
+      "02-jobcard/PLAN.md"
+    ],
+    "status": "rejected",
+    "created": "2026-11-04T08:30:00Z",
+    "updated": "2026-11-04T16:24:33Z",
+    "last_error": "no model answered",
+    "output": "00-hq/knowledge/K019.md",
+    "akhil_note": "6 Nov: JobCard parked, not in Akhil's plan"
+  },
+  {
+    "id": "K020",
+    "world": "b2",
+    "priority": "P2",
+    "owner": "Forge",
+    "playbook": "marketing-content-creator",
+    "title": "JobCard tester invite kit: WhatsApp voice-note script (Telugu), 1-page how-to for February testers, 5 feedback questions",
+    "details": "Free 2-week test in Feb 2027.",
+    "read": [
+      "02-jobcard/PLAN.md"
+    ],
+    "status": "rejected",
+    "created": "2026-11-04T08:30:00Z",
+    "updated": "2026-11-04T08:09:10Z",
+    "output": "00-hq/knowledge/K020.md",
+    "akhil_note": "6 Nov: JobCard parked, not in Akhil's plan"
+  },
+  {
+    "id": "K026",
+    "world": "b2",
+    "priority": "P1",
+    "owner": "Forge",
+    "playbook": "product-trend-researcher",
+    "title": "JobCard Tenglish/Hinglish voice phrases: 40 ways technicians say parts, labour and amounts in Tenglish and Hinglish (e.g. 'gas fill chesa 2500'), with the parsed line item for each",
+    "details": "Feeds the voice-to-card parser tests.",
+    "read": [
+      "02-jobcard/PLAN.md"
+    ],
+    "status": "rejected",
+    "created": "2026-11-06T13:20:00Z",
+    "updated": "2026-11-06T12:31:12Z",
+    "tries": 1,
+    "vigil_notes": "FIX:\n- Draft is incomplete; it cuts off at Test Case 15 and only contains 15 of the required 40 phrases.\n- Test Case 01 misclassifies \"gas fill\" as \"labour\"; refrigerant gas is a consumable part, so the type should be \"part\".\n- Test Case 08 mixes unrelated services (fan motor and gas topup) in a single voice note, which is unrealistic for a single job card context.\n- Test Case 04 misclassifies \"gas charging\" as \"labour\"; gas is a material/consumable, so the type should be \"part\".\n- Test Case 13 misclassifies \"gas refilling\" as \"labour\"; gas is a material/consumable, so the type should be \"part\".",
+    "akhil_note": "6 Nov: JobCard parked, not in Akhil's plan"
+  },
+  {
+    "id": "K038",
+    "world": "b2",
+    "priority": "P1",
+    "owner": "Goldfish",
+    "title": "Elephant-Goldfish review of 02-jobcard/PLAN.md: you are a zero-context goldfish reviewer",
+    "details": "Follow the two EGM reviewer prompts given (zoom-out + implementation readiness). Read ONLY the plan text. Output: 1) up to 10 findings, each with severity (blocker/major/minor), the exact plan line it is about, and a one-line fix; 2) unstated assumptions; 3) open questions only Akhil can answer. Do not invent facts about the code; say UNVERIFIED where unsure. Plain short English.",
+    "read": [
+      "00-hq/vendor/egm/agents/zoom_out.md",
+      "00-hq/vendor/egm/agents/implementation_readiness.md",
+      "02-jobcard/PLAN.md"
+    ],
+    "context_chars": 38000,
+    "status": "review",
+    "created": "2026-11-06T19:05:00Z",
+    "updated": "2026-11-06T18:55:01Z",
+    "output": "00-hq/knowledge/K038.md"
+  },
+  {
+    "id": "K050",
+    "world": "b2",
+    "priority": "P1",
+    "owner": "Forge",
+    "title": "JobCard app screens UX pattern audit",
+    "details": "Audit this UI against the 20 Kalpa UX patterns in 00-hq/design/UX-PATTERNS.md. Output the per-UI table from that file (all 20 rows): for each pattern write done / not relevant (why) / missing, with the file and a short quote or line as evidence. You only see part of long files: anything you cannot see is UNVERIFIED, never guessed. Then list the top 5 missing patterns in fix order, each with a 1-2 line fix plan that uses the Kalpa design system (no new colours or fonts). Plain short English. No code longer than 10 lines.",
+    "read": [
+      "00-hq/design/UX-PATTERNS.md",
+      "02-jobcard/src/src/app/login.tsx",
+      "02-jobcard/src/src/app/onboarding.tsx",
+      "02-jobcard/src/src/app/(app)/index.tsx",
+      "02-jobcard/src/src/app/(app)/settings.tsx",
+      "02-jobcard/src/src/app/(app)/_layout.tsx"
+    ],
+    "min_items": 20,
+    "context_chars": 38000,
+    "status": "done",
+    "created": "2026-11-08T12:45:00Z",
+    "output": "00-hq/knowledge/K050.md",
+    "updated": "2026-11-08T15:21:28Z"
+  },
+  {
+    "id": "K159",
+    "world": "b2",
+    "priority": "P2",
+    "owner": "Forge",
+    "title": "A328 goldfish review: Bhasha Kids UX check vs its code",
+    "details": "You are a fresh reviewer with no other context. Read 02-jobcard/apps/bhasha-kids/design/ux-check.md (20 rows) and the app code. For each row say AGREE or DISAGREE, with the file and a short quote as evidence. Anything you cannot see is UNVERIFIED, never guessed. Then list up to 5 rows that are wrong or weak, most important first, with a 1-line fix. Plain short English.",
+    "read": [
+      "00-hq/design/UX-PATTERNS.md",
+      "02-jobcard/apps/bhasha-kids/design/ux-check.md",
+      "02-jobcard/apps/bhasha-kids/app.js",
+      "02-jobcard/apps/bhasha-kids/index.html",
+      "02-jobcard/apps/bhasha-kids/src/speech.js"
+    ],
+    "min_items": 20,
+    "context_chars": 38000,
+    "status": "review",
+    "created": "2026-11-21T10:55:00Z",
+    "updated": "2026-11-21T16:45:24Z",
+    "output": "00-hq/knowledge/K159.md"
+  },
+  {
+    "id": "K160",
+    "world": "b2",
+    "priority": "P2",
+    "owner": "Forge",
+    "title": "A331 prep: accessibility check list for 3 phone web apps (kids, photo, astrology)",
+    "details": "Write a check list of 15 accessibility checks a person can run by hand on a phone web app at 390 px (screen reader labels, focus order, colour contrast 4.5:1, text zoom 200%, reduced motion, form error messages, touch targets 44 px, language attribute for Telugu/Hindi text, etc.). For each: what to do, what passes, which WCAG 2.2 criterion number. Then one line per app (02-jobcard/apps/jyotish, photo-studio, bhasha-kids) naming the 3 checks most likely to fail, using the index.html you can see as evidence; anything you cannot see is UNVERIFIED. Plain short English.",
+    "read": [
+      "02-jobcard/apps/jyotish/index.html",
+      "02-jobcard/apps/photo-studio/index.html",
+      "02-jobcard/apps/bhasha-kids/index.html"
+    ],
+    "min_items": 15,
+    "context_chars": 30000,
+    "status": "review",
+    "created": "2026-11-21T10:55:00Z",
+    "updated": "2026-11-21T16:47:13Z",
+    "output": "00-hq/knowledge/K160.md"
+  },
+  {
+    "priority": "P2",
+    "tries": 3,
+    "status": "rejected",
+    "created": "2026-11-21T12:42:07Z",
+    "updated": "2026-11-21T20:41:51Z",
+    "context_chars": 8000,
+    "owner": "Quill",
+    "id": "K161",
+    "world": "b2",
+    "title": "A334 prep: free uptime checks for 3 static Netlify apps, facts with sources",
+    "read": [
+      "00-hq/ROADMAP.md",
+      "00-hq/audit/README.md"
+    ],
+    "min_items": 4,
+    "details": "Read the A334 line. Compare 4 uptime-check options that need no card: GitHub Actions scheduled curl, UptimeRobot free, Better Stack free, Cloudflare Worker cron. Per option: checks per month, interval, alert channels (Telegram?), whether a card is required, licence if self-run, and the provider page URL you used. Mark anything you could not confirm on the provider's own page as unverified.",
+    "vigil_notes": "FIX: incomplete, 3 of 4 required items. Write all 4, numbered 1 to 4."
+  },
+  {
+    "status": "review",
+    "priority": "P2",
+    "created": "2026-12-03T17:00:00Z",
+    "context_chars": 4000,
+    "id": "K212",
+    "world": "b2",
+    "owner": "Quill",
+    "title": "A152 prep: 10 paid mobile app ideas with demand evidence (India + worldwide)",
+    "read": [
+      "00-hq/ROADMAP.md"
+    ],
+    "min_items": 10,
+    "output": "00-hq/knowledge/K212.md",
+    "details": "Roadmap A152. List 10 mobile app ideas where people already pay (top-grossing categories, subscription niches). Numbered rows 1-10, each: idea in one line, who pays and how much (real price of 2 existing apps with their store URLs), demand signal (store ranking, installs or review count with URL), main competitor complaint from reviews, build effort (S/M/L), and promotion route that needs no paid ads. Use only sources dated 2025-2026; write UNVERIFIED for any number you could not see on a page.",
+    "updated": "2026-12-05T08:49:54Z"
+  },
+  {
+    "priority": "P2",
+    "owner": "Research",
+    "status": "todo",
+    "created": "2026-12-08T00:00:00Z",
+    "context_chars": 4000,
+    "read": [
+      "00-hq/ROADMAP.md"
+    ],
+    "updated": "2026-12-08T00:00:00Z",
+    "tries": 0,
+    "id": "K274",
+    "world": "b2",
+    "title": "A152 prep: 10 mobile app ideas with evidence links",
+    "details": "For A152: list 10 mobile app ideas people pay for (worldwide and India), one per row: idea, who pays, evidence (a public source URL such as a top-grossing chart or app listing), main competitors, build effort (S/M/L) for a free PWA. Include voice typing, AI dubbing and a small-team shared inbox among them. Mark any number you could not source as 'unverified'.",
+    "min_items": 10
+  }
 ]

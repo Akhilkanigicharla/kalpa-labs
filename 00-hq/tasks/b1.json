@@ -999,6 +999,9 @@
   ],
   "title": "A131 prep: plain-English role table for BotBhai owner logins",
   "details": "For A131 (owner/staff/kalpa_admin roles in the BotBhai dashboard): write a table with one row per screen (bookings, inbox, customers, reminders, billing, settings, audit log) and three columns owner / staff / kalpa_admin saying view, edit or none, plus one sentence per role in English and Telugu script explaining what that person can do. No prices, no provider claims.",
-  "min_items": 7
+  "min_items": 7,
+  "updated": "2026-12-07T16:40:32Z",
+  "tries": 1,
+  "vigil_notes": "FIX: incomplete, 0 of 7 required items. Write all 7, numbered 1 to 7."
  }
 ]

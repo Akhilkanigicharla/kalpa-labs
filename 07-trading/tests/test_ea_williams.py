@@ -115,3 +115,13 @@ def test_one_lower_timeframe_trade_at_a_time_in_the_ea_and_the_everything_demo_p
     assert rep["brain"] == "everything, one at a time" and float(b["inp_MixRiskPct"]) == rep["risk"] and b["inp_MixLowerOneAtATime"] == "true"
     assert [b[k] for k in ("inp_W_FreshLongH12", "inp_W_DonchH4", "inp_W_NewsDrift", "inp_W_Williams", "inp_W_DonchH1", "inp_W_DonchM30", "inp_W_PullM15", "inp_W_PullM5")] == ["1.0", "1.0", "1.0", "1.0", "0.5", "0.35", "0.25", "0.125"]
     assert b["inp_DryRun"] == "false" and b["inp_DailyProfitCapPct"] == "0.0" and "DEMO ACCOUNT ONLY" in (PRESETS / "Demo_Everything_10K.set").read_text().splitlines()[0]
+
+
+def test_everything_100k_demo_is_the_10k_one_scaled_by_ten():
+    kv = lambda n: dict(l.split("=", 1) for l in (PRESETS / n).read_text().splitlines() if "=" in l and not l.startswith(";"))
+    a, b = kv("Demo_Everything_10K.set"), kv("Demo_Everything_100K.set")
+    for k in ("inp_AccountSize", "inp_ProfitTarget", "inp_DailyLossLimit"):
+        assert float(b[k]) == 10 * float(a[k])
+    assert set(b) - set(a) == {"inp_MixMaxLot", "inp_LotHardCap"} and b["inp_MixMaxLot"] == "1.00" == b["inp_LotHardCap"]
+    assert all(a[k] == b[k] for k in a if k not in ("inp_AccountSize", "inp_ProfitTarget", "inp_DailyLossLimit")) and b["inp_DryRun"] == "false"
+    assert "$100,000" in (PRESETS / "Demo_Everything_100K.set").read_text().splitlines()[0]

@@ -1786,8 +1786,8 @@
   "details": "For A126 (SEO audit of https://kalpalabs.dpdns.org with github.com/AgriciDaniel/claude-seo): in 5 numbered rows give (1) the repo licence as shown on the repo page today, (2) the list of audit commands/skills it provides, (3) which of them need a paid API key and which run free, (4) what it checks for AI-search access (robots.txt rules for AI crawlers, llms.txt), (5) what it outputs (file names/format). Source URL on every row; write 'unverified' where the README does not say it. No guesses about prices.",
   "min_items": 5,
   "output": "00-hq/knowledge/K276.md",
-  "updated": "2026-12-07T22:50:39Z",
-  "tries": 1,
+  "updated": "2026-12-07T23:10:49Z",
+  "tries": 2,
   "vigil_notes": "FIX: incomplete, 0 of 5 required items. Write all 5, numbered 1 to 5."
  }
 ]

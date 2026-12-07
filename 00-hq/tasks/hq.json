@@ -1770,5 +1770,21 @@
   "tries": 1,
   "output": "00-hq/knowledge/K271.md",
   "note": "Checked 7 Dec by Build sprint: template ids, severities and fixes are guesses (rows 2, 3, 5 look wrong); not used. The real scan report will name the real template ids."
+ },
+ {
+  "id": "K276",
+  "world": "hq",
+  "priority": "P2",
+  "owner": "Research",
+  "status": "todo",
+  "created": "2026-12-08T00:00:00Z",
+  "context_chars": 4000,
+  "read": [
+   "00-hq/ROADMAP.md"
+  ],
+  "title": "A126 prep (redo of K270): claude-seo audit facts",
+  "details": "For A126 (SEO audit of https://kalpalabs.dpdns.org with github.com/AgriciDaniel/claude-seo): in 5 numbered rows give (1) the repo licence as shown on the repo page today, (2) the list of audit commands/skills it provides, (3) which of them need a paid API key and which run free, (4) what it checks for AI-search access (robots.txt rules for AI crawlers, llms.txt), (5) what it outputs (file names/format). Source URL on every row; write 'unverified' where the README does not say it. No guesses about prices.",
+  "min_items": 5,
+  "output": "00-hq/knowledge/K276.md"
  }
 ]

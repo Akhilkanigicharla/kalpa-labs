@@ -42,6 +42,18 @@ module.exports = function installFake(seed) {
         view_key: require("crypto").randomBytes(16).toString("hex"), sent_at: null, created_at: new Date().toISOString() };
       store.invoices.push(row); return ok(row);
     }
+    if (u.pathname.endsWith("/rpc/mark_paid")) { // same logic as the SQL function (tested on real Postgres in supabase/test.sh)
+      const p = JSON.parse(opts.body); store.receipt_counters = store.receipt_counters || [];
+      if (!["cash", "upi"].includes(p.p_method) || !(p.p_amount > 0) || !/^\d{4}$/.test(p.p_fy)) return ok({ error: "bad_input" });
+      const b = store.bookings.find((x) => x.id === p.p_booking && x.client_id === p.p_client);
+      if (!b) return ok({ error: "not_found" });
+      if (b.paid_at) return ok({ fresh: false, n: b.receipt_no, fy: b.receipt_fy, paid_at: b.paid_at, amount_paise: b.amount_paise, method: b.paid_method });
+      if (["cancelled", "rescheduled"].includes(b.status)) return ok({ error: "not_payable" });
+      let c = store.receipt_counters.find((x) => x.client_id === p.p_client && x.fy === p.p_fy);
+      if (!c) store.receipt_counters.push(c = { client_id: p.p_client, fy: p.p_fy, last: 0 }); c.last++;
+      Object.assign(b, { paid_at: new Date().toISOString(), paid_method: p.p_method, amount_paise: p.p_amount, receipt_fy: p.p_fy, receipt_no: c.last, status: "completed" });
+      return ok({ fresh: true, n: c.last, fy: p.p_fy, paid_at: b.paid_at, amount_paise: p.p_amount, method: p.p_method });
+    }
     if (u.pathname.endsWith("/rpc/client_token")) { // Supabase Vault read (A51): same name scheme as the SQL function
       const p = JSON.parse(opts.body); const row = store.vault.find((v) => v.name === `client:${p.p_client}:${p.p_kind}`);
       return ok(row ? row.secret : null);

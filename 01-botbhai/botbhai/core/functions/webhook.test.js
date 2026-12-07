@@ -55,7 +55,7 @@ const inbound = (msg, from = "919812345678") => {
   // A10: the owner dashboard's "Today" view needs the calendar, plus how many chats wait for a person
   const dash = JSON.parse(r.body);
   assert.ok(Array.isArray(dash.bookings) && dash.bookings.length === 1, JSON.stringify(dash.bookings));
-  assert.deepStrictEqual(Object.keys(dash.bookings[0]).sort(), ["confirmed_at", "contact", "date_iso", "name", "service", "slot", "status"]);
+  assert.deepStrictEqual(Object.keys(dash.bookings[0]).sort(), ["amount_paise", "confirmed_at", "contact", "date_iso", "id", "name", "paid_at", "service", "slot", "status"]); // id + paid: A122
   assert.strictEqual(dash.bookings[0].slot, "7:00 PM"); assert.strictEqual(dash.waiting, 0); assert.match(dash.today, /^\d{4}-\d{2}-\d{2}$/);
   store.bookings.push({ id: "old", client_id: "c1", contact: "919811110000", name: "Old", service: "Facial", date_iso: "2020-01-01", slot: "11:00 AM", status: "completed" });
   store.bookings.push({ id: "other", client_id: "c2", contact: "919811110001", name: "Other salon", service: "Facial", date_iso: dash.today, slot: "11:00 AM", status: "confirmed" });

@@ -974,7 +974,7 @@
   "world": "b1",
   "priority": "P2",
   "owner": "Echo",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-07T13:05:00Z",
   "context_chars": 6000,
   "read": [
@@ -984,7 +984,7 @@
   "details": "For A122 (owner marks a booking paid; customer gets a receipt on WhatsApp): write the short receipt message a salon sends after cash/UPI payment, with placeholders {shop}, {name}, {service}, {amount}, {receipt_no}, {date}. Give 5 numbered versions: English, Telugu script, Hindi script, Tenglish, Hinglish. Under 300 characters each, polite, no marketing, no emoji overload, keep every placeholder unchanged.",
   "min_items": 5,
   "output": "00-hq/knowledge/K269.md",
-  "updated": "2026-12-07T12:46:41Z"
+  "updated": "2026-12-08T00:00:00Z"
  },
  {
   "id": "K272",
@@ -1021,5 +1021,21 @@
   "details": "For A349 (BotBhai keeps messages and logs for 365 days, DPDP Rule 8(3)): write the customer privacy-notice paragraph about how long chats, booking records and logs are kept (one year after last contact, then deleted unless the person is a paying customer), in plain English and in Telugu script, max 80 words each. Then list 5 questions the lawyer (C23) should answer about this paragraph. No prices, no provider claims, no legal advice presented as fact.",
   "min_items": 5,
   "output": "00-hq/knowledge/K273.md"
+ },
+ {
+  "id": "K275",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Research",
+  "status": "todo",
+  "created": "2026-12-08T00:00:00Z",
+  "context_chars": 4000,
+  "read": [
+   "00-hq/ROADMAP.md"
+  ],
+  "title": "A123 prep: MoneyPrinterTurbo facts for a Kalpa Shorts maker",
+  "details": "For A123 (Kalpa Shorts maker from github.com/harry0703/MoneyPrinterTurbo): in 6 numbered rows give (1) the licence as shown on the repo page today, (2) the latest release tag and date, (3) which LLM providers it supports out of the box, (4) which stock-footage sources it uses and whether they need an API key, (5) which text-to-speech engines it supports and whether any are free and offline, (6) whether it runs headless (CLI/API) without its web UI. Give the source URL for each row and write 'unverified' where the page does not say it.",
+  "min_items": 6,
+  "output": "00-hq/knowledge/K275.md"
  }
 ]

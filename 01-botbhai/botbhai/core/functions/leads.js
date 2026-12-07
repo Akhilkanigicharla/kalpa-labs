@@ -25,10 +25,10 @@ exports.handler = async (event) => {
   // A10 owner dashboard: the calendar from 30 days back to 14 days ahead (IST dates) and chats waiting for a person
   const today = istTodayIso(), day = 864e5, from = istTodayIso(Date.now() - 30 * day), to = istTodayIso(Date.now() + 14 * day);
   const [bookings, waiting] = await Promise.all([
-    db(`bookings?client_id=eq.${client.id}&date_iso=gte.${from}&date_iso=lte.${to}&select=contact,name,service,date_iso,slot,status,confirmed_at&order=date_iso.asc&limit=2000`),
+    db(`bookings?client_id=eq.${client.id}&date_iso=gte.${from}&date_iso=lte.${to}&select=id,contact,name,service,date_iso,slot,status,confirmed_at,paid_at,amount_paise&order=date_iso.asc&limit=2000`),
     db(`sessions?client_id=eq.${client.id}&status=eq.human&select=contact&limit=200`),
   ]);
-  const keep = ["contact", "name", "service", "date_iso", "slot", "status", "confirmed_at"];
+  const keep = ["id", "contact", "name", "service", "date_iso", "slot", "status", "confirmed_at", "paid_at", "amount_paise"]; // id + paid: A122 Paid button
   return json(200, { client: { name: client.name, niche: client.niche }, today, leads, messages,
     bookings: (bookings || []).map((b) => Object.fromEntries(keep.map((k) => [k, b[k] == null ? null : b[k]]))), waiting: (waiting || []).length }, false);
 };

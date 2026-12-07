@@ -124,5 +124,31 @@ begin
     reset role;
     if not ok2 then raise exception 'app role can rotate keys'; end if;
   end;
+  -- A122: "Paid" numbers each shop's receipts once, in its own series; a second tap gets the same number back.
+  declare c4 uuid; c5 uuid; b1 uuid; b2 uuid; bx uuid; r1 jsonb; r2 jsonb; r3 jsonb; ok3 boolean;
+  begin
+    insert into clients (name, niche) values ('Pay Salon', 'salon') returning id into c4;
+    insert into clients (name, niche) values ('Other Salon', 'salon') returning id into c5;
+    insert into bookings (client_id, contact, date_iso, slot) values (c4, '919800000001', '2026-12-08', '10:00 AM') returning id into b1;
+    insert into bookings (client_id, contact, date_iso, slot) values (c4, '919800000002', '2026-12-08', '11:00 AM') returning id into b2;
+    insert into bookings (client_id, contact, date_iso, slot, status) values (c4, '919800000003', '2026-12-08', '12:00 PM', 'cancelled') returning id into bx;
+    r1 := mark_paid(c4, b1, 'cash', 25000, '2627');
+    r2 := mark_paid(c4, b1, 'upi', 99900, '2627');
+    if (r1->>'n')::int <> 1 or not (r1->>'fresh')::boolean then raise exception 'first paid: %', r1; end if;
+    if (r2->>'n')::int <> 1 or (r2->>'fresh')::boolean or (r2->>'amount_paise')::bigint <> 25000 then raise exception 'second tap: %', r2; end if;
+    r3 := mark_paid(c4, b2, 'upi', 60000, '2627');
+    if (r3->>'n')::int <> 2 then raise exception 'serial +1: %', r3; end if;
+    if (mark_paid(c5, b2, 'cash', 100, '2627'))->>'error' <> 'not_found' then raise exception 'other shop paid my booking'; end if;
+    if (mark_paid(c4, bx, 'cash', 100, '2627'))->>'error' <> 'not_payable' then raise exception 'cancelled booking paid'; end if;
+    if (mark_paid(c4, b2, 'card', 100, '2627'))->>'error' <> 'bad_input' then raise exception 'bad method accepted'; end if;
+    if (select status from bookings where id = b1) <> 'completed' then raise exception 'paid booking not completed'; end if;
+    if (select last from receipt_counters where client_id = c4 and fy = '2627') <> 2 then raise exception 'counter'; end if;
+    if exists (select 1 from receipt_counters where client_id = c5) then raise exception 'other shop counter moved'; end if;
+    ok3 := false; set local role authenticated;
+    begin perform mark_paid(c4, b1, 'cash', 1, '2627'); exception when insufficient_privilege then ok3 := true; end;
+    reset role;
+    if not ok3 then raise exception 'app role can mark paid'; end if;
+    delete from clients where id in (c4, c5);
+  end;
 end $$;
 select 'schema checks passed';

@@ -62,7 +62,7 @@
     var nm = nowMins();
     todays.forEach(function (b) {
       var st = statusOf(b), m = mins(b.slot), cls = "slot" + (m + 45 < nm ? " past" : m <= nm && nm < m + 45 ? " now" : "");
-      tl.appendChild(el("li", { class: cls }, [el("time", { text: b.slot }), el("div", { style: "min-width:0" }, [el("div", { class: "who", text: b.name || phone(b.contact) || "Customer" }), el("div", { class: "what", text: (b.service || "Visit") + (b.name && b.contact && b.contact.indexOf("web:") !== 0 ? " · " + phone(b.contact) : "") })]), el("span", { class: "pill " + st[0], text: st[1] })]));
+      tl.appendChild(el("li", { class: cls }, [el("time", { text: b.slot }), el("div", { style: "min-width:0" }, [el("div", { class: "who", text: b.name || phone(b.contact) || "Customer" }), el("div", { class: "what", text: (b.service || "Visit") + (b.name && b.contact && b.contact.indexOf("web:") !== 0 ? " · " + phone(b.contact) : "") })]), payEnd(b, st)]));
     });
     var tom = (d.bookings || []).filter(function (b) { return b.date_iso === addDays(today, 1) && b.status === "confirmed"; }).length;
     $("tomorrow").textContent = tom ? "Tomorrow: " + tom : "";
@@ -102,6 +102,7 @@
     $("sources").textContent = "Where leads came from: " + Object.keys(src).map(function (k) { return (SRC[k] || k) + " " + src[k]; }).join(" · ");
   }
   function show(tab) {
+    if (tab === "report") gstLoad();
     S.tab = tab;
     ["today", "leads", "report"].forEach(function (t) { $("pane-" + t).hidden = t !== tab; });
     Array.prototype.forEach.call(document.querySelectorAll(".tab[data-tab]"), function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-tab") === tab)); });
@@ -139,11 +140,95 @@
     S.key = v; store.set(v); $("key").value = ""; start();
   });
 
+  // ---------- A122: Paid button → receipt to the customer who booked (functions/paid.js), and Setup for GST
+  var PAY = "/.netlify/functions/paid", P = { b: null, m: "cash", busy: false, n: 0 };
+  function inr(p) { return "₹" + (p / 100).toLocaleString("en-IN", { maximumFractionDigits: 2 }); }
+  function payEnd(b, st) {
+    if (b.paid_at) return el("div", { class: "end" }, [el("span", { class: "pill paid", text: "Paid" + (b.amount_paise ? " " + inr(b.amount_paise) : "") })]);
+    var kids = [el("span", { class: "pill " + st[0], text: st[1] })];
+    if (b.id && (b.status === "confirmed" || b.status === "completed")) {
+      var btn = el("button", { class: "btn pay", type: "button", text: "Paid", "aria-label": "Mark " + (b.name || "this booking") + " paid" });
+      btn.addEventListener("click", function () { openPay(b); }); kids.push(btn);
+    }
+    return el("div", { class: "end" }, kids);
+  }
+  function api(method, body) {
+    return fetch(PAY, { method: method, headers: { Authorization: "Bearer " + S.key, "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { status: r.status, data: d }; }); });
+  }
+  function setM(m) { P.m = m; Array.prototype.forEach.call(document.querySelectorAll("#pay .seg button"), function (x) { x.setAttribute("aria-pressed", String(x.getAttribute("data-m") === m)); }); }
+  function openPay(b) {
+    P.b = b; setM("cash"); $("pay-amt").value = ""; $("pay-amt").removeAttribute("aria-invalid"); $("pay-err").textContent = "";
+    $("pay-who").textContent = (b.name || phone(b.contact) || "Customer") + " · " + (b.service || "Visit") + " · " + b.slot;
+    $("pay-form").hidden = false; $("pay-done").hidden = true; $("pay-go").disabled = false;
+    var d = $("pay"); if (d.showModal) d.showModal(); else d.setAttribute("open", "");
+  }
+  function closePay() { var d = $("pay"); if (d.close) d.close(); else d.removeAttribute("open"); }
+  var WHY = { web_visitor: "They booked on your website, so there is no WhatsApp number. Copy the receipt and give it to them.",
+    outside_24h: "Their last WhatsApp message was over 24 hours ago, so WhatsApp won't allow a free message. Copy or share the receipt.",
+    opted_out: "This customer replied STOP, so BotBhai doesn't message them. Copy or share the receipt if they ask.",
+    no_number: "Your WhatsApp number isn't connected yet. Copy or share the receipt.",
+    send_failed: "WhatsApp didn't accept it just now. Copy or share the receipt.",
+    already: "This booking was already marked paid. Same receipt number; nothing new was sent." };
+  function showDone(d) {
+    $("pay-form").hidden = true; $("pay-done").hidden = false;
+    $("pay-res").textContent = (d.sent ? "Receipt sent on WhatsApp" : "Receipt ready") + " · " + d.serial;
+    $("pay-why").textContent = d.sent ? "Only this customer got it." : (WHY[d.reason] || "Copy or share the receipt.");
+    $("pay-text").textContent = d.text || ""; $("pay-share").hidden = !navigator.share;
+    P.b.paid_at = new Date().toISOString(); P.b.amount_paise = d.total; P.b.status = "completed"; render();
+    $("pay-close").focus();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("#pay .seg button"), function (x) { x.addEventListener("click", function () { setM(x.getAttribute("data-m")); }); });
+  $("pay-cancel").addEventListener("click", closePay); $("pay-close").addEventListener("click", closePay);
+  $("pay-amt").addEventListener("input", function () { if ($("pay-amt").getAttribute("aria-invalid")) { $("pay-amt").removeAttribute("aria-invalid"); $("pay-err").textContent = ""; } });
+  $("pay-form").addEventListener("submit", function (e) {
+    e.preventDefault(); if (P.busy || !P.b) return;
+    var raw = $("pay-amt").value.replace(/[₹,\s]/g, "");
+    if (raw && !(/^\d{1,7}(\.\d{1,2})?$/.test(raw) && +raw > 0)) { $("pay-amt").setAttribute("aria-invalid", "true"); $("pay-err").textContent = "Type the amount in rupees, e.g. 250."; $("pay-amt").focus(); return; }
+    P.busy = true; $("pay-go").disabled = true; $("pay-go").textContent = "Saving…";
+    var done = function () { P.busy = false; $("pay-go").disabled = false; $("pay-go").textContent = "Mark paid, send receipt"; };
+    var body = { action: "paid", booking_id: P.b.id, method: P.m, amount: raw ? +raw : undefined };
+    var req = DEMO ? Promise.resolve({ status: 200, data: (function () { P.n++; var amt = raw ? Math.round(+raw * 100) : 25000, sr = "KB/" + (function () { var d = new Date(Date.now() + 330 * 60000), y = d.getUTCMonth() >= 3 ? d.getUTCFullYear() : d.getUTCFullYear() - 1; return String(y).slice(2) + String(y + 1).slice(2); })() + "/" + ("000" + P.n).slice(-4);
+      return { serial: sr, total: amt, sent: false, reason: "demo", text: "Payment received, thank you!\n\n*Receipt* " + sr + "\nGlow Studio\nBilled to: " + (P.b.name || "Customer") + "\n\n" + (P.b.service || "Visit") + ": " + inr(amt) + "\n*Total paid: " + inr(amt) + "*\n\nNot registered under GST. No GST charged." }; })() }) : api("POST", body);
+    req.then(function (r) {
+      done();
+      if (r.status === 401) { closePay(); store.set(""); S.key = ""; return showSignin("That key didn't work. Check it and paste again."); }
+      if (r.status !== 200) { $("pay-err").textContent = (r.data && r.data.message) || "Couldn't save. Try again."; if (r.data && r.data.error === "amount") { $("pay-amt").setAttribute("aria-invalid", "true"); $("pay-amt").focus(); } return; }
+      if (DEMO) WHY.demo = "Demo: nothing is sent. In your real dashboard this goes to the customer on WhatsApp.";
+      showDone(r.data);
+    }, function () { done(); $("pay-err").textContent = "You're offline. Nothing was saved; try again when you're back online."; });
+  });
+  $("pay-copy").addEventListener("click", function () {
+    var t = $("pay-text").textContent, ok = function () { toast("Receipt copied."); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, function () { toast("Couldn't copy: press and hold the receipt to copy it."); });
+    else toast("Press and hold the receipt to copy it.");
+  });
+  $("pay-share").addEventListener("click", function () { if (navigator.share) navigator.share({ text: $("pay-text").textContent }).catch(function () {}); });
+
+  function gstShow() { var m = $("g-mode").value; Array.prototype.forEach.call(document.querySelectorAll("#gst-form [data-for]"), function (f) { f.hidden = f.getAttribute("data-for") === "regular" ? m !== "regular" : m === "none"; }); }
+  function gstFill(g) { g = g || {}; $("g-mode").value = g.mode || "none"; $("g-gstin").value = g.gstin || ""; $("g-state").value = g.state || ""; $("g-sac").value = g.sac || ""; $("g-rate").value = String(g.rate || 18); $("g-prefix").value = g.prefix || ""; gstShow(); }
+  $("g-mode").addEventListener("change", gstShow);
+  function gstLoad() { if (S.gstLoaded) return; S.gstLoaded = true; if (DEMO) return gstFill({ mode: "none" }); api("GET").then(function (r) { if (r.status === 200) gstFill(r.data.gst); }, function () { S.gstLoaded = false; }); }
+  $("gst-form").addEventListener("submit", function (e) {
+    e.preventDefault(); var m = $("g-mode").value, g = { mode: m, prefix: $("g-prefix").value.trim() };
+    if (m !== "none") { g.gstin = $("g-gstin").value.trim().toUpperCase(); g.state = $("g-state").value.trim(); }
+    if (m === "regular") { g.sac = $("g-sac").value.trim(); g.rate = +$("g-rate").value; g.price_includes_gst = true; }
+    $("g-err").textContent = "";
+    if (m !== "none" && !/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(g.gstin)) { $("g-err").textContent = "GSTIN is 15 characters, like 36ABCDE1234F1Z5. Copy it from your GST certificate."; return $("g-gstin").focus(); }
+    if (DEMO) return toast("Demo: settings not saved.");
+    $("g-save").disabled = true;
+    api("POST", { action: "gst", gst: g }).then(function (r) {
+      $("g-save").disabled = false;
+      if (r.status === 200) { gstFill(r.data.gst); toast("Saved. Your next receipt uses these settings."); } else $("g-err").textContent = (r.data && r.data.message) || "Couldn't save. Try again.";
+    }, function () { $("g-save").disabled = false; $("g-err").textContent = "You're offline. Try again when you're back online."; });
+  });
+  gstShow();
+
   // ---------- demo data, built around today so it always looks live
   function Demo() {
     var t = istIso(), b = [], names = ["Ravi Teja", "Sravani", "Priya", "Anil", "Lakshmi", "Kiran", "Deepika", "Suresh", "Meena", "Rahul"], svc = ["Haircut", "Hair spa", "Facial", "Threading", "Beard trim", "Keratin", "Bridal trial"];
     var slots = ["10:00 AM", "11:00 AM", "12:30 PM", "2:00 PM", "4:00 PM", "5:30 PM", "7:00 PM"];
-    slots.forEach(function (s, i) { b.push({ contact: "9198480" + String(10000 + i * 37), name: names[i], service: svc[i % svc.length], date_iso: t, slot: s, status: i === 5 ? "cancelled" : "confirmed", confirmed_at: i % 3 !== 2 ? t + "T03:00:00Z" : null }); });
+    slots.forEach(function (s, i) { b.push({ id: "demo" + i, contact: "9198480" + String(10000 + i * 37), name: names[i], service: svc[i % svc.length], date_iso: t, slot: s, status: i === 5 ? "cancelled" : "confirmed", confirmed_at: i % 3 !== 2 ? t + "T03:00:00Z" : null }); });
     for (var dd = 1; dd <= 30; dd++) for (var j = 0; j < (dd * 7) % 5 + 2; j++) b.push({ contact: "9198481" + String(20000 + dd * 10 + j), name: names[(dd + j) % names.length], service: svc[(dd + j) % svc.length], date_iso: addDays(t, -dd), slot: slots[j % slots.length], status: (dd + j) % 9 === 0 ? "no_show" : (dd + j) % 11 === 0 ? "cancelled" : "completed", confirmed_at: null });
     b.push({ contact: "919848012345", name: "Sita", service: "Hair spa", date_iso: addDays(t, 1), slot: "11:00 AM", status: "confirmed", confirmed_at: null });
     var leads = names.map(function (n, i) { return { contact: i === 9 ? "web:visitor" + i : "9198480" + String(30000 + i * 41), name: n, score: ["hot", "warm", "cold"][i % 3], status: ["booked", "callback", "new"][i % 3], details: { service: svc[i % svc.length], date: i % 3 === 0 ? nice(t) : "", slot: i % 3 === 0 ? slots[i % slots.length] : "" }, source: ["whatsapp", "web", "meta_ads", "voice"][i % 4], updated_at: new Date(Date.now() - i * 5400e3).toISOString() }; });

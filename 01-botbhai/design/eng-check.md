@@ -42,6 +42,8 @@ Machine rows come from `python3 00-hq/tools/eng_check.py botbhai --md`; the rest
 | Input caps: 01-botbhai/botbhai/core/functions/metaleads.js | PASS | no input length cap |
 | Rate Limiting: 01-botbhai/botbhai/core/functions/leads.js | PASS | no limit |
 | Input caps: 01-botbhai/botbhai/core/functions/leads.js | PASS | no input length cap |
+| Rate Limiting: 01-botbhai/botbhai/core/functions/paid.js | PASS | no limit |
+| Input caps: 01-botbhai/botbhai/core/functions/paid.js | PASS | no input length cap |
 | Rate Limiting: 01-botbhai/botbhai/core/functions/chat.js | PASS | no limit |
 | Input caps: 01-botbhai/botbhai/core/functions/chat.js | PASS | no input length cap |
 | Rate Limiting: 01-botbhai/botbhai/core/functions/morning.js | PASS | scheduled job, no public caller |
@@ -49,8 +51,8 @@ Machine rows come from `python3 00-hq/tools/eng_check.py botbhai --md`; the rest
 | Pagination + Limits (every list read has limit= or pages) | PASS | no unbounded list reads |
 | Failover (AI calls fall back to another model or a fixed reply) | PASS | 1 file(s) call AI, all with fallback |
 | Graceful Degradation (browser fetch failures are caught) | PASS | 5 file(s) call the server, all catch errors |
-| Performance Budgets (page + JS < 250 KB) | PASS | index.src.html: 105 KB |
-| Timeouts (every server fetch() call has signal: AbortSignal.timeout) | PASS | 16 server file(s) checked per call |
+| Performance Budgets (page + JS < 250 KB) | PASS | booking-figure.html: 126 KB |
+| Timeouts (every server fetch() call has signal: AbortSignal.timeout) | PASS | 17 server file(s) checked per call |
 | Authentication: login safety (tokens, JWT, roles, OTP, default passwords, account-exists replies) | PASS | no token in localStorage, JWTs verified, no default passwords |
 | Cookies, logs, redirects (COOKIE-FLAGS, LOG-SECRET, OPEN-REDIRECT) | PASS | no cookie missing HttpOnly/Secure/SameSite, no secret logged, no request-built redirect |
 | Injection (PATH-TRAVERSAL, TLS-OFF, SQL-STRING, CMD-INJECTION) | PASS | no request-built file path, TLS check left on, no string-built SQL or shell command |

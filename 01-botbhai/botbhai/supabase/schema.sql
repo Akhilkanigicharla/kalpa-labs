@@ -170,6 +170,40 @@ end $$;
 revoke execute on function book_slot from public, anon, authenticated;
 create index if not exists bookings_slot on bookings (client_id, date_iso, slot) where status = 'confirmed';
 
+-- A122 "Paid" button: the owner marks a booking paid (cash/UPI) and the A121 receipt takes the next number from this
+-- shop's own series (one per financial year, Rule 46(b)/49(b): consecutive, never repeated).
+alter table bookings add column if not exists paid_at timestamptz;
+alter table bookings add column if not exists paid_method text check (paid_method in ('cash','upi'));
+alter table bookings add column if not exists amount_paise bigint check (amount_paise > 0);
+alter table bookings add column if not exists receipt_fy text;
+alter table bookings add column if not exists receipt_no int;
+create table if not exists receipt_counters (
+  client_id uuid not null references clients(id) on delete cascade, fy text not null check (fy ~ '^[0-9]{4}$'),
+  last int not null default 0, primary key (client_id, fy)
+);
+-- Lock the booking, number it once. A second tap (or two phones at once) gets the same number back with fresh = false,
+-- so the customer never gets two receipts and the series never skips.
+create or replace function mark_paid(p_client uuid, p_booking uuid, p_method text, p_amount bigint, p_fy text)
+returns jsonb language plpgsql security definer set search_path = public, pg_temp as $$
+declare b bookings; v_seq int;
+begin
+  if p_method not in ('cash','upi') or p_amount is null or p_amount <= 0 or p_fy !~ '^[0-9]{4}$' then
+    return jsonb_build_object('error', 'bad_input');
+  end if;
+  select * into b from bookings where id = p_booking and client_id = p_client for update;
+  if not found then return jsonb_build_object('error', 'not_found'); end if;
+  if b.paid_at is not null then
+    return jsonb_build_object('fresh', false, 'n', b.receipt_no, 'fy', b.receipt_fy, 'paid_at', b.paid_at, 'amount_paise', b.amount_paise, 'method', b.paid_method);
+  end if;
+  if b.status in ('cancelled','rescheduled') then return jsonb_build_object('error', 'not_payable'); end if;
+  insert into receipt_counters (client_id, fy, last) values (p_client, p_fy, 1)
+    on conflict (client_id, fy) do update set last = receipt_counters.last + 1 returning last into v_seq;
+  update bookings set paid_at = now(), paid_method = p_method, amount_paise = p_amount, receipt_fy = p_fy, receipt_no = v_seq,
+         status = 'completed' where id = b.id returning * into b;
+  return jsonb_build_object('fresh', true, 'n', v_seq, 'fy', p_fy, 'paid_at', b.paid_at, 'amount_paise', p_amount, 'method', p_method);
+end $$;
+revoke execute on function mark_paid from public, anon, authenticated;
+
 -- Rate limiter for the public website chat (anyone on the internet can call it).
 -- rate_hit returns false once a key has had p_max hits inside the last p_window_s seconds.
 create table if not exists rate_hits (key text not null, at timestamptz not null default now());
@@ -318,6 +352,7 @@ alter table bookings enable row level security;
 alter table processed enable row level security;
 alter table rate_hits enable row level security;
 alter table invoice_counters enable row level security;
+alter table receipt_counters enable row level security;
 alter table invoices enable row level security;
 alter table audit_log enable row level security;
 alter table wa_charges enable row level security;

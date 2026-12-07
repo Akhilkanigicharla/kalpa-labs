@@ -121,6 +121,23 @@ h2{font:400 21px/1.15 var(--f-display);margin:0}
 .toast{position:fixed;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));margin:0 auto;max-width:520px;background:var(--hero);color:var(--hero-fg);border-radius:var(--r-m);padding:12px 16px;box-shadow:var(--shadow);font-size:14px;z-index:9}
 footer{color:var(--muted);font-size:12.5px;text-align:center}
 #key[aria-invalid=true]{border-color:var(--warn);box-shadow:0 0 0 2px var(--warn)}
+/* A122 Paid button, pay sheet and Setup (receipts + GST) */
+.slot .end{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.btn.pay{min-height:44px;min-width:64px;padding:6px 14px;font-size:13px}
+.pill.paid{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+dialog.sheet{border:0;border-radius:var(--r-l) var(--r-l) 0 0;margin:auto auto 0;width:100%;max-width:560px;max-height:90dvh;overflow:auto;padding:16px 16px calc(16px + env(safe-area-inset-bottom));background:var(--panel);color:var(--fg);box-shadow:var(--shadow)}
+dialog.sheet::backdrop{background:rgba(0,0,0,.45)}
+.sheet h2{margin:0 0 4px;font-size:1.1rem}.sheet form > * + *,#pay-done > * + *{margin-top:12px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{min-height:48px;border:1px solid var(--rule);border-radius:var(--r-s);background:transparent;font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.fld{display:flex;flex-direction:column;gap:4px}.fld span{font-size:13px;color:var(--muted)}
+.fld input,.fld select{min-height:44px;border:1px solid var(--rule);background:var(--panel);border-radius:var(--r-s);padding:8px 12px;font-size:16px;width:100%;min-width:0}
+.fld input[aria-invalid=true]{border-color:var(--warn);box-shadow:0 0 0 2px var(--warn)}
+.receipt{white-space:pre-wrap;word-break:break-word;background:var(--soft);border-radius:var(--r-s);padding:12px;font:13px/1.5 var(--f-mono);margin:0}
+.acts{display:flex;gap:8px;flex-wrap:wrap}.acts .btn{flex:1 1 140px}
+.err{color:var(--bad);font-size:14px;margin:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 </style>
 </head>
 <body>
@@ -176,11 +193,41 @@ footer{color:var(--muted);font-size:12.5px;text-align:center}
         <p class="muted small" id="sources"></p>
         <div class="row"><button class="btn ghost" id="dl-leads">Download leads (Excel)</button><button class="btn ghost" id="dl-bookings">Download bookings (Excel)</button></div>
       </div>
+      <form class="card" id="gst-form" style="margin-top:16px" novalidate aria-labelledby="gst-h">
+        <h2 id="gst-h">Setup: receipts and GST</h2>
+        <p class="muted small">Used when you tap <b>Paid</b> on a booking. Not sure? Keep "Not registered" and ask your CA.</p>
+        <label class="fld"><span>GST registration</span><select id="g-mode"><option value="none">Not registered (plain receipt)</option><option value="composition">Composition scheme (bill of supply)</option><option value="regular">Regular GST (tax invoice)</option></select></label>
+        <div class="grid2">
+          <label class="fld" data-for="gst"><span>GSTIN (15 characters)</span><input id="g-gstin" maxlength="15" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="36ABCDE1234F1Z5"></label>
+          <label class="fld" data-for="gst"><span>State</span><input id="g-state" maxlength="40" placeholder="Telangana"></label>
+          <label class="fld" data-for="regular"><span>SAC code</span><input id="g-sac" inputmode="numeric" maxlength="8" placeholder="999722"></label>
+          <label class="fld" data-for="regular"><span>GST rate</span><select id="g-rate"><option>18</option><option>5</option><option>12</option><option>28</option></select></label>
+          <label class="fld"><span>Receipt letters (2–4)</span><input id="g-prefix" maxlength="4" autocapitalize="characters" placeholder="GS"></label>
+        </div>
+        <p class="err" id="g-err" role="alert"></p>
+        <button class="btn" type="submit" id="g-save">Save settings</button>
+      </form>
     </section>
   </main>
   <footer id="foot"></footer>
 </div>
 <p class="toast" id="toast" role="status" hidden></p>
+<dialog class="sheet" id="pay" aria-labelledby="pay-h">
+  <form id="pay-form" method="dialog" novalidate>
+    <h2 id="pay-h">Mark paid</h2>
+    <p class="muted small" id="pay-who"></p>
+    <div class="seg" role="group" aria-label="How they paid"><button type="button" data-m="cash" aria-pressed="true">Cash</button><button type="button" data-m="upi" aria-pressed="false">UPI</button></div>
+    <label class="fld"><span>Amount paid (₹). Empty = your menu price</span><input id="pay-amt" type="text" inputmode="decimal" autocomplete="off" placeholder="Menu price"></label>
+    <p class="err" id="pay-err" role="alert"></p>
+    <div class="acts"><button class="btn ghost" type="button" id="pay-cancel">Cancel</button><button class="btn" type="submit" id="pay-go">Mark paid, send receipt</button></div>
+  </form>
+  <div id="pay-done" hidden>
+    <h2 id="pay-res"></h2>
+    <p class="muted small" id="pay-why"></p>
+    <pre class="receipt" id="pay-text"></pre>
+    <div class="acts"><button class="btn ghost" type="button" id="pay-copy">Copy receipt</button><button class="btn ghost" type="button" id="pay-share" hidden>Share</button><button class="btn" type="button" id="pay-close">Done</button></div>
+  </div>
+</dialog>
 
 <script src="dashboard.js"></script>
 </body>

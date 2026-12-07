@@ -1027,7 +1027,7 @@
   "world": "b1",
   "priority": "P2",
   "owner": "Research",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-08T00:00:00Z",
   "context_chars": 4000,
   "read": [
@@ -1037,8 +1037,7 @@
   "details": "For A123 (Kalpa Shorts maker from github.com/harry0703/MoneyPrinterTurbo): in 6 numbered rows give (1) the licence as shown on the repo page today, (2) the latest release tag and date, (3) which LLM providers it supports out of the box, (4) which stock-footage sources it uses and whether they need an API key, (5) which text-to-speech engines it supports and whether any are free and offline, (6) whether it runs headless (CLI/API) without its web UI. Give the source URL for each row and write 'unverified' where the page does not say it.",
   "min_items": 6,
   "output": "00-hq/knowledge/K275.md",
-  "updated": "2026-12-07T23:10:49Z",
-  "tries": 2,
-  "vigil_notes": "FIX: incomplete, 0 of 6 required items. Write all 6, numbered 1 to 6."
+  "updated": "2026-12-07T23:11:37Z",
+  "tries": 2
  }
 ]

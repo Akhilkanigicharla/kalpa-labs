@@ -1765,6 +1765,9 @@
   ],
   "title": "A179 prep: how to read low/medium Nuclei findings on a static Netlify site",
   "details": "For A179: in 5 numbered rows, name 5 Nuclei template ids from http/misconfiguration or http/exposures that commonly fire on static sites hosted on Netlify (e.g. missing security headers, exposed .well-known files), and for each say: severity, what it means in one plain sentence, whether it is a real risk on a static site, and the fix in netlify.toml. Give the template file URL on github.com/projectdiscovery/nuclei-templates for each row. Write 'unverified' where you are not sure.",
-  "min_items": 5
+  "min_items": 5,
+  "updated": "2026-12-07T14:40:18Z",
+  "tries": 1,
+  "vigil_notes": "FIX:\n*   Mark the specific Nuclei template IDs (e.g., `missing-security-headers`, `robots-txt`) as **UNVERIFIED** because they are not present in the provided repo files.\n*   Mark the specific `netlify.toml` fix configurations as **UNVERIFIED** because they are not present in the provided repo files.\n*   Mark the claim that these are the \"five most-often-triggered\" templates as **UNVERIFIED** as no scan data or frequency stats are in the repo files.\n*   Mark the specific risk assessments (e.g., \"Yes – missing headers let browsers relax protection\") as **UNVERIFIED** as they are not in the repo files."
  }
 ]

@@ -446,9 +446,9 @@
  },
  {
   "world": "b3",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-07T04:30:00Z",
-  "updated": "2026-12-07T04:43:25Z",
+  "updated": "2026-12-07T07:00:00Z",
   "tries": 0,
   "id": "K261",
   "priority": "P1",
@@ -460,7 +460,8 @@
   ],
   "context_chars": 30000,
   "min_items": 20,
-  "output": "00-hq/knowledge/K261.md"
+  "output": "00-hq/knowledge/K261.md",
+  "used": "A140: row 2 tip taken (link to own goal); row 16 already says the same; row 26 Telugu left for the native read (C107)"
  },
  {
   "world": "b3",
@@ -498,5 +499,23 @@
   "context_chars": 12000,
   "min_items": 6,
   "output": "00-hq/knowledge/K263.md"
+ },
+ {
+  "world": "b3",
+  "status": "todo",
+  "created": "2026-12-07T07:00:00Z",
+  "updated": "2026-12-07T07:00:00Z",
+  "tries": 0,
+  "id": "K264",
+  "priority": "P2",
+  "owner": "Vigil",
+  "title": "A140 check: Job-Ready Kit sheet labels + 'open in Google Sheets' steps (EN + TE)",
+  "details": "Read 03-kits/job-ready/jobready.py (T['te'] keys answer, done, step, and the to_xlsx function). (1) Say if each of the 3 new Telugu labels reads naturally for a Telangana/AP graduate and means the same as English; give a better line where not. (2) Write 5 short numbered steps, English then Telugu, for a student to open job-ready-kit.xlsx in Google Sheets on a phone (Drive app upload, open with Google Sheets) and fill the 'My answer' and 'Done?' columns. Do not invent features, links or prices.",
+  "read": [
+   "03-kits/job-ready/jobready.py"
+  ],
+  "context_chars": 30000,
+  "min_items": 8,
+  "output": "00-hq/knowledge/K264.md"
  }
 ]

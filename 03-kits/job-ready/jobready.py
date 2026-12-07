@@ -125,7 +125,7 @@ def fit(profile, job):
 
 T = {
  "en": {"fit": "Job fit", "score": "Score", "verdict": "Verdict", "skills": "Skills", "experience": "Experience",
-        "behaviour": "Soft skills", "career": "Career match", "matched": "You have", "missing": "Gaps",
+        "behaviour": "Soft skills", "answer": "My answer", "done": "Done?", "step": "Step", "career": "Career match", "matched": "You have", "missing": "Gaps",
         "loc_bad": "Location does not match and you have not said you will relocate. Check before applying.",
         "strong": "Strong fit: apply, tailor everything", "good": "Good fit: apply, cover the gaps in your letter",
         "moderate": "Moderate fit: think it over first", "weak": "Weak fit: skip unless you have a reason",
@@ -138,7 +138,7 @@ T = {
         "apply": "Apply to 5 similar jobs with this kit; note each reply in your tracker.",
         "note": "Your details stay on your phone or computer. Kalpa does not keep your CV."},
  "te": {"fit": "ఉద్యోగానికి సరిపోవడం", "score": "స్కోరు", "verdict": "ఫలితం", "skills": "నైపుణ్యాలు",
-        "experience": "అనుభవం", "behaviour": "మాట్లాడే, కలిసి పనిచేసే నైపుణ్యాలు", "career": "మీ లక్ష్యానికి సరిపోవడం",
+        "experience": "అనుభవం", "behaviour": "మాట్లాడే, కలిసి పనిచేసే నైపుణ్యాలు", "answer": "నా జవాబు", "done": "అయిందా?", "step": "చేయాల్సిన పని", "career": "మీ లక్ష్యానికి సరిపోవడం",
         "matched": "మీ దగ్గర ఉన్నవి", "missing": "నేర్చుకోవాల్సినవి",
         "loc_bad": "ఉద్యోగం ఉన్న ఊరు మీ ఊరు కాదు, మీరు వేరే ఊరికి వెళ్తానని చెప్పలేదు. అప్లై చేసే ముందు ఆలోచించండి.",
         "strong": "బాగా సరిపోతుంది: తప్పకుండా అప్లై చేయండి", "good": "సరిపోతుంది: అప్లై చేయండి, లోటుపాట్లను కవర్ లెటర్‌లో చెప్పండి",
@@ -156,7 +156,7 @@ T = {
 # 20 questions: English (interviews in India are in English); tips adapted from K015 draft.
 QS = [
  ("Tell me about yourself.", "1 minute: studies, 2 best things you did, why this role."),
- ("Why do you want to work at {company}?", "Name 2 real things from their website."),
+ ("Why do you want to work at {company}?", "Name 2 real things from their website and link one to your own goal."),
  ("What are your greatest strengths?", "Pick 2 that match the job, with one example each."),
  ("What is your biggest weakness?", "A real but small one, and what you are doing about it."),
  ("Describe a challenging project and how you solved it.", "STAR: situation, task, action, result with a number."),
@@ -242,6 +242,50 @@ def kit(profile, job_text, lang="en"):
     return {"job": job, "fit": r, "report": "\n".join(md), "cv": cv(profile, job, r), "letter": letter(profile, job, r)}
 
 
+def to_xlsx(k, lang, path):
+    """Package one kit as .xlsx (opens in Google Sheets: File > Import). Pasted text is stored as plain
+    text, never as a formula (spreadsheet formula injection)."""
+    from openpyxl import Workbook
+    from openpyxl.styles import Alignment, Font, PatternFill
+    from openpyxl.worksheet.datavalidation import DataValidation
+    t, r = T[lang], k["fit"]
+    head, inp = PatternFill("solid", fgColor="1D3A25"), PatternFill("solid", fgColor="FFF6DD")
+    wb = Workbook(); wb.remove(wb.active)
+
+    def sheet(name, rows, widths, header=True):
+        ws = wb.create_sheet(name)
+        for row in rows:
+            ws.append(row)
+        for row in ws.iter_rows():
+            for c in row:
+                if isinstance(c.value, str): c.data_type = "s"
+                c.alignment = Alignment(wrap_text=True, vertical="top")
+        if header:
+            for c in ws[1]: c.font, c.fill = Font(bold=True, color="FFFFFF"), head
+        for col, w in zip("ABCD", widths): ws.column_dimensions[col].width = w
+        return ws
+
+    fit = [[f"{t['fit']}: {k['job']['title']}"], [t["verdict"], t[r["verdict"]]], [t["score"], r["score"]]]
+    fit += [[t[a], v] for a, v in r["parts"].items()]
+    fit += [[t["matched"], ", ".join(r["matched"]) or t["none"]], [t["missing"], ", ".join(r["missing"]) or t["none"]]]
+    if not r["location_ok"]: fit.append(["!", t["loc_bad"]])
+    fit.append(["", t["note"]])
+    sheet("Fit", fit, (28, 70))
+    sheet("CV", [[l] for l in k["cv"].splitlines()], (100,), header=False)
+    sheet("Letter", [[l] for l in k["letter"].splitlines()], (100,), header=False)
+    qs = sheet("Questions", [["#", t["qs"], "Tip", t["answer"]]] + [[i, q, tip, ""] for i, (q, tip) in enumerate(questions(k["job"], r), 1)], (5, 50, 45, 60))
+    for row in qs.iter_rows(min_row=2, min_col=4, max_col=4):
+        row[0].fill = inp
+    steps = [[f"{t['week']} {i}", x, ""] for i, w in enumerate(plan(r, lang), 1) for x in w]
+    pl = sheet("Plan", [[t["week"], t["step"], t["done"]]] + steps, (12, 80, 12))
+    dv = DataValidation(type="list", formula1='"Yes,No"', allow_blank=True); pl.add_data_validation(dv)
+    dv.add(f"C2:C{len(steps) + 1}")
+    for row in pl.iter_rows(min_row=2, min_col=3, max_col=3):
+        row[0].fill = inp
+    wb.save(path)
+    return Path(path)
+
+
 def main(argv=None):
     a = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     a.add_argument("--job", required=True); a.add_argument("--profile", required=True)
@@ -251,6 +295,7 @@ def main(argv=None):
     if o.out:
         d = Path(o.out); d.mkdir(parents=True, exist_ok=True)
         for name in ("report", "cv", "letter"): (d / f"{name}.md").write_text(k[name], encoding="utf-8")
+        to_xlsx(k, o.lang, d / "job-ready-kit.xlsx")
     print(f"{k['fit']['score']}/100 {k['fit']['verdict']}")
     return 0
 

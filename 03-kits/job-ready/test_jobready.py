@@ -82,7 +82,29 @@ def test_cli_saves_nothing_without_out():
         r = subprocess.run(cmd, cwd=d, capture_output=True, text=True, check=True)
         assert re.match(r"\d+/100 \w+", r.stdout) and not any(Path(d).iterdir())
         subprocess.run(cmd + ["--out", d + "/kit"], capture_output=True, check=True)
-        assert sorted(p.name for p in Path(d, "kit").iterdir()) == ["cv.md", "letter.md", "report.md"]
+        assert sorted(p.name for p in Path(d, "kit").iterdir()) == ["cv.md", "job-ready-kit.xlsx", "letter.md", "report.md"]
+
+
+def test_xlsx_package_for_google_sheets():
+    from openpyxl import load_workbook
+    bad = '=HYPERLINK("http://evil","x")'
+    hostile = POST["job-data-analyst"].replace("Junior Data Analyst", bad, 1)
+    for lang in ("en", "te"):
+        k = jr.kit(dict(PROFILE, name=bad), hostile, lang)
+        with tempfile.TemporaryDirectory() as d:
+            path = jr.to_xlsx(k, lang, Path(d) / "kit.xlsx")
+            wb = load_workbook(path)
+            assert wb.sheetnames == ["Fit", "CV", "Letter", "Questions", "Plan"]
+            fit, qs, pl = wb["Fit"], wb["Questions"], wb["Plan"]
+            assert fit["B3"].value == k["fit"]["score"]
+            cells = [c for ws in wb for row in ws.iter_rows() for c in row if isinstance(c.value, str)]
+            assert all(c.data_type != "f" for c in cells)  # pasted text never becomes a formula
+            assert any(c.value.startswith("=HYPERLINK") and c.data_type == "s" for c in cells)
+            assert qs.max_row == 21 and qs["D1"].value == jr.T[lang]["answer"]
+            assert pl.data_validations.dataValidation, "Done? column has a dropdown"
+            if lang == "te":
+                assert TELUGU.search(fit["A1"].value) and TELUGU.search(qs["D1"].value)
+            assert bad in "\n".join(str(c.value) for c in wb["CV"]["A"])
 
 
 if __name__ == "__main__":

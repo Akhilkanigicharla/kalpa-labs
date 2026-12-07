@@ -1712,5 +1712,20 @@
   "min_items": 3,
   "tries": 3,
   "vigil_notes": "Superseded: Claude wrote the cases itself in test_python_safety_rules (A428 part 6). No more work needed."
+ },
+ {
+  "id": "K265",
+  "world": "hq",
+  "priority": "P2",
+  "owner": "Research",
+  "status": "queued",
+  "created": "2026-12-07T08:00:00Z",
+  "context_chars": 6000,
+  "read": [
+   "00-hq/ROADMAP.md"
+  ],
+  "title": "A238 prep: Hugging Face free Space limits for self-hosted n8n (CPU, RAM, sleep, disk persistence)",
+  "details": "For A238 (move self-hosted n8n to a free Hugging Face Space with Postgres in Supabase): list in 5 rows the free CPU Basic Space limits that matter: vCPU, RAM, sleep after inactivity, whether disk survives a restart, and any rule on running n8n. Each row: the limit, the exact quote, the URL of the provider page it came from. Write \"unverified\" for anything without a quote. No sign-up steps.",
+  "min_items": 5
  }
 ]

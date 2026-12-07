@@ -31,12 +31,20 @@ def files() -> list[tuple[str, Path]]:
     return out + [(f"presets/{n}", PRESETS / n) for n in FINAL]
 
 
+def alltf_e8() -> dict:
+    """A440: the all-timeframes brain on E8 rules at 0.50%, rebuilt from its committed trade list (the A420 report json lives
+    in the git-ignored reports/ folder, so a fresh clone and CI never had it). Same function and trades as all_tf_brain.py."""
+    sys.path.insert(0, str(ROOT / "research"))
+    import all_tf_brain as A  # noqa: E402
+    import brain_v7 as B7  # noqa: E402
+    return B7.e8w(A._read(A.CSV), 0.50)
+
+
 def numbers() -> dict:
     """The one set of numbers (A431): written by final_numbers.py from the replayed trades and the final simulator."""
     n = json.loads((REPORTS / f"release-v{VERSION}-numbers.json").read_text())
-    a = json.loads((REPORTS / "all-timeframes-brain-2026-12-05.json").read_text())
     ml = json.loads((REPORTS / "ml-brain-v2-2026-12-06.json").read_text()); ex = json.loads((REPORTS / "exits-2026-12-06.json").read_text())
-    return dict(n, alltf=a["e8"]["all-timeframes brain"]["0.50%"], ml=ml["trials"]["T3 + regime model"]["money"]["f100k_050"], ml_sess=ml["session brain"]["f100k_050"],
+    return dict(n, alltf=alltf_e8(), ml=ml["trials"]["T3 + regime model"]["money"]["f100k_050"], ml_sess=ml["session brain"]["f100k_050"],
                 run=ex["rows"]["let the 12h buy run"])
 
 

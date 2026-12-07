@@ -66,7 +66,7 @@ The "customer" here is an audience unit. Hosting stays at ₹0 until a domain is
 | Netlify (new accounts since 4 Sep 2025) | 300 credits/mo (about 15 GB, or ~20 production deploys); **site pauses** when used up | A traffic spike could take the site offline, so keep Netlify for BotBhai only |
 | GitHub Actions (public repo) | Free minutes | Bot cron every 30 minutes is fine |
 | Newsletter: Kit free / beehiiv Launch | 10,000 / 2,500 subscribers (beehiiv free has no ad network) | Start on **Kit free** for headroom |
-| EarnKaro | ₹10 minimum withdrawal, bank payout in 5–6 working days (earnkaro.com blog, checked 2 Nov 2026) | Never a limit |
+| EarnKaro | ₹10 minimum withdrawal, bank (NEFT) payout in 4–5 working days, paid three times a week (earnkaro.com/blog/best-daily-withdrawal-earning-apps + lilachbullock.com/how-does-earnkaro-work, checked 7 Dec 2026) | Never a limit |
 | Amazon Associates IN | ₹2,500 payout threshold; **3 qualifying sales in the first 180 days or the account closes**; Creators API needs **10 sales in the last 30 days** | This is why Amazon waits (see 4) |
 | AdSense | Pays in USD: $10 triggers PIN verification by post, $100 triggers payment; identity check now at $0 (support.google.com/adsense/answer/1709871, checked 2 Nov 2026) | Month 6 or later |
 

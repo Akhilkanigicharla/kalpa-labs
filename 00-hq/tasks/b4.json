@@ -404,5 +404,20 @@
   "created": "2026-12-06T07:30:00Z",
   "output": "00-hq/knowledge/K245.md",
   "updated": "2026-12-06T07:25:40Z"
+ },
+ {
+  "id": "K266",
+  "world": "b4",
+  "priority": "P2",
+  "owner": "Research",
+  "status": "queued",
+  "created": "2026-12-07T08:00:00Z",
+  "context_chars": 6000,
+  "read": [
+   "00-hq/ROADMAP.md"
+  ],
+  "title": "A232 prep: which free static hosts let a site set its own security headers",
+  "details": "For A232 (Tab Lifeboat site needs real frame-ancestors, X-Content-Type-Options, Permissions-Policy headers): for Netlify, Cloudflare Pages, GitHub Pages and Vercel free plans, say in one row each whether custom response headers can be set (file name, e.g. _headers or netlify.toml) and quote the provider docs URL. Write \"unverified\" when no quote is found.",
+  "min_items": 4
  }
 ]

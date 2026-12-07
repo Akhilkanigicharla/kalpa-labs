@@ -10,5 +10,7 @@ quantstats==0.0.86 # Apache-2.0, tear-sheets (ADOPT)
 pytest==9.1.1
 numba==0.68.1      # BSD-2, speeds up the order-by-order simulators (research/ea_order.py, live_gates.py); tests import it
 scikit-learn==1.9.1 # BSD-3, walk-forward models in research/quant_brain*.py
+lightgbm==4.7.0    # MIT, gradient-boosted models in research/ml_brain_v2.py, ml_meta.py (A426/A429); tests import it
+xgboost==3.4.1     # Apache-2.0, the ensemble member in research/ml_brain_v2.py (A426); tests import it
 # NOT listed on purpose: backtesting.py (AGPL-3.0) and vectorbt (Commons Clause).
 # They were only installed in a throwaway venv for the bake-off; never import them in src/.

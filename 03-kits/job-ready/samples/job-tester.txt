@@ -1,0 +1,17 @@
+Manual Tester (Selenium nice‑to‑have) at Sample Quality Labs (sample post, made up for testing)  
+Location: Pune, Maharashtra  
+Experience: 0‑2 years  
+
+**Requirements:**  
+- Understanding of software testing life‑cycle  
+- Ability to write test cases & bug reports  
+- Basic knowledge of HTML/CSS/JavaScript  
+- Familiarity with Windows/Linux environments  
+- Attention to detail  
+
+**Nice to have:**  
+- Selenium WebDriver basics  
+- Exposure to JIRA or similar bug tracker  
+- Knowledge of API testing tools (Postman)  
+- Basic scripting (Python/JavaScript)  
+- ISTQB foundation knowledge

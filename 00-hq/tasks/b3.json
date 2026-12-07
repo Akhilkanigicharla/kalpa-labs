@@ -465,9 +465,9 @@
  },
  {
   "world": "b3",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-07T04:30:00Z",
-  "updated": "2026-12-07T06:40:30Z",
+  "updated": "2026-12-07T10:20:00Z",
   "tries": 1,
   "id": "K262",
   "priority": "P2",
@@ -501,9 +501,9 @@
  },
  {
   "world": "b3",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-07T07:00:00Z",
-  "updated": "2026-12-07T07:10:18Z",
+  "updated": "2026-12-07T10:20:00Z",
   "tries": 1,
   "id": "K264",
   "priority": "P2",
@@ -516,5 +516,42 @@
   "context_chars": 30000,
   "min_items": 8,
   "output": "00-hq/knowledge/K264.md"
+ },
+ {
+  "world": "b3",
+  "status": "todo",
+  "created": "2026-12-07T10:20:00Z",
+  "updated": "2026-12-07T10:20:00Z",
+  "tries": 0,
+  "priority": "P2",
+  "id": "K267",
+  "owner": "Vigil",
+  "title": "A140 check: Telugu phone steps in the Job-Ready Kit README + the new 'Tip' label",
+  "details": "Read 03-kits/job-ready/README.md (section 'Open the kit on a phone') and the T['te'] dict in 03-kits/job-ready/jobready.py (key 'tip' = సూచన). For each of the 5 Telugu steps and the closing line: does it read naturally for a Telangana/AP graduate and say the same as the English? Give a better line where not. Say if సూచన is right for 'Tip' (a hint for answering an interview question). No new facts about Google apps.",
+  "read": [
+   "03-kits/job-ready/README.md",
+   "03-kits/job-ready/jobready.py"
+  ],
+  "context_chars": 30000,
+  "min_items": 6,
+  "output": "00-hq/knowledge/K267.md"
+ },
+ {
+  "world": "b3",
+  "status": "todo",
+  "created": "2026-12-07T10:20:00Z",
+  "updated": "2026-12-07T10:20:00Z",
+  "tries": 0,
+  "priority": "P2",
+  "id": "K268",
+  "owner": "Echo",
+  "title": "A140 next: 20 more skill spellings from Indian fresher job posts (B.Com, BBA, ITI, diploma roles)",
+  "details": "Read the SKILLS dict in 03-kits/job-ready/jobready.py. List 20 skills that Indian fresher posts for non-IT roles often ask for and that are NOT in the dict (for example field sales, data entry, typing speed, Busy accounting, SAP basics, AutoCAD is already there). For each: canonical name, 2-4 lower-case spellings seen in posts, and the kind of role. One table row per skill. Do not invent tools; plain common names only.",
+  "read": [
+   "03-kits/job-ready/jobready.py"
+  ],
+  "context_chars": 30000,
+  "min_items": 20,
+  "output": "00-hq/knowledge/K268.md"
  }
 ]

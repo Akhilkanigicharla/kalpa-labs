@@ -29,6 +29,7 @@ SKILLS = {
     "MS Office": ["ms office", "microsoft office", "ms word", "powerpoint"], "AutoCAD": ["autocad"],
     "Sales": ["sales", "selling"], "Customer service": ["customer service", "customer support", "customer handling"],
     "English": ["english"], "Telugu": ["telugu"], "Hindi": ["hindi"],
+    "CRM": ["crm", "zoho crm", "hubspot", "salesforce"], "JIRA": ["jira"], "API testing": ["api testing", "postman"],
 }
 SOFT = {
     "Communication": ["communication"], "Teamwork": ["teamwork", "team player", "team work"],
@@ -44,6 +45,8 @@ FRESHER = re.compile(r"\b(fresher|freshers|entry[- ]level|0\s*-\s*1\s*(?:years?|
 def clean(text):
     """Pasted text may be HTML, emoji or huge: strip tags, unescape, cap length."""
     text = str(text or "")[:MAX_JOB]
+    text = re.sub(r"[\u2010-\u2015\u2212]", "-", text)  # free models and Word paste odd dashes and spaces
+    text = re.sub(r"[\u00a0\u2000-\u200a\u202f\u205f\u3000]", " ", text)
     text = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", text, flags=re.I | re.S)
     text = re.sub(r"<(br|/p|/li|/h\d|/div|li)\b[^>]*>", "\n", text, flags=re.I)
     return html.unescape(re.sub(r"<[^>]+>", " ", text))
@@ -87,7 +90,8 @@ def parse_job(text):
 
 def _norm(profile):
     p = dict(profile or {})
-    p["skills"] = _find(SKILLS, " ; ".join(map(str, p.get("skills", []))))
+    as_list = lambda v: [v] if isinstance(v, str) else list(v or [])
+    p["skills"] = _find(SKILLS, " ; ".join(map(str, as_list(p.get("skills")) + as_list(p.get("languages")))))
     p["soft_skills"] = _find(SOFT, " ; ".join(map(str, p.get("soft_skills", []))))
     p["experience_years"] = max(0, float(p.get("experience_years") or 0))
     return p
@@ -125,7 +129,7 @@ def fit(profile, job):
 
 T = {
  "en": {"fit": "Job fit", "score": "Score", "verdict": "Verdict", "skills": "Skills", "experience": "Experience",
-        "behaviour": "Soft skills", "answer": "My answer", "done": "Done?", "step": "Step", "career": "Career match", "matched": "You have", "missing": "Gaps",
+        "behaviour": "Soft skills", "answer": "My answer", "tip": "Tip", "done": "Done?", "step": "Step", "career": "Career match", "matched": "You have", "missing": "Gaps",
         "loc_bad": "Location does not match and you have not said you will relocate. Check before applying.",
         "strong": "Strong fit: apply, tailor everything", "good": "Good fit: apply, cover the gaps in your letter",
         "moderate": "Moderate fit: think it over first", "weak": "Weak fit: skip unless you have a reason",
@@ -138,7 +142,7 @@ T = {
         "apply": "Apply to 5 similar jobs with this kit; note each reply in your tracker.",
         "note": "Your details stay on your phone or computer. Kalpa does not keep your CV."},
  "te": {"fit": "ఉద్యోగానికి సరిపోవడం", "score": "స్కోరు", "verdict": "ఫలితం", "skills": "నైపుణ్యాలు",
-        "experience": "అనుభవం", "behaviour": "మాట్లాడే, కలిసి పనిచేసే నైపుణ్యాలు", "answer": "నా జవాబు", "done": "అయిందా?", "step": "చేయాల్సిన పని", "career": "మీ లక్ష్యానికి సరిపోవడం",
+        "experience": "అనుభవం", "behaviour": "మాట్లాడే, కలిసి పనిచేసే నైపుణ్యాలు", "answer": "నా సమాధానం", "tip": "సూచన", "done": "పూర్తయిందా?", "step": "చేయాల్సిన పని", "career": "మీ లక్ష్యానికి సరిపోవడం",
         "matched": "మీ దగ్గర ఉన్నవి", "missing": "నేర్చుకోవాల్సినవి",
         "loc_bad": "ఉద్యోగం ఉన్న ఊరు మీ ఊరు కాదు, మీరు వేరే ఊరికి వెళ్తానని చెప్పలేదు. అప్లై చేసే ముందు ఆలోచించండి.",
         "strong": "బాగా సరిపోతుంది: తప్పకుండా అప్లై చేయండి", "good": "సరిపోతుంది: అప్లై చేయండి, లోటుపాట్లను కవర్ లెటర్‌లో చెప్పండి",
@@ -188,7 +192,7 @@ def questions(job, result):
 def cv(profile, job, result):
     p = dict(profile or {})
     # matched skills first, then the rest exactly as the user wrote them (skills we do not know stay on the CV)
-    order = result["matched"] + [str(s) for s in p.get("skills", []) if not set(_find(SKILLS, str(s))) & set(result["matched"])]
+    order = result["matched"] + [str(s) for s in (p.get("skills") or []) if not set(_find(SKILLS, str(s))) & set(result["matched"])]
     want = set(job["must"] + job["nice"])
     projects = sorted(p.get("projects", []), key=lambda pr: -len(set(_find(SKILLS, " ".join(map(str, pr.get("skills", []))))) & want))
     out = [f"# {p.get('name', 'Your Name')}", " · ".join(str(x) for x in [p.get("city"), p.get("email"), p.get("phone")] if x), "",
@@ -273,7 +277,7 @@ def to_xlsx(k, lang, path):
     sheet("Fit", fit, (28, 70))
     sheet("CV", [[l] for l in k["cv"].splitlines()], (100,), header=False)
     sheet("Letter", [[l] for l in k["letter"].splitlines()], (100,), header=False)
-    qs = sheet("Questions", [["#", t["qs"], "Tip", t["answer"]]] + [[i, q, tip, ""] for i, (q, tip) in enumerate(questions(k["job"], r), 1)], (5, 50, 45, 60))
+    qs = sheet("Questions", [["#", t["qs"], t["tip"], t["answer"]]] + [[i, q, tip, ""] for i, (q, tip) in enumerate(questions(k["job"], r), 1)], (5, 50, 45, 60))
     for row in qs.iter_rows(min_row=2, min_col=4, max_col=4):
         row[0].fill = inp
     steps = [[f"{t['week']} {i}", x, ""] for i, w in enumerate(plan(r, lang), 1) for x in w]

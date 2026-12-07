@@ -1718,7 +1718,7 @@
   "world": "hq",
   "priority": "P2",
   "owner": "Research",
-  "status": "queued",
+  "status": "todo",
   "created": "2026-12-07T08:00:00Z",
   "context_chars": 6000,
   "read": [

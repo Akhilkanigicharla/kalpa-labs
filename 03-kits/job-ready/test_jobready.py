@@ -107,6 +107,36 @@ def test_xlsx_package_for_google_sheets():
             assert bad in "\n".join(str(c.value) for c in wb["CV"]["A"])
 
 
+def test_k262_samples_unicode_languages_and_location():
+    """3 more posts as a free model wrote them (K262): non-breaking hyphens/spaces, markdown bold, ranges."""
+    post = {n: (HERE / f"samples/{n}.txt").read_text(encoding="utf-8") for n in ("job-support", "job-tester", "job-sales")}
+    assert "\u2011" in post["job-support"] and "\u202f" in post["job-support"]  # the odd characters are really there
+    jobs = {n: jr.parse_job(t) for n, t in post.items()}
+    assert all(j["years"] == 0 for j in jobs.values()), "0-2 years (any dash) means freshers can apply"
+    assert "\u202f" not in jobs["job-support"]["title"]
+    assert {"MS Office", "Telugu", "Hindi"} <= set(jobs["job-support"]["must"])
+    assert "CRM" in jobs["job-support"]["nice"] and "CRM" in jobs["job-sales"]["nice"]
+    assert {"API testing", "JIRA", "Selenium"} <= set(jobs["job-tester"]["nice"])
+    k = {n: jr.kit(PROFILE, t) for n, t in post.items()}
+    sup = k["job-support"]["fit"]
+    assert not {"Telugu", "Hindi"} & set(sup["missing"]), "languages the student speaks are not gaps"
+    one = jr.kit(dict(PROFILE, languages="Telugu", skills=None), post["job-support"])["fit"]  # a string, not a list
+    assert "Telugu" not in one["missing"] and "Hindi" in one["missing"]
+    assert sup["location_ok"] and not k["job-tester"]["fit"]["location_ok"] and not k["job-sales"]["fit"]["location_ok"]
+    da = jr.kit(PROFILE, POST["job-data-analyst"])["fit"]["score"]
+    assert all(da > x["fit"]["score"] for x in k.values())
+
+
+def test_sheet_labels_read_naturally_in_telugu():
+    """K264 review: everyday Telugu for the answer/done columns; no English header left in the TE sheet."""
+    assert jr.T["te"]["answer"] == "నా సమాధానం" and jr.T["te"]["done"] == "పూర్తయిందా?"
+    from openpyxl import load_workbook
+    k = jr.kit(PROFILE, POST["job-data-analyst"], "te")
+    with tempfile.TemporaryDirectory() as d:
+        qs = load_workbook(jr.to_xlsx(k, "te", Path(d) / "kit.xlsx"))["Questions"]
+        assert all(TELUGU.search(str(c.value)) for c in qs[1][1:]), [c.value for c in qs[1]]
+
+
 if __name__ == "__main__":
     fails = 0
     for n, f in list(globals().items()):

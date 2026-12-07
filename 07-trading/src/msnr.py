@@ -323,7 +323,7 @@ def passing(report_dir: Path) -> dict[str, dict]:
     reps = sorted(report_dir.glob("msnr-*.json"))
     if not reps:
         return {}
-    res = json.loads(reps[-1].read_text())
+    res = json.loads(reps[-1].read_text(encoding="utf-8"))
     return {s: r["config"] for s, r in res.items() if r.get("verdict") == "PASS" and s in SETUPS}
 
 
@@ -337,7 +337,7 @@ def paper(out: Path, *, report_dir: Path = Path("reports"), flags: Path | None =
     frames = frames if frames is not None else _load()[0]
     last = max(f.index[-1] for f in frames.values())
     today = pd.Timestamp(today) if today else last
-    state = json.loads(st_path.read_text()) if st_path.exists() else {"start": str(today.date()), "kill": None}
+    state = json.loads(st_path.read_text(encoding="utf-8")) if st_path.exists() else {"start": str(today.date()), "kill": None}
     if flags is not None and (flags / "KILL").exists() and not state.get("kill"):
         state["kill"] = str(today.date())
     start, kill = pd.Timestamp(state["start"]), (pd.Timestamp(state["kill"]) if state.get("kill") else None)
@@ -367,7 +367,7 @@ def paper(out: Path, *, report_dir: Path = Path("reports"), flags: Path | None =
                                     "buy_at": round(z.top, 2), "stop": round(z.stop, 2)})
     led = pd.DataFrame(rows)
     led.to_csv(out / "ledger.csv", index=False)
-    st_path.write_text(json.dumps(state, indent=1))
+    st_path.write_text(json.dumps(state, indent=1), encoding="utf-8")
     closed = led[~led.open] if len(led) else led
     lines = [f"MSNR paper bot {today.date()} (started {state['start']}; setups: {', '.join(setups) or 'none passed'})"
              + (f"; KILL since {state['kill']}" if state.get("kill") else ""),
@@ -378,7 +378,7 @@ def paper(out: Path, *, report_dir: Path = Path("reports"), flags: Path | None =
     lines += [f"  {w['market']} {w['setup']}: buy at {w['buy_at']}, stop {w['stop']} (zone from {w['known']})"
               for w in sorted(waiting, key=lambda w: (order[w['setup']], w['known']), reverse=False)[:8]]
     msg = "\n".join(lines)
-    (out / "latest.txt").write_text(msg + "\n")
+    (out / "latest.txt").write_text(msg + "\n", encoding="utf-8")
     return msg
 
 
@@ -402,8 +402,8 @@ def main(argv: list[str] | None = None) -> int:
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     src = f"Yahoo daily, {a.start} to {last}, 5 NSE ETFs; rows dropped as bad data: {', '.join(fixes) or 'none'}"
-    (out / f"msnr-{last}.md").write_text(report_md(res, src))
-    (out / f"msnr-{last}.json").write_text(json.dumps(res, indent=1, default=str))
+    (out / f"msnr-{last}.md").write_text(report_md(res, src), encoding="utf-8")
+    (out / f"msnr-{last}.json").write_text(json.dumps(res, indent=1, default=str), encoding="utf-8")
     print(report_md(res, f"Yahoo daily, {a.start} to {last}"))
     return 0
 

@@ -325,7 +325,7 @@ IXS = ("N50", "N100", "N200")
 
 def load_monthly(ix: str = "N100") -> dict[date, set[str]]:
     """{month_end: member ids} from the committed file (no network)."""
-    with open(OUT / f"{ix.lower()}_monthly.csv") as f:
+    with open(OUT / f"{ix.lower()}_monthly.csv", encoding="utf-8") as f:
         return {date.fromisoformat(r["month_end"]): set(r["members"].split()) for r in csv.DictReader(f)}
 
 
@@ -361,19 +361,19 @@ def build(asof: date | None = None) -> dict:
 
 def write(res: dict) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    with open(OUT / "events.csv", "w", newline="") as f:
+    with open(OUT / "events.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["effective", "index", "action", "company", "symbol_printed", "id", "source"])
         for e in sorted(res["events"], key=lambda e: (e.eff, e.index, e.action, e.name)):
             w.writerow([e.eff, e.index, e.action, e.name, e.symbol, res["rid"](e), SITE + e.source])
     for ix in IXS:
         mem, notes = res[ix]
-        with open(OUT / f"{ix.lower()}_monthly.csv", "w", newline="") as f:
+        with open(OUT / f"{ix.lower()}_monthly.csv", "w", newline="", encoding="utf-8") as f:
             w = csv.writer(f)
             w.writerow(["month_end", "count", "members"])
             for m in sorted(mem):
                 w.writerow([m, len(mem[m]), " ".join(sorted(mem[m]))])
-        (OUT / f"{ix.lower()}_anomalies.txt").write_text("\n".join(notes) + ("\n" if notes else ""))
+        (OUT / f"{ix.lower()}_anomalies.txt").write_text("\n".join(notes) + ("\n" if notes else ""), encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -11,6 +11,8 @@ Machine rows come from `python3 00-hq/tools/eng_check.py finops --md`; the rest 
 | Timeouts (every HTTP call has timeout=) | PASS |  |
 | Pagination + Limits (every list read has limit=) | PASS | no unbounded list reads |
 | Authentication: login safety (tokens, JWT, roles, OTP, default passwords, account-exists replies) | PASS | no token in localStorage, JWTs verified, no default passwords |
+| Injection (PATH-TRAVERSAL, TLS-OFF, SQL-STRING, CMD-INJECTION) | PASS | no request-built file path, TLS check left on, no string-built SQL or shell command |
+| Python safety (UNSAFE-LOAD, TEXT-ENCODING, NAIVE-DATETIME) | PASS | no pickle/yaml/torch load of outside data, text files opened with encoding=, time zones on every now() |
 | Database rules (RLS on every table, security_invoker views, DEFINER functions pin search_path) | PASS | 6 SQL file(s) checked |
 
 ## All 113 items (fill: done / not relevant + why / missing + roadmap id)

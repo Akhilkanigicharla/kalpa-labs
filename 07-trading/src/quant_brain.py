@@ -387,7 +387,7 @@ def paper(out: Path) -> str:
     state = {"date": str(today), "run_ist": datetime.now(IST).strftime("%Y-%m-%d %H:%M"), "paper_only": True,
              "funded": {k: round(float(v), 3) for k, v in w.items()}, "trades": int(len(md)),
              "net_rs": round(net, 2), "charges_rs": round(float(md.charges.sum()), 2) if not md.empty else 0.0}
-    (out / "state.json").write_text(json.dumps(state, indent=1))
+    (out / "state.json").write_text(json.dumps(state, indent=1), encoding="utf-8")
     log = out / "log.csv"
     row = pd.DataFrame([{k: state[k] for k in ("date", "trades", "net_rs", "charges_rs")}
                         | {"funded_agents": len(w)}])

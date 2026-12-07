@@ -27,7 +27,7 @@ What it checks (per world, where it applies):
                     default passwords, 'account not found' replies (A267, from the retired quality/eng_audit.py)
 Items that need a person or a running system (load test, pen test, backups...) stay in the md file as "manual".
 """
-import pathlib, re, sys
+import ast, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 WORLDS = {
@@ -292,6 +292,64 @@ def inj_row(browser, server, rules=INJ):
     return ("Injection (PATH-TRAVERSAL, TLS-OFF, SQL-STRING, CMD-INJECTION)", "FAIL" if hits else "PASS", note)
 
 
+def _dotted(node):
+    if isinstance(node, ast.Name):
+        return node.id
+    if isinstance(node, ast.Attribute):
+        return _dotted(node.value) + "." + node.attr
+    return ""
+
+
+def _kw(call, name):
+    return next((k for k in call.keywords if k.arg == name), None)
+
+
+def py_safety_hits(path):
+    """(rule, line) for A428 rules 18-20 in one Python file, one per call (AST, so multi-line calls count once)."""
+    src = path.read_text(encoding="utf-8", errors="ignore")
+    try:
+        tree = ast.parse(src)
+    except (SyntaxError, ValueError):
+        return []
+    lines, out = src.splitlines(), []
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call):
+            continue
+        name = _dotted(node.func)
+        tail = name.rsplit(".", 1)[-1]
+        rule = None
+        if name in ("pickle.load", "pickle.loads", "marshal.load", "marshal.loads", "dill.load", "dill.loads", "joblib.load",
+                    "pd.read_pickle", "pandas.read_pickle"):
+            rule = "UNSAFE-LOAD"
+        elif name == "yaml.load" and not (_kw(node, "Loader") and "Safe" in _dotted(_kw(node, "Loader").value)):
+            rule = "UNSAFE-LOAD"
+        elif name == "torch.load" and not (_kw(node, "weights_only") and getattr(_kw(node, "weights_only").value, "value", 0) is True):
+            rule = "UNSAFE-LOAD"
+        elif tail in ("now", "utcnow") and name.split(".")[-2:-1] in (["datetime"], ["dt"]) and (
+                tail == "utcnow" or (not node.args and not _kw(node, "tz"))):
+            rule = "NAIVE-DATETIME"
+        elif name == "open" or (tail == "open" and isinstance(node.func, ast.Attribute) and isinstance(node.func.value, (ast.BinOp, ast.Call))) \
+                or (tail in ("read_text", "write_text") and isinstance(node.func, ast.Attribute)):
+            pos = 1 if name == "open" else 0
+            mode = node.args[pos] if tail == "open" and len(node.args) > pos else (_kw(node, "mode").value if _kw(node, "mode") else None)
+            binary = isinstance(mode, ast.Constant) and isinstance(mode.value, str) and "b" in mode.value
+            given = _kw(node, "encoding") or (tail == "read_text" and node.args) or (tail == "write_text" and len(node.args) > 1)
+            if not binary and not given:
+                rule = "TEXT-ENCODING"
+        if rule and not WAIVE.search(lines[node.lineno - 1] if node.lineno <= len(lines) else ""):
+            out.append((rule, node.lineno))
+    return sorted(out, key=lambda h: h[1])
+
+
+def py_safety_row(paths):
+    """UNSAFE-LOAD fails; a missing encoding= or a naive datetime only warns (MEDIUM in eng_audit)."""
+    hits = [(p, r, n) for p in paths if not p.name.startswith("test_") for r, n in py_safety_hits(p)]
+    hard = [h for h in hits if h[1] == "UNSAFE-LOAD"]
+    note = "; ".join(f"{p.name}:{n} {r}" for p, r, n in (hard or hits)[:4]) or "no pickle/yaml/torch load of outside data, text files opened with encoding=, time zones on every now()"
+    return ("Python safety (UNSAFE-LOAD, TEXT-ENCODING, NAIVE-DATETIME)", "FAIL" if hard else ("WARN" if hits else "PASS"),
+            note + (f" (+{len(hits) - 4} more)" if len(hits) > 4 else ""))
+
+
 def files(folder, exts):
     base = ROOT / folder
     if not base.exists():
@@ -329,6 +387,7 @@ def run_py(name):
     add("Pagination + Limits (every list read has limit=)", not up, "; ".join(up[:4]) or "no unbounded list reads")
     res.append(login_row([], [p for p in py if p.suffix in (".py", ".js")]))
     res.append(inj_row([], [p for p in py if p.suffix == ".py"], INJ_PY))
+    res.append(py_safety_row([p for p in py if p.suffix == ".py"]))
     res += [r for r in [sql_row(files(SQL[name], {".sql"})) if name in SQL else None] if r]
     return res
 

@@ -223,3 +223,34 @@ if __name__ == "__main__":   # CI runs this file with plain python3 (quality.yml
         else:
             fn()
     print(f"eng_check tests: {len(tests)} passed")
+
+
+def test_python_safety_rules(tmp_path):   # A428 rules 18-20 (UNSAFE-LOAD, TEXT-ENCODING, NAIVE-DATETIME), AST per call
+    bad = tmp_path / "bad.py"
+    bad.write_text("import pickle, yaml, datetime\n"
+                   "m = pickle.load(open(p, 'rb'))\n"
+                   "c = yaml.load(f)\n"
+                   "s = (OUT / 'a.json').read_text()\n"
+                   "with open(\n    p, 'w', newline='') as f:\n    pass\n"
+                   "t = datetime.datetime.now()\n"
+                   "u = datetime.utcnow()\n", encoding="utf-8")
+    assert e.py_safety_hits(bad) == [("UNSAFE-LOAD", 2), ("UNSAFE-LOAD", 3), ("TEXT-ENCODING", 4),
+                                     ("TEXT-ENCODING", 5), ("NAIVE-DATETIME", 8), ("NAIVE-DATETIME", 9)], e.py_safety_hits(bad)
+    good = tmp_path / "ok.py"
+    good.write_text("import json, yaml, datetime\n"
+                    "m = json.loads(p.read_text(encoding='utf-8'))\n"
+                    "c = yaml.safe_load(f)\n"
+                    "d = yaml.load(f, Loader=yaml.SafeLoader)\n"
+                    "b = open(p, 'rb').read(); p.write_bytes(b); q = (OUT / 'x').read_bytes()\n"
+                    "with open(p, 'w', encoding='utf-8', newline='') as f:\n    pass\n"
+                    "t = datetime.datetime.now(datetime.timezone.utc); z = datetime.now(IST)\n"
+                    "w = pickle.load(f)  # eng-check: ok own cache file, written by this script\n", encoding="utf-8")
+    assert e.py_safety_hits(good) == [], e.py_safety_hits(good)
+    broken = tmp_path / "broken.py"
+    broken.write_text("def (:\n", encoding="utf-8")
+    assert e.py_safety_hits(broken) == []   # unparsable file: skipped, never a crash
+    row = e.py_safety_row([bad, good])
+    assert row[1] == "FAIL" and "UNSAFE-LOAD" in row[2]
+    enc = tmp_path / "enc.py"
+    enc.write_text("x = open('a.txt').read()\n", encoding="utf-8")
+    assert e.py_safety_row([enc])[1] == "WARN" and e.py_safety_row([good])[1] == "PASS"

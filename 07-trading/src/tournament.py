@@ -384,7 +384,7 @@ def paper(out: Path, flags: Path | None = None) -> str:
     prev_path = out / "state.json"
     prev = pd.Series(0.0, index=MARKETS)
     if prev_path.exists():
-        old = json.loads(prev_path.read_text()).get("positions_rs", {})
+        old = json.loads(prev_path.read_text(encoding="utf-8")).get("positions_rs", {})
         prev = pd.Series({m: old.get(m, 0) / CAPITAL for m in MARKETS})
     both = pd.DataFrame([prev, exposure], columns=MARKETS)
     exposure = banded(both).iloc[-1]                  # same Rs 500 no-trade band as the backtest
@@ -397,7 +397,7 @@ def paper(out: Path, flags: Path | None = None) -> str:
                         for a in AGENTS],
              "positions_rs": {m: round(float(exposure[m]) * CAPITAL) for m in MARKETS},
              "cash_rs": round(CAPITAL * (1 - float(exposure.sum())))}
-    (out / "state.json").write_text(json.dumps(state, indent=1))
+    (out / "state.json").write_text(json.dumps(state, indent=1), encoding="utf-8")
     log = out / "log.csv"
     row = pd.DataFrame([{"date": state["date"], **{f"{m}_rs": v for m, v in state["positions_rs"].items()},
                          "cash_rs": state["cash_rs"], "funded_agents": int((w > 0).sum()), "kill": kill}])

@@ -12,7 +12,7 @@ import argparse
 import json
 import math
 import os
-from datetime import date, datetime
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import pandas as pd
@@ -23,6 +23,7 @@ from .risk import LIMITS, RiskBook
 from .strategies import weights
 
 STATE = HERE / "research" / "bot-state.json"
+IST = timezone(timedelta(hours=5, minutes=30))   # NSE dates, not the runner's UTC clock
 MIN_BARS = 260   # one trading year: enough for 200-day filters and 252-day momentum
 
 
@@ -50,7 +51,7 @@ def targets_for(bars: dict[str, pd.DataFrame], strategy: str, pot: float, held: 
 
 def load_state(path: Path) -> dict:
     try:
-        return json.loads(Path(path).read_text())
+        return json.loads(Path(path).read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {}
 
@@ -59,7 +60,7 @@ def save_state(path: Path, g: Guard, broker: DryRunBroker | None) -> None:
     s = {"pot": g.book.pot, "marks": {d.isoformat(): v for d, v in sorted(g.book.marks.items())[-120:]}}
     if broker is not None and broker.name == "dry-run":
         s["dry"] = {"cash": broker.cash_inr, "held": broker.held}
-    Path(path).write_text(json.dumps(s, indent=1))
+    Path(path).write_text(json.dumps(s, indent=1), encoding="utf-8")
 
 
 def run(strategy: str, trial: str, symbols: list[str], *, bars: dict[str, pd.DataFrame] | None = None,
@@ -67,7 +68,7 @@ def run(strategy: str, trial: str, symbols: list[str], *, bars: dict[str, pd.Dat
     env = dict(os.environ) if env is None else env
     if bars is None:
         from .data import get_daily
-        start = (datetime.now().date().replace(day=1) - pd.Timedelta(days=3 * 365)).isoformat()
+        start = (datetime.now(IST).date().replace(day=1) - pd.Timedelta(days=3 * 365)).isoformat()
         bars = {s: get_daily(s, start=start, refresh=True, strict=False) for s in symbols}
     st = load_state(state_path)
     cap = float(env.get("KL_LIVE_CAPITAL", "5000"))
@@ -83,7 +84,7 @@ def run(strategy: str, trial: str, symbols: list[str], *, bars: dict[str, pd.Dat
         bars = {s: df for s, df in bars.items() if s not in short}
     held = {s: q for s, q in broker.positions().items() if s in symbols}
     tg, _ = targets_for(bars, strategy, book.pot, held, book.limits, **params)
-    g.run_once(tg, today or datetime.now().date())
+    g.run_once(tg, today or datetime.now(IST).date())
     save_state(state_path, g, broker if isinstance(broker, DryRunBroker) else None)
     return g
 

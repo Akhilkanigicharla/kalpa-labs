@@ -83,7 +83,7 @@ def trial_passed(trial_id: str, path: Path = TRIALS) -> bool:
     """True only if the gate recorded verdict 'pass' for this trial."""
     if not trial_id or not Path(path).exists():
         return False
-    with open(path, newline="") as f:
+    with open(path, newline="", encoding="utf-8") as f:
         return any(r.get("trial_id") == trial_id and str(r.get("verdict", "")).strip().lower() == "pass"
                    for r in csv.DictReader(f))
 

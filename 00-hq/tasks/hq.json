@@ -1711,6 +1711,6 @@
   "details": "For each of 3 rules write: one plain-English risk line, 2 BAD and 2 GOOD Python snippets (max 6 lines each: pickle.load / yaml.load without SafeLoader / torch.load without weights_only on files from outside; open() for text with no encoding=; datetime.now() / utcnow() with no tz), and the OWASP, CWE or Python-docs URL, marked VERIFIED/UNVERIFIED.",
   "min_items": 3,
   "tries": 3,
-  "vigil_notes": "FIX: incomplete, 0 of 3 required items. Write all 3, numbered 1 to 3."
+  "vigil_notes": "Superseded: Claude wrote the cases itself in test_python_safety_rules (A428 part 6). No more work needed."
  }
 ]

@@ -1,0 +1,76 @@
+# A179: Nuclei (MIT, projectdiscovery/nuclei v3.11.1) security scan of OUR OWN sites only.
+# Manual run, and before each Depth tick (A87-A94). Targets come only from 00-hq/audit/nuclei/allow-list.json.
+# Gentle: rate limit 10/s, no intrusive/dos/fuzz/bruteforce templates, no out-of-band (interactsh) calls.
+# Report -> 00-hq/audit/nuclei/<site>-<date>.md; medium+ findings fail the run (after the report is saved).
+name: nuclei
+on:
+  workflow_dispatch:
+    inputs:
+      site:
+        description: "allow-listed site name (hq-site, hq-netlify, tab-lifeboat-site) or a URL under one"
+        required: true
+        default: hq-site
+permissions:
+  contents: write
+concurrency:
+  group: nuclei
+  cancel-in-progress: false
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NUCLEI_VERSION: "3.11.1"
+      NUCLEI_SHA256: "ea63d4ae232808cd7c6bc00d0142428e231fab59dae01042246097d195835ab6"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 00-hq/tools/test_nuclei_scan.py
+      - name: Check the target is ours
+        id: t
+        env:
+          SITE: ${{ github.event.inputs.site }}
+        run: |
+          url=$(python3 00-hq/tools/nuclei_scan.py target "$SITE") || { echo "Refused: not on the Kalpa allow-list"; exit 2; }
+          name=$(printf '%s' "$SITE" | tr -c 'a-zA-Z0-9-' '-' | cut -c1-40)
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+      - name: Install Nuclei (pinned + checksum)
+        run: |
+          curl -sSfL -o nuclei.zip "https://github.com/projectdiscovery/nuclei/releases/download/v${NUCLEI_VERSION}/nuclei_${NUCLEI_VERSION}_linux_amd64.zip"
+          echo "${NUCLEI_SHA256}  nuclei.zip" | sha256sum -c -
+          unzip -oq nuclei.zip nuclei && ./nuclei -version
+      - name: Scan
+        env:
+          URL: ${{ steps.t.outputs.url }}
+        run: |
+          ./nuclei -u "$URL" -jsonl -o out.jsonl -silent -no-color \
+            -severity low,medium,high,critical \
+            -etags intrusive,dos,fuzz,bruteforce -ni \
+            -rl 10 -c 5 -timeout 10 -retries 1
+          # a clean run with no findings may write no file; a crashed run leaves none, so the report fails it
+          [ -f out.jsonl ] || touch out.jsonl
+      - name: Report
+        id: r
+        env:
+          URL: ${{ steps.t.outputs.url }}
+          NAME: ${{ steps.t.outputs.name }}
+        run: |
+          set +e
+          f="00-hq/audit/nuclei/${NAME}-$(date -u +%F).md"
+          python3 00-hq/tools/nuclei_scan.py report out.jsonl "$NAME" "$URL" "$f"
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          echo "file=$f" >> "$GITHUB_OUTPUT"
+      - name: Commit report
+        run: |
+          git config user.name "Akhilkanigicharla"
+          git config user.email "84580207+Akhilkanigicharla@users.noreply.github.com"
+          git add "${{ steps.r.outputs.file }}"
+          git diff --cached --quiet && exit 0
+          git commit -q -m "nuclei: ${{ steps.t.outputs.name }} report $(date -u +%F) [skip ci]"
+          for _ in 1 2 3 4 5; do git pull --rebase -q && git push -q && exit 0; sleep $((RANDOM % 10 + 3)); done; exit 1
+      - name: Fail on medium or higher
+        if: steps.r.outputs.code != '0'
+        run: exit 1

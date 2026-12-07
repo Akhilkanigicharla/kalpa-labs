@@ -1,0 +1,91 @@
+"""Tests for A179 nuclei_scan.py (run: python3 00-hq/tools/test_nuclei_scan.py)."""
+import json, os, sys, tempfile, unittest
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import nuclei_scan as n
+
+ALLOW = {"hq-site": "https://kalpalabs.dpdns.org/",
+         "tab-lifeboat-site": "https://akhilkanigicharla.github.io/kalpa-labs/"}
+
+
+def line(sev, tid="x", at="https://kalpalabs.dpdns.org/", name="Thing"):
+    return json.dumps({"template-id": tid, "info": {"name": name, "severity": sev}, "matched-at": at})
+
+
+class Target(unittest.TestCase):
+    def test_name_resolves(self):
+        self.assertEqual(n.target("hq-site", ALLOW), "https://kalpalabs.dpdns.org/")
+
+    def test_url_inside_allowed_prefix(self):
+        self.assertEqual(n.target("https://kalpalabs.dpdns.org/kits/", ALLOW), "https://kalpalabs.dpdns.org/kits/")
+        self.assertEqual(n.target("https://akhilkanigicharla.github.io/kalpa-labs/x", ALLOW),
+                         "https://akhilkanigicharla.github.io/kalpa-labs/x")
+
+    def test_refuses_non_kalpa(self):
+        bad = ["https://example.com/", "https://google.com", "unknown-site",
+               "http://kalpalabs.dpdns.org/",                      # not https
+               "https://kalpalabs.dpdns.org.evil.com/",            # look-alike host
+               "https://evil.com/?u=https://kalpalabs.dpdns.org/", # Kalpa only in the query
+               "https://akhilkanigicharla.github.io/other-repo/",  # same host, other path
+               "https://akhilkanigicharla.github.io/kalpa-labs-x/",
+               "https://user@kalpalabs.dpdns.org/",                # userinfo
+               "https://kalpalabs.dpdns.org:8443/",                # other port
+               "https://kalpalabs.dpdns.org/../",
+               "https://1.1.1.1/", "", " ", "hq-site\nhttps://example.com", "https://kalpalabs.dpdns.org/ x"]
+        for t in bad:
+            with self.assertRaises(ValueError, msg=t):
+                n.target(t, ALLOW)
+
+    def test_real_allow_list_is_kalpa_only(self):
+        allow = n.load_allow()
+        self.assertIn("hq-site", allow)
+        for url in allow.values():
+            self.assertTrue(url.startswith("https://"), url)
+            host = url.split("/")[2]
+            self.assertTrue(host.endswith("kalpalabs.dpdns.org") or host == "kalpa-labs.netlify.app"
+                            or url.startswith("https://akhilkanigicharla.github.io/kalpa-labs/"), url)
+
+
+class Report(unittest.TestCase):
+    def run_report(self, text):
+        with tempfile.NamedTemporaryFile("w", suffix=".jsonl", delete=False, encoding="utf-8") as f:
+            f.write(text)
+        try:
+            return n.report(f.name, "hq-site", "https://kalpalabs.dpdns.org/", "2026-12-07")
+        finally:
+            os.unlink(f.name)
+
+    def test_empty_passes(self):
+        md, fail = self.run_report("")
+        self.assertFalse(fail)
+        self.assertIn("No findings", md)
+
+    def test_missing_file_fails(self):
+        md, fail = n.report("/nonexistent/x.jsonl", "hq-site", "u", "d")
+        self.assertTrue(fail)
+        self.assertIn("did not finish", md)
+
+    def test_low_and_info_pass(self):
+        md, fail = self.run_report(line("info") + "\n" + line("low", "hdr") + "\n")
+        self.assertFalse(fail)
+        self.assertIn("| low | hdr |", md)
+
+    def test_medium_or_more_fails(self):
+        for sev in ("medium", "high", "critical", "HIGH"):
+            md, fail = self.run_report(line("info") + "\n" + line(sev) + "\n")
+            self.assertTrue(fail, sev)
+            self.assertIn("FAIL", md)
+
+    def test_hostile_text_is_escaped_and_bad_lines_counted(self):
+        md, fail = self.run_report(line("low", "a|b", name="<script>x</script>|`") + "\nnot json\n{}\n")
+        self.assertIn("a\\|b", md)
+        self.assertNotIn("<script>", md)
+        self.assertIn("2 unreadable", md)
+        self.assertFalse(fail)
+
+    def test_sorted_worst_first(self):
+        md, _ = self.run_report(line("low", "l") + "\n" + line("critical", "c") + "\n")
+        self.assertLess(md.index("| critical |"), md.index("| low |"))
+
+
+if __name__ == "__main__":
+    unittest.main()

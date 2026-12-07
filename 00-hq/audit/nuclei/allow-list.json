@@ -1,0 +1,8 @@
+{
+  "_note": "A179: the ONLY targets the Nuclei workflow may scan. Our own sites only (LINKS.md). A URL is allowed only if it is on one of these hosts and under the listed path.",
+  "sites": {
+    "hq-site": "https://kalpalabs.dpdns.org/",
+    "hq-netlify": "https://kalpa-labs.netlify.app/",
+    "tab-lifeboat-site": "https://akhilkanigicharla.github.io/kalpa-labs/"
+  }
+}

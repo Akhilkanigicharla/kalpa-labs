@@ -78,7 +78,9 @@ def main():
             pg.click("#pay-close")
             print(f"  ✓ {scheme}: Paid buttons 44 px inside 390 px; sheet sends method + amount with the key; sent / not-sent reasons; bad amount caught")
             # Setup
-            pg.click(".tab[data-tab=report]"); pg.wait_for_selector("#gst-form")
+            with pg.expect_response(lambda r: "/functions/paid" in r.url and r.request.method == "GET"):
+                pg.click(".tab[data-tab=report]")
+            pg.wait_for_timeout(50)  # let the page fill the form from that reply before we change it
             assert any(r[0] == "GET" for r in reqs) and not pg.is_visible("#g-gstin") and not pg.is_visible("#g-sac")
             pg.select_option("#g-mode", "regular"); assert pg.is_visible("#g-gstin") and pg.is_visible("#g-sac")
             pg.fill("#g-gstin", "bad"); pg.click("#g-save"); assert "15 characters" in pg.inner_text("#g-err")

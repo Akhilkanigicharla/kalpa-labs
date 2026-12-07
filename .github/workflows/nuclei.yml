@@ -70,6 +70,7 @@ jobs:
               *) dirs="-t $T/http/$part" ;;
             esac
             echo "== part $part ==" >> scan.log
+            # shellcheck disable=SC2086  # $dirs holds several -t flags on purpose (word splitting wanted)
             ./nuclei -u "$URL" -jsonl -o "out-$part.jsonl" -elog "err-$part.jsonl" -no-color \
               -severity low,medium,high,critical \
               -etags intrusive,dos,fuzz,bruteforce -ni -duc \

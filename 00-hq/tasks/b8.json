@@ -95,5 +95,23 @@
   "updated": "2026-12-08T13:25:09Z",
   "tries": 3,
   "vigil_notes": "FIX: incomplete, 0 of 6 required items. Write all 6, numbered 1 to 6."
+ },
+ {
+  "id": "R-b8-idea-20261209",
+  "world": "b8",
+  "priority": "P2",
+  "owner": "Scout",
+  "title": "Micro-apps: score 3 one-problem app ideas from our notes",
+  "details": "Pick 3 ideas from the repo notes and score each 1-5 on: clear problem, buyer in India, 1-week build, free to run. Table only; Akhil picks.",
+  "read": [
+   "08-microapps/README.md"
+  ],
+  "status": "todo",
+  "created": "2026-12-09T00:00:00Z",
+  "recurring": "idea",
+  "playbook": "product-trend-researcher",
+  "updated": "2026-12-08T18:47:32Z",
+  "tries": 1,
+  "vigil_notes": "FIX:\n*   Replace the two \"UNVERIFIED\" rows with two specific app ideas from the repo notes (e.g., based on TrustMRR data or other researched problems) or explicitly state \"No other ideas in repo files\" if none exist.\n*   Ensure the final output contains exactly 3 app ideas as requested by the task (\"score 3 one-problem app ideas\").\n*   Verify that the scores for \"Kalpa QR\" are justified by the repo data (e.g., \"1-Week Build\" score of 4 is consistent with \"v1 built 8 Dec\" and \"under 2 weeks\" rule)."
  }
 ]

@@ -1,0 +1,53 @@
+# A118: BotBhai Social Team videos with HyperFrames (heygen-com/hyperframes, Apache-2.0, npm pinned 0.8.169).
+# Renders the 2 sample 9:16 videos (offer + Telugu stickman explainer) from 01-botbhai/botbhai/social/video-samples,
+# checks the frames (size, 12 s, every scene drawn, scenes differ, motion) and uploads them as a private run
+# artifact for review. CSS animations + local fonts only: no network assets, no paid API, nothing published.
+name: Social videos (HyperFrames)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["01-botbhai/botbhai/social/hfvideo.py", "01-botbhai/botbhai/social/test_hfvideo.py",
+            "01-botbhai/botbhai/social/video-templates/**", "01-botbhai/botbhai/social/video-samples/**",
+            ".github/workflows/social-videos.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: social-videos
+  cancel-in-progress: true
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      HYPERFRAMES_NO_TELEMETRY: "1"
+      DO_NOT_TRACK: "1"
+      KL_RENDER: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: ffmpeg + Pillow
+        run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg && pip install pillow==11.3.0
+      - name: Tests (incl. render of both samples + frame checks)
+        working-directory: 01-botbhai/botbhai
+        run: python social/test_hfvideo.py
+      - name: Render the 2 sample videos for review
+        working-directory: 01-botbhai/botbhai
+        run: |
+          set -e
+          out="$RUNNER_TEMP/videos"
+          python -m social.hfvideo build --template offer --data social/video-samples/offer-salon.json --out "$out/offer"
+          python -m social.hfvideo build --template explainer --data social/video-samples/explainer-te.json --out "$out/explainer"
+          for v in offer explainer; do
+            python -m social.hfvideo render --project "$out/$v" --out "$out/$v.mp4"
+            python -m social.hfvideo check --video "$out/$v.mp4"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: social-videos
+          path: ${{ runner.temp }}/videos/*.mp4
+          retention-days: 14
+          if-no-files-found: error

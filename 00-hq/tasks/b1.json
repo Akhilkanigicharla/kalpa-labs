@@ -1112,5 +1112,21 @@
   "playbook": "sales-offer-lead-gen-strategist",
   "updated": "2026-12-08T07:05:57Z",
   "output": "00-hq/knowledge/R-b1-objections-20261208.md"
+ },
+ {
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-08T11:30:00Z",
+  "id": "K291",
+  "world": "b1",
+  "owner": "Translator",
+  "context_chars": 6000,
+  "read": [
+   "01-botbhai/botbhai/social/video-samples/explainer-te.json",
+   "01-botbhai/botbhai/social/hfvideo.py"
+  ],
+  "title": "A118: check the Telugu explainer video text + write 3 more video scripts (salon, gym, real estate)",
+  "details": "1) Read explainer-te.json: is each Telugu line natural, short and polite for a Hyderabad shop owner? Suggest fixes. 2) Write 3 new explainer JSON objects (gym, salon, real estate), each in English (lang en) and Telugu (lang te), with the exact keys of explainer-te.json and the max lengths in LIMITS['explainer'] in hfvideo.py (problem/solution/result <= 60 chars, *_sub <= 70, cta <= 40). No emoji, no Hindi script, no prices or claims we can't prove, phone 98765 43210. Output: review table + 6 JSON objects.",
+  "min_items": 6
  }
 ]

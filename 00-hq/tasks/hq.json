@@ -1918,13 +1918,12 @@
    "00-hq/research/reel-2026-11-07-startup-tools.md"
   ],
   "context_chars": 8000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-08T14:55:00Z",
   "output": "00-hq/knowledge/K298.md",
   "min_items": 6,
-  "updated": "2026-12-08T18:25:11Z",
-  "tries": 2,
-  "vigil_notes": "FIX:\n*   Remove items 1–3: \"DealMela,\" \"CashCart,\" and \"VijethaDeals\" are invented startups not present in the provided repo files.\n*   Remove items 4–6: The specific problems, severity ratings, and user complaints are invented; the repo only confirms the existence of the tools, not their specific content or findings.\n*   Remove the \"Idea for Akhil\": Proposing a specific new feature (cashback-calculator) without Akhil's explicit request violates the rule to never pick or narrow a product without his yes.\n*   Cite sources correctly: The repo files confirm the existence of Loot Drop and Fix My Itch, but do not contain the specific data points used in the draft; all specific claims must be marked UNVERIFIED or removed if they cannot be verified against the provided text."
+  "updated": "2026-12-08T18:28:18Z",
+  "tries": 2
  },
  {
   "id": "K299",
@@ -1938,13 +1937,12 @@
    "00-hq/research/reel-2026-11-07-startup-tools.md"
   ],
   "context_chars": 8000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-08T14:55:00Z",
   "output": "00-hq/knowledge/K299.md",
   "min_items": 6,
-  "updated": "2026-12-08T18:25:59Z",
-  "tries": 1,
-  "vigil_notes": "FIX: incomplete, 0 of 6 required items. Write all 6, numbered 1 to 6."
+  "updated": "2026-12-08T18:29:08Z",
+  "tries": 1
  },
  {
   "id": "K300",

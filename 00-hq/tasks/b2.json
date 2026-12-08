@@ -189,7 +189,7 @@
  {
   "priority": "P2",
   "owner": "Research",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-08T03:30:00Z",
   "context_chars": 4000,
   "read": [
@@ -201,7 +201,8 @@
   "title": "A152 follow-up: 20 Indian dishes for a food-photo calorie test",
   "details": "For idea 1 in 02-jobcard/research/a152-fresh-2026-12-08.md: list 20 common South and North Indian dishes (one per row) with a typical home serving size in grams and kcal per serving, each with a public source URL (IFCT/NIN tables, USDA, or a hospital diet sheet). Mark any number without a source 'unverified'.",
   "output": "00-hq/knowledge/K280.md",
-  "min_items": 20
+  "min_items": 20,
+  "updated": "2026-12-08T02:41:33Z"
  },
  {
   "priority": "P2",
@@ -212,12 +213,14 @@
   "read": [
    "02-jobcard/research/a152-fresh-2026-12-08.md"
   ],
-  "tries": 0,
+  "tries": 1,
   "id": "K281",
   "world": "b2",
   "title": "A152 follow-up: 30 Tenglish/Hinglish test sentences for voice typing",
   "details": "For idea 2 in 02-jobcard/research/a152-fresh-2026-12-08.md: write 30 everyday sentences people would dictate into WhatsApp (10 Tenglish in Latin script, 10 Hinglish, 10 Telugu script), each with the exact expected written text, mixing English words, numbers, times and names. No personal data.",
   "output": "00-hq/knowledge/K281.md",
-  "min_items": 30
+  "min_items": 30,
+  "updated": "2026-12-08T02:42:27Z",
+  "vigil_notes": "FIX: incomplete, 10 of 30 required items. Write all 30, numbered 1 to 30."
  }
 ]

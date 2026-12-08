@@ -1823,6 +1823,9 @@
   "status": "todo",
   "created": "2026-12-08T08:55:00Z",
   "output": "00-hq/knowledge/K290.md",
-  "min_items": 8
+  "min_items": 8,
+  "updated": "2026-12-08T08:51:22Z",
+  "tries": 1,
+  "vigil_notes": "FIX: incomplete, 0 of 8 required items. Write all 8, numbered 1 to 8."
  }
 ]

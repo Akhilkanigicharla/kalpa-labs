@@ -1879,13 +1879,13 @@
    "00-hq/research/reel-2026-11-07-startup-tools.md"
   ],
   "context_chars": 8000,
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-08T14:55:00Z",
   "output": "00-hq/knowledge/K296.md",
   "min_items": 6,
-  "updated": "2026-12-08T18:14:08Z",
-  "tries": 2,
-  "vigil_notes": "FIX: incomplete, 5 of 6 required items. Write all 6, numbered 1 to 6."
+  "updated": "2026-12-08T18:19:59Z",
+  "tries": 3,
+  "vigil_notes": "FIX:\n*   Items 1-3: Invented startup names, dates, and causes of death; mark as UNVERIFIED or remove if not in repo.\n*   Items 4-6: Invented specific problems not found in repo files; mark as UNVERIFIED.\n*   Idea: \"Plugs into existing WhatsApp groups\" violates TRAI/DPDP rules; restrict to opt-in 1:1 chat or owned channels."
  },
  {
   "id": "K297",
@@ -1903,9 +1903,9 @@
   "created": "2026-12-08T14:55:00Z",
   "output": "00-hq/knowledge/K297.md",
   "min_items": 6,
-  "updated": "2026-12-08T18:14:57Z",
-  "tries": 1,
-  "vigil_notes": "FIX:\n*   Items 1-3 invent specific startup names, dates, and causes of death not present in the provided repo files; mark all specific details as UNVERIFIED or remove them.\n*   Items 4-6 invent specific problem statements and severity scores not found in the provided repo files; mark these as UNVERIFIED.\n*   The \"Idea for Akhil\" section proposes a new feature (AI recommendation) which violates the rule \"Never pick or narrow a product for Akhil without his yes.\""
+  "updated": "2026-12-08T18:20:48Z",
+  "tries": 2,
+  "vigil_notes": "FIX:\n*   Items 1-3 (TabVault, SessionSaverX, TabKeeper) are invented facts not present in the provided repo files; remove them or mark specific details as UNVERIFIED if they are placeholders, but currently they appear as verified data.\n*   Items 4-6 (specific severity scores and problem descriptions) are invented facts not present in the provided repo files; remove them or mark as UNVERIFIED.\n*   The draft cites specific URLs and data points that do not exist in the `00-hq/research/reel-2026-11-07-startup-tools.md` file, violating the rule that facts not in repo files must be marked UNVERIFIED or omitted."
  },
  {
   "id": "K298",

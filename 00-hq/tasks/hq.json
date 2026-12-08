@@ -1956,13 +1956,12 @@
    "00-hq/research/reel-2026-11-07-startup-tools.md"
   ],
   "context_chars": 8000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-08T14:55:00Z",
   "output": "00-hq/knowledge/K300.md",
   "min_items": 6,
-  "updated": "2026-12-08T18:47:32Z",
-  "tries": 1,
-  "vigil_notes": "FIX:\n*   Items 1–3 invent specific startup names, dates, and causes of death not found in repo files; mark all as UNVERIFIED or remove.\n*   Items 4–6 invent specific user problem quotes and metrics not present in repo files; mark as UNVERIFIED or remove.\n*   Item 2 mentions \"SEBI-compliant broker integration\" for a UK startup, which is factually inconsistent with Indian regulations.\n*   Draft exceeds the 5-item limit (contains 6 items + 1 idea); consolidate or remove one item.\n*   Ensure all invented facts are explicitly marked UNVERIFIED per rules, as they are not in the provided repo files."
+  "updated": "2026-12-08T20:55:44Z",
+  "tries": 1
  },
  {
   "id": "K301",
@@ -2020,8 +2019,9 @@
   "context_chars": 16000,
   "output": "00-hq/knowledge/K304.md",
   "min_items": 5,
-  "updated": "2026-12-08T18:49:26Z",
-  "last_error": "vigil unavailable"
+  "updated": "2026-12-08T20:57:06Z",
+  "tries": 1,
+  "vigil_notes": "FIX: incomplete, 1 of 5 required items. Write all 5, numbered 1 to 5."
  },
  {
   "world": "hq",

@@ -21,14 +21,14 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: KL_RETRY_WAIT=0 python3 00-hq/agents/test_runner.py && python3 00-hq/agents/test_memory.py && python3 00-hq/agents/test_save_merge.py
+      - run: KL_RETRY_WAIT=0 python3 00-hq/agents/test_runner.py && python3 00-hq/agents/test_memory.py && python3 00-hq/agents/test_save_merge.py && python3 00-hq/agents/test_feeder.py
   world:
     needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
-      max-parallel: 8
+      max-parallel: 9
       matrix:
         include:
           # 50-50 (Akhil, 6 Nov 2026): 4 worlds start on Google Gemini (free tier), 4 on our Groq/OpenRouter setup.
@@ -39,10 +39,13 @@ jobs:
           - { world: b5, prefer: groq }
           - { world: b6, prefer: gemini }
           - { world: b7, prefer: openrouter }
+          - { world: b8, prefer: groq }   # A446: micro-apps world was never scheduled
           - { world: hq, prefer: gemini }
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }  # A397: start from the newest main (the previous run's results), not the push sha
+      - name: Add today's recurring work (A446, idempotent)
+        run: python3 00-hq/agents/feeder.py --world ${{ matrix.world }}
       - name: Agents of ${{ matrix.world }} work their queue
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}

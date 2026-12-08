@@ -1,0 +1,25 @@
+# A446: are the always-on agents still running? Telegrams Akhil if the agents workflow has had no successful run in 3 hours.
+name: heartbeat
+on:
+  schedule:
+    - cron: "13 */2 * * *"   # every 2 hours, odd minute
+  workflow_dispatch:
+permissions: { actions: read, contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Last successful agents run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          last=$(gh run list -R "$GITHUB_REPOSITORY" -w agents -s success -L 1 --json updatedAt -q '.[0].updatedAt')
+          age=$(( ( $(date +%s) - $(date -d "${last:-1970-01-01}" +%s) ) / 60 ))
+          echo "last success: ${last:-never} (${age} min ago)"
+          [ "$age" -le 180 ] && exit 0
+          [ -n "$TOKEN" ] && curl -s -o /dev/null --max-time 20 "https://api.telegram.org/bot${TOKEN}/sendMessage" \
+            --data-urlencode chat_id=1905524851 \
+            --data-urlencode "text=⚠️ Kalpa agents have not finished a run for ${age} min. Check GitHub → Actions → agents."
+          exit 1

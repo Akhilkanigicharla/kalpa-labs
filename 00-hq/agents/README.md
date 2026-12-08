@@ -45,3 +45,9 @@ python3 -m pytest -q 00-hq/agents/test_autoresearch.py      # 19 tests
    so kept and pending lines reach the agent (compose refuses output that lost any KALPA RULES line).
 2. In the hourly workflow, after the runner jobs, run `python3 00-hq/agents/autoresearch.py --write` once and commit the ledger.
 3. Watch `log` for a week; to undo, delete step 2 and the line from step 1 (the ledger keeps the history).
+
+## Always-on work (A446)
+`feeder.py` runs before each world's queue in `agents.yml` (twice an hour) and adds that day's recurring tasks from
+`recurring.json` (posts, tips, FAQs, goldfish reviews, Chief of Staff top 3). Ids `R-<world>-<key>-<YYYYMMDD>`, once per day,
+never more than 6 open per world. Recipes only use repo files (no live web). `heartbeat.yml` alerts Akhil on Telegram if no
+agents run succeeds for 3 hours. Tests: `python3 00-hq/agents/test_feeder.py`.

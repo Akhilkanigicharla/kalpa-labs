@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+"""A446: add today's recurring tasks (recurring.json) to one world's queue so the agents never sit idle.
+Idempotent: id = R-<world>-<key>-<YYYYMMDD>, added once per day. Skips if that world already has >= MAX_OPEN todo tasks.
+Usage: python3 00-hq/agents/feeder.py --world b1 [--date 2026-12-08] [--dry-run]"""
+import datetime, json, os, sys
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+MAX_OPEN = 6
+IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+
+
+def due(recipe, day):
+    d = recipe.get("days", "daily")
+    return d == "daily" or (isinstance(d, list) and day.weekday() in d)
+
+
+def feed(world, day, root=ROOT, recipes=None):
+    if recipes is None:
+        recipes = json.load(open(os.path.join(root, "00-hq/agents/recurring.json"), encoding="utf-8"))["recipes"]
+    path = os.path.join(root, "00-hq/tasks", world + ".json")
+    queue = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else []
+    ids = {t.get("id") for t in queue}
+    open_n = sum(1 for t in queue if t.get("status") == "todo")
+    added = []
+    for r in recipes:
+        if r["world"] != world or not due(r, day) or open_n >= MAX_OPEN:
+            continue
+        tid = f"R-{world}-{r['key']}-{day:%Y%m%d}"
+        if tid in ids:
+            continue
+        task = {"id": tid, "world": world, "priority": r.get("priority", "P2"), "owner": r["owner"],
+                "title": r["title"], "details": r["details"], "read": r.get("read", []), "status": "todo",
+                "created": f"{day:%Y-%m-%d}T00:00:00Z", "recurring": r["key"]}
+        if r.get("playbook"):
+            task["playbook"] = r["playbook"]
+        queue.append(task)
+        added.append(tid)
+        open_n += 1
+    return queue, added, path
+
+
+def main(argv):
+    world = argv[argv.index("--world") + 1] if "--world" in argv else "hq"
+    day = (datetime.date.fromisoformat(argv[argv.index("--date") + 1]) if "--date" in argv
+           else datetime.datetime.now(IST).date())
+    queue, added, path = feed(world, day)
+    print(world, "added", added or "nothing")
+    if added and "--dry-run" not in argv:
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(queue, fh, ensure_ascii=False, indent=1)
+            fh.write("\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

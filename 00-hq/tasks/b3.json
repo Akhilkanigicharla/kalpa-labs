@@ -594,7 +594,7 @@
  },
  {
   "world": "b3",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-08T10:00:00Z",
   "priority": "P2",
   "owner": "Echo",
@@ -608,8 +608,7 @@
   "context_chars": 60000,
   "min_items": 32,
   "output": "00-hq/knowledge/K279.md",
-  "updated": "2026-12-08T02:43:12Z",
-  "tries": 1,
-  "vigil_notes": "FIX: incomplete, 0 of 32 required items. Write all 32, numbered 1 to 32."
+  "updated": "2026-12-08T02:43:52Z",
+  "tries": 1
  }
 ]

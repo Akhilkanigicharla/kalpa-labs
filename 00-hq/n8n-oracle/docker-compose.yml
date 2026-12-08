@@ -1,4 +1,4 @@
-# A445: n8n 24/7 on the free Oracle server (shares the gold-bot VM; memory capped so MT5 is never starved).
+# A445: n8n 24/7 on its own free Oracle A1 VM (1 OCPU, 2 GB).
 # Same Supabase Postgres as the old Render service, so workflows, owner login and API key carry over.
 services:
   n8n:

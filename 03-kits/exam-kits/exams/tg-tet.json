@@ -466,5 +466,146 @@
   "https://tgtet.aptonline.in/Documents/TGTET-Janury-2027-Notificaiton.pdf"
  ],
  "id": "tg-tet",
- "checked": "2026-12-05"
+ "checked": "2026-12-05",
+ "guide": {
+  "checked": "2026-12-08",
+  "sections": [
+   {
+    "h": "The exam",
+    "h_te": "పరీక్ష",
+    "items": [
+     {
+      "en": "2 papers. Paper I is for teachers of classes I to V, Paper II for classes VI to VIII. To teach classes I to VIII, write both.",
+      "te": "2 పేపర్లు. 1 నుంచి 5 తరగతుల టీచర్లకు పేపర్ I, 6 నుంచి 8 తరగతుల టీచర్లకు పేపర్ II. 1 నుంచి 8 తరగతులకు బోధించాలంటే రెండూ రాయాలి."
+     },
+     {
+      "en": "Each paper: 150 multiple-choice questions, one mark each, 2 hours 30 minutes, no negative marking. It is a computer-based test.",
+      "te": "ఒక్కో పేపర్: 150 బహుళైచ్ఛిక ప్రశ్నలు, ఒక్కోదానికి ఒక మార్కు, 2 గంటల 30 నిమిషాలు, నెగెటివ్ మార్కులు లేవు. ఇది కంప్యూటర్ ఆధారిత పరీక్ష."
+     },
+     {
+      "en": "Paper I: 30 marks each for Child Development and Pedagogy, Language I, Language II (English), Mathematics and Environmental Studies.",
+      "te": "పేపర్ I: శిశు వికాసం, పెడగాజీ; భాష I; భాష II (ఇంగ్లిష్); గణితం; పరిసరాల విజ్ఞానం, ఒక్కోదానికి 30 మార్కులు."
+     },
+     {
+      "en": "Paper II: 30 marks each for Child Development and Pedagogy, Language I and English, plus 60 marks for Mathematics and Science or for Social Studies.",
+      "te": "పేపర్ II: శిశు వికాసం, పెడగాజీ; భాష I; ఇంగ్లిష్, ఒక్కోదానికి 30 మార్కులు; దానికి తోడు గణితం, సైన్స్ లేదా సాంఘిక శాస్త్రానికి 60 మార్కులు."
+     },
+     {
+      "en": "Paper II Mathematics: 24 content + 6 pedagogy questions. Science: 12 physical science, 12 biological science, 6 pedagogy. Social Studies: 48 content + 12 pedagogy marks.",
+      "te": "పేపర్ II గణితం: 24 విషయ + 6 పెడగాజీ ప్రశ్నలు. సైన్స్: 12 భౌతిక శాస్త్రం, 12 జీవ శాస్త్రం, 6 పెడగాజీ. సాంఘిక శాస్త్రం: 48 విషయ + 12 పెడగాజీ మార్కులు."
+     },
+     {
+      "en": "The question paper is in English followed by your Language I (Telugu in this kit).",
+      "te": "ప్రశ్నపత్రం ముందు ఇంగ్లిష్‌లో, తర్వాత మీరు ఎంచుకున్న భాష Iలో ఉంటుంది (ఈ కిట్‌లో తెలుగు)."
+     }
+    ]
+   },
+   {
+    "h": "Dates: TGTET-January-2027",
+    "h_te": "తేదీలు: TGTET-జనవరి-2027",
+    "items": [
+     {
+      "en": "Notification Rc.No. 555/TGTET-January-2027/2026, dated 13 November 2026.",
+      "te": "నోటిఫికేషన్ Rc.No. 555/TGTET-January-2027/2026, తేదీ 13 నవంబర్ 2026."
+     },
+     {
+      "en": "Apply and pay online from 16 November to 10 December 2026 at schooledu.telangana.gov.in.",
+      "te": "schooledu.telangana.gov.in లో 16 నవంబర్ నుంచి 10 డిసెంబర్ 2026 వరకు ఆన్‌లైన్‌లో దరఖాస్తు చేసి ఫీజు కట్టాలి."
+     },
+     {
+      "en": "Hall tickets from 28 December 2026. Exam between 3 and 15 January 2027, sessions 9.00 to 11.30 AM and 2.00 to 4.30 PM. The paper-wise schedule comes later.",
+      "te": "హాల్ టికెట్లు 28 డిసెంబర్ 2026 నుంచి. పరీక్ష 3 నుంచి 15 జనవరి 2027 మధ్య; సెషన్లు ఉదయం 9.00 నుంచి 11.30, మధ్యాహ్నం 2.00 నుంచి 4.30. పేపర్ వారీ షెడ్యూల్ తర్వాత వస్తుంది."
+     },
+     {
+      "en": "Results between 8 and 12 February 2027.",
+      "te": "ఫలితాలు 8 నుంచి 12 ఫిబ్రవరి 2027 మధ్య."
+     }
+    ]
+   },
+   {
+    "h": "Fee and pass marks",
+    "h_te": "ఫీజు, పాస్ మార్కులు",
+    "items": [
+     {
+      "en": "Fee for General and BC: ₹750 for one paper, ₹1,000 for both.",
+      "te": "జనరల్, బీసీ ఫీజు: ఒక పేపర్‌కు ₹750, రెండింటికీ ₹1,000."
+     },
+     {
+      "en": "Fee for SC, ST and PwD: ₹700 for one paper, ₹950 for both.",
+      "te": "ఎస్సీ, ఎస్టీ, దివ్యాంగులకు ఫీజు: ఒక పేపర్‌కు ₹700, రెండింటికీ ₹950."
+     },
+     {
+      "en": "Pass marks: General/EWS 60% and above (90 of 150), BC 50% and above (75 of 150), SC, ST and differently abled 40% and above (60 of 150).",
+      "te": "పాస్ మార్కులు: జనరల్/EWS 60% మరియు పైన (150లో 90), బీసీ 50% మరియు పైన (150లో 75), ఎస్సీ, ఎస్టీ, దివ్యాంగులు 40% మరియు పైన (150లో 60)."
+     },
+     {
+      "en": "The certificate is valid for life unless the government notifies otherwise. The TET score has 20% weightage in the Telangana Teacher Recruitment Test.",
+      "te": "ప్రభుత్వం వేరేగా ప్రకటించకపోతే సర్టిఫికెట్ జీవితకాలం చెల్లుతుంది. తెలంగాణ టీచర్ రిక్రూట్‌మెంట్ టెస్ట్‌లో TET స్కోరుకు 20% వెయిటేజీ ఉంటుంది."
+     },
+     {
+      "en": "Passing TET does not by itself give a teacher job; posts are filled under the state's recruitment rules. You may write again to improve an earlier TET score.",
+      "te": "TET పాస్ అయినంత మాత్రాన టీచర్ ఉద్యోగం రాదు; పోస్టులు రాష్ట్ర నియామక నిబంధనల ప్రకారం భర్తీ అవుతాయి. పాత TET స్కోరు పెంచుకోవడానికి మళ్లీ రాయవచ్చు."
+     }
+    ]
+   },
+   {
+    "h": "How to use this kit",
+    "h_te": "ఈ కిట్ ఎలా వాడాలి",
+    "items": [
+     {
+      "en": "The pass mark for your category is your floor. This kit sets no cut-off target beyond it, because none is published.",
+      "te": "మీ కేటగిరీ పాస్ మార్కే మీ కనీస లక్ష్యం. అంతకు మించిన కటాఫ్ ఏదీ ప్రకటించలేదు, అందుకే ఈ కిట్ వేరే లక్ష్యం పెట్టదు."
+     },
+     {
+      "en": "150 questions in 150 minutes is about one minute each. There is no negative marking, so answer every question.",
+      "te": "150 నిమిషాల్లో 150 ప్రశ్నలు, అంటే ఒక్కోదానికి సుమారు ఒక నిమిషం. నెగెటివ్ మార్కులు లేవు, కాబట్టి ప్రతి ప్రశ్నకూ జవాబు రాయండి."
+     },
+     {
+      "en": "Child Development and Pedagogy is 30 marks in both papers. If you write both, study it once and use it twice.",
+      "te": "శిశు వికాసం, పెడగాజీ రెండు పేపర్లలోనూ 30 మార్కులు. రెండూ రాస్తే ఒకసారి చదివి రెండుసార్లు వాడుకోండి."
+     },
+     {
+      "en": "Solve at least one past paper in 150 minutes, then mark it with its key. Check the final key on the official site before you count marks.",
+      "te": "కనీసం ఒక పాత ప్రశ్నపత్రాన్ని 150 నిమిషాల్లో రాసి, దాని కీతో సరిచూసుకోండి. మార్కులు లెక్కించే ముందు అధికారిక సైట్‌లో తుది కీ చూడండి."
+     }
+    ]
+   },
+   {
+    "h": "Sources",
+    "h_te": "ఆధారాలు",
+    "items": [
+     {
+      "en": "Official: TGTET-January-2027 notification and Information Bulletin (tgtet.aptonline.in, read 5 and 8 December 2026). Also read on 8 December 2026: Testbook, Career Power, Careers360, Sakshi Education. Trust only schooledu.telangana.gov.in.",
+      "te": "అధికారికం: TGTET-జనవరి-2027 నోటిఫికేషన్, ఇన్ఫర్మేషన్ బులెటిన్ (tgtet.aptonline.in, 5, 8 డిసెంబర్ 2026న చదివాం). 8 డిసెంబర్ 2026న ఇవి కూడా చదివాం: Testbook, Career Power, Careers360, సాక్షి ఎడ్యుకేషన్. schooledu.telangana.gov.in ను మాత్రమే నమ్మండి."
+     }
+    ]
+   }
+  ]
+ },
+ "resources": {
+  "checked": "2026-12-08",
+  "official": [
+   {
+    "title": "TGTET-January-2027 notification (official PDF)",
+    "url": "https://tgtet.aptonline.in/Documents/TGTET-Janury-2027-Notificaiton.pdf"
+   },
+   {
+    "title": "TGTET-January-2027 Information Bulletin (official PDF)",
+    "url": "https://tgtet.aptonline.in/Documents/TGTET-Janury-2027-Information%20Bulletin.pdf"
+   },
+   {
+    "title": "School Education Department, Telangana (apply, hall tickets, results)",
+    "url": "https://schooledu.telangana.gov.in"
+   }
+  ],
+  "mocks": [
+   {
+    "title": "TG TET past papers, Paper I and II, with keys (Career Power, free). Check the final key on the official site before you count marks",
+    "title_te": "TG TET పాత ప్రశ్నపత్రాలు, పేపర్ I, II, కీలతో (Career Power, ఉచితం). మార్కులు లెక్కించే ముందు అధికారిక సైట్‌లో తుది కీ చూడండి",
+    "url": "https://www.careerpower.in/ts-tet-previous-year-question-papers.html",
+    "kind": "Real past papers",
+    "note": "Free. Solve each paper in 150 minutes, then mark it."
+   }
+  ]
+ }
 }

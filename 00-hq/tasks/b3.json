@@ -553,5 +553,54 @@
   "context_chars": 30000,
   "min_items": 20,
   "output": "00-hq/knowledge/K268.md"
+ },
+ {
+  "world": "b3",
+  "status": "todo",
+  "created": "2026-12-08T10:00:00Z",
+  "priority": "P2",
+  "owner": "Echo",
+  "id": "K277",
+  "title": "A418 prep: Telugu topic text for every TG TET Paper I syllabus line",
+  "details": "Read 03-kits/exam-kits/exams/tg-tet.json. For EVERY topic line in the paper named 'Paper I (Classes I to V)' (all sections except the two 'Language I (Telugu)' sections, which are already Telugu-medium content), give a natural Telugu rendering a Telangana D.El.Ed student would understand. Keep technical terms readers know in English inside brackets (e.g. పెడగాజీ (Pedagogy)). Do not add, drop or explain anything; same meaning, same items. One table row per line: | exact English line | Telugu |. Copy the English line exactly as written in the JSON.",
+  "read": [
+   "03-kits/exam-kits/exams/tg-tet.json"
+  ],
+  "context_chars": 60000,
+  "min_items": 60,
+  "output": "00-hq/knowledge/K277.md"
+ },
+ {
+  "world": "b3",
+  "status": "todo",
+  "created": "2026-12-08T10:00:00Z",
+  "priority": "P2",
+  "owner": "Echo",
+  "id": "K278",
+  "title": "A418 prep: Telugu topic text for every TG TET Paper II syllabus line",
+  "details": "Read 03-kits/exam-kits/exams/tg-tet.json. For EVERY topic line in the paper named 'Paper II (Classes VI to VIII)' except the 'Language I (Telugu)' section, give a natural Telugu rendering a Telangana B.Ed student would understand. Keep technical terms in English inside brackets where readers know them that way. Do not add, drop or explain anything. One table row per line: | exact English line | Telugu |. Copy the English line exactly as written in the JSON.",
+  "read": [
+   "03-kits/exam-kits/exams/tg-tet.json"
+  ],
+  "context_chars": 60000,
+  "min_items": 150,
+  "output": "00-hq/knowledge/K278.md"
+ },
+ {
+  "world": "b3",
+  "status": "todo",
+  "created": "2026-12-08T10:00:00Z",
+  "priority": "P2",
+  "owner": "Echo",
+  "id": "K279",
+  "title": "A418 prep: memory note drafts (EN + Telugu) for the 32 TG TET Child Development and Pedagogy lines",
+  "details": "Read 03-kits/exam-kits/exams/tg-tet.json, section 'Child Development and Pedagogy' of Paper I (32 lines). For each line write one memory note a student can revise in 30 seconds: English 60-300 characters, Telugu 60-300 characters with the same content. Use only standard textbook facts (Piaget, Vygotsky, Kohlberg, Bruner, Gardner, Bloom, RTE Act 2009, NCF 2005 and similar) that you are sure of; no new years or counts unless they are textbook-standard and you name the theorist or act they belong to. No exam tips, no 'guaranteed'. One table row per line: | exact syllabus line | English note | Telugu note |.",
+  "read": [
+   "03-kits/exam-kits/exams/tg-tet.json",
+   "03-kits/exam-kits/memory/tgpsc-group-1.json"
+  ],
+  "context_chars": 60000,
+  "min_items": 32,
+  "output": "00-hq/knowledge/K279.md"
  }
 ]

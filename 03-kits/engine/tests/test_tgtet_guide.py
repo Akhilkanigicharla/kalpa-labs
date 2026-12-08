@@ -1,0 +1,75 @@
+"""TG TET January 2027 exam guide and links (A418, 8 Dec 2026).
+
+Every guide fact is in the official notification (research/official/tg-tet-notification-2027.txt, read 8 Dec 2026)
+or the bulletin text already in research/official/tg-tet-official-2026.txt; second sources are named in the notification file.
+"""
+import json
+import pathlib
+import re
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+KIT = json.loads((ROOT / "exam-kits/exams/tg-tet.json").read_text(encoding="utf-8"))
+NOTE = " ".join((ROOT / "research/official/tg-tet-notification-2027.txt").read_text(encoding="utf-8").split())
+BULL = " ".join((ROOT / "research/official/tg-tet-official-2026.txt").read_text(encoding="utf-8").split())
+ITEMS = [it for sec in KIT["guide"]["sections"] for it in sec["items"]]
+TEXT = " ".join(it["en"] for it in ITEMS)
+
+
+def test_every_item_is_in_english_and_telugu_and_short_enough_for_the_app():
+    assert KIT["guide"]["checked"] == "2026-12-08" and len(ITEMS) >= 15
+    for sec in KIT["guide"]["sections"]:
+        assert sec["h"] and re.search(r"[ఀ-౿]", sec["h_te"]) and len(sec["h"]) <= 80 and len(sec["h_te"]) <= 80
+    for it in ITEMS:
+        assert 20 <= len(it["en"]) <= 400 and 10 <= len(it["te"]) <= 400 and re.search(r"[ఀ-౿]", it["te"]), it["en"][:40]
+        nums = re.findall(r"\d+(?:[.,]\d+)*", it["en"])
+        assert all(n in it["te"] for n in nums), (it["en"][:40], [n for n in nums if n not in it["te"]])   # Telugu carries the same figures
+
+
+def test_the_guide_says_what_the_official_notification_says():
+    pairs = {   # guide words → official words
+        "Rc.No. 555/TGTET-January-2027/2026": "Rc.No. 555/TGTET-January-2027/2026, Dt.13.11.2026",
+        "16 November to 10 December 2026": "from 16.11.2026 to 10.12.2026",
+        "₹750 for one paper, ₹1,000 for both": "Rs. 750/-",
+        "₹700 for one paper, ₹950 for both": "Rs.700/- for one paper and Rs.950/- for two papers",
+        "between 3 and 15 January 2027": "Between 03.01.2027 and 15.01.2027",
+        "9.00 to 11.30 AM and 2.00 to 4.30 PM": "09.00 AM to 11.30 AM",
+        "from 28 December 2026": "28.12.2026 onwards",
+        "between 8 and 12 February 2027": "Between 08.02.2027 and 12.02.2027",
+        "valid for life": "would remain valid for life",
+        "20% weightage": "20% weightage",
+        "General/EWS 60%": "General / EWS | 60% and above",
+        "BC 50%": "BC | 50% and above",
+        "40%": "SC/ ST/ Differently abled | 40% and above",
+        "does not by itself give": "mere qualifying in TGTET would not confer a right",
+    }
+    for said, official in pairs.items():
+        assert said in TEXT, said
+        assert official in NOTE, official
+    assert "Rs.1000/-" in NOTE and "2.00 PM to 4.30 PM" in NOTE
+
+
+def test_pattern_lines_match_the_bulletin():
+    assert "There will be no negative marking." in BULL and "No. of Multiple-Choice Questions (MCQs) – 150" in BULL
+    assert "Mathematics - 30 MCQs (Content 24; Pedagogy 06)" in BULL and "Content - Physical Science - 12 MCQs" in BULL
+    assert "Out of 60 marks, 48 will be on content and the remaining 12 on Pedagogy." in BULL
+    assert "English followed by the Language-I chosen" in BULL
+    for said in ("150 multiple-choice questions", "no negative marking", "2 hours 30 minutes", "48 content", "12 pedagogy",
+                 "24 content", "12 physical science", "12 biological science", "English followed by"):
+        assert said in TEXT, said
+
+
+def test_worked_out_pass_marks_are_right_and_no_target_is_invented():
+    for pct, marks in ((60, 90), (50, 75), (40, 60)):
+        assert pct * 150 // 100 == marks and f"{pct}% and above ({marks} of 150)" in TEXT, pct
+    assert not KIT.get("target_pct") and "no cut-off target" in TEXT.lower()
+    assert not re.search(r"guarantee|sure shot|crack", json.dumps(KIT["guide"]), re.I)
+
+
+def test_links_are_https_free_and_dated():
+    r = KIT["resources"]
+    assert r["checked"] == "2026-12-08" and len(r["official"]) >= 2 and len(r["mocks"]) >= 1
+    for x in r["official"] + r["mocks"]:
+        assert x["url"].startswith("https://") and x["title"]
+    for m in r["mocks"]:
+        assert "free" in m["title"].lower() and re.search(r"[ఀ-౿]", m["title_te"])
+    assert any("schooledu.telangana.gov.in" in x["url"] for x in r["official"])

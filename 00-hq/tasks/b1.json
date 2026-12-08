@@ -1240,7 +1240,10 @@
    "01-botbhai/botbhai/web/dashboard.html"
   ],
   "output": "00-hq/knowledge/K310.md",
-  "min_items": 8
+  "min_items": 8,
+  "updated": "2026-12-08T22:50:53Z",
+  "tries": 1,
+  "vigil_notes": "FIX: incomplete, 0 of 8 required items. Write all 8, numbered 1 to 8."
  },
  {
   "world": "b1",
@@ -1257,6 +1260,9 @@
    "00-hq/research/BRIEF.md"
   ],
   "output": "00-hq/knowledge/K311.md",
-  "min_items": 8
+  "min_items": 8,
+  "updated": "2026-12-08T22:51:46Z",
+  "tries": 1,
+  "vigil_notes": "FIX: incomplete, 0 of 8 required items. Write all 8, numbered 1 to 8."
  }
 ]

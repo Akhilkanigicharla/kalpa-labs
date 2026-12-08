@@ -1184,7 +1184,10 @@
    "01-botbhai/docs/BLUEPRINT.md"
   ],
   "output": "00-hq/knowledge/K307.md",
-  "min_items": 8
+  "min_items": 8,
+  "updated": "2026-12-08T20:56:19Z",
+  "tries": 1,
+  "vigil_notes": "FIX: incomplete, 0 of 8 required items. Write all 8, numbered 1 to 8."
  },
  {
   "world": "b1",
@@ -1201,7 +1204,10 @@
    "01-botbhai/docs/BLUEPRINT.md"
   ],
   "output": "00-hq/knowledge/K308.md",
-  "min_items": 7
+  "min_items": 7,
+  "updated": "2026-12-08T20:57:40Z",
+  "tries": 1,
+  "vigil_notes": "FIX: incomplete, 4 of 7 required items. Write all 7, numbered 1 to 7."
  },
  {
   "world": "b1",

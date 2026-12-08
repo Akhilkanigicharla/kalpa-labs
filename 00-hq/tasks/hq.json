@@ -1788,5 +1788,23 @@
   "output": "00-hq/knowledge/K276.md",
   "updated": "2026-12-07T23:11:43Z",
   "tries": 2
+ },
+ {
+  "id": "R-hq-chief-20261208",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Chief of Staff: top 3 things to move today across all worlds",
+  "details": "From the roadmap and plan, list the 3 highest-value open items today (one line each with its id) and the single CEO action under 10 minutes. Short, plain English.",
+  "read": [
+   "00-hq/PLAN.md",
+   "00-hq/VISION.md"
+  ],
+  "status": "review",
+  "created": "2026-12-08T00:00:00Z",
+  "recurring": "chief",
+  "playbook": "specialized-chief-of-staff",
+  "updated": "2026-12-08T07:03:21Z",
+  "output": "00-hq/knowledge/R-hq-chief-20261208.md"
  }
 ]

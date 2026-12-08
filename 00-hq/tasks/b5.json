@@ -217,21 +217,21 @@
  {
   "priority": "P2",
   "owner": "Research",
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-08T03:30:00Z",
   "context_chars": 4000,
   "read": [
    "05-deals/PLAN.md"
   ],
-  "tries": 2,
+  "tries": 3,
   "id": "K282",
   "world": "b5",
   "title": "A154 prep: which calculators help the deals business",
   "details": "For A154: read 05-deals/PLAN.md and the calculator list in 05-deals/site. For each calculator give one row: name, does it lead to a product purchase where an affiliate link fits (yes/no + which product type), monthly search interest evidence (public source URL or 'unverified'), keep/drop suggestion. ASCI disclosure rule applies.",
   "output": "00-hq/knowledge/K282.md",
   "min_items": 10,
-  "updated": "2026-12-08T02:44:07Z",
-  "vigil_notes": "FIX:\n- Mark specific search volume numbers as UNVERIFIED if not found in repo files\n- Ensure affiliate links are correctly marked with #ad (done, but ensure no real affiliate URLs are invented)\n- Keep list items at most 5 if listing rules apply (table rows > 5, need to simplify or reduce)\n- Avoid inventing prices/results not in repo\n- Ensure plain short English"
+  "updated": "2026-12-08T04:40:53Z",
+  "vigil_notes": "FIX: incomplete, 0 of 10 required items. Write all 10, numbered 1 to 10."
  },
  {
   "priority": "P2",
@@ -243,13 +243,14 @@
    "05-deals/docs/a154-calculators.md",
    "05-deals/site/src/lib/deals.ts"
   ],
-  "tries": 0,
+  "tries": 1,
   "id": "K284",
   "world": "b5",
   "title": "A154: Telugu labels + FAQ for 2 new deal calculators",
   "details": "For A154 read 05-deals/docs/a154-calculators.md and 05-deals/site/src/lib/deals.ts. Write natural Telugu (script, not Tenglish) and plain English for: (1) Card offer savings fields: price, offer %, cap, flat cashback, minimum spend, results eligible/saving/pay; (2) EMI vs full price fields: price, full-pay discount, EMI discount, interest rate, months, processing fee, GST %, results monthly EMI, interest, GST on interest, fee with GST, total, which is cheaper. Then 4 FAQ Q&A per calculator in both languages (what is no-cost EMI really, why GST on interest, etc.). No bank names as fact, no loan links, no advice; say 'check your bank's offer terms'.",
   "output": "00-hq/knowledge/K284.md",
   "min_items": 8,
-  "updated": "2026-12-08T04:50:00Z"
+  "updated": "2026-12-08T04:41:44Z",
+  "vigil_notes": "FIX: incomplete, 5 of 8 required items. Write all 8, numbered 1 to 8."
  }
 ]

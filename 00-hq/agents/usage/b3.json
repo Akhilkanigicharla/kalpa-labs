@@ -3,9 +3,9 @@
   "GEMINI_API_KEY|gemini-3.5-flash": 9,
   "GEMINI_API_KEY|gemini-3.5-flash-lite": 6,
   "GEMINI_API_KEY|gemini-flash-lite-latest": 3,
-  "GROQ_API_KEY|openai/gpt-oss-120b": 16,
+  "GROQ_API_KEY|openai/gpt-oss-120b": 17,
   "GROQ_API_KEY|openai/gpt-oss-20b": 9,
-  "GROQ_API_KEY|qwen/qwen3.8-27b": 7,
+  "GROQ_API_KEY|qwen/qwen3.8-27b": 8,
   "OPENROUTER_API_KEY|google/gemma-4-31b-it:free": 2,
   "OPENROUTER_API_KEY|nvidia/nemotron-3.5-super-vl:free": 1
  },

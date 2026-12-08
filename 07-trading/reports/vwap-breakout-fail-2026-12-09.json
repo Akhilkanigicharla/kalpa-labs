@@ -1,0 +1,23 @@
+{
+ "603 VWAP breakout fail": {
+  "trades": 2351,
+  "per_week": 2.5,
+  "win": 0.456,
+  "r": -0.076,
+  "r_h1": -0.05,
+  "r_h2": -0.087,
+  "r_recent": -0.08,
+  "usd": -684.0,
+  "buys": [
+   1270,
+   -0.064
+  ],
+  "sells": [
+   1081,
+   -0.089
+  ],
+  "r_stress": -0.151,
+  "passed": false,
+  "signals": 13680
+ }
+}

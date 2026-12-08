@@ -16,3 +16,14 @@ Server time = New York + 7 h, so the IB is 16:30-17:30 server on M1 data; signal
 - **Trial 601, breakout and hold:** the first 5-minute close beyond an IB edge, followed by the next 5-minute bar also closing beyond it (holds). Entry next minute's open in that direction; stop = IB midpoint; target = the edge + one IB height.
 - Skip if the stop is under $1.50 or the target is not beyond the entry.
 - Pass (A401): at least 200 trades; average R above zero before and after 1 Jan 2018, in the last two years, and at doubled spread. A pass earns the A442 money test; a fail changes nothing.
+
+## 2. Results (run 9 Dec 2026; rules pushed first in `12bf2d7`)
+
+**Both fail; both lose money after costs.**
+
+| Trial | Trades | Win | Avg R | Before 2018 | After 2018 | Last 2 yrs | Doubled spread |
+|---|---|---|---|---|---|---|---|
+| 600 Madonna fade | 303 (683 first-touch days, most closed through or wrong colour) | 43.2% | -0.141 | -0.115 | -0.161 | -0.027 | -0.187 |
+| 601 breakout and hold | 2,361 | 46.0% | -0.074 | -0.122 | -0.028 | -0.003 | -0.117 |
+
+Read: on gold the 9:30-10:30 New York hour is not the day's balance the way it is on NQ (gold trades 23 h and its big moves come at 8:30 ET data and the London fix); the first IB touch more often runs through than reverses. Nothing changes in the bot. Trials now 601.

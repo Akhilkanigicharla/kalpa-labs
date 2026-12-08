@@ -336,5 +336,23 @@
   "details": "For A149: from github.com/google-research/timesfm and its Hugging Face model card give (1) the licence of code and weights with URLs, (2) newest checkpoint name + parameter count, (3) any reported CPU inference time or memory, (4) minimum Python/torch versions. Mark anything not on an official page UNVERIFIED.",
   "updated": "2026-12-08T06:49:58Z",
   "output": "00-hq/knowledge/K286.md"
+ },
+ {
+  "id": "R-b6-insight-20261208",
+  "world": "b6",
+  "priority": "P2",
+  "owner": "Ledger",
+  "title": "AI FinOps + guardrails: one LinkedIn-style insight post from our consulting plan",
+  "details": "One 120-word post for small Indian businesses on cutting AI cost or adding guardrails, using only points in the plan. Consultant tone (Akhil is the consultant). No client names, no invented numbers.",
+  "read": [
+   "06-finops/README.md",
+   "06-finops/research/a150-consulting-plan.md"
+  ],
+  "status": "review",
+  "created": "2026-12-08T00:00:00Z",
+  "recurring": "insight",
+  "playbook": "research-synthesist",
+  "updated": "2026-12-08T07:04:23Z",
+  "output": "00-hq/knowledge/R-b6-insight-20261208.md"
  }
 ]

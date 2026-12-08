@@ -568,7 +568,10 @@
   ],
   "context_chars": 60000,
   "min_items": 60,
-  "output": "00-hq/knowledge/K277.md"
+  "output": "00-hq/knowledge/K277.md",
+  "updated": "2026-12-08T00:51:47Z",
+  "tries": 1,
+  "vigil_notes": "FIX: incomplete, 0 of 60 required items. Write all 60, numbered 1 to 60."
  },
  {
   "world": "b3",
@@ -584,7 +587,10 @@
   ],
   "context_chars": 60000,
   "min_items": 150,
-  "output": "00-hq/knowledge/K278.md"
+  "output": "00-hq/knowledge/K278.md",
+  "updated": "2026-12-08T00:54:41Z",
+  "tries": 1,
+  "vigil_notes": "FIX: incomplete, 0 of 150 required items. Write all 150, numbered 1 to 150."
  },
  {
   "world": "b3",

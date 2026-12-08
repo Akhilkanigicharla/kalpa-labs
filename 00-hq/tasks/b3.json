@@ -556,7 +556,7 @@
  },
  {
   "world": "b3",
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-08T10:00:00Z",
   "priority": "P2",
   "owner": "Echo",
@@ -569,9 +569,9 @@
   "context_chars": 60000,
   "min_items": 60,
   "output": "00-hq/knowledge/K277.md",
-  "updated": "2026-12-08T00:55:27Z",
-  "tries": 2,
-  "vigil_notes": "FIX:\n- Complete the table to include all syllabus lines for Paper I instead of cutting off mid-sentence at item 37.\n- Ensure all sections of Paper I (including Mathematics, Environmental Studies, and Pedagogy) are fully translated."
+  "updated": "2026-12-08T02:16:41Z",
+  "tries": 3,
+  "vigil_notes": "FIX: incomplete, 0 of 60 required items. Write all 60, numbered 1 to 60."
  },
  {
   "world": "b3",
@@ -588,10 +588,9 @@
   "context_chars": 60000,
   "min_items": 150,
   "output": "00-hq/knowledge/K278.md",
-  "updated": "2026-12-08T00:57:56Z",
-  "tries": 1,
-  "vigil_notes": "FIX: incomplete, 0 of 150 required items. Write all 150, numbered 1 to 150.",
-  "last_error": "no model answered"
+  "updated": "2026-12-08T02:18:09Z",
+  "tries": 2,
+  "vigil_notes": "FIX: incomplete, 0 of 150 required items. Write all 150, numbered 1 to 150."
  },
  {
   "world": "b3",

@@ -1088,13 +1088,13 @@
    "01-botbhai/README.md",
    "01-botbhai/docs/OFFER.md"
   ],
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-08T00:00:00Z",
   "recurring": "post",
   "playbook": "marketing-content-creator",
-  "updated": "2026-12-08T07:04:23Z",
+  "updated": "2026-12-08T07:06:31Z",
   "tries": 1,
-  "vigil_notes": "FIX:\n*   Add Hindi, Hinglish, and Telugu versions to meet the 5-language rule.\n*   Remove \"track every session\" from the English caption; the repo only verifies \"today's bookings\" and \"30-day report,\" not per-session tracking.\n*   Ensure all language variants are distinct to avoid redundancy in the draft."
+  "output": "00-hq/knowledge/R-b1-post-20261208.md"
  },
  {
   "id": "R-b1-objections-20261208",

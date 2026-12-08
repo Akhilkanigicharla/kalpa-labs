@@ -14,3 +14,9 @@ On H1 bars, 2009-2026:
 - Confirmation: the next H1 bar closes above the hammer's high (mirror: below its low).
 - Entry next minute's open; stop = hammer low - $0.10 (mirror: high + $0.10); target 2R; exit after 24 h. Skip if stop < $1.50. Gates, spread $0.20, one trade at a time (A408 simulator).
 - Pass (A401): at least 200 trades; average R above zero before and after 1 Jan 2018, in the last two years, and at doubled spread. A pass earns the A442 money test; a fail changes nothing.
+
+## 2. Result (run 9 Dec 2026; rules pushed first in `f6b0e61`)
+
+**Fails clearly: 337 trades, 28.8% wins, -0.207R a trade** (before 2018 -0.150, after -0.256, last two years -0.407, doubled spread -0.231). Buys -0.221R, sells -0.192R.
+
+Read: by the time the confirmation candle closes, price is already far from the wick, so the stop is wide and the 2R target rarely comes; gold's H1 trends keep running after a single rejection wick. Nothing changes in the bot. Trials now 602.

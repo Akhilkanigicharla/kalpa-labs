@@ -1,0 +1,23 @@
+{
+ "602 hammer/star + confirmation H1": {
+  "trades": 337,
+  "per_week": 0.4,
+  "win": 0.288,
+  "r": -0.207,
+  "r_h1": -0.15,
+  "r_h2": -0.256,
+  "r_recent": -0.407,
+  "usd": -447.0,
+  "buys": [
+   180,
+   -0.221
+  ],
+  "sells": [
+   157,
+   -0.192
+  ],
+  "r_stress": -0.231,
+  "passed": false,
+  "signals": 415
+ }
+}

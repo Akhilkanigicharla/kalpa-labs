@@ -1,0 +1,30 @@
+# A445: 24/7 watchdog for n8n on Oracle. Telegrams Akhil (chat 1905524851) every 30 min while n8n is down.
+name: n8n-watchdog
+on:
+  schedule:
+    - cron: "7,37 * * * *"   # every 30 min, odd minutes (GitHub drops :00 crons)
+  workflow_dispatch:
+permissions: { contents: read, actions: read }
+jobs:
+  check:
+    if: ${{ vars.N8N_SELF_URL != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Health check, alert on failure
+        env:
+          URL: ${{ vars.N8N_SELF_URL }}
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          ok=0
+          for i in 1 2 3; do
+            c=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "${URL%/}/healthz" || true)
+            echo "try $i -> $c"; [ "$c" = "200" ] && { ok=1; break; }; sleep 20
+          done
+          [ "$ok" = 1 ] && exit 0
+          if [ -n "$TOKEN" ]; then
+            curl -s -o /dev/null --max-time 20 "https://api.telegram.org/bot${TOKEN}/sendMessage" \
+              --data-urlencode chat_id=1905524851 \
+              --data-urlencode "text=⚠️ Kalpa n8n is DOWN (${URL}, last HTTP ${c}). Fix: Actions → n8n-oracle-deploy → Run workflow."
+          fi
+          exit 1

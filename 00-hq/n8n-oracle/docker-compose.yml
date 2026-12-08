@@ -1,0 +1,47 @@
+# A445: n8n 24/7 on the free Oracle server (shares the gold-bot VM; memory capped so MT5 is never starved).
+# Same Supabase Postgres as the old Render service, so workflows, owner login and API key carry over.
+services:
+  n8n:
+    image: docker.io/n8nio/n8n:2.46.4   # same pin as Render; upgrade later in one place
+    restart: unless-stopped
+    env_file: [.env]                    # written by deploy.yml from the N8N_ENV secret; never committed
+    environment:
+      N8N_HOST: ${N8N_HOST}
+      N8N_PROTOCOL: https
+      N8N_PORT: "5678"
+      N8N_PROXY_HOPS: "1"
+      N8N_WEBHOOK_URL: https://${N8N_HOST}/
+      N8N_EDITOR_BASE_URL: https://${N8N_HOST}/
+      GENERIC_TIMEZONE: Asia/Kolkata
+      TZ: Asia/Kolkata
+      N8N_RUNNERS_ENABLED: "true"
+      N8N_RUNNERS_TASK_TIMEOUT: "300"
+      N8N_CONCURRENCY_PRODUCTION_LIMIT: "5"
+      EXECUTIONS_DATA_PRUNE: "true"
+      EXECUTIONS_DATA_MAX_AGE: "168"     # keep 7 days of runs (Supabase free = 500 MB)
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      NODE_OPTIONS: --max-old-space-size=768
+    mem_limit: 1g
+    cpus: 0.6
+    expose: ["5678"]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:5678/healthz >/dev/null 2>&1 || exit 1"]
+      interval: 60s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+    logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }
+  caddy:
+    image: docker.io/library/caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      N8N_HOST: ${N8N_HOST}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    mem_limit: 128m
+    depends_on: [n8n]
+    logging: { driver: json-file, options: { max-size: "5m", max-file: "2" } }
+volumes:
+  caddy_data:

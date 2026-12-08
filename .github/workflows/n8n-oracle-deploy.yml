@@ -1,0 +1,44 @@
+# A445: deploy/update n8n on the free Oracle VM over SSH. Needs (set by Akhil):
+#   variable ORACLE_HOST (public IP), secrets ORACLE_SSH_KEY (private key) and N8N_ENV (env lines copied from Render).
+name: n8n-oracle-deploy
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["00-hq/n8n-oracle/**"]
+permissions: { contents: read }
+concurrency: { group: n8n-oracle-deploy, cancel-in-progress: false }
+jobs:
+  deploy:
+    if: ${{ vars.ORACLE_HOST != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: SSH key
+        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", HOST: "${{ vars.ORACLE_HOST }}" }
+        run: |
+          [ -n "$KEY" ] || { echo "ORACLE_SSH_KEY secret missing"; exit 1; }
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/oracle && chmod 600 ~/.ssh/oracle
+          ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+      - name: Copy kit + .env and run bootstrap
+        env: { ENVF: "${{ secrets.N8N_ENV }}", HOST: "${{ vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}" }
+        run: |
+          [ -n "$ENVF" ] || { echo "N8N_ENV secret missing"; exit 1; }
+          printf '%s\n' "$ENVF" | grep -E '^[A-Z0-9_]+=' | grep -vE '^(N8N_HOST|N8N_PROTOCOL|N8N_PORT|WEBHOOK_URL|N8N_WEBHOOK_URL|N8N_EDITOR_BASE_URL|NODE_OPTIONS|N8N_RUNNERS_.*|PORT)=' > 00-hq/n8n-oracle/.env
+          S="ssh -i ~/.ssh/oracle -o BatchMode=yes $U@$HOST"
+          $S 'mkdir -p ~/kalpa-n8n'
+          scp -i ~/.ssh/oracle -o BatchMode=yes 00-hq/n8n-oracle/{docker-compose.yml,Caddyfile,bootstrap.sh,.env} "$U@$HOST:~/kalpa-n8n/"
+          rm -f 00-hq/n8n-oracle/.env
+          $S "sudo bash ~/kalpa-n8n/bootstrap.sh $HOST"
+      - name: Check from outside (HTTPS, like a customer's phone would)
+        env: { HOST: "${{ vars.ORACLE_HOST }}" }
+        run: |
+          URL="https://$(echo "$HOST" | tr . -).sslip.io/healthz"
+          for i in $(seq 1 12); do
+            c=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$URL" || true)
+            echo "try $i: $URL -> $c"; [ "$c" = "200" ] && exit 0; sleep 15
+          done; exit 1
+      - if: always()
+        run: rm -f ~/.ssh/oracle

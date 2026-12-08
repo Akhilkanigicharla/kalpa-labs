@@ -48,11 +48,14 @@ def check(exams, get=fetch):
     report = {}
     for e in exams:
         rows, hand = [], blocked_dates(e)
+        geo = {o["url"]: o["geo_blocked"] for k in ("official", "mocks", "channels") for o in (e.get("resources") or {}).get(k, []) if o.get("geo_blocked")}
         for kind, url in links(e):
             code = get(probe_url(kind, url))
             row = {"kind": kind, "url": url, "status": code, "ok": 200 <= code < 400}
             if code == 403 and url in hand:  # robots refused; a real 404/timeout still fails
                 row.update(ok=True, note=f"bot-blocked, checked by hand {hand[url]}")
+            elif code == 0 and url in geo:  # Indian govt site drops foreign (GitHub US) connections; opened from India by hand
+                row.update(ok=True, note=f"geo-blocked abroad, opened from India {geo[url]}")
             rows.append(row)
         report[e["id"]] = rows
     return report

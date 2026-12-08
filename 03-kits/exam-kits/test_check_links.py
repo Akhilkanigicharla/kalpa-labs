@@ -35,5 +35,14 @@ class Blocked(unittest.TestCase):
         self.assertFalse(rows["https://b.example"]["ok"])
 
 
+class GeoBlocked(unittest.TestCase):
+    def test_geo_blocked_needs_hand_check(self):  # A447: Indian govt links time out from GitHub's US runners
+        e = {"id": "g", "official_url": "https://x.gov.in", "resources": {"official": [{"url": "https://x.gov.in", "geo_blocked": "2026-12-08"}], "mocks": [{"url": "https://m.example"}], "channels": []}}
+        r = {row["url"]: row["ok"] for row in C.check([e], get=lambda u: 0)["g"]}
+        self.assertTrue(r["https://x.gov.in"])
+        self.assertFalse(r["https://m.example"])  # a plain timeout still fails
+
+
 if __name__ == "__main__":
     unittest.main()
+

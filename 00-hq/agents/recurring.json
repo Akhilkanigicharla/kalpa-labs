@@ -201,6 +201,198 @@
     "00-hq/PLAN.md",
     "00-hq/VISION.md"
    ]
+  },
+  {
+   "key": "security",
+   "world": "b1",
+   "owner": "Guard",
+   "playbook": "testing-reality-checker",
+   "days": [
+    0
+   ],
+   "priority": "P1",
+   "title": "Weekly security + engineering review of 01-botbhai (from its eng-check)",
+   "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
+   "read": [
+    "01-botbhai/design/eng-check.md",
+    "01-botbhai/README.md"
+   ]
+  },
+  {
+   "key": "enhance",
+   "world": "b1",
+   "owner": "Pixel",
+   "playbook": null,
+   "days": [
+    3
+   ],
+   "priority": "P2",
+   "title": "Weekly: 3 customer-visible improvements for 01-botbhai",
+   "details": "From the UX check and README, pick 3 improvements a real customer on a 390 px phone would notice (clearer copy, empty/loading/error states, fewer taps, Telugu/Hindi support). Each: what to change, where, and how to test it on a phone. No new colours or fonts (Kalpa design system).",
+   "read": [
+    "01-botbhai/design/ux-check.md",
+    "01-botbhai/README.md"
+   ]
+  },
+  {
+   "key": "security",
+   "world": "b2",
+   "owner": "Guard",
+   "playbook": "testing-reality-checker",
+   "days": [
+    1
+   ],
+   "priority": "P1",
+   "title": "Weekly security + engineering review of 02-jobcard (from its eng-check)",
+   "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
+   "read": [
+    "02-jobcard/design/eng-check.md",
+    "02-jobcard/README.md"
+   ]
+  },
+  {
+   "key": "enhance",
+   "world": "b2",
+   "owner": "Pixel",
+   "playbook": null,
+   "days": [
+    4
+   ],
+   "priority": "P2",
+   "title": "Weekly: 3 customer-visible improvements for 02-jobcard",
+   "details": "From the UX check and README, pick 3 improvements a real customer on a 390 px phone would notice (clearer copy, empty/loading/error states, fewer taps, Telugu/Hindi support). Each: what to change, where, and how to test it on a phone. No new colours or fonts (Kalpa design system).",
+   "read": [
+    "02-jobcard/design/ux-check.md",
+    "02-jobcard/README.md"
+   ]
+  },
+  {
+   "key": "security",
+   "world": "b3",
+   "owner": "Guard",
+   "playbook": "testing-reality-checker",
+   "days": [
+    2
+   ],
+   "priority": "P1",
+   "title": "Weekly security + engineering review of 03-kits (from its eng-check)",
+   "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
+   "read": [
+    "03-kits/design/eng-check.md",
+    "03-kits/README.md"
+   ]
+  },
+  {
+   "key": "enhance",
+   "world": "b3",
+   "owner": "Pixel",
+   "playbook": null,
+   "days": [
+    5
+   ],
+   "priority": "P2",
+   "title": "Weekly: 3 customer-visible improvements for 03-kits",
+   "details": "From the UX check and README, pick 3 improvements a real customer on a 390 px phone would notice (clearer copy, empty/loading/error states, fewer taps, Telugu/Hindi support). Each: what to change, where, and how to test it on a phone. No new colours or fonts (Kalpa design system).",
+   "read": [
+    "03-kits/design/ux-check.md",
+    "03-kits/README.md"
+   ]
+  },
+  {
+   "key": "security",
+   "world": "b4",
+   "owner": "Guard",
+   "playbook": "testing-reality-checker",
+   "days": [
+    3
+   ],
+   "priority": "P1",
+   "title": "Weekly security + engineering review of 04-extensions (from its eng-check)",
+   "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
+   "read": [
+    "04-extensions/design/eng-check.md",
+    "04-extensions/README.md"
+   ]
+  },
+  {
+   "key": "enhance",
+   "world": "b4",
+   "owner": "Pixel",
+   "playbook": null,
+   "days": [
+    6
+   ],
+   "priority": "P2",
+   "title": "Weekly: 3 customer-visible improvements for 04-extensions",
+   "details": "From the UX check and README, pick 3 improvements a real customer on a 390 px phone would notice (clearer copy, empty/loading/error states, fewer taps, Telugu/Hindi support). Each: what to change, where, and how to test it on a phone. No new colours or fonts (Kalpa design system).",
+   "read": [
+    "04-extensions/design/ux-check.md",
+    "04-extensions/README.md"
+   ]
+  },
+  {
+   "key": "security",
+   "world": "b5",
+   "owner": "Guard",
+   "playbook": "testing-reality-checker",
+   "days": [
+    4
+   ],
+   "priority": "P1",
+   "title": "Weekly security + engineering review of 05-deals (from its eng-check)",
+   "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
+   "read": [
+    "05-deals/design/eng-check.md",
+    "05-deals/README.md"
+   ]
+  },
+  {
+   "key": "security",
+   "world": "b6",
+   "owner": "Guard",
+   "playbook": "testing-reality-checker",
+   "days": [
+    5
+   ],
+   "priority": "P1",
+   "title": "Weekly security + engineering review of 06-finops (from its eng-check)",
+   "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
+   "read": [
+    "06-finops/design/eng-check.md",
+    "06-finops/README.md"
+   ]
+  },
+  {
+   "key": "enhance",
+   "world": "b6",
+   "owner": "Pixel",
+   "playbook": null,
+   "days": [
+    1
+   ],
+   "priority": "P2",
+   "title": "Weekly: 3 customer-visible improvements for 06-finops",
+   "details": "From the UX check and README, pick 3 improvements a real customer on a 390 px phone would notice (clearer copy, empty/loading/error states, fewer taps, Telugu/Hindi support). Each: what to change, where, and how to test it on a phone. No new colours or fonts (Kalpa design system).",
+   "read": [
+    "06-finops/design/ux-check.md",
+    "06-finops/README.md"
+   ]
+  },
+  {
+   "key": "security",
+   "world": "b7",
+   "owner": "Guard",
+   "playbook": "testing-reality-checker",
+   "days": [
+    6
+   ],
+   "priority": "P1",
+   "title": "Weekly security + engineering review of 07-trading (from its eng-check)",
+   "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
+   "read": [
+    "07-trading/design/eng-check.md",
+    "07-trading/README.md"
+   ]
   }
  ]
 }

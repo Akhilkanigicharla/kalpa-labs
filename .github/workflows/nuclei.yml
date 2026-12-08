@@ -10,6 +10,8 @@ on:
         description: "allow-listed site name (hq-site, hq-netlify, tab-lifeboat-site) or a URL under one"
         required: true
         default: hq-site
+  schedule:
+    - cron: "23 20 * * 0"   # A447: weekly, Sun 20:23 UTC = Mon 01:53 IST; rotates through the allow-list by week number
 permissions:
   contents: write
 concurrency:
@@ -32,7 +34,9 @@ jobs:
         id: t
         env:
           SITE: ${{ github.event.inputs.site }}
+          WEEK_ROTATE: ${{ github.event_name == 'schedule' && 'yes' || '' }}
         run: |
+          if [ -n "$WEEK_ROTATE" ]; then SITE=$(python3 -c "import json,datetime;s=[x['name'] if isinstance(x,dict) else x for x in json.load(open('00-hq/audit/nuclei/allow-list.json'))['sites']];print(s[datetime.date.today().isocalendar()[1]%len(s)])"); echo "weekly rotation -> $SITE"; fi
           url=$(python3 00-hq/tools/nuclei_scan.py target "$SITE") || { echo "Refused: not on the Kalpa allow-list"; exit 2; }
           name=$(printf '%s' "$SITE" | tr -c 'a-zA-Z0-9-' '-' | cut -c1-40)
           echo "url=$url" >> "$GITHUB_OUTPUT"

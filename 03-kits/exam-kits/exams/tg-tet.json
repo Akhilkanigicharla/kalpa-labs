@@ -4,6 +4,9 @@
  "family": "Teachers · Telangana",
  "body": "School Education Department, Government of Telangana",
  "official_url": "https://schooledu.telangana.gov.in",
+ "official_hosts": [
+  "tgtet.aptonline.in"
+ ],
  "languages": [
   "en",
   "te"
@@ -587,15 +590,18 @@
   "official": [
    {
     "title": "TGTET-January-2027 notification (official PDF)",
-    "url": "https://tgtet.aptonline.in/Documents/TGTET-Janury-2027-Notificaiton.pdf"
+    "url": "https://tgtet.aptonline.in/Documents/TGTET-Janury-2027-Notificaiton.pdf",
+    "geo_blocked": "2026-12-08"
    },
    {
     "title": "TGTET-January-2027 Information Bulletin (official PDF)",
-    "url": "https://tgtet.aptonline.in/Documents/TGTET-Janury-2027-Information%20Bulletin.pdf"
+    "url": "https://tgtet.aptonline.in/Documents/TGTET-Janury-2027-Information%20Bulletin.pdf",
+    "geo_blocked": "2026-12-08"
    },
    {
     "title": "School Education Department, Telangana (apply, hall tickets, results)",
-    "url": "https://schooledu.telangana.gov.in"
+    "url": "https://schooledu.telangana.gov.in",
+    "geo_blocked": "2026-12-08"
    }
   ],
   "mocks": [
@@ -605,6 +611,43 @@
     "url": "https://www.careerpower.in/ts-tet-previous-year-question-papers.html",
     "kind": "Real past papers",
     "note": "Free. Solve each paper in 150 minutes, then mark it."
+   },
+   {
+    "title": "TG TET free mock tests (AglaSem, 10 tests, mostly English, 30-60 questions each). Real TET is 150 questions in 150 minutes",
+    "title_te": "TG TET ఉచిత మాక్ టెస్టులు (AglaSem, 10 టెస్టులు, ఎక్కువగా ఇంగ్లీష్‌లో, ఒక్కోటి 30-60 ప్రశ్నలు). అసలు TET 150 ప్రశ్నలు, 150 నిమిషాలు",
+    "url": "https://mocktest.aglasem.com/exam/tg-tet",
+    "kind": "Free mock tests",
+    "note": "Free (site says so, 8 Dec 2026). The page does not say whether a login is needed."
+   }
+  ],
+  "channels": [
+   {
+    "subject": "TET 2026 digital coaching (Telangana govt channel, free)",
+    "title": "T-SAT Network",
+    "url": "https://www.youtube.com/@TSATNetwork",
+    "lang": "te",
+    "subject_te": "TET 2026 డిజిటల్ కోచింగ్ (తెలంగాణ ప్రభుత్వ ఛానెల్, ఉచితం)"
+   },
+   {
+    "subject": "TET and DSC classes, memory-based papers (Telugu)",
+    "title": "Adda247 Telugu",
+    "url": "https://www.youtube.com/@adda247telugu",
+    "lang": "te",
+    "subject_te": "TET, DSC తరగతులు, మెమరీ బేస్డ్ పేపర్లు (తెలుగు)"
+   },
+   {
+    "subject": "Child Development and Pedagogy (Hindi/English)",
+    "title": "Let's LEARN (Himanshi Singh)",
+    "url": "https://www.youtube.com/@LetsLEARN2016",
+    "lang": "hi",
+    "subject_te": "శిశు వికాసం, పెడగాజి (హిందీ/ఇంగ్లీష్)"
+   },
+   {
+    "subject": "CDP and teaching-exam classes (Hindi/English)",
+    "title": "Adda247 Teaching Exams",
+    "url": "https://www.youtube.com/@TeachersAdda247",
+    "lang": "hi",
+    "subject_te": "CDP, ఉపాధ్యాయ పరీక్షల తరగతులు (హిందీ/ఇంగ్లీష్)"
    }
   ]
  }

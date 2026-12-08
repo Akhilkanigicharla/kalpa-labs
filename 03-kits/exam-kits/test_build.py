@@ -47,14 +47,15 @@ with tempfile.TemporaryDirectory() as tmp:
         if res:
             host = re.sub(r"^https://(www\.)?", "", e["official_url"]).split("/")[0]
             check(res.get("checked"), f"{eid}: resources need a checked date")
-            check(res["official"] and all(host in o["url"] for o in res["official"]), f"{eid}: official links must be on {host}")
+            hosts = [host] + e.get("official_hosts", [])  # exam portals run for the board on another govt-contracted domain (TG TET: tgtet.aptonline.in)
+            check(res["official"] and all(any(h in o["url"] for h in hosts) for o in res["official"]), f"{eid}: official links must be on {hosts}")
             check(len(res.get("mocks", [])) >= 2 and all(o.get("note") for o in res["mocks"]), f"{eid}: 2+ free mocks, each with a note (sign-up etc.)")
             check(len(res.get("channels", [])) >= 4 and all(c["url"].startswith("https://www.youtube.com/@") for c in res["channels"]), f"{eid}: 4+ YouTube channels as @handle links")
             vids = e.get("topic_videos", {})
             names = {t for _, _, t in rows}
             check(set(vids) <= names, f"{eid}: video for unknown topic {set(vids) - names}")
             check(all(re.fullmatch(r"https://www\.youtube\.com/watch\?v=[\w-]{11}", v["url"]) and v.get("channel") for v in vids.values()), f"{eid}: bad video link")
-            for o in res["official"] + res["mocks"] + res["channels"]:
+            for o in res.get("official", []) + res.get("mocks", []) + res.get("channels", []):  # .get: a half-done kit fails its check, not the whole run
                 check(o["url"].startswith("https://"), f"{eid}: link must be https: {o['url']}")
         # build with sample inputs
         src = pathlib.Path(tmp) / B.filename(e)
@@ -81,7 +82,7 @@ with tempfile.TemporaryDirectory() as tmp:
             h5 = str(wb["Syllabus"]["H5"].value or "")
             check(first_topic not in e.get("topic_videos", {}) or h5.startswith('=HYPERLINK("https://www.youtube.com/watch?v='), f"{eid}: Syllabus H5 should link the topic video, got {h5[:40]}")
             links = sum(1 for row in wb["Resources"].iter_rows() for c in row if isinstance(c.value, str) and c.value.startswith("=HYPERLINK("))
-            check(links >= len(res["official"]) + len(res["mocks"]) + len(res["channels"]), f"{eid}: Resources has {links} links")
+            check(links >= len(res.get("official", [])) + len(res.get("mocks", [])) + len(res.get("channels", [])), f"{eid}: Resources has {links} links")
         st, sy, lg, mk, ds = wb["Start"], wb["Syllabus"], wb["Daily log"], wb["Mocks"], wb["Dates"]
         st["B4"] = dt.date(2026, 12, 6)
         for r in (5, 6, 7):

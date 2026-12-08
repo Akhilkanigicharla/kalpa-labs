@@ -11,11 +11,11 @@
    "08-microapps/README.md",
    "02-jobcard/research/a152-app-ideas.md"
   ],
-  "status": "todo",
+  "status": "review",
   "created": "2026-11-12T06:36:37Z",
-  "updated": "2026-12-08T07:04:54Z",
+  "updated": "2026-12-08T07:06:31Z",
   "tries": 1,
-  "vigil_notes": "FIX:\n*   Replace all invented app names (MicroApp-Alpha, etc.) and fake TrustMRR links with real data from the provided repo files or mark as UNVERIFIED.\n*   The draft claims \"10 small apps with verified revenue\" but lists all MRR as UNVERIFIED; the repo only verifies one app (Kalpa QR) with specific data.\n*   Do not invent specific \"One-Line Problem\" descriptions for apps not present in the repo files; only Kalpa QR's problem is verified.\n*   The draft suggests \"cloud-free storage\" for some apps, which contradicts the repo's standard of using free tools like Supabase/Netlify for v1.\n*   Ensure the output strictly follows the \"5 at most\" list rule if presenting a shortlist, or clearly label the 10-item list as a raw scan rather than a final recommendation."
+  "output": "00-hq/knowledge/K104.md"
  },
  {
   "id": "K105",

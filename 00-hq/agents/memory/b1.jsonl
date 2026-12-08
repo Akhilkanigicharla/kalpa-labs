@@ -62,3 +62,4 @@
 {"at": "2026-12-07T22:50Z", "task": "K275", "lesson": "Vigil asked: incomplete, 0 of 6 required items. Write all 6, numbered 1 to 6."}
 {"at": "2026-12-07T23:10Z", "task": "K275", "lesson": "Vigil asked: incomplete, 0 of 6 required items. Write all 6, numbered 1 to 6."}
 {"at": "2026-12-08T02:41Z", "task": "K283", "lesson": "Vigil asked: incomplete, 5 of 10 required items. Write all 10, numbered 1 to 10."}
+{"at": "2026-12-08T02:43Z", "task": "K283", "lesson": "Vigil asked: Item 3 (24-hour window) is factually incorrect; the 24-hour window allows free-form replies, not new opt-ins.; Item 5 (12-month record-keeping) is an invented fact not found in repo files; mark as UNVERIFIED or remove specific duration.; Item 4 (DND) conflates WhatsApp blocking with TRAI DND; TRAI DND applies to SMS/calls, not WhatsApp API messages.; Item 9 (Inbox-Level API Keys) is l"}

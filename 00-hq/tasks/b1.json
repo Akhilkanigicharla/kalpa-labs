@@ -1049,14 +1049,14 @@
   "read": [
    "00-hq/ROADMAP.md"
   ],
-  "tries": 1,
+  "tries": 2,
   "id": "K283",
   "world": "b1",
   "title": "A155 prep: Chatwoot owner-inbox features + opt-in rules for growth agents",
   "details": "For A155: (1) list the 10 most useful owner-inbox features in Chatwoot's docs (ideas only, no code), each with the doc URL; (2) list WhatsApp Business policy and TRAI rules a review-request / referral / lead follow-up agent must follow (opt-in, templates, 24h window, DND), each with the official source URL. Mark anything unsourced 'unverified'.",
   "output": "00-hq/knowledge/K283.md",
   "min_items": 10,
-  "updated": "2026-12-08T02:41:31Z",
-  "vigil_notes": "FIX: incomplete, 5 of 10 required items. Write all 10, numbered 1 to 10."
+  "updated": "2026-12-08T02:43:36Z",
+  "vigil_notes": "FIX:\n- Item 3 (24-hour window) is factually incorrect; the 24-hour window allows free-form replies, not new opt-ins.\n- Item 5 (12-month record-keeping) is an invented fact not found in repo files; mark as UNVERIFIED or remove specific duration.\n- Item 4 (DND) conflates WhatsApp blocking with TRAI DND; TRAI DND applies to SMS/calls, not WhatsApp API messages.\n- Item 9 (Inbox-Level API Keys) is likely inaccurate; Chatwoot API keys are typically account-level, not inbox-level.\n- Ensure all \"owner-only\" claims are marked UNVERIFIED as they are not in the provided repo files."
  }
 ]

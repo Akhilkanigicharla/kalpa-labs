@@ -1043,7 +1043,7 @@
  {
   "priority": "P2",
   "owner": "Research",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-08T03:30:00Z",
   "context_chars": 4000,
   "read": [
@@ -1056,6 +1056,23 @@
   "details": "For A155: (1) list the 10 most useful owner-inbox features in Chatwoot's docs (ideas only, no code), each with the doc URL; (2) list WhatsApp Business policy and TRAI rules a review-request / referral / lead follow-up agent must follow (opt-in, templates, 24h window, DND), each with the official source URL. Mark anything unsourced 'unverified'.",
   "output": "00-hq/knowledge/K283.md",
   "min_items": 10,
-  "updated": "2026-12-08T04:40:51Z"
+  "updated": "2026-12-08T04:40:51Z",
+  "note": "Checked 8 Dec (A155): most Chatwoot URLs unverified; used ideas only (queue, statuses, counts). Rules taken from repo + RERA check instead."
+ },
+ {
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-08T05:30:00Z",
+  "tries": 0,
+  "id": "K285",
+  "world": "b1",
+  "owner": "Translator",
+  "context_chars": 6000,
+  "read": [
+   "01-botbhai/botbhai/core/growth.js"
+  ],
+  "title": "A155: check the 25 growth-agent messages (Telugu, Hindi, Tenglish, Hinglish)",
+  "details": "In core/growth.js object T, read each message in te, hi, tenglish, hinglish against its English line. For each: natural? same meaning? polite for a salon/gym customer? Suggest a fixed line where needed. Review lines must not offer any reward or ask only happy customers. Output a table: key, lang, verdict (ok/fix), suggested line.",
+  "min_items": 20
  }
 ]

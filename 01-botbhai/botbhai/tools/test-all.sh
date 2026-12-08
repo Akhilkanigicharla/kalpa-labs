@@ -14,6 +14,7 @@ node core/costmeter.test.js  # A287 message cost meter + ROI
 python3 tools/test_receipt_ui.py
 node core/bridal.test.js
 node core/automations.test.js
+node core/growth.test.js  # A155 growth agents: consent gate, lead follow-up, owner-approved posts
 node core/nudges.test.js
 node core/realestate.test.js
 node core/whocomesback.test.js

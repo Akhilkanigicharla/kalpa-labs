@@ -67,7 +67,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py botbhai --md`; the rest
 | 3 | Environment Variables | done: server secrets only from process.env (SUPABASE_*, WA_*, TURNSTILE_SECRET_KEY, BILLING_ADMIN_KEY), set by Akhil in Netlify; gitleaks in CI |
 | 4 | Secrets Management | auto: PASS |
 | 5 | Authentication | done: owner = 36-hex dashboard key sent as `Authorization: Bearer` (leads.js, inbox.js; never in the URL, test in hardening.test.js); admin = BILLING_ADMIN_KEY compared with timingSafeEqual; customers need no login |
-| 6 | Authorization | done: every read/write is filtered by the client found from the key; admin routes need the admin key |
+| 6 | Authorization | done: every read/write is filtered by the client found from the key; admin routes need the admin key. A131 (9 Dec): Supabase Auth roles owner / staff / kalpa_admin with RLS read policies by client_id (staff: inbox + calendar only, no billing); tested in supabase/test.sql |
 | 7 | Input Validation | done: chat/webhook inputs typed and length-capped (automatic input-cap rows, hardening.test.js) |
 | 8 | HTTP Status Codes | done: 400 bad JSON/contact, 401 bad key, 404 other client's chat, 429 rate limit (webhook.test.js) |
 | 9 | Error Handling | done: try/catch in every function; customer gets a fixed reply (core/fallback.js); DB errors never carry customer text into logs (hardening.test.js) |
@@ -162,7 +162,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py botbhai --md`; the rest
 | 98 | API Keys | done: one dashboard key per client, one admin key, Meta tokens per client in Vault |
 | 99 | Token Expiration and Refresh | done: keys don't expire by time (owners would lose the inbox); they rotate on demand with rotate_dashboard_token() (A221) |
 | 100 | Cookie Flags (HttpOnly, Secure, SameSite) | not relevant: no cookies |
-| 101 | Secret Rotation | done: rotate_dashboard_token() (A221, tested); Meta tokens replaced with set_client_token in the SQL editor; Netlify env keys replaced by Akhil |
+| 101 | Secret Rotation | done: rotate_dashboard_token() (A221, tested; since A131 only the key's SHA-256 is stored and revoke_dashboard_key() kills a link without a new one); Meta tokens replaced with set_client_token in the SQL editor; Netlify env keys replaced by Akhil |
 | 102 | Audit Logs | done: append-only audit_log for client create/delete, key rotation, on/off, number changes and invoice changes; never stores a token (A221, supabase/test.sql) |
 | 103 | Encryption at Rest | done: Meta tokens in Supabase Vault (encrypted); Supabase disk encryption not checked today (unverified) |
 | 104 | Encryption in Transit | auto: PASS |

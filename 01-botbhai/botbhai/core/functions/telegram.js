@@ -51,7 +51,7 @@ async function handleUpdate(client, update) {
 
   // Owner links their Telegram once: "/owner <dashboard token's first 8 characters>". Never shown to customers.
   const own = /^\/owner\s+(\S{8})$/.exec(text);
-  if (own && client.dashboard_token && own[1] === client.dashboard_token.slice(0, 8)) {
+  if (own && client.owner_code_hash && L.keyHash(own[1].toLowerCase()) === client.owner_code_hash) {
     await L.db(`clients?id=eq.${client.id}`, { method: "PATCH", prefer: "return=minimal", body: { config: Object.assign({}, cfg, { owner_telegram_chat_id: chatId }) } });
     await tg("sendMessage", { chat_id: chatId, text: "Done ✅ Owner alerts for this business will now come to this chat." });
     return [];

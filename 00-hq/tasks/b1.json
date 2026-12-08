@@ -1144,12 +1144,13 @@
    "01-botbhai/README.md"
   ],
   "context_chars": 12000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-08T16:20:00Z",
   "output": "00-hq/knowledge/K303.md",
   "min_items": 5,
-  "updated": "2026-12-08T18:12:18Z",
-  "tries": 1
+  "updated": "2026-12-09T05:00:00Z",
+  "tries": 1,
+  "note": "Used as background only. A131 built its own design (client_users + RLS read policies, hashed key, audit triggers). Its phone-OTP and quota claims stay UNVERIFIED and were not used."
  },
  {
   "id": "R-b1-post-20261209",
@@ -1168,5 +1169,54 @@
   "playbook": "marketing-content-creator",
   "updated": "2026-12-08T18:48:00Z",
   "output": "00-hq/knowledge/R-b1-post-20261209.md"
+ },
+ {
+  "world": "b1",
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-09T05:00:00Z",
+  "context_chars": 20000,
+  "id": "K307",
+  "owner": "Kavi",
+  "title": "A132 prep: admin console labels in English + Telugu",
+  "details": "Write the screen words for a Kalpa admin console that lists salons: column names (salon, last message, reminders sent this week, errors today, bot on/off), a \"Pause bot\" button with its confirm text, and an empty-state line. English and Telugu script, max 6 words each, plain words a beginner understands. No features beyond those listed.",
+  "read": [
+   "01-botbhai/docs/BLUEPRINT.md"
+  ],
+  "output": "00-hq/knowledge/K307.md",
+  "min_items": 8
+ },
+ {
+  "world": "b1",
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-09T05:00:00Z",
+  "context_chars": 20000,
+  "id": "K308",
+  "owner": "Kavi",
+  "title": "A133 prep: salon onboarding form questions in English + Telugu",
+  "details": "List the questions a salon owner answers to set up BotBhai (business name, address, hours, services with prices, owner WhatsApp, review link, languages). For each: the question in English and Telugu script, the answer type, and one example answer. Mark which are required. Only ask for what OFFER.md and BLUEPRINT.md need; never ask for passwords, OTPs or bank numbers.",
+  "read": [
+   "01-botbhai/docs/OFFER.md",
+   "01-botbhai/docs/BLUEPRINT.md"
+  ],
+  "output": "00-hq/knowledge/K308.md",
+  "min_items": 7
+ },
+ {
+  "world": "b1",
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-09T05:00:00Z",
+  "context_chars": 20000,
+  "id": "K309",
+  "owner": "Scout",
+  "title": "A131 fact check: does Supabase Auth add one auth.sessions row per sign-in?",
+  "details": "From Supabase official docs (supabase.com/docs) plus one second source (GitHub supabase/auth source or discussion), answer: (1) is there an auth.sessions table with user_id and created_at, (2) does each new sign-in create a row while token refresh reuses it, (3) is a trigger on auth.sessions allowed/recommended or is an Auth Hook the supported way. Quote and link each source; write UNVERIFIED where no source says it.",
+  "read": [
+   "01-botbhai/botbhai/supabase/schema.sql"
+  ],
+  "output": "00-hq/knowledge/K309.md",
+  "min_items": 3
  }
 ]

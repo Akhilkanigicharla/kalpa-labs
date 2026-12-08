@@ -10,7 +10,7 @@ create table if not exists clients (
   niche            text not null check (niche in ('salon','realestate','gym','examkits')),
   phone_number_id  text unique,             -- WhatsApp Cloud API "Phone number ID" of this client's number
   owner_whatsapp   text,                    -- owner's number in international format, e.g. 919876543210 (gets booking alerts)
-  dashboard_token  text unique not null default encode(gen_random_bytes(18), 'hex'), -- secret link for the owner's dashboard
+  dashboard_token  text,                   -- write-only (A131): a trigger stores its SHA-256 in dashboard_key_hash and blanks it
   config           jsonb not null default '{}'::jsonb,  -- overrides: business, address, hours, phone, catalog, review_link, ads_rules, ads_autopilot, voice_followup…
   waba_id          text,                    -- WhatsApp Business Account ID (for creating templates)
   meta_page_id     text unique,             -- Facebook Page that runs the lead ads
@@ -294,7 +294,9 @@ begin
   if tg_op = 'INSERT' then
     insert into audit_log (client_id, action) values (new.id, 'client_created');
   else
-    if new.dashboard_token is distinct from old.dashboard_token then insert into audit_log (client_id, action) values (new.id, 'dashboard_key_rotated'); end if;
+    if new.dashboard_key_hash is distinct from old.dashboard_key_hash then
+      insert into audit_log (client_id, action) values (new.id, case when new.dashboard_key_hash is null then 'dashboard_key_revoked' else 'dashboard_key_rotated' end);
+    end if;
     if new.active is distinct from old.active then insert into audit_log (client_id, action, detail) values (new.id, 'active_changed', jsonb_build_object('active', new.active)); end if;
     if new.owner_whatsapp is distinct from old.owner_whatsapp or new.phone_number_id is distinct from old.phone_number_id then
       insert into audit_log (client_id, action) values (new.id, 'numbers_changed');
@@ -340,6 +342,86 @@ create table if not exists wa_charges (
 );
 create index if not exists wa_charges_client_at on wa_charges (client_id, at);
 
+-- A131 Owner logins + roles (BLUEPRINT §3). Sign-in is Supabase Auth (phone OTP or email magic link). A person can see a
+-- salon's rows only through client_users: 'owner' = everything for that salon incl. billing; 'staff' = inbox + calendar
+-- only (sessions, leads, messages, bookings); kalpa_admins = read-only support view of every salon. Writes still go only
+-- through the server functions (service_role). Proof: supabase/test.sql "A131" block.
+alter table clients alter column dashboard_token drop not null;
+alter table clients alter column dashboard_token drop default;
+alter table clients add column if not exists dashboard_key_hash text unique; -- SHA-256 (hex) of the owner's dashboard key
+alter table clients add column if not exists owner_code_hash text;           -- SHA-256 of the key's first 8 characters (Telegram /owner)
+create or replace function hash_dashboard_key() returns trigger language plpgsql set search_path = public, pg_temp as $$
+begin
+  if new.dashboard_token is not null then
+    if new.dashboard_token !~ '^[A-Za-z0-9-]{16,64}$' then raise exception 'dashboard key must be 16-64 letters, digits or -' using errcode = 'check_violation'; end if;
+    new.dashboard_key_hash := encode(sha256(convert_to(lower(new.dashboard_token), 'UTF8')), 'hex');
+    new.owner_code_hash := encode(sha256(convert_to(lower(left(new.dashboard_token, 8)), 'UTF8')), 'hex');
+    new.dashboard_token := null;   -- the plain key is never stored; rotate_dashboard_token() shows it once
+  end if;
+  return new;
+end $$;
+drop trigger if exists clients_hash_key on clients;
+create trigger clients_hash_key before insert or update of dashboard_token on clients for each row execute function hash_dashboard_key();
+update clients set dashboard_token = dashboard_token where dashboard_token is not null; -- old plain keys → hashes (old links keep working)
+-- A leaked link stops working at once and no new one is made:  select revoke_dashboard_key('<client id>');
+create or replace function revoke_dashboard_key(p_client uuid) returns void language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  update clients set dashboard_key_hash = null, owner_code_hash = null where id = p_client;
+  if not found then raise exception 'no such client'; end if;
+end $$;
+revoke execute on function revoke_dashboard_key(uuid) from public, anon, authenticated;
+
+create table if not exists client_users (
+  client_id uuid not null references clients(id) on delete cascade,
+  user_id   uuid not null references auth.users(id) on delete cascade,
+  role      text not null check (role in ('owner','staff')),
+  added_at  timestamptz not null default now(),
+  primary key (client_id, user_id)
+);
+create index if not exists client_users_user on client_users (user_id);
+create table if not exists kalpa_admins (user_id uuid primary key references auth.users(id) on delete cascade, added_at timestamptz not null default now());
+-- Who is this signed-in person for this salon? 'kalpa_admin' | 'owner' | 'staff' | null. security definer so the policies
+-- below can read client_users/kalpa_admins without opening those tables up.
+create or replace function is_kalpa_admin() returns boolean language sql stable security definer set search_path = public, pg_temp as $$
+  select auth.uid() is not null and exists (select 1 from kalpa_admins where user_id = auth.uid()) $$;
+create or replace function client_role(p_client uuid) returns text language sql stable security definer set search_path = public, pg_temp as $$
+  select case when is_kalpa_admin() then 'kalpa_admin'
+              else (select role from client_users where client_id = p_client and user_id = auth.uid()) end $$;
+revoke execute on function is_kalpa_admin(), client_role(uuid) from public, anon;
+grant execute on function is_kalpa_admin(), client_role(uuid) to authenticated;
+do $$ begin if exists (select 1 from pg_roles where rolname = 'service_role') then
+  grant execute on function is_kalpa_admin(), client_role(uuid) to service_role; end if; end $$;
+
+-- Every sign-in is logged: Supabase Auth adds one auth.sessions row per sign-in (token refreshes reuse it; unverified 9 Dec,
+-- checked by K309 and on the first live sign-in). Skipped where auth.sessions does not exist.
+create or replace function audit_login() returns trigger language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  insert into audit_log (client_id, action, detail, by_role)
+    select cu.client_id, 'login', jsonb_build_object('user', new.user_id, 'role', cu.role), 'authenticated'
+      from client_users cu where cu.user_id = new.user_id;
+  if exists (select 1 from kalpa_admins where user_id = new.user_id) then
+    insert into audit_log (action, detail, by_role) values ('login', jsonb_build_object('user', new.user_id, 'role', 'kalpa_admin'), 'authenticated');
+  end if;
+  return new;
+end $$;
+revoke execute on function audit_login() from public, anon, authenticated;
+do $$ begin if to_regclass('auth.sessions') is not null then
+  execute 'drop trigger if exists kalpa_audit_login on auth.sessions';
+  execute 'create trigger kalpa_audit_login after insert on auth.sessions for each row execute function public.audit_login()';
+end if; end $$;
+-- Every human takeover of a chat (and hand-back to the bot) is logged with who did it; no customer number or text.
+create or replace function audit_takeover() returns trigger language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  if new.status is distinct from old.status and 'human' in (new.status, old.status) then
+    insert into audit_log (client_id, action, detail) values (new.client_id, case when new.status = 'human' then 'takeover' else 'handback' end,
+      jsonb_build_object('user', auth.uid(), 'assigned_to', left(new.assigned_to, 40), 'to', new.status));
+  end if;
+  return new;
+end $$;
+revoke execute on function audit_takeover() from public, anon, authenticated;
+drop trigger if exists sessions_takeover on sessions;
+create trigger sessions_takeover after update of status on sessions for each row execute function audit_takeover();
+
 -- Lock everything down: no public access. The anon key can read nothing.
 alter table clients  enable row level security;
 alter table sessions enable row level security;
@@ -357,6 +439,31 @@ alter table invoices enable row level security;
 alter table audit_log enable row level security;
 alter table wa_charges enable row level security;
 revoke all on audit_log from anon, authenticated;
+-- A131 read policies for signed-in people (authenticated). No insert/update/delete for them anywhere: the server
+-- functions (service_role, which skips RLS) do every write. anon gets nothing.
+alter table client_users enable row level security;
+alter table kalpa_admins enable row level security;
+revoke all on clients, sessions, leads, messages, ad_stats, members, jobs, bookings, processed, rate_hits, invoice_counters,
+  receipt_counters, invoices, wa_charges, client_users, kalpa_admins from anon, authenticated;
+grant select (id, name, niche, config, active, created_at) on clients to authenticated; -- never the key hashes or Meta ids
+grant select on sessions, leads, messages, bookings, ad_stats, members, jobs, invoices, receipt_counters, wa_charges, client_users, kalpa_admins to authenticated;
+drop policy if exists team_read on clients;
+create policy team_read on clients for select to authenticated using (client_role(id) is not null);
+do $$ declare t text; begin
+  foreach t in array array['sessions','leads','messages','bookings'] loop       -- inbox + calendar: owner, staff, admin
+    execute format('drop policy if exists team_read on %I', t);
+    execute format('create policy team_read on %I for select to authenticated using (client_role(client_id) is not null)', t);
+  end loop;
+  foreach t in array array['ad_stats','members','jobs','invoices','receipt_counters','wa_charges'] loop -- billing, ads, members: owner + admin
+    execute format('drop policy if exists owner_read on %I', t);
+    execute format('create policy owner_read on %I for select to authenticated using (client_role(client_id) in (''owner'',''kalpa_admin''))', t);
+  end loop;
+end $$;
+drop policy if exists team_read on client_users;
+create policy team_read on client_users for select to authenticated
+  using (user_id = auth.uid() or client_role(client_id) in ('owner','kalpa_admin'));
+drop policy if exists self_read on kalpa_admins;
+create policy self_read on kalpa_admins for select to authenticated using (user_id = auth.uid());
 -- housekeeping (daily): delete from rate_hits where at < now() - interval '1 day';
 -- housekeeping (monthly): delete from processed where at < now() - interval '30 days';
 -- housekeeping (monthly): delete from wa_charges where at < now() - interval '13 months';
@@ -368,6 +475,6 @@ revoke all on audit_log from anon, authenticated;
 -- insert into clients (name, niche, phone_number_id, owner_whatsapp, config)
 -- values ('Glow Studio', 'salon', '123456789012345', '919876543210',
 --         '{"business":"Glow Studio","address":"Jubilee Hills","phone":"+91 98765 43210","review_link":"https://g.page/r/..."}');
--- select name, dashboard_token from clients;   -- → https://<site>/dashboard.html#key=<dashboard_token>  (owner dashboard + inbox; the #key part never reaches a server)
+-- select rotate_dashboard_token(id) from clients where name = 'Glow Studio';  -- shown once (only its hash is kept) → https://<site>/dashboard.html#key=<key>  (owner dashboard + inbox; the #key part never reaches a server)
 -- Shared inbox for the same client: https://<site>/inbox.html#key=<dashboard_token>  (the #key part never reaches a server;
 -- the page saves it on that phone and wipes it from the address bar). Optional config: "inbox_hold_hours" (default 12).

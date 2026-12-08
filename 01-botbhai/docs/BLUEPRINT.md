@@ -13,7 +13,7 @@ Akhil, 30 Oct: "for the client, what are we providing, do we follow standard pol
 | Secrets | Platform keys in Netlify env (set by Akhil). Each client's Meta token in **Supabase Vault**, read only by a server RPC (A51) | `_lib.js clientToken` |
 
 ## 2. Gaps a paying client would notice
-1. **No real login.** The owner opens the dashboard with one long secret key (`dashboard_token`), stored as plain text in `clients`. No password reset, no staff accounts, no way to see who did what.
+1. **No real login.** The owner opens the dashboard with one long secret key (`dashboard_token`), stored as plain text in `clients`. No password reset, no staff accounts, no way to see who did what. *(Fixed in the database by A131, 9 Dec 2026: key kept only as a SHA-256 hash and revocable, `client_users` owner/staff + `kalpa_admins` with read policies, logins and takeovers in `audit_log`. The sign-in screens come with the owner app, A134.)*
 2. **No Kalpa admin console.** Adding a salon means hand-editing a JSON config and a database row.
 3. **No self-serve onboarding.** No form that turns "services, prices, staff, hours" into a working bot.
 4. **No app feel.** Pages work on a phone but are not installable, and there are no push alerts.

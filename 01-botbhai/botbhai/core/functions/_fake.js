@@ -64,7 +64,8 @@ module.exports = function installFake(seed) {
       if (n >= p.p_max) return ok(false);
       store.rate_hits.push({ key: p.p_key, at: now }); return ok(true);
     }
-    const get = (r, k) => (k.includes("->>") ? (r[k.split("->>")[0]] || {})[k.split("->>")[1]] : r[k]);
+    const hashed = { dashboard_key_hash: (t) => t, owner_code_hash: (t) => t.slice(0, 8) }; // fixtures hold the plain key; the real DB trigger stores only these hashes
+    const get = (r, k) => (hashed[k] && r.dashboard_token ? require("crypto").createHash("sha256").update(hashed[k](r.dashboard_token)).digest("hex") : k.includes("->>") ? (r[k.split("->>")[0]] || {})[k.split("->>")[1]] : r[k]);
     const filt = (rows) => { for (const [k0, v] of u.searchParams) { const k = k0;
       if (v.startsWith("eq.")) rows = rows.filter((r) => String(get(r, k)) === decodeURIComponent(v.slice(3)));
       if (v.startsWith("gte.")) rows = rows.filter((r) => get(r, k) != null && String(get(r, k)) >= v.slice(4));
@@ -73,7 +74,7 @@ module.exports = function installFake(seed) {
       if (v === "not.is.null") rows = rows.filter((r) => get(r, k) != null); }
       return rows; };
     if (method === "GET") { // limit / offset / order=col.asc|desc, like PostgREST
-      let rows = filt(store[table]).slice(); const ord = u.searchParams.get("order");
+      let rows = filt(store[table]).slice(); if (table === "clients") rows = rows.map((r) => (r.dashboard_token ? Object.assign({}, r, { dashboard_key_hash: get(r, "dashboard_key_hash"), owner_code_hash: get(r, "owner_code_hash") }) : r)); const ord = u.searchParams.get("order");
       if (ord) { const [c, d] = ord.split(",")[0].split(".");
         rows.sort((a, b) => (String(a[c]) < String(b[c]) ? -1 : String(a[c]) > String(b[c]) ? 1 : 0) * (d === "desc" ? -1 : 1)); }
       const off = +(u.searchParams.get("offset") || 0), lim = u.searchParams.get("limit");

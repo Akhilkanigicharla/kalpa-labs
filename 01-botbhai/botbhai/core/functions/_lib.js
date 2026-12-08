@@ -194,5 +194,7 @@ function metaSignatureOk(event) {
   return sig.length === expected.length && require("crypto").timingSafeEqual(Buffer.from(sig), Buffer.from(expected));
 }
 
-module.exports = { opsAlert, metaSignatureOk, db, dbAll, json, enc, rateHit, turnstileOk, clientToken, istTodayIso, firstTime, inboxStatus, busySlots, bookSlot, setBookingStatus, applyCalendarEvents, saveLead, forgetMinor,
+// A131: the database keeps only the SHA-256 of a dashboard key (a trigger hashes it and blanks the plain key).
+const keyHash = (t) => require("crypto").createHash("sha256").update(String(t), "utf8").digest("hex");
+module.exports = { keyHash, opsAlert, metaSignatureOk, db, dbAll, json, enc, rateHit, turnstileOk, clientToken, istTodayIso, firstTime, inboxStatus, busySlots, bookSlot, setBookingStatus, applyCalendarEvents, saveLead, forgetMinor,
   graph, sendTemplate, sendText, sendImage, sendReply, cardUrl, alertOwner, templatesFor, tplParam, GRAPH };

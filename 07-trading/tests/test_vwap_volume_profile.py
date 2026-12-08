@@ -1,4 +1,4 @@
-"""A445/A446: POC and session VWAP band helpers."""
+"""A451/A452: POC and session VWAP band helpers."""
 import sys
 from pathlib import Path
 

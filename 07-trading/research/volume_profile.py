@@ -1,4 +1,4 @@
-"""A445: volume-profile accumulation box + POC breakout (Akhil's reel, 8 Dec 2026). Trials 596 (time at price, 2009-2026)
+"""A451: volume-profile accumulation box + POC breakout (Akhil's reel, 8 Dec 2026). Trials 596 (time at price, 2009-2026)
 and 597 (tick-count volume, Jul 2021 - May 2026).
 
 Rules: research/validation/volume-profile-2026-12-08.md section 1 (committed before results, 775f547).

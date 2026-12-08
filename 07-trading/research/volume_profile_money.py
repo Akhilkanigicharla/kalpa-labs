@@ -1,4 +1,4 @@
-"""A445 step 2: the trial-596 volume-profile breakout added to the A442 integrated brain (I1) on the five firms at 0.30%.
+"""A451 step 2: the trial-596 volume-profile breakout added to the A442 integrated brain (I1) on the five firms at 0.30%.
 Pass (section 1 of research/validation/volume-profile-2026-12-08.md): mean paid higher with no more lost accounts.
 Usage (from 07-trading): python3 research/volume_profile_money.py
 Research only, not investment advice."""

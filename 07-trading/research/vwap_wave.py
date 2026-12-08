@@ -1,4 +1,4 @@
-"""A446: VWAP Wave System balance-day fade (Akhil's reel, 8 Dec 2026). Trials 598 (time-weighted VWAP, 2009-2026) and
+"""A452: VWAP Wave System balance-day fade (Akhil's reel, 8 Dec 2026). Trials 598 (time-weighted VWAP, 2009-2026) and
 599 (tick-weighted VWAP, Jul 2021 - May 2026).
 
 Rules: research/validation/vwap-wave-2026-12-08.md section 1 (committed before results, 46df4d1).

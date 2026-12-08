@@ -1,4 +1,4 @@
-# A445 Volume profile: accumulation box + POC (Akhil 8 Dec 23:28, reel "volume profile", Roman Savero, + the 4-shapes and footprint reels)
+# A451 Volume profile: accumulation box + POC (Akhil 8 Dec 23:28, reel "volume profile", Roman Savero, + the 4-shapes and footprint reels)
 
 Research only, not investment advice.
 
@@ -37,4 +37,4 @@ Step 2 (money test, `research/volume_profile_money.py`, `reports/volume-profile-
 | E8 Pro | $316, 2 | $285, 3 | no |
 
 - The edge per trade is small (+0.04R); the gain comes from adding a different, mostly uncorrelated trade stream. Trials now 597 here (+2 VWAP = 599).
-- Earns EA code (A447) for every firm except E8, where it stays off.
+- Earns EA code (A450) for every firm except E8, where it stays off.

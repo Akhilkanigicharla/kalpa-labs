@@ -658,9 +658,11 @@
    "03-kits/README.md",
    "03-kits/PLAN.md"
   ],
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-09T00:00:00Z",
-  "recurring": "faq"
+  "recurring": "faq",
+  "updated": "2026-12-08T20:56:32Z",
+  "output": "00-hq/knowledge/R-b3-faq-20261209.md"
  },
  {
   "id": "R-b3-security-20261209",
@@ -677,8 +679,8 @@
   "created": "2026-12-09T00:00:00Z",
   "recurring": "security",
   "playbook": "testing-reality-checker",
-  "updated": "2026-12-08T18:47:32Z",
-  "tries": 1,
-  "vigil_notes": "FIX:\n*   Item 1 (Load Balancing) is irrelevant for a static file host; remove or mark \"Not relevant\".\n*   Item 2 (Rate Limiting) is irrelevant for static files; remove or mark \"Not relevant\".\n*   Item 3 (Env Vars) is irrelevant for static files; remove or mark \"Not relevant\".\n*   Item 8 (HTTP Status) is irrelevant for static files; remove or mark \"Not relevant\".\n*   Item 33 (Dependencies) is irrelevant for static files; remove or mark \"Not relevant\"."
+  "updated": "2026-12-08T20:55:44Z",
+  "tries": 2,
+  "vigil_notes": "FIX:\n- #11, #19, #64: Fixes assume a backend/CDN; repo states \"no database\" and \"static files\", so these items should be marked \"Not relevant\" or \"Manual (future)\", not fixed with server-side code.\n- #27: Draft claims headers are \"not verified\", but repo file explicitly states \"HSTS + upgrade-insecure-requests in `web/_headers`\"; mark as Done/Verified based on repo facts.\n- #3: Marking \"Environment Variables\" as \"Not relevant\" is incorrect for a static site build; it should remain \"Manual\" or \"Done\" (build config), not irrelevant.\n- #33: Marking \"Dependency Vulnerabilities\" as \"Not relevant\" is risky; even static sites have build dependencies. Keep as \"Manual\" or verify with `npm audit`/`pip-audit` if applicable.\n- #78: Suggesting an \"end-to-end test\" to parse a Markdown register is over-engineering; simple manual review or CI lint check is sufficient."
  }
 ]

@@ -322,7 +322,7 @@
  },
  {
   "priority": "P2",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-08T05:30:00Z",
   "tries": 0,
   "id": "K286",
@@ -333,6 +333,8 @@
    "00-hq/ROADMAP.md"
   ],
   "title": "A149 prep: TimesFM licence, model size and CPU run time",
-  "details": "For A149: from github.com/google-research/timesfm and its Hugging Face model card give (1) the licence of code and weights with URLs, (2) newest checkpoint name + parameter count, (3) any reported CPU inference time or memory, (4) minimum Python/torch versions. Mark anything not on an official page UNVERIFIED."
+  "details": "For A149: from github.com/google-research/timesfm and its Hugging Face model card give (1) the licence of code and weights with URLs, (2) newest checkpoint name + parameter count, (3) any reported CPU inference time or memory, (4) minimum Python/torch versions. Mark anything not on an official page UNVERIFIED.",
+  "updated": "2026-12-08T06:49:58Z",
+  "output": "00-hq/knowledge/K286.md"
  }
 ]

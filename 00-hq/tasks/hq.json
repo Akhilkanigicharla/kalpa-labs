@@ -1776,7 +1776,7 @@
   "world": "hq",
   "priority": "P2",
   "owner": "Research",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-08T00:00:00Z",
   "context_chars": 4000,
   "read": [
@@ -1786,8 +1786,9 @@
   "details": "For A126 (SEO audit of https://kalpalabs.dpdns.org with github.com/AgriciDaniel/claude-seo): in 5 numbered rows give (1) the repo licence as shown on the repo page today, (2) the list of audit commands/skills it provides, (3) which of them need a paid API key and which run free, (4) what it checks for AI-search access (robots.txt rules for AI crawlers, llms.txt), (5) what it outputs (file names/format). Source URL on every row; write 'unverified' where the README does not say it. No guesses about prices.",
   "min_items": 5,
   "output": "00-hq/knowledge/K276.md",
-  "updated": "2026-12-07T23:11:43Z",
-  "tries": 2
+  "updated": "2026-12-08T14:55:00Z",
+  "tries": 2,
+  "vigil_notes": " Claude 8 Dec: all 5 items blank/UNVERIFIED, not used; A126 used the vendored repo (LICENSE MIT, commit 6be93f4) instead."
  },
  {
   "id": "R-hq-chief-20261208",
@@ -1826,5 +1827,158 @@
   "min_items": 8,
   "updated": "2026-12-08T10:57:44Z",
   "tries": 1
+ },
+ {
+  "id": "K294",
+  "world": "hq",
+  "priority": "P2",
+  "owner": "Scout",
+  "title": "A176 part 1/7 (b1): failure + demand check",
+  "details": "Product: BotBhai: WhatsApp AI agents for salons, gyms and real-estate agents in India (booking, new customers, social media). Write exactly 6 numbered items. Items 1-3: one dead startup each in this space (Loot Drop loot-drop.io/startup/... page if one exists, else a news post-mortem): name, country, years active, why it died in one line, what Kalpa must avoid in one line, URL. Items 4-6: one high-severity real user problem each that this product could solve (Razorpay Fix My Itch razorpay.com/m/fix-my-itch/ if found, else a public forum/news page), with URL. Mark every fact VERIFIED only if 2 URLs agree, else UNVERIFIED. New product ideas go in one last line 'Idea for Akhil:' (never a replacement). Never sign up.",
+  "read": [
+   "00-hq/VISION.md",
+   "00-hq/research/reel-2026-11-07-startup-tools.md"
+  ],
+  "context_chars": 8000,
+  "status": "queued",
+  "created": "2026-12-08T14:55:00Z",
+  "output": "00-hq/knowledge/K294.md",
+  "min_items": 6
+ },
+ {
+  "id": "K295",
+  "world": "hq",
+  "priority": "P2",
+  "owner": "Scout",
+  "title": "A176 part 2/7 (b2): failure + demand check",
+  "details": "Product: a paid mobile app sold worldwide incl. India (small-business job/booking apps, utility apps). Write exactly 6 numbered items. Items 1-3: one dead startup each in this space (Loot Drop loot-drop.io/startup/... page if one exists, else a news post-mortem): name, country, years active, why it died in one line, what Kalpa must avoid in one line, URL. Items 4-6: one high-severity real user problem each that this product could solve (Razorpay Fix My Itch razorpay.com/m/fix-my-itch/ if found, else a public forum/news page), with URL. Mark every fact VERIFIED only if 2 URLs agree, else UNVERIFIED. New product ideas go in one last line 'Idea for Akhil:' (never a replacement). Never sign up.",
+  "read": [
+   "00-hq/VISION.md",
+   "00-hq/research/reel-2026-11-07-startup-tools.md"
+  ],
+  "context_chars": 8000,
+  "status": "queued",
+  "created": "2026-12-08T14:55:00Z",
+  "output": "00-hq/knowledge/K295.md",
+  "min_items": 6
+ },
+ {
+  "id": "K296",
+  "world": "hq",
+  "priority": "P2",
+  "owner": "Scout",
+  "title": "A176 part 3/7 (b3): failure + demand check",
+  "details": "Product: affordable exam-prep kits for Indian government/bank exams (study tracker, reminders, exam alerts, curated material). Write exactly 6 numbered items. Items 1-3: one dead startup each in this space (Loot Drop loot-drop.io/startup/... page if one exists, else a news post-mortem): name, country, years active, why it died in one line, what Kalpa must avoid in one line, URL. Items 4-6: one high-severity real user problem each that this product could solve (Razorpay Fix My Itch razorpay.com/m/fix-my-itch/ if found, else a public forum/news page), with URL. Mark every fact VERIFIED only if 2 URLs agree, else UNVERIFIED. New product ideas go in one last line 'Idea for Akhil:' (never a replacement). Never sign up.",
+  "read": [
+   "00-hq/VISION.md",
+   "00-hq/research/reel-2026-11-07-startup-tools.md"
+  ],
+  "context_chars": 8000,
+  "status": "queued",
+  "created": "2026-12-08T14:55:00Z",
+  "output": "00-hq/knowledge/K296.md",
+  "min_items": 6
+ },
+ {
+  "id": "K297",
+  "world": "hq",
+  "priority": "P2",
+  "owner": "Scout",
+  "title": "A176 part 4/7 (b4): failure + demand check",
+  "details": "Product: a paid browser extension (tab/session saver, productivity) sold freemium. Write exactly 6 numbered items. Items 1-3: one dead startup each in this space (Loot Drop loot-drop.io/startup/... page if one exists, else a news post-mortem): name, country, years active, why it died in one line, what Kalpa must avoid in one line, URL. Items 4-6: one high-severity real user problem each that this product could solve (Razorpay Fix My Itch razorpay.com/m/fix-my-itch/ if found, else a public forum/news page), with URL. Mark every fact VERIFIED only if 2 URLs agree, else UNVERIFIED. New product ideas go in one last line 'Idea for Akhil:' (never a replacement). Never sign up.",
+  "read": [
+   "00-hq/VISION.md",
+   "00-hq/research/reel-2026-11-07-startup-tools.md"
+  ],
+  "context_chars": 8000,
+  "status": "queued",
+  "created": "2026-12-08T14:55:00Z",
+  "output": "00-hq/knowledge/K297.md",
+  "min_items": 6
+ },
+ {
+  "id": "K298",
+  "world": "hq",
+  "priority": "P2",
+  "owner": "Scout",
+  "title": "A176 part 5/7 (b5): failure + demand check",
+  "details": "Product: a Telugu-language deals/affiliate channel with money calculators. Write exactly 6 numbered items. Items 1-3: one dead startup each in this space (Loot Drop loot-drop.io/startup/... page if one exists, else a news post-mortem): name, country, years active, why it died in one line, what Kalpa must avoid in one line, URL. Items 4-6: one high-severity real user problem each that this product could solve (Razorpay Fix My Itch razorpay.com/m/fix-my-itch/ if found, else a public forum/news page), with URL. Mark every fact VERIFIED only if 2 URLs agree, else UNVERIFIED. New product ideas go in one last line 'Idea for Akhil:' (never a replacement). Never sign up.",
+  "read": [
+   "00-hq/VISION.md",
+   "00-hq/research/reel-2026-11-07-startup-tools.md"
+  ],
+  "context_chars": 8000,
+  "status": "queued",
+  "created": "2026-12-08T14:55:00Z",
+  "output": "00-hq/knowledge/K298.md",
+  "min_items": 6
+ },
+ {
+  "id": "K299",
+  "world": "hq",
+  "priority": "P2",
+  "owner": "Scout",
+  "title": "A176 part 6/7 (b6): failure + demand check",
+  "details": "Product: AI cost (FinOps) and AI governance/guardrails consulting + a small cost tool. Write exactly 6 numbered items. Items 1-3: one dead startup each in this space (Loot Drop loot-drop.io/startup/... page if one exists, else a news post-mortem): name, country, years active, why it died in one line, what Kalpa must avoid in one line, URL. Items 4-6: one high-severity real user problem each that this product could solve (Razorpay Fix My Itch razorpay.com/m/fix-my-itch/ if found, else a public forum/news page), with URL. Mark every fact VERIFIED only if 2 URLs agree, else UNVERIFIED. New product ideas go in one last line 'Idea for Akhil:' (never a replacement). Never sign up.",
+  "read": [
+   "00-hq/VISION.md",
+   "00-hq/research/reel-2026-11-07-startup-tools.md"
+  ],
+  "context_chars": 8000,
+  "status": "queued",
+  "created": "2026-12-08T14:55:00Z",
+  "output": "00-hq/knowledge/K299.md",
+  "min_items": 6
+ },
+ {
+  "id": "K300",
+  "world": "hq",
+  "priority": "P2",
+  "owner": "Scout",
+  "title": "A176 part 7/7 (b7): failure + demand check",
+  "details": "Product: retail algorithmic trading bots (crypto, forex, Indian stocks) for one person. Write exactly 6 numbered items. Items 1-3: one dead startup each in this space (Loot Drop loot-drop.io/startup/... page if one exists, else a news post-mortem): name, country, years active, why it died in one line, what Kalpa must avoid in one line, URL. Items 4-6: one high-severity real user problem each that this product could solve (Razorpay Fix My Itch razorpay.com/m/fix-my-itch/ if found, else a public forum/news page), with URL. Mark every fact VERIFIED only if 2 URLs agree, else UNVERIFIED. New product ideas go in one last line 'Idea for Akhil:' (never a replacement). Never sign up.",
+  "read": [
+   "00-hq/VISION.md",
+   "00-hq/research/reel-2026-11-07-startup-tools.md"
+  ],
+  "context_chars": 8000,
+  "status": "queued",
+  "created": "2026-12-08T14:55:00Z",
+  "output": "00-hq/knowledge/K300.md",
+  "min_items": 6
+ },
+ {
+  "id": "K301",
+  "world": "hq",
+  "priority": "P2",
+  "owner": "Scout",
+  "title": "A127 prep: gstack skills list vs Superpowers",
+  "details": "Read 00-hq/vendor/gstack (README + skills folder names). List every gstack skill (name, one-line job) and say for each whether 00-hq/vendor/superpowers already has a skill doing the same job (name it) or not. Exactly the skills present in the folder; no invented ones.",
+  "read": [
+   "00-hq/vendor/gstack/README.md",
+   "00-hq/AGENT-TOOLS.md"
+  ],
+  "context_chars": 12000,
+  "status": "queued",
+  "created": "2026-12-08T14:55:00Z",
+  "output": "00-hq/knowledge/K301.md",
+  "min_items": 5
+ },
+ {
+  "id": "K302",
+  "world": "hq",
+  "priority": "P2",
+  "owner": "Scout",
+  "title": "A129 prep: marketing department pipeline outline",
+  "details": "Read the A129 row in 00-hq/ROADMAP.md and 00-hq/DELEGATE.md. Draft the pipeline as numbered steps (who/which free model, input, output file, human check by Akhil before anything is posted, legal checks: ASCI disclosure, TRAI, WhatsApp opt-in). No posting, no accounts.",
+  "read": [
+   "00-hq/ROADMAP.md",
+   "00-hq/DELEGATE.md"
+  ],
+  "context_chars": 12000,
+  "status": "queued",
+  "created": "2026-12-08T14:55:00Z",
+  "output": "00-hq/knowledge/K302.md",
+  "min_items": 6
  }
 ]

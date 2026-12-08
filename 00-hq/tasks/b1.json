@@ -1063,7 +1063,7 @@
   "priority": "P2",
   "status": "todo",
   "created": "2026-12-08T05:30:00Z",
-  "tries": 0,
+  "tries": 1,
   "id": "K285",
   "world": "b1",
   "owner": "Translator",
@@ -1073,6 +1073,8 @@
   ],
   "title": "A155: check the 25 growth-agent messages (Telugu, Hindi, Tenglish, Hinglish)",
   "details": "In core/growth.js object T, read each message in te, hi, tenglish, hinglish against its English line. For each: natural? same meaning? polite for a salon/gym customer? Suggest a fixed line where needed. Review lines must not offer any reward or ask only happy customers. Output a table: key, lang, verdict (ok/fix), suggested line.",
-  "min_items": 20
+  "min_items": 20,
+  "updated": "2026-12-08T06:49:22Z",
+  "vigil_notes": "FIX: incomplete, 0 of 20 required items. Write all 20, numbered 1 to 20."
  }
 ]

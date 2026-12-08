@@ -1991,9 +1991,68 @@
    "00-hq/DELEGATE.md"
   ],
   "context_chars": 12000,
-  "status": "todo",
+  "status": "done",
   "created": "2026-12-08T14:55:00Z",
   "output": "00-hq/knowledge/K302.md",
-  "min_items": 6
+  "min_items": 6,
+  "note": "Not needed: A129 built by Claude on 2026-12-09 (pipeline.py + 5 skill files)."
+ },
+ {
+  "world": "hq",
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-09T03:30:00Z",
+  "id": "K304",
+  "owner": "Vigil",
+  "title": "A129 goldfish review: 5 marketing skill files",
+  "details": "Fresh-eyes (no-context) review of the 5 marketing skill files. For each file list: unclear steps, any rule that conflicts with CLAUDE.md rules 4, 9 and 10 (WhatsApp opt-in, TRAI, DPDP, ASCI #ad, nothing posts without Akhil), missing worst cases, and one concrete fix with the exact line. Do not rewrite the files.",
+  "read": [
+   "00-hq/marketing/skills/brand-voice.md",
+   "00-hq/marketing/skills/copywriting.md",
+   "00-hq/marketing/skills/social-post.md",
+   "00-hq/marketing/skills/outreach.md",
+   "00-hq/marketing/skills/seo-audit.md",
+   "CLAUDE.md"
+  ],
+  "context_chars": 16000,
+  "output": "00-hq/knowledge/K304.md",
+  "min_items": 5
+ },
+ {
+  "world": "hq",
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-09T03:30:00Z",
+  "id": "K305",
+  "owner": "Kavi",
+  "title": "A129: 3 more sample posts (b1, b4, b6) for the brand-voice rubric",
+  "details": "Write one sample post each for b1 BotBhai, b4 Tab Lifeboat and b6 Ledger Peaks, following the skill files and the brand profiles. Use only product facts written in each world PLAN.md; no numbers without a source; real CTA = write LINK where the link goes. Under each post list the 10 rubric checks with pass/fail as you judge them.",
+  "read": [
+   "00-hq/marketing/skills/brand-voice.md",
+   "00-hq/marketing/skills/social-post.md",
+   "00-hq/marketing/brands/b1.json",
+   "00-hq/marketing/brands/b4.json",
+   "00-hq/marketing/brands/b6.json",
+   "01-botbhai/PLAN.md"
+  ],
+  "context_chars": 16000,
+  "output": "00-hq/knowledge/K305.md",
+  "min_items": 3
+ },
+ {
+  "world": "hq",
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-09T03:30:00Z",
+  "id": "K306",
+  "owner": "Scout",
+  "title": "A139 prep: plain-English team labels for the CEO Room Team page",
+  "details": "From the registry, list every world and team name and write a one-line plain-English description (max 12 words) of what that team does, for a beginner CEO reading on a phone. One line per team; mark any team you cannot understand from the file as UNCLEAR.",
+  "read": [
+   "00-hq/agents/registry.js"
+  ],
+  "context_chars": 20000,
+  "output": "00-hq/knowledge/K306.md",
+  "min_items": 8
  }
 ]

@@ -1859,13 +1859,13 @@
    "00-hq/research/reel-2026-11-07-startup-tools.md"
   ],
   "context_chars": 8000,
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-08T14:55:00Z",
   "output": "00-hq/knowledge/K295.md",
   "min_items": 6,
-  "updated": "2026-12-08T16:43:25Z",
-  "tries": 2,
-  "vigil_notes": "FIX:\n*   Items 1–3 contain specific dates, causes of death, and URLs that are not present in the provided REPO FILES; mark all specific details as UNVERIFIED or remove them.\n*   Items 4–6 cite `razorpay.com/m/fix-my-itch/` for specific user problems (booking sync, offline crashes, freelancer payouts) that are not listed in the REPO FILES; these are invented facts and must be marked UNVERIFIED or removed.\n*   The REPO FILES state that Fix My Itch provides a \"problem bank\" but do not list the specific problems found; the draft invents specific problems not in the source data."
+  "updated": "2026-12-08T18:12:50Z",
+  "tries": 3,
+  "vigil_notes": "FIX:\n*   Items 1-3 invent specific startup names, dates, and causes of death not present in the provided repo files; mark all as UNVERIFIED or remove.\n*   Items 4-6 invent specific problems, severities, and solutions not present in the provided repo files; mark all as UNVERIFIED or remove.\n*   The \"Idea for Akhil\" section invents a product concept and claims about user trust not found in the repo files; mark as UNVERIFIED or remove.\n*   The draft lists 6 items; the rule limits lists to 5 at most."
  },
  {
   "id": "K296",
@@ -1882,7 +1882,10 @@
   "status": "todo",
   "created": "2026-12-08T14:55:00Z",
   "output": "00-hq/knowledge/K296.md",
-  "min_items": 6
+  "min_items": 6,
+  "updated": "2026-12-08T18:13:39Z",
+  "tries": 1,
+  "vigil_notes": "FIX:\n*   Items 1–3 invent specific startup names, dates, and causes of death not present in the provided repo files; mark all specific details as UNVERIFIED or remove.\n*   Items 4–6 invent specific problem descriptions and URLs not found in the repo files; mark as UNVERIFIED or remove.\n*   The draft lists 6 items; KALPA RULES limit lists to 5 at most."
  },
  {
   "id": "K297",

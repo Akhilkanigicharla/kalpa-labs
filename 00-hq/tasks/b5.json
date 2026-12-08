@@ -213,5 +213,22 @@
   "created": "2026-12-06T08:55:00Z",
   "output": "00-hq/knowledge/K249.md",
   "updated": "2026-12-06T08:40:03Z"
+ },
+ {
+  "priority": "P2",
+  "owner": "Research",
+  "status": "todo",
+  "created": "2026-12-08T03:30:00Z",
+  "context_chars": 4000,
+  "read": [
+   "05-deals/PLAN.md"
+  ],
+  "tries": 0,
+  "id": "K282",
+  "world": "b5",
+  "title": "A154 prep: which calculators help the deals business",
+  "details": "For A154: read 05-deals/PLAN.md and the calculator list in 05-deals/site. For each calculator give one row: name, does it lead to a product purchase where an affiliate link fits (yes/no + which product type), monthly search interest evidence (public source URL or 'unverified'), keep/drop suggestion. ASCI disclosure rule applies.",
+  "output": "00-hq/knowledge/K282.md",
+  "min_items": 10
  }
 ]

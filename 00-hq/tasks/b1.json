@@ -1039,5 +1039,22 @@
   "output": "00-hq/knowledge/K275.md",
   "updated": "2026-12-07T23:11:37Z",
   "tries": 2
+ },
+ {
+  "priority": "P2",
+  "owner": "Research",
+  "status": "todo",
+  "created": "2026-12-08T03:30:00Z",
+  "context_chars": 4000,
+  "read": [
+   "00-hq/ROADMAP.md"
+  ],
+  "tries": 0,
+  "id": "K283",
+  "world": "b1",
+  "title": "A155 prep: Chatwoot owner-inbox features + opt-in rules for growth agents",
+  "details": "For A155: (1) list the 10 most useful owner-inbox features in Chatwoot's docs (ideas only, no code), each with the doc URL; (2) list WhatsApp Business policy and TRAI rules a review-request / referral / lead follow-up agent must follow (opt-in, templates, 24h window, DND), each with the official source URL. Mark anything unsourced 'unverified'.",
+  "output": "00-hq/knowledge/K283.md",
+  "min_items": 10
  }
 ]

@@ -152,7 +152,7 @@
   "vigil_notes": "FIX: incomplete, 3 of 4 required items. Write all 4, numbered 1 to 4."
  },
  {
-  "status": "review",
+  "status": "done",
   "priority": "P2",
   "created": "2026-12-03T17:00:00Z",
   "context_chars": 4000,
@@ -166,18 +166,18 @@
   "min_items": 10,
   "output": "00-hq/knowledge/K212.md",
   "details": "Roadmap A152. List 10 mobile app ideas where people already pay (top-grossing categories, subscription niches). Numbered rows 1-10, each: idea in one line, who pays and how much (real price of 2 existing apps with their store URLs), demand signal (store ranking, installs or review count with URL), main competitor complaint from reviews, build effort (S/M/L), and promotion route that needs no paid ads. Use only sources dated 2025-2026; write UNVERIFIED for any number you could not see on a page.",
-  "updated": "2026-12-05T08:49:54Z"
+  "updated": "2026-12-08T03:30:00Z"
  },
  {
   "priority": "P2",
   "owner": "Research",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-08T00:00:00Z",
   "context_chars": 4000,
   "read": [
    "00-hq/ROADMAP.md"
   ],
-  "updated": "2026-12-07T20:39:35Z",
+  "updated": "2026-12-08T03:30:00Z",
   "tries": 0,
   "id": "K274",
   "world": "b2",
@@ -185,5 +185,39 @@
   "details": "For A152: list 10 mobile app ideas people pay for (worldwide and India), one per row: idea, who pays, evidence (a public source URL such as a top-grossing chart or app listing), main competitors, build effort (S/M/L) for a free PWA. Include voice typing, AI dubbing and a small-team shared inbox among them. Mark any number you could not source as 'unverified'.",
   "min_items": 10,
   "output": "00-hq/knowledge/K274.md"
+ },
+ {
+  "priority": "P2",
+  "owner": "Research",
+  "status": "todo",
+  "created": "2026-12-08T03:30:00Z",
+  "context_chars": 4000,
+  "read": [
+   "02-jobcard/research/a152-fresh-2026-12-08.md"
+  ],
+  "tries": 0,
+  "id": "K280",
+  "world": "b2",
+  "title": "A152 follow-up: 20 Indian dishes for a food-photo calorie test",
+  "details": "For idea 1 in 02-jobcard/research/a152-fresh-2026-12-08.md: list 20 common South and North Indian dishes (one per row) with a typical home serving size in grams and kcal per serving, each with a public source URL (IFCT/NIN tables, USDA, or a hospital diet sheet). Mark any number without a source 'unverified'.",
+  "output": "00-hq/knowledge/K280.md",
+  "min_items": 20
+ },
+ {
+  "priority": "P2",
+  "owner": "Quill",
+  "status": "todo",
+  "created": "2026-12-08T03:30:00Z",
+  "context_chars": 4000,
+  "read": [
+   "02-jobcard/research/a152-fresh-2026-12-08.md"
+  ],
+  "tries": 0,
+  "id": "K281",
+  "world": "b2",
+  "title": "A152 follow-up: 30 Tenglish/Hinglish test sentences for voice typing",
+  "details": "For idea 2 in 02-jobcard/research/a152-fresh-2026-12-08.md: write 30 everyday sentences people would dictate into WhatsApp (10 Tenglish in Latin script, 10 Hinglish, 10 Telugu script), each with the exact expected written text, mixing English words, numbers, times and names. No personal data.",
+  "output": "00-hq/knowledge/K281.md",
+  "min_items": 30
  }
 ]

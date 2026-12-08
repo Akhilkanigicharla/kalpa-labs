@@ -1899,13 +1899,12 @@
    "00-hq/research/reel-2026-11-07-startup-tools.md"
   ],
   "context_chars": 8000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-08T14:55:00Z",
   "output": "00-hq/knowledge/K297.md",
   "min_items": 6,
-  "updated": "2026-12-08T18:20:48Z",
-  "tries": 2,
-  "vigil_notes": "FIX:\n*   Items 1-3 (TabVault, SessionSaverX, TabKeeper) are invented facts not present in the provided repo files; remove them or mark specific details as UNVERIFIED if they are placeholders, but currently they appear as verified data.\n*   Items 4-6 (specific severity scores and problem descriptions) are invented facts not present in the provided repo files; remove them or mark as UNVERIFIED.\n*   The draft cites specific URLs and data points that do not exist in the `00-hq/research/reel-2026-11-07-startup-tools.md` file, violating the rule that facts not in repo files must be marked UNVERIFIED or omitted."
+  "updated": "2026-12-08T18:23:02Z",
+  "tries": 2
  },
  {
   "id": "K298",
@@ -1922,7 +1921,10 @@
   "status": "todo",
   "created": "2026-12-08T14:55:00Z",
   "output": "00-hq/knowledge/K298.md",
-  "min_items": 6
+  "min_items": 6,
+  "updated": "2026-12-08T18:23:51Z",
+  "tries": 1,
+  "vigil_notes": "FIX:\n*   Items 1-3 invent specific startup names, dates, and causes of death not present in the provided repo files; mark these details as UNVERIFIED or remove them.\n*   Items 4-6 invent specific \"high-severity problems\" and user complaints not explicitly listed in the provided repo files; mark these as UNVERIFIED.\n*   The \"Idea for Akhil\" section proposes a new product feature without Akhil's explicit approval, violating the rule \"Never pick or narrow a product for Akhil without his yes.\""
  },
  {
   "id": "K299",

@@ -2002,7 +2002,7 @@
  {
   "world": "hq",
   "priority": "P2",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-09T03:30:00Z",
   "id": "K304",
   "owner": "Vigil",
@@ -2019,14 +2019,13 @@
   "context_chars": 16000,
   "output": "00-hq/knowledge/K304.md",
   "min_items": 5,
-  "updated": "2026-12-08T20:57:06Z",
-  "tries": 1,
-  "vigil_notes": "FIX: incomplete, 1 of 5 required items. Write all 5, numbered 1 to 5."
+  "updated": "2026-12-08T20:58:35Z",
+  "tries": 1
  },
  {
   "world": "hq",
   "priority": "P2",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-09T03:30:00Z",
   "id": "K305",
   "owner": "Kavi",
@@ -2042,7 +2041,8 @@
   ],
   "context_chars": 16000,
   "output": "00-hq/knowledge/K305.md",
-  "min_items": 3
+  "min_items": 3,
+  "updated": "2026-12-08T20:59:56Z"
  },
  {
   "world": "hq",

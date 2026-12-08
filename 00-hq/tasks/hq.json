@@ -1800,11 +1800,12 @@
    "00-hq/PLAN.md",
    "00-hq/VISION.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-08T00:00:00Z",
   "recurring": "chief",
   "playbook": "specialized-chief-of-staff",
   "updated": "2026-12-08T07:03:21Z",
-  "output": "00-hq/knowledge/R-hq-chief-20261208.md"
+  "output": "00-hq/knowledge/R-hq-chief-20261208.md",
+  "vigil_notes": "Claude check 8 Dec: invented ids, pushed Razorpay/payments against the build-mode rule. Recipe removed (daily-brief.yml already gives the top items)."
  }
 ]

@@ -242,7 +242,7 @@
  },
  {
   "priority": "P2",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-08T11:30:00Z",
   "id": "K292",
   "world": "b2",
@@ -253,6 +253,8 @@
   ],
   "title": "A174 prep: Supabase phone OTP cost in India vs WhatsApp authentication template",
   "details": "Find today's price per OTP in India for: Supabase phone auth via Twilio Verify, MessageBird, Vonage, Textlocal; and a WhatsApp Business 'authentication' template message (Meta pricing page, India rate). Also: does Supabase's 'Send SMS hook' let us send the OTP over WhatsApp? Each fact: provider page URL + a second source + date read; write UNVERIFIED where you can't find both. Output a table.",
-  "min_items": 5
+  "min_items": 5,
+  "updated": "2026-12-08T10:58:14Z",
+  "output": "00-hq/knowledge/K292.md"
  }
 ]

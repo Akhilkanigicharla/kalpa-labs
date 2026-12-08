@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Kalpa Admin</title>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+/* Kalpa admin console (A132): every salon's health, pause a bot, read-only support view. Kalpa admins only.
+   Kalpa design tokens (Kalpavruksha): copied from 00-hq/design/tokens.css; keep in sync. HQ page, so the world colour is --l0. */
+:root{
+  --bg:#F2EEE3; --panel:#FCFAF4; --fg:#1E2A1F; --muted:#5A6152; --rule:#DCD5C3; --soft:#E9E3D3;
+  --accent:#2F6A3A; --accent-fg:#FFFFFF; --madder:#8A4A28; --gold:#C38E12; --flame:#B35E26;
+  --ok:#2C7A43; --warn:#A06400; --bad:#B13A2D;
+  --hero:#1D3A25; --hero-fg:#F4EEDC; --hero-mute:#BFCDAE;
+  --leaf:#5E9E4C; --bark:#6B4226; --l0:#66655A; --l1:#8A4A28; --l2:#2F6F78; --l3:#3B7A3A; --l4:#7A3F5E; --l5:#9C700E; --l6:#A8324F; --l7:#4A5590;
+  --f-display:"Rozha One","Noto Serif",Georgia,serif;
+  --f-body:"Anek Latin","Anek Telugu",ui-sans-serif,system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r-s:8px; --r-m:12px; --r-l:18px;
+  --shadow:0 1px 0 color-mix(in srgb,var(--fg) 6%,transparent),0 10px 24px -18px color-mix(in srgb,var(--accent) 55%,transparent);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1912; --panel:#16231A; --fg:#ECE7D8; --muted:#A8B39B; --rule:#2A3A2D; --soft:#1D2C21;
+  --accent:#8FCB8C; --accent-fg:#0F1912; --madder:#D98B5F; --gold:#E8B64A; --flame:#E5925A;
+  --ok:#6FD08F; --warn:#E8B64A; --bad:#F07A6B;
+  --hero:#17301F; --hero-fg:#F4EEDC; --hero-mute:#BFCDAE;
+  --leaf:#8FCB8C; --bark:#C08A5E; --l0:#B4B3A4; --l1:#D98B5F; --l2:#6FC2CB; --l3:#6FD08F; --l4:#D59AB9; --l5:#E8B64A; --l6:#FF7F9E; --l7:#9DA8E6;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1912; --panel:#16231A; --fg:#ECE7D8; --muted:#A8B39B; --rule:#2A3A2D; --soft:#1D2C21;
+  --accent:#8FCB8C; --accent-fg:#0F1912; --madder:#D98B5F; --gold:#E8B64A; --flame:#E5925A;
+  --ok:#6FD08F; --warn:#E8B64A; --bad:#F07A6B;
+  --hero:#17301F; --hero-fg:#F4EEDC; --hero-mute:#BFCDAE;
+  --leaf:#8FCB8C; --bark:#C08A5E; --l0:#B4B3A4; --l1:#D98B5F; --l2:#6FC2CB; --l3:#6FD08F; --l4:#D59AB9; --l5:#E8B64A; --l6:#FF7F9E; --l7:#9DA8E6;
+  color-scheme:dark}
+:root{ --world:var(--l0);
+  --temple:radial-gradient(circle at 7px 5px,var(--gold) 2.4px,transparent 2.8px) 0 0/14px 10px,radial-gradient(ellipse 3.2px 2px at 3.5px 5px,var(--leaf,#5E9E4C) 90%,transparent) 0 0/7px 10px; }
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+a{color:var(--accent)}
+body{margin:0;background-color:var(--bg);background-image:radial-gradient(color-mix(in srgb,var(--accent) 13%,transparent) 1px,transparent 1.4px);background-size:18px 18px;color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.app{max-width:860px;margin:0 auto;padding:16px 16px 28px;display:flex;flex-direction:column;gap:16px}
+header.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 100% 0,transparent 0 60px,color-mix(in srgb,var(--gold) 45%,var(--hero)) 61px 62px,transparent 63px),var(--hero);color:var(--hero-fg);border-radius:var(--r-l);padding:24px 16px;box-shadow:0 18px 40px -22px #1D3A25}
+header.hero::before,header.hero::after{content:"";position:absolute;left:0;right:0;height:10px;background:var(--temple);opacity:.9}
+header.hero::before{top:0}header.hero::after{bottom:0;transform:scaleY(-1)}
+.eyebrow{font:600 11.5px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:0 0 4px}
+h1{font-family:var(--f-display);font-weight:400;font-size:clamp(26px,6vw,36px);line-height:1.1;margin:0}
+h2{font:400 22px/1.15 var(--f-display);margin:0}
+.demo-flag{display:inline-block;margin-left:8px;background:var(--gold);color:#1E2A1F;border-radius:999px;padding:1px 8px;font:600 11px var(--f-mono);vertical-align:middle}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.kpi{background:color-mix(in srgb,var(--hero-fg) 10%,transparent);border-radius:var(--r-m);padding:8px 12px;min-width:0}
+.kpi b{display:block;font:400 21px/1.15 var(--f-display);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi span{font:600 10.5px var(--f-mono);color:var(--hero-mute)}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-l);box-shadow:var(--shadow);padding:16px;min-width:0}
+.card > * + *{margin-top:12px}
+.banner{margin:0;padding:8px 12px;border-radius:var(--r-m);font-size:14px;border:1px solid color-mix(in srgb,var(--warn) 40%,transparent);background:color-mix(in srgb,var(--warn) 10%,var(--panel))}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field label{font:600 11px var(--f-mono);color:var(--muted)}
+.field input,.field select{width:100%;min-height:44px;border:1px solid var(--rule);background:var(--panel);border-radius:var(--r-s);padding:8px 12px;font-size:15px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.presets{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;border:1px solid var(--rule);background:none;color:var(--muted);font-weight:600;font-size:13.5px;padding:8px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed="true"]{color:var(--hero-fg);background:var(--hero);border-color:var(--hero)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+.chips .chip{min-height:44px;font-size:14px;padding:8px 16px}
+.btn{min-height:44px;border:0;border-radius:999px;padding:8px 16px;font-weight:600;font-size:14px;cursor:pointer;background:var(--accent);color:var(--accent-fg);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--rule)}
+.btn.ok{background:var(--ok);color:#fff}
+.btn.danger{background:transparent;color:var(--bad);border:1px solid color-mix(in srgb,var(--bad) 45%,transparent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.total-line{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.total-line b{font:400 26px var(--f-display)}
+ul.invs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.inv{border:1px solid var(--rule);border-radius:var(--r-m);padding:12px;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+.inv::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--rule)}
+.inv.due::before{background:var(--gold)}.inv.late::before{background:var(--bad)}.inv.paid::before{background:var(--ok)}
+.inv .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.inv .num{font:600 13px var(--f-mono)}
+.inv .amt{font:400 22px var(--f-display);font-variant-numeric:tabular-nums}
+.inv .who{font-weight:600}
+.inv .meta{color:var(--muted);font-size:13px}
+.pill{display:inline-block;border-radius:999px;padding:1px 8px;font:600 11px var(--f-mono);white-space:nowrap}
+.pill.due{background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--warn)}
+.pill.late{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.pill.paid{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.pill.void{background:var(--soft);color:var(--muted)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.paybox{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.paybox .field{flex:1 1 160px}
+.empty{padding:20px 8px;text-align:center;color:var(--muted)}
+.signin{display:flex;flex-direction:column;gap:12px}
+.signin p{margin:0;color:var(--muted)}
+.inline{display:flex;gap:8px}.inline input{flex:1;min-width:0;min-height:44px;border:1px solid var(--rule);background:var(--panel);border-radius:var(--r-s);padding:8px 12px;font-size:15px}
+.toast{position:fixed;left:16px;right:16px;bottom:16px;margin:0 auto;max-width:520px;background:var(--hero);color:var(--hero-fg);border-radius:var(--r-m);padding:12px 16px;box-shadow:var(--shadow);font-size:14px}
+footer{color:var(--muted);font-size:12.5px;text-align:center}
+@media (max-width:420px){.row2{grid-template-columns:minmax(0,1fr)}}
+#key[aria-invalid=true]{border-color:var(--warn);box-shadow:0 0 0 2px var(--warn)}
+.skeleton{height:14px;border-radius:6px;background:linear-gradient(90deg,var(--soft),var(--rule),var(--soft));background-size:200% 100%;animation:sk 1.2s infinite linear;margin:12px 0}
+@keyframes sk{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.skeleton{animation:none}}
+.salons{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.salon .name{font-weight:600;overflow-wrap:anywhere}
+.salon.errors::before{background:var(--bad)}.salon.quiet::before{background:var(--gold)}.salon.ok::before{background:var(--ok)}.salon.paused::before{background:var(--muted)}
+.pill.errors{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.pill.quiet{background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--warn)}
+.pill.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.pill.paused{background:var(--soft);color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+.stats div{background:var(--soft);border-radius:var(--r-s);padding:6px 8px;min-width:0}
+.stats dt{font:600 10.5px var(--f-mono);color:var(--muted)}
+.stats dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.msgs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:88%;padding:8px 12px;border-radius:var(--r-m);background:var(--soft);overflow-wrap:anywhere;white-space:pre-wrap}
+.msg.out{align-self:flex-end;background:color-mix(in srgb,var(--accent) 16%,var(--panel))}
+.msg small{display:block;color:var(--muted);font:600 11px var(--f-mono);margin-bottom:2px}
+.signin a{display:inline-flex;align-items:center;min-height:44px}
+.lang{position:absolute;top:16px;right:16px;min-height:44px;min-width:44px;border:1px solid color-mix(in srgb,var(--hero-fg) 40%,transparent);background:none;color:var(--hero-fg);border-radius:999px;padding:8px 12px;font-weight:600;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <h1 id="title" data-t="title">Salons</h1>
+    <p class="eyebrow">Kalpa Labs · Admin</p>
+    <button class="lang" id="lang" type="button" lang="te">తెలుగు</button>
+    <div class="kpis" id="kpis" aria-live="polite"></div>
+  </header>
+
+  <section class="card signin" id="signin" hidden aria-labelledby="signin-h">
+    <h2 id="signin-h" data-t="open">Open admin</h2>
+    <p data-t="keyhelp">Paste your Kalpa admin key (the BILLING_ADMIN_KEY you saved in Netlify). It stays on this phone only.</p>
+    <form id="signin-form" class="inline">
+      <label class="sr" for="key">Admin key</label>
+      <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="Admin key" required>
+      <button class="btn" type="submit" data-t="openbtn">Open</button>
+    </form>
+    <p id="signin-err" role="alert"></p>
+    <p><a href="?demo=1" data-t="demo">See a demo with sample salons</a></p>
+  </section>
+
+  <section class="card" id="main" hidden aria-labelledby="list-h">
+    <h2 id="list-h" data-t="list">Health</h2>
+    <ul class="salons" id="salons" aria-busy="true"><li aria-hidden="true"><div class="skeleton"></div><div class="skeleton" style="width:70%"></div></li><li aria-hidden="true"><div class="skeleton"></div><div class="skeleton" style="width:55%"></div></li></ul>
+  </section>
+
+  <section class="card" id="view" hidden aria-labelledby="view-h" tabindex="-1">
+    <h2 id="view-h"></h2>
+    <p class="banner" data-t="ro">Read-only. Opening this was written to the audit log.</p>
+    <ul class="msgs" id="msgs"></ul>
+    <button class="btn ghost" type="button" id="close" data-t="back">Back to salons</button>
+  </section>
+  <footer id="foot"></footer>
+</div>
+<p class="toast" id="toast" role="status" hidden></p>
+
+<script src="admin.js"></script>
+</body>
+</html>

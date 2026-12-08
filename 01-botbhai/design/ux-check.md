@@ -29,3 +29,6 @@ Tests: `bash 01-botbhai/botbhai/tools/test-all.sh` (includes `test_web_ux.py` fo
 No ❌ left, so no new roadmap items. Also fixed while testing: `tools/test-all.sh` ignored failures inside its `a && b && c` chain of screen tests; each test now runs on its own line.
 
 Glow-up pages (A199): same template and patterns as the client SEO site above; worst-case data tested in `tools/test_glowup.py` (no sideways scroll at 360 px, WhatsApp button never covered, images sized to avoid layout shift, cover photo loads first).
+
+## A132 admin console (`web/admin.html`, 9 Dec 2026)
+Same 20 patterns as billing, checked in `tools/test_admin_ui.py` at 390 px light + dark: shimmer rows until data (`aria-busy`), empty state ("No salons yet"), worst-case name (long Telugu + emoji) wraps, two-tap pause instead of a pop-up, one action at a time (`S.busy`), offline and error toasts, every tap ≥ 44 px (the "See a demo" link was 19 px: fixed), EN / తెలుగు toggle, read-only support view with "logged" banner and masked numbers, focus moves to the opened view. Not relevant: search/filter (a handful of salons for now; add when > 30, no roadmap id yet).

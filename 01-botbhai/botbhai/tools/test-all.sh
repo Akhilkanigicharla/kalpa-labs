@@ -35,6 +35,7 @@ node tools/load_test.js   # A313: 50 web + 50 WhatsApp customers at once, forged
 node core/functions/opsalert.test.js
 NO_DELAY=1 node core/functions/paging.test.js
 NO_DELAY=1 node core/functions/billing.test.js
+node core/functions/admin.test.js
 NO_DELAY=1 node core/functions/paid.test.js   # A122 Paid button → one receipt, serial +1
 NO_DELAY=1 node core/functions/telegram.test.js
 NO_DELAY=1 node core/functions/chat-lang.test.js
@@ -73,6 +74,6 @@ python3 voice/test_recorded_tts.py
 if python3 -c "import pipecat" 2>/dev/null; then (cd voice && python3 test_prompt.py && python3 test_turns.py); else echo "(voice prompt test skipped: pip install -r voice/requirements.txt)"; fi
 # One command per line: with set -e, a failure inside an "a && b && c" chain (except the last) was silently ignored.
 if python3 -c "import playwright" 2>/dev/null; then
-  for t in screens test_inbox_ui test_inbox_pwa test_billing_ui test_dashboard_ui test_paid_ui test_turnstile_ui test_chat_ui test_web_ux test_taps csp_owner_pages; do python3 tools/$t.py; done
+  for t in screens test_inbox_ui test_inbox_pwa test_billing_ui test_admin_ui test_dashboard_ui test_paid_ui test_turnstile_ui test_chat_ui test_web_ux test_taps csp_owner_pages; do python3 tools/$t.py; done
 else echo "(390 px screen check skipped: needs Python Playwright + Chromium)"; fi
 echo "ALL BOTBHAI TESTS PASSED"

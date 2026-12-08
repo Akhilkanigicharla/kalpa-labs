@@ -1173,7 +1173,7 @@
  {
   "world": "b1",
   "priority": "P2",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-09T05:00:00Z",
   "context_chars": 20000,
   "id": "K307",
@@ -1185,8 +1185,9 @@
   ],
   "output": "00-hq/knowledge/K307.md",
   "min_items": 8,
-  "updated": "2026-12-08T20:59:08Z",
-  "tries": 1
+  "updated": "2026-12-09T04:45:00Z",
+  "tries": 1,
+  "note": "Used in web/admin.js (EN + Telugu labels). Claude added the words K307 lacked (resume, support view, health states). Hindi/Hinglish not needed: internal admin screen, not a customer chatbot."
  },
  {
   "world": "b1",
@@ -1223,5 +1224,39 @@
   ],
   "output": "00-hq/knowledge/K309.md",
   "min_items": 3
+ },
+ {
+  "world": "b1",
+  "priority": "P2",
+  "context_chars": 20000,
+  "id": "K310",
+  "owner": "Kavi",
+  "status": "todo",
+  "created": "2026-12-09T04:45:00Z",
+  "title": "A134 prep: owner app words in Telugu-first + English",
+  "details": "For the BotBhai owner PWA (dashboard + inbox) write: install prompt, offline banner, Web Push hand-over alert (max 60 chars), daily summary message (bookings, no-shows, money collected), empty states. Telugu script first, then English, Tenglish. Plain words a salon owner uses; no competitor wording.",
+  "read": [
+   "01-botbhai/README.md",
+   "01-botbhai/botbhai/web/dashboard.html"
+  ],
+  "output": "00-hq/knowledge/K310.md",
+  "min_items": 8
+ },
+ {
+  "world": "b1",
+  "priority": "P2",
+  "context_chars": 20000,
+  "id": "K311",
+  "owner": "Scout",
+  "status": "todo",
+  "created": "2026-12-09T04:45:00Z",
+  "title": "A135 prep: BotBhai policy pack outline with sources",
+  "details": "For the 8 policies in ROADMAP A135 (Terms, DPA, customer privacy notice, acceptable use, support/SLA, refund, data retention, incident response) list for each: what it must cover for an Indian SaaS processing salon customers WhatsApp data, the DPDP Act 2023 / DPDP Rules 2025 section or WhatsApp Business policy clause it rests on, with the official URL. Mark anything you could not source as UNVERIFIED. Draft only; a lawyer/CA reads it (C23).",
+  "read": [
+   "01-botbhai/README.md",
+   "00-hq/research/BRIEF.md"
+  ],
+  "output": "00-hq/knowledge/K311.md",
+  "min_items": 8
  }
 ]

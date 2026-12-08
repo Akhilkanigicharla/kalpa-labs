@@ -38,6 +38,11 @@
   [headers.values]
     X-Frame-Options = "DENY"
     Content-Security-Policy = "frame-ancestors 'none'; script-src 'self'"
+[[headers]]
+  for = "/admin.html"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    Content-Security-Policy = "frame-ancestors 'none'; script-src 'self'"
 
 # Private screens and sales papers (A193): never in search results. A header also covers PDFs, which can't carry a meta tag.
 [[headers]]
@@ -70,6 +75,10 @@
     X-Robots-Tag = "noindex, nofollow"
 [[headers]]
   for = "/billing.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+[[headers]]
+  for = "/admin.html"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 [[headers]]

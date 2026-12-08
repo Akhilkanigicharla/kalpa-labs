@@ -1,0 +1,102 @@
+// Kalpa admin console (A132): every salon's health on one phone screen, pause/resume a bot, read-only support view.
+//
+//   GET  /.netlify/functions/admin                         → { clients: [{ id, name, niche, active, health, last_message_at,
+//                                                              reminders_week, errors_today }] }
+//   POST { action: "pause" | "resume", client_id }         flips clients.active (every bot function skips paused salons)
+//   POST { action: "view", client_id }                     last 40 messages, numbers masked; written to audit_log FIRST
+//
+// Who gets in (kalpa_admin only): header  Authorization: Bearer <token>, where the token is either
+//   - BILLING_ADMIN_KEY (Akhil's existing 32+ character admin key, set by him in Netlify), or
+//   - a Supabase Auth access token of a user listed in kalpa_admins (A131; the login screen itself is A134).
+// A salon owner's or staff login gets 403. Nothing here can send, edit or delete a message.
+const crypto = require("crypto");
+const L = require("./_lib.js");
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const JWT = /^[\w-]{1,2000}\.[\w-]{1,4000}\.[\w-]{1,1000}$/;
+const DAY = 864e5;
+const send = (status, body) => { const r = L.json(status, body, false); r.headers["Cache-Control"] = "no-store"; return r; };
+const ipOf = (e) => (e.headers && (e.headers["x-nf-client-connection-ip"] || String(e.headers["x-forwarded-for"] || "").split(",")[0].trim())) || "unknown";
+
+// → { by } for an admin, "owner" for a signed-in non-admin, null otherwise.
+async function whoIs(event) {
+  const auth = (event.headers && (event.headers.authorization || event.headers.Authorization)) || "";
+  const got = (auth.match(/^Bearer\s+(\S{8,7000})$/) || [])[1] || "";
+  if (!got) return null;
+  const want = process.env.BILLING_ADMIN_KEY || "";
+  const h = (s) => crypto.createHash("sha256").update(s).digest();
+  if (want.length >= 32 && crypto.timingSafeEqual(h(got), h(want))) return { by: "admin-key" };
+  if (!JWT.test(got)) return null;
+  try { // Supabase checks the token's signature and expiry; we only trust the id it hands back.
+    const res = await fetch(`${process.env.SUPABASE_URL}/auth/v1/user`, { headers: { apikey: process.env.SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${got}` }, signal: AbortSignal.timeout(8000) });
+    if (!res.ok) return null;
+    const id = ((await res.json()) || {}).id;
+    if (!UUID.test(id || "")) return null;
+    const [row] = await L.db(`kalpa_admins?user_id=eq.${L.enc(id)}&select=user_id&limit=1`);
+    return row ? { by: id } : "owner";
+  } catch (e) { return null; }
+}
+
+const stamps = (obj, since) => Object.values(obj || {}).filter((v) => { const t = Date.parse(v); return Number.isFinite(t) && t >= since; }).length;
+const istMidnightIso = (ms = Date.now()) => new Date(Date.parse(L.istTodayIso(ms) + "T00:00:00+05:30")).toISOString();
+const mask = (n) => { const d = String(n || "").replace(/\D/g, ""); return d.length >= 4 ? "•••• " + d.slice(-4) : "••••"; };
+
+async function health() {
+  const clients = await L.dbAll("clients?select=id,name,niche,active,config,created_at");
+  const weekAgo = Date.now() - 7 * DAY, today = istMidnightIso();
+  const rows = await Promise.all(clients.map(async (c) => {
+    const id = L.enc(c.id);
+    const [[last], leads, members, errors] = await Promise.all([
+      L.db(`messages?client_id=eq.${id}&select=created_at&order=created_at.desc&limit=1`),
+      L.dbAll(`leads?client_id=eq.${id}&select=details`),
+      L.dbAll(`members?client_id=eq.${id}&select=reminders`),
+      L.db(`bot_errors?client_id=eq.${id}&at=gte.${L.enc(today)}&select=at&limit=1000`),
+    ]);
+    const reminders = leads.reduce((n, l) => n + stamps((l.details || {}).reminders, weekAgo), 0) + members.reduce((n, m) => n + stamps(m.reminders, weekAgo), 0);
+    const lastAt = last ? last.created_at : null;
+    const active = c.active !== false, errs = (errors || []).length;
+    const quiet = !lastAt || Date.now() - Date.parse(lastAt) > 3 * DAY;
+    return { id: c.id, name: String((c.config && c.config.business) || c.name || "").slice(0, 120), niche: c.niche, active,
+      health: !active ? "paused" : errs ? "errors" : quiet ? "quiet" : "ok", last_message_at: lastAt, reminders_week: reminders, errors_today: errs };
+  }));
+  const rank = { errors: 0, quiet: 1, ok: 2, paused: 3 };
+  return rows.sort((a, b) => rank[a.health] - rank[b.health] || a.name.localeCompare(b.name));
+}
+
+exports.handler = async (event) => {
+  const ip = ipOf(event);
+  if (!["GET", "POST"].includes(event.httpMethod)) return send(405, { error: "GET or POST" });
+  const who = await whoIs(event);
+  if (!who || who === "owner") {
+    if (!(await L.rateHit(`adminfail:${ip}`, 600, 20))) return send(429, { error: "Too many tries. Wait 10 minutes." });
+    return who === "owner" ? send(403, { error: "Kalpa admins only." }) : send(401, { error: "Sign in with the admin key." });
+  }
+  try {
+    if (event.httpMethod === "GET") return send(200, { clients: await health() });
+
+    if ((event.body || "").length > 4000) return send(413, { error: "Too big." });
+    let b; try { b = JSON.parse(event.body || "{}"); } catch (e) { return send(400, { error: "Bad JSON." }); }
+    if (!b || !["pause", "resume", "view"].includes(b.action)) return send(400, { error: "Unknown action." });
+    if (!UUID.test(String(b.client_id || ""))) return send(400, { error: "Bad client id." });
+    const id = L.enc(b.client_id);
+    const [client] = await L.db(`clients?id=eq.${id}&select=id,name,config,active&limit=1`);
+    if (!client) return send(404, { error: "No such salon." });
+
+    if (b.action === "view") { // no log, no look: the audit row must land before any message is read
+      try { await L.db("audit_log", { method: "POST", prefer: "return=minimal", body: { client_id: client.id, action: "support_view", detail: { by: who.by } } }); }
+      catch (e) { return send(503, { error: "Support view is off while the audit log is down." }); }
+      const msgs = await L.db(`messages?client_id=eq.${id}&select=contact,direction,body,created_at&order=created_at.desc&limit=40`);
+      return send(200, { read_only: true, client: { id: client.id, name: (client.config && client.config.business) || client.name },
+        messages: (msgs || []).map((m) => ({ contact: mask(m.contact), direction: m.direction === "out" ? "out" : "in", body: String(m.body || "").slice(0, 1000), at: m.created_at })) });
+    }
+
+    const active = b.action === "resume";
+    await L.db(`clients?id=eq.${id}`, { method: "PATCH", prefer: "return=minimal", body: { active } });
+    await L.db("audit_log", { method: "POST", prefer: "return=minimal", body: { client_id: client.id, action: `admin_${b.action}`, detail: { by: who.by } } });
+    return send(200, { id: client.id, active });
+  } catch (e) {
+    console.error("admin", e.message.slice(0, 120)); await L.opsAlert("admin", e);
+    return send(500, { error: "Something broke. Try again." });
+  }
+};
+exports._test = { stamps, mask, istMidnightIso };

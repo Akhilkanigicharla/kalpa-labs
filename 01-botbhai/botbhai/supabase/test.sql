@@ -193,6 +193,8 @@ begin
   if not ok then raise exception 'browser login can write directly'; end if;
   ok := false; begin perform revoke_dashboard_key(a); exception when insufficient_privilege then ok := true; end;
   if not ok then raise exception 'owner can call revoke_dashboard_key'; end if;
+  ok := false; begin perform 1 from bot_errors; exception when insufficient_privilege then ok := true; end;
+  if not ok then raise exception 'owner can read bot_errors (A132: server only)'; end if;
   reset role;
 
   -- staff of A: inbox + calendar of A, no billing, no members, only their own team row
@@ -240,5 +242,15 @@ begin
   if (select detail->>'user' from audit_log where client_id = a and action = 'takeover') is distinct from u_staff::text then raise exception 'takeover without who'; end if;
   if exists (select 1 from audit_log where detail::text like '%919811100001%') then raise exception 'customer number in audit log'; end if;
   perform set_config('request.jwt.claim.sub', '', true);
+end $$;
+-- A132: bot_errors keeps only short text and goes away with its salon
+do $$ declare c uuid; ok boolean := false; begin
+  insert into clients (name, niche) values ('Err Salon', 'salon') returning id into c;
+  insert into bot_errors (client_id, fn, detail) values (c, 'reminders', 'Meta 400');
+  begin insert into bot_errors (client_id, fn, detail) values (c, 'x', repeat('y', 161)); exception when check_violation then ok := true; end;
+  if not ok then raise exception 'bot_errors took a long detail'; end if;
+  if (select at from bot_errors where client_id = c) is null then raise exception 'bot_errors.at not filled'; end if;
+  delete from clients where id = c;
+  if exists (select 1 from bot_errors where client_id = c) then raise exception 'bot_errors outlived its salon'; end if;
 end $$;
 select 'schema checks passed';

@@ -162,13 +162,14 @@ exports.handler = async (event) => {
   for (const entry of body.entry || []) for (const change of entry.changes || []) {
     const v = change.value || {}; const pnid = v.metadata && v.metadata.phone_number_id;
     for (const msg of v.messages || []) {
+      let client = null;
       try {
         if (IGNORE.has(msg.type)) continue;                       // 👍 reactions etc. never get a bot reply
         if (!(await L.firstTime(msg.id))) continue;               // Meta retry → already handled
-        const [client] = await L.db(`clients?phone_number_id=eq.${L.enc(pnid)}&active=eq.true&select=*&limit=1`);
+        [client] = await L.db(`clients?phone_number_id=eq.${L.enc(pnid)}&active=eq.true&select=*&limit=1`);
         if (!client) { console.warn("no client for", pnid); continue; }
         await handleMessage(client, v, msg);
-      } catch (err) { console.error(err); await L.opsAlert("whatsapp", err); }
+      } catch (err) { console.error(err); if (client) await L.logError(client.id, "whatsapp", err); await L.opsAlert("whatsapp", err); }
     }
     if ((v.statuses || []).length) { // A287 cost meter: Meta's pricing object per delivered message
       try {

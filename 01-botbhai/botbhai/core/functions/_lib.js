@@ -39,6 +39,11 @@ async function rateHit(key, windowS, max) {
 // A312: failure → one line to Akhil's private Telegram (no customer data), max one per kind per hour across all copies.
 const { alertOps } = require("./_opsalert.js");
 const opsAlert = (fn, err) => alertOps({ app: "BotBhai", fn, err }, { allow: (key) => rateHit(key, 3600, 1) });
+// A132: one bot_errors row per failure of a salon's bot, so the admin console can show "errors today". Never throws.
+async function logError(clientId, fn, err) {
+  try { await db("bot_errors", { method: "POST", prefer: "return=minimal", body: { client_id: clientId, fn: String(fn).slice(0, 40), detail: String((err && err.message) || err).slice(0, 160) } }); }
+  catch (e) { console.error("bot_errors", e.message.slice(0, 80)); }
+}
 // ---------- Cloudflare Turnstile (free bot check) before a website booking is saved (A50).
 // Fails closed: no secret, no token, a used/forged token, a token for another action or Cloudflare unreachable → not ok.
 // No secret = "turnstile: off": bookings are paused, unless BOTBHAI_DEMO=1 (a private demo/preview deploy only).
@@ -196,5 +201,5 @@ function metaSignatureOk(event) {
 
 // A131: the database keeps only the SHA-256 of a dashboard key (a trigger hashes it and blanks the plain key).
 const keyHash = (t) => require("crypto").createHash("sha256").update(String(t), "utf8").digest("hex");
-module.exports = { keyHash, opsAlert, metaSignatureOk, db, dbAll, json, enc, rateHit, turnstileOk, clientToken, istTodayIso, firstTime, inboxStatus, busySlots, bookSlot, setBookingStatus, applyCalendarEvents, saveLead, forgetMinor,
+module.exports = { keyHash, opsAlert, logError, metaSignatureOk, db, dbAll, json, enc, rateHit, turnstileOk, clientToken, istTodayIso, firstTime, inboxStatus, busySlots, bookSlot, setBookingStatus, applyCalendarEvents, saveLead, forgetMinor,
   graph, sendTemplate, sendText, sendImage, sendReply, cardUrl, alertOwner, templatesFor, tplParam, GRAPH };

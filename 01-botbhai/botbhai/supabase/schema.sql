@@ -464,6 +464,19 @@ create policy team_read on client_users for select to authenticated
   using (user_id = auth.uid() or client_role(client_id) in ('owner','kalpa_admin'));
 drop policy if exists self_read on kalpa_admins;
 create policy self_read on kalpa_admins for select to authenticated using (user_id = auth.uid());
+-- A132 admin console: one row per failure of a salon's bot (reminders, day close, WhatsApp replies), counted as
+-- "errors today". Short error text only, never customer messages. Server (service_role) only; kept 30 days.
+create table if not exists bot_errors (
+  id        bigserial primary key,
+  client_id uuid references clients(id) on delete cascade,
+  fn        text not null check (length(fn) <= 40),
+  detail    text check (length(detail) <= 160),
+  at        timestamptz not null default now()
+);
+create index if not exists bot_errors_client_at on bot_errors (client_id, at desc);
+alter table bot_errors enable row level security;
+revoke all on bot_errors from anon, authenticated;
+-- housekeeping (daily): delete from bot_errors where at < now() - interval '30 days';
 -- housekeeping (daily): delete from rate_hits where at < now() - interval '1 day';
 -- housekeeping (monthly): delete from processed where at < now() - interval '30 days';
 -- housekeeping (monthly): delete from wa_charges where at < now() - interval '13 months';

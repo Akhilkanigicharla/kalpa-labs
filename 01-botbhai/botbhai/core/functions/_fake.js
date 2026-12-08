@@ -2,7 +2,7 @@
 module.exports = function installFake(seed) {
   Object.assign(process.env, { WA_VERIFY_TOKEN: "verify", WA_ACCESS_TOKEN: "x", WA_APP_SECRET: "appsecret", SUPABASE_URL: "https://fake.supabase.co", SUPABASE_SERVICE_ROLE_KEY: "k",
     TURNSTILE_SECRET_KEY: "ts-secret", TURNSTILE_SITE_KEY: "1x00000000000000000000AA" });
-  const store = Object.assign({ clients: [], vault: [], sessions: [], leads: [], messages: [], ad_stats: [], members: [], jobs: [], bookings: [], processed: [], invoices: [], invoice_counters: [], wa_charges: [] }, seed);
+  const store = Object.assign({ clients: [], vault: [], sessions: [], leads: [], messages: [], ad_stats: [], members: [], jobs: [], bookings: [], processed: [], invoices: [], invoice_counters: [], wa_charges: [], bot_errors: [], audit_log: [] }, seed);
   const graph = { sent: [], calls: [], responses: {}, turnstile: [] };
   const usedTokens = new Set();
   global.fetch = async (url, opts = {}) => {

@@ -354,5 +354,23 @@
   "playbook": "research-synthesist",
   "updated": "2026-12-08T07:04:23Z",
   "output": "00-hq/knowledge/R-b6-insight-20261208.md"
+ },
+ {
+  "id": "R-b6-enhance-20261208",
+  "world": "b6",
+  "priority": "P2",
+  "owner": "Pixel",
+  "title": "Weekly: 3 customer-visible improvements for 06-finops",
+  "details": "From the UX check and README, pick 3 improvements a real customer on a 390 px phone would notice (clearer copy, empty/loading/error states, fewer taps, Telugu/Hindi support). Each: what to change, where, and how to test it on a phone. No new colours or fonts (Kalpa design system).",
+  "read": [
+   "06-finops/design/ux-check.md",
+   "06-finops/README.md"
+  ],
+  "status": "todo",
+  "created": "2026-12-08T00:00:00Z",
+  "recurring": "enhance",
+  "updated": "2026-12-08T07:21:08Z",
+  "tries": 1,
+  "vigil_notes": "FIX:\n*   Improvement 3 is marked UNVERIFIED but claims DPDP compliance; DPDP does not mandate UI language, so remove the compliance claim or mark the specific legal interpretation UNVERIFIED.\n*   Improvement 2 cites \"44 px\" card height for skeletons; repo states 44 px is for tap targets (links/buttons), not necessarily table rows, so verify actual row height or remove specific dimension.\n*   Improvement 1 suggests replacing verified error copy; ensure the new copy retains the \"files are safe\" reassurance to match the verified UX pattern of graceful recovery."
  }
 ]

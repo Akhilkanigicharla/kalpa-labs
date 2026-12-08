@@ -1,55 +1,55 @@
 {
- "date": "2026-12-03",
+ "date": "2026-12-04",
  "paper_only": true,
  "rebalance_day": false,
- "run_ist": "2026-12-05 00:57",
+ "run_ist": "2026-12-08 05:33",
  "picks": {
   "SHRIRAMFIN": 2000,
-  "INDUSINDBK": 2000,
   "TATASTEEL": 2000,
   "GOLDBEES": 2000,
-  "RELIANCE": 2000
+  "INDUSINDBK": 2000,
+  "JSWSTEEL": 2000
  },
  "top10": [
-  [
-   "ADANIENT",
-   0.952
-  ],
   [
    "SHRIRAMFIN",
    0.942
   ],
   [
-   "INDUSINDBK",
+   "ADANIENT",
    0.933
   ],
   [
    "TATASTEEL",
-   0.913
+   0.923
   ],
   [
    "GOLDBEES",
-   0.865
+   0.923
+  ],
+  [
+   "INDUSINDBK",
+   0.885
   ],
   [
    "GRASIM",
-   0.837
-  ],
-  [
-   "RELIANCE",
-   0.779
+   0.885
   ],
   [
    "JSWSTEEL",
-   0.76
+   0.817
+  ],
+  [
+   "MON100",
+   0.788
   ],
   [
    "HINDALCO",
-   0.74
+   0.769
   ],
   [
-   "SBIN",
-   0.731
+   "SUNPHARMA",
+   0.769
   ]
  ]
 }

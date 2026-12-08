@@ -1,29 +1,26 @@
-WORLD CHECK · 2026-12-05 · alerts only (the bot trades the tested trend rule)
+WORLD CHECK · 2026-12-08 · alerts only (the bot trades the tested trend rule)
 Risk flags on: 1/4 (Global trend)
-  [!] Global trend: S&P 500 7,303 vs 200-day avg 7,367
-  [ ] Fear: India VIX 15.3 vs 1-year top-20% line 17.5
-  [ ] Dollar squeeze: US 10Y +0.24 pts and USD/INR -1.6% in 3 months (alert at +0.50 and +2%)
-  [ ] Oil shock: Brent -4.7% in 3 months (alert at +30%)
+  [!] Global trend: S&P 500 7,223 vs 200-day avg 7,369
+  [ ] Fear: India VIX 15.1 vs 1-year top-20% line 17.5
+  [ ] Dollar squeeze: US 10Y +0.20 pts and USD/INR -2.0% in 3 months (alert at +0.50 and +2%)
+  [ ] Oil shock: Brent -8.7% in 3 months (alert at +30%)
 Markets (last, 1 day, 3 months):
-  Nifty 50       25,648.50   -0.08%    +6.51%
-  India VIX          15.31   -4.91%   +36.82%
-  S&P 500         7,303.23   -1.39%    -5.38%
-  Nasdaq-100     26,985.21   -2.27%    -8.66%
-  Nikkei 225     61,609.90   +1.61%    -7.22%
-  Hang Seng      22,536.62   -0.56%   -10.62%
-  US 10Y yield        5.02%   -1.10%    +4.93%
-  Dollar index      104.91   -0.13%    +5.80%
-  USD/INR            92.96   -0.03%    -1.62%
-  Brent oil          91.75   -1.28%    -4.71%
-  US VIX             20.46  +10.83%   +30.15%
+  Nifty 50       25,698.90   +0.20%    +6.83%
+  India VIX          15.06   -1.63%   +31.07%
+  S&P 500         7,222.54   -1.02%    -5.88%
+  Nasdaq-100     26,454.18   -1.64%   -10.35%
+  Nikkei 225     59,944.73   -2.70%    -9.60%
+  Hang Seng      22,272.52   -1.17%   -13.17%
+  US 10Y yield        5.00%   -0.36%    +4.12%
+  Dollar index      104.68   -0.21%    +5.90%
+  USD/INR            92.97   +0.78%    -1.95%
+  Brent oil          89.40   -2.43%    -8.70%
+  US VIX             23.26   +7.34%   +41.31%
 Coming up (14 days):
   2026-12-10 US Fed (FOMC) decision, out after India close on Dec 9 US time; India reacts Dec 10
 Latest Fed news:
+  - Federal Reserve Board announces approval of application by First Bancorp
   - Federal Reserve Board finalizes rule that will allow U.S. banks and credit unions to use intermediaries to transfer funds through the FedNow® Service, the Federal Reserve’s instant payments infrastructure
-  - Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans
   - Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions
-Latest RBI news:
-  - RBI invites public comments on the draft Framework for Issuance of Bonds by banks
-  - Auction of State Government Securities
-  - Directions under Section 35 A read with Section 56 of the Banking Regulation Act, 1949 – Nagar Sahakari Bank Ltd., Maharajganj, U.P.
+Could not load: RBI news (HTTPError)
 Not investment advice.

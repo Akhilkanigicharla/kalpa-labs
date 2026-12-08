@@ -1,12 +1,11 @@
 {
- "date": "2026-12-04",
- "run_ist": "2026-12-05 00:57",
+ "date": "2026-12-07",
+ "run_ist": "2026-12-08 05:33",
  "paper_only": true,
  "funded": {
-  "rel_strength_10/5": 0.5,
-  "rel_strength_6/3": 0.158
+  "rel_strength_10/5": 0.5
  },
- "trades": 7,
- "net_rs": -161.44,
- "charges_rs": 92.81
+ "trades": 1,
+ "net_rs": -90.88,
+ "charges_rs": 25.92
 }

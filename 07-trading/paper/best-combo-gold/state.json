@@ -2,34 +2,34 @@
  "status": "running",
  "start": "2026-11-21",
  "end": "2027-05-21",
- "days_done": 13,
+ "days_done": 17,
  "risk_per_trade_pct": 0.25,
- "data_up_to": "2026-12-04 19:00:00",
- "trades": 77,
- "wins": 34,
- "losses": 42,
+ "data_up_to": "2026-12-07 23:00:00",
+ "trades": 84,
+ "wins": 37,
+ "losses": 46,
  "breakeven": 1,
- "win_rate": 0.442,
- "avg_r": 0.2,
- "total_r": 15.4,
+ "win_rate": 0.44,
+ "avg_r": 0.174,
+ "total_r": 14.6,
  "open_trades": [
+  {
+   "strategy": "MSNR fresh_v long 1h",
+   "t_in": "2026-12-07 01:00:00",
+   "side": "LONG"
+  },
   {
    "strategy": "MSNR qm long 1h",
    "t_in": "2026-12-04 07:00:00",
    "side": "LONG"
-  },
-  {
-   "strategy": "MSNR qm short 1h",
-   "t_in": "2026-12-04 16:00:00",
-   "side": "SHORT"
   }
  ],
- "profit_usd": 386.0,
- "worst_drop_pct": 2.0,
- "worst_day_usd": -53.0,
+ "profit_usd": 365.0,
+ "worst_drop_pct": 2.3,
+ "worst_day_usd": -103.0,
  "best_day_usd": 245.0,
  "max_open_together": 8,
- "trades_per_month": 77.0,
+ "trades_per_month": 84.0,
  "profit_months": "2 of 2",
  "backtest_expected": {
   "avg_r": 0.143,
@@ -47,13 +47,13 @@
    "total_r": -1.4
   },
   "MSNR fresh_v long 1h": {
-   "trades": 18,
-   "wins": 9,
+   "trades": 19,
+   "wins": 10,
    "losses": 9,
    "breakeven": 0,
-   "win_rate": 0.5,
-   "avg_r": 0.503,
-   "total_r": 9.1
+   "win_rate": 0.526,
+   "avg_r": 0.581,
+   "total_r": 11.0
   },
   "MSNR qm long 1h": {
    "trades": 3,
@@ -65,40 +65,40 @@
    "total_r": 2.9
   },
   "MSNR qm short 1h": {
-   "trades": 2,
+   "trades": 3,
    "wins": 1,
-   "losses": 1,
-   "breakeven": 0,
-   "win_rate": 0.5,
-   "avg_r": 0.492,
-   "total_r": 1.0
-  },
-  "EMA9 2h": {
-   "trades": 8,
-   "wins": 4,
-   "losses": 4,
-   "breakeven": 0,
-   "win_rate": 0.5,
-   "avg_r": 0.099,
-   "total_r": 0.8
-  },
-  "MSNR fresh_v long 2h": {
-   "trades": 10,
-   "wins": 4,
-   "losses": 5,
-   "breakeven": 1,
-   "win_rate": 0.4,
-   "avg_r": 0.287,
-   "total_r": 2.9
-  },
-  "MSNR fresh_v short 2h": {
-   "trades": 9,
-   "wins": 3,
-   "losses": 6,
+   "losses": 2,
    "breakeven": 0,
    "win_rate": 0.333,
-   "avg_r": -0.164,
-   "total_r": -1.5
+   "avg_r": -0.014,
+   "total_r": -0.0
+  },
+  "EMA9 2h": {
+   "trades": 9,
+   "wins": 4,
+   "losses": 5,
+   "breakeven": 0,
+   "win_rate": 0.444,
+   "avg_r": -0.024,
+   "total_r": -0.2
+  },
+  "MSNR fresh_v long 2h": {
+   "trades": 11,
+   "wins": 5,
+   "losses": 5,
+   "breakeven": 1,
+   "win_rate": 0.455,
+   "avg_r": 0.289,
+   "total_r": 3.2
+  },
+  "MSNR fresh_v short 2h": {
+   "trades": 10,
+   "wins": 3,
+   "losses": 7,
+   "breakeven": 0,
+   "win_rate": 0.3,
+   "avg_r": -0.197,
+   "total_r": -2.0
   },
   "MSNR qm long 2h": {
    "trades": 2,
@@ -110,22 +110,22 @@
    "total_r": -0.3
   },
   "EMA9 4h": {
-   "trades": 6,
+   "trades": 7,
    "wins": 4,
-   "losses": 2,
-   "breakeven": 0,
-   "win_rate": 0.667,
-   "avg_r": 0.6,
-   "total_r": 3.6
-  },
-  "MSNR fresh_v long 4h": {
-   "trades": 6,
-   "wins": 3,
    "losses": 3,
    "breakeven": 0,
-   "win_rate": 0.5,
+   "win_rate": 0.571,
+   "avg_r": 0.37,
+   "total_r": 2.6
+  },
+  "MSNR fresh_v long 4h": {
+   "trades": 7,
+   "wins": 4,
+   "losses": 3,
+   "breakeven": 0,
+   "win_rate": 0.571,
    "avg_r": 0.408,
-   "total_r": 2.4
+   "total_r": 2.9
   },
   "MSNR fresh_v short 4h": {
    "trades": 6,
@@ -147,8 +147,8 @@
   }
  },
  "with_layer_A325": {
-  "streak_sized_total_r": 6.7,
-  "streak_sized_profit_usd": 168.0,
+  "streak_sized_total_r": 7.0,
+  "streak_sized_profit_usd": 176.0,
   "near_news_trades": 6,
   "near_news_avg_r": 0.295
  },

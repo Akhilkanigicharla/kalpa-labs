@@ -1147,6 +1147,9 @@
   "status": "todo",
   "created": "2026-12-08T16:20:00Z",
   "output": "00-hq/knowledge/K303.md",
-  "min_items": 5
+  "min_items": 5,
+  "updated": "2026-12-08T16:43:08Z",
+  "tries": 1,
+  "vigil_notes": "FIX: incomplete, 0 of 5 required items. Write all 5, numbered 1 to 5."
  }
 ]

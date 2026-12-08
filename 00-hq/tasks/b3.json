@@ -575,7 +575,7 @@
  },
  {
   "world": "b3",
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-08T10:00:00Z",
   "priority": "P2",
   "owner": "Echo",
@@ -588,8 +588,8 @@
   "context_chars": 60000,
   "min_items": 150,
   "output": "00-hq/knowledge/K278.md",
-  "updated": "2026-12-08T02:18:09Z",
-  "tries": 2,
+  "updated": "2026-12-08T02:42:09Z",
+  "tries": 3,
   "vigil_notes": "FIX: incomplete, 0 of 150 required items. Write all 150, numbered 1 to 150."
  },
  {
@@ -607,6 +607,9 @@
   ],
   "context_chars": 60000,
   "min_items": 32,
-  "output": "00-hq/knowledge/K279.md"
+  "output": "00-hq/knowledge/K279.md",
+  "updated": "2026-12-08T02:43:12Z",
+  "tries": 1,
+  "vigil_notes": "FIX: incomplete, 0 of 32 required items. Write all 32, numbered 1 to 32."
  }
 ]

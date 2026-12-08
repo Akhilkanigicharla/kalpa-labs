@@ -2058,6 +2058,9 @@
   ],
   "context_chars": 20000,
   "output": "00-hq/knowledge/K306.md",
-  "min_items": 8
+  "min_items": 8,
+  "updated": "2026-12-08T22:51:25Z",
+  "tries": 1,
+  "vigil_notes": "FIX: incomplete, 0 of 8 required items. Write all 8, numbered 1 to 8."
  }
 ]

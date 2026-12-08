@@ -1,0 +1,44 @@
+{
+ "596 time-at-price 2009-2026": {
+  "trades": 1351,
+  "per_week": 1.5,
+  "win": 0.438,
+  "r": 0.039,
+  "r_h1": 0.054,
+  "r_h2": 0.024,
+  "r_recent": 0.03,
+  "usd": 277.0,
+  "buys": [
+   731,
+   0.053
+  ],
+  "sells": [
+   620,
+   0.023
+  ],
+  "r_stress": 0.014,
+  "passed": true,
+  "signals": 1745
+ },
+ "597 tick volume 2021-2026": {
+  "trades": 380,
+  "per_week": 1.5,
+  "win": 0.418,
+  "r": -0.02,
+  "r_h1": -0.026,
+  "r_h2": -0.014,
+  "r_recent": 0.029,
+  "usd": 24.0,
+  "buys": [
+   204,
+   0.126
+  ],
+  "sells": [
+   176,
+   -0.189
+  ],
+  "r_stress": -0.04,
+  "passed": false,
+  "signals": 484
+ }
+}

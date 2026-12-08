@@ -221,5 +221,23 @@
   "output": "00-hq/knowledge/K281.md",
   "min_items": 30,
   "updated": "2026-12-08T02:44:07Z"
+ },
+ {
+  "id": "R-b2-security-20261208",
+  "world": "b2",
+  "priority": "P1",
+  "owner": "Guard",
+  "title": "Weekly security + engineering review of 02-jobcard (from its eng-check)",
+  "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
+  "read": [
+   "02-jobcard/design/eng-check.md",
+   "02-jobcard/README.md"
+  ],
+  "status": "review",
+  "created": "2026-12-08T00:00:00Z",
+  "recurring": "security",
+  "playbook": "testing-reality-checker",
+  "updated": "2026-12-08T07:21:06Z",
+  "output": "00-hq/knowledge/R-b2-security-20261208.md"
  }
 ]

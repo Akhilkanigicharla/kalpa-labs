@@ -273,7 +273,9 @@
   "title": "A174 follow-up: India WhatsApp authentication rate from Meta's own INR rate card + Supabase default email limits",
   "details": "1) Meta's WhatsApp pricing page links INR/USD rate-card CSV/PDF files. Find the India 'Authentication' per-message rate (INR) in the current card and its effective date. 2) Supabase docs 'auth-smtp': the default email sender's hourly limit and who it can send to. 3) Brevo or Resend free plan daily email limit for one-time codes. Each fact: provider page URL + a second independent source + date read; write UNVERIFIED if the two disagree or one is missing. Never invent a number.",
   "min_items": 3,
-  "updated": "2026-12-08T12:30:00Z",
-  "output": "00-hq/knowledge/K293.md"
+  "updated": "2026-12-08T12:45:44Z",
+  "output": "00-hq/knowledge/K293.md",
+  "tries": 1,
+  "vigil_notes": "FIX: incomplete, 0 of 3 required items. Write all 3, numbered 1 to 3."
  }
 ]

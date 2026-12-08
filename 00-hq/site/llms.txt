@@ -10,3 +10,9 @@
 ## Pages
 
 - [Home](https://kalpalabs.dpdns.org/): what BotBhai does, the live AI demo, products, how it works, FAQ and the free pilot form.
+- [Exam kits](https://kalpalabs.dpdns.org/kits/): one-payment, no-expiry exam planners, trackers and exam-date alerts (Telugu for Telangana exams).
+- [TGPSC Group 2 kit](https://kalpalabs.dpdns.org/kits/tgpsc-group2/)
+- [TGPSC Group 3 kit](https://kalpalabs.dpdns.org/kits/tgpsc-group3/)
+- [SSC CGL kit](https://kalpalabs.dpdns.org/kits/ssc-cgl/)
+- [RRB NTPC kit](https://kalpalabs.dpdns.org/kits/rrb-ntpc/)
+- [GATE 2027 CS kit](https://kalpalabs.dpdns.org/kits/gate-2027-cs/)

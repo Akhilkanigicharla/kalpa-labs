@@ -150,3 +150,38 @@ def test_a175_age_tick_before_every_pay_link_and_privacy_line(monkeypatch, tmp_p
             box = before.rfind('<input type="checkbox" class="agechk"')
             assert box != -1 and "checked" not in before[box:before.find(">", box)] and S.AGE_LINE in before[box:], p
     assert ".agechk:not(:checked)~.pay{opacity:.5;pointer-events:none}" in h
+
+
+def test_a126_hero_text_contrast_4_5_light_and_dark(site):
+    """A126 (Lighthouse audit 8 Dec): hero badge + Telugu line were 3.87 and 1.93; WCAG AA needs 4.5 for body text."""
+    from playwright.sync_api import sync_playwright
+    h = functools.partial(type("Q", (http.server.SimpleHTTPRequestHandler,), {"log_message": lambda *a: None}), directory=str(site[0]))
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), h)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    url = f"http://127.0.0.1:{srv.server_address[1]}/"
+    js = """sel => [...document.querySelectorAll(sel)].map(e => {
+      const lum = c => { const v = c.match(/[\\d.]+/g).slice(0, 3).map(x => { x /= 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4 });
+                         return .2126 * v[0] + .7152 * v[1] + .0722 * v[2] };
+      let b = e, bg; do { bg = getComputedStyle(b).backgroundColor; b = b.parentElement } while (b && /rgba\\(0, 0, 0, 0\\)|transparent/.test(bg));
+      const [x, y] = [lum(getComputedStyle(e).color), lum(bg)].sort((p, q) => q - p);
+      return (x + .05) / (y + .05) })"""
+    low = []
+    try:
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            for scheme in ("light", "dark"):
+                for path in site[1]:
+                    pg = b.new_page(viewport={"width": 390, "height": 844}, color_scheme=scheme)
+                    pg.goto(url + path.removesuffix("index.html"), wait_until="load")
+                    low += [f"[{scheme}] {path} {s}: {r:.2f}" for s in (".hero .once", ".hero .te") for r in pg.evaluate(js, s) if r < 4.5]
+                    pg.close()
+            b.close()
+    finally:
+        srv.shutdown()
+    assert not low, low[:6]
+
+
+def test_a126_csp_lets_same_origin_fetch_robots(site):
+    """Lighthouse fetches /robots.txt from the page; default-src 'none' blocked it (SEO 92 -> must stay >= 95)."""
+    for p in site[1]:
+        assert "connect-src 'self'" in html(site, p)

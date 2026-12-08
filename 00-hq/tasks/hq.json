@@ -1807,5 +1807,22 @@
   "updated": "2026-12-08T07:03:21Z",
   "output": "00-hq/knowledge/R-hq-chief-20261208.md",
   "vigil_notes": "Claude check 8 Dec: invented ids, pushed Razorpay/payments against the build-mode rule. Recipe removed (daily-brief.yml already gives the top items)."
+ },
+ {
+  "id": "K290",
+  "world": "hq",
+  "priority": "P2",
+  "owner": "Scout",
+  "playbook": "product-trend-researcher",
+  "title": "A238 prep: Hugging Face Spaces free CPU tier facts for running n8n, with official URLs to verify",
+  "details": "For the A238 move (n8n from Render to a free Hugging Face Space): list free Space hardware (CPU, RAM, disk), sleep-after-inactivity rule, persistent storage rules, Docker Space limits, and licence notes for n8n (Sustainable Use License: what self-hosting for our own business allows). For each fact give the official huggingface.co or n8n.io page URL Claude must fetch to verify. Mark all numbers 'unverified'.",
+  "read": [
+   "00-hq/ROADMAP.md"
+  ],
+  "context_chars": 8000,
+  "status": "todo",
+  "created": "2026-12-08T08:55:00Z",
+  "output": "00-hq/knowledge/K290.md",
+  "min_items": 8
  }
 ]

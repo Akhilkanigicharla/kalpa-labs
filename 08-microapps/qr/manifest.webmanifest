@@ -1,0 +1,15 @@
+{
+  "name": "Kalpa QR",
+  "short_name": "Kalpa QR",
+  "description": "Free QR codes for links, UPI payments, Wi-Fi and text that never expire. Made on your phone.",
+  "lang": "en",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F2EEE3",
+  "theme_color": "#1D3A25",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

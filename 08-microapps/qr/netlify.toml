@@ -1,0 +1,18 @@
+# Kalpa QR on Netlify (free), a separate site with base directory 08-microapps/qr. NOT deployed: waits for Akhil's "go" (CLAUDE.md rule 9).
+# Static files only, no build, no server functions in v1. connect-src 'none': the page cannot send what people type anywhere.
+# Canonical/og/sitemap URLs assume https://kalpa-qr.netlify.app/ (unclaimed placeholder): change them if Akhil picks another address at launch.
+[build]
+  publish = "."
+  command = ""
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+    X-Frame-Options = "DENY"
+    Cross-Origin-Opener-Policy = "same-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; manifest-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests"
+

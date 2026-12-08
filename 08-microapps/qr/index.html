@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'none'; script-src 'self' file:; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: data:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1D3A25">
+<meta name="description" content="Kalpa QR: free QR codes for links, UPI payments, Wi-Fi and text that never expire. Made on your phone, nothing stored.">
+<title>Kalpa QR · Free QR codes that never expire</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="canonical" href="https://kalpa-qr.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kalpa QR">
+<meta property="og:title" content="Kalpa QR · Free QR codes that never expire">
+<meta property="og:description" content="Free QR codes for links, UPI payments, Wi-Fi and text that never expire. Made on your phone, nothing stored.">
+<meta property="og:url" content="https://kalpa-qr.netlify.app/">
+<meta property="og:image" content="https://kalpa-qr.netlify.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://kalpa-qr.netlify.app/#org", "url": "https://kalpalabs.dpdns.org/", "logo": "https://kalpa-qr.netlify.app/og.png", "name": "Kalpa Labs", "address": {"@type": "PostalAddress", "addressLocality": "Hyderabad", "addressRegion": "Telangana", "addressCountry": "IN"}}, {"@type": "WebSite", "@id": "https://kalpa-qr.netlify.app/#site", "name": "Kalpa QR", "url": "https://kalpa-qr.netlify.app/", "inLanguage": ["en", "te", "hi"], "publisher": {"@id": "https://kalpa-qr.netlify.app/#org"}}, {"@type": "WebApplication", "name": "Kalpa QR", "url": "https://kalpa-qr.netlify.app/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "inLanguage": ["en", "te", "hi"], "description": "Free QR codes for links, UPI payments, Wi-Fi and text that never expire. Made on your phone, nothing stored.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "publisher": {"@id": "https://kalpa-qr.netlify.app/#org"}}]}</script>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div class="brand">
+      <img src="icon.svg" alt="" width="40" height="40">
+      <div>
+        <h1>Kalpa QR</h1>
+        <p class="tag" data-t="tagline"></p>
+      </div>
+    </div>
+    <div class="tools">
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" class="pill" data-lang="en" lang="en">EN</button>
+        <button type="button" class="pill" data-lang="te" lang="te">తెలుగు</button>
+        <button type="button" class="pill" data-lang="hi" lang="hi">हिंदी</button>
+      </div>
+      <button type="button" class="pill" id="theme" data-t="theme"></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <form class="card" id="form" novalidate>
+    <h2 data-t="ask"></h2>
+    <div class="kinds" role="group" aria-label="QR type">
+      <button type="button" class="kind" data-kind="url" data-t="kUrl"></button>
+      <button type="button" class="kind" data-kind="upi" data-t="kUpi"></button>
+      <button type="button" class="kind" data-kind="wifi" data-t="kWifi"></button>
+      <button type="button" class="kind" data-kind="text" data-t="kText"></button>
+      <button type="button" class="kind" data-kind="phone" data-t="kPhone"></button>
+    </div>
+
+    <fieldset class="f" data-for="url">
+      <label><span data-t="fUrl"></span><input name="url" type="url" inputmode="url" autocomplete="url" maxlength="1000" placeholder="kalpalabs.in"></label>
+    </fieldset>
+    <fieldset data-for="upi" class="f hidden">
+      <label><span data-t="fVpa"></span><input name="vpa" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="320" placeholder="shopname@okaxis"></label>
+      <label><span data-t="fName"></span><input name="name" maxlength="60" autocomplete="organization"></label>
+      <label><span data-t="fAmount"></span><input name="amount" inputmode="decimal" maxlength="9" placeholder="0.00"><span class="hint" data-t="hAmount"></span></label>
+      <label><span data-t="fNote"></span><input name="note" maxlength="50"></label>
+    </fieldset>
+    <fieldset data-for="wifi" class="f hidden">
+      <label><span data-t="fSsid"></span><input name="ssid" maxlength="32" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+      <label><span data-t="fSec"></span><select name="security"><option value="WPA">WPA / WPA2 / WPA3</option><option value="WEP">WEP</option><option value="nopass" data-t="open"></option></select></label>
+      <label><span data-t="fPass"></span><input name="pass" type="password" maxlength="63" autocomplete="off"></label>
+      <label class="check"><input name="hidden" type="checkbox"><span data-t="fHidden"></span></label>
+    </fieldset>
+    <fieldset data-for="text" class="f hidden">
+      <label><span data-t="fText"></span><textarea name="text" maxlength="900"></textarea></label>
+    </fieldset>
+    <fieldset data-for="phone" class="f hidden">
+      <label><span data-t="fPhone"></span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="98480 00000"></label>
+    </fieldset>
+
+    <label><span data-t="fLevel"></span>
+      <select name="level"><option value="L" data-t="lvL"></option><option value="M" selected data-t="lvM"></option><option value="Q" data-t="lvQ"></option><option value="H" data-t="lvH"></option></select>
+    </label>
+    <button class="btn" type="submit" data-t="make"></button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+
+  <section class="card hidden" id="out" aria-live="polite">
+    <h2 data-t="ready"></h2>
+    <img class="qr" id="qr" alt="" width="320" height="320">
+    <p class="payload" id="payload"></p>
+    <div class="acts">
+      <a class="btn" id="png" download="kalpa-qr.png" href="#" data-t="png"></a>
+      <a class="btn ghost" id="svg" download="kalpa-qr.svg" href="#" data-t="svg"></a>
+    </div>
+    <p class="note gap" data-t="forever"></p>
+  </section>
+
+  <section class="card">
+    <h2 data-t="whyH"></h2>
+    <p data-t="why1"></p>
+    <p data-t="why2"></p>
+  </section>
+</main>
+<footer class="foot">
+  <a href="privacy.html" data-t="privacy"></a> · <span>Kalpa Labs, Hyderabad</span>
+</footer>
+<script src="vendor/qrcode.js"></script>
+<script src="src/payload.js"></script>
+<script src="src/render.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Kalpa QR
+
+> Free QR code maker by Kalpa Labs (Hyderabad, India). Makes static QR codes for web links, UPI payments, Wi-Fi logins, plain text and phone numbers entirely in the browser. Codes carry the data themselves, so they never expire and keep working even if this site goes away. No login, no analytics, nothing typed is sent to a server. Available in English, Telugu and Hindi.
+
+- [Make a QR code](https://kalpa-qr.netlify.app/): pick a type, fill the form, download PNG or SVG.
+- [Privacy notice](https://kalpa-qr.netlify.app/privacy): what is (not) collected, DPDP Act 2023.

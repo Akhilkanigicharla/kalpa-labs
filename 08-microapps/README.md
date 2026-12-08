@@ -13,7 +13,7 @@ Added by Akhil on 12 Nov 2026: "Add this as new earning model and work on it", a
 ## Apps
 | App | Problem (one) | Why (data, 12 Nov 2026) | Status |
 |---|---|---|---|
-| [Kalpa QR](qr/) | Dynamic QR codes that stop working when a trial ends | A dynamic-QR SaaS shows $7,524 MRR / 38,492 customers on TrustMRR; dynamic QR market ~$1.49B in 2026 (DIResearch); India is the fastest-growing QR market (Scanova); QR Code Generator Pro: 9,194 Trustpilot reviews averaging 1.5 stars over codes dying after 14 days (Pageloot, Trustpilot) | Building v1 (free tier, not live) |
+| [Kalpa QR](qr/) | Dynamic QR codes that stop working when a trial ends | A dynamic-QR SaaS shows $7,524 MRR / 38,492 customers on TrustMRR; dynamic QR market ~$1.49B in 2026 (DIResearch); India is the fastest-growing QR market (Scanova); QR Code Generator Pro: 9,194 Trustpilot reviews averaging 1.5 stars over codes dying after 14 days (Pageloot, Trustpilot) | v1 built 8 Dec (static never-expiring codes: link, UPI, Wi-Fi, text, phone; tests green; not live). Dynamic codes = v1.1 |
 
 Research: [research/idea-scan-2026-11-12.md](research/idea-scan-2026-11-12.md).
 

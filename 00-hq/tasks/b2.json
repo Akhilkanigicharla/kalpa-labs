@@ -242,7 +242,7 @@
  },
  {
   "priority": "P2",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-08T11:30:00Z",
   "id": "K292",
   "world": "b2",
@@ -254,7 +254,26 @@
   "title": "A174 prep: Supabase phone OTP cost in India vs WhatsApp authentication template",
   "details": "Find today's price per OTP in India for: Supabase phone auth via Twilio Verify, MessageBird, Vonage, Textlocal; and a WhatsApp Business 'authentication' template message (Meta pricing page, India rate). Also: does Supabase's 'Send SMS hook' let us send the OTP over WhatsApp? Each fact: provider page URL + a second source + date read; write UNVERIFIED where you can't find both. Output a table.",
   "min_items": 5,
-  "updated": "2026-12-08T10:58:14Z",
-  "output": "00-hq/knowledge/K292.md"
+  "updated": "2026-12-08T12:30:00Z",
+  "output": "00-hq/knowledge/K292.md",
+  "review_note": "Claude A174: every row blank/unverified and URLs unchecked; not used. Facts re-checked live in 02-jobcard/research/a174-login-cost.md."
+ },
+ {
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-08T12:30:00Z",
+  "id": "K293",
+  "world": "b2",
+  "owner": "Research",
+  "context_chars": 4000,
+  "read": [
+   "00-hq/audit/README.md",
+   "02-jobcard/research/a174-login-cost.md"
+  ],
+  "title": "A174 follow-up: India WhatsApp authentication rate from Meta's own INR rate card + Supabase default email limits",
+  "details": "1) Meta's WhatsApp pricing page links INR/USD rate-card CSV/PDF files. Find the India 'Authentication' per-message rate (INR) in the current card and its effective date. 2) Supabase docs 'auth-smtp': the default email sender's hourly limit and who it can send to. 3) Brevo or Resend free plan daily email limit for one-time codes. Each fact: provider page URL + a second independent source + date read; write UNVERIFIED if the two disagree or one is missing. Never invent a number.",
+  "min_items": 3,
+  "updated": "2026-12-08T12:30:00Z",
+  "output": "00-hq/knowledge/K293.md"
  }
 ]

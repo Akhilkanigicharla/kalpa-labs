@@ -47,13 +47,12 @@
    "08-microapps/qr/src/app.js"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-08T08:55:00Z",
   "output": "00-hq/knowledge/K287.md",
   "min_items": 20,
-  "updated": "2026-12-08T08:51:56Z",
-  "tries": 1,
-  "vigil_notes": "FIX: incomplete, 0 of 20 required items. Write all 20, numbered 1 to 20."
+  "updated": "2026-12-08T10:58:15Z",
+  "tries": 1
  },
  {
   "id": "K288",
@@ -69,13 +68,12 @@
    "00-hq/design/BRAND-WORDS.md"
   ],
   "context_chars": 12000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-08T08:55:00Z",
   "output": "00-hq/knowledge/K288.md",
   "min_items": 16,
-  "updated": "2026-12-08T08:52:48Z",
-  "tries": 1,
-  "vigil_notes": "FIX: incomplete, 5 of 16 required items. Write all 16, numbered 1 to 16."
+  "updated": "2026-12-08T10:59:05Z",
+  "tries": 1
  },
  {
   "id": "K289",

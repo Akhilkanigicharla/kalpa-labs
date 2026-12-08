@@ -64,7 +64,7 @@
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function put(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode: fine */ } }
 
-  var lang = T[get("kq-lang")] ? get("kq-lang") : "en", kind = "url", urls = [];
+  var lang = T[get("kq-lang")] ? get("kq-lang") : "en", kind = "url", urls = [], gen = 0;
   var form = $("#form"), err = $("#err");
 
   function paint() {
@@ -85,12 +85,12 @@
   }
   function blobUrl(data, type) { var u = URL.createObjectURL(new Blob([data], { type: type })); urls.push(u); return u; }
   function png(rows, cb) {
-    var q = 4, s = 16, n = rows.length, w = (n + q * 2) * s, c = document.createElement("canvas");
+    var mine = ++gen, q = 4, s = 16, n = rows.length, w = (n + q * 2) * s, c = document.createElement("canvas");
     c.width = c.height = w;
     var x = c.getContext("2d");
     x.fillStyle = "#FFFFFF"; x.fillRect(0, 0, w, w); x.fillStyle = "#111111";
     for (var r = 0; r < n; r++) for (var k = 0; k < n; k++) if (rows[r][k]) x.fillRect((k + q) * s, (r + q) * s, s, s);
-    c.toBlob(function (b) { if (b) { var u = URL.createObjectURL(b); urls.push(u); cb(u); } }, "image/png");
+    c.toBlob(function (b) { if (b && mine === gen) { var u = URL.createObjectURL(b); urls.push(u); cb(u); } }, "image/png");
   }
 
   form.addEventListener("submit", function (ev) {
@@ -98,7 +98,7 @@
     var t = T[lang], res = KalpaPayload.build(kind, fields());
     if (!res.ok) { err.textContent = t.e[res.error] || t.e.empty; $("#out").classList.add("hidden"); return; }
     var rows;
-    try { rows = KalpaRender.matrix(res.text, form.level.value); } catch (e) { err.textContent = t.e.overflow; return; }
+    try { rows = KalpaRender.matrix(res.text, form.level.value); } catch (e) { err.textContent = t.e.overflow; $("#out").classList.add("hidden"); return; }
     err.textContent = "";
     urls.forEach(URL.revokeObjectURL); urls = [];
     var svg = KalpaRender.svg(rows, { title: "QR" });

@@ -76,6 +76,18 @@ test("390 px phone, light + dark: every type makes a code that scans", async () 
       assert.match(await page.textContent("#err"), /UPI ID/);
       assert.ok(await page.isHidden("#out"));
 
+      // A127 (gstack /review): text that passes the form check but overflows the QR must not leave the
+      // previous code on screen (a customer would print the old code). 900 Telugu letters = 2,700 bytes > max.
+      await page.tap("[data-kind=url]");
+      await page.fill("[name=url]", "kalpalabs.in");
+      await page.tap("button[type=submit]");
+      await page.waitForSelector("#out:not(.hidden)");
+      await page.tap("[data-kind=text]");
+      await page.fill("[name=text]", "న".repeat(900));
+      await page.tap("button[type=submit]");
+      assert.match(await page.textContent("#err"), /QR/);
+      assert.ok(await page.isHidden("#out"), "old code still shown after overflow");
+
       // Telugu and Hindi switch every label.
       await page.tap("[data-lang=te]");
       assert.strictEqual(await page.getAttribute("html", "lang"), "te");

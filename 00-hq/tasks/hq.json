@@ -1965,10 +1965,11 @@
    "00-hq/AGENT-TOOLS.md"
   ],
   "context_chars": 12000,
-  "status": "todo",
+  "status": "done",
   "created": "2026-12-08T14:55:00Z",
   "output": "00-hq/knowledge/K301.md",
-  "min_items": 5
+  "min_items": 5,
+  "note": "A127 done by Claude from the vendored gstack files (00-hq/research/gstack-trial-2026-12-08.md); row not needed."
  },
  {
   "id": "K302",

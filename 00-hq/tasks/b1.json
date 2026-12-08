@@ -1131,5 +1131,22 @@
   "updated": "2026-12-08T12:45:10Z",
   "tries": 3,
   "vigil_notes": "FIX: incomplete, 0 of 6 required items. Write all 6, numbered 1 to 6."
+ },
+ {
+  "id": "K303",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Scout",
+  "title": "A131 prep: Supabase Auth + RLS plan for BotBhai owner logins",
+  "details": "Read the A131 row in 00-hq/ROADMAP.md and 01-botbhai/README.md. List, with the Supabase docs URL for each: (1) phone OTP vs email magic link on the Free plan and its default send limits, (2) how to put role owner/staff/kalpa_admin in a JWT claim (custom access token hook), (3) one RLS policy example per table keyed by client_id, (4) how to hash + revoke a dashboard_token, (5) an audit_log table design. Write UNVERIFIED next to any fact without a URL. No accounts, no keys.",
+  "read": [
+   "00-hq/ROADMAP.md",
+   "01-botbhai/README.md"
+  ],
+  "context_chars": 12000,
+  "status": "todo",
+  "created": "2026-12-08T16:20:00Z",
+  "output": "00-hq/knowledge/K303.md",
+  "min_items": 5
  }
 ]

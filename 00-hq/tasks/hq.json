@@ -1843,7 +1843,10 @@
   "status": "todo",
   "created": "2026-12-08T14:55:00Z",
   "output": "00-hq/knowledge/K294.md",
-  "min_items": 6
+  "min_items": 6,
+  "updated": "2026-12-08T14:47:22Z",
+  "tries": 1,
+  "vigil_notes": "FIX:\n*   Remove invented startup names (SalonBot, GymGuru, RealEstate-AI) and specific death causes; these are not in the repo files.\n*   Remove invented Razorpay problem IDs and specific problem descriptions; these are not in the repo files.\n*   Do not fabricate URLs for specific startup or problem pages; the repo only confirms the existence of the Loot Drop and Fix My Itch platforms, not these specific entries.\n*   The draft presents fabricated data as if it were retrieved from the tools; mark all specific findings as UNVERIFIED or remove them entirely to avoid hallucination."
  },
  {
   "id": "K295",
@@ -1860,7 +1863,10 @@
   "status": "todo",
   "created": "2026-12-08T14:55:00Z",
   "output": "00-hq/knowledge/K295.md",
-  "min_items": 6
+  "min_items": 6,
+  "updated": "2026-12-08T14:48:13Z",
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Item 1: Mark as UNVERIFIED; facts not in provided repo files.\n- Item 2: Mark as UNVERIFIED; facts not in provided repo files.\n- Item 3: Mark as UNVERIFIED; facts not in provided repo files.\n- Items 4-6: Mark as UNVERIFIED; specific problem statements not in repo files.\n- \"Idea for Akhil\": Remove; violates rule against picking/narrowing products without Akhil's yes."
  },
  {
   "id": "K296",

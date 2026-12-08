@@ -1173,7 +1173,7 @@
  {
   "world": "b1",
   "priority": "P2",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-09T05:00:00Z",
   "context_chars": 20000,
   "id": "K307",
@@ -1185,9 +1185,8 @@
   ],
   "output": "00-hq/knowledge/K307.md",
   "min_items": 8,
-  "updated": "2026-12-08T20:56:19Z",
-  "tries": 1,
-  "vigil_notes": "FIX: incomplete, 0 of 8 required items. Write all 8, numbered 1 to 8."
+  "updated": "2026-12-08T20:59:08Z",
+  "tries": 1
  },
  {
   "world": "b1",
@@ -1205,9 +1204,9 @@
   ],
   "output": "00-hq/knowledge/K308.md",
   "min_items": 7,
-  "updated": "2026-12-08T20:57:40Z",
-  "tries": 1,
-  "vigil_notes": "FIX: incomplete, 4 of 7 required items. Write all 7, numbered 1 to 7."
+  "updated": "2026-12-08T21:00:59Z",
+  "tries": 2,
+  "vigil_notes": "FIX:\n*   Add Hindi, Tenglish, and Hinglish translations for all questions (Rule: every Kalpa chatbot speaks 5 languages).\n*   Mark the \"Review link\" field as optional or remove it, as Google reviews are explicitly \"Not included yet\" in OFFER.md.\n*   Mark the \"Supported languages\" options as UNVERIFIED or limit to built features (OFFER.md lists Telugu, Hindi, English; Tenglish/Hinglish are not confirmed as distinct bot modes in the repo).\n*   Ensure the \"Owner WhatsApp\" field explicitly states this is for the *owner's* contact, not customer data, to align with DPDP/privacy rules."
  },
  {
   "world": "b1",

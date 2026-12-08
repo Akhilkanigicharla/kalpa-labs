@@ -16,3 +16,7 @@ Server days, gold M1 2009-2026, one trade a day.
 - **Step 3 (5 min):** after that H1 bar, the first 5-minute close above the highest high of the 6 bars before it (break). Order block = the last 5-minute bar that closed down among those 6 bars (none: no trade). Entry when a later M1 bar's low touches the order-block high (within 2 hours of the break), at the next minute's open; stop = order-block low - $0.10; target = the 1-hour range high (big target). Short mirror.
 - Exit at 23:45 server. Skip if stop < $1.50 or the target is not beyond the entry. Gates, spread $0.20, one trade at a time (A408 simulator).
 - Pass (A401): at least 200 trades; average R above zero before and after 1 Jan 2018, in the last two years, and at doubled spread. A pass earns the A442 money test; a fail changes nothing.
+
+## 2. Result (run 9 Dec 2026; rules pushed first in `fc219c8`)
+
+**Fails: 504 trades, 34.9% wins, -0.055R a trade.** Before 2018 +0.110, after -0.125, last two years -0.116, doubled spread -0.092; buys -0.112R, sells +0.009R. It worked on old gold and stopped working. Bot unchanged. Trials now 604.

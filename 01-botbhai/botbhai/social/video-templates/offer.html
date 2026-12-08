@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="{{lang}}" data-resolution="portrait">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<!-- Kalpa offer Reel (A118). Rendered by HyperFrames (Apache-2.0). CSS animations only, no network, no GSAP. -->
+<style>
+@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff)}
+@font-face{font-family:Baloo;src:url(fonts/baloo-2-latin-800-normal.woff)}
+@font-face{font-family:NotoTe;src:url(fonts/noto-sans-telugu-telugu-700-normal.woff)}
+:root{--bg:#F2EEE3;--panel:#FCFAF4;--fg:#1E2A1F;--muted:#5A6152;--accent:#2F6A3A;--accent-fg:#FFFFFF;--l1:#8A4A28;--gold:#C38E12}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:var(--fg);font-family:Baloo,NotoTe,sans-serif}
+.scene{position:absolute;inset:0;padding:140px 90px;display:flex;flex-direction:column;justify-content:center;gap:48px;opacity:0}
+.s1{animation:show 4s linear 0s both}.s2{animation:show 4s linear 4s both}.s3{animation:show 4s linear 8s both}
+@keyframes show{0%{opacity:0}6%{opacity:1}94%{opacity:1}100%{opacity:0}}
+@keyframes up{from{transform:translateY(80px);opacity:0}to{transform:none;opacity:1}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.biz{font-size:{{biz_size}}px;color:var(--l1);overflow-wrap:anywhere;animation:up .7s ease-out .2s both}
+.head{font-family:Anton,NotoTe,sans-serif;font-size:{{head_size}}px;line-height:1.05;overflow-wrap:anywhere;animation:up .8s ease-out .6s both}
+.bar{height:16px;width:60%;background:var(--accent);transform-origin:left;animation:grow .9s ease-out 1.2s both}
+.line{font-size:{{line_size}}px;line-height:1.2;background:var(--panel);border-left:16px solid var(--accent);padding:28px 36px;border-radius:12px;overflow-wrap:anywhere}
+.l0{animation:up .6s ease-out 4.3s both}.l1{animation:up .6s ease-out 4.8s both}.l2{animation:up .6s ease-out 5.3s both}
+.price{align-self:flex-start;font-family:Anton,NotoTe,sans-serif;font-size:110px;background:var(--gold);color:var(--fg);padding:10px 48px;border-radius:24px;animation:up .6s ease-out 6s both}
+.cta{font-family:Anton,NotoTe,sans-serif;font-size:{{cta_size}}px;line-height:1.05;overflow-wrap:anywhere;animation:up .7s ease-out 8.2s both}
+.wa{font-size:84px;background:var(--accent);color:var(--accent-fg);padding:24px 44px;border-radius:24px;align-self:flex-start;animation:up .7s ease-out 8.8s both}
+.nw{white-space:nowrap}
+.foot{font-size:40px;color:var(--muted);animation:up .7s ease-out 9.4s both}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1080" data-height="1920" data-no-timeline>
+  <section class="scene s1">
+    <div class="biz">{{business}}</div>
+    <div class="head">{{headline}}</div>
+    <div class="bar"></div>
+  </section>
+  <section class="scene s2">
+    {{lines_html}}
+    {{price_html}}
+  </section>
+  <section class="scene s3">
+    <div class="cta">{{cta}}</div>
+    <div class="wa">WhatsApp <span class="nw">{{whatsapp}}</span></div>
+    <div class="foot">{{business}}</div>
+  </section>
+</div>
+</body>
+</html>

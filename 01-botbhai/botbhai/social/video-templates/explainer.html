@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="{{lang}}" data-resolution="portrait">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<!-- Kalpa stickman explainer (A118). Our own SVG stickman (idea only from MIT kaomei/stickman-video-director,
+     none of its code or paid image/video services). Rendered by HyperFrames (Apache-2.0); CSS animations, no network. -->
+<style>
+@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff)}
+@font-face{font-family:Baloo;src:url(fonts/baloo-2-latin-800-normal.woff)}
+@font-face{font-family:NotoTe;src:url(fonts/noto-sans-telugu-telugu-700-normal.woff)}
+:root{--bg:#F2EEE3;--panel:#FCFAF4;--fg:#1E2A1F;--muted:#5A6152;--accent:#2F6A3A;--accent-fg:#FFFFFF;--l1:#8A4A28;--gold:#C38E12;--madder:#8A4A28}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:var(--fg);font-family:Baloo,NotoTe,sans-serif}
+.scene{position:absolute;inset:0;opacity:0}
+.s1{animation:show 4s linear 0s both}.s2{animation:show 4s linear 4s both}.s3{animation:show 4s linear 8s both}
+@keyframes show{0%{opacity:0}6%{opacity:1}94%{opacity:1}100%{opacity:0}}
+@keyframes up{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+@keyframes pop{0%{transform:scale(0)}80%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes walk{from{transform:translateX(-160px)}to{transform:translateX(420px)}}
+@keyframes legA{0%,100%{transform:rotate(22deg)}50%{transform:rotate(-22deg)}}
+@keyframes legB{0%,100%{transform:rotate(-22deg)}50%{transform:rotate(22deg)}}
+@keyframes ring{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes jump{0%,100%{transform:translateY(0)}50%{transform:translateY(-90px)}}
+@keyframes draw{from{stroke-dashoffset:400}to{stroke-dashoffset:0}}
+.cap{position:absolute;left:90px;right:90px;top:150px;font-family:Anton,NotoTe,sans-serif;font-size:{{cap_size}}px;line-height:1.08;overflow-wrap:anywhere;animation:up .7s ease-out both}
+.s1 .cap{animation-delay:.3s}.s2 .cap{animation-delay:4.3s}.s3 .cap{animation-delay:8.3s}
+.sub{position:absolute;left:90px;right:90px;bottom:170px;font-size:{{sub_size}}px;color:var(--muted);overflow-wrap:anywhere;animation:up .7s ease-out both}
+.s1 .sub{animation-delay:1s}.s2 .sub{animation-delay:5s}.s3 .sub{animation-delay:9s}
+svg{position:absolute;left:0;top:640px;width:1080px;height:760px}
+.man{stroke:var(--fg);stroke-width:14;stroke-linecap:round;fill:none}
+.walker{animation:walk 3.6s linear .2s both}
+.leg{transform-box:fill-box;transform-origin:top center}
+.legA{animation:legA .6s linear 0s 7 both}.legB{animation:legB .6s linear 0s 7 both}
+.phone{transform-box:fill-box;transform-origin:center;animation:ring .25s linear 0s 16 both}
+.bub{transform-box:fill-box;transform-origin:left bottom}
+.b0{animation:pop .45s ease-out 4.6s both}.b1{animation:pop .45s ease-out 5.4s both}.b2{animation:pop .45s ease-out 6.2s both}
+.hop{animation:jump .7s ease-in-out 8.6s 4 both}
+.nw{white-space:nowrap}
+.tick{stroke:var(--accent);stroke-width:26;fill:none;stroke-linecap:round;stroke-dasharray:400;animation:draw .8s ease-out 9.2s both}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1080" data-height="1920" data-no-timeline>
+  <section class="scene s1">
+    <div class="cap">{{problem}}</div>
+    <svg viewBox="0 0 1080 760" aria-hidden="true">
+      <g transform="translate(820 90)"><g class="phone"><rect x="0" y="0" width="120" height="200" rx="18" fill="var(--l1)"/><rect x="14" y="20" width="92" height="140" rx="6" fill="var(--panel)"/></g></g>
+      <g class="walker"><g class="man">
+        <circle cx="300" cy="230" r="58"/><line x1="300" y1="288" x2="300" y2="470"/>
+        <line x1="300" y1="330" x2="230" y2="420"/><line x1="300" y1="330" x2="370" y2="420"/>
+        <line class="leg legA" x1="300" y1="470" x2="300" y2="640"/><line class="leg legB" x1="300" y1="470" x2="300" y2="640"/>
+      </g></g>
+    </svg>
+    <div class="sub">{{problem_sub}}</div>
+  </section>
+  <section class="scene s2">
+    <div class="cap">{{solution}}</div>
+    <svg viewBox="0 0 1080 760" aria-hidden="true">
+      <g class="man">
+        <circle cx="260" cy="230" r="58"/><line x1="260" y1="288" x2="260" y2="470"/>
+        <line x1="260" y1="330" x2="200" y2="430"/><line x1="260" y1="330" x2="350" y2="300"/>
+        <line x1="260" y1="470" x2="210" y2="640"/><line x1="260" y1="470" x2="310" y2="640"/>
+      </g>
+      <rect x="340" y="230" width="70" height="120" rx="12" fill="var(--l1)"/>
+      <g class="bub b0"><rect x="470" y="80" width="480" height="110" rx="30" fill="var(--panel)" stroke="var(--fg)" stroke-width="6"/></g>
+      <g class="bub b1"><rect x="470" y="230" width="480" height="110" rx="30" fill="var(--accent)"/></g>
+      <g class="bub b2"><rect x="470" y="380" width="480" height="110" rx="30" fill="var(--panel)" stroke="var(--fg)" stroke-width="6"/></g>
+    </svg>
+    <div class="sub">{{solution_sub}}</div>
+  </section>
+  <section class="scene s3">
+    <div class="cap">{{result}}</div>
+    <svg viewBox="0 0 1080 760" aria-hidden="true">
+      <g class="hop"><g class="man">
+        <circle cx="330" cy="230" r="58"/><line x1="330" y1="288" x2="330" y2="470"/>
+        <line x1="330" y1="330" x2="250" y2="220"/><line x1="330" y1="330" x2="410" y2="220"/>
+        <line x1="330" y1="470" x2="280" y2="640"/><line x1="330" y1="470" x2="380" y2="640"/>
+      </g></g>
+      <path class="tick" d="M620 330 L720 440 L930 190"/>
+    </svg>
+    <div class="sub">{{cta}} · <span class="nw">WhatsApp {{whatsapp}}</span></div>
+  </section>
+</div>
+</body>
+</html>

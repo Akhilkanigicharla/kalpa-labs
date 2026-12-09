@@ -1381,14 +1381,14 @@
   ],
   "output": "00-hq/knowledge/K317.md",
   "min_items": 10,
-  "updated": "2026-12-09T07:22:47Z",
-  "tries": 1,
-  "vigil_notes": "FIX:\n- Mark all external legal sections (e.g., DPDP Act sections, Consumer Protection Act) as UNVERIFIED if not seen in repo files, or remove them.\n- Keep the list of fixes to at most 5 items.\n- Ensure no invented facts are used.\n- Check tone and plain English constraints."
+  "updated": "2026-12-09T07:49:17Z",
+  "tries": 2,
+  "vigil_notes": "FIX: incomplete, 5 of 10 required items. Write all 10, numbered 1 to 10."
  },
  {
   "world": "b1",
   "priority": "P2",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-09T12:30:00Z",
   "context_chars": 20000,
   "id": "K319",
@@ -1398,7 +1398,9 @@
   "read": [
    "01-botbhai/botbhai/web/activity.js"
   ],
-  "min_items": 20
+  "min_items": 20,
+  "updated": "2026-12-09T07:50:08Z",
+  "output": "00-hq/knowledge/K319.md"
  },
  {
   "world": "b1",

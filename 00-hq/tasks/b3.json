@@ -736,13 +736,13 @@
   ],
   "min_items": 30,
   "output": "00-hq/knowledge/K326.md",
-  "updated": "2026-12-09T16:47:14Z",
-  "tries": 1,
-  "vigil_notes": "FIX:\n- Complete the draft so it includes all 35 lines instead of cutting off at line 19.\n- Ensure all rows use proper Markdown table syntax."
+  "updated": "2026-12-09T16:49:23Z",
+  "tries": 2,
+  "vigil_notes": "FIX:\n- Complete all 35 topic lines up to row 35.\n- Ensure the table is not truncated."
  },
  {
   "world": "b3",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-09T19:45:00Z",
   "priority": "P2",
   "owner": "Echo",
@@ -755,9 +755,8 @@
   "min_items": 10,
   "details": "Read 03-kits/exam-kits/exams/tg-tet.json, key 'topics_te'. Check only the lines of Paper II sections 'Child Development and Pedagogy', 'Language I (Telugu)', 'Language II (English): Content', 'Language II (English): Pedagogy', 'Part IV option (a) Mathematics: Content', 'Part IV option (a) Mathematics: Pedagogy'. You are a Telangana school teacher reading it cold. For each line where the Telugu is wrong, misses a part of the English line, uses a term a Telangana TET student would not know, or changes a number, write one row: | English line (first 60 characters) | problem | better Telugu |. Skip fine lines. End with 'Lines checked: N'. Do not add content that is not in the English line.",
   "output": "00-hq/knowledge/K327.md",
-  "updated": "2026-12-09T16:48:23Z",
-  "tries": 1,
-  "vigil_notes": "FIX: incomplete, 0 of 10 required items. Write all 10, numbered 1 to 10."
+  "updated": "2026-12-09T16:50:25Z",
+  "tries": 1
  },
  {
   "world": "b3",

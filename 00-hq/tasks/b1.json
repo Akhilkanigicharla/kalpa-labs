@@ -1405,7 +1405,7 @@
  {
   "world": "b1",
   "priority": "P2",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-09T12:30:00Z",
   "context_chars": 20000,
   "id": "K320",
@@ -1417,8 +1417,8 @@
    "01-botbhai/botbhai/social/feed.py"
   ],
   "min_items": 10,
-  "updated": "2026-12-09T07:53:06Z",
+  "updated": "2026-12-09T07:54:45Z",
   "tries": 1,
-  "vigil_notes": "FIX: incomplete, 5 of 10 required items. Write all 10, numbered 1 to 10."
+  "output": "00-hq/knowledge/K320.md"
  }
 ]

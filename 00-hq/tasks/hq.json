@@ -2047,7 +2047,7 @@
  {
   "world": "hq",
   "priority": "P2",
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-09T03:30:00Z",
   "id": "K306",
   "owner": "Scout",
@@ -2059,8 +2059,8 @@
   "context_chars": 20000,
   "output": "00-hq/knowledge/K306.md",
   "min_items": 8,
-  "updated": "2026-12-09T00:50:55Z",
-  "tries": 2,
-  "vigil_notes": "FIX:\n*   Remove item 4 (\"b1 – social\") as it is not a distinct team in the registry; social tasks belong to the \"delivery\" team.\n*   Correct item 8 (\"b1 – platform-ops\") to reflect the \"Release Manager\" role (releases) rather than general \"infrastructure,\" which is not explicitly defined as a team.\n*   Ensure all labels strictly match the `team` keys in `registry.js` (sales, delivery, success, platform-dev, platform-test, platform-quality, platform-ops)."
+  "updated": "2026-12-09T00:55:09Z",
+  "tries": 3,
+  "vigil_notes": "FIX: incomplete, 0 of 8 required items. Write all 8, numbered 1 to 8."
  }
 ]

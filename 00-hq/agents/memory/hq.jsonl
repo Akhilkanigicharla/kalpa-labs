@@ -121,3 +121,4 @@
 {"at": "2026-12-08T20:57Z", "task": "K304", "lesson": "Vigil asked: incomplete, 1 of 5 required items. Write all 5, numbered 1 to 5."}
 {"at": "2026-12-08T22:51Z", "task": "K306", "lesson": "Vigil asked: incomplete, 0 of 8 required items. Write all 8, numbered 1 to 8."}
 {"at": "2026-12-09T00:50Z", "task": "K306", "lesson": "Vigil asked: Remove item 4 (\"b1 – social\") as it is not a distinct team in the registry; social tasks belong to the \"delivery\" team.; Correct item 8 (\"b1 – platform-ops\") to reflect the \"Release Manager\" role (releases) rather than general \"infrastructure,\" which is not explicitly defined as a team.; Ensure all labels strictly match the `team` keys in `registry.js` (sales, delivery, success, platf"}
+{"at": "2026-12-09T00:55Z", "task": "K306", "lesson": "Vigil asked: incomplete, 0 of 8 required items. Write all 8, numbered 1 to 8."}

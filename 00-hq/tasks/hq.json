@@ -1840,12 +1840,13 @@
    "00-hq/research/reel-2026-11-07-startup-tools.md"
   ],
   "context_chars": 8000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-08T14:55:00Z",
   "output": "00-hq/knowledge/K294.md",
   "min_items": 6,
   "updated": "2026-12-08T16:42:35Z",
-  "tries": 1
+  "tries": 1,
+  "note": "2026-12-09 A176 built by Claude from Loot Drop + Fix My Itch directly; draft not used (names/dates invented or UNVERIFIED)."
  },
  {
   "id": "K295",
@@ -1859,13 +1860,14 @@
    "00-hq/research/reel-2026-11-07-startup-tools.md"
   ],
   "context_chars": 8000,
-  "status": "rejected",
+  "status": "done",
   "created": "2026-12-08T14:55:00Z",
   "output": "00-hq/knowledge/K295.md",
   "min_items": 6,
   "updated": "2026-12-08T18:12:50Z",
   "tries": 3,
-  "vigil_notes": "FIX:\n*   Items 1-3 invent specific startup names, dates, and causes of death not present in the provided repo files; mark all as UNVERIFIED or remove.\n*   Items 4-6 invent specific problems, severities, and solutions not present in the provided repo files; mark all as UNVERIFIED or remove.\n*   The \"Idea for Akhil\" section invents a product concept and claims about user trust not found in the repo files; mark as UNVERIFIED or remove.\n*   The draft lists 6 items; the rule limits lists to 5 at most."
+  "vigil_notes": "FIX:\n*   Items 1-3 invent specific startup names, dates, and causes of death not present in the provided repo files; mark all as UNVERIFIED or remove.\n*   Items 4-6 invent specific problems, severities, and solutions not present in the provided repo files; mark all as UNVERIFIED or remove.\n*   The \"Idea for Akhil\" section invents a product concept and claims about user trust not found in the repo files; mark as UNVERIFIED or remove.\n*   The draft lists 6 items; the rule limits lists to 5 at most.",
+  "note": "2026-12-09 A176 built by Claude from Loot Drop + Fix My Itch directly; draft not used (names/dates invented or UNVERIFIED)."
  },
  {
   "id": "K296",
@@ -1879,13 +1881,14 @@
    "00-hq/research/reel-2026-11-07-startup-tools.md"
   ],
   "context_chars": 8000,
-  "status": "rejected",
+  "status": "done",
   "created": "2026-12-08T14:55:00Z",
   "output": "00-hq/knowledge/K296.md",
   "min_items": 6,
   "updated": "2026-12-08T18:19:59Z",
   "tries": 3,
-  "vigil_notes": "FIX:\n*   Items 1-3: Invented startup names, dates, and causes of death; mark as UNVERIFIED or remove if not in repo.\n*   Items 4-6: Invented specific problems not found in repo files; mark as UNVERIFIED.\n*   Idea: \"Plugs into existing WhatsApp groups\" violates TRAI/DPDP rules; restrict to opt-in 1:1 chat or owned channels."
+  "vigil_notes": "FIX:\n*   Items 1-3: Invented startup names, dates, and causes of death; mark as UNVERIFIED or remove if not in repo.\n*   Items 4-6: Invented specific problems not found in repo files; mark as UNVERIFIED.\n*   Idea: \"Plugs into existing WhatsApp groups\" violates TRAI/DPDP rules; restrict to opt-in 1:1 chat or owned channels.",
+  "note": "2026-12-09 A176 built by Claude from Loot Drop + Fix My Itch directly; draft not used (names/dates invented or UNVERIFIED)."
  },
  {
   "id": "K297",
@@ -1899,12 +1902,13 @@
    "00-hq/research/reel-2026-11-07-startup-tools.md"
   ],
   "context_chars": 8000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-08T14:55:00Z",
   "output": "00-hq/knowledge/K297.md",
   "min_items": 6,
   "updated": "2026-12-08T18:23:02Z",
-  "tries": 2
+  "tries": 2,
+  "note": "2026-12-09 A176 built by Claude from Loot Drop + Fix My Itch directly; draft not used (names/dates invented or UNVERIFIED)."
  },
  {
   "id": "K298",
@@ -1918,12 +1922,13 @@
    "00-hq/research/reel-2026-11-07-startup-tools.md"
   ],
   "context_chars": 8000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-08T14:55:00Z",
   "output": "00-hq/knowledge/K298.md",
   "min_items": 6,
   "updated": "2026-12-08T18:28:18Z",
-  "tries": 2
+  "tries": 2,
+  "note": "2026-12-09 A176 built by Claude from Loot Drop + Fix My Itch directly; draft not used (names/dates invented or UNVERIFIED)."
  },
  {
   "id": "K299",
@@ -1937,12 +1942,13 @@
    "00-hq/research/reel-2026-11-07-startup-tools.md"
   ],
   "context_chars": 8000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-08T14:55:00Z",
   "output": "00-hq/knowledge/K299.md",
   "min_items": 6,
   "updated": "2026-12-08T18:29:08Z",
-  "tries": 1
+  "tries": 1,
+  "note": "2026-12-09 A176 built by Claude from Loot Drop + Fix My Itch directly; draft not used (names/dates invented or UNVERIFIED)."
  },
  {
   "id": "K300",
@@ -1956,12 +1962,13 @@
    "00-hq/research/reel-2026-11-07-startup-tools.md"
   ],
   "context_chars": 8000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-08T14:55:00Z",
   "output": "00-hq/knowledge/K300.md",
   "min_items": 6,
   "updated": "2026-12-08T20:55:44Z",
-  "tries": 1
+  "tries": 1,
+  "note": "2026-12-09 A176 built by Claude from Loot Drop + Fix My Itch directly; draft not used (names/dates invented or UNVERIFIED)."
  },
  {
   "id": "K301",
@@ -2080,5 +2087,21 @@
   "min_items": 8,
   "updated": "2026-12-09T06:13:39Z",
   "tries": 1
+ },
+ {
+  "id": "K323",
+  "world": "hq",
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-09T14:30:00Z",
+  "context_chars": 20000,
+  "owner": "Vigil",
+  "title": "A176 goldfish review: failure + demand note",
+  "details": "Fresh-eyes review of 00-hq/research/a176-failure-demand.md. Write numbered items 1 to 8: each one a concrete weakness (a lesson that does not follow from the 'why it died' line, a Fix My Itch match that is a stretch, a missing world risk, an idea that breaks rule 0 or SEBI/ASCI/DPDP rules), quoting the line and saying how to fix it. Do not invent startups, scores or URLs; if unsure write UNVERIFIED.",
+  "read": [
+   "00-hq/research/a176-failure-demand.md"
+  ],
+  "output": "00-hq/knowledge/K323.md",
+  "min_items": 8
  }
 ]

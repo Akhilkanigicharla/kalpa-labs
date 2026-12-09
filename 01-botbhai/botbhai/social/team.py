@@ -18,7 +18,7 @@ import json
 import pathlib
 import sys
 
-from . import analyst, approve, compliance, copywriter, design, plan, publish
+from . import analyst, approve, compliance, copywriter, design, feed as feedmod, plan, publish
 
 
 def build(setup: str, start: dt.date, weeks: int, out: pathlib.Path, *, overrides: dict | None = None,
@@ -56,6 +56,7 @@ def main(argv=None) -> int:
     ap.add_argument("--reply")
     ap.add_argument("--publish", action="store_true")
     ap.add_argument("--live", action="store_true")
+    ap.add_argument("--feed", action="store_true", help="A136: ask the owner in the owner app; post only what they OK there")
     ap.add_argument("--base-url", default="https://example.invalid/social/")
     ap.add_argument("--ig-user", default="IG_USER_ID")
     ap.add_argument("--page", default=None)
@@ -70,9 +71,14 @@ def main(argv=None) -> int:
         print(analyst.report(rows))
         print(json.dumps(analyst.new_weights(rows)))
         return 0
-    if a.reply or a.publish:
+    if a.reply or a.publish or a.feed:
         m = json.loads((out / "manifest.json").read_text())
-        if a.reply:
+        fd = feedmod.Feed() if a.feed else None
+        if fd and not a.publish:
+            print(f"asked the owner about {feedmod.ask(fd, m)} drafts in the owner app")
+        if fd and a.publish:
+            feedmod.sync(fd, m)
+        if a.reply and not fd:
             r = approve.parse_reply(a.reply, len(m["items"]))
             if r["unknown"]:
                 print("Couldn't understand the reply; ask the owner again.")
@@ -84,9 +90,13 @@ def main(argv=None) -> int:
                 try:
                     it.update(pub.publish(it))
                     print("posted" if a.live else "dry run", it["id"])
+                    if fd and a.live:
+                        feedmod.done(fd, m, it, True, f"posted {it.get('media_id', '')}")
                 except publish.GraphError as e:
                     it["error"] = str(e)
                     print("skipped", it["id"], e)
+                    if fd and a.live:
+                        feedmod.done(fd, m, it, False, str(e))
         (out / "manifest.json").write_text(json.dumps(m, ensure_ascii=False, indent=1), encoding="utf-8")
         print({s: sum(1 for i in m["items"] if i["status"] == s) for s in {i["status"] for i in m["items"]}})
         return 0

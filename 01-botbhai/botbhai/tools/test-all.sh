@@ -37,6 +37,7 @@ NO_DELAY=1 node core/functions/paging.test.js
 NO_DELAY=1 node core/functions/billing.test.js
 node core/functions/admin.test.js
 NO_DELAY=1 node core/functions/push.test.js   # A134 owner app alerts: VAPID + aes128gcm (http_ece golden), subscribe rules, hand-over + 9 PM summary
+NO_DELAY=1 node core/functions/activity.test.js   # A136 agent ↔ owner feed: per-agent keys, OK/No once, posts only after OK
 NO_DELAY=1 node core/functions/onboard.test.js   # A133 form → config → invite → 10 test chats → owner go live
 NO_DELAY=1 node core/functions/paid.test.js   # A122 Paid button → one receipt, serial +1
 NO_DELAY=1 node core/functions/telegram.test.js
@@ -60,6 +61,7 @@ for st in salon gym realestate examkits; do  # 20 Kalpa SEO checks on a sample c
 done
 python3 tools/test_cards.py
 python3 social/test_social.py
+python3 tools/test_activity_feed.py   # A136 check: Social Team draft → feed → owner taps OK at 390 px → only then posted
 python3 social/test_youtube.py
 python3 social/test_voiceover.py
 python3 social/test_captions.py

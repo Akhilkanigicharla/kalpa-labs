@@ -40,6 +40,7 @@
       if (r.status === 401) { store.set(""); S.key = ""; return showSignin("That key didn't work. Check it and paste again."); }
       if (r.status !== 200) return toast("Couldn't load. Retrying soon.");
       S.data = r.data; render();
+      if (window.Activity && !S.actOn) { S.actOn = true; window.Activity.start(S.key, DEMO); } // A136 team feed
     }, function () { toast(S.data ? "You're offline: showing the last data." : "You're offline. Retrying soon."); });
   }
 

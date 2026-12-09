@@ -35,3 +35,19 @@ Same 20 patterns as billing, checked in `tools/test_admin_ui.py` at 390 px light
 
 ## A135 policy pack (`web/legal/`, 9 Dec 2026)
 Static text pages, no forms or scripts. Checked in `tools/test_legal_pack.py` at 390 px light + dark: tap sweep (every button/list link ≥ 44 px, nothing covered), no sideways scroll (tables scroll inside their own box), Kalpa tokens + dark theme, Telugu summary at the top of every page, plain-English headings, one clear way back ("All policies" / "Back to the app"). Patterns about loading, empty, error, undo, forms and double-submit: not relevant (no data, no actions). Drafts are `noindex` until the lawyer read (C23), so the 20 SEO checks run when that flag is lifted at go-live.
+
+## A136 team activity feed (dashboard "Your team's work" card, 9 Dec 2026)
+Checked in `botbhai/tools/test_activity_feed.py` at 390 px light + dark (real built dashboard, OK + No taps, no sideways scroll, buttons ≥ 44 px on screen, no page errors).
+| # | Pattern | Status |
+|---|---|---|
+| 1 | Clear next action | done: pending cards first-class, "OK, post it" / "No" on the card; "N need your OK" pill in the header |
+| 2 | Feedback on every tap | done: buttons disable at once, toast says what happens next, pill changes to "OK'd · posting soon" / "You said no" |
+| 3 | Undo / safe defaults | done: nothing posts without OK; No is final by design (re-ask makes the agent send a new card); decision audited |
+| 4 | Empty state | done: "Nothing yet. When your agents do something, it shows here." (EN + Telugu) |
+| 5 | Loading / offline | done: offline toast, tap again later; feed loads after the dashboard data |
+| 6 | Errors in plain words | done: 409 "Already decided" reloads; other errors "Couldn't save. Try again." |
+| 7 | Language | done: every word EN + Telugu through OwnerApp.t; agent names translated |
+| 8 | Tap targets ≥ 44 px | done (tested) |
+| 9 | Long / hostile text | done: server strips control + bidi chars, caps title 140 / body 1000; page uses text nodes only; body clamps at 5 lines |
+| 10 | Pagination | done: 30 per page, "Show more" with a cursor |
+| 11–20 | Dark mode, contrast, focus, no layout shift, consistent tokens, one primary per card, plain status words, relative time, no jargon, privacy | done: Kalpa tokens only (pill/btn classes), checked light + dark; no phone numbers or client ids in the feed |

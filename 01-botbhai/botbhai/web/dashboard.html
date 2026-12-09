@@ -89,6 +89,16 @@ h2{font:400 21px/1.15 var(--f-display);margin:0}
 .slot .what{color:var(--muted);font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .slot.past{opacity:.6}
 .slot.now{background:color-mix(in srgb,var(--gold) 10%,transparent);border-radius:var(--r-s);padding-inline:8px;margin-inline:-8px}
+.acts{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}
+.act{border:1px solid var(--rule);border-radius:12px;padding:10px 12px;display:grid;gap:4px;min-width:0}
+.act.ask{border-color:color-mix(in srgb,var(--flame) 50%,var(--rule))}
+.act-top{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.act-who{font-weight:600;font-size:13px}
+.act-title{margin:0;font-weight:600;overflow-wrap:anywhere}
+.act-body{margin:0;color:var(--muted);font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.act-btns{justify-content:flex-start;gap:8px;margin-top:4px}
+.act-btns .btn{min-width:88px}
+#act-more{margin-top:10px;width:100%}
 .pill{display:inline-block;border-radius:999px;padding:1px 8px;font:600 11px var(--f-mono);white-space:nowrap}
 .pill.booked{background:color-mix(in srgb,var(--l2) 16%,transparent);color:var(--l2)}
 .pill.sure{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
@@ -178,6 +188,7 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.45)}
       <div class="kpis" id="kpis"></div>
       <p class="day-sum" id="day-sum" aria-live="polite"></p>
       <div class="card" style="margin-top:16px"><div class="row"><h2 data-te="ఈరోజు బుకింగ్‌లు">Today's bookings</h2><span class="muted small" id="tomorrow"></span></div><ul class="timeline" id="timeline"><li><div class="skeleton"></div><div class="skeleton"></div></li></ul></div>
+      <div class="card" id="activity" style="margin-top:16px" hidden aria-labelledby="act-h"><div class="row"><h2 id="act-h" data-te="మీ టీమ్ పని">Your team's work</h2><span class="pill hot" id="act-pending" hidden></span></div><ul class="acts" id="acts" aria-live="polite"></ul><button class="btn ghost" id="act-more" type="button" hidden data-te="ఇంకా చూపించు">Show more</button></div>
     </section>
     <section id="pane-leads" role="tabpanel" aria-label="Leads" hidden>
       <div class="card">
@@ -238,6 +249,7 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.45)}
 
 <script src="daysummary.js"></script>
 <script src="ownerapp.js"></script>
+<script src="activity.js"></script>
 <script src="dashboard.js"></script>
 </body>
 </html>

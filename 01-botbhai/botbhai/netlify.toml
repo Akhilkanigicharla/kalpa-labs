@@ -87,6 +87,11 @@
   for = "/admin.html"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+# A135 policy drafts stay out of Google until the lawyer read (C23)
+[[headers]]
+  for = "/legal/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
 [[headers]]
   for = "/invoice-sample.html"
   [headers.values]

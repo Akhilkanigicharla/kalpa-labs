@@ -1329,7 +1329,7 @@
  {
   "world": "b1",
   "priority": "P2",
-  "status": "todo",
+  "status": "done",
   "created": "2026-12-09T09:00:00Z",
   "context_chars": 20000,
   "id": "K315",
@@ -1340,7 +1340,8 @@
    "01-botbhai/botbhai/web/ownerapp.js"
   ],
   "output": "00-hq/knowledge/K315.md",
-  "min_items": 8
+  "min_items": 8,
+  "note": "superseded 2026-12-09: A136 built with EN + Telugu words in web/activity.js; K319 reviews them"
  },
  {
   "world": "b1",
@@ -1376,6 +1377,37 @@
    "01-botbhai/botbhai/web/legal/acceptable-use.html"
   ],
   "output": "00-hq/knowledge/K317.md",
+  "min_items": 10
+ },
+ {
+  "world": "b1",
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-09T12:30:00Z",
+  "context_chars": 20000,
+  "id": "K319",
+  "owner": "Kavi",
+  "title": "A136 Telugu review: team activity feed words",
+  "details": "Review every Telugu string in 01-botbhai/botbhai/web/activity.js (the T(English, Telugu) pairs: agent names, status words, buttons, toasts, empty state) as a Hyderabad salon owner would read them on a phone. Write numbered items 1 to 20: the English, our Telugu, a better Telugu if ours is stiff, wrong or too long for a button (buttons max 18 characters), and why. Keep the meaning exactly; do not add promises. Say OK where ours is already good.",
+  "read": [
+   "01-botbhai/botbhai/web/activity.js"
+  ],
+  "min_items": 20
+ },
+ {
+  "world": "b1",
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-09T12:30:00Z",
+  "context_chars": 20000,
+  "id": "K320",
+  "owner": "Vigil",
+  "title": "A136 goldfish review: abuse cases for the agent approval feed",
+  "details": "Fresh-eyes security review of 01-botbhai/botbhai/core/functions/activity.js and social/feed.py. List numbered findings 1 to 10: a way an agent, a leaked agent key, another salon, or a hostile customer text could post without the owner's OK, see another salon's data, flood the owner, or confuse the owner into tapping OK on something different from what gets posted. For each: the line, the attack in one sentence, how bad (high/medium/low), and a fix. Write NONE FOUND for a category you checked and found safe. Do not rewrite the code.",
+  "read": [
+   "01-botbhai/botbhai/core/functions/activity.js",
+   "01-botbhai/botbhai/social/feed.py"
+  ],
   "min_items": 10
  }
 ]

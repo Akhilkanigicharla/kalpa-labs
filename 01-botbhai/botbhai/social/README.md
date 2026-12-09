@@ -15,6 +15,9 @@ python3 -m social.team --setup salon --start 2026-10-19 --weeks 4 --out out/soci
 python3 -m social.team --out out/social --reply "skip 3, rest ok"      # owner's WhatsApp answer
 python3 -m social.team --out out/social --publish --base-url https://<public-folder>/ --ig-user <IG user id>
 #   dry run by default; add --live only when the client's IG_ACCESS_TOKEN secret is set
+KL_ACTIVITY_URL=https://<site>/.netlify/functions/activity KL_AGENT_KEY=<secret kla_ key> \
+  python3 -m social.team --out out/social --feed            # A136: each ready draft → "OK?" card in the owner app
+python3 -m social.team --out out/social --feed --publish --live ...   # posts ONLY what the owner OK'd there, reports back
 python3 -m social.team --insights results.json                          # weekly report + new pillar mix
 python3 -m social.team --setup realestate --views insights.csv            # posting time per format learned from real views (8+ posts)
 python3 -m social.walkthrough --setup realestate --photos listing/ --rooms "Living room,Kitchen,..." \

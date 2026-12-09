@@ -494,6 +494,45 @@ revoke all on push_subs from anon, authenticated;
 -- A133 onboarding: the owner's form answers and progress (submitted → invited → tested → live), incl. the owner's
 -- email and consent time. Server only (clients is never granted to anon/authenticated); the bot never reads it.
 alter table clients add column if not exists onboarding jsonb;
+
+-- A136 agent ↔ client activity feed. Each of a salon's agents (Social Team, growth, reviews…) gets its own key,
+-- issued by a Kalpa admin and kept only as SHA-256 (plain key shown once). Agents write "did" rows (info) and
+-- "ask" rows (pending); only the owner's tap moves an ask to approved/rejected, and only an approved ask can be
+-- marked posted. Server functions use the service role; signed-in owners/staff may read their own salon's feed.
+create table if not exists agent_keys (
+  key_hash   text primary key check (key_hash ~ '^[0-9a-f]{64}$'),
+  client_id  uuid not null references clients(id) on delete cascade,
+  agent      text not null check (agent ~ '^[a-z][a-z0-9_-]{1,30}$'),
+  created_at timestamptz not null default now(),
+  revoked_at timestamptz
+);
+create index if not exists agent_keys_client on agent_keys (client_id, agent);
+alter table agent_keys enable row level security;
+revoke all on agent_keys from anon, authenticated;
+create table if not exists client_activity (
+  id         bigint generated always as identity primary key,
+  client_id  uuid not null references clients(id) on delete cascade,
+  agent      text not null check (agent ~ '^[a-z][a-z0-9_-]{1,30}$'),
+  kind       text not null check (kind in ('did','ask')),
+  ref        text check (ref is null or ref ~ '^[A-Za-z0-9_.:-]{1,80}$'),
+  title      text not null check (length(title) between 1 and 140),
+  body       text check (body is null or length(body) <= 1000),
+  status     text not null check (status in ('info','pending','approved','rejected','posted','failed')),
+  result     text check (result is null or length(result) <= 300),
+  created_at timestamptz not null default now(),
+  decided_at timestamptz,
+  decided_by text check (decided_by is null or length(decided_by) <= 60),
+  done_at    timestamptz,
+  check ((kind = 'did') = (status = 'info')),
+  unique (client_id, agent, ref)
+);
+create index if not exists client_activity_feed on client_activity (client_id, created_at desc);
+alter table client_activity enable row level security;
+revoke all on client_activity from anon, authenticated;
+grant select on client_activity to authenticated;
+drop policy if exists team_read on client_activity;
+create policy team_read on client_activity for select to authenticated using (client_role(client_id) is not null);
+-- housekeeping (monthly): delete from client_activity where created_at < now() - interval '13 months';
 -- housekeeping (daily): delete from rate_hits where at < now() - interval '1 day';
 -- housekeeping (monthly): delete from processed where at < now() - interval '30 days';
 -- housekeeping (monthly): delete from wa_charges where at < now() - interval '13 months';

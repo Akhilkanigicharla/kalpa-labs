@@ -1347,7 +1347,7 @@
  {
   "world": "b1",
   "priority": "P2",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-09T05:30:00Z",
   "context_chars": 20000,
   "id": "K316",
@@ -1361,9 +1361,8 @@
   ],
   "output": "00-hq/knowledge/K316.md",
   "min_items": 8,
-  "updated": "2026-12-09T06:59:18Z",
-  "tries": 1,
-  "vigil_notes": "FIX: incomplete, 4 of 8 required items. Write all 8, numbered 1 to 8."
+  "updated": "2026-12-09T07:21:23Z",
+  "tries": 1
  },
  {
   "world": "b1",
@@ -1381,7 +1380,10 @@
    "01-botbhai/botbhai/web/legal/acceptable-use.html"
   ],
   "output": "00-hq/knowledge/K317.md",
-  "min_items": 10
+  "min_items": 10,
+  "updated": "2026-12-09T07:22:47Z",
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Mark all external legal sections (e.g., DPDP Act sections, Consumer Protection Act) as UNVERIFIED if not seen in repo files, or remove them.\n- Keep the list of fixes to at most 5 items.\n- Ensure no invented facts are used.\n- Check tone and plain English constraints."
  },
  {
   "world": "b1",

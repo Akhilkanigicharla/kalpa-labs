@@ -84,3 +84,4 @@
 {"at": "2026-12-09T04:49Z", "task": "K309", "lesson": "Vigil asked: incomplete, 0 of 3 required items. Write all 3, numbered 1 to 3."}
 {"at": "2026-12-09T06:15Z", "task": "K309", "lesson": "Vigil asked: Mark all Supabase-specific facts as UNVERIFIED (not in repo files).; Remove specific claims about `auth.sessions` behavior (row creation/refresh) unless marked UNVERIFIED.; Remove claim that triggers are \"not recommended\" unless marked UNVERIFIED.; Ensure no invented facts are presented as verified."}
 {"at": "2026-12-09T06:59Z", "task": "K316", "lesson": "Vigil asked: incomplete, 4 of 8 required items. Write all 8, numbered 1 to 8."}
+{"at": "2026-12-09T07:22Z", "task": "K317", "lesson": "Vigil asked: Mark all external legal sections (e.g., DPDP Act sections, Consumer Protection Act) as UNVERIFIED if not seen in repo files, or remove them.; Keep the list of fixes to at most 5 items.; Ensure no invented facts are used.; Check tone and plain English constraints."}

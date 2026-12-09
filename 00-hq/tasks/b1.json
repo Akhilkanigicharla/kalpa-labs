@@ -1449,12 +1449,12 @@
   "read": [
    "01-botbhai/PLAN.md"
   ],
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-10T00:00:00Z",
   "recurring": "goldfish",
-  "updated": "2026-12-09T18:51:00Z",
+  "updated": "2026-12-09T18:52:00Z",
   "tries": 1,
-  "vigil_notes": "FIX:\n*   Remove fix #1: The 80% status is in the provided `PLAN.md` file, so it is verified, not UNVERIFIED.\n*   Remove fix #6: The verification details (A223, dates) are in the provided `PLAN.md` file, so they are verified, not UNVERIFIED.\n*   Remove fix #3: The 50% split is a standard term listed in the provided `PLAN.md`; changing business logic is outside the scope of a fact-check.\n*   Remove fix #4: The \"Annual prepay\" term is listed for \"every tier\" in the provided `PLAN.md`; no clarification needed.\n*   Remove fix #5: The \"Later setups\" table is present in the provided `PLAN.md`; the mapping is clear from context."
+  "output": "00-hq/knowledge/R-b1-goldfish-20261210.md"
  },
  {
   "id": "R-b1-enhance-20261210",
@@ -1469,6 +1469,9 @@
   ],
   "status": "todo",
   "created": "2026-12-10T00:00:00Z",
-  "recurring": "enhance"
+  "recurring": "enhance",
+  "updated": "2026-12-09T18:52:50Z",
+  "tries": 1,
+  "vigil_notes": "FIX:\n*   **Invented facts**: The draft claims the current flow is \"Inbox → New Chat\" and that a \"New Booking\" button is missing; the repo files do not verify these specific UI flows or the existence of a `New Booking` feature. Mark these as UNVERIFIED or remove specific claims about current behavior not in the repo.\n*   **Invented file paths**: `01-botbhai/web/src/components/Toast.jsx`, `Dashboard.jsx`, `i18n/messages.js`, and `LanguageSwitcher.jsx` are not present in the provided repo files. Mark these paths as UNVERIFIED.\n*   **Invented test scripts**: `test_toast_messages.py`, `test_new_booking_tap_count`, and `test_i18n.py` are not listed in the repo files (which only list `test-all.sh`, `test_web_ux.py`, `test_taps.py`, `test_offer.py`, `test_admin_ui.py`, `test_legal_pack.py`, `test_activity_feed.py`, `test_glowup.py`). Mark these as UNVERIFIED.\n*   **Language Rule**: The draft provides examples in EN, TE, and HI, but the Kalpa rule requires every chatbot to speak 5 languages (English, Telugu, Hindi, Tenglish, Hinglish). The draft's improvement #3 mentions adding these, but the example copy in #1 only shows 3. Ensure all customer-facing copy examples or requirements explicitly account for all 5 languages.\n*   **Invented UI details**: The draft specifies a \"3 s\" toast duration and specific button labels (\"+ New Booking\") that are not found in the repo files. Mark these specific values/labels as UNVERIFIED."
  }
 ]

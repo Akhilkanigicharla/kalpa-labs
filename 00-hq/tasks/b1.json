@@ -1420,5 +1420,55 @@
   "updated": "2026-12-09T07:54:45Z",
   "tries": 1,
   "output": "00-hq/knowledge/K320.md"
+ },
+ {
+  "id": "R-b1-post-20261210",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Kavi",
+  "title": "One social post draft for BotBhai (gyms, salons or real estate, rotate by day)",
+  "details": "Write 1 Instagram caption + 1 WhatsApp-status line in English and Tenglish for the BotBhai setup that matches today's weekday (Mon/Thu gyms, Tue/Fri salons, Wed/Sat real estate, Sun any). Only claim features that README/PLAN say are built. No prices unless in the docs.",
+  "read": [
+   "01-botbhai/README.md",
+   "01-botbhai/docs/OFFER.md"
+  ],
+  "status": "review",
+  "created": "2026-12-10T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-09T18:49:40Z",
+  "output": "00-hq/knowledge/R-b1-post-20261210.md"
+ },
+ {
+  "id": "R-b1-goldfish-20261210",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Goldfish",
+  "title": "Weekly goldfish review of BotBhai PLAN.md",
+  "details": "Read PLAN.md cold. List up to 7 gaps, contradictions or unclear steps, each with the line it refers to and a one-line fix.",
+  "read": [
+   "01-botbhai/PLAN.md"
+  ],
+  "status": "todo",
+  "created": "2026-12-10T00:00:00Z",
+  "recurring": "goldfish",
+  "updated": "2026-12-09T18:51:00Z",
+  "tries": 1,
+  "vigil_notes": "FIX:\n*   Remove fix #1: The 80% status is in the provided `PLAN.md` file, so it is verified, not UNVERIFIED.\n*   Remove fix #6: The verification details (A223, dates) are in the provided `PLAN.md` file, so they are verified, not UNVERIFIED.\n*   Remove fix #3: The 50% split is a standard term listed in the provided `PLAN.md`; changing business logic is outside the scope of a fact-check.\n*   Remove fix #4: The \"Annual prepay\" term is listed for \"every tier\" in the provided `PLAN.md`; no clarification needed.\n*   Remove fix #5: The \"Later setups\" table is present in the provided `PLAN.md`; the mapping is clear from context."
+ },
+ {
+  "id": "R-b1-enhance-20261210",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Pixel",
+  "title": "Weekly: 3 customer-visible improvements for 01-botbhai",
+  "details": "From the UX check and README, pick 3 improvements a real customer on a 390 px phone would notice (clearer copy, empty/loading/error states, fewer taps, Telugu/Hindi support). Each: what to change, where, and how to test it on a phone. No new colours or fonts (Kalpa design system).",
+  "read": [
+   "01-botbhai/design/ux-check.md",
+   "01-botbhai/README.md"
+  ],
+  "status": "todo",
+  "created": "2026-12-10T00:00:00Z",
+  "recurring": "enhance"
  }
 ]

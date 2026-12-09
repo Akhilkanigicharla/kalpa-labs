@@ -1,0 +1,93 @@
+{
+ "exam": "tg-tet",
+ "why": "9 Dec 2026 (A418): Paper I lines now carry Telugu topic text, so a long line is no longer cut into day-size parts; each old part's saved work moves to the whole line.",
+ "moved": {
+  "t854d2e3892": [
+   "t57e1cc4d38"
+  ],
+  "t12ae1aeb32": [
+   "t57e1cc4d38"
+  ],
+  "t0e19c83f59": [
+   "tcfa6574cbb"
+  ],
+  "tbf1fdb6359": [
+   "tcfa6574cbb"
+  ],
+  "t42c423919d": [
+   "t5a9f819cbd"
+  ],
+  "ta4bcd4e0ca": [
+   "t5a9f819cbd"
+  ],
+  "td0ca9fff19": [
+   "t5a9f819cbd"
+  ],
+  "t46de74e6b8": [
+   "t5a9f819cbd"
+  ],
+  "t6714c7e1ea": [
+   "t02ffafcc99"
+  ],
+  "t692e7287d5": [
+   "t02ffafcc99"
+  ],
+  "t02a9675de0": [
+   "t0aa62f4739"
+  ],
+  "tb6394bae78": [
+   "t0aa62f4739"
+  ],
+  "t86e9cba336": [
+   "t0aa62f4739"
+  ],
+  "tb521b10d8a": [
+   "t341f689ee5"
+  ],
+  "ta801cb6c9e": [
+   "t341f689ee5"
+  ],
+  "t619641106b": [
+   "t06847ce172"
+  ],
+  "t9cb4ae50c5": [
+   "t06847ce172"
+  ],
+  "te77462216a": [
+   "t0387864f38"
+  ],
+  "tc880d8c6c8": [
+   "t0387864f38"
+  ],
+  "t5ff3bf0268": [
+   "tc5ac0a5a3b"
+  ],
+  "t71fa7ed954": [
+   "tc5ac0a5a3b"
+  ],
+  "tc361724737": [
+   "t6606a85abb"
+  ],
+  "t10d2ece1d2": [
+   "t6606a85abb"
+  ],
+  "t55d87ef0d7": [
+   "t930d992b10"
+  ],
+  "t431181e2cd": [
+   "t930d992b10"
+  ],
+  "tfa9ee283d0": [
+   "tb2b51d3c6c"
+  ],
+  "td06e5d8c79": [
+   "tb2b51d3c6c"
+  ],
+  "t73205f8a53": [
+   "tb2b51d3c6c"
+  ],
+  "ta1146573d4": [
+   "tb2b51d3c6c"
+  ]
+ }
+}

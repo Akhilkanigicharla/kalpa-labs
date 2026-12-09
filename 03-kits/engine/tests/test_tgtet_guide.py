@@ -73,3 +73,13 @@ def test_links_are_https_free_and_dated():
     for m in r["mocks"]:
         assert "free" in m["title"].lower() and re.search(r"[ఀ-౿]", m["title_te"])
     assert any("schooledu.telangana.gov.in" in x["url"] for x in r["official"])
+
+
+def test_paper1_lines_have_telugu_topic_text():   # A418, 9 Dec 2026: Paper I first; Paper II lines follow in the next run
+    te = KIT["topics_te"]
+    lines = {t for p in KIT["papers"] for s in p["sections"] for t in s["topics"]}
+    paper1 = {t for s in KIT["papers"][0]["sections"] for t in s["topics"]}
+    assert set(te) <= lines and paper1 <= set(te)
+    for en, t in te.items():
+        assert re.search(r"[ఀ-౿]", t) and 5 <= len(t) <= 1.6 * len(en) + 40, en[:40]
+        assert all(n in t for n in re.findall(r"\d+", en)), en[:40]   # same years, numbers (NCF 2005, RTE 2009, 108, 104)

@@ -529,12 +529,12 @@ private:
       if(n < 70) return false;
       int jb = -1; for(int j = n - 1; j >= 0; j--) if(h[j].time <= bar) { jb = j; break; }   // H1 bar holding this minute
       if(jb < 0) return false;
-      double atr[]; ArrayResize(atr, n); double a = h[0].high - h[0].low; atr[0] = -1;
+      double atr[]; ArrayResize(atr, n); double a = 0; atr[0] = -1;                // research/ob_strength.py: the first true range is NaN, so the ATR starts at bar 1
       for(int j = 1; j < n; j++)
       {
          double pc = h[j - 1].close;
          double tr = MathMax(h[j].high - h[j].low, MathMax(MathAbs(h[j].high - pc), MathAbs(h[j].low - pc)));
-         a += (tr - a) / 14.0; atr[j] = (j >= 13) ? a : -1;
+         a = (j == 1) ? tr : a + (tr - a) / 14.0; atr[j] = (j >= 14) ? a : -1;
       }
       for(int k = MathMax(jb - 51, 14); k <= jb - 4; k++)
       {

@@ -828,10 +828,12 @@
    "03-kits/README.md",
    "03-kits/PLAN.md"
   ],
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-10T00:00:00Z",
   "recurring": "tip",
-  "playbook": "marketing-content-creator"
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-09T20:44:42Z",
+  "output": "00-hq/knowledge/R-b3-tip-20261210.md"
  },
  {
   "world": "b3",
@@ -847,6 +849,9 @@
   "title": "A418 goldfish review: Telugu topic text for TG TET Paper II Social Studies content + pedagogy lines",
   "min_items": 10,
   "details": "Read 03-kits/exam-kits/exams/tg-tet.json, key 'topics_te'. Check only the lines of Paper II sections 'Part IV option (b) Social Studies: Content' and 'Part IV option (b) Social Studies: Pedagogy' (60 lines). Before writing a row, search the Telugu line for the term: only report a term that is really absent, and quote the Telugu words you think are wrong. You are a Telangana school Social Studies teacher reading it cold. For each line where the Telugu is wrong, misses a part of the English line, uses a term a Telangana TET student would not know (TS SCERT Social Studies textbooks, Classes VI-X), or changes a name, year or number, write one row: | English line (first 60 characters) | wrong Telugu words | problem | better Telugu |. Skip fine lines. End with 'Lines checked: N'. Do not add content that is not in the English line.",
-  "output": "00-hq/knowledge/K331.md"
+  "output": "00-hq/knowledge/K331.md",
+  "updated": "2026-12-09T20:43:55Z",
+  "tries": 1,
+  "vigil_notes": "FIX: incomplete, 0 of 10 required items. Write all 10, numbered 1 to 10."
  }
 ]

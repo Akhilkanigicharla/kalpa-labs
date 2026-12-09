@@ -775,8 +775,9 @@
   "min_items": 20,
   "details": "Read 03-kits/exam-kits/exams/tg-tet.json. Paper 'Paper II (Classes VI to VIII)', section 'Part IV option (b) Social Studies: Content', its first 25 topic lines only. For each write one row: | number | exact English line | natural Telugu from the Telangana state Social Studies textbooks (same numbers and years) |. Number rows 1 to 25.",
   "output": "00-hq/knowledge/K328.md",
-  "updated": "2026-12-09T18:50:46Z",
-  "last_error": "vigil unavailable"
+  "updated": "2026-12-09T18:53:34Z",
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Complete the table up to line 25 as requested in the prompt.\n- Finish the cut-off text in row 22 (\"శాస\").\n- Ensure all 25 content lines from the repository are fully rendered in the Telugu translation table."
  },
  {
   "world": "b3",
@@ -796,7 +797,7 @@
  },
  {
   "world": "b3",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-09T18:48:19Z",
   "priority": "P2",
   "owner": "Echo",
@@ -809,9 +810,8 @@
   "min_items": 10,
   "details": "Read 03-kits/exam-kits/exams/tg-tet.json, key 'topics_te'. Check only the lines of Paper II sections 'Part IV option (a) Science: Content' and 'Part IV option (a) Science: Pedagogy' (35 lines). Before writing a row, search the Telugu line for the term: only report a term that is really absent. You are a Telangana school teacher reading it cold. For each line where the Telugu is wrong, misses a part of the English line, uses a term a Telangana TET student would not know, or changes a number, write one row: | English line (first 60 characters) | problem | better Telugu |. Skip fine lines. End with 'Lines checked: N'. Do not add content that is not in the English line.",
   "output": "00-hq/knowledge/K330.md",
-  "updated": "2026-12-09T18:49:31Z",
-  "tries": 1,
-  "vigil_notes": "FIX: incomplete, 0 of 10 required items. Write all 10, numbered 1 to 10."
+  "updated": "2026-12-09T18:51:54Z",
+  "tries": 1
  },
  {
   "id": "R-b3-tip-20261210",

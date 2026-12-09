@@ -30,6 +30,8 @@ Machine rows come from `python3 00-hq/tools/eng_check.py botbhai --md`; the rest
 | Input caps: 01-botbhai/botbhai/core/functions/billing.js | PASS | no input length cap |
 | Rate Limiting: 01-botbhai/botbhai/core/functions/whatsapp.js | WARN | webhook: platform-signed, rate set by sender |
 | Input caps: 01-botbhai/botbhai/core/functions/whatsapp.js | PASS | no input length cap |
+| Rate Limiting: 01-botbhai/botbhai/core/functions/onboard.js | PASS | no limit |
+| Input caps: 01-botbhai/botbhai/core/functions/onboard.js | PASS | no input length cap |
 | Rate Limiting: 01-botbhai/botbhai/core/functions/comments.js | WARN | webhook: platform-signed, rate set by sender |
 | Input caps: 01-botbhai/botbhai/core/functions/comments.js | PASS | no input length cap |
 | Rate Limiting: 01-botbhai/botbhai/core/functions/dayclose.js | PASS | scheduled job, no public caller |
@@ -40,6 +42,8 @@ Machine rows come from `python3 00-hq/tools/eng_check.py botbhai --md`; the rest
 | Input caps: 01-botbhai/botbhai/core/functions/inbox.js | PASS | no input length cap |
 | Rate Limiting: 01-botbhai/botbhai/core/functions/metaleads.js | WARN | webhook: platform-signed, rate set by sender |
 | Input caps: 01-botbhai/botbhai/core/functions/metaleads.js | PASS | no input length cap |
+| Rate Limiting: 01-botbhai/botbhai/core/functions/admin.js | PASS | no limit |
+| Input caps: 01-botbhai/botbhai/core/functions/admin.js | PASS | no input length cap |
 | Rate Limiting: 01-botbhai/botbhai/core/functions/leads.js | PASS | no limit |
 | Input caps: 01-botbhai/botbhai/core/functions/leads.js | PASS | no input length cap |
 | Rate Limiting: 01-botbhai/botbhai/core/functions/paid.js | PASS | no limit |
@@ -50,9 +54,9 @@ Machine rows come from `python3 00-hq/tools/eng_check.py botbhai --md`; the rest
 | Input caps: 01-botbhai/botbhai/core/functions/morning.js | PASS | no input length cap |
 | Pagination + Limits (every list read has limit= or pages) | PASS | no unbounded list reads |
 | Failover (AI calls fall back to another model or a fixed reply) | PASS | 1 file(s) call AI, all with fallback |
-| Graceful Degradation (browser fetch failures are caught) | PASS | 5 file(s) call the server, all catch errors |
+| Graceful Degradation (browser fetch failures are caught) | PASS | 7 file(s) call the server, all catch errors |
 | Performance Budgets (page + JS < 250 KB) | PASS | booking-figure.html: 126 KB |
-| Timeouts (every server fetch() call has signal: AbortSignal.timeout) | PASS | 17 server file(s) checked per call |
+| Timeouts (every server fetch() call has signal: AbortSignal.timeout) | PASS | 19 server file(s) checked per call |
 | Authentication: login safety (tokens, JWT, roles, OTP, default passwords, account-exists replies) | PASS | no token in localStorage, JWTs verified, no default passwords |
 | Cookies, logs, redirects (COOKIE-FLAGS, LOG-SECRET, OPEN-REDIRECT) | PASS | no cookie missing HttpOnly/Secure/SameSite, no secret logged, no request-built redirect |
 | Injection (PATH-TRAVERSAL, TLS-OFF, SQL-STRING, CMD-INJECTION) | PASS | no request-built file path, TLS check left on, no string-built SQL or shell command |

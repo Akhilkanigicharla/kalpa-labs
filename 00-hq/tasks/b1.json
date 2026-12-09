@@ -1192,7 +1192,7 @@
  {
   "world": "b1",
   "priority": "P2",
-  "status": "todo",
+  "status": "done",
   "created": "2026-12-09T05:00:00Z",
   "context_chars": 20000,
   "id": "K308",
@@ -1205,9 +1205,10 @@
   ],
   "output": "00-hq/knowledge/K308.md",
   "min_items": 7,
-  "updated": "2026-12-08T21:00:59Z",
+  "updated": "2026-12-09T05:30:00Z",
   "tries": 2,
-  "vigil_notes": "FIX:\n*   Add Hindi, Tenglish, and Hinglish translations for all questions (Rule: every Kalpa chatbot speaks 5 languages).\n*   Mark the \"Review link\" field as optional or remove it, as Google reviews are explicitly \"Not included yet\" in OFFER.md.\n*   Mark the \"Supported languages\" options as UNVERIFIED or limit to built features (OFFER.md lists Telugu, Hindi, English; Tenglish/Hinglish are not confirmed as distinct bot modes in the repo).\n*   Ensure the \"Owner WhatsApp\" field explicitly states this is for the *owner's* contact, not customer data, to align with DPDP/privacy rules."
+  "vigil_notes": "FIX:\n*   Add Hindi, Tenglish, and Hinglish translations for all questions (Rule: every Kalpa chatbot speaks 5 languages).\n*   Mark the \"Review link\" field as optional or remove it, as Google reviews are explicitly \"Not included yet\" in OFFER.md.\n*   Mark the \"Supported languages\" options as UNVERIFIED or limit to built features (OFFER.md lists Telugu, Hindi, English; Tenglish/Hinglish are not confirmed as distinct bot modes in the repo).\n*   Ensure the \"Owner WhatsApp\" field explicitly states this is for the *owner's* contact, not customer data, to align with DPDP/privacy rules.",
+  "note": "Superseded: Claude wrote the EN + Telugu form words and checks in core/onboard.js during A133 (9 Dec 2026)."
  },
  {
   "world": "b1",
@@ -1264,5 +1265,22 @@
   "updated": "2026-12-09T00:50:47Z",
   "tries": 2,
   "vigil_notes": "FIX: incomplete, 0 of 8 required items. Write all 8, numbered 1 to 8."
+ },
+ {
+  "world": "b1",
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-09T05:30:00Z",
+  "context_chars": 20000,
+  "id": "K312",
+  "owner": "Kavi",
+  "title": "A133 follow-up: review the Telugu words on the salon onboarding form",
+  "details": "Read the Telugu strings (te) in web/onboard.js and the Telugu error messages in core/onboard.js. For each one: the current Telugu, whether a Hyderabad salon owner would understand it at a glance (yes/no), and a simpler Telugu-script version if no. Keep meaning identical; keep numbers and the words WhatsApp, Google, Go live, Kalpa in English. Do not add new strings.",
+  "read": [
+   "01-botbhai/botbhai/web/onboard.js",
+   "01-botbhai/botbhai/core/onboard.js"
+  ],
+  "output": "00-hq/knowledge/K312.md",
+  "min_items": 20
  }
 ]

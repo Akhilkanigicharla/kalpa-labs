@@ -50,7 +50,7 @@ async function logError(clientId, fn, err) {
 // `siteverify(fields)` is injectable so tests use a fake verifier; it returns Cloudflare's JSON reply.
 const cloudflareSiteverify = async (fields) => (await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
   method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(fields).toString(), signal: AbortSignal.timeout(5000) })).json();
-async function turnstileOk(token, ip, siteverify = cloudflareSiteverify) {
+async function turnstileOk(token, ip, siteverify = cloudflareSiteverify, action = "booking") {
   const secret = process.env.TURNSTILE_SECRET_KEY;
   if (!secret) {
     const demo = process.env.BOTBHAI_DEMO === "1";
@@ -64,7 +64,7 @@ async function turnstileOk(token, ip, siteverify = cloudflareSiteverify) {
     const fields = { secret, response: token };
     if (ip && ip !== "unknown") fields.remoteip = ip;
     const data = await siteverify(fields);
-    return { ok: !!(data && data.success === true && data.action === "booking"), sitekey };
+    return { ok: !!(data && data.success === true && data.action === action), sitekey };
   } catch (e) { console.error("turnstile verify failed", e.message); return { ok: false, sitekey }; }
 }
 // Meta tokens live in Supabase Vault (A51); this RPC is the only way the server reads them. null = no token saved.

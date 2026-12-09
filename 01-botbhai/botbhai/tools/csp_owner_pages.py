@@ -13,7 +13,7 @@ BOT = pathlib.Path(__file__).resolve().parents[1]
 DIST = BOT / "web" / "dist"
 cfg = tomllib.loads((BOT / "netlify.toml").read_text())
 rules = cfg.get("headers", [])
-PAGES = ["/", "/inbox.html", "/dashboard.html", "/billing.html", "/admin.html", "/invoice-sample.html"]
+PAGES = ["/", "/inbox.html", "/dashboard.html", "/billing.html", "/admin.html", "/onboard.html", "/invoice-sample.html"]
 
 
 def csp_for(path):

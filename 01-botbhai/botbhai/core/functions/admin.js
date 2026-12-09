@@ -26,14 +26,21 @@ async function whoIs(event) {
   const want = process.env.BILLING_ADMIN_KEY || "";
   const h = (s) => crypto.createHash("sha256").update(s).digest();
   if (want.length >= 32 && crypto.timingSafeEqual(h(got), h(want))) return { by: "admin-key" };
-  if (!JWT.test(got)) return null;
-  try { // Supabase checks the token's signature and expiry; we only trust the id it hands back.
-    const res = await fetch(`${process.env.SUPABASE_URL}/auth/v1/user`, { headers: { apikey: process.env.SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${got}` }, signal: AbortSignal.timeout(8000) });
-    if (!res.ok) return null;
-    const id = ((await res.json()) || {}).id;
-    if (!UUID.test(id || "")) return null;
+  const id = await authUser(got);
+  if (!id) return null;
+  try {
     const [row] = await L.db(`kalpa_admins?user_id=eq.${L.enc(id)}&select=user_id&limit=1`);
     return row ? { by: id } : "owner";
+  } catch (e) { return null; }
+}
+// A Supabase Auth access token → that user's id, or null. Supabase checks the signature and expiry; we only trust the id it hands back.
+async function authUser(token) {
+  if (!JWT.test(token || "")) return null;
+  try {
+    const res = await fetch(`${process.env.SUPABASE_URL}/auth/v1/user`, { headers: { apikey: process.env.SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(8000) });
+    if (!res.ok) return null;
+    const id = ((await res.json()) || {}).id;
+    return UUID.test(id || "") ? id : null;
   } catch (e) { return null; }
 }
 
@@ -100,3 +107,4 @@ exports.handler = async (event) => {
   }
 };
 exports._test = { stamps, mask, istMidnightIso };
+exports.whoIs = whoIs; exports.authUser = authUser; // shared with onboard.js (A133)

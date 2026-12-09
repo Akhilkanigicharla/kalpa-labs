@@ -44,7 +44,9 @@ shutil.copy(root / "web" / "inbox.html", dist / "inbox.html")  # shared inbox (A
 shutil.copy(root / "web" / "dashboard.html", dist / "dashboard.html")  # owner dashboard (A10); calls /.netlify/functions/leads
 shutil.copy(root / "web" / "billing.html", dist / "billing.html")
 shutil.copy(root / "web" / "admin.html", dist / "admin.html")  # Kalpa admin console (A132); calls /.netlify/functions/admin
-for _js in ("inbox.js", "dashboard.js", "billing.js", "admin.js", "invoice-print.js"):  # page scripts live in files (strict CSP on owner screens)
+shutil.copy(root / "web" / "onboard.html", dist / "onboard.html")  # salon onboarding form + go live (A133); calls /.netlify/functions/onboard
+shutil.copy(root / "core" / "onboard.js", dist / "onboard-rules.js")  # same form rules as the server (A133)
+for _js in ("inbox.js", "dashboard.js", "billing.js", "admin.js", "invoice-print.js", "onboard.js"):  # page scripts live in files (strict CSP on owner screens)
     shutil.copy(root / "web" / _js, dist / _js)
 for _f in ("inbox.webmanifest", "inbox-sw.js"):  # installable phone app for the inbox (A286)
     shutil.copy(root / "web" / _f, dist / _f)
@@ -55,7 +57,7 @@ shutil.copy(root / "web" / "404.html", dist / "404.html")  # custom 404 (ENGINEE
 # robots.txt + sitemap.xml (SEO checks; live check 14 Nov found both 404). Owner screens are noindex and kept out.
 SITE = os.environ.get("SITE_URL", "https://kalpa-botbhai.netlify.app").rstrip("/")
 (dist / "robots.txt").write_text("User-agent: *\nAllow: /\nDisallow: /dashboard.html\nDisallow: /inbox.html\n"
-                                 f"Disallow: /billing.html\nDisallow: /admin.html\nDisallow: /.netlify/\n\nSitemap: {SITE}/sitemap.xml\n")
+                                 f"Disallow: /billing.html\nDisallow: /admin.html\nDisallow: /onboard.html\nDisallow: /.netlify/\n\nSitemap: {SITE}/sitemap.xml\n")
 (dist / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                   f"  <url><loc>{SITE}/</loc></url>\n</urlset>\n")
 subprocess.check_call(["node", str(root / "tools" / "sample_invoice.js"), str(dist / "invoice-sample.html")])  # sample invoice page

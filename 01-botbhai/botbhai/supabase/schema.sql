@@ -477,6 +477,10 @@ create index if not exists bot_errors_client_at on bot_errors (client_id, at des
 alter table bot_errors enable row level security;
 revoke all on bot_errors from anon, authenticated;
 -- housekeeping (daily): delete from bot_errors where at < now() - interval '30 days';
+
+-- A133 onboarding: the owner's form answers and progress (submitted → invited → tested → live), incl. the owner's
+-- email and consent time. Server only (clients is never granted to anon/authenticated); the bot never reads it.
+alter table clients add column if not exists onboarding jsonb;
 -- housekeeping (daily): delete from rate_hits where at < now() - interval '1 day';
 -- housekeeping (monthly): delete from processed where at < now() - interval '30 days';
 -- housekeeping (monthly): delete from wa_charges where at < now() - interval '13 months';

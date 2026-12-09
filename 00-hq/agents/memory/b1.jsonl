@@ -86,3 +86,5 @@
 {"at": "2026-12-09T06:59Z", "task": "K316", "lesson": "Vigil asked: incomplete, 4 of 8 required items. Write all 8, numbered 1 to 8."}
 {"at": "2026-12-09T07:22Z", "task": "K317", "lesson": "Vigil asked: Mark all external legal sections (e.g., DPDP Act sections, Consumer Protection Act) as UNVERIFIED if not seen in repo files, or remove them.; Keep the list of fixes to at most 5 items.; Ensure no invented facts are used.; Check tone and plain English constraints."}
 {"at": "2026-12-09T07:49Z", "task": "K317", "lesson": "Vigil asked: incomplete, 5 of 10 required items. Write all 10, numbered 1 to 10."}
+{"at": "2026-12-09T07:51Z", "task": "K317", "lesson": "Vigil asked: Remove items citing unverified external laws/rules marked as UNVERIFIED.; Ensure all facts not seen in the provided repo files are marked UNVERIFIED if used, or omit them.; Limit lists to at most 5 items.; Adhere to plain short English and check rules."}
+{"at": "2026-12-09T07:53Z", "task": "K320", "lesson": "Vigil asked: incomplete, 5 of 10 required items. Write all 10, numbered 1 to 10."}

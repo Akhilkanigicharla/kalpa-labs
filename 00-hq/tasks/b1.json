@@ -1367,7 +1367,7 @@
  {
   "world": "b1",
   "priority": "P2",
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-09T05:30:00Z",
   "context_chars": 20000,
   "id": "K317",
@@ -1381,9 +1381,9 @@
   ],
   "output": "00-hq/knowledge/K317.md",
   "min_items": 10,
-  "updated": "2026-12-09T07:49:17Z",
-  "tries": 2,
-  "vigil_notes": "FIX: incomplete, 5 of 10 required items. Write all 10, numbered 1 to 10."
+  "updated": "2026-12-09T07:51:23Z",
+  "tries": 3,
+  "vigil_notes": "FIX:\n* Remove items citing unverified external laws/rules marked as UNVERIFIED.\n* Ensure all facts not seen in the provided repo files are marked UNVERIFIED if used, or omit them.\n* Limit lists to at most 5 items.\n* Adhere to plain short English and check rules."
  },
  {
   "world": "b1",
@@ -1416,6 +1416,9 @@
    "01-botbhai/botbhai/core/functions/activity.js",
    "01-botbhai/botbhai/social/feed.py"
   ],
-  "min_items": 10
+  "min_items": 10,
+  "updated": "2026-12-09T07:53:06Z",
+  "tries": 1,
+  "vigil_notes": "FIX: incomplete, 5 of 10 required items. Write all 10, numbered 1 to 10."
  }
 ]

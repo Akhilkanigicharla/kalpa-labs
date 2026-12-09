@@ -91,9 +91,9 @@
 | Cuelinks Flipkart: payout up to 7.20% (page title says 12%), 30-minute cookie, organic social only, no social ads | VERIFIED | 2026-11-01 | cuelinks.com/campaigns/flipkart-affiliate-program; grabcash.in |
 | Meta private replies (IG + FB): one message within 7 days of the comment (IG Live: during broadcast only) | VERIFIED | 2026-11-01 | developers.facebook.com instagram-platform/private-replies; messenger-platform private-replies; blotato.com |
 | gstack, claude-seo, Hallmark, ai-job-search licences all MIT (ai-job-search now at ai-job-search-dev/ai-job-search) | VERIFIED | 2026-11-01 | vendored LICENSE files + GitHub repo pages fetched today |
-| Langfuse Cloud: Hobby free (50k units), Core $29, Pro $199, Enterprise $2,499 /mo; 100k units incl., $8 per 100k extra | VERIFIED | 2026-11-03 | langfuse.com/pricing; activepieces.com + coverge.ai 2026 comparisons |
-| Helicone: Pro $79/mo, Team $799/mo | VERIFIED | 2026-11-03 | helicone.ai/pricing; truefoundry.com/blog/helicone-pricing |
-| Portkey: Production $49/mo, 100k logs, +$9 per extra 100k; free 10k logs. OSS gateway last commit on main 25 May 2026 | VERIFIED | 2026-11-03 | portkey.ai/pricing; coverge.ai; github.com/Portkey-AI/gateway/commits/main |
+| Langfuse Cloud: Hobby free (50k units), Core $29, Pro $199, Enterprise $2,499 /mo; 100k units incl., $8 per 100k extra (graduated lower at volume) | VERIFIED | 2026-12-09 | langfuse.com/pricing.md; markaicode.com/pricing/langfuse-pricing |
+| Helicone: Hobby free 10k requests; Pro $79/mo, Team $799/mo | VERIFIED | 2026-12-09 | helicone.ai/pricing; truefoundry.com/blog/helicone-pricing (updated 30 Nov 2026) |
+| Portkey: acquired by Palo Alto Networks (closed 29 May 2026, now Prisma AIRS AI gateway); portkey.ai/pricing redirects to paloaltonetworks.com, the old "Production $49/mo, 100k logs, +$9/100k" price is no longer published. OSS gateway last commit on main 25 May 2026 (3 Nov check) | WRONG (old price stale) | 2026-12-09 | paloaltonetworks.com press release "completes acquisition of Portkey"; india.entrepreneur.com 1 May 2026; live redirect today |
 | Licences: genai-prices MIT, presidio-analyzer MIT, Comp AI (trycompai/comp) AGPL-3.0 | VERIFIED | 2026-11-03 | installed package metadata (pip); github.com/trycompai/comp README + org page |
 | GST registration threshold for services ₹20 L (Telangana keeps ₹20 L; goods ₹40 L) | VERIFIED | 2026-11-03 | razorpay.com/learn/gst-registration-limits; indiafilings.com GST exemption limit |
 | USD/INR ~₹94.7–94.9 (2–3 Nov 2026) | VERIFIED | 2026-11-03 | hdfcsky.com rupee reports 2 + 3 Nov 2026 |
@@ -198,3 +198,4 @@
 | GitHub Actions on GitHub Free: $12 of compute a month (≈ 2,000 Linux minutes) for private repos; public repos' standard runners free | VERIFIED | 2026-12-05 | docs.github.com/en/billing/concepts/product-billing/github-actions; kalpa-labs is public (gh api) |
 | Umami Cloud Hobby: free, 6-month retention; 100K events/month, 1 website | VERIFIED (free + retention official) / limits secondary | 2026-12-05 | docs.umami.is/docs/cloud/faq; toolpick.dev/pricing/umami (13 Nov 2026) |
 | Toby free plan: up to 60 saved tabs per workspace; Productivity $6/member/month | VERIFIED | 2026-12-05 | help.gettoby.com free-plan article; toolradar.com/tools/toby/pricing (29 Nov 2026) |
+| USD/INR: 94.745 on 3 Nov 2026, 92.73 on 7 Dec 2026 (Bank of England 4pm rate) | VERIFIED | 2026-12-09 | poundsterlinglive.com USDINR 2026 history (1 source, dated reference only) |

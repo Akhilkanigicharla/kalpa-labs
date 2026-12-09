@@ -774,7 +774,9 @@
   "title": "A418 prep: Telugu topic text for TG TET Paper II Social Studies content lines 1-25",
   "min_items": 20,
   "details": "Read 03-kits/exam-kits/exams/tg-tet.json. Paper 'Paper II (Classes VI to VIII)', section 'Part IV option (b) Social Studies: Content', its first 25 topic lines only. For each write one row: | number | exact English line | natural Telugu from the Telangana state Social Studies textbooks (same numbers and years) |. Number rows 1 to 25.",
-  "output": "00-hq/knowledge/K328.md"
+  "output": "00-hq/knowledge/K328.md",
+  "updated": "2026-12-09T18:50:46Z",
+  "last_error": "vigil unavailable"
  },
  {
   "world": "b3",
@@ -806,6 +808,25 @@
   "title": "A418 goldfish review: Telugu topic text for TG TET Paper II Science content + pedagogy lines",
   "min_items": 10,
   "details": "Read 03-kits/exam-kits/exams/tg-tet.json, key 'topics_te'. Check only the lines of Paper II sections 'Part IV option (a) Science: Content' and 'Part IV option (a) Science: Pedagogy' (35 lines). Before writing a row, search the Telugu line for the term: only report a term that is really absent. You are a Telangana school teacher reading it cold. For each line where the Telugu is wrong, misses a part of the English line, uses a term a Telangana TET student would not know, or changes a number, write one row: | English line (first 60 characters) | problem | better Telugu |. Skip fine lines. End with 'Lines checked: N'. Do not add content that is not in the English line.",
-  "output": "00-hq/knowledge/K330.md"
+  "output": "00-hq/knowledge/K330.md",
+  "updated": "2026-12-09T18:49:31Z",
+  "tries": 1,
+  "vigil_notes": "FIX: incomplete, 0 of 10 required items. Write all 10, numbered 1 to 10."
+ },
+ {
+  "id": "R-b3-tip-20261210",
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "title": "Daily study tip post for exam-kit students (English + Telugu)",
+  "details": "One short, friendly 'how to remember' tip (spaced recall, active recall, chunking etc.) for an AP/TS state, bank or central govt exam, in English and Telugu script. Do NOT name Japanese/Chinese methods or use their words. No syllabus facts unless they are in the repo files.",
+  "read": [
+   "03-kits/README.md",
+   "03-kits/PLAN.md"
+  ],
+  "status": "todo",
+  "created": "2026-12-10T00:00:00Z",
+  "recurring": "tip",
+  "playbook": "marketing-content-creator"
  }
 ]

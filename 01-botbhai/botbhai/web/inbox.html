@@ -146,6 +146,7 @@ details.more summary{cursor:pointer;min-height:44px;display:flex;align-items:cen
 .rise{animation:rise .3s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){.rise{animation:none}}
 footer{color:var(--muted);font-size:12.5px;text-align:center}
+footer a.legal{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:var(--accent)}
 #key[aria-invalid=true]{border-color:var(--warn);box-shadow:0 0 0 2px var(--warn)}
 .skeleton{height:14px;border-radius:6px;background:linear-gradient(90deg,var(--soft),var(--rule),var(--soft));background-size:200% 100%;animation:sk 1.2s infinite linear;margin:12px 0}
 @keyframes sk{to{background-position:-200% 0}}
@@ -189,7 +190,7 @@ footer{color:var(--muted);font-size:12.5px;text-align:center}
       <div class="empty" id="pick" data-te="ఒక చాట్ ఎంచుకోండి.">Pick a chat on the left.</div>
     </section>
   </main>
-  <footer><span id="foot"></span></footer>
+  <footer><span id="foot"></span> <a class="legal" href="/legal/">Policies · <span lang="te">పాలసీలు</span></a></footer>
 </div>
 <p class="toast" id="toast" role="status" hidden></p>
 

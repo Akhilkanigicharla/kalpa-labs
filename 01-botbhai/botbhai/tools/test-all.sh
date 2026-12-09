@@ -69,6 +69,7 @@ python3 social/test_hfvideo.py
 python3 ../../00-hq/marketing/test_marketing.py
 python3 ../../00-hq/marketing/test_pipeline.py
 python3 tools/test_sales_kit.py
+python3 tools/test_legal_pack.py   # A135 policy pack: 8 pages, facts tied to agreement/prices/schema, 390 px tap sweep
 python3 tools/test_offer.py
 python3 tools/test_visit_sheet.py
 python3 tools/test_glowup.py

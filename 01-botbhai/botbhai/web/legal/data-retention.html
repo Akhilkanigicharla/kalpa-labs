@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>Data retention · BotBhai</title>
+<meta name="description" content="Data retention: BotBhai by Kalpa Labs, in plain English.">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>:root{--bg:#F2EEE3;--panel:#FCFAF4;--fg:#1E2A1F;--muted:#5A6152;--rule:#DCD5C3;--soft:#E9E3D3;--accent:#2F6A3A;--accent-fg:#fff;--gold:#8A6410;--l1:#8A4A28}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141A15;--panel:#1C241D;--fg:#EEE8D8;--muted:#A9AE9E;--rule:#2E3A2F;--soft:#243025;--accent:#7DB462;--accent-fg:#10170F;--gold:#D9A93A;--l1:#D08A62}}
+:root[data-theme="dark"]{--bg:#141A15;--panel:#1C241D;--fg:#EEE8D8;--muted:#A9AE9E;--rule:#2E3A2F;--soft:#243025;--accent:#7DB462;--accent-fg:#10170F;--gold:#D9A93A;--l1:#D08A62}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 "Anek Latin","Anek Telugu",system-ui,sans-serif;overflow-wrap:anywhere}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.k{color:var(--gold);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:13px;margin:0}
+h1{font:400 clamp(30px,8vw,44px)/1.12 "Rozha One",Georgia,serif;margin:.25em 0 .35em}
+h2{font-size:19px;color:var(--accent);margin:1.6em 0 .4em}
+p,li{margin:0 0 .6em}ol,ul{padding-left:1.3em}
+a{color:var(--accent);text-underline-offset:3px}
+a.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--accent);border-radius:999px;font-weight:600;text-decoration:none}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.note{background:var(--soft);border-left:4px solid var(--l1);border-radius:8px;padding:12px 14px;font-size:15px}
+.te{font-family:"Anek Telugu","Noto Sans Telugu",sans-serif;letter-spacing:0}
+.box{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:14px 16px;margin:14px 0}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--rule);vertical-align:top}th{font-size:13px;color:var(--muted)}
+.fill{display:inline-block;min-width:6em;border-bottom:1px solid var(--fg)}
+.list{list-style:none;padding:0;margin:0}.list li{margin:0;border-bottom:1px solid var(--rule)}
+.list a{display:block;min-height:44px;padding:12px 4px;text-decoration:none}.list a b{display:block}.list span{color:var(--muted);font-size:15px}
+footer{color:var(--muted);font-size:14px;margin-top:32px;border-top:1px solid var(--rule);padding-top:12px}</style>
+</head>
+<body>
+<main id="main">
+<div class="top"><p class="k">BotBhai policies</p><a class="btn" href="./">All policies</a></div>
+<h1>Data retention</h1>
+<p class="note">Draft. A lawyer or CA reads it before the first salon signs (C23). The signed agreement wins if the two ever differ.</p>
+<div class="box te" lang="te"><p>డేటా ఎంత కాలం: చాట్ మెసేజ్‌లు 180 రోజులు; బుకింగ్‌లు, లీడ్‌లు మీరు మా క్లయింట్‌గా ఉన్నంత వరకు; ఆపితే 30 రోజుల్లో తొలగింపు.</p></div>
+<div class="tw"><table><thead><tr><th>Data</th><th>Kept for</th><th>Then</th></tr></thead><tbody>
+<tr><td>Customer chat messages</td><td>180 days</td><td>Deleted by the daily clean-up</td></tr>
+<tr><td>Bookings and leads</td><td>While you are our client, unless you ask for less</td><td>Deleted within 30 days after you stop</td></tr>
+<tr><td>Access logs (who opened what)</td><td>1 year</td><td>Deleted</td></tr>
+<tr><td>Bot error records</td><td>30 days</td><td>Deleted</td></tr>
+<tr><td>WhatsApp fee records</td><td>13 months</td><td>Deleted</td></tr>
+<tr><td>A customer who sends STOP</td><td>No more messages at once</td><td>Erased on request</td></tr>
+<tr><td>Our invoices to you</td><td>As tax law requires</td><td>Kept even after you stop</td></tr>
+</tbody></table></div>
+<p>When you stop: on request we send you an Excel export within 7 days, then delete your customers' data within 30 days.</p>
+<p class="note">Change coming: the DPDP Rules (from 13 May 2027) ask for some data and logs to be kept for at least 1 year, so chat messages may move from 180 to 365 days after the lawyer's read (roadmap A349). We will tell every salon before it changes.</p>
+<footer><p>Kalpa Labs · Hyderabad, Telangana · Udyam UDYAM-TS-02-0382711 · Draft v0.1 · 9 Dec 2026 · agreement v1.0 · 16 Oct 2026</p></footer>
+</main>
+</body>
+</html>

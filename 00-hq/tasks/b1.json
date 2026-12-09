@@ -1312,7 +1312,7 @@
  {
   "world": "b1",
   "priority": "P2",
-  "status": "todo",
+  "status": "done",
   "created": "2026-12-09T09:00:00Z",
   "context_chars": 20000,
   "id": "K314",
@@ -1323,7 +1323,9 @@
    "01-botbhai/README.md"
   ],
   "output": "00-hq/knowledge/K314.md",
-  "min_items": 3
+  "min_items": 3,
+  "updated": "2026-12-09T05:30:00Z",
+  "vigil_notes": "Closed: superseded, A135 pack built from the signed agreement, prices.json, DPDP map and breach runbook (01-botbhai/botbhai/web/legal/); review is K316 + K317."
  },
  {
   "world": "b1",
@@ -1340,5 +1342,41 @@
   ],
   "output": "00-hq/knowledge/K315.md",
   "min_items": 8
+ },
+ {
+  "world": "b1",
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-09T05:30:00Z",
+  "context_chars": 20000,
+  "id": "K316",
+  "owner": "Kavi",
+  "title": "A135 follow-up: full Telugu version of the 8 BotBhai policy pages",
+  "details": "Translate the policy pages in 01-botbhai/botbhai/web/legal/ (terms, dpa, privacy owner section, acceptable-use, support, refund, data-retention, incident-response) into plain Telugu script a salon owner reads easily. Numbered items 1 to 8, one per page, each with its headings and bullet points in Telugu. Keep numbers, days, rupee amounts, STOP/START/OFFERS and law names exactly as in English. Do not add any promise that is not in the English page. Draft only; a Telugu speaker and the lawyer read it (C23).",
+  "read": [
+   "01-botbhai/botbhai/web/legal/terms.html",
+   "01-botbhai/botbhai/web/legal/refund.html",
+   "01-botbhai/botbhai/web/legal/data-retention.html"
+  ],
+  "output": "00-hq/knowledge/K316.md",
+  "min_items": 8
+ },
+ {
+  "world": "b1",
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-09T05:30:00Z",
+  "context_chars": 20000,
+  "id": "K317",
+  "owner": "Vigil",
+  "title": "A135 goldfish review: gaps in the BotBhai policy pack",
+  "details": "Fresh-eyes review of 01-botbhai/botbhai/web/legal/ pages. List numbered gaps 1 to 10: a duty an Indian SaaS processing salon customers' WhatsApp data should state but the pack misses, or a sentence that is unclear, contradicts another page, or promises something risky. For each: page, the exact sentence or 'missing', why, and the source (DPDP Act 2023 section, DPDP Rules 2025 rule, WhatsApp Business Messaging Policy, Consumer Protection Act 2019). Write UNVERIFIED next to anything you could not source. Do not rewrite the pages.",
+  "read": [
+   "01-botbhai/botbhai/web/legal/dpa.html",
+   "01-botbhai/botbhai/web/legal/support.html",
+   "01-botbhai/botbhai/web/legal/acceptable-use.html"
+  ],
+  "output": "00-hq/knowledge/K317.md",
+  "min_items": 10
  }
 ]

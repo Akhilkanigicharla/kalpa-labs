@@ -2062,5 +2062,21 @@
   "updated": "2026-12-09T00:55:09Z",
   "tries": 3,
   "vigil_notes": "FIX: incomplete, 0 of 8 required items. Write all 8, numbered 1 to 8."
+ },
+ {
+  "world": "hq",
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-09T05:30:00Z",
+  "context_chars": 20000,
+  "id": "K318",
+  "owner": "Kavi",
+  "title": "A139 prep: CEO Room Team + Repos page words",
+  "details": "For the CEO Room dashboard's new Team page (300 agents grouped world > team, with a search box) and Repos page (status chips: in use / planned / checking / skipped + reason), write numbered items 1 to 8: page titles, one-line intros, search placeholder, empty-search message, the 4 chip labels with a one-line plain-English meaning each, and a 'why skipped' tooltip pattern. Plain short English for a beginner CEO; no jargon.",
+  "read": [
+   "00-hq/README.md"
+  ],
+  "output": "00-hq/knowledge/K318.md",
+  "min_items": 8
  }
 ]

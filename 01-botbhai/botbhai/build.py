@@ -53,6 +53,7 @@ for _f in ("owner.webmanifest", "owner-sw.js", "ownerapp.js"):  # owner phone ap
     shutil.copy(root / "web" / _f, dist / _f)
 shutil.copytree(root / "web" / "icons", dist / "icons", dirs_exist_ok=True)
 shutil.copytree(root / "web" / "fonts", dist / "fonts", dirs_exist_ok=True)  # self-hosted OFL fonts (A424)
+shutil.copytree(root / "web" / "legal", dist / "legal", dirs_exist_ok=True)  # policy pack (A135), made by tools/legal_pack.js
 subprocess.check_call(["node", str(root / "core" / "poster.js"), "Glow Studio Unisex Salon", "+91 90000 00002", str(dist / "poster-sample.html")])  # Starter counter poster (A286)
 shutil.copy(root / "web" / "404.html", dist / "404.html")  # custom 404 (ENGINEERING-CHECKS)  # Kalpa billing (A05); calls /.netlify/functions/billing
 # robots.txt + sitemap.xml (SEO checks; live check 14 Nov found both 404). Owner screens are noindex and kept out.

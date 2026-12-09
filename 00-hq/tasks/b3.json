@@ -594,7 +594,7 @@
  },
  {
   "world": "b3",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-08T10:00:00Z",
   "priority": "P2",
   "owner": "Echo",
@@ -608,8 +608,9 @@
   "context_chars": 60000,
   "min_items": 32,
   "output": "00-hq/knowledge/K279.md",
-  "updated": "2026-12-08T02:43:52Z",
-  "tries": 1
+  "updated": "2026-12-10T05:30:00Z",
+  "tries": 1,
+  "note": "Read 10 Dec 2026; notes too thin (one line each), not copied. Claude wrote memory/tg-tet.json."
  },
  {
   "id": "R-b3-tip-20261208",
@@ -843,14 +844,48 @@
   "read": [
    "03-kits/exam-kits/exams/tg-tet.json"
   ],
-  "status": "review",
+  "status": "done",
   "created": "2026-12-09T20:43:21Z",
   "id": "K331",
   "title": "A418 goldfish review: Telugu topic text for TG TET Paper II Social Studies content + pedagogy lines",
   "min_items": 10,
   "details": "Read 03-kits/exam-kits/exams/tg-tet.json, key 'topics_te'. Check only the lines of Paper II sections 'Part IV option (b) Social Studies: Content' and 'Part IV option (b) Social Studies: Pedagogy' (60 lines). Before writing a row, search the Telugu line for the term: only report a term that is really absent, and quote the Telugu words you think are wrong. You are a Telangana school Social Studies teacher reading it cold. For each line where the Telugu is wrong, misses a part of the English line, uses a term a Telangana TET student would not know (TS SCERT Social Studies textbooks, Classes VI-X), or changes a name, year or number, write one row: | English line (first 60 characters) | wrong Telugu words | problem | better Telugu |. Skip fine lines. End with 'Lines checked: N'. Do not add content that is not in the English line.",
   "output": "00-hq/knowledge/K331.md",
-  "updated": "2026-12-09T21:48:13Z",
-  "tries": 1
+  "updated": "2026-12-10T05:30:00Z",
+  "tries": 1,
+  "note": "Read 10 Dec 2026: all 10 rows said Telugu was absent, but every line has Telugu; no change."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "context_chars": 60000,
+  "status": "todo",
+  "created": "2026-12-10T05:30:00Z",
+  "id": "K332",
+  "title": "A418 goldfish review: TG TET memory notes for the 32 Child Development and Pedagogy lines",
+  "min_items": 10,
+  "read": [
+   "03-kits/exam-kits/memory/tg-tet.json"
+  ],
+  "details": "Read 03-kits/exam-kits/memory/tg-tet.json (32 notes, fields 'en' and 'te'). You are a Telangana D.El.Ed lecturer reading it cold. Before writing a row, quote the exact words you think are wrong and search the note for any term you call missing: only report what is really there or really absent. For each note with a wrong fact (theorist, stage, age, year, Act or Section number), a Telugu sentence that says something different from the English, or a Telugu term a TG TET student would not know, write one row: | topic (first 60 characters) | wrong words, quoted | problem | correct version and the textbook or Act it comes from |. Skip fine notes. End with 'Notes checked: N'. Do not add new content.",
+  "output": "00-hq/knowledge/K332.md"
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "context_chars": 60000,
+  "status": "todo",
+  "created": "2026-12-10T05:30:00Z",
+  "id": "K333",
+  "title": "A418 prep: memory note drafts (EN + Telugu) for the 21 TG TET Paper I Mathematics content + pedagogy lines",
+  "min_items": 21,
+  "read": [
+   "03-kits/exam-kits/exams/tg-tet.json",
+   "03-kits/exam-kits/memory/tg-tet.json"
+  ],
+  "details": "Read 03-kits/exam-kits/exams/tg-tet.json, Paper I sections 'Mathematics: Content' (10 lines) and 'Mathematics: Pedagogy' (11 lines). Copy each line word for word into the first column. For each line write one memory note a Class I-V teacher candidate can revise in 30 seconds, in the style of memory/tg-tet.json: English 150-350 characters with a concrete rule, formula, example or named method (e.g. Dienes blocks, van Hiele levels, Piaget's conservation), and Telugu 150-350 characters with the same content and the same numbers (TS SCERT Telugu-medium terms). Only standard textbook facts; write 'unsure' instead of guessing a name or year. Table: | line | English note | Telugu note |.",
+  "output": "00-hq/knowledge/K333.md"
  }
 ]

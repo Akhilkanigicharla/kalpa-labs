@@ -106,3 +106,18 @@ def test_paper2_social_studies_lines_have_telugu_topic_text():   # A418, 10 Dec 
     assert all(t in te for s in KIT["papers"][1]["sections"] for t in s["topics"])
     assert "వర్సయిల్స్" in te[next(t for t in ss if t.startswith("Political systems and governance: World Wars"))]
     assert "NCF-2005, RTE-2009, SCF-2011" in te[next(t for t in ss if t.startswith("School curriculum"))]
+
+
+def test_memory_notes_for_every_child_development_and_pedagogy_line():
+    """A418, 10 Dec 2026: one EN + TE memory note per Paper I CDP line (the same lines sit in Paper II), same order, app-size,
+    Telugu carries the same figures, and what is still open stays written in the file."""
+    doc = json.loads((ROOT / "exam-kits/memory/tg-tet.json").read_text(encoding="utf-8"))
+    cdp = KIT["papers"][0]["sections"][0]
+    assert cdp["name"] == "Child Development and Pedagogy" and len(cdp["topics"]) == 32
+    assert [n["topic"] for n in doc["notes"]] == cdp["topics"]
+    assert doc["exam"] == "tg-tet" and doc["review"]["open"]
+    for n in doc["notes"]:
+        assert 120 <= len(n["en"]) <= 400 and 60 <= len(n["te"]) <= 400 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"guarantee|sure shot", n["en"], re.I), n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])

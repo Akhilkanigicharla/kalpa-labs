@@ -1,0 +1,170 @@
+{
+ "exam": "tg-tet",
+ "checked": "2026-12-10",
+ "review": {
+  "source": "32 notes written 10 Dec 2026, one per Paper I 'Child Development and Pedagogy' line (the same 32 lines sit in Paper II, so each note shows on both). Standard D.El.Ed / B.Ed textbook facts (Piaget, Kohlberg, Bloom, Bruner, Jackson, Lewin); the dates and Acts (Binet-Simon 1905, Bloom 1956/2001, Bruner 1966, RPwD 2016 with 21 disabilities, POCSO 2012, UNCRC 1989, RTE 2009 Sections 12, 17, 29, in force 1 April 2010, NCF 2005 five principles) are the well-known ones. Free-model draft K279 was read first; its notes were too thin and are not copied.",
+  "open": "No subject teacher has read these notes yet; no second (no-context) review yet; Paper I and II subject sections (language, maths, EVS, science, social) still have no notes."
+ },
+ "notes": [
+  {
+   "topic": "Development of child: Development, Growth & Maturation - Concept & Nature",
+   "en": "Growth = change in size (height, weight): quantitative, it stops after maturity. Development = change in quality and function: quantitative + qualitative, lifelong. Maturation = unfolding of inborn abilities from heredity, without training. Test: 'can a child learn to walk early by drill?' No, maturation sets readiness.",
+   "te": "పెరుగుదల = పరిమాణంలో మార్పు (ఎత్తు, బరువు): పరిమాణాత్మకం, పరిపక్వత తర్వాత ఆగిపోతుంది. వికాసం = నాణ్యత, పనితీరులో మార్పు: పరిమాణాత్మకం + గుణాత్మకం, జీవితాంతం. పరిపక్వత = అనువంశికత వల్ల శిక్షణ లేకుండా సహజ సామర్థ్యాలు వికసించడం. శిక్షణతో ముందే నడక నేర్పగలమా? లేదు, సంసిద్ధతను పరిపక్వత నిర్ణయిస్తుంది."
+  },
+  {
+   "topic": "Development of child: Principles of Development & their educational implications",
+   "en": "Principles: development is continuous; it follows a fixed pattern; head to toe (cephalocaudal) and centre to outside (proximodistal); general to specific; rate differs child to child; it is heredity × environment. Use in class: teach when the child is ready, expect different speeds.",
+   "te": "సూత్రాలు: వికాసం నిరంతరం; నిర్దిష్ట క్రమంలో జరుగుతుంది; తల నుంచి కాళ్లకు (శీర్ష-పాదాభిముఖ), కేంద్రం నుంచి వెలుపలికి (సమీప-దూరస్థ); సాధారణం నుంచి నిర్దిష్టానికి; వేగం పిల్లవాడిని బట్టి మారుతుంది; అనువంశికత × పరిసరాల ఫలితం. తరగతిలో: సంసిద్ధత వచ్చినప్పుడు బోధించాలి, వేర్వేరు వేగాలను ఆశించాలి."
+  },
+  {
+   "topic": "Development of child: Factors influencing Development - Biological, Psychological, Sociological",
+   "en": "Three groups: Biological = heredity, glands, nutrition, health. Psychological = intelligence, emotions, motivation, self-concept. Sociological = family, school, peers, socio-economic status, culture, media. None works alone: heredity sets the limit, environment decides how much of it is reached.",
+   "te": "మూడు రకాలు: జీవసంబంధ = అనువంశికత, గ్రంథులు, పోషణ, ఆరోగ్యం. మనోవైజ్ఞానిక = బుద్ధి, ఉద్వేగాలు, ప్రేరణ, స్వీయ భావన. సామాజిక = కుటుంబం, పాఠశాల, సహచరులు, సామాజిక-ఆర్థిక స్థితి, సంస్కృతి, మాధ్యమాలు. ఏదీ ఒంటరిగా పనిచేయదు: అనువంశికత పరిమితిని నిర్ణయిస్తే, అందులో ఎంత చేరాలో పరిసరాలు నిర్ణయిస్తాయి."
+  },
+  {
+   "topic": "Development of child: Dimensions of Development and their interrelationships - Physical & Motor, Cognitive, Emotional, Social, Moral, Language relating to Infancy, early Childhood, late Childhood, Adolescence",
+   "en": "Six areas move together: physical-motor, cognitive, emotional, social, moral, language. A weak body or speech lowers play, friendships and confidence. Stages (approx.): infancy 0-2, early childhood 2-6 (play, language burst), late childhood 6-12 (gang age, rules), adolescence 12-18 (storm and stress, identity).",
+   "te": "ఆరు రంగాలు కలిసి సాగుతాయి: శారీరక-చలనాత్మక, జ్ఞానాత్మక, ఉద్వేగ, సాంఘిక, నైతిక, భాషా. శరీరం లేదా మాట బలహీనమైతే ఆట, స్నేహాలు, ఆత్మవిశ్వాసం తగ్గుతాయి. దశలు (సుమారు): శైశవం 0-2, పూర్వ బాల్యం 2-6 (ఆట, భాషా వేగం), ఉత్తర బాల్యం 6-12 (ముఠా వయసు, నియమాలు), కౌమారం 12-18 (ఒత్తిడి-సంఘర్షణ, గుర్తింపు)."
+  },
+  {
+   "topic": "Development of child: Understanding Development - Piaget, Kohlberg, Chomsky, Carl Rogers and Erikson",
+   "en": "Piaget: 4 cognitive stages, sensorimotor 0-2, pre-operational 2-7, concrete 7-11, formal 11+. Kohlberg: moral reasoning, 3 levels (pre-conventional, conventional, post-conventional), 6 stages. Chomsky: language is inborn, LAD. Rogers: self-concept, self-actualisation. Erikson: 8 psychosocial stages, a crisis in each.",
+   "te": "పియాజే: 4 జ్ఞానాత్మక దశలు, ఇంద్రియ-చలనాత్మక 0-2, పూర్వ ప్రచాలక 2-7, మూర్త ప్రచాలక 7-11, అమూర్త ప్రచాలక 11+. కోల్‌బర్గ్: నైతిక వివేచన, 3 స్థాయిలు (పూర్వ సాంప్రదాయ, సాంప్రదాయ, ఉత్తర సాంప్రదాయ), 6 దశలు. చోమ్‌స్కీ: భాష సహజం, LAD. రోజర్స్: స్వీయ భావన, ఆత్మ సాక్షాత్కారం. ఎరిక్‌సన్: 8 మనో-సాంఘిక దశలు, ప్రతి దశలో ఒక సంక్షోభం."
+  },
+  {
+   "topic": "Development of child: Individual differences - Intra & Inter Individual differences in the areas of Attitudes, Aptitude, Interest, Habits, Thinking (Divergent & Convergent), Intelligence and their Assessment",
+   "en": "Intra = differences inside one child (good at maths, weak at drawing). Inter = differences between children. Divergent thinking = many answers, creativity (Guilford); convergent = one right answer. IQ = MA ÷ CA × 100. Assess with intelligence tests (Binet-Simon, 1905), aptitude tests, interest inventories, attitude scales.",
+   "te": "అంతర (ఇంట్రా) = ఒకే పిల్లవాడిలో భేదాలు (గణితంలో బలం, బొమ్మల్లో బలహీనం). అంతర్ (ఇంటర్) = పిల్లల మధ్య భేదాలు. అపసారి ఆలోచన = అనేక సమాధానాలు, సృజనాత్మకత (గిల్‌ఫర్డ్); అభిసారి = ఒకే సరైన సమాధానం. IQ = MA ÷ CA × 100. మాపనం: బుద్ధి పరీక్షలు (బినే-సైమన్, 1905), సహజ సామర్థ్య పరీక్షలు, అభిరుచి సూచికలు, వైఖరి మాపనులు."
+  },
+  {
+   "topic": "Development of child: Development of Personality - Concept, Factors affecting development of Personality, Child Rearing Practices, Self-Concept",
+   "en": "Personality comes from Latin 'persona' (mask): the whole pattern of how a person thinks, feels and acts. Shaped by heredity + environment (home, school, culture). Rearing styles (Baumrind): authoritative (warm + firm) is best; authoritarian and permissive harm. Self-concept = how I see myself; praise of effort builds it.",
+   "te": "మూర్తిమత్వం లాటిన్ 'పర్సోనా' (ముసుగు) నుంచి: ఒక వ్యక్తి ఆలోచించే, అనుభూతి చెందే, ప్రవర్తించే మొత్తం తీరు. అనువంశికత + పరిసరాలు (ఇల్లు, పాఠశాల, సంస్కృతి) రూపొందిస్తాయి. పోషణ శైలులు (బామ్‌రిండ్): ప్రజాస్వామిక/ఆధికారిక (ప్రేమ + నియమం) మేలు; నిరంకుశ, అతి స్వేచ్ఛ హాని. స్వీయ భావన = నన్ను నేను చూసుకునే తీరు; కృషిని మెచ్చుకుంటే పెరుగుతుంది."
+  },
+  {
+   "topic": "Development of child: Adjustment, Behavioural problems, Defense Mechanisms, Mental Health",
+   "en": "Adjustment = balance between one's needs and the surroundings. Defence mechanisms (Freud) hide stress unconsciously: repression (forget), rationalisation (sour grapes), projection (blame others), regression (act younger), displacement (anger on a weaker one), sublimation (turn urge into art or sport). Mental health = coping well, not only no illness.",
+   "te": "సర్దుబాటు = అవసరాలకు, పరిసరాలకు మధ్య సమతుల్యం. రక్షక తంత్రాలు (ఫ్రాయిడ్) ఒత్తిడిని అచేతనంగా దాస్తాయి: దమనం (మర్చిపోవడం), హేతుకీకరణ (అందని ద్రాక్ష పుల్లన), ప్రక్షేపణ (ఇతరులపై నెపం), తిరోగమనం (చిన్నపిల్లలా ప్రవర్తన), స్థానభ్రంశం (బలహీనుడిపై కోపం), ఉదాత్తీకరణ (కోరికను కళ, ఆటగా మార్చడం). మానసిక ఆరోగ్యం = సమస్యలను ఎదుర్కొనే శక్తి, రోగం లేకపోవడం మాత్రమే కాదు."
+  },
+  {
+   "topic": "Development of child: Methods and Approaches of Child Development – Introspection, Observation, Interview, Case study, Experimental, Rating Scales, Anecdotal Records, Questionnaire, Cross sectional and Longitudinal",
+   "en": "Introspection = looking into one's own mind; oldest, not for small children. Observation = most used with children. Case study = deep study of one (problem) child. Experiment = most scientific, cause and effect. Anecdotal record = notes of key incidents. Cross-sectional = different ages at one time (quick); longitudinal = same children over years (slow, best for growth).",
+   "te": "అంతఃపరిశీలన = తన మనసును తానే పరిశీలించడం; పురాతనం, చిన్న పిల్లలకు పనికిరాదు. పరిశీలన = పిల్లలతో ఎక్కువగా వాడేది. వ్యక్తి అధ్యయనం = ఒక (సమస్య) పిల్లవాడి లోతైన అధ్యయనం. ప్రయోగం = అత్యంత శాస్త్రీయం, కారణం-ఫలితం. సంఘటన రికార్డు = ముఖ్య సంఘటనల నోట్సు. క్రాస్ సెక్షనల్ = ఒకేసారి వేర్వేరు వయసులు (వేగం); అనుదైర్ఘ్య = అదే పిల్లలు ఏళ్ల తరబడి (నెమ్మది, వికాసానికి మేలు)."
+  },
+  {
+   "topic": "Development of child: Developmental tasks and Hazards",
+   "en": "Developmental tasks (Havighurst): skills expected at each age, e.g. walking, talking, reading, making friends. Success brings happiness and success with later tasks; failure brings unhappiness and difficulty later. Hazards (Hurlock): physical (illness, accidents, poor nutrition) and psychological (fear, rejection, poor self-image) risks at each stage.",
+   "te": "వికాస కృత్యాలు (హావిగ్‌హర్స్ట్): ప్రతి వయసులో ఆశించే నైపుణ్యాలు, ఉదా. నడక, మాట, చదవడం, స్నేహాలు. విజయం ఆనందాన్ని, తర్వాతి కృత్యాల్లో విజయాన్ని ఇస్తుంది; వైఫల్యం అసంతృప్తి, తర్వాత కష్టం తెస్తుంది. ప్రమాదాలు (హర్లాక్): ప్రతి దశలో శారీరక (రోగం, ప్రమాదాలు, పోషణ లోపం), మానసిక (భయం, తిరస్కారం, తక్కువ స్వీయ భావన) ప్రమాదాలు."
+  },
+  {
+   "topic": "Understanding learning: Concept, Nature of Learning - Input - Process - Outcome",
+   "en": "Learning = a fairly permanent change in behaviour from experience or practice; changes from maturation, fatigue, illness or drugs are not learning. Input = learner, teacher, material, setting. Process = attention, interaction, practice, feedback. Outcome = new knowledge, skills, attitudes. Learning is lifelong, purposeful and active.",
+   "te": "అభ్యసనం = అనుభవం లేదా అభ్యాసం వల్ల ప్రవర్తనలో దాదాపు శాశ్వత మార్పు; పరిపక్వత, అలసట, రోగం, మత్తుపదార్థాల వల్ల మార్పు అభ్యసనం కాదు. ఇన్‌పుట్ = అభ్యాసకుడు, ఉపాధ్యాయుడు, సామగ్రి, పరిసరం. ప్రక్రియ = అవధానం, పరస్పర చర్య, అభ్యాసం, ప్రతిస్పందన. ఫలితం = కొత్త జ్ఞానం, నైపుణ్యాలు, వైఖరులు. అభ్యసనం జీవితాంతం, ఉద్దేశపూర్వకం, క్రియాశీలం."
+  },
+  {
+   "topic": "Understanding learning: Factors of Learning - Personal and Environmental",
+   "en": "Personal factors: health, maturation, readiness, intelligence, motivation, attention, interest, previous knowledge. Environmental factors: home, classroom climate (light, seating, noise), teacher and method, materials, peers, culture. Memory hook: 'learner inside, setting outside'; the teacher can change the outside most.",
+   "te": "వ్యక్తిగత కారకాలు: ఆరోగ్యం, పరిపక్వత, సంసిద్ధత, బుద్ధి, ప్రేరణ, అవధానం, అభిరుచి, పూర్వ జ్ఞానం. పరిసర కారకాలు: ఇల్లు, తరగతి వాతావరణం (వెలుతురు, కూర్చునే ఏర్పాటు, శబ్దం), ఉపాధ్యాయుడు, పద్ధతి, సామగ్రి, సహచరులు, సంస్కృతి. గుర్తు: 'లోపల అభ్యాసకుడు, బయట పరిసరం'; బయటి కారకాలను ఉపాధ్యాయుడు ఎక్కువగా మార్చగలడు."
+  },
+  {
+   "topic": "Understanding learning: Approaches to Learning and their applicability - Behaviourism (Skinner, Pavlov, Thorndike), Constructivism (Piaget, Vygotsky), Gestalt (Kohler, Koffka) and Observational (Bandura)",
+   "en": "Pavlov: classical conditioning, dog, bell + food → saliva. Thorndike: trial and error, cat in puzzle box, laws of readiness, exercise, effect. Skinner: operant conditioning, rat in Skinner box, reinforcement. Piaget: schema, assimilation, accommodation. Vygotsky: ZPD, scaffolding. Kohler (Sultan the chimpanzee), Koffka: insight. Bandura: Bobo doll, imitation.",
+   "te": "పావ్‌లోవ్: శాస్త్రీయ నిబంధనం, కుక్క, గంట + ఆహారం → లాలాజలం. థార్న్‌డైక్: యత్న-దోష, పజిల్ పెట్టెలో పిల్లి, సంసిద్ధత, అభ్యాస, ఫలిత నియమాలు. స్కిన్నర్: కార్యసాధక నిబంధనం, స్కిన్నర్ పెట్టెలో ఎలుక, పునర్బలనం. పియాజే: స్కీమా, సాంశీకరణం, అనుగుణ్యత. వైగోట్‌స్కీ: ZPD, ఆధారం (స్కాఫోల్డింగ్). కోహ్లర్ (సుల్తాన్ చింపాంజీ), కాఫ్కా: అంతర్దృష్టి. బండూరా: బోబో బొమ్మ, అనుకరణ."
+  },
+  {
+   "topic": "Understanding learning: Dimensions of Learning - Cognitive, Affective and Performance",
+   "en": "Bloom's three domains. Cognitive (Bloom, 1956): knowledge, comprehension, application, analysis, synthesis, evaluation; revised 2001: remember, understand, apply, analyse, evaluate, create. Affective (Krathwohl): receiving, responding, valuing, organisation, characterisation. Performance = psychomotor (Dave): imitation, manipulation, precision, articulation, naturalisation.",
+   "te": "బ్లూమ్ మూడు రంగాలు. జ్ఞానాత్మక (బ్లూమ్, 1956): జ్ఞానం, అవగాహన, వినియోగం, విశ్లేషణ, సంశ్లేషణ, మూల్యాంకనం; 2001 సవరణ: గుర్తుంచుకోవడం, అర్థం చేసుకోవడం, వినియోగం, విశ్లేషణ, మూల్యాంకనం, సృజన. భావావేశ (క్రాత్‌వోల్): గ్రహించడం, ప్రతిస్పందించడం, విలువ కట్టడం, వ్యవస్థీకరణ, శీలీకరణ. నైపుణ్య (దవే): అనుకరణ, నిర్వహణ, సునిశితత్వం, సమన్వయం, సహజీకరణ."
+  },
+  {
+   "topic": "Understanding learning: Motivation and Sustenance - its role in learning",
+   "en": "Motivation = the inner force that starts, directs and keeps behaviour going. Intrinsic (curiosity, interest) lasts longer than extrinsic (marks, prizes). Maslow's needs, bottom to top: physiological, safety, belonging, esteem, self-actualisation; a hungry or scared child cannot learn. Sustain it with clear goals, quick feedback, small successes, praise of effort.",
+   "te": "ప్రేరణ = ప్రవర్తనను ప్రారంభించి, దిశ ఇచ్చి, కొనసాగించే అంతర్గత శక్తి. అంతర్గత (కుతూహలం, అభిరుచి) ప్రేరణ బాహ్య (మార్కులు, బహుమతులు) ప్రేరణ కన్నా ఎక్కువ కాలం ఉంటుంది. మాస్లో అవసరాలు, కింది నుంచి పైకి: శారీరక, భద్రత, ప్రేమ-చెందడం, గౌరవం, ఆత్మ సాక్షాత్కారం; ఆకలి లేదా భయంతో ఉన్న పిల్లవాడు నేర్చుకోలేడు. స్పష్టమైన లక్ష్యాలు, వెంటనే ప్రతిస్పందన, చిన్న విజయాలు, కృషికి మెప్పుతో కొనసాగించాలి."
+  },
+  {
+   "topic": "Understanding learning: Memory & Forgetting",
+   "en": "Memory steps: learn (encode), keep (retain), bring back (recall or recognise; recognition is easier). Ebbinghaus forgetting curve: most is lost soon after learning, so revise within a day, then spaced. Forgetting causes: decay, interference (proactive: old blocks new; retroactive: new blocks old), repression of painful memories.",
+   "te": "స్మృతి దశలు: నేర్చుకోవడం (సంకేతీకరణ), నిలుపుకోవడం (ధారణ), తిరిగి తెచ్చుకోవడం (పునఃస్మరణ లేదా గుర్తింపు; గుర్తింపు సులభం). ఎబ్బింగ్‌హాస్ విస్మృతి వక్రం: నేర్చుకున్న వెంటనే ఎక్కువ మర్చిపోతాం, కాబట్టి ఒక రోజులో, తర్వాత విరామాలతో పునశ్చరణ. విస్మృతి కారణాలు: క్షయం, వ్యతికరణం (పూర్వోన్ముఖ: పాతది కొత్తదాన్ని అడ్డుకుంటుంది; పశ్చాదోన్ముఖ: కొత్తది పాతదాన్ని), బాధాకర జ్ఞాపకాల దమనం."
+  },
+  {
+   "topic": "Understanding learning: Transfer of Learning",
+   "en": "Transfer = learning in one situation affects another. Positive: helps (cycle → scooter balance). Negative: hinders (old spelling habit in a new language). Zero: no effect. Theories: formal discipline (old, mind as muscle), identical elements (Thorndike), generalisation (Judd), transposition (Gestalt). Teach for transfer: link to real life, teach principles.",
+   "te": "బదలాయింపు = ఒక సందర్భంలో నేర్చుకున్నది మరో సందర్భంపై ప్రభావం చూపడం. అనుకూల: సహాయపడుతుంది (సైకిల్ → స్కూటర్ సమతుల్యం). ప్రతికూల: అడ్డుపడుతుంది (కొత్త భాషలో పాత స్పెల్లింగ్ అలవాటు). శూన్య: ప్రభావం లేదు. సిద్ధాంతాలు: మానసిక శిక్షణ (పాతది, మనసు కండరం లాంటిది), సమాన అంశాలు (థార్న్‌డైక్), సామాన్యీకరణ (జడ్), స్థానాంతరణ (గెస్టాల్ట్). బదలాయింపు కోసం: నిజ జీవితంతో ముడిపెట్టి, సూత్రాలను బోధించాలి."
+  },
+  {
+   "topic": "Pedagogical concerns: Teaching and its relationship with learning and learner",
+   "en": "Teaching is a three-way process: teacher, learner, content. Its aim is learning: if no one learned, teaching did not succeed. Learner at the centre, teacher as facilitator who builds on what the child already knows. Good teaching changes with the learner's age, needs and context; it is both an art and a science.",
+   "te": "బోధన మూడు వైపుల ప్రక్రియ: ఉపాధ్యాయుడు, అభ్యాసకుడు, విషయం. దాని లక్ష్యం అభ్యసనం: ఎవరూ నేర్చుకోకపోతే బోధన విజయవంతం కాలేదు. కేంద్రంలో అభ్యాసకుడు, పిల్లవాడికి ఇప్పటికే తెలిసినదానిపై నిర్మించే సులభకర్తగా ఉపాధ్యాయుడు. మంచి బోధన అభ్యాసకుడి వయసు, అవసరాలు, సందర్భాన్ని బట్టి మారుతుంది; అది కళ, శాస్త్రం రెండూ."
+  },
+  {
+   "topic": "Pedagogical concerns: Learners in Contexts: Situating learner in the socio-political and cultural context",
+   "en": "Every child brings home language, gender, caste, class, religion and culture into class. Use them as resources, not as barriers: local examples, home language as a bridge, no stereotypes, equal chances to speak. NCF 2005: connect knowledge to life outside school; schools should reduce, not repeat, social inequality.",
+   "te": "ప్రతి పిల్లవాడు ఇంటి భాష, లింగం, కులం, వర్గం, మతం, సంస్కృతిని తరగతిలోకి తెస్తాడు. వాటిని అడ్డంకులుగా కాక వనరులుగా వాడాలి: స్థానిక ఉదాహరణలు, ఇంటి భాషను వారధిగా, మూస భావనలు లేకుండా, మాట్లాడే సమాన అవకాశాలు. NCF 2005: పాఠశాల బయటి జీవితంతో జ్ఞానాన్ని ముడిపెట్టాలి; పాఠశాలలు సామాజిక అసమానతను తగ్గించాలి, పునరావృతం చేయకూడదు."
+  },
+  {
+   "topic": "Pedagogical concerns: Children from diverse contexts - Children With Special Needs (CWSN), Inclusive Education",
+   "en": "CWSN = Children With Special Needs: visual, hearing, locomotor, intellectual, learning disabilities (dyslexia = reading, dysgraphia = writing, dyscalculia = maths) and more. RPwD Act, 2016 lists 21 disabilities. Inclusive education: the school changes to fit every child in the same class; integration: the child must fit the school.",
+   "te": "CWSN = ప్రత్యేక అవసరాలు గల పిల్లలు: దృష్టి, వినికిడి, చలన, బౌద్ధిక, అభ్యసన వైకల్యాలు (డిస్లెక్సియా = చదవడం, డిస్‌గ్రాఫియా = రాయడం, డిస్‌కాల్కులియా = గణితం) ఇంకా. RPwD చట్టం, 2016లో 21 వైకల్యాలు ఉన్నాయి. సమ్మిళిత విద్య: ప్రతి పిల్లవాడికి సరిపడేలా పాఠశాలే మారుతుంది, అందరూ ఒకే తరగతిలో; సమైక్య విద్య: పిల్లవాడే పాఠశాలకు సరిపడాలి."
+  },
+  {
+   "topic": "Pedagogical concerns: Understanding of Pedagogic methods - Enquiry based learning, Project based learning, Survey, Observation and Activity based learning, Co-operative & Collaborative learning",
+   "en": "Enquiry: child asks, investigates, concludes. Project method (Kilpatrick, from Dewey): a real task done in steps: situation, purposing, planning, executing, evaluating, recording. Survey: collect data from people around. Activity-based: learning by doing. Co-operative: small groups, each member needed; collaborative: all share one goal and product.",
+   "te": "అన్వేషణ: పిల్లవాడు ప్రశ్నిస్తాడు, పరిశోధిస్తాడు, నిర్ధారిస్తాడు. ప్రాజెక్టు పద్ధతి (కిల్‌పాట్రిక్, డ్యూయీ నుంచి): నిజమైన పనిని దశలుగా: సందర్భం, ఉద్దేశం, ప్రణాళిక, అమలు, మూల్యాంకనం, నమోదు. సర్వే: చుట్టూ ఉన్నవారి నుంచి సమాచార సేకరణ. కృత్యాధార: చేస్తూ నేర్చుకోవడం. సహకార: చిన్న సమూహాలు, ప్రతి సభ్యుడూ అవసరం; సహయోగ: అందరిదీ ఒకే లక్ష్యం, ఒకే ఫలితం."
+  },
+  {
+   "topic": "Pedagogical concerns: Individual and Group learning: Issues and concerns with respect to organizing learning in class room like Study habits, Self learning and Learning to learn skills",
+   "en": "Individual learning: own pace and style; group learning: discussion, peer help, social skills; mix both. Good study habits: fixed time and place, short breaks, notes, spaced revision. SQ3R (Robinson): Survey, Question, Read, Recite, Review. Learning to learn = metacognition: plan, monitor and check one's own learning.",
+   "te": "వ్యక్తిగత అభ్యసనం: సొంత వేగం, శైలి; సమూహ అభ్యసనం: చర్చ, సహచరుల సహాయం, సాంఘిక నైపుణ్యాలు; రెండూ కలపాలి. మంచి అధ్యయన అలవాట్లు: నిర్ణీత సమయం, చోటు, చిన్న విరామాలు, నోట్సు, విరామాలతో పునశ్చరణ. SQ3R (రాబిన్సన్): సర్వే, ప్రశ్న, చదవడం, అప్పగించడం, పునశ్చరణ. నేర్చుకోవడం నేర్చుకోవడం = అధిజ్ఞానం (మెటాకాగ్నిషన్): సొంత అభ్యసనాన్ని ప్రణాళిక, పర్యవేక్షణ, తనిఖీ చేయడం."
+  },
+  {
+   "topic": "Pedagogical concerns: Organizing learning in heterogeneous class room groups - Socio-economic background, Abilities and Interest",
+   "en": "A real class mixes children of different homes, abilities and interests. Plan for it: tasks at several levels, mixed-ability groups, peer tutoring, choice of activities, extra time or support for slow learners and enrichment for fast ones. Never label or seat children by caste, class or marks.",
+   "te": "నిజమైన తరగతిలో వేర్వేరు ఇళ్లు, సామర్థ్యాలు, అభిరుచుల పిల్లలు ఉంటారు. దానికి ప్రణాళిక: అనేక స్థాయిల కృత్యాలు, మిశ్రమ సామర్థ్య సమూహాలు, సహచర బోధన, కృత్యాల ఎంపిక, నెమ్మదిగా నేర్చుకునేవారికి అదనపు సమయం లేదా సహాయం, వేగంగా నేర్చుకునేవారికి సంపన్నీకరణ. కులం, వర్గం, మార్కులను బట్టి పిల్లలకు ముద్ర వేయడం లేదా వేరుగా కూర్చోబెట్టడం చేయకూడదు."
+  },
+  {
+   "topic": "Pedagogical concerns: Paradigms of organizing Learning - Teacher centric, Subject centric and Learner centric",
+   "en": "Teacher-centric: teacher talks, child listens (lecture). Subject-centric: finishing the syllabus and the logic of the content come first. Learner-centric: child's needs, interests and activity come first; the teacher guides. NCF 2005 and RTE 2009 ask for child-centred, activity-based learning.",
+   "te": "ఉపాధ్యాయ కేంద్రిత: ఉపాధ్యాయుడు మాట్లాడతాడు, పిల్లవాడు వింటాడు (ఉపన్యాసం). విషయ కేంద్రిత: సిలబస్ పూర్తి చేయడం, విషయ తర్కం మొదట. అభ్యాసకుడి కేంద్రిత: పిల్లవాడి అవసరాలు, అభిరుచులు, కృత్యాలు మొదట; ఉపాధ్యాయుడు మార్గదర్శి. NCF 2005, RTE 2009 శిశు కేంద్రిత, కృత్యాధార అభ్యసనాన్ని కోరుతాయి."
+  },
+  {
+   "topic": "Pedagogical concerns: Theory of Instruction - Bruner",
+   "en": "Bruner (Toward a Theory of Instruction, 1966): four features: predisposition to learn, structure of knowledge, sequence, reinforcement. Three modes: enactive (by action), iconic (by images), symbolic (by words and symbols). Spiral curriculum: the same idea again at higher levels. Favours discovery learning.",
+   "te": "బ్రూనర్ (టువర్డ్ ఎ థియరీ ఆఫ్ ఇన్‌స్ట్రక్షన్, 1966): నాలుగు లక్షణాలు: నేర్చుకునే సంసిద్ధత, జ్ఞాన నిర్మాణం, క్రమం, పునర్బలనం. మూడు విధానాలు: క్రియాత్మక (చర్య ద్వారా), ప్రతిమాత్మక (చిత్రాల ద్వారా), సంకేతాత్మక (పదాలు, గుర్తుల ద్వారా). సర్పిల పాఠ్యప్రణాళిక: అదే భావన పై స్థాయిల్లో మళ్లీ. ఆవిష్కరణ అభ్యసనాన్ని సమర్థిస్తాడు."
+  },
+  {
+   "topic": "Pedagogical concerns: Teaching as Planned activity - Elements of Planning",
+   "en": "Teaching is planned: year plan → unit plan → lesson (period) plan. Elements: learning objectives, content analysis, method and activities, teaching-learning material (TLM), time, assessment and follow-up. Herbart's 5 steps: preparation, presentation, association, generalisation, application.",
+   "te": "బోధన ప్రణాళికాబద్ధం: వార్షిక ప్రణాళిక → యూనిట్ ప్రణాళిక → పాఠ (పీరియడ్) ప్రణాళిక. అంశాలు: అభ్యసన లక్ష్యాలు, విషయ విశ్లేషణ, పద్ధతి, కృత్యాలు, బోధనాభ్యసన సామగ్రి (TLM), సమయం, మూల్యాంకనం, అనుసరణ. హెర్బార్ట్ 5 సోపానాలు: సన్నాహం, సమర్పణ, సంసర్గం, సామాన్యీకరణ, వినియోగం."
+  },
+  {
+   "topic": "Pedagogical concerns: Phases of Teaching - Pre active, Interactive and Post active",
+   "en": "Phases of teaching (Philip Jackson): pre-active = before class: set objectives, choose content, method and material. Interactive = in class: present, ask questions, give feedback, manage the class. Post-active = after class: assess, reflect, plan re-teaching. Memory hook: plan → do → check.",
+   "te": "బోధనా దశలు (ఫిలిప్ జాక్సన్): పూర్వ క్రియాత్మక = తరగతికి ముందు: లక్ష్యాలు, విషయం, పద్ధతి, సామగ్రి ఎంపిక. పరస్పర క్రియాత్మక = తరగతిలో: సమర్పణ, ప్రశ్నలు, ప్రతిస్పందన, తరగతి నిర్వహణ. ఉత్తర క్రియాత్మక = తరగతి తర్వాత: మూల్యాంకనం, ఆత్మపరిశీలన, పునర్బోధన ప్రణాళిక. గుర్తు: ప్రణాళిక → అమలు → తనిఖీ."
+  },
+  {
+   "topic": "Pedagogical concerns: General and Subject related skills, competencies required in teaching and attributes of good facilitator",
+   "en": "Core skills (practised in microteaching): introducing a lesson, questioning, explaining, illustrating with examples, stimulus variation, reinforcement, blackboard writing. Subject skills: e.g. running an experiment, map reading, story telling. A good facilitator listens, is patient and fair, knows the subject and lets children ask and try.",
+   "te": "ముఖ్య నైపుణ్యాలు (సూక్ష్మ బోధనలో సాధన): పాఠ ప్రవేశం, ప్రశ్నించడం, వివరించడం, ఉదాహరణలతో విశదీకరణ, ఉద్దీపన మార్పు, పునర్బలనం, నల్లబల్ల రాత. విషయ నైపుణ్యాలు: ఉదా. ప్రయోగం చేయించడం, పటం చదవడం, కథ చెప్పడం. మంచి సులభకర్త వింటాడు, ఓర్పు, నిష్పక్షపాతం ఉంటాయి, విషయం తెలుసు, పిల్లలను అడగనిస్తాడు, ప్రయత్నించనిస్తాడు."
+  },
+  {
+   "topic": "Pedagogical concerns: Learning resources - Self, Home, School, Play, Community, Technology",
+   "en": "Six resources: Self (own experience and questions), Home (family, kitchen, festivals), School (library, lab, garden, peers), Play (games teach rules, counting, teamwork), Community (elders, artisans, market, farms, museums), Technology (TV, radio, internet, DIKSHA). Best teachers link the lesson to what is around the child.",
+   "te": "ఆరు వనరులు: స్వయం (సొంత అనుభవం, ప్రశ్నలు), ఇల్లు (కుటుంబం, వంటిల్లు, పండుగలు), పాఠశాల (గ్రంథాలయం, ప్రయోగశాల, తోట, సహచరులు), ఆట (నియమాలు, లెక్కింపు, జట్టు పని నేర్పుతాయి), సమాజం (పెద్దలు, చేతివృత్తులవారు, సంత, పొలాలు, మ్యూజియంలు), సాంకేతికత (టీవీ, రేడియో, ఇంటర్నెట్, DIKSHA). మంచి ఉపాధ్యాయులు పాఠాన్ని పిల్లవాడి చుట్టూ ఉన్నదానితో ముడిపెడతారు."
+  },
+  {
+   "topic": "Pedagogical concerns: Class room Management: Role of student, teacher, Leadership style of teacher, Creation of non-threatening learning environment, Managing behavioural problems, Guidance & Counselling, Child Abuse, Punishment and its legal implications, Rights of a child, Time Management",
+   "en": "Leadership styles (Lewin): authoritarian, democratic, laissez-faire; democratic works best. Fear-free class, clear rules, praise. Guidance helps choose (course, career); counselling is one-to-one help with a problem. RTE 2009 Section 17 bans physical punishment and mental harassment; POCSO Act 2012 covers sexual abuse; UNCRC 1989 gives child rights. Plan time per activity.",
+   "te": "నాయకత్వ శైలులు (లెవిన్): నిరంకుశ, ప్రజాస్వామిక, స్వేచ్ఛా (లేసే-ఫెయిర్); ప్రజాస్వామిక శైలి ఉత్తమం. భయరహిత తరగతి, స్పష్ట నియమాలు, మెప్పు. మార్గదర్శనం ఎంపికలో (కోర్సు, వృత్తి) సహాయం; మంత్రణం సమస్యపై వ్యక్తిగత సహాయం. RTE 2009 సెక్షన్ 17 శారీరక శిక్ష, మానసిక వేధింపులను నిషేధిస్తుంది; POCSO చట్టం 2012 లైంగిక వేధింపులకు; UNCRC 1989 బాలల హక్కులు. ప్రతి కృత్యానికి సమయ ప్రణాళిక."
+  },
+  {
+   "topic": "Pedagogical concerns: Distinction between Assessment for Learning & Assessment of Learning, School based Assessment, Continuous & Comprehensive Evaluation: Perspective & Practice",
+   "en": "Assessment FOR learning = formative: during teaching, to find gaps and help (feedback, no ranking). Assessment OF learning = summative: at the end, to grade or certify. CCE: continuous = regular, through the year; comprehensive = scholastic + co-scholastic (health, arts, values). RTE 2009 Section 29 asks for CCE; school-based assessment is done by the child's own teacher.",
+   "te": "అభ్యసనం కోసం మూల్యాంకనం = నిర్మాణాత్మక: బోధన మధ్యలో, లోపాలు గుర్తించి సహాయం (ప్రతిస్పందన, ర్యాంకులు లేవు). అభ్యసనం యొక్క మూల్యాంకనం = సంకలనాత్మక: చివర, గ్రేడు లేదా ధ్రువీకరణ కోసం. CCE: నిరంతర = ఏడాది పొడవునా క్రమంగా; సమగ్ర = పాఠ్య + సహపాఠ్య (ఆరోగ్యం, కళలు, విలువలు). RTE 2009 సెక్షన్ 29 CCEని కోరుతుంది; పాఠశాల ఆధారిత మూల్యాంకనం పిల్లవాడి సొంత ఉపాధ్యాయుడే చేస్తాడు."
+  },
+  {
+   "topic": "Pedagogical concerns: Understanding teaching & learning in the context of NCF, 2005 & Right to Education Act, 2009",
+   "en": "NCF 2005 (chair Yash Pal), 5 guiding principles: link knowledge to life outside school, move away from rote learning, enrich the curriculum beyond textbooks, make exams flexible and part of class life, nurture a caring, democratic identity. RTE 2009 (Article 21A): free, compulsory schooling for ages 6-14, in force from 1 April 2010; 25% seats in private schools for weaker sections.",
+   "te": "NCF 2005 (అధ్యక్షుడు యశ్‌పాల్), 5 మార్గదర్శక సూత్రాలు: పాఠశాల బయటి జీవితంతో జ్ఞానాన్ని ముడిపెట్టడం, బట్టీ విధానం నుంచి దూరం, పాఠ్యపుస్తకాలకు మించి పాఠ్యప్రణాళిక, పరీక్షలను సరళంగా, తరగతి జీవితంలో భాగంగా చేయడం, శ్రద్ధగల ప్రజాస్వామిక గుర్తింపు. RTE 2009 (ఆర్టికల్ 21A): 6-14 ఏళ్ల పిల్లలకు ఉచిత, నిర్బంధ విద్య, 1 ఏప్రిల్ 2010 నుంచి అమలు; ప్రైవేట్ పాఠశాలల్లో బలహీన వర్గాలకు 25% సీట్లు."
+  }
+ ]
+}

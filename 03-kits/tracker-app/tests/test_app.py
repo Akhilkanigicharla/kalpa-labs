@@ -121,7 +121,7 @@ def test_long_official_lines_become_day_size_parts_and_no_character_is_lost():
                 assert row["en"] and row["en"] in t["en"] and len(p) >= build.PART_MIN, (e["id"], p)
                 assert len(p) <= build.PART_MAX or not any(r < 3 for c, r in build._cuts(p) if build.PART_MIN <= c <= len(p) - build.PART_MIN), (e["id"], len(p), p[:80])
         assert next(rows, None) is None
-    assert cut > 250                                                                   # the long TS DSC and TET lines really are cut (TGPSC kits now keep each official item whole)
+    assert cut > 240                                                                   # the long TS DSC and TET lines really are cut (TGPSC kits now keep each official item whole; 10 Dec: TG TET Paper II Social Studies has Telugu, so stays whole)
     assert build.split_parts("x" * 500) == ["x" * 500]                                 # nowhere safe to cut: left whole
     s = "Units and measurement, e.g. the S.I. system of Dr. A. Kumar (mass, length, time), accuracy to 2.5 per cent. " * 4
     for p in build.split_parts(s):                                                     # never after e.g. / Dr. / an initial / a decimal

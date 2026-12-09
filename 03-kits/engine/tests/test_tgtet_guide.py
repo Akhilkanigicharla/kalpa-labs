@@ -97,3 +97,12 @@ def test_paper2_science_lines_have_telugu_topic_text():   # A418, 10 Dec 2026: S
     assert len(sci) == 35 and sci <= set(te), sorted(sci - set(te))[:3]
     assert "ఆర్కిమెడిస్" in te[next(t for t in sci if t.startswith("Natural Resources (Air, Water): Water"))]
     assert "NCF-2005, SCF-2011" in te[next(t for t in sci if t.startswith("Science Curriculum"))]
+
+
+def test_paper2_social_studies_lines_have_telugu_topic_text():   # A418, 10 Dec 2026: Social Studies content + pedagogy; every Paper II line now has Telugu
+    te = KIT["topics_te"]
+    ss = {t for s in KIT["papers"][1]["sections"] if "Social Studies" in s["name"] for t in s["topics"]}
+    assert len(ss) == 60 and ss <= set(te), sorted(ss - set(te))[:3]
+    assert all(t in te for s in KIT["papers"][1]["sections"] for t in s["topics"])
+    assert "వర్సయిల్స్" in te[next(t for t in ss if t.startswith("Political systems and governance: World Wars"))]
+    assert "NCF-2005, RTE-2009, SCF-2011" in te[next(t for t in ss if t.startswith("School curriculum"))]

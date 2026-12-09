@@ -95,3 +95,4 @@ If the server is ever stopped, every open trade still has its stop-loss and targ
 - **Brain v3, the benchmark (A402/A403, demo only):** `sudo PRESET=Demo_BrainV3_10K.set bash setup_mt5_free_cloud.sh EA_XAUUSD_brain_2026-12-06b.zip`. 12h buy + Donchian H4 trend breakout, 0.01 lot. Backtest: about 76 trades a year, 36.8% wins, +0.143R a trade.
 
 - **v1.1 demo (A463, 9 Dec 2026):** brain + volume profile + EMT + strong order blocks (ML gate not yet in the EA). Kit `Kalpa_Gold_Bot_v11_Kit.zip`: `sudo PRESET=Demo_v11_100K.set bash setup_mt5_free_cloud.sh Kalpa_Gold_EA_v11_demo.zip` (demo account only).
+- **v1.2 demo (A443, 9 Dec 2026):** v1.1 + the ML gate inside the EA. Kit `Kalpa_Gold_Bot_v12_Kit.zip`: `sudo PRESET=Demo_v12_100K.set bash setup_mt5_free_cloud.sh Kalpa_Gold_EA_v12_demo.zip` (demo account only).

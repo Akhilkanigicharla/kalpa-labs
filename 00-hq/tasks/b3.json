@@ -733,6 +733,9 @@
    "03-kits/exam-kits/exams/tg-tet.json"
   ],
   "min_items": 60,
-  "output": "00-hq/knowledge/K326.md"
+  "output": "00-hq/knowledge/K326.md",
+  "updated": "2026-12-09T16:09:15Z",
+  "tries": 1,
+  "vigil_notes": "FIX: incomplete, 5 of 60 required items. Write all 60, numbered 1 to 60."
  }
 ]

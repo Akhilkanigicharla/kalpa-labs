@@ -51,7 +51,7 @@ Signals to look for: a changelog announcing AI features, job posts for "AI/LLM e
 |---|---|---|
 | **Langfuse** Cloud | Core $29/mo (~₹2,800), Pro $199/mo (~₹19,100), Enterprise $2,499/mo, $8 per 100k extra units | Engineer tracing in USD. No INR, GST, per-customer margin or DPDP evidence. We **ingest** it instead of fighting it. |
 | **Helicone** | Pro $79/mo (~₹7,600), Team $799/mo | Proxy observability in USD. Same gaps. |
-| **Portkey** (Bengaluru) | Production $49/mo (~₹4,700) for 100k logs, then $9 per 100k | A gateway, not a FinOps or compliance view. Its open-source gateway has had no commits on main since May 2026. |
+| **Portkey** (Bengaluru; acquired by Palo Alto Networks, closed 29 May 2026) | Public $49/mo plan gone: portkey.ai/pricing now redirects to Palo Alto's AI gateway (audit 9 Dec 2026) | A gateway, not a FinOps or compliance view. Its open-source gateway has had no commits on main since May 2026. |
 | **Sprinto / Vanta** (compliance) | Sprinto ~$6k–30k/yr (₹5.8–29 L); Vanta Core ~$10k–15k/yr (₹9.6–14 L) | Generic SOC2/ISO tooling. Not wired to LLM logs, and too expensive for seed-stage teams. |
 | **CloudZero / OpenMeter** | CloudZero is quote-only, median ~$42,850/yr; OpenMeter is now Kong "Konnect Metering & Billing" (contact sales) | Built for cloud cost or usage billing at enterprise prices. |
 
@@ -69,7 +69,7 @@ The design choice that keeps costs near zero: **metadata only** (tokens, model, 
 | Claude (report narrative) | Within the company token budget | ~20k tokens per customer per month |
 | Akhil's time | — | ~20 min per customer per month to review the pack before it goes out |
 
-- **Cost to serve on free tiers:** about ₹0 in cash plus 20 minutes of review. Razorpay takes 2.15% + GST per payment on razorpay.com/pricing (audit 3 Nov 2026), ≈₹127 on ₹4,999; recheck from India at F-16.
+- **Cost to serve on free tiers:** about ₹0 in cash plus 20 minutes of review. Razorpay takes 2% + 18% GST per domestic payment on razorpay.com/pricing (India page, checked 9 Dec 2026), ≈₹118 on ₹4,999; recheck from India at F-16.
 - **After the limits:** Supabase Pro $25 (₹2,400) + Workers Paid $5 (₹480) + a domain (~₹900/yr) ≈ **₹3,000 a month fixed**.
 - **Gross margin:** about 98% on free tiers and about 85–90% after the upgrade at 10 customers.
 - **Break-even after the upgrade:** 2 Starter customers or 1 Growth customer.
@@ -201,7 +201,7 @@ A({ id:"b6.success", name:"Customer Success", unit:"b6", team:"success", mission
 - EU AI Act Art. 50 in force 2 Aug 2026, Omnibus 2026/1744 changes: [Goodwin](https://www.goodwinlaw.com/en/insights/publications/2026/08/alerts-technology-dpc-eu-ai-act-transparency-obligations-now-in-force)
 - Langfuse pricing: [langfuse.com/pricing](https://langfuse.com/pricing)
 - Helicone pricing: [helicone.ai/pricing](https://www.helicone.ai/pricing)
-- Portkey pricing: [portkey.ai/pricing](https://portkey.ai/pricing)
+- Portkey: acquired by Palo Alto Networks, closed 29 May 2026 ([Palo Alto press release](https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-completes-acquisition-of-portkey-to-secure-ai-agents), [Entrepreneur India](https://india.entrepreneur.com/business-news/palo-alto-networks-to-acquire-portkey-to-boost-ai-security)); portkey.ai/pricing redirects, no public price (9 Dec 2026)
 - OpenMeter / Kong: [openmeter.io/pricing](https://openmeter.io/pricing), [SiliconANGLE](https://siliconangle.com/2025/09/03/kong-acquires-openmeter-power-api-ai-monetization/)
 - CloudZero pricing estimate: [CostBench](https://costbench.com/software/cloud-cost-management/cloudzero/)
 - Sprinto pricing estimate: [UnderDefense](https://underdefense.com/blog/sprinto-pricing)
@@ -210,6 +210,6 @@ A({ id:"b6.success", name:"Customer Success", unit:"b6", team:"success", mission
 - GST on foreign AI tools (OIDAR, RCM 18%): [StartupTalky](https://startuptalky.com/getting-wrong-gst-chatgpt-claude-foreign-ai-tools/)
 - Inc42 GenAI tracker (175 startups): [Inc42](https://inc42.com/startups/indian-genai-startup-tracker/amp/)
 - Cloudflare Workers / Supabase free limits: [eastondev (Jul 2026 figures)](https://eastondev.com/blog/en/posts/dev/20261009-solo-founder-backend-stack-cloudflare-workers-supabase-node/), [Cloudflare limits](https://developers.cloudflare.com/workers/about/limits)
-- Razorpay fee (2.15% + GST, razorpay.com/pricing India page, audit 2026-11-03; third-party reviews still say 2%): [Razorpay pricing](https://razorpay.com/pricing/), [Dodo Payments review](https://dodopayments.com/blogs/razorpay-review)
+- Razorpay fee (2% + 18% GST, razorpay.com/pricing India page, checked 2026-12-09): [Razorpay pricing](https://razorpay.com/pricing/), [Dodo Payments review](https://dodopayments.com/blogs/razorpay-review)
 - USD/INR ~₹95.8 (12 Oct 2026): [dollarrupee.in](https://dollarrupee.in/)
 - Open-source picks, licences and test runs: `06-finops/research/a7-finops.md`

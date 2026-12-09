@@ -375,7 +375,7 @@
  },
  {
   "priority": "P2",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-09T09:30:00Z",
   "context_chars": 12000,
   "id": "K321",
@@ -388,8 +388,7 @@
    "00-hq/audit/2026-12-09-1250.md"
   ],
   "output": "00-hq/knowledge/K321.md",
-  "updated": "2026-12-09T08:44:41Z",
-  "tries": 1,
-  "vigil_notes": "FIX:\n* Mark Razorpay fee details (2% + 18% GST, ₹118 calc) as UNVERIFIED; specific rates and dates are not in repo files.\n* Mark Portkey acquisition details (Palo Alto Networks, 29 May 2026) as UNVERIFIED; not in repo files.\n* Ensure \"checked 9 Dec 2026\" is not presented as a verified fact if the source is external/unverified.\n* Verify line numbers match the actual file structure if possible, or clarify they are approximate.\n* Ensure no personal data or prohibited scraping references are introduced (none found, but keep check)."
+  "updated": "2026-12-09T08:46:38Z",
+  "tries": 1
  }
 ]

@@ -76,3 +76,5 @@
 {"at": "2026-12-08T22:51Z", "task": "K311", "lesson": "Vigil asked: incomplete, 0 of 8 required items. Write all 8, numbered 1 to 8."}
 {"at": "2026-12-09T00:49Z", "task": "K310", "lesson": "Vigil asked: The task requires lists of 5 at most, but the draft contains 8 items.; The task requires Telugu-first + English, but contains 5 languages per item.; No invented prices or personal data, but check item counts.; Keep the output format to PASS or at most 5 bullet fixes.; Reduce items to maximum 5."}
 {"at": "2026-12-09T00:50Z", "task": "K311", "lesson": "Vigil asked: incomplete, 0 of 8 required items. Write all 8, numbered 1 to 8."}
+{"at": "2026-12-09T00:55Z", "task": "K310", "lesson": "Vigil asked: incomplete, 0 of 8 required items. Write all 8, numbered 1 to 8."}
+{"at": "2026-12-09T00:56Z", "task": "K311", "lesson": "Vigil asked: Remove the duplicate \"Policy Pack Outline\" in the title.; Reduce the list to 5 items max (merge or remove sections 6, 7, and 8).; Remove the specific indiacode.nic.in URL as it is not in the repo files and looks fabricated; keep the \"UNVERIFIED\" tag for the law reference instead."}

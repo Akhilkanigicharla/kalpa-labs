@@ -775,13 +775,13 @@
   "min_items": 20,
   "details": "Read 03-kits/exam-kits/exams/tg-tet.json. Paper 'Paper II (Classes VI to VIII)', section 'Part IV option (b) Social Studies: Content', its first 25 topic lines only. For each write one row: | number | exact English line | natural Telugu from the Telangana state Social Studies textbooks (same numbers and years) |. Number rows 1 to 25.",
   "output": "00-hq/knowledge/K328.md",
-  "updated": "2026-12-09T18:53:34Z",
-  "tries": 1,
-  "vigil_notes": "FIX:\n- Complete the table up to line 25 as requested in the prompt.\n- Finish the cut-off text in row 22 (\"శాస\").\n- Ensure all 25 content lines from the repository are fully rendered in the Telugu translation table."
+  "updated": "2026-12-09T19:27:15Z",
+  "tries": 2,
+  "vigil_notes": "FIX:\n* Row 7 has a typo in Telugu (\"మనుషుల\" instead of \"మనుషుల\", check \"ఆదిమ మనుషుల జీవనోపాధి\").\n* Row 9 has a typo (\"పిలకల\" instead of \"స్థలాలను\" or \"స్థాపనను\").\n* Row 13 has a Hindi/broken word (\"संगठిత\" instead of \"వ్యవస్థీకృత\" or \"సంఘటిత\").\n* The table is unfinished (stops at row 22, needs up to 25)."
  },
  {
   "world": "b3",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-09T19:45:00Z",
   "priority": "P2",
   "owner": "Echo",
@@ -793,7 +793,8 @@
   "title": "A418 prep: Telugu topic text for TG TET Paper II Social Studies content lines 26-50 + pedagogy",
   "min_items": 30,
   "details": "Read 03-kits/exam-kits/exams/tg-tet.json. Paper 'Paper II (Classes VI to VIII)': section 'Part IV option (b) Social Studies: Content' topic lines 26 to 50, then all 10 lines of 'Part IV option (b) Social Studies: Pedagogy'. For each write one row: | number | exact English line | natural Telugu from the Telangana state textbooks (same numbers and years) |. Number rows 1 to N.",
-  "output": "00-hq/knowledge/K329.md"
+  "output": "00-hq/knowledge/K329.md",
+  "updated": "2026-12-09T19:28:14Z"
  },
  {
   "world": "b3",

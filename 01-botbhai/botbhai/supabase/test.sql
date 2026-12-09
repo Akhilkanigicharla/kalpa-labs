@@ -195,6 +195,8 @@ begin
   if not ok then raise exception 'owner can call revoke_dashboard_key'; end if;
   ok := false; begin perform 1 from bot_errors; exception when insufficient_privilege then ok := true; end;
   if not ok then raise exception 'owner can read bot_errors (A132: server only)'; end if;
+  ok := false; begin perform 1 from push_subs; exception when insufficient_privilege then ok := true; end;
+  if not ok then raise exception 'owner can read push_subs (A134: server only)'; end if;
   reset role;
 
   -- staff of A: inbox + calendar of A, no billing, no members, only their own team row

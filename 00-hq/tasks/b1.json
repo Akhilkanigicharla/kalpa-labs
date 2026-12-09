@@ -1232,7 +1232,7 @@
   "context_chars": 20000,
   "id": "K310",
   "owner": "Kavi",
-  "status": "rejected",
+  "status": "done",
   "created": "2026-12-09T04:45:00Z",
   "title": "A134 prep: owner app words in Telugu-first + English",
   "details": "For the BotBhai owner PWA (dashboard + inbox) write: install prompt, offline banner, Web Push hand-over alert (max 60 chars), daily summary message (bookings, no-shows, money collected), empty states. Telugu script first, then English, Tenglish. Plain words a salon owner uses; no competitor wording.",
@@ -1242,9 +1242,9 @@
   ],
   "output": "00-hq/knowledge/K310.md",
   "min_items": 8,
-  "updated": "2026-12-09T00:55:49Z",
+  "updated": "2026-12-09T09:00:00Z",
   "tries": 3,
-  "vigil_notes": "FIX: incomplete, 0 of 8 required items. Write all 8, numbered 1 to 8."
+  "vigil_notes": "FIX: incomplete, 0 of 8 required items. Write all 8, numbered 1 to 8. | Closed: superseded, words written in code by A134 build; review is K313."
  },
  {
   "world": "b1",
@@ -1282,5 +1282,57 @@
   ],
   "output": "00-hq/knowledge/K312.md",
   "min_items": 20
+ },
+ {
+  "world": "b1",
+  "priority": "P1",
+  "status": "todo",
+  "created": "2026-12-09T09:00:00Z",
+  "context_chars": 20000,
+  "id": "K313",
+  "owner": "Kavi",
+  "title": "A134 follow-up: review the Telugu words in the BotBhai owner app",
+  "details": "Read every Telugu string in web/ownerapp.js, core/daysummary.js, core/functions/push.js (WORDS), the data-te attributes in web/dashboard.html and web/inbox.html, and the T(...) Telugu in web/dashboard.js and web/inbox.js. For each one: the current Telugu, whether a Hyderabad salon owner would read it as natural at a glance (yes/no), and a simpler Telugu-script version if no. Keep meaning identical; keep numbers and the words BotBhai, WhatsApp, Google, Instagram, Excel, Share, Add to Home Screen, Kalpa in English. The push alert title must stay under 60 characters. Do not add new strings.",
+  "read": [
+   "01-botbhai/botbhai/web/ownerapp.js",
+   "01-botbhai/botbhai/core/daysummary.js",
+   "01-botbhai/botbhai/core/functions/push.js",
+   "01-botbhai/botbhai/web/dashboard.html",
+   "01-botbhai/botbhai/web/inbox.html"
+  ],
+  "output": "00-hq/knowledge/K313.md",
+  "min_items": 25
+ },
+ {
+  "world": "b1",
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-09T09:00:00Z",
+  "context_chars": 20000,
+  "id": "K314",
+  "owner": "Scout",
+  "title": "A135 prep (part 1 of 2): Terms, privacy notice, DPA outline with sources",
+  "details": "Replaces rejected K311, smaller. For exactly 3 BotBhai policies (1 Terms of service, 2 customer privacy notice, 3 data processing agreement with the salon), write numbered items 1 to 3. For each: up to 6 bullet points it must cover for an Indian SaaS that processes salon customers' WhatsApp/website chat data, and the source it rests on: Digital Personal Data Protection Act 2023 or DPDP Rules 2025 section number, or a WhatsApp Business Messaging Policy clause, with the official URL only if you are sure of it. Write UNVERIFIED next to anything you could not source. Draft only; a lawyer/CA reads it (C23). No duplicate headings.",
+  "read": [
+   "01-botbhai/README.md"
+  ],
+  "output": "00-hq/knowledge/K314.md",
+  "min_items": 3
+ },
+ {
+  "world": "b1",
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-09T09:00:00Z",
+  "context_chars": 20000,
+  "id": "K315",
+  "owner": "Kavi",
+  "title": "A136 prep: owner app activity feed + approval card words (Telugu first)",
+  "details": "For the BotBhai owner app activity feed (what the bot's agents did today, and drafts waiting for the owner's OK), write numbered items 1 to 8, each in Telugu script first, then English: 1 feed title, 2 empty feed, 3 'social post draft waiting for your OK' card, 4 OK button, 5 'not now' button, 6 posted confirmation, 7 'post failed, try again' message, 8 push alert title for a new approval (under 60 characters). Plain words a Hyderabad salon owner uses; keep BotBhai, Instagram, WhatsApp, OK in English. No competitor wording.",
+  "read": [
+   "01-botbhai/botbhai/web/ownerapp.js"
+  ],
+  "output": "00-hq/knowledge/K315.md",
+  "min_items": 8
  }
 ]

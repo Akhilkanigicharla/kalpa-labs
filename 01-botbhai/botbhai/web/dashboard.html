@@ -6,6 +6,10 @@
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <title>BotBhai Dashboard</title>
+<link rel="manifest" href="owner.webmanifest">
+<meta name="theme-color" content="#1D3A25">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="BotBhai">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <style>
 /* Owner dashboard (A10). Brief: 01-botbhai/design/BRIEF.md. Phone first: bottom tabs under 760 px.
@@ -145,42 +149,43 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.45)}
 <div class="app">
   <header class="hero">
     <h1 id="biz">Your salon</h1>
-    <p class="eyebrow">BotBhai · Owner dashboard</p>
+    <p class="eyebrow" data-te="BotBhai · మీ డాష్‌బోర్డ్">BotBhai · Owner dashboard</p>
     <small id="today-label"></small>
   </header>
 
   <section class="card signin" id="signin" hidden aria-labelledby="signin-h">
-    <h2 id="signin-h">Open your dashboard</h2>
-    <p>Paste the key from your BotBhai setup message. It stays on this phone only, and also opens your inbox.</p>
+    <h2 id="signin-h" data-te="మీ డాష్‌బోర్డ్ తెరవండి">Open your dashboard</h2>
+    <p data-te="BotBhai సెటప్ మెసేజ్‌లో వచ్చిన కీని ఇక్కడ పేస్ట్ చేయండి. అది ఈ ఫోన్‌లోనే ఉంటుంది; మీ చాట్‌లు కూడా దీనితోనే తెరుచుకుంటాయి.">Paste the key from your BotBhai setup message. It stays on this phone only, and also opens your inbox.</p>
     <form id="signin-form" class="inline">
       <label class="sr" for="key">Dashboard key</label>
       <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="36-character key" required>
-      <button class="btn" type="submit">Open</button>
+      <button class="btn" type="submit" data-te="తెరవండి">Open</button>
     </form>
     <p id="signin-err" role="alert"></p>
-    <p><a href="?demo=1">See a demo with sample data</a></p>
+    <p><a data-te="నమూనా డేటాతో డెమో చూడండి" href="?demo=1">See a demo with sample data</a></p>
   </section>
 
   <nav class="tabs" id="tabs" role="tablist" aria-label="Sections" hidden>
-    <button class="tab" role="tab" data-tab="today" aria-selected="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Today</button>
-    <button class="tab" role="tab" data-tab="leads" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2 .7 3.2 2.6 3.5 5.2"/></svg>Leads</button>
-    <a class="tab" id="inbox-tab" href="inbox.html" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10H9l-5 4z"/></svg>Inbox<span class="badge" id="waiting" hidden></span></a>
-    <button class="tab" role="tab" data-tab="report" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></svg>Report</button>
+    <button class="tab" role="tab" data-tab="today" aria-selected="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span data-te="ఈరోజు">Today</span></button>
+    <button class="tab" role="tab" data-tab="leads" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2 .7 3.2 2.6 3.5 5.2"/></svg><span data-te="ఎంక్వైరీలు">Leads</span></button>
+    <a class="tab" id="inbox-tab" href="inbox.html" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10H9l-5 4z"/></svg><span data-te="చాట్‌లు">Inbox</span><span class="badge" id="waiting" hidden></span></a>
+    <button class="tab" role="tab" data-tab="report" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></svg><span data-te="రిపోర్ట్">Report</span></button>
   </nav>
 
   <main id="main" hidden>
     <section id="pane-today" role="tabpanel" aria-label="Today">
       <div class="kpis" id="kpis"></div>
-      <div class="card" style="margin-top:16px"><div class="row"><h2>Today's bookings</h2><span class="muted small" id="tomorrow"></span></div><ul class="timeline" id="timeline"><li><div class="skeleton"></div><div class="skeleton"></div></li></ul></div>
+      <p class="day-sum" id="day-sum" aria-live="polite"></p>
+      <div class="card" style="margin-top:16px"><div class="row"><h2 data-te="ఈరోజు బుకింగ్‌లు">Today's bookings</h2><span class="muted small" id="tomorrow"></span></div><ul class="timeline" id="timeline"><li><div class="skeleton"></div><div class="skeleton"></div></li></ul></div>
     </section>
     <section id="pane-leads" role="tabpanel" aria-label="Leads" hidden>
       <div class="card">
-        <h2>Leads</h2>
+        <h2 data-te="ఎంక్వైరీలు">Leads</h2>
         <div class="chips" role="group" aria-label="Filter">
-          <button class="chip" data-f="hot" aria-pressed="true">Hot</button>
-          <button class="chip" data-f="callback" aria-pressed="false">Call back</button>
-          <button class="chip" data-f="booked" aria-pressed="false">Booked</button>
-          <button class="chip" data-f="all" aria-pressed="false">All</button>
+          <button class="chip" data-f="hot" aria-pressed="true" data-te="హాట్">Hot</button>
+          <button class="chip" data-f="callback" aria-pressed="false" data-te="కాల్ చేయాలి">Call back</button>
+          <button class="chip" data-f="booked" aria-pressed="false" data-te="బుక్ అయినవి">Booked</button>
+          <button class="chip" data-f="all" aria-pressed="false" data-te="అన్నీ">All</button>
         </div>
         <label class="sr" for="q">Search leads</label><input class="search" id="q" type="search" placeholder="Search name, service or number">
         <ul class="leads" id="leads"></ul>
@@ -188,11 +193,11 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.45)}
     </section>
     <section id="pane-report" role="tabpanel" aria-label="Report" hidden>
       <div class="card">
-        <h2>Last 30 days</h2>
+        <h2 data-te="గత 30 రోజులు">Last 30 days</h2>
         <div class="stats" id="stats"></div>
         <div><p class="eyebrow" style="color:var(--muted)">Bookings per day · last 14 days</p><div class="bars" id="bars" role="img"></div></div>
         <p class="muted small" id="sources"></p>
-        <div class="row"><button class="btn ghost" id="dl-leads">Download leads (Excel)</button><button class="btn ghost" id="dl-bookings">Download bookings (Excel)</button></div>
+        <div class="row"><button class="btn ghost" id="dl-leads" data-te="ఎంక్వైరీలు డౌన్‌లోడ్ (Excel)">Download leads (Excel)</button><button class="btn ghost" id="dl-bookings" data-te="బుకింగ్‌లు డౌన్‌లోడ్ (Excel)">Download bookings (Excel)</button></div>
       </div>
       <form class="card" id="gst-form" style="margin-top:16px" novalidate aria-labelledby="gst-h">
         <h2 id="gst-h">Setup: receipts and GST</h2>
@@ -230,6 +235,8 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.45)}
   </div>
 </dialog>
 
+<script src="daysummary.js"></script>
+<script src="ownerapp.js"></script>
 <script src="dashboard.js"></script>
 </body>
 </html>

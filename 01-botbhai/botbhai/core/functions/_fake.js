@@ -2,7 +2,7 @@
 module.exports = function installFake(seed) {
   Object.assign(process.env, { WA_VERIFY_TOKEN: "verify", WA_ACCESS_TOKEN: "x", WA_APP_SECRET: "appsecret", SUPABASE_URL: "https://fake.supabase.co", SUPABASE_SERVICE_ROLE_KEY: "k",
     TURNSTILE_SECRET_KEY: "ts-secret", TURNSTILE_SITE_KEY: "1x00000000000000000000AA" });
-  const store = Object.assign({ clients: [], vault: [], sessions: [], leads: [], messages: [], ad_stats: [], members: [], jobs: [], bookings: [], processed: [], invoices: [], invoice_counters: [], wa_charges: [], bot_errors: [], audit_log: [] }, seed);
+  const store = Object.assign({ clients: [], vault: [], sessions: [], leads: [], messages: [], ad_stats: [], members: [], jobs: [], bookings: [], processed: [], invoices: [], invoice_counters: [], wa_charges: [], bot_errors: [], audit_log: [], push_subs: [] }, seed);
   const graph = { sent: [], calls: [], responses: {}, turnstile: [] };
   const usedTokens = new Set();
   global.fetch = async (url, opts = {}) => {
@@ -23,6 +23,10 @@ module.exports = function installFake(seed) {
       const good = f.secret === "ts-secret" && /^pass-/.test(f.response || "") && !usedTokens.has(f.response);
       if (good) usedTokens.add(f.response);
       return ok(good ? { success: true, action: /^pass-action-(\w+)/.test(f.response) ? f.response.split("-")[2] : "booking", hostname: "botbhai.example" } : { success: false, "error-codes": ["invalid-input-response"] });
+    }
+    if (/^https:\/\/(fcm\.googleapis\.com|web\.push\.apple\.com)\//.test(url)) { // A134: fake push service; graph.pushStatus[url] = 410 → gone
+      graph.pushes = graph.pushes || []; graph.pushes.push({ url, headers: opts.headers, body: opts.body });
+      const st = (graph.pushStatus || {})[url] || 201; return { ok: st < 300, status: st, text: async () => "", json: async () => ({}) };
     }
     const u = new URL(url); const table = u.pathname.split("/").pop(); const method = opts.method || "GET";
     if (u.pathname.endsWith("/rpc/book_slot")) { // same logic as the SQL function

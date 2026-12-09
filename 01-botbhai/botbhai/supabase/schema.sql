@@ -477,6 +477,19 @@ create index if not exists bot_errors_client_at on bot_errors (client_id, at des
 alter table bot_errors enable row level security;
 revoke all on bot_errors from anon, authenticated;
 -- housekeeping (daily): delete from bot_errors where at < now() - interval '30 days';
+-- A134 owner app: one row per phone that turned on alerts (Web Push subscription). Server (service_role) only:
+-- the endpoint + keys let anyone push to that phone, so no page or login can read them. Max 10 per salon (push.js).
+create table if not exists push_subs (
+  endpoint   text primary key check (endpoint like 'https://%' and length(endpoint) <= 1000),
+  client_id  uuid not null references clients(id) on delete cascade,
+  p256dh     text not null check (length(p256dh) between 80 and 100),
+  auth       text not null check (length(auth) between 16 and 30),
+  lang       text not null default 'te' check (lang in ('te','en')),
+  created_at timestamptz not null default now()
+);
+create index if not exists push_subs_client on push_subs (client_id, created_at desc);
+alter table push_subs enable row level security;
+revoke all on push_subs from anon, authenticated;
 
 -- A133 onboarding: the owner's form answers and progress (submitted → invited → tested → live), incl. the owner's
 -- email and consent time. Server only (clients is never granted to anon/authenticated); the bot never reads it.

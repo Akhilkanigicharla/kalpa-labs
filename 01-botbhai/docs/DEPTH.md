@@ -29,7 +29,8 @@ Test suite: `bash 01-botbhai/botbhai/tools/test-all.sh` (all green on 14 Nov 202
 | Owner alerts, 9:30 AM daily list, close-the-day (P1-M2-04) | built | `core/functions/dayclose.js`, `agents.test.js` |
 | Slot engine phase 1 + 2 (hours, holidays, durations, stylist capacity) | built | `core/slots.js`, `slots.test.js`, `slots.fuzz.test.js` |
 | Shared inbox phase 1 + assignment and notes | built | `web/inbox.html`, `core/functions/inbox.js` |
-| Inbox phase 2 rest: phone PWA install, unread badge (P1-M2-05) | built | `web/inbox.webmanifest`, `web/inbox-sw.js` (offline shell, API never cached), icons, unread dots + "new" count + home-screen badge; `tools/test_inbox_pwa.py`; A286 |
+| Inbox phase 2 rest: phone PWA install, unread badge (P1-M2-05) | built | `web/owner.webmanifest`, `web/owner-sw.js` (renamed in A134: one app for dashboard + inbox; offline shell, API never cached), icons, unread dots + "new" count + home-screen badge; `tools/test_inbox_pwa.py`; A286 |
+| Owner app PWA: dashboard + inbox in one installable app, Web Push hand-over alerts, 9 PM daily summary, Telugu / English switch (A134) | built (waits Telugu read C127; VAPID keys at go-live) | `web/ownerapp.js`, `web/owner-sw.js`, `core/webpush.js` (VAPID + aes128gcm, no npm; matches http_ece byte for byte), `core/functions/push.js`, `core/daysummary.js`, `push_subs` table (server only); `core/functions/push.test.js`, `tools/test_owner_app.py` |
 | Owner dashboard + Excel/CSV export | built | `web/dashboard.html`, `web/dashboard.js` |
 | Manual billing: invoice + UPI QR + paid flag | built | `core/billing.js`, `billing.test.js`, Postgres invoice test |
 | Message cost meter in the owner report (P1-M2-03) | missing | no per-template cost tracking; A287 |

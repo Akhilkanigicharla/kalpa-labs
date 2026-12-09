@@ -22,6 +22,7 @@
 const crypto = require("crypto");
 const { BotBhai } = require("../../setups/index.js");
 const L = require("./_lib.js");
+const Push = require("./push.js");
 const AI = require("../aiask.js");
 const Flow = require("../flowform.js"); // A285 WhatsApp Flows booking form
 const Cost = require("../costmeter.js"); // A287 WhatsApp message cost meter
@@ -139,6 +140,7 @@ async function handleMessage(client, v, msg) {
 
   for (const e of out.events) {
     if (["notify_owner", "handoff", "forward_to_owner"].includes(e.type)) await L.alertOwner(client, e.type === "handoff" ? inboxHint(e.text) : e.text);
+    if (e.type === "handoff") await Push.handoff(client, contact, e.text); // A134: owner app on the home screen
     if (e.type === "opt_out") await L.db(`members?client_id=eq.${client.id}&phone=eq.${L.enc(contact)}`, { method: "PATCH", prefer: "return=minimal", body: { opted_out: true } }).catch(() => {});
   }
   await Promise.all([

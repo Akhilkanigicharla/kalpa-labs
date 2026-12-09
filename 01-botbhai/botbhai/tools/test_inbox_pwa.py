@@ -17,7 +17,7 @@ def check(ok, msg):
     if not ok: fails.append(msg)
 
 # 1. manifest + icons (files on disk)
-m = json.loads((DIST / "inbox.webmanifest").read_text())
+m = json.loads((DIST / "owner.webmanifest").read_text())
 for k in ("name", "short_name", "start_url", "scope", "display", "icons", "theme_color", "background_color", "id"):
     check(bool(m.get(k)), f"manifest has {k}")
 check(m["display"] == "standalone" and m["start_url"].startswith(m["scope"]), "standalone, start_url inside scope")
@@ -46,7 +46,7 @@ with sync_playwright() as p:
         pg = ctx.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.goto(BASE + "/inbox.html?demo=1"); pg.wait_for_selector(".convo")
         check(pg.evaluate("navigator.serviceWorker.ready.then(r => !!r.active)"), f"{scheme}: service worker active")
-        check(pg.evaluate("document.querySelector('link[rel=manifest]').href.endsWith('/inbox.webmanifest')"), f"{scheme}: manifest linked")
+        check(pg.evaluate("document.querySelector('link[rel=manifest]').href.endsWith('/owner.webmanifest')"), f"{scheme}: manifest linked")
         dots = pg.locator(".convo.unread .dot").count()
         check(dots >= 1 and pg.title().startswith(f"({dots}) "), f"{scheme}: {dots} unread dots, title shows ({dots})")
         check(pg.is_visible(".count.new") and pg.inner_text(".count.new b") == str(dots), f"{scheme}: 'new' count in header")

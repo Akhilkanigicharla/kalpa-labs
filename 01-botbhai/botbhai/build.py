@@ -46,9 +46,10 @@ shutil.copy(root / "web" / "billing.html", dist / "billing.html")
 shutil.copy(root / "web" / "admin.html", dist / "admin.html")  # Kalpa admin console (A132); calls /.netlify/functions/admin
 shutil.copy(root / "web" / "onboard.html", dist / "onboard.html")  # salon onboarding form + go live (A133); calls /.netlify/functions/onboard
 shutil.copy(root / "core" / "onboard.js", dist / "onboard-rules.js")  # same form rules as the server (A133)
+shutil.copy(root / "core" / "daysummary.js", dist / "daysummary.js")  # owner app daily summary, same as the 9 PM push (A134)
 for _js in ("inbox.js", "dashboard.js", "billing.js", "admin.js", "invoice-print.js", "onboard.js"):  # page scripts live in files (strict CSP on owner screens)
     shutil.copy(root / "web" / _js, dist / _js)
-for _f in ("inbox.webmanifest", "inbox-sw.js"):  # installable phone app for the inbox (A286)
+for _f in ("owner.webmanifest", "owner-sw.js", "ownerapp.js"):  # owner phone app: dashboard + inbox (A286 → A134)
     shutil.copy(root / "web" / _f, dist / _f)
 shutil.copytree(root / "web" / "icons", dist / "icons", dirs_exist_ok=True)
 shutil.copytree(root / "web" / "fonts", dist / "fonts", dirs_exist_ok=True)  # self-hosted OFL fonts (A424)

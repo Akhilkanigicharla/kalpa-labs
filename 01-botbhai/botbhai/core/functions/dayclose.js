@@ -6,6 +6,7 @@
  * Manual run for a past day: /.netlify/functions/dayclose?date=2026-10-12
  */
 const L = require("./_lib.js");
+const Push = require("./push.js");
 const { dayCloseList, ownerNudges } = require("../automations.js");
 const RE = require("../realestate.js"); // A101: real-estate owners also get today's numbers
 const { load: loadRealEstate } = require("./morning.js");
@@ -44,5 +45,7 @@ exports.handler = async (event) => {
       lists++;
     } catch (e) { console.error("dayclose", c.id, e.message); await L.logError(c.id, "dayclose", e); await L.opsAlert("dayclose", e); }
   }
-  return { statusCode: 200, body: `lists sent ${lists}` };
+  let pushes = 0; // A134: the day's summary on the owner app (also for salons without WhatsApp, e.g. the Telegram pilot)
+  try { pushes = await Push.daySummaries(day); } catch (e) { console.error("summary push", e.message); }
+  return { statusCode: 200, body: `lists sent ${lists}` + (pushes ? `, summary pushes ${pushes}` : "") };
 };

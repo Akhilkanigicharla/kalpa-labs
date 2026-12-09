@@ -7,6 +7,7 @@
 const crypto = require("crypto");
 const { BotBhai } = require("../../setups/index.js");
 const L = require("./_lib.js");
+const Push = require("./push.js");
 const { humanize, detectLanguage, mirrorLanguage } = require("../humanize.js");
 
 const API = () => `https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}`;
@@ -85,6 +86,7 @@ async function handleUpdate(client, update) {
   }
   for (const r of replies) await sendReply(chatId, r).catch((e) => console.error("send", e.message));
   for (const e of out.events) if (["notify_owner", "handoff", "forward_to_owner"].includes(e.type)) await alertOwner(client, e.text + " (Telegram)");
+  for (const e of out.events) if (e.type === "handoff") await Push.handoff(client, contact, e.text); // A134 owner app push
   await Promise.all([
     L.db("sessions?on_conflict=client_id,contact", { method: "POST", prefer: "resolution=merge-duplicates,return=minimal", body: Object.assign(
       { client_id: client.id, contact, state: out.state, updated_at: new Date().toISOString(), last_inbound_at: new Date().toISOString() }, L.inboxStatus(out.state)) }),

@@ -685,7 +685,7 @@
  },
  {
   "world": "b3",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-09T15:30:00Z",
   "priority": "P2",
   "owner": "Echo",
@@ -698,13 +698,12 @@
   ],
   "min_items": 10,
   "output": "00-hq/knowledge/K324.md",
-  "updated": "2026-12-09T14:47:17Z",
-  "tries": 1,
-  "vigil_notes": "FIX: incomplete, 0 of 10 required items. Write all 10, numbered 1 to 10."
+  "updated": "2026-12-09T14:49:34Z",
+  "tries": 1
  },
  {
   "world": "b3",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-09T15:30:00Z",
   "priority": "P2",
   "owner": "Echo",
@@ -717,9 +716,8 @@
   ],
   "min_items": 30,
   "output": "00-hq/knowledge/K325.md",
-  "updated": "2026-12-09T14:48:19Z",
-  "tries": 1,
-  "vigil_notes": "FIX: incomplete, 5 of 30 required items. Write all 30, numbered 1 to 30."
+  "updated": "2026-12-09T14:50:28Z",
+  "tries": 1
  },
  {
   "world": "b3",

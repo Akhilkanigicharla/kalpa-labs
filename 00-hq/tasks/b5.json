@@ -287,5 +287,23 @@
   "playbook": "marketing-content-creator",
   "updated": "2026-12-08T18:48:31Z",
   "output": "00-hq/knowledge/R-b5-post-20261209.md"
+ },
+ {
+  "id": "R-b5-post-20261210",
+  "world": "b5",
+  "priority": "P2",
+  "owner": "Deals",
+  "title": "Telugu Deals: one channel post template for today's calculator",
+  "details": "Write one Telugu + Tenglish post template that points to one of our calculators (rotate daily). Must include the ASCI 'affiliate link' disclosure. No invented prices or deals: leave {price} placeholders.",
+  "read": [
+   "05-deals/README.md",
+   "05-deals/PLAN.md"
+  ],
+  "status": "review",
+  "created": "2026-12-10T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-09T18:50:11Z",
+  "output": "00-hq/knowledge/R-b5-post-20261210.md"
  }
 ]

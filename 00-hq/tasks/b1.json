@@ -1241,9 +1241,9 @@
   ],
   "output": "00-hq/knowledge/K310.md",
   "min_items": 8,
-  "updated": "2026-12-08T22:50:53Z",
-  "tries": 1,
-  "vigil_notes": "FIX: incomplete, 0 of 8 required items. Write all 8, numbered 1 to 8."
+  "updated": "2026-12-09T00:49:57Z",
+  "tries": 2,
+  "vigil_notes": "FIX:\n- The task requires lists of 5 at most, but the draft contains 8 items.\n- The task requires Telugu-first + English, but contains 5 languages per item.\n- No invented prices or personal data, but check item counts.\n- Keep the output format to PASS or at most 5 bullet fixes.\n- Reduce items to maximum 5."
  },
  {
   "world": "b1",
@@ -1261,8 +1261,8 @@
   ],
   "output": "00-hq/knowledge/K311.md",
   "min_items": 8,
-  "updated": "2026-12-08T22:51:46Z",
-  "tries": 1,
+  "updated": "2026-12-09T00:50:47Z",
+  "tries": 2,
   "vigil_notes": "FIX: incomplete, 0 of 8 required items. Write all 8, numbered 1 to 8."
  }
 ]

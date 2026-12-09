@@ -869,7 +869,10 @@
    "03-kits/exam-kits/memory/tg-tet.json"
   ],
   "details": "Read 03-kits/exam-kits/memory/tg-tet.json (32 notes, fields 'en' and 'te'). You are a Telangana D.El.Ed lecturer reading it cold. Before writing a row, quote the exact words you think are wrong and search the note for any term you call missing: only report what is really there or really absent. For each note with a wrong fact (theorist, stage, age, year, Act or Section number), a Telugu sentence that says something different from the English, or a Telugu term a TG TET student would not know, write one row: | topic (first 60 characters) | wrong words, quoted | problem | correct version and the textbook or Act it comes from |. Skip fine notes. End with 'Notes checked: N'. Do not add new content.",
-  "output": "00-hq/knowledge/K332.md"
+  "output": "00-hq/knowledge/K332.md",
+  "updated": "2026-12-09T22:46:50Z",
+  "tries": 1,
+  "vigil_notes": "FIX: incomplete, 0 of 10 required items. Write all 10, numbered 1 to 10."
  },
  {
   "world": "b3",
@@ -886,6 +889,9 @@
    "03-kits/exam-kits/memory/tg-tet.json"
   ],
   "details": "Read 03-kits/exam-kits/exams/tg-tet.json, Paper I sections 'Mathematics: Content' (10 lines) and 'Mathematics: Pedagogy' (11 lines). Copy each line word for word into the first column. For each line write one memory note a Class I-V teacher candidate can revise in 30 seconds, in the style of memory/tg-tet.json: English 150-350 characters with a concrete rule, formula, example or named method (e.g. Dienes blocks, van Hiele levels, Piaget's conservation), and Telugu 150-350 characters with the same content and the same numbers (TS SCERT Telugu-medium terms). Only standard textbook facts; write 'unsure' instead of guessing a name or year. Table: | line | English note | Telugu note |.",
-  "output": "00-hq/knowledge/K333.md"
+  "output": "00-hq/knowledge/K333.md",
+  "updated": "2026-12-09T22:47:58Z",
+  "tries": 1,
+  "vigil_notes": "FIX: incomplete, 0 of 21 required items. Write all 21, numbered 1 to 21."
  }
 ]

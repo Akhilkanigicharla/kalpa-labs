@@ -1,6 +1,6 @@
 {
  "exam": "tg-tet",
- "why": "9 Dec 2026 (A418): Paper I lines now carry Telugu topic text, so a long line is no longer cut into day-size parts; each old part's saved work moves to the whole line.",
+ "why": "9 Dec 2026 (A418): Paper I lines now carry Telugu topic text, so a long line is no longer cut into day-size parts; each old part's saved work moves to the whole line. Later on 9 Dec 2026: same for the Paper II Child Development, Telugu, English and Mathematics lines (16 more part ids).",
  "moved": {
   "t854d2e3892": [
    "t57e1cc4d38"
@@ -88,6 +88,54 @@
   ],
   "ta1146573d4": [
    "tb2b51d3c6c"
+  ],
+  "t8f6ea15249": [
+   "tbdba37ced0"
+  ],
+  "t75846d389c": [
+   "tbdba37ced0"
+  ],
+  "te7b78f5dde": [
+   "t11f662d64c"
+  ],
+  "t967b6a4db8": [
+   "t11f662d64c"
+  ],
+  "t21bb271e4d": [
+   "t9f0a98dc34"
+  ],
+  "td4dbfbb6d3": [
+   "t9f0a98dc34"
+  ],
+  "tedaf081964": [
+   "t7fa1d59da4"
+  ],
+  "t5227217666": [
+   "t7fa1d59da4"
+  ],
+  "tf8a1b6cda7": [
+   "t7fa1d59da4"
+  ],
+  "tb9aca64773": [
+   "t3bd8904df3"
+  ],
+  "t0e2f24f19b": [
+   "t3bd8904df3"
+  ],
+  "t1bc4fb249a": [
+   "tdd1b0b908e"
+  ],
+  "taae15f1440": [
+   "tdd1b0b908e"
+  ],
+  "t2dcdce71ac": [
+   "tdd1b0b908e"
+  ],
+  "t483d80c352": [
+   "tc7a150e681"
+  ],
+  "t076b559c24": [
+   "tc7a150e681"
   ]
  }
 }

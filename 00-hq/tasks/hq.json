@@ -2092,7 +2092,7 @@
   "id": "K323",
   "world": "hq",
   "priority": "P2",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-09T14:30:00Z",
   "context_chars": 20000,
   "owner": "Vigil",
@@ -2102,6 +2102,7 @@
    "00-hq/research/a176-failure-demand.md"
   ],
   "output": "00-hq/knowledge/K323.md",
-  "min_items": 8
+  "min_items": 8,
+  "updated": "2026-12-09T12:48:31Z"
  }
 ]

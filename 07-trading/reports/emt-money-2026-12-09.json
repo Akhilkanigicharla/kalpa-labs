@@ -1,0 +1,137 @@
+[
+ {
+  "firm": "E8 Pro",
+  "now": {
+   "starts": 143,
+   "passed": 140,
+   "paid": 125,
+   "lost": 3,
+   "lost_share": 0.021,
+   "paid_8_weeks": 0,
+   "paid_6_months": 15,
+   "median_days_to_first_payout": 401.0,
+   "mean_paid": 285.0,
+   "median_paid": 108.0
+  },
+  "with_emt": {
+   "starts": 143,
+   "passed": 128,
+   "paid": 120,
+   "lost": 5,
+   "lost_share": 0.035,
+   "paid_8_weeks": 0,
+   "paid_6_months": 13,
+   "median_days_to_first_payout": 437.5,
+   "mean_paid": 185.0,
+   "median_paid": 106.0
+  }
+ },
+ {
+  "firm": "FTMO 2-Step",
+  "now": {
+   "starts": 143,
+   "passed": 122,
+   "paid": 119,
+   "lost": 0,
+   "lost_share": 0.0,
+   "paid_8_weeks": 0,
+   "paid_6_months": 2,
+   "median_days_to_first_payout": 637.0,
+   "mean_paid": 750.0,
+   "median_paid": 762.0
+  },
+  "with_emt": {
+   "starts": 143,
+   "passed": 102,
+   "paid": 94,
+   "lost": 0,
+   "lost_share": 0.0,
+   "paid_8_weeks": 0,
+   "paid_6_months": 2,
+   "median_days_to_first_payout": 663.0,
+   "mean_paid": 536.0,
+   "median_paid": 260.0
+  }
+ },
+ {
+  "firm": "FTMO 1-Step",
+  "now": {
+   "starts": 143,
+   "passed": 128,
+   "paid": 126,
+   "lost": 0,
+   "lost_share": 0.0,
+   "paid_8_weeks": 1,
+   "paid_6_months": 13,
+   "median_days_to_first_payout": 423.0,
+   "mean_paid": 1301.0,
+   "median_paid": 1374.0
+  },
+  "with_emt": {
+   "starts": 143,
+   "passed": 125,
+   "paid": 125,
+   "lost": 0,
+   "lost_share": 0.0,
+   "paid_8_weeks": 0,
+   "paid_6_months": 13,
+   "median_days_to_first_payout": 459.0,
+   "mean_paid": 1001.0,
+   "median_paid": 827.0
+  }
+ },
+ {
+  "firm": "The5ers Hyper Growth",
+  "now": {
+   "starts": 143,
+   "passed": 122,
+   "paid": 118,
+   "lost": 8,
+   "lost_share": 0.056,
+   "paid_8_weeks": 0,
+   "paid_6_months": 11,
+   "median_days_to_first_payout": 438.5,
+   "mean_paid": 664.0,
+   "median_paid": 681.0
+  },
+  "with_emt": {
+   "starts": 143,
+   "passed": 115,
+   "paid": 96,
+   "lost": 29,
+   "lost_share": 0.203,
+   "paid_8_weeks": 0,
+   "paid_6_months": 10,
+   "median_days_to_first_payout": 477.5,
+   "mean_paid": 479.0,
+   "median_paid": 339.0
+  }
+ },
+ {
+  "firm": "The5ers High Stakes",
+  "now": {
+   "starts": 143,
+   "passed": 126,
+   "paid": 123,
+   "lost": 0,
+   "lost_share": 0.0,
+   "paid_8_weeks": 0,
+   "paid_6_months": 4,
+   "median_days_to_first_payout": 594.0,
+   "mean_paid": 848.0,
+   "median_paid": 873.0
+  },
+  "with_emt": {
+   "starts": 143,
+   "passed": 117,
+   "paid": 104,
+   "lost": 0,
+   "lost_share": 0.0,
+   "paid_8_weeks": 0,
+   "paid_6_months": 4,
+   "median_days_to_first_payout": 590.0,
+   "mean_paid": 645.0,
+   "median_paid": 496.0
+  }
+ }
+]

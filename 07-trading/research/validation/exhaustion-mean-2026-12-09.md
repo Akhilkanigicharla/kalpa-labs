@@ -21,3 +21,17 @@ Gold M1 2009-2026, completed 5-minute bars, 60 minutes after the server-day star
 **Fails: 2,229 trades (2.4 a week), 73.8% wins, but -0.077R a trade.** Average win +0.25R, average loss -0.99R. Before 2018 -0.081, after -0.075, last two years -0.040, doubled spread -0.156; buys -0.088, sells -0.065.
 
 Read: the reversal to EMA(9) usually happens, but the EMA is close, so wins are small; when the run continues the full stop is lost. A high win rate with a negative average: the opposite shape of the brain (37% wins, +0.175R). Bot unchanged. Trials now 605.
+
+## 3. Money test after Akhil asked to include it (9 Dec 13:19)
+
+EMT added to the current brain (A442 I1 + volume profile) as a lower-timeframe member, $10K at 0.30%, starts 2012-2023 (`research/emt_money.py`, `reports/emt-money-2026-12-09.json`):
+
+| Firm | Now | With EMT |
+|---|---|---|
+| FTMO 1-Step | $1,301, 0 lost | $1,001, 0 lost |
+| The5ers High Stakes | $848, 0 | $645, 0 |
+| FTMO 2-Step | $750, 0 | $536, 0 |
+| The5ers Hyper Growth | $664, 8 | $479, 29 |
+| E8 Pro | $285, 3 | $185, 5 |
+
+EMT lowers payouts on every firm (23-35%) and loses more accounts on two. Decision with Akhil (CEO queue).

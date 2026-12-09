@@ -1213,7 +1213,7 @@
  {
   "world": "b1",
   "priority": "P2",
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-09T05:00:00Z",
   "context_chars": 20000,
   "id": "K309",
@@ -1225,9 +1225,9 @@
   ],
   "output": "00-hq/knowledge/K309.md",
   "min_items": 3,
-  "updated": "2026-12-09T04:49:43Z",
-  "tries": 2,
-  "vigil_notes": "FIX: incomplete, 0 of 3 required items. Write all 3, numbered 1 to 3."
+  "updated": "2026-12-09T06:15:44Z",
+  "tries": 3,
+  "vigil_notes": "FIX:\n- Mark all Supabase-specific facts as UNVERIFIED (not in repo files).\n- Remove specific claims about `auth.sessions` behavior (row creation/refresh) unless marked UNVERIFIED.\n- Remove claim that triggers are \"not recommended\" unless marked UNVERIFIED.\n- Ensure no invented facts are presented as verified."
  },
  {
   "world": "b1",
@@ -1289,7 +1289,7 @@
  {
   "world": "b1",
   "priority": "P1",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-09T09:00:00Z",
   "context_chars": 20000,
   "id": "K313",
@@ -1305,9 +1305,8 @@
   ],
   "output": "00-hq/knowledge/K313.md",
   "min_items": 25,
-  "updated": "2026-12-09T04:48:24Z",
-  "tries": 2,
-  "vigil_notes": "FIX:\n- Mark items 22-25 strictly as UNVERIFIED as they are not in the provided repo files.\n- Remove claims of verifying facts via a repository glance outside the provided repo files."
+  "updated": "2026-12-09T06:14:25Z",
+  "tries": 2
  },
  {
   "world": "b1",

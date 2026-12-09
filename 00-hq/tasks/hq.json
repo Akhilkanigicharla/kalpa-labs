@@ -2077,6 +2077,9 @@
    "00-hq/README.md"
   ],
   "output": "00-hq/knowledge/K318.md",
-  "min_items": 8
+  "min_items": 8,
+  "updated": "2026-12-09T04:47:51Z",
+  "tries": 1,
+  "vigil_notes": "FIX:\n*   Item 2 claims \"300 agents,\" but the repo file `00-hq/README.md` explicitly states a \"228-agent registry.\" This is an invented fact not marked UNVERIFIED.\n*   Item 2 mentions \"grouped by world-team,\" but the provided repo file only lists \"seven worlds\" and \"agents/\"; it does not verify the specific UI grouping logic or the term \"world-team\" as a defined entity in the registry. Mark as UNVERIFIED or remove specific grouping claim."
  }
 ]

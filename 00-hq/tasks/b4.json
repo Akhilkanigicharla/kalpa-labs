@@ -439,5 +439,43 @@
   ],
   "output": "00-hq/knowledge/K322.md",
   "updated": "2026-12-09T08:45:40Z"
+ },
+ {
+  "id": "R-b4-listing-20261210",
+  "world": "b4",
+  "priority": "P2",
+  "owner": "Lifeboat",
+  "title": "Tab Lifeboat: 3 store-listing or feedback-form improvements for worldwide users",
+  "details": "Most installs are from Romania. Suggest 3 concrete, testable improvements (listing text, screenshots order, feedback form question) and one Romanian-language line to test. Ground it in BUSINESS.md.",
+  "read": [
+   "04-extensions/BUSINESS.md",
+   "04-extensions/README.md"
+  ],
+  "status": "todo",
+  "created": "2026-12-10T00:00:00Z",
+  "recurring": "listing",
+  "playbook": "marketing-growth-hacker",
+  "updated": "2026-12-09T18:50:27Z",
+  "tries": 1,
+  "vigil_notes": "FIX:\n*   Remove \"Romania-Focused\" framing and Romanian text; repo specifies 5 languages (English, Telugu, Hindi, Tenglish, Hinglish) and no Romanian support.\n*   Correct free tier description: BUSINESS.md states \"no daily limit,\" but Draft Variant B claims \"5 saves/day\" (contradicting verified facts).\n*   Remove invented \"Current\" states (e.g., \"Random order,\" \"Any comments?\") not present in provided repo files; mark as UNVERIFIED or remove.\n*   Delete specific \"48 hrs\" test duration; not found in repo files and constitutes an invented operational detail.\n*   Clarify \"worldwide users\" scope; current draft implies a single-country focus which conflicts with the task and repo's global store strategy."
+ },
+ {
+  "id": "R-b4-security-20261210",
+  "world": "b4",
+  "priority": "P1",
+  "owner": "Guard",
+  "title": "Weekly security + engineering review of 04-extensions (from its eng-check)",
+  "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
+  "read": [
+   "04-extensions/design/eng-check.md",
+   "04-extensions/README.md"
+  ],
+  "status": "todo",
+  "created": "2026-12-10T00:00:00Z",
+  "recurring": "security",
+  "playbook": "testing-reality-checker",
+  "updated": "2026-12-09T18:49:10Z",
+  "tries": 1,
+  "vigil_notes": "FIX:\n*   Item 2 (Rate Limiting) is marked \"not relevant\" in the repo because the extension runs in the browser with no server; the draft incorrectly assumes a server-side API.\n*   Item 13 (Backups) is marked \"done\" in the repo with specific evidence (local save + retry logic in `src/lib/drive.ts`); the draft incorrectly claims it is missing.\n*   The draft invents specific file paths (`src/api/backup.ts`) and implementation details not present in the provided repo files.\n*   The draft claims the codebase shows \"no implementation\" for items that the repo explicitly marks as \"done\" or \"not relevant\".\n*   The draft suggests using `securityheaders.io` API, which may violate the \"free tools only\" or \"no scraping\" rules if not explicitly free/allowed, and invents a CI step not in the repo."
  }
 ]

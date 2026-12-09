@@ -66,6 +66,9 @@ input double   inp_W_DonchM30        = 0.0;    // A420: Donchian 20/10 on M30, o
 input double   inp_W_PullM15         = 0.0;    // A420: M15 pullback entry with the H4 trend, exit when the H4 trend ends (A414: +0.112R, wins 1 trade in 8)
 input double   inp_W_Williams        = 0.0;
 input bool     inp_MixLowerOneAtATime = false;  // A438: an H1/M30/M15/M5 trend entry is skipped while another of them is open (any side)    // A434: Larry Williams volatility breakout (A433: +0.099R, 51% wins, 2.4 a week); bailout exit
+input double   inp_W_VolumeProfile   = 0.0;    // A450: volume-profile accumulation breakout, H1 (A451: +0.039R, 1.5 a week; off for E8)
+input double   inp_W_EMT             = 0.0;    // A461: Exhaustion Mean Theory, M5 (A460 failed: -0.077R; on by Akhil's decision 9 Dec 2026)
+input double   inp_W_OBStrong        = 0.0;    // A463: strong order-block first retest, H1 zones (A462: +0.211R, last two years -0.037R; on by Akhil's decision 9 Dec 2026)
 input double   inp_W_PullM5          = 0.0;    // A420: the same on M5 (A414: +0.093R, wins 1 trade in 11, negative at doubled spread)
 input bool     inp_MixStreakSizing   = false;  // A376: 1.5x after a win / 0.75x after a loss (off: not part of the EA-order test)
 input bool     inp_MixCushionSizing  = false;  // A421: risk x (equity - firm loss limit) / (start size - firm loss limit), never above 1: smaller trades the closer the limit
@@ -73,13 +76,16 @@ input double   inp_MixTargetR        = 2.0;    // A387: target of the limit-orde
 input bool     inp_MixKeepSlow       = false;  // A389: true = 12h+ limit orders rest through rollover/news/spike gates (A376). Off: the live-matched backtests (A386, A388) cancel on every gate, and that tested better
 input double   inp_BrainMin          = 0.0;    // A394: quant brain filter. Above 0 = place a limit order only when the brain's score is at least this (0 = off)
 
-#define MIX_N 28
+#define MIX_N 31
 #define MIX_FRESH 0
 #define MIX_QM    1
 #define MIX_EMA9  2
 #define MIX_DONCH 3   // A402: Donchian trend breakout (market order, exit on the opposite 10-bar channel)
 #define MIX_NEWS  4   // A419: news drift (125 minutes after a scheduled US release, with the move, 24-hour hold)
 #define MIX_PULL  5   // A420: small-chart pullback entry with the H4 trend, exit when that H4 trend ends
+#define MIX_VP    7   // A450: volume-profile accumulation box breakout (research/volume_profile.py, trial 596)
+#define MIX_EMT   8   // A461: Exhaustion Mean Theory (research/exhaustion_mean.py, trial 605)
+#define MIX_OB    9   // A463: strong order-block first retest (research/ob_strength.py, strong tier)
 #define MIX_WILL  6   // A434: Williams volatility breakout: day open +/- 0.5 x previous day range, stop 0.5 x range, bailout at the first profitable day open, 6-day cap
 
 struct MixStrat
@@ -119,6 +125,8 @@ private:
    bool     m_keep_slow;     // A376: next CancelPendings() keeps the pendings of 12h+ strategies
    string   m_gate_why;
    string   m_gate_logged;
+   datetime m_vp_next;         // A450: no new volume-profile signal before this time (24 h after the last)
+   datetime m_emt_busy;        // A461: setups at or before this M5 bar are used
    ulong    m_thr_tk[32];
    datetime m_thr_t[32];
    int      m_thr_i;
@@ -377,6 +385,200 @@ private:
       Logger.Info("MIX", StringFormat("%s %s market lot=%.2f sl=%.2f no tp ok=%d rc=%d", m_s[i].name, side == 1 ? "BUY" : "SELL", lot, st, (int)ok, m_trade.ResultRetcode()));
    }
 
+
+   //--- A450/A461/A463: market order with stop AND target, behind the same sizing, risk-room, order and dry-run checks
+   void SendBracket(int i, datetime bar, int side, double stop_px, double tp_px)
+   {
+      string why;
+      MqlTick tk; if(!SymbolInfoTick(EA_SYMBOL, tk)) return;
+      double en = (side == 1) ? tk.ask : tk.bid;
+      double dist = side * (en - stop_px);
+      if(dist < 1.5) return;                                                   // as tested: stop under $1.50 is skipped
+      if(side * (tp_px - en) <= 0) return;                                     // target must be beyond the entry
+      double r_usd; double lot = Lot(i, dist, r_usd);
+      if(lot <= 0 || !RoomFor(r_usd)) return;
+      if(!OrderAllowed(side, lot, en, why)) { Logger.Info("MIX", m_s[i].name + " skipped: " + why); return; }
+      string cm = StringFormat("m%d|%.2f|%I64d", i, r_usd, (long)bar);
+      if(Config.DryRun)
+      {
+         Logger.Info("MIX", StringFormat("DRY-RUN %s %s market lot=%.2f sl=%.2f tp=%.2f (not sent)", m_s[i].name, side == 1 ? "BUY" : "SELL", lot, stop_px, tp_px));
+         return;
+      }
+      m_trade.SetExpertMagicNumber(Magic(i));
+      bool ok = (side == 1) ? m_trade.Buy(lot, EA_SYMBOL, 0, NormalizeDouble(stop_px, _Digits), NormalizeDouble(tp_px, _Digits), cm)
+                            : m_trade.Sell(lot, EA_SYMBOL, 0, NormalizeDouble(stop_px, _Digits), NormalizeDouble(tp_px, _Digits), cm);
+      Logger.Info("MIX", StringFormat("%s %s market lot=%.2f sl=%.2f tp=%.2f ok=%d rc=%d", m_s[i].name, side == 1 ? "BUY" : "SELL", lot, stop_px, tp_px, (int)ok, m_trade.ResultRetcode()));
+   }
+
+   //--- Wilder ATR(14) (pandas ewm alpha 1/14, adjust False, from the oldest bar loaded) of rates[] oldest-first, value at index k
+   double WilderAtr(const MqlRates &r[], int k)
+   {
+      if(k < 13) return -1.0;
+      double a = r[0].high - r[0].low;                                          // pandas: first true range = high - low
+      for(int j = 1; j <= k; j++)
+      {
+         double pc = r[j - 1].close;
+         double tr = MathMax(r[j].high - r[j].low, MathMax(MathAbs(r[j].high - pc), MathAbs(r[j].low - pc)));
+         a += (tr - a) / 14.0;
+      }
+      return a;
+   }
+
+   //--- A450: research/volume_profile.py signals(), trial 596 (time at price). The H1 bar that just closed is k.
+   bool VpSignal(datetime bar, int &side, double &stop, double &tp)
+   {
+      datetime t_close = bar + 3600;
+      if(t_close < m_vp_next) return false;
+      MqlRates h[]; ArraySetAsSeries(h, false);
+      int nh = CopyRates(EA_SYMBOL, PERIOD_H1, bar, 25, h);
+      if(nh < 25 || h[nh - 1].time != bar) return false;
+      int k = nh - 1;
+      double hi = -DBL_MAX, lo = DBL_MAX;
+      for(int j = k - 24; j < k; j++) { hi = MathMax(hi, h[j].high); lo = MathMin(lo, h[j].low); }
+      //--- D1 ATR(14) of completed days before bar k's day
+      MqlRates d[]; ArraySetAsSeries(d, false);
+      datetime day0 = bar - (bar % 86400);
+      int nd = CopyRates(EA_SYMBOL, PERIOD_D1, day0 - 1, 400, d);              // days strictly before bar k's day
+      if(nd < 15) return false;
+      while(nd > 0 && d[nd - 1].time >= day0) nd--;
+      double atr = WilderAtr(d, nd - 1);
+      if(atr <= 0 || hi - lo > 1.0 * atr) return false;
+      double c = h[k].close;
+      side = (c > hi) ? 1 : (c < lo) ? -1 : 0;
+      if(side == 0) return false;
+      //--- time-at-price profile of the box's M1 closes, $0.50 bins
+      MqlRates m[]; ArraySetAsSeries(m, false);
+      int nm = CopyRates(EA_SYMBOL, PERIOD_M1, h[k - 24].time, bar - 1, m);
+      if(nm < 60) return false;
+      long b0 = LONG_MAX, b1 = LONG_MIN;
+      for(int j = 0; j < nm; j++) { long bb = (long)MathFloor(m[j].close / 0.5); b0 = MathMin(b0, bb); b1 = MathMax(b1, bb); }
+      int nb = (int)(b1 - b0 + 1); if(nb <= 0 || nb > 100000) return false;
+      int cnt[]; ArrayResize(cnt, nb); ArrayInitialize(cnt, 0);
+      for(int j = 0; j < nm; j++) cnt[(int)((long)MathFloor(m[j].close / 0.5) - b0)]++;
+      int best = 0; for(int j = 1; j < nb; j++) if(cnt[j] > cnt[best]) best = j;
+      double poc = ((double)(b0 + best) + 0.5) * 0.5, rg = hi - lo;
+      if(!(lo + rg / 3.0 <= poc && poc < lo + 2.0 * rg / 3.0) || MathAbs(c - poc) < 1.5) return false;
+      m_vp_next = t_close + 24 * 3600;                                          // as tested: cooldown starts at the signal, traded or not
+      stop = poc; tp = c + side * rg;
+      return true;
+   }
+
+   //--- A461: research/exhaustion_mean.py, trial 605. q = the M5 bar that just closed.
+   bool EmtSignal(datetime bar, int &side, double &stop, double &tp)
+   {
+      MqlRates f[]; ArraySetAsSeries(f, false);
+      int n = CopyRates(EA_SYMBOL, PERIOD_M5, bar, 400, f);
+      if(n < 40 || f[n - 1].time != bar) return false;
+      int q = n - 1;
+      //--- ATR(14) and EMA(9) series (pandas ewm, adjust False, from the first loaded bar)
+      double atr[], ema[]; ArrayResize(atr, n); ArrayResize(ema, n);
+      double a = f[0].high - f[0].low; ema[0] = f[0].close; atr[0] = -1;
+      for(int j = 1; j < n; j++)
+      {
+         double pc = f[j - 1].close;
+         double tr = MathMax(f[j].high - f[j].low, MathMax(MathAbs(f[j].high - pc), MathAbs(f[j].low - pc)));
+         a += (tr - a) / 14.0; atr[j] = (j >= 13) ? a : -1;
+         ema[j] = ema[j - 1] + (f[j].close - ema[j - 1]) * 2.0 / 10.0;
+      }
+      datetime day = bar - (bar % 86400);
+      for(int k = MathMax(q - 3, 13); k < q; k++)
+      {
+         if(f[k].time <= m_emt_busy || f[k].time < day) continue;
+         int s = EmtSetup(f, atr, k);
+         if(s == 0) continue;
+         bool earlier = false;                                                  // research: the FIRST close beyond within 3 bars decides
+         for(int j = k + 1; j < q; j++) if((s == -1 && f[j].close < f[k].low) || (s == 1 && f[j].close > f[k].high)) { earlier = true; break; }
+         if(earlier) continue;
+         if(!((s == -1 && f[q].close < f[k].low) || (s == 1 && f[q].close > f[k].high))) continue;
+         if(!((s == -1 && ema[q] < f[q].close) || (s == 1 && ema[q] > f[q].close))) continue;
+         side = s; stop = (s == -1) ? f[k].high + 0.10 : f[k].low - 0.10; tp = ema[q];
+         m_emt_busy = f[q].time;
+         return true;
+      }
+      return false;
+   }
+
+   int EmtSetup(const MqlRates &f[], const double &atr[], int k)
+   {
+      if(atr[k] <= 0) return 0;
+      datetime day = f[k].time - (f[k].time % 86400);
+      double mins = (double)(f[k].time + 300 - day) / 60.0;
+      if(mins < 60 || mins > 22 * 60) return 0;
+      //--- session VWAP (time-weighted typical price of the day's M1 bars) up to the end of bar k
+      MqlRates m[]; ArraySetAsSeries(m, false);
+      int nm = CopyRates(EA_SYMBOL, PERIOD_M1, day, f[k].time + 240, m);
+      if(nm < 1) return 0;
+      double sw = 0; for(int j = 0; j < nm; j++) sw += (m[j].high + m[j].low + m[j].close) / 3.0;
+      double vw = sw / nm;
+      int ups = 0, dns = 0;
+      for(int j = k - 7; j <= k; j++) { if(f[j].close > f[j - 1].close) ups++; if(f[j].close < f[j - 1].close) dns++; }
+      double hh = -DBL_MAX, ll = DBL_MAX;
+      for(int j = k - 11; j <= k; j++) { hh = MathMax(hh, f[j].high); ll = MathMin(ll, f[j].low); }
+      double rg = MathMax(f[k].high - f[k].low, 1e-9);
+      double upw = f[k].high - MathMax(f[k].open, f[k].close), low_w = MathMin(f[k].open, f[k].close) - f[k].low;
+      if(ups >= 6 && f[k].close >= vw + 2.0 * atr[k] && f[k].high >= hh && upw >= 0.5 * rg) return -1;
+      if(dns >= 6 && f[k].close <= vw - 2.0 * atr[k] && f[k].low <= ll && low_w >= 0.5 * rg) return 1;
+      return 0;
+   }
+
+   //--- A463: research/ob_strength.py strong tier. Called on each closed M1 bar: does it make the FIRST touch of a live strong zone?
+   bool ObSignal(datetime bar, int &side, double &stop, double &tp_r)
+   {
+      MqlRates h[]; ArraySetAsSeries(h, false);
+      int n = CopyRates(EA_SYMBOL, PERIOD_H1, bar, 400, h);
+      if(n < 70) return false;
+      int jb = -1; for(int j = n - 1; j >= 0; j--) if(h[j].time <= bar) { jb = j; break; }   // H1 bar holding this minute
+      if(jb < 0) return false;
+      double atr[]; ArrayResize(atr, n); double a = h[0].high - h[0].low; atr[0] = -1;
+      for(int j = 1; j < n; j++)
+      {
+         double pc = h[j - 1].close;
+         double tr = MathMax(h[j].high - h[j].low, MathMax(MathAbs(h[j].high - pc), MathAbs(h[j].low - pc)));
+         a += (tr - a) / 14.0; atr[j] = (j >= 13) ? a : -1;
+      }
+      for(int k = MathMax(jb - 51, 14); k <= jb - 4; k++)
+      {
+         for(int s = 1; s >= -1; s -= 2)
+         {
+            if(!ObStrong(h, atr, k, s)) continue;
+            double edge = (s == 1) ? h[k].high : h[k].low, far = (s == 1) ? h[k].low : h[k].high;
+            bool dead = false;
+            for(int j = k + 4; j < jb; j++) if((s == 1 && h[j].close < far) || (s == -1 && h[j].close > far)) { dead = true; break; }
+            if(dead) continue;
+            double now_x = (s == 1) ? iLow(EA_SYMBOL, PERIOD_M1, 1) : iHigh(EA_SYMBOL, PERIOD_M1, 1);
+            if(!((s == 1 && now_x <= edge) || (s == -1 && now_x >= edge))) continue;
+            //--- first touch: no earlier minute since the zone's window opened (bar k+4) touched the edge
+            MqlRates m[]; ArraySetAsSeries(m, false);
+            int nm = CopyRates(EA_SYMBOL, PERIOD_M1, h[k + 4].time, bar - 60, m);
+            bool before = false;
+            for(int j = 0; j < nm; j++) if((s == 1 && m[j].low <= edge) || (s == -1 && m[j].high >= edge)) { before = true; break; }
+            if(before) continue;
+            side = s; stop = far - s * 0.10; tp_r = 2.0;
+            return true;
+         }
+      }
+      return false;
+   }
+
+   bool ObStrong(const MqlRates &h[], const double &atr[], int k, int s)
+   {
+      if(atr[k] <= 0) return false;
+      double mv; bool allc = true;
+      if(s == 1)
+      {
+         if(!(h[k].close < h[k].open && h[k + 1].close > h[k + 1].open && h[k + 1].close > h[k].high)) return false;
+         double mx = MathMax(h[k + 1].close, MathMax(h[k + 2].close, h[k + 3].close)); mv = mx - h[k].high;
+         for(int j = k + 1; j <= k + 3; j++) if(!(h[j].close > h[j].open)) allc = false;
+      }
+      else
+      {
+         if(!(h[k].close > h[k].open && h[k + 1].close < h[k + 1].open && h[k + 1].close < h[k].low)) return false;
+         double mn = MathMin(h[k + 1].close, MathMin(h[k + 2].close, h[k + 3].close)); mv = h[k].low - mn;
+         for(int j = k + 1; j <= k + 3; j++) if(!(h[j].close < h[j].open)) allc = false;
+      }
+      return (mv >= 2.0 * atr[k] && allc);
+   }
+
    bool Ema9Signal(const MixBars &b, int &side, double &stop)
    {
       MixLv lv[];
@@ -442,7 +644,7 @@ private:
    {
       for(int q = 0; q < MIX_N; q++)
       {
-         bool low = (m_s[q].kind == MIX_DONCH && m_s[q].tf != PERIOD_H4) || m_s[q].kind == MIX_PULL;
+         bool low = (m_s[q].kind == MIX_DONCH && m_s[q].tf != PERIOD_H4) || m_s[q].kind == MIX_PULL || m_s[q].kind == MIX_EMT;   // A461: EMT is a lower-timeframe member
          if(low && Positions(q) > 0) return true;
       }
       return false;
@@ -747,6 +949,33 @@ private:
          SendMarket(i, bar, pside, pdist);
          return;
       }
+      if(m_s[i].kind == MIX_VP)                                 // A450: volume-profile breakout at the H1 close, stop POC, target box height
+      {
+         if(TimeCurrent() - (bar + PeriodSeconds(m_s[i].tf)) > 300) return;
+         int vs = 0; double vst = 0, vtp = 0;
+         if(!VpSignal(bar, vs, vst, vtp)) return;
+         SendBracket(i, bar, vs, vst, vtp);
+         return;
+      }
+      if(m_s[i].kind == MIX_EMT)                                // A461: EMT, 5-minute, one lower-timeframe trade at a time
+      {
+         if(TimeCurrent() - (bar + PeriodSeconds(m_s[i].tf)) > 300) return;
+         if(inp_MixLowerOneAtATime && LowerBusy()) return;
+         int es = 0; double est = 0, etp = 0;
+         if(!EmtSignal(bar, es, est, etp)) return;
+         SendBracket(i, bar, es, est, etp);
+         return;
+      }
+      if(m_s[i].kind == MIX_OB)                                 // A463: strong order-block first retest, stop past the zone, 2R
+      {
+         if(TimeCurrent() - (bar + PeriodSeconds(m_s[i].tf)) > 300) return;
+         int os = 0; double ost = 0, orr = 0;
+         if(!ObSignal(bar, os, ost, orr)) return;
+         MqlTick otk; if(!SymbolInfoTick(EA_SYMBOL, otk)) return;
+         double oen = (os == 1) ? otk.ask : otk.bid;
+         SendBracket(i, bar, os, ost, oen + os * orr * MathAbs(oen - ost));
+         return;
+      }
       if(m_s[i].kind == MIX_WILL)                               // A434: Williams volatility breakout, market order at the next minute's open
       {
          if(TimeCurrent() - (bar + PeriodSeconds(m_s[i].tf)) > 300) return;
@@ -928,6 +1157,20 @@ private:
                Logger.Error("MIX", StringFormat("%s trend exit FAILED ticket=%I64u rc=%d (retry in 10 s)", m_s[i].name, tk, prc));
             continue;
          }
+         if(m_s[i].kind == MIX_EMT)                                // A461: exit at 23:45 server on the entry day (research day_cut)
+         {
+            datetime eo = (datetime)PositionGetInteger(POSITION_TIME);
+            datetime ecut = eo - (eo % 86400) + 23 * 3600 + 45 * 60;
+            if(TimeCurrent() < ecut) continue;
+            if(Throttled(tk)) continue;
+            MarkTry(tk);
+            m_trade.SetExpertMagicNumber(Magic(i));
+            bool eok = m_trade.PositionClose(tk);
+            uint erc = m_trade.ResultRetcode();
+            if(eok && (erc == TRADE_RETCODE_DONE || erc == TRADE_RETCODE_DONE_PARTIAL)) Logger.Info("MIX", m_s[i].name + " day-end exit (23:45)");
+            else Logger.Error("MIX", StringFormat("%s day-end exit FAILED ticket=%I64u rc=%d (retry in 10 s)", m_s[i].name, tk, erc));
+            continue;
+         }
          if(m_s[i].kind == MIX_WILL)                               // A434: bailout at the first profitable day open, or the 6th day's open
          {
             datetime dbar = iTime(EA_SYMBOL, PERIOD_D1, 0);
@@ -971,7 +1214,7 @@ private:
 
 public:
    CMixEngine() : m_atr15(INVALID_HANDLE), m_ready(false), m_last_news_check(0),
-                  m_gate_time(0), m_gate_ok(false), m_gate_hard(true), m_keep_slow(false), m_gate_why(""), m_gate_logged(""), m_thr_i(0)
+                  m_gate_time(0), m_gate_ok(false), m_gate_hard(true), m_keep_slow(false), m_gate_why(""), m_gate_logged(""), m_thr_i(0), m_vp_next(0), m_emt_busy(0)
    {
       ArrayInitialize(m_thr_tk, 0);
       ArrayInitialize(m_thr_t, 0);
@@ -1054,6 +1297,9 @@ public:
       Def(25, "Pullback M15",           PERIOD_M15, MIX_PULL,   0,  1, 20000, inp_W_PullM15);   // A420: closed by the H4 trend's end or its stop
       Def(26, "Pullback M5",            PERIOD_M5,  MIX_PULL,   0,  1, 20000, inp_W_PullM5);
       Def(27, "Williams breakout",      PERIOD_M1,  MIX_WILL,   0,  1, 0,     inp_W_Williams);   // A434: exits in Housekeep (bailout), never by bar count
+      Def(28, "Volume profile H1",      PERIOD_H1,  MIX_VP,     0,  1, 24,    inp_W_VolumeProfile); // A450: 24 h time exit
+      Def(29, "EMT M5",                 PERIOD_M5,  MIX_EMT,    0,  1, 0,     inp_W_EMT);           // A461: exit at 23:45 in Housekeep
+      Def(30, "Order block strong",     PERIOD_M1,  MIX_OB,     0,  1, 1440,  inp_W_OBStrong);      // A463: 24 h time exit
       m_atr15 = iATR(EA_SYMBOL, PERIOD_M15, 14);
       m_trade.SetTypeFillingBySymbol(EA_SYMBOL);
       m_trade.SetDeviationInPoints((ulong)MathMax(1.0, MathRound(Config.PipsToPoints(Config.SlippageMax))));

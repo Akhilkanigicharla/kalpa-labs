@@ -1467,11 +1467,11 @@
    "01-botbhai/design/ux-check.md",
    "01-botbhai/README.md"
   ],
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-10T00:00:00Z",
   "recurring": "enhance",
-  "updated": "2026-12-09T19:26:55Z",
+  "updated": "2026-12-09T20:44:34Z",
   "tries": 2,
-  "vigil_notes": "FIX:\n*   Remove invented metric \"33% faster\" in Improvement 2; replace with qualitative benefit (e.g., \"faster booking creation\").\n*   Mark \"New Booking\" button existence as UNVERIFIED; repo only confirms \"No bookings\" empty state, not the specific UI element or flow.\n*   Mark `test_taps.py` new case `fab_new_booking` as UNVERIFIED; repo only lists existing tests, not new ones.\n*   Mark `?lang=hi` URL parameter support as UNVERIFIED; repo confirms EN/TE toggle but not URL-based locale forcing for other languages.\n*   Mark `src/i18n/messages.js` and `test/web/screenshots/` paths as UNVERIFIED; repo does not list these specific file structures."
+  "output": "00-hq/knowledge/R-b1-enhance-20261210.md"
  }
 ]

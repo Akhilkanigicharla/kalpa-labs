@@ -27,6 +27,7 @@
 #include "../Include/Defines.mqh"
 #include <Trade/Trade.mqh>
 #include "CBrainModel.mqh"          // A394: generated model arrays + BrainScore()
+#include "CMlGate.mqh"              // A443: ML gate (ensemble trees + 23 inputs)
 
 input group    "=== A327 STRATEGY MIX ==="
 input bool     inp_MixEnabled        = true;   // Trade the 12 extra mix strategies
@@ -65,6 +66,7 @@ input double   inp_W_DonchH1         = 0.0;    // A420: Donchian 20/10 on H1, on
 input double   inp_W_DonchM30        = 0.0;    // A420: Donchian 20/10 on M30, only with the H4 trend (A413: +0.036R, no margin for a wider spread)
 input double   inp_W_PullM15         = 0.0;    // A420: M15 pullback entry with the H4 trend, exit when the H4 trend ends (A414: +0.112R, wins 1 trade in 8)
 input double   inp_W_Williams        = 0.0;
+input bool     inp_MixMLGate         = false;  // A443: skip a lower-timeframe signal (Donchian H1/M30, pullback M15/M5) when the ML probability is below its member's win rate (A442 I1)
 input bool     inp_MixLowerOneAtATime = false;  // A438: an H1/M30/M15/M5 trend entry is skipped while another of them is open (any side)    // A434: Larry Williams volatility breakout (A433: +0.099R, 51% wins, 2.4 a week); bailout exit
 input double   inp_W_VolumeProfile   = 0.0;    // A450: volume-profile accumulation breakout, H1 (A451: +0.039R, 1.5 a week; off for E8)
 input double   inp_W_EMT             = 0.0;    // A461: Exhaustion Mean Theory, M5 (A460 failed: -0.077R; on by Akhil's decision 9 Dec 2026)
@@ -125,6 +127,9 @@ private:
    bool     m_keep_slow;     // A376: next CancelPendings() keeps the pendings of 12h+ strategies
    string   m_gate_why;
    string   m_gate_logged;
+   datetime m_hist_t[];        // A443: close time, strategy and R of the account's closed mix trades (member_last20 / brain_last20)
+   int      m_hist_i[];
+   double   m_hist_r[];
    datetime m_vp_next;         // A450: no new volume-profile signal before this time (24 h after the last)
    datetime m_emt_busy;        // A461: setups at or before this M5 bar are used
    ulong    m_thr_tk[32];
@@ -385,6 +390,163 @@ private:
       Logger.Info("MIX", StringFormat("%s %s market lot=%.2f sl=%.2f no tp ok=%d rc=%d", m_s[i].name, side == 1 ? "BUY" : "SELL", lot, st, (int)ok, m_trade.ResultRetcode()));
    }
 
+
+
+   //--- A443: research member code (ml_meta.MEMBERS) of a gated strategy, -1 = never gated
+   int MlMember(int i)
+   {
+      if(m_s[i].kind == MIX_DONCH && m_s[i].tf == PERIOD_H1)  return 2;
+      if(m_s[i].kind == MIX_DONCH && m_s[i].tf == PERIOD_M30) return 3;
+      if(m_s[i].kind == MIX_PULL  && m_s[i].tf == PERIOD_M15) return 4;
+      if(m_s[i].kind == MIX_PULL  && m_s[i].tf == PERIOD_M5)  return 5;
+      return -1;
+   }
+
+   void HistPush(datetime t, int i, double r)
+   {
+      int n = ArraySize(m_hist_t); ArrayResize(m_hist_t, n + 1); ArrayResize(m_hist_i, n + 1); ArrayResize(m_hist_r, n + 1);
+      int q = n; while(q > 0 && m_hist_t[q - 1] > t) { m_hist_t[q] = m_hist_t[q - 1]; m_hist_i[q] = m_hist_i[q - 1]; m_hist_r[q] = m_hist_r[q - 1]; q--; }
+      m_hist_t[q] = t; m_hist_i[q] = i; m_hist_r[q] = r;
+   }
+
+   //--- ml_meta.past_mean: mean R of the last 20 closed trades (of strategy i, or all when i < 0) that closed before ti; 0 when none
+   double PastMean(datetime ti, int i)
+   {
+      double s = 0; int k = 0;
+      for(int q = ArraySize(m_hist_t) - 1; q >= 0 && k < 20; q--)
+      {
+         if(m_hist_t[q] >= ti) continue;
+         if(i >= 0 && m_hist_i[q] != i) continue;
+         s += m_hist_r[q]; k++;
+      }
+      return (k > 0) ? s / k : 0.0;
+   }
+
+   //--- the account's closed mix trades from history, at start (R = net P&L / risk $ in the entry comment, as OnTransaction)
+   void HistRebuild()
+   {
+      ArrayResize(m_hist_t, 0); ArrayResize(m_hist_i, 0); ArrayResize(m_hist_r, 0);
+      if(!HistorySelect(TimeCurrent() - 400 * 86400, TimeCurrent() + 86400)) return;
+      long pid[]; double pnl[], risk[]; datetime tout[]; int six[]; int np = 0;
+      for(int d = 0; d < HistoryDealsTotal(); d++)
+      {
+         ulong dt = HistoryDealGetTicket(d); if(dt == 0) continue;
+         if(HistoryDealGetString(dt, DEAL_SYMBOL) != EA_SYMBOL) continue;
+         int i = (int)(HistoryDealGetInteger(dt, DEAL_MAGIC) - Config.MagicNumber - MIX_MAGIC_OFFSET);
+         if(i < 0 || i >= MIX_N) continue;
+         long id = HistoryDealGetInteger(dt, DEAL_POSITION_ID); int q = -1;
+         for(int j = 0; j < np; j++) if(pid[j] == id) { q = j; break; }
+         if(q < 0) { q = np++; ArrayResize(pid, np); ArrayResize(pnl, np); ArrayResize(risk, np); ArrayResize(tout, np); ArrayResize(six, np); pid[q] = id; pnl[q] = 0; risk[q] = 0; tout[q] = 0; six[q] = i; }
+         pnl[q] += HistoryDealGetDouble(dt, DEAL_PROFIT) + HistoryDealGetDouble(dt, DEAL_SWAP) + HistoryDealGetDouble(dt, DEAL_COMMISSION);
+         long en = HistoryDealGetInteger(dt, DEAL_ENTRY);
+         if(en == DEAL_ENTRY_IN)
+         {
+            string parts[]; if(StringSplit(HistoryDealGetString(dt, DEAL_COMMENT), StringGetCharacter("|", 0), parts) >= 2) risk[q] = StringToDouble(parts[1]);
+         }
+         else if(en == DEAL_ENTRY_OUT || en == DEAL_ENTRY_OUT_BY) tout[q] = (datetime)HistoryDealGetInteger(dt, DEAL_TIME);
+      }
+      for(int q = 0; q < np; q++)
+      {
+         if(tout[q] == 0 || PositionSelectByTicket((ulong)pid[q])) continue;
+         HistPush(tout[q], six[q], (risk[q] > 0) ? pnl[q] / risk[q] : (pnl[q] > 0 ? 1.0 : -1.0));
+      }
+      Logger.Info("MIX", StringFormat("ML gate: %d closed mix trades loaded for the track-record inputs", ArraySize(m_hist_t)));
+   }
+
+   //--- A443: research/ml_meta.py features() at entry minute ti (bar close of the signal), member code mc, side, stop distance
+   bool MlFeatures(int i, int mc, int side, double dist, datetime ti, double &x[], bool &nan[])
+   {
+      ArrayResize(x, MLG_NF); ArrayResize(nan, MLG_NF); ArrayInitialize(x, 0.0); ArrayInitialize(nan, false);
+      MqlRates c1[]; if(CopyRates(EA_SYMBOL, PERIOD_M1, ti - 60, 1, c1) < 1) return false;
+      double c0 = c1[0].close;
+      MqlDateTime mt; TimeToStruct(ti, mt);
+      x[0] = mc; x[1] = side; x[2] = (mt.hour < 10) ? 0 : ((mt.hour < 16) ? 1 : 2); x[3] = mt.hour; x[4] = (mt.day_of_week + 6) % 7;
+      x[5] = dist;
+      //--- daily inputs from completed days before ti's day
+      MqlRates d[]; datetime day0 = ti - (ti % 86400);
+      int nd = CopyRates(EA_SYMBOL, PERIOD_D1, day0 - 1, 450, d);
+      while(nd > 0 && d[nd - 1].time >= day0) nd--;
+      int k = nd - 1;
+      double A = (k >= 13) ? CMlGate::DayAtr(d, k) : -1;
+      bool hasA = (A > 0);
+      x[6] = hasA ? dist / A : 0; nan[6] = !hasA;
+      x[7] = hasA ? A / c0 * 100 : 0; nan[7] = !hasA;
+      double adx = (k >= 27) ? CMlGate::DayAdx(d, k) : -1; x[8] = adx; nan[8] = (adx < 0);
+      for(int w = 0; w < 2; w++)
+      {
+         int len = (w == 0) ? 50 : 200; int f = 9 + w;
+         if(!hasA || k < len - 1) { nan[f] = true; continue; }
+         double s = 0; for(int j = k - len + 1; j <= k; j++) s += d[j].close;
+         x[f] = side * (c0 - s / len) / A;
+      }
+      //--- returns: close of the last minute before ti - delta
+      int secs[5] = {3600, 4 * 3600, 86400, 5 * 86400, 20 * 86400};
+      for(int r = 0; r < 5; r++)
+      {
+         MqlRates b[];
+         if(!hasA || CopyRates(EA_SYMBOL, PERIOD_M1, ti - secs[r] - 60, 1, b) < 1) { nan[11 + r] = true; continue; }
+         x[11 + r] = side * (c0 - b[0].close) / A;
+      }
+      //--- H4 state and age at the last H4 bar that ended by ti (scalp_trend.h4_state, from the loaded history)
+      MqlRates h4[]; int n4 = CopyRates(EA_SYMBOL, PERIOD_H4, ti - 4 * 3600, 800, h4);
+      int st = 0, age = 0;
+      if(n4 > 0)
+      {
+         int s = 0, prev = 0, start = 0;
+         for(int q = 0; q < n4; q++)
+         {
+            bool up = false, dn = false, xl = false, xs = false;
+            if(q >= 20) { double hh = -DBL_MAX, ll = DBL_MAX; for(int j = q - 20; j < q; j++) { hh = MathMax(hh, h4[j].high); ll = MathMin(ll, h4[j].low); } up = h4[q].close > hh; dn = h4[q].close < ll; }
+            if(q >= 10) { double hh = -DBL_MAX, ll = DBL_MAX; for(int j = q - 10; j < q; j++) { hh = MathMax(hh, h4[j].high); ll = MathMin(ll, h4[j].low); } xl = h4[q].close < ll; xs = h4[q].close > hh; }
+            if(s == 1 && xl) s = 0; else if(s == -1 && xs) s = 0;
+            if(s == 0) s = up ? 1 : (dn ? -1 : 0);
+            if(q > 0 && s != prev) start = q;
+            prev = s;
+         }
+         st = s; age = n4 - 1 - start;
+      }
+      x[16] = side * st; x[17] = age;
+      //--- vol ratio: std of 5-minute log returns, last 288 / last 5760 (pandas std, ddof 1)
+      double cl[]; int n5 = CopyClose(EA_SYMBOL, PERIOD_M5, ti - 300, 5761, cl);
+      if(n5 == 5761)
+      {
+         double s1 = 0, q1 = 0, s2 = 0, q2 = 0;
+         for(int j = 1; j < n5; j++)
+         {
+            double lr = MathLog(cl[j] / cl[j - 1]); s2 += lr; q2 += lr * lr;
+            if(j >= n5 - 288) { s1 += lr; q1 += lr * lr; }
+         }
+         double v1 = MathSqrt(MathMax((q1 - s1 * s1 / 288.0) / 287.0, 0)), v20 = MathSqrt(MathMax((q2 - s2 * s2 / 5760.0) / 5759.0, 0));
+         if(v20 > 0) x[18] = v1 / v20; else nan[18] = true;
+      }
+      else nan[18] = true;
+      //--- hours since / to the research news list (UTC -> server time)
+      long noff = (long)MathRound((double)((long)TimeTradeServer() - (long)TimeGMT()) / 1800.0) * 1800;
+      double since = 720.0, until = 720.0;
+      for(int q = 0; q < ArraySize(MLG_NEWS_UTC); q++)
+      {
+         long ev = MLG_NEWS_UTC[q] + noff;
+         if(ev <= (long)ti) since = MathMin(since, (double)((long)ti - ev) / 3600.0);
+         else { until = MathMin(until, (double)(ev - (long)ti) / 3600.0); break; }
+      }
+      x[19] = since; x[20] = until;
+      x[21] = PastMean(ti, i); x[22] = PastMean(ti, -1);
+      return true;
+   }
+
+   //--- A443: true = trade allowed (gate off, not a gated member, or p >= base)
+   bool MlPass(int i, int side, double dist, datetime bar)
+   {
+      if(!inp_MixMLGate) return true;
+      int mc = MlMember(i); if(mc < 0) return true;
+      datetime ti = bar + PeriodSeconds(m_s[i].tf);
+      double x[]; bool nan[];
+      if(!MlFeatures(i, mc, side, dist, ti, x, nan)) { Logger.Info("MIX", m_s[i].name + " ML inputs not ready: skipped"); return false; }
+      double p = CMlGate::Prob(x, nan), b = CMlGate::Base(mc);
+      bool ok = (p >= b);
+      Logger.Info("MIX", StringFormat("%s ML p=%.3f base=%.3f -> %s", m_s[i].name, p, b, ok ? "take" : "skip"));
+      return ok;
+   }
 
    //--- A450/A461/A463: market order with stop AND target, behind the same sizing, risk-room, order and dry-run checks
    void SendBracket(int i, datetime bar, int side, double stop_px, double tp_px)
@@ -919,6 +1081,7 @@ private:
          int dside = 0; double ddist = 0;
          if(!DonchSignal(b, dside, ddist)) return;
          if(m_s[i].tf != PERIOD_H4 && H4State() != dside) return;             // A420: H1 and M30 breakouts only with the H4 trend
+         if(!MlPass(i, dside, ddist, bar)) return;                             // A443: ML gate (H1/M30 only; H4 is never gated)
          MqlTick dtk; if(!SymbolInfoTick(EA_SYMBOL, dtk)) return;
          double den = (dside == 1) ? dtk.ask : dtk.bid;
          double dst = den - dside * ddist;
@@ -946,6 +1109,7 @@ private:
          if(!Load(m_s[i].tf, false, b)) return;
          int pside = 0; double pdist = 0;
          if(!PullSignal(b, H4State(), pside, pdist)) return;
+         if(!MlPass(i, pside, pdist, bar)) return;                             // A443: ML gate
          SendMarket(i, bar, pside, pdist);
          return;
       }
@@ -1238,6 +1402,7 @@ public:
          m_s[i].last_bar = b;                                     // act on NEW bars only
       }
       m_ready = true;
+      if(inp_MixMLGate) HistRebuild();                            // A443
       Logger.Info("MIX", "Mix engine ready (bar history loaded)");
       return true;
    }
@@ -1390,6 +1555,7 @@ public:
          }
       }
       m_s[i].last_r = (risk > 0) ? pnl / risk : (pnl > 0 ? 1.0 : -1.0);
+      HistPush((datetime)HistoryDealGetInteger(trans.deal, DEAL_TIME), i, m_s[i].last_r);   // A443: track-record inputs
       Logger.Info("MIX", StringFormat("%s closed pnl=%.2f R=%.2f", m_s[i].name, pnl, m_s[i].last_r));
    }
 };

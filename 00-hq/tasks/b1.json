@@ -1272,7 +1272,7 @@
  {
   "world": "b1",
   "priority": "P2",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-09T05:30:00Z",
   "context_chars": 20000,
   "id": "K312",
@@ -1284,7 +1284,8 @@
    "01-botbhai/botbhai/core/onboard.js"
   ],
   "output": "00-hq/knowledge/K312.md",
-  "min_items": 20
+  "min_items": 20,
+  "updated": "2026-12-09T06:56:07Z"
  },
  {
   "world": "b1",
@@ -1359,7 +1360,10 @@
    "01-botbhai/botbhai/web/legal/data-retention.html"
   ],
   "output": "00-hq/knowledge/K316.md",
-  "min_items": 8
+  "min_items": 8,
+  "updated": "2026-12-09T06:59:18Z",
+  "tries": 1,
+  "vigil_notes": "FIX: incomplete, 4 of 8 required items. Write all 8, numbered 1 to 8."
  },
  {
   "world": "b1",

@@ -1,6 +1,6 @@
 {
  "exam": "tg-tet",
- "why": "9 Dec 2026 (A418): Paper I lines now carry Telugu topic text, so a long line is no longer cut into day-size parts; each old part's saved work moves to the whole line. Later on 9 Dec 2026: same for the Paper II Child Development, Telugu, English and Mathematics lines (16 more part ids).",
+ "why": "9 Dec 2026 (A418): Paper I lines now carry Telugu topic text, so a long line is no longer cut into day-size parts; each old part's saved work moves to the whole line. Later on 9 Dec 2026: same for the Paper II Child Development, Telugu, English and Mathematics lines (16 more part ids). 10 Dec 2026: same for the Paper II Science content and pedagogy lines (28 more part ids).",
  "moved": {
   "t854d2e3892": [
    "t57e1cc4d38"
@@ -136,6 +136,90 @@
   ],
   "t076b559c24": [
    "tc7a150e681"
+  ],
+  "te7322fbb50": [
+   "tf61e6308dc"
+  ],
+  "t4819f15c92": [
+   "tf61e6308dc"
+  ],
+  "t4f5ccd5a9f": [
+   "t99fa9c5218"
+  ],
+  "t285c136148": [
+   "t99fa9c5218"
+  ],
+  "t32b1091dcd": [
+   "t99fa9c5218"
+  ],
+  "t2578b00fb9": [
+   "t99fa9c5218"
+  ],
+  "t8c693a5570": [
+   "t884a528337"
+  ],
+  "tc06c187d42": [
+   "t884a528337"
+  ],
+  "tc59a1d57ea": [
+   "t6a7837508a"
+  ],
+  "t003b580d03": [
+   "t6a7837508a"
+  ],
+  "t12f19f2412": [
+   "tedf30d017f"
+  ],
+  "t7593e8f4e6": [
+   "tedf30d017f"
+  ],
+  "t166e3de5dd": [
+   "tedf30d017f"
+  ],
+  "t4798b9e15d": [
+   "teee5e7f5f4"
+  ],
+  "tf365de7c57": [
+   "teee5e7f5f4"
+  ],
+  "t3650c61efe": [
+   "teee5e7f5f4"
+  ],
+  "t1a13e10c15": [
+   "teee5e7f5f4"
+  ],
+  "tc347411412": [
+   "te0037a2ada"
+  ],
+  "tdc0f823dce": [
+   "te0037a2ada"
+  ],
+  "t84d5003297": [
+   "tca47f250cc"
+  ],
+  "t4d5c38cbb5": [
+   "tca47f250cc"
+  ],
+  "tcbf71a73ac": [
+   "te1e8366a87"
+  ],
+  "t7fef548b9c": [
+   "te1e8366a87"
+  ],
+  "tcb18268241": [
+   "tf2c93d64c3"
+  ],
+  "t5a6a6f2518": [
+   "tf2c93d64c3"
+  ],
+  "td3ebb74ead": [
+   "tc14106e3aa"
+  ],
+  "tdf62ca24b3": [
+   "tc14106e3aa"
+  ],
+  "td46bf86562": [
+   "tc14106e3aa"
   ]
  }
 }

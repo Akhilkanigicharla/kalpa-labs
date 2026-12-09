@@ -723,7 +723,7 @@
  },
  {
   "world": "b3",
-  "status": "todo",
+  "status": "done",
   "created": "2026-12-09T15:30:00Z",
   "priority": "P2",
   "owner": "Echo",
@@ -736,13 +736,14 @@
   ],
   "min_items": 30,
   "output": "00-hq/knowledge/K326.md",
-  "updated": "2026-12-09T16:49:23Z",
+  "updated": "2026-12-09T18:48:19Z",
   "tries": 2,
-  "vigil_notes": "FIX:\n- Complete all 35 topic lines up to row 35.\n- Ensure the table is not truncated."
+  "vigil_notes": "FIX:\n- Complete all 35 topic lines up to row 35.\n- Ensure the table is not truncated.",
+  "note": "Superseded 10 Dec: Claude wrote the 35 Science lines directly in A418; see K330 review."
  },
  {
   "world": "b3",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-09T19:45:00Z",
   "priority": "P2",
   "owner": "Echo",
@@ -755,8 +756,9 @@
   "min_items": 10,
   "details": "Read 03-kits/exam-kits/exams/tg-tet.json, key 'topics_te'. Check only the lines of Paper II sections 'Child Development and Pedagogy', 'Language I (Telugu)', 'Language II (English): Content', 'Language II (English): Pedagogy', 'Part IV option (a) Mathematics: Content', 'Part IV option (a) Mathematics: Pedagogy'. You are a Telangana school teacher reading it cold. For each line where the Telugu is wrong, misses a part of the English line, uses a term a Telangana TET student would not know, or changes a number, write one row: | English line (first 60 characters) | problem | better Telugu |. Skip fine lines. End with 'Lines checked: N'. Do not add content that is not in the English line.",
   "output": "00-hq/knowledge/K327.md",
-  "updated": "2026-12-09T16:50:25Z",
-  "tries": 1
+  "updated": "2026-12-09T18:48:19Z",
+  "tries": 1,
+  "note": "Checked 10 Dec by Claude: rows 1-3 claim terms are missing that are already in the Telugu (పరిపక్వత, కార్ల్ రోజర్స్, అంతఃపరిశీలన/సంఘటన రికార్డులు); no change taken."
  },
  {
   "world": "b3",
@@ -789,5 +791,21 @@
   "min_items": 30,
   "details": "Read 03-kits/exam-kits/exams/tg-tet.json. Paper 'Paper II (Classes VI to VIII)': section 'Part IV option (b) Social Studies: Content' topic lines 26 to 50, then all 10 lines of 'Part IV option (b) Social Studies: Pedagogy'. For each write one row: | number | exact English line | natural Telugu from the Telangana state textbooks (same numbers and years) |. Number rows 1 to N.",
   "output": "00-hq/knowledge/K329.md"
+ },
+ {
+  "world": "b3",
+  "status": "todo",
+  "created": "2026-12-09T18:48:19Z",
+  "priority": "P2",
+  "owner": "Echo",
+  "context_chars": 60000,
+  "read": [
+   "03-kits/exam-kits/exams/tg-tet.json"
+  ],
+  "id": "K330",
+  "title": "A418 goldfish review: Telugu topic text for TG TET Paper II Science content + pedagogy lines",
+  "min_items": 10,
+  "details": "Read 03-kits/exam-kits/exams/tg-tet.json, key 'topics_te'. Check only the lines of Paper II sections 'Part IV option (a) Science: Content' and 'Part IV option (a) Science: Pedagogy' (35 lines). Before writing a row, search the Telugu line for the term: only report a term that is really absent. You are a Telangana school teacher reading it cold. For each line where the Telugu is wrong, misses a part of the English line, uses a term a Telangana TET student would not know, or changes a number, write one row: | English line (first 60 characters) | problem | better Telugu |. Skip fine lines. End with 'Lines checked: N'. Do not add content that is not in the English line.",
+  "output": "00-hq/knowledge/K330.md"
  }
 ]

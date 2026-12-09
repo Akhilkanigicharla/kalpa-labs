@@ -89,3 +89,11 @@ def test_paper2_core_sections_have_telugu_topic_text():   # A418, 9 Dec 2026 (la
     te = KIT["topics_te"]
     core = {t for s in KIT["papers"][1]["sections"][:6] for t in s["topics"]}
     assert core <= set(te), sorted(core - set(te))[:3]
+
+
+def test_paper2_science_lines_have_telugu_topic_text():   # A418, 10 Dec 2026: Science content + pedagogy; Social Studies next
+    te = KIT["topics_te"]
+    sci = {t for s in KIT["papers"][1]["sections"] if "Science" in s["name"] for t in s["topics"]}
+    assert len(sci) == 35 and sci <= set(te), sorted(sci - set(te))[:3]
+    assert "ఆర్కిమెడిస్" in te[next(t for t in sci if t.startswith("Natural Resources (Air, Water): Water"))]
+    assert "NCF-2005, SCF-2011" in te[next(t for t in sci if t.startswith("Science Curriculum"))]

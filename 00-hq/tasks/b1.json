@@ -1224,7 +1224,10 @@
    "01-botbhai/botbhai/supabase/schema.sql"
   ],
   "output": "00-hq/knowledge/K309.md",
-  "min_items": 3
+  "min_items": 3,
+  "updated": "2026-12-09T03:06:32Z",
+  "tries": 1,
+  "vigil_notes": "FIX: incomplete, 0 of 3 required items. Write all 3, numbered 1 to 3."
  },
  {
   "world": "b1",
@@ -1301,7 +1304,10 @@
    "01-botbhai/botbhai/web/inbox.html"
   ],
   "output": "00-hq/knowledge/K313.md",
-  "min_items": 25
+  "min_items": 25,
+  "updated": "2026-12-09T03:05:45Z",
+  "tries": 1,
+  "vigil_notes": "FIX: incomplete, 15 of 25 required items. Write all 25, numbered 1 to 25."
  },
  {
   "world": "b1",

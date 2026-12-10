@@ -1,0 +1,299 @@
+{
+ "data_ends": "2026-12-10 21:17:00",
+ "lower_signals": 60,
+ "with_news_inputs": 48,
+ "bots": {
+  "v1.2": {
+   "k100": {
+    "trades": 58,
+    "wins": 24,
+    "losses": 34,
+    "open": 0,
+    "usd": 1052.0,
+    "pct": 1.05,
+    "worst_day": -803.0,
+    "best_day": 989.0,
+    "max_drawdown": -2039.0,
+    "r": 29.13
+   },
+   "k10": {
+    "trades": 21,
+    "wins": 14,
+    "losses": 7,
+    "open": 0,
+    "usd": 357.0,
+    "pct": 3.57,
+    "worst_day": -77.0,
+    "best_day": 98.0,
+    "max_drawdown": -110.0,
+    "r": 8.38
+   },
+   "ml_skipped": 18,
+   "nov_1_29_usd": 1966.0,
+   "nov30_on_usd": -914.0,
+   "by_strategy": {
+    "12h buy": [
+     2,
+     3.0
+    ],
+    "Donchian H4": [
+     3,
+     -813.0
+    ],
+    "Donchian M30 (H4 trend, Asia/London)": [
+     2,
+     -16.0
+    ],
+    "EMT M5": [
+     7,
+     -22.0
+    ],
+    "News drift": [
+     3,
+     640.0
+    ],
+    "Order block strong": [
+     3,
+     -531.0
+    ],
+    "Volume profile H1": [
+     8,
+     621.0
+    ],
+    "Williams breakout": [
+     13,
+     477.0
+    ],
+    "X 15min entry, H4 exit": [
+     6,
+     -351.0
+    ],
+    "X 5min entry, H4 exit": [
+     11,
+     1045.0
+    ]
+   }
+  },
+  "v1.3": {
+   "k100": {
+    "trades": 59,
+    "wins": 24,
+    "losses": 35,
+    "open": 0,
+    "usd": 761.0,
+    "pct": 0.76,
+    "worst_day": -803.0,
+    "best_day": 989.0,
+    "max_drawdown": -2039.0,
+    "r": 28.13
+   },
+   "k10": {
+    "trades": 22,
+    "wins": 14,
+    "losses": 8,
+    "open": 0,
+    "usd": 340.0,
+    "pct": 3.4,
+    "worst_day": -94.0,
+    "best_day": 98.0,
+    "max_drawdown": -127.0,
+    "r": 7.38
+   },
+   "ml_skipped": 18,
+   "nov_1_29_usd": 1966.0,
+   "nov30_on_usd": -1205.0,
+   "by_strategy": {
+    "12h buy": [
+     2,
+     3.0
+    ],
+    "Donchian H4": [
+     3,
+     -813.0
+    ],
+    "Donchian M30 (H4 trend, Asia/London)": [
+     2,
+     -16.0
+    ],
+    "EMT M5": [
+     7,
+     -22.0
+    ],
+    "Friend SMC M15": [
+     1,
+     -291.0
+    ],
+    "News drift": [
+     3,
+     640.0
+    ],
+    "Order block strong": [
+     3,
+     -531.0
+    ],
+    "Volume profile H1": [
+     8,
+     621.0
+    ],
+    "Williams breakout": [
+     13,
+     477.0
+    ],
+    "X 15min entry, H4 exit": [
+     6,
+     -351.0
+    ],
+    "X 5min entry, H4 exit": [
+     11,
+     1045.0
+    ]
+   }
+  },
+  "v1.4": {
+   "k100": {
+    "trades": 57,
+    "wins": 23,
+    "losses": 34,
+    "open": 0,
+    "usd": 981.0,
+    "pct": 0.98,
+    "worst_day": -803.0,
+    "best_day": 989.0,
+    "max_drawdown": -2074.0,
+    "r": 28.24
+   },
+   "k10": {
+    "trades": 21,
+    "wins": 14,
+    "losses": 7,
+    "open": 0,
+    "usd": 357.0,
+    "pct": 3.57,
+    "worst_day": -77.0,
+    "best_day": 98.0,
+    "max_drawdown": -110.0,
+    "r": 8.38
+   },
+   "ml_skipped": 18,
+   "nov_1_29_usd": 1931.0,
+   "nov30_on_usd": -950.0,
+   "by_strategy": {
+    "12h buy": [
+     2,
+     3.0
+    ],
+    "Donchian H4": [
+     3,
+     -813.0
+    ],
+    "Donchian M30 (H4 trend, Asia/London)": [
+     1,
+     -85.0
+    ],
+    "EMT M5": [
+     7,
+     -22.0
+    ],
+    "News drift": [
+     3,
+     640.0
+    ],
+    "Order block strong": [
+     3,
+     -531.0
+    ],
+    "Volume profile H1": [
+     8,
+     621.0
+    ],
+    "Williams breakout": [
+     13,
+     477.0
+    ],
+    "X 15min entry, H4 exit": [
+     6,
+     -351.0
+    ],
+    "X 5min entry, H4 exit": [
+     11,
+     1043.0
+    ]
+   }
+  },
+  "All": {
+   "k100": {
+    "trades": 58,
+    "wins": 23,
+    "losses": 35,
+    "open": 0,
+    "usd": 690.0,
+    "pct": 0.69,
+    "worst_day": -803.0,
+    "best_day": 989.0,
+    "max_drawdown": -2074.0,
+    "r": 27.24
+   },
+   "k10": {
+    "trades": 22,
+    "wins": 14,
+    "losses": 8,
+    "open": 0,
+    "usd": 340.0,
+    "pct": 3.4,
+    "worst_day": -94.0,
+    "best_day": 98.0,
+    "max_drawdown": -127.0,
+    "r": 7.38
+   },
+   "ml_skipped": 18,
+   "nov_1_29_usd": 1931.0,
+   "nov30_on_usd": -1241.0,
+   "by_strategy": {
+    "12h buy": [
+     2,
+     3.0
+    ],
+    "Donchian H4": [
+     3,
+     -813.0
+    ],
+    "Donchian M30 (H4 trend, Asia/London)": [
+     1,
+     -85.0
+    ],
+    "EMT M5": [
+     7,
+     -22.0
+    ],
+    "Friend SMC M15": [
+     1,
+     -291.0
+    ],
+    "News drift": [
+     3,
+     640.0
+    ],
+    "Order block strong": [
+     3,
+     -531.0
+    ],
+    "Volume profile H1": [
+     8,
+     621.0
+    ],
+    "Williams breakout": [
+     13,
+     477.0
+    ],
+    "X 15min entry, H4 exit": [
+     6,
+     -351.0
+    ],
+    "X 5min entry, H4 exit": [
+     11,
+     1043.0
+    ]
+   }
+  }
+ }
+}

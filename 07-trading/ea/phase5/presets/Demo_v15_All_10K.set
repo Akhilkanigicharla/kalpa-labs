@@ -1,0 +1,60 @@
+; Kalpa gold EA - DEMO v1.5 ALL ON (10K): Demo_v13_FTMO2Step_10K.set + the news-tone ML gate (A471). Every idea that is in the EA, switched on (A472, Akhil 11 Dec 2026). The long tests rank this below Demo_v12. DEMO ONLY.
+; Guard rails set to FTMO 1-Step $10K (the A438 pick): firm daily loss 3%, max loss 10% (the EA models it static; FTMO 1-Step trails it on end-of-day balance), no daily profit cap; EA day stop $150. FTMO's Best Day rule is not enforced by the EA.
+; Bot: session brain = Donchian H4 in Asia + London, MSNR fresh_v long H12 (2R) in all sessions, news drift in New York. Backtest 2009-2026 (release v1.0.1 numbers): 1,240 trades, +12.9R a year, worst drop 16.6R.
+; E8 challenge, 186 monthly starts 2010-2025, daily profit cap and 2% open-risk cap modelled: at 0.30% risk 180 passed, 0 failed, 6 idle (median 741 days to pass); at 0.50% risk 183 passed, 0 failed (median 516 days).
+; A438 simulation ($10K, 167 starts 2010-2023, 3 years, fee not counted): FTMO 1-Step 0.30%: 140 passed, 137 withdrew, 13 lost, mean $954. Same brain: The5ers High Stakes 0.30% 0 lost, mean $643; FTMO 2-Step 0.30% 0 lost, mean $544. Nothing paid within 8 weeks.
+; Purpose: demo weeks to compare with the simulator before any firm preset. Never load on a funded or challenge account. Not investment advice.
+; All numbers: 07-trading/reports/release-v1.0.1-numbers.json (one engine, A431). Earlier reports showed other figures for the same bot; README-v1.0.1.md explains each.
+; Money ($10K, 0.30%, 3 years, payout at 4%, fee not counted): 126 of 167 passed, 40 withdrew, 0 lost, mean paid $43. About half the signals are too wide to place even 0.01 lot at 0.30% on $10K.
+inp_Stage=1
+inp_Program=8
+inp_AccountSize=10000
+inp_MinProfitDays=0
+inp_FirmDailyLossPct=5.0
+inp_FirmMaxLossPct=10
+inp_PropDailyStopPct=1.5
+inp_DailyProfitCapPct=0.0
+inp_MetalLeverage=15
+inp_ProfitTarget=11000
+inp_EquityFloor=0
+inp_MixRiskPct=0.30
+inp_RiskPct=0.30
+; Audit 26 Nov 2026: a weekend gap is booked against Monday's 2.5% daily limit, so keep the worst-case gap loss inside the EA's 1.5% daily stop (default 3% > 2.5%).
+inp_WeekendLossBudgetPct=1.5
+; Recheck 27 Nov 2026: E8 breaches on BALANCE as well as equity (help centre, Daily Drawdown). The EA's 1.5% stop watches equity,
+; so a closed loss can pass $250 while open winners hide it. Cap the day's closed loss at $150 (default $300 > E8's $250).
+inp_DailyLossLimit=150
+inp_DryRun=false
+inp_W_FreshLongH1=0.0
+inp_W_QmLongH1=0.0
+inp_W_QmShortH1=0.0
+inp_W_Ema9H2=0.0
+inp_W_FreshLongH2=0.0
+inp_W_FreshShortH2=0.0
+inp_W_QmLongH2=0.0
+inp_W_Ema9H4=0.0
+inp_W_FreshLongH4=0.0
+inp_W_FreshShortH4=0.0
+inp_W_QmLongH4=0.0
+inp_W_QmShortH4=0.0
+inp_W_FreshLongH12=1.0
+; A402: Donchian H4 trend breakout on; brain v3 has no picking filter and uses the 12h strategy's 2R target
+inp_W_DonchH4=1.0
+inp_DonchLastEntryHour=15
+inp_W_NewsDrift=1.0
+inp_W_Williams=1.0
+inp_W_VolumeProfile=1.0
+inp_W_EMT=1.0
+inp_W_OBStrong=1.0
+inp_W_FriendSMC=1.0
+inp_W_DonchH1=0.5
+inp_W_DonchM30=0.35
+inp_W_PullM15=0.25
+inp_W_PullM5=0.125
+inp_MixMLGate=true
+inp_MixLowerOneAtATime=true
+inp_MixTargetR=2.0
+inp_BrainMin=0.0
+inp_MixStreakSizing=false
+inp_MainWeight=0.0
+inp_MixMLNews=true

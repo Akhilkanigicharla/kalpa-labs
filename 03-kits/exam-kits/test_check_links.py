@@ -31,8 +31,16 @@ class Blocked(unittest.TestCase):
               "mocks": [{"url": "https://a.example", "bot_blocked": "2026-11-07"}, {"url": "https://b.example", "bot_blocked": "2026-11-07"}]}}
         rep = C.check([ex], get=lambda u: 403 if "a.example" in u else (404 if "b.example" in u else 200))
         rows = {r["url"]: r for r in rep["y"]}
-        self.assertTrue(rows["https://a.example"]["ok"]); self.assertEqual(rows["https://a.example"]["note"], "bot-blocked, checked by hand 2026-11-07")
+        self.assertTrue(rows["https://a.example"]["ok"]); self.assertEqual(rows["https://a.example"]["note"], "bot-blocked here, last opened OK 2026-11-07")
         self.assertFalse(rows["https://b.example"]["ok"])
+
+
+    def test_official_url_can_carry_a_bot_blocked_mark(self):  # tgpsc.gov.in answers 403 to some GitHub runners, 200 to others
+        ex = {"id": "o", "official_url": "https://www.tgpsc.gov.in", "official_bot_blocked": "2026-12-09",
+              "resources": {"official": [], "mocks": [{"url": "https://c.example"}], "channels": []}}
+        rows = {r["url"]: r for r in C.check([ex], get=lambda u: 403)["o"]}
+        self.assertTrue(rows["https://www.tgpsc.gov.in"]["ok"])
+        self.assertFalse(rows["https://c.example"]["ok"])  # an unmarked 403 still fails
 
 
 class GeoBlocked(unittest.TestCase):

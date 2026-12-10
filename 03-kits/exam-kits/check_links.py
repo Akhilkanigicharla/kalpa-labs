@@ -22,9 +22,12 @@ def links(exam):
 
 
 def blocked_dates(exam):
-    """Links a site hides from robots (403) but a person opened by hand: url -> date checked."""
+    """Links a site refuses to some robots (403) but that opened OK before (by hand or a clean check run): url -> date."""
     res = exam.get("resources") or {}
-    return {o["url"]: o["bot_blocked"] for kind in ("official", "mocks", "channels") for o in res.get(kind, []) if o.get("bot_blocked")}
+    out = {o["url"]: o["bot_blocked"] for kind in ("official", "mocks", "channels") for o in res.get(kind, []) if o.get("bot_blocked")}
+    if exam.get("official_bot_blocked"):  # the kit's main official site can be robot-blocked too (tgpsc.gov.in)
+        out.setdefault(exam["official_url"], exam["official_bot_blocked"])
+    return out
 
 
 def probe_url(kind, url):
@@ -53,7 +56,7 @@ def check(exams, get=fetch):
             code = get(probe_url(kind, url))
             row = {"kind": kind, "url": url, "status": code, "ok": 200 <= code < 400}
             if code == 403 and url in hand:  # robots refused; a real 404/timeout still fails
-                row.update(ok=True, note=f"bot-blocked, checked by hand {hand[url]}")
+                row.update(ok=True, note=f"bot-blocked here, last opened OK {hand[url]}")
             elif code == 0 and url in geo:  # Indian govt site drops foreign (GitHub US) connections; opened from India by hand
                 row.update(ok=True, note=f"geo-blocked abroad, opened from India {geo[url]}")
             rows.append(row)
@@ -71,7 +74,7 @@ def main(argv):
     bad = [(eid, r["url"], r["status"]) for eid, rows in report.items() for r in rows if not r["ok"]]
     total = sum(len(v) for v in report.values())
     warn = [(eid, r["url"], r["note"]) for eid, rows in report.items() for r in rows if r.get("note")]
-    print(f"{total - len(bad)}/{total} links OK across {len(report)} kits ({len(warn)} bot-blocked, checked by hand)")
+    print(f"{total - len(bad)}/{total} links OK across {len(report)} kits ({len(warn)} blocked to this robot, opened OK before)")
     for w in warn:
         print("WARN", *w)
     for b in bad:

@@ -1,0 +1,295 @@
+"""BotBhai add-on offer pages for the Kalpa site (task 10 Dec 2026; research in 01-botbhai/docs/ADDONS.md).
+
+Builds 00-hq/site/botbhai/add-ons/ (hub) + one page per add-on from docs/sales/prices.json, so every rupee
+figure on a page comes from prices.json. An add-on whose "approved" flag is false prints "Ask us for the price"
+instead of its proposed price, so the pages are safe to merge before Akhil says yes.
+
+  python3 01-botbhai/botbhai/tools/addon_pages.py          # write the pages
+  python3 01-botbhai/botbhai/tools/addon_pages.py --check  # exit 1 if the committed pages are out of date
+"""
+import base64, hashlib, html, json, pathlib, sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[3]
+PRICES = ROOT / "01-botbhai/docs/sales/prices.json"
+TOKENS = ROOT / "00-hq/design/tokens.css"
+OUT = ROOT / "00-hq/site/botbhai/add-ons"
+BASE = "https://kalpalabs.dpdns.org"
+HUB = "/botbhai/add-ons/"
+SLUGS = ("starter-pack", "win-back", "annual-plan", "website-glow-up")
+ASK = "Ask us for the price"
+
+
+def rupees(n):
+    """Indian digit grouping: 14990 -> ₹14,990, 149900 -> ₹1,49,900."""
+    s = str(int(n))
+    if len(s) > 3:
+        head, tail = s[:-3], s[-3:]
+        parts = []
+        while len(head) > 2:
+            parts.insert(0, head[-2:]); head = head[:-2]
+        if head: parts.insert(0, head)
+        s = ",".join(parts) + "," + tail
+    return "₹" + s
+
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+
+CSS_PAGE = """
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--f-body);overflow-wrap:anywhere}
+a{color:var(--accent)}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 40px}
+.hero{background:var(--hero);color:var(--hero-fg);padding:24px 0 16px}
+.hero .wrap{padding-bottom:0}
+.hero h1{font:400 30px/1.12 var(--f-display);margin:0 0 8px}
+.hero p{margin:4px 0;color:var(--hero-mute)}
+.hero a{color:var(--hero-fg)}
+.te{font-family:"Anek Telugu",var(--f-body);display:block;font-size:15px;color:var(--hero-mute)}
+.vine{height:10px;background:var(--vine)}
+.crumb{font-size:14px;margin:12px 0 0;min-height:44px;display:flex;align-items:center}
+.crumb a{min-height:44px;display:inline-flex;align-items:center}
+h2{font:400 22px/1.2 var(--f-display);margin:28px 0 8px}
+h3{font-size:17px;margin:0 0 4px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-m);padding:16px;margin:10px 0;box-shadow:var(--shadow)}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.price{font:600 28px/1.1 var(--f-mono);color:var(--l1);margin:6px 0}
+.price.ask{font:700 18px/1.3 var(--f-body)}
+.note{font-size:14px;color:var(--muted)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 16px;border-radius:var(--r-s);background:var(--accent);color:var(--accent-fg);font-weight:700;text-decoration:none;margin-top:10px;text-align:center}
+.btn.alt{background:var(--panel);color:var(--accent);border:1px solid var(--accent)}
+ul.ticks,ol.steps{padding-left:22px}ul.ticks li,ol.steps li{margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border-top:1px solid var(--rule);padding:10px 8px;text-align:left;vertical-align:top}
+th{font-weight:700}
+td.n{font-family:var(--f-mono);white-space:nowrap}
+details{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-s);margin:8px 0}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;padding:8px 14px;font-weight:600}
+details p{margin:0;padding:0 14px 14px}
+footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:12px}
+"""
+
+
+def load():
+    p = json.loads(PRICES.read_text())
+    tiers = {t["id"]: t for t in p["tiers"]}
+    a = p["addons"]
+    return p, tiers, a
+
+
+def offers(p, tiers, a):
+    """The four add-ons. Only built features and today's channels (no BotBhai WhatsApp number exists yet)."""
+    starter = tiers[a["starter_pack"]["tier"]]
+    wb, gl, an = a["win_back"], a["website_glow_up"], a["annual_plan"]
+    pay, get = an["pay_months"], an["get_months"]
+    annual_rows = [(tiers[t]["name"], tiers[t]["monthly"] * get, tiers[t]["monthly"] * pay, tiers[t]["monthly"] * (get - pay))
+                   for t in an["tiers"]]
+    included = " and ".join(tiers[t]["name"] for t in wb["included_in"])
+
+    def price(item, amount, unit):
+        return (rupees(amount), unit) if item.get("approved") else (None, unit)
+
+    return {
+        "starter-pack": dict(
+            name="Starter pack", h1="BotBhai Starter pack",
+            title="BotBhai Starter pack: WhatsApp link, QR poster, Google",
+            desc=f"A one-time {rupees(starter['setup'])} pack for salons, gyms and real estate agents: a WhatsApp chat link, a counter QR poster, quick replies and a Google Business Profile tidy-up.",
+            lead="Make it easy for walk-ins and Google searchers to reach you, in one visit. One payment, no monthly fee.",
+            te="ఒకేసారి చెల్లింపు, నెలవారీ ఫీజు లేదు.",
+            price=price(a["starter_pack"], starter["setup"], "one time, no monthly fee"),
+            card="WhatsApp chat link, QR poster for your counter, quick replies and a Google profile tidy-up.",
+            gets=["A chat link that opens a WhatsApp chat with your own business number, for your Instagram bio, Google profile and visiting card.",
+                  "A print-ready QR poster for your counter (A4 and A5 PDF). Customers scan it and the chat opens with your number.",
+                  "Eight ready-made quick replies for your WhatsApp Business app: prices, timings, location, how to book. In English, Telugu or Hindi.",
+                  "A tidy-up of your Google Business Profile: category, hours, services, description, photos and your WhatsApp link."],
+            needs=["Your WhatsApp Business number, price list and timings.",
+                   "20 minutes with you on your phone, so you stay in charge of your own WhatsApp and Google accounts. We never ask for your password."],
+            steps=["You share your number, prices and timings.",
+                   "We make the link, the poster and the quick replies, and send them to you to check.",
+                   "We sit with you for 20 minutes to add the quick replies and update your Google profile together.",
+                   "Ready within 3 working days of getting your details."],
+            faq=[("Do I need the BotBhai bot for this?", "No. The Starter pack works on its own. If you later want a bot that answers and books for you, the pack's link and poster keep working with it."),
+                 ("Who prints the poster?", "You get the print-ready file. Any local print shop can print it; printing costs are yours."),
+                 ("Will you take over my Google profile?", "No. We make the changes with you on your own phone. You keep full control and we never ask for your password.")]),
+        "win-back": dict(
+            name="Win-back campaign", h1="Win back old customers",
+            title="BotBhai win-back: bring old customers back",
+            desc="A win-back campaign for salons, gyms and real estate agents: we pick past customers who agreed to hear from you and write an offer in their language.",
+            lead="Most businesses have a phone full of customers who stopped coming. One friendly offer brings some of them back.",
+            te="పాత కస్టమర్లను తిరిగి రప్పించండి.",
+            price=price(wb, wb.get("price", 0), "per campaign"),
+            card="One friendly offer message to past customers who agreed to hear from you, with a result count after 7 days.",
+            gets=["A list of past customers who gave you their number and have not visited for 60 days or more. Anyone who asked not to be messaged is left out.",
+                  "One offer message written for your business, in English, Telugu or Hindi, with your offer and how to book.",
+                  "Broadcast lists set up with you in your own WhatsApp Business app, ready for you to send. WhatsApp does not charge for these broadcasts.",
+                  "A short result after 7 days: how many replied and how many booked."],
+            needs=["Your customer list (from your register, phone contacts or billing app) and the offer you want to give.",
+                   "Your OK on the message before anything is sent. You press send yourself."],
+            steps=["You choose the offer, for example 20% off this week.",
+                   "We clean the list and write the message. You check it.",
+                   "We set up the broadcast lists with you; you send on the day you pick.",
+                   "After 7 days we count replies and bookings and share the result."],
+            faq=[("Will customers who never signed up get the message?", "No. We only use customers who gave you their number, and WhatsApp itself only delivers broadcasts to people who saved your number. Every message tells people how to stop getting offers."),
+                 ("How many people can it reach?", "WhatsApp allows up to 256 people in each broadcast list, and you can make several lists. WhatsApp may also limit how many broadcasts some accounts send in a month, so we plan the lists around that."),
+                 ("I'm on a BotBhai plan. Do I pay extra?", f"No. Opt-in win-back offers are already part of the {included} plans.")]),
+        "annual-plan": dict(
+            name="Annual plan", h1="BotBhai annual plan: pay 10 months, get 12",
+            title="BotBhai annual plan: pay for 10 months, get 12",
+            desc=f"Pay for a BotBhai plan once a year and get {get - pay} months free. Yearly prices for Lite, Standard and Pro, after your free 14-day pilot.",
+            lead=f"Prefer one payment a year? Pay for {pay} months and get {get}. No reminders, no monthly bills.",
+            te=f"{pay} నెలలు చెల్లించండి, {get} నెలలు వాడండి.",
+            price=(f"{get - pay} months free", "on any monthly plan, paid yearly") if an.get("approved") else (None, "paid yearly"),
+            card=f"Pay for {pay} months, use BotBhai for {get}. For Lite, Standard and Pro.",
+            table=annual_rows,
+            gets=["The same plan and features as paying monthly.",
+                  "One payment a year instead of twelve.",
+                  "The one-time setup fee stays the same, split 50% on signing and 50% at go-live."],
+            needs=["Your free 14-day pilot first. You choose a yearly plan only after you have seen BotBhai work for your business."],
+            steps=["Try BotBhai free for 14 days.", "Pick Lite, Standard or Pro.", "Choose yearly billing and pay once for the year."],
+            faq=[("Can I start on monthly and switch to yearly later?", "Yes. Tell us before your next monthly bill and we start the yearly plan from then."),
+                 ("Is there a lock-in on monthly plans?", "No. Monthly plans have no lock-in. The yearly plan is simply a way to pay less if you already know you want BotBhai all year.")]),
+        "website-glow-up": dict(
+            name="Website glow-up", h1="Website glow-up for your business",
+            title="Website glow-up: your old site, rebuilt fast for phones",
+            desc="We rebuild your business's old website into one fast page that looks good on phones, using only your own text, photos and logo. See a before and after first.",
+            lead="Most customers open your website on a phone. We rebuild your old site into one fast, clean page from your own text and photos.",
+            te="మీ పాత వెబ్‌సైట్‌ను ఫోన్‌లో బాగా కనిపించేలా మళ్లీ తయారు చేస్తాం.",
+            price=price(gl, gl.get("price", 0), "one time, per website"),
+            card="Your old website rebuilt into one fast page for phones, with a before and after first.",
+            gets=["One fast page built from your own text, photos and logo, in the Kalpa design, light and dark.",
+                  "A before and after at phone, tablet and computer sizes, so you see the change before you decide.",
+                  "Google basics done: page title, description, your business details for Google, and a share picture.",
+                  "Hidden location and camera details removed from every photo before it goes on the page.",
+                  "The finished files, and help putting them on your own website address."],
+            needs=["A short signed permission that the text, photos and logo are yours to use.",
+                   "Your current website address, and any new photos or text you want on the page."],
+            steps=["You sign the permission and send your text, photos and logo.",
+                   "We build the new page and show you the before and after.",
+                   "You ask for changes, then we help put it live on your own address.",
+                   "Before and after ready within 5 working days of getting your files."],
+            faq=[("Will you copy another business's website?", "Never. We use only what you own and send us, and the page is built from scratch."),
+                 ("Can I stop halfway?", "Yes. You can withdraw your permission any time; we stop work and delete your files within 30 days."),
+                 ("Does it include a booking bot?", "Not on its own. If you also take a BotBhai plan, the bot's chat can sit on the new page.")]),
+    }
+
+
+def style_hash(style):
+    return "'sha256-" + base64.b64encode(hashlib.sha256(style.encode("utf-8")).digest()).decode() + "'"
+
+
+def page(path, title, desc, h1, te, lead, body, ld):
+    style = TOKENS.read_text().strip() + "\n" + CSS_PAGE
+    url = BASE + path
+    csp = (f"default-src 'none'; style-src {style_hash(style)}; img-src 'self'; connect-src 'self'; "
+           "base-uri 'none'; form-action 'none'; object-src 'none'")
+    return f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)}</title><meta name="description" content="{esc(desc)}">
+<meta http-equiv="Content-Security-Policy" content="{csp}"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark"><link rel="canonical" href="{url}">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}/og.png"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<style>
+{style}</style></head><body>
+<header class="hero"><div class="wrap"><h1>{esc(h1)}</h1>
+<p>{esc(lead)}</p><span class="te" lang="te">{esc(te)}</span></div></header><div class="vine" aria-hidden="true"></div>
+<main class="wrap">
+{body}
+</main>
+<footer class="wrap"><p class="note">Kalpa Labs, Hyderabad · Udyam UDYAM-TS-02-0382711. BotBhai is for salons, gyms and real estate agents.
+We use your number only to reply to your request: <a href="/privacy">privacy notice</a>.</p></footer>
+</body></html>
+"""
+
+
+def price_block(o):
+    amount, unit = o["price"]
+    if amount is None:
+        return f'<p class="price ask">{ASK}</p><p class="note">{esc(unit.capitalize())}. Akhil replies on WhatsApp with the price.</p>'
+    return f'<p class="price">{esc(amount)}</p><p class="note">{esc(unit.capitalize())}.</p>'
+
+
+def cta(slug, o):
+    return f'<a class="btn" href="/?addon={slug}#signup">Ask about the {esc(o["name"])}</a>'
+
+
+def org():
+    return {"@type": "Organization", "name": "Kalpa Labs", "url": BASE + "/", "logo": BASE + "/og.png"}
+
+
+def offer_page(slug, o):
+    path = f"{HUB}{slug}/"
+    lis = lambda xs: "".join(f"<li>{esc(x)}</li>" for x in xs)
+    table = ""
+    if o.get("table"):
+        rows = "".join(f'<tr><td>{esc(n)}</td><td class="n">{rupees(full)}</td><td class="n">{rupees(paid)}</td><td class="n">{rupees(save)}</td></tr>'
+                       for n, full, paid, save in o["table"])
+        table = ('<h2>Yearly prices</h2><div class="card"><table><thead><tr><th scope="col">Plan</th><th scope="col">12 months monthly</th>'
+                 f'<th scope="col">Yearly</th><th scope="col">You save</th></tr></thead><tbody>{rows}</tbody></table>'
+                 '<p class="note">Setup fee is separate and paid once.</p></div>') if o["price"][0] else ""
+    faq = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in o["faq"])
+    body = (f'<p class="crumb"><a href="{HUB}">All BotBhai add-ons</a></p>'
+            f'<div class="card">{price_block(o)}{cta(slug, o)}</div>{table}'
+            f'<h2>What you get</h2><ul class="ticks">{lis(o["gets"])}</ul>'
+            f'<h2>What we need from you</h2><ul class="ticks">{lis(o["needs"])}</ul>'
+            f'<h2>How it works</h2><ol class="steps">{lis(o["steps"])}</ol>'
+            f'<h2>Questions</h2>{faq}'
+            f'<div class="card"><h3>Want this for your business?</h3><p class="note">Leave your name and WhatsApp number. Akhil replies personally.</p>{cta(slug, o)}'
+            f'<a class="btn alt" href="/">See what BotBhai does</a></div>')
+    svc = {"@type": "Service", "name": o["name"], "description": o["desc"], "provider": org(), "areaServed": "Hyderabad, India",
+           "url": BASE + path}
+    amount = o["price"][0]
+    if amount and amount.startswith("₹"):
+        svc["offers"] = {"@type": "Offer", "price": amount[1:].replace(",", ""), "priceCurrency": "INR"}
+    crumbs = {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "BotBhai add-ons", "item": BASE + HUB},
+        {"@type": "ListItem", "position": 2, "name": o["name"], "item": BASE + path}]}
+    ld = {"@context": "https://schema.org", "@graph": [svc, crumbs]}
+    return page(path, o["title"], o["desc"], o["h1"], o["te"], o["lead"], body, ld)
+
+
+def hub_page(os_):
+    cards = "".join(f'<div class="card"><h3>{esc(o["name"])}</h3><p>{esc(o["card"])}</p>{price_block(o)}'
+                    f'<a class="btn alt" href="{HUB}{s}/">See the {esc(o["name"])}</a></div>' for s, o in os_.items())
+    body = ('<p class="crumb"><a href="/">Kalpa Labs home</a></p>'
+            '<p>BotBhai answers your customers, books slots and sends reminders. These add-ons help on their own or next to a BotBhai plan. '
+            'Every business starts with a free 14-day pilot, and nothing is billed before you say yes.</p>'
+            f'<h2>Add-ons</h2><div class="grid">{cards}</div>'
+            '<div class="card"><h3>Not sure which one?</h3><p class="note">Tell us about your business. Akhil replies personally on WhatsApp.</p>'
+            '<a class="btn" href="/#signup">Ask Akhil</a></div>')
+    ld = {"@context": "https://schema.org", "@graph": [org(), {"@type": "ItemList", "itemListElement": [
+        {"@type": "ListItem", "position": i, "url": f"{BASE}{HUB}{s}/", "name": o["name"]} for i, (s, o) in enumerate(os_.items(), 1)]}]}
+    return page(HUB, "BotBhai add-ons for salons, gyms and agents",
+                "One-time and yearly add-ons for BotBhai: Starter pack, win-back campaigns, annual plan and a website glow-up for salons, gyms and real estate agents.",
+                "BotBhai add-ons", "BotBhai తో పాటు అదనపు సేవలు.",
+                "Small, one-time extras that bring customers to your counter and back again.", body, ld)
+
+
+def build():
+    p, tiers, a = load()
+    os_ = offers(p, tiers, a)
+    assert tuple(os_) == SLUGS
+    files = {OUT / "index.html": hub_page(os_)}
+    for s, o in os_.items():
+        files[OUT / s / "index.html"] = offer_page(s, o)
+    return files
+
+
+def main(argv):
+    files = build()
+    if "--check" in argv:
+        stale = [str(f.relative_to(ROOT)) for f, t in files.items() if not f.exists() or f.read_text() != t]
+        if stale:
+            print("out of date (run addon_pages.py):", ", ".join(stale)); return 1
+        print(f"  ✓ {len(files)} add-on pages match prices.json"); return 0
+    for f, t in files.items():
+        f.parent.mkdir(parents=True, exist_ok=True); f.write_text(t)
+    print(f"wrote {len(files)} pages under {OUT.relative_to(ROOT)}"); return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

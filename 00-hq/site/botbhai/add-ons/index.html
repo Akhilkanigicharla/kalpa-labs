@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BotBhai add-ons for salons, gyms and agents</title><meta name="description" content="One-time and yearly add-ons for BotBhai: Starter pack, win-back campaigns, annual plan and a website glow-up for salons, gyms and real estate agents.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-F+PFqzZ0D3S/MgK49KyrnivqyCUtv77Z/QmvfNtDsfc='; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark"><link rel="canonical" href="https://kalpalabs.dpdns.org/botbhai/add-ons/">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="BotBhai add-ons for salons, gyms and agents"><meta property="og:description" content="One-time and yearly add-ons for BotBhai: Starter pack, win-back campaigns, annual plan and a website glow-up for salons, gyms and real estate agents.">
+<meta property="og:url" content="https://kalpalabs.dpdns.org/botbhai/add-ons/"><meta property="og:image" content="https://kalpalabs.dpdns.org/og.png"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "Kalpa Labs", "url": "https://kalpalabs.dpdns.org/", "logo": "https://kalpalabs.dpdns.org/og.png"}, {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://kalpalabs.dpdns.org/botbhai/add-ons/starter-pack/", "name": "Starter pack"}, {"@type": "ListItem", "position": 2, "url": "https://kalpalabs.dpdns.org/botbhai/add-ons/win-back/", "name": "Win-back campaign"}, {"@type": "ListItem", "position": 3, "url": "https://kalpalabs.dpdns.org/botbhai/add-ons/annual-plan/", "name": "Annual plan"}, {"@type": "ListItem", "position": 4, "url": "https://kalpalabs.dpdns.org/botbhai/add-ons/website-glow-up/", "name": "Website glow-up"}]}]}</script>
+<style>
+/* Kalpa design tokens (Kalpavruksha: the wish-fulfilling tree; leaf green, bark brown, fruit gold). Import in every product UI. Fonts: Rozha One (display), Anek Latin + Anek Telugu (body), JetBrains Mono (data). All OFL, Google Fonts. */
+:root{
+  --bg:#F2EEE3; --panel:#FCFAF4; --fg:#1E2A1F; --muted:#5A6152; --rule:#DCD5C3; --soft:#E9E3D3;
+  --accent:#2F6A3A; --accent-fg:#FFFFFF; --madder:#8A4A28; --gold:#C38E12; --flame:#B35E26;
+  --ok:#2C7A43; --warn:#A06400; --bad:#B13A2D;
+  --hero:#1D3A25; --hero-fg:#F4EEDC; --hero-mute:#BFCDAE;
+  --leaf:#5E9E4C; --bark:#6B4226;
+  --l0:#66655A; --l1:#8A4A28; --l2:#2F6F78; --l3:#3B7A3A; --l4:#7A3F5E; --l5:#9C700E; --l6:#A8324F; --l7:#4A5590;
+  --f-display:"Rozha One","Noto Serif",Georgia,serif;
+  --f-body:"Anek Latin","Anek Telugu",ui-sans-serif,system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r-s:8px; --r-m:12px; --r-l:18px;
+  /* Kalpavruksha vine band (replaces the old Kalamkari temple teeth): gold fruit between leaves */
+  --vine:radial-gradient(circle at 7px 5px,var(--gold) 2.2px,transparent 2.6px) 0 0/14px 10px,radial-gradient(ellipse 3.2px 2px at 3.5px 5px,var(--leaf) 90%,transparent) 0 0/7px 10px;
+  --shadow:0 1px 0 color-mix(in srgb,var(--fg) 6%,transparent),0 10px 24px -18px color-mix(in srgb,var(--accent) 55%,transparent);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1912; --panel:#16231A; --fg:#ECE7D8; --muted:#A8B39B; --rule:#2A3A2D; --soft:#1D2C21;
+  --accent:#8FCB8C; --accent-fg:#0F1912; --madder:#D98B5F; --gold:#E8B64A; --flame:#E5925A;
+  --ok:#6FD08F; --warn:#E8B64A; --bad:#F07A6B;
+  --hero:#17301F; --hero-fg:#F4EEDC; --hero-mute:#BFCDAE;
+  --leaf:#8FCB8C; --bark:#C08A5E;
+  --l0:#B4B3A4; --l1:#D98B5F; --l2:#6FC2CB; --l3:#6FD08F; --l4:#D59AB9; --l5:#E8B64A; --l6:#FF7F9E; --l7:#9DA8E6;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1912; --panel:#16231A; --fg:#ECE7D8; --muted:#A8B39B; --rule:#2A3A2D; --soft:#1D2C21;
+  --accent:#8FCB8C; --accent-fg:#0F1912; --madder:#D98B5F; --gold:#E8B64A; --flame:#E5925A;
+  --ok:#6FD08F; --warn:#E8B64A; --bad:#F07A6B;
+  --hero:#17301F; --hero-fg:#F4EEDC; --hero-mute:#BFCDAE;
+  --leaf:#8FCB8C; --bark:#C08A5E;
+  --l0:#B4B3A4; --l1:#D98B5F; --l2:#6FC2CB; --l3:#6FD08F; --l4:#D59AB9; --l5:#E8B64A; --l6:#FF7F9E; --l7:#9DA8E6;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--f-body);overflow-wrap:anywhere}
+a{color:var(--accent)}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 40px}
+.hero{background:var(--hero);color:var(--hero-fg);padding:24px 0 16px}
+.hero .wrap{padding-bottom:0}
+.hero h1{font:400 30px/1.12 var(--f-display);margin:0 0 8px}
+.hero p{margin:4px 0;color:var(--hero-mute)}
+.hero a{color:var(--hero-fg)}
+.te{font-family:"Anek Telugu",var(--f-body);display:block;font-size:15px;color:var(--hero-mute)}
+.vine{height:10px;background:var(--vine)}
+.crumb{font-size:14px;margin:12px 0 0;min-height:44px;display:flex;align-items:center}
+.crumb a{min-height:44px;display:inline-flex;align-items:center}
+h2{font:400 22px/1.2 var(--f-display);margin:28px 0 8px}
+h3{font-size:17px;margin:0 0 4px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-m);padding:16px;margin:10px 0;box-shadow:var(--shadow)}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.price{font:600 28px/1.1 var(--f-mono);color:var(--l1);margin:6px 0}
+.price.ask{font:700 18px/1.3 var(--f-body)}
+.note{font-size:14px;color:var(--muted)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 16px;border-radius:var(--r-s);background:var(--accent);color:var(--accent-fg);font-weight:700;text-decoration:none;margin-top:10px;text-align:center}
+.btn.alt{background:var(--panel);color:var(--accent);border:1px solid var(--accent)}
+ul.ticks,ol.steps{padding-left:22px}ul.ticks li,ol.steps li{margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border-top:1px solid var(--rule);padding:10px 8px;text-align:left;vertical-align:top}
+th{font-weight:700}
+td.n{font-family:var(--f-mono);white-space:nowrap}
+details{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-s);margin:8px 0}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;padding:8px 14px;font-weight:600}
+details p{margin:0;padding:0 14px 14px}
+footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:12px}
+</style></head><body>
+<header class="hero"><div class="wrap"><h1>BotBhai add-ons</h1>
+<p>Small, one-time extras that bring customers to your counter and back again.</p><span class="te" lang="te">BotBhai తో పాటు అదనపు సేవలు.</span></div></header><div class="vine" aria-hidden="true"></div>
+<main class="wrap">
+<p class="crumb"><a href="/">Kalpa Labs home</a></p><p>BotBhai answers your customers, books slots and sends reminders. These add-ons help on their own or next to a BotBhai plan. Every business starts with a free 14-day pilot, and nothing is billed before you say yes.</p><h2>Add-ons</h2><div class="grid"><div class="card"><h3>Starter pack</h3><p>WhatsApp chat link, QR poster for your counter, quick replies and a Google profile tidy-up.</p><p class="price">₹999</p><p class="note">One time, no monthly fee.</p><a class="btn alt" href="/botbhai/add-ons/starter-pack/">See the Starter pack</a></div><div class="card"><h3>Win-back campaign</h3><p>One friendly offer message to past customers who agreed to hear from you, with a result count after 7 days.</p><p class="price ask">Ask us for the price</p><p class="note">Per campaign. Akhil replies on WhatsApp with the price.</p><a class="btn alt" href="/botbhai/add-ons/win-back/">See the Win-back campaign</a></div><div class="card"><h3>Annual plan</h3><p>Pay for 10 months, use BotBhai for 12. For Lite, Standard and Pro.</p><p class="price">2 months free</p><p class="note">On any monthly plan, paid yearly.</p><a class="btn alt" href="/botbhai/add-ons/annual-plan/">See the Annual plan</a></div><div class="card"><h3>Website glow-up</h3><p>Your old website rebuilt into one fast page for phones, with a before and after first.</p><p class="price ask">Ask us for the price</p><p class="note">One time, per website. Akhil replies on WhatsApp with the price.</p><a class="btn alt" href="/botbhai/add-ons/website-glow-up/">See the Website glow-up</a></div></div><div class="card"><h3>Not sure which one?</h3><p class="note">Tell us about your business. Akhil replies personally on WhatsApp.</p><a class="btn" href="/#signup">Ask Akhil</a></div>
+</main>
+<footer class="wrap"><p class="note">Kalpa Labs, Hyderabad · Udyam UDYAM-TS-02-0382711. BotBhai is for salons, gyms and real estate agents.
+We use your number only to reply to your request: <a href="/privacy">privacy notice</a>.</p></footer>
+</body></html>

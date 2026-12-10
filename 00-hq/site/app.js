@@ -87,7 +87,7 @@ const P=[
  {id:'botbhai',c:'--l1',name:'BotBhai',st:['Free 14-day pilot','ఉచిత 14 రోజుల పైలట్'],stc:'--ok',
   for:['For salons, gyms and coaching centres','సెలూన్లు, జిమ్‌లు, కోచింగ్ సెంటర్ల కోసం'],
   pts:[['Website + Telegram chat in 5 languages, WhatsApp next','5 భాషల్లో వెబ్‌సైట్ + టెలిగ్రామ్ చాట్, తర్వాత WhatsApp'],['Bookings, 24 h and 2 h reminders','బుకింగ్స్, 24 గం, 2 గం రిమైండర్లు'],['Owner alerts and a one-tap shared inbox','యజమాని అలర్ట్స్, ఒక ట్యాప్ షేర్డ్ ఇన్‌బాక్స్']],
-  price:['Free pilot, then ₹1,499/mo','ఉచిత పైలట్, తర్వాత ₹1,499/నెల'],cta:'#founding',art:'chat'},
+  price:['Free pilot, then ₹1,499/mo','ఉచిత పైలట్, తర్వాత ₹1,499/నెల'],cta:'#founding',more:'/botbhai/add-ons/',art:'chat'},
  {id:'kits',c:'--l3',name:'Exam & Money Kits',st:['Coming soon','త్వరలో'],stc:'--l0',
   for:['For GATE aspirants and salaried savers','GATE అభ్యర్థులు, జీతం పొందేవారి కోసం'],
   pts:[['GATE 2027 120-day tracker in Google Sheets','Google Sheetsలో GATE 2027 120 రోజుల ట్రాకర్'],['Tax regime + SIP goal planner FY 2026-27','పన్ను విధానం + SIP లక్ష్య ప్లానర్ 2026-27'],['GATE Study Coach skill pack for Claude','Claude కోసం GATE స్టడీ కోచ్ స్కిల్ ప్యాక్']],
@@ -119,10 +119,11 @@ let cur='botbhai';
 function renderProducts(){const L=lang==='te'?1:0; const tabs=document.getElementById('ptabs'), v=document.getElementById('pview');
  tabs.replaceChildren(...P.map(p=>{const b=document.createElement('button');b.type='button';b.role='tab';b.setAttribute('aria-selected',String(p.id===cur));b.style.setProperty('--c','var('+p.c+')');b.append(document.createElement('i'),document.createTextNode(p.name));b.addEventListener('click',()=>{cur=p.id;renderProducts();});return b;}));
  const p=P.find(x=>x.id===cur); v.style.setProperty('--c','var('+p.c+')');
- v.innerHTML='<div class="txt"><span class="pill" style="--pc:var('+p.stc+')"><i></i><span class="st"></span></span><h3></h3><p class="for"></p><ul>'+p.pts.map(()=>'<li>'+CHK+'<span></span></li>').join('')+'</ul><div class="price"></div><a class="btn btn-acc" style="width:max-content"></a></div><div class="art">'+ART[p.art]+'</div>';
+ v.innerHTML='<div class="txt"><span class="pill" style="--pc:var('+p.stc+')"><i></i><span class="st"></span></span><h3></h3><p class="for"></p><ul>'+p.pts.map(()=>'<li>'+CHK+'<span></span></li>').join('')+'</ul><div class="price"></div><a class="btn btn-acc" style="width:max-content"></a>'+(p.more?'<a class="btn more" style="width:max-content"></a>':'')+'</div><div class="art">'+ART[p.art]+'</div>';
  v.querySelector('.st').textContent=p.st[L]; v.querySelector('h3').textContent=p.name; v.querySelector('.for').textContent=p.for[L];
  v.querySelectorAll('li span').forEach((s,i)=>s.textContent=p.pts[i][L]); v.querySelector('.price').textContent=p.price[L];
- const a=v.querySelector('a'); a.href=p.cta; const ext=/^https:/.test(p.cta); if(ext){a.target='_blank';a.rel='noopener';} a.textContent=ext?(L?'Chromeకు జోడించండి':'Add to Chrome'):(L?'ఆసక్తి ఉంది':'I\'m interested'); a.addEventListener('click',()=>{const sel=document.getElementById('interest'); sel.value=p.id==='botbhai'?'salon':p.id==='kits'?'kits':'other';});}
+ const a=v.querySelector('a'); a.href=p.cta; const ext=/^https:/.test(p.cta); if(ext){a.target='_blank';a.rel='noopener';} a.textContent=ext?(L?'Chromeకు జోడించండి':'Add to Chrome'):(L?'ఆసక్తి ఉంది':'I\'m interested'); a.addEventListener('click',()=>{const sel=document.getElementById('interest'); sel.value=p.id==='botbhai'?'salon':p.id==='kits'?'kits':'other';});
+ if(p.more){const m=v.querySelector('a.more');m.href=p.more;m.textContent=L?'యాడ్-ఆన్స్ చూడండి':'See add-ons';}}
 
 /* ---------- live AI chat (Netlify function netlify/functions/chat.mjs, A145; was n8n until the trial ended) ---------- */
 const CHAT_URL='/api/chat'; const HIST=[];
@@ -175,6 +176,10 @@ function resetChat(){renderChips(); askin.placeholder=lang==='te'?'ఏ భాష
 /* ---------- form (UX-PATTERNS 6 autosave, 8 throttle, 9 smart validation, 20 graceful errors) ---------- */
 document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('interest').value=a.dataset.pick;saveDraft();}));
 const form=document.querySelector('form.signup'), msg=document.getElementById('formmsg'), retry=document.getElementById('formretry');
+/* ?addon=<slug> from the BotBhai add-on pages (01-botbhai/botbhai/tools/addon_pages.py): pre-pick BotBhai and note which add-on */
+{const ADDON={'starter-pack':'Starter pack','win-back':'Win-back campaign','annual-plan':'Annual plan','website-glow-up':'Website glow-up'};
+ const ad=new URLSearchParams(location.search).get('addon');
+ if(Object.hasOwn(ADDON,ad||'')){document.getElementById('interest').value='salon';form.querySelector('input[name=notes]').value='Add-on: '+ADDON[ad];}}
 const fBtn=form.querySelector('button[type=submit]'), DRAFT='kalpa_pilot_draft';
 const FM={en:{name:'Please write your name.',phone:'Please enter a 10-digit Indian mobile number, like 98765 43210.',consent:'Please tick the box so we may reply on WhatsApp.',
   sending:'Sending…',send:'Send',ok:'Thank you! Akhil will reply on WhatsApp soon.',offline:'You are offline. Your details are saved here; tap Send when you are back online.',

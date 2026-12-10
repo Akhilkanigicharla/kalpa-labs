@@ -1124,8 +1124,8 @@
   "owner": "Echo",
   "status": "todo",
   "created": "2026-12-10T16:30:00Z",
-  "updated": "2026-12-10T16:30:00Z",
-  "tries": 0,
+  "updated": "2026-12-10T16:48:38Z",
+  "tries": 1,
   "id": "K346",
   "context_chars": 40000,
   "min_items": 18,
@@ -1134,7 +1134,8 @@
   ],
   "output": "00-hq/knowledge/K346.md",
   "title": "A418 goldfish review: TG TET memory notes for Paper II Social Studies Content lines 17-34 (Political systems and governance)",
-  "details": "The text you get is a slice of 03-kits/exam-kits/memory/tg-tet.json holding 18 notes (fields 'topic', 'en', 'te') for TG TET Paper II 'Social Studies: Content' lines on history, civics and governance. You are a B.Ed social-studies lecturer reading it cold. A row may say 'fine' only if you quote, in the 'quoted words' column, one exact sentence (10+ words) copied from that note's 'en' field. Otherwise quote the exact wrong words, say what is wrong, and give the correct version with an NCERT / TS SCERT Class VI-X textbook or government source. Check every number and date (Balwant Rai Mehta 1957, 73rd Amendment 1992 in force 24 April 1993, PESA 1996, Mahajanapadas c. 600 BCE, Chandragupta c. 321 BCE, Kalinga c. 261 BCE, Saka era 78 CE, Gupta 320 CE, Ramappa UNESCO 2021, Tughlaqs 1323, Vijayanagara 1336, Krishnadevaraya 1509-1529, Tallikota 1565, Golconda 1518, Charminar 1591, Golconda taken 1687, Panipat 1526, Asaf Jah 1724, Plassey 1757, subsidiary alliance 1798, Permanent Settlement 1793, armed struggle 1946-1951, INC 1885, Muslim League 1906, Lahore 1940, Hyderabad State Congress 1938, Operation Polo 13-17 September 1948, Lok Sabha 543, Assembly 119, Council 40, Article 324, 61st Amendment 1988, WALTA 2002, 9 Dec 1946, 26 Nov 1949, 26 Jan 1950, 42nd Amendment 1976, Article 14, Gutenberg c. 1450, Luther 1517, Copernicus 1543, Newton 1687, 1688/1689/1776/1789/1861/1871, Myanmar 2015/2021, Gaddafi 1969-2011, Britain c. 1750, Watt 1769, Manifesto 1848, women's vote 1918/1928, Columbus 1492, Berlin 1884-85, WWI 1914-1918, Versailles 1919, League 1920, 1929, Mussolini 1922, Hitler 1933, WWII 1939-1945, 6 million, 1911, Long March 1934-35, PRC 1 October 1949, Dien Bien Phu 1954, Vietnam united 1976, Nigeria 1 October 1960, Biafra 1967-1970, UN 24 October 1945 51/193, NAM Belgrade 1961, Israel 1948, USSR 26 December 1991 15 countries, elections 1951-52, Andhra State 1953, SRA 1956, Panchsheel 1954, 1962, 1971, Emergency 25 June 1975 to March 1977, Mandal 1979 / 27% / 1990, 1991, Gentlemen's Agreement 20 February 1956, AP 1 November 1956, 1969, TRS 27 April 2001, KCR fast 29 November 2009, Sakala Janula Samme 2011, Telangana 2 June 2014 29th state, Bhopal 1984, DM Act 2005, 112, licence 18 / 16 for gearless up to 50 cc, MV Act 1988). Check that each 'te' says the same as its 'en' in standard Telangana Telugu-medium terms. Write 'unsure' instead of guessing. Table: | n | topic (first 60 characters) | quoted words | problem | correct version and source |."
+  "details": "The text you get is a slice of 03-kits/exam-kits/memory/tg-tet.json holding 18 notes (fields 'topic', 'en', 'te') for TG TET Paper II 'Social Studies: Content' lines on history, civics and governance. You are a B.Ed social-studies lecturer reading it cold. A row may say 'fine' only if you quote, in the 'quoted words' column, one exact sentence (10+ words) copied from that note's 'en' field. Otherwise quote the exact wrong words, say what is wrong, and give the correct version with an NCERT / TS SCERT Class VI-X textbook or government source. Check every number and date (Balwant Rai Mehta 1957, 73rd Amendment 1992 in force 24 April 1993, PESA 1996, Mahajanapadas c. 600 BCE, Chandragupta c. 321 BCE, Kalinga c. 261 BCE, Saka era 78 CE, Gupta 320 CE, Ramappa UNESCO 2021, Tughlaqs 1323, Vijayanagara 1336, Krishnadevaraya 1509-1529, Tallikota 1565, Golconda 1518, Charminar 1591, Golconda taken 1687, Panipat 1526, Asaf Jah 1724, Plassey 1757, subsidiary alliance 1798, Permanent Settlement 1793, armed struggle 1946-1951, INC 1885, Muslim League 1906, Lahore 1940, Hyderabad State Congress 1938, Operation Polo 13-17 September 1948, Lok Sabha 543, Assembly 119, Council 40, Article 324, 61st Amendment 1988, WALTA 2002, 9 Dec 1946, 26 Nov 1949, 26 Jan 1950, 42nd Amendment 1976, Article 14, Gutenberg c. 1450, Luther 1517, Copernicus 1543, Newton 1687, 1688/1689/1776/1789/1861/1871, Myanmar 2015/2021, Gaddafi 1969-2011, Britain c. 1750, Watt 1769, Manifesto 1848, women's vote 1918/1928, Columbus 1492, Berlin 1884-85, WWI 1914-1918, Versailles 1919, League 1920, 1929, Mussolini 1922, Hitler 1933, WWII 1939-1945, 6 million, 1911, Long March 1934-35, PRC 1 October 1949, Dien Bien Phu 1954, Vietnam united 1976, Nigeria 1 October 1960, Biafra 1967-1970, UN 24 October 1945 51/193, NAM Belgrade 1961, Israel 1948, USSR 26 December 1991 15 countries, elections 1951-52, Andhra State 1953, SRA 1956, Panchsheel 1954, 1962, 1971, Emergency 25 June 1975 to March 1977, Mandal 1979 / 27% / 1990, 1991, Gentlemen's Agreement 20 February 1956, AP 1 November 1956, 1969, TRS 27 April 2001, KCR fast 29 November 2009, Sakala Janula Samme 2011, Telangana 2 June 2014 29th state, Bhopal 1984, DM Act 2005, 112, licence 18 / 16 for gearless up to 50 cc, MV Act 1988). Check that each 'te' says the same as its 'en' in standard Telangana Telugu-medium terms. Write 'unsure' instead of guessing. Table: | n | topic (first 60 characters) | quoted words | problem | correct version and source |.",
+  "vigil_notes": "FIX: incomplete, 5 of 18 required items. Write all 18, numbered 1 to 18."
  },
  {
   "world": "b3",
@@ -1142,8 +1143,8 @@
   "owner": "Echo",
   "status": "todo",
   "created": "2026-12-10T16:30:00Z",
-  "updated": "2026-12-10T16:30:00Z",
-  "tries": 0,
+  "updated": "2026-12-10T16:49:29Z",
+  "tries": 1,
   "id": "K347",
   "context_chars": 60000,
   "min_items": 16,
@@ -1152,6 +1153,7 @@
   ],
   "output": "00-hq/knowledge/K347.md",
   "title": "A418 prep: memory note drafts (EN + Telugu) for TG TET Paper II Social Studies Content lines 35-50",
-  "details": "Read 03-kits/exam-kits/exams/tg-tet.json, Paper II section 'Part IV option (b) Social Studies: Content'. Take only the last 16 lines (lines 35-50: those that start with 'Social organization and inequities:', 'Religion and society:' or 'Culture and communication:') and copy each word for word (do not invent lines). For each write one memory note: English 200-380 characters and Telugu 150-380 characters with the same content and the same digits. Put in each note 3-5 exam facts a Class VI-X TS SCERT social studies textbook states (names, years, Articles, Acts), e.g. Article 17 (untouchability), SC/ST (Prevention of Atrocities) Act 1989, Bhakti and Sufi saints, Telangana festivals Bathukamma and Bonalu. Write 'unsure' instead of guessing a date. Table: | n | line | English note | Telugu note | source for each date |."
+  "details": "Read 03-kits/exam-kits/exams/tg-tet.json, Paper II section 'Part IV option (b) Social Studies: Content'. Take only the last 16 lines (lines 35-50: those that start with 'Social organization and inequities:', 'Religion and society:' or 'Culture and communication:') and copy each word for word (do not invent lines). For each write one memory note: English 200-380 characters and Telugu 150-380 characters with the same content and the same digits. Put in each note 3-5 exam facts a Class VI-X TS SCERT social studies textbook states (names, years, Articles, Acts), e.g. Article 17 (untouchability), SC/ST (Prevention of Atrocities) Act 1989, Bhakti and Sufi saints, Telangana festivals Bathukamma and Bonalu. Write 'unsure' instead of guessing a date. Table: | n | line | English note | Telugu note | source for each date |.",
+  "vigil_notes": "FIX: incomplete, 3 of 16 required items. Write all 16, numbered 1 to 16."
  }
 ]

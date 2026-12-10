@@ -1,6 +1,6 @@
 # Offer: AI policy document pack, fixed price (b6, Ledger Peaks consulting)
 
-_Draft by Claude, 10 Dec 2026. Status: **internal draft, nothing published or sent, no price set.** Everything marked **[AKHIL YES]** waits on his decision; everything marked **[LAWYER CHECK]** waits on a lawyer's read before a client sees it._
+_Draft by Claude, 10 Dec 2026. Status: **internal draft, nothing published or sent. Price ₹4,999 approved by Akhil on 11 Dec 2026 (C132).** Everything marked **[AKHIL YES]** waits on his decision; everything marked **[LAWYER CHECK]** waits on a lawyer's read before a client sees it._
 
 ## 1. The offer in one paragraph (client-facing wording)
 **Your AI paperwork, filled in for your company, in 3 working days.** You answer one short form. We hand back three documents made for your business: an AI usage policy for your staff, a privacy notice written for India's DPDP rules, and a model register that lists every AI tool you use, its provider, data and owner. Your lawyer reads the marked points, you sign, done. It is a fixed price, not hours.
@@ -37,9 +37,9 @@ Below the approved **P2 AI Guardrails Setup** (₹39,999, C61), which adds the r
 
 Read: a single lawyer-drafted privacy policy costs about ₹4,000; full DPDP programmes start near ₹50,000. Nobody in this list sells an AI-specific pack (AI policy + DPDP notice + model register) filled in for the company. Our pack is not lawyer-drafted, so the client still pays for their own lawyer's read.
 
-**[AKHIL YES] Pick one price** (all one-time, + GST only if Kalpa Labs is registered):
+**Price: ₹4,999 one-time, + GST only if Kalpa Labs is registered (Akhil chose option 2 on 11 Dec 2026).** The options he was shown:
 1. **₹2,999.** Below one lawyer-drafted policy. Easiest yes; thin for 3 documents.
-2. **₹4,999 (my pick).** Same as the audit, so the ladder stays simple: ₹4,999 audit or pack, ₹39,999 P2. Close to one lawyer-drafted policy while giving three AI-specific documents.
+2. **₹4,999 (chosen).** Same as the audit, so the ladder stays simple: ₹4,999 audit or pack, ₹39,999 P2. Close to one lawyer-drafted policy while giving three AI-specific documents.
 3. **₹7,999.** Leaves the most room below P2, but costs twice a lawyer-drafted policy for documents that still need a lawyer.
 
 ## 5. Delivery (about 1 hour of Akhil's time per client)

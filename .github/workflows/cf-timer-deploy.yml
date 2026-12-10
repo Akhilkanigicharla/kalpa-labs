@@ -23,7 +23,7 @@ jobs:
         with:
           node-version: "20"
       - name: Test worker
-        run: node 00-hq/cf-timer/test.mjs
+        run: node 00-hq/cf-timer/test.mjs && python3 00-hq/cf-timer/test_deploy.py
       - name: Skip if Cloudflare secrets are missing
         id: gate
         run: |
@@ -40,11 +40,6 @@ jobs:
           api "/accounts/$CLOUDFLARE_ACCOUNT_ID/tokens/verify"
           api "/accounts/$CLOUDFLARE_ACCOUNT_ID"
           api "/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/scripts"
-      - name: Deploy
+      - name: Deploy (Cloudflare API, no wrangler; also sets GH_TOKEN when CF_GH_TOKEN exists)
         if: steps.gate.outputs.go == 'yes'
-        working-directory: 00-hq/cf-timer
-        run: npx --yes wrangler@4 deploy
-      - name: Set GH_TOKEN secret on the worker
-        if: steps.gate.outputs.go == 'yes' && env.CF_GH_TOKEN != ''
-        working-directory: 00-hq/cf-timer
-        run: printf '%s' "$CF_GH_TOKEN" | npx --yes wrangler@4 secret put GH_TOKEN
+        run: python3 00-hq/cf-timer/deploy.py

@@ -140,3 +140,23 @@ def test_memory_notes_for_every_paper1_mathematics_line():
         assert fact in text, fact
     assert 36 * 6 == 12 * 18 and 6 + 8 - 12 == 2 and round(2 * 22 / 7 * 7) == 44 and 1 - 0.9 * 0.8 - 0.28 < 1e-9
     assert "subject sections" in doc["review"]["open"]
+
+
+def test_memory_notes_for_every_paper1_evs_line():
+    """A418, 10 Dec 2026: one EN + TE memory note per Paper I 'Environmental Studies: Content' (15) and 'Pedagogy' (6) line,
+    right after the 21 Maths notes, same order; Telugu carries every number of the English; key facts spot-checked."""
+    doc = json.loads((ROOT / "exam-kits/memory/tg-tet.json").read_text(encoding="utf-8"))
+    secs = {s["name"]: s["topics"] for s in KIT["papers"][0]["sections"]}
+    want = secs["Environmental Studies: Content"] + secs["Environmental Studies: Pedagogy"]
+    assert len(want) == 21 and [n["topic"] for n in doc["notes"][53:74]] == want
+    for n in doc["notes"][53:74]:
+        assert 120 <= len(n["en"]) <= 400 and 60 <= len(n["te"]) <= 400 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in doc["notes"][53:74])
+    for fact in ("78% nitrogen, 21% oxygen", "206 bones", "1 litre = 1000 mL", "2 June 2014", "33 districts",
+                 "28 states and 8 union territories", "Palapitta", "Article 51A", "Article 21A", "Classes III to V",
+                 "6 themes", "Section 29", "108 ambulance", "1098"):
+        assert fact in text, fact
+    assert 78 + 21 + 0.93 + 0.04 < 100 and 20 + 12 == 32   # air shares fit in 100%; 20 milk teeth + 12 molars = 32
+    assert "subject sections" in doc["review"]["open"] and "EVS," not in doc["review"]["open"]

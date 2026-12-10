@@ -2,8 +2,8 @@
  "exam": "tg-tet",
  "checked": "2026-12-10",
  "review": {
-  "source": "32 notes written 10 Dec 2026, one per Paper I 'Child Development and Pedagogy' line (the same 32 lines sit in Paper II, so each note shows on both). Standard D.El.Ed / B.Ed textbook facts (Piaget, Kohlberg, Bloom, Bruner, Jackson, Lewin); the dates and Acts (Binet-Simon 1905, Bloom 1956/2001, Bruner 1966, RPwD 2016 with 21 disabilities, POCSO 2012, UNCRC 1989, RTE 2009 Sections 12, 17, 29, in force 1 April 2010, NCF 2005 five principles) are the well-known ones. Free-model draft K279 was read first; its notes were too thin and are not copied. 21 more notes written 10 Dec 2026 for the Paper I 'Mathematics: Content' (10) and 'Mathematics: Pedagogy' (11) lines: standard formulas checked by arithmetic in the test; pedagogy facts are the usual D.El.Ed ones (Gauss, Roger Bacon, Benjamin Peirce, Armstrong's heuristic, Kilpatrick's project, Herbartian 5 steps, Edgar Dale, NCF 2005 'mathematisation', RTE 2009 Section 29 on CCE, item analysis with top and bottom 27%, National Mathematics Day 22 December). Free-model draft K333 never arrived; not used.",
-  "open": "No subject teacher has read these notes yet; no second (no-context) review yet (K332 for CDP, K333 for Maths); Paper I and II subject sections (language, EVS, Paper II maths, science, social) still have no notes; the TS academic-standards list and Herbart's step names vary between textbooks."
+  "source": "32 notes written 10 Dec 2026, one per Paper I 'Child Development and Pedagogy' line (the same 32 lines sit in Paper II, so each note shows on both). Standard D.El.Ed / B.Ed textbook facts (Piaget, Kohlberg, Bloom, Bruner, Jackson, Lewin); the dates and Acts (Binet-Simon 1905, Bloom 1956/2001, Bruner 1966, RPwD 2016 with 21 disabilities, POCSO 2012, UNCRC 1989, RTE 2009 Sections 12, 17, 29, in force 1 April 2010, NCF 2005 five principles) are the well-known ones. Free-model draft K279 was read first; its notes were too thin and are not copied. 21 more notes written 10 Dec 2026 for the Paper I 'Mathematics: Content' (10) and 'Mathematics: Pedagogy' (11) lines: standard formulas checked by arithmetic in the test; pedagogy facts are the usual D.El.Ed ones (Gauss, Roger Bacon, Benjamin Peirce, Armstrong's heuristic, Kilpatrick's project, Herbartian 5 steps, Edgar Dale, NCF 2005 'mathematisation', RTE 2009 Section 29 on CCE, item analysis with top and bottom 27%, National Mathematics Day 22 December). Free-model draft K333 never arrived; not used. 21 more notes written 10 Dec 2026 for the Paper I 'Environmental Studies: Content' (15) and 'Environmental Studies: Pedagogy' (6) lines: standard Class III-V EVS and D.El.Ed facts (air 78/21%, 206 bones, 1 litre = 1000 mL, Telangana formed 2 June 2014 with 33 districts and state symbols Palapitta, Jinka, Jammi, Tangedu; Constitution 26 Nov 1949 / 26 Jan 1950, Articles 21A, 24, 51A; 73rd/74th Amendments; NCF 2005 EVS for Classes III-V; NCERT's 6 EVS themes; RTE Sections 17 and 29; help lines 108, 104, 101, 100, 112, 1098). Free-model draft K334 never arrived; not used.",
+  "open": "No subject teacher has read these notes yet; no second (no-context) review yet (K332 for CDP, K333 for Maths, K336 for EVS); Paper I and II subject sections (language, Paper II maths, science, social) still have no notes; the TS academic-standards list and Herbart's step names vary between textbooks."
  },
  "notes": [
   {
@@ -270,6 +270,111 @@
    "topic": "Curriculum and Text Book",
    "en": "Curriculum principles: child-centred, useful in life, flexible, linked to other subjects, from easy to hard. Topical approach finishes a topic at once; spiral (concentric) approach returns to it each year at a higher level (Bruner). A good textbook has activities, 'think and discuss' and 'try these' boxes, local examples, correct language and exercises at mixed levels.",
    "te": "పాఠ్యప్రణాళిక సూత్రాలు: శిశు కేంద్రితం, జీవితానికి ఉపయోగం, సరళత, ఇతర విషయాలతో అనుబంధం, సులభం నుంచి కఠినం. శీర్షిక విధానం ఒక అంశాన్ని ఒకేసారి పూర్తి చేస్తుంది; సర్పిల (ఏకకేంద్ర) విధానం ప్రతి ఏడాది పై స్థాయిలో మళ్లీ తీసుకుంటుంది (బ్రూనర్). మంచి పాఠ్యపుస్తకంలో కృత్యాలు, 'ఆలోచించండి-చర్చించండి', 'ప్రయత్నించండి' పెట్టెలు, స్థానిక ఉదాహరణలు, సరైన భాష, వివిధ స్థాయిల అభ్యాసాలు ఉంటాయి."
+  },
+  {
+   "topic": "My Family: Family tree, migration, changing structures of family - nuclear and joint families, festivals",
+   "en": "Nuclear family = parents + children; joint family = grandparents, uncles, aunts and cousins under one roof. A family tree shows 3 generations: grandparents, parents, children. Migration: moving for work (village to town, seasonal farm work). Telangana state festivals: Bathukamma and Bonalu; also Sankranti, Ramzan, Christmas.",
+   "te": "చిన్న (ఏక) కుటుంబం = తల్లిదండ్రులు + పిల్లలు; ఉమ్మడి కుటుంబం = తాతయ్య, నానమ్మ, బాబాయి, అత్త, వారి పిల్లలు ఒకే ఇంట్లో. కుటుంబ వృక్షం 3 తరాలు చూపిస్తుంది. వలస: పని కోసం ఊరి నుంచి పట్టణానికి, కాలానుగుణ వ్యవసాయ పని. తెలంగాణ రాష్ట్ర పండుగలు: బతుకమ్మ, బోనాలు; సంక్రాంతి, రంజాన్, క్రిస్మస్ కూడా."
+  },
+  {
+   "topic": "Work & Play: Occupations, Child labour, Games - Local, National and International, Martial Arts, Effects of games on respiration and breathing, fairs, Circus",
+   "en": "Child labour: Article 24 bans children below 14 in factories and mines; the Child Labour Act 1986 (amended 2016) bans all work below 14. Local games: kabaddi, kho-kho, gilli-danda; the Olympics come every 4 years. Martial arts: karate, judo, kalaripayattu (Kerala). Play makes breathing faster and deeper and the lungs stronger.",
+   "te": "బాల కార్మికులు: ఆర్టికల్ 24 ప్రకారం 14 ఏళ్ల లోపు పిల్లలు కర్మాగారాలు, గనుల్లో పని చేయకూడదు; బాల కార్మిక చట్టం 1986 (2016 సవరణ) 14 లోపు ఏ పనినీ అనుమతించదు. స్థానిక ఆటలు: కబడ్డీ, ఖో-ఖో, గిల్లీ-దండా; ఒలింపిక్స్ ప్రతి 4 ఏళ్లకు. యుద్ధ కళలు: కరాటే, జూడో, కలరిపయట్టు (కేరళ). ఆటల వల్ల శ్వాస వేగంగా, లోతుగా జరిగి ఊపిరితిత్తులు బలపడతాయి."
+  },
+  {
+   "topic": "Plants and Animals: Plants & animals in our surroundings, Plant & Animal products, parts of a plant, photosynthesis, parts of a flower, pollination, fertilization, fruits, seeds. Wild & cultivated plants, wild & domestic animals their food, arrangement of teeth in animals",
+   "en": "Photosynthesis: 6CO2 + 6H2O -> C6H12O6 + 6O2 in sunlight, with chlorophyll. Flower: sepals, petals, stamen (male: anther + filament), pistil (female: stigma, style, ovary). After fertilisation the ovary becomes the fruit and the ovule the seed. Teeth: herbivores have flat molars, carnivores sharp canines; a child has 20 milk teeth, an adult 32.",
+   "te": "కిరణజన్య సంయోగక్రియ: సూర్యకాంతిలో పత్రహరితంతో 6CO2 + 6H2O -> C6H12O6 + 6O2. పుష్పం: రక్షక పత్రాలు, ఆకర్షణ పత్రాలు, కేసరం (పురుష: పరాగకోశం + కేసర దండం), అండకోశం (స్త్రీ: కీలాగ్రం, కీలం, అండాశయం). ఫలదీకరణ తర్వాత అండాశయం ఫలంగా, అండం విత్తనంగా మారుతుంది. శాకాహారులకు చదునైన దవడ దంతాలు, మాంసాహారులకు పదునైన రదనికలు; పిల్లలకు 20 పాల దంతాలు, పెద్దలకు 32."
+  },
+  {
+   "topic": "Our Food: Different types of food, storage of grains and vegetables, storage of food, Food – animal husbandry, Nutrients of food, deficiency diseases",
+   "en": "Nutrients: carbohydrates, proteins, fats, vitamins, minerals, water, roughage. Deficiency: vitamin A night blindness, B1 beriberi, C scurvy, D rickets, iron anaemia, iodine goitre, protein kwashiorkor. Grains are dried and stored with neem leaves. Animal husbandry: dairy, poultry, fisheries, apiculture (honey), sericulture (silk).",
+   "te": "పోషకాలు: పిండి పదార్థాలు, మాంసకృత్తులు, కొవ్వులు, విటమిన్లు, ఖనిజ లవణాలు, నీరు, పీచు పదార్థం. లోపాలు: విటమిన్ A రేచీకటి, B1 బెరిబెరి, C స్కర్వీ, D రికెట్స్, ఇనుము రక్తహీనత, అయోడిన్ గాయిటర్, మాంసకృత్తులు క్వాషియోర్కర్. ధాన్యాన్ని ఎండబెట్టి వేప ఆకులతో నిల్వ చేస్తారు. పశుపోషణ: పాడి, కోళ్ల పెంపకం, చేపల పెంపకం, తేనెటీగల పెంపకం, పట్టు పురుగుల పెంపకం."
+  },
+  {
+   "topic": "Shelter: Need, different types of houses, electrical appliances - their use, social life in ants and honey bees, Animals shelter - variation",
+   "en": "Houses: kutcha (mud, thatch), pucca (brick, cement), tent, igloo, houseboat, houses on stilts in flood areas. Honey bees and ants live in colonies: one queen lays eggs, workers (sterile females) collect food and guard, drones are males. Animal homes: nest, burrow, den, hive, web, shed. Use appliances with dry hands and buy ISI-marked ones.",
+   "te": "ఇళ్లు: కచ్చా (మట్టి, గడ్డి), పక్కా (ఇటుక, సిమెంటు), గుడారం, ఇగ్లూ, పడవ ఇల్లు, వరద ప్రాంతాల్లో స్తంభాలపై ఇళ్లు. తేనెటీగలు, చీమలు సమూహంగా జీవిస్తాయి: ఒక రాణి గుడ్లు పెడుతుంది, కూలీలు (వంధ్య ఆడ) ఆహారం తెచ్చి కాపలా కాస్తాయి, డ్రోన్లు మగవి. జంతువుల నివాసాలు: గూడు, బొరియ, గుహ, తేనెపట్టు, సాలెగూడు, పాక. విద్యుత్ పరికరాలను పొడి చేతులతో వాడాలి, ISI గుర్తు ఉన్నవి కొనాలి."
+  },
+  {
+   "topic": "Air: Importance of air, composition of air, atmospheric pressure, diseases spread through air and their prevention, air pollution - causes, its impact, and measures to prevent, Green House effect",
+   "en": "Air: about 78% nitrogen, 21% oxygen, 0.93% argon, 0.04% carbon dioxide, plus water vapour. Air pressure at sea level holds up 76 cm of mercury. Airborne diseases: TB, cold, flu, measles, chickenpox; cover coughs, ventilate rooms. Greenhouse gases (CO2, methane, water vapour) trap heat and warm the Earth; pollution comes from vehicles, factories, burning waste.",
+   "te": "గాలి: సుమారు 78% నత్రజని, 21% ఆక్సిజన్, 0.93% ఆర్గాన్, 0.04% కార్బన్ డయాక్సైడ్, నీటి ఆవిరి. సముద్ర మట్టం వద్ద వాతావరణ పీడనం 76 సెం.మీ. పాదరసాన్ని నిలుపుతుంది. గాలి ద్వారా వ్యాధులు: క్షయ, జలుబు, ఫ్లూ, తట్టు, ఆటలమ్మ; దగ్గేటప్పుడు నోరు కప్పాలి. హరితగృహ వాయువులు (CO2, మీథేన్, నీటి ఆవిరి) వేడిని బంధించి భూమిని వేడెక్కిస్తాయి; కాలుష్యం వాహనాలు, కర్మాగారాలు, చెత్త కాల్చడం వల్ల."
+  },
+  {
+   "topic": "Energy: Renewable, Non-renewable, Future Energy",
+   "en": "Renewable energy is replaced by nature: sun, wind, flowing water (hydro), tides, geothermal heat, biomass and biogas. Non-renewable energy is used up: coal, petroleum, natural gas (fossil fuels, formed over millions of years). Future energy: hydrogen fuel, better solar cells, nuclear fusion. Save energy: switch off, use LED bulbs, public transport.",
+   "te": "పునరుత్పాదక శక్తి ప్రకృతి మళ్లీ ఇస్తుంది: సూర్యుడు, గాలి, ప్రవహించే నీరు (జల విద్యుత్), అలలు, భూతాపం, జీవ ద్రవ్యం, బయోగ్యాస్. పునరుత్పాదకం కాని శక్తి అయిపోతుంది: బొగ్గు, పెట్రోలియం, సహజ వాయువు (శిలాజ ఇంధనాలు, లక్షల ఏళ్లలో ఏర్పడినవి). భవిష్యత్ శక్తి: హైడ్రోజన్ ఇంధనం, మెరుగైన సౌర ఘటాలు, కేంద్రక సంలీనం. పొదుపు: స్విచ్ ఆపడం, LED బల్బులు, ప్రజా రవాణా."
+  },
+  {
+   "topic": "Water: Importance, water resources, tanks, aquatic flora and fauna, measurement of liquids, Water pollution - causes, impact, measures to prevent, purification of water, drought, floods",
+   "en": "Water covers about 71% of the Earth, but about 97% of it is salty sea water. Sources: rain, rivers (Godavari, Krishna), tanks, wells; Mission Kakatiya (2015) restores Telangana's tanks. 1 litre = 1000 mL. Purify by sedimentation, decantation, filtration, boiling, chlorination. Dirty water spreads cholera, typhoid, jaundice, diarrhoea.",
+   "te": "భూమిపై సుమారు 71% నీరు, అందులో సుమారు 97% ఉప్పు సముద్రపు నీరు. వనరులు: వర్షం, నదులు (గోదావరి, కృష్ణా), చెరువులు, బావులు; మిషన్ కాకతీయ (2015) తెలంగాణ చెరువులను పునరుద్ధరిస్తుంది. 1 లీటరు = 1000 మి.లీ. శుద్ధి: అవక్షేపణ, తేర్చడం, వడపోత, మరిగించడం, క్లోరినేషన్. కలుషిత నీటితో కలరా, టైఫాయిడ్, కామెర్లు, అతిసారం వస్తాయి."
+  },
+  {
+   "topic": "Our Body: Health - Cleanliness - External, Internal parts of our body, Bones, Muscles, Sense organs, Digestion, Respiration, Nervous system, Excretory system, Circulatory system, First Aid",
+   "en": "An adult has 206 bones (a baby about 300); the femur (thigh) is the longest, the stapes (ear) the smallest. Five sense organs: eye, ear, nose, tongue, skin. Digestion starts in the mouth (saliva) and is completed in the small intestine. The heart beats about 72 times a minute; kidneys make urine. First aid: cool a burn under running water, press a cut.",
+   "te": "పెద్దవారిలో 206 ఎముకలు (శిశువులో సుమారు 300); తొడ ఎముక (ఫీమర్) పొడవైనది, చెవిలోని స్టేపిస్ అతి చిన్నది. 5 జ్ఞానేంద్రియాలు: కన్ను, చెవి, ముక్కు, నాలుక, చర్మం. జీర్ణక్రియ నోటిలో (లాలాజలం) మొదలై చిన్న ప్రేగులో పూర్తవుతుంది. గుండె నిమిషానికి సుమారు 72 సార్లు కొట్టుకుంటుంది; మూత్రపిండాలు మూత్రం తయారు చేస్తాయి. ప్రథమ చికిత్స: కాలిన చోట పారే నీరు పోయాలి, గాయాన్ని నొక్కి పట్టాలి."
+  },
+  {
+   "topic": "Mapping: Direction, Mandal, District, State, India",
+   "en": "4 main directions: north, east, south, west; 4 corner directions: north-east, south-east, south-west, north-west. On a map north is at the top; a map has a title, scale, key (legend) and symbols. Order: village -> mandal -> district -> state -> country. Telangana has 33 districts; India has 28 states and 8 union territories.",
+   "te": "4 ప్రధాన దిక్కులు: ఉత్తరం, తూర్పు, దక్షిణం, పడమర; 4 మూలలు: ఈశాన్యం, ఆగ్నేయం, నైరుతి, వాయవ్యం. పటంలో ఉత్తరం పైన ఉంటుంది; పటానికి శీర్షిక, స్కేలు, సూచిక (లెజెండ్), చిహ్నాలు ఉంటాయి. క్రమం: గ్రామం -> మండలం -> జిల్లా -> రాష్ట్రం -> దేశం. తెలంగాణలో 33 జిల్లాలు; భారతదేశంలో 28 రాష్ట్రాలు, 8 కేంద్రపాలిత ప్రాంతాలు."
+  },
+  {
+   "topic": "History and culture of India: Evolution of Man, Pre-historic period, Indian culture and Heritage, Civilization, Medieval period culture, Ancient monuments, Religious movements: Jainism, Buddhism, Bhakti movement, Great personalities, Indian freedom movement, Modern India",
+   "en": "Old Stone Age: hunting, fire; New Stone Age: farming, the wheel. Harappan (Indus) cities about 2500 BCE: Harappa, Mohenjo-daro (Great Bath), Lothal (dockyard). Mahavira was the 24th Jain tirthankara; the Buddha was enlightened at Bodh Gaya and preached first at Sarnath. Bhakti: Kabir, Meera, Bhakta Ramadasu. 1857 revolt, Dandi March 1930, Quit India 1942, freedom 15 August 1947.",
+   "te": "పాత రాతియుగం: వేట, నిప్పు; కొత్త రాతియుగం: వ్యవసాయం, చక్రం. హరప్పా (సింధు) నగరాలు సుమారు 2500 BCE: హరప్పా, మొహెంజొదారో (మహా స్నానవాటిక), లోథాల్ (ఓడరేవు). మహావీరుడు 24వ జైన తీర్థంకరుడు; బుద్ధుడు బోధ్ గయలో జ్ఞానోదయం పొంది సారనాథ్‌లో తొలి బోధ చేశాడు. భక్తి: కబీర్, మీరా, భక్త రామదాసు. 1857 తిరుగుబాటు, దండి యాత్ర 1930, క్విట్ ఇండియా 1942, స్వాతంత్ర్యం 15 ఆగస్టు 1947."
+  },
+  {
+   "topic": "Our country (India): Location, Area, Physical features, Climate, Natural resources, Continents and Oceans, Historical places in India, Population",
+   "en": "India is the 7th largest country, about 3.28 million sq km; the Tropic of Cancer crosses its middle and 82.5 E is its standard meridian. Six physical divisions: Himalayas, Northern Plains, Peninsular Plateau, Thar Desert, Coastal Plains, Islands. Climate: tropical monsoon. The world has 7 continents and 5 oceans. Census 2011 counted 121 crore people.",
+   "te": "భారతదేశం 7వ పెద్ద దేశం, సుమారు 3.28 మిలియన్ చ.కి.మీ.; కర్కట రేఖ మధ్య నుంచి వెళ్తుంది, 82.5 E ప్రామాణిక రేఖాంశం. 6 భౌతిక విభాగాలు: హిమాలయాలు, ఉత్తర మైదానాలు, ద్వీపకల్ప పీఠభూమి, థార్ ఎడారి, తీర మైదానాలు, దీవులు. శీతోష్ణస్థితి: ఉష్ణమండల ఋతుపవన. ప్రపంచంలో 7 ఖండాలు, 5 మహాసముద్రాలు. 2011 జనాభా లెక్కల్లో 121 కోట్ల మంది."
+  },
+  {
+   "topic": "Our state (Telangana): Culture, State Government, Gram Panchayat, Mandal Parishad, Municipality, Municipal Corporation, Local Emergency services, our state symbols, Livelihood, Civilization - Impact of rivers",
+   "en": "Telangana formed on 2 June 2014; capital Hyderabad. Symbols: bird Palapitta (Indian roller), animal Jinka (spotted deer), tree Jammi, flower Tangedu. Rural local bodies: Gram Panchayat (sarpanch), Mandal Parishad, Zilla Parishad (73rd Amendment, 1992); urban: Municipality, Municipal Corporation with a mayor (74th Amendment). Rivers Godavari and Krishna feed its farms.",
+   "te": "తెలంగాణ 2 జూన్ 2014న ఏర్పడింది; రాజధాని హైదరాబాద్. చిహ్నాలు: పక్షి పాలపిట్ట, జంతువు జింక, చెట్టు జమ్మి, పువ్వు తంగేడు. గ్రామీణ స్థానిక సంస్థలు: గ్రామ పంచాయతీ (సర్పంచ్), మండల పరిషత్, జిల్లా పరిషత్ (73వ సవరణ, 1992); పట్టణ: మున్సిపాలిటీ, మేయర్ ఉండే మున్సిపల్ కార్పొరేషన్ (74వ సవరణ). గోదావరి, కృష్ణా నదులు పంటలకు నీరు ఇస్తాయి."
+  },
+  {
+   "topic": "Indian constitution: Preamble, Major concepts, Fundamental rights, Fundamental duties, Child Rights",
+   "en": "Constitution adopted 26 November 1949, in force 26 January 1950. Preamble: sovereign, socialist, secular, democratic republic (socialist, secular added by the 42nd Amendment, 1976). 6 Fundamental Rights (Part III); 11 Fundamental Duties in Article 51A. Child rights: free education for ages 6 to 14 (Article 21A), no factory work below 14 (Article 24); Childline 1098.",
+   "te": "రాజ్యాంగం 26 నవంబర్ 1949న ఆమోదం, 26 జనవరి 1950 నుంచి అమలు. ప్రవేశిక: సార్వభౌమ, సామ్యవాద, లౌకిక, ప్రజాస్వామ్య గణతంత్రం (సామ్యవాద, లౌకిక పదాలు 42వ సవరణ, 1976లో చేరాయి). 6 ప్రాథమిక హక్కులు (భాగం III); ఆర్టికల్ 51A లో 11 ప్రాథమిక విధులు. బాలల హక్కులు: 6 నుంచి 14 ఏళ్ల వరకు ఉచిత విద్య (ఆర్టికల్ 21A), 14 లోపు కర్మాగార పని నిషేధం (ఆర్టికల్ 24); చైల్డ్‌లైన్ 1098."
+  },
+  {
+   "topic": "Security: Earth Quakes, Floods, Fire, First Aid, 108, 104 Vehicles",
+   "en": "Earthquake: drop, cover, hold on; stay away from glass, go to open ground after. Flood: move to higher ground, drink boiled water. Fire: stop, drop and roll if clothes catch fire; call 101. Numbers: 108 ambulance, 104 health help line, 100 police, 112 all emergencies. First aid: keep calm, check breathing, keep the person still until help comes.",
+   "te": "భూకంపం: కిందకు వంగి, బల్ల కింద దాక్కుని, పట్టుకోవాలి; అద్దాలకు దూరం, తర్వాత ఖాళీ మైదానానికి. వరద: ఎత్తైన చోటుకు వెళ్లాలి, మరిగించిన నీరు తాగాలి. అగ్ని: బట్టలకు నిప్పంటితే ఆగి, పడుకుని, దొర్లాలి; 101కి కాల్ చేయాలి. నంబర్లు: 108 అంబులెన్స్, 104 ఆరోగ్య సహాయవాణి, 100 పోలీస్, 112 అన్ని అత్యవసరాలు. ప్రథమ చికిత్స: ప్రశాంతంగా ఉండి, శ్వాస చూసి, సహాయం వచ్చే వరకు కదల్చకూడదు."
+  },
+  {
+   "topic": "Concept and scope of Environmental Studies (Science & Social Studies)",
+   "en": "EVS studies the child's own surroundings, natural (plants, animals, water, air) and social (family, work, village, culture), as one subject. NCF 2005 makes EVS an integrated subject for Classes III to V, joining science, social science and environmental education; in Classes I and II these ideas come through language and maths.",
+   "te": "పరిసరాల విజ్ఞానం (EVS) పిల్లల సహజ (మొక్కలు, జంతువులు, నీరు, గాలి), సామాజిక (కుటుంబం, పని, గ్రామం, సంస్కృతి) పరిసరాలను ఒకే విషయంగా చదువుతుంది. NCF 2005 ప్రకారం 3 నుంచి 5 తరగతుల్లో EVS సమగ్ర విషయం: విజ్ఞాన శాస్త్రం, సాంఘిక శాస్త్రం, పర్యావరణ విద్య కలిపి; 1, 2 తరగతుల్లో ఈ భావనలు భాష, గణితం ద్వారా వస్తాయి."
+  },
+  {
+   "topic": "Aims & Objectives of teaching Environmental Studies (Science & Social Studies), Academic Standards of Teaching EVS",
+   "en": "Aims: curiosity, observing and asking questions, love for nature and conservation, healthy habits, respect for every culture. TS EVS academic standards (science side): conceptual understanding; asking questions and making hypotheses; experiments and field investigation; information skills and projects; drawing and model making; appreciation and values; application to daily life and biodiversity.",
+   "te": "లక్ష్యాలు: జిజ్ఞాస, పరిశీలించి ప్రశ్నించడం, ప్రకృతి ప్రేమ, సంరక్షణ, ఆరోగ్య అలవాట్లు, అన్ని సంస్కృతుల పట్ల గౌరవం. తెలంగాణ EVS విద్యా ప్రమాణాలు (విజ్ఞాన భాగం): విషయావగాహన; ప్రశ్నించడం, పరికల్పనలు చేయడం; ప్రయోగాలు, క్షేత్ర పరిశీలన; సమాచార నైపుణ్యాలు, ప్రాజెక్టులు; బొమ్మలు, నమూనాల ద్వారా భావ ప్రసారం; ప్రశంస, విలువలు; నిత్యజీవిత వినియోగం, జీవ వైవిధ్యం పట్ల శ్రద్ధ."
+  },
+  {
+   "topic": "Relation to Science and Social Studies",
+   "en": "EVS joins both: a theme like water teaches science (states of water, purification) and social studies (tanks, sharing water, floods) together. Up to Class V the child sees the world as a whole, so subjects are not split; from Class VI the same strands grow into separate Science and Social Studies books.",
+   "te": "EVS రెండింటినీ కలుపుతుంది: 'నీరు' అనే అంశం విజ్ఞాన శాస్త్రాన్ని (నీటి స్థితులు, శుద్ధి), సాంఘిక శాస్త్రాన్ని (చెరువులు, నీటి పంపకం, వరదలు) కలిపి నేర్పుతుంది. 5వ తరగతి వరకు పిల్లలు ప్రపంచాన్ని ఒకటిగా చూస్తారు, అందుకే విషయాలను విడదీయరు; 6వ తరగతి నుంచి ఇవే విజ్ఞాన, సాంఘిక శాస్త్రాలుగా విడిపోతాయి."
+  },
+  {
+   "topic": "Curriculum and its transaction",
+   "en": "NCERT's EVS syllabus is built on 6 themes: Family and Friends, Food, Shelter, Water, Travel, Things We Make and Do. Transaction methods: activity, observation, field trip, survey, experiment, project, discussion, storytelling, role play. Begin from what the child already knows and the local environment; the teacher is a facilitator.",
+   "te": "NCERT EVS సిలబస్ 6 ఇతివృత్తాలపై: కుటుంబం-స్నేహితులు, ఆహారం, నివాసం, నీరు, ప్రయాణం, మనం చేసేవి-తయారు చేసేవి. బోధన పద్ధతులు: కృత్యం, పరిశీలన, క్షేత్ర పర్యటన, సర్వే, ప్రయోగం, ప్రాజెక్టు, చర్చ, కథ చెప్పడం, పాత్ర పోషణ. పిల్లలకు ముందే తెలిసిన విషయం, స్థానిక పరిసరాల నుంచి మొదలు పెట్టాలి; ఉపాధ్యాయుడు సులభతరం చేసేవారు (ఫెసిలిటేటర్)."
+  },
+  {
+   "topic": "Learning Environment",
+   "en": "A good EVS learning environment goes beyond the classroom: school garden, nature corner, eco club, science kit, local museum, market and field visits. It is free of fear and punishment (RTE 2009 Section 17 bans corporal punishment), lets children work in groups, and displays their own charts, collections and models.",
+   "te": "మంచి EVS అభ్యసన వాతావరణం తరగతి గది దాటి ఉంటుంది: పాఠశాల తోట, ప్రకృతి మూల, ఎకో క్లబ్, సైన్స్ కిట్, స్థానిక మ్యూజియం, సంత, పొలం సందర్శనలు. భయం, శిక్ష లేని వాతావరణం (RTE 2009 సెక్షన్ 17 శారీరక దండనను నిషేధిస్తుంది), పిల్లలు గుంపులుగా పని చేస్తారు, వారి చార్టులు, సేకరణలు, నమూనాలను ప్రదర్శిస్తారు."
+  },
+  {
+   "topic": "CCE",
+   "en": "CCE (RTE 2009 Section 29) checks learning all year, not only at the end. Formative assessment during teaching: observation, oral answers, written work, projects, slip tests, portfolios; summative at the end of a term. In EVS assess skills too: observing, recording, drawing, questioning, not only memory.",
+   "te": "CCE (RTE 2009 సెక్షన్ 29) అభ్యసనాన్ని సంవత్సరం పొడవునా చూస్తుంది, చివర మాత్రమే కాదు. బోధన సమయంలో నిర్మాణాత్మక మూల్యాంకనం: పరిశీలన, మౌఖిక జవాబులు, రాత పని, ప్రాజెక్టులు, స్లిప్ టెస్టులు, పోర్ట్‌ఫోలియో; టర్మ్ చివర సంగ్రహణాత్మక మూల్యాంకనం. EVS లో జ్ఞాపకశక్తి మాత్రమే కాదు, పరిశీలన, నమోదు, బొమ్మలు, ప్రశ్నించే నైపుణ్యాలనూ అంచనా వేయాలి."
   }
  ]
 }

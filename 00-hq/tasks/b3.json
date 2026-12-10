@@ -900,17 +900,17 @@
   "context_chars": 60000,
   "status": "todo",
   "created": "2026-12-10T06:00:00Z",
-  "updated": "2026-12-10T06:00:00Z",
+  "updated": "2026-12-10T08:30:00Z",
   "tries": 0,
   "id": "K334",
-  "title": "A418 prep: memory note drafts (EN + Telugu) for the 21 TG TET Paper I Environmental Studies content + pedagogy lines",
-  "min_items": 21,
+  "title": "A418 goldfish review: TG TET memory notes for the 21 Paper I Environmental Studies content + pedagogy lines",
+  "min_items": 10,
   "read": [
    "03-kits/exam-kits/exams/tg-tet.json",
    "03-kits/exam-kits/memory/tg-tet.json"
   ],
   "output": "00-hq/knowledge/K334.md",
-  "details": "Read 03-kits/exam-kits/exams/tg-tet.json, Paper I sections 'Environmental Studies: Content' (15 lines) and 'Environmental Studies: Pedagogy' (6 lines). Number the rows 1 to 21 and copy each line word for word into the first column. For each line write one memory note a Class I-V teacher candidate can revise in 30 seconds, in the style of memory/tg-tet.json: English 150-350 characters with a concrete fact, number, example or named method, and Telugu 150-350 characters with the same content and the same digits (TS SCERT Telugu-medium terms). Only standard Class III-V EVS textbook facts; write 'unsure' instead of guessing a name, year or number. Table: | n | line | English note | Telugu note |."
+  "details": "Read 03-kits/exam-kits/memory/tg-tet.json, notes 54 to 74 (the Paper I 'Environmental Studies: Content' and 'Environmental Studies: Pedagogy' lines; fields 'en' and 'te'). You are a Telangana D.El.Ed EVS lecturer reading it cold. Before writing a row, quote the exact words you think are wrong and search the note for any term you call missing: only report what is really there or really absent. For each note with a wrong fact, number, name or date, a Telugu sentence that says something different from the English, or a Telugu term a TS SCERT Telugu-medium student would not know, write one row: | topic (first 60 characters) | wrong words, quoted | problem | correct version and its textbook source |. Number the rows 1 to N (at least 10 rows; if fewer notes have problems, add rows for the notes you checked and found fine, marked 'fine'). End with 'Notes checked: N'. Do not add new content."
  },
  {
   "world": "b3",
@@ -930,5 +930,43 @@
   ],
   "output": "00-hq/knowledge/K335.md",
   "details": "Read 03-kits/exam-kits/exams/tg-tet.json, Paper I sections 'Language I (Telugu): Content' (4 lines) and 'Language I (Telugu): Pedagogy' (7 lines). Number the rows 1 to 11 and copy each line word for word into the first column. For each line write one memory note in the style of memory/tg-tet.json: English 150-350 characters and Telugu 150-350 characters with the same content and the same digits; use the grammar terms of the TS SCERT Telugu textbooks (sandhulu, samasalu, alankaralu, chandassu) with one worked example each. Only standard textbook facts; write 'unsure' instead of guessing. Table: | n | line | English note | Telugu note |."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "context_chars": 60000,
+  "status": "todo",
+  "created": "2026-12-10T08:30:00Z",
+  "updated": "2026-12-10T08:30:00Z",
+  "tries": 0,
+  "id": "K336",
+  "min_items": 26,
+  "read": [
+   "03-kits/exam-kits/exams/tg-tet.json",
+   "03-kits/exam-kits/memory/tg-tet.json"
+  ],
+  "output": "00-hq/knowledge/K336.md",
+  "title": "A418 prep: memory note drafts (EN + Telugu) for the 26 TG TET Paper I 'Language II (English): Content' (16) and 'Language II (English): Pedagogy' (10) lines",
+  "details": "Read 03-kits/exam-kits/exams/tg-tet.json, Paper I sections 'Language II (English): Content' (16) and 'Language II (English): Pedagogy' (10). Number the rows 1 to 26 and copy each line word for word into the first column. For each line write one memory note a teacher candidate can revise in 30 seconds, in the style of memory/tg-tet.json: English 150-350 characters with a concrete fact, number, example or named method, and Telugu 150-350 characters with the same content and the same digits (TS SCERT Telugu-medium terms). Only standard school textbook and D.El.Ed/B.Ed facts; write 'unsure' instead of guessing a name, year or number. Table: | n | line | English note | Telugu note |."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "context_chars": 60000,
+  "status": "todo",
+  "created": "2026-12-10T08:30:00Z",
+  "updated": "2026-12-10T08:30:00Z",
+  "tries": 0,
+  "id": "K337",
+  "min_items": 35,
+  "read": [
+   "03-kits/exam-kits/exams/tg-tet.json",
+   "03-kits/exam-kits/memory/tg-tet.json"
+  ],
+  "output": "00-hq/knowledge/K337.md",
+  "title": "A418 prep: memory note drafts (EN + Telugu) for the 35 TG TET Paper II 'Part IV option (a) Science: Content' (25) and 'Part IV option (a) Science: Pedagogy' (10) lines",
+  "details": "Read 03-kits/exam-kits/exams/tg-tet.json, Paper II sections 'Part IV option (a) Science: Content' (25) and 'Part IV option (a) Science: Pedagogy' (10). Number the rows 1 to 35 and copy each line word for word into the first column. For each line write one memory note a teacher candidate can revise in 30 seconds, in the style of memory/tg-tet.json: English 150-350 characters with a concrete fact, number, example or named method, and Telugu 150-350 characters with the same content and the same digits (TS SCERT Telugu-medium terms). Only standard school textbook and D.El.Ed/B.Ed facts; write 'unsure' instead of guessing a name, year or number. Table: | n | line | English note | Telugu note |."
  }
 ]

@@ -60,3 +60,4 @@
 {"at": "2026-12-10T14:50Z", "task": "K345", "lesson": "Vigil asked: incomplete, 17 of 18 required items. Write all 18, numbered 1 to 18."}
 {"at": "2026-12-10T16:48Z", "task": "K346", "lesson": "Vigil asked: incomplete, 5 of 18 required items. Write all 18, numbered 1 to 18."}
 {"at": "2026-12-10T16:49Z", "task": "K347", "lesson": "Vigil asked: incomplete, 3 of 16 required items. Write all 16, numbered 1 to 16."}
+{"at": "2026-12-10T16:50Z", "task": "K347", "lesson": "Vigil asked: The draft contains 16 rows, but the rule requires lists of 5 at most.; Row 5 has Hindi text in the Telugu note column (wrong language).; Multiple rows lack proper UNVERIFIED markings for facts not explicitly found in the repo files.; The prompt asked for memory note drafts for lines 35-50, but the topic numbering or content doesn't align with the exact provided syllabus lines."}

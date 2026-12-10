@@ -206,11 +206,15 @@ def context_limit(task):
 def read_context(paths, root=ROOT, limit=MAX_CONTEXT):
     out, used = [], 0
     for p in paths or []:
-        full = os.path.normpath(os.path.join(root, p))
-        if not full.startswith(root + os.sep) or not os.path.isfile(full):
+        rng = re.fullmatch(r"(.+)#L(\d+)-L(\d+)", p)  # "path#L120-L260": only those lines (deep parts of big files)
+        full = os.path.normpath(os.path.join(root, rng.group(1) if rng else p))
+        if not full.startswith(root + os.sep) or not os.path.isfile(full) or (rng and int(rng.group(2)) > int(rng.group(3))):
             out.append(f"--- {p}: (not found)")
             continue
-        text = open(full, encoding="utf-8", errors="replace").read()[: max(0, limit - used)]
+        text = open(full, encoding="utf-8", errors="replace").read()
+        if rng:
+            text = "\n".join(text.splitlines()[int(rng.group(2)) - 1 : int(rng.group(3))])
+        text = text[: max(0, limit - used)]
         used += len(text)
         out.append(f"--- {p} ---\n{text}")
         if used >= limit:

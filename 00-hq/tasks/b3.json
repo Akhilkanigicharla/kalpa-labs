@@ -917,9 +917,9 @@
   "priority": "P2",
   "owner": "Echo",
   "context_chars": 60000,
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-10T06:00:00Z",
-  "updated": "2026-12-10T04:46:30Z",
+  "updated": "2026-12-10T06:50:00Z",
   "tries": 0,
   "id": "K335",
   "title": "A418 goldfish review: TG TET memory notes for the 11 Paper I Telugu content + pedagogy lines",
@@ -936,9 +936,9 @@
   "priority": "P2",
   "owner": "Echo",
   "context_chars": 60000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-10T08:30:00Z",
-  "updated": "2026-12-10T04:47:31Z",
+  "updated": "2026-12-10T06:50:00Z",
   "tries": 0,
   "id": "K336",
   "min_items": 26,
@@ -987,5 +987,41 @@
   "output": "00-hq/knowledge/K338.md",
   "title": "A418 prep: memory note drafts (EN + Telugu) for the TG TET Paper II Mathematics content + pedagogy lines",
   "details": "Read 03-kits/exam-kits/exams/tg-tet.json, Paper II sections whose names start with 'Mathematics'. Number the rows and copy each line word for word into the first column. For each line write one memory note in the style of memory/tg-tet.json: English 150-350 characters and Telugu 150-350 characters with the same content and the same digits; Class VI-VIII formulas with one worked example each, checked by arithmetic. Only standard textbook facts; write 'unsure' instead of guessing. Table: | n | line | English note | Telugu note |."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "context_chars": 40000,
+  "status": "todo",
+  "created": "2026-12-10T06:50:00Z",
+  "updated": "2026-12-10T06:50:00Z",
+  "tries": 0,
+  "min_items": 10,
+  "id": "K339",
+  "title": "A418 goldfish review (retry with a line range): TG TET memory notes for the 11 Paper I Telugu lines",
+  "read": [
+   "03-kits/exam-kits/memory/tg-tet.json#L379-L433"
+  ],
+  "output": "00-hq/knowledge/K339.md",
+  "details": "The text you get is a slice of 03-kits/exam-kits/memory/tg-tet.json holding 11 notes (fields 'topic', 'en', 'te') for the TG TET Paper I 'Language I (Telugu)' lines. You are a Telangana D.El.Ed Telugu lecturer reading it cold. A row may say 'fine' only if you quote one exact phrase from that note's 'te' field. Otherwise quote the exact wrong words, say what is wrong, and give the correct version with its TS SCERT textbook or D.El.Ed source. Check sandhi examples, 8 vibhaktulu, Utpalamala/Champakamala letters and yati, poet-work pairs, Telugu spelling. Write 'unsure' instead of guessing. Table: | n | topic (first 60 characters) | quoted words from te | problem | correct version and source |."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "context_chars": 40000,
+  "status": "todo",
+  "created": "2026-12-10T06:50:00Z",
+  "updated": "2026-12-10T06:50:00Z",
+  "tries": 0,
+  "min_items": 10,
+  "id": "K340",
+  "title": "A418 goldfish review: TG TET memory notes for the 26 Paper I English content + pedagogy lines",
+  "read": [
+   "03-kits/exam-kits/memory/tg-tet.json#L434-L564"
+  ],
+  "output": "00-hq/knowledge/K340.md",
+  "details": "The text you get is a slice of 03-kits/exam-kits/memory/tg-tet.json holding 26 notes (fields 'topic', 'en', 'te') for the TG TET Paper I 'Language II (English)' lines. You are a D.El.Ed English methods lecturer reading it cold. A row may say 'fine' only if you quote one exact phrase from that note's 'en' field. Otherwise quote the exact wrong words, say what is wrong, and give the correct version with a standard grammar or ELT source (Wren & Martin, NCERT, NCF 2005). Check grammar rules and examples, the 44 phonemes, method names and their authors, and that each 'te' says the same as its 'en'. Write 'unsure' instead of guessing. Table: | n | topic (first 60 characters) | quoted words | problem | correct version and source |."
  }
 ]

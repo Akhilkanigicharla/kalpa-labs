@@ -141,6 +141,14 @@ class Runner(unittest.TestCase):
         self.assertGreater(len(R.read_context(["big.md"], self.root, 25000)), 24000)
         self.assertEqual(R.context_limit({"context_chars": 999999}), R.MAX_CONTEXT_CAP)
         self.assertEqual(R.context_limit({}), R.MAX_CONTEXT)
+
+    def test_read_line_range(self):
+        # A418, 10 Dec 2026: goldfish reviews of notes deep in a 140 KB file only ever saw its head; "path#L3-L4" reads lines 3-4
+        open(os.path.join(self.root, "n.json"), "w").write("a\nb\nc\nd\ne\n")
+        out = R.read_context(["n.json#L3-L4"], self.root)
+        self.assertIn("--- n.json#L3-L4 ---\nc\nd", out)
+        self.assertNotIn("b", out.split("---\n", 1)[1])
+        self.assertIn("(not found)", R.read_context(["../x#L1-L2", "n.json#L9-L"], self.root))
     def test_lessons_are_stored_and_recalled(self):
         R.apply(self.task, {"draft": "d", "model": "m", "verdict": "FIX:\n- mark the pilot price UNVERIFIED", "vmodel": "v"}, self.root)
         self.task.pop("vigil_notes", None)

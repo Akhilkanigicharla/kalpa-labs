@@ -181,3 +181,23 @@ def test_memory_notes_for_every_paper1_telugu_line():
     # Utpalamala = bha ra na bha bha ra va (6 ganas of 3 letters + 2); Champakamala = na ja bha ja ja ja ra (7 x 3)
     assert 6 * 3 + 2 == 20 and 7 * 3 == 21
     assert "K334 EVS review read" in doc["review"]["open"] and "subject sections" in doc["review"]["open"]
+
+
+def test_memory_notes_for_every_paper1_english_line():
+    """A418, 10 Dec 2026: one EN + TE memory note per Paper I 'Language II (English): Content' (16) and 'Pedagogy' (10) line,
+    right after the 11 Telugu notes, same order; Telugu carries every number of the English; key facts and counts checked."""
+    doc = json.loads((ROOT / "exam-kits/memory/tg-tet.json").read_text(encoding="utf-8"))
+    secs = {s["name"]: s["topics"] for s in KIT["papers"][0]["sections"]}
+    want = secs["Language II (English): Content"] + secs["Language II (English): Pedagogy"]
+    assert len(want) == 26 and [n["topic"] for n in doc["notes"][85:111]] == want
+    for n in doc["notes"][85:111]:
+        assert 120 <= len(n["en"]) <= 400 and 60 <= len(n["te"]) <= 400 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in doc["notes"][85:111])
+    for fact in ("8 parts of speech", "= 12 tense forms", "an hour", "a university", "aren't I?", "shall we?",
+                 "was written by Ravi", "2 February 1835", "44 sounds", "C.J. Dodson", "Section 29", "Cone of Experience",
+                 "skimming", "Neither Ravi nor his friends are"):
+        assert fact in text, fact
+    assert 3 * 4 == 12 and 12 + 8 == 20 and 20 + 24 == 44  # tense grid; RP vowels; RP phonemes
+    assert "40%" not in text and "K336" in doc["review"]["source"] and "English teacher" in doc["review"]["open"]

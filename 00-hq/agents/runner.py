@@ -379,7 +379,7 @@ def vigil_ok(verdict):
     return bool(re.match(r"\s*PASS\b", parse_verdict(verdict)[0], re.I))
 
 
-def work(task, env, post=http_post, root=ROOT):
+def work(task, env, post=http_post, root=ROOT, models=None):
     sys_msg = (f"You are {task.get('owner', 'a Kalpa Labs agent')}, an agent of Kalpa Labs (Hyderabad, one founder, Akhil). "
                f"Write the finished deliverable, ready to use, not a plan to make it.\n{RULES}\n{style_rules(root)}\n"
                + (f"\nYOUR PLAYBOOK:\n{playbook(task.get('playbook'), root)}" if task.get("playbook") else ""))
@@ -402,7 +402,7 @@ def work(task, env, post=http_post, root=ROOT):
     if web:
         user += f"\n\n{web}"
     kind = task_kind(task)
-    draft, model = call(ROUTES[kind], [{"role": "system", "content": sys_msg}, {"role": "user", "content": user}], env, post)
+    draft, model = call(models or ROUTES[kind], [{"role": "system", "content": sys_msg}, {"role": "user", "content": user}], env, post)
     if not draft:
         return None
     need = int(task.get("min_items") or 0)

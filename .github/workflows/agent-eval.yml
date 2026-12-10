@@ -8,11 +8,11 @@ on:
     paths: ["00-hq/agents/eval_quality.py", "00-hq/agents/evals/golden-quality.json"]
 permissions:
   contents: read
-concurrency: { group: agent-eval, cancel-in-progress: false }
+concurrency: { group: agents, cancel-in-progress: false }  # never shares the free per-minute limits with a live agents run
 jobs:
   eval:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - name: Score old drafts and new drafts with the same jury

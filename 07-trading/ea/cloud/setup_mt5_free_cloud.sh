@@ -59,6 +59,14 @@ if swapon --show | grep -q /swapfile; then ok "swap already on"; else
 fi
 
 say "2/7 Wine + invisible screen"
+# A480: a redeploy (KEEP_LOGIN=1) on a server where wine and MT5 already work skips the installs, so the
+# wine-staging build that runs MT5 is not upgraded under it.
+SKIP_INSTALL=0
+if [ "${KEEP_LOGIN:-0}" = "1" ] && [ "$DRY_RUN" != "1" ] && command -v wine >/dev/null 2>&1 && [ -f "${MT5_DIR}/terminal64.exe" ]; then
+  SKIP_INSTALL=1; ok "redeploy: wine and MT5 already installed, installs skipped"
+  systemctl stop kalpa-watchdog.timer kalpa-mt5 2>/dev/null || true; pkill -f terminal64.exe || true; sleep 3   # step 7 starts both again
+fi
+if [ "$SKIP_INSTALL" = "0" ]; then
 run apt-get update -qq
 run env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq xvfb x11vnc cabextract curl unzip ca-certificates
 if [ "$MODE" = "wine" ]; then
@@ -82,6 +90,7 @@ else
     run env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq "$deb"
   done
 fi
+fi   # SKIP_INSTALL
 if [ "$DRY_RUN" != "1" ]; then wine --version >/dev/null || fail "wine not working"; ok "$(wine --version)"; fi
 
 say "3/7 MetaTrader 5"

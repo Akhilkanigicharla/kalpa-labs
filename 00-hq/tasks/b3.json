@@ -870,9 +870,9 @@
   ],
   "details": "Read 03-kits/exam-kits/memory/tg-tet.json (32 notes, fields 'en' and 'te'). You are a Telangana D.El.Ed lecturer reading it cold. Before writing a row, quote the exact words you think are wrong and search the note for any term you call missing: only report what is really there or really absent. For each note with a wrong fact (theorist, stage, age, year, Act or Section number), a Telugu sentence that says something different from the English, or a Telugu term a TG TET student would not know, write one row: | topic (first 60 characters) | wrong words, quoted | problem | correct version and the textbook or Act it comes from |. Skip fine notes. End with 'Notes checked: N'. Do not add new content.",
   "output": "00-hq/knowledge/K332.md",
-  "updated": "2026-12-09T22:46:50Z",
-  "tries": 1,
-  "vigil_notes": "FIX: incomplete, 0 of 10 required items. Write all 10, numbered 1 to 10."
+  "updated": "2026-12-10T00:51:51Z",
+  "tries": 2,
+  "vigil_notes": "FIX:\n- Mark all facts not present in the repo files as UNVERIFIED.\n- Remove external historical claims not found in the source json.\n- Keep the response strictly aligned with the verified repo text.\n- Ensure any added notes follow the unverified rule.\n- Limit the bullet fixes to a maximum of 5."
  },
  {
   "world": "b3",
@@ -889,8 +889,9 @@
   ],
   "details": "Read 03-kits/exam-kits/memory/tg-tet.json, notes 33 to 53 (the Paper I 'Mathematics: Content' and 'Mathematics: Pedagogy' lines; fields 'en' and 'te'). You are a Telangana D.El.Ed maths lecturer reading it cold. Before writing a row, quote the exact words you think are wrong and search the note for any term you call missing: only report what is really there or really absent. For each note with a wrong formula, number, name or date, a Telugu sentence that says something different from the English, or a Telugu term a TS SCERT Telugu-medium student would not know, write one row: | topic (first 60 characters) | wrong words, quoted | problem | correct version and its textbook source |. Number the rows 1 to N. Skip fine notes. End with 'Notes checked: N'. Do not add new content.",
   "output": "00-hq/knowledge/K333.md",
-  "updated": "2026-12-10T06:00:00Z",
-  "tries": 0
+  "updated": "2026-12-10T00:53:24Z",
+  "tries": 1,
+  "vigil_notes": "FIX: incomplete, 5 of 10 required items. Write all 10, numbered 1 to 10."
  },
  {
   "world": "b3",

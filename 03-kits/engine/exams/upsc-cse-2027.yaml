@@ -1,0 +1,193 @@
+# UPSC CSE 2027 · Kalpa exam kit data. How to edit: see ../README.md.
+# Syllabus: every topic row is a row of ../exam-kits/exams/upsc-cse.json, which is checked word for word against UPSC Notice No. 05/2026-CSE
+# (research/official/upsc-cse-official-2026.txt; tests/test_official_coverage_upsccse.py). tests/test_upsc_2027.py keeps the two in sync.
+# No change to the scheme or syllabus for 2027 was notified by 10 Dec 2026 (upsc.gov.in; Legacy IAS, eduadvice, UnderstandUPSC): the 2027 Notice is due 13 Jan 2027, re-check then.
+id: upsc-cse-2027
+short: UPSC CSE 2027
+name: UPSC Civil Services Examination 2027 (Prelims + Mains General Studies)
+body: Union Public Service Commission (UPSC)
+category: central-govt
+official_site: https://upsc.gov.in
+languages: [en]
+checked_on: 2026-12-10
+
+stages:
+  - {name: "Preliminary: 2 objective papers of 200 marks and two hours each; one-third of a question's marks cut for each wrong answer; General Studies Paper-II (CSAT) only needs 33% (qualifying); Paper-I marks decide who goes to Mains"}
+  - {name: "Main: 9 essay-type papers of three hours each: Paper-A Indian Language and Paper-B English (300 marks each, qualifying at 25%), then Essay, General Studies I to IV and two Optional papers (250 marks each, 1750 in all)"}
+  - {name: "Interview/Personality Test: 275 marks; Grand Total 2025"}
+
+key_dates:
+  - {event: "Notification: CSE 2027", status: CONFIRMED, date: 2027-01-13, source: "https://www.upsc.gov.in/examinations/exam-calendar", note: "UPSC Annual Calendar 2027 (uploaded 20 May 2026 on upsc.gov.in), read 10 Dec 2026; cross-checked with Vision IAS, Drishti IAS and Vajiram & Ravi. UPSC says calendar dates may change. Last date to apply: 2 Feb 2027."}
+  - {event: "Preliminary exam: CSE 2027", status: CONFIRMED, date: 2027-05-23, source: "https://www.upsc.gov.in/examinations/exam-calendar", note: "UPSC Annual Calendar 2027 (uploaded 20 May 2026 on upsc.gov.in), read 10 Dec 2026; cross-checked with Vision IAS, Drishti IAS and Vajiram & Ravi. UPSC says calendar dates may change. Sunday, one day."}
+  - {event: "Main exam starts: CSE 2027", status: CONFIRMED, date: 2027-08-20, source: "https://www.upsc.gov.in/examinations/exam-calendar", note: "UPSC Annual Calendar 2027 (uploaded 20 May 2026 on upsc.gov.in), read 10 Dec 2026; cross-checked with Vision IAS, Drishti IAS and Vajiram & Ravi. UPSC says calendar dates may change. Five days."}
+  - {event: "Prelims result", status: NOT_ANNOUNCED, date: null, source: "https://upsc.gov.in", note: "UPSC gives no date ahead; it comes on upsc.gov.in."}
+
+plan: {topics_per_day: 2, reminder_time: "06:30", revision_days: [1, 3, 7, 21]}
+
+materials:
+  - {title: "UPSC official site: notices, previous question papers, answer keys", url: "https://upsc.gov.in", kind: official, status: TO_VERIFY}
+  - {title: "NCERT textbooks (free PDFs, classes 6 to 12)", url: "https://ncert.nic.in/textbook.php", kind: textbook, status: TO_VERIFY}
+  - {title: "PIB press releases for current affairs", url: "https://pib.gov.in", kind: current-affairs, status: TO_VERIFY}
+  - {title: "Economic Survey and Union Budget (free)", url: "https://www.indiabudget.gov.in", kind: official, status: TO_VERIFY}
+  - {title: "PRS Legislative Research: bills and policy summaries", url: "https://prsindia.org", kind: current-affairs, status: TO_VERIFY}
+
+youtube:
+  query_template: "UPSC {topic}"
+
+subjects:
+  - name: "Paper I (General Studies Paper-I)"
+    paper: Prelims
+    videos:
+      - {query: "UPSC Paper I strategy", status: TO_CURATE, url: null}
+    topics:
+      - {en: "Current events of national and international importance"}
+      - {en: "History of India and Indian National Movement"}
+      - {en: "Indian and World Geography: Physical, Social, Economic Geography of India and the World"}
+      - {en: "Indian Polity and Governance: Constitution, Political System, Panchayati Raj, Public Policy, Rights Issues, etc."}
+      - {en: "Economic and Social Development: Sustainable Development, Poverty, Inclusion, Demographics, Social Sector Initiatives, etc."}
+      - {en: "General issues on Environmental ecology, Bio-diversity and Climate Change that do not require subject specialization"}
+      - {en: "General Science"}
+  - name: "Paper II (General Studies Paper-II, qualifying)"
+    paper: Prelims
+    videos:
+      - {query: "UPSC Paper II strategy", status: TO_CURATE, url: null}
+    topics:
+      - {en: "Comprehension"}
+      - {en: "Interpersonal skills including communication skills"}
+      - {en: "Logical reasoning and analytical ability"}
+      - {en: "Decision making and problem solving"}
+      - {en: "General mental ability"}
+      - {en: "Basic numeracy (numbers and their relations, orders of magnitude, etc.) (Class X level), Data interpretation (charts, graphs, tables, data sufficiency etc.; Class X level)"}
+  - name: "Paper-A: Indian Language (qualifying)"
+    paper: Mains
+    videos:
+      - {query: "UPSC Paper-A strategy", status: TO_CURATE, url: null}
+    topics:
+      - {en: "Indian Language paper: Comprehension of given passages"}
+      - {en: "Indian Language paper: Precis Writing"}
+      - {en: "Indian Language paper: Usage and Vocabulary"}
+      - {en: "Indian Language paper: Short Essays"}
+      - {en: "Indian Language paper: Translation from English to the Indian Language and vice-versa"}
+  - name: "Paper-B: English (qualifying)"
+    paper: Mains
+    videos:
+      - {query: "UPSC Paper-B strategy", status: TO_CURATE, url: null}
+    topics:
+      - {en: "English paper: Comprehension of given passages"}
+      - {en: "English paper: Precis Writing"}
+      - {en: "English paper: Usage and Vocabulary"}
+      - {en: "English paper: Short Essays"}
+  - name: "Paper-I: Essay"
+    paper: Mains
+    videos:
+      - {query: "UPSC Paper-I strategy", status: TO_CURATE, url: null}
+    topics:
+      - {en: "Essays on multiple topics: keep closely to the subject of the essay, arrange ideas in orderly fashion and write concisely; credit will be given for effective and exact expression"}
+  - name: "Paper-II: General Studies-I (Indian Heritage and Culture, History and Geography of the World and Society)"
+    paper: Mains
+    videos:
+      - {query: "UPSC Paper-II strategy", status: TO_CURATE, url: null}
+    topics:
+      - {en: "Indian culture: the salient aspects of Art Forms, literature and Architecture from ancient to modern times"}
+      - {en: "Modern Indian history from about the middle of the eighteenth century until the present: significant events, personalities, issues"}
+      - {en: "The Freedom Struggle: its various stages and important contributors/contributions from different parts of the country"}
+      - {en: "Post-independence consolidation and reorganization within the country"}
+      - {en: "History of the world: events from 18th century such as industrial revolution, world wars, redrawal of national boundaries, colonization, decolonization, political philosophies like communism, capitalism, socialism etc.; their forms and effect on the society"}
+      - {en: "Salient features of Indian Society, Diversity of India"}
+      - {en: "Role of women and women's organization, population and associated issues, poverty and developmental issues, urbanization, their problems and their remedies"}
+      - {en: "Effects of globalization on Indian society"}
+      - {en: "Social empowerment, communalism, regionalism & secularism"}
+      - {en: "Salient features of world's physical geography"}
+      - {en: "Distribution of key natural resources across the world (including South Asia and the Indian sub-continent)"}
+      - {en: "Factors responsible for the location of primary, secondary, and tertiary sector industries in various parts of the world (including India)"}
+      - {en: "Important Geophysical phenomena such as earthquakes, Tsunami, Volcanic activity, cyclone etc., geographical features and their location; changes in critical geographical features (including water-bodies and ice-caps) and in flora and fauna and the effects of such changes"}
+  - name: "Paper-III: General Studies-II (Governance, Constitution, Polity, Social Justice and International relations)"
+    paper: Mains
+    videos:
+      - {query: "UPSC Paper-III strategy", status: TO_CURATE, url: null}
+    topics:
+      - {en: "Indian Constitution: historical underpinnings, evolution, features, amendments, significant provisions and basic structure"}
+      - {en: "Functions and responsibilities of the Union and the States, issues and challenges pertaining to the federal structure, devolution of powers and finances up to local levels and challenges therein"}
+      - {en: "Separation of powers between various organs dispute redressal mechanisms and institutions"}
+      - {en: "Comparison of the Indian constitutional scheme with that of other countries"}
+      - {en: "Parliament and State legislatures: structure, functioning, conduct of business, powers & privileges and issues arising out of these"}
+      - {en: "Structure, organization and functioning of the Executive and the Judiciary; Ministries and Departments of the Government"}
+      - {en: "Pressure groups and formal/informal associations and their role in the Polity"}
+      - {en: "Salient features of the Representation of People's Act"}
+      - {en: "Appointment to various Constitutional posts, powers, functions and responsibilities of various Constitutional Bodies"}
+      - {en: "Statutory, regulatory and various quasi-judicial bodies"}
+      - {en: "Government policies and interventions for development in various sectors and issues arising out of their design and implementation"}
+      - {en: "Development processes and the development industry: the role of NGOs, SHGs, various groups and associations, donors, charities, institutional and other stakeholders"}
+      - {en: "Welfare schemes for vulnerable sections of the population by the Centre and States and the performance of these schemes"}
+      - {en: "Mechanisms, laws, institutions and Bodies constituted for the protection and betterment of these vulnerable sections"}
+      - {en: "Issues relating to development and management of Social Sector/Services relating to Health, Education, Human Resources"}
+      - {en: "Issues relating to poverty and hunger"}
+      - {en: "Important aspects of governance, transparency and accountability, e-governance: applications, models, successes, limitations, and potential"}
+      - {en: "Citizens charters, transparency & accountability and institutional and other measures"}
+      - {en: "Role of civil services in a democracy"}
+      - {en: "India and its neighborhood: relations"}
+      - {en: "Bilateral, regional and global groupings and agreements involving India and/or affecting India's interests"}
+      - {en: "Effect of policies and politics of developed and developing countries on India's interests, Indian diaspora"}
+      - {en: "Important International institutions, agencies and fora: their structure, mandate"}
+  - name: "Paper-IV: General Studies-III (Technology, Economic Development, Bio-diversity, Environment, Security and Disaster Management)"
+    paper: Mains
+    videos:
+      - {query: "UPSC Paper-IV strategy", status: TO_CURATE, url: null}
+    topics:
+      - {en: "Indian Economy and issues relating to planning, mobilization of resources, growth, development and employment"}
+      - {en: "Inclusive growth and issues arising from it"}
+      - {en: "Government Budgeting"}
+      - {en: "Major crops, cropping patterns in various parts of the country, different types of irrigation and irrigation systems, storage, transport and marketing of agricultural produce and issues and related constraints"}
+      - {en: "e-technology in the aid of farmers"}
+      - {en: "Issues related to direct and indirect farm subsidies and minimum support prices"}
+      - {en: "Public Distribution System: objectives, functioning, limitations, revamping; issues of buffer stocks and food security"}
+      - {en: "Technology missions; economics of animal-rearing"}
+      - {en: "Food processing and related industries in India: scope and significance, location, upstream and downstream requirements, supply chain management"}
+      - {en: "Land reforms in India"}
+      - {en: "Effects of liberalization on the economy, changes in industrial policy and their effects on industrial growth"}
+      - {en: "Infrastructure: Energy, Ports, Roads, Airports, Railways etc."}
+      - {en: "Investment models"}
+      - {en: "Science and Technology: developments and their applications and effects in everyday life"}
+      - {en: "Achievements of Indians in science & technology; indigenization of technology and developing new technology"}
+      - {en: "Awareness in the fields of IT, Space, Computers, robotics, nano-technology, bio-technology and issues relating to intellectual property rights"}
+      - {en: "Conservation, environmental pollution and degradation, environmental impact assessment"}
+      - {en: "Disaster and disaster management"}
+      - {en: "Linkages between development and spread of extremism"}
+      - {en: "Role of external state and non-state actors in creating challenges to internal security"}
+      - {en: "Challenges to internal security through communication networks, role of media and social networking sites in internal security challenges, basics of cyber security"}
+      - {en: "Money-laundering and its prevention"}
+      - {en: "Security challenges and their management in border areas; linkages of organized crime with terrorism"}
+      - {en: "Various Security forces and agencies and their mandate"}
+  - name: "Paper-V: General Studies-IV (Ethics, Integrity and Aptitude)"
+    paper: Mains
+    videos:
+      - {query: "UPSC Paper-V strategy", status: TO_CURATE, url: null}
+    topics:
+      - {en: "Ethics and Human Interface: Essence, determinants and consequences of Ethics in human actions; dimensions of ethics; ethics in private and public relationships"}
+      - {en: "Human Values: lessons from the lives and teachings of great leaders, reformers and administrators; role of family society and educational institutions in inculcating values"}
+      - {en: "Attitude: content, structure, function; its influence and relation with thought and behaviour; moral and political attitudes; social influence and persuasion"}
+      - {en: "Aptitude and foundational values for Civil Service, integrity, impartiality and non-partisanship, objectivity, dedication to public service, empathy, tolerance and compassion towards the weaker-sections"}
+      - {en: "Emotional intelligence: concepts, and their utilities and application in administration and governance"}
+      - {en: "Contributions of moral thinkers and philosophers from India and world"}
+      - {en: "Public/Civil service values and Ethics in Public administration: Status and problems; ethical concerns and dilemmas in government and private institutions; laws, rules, regulations and conscience as sources of ethical guidance"}
+      - {en: "Accountability and ethical governance; strengthening of ethical and moral values in governance; ethical issues in international relations and funding; corporate governance"}
+      - {en: "Probity in Governance: Concept of public service; Philosophical basis of governance and probity"}
+      - {en: "Information sharing and transparency in government, Right to Information, Codes of Ethics, Codes of Conduct, Citizen's Charters, Work culture, Quality of service delivery, Utilization of public funds, challenges of corruption"}
+      - {en: "Case Studies on above issues"}
+  - name: "Paper-VI and Paper-VII: Optional Subject (syllabus not in this kit)"
+    paper: Mains
+    videos:
+      - {query: "UPSC Paper-VI and Paper-VII strategy", status: TO_CURATE, url: null}
+    topics:
+      - {en: "Optional Subject - Paper 1 (the subject you choose; its syllabus is in the official notice, not in this kit)"}
+      - {en: "Optional Subject - Paper 2 (the subject you choose; its syllabus is in the official notice, not in this kit)"}
+  - name: "Interview/Personality Test"
+    paper: Interview
+    videos:
+      - {query: "UPSC Interview/Personality Test strategy", status: TO_CURATE, url: null}
+    topics:
+      - {en: "Record of the candidate's career; questions on matters of general interest"}
+      - {en: "Intellectual qualities, social traits and interest in current affairs"}
+      - {en: "Qualities to be judged: mental alertness, critical powers of assimilation, clear and logical exposition, balance of judgement"}
+      - {en: "Qualities to be judged: variety and depth of interest, ability for social cohesion and leadership, intellectual and moral integrity"}
+      - {en: "Intelligent interest in special subjects of academic study, events happening within and outside the candidate's own State or Country, modern currents of thought and new discoveries"}

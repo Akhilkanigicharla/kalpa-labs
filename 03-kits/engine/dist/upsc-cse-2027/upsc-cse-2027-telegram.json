@@ -1,0 +1,1000 @@
+{
+"exam": "upsc-cse-2027",
+"short": "UPSC CSE 2027",
+"timezone": "Asia/Kolkata",
+"start": "2026-12-11",
+"topics_per_day": 2,
+"flow": "BotBhai Telegram (01-botbhai/botbhai/core/functions/telegram.js) · Library of Ranks channel / opted-in subscribers",
+"method": "sendMessage",
+"rules": [
+"At most one message a day per language.",
+"Send only to people who joined or opted in.",
+"No 'only today' or rank-guarantee wording.",
+"This file sends nothing; the bot flow fills chat_id and sends."
+],
+"messages": [
+{
+"id": "upsc-cse-2027-20261211-en",
+"send_at": "2026-12-11T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study"
+],
+"text": "📚 UPSC CSE 2027 · Day 1\nNew today:\n• Current events of national and international importance\n• History of India and Indian National Movement\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20261212-en",
+"send_at": "2026-12-12T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 2\nNew today:\n• Indian and World Geography: Physical, Social, Economic Geography of India and the World\n• Indian Polity and Governance: Constitution, Political System, Panchayati Raj, Public Policy, Rights Issues, etc.\nRevise today:\n• Current events of national and international importance\n• History of India and Indian National Movement\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20261213-en",
+"send_at": "2026-12-13T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision",
+"weekly"
+],
+"text": "📚 UPSC CSE 2027 · Day 3\nNew today:\n• Economic and Social Development: Sustainable Development, Poverty, Inclusion, Demographics, Social Sector Initiatives, etc.\n• General issues on Environmental ecology, Bio-diversity and Climate Change that do not require subject specialization\nRevise today:\n• Indian and World Geography: Physical, Social, Economic Geography of India and the World\n• Indian Polity and Governance: Constitution, Political System, Panchayati Raj, Public Policy, Rights Issues, etc.\nMark them Done in your tracker.\n🗓 Weekly check: update your progress %.\nNot announced yet: Prelims result. Only trust https://upsc.gov.in."
+},
+{
+"id": "upsc-cse-2027-20261214-en",
+"send_at": "2026-12-14T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 4\nNew today:\n• General Science\n• Comprehension\nRevise today:\n• Current events of national and international importance\n• History of India and Indian National Movement\n• Economic and Social Development: Sustainable Development, Poverty, Inclusion, Demographics, Social Sector Initiatives, etc.\n• General issues on Environmental ecology, Bio-diversity and Climate Change that do not require subject specialization\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20261215-en",
+"send_at": "2026-12-15T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 5\nNew today:\n• Interpersonal skills including communication skills\n• Logical reasoning and analytical ability\nRevise today:\n• Indian and World Geography: Physical, Social, Economic Geography of India and the World\n• Indian Polity and Governance: Constitution, Political System, Panchayati Raj, Public Policy, Rights Issues, etc.\n• General Science\n• Comprehension\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20261216-en",
+"send_at": "2026-12-16T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 6\nNew today:\n• Decision making and problem solving\n• General mental ability\nRevise today:\n• Economic and Social Development: Sustainable Development, Poverty, Inclusion, Demographics, Social Sector Initiatives, etc.\n• General issues on Environmental ecology, Bio-diversity and Climate Change that do not require subject specialization\n• Interpersonal skills including communication skills\n• Logical reasoning and analytical ability\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20261217-en",
+"send_at": "2026-12-17T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 7\nNew today:\n• Basic numeracy (numbers and their relations, orders of magnitude, etc.) (Class X level), Data interpretation (charts, graphs, tables, data sufficiency etc.; Class X level)\n• Indian Language paper: Comprehension of given passages\nRevise today:\n• General Science\n• Comprehension\n• Decision making and problem solving\n• General mental ability\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20261218-en",
+"send_at": "2026-12-18T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 8\nNew today:\n• Indian Language paper: Precis Writing\n• Indian Language paper: Usage and Vocabulary\nRevise today:\n• Current events of national and international importance\n• History of India and Indian National Movement\n• Interpersonal skills including communication skills\n• Logical reasoning and analytical ability\n• Basic numeracy (numbers and their relations, orders of magnitude, etc.) (Class X level), Data interpretation (charts, graphs, tables, data sufficiency etc.; Class X level)\n• Indian Language paper: Comprehension of given passages\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20261219-en",
+"send_at": "2026-12-19T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 9\nNew today:\n• Indian Language paper: Short Essays\n• Indian Language paper: Translation from English to the Indian Language and vice-versa\nRevise today:\n• Indian and World Geography: Physical, Social, Economic Geography of India and the World\n• Indian Polity and Governance: Constitution, Political System, Panchayati Raj, Public Policy, Rights Issues, etc.\n• Decision making and problem solving\n• General mental ability\n• Indian Language paper: Precis Writing\n• Indian Language paper: Usage and Vocabulary\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20261220-en",
+"send_at": "2026-12-20T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision",
+"weekly"
+],
+"text": "📚 UPSC CSE 2027 · Day 10\nNew today:\n• English paper: Comprehension of given passages\n• English paper: Precis Writing\nRevise today:\n• Economic and Social Development: Sustainable Development, Poverty, Inclusion, Demographics, Social Sector Initiatives, etc.\n• General issues on Environmental ecology, Bio-diversity and Climate Change that do not require subject specialization\n• Basic numeracy (numbers and their relations, orders of magnitude, etc.) (Class X level), Data interpretation (charts, graphs, tables, data sufficiency etc.; Class X level)\n• Indian Language paper: Comprehension of given passages\n• Indian Language paper: Short Essays\n• Indian Language paper: Translation from English to the Indian Language and vice-versa\nMark them Done in your tracker.\n🗓 Weekly check: update your progress %.\nNot announced yet: Prelims result. Only trust https://upsc.gov.in."
+},
+{
+"id": "upsc-cse-2027-20261221-en",
+"send_at": "2026-12-21T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 11\nNew today:\n• English paper: Usage and Vocabulary\n• English paper: Short Essays\nRevise today:\n• General Science\n• Comprehension\n• Indian Language paper: Precis Writing\n• Indian Language paper: Usage and Vocabulary\n• English paper: Comprehension of given passages\n• English paper: Precis Writing\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20261222-en",
+"send_at": "2026-12-22T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 12\nNew today:\n• Essays on multiple topics: keep closely to the subject of the essay, arrange ideas in orderly fashion and write concisely; credit will be given for effective and exact expression\n• Indian culture: the salient aspects of Art Forms, literature and Architecture from ancient to modern times\nRevise today:\n• Interpersonal skills including communication skills\n• Logical reasoning and analytical ability\n• Indian Language paper: Short Essays\n• Indian Language paper: Translation from English to the Indian Language and vice-versa\n• English paper: Usage and Vocabulary\n• English paper: Short Essays\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20261223-en",
+"send_at": "2026-12-23T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 13\nNew today:\n• Modern Indian history from about the middle of the eighteenth century until the present: significant events, personalities, issues\n• The Freedom Struggle: its various stages and important contributors/contributions from different parts of the country\nRevise today:\n• Decision making and problem solving\n• General mental ability\n• English paper: Comprehension of given passages\n• English paper: Precis Writing\n• Essays on multiple topics: keep closely to the subject of the essay, arrange ideas in orderly fashion and write concisely; credit will be given for effective and exact expression\n• Indian culture: the salient aspects of Art Forms, literature and Architecture from ancient to modern times\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20261224-en",
+"send_at": "2026-12-24T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 14\nNew today:\n• Post-independence consolidation and reorganization within the country\n• History of the world: events from 18th century such as industrial revolution, world wars, redrawal of national boundaries, colonization, decolonization, political philosophies like communism, capitalism, socialism etc.; their forms and effect on the society\nRevise today:\n• Basic numeracy (numbers and their relations, orders of magnitude, etc.) (Class X level), Data interpretation (charts, graphs, tables, data sufficiency etc.; Class X level)\n• Indian Language paper: Comprehension of given passages\n• English paper: Usage and Vocabulary\n• English paper: Short Essays\n• Modern Indian history from about the middle of the eighteenth century until the present: significant events, personalities, issues\n• The Freedom Struggle: its various stages and important contributors/contributions from different parts of the country\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20261225-en",
+"send_at": "2026-12-25T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 15\nNew today:\n• Salient features of Indian Society, Diversity of India\n• Role of women and women's organization, population and associated issues, poverty and developmental issues, urbanization, their problems and their remedies\nRevise today:\n• Indian Language paper: Precis Writing\n• Indian Language paper: Usage and Vocabulary\n• Essays on multiple topics: keep closely to the subject of the essay, arrange ideas in orderly fashion and write concisely; credit will be given for effective and exact expression\n• Indian culture: the salient aspects of Art Forms, literature and Architecture from ancient to modern times\n• Post-independence consolidation and reorganization within the country\n• History of the world: events from 18th century such as industrial revolution, world wars, redrawal of national boundaries, colonization, decolonization, political philosophies like communism, capitalism, socialism etc.; their forms and effect on the society\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20261226-en",
+"send_at": "2026-12-26T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 16\nNew today:\n• Effects of globalization on Indian society\n• Social empowerment, communalism, regionalism & secularism\nRevise today:\n• Indian Language paper: Short Essays\n• Indian Language paper: Translation from English to the Indian Language and vice-versa\n• Modern Indian history from about the middle of the eighteenth century until the present: significant events, personalities, issues\n• The Freedom Struggle: its various stages and important contributors/contributions from different parts of the country\n• Salient features of Indian Society, Diversity of India\n• Role of women and women's organization, population and associated issues, poverty and developmental issues, urbanization, their problems and their remedies\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20261227-en",
+"send_at": "2026-12-27T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision",
+"weekly"
+],
+"text": "📚 UPSC CSE 2027 · Day 17\nNew today:\n• Salient features of world's physical geography\n• Distribution of key natural resources across the world (including South Asia and the Indian sub-continent)\nRevise today:\n• English paper: Comprehension of given passages\n• English paper: Precis Writing\n• Post-independence consolidation and reorganization within the country\n• History of the world: events from 18th century such as industrial revolution, world wars, redrawal of national boundaries, colonization, decolonization, political philosophies like communism, capitalism, socialism etc.; their forms and effect on the society\n• Effects of globalization on Indian society\n• Social empowerment, communalism, regionalism & secularism\nMark them Done in your tracker.\n🗓 Weekly check: update your progress %.\nNot announced yet: Prelims result. Only trust https://upsc.gov.in."
+},
+{
+"id": "upsc-cse-2027-20261228-en",
+"send_at": "2026-12-28T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 18\nNew today:\n• Factors responsible for the location of primary, secondary, and tertiary sector industries in various parts of the world (including India)\n• Important Geophysical phenomena such as earthquakes, Tsunami, Volcanic activity, cyclone etc., geographical features and their location; changes in critical geographical features (including water-bodies and ice-caps) and in flora and fauna and the effects of such changes\nRevise today:\n• English paper: Usage and Vocabulary\n• English paper: Short Essays\n• Salient features of Indian Society, Diversity of India\n• Role of women and women's organization, population and associated issues, poverty and developmental issues, urbanization, their problems and their remedies\n• Salient features of world's physical geography\n• Distribution of key natural resources across the world (including South Asia and the Indian sub-continent)\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20261229-en",
+"send_at": "2026-12-29T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 19\nNew today:\n• Indian Constitution: historical underpinnings, evolution, features, amendments, significant provisions and basic structure\n• Functions and responsibilities of the Union and the States, issues and challenges pertaining to the federal structure, devolution of powers and finances up to local levels and challenges therein\nRevise today:\n• Essays on multiple topics: keep closely to the subject of the essay, arrange ideas in orderly fashion and write concisely; credit will be given for effective and exact expression\n• Indian culture: the salient aspects of Art Forms, literature and Architecture from ancient to modern times\n• Effects of globalization on Indian society\n• Social empowerment, communalism, regionalism & secularism\n• Factors responsible for the location of primary, secondary, and tertiary sector industries in various parts of the world (including India)\n• Important Geophysical phenomena such as earthquakes, Tsunami, Volcanic activity, cyclone etc., geographical features and their location; changes in critical geographical features (including water-bodies and ice-caps) and in flora and fauna and the effects of such changes\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20261230-en",
+"send_at": "2026-12-30T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 20\nNew today:\n• Separation of powers between various organs dispute redressal mechanisms and institutions\n• Comparison of the Indian constitutional scheme with that of other countries\nRevise today:\n• Modern Indian history from about the middle of the eighteenth century until the present: significant events, personalities, issues\n• The Freedom Struggle: its various stages and important contributors/contributions from different parts of the country\n• Salient features of world's physical geography\n• Distribution of key natural resources across the world (including South Asia and the Indian sub-continent)\n• Indian Constitution: historical underpinnings, evolution, features, amendments, significant provisions and basic structure\n• Functions and responsibilities of the Union and the States, issues and challenges pertaining to the federal structure, devolution of powers and finances up to local levels and challenges therein\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20261231-en",
+"send_at": "2026-12-31T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 21\nNew today:\n• Parliament and State legislatures: structure, functioning, conduct of business, powers & privileges and issues arising out of these\n• Structure, organization and functioning of the Executive and the Judiciary; Ministries and Departments of the Government\nRevise today:\n• Post-independence consolidation and reorganization within the country\n• History of the world: events from 18th century such as industrial revolution, world wars, redrawal of national boundaries, colonization, decolonization, political philosophies like communism, capitalism, socialism etc.; their forms and effect on the society\n• Factors responsible for the location of primary, secondary, and tertiary sector industries in various parts of the world (including India)\n• Important Geophysical phenomena such as earthquakes, Tsunami, Volcanic activity, cyclone etc., geographical features and their location; changes in critical geographical features (including water-bodies and ice-caps) and in flora and fauna and the effects of such changes\n• Separation of powers between various organs dispute redressal mechanisms and institutions\n• Comparison of the Indian constitutional scheme with that of other countries\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270101-en",
+"send_at": "2027-01-01T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 22\nNew today:\n• Pressure groups and formal/informal associations and their role in the Polity\n• Salient features of the Representation of People's Act\nRevise today:\n• Current events of national and international importance\n• History of India and Indian National Movement\n• Salient features of Indian Society, Diversity of India\n• Role of women and women's organization, population and associated issues, poverty and developmental issues, urbanization, their problems and their remedies\n• Indian Constitution: historical underpinnings, evolution, features, amendments, significant provisions and basic structure\n• Functions and responsibilities of the Union and the States, issues and challenges pertaining to the federal structure, devolution of powers and finances up to local levels and challenges therein\n• Parliament and State legislatures: structure, functioning, conduct of business, powers & privileges and issues arising out of these\n• Structure, organization and functioning of the Executive and the Judiciary; Ministries and Departments of the Government\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270102-en",
+"send_at": "2027-01-02T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 23\nNew today:\n• Appointment to various Constitutional posts, powers, functions and responsibilities of various Constitutional Bodies\n• Statutory, regulatory and various quasi-judicial bodies\nRevise today:\n• Indian and World Geography: Physical, Social, Economic Geography of India and the World\n• Indian Polity and Governance: Constitution, Political System, Panchayati Raj, Public Policy, Rights Issues, etc.\n• Effects of globalization on Indian society\n• Social empowerment, communalism, regionalism & secularism\n• Separation of powers between various organs dispute redressal mechanisms and institutions\n• Comparison of the Indian constitutional scheme with that of other countries\n• Pressure groups and formal/informal associations and their role in the Polity\n• Salient features of the Representation of People's Act\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270103-en",
+"send_at": "2027-01-03T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision",
+"weekly"
+],
+"text": "📚 UPSC CSE 2027 · Day 24\nNew today:\n• Government policies and interventions for development in various sectors and issues arising out of their design and implementation\n• Development processes and the development industry: the role of NGOs, SHGs, various groups and associations, donors, charities, institutional and other stakeholders\nRevise today:\n• Economic and Social Development: Sustainable Development, Poverty, Inclusion, Demographics, Social Sector Initiatives, etc.\n• General issues on Environmental ecology, Bio-diversity and Climate Change that do not require subject specialization\n• Salient features of world's physical geography\n• Distribution of key natural resources across the world (including South Asia and the Indian sub-continent)\n• Parliament and State legislatures: structure, functioning, conduct of business, powers & privileges and issues arising out of these\n• Structure, organization and functioning of the Executive and the Judiciary; Ministries and Departments of the Government\n• Appointment to various Constitutional posts, powers, functions and responsibilities of various Constitutional Bodies\n• Statutory, regulatory and various quasi-judicial bodies\nMark them Done in your tracker.\n🗓 Weekly check: update your progress %.\nNot announced yet: Prelims result. Only trust https://upsc.gov.in."
+},
+{
+"id": "upsc-cse-2027-20270104-en",
+"send_at": "2027-01-04T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 25\nNew today:\n• Welfare schemes for vulnerable sections of the population by the Centre and States and the performance of these schemes\n• Mechanisms, laws, institutions and Bodies constituted for the protection and betterment of these vulnerable sections\nRevise today:\n• General Science\n• Comprehension\n• Factors responsible for the location of primary, secondary, and tertiary sector industries in various parts of the world (including India)\n• Important Geophysical phenomena such as earthquakes, Tsunami, Volcanic activity, cyclone etc., geographical features and their location; changes in critical geographical features (including water-bodies and ice-caps) and in flora and fauna and the effects of such changes\n• Pressure groups and formal/informal associations and their role in the Polity\n• Salient features of the Representation of People's Act\n• Government policies and interventions for development in various sectors and issues arising out of their design and implementation\n• Development processes and the development industry: the role of NGOs, SHGs, various groups and associations, donors, charities, institutional and other stakeholders\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270105-en",
+"send_at": "2027-01-05T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 26\nNew today:\n• Issues relating to development and management of Social Sector/Services relating to Health, Education, Human Resources\n• Issues relating to poverty and hunger\nRevise today:\n• Interpersonal skills including communication skills\n• Logical reasoning and analytical ability\n• Indian Constitution: historical underpinnings, evolution, features, amendments, significant provisions and basic structure\n• Functions and responsibilities of the Union and the States, issues and challenges pertaining to the federal structure, devolution of powers and finances up to local levels and challenges therein\n• Appointment to various Constitutional posts, powers, functions and responsibilities of various Constitutional Bodies\n• Statutory, regulatory and various quasi-judicial bodies\n• Welfare schemes for vulnerable sections of the population by the Centre and States and the performance of these schemes\n• Mechanisms, laws, institutions and Bodies constituted for the protection and betterment of these vulnerable sections\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270106-en",
+"send_at": "2027-01-06T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"date_alert",
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 27\n⏰ 7 days to Notification: CSE 2027 (13 Jan 2027). Official: https://www.upsc.gov.in/examinations/exam-calendar\nNew today:\n• Important aspects of governance, transparency and accountability, e-governance: applications, models, successes, limitations, and potential\n• Citizens charters, transparency & accountability and institutional and other measures\nRevise today:\n• Decision making and problem solving\n• General mental ability\n• Separation of powers between various organs dispute redressal mechanisms and institutions\n• Comparison of the Indian constitutional scheme with that of other countries\n• Government policies and interventions for development in various sectors and issues arising out of their design and implementation\n• Development processes and the development industry: the role of NGOs, SHGs, various groups and associations, donors, charities, institutional and other stakeholders\n• Issues relating to development and management of Social Sector/Services relating to Health, Education, Human Resources\n• Issues relating to poverty and hunger\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270107-en",
+"send_at": "2027-01-07T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 28\nNew today:\n• Role of civil services in a democracy\n• India and its neighborhood: relations\nRevise today:\n• Basic numeracy (numbers and their relations, orders of magnitude, etc.) (Class X level), Data interpretation (charts, graphs, tables, data sufficiency etc.; Class X level)\n• Indian Language paper: Comprehension of given passages\n• Parliament and State legislatures: structure, functioning, conduct of business, powers & privileges and issues arising out of these\n• Structure, organization and functioning of the Executive and the Judiciary; Ministries and Departments of the Government\n• Welfare schemes for vulnerable sections of the population by the Centre and States and the performance of these schemes\n• Mechanisms, laws, institutions and Bodies constituted for the protection and betterment of these vulnerable sections\n• Important aspects of governance, transparency and accountability, e-governance: applications, models, successes, limitations, and potential\n• Citizens charters, transparency & accountability and institutional and other measures\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270108-en",
+"send_at": "2027-01-08T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 29\nNew today:\n• Bilateral, regional and global groupings and agreements involving India and/or affecting India's interests\n• Effect of policies and politics of developed and developing countries on India's interests, Indian diaspora\nRevise today:\n• Indian Language paper: Precis Writing\n• Indian Language paper: Usage and Vocabulary\n• Pressure groups and formal/informal associations and their role in the Polity\n• Salient features of the Representation of People's Act\n• Issues relating to development and management of Social Sector/Services relating to Health, Education, Human Resources\n• Issues relating to poverty and hunger\n• Role of civil services in a democracy\n• India and its neighborhood: relations\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270109-en",
+"send_at": "2027-01-09T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 30\nNew today:\n• Important International institutions, agencies and fora: their structure, mandate\n• Indian Economy and issues relating to planning, mobilization of resources, growth, development and employment\nRevise today:\n• Indian Language paper: Short Essays\n• Indian Language paper: Translation from English to the Indian Language and vice-versa\n• Appointment to various Constitutional posts, powers, functions and responsibilities of various Constitutional Bodies\n• Statutory, regulatory and various quasi-judicial bodies\n• Important aspects of governance, transparency and accountability, e-governance: applications, models, successes, limitations, and potential\n• Citizens charters, transparency & accountability and institutional and other measures\n• Bilateral, regional and global groupings and agreements involving India and/or affecting India's interests\n• Effect of policies and politics of developed and developing countries on India's interests, Indian diaspora\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270110-en",
+"send_at": "2027-01-10T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision",
+"weekly"
+],
+"text": "📚 UPSC CSE 2027 · Day 31\nNew today:\n• Inclusive growth and issues arising from it\n• Government Budgeting\nRevise today:\n• English paper: Comprehension of given passages\n• English paper: Precis Writing\n• Government policies and interventions for development in various sectors and issues arising out of their design and implementation\n• Development processes and the development industry: the role of NGOs, SHGs, various groups and associations, donors, charities, institutional and other stakeholders\n• Role of civil services in a democracy\n• India and its neighborhood: relations\n• Important International institutions, agencies and fora: their structure, mandate\n• Indian Economy and issues relating to planning, mobilization of resources, growth, development and employment\nMark them Done in your tracker.\n🗓 Weekly check: update your progress %.\nNot announced yet: Prelims result. Only trust https://upsc.gov.in."
+},
+{
+"id": "upsc-cse-2027-20270111-en",
+"send_at": "2027-01-11T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 32\nNew today:\n• Major crops, cropping patterns in various parts of the country, different types of irrigation and irrigation systems, storage, transport and marketing of agricultural produce and issues and related constraints\n• e-technology in the aid of farmers\nRevise today:\n• English paper: Usage and Vocabulary\n• English paper: Short Essays\n• Welfare schemes for vulnerable sections of the population by the Centre and States and the performance of these schemes\n• Mechanisms, laws, institutions and Bodies constituted for the protection and betterment of these vulnerable sections\n• Bilateral, regional and global groupings and agreements involving India and/or affecting India's interests\n• Effect of policies and politics of developed and developing countries on India's interests, Indian diaspora\n• Inclusive growth and issues arising from it\n• Government Budgeting\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270112-en",
+"send_at": "2027-01-12T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"date_alert",
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 33\n⏰ Tomorrow: Notification: CSE 2027. Official: https://www.upsc.gov.in/examinations/exam-calendar\nNew today:\n• Issues related to direct and indirect farm subsidies and minimum support prices\n• Public Distribution System: objectives, functioning, limitations, revamping; issues of buffer stocks and food security\nRevise today:\n• Essays on multiple topics: keep closely to the subject of the essay, arrange ideas in orderly fashion and write concisely; credit will be given for effective and exact expression\n• Indian culture: the salient aspects of Art Forms, literature and Architecture from ancient to modern times\n• Issues relating to development and management of Social Sector/Services relating to Health, Education, Human Resources\n• Issues relating to poverty and hunger\n• Important International institutions, agencies and fora: their structure, mandate\n• Indian Economy and issues relating to planning, mobilization of resources, growth, development and employment\n• Major crops, cropping patterns in various parts of the country, different types of irrigation and irrigation systems, storage, transport and marketing of agricultural produce and issues and related constraints\n• e-technology in the aid of farmers\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270113-en",
+"send_at": "2027-01-13T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"date_alert",
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 34\n📌 Today: Notification: CSE 2027. All the best!\nNew today:\n• Technology missions; economics of animal-rearing\n• Food processing and related industries in India: scope and significance, location, upstream and downstream requirements, supply chain management\nRevise today:\n• Modern Indian history from about the middle of the eighteenth century until the present: significant events, personalities, issues\n• The Freedom Struggle: its various stages and important contributors/contributions from different parts of the country\n• Important aspects of governance, transparency and accountability, e-governance: applications, models, successes, limitations, and potential\n• Citizens charters, transparency & accountability and institutional and other measures\n• Inclusive growth and issues arising from it\n• Government Budgeting\n• Issues related to direct and indirect farm subsidies and minimum support prices\n• Public Distribution System: objectives, functioning, limitations, revamping; issues of buffer stocks and food security\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270114-en",
+"send_at": "2027-01-14T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 35\nNew today:\n• Land reforms in India\n• Effects of liberalization on the economy, changes in industrial policy and their effects on industrial growth\nRevise today:\n• Post-independence consolidation and reorganization within the country\n• History of the world: events from 18th century such as industrial revolution, world wars, redrawal of national boundaries, colonization, decolonization, political philosophies like communism, capitalism, socialism etc.; their forms and effect on the society\n• Role of civil services in a democracy\n• India and its neighborhood: relations\n• Major crops, cropping patterns in various parts of the country, different types of irrigation and irrigation systems, storage, transport and marketing of agricultural produce and issues and related constraints\n• e-technology in the aid of farmers\n• Technology missions; economics of animal-rearing\n• Food processing and related industries in India: scope and significance, location, upstream and downstream requirements, supply chain management\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270115-en",
+"send_at": "2027-01-15T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 36\nNew today:\n• Infrastructure: Energy, Ports, Roads, Airports, Railways etc.\n• Investment models\nRevise today:\n• Salient features of Indian Society, Diversity of India\n• Role of women and women's organization, population and associated issues, poverty and developmental issues, urbanization, their problems and their remedies\n• Bilateral, regional and global groupings and agreements involving India and/or affecting India's interests\n• Effect of policies and politics of developed and developing countries on India's interests, Indian diaspora\n• Issues related to direct and indirect farm subsidies and minimum support prices\n• Public Distribution System: objectives, functioning, limitations, revamping; issues of buffer stocks and food security\n• Land reforms in India\n• Effects of liberalization on the economy, changes in industrial policy and their effects on industrial growth\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270116-en",
+"send_at": "2027-01-16T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 37\nNew today:\n• Science and Technology: developments and their applications and effects in everyday life\n• Achievements of Indians in science & technology; indigenization of technology and developing new technology\nRevise today:\n• Effects of globalization on Indian society\n• Social empowerment, communalism, regionalism & secularism\n• Important International institutions, agencies and fora: their structure, mandate\n• Indian Economy and issues relating to planning, mobilization of resources, growth, development and employment\n• Technology missions; economics of animal-rearing\n• Food processing and related industries in India: scope and significance, location, upstream and downstream requirements, supply chain management\n• Infrastructure: Energy, Ports, Roads, Airports, Railways etc.\n• Investment models\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270117-en",
+"send_at": "2027-01-17T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision",
+"weekly"
+],
+"text": "📚 UPSC CSE 2027 · Day 38\nNew today:\n• Awareness in the fields of IT, Space, Computers, robotics, nano-technology, bio-technology and issues relating to intellectual property rights\n• Conservation, environmental pollution and degradation, environmental impact assessment\nRevise today:\n• Salient features of world's physical geography\n• Distribution of key natural resources across the world (including South Asia and the Indian sub-continent)\n• Inclusive growth and issues arising from it\n• Government Budgeting\n• Land reforms in India\n• Effects of liberalization on the economy, changes in industrial policy and their effects on industrial growth\n• Science and Technology: developments and their applications and effects in everyday life\n• Achievements of Indians in science & technology; indigenization of technology and developing new technology\nMark them Done in your tracker.\n🗓 Weekly check: update your progress %.\nNot announced yet: Prelims result. Only trust https://upsc.gov.in."
+},
+{
+"id": "upsc-cse-2027-20270118-en",
+"send_at": "2027-01-18T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 39\nNew today:\n• Disaster and disaster management\n• Linkages between development and spread of extremism\nRevise today:\n• Factors responsible for the location of primary, secondary, and tertiary sector industries in various parts of the world (including India)\n• Important Geophysical phenomena such as earthquakes, Tsunami, Volcanic activity, cyclone etc., geographical features and their location; changes in critical geographical features (including water-bodies and ice-caps) and in flora and fauna and the effects of such changes\n• Major crops, cropping patterns in various parts of the country, different types of irrigation and irrigation systems, storage, transport and marketing of agricultural produce and issues and related constraints\n• e-technology in the aid of farmers\n• Infrastructure: Energy, Ports, Roads, Airports, Railways etc.\n• Investment models\n• Awareness in the fields of IT, Space, Computers, robotics, nano-technology, bio-technology and issues relating to intellectual property rights\n• Conservation, environmental pollution and degradation, environmental impact assessment\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270119-en",
+"send_at": "2027-01-19T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 40\nNew today:\n• Role of external state and non-state actors in creating challenges to internal security\n• Challenges to internal security through communication networks, role of media and social networking sites in internal security challenges, basics of cyber security\nRevise today:\n• Indian Constitution: historical underpinnings, evolution, features, amendments, significant provisions and basic structure\n• Functions and responsibilities of the Union and the States, issues and challenges pertaining to the federal structure, devolution of powers and finances up to local levels and challenges therein\n• Issues related to direct and indirect farm subsidies and minimum support prices\n• Public Distribution System: objectives, functioning, limitations, revamping; issues of buffer stocks and food security\n• Science and Technology: developments and their applications and effects in everyday life\n• Achievements of Indians in science & technology; indigenization of technology and developing new technology\n• Disaster and disaster management\n• Linkages between development and spread of extremism\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270120-en",
+"send_at": "2027-01-20T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 41\nNew today:\n• Money-laundering and its prevention\n• Security challenges and their management in border areas; linkages of organized crime with terrorism\nRevise today:\n• Separation of powers between various organs dispute redressal mechanisms and institutions\n• Comparison of the Indian constitutional scheme with that of other countries\n• Technology missions; economics of animal-rearing\n• Food processing and related industries in India: scope and significance, location, upstream and downstream requirements, supply chain management\n• Awareness in the fields of IT, Space, Computers, robotics, nano-technology, bio-technology and issues relating to intellectual property rights\n• Conservation, environmental pollution and degradation, environmental impact assessment\n• Role of external state and non-state actors in creating challenges to internal security\n• Challenges to internal security through communication networks, role of media and social networking sites in internal security challenges, basics of cyber security\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270121-en",
+"send_at": "2027-01-21T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 42\nNew today:\n• Various Security forces and agencies and their mandate\n• Ethics and Human Interface: Essence, determinants and consequences of Ethics in human actions; dimensions of ethics; ethics in private and public relationships\nRevise today:\n• Parliament and State legislatures: structure, functioning, conduct of business, powers & privileges and issues arising out of these\n• Structure, organization and functioning of the Executive and the Judiciary; Ministries and Departments of the Government\n• Land reforms in India\n• Effects of liberalization on the economy, changes in industrial policy and their effects on industrial growth\n• Disaster and disaster management\n• Linkages between development and spread of extremism\n• Money-laundering and its prevention\n• Security challenges and their management in border areas; linkages of organized crime with terrorism\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270122-en",
+"send_at": "2027-01-22T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 43\nNew today:\n• Human Values: lessons from the lives and teachings of great leaders, reformers and administrators; role of family society and educational institutions in inculcating values\n• Attitude: content, structure, function; its influence and relation with thought and behaviour; moral and political attitudes; social influence and persuasion\nRevise today:\n• Pressure groups and formal/informal associations and their role in the Polity\n• Salient features of the Representation of People's Act\n• Infrastructure: Energy, Ports, Roads, Airports, Railways etc.\n• Investment models\n• Role of external state and non-state actors in creating challenges to internal security\n• Challenges to internal security through communication networks, role of media and social networking sites in internal security challenges, basics of cyber security\n• Various Security forces and agencies and their mandate\n• Ethics and Human Interface: Essence, determinants and consequences of Ethics in human actions; dimensions of ethics; ethics in private and public relationships\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270123-en",
+"send_at": "2027-01-23T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 44\nNew today:\n• Aptitude and foundational values for Civil Service, integrity, impartiality and non-partisanship, objectivity, dedication to public service, empathy, tolerance and compassion towards the weaker-sections\n• Emotional intelligence: concepts, and their utilities and application in administration and governance\nRevise today:\n• Appointment to various Constitutional posts, powers, functions and responsibilities of various Constitutional Bodies\n• Statutory, regulatory and various quasi-judicial bodies\n• Science and Technology: developments and their applications and effects in everyday life\n• Achievements of Indians in science & technology; indigenization of technology and developing new technology\n• Money-laundering and its prevention\n• Security challenges and their management in border areas; linkages of organized crime with terrorism\n• Human Values: lessons from the lives and teachings of great leaders, reformers and administrators; role of family society and educational institutions in inculcating values\n• Attitude: content, structure, function; its influence and relation with thought and behaviour; moral and political attitudes; social influence and persuasion\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270124-en",
+"send_at": "2027-01-24T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision",
+"weekly"
+],
+"text": "📚 UPSC CSE 2027 · Day 45\nNew today:\n• Contributions of moral thinkers and philosophers from India and world\n• Public/Civil service values and Ethics in Public administration: Status and problems; ethical concerns and dilemmas in government and private institutions; laws, rules, regulations and conscience as sources of ethical guidance\nRevise today:\n• Government policies and interventions for development in various sectors and issues arising out of their design and implementation\n• Development processes and the development industry: the role of NGOs, SHGs, various groups and associations, donors, charities, institutional and other stakeholders\n• Awareness in the fields of IT, Space, Computers, robotics, nano-technology, bio-technology and issues relating to intellectual property rights\n• Conservation, environmental pollution and degradation, environmental impact assessment\n• Various Security forces and agencies and their mandate\n• Ethics and Human Interface: Essence, determinants and consequences of Ethics in human actions; dimensions of ethics; ethics in private and public relationships\n• Aptitude and foundational values for Civil Service, integrity, impartiality and non-partisanship, objectivity, dedication to public service, empathy, tolerance and compassion towards the weaker-sections\n• Emotional intelligence: concepts, and their utilities and application in administration and governance\nMark them Done in your tracker.\n🗓 Weekly check: update your progress %.\nNot announced yet: Prelims result. Only trust https://upsc.gov.in."
+},
+{
+"id": "upsc-cse-2027-20270125-en",
+"send_at": "2027-01-25T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 46\nNew today:\n• Accountability and ethical governance; strengthening of ethical and moral values in governance; ethical issues in international relations and funding; corporate governance\n• Probity in Governance: Concept of public service; Philosophical basis of governance and probity\nRevise today:\n• Welfare schemes for vulnerable sections of the population by the Centre and States and the performance of these schemes\n• Mechanisms, laws, institutions and Bodies constituted for the protection and betterment of these vulnerable sections\n• Disaster and disaster management\n• Linkages between development and spread of extremism\n• Human Values: lessons from the lives and teachings of great leaders, reformers and administrators; role of family society and educational institutions in inculcating values\n• Attitude: content, structure, function; its influence and relation with thought and behaviour; moral and political attitudes; social influence and persuasion\n• Contributions of moral thinkers and philosophers from India and world\n• Public/Civil service values and Ethics in Public administration: Status and problems; ethical concerns and dilemmas in government and private institutions; laws, rules, regulations and conscience as sources of ethical guidance\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270126-en",
+"send_at": "2027-01-26T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 47\nNew today:\n• Information sharing and transparency in government, Right to Information, Codes of Ethics, Codes of Conduct, Citizen's Charters, Work culture, Quality of service delivery, Utilization of public funds, challenges of corruption\n• Case Studies on above issues\nRevise today:\n• Issues relating to development and management of Social Sector/Services relating to Health, Education, Human Resources\n• Issues relating to poverty and hunger\n• Role of external state and non-state actors in creating challenges to internal security\n• Challenges to internal security through communication networks, role of media and social networking sites in internal security challenges, basics of cyber security\n• Aptitude and foundational values for Civil Service, integrity, impartiality and non-partisanship, objectivity, dedication to public service, empathy, tolerance and compassion towards the weaker-sections\n• Emotional intelligence: concepts, and their utilities and application in administration and governance\n• Accountability and ethical governance; strengthening of ethical and moral values in governance; ethical issues in international relations and funding; corporate governance\n• Probity in Governance: Concept of public service; Philosophical basis of governance and probity\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270127-en",
+"send_at": "2027-01-27T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 48\nNew today:\n• Optional Subject - Paper 1 (the subject you choose; its syllabus is in the official notice, not in this kit)\n• Optional Subject - Paper 2 (the subject you choose; its syllabus is in the official notice, not in this kit)\nRevise today:\n• Important aspects of governance, transparency and accountability, e-governance: applications, models, successes, limitations, and potential\n• Citizens charters, transparency & accountability and institutional and other measures\n• Money-laundering and its prevention\n• Security challenges and their management in border areas; linkages of organized crime with terrorism\n• Contributions of moral thinkers and philosophers from India and world\n• Public/Civil service values and Ethics in Public administration: Status and problems; ethical concerns and dilemmas in government and private institutions; laws, rules, regulations and conscience as sources of ethical guidance\n• Information sharing and transparency in government, Right to Information, Codes of Ethics, Codes of Conduct, Citizen's Charters, Work culture, Quality of service delivery, Utilization of public funds, challenges of corruption\n• Case Studies on above issues\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270128-en",
+"send_at": "2027-01-28T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 49\nNew today:\n• Record of the candidate's career; questions on matters of general interest\n• Intellectual qualities, social traits and interest in current affairs\nRevise today:\n• Role of civil services in a democracy\n• India and its neighborhood: relations\n• Various Security forces and agencies and their mandate\n• Ethics and Human Interface: Essence, determinants and consequences of Ethics in human actions; dimensions of ethics; ethics in private and public relationships\n• Accountability and ethical governance; strengthening of ethical and moral values in governance; ethical issues in international relations and funding; corporate governance\n• Probity in Governance: Concept of public service; Philosophical basis of governance and probity\n• Optional Subject - Paper 1 (the subject you choose; its syllabus is in the official notice, not in this kit)\n• Optional Subject - Paper 2 (the subject you choose; its syllabus is in the official notice, not in this kit)\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270129-en",
+"send_at": "2027-01-29T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 50\nNew today:\n• Qualities to be judged: mental alertness, critical powers of assimilation, clear and logical exposition, balance of judgement\n• Qualities to be judged: variety and depth of interest, ability for social cohesion and leadership, intellectual and moral integrity\nRevise today:\n• Bilateral, regional and global groupings and agreements involving India and/or affecting India's interests\n• Effect of policies and politics of developed and developing countries on India's interests, Indian diaspora\n• Human Values: lessons from the lives and teachings of great leaders, reformers and administrators; role of family society and educational institutions in inculcating values\n• Attitude: content, structure, function; its influence and relation with thought and behaviour; moral and political attitudes; social influence and persuasion\n• Information sharing and transparency in government, Right to Information, Codes of Ethics, Codes of Conduct, Citizen's Charters, Work culture, Quality of service delivery, Utilization of public funds, challenges of corruption\n• Case Studies on above issues\n• Record of the candidate's career; questions on matters of general interest\n• Intellectual qualities, social traits and interest in current affairs\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270130-en",
+"send_at": "2027-01-30T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"study",
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 51\nNew today:\n• Intelligent interest in special subjects of academic study, events happening within and outside the candidate's own State or Country, modern currents of thought and new discoveries\nRevise today:\n• Important International institutions, agencies and fora: their structure, mandate\n• Indian Economy and issues relating to planning, mobilization of resources, growth, development and employment\n• Aptitude and foundational values for Civil Service, integrity, impartiality and non-partisanship, objectivity, dedication to public service, empathy, tolerance and compassion towards the weaker-sections\n• Emotional intelligence: concepts, and their utilities and application in administration and governance\n• Optional Subject - Paper 1 (the subject you choose; its syllabus is in the official notice, not in this kit)\n• Optional Subject - Paper 2 (the subject you choose; its syllabus is in the official notice, not in this kit)\n• Qualities to be judged: mental alertness, critical powers of assimilation, clear and logical exposition, balance of judgement\n• Qualities to be judged: variety and depth of interest, ability for social cohesion and leadership, intellectual and moral integrity\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270131-en",
+"send_at": "2027-01-31T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"revision",
+"weekly"
+],
+"text": "📚 UPSC CSE 2027 · Day 52\nRevise today:\n• Inclusive growth and issues arising from it\n• Government Budgeting\n• Contributions of moral thinkers and philosophers from India and world\n• Public/Civil service values and Ethics in Public administration: Status and problems; ethical concerns and dilemmas in government and private institutions; laws, rules, regulations and conscience as sources of ethical guidance\n• Record of the candidate's career; questions on matters of general interest\n• Intellectual qualities, social traits and interest in current affairs\n• Intelligent interest in special subjects of academic study, events happening within and outside the candidate's own State or Country, modern currents of thought and new discoveries\nMark them Done in your tracker.\n🗓 Weekly check: update your progress %.\nNot announced yet: Prelims result. Only trust https://upsc.gov.in."
+},
+{
+"id": "upsc-cse-2027-20270201-en",
+"send_at": "2027-02-01T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 53\nRevise today:\n• Major crops, cropping patterns in various parts of the country, different types of irrigation and irrigation systems, storage, transport and marketing of agricultural produce and issues and related constraints\n• e-technology in the aid of farmers\n• Accountability and ethical governance; strengthening of ethical and moral values in governance; ethical issues in international relations and funding; corporate governance\n• Probity in Governance: Concept of public service; Philosophical basis of governance and probity\n• Qualities to be judged: mental alertness, critical powers of assimilation, clear and logical exposition, balance of judgement\n• Qualities to be judged: variety and depth of interest, ability for social cohesion and leadership, intellectual and moral integrity\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270202-en",
+"send_at": "2027-02-02T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 54\nRevise today:\n• Issues related to direct and indirect farm subsidies and minimum support prices\n• Public Distribution System: objectives, functioning, limitations, revamping; issues of buffer stocks and food security\n• Information sharing and transparency in government, Right to Information, Codes of Ethics, Codes of Conduct, Citizen's Charters, Work culture, Quality of service delivery, Utilization of public funds, challenges of corruption\n• Case Studies on above issues\n• Intelligent interest in special subjects of academic study, events happening within and outside the candidate's own State or Country, modern currents of thought and new discoveries\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270203-en",
+"send_at": "2027-02-03T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 55\nRevise today:\n• Technology missions; economics of animal-rearing\n• Food processing and related industries in India: scope and significance, location, upstream and downstream requirements, supply chain management\n• Optional Subject - Paper 1 (the subject you choose; its syllabus is in the official notice, not in this kit)\n• Optional Subject - Paper 2 (the subject you choose; its syllabus is in the official notice, not in this kit)\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270204-en",
+"send_at": "2027-02-04T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 56\nRevise today:\n• Land reforms in India\n• Effects of liberalization on the economy, changes in industrial policy and their effects on industrial growth\n• Record of the candidate's career; questions on matters of general interest\n• Intellectual qualities, social traits and interest in current affairs\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270205-en",
+"send_at": "2027-02-05T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 57\nRevise today:\n• Infrastructure: Energy, Ports, Roads, Airports, Railways etc.\n• Investment models\n• Qualities to be judged: mental alertness, critical powers of assimilation, clear and logical exposition, balance of judgement\n• Qualities to be judged: variety and depth of interest, ability for social cohesion and leadership, intellectual and moral integrity\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270206-en",
+"send_at": "2027-02-06T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 58\nRevise today:\n• Science and Technology: developments and their applications and effects in everyday life\n• Achievements of Indians in science & technology; indigenization of technology and developing new technology\n• Intelligent interest in special subjects of academic study, events happening within and outside the candidate's own State or Country, modern currents of thought and new discoveries\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270207-en",
+"send_at": "2027-02-07T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"revision",
+"weekly"
+],
+"text": "📚 UPSC CSE 2027 · Day 59\nRevise today:\n• Awareness in the fields of IT, Space, Computers, robotics, nano-technology, bio-technology and issues relating to intellectual property rights\n• Conservation, environmental pollution and degradation, environmental impact assessment\nMark them Done in your tracker.\n🗓 Weekly check: update your progress %.\nNot announced yet: Prelims result. Only trust https://upsc.gov.in."
+},
+{
+"id": "upsc-cse-2027-20270208-en",
+"send_at": "2027-02-08T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 60\nRevise today:\n• Disaster and disaster management\n• Linkages between development and spread of extremism\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270209-en",
+"send_at": "2027-02-09T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 61\nRevise today:\n• Role of external state and non-state actors in creating challenges to internal security\n• Challenges to internal security through communication networks, role of media and social networking sites in internal security challenges, basics of cyber security\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270210-en",
+"send_at": "2027-02-10T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 62\nRevise today:\n• Money-laundering and its prevention\n• Security challenges and their management in border areas; linkages of organized crime with terrorism\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270211-en",
+"send_at": "2027-02-11T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 63\nRevise today:\n• Various Security forces and agencies and their mandate\n• Ethics and Human Interface: Essence, determinants and consequences of Ethics in human actions; dimensions of ethics; ethics in private and public relationships\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270212-en",
+"send_at": "2027-02-12T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 64\nRevise today:\n• Human Values: lessons from the lives and teachings of great leaders, reformers and administrators; role of family society and educational institutions in inculcating values\n• Attitude: content, structure, function; its influence and relation with thought and behaviour; moral and political attitudes; social influence and persuasion\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270213-en",
+"send_at": "2027-02-13T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 65\nRevise today:\n• Aptitude and foundational values for Civil Service, integrity, impartiality and non-partisanship, objectivity, dedication to public service, empathy, tolerance and compassion towards the weaker-sections\n• Emotional intelligence: concepts, and their utilities and application in administration and governance\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270214-en",
+"send_at": "2027-02-14T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"revision",
+"weekly"
+],
+"text": "📚 UPSC CSE 2027 · Day 66\nRevise today:\n• Contributions of moral thinkers and philosophers from India and world\n• Public/Civil service values and Ethics in Public administration: Status and problems; ethical concerns and dilemmas in government and private institutions; laws, rules, regulations and conscience as sources of ethical guidance\nMark them Done in your tracker.\n🗓 Weekly check: update your progress %.\nNot announced yet: Prelims result. Only trust https://upsc.gov.in."
+},
+{
+"id": "upsc-cse-2027-20270215-en",
+"send_at": "2027-02-15T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 67\nRevise today:\n• Accountability and ethical governance; strengthening of ethical and moral values in governance; ethical issues in international relations and funding; corporate governance\n• Probity in Governance: Concept of public service; Philosophical basis of governance and probity\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270216-en",
+"send_at": "2027-02-16T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 68\nRevise today:\n• Information sharing and transparency in government, Right to Information, Codes of Ethics, Codes of Conduct, Citizen's Charters, Work culture, Quality of service delivery, Utilization of public funds, challenges of corruption\n• Case Studies on above issues\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270217-en",
+"send_at": "2027-02-17T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 69\nRevise today:\n• Optional Subject - Paper 1 (the subject you choose; its syllabus is in the official notice, not in this kit)\n• Optional Subject - Paper 2 (the subject you choose; its syllabus is in the official notice, not in this kit)\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270218-en",
+"send_at": "2027-02-18T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 70\nRevise today:\n• Record of the candidate's career; questions on matters of general interest\n• Intellectual qualities, social traits and interest in current affairs\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270219-en",
+"send_at": "2027-02-19T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 71\nRevise today:\n• Qualities to be judged: mental alertness, critical powers of assimilation, clear and logical exposition, balance of judgement\n• Qualities to be judged: variety and depth of interest, ability for social cohesion and leadership, intellectual and moral integrity\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270220-en",
+"send_at": "2027-02-20T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"revision"
+],
+"text": "📚 UPSC CSE 2027 · Day 72\nRevise today:\n• Intelligent interest in special subjects of academic study, events happening within and outside the candidate's own State or Country, modern currents of thought and new discoveries\nMark them Done in your tracker."
+},
+{
+"id": "upsc-cse-2027-20270221-en",
+"send_at": "2027-02-21T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"weekly"
+],
+"text": "🗓 UPSC CSE 2027 · weekly check\n🗓 Weekly check: update your progress %.\nNot announced yet: Prelims result. Only trust https://upsc.gov.in."
+},
+{
+"id": "upsc-cse-2027-20270228-en",
+"send_at": "2027-02-28T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"weekly"
+],
+"text": "🗓 UPSC CSE 2027 · weekly check\n🗓 Weekly check: update your progress %.\nNot announced yet: Prelims result. Only trust https://upsc.gov.in."
+},
+{
+"id": "upsc-cse-2027-20270307-en",
+"send_at": "2027-03-07T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"weekly"
+],
+"text": "🗓 UPSC CSE 2027 · weekly check\n🗓 Weekly check: update your progress %.\nNot announced yet: Prelims result. Only trust https://upsc.gov.in."
+},
+{
+"id": "upsc-cse-2027-20270314-en",
+"send_at": "2027-03-14T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"weekly"
+],
+"text": "🗓 UPSC CSE 2027 · weekly check\n🗓 Weekly check: update your progress %.\nNot announced yet: Prelims result. Only trust https://upsc.gov.in."
+},
+{
+"id": "upsc-cse-2027-20270321-en",
+"send_at": "2027-03-21T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"weekly"
+],
+"text": "🗓 UPSC CSE 2027 · weekly check\n🗓 Weekly check: update your progress %.\nNot announced yet: Prelims result. Only trust https://upsc.gov.in."
+},
+{
+"id": "upsc-cse-2027-20270328-en",
+"send_at": "2027-03-28T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"weekly"
+],
+"text": "🗓 UPSC CSE 2027 · weekly check\n🗓 Weekly check: update your progress %.\nNot announced yet: Prelims result. Only trust https://upsc.gov.in."
+},
+{
+"id": "upsc-cse-2027-20270404-en",
+"send_at": "2027-04-04T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"weekly"
+],
+"text": "🗓 UPSC CSE 2027 · weekly check\n🗓 Weekly check: update your progress %.\nNot announced yet: Prelims result. Only trust https://upsc.gov.in."
+},
+{
+"id": "upsc-cse-2027-20270411-en",
+"send_at": "2027-04-11T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"weekly"
+],
+"text": "🗓 UPSC CSE 2027 · weekly check\n🗓 Weekly check: update your progress %.\nNot announced yet: Prelims result. Only trust https://upsc.gov.in."
+},
+{
+"id": "upsc-cse-2027-20270418-en",
+"send_at": "2027-04-18T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"weekly"
+],
+"text": "🗓 UPSC CSE 2027 · weekly check\n🗓 Weekly check: update your progress %.\nNot announced yet: Prelims result. Only trust https://upsc.gov.in."
+},
+{
+"id": "upsc-cse-2027-20270425-en",
+"send_at": "2027-04-25T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"weekly"
+],
+"text": "🗓 UPSC CSE 2027 · weekly check\n🗓 Weekly check: update your progress %.\nNot announced yet: Prelims result. Only trust https://upsc.gov.in."
+},
+{
+"id": "upsc-cse-2027-20270502-en",
+"send_at": "2027-05-02T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"weekly"
+],
+"text": "🗓 UPSC CSE 2027 · weekly check\n🗓 Weekly check: update your progress %.\nNot announced yet: Prelims result. Only trust https://upsc.gov.in."
+},
+{
+"id": "upsc-cse-2027-20270509-en",
+"send_at": "2027-05-09T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"weekly"
+],
+"text": "🗓 UPSC CSE 2027 · weekly check\n🗓 Weekly check: update your progress %.\nNot announced yet: Prelims result. Only trust https://upsc.gov.in."
+},
+{
+"id": "upsc-cse-2027-20270516-en",
+"send_at": "2027-05-16T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"date_alert",
+"weekly"
+],
+"text": "🗓 UPSC CSE 2027 · weekly check\n⏰ 7 days to Preliminary exam: CSE 2027 (23 May 2027). Official: https://www.upsc.gov.in/examinations/exam-calendar\n🗓 Weekly check: update your progress %.\nNot announced yet: Prelims result. Only trust https://upsc.gov.in."
+},
+{
+"id": "upsc-cse-2027-20270522-en",
+"send_at": "2027-05-22T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"date_alert"
+],
+"text": "📌 UPSC CSE 2027\n⏰ Tomorrow: Preliminary exam: CSE 2027. Official: https://www.upsc.gov.in/examinations/exam-calendar"
+},
+{
+"id": "upsc-cse-2027-20270523-en",
+"send_at": "2027-05-23T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"date_alert",
+"weekly"
+],
+"text": "🗓 UPSC CSE 2027 · weekly check\n📌 Today: Preliminary exam: CSE 2027. All the best!\n🗓 Weekly check: update your progress %.\nNot announced yet: Prelims result. Only trust https://upsc.gov.in."
+},
+{
+"id": "upsc-cse-2027-20270530-en",
+"send_at": "2027-05-30T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"weekly"
+],
+"text": "🗓 UPSC CSE 2027 · weekly check\n🗓 Weekly check: update your progress %.\nNot announced yet: Prelims result. Only trust https://upsc.gov.in."
+},
+{
+"id": "upsc-cse-2027-20270606-en",
+"send_at": "2027-06-06T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"weekly"
+],
+"text": "🗓 UPSC CSE 2027 · weekly check\n🗓 Weekly check: update your progress %.\nNot announced yet: Prelims result. Only trust https://upsc.gov.in."
+},
+{
+"id": "upsc-cse-2027-20270613-en",
+"send_at": "2027-06-13T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"weekly"
+],
+"text": "🗓 UPSC CSE 2027 · weekly check\n🗓 Weekly check: update your progress %.\nNot announced yet: Prelims result. Only trust https://upsc.gov.in."
+},
+{
+"id": "upsc-cse-2027-20270620-en",
+"send_at": "2027-06-20T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"weekly"
+],
+"text": "🗓 UPSC CSE 2027 · weekly check\n🗓 Weekly check: update your progress %.\nNot announced yet: Prelims result. Only trust https://upsc.gov.in."
+},
+{
+"id": "upsc-cse-2027-20270627-en",
+"send_at": "2027-06-27T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"weekly"
+],
+"text": "🗓 UPSC CSE 2027 · weekly check\n🗓 Weekly check: update your progress %.\nNot announced yet: Prelims result. Only trust https://upsc.gov.in."
+},
+{
+"id": "upsc-cse-2027-20270704-en",
+"send_at": "2027-07-04T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"weekly"
+],
+"text": "🗓 UPSC CSE 2027 · weekly check\n🗓 Weekly check: update your progress %.\nNot announced yet: Prelims result. Only trust https://upsc.gov.in."
+},
+{
+"id": "upsc-cse-2027-20270711-en",
+"send_at": "2027-07-11T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"weekly"
+],
+"text": "🗓 UPSC CSE 2027 · weekly check\n🗓 Weekly check: update your progress %.\nNot announced yet: Prelims result. Only trust https://upsc.gov.in."
+},
+{
+"id": "upsc-cse-2027-20270718-en",
+"send_at": "2027-07-18T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"weekly"
+],
+"text": "🗓 UPSC CSE 2027 · weekly check\n🗓 Weekly check: update your progress %.\nNot announced yet: Prelims result. Only trust https://upsc.gov.in."
+},
+{
+"id": "upsc-cse-2027-20270725-en",
+"send_at": "2027-07-25T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"weekly"
+],
+"text": "🗓 UPSC CSE 2027 · weekly check\n🗓 Weekly check: update your progress %.\nNot announced yet: Prelims result. Only trust https://upsc.gov.in."
+},
+{
+"id": "upsc-cse-2027-20270801-en",
+"send_at": "2027-08-01T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"weekly"
+],
+"text": "🗓 UPSC CSE 2027 · weekly check\n🗓 Weekly check: update your progress %.\nNot announced yet: Prelims result. Only trust https://upsc.gov.in."
+},
+{
+"id": "upsc-cse-2027-20270808-en",
+"send_at": "2027-08-08T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"weekly"
+],
+"text": "🗓 UPSC CSE 2027 · weekly check\n🗓 Weekly check: update your progress %.\nNot announced yet: Prelims result. Only trust https://upsc.gov.in."
+},
+{
+"id": "upsc-cse-2027-20270813-en",
+"send_at": "2027-08-13T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"date_alert"
+],
+"text": "📌 UPSC CSE 2027\n⏰ 7 days to Main exam starts: CSE 2027 (20 Aug 2027). Official: https://www.upsc.gov.in/examinations/exam-calendar"
+},
+{
+"id": "upsc-cse-2027-20270815-en",
+"send_at": "2027-08-15T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"weekly"
+],
+"text": "🗓 UPSC CSE 2027 · weekly check\n🗓 Weekly check: update your progress %.\nNot announced yet: Prelims result. Only trust https://upsc.gov.in."
+},
+{
+"id": "upsc-cse-2027-20270819-en",
+"send_at": "2027-08-19T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"date_alert"
+],
+"text": "📌 UPSC CSE 2027\n⏰ Tomorrow: Main exam starts: CSE 2027. Official: https://www.upsc.gov.in/examinations/exam-calendar"
+},
+{
+"id": "upsc-cse-2027-20270820-en",
+"send_at": "2027-08-20T06:30:00+05:30",
+"lang": "en",
+"kinds": [
+"date_alert"
+],
+"text": "📌 UPSC CSE 2027\n📌 Today: Main exam starts: CSE 2027. All the best!"
+}
+]
+}

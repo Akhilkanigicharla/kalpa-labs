@@ -1,0 +1,60 @@
+{
+ "_how": "DRAFT for the Telugu Deals channel, not read by the poster. Prices read from each Flipkart product page on 2026-12-11 (IST) by fetching the page (one page each, not scraped). To post: (1) Akhil turns product_page into an EarnKaro profit link and puts it in link; (2) prices are read again on 12 and 13 Dec and added to history (own-log); (3) from Mon 14 Dec each deal moves into deals.json with price + price_as_of within 24 h of its slot and history_source 'own-log'. A deal whose price went up is dropped.",
+ "first_post_day": "2026-12-14",
+ "deals": [
+  {
+   "id": "fk-prestige-judge-ace-3l",
+   "kind": "product",
+   "title_te": "ప్రెస్టీజ్ జడ్జ్ క్లాసిక్ ACE 3 లీటర్ ప్రెషర్ కుక్కర్ (ఇండక్షన్‌పై కూడా పనిచేస్తుంది)",
+   "store": "Flipkart",
+   "product_page": "https://www.flipkart.com/prestige-judge-classic-ace-outer-lid-easy-grip-handle-long-lasting-regulator-3-l-induction-bottom-pressure-cooker/p/itm171b57ec256ae?pid=PRCH7NYSVZMHKZGG",
+   "link": "[EarnKaro profit link: Akhil makes it from product_page]",
+   "category": "kitchen",
+   "priority": 3,
+   "note_te": "4.2★, 17,461 రేటింగ్‌లు. 5 ఏళ్ల తయారీదారు వారంటీ (Flipkart పేజీ ప్రకారం).",
+   "seen": {
+    "date": "2026-12-11",
+    "price": 1145,
+    "mrp": 2030,
+    "rating": "4.2 (17,461)",
+    "seller": "TTKPrestigeBangalore"
+   }
+  },
+  {
+   "id": "fk-mi-20000-22w-pocket",
+   "kind": "product",
+   "title_te": "Mi 20000 mAh 22.5W పాకెట్ సైజ్ పవర్ బ్యాంక్",
+   "store": "Flipkart",
+   "product_page": "https://www.flipkart.com/mi-20000-mah-22-5-w-pocket-size-power-bank/p/itm2be59ac9a8a0f",
+   "link": "[EarnKaro profit link: Akhil makes it from product_page]",
+   "category": "electronics",
+   "priority": 2,
+   "note_te": "4.4★, 29,058 రేటింగ్‌లు. 1 ఏడాది వారంటీ.",
+   "seen": {
+    "date": "2026-12-11",
+    "price": 1949,
+    "mrp": 4999,
+    "rating": "4.4 (29,058)",
+    "seller": "TBL Online"
+   }
+  },
+  {
+   "id": "fk-pigeon-amaze-plus-1-5l",
+   "kind": "product",
+   "title_te": "పిజియన్ అమేజ్ ప్లస్ 1.5 లీటర్ ఎలక్ట్రిక్ కెటిల్",
+   "store": "Flipkart",
+   "product_page": "https://www.flipkart.com/pigeon-amaze-plus-1-5-ltr-electric-kettle/p/itmc83652a9ddb6b",
+   "link": "[EarnKaro profit link: Akhil makes it from product_page]",
+   "category": "kitchen",
+   "priority": 1,
+   "note_te": "4.0★, 292 రేటింగ్‌లు. 1 ఏడాది వారంటీ.",
+   "seen": {
+    "date": "2026-12-11",
+    "price": 747,
+    "mrp": 990,
+    "rating": "4.0 (292)",
+    "seller": "Appliance Store"
+   }
+  }
+ ]
+}

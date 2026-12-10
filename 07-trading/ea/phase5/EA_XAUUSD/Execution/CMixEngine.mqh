@@ -70,6 +70,7 @@ input bool     inp_MixMLGate         = false;  // A443: skip a lower-timeframe s
 input bool     inp_MixLowerOneAtATime = false;  // A438: an H1/M30/M15/M5 trend entry is skipped while another of them is open (any side)    // A434: Larry Williams volatility breakout (A433: +0.099R, 51% wins, 2.4 a week); bailout exit
 input double   inp_W_VolumeProfile   = 0.0;    // A450: volume-profile accumulation breakout, H1 (A451: +0.039R, 1.5 a week; off for E8)
 input double   inp_W_EMT             = 0.0;    // A461: Exhaustion Mean Theory, M5 (A460 failed: -0.077R; on by Akhil's decision 9 Dec 2026)
+input double   inp_W_FriendSMC       = 0.0;    // A468: friend's sweep -> CHoCH -> FVG M15 entry with our 24 h exit (F1: passed the money test on FTMO 2-Step and The5ers High Stakes only)
 input double   inp_W_OBStrong        = 0.0;    // A463: strong order-block first retest, H1 zones (A462: +0.211R, last two years -0.037R; on by Akhil's decision 9 Dec 2026)
 input double   inp_W_PullM5          = 0.0;    // A420: the same on M5 (A414: +0.093R, wins 1 trade in 11, negative at doubled spread)
 input bool     inp_MixStreakSizing   = false;  // A376: 1.5x after a win / 0.75x after a loss (off: not part of the EA-order test)
@@ -78,7 +79,7 @@ input double   inp_MixTargetR        = 2.0;    // A387: target of the limit-orde
 input bool     inp_MixKeepSlow       = false;  // A389: true = 12h+ limit orders rest through rollover/news/spike gates (A376). Off: the live-matched backtests (A386, A388) cancel on every gate, and that tested better
 input double   inp_BrainMin          = 0.0;    // A394: quant brain filter. Above 0 = place a limit order only when the brain's score is at least this (0 = off)
 
-#define MIX_N 31
+#define MIX_N 32
 #define MIX_FRESH 0
 #define MIX_QM    1
 #define MIX_EMA9  2
@@ -87,6 +88,7 @@ input double   inp_BrainMin          = 0.0;    // A394: quant brain filter. Abov
 #define MIX_PULL  5   // A420: small-chart pullback entry with the H4 trend, exit when that H4 trend ends
 #define MIX_VP    7   // A450: volume-profile accumulation box breakout (research/volume_profile.py, trial 596)
 #define MIX_EMT   8   // A461: Exhaustion Mean Theory (research/exhaustion_mean.py, trial 605)
+#define MIX_SMC  10   // A468: friend's A+ SMC entry (research/friend_smc.py + friend_smc_enh.py F1)
 #define MIX_OB    9   // A463: strong order-block first retest (research/ob_strength.py, strong tier)
 #define MIX_WILL  6   // A434: Williams volatility breakout: day open +/- 0.5 x previous day range, stop 0.5 x range, bailout at the first profitable day open, 6-day cap
 
@@ -131,6 +133,8 @@ private:
    int      m_hist_i[];
    double   m_hist_r[];
    datetime m_vp_next;         // A450: no new volume-profile signal before this time (24 h after the last)
+   datetime m_smc_day;         // A468: server day of the trade counter below (the friend's 2-trades-a-day cap)
+   int      m_smc_n;
    datetime m_emt_busy;        // A461: setups at or before this M5 bar are used
    ulong    m_thr_tk[32];
    datetime m_thr_t[32];
@@ -549,13 +553,13 @@ private:
    }
 
    //--- A450/A461/A463: market order with stop AND target, behind the same sizing, risk-room, order and dry-run checks
-   void SendBracket(int i, datetime bar, int side, double stop_px, double tp_px)
+   void SendBracket(int i, datetime bar, int side, double stop_px, double tp_px, double min_dist = 1.5)
    {
       string why;
       MqlTick tk; if(!SymbolInfoTick(EA_SYMBOL, tk)) return;
       double en = (side == 1) ? tk.ask : tk.bid;
       double dist = side * (en - stop_px);
-      if(dist < 1.5) return;                                                   // as tested: stop under $1.50 is skipped
+      if(dist < min_dist) return;                                              // as tested: stop under $1.50 is skipped (A468: $0.05)
       if(side * (tp_px - en) <= 0) return;                                     // target must be beyond the entry
       double r_usd; double lot = Lot(i, dist, r_usd);
       if(lot <= 0 || !RoomFor(r_usd)) return;
@@ -623,6 +627,67 @@ private:
       m_vp_next = t_close + 24 * 3600;                                          // as tested: cooldown starts at the signal, traded or not
       stop = poc; tp = c + side * rg;
       return true;
+   }
+
+
+   //--- A468: research/friend_smc.py signals(): the friend's M15 state machine replayed over the last 400 bars; q = the bar that just closed
+   bool SmcSignal(datetime bar, int &side, double &stop)
+   {
+      MqlRates f[]; ArraySetAsSeries(f, false);
+      int n = CopyRates(EA_SYMBOL, PERIOD_M15, bar, 400, f);
+      if(n < 120 || f[n - 1].time != bar) return false;
+      double e9 = f[0].close, e21 = f[0].close;
+      bool hasH = false, hasL = false, armL = false, armS = false, fvgL = false, fvgS = false, chL = false, chS = false;
+      double swH = 0, swL = 0, sweepLo = 0, sweepHi = 0, tgtH = 0, tgtL = 0, runLo = 0, runHi = 0; int ageL = 0, ageS = 0;
+      for(int i = 1; i < n; i++)
+      {
+         e9 += (f[i].close - e9) * 2.0 / 10.0; e21 += (f[i].close - e21) * 2.0 / 22.0;
+         if(i < 6) continue;
+         int cc = i - 2; bool isH = true, isL = true;                      // 2-bar fractal confirmed on bar i
+         for(int j = i - 4; j <= i; j++)
+         {
+            if(j == cc) continue;
+            if(f[j].high >= f[cc].high) isH = false;
+            if(f[j].low  <= f[cc].low)  isL = false;
+         }
+         if(isH) { swH = f[cc].high; hasH = true; }
+         if(isL) { swL = f[cc].low;  hasL = true; }
+         bool bullF = f[i].low > f[i - 2].high, bearF = f[i].high < f[i - 2].low;
+         if(!armL && hasL && f[i].low < swL && f[i].close > swL && hasH)
+         { armL = true; sweepLo = f[i].low; tgtH = swH; runLo = f[i].low; fvgL = false; ageL = 0; }
+         else if(armL)
+         {
+            ageL++; runLo = MathMin(runLo, f[i].low); if(bullF) fvgL = true;
+            if(f[i].low < sweepLo || ageL > 12) armL = false;
+         }
+         if(!armS && hasH && f[i].high > swH && f[i].close < swH && hasL)
+         { armS = true; sweepHi = f[i].high; tgtL = swL; runHi = f[i].high; fvgS = false; ageS = 0; }
+         else if(armS)
+         {
+            ageS++; runHi = MathMax(runHi, f[i].high); if(bearF) fvgS = true;
+            if(f[i].high > sweepHi || ageS > 12) armS = false;
+         }
+         chL = armL && f[i].close > tgtH; chS = armS && f[i].close < tgtL;
+         if(i < n - 1) { if(chL) armL = false; if(chS) armS = false; }   // CHoCH is one shot
+      }
+      if(!chL && !chS) return false;
+      double a = 0;                                                        // ATR(14), simple mean of the true range
+      for(int j = n - 14; j < n; j++) a += MathMax(f[j].high - f[j].low, MathMax(MathAbs(f[j].high - f[j - 1].close), MathAbs(f[j].low - f[j - 1].close)));
+      a /= 14.0; if(a <= 0) return false;
+      datetime b0 = bar + 900, h0 = b0 - (b0 % 3600);
+      MqlRates h[]; ArraySetAsSeries(h, false);
+      int nh = CopyRates(EA_SYMBOL, PERIOD_H1, h0 - 1, 300, h);            // H1 bars that closed before bar 0's hour
+      while(nh > 0 && h[nh - 1].time >= h0) nh--;
+      if(nh < 60) return false;
+      double H9 = h[0].close, H21 = h[0].close;
+      for(int j = 1; j < nh; j++) { H9 += (h[j].close - H9) * 2.0 / 10.0; H21 += (h[j].close - H21) * 2.0 / 22.0; }
+      bool h1Bull = (H9 > H21);
+      long off = (long)MathRound((double)((long)TimeTradeServer() - (long)TimeGMT()) / 1800.0) * 1800;
+      int uh = (int)((((long)b0 - off) % 86400) / 3600);
+      if(uh < 13 || uh >= 19) return false;                                // 13:00-19:00 UTC
+      if(chL && e9 > e21 && h1Bull && fvgL)  { side = 1;  stop = runLo - 0.10 * a; return true; }
+      if(chS && e9 < e21 && !h1Bull && fvgS) { side = -1; stop = runHi + 0.10 * a; return true; }
+      return false;
    }
 
    //--- A461: research/exhaustion_mean.py, trial 605. q = the M5 bar that just closed.
@@ -806,7 +871,7 @@ private:
    {
       for(int q = 0; q < MIX_N; q++)
       {
-         bool low = (m_s[q].kind == MIX_DONCH && m_s[q].tf != PERIOD_H4) || m_s[q].kind == MIX_PULL || m_s[q].kind == MIX_EMT;   // A461: EMT is a lower-timeframe member
+         bool low = (m_s[q].kind == MIX_DONCH && m_s[q].tf != PERIOD_H4) || m_s[q].kind == MIX_PULL || m_s[q].kind == MIX_EMT || m_s[q].kind == MIX_SMC;   // A461/A468: EMT and the friend's entry are lower-timeframe members
          if(low && Positions(q) > 0) return true;
       }
       return false;
@@ -1121,6 +1186,21 @@ private:
          SendBracket(i, bar, vs, vst, vtp);
          return;
       }
+      if(m_s[i].kind == MIX_SMC)                                // A468: friend's entry, 5R target, 24 h exit, lower-timeframe member, 2 a day
+      {
+         if(TimeCurrent() - (bar + PeriodSeconds(m_s[i].tf)) > 300) return;
+         int ss = 0; double sst = 0;
+         if(!SmcSignal(bar, ss, sst)) return;
+         datetime sd = (bar + 900) - ((bar + 900) % 86400);
+         if(sd != m_smc_day) { m_smc_day = sd; m_smc_n = 0; }
+         if(m_smc_n >= 2) return;
+         if(inp_MixLowerOneAtATime && LowerBusy()) return;
+         MqlTick stk; if(!SymbolInfoTick(EA_SYMBOL, stk)) return;
+         double sen = (ss == 1) ? stk.ask : stk.bid;
+         m_smc_n++;
+         SendBracket(i, bar, ss, sst, sen + ss * 5.0 * MathAbs(sen - sst), 0.05);
+         return;
+      }
       if(m_s[i].kind == MIX_EMT)                                // A461: EMT, 5-minute, one lower-timeframe trade at a time
       {
          if(TimeCurrent() - (bar + PeriodSeconds(m_s[i].tf)) > 300) return;
@@ -1378,7 +1458,7 @@ private:
 
 public:
    CMixEngine() : m_atr15(INVALID_HANDLE), m_ready(false), m_last_news_check(0),
-                  m_gate_time(0), m_gate_ok(false), m_gate_hard(true), m_keep_slow(false), m_gate_why(""), m_gate_logged(""), m_thr_i(0), m_vp_next(0), m_emt_busy(0)
+                  m_gate_time(0), m_gate_ok(false), m_gate_hard(true), m_keep_slow(false), m_gate_why(""), m_gate_logged(""), m_thr_i(0), m_vp_next(0), m_emt_busy(0), m_smc_day(0), m_smc_n(0)
    {
       ArrayInitialize(m_thr_tk, 0);
       ArrayInitialize(m_thr_t, 0);
@@ -1465,6 +1545,7 @@ public:
       Def(28, "Volume profile H1",      PERIOD_H1,  MIX_VP,     0,  1, 24,    inp_W_VolumeProfile); // A450: 24 h time exit
       Def(29, "EMT M5",                 PERIOD_M5,  MIX_EMT,    0,  1, 0,     inp_W_EMT);           // A461: exit at 23:45 in Housekeep
       Def(30, "Order block strong",     PERIOD_M1,  MIX_OB,     0,  1, 1440,  inp_W_OBStrong);      // A463: 24 h time exit
+      Def(31, "Friend SMC M15",         PERIOD_M15, MIX_SMC,    0,  1, 96,    inp_W_FriendSMC);     // A468: 24 h time exit (96 M15 bars)
       m_atr15 = iATR(EA_SYMBOL, PERIOD_M15, 14);
       m_trade.SetTypeFillingBySymbol(EA_SYMBOL);
       m_trade.SetDeviationInPoints((ulong)MathMax(1.0, MathRound(Config.PipsToPoints(Config.SlippageMax))));

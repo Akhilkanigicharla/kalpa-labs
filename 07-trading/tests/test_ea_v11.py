@@ -129,8 +129,8 @@ def test_ob_strong_grade_matches_research():
 
 
 def test_mql_has_the_three_families_and_presets_turn_them_on():
-    for t in ("#define MIX_N 31", "MIX_VP", "MIX_EMT", "MIX_OB", "inp_W_VolumeProfile", "inp_W_EMT", "inp_W_OBStrong",
-              "m_s[q].kind == MIX_EMT", "23 * 3600 + 45 * 60", "if(dist < 1.5) return;", "MathAbs(oen - ost)"):
+    for t in ("#define MIX_N 32", "MIX_VP", "MIX_EMT", "MIX_OB", "inp_W_VolumeProfile", "inp_W_EMT", "inp_W_OBStrong",
+              "m_s[q].kind == MIX_EMT ||", "23 * 3600 + 45 * 60", "if(dist < min_dist) return;", "MathAbs(oen - ost)"):
         assert t in MIX, t
     for sz in ("10K", "100K"):
         p = (PRESETS / f"Demo_v11_{sz}.set").read_text()

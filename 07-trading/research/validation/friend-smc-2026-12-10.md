@@ -39,3 +39,21 @@ The money test failed because the EA holds 5R trades for days with no time exit,
 - **F3 (614):** F2 at **half size** (weight 0.5).
 - Test: added to the v1.2 brain, five firms, $10K at 0.30%, starts 2012-2023. Pass per firm: mean paid higher and no more lost accounts than v1.2. The variant passing on the most firms is the pick (ties: higher FTMO 1-Step mean paid); it goes into the EA, on only for the firms where it passed. No pass = not added.
 - ML: the ML gate was trained on four members; 379 trades of a new member are too few to train or validate a gate for it honestly, so the friend's entries are not ML-gated. If it ships, its closed trades feed the ML's track-record inputs like every other strategy.
+
+## 4. Enhancement results (run 10 Dec 2026; rules pushed first in `7944e61`)
+
+Alone: F1 436 trades, 39.0% wins, +0.087R (last two years +0.204); F2/F3 233 trades, 38.2%, +0.047R. The 24 h exit doubles the win rate (many trades now close in profit before 5R).
+
+Added to the v1.2 brain (mean paid, accounts lost; v1.2 first):
+
+| Firm | v1.2 | F1 24 h exit + lower-TF member | F2 + H4 trend | F3 half size |
+|---|---|---|---|---|
+| FTMO 2-Step | $724, 0 | **$746, 0 pass** | $713, 0 | $733, 0 pass |
+| The5ers High Stakes | $839, 0 | **$847, 0 pass** | $825, 0 | $832, 0 |
+| FTMO 1-Step | $1,284, 0 | $1,239, 9 | $1,234, 0 | $1,270, 0 |
+| The5ers Hyper Growth | $620, 12 | $580, 27 | $556, 27 | $594, 20 |
+| E8 Pro | $228, 1 | $210, 8 | $153, 2 | $195, 0 |
+
+- Pick by the rule: **F1**, on for FTMO 2-Step and The5ers High Stakes only. The gains are small (+3% and +1%): inside what luck alone could give after 614 trials. Off for FTMO 1-Step, Hyper Growth and E8, where it costs money or accounts.
+- EA: `MIX_SMC` in CMixEngine.mqh (own code written from the rules; the friend's file is kept only as reference in research/friend/), input `inp_W_FriendSMC` (default 0), presets `Demo_v13_FTMO2Step_10K/100K`. Parity test `tests/test_ea_friend_smc.py`.
+- Difference noted: the EA applies the 2-a-day cap and the one-at-a-time rule at signal time; the research applies the cap after simulating. Not ML-gated (see section 3).

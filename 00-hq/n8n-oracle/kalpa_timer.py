@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""Kalpa on-time timer (Oracle box, 11 Dec 2026). Replaces the Cloudflare plan (00-hq/cf-timer) with a systemd timer
+that runs this every 5 minutes, on the minute (GitHub's own cron dropped most slots: 14 of ~190 agent slots, 7-10 Dec).
+
+Each run, by UTC time:
+  * pings n8n /healthz from 05:30 to 00:29 IST so the free Render n8n is awake for its 07:30 and 21:00 jobs;
+  * starts GitHub workflows with workflow_dispatch: agents.yml at :20 and :50, heartbeat.yml at :50 of even hours,
+    daily-brief.yml at 15:30 (21:00 IST). Needs a fine-grained GitHub token (Actions: write, kalpa-labs only) in
+    /etc/kalpa/gh_token; without it only the ping runs.
+Settings: /etc/kalpa/timer.env (N8N_PING_URL=...). Standard library only; prints status codes, never the token.
+Run: python3 kalpa_timer.py [--now 2026-12-11T01:50:00Z] [--dry-run]
+"""
+import os, sys, urllib.request, urllib.error
+from datetime import datetime, timezone
+
+REPO = "Akhilkanigicharla/kalpa-labs"
+PING_URL = "https://kalpa-n8n.onrender.com/healthz"
+TOKEN_FILE = "/etc/kalpa/gh_token"
+ENV_FILE = "/etc/kalpa/timer.env"
+
+
+def in_n8n_window(t):
+    """05:30-00:29 IST = 00:00-18:59 UTC."""
+    return t.hour <= 18
+
+
+def due(t):
+    """Workflows to start at this 5-minute tick (UTC)."""
+    out = []
+    if t.minute in (20, 50):
+        out.append("agents.yml")
+    if t.minute == 50 and t.hour % 2 == 0:
+        out.append("heartbeat.yml")
+    if (t.hour, t.minute) == (15, 30):
+        out.append("daily-brief.yml")
+    return out
+
+
+def read_env(path=ENV_FILE):
+    env = {}
+    try:
+        for line in open(path, encoding="utf-8"):
+            if "=" in line and not line.lstrip().startswith("#"):
+                k, v = line.strip().split("=", 1)
+                env[k] = v
+    except OSError:
+        pass
+    return env
+
+
+def read_token(path=TOKEN_FILE):
+    try:
+        return open(path, encoding="utf-8").read().strip()
+    except OSError:
+        return ""
+
+
+def http(method, url, headers=None, body=None):
+    req = urllib.request.Request(url, data=body, method=method, headers={"User-Agent": "kalpa-timer", **(headers or {})})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return r.status
+    except urllib.error.HTTPError as e:
+        return e.code
+    except Exception as e:  # network down: report, never crash the timer
+        return f"error {type(e).__name__}"
+
+
+def run(t, env, token, call=http):
+    done = []
+    if in_n8n_window(t):
+        done.append(f"n8n {call('GET', env.get('N8N_PING_URL', PING_URL))}")
+    for wf in due(t):
+        if not token:
+            done.append(f"skip {wf} (no GitHub token)")
+            continue
+        st = call("POST", f"https://api.github.com/repos/{REPO}/actions/workflows/{wf}/dispatches",
+                  {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}, b'{"ref":"main"}')
+        done.append(f"{wf} {st}")
+    return done
+
+
+def tick(now=None):
+    """Round to the 5-minute mark the timer fired for (systemd may start a few seconds late)."""
+    t = (now or datetime.now(timezone.utc)).replace(second=0, microsecond=0)
+    return t.replace(minute=t.minute - t.minute % 5)
+
+
+def main(argv):
+    now = datetime.fromisoformat(argv[argv.index("--now") + 1].replace("Z", "+00:00")) if "--now" in argv else None
+    t = tick(now)
+    if "--dry-run" in argv:
+        print(t.isoformat(), "ping" if in_n8n_window(t) else "no ping", due(t))
+        return 0
+    print(t.strftime("%H:%M UTC"), "; ".join(run(t, read_env(), read_token())) or "nothing due")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

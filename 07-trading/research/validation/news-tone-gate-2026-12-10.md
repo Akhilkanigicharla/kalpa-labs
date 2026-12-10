@@ -34,6 +34,31 @@ Pass: the 26-input gate keeps trades with a higher total R and a higher average 
 **Verdict words.** Both pass = "helps". Otherwise = "no proven gain; in the demo bot by CEO decision".
 Trial count goes 618 -> 619. If GDELT history cannot be fetched, the item stops as blocked and nothing is built.
 
-## 2. Results
+## 2. Results (11 Dec 2026, 00:10 IST)
 
-(filled after the run)
+Data: 3,573 days of tone, 1 Jan 2017 to 10 Dec 2026 (`gold-news-tone-gdelt-2017-2026.csv`, credit: The GDELT Project,
+https://www.gdeltproject.org/). 4,603 lower-timeframe trades scored out of sample.
+
+| | 23 inputs (v1.2) | 26 inputs (with news) |
+|---|---|---|
+| M1 skill (AUC) | 0.5629 | 0.5732 (+0.010; needed +0.020; controls 0.552 to 0.564) |
+| M2 trades kept by the gate | 2,251 | 1,911 |
+| M2 total R of kept trades | +473.3 | +187.7 |
+| M2 average R of kept trades | +0.210 | +0.098 |
+
+All 4,603 trades with no gate: +292.7 R (+0.064 each).
+
+**M1 fail, M2 fail.** The news inputs lift the win/loss score a little, above every shuffled control, but the gate then
+keeps trades worth 60% less R. With news the gate is worse than no gate at all (+187.7 vs +292.7 R).
+**Verdict: no proven gain; in the demo bot by CEO decision.** v1.2 stays the recommended demo. Trial count 619.
+
+Built as registered: `inp_MixMLNews` (off by default), 26-input model `CMlNews_model.mqh` (export max difference
+1.1e-7), server timer `kalpa-news.timer`, presets `Demo_v14_10K/100K` (= v1.2 + the switch).
+
+**Things to know.**
+- The fetch from GitHub was rate-limited by GDELT (HTTP 429); the history took 4 runs, merged by day.
+- GDELT finds fewer matching articles lately: about 350 a day in 2017, about 100 in 2022, 16 a day in Nov 2026 and
+  1 to 6 on the last days. Live tone therefore rests on very few articles and is noisier than in most of the test.
+- A day's tone is complete only after midnight UTC plus GDELT's delay; the server timer refreshes every 30 minutes.
+- Assumptions: training rows before 2017 have empty news inputs; scoring uses only trades with news inputs; the
+  M2 base rate is the member's win rate in the training years.

@@ -9,13 +9,14 @@ permissions:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: 07-trading/ea/cloud
       - run: python3 07-trading/ea/cloud/news_tone.py gold_news_tone.csv 20170101
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: gold-news-tone
           path: gold_news_tone.csv

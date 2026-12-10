@@ -17,7 +17,7 @@ import urllib.request
 
 API = "https://api.gdeltproject.org/api/v2/doc/doc"
 QUERY = '("gold price" OR "gold prices" OR bullion) sourcelang:english'
-CHUNK_DAYS, PAUSE, TRIES, TIMEOUT = 90, 6, 4, 60
+CHUNK_DAYS, PAUSE, TRIES, TIMEOUT = 365, 8, 6, 60   # GDELT asks for at most one request per 5 s and answers 429 when busy
 
 
 def fetch(mode: str, a: dt.datetime, b: dt.datetime) -> str:
@@ -33,7 +33,7 @@ def fetch(mode: str, a: dt.datetime, b: dt.datetime) -> str:
             err = txt[:120].replace("\n", " ")
         except Exception as x:  # network, timeout, HTTP 429
             err = repr(x)[:120]
-        time.sleep(PAUSE * (k + 2))
+        time.sleep(30 * (k + 1))                                       # back off: 30 s, 60 s, ... (429 = too many requests)
     print("skip", mode, a.date(), err, file=sys.stderr)
     return ""
 
@@ -93,15 +93,21 @@ def main(argv) -> int:
         t = fetch("timelinetone", a, b); time.sleep(PAUSE); v = fetch("timelinevolraw", a, b); time.sleep(PAUSE)
         d = daily(bins(t), bins(v, "count") or bins(v)); rows.update(d); got += len(d)
         print(a.date(), b.date(), "days", len(d), "bins", len(bins(t)), flush=True)
+        if d:
+            save(out, rows)                                             # after every chunk, so a stopped run keeps what it has
         a = b
     if not got:
         print("no data fetched; file left as it was", file=sys.stderr); return 1
+    print("wrote", out, len(rows), "days"); return 0
+
+
+def save(out: str, rows: dict) -> None:
     tmp = out + ".tmp"
     with open(tmp, "w", newline="") as f:
         w = csv.writer(f); w.writerow(["day", "tone", "vol"])
         for d in sorted(rows):
             w.writerow([f"{d[:4]}.{d[4:6]}.{d[6:8]}", f"{rows[d][0]:.4f}", f"{rows[d][1]:.0f}"])
-    os.replace(tmp, out); print("wrote", out, len(rows), "days"); return 0
+    os.replace(tmp, out)
 
 
 if __name__ == "__main__":

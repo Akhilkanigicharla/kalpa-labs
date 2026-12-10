@@ -305,5 +305,42 @@
   "playbook": "marketing-content-creator",
   "updated": "2026-12-09T18:50:11Z",
   "output": "00-hq/knowledge/R-b5-post-20261210.md"
+ },
+ {
+  "id": "R-b5-post-20261211",
+  "world": "b5",
+  "priority": "P2",
+  "owner": "Deals",
+  "title": "Telugu Deals: one channel post template for today's calculator",
+  "details": "Write one Telugu + Tenglish post template that points to one of our calculators (rotate daily). Must include the ASCI 'affiliate link' disclosure. No invented prices or deals: leave {price} placeholders.",
+  "read": [
+   "05-deals/README.md",
+   "05-deals/PLAN.md"
+  ],
+  "status": "review",
+  "created": "2026-12-11T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-10T18:51:13Z",
+  "output": "00-hq/knowledge/R-b5-post-20261211.md"
+ },
+ {
+  "id": "R-b5-security-20261211",
+  "world": "b5",
+  "priority": "P1",
+  "owner": "Guard",
+  "title": "Weekly security + engineering review of 05-deals (from its eng-check)",
+  "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
+  "read": [
+   "05-deals/design/eng-check.md",
+   "05-deals/README.md"
+  ],
+  "status": "todo",
+  "created": "2026-12-11T00:00:00Z",
+  "recurring": "security",
+  "playbook": "testing-reality-checker",
+  "updated": "2026-12-10T18:49:54Z",
+  "tries": 1,
+  "vigil_notes": "FIX:\n*   Remove the repetitive, nonsensical title line (\"the same title repeats...\").\n*   Item #5 (Authentication) and #6 (Authorization) are likely \"not relevant\" for a public deals site; flagging them as high-risk \"missing\" features is an invented fact not supported by the repo (which shows no auth requirements).\n*   Item #13 (Backups) suggests \"encrypted S3 bucket\"; this is an invented infrastructure detail not found in the repo (which only mentions Cloudflare KV).\n*   Item #7 (Input Validation) suggests \"deal-id = UUID\"; the repo specifies \"safe deal ids\" but does not verify the UUID format, so this is an unverified assumption.\n*   The draft claims fixes will turn entries into \"auto: PASS\"; this is a prediction of future results, which is prohibited (never invent results)."
  }
 ]

@@ -30,6 +30,16 @@ jobs:
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
             echo "Cloudflare secrets not set yet (CEO queue C65). Skipping deploy."; echo "go=no" >> "$GITHUB_OUTPUT"
           else echo "go=yes" >> "$GITHUB_OUTPUT"; fi
+      - name: Check the Cloudflare token and account (status codes only, never values)
+        if: steps.gate.outputs.go == 'yes'
+        run: |
+          # 10 Dec 2026: first deploy failed with "No access to the specified resource". This names which part is wrong.
+          api() { curl -s --max-time 20 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4$1" \
+                  | python3 -c "import json,sys; d=json.load(sys.stdin); e=d.get('errors') or [{}]; print('$1'.replace('$CLOUDFLARE_ACCOUNT_ID','<account>'), 'ok' if d.get('success') else 'FAIL', e[0].get('code',''), e[0].get('message','')[:120], (d.get('result') or {}).get('status','') if isinstance(d.get('result'), dict) else '')"; }
+          api /user/tokens/verify
+          api "/accounts/$CLOUDFLARE_ACCOUNT_ID/tokens/verify"
+          api "/accounts/$CLOUDFLARE_ACCOUNT_ID"
+          api "/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/scripts"
       - name: Deploy
         if: steps.gate.outputs.go == 'yes'
         working-directory: 00-hq/cf-timer

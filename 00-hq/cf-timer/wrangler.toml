@@ -1,6 +1,9 @@
 name = "kalpa-cf-timer"
 main = "worker.js"
 compatibility_date = "2026-11-01"
+# Timer only: no public workers.dev URL (it has no fetch handler, and a new account needs no workers.dev subdomain).
+workers_dev = false
+preview_urls = false
 # 3 of the 5 free cron triggers. All times are UTC.
 [triggers]
 crons = ["*/5 * * * *", "30 15 * * *", "20,50 * * * *"]

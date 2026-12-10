@@ -106,6 +106,10 @@ def show_runs(limit=15):
     if st != 200 or st2 != 200:
         print(f"cannot read runs: HTTP {st}/{st2}"); return 1
     names = {w["id"]: w["name"] for w in wfs.get("data", [])}
+    for w in wfs.get("data", []):  # 10 Dec 2026: an empty run list (successes aren't saved) said nothing; show what is switched on
+        print(f"workflow {w.get('name')} | {'active' if w.get('active') else 'off'}")
+    if not ex.get("data"):
+        print(f"no saved runs (successful runs aren't kept; failed runs are kept {os.environ.get('EXECUTIONS_DATA_MAX_AGE', '72')} h)")
     for e in ex.get("data", []):
         print(f"run {names.get(e.get('workflowId'), e.get('workflowId'))} | {e.get('status')} | {e.get('startedAt')}")
     return 0

@@ -54,11 +54,13 @@
     0
    ],
    "priority": "P2",
-   "title": "Weekly goldfish review of world b2 PLAN.md",
-   "details": "Read PLAN.md cold. List up to 7 gaps, contradictions or unclear steps, each with the line it refers to and a one-line fix.",
+   "title": "Weekly goldfish review of the b2 apps (Photo Studio, Jyotish, Bhasha Kids)",
+   "details": "Read each app README cold. List up to 7 gaps, contradictions or unclear steps across the three apps, each with the file and line it refers to and a one-line fix. JobCard is parked: skip it.",
    "read": [
-    "02-jobcard/PLAN.md",
-    "02-jobcard/README.md"
+    "02-jobcard/apps/photo-studio/README.md",
+    "02-jobcard/apps/jyotish/README.md",
+    "02-jobcard/apps/bhasha-kids/README.md",
+    "02-jobcard/research/b2-b8-rank-2026-12-11.md"
    ]
   },
   {
@@ -243,11 +245,12 @@
     1
    ],
    "priority": "P1",
-   "title": "Weekly security + engineering review of 02-jobcard (from its eng-check)",
-   "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
+   "title": "Weekly security + engineering review of the b2 apps (from their eng-checks)",
+   "details": "Read the three app engineering checks. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
    "read": [
-    "02-jobcard/design/eng-check.md",
-    "02-jobcard/README.md"
+    "02-jobcard/apps/photo-studio/design/eng-check.md",
+    "02-jobcard/apps/jyotish/design/eng-check.md",
+    "02-jobcard/apps/bhasha-kids/design/eng-check.md"
    ]
   },
   {
@@ -259,11 +262,11 @@
     4
    ],
    "priority": "P2",
-   "title": "Weekly: 3 customer-visible improvements for 02-jobcard",
-   "details": "From the UX check and README, pick 3 improvements a real customer on a 390 px phone would notice (clearer copy, empty/loading/error states, fewer taps, Telugu/Hindi support). Each: what to change, where, and how to test it on a phone. No new colours or fonts (Kalpa design system).",
+   "title": "Weekly: 3 customer-visible improvements for Kalpa Photo Studio",
+   "details": "From the UX check and README of Photo Studio (ranked first to earn, 11 Dec), pick 3 improvements a real customer on a 390 px phone would notice (clearer copy, empty/loading/error states, fewer taps, Telugu/Hindi support). Each: what to change, in which file, and how to test it on a phone. Never change a photo rule number in specs.json: those come only from official pages. No new colours or fonts (Kalpa design system).",
    "read": [
-    "02-jobcard/design/ux-check.md",
-    "02-jobcard/README.md"
+    "02-jobcard/apps/photo-studio/design/ux-check.md",
+    "02-jobcard/apps/photo-studio/README.md"
    ]
   },
   {
@@ -691,6 +694,55 @@
    "read": [
     "00-hq/marketing/CONTENT-PLAN.md",
     "00-hq/marketing/gtm/README.md"
+   ]
+  },
+  {
+   "key": "seo-photo",
+   "world": "b2",
+   "owner": "Sutra",
+   "playbook": "marketing-growth-hacker",
+   "days": [
+    1,
+    4
+   ],
+   "priority": "P1",
+   "title": "SEO page draft for Kalpa Photo Studio: one checked photo rule per page",
+   "details": "Pick the next document in specs.json with verified:true that has no page draft in 00-hq/knowledge yet (search titles first; start with the India passport ICAO 630 x 810 rule). Write one help page: meta title 30-60 chars, meta description 70-160 chars, one H1, H2s, 400-700 words, 3 FAQs. Use only the numbers and sources in specs.json for that id, say the date it was checked, and say photos never leave the phone. No price, no promise of acceptance, no 'guaranteed'. Draft only, never posted (rule 9).",
+   "read": [
+    "02-jobcard/apps/photo-studio/specs.json",
+    "02-jobcard/apps/photo-studio/README.md"
+   ]
+  },
+  {
+   "key": "rules-watch",
+   "world": "b2",
+   "owner": "Guard",
+   "playbook": "testing-reality-checker",
+   "days": [
+    2
+   ],
+   "priority": "P1",
+   "title": "Photo rules watch: which specs.json entries are unchecked or older than 6 months",
+   "details": "List every entry in specs.json with verified:false or verified_on older than 6 months, with its verify_url and verify_also links, and the exact numbers a person must compare (size, head, background, upload limits). Table only. Do not change specs.json and do not guess numbers.",
+   "read": [
+    "02-jobcard/apps/photo-studio/specs.json"
+   ]
+  },
+  {
+   "key": "store-copy",
+   "world": "b2",
+   "owner": "Kavi",
+   "playbook": null,
+   "days": [
+    5
+   ],
+   "priority": "P2",
+   "title": "Store listing draft for one b2 app (rotate: Photo Studio, Jyotish, Bhasha Kids)",
+   "details": "Take the app whose store draft in 00-hq/knowledge is oldest or missing. Write a Play Store listing draft: name up to 30 chars, short description up to 80 chars, full description up to 4,000 chars, 5 screenshot captions. Claim only what that app's README says is built; no price, no ratings, no 'best', no 'guaranteed'. English first, then Telugu and Hindi. Draft only: publishing needs Akhil's Play Console account and his go.",
+   "read": [
+    "02-jobcard/apps/photo-studio/README.md",
+    "02-jobcard/apps/jyotish/README.md",
+    "02-jobcard/apps/bhasha-kids/README.md"
    ]
   }
  ]

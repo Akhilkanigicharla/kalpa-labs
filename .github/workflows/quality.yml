@@ -163,7 +163,7 @@ jobs:
         run: |
           pip install genai-prices==0.1.11 pytest==9.1.1 playwright==1.56.0
           python -m playwright install --with-deps chromium
-          python -m pytest -q -rs tests/
+          python -m pytest -q -rs tests/ consulting/tests/
       - name: b5 Deal Poster Bot (A18, stdlib only)
         working-directory: 05-deals/site/src/bot
         run: python -m unittest -v test_post.py test_channel.py test_verdict.py

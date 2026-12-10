@@ -2104,5 +2104,22 @@
   "output": "00-hq/knowledge/K323.md",
   "min_items": 8,
   "updated": "2026-12-09T12:48:31Z"
+ },
+ {
+  "id": "R-hq-goldfish-20261211",
+  "world": "hq",
+  "priority": "P2",
+  "owner": "Goldfish",
+  "title": "Weekly goldfish review of HQ PLAN.md",
+  "details": "Read PLAN.md cold. List up to 7 gaps, contradictions or unclear steps, each with the line it refers to and a one-line fix. Never suggest payments, sign-ups or taking money (build-mode rule).",
+  "read": [
+   "00-hq/PLAN.md",
+   "00-hq/VISION.md"
+  ],
+  "status": "review",
+  "created": "2026-12-11T00:00:00Z",
+  "recurring": "goldfish",
+  "updated": "2026-12-10T18:50:52Z",
+  "output": "00-hq/knowledge/R-hq-goldfish-20261211.md"
  }
 ]

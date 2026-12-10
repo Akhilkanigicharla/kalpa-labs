@@ -1,0 +1,60 @@
+# A480: daily check of the v1.4 gold bot on the MetaQuotes demo against the 1 Nov - 10 Dec replay, 11 to 18 Dec 2026.
+# READ-ONLY on the server: it copies the EA's log lines and alert lines, and never touches MT5 or the account.
+# Writes 07-trading/reports/demo-daily/YYYY-MM-DD.md and sends the first lines to Akhil's private Telegram (CEO_CHAT_ID).
+# Stops by itself after 18 Dec 2026 (the date check below); delete the file afterwards.
+name: gold-demo-daily
+on:
+  schedule:
+    - cron: "30 16 * * 1-5"     # 22:00 IST, Monday to Friday
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: gold-demo-daily, cancel-in-progress: false }
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Only 11 to 18 Dec 2026
+        id: window
+        run: |
+          d=$(date -u +%Y%m%d)
+          if [ "$d" -ge 20261211 ] && [ "$d" -le 20261218 ]; then echo "run=1" >> "$GITHUB_OUTPUT"; else echo "outside 11-18 Dec, nothing to do"; fi
+      - uses: actions/checkout@v4
+        if: steps.window.outputs.run == '1'
+      - uses: actions/setup-python@v5
+        if: steps.window.outputs.run == '1'
+        with: { python-version: "3.12" }
+      - name: Copy the EA log lines (read-only)
+        if: steps.window.outputs.run == '1'
+        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", HOST: "${{ vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}" }
+        run: |
+          set -euo pipefail
+          install -m 700 -d ~/.ssh; printf '%s\n' "$KEY" > ~/.ssh/k; chmod 600 ~/.ssh/k
+          ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          ssh -i ~/.ssh/k -o BatchMode=yes -o ConnectTimeout=20 "$U@$HOST" 'F="/home/mt5/.wine/drive_c/Program Files/MetaTrader 5/MQL5/Files"; sudo -n awk "/2026.12.10 23:51:21/{f=1} f" "$F/EA_XAUUSD_log.txt"; sudo -n cat "$F/kalpa_alerts.log" 2>/dev/null || true' > /tmp/demo.log
+          rm -f ~/.ssh/k
+          wc -l /tmp/demo.log
+      - name: Compare and save
+        if: steps.window.outputs.run == '1'
+        run: |
+          pip install -q pandas==3.0.6
+          cd 07-trading && python3 research/demo_vs_replay.py /tmp/demo.log "reports/demo-daily/$(date -u +%F).md"
+      - name: Commit the report
+        if: steps.window.outputs.run == '1'
+        run: |
+          git config user.name "Akhilkanigicharla"; git config user.email "84580207+Akhilkanigicharla@users.noreply.github.com"
+          git add 07-trading/reports/demo-daily
+          git diff --cached --quiet && exit 0
+          git commit -q -m "b7 gold: demo vs replay $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done; exit 1
+      - name: Telegram (private chat)
+        if: steps.window.outputs.run == '1'
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ vars.CEO_CHAT_ID || '1905524851' }}
+        run: |
+          [ -n "$TOKEN" ] || { echo "no TELEGRAM_BOT_TOKEN, skipped"; exit 0; }
+          f="07-trading/reports/demo-daily/$(date -u +%F).md"
+          msg="$(sed -n '1p;3,6p' "$f" | sed 's/\*\*//g; s/^# //')"
+          curl -s -o /dev/null --max-time 20 "https://api.telegram.org/bot${TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${CHAT}" --data-urlencode "text=${msg}"

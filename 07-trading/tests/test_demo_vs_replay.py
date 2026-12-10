@@ -1,0 +1,43 @@
+"""A480: the daily demo check reads the EA's own log lines and compares with the replay."""
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "research"))
+import demo_vs_replay as D  # noqa: E402
+
+LOG = """[INFO]     2026.12.10 22:00:00 [MIX         ] Williams breakout closed pnl=-30.00 R=-1.00
+[INFO]     2026.12.11 09:05:00 [MIX         ] X 5min entry, H4 exit ML p=0.410 base=0.380 -> take
+[INFO]     2026.12.11 09:05:01 [MIX         ] X 5min entry, H4 exit BUY market lot=0.01 sl=4170.50 tp=4180.00 ok=1 rc=10009
+[INFO]     2026.12.11 10:15:00 [MIX         ] Donchian M30 (H4 trend, Asia/London) ML p=0.300 base=0.350 -> skip
+[INFO]     2026.12.11 11:00:00 [MIX         ] Volume profile breakout SELL limit 4190.20 lot=0.02 sl=4199.00 tp=4172.60 until 2026.12.11 15:00 ok=1 rc=10009
+[INFO]     2026.12.11 11:00:05 [MIX         ] skip: day room (balance 9800.00, open risk 180.00, new 30.00, day start 9822.56)
+[INFO]     2026.12.11 13:40:00 [MIX         ] X 5min entry, H4 exit closed pnl=58.20 R=1.94
+[INFO]     2026.12.11 14:00:00 [TIMER       ] Heartbeat OK  {equity=9880.76}
+2026.12.11 14:01:00 XAUUSD_INST_EA kill switch 0 -> 1
+"""
+
+
+def test_parse_counts_only_after_v14_start():
+    ev = D.parse(LOG)
+    assert len(ev["close"]) == 1 and ev["close"][0]["s"] == "X 5min entry, H4 exit"          # the 22:00 close is the old bot's
+    assert len(ev["open"]) == 2 and {o["side"] for o in ev["open"]} == {"BUY", "SELL"}
+    assert [m["d"] for m in ev["ml"]] == ["take", "skip"] and len(ev["room"]) == 1 and len(ev["alert"]) == 1
+
+
+def test_report_says_the_numbers_plainly(tmp_path):
+    log = tmp_path / "log.txt"; log.write_text(LOG); out = tmp_path / "r.md"
+    rp = pd.DataFrame({"r": [1.0, -1.0, 2.0, -1.0]})
+    rp.to_csv(tmp_path / "rp.csv", index=False)
+    assert D.main(str(log), str(out), str(tmp_path / "rp.csv")) == 0
+    md = out.read_text()
+    assert "2 trades opened, 1 closed, 1 won, +1.94R, $+58.20" in md and "1 taken, 1 skipped" in md
+    assert "Safety skips (day or floor room):** 1" in md and "kill switch 0 -> 1" in md and "not investment advice" in md
+
+
+def test_no_trades_yet_is_reported_as_normal(tmp_path):
+    log = tmp_path / "log.txt"; log.write_text("[INFO]     2026.12.11 01:00:00 [TIMER       ] Heartbeat OK\n")
+    out = tmp_path / "r.md"; D.main(str(log), str(out))
+    assert "no closed trade yet" in out.read_text()

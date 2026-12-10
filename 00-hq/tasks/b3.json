@@ -994,8 +994,8 @@
   "context_chars": 40000,
   "status": "todo",
   "created": "2026-12-10T06:50:00Z",
-  "updated": "2026-12-10T06:44:35Z",
-  "tries": 1,
+  "updated": "2026-12-10T08:45:55Z",
+  "tries": 2,
   "min_items": 10,
   "id": "K339",
   "title": "A418 goldfish review (retry with a line range): TG TET memory notes for the 11 Paper I Telugu lines",
@@ -1004,7 +1004,7 @@
   ],
   "output": "00-hq/knowledge/K339.md",
   "details": "The text you get is a slice of 03-kits/exam-kits/memory/tg-tet.json holding 11 notes (fields 'topic', 'en', 'te') for the TG TET Paper I 'Language I (Telugu)' lines. You are a Telangana D.El.Ed Telugu lecturer reading it cold. A row may say 'fine' only if you quote one exact phrase from that note's 'te' field. Otherwise quote the exact wrong words, say what is wrong, and give the correct version with its TS SCERT textbook or D.El.Ed source. Check sandhi examples, 8 vibhaktulu, Utpalamala/Champakamala letters and yati, poet-work pairs, Telugu spelling. Write 'unsure' instead of guessing. Table: | n | topic (first 60 characters) | quoted words from te | problem | correct version and source |.",
-  "vigil_notes": "FIX:\n*   **Row 1**: The draft claims \"గద్యంలో\" is wrong, but the repo file `tg-tet.json` explicitly contains \"గద్యంలో\". This is a false positive; remove the error flag.\n*   **Row 2**: The draft claims \"పాలకుర్తి\" is a spelling slip for \"పాల్కుర్తి\", but the repo file explicitly contains \"పాలకుర్తి\". This is a false positive; remove the error flag.\n*   **Row 2**: The draft claims \"బసవపురాణం\" is missing a space, but the repo file explicitly contains \"బసవపురాణం\". This is a false positive; remove the error flag.\n*   **Row 3**: The draft claims \"జాతీయాలు\" is the wrong term, but the repo file explicitly uses \"జాతీయాలు\". This is a false positive; remove the error flag.\n*   **Row 4**: The draft claims \"యణాదేశ\" is incorrect, but the repo file explicitly contains \"యణాదేశ\". This is a false positive; remove the error flag."
+  "vigil_notes": "FIX:\n*   Row 8: \"గద్యం\" is the correct Telugu spelling in the repo (L413); \"గద్యము\" is not a required correction.\n*   Row 8: Source \"SCERT Telugu Textbook, Class 5\" is UNVERIFIED; remove it or mark as UNVERIFIED.\n*   Row 8: The claim that \"గద్యం\" is not a recognized category is factually incorrect and contradicts the repo data."
  },
  {
   "world": "b3",
@@ -1013,8 +1013,8 @@
   "context_chars": 40000,
   "status": "todo",
   "created": "2026-12-10T06:50:00Z",
-  "updated": "2026-12-10T06:46:02Z",
-  "tries": 1,
+  "updated": "2026-12-10T08:46:43Z",
+  "tries": 2,
   "min_items": 10,
   "id": "K340",
   "title": "A418 goldfish review: TG TET memory notes for the 26 Paper I English content + pedagogy lines",
@@ -1023,7 +1023,7 @@
   ],
   "output": "00-hq/knowledge/K340.md",
   "details": "The text you get is a slice of 03-kits/exam-kits/memory/tg-tet.json holding 26 notes (fields 'topic', 'en', 'te') for the TG TET Paper I 'Language II (English)' lines. You are a D.El.Ed English methods lecturer reading it cold. A row may say 'fine' only if you quote one exact phrase from that note's 'en' field. Otherwise quote the exact wrong words, say what is wrong, and give the correct version with a standard grammar or ELT source (Wren & Martin, NCERT, NCF 2005). Check grammar rules and examples, the 44 phonemes, method names and their authors, and that each 'te' says the same as its 'en'. Write 'unsure' instead of guessing. Table: | n | topic (first 60 characters) | quoted words | problem | correct version and source |.",
-  "vigil_notes": "FIX:\n- Remove row 10's invented critique of the verified repository text.\n- Remove the 26-row table to comply with the 5-item list limit.\n- Remove the external source (\"NCERT English Textbook\") not found in the repo.\n- Ensure the output strictly follows plain short English."
+  "vigil_notes": "FIX: incomplete, 5 of 10 required items. Write all 10, numbered 1 to 10."
  },
  {
   "world": "b3",

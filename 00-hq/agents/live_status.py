@@ -88,7 +88,7 @@ def claude_row(root=ROOT, t=None):
 def vigil_row(tasks):
     checked = [t for items in tasks.values() for t in items if t.get("status") in ("review", "rejected", "done")]
     last = max((t.get("updated") or "" for t in checked), default="")
-    return {"id": "hq:vigil", "name": "Vigil", "room": "hq", "team": "quality check", "runs_as": "free models (GitHub Actions)",
+    return {"id": "hq:vigil-check", "name": "Vigil", "room": "hq", "team": "quality check", "runs_as": "free models (GitHub Actions)",
             "state": "idle", "task": f"Checked {len(checked)} drafts against Kalpa rules", "detail": "runner.py",
             "updated_at": last}
 
@@ -181,7 +181,23 @@ def q(v):
     return "NULL" if v is None else "'" + str(v).replace("'", "''") + "'"
 
 
-def to_sql(agents, runs, meta):
+COMPANY_COLS = ("sort", "world", "name", "live", "money_path", "checked", "revenue_inr", "jobs_week", "passed_week", "redo_week",
+                "waiting", "last_job", "agent_open", "blocked", "your_steps", "your_next")
+
+
+def company_rows(root=ROOT, t=None):
+    """'Company right now' rows (00-hq/tools/company_status.py), refreshed with the robot rooms (11 Dec 2026)."""
+    try:
+        sys.path.insert(0, str(root / "00-hq/tools"))
+        import company_status, roadmap_json  # noqa: E401
+        road = roadmap_json.parse(open(root / "00-hq/ROADMAP.md", encoding="utf-8").read())
+        return [dict(r, sort=i) for i, r in enumerate(company_status.build(str(root), road, t or now()))]
+    except Exception as e:  # never lose the robots because the company card failed
+        print(f"company rows unavailable: {type(e).__name__} {e}", file=sys.stderr)
+        return []
+
+
+def to_sql(agents, runs, meta, company=None):
     """One DELETE + one multi-row INSERT per table (short D1 replies)."""
     def ins(table, rows, cols):
         if not rows:
@@ -192,6 +208,11 @@ def to_sql(agents, runs, meta):
     s += ins("agents_live", agents, ("id", "name", "room", "team", "runs_as", "state", "task", "detail", "updated_at"))
     s += ins("runs_live", runs, ("id", "workflow", "room", "status", "conclusion", "started_at", "url"))
     s += ins("live_meta", [{"k": k, "v": v} for k, v in meta.items()], ("k", "v"))
+    if company:
+        s += ["CREATE TABLE IF NOT EXISTS company_live (sort INTEGER, world TEXT PRIMARY KEY, name TEXT, live TEXT, money_path TEXT, "
+              "checked TEXT, revenue_inr INTEGER, jobs_week INTEGER, passed_week INTEGER, redo_week INTEGER, waiting INTEGER, "
+              "last_job TEXT, agent_open INTEGER, blocked INTEGER, your_steps INTEGER, your_next TEXT);", "DELETE FROM company_live;"]
+        s += ins("company_live", company, COMPANY_COLS)
     return "\n".join(s)
 
 
@@ -240,7 +261,7 @@ def main(argv):
     if "--json" in argv:
         print(json.dumps({"agents": agents, "runs": runs, "meta": meta}, indent=1))
     else:
-        print(to_sql(agents, runs, meta))
+        print(to_sql(agents, runs, meta, company_rows()))
 
 
 if __name__ == "__main__":

@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        host: ["${{ inputs.host }}", "129.159.237.246"]
+        host: ["${{ inputs.host }}"]
     steps:
       - name: Inspect (read-only)
         env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", IN_HOST: "${{ matrix.host }}", VAR_HOST: "${{ vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}" }
@@ -42,6 +42,10 @@ jobs:
           echo "== latest"; sudo -n grep -a "Heartbeat OK\|dry_run=\|MIX ready\|init ok\|INITIALIZATION" "$F/EA_XAUUSD_log.txt" 2>/dev/null | tail -n 5 | cut -c1-200
           echo "== trades"; sudo -n grep -aiE "OnMixTradeClose|market lot=|limit lot=|DEAL|closed" "$F/EA_XAUUSD_log.txt" 2>/dev/null | tail -n 30 | cut -c1-200
           echo "== warnings"; sudo -n grep -aiE "FATAL|SUSPEND|daily stop|floor|ERROR" "$F/EA_XAUUSD_log.txt" 2>/dev/null | tail -n 10 | cut -c1-200
-          echo "== cron"; crontab -l 2>/dev/null | grep -v '^#' | head; sudo -n ls /etc/cron.d 2>/dev/null
+          echo "== start lines"; sudo -n grep -a "dry_run=\|size_ok\|news\|ML gate\|MIX ready\|KALPA_ALERT\|kill switch" "$F/EA_XAUUSD_log.txt" 2>/dev/null | tail -n 15 | cut -c1-220
+          echo "== news file"; sudo -n ls -la "$F/kalpa_news_tone.csv" 2>/dev/null; sudo -n tail -n 3 "$F/kalpa_news_tone.csv" 2>/dev/null
+          echo "== news service"; systemctl is-active kalpa-news.timer kalpa-telegram.timer kalpa-watchdog.timer kalpa-mt5; sudo -n journalctl -u kalpa-news.service -n 8 --no-pager 2>/dev/null | cut -c1-200
+          echo "== kill switch"; sudo -n /usr/local/bin/kalpa-kill status 2>/dev/null
+                    echo "== cron"; crontab -l 2>/dev/null | grep -v '^#' | head; sudo -n ls /etc/cron.d 2>/dev/null
           REMOTE
           rm -f ~/.ssh/k

@@ -16,7 +16,7 @@
 #define EA_VERSION       "1.0.0"
 #define EA_BUILD_DATE    "2026.05.22"
 #define MIX_MAGIC_OFFSET 100        // A327: mix strategy i uses magic = MagicNumber + 100 + i
-#define MIX_MAGIC_SPAN   20
+#define MIX_MAGIC_SPAN   32         // A480: must cover every mix strategy (CMixEngine MIX_N = 32); OnInit fails if smaller
 #define EA_SYMBOL        _Symbol    // A320: chart symbol (brokers use XAUUSD.r, GOLD ...)
 
 //===================================================================

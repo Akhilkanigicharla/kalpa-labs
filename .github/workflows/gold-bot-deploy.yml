@@ -39,9 +39,11 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$PRESET" =~ ^(Demo_|E8_)[A-Za-z0-9._-]+\.set$ ]] || { echo "::error::preset not allowed"; exit 1; }
-          O="-i $HOME/.ssh/oracle -o BatchMode=yes -o ConnectTimeout=20"
-          scp $O Kalpa_Gold_EA_v12_E8.zip 07-trading/ea/cloud/setup_mt5_free_cloud.sh "$U@$HOST:~/"
-          ssh $O "$U@$HOST" "sudo KEEP_LOGIN=1 PRESET=$PRESET bash ~/setup_mt5_free_cloud.sh ~/Kalpa_Gold_EA_v12_E8.zip"
+          O=(-i "$HOME/.ssh/oracle" -o BatchMode=yes -o ConnectTimeout=20)
+          scp "${O[@]}" Kalpa_Gold_EA_v12_E8.zip 07-trading/ea/cloud/setup_mt5_free_cloud.sh "$U@$HOST:~/"
+          # PRESET is checked above and is meant to expand on this side
+          # shellcheck disable=SC2029
+          ssh "${O[@]}" "$U@$HOST" "sudo KEEP_LOGIN=1 PRESET=$PRESET bash ~/setup_mt5_free_cloud.sh ~/Kalpa_Gold_EA_v12_E8.zip"
       - name: Status after 3 minutes
         env: { HOST: "${{ vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}" }
         run: |

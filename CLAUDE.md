@@ -2,7 +2,15 @@
 
 Read this before touching anything. The CEO is Akhil (beginner, 1 hour a day, Hyderabad, IST). Claude does the building; Akhil does accounts, decisions and selling.
 
-## Where things are
+## Project
+Kalpa Labs: a one-person company in Hyderabad (Udyam MSME), CEO Akhil, building 8 earning streams ("worlds") on free tiers: HQ `00-hq` (plan, roadmap, agents, site, shared tools), b1 `01-botbhai` (BotBhai agents for salons, gyms, real estate), b2 `02-jobcard` (worldwide mobile app; JobCard parked), b3 `03-kits` (exam kits + tracker), b4 `04-extensions` (Tab Lifeboat Chrome extension), b5 `05-deals` (Telugu Deals + calculators), b6 `06-finops` (AI FinOps + guardrails consulting), b7 `07-trading` (gold + Nifty algo trading for Akhil's own money), b8 `08-microapps` (Kalpa QR and other micro-apps). Each world folder has its own short `CLAUDE.md` with its commands and gotchas.
+
+## Commands (the same ones `.github/workflows/quality.yml` runs on every push)
+- Next work: `node 00-hq/agents/tasks.js next` · `node 00-hq/agents/tasks.js validate` · agents: `node 00-hq/agents/run.test.js` · `node 00-hq/agents/tooling.test.mjs`
+- Standard checks: `python3 00-hq/tools/eng_check.py <world> --md` (no FAIL) · `python3 00-hq/tools/test_eng_check.py` · SEO `python3 00-hq/site/tests/test_seo.py <site folder> <https url>` · taps `python3 00-hq/site/tests/test_tap_sweep.py` (needs Playwright Chromium)
+- Per world: b1 `bash 01-botbhai/botbhai/tools/test-all.sh` · b2 `cd 02-jobcard && npm ci && npm test` · b3 `python3 03-kits/exam-kits/test_build.py` · b4 `cd 04-extensions/src && npm ci && npm run compile && npm run lint && npm test` · b5 `cd 05-deals/site && npm ci && npm run build` · b6 `cd 06-finops && python3 -m pytest -q -rs tests/` (needs the pinned pip line in quality.yml) · b7 `cd 07-trading && python3 -m pytest -q` (needs the pinned pip line in quality.yml) · b8 `cd 08-microapps/qr && npm ci --ignore-scripts && npm test`
+
+## Structure
 - `00-hq/HANDOFF.md`: current state and the next big job. Read it first.
 - `README.md`: the map of HQ + seven worlds. Each world folder has `README.md` (label card), `PLAN.md`, `research/`, `docs/`, `design/` and its code folder.
 - `00-hq/ROADMAP.md`: **the single source of what to do next.** Agent queue = your work. CEO queue = Akhil's.
@@ -11,7 +19,11 @@ Read this before touching anything. The CEO is Akhil (beginner, 1 hour a day, Hy
 - `00-hq/agents/`: the 300-agent registry and orchestrator (`node 00-hq/agents/run.js today`), and the roadmap task engine (`node 00-hq/agents/tasks.js next|list|show|validate|stats`).
 - `00-hq/vendor/`: unmodified MIT open source we rely on (Superpowers skills). `.claude/skills/short-answers/`: how to write to Akhil.
 
-## Hard rules
+## Style
+Lead with the answer or next action; end with one next step and its time in minutes; lists of 5 items at most (adapted from the MIT i-have-adhd skill). Plain, short English. Say what was done and what he must do next, in that order. No jargon without a one-line explanation.
+- Code: Ponytail "full" rules and Karpathy rules (Workflow below); match house style; pin dependency versions; store UTC, show IST.
+
+## Rules
 0. **Akhil's ideas come first, and Claude finds the way** (Akhil, 6 Nov 2026: "never say no, think every possible way"): use the best free models (Hugging Face, OpenRouter, Gemini, Groq) and the best GitHub repos; build safety and law into the work instead of listing limits. `00-hq/VISION.md` is the source of truth for the 7 streams (Akhil, 6 Nov 2026). Never pick, swap or narrow a product for him without his yes.
 1. **Build mode:** free tiers only. Never sign up, pay, or create accounts for Akhil. Never ask for or handle passwords, OTPs, API tokens, bank or card numbers. Secrets live in GitHub/Netlify/Supabase secrets that Akhil sets himself.
 2. **Nothing installed on Akhil's PC.** Code runs here, in Codespaces/Actions or free cloud tiers.
@@ -26,7 +38,7 @@ Read this before touching anything. The CEO is Akhil (beginner, 1 hour a day, Hy
 11. **Delegate first, to save Claude tokens** (Akhil, 22 Oct 2026). Research, drafts, copy, translations and fact checks go to n8n cloud + free OpenRouter/Groq models through the KL Tasks table; lead lists run in GitHub Actions. Claude keeps its tokens for code, tests and verification. Routing table and the exact row format: `00-hq/DELEGATE.md`.
 12. **Agent tools:** browser only for our own UI and docs (never logged in), no third-party memory add-ons (one exception: the cloud-only claude-mem trial in A207, Akhil said yes 11 Nov 2026), diagrams and defensive security skills allowed; follow `00-hq/AGENT-TOOLS.md`.
 
-## Build sprint procedure
+## Workflow
 Use the Superpowers skills (plugin `superpowers:*`, or read `00-hq/vendor/superpowers/skills/<name>/SKILL.md` if the plugin isn't loaded): `writing-plans` before building, `test-driven-development` while building, `systematic-debugging` on failures and `verification-before-completion` before any tick. **Elephant-Goldfish everywhere** (Akhil, 7 Nov 2026; Google's EGM skills in `00-hq/vendor/egm/`, Apache-2.0): every new feature, product, plan, offer or research doc gets `egm-draft` then `egm-review` (fresh no-context reviewers) before `writing-plans`; free-model agents run the same goldfish reviews on PLAN.md files (task queue, `context_chars`); before ticking a Depth item (A87–A94) run `egm-drift-report` on that world's docs vs code plus the `00-hq/vendor/agent-skills` checklists `security-and-hardening` and `shipping-and-launch`. Only tiny fixes skip it. Write code by the Ponytail rules (`00-hq/vendor/ponytail/skills/ponytail/SKILL.md`, "full" level): the smallest complete change, reuse before adding, no dependency for a few lines, never cut validation, security or tests. Before ticking, review the diff with `ponytail-review`. **Karpathy rules** (A300; idea from forrestchang/andrej-karpathy-skills, MIT, `00-hq/research/karpathy-rules-2026-11-27.md`): write your assumptions and any other reading of the item in the log instead of picking silently (CEO queue if it changes the product); touch only what the item needs: no tidying nearby code or formatting, match house style, mention unrelated dead code instead of deleting it, and remove only what your own change left unused.
 0. **Two sessions may run at once.** Read `00-hq/TEAM.md`: take only your lane's items, and claim an item (push) before building it.
 1. Run `node 00-hq/agents/tasks.js next` (and `validate`), then read `00-hq/ROADMAP.md`. Take the first 1–2 Agent-queue items that are `[ ]` (skip `[!]` blocked ones; resume `[~]` ones first using the log).
@@ -37,5 +49,12 @@ Use the Superpowers skills (plugin `superpowers:*`, or read `00-hq/vendor/superp
 6. **Netlify deploys (A222):** before any Netlify production deploy run `python3 00-hq/tools/deploy_budget.py --site <site>`; exit 0 = OK, 2 = that site already deployed today (batch into tomorrow), 3 = STOP (240 of the Free plan's 300 credits used; a deploy costs 15). After a deploy append one row to `00-hq/log/deploys.csv` and run `python3 00-hq/launch/smoke.py --only <target>` (A227; `smoke.yml` also runs it every 6 h).
 7. Commit as `Akhilkanigicharla <84580207+Akhilkanigicharla@users.noreply.github.com>` with a clear message, fetch + rebase, then push to `main`.
 
-## Writing style for Akhil
-Lead with the answer or next action; end with one next step and its time in minutes; lists of 5 items at most (adapted from the MIT i-have-adhd skill). Plain, short English. Say what was done and what he must do next, in that order. No jargon without a one-line explanation.
+## Gotchas (real ones, from the repo and logs)
+- Akhil speaks in IST (UTC+5:30); cron and CI times are UTC; the log file is named by the IST date. GitHub Actions cron can run hours late or be dropped (7-10 Dec: 14 of ~190 agents slots fired; `heartbeat.yml` watches for it), so never promise a time from a cron.
+- The Netlify site (kalpa-labs) is not linked to GitHub: a push to `main` does not deploy. Deploy from a staged build (`00-hq/log/2026-12-11.md` recipe) from Akhil's laptop or a session that can reach netlify-mcp.netlify.app; thread sessions get 403 there, and also on openrouter.ai and *.onrender.com.
+- Render's firewall blocks n8n API JSON with a key containing `prompts` (403 "Blocked"): never name an n8n node "...prompts" (`00-hq/n8n-selfhost/README.md`). Self-hosted n8n on Render free uses ~400-445 MB of 512 MB and sleeps at night by design.
+- Free OpenRouter = 20 requests/min; one 429 is not the daily cap (`daily_cap_hit` in `00-hq/agents/runner.py`). Supabase free has no backups (`db-backup.yml` makes them).
+- Two sessions push to `main`: fetch + rebase first; a newer push cancels the running Kalpa quality check, so check the run on the newest commit. Plain-python test files (run as `python3 file.py`) only run tests defined above their `if __name__` block.
+
+## Done means
+The item's ROADMAP check passes; `eng_check.py` has no FAIL; any customer UI passed the 390 px tap test in light + dark plus the 20 UX and 20 SEO checks (rules 5, 6); the log entry with its token line is written; the roadmap line is ticked with date + commit and the Kingdom `builds` doc updated; pushed to `main` with Kalpa quality green on that commit. Live only under rule 9.

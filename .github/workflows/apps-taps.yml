@@ -1,0 +1,50 @@
+# 11 Dec 2026 (Akhil: "What about apps you forget them"): every customer tap on the four app prototypes at 390 px,
+# light + dark, on every change to them and every Monday. Same check as the site's tap sweep (nothing covered,
+# no field off-screen, tap targets >= 44 px, no JS error). Kept apart from quality.yml so a finding here never
+# blocks the company-wide check. Local servers only: nothing is deployed.
+name: apps-taps
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "02-jobcard/apps/**"
+      - "08-microapps/qr/**"
+      - "00-hq/site/tests/test_tap_sweep.py"
+      - ".github/workflows/apps-taps.yml"
+  schedule:
+    - cron: "17 2 * * 1"   # Mondays 07:47 IST
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apps-taps
+  cancel-in-progress: true
+
+jobs:
+  taps:
+    runs-on: ubuntu-24.04  # Playwright 1.56 has no Chromium for ubuntu-latest (26.04), same pin as quality.yml
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ["02-jobcard/apps/photo-studio", "02-jobcard/apps/jyotish", "02-jobcard/apps/bhasha-kids", "08-microapps/qr"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install playwright==1.56.0 && python -m playwright install --with-deps chromium
+      - name: Tap sweep at 390 px, light + dark
+        env:
+          APP: ${{ matrix.app }}
+          # Bhasha Kids: SpeechRecognition.available({processLocally:true}) crashes headless Chromium (A328/A331);
+          # stub only that call. The real-phone check stays C94.
+          TAP_INIT_JS: >-
+            if (window.SpeechRecognition) { window.SpeechRecognition.available = async () => 'unavailable'; }
+            if (window.webkitSpeechRecognition) { window.webkitSpeechRecognition.available = async () => 'unavailable'; }
+        run: |
+          python -m http.server 8765 --directory "$APP" >/dev/null 2>&1 &
+          sleep 1
+          python 00-hq/site/tests/test_tap_sweep.py http://127.0.0.1:8765/

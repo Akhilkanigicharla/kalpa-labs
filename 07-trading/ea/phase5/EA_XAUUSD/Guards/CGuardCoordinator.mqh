@@ -226,6 +226,7 @@ private:
                Logger.Info("GUARD_COORD",
                   "CHALLENGE PROFIT TARGET REACHED — transitioning to terminal state");
                Alert(EA_NAME, ": CHALLENGE TARGET REACHED — EA suspending permanently.");
+               Notify("CHALLENGE TARGET REACHED. EA stopped for good on this account.");
                StateManager.Transition(STATE_PROFIT_TARGET, "profit_target_guard");
                return;
             }
@@ -270,6 +271,7 @@ private:
             {
                Alert(EA_NAME, " SUSPENDED: ", desc.name,
                      " — ", result.detail);
+               Notify("SUSPENDED: " + desc.name + " - " + result.detail);
             }
 
             m_last_suspend_reason = result.suspend_reason;
@@ -299,6 +301,7 @@ private:
 
             // Always alert on fatal
             Alert(EA_NAME, " FATAL ERROR: ", result.detail);
+            Notify("FATAL: " + result.detail);
 
             // Terminal state — no recovery
             StateManager.Transition(STATE_FATAL_ERROR,
@@ -480,11 +483,17 @@ public:
       // Review fix: equity 0 = account data not loaded yet (OnTimer can fire before login);
       // acting on it would close everything and latch FATAL. Nothing can be sent anyway.
       if(eq <= 0.0) return true;
+      //--- A480: E8 breaches on balance OR equity. With a closed loss and an open winner, equity hides the
+      //    balance loss, so both stops below watch the lower of the two.
+      double bal = AccountInfoDouble(ACCOUNT_BALANCE);
+      double eq_raw = eq;                                          // the profit cap below banks on equity
+      if(bal > 0.0) eq = MathMin(eq, bal);
       bool terminal = StateManager.IsTerminal();
       if(eq <= FloorNow())
       {
          if(!terminal)
          {
+            Notify(StringFormat("FLOOR HIT: equity/balance %.2f <= floor %.2f. Closing all, trading locked.", eq, FloorNow()));
             GuardEvalResult fatal = GuardFatal(GPRIO_PROP_FIRM, "EQUITY_FAST_CHECK", 0,
                SUSPEND_PROP_FIRM_LOCK,
                StringFormat("equity=%.2f <= floor=%.2f", eq, Config.EquityFloor), true);
@@ -501,8 +510,11 @@ public:
          CancelAllPendingOrders("daily_loss_buffer");
          DailyStats.ForceDailyLimit(StringFormat("equity %.2f vs day base %.2f", eq, day_base));
          if(!terminal && !StateManager.IsSuspended())
+         {
+            Notify(StringFormat("DAILY STOP: %.2f vs day base %.2f (-%.1f%%). Closed all, no trades until tomorrow.", eq, day_base, Config.DailyStopPct));
             StateManager.Suspend(SUSPEND_DAILY_LIMIT,
                StringFormat("equity=%.2f day_base=%.2f stop=%.1f%%", eq, day_base, Config.DailyStopPct));
+         }
          return false;
       }
       //--- A337 (E8 Pro): only inp_DailyProfitCapPct of the initial balance per day counts toward target/payout,
@@ -512,14 +524,17 @@ public:
       double cap_base = DailyStats.GetStartBalance();
       if(cap_base <= 0.0) cap_base = day_base;
       if(inp_DailyProfitCapPct > 0.0 && cap_base > 0 &&
-         eq >= cap_base + inp_DailyProfitCapPct / 100.0 * inp_AccountSize)
+         eq_raw >= cap_base + inp_DailyProfitCapPct / 100.0 * inp_AccountSize)
       {
          if(HasAnyOurPosition()) EmergencyCloseAll("daily_profit_cap");
          CancelAllPendingOrders("daily_profit_cap");
-         DailyStats.ForceDailyLimit(StringFormat("profit cap: equity %.2f vs day base %.2f", eq, day_base));
+         DailyStats.ForceDailyLimit(StringFormat("profit cap: equity %.2f vs day base %.2f", eq_raw, day_base));
          if(!terminal && !StateManager.IsSuspended())
+         {
+            Notify(StringFormat("Daily profit cap %.1f%% reached: banked, no trades until tomorrow.", inp_DailyProfitCapPct));
             StateManager.Suspend(SUSPEND_DAILY_LIMIT,
                StringFormat("daily profit cap %.1f%% reached", inp_DailyProfitCapPct));
+         }
          return false;
       }
       return true;
@@ -576,7 +591,8 @@ public:
    void WeekendRiskCut()
    {
       if(!WeekendCutActive()) return;
-      if(ServerDayOfWeek() != 5) return;                           // market closed Sat/Sun: nothing to send
+      int dow = ServerDayOfWeek();
+      if(dow == 0 || dow == 6) return;                             // market closed Sat/Sun: nothing to send (A480: holiday eves run too)
       if(AccountInfoDouble(ACCOUNT_EQUITY) <= 0.0) return;         // audit 27 Nov: account not loaded -> cap 0 would close everything
       static datetime last_run = 0;
       if(last_run != 0 && TimeCurrent() - last_run < 10) return;

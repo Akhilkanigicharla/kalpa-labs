@@ -22,6 +22,8 @@ Machine rows come from `python3 00-hq/tools/eng_check.py botbhai --md`; the rest
 | XSS sinks (innerHTML/eval with variables) | PASS | reviewed: page.js: BotBhai demo page script (moved verbatim from index.src.html, A220): fmt() escapes first; tables use esc(); widget.js: constant SVG markup |
 | Rate Limiting: 01-botbhai/botbhai/core/functions/flow.js | WARN | webhook: platform-signed, rate set by sender |
 | Input caps: 01-botbhai/botbhai/core/functions/flow.js | PASS | no input length cap |
+| Rate Limiting: 01-botbhai/botbhai/core/functions/push.js | PASS | no limit |
+| Input caps: 01-botbhai/botbhai/core/functions/push.js | PASS | no input length cap |
 | Rate Limiting: 01-botbhai/botbhai/core/functions/adsbot.js | PASS | scheduled job, no public caller |
 | Input caps: 01-botbhai/botbhai/core/functions/adsbot.js | PASS | no input length cap |
 | Rate Limiting: 01-botbhai/botbhai/core/functions/telegram.js | WARN | webhook: platform-signed, rate set by sender |
@@ -30,6 +32,10 @@ Machine rows come from `python3 00-hq/tools/eng_check.py botbhai --md`; the rest
 | Input caps: 01-botbhai/botbhai/core/functions/billing.js | PASS | no input length cap |
 | Rate Limiting: 01-botbhai/botbhai/core/functions/whatsapp.js | WARN | webhook: platform-signed, rate set by sender |
 | Input caps: 01-botbhai/botbhai/core/functions/whatsapp.js | PASS | no input length cap |
+| Rate Limiting: 01-botbhai/botbhai/core/functions/onboard.js | PASS | no limit |
+| Input caps: 01-botbhai/botbhai/core/functions/onboard.js | PASS | no input length cap |
+| Rate Limiting: 01-botbhai/botbhai/core/functions/activity.js | PASS | no limit |
+| Input caps: 01-botbhai/botbhai/core/functions/activity.js | PASS | no input length cap |
 | Rate Limiting: 01-botbhai/botbhai/core/functions/comments.js | WARN | webhook: platform-signed, rate set by sender |
 | Input caps: 01-botbhai/botbhai/core/functions/comments.js | PASS | no input length cap |
 | Rate Limiting: 01-botbhai/botbhai/core/functions/dayclose.js | PASS | scheduled job, no public caller |
@@ -40,6 +46,8 @@ Machine rows come from `python3 00-hq/tools/eng_check.py botbhai --md`; the rest
 | Input caps: 01-botbhai/botbhai/core/functions/inbox.js | PASS | no input length cap |
 | Rate Limiting: 01-botbhai/botbhai/core/functions/metaleads.js | WARN | webhook: platform-signed, rate set by sender |
 | Input caps: 01-botbhai/botbhai/core/functions/metaleads.js | PASS | no input length cap |
+| Rate Limiting: 01-botbhai/botbhai/core/functions/admin.js | PASS | no limit |
+| Input caps: 01-botbhai/botbhai/core/functions/admin.js | PASS | no input length cap |
 | Rate Limiting: 01-botbhai/botbhai/core/functions/leads.js | PASS | no limit |
 | Input caps: 01-botbhai/botbhai/core/functions/leads.js | PASS | no input length cap |
 | Rate Limiting: 01-botbhai/botbhai/core/functions/paid.js | PASS | no limit |
@@ -50,9 +58,9 @@ Machine rows come from `python3 00-hq/tools/eng_check.py botbhai --md`; the rest
 | Input caps: 01-botbhai/botbhai/core/functions/morning.js | PASS | no input length cap |
 | Pagination + Limits (every list read has limit= or pages) | PASS | no unbounded list reads |
 | Failover (AI calls fall back to another model or a fixed reply) | PASS | 1 file(s) call AI, all with fallback |
-| Graceful Degradation (browser fetch failures are caught) | PASS | 5 file(s) call the server, all catch errors |
+| Graceful Degradation (browser fetch failures are caught) | PASS | 9 file(s) call the server, all catch errors |
 | Performance Budgets (page + JS < 250 KB) | PASS | booking-figure.html: 126 KB |
-| Timeouts (every server fetch() call has signal: AbortSignal.timeout) | PASS | 17 server file(s) checked per call |
+| Timeouts (every server fetch() call has signal: AbortSignal.timeout) | PASS | 21 server file(s) checked per call |
 | Authentication: login safety (tokens, JWT, roles, OTP, default passwords, account-exists replies) | PASS | no token in localStorage, JWTs verified, no default passwords |
 | Cookies, logs, redirects (COOKIE-FLAGS, LOG-SECRET, OPEN-REDIRECT) | PASS | no cookie missing HttpOnly/Secure/SameSite, no secret logged, no request-built redirect |
 | Injection (PATH-TRAVERSAL, TLS-OFF, SQL-STRING, CMD-INJECTION) | PASS | no request-built file path, TLS check left on, no string-built SQL or shell command |
@@ -67,7 +75,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py botbhai --md`; the rest
 | 3 | Environment Variables | done: server secrets only from process.env (SUPABASE_*, WA_*, TURNSTILE_SECRET_KEY, BILLING_ADMIN_KEY), set by Akhil in Netlify; gitleaks in CI |
 | 4 | Secrets Management | auto: PASS |
 | 5 | Authentication | done: owner = 36-hex dashboard key sent as `Authorization: Bearer` (leads.js, inbox.js; never in the URL, test in hardening.test.js); admin = BILLING_ADMIN_KEY compared with timingSafeEqual; customers need no login |
-| 6 | Authorization | done: every read/write is filtered by the client found from the key; admin routes need the admin key |
+| 6 | Authorization | done: every read/write is filtered by the client found from the key; admin routes need the admin key. A131 (9 Dec): Supabase Auth roles owner / staff / kalpa_admin with RLS read policies by client_id (staff: inbox + calendar only, no billing); tested in supabase/test.sql |
 | 7 | Input Validation | done: chat/webhook inputs typed and length-capped (automatic input-cap rows, hardening.test.js) |
 | 8 | HTTP Status Codes | done: 400 bad JSON/contact, 401 bad key, 404 other client's chat, 429 rate limit (webhook.test.js) |
 | 9 | Error Handling | done: try/catch in every function; customer gets a fixed reply (core/fallback.js); DB errors never carry customer text into logs (hardening.test.js) |
@@ -162,7 +170,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py botbhai --md`; the rest
 | 98 | API Keys | done: one dashboard key per client, one admin key, Meta tokens per client in Vault |
 | 99 | Token Expiration and Refresh | done: keys don't expire by time (owners would lose the inbox); they rotate on demand with rotate_dashboard_token() (A221) |
 | 100 | Cookie Flags (HttpOnly, Secure, SameSite) | not relevant: no cookies |
-| 101 | Secret Rotation | done: rotate_dashboard_token() (A221, tested); Meta tokens replaced with set_client_token in the SQL editor; Netlify env keys replaced by Akhil |
+| 101 | Secret Rotation | done: rotate_dashboard_token() (A221, tested; since A131 only the key's SHA-256 is stored and revoke_dashboard_key() kills a link without a new one); Meta tokens replaced with set_client_token in the SQL editor; Netlify env keys replaced by Akhil |
 | 102 | Audit Logs | done: append-only audit_log for client create/delete, key rotation, on/off, number changes and invoice changes; never stores a token (A221, supabase/test.sql) |
 | 103 | Encryption at Rest | done: Meta tokens in Supabase Vault (encrypted); Supabase disk encryption not checked today (unverified) |
 | 104 | Encryption in Transit | auto: PASS |
@@ -203,3 +211,17 @@ Test: `node 01-botbhai/botbhai/webhook-door/test.mjs` (37 checks, also in `test-
 | Secrets | done: none in the file (test checks); key lives in the n8n credential Akhil sets |
 | Public surface | done: schedule trigger only, `active: false`, GET only, no webhook |
 | Go gate | waits A241 / C79 (engine up) and Akhil's "go" |
+
+## A136 activity feed (`core/functions/activity.js`, 9 Dec 2026)
+| Check | Status |
+|---|---|
+| Auth | done: per-agent keys (`kla_` + 40 hex, SHA-256 only, admin-issued, revocable); owner = dashboard key; admin = BILLING_ADMIN_KEY or admin login; owner key on admin actions → 403 |
+| Authorisation | done: every query filtered by client_id; owner can only decide own cards; agent can mark posted only when status = approved (409 otherwise); paused salon → its agents 401 |
+| Input validation | done: 4 KB body cap, JSON object only, ref regex, title/body cleaned + capped, id digits only, cursor ISO only; DB checks repeat the limits |
+| Rate limits | done: 120/min per IP, 300/h per agent |
+| Idempotency | done: unique (client, agent, ref); same ask again returns the same card; decide/done are conditional updates (once) |
+| Logging / audit | done: audit_log rows for key issue/revoke and every OK/No; errors log message only |
+| Pagination | done: 30 per page + cursor |
+| Graceful degradation | done: DB error → 503 "try again in a minute"; push failure never blocks the ask |
+| Data retention | done: housekeeping line deletes rows after 13 months |
+| Tests | `core/functions/activity.test.js`, `tools/test_activity_feed.py` (in test-all.sh) |

@@ -1131,5 +1131,365 @@
   "updated": "2026-12-08T12:45:10Z",
   "tries": 3,
   "vigil_notes": "FIX: incomplete, 0 of 6 required items. Write all 6, numbered 1 to 6."
+ },
+ {
+  "id": "K303",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Scout",
+  "title": "A131 prep: Supabase Auth + RLS plan for BotBhai owner logins",
+  "details": "Read the A131 row in 00-hq/ROADMAP.md and 01-botbhai/README.md. List, with the Supabase docs URL for each: (1) phone OTP vs email magic link on the Free plan and its default send limits, (2) how to put role owner/staff/kalpa_admin in a JWT claim (custom access token hook), (3) one RLS policy example per table keyed by client_id, (4) how to hash + revoke a dashboard_token, (5) an audit_log table design. Write UNVERIFIED next to any fact without a URL. No accounts, no keys.",
+  "read": [
+   "00-hq/ROADMAP.md",
+   "01-botbhai/README.md"
+  ],
+  "context_chars": 12000,
+  "status": "done",
+  "created": "2026-12-08T16:20:00Z",
+  "output": "00-hq/knowledge/K303.md",
+  "min_items": 5,
+  "updated": "2026-12-09T05:00:00Z",
+  "tries": 1,
+  "note": "Used as background only. A131 built its own design (client_users + RLS read policies, hashed key, audit triggers). Its phone-OTP and quota claims stay UNVERIFIED and were not used."
+ },
+ {
+  "id": "R-b1-post-20261209",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Kavi",
+  "title": "One social post draft for BotBhai (gyms, salons or real estate, rotate by day)",
+  "details": "Write 1 Instagram caption + 1 WhatsApp-status line in English and Tenglish for the BotBhai setup that matches today's weekday (Mon/Thu gyms, Tue/Fri salons, Wed/Sat real estate, Sun any). Only claim features that README/PLAN say are built. No prices unless in the docs.",
+  "read": [
+   "01-botbhai/README.md",
+   "01-botbhai/docs/OFFER.md"
+  ],
+  "status": "review",
+  "created": "2026-12-09T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-08T18:48:00Z",
+  "output": "00-hq/knowledge/R-b1-post-20261209.md"
+ },
+ {
+  "world": "b1",
+  "priority": "P2",
+  "status": "done",
+  "created": "2026-12-09T05:00:00Z",
+  "context_chars": 20000,
+  "id": "K307",
+  "owner": "Kavi",
+  "title": "A132 prep: admin console labels in English + Telugu",
+  "details": "Write the screen words for a Kalpa admin console that lists salons: column names (salon, last message, reminders sent this week, errors today, bot on/off), a \"Pause bot\" button with its confirm text, and an empty-state line. English and Telugu script, max 6 words each, plain words a beginner understands. No features beyond those listed.",
+  "read": [
+   "01-botbhai/docs/BLUEPRINT.md"
+  ],
+  "output": "00-hq/knowledge/K307.md",
+  "min_items": 8,
+  "updated": "2026-12-09T04:45:00Z",
+  "tries": 1,
+  "note": "Used in web/admin.js (EN + Telugu labels). Claude added the words K307 lacked (resume, support view, health states). Hindi/Hinglish not needed: internal admin screen, not a customer chatbot."
+ },
+ {
+  "world": "b1",
+  "priority": "P2",
+  "status": "done",
+  "created": "2026-12-09T05:00:00Z",
+  "context_chars": 20000,
+  "id": "K308",
+  "owner": "Kavi",
+  "title": "A133 prep: salon onboarding form questions in English + Telugu",
+  "details": "List the questions a salon owner answers to set up BotBhai (business name, address, hours, services with prices, owner WhatsApp, review link, languages). For each: the question in English and Telugu script, the answer type, and one example answer. Mark which are required. Only ask for what OFFER.md and BLUEPRINT.md need; never ask for passwords, OTPs or bank numbers.",
+  "read": [
+   "01-botbhai/docs/OFFER.md",
+   "01-botbhai/docs/BLUEPRINT.md"
+  ],
+  "output": "00-hq/knowledge/K308.md",
+  "min_items": 7,
+  "updated": "2026-12-09T05:30:00Z",
+  "tries": 2,
+  "vigil_notes": "FIX:\n*   Add Hindi, Tenglish, and Hinglish translations for all questions (Rule: every Kalpa chatbot speaks 5 languages).\n*   Mark the \"Review link\" field as optional or remove it, as Google reviews are explicitly \"Not included yet\" in OFFER.md.\n*   Mark the \"Supported languages\" options as UNVERIFIED or limit to built features (OFFER.md lists Telugu, Hindi, English; Tenglish/Hinglish are not confirmed as distinct bot modes in the repo).\n*   Ensure the \"Owner WhatsApp\" field explicitly states this is for the *owner's* contact, not customer data, to align with DPDP/privacy rules.",
+  "note": "Superseded: Claude wrote the EN + Telugu form words and checks in core/onboard.js during A133 (9 Dec 2026)."
+ },
+ {
+  "world": "b1",
+  "priority": "P2",
+  "status": "rejected",
+  "created": "2026-12-09T05:00:00Z",
+  "context_chars": 20000,
+  "id": "K309",
+  "owner": "Scout",
+  "title": "A131 fact check: does Supabase Auth add one auth.sessions row per sign-in?",
+  "details": "From Supabase official docs (supabase.com/docs) plus one second source (GitHub supabase/auth source or discussion), answer: (1) is there an auth.sessions table with user_id and created_at, (2) does each new sign-in create a row while token refresh reuses it, (3) is a trigger on auth.sessions allowed/recommended or is an Auth Hook the supported way. Quote and link each source; write UNVERIFIED where no source says it.",
+  "read": [
+   "01-botbhai/botbhai/supabase/schema.sql"
+  ],
+  "output": "00-hq/knowledge/K309.md",
+  "min_items": 3,
+  "updated": "2026-12-09T06:15:44Z",
+  "tries": 3,
+  "vigil_notes": "FIX:\n- Mark all Supabase-specific facts as UNVERIFIED (not in repo files).\n- Remove specific claims about `auth.sessions` behavior (row creation/refresh) unless marked UNVERIFIED.\n- Remove claim that triggers are \"not recommended\" unless marked UNVERIFIED.\n- Ensure no invented facts are presented as verified."
+ },
+ {
+  "world": "b1",
+  "priority": "P2",
+  "context_chars": 20000,
+  "id": "K310",
+  "owner": "Kavi",
+  "status": "done",
+  "created": "2026-12-09T04:45:00Z",
+  "title": "A134 prep: owner app words in Telugu-first + English",
+  "details": "For the BotBhai owner PWA (dashboard + inbox) write: install prompt, offline banner, Web Push hand-over alert (max 60 chars), daily summary message (bookings, no-shows, money collected), empty states. Telugu script first, then English, Tenglish. Plain words a salon owner uses; no competitor wording.",
+  "read": [
+   "01-botbhai/README.md",
+   "01-botbhai/botbhai/web/dashboard.html"
+  ],
+  "output": "00-hq/knowledge/K310.md",
+  "min_items": 8,
+  "updated": "2026-12-09T09:00:00Z",
+  "tries": 3,
+  "vigil_notes": "FIX: incomplete, 0 of 8 required items. Write all 8, numbered 1 to 8. | Closed: superseded, words written in code by A134 build; review is K313."
+ },
+ {
+  "world": "b1",
+  "priority": "P2",
+  "context_chars": 20000,
+  "id": "K311",
+  "owner": "Scout",
+  "status": "rejected",
+  "created": "2026-12-09T04:45:00Z",
+  "title": "A135 prep: BotBhai policy pack outline with sources",
+  "details": "For the 8 policies in ROADMAP A135 (Terms, DPA, customer privacy notice, acceptable use, support/SLA, refund, data retention, incident response) list for each: what it must cover for an Indian SaaS processing salon customers WhatsApp data, the DPDP Act 2023 / DPDP Rules 2025 section or WhatsApp Business policy clause it rests on, with the official URL. Mark anything you could not source as UNVERIFIED. Draft only; a lawyer/CA reads it (C23).",
+  "read": [
+   "01-botbhai/README.md",
+   "00-hq/research/BRIEF.md"
+  ],
+  "output": "00-hq/knowledge/K311.md",
+  "min_items": 8,
+  "updated": "2026-12-09T00:56:56Z",
+  "tries": 3,
+  "vigil_notes": "FIX:\n*   Remove the duplicate \"Policy Pack Outline\" in the title.\n*   Reduce the list to 5 items max (merge or remove sections 6, 7, and 8).\n*   Remove the specific indiacode.nic.in URL as it is not in the repo files and looks fabricated; keep the \"UNVERIFIED\" tag for the law reference instead."
+ },
+ {
+  "world": "b1",
+  "priority": "P2",
+  "status": "review",
+  "created": "2026-12-09T05:30:00Z",
+  "context_chars": 20000,
+  "id": "K312",
+  "owner": "Kavi",
+  "title": "A133 follow-up: review the Telugu words on the salon onboarding form",
+  "details": "Read the Telugu strings (te) in web/onboard.js and the Telugu error messages in core/onboard.js. For each one: the current Telugu, whether a Hyderabad salon owner would understand it at a glance (yes/no), and a simpler Telugu-script version if no. Keep meaning identical; keep numbers and the words WhatsApp, Google, Go live, Kalpa in English. Do not add new strings.",
+  "read": [
+   "01-botbhai/botbhai/web/onboard.js",
+   "01-botbhai/botbhai/core/onboard.js"
+  ],
+  "output": "00-hq/knowledge/K312.md",
+  "min_items": 20,
+  "updated": "2026-12-09T06:56:07Z"
+ },
+ {
+  "world": "b1",
+  "priority": "P1",
+  "status": "review",
+  "created": "2026-12-09T09:00:00Z",
+  "context_chars": 20000,
+  "id": "K313",
+  "owner": "Kavi",
+  "title": "A134 follow-up: review the Telugu words in the BotBhai owner app",
+  "details": "Read every Telugu string in web/ownerapp.js, core/daysummary.js, core/functions/push.js (WORDS), the data-te attributes in web/dashboard.html and web/inbox.html, and the T(...) Telugu in web/dashboard.js and web/inbox.js. For each one: the current Telugu, whether a Hyderabad salon owner would read it as natural at a glance (yes/no), and a simpler Telugu-script version if no. Keep meaning identical; keep numbers and the words BotBhai, WhatsApp, Google, Instagram, Excel, Share, Add to Home Screen, Kalpa in English. The push alert title must stay under 60 characters. Do not add new strings.",
+  "read": [
+   "01-botbhai/botbhai/web/ownerapp.js",
+   "01-botbhai/botbhai/core/daysummary.js",
+   "01-botbhai/botbhai/core/functions/push.js",
+   "01-botbhai/botbhai/web/dashboard.html",
+   "01-botbhai/botbhai/web/inbox.html"
+  ],
+  "output": "00-hq/knowledge/K313.md",
+  "min_items": 25,
+  "updated": "2026-12-09T06:14:25Z",
+  "tries": 2
+ },
+ {
+  "world": "b1",
+  "priority": "P2",
+  "status": "done",
+  "created": "2026-12-09T09:00:00Z",
+  "context_chars": 20000,
+  "id": "K314",
+  "owner": "Scout",
+  "title": "A135 prep (part 1 of 2): Terms, privacy notice, DPA outline with sources",
+  "details": "Replaces rejected K311, smaller. For exactly 3 BotBhai policies (1 Terms of service, 2 customer privacy notice, 3 data processing agreement with the salon), write numbered items 1 to 3. For each: up to 6 bullet points it must cover for an Indian SaaS that processes salon customers' WhatsApp/website chat data, and the source it rests on: Digital Personal Data Protection Act 2023 or DPDP Rules 2025 section number, or a WhatsApp Business Messaging Policy clause, with the official URL only if you are sure of it. Write UNVERIFIED next to anything you could not source. Draft only; a lawyer/CA reads it (C23). No duplicate headings.",
+  "read": [
+   "01-botbhai/README.md"
+  ],
+  "output": "00-hq/knowledge/K314.md",
+  "min_items": 3,
+  "updated": "2026-12-09T05:30:00Z",
+  "vigil_notes": "Closed: superseded, A135 pack built from the signed agreement, prices.json, DPDP map and breach runbook (01-botbhai/botbhai/web/legal/); review is K316 + K317."
+ },
+ {
+  "world": "b1",
+  "priority": "P2",
+  "status": "done",
+  "created": "2026-12-09T09:00:00Z",
+  "context_chars": 20000,
+  "id": "K315",
+  "owner": "Kavi",
+  "title": "A136 prep: owner app activity feed + approval card words (Telugu first)",
+  "details": "For the BotBhai owner app activity feed (what the bot's agents did today, and drafts waiting for the owner's OK), write numbered items 1 to 8, each in Telugu script first, then English: 1 feed title, 2 empty feed, 3 'social post draft waiting for your OK' card, 4 OK button, 5 'not now' button, 6 posted confirmation, 7 'post failed, try again' message, 8 push alert title for a new approval (under 60 characters). Plain words a Hyderabad salon owner uses; keep BotBhai, Instagram, WhatsApp, OK in English. No competitor wording.",
+  "read": [
+   "01-botbhai/botbhai/web/ownerapp.js"
+  ],
+  "output": "00-hq/knowledge/K315.md",
+  "min_items": 8,
+  "note": "superseded 2026-12-09: A136 built with EN + Telugu words in web/activity.js; K319 reviews them"
+ },
+ {
+  "world": "b1",
+  "priority": "P2",
+  "status": "review",
+  "created": "2026-12-09T05:30:00Z",
+  "context_chars": 20000,
+  "id": "K316",
+  "owner": "Kavi",
+  "title": "A135 follow-up: full Telugu version of the 8 BotBhai policy pages",
+  "details": "Translate the policy pages in 01-botbhai/botbhai/web/legal/ (terms, dpa, privacy owner section, acceptable-use, support, refund, data-retention, incident-response) into plain Telugu script a salon owner reads easily. Numbered items 1 to 8, one per page, each with its headings and bullet points in Telugu. Keep numbers, days, rupee amounts, STOP/START/OFFERS and law names exactly as in English. Do not add any promise that is not in the English page. Draft only; a Telugu speaker and the lawyer read it (C23).",
+  "read": [
+   "01-botbhai/botbhai/web/legal/terms.html",
+   "01-botbhai/botbhai/web/legal/refund.html",
+   "01-botbhai/botbhai/web/legal/data-retention.html"
+  ],
+  "output": "00-hq/knowledge/K316.md",
+  "min_items": 8,
+  "updated": "2026-12-09T07:21:23Z",
+  "tries": 1
+ },
+ {
+  "world": "b1",
+  "priority": "P2",
+  "status": "rejected",
+  "created": "2026-12-09T05:30:00Z",
+  "context_chars": 20000,
+  "id": "K317",
+  "owner": "Vigil",
+  "title": "A135 goldfish review: gaps in the BotBhai policy pack",
+  "details": "Fresh-eyes review of 01-botbhai/botbhai/web/legal/ pages. List numbered gaps 1 to 10: a duty an Indian SaaS processing salon customers' WhatsApp data should state but the pack misses, or a sentence that is unclear, contradicts another page, or promises something risky. For each: page, the exact sentence or 'missing', why, and the source (DPDP Act 2023 section, DPDP Rules 2025 rule, WhatsApp Business Messaging Policy, Consumer Protection Act 2019). Write UNVERIFIED next to anything you could not source. Do not rewrite the pages.",
+  "read": [
+   "01-botbhai/botbhai/web/legal/dpa.html",
+   "01-botbhai/botbhai/web/legal/support.html",
+   "01-botbhai/botbhai/web/legal/acceptable-use.html"
+  ],
+  "output": "00-hq/knowledge/K317.md",
+  "min_items": 10,
+  "updated": "2026-12-09T07:51:23Z",
+  "tries": 3,
+  "vigil_notes": "FIX:\n* Remove items citing unverified external laws/rules marked as UNVERIFIED.\n* Ensure all facts not seen in the provided repo files are marked UNVERIFIED if used, or omit them.\n* Limit lists to at most 5 items.\n* Adhere to plain short English and check rules."
+ },
+ {
+  "world": "b1",
+  "priority": "P2",
+  "status": "review",
+  "created": "2026-12-09T12:30:00Z",
+  "context_chars": 20000,
+  "id": "K319",
+  "owner": "Kavi",
+  "title": "A136 Telugu review: team activity feed words",
+  "details": "Review every Telugu string in 01-botbhai/botbhai/web/activity.js (the T(English, Telugu) pairs: agent names, status words, buttons, toasts, empty state) as a Hyderabad salon owner would read them on a phone. Write numbered items 1 to 20: the English, our Telugu, a better Telugu if ours is stiff, wrong or too long for a button (buttons max 18 characters), and why. Keep the meaning exactly; do not add promises. Say OK where ours is already good.",
+  "read": [
+   "01-botbhai/botbhai/web/activity.js"
+  ],
+  "min_items": 20,
+  "updated": "2026-12-09T07:50:08Z",
+  "output": "00-hq/knowledge/K319.md"
+ },
+ {
+  "world": "b1",
+  "priority": "P2",
+  "status": "review",
+  "created": "2026-12-09T12:30:00Z",
+  "context_chars": 20000,
+  "id": "K320",
+  "owner": "Vigil",
+  "title": "A136 goldfish review: abuse cases for the agent approval feed",
+  "details": "Fresh-eyes security review of 01-botbhai/botbhai/core/functions/activity.js and social/feed.py. List numbered findings 1 to 10: a way an agent, a leaked agent key, another salon, or a hostile customer text could post without the owner's OK, see another salon's data, flood the owner, or confuse the owner into tapping OK on something different from what gets posted. For each: the line, the attack in one sentence, how bad (high/medium/low), and a fix. Write NONE FOUND for a category you checked and found safe. Do not rewrite the code.",
+  "read": [
+   "01-botbhai/botbhai/core/functions/activity.js",
+   "01-botbhai/botbhai/social/feed.py"
+  ],
+  "min_items": 10,
+  "updated": "2026-12-09T07:54:45Z",
+  "tries": 1,
+  "output": "00-hq/knowledge/K320.md"
+ },
+ {
+  "id": "R-b1-post-20261210",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Kavi",
+  "title": "One social post draft for BotBhai (gyms, salons or real estate, rotate by day)",
+  "details": "Write 1 Instagram caption + 1 WhatsApp-status line in English and Tenglish for the BotBhai setup that matches today's weekday (Mon/Thu gyms, Tue/Fri salons, Wed/Sat real estate, Sun any). Only claim features that README/PLAN say are built. No prices unless in the docs.",
+  "read": [
+   "01-botbhai/README.md",
+   "01-botbhai/docs/OFFER.md"
+  ],
+  "status": "review",
+  "created": "2026-12-10T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-09T18:49:40Z",
+  "output": "00-hq/knowledge/R-b1-post-20261210.md"
+ },
+ {
+  "id": "R-b1-goldfish-20261210",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Goldfish",
+  "title": "Weekly goldfish review of BotBhai PLAN.md",
+  "details": "Read PLAN.md cold. List up to 7 gaps, contradictions or unclear steps, each with the line it refers to and a one-line fix.",
+  "read": [
+   "01-botbhai/PLAN.md"
+  ],
+  "status": "review",
+  "created": "2026-12-10T00:00:00Z",
+  "recurring": "goldfish",
+  "updated": "2026-12-09T18:52:00Z",
+  "tries": 1,
+  "output": "00-hq/knowledge/R-b1-goldfish-20261210.md"
+ },
+ {
+  "id": "R-b1-enhance-20261210",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Pixel",
+  "title": "Weekly: 3 customer-visible improvements for 01-botbhai",
+  "details": "From the UX check and README, pick 3 improvements a real customer on a 390 px phone would notice (clearer copy, empty/loading/error states, fewer taps, Telugu/Hindi support). Each: what to change, where, and how to test it on a phone. No new colours or fonts (Kalpa design system).",
+  "read": [
+   "01-botbhai/design/ux-check.md",
+   "01-botbhai/README.md"
+  ],
+  "status": "review",
+  "created": "2026-12-10T00:00:00Z",
+  "recurring": "enhance",
+  "updated": "2026-12-09T20:44:34Z",
+  "tries": 2,
+  "output": "00-hq/knowledge/R-b1-enhance-20261210.md"
+ },
+ {
+  "id": "R-b1-post-20261211",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Kavi",
+  "title": "One social post draft for BotBhai (gyms, salons or real estate, rotate by day)",
+  "details": "Write 1 Instagram caption + 1 WhatsApp-status line in English and Tenglish for the BotBhai setup that matches today's weekday (Mon/Thu gyms, Tue/Fri salons, Wed/Sat real estate, Sun any). Only claim features that README/PLAN say are built. No prices unless in the docs.",
+  "read": [
+   "01-botbhai/README.md",
+   "01-botbhai/docs/OFFER.md"
+  ],
+  "status": "review",
+  "created": "2026-12-11T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-10T18:50:53Z",
+  "output": "00-hq/knowledge/R-b1-post-20261211.md"
  }
 ]

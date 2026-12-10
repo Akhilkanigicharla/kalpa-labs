@@ -6,7 +6,7 @@ import functools, http.server, pathlib, subprocess, sys, threading
 here = pathlib.Path(__file__).resolve()
 dist = here.parents[1] / "web" / "dist"
 sweep = here.parents[3] / "00-hq" / "site" / "tests" / "test_tap_sweep.py"
-PAGES = ["index.html", "dashboard.html?demo=1", "inbox.html?demo=1", "inbox.html?demo=1&open=919812345678", "billing.html?demo=1"]
+PAGES = ["index.html", "dashboard.html?demo=1", "inbox.html?demo=1", "inbox.html?demo=1&open=919812345678", "billing.html?demo=1", "admin.html?demo=1", "onboard.html?demo=1", "onboard.html?demo=owner"]
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):

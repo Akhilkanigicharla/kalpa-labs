@@ -202,7 +202,7 @@ CI_INJECT = re.compile(r"\$\{\{\s*github\.event\.(issue|pull_request|comment|rev
 def ci_hits(paths):
     """A428 (from eng_audit): (rule, file, line) for GitHub workflows: no top-level permissions, pull_request_target,
     jobs without timeout-minutes (reusable `uses:` jobs exempt), third-party actions not pinned to a SHA,
-    user text expanded straight into the workflow, secrets echoed."""
+    user text expanded straight into the workflow, secrets echoed; A474: scheduled workflows without a concurrency group."""
     out = []
     for p in paths:
         text = p.read_text(encoding="utf-8", errors="ignore")
@@ -211,6 +211,8 @@ def ci_hits(paths):
             add("CI-PERMISSIONS", 1)
         if re.search(r"^\s*pull_request_target\s*:", text, re.M):
             add("CI-PR-TARGET", 1)
+        if re.search(r"^\s+schedule\s*:", text, re.M) and not re.search(r"^\s*concurrency\s*:", text, re.M):
+            add("CI-CRON-LOCK", 1)   # A474 (checklist row 114): a late cron plus a manual run must not overlap
         in_jobs, job = False, None
         for i, ln in enumerate(text.splitlines() + ["end:"], 1):
             top = re.match(r"^\S", ln)
@@ -238,7 +240,7 @@ def ci_row(paths):
     if not paths:
         return None
     bad = [f"{r} {f}:{n}" for r, f, n in ci_hits(paths)]
-    return ("CI safety (workflow permissions, job timeouts, SHA-pinned actions, no script injection or echoed secrets)",
+    return ("CI safety (workflow permissions, job timeouts, SHA-pinned actions, no script injection or echoed secrets, cron runs locked)",
             "FAIL" if bad else "PASS", ", ".join(bad[:6]) or f"{len(paths)} workflow(s) checked")
 
 

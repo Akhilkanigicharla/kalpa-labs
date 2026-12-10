@@ -74,8 +74,28 @@ class LiveStatus(unittest.TestCase):
     def test_build_has_claude_vigil_and_meta(self):
         d = repo({"b2": [{"owner": "Forge", "status": "review", "updated": "2026-11-06T18:55:01Z"}]})
         agents, runs, meta = ls.build(d, runs=[], t=T)
-        self.assertEqual({a["id"] for a in agents}, {"b2:forge", "hq:vigil", "hq:claude"})
+        self.assertEqual({a["id"] for a in agents}, {"b2:forge", "hq:vigil-check", "hq:claude"})
         self.assertEqual(meta["refreshed_at"], "2026-11-08T10:00:00Z")
+
+
+    def test_files_match_dashboard_shape_and_skip_live_names(self):
+        out = tempfile.mkdtemp()
+        agents = [{"id": "w:Echo", "name": "Echo", "room": "b3", "team": "worker", "runs_as": "free model", "state": "working",
+                   "task": "t", "detail": "", "updated_at": "2026-12-10T00:00:00Z"}]
+        roster = [{"id": "b3.echo", "name": "echo", "room": "b3", "team": "x", "state": "ready", "task": "dup"},
+                  {"id": "hq.plan", "name": "Planner", "room": "hq", "team": "x", "state": "planned", "task": "p"}]
+        n = ls.files(agents, [], {"refreshed_at": "now"}, roster, out)
+        rows = json.load(open(out + "/live_agents.json"))[0]["results"]
+        self.assertEqual(n["live_agents"], 2)
+        self.assertEqual([r["id"] for r in rows], ["w:Echo", "roster:hq.plan"])
+        self.assertEqual(rows[1]["runs_as"], "designed, not built yet")
+        self.assertEqual(json.load(open(out + "/live_meta.json"))[0]["results"], [{"k": "refreshed_at", "v": "now"}])
+
+
+    def test_vigil_check_row_never_collides_with_vigil_jobs(self):
+        tasks = {"hq": [{"id": "K1", "title": "t", "world": "hq", "owner": "Vigil", "status": "review", "updated": "2026-12-09T00:00:00Z"}]}
+        ids = [a["id"] for a in ls.worker_rows(tasks)] + [ls.vigil_row(tasks)["id"]]
+        self.assertEqual(len(ids), len(set(ids)), ids)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,23 @@
+{
+ "604 3 Candle Top Down": {
+  "trades": 504,
+  "per_week": 0.5,
+  "win": 0.349,
+  "r": -0.055,
+  "r_h1": 0.11,
+  "r_h2": -0.125,
+  "r_recent": -0.116,
+  "usd": -156.0,
+  "buys": [
+   268,
+   -0.112
+  ],
+  "sells": [
+   236,
+   0.009
+  ],
+  "r_stress": -0.092,
+  "passed": false,
+  "signals": 2023
+ }
+}

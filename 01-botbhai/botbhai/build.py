@@ -43,18 +43,23 @@ shutil.copy(root / "web" / "widget.js", dist / "widget.js")
 shutil.copy(root / "web" / "inbox.html", dist / "inbox.html")  # shared inbox (A04); calls /.netlify/functions/inbox
 shutil.copy(root / "web" / "dashboard.html", dist / "dashboard.html")  # owner dashboard (A10); calls /.netlify/functions/leads
 shutil.copy(root / "web" / "billing.html", dist / "billing.html")
-for _js in ("inbox.js", "dashboard.js", "billing.js", "invoice-print.js"):  # page scripts live in files (strict CSP on owner screens)
+shutil.copy(root / "web" / "admin.html", dist / "admin.html")  # Kalpa admin console (A132); calls /.netlify/functions/admin
+shutil.copy(root / "web" / "onboard.html", dist / "onboard.html")  # salon onboarding form + go live (A133); calls /.netlify/functions/onboard
+shutil.copy(root / "core" / "onboard.js", dist / "onboard-rules.js")  # same form rules as the server (A133)
+shutil.copy(root / "core" / "daysummary.js", dist / "daysummary.js")  # owner app daily summary, same as the 9 PM push (A134)
+for _js in ("inbox.js", "dashboard.js", "activity.js", "billing.js", "admin.js", "invoice-print.js", "onboard.js"):  # page scripts live in files (strict CSP on owner screens)
     shutil.copy(root / "web" / _js, dist / _js)
-for _f in ("inbox.webmanifest", "inbox-sw.js"):  # installable phone app for the inbox (A286)
+for _f in ("owner.webmanifest", "owner-sw.js", "ownerapp.js"):  # owner phone app: dashboard + inbox (A286 → A134)
     shutil.copy(root / "web" / _f, dist / _f)
 shutil.copytree(root / "web" / "icons", dist / "icons", dirs_exist_ok=True)
 shutil.copytree(root / "web" / "fonts", dist / "fonts", dirs_exist_ok=True)  # self-hosted OFL fonts (A424)
+shutil.copytree(root / "web" / "legal", dist / "legal", dirs_exist_ok=True)  # policy pack (A135), made by tools/legal_pack.js
 subprocess.check_call(["node", str(root / "core" / "poster.js"), "Glow Studio Unisex Salon", "+91 90000 00002", str(dist / "poster-sample.html")])  # Starter counter poster (A286)
 shutil.copy(root / "web" / "404.html", dist / "404.html")  # custom 404 (ENGINEERING-CHECKS)  # Kalpa billing (A05); calls /.netlify/functions/billing
 # robots.txt + sitemap.xml (SEO checks; live check 14 Nov found both 404). Owner screens are noindex and kept out.
 SITE = os.environ.get("SITE_URL", "https://kalpa-botbhai.netlify.app").rstrip("/")
 (dist / "robots.txt").write_text("User-agent: *\nAllow: /\nDisallow: /dashboard.html\nDisallow: /inbox.html\n"
-                                 f"Disallow: /billing.html\nDisallow: /.netlify/\n\nSitemap: {SITE}/sitemap.xml\n")
+                                 f"Disallow: /billing.html\nDisallow: /admin.html\nDisallow: /onboard.html\nDisallow: /.netlify/\n\nSitemap: {SITE}/sitemap.xml\n")
 (dist / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                   f"  <url><loc>{SITE}/</loc></url>\n</urlset>\n")
 subprocess.check_call(["node", str(root / "tools" / "sample_invoice.js"), str(dist / "invoice-sample.html")])  # sample invoice page

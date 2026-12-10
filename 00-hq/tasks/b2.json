@@ -260,7 +260,7 @@
  },
  {
   "priority": "P2",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-08T12:30:00Z",
   "id": "K293",
   "world": "b2",
@@ -273,7 +273,44 @@
   "title": "A174 follow-up: India WhatsApp authentication rate from Meta's own INR rate card + Supabase default email limits",
   "details": "1) Meta's WhatsApp pricing page links INR/USD rate-card CSV/PDF files. Find the India 'Authentication' per-message rate (INR) in the current card and its effective date. 2) Supabase docs 'auth-smtp': the default email sender's hourly limit and who it can send to. 3) Brevo or Resend free plan daily email limit for one-time codes. Each fact: provider page URL + a second independent source + date read; write UNVERIFIED if the two disagree or one is missing. Never invent a number.",
   "min_items": 3,
-  "updated": "2026-12-08T12:30:00Z",
-  "output": "00-hq/knowledge/K293.md"
+  "updated": "2026-12-08T13:25:10Z",
+  "output": "00-hq/knowledge/K293.md",
+  "tries": 1
+ },
+ {
+  "id": "R-b2-enhance-20261211",
+  "world": "b2",
+  "priority": "P2",
+  "owner": "Pixel",
+  "title": "Weekly: 3 customer-visible improvements for 02-jobcard",
+  "details": "From the UX check and README, pick 3 improvements a real customer on a 390 px phone would notice (clearer copy, empty/loading/error states, fewer taps, Telugu/Hindi support). Each: what to change, where, and how to test it on a phone. No new colours or fonts (Kalpa design system).",
+  "read": [
+   "02-jobcard/design/ux-check.md",
+   "02-jobcard/README.md"
+  ],
+  "status": "review",
+  "created": "2026-12-11T00:00:00Z",
+  "recurring": "enhance",
+  "updated": "2026-12-10T19:34:04Z",
+  "tries": 2,
+  "output": "00-hq/knowledge/R-b2-enhance-20261211.md"
+ },
+ {
+  "id": "R-b2-seo-photo-20261211",
+  "world": "b2",
+  "priority": "P1",
+  "owner": "Sutra",
+  "title": "SEO page draft for Kalpa Photo Studio: one checked photo rule per page",
+  "details": "Pick the next document in specs.json with verified:true that has no page draft in 00-hq/knowledge yet (search titles first; start with the India passport ICAO 630 x 810 rule). Write one help page: meta title 30-60 chars, meta description 70-160 chars, one H1, H2s, 400-700 words, 3 FAQs. Use only the numbers and sources in specs.json for that id, say the date it was checked, and say photos never leave the phone. No price, no promise of acceptance, no 'guaranteed'. Draft only, never posted (rule 9).",
+  "read": [
+   "02-jobcard/apps/photo-studio/specs.json",
+   "02-jobcard/apps/photo-studio/README.md"
+  ],
+  "status": "review",
+  "created": "2026-12-11T00:00:00Z",
+  "recurring": "seo-photo",
+  "playbook": "marketing-growth-hacker",
+  "updated": "2026-12-10T20:57:11Z",
+  "output": "00-hq/knowledge/R-b2-seo-photo-20261211.md"
  }
 ]

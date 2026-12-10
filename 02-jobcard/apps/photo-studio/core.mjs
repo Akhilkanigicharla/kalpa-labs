@@ -136,6 +136,9 @@ export function validate(spec, { image, crop, out, fileBytes } = {}) {
   const H = spec.print_mm.h;
 
   if (!spec.verified) add('warn', 'spec-unchecked', 'This photo rule is not checked against the official page yet');
+  if (spec.self_print === false && out && out.dpi != null) {
+    add('warn', 'studio-only', 'The official rule does not accept home-made prints for this document; use the upload file, or have a photo studio or lab print it');
+  }
 
   if (crop) {
     const k = crop.pxPerMm;

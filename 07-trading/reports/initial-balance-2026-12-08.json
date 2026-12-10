@@ -1,0 +1,44 @@
+{
+ "600 Madonna fade": {
+  "trades": 303,
+  "per_week": 0.3,
+  "win": 0.432,
+  "r": -0.141,
+  "r_h1": -0.115,
+  "r_h2": -0.161,
+  "r_recent": -0.027,
+  "usd": -91.0,
+  "buys": [
+   154,
+   -0.251
+  ],
+  "sells": [
+   149,
+   -0.026
+  ],
+  "r_stress": -0.187,
+  "passed": false,
+  "signals": 683
+ },
+ "601 breakout and hold": {
+  "trades": 2361,
+  "per_week": 2.6,
+  "win": 0.46,
+  "r": -0.074,
+  "r_h1": -0.122,
+  "r_h2": -0.028,
+  "r_recent": -0.003,
+  "usd": -570.0,
+  "buys": [
+   1291,
+   -0.074
+  ],
+  "sells": [
+   1070,
+   -0.074
+  ],
+  "r_stress": -0.117,
+  "passed": false,
+  "signals": 2739
+ }
+}

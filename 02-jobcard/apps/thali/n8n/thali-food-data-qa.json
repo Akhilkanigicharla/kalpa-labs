@@ -1,9 +1,9 @@
 {
- "name": "Thali · Food data QA, 3 sources (b2 A450)",
+ "name": "Thali · Food data QA, 3 sources (b2 A478)",
  "nodes": [
   {
    "parameters": {
-    "content": "## Thali food data QA (A450) · run by hand\nChecks every dish 3 ways: our table vs 2 free OpenRouter models vs USDA FoodData Central (public domain). Flags gaps over 15%.\nThen a person checks the flagged rows against IFCT 2017 / INDB before launch. The report is committed to the repo.\nCredentials: OpenRouter (house key), USDA key in the query placeholder (free at fdc.nal.usda.gov, Akhil's signup), GitHub (house).\nThrottled to 1 call / 3.5 s (OpenRouter free tier: 20 req/min).",
+    "content": "## Thali food data QA (A478) · run by hand\nChecks every dish 3 ways: our table vs 2 free OpenRouter models vs USDA FoodData Central (public domain). Flags gaps over 15%.\nThen a person checks the flagged rows against IFCT 2017 / INDB before launch. The report is committed to the repo.\nCredentials: OpenRouter (house key), USDA key in the query placeholder (free at fdc.nal.usda.gov, Akhil's signup), GitHub (house).\nThrottled to 1 call / 3.5 s (OpenRouter free tier: 20 req/min).",
     "width": 620,
     "height": 240
    },

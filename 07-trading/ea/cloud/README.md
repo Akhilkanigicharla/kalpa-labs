@@ -93,3 +93,35 @@ If the server is ever stopped, every open trade still has its stop-loss and targ
 - **"Everything" bot (A438, demo only):** `sudo PRESET=Demo_Everything_100K.set bash setup_mt5_free_cloud.sh Kalpa_Gold_EA_everything_demo.zip` on a demo opened with $100,000 (on $10,000 at 0.30% most of today's signals are too wide to place; A439). `Demo_Everything_10K.set` is the $10,000 version.
 - E8 rules with the session brain (A419, A422): `PRESET=E8_Pro_10K_brain.set`, or `PRESET=E8_Pro_100K_brain.set` on a $100K account. Both log-only (`inp_DryRun=true`) until two demo weeks match the simulator. Withdrawal simulation: `research/validation/funded-withdrawals-2026-12-06.md`.
 - **Brain v3, the benchmark (A402/A403, demo only):** `sudo PRESET=Demo_BrainV3_10K.set bash setup_mt5_free_cloud.sh EA_XAUUSD_brain_2026-12-06b.zip`. 12h buy + Donchian H4 trend breakout, 0.01 lot. Backtest: about 76 trades a year, 36.8% wins, +0.143R a trade.
+
+- **v1.1 demo (A463, 9 Dec 2026):** brain + volume profile + EMT + strong order blocks (ML gate not yet in the EA). Kit `Kalpa_Gold_Bot_v11_Kit.zip`: `sudo PRESET=Demo_v11_100K.set bash setup_mt5_free_cloud.sh Kalpa_Gold_EA_v11_demo.zip` (demo account only).
+- **v1.2 demo (A443, 9 Dec 2026):** v1.1 + the ML gate inside the EA. Kit `Kalpa_Gold_Bot_v12_Kit.zip`: `sudo PRESET=Demo_v12_100K.set bash setup_mt5_free_cloud.sh Kalpa_Gold_EA_v12_demo.zip` (demo account only).
+- **v1.3 FTMO 2-Step demo (A468, 10 Dec 2026):** v1.2 + the friend's enhanced M15 entry. Kit `Kalpa_Gold_Bot_v13_Kit.zip`: `sudo PRESET=Demo_v13_FTMO2Step_100K.set bash setup_mt5_free_cloud.sh Kalpa_Gold_EA_v13_demo.zip` (demo only; `Demo_v12_100K.set` in the same zip keeps the friend's entry off).
+- **v1.4 news demo (A471, 11 Dec 2026):** v1.2 + 3 gold-news tone inputs for the ML gate (free GDELT feed, fetched on the server every 30 minutes by `kalpa-news.timer`; credit: The GDELT Project, https://www.gdeltproject.org/). Kit `Kalpa_Gold_Bot_v14_Kit.zip`: `sudo PRESET=Demo_v14_100K.set bash setup_mt5_free_cloud.sh Kalpa_Gold_EA_v14_demo.zip` (keep `news_tone.py` next to the script). Demo only. Trial 619 found no gain: the gate with news kept +187.7 R against +473.3 R for v1.2 (2017-2026), so `Demo_v12_100K.set` in the same zip stays the recommended one. Check the feed: `systemctl status kalpa-news.timer` and `tail -3 "/home/mt5/.wine/drive_c/Program Files/MetaTrader 5/MQL5/Files/kalpa_news_tone.csv"`; without a fresh file the EA logs `news file not ready: 23 inputs` and behaves like v1.2.
+- **Final kit (A472, 11 Dec 2026):** `Kalpa_Gold_Bot_Final_Kit.zip` holds one EA zip with three demo presets: `Demo_v12_100K.set` (**the final bot**: brain + volume profile + EMT + strong order blocks + ML gate), `Demo_v14_100K.set` (+ news tone) and `Demo_v15_All_100K.set` (everything on: + the friend's entry + news tone, FTMO 2-Step guards). Install the final: `sudo PRESET=Demo_v12_100K.set bash setup_mt5_free_cloud.sh Kalpa_Gold_EA_final_demo.zip`. Replay 1 Nov-10 Dec 2026 at $100K, 0.30%: v1.2 +$1,052 (58 trades, 24 wins), v1.4 +$981, all-on +$690 (`research/validation/final-bot-replay-2026-12-11.md`). Demo only; not a promise of profit.
+
+## A480 (10 Dec 2026): final v1.2 bot with E8 rails, kill switch and alerts
+
+**Update the server without typing anything** (after the first manual run saved the MT5 login):
+GitHub > Actions > `gold-bot-deploy` > Run workflow > preset `Demo_v12_E8rules_10K.set`. It builds the kit from the repo,
+copies it over SSH and runs `sudo KEEP_LOGIN=1 PRESET=... bash setup_mt5_free_cloud.sh kit.zip`, then prints the status.
+Needs, once: repository variable `ORACLE_HOST` (the server IP) and secret `ORACLE_SSH_KEY` (the private key file's text),
+the same two the n8n deploy uses. The MT5 password never passes through GitHub.
+
+**By hand** (PC, same as before): `scp -i ssh-key.key setup_mt5_free_cloud.sh Kalpa_Gold_EA_v12_E8.zip ubuntu@IP:~`, then
+`ssh -i ssh-key.key ubuntu@IP` and `sudo PRESET=Demo_v12_E8rules_10K.set bash setup_mt5_free_cloud.sh Kalpa_Gold_EA_v12_E8.zip`.
+Add `KEEP_LOGIN=1` to keep the saved login.
+
+| Preset | Account | Orders |
+|---|---|---|
+| `Demo_v12_E8rules_10K.set` | free MetaQuotes demo, $10,000 | real demo orders, exact E8 settings |
+| `E8_Pro_10K_v12_challenge.set` | E8 Pro $10K challenge | log-only until `inp_DryRun=false` (Akhil's step) |
+| `E8_Pro_10K_v12_funded.set` | E8 Pro $10K funded | log-only until `inp_DryRun=false` (Akhil's step) |
+
+**Kill switch:** `sudo kalpa-kill stop` (no new trades, pendings cancelled), `sudo kalpa-kill close` (also closes every bot
+trade), `sudo kalpa-kill off`. The EA reads it every second. In MT5 itself: Tools > Global Variables, `KALPA_KILL` = 1 or 2.
+
+**Alerts:** daily stop, floor hit, profit cap, suspensions, fatal errors, kill switch changes, 60-day idle warning.
+They go to the MT5 phone app (Tools > Options > Notifications, your MetaQuotes ID) and to `MQL5/Files/kalpa_alerts.log`.
+For Telegram: `sudo nano /etc/kalpa/telegram.env`, fill `TG_TOKEN=` and `TG_CHAT=`; a 1-minute timer sends new lines and
+warns if the EA's heartbeat is older than 15 minutes on a weekday.

@@ -25,10 +25,12 @@
   function phone(c) { var d = String(c || "").replace(/\D/g, ""); return /^91\d{10}$/.test(d) ? "+91 " + d.slice(2, 7) + " " + d.slice(7) : (d ? "+" + d : ""); }
   function ago(iso) { if (!iso) return ""; var s = (Date.now() - Date.parse(iso)) / 1000; if (s < 3600) return Math.max(1, Math.round(s / 60)) + " min ago"; if (s < 86400) return Math.round(s / 3600) + " h ago"; return Math.round(s / 86400) + " d ago"; }
   function toast(m) { var t = $("toast"); t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { t.hidden = true; }, 3600); }
-  var STATUS = { confirmed: ["booked", "Booked"], completed: ["came", "Came"], no_show: ["noshow", "Didn't come"], cancelled: ["cancelled", "Cancelled"], rescheduled: ["cancelled", "Moved"] };
+  var OA = window.OwnerApp || { t: function (en) { return en; }, onLang: function () {}, refresh: function () {}, lang: "en" }; // A134 Telugu view
+  var T = function (en, te) { return OA.t(en, te); };
+  var STATUS = { confirmed: ["booked", "Booked", "బుక్ అయింది"], completed: ["came", "Came", "వచ్చారు"], no_show: ["noshow", "Didn't come", "రాలేదు"], cancelled: ["cancelled", "Cancelled", "రద్దు"], rescheduled: ["cancelled", "Moved", "మార్చారు"] };
   var LEAD = { new: "New", booked: "Booked", callback: "Call back", quiz_done: "Quiz done", opted_out: "Said STOP", won: "Won", lost: "Lost", cancelled: "Cancelled" };
   var SRC = { whatsapp: "WhatsApp", web: "Website", voice: "Voice", meta_ads: "Facebook ad" };
-  function statusOf(b) { if (b.status === "confirmed" && b.confirmed_at) return ["sure", "Confirmed"]; return STATUS[b.status] || ["came", b.status]; }
+  function statusOf(b) { if (b.status === "confirmed" && b.confirmed_at) return ["sure", T("Confirmed", "ఖాయం")]; var s = STATUS[b.status]; return s ? [s[0], T(s[1], s[2])] : ["came", b.status]; }
 
   // ---------- data
   function load() {
@@ -38,6 +40,7 @@
       if (r.status === 401) { store.set(""); S.key = ""; return showSignin("That key didn't work. Check it and paste again."); }
       if (r.status !== 200) return toast("Couldn't load. Retrying soon.");
       S.data = r.data; render();
+      if (window.Activity && !S.actOn) { S.actOn = true; window.Activity.start(S.key, DEMO); } // A136 team feed
     }, function () { toast(S.data ? "You're offline: showing the last data." : "You're offline. Retrying soon."); });
   }
 
@@ -45,27 +48,28 @@
   function render() {
     var d = S.data, today = d.today || istIso();
     $("biz").textContent = (d.client && d.client.name) || "Your salon"; if (DEMO) $("biz").appendChild(el("span", { class: "demo-flag", text: "Demo" }));
-    $("today-label").textContent = nice(today) + " · updated " + new Date().toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" });
+    $("today-label").textContent = nice(today) + T(" · updated ", " · అప్‌డేట్ ") + new Date().toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" });
     var w = $("waiting"); w.hidden = !d.waiting; w.textContent = d.waiting || "";
     $("inbox-tab").href = "inbox.html" + (DEMO ? "?demo=1" : "");
     var todays = (d.bookings || []).filter(function (b) { return b.date_iso === today; }).sort(function (a, b) { return mins(a.slot) - mins(b.slot); });
     var live = todays.filter(function (b) { return b.status !== "cancelled" && b.status !== "rescheduled"; });
     var sure = live.filter(function (b) { return b.confirmed_at || b.status === "completed"; }).length;
     var k = $("kpis"); k.textContent = "";
-    [[live.length, "Bookings today", function () { $("timeline").scrollIntoView({ behavior: "smooth" }); }, false],
-     [sure, "Confirmed", function () { $("timeline").scrollIntoView({ behavior: "smooth" }); }, false],
-     [d.waiting || 0, "Need you", function () { location.href = $("inbox-tab").href; }, !!d.waiting]].forEach(function (x) {
+    [[live.length, T("Bookings today", "ఈరోజు బుకింగ్‌లు"), function () { $("timeline").scrollIntoView({ behavior: "smooth" }); }, false],
+     [sure, T("Confirmed", "ఖాయం అయినవి"), function () { $("timeline").scrollIntoView({ behavior: "smooth" }); }, false],
+     [d.waiting || 0, T("Need you", "మీ కోసం"), function () { location.href = $("inbox-tab").href; }, !!d.waiting]].forEach(function (x) {
       k.appendChild(el("button", { class: "kpi" + (x[3] ? " alert" : ""), onclick: x[2] }, [el("b", { text: String(x[0]) }), el("span", { text: x[1] })]));
     });
+    if (window.DaySummary) { var ds = DaySummary.text(DaySummary.summary(d.bookings, today), OA.lang); $("day-sum").textContent = ds.title + ": " + ds.body; } // A134, same words as the 9 PM alert
     var tl = $("timeline"); tl.textContent = "";
-    if (!todays.length) tl.appendChild(el("li", { class: "empty", text: "No bookings today yet. Share your WhatsApp link on Instagram and Google so customers can book." }));
+    if (!todays.length) tl.appendChild(el("li", { class: "empty", text: T("No bookings today yet. Share your WhatsApp link on Instagram and Google so customers can book.", "ఈరోజు ఇంకా బుకింగ్‌లు లేవు. మీ WhatsApp లింక్‌ని Instagram, Googleలో పెట్టండి; కస్టమర్లు అక్కడి నుంచే బుక్ చేసుకుంటారు.") }));
     var nm = nowMins();
     todays.forEach(function (b) {
       var st = statusOf(b), m = mins(b.slot), cls = "slot" + (m + 45 < nm ? " past" : m <= nm && nm < m + 45 ? " now" : "");
       tl.appendChild(el("li", { class: cls }, [el("time", { text: b.slot }), el("div", { style: "min-width:0" }, [el("div", { class: "who", text: b.name || phone(b.contact) || "Customer" }), el("div", { class: "what", text: (b.service || "Visit") + (b.name && b.contact && b.contact.indexOf("web:") !== 0 ? " · " + phone(b.contact) : "") })]), payEnd(b, st)]));
     });
     var tom = (d.bookings || []).filter(function (b) { return b.date_iso === addDays(today, 1) && b.status === "confirmed"; }).length;
-    $("tomorrow").textContent = tom ? "Tomorrow: " + tom : "";
+    $("tomorrow").textContent = tom ? T("Tomorrow: ", "రేపు: ") + tom : "";
     renderLeads(); renderReport(today); show(S.tab);
   }
   function renderLeads() {
@@ -91,7 +95,7 @@
     var n = function (s) { return bs.filter(function (b) { return b.status === s; }).length; };
     var came = n("completed"), no = n("no_show"), marked = came + no;
     var st = $("stats"); st.textContent = "";
-    [[bs.filter(function (b) { return b.status !== "rescheduled"; }).length, "Bookings"], [came, "Came"], [no, "Didn't come"], [marked ? Math.round(no / marked * 100) + "%" : "–", "No-show rate"]].forEach(function (x) {
+    [[bs.filter(function (b) { return b.status !== "rescheduled"; }).length, T("Bookings", "బుకింగ్‌లు")], [came, T("Came", "వచ్చారు")], [no, T("Didn't come", "రాలేదు")], [marked ? Math.round(no / marked * 100) + "%" : "–", T("No-show rate", "రానివారి శాతం")]].forEach(function (x) {
       st.appendChild(el("div", { class: "kpi", style: "cursor:default" }, [el("b", { text: String(x[0]) }), el("span", { text: x[1] })]));
     });
     var bars = $("bars"); bars.textContent = ""; var days = [], max = 1;
@@ -125,7 +129,7 @@
   $("q").addEventListener("input", function (e) { clearTimeout(S.qt); S.qt = setTimeout(function () { S.q = e.target.value; renderLeads(); }, 250); });  // wait for a pause in typing
   function showSignin(err) { $("signin").hidden = false; $("main").hidden = true; $("tabs").hidden = true; $("signin-err").textContent = err || ""; if (S.timer) clearInterval(S.timer); }
   function start() {
-    $("signin").hidden = true; $("main").hidden = false; $("tabs").hidden = false;
+    $("signin").hidden = true; $("main").hidden = false; $("tabs").hidden = false; OA.refresh();
     $("foot").textContent = DEMO ? "Demo: sample data, nothing is sent." : "Updates every minute while open.";
     load(); if (!DEMO) S.timer = setInterval(function () { if (document.visibilityState === "visible") load(); }, 60000);
   }
@@ -147,7 +151,7 @@
     if (b.paid_at) return el("div", { class: "end" }, [el("span", { class: "pill paid", text: "Paid" + (b.amount_paise ? " " + inr(b.amount_paise) : "") })]);
     var kids = [el("span", { class: "pill " + st[0], text: st[1] })];
     if (b.id && (b.status === "confirmed" || b.status === "completed")) {
-      var btn = el("button", { class: "btn pay", type: "button", text: "Paid", "aria-label": "Mark " + (b.name || "this booking") + " paid" });
+      var btn = el("button", { class: "btn pay", type: "button", text: T("Paid", "డబ్బు వచ్చింది"), "aria-label": T("Mark " + (b.name || "this booking") + " paid", (b.name || "ఈ బుకింగ్") + " డబ్బు వచ్చింది అని గుర్తించండి") });
       btn.addEventListener("click", function () { openPay(b); }); kids.push(btn);
     }
     return el("div", { class: "end" }, kids);
@@ -235,5 +239,6 @@
     return { client: { name: "Glow Studio", niche: "salon" }, today: t, leads: leads, messages: [], bookings: b, waiting: 2 };
   }
 
+  OA.onLang(function () { if (S.data) render(); });
   if (DEMO || S.key) start(); else showSignin();
 })();

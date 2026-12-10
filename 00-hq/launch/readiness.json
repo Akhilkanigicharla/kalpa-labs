@@ -1,5 +1,5 @@
 {
-  "_about": "A57 launch readiness board: the 6 offers (O0 = website, added 3 Nov) and 6 production-grade rules of 00-hq/SOFT-LAUNCH.md. Run: python3 00-hq/launch/check.py (--json for A63). Check kinds are documented at the top of check.py. Env vars are checked by NAME only.",
+  "_about": "A57 launch readiness board: the launch offers (O0 = website, added 3 Nov; O5 workshop dropped 6 Nov, removed 11 Dec) and 6 production-grade rules of 00-hq/SOFT-LAUNCH.md. Run: python3 00-hq/launch/check.py (--json for A63). Check kinds are documented at the top of check.py. Env vars are checked by NAME only.",
   "rows": [
     {
       "id": "O0",
@@ -179,28 +179,6 @@
       ]
     },
     {
-      "id": "O5",
-      "kind": "offer",
-      "label": "Telugu \"Claude Code with me\" workshop (b3)",
-      "checks": [
-        {
-          "kind": "roadmap",
-          "items": [
-            "C38",
-            "A62"
-          ]
-        },
-        {
-          "kind": "smoke",
-          "path": "00-hq/launch/smoke-results.json",
-          "targets": [
-            "workshop-page"
-          ],
-          "max_age_hours": 12
-        }
-      ]
-    },
-    {
       "id": "R1",
       "kind": "rule",
       "label": "Kalpa quality CI green on main",
@@ -261,8 +239,8 @@
           "path": "00-hq/docs/legal/privacy-kalpa-labs.md",
           "contains": [
             "Groq",
+            "OpenRouter",
             "NVIDIA",
-            "TypeSafe",
             "Meta",
             "Supabase",
             "Netlify"

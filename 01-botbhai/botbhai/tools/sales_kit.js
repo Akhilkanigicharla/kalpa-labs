@@ -158,6 +158,35 @@ const SUBPROCESSORS = [
   ["Groq", "Turns voice notes into text (if you use voice notes)", "Transcription only"],
   ["Sarvam AI", "Telugu/Hindi voice (Pro voice receptionist only)", "Voice only"],
 ];
+// The agreement's sections as [id, heading, html], shared with the web policy pack (A135, tools/legal_pack.js).
+function agreementSections() {
+  const tiers = P.tiers.map((t) => t.one_time ? `${t.name} ${inr(t.setup)} one-time, no monthly fee` : `${t.name} ${inr(t.setup)} + ${inr(t.monthly)}/month${t.monthly_after ? ` (then ${inr(t.monthly_after)})` : ""}`).join("; ");
+  return [
+    ["who", "1. Who is agreeing", `<p><b>${KALPA.name}</b>, a sole proprietorship in ${KALPA.city}, Udyam ${KALPA.udyam} ("we"), and <b>the salon</b> named below ("you"): <span class="fill"></span>, owner <span class="fill"></span>, address <span class="fill" style="min-width:60mm"></span>.</p>`],
+    ["service", "2. The service", `<p>BotBhai answers your customers on your WhatsApp Business number (and, if your plan includes them, your website chat and phone line): prices, questions, bookings, reschedules, reminders and review requests, in English, Telugu and Hindi. Your plan: <span class="fill"></span>. Plans and prices: ${esc(tiers)}.</p>`],
+    ["fees", "3. Fees and payment", `<ol><li>Setup fee: ${esc(P.terms.setup_split)}. Monthly fee: paid each month in advance, by UPI, against our invoice. Annual prepay: ${esc(P.terms.annual_prepay)}.</li>
+<li>We are not registered under GST, so our invoices carry no GST. If that changes, we will tell you 30 days before any GST is added.</li>
+<li>WhatsApp's own message fees and any ad spend are paid by you directly to Meta from your own account. We never add a markup to them.</li>
+<li>No per-staff fee: the price is the same however many people work in your salon. The Starter pack is a one-time fee with nothing monthly.</li></ol>`],
+    ["golive", "4. Go-live promise", `<p>We go live within ${P.terms.live_in_days} days of receiving your price list and access to your WhatsApp Business account. If we miss that, we return your setup advance in full.</p>`],
+    ["stopping", "5. Stopping", `<p>There is no lock-in. Send us one WhatsApp to stop; the monthly fee stops from the next month. The setup fee isn't refundable after go-live. We may stop the service with 30 days' notice, or at once if fees are unpaid for 30 days or the service is used for spam.</p>`],
+    ["yourpart", "6. Your part", `<ol><li>You own your WhatsApp Business account and keep a payment method on it with Meta.</li>
+<li>You message only customers who have contacted you or agreed to hear from you. Offers go only to customers who replied OFFERS. You follow WhatsApp's Business Messaging Policy.</li>
+<li>You keep your prices, timings and holidays correct, and tell us when they change.</li></ol>`],
+    ["data", "7. Your customers' data (DPDP Act 2023)", `<p>Your salon decides why and how your customers' personal data is used, so you are the <b>Data Fiduciary</b>. We process it only on your behalf, so we are your <b>Data Processor</b> under section 8 of the Digital Personal Data Protection Act, 2023. This section is the "valid contract" that section asks for. We will:</p>
+<ol><li><b>Use it only to run your service</b>, as this agreement and your written instructions say. We tell you at once if we can't follow an instruction. We never sell it, never use it for our own marketing, and never share it except as below.</li>
+<li><b>Keep it safe:</b> encrypted connections, access only for the people who run your service (each bound to keep it confidential), access logs kept for 1 year, and the database locked so no web page can read it.</li>
+<li><b>Use only these sub-processors</b>, and tell you 10 business days before adding one, so you can object or stop:
+<table><thead><tr><th>Sub-processor</th><th>What for</th></tr></thead><tbody>${SUBPROCESSORS.map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</tbody></table></li>
+<li><b>Tell you about any breach</b> without delay, and within 24 hours of finding it, with what happened, what data, and what we're doing. That gives you time to inform your customers and the Data Protection Board (the Rules ask for a detailed report within 72 hours).</li>
+<li><b>Help you answer customers</b> who ask to see, correct or erase their data, or who withdraw consent. STOP on WhatsApp is honoured automatically.</li>
+<li><b>Keep it only as long as needed:</b> chat messages for 180 days, bookings and leads while you are our client, unless you ask for less.</li>
+<li><b>When you stop:</b> on request we send you an export (Excel) within 7 days, then delete your customers' data within 30 days. We keep only what the law makes us keep, such as our invoices to you.</li></ol>`],
+    ["confidentiality", "8. Confidentiality", `<p>Each of us keeps the other's business information private, during this agreement and after it. We may share anonymised results only with your written yes (no names or numbers) as case studies.</p>`],
+    ["limits", "9. What we can and can't promise", `<p>We set up and run BotBhai with care and fix problems quickly. We can't promise a number of bookings or income, and we aren't responsible for outages or rule changes at WhatsApp, Meta or other providers. Neither of us is liable for indirect losses. Our total liability is limited to the fees you paid us in the 3 months before the claim, except for breaking section 7 through our own fault.</p>`],
+    ["law", "10. Law and disputes", `<p>Indian law applies. We will first try to settle any dispute by talking for 15 days. After that, courts in Hyderabad decide.</p>`],
+  ];
+}
 function agreement() {
   const css = `.page{width:210mm;padding:0 0 8mm}.band h1{font-size:22pt}
 .wrap{padding:5mm 13mm 0;columns:2;column-gap:8mm;font-size:9.3pt;line-height:1.42}
@@ -167,44 +196,10 @@ p{margin:0 0 1.6mm}ol{margin:0 0 1.6mm;padding-left:4.5mm}li{margin-bottom:1mm}
 table{font-size:8.3pt;break-inside:avoid}.sign{column-span:all;display:grid;grid-template-columns:1fr 1fr;gap:12mm;margin-top:10mm}
 .sign div{border-top:1px solid var(--fg);padding-top:1.5mm;font-size:8.5pt;color:var(--muted)}
 .attrib{column-span:all;margin-top:5mm;font-size:7.5pt;color:var(--muted)}`;
-  const tiers = P.tiers.map((t) => t.one_time ? `${t.name} ${inr(t.setup)} one-time, no monthly fee` : `${t.name} ${inr(t.setup)} + ${inr(t.monthly)}/month${t.monthly_after ? ` (then ${inr(t.monthly_after)})` : ""}`).join("; ");
   const body = `<section class="page"><header class="band"><p class="eyebrow">BotBhai service agreement · ${VERSION}</p><h1>Agreement between ${KALPA.name} and your salon</h1>
 <p class="muted" style="margin:2mm 0 0">Plain-English terms. Please read them; ask us about anything that isn't clear.</p></header>
 <div class="wrap">
-<h2>1. Who is agreeing</h2>
-<p><b>${KALPA.name}</b>, a sole proprietorship in ${KALPA.city}, Udyam ${KALPA.udyam} ("we"), and <b>the salon</b> named below ("you"): <span class="fill"></span>, owner <span class="fill"></span>, address <span class="fill" style="min-width:60mm"></span>.</p>
-<h2>2. The service</h2>
-<p>BotBhai answers your customers on your WhatsApp Business number (and, if your plan includes them, your website chat and phone line): prices, questions, bookings, reschedules, reminders and review requests, in English, Telugu and Hindi. Your plan: <span class="fill"></span>. Plans and prices: ${esc(tiers)}.</p>
-<h2>3. Fees and payment</h2>
-<ol><li>Setup fee: ${esc(P.terms.setup_split)}. Monthly fee: paid each month in advance, by UPI, against our invoice. Annual prepay: ${esc(P.terms.annual_prepay)}.</li>
-<li>We are not registered under GST, so our invoices carry no GST. If that changes, we will tell you 30 days before any GST is added.</li>
-<li>WhatsApp's own message fees and any ad spend are paid by you directly to Meta from your own account. We never add a markup to them.</li>
-<li>No per-staff fee: the price is the same however many people work in your salon. The Starter pack is a one-time fee with nothing monthly.</li></ol>
-<h2>4. Go-live promise</h2>
-<p>We go live within ${P.terms.live_in_days} days of receiving your price list and access to your WhatsApp Business account. If we miss that, we return your setup advance in full.</p>
-<h2>5. Stopping</h2>
-<p>There is no lock-in. Send us one WhatsApp to stop; the monthly fee stops from the next month. The setup fee isn't refundable after go-live. We may stop the service with 30 days' notice, or at once if fees are unpaid for 30 days or the service is used for spam.</p>
-<h2>6. Your part</h2>
-<ol><li>You own your WhatsApp Business account and keep a payment method on it with Meta.</li>
-<li>You message only customers who have contacted you or agreed to hear from you. Offers go only to customers who replied OFFERS. You follow WhatsApp's Business Messaging Policy.</li>
-<li>You keep your prices, timings and holidays correct, and tell us when they change.</li></ol>
-<h2>7. Your customers' data (DPDP Act 2023)</h2>
-<p>Your salon decides why and how your customers' personal data is used, so you are the <b>Data Fiduciary</b>. We process it only on your behalf, so we are your <b>Data Processor</b> under section 8 of the Digital Personal Data Protection Act, 2023. This section is the "valid contract" that section asks for. We will:</p>
-<ol><li><b>Use it only to run your service</b>, as this agreement and your written instructions say. We tell you at once if we can't follow an instruction. We never sell it, never use it for our own marketing, and never share it except as below.</li>
-<li><b>Keep it safe:</b> encrypted connections, access only for the people who run your service (each bound to keep it confidential), access logs kept for 1 year, and the database locked so no web page can read it.</li>
-<li><b>Use only these sub-processors</b>, and tell you 10 business days before adding one, so you can object or stop:
-<table><thead><tr><th>Sub-processor</th><th>What for</th></tr></thead><tbody>${SUBPROCESSORS.map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</tbody></table></li>
-<li><b>Tell you about any breach</b> without delay, and within 24 hours of finding it, with what happened, what data, and what we're doing. That gives you time to inform your customers and the Data Protection Board (the Rules ask for a detailed report within 72 hours).</li>
-<li><b>Help you answer customers</b> who ask to see, correct or erase their data, or who withdraw consent. STOP on WhatsApp is honoured automatically.</li>
-<li><b>Keep it only as long as needed:</b> chat messages for 180 days, bookings and leads while you are our client, unless you ask for less.</li>
-<li><b>When you stop:</b> on request we send you an export (Excel) within 7 days, then delete your customers' data within 30 days. We keep only what the law makes us keep, such as our invoices to you.</li></ol>
-<h2>8. Confidentiality</h2>
-<p>Each of us keeps the other's business information private, during this agreement and after it. We may share anonymised results only with your written yes (no names or numbers) as case studies.</p>
-<h2>9. What we can and can't promise</h2>
-<p>We set up and run BotBhai with care and fix problems quickly. We can't promise a number of bookings or income, and we aren't responsible for outages or rule changes at WhatsApp, Meta or other providers. Neither of us is liable for indirect losses. Our total liability is limited to the fees you paid us in the 3 months before the claim, except for breaking section 7 through our own fault.</p>
-<h2>10. Law and disputes</h2>
-<p>Indian law applies. We will first try to settle any dispute by talking for 15 days. After that, courts in Hyderabad decide.</p>
-<div class="sign"><div>For the salon: name, signature, date</div><div>For ${KALPA.name}: name, signature, date</div></div>
+${agreementSections().map(([, t, h]) => `<h2>${t}</h2>\n${h}\n`).join("")}<div class="sign"><div>For the salon: name, signature, date</div><div>For ${KALPA.name}: name, signature, date</div></div>
 <p class="attrib">Structure and some wording adapted from the Common Paper Cloud Service Agreement v2.1 and Data Processing Agreement v1.1 (commonpaper.com/standards), licensed CC BY 4.0. Changes: shortened, rewritten in plain English for India and the DPDP Act 2023.</p>
 </div></section>`;
   return doc("BotBhai service agreement", "A4", css, body);
@@ -258,7 +253,7 @@ function objections() {
   return doc("BotBhai objection sheet", "A4", css, body);
 }
 
-module.exports = { card, proposal, proposalNumbers, agreement, privacy, objections, P, TIER, ASSUME, DEMO_URL, OBJECTIONS, SUBPROCESSORS };
+module.exports = { card, proposal, proposalNumbers, agreement, agreementSections, KALPA, VERSION, esc, inr, privacy, objections, P, TIER, ASSUME, DEMO_URL, OBJECTIONS, SUBPROCESSORS };
 
 if (require.main === module) {
   const [cmd, a, b] = process.argv.slice(2);

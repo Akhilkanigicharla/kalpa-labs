@@ -59,5 +59,16 @@ Our standard scraper when a job truly needs one (adopted in `docs/toolkit/TOOLKI
 - Use its plain `Fetcher` / parser only. **Never its stealth or anti-bot / Cloudflare-bypass modes**: if a site blocks bots (e.g. adda247, prepp for the kit link checker), we record "bot-blocked" and link it as is; we never get around the block.
 - Run it in GitHub Actions (`pip install scrapling`), never on Akhil's PC; identify ourselves in the User-Agent and keep to one request every few seconds.
 
+## 9. gstack (garrytan/gstack, MIT, vendored unmodified in `00-hq/vendor/gstack`; trial A127, 8 Dec 2026)
+Kept 2 of 6 skills, because they caught what Superpowers missed (details: `00-hq/research/gstack-trial-2026-12-08.md`):
+- **`review`**: run its checklist (`review/checklist.md`: sideways sweep + race pass) after Superpowers code review. On Kalpa QR it found 2 real bugs our reviews passed (old code left on screen after an overflow error; async PNG link race). Both fixed with a test.
+- **`office-hours`** Q1–Q6 before `writing-plans` for a **new product only**: it asks "does anyone need this, what do they use today" before "what to build".
+- Reference only: `cso`, `qa` (our 113 engineering checks and 390 px tap sweep cover them). Dropped: `plan-ceo-review`, `retro`. Never run gstack's install or telemetry scripts.
+
+## 10. Reel tools, 10 Dec 2026 (`00-hq/research/reels-2026-12-10.md`)
+- **ego-lite (citrolabs/ego-lite, MIT repo, desktop app):** rejected. It is a desktop browser (macOS/Windows) that copies Chrome logins and cookies so agents act as you. That breaks section 1 (never a logged-in browser) and rule 2 (nothing on Akhil's PC).
+- **mcp-installer (anaisbetts/mcp-installer):** rejected. An agent that installs other MCP servers by itself skips the per-tool verdict this file requires. Stale since Nov 2024.
+- **claude-code-router:** not used. If a coding agent ever needs free models, it goes through our own LLM router; never its "Chrome login-state import".
+
 ## Enforcement
 `.claude/settings.json` deny list (browser profile folders, Claude in Chrome), `enableAllProjectMcpServers: false`, and the test `node 00-hq/agents/tooling.test.mjs`. A rule written only in prose is a wish; a deny rule or a test is a lock.

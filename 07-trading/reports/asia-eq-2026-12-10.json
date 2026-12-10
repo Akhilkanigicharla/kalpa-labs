@@ -1,0 +1,23 @@
+{
+ "609 Asia failure swing to EQ": {
+  "trades": 393,
+  "per_week": 0.4,
+  "win": 0.384,
+  "r": -0.158,
+  "r_h1": -0.154,
+  "r_h2": -0.16,
+  "r_recent": -0.121,
+  "usd": -203.0,
+  "buys": [
+   208,
+   -0.131
+  ],
+  "sells": [
+   185,
+   -0.188
+  ],
+  "r_stress": -0.196,
+  "passed": false,
+  "signals": 585
+ }
+}

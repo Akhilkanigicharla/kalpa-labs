@@ -55,6 +55,8 @@
   }
   function label(c) { return c.name || (c.channel === "web" ? "Website visitor" : "+" + c.contact.replace(/^(\d{2})(\d{5})(\d+)$/, "$1 $2 $3")); }
   function initial(c) { return (c.name || (c.channel === "web" ? "W" : "#")).trim().charAt(0).toUpperCase(); }
+  var T = function (en, te) { return window.OwnerApp ? OwnerApp.t(en, te) : en; }; // A134 Telugu view
+  var STATUS_TE = { human: "మీ కోసం", bot: "బాట్", resolved: "అయిపోయింది" };
   var STATUS = { human: "Needs you", bot: "Bot", resolved: "Done" };
   function toast(msg) { var t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { t.hidden = true; }, 4200); }
 
@@ -101,10 +103,10 @@
     if (DEMO) $("biz").appendChild(el("span", { class: "demo-flag", text: "Demo" }));
     var n = { human: 0, bot: 0, resolved: 0 }; S.list.forEach(function (x) { n[x.status] = (n[x.status] || 0) + 1; });
     var counts = $("counts"); counts.textContent = "";
-    counts.appendChild(el("span", { class: "count" }, [el("b", { text: String(n.human) }), " need you"]));
-    counts.appendChild(el("span", { class: "count" }, [el("b", { text: String(n.bot) }), " with bot"]));
+    counts.appendChild(el("span", { class: "count" }, [el("b", { text: String(n.human) }), T(" need you", " మీ కోసం")]));
+    counts.appendChild(el("span", { class: "count" }, [el("b", { text: String(n.bot) }), T(" with bot", " బాట్ దగ్గర")]));
     var u = S.list.filter(isUnread).length;
-    if (u) counts.appendChild(el("span", { class: "count new" }, [el("b", { text: String(u) }), " new"]));
+    if (u) counts.appendChild(el("span", { class: "count new" }, [el("b", { text: String(u) }), T(" new", " కొత్తవి")]));
     document.title = (u ? "(" + u + ") " : n.human ? "(" + n.human + ") " : "") + "BotBhai Inbox"; badge(u);
   }
   function renderList() {
@@ -117,7 +119,7 @@
       ul.appendChild(el("li", null, [el("button", { class: "convo" + (unread ? " unread" : ""), "aria-current": String(S.open === c.contact), onclick: function () { openChat(c.contact); } }, [
         el("span", { class: "av", "aria-hidden": "true", text: initial(c) }),
         el("span", { style: "min-width:0" }, [el("span", { class: "who" }, [unread ? el("span", { class: "dot", role: "img", "aria-label": "New message" }) : null, el("b", { text: label(c) }), c.assigned_to ? el("span", { class: "tag", text: "· " + c.assigned_to }) : null]), el("span", { class: "prev", text: prev })]),
-        el("span", { class: "side" }, [el("time", { text: when(c.last ? c.last.created_at : c.updated_at) }), el("span", { class: "pill " + c.status, text: STATUS[c.status] })]),
+        el("span", { class: "side" }, [el("time", { text: when(c.last ? c.last.created_at : c.updated_at) }), el("span", { class: "pill " + c.status, text: T(STATUS[c.status], STATUS_TE[c.status]) })]),
       ])]));
     });
   }
@@ -130,7 +132,7 @@
       el("button", { class: "iconbtn back", "aria-label": "Back to chats", text: "←", onclick: function () { S.open = null; S.thread = null; $("split").classList.remove("open"); renderList(); } }),
       el("span", { class: "av", "aria-hidden": "true", text: initial(c) }),
       el("div", { class: "title" }, [el("b", { text: label(c) }), c.channel === "whatsapp" ? el("a", { href: "tel:+" + c.contact, text: "+" + c.contact }) : el("span", { class: "tag", text: "Website chat" })]),
-      el("span", { class: "pill " + c.status, text: STATUS[c.status] }),
+      el("span", { class: "pill " + c.status, text: T(STATUS[c.status], STATUS_TE[c.status]) }),
     ]));
     if (c.status === "human") box.appendChild(el("p", { class: "banner human", text: "You're handling this chat. The bot stays quiet until " + clock(c.human_until) + ", or until you tap Resume bot." }));
     if (c.opted_out) box.appendChild(el("p", { class: "banner warn", text: "This customer replied STOP. WhatsApp rules: don't message them unless they write START." }));
@@ -187,7 +189,7 @@
   }
   function showSignin(err) { $("signin").hidden = false; $("split").hidden = true; $("signin-err").textContent = err || ""; stop(); }
   function start() {
-    $("signin").hidden = true; $("split").hidden = false;
+    $("signin").hidden = true; $("split").hidden = false; if (window.OwnerApp) OwnerApp.refresh();
     $("foot").textContent = DEMO ? "Demo: nothing is sent. Sample chats only." : "Updates every 15 seconds while this page is open.";
     load(); stop(); S.timer = setInterval(function () { if (document.visibilityState === "visible") load(); }, POLL_MS);
   }
@@ -262,10 +264,8 @@
     return { call: call };
   })();
 
-  // Installable phone app (A286): the service worker keeps the shell for offline opening; https (or localhost) only.
-  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
-    navigator.serviceWorker.register("inbox-sw.js", { scope: "inbox.html" }).catch(function () {});
-  }
+  // Installable phone app: service worker, alerts and Telugu switch live in ownerapp.js (A134, shared with the dashboard).
+  if (window.OwnerApp) OwnerApp.onLang(function () { if (S.list) { renderHead(); renderList(); } });
   if (DEMO) start(); else if (S.key) start(); else showSignin();
   if (DEMO && params.get("open")) openChat(params.get("open"));
 })();

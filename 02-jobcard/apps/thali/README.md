@@ -20,7 +20,7 @@ rate limit, size caps, origin check, timeouts, no storage. Env set by Akhil in N
 ## n8n (import files, all inactive)
 `n8n/build_workflows.py` writes them. Import in n8n cloud: Workflows → Import from file.
 - `thali-whatsapp-meal-logger.json`: WhatsApp a meal → calories reply + one-tap link into the app (`#say=`). Needs Akhil's Meta WhatsApp number. Go needed.
-- `thali-food-data-qa.json`: checks every dish 3 ways (our table, 2 free models, USDA FoodData Central) and commits a report (A450).
+- `thali-food-data-qa.json`: checks every dish 3 ways (our table, 2 free models, USDA FoodData Central) and commits a report (A478).
 - `thali-health-check.json`: every 6 h, page + AI check, Telegram alert on failure (A334, after go).
 
 ## Run and test
@@ -31,8 +31,8 @@ python3 00-hq/tools/eng_check.py thali --md
 ```
 
 ## Before "go"
-1. **A450 food values**: run the QA workflow; a person checks flagged rows against IFCT 2017 / INDB (INDB has no licence file: ask the authors before copying values).
+1. **A478 food values**: run the QA workflow; a person checks flagged rows against IFCT 2017 / INDB (INDB has no licence file: ask the authors before copying values).
 2. **Native speaker check** of Telugu and Hindi names and screens (like C94).
-3. **Payments (A451)**: Razorpay (India) / Stripe or Play Billing (abroad) on Akhil's accounts; until then "Start free trial" is local only.
+3. **Payments (A479)**: Razorpay (India) / Stripe or Play Billing (abroad) on Akhil's accounts; until then "Start free trial" is local only.
 4. **A334 after go**: axe pass, uptime + health check, pen-test scan.
 Values are estimates (`src: 'est'`); the app says so on every day view.

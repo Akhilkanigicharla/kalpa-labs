@@ -119,7 +119,7 @@ const md = ['# Thali food data QA', '', `Run ${new Date().toISOString()} · ${ro
 return [{ json: { md, flagged: flagged.length, total: rows.length } }];"""
 
 qa_nodes = [
-    sticky("## Thali food data QA (A450) · run by hand\n"
+    sticky("## Thali food data QA (A478) · run by hand\n"
            "Checks every dish 3 ways: our table vs 2 free OpenRouter models vs USDA FoodData Central (public domain). Flags gaps over 15%.\n"
            "Then a person checks the flagged rows against IFCT 2017 / INDB before launch. The report is committed to the repo.\n"
            "Credentials: OpenRouter (house key), USDA key in the query placeholder (free at fdc.nal.usda.gov, Akhil's signup), GitHub (house).\n"
@@ -168,7 +168,7 @@ hc_nodes = [
 hc_conn = chain("Every 6 hours", "Open app page", 'AI reads "2 idli"', "Anything wrong?", "Tell Akhil")
 
 for fname, w in [("thali-whatsapp-meal-logger.json", wf("Thali · WhatsApp meal logger (b2, inactive)", wa_nodes, wa_conn)),
-                 ("thali-food-data-qa.json", wf("Thali · Food data QA, 3 sources (b2 A450)", qa_nodes, qa_conn)),
+                 ("thali-food-data-qa.json", wf("Thali · Food data QA, 3 sources (b2 A478)", qa_nodes, qa_conn)),
                  ("thali-health-check.json", wf("Thali · Health check every 6 h (b2, inactive)", hc_nodes, hc_conn))]:
     (HERE / fname).write_text(json.dumps(w, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print("wrote", fname, len(w["nodes"]), "nodes")

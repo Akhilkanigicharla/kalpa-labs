@@ -1,0 +1,153 @@
+//@version=6
+// =====================================================================
+//  A+ SMC/ICT + EMA(9,21) — XAUUSD M15
+//  Backtested Jan2021-Oct2026 (M1-resolved): 203 trades, 37.4% win,
+//  +0.366R/trade, PF 1.60, 5/6 years positive (IS 0.351 / OOS 0.393).
+//  Sequence: H1 EMA bias -> liquidity sweep -> CHoCH -> FVG -> 1:5
+//  Window  : 13:00-19:00 UTC  (18:30-00:30 IST)  = NY session only
+// =====================================================================
+indicator("A+ SMC/ICT + EMA 9/21 [XAUUSD M15]", overlay = true,
+     max_boxes_count = 500, max_lines_count = 500, max_labels_count = 500)
+
+// ----------------------------- inputs -------------------------------
+grpS = "Setup rules (as backtested)"
+pivLen      = input.int(2,    "Swing fractal length",      group=grpS, minval=1)
+maxWait     = input.int(12,   "Max bars sweep -> CHoCH",   group=grpS, minval=2)
+rr          = input.float(5.0,"Risk:Reward target",        group=grpS, step=0.5)
+atrBufMult  = input.float(0.10,"Stop buffer (x ATR14)",    group=grpS, step=0.05)
+
+grpF = "Filters (all ON = the tested A+ combo)"
+useH1   = input.bool(true, "H1 EMA9/21 bias",     group=grpF)
+useEma  = input.bool(true, "M15 EMA9/21 align",   group=grpF)
+useFvg  = input.bool(true, "FVG in impulse",      group=grpF)
+
+grpT = "Session (UTC)"
+useSess = input.bool(true, "Restrict to tested window", group=grpT)
+sessFrom= input.int(13, "From hour UTC", group=grpT, minval=0, maxval=23)
+sessTo  = input.int(19, "To hour UTC",   group=grpT, minval=1, maxval=24)
+
+grpR = "Position sizing"
+acct    = input.float(100000, "Account size ($)", group=grpR)
+riskPct = input.float(0.5,    "Risk per trade (%)", group=grpR, step=0.05)
+contract= input.float(100,    "Contract size (XAUUSD = 100 oz/lot)", group=grpR)
+
+// --------------------------- indicators ------------------------------
+ema9  = ta.ema(close, 9)
+ema21 = ta.ema(close, 21)
+atr14 = ta.atr(14)
+plot(ema9,  "EMA 9",  color.new(color.aqua,0),   linewidth=1)
+plot(ema21, "EMA 21", color.new(color.orange,0), linewidth=1)
+
+// H1 bias — [1] = last CLOSED H1 bar, so it never repaints
+h1e9  = request.security(syminfo.tickerid, "60", ta.ema(close,9)[1],  lookahead=barmerge.lookahead_off)
+h1e21 = request.security(syminfo.tickerid, "60", ta.ema(close,21)[1], lookahead=barmerge.lookahead_off)
+h1Bull = h1e9 > h1e21
+
+// confirmed swings (value appears pivLen bars after the pivot — no look-ahead)
+ph = ta.pivothigh(high, pivLen, pivLen)
+pl = ta.pivotlow (low,  pivLen, pivLen)
+var float swH = na
+var float swL = na
+swH := not na(ph) ? ph : swH
+swL := not na(pl) ? pl : swL
+
+// FVG (3-bar imbalance) on the current bar
+bullFVG = low  > high[2]
+bearFVG = high < low[2]
+
+inSess = not useSess or (hour(time, "UTC") >= sessFrom and hour(time, "UTC") < sessTo)
+
+// --------------------- sweep -> CHoCH state machine -------------------
+var bool  armedL = false, armedS = false
+var float sweepLo = na, sweepHi = na
+var float tgtH = na,    tgtL = na
+var int   armBarL = na, armBarS = na
+var bool  fvgL = false, fvgS = false
+var float runLo = na,   runHi = na
+
+// ---- arm BULL: wick takes sell-side liquidity, body closes back above
+if not armedL and not na(swL) and low < swL and close > swL
+    armedL := true
+    sweepLo := low
+    tgtH := swH
+    armBarL := bar_index
+    fvgL := false
+    runLo := low
+else if armedL
+    runLo := math.min(runLo, low)
+    fvgL  := fvgL or bullFVG
+    if low < sweepLo or bar_index - armBarL > maxWait or na(tgtH)
+        armedL := false
+
+// ---- arm BEAR
+if not armedS and not na(swH) and high > swH and close < swH
+    armedS := true
+    sweepHi := high
+    tgtL := swL
+    armBarS := bar_index
+    fvgS := false
+    runHi := high
+else if armedS
+    runHi := math.max(runHi, high)
+    fvgS  := fvgS or bearFVG
+    if high > sweepHi or bar_index - armBarS > maxWait or na(tgtL)
+        armedS := false
+
+// CHoCH = one-shot decision. If the filters don't pass on THIS bar the
+// sweep is consumed. Waiting for them to turn true later is not the tested rule.
+chochL = armedL and not na(tgtH) and close > tgtH
+chochS = armedS and not na(tgtL) and close < tgtL
+okL = chochL and (not useEma or ema9 > ema21) and (not useH1 or h1Bull)  and (not useFvg or fvgL) and inSess
+okS = chochS and (not useEma or ema9 < ema21) and (not useH1 or not h1Bull) and (not useFvg or fvgS) and inSess
+
+// ------------------------- draw position tool -------------------------
+drawSetup(bool isLong, float entry, float stop, float target) =>
+    risk  = math.abs(entry - stop)
+    lots  = risk > 0 ? (acct * riskPct / 100.0) / (risk * contract) : 0.0
+    lft   = bar_index
+    rgt   = bar_index + 18
+    // risk zone (entry -> stop)
+    box.new(lft, entry, rgt, stop, bgcolor=color.new(color.red, 80),
+             border_color=color.new(color.red, 40))
+    // reward zone (entry -> target)
+    box.new(lft, entry, rgt, target, bgcolor=color.new(color.green, 80),
+             border_color=color.new(color.green, 40))
+    line.new(lft, entry, rgt, entry, color=color.new(color.blue, 0), width=2)
+    txt = (isLong ? "▲ LONG" : "▼ SHORT") +
+          "\nEntry  " + str.tostring(entry,  format.mintick) +
+          "\nSL     " + str.tostring(stop,   format.mintick) +
+          "\nTP " + str.tostring(rr,"#.#") + "R  " + str.tostring(target, format.mintick) +
+          "\nRisk   $" + str.tostring(risk, "#.##") +
+          "\nLots   " + str.tostring(lots, "#.##")
+    label.new(rgt, isLong ? target : stop, txt,
+         style = label.style_label_left,
+         color = color.new(isLong ? color.green : color.red, 15),
+         textcolor = color.white, size = size.small)
+
+if okL
+    entry  = close
+    stop   = runLo - atrBufMult * atr14
+    target = entry + rr * (entry - stop)
+    if entry - stop > 0
+        drawSetup(true, entry, stop, target)
+
+if okS
+    entry  = close
+    stop   = runHi + atrBufMult * atr14
+    target = entry - rr * (stop - entry)
+    if stop - entry > 0
+        drawSetup(false, entry, stop, target)
+
+if chochL
+    armedL := false
+if chochS
+    armedS := false
+
+plotshape(okL, "A+ Long",  shape.triangleup,   location.belowbar, color.new(color.green,0), size=size.small)
+plotshape(okS, "A+ Short", shape.triangledown, location.abovebar, color.new(color.red,0),   size=size.small)
+
+// session shading
+bgcolor(useSess and inSess ? color.new(color.blue, 94) : na, title="Tested window")
+
+alertcondition(okL, "A+ LONG  setup",  "A+ SMC LONG on {{ticker}} @ {{close}}")
+alertcondition(okS, "A+ SHORT setup",  "A+ SMC SHORT on {{ticker}} @ {{close}}")

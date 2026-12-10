@@ -422,5 +422,60 @@
   "updated": "2026-12-07T10:42:53Z",
   "tries": 1,
   "output": "00-hq/knowledge/K266.md"
+ },
+ {
+  "priority": "P2",
+  "status": "review",
+  "created": "2026-12-09T09:30:00Z",
+  "context_chars": 12000,
+  "id": "K322",
+  "world": "b4",
+  "owner": "Pixel",
+  "title": "A232 draft: Tab Lifeboat security headers on a Netlify _headers / netlify.toml",
+  "details": "For roadmap A232. Read the Tab Lifeboat site files and the eng_check WARN rules, then draft the exact Netlify header block (Content-Security-Policy with frame-ancestors 'none', X-Content-Type-Options nosniff, Permissions-Policy, Referrer-Policy, X-Frame-Options DENY) that would clear the extension-site WARNs, plus a 5-step move plan that keeps everything private until Akhil says go (CLAUDE.md rule 9). No new accounts. List each WARN and which header fixes it.",
+  "read": [
+   "00-hq/tools/eng_check.py",
+   "00-hq/design/ENGINEERING-CHECKS.md"
+  ],
+  "output": "00-hq/knowledge/K322.md",
+  "updated": "2026-12-09T08:45:40Z"
+ },
+ {
+  "id": "R-b4-listing-20261210",
+  "world": "b4",
+  "priority": "P2",
+  "owner": "Lifeboat",
+  "title": "Tab Lifeboat: 3 store-listing or feedback-form improvements for worldwide users",
+  "details": "Most installs are from Romania. Suggest 3 concrete, testable improvements (listing text, screenshots order, feedback form question) and one Romanian-language line to test. Ground it in BUSINESS.md.",
+  "read": [
+   "04-extensions/BUSINESS.md",
+   "04-extensions/README.md"
+  ],
+  "status": "rejected",
+  "created": "2026-12-10T00:00:00Z",
+  "recurring": "listing",
+  "playbook": "marketing-growth-hacker",
+  "updated": "2026-12-09T19:27:38Z",
+  "tries": 3,
+  "vigil_notes": "FIX:\n*   Remove Item 4 (Romanian line): Claims \"top source of installs\" is UNVERIFIED and violates the 5-language rule (English, Telugu, Hindi, Tenglish, Hinglish only).\n*   Remove specific success metrics (e.g., \"≥ 8% CTR\"): Inventing performance targets violates the \"never invent results\" rule.\n*   Mark \"Current order (as of repo)\" in Item 2 as UNVERIFIED: The specific screenshot order is not present in the provided repo files.\n*   Mark \"Current wording\" in Item 3 as UNVERIFIED: The existing feedback form text is not present in the provided repo files.\n*   Remove \"Google Analytics\" reference: CWS listings do not support GA; use store-native stats or mark as UNVERIFIED if external tracking is intended."
+ },
+ {
+  "id": "R-b4-security-20261210",
+  "world": "b4",
+  "priority": "P1",
+  "owner": "Guard",
+  "title": "Weekly security + engineering review of 04-extensions (from its eng-check)",
+  "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
+  "read": [
+   "04-extensions/design/eng-check.md",
+   "04-extensions/README.md"
+  ],
+  "status": "review",
+  "created": "2026-12-10T00:00:00Z",
+  "recurring": "security",
+  "playbook": "testing-reality-checker",
+  "updated": "2026-12-09T19:26:47Z",
+  "tries": 2,
+  "output": "00-hq/knowledge/R-b4-security-20261210.md"
  }
 ]

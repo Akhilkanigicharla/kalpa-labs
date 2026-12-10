@@ -1,0 +1,23 @@
+{
+ "610 valid FVG (TradingLab checks) H1": {
+  "trades": 410,
+  "per_week": 0.4,
+  "win": 0.32,
+  "r": -0.017,
+  "r_h1": -0.09,
+  "r_h2": 0.047,
+  "r_recent": -0.244,
+  "usd": -103.0,
+  "buys": [
+   221,
+   0.188
+  ],
+  "sells": [
+   189,
+   -0.257
+  ],
+  "r_stress": -0.049,
+  "passed": false,
+  "signals": 536
+ }
+}

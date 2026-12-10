@@ -187,5 +187,21 @@ for (const [u, label] of Object.entries(COUNCIL_UNITS)) {
   council.push(A({ id: `${u}.council.chair`, name: `${label} Council Chair`, unit: u, team: "council", mission: "Weights the seats, computes option scores, applies the ruin cap, writes the verdict and this week's 3 actions.", trigger: { cron: "daily:06:00" }, runs_as: "n8n", code: "n8n: Kalpa Task Runner (Council task)", tokens: 0, kpi: "A verdict Akhil can act on in 1 minute", validator: { name: `${label} Vigil (council check)`, checks: ["maths shown", "Vigil PASS before review"] } }));
 }
 
-const AGENTS = [].concat(...Object.keys(SETUPS).map(setupTeam), platform, hq, game, others, council);
+// ---------------------------------------------------------------- go-to-market department (Akhil 10 Dec 2026: "run this like company … marketing")
+// Staffing per world: 00-hq/marketing/AGENT-STAFFING.md. All run as free-model recipes in recurring.json through runner.py (0 Claude
+// tokens); every draft is held for Akhil (rule 9). b8 Kalpa QR has the same recipes but no registry unit until WORLD_SHARE includes b8.
+const gtm = [];
+const RUN = "00-hq/agents/runner.py";
+const HOLD_CHECKS = ["held for Akhil, nothing posted or sent", "claims only what the world README says is built", "prices only from approved docs"];
+for (const [u, label] of Object.entries({ b1: "BotBhai", b3: "Exam Kits", b4: "Tab Lifeboat", b5: "Telugu Deals", b6: "AI FinOps" })) {
+  gtm.push(A({ id: `${u}.seo`, name: `${label} SEO Writer (Sutra)`, unit: u, team: "marketing", mission: "Weekly: draft the next page in 00-hq/marketing/CONTENT-PLAN.md for its target search words, English + Telugu where planned.", trigger: { cron: "weekly" }, runs_as: "code", code: RUN, tokens: 0, kpi: "One page draft a week; once live, Search Console clicks per page (Ganaka)", validator: { name: `${label} SEO Validator`, checks: HOLD_CHECKS.concat(["passes test_seo.py once built", "every date or law has an official source"]) } }));
+  if (u !== "b5") gtm.push(A({ id: `${u}.outreach`, name: `${label} Outreach Drafter (Doot)`, unit: u, team: "sales", mission: "Weekly: draft the next messages of the first-10-customers plan in 00-hq/marketing/gtm/.", trigger: { cron: "weekly" }, runs_as: "code", code: RUN, tokens: 0, human_needed: true, kpi: "Drafts Akhil approves without edits ≥ 70%", validator: { name: `${label} Outreach Validator`, checks: HOLD_CHECKS.concat(["no cold calls/SMS (TRAI), WhatsApp opt-in only", "no scraped contacts", "discloses Kalpa Labs made it"]) } }));
+  if (u === "b4" || u === "b6") gtm.push(A({ id: `${u}.faq`, name: `${label} Support FAQ (Sahaya)`, unit: u, team: "support", mission: "Weekly: 5 real first-time-customer questions answered from the README; gaps marked NEEDS AKHIL.", trigger: { cron: "weekly" }, runs_as: "code", code: RUN, tokens: 0, kpi: "Every launch page has a 5-question FAQ", validator: { name: `${label} FAQ Validator`, checks: HOLD_CHECKS } }));
+}
+gtm.push(
+  A({ id: "hq.scorecard", name: "Weekly Scorecard (Ganaka)", unit: "hq", team: "hq", mission: "Saturday: sign-ups, pilots, paid customers and ₹ per world from repo files; 'no data' where a file has none.", trigger: { cron: "weekly:sat" }, runs_as: "code", code: RUN, tokens: 0, kpi: "Scorecard every Saturday; every number traceable to a file", validator: { checks: ["no invented numbers", "names the missing measurement"] } }),
+  A({ id: "hq.mentor", name: "Mentor (Guru)", unit: "hq", team: "hq", source: "YC Essential Startup Advice (Ralston 2017); Paul Graham, Do Things that Don't Scale (2013)", mission: "Sunday office hours: scoreboard, one metric, the one move worth the most money next week with the cited YC/PG line, one thing to stop, one risk.", trigger: { cron: "weekly:sun" }, runs_as: "code", code: RUN, tokens: 0, kpi: "Akhil acts on the move ≥ 3 weeks in 4", validator: { checks: ["quotes a cited source", "≤ 60 extra CEO minutes", "respects Kalpa rules (no money before delivery, no WhatsApp claims)"] } }),
+);
+
+const AGENTS = [].concat(...Object.keys(SETUPS).map(setupTeam), platform, hq, game, others, council, gtm);
 module.exports = { AGENTS, SETUPS, DAILY_TOKENS, WORLD_SHARE, PROPOSED_WORLD_SHARE };

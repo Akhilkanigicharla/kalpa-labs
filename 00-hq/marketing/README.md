@@ -22,3 +22,15 @@ python3 00-hq/marketing/test_marketing.py                                  # tes
 Every post stays **held** until: the real product link replaces `[add link]` in the profile, real screenshots/photos/reviews are added where asked, and Akhil says OK. Publishing uses the same official Meta API publisher (dry run by default); accounts and tokens are Akhil's to create and hold.
 
 Fonts: `00-hq/design/fonts/` (Rozha One, Anek Latin, Anek Telugu; OFL, from @fontsource 5.3.0).
+
+## Marketing department pipeline (A129)
+
+`pipeline.py`: brief → plan (Planner) → research (Scout) → write (Kavi) → edit (Lens) → **held for Akhil**. Each step is a fresh free-model call (the agents' Groq/Gemini/OpenRouter/Cloudflare list) that sees only its skill files and the previous step's output. Lens scores every draft with the 10-point rubric in `skills/brand-voice.md`; below 8/10 the writer rewrites only the failed checks (3 rounds max), then it goes to Akhil as "needs a human". Nothing is posted by the pipeline.
+
+Skills (`skills/`): brand-voice (rubric), copywriting, social-post, outreach, seo-audit. Pattern from MIT `obra/superpowers` (vendored).
+
+```bash
+python3 00-hq/marketing/pipeline.py --world hq --score 00-hq/marketing/samples/hq-1.md   # 10/10
+python3 00-hq/marketing/pipeline.py --world b1 --brief "Reminders that cut no-shows" --out out/marketing/pipeline
+python3 00-hq/marketing/test_pipeline.py
+```

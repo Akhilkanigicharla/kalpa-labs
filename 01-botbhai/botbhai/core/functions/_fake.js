@@ -2,7 +2,7 @@
 module.exports = function installFake(seed) {
   Object.assign(process.env, { WA_VERIFY_TOKEN: "verify", WA_ACCESS_TOKEN: "x", WA_APP_SECRET: "appsecret", SUPABASE_URL: "https://fake.supabase.co", SUPABASE_SERVICE_ROLE_KEY: "k",
     TURNSTILE_SECRET_KEY: "ts-secret", TURNSTILE_SITE_KEY: "1x00000000000000000000AA" });
-  const store = Object.assign({ clients: [], vault: [], sessions: [], leads: [], messages: [], ad_stats: [], members: [], jobs: [], bookings: [], processed: [], invoices: [], invoice_counters: [], wa_charges: [] }, seed);
+  const store = Object.assign({ clients: [], vault: [], sessions: [], leads: [], messages: [], ad_stats: [], members: [], jobs: [], bookings: [], processed: [], invoices: [], invoice_counters: [], wa_charges: [], bot_errors: [], audit_log: [], push_subs: [], agent_keys: [], client_activity: [] }, seed);
   const graph = { sent: [], calls: [], responses: {}, turnstile: [] };
   const usedTokens = new Set();
   global.fetch = async (url, opts = {}) => {
@@ -23,6 +23,10 @@ module.exports = function installFake(seed) {
       const good = f.secret === "ts-secret" && /^pass-/.test(f.response || "") && !usedTokens.has(f.response);
       if (good) usedTokens.add(f.response);
       return ok(good ? { success: true, action: /^pass-action-(\w+)/.test(f.response) ? f.response.split("-")[2] : "booking", hostname: "botbhai.example" } : { success: false, "error-codes": ["invalid-input-response"] });
+    }
+    if (/^https:\/\/(fcm\.googleapis\.com|web\.push\.apple\.com)\//.test(url)) { // A134: fake push service; graph.pushStatus[url] = 410 → gone
+      graph.pushes = graph.pushes || []; graph.pushes.push({ url, headers: opts.headers, body: opts.body });
+      const st = (graph.pushStatus || {})[url] || 201; return { ok: st < 300, status: st, text: async () => "", json: async () => ({}) };
     }
     const u = new URL(url); const table = u.pathname.split("/").pop(); const method = opts.method || "GET";
     if (u.pathname.endsWith("/rpc/book_slot")) { // same logic as the SQL function
@@ -64,29 +68,32 @@ module.exports = function installFake(seed) {
       if (n >= p.p_max) return ok(false);
       store.rate_hits.push({ key: p.p_key, at: now }); return ok(true);
     }
-    const get = (r, k) => (k.includes("->>") ? (r[k.split("->>")[0]] || {})[k.split("->>")[1]] : r[k]);
+    const hashed = { dashboard_key_hash: (t) => t, owner_code_hash: (t) => t.slice(0, 8) }; // fixtures hold the plain key; the real DB trigger stores only these hashes
+    const get = (r, k) => (hashed[k] && r.dashboard_token ? require("crypto").createHash("sha256").update(hashed[k](r.dashboard_token)).digest("hex") : k.includes("->>") ? (r[k.split("->>")[0]] || {})[k.split("->>")[1]] : r[k]);
     const filt = (rows) => { for (const [k0, v] of u.searchParams) { const k = k0;
       if (v.startsWith("eq.")) rows = rows.filter((r) => String(get(r, k)) === decodeURIComponent(v.slice(3)));
       if (v.startsWith("gte.")) rows = rows.filter((r) => get(r, k) != null && String(get(r, k)) >= v.slice(4));
       if (v.startsWith("lt.")) rows = rows.filter((r) => get(r, k) != null && String(get(r, k)) < v.slice(3));
       if (v.startsWith("lte.")) rows = rows.filter((r) => get(r, k) != null && String(get(r, k)) <= v.slice(4));
-      if (v === "not.is.null") rows = rows.filter((r) => get(r, k) != null); }
+      if (v === "not.is.null") rows = rows.filter((r) => get(r, k) != null);
+      if (v === "is.null") rows = rows.filter((r) => get(r, k) == null);
+      if (v.startsWith("in.(")) { const set = v.slice(4, -1).split(","); rows = rows.filter((r) => set.includes(String(get(r, k)))); } }
       return rows; };
     if (method === "GET") { // limit / offset / order=col.asc|desc, like PostgREST
-      let rows = filt(store[table]).slice(); const ord = u.searchParams.get("order");
+      let rows = filt(store[table]).slice(); if (table === "clients") rows = rows.map((r) => (r.dashboard_token ? Object.assign({}, r, { dashboard_key_hash: get(r, "dashboard_key_hash"), owner_code_hash: get(r, "owner_code_hash") }) : r)); const ord = u.searchParams.get("order");
       if (ord) { const [c, d] = ord.split(",")[0].split(".");
         rows.sort((a, b) => (String(a[c]) < String(b[c]) ? -1 : String(a[c]) > String(b[c]) ? 1 : 0) * (d === "desc" ? -1 : 1)); }
       const off = +(u.searchParams.get("offset") || 0), lim = u.searchParams.get("limit");
       return ok(rows.slice(off, off + Math.min(lim == null ? 1000 : +lim, 1000))); } // Supabase max rows = 1,000
     if (method === "DELETE") { const gone = new Set(filt(store[table])); store[table] = store[table].filter((r) => !gone.has(r)); return ok([]); }
-    if (method === "PATCH") { const b = JSON.parse(opts.body); filt(store[table]).forEach((r) => Object.assign(r, b)); return ok([]); }
+    if (method === "PATCH") { const b = JSON.parse(opts.body); const hit = filt(store[table]); hit.forEach((r) => Object.assign(r, b)); return ok(/return=representation/.test((opts.headers || {}).Prefer || "") ? hit.map((r) => Object.assign({}, r)) : []); }
     const body = [].concat(JSON.parse(opts.body)); const keys = (u.searchParams.get("on_conflict") || "").split(",").filter(Boolean);
     const ignore = /ignore-duplicates/.test((opts.headers || {}).Prefer || ""); const out = [];
     for (const row of body) { const i = keys.length ? store[table].findIndex((r) => keys.every((k) => r[k] === row[k])) : -1;
       if (i >= 0 && ignore) continue;
       if (i >= 0) store[table][i] = Object.assign({}, store[table][i], row); // PostgREST merge-duplicates replaces given columns
       else store[table].push(Object.assign({ id: String(store[table].length + 1) }, row));
-      out.push(row); }
+      out.push(i >= 0 ? store[table][i] : store[table][store[table].length - 1]); }
     return ok(out);
   };
   return { store, graph };

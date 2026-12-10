@@ -1,0 +1,23 @@
+{
+ "607 Tradefather open breakout": {
+  "trades": 6052,
+  "per_week": 6.5,
+  "win": 0.394,
+  "r": -0.055,
+  "r_h1": -0.053,
+  "r_h2": -0.057,
+  "r_recent": -0.053,
+  "usd": -1532.0,
+  "buys": [
+   3101,
+   -0.064
+  ],
+  "sells": [
+   2951,
+   -0.045
+  ],
+  "r_stress": -0.117,
+  "passed": false,
+  "signals": 8567
+ }
+}

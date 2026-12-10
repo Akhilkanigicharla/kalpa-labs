@@ -1,4 +1,4 @@
-import json, os, sys, tempfile, unittest
+import io, json, os, sys, tempfile, unittest
 sys.path.insert(0, os.path.dirname(__file__))
 import runner as R
 
@@ -19,6 +19,7 @@ def fake_post(script):
 
 class Runner(unittest.TestCase):
     def setUp(self):
+        R.RUN_SKIP.clear()
         self.root = tempfile.mkdtemp()
         os.makedirs(os.path.join(self.root, "00-hq/vendor/agency-agents/sales"))
         open(os.path.join(self.root, "00-hq/vendor/agency-agents/sales/deal-closer.md"), "w").write("Close deals kindly.")
@@ -141,6 +142,14 @@ class Runner(unittest.TestCase):
         self.assertGreater(len(R.read_context(["big.md"], self.root, 25000)), 24000)
         self.assertEqual(R.context_limit({"context_chars": 999999}), R.MAX_CONTEXT_CAP)
         self.assertEqual(R.context_limit({}), R.MAX_CONTEXT)
+
+    def test_read_line_range(self):
+        # A418, 10 Dec 2026: goldfish reviews of notes deep in a 140 KB file only ever saw its head; "path#L3-L4" reads lines 3-4
+        open(os.path.join(self.root, "n.json"), "w").write("a\nb\nc\nd\ne\n")
+        out = R.read_context(["n.json#L3-L4"], self.root)
+        self.assertIn("--- n.json#L3-L4 ---\nc\nd", out)
+        self.assertNotIn("b", out.split("---\n", 1)[1])
+        self.assertIn("(not found)", R.read_context(["../x#L1-L2", "n.json#L9-L"], self.root))
     def test_lessons_are_stored_and_recalled(self):
         R.apply(self.task, {"draft": "d", "model": "m", "verdict": "FIX:\n- mark the pilot price UNVERIFIED", "vmodel": "v"}, self.root)
         self.task.pop("vigil_notes", None)
@@ -170,6 +179,7 @@ class DailyCountTest(unittest.TestCase):  # A229: count calls per day, skip a pr
     def setUp(self):
         self.d = tempfile.mkdtemp()
         R.USAGE.clear()
+        R.RUN_SKIP.clear()
 
     def tearDown(self):
         R.USAGE.clear()
@@ -192,7 +202,7 @@ class DailyCountTest(unittest.TestCase):  # A229: count calls per day, skip a pr
         n = []
         def post(url, hdr, pay):
             n.append(1)
-            raise R.urllib.error.HTTPError(url, 429, "limit", {}, None)
+            raise R.urllib.error.HTTPError(url, 429, "limit", {}, io.BytesIO(b'{"error":{"message":"Rate limit exceeded: free-models-per-day"}}'))
         self.assertEqual(R.call(models, [], env, post), (None, None))
         self.assertEqual(len(n), 2)  # first model: try + one retry; second model skipped as spent
         R.save_usage("b1", self.d)
@@ -204,6 +214,33 @@ class DailyCountTest(unittest.TestCase):  # A229: count calls per day, skip a pr
         R.USAGE.clear()
         R.load_usage("b1", self.d)
         self.assertEqual(R.used("GROQ_API_KEY", "g"), (7, 7))  # other worlds' calls count toward shared caps
+
+    def test_busy_429_skips_provider_this_run_only(self):
+        """A per-minute / busy-upstream 429 must not burn the whole day (10 Dec 2026: spent after 3 of 50 calls)."""
+        env = {"KL_RETRY_WAIT": "0", "OPENROUTER_API_KEY": "k", "GEMINI_API_KEY": "m"}
+        models = [("OPENROUTER_API_KEY", "u", "a:free"), ("OPENROUTER_API_KEY", "u", "b:free"), ("GEMINI_API_KEY", "u", "g")]
+        seen = []
+        def post(url, hdr, pay):
+            seen.append(pay["model"])
+            if pay["model"].endswith(":free"):
+                raise R.urllib.error.HTTPError(url, 429, "busy", {}, io.BytesIO(b'{"error":{"message":"temporarily rate-limited upstream"}}'))
+            return {"choices": [{"message": {"content": "ok"}}]}
+        self.assertEqual(R.call(models, [], env, post), ("ok", "g"))
+        self.assertEqual(seen, ["a:free", "a:free", "g"])  # b:free skipped for this run, Gemini answered
+        self.assertNotIn("OPENROUTER_API_KEY", R.USAGE["spent"])  # not spent for the day
+        R.load_usage("b1", self.d)  # next run starts clean
+        seen.clear()
+        self.assertEqual(R.call(models[1:2], [], env, post), (None, None))
+        self.assertEqual(seen, ["b:free", "b:free"])  # OpenRouter tried again next run
+
+    def test_429_near_cap_counts_as_daily(self):
+        env = {"KL_RETRY_WAIT": "0", "OPENROUTER_API_KEY": "k"}
+        R.used("OPENROUTER_API_KEY", "")  # start today's counters
+        R.USAGE["calls"]["OPENROUTER_API_KEY|x:free"] = 40  # 80% of the 50 a day already used
+        def post(url, hdr, pay):
+            raise R.urllib.error.HTTPError(url, 429, "limit", {}, None)  # no body at all
+        R.call([("OPENROUTER_API_KEY", "u", "a:free")], [], env, post)
+        self.assertIn("OPENROUTER_API_KEY", R.USAGE["spent"])
 
 
 if __name__ == "__main__":

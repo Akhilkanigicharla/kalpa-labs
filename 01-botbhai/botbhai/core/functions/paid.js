@@ -55,7 +55,7 @@ exports.handler = async (event) => {
   const auth = (event.headers && (event.headers.authorization || event.headers.Authorization)) || "";
   const token = (auth.match(/^Bearer\s+([a-f0-9-]{36})$/i) || [])[1] || "";
   if (!token) return L.json(401, { error: "invalid token" }, false);
-  const [client] = await L.db(`clients?dashboard_token=eq.${L.enc(token)}&active=eq.true&select=id,name,phone_number_id,config&limit=1`);
+  const [client] = await L.db(`clients?dashboard_key_hash=eq.${L.keyHash(token.toLowerCase())}&active=eq.true&select=id,name,phone_number_id,config&limit=1`);
   if (!client) return L.json(401, { error: "invalid token" }, false);
   const cfg = Object.assign({ business: client.name }, client.config || {});
   if (method === "GET") return L.json(200, { gst: cfg.gst || { mode: "none" } }, false);

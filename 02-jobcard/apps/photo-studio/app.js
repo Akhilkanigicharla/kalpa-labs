@@ -25,13 +25,14 @@ function pickSpec(id) {
     ? `${s.digital.min_px.w} x ${s.digital.min_px.h} px minimum${s.digital.max_px ? `, ${s.digital.max_px.w} x ${s.digital.max_px.h} max` : ''}${s.digital.file_kb ? `, ${s.digital.file_kb.min ?? 0} to ${s.digital.file_kb.max} KB` : ''}, ${s.digital.format}`
     : 'No upload rule stored';
   $('specInfo').innerHTML = `
-    <p>${s.verified ? '' : '<span class="badge unchecked">spec to be checked</span>'}</p>
+    <p>${s.verified ? `<span class="badge checked">Checked ${esc(s.verified_on)}</span>` : '<span class="badge unchecked">spec to be checked</span>'}</p>
     <dl>
       <dt class="k">Size</dt><dd>${esc(s.print_mm.w)} x ${esc(s.print_mm.h)} mm</dd>
       <dt class="k">Head</dt><dd>${esc(head)}</dd>
       ${s.eye_from_bottom_mm ? `<dt class="k">Eyes</dt><dd>${range(s.eye_from_bottom_mm)} mm from bottom</dd>` : ''}
       <dt class="k">Background</dt><dd>${esc(s.background)}</dd>
       <dt class="k">Upload</dt><dd>${esc(dig)}</dd>
+      ${s.self_print === false ? '<dt class="k">Print</dt><dd>Home prints are not accepted: use the upload file, or print the sheet at a photo studio or lab</dd>' : ''}
     </dl>
     ${s.notes ? `<p class="hint">${esc(s.notes)}</p>` : ''}
     <p class="hint">${s.verified ? 'Checked' : 'Not yet checked'} against <a href="${esc(s.verify_url)}" rel="noreferrer noopener" target="_blank">the official page</a>.</p>`;

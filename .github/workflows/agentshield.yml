@@ -5,7 +5,7 @@ name: AgentShield
 on:
   workflow_dispatch:
   push:
-    paths: ["CLAUDE.md", ".claude/**", ".mcp.json", ".github/workflows/agentshield.yml"]
+    paths: ["**/CLAUDE.md", ".claude/**", ".mcp.json", ".github/workflows/agentshield.yml"]
 permissions:
   contents: read
 jobs:

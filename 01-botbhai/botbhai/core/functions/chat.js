@@ -4,6 +4,7 @@
 // Same engine, same calendar (capacity lock) and same leads table as WhatsApp.
 const { BotBhai } = require("../../setups/index.js");
 const L = require("./_lib.js");
+const Push = require("./push.js");
 const { humanize, detectLanguage, mirrorLanguage } = require("../humanize.js");
 const AI = require("../aiask.js");
 
@@ -60,7 +61,10 @@ exports.handler = async (event) => {
   const cfg = client.config || {};
   const h = humanize(out.replies, { setup: client.niche, business: cfg.business || client.name, persona: cfg.persona, firstContact: !sess, userText: text, contact, turn: out.state.turns, nowMs: Date.now() });
   for (const e of out.events) if (["notify_owner", "handoff", "forward_to_owner"].includes(e.type)) {
-    if (await L.rateHit(`chat:alert:${client.id}:${visitor}`, 3600, 3)) await L.alertOwner(client, e.text + " (website)"); // max 3 owner alerts per visitor per hour
+    if (await L.rateHit(`chat:alert:${client.id}:${visitor}`, 3600, 3)) { // max 3 owner alerts per visitor per hour
+      await L.alertOwner(client, e.text + " (website)");
+      if (e.type === "handoff") await Push.handoff(client, contact, e.text); // A134 owner app push
+    }
   }
   await Promise.all([
     L.db("sessions?on_conflict=client_id,contact", { method: "POST", prefer: "resolution=merge-duplicates,return=minimal", body: { client_id: client.id, contact, state: out.state, updated_at: new Date().toISOString() } }),

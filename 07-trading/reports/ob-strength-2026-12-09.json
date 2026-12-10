@@ -1,0 +1,66 @@
+{
+ "strong": {
+  "trades": 277,
+  "per_week": 0.3,
+  "win": 0.426,
+  "r": 0.211,
+  "r_h1": 0.254,
+  "r_h2": 0.178,
+  "r_recent": -0.037,
+  "usd": 284.0,
+  "buys": [
+   133,
+   0.081
+  ],
+  "sells": [
+   144,
+   0.331
+  ],
+  "r_stress": 0.141,
+  "passed": false,
+  "signals": 460
+ },
+ "normal": {
+  "trades": 1872,
+  "per_week": 2.0,
+  "win": 0.366,
+  "r": 0.047,
+  "r_h1": 0.052,
+  "r_h2": 0.044,
+  "r_recent": 0.04,
+  "usd": 175.0,
+  "buys": [
+   929,
+   0.129
+  ],
+  "sells": [
+   943,
+   -0.033
+  ],
+  "r_stress": -0.006,
+  "passed": false,
+  "signals": 3090
+ },
+ "weak": {
+  "trades": 4197,
+  "per_week": 4.5,
+  "win": 0.34,
+  "r": -0.027,
+  "r_h1": -0.024,
+  "r_h2": -0.03,
+  "r_recent": 0.012,
+  "usd": -848.0,
+  "buys": [
+   2248,
+   -0.044
+  ],
+  "sells": [
+   1949,
+   -0.008
+  ],
+  "r_stress": -0.096,
+  "passed": false,
+  "signals": 10551
+ },
+ "passed": false
+}

@@ -35,6 +35,10 @@ node tools/load_test.js   # A313: 50 web + 50 WhatsApp customers at once, forged
 node core/functions/opsalert.test.js
 NO_DELAY=1 node core/functions/paging.test.js
 NO_DELAY=1 node core/functions/billing.test.js
+node core/functions/admin.test.js
+NO_DELAY=1 node core/functions/push.test.js   # A134 owner app alerts: VAPID + aes128gcm (http_ece golden), subscribe rules, hand-over + 9 PM summary
+NO_DELAY=1 node core/functions/activity.test.js   # A136 agent ↔ owner feed: per-agent keys, OK/No once, posts only after OK
+NO_DELAY=1 node core/functions/onboard.test.js   # A133 form → config → invite → 10 test chats → owner go live
 NO_DELAY=1 node core/functions/paid.test.js   # A122 Paid button → one receipt, serial +1
 NO_DELAY=1 node core/functions/telegram.test.js
 NO_DELAY=1 node core/functions/chat-lang.test.js
@@ -57,6 +61,7 @@ for st in salon gym realestate examkits; do  # 20 Kalpa SEO checks on a sample c
 done
 python3 tools/test_cards.py
 python3 social/test_social.py
+python3 tools/test_activity_feed.py   # A136 check: Social Team draft → feed → owner taps OK at 390 px → only then posted
 python3 social/test_youtube.py
 python3 social/test_voiceover.py
 python3 social/test_captions.py
@@ -64,7 +69,9 @@ python3 social/test_captions_timing.py
 python3 social/test_sfx.py
 python3 social/test_hfvideo.py
 python3 ../../00-hq/marketing/test_marketing.py
+python3 ../../00-hq/marketing/test_pipeline.py
 python3 tools/test_sales_kit.py
+python3 tools/test_legal_pack.py   # A135 policy pack: 8 pages, facts tied to agreement/prices/schema, 390 px tap sweep
 python3 tools/test_offer.py
 python3 tools/test_visit_sheet.py
 python3 tools/test_glowup.py
@@ -72,6 +79,6 @@ python3 voice/test_recorded_tts.py
 if python3 -c "import pipecat" 2>/dev/null; then (cd voice && python3 test_prompt.py && python3 test_turns.py); else echo "(voice prompt test skipped: pip install -r voice/requirements.txt)"; fi
 # One command per line: with set -e, a failure inside an "a && b && c" chain (except the last) was silently ignored.
 if python3 -c "import playwright" 2>/dev/null; then
-  for t in screens test_inbox_ui test_inbox_pwa test_billing_ui test_dashboard_ui test_paid_ui test_turnstile_ui test_chat_ui test_web_ux test_taps csp_owner_pages; do python3 tools/$t.py; done
+  for t in screens test_inbox_ui test_inbox_pwa test_owner_app test_billing_ui test_admin_ui test_onboard_ui test_dashboard_ui test_paid_ui test_turnstile_ui test_chat_ui test_web_ux test_taps csp_owner_pages; do python3 tools/$t.py; done
 else echo "(390 px screen check skipped: needs Python Playwright + Chromium)"; fi
 echo "ALL BOTBHAI TESTS PASSED"

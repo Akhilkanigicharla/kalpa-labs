@@ -38,6 +38,17 @@
   [headers.values]
     X-Frame-Options = "DENY"
     Content-Security-Policy = "frame-ancestors 'none'; script-src 'self'"
+[[headers]]
+  for = "/admin.html"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    Content-Security-Policy = "frame-ancestors 'none'; script-src 'self'"
+[[headers]]
+  for = "/onboard.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    X-Frame-Options = "DENY"
+    Content-Security-Policy = "frame-ancestors 'none'; script-src 'self' https://challenges.cloudflare.com"
 
 # Private screens and sales papers (A193): never in search results. A header also covers PDFs, which can't carry a meta tag.
 [[headers]]
@@ -73,6 +84,15 @@
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 [[headers]]
+  for = "/admin.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+# A135 policy drafts stay out of Google until the lawyer read (C23)
+[[headers]]
+  for = "/legal/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+[[headers]]
   for = "/invoice-sample.html"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
@@ -89,14 +109,14 @@
 [functions."adsbot"]
   schedule = "30 3 * * *"   # 9:00 AM IST daily
 
-# Inbox phone app (A286): the service worker and manifest must never be stale; the sample poster stays out of search.
+# Owner phone app (A286 inbox → A134 dashboard + inbox): the service worker and manifest must never be stale; the sample poster stays out of search.
 [[headers]]
-  for = "/inbox-sw.js"
+  for = "/owner-sw.js"
   [headers.values]
     Cache-Control = "no-cache"
     Service-Worker-Allowed = "/"
 [[headers]]
-  for = "/inbox.webmanifest"
+  for = "/owner.webmanifest"
   [headers.values]
     Content-Type = "application/manifest+json"
     Cache-Control = "no-cache"

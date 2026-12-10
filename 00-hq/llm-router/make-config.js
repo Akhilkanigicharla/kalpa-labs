@@ -3,16 +3,21 @@
 // the many unofficial "free" proxies FreeLLMAPI also supports are never enabled here.
 const ALLOWED = require("./allowed.json");
 
+// A244: PII-safe unless this deployment never sees customer data (no-training providers only).
+function isPiiSafe(env) {
+  return (env.ROUTER_ALLOW_TRAINING_PROVIDERS || "").trim() !== "1";
+}
+
 function build(env) {
   const keys = [];
-  // A244: PII-safe unless this deployment never sees customer data (no-training providers only).
-  const piiSafe = (env.ROUTER_ALLOW_TRAINING_PROVIDERS || "").trim() !== "1";
+  const piiSafe = isPiiSafe(env);
   for (const p of ALLOWED.providers) {
     if (piiSafe && p.pii !== true) continue;
     const v = (env[p.env] || "").trim();
     if (v) keys.push({ platform: p.platform, key: v, label: "kalpa", enabled: true });
   }
-  const cfg = { keys, routing: { strategy: "balanced" }, pii_safe: piiSafe };
+  // Only keys FreeLLMAPI's config schema knows: it rejects any other key and the router won't start.
+  const cfg = { keys, routing: { strategy: "balanced" } };
   if (env.ROUTER_ADMIN_EMAIL && env.ROUTER_ADMIN_PASSWORD) {
     if (env.ROUTER_ADMIN_PASSWORD.length < 8) throw new Error("ROUTER_ADMIN_PASSWORD must be 8+ characters");
     cfg.admin = { email: env.ROUTER_ADMIN_EMAIL, password: env.ROUTER_ADMIN_PASSWORD };
@@ -29,7 +34,7 @@ if (require.main === module) {
     process.exit(1);
   }
   const cfg = build(process.env);
-  console.error(`router config: ${cfg.keys.length} provider key(s): ${cfg.keys.map((x) => x.platform).join(", ") || "none yet"}${cfg.pii_safe ? " (PII-safe: no-training providers only)" : ""}`);
+  console.error(`router config: ${cfg.keys.length} provider key(s): ${cfg.keys.map((x) => x.platform).join(", ") || "none yet"}${isPiiSafe(process.env) ? " (PII-safe: no-training providers only)" : ""}`);
   process.stdout.write(JSON.stringify(cfg));
 }
-module.exports = { build };
+module.exports = { build, isPiiSafe };

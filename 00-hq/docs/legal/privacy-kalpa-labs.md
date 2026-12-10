@@ -1,4 +1,4 @@
-# Privacy notice: Kalpa Labs websites (draft v1.0, 16 Oct 2026)
+# Privacy notice: Kalpa Labs websites (draft v1.1, 11 Dec 2026)
 
 > Live text (A348, 27 Nov 2026): `00-hq/site/privacy.html` (site form + chat, 5 languages). This draft stays as the wider notes for other Kalpa sites.
 
@@ -16,10 +16,12 @@ This notice covers our own websites: the BotBhai demo and website chat, the mone
 | Kit orders (name, email, phone from Razorpay) | Deliver the kit, receipts, support | 8 years (tax records) |
 | Basic server logs (IP address, time, page) | Security and rate limits | Up to 30 days |
 
-We don't sell data, and we don't use advertising trackers or third-party analytics. The only third-party request on our pages is Google Fonts, until A52 self-hosts the fonts.
+We don't sell data, and we don't use advertising trackers or third-party analytics. Our pages load their fonts from our own site, so no third party is contacted just by opening a page.
 
 ## Who helps us
-Netlify (hosting), Supabase (database), Groq (turning voice into text), Sarvam AI (Telugu/Hindi voice), Meta (WhatsApp, only if you message us there), Razorpay (kit payments) and Google (Fonts, and Sheets when you copy a kit).
+Netlify (hosting and the contact form), Supabase (database), Groq (writes chat replies and turns voice into text), OpenRouter (backup for chat replies; the free model it uses today is NVIDIA's Nemotron, so NVIDIA may process the chat text), Sarvam AI (Telugu/Hindi voice), Meta (WhatsApp, only if you message us there), Razorpay (kit payments, once payments open) and Google (Sheets, when you copy a kit).
+
+TypeSafe (an AI routing service) was used only in our own internal agent tests; it is not used on any public page or chat.
 
 ## Your rights (DPDP Act 2023)
 You can ask to see, correct or delete your data, withdraw consent (reply STOP on WhatsApp), or name someone to act for you. Email aakhiil51458@gmail.com. We acknowledge every request within 48 hours and act within 30 days. If you're not satisfied, you can complain to the Data Protection Board of India.

@@ -1,5 +1,23 @@
 # Kalpa Labs soft launch · Sunday 13 December 2026
 
+## Update 11 Dec 2026: smaller launch on 13 Dec (Akhil's decision)
+
+The launch check on 10 Dec found 4 of the 5 offers below not ready (readiness board 1 of 12 green). Akhil handed the call over, then said "Launch Sunday anyway" (10 Dec, 19:27 UTC). So **13 Dec goes ahead with only what is real today**:
+
+| Goes out 13 Dec | Live address | Money |
+|---|---|---|
+| Kalpa Labs website + Kalpa Bhai chat | https://kalpalabs.dpdns.org | none |
+| Free study tracker, 20 exams with checked syllabus | https://kalpalabs.dpdns.org/kits/app/ | free |
+| BotBhai free 14-day pilot sign-ups (website form and chat callback) | https://kalpalabs.dpdns.org/#signup | none until a pilot ends and the owner says yes |
+
+**Follows later, each only when ready** (no money taken before delivery is proven, standing rule 18 Oct): BotBhai paid plans and Social Team add-on (need a live WhatsApp number or Telegram pilot and one real salon, gym or agent), exam kit sales (Razorpay pages + kits Telegram channel), Telugu deals channel (real deals + `DEALS_LIVE=go`), GATE Skill pack (A54). **Workshop dropped** (Akhil, 6 Nov: he does not run workshops); it is off the readiness board.
+
+Before 13 Dec: a deeper audit of the three pieces above (content accuracy, the engineering list, 20 UX patterns, 20-item SEO list, BotBhai's failing quality check). Anything still failing on Saturday 12 Dec goes to Akhil to decide.
+
+---
+
+## Original plan (18 Oct 2026)
+
 Decided by Akhil on 18 Oct 2026 (C13). Goal: **real customers, real rupees, real feedback**, with every live thing production-grade. Building is no longer the goal by itself.
 
 ## The two dates

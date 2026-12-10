@@ -46,6 +46,7 @@ select:focus-visible,input:focus-visible,.btn:focus-visible{outline:3px solid va
 
 .badge{display:inline-block;font:700 12px/1 var(--f-mono);text-transform:uppercase;letter-spacing:.1em;padding:4px 8px;border-radius:999px;vertical-align:middle}
 .badge.unchecked{background:color-mix(in srgb,var(--warn) 16%,var(--panel));color:var(--warn);border:1px solid var(--warn)}
+.badge.checked{background:color-mix(in srgb,var(--ok) 14%,var(--panel));color:var(--ok);border:1px solid var(--ok)}
 .badge.beta{background:var(--soft);color:var(--madder);border:1px solid var(--madder)}
 
 .spec-info{display:grid;gap:4px;font-size:15px}

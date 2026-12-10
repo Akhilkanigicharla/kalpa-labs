@@ -42,6 +42,7 @@ a{color:var(--accent)}
 h2{font:400 22px/1.2 var(--f-display);margin:28px 0 8px}
 h3{font-size:17px;margin:0 0 4px}
 .te{font-family:"Anek Telugu",var(--f-body);color:var(--muted);display:block;font-size:15px}
+.hero .once{color:var(--accent-fg)}.hero .te{color:var(--hero-mute)}
 .card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-m);padding:16px;margin:10px 0;box-shadow:var(--shadow)}
 .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .price{font:600 28px/1.1 var(--f-mono);color:var(--l3)}
@@ -73,6 +74,12 @@ def exams():
         out.append(d)
     # Telangana (Telugu) kits first: the shop is narrow on purpose (competitors-2026-11-11.md, tweak 2)
     return sorted(out, key=lambda d: ("te" not in d["languages"], d["short"]))
+
+
+def on_sale():
+    """Kits the shop sells: only those whose syllabus is checked against the official notice
+    (launch check 11 Dec 2026). An unchecked kit stays off the shop until it joins official_checked."""
+    return [d for d in exams() if d["id"] in CFG.get("official_checked", [])]
 
 
 def rupees(n):
@@ -117,7 +124,7 @@ def page(path, title, desc, body, ld, base):
     url = base + "/" + path.removesuffix("index.html")
     style = "\n" + E.TOKENS.read_text(encoding="utf-8") + CSS
     sha = "'sha256-" + base64.b64encode(hashlib.sha256(style.encode("utf-8")).digest()).decode() + "'"
-    csp = (f"default-src 'none'; style-src {sha}; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'")
+    csp = (f"default-src 'none'; style-src {sha}; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'")
     ldj = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -231,7 +238,7 @@ def build(out=DIST, base=None):
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
-    ds = exams()
+    ds = on_sale()
     pages = {"index.html": home_page(ds, base)} | {f"{d['id']}/index.html": kit_page(d, base) for d in ds}
     for path, (title, desc, body, ld) in pages.items():
         f = out / path

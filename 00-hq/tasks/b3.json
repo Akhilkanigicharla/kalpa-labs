@@ -594,7 +594,7 @@
  },
  {
   "world": "b3",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-08T10:00:00Z",
   "priority": "P2",
   "owner": "Echo",
@@ -608,8 +608,9 @@
   "context_chars": 60000,
   "min_items": 32,
   "output": "00-hq/knowledge/K279.md",
-  "updated": "2026-12-08T02:43:52Z",
-  "tries": 1
+  "updated": "2026-12-10T05:30:00Z",
+  "tries": 1,
+  "note": "Read 10 Dec 2026; notes too thin (one line each), not copied. Claude wrote memory/tg-tet.json."
  },
  {
   "id": "R-b3-tip-20261208",
@@ -628,5 +629,661 @@
   "playbook": "marketing-content-creator",
   "updated": "2026-12-08T07:03:51Z",
   "output": "00-hq/knowledge/R-b3-tip-20261208.md"
+ },
+ {
+  "id": "R-b3-tip-20261209",
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "title": "Daily study tip post for exam-kit students (English + Telugu)",
+  "details": "One short, friendly 'how to remember' tip (spaced recall, active recall, chunking etc.) for an AP/TS state, bank or central govt exam, in English and Telugu script. Do NOT name Japanese/Chinese methods or use their words. No syllabus facts unless they are in the repo files.",
+  "read": [
+   "03-kits/README.md",
+   "03-kits/PLAN.md"
+  ],
+  "status": "review",
+  "created": "2026-12-09T00:00:00Z",
+  "recurring": "tip",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-08T18:48:50Z",
+  "output": "00-hq/knowledge/R-b3-tip-20261209.md"
+ },
+ {
+  "id": "R-b3-faq-20261209",
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Kavi",
+  "title": "Weekly: 5 buyer FAQs for the exam kits with answers from our docs",
+  "details": "5 questions a student or parent asks before buying, each answered only from the docs (support email hustlerlobo29@gmail.com). Mark anything not in the docs as 'unknown'.",
+  "read": [
+   "03-kits/README.md",
+   "03-kits/PLAN.md"
+  ],
+  "status": "review",
+  "created": "2026-12-09T00:00:00Z",
+  "recurring": "faq",
+  "updated": "2026-12-08T20:56:32Z",
+  "output": "00-hq/knowledge/R-b3-faq-20261209.md"
+ },
+ {
+  "id": "R-b3-security-20261209",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Guard",
+  "title": "Weekly security + engineering review of 03-kits (from its eng-check)",
+  "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
+  "read": [
+   "03-kits/design/eng-check.md",
+   "03-kits/README.md"
+  ],
+  "status": "review",
+  "created": "2026-12-09T00:00:00Z",
+  "recurring": "security",
+  "playbook": "testing-reality-checker",
+  "updated": "2026-12-08T20:58:08Z",
+  "tries": 2,
+  "output": "00-hq/knowledge/R-b3-security-20261209.md"
+ },
+ {
+  "world": "b3",
+  "status": "done",
+  "created": "2026-12-09T15:30:00Z",
+  "priority": "P2",
+  "owner": "Echo",
+  "context_chars": 60000,
+  "id": "K324",
+  "title": "A418 goldfish review: Telugu topic text for TG TET Paper I (topics_te, 111 lines)",
+  "details": "Read 03-kits/exam-kits/exams/tg-tet.json, key 'topics_te' (English syllabus line -> Telugu text). You are a Telangana school teacher reading it cold. For each line where the Telugu is wrong, missing a part of the English line, uses an unusual term a Telangana TET student would not know, or changes a number, write one row: | English line (first 60 characters) | problem | better Telugu |. If a line is fine, skip it. End with 'Lines checked: N'. Do not invent syllabus content.",
+  "read": [
+   "03-kits/exam-kits/exams/tg-tet.json"
+  ],
+  "min_items": 10,
+  "output": "00-hq/knowledge/K324.md",
+  "updated": "2026-12-09T19:45:00Z",
+  "tries": 1,
+  "note": "Claude 9 Dec: checked; no change taken: rows add names/terms not in the English line (Köhler, Bandura) or repeat words, no wrong number found."
+ },
+ {
+  "world": "b3",
+  "status": "done",
+  "created": "2026-12-09T15:30:00Z",
+  "priority": "P2",
+  "owner": "Echo",
+  "context_chars": 60000,
+  "id": "K325",
+  "title": "A418 prep: Telugu topic text for TG TET Paper II English + Mathematics lines (retry of K278, smaller)",
+  "details": "Read 03-kits/exam-kits/exams/tg-tet.json. Paper 'Paper II (Classes VI to VIII)', sections 'Language II (English): Content', 'Language II (English): Pedagogy', 'Part IV option (a) Mathematics: Content', 'Part IV option (a) Mathematics: Pedagogy' (52 lines). Skip any line already a key in 'topics_te'. For every other line write one row: | number | exact English line | natural Telugu a Telangana TET student uses (keep English grammar names in brackets, same numbers) |. Number rows 1 to N.",
+  "read": [
+   "03-kits/exam-kits/exams/tg-tet.json"
+  ],
+  "min_items": 30,
+  "output": "00-hq/knowledge/K325.md",
+  "updated": "2026-12-09T19:45:00Z",
+  "tries": 1,
+  "note": "Claude 9 Dec: used as a cross-check for the 13 English + 11 Maths lines; final text kept Paper I's terms (e.g. పోలిక స్థాయిలు, not 'పోలిక డిగ్రీలు')."
+ },
+ {
+  "world": "b3",
+  "status": "done",
+  "created": "2026-12-09T15:30:00Z",
+  "priority": "P2",
+  "owner": "Echo",
+  "context_chars": 60000,
+  "id": "K326",
+  "title": "A418 prep: Telugu topic text for TG TET Paper II Science lines (35 lines; split smaller after 'no model answered')",
+  "details": "Read 03-kits/exam-kits/exams/tg-tet.json. Paper 'Paper II (Classes VI to VIII)', sections 'Part IV option (a) Science: Content' and 'Part IV option (a) Science: Pedagogy' only. Skip any line already a key in 'topics_te'. For every other line write one row: | number | exact English line | natural Telugu from the Telangana state textbooks (same numbers and years) |. Number rows 1 to N.",
+  "read": [
+   "03-kits/exam-kits/exams/tg-tet.json"
+  ],
+  "min_items": 30,
+  "output": "00-hq/knowledge/K326.md",
+  "updated": "2026-12-09T18:48:19Z",
+  "tries": 2,
+  "vigil_notes": "FIX:\n- Complete all 35 topic lines up to row 35.\n- Ensure the table is not truncated.",
+  "note": "Superseded 10 Dec: Claude wrote the 35 Science lines directly in A418; see K330 review."
+ },
+ {
+  "world": "b3",
+  "status": "done",
+  "created": "2026-12-09T19:45:00Z",
+  "priority": "P2",
+  "owner": "Echo",
+  "context_chars": 60000,
+  "read": [
+   "03-kits/exam-kits/exams/tg-tet.json"
+  ],
+  "id": "K327",
+  "title": "A418 goldfish review: Telugu topic text for TG TET Paper II CDP, Telugu, English, Maths lines",
+  "min_items": 10,
+  "details": "Read 03-kits/exam-kits/exams/tg-tet.json, key 'topics_te'. Check only the lines of Paper II sections 'Child Development and Pedagogy', 'Language I (Telugu)', 'Language II (English): Content', 'Language II (English): Pedagogy', 'Part IV option (a) Mathematics: Content', 'Part IV option (a) Mathematics: Pedagogy'. You are a Telangana school teacher reading it cold. For each line where the Telugu is wrong, misses a part of the English line, uses a term a Telangana TET student would not know, or changes a number, write one row: | English line (first 60 characters) | problem | better Telugu |. Skip fine lines. End with 'Lines checked: N'. Do not add content that is not in the English line.",
+  "output": "00-hq/knowledge/K327.md",
+  "updated": "2026-12-09T18:48:19Z",
+  "tries": 1,
+  "note": "Checked 10 Dec by Claude: rows 1-3 claim terms are missing that are already in the Telugu (పరిపక్వత, కార్ల్ రోజర్స్, అంతఃపరిశీలన/సంఘటన రికార్డులు); no change taken."
+ },
+ {
+  "world": "b3",
+  "status": "done",
+  "created": "2026-12-09T19:45:00Z",
+  "priority": "P2",
+  "owner": "Echo",
+  "context_chars": 60000,
+  "read": [
+   "03-kits/exam-kits/exams/tg-tet.json"
+  ],
+  "id": "K328",
+  "title": "A418 prep: Telugu topic text for TG TET Paper II Social Studies content lines 1-25",
+  "min_items": 20,
+  "details": "Read 03-kits/exam-kits/exams/tg-tet.json. Paper 'Paper II (Classes VI to VIII)', section 'Part IV option (b) Social Studies: Content', its first 25 topic lines only. For each write one row: | number | exact English line | natural Telugu from the Telangana state Social Studies textbooks (same numbers and years) |. Number rows 1 to 25.",
+  "output": "00-hq/knowledge/K328.md",
+  "updated": "2026-12-09T20:43:21Z",
+  "tries": 2,
+  "vigil_notes": "FIX:\n* Row 7 has a typo in Telugu (\"మనుషుల\" instead of \"మనుషుల\", check \"ఆదిమ మనుషుల జీవనోపాధి\").\n* Row 9 has a typo (\"పిలకల\" instead of \"స్థలాలను\" or \"స్థాపనను\").\n* Row 13 has a Hindi/broken word (\"संगठిత\" instead of \"వ్యవస్థీకృత\" or \"సంఘటిత\").\n* The table is unfinished (stops at row 22, needs up to 25).",
+  "note": "Closed 10 Dec: superseded, Claude wrote all 60 Social Studies lines (A418)."
+ },
+ {
+  "world": "b3",
+  "status": "done",
+  "created": "2026-12-09T19:45:00Z",
+  "priority": "P2",
+  "owner": "Echo",
+  "context_chars": 60000,
+  "read": [
+   "03-kits/exam-kits/exams/tg-tet.json"
+  ],
+  "id": "K329",
+  "title": "A418 prep: Telugu topic text for TG TET Paper II Social Studies content lines 26-50 + pedagogy",
+  "min_items": 30,
+  "details": "Read 03-kits/exam-kits/exams/tg-tet.json. Paper 'Paper II (Classes VI to VIII)': section 'Part IV option (b) Social Studies: Content' topic lines 26 to 50, then all 10 lines of 'Part IV option (b) Social Studies: Pedagogy'. For each write one row: | number | exact English line | natural Telugu from the Telangana state textbooks (same numbers and years) |. Number rows 1 to N.",
+  "output": "00-hq/knowledge/K329.md",
+  "updated": "2026-12-09T20:43:21Z",
+  "note": "Read 10 Dec: rows 8-35 do not match the official lines (invented lines), not used; rows 1-7 only a cross-check. Claude wrote all 60 lines."
+ },
+ {
+  "world": "b3",
+  "status": "done",
+  "created": "2026-12-09T18:48:19Z",
+  "priority": "P2",
+  "owner": "Echo",
+  "context_chars": 60000,
+  "read": [
+   "03-kits/exam-kits/exams/tg-tet.json"
+  ],
+  "id": "K330",
+  "title": "A418 goldfish review: Telugu topic text for TG TET Paper II Science content + pedagogy lines",
+  "min_items": 10,
+  "details": "Read 03-kits/exam-kits/exams/tg-tet.json, key 'topics_te'. Check only the lines of Paper II sections 'Part IV option (a) Science: Content' and 'Part IV option (a) Science: Pedagogy' (35 lines). Before writing a row, search the Telugu line for the term: only report a term that is really absent. You are a Telangana school teacher reading it cold. For each line where the Telugu is wrong, misses a part of the English line, uses a term a Telangana TET student would not know, or changes a number, write one row: | English line (first 60 characters) | problem | better Telugu |. Skip fine lines. End with 'Lines checked: N'. Do not add content that is not in the English line.",
+  "output": "00-hq/knowledge/K330.md",
+  "updated": "2026-12-09T20:43:21Z",
+  "tries": 1,
+  "note": "Read 10 Dec: all 10 rows say terms are missing that are already in the lines; no change."
+ },
+ {
+  "id": "R-b3-tip-20261210",
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "title": "Daily study tip post for exam-kit students (English + Telugu)",
+  "details": "One short, friendly 'how to remember' tip (spaced recall, active recall, chunking etc.) for an AP/TS state, bank or central govt exam, in English and Telugu script. Do NOT name Japanese/Chinese methods or use their words. No syllabus facts unless they are in the repo files.",
+  "read": [
+   "03-kits/README.md",
+   "03-kits/PLAN.md"
+  ],
+  "status": "review",
+  "created": "2026-12-10T00:00:00Z",
+  "recurring": "tip",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-09T20:44:42Z",
+  "output": "00-hq/knowledge/R-b3-tip-20261210.md"
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "context_chars": 60000,
+  "read": [
+   "03-kits/exam-kits/exams/tg-tet.json"
+  ],
+  "status": "done",
+  "created": "2026-12-09T20:43:21Z",
+  "id": "K331",
+  "title": "A418 goldfish review: Telugu topic text for TG TET Paper II Social Studies content + pedagogy lines",
+  "min_items": 10,
+  "details": "Read 03-kits/exam-kits/exams/tg-tet.json, key 'topics_te'. Check only the lines of Paper II sections 'Part IV option (b) Social Studies: Content' and 'Part IV option (b) Social Studies: Pedagogy' (60 lines). Before writing a row, search the Telugu line for the term: only report a term that is really absent, and quote the Telugu words you think are wrong. You are a Telangana school Social Studies teacher reading it cold. For each line where the Telugu is wrong, misses a part of the English line, uses a term a Telangana TET student would not know (TS SCERT Social Studies textbooks, Classes VI-X), or changes a name, year or number, write one row: | English line (first 60 characters) | wrong Telugu words | problem | better Telugu |. Skip fine lines. End with 'Lines checked: N'. Do not add content that is not in the English line.",
+  "output": "00-hq/knowledge/K331.md",
+  "updated": "2026-12-10T05:30:00Z",
+  "tries": 1,
+  "note": "Read 10 Dec 2026: all 10 rows said Telugu was absent, but every line has Telugu; no change."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "context_chars": 60000,
+  "status": "rejected",
+  "created": "2026-12-10T05:30:00Z",
+  "id": "K332",
+  "title": "A418 goldfish review: TG TET memory notes for the 32 Child Development and Pedagogy lines",
+  "min_items": 10,
+  "read": [
+   "03-kits/exam-kits/memory/tg-tet.json"
+  ],
+  "details": "Read 03-kits/exam-kits/memory/tg-tet.json (32 notes, fields 'en' and 'te'). You are a Telangana D.El.Ed lecturer reading it cold. Before writing a row, quote the exact words you think are wrong and search the note for any term you call missing: only report what is really there or really absent. For each note with a wrong fact (theorist, stage, age, year, Act or Section number), a Telugu sentence that says something different from the English, or a Telugu term a TG TET student would not know, write one row: | topic (first 60 characters) | wrong words, quoted | problem | correct version and the textbook or Act it comes from |. Skip fine notes. End with 'Notes checked: N'. Do not add new content.",
+  "output": "00-hq/knowledge/K332.md",
+  "updated": "2026-12-10T02:45:58Z",
+  "tries": 3,
+  "vigil_notes": "FIX: incomplete, 0 of 10 required items. Write all 10, numbered 1 to 10."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "context_chars": 60000,
+  "status": "rejected",
+  "created": "2026-12-10T05:30:00Z",
+  "id": "K333",
+  "title": "A418 goldfish review: TG TET memory notes for the 21 Paper I Mathematics content + pedagogy lines",
+  "min_items": 10,
+  "read": [
+   "03-kits/exam-kits/memory/tg-tet.json"
+  ],
+  "details": "Read 03-kits/exam-kits/memory/tg-tet.json, notes 33 to 53 (the Paper I 'Mathematics: Content' and 'Mathematics: Pedagogy' lines; fields 'en' and 'te'). You are a Telangana D.El.Ed maths lecturer reading it cold. Before writing a row, quote the exact words you think are wrong and search the note for any term you call missing: only report what is really there or really absent. For each note with a wrong formula, number, name or date, a Telugu sentence that says something different from the English, or a Telugu term a TS SCERT Telugu-medium student would not know, write one row: | topic (first 60 characters) | wrong words, quoted | problem | correct version and its textbook source |. Number the rows 1 to N. Skip fine notes. End with 'Notes checked: N'. Do not add new content.",
+  "output": "00-hq/knowledge/K333.md",
+  "updated": "2026-12-10T04:17:39Z",
+  "tries": 3,
+  "vigil_notes": "FIX: incomplete, 0 of 10 required items. Write all 10, numbered 1 to 10."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "context_chars": 60000,
+  "status": "done",
+  "created": "2026-12-10T06:00:00Z",
+  "updated": "2026-12-10T09:30:00Z",
+  "tries": 0,
+  "id": "K334",
+  "title": "A418 goldfish review: TG TET memory notes for the 21 Paper I Environmental Studies content + pedagogy lines",
+  "min_items": 10,
+  "read": [
+   "03-kits/exam-kits/exams/tg-tet.json",
+   "03-kits/exam-kits/memory/tg-tet.json"
+  ],
+  "output": "00-hq/knowledge/K334.md",
+  "details": "Read 03-kits/exam-kits/memory/tg-tet.json, notes 54 to 74 (the Paper I 'Environmental Studies: Content' and 'Environmental Studies: Pedagogy' lines; fields 'en' and 'te'). You are a Telangana D.El.Ed EVS lecturer reading it cold. Before writing a row, quote the exact words you think are wrong and search the note for any term you call missing: only report what is really there or really absent. For each note with a wrong fact, number, name or date, a Telugu sentence that says something different from the English, or a Telugu term a TS SCERT Telugu-medium student would not know, write one row: | topic (first 60 characters) | wrong words, quoted | problem | correct version and its textbook source |. Number the rows 1 to N (at least 10 rows; if fewer notes have problems, add rows for the notes you checked and found fine, marked 'fine'). End with 'Notes checked: N'. Do not add new content."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "context_chars": 60000,
+  "status": "rejected",
+  "created": "2026-12-10T06:00:00Z",
+  "updated": "2026-12-10T06:50:00Z",
+  "tries": 0,
+  "id": "K335",
+  "title": "A418 goldfish review: TG TET memory notes for the 11 Paper I Telugu content + pedagogy lines",
+  "min_items": 10,
+  "read": [
+   "03-kits/exam-kits/exams/tg-tet.json",
+   "03-kits/exam-kits/memory/tg-tet.json"
+  ],
+  "output": "00-hq/knowledge/K335.md",
+  "details": "Open 03-kits/exam-kits/memory/tg-tet.json and read notes 75 to 85 (the Paper I 'Language I (Telugu): Content' and 'Language I (Telugu): Pedagogy' lines; fields 'en' and 'te'). You are a Telangana D.El.Ed Telugu lecturer reading it cold. A row may say 'fine' only if you quote one exact phrase from that note's 'te' field to prove you read it. Otherwise quote the exact wrong words, say what is wrong, and give the correct version with its TS SCERT textbook or D.El.Ed source. Check especially: sandhi examples, 8 vibhaktulu, Utpalamala/Champakamala letters and yati, poet-work pairs, Telugu spelling. Write 'unsure' instead of guessing. Table: | n | topic (first 60 characters) | quoted words from te | problem | correct version and source |."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "context_chars": 60000,
+  "status": "done",
+  "created": "2026-12-10T08:30:00Z",
+  "updated": "2026-12-10T06:50:00Z",
+  "tries": 0,
+  "id": "K336",
+  "min_items": 26,
+  "read": [
+   "03-kits/exam-kits/exams/tg-tet.json",
+   "03-kits/exam-kits/memory/tg-tet.json"
+  ],
+  "output": "00-hq/knowledge/K336.md",
+  "title": "A418 prep: memory note drafts (EN + Telugu) for the 26 TG TET Paper I 'Language II (English): Content' (16) and 'Language II (English): Pedagogy' (10) lines",
+  "details": "Read 03-kits/exam-kits/exams/tg-tet.json, Paper I sections 'Language II (English): Content' (16) and 'Language II (English): Pedagogy' (10). Number the rows 1 to 26 and copy each line word for word into the first column. For each line write one memory note a teacher candidate can revise in 30 seconds, in the style of memory/tg-tet.json: English 150-350 characters with a concrete fact, number, example or named method, and Telugu 150-350 characters with the same content and the same digits (TS SCERT Telugu-medium terms). Only standard school textbook and D.El.Ed/B.Ed facts; write 'unsure' instead of guessing a name, year or number. Table: | n | line | English note | Telugu note |."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "context_chars": 40000,
+  "status": "done",
+  "created": "2026-12-10T08:30:00Z",
+  "updated": "2026-12-10T13:45:00Z",
+  "tries": 0,
+  "id": "K337",
+  "min_items": 25,
+  "read": [
+   "03-kits/exam-kits/memory/tg-tet.json#L629-L755"
+  ],
+  "output": "00-hq/knowledge/K337.md",
+  "title": "A418 goldfish review: TG TET memory notes for the 25 Paper II Science content lines",
+  "details": "The text you get is a slice of 03-kits/exam-kits/memory/tg-tet.json holding 25 notes (fields 'topic', 'en', 'te') for the TG TET Paper II 'Science: Content' lines. You are a B.Ed physical-science and biology methods lecturer reading it cold. A row may say 'fine' only if you quote one exact phrase from that note's 'en' field. Otherwise quote the exact wrong words, say what is wrong, and give the correct version with a Class VI-X NCERT or Telangana SCERT textbook chapter. Recompute every worked example (2 m/s^2 for 5 s, 2 x 9.8 x 10, 2 Ω + 3 Ω, 6 Ω and 3 Ω in parallel, 4 g + 32 g, (7 + 39)/2, 340 x 0.1 / 2, 37 °C in °F) and check every date and number, and that each 'te' says the same as its 'en' in standard Telangana textbook Telugu terms. Write 'unsure' instead of guessing. Table: | n | topic (first 60 characters) | quoted words | problem | correct version and source |."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "context_chars": 40000,
+  "status": "done",
+  "created": "2026-12-10T09:30:00Z",
+  "updated": "2026-12-10T13:45:00Z",
+  "tries": 0,
+  "id": "K338",
+  "min_items": 10,
+  "read": [
+   "03-kits/exam-kits/memory/tg-tet.json#L564-L629"
+  ],
+  "output": "00-hq/knowledge/K338.md",
+  "title": "A418 goldfish review: TG TET memory notes for the 13 Paper II Mathematics content + pedagogy lines",
+  "details": "The text you get is a slice of 03-kits/exam-kits/memory/tg-tet.json holding 13 notes (fields 'topic', 'en', 'te') for the TG TET Paper II Mathematics lines. You are a B.Ed mathematics methods lecturer reading it cold. A row may say 'fine' only if you quote one exact phrase from that note's 'en' field. Otherwise quote the exact wrong words, say what is wrong, and give the correct version with a Class VI-X NCERT or Telangana SCERT textbook chapter. Recompute every worked example (₹1000 at 10%, 72 km/h, Heron 3-4-5, r = 7, 455 = 42 x 10 + 35, 20 + 15 - 5) and check every formula, and that each 'te' says the same as its 'en' in standard Telangana textbook Telugu terms. Write 'unsure' instead of guessing. Table: | n | topic (first 60 characters) | quoted words | problem | correct version and source |."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "context_chars": 40000,
+  "status": "rejected",
+  "created": "2026-12-10T06:50:00Z",
+  "updated": "2026-12-10T10:00:52Z",
+  "tries": 3,
+  "min_items": 10,
+  "id": "K339",
+  "title": "A418 goldfish review (retry with a line range): TG TET memory notes for the 11 Paper I Telugu lines",
+  "read": [
+   "03-kits/exam-kits/memory/tg-tet.json#L379-L433"
+  ],
+  "output": "00-hq/knowledge/K339.md",
+  "details": "The text you get is a slice of 03-kits/exam-kits/memory/tg-tet.json holding 11 notes (fields 'topic', 'en', 'te') for the TG TET Paper I 'Language I (Telugu)' lines. You are a Telangana D.El.Ed Telugu lecturer reading it cold. A row may say 'fine' only if you quote one exact phrase from that note's 'te' field. Otherwise quote the exact wrong words, say what is wrong, and give the correct version with its TS SCERT textbook or D.El.Ed source. Check sandhi examples, 8 vibhaktulu, Utpalamala/Champakamala letters and yati, poet-work pairs, Telugu spelling. Write 'unsure' instead of guessing. Table: | n | topic (first 60 characters) | quoted words from te | problem | correct version and source |.",
+  "vigil_notes": "FIX:\n*   Row 2: \"Viswambhara\" is verified in repo (L401); do not mark UNVERIFIED or flag as error.\n*   Row 3: \"Vidya-vidde\" is verified in repo (L425); do not mark UNVERIFIED or flag as sandhi error.\n*   Remove false claims of spelling/sandhi errors for rows 2 and 3."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "context_chars": 40000,
+  "status": "rejected",
+  "created": "2026-12-10T06:50:00Z",
+  "updated": "2026-12-10T10:02:16Z",
+  "tries": 3,
+  "min_items": 10,
+  "id": "K340",
+  "title": "A418 goldfish review: TG TET memory notes for the 26 Paper I English content + pedagogy lines",
+  "read": [
+   "03-kits/exam-kits/memory/tg-tet.json#L434-L564"
+  ],
+  "output": "00-hq/knowledge/K340.md",
+  "details": "The text you get is a slice of 03-kits/exam-kits/memory/tg-tet.json holding 26 notes (fields 'topic', 'en', 'te') for the TG TET Paper I 'Language II (English)' lines. You are a D.El.Ed English methods lecturer reading it cold. A row may say 'fine' only if you quote one exact phrase from that note's 'en' field. Otherwise quote the exact wrong words, say what is wrong, and give the correct version with a standard grammar or ELT source (Wren & Martin, NCERT, NCF 2005). Check grammar rules and examples, the 44 phonemes, method names and their authors, and that each 'te' says the same as its 'en'. Write 'unsure' instead of guessing. Table: | n | topic (first 60 characters) | quoted words | problem | correct version and source |.",
+  "vigil_notes": "FIX:\n- Reduce the table to a maximum of 5 items to follow the list length rule.\n- Remove the incorrect claim about Edward Anthony since it is verified in the repo files."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "id": "K341",
+  "status": "done",
+  "created": "2026-12-10T10:55:00Z",
+  "updated": "2026-12-10T17:30:00Z",
+  "tries": 0,
+  "min_items": 20,
+  "context_chars": 60000,
+  "read": [
+   "03-kits/exam-kits/exams/tg-tet.json"
+  ],
+  "output": "00-hq/knowledge/K341.md",
+  "title": "A418 prep: memory note drafts (EN + Telugu) for the TG TET Paper II 'Part IV option (b) Social Studies' content + pedagogy lines",
+  "details": "Read 03-kits/exam-kits/exams/tg-tet.json, Paper II sections whose names start with 'Part IV option (b) Social Studies'. Number the rows and copy each line word for word into the first column (do not invent lines; there are 60). For each line write one memory note in the style of memory/tg-tet.json: English 150-350 characters and Telugu 150-350 characters with the same content and the same digits; dates, Articles and numbers only from Telangana SCERT Class VI-X Social Studies books or NCERT. Write 'unsure' instead of guessing. Table: | n | line | English note | Telugu note |."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "id": "K342",
+  "status": "done",
+  "created": "2026-12-10T10:55:00Z",
+  "updated": "2026-12-10T18:49:06Z",
+  "tries": 1,
+  "min_items": 15,
+  "context_chars": 60000,
+  "read": [
+   "03-kits/exam-kits/exams/tg-tet.json",
+   "03-kits/exam-kits/memory/tg-tet.json#L1-L60"
+  ],
+  "output": "00-hq/knowledge/K342.md",
+  "title": "A418 prep: memory note drafts (EN + Telugu) for the TG TET Paper II Telugu and English lines that are not in Paper I",
+  "details": "Read 03-kits/exam-kits/exams/tg-tet.json. List the Paper II lines in sections 'Language I (Telugu)', 'Language II (English): Content' and 'Language II (English): Pedagogy' whose exact text does not appear in any Paper I section (about 28 lines). Copy each line word for word. For each write one memory note: English 150-350 characters and Telugu 150-350 characters with the same content and digits; Class VI-X grammar and B.Ed language methods facts only (Wren & Martin, NCERT, Telangana SCERT Telugu Vyakaranam). Write 'unsure' instead of guessing. Table: | n | section | line | English note | Telugu note |.",
+  "note": "Read 11 Dec by Build sprint: one-line generic notes (about 60 characters, under the 150 asked), no facts; not copied."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "context_chars": 40000,
+  "status": "review",
+  "created": "2026-12-10T12:40:00Z",
+  "updated": "2026-12-10T13:35:27Z",
+  "tries": 1,
+  "id": "K343",
+  "min_items": 9,
+  "read": [
+   "03-kits/exam-kits/memory/tg-tet.json#L754-L799"
+  ],
+  "output": "00-hq/knowledge/K343.md",
+  "title": "A418 goldfish review: TG TET memory notes for the 9 Paper II Science Pedagogy lines",
+  "details": "The text you get is a slice of 03-kits/exam-kits/memory/tg-tet.json holding 9 notes (fields 'topic', 'en', 'te') for the TG TET Paper II 'Science: Pedagogy' lines. You are a B.Ed science-methods lecturer reading it cold. A row may say 'fine' only if you quote, in the 'quoted words' column, one exact sentence (10+ words) copied from that note's 'en' field. Otherwise quote the exact wrong words, say what is wrong, and give the correct version with a D.El.Ed/B.Ed science-methods textbook or NCF 2005 / RTE 2009 source. Check every name and date (Schwab, Aryabhatiya 499 CE, Raman effect 28 February 1928 and Nobel 1930, Article 51A(h), Bloom 1956, Armstrong, Kilpatrick, Dewey, Edgar Dale, Yash Pal, NCF 2005's 6 validities for science, SCF-2011, the 4 Telangana FA tools) and recompute the item-analysis example ((20 + 10) / 50 and (20 - 10) / 25). Check that each 'te' says the same as its 'en' in standard Telangana Telugu-medium terms. Write 'unsure' instead of guessing. Table: | n | topic (first 60 characters) | quoted words | problem | correct version and source |."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "status": "done",
+  "created": "2026-12-10T17:30:00Z",
+  "updated": "2026-12-10T20:43:38Z",
+  "tries": 2,
+  "id": "K344",
+  "context_chars": 40000,
+  "min_items": 16,
+  "read": [
+   "03-kits/exam-kits/memory/tg-tet.json#L799-L879"
+  ],
+  "output": "00-hq/knowledge/K344.md",
+  "title": "A418 goldfish review: TG TET memory notes for the first 16 Paper II Social Studies Content lines",
+  "details": "The text you get is a slice of 03-kits/exam-kits/memory/tg-tet.json holding 16 notes (fields 'topic', 'en', 'te') for TG TET Paper II 'Social Studies: Content' lines on geography and economics. You are a B.Ed social-studies lecturer reading it cold. A row may say 'fine' only if you quote, in the 'quoted words' column, one exact sentence (10+ words) copied from that note's 'en' field. Otherwise quote the exact wrong words, say what is wrong, and give the correct version with an NCERT / TS SCERT Class VI-X textbook or government source. Check every number and date (1:50,000 = 500 m per cm, IST 82 degrees 30' E = GMT + 5 h 30 min, 6.5 C per 1,000 m, Nile 6,650 km, Census 2011 India 121 crore / 382 / 74.04% / 940, Telangana 1,12,077 sq km, holdings 1, 2, 10 ha, AMUL 1946, Industrial Policy Resolution 1956, TS-iPASS 2014, RBI 1 April 1935, 14 banks 1969, UPI 2016, VAT 1 April 2005, GST 1 July 2017, HDI 1990, MGNREGA 2005, 5,000/30,000/1,20,000 health-centre norms, PM-JAY 2018 Rs 5 lakh, WTO 1 January 1995, GATT 1947, Bretton Woods 1944, FCI 1965, NFSA 75%/50%/5 kg/35 kg, Brundtland 1987). Check that each 'te' says the same as its 'en' in standard Telangana Telugu-medium terms. Write 'unsure' instead of guessing. Table: | n | topic (first 60 characters) | quoted words | problem | correct version and source |.",
+  "claude_note": "Read by Claude 11 Dec 2026: all 16 fine, nothing to change."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "status": "done",
+  "created": "2026-12-10T17:30:00Z",
+  "updated": "2026-12-10T16:30:00Z",
+  "tries": 2,
+  "id": "K345",
+  "context_chars": 60000,
+  "min_items": 18,
+  "read": [
+   "03-kits/exam-kits/exams/tg-tet.json"
+  ],
+  "output": "00-hq/knowledge/K345.md",
+  "title": "A418 prep: memory note drafts (EN + Telugu) for TG TET Paper II Social Studies Content lines 17-34 ('Political systems and governance')",
+  "details": "Read 03-kits/exam-kits/exams/tg-tet.json, Paper II section 'Part IV option (b) Social Studies: Content'. Take only the 18 lines that start with 'Political systems and governance:' and copy each word for word (do not invent lines). For each write one memory note: English 200-380 characters and Telugu 150-380 characters with the same content and the same digits. Put in each note 3-5 exam facts a Class VI-X TS SCERT social studies textbook states (names, years, Articles, Acts), e.g. 73rd/74th Amendments 1992, Constitution adopted 26 November 1949, Telangana formed 2 June 2014. Write 'unsure' instead of guessing a date. Table: | n | line | English note | Telugu note | source for each date |.",
+  "vigil_notes": "FIX: incomplete, 17 of 18 required items. Write all 18, numbered 1 to 18.",
+  "note": "Superseded: lines 17-34 written and tested by the Build sprint on 10 Dec 2026 (notes 175-192); no draft needed."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "status": "done",
+  "created": "2026-12-10T16:30:00Z",
+  "updated": "2026-12-10T20:43:38Z",
+  "tries": 1,
+  "id": "K346",
+  "context_chars": 40000,
+  "min_items": 18,
+  "read": [
+   "03-kits/exam-kits/memory/tg-tet.json#L879-L969"
+  ],
+  "output": "00-hq/knowledge/K346.md",
+  "title": "A418 goldfish review: TG TET memory notes for Paper II Social Studies Content lines 17-34 (Political systems and governance)",
+  "details": "The text you get is a slice of 03-kits/exam-kits/memory/tg-tet.json holding 18 notes (fields 'topic', 'en', 'te') for TG TET Paper II 'Social Studies: Content' lines on history, civics and governance. You are a B.Ed social-studies lecturer reading it cold. A row may say 'fine' only if you quote, in the 'quoted words' column, one exact sentence (10+ words) copied from that note's 'en' field. Otherwise quote the exact wrong words, say what is wrong, and give the correct version with an NCERT / TS SCERT Class VI-X textbook or government source. Check every number and date (Balwant Rai Mehta 1957, 73rd Amendment 1992 in force 24 April 1993, PESA 1996, Mahajanapadas c. 600 BCE, Chandragupta c. 321 BCE, Kalinga c. 261 BCE, Saka era 78 CE, Gupta 320 CE, Ramappa UNESCO 2021, Tughlaqs 1323, Vijayanagara 1336, Krishnadevaraya 1509-1529, Tallikota 1565, Golconda 1518, Charminar 1591, Golconda taken 1687, Panipat 1526, Asaf Jah 1724, Plassey 1757, subsidiary alliance 1798, Permanent Settlement 1793, armed struggle 1946-1951, INC 1885, Muslim League 1906, Lahore 1940, Hyderabad State Congress 1938, Operation Polo 13-17 September 1948, Lok Sabha 543, Assembly 119, Council 40, Article 324, 61st Amendment 1988, WALTA 2002, 9 Dec 1946, 26 Nov 1949, 26 Jan 1950, 42nd Amendment 1976, Article 14, Gutenberg c. 1450, Luther 1517, Copernicus 1543, Newton 1687, 1688/1689/1776/1789/1861/1871, Myanmar 2015/2021, Gaddafi 1969-2011, Britain c. 1750, Watt 1769, Manifesto 1848, women's vote 1918/1928, Columbus 1492, Berlin 1884-85, WWI 1914-1918, Versailles 1919, League 1920, 1929, Mussolini 1922, Hitler 1933, WWII 1939-1945, 6 million, 1911, Long March 1934-35, PRC 1 October 1949, Dien Bien Phu 1954, Vietnam united 1976, Nigeria 1 October 1960, Biafra 1967-1970, UN 24 October 1945 51/193, NAM Belgrade 1961, Israel 1948, USSR 26 December 1991 15 countries, elections 1951-52, Andhra State 1953, SRA 1956, Panchsheel 1954, 1962, 1971, Emergency 25 June 1975 to March 1977, Mandal 1979 / 27% / 1990, 1991, Gentlemen's Agreement 20 February 1956, AP 1 November 1956, 1969, TRS 27 April 2001, KCR fast 29 November 2009, Sakala Janula Samme 2011, Telangana 2 June 2014 29th state, Bhopal 1984, DM Act 2005, 112, licence 18 / 16 for gearless up to 50 cc, MV Act 1988). Check that each 'te' says the same as its 'en' in standard Telangana Telugu-medium terms. Write 'unsure' instead of guessing. Table: | n | topic (first 60 characters) | quoted words | problem | correct version and source |.",
+  "claude_note": "Read by Claude 11 Dec 2026: all 18 fine, nothing to change."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "status": "done",
+  "created": "2026-12-10T16:30:00Z",
+  "updated": "2026-12-10T18:49:06Z",
+  "tries": 2,
+  "id": "K347",
+  "context_chars": 60000,
+  "min_items": 16,
+  "read": [
+   "03-kits/exam-kits/exams/tg-tet.json"
+  ],
+  "output": "00-hq/knowledge/K347.md",
+  "title": "A418 prep: memory note drafts (EN + Telugu) for TG TET Paper II Social Studies Content lines 35-50",
+  "details": "Read 03-kits/exam-kits/exams/tg-tet.json, Paper II section 'Part IV option (b) Social Studies: Content'. Take only the last 16 lines (lines 35-50: those that start with 'Social organization and inequities:', 'Religion and society:' or 'Culture and communication:') and copy each word for word (do not invent lines). For each write one memory note: English 200-380 characters and Telugu 150-380 characters with the same content and the same digits. Put in each note 3-5 exam facts a Class VI-X TS SCERT social studies textbook states (names, years, Articles, Acts), e.g. Article 17 (untouchability), SC/ST (Prevention of Atrocities) Act 1989, Bhakti and Sufi saints, Telangana festivals Bathukamma and Bonalu. Write 'unsure' instead of guessing a date. Table: | n | line | English note | Telugu note | source for each date |.",
+  "vigil_notes": "FIX:\n- The draft contains 16 rows, but the rule requires lists of 5 at most.\n- Row 5 has Hindi text in the Telugu note column (wrong language).\n- Multiple rows lack proper UNVERIFIED markings for facts not explicitly found in the repo files.\n- The prompt asked for memory note drafts for lines 35-50, but the topic numbering or content doesn't align with the exact provided syllabus lines.",
+  "note": "Superseded 11 Dec: Claude wrote notes 35-50 itself (draft never arrived, Vigil failed)."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "status": "done",
+  "created": "2026-12-10T18:49:06Z",
+  "updated": "2026-12-10T20:43:38Z",
+  "tries": 1,
+  "id": "K348",
+  "context_chars": 40000,
+  "min_items": 16,
+  "read": [
+   "03-kits/exam-kits/memory/tg-tet.json#L968-L1049"
+  ],
+  "output": "00-hq/knowledge/K348.md",
+  "title": "A418 goldfish review: TG TET memory notes for Paper II Social Studies Content lines 35-50 (society, religion, culture)",
+  "details": "The text you get is a slice of 03-kits/exam-kits/memory/tg-tet.json holding 16 notes (fields 'topic', 'en', 'te') for TG TET Paper II 'Social Studies: Content' lines on social inequities, religion and culture. You are a B.Ed social-studies lecturer reading it cold. A row may say 'fine' only if you quote, in the 'quoted words' column, one exact sentence (10+ words) copied from that note's 'en' field. Otherwise quote the exact wrong words, say what is wrong, and give the correct version with an NCERT / TS SCERT Class VI-X textbook or government source. Check every number and date (Census 2011 sex ratio 943, child 918, Telangana 988; maternity leave 26 weeks 2017; Satyashodhak 1873, SNDP 1903, Self-Respect 1925, Mahad 1927, PCR Act 1955, Atrocities Act 1989; Hyderabad jagirs 1949, 1st Amendment 1951, AP ceiling 1973, Bhoodan 18 April 1951 100 acres; Tendulkar 21.9% 2011-12, NFSA 75/50% 5 kg, AAY 35 kg, PUCL 2001; UDHR 10 December 1948, RTI 30 days / 48 hours, 86th Amendment 2002, LSA Act 1987; Rosa Parks 1 December 1955, 28 August 1963, Greenpeace 1971, Bhopal 2-3 December 1984, Sakharov 1975; Alvars 12, Nayanars 63; Bonalu state festival 2014; Asiatic Society 1784, Brahmo 1828, Sati 1829, Singh Sabha 1873, Arya Samaj 1875, Andhra Jana Sangham 1921, Andhra Mahasabha 1930; Bommai 1994; ASI 1861, Ramappa UNESCO 25 July 2021; Prinsep 1837, 547 Jatakas; Ajanta 30 caves; Thousand Pillar 1163, Qutb Minar 1199, Hampi UNESCO 1986; Phalke 1913, Alam Ara 1931, Bhakta Prahlada 1931, Golconda Patrika 1926; hockey 8 golds, first Asian Games 1951). Also say if a Telugu note does not say the same as its English note. Do not invent lines. Columns: n | topic (first 6 words) | verdict (fine / wrong) | quoted words | correction + source.",
+  "claude_note": "Read by Claude 11 Dec 2026: only 9 of 16 rows (all fine); notes 10-16 re-queued as K351."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "status": "done",
+  "created": "2026-12-10T18:49:06Z",
+  "updated": "2026-12-10T20:43:38Z",
+  "tries": 1,
+  "id": "K349",
+  "context_chars": 60000,
+  "min_items": 10,
+  "read": [
+   "03-kits/exam-kits/exams/tg-tet.json"
+  ],
+  "output": "00-hq/knowledge/K349.md",
+  "title": "A418 prep: memory note drafts (EN + Telugu) for the 10 TG TET Paper II 'Social Studies: Pedagogy' lines",
+  "details": "Read 03-kits/exam-kits/exams/tg-tet.json, Paper II section 'Part IV option (b) Social Studies: Pedagogy'. Copy each of its 10 lines word for word (do not invent lines; if a line is the same as a Paper I line, say so). For each write one memory note: English 200-380 characters and Telugu 150-380 characters in Telugu script only (no Hindi), same content and the same digits in both. Use standard D.El.Ed / B.Ed social studies methods facts (NCF 2005, TS SCERT academic standards, methods such as project, source, field trip, story-telling; CCE under RTE 2009 Section 29) and mark any fact you are not sure of with UNVERIFIED. Columns: n | line (word for word) | English note | Telugu note | source.",
+  "claude_note": "Read by Claude 11 Dec 2026: did not copy the real syllabus lines, no facts; not used. Notes written by Claude instead."
+ },
+ {
+  "id": "R-b3-tip-20261211",
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "title": "Daily study tip post for exam-kit students (English + Telugu)",
+  "details": "One short, friendly 'how to remember' tip (spaced recall, active recall, chunking etc.) for an AP/TS state, bank or central govt exam, in English and Telugu script. Do NOT name Japanese/Chinese methods or use their words. No syllabus facts unless they are in the repo files.",
+  "read": [
+   "03-kits/README.md",
+   "03-kits/PLAN.md"
+  ],
+  "status": "review",
+  "created": "2026-12-11T00:00:00Z",
+  "recurring": "tip",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-10T19:41:31Z",
+  "output": "00-hq/knowledge/R-b3-tip-20261211.md"
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "status": "review",
+  "created": "2026-12-10T20:43:38Z",
+  "updated": "2026-12-10T20:45:53Z",
+  "tries": 1,
+  "id": "K350",
+  "context_chars": 30000,
+  "min_items": 10,
+  "read": [
+   "03-kits/exam-kits/memory/tg-tet.json#L1049-L1100"
+  ],
+  "output": "00-hq/knowledge/K350.md",
+  "title": "A418 goldfish review: TG TET memory notes for the 10 Paper II 'Social Studies: Pedagogy' lines",
+  "details": "The text you get is a slice of 03-kits/exam-kits/memory/tg-tet.json holding notes (fields 'topic', 'en', 'te'). You are a B.Ed social-studies lecturer reading it cold. A row may say 'fine' only if you quote, in the 'quoted words' column, one exact sentence (10+ words) copied from that note's 'en' field. Otherwise quote the exact wrong words, say what is wrong, and give the correct version with an NCERT / TS SCERT textbook, B.Ed methods book or government source. Also say if a Telugu note does not say the same as its English note. Do not invent lines. Columns: n | topic (first 6 words) | verdict (fine / wrong) | quoted words | correction + source. Check every date: NEA committee 1916, Wealth of Nations 1776, Sen Nobel 1998, Bloom 1956 / revised 2001, TS 6 Academic Standards, NCF-2005 chaired by Yash Pal, RTE in force 1 April 2010, SCF-2011, Dale 1946, Brundtland 1987, Rio 1992, Five-Year Plans 1951, NITI Aayog 1 January 2015, HDI 1990, jigsaw 1971, 5E Bybee 1987, Dewey How We Think 1910, Novak 1972, Carr 1961, Gettysburg 1863, 26 November 1949 / 26 January 1950, 61st Amendment 1988, Salar Jung Museum 1951, RTE Section 29, RPwD Act 2016."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "status": "review",
+  "created": "2026-12-10T20:43:38Z",
+  "updated": "2026-12-10T20:46:45Z",
+  "tries": 1,
+  "id": "K351",
+  "context_chars": 25000,
+  "min_items": 7,
+  "read": [
+   "03-kits/exam-kits/memory/tg-tet.json#L1014-L1049"
+  ],
+  "output": "00-hq/knowledge/K351.md",
+  "title": "A418 goldfish review (rest of K348): TG TET notes for Social Studies Content lines 44-50 (secularism, culture, sports)",
+  "details": "The text you get is a slice of 03-kits/exam-kits/memory/tg-tet.json holding notes (fields 'topic', 'en', 'te'). You are a B.Ed social-studies lecturer reading it cold. A row may say 'fine' only if you quote, in the 'quoted words' column, one exact sentence (10+ words) copied from that note's 'en' field. Otherwise quote the exact wrong words, say what is wrong, and give the correct version with an NCERT / TS SCERT textbook, B.Ed methods book or government source. Also say if a Telugu note does not say the same as its English note. Do not invent lines. Columns: n | topic (first 6 words) | verdict (fine / wrong) | quoted words | correction + source. Check every date: 42nd Amendment 1976, Bommai 1994, ASI 1861, AMASR 1958, Ramappa 1213 / UNESCO 25 July 2021, Prinsep 1837, 547 Jatakas, bricks 1:2:4, Ajanta 30 caves, Thousand Pillar 1163, Qutb Minar 1199, Hampi UNESCO 1986, Phalke 1913, Alam Ara 1931, Golconda Patrika 1926, hockey 8 golds 1928-1980, 29 August, IPL 2008, Asian Games 1951."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "status": "review",
+  "created": "2026-12-10T20:43:38Z",
+  "updated": "2026-12-10T20:51:28Z",
+  "tries": 0,
+  "id": "K352",
+  "context_chars": 60000,
+  "min_items": 6,
+  "read": [
+   "03-kits/exam-kits/exams/tg-tet.json"
+  ],
+  "output": "00-hq/knowledge/K352.md",
+  "title": "A418 prep: memory note drafts (EN + Telugu) for the 6 TG TET Paper II 'Child Development and Pedagogy' lines that are not in Paper I",
+  "details": "Read 03-kits/exam-kits/exams/tg-tet.json. In papers[1] (Paper II) section 'Child Development and Pedagogy', find the lines whose text is NOT word for word in papers[0] (Paper I) 'Child Development and Pedagogy'. Copy each such line word for word (do not invent or reword lines). For each write one memory note: English 200-380 characters and Telugu 150-380 characters (Telugu script only, no Hindi) with the same content and the same digits, holding 3-5 facts a D.El.Ed / B.Ed psychology book states (names, years, stages). Write 'unsure' instead of guessing a date. Table: | n | line | English note | Telugu note | source for each date |."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "status": "review",
+  "created": "2026-12-10T20:43:38Z",
+  "updated": "2026-12-10T20:52:32Z",
+  "tries": 0,
+  "id": "K353",
+  "context_chars": 60000,
+  "min_items": 7,
+  "read": [
+   "03-kits/exam-kits/exams/tg-tet.json"
+  ],
+  "output": "00-hq/knowledge/K353.md",
+  "title": "A418 prep: memory note drafts (EN + Telugu) for the 7 TG TET Paper II 'Language I (Telugu)' lines that are not in Paper I",
+  "details": "Read 03-kits/exam-kits/exams/tg-tet.json. In papers[1] (Paper II) section 'Language I (Telugu)', find the lines whose text is NOT word for word in papers[0] (Paper I) 'Language I (Telugu)'. Copy each such line word for word (do not invent or reword lines). For each write one memory note: English 200-380 characters and Telugu 150-380 characters (Telugu script only, no Hindi) with the same content and the same digits, holding 3-5 facts a Telangana Telugu textbook or Telugu-methods (D.El.Ed / B.Ed) book states. Write 'unsure' instead of guessing. Table: | n | line | English note | Telugu note | source for each fact |."
  }
 ]

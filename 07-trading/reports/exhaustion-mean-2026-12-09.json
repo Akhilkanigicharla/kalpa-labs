@@ -1,0 +1,23 @@
+{
+ "605 Exhaustion Mean Theory 5m": {
+  "trades": 2229,
+  "per_week": 2.4,
+  "win": 0.738,
+  "r": -0.077,
+  "r_h1": -0.081,
+  "r_h2": -0.075,
+  "r_recent": -0.04,
+  "usd": -524.0,
+  "buys": [
+   1127,
+   -0.088
+  ],
+  "sells": [
+   1102,
+   -0.065
+  ],
+  "r_stress": -0.156,
+  "passed": false,
+  "signals": 5423
+ }
+}

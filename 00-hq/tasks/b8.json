@@ -88,12 +88,48 @@
    "00-hq/audit/README.md"
   ],
   "context_chars": 12000,
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-08T08:55:00Z",
   "output": "00-hq/knowledge/K289.md",
   "min_items": 6,
-  "updated": "2026-12-08T12:45:08Z",
-  "tries": 2,
+  "updated": "2026-12-08T13:25:09Z",
+  "tries": 3,
   "vigil_notes": "FIX: incomplete, 0 of 6 required items. Write all 6, numbered 1 to 6."
+ },
+ {
+  "id": "R-b8-idea-20261209",
+  "world": "b8",
+  "priority": "P2",
+  "owner": "Scout",
+  "title": "Micro-apps: score 3 one-problem app ideas from our notes",
+  "details": "Pick 3 ideas from the repo notes and score each 1-5 on: clear problem, buyer in India, 1-week build, free to run. Table only; Akhil picks.",
+  "read": [
+   "08-microapps/README.md"
+  ],
+  "status": "review",
+  "created": "2026-12-09T00:00:00Z",
+  "recurring": "idea",
+  "playbook": "product-trend-researcher",
+  "updated": "2026-12-08T20:55:43Z",
+  "tries": 1,
+  "output": "00-hq/knowledge/R-b8-idea-20261209.md"
+ },
+ {
+  "id": "R-b8-outreach-20261211",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Doot",
+  "title": "Outreach drafts for Kalpa QR (first-10-customers plan)",
+  "details": "Follow the first-10 plan for b8 in the go-to-market sheet. Write two helpful answers for people whose printed QR code stopped working: explain static vs dynamic first, then mention Kalpa QR once with 'I made this, free, nothing stored'. Legal in India: no cold calls or SMS (TRAI), WhatsApp only to people who opted in, no scraping of Google Maps, Justdial or Instagram, disclose that Kalpa Labs made the product. Use no personal names or numbers; leave [name] placeholders. Under 80 words per message. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
+  "read": [
+   "00-hq/marketing/gtm/README.md",
+   "08-microapps/README.md"
+  ],
+  "status": "review",
+  "created": "2026-12-11T00:00:00Z",
+  "recurring": "outreach",
+  "playbook": "sales-offer-lead-gen-strategist",
+  "updated": "2026-12-10T20:38:19Z",
+  "output": "00-hq/knowledge/R-b8-outreach-20261211.md"
  }
 ]

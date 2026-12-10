@@ -1,0 +1,34 @@
+{
+ "tone_days": 3573,
+ "tone_from": "2017-01-01",
+ "tone_to": "2026-12-10",
+ "trades_scored": 4603,
+ "all_r": {
+  "n": 4603,
+  "total_r": 292.7,
+  "avg_r": 0.0636
+ },
+ "auc_without": 0.5629,
+ "auc_with": 0.5732,
+ "gain": 0.0103,
+ "controls": [
+  0.5531,
+  0.5635,
+  0.5607,
+  0.5521,
+  0.5599
+ ],
+ "m1_pass": false,
+ "gate_23": {
+  "n": 2251,
+  "total_r": 473.3,
+  "avg_r": 0.2103
+ },
+ "gate_26": {
+  "n": 1911,
+  "total_r": 187.7,
+  "avg_r": 0.0982
+ },
+ "m2_pass": false,
+ "verdict": "no proven gain; in the demo bot by CEO decision"
+}

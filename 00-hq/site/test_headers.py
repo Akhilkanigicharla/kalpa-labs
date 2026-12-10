@@ -26,7 +26,7 @@ NETLIFY = {
 }
 HEADERS_FILES = {"Calculators (b5)": ("05-deals/site/public/_headers", "05-deals/site/dist", False)}
 BOTBHAI_FRAMED = {"/", "/index.html"}                      # chat page opened by widget.js on client sites
-BOTBHAI_OWNER = ["inbox", "dashboard", "billing"]   # owner screens: never framed
+BOTBHAI_OWNER = ["inbox", "dashboard", "billing", "admin", "onboard"]   # owner screens: never framed
 
 
 def netlify_rules(path):

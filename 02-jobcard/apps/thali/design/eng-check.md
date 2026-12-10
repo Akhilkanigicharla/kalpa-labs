@@ -40,7 +40,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py thali --md`; the rest a
 | 3 | Environment Variables | done: OPENROUTER_API_KEY, AI_MODELS, ALLOWED_ORIGINS only in Netlify env (Akhil sets them); none in code |
 | 4 | Secrets Management | auto: PASS |
 | 5 | Authentication | auto: PASS |
-| 6 | Authorization | not relevant: no accounts; Pro on a free trial is checked on the device only until payments (A451) |
+| 6 | Authorization | not relevant: no accounts; Pro on a free trial is checked on the device only until payments (A479) |
 | 7 | Input Validation | done: every form validated (validateProfile, makeEntry), imported backups sanitized, server validates body/text/image (validateBody); hostile-input tests |
 | 8 | HTTP Status Codes | done: /api/parse returns 400/403/405/413/415/429/503 with a JSON error; static 404.html |
 | 9 | Error Handling | done: storage, AI, speech and photo failures caught with plain-words toasts; AI failure returns an empty list and the app falls back to the food list |
@@ -106,7 +106,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py thali --md`; the rest a
 | 69 | Concurrency | done: one user per device; no shared state |
 | 70 | Async / Await | done: every await wrapped (askAi, photo shrink, import) |
 | 71 | Memory Leaks | done: object URLs revoked after photo/backup; debounce timers cleared |
-| 72 | Cost Monitoring | done: free tiers; AI cost cap = OpenRouter free tier (20/min, 50/day; 1,000/day after a one-time $10 top-up, Akhil's call) → A450 |
+| 72 | Cost Monitoring | done: free tiers; AI cost cap = OpenRouter free tier (20/min, 50/day; 1,000/day after a one-time $10 top-up, Akhil's call) → A478 |
 | 73 | Disaster Recovery | done: redeploy from git; no server state |
 | 74 | Data Privacy (GDPR) | done: diary only on the phone; meal text/photo sent only on an AI tap and not stored; privacy note in Settings; 'Delete all my data' (DPDP) |
 | 75 | Accessibility | missing: axe pass before go → A334 (tap sweep and labels done) |

@@ -372,5 +372,42 @@
   "updated": "2026-12-08T08:51:21Z",
   "tries": 3,
   "vigil_notes": "FIX:\n*   Remove duplicate title line at the top.\n*   Item 1: The repo states data is \"inside the page (no network wait)\"; remove references to \"Network error\" and \"server\" as they contradict the verified architecture.\n*   Item 2: The repo states data is \"inside the page (no network wait)\"; remove references to \"live API data\" and \"API returns\" as they contradict the verified architecture.\n*   Item 3: The repo does not mention an i18n bundle or language selector; mark the implementation details (i18n files, selector logic) as UNVERIFIED or remove specific file paths not in the repo.\n*   Item 3: The rule requires the chatbot to speak 5 languages, but the draft proposes a UI toggle for the entire app; clarify if this is a new feature or existing, as the repo does not verify a UI language toggle."
+ },
+ {
+  "priority": "P2",
+  "status": "done",
+  "created": "2026-12-09T09:30:00Z",
+  "context_chars": 12000,
+  "id": "K321",
+  "world": "b6",
+  "owner": "Ledger",
+  "title": "A458 draft: corrected Razorpay + Portkey lines for 06-finops/PLAN.md",
+  "details": "For roadmap A458 (audit 2026-12-09). Quote the current text of 06-finops/PLAN.md lines that say 'Razorpay 2.15% + GST' and 'Portkey (Bengaluru) Production $49/mo', and draft replacement lines: Razorpay standard fee 2% + 18% GST (about Rs 118 on Rs 4,999; source razorpay.com/pricing, checked 9 Dec 2026 by the audit), and Portkey acquired by Palo Alto Networks (closed 29 May 2026, public $49 plan no longer shown). Show the arithmetic. Mark anything you cannot confirm from the given files as 'unverified'. Output: a table of line, old text, new text.",
+  "read": [
+   "06-finops/PLAN.md",
+   "00-hq/audit/2026-12-09-1250.md"
+  ],
+  "output": "00-hq/knowledge/K321.md",
+  "updated": "2026-12-09T08:46:38Z",
+  "tries": 1
+ },
+ {
+  "id": "R-b6-insight-20261211",
+  "world": "b6",
+  "priority": "P2",
+  "owner": "Ledger",
+  "title": "AI FinOps + guardrails: one LinkedIn-style insight post from our consulting plan",
+  "details": "One 120-word post for small Indian businesses on cutting AI cost or adding guardrails, using only points in the plan. Consultant tone (Akhil is the consultant). No client names, no invented numbers.",
+  "read": [
+   "06-finops/README.md",
+   "06-finops/research/a150-consulting-plan.md"
+  ],
+  "status": "review",
+  "created": "2026-12-11T00:00:00Z",
+  "recurring": "insight",
+  "playbook": "research-synthesist",
+  "updated": "2026-12-10T18:52:35Z",
+  "tries": 1,
+  "output": "00-hq/knowledge/R-b6-insight-20261211.md"
  }
 ]

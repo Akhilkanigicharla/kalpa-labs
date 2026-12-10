@@ -1,0 +1,23 @@
+{
+  "id": "/dashboard.html",
+  "name": "BotBhai – మీ సెలూన్",
+  "short_name": "BotBhai",
+  "description": "మీ బుకింగ్‌లు, చాట్‌లు, రోజు లెక్క ఒకే చోట. Your bookings, chats and daily summary in one place.",
+  "start_url": "/dashboard.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F2EEE3",
+  "theme_color": "#1D3A25",
+  "lang": "te-IN",
+  "dir": "ltr",
+  "icons": [
+    { "src": "icons/inbox-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/inbox-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/inbox-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Inbox · చాట్‌లు", "short_name": "Inbox", "url": "/inbox.html", "icons": [{ "src": "icons/inbox-192.png", "sizes": "192x192" }] },
+    { "name": "Today · ఈరోజు", "short_name": "Today", "url": "/dashboard.html", "icons": [{ "src": "icons/inbox-192.png", "sizes": "192x192" }] }
+  ]
+}

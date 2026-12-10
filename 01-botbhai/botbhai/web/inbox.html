@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <title>BotBhai Inbox</title>
-<link rel="manifest" href="inbox.webmanifest">
+<link rel="manifest" href="owner.webmanifest">
 <meta name="theme-color" content="#1D3A25">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="Inbox">
+<meta name="apple-mobile-web-app-title" content="BotBhai">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <style>
 /* Shared inbox, phase 1 (A04). Phone first: list → chat. Two columns from 900 px.
@@ -146,6 +146,7 @@ details.more summary{cursor:pointer;min-height:44px;display:flex;align-items:cen
 .rise{animation:rise .3s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){.rise{animation:none}}
 footer{color:var(--muted);font-size:12.5px;text-align:center}
+footer a.legal{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:var(--accent)}
 #key[aria-invalid=true]{border-color:var(--warn);box-shadow:0 0 0 2px var(--warn)}
 .skeleton{height:14px;border-radius:6px;background:linear-gradient(90deg,var(--soft),var(--rule),var(--soft));background-size:200% 100%;animation:sk 1.2s infinite linear;margin:12px 0}
 @keyframes sk{to{background-position:-200% 0}}
@@ -159,40 +160,41 @@ footer{color:var(--muted);font-size:12.5px;text-align:center}
       <h1 id="biz">Inbox</h1>
       <div class="counts" id="counts" aria-live="polite"></div>
     </div>
-    <p class="eyebrow">BotBhai · Shared inbox</p>
-    <small id="sub">Chats the bot passed to you, in one place. Reply as the salon; hand back to the bot when done.</small>
+    <p class="eyebrow" data-te="BotBhai · చాట్‌లు">BotBhai · Shared inbox</p>
+    <small id="sub" data-te="బాట్ మీకు పంపిన చాట్‌లు అన్నీ ఒకే చోట. సెలూన్ తరఫున జవాబు ఇవ్వండి; అయిపోయాక బాట్‌కి తిరిగి ఇవ్వండి.">Chats the bot passed to you, in one place. Reply as the salon; hand back to the bot when done.</small>
   </header>
 
   <section class="card signin" id="signin" hidden aria-labelledby="signin-h">
-    <h2 id="signin-h">Open your inbox</h2>
-    <p>Paste the dashboard key from your BotBhai setup message. It stays on this phone only.</p>
+    <h2 id="signin-h" data-te="మీ చాట్‌లు తెరవండి">Open your inbox</h2>
+    <p data-te="BotBhai సెటప్ మెసేజ్‌లో వచ్చిన డాష్‌బోర్డ్ కీని ఇక్కడ పేస్ట్ చేయండి. అది ఈ ఫోన్‌లోనే ఉంటుంది.">Paste the dashboard key from your BotBhai setup message. It stays on this phone only.</p>
     <form id="signin-form" class="inline">
       <label class="sr" for="key">Dashboard key</label>
       <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="36-character key" required>
-      <button class="btn" type="submit">Open</button>
+      <button class="btn" type="submit" data-te="తెరవండి">Open</button>
     </form>
     <p id="signin-err" role="alert"></p>
-    <p><a href="?demo=1">See a demo with sample chats</a></p>
+    <p><a data-te="నమూనా చాట్‌లతో డెమో చూడండి" href="?demo=1">See a demo with sample chats</a></p>
   </section>
 
   <main class="split" id="split" hidden>
     <section class="card list" aria-label="Conversations">
       <div class="chips" role="group" aria-label="Filter">
-        <button class="chip" data-f="human" aria-pressed="true">Needs you</button>
-        <button class="chip" data-f="bot" aria-pressed="false">Bot</button>
-        <button class="chip" data-f="resolved" aria-pressed="false">Done</button>
-        <button class="chip" data-f="all" aria-pressed="false">All</button>
+        <button class="chip" data-f="human" aria-pressed="true" data-te="మీ కోసం">Needs you</button>
+        <button class="chip" data-f="bot" aria-pressed="false" data-te="బాట్">Bot</button>
+        <button class="chip" data-f="resolved" aria-pressed="false" data-te="అయిపోయినవి">Done</button>
+        <button class="chip" data-f="all" aria-pressed="false" data-te="అన్నీ">All</button>
       </div>
       <ul class="convos" id="convos" aria-busy="true"><li aria-hidden="true"><div class="skeleton"></div><div class="skeleton" style="width:70%"></div></li><li aria-hidden="true"><div class="skeleton"></div><div class="skeleton" style="width:55%"></div></li></ul>
     </section>
     <section class="card thread" id="thread" aria-label="Chat">
-      <div class="empty" id="pick">Pick a chat on the left.</div>
+      <div class="empty" id="pick" data-te="ఒక చాట్ ఎంచుకోండి.">Pick a chat on the left.</div>
     </section>
   </main>
-  <footer><span id="foot"></span></footer>
+  <footer><span id="foot"></span> <a class="legal" href="/legal/">Policies · <span lang="te">పాలసీలు</span></a></footer>
 </div>
 <p class="toast" id="toast" role="status" hidden></p>
 
+<script src="ownerapp.js"></script>
 <script src="inbox.js"></script>
 </body>
 </html>

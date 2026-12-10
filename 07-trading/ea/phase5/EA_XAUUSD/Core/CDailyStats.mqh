@@ -428,6 +428,7 @@ public:
          Logger.Critical("STATS", "INACTIVITY WARNING: no new trade opened for 25+ days - firm inactivity limits: The5%ers 30 days, E8 60 days",
             StringFormat("idle_days=%d last_open=%s", idle_days, TimeToString(ref, TIME_DATE|TIME_MINUTES)));
          Alert(EA_NAME, ": no new trade for ", idle_days, " days. Prop firms close idle accounts (The5%ers 30 days, E8 60 days).");
+         Notify(StringFormat("No new trade for %d days. E8 closes accounts with no closed trade in 60 days.", idle_days));
       }
    }
 

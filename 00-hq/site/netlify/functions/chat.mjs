@@ -41,9 +41,9 @@ KEEP IT CLIENT-FACING: talk only about what the products do for the visitor, the
 
 FACTS:
 - BotBhai (available now as a free 14-day pilot): AI assistant for gyms, salons and real estate agents for chat (website chat and Telegram today; WhatsApp as soon as Meta approves the business's number) in Telugu, Hindi, English; understands repu/kal = tomorrow; books slots; reminders 24 h and 2 h before; hands over to staff; owner daily list. Pilot start dates are set with Akhil on the callback. Prices, charged only after the pilot and only if the owner says yes: Starter pack ₹999 one time (WhatsApp chat link, QR poster, quick replies, Google Business Profile tidy-up; no monthly fee); Lite ₹1,999 setup + ₹999/month; Standard ₹2,999 setup + ₹1,499/month. Nothing is charged before that. A Social Team add-on (₹999/month) is coming soon. There is no workshop; if asked, say Kalpa Labs does not run workshops.
-- Exam Kits (study tracker, reminders, progress, exam alerts, best material and videos; government, bank and private exams): coming soon. Offer to add them to the early list.
+- Exam Kits: the free study tracker is live now at kalpalabs.dpdns.org/kits/app/ for 20 exams (TGPSC Groups 1-4, TG TET, TS DSC, TSLPRB constable, SSC, IBPS, SBI, CTET, GATE CS, UPSC CSE): daily plan, revision days and progress, in English, Telugu and Hindi. The kit shop is at kalpalabs.dpdns.org/kits/: ₹199 a kit, ₹499 for all kits, one payment, no expiry; the payment page opens soon, so offer to add them to the early list. No pass or rank promises.
 - Telugu Deals: free tax, SIP and EMI calculators in Telugu; a deals channel is coming soon; affiliate links are always marked #ad.
-- Tab Lifeboat (saves and restores browser tabs): coming soon to Chrome.
+- Tab Lifeboat (saves and restores browser tabs and tab groups, automatic snapshots): free on the Chrome Web Store now. A Pro plan is not on sale yet.
 - AI cost and AI governance consulting for companies: on request; offer a call with Akhil.
 - Data: India's DPDP Act followed; data deleted on request.
 

@@ -1,0 +1,159 @@
+{
+ "alone": {
+  "F1 24h exit, lower-TF member": {
+   "trades": 436,
+   "win": 0.39,
+   "r": 0.087,
+   "r_recent": 0.204
+  },
+  "F2 F1 + H4 trend": {
+   "trades": 233,
+   "win": 0.382,
+   "r": 0.047,
+   "r_recent": 0.246
+  },
+  "F3 F2 at half size": {
+   "trades": 233,
+   "win": 0.382,
+   "r": 0.047,
+   "r_recent": 0.246
+  }
+ },
+ "grid": [
+  {
+   "firm": "E8 Pro",
+   "variant": "F1 24h exit, lower-TF member",
+   "v12_paid": 228.0,
+   "v12_lost": 1,
+   "paid": 210.0,
+   "lost": 8,
+   "passed": false
+  },
+  {
+   "firm": "E8 Pro",
+   "variant": "F2 F1 + H4 trend",
+   "v12_paid": 228.0,
+   "v12_lost": 1,
+   "paid": 153.0,
+   "lost": 2,
+   "passed": false
+  },
+  {
+   "firm": "E8 Pro",
+   "variant": "F3 F2 at half size",
+   "v12_paid": 228.0,
+   "v12_lost": 1,
+   "paid": 195.0,
+   "lost": 0,
+   "passed": false
+  },
+  {
+   "firm": "FTMO 2-Step",
+   "variant": "F1 24h exit, lower-TF member",
+   "v12_paid": 724.0,
+   "v12_lost": 0,
+   "paid": 746.0,
+   "lost": 0,
+   "passed": true
+  },
+  {
+   "firm": "FTMO 2-Step",
+   "variant": "F2 F1 + H4 trend",
+   "v12_paid": 724.0,
+   "v12_lost": 0,
+   "paid": 713.0,
+   "lost": 0,
+   "passed": false
+  },
+  {
+   "firm": "FTMO 2-Step",
+   "variant": "F3 F2 at half size",
+   "v12_paid": 724.0,
+   "v12_lost": 0,
+   "paid": 733.0,
+   "lost": 0,
+   "passed": true
+  },
+  {
+   "firm": "FTMO 1-Step",
+   "variant": "F1 24h exit, lower-TF member",
+   "v12_paid": 1284.0,
+   "v12_lost": 0,
+   "paid": 1239.0,
+   "lost": 9,
+   "passed": false
+  },
+  {
+   "firm": "FTMO 1-Step",
+   "variant": "F2 F1 + H4 trend",
+   "v12_paid": 1284.0,
+   "v12_lost": 0,
+   "paid": 1234.0,
+   "lost": 0,
+   "passed": false
+  },
+  {
+   "firm": "FTMO 1-Step",
+   "variant": "F3 F2 at half size",
+   "v12_paid": 1284.0,
+   "v12_lost": 0,
+   "paid": 1270.0,
+   "lost": 0,
+   "passed": false
+  },
+  {
+   "firm": "The5ers Hyper Growth",
+   "variant": "F1 24h exit, lower-TF member",
+   "v12_paid": 620.0,
+   "v12_lost": 12,
+   "paid": 580.0,
+   "lost": 27,
+   "passed": false
+  },
+  {
+   "firm": "The5ers Hyper Growth",
+   "variant": "F2 F1 + H4 trend",
+   "v12_paid": 620.0,
+   "v12_lost": 12,
+   "paid": 556.0,
+   "lost": 27,
+   "passed": false
+  },
+  {
+   "firm": "The5ers Hyper Growth",
+   "variant": "F3 F2 at half size",
+   "v12_paid": 620.0,
+   "v12_lost": 12,
+   "paid": 594.0,
+   "lost": 20,
+   "passed": false
+  },
+  {
+   "firm": "The5ers High Stakes",
+   "variant": "F1 24h exit, lower-TF member",
+   "v12_paid": 839.0,
+   "v12_lost": 0,
+   "paid": 847.0,
+   "lost": 0,
+   "passed": true
+  },
+  {
+   "firm": "The5ers High Stakes",
+   "variant": "F2 F1 + H4 trend",
+   "v12_paid": 839.0,
+   "v12_lost": 0,
+   "paid": 825.0,
+   "lost": 0,
+   "passed": false
+  },
+  {
+   "firm": "The5ers High Stakes",
+   "variant": "F3 F2 at half size",
+   "v12_paid": 839.0,
+   "v12_lost": 0,
+   "paid": 832.0,
+   "lost": 0,
+   "passed": false
+  }
+ ]
+}

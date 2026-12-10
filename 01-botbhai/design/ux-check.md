@@ -29,3 +29,25 @@ Tests: `bash 01-botbhai/botbhai/tools/test-all.sh` (includes `test_web_ux.py` fo
 No ❌ left, so no new roadmap items. Also fixed while testing: `tools/test-all.sh` ignored failures inside its `a && b && c` chain of screen tests; each test now runs on its own line.
 
 Glow-up pages (A199): same template and patterns as the client SEO site above; worst-case data tested in `tools/test_glowup.py` (no sideways scroll at 360 px, WhatsApp button never covered, images sized to avoid layout shift, cover photo loads first).
+
+## A132 admin console (`web/admin.html`, 9 Dec 2026)
+Same 20 patterns as billing, checked in `tools/test_admin_ui.py` at 390 px light + dark: shimmer rows until data (`aria-busy`), empty state ("No salons yet"), worst-case name (long Telugu + emoji) wraps, two-tap pause instead of a pop-up, one action at a time (`S.busy`), offline and error toasts, every tap ≥ 44 px (the "See a demo" link was 19 px: fixed), EN / తెలుగు toggle, read-only support view with "logged" banner and masked numbers, focus moves to the opened view. Not relevant: search/filter (a handful of salons for now; add when > 30, no roadmap id yet).
+
+## A135 policy pack (`web/legal/`, 9 Dec 2026)
+Static text pages, no forms or scripts. Checked in `tools/test_legal_pack.py` at 390 px light + dark: tap sweep (every button/list link ≥ 44 px, nothing covered), no sideways scroll (tables scroll inside their own box), Kalpa tokens + dark theme, Telugu summary at the top of every page, plain-English headings, one clear way back ("All policies" / "Back to the app"). Patterns about loading, empty, error, undo, forms and double-submit: not relevant (no data, no actions). Drafts are `noindex` until the lawyer read (C23), so the 20 SEO checks run when that flag is lifted at go-live.
+
+## A136 team activity feed (dashboard "Your team's work" card, 9 Dec 2026)
+Checked in `botbhai/tools/test_activity_feed.py` at 390 px light + dark (real built dashboard, OK + No taps, no sideways scroll, buttons ≥ 44 px on screen, no page errors).
+| # | Pattern | Status |
+|---|---|---|
+| 1 | Clear next action | done: pending cards first-class, "OK, post it" / "No" on the card; "N need your OK" pill in the header |
+| 2 | Feedback on every tap | done: buttons disable at once, toast says what happens next, pill changes to "OK'd · posting soon" / "You said no" |
+| 3 | Undo / safe defaults | done: nothing posts without OK; No is final by design (re-ask makes the agent send a new card); decision audited |
+| 4 | Empty state | done: "Nothing yet. When your agents do something, it shows here." (EN + Telugu) |
+| 5 | Loading / offline | done: offline toast, tap again later; feed loads after the dashboard data |
+| 6 | Errors in plain words | done: 409 "Already decided" reloads; other errors "Couldn't save. Try again." |
+| 7 | Language | done: every word EN + Telugu through OwnerApp.t; agent names translated |
+| 8 | Tap targets ≥ 44 px | done (tested) |
+| 9 | Long / hostile text | done: server strips control + bidi chars, caps title 140 / body 1000; page uses text nodes only; body clamps at 5 lines |
+| 10 | Pagination | done: 30 per page, "Show more" with a cursor |
+| 11–20 | Dark mode, contrast, focus, no layout shift, consistent tokens, one primary per card, plain status words, relative time, no jargon, privacy | done: Kalpa tokens only (pill/btn classes), checked light + dark; no phone numbers or client ids in the feed |

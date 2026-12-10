@@ -1,0 +1,285 @@
+{
+ "exam": "tg-tet",
+ "why": "9 Dec 2026 (A418): Paper I lines now carry Telugu topic text, so a long line is no longer cut into day-size parts; each old part's saved work moves to the whole line. Later on 9 Dec 2026: same for the Paper II Child Development, Telugu, English and Mathematics lines (16 more part ids). 10 Dec 2026: same for the Paper II Science content and pedagogy lines (28 more part ids). 10 Dec 2026: same for the Paper II Social Studies content and pedagogy lines (20 more part ids).",
+ "moved": {
+  "t854d2e3892": [
+   "t57e1cc4d38"
+  ],
+  "t12ae1aeb32": [
+   "t57e1cc4d38"
+  ],
+  "t0e19c83f59": [
+   "tcfa6574cbb"
+  ],
+  "tbf1fdb6359": [
+   "tcfa6574cbb"
+  ],
+  "t42c423919d": [
+   "t5a9f819cbd"
+  ],
+  "ta4bcd4e0ca": [
+   "t5a9f819cbd"
+  ],
+  "td0ca9fff19": [
+   "t5a9f819cbd"
+  ],
+  "t46de74e6b8": [
+   "t5a9f819cbd"
+  ],
+  "t6714c7e1ea": [
+   "t02ffafcc99"
+  ],
+  "t692e7287d5": [
+   "t02ffafcc99"
+  ],
+  "t02a9675de0": [
+   "t0aa62f4739"
+  ],
+  "tb6394bae78": [
+   "t0aa62f4739"
+  ],
+  "t86e9cba336": [
+   "t0aa62f4739"
+  ],
+  "tb521b10d8a": [
+   "t341f689ee5"
+  ],
+  "ta801cb6c9e": [
+   "t341f689ee5"
+  ],
+  "t619641106b": [
+   "t06847ce172"
+  ],
+  "t9cb4ae50c5": [
+   "t06847ce172"
+  ],
+  "te77462216a": [
+   "t0387864f38"
+  ],
+  "tc880d8c6c8": [
+   "t0387864f38"
+  ],
+  "t5ff3bf0268": [
+   "tc5ac0a5a3b"
+  ],
+  "t71fa7ed954": [
+   "tc5ac0a5a3b"
+  ],
+  "tc361724737": [
+   "t6606a85abb"
+  ],
+  "t10d2ece1d2": [
+   "t6606a85abb"
+  ],
+  "t55d87ef0d7": [
+   "t930d992b10"
+  ],
+  "t431181e2cd": [
+   "t930d992b10"
+  ],
+  "tfa9ee283d0": [
+   "tb2b51d3c6c"
+  ],
+  "td06e5d8c79": [
+   "tb2b51d3c6c"
+  ],
+  "t73205f8a53": [
+   "tb2b51d3c6c"
+  ],
+  "ta1146573d4": [
+   "tb2b51d3c6c"
+  ],
+  "t8f6ea15249": [
+   "tbdba37ced0"
+  ],
+  "t75846d389c": [
+   "tbdba37ced0"
+  ],
+  "te7b78f5dde": [
+   "t11f662d64c"
+  ],
+  "t967b6a4db8": [
+   "t11f662d64c"
+  ],
+  "t21bb271e4d": [
+   "t9f0a98dc34"
+  ],
+  "td4dbfbb6d3": [
+   "t9f0a98dc34"
+  ],
+  "tedaf081964": [
+   "t7fa1d59da4"
+  ],
+  "t5227217666": [
+   "t7fa1d59da4"
+  ],
+  "tf8a1b6cda7": [
+   "t7fa1d59da4"
+  ],
+  "tb9aca64773": [
+   "t3bd8904df3"
+  ],
+  "t0e2f24f19b": [
+   "t3bd8904df3"
+  ],
+  "t1bc4fb249a": [
+   "tdd1b0b908e"
+  ],
+  "taae15f1440": [
+   "tdd1b0b908e"
+  ],
+  "t2dcdce71ac": [
+   "tdd1b0b908e"
+  ],
+  "t483d80c352": [
+   "tc7a150e681"
+  ],
+  "t076b559c24": [
+   "tc7a150e681"
+  ],
+  "te7322fbb50": [
+   "tf61e6308dc"
+  ],
+  "t4819f15c92": [
+   "tf61e6308dc"
+  ],
+  "t4f5ccd5a9f": [
+   "t99fa9c5218"
+  ],
+  "t285c136148": [
+   "t99fa9c5218"
+  ],
+  "t32b1091dcd": [
+   "t99fa9c5218"
+  ],
+  "t2578b00fb9": [
+   "t99fa9c5218"
+  ],
+  "t8c693a5570": [
+   "t884a528337"
+  ],
+  "tc06c187d42": [
+   "t884a528337"
+  ],
+  "tc59a1d57ea": [
+   "t6a7837508a"
+  ],
+  "t003b580d03": [
+   "t6a7837508a"
+  ],
+  "t12f19f2412": [
+   "tedf30d017f"
+  ],
+  "t7593e8f4e6": [
+   "tedf30d017f"
+  ],
+  "t166e3de5dd": [
+   "tedf30d017f"
+  ],
+  "t4798b9e15d": [
+   "teee5e7f5f4"
+  ],
+  "tf365de7c57": [
+   "teee5e7f5f4"
+  ],
+  "t3650c61efe": [
+   "teee5e7f5f4"
+  ],
+  "t1a13e10c15": [
+   "teee5e7f5f4"
+  ],
+  "tc347411412": [
+   "te0037a2ada"
+  ],
+  "tdc0f823dce": [
+   "te0037a2ada"
+  ],
+  "t84d5003297": [
+   "tca47f250cc"
+  ],
+  "t4d5c38cbb5": [
+   "tca47f250cc"
+  ],
+  "tcbf71a73ac": [
+   "te1e8366a87"
+  ],
+  "t7fef548b9c": [
+   "te1e8366a87"
+  ],
+  "tcb18268241": [
+   "tf2c93d64c3"
+  ],
+  "t5a6a6f2518": [
+   "tf2c93d64c3"
+  ],
+  "td3ebb74ead": [
+   "tc14106e3aa"
+  ],
+  "tdf62ca24b3": [
+   "tc14106e3aa"
+  ],
+  "td46bf86562": [
+   "tc14106e3aa"
+  ],
+  "t0b548d70ab": [
+   "t7ab6c53573"
+  ],
+  "t8759fbb0a6": [
+   "t7ab6c53573"
+  ],
+  "t5dc01b8f9e": [
+   "t193ad6739b"
+  ],
+  "tbd3b05092f": [
+   "t193ad6739b"
+  ],
+  "t2f65ad34a9": [
+   "t193ad6739b"
+  ],
+  "t5cf4e83a75": [
+   "td10225bae6"
+  ],
+  "t110474db0b": [
+   "td10225bae6"
+  ],
+  "t121428437e": [
+   "td10225bae6"
+  ],
+  "tb322c809a1": [
+   "t4390bfc358"
+  ],
+  "t83582b0ff4": [
+   "t4390bfc358"
+  ],
+  "t4859779370": [
+   "ta1390078f2"
+  ],
+  "t4b5e27c6a4": [
+   "ta1390078f2"
+  ],
+  "tba6169e1aa": [
+   "t00a7fb73e1"
+  ],
+  "tb679ab54ea": [
+   "t00a7fb73e1"
+  ],
+  "t6cd78206f0": [
+   "tdf0f35b46a"
+  ],
+  "t1f2405d059": [
+   "tdf0f35b46a"
+  ],
+  "t096eec54c6": [
+   "t056b64ca21"
+  ],
+  "t8b2712fff9": [
+   "t056b64ca21"
+  ],
+  "t0f71055383": [
+   "t4996e837cd"
+  ],
+  "tb3d14bcd63": [
+   "t4996e837cd"
+  ]
+ }
+}

@@ -269,5 +269,97 @@
   "playbook": "marketing-content-creator",
   "updated": "2026-12-08T07:03:22Z",
   "output": "00-hq/knowledge/R-b5-post-20261208.md"
+ },
+ {
+  "id": "R-b5-post-20261209",
+  "world": "b5",
+  "priority": "P2",
+  "owner": "Deals",
+  "title": "Telugu Deals: one channel post template for today's calculator",
+  "details": "Write one Telugu + Tenglish post template that points to one of our calculators (rotate daily). Must include the ASCI 'affiliate link' disclosure. No invented prices or deals: leave {price} placeholders.",
+  "read": [
+   "05-deals/README.md",
+   "05-deals/PLAN.md"
+  ],
+  "status": "review",
+  "created": "2026-12-09T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-08T18:48:31Z",
+  "output": "00-hq/knowledge/R-b5-post-20261209.md"
+ },
+ {
+  "id": "R-b5-post-20261210",
+  "world": "b5",
+  "priority": "P2",
+  "owner": "Deals",
+  "title": "Telugu Deals: one channel post template for today's calculator",
+  "details": "Write one Telugu + Tenglish post template that points to one of our calculators (rotate daily). Must include the ASCI 'affiliate link' disclosure. No invented prices or deals: leave {price} placeholders.",
+  "read": [
+   "05-deals/README.md",
+   "05-deals/PLAN.md"
+  ],
+  "status": "review",
+  "created": "2026-12-10T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-09T18:50:11Z",
+  "output": "00-hq/knowledge/R-b5-post-20261210.md"
+ },
+ {
+  "id": "R-b5-post-20261211",
+  "world": "b5",
+  "priority": "P2",
+  "owner": "Deals",
+  "title": "Telugu Deals: one channel post template for today's calculator",
+  "details": "Write one Telugu + Tenglish post template that points to one of our calculators (rotate daily). Must include the ASCI 'affiliate link' disclosure. No invented prices or deals: leave {price} placeholders.",
+  "read": [
+   "05-deals/README.md",
+   "05-deals/PLAN.md"
+  ],
+  "status": "review",
+  "created": "2026-12-11T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-10T18:51:13Z",
+  "output": "00-hq/knowledge/R-b5-post-20261211.md"
+ },
+ {
+  "id": "R-b5-security-20261211",
+  "world": "b5",
+  "priority": "P1",
+  "owner": "Guard",
+  "title": "Weekly security + engineering review of 05-deals (from its eng-check)",
+  "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
+  "read": [
+   "05-deals/design/eng-check.md",
+   "05-deals/README.md"
+  ],
+  "status": "review",
+  "created": "2026-12-11T00:00:00Z",
+  "recurring": "security",
+  "playbook": "testing-reality-checker",
+  "updated": "2026-12-10T18:52:35Z",
+  "tries": 1,
+  "output": "00-hq/knowledge/R-b5-security-20261211.md"
+ },
+ {
+  "id": "R-b5-seo-20261211",
+  "world": "b5",
+  "priority": "P1",
+  "owner": "Sutra",
+  "title": "SEO page draft for Telugu Deals: next 'todo' row in the content plan",
+  "details": "Open CONTENT-PLAN.md, section b5. Take the first row whose status is todo and is not already drafted in 00-hq/knowledge (search the knowledge folder titles first). Write the full page: meta title 30-60 chars, meta description 70-160 chars, one H1, H2s in order, 400-800 words, an FAQ block of 3 questions, and the target words used naturally. Write English first, then the Telugu version where the plan says Telugu. Claim only what the world README says is built; use only prices that file states; give the official source for every date or law. End with a 'Sources' list. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
+  "read": [
+   "00-hq/marketing/CONTENT-PLAN.md",
+   "00-hq/design/SEO-CHECKS.md",
+   "05-deals/README.md"
+  ],
+  "status": "review",
+  "created": "2026-12-11T00:00:00Z",
+  "recurring": "seo",
+  "playbook": "marketing-growth-hacker",
+  "updated": "2026-12-10T20:38:53Z",
+  "output": "00-hq/knowledge/R-b5-seo-20261211.md"
  }
 ]

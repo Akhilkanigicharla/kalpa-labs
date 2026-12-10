@@ -288,11 +288,11 @@
    "02-jobcard/design/ux-check.md",
    "02-jobcard/README.md"
   ],
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-11T00:00:00Z",
   "recurring": "enhance",
-  "updated": "2026-12-10T18:53:07Z",
+  "updated": "2026-12-10T19:34:04Z",
   "tries": 2,
-  "vigil_notes": "FIX:\n*   **Contradiction:** The draft proposes adding Telugu/Hindi toasts, but the repo states the app is \"Phone-only\" and \"Telugu and Hindi... written by Claude: a Telugu speaker checks them before go-live.\" The draft implies these are ready to ship (\"Done – ready to ship\") without the required native speaker verification, violating the DELEGATE.md rule mentioned in the repo.\n*   **Invented Fact:** The draft claims `web/app.mjs` contains a `const i18n = { en: {...}, ... }` object and specific keys like `whatsappSaved`. The repo files do not show this code structure; it is marked UNVERIFIED in the draft's result line but presented as a concrete implementation step in the body, which is misleading.\n*   **Rule Violation (Language):** The Kalpa rules state \"every Kalpa chatbot speaks 5 languages.\" The draft only adds Telugu and Hindi, ignoring English (already there), Tenglish, and Hinglish requirements if this is considered a chatbot interface, or at least it fails to acknowledge the 5-language standard for Kalpa products.\n*   **Invented Fact:** The draft suggests adding a \"Tap ‘+ Job’\" hint. The repo does not verify the existence of a \"+ Job\" button or an \"Add Job\" flow in the current UI; it only lists tabs (Due, Customers, Bills, Record).\n*   **Unverified Code Reference:** The draft references `class=\"skeleton\"` and `showToast('No internet')` as existing code. While the repo mentions \"shimmer cards\" and \"No internet\" errors, it does not provide the source code to verify these"
+  "output": "00-hq/knowledge/R-b2-enhance-20261211.md"
  }
 ]

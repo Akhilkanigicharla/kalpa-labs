@@ -59,7 +59,7 @@ def test_no_dead_buttons_while_links_are_empty(site):
     for p in site[1]:
         h = html(site, p)
         assert not re.search(r'href="(#|)"', h), p
-        if not S.CFG["pay_url"]["kit"]:
+        if not any(S.CFG["pay_url"].values()):
             assert "Payment page opens soon" in h
         if not S.CFG["telegram_url"]:
             assert "Telegram channel opens soon" in h
@@ -203,3 +203,12 @@ def test_telugu_uses_the_approved_noto_font_and_it_loads(site):
         h = html(site, p)
         assert "font-src 'self'" in h and '[lang=te]{font-family:"Noto Sans Telugu"' in h
         assert '.te{font-family:"Noto Sans Telugu"' in h and "/fonts/noto-sans-telugu-telugu-400-normal.woff2" in h
+
+
+def test_each_kit_can_have_its_own_payment_page(monkeypatch, tmp_path):
+    monkeypatch.setitem(S.CFG, "pay_url", {"kit:tgpsc-group2": "https://rzp.example/g2", "kit:ssc-cgl": "https://rzp.example/cgl", "bundle": "", "institute": ""})
+    out, _ = S.build(tmp_path / "d", BASE)
+    g2, cgl, g3 = ((out / k / "index.html").read_text(encoding="utf-8") for k in ("tgpsc-group2", "ssc-cgl", "tgpsc-group3"))
+    assert 'href="https://rzp.example/g2"' in g2 and "rzp.example/cgl" not in g2
+    assert 'href="https://rzp.example/cgl"' in cgl and "rzp.example/g2" not in cgl
+    assert "rzp.example" not in g3 and "Payment page opens soon" in g3      # a kit without a page never borrows another kit's link

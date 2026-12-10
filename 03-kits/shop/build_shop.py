@@ -90,8 +90,9 @@ def rupees(n):
 AGE_LINE = "I am 18 or older, or I am the parent or guardian buying for a student under 18."
 
 
-def pay(kind, label):
-    url = CFG["pay_url"].get(kind, "")
+def pay(kind, label, kit=None):
+    """kit: a kit id. Each kit can have its own ₹199 Payment Page ("kit:<id>"), so the buyer's exam is known from the page."""
+    url = (CFG["pay_url"].get(f"kit:{kit}") if kit else "") or CFG["pay_url"].get(kind, "")
     if url:  # A175 (DPDP): the buy link stays greyed until the 18+ / parent-guardian box is ticked (CSS only, no script)
         return (f'<div class="buy"><input type="checkbox" class="agechk" id="age-{kind}" name="age_consent" value="yes">'
                 f'<label class="age" for="age-{kind}">{AGE_LINE}</label>'
@@ -185,7 +186,7 @@ def kit_page(d, base):
 <li><b>Exam-date alerts:</b> alerts 7 days and 1 day before every official date ({f'{conf} confirmed today; ' if conf else 'no official date is out yet; '}we add each one the day {_h(d['body'])} announces it).{t('alert')}</li>
 </ul>
 <h2 id="buy">Price</h2><div class="grid">
-<div class="card"><h3>This kit</h3><p class="price">{rupees(p['kit'])}</p><p class="note">One payment, no expiry. No subscription.</p>{pay('kit', f"Buy the {d['short']} kit")}</div>
+<div class="card"><h3>This kit</h3><p class="price">{rupees(p['kit'])}</p><p class="note">One payment, no expiry. No subscription.</p>{pay('kit', f"Buy the {d['short']} kit", d['id'])}</div>
 <div class="card"><h3>All kits bundle</h3><p class="price">{rupees(p['bundle'])}</p><p class="note">Every kit in the shop, one payment.</p>{pay('bundle', 'Buy the bundle')}</div>
 </div>
 <h2>Mock tests: use the free ones</h2><div class="card"><p>We do not sell mock tests. Take free mocks wherever you like and log your scores in the kit's mock sheet.{t('mock')}</p>

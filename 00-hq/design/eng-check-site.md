@@ -30,7 +30,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py hq-site --md`; the rest
 | Authentication: login safety (tokens, JWT, roles, OTP, default passwords, account-exists replies) | PASS | no token in localStorage, JWTs verified, no default passwords |
 | Cookies, logs, redirects (COOKIE-FLAGS, LOG-SECRET, OPEN-REDIRECT) | PASS | no cookie missing HttpOnly/Secure/SameSite, no secret logged, no request-built redirect |
 | Injection (PATH-TRAVERSAL, TLS-OFF, SQL-STRING, CMD-INJECTION) | PASS | no request-built file path, TLS check left on, no string-built SQL or shell command |
-| CI safety (workflow permissions, job timeouts, SHA-pinned actions, no script injection or echoed secrets) | PASS | 50 workflow(s) checked |
+| CI safety (workflow permissions, job timeouts, SHA-pinned actions, no script injection or echoed secrets, cron runs locked) | PASS | 52 workflow(s) checked |
 
 ## All 113 items (fill: done / not relevant + why / missing + roadmap id)
 

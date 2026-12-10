@@ -212,3 +212,9 @@ def test_each_kit_can_have_its_own_payment_page(monkeypatch, tmp_path):
     assert 'href="https://rzp.example/g2"' in g2 and "rzp.example/cgl" not in g2
     assert 'href="https://rzp.example/cgl"' in cgl and "rzp.example/g2" not in cgl
     assert "rzp.example" not in g3 and "Payment page opens soon" in g3      # a kit without a page never borrows another kit's link
+
+
+def test_buyers_are_told_the_kit_comes_by_email(site):
+    """Akhil chose email delivery (10 Dec 2026): every page with a price says where and when the kit arrives."""
+    for p in site[1]:
+        assert "the kit comes to the email you give on the payment page within 24 hours" in html(site, p), p

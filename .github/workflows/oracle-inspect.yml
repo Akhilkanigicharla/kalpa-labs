@@ -1,0 +1,47 @@
+# A480: READ-ONLY look at an Oracle server (what runs there, is the gold bot alive). Changes nothing on the server.
+# Uses secret ORACLE_SSH_KEY. Prints no password; the MT5 login number is masked to its last 4 digits.
+name: oracle-inspect
+on:
+  workflow_dispatch:
+    inputs:
+      host:
+        description: "Server IP (empty = the ORACLE_HOST variable)"
+        required: false
+        default: ""
+  push:
+    branches: [oracle-inspect]
+permissions: { contents: read }
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        host: ["${{ inputs.host }}", "129.159.237.246"]
+    steps:
+      - name: Inspect (read-only)
+        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", IN_HOST: "${{ matrix.host }}", VAR_HOST: "${{ vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}" }
+        run: |
+          set -uo pipefail
+          HOST="${IN_HOST:-$VAR_HOST}"
+          [[ "$HOST" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]] || { echo "::error::host must be an IPv4 address"; exit 1; }
+          [ -n "$KEY" ] || { echo "::error::ORACLE_SSH_KEY secret missing"; exit 1; }
+          install -m 700 -d ~/.ssh; printf '%s\n' "$KEY" > ~/.ssh/k; chmod 600 ~/.ssh/k
+          ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null || { echo "::error::$HOST does not answer on SSH"; rm -f ~/.ssh/k; exit 1; }
+          ssh -i ~/.ssh/k -o BatchMode=yes -o ConnectTimeout=20 "$U@$HOST" 'bash -s' <<'REMOTE' || echo "::error::SSH login failed (key not accepted for this server?)"
+          echo "== host"; hostname; uname -m; uptime; free -m | head -2; df -h / | tail -1
+          echo "== services"; systemctl list-units 'kalpa-*' --all --no-pager --no-legend 2>/dev/null; systemctl list-timers 'kalpa-*' --all --no-pager --no-legend 2>/dev/null
+          echo "== docker"; (sudo -n docker ps --format '{{.Names}} {{.Image}} {{.Status}}' 2>/dev/null || echo "no docker")
+          echo "== processes"; pgrep -fa 'terminal64|metaeditor|n8n|python|node' | cut -c1-140 | head -15
+          M="/home/mt5/.wine/drive_c/Program Files/MetaTrader 5"
+          echo "== mt5 start config"; sudo -n sed -n 's/^\(Server\|ExpertParameters\|Symbol\|Period\)=/&/p' /home/mt5/.wine/drive_c/kalpa_start.ini 2>/dev/null; sudo -n sed -n 's/^Login=.*\(....\)$/Login=...\1/p' /home/mt5/.wine/drive_c/kalpa_start.ini 2>/dev/null
+          echo "== ea files"; sudo -n ls -la "$M/MQL5/Experts/EA_XAUUSD/" 2>/dev/null | head -8; sudo -n ls "$M/MQL5/Presets/" 2>/dev/null | head -40
+          F="$M/MQL5/Files"
+          echo "== heartbeat"; sudo -n date -u -r "$F/EA_XAUUSD_heartbeat.txt" 2>/dev/null || echo missing
+          echo "== latest"; sudo -n grep -a "Heartbeat OK\|dry_run=\|MIX ready\|init ok\|INITIALIZATION" "$F/EA_XAUUSD_log.txt" 2>/dev/null | tail -n 5 | cut -c1-200
+          echo "== trades"; sudo -n grep -aiE "OnMixTradeClose|market lot=|limit lot=|DEAL|closed" "$F/EA_XAUUSD_log.txt" 2>/dev/null | tail -n 30 | cut -c1-200
+          echo "== warnings"; sudo -n grep -aiE "FATAL|SUSPEND|daily stop|floor|ERROR" "$F/EA_XAUUSD_log.txt" 2>/dev/null | tail -n 10 | cut -c1-200
+          echo "== cron"; crontab -l 2>/dev/null | grep -v '^#' | head; sudo -n ls /etc/cron.d 2>/dev/null
+          REMOTE
+          rm -f ~/.ssh/k

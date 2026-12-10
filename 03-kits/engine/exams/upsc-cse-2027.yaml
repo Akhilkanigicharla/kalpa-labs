@@ -3,6 +3,7 @@
 # (research/official/upsc-cse-official-2026.txt; tests/test_official_coverage_upsccse.py). tests/test_upsc_2027.py keeps the two in sync.
 # No change to the scheme or syllabus for 2027 was notified by 10 Dec 2026 (upsc.gov.in; Legacy IAS, eduadvice, UnderstandUPSC): the 2027 Notice is due 13 Jan 2027, re-check then.
 id: upsc-cse-2027
+same_as: upsc-cse   # the free tracker app keeps serving UPSC from exam-kits/exams/upsc-cse.json, so students' saved ticks keep their topic ids
 short: UPSC CSE 2027
 name: UPSC Civil Services Examination 2027 (Prelims + Mains General Studies)
 body: Union Public Service Commission (UPSC)

@@ -201,3 +201,35 @@ def test_memory_notes_for_every_paper1_english_line():
         assert fact in text, fact
     assert 3 * 4 == 12 and 12 + 8 == 20 and 20 + 24 == 44  # tense grid; RP vowels; RP phonemes
     assert "40%" not in text and "K336" in doc["review"]["source"] and "English teacher" in doc["review"]["open"]
+
+
+def test_memory_notes_for_every_paper2_mathematics_line():
+    """A418, 10 Dec 2026: every Paper II 'Part IV option (a) Mathematics' Content + Pedagogy line has an EN + TE note:
+    11 new Content notes right after the 111 Paper I notes, 2 Pedagogy lines worded differently from Paper I copy those
+    notes unchanged, the other 9 already match Paper I word for word; worked examples checked by arithmetic."""
+    doc = json.loads((ROOT / "exam-kits/memory/tg-tet.json").read_text(encoding="utf-8"))
+    secs = {s["name"]: s["topics"] for s in KIT["papers"][1]["sections"]}
+    content, ped = secs["Part IV option (a) Mathematics: Content"], secs["Part IV option (a) Mathematics: Pedagogy"]
+    assert len(content) == 11 and len(ped) == 11 and [n["topic"] for n in doc["notes"][111:122]] == content
+    by = {n["topic"]: n for n in doc["notes"]}
+    assert len(by) == len(doc["notes"]) and all(t in by for t in content + ped)
+    for a, b in (("Definition and Nature of Mathematics", "Definitions and Nature of Mathematics"),
+                 ("Designing, Administration, Analysis of scholastic Achievement Test (SAT)",
+                  "Designing, Administration, Analysis of scholastic Achievement test (SAT)")):
+        assert (by[a]["en"], by[a]["te"]) == (by[b]["en"], by[b]["te"])
+    for n in doc["notes"][111:122]:
+        assert 120 <= len(n["en"]) <= 400 and 60 <= len(n["te"]) <= 400 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in doc["notes"][111:122])
+    for fact in ("25 primes up to 100", "24 x 4 = 96", "455 = 42 x 10 + 35", "log_10 1000 = 3", "SI ₹200, CI ₹210",
+                 "72 km/h = 20 m/s", "28%, not 30%", "2^n subsets", "so 30 like", "5050", "180°", "s = 6, area 6",
+                 "C = 44, A = 154", "mode = 3 median - 2 mean", "P(even) = 3/6 = 1/2", "is 50 m tall"):
+        assert fact in text, fact
+    primes = [p for p in range(2, 101) if all(p % d for d in range(2, int(p ** 0.5) + 1))]
+    assert len(primes) == 25 and 24 * 4 == 8 * 12 and 42 * 10 + 35 == 455 and 10 ** 3 == 1000
+    assert 1000 * 10 * 2 // 100 == 200 and round(1000 * 1.1 ** 2) - 1000 == 210 and 72 * 5 / 18 == 20
+    assert 2 ** 3 == 8 and 20 + 15 - 5 == 30 and sum(range(1, 101)) == 5050 and 3 * 3 + 4 * 4 == 5 * 5 and 5 * 5 + 12 * 12 == 13 * 13
+    assert (6 * 3 * 2 * 1) ** 0.5 == 6 and round(2 * 22 / 7 * 7) == 44 and round(22 / 7 * 49) == 154 and (3 * 3 + 4 * 4) ** 0.5 == 5
+    assert abs(1 / 10 + 1 / 15 - 1 / 6) < 1e-12 and abs(1 - 0.8 * 0.9 - 0.28) < 1e-12
+    assert "K338" in doc["review"]["source"] and "Mathematics done" in doc["review"]["open"]

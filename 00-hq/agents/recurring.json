@@ -393,6 +393,289 @@
     "07-trading/design/eng-check.md",
     "07-trading/README.md"
    ]
+  },
+  {
+   "key": "seo",
+   "world": "b1",
+   "owner": "Sutra",
+   "playbook": "marketing-growth-hacker",
+   "days": [
+    1
+   ],
+   "priority": "P1",
+   "title": "SEO page draft for BotBhai: next 'todo' row in the content plan",
+   "details": "Open CONTENT-PLAN.md, section b1. Take the first row whose status is todo and is not already drafted in 00-hq/knowledge (search the knowledge folder titles first). Write the full page: meta title 30-60 chars, meta description 70-160 chars, one H1, H2s in order, 400-800 words, an FAQ block of 3 questions, and the target words used naturally. Write English first, then the Telugu version where the plan says Telugu. Claim only what the world README says is built; use only prices that file states; give the official source for every date or law. End with a 'Sources' list. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
+   "read": [
+    "00-hq/marketing/CONTENT-PLAN.md",
+    "00-hq/design/SEO-CHECKS.md",
+    "01-botbhai/README.md"
+   ]
+  },
+  {
+   "key": "seo",
+   "world": "b3",
+   "owner": "Sutra",
+   "playbook": "marketing-growth-hacker",
+   "days": [
+    0,
+    3
+   ],
+   "priority": "P1",
+   "title": "SEO page draft for Exam kits: next 'todo' row in the content plan",
+   "details": "Open CONTENT-PLAN.md, section b3. Take the first row whose status is todo and is not already drafted in 00-hq/knowledge (search the knowledge folder titles first). Write the full page: meta title 30-60 chars, meta description 70-160 chars, one H1, H2s in order, 400-800 words, an FAQ block of 3 questions, and the target words used naturally. Write English first, then the Telugu version where the plan says Telugu. Claim only what the world README says is built; use only prices that file states; give the official source for every date or law. End with a 'Sources' list. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
+   "read": [
+    "00-hq/marketing/CONTENT-PLAN.md",
+    "00-hq/design/SEO-CHECKS.md",
+    "03-kits/README.md"
+   ]
+  },
+  {
+   "key": "seo",
+   "world": "b4",
+   "owner": "Sutra",
+   "playbook": "marketing-growth-hacker",
+   "days": [
+    2
+   ],
+   "priority": "P1",
+   "title": "SEO page draft for Tab Lifeboat: next 'todo' row in the content plan",
+   "details": "Open CONTENT-PLAN.md, section b4. Take the first row whose status is todo and is not already drafted in 00-hq/knowledge (search the knowledge folder titles first). Write the full page: meta title 30-60 chars, meta description 70-160 chars, one H1, H2s in order, 400-800 words, an FAQ block of 3 questions, and the target words used naturally. Write English first, then the Telugu version where the plan says Telugu. Claim only what the world README says is built; use only prices that file states; give the official source for every date or law. End with a 'Sources' list. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
+   "read": [
+    "00-hq/marketing/CONTENT-PLAN.md",
+    "00-hq/design/SEO-CHECKS.md",
+    "04-extensions/README.md"
+   ]
+  },
+  {
+   "key": "seo",
+   "world": "b5",
+   "owner": "Sutra",
+   "playbook": "marketing-growth-hacker",
+   "days": [
+    4
+   ],
+   "priority": "P1",
+   "title": "SEO page draft for Telugu Deals: next 'todo' row in the content plan",
+   "details": "Open CONTENT-PLAN.md, section b5. Take the first row whose status is todo and is not already drafted in 00-hq/knowledge (search the knowledge folder titles first). Write the full page: meta title 30-60 chars, meta description 70-160 chars, one H1, H2s in order, 400-800 words, an FAQ block of 3 questions, and the target words used naturally. Write English first, then the Telugu version where the plan says Telugu. Claim only what the world README says is built; use only prices that file states; give the official source for every date or law. End with a 'Sources' list. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
+   "read": [
+    "00-hq/marketing/CONTENT-PLAN.md",
+    "00-hq/design/SEO-CHECKS.md",
+    "05-deals/README.md"
+   ]
+  },
+  {
+   "key": "seo",
+   "world": "b6",
+   "owner": "Sutra",
+   "playbook": "marketing-growth-hacker",
+   "days": [
+    2
+   ],
+   "priority": "P1",
+   "title": "SEO page draft for AI FinOps + guardrails: next 'todo' row in the content plan",
+   "details": "Open CONTENT-PLAN.md, section b6. Take the first row whose status is todo and is not already drafted in 00-hq/knowledge (search the knowledge folder titles first). Write the full page: meta title 30-60 chars, meta description 70-160 chars, one H1, H2s in order, 400-800 words, an FAQ block of 3 questions, and the target words used naturally. Write English first, then the Telugu version where the plan says Telugu. Claim only what the world README says is built; use only prices that file states; give the official source for every date or law. End with a 'Sources' list. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
+   "read": [
+    "00-hq/marketing/CONTENT-PLAN.md",
+    "00-hq/design/SEO-CHECKS.md",
+    "06-finops/README.md"
+   ]
+  },
+  {
+   "key": "seo",
+   "world": "b8",
+   "owner": "Sutra",
+   "playbook": "marketing-growth-hacker",
+   "days": [
+    3
+   ],
+   "priority": "P1",
+   "title": "SEO page draft for Kalpa QR: next 'todo' row in the content plan",
+   "details": "Open CONTENT-PLAN.md, section b8. Take the first row whose status is todo and is not already drafted in 00-hq/knowledge (search the knowledge folder titles first). Write the full page: meta title 30-60 chars, meta description 70-160 chars, one H1, H2s in order, 400-800 words, an FAQ block of 3 questions, and the target words used naturally. Write English first, then the Telugu version where the plan says Telugu. Claim only what the world README says is built; use only prices that file states; give the official source for every date or law. End with a 'Sources' list. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
+   "read": [
+    "00-hq/marketing/CONTENT-PLAN.md",
+    "00-hq/design/SEO-CHECKS.md",
+    "08-microapps/README.md"
+   ]
+  },
+  {
+   "key": "outreach",
+   "world": "b1",
+   "owner": "Doot",
+   "playbook": "sales-offer-lead-gen-strategist",
+   "days": [
+    0
+   ],
+   "priority": "P1",
+   "title": "Outreach drafts for BotBhai (first-10-customers plan)",
+   "details": "Follow the first-10 plan for b1 in the go-to-market sheet. Write a walk-in talk track (60 seconds, English + Telugu) for the free 14-day pilot, and 3 follow-up messages for owners who ticked consent (days 2, 5, 10; stop at no). Web chat + callback only: never mention WhatsApp until it is live. Legal in India: no cold calls or SMS (TRAI), WhatsApp only to people who opted in, no scraping of Google Maps, Justdial or Instagram, disclose that Kalpa Labs made the product. Use no personal names or numbers; leave [name] placeholders. Under 80 words per message. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
+   "read": [
+    "00-hq/marketing/gtm/README.md",
+    "01-botbhai/README.md"
+   ]
+  },
+  {
+   "key": "outreach",
+   "world": "b3",
+   "owner": "Doot",
+   "playbook": "sales-offer-lead-gen-strategist",
+   "days": [
+    1
+   ],
+   "priority": "P1",
+   "title": "Outreach drafts for Exam kits (first-10-customers plan)",
+   "details": "Follow the first-10 plan for b3 in the go-to-market sheet. Write one note to a Telegram channel admin offering the free study tracker to their members ('I made this', no paid link), and one email to a coaching institute about the ₹99/copy offer (minimum 30). No bulk messages, no buying lists. Legal in India: no cold calls or SMS (TRAI), WhatsApp only to people who opted in, no scraping of Google Maps, Justdial or Instagram, disclose that Kalpa Labs made the product. Use no personal names or numbers; leave [name] placeholders. Under 80 words per message. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
+   "read": [
+    "00-hq/marketing/gtm/README.md",
+    "03-kits/README.md"
+   ]
+  },
+  {
+   "key": "outreach",
+   "world": "b4",
+   "owner": "Doot",
+   "playbook": "sales-offer-lead-gen-strategist",
+   "days": [
+    6
+   ],
+   "priority": "P1",
+   "title": "Outreach drafts for Tab Lifeboat (first-10-customers plan)",
+   "details": "Follow the first-10 plan for b4 in the go-to-market sheet. Write two helpful answers for public questions about losing Chrome tabs after a crash, each solving the problem fully first and mentioning Tab Lifeboat once with 'I made this'. Legal in India: no cold calls or SMS (TRAI), WhatsApp only to people who opted in, no scraping of Google Maps, Justdial or Instagram, disclose that Kalpa Labs made the product. Use no personal names or numbers; leave [name] placeholders. Under 80 words per message. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
+   "read": [
+    "00-hq/marketing/gtm/README.md",
+    "04-extensions/README.md"
+   ]
+  },
+  {
+   "key": "outreach",
+   "world": "b6",
+   "owner": "Doot",
+   "playbook": "sales-offer-lead-gen-strategist",
+   "days": [
+    3
+   ],
+   "priority": "P1",
+   "title": "Outreach drafts for AI FinOps + guardrails (first-10-customers plan)",
+   "details": "Follow the first-10 plan for b6 in the go-to-market sheet. Write two public replies for founders who already posted about high LLM bills: a useful cost tip with numbers from the repo's sample X-ray, then one line offering a free pilot. Never say certified. Legal in India: no cold calls or SMS (TRAI), WhatsApp only to people who opted in, no scraping of Google Maps, Justdial or Instagram, disclose that Kalpa Labs made the product. Use no personal names or numbers; leave [name] placeholders. Under 80 words per message. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
+   "read": [
+    "00-hq/marketing/gtm/README.md",
+    "06-finops/README.md"
+   ]
+  },
+  {
+   "key": "outreach",
+   "world": "b8",
+   "owner": "Doot",
+   "playbook": "sales-offer-lead-gen-strategist",
+   "days": [
+    4
+   ],
+   "priority": "P1",
+   "title": "Outreach drafts for Kalpa QR (first-10-customers plan)",
+   "details": "Follow the first-10 plan for b8 in the go-to-market sheet. Write two helpful answers for people whose printed QR code stopped working: explain static vs dynamic first, then mention Kalpa QR once with 'I made this, free, nothing stored'. Legal in India: no cold calls or SMS (TRAI), WhatsApp only to people who opted in, no scraping of Google Maps, Justdial or Instagram, disclose that Kalpa Labs made the product. Use no personal names or numbers; leave [name] placeholders. Under 80 words per message. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
+   "read": [
+    "00-hq/marketing/gtm/README.md",
+    "08-microapps/README.md"
+   ]
+  },
+  {
+   "key": "faq",
+   "world": "b4",
+   "owner": "Sahaya",
+   "playbook": "support-legal-compliance-checker",
+   "days": [
+    5
+   ],
+   "priority": "P2",
+   "title": "Customer FAQ for Tab Lifeboat: 5 questions a first-time user really asks",
+   "details": "Write 5 questions and short answers (under 60 words each) a first-time customer asks before trying or paying: what it does, what it costs, what data it keeps, how to get help, how to stop. Answer only from the world README and PLAN. Where the README has no answer, write 'NEEDS AKHIL: <question>' instead of guessing. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
+   "read": [
+    "04-extensions/README.md"
+   ]
+  },
+  {
+   "key": "faq",
+   "world": "b6",
+   "owner": "Sahaya",
+   "playbook": "support-legal-compliance-checker",
+   "days": [
+    0
+   ],
+   "priority": "P2",
+   "title": "Customer FAQ for AI FinOps + guardrails: 5 questions a first-time user really asks",
+   "details": "Write 5 questions and short answers (under 60 words each) a first-time customer asks before trying or paying: what it does, what it costs, what data it keeps, how to get help, how to stop. Answer only from the world README and PLAN. Where the README has no answer, write 'NEEDS AKHIL: <question>' instead of guessing. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
+   "read": [
+    "06-finops/README.md"
+   ]
+  },
+  {
+   "key": "faq",
+   "world": "b8",
+   "owner": "Sahaya",
+   "playbook": "support-legal-compliance-checker",
+   "days": [
+    6
+   ],
+   "priority": "P2",
+   "title": "Customer FAQ for Kalpa QR: 5 questions a first-time user really asks",
+   "details": "Write 5 questions and short answers (under 60 words each) a first-time customer asks before trying or paying: what it does, what it costs, what data it keeps, how to get help, how to stop. Answer only from the world README and PLAN. Where the README has no answer, write 'NEEDS AKHIL: <question>' instead of guessing. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
+   "read": [
+    "08-microapps/README.md"
+   ]
+  },
+  {
+   "key": "security",
+   "world": "b8",
+   "owner": "Guard",
+   "playbook": "testing-reality-checker",
+   "days": [
+    0
+   ],
+   "priority": "P2",
+   "title": "Weekly reality check for Kalpa QR: claims vs code",
+   "details": "Compare every claim in the Kalpa QR page text (index.html, README) with what the code does (src/). List any claim the code does not back, any outside request, and any QR type that is not tested. PASS only if every claim is backed.",
+   "read": [
+    "08-microapps/README.md",
+    "08-microapps/qr/README.md",
+    "08-microapps/qr/index.html"
+   ]
+  },
+  {
+   "key": "scorecard",
+   "world": "hq",
+   "owner": "Ganaka",
+   "playbook": "research-synthesist",
+   "days": [
+    5
+   ],
+   "priority": "P1",
+   "title": "Weekly scorecard: sign-ups, pilots, paid customers and rupees per world",
+   "details": "From the files given, write a table per world: free sign-ups, pilots, paid customers, rupees received this week and last week, and the launch board status. Use only numbers in the files; write 'no data' where a file has none and name the file that would hold it. Then 3 lines: the best-moving world, the stuck world, and the missing measurement that matters most.",
+   "read": [
+    "00-hq/revenue/received.csv",
+    "00-hq/launch/readiness.json",
+    "00-hq/leads/README.md",
+    "00-hq/status/worlds.json",
+    "00-hq/marketing/gtm/README.md"
+   ]
+  },
+  {
+   "key": "mentor",
+   "world": "hq",
+   "owner": "Guru",
+   "playbook": "business-strategist",
+   "days": [
+    6
+   ],
+   "priority": "P1",
+   "title": "Weekly mentor review: the one move worth the most money next week",
+   "details": "Act as the mentor in 00-hq/marketing/skills/mentor.md and write exactly its 5 sections (scoreboard, one metric, one move with the quoted YC or Paul Graham line it follows, one thing to stop, one risk). Use only numbers from the repo files given; say 'no data' otherwise. Under 250 words. Advice for Akhil to decide; nothing is done or sent.",
+   "read": [
+    "00-hq/marketing/skills/mentor.md",
+    "00-hq/marketing/gtm/README.md",
+    "00-hq/revenue/received.csv",
+    "00-hq/launch/readiness.json",
+    "00-hq/SOFT-LAUNCH.md"
+   ]
   }
  ]
 }

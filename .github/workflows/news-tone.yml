@@ -4,6 +4,10 @@
 name: Gold news tone since 2017 (GDELT)
 on:
   workflow_dispatch:
+    inputs:
+      start:
+        description: First day, YYYYMMDD
+        default: "20170101"
 permissions:
   contents: read
 jobs:
@@ -14,7 +18,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: 07-trading/ea/cloud
-      - run: python3 07-trading/ea/cloud/news_tone.py gold_news_tone.csv 20170101
+      - env:
+          START: ${{ inputs.start }}
+        run: python3 07-trading/ea/cloud/news_tone.py gold_news_tone.csv "$START"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

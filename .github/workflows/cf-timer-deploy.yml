@@ -40,6 +40,9 @@ jobs:
           api "/accounts/$CLOUDFLARE_ACCOUNT_ID/tokens/verify"
           api "/accounts/$CLOUDFLARE_ACCOUNT_ID"
           api "/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/scripts"
+      - name: Diag
+        if: steps.gate.outputs.go == 'yes'
+        run: python3 .github/diag/cf_diag.py
       - name: Deploy (Cloudflare API, no wrangler; also sets GH_TOKEN when CF_GH_TOKEN exists)
         if: steps.gate.outputs.go == 'yes'
         run: python3 00-hq/cf-timer/deploy.py

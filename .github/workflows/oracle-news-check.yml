@@ -1,0 +1,28 @@
+# A480: why the gold-news feed (GDELT) does not load on the Oracle server. Writes only to /tmp on the server.
+name: oracle-news-check
+on:
+  push:
+    branches: [oracle-news-check]
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Test GDELT from the server
+        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", HOST: "${{ vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}" }
+        run: |
+          set -uo pipefail
+          install -m 700 -d ~/.ssh; printf '%s\n' "$KEY" > ~/.ssh/k; chmod 600 ~/.ssh/k
+          ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          ssh -i ~/.ssh/k -o BatchMode=yes "$U@$HOST" 'bash -s' <<'REMOTE'
+          echo "== one GDELT call from the server"
+          curl -sS -m 60 -o /tmp/g.csv -w "http %{http_code} in %{time_total}s\n" -A "kalpa-news-tone/1.0" "https://api.gdeltproject.org/api/v2/doc/doc?query=%22gold%20price%22%20sourcelang:english&mode=timelinevolraw&format=csv&timespan=3d"
+          head -c 300 /tmp/g.csv; echo
+          echo "== the fetcher, 4 minutes max"
+          timeout 240 python3 /usr/local/bin/kalpa-news-tone.py /tmp/news-test.csv; echo "exit $?"
+          tail -n 5 /tmp/news-test.csv 2>/dev/null
+          echo "== GitHub runner IP check of the same call"
+          REMOTE
+          curl -sS -m 60 -o /tmp/g2.csv -w "runner: http %{http_code} in %{time_total}s\n" -A "kalpa-news-tone/1.0" "https://api.gdeltproject.org/api/v2/doc/doc?query=%22gold%20price%22%20sourcelang:english&mode=timelinevolraw&format=csv&timespan=3d"; head -c 200 /tmp/g2.csv; echo
+          rm -f ~/.ssh/k

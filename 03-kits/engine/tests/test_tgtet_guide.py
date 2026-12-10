@@ -283,3 +283,25 @@ def test_memory_notes_for_every_paper2_science_pedagogy_line():
         assert fact in text, fact
     assert (20 + 10) / (25 + 25) == 0.6 and (20 - 10) / 25 == 0.4
     assert "Science: Pedagogy" in doc["review"]["source"] and "Science Pedagogy (9 lines)" not in doc["review"]["open"]
+
+
+def test_memory_notes_for_first_16_paper2_social_studies_content_lines():
+    """A418, 10 Dec 2026: the first 16 Paper II 'Social Studies: Content' lines (Diversity on the Earth; Production,
+    exchange and livelihoods) get EN + TE notes right after the 158 earlier notes; numbers match in Telugu; examples checked."""
+    doc = json.loads((ROOT / "exam-kits/memory/tg-tet.json").read_text(encoding="utf-8"))
+    ss = {s["name"]: s["topics"] for s in KIT["papers"][1]["sections"]}["Part IV option (b) Social Studies: Content"]
+    assert len(ss) == 50 and len(doc["notes"]) >= 174
+    assert [n["topic"] for n in doc["notes"][158:174]] == ss[:16]
+    for n in doc["notes"][158:174]:
+        assert 120 <= len(n["en"]) <= 400 and 60 <= len(n["te"]) <= 400 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in doc["notes"][158:174])
+    for fact in ("1:50,000", "Survey of India (1767)", "IST (82°30' E) is 5 h 30 min ahead", "40 °C = 104 °F",
+                 "rain shadow", "Nile", "literacy 74.04%", "1,12,077 sq km", "Kharif", "Pochampally", "TS-iPASS 2014",
+                 "RBI (1 April 1935)", "from 200 to 212, inflation is 6%", "1 July 2017", "HDI (UNDP, since 1990)",
+                 "MGNREGA 2005", "PM-JAY (2018)", "WTO: 1 January 1995", "NFSA 2013", "Brundtland Report, 1987"):
+        assert fact in text, fact
+    assert 50_000 / 100 == 500 and 360 / 24 == 15 and (82.5 * 4) == 5 * 60 + 30
+    assert 40 * 9 / 5 + 32 == 104 and (212 - 200) / 200 * 100 == 6
+    assert "Social Studies: Content' lines" in doc["review"]["source"] and "Content lines 17-50" in doc["review"]["open"]

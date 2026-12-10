@@ -1,0 +1,22 @@
+# A471: one-off fetch of daily gold-news tone since 2017 from the free GDELT DOC 2.0 API (no key, no login), to test and
+# train the gold bot's news-reading input. Read-only: no secrets, no orders, no push; the CSV is an artifact kept 7 days.
+# Data credit: The GDELT Project, https://www.gdeltproject.org/. Started by hand only.
+name: Gold news tone since 2017 (GDELT)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: 07-trading/ea/cloud
+      - run: python3 07-trading/ea/cloud/news_tone.py gold_news_tone.csv 20170101
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gold-news-tone
+          path: gold_news_tone.csv
+          retention-days: 7

@@ -1029,9 +1029,9 @@
   "priority": "P2",
   "owner": "Echo",
   "id": "K341",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-10T10:55:00Z",
-  "updated": "2026-12-10T10:55:00Z",
+  "updated": "2026-12-10T12:51:49Z",
   "tries": 0,
   "min_items": 20,
   "context_chars": 60000,
@@ -1049,8 +1049,8 @@
   "id": "K342",
   "status": "todo",
   "created": "2026-12-10T10:55:00Z",
-  "updated": "2026-12-10T10:55:00Z",
-  "tries": 0,
+  "updated": "2026-12-10T12:52:36Z",
+  "tries": 1,
   "min_items": 15,
   "context_chars": 60000,
   "read": [
@@ -1059,7 +1059,8 @@
   ],
   "output": "00-hq/knowledge/K342.md",
   "title": "A418 prep: memory note drafts (EN + Telugu) for the TG TET Paper II Telugu and English lines that are not in Paper I",
-  "details": "Read 03-kits/exam-kits/exams/tg-tet.json. List the Paper II lines in sections 'Language I (Telugu)', 'Language II (English): Content' and 'Language II (English): Pedagogy' whose exact text does not appear in any Paper I section (about 28 lines). Copy each line word for word. For each write one memory note: English 150-350 characters and Telugu 150-350 characters with the same content and digits; Class VI-X grammar and B.Ed language methods facts only (Wren & Martin, NCERT, Telangana SCERT Telugu Vyakaranam). Write 'unsure' instead of guessing. Table: | n | section | line | English note | Telugu note |."
+  "details": "Read 03-kits/exam-kits/exams/tg-tet.json. List the Paper II lines in sections 'Language I (Telugu)', 'Language II (English): Content' and 'Language II (English): Pedagogy' whose exact text does not appear in any Paper I section (about 28 lines). Copy each line word for word. For each write one memory note: English 150-350 characters and Telugu 150-350 characters with the same content and digits; Class VI-X grammar and B.Ed language methods facts only (Wren & Martin, NCERT, Telangana SCERT Telugu Vyakaranam). Write 'unsure' instead of guessing. Table: | n | section | line | English note | Telugu note |.",
+  "vigil_notes": "FIX: incomplete, 5 of 15 required items. Write all 15, numbered 1 to 15."
  },
  {
   "world": "b3",

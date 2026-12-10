@@ -162,6 +162,13 @@ say "6/7 Your MT5 login: demo first, then the prop-firm account (typed here only
 INI="${PREFIX}/drive_c/kalpa_start.ini"   # MT5 reads "/" as a new switch and splits at spaces, so: C:\kalpa_start.ini (27 Nov 2026 first run)
 if [ "$DRY_RUN" = "1" ]; then
   printf '    would ask for login / server / password and write %s (chmod 600)\n' "$INI"
+elif [ "${KEEP_LOGIN:-0}" = "1" ]; then
+  # A480: redeploy without typing (GitHub Actions): keep the saved login, change only the preset and symbol.
+  # The password never leaves this server.
+  [ -f "$INI" ] && grep -q '^Login=' "$INI" || fail "KEEP_LOGIN=1 but no saved MT5 login yet: run this script once by hand"
+  sed -i "s/^ExpertParameters=.*/ExpertParameters=${PRESET}/; s/^Symbol=.*/Symbol=${SYMBOL}/" "$INI"
+  NEW_ACCOUNT=0
+  ok "saved login kept (account $(sed -n 's/^Login=//p' "$INI" | sed 's/.*\(....\)$/...\1/')), preset ${PRESET}"
 else
   read -r -p "    MT5 login number: " LOGIN
   read -r -p "    MT5 server (exactly as shown by your broker or prop firm): " SERVER

@@ -43,3 +43,5 @@
 {"at": "2026-12-09T22:47Z", "task": "K333", "lesson": "Vigil asked: incomplete, 0 of 21 required items. Write all 21, numbered 1 to 21."}
 {"at": "2026-12-10T00:51Z", "task": "K332", "lesson": "Vigil asked: Mark all facts not present in the repo files as UNVERIFIED.; Remove external historical claims not found in the source json.; Keep the response strictly aligned with the verified repo text.; Ensure any added notes follow the unverified rule.; Limit the bullet fixes to a maximum of 5."}
 {"at": "2026-12-10T00:53Z", "task": "K333", "lesson": "Vigil asked: incomplete, 5 of 10 required items. Write all 10, numbered 1 to 10."}
+{"at": "2026-12-10T02:45Z", "task": "K332", "lesson": "Vigil asked: incomplete, 0 of 10 required items. Write all 10, numbered 1 to 10."}
+{"at": "2026-12-10T02:48Z", "task": "K333", "lesson": "Vigil asked: Mark external textbook chapters and terminology corrections as UNVERIFIED.; Remove unverified specific chapter numbers not found in the repo.; Limit output lists to 5 items at most."}

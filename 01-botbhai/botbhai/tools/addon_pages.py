@@ -59,14 +59,14 @@ h3{font-size:17px;margin:0 0 4px}
 .note{font-size:14px;color:var(--muted)}
 .btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 16px;border-radius:var(--r-s);background:var(--accent);color:var(--accent-fg);font-weight:700;text-decoration:none;margin-top:10px;text-align:center}
 .btn.alt{background:var(--panel);color:var(--accent);border:1px solid var(--accent)}
-ul.ticks,ol.steps{padding-left:22px}ul.ticks li,ol.steps li{margin:8px 0}
+ul.ticks,ol.steps{padding-left:24px}ul.ticks li,ol.steps li{margin:8px 0}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{border-top:1px solid var(--rule);padding:10px 8px;text-align:left;vertical-align:top}
 th{font-weight:700}
 td.n{font-family:var(--f-mono);white-space:nowrap}
 details{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-s);margin:8px 0}
-summary{cursor:pointer;min-height:48px;display:flex;align-items:center;padding:8px 14px;font-weight:600}
-details p{margin:0;padding:0 14px 14px}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;padding:8px 16px;font-weight:600}
+details p{margin:0;padding:0 16px 16px}
 footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:12px}
 """
 
@@ -193,8 +193,7 @@ def page(path, title, desc, h1, te, lead, body, ld):
 <meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}/og.png"><meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-<style>
-{style}</style></head><body>
+<style>{style}</style></head><body>
 <header class="hero"><div class="wrap"><h1>{esc(h1)}</h1>
 <p>{esc(lead)}</p><span class="te" lang="te">{esc(te)}</span></div></header><div class="vine" aria-hidden="true"></div>
 <main class="wrap">

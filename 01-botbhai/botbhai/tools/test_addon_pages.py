@@ -61,7 +61,12 @@ for slug in ap.SLUGS:
     check(f"'{slug}':" in app, f"app.js ADDON map misses {slug}")
 check("more:'/botbhai/add-ons/'" in app, "home BotBhai card must link to the add-ons page")
 
-# 6. edge cases of the money formatter (Indian grouping)
+# 6. the meta CSP's style hash matches the <style> text exactly, or the browser drops every style
+for slug, html in pages.items():
+    m = re.search(r"<style>(.*?)</style>", html, re.S)
+    check(m and ap.style_hash(m.group(1)) in html, f"{slug or 'hub'}: CSP style hash does not match the <style> block")
+
+# 7. edge cases of the money formatter (Indian grouping)
 for n, want in ((999, "₹999"), (14990, "₹14,990"), (149900, "₹1,49,900"), (10000000, "₹1,00,00,000")):
     check(ap.rupees(n) == want, f"rupees({n}) = {ap.rupees(n)}, want {want}")
 

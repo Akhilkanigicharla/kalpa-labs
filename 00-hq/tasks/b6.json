@@ -402,12 +402,12 @@
    "06-finops/README.md",
    "06-finops/research/a150-consulting-plan.md"
   ],
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-11T00:00:00Z",
   "recurring": "insight",
   "playbook": "research-synthesist",
-  "updated": "2026-12-10T18:50:22Z",
+  "updated": "2026-12-10T18:52:35Z",
   "tries": 1,
-  "vigil_notes": "FIX:\n*   Remove \"proven\" (no case studies yet; violates \"no invented results\").\n*   Remove \"consultant team\" (Akhil is solo; implies non-existent staff).\n*   Remove \"no hidden fees\" (unverifiable legal claim; stick to listed prices).\n*   Remove \"clear ROI timeline\" (invented promise; ROI varies by client).\n*   Change \"Reach out today\" to \"DM for details\" (avoid implying immediate availability/unsolicited contact)."
+  "output": "00-hq/knowledge/R-b6-insight-20261211.md"
  }
 ]

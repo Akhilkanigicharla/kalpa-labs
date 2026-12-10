@@ -21,6 +21,7 @@ jobs:
           npm i -s --ignore-scripts --no-save ecc-agentshield@1.6.0
           npx --no-install agentshield scan --path . --format markdown > agentshield.md || true
           cat agentshield.md >> "$GITHUB_STEP_SUMMARY"
+          grep -v "^$" agentshield.md | head -400
           CRIT=$(grep -E '^\| Critical \|' agentshield.md | grep -oE '[0-9]+' | head -1)
           echo "critical findings: ${CRIT:-unknown}"
           [ "${CRIT:-1}" = "0" ]

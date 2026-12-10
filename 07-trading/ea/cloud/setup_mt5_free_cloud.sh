@@ -273,7 +273,8 @@ After=network-online.target
 [Service]
 Type=oneshot
 User=${MT5_USER}
-TimeoutStartSec=1500   # A480: GDELT often answers 429 (busy); the fetcher backs off up to ~10 min a call
+# A480: GDELT often answers 429 (busy); the fetcher backs off up to about 10 minutes a call
+TimeoutStartSec=1500
 ExecStart=/usr/bin/python3 /usr/local/bin/kalpa-news-tone.py "${MT5_DIR}/MQL5/Files/kalpa_news_tone.csv"
 EOF
 cat > /etc/systemd/system/kalpa-news.timer <<'EOF'

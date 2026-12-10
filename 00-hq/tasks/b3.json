@@ -1160,9 +1160,9 @@
   "world": "b3",
   "priority": "P2",
   "owner": "Echo",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-10T18:49:06Z",
-  "updated": "2026-12-10T18:53:20Z",
+  "updated": "2026-12-10T19:34:48Z",
   "tries": 1,
   "id": "K348",
   "context_chars": 40000,
@@ -1172,16 +1172,15 @@
   ],
   "output": "00-hq/knowledge/K348.md",
   "title": "A418 goldfish review: TG TET memory notes for Paper II Social Studies Content lines 35-50 (society, religion, culture)",
-  "details": "The text you get is a slice of 03-kits/exam-kits/memory/tg-tet.json holding 16 notes (fields 'topic', 'en', 'te') for TG TET Paper II 'Social Studies: Content' lines on social inequities, religion and culture. You are a B.Ed social-studies lecturer reading it cold. A row may say 'fine' only if you quote, in the 'quoted words' column, one exact sentence (10+ words) copied from that note's 'en' field. Otherwise quote the exact wrong words, say what is wrong, and give the correct version with an NCERT / TS SCERT Class VI-X textbook or government source. Check every number and date (Census 2011 sex ratio 943, child 918, Telangana 988; maternity leave 26 weeks 2017; Satyashodhak 1873, SNDP 1903, Self-Respect 1925, Mahad 1927, PCR Act 1955, Atrocities Act 1989; Hyderabad jagirs 1949, 1st Amendment 1951, AP ceiling 1973, Bhoodan 18 April 1951 100 acres; Tendulkar 21.9% 2011-12, NFSA 75/50% 5 kg, AAY 35 kg, PUCL 2001; UDHR 10 December 1948, RTI 30 days / 48 hours, 86th Amendment 2002, LSA Act 1987; Rosa Parks 1 December 1955, 28 August 1963, Greenpeace 1971, Bhopal 2-3 December 1984, Sakharov 1975; Alvars 12, Nayanars 63; Bonalu state festival 2014; Asiatic Society 1784, Brahmo 1828, Sati 1829, Singh Sabha 1873, Arya Samaj 1875, Andhra Jana Sangham 1921, Andhra Mahasabha 1930; Bommai 1994; ASI 1861, Ramappa UNESCO 25 July 2021; Prinsep 1837, 547 Jatakas; Ajanta 30 caves; Thousand Pillar 1163, Qutb Minar 1199, Hampi UNESCO 1986; Phalke 1913, Alam Ara 1931, Bhakta Prahlada 1931, Golconda Patrika 1926; hockey 8 golds, first Asian Games 1951). Also say if a Telugu note does not say the same as its English note. Do not invent lines. Columns: n | topic (first 6 words) | verdict (fine / wrong) | quoted words | correction + source.",
-  "vigil_notes": "FIX: incomplete, 5 of 16 required items. Write all 16, numbered 1 to 16."
+  "details": "The text you get is a slice of 03-kits/exam-kits/memory/tg-tet.json holding 16 notes (fields 'topic', 'en', 'te') for TG TET Paper II 'Social Studies: Content' lines on social inequities, religion and culture. You are a B.Ed social-studies lecturer reading it cold. A row may say 'fine' only if you quote, in the 'quoted words' column, one exact sentence (10+ words) copied from that note's 'en' field. Otherwise quote the exact wrong words, say what is wrong, and give the correct version with an NCERT / TS SCERT Class VI-X textbook or government source. Check every number and date (Census 2011 sex ratio 943, child 918, Telangana 988; maternity leave 26 weeks 2017; Satyashodhak 1873, SNDP 1903, Self-Respect 1925, Mahad 1927, PCR Act 1955, Atrocities Act 1989; Hyderabad jagirs 1949, 1st Amendment 1951, AP ceiling 1973, Bhoodan 18 April 1951 100 acres; Tendulkar 21.9% 2011-12, NFSA 75/50% 5 kg, AAY 35 kg, PUCL 2001; UDHR 10 December 1948, RTI 30 days / 48 hours, 86th Amendment 2002, LSA Act 1987; Rosa Parks 1 December 1955, 28 August 1963, Greenpeace 1971, Bhopal 2-3 December 1984, Sakharov 1975; Alvars 12, Nayanars 63; Bonalu state festival 2014; Asiatic Society 1784, Brahmo 1828, Sati 1829, Singh Sabha 1873, Arya Samaj 1875, Andhra Jana Sangham 1921, Andhra Mahasabha 1930; Bommai 1994; ASI 1861, Ramappa UNESCO 25 July 2021; Prinsep 1837, 547 Jatakas; Ajanta 30 caves; Thousand Pillar 1163, Qutb Minar 1199, Hampi UNESCO 1986; Phalke 1913, Alam Ara 1931, Bhakta Prahlada 1931, Golconda Patrika 1926; hockey 8 golds, first Asian Games 1951). Also say if a Telugu note does not say the same as its English note. Do not invent lines. Columns: n | topic (first 6 words) | verdict (fine / wrong) | quoted words | correction + source."
  },
  {
   "world": "b3",
   "priority": "P2",
   "owner": "Echo",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-10T18:49:06Z",
-  "updated": "2026-12-10T18:54:52Z",
+  "updated": "2026-12-10T19:37:24Z",
   "tries": 1,
   "id": "K349",
   "context_chars": 60000,
@@ -1191,8 +1190,7 @@
   ],
   "output": "00-hq/knowledge/K349.md",
   "title": "A418 prep: memory note drafts (EN + Telugu) for the 10 TG TET Paper II 'Social Studies: Pedagogy' lines",
-  "details": "Read 03-kits/exam-kits/exams/tg-tet.json, Paper II section 'Part IV option (b) Social Studies: Pedagogy'. Copy each of its 10 lines word for word (do not invent lines; if a line is the same as a Paper I line, say so). For each write one memory note: English 200-380 characters and Telugu 150-380 characters in Telugu script only (no Hindi), same content and the same digits in both. Use standard D.El.Ed / B.Ed social studies methods facts (NCF 2005, TS SCERT academic standards, methods such as project, source, field trip, story-telling; CCE under RTE 2009 Section 29) and mark any fact you are not sure of with UNVERIFIED. Columns: n | line (word for word) | English note | Telugu note | source.",
-  "vigil_notes": "FIX: incomplete, 5 of 10 required items. Write all 10, numbered 1 to 10."
+  "details": "Read 03-kits/exam-kits/exams/tg-tet.json, Paper II section 'Part IV option (b) Social Studies: Pedagogy'. Copy each of its 10 lines word for word (do not invent lines; if a line is the same as a Paper I line, say so). For each write one memory note: English 200-380 characters and Telugu 150-380 characters in Telugu script only (no Hindi), same content and the same digits in both. Use standard D.El.Ed / B.Ed social studies methods facts (NCF 2005, TS SCERT academic standards, methods such as project, source, field trip, story-telling; CCE under RTE 2009 Section 29) and mark any fact you are not sure of with UNVERIFIED. Columns: n | line (word for word) | English note | Telugu note | source."
  },
  {
   "id": "R-b3-tip-20261211",

@@ -390,5 +390,24 @@
   "output": "00-hq/knowledge/K321.md",
   "updated": "2026-12-09T08:46:38Z",
   "tries": 1
+ },
+ {
+  "id": "R-b6-insight-20261211",
+  "world": "b6",
+  "priority": "P2",
+  "owner": "Ledger",
+  "title": "AI FinOps + guardrails: one LinkedIn-style insight post from our consulting plan",
+  "details": "One 120-word post for small Indian businesses on cutting AI cost or adding guardrails, using only points in the plan. Consultant tone (Akhil is the consultant). No client names, no invented numbers.",
+  "read": [
+   "06-finops/README.md",
+   "06-finops/research/a150-consulting-plan.md"
+  ],
+  "status": "todo",
+  "created": "2026-12-11T00:00:00Z",
+  "recurring": "insight",
+  "playbook": "research-synthesist",
+  "updated": "2026-12-10T18:50:22Z",
+  "tries": 1,
+  "vigil_notes": "FIX:\n*   Remove \"proven\" (no case studies yet; violates \"no invented results\").\n*   Remove \"consultant team\" (Akhil is solo; implies non-existent staff).\n*   Remove \"no hidden fees\" (unverifiable legal claim; stick to listed prices).\n*   Remove \"clear ROI timeline\" (invented promise; ROI varies by client).\n*   Change \"Reach out today\" to \"DM for details\" (avoid implying immediate availability/unsolicited contact)."
  }
 ]

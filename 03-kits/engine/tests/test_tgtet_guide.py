@@ -233,3 +233,30 @@ def test_memory_notes_for_every_paper2_mathematics_line():
     assert (6 * 3 * 2 * 1) ** 0.5 == 6 and round(2 * 22 / 7 * 7) == 44 and round(22 / 7 * 49) == 154 and (3 * 3 + 4 * 4) ** 0.5 == 5
     assert abs(1 / 10 + 1 / 15 - 1 / 6) < 1e-12 and abs(1 - 0.8 * 0.9 - 0.28) < 1e-12
     assert "K338" in doc["review"]["source"] and "Mathematics done" in doc["review"]["open"]
+
+
+def test_memory_notes_for_every_paper2_science_content_line():
+    """A418, 10 Dec 2026: every Paper II 'Part IV option (a) Science: Content' line has an EN + TE note (25, right after
+    the 124 earlier notes; the app cuts at 400 characters); every number in English also appears in Telugu; worked
+    examples checked by arithmetic. Science Pedagogy (9 lines not in Paper I) is the next step."""
+    doc = json.loads((ROOT / "exam-kits/memory/tg-tet.json").read_text(encoding="utf-8"))
+    content = {s["name"]: s["topics"] for s in KIT["papers"][1]["sections"]}["Part IV option (a) Science: Content"]
+    assert len(content) == 25 and [n["topic"] for n in doc["notes"][124:149]] == content
+    assert len({n["topic"] for n in doc["notes"]}) == len(doc["notes"])
+    for n in doc["notes"][124:149]:
+        assert 120 <= len(n["en"]) <= 400 and 60 <= len(n["te"]) <= 400 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in doc["notes"][124:149])
+    for fact in ("76 cm of mercury", "ice 0.92 floats", "88 constellations", "23 August 2023", "water 1.33, glass 1.5",
+                 "Near point 25 cm", "20 Hz to 20,000 Hz", "17 m away (340 x 0.1 / 2)", "37 °C = 98.6 °F",
+                 "gives 10 m/s and 25 m", "2 x 9.8 x 10 = 196 J", "1 HP = 746 W", "(2 Ω + 3 Ω = 5 Ω)",
+                 "(6 Ω and 3 Ω give 2 Ω)", "4 g + 32 g = 36 g", "1 : 8 by mass", "6.022 x 10^23", "= 18 g",
+                 "Na is 2, 8, 1", "so Na 23", "18 groups, 7 periods", "CH4 tetrahedral 109°28'", "2Al → 2Fe",
+                 "206 bones", "10,000 J to 1,000 J to 100 J", "Nitrogen (78% of air)", "in 2002"):
+        assert fact in text, fact
+    assert 340 * 0.1 / 2 == 17 and 37 * 9 / 5 + 32 == 98.6 and 37 + 273 == 310 and 0 + 2 * 5 == 10 and 2 * 5 ** 2 / 2 == 25
+    assert round(2 * 9.8 * 10) == 196 and 2 + 3 == 5 and 6 * 3 / (6 + 3) == 2 and 2 * 2 + 32 == 36 == 2 * 18
+    assert 2 * 1 * 2 / 16 == 1 / 4 and 2 / 16 == 1 / 8 and (7 + 39) / 2 == 23 and 2 + 8 + 1 == 11 and 2 * 3 ** 2 == 18
+    assert 2 * 56 + 3 * 16 + 2 * 27 == 2 * 56 + 2 * 27 + 3 * 16 and 10000 // 10 // 10 == 100
+    assert "K337" in doc["review"]["source"] and "Science Content done" in doc["review"]["open"]

@@ -954,20 +954,19 @@
   "world": "b3",
   "priority": "P2",
   "owner": "Echo",
-  "context_chars": 60000,
+  "context_chars": 40000,
   "status": "todo",
   "created": "2026-12-10T08:30:00Z",
-  "updated": "2026-12-10T08:30:00Z",
+  "updated": "2026-12-10T12:40:00Z",
   "tries": 0,
   "id": "K337",
-  "min_items": 35,
+  "min_items": 25,
   "read": [
-   "03-kits/exam-kits/exams/tg-tet.json",
-   "03-kits/exam-kits/memory/tg-tet.json"
+   "03-kits/exam-kits/memory/tg-tet.json#L629-L755"
   ],
   "output": "00-hq/knowledge/K337.md",
-  "title": "A418 prep: memory note drafts (EN + Telugu) for the 35 TG TET Paper II 'Part IV option (a) Science: Content' (25) and 'Part IV option (a) Science: Pedagogy' (10) lines",
-  "details": "Read 03-kits/exam-kits/exams/tg-tet.json, Paper II sections 'Part IV option (a) Science: Content' (25) and 'Part IV option (a) Science: Pedagogy' (10). Number the rows 1 to 35 and copy each line word for word into the first column. For each line write one memory note a teacher candidate can revise in 30 seconds, in the style of memory/tg-tet.json: English 150-350 characters with a concrete fact, number, example or named method, and Telugu 150-350 characters with the same content and the same digits (TS SCERT Telugu-medium terms). Only standard school textbook and D.El.Ed/B.Ed facts; write 'unsure' instead of guessing a name, year or number. Table: | n | line | English note | Telugu note |."
+  "title": "A418 goldfish review: TG TET memory notes for the 25 Paper II Science content lines",
+  "details": "The text you get is a slice of 03-kits/exam-kits/memory/tg-tet.json holding 25 notes (fields 'topic', 'en', 'te') for the TG TET Paper II 'Science: Content' lines. You are a B.Ed physical-science and biology methods lecturer reading it cold. A row may say 'fine' only if you quote one exact phrase from that note's 'en' field. Otherwise quote the exact wrong words, say what is wrong, and give the correct version with a Class VI-X NCERT or Telangana SCERT textbook chapter. Recompute every worked example (2 m/s^2 for 5 s, 2 x 9.8 x 10, 2 Ω + 3 Ω, 6 Ω and 3 Ω in parallel, 4 g + 32 g, (7 + 39)/2, 340 x 0.1 / 2, 37 °C in °F) and check every date and number, and that each 'te' says the same as its 'en' in standard Telangana textbook Telugu terms. Write 'unsure' instead of guessing. Table: | n | topic (first 60 characters) | quoted words | problem | correct version and source |."
  },
  {
   "world": "b3",
@@ -1061,5 +1060,23 @@
   "output": "00-hq/knowledge/K342.md",
   "title": "A418 prep: memory note drafts (EN + Telugu) for the TG TET Paper II Telugu and English lines that are not in Paper I",
   "details": "Read 03-kits/exam-kits/exams/tg-tet.json. List the Paper II lines in sections 'Language I (Telugu)', 'Language II (English): Content' and 'Language II (English): Pedagogy' whose exact text does not appear in any Paper I section (about 28 lines). Copy each line word for word. For each write one memory note: English 150-350 characters and Telugu 150-350 characters with the same content and digits; Class VI-X grammar and B.Ed language methods facts only (Wren & Martin, NCERT, Telangana SCERT Telugu Vyakaranam). Write 'unsure' instead of guessing. Table: | n | section | line | English note | Telugu note |."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "context_chars": 40000,
+  "status": "todo",
+  "created": "2026-12-10T12:40:00Z",
+  "updated": "2026-12-10T12:40:00Z",
+  "tries": 0,
+  "id": "K343",
+  "min_items": 9,
+  "read": [
+   "03-kits/exam-kits/exams/tg-tet.json"
+  ],
+  "output": "00-hq/knowledge/K343.md",
+  "title": "A418 prep: memory note drafts (EN + Telugu) for the 9 TG TET Paper II 'Part IV option (a) Science: Pedagogy' lines",
+  "details": "Read 03-kits/exam-kits/exams/tg-tet.json, Paper II section 'Part IV option (a) Science: Pedagogy'. Skip 'Instructional Planning' (already done). Number the other 9 rows 1 to 9 and copy each line word for word into the first column. For each write one memory note a teacher candidate can revise in 30 seconds: English 150-350 characters with a concrete fact, name, year or named method (e.g. Armstrong's heuristic method, Bloom's taxonomy, NCF 2005, SCF 2011, CCE under RTE 2009 Section 29), and Telugu 150-350 characters with the same content and the same digits (TS SCERT Telugu-medium terms). Only standard D.El.Ed/B.Ed science-methods facts; write 'unsure' instead of guessing a name, year or number. Table: | n | line | English note | Telugu note |."
  }
 ]

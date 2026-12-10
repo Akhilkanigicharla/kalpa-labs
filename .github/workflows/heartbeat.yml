@@ -20,8 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-        with: { ref: main }  # the queues as the agents left them
+      - uses: actions/checkout@v4  # schedule/workflow_run check out the newest main, i.e. the queues as the agents left them
       - run: python3 00-hq/tools/test_heartbeat.py
       - name: Check the agents, alert on Telegram
         env:

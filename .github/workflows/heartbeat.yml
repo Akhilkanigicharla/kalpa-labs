@@ -1,25 +1,46 @@
-# A446: are the always-on agents still running? Telegrams Akhil if the agents workflow has had no successful run in 3 hours.
+# A446: are the always-on agents still running? Telegrams Akhil (private chat) when:
+#   - the agents workflow has had no green run in 3 hours (always sent),
+#   - the agents run that just finished failed, or every free model refused 2+ tasks in 3 h (each at most once per 6 h).
+# Logic + tests: 00-hq/tools/heartbeat.py, test_heartbeat.py.
+# 10 Dec 2026: GitHub's cron ran this only 5 times in 4 days (12 a day planned), so it now also runs after every
+# agents run (workflow_run), and the Cloudflare timer (cf-timer, once C65 is done) starts it every 2 h on time.
 name: heartbeat
 on:
   schedule:
-    - cron: "13 */2 * * *"   # every 2 hours, odd minute
+    - cron: "13 */2 * * *"   # every 2 hours, odd minute (best effort: GitHub drops most slots)
+  workflow_run:
+    workflows: [agents]
+    types: [completed]
   workflow_dispatch:
 permissions: { actions: read, contents: read }
+concurrency: { group: heartbeat, cancel-in-progress: false }
 jobs:
   check:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'cancelled' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Last successful agents run
+      - uses: actions/checkout@v4
+        with: { ref: main }  # the queues as the agents left them
+      - run: python3 00-hq/tools/test_heartbeat.py
+      - name: Check the agents, alert on Telegram
         env:
           GH_TOKEN: ${{ github.token }}
           TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
         run: |
           last=$(gh run list -R "$GITHUB_REPOSITORY" -w agents -s success -L 1 --json updatedAt -q '.[0].updatedAt')
-          age=$(( ( $(date +%s) - $(date -d "${last:-1970-01-01}" +%s) ) / 60 ))
-          echo "last success: ${last:-never} (${age} min ago)"
-          [ "$age" -le 180 ] && exit 0
-          [ -n "$TOKEN" ] && curl -s -o /dev/null --max-time 20 "https://api.telegram.org/bot${TOKEN}/sendMessage" \
-            --data-urlencode chat_id=1905524851 \
-            --data-urlencode "text=⚠️ Kalpa agents have not finished a run for ${age} min. Check GitHub → Actions → agents."
+          # last alert = newest failed heartbeat run other than this one (mutes repeats of the 6 h alarms)
+          alert=$(gh run list -R "$GITHUB_REPOSITORY" -w heartbeat -s failure -L 5 --json databaseId,updatedAt \
+                    -q "[.[] | select(.databaseId != $GITHUB_RUN_ID)][0].updatedAt // \"\"")
+          echo "last green agents run: ${last:-never}; last alert: ${alert:-none}; trigger: ${GITHUB_EVENT_NAME} ${CONCLUSION}"
+          msg=$(python3 00-hq/tools/heartbeat.py --last-success "$last" --last-alert "$alert" --conclusion "$CONCLUSION") && exit 0
+          echo "$msg"
+          if [ -n "$TOKEN" ]; then
+            curl -s -o /dev/null --max-time 20 "https://api.telegram.org/bot${TOKEN}/sendMessage" \
+              --data-urlencode chat_id=1905524851 \
+              --data-urlencode "text=${msg}"
+          else
+            echo "::warning::TELEGRAM_BOT_TOKEN is not set, so this alert reached nobody"
+          fi
           exit 1

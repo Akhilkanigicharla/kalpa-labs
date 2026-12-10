@@ -9,7 +9,7 @@ body: IIT Madras (organising institute, GATE 2027)
 category: entrance
 official_site: https://gate2027.iitm.ac.in
 languages: [en]
-checked_on: 2026-12-05
+checked_on: 2026-12-10
 
 stages:
   - {name: "Single Computer Based Test (CBT) in English: 3 hours, 65 questions, 100 marks. General Aptitude 10 questions for 15 marks + CS paper 55 questions for 85 marks (Engineering Mathematics 13 marks + other CS subjects 72 marks)"}
@@ -19,12 +19,12 @@ stages:
 key_dates:
   - {event: "City allotment notification", status: CONFIRMED, date: 2027-01-04, source: "https://gate2027.iitm.ac.in/important_dates", note: "Official important-dates page and Information Brochure (revised 17 Oct 2026), read 5 Dec 2026. All dates are liable to change."}
   - {event: "Admit card download", status: NOT_ANNOUNCED, date: null, source: "https://gate2027.iitm.ac.in/important_dates", note: "The official site says TBA (to be announced) on 5 Dec 2026. The date will be put on gate2027.iitm.ac.in."}
-  - {event: "Exam day (one session per paper; your paper's day is on the admit card)", status: CONFIRMED, date: 2027-02-06, source: "https://gate2027.iitm.ac.in/important_dates", note: "Official important-dates page and Information Brochure (revised 17 Oct 2026), read 5 Dec 2026. Sessions: 9:30 AM to 12:30 PM and 2:30 PM to 5:30 PM. The paper-wise schedule was not on the official site on 5 Dec 2026. All dates are liable to change."}
-  - {event: "Exam day (one session per paper; your paper's day is on the admit card)", status: CONFIRMED, date: 2027-02-07, source: "https://gate2027.iitm.ac.in/important_dates", note: "Official important-dates page and Information Brochure (revised 17 Oct 2026), read 5 Dec 2026. Sessions: 9:30 AM to 12:30 PM and 2:30 PM to 5:30 PM. The paper-wise schedule was not on the official site on 5 Dec 2026. All dates are liable to change."}
-  - {event: "Exam day (one session per paper; your paper's day is on the admit card)", status: CONFIRMED, date: 2027-02-13, source: "https://gate2027.iitm.ac.in/important_dates", note: "Official important-dates page and Information Brochure (revised 17 Oct 2026), read 5 Dec 2026. Sessions: 9:30 AM to 12:30 PM and 2:30 PM to 5:30 PM. The paper-wise schedule was not on the official site on 5 Dec 2026. All dates are liable to change."}
-  - {event: "Exam day (one session per paper; your paper's day is on the admit card)", status: CONFIRMED, date: 2027-02-14, source: "https://gate2027.iitm.ac.in/important_dates", note: "Official important-dates page and Information Brochure (revised 17 Oct 2026), read 5 Dec 2026. Sessions: 9:30 AM to 12:30 PM and 2:30 PM to 5:30 PM. The paper-wise schedule was not on the official site on 5 Dec 2026. All dates are liable to change."}
-  - {event: "Exam day (one session per paper; your paper's day is on the admit card)", status: CONFIRMED, date: 2027-02-20, source: "https://gate2027.iitm.ac.in/important_dates", note: "Official important-dates page and Information Brochure (revised 17 Oct 2026), read 5 Dec 2026. Sessions: 9:30 AM to 12:30 PM and 2:30 PM to 5:30 PM. The paper-wise schedule was not on the official site on 5 Dec 2026. All dates are liable to change."}
-  - {event: "Exam day (one session per paper; your paper's day is on the admit card)", status: CONFIRMED, date: 2027-02-21, source: "https://gate2027.iitm.ac.in/important_dates", note: "Official important-dates page and Information Brochure (revised 17 Oct 2026), read 5 Dec 2026. Sessions: 9:30 AM to 12:30 PM and 2:30 PM to 5:30 PM. The paper-wise schedule was not on the official site on 5 Dec 2026. All dates are liable to change."}
+  - {event: "Exam day (your paper's day and session are on the admit card)", status: CONFIRMED, date: 2027-02-06, source: "https://gate2027.iitm.ac.in/important_dates", note: "Official important-dates page and Information Brochure (revised 17 Oct 2026), read 5 Dec 2026. Sessions: 9:30 AM to 12:30 PM and 2:30 PM to 5:30 PM. The paper-wise schedule was not on the official site on 5 Dec 2026. All dates are liable to change."}
+  - {event: "Exam day (your paper's day and session are on the admit card)", status: CONFIRMED, date: 2027-02-07, source: "https://gate2027.iitm.ac.in/important_dates", note: "Official important-dates page and Information Brochure (revised 17 Oct 2026), read 5 Dec 2026. Sessions: 9:30 AM to 12:30 PM and 2:30 PM to 5:30 PM. The paper-wise schedule was not on the official site on 5 Dec 2026. All dates are liable to change."}
+  - {event: "Exam day (your paper's day and session are on the admit card)", status: CONFIRMED, date: 2027-02-13, source: "https://gate2027.iitm.ac.in/important_dates", note: "Official important-dates page and Information Brochure (revised 17 Oct 2026), read 5 Dec 2026. Sessions: 9:30 AM to 12:30 PM and 2:30 PM to 5:30 PM. The paper-wise schedule was not on the official site on 5 Dec 2026. All dates are liable to change."}
+  - {event: "Exam day (your paper's day and session are on the admit card)", status: CONFIRMED, date: 2027-02-14, source: "https://gate2027.iitm.ac.in/important_dates", note: "Official important-dates page and Information Brochure (revised 17 Oct 2026), read 5 Dec 2026. Sessions: 9:30 AM to 12:30 PM and 2:30 PM to 5:30 PM. The paper-wise schedule was not on the official site on 5 Dec 2026. All dates are liable to change."}
+  - {event: "Exam day (your paper's day and session are on the admit card)", status: CONFIRMED, date: 2027-02-20, source: "https://gate2027.iitm.ac.in/important_dates", note: "Official important-dates page and Information Brochure (revised 17 Oct 2026), read 5 Dec 2026. Sessions: 9:30 AM to 12:30 PM and 2:30 PM to 5:30 PM. The paper-wise schedule was not on the official site on 5 Dec 2026. All dates are liable to change."}
+  - {event: "Exam day (your paper's day and session are on the admit card)", status: CONFIRMED, date: 2027-02-21, source: "https://gate2027.iitm.ac.in/important_dates", note: "Official important-dates page and Information Brochure (revised 17 Oct 2026), read 5 Dec 2026. Sessions: 9:30 AM to 12:30 PM and 2:30 PM to 5:30 PM. The paper-wise schedule was not on the official site on 5 Dec 2026. All dates are liable to change."}
   - {event: "Result", status: CONFIRMED, date: 2027-03-19, source: "https://gate2027.iitm.ac.in/important_dates", note: "Announcement of results: official important-dates page and Information Brochure (revised 17 Oct 2026), read 5 Dec 2026. All dates are liable to change."}
 
 plan: {topics_per_day: 2, reminder_time: "07:30", revision_days: [1, 3, 7, 21]}
@@ -210,7 +210,7 @@ guide:
       items:
         - en: "180 minutes for 65 questions is under 3 minutes a question. Time every mock, and write down where the minutes went."
         - en: "General Aptitude and Engineering Mathematics together carry 28 of the 100 marks. Give them a fixed slot every week."
-        - en: "Solve the official papers of 2021 to 2026 as timed papers and mark them with the official answer keys."
+        - en: "Solve the official papers of 2021 to 2026 as timed papers and mark them with the official answer keys. The 2027 syllabus dropped some topics (for example SMTP, FTP, UDP, ARP, DHCP, ICMP and secondary storage), so skip those questions."
 resources:
   mocks:
     - title: "GATE 2027 official mock tests (CS-1 and CS-2)"

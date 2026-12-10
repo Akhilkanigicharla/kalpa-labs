@@ -195,6 +195,21 @@ jobs:
         working-directory: 03-kits/explainers
         run: python test_clips.py
 
+  kit-shop:
+    # Exam kits on sale: syllabus/date data vs the official texts, and every shop page at 390 px (light + dark taps,
+    # contrast, SEO, the self-hosted Telugu font). Added 10 Dec 2026 so the pages buyers see are tested on every push.
+    runs-on: ubuntu-24.04  # pinned 13 Nov 2026: ubuntu-latest is 26.04, Playwright 1.56 has no Chromium for it
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pyyaml==6.0.3 pytest==9.1.1 playwright==1.56.0 && python -m playwright install --with-deps chromium
+      - name: Kit data vs the official syllabus texts and dates
+        run: python -m pytest -q 03-kits/engine/tests
+      - name: Kit shop pages (content, prices, CSP, font, 390 px tap sweep light + dark)
+        run: python -m pytest -q 03-kits/shop/test_shop.py
+
   jobcard:
     runs-on: ubuntu-24.04  # pinned 13 Nov 2026: ubuntu-latest is 26.04, Playwright 1.56 has no Chromium for it
     timeout-minutes: 10

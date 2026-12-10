@@ -191,3 +191,15 @@ def test_a126_csp_lets_same_origin_fetch_robots(site):
     """Lighthouse fetches /robots.txt from the page; default-src 'none' blocked it (SEO 92 -> must stay >= 95)."""
     for p in site[1]:
         assert "connect-src 'self'" in html(site, p)
+
+
+def test_telugu_uses_the_approved_noto_font_and_it_loads(site):
+    """Akhil, 5 Dec 2026: the machine-looking Telugu font was replaced by Noto Sans Telugu. The shop ships that font itself
+    (OFL licence beside it) and its CSP lets it load; without font-src each phone fell back to its own Telugu font."""
+    out = site[0]
+    for f in [*S.TE_FONTS.values(), "OFL-noto.txt"]:
+        assert (out / "fonts" / f).stat().st_size > 1000, f
+    for p in site[1]:
+        h = html(site, p)
+        assert "font-src 'self'" in h and '[lang=te]{font-family:"Noto Sans Telugu"' in h
+        assert '.te{font-family:"Noto Sans Telugu"' in h and "/fonts/noto-sans-telugu-telugu-400-normal.woff2" in h

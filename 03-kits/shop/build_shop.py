@@ -41,7 +41,8 @@ a{color:var(--accent)}
 .once{display:inline-block;background:var(--accent);color:var(--accent-fg);font-weight:700;border-radius:var(--r-s);padding:4px 10px;margin:8px 0}
 h2{font:400 22px/1.2 var(--f-display);margin:28px 0 8px}
 h3{font-size:17px;margin:0 0 4px}
-.te{font-family:"Anek Telugu",var(--f-body);color:var(--muted);display:block;font-size:15px}
+[lang=te]{font-family:"Noto Sans Telugu",var(--f-body)}
+.te{font-family:"Noto Sans Telugu",var(--f-body);color:var(--muted);display:block;font-size:15px}
 .hero .once{color:var(--accent-fg)}.hero .te{color:var(--hero-mute)}
 .card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-m);padding:16px;margin:10px 0;box-shadow:var(--shadow)}
 .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
@@ -120,11 +121,22 @@ def _origin(base):
     return f"{scheme}://{rest.partition('/')[0]}"
 
 
+FONTS = HERE.parent / "tracker-app" / "web" / "fonts"   # Noto Sans Telugu: the reading font Akhil approved for the kits (5 Dec 2026)
+TE_FONTS = {400: "noto-sans-telugu-telugu-400-normal.woff2", 600: "noto-sans-telugu-telugu-600-normal.woff2"}
+
+
+def font_css(base):
+    """Self-hosted Telugu font (OFL), so Telugu reads the same on every phone instead of each phone's own fallback."""
+    return "".join(f'@font-face{{font-family:"Noto Sans Telugu";src:url({_pre(base)}/fonts/{f}) format("woff2");'
+                   f'font-weight:{"400" if w == 400 else "500 700"};font-display:swap;unicode-range:U+0C00-0C7F,U+200C-200D,U+25CC}}'
+                   for w, f in TE_FONTS.items())
+
+
 def page(path, title, desc, body, ld, base):
     url = base + "/" + path.removesuffix("index.html")
-    style = "\n" + E.TOKENS.read_text(encoding="utf-8") + CSS
+    style = "\n" + font_css(base) + E.TOKENS.read_text(encoding="utf-8") + CSS
     sha = "'sha256-" + base64.b64encode(hashlib.sha256(style.encode("utf-8")).digest()).decode() + "'"
-    csp = (f"default-src 'none'; style-src {sha}; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'")
+    csp = (f"default-src 'none'; style-src {sha}; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'")
     ldj = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -246,6 +258,9 @@ def build(out=DIST, base=None):
         f.write_text(page(path, title, desc, body, ld, base), encoding="utf-8")
     (out / "404.html").write_text(NOT_FOUND, encoding="utf-8")
     shutil.copy(ROOT / "00-hq" / "site" / "og.png", out / "og.png")
+    (out / "fonts").mkdir()
+    for f in [*TE_FONTS.values(), "OFL-noto.txt"]:
+        shutil.copy(FONTS / f, out / "fonts" / f)
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
     locs = "".join(f"<url><loc>{base}/{p.removesuffix('index.html')}</loc></url>" for p in pages)
     (out / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{locs}</urlset>\n', encoding="utf-8")

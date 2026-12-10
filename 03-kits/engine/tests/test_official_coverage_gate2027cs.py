@@ -127,7 +127,7 @@ def test_dates_are_the_official_ones():
     assert len(admit) == 1 and admit[0]["status"] == "NOT_ANNOUNCED" and admit[0]["date"] is None
     assert "Admit Cards download To be Announced (TBA)" in FLAT and re.search(r"Admit Card download\s+TBA", _part(4))
     assert "Forenoon: 9:30 AM to 12:30 PM" in FLAT and "Afternoon: 2:30 PM to 5:30 PM" in FLAT
-    assert str(YAML["checked_on"]) == "2026-12-05" and YAML["official_site"] == SITE
+    assert str(YAML["checked_on"]) == "2026-12-10" and YAML["official_site"] == SITE
 
 
 def test_exam_guide_says_only_what_the_brochure_and_the_2026_cut_off_page_say():

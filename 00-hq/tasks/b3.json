@@ -1066,9 +1066,9 @@
   "priority": "P2",
   "owner": "Echo",
   "context_chars": 40000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-10T12:40:00Z",
-  "updated": "2026-12-10T12:54:28Z",
+  "updated": "2026-12-10T13:35:27Z",
   "tries": 1,
   "id": "K343",
   "min_items": 9,
@@ -1077,7 +1077,6 @@
   ],
   "output": "00-hq/knowledge/K343.md",
   "title": "A418 goldfish review: TG TET memory notes for the 9 Paper II Science Pedagogy lines",
-  "details": "The text you get is a slice of 03-kits/exam-kits/memory/tg-tet.json holding 9 notes (fields 'topic', 'en', 'te') for the TG TET Paper II 'Science: Pedagogy' lines. You are a B.Ed science-methods lecturer reading it cold. A row may say 'fine' only if you quote, in the 'quoted words' column, one exact sentence (10+ words) copied from that note's 'en' field. Otherwise quote the exact wrong words, say what is wrong, and give the correct version with a D.El.Ed/B.Ed science-methods textbook or NCF 2005 / RTE 2009 source. Check every name and date (Schwab, Aryabhatiya 499 CE, Raman effect 28 February 1928 and Nobel 1930, Article 51A(h), Bloom 1956, Armstrong, Kilpatrick, Dewey, Edgar Dale, Yash Pal, NCF 2005's 6 validities for science, SCF-2011, the 4 Telangana FA tools) and recompute the item-analysis example ((20 + 10) / 50 and (20 - 10) / 25). Check that each 'te' says the same as its 'en' in standard Telangana Telugu-medium terms. Write 'unsure' instead of guessing. Table: | n | topic (first 60 characters) | quoted words | problem | correct version and source |.",
-  "vigil_notes": "FIX: incomplete, 1 of 9 required items. Write all 9, numbered 1 to 9."
+  "details": "The text you get is a slice of 03-kits/exam-kits/memory/tg-tet.json holding 9 notes (fields 'topic', 'en', 'te') for the TG TET Paper II 'Science: Pedagogy' lines. You are a B.Ed science-methods lecturer reading it cold. A row may say 'fine' only if you quote, in the 'quoted words' column, one exact sentence (10+ words) copied from that note's 'en' field. Otherwise quote the exact wrong words, say what is wrong, and give the correct version with a D.El.Ed/B.Ed science-methods textbook or NCF 2005 / RTE 2009 source. Check every name and date (Schwab, Aryabhatiya 499 CE, Raman effect 28 February 1928 and Nobel 1930, Article 51A(h), Bloom 1956, Armstrong, Kilpatrick, Dewey, Edgar Dale, Yash Pal, NCF 2005's 6 validities for science, SCF-2011, the 4 Telangana FA tools) and recompute the item-analysis example ((20 + 10) / 50 and (20 - 10) / 25). Check that each 'te' says the same as its 'en' in standard Telangana Telugu-medium terms. Write 'unsure' instead of guessing. Table: | n | topic (first 60 characters) | quoted words | problem | correct version and source |."
  }
 ]

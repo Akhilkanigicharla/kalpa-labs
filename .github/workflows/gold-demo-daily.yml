@@ -46,7 +46,7 @@ jobs:
           git add 07-trading/reports/demo-daily
           git diff --cached --quiet && exit 0
           git commit -q -m "b7 gold: demo vs replay $(date -u +%F)"
-          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done; exit 1
+          for _ in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done; exit 1
       - name: Telegram (private chat)
         if: steps.window.outputs.run == '1'
         env:

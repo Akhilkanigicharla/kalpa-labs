@@ -1,0 +1,14 @@
+[Unit]
+Description=Kalpa on-time timer: n8n ping + GitHub workflow starts (00-hq/n8n-oracle/kalpa_timer.py)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/bin/kalpa-timer
+TimeoutStartSec=120
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadOnlyPaths=/etc/kalpa

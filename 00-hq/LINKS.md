@@ -57,6 +57,8 @@ All artifacts are listed at https://claude.ai/code/artifacts
 - Trademark: "KALPA" is registered by others in class 42, so each product carries its own brand. "BOTBHAI": no record found in IP India (checked 12 Oct 2026).
 
 - **Kalpavruksha CEO Room** (agents dashboard, source `00-hq/design/ceo-room-dashboard.html` + `ceo-room-office.js/.css` (live robot office, A137; live n8n sources `kl_tasks`, `kl_queue`): cloud workers, robot office, development, marketing, Kingdom game): https://claude.ai/artifact/CKKijmDLbL6hAkn5BFibpC — roadmap data from `python3 00-hq/tools/roadmap_json.py`
+  - 11 Dec 2026: Home opens with **Company right now** (each world: what is live, money received from `00-hq/revenue/received.csv` only, agent jobs in 7 days, your open steps; `00-hq/tools/company_status.py`, live text in `00-hq/status/worlds.json`). Every file dataset, the robot rooms included (no Cloudflare connector needed any more), is rebuilt by `bash 00-hq/tools/ceo_room_refresh.sh OUT`. The page itself lives in the artifact's store (files/index.html, office.js, rooms.js, team.js, company.js = `00-hq/design/ceo-room-company.js`); the repo copy of index.html is older.
+- **Kalpa Labs HQ office** (canvas office): https://claude.ai/artifact/FFjgEcM3KWhm1DynKEKSTQ — rebuilt 11 Dec from real jobs with `python3 00-hq/tools/hq_office.py 00-hq/design/hq-office-template.html roster.json kl_tasks.json out.html`.
 
 - Supabase **ledger-peaks** (b6, free, Mumbai): https://wnntkohwhhinxrraquxu.supabase.co (made 24 Oct 2026 by Akhil; keys only in secrets)
 

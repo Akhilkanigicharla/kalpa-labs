@@ -11,8 +11,6 @@ on:
         type: choice
         default: Demo_v12_E8rules_10K.set
         options: [Demo_v12_E8rules_10K.set, Demo_v14_E8rules_10K.set, E8_Pro_10K_v12_challenge.set, E8_Pro_10K_v12_funded.set]
-  push:
-    branches: [gold-deploy-v14]   # A480: Akhil's pick on 11 Dec, v1.4 on the MetaQuotes demo
 permissions: { contents: read }
 concurrency: { group: gold-bot-deploy, cancel-in-progress: false }
 jobs:
@@ -43,9 +41,19 @@ jobs:
           [[ "$PRESET" =~ ^(Demo_|E8_)[A-Za-z0-9._-]+\.set$ ]] || { echo "::error::preset not allowed"; exit 1; }
           O=(-i "$HOME/.ssh/oracle" -o BatchMode=yes -o ConnectTimeout=20)
           scp "${O[@]}" Kalpa_Gold_EA_v12_E8.zip 07-trading/ea/cloud/setup_mt5_free_cloud.sh "$U@$HOST:~/"
+          # Run detached on the server: on the 1 GB server the SSH session dropped right after a good install
+          # (11 Dec, exit 255), so the install must not depend on this connection. Then poll its log.
           # PRESET is checked above and is meant to expand on this side
           # shellcheck disable=SC2029
-          ssh "${O[@]}" "$U@$HOST" "sudo KEEP_LOGIN=1 PRESET=$PRESET bash ~/setup_mt5_free_cloud.sh ~/Kalpa_Gold_EA_v12_E8.zip"
+          ssh "${O[@]}" "$U@$HOST" "rm -f ~/kalpa-deploy.log; sudo nohup env KEEP_LOGIN=1 PRESET=$PRESET bash ~/setup_mt5_free_cloud.sh ~/Kalpa_Gold_EA_v12_E8.zip > ~/kalpa-deploy.log 2>&1 < /dev/null &"
+          for _ in $(seq 1 80); do
+            sleep 30
+            out="$(ssh "${O[@]}" "$U@$HOST" 'tail -n 4 ~/kalpa-deploy.log' 2>/dev/null || true)"
+            echo "$out" | tail -n 1
+            if grep -q "==> Done" <<<"$out"; then ssh "${O[@]}" "$U@$HOST" 'cat ~/kalpa-deploy.log'; exit 0; fi
+            if grep -q "FAIL" <<<"$out"; then ssh "${O[@]}" "$U@$HOST" 'cat ~/kalpa-deploy.log'; exit 1; fi
+          done
+          echo "::error::install did not finish in 40 minutes"; exit 1
       - name: Status after 3 minutes
         env: { HOST: "${{ vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}" }
         run: |

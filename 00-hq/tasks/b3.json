@@ -1203,9 +1203,11 @@
    "03-kits/README.md",
    "03-kits/PLAN.md"
   ],
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-11T00:00:00Z",
   "recurring": "tip",
-  "playbook": "marketing-content-creator"
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-10T19:41:31Z",
+  "output": "00-hq/knowledge/R-b3-tip-20261211.md"
  }
 ]

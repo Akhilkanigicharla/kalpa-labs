@@ -102,6 +102,7 @@ def day_totals(folder=USAGE_DIR, skip=None):
 
 
 def load_usage(world, folder=USAGE_DIR):
+    RUN_SKIP.clear()
     own = {}
     try:
         own = json.load(open(os.path.join(folder, world + ".json"), encoding="utf-8"))
@@ -140,6 +141,22 @@ def at_cap(key, model):
     return m >= CAP_MODEL.get(key, 10**9) or p >= CAP_PROVIDER.get(key, 10**9)
 
 
+RUN_SKIP = set()  # providers that still answered 429 after the wait, but not for the day: skipped until the next run
+
+
+def daily_cap_hit(key, err):
+    """10 Dec 2026: one 429 from a busy free model (OpenRouter free = 20 requests/min, and upstream hosts throttle
+    popular :free models) used to mark OpenRouter "spent" for the whole UTC day across all worlds, after as few as
+    3 calls of the 50 allowed. Now only a 429 that names a daily limit, or one after 80% of the cap was counted, does."""
+    try:
+        body = (err.read() or b"").decode("utf-8", "replace").lower()
+    except Exception:
+        body = ""
+    if re.search(r"per[- ]?day|daily", body):
+        return True
+    return used(key, "")[1] >= 0.8 * CAP_PROVIDER.get(key, 10**9)
+
+
 def count(key, model):
     used(key, model)  # rolls the day over if needed
     k = f"{key}|{model}"
@@ -152,6 +169,9 @@ def call(models, messages, env, post):
             continue
         if at_cap(key, model):  # free daily cap reached: don't waste a request (and a 30 s wait) on a sure 429
             print(f"  model {model} skipped: free daily cap reached", file=sys.stderr)
+            continue
+        if key in RUN_SKIP:
+            print(f"  model {model} skipped: provider rate-limited this run", file=sys.stderr)
             continue
         if "{CLOUDFLARE_ACCOUNT_ID}" in url:  # account id is part of the Cloudflare URL
             if not env.get("CLOUDFLARE_ACCOUNT_ID"):
@@ -173,8 +193,12 @@ def call(models, messages, env, post):
                     count(key, model)
                     body = post(url, hdr, pay)
                 except urllib.error.HTTPError as e2:
-                    if e2.code == 429 and key in CAP_PROVIDER and key not in USAGE["spent"]:
-                        USAGE["spent"].append(key)  # still 429 after the wait: today's free requests are used up
+                    if e2.code == 429 and key in CAP_PROVIDER:
+                        if daily_cap_hit(key, e2):
+                            if key not in USAGE["spent"]:
+                                USAGE["spent"].append(key)  # today's free requests are used up (all worlds skip it until UTC midnight)
+                        else:
+                            RUN_SKIP.add(key)  # per-minute or busy-upstream 429: skip this provider for the rest of this run only
                     raise
             choice = (body.get("choices") or [{}])[0]
             text = choice.get("message", {}).get("content") or ""

@@ -195,6 +195,23 @@ def to_sql(agents, runs, meta):
     return "\n".join(s)
 
 
+RUNS_AS = {"ready": "runs by itself (program or n8n)", "on call": "Claude, on schedule or when asked",
+           "needs you": "needs Akhil (Claude prepares it)", "planned": "designed, not built yet"}
+
+
+def files(agents, runs, meta, roster, out):
+    """Same rows as DASHBOARD_SQL gives, written in the D1 answer shape [{"results": rows}] so the page's loader is unchanged."""
+    live = {a["name"].lower() for a in agents}
+    rows = [{k: a.get(k) for k in ("id", "name", "room", "team", "runs_as", "state", "task", "detail", "updated_at")} for a in agents]
+    rows += [{"id": "roster:" + r["id"], "name": r["name"], "room": r["room"], "team": r["team"], "runs_as": RUNS_AS.get(r["state"], RUNS_AS["planned"]),
+              "state": r["state"], "task": r["task"], "detail": r["id"], "updated_at": ""} for r in roster if r["name"].lower() not in live]
+    rows.sort(key=lambda r: (str(r["room"]), str(r["name"])))
+    sets = {"live_agents": rows, "live_runs": runs, "live_meta": [{"k": k, "v": v} for k, v in meta.items()]}
+    for name, data in sets.items():
+        json.dump([{"results": data}], open(os.path.join(out, name + ".json"), "w", encoding="utf-8"))
+    return {k: len(v) for k, v in sets.items()}
+
+
 def build(root=ROOT, runs=None, t=None):
     tasks = load_tasks(root)
     runs = run_rows(runs or [])
@@ -216,6 +233,10 @@ def main(argv):
         print(f"github runs unavailable: {type(e).__name__}", file=sys.stderr)
         raw = []
     agents, runs, meta = build(runs=raw)
+    if "--files" in argv:  # 11 Dec 2026: the CEO Room reads these as files, so it no longer needs the Cloudflare connector
+        out = argv[argv.index("--files") + 1]
+        print(json.dumps(files(agents, runs, meta, roster_rows(registry_agents()), out)))
+        return
     if "--json" in argv:
         print(json.dumps({"agents": agents, "runs": runs, "meta": meta}, indent=1))
     else:

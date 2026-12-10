@@ -1,0 +1,681 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Kalpa Labs HQ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: night-shift office floor (canvas game world) left, operations console right; stacks on phones. */
+:root{
+  --bg:#0b1222; --panel:#111a30; --panel-2:#16213c; --line:#24345a; --ink:#e7eefc; --muted:#8fa3c8;
+  --accent:#ffc96b; --ok:#5be3a6; --warn:#ffb547; --bad:#ff7a7a;
+  --f-display:"Pixelify Sans", "Trebuchet MS", system-ui, sans-serif;
+  --f-body:"Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 28px}
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;justify-content:space-between;max-width:1480px;margin:0 auto 14px}
+.brand h1{font-family:var(--f-display);font-weight:700;font-size:28px;letter-spacing:.5px;margin:0;line-height:1.1;text-wrap:balance}
+.brand p{margin:4px 0 0;color:var(--muted);max-width:62ch}
+.chip{display:inline-flex;align-items:center;gap:6px;font:500 12px var(--f-body);padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--panel-2);color:var(--muted);white-space:normal;max-width:100%}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,button{font:500 13px var(--f-body);color:var(--ink);background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:7px 11px;cursor:pointer}
+button:hover,select:hover{border-color:#3a5288}
+button:focus-visible,select:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button[aria-pressed="true"]{background:#24345a;border-color:var(--accent);color:#fff}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;max-width:1480px;margin:0 auto}
+@media (max-width:1020px){.grid{grid-template-columns:minmax(0,1fr)}}
+.stage{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px}
+.stagewrap{overflow-x:auto;border-radius:8px}
+canvas{display:block;border-radius:8px;cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;padding:10px 4px 2px;color:var(--muted);font-size:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:10px;height:10px;border-radius:3px}
+aside{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;max-height:calc(100vh - 40px);position:sticky;top:12px}
+@media (max-width:1020px){aside{position:static;max-height:none}}
+.tabs{display:flex;gap:4px;padding:8px;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;padding:7px 4px;font-size:12.5px}
+.pane{padding:14px;overflow:auto;min-height:0}
+.pane[hidden]{display:none!important}
+.agent-head{display:flex;gap:12px;align-items:center}
+.avatar{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:700 18px var(--f-display);color:#0b1222;flex:none}
+.agent-head h2{margin:0;font:700 20px var(--f-display)}
+.agent-head .role{color:var(--muted);font-size:13px}
+.kv{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px 10px;margin:14px 0;font-size:13px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.mono{font-family:var(--f-mono);font-size:12px}
+.status{font:600 11.5px var(--f-body);padding:2px 8px;border-radius:999px;display:inline-block}
+.s-ok{background:rgba(91,227,166,.14);color:var(--ok)}
+.s-pr{background:rgba(255,201,107,.14);color:var(--accent)}
+.doing{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px}
+.doing b{display:block;font:600 11px var(--f-body);letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+a.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#0b1222;background:var(--accent);border-radius:8px;padding:7px 12px;font:600 13px var(--f-body)}
+.note{color:var(--muted);font-size:12px;margin-top:10px}
+.feed{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.feed li{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px}
+.feed .meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:11.5px;margin-bottom:3px}
+.feed .who{color:var(--ink);font-weight:600}
+.roster{width:100%;border-collapse:collapse;font-size:12.5px}
+.roster th{text-align:left;color:var(--muted);font-weight:500;font-size:11px;letter-spacing:.5px;text-transform:uppercase;padding:6px 6px;border-bottom:1px solid var(--line);position:sticky;top:-14px;background:var(--panel)}
+.roster td{padding:7px 6px;border-bottom:1px solid #1b2847;vertical-align:top}
+.roster tr{cursor:pointer}
+.roster tr:hover td{background:#152039}
+.roster a{color:var(--accent)}
+h3{font:700 15px var(--f-display);margin:16px 0 8px;letter-spacing:.3px}
+h3:first-child{margin-top:0}
+.check{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.check li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;font-size:13px}
+.check .i{font-weight:700}
+.check .done{color:var(--ok)} .check .todo{color:var(--warn)}
+.check small{display:block;color:var(--muted)}
+.tabnum{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+
+<header class="top">
+  <div class="brand">
+    <h1 id="hello">Namaste Akhil 👋</h1>
+    <p>Your Kalpa Labs team: 22 teammates at their desks, each a real agent in your n8n workspace on a free model. They know you have one hour a day, so they keep it short. Tap anyone to meet them.</p>
+  </div>
+  <div class="controls">
+    <span class="chip"><span class="dot"></span>Replay of today's tests and planned work. Agents are drafts and not live yet.</span>
+    <label class="chip" for="scenario">Scene</label>
+    <select id="scenario" aria-label="Scene">
+      <option value="auto">Auto (all scenes)</option>
+      <option value="salon">Salon launch</option>
+      <option value="trade">Trading research</option>
+      <option value="app">App sprint</option>
+      <option value="content">Content day</option>
+      <option value="ops">Ops & money</option>
+    </select>
+    <button id="pause" aria-pressed="false">Pause</button>
+    <button class="spd" data-s="1" aria-pressed="true">1×</button>
+    <button class="spd" data-s="2" aria-pressed="false">2×</button>
+    <button class="spd" data-s="4" aria-pressed="false">4×</button>
+    <button id="zoom" aria-pressed="false" title="Bigger office (scroll sideways)">Zoom</button>
+    <span class="chip tabnum" id="clock">09:00</span>
+  </div>
+</header>
+
+<main class="grid">
+  <section class="stage" aria-label="Office floor">
+    <div class="stagewrap" id="wrap"><canvas id="cv" tabindex="0" aria-label="Kalpa Labs office with walking robot agents. Use the Roster tab for a list."></canvas></div>
+    <div class="legend" id="legend"></div>
+  </section>
+  <aside>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="t-agent" aria-selected="true" aria-pressed="true" data-p="p-agent">Agent</button>
+      <button role="tab" id="t-feed" aria-selected="false" aria-pressed="false" data-p="p-feed">Live feed</button>
+      <button role="tab" id="t-roster" aria-selected="false" aria-pressed="false" data-p="p-roster">Roster</button>
+      <button role="tab" id="t-setup" aria-selected="false" aria-pressed="false" data-p="p-setup">Setup</button>
+    </div>
+    <div class="pane" id="p-agent" role="tabpanel"></div>
+    <div class="pane" id="p-feed" role="tabpanel" hidden><ul class="feed" id="feed"></ul></div>
+    <div class="pane" id="p-roster" role="tabpanel" hidden>
+      <table class="roster"><thead><tr><th>Agent</th><th>Model (free)</th><th>Status</th></tr></thead><tbody id="rosterBody"></tbody></table>
+      <p class="note">Tested = answered a real test message in n8n today. Model proven = runs on a model that passed tests, but the agent itself wasn't tested yet because the free daily limit ran out.</p>
+    </div>
+    <div class="pane" id="p-setup" role="tabpanel" hidden>
+      <h3>Connected</h3>
+      <ul class="check">
+        <li><span class="i done">✓</span><span>n8n Cloud: kalpalabs.app.n8n.cloud<small>Connected to Claude; 22 agent drafts built</small></span></li>
+        <li><span class="i done">✓</span><span>OpenRouter (free models)<small>Credential "OpenRouter account" saved in n8n</small></span></li>
+        <li><span class="i done">✓</span><span>Hugging Face connector in Claude<small>Used to pick the open models below</small></span></li>
+        <li><span class="i done">✓</span><span>GitHub: Akhilkanigicharla/kalpa-labs<small>Claude cloud session is building the salon landing page</small></span></li>
+      </ul>
+      <h3>Your next steps in n8n</h3>
+      <ul class="check">
+        <li><span class="i todo">○</span><span>Hugging Face token<small>Credentials → Create → Hugging Face. Unlocks Lens, Vani, Reel and Doc tools.</small></span></li>
+        <li><span class="i todo">○</span><span>GitHub<small>Lets Forge, Probe and Echo commit to the repo.</small></span></li>
+        <li><span class="i todo">○</span><span>Google Sheets<small>Free storage for leads, spends and the dashboard.</small></span></li>
+        <li><span class="i todo">○</span><span>Telegram bot<small>Daily CEO brief on your phone.</small></span></li>
+      </ul>
+      <h3>Limits to know</h3>
+      <ul class="check">
+        <li><span class="i todo">!</span><span>Free tier: 50 requests a day<small>Today's quota was used up by testing. It resets daily. Buying $10 of OpenRouter credits once raises it to 1,000 a day.</small></span></li>
+        <li><span class="i todo">!</span><span>Customer data<small>Free hosts may train on prompts. Use test chats only until Chitti moves to a no-training host.</small></span></li>
+      </ul>
+      <h3>Open models picked from Hugging Face</h3>
+      <ul class="check">
+        <li><span class="i">·</span><span>Voice: hexgrad/Kokoro-82M, Qwen3-TTS · Speech-to-text: openai/whisper-large-v3</span></li>
+        <li><span class="i">·</span><span>Images: Qwen-Image-2.1-Turbo, FLUX 3 Image Klein · Cutouts: briaai/RMBG-2.0</span></li>
+        <li><span class="i">·</span><span>Video: Lightricks/LTX-2.5 · OCR: baidu/Unlimited-OCR</span></li>
+        <li><span class="i">·</span><span>Search: google/embeddinggemma-2 · Time-series: Chronos-2, Timestral</span></li>
+      </ul>
+    </div>
+  </aside>
+</main>
+
+<script>
+(function(){
+const W=1280,H=780,CY=390;
+const N8N="https://kalpalabs.app.n8n.cloud/projects/rGMOjAIMJ48jQbPi/agents/";
+const DEPTS={
+  hq:{name:"HQ",color:"#9fb6ff"}, bot:{name:"BotBhai Studio",color:"#4cc3ff"}, app:{name:"App Studio",color:"#a594ff"},
+  trade:{name:"Trading Desk",color:"#ffb547"}, content:{name:"Content Studio",color:"#ff7aa8"},
+  growth:{name:"Growth Pods",color:"#5be3a6"}, ops:{name:"Ops & Archive",color:"#c7d2e8"}
+};
+const MODELS={
+  "nvidia/nemotron-3-super-120b-a12b:free":"Nemotron 3 Super",
+  "nvidia/nemotron-3.5-super-vl:free":"Nemotron 3.5 Super VL (sees images)",
+  "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free":"Nemotron 3 Nano Omni (text, audio, image)",
+  "poolside/laguna-s-2.1:free":"Laguna S 2.1 (code)",
+  "poolside/laguna-xs-2.1:free":"Laguna XS 2.1 (code)",
+  "cohere/north-mini-code:free":"North Mini Code",
+  "dots-studio/dots-3-note-preview:free":"Dots3-Note (long writing)"
+};
+const A=[
+ ["kalpa","Kalpa","Chief of Staff · leads the team","hq","nvidia/nemotron-3-super-120b-a12b:free","xWp6hrjPhoPQuA8O","ok"],
+ ["vigil","Vigil","QA & Safety review","hq","nvidia/nemotron-3-super-120b-a12b:free","SJsCTGG0gy27qUlg","ok"],
+ ["ledger","Ledger","Budget & bookkeeping","hq","cohere/north-mini-code:free","YciL2shrB3kVuSjD","pr"],
+ ["scout","Scout","Lead research","bot","nvidia/nemotron-3-super-120b-a12b:free","h3bgECqVru5tl2nW","pr"],
+ ["adi","Adi","Ads & copy (EN/TE/HI)","bot","nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","VbCqLKHSceMsdCAi","ok"],
+ ["lens","Lens","Visual director","bot","nvidia/nemotron-3.5-super-vl:free","6u6kLKylW2OC8Uxy","ok"],
+ ["vani","Vani","Voice receptionist design","bot","nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","0e7LSgn6txaZKRmc","ok"],
+ ["chitti","Chitti","WhatsApp booking assistant","bot","nvidia/nemotron-3.5-super-vl:free","GzZtsLlSFTFL7yzK","ok"],
+ ["dash","Dash","Dashboards & analytics","bot","cohere/north-mini-code:free","Ei6ijGVZQs4XxYVY","ok"],
+ ["forge","Forge","App engineer","app","poolside/laguna-s-2.1:free","x1XB5g9qTQnA5s0d","ok"],
+ ["pixel","Pixel","UI/UX designer","app","nvidia/nemotron-3.5-super-vl:free","wEdGExLDFcvQmRkv","pr"],
+ ["probe","Probe","QA tester & code review","app","poolside/laguna-xs-2.1:free","p6Lat6PRHVaTN1Fp","ok"],
+ ["quant","Quant","Strategy research (paper only)","trade","poolside/laguna-s-2.1:free","W62xGujx8cal84ue","pr"],
+ ["pulse","Pulse","Market news notes","trade","nvidia/nemotron-3.5-super-vl:free","oWOSlxb6JGuaaVgg","pr"],
+ ["guard","Guard","Risk manager","trade","nvidia/nemotron-3-super-120b-a12b:free","mAwIStK7hOxQbyrr","ok"],
+ ["kavi","Kavi","Writer · e-books & blogs","content","dots-studio/dots-3-note-preview:free","nsQnPmzFQ3A527lL","ok"],
+ ["reel","Reel","Short video producer","content","dots-studio/dots-3-note-preview:free","YrW7ZKU4bG2KNGek","pr"],
+ ["plug","Plug","Chrome extensions","growth","cohere/north-mini-code:free","aLzHTHj6dWxqyr0v","pr"],
+ ["deal","Deal","Amazon affiliate content","growth","nvidia/nemotron-3.5-super-vl:free","v0ov6CahzywueYlt","pr"],
+ ["nidhi","Nidhi","Investing research (education)","growth","nvidia/nemotron-3-super-120b-a12b:free","nhuSc9OYYjlXSduy","pr"],
+ ["doc","Doc","Paperwork & OCR","ops","nvidia/nemotron-3.5-super-vl:free","JA2spEufTqPv5fZV","pr"],
+ ["echo","Echo","Knowledge librarian","ops","dots-studio/dots-3-note-preview:free","xLuCWoGvGdmaGzWM","ok"]
+].map(r=>({id:r[0],name:r[1],role:r[2],dept:r[3],model:r[4],n8n:r[5],status:r[6]}));
+const TOOLS={
+ kalpa:"21 sub-agents · Tasks (read/add) · Leads, Spend, Knowledge (read) · Telegram (private, off until published) · 8:45 IST brief",
+ scout:"Live web: Firecrawl search + Brave (India) + page reader · Leads table (add/read)",
+ ledger:"Spend Ledger table (add/read)",
+ dash:"Leads, Spend, Tasks tables (read)",
+ adi:"Leads table (read) · Skill: 20 ad variations from a VSL",
+ lens:"Hugging Face: Z-Image Turbo, Spaces, Hub search",
+ pixel:"Hugging Face: Z-Image Turbo, Spaces",
+ reel:"Hugging Face: Z-Image Turbo, Spaces",
+ vani:"Hugging Face: Spaces (TTS/STT), Hub search",
+ doc:"Hugging Face: Spaces (OCR)",
+ quant:"Hugging Face: Hub research · Skill: bull-bear debate (TradingAgents desk)",
+ guard:"Skill: three-angle risk review (aggressive / conservative / balanced)",
+ chitti:"Jev decision model: triage_message (intent, mood, needs a human)",
+ vigil:"Jev decision model: risk_flags (claims, disclosure, advice, personal data)",
+ kavi:"Skill: RMBC product funnel (research, mechanism, brief, VSL copy)",
+ forge:"GitHub: read/list, create file + issue (approval, feature branch only) · Hugging Face Hub research",
+ probe:"GitHub: read/list, open issue (approval)",
+ echo:"Knowledge table (add/read) · GitHub read · Hugging Face Hub · Live web: Firecrawl search + page reader",
+ pulse:"Live web: Firecrawl news + Brave (past 24h) + article reader",
+ deal:"Live web: Firecrawl search + page reader"
+};
+const PERSONA={kalpa:"Calm planner. Turns your one hour into the three things that matter.",vigil:"Polite but strict. Nothing fake leaves this office.",ledger:"Counts every rupee twice. Loves a ₹0 day.",scout:"Curious explorer of Hyderabad's salons and shops.",adi:"Punchy copywriter. Speaks Telugu, Hindi and English.",lens:"Visual director with a Kalamkari eye.",vani:"Warm voice designer. Thinks in conversations.",chitti:"Friendly local helper. Books haircuts, sends smiles.",dash:"Numbers person. Shows the one chart you need.",forge:"Practical engineer. Ships small, tests first.",pixel:"Phone-first designer. 390 px or it didn't happen.",probe:"Breaks things on purpose so customers never do.",quant:"Debates bull vs bear before any paper trade.",pulse:"Crisp morning news, with links and dates.",guard:"Careful risk keeper. Paper trading only.",kavi:"Storyteller and teacher. Writes like you'd explain it.",reel:"Short-video maker. Hooks in the first second.",plug:"Builds tiny browser tools people keep.",deal:"Honest product reviewer. Always discloses.",nidhi:"Patient investing student. Education, never tips.",doc:"Paperwork hero. Reads bills so you don't have to.",echo:"Librarian with a perfect memory of what we decided."};
+const CHAI=["Chai break! ☕","Two minutes, then back to it.","Sare, one cutting chai.","Anyone want Irani chai?","Quick stretch, then work."];
+(function(){try{const h=(new Date().getUTCHours()+5.5)%24;const g=h<12?"Good morning":h<17?"Good afternoon":"Good evening";const el=document.getElementById("hello");if(el)el.textContent="Namaste Akhil — "+g+" 👋";}catch(e){}})();
+const byId=Object.fromEntries(A.map(a=>[a.id,a]));
+
+const ROOMS=[
+ {id:"hq",label:"HQ",x:30,y:40,w:300,h:320,top:true,members:["kalpa","vigil","ledger"]},
+ {id:"bot",label:"BotBhai Studio",x:345,y:40,w:440,h:320,top:true,members:["scout","adi","lens","vani","chitti","dash"]},
+ {id:"app",label:"App Studio",x:800,y:40,w:220,h:320,top:true,members:["forge","pixel","probe"]},
+ {id:"trade",label:"Trading Desk",x:1035,y:40,w:215,h:320,top:true,members:["quant","pulse","guard"]},
+ {id:"content",label:"Content Studio",x:30,y:420,w:250,h:320,top:false,members:["kavi","reel"]},
+ {id:"growth",label:"Growth Pods",x:295,y:420,w:300,h:320,top:false,members:["plug","deal","nidhi"]},
+ {id:"ops",label:"Ops & Archive",x:610,y:420,w:220,h:320,top:false,members:["doc","echo"]},
+ {id:"meet",label:"Meeting Room",x:845,y:420,w:200,h:320,top:false,members:[]},
+ {id:"pantry",label:"Chai Corner",x:1060,y:420,w:190,h:320,top:false,members:[]}
+];
+const roomById=Object.fromEntries(ROOMS.map(r=>[r.id,r]));
+ROOMS.forEach(r=>{
+  r.door={x:r.x+r.w/2,y:r.top?r.y+r.h-22:r.y+22};
+  const m=r.members.length; if(!m) return;
+  const cols=Math.max(1,Math.min(m,Math.floor((r.w-20)/96)));
+  const rows=Math.ceil(m/cols);
+  const gx=(r.w)/cols, top=r.y+(r.top?112:126);
+  r.members.forEach((id,i)=>{
+    const c=i%cols, rr=Math.floor(i/cols);
+    const a=byId[id];
+    a.room=r.id;
+    a.desk={x:r.x+gx*c+gx/2,y:top+rr*(rows>1?Math.min(118,(r.h-(r.top?168:182))/(rows-1)):0)+(rows===1?40:0)};
+    a.home={x:a.desk.x,y:a.desk.y-24};
+    a.x=a.home.x;a.y=a.home.y;a.state="sit";a.busy=false;a.path=[];a.phase=Math.random()*6;a.bubble=null;a.activity="At desk, waiting for a task";
+  });
+});
+const meet=roomById.meet, pantry=roomById.pantry;
+const meetSeats=[];for(let i=0;i<6;i++){const ang=-Math.PI/2+i*(Math.PI*2/6);meetSeats.push({x:meet.x+meet.w/2+Math.cos(ang)*62,y:meet.y+175+Math.sin(ang)*52});}
+const pantrySpots=[{x:pantry.x+60,y:pantry.y+150},{x:pantry.x+120,y:pantry.y+170},{x:pantry.x+80,y:pantry.y+230},{x:pantry.x+140,y:pantry.y+250}];
+
+function roomOf(p){return ROOMS.find(r=>p.x>=r.x&&p.x<=r.x+r.w&&p.y>=r.y&&p.y<=r.y+r.h);}
+function route(from,to){
+  const ra=roomOf(from), rb=roomOf(to);
+  if(ra&&rb&&ra.id===rb.id) return [{x:to.x,y:to.y}];
+  const pts=[];
+  if(ra){pts.push({x:from.x,y:ra.door.y});pts.push({x:ra.door.x,y:ra.door.y});pts.push({x:ra.door.x,y:CY});}
+  else pts.push({x:from.x,y:CY});
+  if(rb){pts.push({x:rb.door.x,y:CY});pts.push({x:rb.door.x,y:rb.door.y});pts.push({x:to.x,y:rb.door.y});}
+  pts.push({x:to.x,y:to.y});
+  return pts;
+}
+function visitSpot(t){const r=roomById[t.room];let x=t.desk.x+46;if(x>r.x+r.w-18)x=t.desk.x-46;return {x,y:t.desk.y+26};}
+
+// ---- timers & sim state
+let speed=1,paused=false,simMin=9*60,timers=[];
+const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function after(sec,fn){timers.push({t:sec,fn});}
+function walk(a,to,cb){a.path=route({x:a.x,y:a.y},to);a.state="walk";a.onArrive=cb;}
+function say(a,text,sec){a.bubble={text,t:sec||3.4};}
+function clockStr(){const m=Math.floor(simMin)%1440;return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");}
+
+// ---- feed
+const feedEl=document.getElementById("feed");
+function log(from,to,text,model){
+  const li=document.createElement("li");
+  const f=byId[from], t=to?byId[to]:null;
+  li.innerHTML='<div class="meta"><span><span class="who"></span></span><span class="tabnum"></span></div><div class="txt"></div>';
+  li.querySelector(".who").textContent=f.name+(t?" → "+t.name:"");
+  li.querySelector(".tabnum").textContent=clockStr()+(model?" · "+(MODELS[model]||model).split(" (")[0]:"");
+  li.querySelector(".txt").textContent=text;
+  feedEl.prepend(li);
+  while(feedEl.children.length>60) feedEl.lastChild.remove();
+}
+
+// ---- scenes (lines mirror today's real test outputs, or planned flows)
+const SCENES={
+ salon:{title:"Salon launch",crew:["kalpa","scout","adi","chitti"],steps:[
+  ["kalpa","scout","Plan lead research: salons in Kukatpally & KPHB, public listings only.","Research plan ready. No live search tool yet, so no leads collected."],
+  ["kalpa","adi","Need ad copy for salon owners, English + Telugu.","Drafted: '24/7 WhatsApp బుకింగ్', CTA Send WhatsApp message."],
+  ["adi","vigil","Please review before we use it.","FIX NEEDED: no '100% guaranteed', no fake salon counts."],
+  ["adi","lens","Image idea: relaxed owner, phone full of WhatsApp bookings.","Prompt ready for Qwen-Image-2.1-Turbo, 1080×1080."],
+  ["kalpa","chitti","Load the salon FAQ: services, timings, booking flow.","I'll only quote prices the salon gives me. Staff confirm the rest."],
+  ["chitti","vani","Callers asking for a human: hand them to you.","Added a hand-off state to the call flow."],
+  ["kalpa","dash","Design the leads sheet.","8 columns: Date, Name, Phone, Source, Service, Status, Notes…"],
+  ["kalpa","echo","File it: the Salon setup launches first.","Noted in my memory (not saved to any file yet)."]
+ ]},
+ trade:{title:"Trading research",crew:["kalpa","quant","pulse","guard"],steps:[
+  ["kalpa","pulse","Summarise today's headlines when the CEO shares them.","No live feed yet. Send me headlines and I'll write the note."],
+  ["kalpa","quant","Draft a simple BTC 4h trend idea, paper trading only.","Strategy card drafted with a backtest spec: 2 years, fees on."],
+  ["quant","guard","Risk check, please.","Test case: 3% risk with no stop = BLOCK. Limit is 1% with a stop."],
+  ["guard","kalpa","Paper trading only. Real money is blocked.","Agreed. Escalating anything real to Akhil."]
+ ]},
+ app:{title:"App sprint",crew:["kalpa","forge","pixel","probe"],steps:[
+  ["kalpa","pixel","Mobile-first spec for the salon landing page.","Tokens: blue & white, large tap targets, Telugu fits."],
+  ["pixel","forge","Here's the spec, ready to build.","Free hosting: GitHub Pages from kalpa-labs, ₹0."],
+  ["forge","probe","Review the phone number check.","FIX FIRST: coerce input to a string before the regex test."],
+  ["probe","forge","Tests written, not run yet.","Will run in GitHub Actions once it's connected."]
+ ]},
+ content:{title:"Content day",crew:["kalpa","kavi","reel","deal"],steps:[
+  ["kalpa","kavi","E-book idea: WhatsApp automation for Indian salons.","3 titles, e.g. 'The Salon Owner's WhatsApp Playbook'."],
+  ["kavi","reel","Turn chapter 1 into a 30-second Reel.","Storyboard drafted. Planned voice: Kokoro-82M."],
+  ["reel","lens","Need 4 stills for the Reel.","Prompts for Qwen-Image. Video planned with LTX-2.5."],
+  ["kalpa","deal","Affiliate idea: budget laptops for coding students.","Plan ready. Every post will carry the Amazon Associate disclosure."],
+  ["deal","vigil","Check the disclosure and claims.","PASS once real specs and prices are filled in."],
+  ["kalpa","plug","One Chrome extension idea for salon owners.","Idea card drafted. The Web Store fee needs CEO approval."]
+ ]},
+ ops:{title:"Ops & money",crew:["kalpa","ledger","doc","nidhi"],steps:[
+  ["ledger","kalpa","Spend today: ₹0. Budget left: ₹5,000.","Noted. Free models only."],
+  ["doc","ledger","Receipt template ready. IDs will be masked.","Will log totals by stream."],
+  ["kalpa","nidhi","Explain index funds vs FDs, education only.","Comparison drafted. Not advice, so check with a SEBI adviser."],
+  ["kalpa","vigil","Final check before tomorrow's CEO brief.","Brief marks unbuilt work as Planned. PASS."]
+ ]}
+};
+const ORDER=["salon","trade","app","content","ops"];
+let mode="auto", sceneIdx=0, queue=[], sceneName="", running=0, idleTimer=4;
+
+function startScene(key){
+  const s=SCENES[key]; sceneName=s.title; queue=[];
+  const crew=s.crew.map(id=>byId[id]);
+  const k=byId.kalpa;
+  log("kalpa",null,"Stand-up: "+s.title+". Crew: "+crew.map(c=>c.name).join(", ")+".",k.model);
+  let arrived=0;
+  crew.forEach((c,i)=>{
+    c.gen=(c.gen||0)+1;c.coffee=false;
+    c.busy=true;c.activity="Walking to stand-up: "+s.title;
+    walk(c,meetSeats[i],()=>{c.state="stand";arrived++;if(arrived===crew.length){
+      say(k,"Stand-up: "+s.title,3);
+      after(1.6,()=>say(crew[1],"On it.",2));
+      after(3.4,()=>{crew.forEach(m=>{walk(m,m.home,()=>{m.state="sit";m.busy=false;m.activity="At desk";});});
+        queue=s.steps.map(x=>x.slice()); });
+    }});
+  });
+}
+function tryStep(){
+  if(!queue.length) return;
+  const st=queue[0]; const f=byId[st[0]], t=byId[st[1]];
+  if(f.busy||t.busy) return;
+  queue.shift(); running++;
+  f.busy=true;t.busy=true;
+  f.activity="Taking a task to "+t.name;t.activity="Waiting for "+f.name;
+  walk(f,visitSpot(t),()=>{
+    f.state="stand";
+    say(f,st[2],3.6);f.activity="Asking "+t.name+": "+st[2];
+    log(f.id,t.id,st[2],f.model);
+    after(2.6,()=>{say(t,st[3],3.8);t.activity="Replying: "+st[3];log(t.id,f.id,st[3],t.model);});
+    after(5.6,()=>{t.busy=false;t.activity="Working on: "+st[3];
+      walk(f,f.home,()=>{f.state="sit";f.busy=false;f.activity="Back at desk";running--;});});
+  });
+}
+function sceneDone(){return !queue.length&&running===0&&A.every(a=>!a.busy||a.coffee);}
+
+function ambient(dt){
+  idleTimer-=dt; if(idleTimer>0) return; idleTimer=7+Math.random()*6;
+  const free=A.filter(a=>!a.busy&&a.state==="sit"&&a.id!=="kalpa");
+  if(!free.length) return;
+  const a=free[Math.floor(Math.random()*free.length)];
+  a.busy=true;a.coffee=true;a.activity="Chai break";try{say(a,CHAI[Math.floor(Math.random()*CHAI.length)],2.6);}catch(e){}
+  const g=a.gen=(a.gen||0)+1;
+  const spot=pantrySpots[Math.floor(Math.random()*pantrySpots.length)];
+  walk(a,spot,()=>{if(a.gen!==g)return;a.state="stand";say(a,["Chai break ☕","Stretching circuits","Back in 2 min"][Math.floor(Math.random()*3)],2.6);
+    after(4,()=>{if(a.gen!==g)return;walk(a,a.home,()=>{if(a.gen!==g)return;a.state="sit";a.busy=false;a.coffee=false;a.activity="At desk";});});});
+}
+
+// ---- canvas
+const cv=document.getElementById("cv"),ctx=cv.getContext("2d"),wrap=document.getElementById("wrap");
+let scale=1,zoomed=false;
+function resize(){
+  const cssW=zoomed?Math.max(wrap.clientWidth,980):wrap.clientWidth; const cssH=cssW*H/W;
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.style.width=cssW+"px";cv.style.height=cssH+"px";
+  cv.width=Math.round(cssW*dpr);cv.height=Math.round(cssH*dpr);
+  scale=cv.width/W;
+}
+window.addEventListener("resize",resize);resize();
+document.getElementById("zoom").addEventListener("click",e=>{zoomed=!zoomed;e.currentTarget.setAttribute("aria-pressed",zoomed);resize();});
+
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function hexA(hex,a){const n=parseInt(hex.slice(1),16);return `rgba(${n>>16},${(n>>8)&255},${n&255},${a})`;}
+
+function istHour(){const d=new Date();return (d.getUTCHours()+d.getUTCMinutes()/60+5.5)%24;}
+function skyCols(h){
+  if(h>=6&&h<9) return ["#f6b48a","#fbe3c4"];      // sunrise
+  if(h>=9&&h<16) return ["#7cc4f0","#d6efff"];     // day
+  if(h>=16&&h<19) return ["#f08a5d","#ffd59e"];    // evening
+  return ["#0c1636","#24356b"];                    // night
+}
+function drawSkyline(y0,h){
+  const hr=istHour(), sc=skyCols(hr), night=hr<6||hr>=19;
+  const g=ctx.createLinearGradient(0,y0,0,y0+h);g.addColorStop(0,sc[0]);g.addColorStop(1,sc[1]);
+  ctx.fillStyle=g;ctx.fillRect(0,y0,W,h);
+  // sun or moon
+  ctx.fillStyle=night?"#f4f1de":"rgba(255,236,170,.95)";ctx.beginPath();ctx.arc(W-90,y0+h*0.45,night?7:9,0,7);ctx.fill();
+  if(night){ctx.fillStyle="rgba(255,255,255,.7)";for(let i=0;i<28;i++){const sx=(i*137)%W, sy=y0+3+((i*53)%Math.max(4,h-14));ctx.fillRect(sx,sy,1.4,1.4);}}
+  // far buildings
+  const base=y0+h;ctx.fillStyle=night?"#1a2550":"rgba(70,90,140,.55)";
+  for(let x=0;x<W;x+=46){const bh=8+((x*7)%17);ctx.fillRect(x,base-bh,38,bh);}
+  // Charminar silhouette (centre)
+  const cx=W/2, c=night?"#2b3a73":"#5a4a7a";ctx.fillStyle=c;
+  ctx.fillRect(cx-24,base-16,48,16);              // body
+  ctx.fillRect(cx-8,base-22,16,6);                // upper gallery
+  ctx.beginPath();ctx.arc(cx,base-22,8,Math.PI,0);ctx.fill(); // dome
+  [-26,-17,17,26].forEach(o=>{ctx.fillRect(cx+o-2,base-30,4,30);ctx.beginPath();ctx.arc(cx+o,base-30,3,Math.PI,0);ctx.fill();});
+  ctx.fillStyle=night?"#ffd98a":"rgba(255,255,255,.35)";ctx.beginPath();ctx.arc(cx,base-6,5,Math.PI,0);ctx.fill(); // arch light
+  // window frames
+  ctx.fillStyle="rgba(11,18,34,.55)";for(let x=0;x<=W;x+=160)ctx.fillRect(x-2,y0,4,h);
+  ctx.fillRect(0,base-2,W,3);
+}
+function plant(x,y,s){s=s||1;ctx.fillStyle="#7a4b2f";rr(x-7*s,y-2*s,14*s,12*s,3);ctx.fill();
+  ctx.fillStyle="#2f8a5a";[[0,-12],[-7,-7],[7,-7],[-3,-17],[4,-15]].forEach(([dx,dy])=>{ctx.beginPath();ctx.ellipse(x+dx*s,y+dy*s,5*s,8*s,dx*0.08,0,7);ctx.fill();});}
+function drawFloor(){
+  ctx.fillStyle="#0e1733";ctx.fillRect(0,0,W,H);
+  drawSkyline(0,34);
+  // bottom window strip too (night lights of the city)
+  ctx.fillStyle="#141f42";ctx.fillRect(0,H-36,W,36);
+  ctx.fillStyle="rgba(255,217,138,.55)";for(let x=12;x<W;x+=22){if((x*13)%5<3)ctx.fillRect(x,H-22+((x*3)%9),6,4);}
+  // corridor carpet runner
+  ctx.fillStyle="#3a2c4f";ctx.fillRect(0,CY-30,W,60);
+  ctx.fillStyle="#6d3c52";ctx.fillRect(0,CY-20,W,40);
+  ctx.strokeStyle="rgba(255,201,107,.55)";ctx.setLineDash([10,10]);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,CY-16);ctx.lineTo(W,CY-16);ctx.moveTo(0,CY+16);ctx.lineTo(W,CY+16);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle="rgba(255,236,200,.75)";ctx.font="600 11px Rubik, sans-serif";ctx.fillText("KALPA LABS · HYDERABAD",16,CY+4);
+  ROOMS.forEach(r=>{
+    const c=r.members.length?DEPTS[r.id==="bot"?"bot":r.id].color:(r.id==="meet"?"#ffc96b":"#ff9f6b");
+    // wall shadow
+    ctx.fillStyle="rgba(0,0,0,.35)";rr(r.x+4,r.y+6,r.w,r.h,12);ctx.fill();
+    // wooden floor planks
+    ctx.save();rr(r.x,r.y,r.w,r.h,12);ctx.clip();
+    ctx.fillStyle="#6b4a35";ctx.fillRect(r.x,r.y,r.w,r.h);
+    for(let gy=r.y,k=0;gy<r.y+r.h;gy+=18,k++){
+      ctx.fillStyle=k%2?"#75523b":"#6e4c37";ctx.fillRect(r.x,gy,r.w,17);
+      ctx.fillStyle="rgba(0,0,0,.18)";ctx.fillRect(r.x,gy+17,r.w,1);
+      for(let gx=r.x+((k*37)%90);gx<r.x+r.w;gx+=90){ctx.fillRect(gx,gy,1,17);}
+    }
+    // department-coloured rug
+    ctx.fillStyle=hexA(c,.28);rr(r.x+16,r.y+50,r.w-32,r.h-74,14);ctx.fill();
+    ctx.strokeStyle=hexA(c,.6);ctx.lineWidth=2;ctx.setLineDash([6,5]);rr(r.x+22,r.y+56,r.w-44,r.h-86,10);ctx.stroke();ctx.setLineDash([]);
+    // warm light pool
+    const lg=ctx.createRadialGradient(r.x+r.w/2,r.y+r.h/2,10,r.x+r.w/2,r.y+r.h/2,r.w*0.75);lg.addColorStop(0,"rgba(255,220,160,.16)");lg.addColorStop(1,"rgba(0,0,0,.25)");ctx.fillStyle=lg;ctx.fillRect(r.x,r.y,r.w,r.h);
+    // header band
+    ctx.fillStyle="rgba(14,23,51,.88)";ctx.fillRect(r.x,r.y,r.w,44);
+    ctx.fillStyle=c;ctx.fillRect(r.x,r.y+44,r.w,3);
+    ctx.restore();
+    ctx.strokeStyle=hexA(c,.9);ctx.lineWidth=3;rr(r.x,r.y,r.w,r.h,12);ctx.stroke();
+    // door gap
+    ctx.fillStyle="#6d3c52";const dy=r.top?r.y+r.h-3:r.y-3;ctx.fillRect(r.door.x-24,dy,48,6);
+    // label
+    ctx.fillStyle=c;ctx.font="700 17px 'Pixelify Sans', sans-serif";ctx.fillText(r.label,r.x+14,r.y+24);
+    if(r.members.length){ctx.fillStyle="rgba(231,238,252,.75)";ctx.font="500 11px Rubik, sans-serif";ctx.fillText(r.members.length+(r.members.length>1?" teammates":" teammate"),r.x+14,r.y+38);}
+    // corner plants
+    if(r.members.length){plant(r.x+r.w-20,r.y+r.h-20,1);}
+  });
+  // meeting table
+  ctx.fillStyle="#8a5a3c";rr(meet.x+meet.w/2-56,meet.y+148,112,56,26);ctx.fill();
+  ctx.strokeStyle="#c58b5d";ctx.lineWidth=3;ctx.stroke();
+  ctx.fillStyle="#fff3dc";ctx.font="700 10px Rubik, sans-serif";ctx.textAlign="center";ctx.fillText(sceneName?("NOW: "+sceneName.toUpperCase()):"STAND-UPS",meet.x+meet.w/2,meet.y+180);ctx.textAlign="left";
+  // whiteboard
+  ctx.fillStyle="#f7f9ff";rr(meet.x+26,meet.y+56,meet.w-52,44,5);ctx.fill();ctx.strokeStyle="#9fb0d6";ctx.lineWidth=2;ctx.stroke();
+  ctx.fillStyle="#1b2a55";ctx.font="600 10px Rubik, sans-serif";ctx.fillText("Budget ₹5,000 · Spent ₹0",meet.x+36,meet.y+74);ctx.fillStyle="#c0392b";ctx.fillText("Focus: Salon launch 🚀",meet.x+36,meet.y+90);
+  plant(meet.x+24,meet.y+meet.h-22,1.1);
+  // chai corner: counter, kettle, cutting-chai glasses, steam
+  ctx.fillStyle="#8a5a3c";rr(pantry.x+20,pantry.y+60,pantry.w-40,34,6);ctx.fill();
+  ctx.fillStyle="#c9c2b8";rr(pantry.x+34,pantry.y+42,26,26,6);ctx.fill();ctx.fillStyle="#7d746a";ctx.fillRect(pantry.x+58,pantry.y+50,8,4);
+  for(let i=0;i<4;i++){ctx.fillStyle="rgba(255,255,255,.85)";rr(pantry.x+80+i*16,pantry.y+52,10,14,2);ctx.fill();ctx.fillStyle="#b5651d";ctx.fillRect(pantry.x+81+i*16,pantry.y+58,8,7);}
+  if(!reduce){ctx.strokeStyle="rgba(255,255,255,.45)";ctx.lineWidth=1.5;for(let i=0;i<3;i++){const sx=pantry.x+44+i*5, ph=T*2+i;ctx.beginPath();ctx.moveTo(sx,pantry.y+40);ctx.quadraticCurveTo(sx+4*Math.sin(ph),pantry.y+30,sx,pantry.y+20);ctx.stroke();}}
+  ctx.fillStyle="#fff3dc";ctx.font="600 10px Rubik, sans-serif";ctx.fillText("Irani chai ☕ · Osmania biscuits",pantry.x+20,pantry.y+112);
+  plant(pantry.x+pantry.w-34,pantry.y+pantry.h-24,1.4);plant(pantry.x+30,pantry.y+pantry.h-24,1.1);
+  // soft vignette
+  const v=ctx.createRadialGradient(W/2,H/2,H*0.35,W/2,H/2,H*0.95);v.addColorStop(0,"rgba(0,0,0,0)");v.addColorStop(1,"rgba(0,0,0,.35)");ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
+}
+function drawDesk(a,t){
+  const d=a.desk;
+  // office chair
+  ctx.fillStyle="#2b2f45";rr(d.x-17,d.y-50,34,30,9);ctx.fill();ctx.fillStyle="#3c4363";rr(d.x-13,d.y-46,26,20,7);ctx.fill();
+  // desk lamp glow
+  const g=ctx.createRadialGradient(d.x+30,d.y-10,4,d.x+30,d.y-10,80);g.addColorStop(0,"rgba(255,214,140,.22)");g.addColorStop(1,"rgba(255,214,140,0)");ctx.fillStyle=g;ctx.fillRect(d.x-60,d.y-90,180,170);
+}
+function drawDeskFront(a,t){
+  const d=a.desk,col=DEPTS[a.dept].color;
+  // wooden desk top + front panel
+  ctx.fillStyle="rgba(0,0,0,.3)";rr(d.x-46,d.y-4,92,30,6);ctx.fill();
+  ctx.fillStyle="#c58b5d";rr(d.x-46,d.y-10,92,22,6);ctx.fill();
+  ctx.fillStyle="#9c6a45";rr(d.x-46,d.y+8,92,12,4);ctx.fill();
+  ctx.fillStyle="#7a5236";ctx.fillRect(d.x-42,d.y+18,7,10);ctx.fillRect(d.x+35,d.y+18,7,10);
+  // monitor with live screen
+  const working=a.state==="sit";
+  ctx.fillStyle="#2a2f45";ctx.fillRect(d.x-3,d.y-14,6,6);
+  ctx.fillStyle="#141a2e";rr(d.x-22,d.y-36,44,24,4);ctx.fill();
+  ctx.fillStyle=working?hexA(col,.7+.2*Math.sin(t*3+a.phase)):"rgba(143,163,200,.25)";rr(d.x-19,d.y-33,38,18,2);ctx.fill();
+  if(working){ctx.fillStyle="rgba(14,23,51,.75)";for(let i=0;i<4;i++){const w=8+((Math.sin(t*2+i+a.phase)+1)*12);ctx.fillRect(d.x-16,d.y-30+i*4,w,1.8);}}
+  // chai glass + tiny plant
+  ctx.fillStyle="rgba(255,255,255,.9)";rr(d.x+26,d.y-14,7,9,1.5);ctx.fill();ctx.fillStyle="#b5651d";ctx.fillRect(d.x+27,d.y-10,5,4);
+  ctx.fillStyle="#2f8a5a";ctx.beginPath();ctx.arc(d.x-33,d.y-14,5,0,7);ctx.fill();ctx.fillStyle="#7a4b2f";ctx.fillRect(d.x-36,d.y-11,6,5);
+  // name plate
+  ctx.fillStyle="rgba(14,23,51,.9)";rr(d.x-34,d.y+30,68,17,5);ctx.fill();
+  ctx.fillStyle=col;ctx.font="700 11px 'Pixelify Sans', sans-serif";ctx.textAlign="center";ctx.fillText(a.name,d.x,d.y+42);ctx.textAlign="left";
+}
+function drawBot(a,t){
+  ctx.save();ctx.translate(a.x,a.y);ctx.scale(1.4,1.4);ctx.translate(-a.x,-a.y);
+  drawBotInner(a,t);
+  ctx.restore();
+}
+function drawBotInner(a,t){
+  const col=DEPTS[a.dept].color, x=a.x, y=a.y;
+  const walking=a.state==="walk", sitting=a.state==="sit";
+  const bob=reduce?0:(walking?Math.abs(Math.sin(t*10+a.phase))*2:(sitting?Math.sin(t*6+a.phase)*0.6:0));
+  // shadow
+  ctx.fillStyle="rgba(0,0,0,.35)";ctx.beginPath();ctx.ellipse(x,y+14,13,4,0,0,7);ctx.fill();
+  // legs
+  if(!sitting){const s=walking&&!reduce?Math.sin(t*12+a.phase)*4:0;ctx.fillStyle="#56688f";ctx.fillRect(x-7,y+4+Math.max(0,s)*.3,5,10-Math.max(0,s)*.5);ctx.fillRect(x+2,y+4+Math.max(0,-s)*.3,5,10-Math.max(0,-s)*.5);}
+  const by=y-bob;
+  // body
+  ctx.fillStyle=hexA(col,1);rr(x-11,by-12,22,17,5);ctx.fill();
+  ctx.fillStyle="rgba(11,18,34,.35)";rr(x-6,by-8,12,7,2);ctx.fill();
+  ctx.fillStyle=(Math.sin(t*4+a.phase)>0)?"#ffc96b":"#ff9f6b";ctx.fillRect(x-2,by-6,4,3);
+  // arms (typing when sitting)
+  ctx.fillStyle=hexA(col,.85);
+  if(sitting){const k=reduce?0:Math.sin(t*16+a.phase)*1.5;ctx.fillRect(x-15,by-8+k,5,9);ctx.fillRect(x+10,by-8-k,5,9);}
+  else{ctx.fillRect(x-15,by-9,5,11);ctx.fillRect(x+10,by-9,5,11);}
+  // head
+  ctx.fillStyle="#dfe7f7";rr(x-12,by-31,24,19,6);ctx.fill();
+  ctx.fillStyle="#101a33";rr(x-9,by-26,18,9,3);ctx.fill();
+  const blink=(Math.sin(t*1.3+a.phase*3)>0.97);
+  ctx.fillStyle=col;if(!blink){ctx.fillRect(x-6,by-23,4,3);ctx.fillRect(x+2,by-23,4,3);}else{ctx.fillRect(x-6,by-22,4,1);ctx.fillRect(x+2,by-22,4,1);}
+  // antenna
+  ctx.strokeStyle="#dfe7f7";ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x,by-31);ctx.lineTo(x,by-38);ctx.stroke();
+  ctx.fillStyle=a.busy&&!a.coffee?"#ffc96b":col;ctx.beginPath();ctx.arc(x,by-39,2.6,0,7);ctx.fill();
+  if(selected===a){ctx.strokeStyle="#ffc96b";ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(x,y+14,18,6,0,0,7);ctx.stroke();}
+  // walking name tag
+  if(!sitting){ctx.fillStyle="rgba(11,18,34,.8)";ctx.font="700 10px 'Pixelify Sans', sans-serif";const w=ctx.measureText(a.name).width+8;rr(x-w/2,y+18,w,13,3);ctx.fill();ctx.fillStyle=col;ctx.textAlign="center";ctx.fillText(a.name,x,y+28);ctx.textAlign="left";}
+}
+function wrapText(text,maxW){
+  const words=text.split(" ");const lines=[];let cur="";
+  for(const w of words){const test=cur?cur+" "+w:w;if(ctx.measureText(test).width>maxW&&cur){lines.push(cur);cur=w;}else cur=test;}
+  if(cur)lines.push(cur);
+  if(lines.length>3){lines.length=3;lines[2]=lines[2].replace(/.{0,2}$/,"…");}
+  return lines;
+}
+function drawBubble(a){
+  if(!a.bubble) return;
+  ctx.font="500 11px Rubik, sans-serif";
+  const lines=wrapText(a.bubble.text,170);
+  const w=Math.max(...lines.map(l=>ctx.measureText(l).width))+16, h=lines.length*14+10;
+  let bx=a.x-w/2, byy=a.y-50-h;
+  bx=Math.max(6,Math.min(W-w-6,bx)); byy=Math.max(4,byy);
+  const alpha=Math.min(1,a.bubble.t*2);
+  ctx.globalAlpha=alpha;
+  ctx.fillStyle="#f4f7ff";rr(bx,byy,w,h,8);ctx.fill();
+  ctx.beginPath();ctx.moveTo(a.x-5,byy+h);ctx.lineTo(a.x+5,byy+h);ctx.lineTo(a.x,byy+h+7);ctx.closePath();ctx.fill();
+  ctx.strokeStyle=DEPTS[a.dept].color;ctx.lineWidth=2;rr(bx,byy,w,h,8);ctx.stroke();
+  ctx.fillStyle="#0b1222";lines.forEach((l,i)=>ctx.fillText(l,bx+8,byy+17+i*14));
+  ctx.globalAlpha=1;
+}
+
+// ---- loop
+let last=performance.now(),T=0,selected=byId.kalpa;
+function step(dt){
+  T+=dt; simMin+=dt*0.5;
+  for(let i=timers.length-1;i>=0;i--){timers[i].t-=dt;if(timers[i].t<=0){const f=timers[i].fn;timers.splice(i,1);f();}}
+  A.forEach(a=>{
+    if(a.bubble){a.bubble.t-=dt;if(a.bubble.t<=0)a.bubble=null;}
+    if(a.state==="walk"&&a.path.length){
+      const p=a.path[0],dx=p.x-a.x,dy=p.y-a.y,d=Math.hypot(dx,dy),v=95*dt;
+      if(d<=v){a.x=p.x;a.y=p.y;a.path.shift();if(!a.path.length){a.state="stand";const cb=a.onArrive;a.onArrive=null;cb&&cb();}}
+      else{a.x+=dx/d*v;a.y+=dy/d*v;}
+    }
+  });
+  tryStep();
+  ambient(dt);
+  if(sceneName&&sceneDone()&&!timers.length){
+    sceneName="";
+    after(2.5,()=>{ if(mode==="auto"){sceneIdx=(sceneIdx+1)%ORDER.length;startScene(ORDER[sceneIdx]);} else startScene(mode); });
+  }
+}
+function render(){
+  ctx.setTransform(scale,0,0,scale,0,0);
+  drawFloor();
+  A.forEach(a=>drawDesk(a,T));
+  const list=[...A].sort((p,q)=>p.y-q.y);
+  // seated robots drawn behind their desk fronts
+  list.forEach(a=>{ if(a.state==="sit"){drawBot(a,T);} });
+  A.forEach(a=>drawDeskFront(a,T));
+  list.forEach(a=>{ if(a.state!=="sit") drawBot(a,T); });
+  A.forEach(drawBubble);
+}
+function frame(now){
+  const dt=Math.min(0.05,(now-last)/1000);last=now;
+  if(!paused){const n=speed;for(let i=0;i<n;i++)step(dt);}
+  render();
+  document.getElementById("clock").textContent=clockStr()+" IST (sim)";
+  if(selected&&!document.getElementById("p-agent").hidden){const el=document.getElementById("doingTxt");if(el&&el.textContent!==selected.activity)el.textContent=selected.activity;}
+  requestAnimationFrame(frame);
+}
+
+// ---- UI
+function avatarText(a){return a.name[0];}
+function renderAgent(a){
+  const p=document.getElementById("p-agent"),col=DEPTS[a.dept].color;
+  p.innerHTML=`
+   <div class="agent-head"><div class="avatar" style="background:${col}">${avatarText(a)}</div>
+   <div><h2></h2><div class="role"></div></div></div>
+   <dl class="kv">
+    <dt>Vibe</dt><dd>${PERSONA[a.id]||""}</dd>
+    <dt>Department</dt><dd>${DEPTS[a.dept].name}</dd>
+    <dt>Model</dt><dd><span class="mname"></span><br><span class="mono mid"></span></dd>
+    <dt>Status</dt><dd><span class="status ${a.status==="ok"?"s-ok":"s-pr"}">${a.status==="ok"?"Tested today ✓":"Model proven, not tested yet"}</span></dd>
+    <dt>Live?</dt><dd>Draft. Not published.</dd>
+    <dt>Tools</dt><dd class="tl"></dd>
+   </dl>
+   <div class="doing"><b>Right now (replay)</b><span id="doingTxt"></span></div>
+   <div class="btnrow"><a class="btn" target="_blank" rel="noopener" href="${N8N+a.n8n}">Open in n8n ↗</a><button id="copyModel">Copy model ID</button></div>
+   <p class="note" id="copyNote" hidden></p>`;
+  p.querySelector("h2").textContent=a.name;
+  p.querySelector(".role").textContent=a.role;
+  p.querySelector(".mname").textContent=MODELS[a.model]||a.model;
+  p.querySelector(".mid").textContent="openrouter/"+a.model;
+  p.querySelector(".tl").textContent=TOOLS[a.id]||"None yet – drafts, plans and specs only.";
+  p.querySelector("#doingTxt").textContent=a.activity;
+  p.querySelector("#copyModel").addEventListener("click",()=>{
+    const note=p.querySelector("#copyNote");const txt="openrouter/"+a.model;
+    const done=()=>{note.hidden=false;note.textContent="Copied: "+txt;};
+    try{navigator.clipboard.writeText(txt).then(done,()=>{note.hidden=false;note.textContent=txt;});}catch(e){note.hidden=false;note.textContent=txt;}
+  });
+}
+function select(a){selected=a;renderAgent(a);showTab("p-agent");}
+function showTab(id){
+  document.querySelectorAll(".tabs button").forEach(b=>{const on=b.dataset.p===id;b.setAttribute("aria-selected",on);b.setAttribute("aria-pressed",on);});
+  document.querySelectorAll(".pane").forEach(p=>p.hidden=p.id!==id);
+}
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.p)));
+
+cv.addEventListener("click",e=>{
+  const r=cv.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*W, y=(e.clientY-r.top)/r.height*H;
+  let best=null,bd=40;A.forEach(a=>{const d=Math.hypot(a.x-x,a.y-15-y);if(d<bd){bd=d;best=a;}});
+  if(!best){A.forEach(a=>{const d=Math.hypot(a.desk.x-x,a.desk.y-y);if(d<bd){bd=d;best=a;}});}
+  if(best) select(best);
+});
+cv.addEventListener("keydown",e=>{ if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const i=A.indexOf(selected);const n=(i+(e.key==="ArrowRight"?1:-1)+A.length)%A.length;select(A[n]);e.preventDefault();}});
+
+const rb=document.getElementById("rosterBody");
+A.forEach(a=>{
+  const tr=document.createElement("tr");
+  tr.innerHTML=`<td><b></b><br><span style="color:var(--muted)"></span></td><td></td><td><span class="status ${a.status==="ok"?"s-ok":"s-pr"}">${a.status==="ok"?"Tested":"Model proven"}</span><br><a target="_blank" rel="noopener" href="${N8N+a.n8n}">n8n ↗</a></td>`;
+  tr.querySelector("b").textContent=a.name;tr.querySelector("b").style.color=DEPTS[a.dept].color;
+  tr.querySelector("span").textContent=a.role;
+  tr.children[1].textContent=(MODELS[a.model]||a.model).split(" (")[0];
+  tr.addEventListener("click",ev=>{if(ev.target.tagName!=="A")select(a);});
+  rb.appendChild(tr);
+});
+const lg=document.getElementById("legend");
+Object.values(DEPTS).forEach(d=>{const s=document.createElement("span");s.innerHTML=`<i class="sw" style="background:${d.color}"></i>`;s.append(d.name);lg.appendChild(s);});
+const tip=document.createElement("span");tip.textContent="· Gold antenna = working on a task";lg.appendChild(tip);
+
+document.getElementById("pause").addEventListener("click",e=>{paused=!paused;e.target.textContent=paused?"Resume":"Pause";e.target.setAttribute("aria-pressed",paused);});
+document.querySelectorAll(".spd").forEach(b=>b.addEventListener("click",()=>{speed=+b.dataset.s;document.querySelectorAll(".spd").forEach(x=>x.setAttribute("aria-pressed",x===b));}));
+document.getElementById("scenario").addEventListener("change",e=>{mode=e.target.value;
+  if(!sceneName){ if(mode!=="auto") startScene(mode); }
+  else { queue=[]; } // current scene finishes its in-flight steps, then the new mode starts
+});
+
+renderAgent(selected);
+A.forEach(a=>log(a.id,null,a.name+" is at their desk.",null));
+feedEl.innerHTML="";
+log("kalpa",null,"Office open. 22 agents on free models; 20 wired to real tools and skills (n8n tables, GitHub, Hugging Face, live web, Jev decisions). Smart Router: Jev picks the model. Starting the Salon launch stand-up.",byId.kalpa.model);
+startScene("salon");
+requestAnimationFrame(frame);
+})();
+</script>
+
+</body></html>

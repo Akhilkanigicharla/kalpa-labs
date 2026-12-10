@@ -1218,9 +1218,9 @@
   "world": "b3",
   "priority": "P2",
   "owner": "Echo",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-10T20:43:38Z",
-  "updated": "2026-12-10T20:44:31Z",
+  "updated": "2026-12-10T20:45:53Z",
   "tries": 1,
   "id": "K350",
   "context_chars": 30000,
@@ -1230,16 +1230,15 @@
   ],
   "output": "00-hq/knowledge/K350.md",
   "title": "A418 goldfish review: TG TET memory notes for the 10 Paper II 'Social Studies: Pedagogy' lines",
-  "details": "The text you get is a slice of 03-kits/exam-kits/memory/tg-tet.json holding notes (fields 'topic', 'en', 'te'). You are a B.Ed social-studies lecturer reading it cold. A row may say 'fine' only if you quote, in the 'quoted words' column, one exact sentence (10+ words) copied from that note's 'en' field. Otherwise quote the exact wrong words, say what is wrong, and give the correct version with an NCERT / TS SCERT textbook, B.Ed methods book or government source. Also say if a Telugu note does not say the same as its English note. Do not invent lines. Columns: n | topic (first 6 words) | verdict (fine / wrong) | quoted words | correction + source. Check every date: NEA committee 1916, Wealth of Nations 1776, Sen Nobel 1998, Bloom 1956 / revised 2001, TS 6 Academic Standards, NCF-2005 chaired by Yash Pal, RTE in force 1 April 2010, SCF-2011, Dale 1946, Brundtland 1987, Rio 1992, Five-Year Plans 1951, NITI Aayog 1 January 2015, HDI 1990, jigsaw 1971, 5E Bybee 1987, Dewey How We Think 1910, Novak 1972, Carr 1961, Gettysburg 1863, 26 November 1949 / 26 January 1950, 61st Amendment 1988, Salar Jung Museum 1951, RTE Section 29, RPwD Act 2016.",
-  "vigil_notes": "FIX: incomplete, 5 of 10 required items. Write all 10, numbered 1 to 10."
+  "details": "The text you get is a slice of 03-kits/exam-kits/memory/tg-tet.json holding notes (fields 'topic', 'en', 'te'). You are a B.Ed social-studies lecturer reading it cold. A row may say 'fine' only if you quote, in the 'quoted words' column, one exact sentence (10+ words) copied from that note's 'en' field. Otherwise quote the exact wrong words, say what is wrong, and give the correct version with an NCERT / TS SCERT textbook, B.Ed methods book or government source. Also say if a Telugu note does not say the same as its English note. Do not invent lines. Columns: n | topic (first 6 words) | verdict (fine / wrong) | quoted words | correction + source. Check every date: NEA committee 1916, Wealth of Nations 1776, Sen Nobel 1998, Bloom 1956 / revised 2001, TS 6 Academic Standards, NCF-2005 chaired by Yash Pal, RTE in force 1 April 2010, SCF-2011, Dale 1946, Brundtland 1987, Rio 1992, Five-Year Plans 1951, NITI Aayog 1 January 2015, HDI 1990, jigsaw 1971, 5E Bybee 1987, Dewey How We Think 1910, Novak 1972, Carr 1961, Gettysburg 1863, 26 November 1949 / 26 January 1950, 61st Amendment 1988, Salar Jung Museum 1951, RTE Section 29, RPwD Act 2016."
  },
  {
   "world": "b3",
   "priority": "P2",
   "owner": "Echo",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-10T20:43:38Z",
-  "updated": "2026-12-10T20:45:21Z",
+  "updated": "2026-12-10T20:46:45Z",
   "tries": 1,
   "id": "K351",
   "context_chars": 25000,
@@ -1249,8 +1248,7 @@
   ],
   "output": "00-hq/knowledge/K351.md",
   "title": "A418 goldfish review (rest of K348): TG TET notes for Social Studies Content lines 44-50 (secularism, culture, sports)",
-  "details": "The text you get is a slice of 03-kits/exam-kits/memory/tg-tet.json holding notes (fields 'topic', 'en', 'te'). You are a B.Ed social-studies lecturer reading it cold. A row may say 'fine' only if you quote, in the 'quoted words' column, one exact sentence (10+ words) copied from that note's 'en' field. Otherwise quote the exact wrong words, say what is wrong, and give the correct version with an NCERT / TS SCERT textbook, B.Ed methods book or government source. Also say if a Telugu note does not say the same as its English note. Do not invent lines. Columns: n | topic (first 6 words) | verdict (fine / wrong) | quoted words | correction + source. Check every date: 42nd Amendment 1976, Bommai 1994, ASI 1861, AMASR 1958, Ramappa 1213 / UNESCO 25 July 2021, Prinsep 1837, 547 Jatakas, bricks 1:2:4, Ajanta 30 caves, Thousand Pillar 1163, Qutb Minar 1199, Hampi UNESCO 1986, Phalke 1913, Alam Ara 1931, Golconda Patrika 1926, hockey 8 golds 1928-1980, 29 August, IPL 2008, Asian Games 1951.",
-  "vigil_notes": "FIX: incomplete, 5 of 7 required items. Write all 7, numbered 1 to 7."
+  "details": "The text you get is a slice of 03-kits/exam-kits/memory/tg-tet.json holding notes (fields 'topic', 'en', 'te'). You are a B.Ed social-studies lecturer reading it cold. A row may say 'fine' only if you quote, in the 'quoted words' column, one exact sentence (10+ words) copied from that note's 'en' field. Otherwise quote the exact wrong words, say what is wrong, and give the correct version with an NCERT / TS SCERT textbook, B.Ed methods book or government source. Also say if a Telugu note does not say the same as its English note. Do not invent lines. Columns: n | topic (first 6 words) | verdict (fine / wrong) | quoted words | correction + source. Check every date: 42nd Amendment 1976, Bommai 1994, ASI 1861, AMASR 1958, Ramappa 1213 / UNESCO 25 July 2021, Prinsep 1837, 547 Jatakas, bricks 1:2:4, Ajanta 30 caves, Thousand Pillar 1163, Qutb Minar 1199, Hampi UNESCO 1986, Phalke 1913, Alam Ara 1931, Golconda Patrika 1926, hockey 8 golds 1928-1980, 29 August, IPL 2008, Asian Games 1951."
  },
  {
   "world": "b3",

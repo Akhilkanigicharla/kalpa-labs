@@ -260,3 +260,26 @@ def test_memory_notes_for_every_paper2_science_content_line():
     assert 2 * 1 * 2 / 16 == 1 / 4 and 2 / 16 == 1 / 8 and (7 + 39) / 2 == 23 and 2 + 8 + 1 == 11 and 2 * 3 ** 2 == 18
     assert 2 * 56 + 3 * 16 + 2 * 27 == 2 * 56 + 2 * 27 + 3 * 16 and 10000 // 10 // 10 == 100
     assert "K337" in doc["review"]["source"] and "Science Content done" in doc["review"]["open"]
+
+
+def test_memory_notes_for_every_paper2_science_pedagogy_line():
+    """A418, 10 Dec 2026: the 9 Paper II 'Science: Pedagogy' lines not in Paper I get EN + TE notes (right after the 149
+    earlier notes; 'Instructional Planning' already matches a Paper I note); numbers match in Telugu; SAT example checked."""
+    doc = json.loads((ROOT / "exam-kits/memory/tg-tet.json").read_text(encoding="utf-8"))
+    ped = {s["name"]: s["topics"] for s in KIT["papers"][1]["sections"]}["Part IV option (a) Science: Pedagogy"]
+    new = [t for t in ped if t != "Instructional Planning"]
+    assert len(ped) == 10 and len(new) == 9 and len(doc["notes"]) >= 158
+    assert [n["topic"] for n in doc["notes"][149:158]] == new
+    topics = [n["topic"] for n in doc["notes"]]
+    assert "Instructional Planning" in topics[:149] and all(t in topics for t in ped)
+    for n in doc["notes"][149:158]:
+        assert 120 <= len(n["en"]) <= 400 and 60 <= len(n["te"]) <= 400 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in doc["notes"][149:158])
+    for fact in ("Schwab", "Aryabhatiya 499 CE", "28 February 1928", "Nobel 1930", "Article 51A(h)", "Bloom (1956)",
+                 "H.E. Armstrong", "W.H. Kilpatrick", "Edgar Dale", "add acid to water", "Prof. Yash Pal", "6 validities",
+                 "SCF-2011", "RTE 2009 Section 29", "top and bottom 27%", "difficulty 0.6, discrimination 0.4"):
+        assert fact in text, fact
+    assert (20 + 10) / (25 + 25) == 0.6 and (20 - 10) / 25 == 0.4
+    assert "Science: Pedagogy" in doc["review"]["source"] and "Science Pedagogy (9 lines)" not in doc["review"]["open"]

@@ -955,9 +955,9 @@
   "priority": "P2",
   "owner": "Echo",
   "context_chars": 40000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-10T08:30:00Z",
-  "updated": "2026-12-10T10:48:25Z",
+  "updated": "2026-12-10T13:45:00Z",
   "tries": 0,
   "id": "K337",
   "min_items": 25,
@@ -973,9 +973,9 @@
   "priority": "P2",
   "owner": "Echo",
   "context_chars": 40000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-10T09:30:00Z",
-  "updated": "2026-12-10T10:49:18Z",
+  "updated": "2026-12-10T13:45:00Z",
   "tries": 0,
   "id": "K338",
   "min_items": 10,
@@ -1068,15 +1068,15 @@
   "context_chars": 40000,
   "status": "todo",
   "created": "2026-12-10T12:40:00Z",
-  "updated": "2026-12-10T12:40:00Z",
+  "updated": "2026-12-10T13:45:00Z",
   "tries": 0,
   "id": "K343",
   "min_items": 9,
   "read": [
-   "03-kits/exam-kits/exams/tg-tet.json"
+   "03-kits/exam-kits/memory/tg-tet.json#L754-L799"
   ],
   "output": "00-hq/knowledge/K343.md",
-  "title": "A418 prep: memory note drafts (EN + Telugu) for the 9 TG TET Paper II 'Part IV option (a) Science: Pedagogy' lines",
-  "details": "Read 03-kits/exam-kits/exams/tg-tet.json, Paper II section 'Part IV option (a) Science: Pedagogy'. Skip 'Instructional Planning' (already done). Number the other 9 rows 1 to 9 and copy each line word for word into the first column. For each write one memory note a teacher candidate can revise in 30 seconds: English 150-350 characters with a concrete fact, name, year or named method (e.g. Armstrong's heuristic method, Bloom's taxonomy, NCF 2005, SCF 2011, CCE under RTE 2009 Section 29), and Telugu 150-350 characters with the same content and the same digits (TS SCERT Telugu-medium terms). Only standard D.El.Ed/B.Ed science-methods facts; write 'unsure' instead of guessing a name, year or number. Table: | n | line | English note | Telugu note |."
+  "title": "A418 goldfish review: TG TET memory notes for the 9 Paper II Science Pedagogy lines",
+  "details": "The text you get is a slice of 03-kits/exam-kits/memory/tg-tet.json holding 9 notes (fields 'topic', 'en', 'te') for the TG TET Paper II 'Science: Pedagogy' lines. You are a B.Ed science-methods lecturer reading it cold. A row may say 'fine' only if you quote, in the 'quoted words' column, one exact sentence (10+ words) copied from that note's 'en' field. Otherwise quote the exact wrong words, say what is wrong, and give the correct version with a D.El.Ed/B.Ed science-methods textbook or NCF 2005 / RTE 2009 source. Check every name and date (Schwab, Aryabhatiya 499 CE, Raman effect 28 February 1928 and Nobel 1930, Article 51A(h), Bloom 1956, Armstrong, Kilpatrick, Dewey, Edgar Dale, Yash Pal, NCF 2005's 6 validities for science, SCF-2011, the 4 Telangana FA tools) and recompute the item-analysis example ((20 + 10) / 50 and (20 - 10) / 25). Check that each 'te' says the same as its 'en' in standard Telangana Telugu-medium terms. Write 'unsure' instead of guessing. Table: | n | topic (first 60 characters) | quoted words | problem | correct version and source |."
  }
 ]

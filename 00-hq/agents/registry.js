@@ -203,5 +203,16 @@ gtm.push(
   A({ id: "hq.mentor", name: "Mentor (Guru)", unit: "hq", team: "hq", source: "YC Essential Startup Advice (Ralston 2017); Paul Graham, Do Things that Don't Scale (2013)", mission: "Sunday office hours: scoreboard, one metric, the one move worth the most money next week with the cited YC/PG line, one thing to stop, one risk.", trigger: { cron: "weekly:sun" }, runs_as: "code", code: RUN, tokens: 0, kpi: "Akhil acts on the move ≥ 3 weeks in 4", validator: { checks: ["quotes a cited source", "≤ 60 extra CEO minutes", "respects Kalpa rules (no money before delivery, no WhatsApp claims)"] } }),
 );
 
+// ---------------------------------------------------------------- company functions that were missing (A478, 11 Dec 2026)
+// Audit vs a real company (00-hq/research/agent-team-audit-2026-12-11.md): finance, legal check, product management, code security
+// review and an editor for the review pile had no running agent. SOPs in 00-hq/agents/sops/; models picked per task kind (runner ROUTES).
+gtm.push(
+  A({ id: "hq.books", name: "Bookkeeper (Nidhi)", unit: "hq", team: "hq", mission: "Monday: money in from received.csv, money out (₹0 unless a file shows a payment), free-tier headroom, money steps waiting on Akhil.", trigger: { cron: "weekly:mon" }, runs_as: "code", code: RUN, tokens: 0, kpi: "Books every Monday; every number names its file", validator: { checks: ["no estimated numbers", "no customer names"] } }),
+  A({ id: "hq.legalcheck", name: "Compliance Checker (Nyaya)", unit: "hq", team: "hq", mission: "Wednesday: home page + privacy notice against DPDP, ASCI, TRAI, WhatsApp policy and honest claims; exact quotes, P0/P1/P2.", trigger: { cron: "weekly:wed" }, runs_as: "code", code: RUN, tokens: 0, kpi: "0 open P0 findings on live pages", validator: { checks: ["every finding quotes the page", "only laws named in CLAUDE.md rule 4", "unsure = lawyer read (C23)"] } }),
+  A({ id: "hq.security", name: "Code Security Reviewer (Probe)", unit: "hq", team: "hq", mission: "Thursday: the site chat function reviewed as an attacker would; findings with file, severity and smallest fix (defensive only).", trigger: { cron: "weekly:thu" }, runs_as: "code", code: RUN, tokens: 0, kpi: "0 open high-severity findings", validator: { checks: ["file/function per finding", "no working exploit code"] } }),
+  A({ id: "hq.pm", name: "Product Manager (Disha)", unit: "hq", team: "hq", mission: "Sunday: next week's 5 agent items and Akhil's 3 smallest steps from the roadmap, money and launch blockers first.", trigger: { cron: "weekly:sun" }, runs_as: "code", code: RUN, tokens: 0, kpi: "Next week's plan every Sunday; ids all exist", validator: { checks: ["no invented ids", "max 3 CEO steps with minutes"] } }),
+  A({ id: "hq.editor", name: "Editor (Sampadak)", unit: "hq", team: "hq", mission: "After every agents run: rank the review pile (world money order, rubric score, claim flags, age) into 00-hq/knowledge/REVIEW-QUEUE.md.", trigger: { event: "agents run" }, runs_as: "code", code: "00-hq/agents/review_queue.py", tokens: 0, kpi: "Akhil reads the top 15, not 170", validator: { checks: ["python3 00-hq/agents/test_quality.py"] } }),
+);
+
 const AGENTS = [].concat(...Object.keys(SETUPS).map(setupTeam), platform, hq, game, others, council, gtm);
 module.exports = { AGENTS, SETUPS, DAILY_TOKENS, WORLD_SHARE, PROPOSED_WORLD_SHARE };

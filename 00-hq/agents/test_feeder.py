@@ -39,9 +39,10 @@ for r in recipes:
     assert (r["world"], r["key"]) not in seen, r; seen.add((r["world"], r["key"]))
     assert r["owner"] and r["title"] and r["details"], r
     for f in r.get("read", []):
-        assert os.path.exists(os.path.join(ROOT, f)), f
+        assert os.path.exists(os.path.join(ROOT, f.split("#L")[0])), f  # "path#L1-L9" = a line range (runner.read_context)
     if r.get("playbook"):
         hits = [1 for dp, _, fs in os.walk(os.path.join(ROOT, "00-hq/vendor/agency-agents")) if r["playbook"] + ".md" in fs]
+        hits += [1] if os.path.isfile(os.path.join(ROOT, "00-hq/agents/sops", r["playbook"] + ".md")) else []  # A478 role SOPs
         assert hits, r["playbook"]
 assert {r["world"] for r in recipes} == set(WORLD_DIR), "every world gets recurring work"
 print("feeder: all tests passed")

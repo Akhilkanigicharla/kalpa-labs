@@ -1,0 +1,17 @@
+{
+ "trades": 4610,
+ "headlines": 10570,
+ "covered": 0.922,
+ "first_test_year": 2010,
+ "auc_without": 0.5732,
+ "auc_with": 0.5766,
+ "gain": 0.0034,
+ "controls": [
+  0.5205,
+  0.4945,
+  0.5226,
+  0.4778,
+  0.5286
+ ],
+ "passed": false
+}

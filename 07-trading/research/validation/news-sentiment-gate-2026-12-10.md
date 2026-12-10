@@ -14,3 +14,9 @@ What "AI market analysis" can honestly add that the brain does not have yet: **r
 - Trades: the four lower-timeframe members (where the ML gate works), entered 2009 - 2019.
 - Model and test as A444: the 23 inputs without and with the 3 news inputs, A429 ensemble walk-forward by year, MIN_TRAIN 250, five shuffled-label controls. **Pass: within-strategy AUC with news - without >= 0.020 and with > every control.**
 - A pass earns the money test and a design for a live headline feed. A fail means headlines stay out.
+
+## 2. Result (run 10 Dec 2026; rules pushed first in `a9065a7`)
+
+**Fails: headlines add almost nothing. Within-strategy AUC 0.5732 without, 0.5766 with (+0.003; needed +0.020).** 4,610 lower-timeframe trades 2009-2019, 10,570 headlines, 92% of trades had headlines in the previous 5 days; first test year 2010; controls 0.478-0.529 (so the ML itself still shows skill).
+
+Read: gold headlines mostly describe a move that already happened ("gold falls on strong dollar"), and the model already sees that move in its price inputs. Headlines stay out of the bot. Trials now 618.

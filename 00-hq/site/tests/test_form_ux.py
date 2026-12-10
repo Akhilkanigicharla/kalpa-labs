@@ -40,6 +40,7 @@ def main():
         pg.goto(url, wait_until="load")
         f = "form.signup"
         name, phone = pg.locator(f + " [name=name]"), pg.locator(f + " [name=phone]")
+        check(not pg.locator("#formretry").is_visible(), "Try again stays hidden until a send fails")
 
         # 9: bad phone -> inline message on blur, aria-invalid, no browser bubble needed
         name.fill("Ravi")

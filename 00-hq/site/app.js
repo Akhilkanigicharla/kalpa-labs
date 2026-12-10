@@ -391,10 +391,9 @@ tip.querySelector('.x').addEventListener('click',closeTip);
 document.addEventListener('click',e=>{if(!tip.hidden&&!tip.contains(e.target))closeTip();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!tip.hidden){const i=tipFor;closeTip();fruits[i]&&fruits[i].focus();}});
 
-/* robots walking the branches, each showing what it is doing */
-const WALK=[ // branch, name, tool, tasks [en, te]; colour comes from the branch's world
+/* robots walking the branches, each showing what it is doing (client page: the bubble shows the task only, no internal names; 11 Dec 2026) */
+const WALK=[ // branch, name (code only, never shown), tool, tasks [en, te]; colour comes from the branch's world
  [0,'Chitti','chat',[['Booking a 6 PM haircut','సాయంత్రం 6 గంటల హెయిర్‌కట్ బుక్ చేస్తోంది'],['Replying to a customer at 11 PM','రాత్రి 11 గంటలకు కస్టమర్‌కు జవాబిస్తోంది']]],
- [1,'Mistri','wrench',[['Turning a voice note into an invoice','వాయిస్ నోట్‌ను ఇన్‌వాయిస్‌గా మారుస్తోంది'],['Sending a job card to a customer','కస్టమర్‌కు జాబ్ కార్డ్ పంపుతోంది']]],
  [2,'Kavi','pen',[['Planning a GATE study week','GATE చదువు వారాన్ని ప్లాన్ చేస్తోంది'],['Working out a SIP goal','SIP లక్ష్యాన్ని లెక్కిస్తోంది']]],
  [3,'Forge','wrench',[['Saving 40 open tabs','40 ఓపెన్ ట్యాబ్‌లను సేవ్ చేస్తోంది'],['Bringing tabs back after a crash','క్రాష్ తర్వాత ట్యాబ్‌లను తిరిగి తెస్తోంది']]],
  [4,'Vigil','lens',[['Checking a price twice','ధరను రెండుసార్లు సరిచూస్తోంది'],['Checking a deal is real','డీల్ నిజమో కాదో చూస్తోంది']]],
@@ -434,7 +433,7 @@ function nextBubble(){
  const single=true; /* one bubble at a time, so two never overlap */ bi=(bi+1)%walkers.length; const w=walkers[bi];
  const wasOn=walkers.some(o=>o.bub.classList.contains('on'));
  if(single)walkers.forEach(o=>{o.bub.classList.remove('on');o.on=false;});
- const [en,te]=w.tasks[beat++%w.tasks.length===0?0:1]; w.bub.replaceChildren(Object.assign(document.createElement('b'),{textContent:w.name}),document.createTextNode(lang==='te'?te:en));
+ const [en,te]=w.tasks[beat++%w.tasks.length===0?0:1]; w.bub.replaceChildren(document.createTextNode(lang==='te'?te:en));
  w.on=true; placeBubble(w); setTimeout(()=>w.bub.classList.add('on'),wasOn?160:0); /* let the old bubble leave first */ clearTimeout(w.to); w.to=setTimeout(()=>{w.bub.classList.remove('on');setTimeout(()=>{if(!w.bub.classList.contains('on'))w.on=false;},400);},single?2900:4800);}
 
 /* falling leaves (and fireflies at night) */

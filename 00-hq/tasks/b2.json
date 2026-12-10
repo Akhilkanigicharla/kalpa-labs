@@ -276,5 +276,23 @@
   "updated": "2026-12-08T13:25:10Z",
   "output": "00-hq/knowledge/K293.md",
   "tries": 1
+ },
+ {
+  "id": "R-b2-enhance-20261211",
+  "world": "b2",
+  "priority": "P2",
+  "owner": "Pixel",
+  "title": "Weekly: 3 customer-visible improvements for 02-jobcard",
+  "details": "From the UX check and README, pick 3 improvements a real customer on a 390 px phone would notice (clearer copy, empty/loading/error states, fewer taps, Telugu/Hindi support). Each: what to change, where, and how to test it on a phone. No new colours or fonts (Kalpa design system).",
+  "read": [
+   "02-jobcard/design/ux-check.md",
+   "02-jobcard/README.md"
+  ],
+  "status": "todo",
+  "created": "2026-12-11T00:00:00Z",
+  "recurring": "enhance",
+  "updated": "2026-12-10T18:49:53Z",
+  "tries": 1,
+  "vigil_notes": "FIX:\n*   **Invented File Paths:** `src/components/BillsEmpty.jsx`, `src/components/RecorderError.jsx`, and `src/layout/BottomBar.jsx` are not in the repo files; the app is a PWA (`web/app.mjs`). Mark these locations as UNVERIFIED or reference the actual `web/` structure.\n*   **Invented UI Element:** The \"Add Job\" FAB is not in the repo files. The UX check confirms the app has 4 tabs and specific fields, but no FAB. Mark this feature as UNVERIFIED or remove it if it contradicts the \"4 tabs\" design constraint.\n*   **Invented Language Content:** The Telugu and Hindi strings for the error toast are not in the repo files. The UX check states these were \"written by Claude\" and await a native speaker check. Mark these specific translations as UNVERIFIED.\n*   **Invented Result:** \"reducing frustration by a measurable notch\" is an invented result/metric. Remove or mark as UNVERIFIED.\n*   **Invented Behavior:** \"pre-filled with the current technician profile\" for the new job form is not verified in the repo files. Mark this specific behavior as UNVERIFIED."
  }
 ]

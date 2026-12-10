@@ -360,4 +360,30 @@ def test_memory_notes_for_paper2_social_studies_content_lines_35_to_50():
         assert fact in text, fact
     assert 2021 - 1213 == 808 and 1980 - 1928 == 52 and 1 + 2 + 4 == 7 and 1000 - 943 == 57
     assert "lines 35-50" in doc["review"]["source"] and "Content lines 35-50" not in doc["review"]["open"]
-    assert "10 Social Studies Pedagogy lines" in doc["review"]["open"]
+    assert "10 Social Studies Pedagogy lines" in doc["review"]["open"]   # left open on 11 Dec, done the same day
+
+
+def test_memory_notes_for_paper2_social_studies_pedagogy_lines():
+    """A418, 11 Dec 2026: the 10 Paper II 'Social Studies: Pedagogy' lines get EN + TE notes right after the 208 earlier
+    notes; numbers match in Telugu; no Hindi script in the Telugu text."""
+    doc = json.loads((ROOT / "exam-kits/memory/tg-tet.json").read_text(encoding="utf-8"))
+    ped = {s["name"]: s["topics"] for s in KIT["papers"][1]["sections"]}["Part IV option (b) Social Studies: Pedagogy"]
+    assert len(ped) == 10 and len(doc["notes"]) >= 218
+    assert [n["topic"] for n in doc["notes"][208:218]] == ped
+    topics = [n["topic"] for n in doc["notes"]]
+    assert len(set(topics)) == len(topics)
+    for n in doc["notes"][208:218]:
+        assert 120 <= len(n["en"]) <= 400 and 60 <= len(n["te"]) <= 400 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]), n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in doc["notes"][208:218])
+    for fact in ("Wealth of Nations 1776", "Nobel 1998", "Bloom 1956", "revised 2001", "6 Academic Standards", "Yash Pal",
+                 "in force 1 April 2010", "SCF-2011", "Edgar Dale, 1946", "Brundtland Report 1987", "Rio Earth Summit 1992",
+                 "Five-Year Plans from 1951", "1 January 2015", "UNDP, from 1990", "jigsaw, 1971", "Bybee, 1987",
+                 "How We Think, 1910", "Novak, 1972", "What is History? (1961)", "Gettysburg, 1863", "26 November 1949",
+                 "26 January 1950", "61st Amendment (1988)", "Salar Jung Museum, opened 1951", "Section 29", "RPwD Act 2016"):
+        assert fact in text, fact
+    assert 2015 - 1951 == 64 and 1950 - 1949 == 1 and 21 - 18 == 3
+    assert "Social Studies: Pedagogy' lines 1-10" in doc["review"]["source"]
+    assert "10 Social Studies Pedagogy lines done 11 Dec 2026" in doc["review"]["open"]

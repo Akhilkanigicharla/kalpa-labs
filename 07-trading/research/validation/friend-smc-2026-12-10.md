@@ -30,3 +30,12 @@ His own window (Jan 2021 - Oct 2026) on our data: 137 trades, 20.4% wins, +0.208
 | E8 Pro | $228, 1 | $137, 29 lost |
 
 Read: 1-in-5 winners at 5R with no time exit means long losing streaks and trades held for days on top of the brain's trades; prop-firm drawdown limits break. It stays out of the brain by the pre-set rule. Trials now 611.
+
+## 3. Enhancement to fit our brain (Akhil 10 Dec 19:15: "enhance it ... according to ours ... add to our brain and ml"). Rules pushed before any result; trials 612-614 (count was 611)
+
+The money test failed because the EA holds 5R trades for days with no time exit, on top of the brain's trades. Three enhancements, each one a rule our brain already uses (none picked by looking at his results by side or year):
+- **F1 (trial 612):** his entry and stop unchanged, 5R target, plus a **24-hour time exit**, and it becomes a **lower-timeframe member** ("one lower-timeframe trade at a time" with H1/M30/M15/M5/EMT).
+- **F2 (613):** F1 + **H4 trend agreement** (scalp_trend.h4_state equals the trade side at entry), as our own M15/M5 entries require.
+- **F3 (614):** F2 at **half size** (weight 0.5).
+- Test: added to the v1.2 brain, five firms, $10K at 0.30%, starts 2012-2023. Pass per firm: mean paid higher and no more lost accounts than v1.2. The variant passing on the most firms is the pick (ties: higher FTMO 1-Step mean paid); it goes into the EA, on only for the firms where it passed. No pass = not added.
+- ML: the ML gate was trained on four members; 379 trades of a new member are too few to train or validate a gate for it honestly, so the friend's entries are not ML-gated. If it ships, its closed trades feed the ML's track-record inputs like every other strategy.

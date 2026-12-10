@@ -29,8 +29,8 @@ jobs:
           CONCLUSION: ${{ github.event.workflow_run.conclusion }}
         run: |
           last=$(gh run list -R "$GITHUB_REPOSITORY" -w agents -s success -L 1 --json updatedAt -q '.[0].updatedAt')
-          # last alert = newest failed heartbeat run other than this one (mutes repeats of the 6 h alarms)
-          alert=$(gh run list -R "$GITHUB_REPOSITORY" -w heartbeat -s failure -L 5 --json databaseId,updatedAt \
+          # last alert = newest failed heartbeat run on main other than this one (mutes repeats of the 6 h alarms; branch test runs never count)
+          alert=$(gh run list -R "$GITHUB_REPOSITORY" -w heartbeat -b main -s failure -L 5 --json databaseId,updatedAt \
                     -q "[.[] | select(.databaseId != $GITHUB_RUN_ID)][0].updatedAt // \"\"")
           echo "last green agents run: ${last:-never}; last alert: ${alert:-none}; trigger: ${GITHUB_EVENT_NAME} ${CONCLUSION}"
           msg=$(python3 00-hq/tools/heartbeat.py --last-success "$last" --last-alert "$alert" --conclusion "$CONCLUSION") && exit 0

@@ -304,7 +304,8 @@ def test_memory_notes_for_first_16_paper2_social_studies_content_lines():
         assert fact in text, fact
     assert 50_000 / 100 == 500 and 360 / 24 == 15 and (82.5 * 4) == 5 * 60 + 30
     assert 40 * 9 / 5 + 32 == 104 and (212 - 200) / 200 * 100 == 6
-    assert "Social Studies: Content' lines" in doc["review"]["source"] and ("Content lines 17-50" in doc["review"]["open"] or "Content lines 35-50" in doc["review"]["open"])
+    assert "Social Studies: Content' lines" in doc["review"]["source"] and ("Content lines 17-50" in doc["review"]["open"] or "Content lines 35-50" in doc["review"]["open"]
+                                                                       or "35-50 done" in doc["review"]["open"])
 
 
 def test_memory_notes_for_paper2_social_studies_content_lines_17_to_34():
@@ -327,4 +328,36 @@ def test_memory_notes_for_paper2_social_studies_content_lines_17_to_34():
                  "27 April 2001", "29th state on 2 June 2014", "Disaster Management Act 2005", "Motor Vehicles Act 1988"):
         assert fact in text, fact
     assert 1950 - 1949 == 1 and 2014 - 1956 == 58 and 1945 - 1939 == 6 and 193 > 51
-    assert "lines 17-34" in doc["review"]["source"] and "Content lines 35-50" in doc["review"]["open"]
+    assert "lines 17-34" in doc["review"]["source"] and ("Content lines 35-50" in doc["review"]["open"]
+                                                          or "35-50 done" in doc["review"]["open"])
+
+
+def test_memory_notes_for_paper2_social_studies_content_lines_35_to_50():
+    """A418, 11 Dec 2026: the last 16 Paper II 'Social Studies: Content' lines (Social organization and inequities; Religion
+    and society; Culture and communication) get EN + TE notes right after the 192 earlier notes; numbers match in Telugu."""
+    doc = json.loads((ROOT / "exam-kits/memory/tg-tet.json").read_text(encoding="utf-8"))
+    ss = {s["name"]: s["topics"] for s in KIT["papers"][1]["sections"]}["Part IV option (b) Social Studies: Content"]
+    assert len(doc["notes"]) >= 208
+    assert [n["topic"] for n in doc["notes"][192:208]] == ss[34:50]
+    topics = [n["topic"] for n in doc["notes"]]
+    assert all(t in topics for t in ss) and len(set(topics)) == len(topics)
+    for n in doc["notes"][192:208]:
+        assert 120 <= len(n["en"]) <= 400 and 60 <= len(n["te"]) <= 400 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]), n["topic"][:50]   # no Hindi script in the Telugu note
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in doc["notes"][192:208])
+    for fact in ("943 females per 1,000 males", "Telangana 988", "Equal Remuneration 1976", "maternity leave 26 weeks",
+                 "Satyashodhak Samaj 1873", "Mahad Satyagraha 1927", "Article 17", "Pochampally, 18 April 1951",
+                 "first 100 acres", "21.9% poor in 2011-12", "NFSA 2013", "PUCL case, 2001", "10 December 1948",
+                 "reply in 30 days", "86th Amendment 2002", "Legal Services Authorities Act 1987", "1 December 1955",
+                 "2-3 December 1984", "Nobel Peace 1975", "2600-1900 BCE", "Nayanars (63)", "state festival from 2014",
+                 "Medaram every 2 years", "Asiatic Society (1784)", "Brahmo Samaj 1828", "Andhra Mahasabha 1930",
+                 "42nd Amendment (1976)", "Bommai case (1994)", "ASI founded 1861", "25 July 2021", "James Prinsep, 1837",
+                 "547 Pali stories", "1:2:4 ratio", "Thousand Pillar temple (1163)", "Mission Kakatiya, 2015",
+                 "Hampi (UNESCO 1986)", "Raja Harishchandra (Phalke, 1913)", "Alam Ara (1931)", "Golconda Patrika 1926",
+                 "8 Olympic golds (1928-1980)", "29 August", "IPL (from 2008)", "Asian Games in 1951"):
+        assert fact in text, fact
+    assert 2021 - 1213 == 808 and 1980 - 1928 == 52 and 1 + 2 + 4 == 7 and 1000 - 943 == 57
+    assert "lines 35-50" in doc["review"]["source"] and "Content lines 35-50" not in doc["review"]["open"]
+    assert "10 Social Studies Pedagogy lines" in doc["review"]["open"]

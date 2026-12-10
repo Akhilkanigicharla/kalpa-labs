@@ -2,8 +2,8 @@
  "exam": "tg-tet",
  "checked": "2026-12-10",
  "review": {
-  "source": "32 notes written 10 Dec 2026, one per Paper I 'Child Development and Pedagogy' line (the same 32 lines sit in Paper II, so each note shows on both). Standard D.El.Ed / B.Ed textbook facts (Piaget, Kohlberg, Bloom, Bruner, Jackson, Lewin); the dates and Acts (Binet-Simon 1905, Bloom 1956/2001, Bruner 1966, RPwD 2016 with 21 disabilities, POCSO 2012, UNCRC 1989, RTE 2009 Sections 12, 17, 29, in force 1 April 2010, NCF 2005 five principles) are the well-known ones. Free-model draft K279 was read first; its notes were too thin and are not copied.",
-  "open": "No subject teacher has read these notes yet; no second (no-context) review yet; Paper I and II subject sections (language, maths, EVS, science, social) still have no notes."
+  "source": "32 notes written 10 Dec 2026, one per Paper I 'Child Development and Pedagogy' line (the same 32 lines sit in Paper II, so each note shows on both). Standard D.El.Ed / B.Ed textbook facts (Piaget, Kohlberg, Bloom, Bruner, Jackson, Lewin); the dates and Acts (Binet-Simon 1905, Bloom 1956/2001, Bruner 1966, RPwD 2016 with 21 disabilities, POCSO 2012, UNCRC 1989, RTE 2009 Sections 12, 17, 29, in force 1 April 2010, NCF 2005 five principles) are the well-known ones. Free-model draft K279 was read first; its notes were too thin and are not copied. 21 more notes written 10 Dec 2026 for the Paper I 'Mathematics: Content' (10) and 'Mathematics: Pedagogy' (11) lines: standard formulas checked by arithmetic in the test; pedagogy facts are the usual D.El.Ed ones (Gauss, Roger Bacon, Benjamin Peirce, Armstrong's heuristic, Kilpatrick's project, Herbartian 5 steps, Edgar Dale, NCF 2005 'mathematisation', RTE 2009 Section 29 on CCE, item analysis with top and bottom 27%, National Mathematics Day 22 December). Free-model draft K333 never arrived; not used.",
+  "open": "No subject teacher has read these notes yet; no second (no-context) review yet (K332 for CDP, K333 for Maths); Paper I and II subject sections (language, EVS, Paper II maths, science, social) still have no notes; the TS academic-standards list and Herbart's step names vary between textbooks."
  },
  "notes": [
   {
@@ -165,6 +165,111 @@
    "topic": "Pedagogical concerns: Understanding teaching & learning in the context of NCF, 2005 & Right to Education Act, 2009",
    "en": "NCF 2005 (chair Yash Pal), 5 guiding principles: link knowledge to life outside school, move away from rote learning, enrich the curriculum beyond textbooks, make exams flexible and part of class life, nurture a caring, democratic identity. RTE 2009 (Article 21A): free, compulsory schooling for ages 6-14, in force from 1 April 2010; 25% seats in private schools for weaker sections.",
    "te": "NCF 2005 (అధ్యక్షుడు యశ్‌పాల్), 5 మార్గదర్శక సూత్రాలు: పాఠశాల బయటి జీవితంతో జ్ఞానాన్ని ముడిపెట్టడం, బట్టీ విధానం నుంచి దూరం, పాఠ్యపుస్తకాలకు మించి పాఠ్యప్రణాళిక, పరీక్షలను సరళంగా, తరగతి జీవితంలో భాగంగా చేయడం, శ్రద్ధగల ప్రజాస్వామిక గుర్తింపు. RTE 2009 (ఆర్టికల్ 21A): 6-14 ఏళ్ల పిల్లలకు ఉచిత, నిర్బంధ విద్య, 1 ఏప్రిల్ 2010 నుంచి అమలు; ప్రైవేట్ పాఠశాలల్లో బలహీన వర్గాలకు 25% సీట్లు."
+  },
+  {
+   "topic": "Number System: Natural Numbers, Whole Numbers, Integers, Rational Numbers & their fundamental operations (addition, subtraction, multiplication and division)",
+   "en": "N = {1, 2, 3...}, W = {0, 1, 2...}, Z = integers, Q = p/q with q not 0. Closure: N and W are closed under + and x only; Z under +, -, x; Q under +, -, x and division by a non-zero number. Identities: 0 for addition, 1 for multiplication. 0 is neither positive nor negative.",
+   "te": "N = {1, 2, 3...}, W = {0, 1, 2...}, Z = పూర్ణాంకాలు, Q = p/q (q ≠ 0). సంవృత ధర్మం: N, W లు + మరియు x కి మాత్రమే; Z: +, -, x; Q: +, -, x మరియు సున్నా కాని సంఖ్యతో భాగహారం. తత్సమకాలు: సంకలనానికి 0, గుణకారానికి 1. 0 ధన సంఖ్యా కాదు, ఋణ సంఖ్యా కాదు."
+  },
+  {
+   "topic": "Number System: Primes Composite Numbers, Co-Primes, Twin Primes, Relationship between LCM & GCD, Indian currency, Representation of Natural, Whole, integers and rational numbers on a number line",
+   "en": "1 is neither prime nor composite; 2 is the only even prime; there are 25 primes up to 100. Twin primes differ by 2 (3, 5; 11, 13). Co-primes have HCF 1 and need not be prime (8, 15). LCM x HCF = product of the two numbers: 12, 18 give 36 x 6 = 216. Rs 1 = 100 paise.",
+   "te": "1 ప్రధాన సంఖ్యా కాదు, సంయుక్త సంఖ్యా కాదు; 2 ఒక్కటే సరి ప్రధాన సంఖ్య; 100 లోపు 25 ప్రధాన సంఖ్యలు. కవల ప్రధానాల భేదం 2 (3, 5; 11, 13). సాపేక్ష ప్రధానాల గ.సా.భా 1, అవి ప్రధానాలు కానక్కర్లేదు (8, 15). క.సా.గు x గ.సా.భా = రెండు సంఖ్యల లబ్ధం: 12, 18 కి 36 x 6 = 216. రూ 1 = 100 పైసలు."
+  },
+  {
+   "topic": "Number System: Terminating and Non-terminating decimals, Non-terminating but recurring decimals, square, square root, cube, cube roots of numbers, Pythagorean triplets. Applications on number system",
+   "en": "p/q in lowest terms terminates only if q has no prime factor other than 2 and 5 (7/20 = 0.35); 1/3 = 0.333... recurs; non-terminating non-recurring = irrational (root 2). Squares never end in 2, 3, 7, 8. Triplet: 2m, m*m - 1, m*m + 1 (m = 2 gives 4, 3, 5). Between n*n and (n+1)*(n+1) lie 2n non-squares.",
+   "te": "కనిష్ఠ రూపంలోని p/q లో q కి 2, 5 తప్ప వేరే ప్రధాన కారణాంకం లేకపోతేనే అంతమయ్యే దశాంశం (7/20 = 0.35); 1/3 = 0.333... ఆవర్తనం; అంతం కాని, ఆవర్తనం కాని దశాంశం = కరణీయ సంఖ్య (వర్గమూలం 2). వర్గాలు 2, 3, 7, 8 తో అంతం కావు. త్రికం: 2m, m*m - 1, m*m + 1 (m = 2 అయితే 4, 3, 5). n*n, (n+1)*(n+1) మధ్య 2n వర్గాలు కాని సంఖ్యలు."
+  },
+  {
+   "topic": "Fractions: Concept of Fractions, Proper Fractions, Improper Fractions, Mixed Fractions, Decimal Fractions, Comparison, Fundamental operations on fractions (addition, subtraction, multiplication and division), Representation of a fraction in pictorial form and on a number line, reciprocal of fraction, uses of fractions in daily life",
+   "en": "Proper: numerator < denominator; improper: numerator >= denominator; mixed = whole + proper (7/4 = 1 3/4). Compare by cross-multiplying: 3/4 vs 5/7 gives 21 > 20, so 3/4 is bigger. Add after making denominators equal (LCM). Divide = multiply by the reciprocal: 2/3 divided by 4/5 = 2/3 x 5/4 = 10/12 = 5/6. 0 has no reciprocal.",
+   "te": "క్రమ భిన్నం: లవం < హారం; అపక్రమ భిన్నం: లవం >= హారం; మిశ్రమ భిన్నం = పూర్ణసంఖ్య + క్రమ భిన్నం (7/4 = 1 3/4). అడ్డ గుణకారంతో పోల్చండి: 3/4, 5/7 లో 21 > 20, కాబట్టి 3/4 పెద్దది. హారాలు సమానం చేసి (క.సా.గు) కూడండి. భాగహారం = వ్యుత్క్రమంతో గుణకారం: 2/3 ను 4/5 తో భాగిస్తే 2/3 x 5/4 = 10/12 = 5/6. 0 కి వ్యుత్క్రమం లేదు."
+  },
+  {
+   "topic": "Arithmetic: Unitary method, percentages, profit and loss, ratio and proportion, direct proportion, discount, simple interest, compound interest, time and work, time and distance, tax (VAT)",
+   "en": "Profit % is on cost price; discount is on marked price. SI = PTR/100; CI amount = P(1 + R/100)^n. Successive discounts of 10% and 20% = 28%, not 30%. Work: A alone a days, B alone b days, together ab/(a + b) days. km/h to m/s: multiply by 5/18. VAT was replaced by GST from 1 July 2017.",
+   "te": "లాభ శాతం కొన్న వెల మీద; తగ్గింపు ప్రకటిత వెల మీద. సాధారణ వడ్డీ = PTR/100; చక్రవడ్డీ మొత్తం = P(1 + R/100)^n. 10%, 20% వరుస తగ్గింపులు = 28%, 30% కాదు. పని: A ఒక్కడే a రోజులు, B ఒక్కడే b రోజులు, ఇద్దరూ కలిసి ab/(a + b) రోజులు. కి.మీ/గం ను మీ/సె గా: 5/18 తో గుణించండి. 1 July 2017 నుంచి VAT స్థానంలో GST."
+  },
+  {
+   "topic": "Geometry: Basic idea of geometry (2D & 3D shapes), types of angles, construction and measurement of angles, types of angles, lines, triangles, types of triangles, quadrilaterals, types of quadrilaterals, congruence, property of congruencies of triangles (SAS, SSS, ASA, RHS), construction of triangles and quadrilaterals, patterns with geometrical shapes, representing 3D Shapes into 2D Shapes, Euler’s relation, Properties of triangles, parallelogram, trapezium, Rhombus, Rectangle, Square and Kite, Concept of Circles, Symmetry",
+   "en": "Angles: acute < 90, right 90, obtuse 90-180, straight 180, reflex 180-360. Triangle sum 180, quadrilateral 360, n-gon (n - 2) x 180. Congruence: SSS, SAS, ASA, RHS (never SSA or AAA). Euler: F + V - E = 2 (cube 6 + 8 - 12 = 2). Square: 4 lines of symmetry; rectangle and rhombus 2; kite 1; circle infinite.",
+   "te": "కోణాలు: అల్పకోణం < 90, లంబకోణం 90, అధికకోణం 90-180, సరళకోణం 180, పరావర్తన కోణం 180-360. త్రిభుజ కోణాల మొత్తం 180, చతుర్భుజం 360, n భుజాల బహుభుజి (n - 2) x 180. సర్వసమానత: SSS, SAS, ASA, RHS (SSA, AAA కాదు). ఆయిలర్: F + V - E = 2 (ఘనం 6 + 8 - 12 = 2). చతురస్రానికి 4 సౌష్ఠవ రేఖలు; దీర్ఘచతురస్రం, రాంబస్ 2; గాలిపటం 1; వృత్తం అనంతం."
+  },
+  {
+   "topic": "Measurements: Length, Weight, Capacity, Time and their Standard Units, Surface Area and volume of a cube and a cuboid, perimeter and area of triangle, quadrilateral, parallelogram, rectangle, Rhombus, Square and Trapezium",
+   "en": "Area: rectangle l x b, square a x a, parallelogram b x h, triangle 1/2 b h, rhombus 1/2 d1 d2, trapezium 1/2 (a + b) h. Cube: surface 6a^2, volume a^3. Cuboid: surface 2(lb + bh + hl), volume lbh. 1 litre = 1000 cm^3; 1 m^3 = 1000 litres; 1 kg = 1000 g; 1 hour = 3600 seconds.",
+   "te": "వైశాల్యం: దీర్ఘచతురస్రం l x b, చతురస్రం a x a, సమాంతర చతుర్భుజం b x h, త్రిభుజం 1/2 b h, రాంబస్ 1/2 d1 d2, సమలంబ చతుర్భుజం 1/2 (a + b) h. ఘనం: ఉపరితల వైశాల్యం 6a^2, ఘనపరిమాణం a^3. దీర్ఘఘనం: 2(lb + bh + hl), ఘనపరిమాణం lbh. 1 లీటరు = 1000 cm^3; 1 m^3 = 1000 లీటర్లు; 1 kg = 1000 g; 1 గంట = 3600 సెకన్లు."
+  },
+  {
+   "topic": "Measurements: Circumference of a circle, Area of Circle, Circular paths, other polygons and sector in a circle",
+   "en": "Circumference = 2 pi r; area = pi r^2; pi is about 22/7 or 3.14. Circular path (ring) area = pi (R^2 - r^2). Sector with angle x: area = x/360 of pi r^2, arc = x/360 of 2 pi r. Semicircle perimeter = pi r + 2r. A wheel of radius 7 cm covers 2 x 22/7 x 7 = 44 cm in one turn.",
+   "te": "పరిధి = 2 pi r; వైశాల్యం = pi r^2; pi దాదాపు 22/7 లేదా 3.14. వృత్తాకార బాట (వలయం) వైశాల్యం = pi (R^2 - r^2). x కోణం గల సెక్టారు: వైశాల్యం = pi r^2 లో x/360, చాపం = 2 pi r లో x/360. అర్ధవృత్త చుట్టుకొలత = pi r + 2r. 7 cm వ్యాసార్ధం గల చక్రం ఒక భ్రమణంలో 2 x 22/7 x 7 = 44 cm వెళ్తుంది."
+  },
+  {
+   "topic": "Data Applications: Introduction to Data, Data Presentation, Preparation of Frequency distribution table, Bar Graph, Pictograph, Histogram, Mean, Median and Mode of ungrouped data, determination of Mean by deviation method, Cumulative Frequency Distribution Table, Frequency Polygon, Frequency Curve and Cumulative Frequency Curves",
+   "en": "Mean = sum / count; median = middle value after sorting ((n + 1)/2 th for odd n); mode = most frequent. Deviation method: mean = A + (sum of d)/n, A = assumed mean. Empirical: mode = 3 median - 2 mean. Bar graph bars have gaps; histogram bars touch (continuous classes). Ogive = cumulative frequency curve; it gives the median.",
+   "te": "సగటు = మొత్తం / రాశుల సంఖ్య; మధ్యగతం = క్రమంలో అమర్చాక మధ్య విలువ (n బేసి అయితే (n + 1)/2 వ రాశి); బాహుళకం = ఎక్కువసార్లు వచ్చే విలువ. విచలన పద్ధతి: సగటు = A + (d ల మొత్తం)/n, A = ఊహించిన సగటు. అనుభవ సూత్రం: బాహుళకం = 3 మధ్యగతం - 2 సగటు. కమ్మీ రేఖాచిత్రంలో కమ్మీల మధ్య ఖాళీ; సోపాన చిత్రంలో కమ్మీలు అంటుకుంటాయి. ఓజీవ్ = సంచిత పౌనఃపున్య వక్రం; దీని నుంచి మధ్యగతం."
+  },
+  {
+   "topic": "Algebra: Introduction to Algebra, Simple equations, solving linear equation in one variable, exponents and powers, Algebraic expressions, Addition, Subtraction, Multiplication, Division and Factorisation of algebraic expressions, algebraic identities",
+   "en": "Exponents: a^m x a^n = a^(m+n), a^m / a^n = a^(m-n), (a^m)^n = a^(mn), a^0 = 1, a^-n = 1/a^n. Identities: (a + b)^2 = a^2 + 2ab + b^2; (a - b)^2 = a^2 - 2ab + b^2; a^2 - b^2 = (a + b)(a - b). Solve 3x + 5 = 20: 3x = 15, x = 5; check by putting 5 back.",
+   "te": "ఘాతాంకాలు: a^m x a^n = a^(m+n), a^m / a^n = a^(m-n), (a^m)^n = a^(mn), a^0 = 1, a^-n = 1/a^n. సర్వసమీకరణాలు: (a + b)^2 = a^2 + 2ab + b^2; (a - b)^2 = a^2 - 2ab + b^2; a^2 - b^2 = (a + b)(a - b). 3x + 5 = 20 సాధన: 3x = 15, x = 5; 5 ను తిరిగి ప్రతిక్షేపించి సరిచూడండి."
+  },
+  {
+   "topic": "Definitions and Nature of Mathematics",
+   "en": "Famous lines: 'queen of the sciences' (Gauss), 'gateway and key of all sciences' (Roger Bacon), 'science that draws necessary conclusions' (Benjamin Peirce). Nature: exact, logical, abstract, built step by step on earlier ideas, has its own symbols. NCF 2005: the main aim is mathematisation of the child's thinking, not only computation.",
+   "te": "ప్రసిద్ధ నిర్వచనాలు: 'శాస్త్రాలకు రాణి' (గాస్), 'అన్ని శాస్త్రాలకు ద్వారం, తాళంచెవి' (రోజర్ బేకన్), 'అవసరమైన నిర్ణయాలు రాబట్టే శాస్త్రం' (బెంజమిన్ పియర్స్). స్వభావం: ఖచ్చితత్వం, తార్కికత, అమూర్తత, క్రమానుగత నిర్మాణం, సొంత సంకేతాలు. NCF 2005: లెక్కలు చేయడం కాదు, పిల్లల ఆలోచనను గణితీకరించడమే ప్రధాన లక్ష్యం."
+  },
+  {
+   "topic": "Aims, values, instructional objectives of teaching Mathematics and Academic Standards",
+   "en": "Values: practical (daily use), disciplinary (trains reasoning), cultural, social, aesthetic (patterns, symmetry), recreational (puzzles). Objectives follow Bloom: knowledge, understanding, application, skill. TS SCERT academic standards in maths: problem solving, reasoning and proof, communication, connections, visualisation and representation.",
+   "te": "విలువలు: ప్రయోజన (రోజువారీ వాడకం), క్రమశిక్షణ (తర్కం), సాంస్కృతిక, సామాజిక, సౌందర్య (అమరికలు, సౌష్ఠవం), వినోద (పజిల్స్). బోధనా లక్ష్యాలు బ్లూమ్ ప్రకారం: జ్ఞానం, అవగాహన, వినియోగం, నైపుణ్యం. TS SCERT గణిత విద్యా ప్రమాణాలు: సమస్యా సాధన, కారణాలు చెప్పడం-నిరూపణ, వ్యక్తపరచడం, అనుసంధానం, దృశ్యీకరణ-ప్రాతినిధ్యం."
+  },
+  {
+   "topic": "Methods of Teaching Mathematics",
+   "en": "Inductive: examples to rule (good for Classes I-V); deductive: rule to examples (quick, but by rote). Analytic: from unknown to known, the method of discovery; synthetic: from known to unknown, the method of presentation. Heuristic (Armstrong): the child finds out. Project (Kilpatrick): a real task like a class shop. Also laboratory and problem-solving methods.",
+   "te": "ఆగమన పద్ధతి: ఉదాహరణల నుంచి సూత్రానికి (1-5 తరగతులకు మంచిది); నిగమన పద్ధతి: సూత్రం నుంచి ఉదాహరణలకు (వేగం, కానీ బట్టీ). విశ్లేషణ: తెలియని దాని నుంచి తెలిసిన దానికి, కనుగొనే పద్ధతి; సంశ్లేషణ: తెలిసిన దాని నుంచి తెలియని దానికి, ప్రదర్శనా పద్ధతి. అన్వేషణ (ఆర్మ్‌స్ట్రాంగ్): పిల్లలే కనుగొంటారు. ప్రాజెక్టు (కిల్‌పాట్రిక్): తరగతి దుకాణం లాంటి నిజమైన పని. ప్రయోగశాల, సమస్యా పరిష్కార పద్ధతులు కూడా."
+  },
+  {
+   "topic": "Instructional material in Mathematics - TLM in Mathematics",
+   "en": "TLM moves concrete to pictorial to abstract. Examples: bundles and sticks or Dienes (base-ten) blocks for place value, abacus, number line, fraction strips, geoboard for shapes and area, tangrams, clock face, play money. Edgar Dale's cone: direct experience is at the base. Low-cost local material (seeds, matchsticks) is the best TLM.",
+   "te": "బోధనోపకరణాలు మూర్తం నుంచి చిత్రం, తర్వాత అమూర్తం వైపు. ఉదా: స్థాన విలువకు కట్టలు-పుల్లలు లేదా డీన్స్ బ్లాకులు, పూసల చట్రం (అబాకస్), సంఖ్యారేఖ, భిన్నాల పట్టీలు, ఆకారాలు-వైశాల్యానికి జియోబోర్డు, టాన్‌గ్రామ్, గడియారం నమూనా, ఆట డబ్బు. ఎడ్గర్ డేల్ అనుభవ శంఖువు: ప్రత్యక్ష అనుభవం అడుగున. స్థానిక తక్కువ ఖర్చు సామగ్రి (గింజలు, అగ్గిపుల్లలు) ఉత్తమం."
+  },
+  {
+   "topic": "Instructional Planning",
+   "en": "Three levels: year plan (whole syllabus across months), unit plan (one chapter: periods, objectives, TLM, assessment), lesson or period plan (one class). Herbartian 5 steps: preparation, presentation, comparison or association, generalisation, application. A good plan states the objective, TLM, child activity and the check at the end.",
+   "te": "మూడు స్థాయిలు: వార్షిక ప్రణాళిక (నెలల వారీగా మొత్తం సిలబస్), యూనిట్ ప్రణాళిక (ఒక అధ్యాయం: పీరియడ్లు, లక్ష్యాలు, బోధనోపకరణాలు, మూల్యాంకనం), పాఠ్య లేదా పీరియడ్ ప్రణాళిక (ఒక తరగతి). హెర్బార్ట్ 5 సోపానాలు: సన్నాహం, సమర్పణ, పోలిక లేదా అనుబంధం, సాధారణీకరణం, వినియోగం. మంచి ప్రణాళికలో లక్ష్యం, బోధనోపకరణం, పిల్లల కృత్యం, చివర్లో పరిశీలన ఉంటాయి."
+  },
+  {
+   "topic": "Continuous Comprehensive Evaluation (CCE) – Formative Assessment, Summative Assessment – Processes and procedures",
+   "en": "CCE = continuous (during teaching) + comprehensive (scholastic and co-scholastic). Formative assessment is for learning: observation, written work, projects, slip tests, with feedback. Summative assessment is of learning, at the end of a term, from a blueprint. RTE 2009 Section 29 asks for CCE. Grades and descriptive remarks, not only marks.",
+   "te": "నిరంతర సమగ్ర మూల్యాంకనం = నిరంతరం (బోధన సమయంలో) + సమగ్రం (పాఠ్య, సహపాఠ్య). నిర్మాణాత్మక మూల్యాంకనం అభ్యసనం కోసం: పరిశీలన, రాత పని, ప్రాజెక్టులు, స్లిప్ టెస్టులు, ఫీడ్‌బ్యాక్‌తో. సంగ్రహణాత్మక మూల్యాంకనం అభ్యసనం గురించి, టర్మ్ చివర, బ్లూప్రింట్ ప్రకారం. RTE 2009 సెక్షన్ 29 CCE ని చెబుతుంది. మార్కులే కాదు, గ్రేడులు, వివరణాత్మక వ్యాఖ్యలు."
+  },
+  {
+   "topic": "Designing, Administration, Analysis of scholastic Achievement test (SAT)",
+   "en": "Steps: design (weightage to objectives, content and question types; blueprint = a 3-way table), write items, assemble, administer, score, analyse. Item analysis uses the top and bottom 27% of scripts: difficulty P = (RU + RL)/(NU + NL); discrimination D = (RU - RL)/NU. Keep items with P near 0.5 and D of 0.4 or more.",
+   "te": "సోపానాలు: రూపకల్పన (లక్ష్యాలు, విషయం, ప్రశ్నల రకాలకు భారత్వం; బ్లూప్రింట్ = 3 కోణాల పట్టిక), ప్రశ్నలు రాయడం, కూర్చడం, నిర్వహణ, మార్కులు, విశ్లేషణ. అంశ విశ్లేషణకు పై 27%, కింది 27% జవాబు పత్రాలు: కాఠిన్య సూచి P = (RU + RL)/(NU + NL); విచక్షణ సూచి D = (RU - RL)/NU. P దాదాపు 0.5, D 0.4 లేదా ఎక్కువ ఉన్న ప్రశ్నలు ఉంచండి."
+  },
+  {
+   "topic": "Diagnostic and Remedial Teaching",
+   "en": "Achievement test says how much was learnt; a diagnostic test says where and why the child goes wrong (for example 52 - 27 = 35, smaller digit taken from bigger). Remedial teaching reteaches that exact step with concrete material, peer help and small groups, then tests again. Diagnosis first, remedy second, recheck third.",
+   "te": "సాధన పరీక్ష ఎంత నేర్చుకున్నారో చెబుతుంది; నైదానిక పరీక్ష పిల్లలు ఎక్కడ, ఎందుకు తప్పు చేస్తున్నారో చెబుతుంది (ఉదా: 52 - 27 = 35, పెద్ద అంకె నుంచి చిన్నది తీసేయడం). పరిహార బోధన ఆ సోపానాన్నే మూర్త వస్తువులు, తోటి పిల్లల సహాయం, చిన్న సమూహాలతో మళ్లీ బోధించి తిరిగి పరీక్షిస్తుంది. ముందు నిర్ధారణ, తర్వాత పరిహారం, ఆపై పునఃపరిశీలన."
+  },
+  {
+   "topic": "The Mathematics Teacher",
+   "en": "A good maths teacher knows the subject and how children learn it, links maths to daily life, accepts different ways to the same answer, treats errors as clues, keeps fear of maths away, gives every child a chance to speak, and keeps learning (workshops, maths forums). Runs the maths club and maths lab.",
+   "te": "మంచి గణిత ఉపాధ్యాయుడికి విషయ జ్ఞానంతో పాటు పిల్లలు ఎలా నేర్చుకుంటారో తెలుసు; గణితాన్ని రోజువారీ జీవితంతో జోడిస్తారు; ఒకే జవాబుకు వేర్వేరు దారులను అంగీకరిస్తారు; తప్పులను ఆధారాలుగా చూస్తారు; గణిత భయాన్ని దూరం చేస్తారు; ప్రతి పిల్లవాడికి మాట్లాడే అవకాశం ఇస్తారు; నిరంతరం నేర్చుకుంటారు (వర్క్‌షాపులు, ఫోరంలు). గణిత క్లబ్, ప్రయోగశాల నడుపుతారు."
+  },
+  {
+   "topic": "Resource Utilization",
+   "en": "Resources: maths lab or maths kit, maths club (quizzes, puzzles, maths day on 22 December, Ramanujan's birthday), library, bulletin board, community (shop, market, carpenter, farmer's land measures), ICT (calculators, geometry software, videos). Use the school surroundings: counting trees, measuring the playground.",
+   "te": "వనరులు: గణిత ప్రయోగశాల లేదా గణిత కిట్, గణిత క్లబ్ (క్విజ్‌లు, పజిల్స్, 22 డిసెంబర్ రామానుజన్ జయంతి గణిత దినోత్సవం), గ్రంథాలయం, బులెటిన్ బోర్డు, సమాజం (దుకాణం, సంత, వడ్రంగి, రైతు భూమి కొలతలు), ICT (కాలిక్యులేటర్, జ్యామితి సాఫ్ట్‌వేర్, వీడియోలు). పాఠశాల పరిసరాలు: చెట్లు లెక్కించడం, ఆటస్థలం కొలవడం."
+  },
+  {
+   "topic": "Curriculum and Text Book",
+   "en": "Curriculum principles: child-centred, useful in life, flexible, linked to other subjects, from easy to hard. Topical approach finishes a topic at once; spiral (concentric) approach returns to it each year at a higher level (Bruner). A good textbook has activities, 'think and discuss' and 'try these' boxes, local examples, correct language and exercises at mixed levels.",
+   "te": "పాఠ్యప్రణాళిక సూత్రాలు: శిశు కేంద్రితం, జీవితానికి ఉపయోగం, సరళత, ఇతర విషయాలతో అనుబంధం, సులభం నుంచి కఠినం. శీర్షిక విధానం ఒక అంశాన్ని ఒకేసారి పూర్తి చేస్తుంది; సర్పిల (ఏకకేంద్ర) విధానం ప్రతి ఏడాది పై స్థాయిలో మళ్లీ తీసుకుంటుంది (బ్రూనర్). మంచి పాఠ్యపుస్తకంలో కృత్యాలు, 'ఆలోచించండి-చర్చించండి', 'ప్రయత్నించండి' పెట్టెలు, స్థానిక ఉదాహరణలు, సరైన భాష, వివిధ స్థాయిల అభ్యాసాలు ఉంటాయి."
   }
  ]
 }

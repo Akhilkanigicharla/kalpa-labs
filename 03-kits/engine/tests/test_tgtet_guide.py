@@ -114,10 +114,29 @@ def test_memory_notes_for_every_child_development_and_pedagogy_line():
     doc = json.loads((ROOT / "exam-kits/memory/tg-tet.json").read_text(encoding="utf-8"))
     cdp = KIT["papers"][0]["sections"][0]
     assert cdp["name"] == "Child Development and Pedagogy" and len(cdp["topics"]) == 32
-    assert [n["topic"] for n in doc["notes"]] == cdp["topics"]
+    assert [n["topic"] for n in doc["notes"][:32]] == cdp["topics"]
     assert doc["exam"] == "tg-tet" and doc["review"]["open"]
-    for n in doc["notes"]:
+    for n in doc["notes"][:32]:
         assert 120 <= len(n["en"]) <= 400 and 60 <= len(n["te"]) <= 400 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
         assert not re.search(r"guarantee|sure shot", n["en"], re.I), n["topic"][:50]
         nums = re.findall(r"\d+", n["en"])
         assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+
+
+def test_memory_notes_for_every_paper1_mathematics_line():
+    """A418, 10 Dec 2026: one EN + TE memory note per Paper I 'Mathematics: Content' (10) and 'Mathematics: Pedagogy' (11) line,
+    right after the 32 CDP notes, same order; Telugu carries every number of the English; formulas spot-checked."""
+    doc = json.loads((ROOT / "exam-kits/memory/tg-tet.json").read_text(encoding="utf-8"))
+    secs = {s["name"]: s["topics"] for s in KIT["papers"][0]["sections"]}
+    want = secs["Mathematics: Content"] + secs["Mathematics: Pedagogy"]
+    assert len(want) == 21 and [n["topic"] for n in doc["notes"][32:53]] == want
+    for n in doc["notes"][32:53]:
+        assert 120 <= len(n["en"]) <= 400 and 60 <= len(n["te"]) <= 400 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in doc["notes"][32:53])
+    for fact in ("25 primes up to 100", "36 x 6 = 216", "28%, not 30%", "F + V - E = 2", "6 + 8 - 12 = 2",
+                 "(n - 2) x 180", "mode = 3 median - 2 mean", "1 litre = 1000 cm^3", "5/18", "22 December"):
+        assert fact in text, fact
+    assert 36 * 6 == 12 * 18 and 6 + 8 - 12 == 2 and round(2 * 22 / 7 * 7) == 44 and 1 - 0.9 * 0.8 - 0.28 < 1e-9
+    assert "subject sections" in doc["review"]["open"]

@@ -1,0 +1,46 @@
+{
+ "inputs": [
+  "member",
+  "side",
+  "session",
+  "hour",
+  "weekday",
+  "stop_usd",
+  "stop_atr",
+  "atr_pct",
+  "adx_d1",
+  "sma50_atr",
+  "sma200_atr",
+  "ret_1h",
+  "ret_4h",
+  "ret_1d",
+  "ret_5d",
+  "ret_20d",
+  "h4_state",
+  "h4_age",
+  "vol_ratio",
+  "hrs_since_news",
+  "hrs_to_news",
+  "member_last20",
+  "brain_last20",
+  "news_tone_1d",
+  "news_tone_5d",
+  "news_vol_rel"
+ ],
+ "rows": 9493,
+ "rows_with_news": 5324,
+ "nodes": [
+  8700,
+  8618,
+  66462
+ ],
+ "trees": [
+  300,
+  300,
+  400
+ ],
+ "xgb_margin": -1.4253321590450443,
+ "max_abs_diff": 1.05740034506141e-07,
+ "mqh_bytes": 3170510,
+ "news_gain_share": 0.1118
+}

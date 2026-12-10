@@ -244,6 +244,33 @@ OnUnitActiveSec=5min
 [Install]
 WantedBy=timers.target
 EOF
+# A471: gold-news tone for the ML gate (GDELT, free, no key). Only the search query leaves the server; no account data.
+NEWS_PY="$(dirname "$0")/news_tone.py"
+if [ -f "$NEWS_PY" ]; then
+install -m 0755 "$NEWS_PY" /usr/local/bin/kalpa-news-tone.py
+mkdir -p "${MT5_DIR}/MQL5/Files"; chown "${MT5_USER}:${MT5_USER}" "${MT5_DIR}/MQL5/Files"
+cat > /etc/systemd/system/kalpa-news.service <<EOF
+[Unit]
+Description=Daily gold-news tone file for the Kalpa gold EA (GDELT)
+After=network-online.target
+[Service]
+Type=oneshot
+User=${MT5_USER}
+TimeoutStartSec=600
+ExecStart=/usr/bin/python3 /usr/local/bin/kalpa-news-tone.py "${MT5_DIR}/MQL5/Files/kalpa_news_tone.csv"
+EOF
+cat > /etc/systemd/system/kalpa-news.timer <<'EOF'
+[Unit]
+Description=Refresh the gold-news tone file every 30 minutes
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=30min
+[Install]
+WantedBy=timers.target
+EOF
+systemctl daemon-reload; systemctl enable --now kalpa-news.timer; systemctl start kalpa-news.service || true
+ok "news tone timer on (file: MQL5/Files/kalpa_news_tone.csv)"
+fi
 systemctl daemon-reload
 systemctl stop kalpa-mt5 2>/dev/null || true; pkill -f terminal64.exe || true; sleep 3
 # Release check 27 Nov: drop saved charts so only the start-up chart (new preset) runs the EA;

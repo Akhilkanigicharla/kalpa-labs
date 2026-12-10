@@ -67,6 +67,7 @@ input double   inp_W_DonchM30        = 0.0;    // A420: Donchian 20/10 on M30, o
 input double   inp_W_PullM15         = 0.0;    // A420: M15 pullback entry with the H4 trend, exit when the H4 trend ends (A414: +0.112R, wins 1 trade in 8)
 input double   inp_W_Williams        = 0.0;
 input bool     inp_MixMLGate         = false;  // A443: skip a lower-timeframe signal (Donchian H1/M30, pullback M15/M5) when the ML probability is below its member's win rate (A442 I1)
+input bool     inp_MixMLNews         = false;  // A471: with inp_MixMLGate, also feed the gate 3 gold-news tone inputs (GDELT file from the server); no fresh file = the 23-input model
 input bool     inp_MixLowerOneAtATime = false;  // A438: an H1/M30/M15/M5 trend entry is skipped while another of them is open (any side)    // A434: Larry Williams volatility breakout (A433: +0.099R, 51% wins, 2.4 a week); bailout exit
 input double   inp_W_VolumeProfile   = 0.0;    // A450: volume-profile accumulation breakout, H1 (A451: +0.039R, 1.5 a week; off for E8)
 input double   inp_W_EMT             = 0.0;    // A461: Exhaustion Mean Theory, M5 (A460 failed: -0.077R; on by Akhil's decision 9 Dec 2026)
@@ -547,8 +548,18 @@ private:
       double x[]; bool nan[];
       if(!MlFeatures(i, mc, side, dist, ti, x, nan)) { Logger.Info("MIX", m_s[i].name + " ML inputs not ready: skipped"); return false; }
       double p = CMlGate::Prob(x, nan), b = CMlGate::Base(mc);
+      string src = "";
+      double n1, n5, nv;
+      if(inp_MixMLNews && CMlGate::NewsInputs(ti - (TimeTradeServer() - TimeGMT()), side, n1, n5, nv))   // A471: the trade's UTC day
+      {
+         double x2[MLN_NF]; bool nan2[MLN_NF];
+         for(int f = 0; f < MLG_NF; f++) { x2[f] = x[f]; nan2[f] = nan[f]; }
+         x2[23] = n1; x2[24] = n5; x2[25] = nv; nan2[23] = false; nan2[24] = false; nan2[25] = false;
+         p = CMlGate::ProbNews(x2, nan2); src = StringFormat(" news(%.2f %.2f %.2f)", n1, n5, nv);
+      }
+      else if(inp_MixMLNews) src = " news file not ready: 23 inputs";
       bool ok = (p >= b);
-      Logger.Info("MIX", StringFormat("%s ML p=%.3f base=%.3f -> %s", m_s[i].name, p, b, ok ? "take" : "skip"));
+      Logger.Info("MIX", StringFormat("%s ML p=%.3f base=%.3f%s -> %s", m_s[i].name, p, b, src, ok ? "take" : "skip"));
       return ok;
    }
 

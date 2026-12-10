@@ -12,8 +12,11 @@
 #define KALPA_MLGATE_MQH
 
 #include "CMlGate_model.mqh"
+#include "CMlNews_model.mqh"   // A471: the same ensemble trained with 3 news-tone inputs (arrays MLN_*)
 
 #define MLG_NF 23
+#define MLN_NF 26
+#define MLN_FILE "kalpa_news_tone.csv"   // written on the server by ea/cloud/news_tone.py (GDELT, daily UTC rows: day,tone,vol)
 
 class CMlGate
 {
@@ -56,6 +59,68 @@ public:
       for(int k = 0; k < ArraySize(MLG_ET_ROOT); k++) s += Walk(MLG_ET_F, MLG_ET_T, MLG_ET_L, MLG_ET_R, MLG_ET_V, MLG_ET_M, MLG_ET_C, MLG_ET_ROOT[k], xe, ne);
       double pe = s / ArraySize(MLG_ET_ROOT);
       return (pl + px + pe) / 3.0;
+   }
+
+   //--- A471: the 26-input news model, same walk as Prob()
+   static double ProbNews(const double &x[], const bool &nan[])
+   {
+      double s = 0;
+      for(int k = 0; k < ArraySize(MLN_LG_ROOT); k++) s += Walk(MLN_LG_F, MLN_LG_T, MLN_LG_L, MLN_LG_R, MLN_LG_V, MLN_LG_M, MLN_LG_C, MLN_LG_ROOT[k], x, nan);
+      double pl = 1.0 / (1.0 + MathExp(-s));
+      s = 0;
+      for(int k = 0; k < ArraySize(MLN_XG_ROOT); k++) s += Walk(MLN_XG_F, MLN_XG_T, MLN_XG_L, MLN_XG_R, MLN_XG_V, MLN_XG_M, MLN_XG_C, MLN_XG_ROOT[k], x, nan);
+      double px = 1.0 / (1.0 + MathExp(-(s + MLN_XGB_MARGIN)));
+      double xe[MLN_NF]; bool ne[MLN_NF];
+      for(int f = 0; f < MLN_NF; f++) { xe[f] = nan[f] ? -999.0 : x[f]; ne[f] = false; }
+      s = 0;
+      for(int k = 0; k < ArraySize(MLN_ET_ROOT); k++) s += Walk(MLN_ET_F, MLN_ET_T, MLN_ET_L, MLN_ET_R, MLN_ET_V, MLN_ET_M, MLN_ET_C, MLN_ET_ROOT[k], xe, ne);
+      return (pl + px + s / ArraySize(MLN_ET_ROOT)) / 3.0;
+   }
+
+   //--- A471: research/news_tone_gate.py tone_inputs() from daily rows. day[] = days since 1970 (UTC), today = the trade's UTC day.
+   //    Only days strictly before today are used. false = not enough data (no article in the last 3 days, or under 30 days of file).
+   static bool NewsCalc(const long &day[], const double &tone[], const double &vol[], long today, int side, double &t1, double &t5, double &rel)
+   {
+      int n = ArraySize(day); if(n < 1) return false;
+      double tn[31], vl[31]; bool has[31]; long first = day[0];
+      for(int k = 0; k <= 30; k++) { tn[k] = 0; vl[k] = 0; has[k] = false; }
+      for(int j = 0; j < n; j++)
+      {
+         if(day[j] < first) first = day[j];
+         long k = today - day[j];
+         if(k >= 1 && k <= 30 && vol[j] > 0) { tn[(int)k] = tone[j]; vl[(int)k] = vol[j]; has[(int)k] = true; }
+      }
+      if(first > today - 30) return false;
+      int k1 = 0; for(int k = 1; k <= 3 && k1 == 0; k++) if(has[k]) k1 = k;
+      if(k1 == 0) return false;
+      double s5 = 0, v5 = 0, v30 = 0; int n5 = 0;
+      for(int k = 1; k <= 30; k++) { v30 += vl[k]; if(k <= 5) { v5 += vl[k]; if(has[k]) { s5 += tn[k]; n5++; } } }
+      if(v30 <= 0) return false;
+      t1 = side * tn[k1]; t5 = side * s5 / n5; rel = v5 / (v30 / 6.0);
+      return true;
+   }
+
+   //--- A471: read MQL5/Files/kalpa_news_tone.csv (re-read at most every 10 minutes) and compute the 3 inputs for UTC time `utc`
+   static bool NewsInputs(datetime utc, int side, double &t1, double &t5, double &rel)
+   {
+      static long s_day[]; static double s_tone[], s_vol[]; static datetime s_read = 0;
+      if(TimeLocal() - s_read >= 600 || s_read == 0)
+      {
+         s_read = TimeLocal(); ArrayResize(s_day, 0); ArrayResize(s_tone, 0); ArrayResize(s_vol, 0);
+         int h = FileOpen(MLN_FILE, FILE_READ | FILE_TXT | FILE_ANSI | FILE_SHARE_READ | FILE_SHARE_WRITE);
+         if(h == INVALID_HANDLE) return false;
+         while(!FileIsEnding(h) && ArraySize(s_day) < 5000)
+         {
+            string p[]; string line = FileReadString(h);
+            if(StringSplit(line, ',', p) != 3) continue;
+            datetime d = StringToTime(p[0]); double v = StringToDouble(p[2]);
+            if(d < D'2017.01.01' || v < 0) continue;                    // header and bad rows are skipped
+            int m = ArraySize(s_day); ArrayResize(s_day, m + 1, 512); ArrayResize(s_tone, m + 1, 512); ArrayResize(s_vol, m + 1, 512);
+            s_day[m] = (long)d / 86400; s_tone[m] = StringToDouble(p[1]); s_vol[m] = v;
+         }
+         FileClose(h);
+      }
+      return NewsCalc(s_day, s_tone, s_vol, (long)utc / 86400, side, t1, t5, rel);
    }
 
    static double Base(int member) { return (member >= 0 && member < ArraySize(MLG_BASE)) ? MLG_BASE[member] : -1.0; }

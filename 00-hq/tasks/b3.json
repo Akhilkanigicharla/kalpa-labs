@@ -1085,8 +1085,8 @@
   "owner": "Echo",
   "status": "todo",
   "created": "2026-12-10T17:30:00Z",
-  "updated": "2026-12-10T17:30:00Z",
-  "tries": 0,
+  "updated": "2026-12-10T14:47:18Z",
+  "tries": 1,
   "id": "K344",
   "context_chars": 40000,
   "min_items": 16,
@@ -1095,7 +1095,8 @@
   ],
   "output": "00-hq/knowledge/K344.md",
   "title": "A418 goldfish review: TG TET memory notes for the first 16 Paper II Social Studies Content lines",
-  "details": "The text you get is a slice of 03-kits/exam-kits/memory/tg-tet.json holding 16 notes (fields 'topic', 'en', 'te') for TG TET Paper II 'Social Studies: Content' lines on geography and economics. You are a B.Ed social-studies lecturer reading it cold. A row may say 'fine' only if you quote, in the 'quoted words' column, one exact sentence (10+ words) copied from that note's 'en' field. Otherwise quote the exact wrong words, say what is wrong, and give the correct version with an NCERT / TS SCERT Class VI-X textbook or government source. Check every number and date (1:50,000 = 500 m per cm, IST 82 degrees 30' E = GMT + 5 h 30 min, 6.5 C per 1,000 m, Nile 6,650 km, Census 2011 India 121 crore / 382 / 74.04% / 940, Telangana 1,12,077 sq km, holdings 1, 2, 10 ha, AMUL 1946, Industrial Policy Resolution 1956, TS-iPASS 2014, RBI 1 April 1935, 14 banks 1969, UPI 2016, VAT 1 April 2005, GST 1 July 2017, HDI 1990, MGNREGA 2005, 5,000/30,000/1,20,000 health-centre norms, PM-JAY 2018 Rs 5 lakh, WTO 1 January 1995, GATT 1947, Bretton Woods 1944, FCI 1965, NFSA 75%/50%/5 kg/35 kg, Brundtland 1987). Check that each 'te' says the same as its 'en' in standard Telangana Telugu-medium terms. Write 'unsure' instead of guessing. Table: | n | topic (first 60 characters) | quoted words | problem | correct version and source |."
+  "details": "The text you get is a slice of 03-kits/exam-kits/memory/tg-tet.json holding 16 notes (fields 'topic', 'en', 'te') for TG TET Paper II 'Social Studies: Content' lines on geography and economics. You are a B.Ed social-studies lecturer reading it cold. A row may say 'fine' only if you quote, in the 'quoted words' column, one exact sentence (10+ words) copied from that note's 'en' field. Otherwise quote the exact wrong words, say what is wrong, and give the correct version with an NCERT / TS SCERT Class VI-X textbook or government source. Check every number and date (1:50,000 = 500 m per cm, IST 82 degrees 30' E = GMT + 5 h 30 min, 6.5 C per 1,000 m, Nile 6,650 km, Census 2011 India 121 crore / 382 / 74.04% / 940, Telangana 1,12,077 sq km, holdings 1, 2, 10 ha, AMUL 1946, Industrial Policy Resolution 1956, TS-iPASS 2014, RBI 1 April 1935, 14 banks 1969, UPI 2016, VAT 1 April 2005, GST 1 July 2017, HDI 1990, MGNREGA 2005, 5,000/30,000/1,20,000 health-centre norms, PM-JAY 2018 Rs 5 lakh, WTO 1 January 1995, GATT 1947, Bretton Woods 1944, FCI 1965, NFSA 75%/50%/5 kg/35 kg, Brundtland 1987). Check that each 'te' says the same as its 'en' in standard Telangana Telugu-medium terms. Write 'unsure' instead of guessing. Table: | n | topic (first 60 characters) | quoted words | problem | correct version and source |.",
+  "vigil_notes": "FIX: incomplete, 5 of 16 required items. Write all 16, numbered 1 to 16."
  },
  {
   "world": "b3",
@@ -1103,8 +1104,8 @@
   "owner": "Echo",
   "status": "todo",
   "created": "2026-12-10T17:30:00Z",
-  "updated": "2026-12-10T17:30:00Z",
-  "tries": 0,
+  "updated": "2026-12-10T14:49:03Z",
+  "tries": 1,
   "id": "K345",
   "context_chars": 60000,
   "min_items": 18,
@@ -1113,6 +1114,7 @@
   ],
   "output": "00-hq/knowledge/K345.md",
   "title": "A418 prep: memory note drafts (EN + Telugu) for TG TET Paper II Social Studies Content lines 17-34 ('Political systems and governance')",
-  "details": "Read 03-kits/exam-kits/exams/tg-tet.json, Paper II section 'Part IV option (b) Social Studies: Content'. Take only the 18 lines that start with 'Political systems and governance:' and copy each word for word (do not invent lines). For each write one memory note: English 200-380 characters and Telugu 150-380 characters with the same content and the same digits. Put in each note 3-5 exam facts a Class VI-X TS SCERT social studies textbook states (names, years, Articles, Acts), e.g. 73rd/74th Amendments 1992, Constitution adopted 26 November 1949, Telangana formed 2 June 2014. Write 'unsure' instead of guessing a date. Table: | n | line | English note | Telugu note | source for each date |."
+  "details": "Read 03-kits/exam-kits/exams/tg-tet.json, Paper II section 'Part IV option (b) Social Studies: Content'. Take only the 18 lines that start with 'Political systems and governance:' and copy each word for word (do not invent lines). For each write one memory note: English 200-380 characters and Telugu 150-380 characters with the same content and the same digits. Put in each note 3-5 exam facts a Class VI-X TS SCERT social studies textbook states (names, years, Articles, Acts), e.g. 73rd/74th Amendments 1992, Constitution adopted 26 November 1949, Telangana formed 2 June 2014. Write 'unsure' instead of guessing a date. Table: | n | line | English note | Telugu note | source for each date |.",
+  "vigil_notes": "FIX:\n- Finish the 15th row and any remaining rows for lines up to 34 (draft cuts off mid-sentence).\n- List must not exceed 5 bullet fixes."
  }
 ]

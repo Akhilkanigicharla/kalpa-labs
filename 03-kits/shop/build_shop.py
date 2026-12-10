@@ -91,8 +91,23 @@ BY_MAIL = "After you pay, the kit comes to the email you give on the payment pag
 AGE_LINE = "I am 18 or older, or I am the parent or guardian buying for a student under 18."
 
 
-def pay(kind, label, kit=None):
-    """kit: a kit id. Each kit can have its own ₹199 Payment Page ("kit:<id>"), so the buyer's exam is known from the page."""
+CATALOG = ROOT / "00-hq" / "site" / "netlify" / "functions" / "_kits" / "catalog.json"
+
+
+def catalog(ds, base):
+    """What the checkout functions may sell, at which price (paise). The order function reads only this, never the browser."""
+    pre, p = _pre(base), CFG["prices"]
+    items = {d["id"]: {"name": f"{d['short']} exam kit", "paise": p["kit"] * 100, "page": f"{pre}/{d['id']}/"} for d in ds}
+    items["bundle"] = {"name": f"Kalpa exam kits bundle (all {len(ds)} kits)", "paise": p["bundle"] * 100, "page": f"{pre}/#buy"}
+    return {"_note": "Written by 03-kits/shop/build_shop.py from shop.json prices (approved 11 Nov 2026). Do not edit by hand.", "items": items}
+
+
+def pay(kind, label, kit=None, base=None):
+    """kit: a kit id. With checkout on (Razorpay keys set in Netlify, shop.json "checkout": true) the button opens our own
+    pay page /pay/<kit>/; otherwise a Razorpay Payment Page link per kit ("kit:<id>") is used if one is set."""
+    if CFG.get("checkout") and kind in ("kit", "bundle"):
+        target = kit if kind == "kit" else "bundle"
+        return f'<a class="btn pay" href="{_pre(base or CFG["base"])}/pay/{_h(target)}/">{_h(label)}</a>'
     url = (CFG["pay_url"].get(f"kit:{kit}") if kit else "") or CFG["pay_url"].get(kind, "")
     if url:  # A175 (DPDP): the buy link stays greyed until the 18+ / parent-guardian box is ticked (CSS only, no script)
         return (f'<div class="buy"><input type="checkbox" class="agechk" id="age-{kind}" name="age_consent" value="yes">'
@@ -187,8 +202,8 @@ def kit_page(d, base):
 <li><b>Exam-date alerts:</b> alerts 7 days and 1 day before every official date ({f'{conf} confirmed today; ' if conf else 'no official date is out yet; '}we add each one the day {_h(d['body'])} announces it).{t('alert')}</li>
 </ul>
 <h2 id="buy">Price</h2><div class="grid">
-<div class="card"><h3>This kit</h3><p class="price">{rupees(p['kit'])}</p><p class="note">One payment, no expiry. No subscription. {BY_MAIL}</p>{pay('kit', f"Buy the {d['short']} kit", d['id'])}</div>
-<div class="card"><h3>All kits bundle</h3><p class="price">{rupees(p['bundle'])}</p><p class="note">Every kit in the shop, one payment. {BY_MAIL}</p>{pay('bundle', 'Buy the bundle')}</div>
+<div class="card"><h3>This kit</h3><p class="price">{rupees(p['kit'])}</p><p class="note">One payment, no expiry. No subscription. {BY_MAIL}</p>{pay('kit', f"Buy the {d['short']} kit", d['id'], base)}</div>
+<div class="card"><h3>All kits bundle</h3><p class="price">{rupees(p['bundle'])}</p><p class="note">Every kit in the shop, one payment. {BY_MAIL}</p>{pay('bundle', 'Buy the bundle', base=base)}</div>
 </div>
 <h2>Mock tests: use the free ones</h2><div class="card"><p>We do not sell mock tests. Take free mocks wherever you like and log your scores in the kit's mock sheet.{t('mock')}</p>
 {mock_html}<a class="btn alt" href="{_h(d['official_site'])}" rel="noopener" target="_blank">Previous papers: official site</a>
@@ -224,7 +239,7 @@ def home_page(ds, base):
 <h2>Kits</h2><div class="grid">{cards}</div>
 <h2 id="buy">Prices</h2><div class="grid">
 <div class="card"><h3>One kit</h3><p class="price">{rupees(p['kit'])}</p><p class="note">One payment, no expiry. {BY_MAIL}</p></div>
-<div class="card"><h3>All kits bundle</h3><p class="price">{rupees(p['bundle'])}</p>{pay('bundle', 'Buy the bundle')}</div>
+<div class="card"><h3>All kits bundle</h3><p class="price">{rupees(p['bundle'])}</p>{pay('bundle', 'Buy the bundle', base=base)}</div>
 <div class="card"><h3>Institutes</h3><p class="price">{rupees(p['institute'])}</p><p class="note">a copy, at least {p['institute_min']} copies.</p>{pay('institute', 'Order for an institute')}</div>
 </div>
 {mini(True)}
@@ -253,6 +268,8 @@ def build(out=DIST, base=None):
         shutil.rmtree(out)
     out.mkdir(parents=True)
     ds = on_sale()
+    if out.resolve() == DIST.resolve():   # only the real shop build writes the checkout price list (tests build elsewhere)
+        CATALOG.write_text(json.dumps(catalog(ds, base), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     pages = {"index.html": home_page(ds, base)} | {f"{d['id']}/index.html": kit_page(d, base) for d in ds}
     for path, (title, desc, body, ld) in pages.items():
         f = out / path

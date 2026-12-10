@@ -130,3 +130,22 @@ If anything doesn't open or looks wrong, reply to this email or write to hustler
 Akhil
 Kalpa Labs, Hyderabad
 ```
+
+## Razorpay checkout on the site (Akhil, 10 Dec 2026: "Do you integrate razorpay")
+
+The kit pages can take payment themselves with Razorpay Standard Checkout instead of Payment Page links. The kit still goes out by email.
+
+**How it works:** Buy button → `/kits/pay/<kit>/` (18+ tick, Pay) → `POST /kits/api/order` creates a Razorpay order for the price in `00-hq/site/netlify/functions/_kits/catalog.json` (written by `build_shop.py` from `shop.json`; the browser never sets the amount) → Razorpay's window → `POST /kits/api/verify` checks the signature (HMAC-SHA256 of `order_id|payment_id` with the key secret) and that Razorpay shows the payment **captured** for the right amount → the buyer reads "Payment received for the … kit. Your kit comes to this email within 24 hours: …". Cancel, failed payment, offline and Razorpay errors each get a plain message that says whether anything was charged.
+
+**Where Akhil sees each sale:** Razorpay Dashboard → Transactions → Payments: the buyer's email and phone, and in Notes the kit (`kit`, `kit_name`) and `age_consent: yes`. Then send that kit's email from the doc in Drive.
+
+**Code:** `00-hq/site/netlify/functions/_kits/pay-core.mjs` (all logic), `kit-pay.mjs`, `kit-order.mjs`, `kit-verify.mjs` (routes). Tests: `node --test 00-hq/site/tests/kit-pay.test.mjs` (Razorpay mocked: forged signature, wrong amount/currency/order, not captured, off-sale kit, rate limit, no secret in any reply) and `03-kits/shop/test_shop.py` (pay page at 390 px light + dark, checkout links, price list in sync).
+
+### Akhil's steps (laptop, about 10 minutes)
+1. Razorpay Dashboard: switch to **Test Mode** → Account & Settings → API Keys → Generate Key. Keep the Key Secret window open; it is shown once. Never paste it in a chat.
+2. Razorpay Dashboard → Account & Settings → **Payment Capture** → automatic (only captured payments count as paid).
+3. Netlify → project **kalpa-labs** → Project configuration → Environment variables → Add a variable:
+   - `RAZORPAY_KEY_ID` = the Key ID (starts `rzp_test_`), scope **Functions**;
+   - `RAZORPAY_KEY_SECRET` = the Key Secret, tick **Contains secret values**, scope **Functions**.
+4. Tell Claude "keys set". Claude deploys (keys take effect on the next deploy) and tests `/kits/pay/ssc-cgl/` in test mode: UPI `success@razorpay` must show "Payment received…", UPI `failure@razorpay` must show "Payment failed…" (Razorpay test-integration docs).
+5. For real money: generate **Live Mode** keys (needs Razorpay KYC), replace both values in Netlify, tell Claude "go live"; Claude sets `"checkout": true` in `03-kits/shop/shop.json`, rebuilds and deploys, so the Buy buttons open the pay page.

@@ -1,0 +1,30 @@
+{
+ "_note": "Written by 03-kits/shop/build_shop.py from shop.json prices (approved 11 Nov 2026). Do not edit by hand.",
+ "items": {
+  "tgpsc-group2": {
+   "name": "TGPSC Group 2 exam kit",
+   "paise": 19900,
+   "page": "/kits/tgpsc-group2/"
+  },
+  "tgpsc-group3": {
+   "name": "TGPSC Group 3 exam kit",
+   "paise": 19900,
+   "page": "/kits/tgpsc-group3/"
+  },
+  "gate-2027-cs": {
+   "name": "GATE 2027 CS exam kit",
+   "paise": 19900,
+   "page": "/kits/gate-2027-cs/"
+  },
+  "ssc-cgl": {
+   "name": "SSC CGL exam kit",
+   "paise": 19900,
+   "page": "/kits/ssc-cgl/"
+  },
+  "bundle": {
+   "name": "Kalpa exam kits bundle (all 4 kits)",
+   "paise": 49900,
+   "page": "/kits/#buy"
+  }
+ }
+}

@@ -3,6 +3,7 @@
   "base": "https://kalpalabs.dpdns.org/kits",
   "official_checked": ["tgpsc-group2", "tgpsc-group3", "gate-2027-cs", "ssc-cgl"],
   "prices": {"kit": 199, "bundle": 499, "institute": 99, "institute_min": 30},
+  "checkout": false,
   "pay_url": {"kit:tgpsc-group2": "", "kit:tgpsc-group3": "", "kit:ssc-cgl": "", "kit:gate-2027-cs": "", "bundle": "", "institute": ""},
   "telegram_url": "",
   "mocks": {

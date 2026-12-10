@@ -51,13 +51,15 @@ Rules: never name a rival as a scam; say what their own help pages say, with the
 | 3 | Chrome closed all my tabs: how to get them back | "chrome lost all tabs", "restore previous session chrome" | S | todo |
 Rules: English only; fix the listing vs privacy-form mismatch first (see `gtm/README.md`).
 
-## b6 AI FinOps + guardrails
+## b6 AI FinOps + AI Guardrails consulting (Akhil as consultant; Ledger Peaks is the audit tool inside)
 | # | Page | Target words | Evidence | Status |
 |---|---|---|---|---|
 | 1 | What does an LLM cost per customer? A worked example in rupees | "LLM cost per customer India", "OpenAI bill in rupees" | R | todo |
 | 2 | DPDP Act for AI startups: the dates that matter (May 2027) | "DPDP rules AI startups", "DPDP compliance checklist" | S + official PIB dates | todo |
 | 3 | AI cost audit: what we check (sample X-ray) | "AI cost audit India", "reduce OpenAI costs" | R | todo |
-Rules: never "certified"; DPDP dates only from PIB / official text.
+| 4 | AI guardrails setup for a startup: what we put in place (consulting offer, ₹39,999 approved) | "AI guardrails consulting India", "LLM guardrails for startups" | R | todo |
+| 5 | ISO/IEC 42001 readiness: a gap check before you hire an auditor (₹74,999 approved; readiness, not certification) | "ISO 42001 readiness India", "ISO 42001 gap assessment" | S | todo |
+Rules: never "certified" (Akhil is the consultant; AIGP / ISO 42001 is the direction, not a held credential); DPDP dates only from PIB / official text.
 
 ## b5 Telugu Deals
 | # | Page | Target words | Evidence | Status |
@@ -65,6 +67,20 @@ Rules: never "certified"; DPDP dates only from PIB / official text.
 | 1 | Income tax calculator 2026-27, new vs old regime (Telugu + English) | "income tax calculator 2026-27", "ఆదాయపు పన్ను కాలిక్యులేటర్" | R | todo |
 | 2 | Salary in hand calculator | "salary in hand calculator" | R | todo |
 Rules: `#ad` on line one of every deal (ASCI). Channel quality over volume (a 146,542-member Telugu deals channel exists).
+
+## Kalpa Labs YouTube (@KalpaLabs): the channel that feeds every world
+Reel drafts one Short script a week (recurring.json `hq/youtube`), rotating worlds; Akhil records or approves the faceless cut
+(`social-videos.yml` / `manim-clips.yml` render clips in the cloud). Every video links to one world's free offer, never a paid one.
+
+| Week of | Short (25–45 s) | World | Language |
+|---|---|---|---|
+| 14 Dec | TG TET last 20 days: what to revise today (tracker screen) | b3 | Telugu |
+| 21 Dec | Salon owner: the messages you miss during a facial (web chat demo) | b1 | Tenglish |
+| 28 Dec | Your QR code stopped working? Static vs dynamic in 30 seconds | b8 | English + Telugu |
+| 4 Jan | Chrome crashed and took 40 tabs: get them back | b4 | English |
+| 11 Jan | APPSC Group 1 (24 Jan, re-check official date first): 10-day plan | b3 | Telugu |
+| 18 Jan | What an LLM bill looks like in rupees, per customer | b6 | English |
+Rules: no faces or voices of real people without consent; no rank or income promises; b7 trading never appears.
 
 ## Social (Kavi, existing daily recipes) for launch week
 - Instagram + WhatsApp status line, English + Tenglish: b1 Mon–Sat (rotate gyms, salons, real estate).

@@ -676,6 +676,22 @@
     "00-hq/launch/readiness.json",
     "00-hq/SOFT-LAUNCH.md"
    ]
+  },
+  {
+   "key": "youtube",
+   "world": "hq",
+   "owner": "Reel",
+   "playbook": "marketing-content-creator",
+   "days": [
+    3
+   ],
+   "priority": "P2",
+   "title": "YouTube Short script for @KalpaLabs: this week's row in the content plan",
+   "details": "Open CONTENT-PLAN.md, section 'Kalpa Labs YouTube'. Take the row for the coming week. Write a 25-45 second faceless Short: a hook in the first 3 seconds, timed lines, on-screen text, and a description with one link to that world's free offer. Write it in the row's language. Claim only what the world README says is built; no prices, no rank or income promises; never trading. Draft only: it waits for Akhil's OK and is never posted by an agent (rule 9).",
+   "read": [
+    "00-hq/marketing/CONTENT-PLAN.md",
+    "00-hq/marketing/gtm/README.md"
+   ]
   }
  ]
 }

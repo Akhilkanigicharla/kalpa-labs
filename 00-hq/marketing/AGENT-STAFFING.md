@@ -28,7 +28,7 @@ his minutes or puts a ready draft in front of him.
 | Analytics | → HQ scorecard | → HQ | → HQ | → HQ | → HQ | → HQ | → HQ | **+ Ganaka** weekly scorecard (Sat) |
 | Mentor | → HQ | → HQ | → HQ | → HQ | → HQ | → HQ | → HQ | **+ Guru** weekly review (Sun), YC + Paul Graham, cited |
 
-**Added: 17 recurring jobs, 4 new agent names** (Sutra = SEO writer, Doot = outreach drafter, Sahaya = support FAQ,
+**Added: 18 recurring jobs (incl. Reel weekly YouTube Short script for @KalpaLabs), 4 new agent names** (Sutra = SEO writer, Doot = outreach drafter, Sahaya = support FAQ,
 Guru = mentor) plus Ganaka (existing name) as the analyst. Registry: 13 new specs with validators (b8 has no registry unit until
 the world-share table includes it; its jobs still run). All drafts are held for Akhil: agents never post, email or message anyone.
 
@@ -40,7 +40,7 @@ the world-share table includes it; its jobs still run). All drafts are held for 
 | b3 Exam kits | 5 (Echo, Kavi, Sutra, Doot, Vigil) | 11 | Razorpay live: add a buyer-email + delivery checker |
 | b4 Tab Lifeboat | 5 (Research, Lifeboat, Sutra, Doot, Sahaya) | 6 | Pro payments live: add a review-reply drafter |
 | b5 Telugu Deals | 3 (Research, Deals, Sutra) | 8 | Channel live (`DEALS_LIVE=go`): add a link-check + price-drop watcher |
-| b6 AI FinOps | 5 (Ledger, Sutra, Doot, Sahaya, Forge) | 5 | First pilot signed: add a per-client X-ray report agent |
+| b6 AI FinOps + AI Guardrails consulting | 5 (Ledger, Sutra, Doot, Sahaya, Forge) | 5 | First pilot signed: add a per-client X-ray report agent and a guardrails-setup checklist agent |
 | b8 Kalpa QR | 4 (Scout, Sutra, Doot, Sahaya) + Guard | 5 | Akhil's go on a live address |
 | b2 Mobile app | 1 (Research) | 1 | Akhil picks the app (C122) |
 | HQ | Ganaka, Guru, Kavi, Vigil, Goldfish | 3 | — |

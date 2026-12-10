@@ -1,0 +1,336 @@
+{
+ "candidates": 31807,
+ "strategies": 22,
+ "skill": {
+  "n_take": 8099,
+  "r_take": 0.069,
+  "n_skip": 18923,
+  "r_skip": -0.015
+ },
+ "controls": [
+  {
+   "n_take": 3445,
+   "r_take": -0.022,
+   "n_skip": 23577,
+   "r_skip": 0.015
+  },
+  {
+   "n_take": 3534,
+   "r_take": 0.035,
+   "n_skip": 23488,
+   "r_skip": 0.007
+  },
+  {
+   "n_take": 3274,
+   "r_take": 0.086,
+   "n_skip": 23748,
+   "r_skip": 0.0
+  }
+ ],
+ "by_strategy": {
+  "12h buy": {
+   "n": 512,
+   "r_all": 0.123,
+   "kept": 385,
+   "r_kept": 0.142
+  },
+  "3 candle": {
+   "n": 431,
+   "r_all": -0.067,
+   "kept": 177,
+   "r_kept": 0.034
+  },
+  "Asia EQ": {
+   "n": 348,
+   "r_all": -0.166,
+   "kept": 53,
+   "r_kept": -0.207
+  },
+  "Candle group": {
+   "n": 297,
+   "r_all": -0.199,
+   "kept": 59,
+   "r_kept": -0.119
+  },
+  "Donchian H1 (H4 trend, Asia/London)": {
+   "n": 814,
+   "r_all": 0.106,
+   "kept": 363,
+   "r_kept": 0.184
+  },
+  "Donchian H4": {
+   "n": 277,
+   "r_all": 0.34,
+   "kept": 212,
+   "r_kept": 0.426
+  },
+  "Donchian M30 (H4 trend, Asia/London)": {
+   "n": 1518,
+   "r_all": 0.084,
+   "kept": 503,
+   "r_kept": 0.156
+  },
+  "EMT 5m": {
+   "n": 1944,
+   "r_all": -0.081,
+   "kept": 301,
+   "r_kept": -0.127
+  },
+  "Fib OTE": {
+   "n": 1010,
+   "r_all": 0.03,
+   "kept": 302,
+   "r_kept": 0.054
+  },
+  "Friend SMC M15": {
+   "n": 364,
+   "r_all": 0.1,
+   "kept": 144,
+   "r_kept": 0.245
+  },
+  "IB breakout": {
+   "n": 1985,
+   "r_all": -0.055,
+   "kept": 346,
+   "r_kept": -0.019
+  },
+  "IB fade": {
+   "n": 251,
+   "r_all": -0.134,
+   "kept": 35,
+   "r_kept": -0.214
+  },
+  "News drift": {
+   "n": 288,
+   "r_all": 0.152,
+   "kept": 258,
+   "r_kept": 0.126
+  },
+  "OB strong H1": {
+   "n": 246,
+   "r_all": 0.214,
+   "kept": 180,
+   "r_kept": 0.16
+  },
+  "Tradefather": {
+   "n": 5126,
+   "r_all": -0.055,
+   "kept": 1445,
+   "r_kept": 0.0
+  },
+  "VWAP break fail": {
+   "n": 2069,
+   "r_all": -0.073,
+   "kept": 500,
+   "r_kept": -0.033
+  },
+  "VWAP fade": {
+   "n": 1591,
+   "r_all": -0.052,
+   "kept": 406,
+   "r_kept": -0.01
+  },
+  "Valid FVG": {
+   "n": 343,
+   "r_all": 0.067,
+   "kept": 112,
+   "r_kept": 0.197
+  },
+  "Volume profile breakout": {
+   "n": 1122,
+   "r_all": 0.046,
+   "kept": 706,
+   "r_kept": 0.098
+  },
+  "Williams": {
+   "n": 1906,
+   "r_all": 0.1,
+   "kept": 1357,
+   "r_kept": 0.117
+  },
+  "X 15min entry, H4 exit": {
+   "n": 1901,
+   "r_all": 0.113,
+   "kept": 151,
+   "r_kept": 0.071
+  },
+  "X 5min entry, H4 exit": {
+   "n": 2679,
+   "r_all": 0.086,
+   "kept": 104,
+   "r_kept": -0.174
+  }
+ },
+ "trades_a_year": {
+  "Q1 v1.2 strategies, pred >= 0": 284,
+  "Q2 all strategies, pred >= 0": 529,
+  "Q3 all strategies, pred >= 0.10": 229
+ },
+ "grid": [
+  {
+   "firm": "E8 Pro",
+   "variant": "Q1 v1.2 strategies, pred >= 0",
+   "v12_paid": 228.0,
+   "v12_lost": 1,
+   "paid": 209.0,
+   "lost": 0,
+   "half1": 108,
+   "half2": 308,
+   "passed": false
+  },
+  {
+   "firm": "E8 Pro",
+   "variant": "Q2 all strategies, pred >= 0",
+   "v12_paid": 228.0,
+   "v12_lost": 1,
+   "paid": 166.0,
+   "lost": 13,
+   "half1": 131,
+   "half2": 202,
+   "passed": false
+  },
+  {
+   "firm": "E8 Pro",
+   "variant": "Q3 all strategies, pred >= 0.10",
+   "v12_paid": 228.0,
+   "v12_lost": 1,
+   "paid": 216.0,
+   "lost": 1,
+   "half1": 262,
+   "half2": 171,
+   "passed": false
+  },
+  {
+   "firm": "FTMO 2-Step",
+   "variant": "Q1 v1.2 strategies, pred >= 0",
+   "v12_paid": 724.0,
+   "v12_lost": 0,
+   "paid": 531.0,
+   "lost": 0,
+   "half1": 571,
+   "half2": 493,
+   "passed": false
+  },
+  {
+   "firm": "FTMO 2-Step",
+   "variant": "Q2 all strategies, pred >= 0",
+   "v12_paid": 724.0,
+   "v12_lost": 0,
+   "paid": 690.0,
+   "lost": 1,
+   "half1": 791,
+   "half2": 591,
+   "passed": false
+  },
+  {
+   "firm": "FTMO 2-Step",
+   "variant": "Q3 all strategies, pred >= 0.10",
+   "v12_paid": 724.0,
+   "v12_lost": 0,
+   "paid": 533.0,
+   "lost": 0,
+   "half1": 744,
+   "half2": 324,
+   "passed": false
+  },
+  {
+   "firm": "FTMO 1-Step",
+   "variant": "Q1 v1.2 strategies, pred >= 0",
+   "v12_paid": 1284.0,
+   "v12_lost": 0,
+   "paid": 1029.0,
+   "lost": 0,
+   "half1": 1125,
+   "half2": 935,
+   "passed": false
+  },
+  {
+   "firm": "FTMO 1-Step",
+   "variant": "Q2 all strategies, pred >= 0",
+   "v12_paid": 1284.0,
+   "v12_lost": 0,
+   "paid": 952.0,
+   "lost": 34,
+   "half1": 1363,
+   "half2": 547,
+   "passed": false
+  },
+  {
+   "firm": "FTMO 1-Step",
+   "variant": "Q3 all strategies, pred >= 0.10",
+   "v12_paid": 1284.0,
+   "v12_lost": 0,
+   "paid": 1027.0,
+   "lost": 0,
+   "half1": 1303,
+   "half2": 755,
+   "passed": false
+  },
+  {
+   "firm": "The5ers Hyper Growth",
+   "variant": "Q1 v1.2 strategies, pred >= 0",
+   "v12_paid": 620.0,
+   "v12_lost": 12,
+   "paid": 531.0,
+   "lost": 2,
+   "half1": 535,
+   "half2": 528,
+   "passed": false
+  },
+  {
+   "firm": "The5ers Hyper Growth",
+   "variant": "Q2 all strategies, pred >= 0",
+   "v12_paid": 620.0,
+   "v12_lost": 12,
+   "paid": 459.0,
+   "lost": 21,
+   "half1": 516,
+   "half2": 404,
+   "passed": false
+  },
+  {
+   "firm": "The5ers Hyper Growth",
+   "variant": "Q3 all strategies, pred >= 0.10",
+   "v12_paid": 620.0,
+   "v12_lost": 12,
+   "paid": 565.0,
+   "lost": 15,
+   "half1": 724,
+   "half2": 408,
+   "passed": false
+  },
+  {
+   "firm": "The5ers High Stakes",
+   "variant": "Q1 v1.2 strategies, pred >= 0",
+   "v12_paid": 839.0,
+   "v12_lost": 0,
+   "paid": 650.0,
+   "lost": 0,
+   "half1": 712,
+   "half2": 589,
+   "passed": false
+  },
+  {
+   "firm": "The5ers High Stakes",
+   "variant": "Q2 all strategies, pred >= 0",
+   "v12_paid": 839.0,
+   "v12_lost": 0,
+   "paid": 764.0,
+   "lost": 6,
+   "half1": 954,
+   "half2": 576,
+   "passed": false
+  },
+  {
+   "firm": "The5ers High Stakes",
+   "variant": "Q3 all strategies, pred >= 0.10",
+   "v12_paid": 839.0,
+   "v12_lost": 0,
+   "paid": 623.0,
+   "lost": 0,
+   "half1": 866,
+   "half2": 384,
+   "passed": false
+  }
+ ]
+}

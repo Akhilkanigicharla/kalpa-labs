@@ -86,7 +86,8 @@ def test_source_has_the_transcribed_lines_and_is_off_by_default():
     assert act.index("GateOk(why)") < act.index("if(m_s[i].kind == MIX_WILL)") and "SendMarket(i, bar, wside, wdist);" in act
     for f in PRESETS.glob("*.set"):
         kv = dict(l.split("=", 1) for l in f.read_text().splitlines() if "=" in l and not l.startswith(";"))
-        assert float(kv.get("inp_W_Williams", 0)) == 0.0 or f.name.startswith("Demo_") , f.name   # A434: only demo presets turn it on
+        # A434: only demo presets turn it on; A480: a firm preset may carry it (v1.2) only while it is log-only
+        assert float(kv.get("inp_W_Williams", 0)) == 0.0 or f.name.startswith("Demo_") or kv.get("inp_DryRun") == "true", f.name
 
 
 def test_williams_demo_preset_is_the_demo_check_plus_williams():

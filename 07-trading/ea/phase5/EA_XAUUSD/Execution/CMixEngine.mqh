@@ -1058,7 +1058,26 @@ private:
    bool RoomFor(double risk_usd)
    {
       double cap = AccountInfoDouble(ACCOUNT_EQUITY) * inp_MixMaxOpenRiskPct / 100.0;
-      return OpenRisk() + risk_usd <= cap;
+      double open = OpenRisk();
+      if(open + risk_usd > cap) return false;
+      //--- A480: if every open stop, every pending and this new stop are hit (x inp_EntryRoomSlipMult for slippage),
+      //    the balance must stay above (a) the firm's daily line, kept 10% inside it (E8: day start balance - $250
+      //    on $10K, breached on balance OR equity), and (b) the EA's equity floor (E8: 8% static loss, EA floor 7%).
+      double at_stops = AccountInfoDouble(ACCOUNT_BALANCE) - (open + risk_usd) * MathMax(1.0, inp_EntryRoomSlipMult);
+      double sb = DailyStats.GetStartBalance();
+      if(inp_FirmDailyLossPct > 0.0 && sb > 0.0 &&
+         at_stops < sb - 0.9 * inp_FirmDailyLossPct / 100.0 * inp_AccountSize)
+      {
+         Logger.Info("MIX", StringFormat("skip: day room (balance %.2f, open risk %.2f, new %.2f, day start %.2f)",
+                     AccountInfoDouble(ACCOUNT_BALANCE), open, risk_usd, sb));
+         return false;
+      }
+      if(at_stops < FloorNow())
+      {
+         Logger.Info("MIX", StringFormat("skip: floor room (at all stops %.2f < floor %.2f)", at_stops, FloorNow()));
+         return false;
+      }
+      return true;
    }
 
    //--- A335: no new entries while the spread is too wide or right after a spike bar

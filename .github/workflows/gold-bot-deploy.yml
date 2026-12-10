@@ -1,0 +1,54 @@
+# A480: install or update the Kalpa gold EA on the free Oracle VM, keeping the MT5 login already saved there.
+# Needs (set by Akhil, once, same as n8n-oracle-deploy): variable ORACLE_HOST (public IP), secret ORACLE_SSH_KEY (private key).
+# No MT5 password passes through GitHub: KEEP_LOGIN=1 reuses the login saved on the server by the first manual run.
+# Only presets that are log-only (E8_*) or made for a demo account (Demo_*) can be picked here.
+name: gold-bot-deploy
+on:
+  workflow_dispatch:
+    inputs:
+      preset:
+        description: "Preset (Demo_* trades a DEMO account; E8_* presets are log-only until armed by hand)"
+        type: choice
+        default: Demo_v12_E8rules_10K.set
+        options: [Demo_v12_E8rules_10K.set, E8_Pro_10K_v12_challenge.set, E8_Pro_10K_v12_funded.set]
+permissions: { contents: read }
+concurrency: { group: gold-bot-deploy, cancel-in-progress: false }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the kit
+        run: |
+          set -euo pipefail
+          K=kit; mkdir -p "$K"
+          cp -r 07-trading/ea/phase5/EA_XAUUSD "$K/"; cp -r 07-trading/ea/phase5/presets "$K/"; cp -r 07-trading/ea/cloud "$K/"
+          (cd "$K" && zip -qr ../Kalpa_Gold_EA_v12_E8.zip .)
+          ls -la Kalpa_Gold_EA_v12_E8.zip
+      - name: SSH key
+        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", HOST: "${{ vars.ORACLE_HOST }}" }
+        run: |
+          [ -n "$KEY" ] || { echo "::error::ORACLE_SSH_KEY secret missing (Settings > Secrets and variables > Actions)"; exit 1; }
+          [ -n "$HOST" ] || { echo "::error::ORACLE_HOST variable missing"; exit 1; }
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/oracle && chmod 600 ~/.ssh/oracle
+          ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null || { echo "::error::server $HOST does not answer on SSH (stopped or reclaimed?)"; exit 1; }
+      - name: Copy and install (keeps the saved MT5 login)
+        env: { HOST: "${{ vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}", PRESET: "${{ inputs.preset }}" }
+        run: |
+          set -euo pipefail
+          [[ "$PRESET" =~ ^(Demo_|E8_)[A-Za-z0-9._-]+\.set$ ]] || { echo "::error::preset not allowed"; exit 1; }
+          O=(-i "$HOME/.ssh/oracle" -o BatchMode=yes -o ConnectTimeout=20)
+          scp "${O[@]}" Kalpa_Gold_EA_v12_E8.zip 07-trading/ea/cloud/setup_mt5_free_cloud.sh "$U@$HOST:~/"
+          # PRESET is checked above and is meant to expand on this side
+          # shellcheck disable=SC2029
+          ssh "${O[@]}" "$U@$HOST" "sudo KEEP_LOGIN=1 PRESET=$PRESET bash ~/setup_mt5_free_cloud.sh ~/Kalpa_Gold_EA_v12_E8.zip"
+      - name: Status after 3 minutes
+        env: { HOST: "${{ vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}" }
+        run: |
+          sleep 180
+          ssh -i ~/.ssh/oracle -o BatchMode=yes "$U@$HOST" "sudo /usr/local/bin/kalpa-status; sudo kalpa-kill status"
+      - name: Remove the key
+        if: always()
+        run: rm -f ~/.ssh/oracle

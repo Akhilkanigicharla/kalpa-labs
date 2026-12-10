@@ -13,3 +13,20 @@ Its own header claims: 308 trades, 37.0% wins, +0.348R, PF 1.56, Jan 2021 - Oct 
 - Our data and simulator: gold M1 2009-2026, spread $0.20, entry next minute's open after the M15 close, stop/target as the EA, gates as A408, one position, the EA's 2-trades-a-day cap.
 - Pass (A401): at least 200 trades; average R above zero before and after 1 Jan 2018, in the last two years, and at doubled spread. Also reported: the friend's own window (Jan 2021 - Oct 2026) next to his claim.
 - A pass earns the money test inside the v1.2 brain; a fail changes nothing.
+
+## 2. Result (run 10 Dec 2026; rules pushed first in `6fab2e0`)
+
+**Step 1 (alone): passes A401.** 379 trades 2009-2026 (0.4 a week), **18.7% wins, +0.117R a trade**; before 2018 +0.045, after +0.176, last two years +0.451, doubled spread +0.089. Buys +0.277R (200), sells -0.063R (179).
+His own window (Jan 2021 - Oct 2026) on our data: 137 trades, 20.4% wins, +0.208R, PF 1.26; by year 2021 +0.20, 2022 +0.50, 2023 -1.00, 2024 +0.25, 2025 -0.01, 2026 +1.32. His header claims 308 trades, 37.0% wins, +0.348R, PF 1.56, 6/6 years positive: on our spot data with a $0.20 spread it trades half as often and wins about half as often.
+
+**Step 2 (money test inside the v1.2 brain): fails on all five firms** (`research/friend_smc_money.py`, `reports/friend-smc-money-2026-12-10.json`):
+
+| Firm | v1.2 brain | v1.2 + friend's EA |
+|---|---|---|
+| FTMO 1-Step | $1,284, 0 lost | $1,167, **37 lost** |
+| FTMO 2-Step | $724, 0 | $800, 7 lost |
+| The5ers High Stakes | $839, 0 | $869, 5 lost |
+| The5ers Hyper Growth | $620, 12 | $565, 52 lost |
+| E8 Pro | $228, 1 | $137, 29 lost |
+
+Read: 1-in-5 winners at 5R with no time exit means long losing streaks and trades held for days on top of the brain's trades; prop-firm drawdown limits break. It stays out of the brain by the pre-set rule. Trials now 611.

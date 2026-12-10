@@ -49,7 +49,9 @@ jobs:
                     echo "== mt5 journal (auto trading, account)"; J=$(sudo -n ls -t "$M/logs/"*.log 2>/dev/null | head -1); sudo -n iconv -f UTF-16LE -t UTF-8 "$J" 2>/dev/null | grep -aiE "automated trading|autotrading|authoriz|expert .*(loaded|removed)|EA_XAUUSD" | tail -n 8 | cut -c1-200
           echo "== ea journal today"; K=$(sudo -n ls -t "$M/MQL5/Logs/"*.log 2>/dev/null | head -1); sudo -n iconv -f UTF-16LE -t UTF-8 "$K" 2>/dev/null | tail -n 12 | cut -c1-200
           echo "== last ea lines"; sudo -n tail -n 12 "$F/EA_XAUUSD_log.txt" 2>/dev/null | cut -c1-200
-          echo "== server time"; date -u
+          echo "== orders and fills since v1.4 started (read-only)"; sudo -n awk '/2026.12.10 23:51:21/{f=1} f' "$F/EA_XAUUSD_log.txt" 2>/dev/null | grep -aiE "limit|stop |pending|order|placed|filled|cancel|deal|lot=" | grep -v "gate closed" | tail -n 40 | cut -c1-220
+          echo "== pending orders the old bot logged before 23:51 (last 15)"; sudo -n awk '/2026.12.10 23:51:21/{exit} 1' "$F/EA_XAUUSD_log.txt" 2>/dev/null | grep -aiE "limit lot=|pending|bracket|cancel" | tail -n 15 | cut -c1-220
+                    echo "== server time"; date -u
                     echo "== cron"; crontab -l 2>/dev/null | grep -v '^#' | head; sudo -n ls /etc/cron.d 2>/dev/null
           REMOTE
           rm -f ~/.ssh/k

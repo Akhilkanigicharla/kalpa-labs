@@ -45,6 +45,7 @@ Today: audit ₹4,999, then monthly plans.
 |---|---|---|---|
 | 1 | **Savings-share fee**: free X-ray, then a share of the first 3 months' proven savings instead of a fixed fee. | Removes the "why trust a new consultant" objection: they pay only if the bill drops. | [no data] |
 | 2 | **Document pack, fixed price**: AI usage policy + DPDP privacy notice + model register templates, filled in for the client. | A product, not hours; no certificate claim needed. | [no data]; a lawyer must review the templates once. |
+Built 11 Dec 2026 (A478): both are drafted with sources in `06-finops/consulting/offers/`; prices wait on C132, lawyer read C133.
 
 ## Mobile app (stream 2)
 | # | Way | Why | Evidence |

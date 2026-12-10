@@ -304,4 +304,27 @@ def test_memory_notes_for_first_16_paper2_social_studies_content_lines():
         assert fact in text, fact
     assert 50_000 / 100 == 500 and 360 / 24 == 15 and (82.5 * 4) == 5 * 60 + 30
     assert 40 * 9 / 5 + 32 == 104 and (212 - 200) / 200 * 100 == 6
-    assert "Social Studies: Content' lines" in doc["review"]["source"] and "Content lines 17-50" in doc["review"]["open"]
+    assert "Social Studies: Content' lines" in doc["review"]["source"] and ("Content lines 17-50" in doc["review"]["open"] or "Content lines 35-50" in doc["review"]["open"])
+
+
+def test_memory_notes_for_paper2_social_studies_content_lines_17_to_34():
+    """A418, 10 Dec 2026: Paper II 'Social Studies: Content' lines 17-34 (Political systems and governance) get EN + TE
+    notes right after the 174 earlier notes; numbers match in Telugu; date arithmetic checked."""
+    doc = json.loads((ROOT / "exam-kits/memory/tg-tet.json").read_text(encoding="utf-8"))
+    ss = {s["name"]: s["topics"] for s in KIT["papers"][1]["sections"]}["Part IV option (b) Social Studies: Content"]
+    assert len(doc["notes"]) >= 192
+    assert [n["topic"] for n in doc["notes"][174:192]] == ss[16:34]
+    for n in doc["notes"][174:192]:
+        assert 120 <= len(n["en"]) <= 400 and 60 <= len(n["te"]) <= 400 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in doc["notes"][174:192])
+    for fact in ("73rd Amendment (1992", "PESA Act 1996", "Saka era from 78 CE", "Tughlaqs 1323", "founded 1336",
+                 "Charminar (1591)", "from 1724", "1946-1951", "Muslim League 1906", "Operation Polo (13-17 September 1948)",
+                 "Assembly 119, Council 40", "WALTA Act 2002", "in force 26 Jan 1950", "42nd Amendment", "95 Theses (1517)",
+                 "14 July 1789", "Communist Manifesto (1848)", "Berlin Conference (1884-85)", "Treaty of Versailles (1919)",
+                 "1 October 1949", "UNO formed 24 October 1945", "26 December 1991", "27% OBC", "Gentlemen's Agreement (20 February 1956)",
+                 "27 April 2001", "29th state on 2 June 2014", "Disaster Management Act 2005", "Motor Vehicles Act 1988"):
+        assert fact in text, fact
+    assert 1950 - 1949 == 1 and 2014 - 1956 == 58 and 1945 - 1939 == 6 and 193 > 51
+    assert "lines 17-34" in doc["review"]["source"] and "Content lines 35-50" in doc["review"]["open"]

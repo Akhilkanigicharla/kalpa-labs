@@ -145,6 +145,7 @@ def test_no_foreign_words_reach_the_student():
         kit = build.kit_json(e)
         extra = json.dumps([kit.get("guide"), kit.get("plan"), kit.get("x"), [t.get("mem") for t in kit["topics"]]], ensure_ascii=False)
         extra = extra.replace("పాకిస్తాన్, ఆఫ్ఘనిస్తాన్, చైనా, నేపాల్", "")   # India's neighbours in a geography note: a map fact, not a study-method label
+        extra = extra.replace("చైనా: సన్ యట్-సేన్", "").replace("చైనాతో పంచశీల", "")   # TG TET syllabus lines name China (history facts, A418), not a study-method label
         assert not bad.search(extra), (e["id"], bad.search(extra).group(0))
     app = (HERE / "web/app.js").read_text(encoding="utf-8")
     assert "_o'" not in app and "ROLE_O" not in app             # no "where it comes from" line is drawn

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Editor (Sampadak), A478: rank the drafts waiting for review so Akhil reads the money-makers first.
+"""Editor (Sampadak), A479: rank the drafts waiting for review so Akhil reads the money-makers first.
 
 170 drafts sat in status "review" on 10 Dec 2026 with no order. This ranks them by: world money order for the 13 Dec launch,
-the judge's rubric scores (A478), claim-check flags (facts_check.py), and age; low scorers and stale internal prep sink.
+the judge's rubric scores (A479), claim-check flags (facts_check.py), and age; low scorers and stale internal prep sink.
 Writes 00-hq/knowledge/REVIEW-QUEUE.md (top 15 + counts). Reads only repo files, no LLM, no network.
 
     python3 00-hq/agents/review_queue.py           # write the file
@@ -62,7 +62,7 @@ def render(rows, n=15):
     worlds = {}
     for r in rows:
         worlds[r["world"]] = worlds.get(r["world"], 0) + 1
-    lines = ["# Review queue, best first (made by review_queue.py, A478)", "",
+    lines = ["# Review queue, best first (made by review_queue.py, A479)", "",
              f"{len(rows)} drafts wait for review: " + ", ".join(f"{w} {c}" for w, c in sorted(worlds.items())) + ".",
              f"{sum(1 for r in rows if r['flags'])} have claim-check flags (fix before use). Read from the top; stop when time runs out.", "",
              "| # | Draft | World | Agent | Score | Flags | Age |", "|---|---|---|---|---|---|---|"]

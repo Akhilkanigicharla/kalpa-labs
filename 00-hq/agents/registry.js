@@ -203,7 +203,7 @@ gtm.push(
   A({ id: "hq.mentor", name: "Mentor (Guru)", unit: "hq", team: "hq", source: "YC Essential Startup Advice (Ralston 2017); Paul Graham, Do Things that Don't Scale (2013)", mission: "Sunday office hours: scoreboard, one metric, the one move worth the most money next week with the cited YC/PG line, one thing to stop, one risk.", trigger: { cron: "weekly:sun" }, runs_as: "code", code: RUN, tokens: 0, kpi: "Akhil acts on the move ≥ 3 weeks in 4", validator: { checks: ["quotes a cited source", "≤ 60 extra CEO minutes", "respects Kalpa rules (no money before delivery, no WhatsApp claims)"] } }),
 );
 
-// ---------------------------------------------------------------- company functions that were missing (A478, 11 Dec 2026)
+// ---------------------------------------------------------------- company functions that were missing (A479, 11 Dec 2026)
 // Audit vs a real company (00-hq/research/agent-team-audit-2026-12-11.md): finance, legal check, product management, code security
 // review and an editor for the review pile had no running agent. SOPs in 00-hq/agents/sops/; models picked per task kind (runner ROUTES).
 gtm.push(

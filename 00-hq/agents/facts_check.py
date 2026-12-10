@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic claim check for agent drafts (A478, 11 Dec 2026). Runs in code before any LLM judge.
+"""Deterministic claim check for agent drafts (A479, 11 Dec 2026). Runs in code before any LLM judge.
 
 Why: drafts kept inventing company facts (prices, "official WhatsApp API", savings %, customer counts) and an LLM judge
 misses some of them (FActScore, Min et al. 2023: only 58% of a chat model's atomic facts were supported; CRITIC, Gou et al.

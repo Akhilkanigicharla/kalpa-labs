@@ -51,7 +51,7 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}  # A478: last fallback in every task route (empty until C65)
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}  # A479: last fallback in every task route (empty until C65)
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           KL_PREFER: ${{ matrix.prefer }}
         run: python3 00-hq/agents/runner.py --world ${{ matrix.world }} --max "${{ github.event.inputs.max || '2' }}"
@@ -70,7 +70,7 @@ jobs:
             sleep $((RANDOM % 10 + 3))
           done; exit 1
   editor:
-    # A478 Editor (Sampadak): rank the review pile after the worlds finish, so Akhil reads the money-makers first.
+    # A479 Editor (Sampadak): rank the review pile after the worlds finish, so Akhil reads the money-makers first.
     needs: world
     if: always()
     runs-on: ubuntu-latest

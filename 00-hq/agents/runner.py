@@ -12,7 +12,7 @@ import json, os, re, sys, time, urllib.request, urllib.error
 from datetime import datetime, timezone
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import memory  # noqa: E402  A171 lesson memory
-import facts_check  # noqa: E402  A478 claim check in code before Vigil
+import facts_check  # noqa: E402  A479 claim check in code before Vigil
 
 import reach  # YouTube/Reddit/GitHub links in a task are read through Agent-Reach (no login), see reach.py
 
@@ -48,7 +48,7 @@ VIGIL_MODELS = [
     ("CLOUDFLARE_API_TOKEN", "https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/v1/chat/completions", "@cf/openai/gpt-oss-20b"),
 ]
 
-# A478 (11 Dec 2026, Akhil: "use best ai models for each task", "run agents on open router ... best open source models based on
+# A479 (11 Dec 2026, Akhil: "use best ai models for each task", "run agents on open router ... best open source models based on
 # the task ... googles free or whatever best"): each task type gets its own best-first free list, every step on another provider.
 # Checked 10 Dec 2026 (sources: 00-hq/research/model-map-2026-12-11.md): OpenRouter free list (openrouter.ai/models?max_price=0),
 # Groq models + rate limits, Google's Gemini model list, Cloudflare Workers AI, LMArena text board (benchleader mirror),
@@ -248,7 +248,7 @@ def call(models, messages, env, post):
         key, url, model = entry[:3]
         if not env.get(key):
             continue
-        if len(entry) > 3 and used(key, model)[1] >= entry[3]:  # A478: bulk jobs leave OpenRouter's 50/day to code/reasoning
+        if len(entry) > 3 and used(key, model)[1] >= entry[3]:  # A479: bulk jobs leave OpenRouter's 50/day to code/reasoning
             print(f"  model {model} skipped: kept for higher-value jobs (soft cap {entry[3]})", file=sys.stderr)
             continue
         if at_cap(key, model):  # free daily cap reached: don't waste a request (and a 30 s wait) on a sure 429
@@ -333,7 +333,7 @@ def read_context(paths, root=ROOT, limit=MAX_CONTEXT):
 def playbook(name, root=ROOT):
     if not name:
         return ""
-    sop = os.path.join(root, "00-hq/agents/sops", name + ".md")  # A478: Kalpa's own role SOPs (MetaGPT-style: inputs, steps, output)
+    sop = os.path.join(root, "00-hq/agents/sops", name + ".md")  # A479: Kalpa's own role SOPs (MetaGPT-style: inputs, steps, output)
     if os.path.isfile(sop):
         return open(sop, encoding="utf-8").read()[:2500]
     base = os.path.join(root, "00-hq/vendor/agency-agents")
@@ -411,7 +411,7 @@ def work(task, env, post=http_post, root=ROOT, models=None):
         if got < need:
             return {"draft": draft, "model": model, "kind": kind, "verdict": f"FIX: incomplete, {got} of {need} required items. Write all {need}, numbered 1 to {need}.", "vmodel": "runner"}
     lint = facts_check.check(draft, f"{ctx}\n{web}\n{task['title']}\n{task.get('details', '')}", root, kind=kind)
-    if lint and lint != task.get("lint_last"):  # A478: claims checked in code first; the same flags twice go to Vigil to judge
+    if lint and lint != task.get("lint_last"):  # A479: claims checked in code first; the same flags twice go to Vigil to judge
         return {"draft": draft, "model": model, "kind": kind, "lint": lint, "verdict": facts_check.as_fix(lint), "vmodel": "facts_check"}
     check = (f"You are Vigil, Kalpa Labs' fact and rules checker. {RULES}\nCheck the DRAFT for: invented facts not marked "
              "UNVERIFIED (facts that appear in the REPO FILES are verified), broken rules, personal data, unfinished parts, wrong language. Minor style issues are NOT a reason to fail. "

@@ -1,5 +1,5 @@
 {
- "_note": "A478: 12 past tasks, 2 per kind (seed 20261211, review/done drafts only). Used by eval_quality.py for the before/after scores; keep fixed so runs compare.",
+ "_note": "A479: 12 past tasks, 2 per kind (seed 20261211, review/done drafts only). Used by eval_quality.py for the before/after scores; keep fixed so runs compare.",
  "ids": [
   "K121",
   "K074",

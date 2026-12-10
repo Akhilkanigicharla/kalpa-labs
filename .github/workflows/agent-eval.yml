@@ -1,5 +1,5 @@
 name: Agent quality eval
-# A478: before/after scores for the agent runner on 12 fixed past tasks (00-hq/agents/evals/golden-quality.json).
+# A479: before/after scores for the agent runner on 12 fixed past tasks (00-hq/agents/evals/golden-quality.json).
 # Free models only; nothing is posted or written to the queues. Results: job log line "SUMMARY" + the artifact.
 on:
   workflow_dispatch:

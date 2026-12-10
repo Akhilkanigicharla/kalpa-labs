@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A478 before/after quality eval for the agent runner. Runs in GitHub Actions (agent-eval.yml) with the free keys.
+"""A479 before/after quality eval for the agent runner. Runs in GitHub Actions (agent-eval.yml) with the free keys.
 
 For each task in evals/golden-quality.json (12 past tasks, 2 per kind) three drafts are scored:
   saved  = the draft the old setup saved in 00-hq/knowledge/<id>.md (a survivor: it passed Vigil, sometimes after 3 tries);

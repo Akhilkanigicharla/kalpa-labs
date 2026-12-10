@@ -1,4 +1,4 @@
-# Role SOPs (A478, 11 Dec 2026)
+# Role SOPs (A479, 11 Dec 2026)
 
 Kalpa's own role sheets, used by `runner.py` as the agent's playbook when a task names them (`playbook: "<file name>"`).
 Each one follows the MetaGPT pattern (Hong et al. 2023, arXiv 2308.00352: standard operating procedures written into the

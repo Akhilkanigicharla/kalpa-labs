@@ -1,4 +1,4 @@
-"""A478 tests: per-task model routing, judge from another family, OpenRouter soft caps, claim check, rubric, early stop.
+"""A479 tests: per-task model routing, judge from another family, OpenRouter soft caps, claim check, rubric, early stop.
 Run: KL_RETRY_WAIT=0 python3 00-hq/agents/test_quality.py"""
 import os, sys, tempfile, unittest
 sys.path.insert(0, os.path.dirname(__file__))

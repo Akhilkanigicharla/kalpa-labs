@@ -898,9 +898,9 @@
   "priority": "P2",
   "owner": "Echo",
   "context_chars": 60000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-10T06:00:00Z",
-  "updated": "2026-12-10T04:18:43Z",
+  "updated": "2026-12-10T09:30:00Z",
   "tries": 0,
   "id": "K334",
   "title": "A418 goldfish review: TG TET memory notes for the 21 Paper I Environmental Studies content + pedagogy lines",
@@ -919,17 +919,17 @@
   "context_chars": 60000,
   "status": "todo",
   "created": "2026-12-10T06:00:00Z",
-  "updated": "2026-12-10T06:00:00Z",
+  "updated": "2026-12-10T09:30:00Z",
   "tries": 0,
   "id": "K335",
-  "title": "A418 prep: memory note drafts (EN + Telugu) for the 11 TG TET Paper I Telugu content + pedagogy lines",
-  "min_items": 11,
+  "title": "A418 goldfish review: TG TET memory notes for the 11 Paper I Telugu content + pedagogy lines",
+  "min_items": 10,
   "read": [
    "03-kits/exam-kits/exams/tg-tet.json",
    "03-kits/exam-kits/memory/tg-tet.json"
   ],
   "output": "00-hq/knowledge/K335.md",
-  "details": "Read 03-kits/exam-kits/exams/tg-tet.json, Paper I sections 'Language I (Telugu): Content' (4 lines) and 'Language I (Telugu): Pedagogy' (7 lines). Number the rows 1 to 11 and copy each line word for word into the first column. For each line write one memory note in the style of memory/tg-tet.json: English 150-350 characters and Telugu 150-350 characters with the same content and the same digits; use the grammar terms of the TS SCERT Telugu textbooks (sandhulu, samasalu, alankaralu, chandassu) with one worked example each. Only standard textbook facts; write 'unsure' instead of guessing. Table: | n | line | English note | Telugu note |."
+  "details": "Open 03-kits/exam-kits/memory/tg-tet.json and read notes 75 to 85 (the Paper I 'Language I (Telugu): Content' and 'Language I (Telugu): Pedagogy' lines; fields 'en' and 'te'). You are a Telangana D.El.Ed Telugu lecturer reading it cold. A row may say 'fine' only if you quote one exact phrase from that note's 'te' field to prove you read it. Otherwise quote the exact wrong words, say what is wrong, and give the correct version with its TS SCERT textbook or D.El.Ed source. Check especially: sandhi examples, 8 vibhaktulu, Utpalamala/Champakamala letters and yati, poet-work pairs, Telugu spelling. Write 'unsure' instead of guessing. Table: | n | topic (first 60 characters) | quoted words from te | problem | correct version and source |."
  },
  {
   "world": "b3",
@@ -968,5 +968,24 @@
   "output": "00-hq/knowledge/K337.md",
   "title": "A418 prep: memory note drafts (EN + Telugu) for the 35 TG TET Paper II 'Part IV option (a) Science: Content' (25) and 'Part IV option (a) Science: Pedagogy' (10) lines",
   "details": "Read 03-kits/exam-kits/exams/tg-tet.json, Paper II sections 'Part IV option (a) Science: Content' (25) and 'Part IV option (a) Science: Pedagogy' (10). Number the rows 1 to 35 and copy each line word for word into the first column. For each line write one memory note a teacher candidate can revise in 30 seconds, in the style of memory/tg-tet.json: English 150-350 characters with a concrete fact, number, example or named method, and Telugu 150-350 characters with the same content and the same digits (TS SCERT Telugu-medium terms). Only standard school textbook and D.El.Ed/B.Ed facts; write 'unsure' instead of guessing a name, year or number. Table: | n | line | English note | Telugu note |."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "context_chars": 60000,
+  "status": "todo",
+  "created": "2026-12-10T09:30:00Z",
+  "updated": "2026-12-10T09:30:00Z",
+  "tries": 0,
+  "id": "K338",
+  "min_items": 20,
+  "read": [
+   "03-kits/exam-kits/exams/tg-tet.json",
+   "03-kits/exam-kits/memory/tg-tet.json"
+  ],
+  "output": "00-hq/knowledge/K338.md",
+  "title": "A418 prep: memory note drafts (EN + Telugu) for the TG TET Paper II Mathematics content + pedagogy lines",
+  "details": "Read 03-kits/exam-kits/exams/tg-tet.json, Paper II sections whose names start with 'Mathematics'. Number the rows and copy each line word for word into the first column. For each line write one memory note in the style of memory/tg-tet.json: English 150-350 characters and Telugu 150-350 characters with the same content and the same digits; Class VI-VIII formulas with one worked example each, checked by arithmetic. Only standard textbook facts; write 'unsure' instead of guessing. Table: | n | line | English note | Telugu note |."
  }
 ]

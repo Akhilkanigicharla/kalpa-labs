@@ -1,10 +1,10 @@
 {
  "calls": {
-  "GEMINI_API_KEY|gemini-3.5-flash": 23,
-  "GEMINI_API_KEY|gemini-3.5-flash-lite": 29,
+  "GEMINI_API_KEY|gemini-3.5-flash": 25,
+  "GEMINI_API_KEY|gemini-3.5-flash-lite": 31,
   "GEMINI_API_KEY|gemini-flash-lite-latest": 4,
-  "GROQ_API_KEY|openai/gpt-oss-120b": 34,
-  "GROQ_API_KEY|openai/gpt-oss-20b": 22,
+  "GROQ_API_KEY|openai/gpt-oss-120b": 37,
+  "GROQ_API_KEY|openai/gpt-oss-20b": 24,
   "GROQ_API_KEY|qwen/qwen3.8-27b": 22,
   "OPENROUTER_API_KEY|google/gemma-4-31b-it:free": 2,
   "OPENROUTER_API_KEY|nvidia/nemotron-3.5-super-vl:free": 1

@@ -65,5 +65,10 @@ Kept 2 of 6 skills, because they caught what Superpowers missed (details: `00-hq
 - **`office-hours`** Q1–Q6 before `writing-plans` for a **new product only**: it asks "does anyone need this, what do they use today" before "what to build".
 - Reference only: `cso`, `qa` (our 113 engineering checks and 390 px tap sweep cover them). Dropped: `plan-ceo-review`, `retro`. Never run gstack's install or telemetry scripts.
 
+## 10. Reel tools, 10 Dec 2026 (`00-hq/research/reels-2026-12-10.md`)
+- **ego-lite (citrolabs/ego-lite, MIT repo, desktop app):** rejected. It is a desktop browser (macOS/Windows) that copies Chrome logins and cookies so agents act as you. That breaks section 1 (never a logged-in browser) and rule 2 (nothing on Akhil's PC).
+- **mcp-installer (anaisbetts/mcp-installer):** rejected. An agent that installs other MCP servers by itself skips the per-tool verdict this file requires. Stale since Nov 2024.
+- **claude-code-router:** not used. If a coding agent ever needs free models, it goes through our own LLM router; never its "Chrome login-state import".
+
 ## Enforcement
 `.claude/settings.json` deny list (browser profile folders, Claude in Chrome), `enableAllProjectMcpServers: false`, and the test `node 00-hq/agents/tooling.test.mjs`. A rule written only in prose is a wish; a deny rule or a test is a lock.

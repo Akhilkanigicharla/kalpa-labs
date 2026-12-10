@@ -10,6 +10,7 @@ on:
     paths: ["03-kits/exam-kits/exams/**", "03-kits/exam-kits/check_links.py"]
 permissions:
   contents: read
+concurrency: { group: kit-links, cancel-in-progress: false }   # A474: a late cron and a manual run never overlap
 jobs:
   check:
     runs-on: ubuntu-latest

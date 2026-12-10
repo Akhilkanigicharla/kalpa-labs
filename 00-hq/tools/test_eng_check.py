@@ -149,6 +149,21 @@ def test_ci_rules(tmp_path):
     assert e.ci_row([bad])[1] == "FAIL" and e.ci_row([good])[1] == "PASS" and e.ci_row([]) is None
 
 
+def test_cron_needs_concurrency_lock(tmp_path):   # A474, checklist row 114: a scheduled workflow never runs twice at once
+    base = "permissions:\n  contents: read\njobs:\n  go:\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    steps:\n      - run: echo hi\n"
+    cron = "on:\n  schedule:\n    - cron: '0 * * * *'\n"
+    bad = tmp_path / "cron.yml"
+    bad.write_text(cron + base, encoding="utf-8")
+    top = tmp_path / "top.yml"
+    top.write_text(cron + "concurrency: { group: top, cancel-in-progress: false }\n" + base, encoding="utf-8")
+    job = tmp_path / "job.yml"
+    job.write_text(cron + base.replace("    timeout-minutes: 5\n", "    timeout-minutes: 5\n    concurrency: job\n"), encoding="utf-8")
+    push = tmp_path / "push.yml"
+    push.write_text("on: push\n" + base, encoding="utf-8")
+    hits = e.ci_hits([bad, top, job, push])
+    assert hits == [("CI-CRON-LOCK", "cron.yml", 1)], hits
+
+
 def test_real_workflows_have_no_fail():
     row = e.ci_row(e.files(".github/workflows", {".yml", ".yaml"}))
     assert row and row[1] == "PASS", row

@@ -1,4 +1,4 @@
-# Kalpa engineering checklist (107 practices)
+# Kalpa engineering checklist (114 practices)
 
 Akhil shared a reel of ~100 practices "vibe coders don't know" and said: apply it to all of Kalpa Labs (12 Nov 2026). This is that list, sized for a one-person company on free tiers. Every practice from the reel is here; none dropped.
 
@@ -104,7 +104,7 @@ Kalpa does **not** migrate anything because of this table. It lists the Cloudfla
 | 55 | Timeouts | Give up on a slow call instead of hanging. | Every outgoing call in server code has a timeout shorter than the host's function limit: `AbortSignal.timeout(ms)` in JS, `timeout=` in Python. | all | AUTO `NET-TIMEOUT-JS`, `NET-TIMEOUT-PY` |
 | 56 | Exponential Backoff | Retry after 1 s, 2 s, 4 s… not in a tight loop. | Retry only safe/idempotent calls, max 3 tries with backoff + jitter; respect `Retry-After` from APIs (Groq, Meta). | b1 b2 b5 b6 HQ | MANUAL (new external call) |
 | 57 | Idempotency | Doing it twice has the same effect as once. | Webhooks and payments are de-duplicated by their id (b1 `processed`, b2 `wa_processed`); payment handlers ignore repeats. | b1 b2 b5 | MANUAL (new webhook) + tests |
-| 58 | Circuit Breakers | Stop calling a service that keeps failing. | Use model fallback instead: b1 `fallback.js` and the LLM router switch to the next free model. Full circuit breakers not needed at our volume. | b1 HQ | CI `botbhai` (fallback tests) |
+| 58 | Circuit Breakers | Stop calling a service that keeps failing. | Use model fallback instead: b1 `fallback.js` and the LLM router switch to the next free model; `00-hq/agents/runner.py` skips a provider that still answers 429 for the rest of that run (`RUN_SKIP`, 10 Dec 2026). Build a real breaker (open after N failures, retry one call after a cool-down, state kept between runs) only when the heartbeat shows the same provider failing 3 runs in a row, or a paid customer path calls a model. | b1 HQ | CI `botbhai` (fallback tests) |
 | 59 | Error Handling | Expect failures and handle them. | Catch at the edge, show the user a plain message (in their language), log the status/code only, never customer text (b1 `_lib.js` does this). | all | MANUAL (code review) + tests |
 | 60 | HTTP Status Codes | 200 ok, 400 bad input, 401 not logged in, 403 not allowed, 404, 429 too many, 500 our fault. | Return the right code; webhooks return 2xx fast after the signature check, 401 on a bad signature (b1, b2 do). | server worlds | MANUAL (new endpoint) + tests |
 | 61 | Webhooks | Another service calls us when something happens. | Verify the signature over the raw body with a constant-time compare (b1/b2 Meta `X-Hub-Signature-256`, b5 Razorpay), fail closed without the secret, de-duplicate, reply fast. | b1 b2 b5 | MANUAL (new webhook) + tests (`webhook.test.js`, `api.test.ts`) |
@@ -174,6 +174,20 @@ Kalpa does **not** migrate anything because of this table. It lists the Cloudfla
 | 105 | Data Privacy (GDPR; India DPDP Act 2023) | Collect little, say why, let people delete it. | Privacy notice + consent on every form, processor clause for client data, delete on request, no scraping of banned sources, minimal logs (CLAUDE.md rule 4). b6 sells DPDP checklists; we follow them ourselves. | all | MANUAL (before go-live; Akhil signs legal) |
 | 106 | Accessibility | Usable with screen readers, keyboard, large text. | Kalpa design system, real labels, contrast, focus rings; 20 SaaS UX patterns. | all with UI | CI `design` (vibecheck + theme), `lighthouse.yml`; MANUAL (keyboard pass before go-live) |
 | 107 | Mobile Responsiveness | Works on a phone. | Every UI checked at 390 px, light + dark (CLAUDE.md rule 6), tested like a real customer on a phone. | all with UI | CI 390 px screen tests (b1, b2, b4) |
+
+## 9. System design (reel, 10 Dec 2026)
+
+Akhil sent "15 system design concepts every developer should know" (10 Dec 2026). Eight were already rows here: Rate Limiting (1), Idempotency (57), Circuit Breaker (58), Caching (98), CDN (99), API Gateway (102), Load Balancer (95), Reverse Proxy (101). The other seven are below, each sized for a one-person company on free tiers. Notes: `00-hq/research/reels-2026-12-10.md`.
+
+| # | Practice | What it means | Kalpa rule | Worlds | Check |
+|---|---|---|---|---|---|
+| 108 | CAP Theorem | When the network splits, a system can stay consistent or stay available, not both. | Money and bookings choose **consistent**: one Postgres (Supabase) is the source of truth, and a write that can't reach it fails with a clear message instead of guessing (b1 slot booking, kit payments checked against Razorpay itself). Read-only pages (tracker, site) choose **available**: serve the last good copy. | b1 b2 b3 b6 b7 | MANUAL (new write path) |
+| 109 | SQL vs NoSQL | Tables with rules vs flexible documents/key-value. | Default is Postgres (Supabase) for anything with money, users or relations; RLS + constraints do the checking. Key-value (Netlify Blobs, Cloudflare KV) only for caches, counters and limiter state that can be lost. JSON files in git only for content that changes by commit (exam data, prices.json). | all | MANUAL (new data store) |
+| 110 | DB Sharding | Splitting one database across many machines. | Not needed: every Kalpa database fits one free Postgres. Revisit only when one Supabase project nears its size cap or p95 query time hurts after indexes and a bigger plan (row 96). Until then, keep every table keyed by `tenant`/`business_id` so a later split is possible. | b1 b2 b6 | MANUAL (at the size cap) |
+| 111 | DB Replication | Live copies of the database on other machines. | Free Supabase has no replicas. Our copy for safety is the nightly encrypted dump (`db-backup.yml`) plus a restore drill (row 46). Read replicas stay as row 51. | b1 b2 b6 | MANUAL (monthly restore drill) |
+| 112 | Consistent Hashing | Spreading keys over servers so adding one moves few keys. | Not needed (no cache or database cluster). If agent work is ever split across many runners, split by a stable hash of the task id, so a task always lands on the same runner. | HQ | MANUAL (when work is split across runners) |
+| 113 | Bloom Filters | A tiny "have I seen this?" check that can say "maybe" but never misses a yes. | Not needed at our sizes: de-duplication uses exact keys (webhook ids, `wa_processed`, lead phone numbers). Consider one only for very large seen-lists (e.g. millions of URLs in a crawler), and never where a false "seen" would drop a payment or a customer message. | b1 b5 HQ | MANUAL (seen-list over ~1M items) |
+| 114 | Distributed Locking | Only one worker at a time may touch a shared thing. | Scheduled jobs use GitHub Actions `concurrency:` groups (agents, b7-bot, backtest, db-backup, deals-poster, council) so two runs never overlap; database writes lock inside SQL (`pg_advisory_xact_lock`, row 52). Never an in-memory flag (row 67). Every new cron workflow gets a `concurrency:` group. | b1 b2 b7 HQ | MANUAL (new workflow / shared write) |
 
 ## What the scanner cannot see
 

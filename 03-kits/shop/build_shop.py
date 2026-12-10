@@ -76,6 +76,12 @@ def exams():
     return sorted(out, key=lambda d: ("te" not in d["languages"], d["short"]))
 
 
+def on_sale():
+    """Kits the shop sells: only those whose syllabus is checked against the official notice
+    (launch check 11 Dec 2026). An unchecked kit stays off the shop until it joins official_checked."""
+    return [d for d in exams() if d["id"] in CFG.get("official_checked", [])]
+
+
 def rupees(n):
     return f"₹{n}"
 
@@ -232,7 +238,7 @@ def build(out=DIST, base=None):
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
-    ds = exams()
+    ds = on_sale()
     pages = {"index.html": home_page(ds, base)} | {f"{d['id']}/index.html": kit_page(d, base) for d in ds}
     for path, (title, desc, body, ld) in pages.items():
         f = out / path

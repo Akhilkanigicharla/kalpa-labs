@@ -25,7 +25,7 @@ def html(site, p):
 
 
 def test_every_kit_has_a_page(site):
-    ids = {d["id"] for d in S.exams()}
+    ids = {d["id"] for d in S.on_sale()}
     assert {p.split("/")[0] for p in site[1] if p != "index.html"} == ids
     for i in ids:
         assert f'href="/{i}/"' in html(site, "index.html")
@@ -43,13 +43,13 @@ def test_pitch_on_every_kit_page(site):
 
 
 def test_telugu_on_telangana_kits_only(site):
-    for d in S.exams():
+    for d in S.on_sale():
         h = html(site, f"{d['id']}/index.html")
         assert (S.TE["once"] in h) == ("te" in d["languages"]), d["id"]
 
 
 def test_mock_links_are_listed_https_and_open_in_new_tab(site):
-    for d in S.exams():
+    for d in S.on_sale():
         m = S.CFG["mocks"][d["id"]]
         assert m["url"].startswith("https://")
         assert f'href="{m["url"]}" rel="noopener" target="_blank"' in html(site, f"{d['id']}/index.html")
@@ -118,12 +118,18 @@ def test_tap_sweep_390_light_and_dark(site):
     assert not bad, bad[:8]
 
 
-def test_only_checked_kits_claim_the_official_syllabus(site):
+def test_only_checked_kits_are_on_sale(site):
     out, _ = site
+    home = (out / "index.html").read_text(encoding="utf-8")
+    checked = S.CFG.get("official_checked", [])
     for kid in ("tgpsc-group2", "tgpsc-group3", "gate-2027-cs", "ssc-cgl", "rrb-ntpc"):
-        html = (out / kid / "index.html").read_text(encoding="utf-8")
-        checked = kid in S.CFG.get("official_checked", [])
-        assert ("built from the official syllabus" in html) == checked and ("being re-checked against the official notice" in html) == (not checked), kid
+        page = out / kid / "index.html"
+        if kid in checked:
+            assert "built from the official syllabus" in page.read_text(encoding="utf-8"), kid
+            assert f"/{kid}/" in home, kid
+        else:
+            assert not page.exists() and f"/{kid}/" not in home, kid
+    assert "rrb-ntpc" not in checked  # held back until its syllabus is checked (11 Dec 2026)
 
 
 def test_shop_under_a_sub_path_keeps_its_links_inside_it(tmp_path):

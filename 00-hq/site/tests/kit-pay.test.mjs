@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
-import { keys, createOrder, verifyPayment, payPage, signature, product, LIMIT } from "../netlify/functions/_kits/pay-core.mjs";
+import { keys, createOrder, verifyPayment, payPage, signature, product, LIMIT, PAGE_LIMIT } from "../netlify/functions/_kits/pay-core.mjs";
 
 const SECRET = "test_secret_value_never_shown";
 const ENV = { RAZORPAY_KEY_ID: "rzp_test_ABC123xyz", RAZORPAY_KEY_SECRET: SECRET };
@@ -152,4 +152,16 @@ test("pay page: checkout.js only with its nonce, strict CSP, 18+ tick before Pay
   assert.ok(!h.includes(SECRET) && !h.includes("rzp_test_ABC123xyz"));      // the key id comes only from the order reply
   assert.equal(r.headers.get("x-robots-tag"), "noindex");
   assert.equal(product("tgpsc-group2").paise, 19900);
+});
+
+test("verify and pay page have their own per-visitor limits", async () => {
+  const who = ip();
+  let v;
+  for (let i = 0; i <= LIMIT; i++) v = await verifyPayment(post("/kits/api/verify", {}), { env: ENV, fetchImpl: mock({}).fetchImpl, ip: who });
+  assert.equal(v.status, 429);
+  const page = ip();
+  let r;
+  for (let i = 0; i <= PAGE_LIMIT; i++) r = payPage("ssc-cgl", { env: ENV, ip: page });
+  assert.equal(r.status, 429);
+  assert.equal(payPage("ssc-cgl", { env: ENV, ip: ip() }).status, 200);
 });

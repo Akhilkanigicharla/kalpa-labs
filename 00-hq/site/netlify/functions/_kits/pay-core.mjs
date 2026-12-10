@@ -15,7 +15,8 @@ export const SUPPORT = "hustlerlobo29@gmail.com"; // support email Akhil chose f
 export const BY_MAIL = "Your kit comes to this email within 24 hours";
 const ID = /^[A-Za-z0-9_]{6,40}$/;
 const hits = new Map(); // per function copy: ip -> timestamps (a cheap brake on order spam; Razorpay orders cost nothing)
-export const LIMIT = 10; // order attempts a minute per visitor
+export const LIMIT = 20; // order or verify tries a minute per visitor IP (Indian mobile networks share IPs, so not lower)
+export const PAGE_LIMIT = 60; // pay-page loads a minute per visitor IP
 
 export function product(kit) {
   return Object.prototype.hasOwnProperty.call(CATALOG.items, kit) ? CATALOG.items[kit] : null;
@@ -26,11 +27,11 @@ export function keys(env) {
   return /^rzp_(test|live)_[A-Za-z0-9]+$/.test(id) && secret ? { id, secret, mode: id.startsWith("rzp_live_") ? "live" : "test" } : null;
 }
 
-export function limited(ip, now = Date.now()) {
-  const k = String(ip || "?"), t = (hits.get(k) || []).filter((x) => now - x < 60_000);
+export function limited(ip, now = Date.now(), bucket = "order", max = LIMIT) {   // one bucket per route: page, order, verify
+  const k = `${bucket}:${ip || "?"}`, t = (hits.get(k) || []).filter((x) => now - x < 60_000);
   t.push(now); hits.set(k, t);
   if (hits.size > 5000) hits.clear();
-  return t.length > LIMIT;
+  return t.length > max;
 }
 
 export function signature(orderId, paymentId, secret) {
@@ -69,7 +70,7 @@ async function readJson(req) {
 
 export async function createOrder(req, { env = process.env, fetchImpl = fetch, ip } = {}) {
   if (req.method !== "POST") return json(405, { error: "Use POST." });
-  if (limited(ip)) return json(429, { error: "Too many tries. Please wait a minute and try again." });
+  if (limited(ip, Date.now(), "order")) return json(429, { error: "Too many tries. Please wait a minute and try again." });
   const k = keys(env);
   if (!k) return json(503, { error: "Payments are not switched on yet. Please try again later." });
   const b = await readJson(req);
@@ -86,8 +87,9 @@ export async function createOrder(req, { env = process.env, fetchImpl = fetch, i
   return json(200, { order_id: r.j.id, amount: p.paise, currency: "INR", key: k.id, name: "Kalpa Labs", description: p.name });
 }
 
-export async function verifyPayment(req, { env = process.env, fetchImpl = fetch } = {}) {
+export async function verifyPayment(req, { env = process.env, fetchImpl = fetch, ip } = {}) {
   if (req.method !== "POST") return json(405, { error: "Use POST." });
+  if (limited(ip, Date.now(), "verify")) return json(429, { error: "Too many tries. Please wait a minute; your payment is safe with Razorpay." });
   const k = keys(env);
   if (!k) return json(503, { error: "Payments are not switched on yet." });
   const b = await readJson(req);
@@ -109,7 +111,9 @@ export async function verifyPayment(req, { env = process.env, fetchImpl = fetch 
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
-export function payPage(kit, { env = process.env, nonce = randomBytes(16).toString("base64") } = {}) {
+export function payPage(kit, { env = process.env, nonce = randomBytes(16).toString("base64"), ip } = {}) {
+  if (ip && limited(ip, Date.now(), "page", PAGE_LIMIT)) return new Response("Too many requests. Please wait a minute.",
+    { status: 429, headers: { "content-type": "text/plain; charset=utf-8", "retry-after": "60" } });
   const p = product(kit), on = !!keys(env);
   if (!p) return new Response(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Kit not found · Kalpa exam kits</title></head><body><h1>Kit not found</h1><p><a href="/kits/">See all Kalpa exam kits</a></p></body></html>`,
     { status: 404, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
@@ -121,7 +125,7 @@ export function payPage(kit, { env = process.env, nonce = randomBytes(16).toStri
 @media (prefers-color-scheme:dark){:root{--bg:#171310;--fg:#f1e9dc;--mute:#c2b4a2;--panel:#221c17;--rule:#4a3f34;--accent:#8fd19a;--accent-fg:#10210f;--bad:#ff9a85;--ok:#8fd19a}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,"Noto Sans","Noto Sans Telugu",sans-serif}
 main{max-width:560px;margin:0 auto;padding:20px 16px 40px}h1{font-size:24px;line-height:1.2;margin:8px 0}
-.card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px;margin:14px 0}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px;margin:16px 0}
 .price{font:700 28px/1.1 ui-monospace,monospace}.mute{color:var(--mute);font-size:14px}
 label{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:center;min-height:44px;font-size:15px}
 input[type=checkbox]{width:24px;height:24px;margin:0;accent-color:var(--accent)}
@@ -147,7 +151,7 @@ ${on ? `<script nonce="${nonce}" src="https://checkout.razorpay.com/v1/checkout.
 function say(t,cls){msg.className=cls||"";msg.textContent=t}
 function wait(){msg.className="";msg.innerHTML='<span class="skel" aria-hidden="true"></span><span class="mute"> Working…</span>'}
 age.addEventListener("change",function(){pay.disabled=!age.checked||busy});
-function post(u,b){return fetch(u,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json().catch(function(){return {error:"Unexpected reply. Please try again."}}).then(function(j){j._s=r.status;return j})})}
+function post(u,b){return fetch(u,{method:"POST",signal:AbortSignal.timeout?AbortSignal.timeout(20000):undefined,headers:{"content-type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json().catch(function(){return {error:"Unexpected reply. Please try again."}}).then(function(j){j._s=r.status;return j})})}
 function done(){busy=false;pay.disabled=!age.checked}
 pay.addEventListener("click",function(){if(busy||!age.checked)return;if(!navigator.onLine){say("You seem to be offline. Connect to the internet and try again.","bad");return}
 if(typeof Razorpay!=="function"){say("The payment window did not load. Check your internet and reload this page.","bad");return}

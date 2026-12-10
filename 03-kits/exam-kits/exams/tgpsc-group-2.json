@@ -4,6 +4,7 @@
  "family": "State PSC · Telangana",
  "body": "Telangana Public Service Commission",
  "official_url": "https://www.tgpsc.gov.in",
+ "official_bot_blocked": "2026-12-09",
  "languages": [
   "en",
   "te"
@@ -169,17 +170,20 @@
   "official": [
    {
     "title": "Official Group-II scheme & syllabus (TGPSC PDF)",
-    "url": "https://websitenew.tgpsc.gov.in/preview/UFJFU1NOT1RFL0dyb3VwLUlJIFNjaGVtZSBhbmQgU3lsbGFidXMyMDIyMTIzMDE0Mzg0NC5wZGY=r95v17a0y2d8i13v"
+    "url": "https://websitenew.tgpsc.gov.in/preview/UFJFU1NOT1RFL0dyb3VwLUlJIFNjaGVtZSBhbmQgU3lsbGFidXMyMDIyMTIzMDE0Mzg0NC5wZGY=r95v17a0y2d8i13v",
+    "bot_blocked": "2026-12-09"
    },
    {
     "title": "TGPSC official website (notifications, keys, results)",
-    "url": "https://websitenew.tgpsc.gov.in/"
+    "url": "https://websitenew.tgpsc.gov.in/",
+    "bot_blocked": "2026-12-09"
    }
   ],
   "mocks": [
    {
     "title": "2024 Group 2 question papers I–IV with the preliminary key (Sakshi Education, free). Check the final key on tgpsc.gov.in",
     "url": "https://education.sakshi.com/en/tspsc/education-news/telangana-group-2-question-paper-key-2024-pdfs-168587",
+    "bot_blocked": "2026-12-09",
     "kind": "Real past paper",
     "note": "Free. Solve in 2½ h, then mark with the official key.",
     "title_te": "2024 గ్రూప్ 2 ప్రశ్నపత్రాలు I–IV, ప్రాథమిక కీతో (సాక్షి ఎడ్యుకేషన్, ఉచితం). తుది కీ tgpsc.gov.in లో చూడండి"
@@ -187,6 +191,7 @@
    {
     "title": "2024 Paper II question paper with the final key (Sakshi Education, free)",
     "url": "https://education.sakshi.com/en/group-2/previous-papers-2024/tspsc-group-ii-2024-paper-ii-history-polity-society-master-question-paper-final-key-173309",
+    "bot_blocked": "2026-12-09",
     "kind": "Real past paper",
     "note": "Free. Solve in 2½ h, then mark with the official key.",
     "title_te": "2024 పేపర్ II ప్రశ్నపత్రం, తుది కీతో (సాక్షి ఎడ్యుకేషన్, ఉచితం)"

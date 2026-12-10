@@ -96,3 +96,4 @@ If the server is ever stopped, every open trade still has its stop-loss and targ
 
 - **v1.1 demo (A463, 9 Dec 2026):** brain + volume profile + EMT + strong order blocks (ML gate not yet in the EA). Kit `Kalpa_Gold_Bot_v11_Kit.zip`: `sudo PRESET=Demo_v11_100K.set bash setup_mt5_free_cloud.sh Kalpa_Gold_EA_v11_demo.zip` (demo account only).
 - **v1.2 demo (A443, 9 Dec 2026):** v1.1 + the ML gate inside the EA. Kit `Kalpa_Gold_Bot_v12_Kit.zip`: `sudo PRESET=Demo_v12_100K.set bash setup_mt5_free_cloud.sh Kalpa_Gold_EA_v12_demo.zip` (demo account only).
+- **v1.3 FTMO 2-Step demo (A468, 10 Dec 2026):** v1.2 + the friend's enhanced M15 entry. Kit `Kalpa_Gold_Bot_v13_Kit.zip`: `sudo PRESET=Demo_v13_FTMO2Step_100K.set bash setup_mt5_free_cloud.sh Kalpa_Gold_EA_v13_demo.zip` (demo only; `Demo_v12_100K.set` in the same zip keeps the friend's entry off).

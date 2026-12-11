@@ -1,11 +1,11 @@
-# A490: replay of the quick-wins study (research/quick_wins.py) on public OANDA gold 1-minute prices, 2009 to today.
+# A490/A491: replay of the quick-wins study (research/quick_wins.py) and the every-entry brain check (research/brain_all.py) on public OANDA gold 1-minute prices, 2009 to today.
 # Read-only research: no secrets, no server, no orders, no push. Results are an artifact kept 7 days.
 name: Gold quick-wins replay
 on:
   workflow_dispatch:
   push:
     branches: [gold-quickwins]
-    paths: ["07-trading/research/quick_wins.py", ".github/workflows/quick-wins-replay.yml"]
+    paths: ["07-trading/research/quick_wins.py", "07-trading/research/brain_all.py", ".github/workflows/quick-wins-replay.yml"]
 permissions:
   contents: read
 jobs:
@@ -41,6 +41,7 @@ jobs:
           out = out.drop_duplicates("time_utc").sort_values("time_utc")
           out.to_parquet("/tmp/oanda_m1.parquet", index=False); print(len(out), out.time_utc.min(), out.time_utc.max())
           PY
+      - run: python3 research/brain_all.py /tmp/oanda_m1.parquet /tmp/qw
       - run: python3 research/quick_wins.py /tmp/oanda_m1.parquet /tmp/qw
       - uses: actions/upload-artifact@v4
         with:

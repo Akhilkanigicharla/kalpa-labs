@@ -989,7 +989,13 @@ private:
       if(lot < vmin)
       {
          if(vmin * eff * vpp <= 1.5 * target) lot = vmin;
-         else return 0.0;
+         else
+         {
+            //--- A481: say why, so a quiet demo is not mistaken for a dead bot (11 Dec: 10 ML "take" setups, 0 orders, no reason logged)
+            Logger.Info("MIX", StringFormat("%s skipped: min lot %.2f risks %.2f > 1.5 x budget %.2f (stop %.2f)",
+                        m_s[i].name, vmin, vmin * eff * vpp, target, dist));
+            return 0.0;
+         }
       }
       lot = MathMin(lot, inp_MixMaxLot);
       if(vmax > 0) lot = MathMin(lot, vmax);

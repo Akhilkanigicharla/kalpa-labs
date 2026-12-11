@@ -59,6 +59,14 @@ if swapon --show | grep -q /swapfile; then ok "swap already on"; else
 fi
 
 say "2/7 Wine + invisible screen"
+# A480: a redeploy (KEEP_LOGIN=1) on a server where wine and MT5 already work skips the installs, so the
+# wine-staging build that runs MT5 is not upgraded under it.
+SKIP_INSTALL=0
+if [ "${KEEP_LOGIN:-0}" = "1" ] && [ "$DRY_RUN" != "1" ] && command -v wine >/dev/null 2>&1 && [ -f "${MT5_DIR}/terminal64.exe" ]; then
+  SKIP_INSTALL=1; ok "redeploy: wine and MT5 already installed, installs skipped"
+  systemctl stop kalpa-watchdog.timer kalpa-mt5 2>/dev/null || true; pkill -f terminal64.exe || true; sleep 3   # step 7 starts both again
+fi
+if [ "$SKIP_INSTALL" = "0" ]; then
 run apt-get update -qq
 run env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq xvfb x11vnc cabextract curl unzip ca-certificates
 if [ "$MODE" = "wine" ]; then
@@ -82,6 +90,7 @@ else
     run env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq "$deb"
   done
 fi
+fi   # SKIP_INSTALL
 if [ "$DRY_RUN" != "1" ]; then wine --version >/dev/null || fail "wine not working"; ok "$(wine --version)"; fi
 
 say "3/7 MetaTrader 5"
@@ -264,7 +273,8 @@ After=network-online.target
 [Service]
 Type=oneshot
 User=${MT5_USER}
-TimeoutStartSec=600
+# A480: GDELT often answers 429 (busy); the fetcher backs off up to about 10 minutes a call
+TimeoutStartSec=1500
 ExecStart=/usr/bin/python3 /usr/local/bin/kalpa-news-tone.py "${MT5_DIR}/MQL5/Files/kalpa_news_tone.csv"
 EOF
 cat > /etc/systemd/system/kalpa-news.timer <<'EOF'
@@ -278,6 +288,12 @@ WantedBy=timers.target
 EOF
 systemctl daemon-reload; systemctl enable --now kalpa-news.timer; systemctl start kalpa-news.service || true
 ok "news tone timer on (file: MQL5/Files/kalpa_news_tone.csv)"
+fi
+# A481: read-only ML check feed for the private "Is the ML brain working?" page (no login or account data leaves)
+FEED_SH="$(dirname "$0")/install_mlfeed.sh"
+[ -f "$FEED_SH" ] || FEED_SH="$(dirname "${SRC_DIR:-./x}")/cloud/install_mlfeed.sh"
+if [ -f "$FEED_SH" ]; then
+  if bash "$FEED_SH"; then ok "ML check feed on"; else echo "    ML check feed not installed (the bot is not affected)"; fi
 fi
 # A480: kill switch, status and Telegram alerts (token only in /etc/kalpa/telegram.env, root, mode 600)
 # the scripts sit next to this one, or in the kit zip's cloud/ folder

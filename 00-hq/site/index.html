@@ -203,7 +203,9 @@ html:not([lang=te]) .lang button[data-lang=te]{font-family:"Anek Latin",ui-sans-
 .ask button svg{width:20px;height:20px}
 .ask button:disabled{background:var(--muted);color:var(--panel);cursor:not-allowed;opacity:.75}
 .live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--live);margin-right:8px;vertical-align:middle;box-shadow:0 0 0 0 color-mix(in srgb,var(--live) 53%,transparent)}
-@media (prefers-reduced-motion:no-preference){.live-dot{animation:ping 2s infinite}@keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--live) 53%,transparent)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}}
+/* perf: the live ring grows with transform + opacity (runs on the graphics chip) instead of an animated box-shadow (repainted every frame) */
+.live-dot{position:relative}.live-dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--live);opacity:0}
+@media (prefers-reduced-motion:no-preference){.live-dot::after{animation:ping 2s ease-out infinite}@keyframes ping{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(3);opacity:0}}}
 .screen{height:600px}
 .demo-note{text-align:center;color:var(--muted);font-size:13px;margin-top:.75rem}
 .priv-link{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--accent)}
@@ -323,6 +325,10 @@ button.mate:hover{transform:translateY(-3px)}button.mate[aria-expanded=true]{bor
 .mate .say{font-size:13px;color:var(--fg);background:color-mix(in srgb,var(--accent) 10%,transparent);border-radius:10px;padding:.25rem .5rem;margin-top:.25rem}
 .mate .say[hidden]{display:none}
 .te .en-only{display:none}.en .te-only{display:none}
+/* perf (11 Dec 2026, "it lags when I open"): the browser skips styling and drawing any section that is off screen,
+   so the tree, robots and birds stop costing anything once you scroll past them (measured: fewer stutters than pausing
+   animations with a class, which restyled the whole tree each time). The chat demo is left out so its scroll keeps working. */
+main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:auto 900px}
 </style>
 </head>
 <body class="en">
@@ -520,6 +526,6 @@ button.mate:hover{transform:translateY(-3px)}button.mate[aria-expanded=true]{bor
 </footer>
 <div class="mbar"><a class="btn btn-gold" href="#demo" data-i="mb1">Chat with our AI</a><a class="btn btn-ghost" href="#founding" data-i="mb2">Free salon pilot</a></div>
 
-<script src="app.js?v=1fd63a42" defer></script>
+<script src="app.js?v=c973eaeb" defer></script>
 </body>
 </html>

@@ -1,0 +1,165 @@
+{
+ "exam": "ts-dsc-sgt",
+ "checked": "2026-12-11",
+ "review": {
+  "source": "11 notes written 11 Dec 2026 (A418), one per TS DSC SGT Part II 'Perspectives in Education' line 1-11 (Historical, Philosophical and Sociological Dimensions), from the DSC-2024 SGT syllabus already in the kit (the latest issued; no new TG DSC notification found 11 Dec 2026). Standard D.El.Ed / B.Ed textbook facts; checked today by search: Gijubhai's Bal Mandir 1920 and 'Moochhali Maa' (Wikipedia), Rishi Valley School 1926 (Wikipedia). Not re-checked: the British-era and post-1947 commission years, Schultz 1961, Becker 1964, KGBV 2004, BBBP 2015, RTE Sections 17, 21, 28. 11 Dec 2026 (later run): 5 more notes for Part II lines 12-16 (Child Development and Learning: child-study methods, principles, Piaget/Erikson/Chomsky/Kohlberg/Havighurst, individual differences, learning theories); standard D.El.Ed psychology facts, not re-checked by search: Piaget stage ages, Gardner 1983. Note 3 now says Sir John Adams (the British educationist, not the US president), after K363 flagged the name as unclear. 11 Dec 2026 (third run): 6 notes for Part II lines 17-22 (Professional Development of Teachers). Checked today: NCTE statutory 17 August 1995 under the NCTE Act 1993 (dsel.education.gov.in/ncte); NISHTHA launched 21 August 2019 (Ministry of Education NISHTHA PDF); NEP 2020 50 hours CPD a year (PIB 1655703); DIETs envisioned in NPE 1986 (MoE DIET concept note); RCI Act 1992 (India Code A1992-34). Not re-checked: NCERT 1961, Yash Pal / Kasturirangan as chairs, RTE Sections 23 and 24, ITEP minimum by 2030, Stephen Corey. 11 Dec 2026 (fourth run): 9 notes for Part II lines 23-31 (Educational concerns in Contemporary India), which completes Part II. Search hits today on official pages (not opened in full): UN A/RES/69/131 (International Day of Yoga, 11 December 2014), DIKSHA about page, President of India SWAYAM launch release, Vikaspedia RPwD Act 2016. Not re-checked: Tbilisi 1977, Brundtland 1987, M.C. Mehta 1991, NCERT population project 1980, Census 2011 figures, Salamanca 1994, WHO 10 life skills, PWD Act 1995 (7), Article numbers, PM eVIDYA 2020; K368's facts matched but were thin.",
+  "open": "Part II lines 1-11 done 11 Dec 2026; lines 12-16 done 11 Dec 2026 (later run); lines 17-22 done 11 Dec 2026 (third run); lines 23-31 done 11 Dec 2026 (fourth run), so Part II is complete; Parts III-VIII next; a B.Ed lecturer's read before the kit is ticked."
+ },
+ "notes": [
+  {
+   "topic": "Historical Development of Education in India: Development of Education from Pre-Vedic to Pre-Independent Period",
+   "en": "Order: Vedic gurukula (guru-shishya, oral) → Buddhist viharas (Takshashila, Nalanda, open to all castes) → medieval maktabs and madrasas → British: Charter Act 1813 (₹1 lakh a year), Macaulay's Minute 1835 (English medium), Wood's Despatch 1854 (universities of Calcutta, Bombay, Madras in 1857), Hunter Commission 1882, Wardha basic education 1937, Sargent Plan 1944.",
+   "te": "వరుస: వేద గురుకులం (గురు-శిష్య, మౌఖిక) → బౌద్ధ విహారాలు (తక్షశిల, నలంద, అన్ని కులాలకు) → మక్తబ్‌లు, మదర్సాలు → బ్రిటిష్: చార్టర్ చట్టం 1813 (ఏటా ₹1 లక్ష), మెకాలే మినిట్ 1835 (ఇంగ్లీష్), వుడ్స్ డిస్పాచ్ 1854 (1857లో కలకత్తా, బొంబాయి, మద్రాస్ విశ్వవిద్యాలయాలు), హంటర్ కమిషన్ 1882, వార్ధా ప్రాథమిక విద్య 1937, సార్జెంట్ ప్రణాళిక 1944."
+  },
+  {
+   "topic": "Historical Development of Education in India: Recommendations of various Educational Committees, Education Commissions, Educational Policies during pre & post independent period and their implications",
+   "en": "After 1947: Radhakrishnan (University) Commission 1948-49 → Mudaliar (Secondary) 1952-53 → Kothari Commission 1964-66 (10+2+3, common school, 'The destiny of India is now being shaped in her classrooms') → NPE 1968 → NPE 1986 (Operation Blackboard, Navodaya) + POA 1992 → Yash Pal 'Learning without Burden' 1993 → NEP 2020 (5+3+3+4, mother tongue at least till Class 5).",
+   "te": "1947 తర్వాత: రాధాకృష్ణన్ (విశ్వవిద్యాలయ) కమిషన్ 1948-49 → ముదలియార్ (మాధ్యమిక) 1952-53 → కొఠారి కమిషన్ 1964-66 (10+2+3, ఉమ్మడి పాఠశాల, 'భారత భవిష్యత్తు తరగతి గదుల్లో రూపొందుతోంది') → NPE 1968 → NPE 1986 (ఆపరేషన్ బ్లాక్‌బోర్డ్, నవోదయ) + POA 1992 → యశ్‌పాల్ 'భారం లేని అభ్యాసం' 1993 → NEP 2020 (5+3+3+4, కనీసం 5వ తరగతి వరకు మాతృభాష)."
+  },
+  {
+   "topic": "Philosophical Dimensions of Education: Aims, Objectives, Functions; Processes of Education - Unipolar, Bipolar and Tripolar; Types of Education – Formal, Informal and Non-formal Education and their significance",
+   "en": "Process of education: unipolar = the teacher alone moulds the child; bipolar = teacher + pupil (Sir John Adams); tripolar = teacher + pupil + society or curriculum (John Dewey). Types: formal = school, fixed syllabus, certificate; informal = home, peers, media, no plan; non-formal = planned but flexible (open school, NIOS, adult literacy). Functions: preserve, pass on and improve culture.",
+   "te": "విద్యా ప్రక్రియ: ఏకధ్రువ = ఉపాధ్యాయుడు ఒక్కరే (పాత భావన); ద్విధ్రువ = ఉపాధ్యాయుడు + విద్యార్థి (సర్ జాన్ ఆడమ్స్); త్రిధ్రువ = ఉపాధ్యాయుడు + విద్యార్థి + సమాజం/పాఠ్యప్రణాళిక (జాన్ డ్యూయీ). రకాలు: లాంఛనిక = పాఠశాల, నిర్ణీత సిలబస్, సర్టిఫికెట్; అలాంఛనిక = ఇల్లు, స్నేహితులు, మీడియా; నియత-రహిత = ప్రణాళిక ఉన్నా సరళం (ఓపెన్ స్కూల్, NIOS, వయోజన విద్య). విధులు: సంస్కృతిని కాపాడటం, అందించడం, మెరుగుపరచడం."
+  },
+  {
+   "topic": "Philosophical Dimensions of Education: Educational thinkers and their contributions – Swami Vivekananda, Mahathma Gandhi, B.R. Ambedkar, Jiddu Krishnamurthy, Gijubhai Badheka, Rousseau, Froebel, Dewey and Montessori",
+   "en": "Vivekananda: 'Education is the manifestation of the perfection already in man'. Gandhi: Nai Talim, learning through a craft (Wardha 1937). Ambedkar: 'Educate, Agitate, Organise'. J. Krishnamurti: Rishi Valley School (1926). Gijubhai: Bal Mandir (1920), 'Moochhali Maa'. Rousseau: Emile, negative education. Froebel: kindergarten. Dewey: learning by doing. Montessori: Casa dei Bambini (1907).",
+   "te": "వివేకానంద: 'మనిషిలో ఇప్పటికే ఉన్న పరిపూర్ణత వ్యక్తీకరణే విద్య'. గాంధీ: నయీ తాలీమ్, చేతిపని ద్వారా అభ్యాసం (వార్ధా 1937). అంబేద్కర్: 'బోధించు, పోరాడు, సమీకరించు'. జె. కృష్ణమూర్తి: రిషి వ్యాలీ స్కూల్ (1926). గిజుభాయ్: బాల మందిర్ (1920), 'మీసాల అమ్మ'. రూసో: ఎమిలీ, నిషేధాత్మక విద్య. ఫ్రోబెల్: కిండర్‌గార్టెన్. డ్యూయీ: చేస్తూ నేర్చుకోవడం. మాంటిస్సోరి: కాసా దే బాంబిని (1907)."
+  },
+  {
+   "topic": "Philosophical Dimensions of Education: Professional code of conduct for teachers, Professional Ethics – commitment to profession, learner and society",
+   "en": "Ethics = duties a teacher takes on freely. To the learner: fairness to every child, no favourites, care for safety, keep the child's matters private, no physical punishment or mental harassment (RTE Section 17) and no private tuition (RTE Section 28). To society: respect parents and community, be a role model. To the profession: keep learning, be punctual, never misuse the position.",
+   "te": "నైతికత = ఉపాధ్యాయుడు స్వచ్ఛందంగా తీసుకునే బాధ్యతలు. విద్యార్థి పట్ల: ప్రతి బిడ్డకు న్యాయం, పక్షపాతం లేదు, భద్రత, బిడ్డ విషయాలు గోప్యం, శారీరక శిక్ష, మానసిక వేధింపు లేదు (RTE సెక్షన్ 17), ప్రైవేట్ ట్యూషన్ లేదు (RTE సెక్షన్ 28). సమాజం పట్ల: తల్లిదండ్రులను గౌరవించడం, ఆదర్శంగా ఉండటం. వృత్తి పట్ల: నిరంతరం నేర్చుకోవడం, సమయపాలన, పదవి దుర్వినియోగం చేయకపోవడం."
+  },
+  {
+   "topic": "Philosophical Dimensions of Education: Critical Understanding of the difference between knowledge and skill, knowledge and information, teaching and training, reason and belief",
+   "en": "Knowledge = knowing that and why (can explain); skill = knowing how, shown in doing, grows with practice. Information = raw facts; knowledge = information understood and linked. Teaching = wide, aims at understanding and thinking; training = narrow, a fixed skill by drill. Reason = belief tested by evidence and logic; belief = accepted without proof. Exam tip: 'drill' points to training.",
+   "te": "జ్ఞానం = ఏమిటి, ఎందుకు అని తెలియడం (వివరించగలగడం); నైపుణ్యం = ఎలా చేయాలో తెలియడం, అభ్యాసంతో పెరుగుతుంది. సమాచారం = ముడి వాస్తవాలు; జ్ఞానం = అర్థం చేసుకుని కలిపిన సమాచారం. బోధన = విస్తృతం, అవగాహన, ఆలోచన లక్ష్యం; శిక్షణ = పరిమితం, పదే పదే చేయించి ఒక నైపుణ్యం. హేతువు = ఆధారాలతో పరీక్షించిన నమ్మకం; విశ్వాసం = రుజువు లేకుండా అంగీకరించినది. 'డ్రిల్' అంటే శిక్షణ."
+  },
+  {
+   "topic": "Sociological Dimensions of Education: Social agencies of Education – Home, Peer group, School, Community",
+   "en": "Home = first school, informal, gives values and language; peer group = equals, shapes attitudes and self-image; school = formal, planned, certified; community = festivals, libraries, panchayat, media. Active agencies work both ways (home, school); passive ones one way (radio, TV, press). The teacher links them through parent-teacher meetings and the School Management Committee (RTE Section 21).",
+   "te": "ఇల్లు = మొదటి పాఠశాల, అలాంఛనిక, విలువలు, భాష; సహచర బృందం = సమానులు, వైఖరి, స్వీయ భావన; పాఠశాల = లాంఛనిక, ప్రణాళికాబద్ధం; సమాజం = పండుగలు, గ్రంథాలయాలు, పంచాయతీ, మీడియా. క్రియాశీల సంస్థలు రెండు వైపులా (ఇల్లు, పాఠశాల); నిష్క్రియ సంస్థలు ఒకే వైపు (రేడియో, టీవీ, పత్రికలు). తల్లిదండ్రుల-ఉపాధ్యాయ సమావేశాలు, పాఠశాల యాజమాన్య కమిటీ (RTE సెక్షన్ 21) ద్వారా ఉపాధ్యాయుడు వీటిని కలుపుతాడు."
+  },
+  {
+   "topic": "Sociological Dimensions of Education: Democracy and Education - Equity, Equality of Educational Opportunities in diversified society, Role of Education in promoting democracy",
+   "en": "Equality = the same for everyone; equity = more for those who need it to reach the same goal (ramps, free textbooks, scholarships). Constitution: Article 21A (free education from 6 to 14 years, 86th Amendment 2002), Article 46 (weaker sections), Article 15(4) (special provisions). Democracy in school: student councils, discussion, every voice respected, the same rules for all.",
+   "te": "సమానత్వం = అందరికీ ఒకటే; సమన్యాయం = అదే లక్ష్యం చేరడానికి అవసరమైన వారికి ఎక్కువ (ర్యాంపులు, ఉచిత పుస్తకాలు, ఉపకార వేతనాలు). రాజ్యాంగం: అధికరణం 21A (6 నుండి 14 ఏళ్ల వరకు ఉచిత విద్య, 86వ సవరణ 2002), అధికరణం 46 (బలహీన వర్గాలు), అధికరణం 15(4) (ప్రత్యేక నిబంధనలు). పాఠశాలలో ప్రజాస్వామ్యం: విద్యార్థి మండలి, చర్చ, ప్రతి గొంతుకు గౌరవం, అందరికీ ఒకే నియమాలు."
+  },
+  {
+   "topic": "Sociological Dimensions of Education: Economics of Education – Education as Human Capital, Education and Human Resource Development",
+   "en": "Human capital: money spent on schooling is an investment that raises skills, output and earnings (Theodore Schultz 1961, Gary Becker 1964). Returns are private (higher income) and social (better health, smaller families, stronger democracy). HRD = building people's knowledge, skills and health. India's Ministry of HRD was formed in 1985 and renamed the Ministry of Education in 2020.",
+   "te": "మానవ మూలధనం: విద్యపై ఖర్చు ఒక పెట్టుబడి, నైపుణ్యం, ఉత్పత్తి, ఆదాయం పెంచుతుంది (థియోడర్ షుల్ట్జ్ 1961, గ్యారీ బెకర్ 1964). లాభాలు వ్యక్తిగతం (ఎక్కువ ఆదాయం), సామాజికం (మంచి ఆరోగ్యం, చిన్న కుటుంబాలు, బలమైన ప్రజాస్వామ్యం). మానవ వనరుల అభివృద్ధి = జ్ఞానం, నైపుణ్యం, ఆరోగ్యం పెంచడం. భారత మానవ వనరుల మంత్రిత్వ శాఖ 1985లో ఏర్పడి, 2020లో విద్యా మంత్రిత్వ శాఖగా మారింది."
+  },
+  {
+   "topic": "Sociological Dimensions of Education: Gender: Social construction of gender, gender discrimination, Equity and Empowerment of Women, working towards gender equality in the classroom - the role of teacher",
+   "en": "Sex = biological; gender = roles society builds ('girls cook, boys play cricket'), so gender can change. Bias shows in the sex ratio, girls' dropout, the hidden curriculum and textbook pictures. Schemes: Kasturba Gandhi Balika Vidyalayas (2004, residential schools for girls), Beti Bachao Beti Padhao (2015). Teacher: mixed groups, equal turns and duties for all, stories of women achievers.",
+   "te": "లింగం (sex) = జీవసంబంధం; జెండర్ = సమాజం నిర్మించిన పాత్రలు ('అమ్మాయిలు వంట, అబ్బాయిలు క్రికెట్'), అందుకే మారగలదు. వివక్ష లింగ నిష్పత్తి, బాలికల బడి మానేయడం, దాగిన పాఠ్యప్రణాళిక, పాఠ్యపుస్తక చిత్రాల్లో కనిపిస్తుంది. పథకాలు: కస్తూర్బా గాంధీ బాలికా విద్యాలయాలు (2004, బాలికల వసతి పాఠశాలలు), బేటీ బచావో బేటీ పఢావో (2015). ఉపాధ్యాయుడు: కలిపిన బృందాలు, అందరికీ సమాన అవకాశాలు, పనులు, మహిళా విజేతల కథలు."
+  },
+  {
+   "topic": "Sociological Dimensions of Education: Community Development – Education as an instrument for Social Change and Transformation of Society",
+   "en": "Education is both conservative (keeps culture) and progressive (changes society). As a tool of social change it spreads awareness, mobility and participation: literacy drives, adult education, health and sanitation campaigns run through schools. School as a community centre: shramadan, Swachh Bharat (2014) drives, open days. Exam key: education is both a cause and an effect of social change.",
+   "te": "విద్య సంరక్షణాత్మకం (సంస్కృతిని కాపాడుతుంది), ప్రగతిశీలం (సమాజాన్ని మారుస్తుంది) రెండూ. సామాజిక మార్పు సాధనంగా అవగాహన, చలనశీలత, భాగస్వామ్యం పెంచుతుంది: అక్షరాస్యత ఉద్యమాలు, వయోజన విద్య, పాఠశాలల ద్వారా ఆరోగ్య, పారిశుద్ధ్య ప్రచారాలు. సమాజ కేంద్రంగా పాఠశాల: శ్రమదానం, స్వచ్ఛ భారత్ (2014), తల్లిదండ్రుల కోసం బహిరంగ దినాలు. విద్య సామాజిక మార్పుకు కారణం, ఫలితం రెండూ."
+  },
+  {
+   "topic": "Child – Development and Learning: Methods of Child Study – Observation, Introspection, Experimental Method and Case Study",
+   "en": "Observation = watch the child in natural settings (play, class); best for young children. Introspection = the person looks into own mind and reports (Wundt); weak for children, who cannot report well. Experimental = control and experimental groups, change one factor; most scientific. Case study = one child studied in depth (home, health, school records) to find the cause of a problem.",
+   "te": "పరిశీలన = సహజ పరిస్థితుల్లో (ఆట, తరగతి) పిల్లవాడిని గమనించడం; చిన్న పిల్లలకు ఉత్తమం. అంతఃపరిశీలన = తన మనసును తానే పరిశీలించి చెప్పడం (వుండ్ట్); పిల్లలకు అనువు కాదు. ప్రయోగ పద్ధతి = నియంత్రిత, ప్రయోగ సమూహాలు, ఒక కారకాన్ని మార్చడం; అత్యంత శాస్త్రీయం. వ్యక్తి అధ్యయనం = ఒక పిల్లవాడిని లోతుగా (ఇల్లు, ఆరోగ్యం, పాఠశాల రికార్డులు) అధ్యయనం చేసి సమస్య కారణం కనుగొనడం."
+  },
+  {
+   "topic": "Child – Development and Learning: Principles of Development and their Educational implications",
+   "en": "Development is continuous, follows a fixed order, goes general to specific, head to toe (cephalocaudal) and centre to outward (proximodistal), is the product of heredity and environment, is integrated and predictable, and every child grows at an individual rate. Implication: teach to the child's readiness, use whole-to-part, and never compare one child with another.",
+   "te": "వికాసం నిరంతరం, నిర్ణీత క్రమంలో జరుగుతుంది; సాధారణం నుంచి ప్రత్యేకానికి, తల నుంచి కాలికి (శిరోపాదాభిముఖ), మధ్య నుంచి బయటికి (సమీప-దూరాభిముఖ); అనువంశికత, పరిసరాల ఫలితం; సమగ్రం, ఊహించదగినది; ప్రతి పిల్లవాడి వేగం వేరు. బోధనలో: సంసిద్ధతను బట్టి బోధించడం, పూర్ణం నుంచి భాగానికి, ఒకరిని మరొకరితో పోల్చకపోవడం."
+  },
+  {
+   "topic": "Child – Development and Learning: Stages and Dimensions of Development – Growth and development across various stages from pre-natal to adolescence – Physical, Cognitive, Language, Emotional, Social and Moral (Contribution of Piaget, Erikson, Chomsky and Kohlberg), Developmental tasks and their implications, Child Rearing Practices and development",
+   "en": "Piaget: sensorimotor 0-2, pre-operational 2-7, concrete operational 7-11, formal operational 11+. Erikson: 8 psychosocial stages; school age = industry vs inferiority, adolescence = identity vs role confusion. Chomsky: Language Acquisition Device (LAD), inborn. Kohlberg: 3 levels, 6 stages of moral reasoning (Heinz dilemma). Havighurst: developmental tasks.",
+   "te": "పియాజే: ఇంద్రియ చాలక 0-2, పూర్వ ప్రచాలక 2-7, మూర్త ప్రచాలక 7-11, అమూర్త ప్రచాలక 11+. ఎరిక్సన్: 8 మనో-సామాజిక దశలు; పాఠశాల వయస్సు = శ్రమశీలత vs న్యూనత, కౌమారం = గుర్తింపు vs పాత్ర సందిగ్ధత. చోమ్‌స్కీ: భాషా సముపార్జన సాధనం (LAD), పుట్టుకతో వస్తుంది. కోల్‌బర్గ్: నైతిక వివేచనలో 3 స్థాయిలు, 6 దశలు (హైంజ్ సందిగ్ధత). హేవిగ్‌హర్స్ట్: వికాస కృత్యాలు."
+  },
+  {
+   "topic": "Child – Development and Learning: Understanding Learner – Individual differences (Intra & Inter) – aptitude, interest, intelligence, thinking (divergent and convergent), attitude, personality",
+   "en": "Inter = differences between children; intra = differences within one child (good at maths, weak at language). IQ = mental age / chronological age x 100 (Stern, Terman). Gardner: multiple intelligences (1983). Guilford: convergent thinking = one right answer, divergent = many new answers (creativity). Aptitude = potential to learn; attitude = feeling for or against.",
+   "te": "అంతర్ వ్యక్తిగత = పిల్లల మధ్య భేదాలు; అంతః వ్యక్తిగత = ఒకే పిల్లవాడిలో భేదాలు (గణితంలో మంచి, భాషలో బలహీనం). IQ = మానసిక వయస్సు / కాలానుక్రమ వయస్సు x 100 (స్టెర్న్, టెర్మన్). గార్డనర్: బహుళ ప్రజ్ఞలు (1983). గిల్‌ఫోర్డ్: అభిసారి ఆలోచన = ఒకే సరైన సమాధానం, అపసారి = ఎన్నో కొత్త సమాధానాలు (సృజనాత్మకత). సహజ సామర్థ్యం = నేర్చుకునే శక్తి; వైఖరి = అనుకూల/ప్రతికూల భావం."
+  },
+  {
+   "topic": "Child – Development and Learning: Understanding Learning – Concept, Factors effecting Learning – Personal, Environmental and Material; Role of Motivation in Learning; Memory and Forgetting; Learning Theories – Behavioristic (Trial & Error, Classical and Operant Conditioning), Insight, Social and Constructivist (Vygotsky)",
+   "en": "Thorndike: trial and error (cat, puzzle box), laws of readiness, exercise, effect. Pavlov: classical conditioning (dog, bell). Skinner: operant conditioning, reinforcement (rat, Skinner box). Kohler: insight (chimpanzee Sultan). Bandura: social learning by imitation (Bobo doll). Vygotsky: zone of proximal development, scaffolding. Ebbinghaus: forgetting curve.",
+   "te": "థార్న్‌డైక్: యత్న-దోష (పిల్లి, పజిల్ బాక్స్), సంసిద్ధత, అభ్యాస, ఫలిత నియమాలు. పావ్‌లోవ్: శాస్త్రీయ నిబంధనం (కుక్క, గంట). స్కిన్నర్: కార్యసాధక నిబంధనం, పునర్బలనం (ఎలుక, స్కిన్నర్ బాక్స్). కోహ్లర్: అంతర్దృష్టి (చింపాంజీ సుల్తాన్). బండూరా: అనుకరణ ద్వారా సామాజిక అభ్యసనం (బోబో బొమ్మ). వైగోట్‌స్కీ: సమీప వికాస మండలం, ఆధారం (స్కాఫోల్డింగ్). ఎబ్బింగ్‌హాస్: విస్మృతి వక్రరేఖ."
+  },
+  {
+   "topic": "Professional Development of Teachers: Teaching as a Profession",
+   "en": "Profession = special knowledge, long training, code of ethics, autonomy, service motive and a professional body. Teaching fits: NCTE sets norms, TET checks fitness to teach (RTE Section 23), and the teacher keeps learning for life. Marks of a good teacher: subject mastery, empathy, fairness, reflection.",
+   "te": "వృత్తి లక్షణాలు = ప్రత్యేక జ్ఞానం, దీర్ఘ శిక్షణ, నైతిక నియమావళి, స్వయంప్రతిపత్తి, సేవాభావం, వృత్తి సంస్థ. బోధన వీటికి సరిపోతుంది: NCTE ప్రమాణాలు నిర్ణయిస్తుంది, TET బోధనార్హతను పరీక్షిస్తుంది (RTE సెక్షన్ 23), ఉపాధ్యాయుడు జీవితాంతం నేర్చుకుంటాడు. మంచి ఉపాధ్యాయుని లక్షణాలు: విషయ ప్రావీణ్యం, సహానుభూతి, నిష్పక్షపాతం, ఆత్మపరిశీలన."
+  },
+  {
+   "topic": "Professional Development of Teachers: Phases of Professional Development – Pre-service and In-service",
+   "en": "Pre-service = before joining: D.El.Ed (primary), B.Ed (secondary); NEP 2020: 4-year integrated B.Ed (ITEP) becomes the minimum by 2030. In-service = while working: induction, refreshers, workshops, NISHTHA (from 21 August 2019). NEP 2020: every teacher at least 50 hours of CPD a year.",
+   "te": "సేవాపూర్వ శిక్షణ = ఉద్యోగంలో చేరకముందు: D.El.Ed (ప్రాథమిక), B.Ed (మాధ్యమిక); NEP 2020: 4 సంవత్సరాల సమీకృత B.Ed (ITEP) 2030 నాటికి కనీస అర్హత. సేవాంతర్గత శిక్షణ = ఉద్యోగంలో ఉండగా: ప్రవేశ శిక్షణ, పునశ్చరణ, కార్యశాలలు, NISHTHA (21 ఆగస్టు 2019 నుంచి). NEP 2020: ప్రతి ఉపాధ్యాయుడు ఏటా కనీసం 50 గంటల CPD."
+  },
+  {
+   "topic": "Professional Development of Teachers: Approaches to Professional Development – Conventional (face to face), Distance, Online, School based, Action Research, Professional Learning Communities, Self - Initiated Learning, Continuous Professional Development (CPD)",
+   "en": "Conventional = face-to-face workshops, cascade model (State, district, mandal, school). Distance = print, radio, TV (IGNOU). Online = DIKSHA, NISHTHA online, SWAYAM courses. School-based = peer observation, mentoring. Action research (Stephen Corey) = the teacher studies one class problem and tests a fix. PLC = teachers learn in groups. Self-initiated learning and CPD = lifelong.",
+   "te": "సాంప్రదాయ = ముఖాముఖి కార్యశాలలు, క్యాస్కేడ్ నమూనా (రాష్ట్రం, జిల్లా, మండలం, పాఠశాల). దూర = ముద్రణ, రేడియో, TV (IGNOU). ఆన్‌లైన్ = DIKSHA, NISHTHA ఆన్‌లైన్, SWAYAM కోర్సులు. పాఠశాల ఆధారిత = సహచర పరిశీలన, మార్గదర్శనం. కార్యాత్మక పరిశోధన (స్టీఫెన్ కోరే) = తరగతి సమస్యను అధ్యయనం చేసి పరిష్కారం ప్రయత్నించడం. PLC = బృందంగా నేర్చుకోవడం. స్వయం ప్రేరిత అభ్యసనం, CPD = జీవితాంతం."
+  },
+  {
+   "topic": "Professional Development of Teachers: NCF-2005, NCFTE-2009, NCFSE-2023",
+   "en": "NCF-2005 (NCERT, chair Prof. Yash Pal): link knowledge to life outside school, end rote learning, go beyond textbooks, flexible exams, child constructs knowledge. NCFTE-2009 (NCTE): teacher as a reflective practitioner, longer internship. NCF-SE 2023 (NCERT, chair K. Kasturirangan): follows NEP 2020, 5+3+3+4 stages, competency-based learning.",
+   "te": "NCF-2005 (NCERT, అధ్యక్షుడు ప్రొ. యశ్‌పాల్): జ్ఞానాన్ని బడి బయటి జీవితంతో జోడించడం, బట్టీ విధానం వద్దు, పాఠ్యపుస్తకం దాటి నేర్పడం, సరళ పరీక్షలు, పిల్లవాడే జ్ఞానాన్ని నిర్మిస్తాడు. NCFTE-2009 (NCTE): ఉపాధ్యాయుడు ఆత్మపరిశీలన చేసే అభ్యాసకుడు, ఎక్కువ ఇంటర్న్‌షిప్. NCF-SE 2023 (NCERT, అధ్యక్షుడు కె. కస్తూరిరంగన్): NEP 2020 ప్రకారం 5+3+3+4 దశలు, సామర్థ్య ఆధారిత అభ్యసనం."
+  },
+  {
+   "topic": "Professional Development of Teachers: Teacher Autonomy & Accountability",
+   "en": "Autonomy = freedom to choose methods, materials, pace and assessment within the curriculum (NCF-2005, NEP 2020 support it). Accountability = answering for children's learning to pupils, parents, the SMC and the system: RTE Section 24 duties (be regular and punctual, finish the curriculum in time, assess each child, meet parents), CCE records, NPST standards.",
+   "te": "స్వయంప్రతిపత్తి = పాఠ్యప్రణాళిక పరిధిలో పద్ధతులు, సామగ్రి, వేగం, మూల్యాంకనం ఎంచుకునే స్వేచ్ఛ (NCF-2005, NEP 2020 సమర్థిస్తాయి). జవాబుదారీతనం = పిల్లల అభ్యసనానికి విద్యార్థులు, తల్లిదండ్రులు, SMC, వ్యవస్థకు బాధ్యత: RTE సెక్షన్ 24 విధులు (క్రమబద్ధత, సమయపాలన, సకాలంలో పాఠ్యాంశం పూర్తి, ప్రతి పిల్లవాని మూల్యాంకనం, తల్లిదండ్రులతో సమావేశాలు), CCE రికార్డులు, NPST ప్రమాణాలు."
+  },
+  {
+   "topic": "Professional Development of Teachers: Institutions relating to Teachers and Teacher Education - NCERT, NCTE, RCI, SCERT, IASE, CTE, DIET",
+   "en": "NCERT (1961): curriculum, textbooks, NCF. NCTE (statutory 17 August 1995, NCTE Act 1993): norms and recognition of teacher-education courses, TET rules. RCI (RCI Act 1992): trains and registers special educators. SCERT: state textbooks and teacher training. IASE, CTE: secondary teacher education. DIET (NPE 1986): one per district, D.El.Ed and in-service for primary teachers.",
+   "te": "NCERT (1961): పాఠ్యప్రణాళిక, పాఠ్యపుస్తకాలు, NCF. NCTE (చట్టబద్ధ సంస్థ 17 ఆగస్టు 1995, NCTE చట్టం 1993): ఉపాధ్యాయ విద్యా కోర్సుల ప్రమాణాలు, గుర్తింపు, TET నియమాలు. RCI (RCI చట్టం 1992): ప్రత్యేక విద్యా ఉపాధ్యాయుల శిక్షణ, నమోదు. SCERT: రాష్ట్ర పాఠ్యపుస్తకాలు, ఉపాధ్యాయ శిక్షణ. IASE, CTE: మాధ్యమిక ఉపాధ్యాయ విద్య. DIET (NPE 1986): జిల్లాకు ఒకటి, ప్రాథమిక ఉపాధ్యాయులకు D.El.Ed, సేవాంతర్గత శిక్షణ."
+  },
+  {
+   "topic": "Educational concerns in Contemporary India: Environmental Education – Meaning, Scope, Concept of Sustainable Development, Role of Teacher, School and NGOs in development and protection of environment",
+   "en": "Environmental education (Tbilisi 1977): awareness, knowledge, attitude, skills, participation. Sustainable development (Brundtland Report 1987): meet today's needs without harming future generations. Supreme Court (M.C. Mehta, 1991) made it compulsory. Teacher: projects, eco-clubs, field trips; school: green campus; NGOs: awareness drives, tree planting.",
+   "te": "పర్యావరణ విద్య (Tbilisi 1977): అవగాహన, జ్ఞానం, వైఖరి, నైపుణ్యాలు, భాగస్వామ్యం. సుస్థిర అభివృద్ధి (Brundtland నివేదిక 1987): భావి తరాలకు హాని లేకుండా నేటి అవసరాలు తీర్చడం. సుప్రీంకోర్టు (M.C. Mehta, 1991) తప్పనిసరి చేసింది. ఉపాధ్యాయుడు: ప్రాజెక్టులు, ఎకో క్లబ్‌లు, క్షేత్ర పర్యటనలు; పాఠశాల: హరిత ప్రాంగణం; NGOలు: అవగాహన కార్యక్రమాలు, మొక్కలు నాటడం."
+  },
+  {
+   "topic": "Educational concerns in Contemporary India: Population Education – Significance, Population Situation, Consequences of population growth, Approaches and Themes of Population Education, Family Life Education",
+   "en": "Population education (NCERT project from 1980) helps learners take rational decisions on family size. Census 2011: 121 crore people, density 382 per sq km, sex ratio 943. Consequences: pressure on food, jobs, housing, schools, environment. Approach: integrated into existing subjects. Family life education: small family, right age at marriage, health, gender equality.",
+   "te": "జనాభా విద్య (NCERT ప్రాజెక్టు 1980 నుండి): కుటుంబ పరిమాణంపై హేతుబద్ధ నిర్ణయాలు. జనగణన 2011: 121 కోట్ల జనాభా, సాంద్రత చ.కి.మీ.కు 382, లింగ నిష్పత్తి 943. పర్యవసానాలు: ఆహారం, ఉద్యోగాలు, ఇళ్లు, పాఠశాలలు, పర్యావరణంపై ఒత్తిడి. విధానం: ఉన్న సబ్జెక్టులలో సమీకృతం. కుటుంబ జీవన విద్య: చిన్న కుటుంబం, సరైన వివాహ వయస్సు, ఆరోగ్యం, లింగ సమానత్వం."
+  },
+  {
+   "topic": "Educational concerns in Contemporary India: Adolescence Education – Significance, Challenges, Coping Skills and Life Skills",
+   "en": "Adolescence (WHO: 10-19 years): body changes, emotions, search for identity (Erikson). Challenges: peer pressure, stress, exams, substance abuse, body image. Coping: talk to trusted adults, plan time, relax, say no. WHO's 10 core life skills: self-awareness, empathy, critical and creative thinking, decision making, problem solving, communication, relationships, coping with stress and emotions.",
+   "te": "కౌమారం (WHO: 10-19 ఏళ్లు): శారీరక మార్పులు, భావోద్వేగాలు, గుర్తింపు అన్వేషణ (Erikson). సవాళ్లు: తోటివారి ఒత్తిడి, ఒత్తిడి, పరీక్షలు, మత్తు పదార్థాలు, శరీర రూపం. ఎదుర్కోవడం: నమ్మకమైన పెద్దలతో మాట్లాడటం, సమయ ప్రణాళిక, విశ్రాంతి, 'కాదు' అనడం. WHO 10 ముఖ్య జీవన నైపుణ్యాలు: స్వీయ అవగాహన, సహానుభూతి, విమర్శనాత్మక, సృజనాత్మక ఆలోచన, నిర్ణయం, సమస్యా పరిష్కారం, సంభాషణ, సంబంధాలు, ఒత్తిడి, భావోద్వేగాల నిర్వహణ."
+  },
+  {
+   "topic": "Educational concerns in Contemporary India: Inclusive Education – Concept, addressing diversified needs, Importance of Early Identification, Methods & Strategies of Classroom Management, Creation of awareness among Students, Parents and Society, Role of Education in creating positive attitude towards diversity",
+   "en": "Inclusive education: every child, with or without disability, learns in the same class (Salamanca Statement, UNESCO 1994). RPwD Act 2016 lists 21 disabilities (PWD Act 1995 had 7). Early identification (screening) allows early help. Strategies: peer tutoring, cooperative learning, multi-level teaching, resource room, IEP. Awareness among students, parents, society builds respect for diversity.",
+   "te": "సమ్మిళిత విద్య: వైకల్యం ఉన్నా లేకపోయినా ప్రతి బిడ్డ ఒకే తరగతిలో నేర్చుకోవడం (Salamanca ప్రకటన, UNESCO 1994). RPwD చట్టం 2016: 21 వైకల్యాలు (PWD చట్టం 1995లో 7). ముందస్తు గుర్తింపు (స్క్రీనింగ్) వల్ల ముందుగానే సహాయం. వ్యూహాలు: తోటివారి బోధన, సహకార అభ్యసనం, బహుళ స్థాయి బోధన, రిసోర్స్ రూమ్, IEP. విద్యార్థులు, తల్లిదండ్రులు, సమాజంలో అవగాహన వైవిధ్యం పట్ల గౌరవం పెంచుతుంది."
+  },
+  {
+   "topic": "Educational concerns in Contemporary India: Education in the context of LPG (Liberalization, Privatization, Globalization) – Privatization of Education – Issues of Equal opportunities, Urbanization and Migration",
+   "en": "LPG = New Economic Policy, 1991. Education became a service and a market: more private schools, colleges, coaching. Issues: high fees, rich-poor and rural-urban gaps, so unequal opportunity. Remedy: RTE Section 12(1)(c), 25% seats for weaker sections in private unaided schools; scholarships. Urbanization and migration: crowded city schools, migrant children drop out; seasonal hostels help.",
+   "te": "LPG = నూతన ఆర్థిక విధానం, 1991. విద్య సేవగా, మార్కెట్‌గా మారింది: ప్రైవేట్ పాఠశాలలు, కళాశాలలు, కోచింగ్ పెరిగాయి. సమస్యలు: అధిక ఫీజులు, ధనిక-పేద, గ్రామ-పట్టణ అంతరాలు, అసమాన అవకాశాలు. పరిష్కారం: RTE సెక్షన్ 12(1)(c), ప్రైవేట్ అన్‌ఎయిడెడ్ పాఠశాలల్లో బలహీన వర్గాలకు 25% సీట్లు; ఉపకార వేతనాలు. పట్టణీకరణ, వలస: రద్దీ పాఠశాలలు, వలస పిల్లల బడి మానివేత; సీజనల్ హాస్టళ్లు సహాయపడతాయి."
+  },
+  {
+   "topic": "Educational concerns in Contemporary India: Value Education – Importance of Value Education in Primary and Secondary Stages of Education, role of school and teacher in developing appropriate values among children and creation of an egalitarian society",
+   "en": "Values: truth, non-violence, honesty, respect, cooperation, empathy. Primary stage: stories, play, routines, teacher's example; secondary stage: discussion, value clarification, community service. Kothari Commission (1964-66) urged moral and spiritual values; NCF-2005 stresses peace education. School and teacher treat every child fairly, building an egalitarian, fair society.",
+   "te": "విలువలు: సత్యం, అహింస, నిజాయితీ, గౌరవం, సహకారం, సహానుభూతి. ప్రాథమిక దశ: కథలు, ఆటలు, దినచర్య, ఉపాధ్యాయుని ఆదర్శం; మాధ్యమిక దశ: చర్చ, విలువల స్పష్టీకరణ, సమాజ సేవ. కొఠారి కమిషన్ (1964-66) నైతిక, ఆధ్యాత్మిక విలువలను సూచించింది; NCF-2005 శాంతి విద్యకు ప్రాధాన్యం. పాఠశాల, ఉపాధ్యాయుడు ప్రతి బిడ్డను న్యాయంగా చూసి సమానత్వ సమాజం నిర్మిస్తారు."
+  },
+  {
+   "topic": "Educational concerns in Contemporary India: Health & Wellbeing - Physical, Mental, Social and Emotional Health, Yoga Education",
+   "en": "Health (WHO Constitution, 1948): complete physical, mental and social well-being, not merely absence of disease. Physical: food, exercise, hygiene, sleep; mental: handling stress; social: good relations; emotional: knowing and managing feelings. Yoga: Patanjali's Ashtanga Yoga, 8 limbs (yama to samadhi). International Day of Yoga: 21 June (UN resolution 11 December 2014, first held 2015).",
+   "te": "ఆరోగ్యం (WHO రాజ్యాంగం, 1948): రోగం లేకపోవడం మాత్రమే కాదు, సంపూర్ణ శారీరక, మానసిక, సామాజిక శ్రేయస్సు. శారీరక: ఆహారం, వ్యాయామం, పరిశుభ్రత, నిద్ర; మానసిక: ఒత్తిడి నిర్వహణ; సామాజిక: మంచి సంబంధాలు; భావోద్వేగ: భావాలను గుర్తించి నియంత్రించడం. యోగా: పతంజలి అష్టాంగ యోగం, 8 అంగాలు (యమం నుండి సమాధి). అంతర్జాతీయ యోగా దినోత్సవం: జూన్ 21 (UN తీర్మానం 11 డిసెంబర్ 2014, మొదటిసారి 2015)."
+  },
+  {
+   "topic": "Educational concerns in Contemporary India: Educational Technology, Information and Communication Technology (ICT) and Education – pedagogical implications, exploration of ICT resources for teaching and learning, open educational resources",
+   "en": "ICT in education: computers, internet, smart boards, apps, TV. Pedagogy: learner-centred, self-paced, visuals for abstract ideas, teacher as facilitator; TPACK = technology + pedagogy + content knowledge. Resources: DIKSHA (5 September 2017, school), SWAYAM (9 July 2017, MOOCs), PM eVIDYA (2020). OER: free materials under open licences (Creative Commons) to reuse and adapt.",
+   "te": "విద్యలో ICT: కంప్యూటర్లు, ఇంటర్నెట్, స్మార్ట్ బోర్డులు, యాప్‌లు, టీవీ. బోధనా ప్రభావం: అభ్యాసి కేంద్రిత, స్వీయ వేగ అభ్యసనం, అమూర్త భావనలకు దృశ్యాలు, ఉపాధ్యాయుడు సహాయకుడు; TPACK = సాంకేతికత + బోధనా శాస్త్రం + విషయ జ్ఞానం. వనరులు: DIKSHA (5 సెప్టెంబర్ 2017, పాఠశాల), SWAYAM (9 జూలై 2017, MOOCలు), PM eVIDYA (2020). OER: ఓపెన్ లైసెన్స్ (Creative Commons) కింద ఉచిత సామగ్రి, మళ్లీ వాడవచ్చు."
+  },
+  {
+   "topic": "Educational concerns in Contemporary India: Constitutional Provisions relevant to Education – Fundamental Rights and Duties of Citizens, Right of Children to Free and Compulsory Education Act, 2009, Child Rights, Human Rights, PWD Act, 2016 and other Provisions pertaining to Education",
+   "en": "Rights: Art 14 equality, 15 no discrimination, 21A free and compulsory education 6-14 (86th Amendment 2002), 29-30 minorities' cultural and educational rights. Art 45: early childhood care below 6; Art 46: education of SC, ST, weaker sections. Duty Art 51A(k): parents educate children 6-14. RTE Act 2009 (from 1 April 2010). UNCRC 1989; UDHR 1948 Art 26. RPwD Act 2016: free education 6-18.",
+   "te": "హక్కులు: అధికరణ 14 సమానత్వం, 15 వివక్ష నిషేధం, 21A 6-14 ఏళ్లకు ఉచిత నిర్బంధ విద్య (86వ సవరణ 2002), 29-30 మైనారిటీల సాంస్కృతిక, విద్యా హక్కులు. అధికరణ 45: 6 ఏళ్లలోపు బాల్య సంరక్షణ; 46: SC, ST, బలహీన వర్గాల విద్య. విధి 51A(k): 6-14 ఏళ్ల పిల్లలను తల్లిదండ్రులు చదివించాలి. RTE చట్టం 2009 (1 ఏప్రిల్ 2010 నుండి). UNCRC 1989; UDHR 1948 అధికరణ 26. RPwD చట్టం 2016: 6-18 ఏళ్లకు ఉచిత విద్య."
+  }
+ ]
+}

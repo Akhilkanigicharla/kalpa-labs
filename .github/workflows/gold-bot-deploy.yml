@@ -10,7 +10,7 @@ on:
         description: "Preset (Demo_* trades a DEMO account; E8_* presets are log-only until armed by hand)"
         type: choice
         default: Demo_v12_E8rules_10K.set
-        options: [Demo_v12_E8rules_10K.set, E8_Pro_10K_v12_challenge.set, E8_Pro_10K_v12_funded.set]
+        options: [Demo_v12_E8rules_10K.set, Demo_v14_E8rules_10K.set, E8_Pro_10K_v12_challenge.set, E8_Pro_10K_v12_funded.set]
 permissions: { contents: read }
 concurrency: { group: gold-bot-deploy, cancel-in-progress: false }
 jobs:
@@ -35,20 +35,31 @@ jobs:
           printf '%s\n' "$KEY" > ~/.ssh/oracle && chmod 600 ~/.ssh/oracle
           ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null || { echo "::error::server $HOST does not answer on SSH (stopped or reclaimed?)"; exit 1; }
       - name: Copy and install (keeps the saved MT5 login)
-        env: { HOST: "${{ vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}", PRESET: "${{ inputs.preset }}" }
+        env: { HOST: "${{ vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}", PRESET: "${{ inputs.preset || 'Demo_v14_E8rules_10K.set' }}" }
         run: |
           set -euo pipefail
           [[ "$PRESET" =~ ^(Demo_|E8_)[A-Za-z0-9._-]+\.set$ ]] || { echo "::error::preset not allowed"; exit 1; }
           O=(-i "$HOME/.ssh/oracle" -o BatchMode=yes -o ConnectTimeout=20)
           scp "${O[@]}" Kalpa_Gold_EA_v12_E8.zip 07-trading/ea/cloud/setup_mt5_free_cloud.sh "$U@$HOST:~/"
+          # Run detached on the server: on the 1 GB server the SSH session dropped right after a good install
+          # (11 Dec, exit 255), so the install must not depend on this connection. Then poll its log.
           # PRESET is checked above and is meant to expand on this side
           # shellcheck disable=SC2029
-          ssh "${O[@]}" "$U@$HOST" "sudo KEEP_LOGIN=1 PRESET=$PRESET bash ~/setup_mt5_free_cloud.sh ~/Kalpa_Gold_EA_v12_E8.zip"
+          ssh "${O[@]}" "$U@$HOST" "rm -f ~/kalpa-deploy.log; sudo nohup env KEEP_LOGIN=1 PRESET=$PRESET bash ~/setup_mt5_free_cloud.sh ~/Kalpa_Gold_EA_v12_E8.zip > ~/kalpa-deploy.log 2>&1 < /dev/null &"
+          for _ in $(seq 1 80); do
+            sleep 30
+            # A481: read the whole log; the closing hints after "==> Done" are longer than a short tail (11 Dec run waited 40 min after a good install)
+            out="$(ssh "${O[@]}" "$U@$HOST" 'cat ~/kalpa-deploy.log' 2>/dev/null || true)"
+            echo "$out" | tail -n 1
+            if grep -q "==> Done" <<<"$out"; then echo "$out"; exit 0; fi
+            if grep -qE "^    FAIL " <<<"$out"; then echo "$out"; exit 1; fi
+          done
+          echo "::error::install did not finish in 40 minutes"; exit 1
       - name: Status after 3 minutes
         env: { HOST: "${{ vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}" }
         run: |
           sleep 180
-          ssh -i ~/.ssh/oracle -o BatchMode=yes "$U@$HOST" "sudo /usr/local/bin/kalpa-status; sudo kalpa-kill status"
+          ssh -i ~/.ssh/oracle -o BatchMode=yes "$U@$HOST" 'sudo /usr/local/bin/kalpa-status; sudo kalpa-kill status; F="/home/mt5/.wine/drive_c/Program Files/MetaTrader 5/MQL5/Files"; echo "== start lines"; sudo grep -a "dry_run=\|size_ok\|news\|MIX ready\|ML gate\|INIT" "$F/EA_XAUUSD_log.txt" | tail -n 15 | cut -c1-220; echo "== news file"; sudo ls -la "$F/kalpa_news_tone.csv"; sudo tail -n 3 "$F/kalpa_news_tone.csv"; echo "== ini"; sudo sed -n "s/^\(ExpertParameters\|Server\)=/&/p" /home/mt5/.wine/drive_c/kalpa_start.ini; systemctl is-active kalpa-mt5 kalpa-watchdog.timer kalpa-news.timer kalpa-telegram.timer' 
       - name: Remove the key
         if: always()
         run: rm -f ~/.ssh/oracle

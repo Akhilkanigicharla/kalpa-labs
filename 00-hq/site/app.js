@@ -419,9 +419,10 @@ const walkers=WALK.map(([b,name,tool,tasks],k)=>{ const col='var('+BR[b][4]+')';
  const front=tfront.children[b], p=paths[b], L=G(p).getTotalLength();
  const g=el('g',{class:'walker'},front); const inner=el('g',{},g); bot(inner,col,'working',tool);
  const bub=document.createElement('div'); bub.className='bub'; bub.style.setProperty('--c',col); bubbles.append(bub);
- return {g,p,L,t:.42+k*.08,v:(k%2?-1:1)*.045,name,tasks,n:k,bub,on:false};});
+ const pts=[]; for(let i=0;i<=96;i++){const q=G(p).getPointAtLength(L*i/96);pts.push([q.x,q.y]);} // perf: path read once, not twice per frame
+ return {g,p,L,pts,t:.42+k*.08,v:(k%2?-1:1)*.045,name,tasks,n:k,bub,on:false};});
 function placeBot(w,time){
- const pt=G(w.p).getPointAtLength(w.L*w.t), a=G(w.p).getPointAtLength(Math.min(w.L,w.L*w.t+1)), dir=a.x>=pt.x?1:-1, face=w.v*dir>0?1:-1;
+ const f=w.t*96, i=Math.min(95,f|0), u=f-i, A=w.pts[i], B=w.pts[i+1], pt={x:A[0]+(B[0]-A[0])*u, y:A[1]+(B[1]-A[1])*u}, dir=B[0]>=A[0]?1:-1, face=w.v*dir>0?1:-1;
  const bob=reduce?0:Math.abs(Math.sin(time*6+w.n))*1.6;
  w.g.setAttribute('transform',`translate(${pt.x.toFixed(1)} ${(pt.y-5-bob).toFixed(1)}) scale(${face} 1)`);}
 function placeBubble(w){
@@ -440,30 +441,37 @@ function nextBubble(){
 const fall=document.getElementById('falling');
 for(let k=0;k<10;k++){const i=document.createElement('i');i.className='ff';i.style.cssText=`left:${(50+rnd()*48).toFixed(0)}%;top:${(15+rnd()*70).toFixed(0)}%;--d:${(-rnd()*4).toFixed(1)}s`;fall.append(i);}
 
-/* one animation loop, paused when the tree is off screen or the tab is hidden */
-let visible=true, last=0, odd=false;
-new IntersectionObserver(es=>{visible=es[0].isIntersecting;},{threshold:0}).observe(tbox);
+/* one animation loop, paused when the tree is off screen or the tab is hidden.
+   Perf (11 Dec 2026, "it lags when I open"): the loop now stops completely off screen (before, it kept waking every frame)
+   and starts again when the tree comes back into view. */
+let visible=true, last=0, odd=false, running=false;
+function startTree(){if(!running&&visible&&!document.hidden){running=true;last=0;requestAnimationFrame(frame);}}
+new IntersectionObserver(es=>{visible=es[0].isIntersecting;startTree();},{threshold:0}).observe(tbox);
+document.addEventListener('visibilitychange',startTree);
 function frame(ms){
+ if(!visible||document.hidden){running=false;return;}
  odd=!odd; if(odd){requestAnimationFrame(frame);return;} // tree moves at 30 fps: the slow sway looks the same and each frame stays under 50 ms on phones (A302)
  const time=ms/1000, dt=Math.min(.05,time-(last||time)); last=time;
- if(visible&&!document.hidden){
-  walkers.forEach(placeBubble); // reads first (last frame's layout is still clean), writes after: no forced layout per frame (A302)
-  PEA.forEach(p=>peaFrame(p,time,dt));
-  if(!reduce){sway.forEach(([els,x,y,amp,ph])=>{const a=(Math.sin(time*(.9+WIND.v/90)+ph)*amp*(1+WIND.v/45)+(WIND.v-16)*.03*amp+Math.sin(time*19+ph)*WIND.shake*3.2).toFixed(2);els.forEach(g=>g.setAttribute('transform',`rotate(${a} ${x} ${y})`));});
-   grassEls.forEach((g,k)=>g.setAttribute('transform',`rotate(${(Math.sin(time*2.2+k*.5)*4+WIND.v*.18).toFixed(1)} ${g.dataset.x} 568)`));
-   walkers.forEach(w=>{w.t+=w.v*dt;if(w.t>.86||w.t<.34){w.v=-w.v;w.t=Math.max(.34,Math.min(.86,w.t));}});}
-  walkers.forEach(w=>placeBot(w,time));}
+ walkers.forEach(placeBubble); // reads first (last frame's layout is still clean), writes after: no forced layout per frame (A302)
+ PEA.forEach(p=>peaFrame(p,time,dt));
+ if(!reduce){sway.forEach(([els,x,y,amp,ph])=>{const a=(Math.sin(time*(.9+WIND.v/90)+ph)*amp*(1+WIND.v/45)+(WIND.v-16)*.03*amp+Math.sin(time*19+ph)*WIND.shake*3.2).toFixed(2);els.forEach(g=>g.setAttribute('transform',`rotate(${a} ${x} ${y})`));});
+  grassEls.forEach((g,k)=>g.setAttribute('transform',`rotate(${(Math.sin(time*2.2+k*.5)*4+WIND.v*.18).toFixed(1)} ${g.dataset.x} 568)`));
+  walkers.forEach(w=>{w.t+=w.v*dt;if(w.t>.86||w.t<.34){w.v=-w.v;w.t=Math.max(.34,Math.min(.86,w.t));}});}
+ walkers.forEach(w=>placeBot(w,time));
  requestAnimationFrame(frame);}
 walkers.forEach(w=>placeBot(w,0));
-requestAnimationFrame(frame);
+startTree();
 setTimeout(()=>tree.classList.add('grown'),reduce?0:2900);
 setTimeout(()=>{nextBubble();setInterval(()=>{if(visible&&!document.hidden)nextBubble();},reduce?4500:2600);},reduce?300:3300);
 
-/* the "how it works" vine grows as you read */
+/* the "how it works" vine grows as you read.
+   Perf: at most one layout read per frame (rAF-throttled), and only while the steps are on screen. */
 const steps=document.querySelector('.steps'), vine=steps.querySelector('.vine i'), stepEls=[...steps.querySelectorAll('.step')];
 function grow(){const r=steps.getBoundingClientRect(), mid=innerHeight*.6; const p=Math.max(0,Math.min(1,(mid-r.top)/r.height));
  vine.style.setProperty('--p',p.toFixed(3)); stepEls.forEach(s=>s.classList.toggle('lit',s.getBoundingClientRect().top+20<mid));}
-if(!reduce){addEventListener('scroll',grow,{passive:true});requestAnimationFrame(grow);}else{stepEls.forEach(s=>s.classList.add('lit'));}
+if(!reduce){let gq=false; const onScroll=()=>{if(!gq){gq=true;requestAnimationFrame(()=>{gq=false;grow();});}};
+ new IntersectionObserver(es=>{if(es[0].isIntersecting){addEventListener('scroll',onScroll,{passive:true});onScroll();}else{removeEventListener('scroll',onScroll);onScroll();}},{rootMargin:'200px 0px'}).observe(steps);}
+else{stepEls.forEach(s=>s.classList.add('lit'));}
 
 
 /* ---------- nature sounds (off until tapped; browsers never autoplay): breeze that follows the wind + birdsong.
@@ -487,7 +495,7 @@ const SND=(function(){
    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.05,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.1);
    o.connect(g);(p?g.connect(p):g).connect(ctx.destination);if(p&&i===0)p.connect(ctx.destination);o.start(t);o.stop(t+.12);}}
  function set(v){on=v;btn.setAttribute('aria-pressed',String(v));
-  if(v){if(!ctx)build();ctx.resume();next=performance.now()+1500;chirp(0);}else if(ctx)ctx.suspend();}
+  if(v){if(!ctx)build();ctx.resume();next=performance.now()+1500;chirp(0);if(SND.run)SND.run();}else if(ctx)ctx.suspend();}
  btn.addEventListener('click',()=>set(!on));
  document.addEventListener('visibilitychange',()=>{if(ctx&&on){document.hidden?ctx.suspend():ctx.resume();}});
  return {get on(){return on},chirp,
@@ -496,7 +504,9 @@ const SND=(function(){
    rust.gain.setTargetAtTime(Math.min(.05,Math.max(0,v-30)/1500),ctx.currentTime,.3);
    if(now>next){chirp(Math.random()*1.6-.8);next=now+5000+Math.random()*9000;}}};
 })();
-(function soundClock(){function f(now){SND.tick(now);requestAnimationFrame(f);}requestAnimationFrame(f);})();
+// perf: the sound clock only ticks while sound is on (before, it woke the page every frame even with sound off)
+(function soundClock(){let run=false;function f(now){if(!SND.on){run=false;return;}SND.tick(now);requestAnimationFrame(f);}
+ SND.run=()=>{if(!run){run=true;requestAnimationFrame(f);}};})();
 
 /* ---------- wind: a gust of leaves when the site opens, leaves drifting down the whole page,
    your finger or mouse pushes them, tap the tree to shake it, tap the sky for a gust ---------- */
@@ -504,15 +514,15 @@ const SND=(function(){
 requestAnimationFrame(function windLayer(){
  if(reduce) return;
  const cv=document.createElement('canvas'); cv.id='wind'; cv.setAttribute('aria-hidden','true'); document.body.append(cv);
- const cx=cv.getContext('2d'); let W=0,H=0,dpr=1;
- function size(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);}
+ const cx=cv.getContext('2d'); let W=0,H=0,dpr=1,ZSTALE=true;
+ function size(){W=innerWidth;H=innerHeight;dpr=Math.min(W<700?1.5:2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);ZSTALE=true;} /* perf: 1.5x pixels on phones (leaves look the same, a third less to paint) */
  size(); addEventListener('resize',size);
  let COLS=[]; function cols(){const cs=getComputedStyle(document.documentElement);COLS=['--tl1','--tl2','--tl3','--tl4','--tl5','--gold'].map(v=>cs.getPropertyValue(v).trim()||'#5E9E4C');}
  cols(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change',cols);
- const small=W<700, KEEP=small?12:22; const L=[];
+ const small=W<700, KEEP=small?5:14; const L=[]; /* perf: fewer leaves stay in the air (was 12 on phones, 22 on desktop) */
  function leaf(x,y,vx,vy,keep){L.push({x,y,vx,vy,r:Math.random()*6.28,vr:(Math.random()-.5)*4,f:Math.random()*6.28,fs:2+Math.random()*4,s:(small?.8:1)*(7+Math.random()*7),c:COLS[(Math.random()*(Math.random()<.12?6:5))|0],keep,ph:Math.random()*6.28});}
  // the opening gust: leaves sweep in from the left and the top
- const N=small?60:110; for(let i=0;i<N;i++){const fromTop=Math.random()<.45;
+ const N=small?32:80; /* perf: was 60 on phones, 110 on desktop */ for(let i=0;i<N;i++){const fromTop=Math.random()<.45;
   leaf(fromTop?Math.random()*W*.7:-40-Math.random()*W*.5, fromTop?-30-Math.random()*H*.6:Math.random()*H*.8, 260+Math.random()*260, 20+Math.random()*80, false);}
  for(let i=0;i<KEEP;i++) leaf(Math.random()*W,-20-Math.random()*H,20,40,true);
  // one or two small birds cross the sky now and then; tap one and it sings (when sounds are on) and speeds away
@@ -531,8 +541,13 @@ requestAnimationFrame(function windLayer(){
    if(document.hidden||r.bottom<0||r.top>H){p.away=false;p.g.classList.remove('away');return;}
    const ltr=Math.random()<.5;B.push({x:ltr?-30:W+30,y:Math.max(20,r.top-H*.25),vx:0,vy:0,s:small?7:8.5,ph:Math.random()*6.28,glide:0,bob:0,land:p});},14000+Math.random()*10000);};
  // text zones: leaves fade almost away while they pass over words, so nothing is ever hard to read
- const TXT=[...document.querySelectorAll('h1,h2,h3,p,li,label,.btn,.stat,.flabel,.bub,.trust span,input,select,textarea')]; let ZONES=[],zt=0;
- function zones(){ZONES=[];for(const e of TXT){const r=e.getBoundingClientRect();if(r.bottom>-20&&r.top<H+20&&r.width)ZONES.push([r.left-6,r.top-6,r.right+6,r.bottom+6]);}}
+ // perf: text boxes are measured in page coordinates once, and again only when the page size or language changes
+ // (before: every element's box was read 4 times a second, which forced a full layout on phones)
+ // only the parts of the page the leaves can reach while they fly (the layer stops once the top of the page is gone)
+ const TXT=[...document.querySelectorAll('header.top,.hero,#demo')].flatMap(r=>[...r.querySelectorAll('h1,h2,h3,p,li,label,.btn,.stat,.flabel,.trust span,input,select,textarea')]); let ALLZ=[],ZONES=[],SY=0;
+ function measure(){const sx=scrollX,sy=scrollY;ALLZ=[];for(const e of TXT){const r=e.getBoundingClientRect();if(r.width)ALLZ.push([r.left+sx-6,r.top+sy-6,r.right+sx+6,r.bottom+sy+6]);}ZSTALE=false;}
+ function zones(){if(ZSTALE)measure();SY=scrollY;const sx=scrollX;ZONES=ALLZ.filter(z=>z[3]>SY-20&&z[1]<SY+H+20).map(z=>[z[0]-sx,z[1]-SY,z[2]-sx,z[3]-SY]);}
+ if(window.ResizeObserver)new ResizeObserver(()=>{ZSTALE=true;}).observe(document.body);
  const overText=(x,y)=>ZONES.some(z=>x>z[0]&&x<z[2]&&y>z[1]&&y<z[3]);
  document.querySelector('.hero').addEventListener('pointerdown',e=>{for(const b of B){if(Math.hypot(e.clientX-b.x,e.clientY-b.y)<34){b.vx*=2.2;b.glide=0;SND.chirp(b.x/W*2-1);}}});
  WIND.gust=280; let px=-1,py=-1,pvx=0,pvy=0,lastP=0,trail=0;
@@ -547,11 +562,16 @@ requestAnimationFrame(function windLayer(){
  function draw(p){cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.scale(Math.max(.18,Math.abs(Math.cos(p.f))),1);const s=p.s;
   cx.fillStyle=p.c;cx.beginPath();cx.moveTo(-s,0);cx.bezierCurveTo(-s*.4,-s*.62,s*.5,-s*.55,s,0);cx.bezierCurveTo(s*.5,s*.55,-s*.4,s*.62,-s,0);cx.fill();
   if(Math.abs(Math.cos(p.f))>.35){cx.strokeStyle='rgba(0,0,0,.16)';cx.lineWidth=1;cx.beginPath();cx.moveTo(-s,0);cx.lineTo(s*.85,0);cx.stroke();}cx.restore();}
- let last=performance.now();
- function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;
+ // perf: the leaves layer only runs while the top of the page is on screen; below it the canvas is hidden and nothing is drawn
+ let last=performance.now(), heroOn=true, running=false;
+ function startWind(){if(!running&&heroOn&&!document.hidden){running=true;cv.hidden=false;last=performance.now();requestAnimationFrame(tick);}}
+ new IntersectionObserver(es=>{heroOn=es[0].isIntersecting;startWind();},{threshold:0}).observe(document.querySelector('.hero'));
+ document.addEventListener('visibilitychange',startWind);
+ function tick(now){if(!heroOn||document.hidden){running=false;cx.clearRect(0,0,W,H);cv.hidden=true;return;}
+  const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;
   WIND.gust*=Math.pow(.42,dt); WIND.shake*=Math.pow(.25,dt); pvx*=Math.pow(.05,dt); pvy*=Math.pow(.05,dt);
   WIND.v=16+12*Math.sin(t*.45)+6*Math.sin(t*1.3)+WIND.gust;
-  if(!document.hidden){cx.clearRect(0,0,W,H); if(now-zt>250){zt=now;zones();}
+  {cx.clearRect(0,0,W,H); zones();
    for(let i=L.length-1;i>=0;i--){const p=L[i];let wx=WIND.v,wy=0;
     if(px>=0){const dx=p.x-px,dy=p.y-py,d=Math.hypot(dx,dy);if(d<150){const k=(1-d/150);wx+=pvx*k*.9+dx/(d+1)*90*k*Math.min(1,Math.hypot(pvx,pvy)/300);wy+=pvy*k*.9+dy/(d+1)*90*k*Math.min(1,Math.hypot(pvx,pvy)/300);}}
     p.vx+=(wx-p.vx)*Math.min(1,dt*1.6); p.vy+=((34+p.s*2.2+wy)-p.vy)*Math.min(1,dt*1.2);
@@ -567,7 +587,7 @@ requestAnimationFrame(function windLayer(){
     b.x+=(b.vx+WIND.v*.15)*dt;b.y+=Math.sin(b.bob)*8*dt-(b.glide>0?-4:2)*dt;
     if(b.x<-80||b.x>W+80){B.splice(i,1);continue;}drawBird(b,t);}}
   requestAnimationFrame(tick);}
- requestAnimationFrame(tick);
+ startWind();
 });
 
 setLang(lang);
@@ -584,10 +604,17 @@ document.querySelectorAll('a[href="#demo"]').forEach(a=>a.addEventListener('clic
 }));
 
 /* Netlify's free-plan badge is a fixed frame in the bottom-right corner that our CSS cannot touch.
-   While it is on screen, lift the phone bottom bar above it; when it goes, the bar drops back. */
-(()=>{const root=document.documentElement;
- const fit=()=>{const f=document.getElementById('nl-badge-frame');const r=f&&f.getBoundingClientRect();
+   While it is on screen, lift the phone bottom bar above it; when it goes, the bar drops back.
+   Perf (11 Dec 2026, "it lags"): this used to watch every style change on the whole page, and the tree animation changes
+   styles 30 times a second, so each change re-measured the badge and rewrote a page-wide setting (a full restyle of the
+   page every frame). Now it watches only the page's direct children and the badge frame itself, and writes only on change. */
+(()=>{const root=document.documentElement; let cur=null, watched=null;
+ const fit=()=>{const f=document.getElementById('nl-badge-frame');
+  if(f&&f!==watched){watched=f;new MutationObserver(fit).observe(f,{attributes:true,attributeFilter:['style','hidden']});
+   if(window.ResizeObserver)new ResizeObserver(fit).observe(f);}
+  const r=f&&f.getBoundingClientRect();
   const h=r&&r.height>0&&r.bottom>=innerHeight-8?Math.ceil(innerHeight-r.top):0;
-  root.style.setProperty('--badge-h',h+'px')};
- new MutationObserver(fit).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style','hidden']});
- addEventListener('resize',fit);fit();setTimeout(fit,1500);})();
+  if(h!==cur){cur=h;root.style.setProperty('--badge-h',h+'px');}};
+ new MutationObserver(fit).observe(document.body,{childList:true});
+ addEventListener('resize',fit);fit();setTimeout(fit,1500);setTimeout(fit,4000);})();
+

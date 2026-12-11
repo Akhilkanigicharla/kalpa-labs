@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import threading
 import urllib.request
@@ -41,6 +42,9 @@ def to_event(slo: dict, salt: str | None = None) -> dict:
         "cache_read_tokens": int(details.get("cached_tokens") or 0),
         "served_from_cache": bool(slo.get("cache_hit")),
     }
+    eid = re.sub(r"[^A-Za-z0-9._:-]", "", str(slo.get("id") or ""))[:80]
+    if len(eid) >= 8:    # same id on a retried batch, so the ingest API stores it once
+        ev["event_id"] = eid
     if feature:
         ev["feature"] = feature
     h = hash_id(user, salt)

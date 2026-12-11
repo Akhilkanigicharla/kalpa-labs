@@ -1731,15 +1731,18 @@
   ],
   "status": "todo",
   "created": "2026-12-12T00:00:00Z",
-  "recurring": "enhance"
+  "recurring": "enhance",
+  "updated": "2026-12-11T20:43:25Z",
+  "tries": 1,
+  "vigil_notes": "FIX:\n*   Remove invented Telegram URL `https://t.me/kalpa_free_mini_kit`; use placeholder or mark UNVERIFIED.\n*   Do not remove \"All Kalpa exam kits\" back-link; repo states persistent navigation is a required UX pattern.\n*   Do not claim \"3 taps → 2 taps\" or \"previously two\" as verified facts; mark specific tap counts UNVERIFIED.\n*   Do not specify file names like `gate-2027-cs.html` or `tax-sip-planner.html` unless verified in repo; use generic descriptions.\n*   Ensure Telugu/Hindi copy is not invented; mark specific translated strings UNVERIFIED or keep generic."
  },
  {
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-12T00:00:00Z",
-  "updated": "2026-12-12T00:00:00Z",
+  "updated": "2026-12-11T20:44:15Z",
   "tries": 0,
   "min_items": 5,
   "id": "K375",

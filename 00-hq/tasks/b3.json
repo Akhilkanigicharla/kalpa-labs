@@ -1413,9 +1413,9 @@
   "priority": "P2",
   "owner": "Echo",
   "context_chars": 30000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-11T09:40:00Z",
-  "updated": "2026-12-11T04:49:37Z",
+  "updated": "2026-12-11T06:49:15Z",
   "tries": 1,
   "id": "K361",
   "min_items": 8,
@@ -1424,8 +1424,7 @@
   ],
   "output": "00-hq/knowledge/K361.md",
   "title": "A418 goldfish review: TG TET memory notes for the 8 Paper II 'Language II (English): Pedagogy' lines not in Paper I",
-  "details": "The text you get is a slice of 03-kits/exam-kits/memory/tg-tet.json holding notes (fields 'topic', 'en', 'te'). You are a B.Ed English-method lecturer reading it cold. A row may say 'fine' only if you quote, in the 'quoted words' column, one exact sentence (10+ words) copied from that note's 'en' field. Otherwise quote the exact wrong words, say what is wrong, and give the correct fact with a real source (book + author, or an official URL). Also check the Telugu 'te' field says the same as 'en'. Columns: n | topic (first 6 words) | verdict (fine/wrong/unclear) | quoted words | correction + source. Never invent sources; write UNVERIFIED if unsure.",
-  "vigil_notes": "FIX:\n*   Row 2: The draft claims \"PHOtograph\" is misspelled; it is a valid stress notation in the repo. Mark as \"fine\".\n*   Row 4: \"Edward Anthony (1963)\" is present in the repo file; it is verified, not UNVERIFIED. Mark as \"fine\".\n*   Row 2: Remove external URL citation; rely on repo data.\n*   Row 4: Remove \"UNVERIFIED\" label; fact is in repo."
+  "details": "The text you get is a slice of 03-kits/exam-kits/memory/tg-tet.json holding notes (fields 'topic', 'en', 'te'). You are a B.Ed English-method lecturer reading it cold. A row may say 'fine' only if you quote, in the 'quoted words' column, one exact sentence (10+ words) copied from that note's 'en' field. Otherwise quote the exact wrong words, say what is wrong, and give the correct fact with a real source (book + author, or an official URL). Also check the Telugu 'te' field says the same as 'en'. Columns: n | topic (first 6 words) | verdict (fine/wrong/unclear) | quoted words | correction + source. Never invent sources; write UNVERIFIED if unsure."
  },
  {
   "world": "b3",
@@ -1464,9 +1463,9 @@
   "world": "b3",
   "priority": "P2",
   "owner": "Echo",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-11T07:10:00Z",
-  "updated": "2026-12-11T07:10:00Z",
+  "updated": "2026-12-11T06:47:55Z",
   "tries": 0,
   "context_chars": 30000,
   "id": "K364",

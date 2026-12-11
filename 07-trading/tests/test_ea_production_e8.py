@@ -133,3 +133,14 @@ def test_kill_script_writes_the_levels(tmp_path):
     run("close"); assert (tmp_path / "kalpa_kill.txt").read_text().strip() == "2"
     assert "level 2" in run("status")
     run("off"); assert not (tmp_path / "kalpa_kill.txt").exists()
+
+
+def test_learn_preset_is_demo_only_and_differs_only_by_learning_inputs():
+    a, b = _kv("Demo_v14_E8rules_10K.set"), _kv("Demo_v14_E8rules_10K_learn.set")   # A483
+    assert set(b) <= _inputs() and b["inp_MixLearnMinLot"] == "true" and float(b["inp_MixLearnMaxRiskPct"]) <= 0.5
+    assert {k: v for k, v in b.items() if not k.startswith("inp_MixLearn")} == a and b["inp_W_EMT"] == "1.0"
+    for f in P.glob("*.set"):                                                   # only the learn preset switches it on
+        assert _kv(f.name).get("inp_MixLearnMinLot", "false") == ("true" if f.name == "Demo_v14_E8rules_10K_learn.set" else "false"), f.name
+    mix = (EA / "Execution" / "CMixEngine.mqh").read_text()
+    assert "ACCOUNT_TRADE_MODE_DEMO" in mix and '"MetaQuotes-Demo"' in mix          # never on a prop-firm or real account
+    assert 'if(np >= 4 && parts[3] == "L") learn = true;' in mix                      # learning trades stay out of the ML track record

@@ -21,7 +21,7 @@ REPLAY_DAYS = 29                                         # trading days 2 Nov - 
 TS = r"(?P<t>\d{4}\.\d{2}\.\d{2} \d{2}:\d{2}:\d{2})"
 PAT = {
     "open": re.compile(TS + r".*\[MIX\s*\] (?P<s>.+?) (?P<side>BUY|SELL) (?:market|limit [\d.]+) lot=(?P<lot>[\d.]+).* ok=1"),
-    "close": re.compile(TS + r".*\[MIX\s*\] (?P<s>.+?) closed pnl=(?P<pnl>-?[\d.]+) R=(?P<r>-?[\d.]+)"),
+    "close": re.compile(TS + r".*\[MIX\s*\] (?P<s>.+?) closed pnl=(?P<pnl>-?[\d.]+) R=(?P<r>-?[\d.]+)(?P<learn> learn=1)?"),
     "ml": re.compile(TS + r".*\[MIX\s*\] (?P<s>.+?) ML p=(?P<p>[\d.]+) base=(?P<b>[\d.]+).*-> (?P<d>take|skip)"),
     "room": re.compile(TS + r".*\[MIX\s*\] skip: (?P<k>day room|floor room)"),
     "minlot": re.compile(TS + r".*\[MIX\s*\] (?P<s>.+?) skipped: min lot"),   # A481: too small for 0.01 lot on $10K
@@ -59,6 +59,21 @@ def fits_10k(replay: pd.DataFrame, equity: float = 9822.56, risk_pct: float = 0.
     return replay[pd.Series(keep, index=replay.index)]
 
 
+def scorecard(closes: list) -> list:
+    """A483: one line per strategy: trades (learning ones), won, win rate, $ and R total, worst drop from its own peak."""
+    if not closes:
+        return []
+    c = pd.DataFrame(closes).assign(pnl=lambda d: d.pnl.astype(float), r=lambda d: d.r.astype(float), learn=lambda d: d.learn.notna())
+    rows = []
+    for s, g in c.groupby("s"):
+        cum = g.pnl.cumsum(); dd = float((cum - cum.cummax().clip(lower=0)).min())
+        rows.append((float(g.pnl.sum()), f"| {s[:28]} | {len(g)} ({int(g.learn.sum())}) | {int((g.r > 0).sum())} | {(g.r > 0).mean():.0%} "
+                                         f"| {g.pnl.sum():+.2f} | {g.r.sum():+.2f} | {dd:.2f} |"))
+    rows.sort(key=lambda x: -x[0])
+    return ["", "**Scorecard by strategy (learning trades in brackets):**", "",
+            "| Strategy | Trades | Won | Win rate | $ | R | Worst drop $ |", "|---|---|---|---|---|---|---|"] + [r for _, r in rows]
+
+
 def report(ev: dict, replay: pd.DataFrame, now: pd.Timestamp) -> str:
     days = max(1, len(pd.bdate_range((START + pd.Timedelta(hours=1)).normalize(), now.normalize())))
     closes = pd.DataFrame(ev["close"]); n = len(closes)
@@ -84,6 +99,7 @@ def report(ev: dict, replay: pd.DataFrame, now: pd.Timestamp) -> str:
         lines.append("**Verdict:** no closed trade yet, so nothing to compare. That is normal for the first days on $10K.")
     if ev["alert"]:
         lines += ["", "**Alerts:**"] + [f"- {a['t']:%d %b %H:%M} {a['m'][:150]}" for a in ev["alert"][-5:]]
+    lines += scorecard(ev["close"])
     if n:
         lines += ["", "| Closed (server time) | Strategy | R | $ |", "|---|---|---|---|"]
         lines += [f"| {c['t']:%d %b %H:%M} | {c['s'][:40]} | {float(c['r']):+.2f} | {float(c['pnl']):+.2f} |" for c in ev["close"][-15:]]

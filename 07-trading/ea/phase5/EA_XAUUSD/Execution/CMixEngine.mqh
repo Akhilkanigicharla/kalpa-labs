@@ -75,6 +75,8 @@ input double   inp_W_FriendSMC       = 0.0;    // A468: friend's sweep -> CHoCH 
 input double   inp_W_OBStrong        = 0.0;    // A463: strong order-block first retest, H1 zones (A462: +0.211R, last two years -0.037R; on by Akhil's decision 9 Dec 2026)
 input double   inp_W_PullM5          = 0.0;    // A420: the same on M5 (A414: +0.093R, wins 1 trade in 11, negative at doubled spread)
 input bool     inp_MixStreakSizing   = false;  // A376: 1.5x after a win / 0.75x after a loss (off: not part of the EA-order test)
+input bool     inp_MixLearnMinLot    = false;  // A483: DEMO ONLY learning mode: take a setup at the minimum lot when that lot risks more than 1.5x its budget (logged "LEARN"); works only on MetaQuotes-Demo
+input double   inp_MixLearnMaxRiskPct = 0.5;    // A483: learning mode never risks more than this % of equity on one trade
 input bool     inp_MixCushionSizing  = false;  // A421: risk x (equity - firm loss limit) / (start size - firm loss limit), never above 1: smaller trades the closer the limit
 input double   inp_MixTargetR        = 2.0;    // A387: target of the limit-order strategies in R (2.0 = as tested since A376; 1.0 = more winners, less profit)
 input bool     inp_MixKeepSlow       = false;  // A389: true = 12h+ limit orders rest through rollover/news/spike gates (A376). Off: the live-matched backtests (A386, A388) cancel on every gate, and that tested better
@@ -121,6 +123,8 @@ private:
    MixStrat m_s[MIX_N];
    CTrade   m_trade;
    int      m_atr15;            // A335 spike check
+   bool     m_learn;            // A483: the last Lot() took the learning path (demo only)
+   int      m_ml_learn;         // A483: strategy index the ML gate said skip for; learning mode takes it at the minimum lot (-1 none)
    bool     m_ready;
    datetime m_last_news_check;
    //--- A336 gate cache (#5/#16) and per-ticket retry throttle (#25)
@@ -383,7 +387,7 @@ private:
       double r_usd; double lot = Lot(i, dist, r_usd);
       if(lot <= 0 || !RoomFor(r_usd)) return;
       if(!OrderAllowed(side, lot, en, why)) { Logger.Info("MIX", m_s[i].name + " skipped: " + why); return; }
-      string cm = StringFormat("m%d|%.2f|%I64d", i, r_usd, (long)bar);
+      string cm = StringFormat("m%d|%.2f|%I64d", i, r_usd, (long)bar) + (m_learn ? "|L" : "");
       if(Config.DryRun)
       {
          Logger.Info("MIX", StringFormat("DRY-RUN %s %s market lot=%.2f sl=%.2f no tp (not sent)", m_s[i].name, side == 1 ? "BUY" : "SELL", lot, st));
@@ -446,13 +450,15 @@ private:
          long en = HistoryDealGetInteger(dt, DEAL_ENTRY);
          if(en == DEAL_ENTRY_IN)
          {
-            string parts[]; if(StringSplit(HistoryDealGetString(dt, DEAL_COMMENT), StringGetCharacter("|", 0), parts) >= 2) risk[q] = StringToDouble(parts[1]);
+            string parts[]; int nparts = StringSplit(HistoryDealGetString(dt, DEAL_COMMENT), StringGetCharacter("|", 0), parts);
+            if(nparts >= 2) risk[q] = StringToDouble(parts[1]);
+            if(nparts >= 4 && parts[3] == "L") six[q] = -1;                    // A483: learning trades stay out of the ML track record
          }
          else if(en == DEAL_ENTRY_OUT || en == DEAL_ENTRY_OUT_BY) tout[q] = (datetime)HistoryDealGetInteger(dt, DEAL_TIME);
       }
       for(int q = 0; q < np; q++)
       {
-         if(tout[q] == 0 || PositionSelectByTicket((ulong)pid[q])) continue;
+         if(tout[q] == 0 || six[q] < 0 || PositionSelectByTicket((ulong)pid[q])) continue;
          HistPush(tout[q], six[q], (risk[q] > 0) ? pnl[q] / risk[q] : (pnl[q] > 0 ? 1.0 : -1.0));
       }
       Logger.Info("MIX", StringFormat("ML gate: %d closed mix trades loaded for the track-record inputs", ArraySize(m_hist_t)));
@@ -560,6 +566,7 @@ private:
       else if(inp_MixMLNews) src = " news file not ready: 23 inputs";
       bool ok = (p >= b);
       Logger.Info("MIX", StringFormat("%s ML p=%.3f base=%.3f%s -> %s", m_s[i].name, p, b, src, ok ? "take" : "skip"));
+      if(!ok && LearnModeOn()) { m_ml_learn = i; return true; }           // A483: demo learning mode: taken at the minimum lot, tagged
       return ok;
    }
 
@@ -575,7 +582,7 @@ private:
       double r_usd; double lot = Lot(i, dist, r_usd);
       if(lot <= 0 || !RoomFor(r_usd)) return;
       if(!OrderAllowed(side, lot, en, why)) { Logger.Info("MIX", m_s[i].name + " skipped: " + why); return; }
-      string cm = StringFormat("m%d|%.2f|%I64d", i, r_usd, (long)bar);
+      string cm = StringFormat("m%d|%.2f|%I64d", i, r_usd, (long)bar) + (m_learn ? "|L" : "");
       if(Config.DryRun)
       {
          Logger.Info("MIX", StringFormat("DRY-RUN %s %s market lot=%.2f sl=%.2f tp=%.2f (not sent)", m_s[i].name, side == 1 ? "BUY" : "SELL", lot, stop_px, tp_px));
@@ -962,8 +969,52 @@ private:
       return MathMax(0.0, MathMin(1.0, left / room));
    }
 
+   //--- A483: learning mode needs the input AND a demo account on MetaQuotes' own demo server (never a prop-firm or real account)
+   bool LearnModeOn()
+   {
+      if(!inp_MixLearnMinLot) return false;
+      if(AccountInfoInteger(ACCOUNT_TRADE_MODE) != ACCOUNT_TRADE_MODE_DEMO) return false;
+      return StringFind(AccountInfoString(ACCOUNT_SERVER), "MetaQuotes-Demo") == 0;
+   }
+
+   //--- A483: a strategy off in the preset, or one the ML gate skipped, goes in at the minimum lot in demo learning mode
+   bool LearnForced(int i)
+   {
+      bool f = LearnModeOn() && (m_s[i].weight <= 0 || m_ml_learn == i);
+      if(!f) m_ml_learn = -1;
+      return f;
+   }
+   double LearnLot(int i, double dist, double &risk_usd)
+   {
+      string fwhy = (m_s[i].weight <= 0) ? "strategy off in the preset" : "ML gate said skip";
+      m_ml_learn = -1;
+      MqlTick ft; double fvpp = ValuePerPriceLot();
+      if(dist <= 0 || fvpp <= 0 || !SymbolInfoTick(EA_SYMBOL, ft)) return 0.0;
+      double fsp = MathMax(0.0, ft.ask - ft.bid), feff = dist + fsp;
+      double fmin = SymbolInfoDouble(EA_SYMBOL, SYMBOL_VOLUME_MIN);
+      if(dist < MathMax(inp_MinStopUsd, 3.0 * fsp)) return 0.0;
+      if(fmin * feff * fvpp > AccountInfoDouble(ACCOUNT_EQUITY) * inp_MixLearnMaxRiskPct / 100.0)
+      {
+         Logger.Info("MIX", StringFormat("%s skipped: LEARN min lot risks %.2f > %.1f%% of equity", m_s[i].name, fmin * feff * fvpp, inp_MixLearnMaxRiskPct));
+         return 0.0;
+      }
+      m_learn = true; risk_usd = fmin * feff * fvpp;
+      Logger.Info("MIX", StringFormat("%s LEARN: %s, taken at min lot %.2f, risk %.2f (stop %.2f)", m_s[i].name, fwhy, fmin, risk_usd, dist));
+      return NormalizeDouble(fmin, 2);
+   }
+
+   bool LearnSmall(int i, double risk_min, double target, double dist)
+   {
+      if(!LearnModeOn() || risk_min > AccountInfoDouble(ACCOUNT_EQUITY) * inp_MixLearnMaxRiskPct / 100.0) return false;
+      Logger.Info("MIX", StringFormat("%s LEARN: min lot risks %.2f > 1.5 x budget %.2f (stop %.2f), taken on demo for the ML data", m_s[i].name, risk_min, target, dist));
+      m_learn = true;
+      return true;
+   }
+
    double Lot(int i, double dist, double &risk_usd)
    {
+      m_learn = false;
+      if(LearnForced(i)) return LearnLot(i, dist, risk_usd);                  // A483: demo learning mode
       double eq = AccountInfoDouble(ACCOUNT_EQUITY);
       double mult = !inp_MixStreakSizing ? 1.0 : ((m_s[i].last_r > 0.05) ? 1.5 : ((m_s[i].last_r < -0.05) ? 0.75 : 1.0));
       risk_usd = eq * inp_MixRiskPct / 100.0 * m_s[i].weight * mult * StageRiskMult() * CushionMult();   // A335 + A336 weight, A421 cushion
@@ -989,6 +1040,7 @@ private:
       if(lot < vmin)
       {
          if(vmin * eff * vpp <= 1.5 * target) lot = vmin;
+         else if(LearnSmall(i, vmin * eff * vpp, target, dist)) lot = vmin;   // A483: demo learning mode
          else
          {
             //--- A481: say why, so a quiet demo is not mistaken for a dead bot (11 Dec: 10 ML "take" setups, 0 orders, no reason logged)
@@ -1165,6 +1217,7 @@ private:
 
    void Act(int i, datetime bar)
    {
+      m_ml_learn = -1;                                          // A483: an ML-skip mark never carries over to another setup
       if(Positions(i) > 0 || Pendings(i) > 0) return;        // A336 (#7): one trade OR one pending per strategy
       if(PendingForBar(i, bar)) return;                       // A336 (#7): never twice for the same bar
       string why;
@@ -1189,7 +1242,7 @@ private:
          double dr_usd; double dlot = Lot(i, ddist, dr_usd);
          if(dlot <= 0 || !RoomFor(dr_usd)) return;
          if(!OrderAllowed(dside, dlot, den, why)) { Logger.Info("MIX", m_s[i].name + " skipped: " + why); return; }
-         string dcm = StringFormat("m%d|%.2f|%I64d", i, dr_usd, (long)bar);
+         string dcm = StringFormat("m%d|%.2f|%I64d", i, dr_usd, (long)bar) + (m_learn ? "|L" : "");
          if(Config.DryRun)
          {
             Logger.Info("MIX", StringFormat("DRY-RUN %s %s market lot=%.2f sl=%.2f no tp (not sent)", m_s[i].name, dside == 1 ? "BUY" : "SELL", dlot, dst));
@@ -1295,7 +1348,7 @@ private:
          double nr_usd; double nlot = Lot(i, ndist, nr_usd);
          if(nlot <= 0 || !RoomFor(nr_usd)) return;
          if(!OrderAllowed(nside, nlot, nen, why)) { Logger.Info("MIX", m_s[i].name + " skipped: " + why); return; }
-         string ncm = StringFormat("m%d|%.2f|%I64d", i, nr_usd, (long)bar);
+         string ncm = StringFormat("m%d|%.2f|%I64d", i, nr_usd, (long)bar) + (m_learn ? "|L" : "");
          if(Config.DryRun)
          {
             Logger.Info("MIX", StringFormat("DRY-RUN %s %s market lot=%.2f sl=%.2f move=%.2f ATR (not sent)", m_s[i].name, nside == 1 ? "BUY" : "SELL", nlot, nst, nmove));
@@ -1320,7 +1373,7 @@ private:
          double r_usd; double lot = Lot(i, risk, r_usd);
          if(lot <= 0 || !RoomFor(r_usd)) return;
          if(!OrderAllowed(side, lot, en, why)) { Logger.Info("MIX", m_s[i].name + " skipped: " + why); return; }   // A336 (#11/#15)
-         string cm = StringFormat("m%d|%.2f|%I64d", i, r_usd, (long)bar);
+         string cm = StringFormat("m%d|%.2f|%I64d", i, r_usd, (long)bar) + (m_learn ? "|L" : "");
          if(Config.DryRun)                                                 // A336 (#12 / G15)
          {
             Logger.Info("MIX", StringFormat("DRY-RUN %s %s market lot=%.2f sl=%.2f tp=%.2f (not sent)", m_s[i].name,
@@ -1358,7 +1411,7 @@ private:
       int lside = (!mirror) ? 1 : -1;
       if(!OrderAllowed(lside, lot, en, why)) { Logger.Info("MIX", m_s[i].name + " skipped: " + why); return; }   // A336 (#11/#15)
       datetime exp = TimeCurrent() + m_s[i].wait * PeriodSeconds(m_s[i].tf);
-      string cm = StringFormat("m%d|%.2f|%I64d", i, r_usd, (long)bar);
+      string cm = StringFormat("m%d|%.2f|%I64d", i, r_usd, (long)bar) + (m_learn ? "|L" : "");
       if(Config.DryRun)                                                    // A336 (#12 / G15)
       {
          Logger.Info("MIX", StringFormat("DRY-RUN %s %s limit %.2f lot=%.2f sl=%.2f tp=%.2f (not sent)", m_s[i].name,
@@ -1493,7 +1546,7 @@ private:
    }
 
 public:
-   CMixEngine() : m_atr15(INVALID_HANDLE), m_ready(false), m_last_news_check(0),
+   CMixEngine() : m_atr15(INVALID_HANDLE), m_learn(false), m_ml_learn(-1), m_ready(false), m_last_news_check(0),
                   m_gate_time(0), m_gate_ok(false), m_gate_hard(true), m_keep_slow(false), m_gate_why(""), m_gate_logged(""), m_thr_i(0), m_vp_next(0), m_emt_busy(0), m_smc_day(0), m_smc_n(0)
    {
       ArrayInitialize(m_thr_tk, 0);
@@ -1591,6 +1644,9 @@ public:
       TryReady();                                                  // A336 (#7): retried every tick until history loads
       Logger.Info("MIX", StringFormat("Mix engine init: %d strategies, risk %.2f%%, open-risk cap %.1f%%, lot cap %.2f, min stop %.2f, dry_run=%d, ready=%d",
                   MIX_N, inp_MixRiskPct, inp_MixMaxOpenRiskPct, inp_MixMaxLot, inp_MinStopUsd, (int)Config.DryRun, (int)m_ready));
+      if(inp_MixLearnMinLot)
+         Logger.Info("MIX", LearnModeOn() ? StringFormat("LEARN mode ON (demo): all %d strategies trade; setups that are off, ML-skipped or too small for the risk budget go in at the minimum lot, max %.1f%% of equity each", MIX_N, inp_MixLearnMaxRiskPct)
+                                         : "LEARN mode asked but OFF: not a MetaQuotes-Demo demo account");
       return true;
    }
 
@@ -1617,7 +1673,7 @@ public:
          if(bar == 0 || bar == m_s[i].last_bar) continue;
          if(!gate) continue;                                   // A336 (#6): bar kept until the gate opens
          m_s[i].last_bar = bar;
-         if(m_s[i].weight <= 0) continue;                      // A336: strategy switched off by its weight
+         if(!LearnModeOn()) { if(m_s[i].weight <= 0) continue; }  // A336: strategy switched off by its weight (A483: demo learning mode runs it at the minimum lot)
          Act(i, bar);
       }
    }
@@ -1659,7 +1715,7 @@ public:
       ulong pos = (ulong)HistoryDealGetInteger(trans.deal, DEAL_POSITION_ID);
       if(PositionSelectByTicket(pos)) return;                 // partial: wait for the full close
       if(!HistorySelectByPosition(pos)) return;
-      double pnl = 0.0, risk = 0.0;
+      double pnl = 0.0, risk = 0.0; bool learn = false;
       for(int d = 0; d < HistoryDealsTotal(); d++)
       {
          ulong dt = HistoryDealGetTicket(d);
@@ -1668,12 +1724,18 @@ public:
          {
             string cm = HistoryDealGetString(dt, DEAL_COMMENT);
             string parts[];
-            if(StringSplit(cm, StringGetCharacter("|", 0), parts) >= 2) risk = StringToDouble(parts[1]);
+            int np = StringSplit(cm, StringGetCharacter("|", 0), parts);
+            if(np >= 2) risk = StringToDouble(parts[1]);
+            if(np >= 4 && parts[3] == "L") learn = true;                     // A483: learning trade
          }
       }
-      m_s[i].last_r = (risk > 0) ? pnl / risk : (pnl > 0 ? 1.0 : -1.0);
-      HistPush((datetime)HistoryDealGetInteger(trans.deal, DEAL_TIME), i, m_s[i].last_r);   // A443: track-record inputs
-      Logger.Info("MIX", StringFormat("%s closed pnl=%.2f R=%.2f", m_s[i].name, pnl, m_s[i].last_r));
+      double rr = (risk > 0) ? pnl / risk : (pnl > 0 ? 1.0 : -1.0);
+      if(!learn)
+      {
+         m_s[i].last_r = rr;
+         HistPush((datetime)HistoryDealGetInteger(trans.deal, DEAL_TIME), i, m_s[i].last_r);   // A443: track-record inputs (A483: learning trades kept out)
+      }
+      Logger.Info("MIX", StringFormat("%s closed pnl=%.2f R=%.2f%s", m_s[i].name, pnl, rr, learn ? " learn=1" : ""));
    }
 };
 

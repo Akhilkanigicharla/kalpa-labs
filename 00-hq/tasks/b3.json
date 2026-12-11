@@ -1596,9 +1596,9 @@
   "context_chars": 30000,
   "id": "K371",
   "owner": "Goldfish",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-11T16:50:00Z",
-  "updated": "2026-12-11T16:50:00Z",
+  "updated": "2026-12-11T16:45:39Z",
   "tries": 0,
   "min_items": 5,
   "read": [
@@ -1614,9 +1614,9 @@
   "context_chars": 30000,
   "id": "K372",
   "owner": "Echo",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-11T16:50:00Z",
-  "updated": "2026-12-11T16:50:00Z",
+  "updated": "2026-12-11T16:46:28Z",
   "tries": 0,
   "min_items": 5,
   "read": [

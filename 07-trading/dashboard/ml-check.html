@@ -135,7 +135,7 @@ details p,details li{font-size:15px;max-width:70ch}
     <ul>
       <li><b>ML filter (the "brain"):</b> a model trained on years of gold data. For each setup it gives a score: its estimate, out of 100, that the trade wins.</li>
       <li><b>Pass mark:</b> how often that strategy won in the tests. A setup goes ahead only if its score is above it, so the filter keeps the better-than-usual ones.</li>
-      <li><b>Working</b> means the bot is alive, the filter is switched on and it is giving real, varied scores. <b>Waiting</b> means all is fine but no setup has come up yet; gold setups come mostly in London and New York hours, and none on weekends.</li>
+      <li><b>Working</b> means the bot is alive, the filter is switched on and it is giving real, varied scores. <b>Ready, no score yet</b> means all is switched on but no setup has come up yet; <b>Paused</b> means a safety guard is holding trades back; gold setups come mostly in London and New York hours, and none on weekends.</li>
       <li><b>Inputs:</b> the filter reads 23 market numbers. With the news file loaded it reads 3 more about gold news (26 in all).</li>
       <li><b>R:</b> a trade's result counted in risk units. +1R means it made what it risked; −1R means it lost what it risked.</li>
       <li>Blocked setups and later steps (risk limits, spread checks) are separate: a setup can pass the filter and still be skipped for safety.</li>
@@ -256,7 +256,7 @@ function verdict(M) {
   const last = [...inWeek].reverse().find(x => x.p !== null);
   const news = yes(S.newson) ? (last ? (last.inp === 26 ? "It is also reading the gold-news inputs (26 inputs)." : "It is reading 23 market inputs; the 3 gold-news inputs haven't loaded yet, so for now it judges like v1.2.") : (yes(S.nf) ? "The gold-news file is loaded." : "The gold-news file hasn't loaded yet, so the first setups will be judged on 23 market inputs.")) : "";
   if (!scored.length && nr) return {tone: "bad", word: "Not working", why: `The ML filter couldn't read its inputs for ${nr} setup${nr > 1 ? "s" : ""} this week, and the bot skips a setup it can't score.`, note: news};
-  if (!scored.length) return {tone: "ok", word: "Working, waiting", why: "The bot is running with the ML filter on, but no setup has reached the filter in the last 7 days.", note: (shut ? "The gold market is closed now. " : "Setups come mostly in London and New York hours. ") + news};
+  if (!scored.length) return {tone: "", word: "Ready, no score yet", why: "The bot is running with the ML filter switched on, but no setup has reached the filter in the last 7 days, so there is no score to check yet.", note: (shut ? "The gold market is closed now. " : "Setups come mostly in London and New York hours. ") + news};
   const ps = new Set(scored.map(x => x.p));
   if (scored.length >= 3 && ps.size === 1) return {tone: "warn", word: "Check needed", why: `The ML score was ${pct(scored[0].p)} for all ${scored.length} setups this week. A working model gives different scores to different setups.`, note: news};
   const t = M.count(inWeek, "take"), s = M.count(inWeek, "skip");

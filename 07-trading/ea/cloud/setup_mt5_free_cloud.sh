@@ -289,6 +289,12 @@ EOF
 systemctl daemon-reload; systemctl enable --now kalpa-news.timer; systemctl start kalpa-news.service || true
 ok "news tone timer on (file: MQL5/Files/kalpa_news_tone.csv)"
 fi
+# A481: read-only ML check feed for the private "Is the ML brain working?" page (no login or account data leaves)
+FEED_SH="$(dirname "$0")/install_mlfeed.sh"
+[ -f "$FEED_SH" ] || FEED_SH="$(dirname "${SRC_DIR:-./x}")/cloud/install_mlfeed.sh"
+if [ -f "$FEED_SH" ]; then
+  if bash "$FEED_SH"; then ok "ML check feed on"; else echo "    ML check feed not installed (the bot is not affected)"; fi
+fi
 # A480: kill switch, status and Telegram alerts (token only in /etc/kalpa/telegram.env, root, mode 600)
 # the scripts sit next to this one, or in the kit zip's cloud/ folder
 for t in kill status telegram; do

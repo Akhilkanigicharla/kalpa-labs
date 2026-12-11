@@ -1,0 +1,44 @@
+# A481: install (or update) the read-only ML check feed on the gold bot server, then run it once.
+# The feed only READS the EA's log in MQL5/Files and sends ML gate decisions to Akhil's PostHog project for the
+# private "Is the ML brain working?" page. It never touches MT5, the EA, presets or the account.
+# Uses the same ORACLE_HOST variable + ORACLE_SSH_KEY secret as gold-bot-deploy (set by Akhil).
+# This repo is public: the logs below print only counts and yes/no, never bot data, IPs or account details.
+name: gold-ml-feed
+on:
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: gold-bot-deploy, cancel-in-progress: false }   # never at the same time as a bot deploy
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test the feed
+        run: |
+          python3 -m pip install -q pytest==8.3.3
+          cd 07-trading && python3 -m pytest -q -p no:cacheprovider tests/test_mlfeed.py
+      - name: SSH key
+        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", HOST: "${{ vars.ORACLE_HOST }}" }
+        run: |
+          echo "::add-mask::$HOST"
+          [ -n "$KEY" ] || { echo "::error::ORACLE_SSH_KEY secret missing"; exit 1; }
+          [ -n "$HOST" ] || { echo "::error::ORACLE_HOST variable missing"; exit 1; }
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/oracle && chmod 600 ~/.ssh/oracle
+          ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null || { echo "::error::server does not answer on SSH"; exit 1; }
+      - name: Install and run once
+        env: { HOST: "${{ vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}" }
+        run: |
+          set -euo pipefail
+          echo "::add-mask::$HOST"
+          O=(-i "$HOME/.ssh/oracle" -o BatchMode=yes -o ConnectTimeout=20)
+          scp -q "${O[@]}" 07-trading/ea/cloud/kalpa_mlfeed.py 07-trading/ea/cloud/install_mlfeed.sh "$U@$HOST:~/"
+          ssh "${O[@]}" "$U@$HOST" 'sudo bash ~/install_mlfeed.sh ~/kalpa_mlfeed.py'
+          # dry run with a throw-away state: print only how many events of each kind it would send
+          ssh "${O[@]}" "$U@$HOST" 'sudo -u mt5 env KALPA_STATE=$(sudo -u mt5 mktemp -d) python3 /usr/local/bin/kalpa-mlfeed --dry-run | python3 -c "import sys,json,collections; c=collections.Counter(json.loads(l)[\"event\"] for l in sys.stdin); print(\"would send:\", dict(c))"'
+          ssh "${O[@]}" "$U@$HOST" 'sudo systemctl start kalpa-mlfeed.service && echo "first send: ok" || { echo "first send: failed"; sudo journalctl -u kalpa-mlfeed -n 5 --no-pager | grep -o "send failed ([A-Za-z]*)" || true; exit 1; }'
+          ssh "${O[@]}" "$U@$HOST" 'echo "timer: $(systemctl is-active kalpa-mlfeed.timer)"'
+      - name: Remove the key
+        if: always()
+        run: rm -f ~/.ssh/oracle

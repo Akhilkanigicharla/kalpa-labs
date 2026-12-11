@@ -1544,9 +1544,9 @@
   "world": "b3",
   "priority": "P2",
   "owner": "Echo",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-11T13:30:00Z",
-  "updated": "2026-12-11T14:47:13Z",
+  "updated": "2026-12-11T14:50:34Z",
   "tries": 1,
   "context_chars": 30000,
   "id": "K369",
@@ -1556,16 +1556,15 @@
   ],
   "output": "00-hq/knowledge/K369.md",
   "title": "A418 goldfish review: TS DSC SGT memory notes 23-31 (Educational concerns in Contemporary India)",
-  "details": "Read notes 23-31 (index 22-30) in the file (fields 'topic', 'en', 'te'). You are a B.Ed lecturer reading it cold. For each note, one table row: n | topic (first 6 words) | verdict (fine / wrong / unclear) | quoted words from the note (10+ words) | correction + a real source site name (write UNVERIFIED if unsure; never invent URLs) | Telugu says the same as English (yes/no + what differs). Check especially: Tbilisi 1977 objectives, M.C. Mehta 1991, NCERT population education project 1980, Census 2011 figures, PWD Act 1995 had 7 disabilities, Article 45 and 46 wording, RPwD free education 6-18.",
-  "vigil_notes": "FIX: incomplete, 5 of 9 required items. Write all 9, numbered 1 to 9."
+  "details": "Read notes 23-31 (index 22-30) in the file (fields 'topic', 'en', 'te'). You are a B.Ed lecturer reading it cold. For each note, one table row: n | topic (first 6 words) | verdict (fine / wrong / unclear) | quoted words from the note (10+ words) | correction + a real source site name (write UNVERIFIED if unsure; never invent URLs) | Telugu says the same as English (yes/no + what differs). Check especially: Tbilisi 1977 objectives, M.C. Mehta 1991, NCERT population education project 1980, Census 2011 figures, PWD Act 1995 had 7 disabilities, Article 45 and 46 wording, RPwD free education 6-18."
  },
  {
   "world": "b3",
   "priority": "P2",
   "owner": "Echo",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-11T13:30:00Z",
-  "updated": "2026-12-11T14:48:10Z",
+  "updated": "2026-12-11T14:51:29Z",
   "tries": 1,
   "context_chars": 30000,
   "id": "K370",
@@ -1575,7 +1574,6 @@
   ],
   "output": "00-hq/knowledge/K370.md",
   "title": "A418 research: facts for TS DSC SGT Part III 'Language-I Telugu' lines 1-5",
-  "details": "For each of the 5 Part III Telugu lines in the kit file (papers[0].sections[2].topics), list 4-6 exam facts a D.El.Ed student must know (poets and their works and titles, literary forms with one example each, language forms, grammar terms). One row per fact: n | line | fact (Telugu script with English gloss) | source (site name you are sure exists, else UNVERIFIED) | confidence. No invented URLs, no Hindi script.",
-  "vigil_notes": "FIX:\n- Mark all external literary facts not found in the repo files as UNVERIFIED.\n- Limit tables and lists to a maximum of 5 items.\n- Ensure all non-repo data strictly follows the UNVERIFIED rule."
+  "details": "For each of the 5 Part III Telugu lines in the kit file (papers[0].sections[2].topics), list 4-6 exam facts a D.El.Ed student must know (poets and their works and titles, literary forms with one example each, language forms, grammar terms). One row per fact: n | line | fact (Telugu script with English gloss) | source (site name you are sure exists, else UNVERIFIED) | confidence. No invented URLs, no Hindi script."
  }
 ]

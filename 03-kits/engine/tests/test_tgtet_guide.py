@@ -413,3 +413,30 @@ def test_memory_notes_for_paper2_cdp_lines_not_in_paper1():
         assert fact in text, fact
     assert "Paper II 'Child Development and Pedagogy' lines not in Paper I" in doc["review"]["source"]
     assert "6 Paper II CDP lines not in Paper I done 11 Dec 2026" in doc["review"]["open"]
+
+
+def test_memory_notes_for_paper2_telugu_lines_not_in_paper1():
+    """A418, 11 Dec 2026: the 7 Paper II 'Language I (Telugu)' pedagogy lines that differ from Paper I get EN + TE notes
+    right after the 6 CDP notes, pitched at Classes VI-VIII; numbers match in Telugu; no Hindi script, no UNVERIFIED."""
+    doc = json.loads((ROOT / "exam-kits/memory/tg-tet.json").read_text(encoding="utf-8"))
+    p1 = {t for s in KIT["papers"][0]["sections"] for t in s["topics"]}
+    tel2 = KIT["papers"][1]["sections"][1]
+    assert tel2["name"] == "Language I (Telugu)"
+    new = [t for t in tel2["topics"] if t not in p1]
+    assert len(new) == 7 and len(doc["notes"]) >= 231
+    assert [n["topic"] for n in doc["notes"][224:231]] == new
+    have = {n["topic"] for n in doc["notes"]}
+    assert all(t in have for t in tel2["topics"])
+    for n in doc["notes"][224:231]:
+        assert 120 <= len(n["en"]) <= 400 and 60 <= len(n["te"]) <= 400 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in doc["notes"][224:231])
+    for fact in ("Act 10 of 2018", "classical language in 2008", "Article 350A", "agglutinative", "Bullock Report 1975",
+                 "Halliday", "Bloom", "Herbart", "Dwight Allen", "36 minutes", "Dale", "DIKSHA", "FA1-FA4", "SA1, SA2",
+                 "Section 29(2)(h)", "RTE (Amendment) Act 2019"):
+        assert fact in text, fact
+    assert 6 + 6 + 12 + 6 + 6 == 36   # Indian micro-teaching cycle: teach, feedback, re-plan, re-teach, re-feedback
+    assert "Paper II 'Language I (Telugu)' lines not in Paper I" in doc["review"]["source"]
+    assert "7 Paper II Telugu lines not in Paper I done 11 Dec 2026" in doc["review"]["open"]

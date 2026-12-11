@@ -2121,5 +2121,26 @@
   "recurring": "goldfish",
   "updated": "2026-12-10T18:50:52Z",
   "output": "00-hq/knowledge/R-hq-goldfish-20261211.md"
+ },
+ {
+  "id": "R-hq-scorecard-20261212",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Ganaka",
+  "title": "Weekly scorecard: sign-ups, pilots, paid customers and rupees per world",
+  "details": "From the files given, write a table per world: free sign-ups, pilots, paid customers, rupees received this week and last week, and the launch board status. Use only numbers in the files; write 'no data' where a file has none and name the file that would hold it. Then 3 lines: the best-moving world, the stuck world, and the missing measurement that matters most.",
+  "read": [
+   "00-hq/revenue/received.csv",
+   "00-hq/launch/readiness.json",
+   "00-hq/leads/README.md",
+   "00-hq/status/worlds.json",
+   "00-hq/marketing/gtm/README.md"
+  ],
+  "status": "review",
+  "created": "2026-12-12T00:00:00Z",
+  "recurring": "scorecard",
+  "playbook": "research-synthesist",
+  "updated": "2026-12-11T18:41:45Z",
+  "output": "00-hq/knowledge/R-hq-scorecard-20261212.md"
  }
 ]

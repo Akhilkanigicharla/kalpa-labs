@@ -32,6 +32,7 @@ jobs:
           ssh -i ~/.ssh/k -o BatchMode=yes -o ConnectTimeout=20 "$U@$HOST" 'bash -s' <<'REMOTE' || echo "::error::SSH login failed (key not accepted for this server?)"
           echo "== host"; hostname; uname -m; uptime; free -m | head -2; df -h / | tail -1
           echo "== deploy log"; tail -n 25 ~/kalpa-deploy.log 2>/dev/null | cut -c1-200; pgrep -fa "setup_mt5|metaeditor|unzip|wine" | cut -c1-140 | head -8
+          echo "== mt5 build"; sudo -n bash -c 'M="/home/mt5/.wine/drive_c/Program Files/MetaTrader 5"; ls -la "$M/terminal64.exe"; J=$(ls -t "$M"/logs/*.log | head -1); echo "$J"; iconv -f UTF-16LE -t UTF-8 "$J" | grep -aiE "build|version|live ?update|MCP" | head -8 | cut -c1-200; grep -aiE "^\[|MCP|Server" "$M/config/common.ini" 2>/dev/null | head -20; ls "$M/config" 2>/dev/null' 2>&1 | head -40
           echo "== services"; systemctl list-units 'kalpa-*' --all --no-pager --no-legend 2>/dev/null; systemctl list-timers 'kalpa-*' --all --no-pager --no-legend 2>/dev/null
           echo "== docker"; (sudo -n docker ps --format '{{.Names}} {{.Image}} {{.Status}}' 2>/dev/null || echo "no docker")
           echo "== processes"; pgrep -fa 'terminal64|metaeditor|n8n|python|node' | cut -c1-140 | head -15

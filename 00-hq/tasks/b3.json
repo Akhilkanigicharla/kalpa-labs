@@ -1776,9 +1776,9 @@
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-12T00:00:00Z",
-  "updated": "2026-12-11T21:31:43Z",
+  "updated": "2026-12-11T21:32:52Z",
   "tries": 1,
   "min_items": 4,
   "id": "K377",
@@ -1788,7 +1788,6 @@
   ],
   "output": "00-hq/knowledge/K377.md",
   "title": "A418 research: facts for TS DSC SGT Part IV 'Language-II English' lines 16-19 (pedagogy)",
-  "details": "For Part IV English lines 16-19 in the kit file (papers[0].sections[3].topics[15:19]), list 4-6 exam facts a D.El.Ed student must know (methods, approaches, assessment), each with one example. One row per fact: n | line | fact | example | source (site name you are sure exists, else UNVERIFIED) | confidence. No invented URLs.",
-  "vigil_notes": "FIX:\n- Mark NCERT, British Council, Cambridge Assessment, and Khan Academy sources as UNVERIFIED unless explicitly found in repo files.\n- Remove row 6 since the list of fixes or draft items must be at most 5.\n- Reduce table to at most 5 rows (currently 6).\n- Ensure plain English only without broken formatting.\n- Check tone and rules compliance."
+  "details": "For Part IV English lines 16-19 in the kit file (papers[0].sections[3].topics[15:19]), list 4-6 exam facts a D.El.Ed student must know (methods, approaches, assessment), each with one example. One row per fact: n | line | fact | example | source (site name you are sure exists, else UNVERIFIED) | confidence. No invented URLs."
  }
 ]

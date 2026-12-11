@@ -1,10 +1,16 @@
 // Importers for people switching from OneTab and Session Buddy (E6). Pure functions: text in, Session out.
 // Formats were read from public exports and docs, not copied from any GPL/MPL code.
-import { CAPS, clip, type SavedTab, type SavedWindow, type Session, newId, safeUrl } from "./model";
+import { CAPS, clip, fingerprint, type SavedTab, type SavedWindow, type Session, newId, safeUrl } from "./model";
 
 export interface ImportPreview { session: Session; tabs: number; groups: number; skipped: number; format: string; sessions?: Session[] }
 /** Every session an import makes (v0.3 formats can make one per folder/collection). */
 export const sessionsOf = (p: ImportPreview) => p.sessions ?? [p.session];
+/** The parsed sessions not already stored as an import with the same tabs from the same app (a second Import press
+ *  or pasting the same export again adds nothing). */
+export function newImports(parsed: Session[], stored: Session[]): Session[] {
+  const have = new Set(stored.filter((s) => s.kind === "import").map((s) => `${s.source ?? ""}\n${fingerprint(s)}`));
+  return parsed.filter((s) => !have.has(`${s.source ?? ""}\n${fingerprint(s)}`));
+}
 
 /** OneTab "Export URLs" text: one "URL | Title" per line; a blank line starts a new tab group. */
 export function parseOneTab(text: string, now = Date.now()): ImportPreview {

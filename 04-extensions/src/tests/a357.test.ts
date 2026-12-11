@@ -8,25 +8,24 @@ import type { Session } from "../lib/model";
 
 const s = (over: Partial<Session> = {}): Session => ({ id: "a", name: "Work", createdAt: 1_000, kind: "manual",
   windows: [{ tabs: [{ url: "https://a.example/", title: "A" }], groups: [] }], ...over });
-const ids = () => "new-id";
 
 describe("restorePlan (backup restore vs newer edits)", () => {
-  it("adds a session that is not stored", () => expect(restorePlan(undefined, s(), ids)).toEqual([s()]));
-  it("same id and same tabs: writes nothing (restoring twice never doubles)", () => expect(restorePlan(s(), s(), ids)).toEqual([]));
+  it("adds a session that is not stored", () => expect(restorePlan(undefined, s())).toEqual([s()]));
+  it("same id and same tabs: writes nothing (restoring twice never doubles)", () => expect(restorePlan(s(), s())).toEqual([]));
   it("edit, then restore the old backup: the edit survives and the backup is kept as a copy", () => {
     const edited = s({ name: "Work 2", updatedAt: 5_000 });
-    const out = restorePlan(edited, s(), ids);
+    const out = restorePlan(edited, s());
     expect(out).toHaveLength(1);
-    expect(out[0]?.id).toBe("new-id");
+    expect(out[0]?.id).toBe("a-bkrs");
     expect(out[0]?.name).toMatch(/^Work \(from backup \d{1,2} [A-Z][a-z]{2}\)$/);
   });
   it("pre-updatedAt data with different tabs (same version): keeps both", () => {
     const local = s({ windows: [{ tabs: [{ url: "https://b.example/", title: "B" }], groups: [] }] });
-    expect(restorePlan(local, s(), ids)[0]?.id).toBe("new-id");
+    expect(restorePlan(local, s())[0]?.id).toBe("a-bkrs");
   });
   it("a strictly newer backup replaces the older stored copy", () => {
     const newer = s({ name: "Work 3", updatedAt: 9_000 });
-    expect(restorePlan(s({ updatedAt: 2_000 }), newer, ids)).toEqual([newer]);
+    expect(restorePlan(s({ updatedAt: 2_000 }), newer)).toEqual([newer]);
   });
   it("updatedAt survives a backup round trip; junk updatedAt is dropped", () => {
     const text = JSON.stringify(toBackup([s({ updatedAt: 7_000 }), s({ id: "b", updatedAt: "x" as unknown as number })]));
@@ -34,8 +33,13 @@ describe("restorePlan (backup restore vs newer edits)", () => {
     expect(p.sessions[0]?.updatedAt).toBe(7_000);
     expect(p.sessions[1]?.updatedAt).toBeUndefined();
   });
+  it("restoring the same old backup twice after an edit keeps one copy (same id both times)", () => {
+    const store = new Map<string, Session>([["a", s({ name: "Work 2", updatedAt: 5_000 })]]);
+    for (let i = 0; i < 2; i++) for (const x of restorePlan(store.get("a"), s())) store.set(x.id, x);
+    expect([...store.keys()]).toEqual(["a", "a-bkrs"]);
+  });
   it("a long name stays within the name cap", () => {
-    const out = restorePlan(s({ name: "x".repeat(200), updatedAt: 9 }), s({ name: "y".repeat(200) }), ids);
+    const out = restorePlan(s({ name: "x".repeat(200), updatedAt: 9 }), s({ name: "y".repeat(200) }));
     expect(out[0]?.name.length).toBeLessThanOrEqual(200);
   });
 });

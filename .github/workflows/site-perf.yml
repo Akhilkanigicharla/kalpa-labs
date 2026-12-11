@@ -41,7 +41,7 @@ jobs:
         run: python 00-hq/site/tests/perf_audit.py _after _perf --label after
       - name: Before vs after
         run: |
-          python 00-hq/site/tests/perf_compare.py _perf/before.json _perf/after.json 2>&1 > _perf/TABLE.md
+          { python 00-hq/site/tests/perf_compare.py _perf/before.json _perf/after.json > _perf/TABLE.md; } 2>&1
           cat _perf/TABLE.md >> "$GITHUB_STEP_SUMMARY"
       - name: Publish results for review (perf/* branches only)
         if: startsWith(github.ref, 'refs/heads/perf/')

@@ -414,9 +414,10 @@ const walkers=WALK.map(([b,name,tool,tasks],k)=>{ const col='var('+BR[b][4]+')';
  const front=tfront.children[b], p=paths[b], L=G(p).getTotalLength();
  const g=el('g',{class:'walker'},front); const inner=el('g',{},g); bot(inner,col,'working',tool);
  const bub=document.createElement('div'); bub.className='bub'; bub.style.setProperty('--c',col); bubbles.append(bub);
- return {g,p,L,t:.42+k*.08,v:(k%2?-1:1)*.045,name,tasks,n:k,bub,on:false};});
+ const pts=[]; for(let i=0;i<=96;i++){const q=G(p).getPointAtLength(L*i/96);pts.push([q.x,q.y]);} // perf: path read once, not twice per frame
+ return {g,p,L,pts,t:.42+k*.08,v:(k%2?-1:1)*.045,name,tasks,n:k,bub,on:false};});
 function placeBot(w,time){
- const pt=G(w.p).getPointAtLength(w.L*w.t), a=G(w.p).getPointAtLength(Math.min(w.L,w.L*w.t+1)), dir=a.x>=pt.x?1:-1, face=w.v*dir>0?1:-1;
+ const f=w.t*96, i=Math.min(95,f|0), u=f-i, A=w.pts[i], B=w.pts[i+1], pt={x:A[0]+(B[0]-A[0])*u, y:A[1]+(B[1]-A[1])*u}, dir=B[0]>=A[0]?1:-1, face=w.v*dir>0?1:-1;
  const bob=reduce?0:Math.abs(Math.sin(time*6+w.n))*1.6;
  w.g.setAttribute('transform',`translate(${pt.x.toFixed(1)} ${(pt.y-5-bob).toFixed(1)}) scale(${face} 1)`);}
 function placeBubble(w){
@@ -537,7 +538,8 @@ requestAnimationFrame(function windLayer(){
  // text zones: leaves fade almost away while they pass over words, so nothing is ever hard to read
  // perf: text boxes are measured in page coordinates once, and again only when the page size or language changes
  // (before: every element's box was read 4 times a second, which forced a full layout on phones)
- const TXT=[...document.querySelectorAll('h1,h2,h3,p,li,label,.btn,.stat,.flabel,.trust span,input,select,textarea')]; let ALLZ=[],ZONES=[],SY=0;
+ // only the parts of the page the leaves can reach while they fly (the layer stops once the top of the page is gone)
+ const TXT=[...document.querySelectorAll('header.top,.hero,#demo')].flatMap(r=>[...r.querySelectorAll('h1,h2,h3,p,li,label,.btn,.stat,.flabel,.trust span,input,select,textarea')]); let ALLZ=[],ZONES=[],SY=0;
  function measure(){const sx=scrollX,sy=scrollY;ALLZ=[];for(const e of TXT){const r=e.getBoundingClientRect();if(r.width)ALLZ.push([r.left+sx-6,r.top+sy-6,r.right+sx+6,r.bottom+sy+6]);}ZSTALE=false;}
  function zones(){if(ZSTALE)measure();SY=scrollY;const sx=scrollX;ZONES=ALLZ.filter(z=>z[3]>SY-20&&z[1]<SY+H+20).map(z=>[z[0]-sx,z[1]-SY,z[2]-sx,z[3]-SY]);}
  if(window.ResizeObserver)new ResizeObserver(()=>{ZSTALE=true;}).observe(document.body);

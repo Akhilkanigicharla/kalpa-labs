@@ -1360,8 +1360,8 @@
   "owner": "Echo",
   "status": "todo",
   "created": "2026-12-11T00:45:00Z",
-  "updated": "2026-12-11T02:45:48Z",
-  "tries": 1,
+  "updated": "2026-12-11T03:55:06Z",
+  "tries": 2,
   "context_chars": 30000,
   "id": "K358",
   "min_items": 6,
@@ -1371,7 +1371,7 @@
   "output": "00-hq/knowledge/K358.md",
   "title": "A418 research: Telangana SCERT academic standards for Telugu (Classes VI-VIII) and the CCE formative-tool marks",
   "details": "List, as a table, the academic standards Telangana SCERT Telugu textbooks for Classes VI-VIII print (Telugu name + English meaning), and the CCE formative assessment tools with their marks for Classes VI-VIII in Telangana. Columns: n | item | Telugu | English | source URL (scert.telangana.gov.in, schooledu.telangana.gov.in or a textbook PDF) | date read. Mark any row without an official source [UNVERIFIED]. Do not invent rows.",
-  "vigil_notes": "FIX: incomplete, 1 of 6 required items. Write all 6, numbered 1 to 6."
+  "vigil_notes": "FIX:\n* Reduce the table to at most 5 rows to comply with the list length rule.\n* Remove or mark unverified dates that do not appear in the repo files."
  },
  {
   "world": "b3",
@@ -1379,8 +1379,8 @@
   "owner": "Echo",
   "status": "todo",
   "created": "2026-12-11T02:40:00Z",
-  "updated": "2026-12-11T02:40:00Z",
-  "tries": 0,
+  "updated": "2026-12-11T03:55:56Z",
+  "tries": 1,
   "context_chars": 30000,
   "id": "K359",
   "min_items": 13,
@@ -1389,7 +1389,8 @@
   ],
   "output": "00-hq/knowledge/K359.md",
   "title": "A418 goldfish review: TG TET memory notes for the 13 Paper II 'Language II (English): Content' grammar lines not in Paper I",
-  "details": "The text you get is a slice of 03-kits/exam-kits/memory/tg-tet.json holding notes (fields 'topic', 'en', 'te'). You are a B.Ed English-method lecturer reading it cold. A row may say 'fine' only if you quote, in the 'quoted words' column, one exact sentence (10+ words) copied from that note's 'en' field. Otherwise quote the exact wrong words, say what is wrong, and give the correct rule with a standard grammar book (Wren & Martin, Swan's Practical English Usage). Also say if a Telugu note does not say the same as its English note, and flag clumsy Telugu wording. Do not invent lines. Columns: n | topic (first 6 words) | verdict (fine / wrong) | quoted words | correction + source. Check especially: by-phrase optional in the passive, a/an by sound, senior/junior take 'to', 3 kinds of subordinate clause, 10 modals listed, frequency adverbs after 'be', 7 FANBOYS, backshift in reported speech, synthesis methods, 5 phrase kinds, formal letter layout, precis about one third, spelling list."
+  "details": "The text you get is a slice of 03-kits/exam-kits/memory/tg-tet.json holding notes (fields 'topic', 'en', 'te'). You are a B.Ed English-method lecturer reading it cold. A row may say 'fine' only if you quote, in the 'quoted words' column, one exact sentence (10+ words) copied from that note's 'en' field. Otherwise quote the exact wrong words, say what is wrong, and give the correct rule with a standard grammar book (Wren & Martin, Swan's Practical English Usage). Also say if a Telugu note does not say the same as its English note, and flag clumsy Telugu wording. Do not invent lines. Columns: n | topic (first 6 words) | verdict (fine / wrong) | quoted words | correction + source. Check especially: by-phrase optional in the passive, a/an by sound, senior/junior take 'to', 3 kinds of subordinate clause, 10 modals listed, frequency adverbs after 'be', 7 FANBOYS, backshift in reported speech, synthesis methods, 5 phrase kinds, formal letter layout, precis about one third, spelling list.",
+  "vigil_notes": "FIX: incomplete, 5 of 13 required items. Write all 13, numbered 1 to 13."
  },
  {
   "world": "b3",

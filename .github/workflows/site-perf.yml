@@ -38,9 +38,15 @@ jobs:
           stage origin/main _before
           stage HEAD _after
       - name: Measure before
-        run: python 00-hq/site/tests/perf_audit.py _before _perf --label before $QUICK
+        run: |
+          # QUICK holds several flags on purpose, so it is left unquoted
+          # shellcheck disable=SC2086
+          python 00-hq/site/tests/perf_audit.py _before _perf --label before $QUICK
       - name: Measure after
-        run: python 00-hq/site/tests/perf_audit.py _after _perf --label after $QUICK
+        run: |
+          # QUICK holds several flags on purpose, so it is left unquoted
+          # shellcheck disable=SC2086
+          python 00-hq/site/tests/perf_audit.py _after _perf --label after $QUICK
       - name: Before vs after
         run: |
           { python 00-hq/site/tests/perf_compare.py _perf/before.json _perf/after.json > _perf/TABLE.md; } 2>&1

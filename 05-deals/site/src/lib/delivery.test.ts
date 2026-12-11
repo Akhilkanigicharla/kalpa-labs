@@ -1,10 +1,13 @@
 // A21 / K-06: kit delivery after a Razorpay payment. Fake payloads and fake secrets only.
 import { describe, expect, test } from "vitest";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { handleWebhook, deliveryStatus, stampedGuide, memoryStore, PRODUCTS } from "./delivery";
+import { kitBySlug } from "./kits";
+import { POLL_DELAYS_MS } from "./poll";
 
 const SECRET = "test_webhook_secret_not_real";
 const COPY = { "tax-sip-2026-27:kit": "https://docs.google.com/spreadsheets/d/FAKE_TAX/copy", "gate-2027:kit": "https://docs.google.com/spreadsheets/d/FAKE_GATE_KIT/copy", "gate-2027:pro": "https://docs.google.com/spreadsheets/d/FAKE_GATE_PRO/copy" };
@@ -75,6 +78,66 @@ describe("delivery", () => {
     expect(await deliveryStatus("pay_TESTabcdefgh12", e)).toEqual({ state: "paid", kit: "tax-sip-2026-27", tier: "kit", copyUrl: COPY["tax-sip-2026-27:kit"], name: PRODUCTS["tax-sip-2026-27"].name });
     expect((await deliveryStatus("pay_UNKNOWN00000001", e)).state).toBe("pending");
     expect((await deliveryStatus("../etc/passwd", e)).state).toBe("invalid");
+  });
+
+  test("a review order is queued under review:<payId> so the owner can find it", async () => {
+    const e = env(); const body = payment({ amount: 100 });
+    await handleWebhook(body, await sign(body), "evt_rv", e);
+    expect(JSON.parse((await e.store.get("review:pay_TESTabcdefgh12"))!)).toMatchObject({ reason: "amount does not match the price" });
+    const ok = payment({ id: "pay_TESTfineorder1" }); await handleWebhook(ok, await sign(ok), "evt_rv2", e);
+    expect(await e.store.get("review:pay_TESTfineorder1")).toBeNull();
+  });
+
+  test("early bird on: ₹99 for the ₹199 Kit is delivered; off, ₹99 goes to review", async () => {
+    const eb = kitBySlug("gate-2027").tiers.find((t) => t.id === "kit")!.earlyBird!; const was = eb.active;
+    const b = (id: string) => payment({ id, amount: 9900, notes: { kit: "gate-2027", tier: "kit", age_consent: "yes" } });
+    try {
+      eb.active = true; const e = env(); const b1 = b("pay_TESTearly00001");
+      expect(await handleWebhook(b1, await sign(b1), "evt_eb1", e)).toMatchObject({ result: "delivered" });
+      eb.active = false; const b2 = b("pay_TESTearly00002");
+      expect(await handleWebhook(b2, await sign(b2), "evt_eb2", e)).toMatchObject({ result: "review" });
+    } finally { eb.active = was; }
+  });
+
+  test("a refund closes the order, and a late or repeated captured event can't re-open it", async () => {
+    const refund = (ev: string, id: string) => JSON.stringify({ event: ev, payload: { refund: { entity: { id: "rfnd_TEST0000001", payment_id: id, amount: 19900 } }, payment: { entity: { id } } } });
+    const e = env(); const cap = payment(); await handleWebhook(cap, await sign(cap), "evt_r1", e);
+    const r = refund("payment.refunded", "pay_TESTabcdefgh12");
+    expect(await handleWebhook(r, await sign(r), "evt_r2", e)).toMatchObject({ status: 200, result: "refunded" });
+    expect((await deliveryStatus("pay_TESTabcdefgh12", e)).state).toBe("refunded");
+    await handleWebhook(cap, await sign(cap), "evt_r3", e); // captured sent again under a new event ID
+    expect((await deliveryStatus("pay_TESTabcdefgh12", e)).state).toBe("refunded");
+    // out of order: refund.processed arrives before payment.captured
+    const id = "pay_TESTrefundfirst"; const r2 = refund("refund.processed", id);
+    expect(await handleWebhook(r2, await sign(r2), "evt_r4", e)).toMatchObject({ result: "refunded" });
+    const cap2 = payment({ id }); await handleWebhook(cap2, await sign(cap2), "evt_r5", e);
+    expect((await deliveryStatus(id, e)).state).toBe("refunded");
+  });
+
+  test("a paid kit with no copy link set still confirms (PDF works) and is queued for review", async () => {
+    const e = env(); const b = payment({ id: "pay_TESTupscpro001", amount: 29900, notes: { kit: "upsc-2027", tier: "pro", age_consent: "yes" } });
+    expect(await handleWebhook(b, await sign(b), "evt_nc", e)).toMatchObject({ result: "delivered" });
+    expect(await deliveryStatus("pay_TESTupscpro001", e)).toMatchObject({ state: "paid", copyUrl: null });
+    expect(JSON.parse((await e.store.get("review:pay_TESTupscpro001"))!).reason).toMatch(/no copy link/);
+  });
+
+  test("the order keeps the kit name, so a kit later removed from the site still shows its name", async () => {
+    const e = env(); const body = payment(); await handleWebhook(body, await sign(body), "evt_nm", e);
+    expect(JSON.parse((await e.store.get("pay:pay_TESTabcdefgh12"))!).name).toBe(PRODUCTS["tax-sip-2026-27"].name);
+    await e.store.put("pay:pay_TESTretired0001", JSON.stringify({ paymentId: "pay_TESTretired0001", kit: "old-kit-2025", tier: "kit", name: "Old Kit 2025", status: "paid" }));
+    expect(await deliveryStatus("pay_TESTretired0001", e)).toMatchObject({ state: "paid", name: "Old Kit 2025", copyUrl: null });
+  });
+
+  test("every priced kit:tier is in the runbook's KIT_COPY_URLS list", () => {
+    const runbook = readFileSync(fileURLToPath(new URL("../../../../03-kits/delivery.md", import.meta.url)), "utf8");
+    const keys = [...(/`KIT_COPY_URLS` = `([^`]*)`/.exec(runbook)?.[1] ?? "").matchAll(/"([\w-]+:\w+)"/g)].map((m) => m[1]);
+    for (const [slug, p] of Object.entries(PRODUCTS)) for (const tier of Object.keys(p.tiers)) expect(keys).toContain(`${slug}:${tier}`);
+  });
+
+  test("the thank-you page keeps polling for at least 3 minutes (KV can cache a not-found read ~60 s), 3 s then 10 s", () => {
+    expect(POLL_DELAYS_MS.reduce((a, b) => a + b, 0)).toBeGreaterThanOrEqual(180000);
+    expect(POLL_DELAYS_MS[0]).toBe(3000); expect(POLL_DELAYS_MS.at(-1)).toBe(10000);
+    expect(POLL_DELAYS_MS.every((d, i) => i === 0 || d >= POLL_DELAYS_MS[i - 1])).toBe(true);
   });
 
   test("the guide PDF is stamped with the buyer's email and payment ID on every page", async () => {

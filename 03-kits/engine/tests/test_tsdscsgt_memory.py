@@ -93,3 +93,19 @@ def test_memory_notes_for_part_iii_telugu_lines_1_to_5():
                  "5 parts of speech", "8 vibhaktulu", "dvigu"):
         assert fact in text, fact
     assert "Part III lines 1-5 done 11 Dec 2026" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_part_iv_english_lines_1_to_5():
+    eng = KIT["papers"][0]["sections"][3]
+    assert eng["name"] == "Part IV: Language-II (English)" and len(eng["topics"]) == 19
+    assert [n["topic"] for n in DOC["notes"][36:41]] == eng["topics"][:5]
+    for n in DOC["notes"][36:41]:
+        assert 120 <= len(n["en"]) <= 400 and 60 <= len(n["te"]) <= 400 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][36:41])
+    for fact in ("8 parts of speech", "FANBOYS", "12 tenses", "an hour", "a university", "much (uncountable)",
+                 "between (2)", "since + a point of time", "on 15 August"):
+        assert fact in text, fact
+    assert "Part IV English lines 1-5 done 12 Dec 2026" in DOC["review"]["open"]

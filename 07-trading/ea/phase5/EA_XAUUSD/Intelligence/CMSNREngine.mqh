@@ -326,7 +326,8 @@ void CalendarLog(string why)
    if(g_cal_last_log != 0 && TimeCurrent() - g_cal_last_log < 3600) return;
    g_cal_last_log = TimeCurrent();
    //--- A481: the backup US schedule keeps trading on while it covers today; only say BLOCKED when it does not
-   if(ScheduleCovers())
+   bool covered = ScheduleCovers();
+   if(covered)
       Logger.Warn("NEWS_CAL", "Economic calendar unavailable - using the backup US news schedule, entries allowed", why);
    else
       Logger.Error("NEWS_CAL", "Economic calendar unavailable - NEW ENTRIES BLOCKED (fail closed)", why);

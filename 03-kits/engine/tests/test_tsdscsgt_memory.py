@@ -1,0 +1,32 @@
+"""TS DSC SGT memory notes (A418, 11 Dec 2026): one EN + TE note per official 'Perspectives in Education' line, in syllabus order."""
+import json
+import pathlib
+import re
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+KIT = json.loads((ROOT / "exam-kits/exams/ts-dsc-sgt.json").read_text(encoding="utf-8"))
+DOC = json.loads((ROOT / "exam-kits/memory/ts-dsc-sgt.json").read_text(encoding="utf-8"))
+PERSP = KIT["papers"][0]["sections"][1]
+
+
+def test_notes_sit_only_on_real_official_lines():
+    lines = {t for s in KIT["papers"][0]["sections"] for t in s["topics"]}
+    assert DOC["exam"] == "ts-dsc-sgt" and DOC["review"]["source"] and DOC["review"]["open"]
+    assert all(n["topic"] in lines for n in DOC["notes"])
+
+
+def test_memory_notes_for_perspectives_lines_1_to_11():
+    assert PERSP["name"] == "Part II: Perspectives in Education" and len(PERSP["topics"]) == 31
+    assert [n["topic"] for n in DOC["notes"][:11]] == PERSP["topics"][:11]
+    for n in DOC["notes"][:11]:
+        assert 120 <= len(n["en"]) <= 400 and 60 <= len(n["te"]) <= 400 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][:11])
+    for fact in ("Charter Act 1813", "Macaulay's Minute 1835", "Wood's Despatch 1854", "Hunter Commission 1882",
+                 "Kothari Commission 1964-66", "NEP 2020 (5+3+3+4", "John Adams", "John Dewey", "Rishi Valley School (1926)",
+                 "Bal Mandir (1920)", "RTE Section 17", "RTE Section 28", "RTE Section 21", "Article 21A",
+                 "Theodore Schultz 1961", "Beti Bachao Beti Padhao (2015)", "cause and an effect"):
+        assert fact in text, fact
+    assert "Part II lines 1-11 done 11 Dec 2026" in DOC["review"]["open"]

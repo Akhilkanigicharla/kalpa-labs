@@ -1379,9 +1379,9 @@
   "world": "b3",
   "priority": "P2",
   "owner": "Echo",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-11T02:40:00Z",
-  "updated": "2026-12-11T04:46:49Z",
+  "updated": "2026-12-11T07:10:00Z",
   "tries": 1,
   "context_chars": 30000,
   "id": "K359",
@@ -1442,5 +1442,38 @@
   "output": "00-hq/knowledge/K362.md",
   "title": "A418 research: Telangana SCERT English (Classes VI-VIII) academic standards and the CCE formative/summative tools and marks",
   "details": "List, one row each, the academic standards Telangana SCERT uses for English in Classes VI-VIII, and the CCE pattern (FA1-FA4 tools and marks, SA1/SA2 marks) for English in TS government schools. Columns: n | item | detail | year | source URL | confidence. Use only scert.telangana.gov.in, schooledu.telangana.gov.in or a TS SCERT textbook/teacher handbook PDF; write UNVERIFIED where you cannot source it. Do not invent URLs."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "status": "todo",
+  "created": "2026-12-11T07:10:00Z",
+  "updated": "2026-12-11T07:10:00Z",
+  "tries": 0,
+  "context_chars": 30000,
+  "id": "K363",
+  "min_items": 11,
+  "read": [
+   "03-kits/exam-kits/memory/ts-dsc-sgt.json#L1-L65"
+  ],
+  "output": "00-hq/knowledge/K363.md",
+  "title": "A418 goldfish review: TS DSC SGT memory notes for the 11 'Perspectives in Education' lines (history, philosophy, sociology of education)",
+  "details": "The text you get is 03-kits/exam-kits/memory/ts-dsc-sgt.json holding notes (fields 'topic', 'en', 'te'). You are a B.Ed 'Perspectives in Education' lecturer reading it cold. One table row per note, 11 rows: n | topic (first 6 words) | verdict (fine / wrong / unclear) | quoted words | correction + source. A row may say 'fine' only if you quote, in 'quoted words', one exact sentence (10+ words) copied from that note's 'en' field. 'wrong' needs the exact wrong words quoted and a source URL for the correction. Check years, names, Article and Section numbers, and that the Telugu says the same as the English. Do not invent sources."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "status": "todo",
+  "created": "2026-12-11T07:10:00Z",
+  "updated": "2026-12-11T07:10:00Z",
+  "tries": 0,
+  "context_chars": 30000,
+  "id": "K364",
+  "min_items": 20,
+  "output": "00-hq/knowledge/K364.md",
+  "title": "A418 research: facts for TS DSC SGT 'Perspectives in Education' lines 12-31 (child development, professional development of teachers, contemporary concerns)",
+  "details": "For the Telangana DSC (TRT) SGT exam, Part II Perspectives in Education, list the key facts a candidate must know, one table row per line, 20 rows: (12) methods of child study; (13) principles of development; (14) stages of development, Piaget, Erikson, Chomsky, Kohlberg; (15) individual differences; (16) learning theories, Vygotsky; (17) teaching as a profession; (18) pre-service and in-service; (19) approaches to professional development, action research, CPD; (20) NCF-2005, NCFTE-2009, NCFSE-2023; (21) teacher autonomy and accountability; (22) NCERT, NCTE, RCI, SCERT, IASE, CTE, DIET (year set up, role); (23) environmental education; (24) population education; (25) adolescence education, life skills (WHO 10 life skills); (26) inclusive education; (27) LPG and education; (28) value education; (29) health, wellbeing, yoga education; (30) ICT, OER (DIKSHA, e-Pathshala, NROER, SWAYAM); (31) constitutional provisions, RTE 2009, RPwD Act 2016 (21 disabilities). Columns: n | line | fact | year/number | source URL | confidence. Give only facts you can source; write UNVERIFIED where you cannot. Do not invent books, years or URLs."
  }
 ]

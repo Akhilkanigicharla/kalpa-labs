@@ -219,6 +219,10 @@ def main(path, out_dir=None):
             print("LEGS", vn, res[vn]["legs_used"])
     for y in range(2020, 2027):
         d = summary(conf[conf.t_in.dt.year == y], "r_v14_now", False); g = summary(conf[conf.t_in.dt.year == y], "r_grid3_trail", True)
+        for sname in t.strategy.unique():
+            c = conf[(conf.t_in.dt.year == y) & (conf.strategy == sname)]; a = hi[(hi.t_in.dt.year == y) & (hi.strategy == sname)]
+            print("YEAR_STRAT", y, sname, "all", [summary(a, "r_v14_now", False).get(k) for k in ("trades", "r", "usd_10k")],
+                  "conf", [summary(c, "r_v14_now", False).get(k) for k in ("trades", "r", "usd_10k")])
         print("YEAR_CONF", y, [d.get(k) for k in keys], "grid", [g.get(k) for k in ("r", "usd_10k", "max_dd_usd")])
     print("today", json.dumps(res["today"], indent=1)); return 0
 

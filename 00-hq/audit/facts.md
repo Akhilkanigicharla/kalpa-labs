@@ -97,10 +97,10 @@
 | Licences: genai-prices MIT, presidio-analyzer MIT, Comp AI (trycompai/comp) AGPL-3.0 | VERIFIED | 2026-11-03 | installed package metadata (pip); github.com/trycompai/comp README + org page |
 | GST registration threshold for services ₹20 L (Telangana keeps ₹20 L; goods ₹40 L) | VERIFIED | 2026-11-03 | razorpay.com/learn/gst-registration-limits; indiafilings.com GST exemption limit |
 | USD/INR ~₹94.7–94.9 (2–3 Nov 2026) | VERIFIED | 2026-11-03 | hdfcsky.com rupee reports 2 + 3 Nov 2026 |
-| AlgoTest pricing: one-time credit packs (Starter ₹399/400 credits, never expire); backtest 1 credit, paper 50/strategy/28 days, live 100; 25 free backtests a week. Not a monthly plan | VERIFIED (2 official pages) | 2026-11-05 | docs.algotest.in/getting-started/buy-plan; docs.algotest.in/product-blogs/detailed-pricing-algotest |
-| STT from 1 Apr 2026: futures sale 0.05% (was 0.02%), option premium sale 0.15% (was 0.10%) | VERIFIED | 2026-11-05 | cleartax.in/s/securities-transaction-tax-stt; icicidirect.com STT Budget 2026 article |
+| AlgoTest pricing: one-time credit packs Starter ₹499/500 credits (also ₹999/1,100, ₹2,499/3,000, ₹5,999/7,500), never expire; paper 50 and live 100 credits/strategy/28 days; backtests 100 for 100 credits or unlimited 599 credits/7 days. "25 free backtests a week" NOT on the pricing page | VERIFIED (prices) / UNVERIFIED (free backtests) | 2026-12-11 | algotest.in/blog/pricing.md; algotest.in/blog/detailed-pricing-information-for-algotest |
+| STT from 1 Apr 2026: futures sale 0.05% (was 0.02%), option premium sale 0.15% (was 0.10%) | VERIFIED | 2026-12-11 | zerodha.com/marketintel/bulletin/445377; businesstoday.in (26 Mar 2026) |
 | SEBI FY25 study: over 91% of individual equity F&O traders lost money | VERIFIED | 2026-11-05 | business-standard.com (7 Jul 2025); moneylife.in |
-| SEBI circular 8 May 2026 (in force 1 Jul 2026): uniform 30-day lag for sharing/using price data for education | VERIFIED | 2026-11-05 | corplawupdates.in; livelawbiz.com |
+| SEBI circular 8 May 2026 (in force 1 Jul 2026): uniform 30-day lag for sharing/using price data for education; no naming securities (incl. code names) to suggest moves | VERIFIED | 2026-12-11 | taxguru.in/sebi/norms-sharing-usage-price-data-educational-purposes.html; kotakneo.com news |
 | Index derivatives minimum contract value ₹15–20 lakh (from 20 Nov 2024) | VERIFIED | 2026-11-05 | navia.co.in; moneylife.in |
 | SEBI RA deposit ₹1 L up to 150 clients (₹2 L/5 L/10 L tiers); part-time RAs must register; NISM XV | VERIFIED | 2026-11-05 | taxguru.in RA regulations 2025 + deposit procedure |
 | Income-tax Act 2025 (tax year 2026-27 on): 234B/C → s.447/448, 112A → s.198, tax audit 44AB → s.63 (₹1 cr / ₹10 cr if cash ≤5%) | VERIFIED | 2026-11-05 | finlecture.in mapping; taxguru.in s.63 FAQ |
@@ -155,7 +155,7 @@
 | AIGP exam $799 non-member / $649 member (re-checked) | VERIFIED (2 sources) | 2026-11-06 | aipolicydesk (IAPP store screenshot 29 Oct 2026); open-exam-prep |
 | TGPSC Group 2 2026 notification not released (as of late Sept/Nov 2026) | VERIFIED (2 sources) | 2026-11-06 | testbook.com; sreedharscce.com (SEO pages claiming release disagree on dates: ignored) |
 | SEBI retail algo: <10 orders/sec no strategy registration; static IP whitelist; daily 2FA; from 1 Apr 2026 | VERIFIED (2+ sources) | 2026-11-06 | FYERS support; Angel One; aliceblueonline; tradejini |
-| Zerodha Kite Connect Personal free (no data), Connect ₹500/month with data | VERIFIED (2 sources) | 2026-11-06 | support.zerodha.com; onetradejournal |
+| Zerodha Kite Connect Personal free (no data), Connect ₹500/month per app with live + historical data; from Nov 2026 ₹500+ brokerage in a month earns 500 credits for next renewal | VERIFIED | 2026-12-11 | support.zerodha.com (charges for Kite APIs); kite.trade forum ₹2000→₹500 |
 | Crypto 30% + 1% TDS, no loss set-off, unchanged in Budget 2026 | VERIFIED (2+ sources) | 2026-11-06 | tokentax; coingape; koinx |
 | Forex for Indians only as exchange currency derivatives (7 pairs); offshore margin forex not allowed under LRS | VERIFIED (2+ sources) | 2026-11-06 | RBI press release; Mint; righttoinformation.wiki |
 | Oracle Always Free: public IP per VM (official), 1 reserved IP free | PARTLY VERIFIED (official + 2 secondary) | 2026-11-06 | docs.oracle.com; devfoliox; orendra |
@@ -199,3 +199,7 @@
 | Umami Cloud Hobby: free, 6-month retention; 100K events/month, 1 website | VERIFIED (free + retention official) / limits secondary | 2026-12-05 | docs.umami.is/docs/cloud/faq; toolpick.dev/pricing/umami (13 Nov 2026) |
 | Toby free plan: up to 60 saved tabs per workspace; Productivity $6/member/month | VERIFIED | 2026-12-05 | help.gettoby.com free-plan article; toolradar.com/tools/toby/pricing (29 Nov 2026) |
 | USD/INR: 94.745 on 3 Nov 2026, 92.73 on 7 Dec 2026 (Bank of England 4pm rate) | VERIFIED | 2026-12-09 | poundsterlinglive.com USDINR 2026 history (1 source, dated reference only) |
+
+| E8 Pro (E8 Markets): 8% target, 2.5% daily from initial balance, 8% static max drawdown, no consistency rule, no minimum days, one closed trade every 60 days, metals/indices 1:15. EA permission not on this page | VERIFIED (rules) / UNVERIFIED (EAs) | 2026-12-11 | intercom.help/e8/en/articles/15274219-e8-pro; tradetanto.com/learn/e8-markets-rules |
+| SEBI Research Analyst fees (individual): sources disagree, ₹2,000 application + ₹3,000 registration (BusinessLine, 2024 amendment) vs ₹2,000 + ₹10,000 + ₹3,000 BSE admin (taxationconsultancy.in); ₹1 lakh deposit up to 150 clients | UNVERIFIED (fee) | 2026-12-11 | pressreader BusinessLine 29 Apr 2024; taxationconsultancy.in |
+| Passport-photo rivals (C130): PhotoAiD Premium $13.95 (own page); Visafoto flat $9 per photo (own page; the "$5.20" low end not found) | VERIFIED ($13.95, $9) / UNVERIFIED ($5.20) | 2026-12-11 | photoaid.com/us-passport-photo; visafoto.com/visafoto-prices |

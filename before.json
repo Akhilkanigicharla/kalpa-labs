@@ -1,0 +1,317 @@
+{
+ "home": {
+  "path": "/",
+  "phone": {
+   "load": {
+    "fcp_ms": 332,
+    "lcp_ms": 332,
+    "load_ms": 310,
+    "cls": 0
+   },
+   "idle": {
+    "fps": 36.3,
+    "jank_pct": 4.5,
+    "worst_ms": 50,
+    "long_ms": 0
+   },
+   "scroll": {
+    "fps": 30.6,
+    "jank_pct": 6.0,
+    "worst_ms": 50,
+    "long_ms": 0
+   }
+  },
+  "lighthouse": {
+   "perf": 99,
+   "a11y": 100,
+   "bp": 100,
+   "seo": 100,
+   "fcp_s": 1.05,
+   "lcp_s": 2.03,
+   "tbt_ms": 27,
+   "cls": 0,
+   "si_s": 1.29,
+   "kb": 182
+  }
+ },
+ "kits": {
+  "path": "/kits/",
+  "phone": {
+   "load": {
+    "fcp_ms": 96,
+    "lcp_ms": 96,
+    "load_ms": 35,
+    "cls": 0
+   },
+   "idle": {
+    "fps": 60.0,
+    "jank_pct": 0.0,
+    "worst_ms": 17,
+    "long_ms": 0
+   },
+   "scroll": {
+    "fps": 60.0,
+    "jank_pct": 0.0,
+    "worst_ms": 17,
+    "long_ms": 0
+   }
+  },
+  "lighthouse": {
+   "perf": 100,
+   "a11y": 100,
+   "bp": 100,
+   "seo": 100,
+   "fcp_s": 0.63,
+   "lcp_s": 0.9,
+   "tbt_ms": 0,
+   "cls": 0,
+   "si_s": 0.63,
+   "kb": 25
+  }
+ },
+ "kit-tgpsc-group2": {
+  "path": "/kits/tgpsc-group2/",
+  "phone": {
+   "load": {
+    "fcp_ms": 100,
+    "lcp_ms": 100,
+    "load_ms": 92,
+    "cls": 0
+   },
+   "idle": {
+    "fps": 60.0,
+    "jank_pct": 0.0,
+    "worst_ms": 17,
+    "long_ms": 0
+   },
+   "scroll": {
+    "fps": 60.0,
+    "jank_pct": 0.0,
+    "worst_ms": 17,
+    "long_ms": 0
+   }
+  },
+  "lighthouse": {
+   "perf": 100,
+   "a11y": 100,
+   "bp": 100,
+   "seo": 100,
+   "fcp_s": 0.65,
+   "lcp_s": 0.9,
+   "tbt_ms": 0,
+   "cls": 0,
+   "si_s": 0.65,
+   "kb": 28
+  }
+ },
+ "kit-tgpsc-group3": {
+  "path": "/kits/tgpsc-group3/",
+  "phone": {
+   "load": {
+    "fcp_ms": 120,
+    "lcp_ms": 120,
+    "load_ms": 39,
+    "cls": 0
+   },
+   "idle": {
+    "fps": 60.0,
+    "jank_pct": 0.0,
+    "worst_ms": 17,
+    "long_ms": 0
+   },
+   "scroll": {
+    "fps": 60.0,
+    "jank_pct": 0.0,
+    "worst_ms": 17,
+    "long_ms": 0
+   }
+  },
+  "lighthouse": {
+   "perf": 100,
+   "a11y": 100,
+   "bp": 100,
+   "seo": 100,
+   "fcp_s": 0.65,
+   "lcp_s": 0.9,
+   "tbt_ms": 0,
+   "cls": 0,
+   "si_s": 0.65,
+   "kb": 28
+  }
+ },
+ "kit-ssc-cgl": {
+  "path": "/kits/ssc-cgl/",
+  "phone": {
+   "load": {
+    "fcp_ms": 76,
+    "lcp_ms": 76,
+    "load_ms": 71,
+    "cls": 0
+   },
+   "idle": {
+    "fps": 60.0,
+    "jank_pct": 0.0,
+    "worst_ms": 17,
+    "long_ms": 0
+   },
+   "scroll": {
+    "fps": 60.0,
+    "jank_pct": 0.0,
+    "worst_ms": 17,
+    "long_ms": 0
+   }
+  },
+  "lighthouse": {
+   "perf": 100,
+   "a11y": 100,
+   "bp": 100,
+   "seo": 100,
+   "fcp_s": 0.63,
+   "lcp_s": 0.9,
+   "tbt_ms": 0,
+   "cls": 0,
+   "si_s": 0.63,
+   "kb": 26
+  }
+ },
+ "kit-gate-2027-cs": {
+  "path": "/kits/gate-2027-cs/",
+  "phone": {
+   "load": {
+    "fcp_ms": 88,
+    "lcp_ms": 88,
+    "load_ms": 27,
+    "cls": 0
+   },
+   "idle": {
+    "fps": 60.0,
+    "jank_pct": 0.0,
+    "worst_ms": 17,
+    "long_ms": 0
+   },
+   "scroll": {
+    "fps": 60.0,
+    "jank_pct": 0.0,
+    "worst_ms": 17,
+    "long_ms": 0
+   }
+  },
+  "lighthouse": {
+   "perf": 100,
+   "a11y": 100,
+   "bp": 100,
+   "seo": 100,
+   "fcp_s": 0.64,
+   "lcp_s": 0.9,
+   "tbt_ms": 0,
+   "cls": 0,
+   "si_s": 0.64,
+   "kb": 26
+  }
+ },
+ "privacy": {
+  "path": "/privacy.html",
+  "phone": {
+   "load": {
+    "fcp_ms": 200,
+    "lcp_ms": 200,
+    "load_ms": 196,
+    "cls": 0
+   },
+   "idle": {
+    "fps": 60.0,
+    "jank_pct": 0.0,
+    "worst_ms": 17,
+    "long_ms": 0
+   },
+   "scroll": {
+    "fps": 60.0,
+    "jank_pct": 0.0,
+    "worst_ms": 17,
+    "long_ms": 0
+   }
+  },
+  "lighthouse": {
+   "perf": 96,
+   "a11y": 100,
+   "bp": 100,
+   "seo": 100,
+   "fcp_s": 1.8,
+   "lcp_s": 1.8,
+   "tbt_ms": 0,
+   "cls": 0.102,
+   "si_s": 1.8,
+   "kb": 150
+  }
+ },
+ "404": {
+  "path": "/404.html",
+  "phone": {
+   "load": {
+    "fcp_ms": 92,
+    "lcp_ms": 92,
+    "load_ms": 90,
+    "cls": 0
+   },
+   "idle": {
+    "fps": 60.0,
+    "jank_pct": 0.0,
+    "worst_ms": 17,
+    "long_ms": 0
+   },
+   "scroll": {
+    "fps": 60.0,
+    "jank_pct": 0.0,
+    "worst_ms": 17,
+    "long_ms": 0
+   }
+  },
+  "lighthouse": {
+   "perf": 95,
+   "a11y": 95,
+   "bp": 100,
+   "seo": 63,
+   "fcp_s": 1.65,
+   "lcp_s": 1.65,
+   "tbt_ms": 0,
+   "cls": 0.116,
+   "si_s": 1.65,
+   "kb": 129
+  }
+ },
+ "tracker": {
+  "path": "/kits/app/tgpsc-group-2/",
+  "phone": {
+   "load": {
+    "fcp_ms": 96,
+    "lcp_ms": 232,
+    "load_ms": 132,
+    "cls": 0
+   },
+   "idle": {
+    "fps": 60.0,
+    "jank_pct": 0.0,
+    "worst_ms": 17,
+    "long_ms": 0
+   },
+   "scroll": {
+    "fps": 60.0,
+    "jank_pct": 0.0,
+    "worst_ms": 17,
+    "long_ms": 0
+   }
+  },
+  "lighthouse": {
+   "perf": 89,
+   "a11y": 100,
+   "bp": 100,
+   "seo": 66,
+   "fcp_s": 1.21,
+   "lcp_s": 3.69,
+   "tbt_ms": 12,
+   "cls": 0.0,
+   "si_s": 1.21,
+   "kb": 427
+  }
+ }
+}

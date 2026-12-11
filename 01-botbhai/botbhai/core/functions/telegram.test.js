@@ -74,5 +74,17 @@ const last = () => toCustomer().slice(-1)[0].body;
   assert.strictEqual(kb.inline_keyboard.length, 1);
   assert.strictEqual(_toHtml("*1.* Hair <spa> & 5*"), "<b>1.</b> Hair &lt;spa&gt; &amp; 5*");
   console.log("  ✓ WhatsApp bold becomes safe Telegram HTML; long options are dropped");
+  // database down before any reply → 500 so Telegram retries; the retry is answered (update not left marked as handled)
+  const real = global.fetch; let failed = 0;
+  global.fetch = async (url, opts = {}) => {
+    if (!failed && (opts.method || "GET") === "GET" && String(url).includes("/rest/v1/sessions?") && String(url).includes("tg%3A888")) { failed++; return { ok: false, status: 503, text: async () => "{}" }; }
+    return real(url, opts);
+  };
+  const upd = { update_id: 90001, message: { message_id: 1, chat: { id: 888, type: "private", first_name: "Sita" }, text: "hi" } };
+  const send = () => handler({ httpMethod: "POST", headers: { "x-telegram-bot-api-secret-token": "s3cret-s3cret-s3cret" }, queryStringParameters: { client: CID }, body: JSON.stringify(upd) });
+  let r; try { r = await send(); } finally { global.fetch = real; }
+  assert.strictEqual(failed, 1); assert.strictEqual(r.statusCode, 500); assert.ok(!store.processed.some((p) => p.wamid === "tg:90001"));
+  r = await send(); assert.strictEqual(r.statusCode, 200); assert.ok(tgSent.some((s) => s.method === "sendMessage" && s.body.chat_id === 888), "the retry is answered");
+  console.log("  ✓ database down before the reply: 500, Telegram's retry gets the answer");
   console.log("telegram tests passed");
 })().catch((e) => { console.error(e); process.exit(1); });

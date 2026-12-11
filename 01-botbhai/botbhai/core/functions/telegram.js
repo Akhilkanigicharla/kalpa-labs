@@ -41,7 +41,7 @@ async function alertOwner(client, text) {
 }
 
 // One update in, replies out. Returns the replies (tests read them).
-async function handleUpdate(client, update) {
+async function handleUpdate(client, update, ctx = {}) { // ctx.sent: something already went out, so a retry would repeat it
   const cb = update.callback_query;
   const msg = update.message || (cb && cb.message);
   if (!msg || !msg.chat || msg.chat.type !== "private") return []; // no groups: one customer per chat
@@ -54,10 +54,11 @@ async function handleUpdate(client, update) {
   const own = /^\/owner\s+(\S{8})$/.exec(text);
   if (own && client.owner_code_hash && L.keyHash(own[1].toLowerCase()) === client.owner_code_hash) {
     await L.db(`clients?id=eq.${client.id}`, { method: "PATCH", prefer: "return=minimal", body: { config: Object.assign({}, cfg, { owner_telegram_chat_id: chatId }) } });
+    ctx.sent = true;
     await tg("sendMessage", { chat_id: chatId, text: "Done ✅ Owner alerts for this business will now come to this chat." });
     return [];
   }
-  if (!text) { await tg("sendMessage", { chat_id: chatId, text: "Sorry, I can read text messages only 🙏 Type *menu* to see options." }).catch(() => {}); return []; }
+  if (!text) { ctx.sent = true; await tg("sendMessage", { chat_id: chatId, text: "Sorry, I can read text messages only 🙏 Type *menu* to see options." }).catch(() => {}); return []; }
   const input = text === "/start" ? "hi" : text;
 
   const profileName = [msg.chat.first_name, msg.chat.last_name].filter(Boolean).join(" ") || null;
@@ -84,6 +85,7 @@ async function handleUpdate(client, update) {
     out.state.humanUntil = new Date(Date.now() + ((cfg.handoff_hours || 2) * 3.6e6)).toISOString();
     out.events.push({ type: "handoff", text: `⚠️ Unhappy customer ${profileName || contact} on Telegram: "${input.slice(0, 160)}" — bot paused for this chat; please reply personally.` });
   }
+  ctx.sent = true;
   for (const r of replies) await sendReply(chatId, r).catch((e) => console.error("send", e.message));
   for (const e of out.events) if (["notify_owner", "handoff", "forward_to_owner"].includes(e.type)) await alertOwner(client, e.text + " (Telegram)");
   for (const e of out.events) if (e.type === "handoff") await Push.handoff(client, contact, e.text); // A134 owner app push
@@ -102,12 +104,17 @@ exports.handler = async (event) => {
   const clientId = (event.queryStringParameters || {}).client || "";
   if (!/^[0-9a-f-]{36}$/.test(clientId)) return L.json(400, { error: "client" });
   let update; try { update = JSON.parse(event.isBase64Encoded ? Buffer.from(event.body, "base64").toString() : event.body || "{}"); } catch (e) { return L.json(200, { ok: true }); }
+  let marked = false; const ctx = { sent: false };
   try {
     if (!(await L.firstTime("tg:" + update.update_id))) return L.json(200, { ok: true }); // Telegram retry → already handled
+    marked = true;
     const [client] = await L.db(`clients?id=eq.${clientId}&active=eq.true&select=*&limit=1`);
-    if (client) await handleUpdate(client, update);
-  } catch (err) { console.error(err); await L.opsAlert("telegram", err); }
-  return L.json(200, { ok: true }); // always 200 fast, or Telegram retries
+    if (client) await handleUpdate(client, update, ctx);
+  } catch (err) {
+    console.error(err); await L.opsAlert("telegram", err);
+    if (!ctx.sent) { if (marked) await L.forgetProcessed("tg:" + update.update_id); return L.json(500, { error: "retry" }); } // nothing went out yet: Telegram sends it again
+  }
+  return L.json(200, { ok: true }); // 200 fast, or Telegram retries
 };
 exports._keyboard = keyboard;
 exports._toHtml = toHtml;

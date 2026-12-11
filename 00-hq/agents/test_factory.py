@@ -60,6 +60,23 @@ class FactoryTest(unittest.TestCase):
         finally:
             F.ROOT = old
 
+    def test_review_lists_oldest_and_close_moves_one_task(self):
+        path = os.path.join(self.root, "00-hq/tasks/b7.json")
+        json.dump([dict(id="K2", status="review", updated="2026-12-02", title="Second ✓"), dict(id="K1", status="review", updated="2026-11-01", title="First draft"),
+                   dict(id="K3", status="done", updated="2026-10-01", title="Old")], open(path, "w"))
+        self.assertEqual([t["id"] for t in F.waiting("b7", 5, self.root)], ["K1", "K2"]); self.assertEqual(len(F.waiting("b7", 1, self.root)), 1)
+        self.assertFalse(F.close("b7", "K3", "done", "already closed, must not change", self.root)); self.assertFalse(F.close("b7", "nope", "done", "no such task here", self.root))
+        self.assertTrue(F.close("b7", "K1", "rejected", "Invented numbers, none are in the repo. mail a@b.co", self.root))
+        self.assertTrue(F.close("b7", "K2", "done", "Clear and correct, used as is.", self.root))
+        q = {t["id"]: t for t in json.load(open(path, encoding="utf-8"))}
+        self.assertEqual((q["K1"]["status"], q["K2"]["status"], q["K3"]["status"]), ("rejected", "done", "done"))
+        self.assertIn("[email]", q["K1"]["review_note"]); self.assertTrue(q["K1"]["reviewed"].endswith("Z")); self.assertEqual(q["K2"]["title"], "Second ✓")
+        self.assertEqual(F.queues(self.root)["b7"]["lessons"], 1)                     # only the rejection left a lesson
+        self.assertIn("Invented numbers", M.recall("b7", "invented numbers in a draft", root=self.root)[0])
+        with redirect_stdout(io.StringIO()):
+            for bad in (["f", "close", "b7", "K2", "maybe", "a reason that is long enough"], ["f", "close", "b7", "K2", "done", "short"], ["f", "review", "zz"], ["f", "review", "b7", "x"]):
+                self.assertEqual(F.main(bad), 2, bad)
+
 
 if __name__ == "__main__":
     unittest.main()

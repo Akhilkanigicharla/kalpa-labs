@@ -54,6 +54,12 @@ private:
    datetime    m_last_inactivity_check;
    datetime    m_inactivity_warned_day;
 
+   //--- A485: right after a terminal start the deal history can be empty. Until today's deals are seen
+   //    (or 10 minutes pass) the day base is re-checked from MT5's own history every 10 s, never lowered.
+   datetime    m_init_time;
+   datetime    m_last_hist_check;
+   bool        m_hist_settled;
+
    //--- Current trading-day start: broker SERVER date
    datetime TodayServer() const
    {
@@ -187,7 +193,10 @@ public:
       m_hist_days(0),
       m_snap_days(0),
       m_last_inactivity_check(0),
-      m_inactivity_warned_day(0)
+      m_inactivity_warned_day(0),
+      m_init_time(0),
+      m_last_hist_check(0),
+      m_hist_settled(true)
    {
       ZeroMemory(m_stats);
    }
@@ -242,6 +251,10 @@ public:
          m_stats.trade_count = MathMax(m_stats.trade_count, our_opens);
       }
 
+      //--- A485: no deal found yet today = either a quiet day or history not loaded; re-check for 10 minutes
+      m_init_time = TimeCurrent(); m_last_hist_check = m_init_time;
+      m_hist_settled = hist_ok && !(acct_closed == 0.0 && our_opens == 0 && our_closed == 0.0);
+
       //--- restore the day's stop flags
       //    audit 27 Nov: before login equity and base read 0, and "0 <= 0" locked the whole day
       double stop_line = m_stats.open_equity * (1.0 - Config.DailyStopPct / 100.0);
@@ -270,6 +283,7 @@ public:
       datetime today = TodayServer();
       if(today > m_stats.reset_date)
          ResetForNewDay(true);
+      RecheckDayFromHistory();
       //--- Review fix: Init ran before the account was loaded (balance 0) -> base 0 would switch
       //    the daily stop off for the whole day. Snap it as soon as real figures arrive.
       if(m_stats.open_equity <= 0.0)
@@ -283,6 +297,37 @@ public:
             Logger.Warn("STATS", "Day base was 0 at init (account not loaded) - snapped now",
                StringFormat("base=%.2f", m_stats.open_equity));
          }
+      }
+   }
+
+   //--- A485: the day's base = balance - today's closed deals. After a restart with an empty history the base
+   //    was today's balance (today's losses already in it), so the daily line sat lower by that loss.
+   //    Rebuilt from MT5's deal history once it loads; the base and the day-start balance are only ever raised.
+   void RecheckDayFromHistory()
+   {
+      if(m_hist_settled) return;
+      datetime now = TimeCurrent();
+      if(now - m_init_time > 600) { m_hist_settled = true; return; }
+      if(now - m_last_hist_check < 10) return;
+      m_last_hist_check = now;
+      double acct_closed = 0.0, our_closed = 0.0; int our_opens = 0;
+      if(!RebuildToday(m_stats.reset_date, acct_closed, our_closed, our_opens)) return;
+      if(acct_closed == 0.0 && our_opens == 0 && our_closed == 0.0) return;   // still nothing: keep checking
+      m_hist_settled = true;
+      double bal = AccountInfoDouble(ACCOUNT_BALANCE);
+      if(bal <= 0.0) return;
+      double bal0 = bal - acct_closed;
+      bool changed = false;
+      if(bal0 > m_stats.start_balance + 0.005) { m_stats.start_balance = bal0; changed = true; }
+      if(bal0 > m_stats.open_equity + 0.005)   { m_stats.open_equity = bal0;   changed = true; }
+      if(MathAbs(our_closed - m_stats.closed_pnl) > 0.005) { m_stats.closed_pnl = our_closed; changed = true; }
+      m_stats.trade_count = MathMax(m_stats.trade_count, our_opens);
+      if(m_stats.closed_pnl <= -(Config.DailyLossLimit)) m_daily_limit_hit = true;
+      if(changed)
+      {
+         Persistence.WriteDaily(m_stats);
+         Logger.Warn("STATS", "Day base corrected from MT5 deal history after start",
+            StringFormat("start_balance=%.2f base=%.2f closed_today=%.2f our_pnl=%.2f", m_stats.start_balance, m_stats.open_equity, acct_closed, m_stats.closed_pnl));
       }
    }
 

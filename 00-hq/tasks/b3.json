@@ -1529,16 +1529,15 @@
   "world": "b3",
   "priority": "P2",
   "owner": "Echo",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-11T12:55:00Z",
-  "updated": "2026-12-11T12:52:55Z",
+  "updated": "2026-12-11T12:53:22Z",
   "tries": 1,
   "context_chars": 30000,
   "id": "K368",
   "min_items": 9,
   "output": "00-hq/knowledge/K368.md",
   "title": "A418 research: facts for TS DSC SGT 'Perspectives in Education' lines 23-31 (contemporary concerns), third try",
-  "details": "K366 had errors; do NOT repeat them: Article 51A(g) is the duty to protect the environment, 51A(k) is the parent's duty to give education to a child of 6-14; there is no 'AYUSH Act 2014' (the Ministry of AYUSH was formed in 2014); never invent URLs like ncert.nic.in/value-education: give only a site name you are sure exists, else write UNVERIFIED. One row per line: n | line | fact | year/number | source (site name) | confidence. Lines: 23 environmental education, sustainable development (Brundtland Report 1987), role of teacher, school, NGOs; 24 population education, family life education; 25 adolescence education, WHO 10 core life skills (1997); 26 inclusive education, RPwD Act 2016 and its 21 disabilities, early identification; 27 LPG (1991 reforms) and privatization of education, equal opportunity, urbanization and migration; 28 value education; 29 health and wellbeing, yoga education (International Day of Yoga, 21 June, from 2015); 30 ICT, DIKSHA, SWAYAM, OER; 31 constitutional provisions: Articles 14, 15, 21A, 29, 30, 45, 46, 51A, RTE Act 2009, child rights (UNCRC 1989), human rights, PWD/RPwD 2016.",
-  "vigil_notes": "FIX: incomplete, 5 of 9 required items. Write all 9, numbered 1 to 9."
+  "details": "K366 had errors; do NOT repeat them: Article 51A(g) is the duty to protect the environment, 51A(k) is the parent's duty to give education to a child of 6-14; there is no 'AYUSH Act 2014' (the Ministry of AYUSH was formed in 2014); never invent URLs like ncert.nic.in/value-education: give only a site name you are sure exists, else write UNVERIFIED. One row per line: n | line | fact | year/number | source (site name) | confidence. Lines: 23 environmental education, sustainable development (Brundtland Report 1987), role of teacher, school, NGOs; 24 population education, family life education; 25 adolescence education, WHO 10 core life skills (1997); 26 inclusive education, RPwD Act 2016 and its 21 disabilities, early identification; 27 LPG (1991 reforms) and privatization of education, equal opportunity, urbanization and migration; 28 value education; 29 health and wellbeing, yoga education (International Day of Yoga, 21 June, from 2015); 30 ICT, DIKSHA, SWAYAM, OER; 31 constitutional provisions: Articles 14, 15, 21A, 29, 30, 45, 46, 51A, RTE Act 2009, child rights (UNCRC 1989), human rights, PWD/RPwD 2016."
  }
 ]

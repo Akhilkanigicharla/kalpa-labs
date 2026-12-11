@@ -133,3 +133,11 @@ def test_kill_script_writes_the_levels(tmp_path):
     run("close"); assert (tmp_path / "kalpa_kill.txt").read_text().strip() == "2"
     assert "level 2" in run("status")
     run("off"); assert not (tmp_path / "kalpa_kill.txt").exists()
+
+
+def test_v14_noemt_preset_differs_only_by_emt_weight():
+    a, b = _kv("Demo_v14_E8rules_10K.set"), _kv("Demo_v14_E8rules_10K_noEMT.set")   # A482: EMT -0.09R; E8 sims better without it
+    assert set(b) <= _inputs() and b["inp_W_EMT"] == "0.0" and a["inp_W_EMT"] == "1.0"
+    assert {k: v for k, v in a.items() if k != "inp_W_EMT"} == {k: v for k, v in b.items() if k != "inp_W_EMT"}
+    wf = (Path(__file__).resolve().parents[2] / ".github" / "workflows" / "gold-bot-deploy.yml").read_text()
+    assert "Demo_v14_E8rules_10K_noEMT.set" in wf

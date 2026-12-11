@@ -107,6 +107,7 @@ details p,details li{font-size:15px;max-width:70ch}
       <h2>Setups the ML filter judged in the last 7 days</h2>
       <p class="hint">A setup is a trade idea one of the 32 strategies found. The ML filter scores the ones it covers and lets through only those that beat their pass mark.</p>
       <div class="tiles" id="tiles"><span class="sk"></span><span class="sk"></span></div>
+      <p class="empty" id="pauses"></p>
     </section>
     <section class="card" id="value">
       <h2>Is the filter saving money?</h2>
@@ -157,7 +158,7 @@ const EVENTS = "('gold_ml_decision','gold_order','gold_close','gold_boot')";
 const Q_STATUS = `SELECT toString(timestamp) AS t, properties.hb AS hb, properties.hb_age_min AS hb_age, properties.state AS state,
   properties.preset AS preset, properties.MixMLGate AS gate, properties.MixMLNews AS newson, properties.DryRun AS dry,
   properties.news.exists AS nf, properties.news.rows AS nrows, properties.news.last_day AS nlast, properties.news.age_h AS nage,
-  properties.service AS svc, properties.ex5_built_utc AS built
+  properties.service AS svc, properties.ex5_built_utc AS built, properties.suspend AS susp
 FROM events WHERE event = 'gold_status' AND distinct_id = 'kalpa-gold-bot' AND timestamp > now() - INTERVAL 7 DAY
 ORDER BY timestamp DESC LIMIT 1`;
 const Q_EVENTS = `SELECT toString(timestamp) AS t, event AS ev,
@@ -169,9 +170,10 @@ const Q_EVENTS = `SELECT toString(timestamp) AS t, event AS ev,
   coalesce(toString(properties.what), '') AS what
 FROM events WHERE event IN ${EVENTS} AND distinct_id = 'kalpa-gold-bot' AND timestamp > now() - INTERVAL 30 DAY
 ORDER BY timestamp DESC LIMIT 500`;
-const Q_SKIPS = `SELECT coalesce(toString(properties.stage), '') AS stage, count() AS n
+const Q_SKIPS = `SELECT coalesce(toString(properties.stage), '') AS stage,
+  replaceRegexpAll(substring(coalesce(toString(properties.reason), ''), 1, 40), '[|\\n\\r]', ' ') AS why, count() AS n
 FROM events WHERE event = 'gold_skip' AND distinct_id = 'kalpa-gold-bot' AND timestamp > now() - INTERVAL 7 DAY
-GROUP BY stage ORDER BY n DESC LIMIT 20`;
+GROUP BY stage, why ORDER BY n DESC LIMIT 60`;
 
 /* The PostHog connector answers with JSON whose "results" is a pipe table ("a|b\n1|2"), followed by a note. */
 function parseAnswer(payload) {
@@ -184,7 +186,10 @@ function parseAnswer(payload) {
     }
   }
   if (!obj || typeof obj.results !== "string") throw {code: "bad_answer", message: "PostHog sent an answer this page can't read."};
-  const lines = obj.results.split("\n").filter(l => l.length);
+  let text = obj.results;
+  const w = text.lastIndexOf("</taxonomy_warnings>");          // PostHog may put a note on unknown names first
+  if (w >= 0) text = text.slice(w + 20);
+  const lines = text.split("\n").filter(l => l.trim().length);
   if (!lines.length) return [];
   const head = lines[0].split("|");
   if (lines.length === 1 && head.length === 1 && !/^[a-z_]+$/.test(head[0])) return [];
@@ -192,7 +197,12 @@ function parseAnswer(payload) {
 }
 
 let mcp = null, busy = false;
+const wait = ms => new Promise(r => setTimeout(r, ms));
 async function query(sql) {
+  try { return await query1(sql); }
+  catch (e) { if (!e || !e.retryable) throw e; await wait(Math.min(e.retryAfterMs || 1500, 10000) + Math.random() * 800); return query1(sql); }
+}
+async function query1(sql) {
   const r = await mcp.callTool("PostHog", "exec", {command: "call --json execute-sql " + JSON.stringify({query: sql, truncate: false}), context: "private page: gold bot ML filter check"}, {cache: {staleTime: 60000, gcTime: 3600000}});
   return parseAnswer(r.payload !== undefined ? r.payload : r);
 }
@@ -214,7 +224,7 @@ const ERR = {
 function model(status, rows, skips, now) {
   const S = status[0] ? {t: toDate(status[0].t), hbAge: num(status[0].hb_age), hb: status[0].hb, state: status[0].state, preset: status[0].preset,
     gate: status[0].gate, newson: status[0].newson, dry: status[0].dry, nf: status[0].nf, nrows: num(status[0].nrows), nlast: status[0].nlast,
-    nage: num(status[0].nage), svc: status[0].svc, built: toDate(status[0].built)} : null;
+    nage: num(status[0].nage), svc: status[0].svc, built: toDate(status[0].built), susp: status[0].susp} : null;
   const ev = rows.map(x => ({...x, d: toDate(x.t), p: num(x.p), b: num(x.b), inp: num(x.inp), pnl: num(x.pnl), r: num(x.r)})).filter(x => x.d).sort((a, b) => a.d - b.d);
   const dec = ev.filter(x => x.ev === "gold_ml_decision");
   const IST_MS = 19800000, week = now - 7 * 864e5, today = Math.floor((now + IST_MS) / 864e5) * 864e5 - IST_MS;   // India midnight
@@ -239,6 +249,8 @@ function verdict(M) {
   if (rep > 20) return {tone: "warn", word: "Can't tell", why: `The bot's server last reported ${ago(now - S.t)}, so this page can't see the bot right now.`, note: shut ? "The gold market is closed now." : "If this lasts, the server may be down."};
   const hbNow = S.hbAge === null ? null : S.hbAge + rep;
   if (S.hb === "missing" || (hbNow !== null && hbNow > 15 && !shut)) return {tone: "bad", word: "Not working", why: S.hb === "missing" ? "The bot has no heartbeat file, so it isn't running." : `The bot itself stopped: its last heartbeat was ${Math.round(hbNow)} minutes ago.`, note: ""};
+  const paused = /SUSPEND/i.test(S.state || "") && !/NONE/i.test(S.susp || "");
+  if (paused) return {tone: "warn", word: "Paused", why: `A safety guard of the bot (${guard(S.susp)}) is holding back new trades right now, so no setup can reach the ML filter until it lifts.`, note: (yes(S.gate) ? "The ML filter itself is switched on. " : "") + (shut ? "The gold market is closed now." : "")};
   if (!yes(S.gate)) return {tone: "bad", word: "Not working", why: `The ML filter is switched off in the bot's settings${S.preset ? " (" + S.preset + ")" : ""}, so setups go ahead without a score.`, note: ""};
   const scored = inWeek.filter(x => x.p !== null), nr = M.count(inWeek, "not_ready");
   const last = [...inWeek].reverse().find(x => x.p !== null);
@@ -249,6 +261,15 @@ function verdict(M) {
   if (scored.length >= 3 && ps.size === 1) return {tone: "warn", word: "Check needed", why: `The ML score was ${pct(scored[0].p)} for all ${scored.length} setups this week. A working model gives different scores to different setups.`, note: news};
   const t = M.count(inWeek, "take"), s = M.count(inWeek, "skip");
   return {tone: "ok", word: "Working", why: `It scored ${scored.length} setup${scored.length > 1 ? "s" : ""} in the last 7 days with varied scores: let ${t} through and blocked ${s}.`, note: news};
+}
+
+const GUARD = {CIRCUIT_BREAKER: "the circuit breaker, which pauses trading for a cool-down after a sudden price swing", DAILY: "the daily loss limit", DRAWDOWN: "the loss limit", EQUITY: "the account loss limit", NEWS: "the news pause", SPREAD: "the spread check", SESSION: "the trading-hours check", PROP: "the prop-firm rules", COOLDOWN: "a cool-down after losses", HEALTH: "a system health check"};
+function guard(s) { const k = String(s || "").replace(/^SUSPEND_/, ""); for (const g in GUARD) if (k.includes(g)) return GUARD[g]; return k.toLowerCase().replace(/_/g, " ") || "unknown"; }
+const PAUSE = [[/^spread/, "spread too wide"], [/^circuit/, "circuit breaker"], [/scheduled_us_event|news_blackout/, "news pause"], [/^not_calm/, "sudden price jump"], [/^session/, "outside trading hours"], [/day room|floor room/, "risk limit"]];
+function pauses(skips) {
+  const t = {};
+  for (const r of skips) { const n = num(r.n) || 0, w = String(r.why || r.stage || ""); const hit = PAUSE.find(([re]) => re.test(w)); const k = hit ? hit[1] : (r.stage === "brain" ? "brain score too low" : r.stage === "order_check" ? "order checks" : w.slice(0, 30) || "other"); t[k] = (t[k] || 0) + n; }
+  return Object.entries(t).sort((a, b) => b[1] - a[1]).slice(0, 5);
 }
 
 /* ---------- drawing ---------- */
@@ -262,6 +283,8 @@ function draw(M, sample) {
     + tile(c(M.inWeek, "take"), "let through", `${c(M.inDay, "take")} today`)
     + tile(c(M.inWeek, "skip"), "blocked", `${c(M.inDay, "skip")} today`)
     + tile(c(M.inWeek, "not_ready"), "couldn't score", `${c(M.inDay, "not_ready")} today`);
+  const P = pauses(M.skips || []);
+  $("pauses").innerHTML = P.length ? "Before a setup reaches the filter, the bot's safety checks can hold trading back. In the last 7 days they did so for: " + P.map(([k, n]) => `${esc(k)} (${n}×)`).join(", ") + "." : "";
   // value
   const closed = M.trades.filter(x => x.close), withMl = closed.filter(x => x.ml && x.ml.dec === "take");
   const sumR = closed.reduce((a, x) => a + (x.close.r || 0), 0), sumP = closed.reduce((a, x) => a + (x.close.pnl || 0), 0);
@@ -282,6 +305,7 @@ function draw(M, sample) {
     const lastInp = [...M.dec].reverse().find(x => x.p !== null);
     $("healthrows").innerHTML =
       hrow(hbNow !== null && hbNow < 15 ? "ok" : "bad", "Bot heartbeat", hbNow === null ? "No heartbeat file found." : `Last beat ${Math.round(hbNow)} min ago${S.state ? ", state " + S.state.replace(/^STATE_/, "").toLowerCase() : ""}.`)
+      + hrow(/SUSPEND/i.test(S.state || "") && !/NONE/i.test(S.susp || "") ? "warn" : "ok", "New trades", /SUSPEND/i.test(S.state || "") && !/NONE/i.test(S.susp || "") ? `Paused by ${guard(S.susp)}.` : "Allowed.")
       + hrow(S.svc === "active" ? "ok" : "bad", "MetaTrader on the server", S.svc === "active" ? "Running." : `Not running (${S.svc || "unknown"}).`)
       + hrow(yes(S.dry) ? "warn" : "ok", "Bot version and settings", `${ver ? "v" + ver + ", " : ""}${S.preset || "preset unknown"}${yes(S.dry) ? ", practice mode (no orders sent)" : ", demo account"}${S.built ? ". Built " + fmtT(S.built) : ""}.`)
       + hrow(yes(S.gate) ? "ok" : "bad", "ML filter switch", yes(S.gate) ? "On." : "Off: setups go ahead without a score.")
@@ -309,13 +333,13 @@ function draw(M, sample) {
 /* ---------- sample data, only on request, clearly labelled ---------- */
 function sample() {
   const now = Date.now(), at = m => new Date(now - m * 60000).toISOString().replace("T", " ").replace("Z", "");
-  const status = [{t: at(3), hb: "ok", hb_age: "0.6", state: "STATE_RUNNING", preset: "Demo_v14_E8rules_10K.set", gate: "true", newson: "true", dry: "false", nf: "true", nrows: "45", nlast: "2026.12.10", nage: "4.2", svc: "active", built: at(600)}];
+  const status = [{t: at(3), hb: "ok", hb_age: "0.6", state: "STATE_RUNNING", preset: "Demo_v14_E8rules_10K.set", gate: "true", newson: "true", dry: "false", nf: "true", nrows: "45", nlast: "2026.12.10", nage: "4.2", svc: "active", built: at(600), susp: "SUSPEND_NONE"}];
   const D = [[1500, "DonchH1", "skip", .41, .455, 23], [1400, "PullM30", "take", .61, .48, 23], [900, "DonchM30", "skip", .44, .47, 26], [600, "PullM30", "take", .57, .48, 26], [300, "DonchH1", "take", .52, .455, 26], [120, "PullM30", "skip", .39, .48, 26]];
   const rows = D.map(([m, st, dec, p, b, inp]) => ({t: at(m), ev: "gold_ml_decision", st, dec, p: String(p), b: String(b), inp: String(inp)}));
   rows.push({t: at(1399), ev: "gold_order", st: "PullM30", side: "BUY", ok: "true"}, {t: at(1100), ev: "gold_close", st: "PullM30", pnl: "48.10", r: "0.96"},
     {t: at(599), ev: "gold_order", st: "PullM30", side: "SELL", ok: "true"}, {t: at(299), ev: "gold_order", st: "DonchH1", side: "BUY", ok: "true"},
     {t: at(200), ev: "gold_close", st: "PullM30", pnl: "-50.00", r: "-1.00"});
-  return {status, rows, skips: []};
+  return {status, rows, skips: [{stage: "trading_gate", why: "spread", n: "12"}, {stage: "trading_gate", why: "news_blackout:CPI@13:30", n: "2"}]};
 }
 
 async function load(force) {
@@ -326,7 +350,8 @@ async function load(force) {
     if (!mcp) { setBanner("Live data needs your PostHog connection, which this view can't use. Open the page on claude.ai, or add #sample to the address to see the layout.", true); $("vword").textContent = "Can't load"; $("vwhy").textContent = "This view can't reach your PostHog.";
       for (const id of ["tiles", "valuebody", "healthrows", "rails", "tradebody"]) $(id).innerHTML = '<p class="empty">Needs live data.</p>'; return; }
     if (force) await mcp.invalidate("PostHog").catch(() => {});
-    const [status, rows, skips] = await Promise.all([query(Q_STATUS), query(Q_EVENTS), query(Q_SKIPS).catch(() => [])]);
+    const status = await query(Q_STATUS);          // first call alone: it is the one that asks to allow PostHog
+    const [rows, skips] = await Promise.all([query(Q_EVENTS), query(Q_SKIPS).catch(() => [])]);
     setBanner("");
     draw(model(status, rows, skips, Date.now()), false);
   } catch (e) {

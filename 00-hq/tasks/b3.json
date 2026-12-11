@@ -1683,10 +1683,12 @@
    "03-kits/README.md",
    "03-kits/PLAN.md"
   ],
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-12T00:00:00Z",
   "recurring": "tip",
-  "playbook": "marketing-content-creator"
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-11T18:43:44Z",
+  "output": "00-hq/knowledge/R-b3-tip-20261212.md"
  },
  {
   "id": "R-b3-goldfish-20261212",
@@ -1698,9 +1700,11 @@
   "read": [
    "03-kits/PLAN.md"
   ],
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-12T00:00:00Z",
-  "recurring": "goldfish"
+  "recurring": "goldfish",
+  "updated": "2026-12-11T18:44:35Z",
+  "output": "00-hq/knowledge/R-b3-goldfish-20261212.md"
  },
  {
   "id": "R-b3-enhance-20261212",

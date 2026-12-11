@@ -138,7 +138,8 @@ details p,details li{font-size:15px;max-width:70ch}
       <li><b>Working</b> means the bot is alive, the filter is switched on and it is giving real, varied scores. <b>Ready, no score yet</b> means all is switched on but no setup has come up yet; <b>Paused</b> means a safety guard is holding trades back; gold setups come mostly in London and New York hours, and none on weekends.</li>
       <li><b>Inputs:</b> the filter reads 23 market numbers. With the news file loaded it reads 3 more about gold news (26 in all).</li>
       <li><b>R:</b> a trade's result counted in risk units. +1R means it made what it risked; −1R means it lost what it risked.</li>
-      <li>Blocked setups and later steps (risk limits, spread checks) are separate: a setup can pass the filter and still be skipped for safety.</li>
+      <li>Blocked setups and later steps (risk limits, spread checks) are separate: a setup can pass the filter and still be skipped for safety, for example when even the smallest lot (0.01) would risk more than that strategy's share on a $10K account.</li>
+      <li>Some strategies are not covered by the ML filter. Their trades show as "not gated" in the trades list.</li>
     </ul>
   </details>
   <p class="foot" id="foot">Data: the bot's own log on its server, sent every 5 minutes to your PostHog and read here with your own PostHog connection. Nothing here can place or change a trade. Times are India time.</p>
@@ -265,7 +266,7 @@ function verdict(M) {
 
 const GUARD = {CIRCUIT_BREAKER: "the circuit breaker, which pauses trading for a cool-down after a sudden price swing", DAILY: "the daily loss limit", DRAWDOWN: "the loss limit", EQUITY: "the account loss limit", NEWS: "the news pause", SPREAD: "the spread check", SESSION: "the trading-hours check", PROP: "the prop-firm rules", COOLDOWN: "a cool-down after losses", HEALTH: "a system health check"};
 function guard(s) { const k = String(s || "").replace(/^SUSPEND_/, ""); for (const g in GUARD) if (k.includes(g)) return GUARD[g]; return k.toLowerCase().replace(/_/g, " ") || "unknown"; }
-const PAUSE = [[/^spread/, "spread too wide"], [/^circuit/, "circuit breaker"], [/scheduled_us_event|news_blackout/, "news pause"], [/^not_calm/, "sudden price jump"], [/^session/, "outside trading hours"], [/day room|floor room/, "risk limit"]];
+const PAUSE = [[/^spread/, "spread too wide"], [/^circuit/, "circuit breaker"], [/scheduled_us_event|news_blackout/, "news pause"], [/^not_calm/, "sudden price jump"], [/^session/, "outside trading hours"], [/day room|floor room/, "risk limit"], [/^min lot/, "too small for the 0.01 lot on a $10K account"]];
 function pauses(skips) {
   const t = {};
   for (const r of skips) { const n = num(r.n) || 0, w = String(r.why || r.stage || ""); const hit = PAUSE.find(([re]) => re.test(w)); const k = hit ? hit[1] : (r.stage === "brain" ? "brain score too low" : r.stage === "order_check" ? "order checks" : w.slice(0, 30) || "other"); t[k] = (t[k] || 0) + n; }
@@ -286,13 +287,16 @@ function draw(M, sample) {
   const P = pauses(M.skips || []);
   $("pauses").innerHTML = P.length ? "Before a setup reaches the filter, the bot's safety checks can hold trading back. In the last 7 days they did so for: " + P.map(([k, n]) => `${esc(k)} (${n}×)`).join(", ") + "." : "";
   // value
+  const minLot = (M.skips || []).filter(r => r.stage === "min_lot").reduce((a, r) => a + (num(r.n) || 0), 0);
   const closed = M.trades.filter(x => x.close), withMl = closed.filter(x => x.ml && x.ml.dec === "take");
   const sumR = closed.reduce((a, x) => a + (x.close.r || 0), 0), sumP = closed.reduce((a, x) => a + (x.close.pnl || 0), 0);
   const wins = closed.filter(x => (x.close.r || 0) > 0).length;
   const sign = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(2);
   $("valuebody").innerHTML = `<ul class="rows">
-    <li><span class="d ${closed.length ? (sumR >= 0 ? "ok" : "bad") : ""}"></span><span class="k">Trades it let through</span>
-      <span class="v">${closed.length ? `${closed.length} closed (${withMl.length} after an ML score), ${wins} won. Total <span class="num ${sumR >= 0 ? "pos" : "neg"}">${sign(sumR)}R</span>, <span class="num ${sumP >= 0 ? "pos" : "neg"}">${sumP < 0 ? "−" : ""}$${Math.abs(sumP).toFixed(2)}</span>.` : "No closed trade yet in the last 30 days."}</span></li>
+    <li><span class="d ${minLot ? "warn" : ""}"></span><span class="k">Setups it let through</span>
+      <span class="v">${c(M.inWeek, "take")} this week${minLot ? `; ${minLot} of those stopped later because even the smallest lot (0.01) risks more than that strategy's share of a $10K account` : ""}.</span></li>
+    <li><span class="d ${closed.length ? (sumR >= 0 ? "ok" : "bad") : ""}"></span><span class="k">Trades closed in the last 30 days</span>
+      <span class="v">${closed.length ? `${closed.length} closed (${withMl.length} after an ML score; the rest come from strategies the filter doesn't cover), ${wins} won. Total <span class="num ${sumR >= 0 ? "pos" : "neg"}">${sign(sumR)}R</span>, <span class="num ${sumP >= 0 ? "pos" : "neg"}">${sumP < 0 ? "−" : ""}$${Math.abs(sumP).toFixed(2)}</span>.` : "No closed trade yet in the last 30 days."}</span></li>
     <li><span class="d warn"></span><span class="k">Setups it blocked</span>
       <span class="v">${c(M.inWeek, "skip")} this week. What they would have made isn't measured yet: the bot's log doesn't record a blocked setup's entry and stop. A small log change, waiting for your yes, adds it.</span></li>
   </ul><p class="empty">One week is too few trades to judge the filter by results; the verdict above checks that it is alive and scoring.</p>`;
@@ -326,7 +330,7 @@ function draw(M, sample) {
   $("tradebody").innerHTML = M.trades.length ? `<table class="stack"><thead><tr><th>When</th><th>Strategy</th><th>Side</th><th class="r">ML score</th><th class="r">Result</th></tr></thead><tbody>${
     M.trades.slice(0, 40).map(x => `<tr><td>${fmtT(x.o.d)}</td><td>${esc(x.o.st)}</td><td>${esc(x.o.side === "BUY" ? "Buy" : x.o.side === "SELL" ? "Sell" : x.o.side)}${yes(x.o.ok) ? "" : " (not filled)"}</td>
       <td class="r num">${x.ml && x.ml.p !== null ? pct(x.ml.p) + " vs " + pct(x.ml.b) : "not gated"}</td>
-      <td class="r num ${x.close ? (x.close.r >= 0 ? "pos" : "neg") : ""}">${x.close ? (x.close.r >= 0 ? "+" : "−") + Math.abs(x.close.r).toFixed(2) + "R" : (yes(x.o.ok) ? "open" : "—")}</td></tr>`).join("")
+      <td class="r num ${x.close ? (x.close.r >= 0 ? "pos" : "neg") : ""}">${x.close ? (x.close.r >= 0 ? "+" : "−") + Math.abs(x.close.r).toFixed(2) + "R" : (!yes(x.o.ok) ? "—" : M.now - x.o.d < 864e5 ? "open" : "no close seen")}</td></tr>`).join("")
   }</tbody></table>` : `<p class="empty">No order yet in the last 30 days. Strategies the ML filter doesn't cover still trade, and show here as "not gated".</p>`;
 }
 

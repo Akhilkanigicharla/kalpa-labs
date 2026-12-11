@@ -48,10 +48,11 @@ jobs:
           ssh "${O[@]}" "$U@$HOST" "rm -f ~/kalpa-deploy.log; sudo nohup env KEEP_LOGIN=1 PRESET=$PRESET bash ~/setup_mt5_free_cloud.sh ~/Kalpa_Gold_EA_v12_E8.zip > ~/kalpa-deploy.log 2>&1 < /dev/null &"
           for _ in $(seq 1 80); do
             sleep 30
-            out="$(ssh "${O[@]}" "$U@$HOST" 'tail -n 4 ~/kalpa-deploy.log' 2>/dev/null || true)"
+            # A481: read the whole log; the closing hints after "==> Done" are longer than a short tail (11 Dec run waited 40 min after a good install)
+            out="$(ssh "${O[@]}" "$U@$HOST" 'cat ~/kalpa-deploy.log' 2>/dev/null || true)"
             echo "$out" | tail -n 1
-            if grep -q "==> Done" <<<"$out"; then ssh "${O[@]}" "$U@$HOST" 'cat ~/kalpa-deploy.log'; exit 0; fi
-            if grep -q "FAIL" <<<"$out"; then ssh "${O[@]}" "$U@$HOST" 'cat ~/kalpa-deploy.log'; exit 1; fi
+            if grep -q "==> Done" <<<"$out"; then echo "$out"; exit 0; fi
+            if grep -qE "^    FAIL " <<<"$out"; then echo "$out"; exit 1; fi
           done
           echo "::error::install did not finish in 40 minutes"; exit 1
       - name: Status after 3 minutes

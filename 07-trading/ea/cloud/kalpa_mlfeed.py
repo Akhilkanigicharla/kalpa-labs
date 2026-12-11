@@ -42,17 +42,18 @@ BATCH = 200
 NS = uuid.UUID("6f0c1b1e-5a8f-4c55-9d2e-7a1b9e0c4a81")
 
 LINE = re.compile(r"^\[(\w+)\]\s+(\d{4}\.\d\d\.\d\d \d\d:\d\d:\d\d) \[(\w+)\s*\] (.*?)(?:  \{(.*)\})?\s*$")
-NAME = r"([A-Za-z0-9_.+\-]+)"
+NAME = r"(\S.{0,60}?)"          # strategy names have spaces: "EMT M5", "MSNR qm long H1" (11 Dec fix)
 R_ML = re.compile(NAME + r" ML p=([-\d.]+) base=([-\d.]+)(.*?) -> (take|skip)$")
 R_NEWS = re.compile(r"news\(([-\d.]+) ([-\d.]+) ([-\d.]+)\)")
 R_NOTREADY = re.compile(NAME + r" ML inputs not ready: skipped$")
-R_ORDER = re.compile(NAME + r" (BUY|SELL) (market|limit)( [\d.]+)? lot=([\d.]+) sl=([\d.]+)(.*?) ok=(\d) rc=(\d+)")
-R_DRY = re.compile(r"DRY-RUN " + NAME + r" (BUY|SELL) (market|limit)")
+R_ORDER = re.compile(r"^" + NAME + r" (BUY|SELL) (market|limit)( [\d.]+)? lot=([\d.]+) sl=([\d.]+)(.*?) ok=(\d) rc=(\d+)")
+R_DRY = re.compile(r"^DRY-RUN " + NAME + r" (BUY|SELL) (market|limit)")
 R_CLOSE = re.compile(NAME + r" closed pnl=([-\d.]+) R=([-\d.]+)$")
 R_SKIP = re.compile(NAME + r" skipped: (.*)$")
 R_BRAIN = re.compile(NAME + r" skipped by brain: score ([-\d.]+) < ([-\d.]+)$")
 R_ROOM = re.compile(r"^skip: (day room|floor room)")
 R_STOP = re.compile(NAME + r" skipped: stop ([\d.]+) < min ([\d.]+)$")
+R_MINLOT = re.compile(NAME + r" skipped: (min lot .*)$")
 R_INIT = re.compile(r"Mix engine init: (\d+) strategies.*dry_run=(\d), ready=(\d)")
 R_HIST = re.compile(r"ML gate: (\d+) closed mix trades loaded")
 R_HB = re.compile(r"ALIVE state=(\S+) equity=([-\d.]+) suspend=(\S+) time=(\d{4}\.\d\d\.\d\d \d\d:\d\d(?::\d\d)?)")
@@ -93,6 +94,8 @@ def parse_line(line, offset_s):
             ev = ("gold_skip", {"strategy": g[1], "stage": "brain", "reason": f"brain score {g[2]} < {g[3]}"})
         elif (g := R_STOP.match(msg)):
             ev = ("gold_skip", {"strategy": g[1], "stage": "stop_size", "reason": msg[len(g[1]) + 10:]})
+        elif (g := R_MINLOT.match(msg)):
+            ev = ("gold_skip", {"strategy": g[1], "stage": "min_lot", "reason": g[2][:160]})
         elif (g := R_SKIP.match(msg)):
             ev = ("gold_skip", {"strategy": g[1], "stage": "order_check", "reason": g[2][:160]})
         elif (g := R_ROOM.match(msg)):
@@ -285,10 +288,15 @@ def main(argv):
     if off is not None:
         st["offset_s"] = off
     offset = st.get("offset_s", 7200)                              # MetaQuotes-Demo runs on GMT+2 in winter
+    backfill = st.get("v") != 2 and bool(st.get("pos"))
+    if backfill:
+        st = dict(st, pos=None)            # read the last 3 MB again: lines with a spaced strategy name were dropped before v2
     text, pos = new_text(st)
     events, counts, last = [], {}, ""
     for line in text.splitlines():
         r = parse_line(line, offset)
+        if r and backfill and not r[1].get("strategy"):
+            r = None                       # sent by the first version already
         if r:
             name, props = r
             counts[name] = counts.get(name, 0) + 1
@@ -306,6 +314,7 @@ def main(argv):
     if send(events, dry):
         if not dry:
             st["pos"] = pos
+            st["v"] = 2
             st["last_ok_utc"] = stamp
             save_state(st)
         return 0

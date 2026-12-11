@@ -1640,9 +1640,9 @@
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-12T00:00:00Z",
-  "updated": "2026-12-12T00:00:00Z",
+  "updated": "2026-12-11T18:40:40Z",
   "tries": 0,
   "min_items": 5,
   "id": "K373",
@@ -1658,9 +1658,9 @@
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-12T00:00:00Z",
-  "updated": "2026-12-12T00:00:00Z",
+  "updated": "2026-12-11T18:42:41Z",
   "tries": 0,
   "min_items": 5,
   "id": "K374",
@@ -1671,5 +1671,50 @@
   "output": "00-hq/knowledge/K374.md",
   "title": "A418 research: facts for TS DSC SGT Part IV 'Language-II English' lines 6-10",
   "details": "For Part IV English lines 6-10 in the kit file (papers[0].sections[3].topics[5:10]: transformation of sentences, synthesis, clauses, phrasal verbs and idioms, uses of expressions), list 4-6 exam facts a D.El.Ed student must know, each with one correct example sentence. One row per fact: n | line | fact | example | source (site name you are sure exists, else UNVERIFIED) | confidence. No invented URLs."
+ },
+ {
+  "id": "R-b3-tip-20261212",
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "title": "Daily study tip post for exam-kit students (English + Telugu)",
+  "details": "One short, friendly 'how to remember' tip (spaced recall, active recall, chunking etc.) for an AP/TS state, bank or central govt exam, in English and Telugu script. Do NOT name Japanese/Chinese methods or use their words. No syllabus facts unless they are in the repo files.",
+  "read": [
+   "03-kits/README.md",
+   "03-kits/PLAN.md"
+  ],
+  "status": "todo",
+  "created": "2026-12-12T00:00:00Z",
+  "recurring": "tip",
+  "playbook": "marketing-content-creator"
+ },
+ {
+  "id": "R-b3-goldfish-20261212",
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Goldfish",
+  "title": "Weekly goldfish review of exam kits PLAN.md",
+  "details": "Read PLAN.md cold. List up to 7 gaps, contradictions or unclear steps, each with the line it refers to and a one-line fix.",
+  "read": [
+   "03-kits/PLAN.md"
+  ],
+  "status": "todo",
+  "created": "2026-12-12T00:00:00Z",
+  "recurring": "goldfish"
+ },
+ {
+  "id": "R-b3-enhance-20261212",
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Pixel",
+  "title": "Weekly: 3 customer-visible improvements for 03-kits",
+  "details": "From the UX check and README, pick 3 improvements a real customer on a 390 px phone would notice (clearer copy, empty/loading/error states, fewer taps, Telugu/Hindi support). Each: what to change, where, and how to test it on a phone. No new colours or fonts (Kalpa design system).",
+  "read": [
+   "03-kits/design/ux-check.md",
+   "03-kits/README.md"
+  ],
+  "status": "todo",
+  "created": "2026-12-12T00:00:00Z",
+  "recurring": "enhance"
  }
 ]

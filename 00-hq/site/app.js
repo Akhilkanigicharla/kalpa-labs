@@ -613,8 +613,3 @@ document.querySelectorAll('a[href="#demo"]').forEach(a=>a.addEventListener('clic
  new MutationObserver(fit).observe(document.body,{childList:true});
  addEventListener('resize',fit);fit();setTimeout(fit,1500);setTimeout(fit,4000);})();
 
-/* Perf (11 Dec 2026, "it lags when I open"): CSS animations (robots, birds, the live dot) pause in any part of the page
-   that is off screen, so scrolling down a phone does not keep repainting the top of the page (index.html: .off rule). */
-(()=>{if(!window.IntersectionObserver)return;
- const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('off',!e.isIntersecting)));
- document.querySelectorAll('header.top,main>section,footer').forEach(s=>io.observe(s));})();

@@ -24,7 +24,7 @@ jobs:
         with: { python-version: "3.12" }
       - uses: actions/setup-node@v4
         with: { node-version: "20" }
-      - run: pip install playwright==1.56.0 pyyaml==6.0.2 && python -m playwright install --with-deps chromium
+      - run: pip install playwright==1.56.0 pyyaml==6.0.3 openpyxl==3.1.5 && python -m playwright install --with-deps chromium
       - name: Stage main (before) and this commit (after)
         run: |
           stage() {  # $1 = git ref, $2 = folder

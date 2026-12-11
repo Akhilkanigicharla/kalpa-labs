@@ -31,6 +31,7 @@ jobs:
           ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null || { echo "::error::$HOST does not answer on SSH"; rm -f ~/.ssh/k; exit 1; }
           ssh -i ~/.ssh/k -o BatchMode=yes -o ConnectTimeout=20 "$U@$HOST" 'bash -s' <<'REMOTE' || echo "::error::SSH login failed (key not accepted for this server?)"
           echo "== host"; hostname; uname -m; uptime; free -m | head -2; df -h / | tail -1
+          echo "== deploy log"; tail -n 25 ~/kalpa-deploy.log 2>/dev/null | cut -c1-200; pgrep -fa "setup_mt5|metaeditor|unzip|wine" | cut -c1-140 | head -8
           echo "== services"; systemctl list-units 'kalpa-*' --all --no-pager --no-legend 2>/dev/null; systemctl list-timers 'kalpa-*' --all --no-pager --no-legend 2>/dev/null
           echo "== docker"; (sudo -n docker ps --format '{{.Names}} {{.Image}} {{.Status}}' 2>/dev/null || echo "no docker")
           echo "== processes"; pgrep -fa 'terminal64|metaeditor|n8n|python|node' | cut -c1-140 | head -15

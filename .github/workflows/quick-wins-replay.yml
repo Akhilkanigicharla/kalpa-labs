@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [gold-quickwins]
-    paths: ["07-trading/research/quick_wins.py", "07-trading/research/brain_all.py", ".github/workflows/quick-wins-replay.yml"]
+    paths: ["07-trading/research/quick_wins.py", "07-trading/ea/phase5/EA_XAUUSD/Execution/CMixEngine.mqh", "07-trading/research/brain_all.py", ".github/workflows/quick-wins-replay.yml"]
 permissions:
   contents: read
 jobs:
@@ -42,7 +42,7 @@ jobs:
           out.to_parquet("/tmp/oanda_m1.parquet", index=False); print(len(out), out.time_utc.min(), out.time_utc.max())
           PY
       - run: python3 research/brain_all.py /tmp/oanda_m1.parquet /tmp/qw
-      - run: python3 research/quick_wins.py /tmp/oanda_m1.parquet /tmp/qw
+      # quick_wins.py ran on 12 Dec (A490); run it by hand with: python3 research/quick_wins.py /tmp/oanda_m1.parquet /tmp/qw
       - uses: actions/upload-artifact@v4
         with:
           name: quick-wins

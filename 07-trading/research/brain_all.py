@@ -116,7 +116,7 @@ def walk_forward(t: pd.DataFrame, X: np.ndarray) -> pd.DataFrame:
         mu, sd, w, b = fit(X[tr], y[tr]); ptr = prob(X[tr], mu, sd, w, b); pte = prob(X[te], mu, sd, w, b); c = cuts(ptr, st[tr], y[tr])
         t.loc[te, "p"] = pte
         for r in RULES:
-            t.loc[te, "keep_" + r] = np.array([pte[j] >= c[st[te][j]][r] for j in range(te.sum())])
+            t.loc[te, "keep_" + r] = np.array([pte[j] >= c[st[te][j]][r] for j in range(te.sum())], dtype=float)
     return t
 
 

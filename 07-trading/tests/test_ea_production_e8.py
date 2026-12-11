@@ -133,3 +133,18 @@ def test_kill_script_writes_the_levels(tmp_path):
     run("close"); assert (tmp_path / "kalpa_kill.txt").read_text().strip() == "2"
     assert "level 2" in run("status")
     run("off"); assert not (tmp_path / "kalpa_kill.txt").exists()
+
+
+def test_dummy_preset_is_demo_locked_all_strategies_no_firm_rails():
+    d, e = _kv("Demo_v14_dummy_10K.set"), _kv("Demo_v14_E8rules_10K.set")              # A484
+    assert set(d) <= _inputs() and d["inp_DemoOnly"] == "true" and d["inp_DryRun"] == "false"
+    w = {k: v for k, v in d.items() if k.startswith("inp_W_")}
+    assert len(w) == 32 and all(float(v) > 0 for v in w.values()) and w["inp_W_EMT"] == "1.0"
+    assert all(w[k] == v for k, v in e.items() if k.startswith("inp_W_") and float(v) > 0)   # the 11 that were on keep their weights
+    assert d["inp_MixRiskPct"] == e["inp_MixRiskPct"] and d["inp_DailyProfitCapPct"] in ("0", "0.0")
+    assert float(d["inp_FirmMaxLossPct"]) >= 30 and float(d["inp_FirmDailyLossPct"]) >= 20 and d["inp_HolidayCutDates"] == ""
+    for f in P.glob("*.set"):                                                             # only dummy presets set the lock
+        assert _kv(f.name).get("inp_DemoOnly", "false") == ("true" if "dummy" in f.name else "false"), f.name
+    ps = _src("Execution/CPositionSizer.mqh")
+    assert 'why = "demo_only_lock"' in ps and "ACCOUNT_TRADE_MODE_DEMO" in ps and '"MetaQuotes-Demo"' in ps
+    assert "Demo_v14_dummy_10K.set" in (ROOT.parent / ".github" / "workflows" / "gold-bot-deploy.yml").read_text()

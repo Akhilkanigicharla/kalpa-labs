@@ -1445,9 +1445,9 @@
   "world": "b3",
   "priority": "P2",
   "owner": "Echo",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-11T07:10:00Z",
-  "updated": "2026-12-11T06:47:27Z",
+  "updated": "2026-12-11T09:40:00Z",
   "tries": 0,
   "context_chars": 30000,
   "id": "K363",
@@ -1463,9 +1463,9 @@
   "world": "b3",
   "priority": "P2",
   "owner": "Echo",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-11T07:10:00Z",
-  "updated": "2026-12-11T06:47:55Z",
+  "updated": "2026-12-11T09:40:00Z",
   "tries": 0,
   "context_chars": 30000,
   "id": "K364",
@@ -1473,5 +1473,38 @@
   "output": "00-hq/knowledge/K364.md",
   "title": "A418 research: facts for TS DSC SGT 'Perspectives in Education' lines 12-31 (child development, professional development of teachers, contemporary concerns)",
   "details": "For the Telangana DSC (TRT) SGT exam, Part II Perspectives in Education, list the key facts a candidate must know, one table row per line, 20 rows: (12) methods of child study; (13) principles of development; (14) stages of development, Piaget, Erikson, Chomsky, Kohlberg; (15) individual differences; (16) learning theories, Vygotsky; (17) teaching as a profession; (18) pre-service and in-service; (19) approaches to professional development, action research, CPD; (20) NCF-2005, NCFTE-2009, NCFSE-2023; (21) teacher autonomy and accountability; (22) NCERT, NCTE, RCI, SCERT, IASE, CTE, DIET (year set up, role); (23) environmental education; (24) population education; (25) adolescence education, life skills (WHO 10 life skills); (26) inclusive education; (27) LPG and education; (28) value education; (29) health, wellbeing, yoga education; (30) ICT, OER (DIKSHA, e-Pathshala, NROER, SWAYAM); (31) constitutional provisions, RTE 2009, RPwD Act 2016 (21 disabilities). Columns: n | line | fact | year/number | source URL | confidence. Give only facts you can source; write UNVERIFIED where you cannot. Do not invent books, years or URLs."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "status": "todo",
+  "created": "2026-12-11T09:40:00Z",
+  "updated": "2026-12-11T09:40:00Z",
+  "tries": 0,
+  "context_chars": 30000,
+  "id": "K365",
+  "min_items": 6,
+  "read": [
+   "03-kits/exam-kits/memory/ts-dsc-sgt.json"
+  ],
+  "output": "00-hq/knowledge/K365.md",
+  "title": "A418 goldfish review: TS DSC SGT memory notes 12-16 (Child Development and Learning) and the edited note 3",
+  "details": "Read notes 12-16 (index 11-15) and note 3 in the file. For each, one table row: n | topic (first 6 words) | verdict (fine / wrong / unclear) | quoted words from the note (10+ words) | correction + source URL. Check stage ages (Piaget), Erikson stage names, Kohlberg 3 levels 6 stages, Gardner 1983, Thorndike's 3 laws, Kohler's chimpanzee Sultan. 'Sir John Adams' in note 3 is the British educationist (Evolution of Educational Theory), not the US president. Write UNVERIFIED instead of guessing."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "status": "todo",
+  "created": "2026-12-11T09:40:00Z",
+  "updated": "2026-12-11T09:40:00Z",
+  "tries": 0,
+  "context_chars": 30000,
+  "id": "K366",
+  "min_items": 15,
+  "output": "00-hq/knowledge/K366.md",
+  "title": "A418 research: facts for TS DSC SGT 'Perspectives in Education' lines 17-31, second try with corrections",
+  "details": "K364 had errors; do NOT repeat them: LPG in line 27 means Liberalization, Privatization, Globalization (not gas); RCI = Rehabilitation Council of India (RCI Act 1992, trains special educators), not general teacher training; DIETs came from NPE 1986 / its 1987 scheme, not 2005; WHO life skills list is from 1997 (WHO/MNH), not 2012. One row per line 17-31: n | line | fact | year/number | source URL (real page you can name, e.g. ncte.gov.in, ncert.nic.in, rehabcouncil.nic.in, indiacode.nic.in for RTE 2009 and RPwD Act 2016 with its 21 disabilities, diksha.gov.in, swayam.gov.in) | confidence. Lines: 17 teaching as a profession; 18 pre-service, in-service; 19 approaches (action research Stephen Corey, PLCs, CPD); 20 NCF-2005, NCFTE-2009, NCF-SE 2023; 21 autonomy and accountability; 22 NCERT 1961, NCTE (Act 1993), RCI, SCERT, IASE, CTE, DIET; 23 environmental education, sustainable development (Brundtland 1987); 24 population education, family life education; 25 adolescence education, WHO 10 life skills; 26 inclusive education; 27 LPG and education (1991 reforms); 28 value education; 29 health, yoga education; 30 ICT, OER; 31 Articles 21A, 45, 51A(k), RTE 2009, RPwD 2016. Write UNVERIFIED instead of guessing."
  }
 ]

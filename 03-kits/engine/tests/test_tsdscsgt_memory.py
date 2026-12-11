@@ -30,3 +30,19 @@ def test_memory_notes_for_perspectives_lines_1_to_11():
                  "Theodore Schultz 1961", "Beti Bachao Beti Padhao (2015)", "cause and an effect"):
         assert fact in text, fact
     assert "Part II lines 1-11 done 11 Dec 2026" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_child_development_lines_12_to_16():
+    assert [n["topic"] for n in DOC["notes"][11:16]] == PERSP["topics"][11:16]
+    for n in DOC["notes"][11:16]:
+        assert 120 <= len(n["en"]) <= 400 and 60 <= len(n["te"]) <= 400 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][11:16])
+    for fact in ("Introspection", "Case study", "cephalocaudal", "proximodistal", "concrete operational 7-11",
+                 "identity vs role confusion", "Language Acquisition Device", "6 stages", "divergent",
+                 "Thorndike", "Pavlov", "Skinner", "insight", "Bandura", "zone of proximal development"):
+        assert fact in text, fact
+    assert "Sir John Adams" in DOC["notes"][2]["en"]
+    assert "lines 12-16 done 11 Dec 2026" in DOC["review"]["open"]

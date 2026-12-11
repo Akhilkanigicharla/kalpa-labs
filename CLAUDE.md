@@ -11,8 +11,7 @@ Kalpa Labs: a one-person company in Hyderabad (Udyam MSME), CEO Akhil, building 
 - Per world: b1 `bash 01-botbhai/botbhai/tools/test-all.sh` · b2 `cd 02-jobcard && npm ci && npm test` · b3 `python3 03-kits/exam-kits/test_build.py` · b4 `cd 04-extensions/src && npm ci && npm run compile && npm run lint && npm test` · b5 `cd 05-deals/site && npm ci && npm run build` · b6 `cd 06-finops && python3 -m pytest -q -rs tests/` (needs the pinned pip line in quality.yml) · b7 `cd 07-trading && python3 -m pytest -q` (needs the pinned pip line in quality.yml) · b8 `cd 08-microapps/qr && npm ci --ignore-scripts && npm test`
 
 ## Structure
-- `00-hq/HANDOFF.md`: current state and the next big job. Read it first.
-- `00-hq/APP-FACTORY.md`: the loop every world runs (queue → harness → review gate → lessons); board and lessons: `python3 00-hq/agents/factory.py status|recall|learn`.
+- `00-hq/HANDOFF.md`: current state and the next big job. Read it first. `00-hq/APP-FACTORY.md`: the loop every world runs (queue → harness → review gate → lessons); board and lessons: `python3 00-hq/agents/factory.py status|recall|learn`.
 - `README.md`: the map of HQ + seven worlds. Each world folder has `README.md` (label card), `PLAN.md`, `research/`, `docs/`, `design/` and its code folder.
 - `00-hq/ROADMAP.md`: **the single source of what to do next.** Agent queue = your work. CEO queue = Akhil's.
 - `00-hq/PLAN.md`: company order, money and rhythm. `00-hq/LINKS.md`: artifacts, docs, scheduled tasks, accounts.

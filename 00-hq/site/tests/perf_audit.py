@@ -116,8 +116,11 @@ def main():
     ap.add_argument("site")
     ap.add_argument("out")
     ap.add_argument("--label", default="after")
-    ap.add_argument("--lh-runs", type=int, default=3)
+    ap.add_argument("--lh-runs", type=int, default=3, help="0 = skip Lighthouse")
+    ap.add_argument("--pages", default="", help="comma list of page names (default: all)")
+    ap.add_argument("--repeat", type=int, default=1, help="phone runs per page; numbers are averaged")
     a = ap.parse_args()
+    pages = [p for p in PAGES if not a.pages or p[0] in a.pages.split(",")]
     out = Path(a.out)
     shots = out / "shots"
     shots.mkdir(parents=True, exist_ok=True)
@@ -125,9 +128,13 @@ def main():
     report = {}
     with sync_playwright() as pw:
         chrome = pw.chromium.executable_path
-        for name, path in PAGES:
-            r = {"path": path, "phone": smooth(pw, base, path, shots, a.label, name)}
-            r["lighthouse"] = lighthouse(base + path, chrome, a.lh_runs)
+        for name, path in pages:
+            runs = [smooth(pw, base, path, shots, a.label, name) for _ in range(a.repeat)]
+            phone = runs[0] if len(runs) == 1 else {
+                part: {k: round(statistics.mean(r[part][k] for r in runs), 3 if part == "load" and k == "cls" else 1)
+                       for k in runs[0][part]} for part in runs[0]}
+            r = {"path": path, "phone": phone}
+            r["lighthouse"] = lighthouse(base + path, chrome, a.lh_runs) if a.lh_runs else None
             report[name] = r
             print(name, json.dumps(r), flush=True)
     (out / f"{a.label}.json").write_text(json.dumps(report, indent=1))

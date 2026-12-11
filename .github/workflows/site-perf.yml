@@ -17,6 +17,8 @@ jobs:
   audit:
     runs-on: ubuntu-24.04  # Playwright 1.56 has Chromium for 24.04
     timeout-minutes: 40
+    env:  # perf/exp-* branches: quick home-page-only trial (no Lighthouse, 3 phone runs averaged)
+      QUICK: ${{ startsWith(github.ref, 'refs/heads/perf/exp-') && '--pages home --lh-runs 0 --repeat 3' || '' }}
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
@@ -36,9 +38,9 @@ jobs:
           stage origin/main _before
           stage HEAD _after
       - name: Measure before
-        run: python 00-hq/site/tests/perf_audit.py _before _perf --label before
+        run: python 00-hq/site/tests/perf_audit.py _before _perf --label before $QUICK
       - name: Measure after
-        run: python 00-hq/site/tests/perf_audit.py _after _perf --label after
+        run: python 00-hq/site/tests/perf_audit.py _after _perf --label after $QUICK
       - name: Before vs after
         run: |
           { python 00-hq/site/tests/perf_compare.py _perf/before.json _perf/after.json > _perf/TABLE.md; } 2>&1

@@ -1478,9 +1478,9 @@
   "world": "b3",
   "priority": "P2",
   "owner": "Echo",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-11T09:40:00Z",
-  "updated": "2026-12-11T10:46:15Z",
+  "updated": "2026-12-11T12:55:00Z",
   "tries": 1,
   "context_chars": 30000,
   "id": "K365",
@@ -1496,9 +1496,9 @@
   "world": "b3",
   "priority": "P2",
   "owner": "Echo",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-11T09:40:00Z",
-  "updated": "2026-12-11T10:45:16Z",
+  "updated": "2026-12-11T12:55:00Z",
   "tries": 0,
   "context_chars": 30000,
   "id": "K366",
@@ -1506,5 +1506,38 @@
   "output": "00-hq/knowledge/K366.md",
   "title": "A418 research: facts for TS DSC SGT 'Perspectives in Education' lines 17-31, second try with corrections",
   "details": "K364 had errors; do NOT repeat them: LPG in line 27 means Liberalization, Privatization, Globalization (not gas); RCI = Rehabilitation Council of India (RCI Act 1992, trains special educators), not general teacher training; DIETs came from NPE 1986 / its 1987 scheme, not 2005; WHO life skills list is from 1997 (WHO/MNH), not 2012. One row per line 17-31: n | line | fact | year/number | source URL (real page you can name, e.g. ncte.gov.in, ncert.nic.in, rehabcouncil.nic.in, indiacode.nic.in for RTE 2009 and RPwD Act 2016 with its 21 disabilities, diksha.gov.in, swayam.gov.in) | confidence. Lines: 17 teaching as a profession; 18 pre-service, in-service; 19 approaches (action research Stephen Corey, PLCs, CPD); 20 NCF-2005, NCFTE-2009, NCF-SE 2023; 21 autonomy and accountability; 22 NCERT 1961, NCTE (Act 1993), RCI, SCERT, IASE, CTE, DIET; 23 environmental education, sustainable development (Brundtland 1987); 24 population education, family life education; 25 adolescence education, WHO 10 life skills; 26 inclusive education; 27 LPG and education (1991 reforms); 28 value education; 29 health, yoga education; 30 ICT, OER; 31 Articles 21A, 45, 51A(k), RTE 2009, RPwD 2016. Write UNVERIFIED instead of guessing."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "status": "todo",
+  "created": "2026-12-11T12:55:00Z",
+  "updated": "2026-12-11T12:55:00Z",
+  "tries": 0,
+  "context_chars": 30000,
+  "id": "K367",
+  "min_items": 6,
+  "read": [
+   "03-kits/exam-kits/memory/ts-dsc-sgt.json"
+  ],
+  "output": "00-hq/knowledge/K367.md",
+  "title": "A418 goldfish review: TS DSC SGT memory notes 17-22 (Professional Development of Teachers)",
+  "details": "Read notes 17-22 (index 16-21) in the file (fields 'topic', 'en', 'te'). You are a B.Ed lecturer reading it cold. For each note, one table row: n | topic (first 6 words) | verdict (fine / wrong / unclear) | quoted words from the note (10+ words) | correction + a real source page you can name. Also say if the Telugu ('te') does not match the English. Mark anything you cannot check UNVERIFIED; do not invent links."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "status": "todo",
+  "created": "2026-12-11T12:55:00Z",
+  "updated": "2026-12-11T12:55:00Z",
+  "tries": 0,
+  "context_chars": 30000,
+  "id": "K368",
+  "min_items": 9,
+  "output": "00-hq/knowledge/K368.md",
+  "title": "A418 research: facts for TS DSC SGT 'Perspectives in Education' lines 23-31 (contemporary concerns), third try",
+  "details": "K366 had errors; do NOT repeat them: Article 51A(g) is the duty to protect the environment, 51A(k) is the parent's duty to give education to a child of 6-14; there is no 'AYUSH Act 2014' (the Ministry of AYUSH was formed in 2014); never invent URLs like ncert.nic.in/value-education: give only a site name you are sure exists, else write UNVERIFIED. One row per line: n | line | fact | year/number | source (site name) | confidence. Lines: 23 environmental education, sustainable development (Brundtland Report 1987), role of teacher, school, NGOs; 24 population education, family life education; 25 adolescence education, WHO 10 core life skills (1997); 26 inclusive education, RPwD Act 2016 and its 21 disabilities, early identification; 27 LPG (1991 reforms) and privatization of education, equal opportunity, urbanization and migration; 28 value education; 29 health and wellbeing, yoga education (International Day of Yoga, 21 June, from 2015); 30 ICT, DIKSHA, SWAYAM, OER; 31 constitutional provisions: Articles 14, 15, 21A, 29, 30, 45, 46, 51A, RTE Act 2009, child rights (UNCRC 1989), human rights, PWD/RPwD 2016."
  }
 ]

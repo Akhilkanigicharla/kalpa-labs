@@ -202,10 +202,24 @@ def main(path, out_dir=None):
         if grid:
             res[vn]["legs_used"] = {str(k): int(n) for k, n in t["legs_" + vn].value_counts().sort_index().items()}
     td = t[t.t_in.dt.strftime("%Y-%m-%d") == TODAY]
-    res["today"] = td[["strategy", "t_in", "side", "entry", "stop", "conf"] + ["r_" + v for v in VARIANTS] + ["min_" + v for v in VARIANTS]].round(3).astype(str).to_dict("records")
+    res["today"] = td.assign(t_in=td.t_in.astype(str))[["strategy", "t_in", "side", "entry", "stop", "conf"] + ["r_" + v for v in VARIANTS] + ["min_" + v for v in VARIANTS]].round(3).astype(str).to_dict("records")
     (out / "quick-wins-2026-12-11.json").write_text(json.dumps(res, indent=1, default=str))
-    t.round(4).to_csv(out / "quick-wins-trades-2009-2026.csv", index=False)
-    print(json.dumps({k: (v["since_2020"], v["since_2020_high_conf"]) if isinstance(v, dict) and "since_2020" in v else v for k, v in res.items() if k != "today"}, indent=1, default=str))
+    t.round({c: 4 for c in t.columns if c.startswith(("r_", "conf", "min_"))}).to_csv(out / "quick-wins-trades-2009-2026.csv", index=False)
+    keys = ["trades", "win", "avg_win_r", "avg_loss_r", "r", "usd_10k", "max_dd_usd", "worst_day_usd", "avg_minutes"]
+    print("TABLE", keys)
+    for vn in VARIANTS:
+        for part in ("all", "since_2020", "since_2020_high_conf", "last_30_days"):
+            print("ROW", vn, part, [res[vn][part].get(k) for k in keys])
+        for sname, d in res[vn]["per_strategy_since_2020"].items():
+            print("STRAT", vn, sname, [d.get(k) for k in keys])
+        for sname in t.strategy.unique():
+            d = summary(conf[conf.strategy == sname], "r_" + vn, bool(VARIANTS[vn][6]))
+            print("STRAT_CONF", vn, sname, [d.get(k) for k in keys])
+        if "legs_used" in res[vn]:
+            print("LEGS", vn, res[vn]["legs_used"])
+    for y in range(2020, 2027):
+        d = summary(conf[conf.t_in.dt.year == y], "r_v14_now", False); g = summary(conf[conf.t_in.dt.year == y], "r_grid3_trail", True)
+        print("YEAR_CONF", y, [d.get(k) for k in keys], "grid", [g.get(k) for k in ("r", "usd_10k", "max_dd_usd")])
     print("today", json.dumps(res["today"], indent=1)); return 0
 
 

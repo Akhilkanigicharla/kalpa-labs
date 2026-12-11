@@ -1729,12 +1729,12 @@
    "03-kits/design/ux-check.md",
    "03-kits/README.md"
   ],
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-12T00:00:00Z",
   "recurring": "enhance",
-  "updated": "2026-12-11T20:43:25Z",
+  "updated": "2026-12-11T20:44:48Z",
   "tries": 1,
-  "vigil_notes": "FIX:\n*   Remove invented Telegram URL `https://t.me/kalpa_free_mini_kit`; use placeholder or mark UNVERIFIED.\n*   Do not remove \"All Kalpa exam kits\" back-link; repo states persistent navigation is a required UX pattern.\n*   Do not claim \"3 taps → 2 taps\" or \"previously two\" as verified facts; mark specific tap counts UNVERIFIED.\n*   Do not specify file names like `gate-2027-cs.html` or `tax-sip-planner.html` unless verified in repo; use generic descriptions.\n*   Ensure Telugu/Hindi copy is not invented; mark specific translated strings UNVERIFIED or keep generic."
+  "output": "00-hq/knowledge/R-b3-enhance-20261212.md"
  },
  {
   "world": "b3",
@@ -1760,8 +1760,8 @@
   "context_chars": 30000,
   "status": "todo",
   "created": "2026-12-12T00:00:00Z",
-  "updated": "2026-12-12T00:00:00Z",
-  "tries": 0,
+  "updated": "2026-12-11T20:45:38Z",
+  "tries": 1,
   "min_items": 5,
   "id": "K376",
   "owner": "Echo",
@@ -1770,7 +1770,8 @@
   ],
   "output": "00-hq/knowledge/K376.md",
   "title": "A418 research: facts for TS DSC SGT Part IV 'Language-II English' lines 11-15",
-  "details": "For Part IV English lines 11-15 in the kit file (papers[0].sections[3].topics[10:15]), list 4-6 exam facts a D.El.Ed student must know, each with one correct example. One row per fact: n | line | fact | example | source (site name you are sure exists, else UNVERIFIED) | confidence. No invented URLs."
+  "details": "For Part IV English lines 11-15 in the kit file (papers[0].sections[3].topics[10:15]), list 4-6 exam facts a D.El.Ed student must know, each with one correct example. One row per fact: n | line | fact | example | source (site name you are sure exists, else UNVERIFIED) | confidence. No invented URLs.",
+  "vigil_notes": "FIX:\n- Mark all external sources (NCERT, Oxford, Cambridge) and details not in the repo files as UNVERIFIED."
  },
  {
   "world": "b3",

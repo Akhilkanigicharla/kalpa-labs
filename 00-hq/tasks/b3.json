@@ -1324,9 +1324,9 @@
   "world": "b3",
   "priority": "P2",
   "owner": "Echo",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-10T22:45:19Z",
-  "updated": "2026-12-10T22:45:19Z",
+  "updated": "2026-12-11T00:45:44Z",
   "tries": 0,
   "id": "K356",
   "context_chars": 8000,
@@ -1342,8 +1342,8 @@
   "owner": "Echo",
   "status": "todo",
   "created": "2026-12-11T00:45:00Z",
-  "updated": "2026-12-11T00:45:00Z",
-  "tries": 0,
+  "updated": "2026-12-11T00:46:39Z",
+  "tries": 1,
   "context_chars": 30000,
   "id": "K357",
   "min_items": 7,
@@ -1352,7 +1352,8 @@
   ],
   "output": "00-hq/knowledge/K357.md",
   "title": "A418 goldfish review: TG TET memory notes for the 7 Paper II 'Language I (Telugu)' pedagogy lines not in Paper I",
-  "details": "The text you get is a slice of 03-kits/exam-kits/memory/tg-tet.json holding notes (fields 'topic', 'en', 'te'). You are a D.El.Ed / B.Ed Telugu-method lecturer reading it cold. A row may say 'fine' only if you quote, in the 'quoted words' column, one exact sentence (10+ words) copied from that note's 'en' field. Otherwise quote the exact wrong words, say what is wrong, and give the correct version with a B.Ed Telugu-method book or government source. Also say if a Telugu note does not say the same as its English note, and flag clumsy Telugu wording. Do not invent lines. Columns: n | topic (first 6 words) | verdict (fine / wrong) | quoted words | correction + source. Check: Article 350A, Telugu classical language 2008, Telangana Act 10 of 2018 (Telugu compulsory Classes I to X), Halliday's 7 functions, Bullock Report 1975, Bloom 1956, Herbart's steps, micro-teaching Dwight Allen Stanford 1963 and the Indian 36-minute cycle (6+6+12+6+6), Dale's Cone, DIKSHA 2017, TS CCE FA1-FA4 and SA1, SA2 with the 4 FA tools, RTE Section 29(2)(h), RTE (Amendment) Act 2019 exams at end of Class 5 and 8."
+  "details": "The text you get is a slice of 03-kits/exam-kits/memory/tg-tet.json holding notes (fields 'topic', 'en', 'te'). You are a D.El.Ed / B.Ed Telugu-method lecturer reading it cold. A row may say 'fine' only if you quote, in the 'quoted words' column, one exact sentence (10+ words) copied from that note's 'en' field. Otherwise quote the exact wrong words, say what is wrong, and give the correct version with a B.Ed Telugu-method book or government source. Also say if a Telugu note does not say the same as its English note, and flag clumsy Telugu wording. Do not invent lines. Columns: n | topic (first 6 words) | verdict (fine / wrong) | quoted words | correction + source. Check: Article 350A, Telugu classical language 2008, Telangana Act 10 of 2018 (Telugu compulsory Classes I to X), Halliday's 7 functions, Bullock Report 1975, Bloom 1956, Herbart's steps, micro-teaching Dwight Allen Stanford 1963 and the Indian 36-minute cycle (6+6+12+6+6), Dale's Cone, DIKSHA 2017, TS CCE FA1-FA4 and SA1, SA2 with the 4 FA tools, RTE Section 29(2)(h), RTE (Amendment) Act 2019 exams at end of Class 5 and 8.",
+  "vigil_notes": "FIX: incomplete, 5 of 7 required items. Write all 7, numbered 1 to 7."
  },
  {
   "world": "b3",

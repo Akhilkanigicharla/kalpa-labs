@@ -130,7 +130,7 @@ def score(d: pd.DataFrame) -> dict:
                 max_dd=round(float((eq.cummax() - eq).max()), 0))
 
 
-def write_mqh(mu, sd, w, b, c, rule):
+def write_mqh(mu, sd, w, b, c, rule, block):
     nf = len(mu)
     arr = lambda v: ", ".join(f"{x:.10g}" for x in v)
     setups = list(SETUPS)
@@ -148,6 +148,7 @@ def write_mqh(mu, sd, w, b, c, rule):
 #define BA_NS {len(setups)}
 const int    BA_SETUP[BA_NS] = {{{", ".join(str(i) for i in setups)}}};
 const double BA_CUT[BA_NS]   = {{{cut_by_i}}};
+const bool   BA_BLOCK[BA_NS] = {{{", ".join("true" if block[i] else "false" for i in setups)}}};   // false = the brain only watches (its skip lost money in the walk-forward replay)
 const double BA_MU[BA_NF]    = {{{arr(mu)}}};
 const double BA_SD[BA_NF]    = {{{arr(sd)}}};
 const double BA_W[BA_NF]     = {{{arr(w)}}};
@@ -191,10 +192,11 @@ public:
       return true;
    }}
 
-   //--- probability that the trade wins, and the setup's cut; false = no check possible
-   static bool Prob(int i, datetime ti, int side, double dist, double &p, double &cut)
+   //--- probability that the trade wins, the setup's cut and whether a skip blocks; false = no check possible
+   static bool Prob(int i, datetime ti, int side, double dist, double &p, double &cut, bool &block)
    {{
       int q = Slot(i); if(q < 0) return false;
+      block = BA_BLOCK[q];
       double x[]; if(!Inputs(ti, side, dist, x)) return false;
       x[8 + q] = 1.0;
       double z = BA_B; for(int f = 0; f < BA_NF; f++) z += BA_W[f] * (x[f] - BA_MU[f]) / BA_SD[f];
@@ -232,11 +234,21 @@ def main(path, out_dir=None):
     res["rule_picked"] = best
     y = (t.r.values > 0).astype(int); mu, sd, w, b = fit(X, y); c = cuts(prob(X, mu, sd, w, b), t.setup.values, y)
     res["final_cut"] = {SETUPS[i][0]: round(c[i][best], 4) for i in SETUPS}
-    write_mqh(mu, sd, w, b, c, best)
+    # the brain blocks a setup only where its skips made money in the walk-forward years; elsewhere it watches and logs
+    block = {i: per[SETUPS[i][0]][best].get("usd", 0) > per[SETUPS[i][0]]["no_check"].get("usd", 0) for i in SETUPS}
+    res["blocks"] = {SETUPS[i][0]: bool(block[i]) for i in SETUPS}
+    v15 = te[(te.setup != 32) & ((te["keep_" + best] == 1) | ~te.setup.map(block).astype(bool))]
+    v14 = te[te.setup != 32]
+    res["v14_no_vwap_fail"] = score(v14); res["v15_brain_blocks_where_it_helped"] = score(v15)
+    res["per_year_v14_v15"] = {y: (score(v14[v14.t_in.dt.year == y]), score(v15[v15.t_in.dt.year == y])) for y in range(FIRST_TEST, int(te.t_in.dt.year.max()) + 1)}
+    write_mqh(mu, sd, w, b, c, best, block)
+    keys = ["trades", "win", "avg_win", "avg_loss", "r", "usd", "max_dd"]
     t.to_csv(out / "brain-all-trades-2009-2026.csv", index=False)
     (out / "brain-all-2026-12-12.json").write_text(json.dumps(res, indent=1, default=str))
-    keys = ["trades", "win", "avg_win", "avg_loss", "r", "usd", "max_dd"]
-    print("RULE_PICKED", best, "FINAL_CUT", res["final_cut"])
+    print("RULE_PICKED", best, "FINAL_CUT", res["final_cut"], "BLOCKS", res["blocks"])
+    print("V14", [res["v14_no_vwap_fail"].get(q) for q in keys]); print("V15", [res["v15_brain_blocks_where_it_helped"].get(q) for q in keys])
+    for yv, (a, b2) in res["per_year_v14_v15"].items():
+        print("YEAR_V", yv, [a.get(q) for q in ("trades", "r", "usd")], [b2.get(q) for q in ("trades", "r", "usd")])
     for k in ["all_setups_no_check"] + ["all_setups_" + r for r in RULES]:
         print("ALL", k, [res[k].get(q) for q in keys])
     for name, d in per.items():

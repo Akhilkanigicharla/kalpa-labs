@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [gold-quickwins]
-    paths: ["07-trading/research/quick_wins.py", "07-trading/ea/phase5/EA_XAUUSD/Execution/CMixEngine.mqh", "07-trading/research/brain_all.py", ".github/workflows/quick-wins-replay.yml"]
+    paths: ["07-trading/research/quick_wins.py", "07-trading/research/brain_all.py", ".github/workflows/quick-wins-replay.yml"]
 permissions:
   contents: read
 jobs:

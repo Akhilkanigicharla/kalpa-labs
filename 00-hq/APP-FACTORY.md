@@ -23,6 +23,8 @@ sprint fixes those in its lane before taking new items.
 python3 00-hq/agents/factory.py status                      # the board: 9 queues, lessons, review backlog, red workflows
 python3 00-hq/agents/factory.py recall b3 "kit landing page" # lessons to read before building
 python3 00-hq/agents/factory.py learn  b3 A123 "<lesson>"    # one lesson after a finished item
+python3 00-hq/agents/factory.py review b3                    # 5 oldest drafts at the review gate
+python3 00-hq/agents/factory.py close  b3 K123 done "<why>"  # or rejected: the reason becomes a lesson
 ```
 
 ## Rules that do not change
@@ -31,6 +33,6 @@ python3 00-hq/agents/factory.py learn  b3 A123 "<lesson>"    # one lesson after 
 - Keys, emails and phone numbers are scrubbed before a lesson is saved. No customer data goes into lessons.
 
 ## Open gaps (11 Dec 2026)
-1. **Review backlog (A483):** 171 agent drafts wait in `review`; no rule says who closes them. Needs Akhil's choice.
+1. **Review backlog (A483):** 171 agent drafts waited in `review`. Rule since 11 Dec (Akhil chose a): every Claude sprint reviews 5 of its lane's drafts with `factory.py review` and `factory.py close`. First batch: b7, 2 accepted, 3 rejected.
 2. **Self-learning skills (A170):** still half done.
 3. Red on `main` today: `gold-bot-deploy` (fixed in 96ab435, not run again) and `cf-timer deploy`.

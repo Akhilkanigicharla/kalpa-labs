@@ -1431,16 +1431,15 @@
   "priority": "P2",
   "owner": "Echo",
   "context_chars": 30000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-11T09:40:00Z",
-  "updated": "2026-12-11T07:04:54Z",
+  "updated": "2026-12-11T07:50:21Z",
   "tries": 1,
   "id": "K362",
   "min_items": 6,
   "output": "00-hq/knowledge/K362.md",
   "title": "A418 research: Telangana SCERT English (Classes VI-VIII) academic standards and the CCE formative/summative tools and marks",
-  "details": "List, one row each, the academic standards Telangana SCERT uses for English in Classes VI-VIII, and the CCE pattern (FA1-FA4 tools and marks, SA1/SA2 marks) for English in TS government schools. Columns: n | item | detail | year | source URL | confidence. Use only scert.telangana.gov.in, schooledu.telangana.gov.in or a TS SCERT textbook/teacher handbook PDF; write UNVERIFIED where you cannot source it. Do not invent URLs.",
-  "vigil_notes": "FIX: incomplete, 5 of 6 required items. Write all 6, numbered 1 to 6."
+  "details": "List, one row each, the academic standards Telangana SCERT uses for English in Classes VI-VIII, and the CCE pattern (FA1-FA4 tools and marks, SA1/SA2 marks) for English in TS government schools. Columns: n | item | detail | year | source URL | confidence. Use only scert.telangana.gov.in, schooledu.telangana.gov.in or a TS SCERT textbook/teacher handbook PDF; write UNVERIFIED where you cannot source it. Do not invent URLs."
  },
  {
   "world": "b3",

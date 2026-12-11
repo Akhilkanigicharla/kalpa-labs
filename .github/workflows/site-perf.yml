@@ -51,4 +51,4 @@ jobs:
           cd _perf && echo "${GITHUB_SHA}" > COMMIT
           git init -q -b perf-audit-results . && git add -A
           git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "perf audit ${GITHUB_SHA::7}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:perf-audit-results
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:perf-audit-results-${GITHUB_REF_NAME//\//-}"

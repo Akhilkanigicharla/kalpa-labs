@@ -155,6 +155,10 @@ returns boolean language plpgsql security definer set search_path = public as $$
 declare taken int;
 begin
   perform pg_advisory_xact_lock(hashtext(p_client::text || p_date::text || p_slot));
+  -- the same customer's answer sent twice: they already hold this slot, so it is booked (no second chair, no "grabbed")
+  if exists (select 1 from bookings where client_id = p_client and contact = p_contact and date_iso = p_date and slot = p_slot and status = 'confirmed') then
+    return true;
+  end if;
   select count(*) into taken from bookings
    where client_id = p_client and date_iso = p_date and slot = p_slot and status = 'confirmed'
      and not (p_replaces_date = p_date and p_replaces_slot = p_slot and contact = p_contact);

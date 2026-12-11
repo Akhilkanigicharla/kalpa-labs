@@ -23,7 +23,7 @@ with sync_playwright() as p:
         def chat(route):
             body = json.loads(route.request.post_data); posts.append(body)
             if body.get("turnstile") == "pass-token-1": out = {"replies": [{"text": "✅ Booked! Facial, tomorrow 4:00 PM."}]}
-            else: out = {"replies": [{"text": "One quick check so we know you're not a robot: tap the box below. Your slot is not booked yet."}], "check": {"sitekey": "1x00000000000000000000AA"}}
+            else: out = {"replies": [{"text": "Your slot is not booked yet. Tap the box below to show you're not a robot."}], "check": {"sitekey": "1x00000000000000000000AA"}}
             route.fulfill(status=200, content_type="application/json", body=json.dumps(out))
         pg.route("**/.netlify/functions/chat", chat)
         pg.route("https://challenges.cloudflare.com/**", lambda r: r.fulfill(status=200, content_type="text/javascript", body=FAKE_TS))

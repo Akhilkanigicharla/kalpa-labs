@@ -134,6 +134,12 @@ const inbound = (msg, from = "919812345678") => {
   assert.strictEqual(stopped.statusCode, 409); assert.strictEqual(stopped.data.error, "opted_out"); console.log("  ✓ reply refused to an opted-out customer");
   store.sessions.push({ client_id: "c1", contact: "web:visitor123", state: { step: -1 }, status: "bot" });
   assert.strictEqual((await api("POST", { action: "reply", contact: "web:visitor123", text: "hi" })).statusCode, 400); console.log("  ✓ reply refused to a website visitor");
+  store.sessions.push({ client_id: "c1", contact: "tg:777", state: { step: -1, humanUntil: new Date(Date.now() + 3.6e6).toISOString() }, status: "human", last_inbound_at: new Date().toISOString() });
+  const tgOpen = await api("GET", null, { contact: "tg:777" });
+  assert.strictEqual(tgOpen.statusCode, 200, tgOpen.body); assert.strictEqual(tgOpen.data.conversation.channel, "telegram");
+  assert.strictEqual((await api("POST", { action: "resume", contact: "tg:777" })).statusCode, 200); assert.strictEqual(sess("tg:777").status, "bot");
+  const tgReply = await api("POST", { action: "reply", contact: "tg:777", text: "hi" });
+  assert.strictEqual(tgReply.statusCode, 400); assert.strictEqual(tgReply.data.error, "not_whatsapp"); console.log("  ✓ Telegram chat (tg:777) opens and resumes in the inbox; WhatsApp reply refused");
   assert.strictEqual((await api("POST", { action: "reply", contact: "919811111111", text: "hi" })).statusCode, 404); console.log("  ✓ unknown contact → 404");
   assert.strictEqual((await api("POST", { action: "explode", contact: C })).statusCode, 400); console.log("  ✓ unknown action refused");
   assert.strictEqual((await inboxApi({ httpMethod: "DELETE", headers: { authorization: "Bearer " + TOKEN } })).statusCode, 405); console.log("  ✓ other methods refused");

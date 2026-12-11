@@ -4,7 +4,7 @@
  * For each new lead: fetch the form answers, save the lead (source "meta_ads"), send the WhatsApp
  * welcome template with "Book now / Call me" buttons, alert the owner, and queue a voice call if enabled.
  */
-const { opsAlert, db, json, metaSignatureOk, graph, sendTemplate, templatesFor, alertOwner, firstTime, enc, clientToken } = require("./_lib.js");
+const { opsAlert, db, json, metaSignatureOk, graph, sendTemplate, templatesFor, alertOwner, firstTime, forgetProcessed, enc, clientToken } = require("./_lib.js");
 const { parseMetaLead } = require("../automations.js");
 
 exports.handler = async (event) => {
@@ -14,12 +14,14 @@ exports.handler = async (event) => {
   }
   if (event.httpMethod !== "POST") return json(405, { error: "method" });
   if (!metaSignatureOk(event)) return json(401, { error: "bad signature" });
+  let retry = false;
   const raw = event.isBase64Encoded ? Buffer.from(event.body || "", "base64").toString() : event.body || "{}";
   if (raw.length > 256_000) return json(413, { error: "too large" });  // Meta leadgen pings are a few KB
   let body;
   try { body = JSON.parse(raw); } catch { return json(400, { error: "bad json" }); }
   for (const entry of body.entry || []) for (const ch of entry.changes || []) {
     if (ch.field !== "leadgen") continue;
+    let key = null; const ctx = { sent: false };
     try {
       const v = ch.value;
       if (!/^\d{1,20}$/.test(String(v.page_id || "")) || !/^\d{1,25}$/.test(String(v.leadgen_id || ""))) { console.warn("bad lead ids"); continue; }
@@ -31,6 +33,7 @@ exports.handler = async (event) => {
       const lead = parseMetaLead(raw);
       const contact = lead.phone || `meta:${v.leadgen_id}`;
       if (!(await firstTime("lead:" + v.leadgen_id))) continue; // Meta retried this lead
+      key = "lead:" + v.leadgen_id;
       const answers = Object.assign({ email: lead.email, ad_id: lead.ad_id, form_id: lead.form_id, consent: "meta_lead_form", consent_at: lead.created_time }, lead.answers);
       const [existing] = await db(`leads?client_id=eq.${client.id}&contact=eq.${enc(contact)}&select=id,details,status,name&limit=1`);
       if (existing) { // a known customer filled a form again: add the answers, keep their booking and history
@@ -40,10 +43,15 @@ exports.handler = async (event) => {
       }
       const tpl = templatesFor(client.niche);
       const cfg = client.config || {};
+      ctx.sent = true;
       if (lead.phone && client.phone_number_id) await sendTemplate(client.phone_number_id, lead.phone, tpl.lead_welcome, { name: lead.name || "there", business: cfg.business || client.name });
       await alertOwner(client, `🆕 Meta lead: ${lead.name || "?"} (${lead.phone || "no phone"}) ` + Object.entries(lead.answers).map(([k, a]) => `${k.replace(/_/g, " ")}: ${a}`).join("; "));
       if (cfg.voice_followup && lead.phone) await db("jobs", { method: "POST", prefer: "return=minimal", body: { client_id: client.id, type: "voice_call", payload: { to: lead.phone, name: lead.name, reason: "new_meta_lead" }, run_at: new Date(Date.now() + 120000).toISOString() } });
-    } catch (e) { console.error("lead failed", e.message); await opsAlert("metaleads", e); }
+    } catch (e) {
+      console.error("lead failed", e.message); await opsAlert("metaleads", e);
+      if (!ctx.sent) { retry = true; if (key) await forgetProcessed(key); } // lead not saved or welcomed yet: let Meta send it again
+    }
   }
+  if (retry) return json(500, { error: "retry" });
   return json(200, { ok: true });
 };

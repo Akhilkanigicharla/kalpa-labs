@@ -61,3 +61,18 @@ def test_memory_notes_for_professional_development_lines_17_to_22():
                  "RCI Act 1992", "DIET (NPE 1986)"):
         assert fact in text, fact
     assert "lines 17-22 done 11 Dec 2026" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_contemporary_concerns_lines_23_to_31_finish_part_ii():
+    assert [n["topic"] for n in DOC["notes"][22:31]] == PERSP["topics"][22:31]
+    for n in DOC["notes"][22:31]:
+        assert 120 <= len(n["en"]) <= 400 and 60 <= len(n["te"]) <= 400 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][22:31])
+    for fact in ("Brundtland Report 1987", "Census 2011", "10-19 years", "10 core life skills", "21 disabilities",
+                 "RTE Section 12(1)(c), 25%", "Kothari Commission", "8 limbs", "11 December 2014", "DIKSHA (5 September 2017",
+                 "SWAYAM (9 July 2017", "Creative Commons", "21A", "51A(k)", "UNCRC 1989", "RPwD Act 2016"):
+        assert fact in text, fact
+    assert len(DOC["notes"]) >= 31 and "lines 23-31 done 11 Dec 2026" in DOC["review"]["open"]

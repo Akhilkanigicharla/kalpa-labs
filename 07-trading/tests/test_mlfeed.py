@@ -127,3 +127,44 @@ def test_heartbeat_offset(tmp_path, monkeypatch):
     hb.write_text(f"ALIVE state=STATE_RUNNING equity=9822.56 suspend=SUSPEND_NONE time={srv:%Y.%m.%d %H:%M:%S}\n")
     props, off = feed.heartbeat(now)
     assert off == 7200 and props["equity"] == 9822.56 and props["state"] == "STATE_RUNNING"
+
+
+SPACED = [
+    "[INFO]     2026.12.11 11:00:02 [MIX         ] EMT M5 ML p=0.611 base=0.480 news(0.42 -0.10 1.35) -> take",
+    "[INFO]     2026.12.11 11:00:03 [MIX         ] EMT M5 SELL market lot=0.04 sl=2701.30 tp=2690.10 ok=1 rc=10009",
+    "[INFO]     2026.12.11 11:06:00 [MIX         ] EMT M5 closed pnl=14.80 R=0.52",
+    "[INFO]     2026.12.11 11:10:00 [MIX         ] Donchian M30 skipped: min lot 0.01 risks 21.40 > 1.5 x budget 9.80 (stop 21.40)",
+    "[INFO]     2026.12.11 11:11:00 [MIX         ] MSNR qm long H1 skipped by brain: score 0.4100 < 0.5000",
+    "[INFO]     2026.12.11 11:12:00 [MIX         ] DRY-RUN Pullback M15 BUY market lot=0.01 sl=2650.00 tp=2660.00 (not sent)",
+]
+
+
+def test_strategy_names_with_spaces():
+    """11 Dec: the real names have spaces ("EMT M5"); v1 dropped all those lines, so the first trade never reached the page."""
+    got = [feed.parse_line(x, 7200) for x in SPACED]
+    assert [g[0] for g in got] == ["gold_ml_decision", "gold_order", "gold_close", "gold_skip", "gold_skip", "gold_order"]
+    assert got[0][1]["strategy"] == "EMT M5" and got[0][1]["decision"] == "take"
+    assert got[1][1]["strategy"] == "EMT M5" and got[1][1]["side"] == "SELL" and got[1][1]["lot"] == 0.04
+    assert got[2][1]["pnl"] == 14.80 and got[2][1]["r"] == 0.52
+    assert got[3][1]["stage"] == "min_lot" and got[3][1]["strategy"] == "Donchian M30" and got[3][1]["reason"].startswith("min lot")
+    assert got[4][1]["stage"] == "brain" and got[4][1]["strategy"] == "MSNR qm long H1"
+    assert got[5][1]["dry_run"] and got[5][1]["strategy"] == "Pullback M15"
+
+
+def test_backfill_resends_only_named_lines(tmp_path, monkeypatch):
+    files = _setup(tmp_path, monkeypatch, L[:3] + SPACED)
+    # a state written by v1: position at the end, no "v"
+    import json as _j
+    (tmp_path / "state").mkdir()
+    size = (files / "EA_XAUUSD_log.txt").stat().st_size
+    ino = (files / "EA_XAUUSD_log.txt").stat().st_ino
+    (tmp_path / "state" / "mlfeed.json").write_text(_j.dumps({"pos": {"ino": ino, "off": size}}))
+    got = []
+    monkeypatch.setattr(feed, "send", lambda ev, dry: got.append(ev) or True)
+    feed.main([])
+    names = [e["event"] for e in got[0]]
+    assert "gold_boot" not in names                      # sent by v1 already
+    assert names.count("gold_ml_decision") == 1 and names.count("gold_close") == 1 and names[-1] == "gold_status"
+    got.clear()
+    feed.main([])                                         # once only
+    assert [e["event"] for e in got[0]] == ["gold_status"]

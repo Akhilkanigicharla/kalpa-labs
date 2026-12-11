@@ -25,6 +25,26 @@ today, and in the last two years; 3) still > 0 at the stress cost; 4) average re
 **What a pass changes:** nothing in the gold bot. It becomes a paper candidate for the stock side, with a full
 money test (a273 engine) before anything else, and Akhil's yes. Research only, no tips.
 
-## 2. Results
+## 2. Results (12 Dec 2026, run in GitHub Actions, data to 10 Dec 2026)
 
-(filled after the run)
+185 of the 204 stocks ever in the lists have Yahoo prices (19 delisted names are missing, as in A290). 1,621 trades.
+
+| | Trades | Wins | Avg per trade after cost | Over NIFTYBEES |
+|---|---|---|---|---|
+| All years | 1,621 | 57.3% | +2.92% | +0.46% |
+| 2011-2018 | 786 | 58.5% | +3.46% | +0.92% |
+| 2019 to today | 835 | 56.1% | +2.41% | +0.04% |
+| Last two years | 160 | 49.4% | +0.30% | **-1.64%** |
+| At double cost | 1,621 | 56.3% | +2.62% | +0.16% |
+| Plain trend only (no reset), all years | 9,329 | 56.6% | **+3.39%** | +0.55% |
+
+Checks: 200 trades yes; ahead of the index in every period **no** (last two years); survives double cost yes;
+beats plain trend **no** (2011-18: 3.46% vs 3.05% yes; 2019 on: 2.41% vs 3.71% no). **Verdict: FAIL.**
+
+The other five readings give the same picture (+0.33% to +0.59% over the index), so the result does not hang on my
+choice of "close to zero" or "higher". By year the edge flips sign: 8 years ahead of the index, 8 behind.
+
+What it means: waiting for the rate of change to reset adds nothing over simply holding stocks that are above a
+rising 200-day average, and that plain trend edge is itself small (+0.55% per three months before any slippage).
+Nothing is added to the paper stock sleeve; the gold bot is untouched. Trades: `trend-reset-trades-2026-12-12.csv`.
+Trial T0039 recorded in `research/trials.csv`.

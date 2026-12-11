@@ -1,0 +1,52 @@
+# Phone speed + smoothness of every public Kalpa Labs page, main ("before") vs this commit ("after").
+# 00-hq/site/tests/perf_audit.py: Lighthouse mobile (median of 3) + 390 px phone at 4x slower CPU, 3 s idle + 5 s scroll.
+# Results: the run page (notices + summary table). On perf/* branches the JSON and phone screenshots are also pushed
+# to the throwaway branch perf-audit-results so a review session can read them (artifacts are not reachable there).
+name: Site speed (before vs after)
+on:
+  workflow_dispatch:
+  push:
+    branches: ["perf/**"]
+    paths: ["00-hq/site/**", "03-kits/tracker-app/**", ".github/workflows/site-perf.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: site-perf-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  audit:
+    runs-on: ubuntu-24.04  # Playwright 1.56 has Chromium for 24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - run: pip install playwright==1.56.0 pyyaml==6.0.2 && python -m playwright install --with-deps chromium
+      - name: Stage main (before) and this commit (after)
+        run: |
+          stage() {  # $1 = git ref, $2 = folder
+            rm -rf "$2" _src && mkdir -p "$2" && git worktree add -f _src "$1" >/dev/null
+            cp -r _src/00-hq/site/. "$2"/ && rm -rf "$2/tests" "$2/node_modules"
+            (cd _src/03-kits/tracker-app && python build.py --only tgpsc-group-2 --out "$GITHUB_WORKSPACE/$2/kits/app")
+            git worktree remove --force _src
+          }
+          stage origin/main _before
+          stage HEAD _after
+      - name: Measure before
+        run: python 00-hq/site/tests/perf_audit.py _before _perf --label before
+      - name: Measure after
+        run: python 00-hq/site/tests/perf_audit.py _after _perf --label after
+      - name: Before vs after
+        run: |
+          python 00-hq/site/tests/perf_compare.py _perf/before.json _perf/after.json 2>&1 > _perf/TABLE.md
+          cat _perf/TABLE.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish results for review (perf/* branches only)
+        if: startsWith(github.ref, 'refs/heads/perf/')
+        run: |
+          cd _perf && echo "${GITHUB_SHA}" > COMMIT
+          git init -q -b perf-audit-results . && git add -A
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "perf audit ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:perf-audit-results

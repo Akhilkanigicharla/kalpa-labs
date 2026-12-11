@@ -11,10 +11,12 @@
    "03-kits/PLAN.md",
    "00-hq/SOFT-LAUNCH.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-11-04T08:00:00Z",
   "updated": "2026-11-04T08:06:56Z",
-  "output": "00-hq/knowledge/K012.md"
+  "output": "00-hq/knowledge/K012.md",
+  "reviewed": "2026-12-11T16:44:06Z",
+  "review_note": "invents an early-bird offer (Rs 99 for first 30 buyers, regular Rs 199) that no plan or price page states; stale waitlist copy"
  },
  {
   "id": "K013",
@@ -81,10 +83,12 @@
    "03-kits/PLAN.md"
   ],
   "context_chars": 38000,
-  "status": "review",
+  "status": "done",
   "created": "2026-11-06T19:05:00Z",
   "updated": "2026-11-06T18:56:06Z",
-  "output": "00-hq/knowledge/K039.md"
+  "output": "00-hq/knowledge/K039.md",
+  "reviewed": "2026-12-11T16:44:06Z",
+  "review_note": "read: zero-context PLAN review of 6 Nov; scope advice (GATE kit first, no custom swarm) is advisory and later build order already covers it; no change"
  },
  {
   "id": "K045",
@@ -96,10 +100,12 @@
   "read": [
    "03-kits/exam-kits/README.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-11-06T23:40:00Z",
   "updated": "2026-11-06T23:24:32Z",
-  "output": "00-hq/knowledge/K045.md"
+  "output": "00-hq/knowledge/K045.md",
+  "reviewed": "2026-12-11T16:44:06Z",
+  "review_note": "copy still contains literal UNVERIFIED words and an unchecked Rs 99 price; unusable as a blurb"
  },
  {
   "id": "K046",
@@ -114,11 +120,13 @@
    "03-kits/research/kit-v2-design.md"
   ],
   "context_chars": 20000,
-  "status": "review",
+  "status": "done",
   "created": "2026-11-07T10:20:00Z",
   "updated": "2026-11-07T10:24:37Z",
   "tries": 1,
-  "output": "00-hq/knowledge/K046.md"
+  "output": "00-hq/knowledge/K046.md",
+  "reviewed": "2026-12-11T16:44:06Z",
+  "review_note": "read: findings are advisory (cite-check the psychology refs, local consent wording); no factual claims to copy; no change"
  },
  {
   "id": "K063",
@@ -132,10 +140,12 @@
   ],
   "min_items": 8,
   "context_chars": 14000,
-  "status": "review",
+  "status": "rejected",
   "created": "2026-11-11T09:30:00Z",
   "output": "00-hq/knowledge/K063.md",
-  "updated": "2026-11-11T09:27:46Z"
+  "updated": "2026-11-11T09:27:46Z",
+  "reviewed": "2026-12-11T16:44:06Z",
+  "review_note": "claims one payment covers every state exam and exam-date alerts, neither confirmed in the kit; every Telugu line flagged needs native check"
  },
  {
   "id": "K075",
@@ -1544,7 +1554,7 @@
   "world": "b3",
   "priority": "P2",
   "owner": "Echo",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-11T13:30:00Z",
   "updated": "2026-12-11T14:50:34Z",
   "tries": 1,
@@ -1556,13 +1566,15 @@
   ],
   "output": "00-hq/knowledge/K369.md",
   "title": "A418 goldfish review: TS DSC SGT memory notes 23-31 (Educational concerns in Contemporary India)",
-  "details": "Read notes 23-31 (index 22-30) in the file (fields 'topic', 'en', 'te'). You are a B.Ed lecturer reading it cold. For each note, one table row: n | topic (first 6 words) | verdict (fine / wrong / unclear) | quoted words from the note (10+ words) | correction + a real source site name (write UNVERIFIED if unsure; never invent URLs) | Telugu says the same as English (yes/no + what differs). Check especially: Tbilisi 1977 objectives, M.C. Mehta 1991, NCERT population education project 1980, Census 2011 figures, PWD Act 1995 had 7 disabilities, Article 45 and 46 wording, RPwD free education 6-18."
+  "details": "Read notes 23-31 (index 22-30) in the file (fields 'topic', 'en', 'te'). You are a B.Ed lecturer reading it cold. For each note, one table row: n | topic (first 6 words) | verdict (fine / wrong / unclear) | quoted words from the note (10+ words) | correction + a real source site name (write UNVERIFIED if unsure; never invent URLs) | Telugu says the same as English (yes/no + what differs). Check especially: Tbilisi 1977 objectives, M.C. Mehta 1991, NCERT population education project 1980, Census 2011 figures, PWD Act 1995 had 7 disabilities, Article 45 and 46 wording, RPwD free education 6-18.",
+  "reviewed": "2026-12-11T16:44:17Z",
+  "review_note": "read: all 9 notes for Part II lines 23-31 marked fine with quoted text, Telugu matches; no change"
  },
  {
   "world": "b3",
   "priority": "P2",
   "owner": "Echo",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-11T13:30:00Z",
   "updated": "2026-12-11T14:51:29Z",
   "tries": 1,
@@ -1574,6 +1586,44 @@
   ],
   "output": "00-hq/knowledge/K370.md",
   "title": "A418 research: facts for TS DSC SGT Part III 'Language-I Telugu' lines 1-5",
-  "details": "For each of the 5 Part III Telugu lines in the kit file (papers[0].sections[2].topics), list 4-6 exam facts a D.El.Ed student must know (poets and their works and titles, literary forms with one example each, language forms, grammar terms). One row per fact: n | line | fact (Telugu script with English gloss) | source (site name you are sure exists, else UNVERIFIED) | confidence. No invented URLs, no Hindi script."
+  "details": "For each of the 5 Part III Telugu lines in the kit file (papers[0].sections[2].topics), list 4-6 exam facts a D.El.Ed student must know (poets and their works and titles, literary forms with one example each, language forms, grammar terms). One row per fact: n | line | fact (Telugu script with English gloss) | source (site name you are sure exists, else UNVERIFIED) | confidence. No invented URLs, no Hindi script.",
+  "reviewed": "2026-12-11T16:44:06Z",
+  "review_note": "invented Telugu poets and works (Nallamala Annabhaishyamu, Ashoka Varnana, Virachana Prabandham), every row UNVERIFIED; notes for Part III lines 1-5 written from standard facts instead"
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "id": "K371",
+  "owner": "Goldfish",
+  "status": "todo",
+  "created": "2026-12-11T16:50:00Z",
+  "updated": "2026-12-11T16:50:00Z",
+  "tries": 0,
+  "min_items": 5,
+  "read": [
+   "03-kits/exam-kits/memory/ts-dsc-sgt.json#L1-L400"
+  ],
+  "output": "00-hq/knowledge/K371.md",
+  "title": "A418 goldfish review: TS DSC SGT Part III Telugu memory notes 1-5 (a Telugu lecturer's read)",
+  "details": "You are a Telugu literature lecturer with no other context. Read the last 5 notes in the file (topics starting 'Telugu:'). For each: n | topic (first 6 words) | verdict fine/wrong | quoted words from the note (10+ words) | correction + a real source site name | Telugu text says the same as English (yes/no + what differs). Check poet titles (birudulu), works, years, sandhi and samasa examples. Never invent a source; write UNVERIFIED instead."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "id": "K372",
+  "owner": "Echo",
+  "status": "todo",
+  "created": "2026-12-11T16:50:00Z",
+  "updated": "2026-12-11T16:50:00Z",
+  "tries": 0,
+  "min_items": 5,
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sgt.json"
+  ],
+  "output": "00-hq/knowledge/K372.md",
+  "title": "A418 research: facts for TS DSC SGT Part IV 'Language-II English' lines 1-5",
+  "details": "For the first 5 Part IV English lines in the kit file (papers[0].sections[3].topics), list 4-6 exam facts a D.El.Ed student must know (grammar rules with one example each, usage, vocabulary terms). One row per fact: n | line | fact | example | source (site name you are sure exists, else UNVERIFIED) | confidence. No invented URLs."
  }
 ]

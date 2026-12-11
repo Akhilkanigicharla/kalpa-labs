@@ -76,3 +76,20 @@ def test_memory_notes_for_contemporary_concerns_lines_23_to_31_finish_part_ii():
                  "SWAYAM (9 July 2017", "Creative Commons", "21A", "51A(k)", "UNCRC 1989", "RPwD Act 2016"):
         assert fact in text, fact
     assert len(DOC["notes"]) >= 31 and "lines 23-31 done 11 Dec 2026" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_part_iii_telugu_lines_1_to_5():
+    tel = KIT["papers"][0]["sections"][2]
+    assert tel["name"] == "Part III: Language-I (Indian Languages): Telugu" and len(tel["topics"]) == 5
+    assert [n["topic"] for n in DOC["notes"][31:36]] == tel["topics"]
+    for n in DOC["notes"][31:36]:
+        assert 120 <= len(n["en"]) <= 400 and 60 <= len(n["te"]) <= 400 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][31:36])
+    for fact in ("Nannaya", "Pothana", "Manucharitra", "Kanyasulkam", "Jnanpith 1970", "Rajasekhara Charitramu",
+                 "Kasi Yatra Charitra", "Kalamalla", "Gidugu", "29 August", "Telugu Akademi (1968)", "hari",
+                 "5 parts of speech", "8 vibhaktulu", "dvigu"):
+        assert fact in text, fact
+    assert "Part III lines 1-5 done 11 Dec 2026" in DOC["review"]["open"]

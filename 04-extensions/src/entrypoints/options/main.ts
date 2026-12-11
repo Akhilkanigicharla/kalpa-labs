@@ -197,7 +197,7 @@ $("restore-file").addEventListener("change", async () => {
   const text = await f.text();
   const r = await send<{ sessions: number; tabs: number; groups: number; skipped: number }>({ type: "preview-backup", text });
   if (!r.ok) { $("restore-preview").textContent = err(r.error); return; }
-  $("restore-preview").textContent = `${plural(r.sessions, "session")}, ${plural(r.tabs, "tab")}, ${plural(r.groups, "group")}${r.skipped ? ` (${n(r.skipped)} unsafe or empty links left out)` : ""}. Sessions you already have are not doubled.`;
+  $("restore-preview").textContent = `${plural(r.sessions, "session")}, ${plural(r.tabs, "tab")}, ${plural(r.groups, "group")}${r.skipped ? ` (${n(r.skipped)} unsafe or empty links left out)` : ""}. Restoring adds only sessions that are new or changed.`;
   pending = text; go.hidden = !r.sessions;
 });
 $("restore-go").addEventListener("click", async () => {
@@ -229,10 +229,11 @@ $("importFile").addEventListener("change", async () => {
 });
 $("doImport").addEventListener("click", async () => {
   let text = ""; try { text = prepareImport($<HTMLTextAreaElement>("importText").value); } catch { $("preview").textContent = "This file couldn't be read. Nothing was changed."; return; }
-  const r = await send<{ nudge: string | null }>({ type: "import", text });
-  if (!r.ok) { $("preview").textContent = err(r.error); return; }   // keep the pasted text so nothing is lost
-  $<HTMLTextAreaElement>("importText").value = ""; $<HTMLButtonElement>("doImport").disabled = true;
-  $("preview").textContent = `Imported.${r.nudge ? ` ${r.nudge}` : ""}`; $("doImport").textContent = "Import"; await refresh();
+  $<HTMLButtonElement>("doImport").disabled = true;   // a second click while this runs must not import twice
+  const r = await send<{ nudge: string | null; sessions: number }>({ type: "import", text });
+  if (!r.ok) { $<HTMLButtonElement>("doImport").disabled = false; $("preview").textContent = err(r.error); return; }   // keep the pasted text so nothing is lost
+  $<HTMLTextAreaElement>("importText").value = "";
+  $("preview").textContent = r.sessions ? `Imported.${r.nudge ? ` ${r.nudge}` : ""}` : "Already imported. Nothing was added."; $("doImport").textContent = "Import"; await refresh();
 });
 
 let findT: ReturnType<typeof setTimeout> | undefined;

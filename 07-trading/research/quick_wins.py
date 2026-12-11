@@ -160,7 +160,13 @@ def summary(t: pd.DataFrame, col: str, grid: bool, since: str | None = None) -> 
 def main(path, out_dir=None):
     import live_gates as L
     out = Path(out_dir) if out_dir else HERE.parent / "reports"; out.mkdir(parents=True, exist_ok=True)
-    m = L.load(path); gs, ge = L.gates(m, extended=True); closed = N.closed_mask(m, gs, ge)
+    m = L.load(path)
+    ev = Path(L.EVENTS)
+    if not ev.exists():   # the full news file lives outside the repo; fall back to US jobs reports (first Friday, 08:30 New York)
+        nfp = [pd.Timestamp(f"{d.date()} 08:30", tz="America/New_York").tz_convert("UTC").tz_localize(None)
+               for p in pd.period_range(m.index[0], m.index[-1], freq="M") for d in [next(x for x in pd.date_range(p.start_time, p.end_time) if x.dayofweek == 4)]]
+        ev = out / "events_fallback.csv"; pd.DataFrame(dict(event_utc=nfp)).to_csv(ev, index=False)
+    gs, ge = L.gates(m, events_csv=str(ev), extended=True); closed = N.closed_mask(m, gs, ge)
     o, h, l = m.open.values, m.high.values, m.low.values; idx = m.index.values
     print("bars", len(m), m.index[0], m.index[-1], flush=True)
     rows = []

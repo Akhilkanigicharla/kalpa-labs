@@ -109,3 +109,18 @@ def test_memory_notes_for_part_iv_english_lines_1_to_5():
                  "between (2)", "since + a point of time", "on 15 August"):
         assert fact in text, fact
     assert "Part IV English lines 1-5 done 12 Dec 2026" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_part_iv_english_lines_6_to_10():
+    eng = KIT["papers"][0]["sections"][3]["topics"]
+    assert [n["topic"] for n in DOC["notes"][41:46]] == eng[5:10]
+    for n in DOC["notes"][41:46]:
+        assert 120 <= len(n["en"]) <= 420 and 60 <= len(n["te"]) <= 420 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][41:46])
+    for fact in ("be + past participle", "one step back", "as + positive + as", "unless = if not",
+                 "who (people)", "Too ... to", "noun clause", "look after", "a piece of cake", "in spite of"):
+        assert fact in text, fact
+    assert "Part IV English lines 6-10 done 12 Dec 2026" in DOC["review"]["open"]

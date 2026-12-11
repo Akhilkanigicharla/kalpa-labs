@@ -440,3 +440,32 @@ def test_memory_notes_for_paper2_telugu_lines_not_in_paper1():
     assert 6 + 6 + 12 + 6 + 6 == 36   # Indian micro-teaching cycle: teach, feedback, re-plan, re-teach, re-feedback
     assert "Paper II 'Language I (Telugu)' lines not in Paper I" in doc["review"]["source"]
     assert "7 Paper II Telugu lines not in Paper I done 11 Dec 2026" in doc["review"]["open"]
+
+
+def test_memory_notes_for_paper2_english_content_lines_not_in_paper1():
+    """A418, 11 Dec 2026: the 13 Paper II 'Language II (English): Content' lines not in Paper I get EN + TE notes
+    right after the 7 Telugu notes; every English example survives in the Telugu note; no Hindi script, no UNVERIFIED."""
+    doc = json.loads((ROOT / "exam-kits/memory/tg-tet.json").read_text(encoding="utf-8"))
+    p1 = {t for s in KIT["papers"][0]["sections"] for t in s["topics"]}
+    eng2 = KIT["papers"][1]["sections"][2]
+    assert eng2["name"] == "Language II (English): Content"
+    new = [t for t in eng2["topics"] if t not in p1]
+    assert len(new) == 13 and len(doc["notes"]) >= 244
+    assert [n["topic"] for n in doc["notes"][231:244]] == new
+    have = {n["topic"] for n in doc["notes"]}
+    assert all(t in have for t in eng2["topics"])
+    for n in doc["notes"][231:244]:
+        assert 120 <= len(n["en"]) <= 400 and 60 <= len(n["te"]) <= 420 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+        quotes = re.findall(r"'([A-Z][^']{5,})'", n["en"])
+        assert all(q in n["te"] for q in quotes), (n["topic"][:50], [q for q in quotes if q not in n["te"]])
+    text = " ".join(n["en"] for n in doc["notes"][231:244])
+    for fact in ("past participle", "an hour", "a university", "No other boy is as tall as Ravi", "FANBOYS",
+                 "Yours faithfully", "one third", "i before e except after c", "Seeing the tiger, he ran",
+                 "ought to", "is -> was", "put up with"):
+        assert fact in text, fact
+    assert len("for and nor but or yet so".split()) == 7    # FANBOYS
+    assert "Paper II 'Language II (English): Content' lines not in Paper I" in doc["review"]["source"]
+    assert "13 Paper II English Content lines not in Paper I done 11 Dec 2026" in doc["review"]["open"]

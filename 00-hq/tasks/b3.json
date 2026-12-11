@@ -1308,9 +1308,9 @@
   "world": "b3",
   "priority": "P2",
   "owner": "Echo",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-10T22:45:19Z",
-  "updated": "2026-12-10T22:52:02Z",
+  "updated": "2026-12-11T02:40:00Z",
   "tries": 0,
   "id": "K355",
   "context_chars": 8000,
@@ -1372,5 +1372,38 @@
   "output": "00-hq/knowledge/K358.md",
   "title": "A418 research: Telangana SCERT academic standards for Telugu (Classes VI-VIII) and the CCE formative-tool marks",
   "details": "List, as a table, the academic standards Telangana SCERT Telugu textbooks for Classes VI-VIII print (Telugu name + English meaning), and the CCE formative assessment tools with their marks for Classes VI-VIII in Telangana. Columns: n | item | Telugu | English | source URL (scert.telangana.gov.in, schooledu.telangana.gov.in or a textbook PDF) | date read. Mark any row without an official source [UNVERIFIED]. Do not invent rows."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "status": "todo",
+  "created": "2026-12-11T02:40:00Z",
+  "updated": "2026-12-11T02:40:00Z",
+  "tries": 0,
+  "context_chars": 30000,
+  "id": "K359",
+  "min_items": 13,
+  "read": [
+   "03-kits/exam-kits/memory/tg-tet.json#L1164-L1228"
+  ],
+  "output": "00-hq/knowledge/K359.md",
+  "title": "A418 goldfish review: TG TET memory notes for the 13 Paper II 'Language II (English): Content' grammar lines not in Paper I",
+  "details": "The text you get is a slice of 03-kits/exam-kits/memory/tg-tet.json holding notes (fields 'topic', 'en', 'te'). You are a B.Ed English-method lecturer reading it cold. A row may say 'fine' only if you quote, in the 'quoted words' column, one exact sentence (10+ words) copied from that note's 'en' field. Otherwise quote the exact wrong words, say what is wrong, and give the correct rule with a standard grammar book (Wren & Martin, Swan's Practical English Usage). Also say if a Telugu note does not say the same as its English note, and flag clumsy Telugu wording. Do not invent lines. Columns: n | topic (first 6 words) | verdict (fine / wrong) | quoted words | correction + source. Check especially: by-phrase optional in the passive, a/an by sound, senior/junior take 'to', 3 kinds of subordinate clause, 10 modals listed, frequency adverbs after 'be', 7 FANBOYS, backshift in reported speech, synthesis methods, 5 phrase kinds, formal letter layout, precis about one third, spelling list."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "status": "todo",
+  "created": "2026-12-11T02:40:00Z",
+  "updated": "2026-12-11T02:40:00Z",
+  "tries": 0,
+  "context_chars": 30000,
+  "id": "K360",
+  "min_items": 8,
+  "output": "00-hq/knowledge/K360.md",
+  "title": "A418 research: facts for the 8 TG TET Paper II English Pedagogy lines (approaches, methods, phonetics, LSRW, CCE)",
+  "details": "For a B.Ed English-method exam, list the facts a teacher candidate must know, one table row per line: (1) history and nature of English, principles of teaching English as a second language; (2) phonetics: number of English phonemes (vowels, diphthongs, consonants) in RP and the IPA; (3) LSRW skills and communicative skills; (4) approach vs method vs technique (Edward Anthony 1963), grammar-translation, direct method, bilingual method (C.J. Dodson), structural approach, communicative approach; (5) teaching structures and vocabulary (situational, substitution tables); (6) TLM in ELT; (7) curriculum and textbooks, NCF 2005 on English; (8) CCE in ELT. Columns: n | line | fact | year/number | source URL | confidence. Give only facts you can source; write UNVERIFIED where you cannot. Do not invent books, years or URLs."
  }
 ]

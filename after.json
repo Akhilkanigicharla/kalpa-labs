@@ -1,0 +1,26 @@
+{
+ "home": {
+  "path": "/",
+  "phone": {
+   "load": {
+    "fcp_ms": 446.7,
+    "lcp_ms": 446.7,
+    "load_ms": 357.7,
+    "cls": 0
+   },
+   "idle": {
+    "fps": 29.6,
+    "jank_pct": 16.8,
+    "worst_ms": 55.7,
+    "long_ms": 75.3
+   },
+   "scroll": {
+    "fps": 48.1,
+    "jank_pct": 6.3,
+    "worst_ms": 166.7,
+    "long_ms": 396.7
+   }
+  },
+  "lighthouse": null
+ }
+}

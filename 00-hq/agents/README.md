@@ -40,7 +40,7 @@ python3 00-hq/agents/autoresearch.py --write                # run one cycle and 
 python3 -m pytest -q 00-hq/agents/test_autoresearch.py      # 19 tests
 ```
 
-**Switched ON 11 Nov 2026 (Akhil: yes).** Steps 1 and 2 below are done (`runner.py` `work()` and the `improve` job in `.github/workflows/agents.yml`). How it was switched on:
+**Switched ON 11 Nov 2026 (Akhil: yes).** Step 1 below is done (`runner.py` `work()`). Step 2 is not: autoresearch is not scheduled yet (no workflow runs `autoresearch.py --write`), so the ledger only changes when someone runs it by hand. How it was switched on:
 1. In `runner.py` `work()`, after building `sys_msg`, add `sys_msg = autoresearch.compose(sys_msg, task.get("owner", ""), autoresearch.load_ledger())`
    so kept and pending lines reach the agent (compose refuses output that lost any KALPA RULES line).
 2. In the hourly workflow, after the runner jobs, run `python3 00-hq/agents/autoresearch.py --write` once and commit the ledger.

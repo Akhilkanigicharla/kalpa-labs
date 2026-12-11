@@ -5,11 +5,12 @@ import Base from "../../layouts/Base.astro";
 <Base title="Thank you | Kalpa Kits" description="Your kit is ready." lang="en" path="/kits/thanks/" noAlt noindex>
   <h1>Thank you!</h1>
   <div class="card" id="box" aria-live="polite"><p id="msg">Confirming your payment…</p><div id="go" hidden>
-    <p><a class="btn" id="copy" href="#" rel="noopener">Open your kit (Make a copy)</a></p>
+    <p id="copyrow"><a class="btn" id="copy" href="#" rel="noopener">Open your kit (Make a copy)</a></p>
     <p><a id="pdf" href="#">Download your guide (PDF)</a></p>
     <p class="muted small">Bookmark this page: the links keep working. Your Razorpay receipt has your payment ID.</p></div></div>
   <p class="muted small">Problem? Email aakhiil51458@gmail.com with your payment ID. <a href="/legal/refunds/">Refunds</a> · <a href="/legal/delivery/">Delivery</a></p>
   <script>
+    import { POLL_DELAYS_MS } from "../../lib/poll";
     const p = new URLSearchParams(location.search).get("razorpay_payment_id") || new URLSearchParams(location.search).get("p") || "";
     const msg = document.getElementById("msg")!, go = document.getElementById("go")!;
     let tries = 0;
@@ -17,19 +18,25 @@ import Base from "../../layouts/Base.astro";
       if (!/^pay_[A-Za-z0-9]{6,40}$/.test(p)) { msg.textContent = "We couldn't find a payment ID in this link. Please use the link from your payment, or email us."; return; }
       try {
         const s = await (await fetch("/api/kit?p=" + encodeURIComponent(p), { cache: "no-store" })).json();
-        if (s.state === "paid" && s.copyUrl) {
+        if (s.state === "paid") {
           msg.textContent = "Payment confirmed: " + s.name + ".";
-          // Only a Google Sheets copy link may become the button's target (no open redirect / javascript: URL).
-          const u = new URL(String(s.copyUrl), location.href);
-          if (u.protocol !== "https:" || u.hostname !== "docs.google.com") throw new Error("unexpected kit link");
-          (document.getElementById("copy") as HTMLAnchorElement).href = u.href;
+          if (s.copyUrl) {
+            // Only a Google Sheets copy link may become the button's target (no open redirect / javascript: URL).
+            const u = new URL(String(s.copyUrl), location.href);
+            if (u.protocol !== "https:" || u.hostname !== "docs.google.com") throw new Error("unexpected kit link");
+            (document.getElementById("copy") as HTMLAnchorElement).href = u.href;
+          } else { // no sheet link set for this kit yet: the order is in the owner's review list
+            document.getElementById("copyrow")!.hidden = true;
+            msg.textContent += " We'll email your sheet link.";
+          }
           (document.getElementById("pdf") as HTMLAnchorElement).href = "/api/kit-guide?p=" + encodeURIComponent(p);
           go.hidden = false; return;
         }
-        if (s.state === "review") { msg.textContent = "We've received your payment and are checking it. You'll get your kit by email within a few hours (payment ID " + p + ")."; return; }
+        if (s.state === "review") { msg.textContent = "We've received your payment and are checking it by hand. Email aakhiil51458@gmail.com with your payment ID (" + p + ") and we'll reply within 2 working days."; return; }
+        if (s.state === "refunded") { msg.textContent = "This payment was refunded, so the kit link is closed. Questions? Email us with your payment ID (" + p + ")."; return; }
       } catch (e) { /* offline: retry */ }
-      if (++tries < 20) setTimeout(check, 3000);
-      else msg.textContent = "Still confirming. Your payment is safe; refresh in a minute, or email us with payment ID " + p + ".";
+      if (tries < POLL_DELAYS_MS.length) setTimeout(check, POLL_DELAYS_MS[tries++]);
+      else msg.textContent = "Razorpay hasn't confirmed your payment yet. Refresh this page in a minute, or email us with your payment ID (" + p + ").";
     }
     check();
   </script>

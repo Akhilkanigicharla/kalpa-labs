@@ -53,6 +53,10 @@ describe("other calculators (A16)", () => {
   it("EMI ₹50L at 8.5% for 20 years", () => {
     expect(emi(5000000, 0.085, 20).emi).toBe(43391);
   });
+  it("EMI with no tenure is zero, not ₹∞ or ₹NaN", () => {
+    expect(emi(5000000, 0.085, 0)).toEqual({ emi: 0, totalInterest: 0, totalPaid: 0 });
+    expect(emi(5000000, 0, 0).emi).toBe(0);
+  });
   it("FD ₹1L at 7% for 5 years, quarterly compounding", () => {
     expect(fd(100000, 0.07, 5).value).toBe(141478);
   });

@@ -41,3 +41,12 @@ def test_no_trades_yet_is_reported_as_normal(tmp_path):
     log = tmp_path / "log.txt"; log.write_text("[INFO]     2026.12.11 01:00:00 [TIMER       ] Heartbeat OK\n")
     out = tmp_path / "r.md"; D.main(str(log), str(out))
     assert "no closed trade yet" in out.read_text()
+
+
+def test_10k_replay_drops_trades_too_small_for_min_lot():
+    rp = pd.DataFrame({"strategy": ["Donchian M30 (H4 trend)", "EMT M5"], "entry": [3911.57, 4000.0],
+                       "stop": [3935.45, 3990.0], "r": [-0.9, 1.0]})
+    f = D.fits_10k(rp)
+    assert list(f.strategy) == ["EMT M5"]                 # $24 stop x 0.01 lot = $24 > 1.5 x $10.3 budget
+    ev = D.parse("2026.12.11 08:45:01 [MIX         ] Pullback M5 skipped: min lot 0.01 risks 6.10 > 1.5 x budget 3.68 (stop 5.85)\n")
+    assert len(ev["minlot"]) == 1

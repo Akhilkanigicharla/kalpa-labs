@@ -24,6 +24,7 @@ PAT = {
     "close": re.compile(TS + r".*\[MIX\s*\] (?P<s>.+?) closed pnl=(?P<pnl>-?[\d.]+) R=(?P<r>-?[\d.]+)"),
     "ml": re.compile(TS + r".*\[MIX\s*\] (?P<s>.+?) ML p=(?P<p>[\d.]+) base=(?P<b>[\d.]+).*-> (?P<d>take|skip)"),
     "room": re.compile(TS + r".*\[MIX\s*\] skip: (?P<k>day room|floor room)"),
+    "minlot": re.compile(TS + r".*\[MIX\s*\] (?P<s>.+?) skipped: min lot"),   # A481: too small for 0.01 lot on $10K
     "alert": re.compile(TS + r" XAUUSD_INST_EA (?P<m>.+)"),      # MQL5/Files/kalpa_alerts.log lines
 }
 
@@ -41,18 +42,38 @@ def parse(text: str, start: pd.Timestamp = START) -> dict:
     return out
 
 
+#--- A481: preset Demo_v14_E8rules_10K.set weights; members not listed trade at weight 1.0
+WEIGHTS = {"Donchian H1": 0.5, "Donchian M30": 0.35, "15min": 0.25, "5min": 0.125}
+
+
+def fits_10k(replay: pd.DataFrame, equity: float = 9822.56, risk_pct: float = 0.30, spread: float = 0.25) -> pd.DataFrame:
+    """Replay trades a $10K account can place: CMixEngine::Lot() skips a trade when its budget rounds below 0.01 lot and
+    one 0.01 lot (100 oz, $1 = $1 a 0.01 lot per oz) at its stop would risk more than 1.5x the budget."""
+    keep = []
+    for _, t in replay.iterrows():
+        w = next((v for k, v in WEIGHTS.items() if k in str(t.strategy)), 1.0)
+        budget = equity * risk_pct / 100.0 * w
+        eff = abs(float(t.entry) - float(t.stop)) + spread
+        lots = int(budget / (eff * 100.0) / 0.01 + 1e-9)
+        keep.append(lots >= 1 or eff * 1.0 <= 1.5 * budget)
+    return replay[pd.Series(keep, index=replay.index)]
+
+
 def report(ev: dict, replay: pd.DataFrame, now: pd.Timestamp) -> str:
     days = max(1, len(pd.bdate_range((START + pd.Timedelta(hours=1)).normalize(), now.normalize())))
     closes = pd.DataFrame(ev["close"]); n = len(closes)
     r = closes.r.astype(float) if n else pd.Series(dtype=float); pnl = closes.pnl.astype(float).sum() if n else 0.0
     ml = pd.DataFrame(ev["ml"]); take = int((ml.d == "take").sum()) if len(ml) else 0; skip = int((ml.d == "skip").sum()) if len(ml) else 0
-    rp_n = len(replay); rp_r = float(replay.r.mean()); rp_win = float((replay.r > 0).mean())
+    rp = fits_10k(replay) if {"entry", "stop", "strategy"} <= set(replay.columns) else replay
+    if not len(rp): rp = replay
+    rp_n = len(rp); rp_r = float(rp.r.mean()); rp_win = float((rp.r > 0).mean())
     exp_trades = rp_n / REPLAY_DAYS * days
     lines = [f"# Gold bot v1.4 demo vs replay, {now:%d %b %Y} (day {days} of 7)", "",
              f"**Demo since 11 Dec 03:21 IST:** {len(ev['open'])} trades opened, {n} closed, "
              f"{int((r > 0).sum()) if n else 0} won, {r.sum():+.2f}R, ${pnl:+.2f}.",
-             f"**Replay pace (1 Nov - 10 Dec, $100K list):** about {exp_trades:.0f} trades in {days} trading days, "
-             f"{rp_win:.0%} won, {rp_r:+.2f}R a trade. The $10K demo places fewer: about half the signals are too wide for 0.01 lot.",
+             f"**Replay pace on $10K (1 Nov - 10 Dec, {rp_n} of {len(replay)} replay trades fit 0.01 lot):** about {exp_trades:.0f} "
+             f"trades in {days} trading days, {rp_win:.0%} won, {rp_r:+.2f}R a trade.",
+             f"**Too small for 0.01 lot (skipped):** {len(ev['minlot'])}.",
              f"**ML gate:** {take} taken, {skip} skipped." + ("" if take + skip else " No lower-timeframe signal reached the gate yet."),
              f"**Safety skips (day or floor room):** {len(ev['room'])}.", ""]
     if n:

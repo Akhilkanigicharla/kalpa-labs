@@ -1272,9 +1272,9 @@
   "world": "b3",
   "priority": "P2",
   "owner": "Echo",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-10T20:43:38Z",
-  "updated": "2026-12-10T20:52:32Z",
+  "updated": "2026-12-11T00:45:00Z",
   "tries": 0,
   "id": "K353",
   "context_chars": 60000,
@@ -1290,9 +1290,9 @@
   "world": "b3",
   "priority": "P2",
   "owner": "Echo",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-10T22:45:19Z",
-  "updated": "2026-12-10T22:50:38Z",
+  "updated": "2026-12-11T00:45:00Z",
   "tries": 0,
   "id": "K354",
   "context_chars": 30000,
@@ -1335,5 +1335,41 @@
   "output": "00-hq/knowledge/K356.md",
   "title": "A418 prep: memory note drafts (EN + Telugu) for the 8 TG TET Paper II 'Language II (English): Pedagogy' lines not in Paper I",
   "details": "For each line write: n | line (copied exactly) | English note (2-4 short sentences, 150-350 characters, with the rule, the method or approach, who proposed it and when if certain, and one classroom example) | Telugu note (same meaning, same numbers) | source for each fact (NCERT / TS SCERT English textbook, a B.Ed English-methods book, or a government page). Do not invent dates; write 'unsure' instead. One row per line, in the same order. Lines: Aspects of English: (a) English language - History, nature, importance, principles of English as second language. (b) Problems of teaching / learning English || Phonetics / Transcription || Development of Language skills: (a) Listening, Speaking, Reading & Writing (LSRW). (b) Communicative skills - Imparting values through Communication || Approaches, Methods, Techniques of teaching English: (a) Introduction, definition & types of Approaches, Methods & Techniques of teaching English (b) Remedial teaching || Teaching of structures and vocabulary || Teaching learning materials in English Language Teaching || Curriculum & Textbooks - Importance and its need || Evaluation in English Language Teaching - CCE"
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "status": "todo",
+  "created": "2026-12-11T00:45:00Z",
+  "updated": "2026-12-11T00:45:00Z",
+  "tries": 0,
+  "context_chars": 30000,
+  "id": "K357",
+  "min_items": 7,
+  "read": [
+   "03-kits/exam-kits/memory/tg-tet.json#L1129-L1163"
+  ],
+  "output": "00-hq/knowledge/K357.md",
+  "title": "A418 goldfish review: TG TET memory notes for the 7 Paper II 'Language I (Telugu)' pedagogy lines not in Paper I",
+  "details": "The text you get is a slice of 03-kits/exam-kits/memory/tg-tet.json holding notes (fields 'topic', 'en', 'te'). You are a D.El.Ed / B.Ed Telugu-method lecturer reading it cold. A row may say 'fine' only if you quote, in the 'quoted words' column, one exact sentence (10+ words) copied from that note's 'en' field. Otherwise quote the exact wrong words, say what is wrong, and give the correct version with a B.Ed Telugu-method book or government source. Also say if a Telugu note does not say the same as its English note, and flag clumsy Telugu wording. Do not invent lines. Columns: n | topic (first 6 words) | verdict (fine / wrong) | quoted words | correction + source. Check: Article 350A, Telugu classical language 2008, Telangana Act 10 of 2018 (Telugu compulsory Classes I to X), Halliday's 7 functions, Bullock Report 1975, Bloom 1956, Herbart's steps, micro-teaching Dwight Allen Stanford 1963 and the Indian 36-minute cycle (6+6+12+6+6), Dale's Cone, DIKSHA 2017, TS CCE FA1-FA4 and SA1, SA2 with the 4 FA tools, RTE Section 29(2)(h), RTE (Amendment) Act 2019 exams at end of Class 5 and 8."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "status": "todo",
+  "created": "2026-12-11T00:45:00Z",
+  "updated": "2026-12-11T00:45:00Z",
+  "tries": 0,
+  "context_chars": 30000,
+  "id": "K358",
+  "min_items": 6,
+  "read": [
+   "03-kits/exam-kits/exams/tg-tet.json"
+  ],
+  "output": "00-hq/knowledge/K358.md",
+  "title": "A418 research: Telangana SCERT academic standards for Telugu (Classes VI-VIII) and the CCE formative-tool marks",
+  "details": "List, as a table, the academic standards Telangana SCERT Telugu textbooks for Classes VI-VIII print (Telugu name + English meaning), and the CCE formative assessment tools with their marks for Classes VI-VIII in Telangana. Columns: n | item | Telugu | English | source URL (scert.telangana.gov.in, schooledu.telangana.gov.in or a textbook PDF) | date read. Mark any row without an official source [UNVERIFIED]. Do not invent rows."
  }
 ]

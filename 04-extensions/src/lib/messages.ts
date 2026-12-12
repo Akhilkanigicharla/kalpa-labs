@@ -8,7 +8,7 @@ export const MAX_NAME = 500;
 export const TYPES = new Set([
   "save", "snapshot", "status", "list", "restore", "rate-ask", "rate-answer", "delete", "trash-list", "undelete", "delete-forever",
   "preview-import", "import", "search", "rename", "cleanup-preview", "cleanup", "timeline", "daily-backup",
-  "drive-status", "drive-connect", "drive-now", "drive-list", "drive-preview", "drive-restore", "drive-disconnect",
+  "drive-status", "drive-connect", "drive-now", "drive-list", "drive-preview", "drive-restore", "drive-disconnect", "drive-lock", "drive-unlock", "drive-verify",
   "export", "preview-backup", "restore-backup", "banner-dismiss",
   "session-get", "edit-remove-tab", "edit-move-tab", "edit-merge", "edit-undo", "export-text", "star", "save-close", "track", "insights-set", "feedback-send", "licence-set",
 ]);

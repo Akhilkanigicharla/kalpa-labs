@@ -3,13 +3,13 @@
 // GitHub secret TLB_LICENCE_PRIVATE_JWK for an Action that issues keys after a payment. It is never printed.
 //   node tools/licence.mjs keygen <path-for-private-key>   writes the private key there (mode 600), prints the PUBLIC key
 //                                                         line to set as WXT_LICENCE_PUBLIC_KEY when building the extension
-//   node tools/licence.mjs sign --kind year|month|lifetime --id <order-id> [--key <private-key-file>]
+//   node tools/licence.mjs sign --kind week|month|lifetime|year --id <order-id> [--key <private-key-file>]
 //                                                         prints one licence key (or reads env TLB_LICENCE_PRIVATE_JWK)
 import { webcrypto as wc } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
 const b64u = (b) => Buffer.from(b).toString("base64url");
-const DAY = 864e5, LEN = { month: 31 * DAY, year: 366 * DAY, lifetime: null };
+const DAY = 864e5, LEN = { week: 7 * DAY, month: 31 * DAY, year: 366 * DAY, lifetime: null };
 
 export async function keygen() {
   const kp = await wc.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
@@ -18,7 +18,7 @@ export async function keygen() {
 }
 
 export async function sign(privJwk, { kind, id, now = Date.now() }) {
-  if (!(kind in LEN)) throw new Error("kind must be month, year or lifetime");
+  if (!(kind in LEN)) throw new Error("kind must be week, month, year or lifetime");
   if (!/^[A-Za-z0-9_-]{4,64}$/.test(id ?? "")) throw new Error("id must be 4-64 letters, digits, - or _ (the order or payment id)");
   const payload = { v: 1, id, kind, iat: now, exp: LEN[kind] === null ? null : now + LEN[kind] };
   const signed = `TLB1.${b64u(JSON.stringify(payload))}`;
@@ -43,6 +43,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     if (!raw) { console.error("Give the private key with --key <file> or env TLB_LICENCE_PRIVATE_JWK."); process.exit(1); }
     console.log(await sign(JSON.parse(raw), { kind: arg("kind"), id: arg("id") }));
   } else {
-    console.error("Use: keygen <file> | sign --kind year --id <order-id> [--key <file>]"); process.exit(1);
+    console.error("Use: keygen <file> | sign --kind week|month|lifetime --id <order-id> [--key <file>]"); process.exit(1);
   }
 }

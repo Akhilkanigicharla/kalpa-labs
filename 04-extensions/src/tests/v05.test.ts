@@ -77,8 +77,8 @@ describe("Pro trial", () => {
     expect(daysLeft(now - 1, now)).toBe(0);
   });
   it("shows launch prices in rupees and dollars, and the uninstall page is our own HTTPS site", () => {
-    expect(Object.keys(PRICES)).toEqual(["month", "year", "lifetime"]);
-    expect(PRICES.year).toMatchObject({ inr: "₹999", usd: "$19" });
+    expect(Object.keys(PRICES)).toEqual(["week", "month", "lifetime"]);   // v2.0: weekly, monthly, lifetime
+    for (const p of Object.values(PRICES)) for (const c of ["usd", "eur", "inr"] as const) expect(p[c]).toMatch(/^[$€₹]\d/);
     expect(new URL(UNINSTALL_PAGE).origin).toBe("https://akhilkanigicharla.github.io");
   });
 });

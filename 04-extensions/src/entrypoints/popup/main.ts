@@ -213,3 +213,32 @@ $("panel").addEventListener("click", () => {   // must run inside the click, so 
   if (!sidePanel || winId === undefined) { toolsMsg("This browser can't keep Tab Lifeboat on the side.", false); return; }
   void sidePanel.open({ windowId: winId }).then(() => window.close()).catch(() => toolsMsg("This browser can't keep Tab Lifeboat on the side.", false));
 });
+
+// ---- v2.2 spaces: switching saves this window's tabs into the space it was in (or a "Before switching" session),
+// opens the other space here and only then closes the old tabs. Pinned tabs stay in every space.
+type SpaceRow = { id: string; name: string; tabs: number };
+const spaceMsg = (text: string, good = true) => { $("space-msg").textContent = text; $("space-msg").classList.toggle("warn", !good); };
+async function spacesRefresh() {
+  const r = await send<{ spaces: SpaceRow[]; active: string | null }>({ type: "space-list" }); if (!r.ok) return;
+  $("space-list").replaceChildren(...(r.spaces ?? []).map((sp) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "space-btn"; b.setAttribute("aria-pressed", String(sp.id === r.active));
+    b.textContent = sp.name; b.setAttribute("translate", "no"); b.title = plural(sp.tabs, "tab");
+    b.onclick = async () => {
+      if (sp.id === r.active) { spaceMsg(`You're in ${sp.name}.`); return; }
+      for (const x of $("space-list").querySelectorAll("button")) (x as HTMLButtonElement).disabled = true;
+      const s2 = await send<{ name: string; saved: string | null; tabs: number }>({ type: "space-switch", id: sp.id });
+      spaceMsg(!s2.ok ? (s2.error || "Could not switch.") : s2.saved ? `Switched to ${s2.name}. The ${plural(s2.tabs, "tab")} you had are saved in "${s2.saved}".` : `Switched to ${s2.name}.`, s2.ok);
+      await spacesRefresh(); void refresh();
+    };
+    return b;
+  }));
+}
+async function spaceAdd() {
+  const name = $<HTMLInputElement>("space-name").value.trim();
+  const r = await send<{ name: string; tabs: number }>({ type: "space-new", name });
+  spaceMsg(r.ok ? `Saved this window as the space "${r.name}" (${plural(r.tabs, "tab")}). Switch between spaces with one click.` : (r.error || "Could not save the space."), r.ok);
+  if (r.ok) { $<HTMLInputElement>("space-name").value = ""; await spacesRefresh(); void refresh(); }
+}
+$("space-add").addEventListener("click", () => void spaceAdd());
+$<HTMLInputElement>("space-name").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); void spaceAdd(); } });
+void spacesRefresh();

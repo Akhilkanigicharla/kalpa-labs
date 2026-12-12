@@ -1,0 +1,36 @@
+// v2.2 (12 Dec 2026): Spaces, one click to switch a window between "Work", "Study", "Client A"… (research #4: Workona's
+// core feature; Arc, Zen, Edge, Vivaldi and Opera have it built in, Chrome does not). A space is an ordinary saved
+// session marked source "space", so it is backed up, exported and restored like every other session.
+// Switching never loses a tab: the window's tabs are saved into the space you leave (or into a "Before switching"
+// session when you were in no space), the target space's tabs open, and only then are the old tabs closed.
+// Pinned tabs stay put in every space, like Arc's favourites.
+import { CAPS, clip, type SavedGroup, type SavedWindow, type Session } from "./model";
+
+export const SPACE_SOURCE = "space";
+export const MAX_SPACES = 12;
+export const isSpace = (s: Pick<Session, "source">) => s.source === SPACE_SOURCE;
+
+export function spaceNameIssue(name: string, existing: string[]): string | null {
+  const n = clip(name, CAPS.name);
+  if (!n) return "Give the space a name, for example Work or Study.";
+  if (existing.some((e) => e.toLowerCase() === n.toLowerCase())) return `You already have a space called "${n}".`;
+  if (existing.length >= MAX_SPACES) return `You can have up to ${MAX_SPACES} spaces. Delete one first.`;
+  return null;
+}
+
+export interface WinTab { id: number; url: string; title: string; pinned: boolean; groupId?: number }
+/** What switching away from a window keeps (pinned tabs), what it stores (every other web tab, with its groups) and
+ *  which tabs it closes once the target space is open. */
+export function planLeave(tabs: WinTab[], groups: { id: number; title?: string; color: string; collapsed?: boolean }[]): { store: SavedWindow; close: number[] } {
+  const loose = tabs.filter((t) => !t.pinned);
+  const web = loose.filter((t) => /^https?:\/\//i.test(t.url));
+  const used = new Set(web.map((t) => t.groupId).filter((g): g is number => g !== undefined && g >= 0));
+  const gs: SavedGroup[] = groups.filter((g) => used.has(g.id)).map((g) => ({ key: String(g.id), title: clip(g.title, CAPS.group), color: g.color as SavedGroup["color"], collapsed: !!g.collapsed }));
+  return {
+    store: { tabs: web.map((t) => ({ url: t.url, title: clip(t.title, CAPS.title) || t.url, groupKey: t.groupId !== undefined && t.groupId >= 0 ? String(t.groupId) : null })), groups: gs },
+    close: loose.map((t) => t.id),   // new-tab pages and other non-web tabs close too; they hold nothing worth saving
+  };
+}
+
+/** A space opens without its pinned tabs (pinned ones never left the window). */
+export const openPart = (s: Session): Session => ({ ...s, windows: s.windows.map((w) => ({ ...w, tabs: w.tabs.filter((t) => !t.pinned), focused: true })).filter((w) => w.tabs.length) });

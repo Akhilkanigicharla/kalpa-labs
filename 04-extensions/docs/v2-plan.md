@@ -59,3 +59,12 @@ Built, all on this computer, no new install warning, no paid API:
 | Quick switch: the search box finds open tabs first and jumps to them | Arc command bar, Chrome Tab Search | `lib/sites.ts` `findOpen`, popup |
 | Keep Tab Lifeboat open on the side (Chrome side panel) | Arc sidebar, Sidebery, Tabs Outliner | `sidePanel` permission (no warning) |
 Next from the research (not built yet): Spaces (one-click switch between Work / Study), lazy restore, two-way Drive sync between computers, on-device AI grouping on capable laptops, session diff, split-view save.
+
+## 2.2 (12 Dec 2026): Akhil "Merge and build the rest"
+| Feature | Plan | Where |
+|---|---|---|
+| Spaces: save a window as "Work", "Study"…, switch with one click; tabs are saved into the space you leave before anything closes; pinned tabs stay | Free | `lib/spaces.ts`, popup |
+| Sync saved sessions between computers through the person's own Drive folder (random computer ID per backup; snapshots stay local; deletes don't come back) | Pro | `lib/sync.ts` |
+| Restored tabs setting: asleep for big sessions (default), always asleep, always loaded | Free | `lib/capture.ts` `lazyAtFor` |
+| What changed? Pages open earlier (this morning / last hour / yesterday) that are closed now, reopen one or all | Free | `lib/diff.ts`, settings |
+Honest limits: a sleeping tab loads once and then sleeps (discarding a loading tab crashed Chrome in our tests); sync needs Drive on and, for locked backups from another computer, that passphrase typed once.

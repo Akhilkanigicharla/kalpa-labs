@@ -35,7 +35,7 @@ export async function captureAll(br: Br, kind: Session["kind"] = "manual", name?
  *  (chrome.tabs.discard) after it finishes loading, so it keeps its address and title but frees memory until clicked.
  *  Reopening hundreds of tabs at once freezes or crashes the browser (a common complaint in tab-saver reviews).
  *  Tested in real Chrome: discarding a tab that is still loading crashed the browser, and discarding gives the tab a new id. */
-export async function restore(br: Br, s: Session, wait = 250, canSleep = chromeMajor() >= SLEEP_FROM, openUrls?: Iterable<string>, onlyOpen = false, intoWindow?: number): Promise<{ windows: number; tabs: number; skipped: number; asleep: number; alreadyOpen: number }> {
+export async function restore(br: Br, s: Session, wait = 250, canSleep = chromeMajor() >= SLEEP_FROM, openUrls?: Iterable<string>, onlyOpen = false, intoWindow?: number, lazyAt = LAZY_AT): Promise<{ windows: number; tabs: number; skipped: number; asleep: number; alreadyOpen: number }> {
   let tabs = 0, skipped = 0, asleep = 0, alreadyOpen = 0;
   // v0.3: pages already open (exact address, only a trailing slash ignored) are not opened twice
   const open = new Set([...(openUrls ?? [])].map(sameKey));
@@ -45,7 +45,7 @@ export async function restore(br: Br, s: Session, wait = 250, canSleep = chromeM
     const fresh = ok.filter((t) => open.has(sameKey(t.url)) === onlyOpen); alreadyOpen += ok.length - fresh.length;
     return { w, ok: fresh };
   });
-  const lazy = wanted.reduce((n, x) => n + x.ok.length, 0) > LAZY_AT;
+  const lazy = wanted.reduce((n, x) => n + x.ok.length, 0) > lazyAt;   // v2.2: the person can choose always / big sessions (default) / never
   for (const { w, ok } of wanted) {
     const head = ok[0];
     if (!head) continue;
@@ -87,6 +87,9 @@ export function chromeMajor(ua = globalThis.navigator?.userAgent ?? ""): number 
 }
 
 export const LAZY_AT = 15;   // sessions with more tabs than this open asleep
+/** v2.2 setting "Restored tabs": asleep only for big sessions (default), always asleep, or always loaded. */
+export type RestoreMode = "big" | "always" | "never";
+export const lazyAtFor = (m: unknown) => (m === "always" ? 0 : m === "never" ? Number.POSITIVE_INFINITY : LAZY_AT);
 export const LOADING = 6;    // tabs loading at the same time during a big restore
 
 /** Gentle restore without sleep: wait until the tab has loaded (up to ~15 s) so only a few load at once. Always null. */

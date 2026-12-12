@@ -2249,7 +2249,7 @@
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-12T12:45:00Z",
   "updated": "2026-12-12T12:54:52Z",
   "tries": 2,
@@ -2261,7 +2261,9 @@
   ],
   "output": "00-hq/knowledge/K399.md",
   "title": "A418 research: facts for TS DSC SGT Part VII 'Social Studies (content)' lines 1-5",
-  "details": "For Part VII Social Studies lines 1-5 (papers[0].sections[6].topics[0:5]: maps and globe; solar system and the Earth; major landforms; weather and climate; natural realms), list 4-5 exam facts per line at NCERT/SCERT Telangana Classes 6-8 level. One row per fact: n | line | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources; keep every row complete."
+  "details": "For Part VII Social Studies lines 1-5 (papers[0].sections[6].topics[0:5]: maps and globe; solar system and the Earth; major landforms; weather and climate; natural realms), list 4-5 exam facts per line at NCERT/SCERT Telangana Classes 6-8 level. One row per fact: n | line | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources; keep every row complete.",
+  "reviewed": "2026-12-12T20:40:18Z",
+  "review_note": "used as cross-check for Part VII 1-5 notes; facts generic and correct, sources UNVERIFIED so not cited"
  },
  {
   "world": "b3",
@@ -2305,7 +2307,7 @@
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-13T00:20:00Z",
   "updated": "2026-12-12T18:56:37Z",
   "tries": 0,
@@ -2326,7 +2328,9 @@
    "complete": 3,
    "rules": 5
   },
-  "output": "00-hq/knowledge/K404.md"
+  "output": "00-hq/knowledge/K404.md",
+  "reviewed": "2026-12-12T20:40:18Z",
+  "review_note": "goldfish read of Part VI 26-30: all 5 ok, matches the notes"
  },
  {
   "world": "b3",
@@ -2366,7 +2370,7 @@
    "03-kits/README.md",
    "03-kits/PLAN.md"
   ],
-  "status": "review",
+  "status": "done",
   "created": "2026-12-13T00:00:00Z",
   "recurring": "tip",
   "playbook": "marketing-content-creator",
@@ -2380,6 +2384,42 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b3-tip-20261213.md"
+  "output": "00-hq/knowledge/R-b3-tip-20261213.md",
+  "reviewed": "2026-12-12T20:40:18Z",
+  "review_note": "5-minute recall tip; retrieval practice is sound, EN and TE match"
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "todo",
+  "created": "2026-12-13T02:15:00Z",
+  "tries": 0,
+  "min_items": 5,
+  "kind": "long",
+  "id": "K405",
+  "owner": "Goldfish",
+  "read": [
+   "03-kits/exam-kits/memory/ts-dsc-sgt.json#L484-L509"
+  ],
+  "title": "A418 goldfish review: TS DSC SGT Part VII Social memory notes 1-5 (a geography teacher's read)",
+  "details": "The excerpt holds 5 notes (maps and globe; solar system, Earth, longitude and time; landforms and geomorphic processes; climatology; the four realms), each with 'en' and 'te'. Read as a school geography teacher (NCERT/SCERT Classes 6-10). One row per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | Telugu says the same as English? Only flag real fact errors, not style. Re-check: IST 82.5 E near Mirzapur, +5:30; 1 degree longitude = 4 minutes; Survey of India 1767; lapse rate 6.5 C per 1000 m; subtropical highs near 30 degrees, subpolar lows near 60; oceans about 71% of surface, about 97% of water salty; Vosges and Black Forest as block mountains."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "todo",
+  "created": "2026-12-13T02:15:00Z",
+  "tries": 0,
+  "min_items": 5,
+  "kind": "long",
+  "id": "K406",
+  "owner": "Echo",
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sgt.json"
+  ],
+  "title": "A418 research: facts for TS DSC SGT Part VII 'Social Studies (content)' lines 16-20",
+  "details": "For Part VII Social Studies lines 16-20 (papers[0].sections[6].topics[15:20]), list 4-5 exam facts per line at NCERT/SCERT Telangana Classes 6-10 level. One row per fact: n | line | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources; keep every row complete."
  }
 ]

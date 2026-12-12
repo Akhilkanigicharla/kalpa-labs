@@ -1,0 +1,35 @@
+name: kit-factcheck
+# Exam kit fact check, free-model pass (12 Dec 2026): Gemini with Google Search + Qwen on Groq read every kit claim.
+# Runs when 03-kits/research/factcheck/run.txt changes on a fix/kit-* branch, or by hand. Read-only: results are an artifact.
+on:
+  workflow_dispatch: {}
+  push:
+    branches: ["fix/kit-*"]
+    paths: ["03-kits/research/factcheck/run.txt"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kit-factcheck
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Free-model fact check
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: python3 03-kits/research/factcheck/free_model_check.py --units "$(cat 03-kits/research/factcheck/run.txt | head -1)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kit-factcheck-results
+          path: 03-kits/research/factcheck/results/
+          retention-days: 14

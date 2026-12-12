@@ -70,11 +70,12 @@
     "win_back": {
       "price": 999,
       "per": "campaign",
-      "approved": false,
+      "approved": true,
       "included_in": [
         "standard",
         "pro"
-      ]
+      ],
+      "approved_on": "2026-12-12"
     },
     "annual_plan": {
       "pay_months": 10,
@@ -90,7 +91,8 @@
     "website_glow_up": {
       "price": 4999,
       "per": "website",
-      "approved": false
+      "approved": true,
+      "approved_on": "2026-12-12"
     }
   }
 }

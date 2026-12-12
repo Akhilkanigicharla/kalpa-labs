@@ -10,9 +10,9 @@ shows "Ask us for the price" on its page until Akhil says yes and the flag flips
 | Add-on | Price | Status | Channel today |
 |---|---|---|---|
 | Starter pack | ₹999 one time | approved 11 Nov 2026 (prices.json `starter`) | owner's own WhatsApp number + Google profile |
-| Win-back campaign | **₹999 per campaign (proposal)**; included in Standard and Pro | waits for Akhil's yes | owner's own WhatsApp Business app broadcast lists |
+| Win-back campaign | ₹999 per campaign; included in Standard and Pro | approved 12 Dec 2026 | owner's own WhatsApp Business app broadcast lists |
 | Annual plan | pay 10 months, get 12: Lite ₹9,990, Standard ₹14,990, Pro ₹49,990 a year; setup fee separate | approved 11 Nov 2026 (`terms.annual_prepay`) | n/a |
-| Website glow-up | **₹4,999 one time per website (proposal)** | waits for Akhil's yes, and the permission form's lawyer check (C74) | owner's own web address |
+| Website glow-up | ₹4,999 one time per website | approved 12 Dec 2026; selling waits on the permission form's lawyer check (C74) | owner's own web address |
 
 None of these needs or claims a BotBhai WhatsApp number (still parked, C02).
 
@@ -112,7 +112,6 @@ Lead with "more bookings", not "AI" (money-ways tweak).
 - [ ] Hand over files; help put them on the owner's own domain. Withdrawal: stop and delete within 30 days.
 
 ## 5. Waiting on Akhil
-1. Yes or a new number for the win-back price (proposal ₹999 a campaign).
-2. Yes or a new number for the glow-up price (proposal ₹4,999 a website).
-3. What happens if a yearly customer stops early (proposal: refund the unused full months). Not on any page until decided.
-4. C74 lawyer check of the glow-up permission form before the first glow-up is sold.
+1. Done 12 Dec 2026: Akhil said yes to ₹999 a win-back campaign and ₹4,999 a glow-up.
+2. What happens if a yearly customer stops early (proposal: refund the unused full months). Not on any page until decided.
+3. C74 lawyer check of the glow-up permission form before the first glow-up is sold.

@@ -13,7 +13,7 @@ Sources (checked 16 Oct 2026):
   · CS 2027 changes (Digital Logic, COA, Networks; ARP/DHCP/ICMP and the OSI stack removed; Application layer = DNS + HTTP;
     cache mapping and hardwired/microprogrammed control added): reported by aspirantmitraa.com. QA item 3 re-checks the
     official syllabus PDF on gate2027.iitm.ac.in before launch.
-  · Subject marks 2023 / 2024 / 2025-avg: GO Classes analysis (goclasses.in). Engineering Mathematics = the official 13 marks (brochure).
+  · Subject marks 2023 / 2024 / 2025-avg: GO Classes analysis (goclasses.in). Engineering Mathematics 10 / 13 / 12 by GO Classes' sorting; officially 13 marks (brochure).
 """
 import argparse, datetime as dt, pathlib
 from openpyxl import Workbook
@@ -27,10 +27,10 @@ thin = Side(style="thin", color="DCD5C3"); BOX = Border(top=thin, bottom=thin, l
 EXAM_DAYS = ["2027-02-06", "2027-02-07", "2027-02-13", "2027-02-14", "2027-02-20", "2027-02-21"]
 STATUSES = ["Not started", "Learning", "Done"]
 
-# Subjects with 2023 / 2024 (session 1) / 2025-avg marks (GO Classes, a coaching analysis, not official; Engineering Mathematics = the official 13 marks;
-# kit fact check 12 Dec 2026: other analyses differ by 1-6 marks per subject) and the topics of the official GATE 2027 CS + GA syllabus PDFs.
+# Subjects with 2023 / 2024 (session 1) / 2025-avg marks (GO Classes, a coaching analysis, not official; Engineering Mathematics is officially 13 marks,
+# GO Classes counts 10/13/12; kit fact check 12 Dec 2026: other analyses differ by 1-6 marks per subject) and the topics of the official GATE 2027 CS + GA syllabus PDFs.
 SUBJECTS = [
-    ("Engineering Mathematics", (13, 13, 13), ["Discrete Mathematics: propositional and first order logic", "Sets, relations, functions, partial orders and lattices", "Monoids, groups", "Graphs: connectivity, matching, colouring", "Combinatorics: counting, recurrence relations, generating functions", "Linear Algebra: matrices, determinants, system of linear equations", "Eigenvalues and eigenvectors, LU decomposition", "Calculus: limits, continuity and differentiability, maxima and minima, mean value theorem, integration", "Probability and Statistics: random variables; uniform, normal, exponential, Poisson and binomial distributions", "Mean, median, mode and standard deviation", "Conditional probability and Bayes theorem"]),
+    ("Engineering Mathematics", (10, 13, 12), ["Discrete Mathematics: propositional and first order logic", "Sets, relations, functions, partial orders and lattices", "Monoids, groups", "Graphs: connectivity, matching, colouring", "Combinatorics: counting, recurrence relations, generating functions", "Linear Algebra: matrices, determinants, system of linear equations", "Eigenvalues and eigenvectors, LU decomposition", "Calculus: limits, continuity and differentiability, maxima and minima, mean value theorem, integration", "Probability and Statistics: random variables; uniform, normal, exponential, Poisson and binomial distributions", "Mean, median, mode and standard deviation", "Conditional probability and Bayes theorem"]),
     ("Digital Logic", (6, 5, 6), ["Boolean algebra", "Minimization: algebraic technique, Karnaugh map, tabular method", "Design of combinational circuits", "Design of sequential circuits", "Number representation and arithmetic (fixed and floating point)"]),
     ("Computer Organization and Architecture", (12, 9, 8), ["Instruction set and addressing modes", "Design of arithmetic and logic unit (ALU)", "Design of control unit: hardwired", "Design of control unit: microprogrammed", "Memory interfacing and hierarchy: performance", "Cache memory mapping", "I/O interface (interrupt and DMA)", "Instruction pipelining, pipeline hazards"]),
     ("Programming and Data Structures", (11, 8, 10), ["Programming in C", "Recursion", "Arrays, stacks, queues", "Linked lists", "Trees, binary search trees, binary heaps", "Graphs"]),
@@ -200,7 +200,7 @@ def build(tier, out, pinned=None):
         so[f"A{i}"] = subj; so[f"B{i}"] = a; so[f"C{i}"] = b; so[f"D{i}"] = c; so[f"E{i}"] = f"=ROUND(AVERAGE(B{i}:D{i}),1)"
     src = ["Exam dates and organising institute: IIT Madras press release, iitm.ac.in (GATE 2027: 6, 7, 13, 14, 20, 21 Feb 2027; syllabus revised for 2027).",
            "Topics: the official GATE 2027 CS and General Aptitude syllabus PDFs on gate2027.iitm.ac.in, read 5 Dec 2026 (always check the site).",
-           "Official split (GATE 2027 brochure): General Aptitude 15 marks, Engineering Mathematics 13 marks, other CS subjects 72 marks. The other subject marks are one coaching analysis (GO Classes, 2023–2025; 2024 = first session only). CS ran in two sessions in 2024–2026 and analyses differ by 1 to 6 marks per subject, so use them only as a rough guide.",
+           "Official split (GATE 2027 brochure): General Aptitude 15 marks, Engineering Mathematics 13 marks, other CS subjects 72 marks. Subject marks by year are one coaching analysis (GO Classes, 2023–2025; 2024 = first session only; it counts Engineering Mathematics as 10 / 13 / 12 because it sorts some questions into other subjects). CS ran in two sessions in 2024–2026 and analyses differ by 1 to 6 marks per subject, so use them only as a rough guide.",
            "Weights guide your time; any subject can carry more marks in 2027."]
     for i, t in enumerate(src, 19):
         so[f"A{i}"] = t; so[f"A{i}"].alignment = Alignment(wrap_text=True); so.merge_cells(f"A{i}:E{i}"); so.row_dimensions[i].height = 32

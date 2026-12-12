@@ -74,7 +74,7 @@
 The cut-off is the lowest mark that still got a job. It differs by post, zone and category, and TGPSC didn't publish one number.
 
 **Your target in mock tests: 380 out of 600 (about 63%), which is about 95 out of 150 in each paper.**
-This is our own working target, not a TGPSC number. It sits inside the estimates' range and is 67 marks below the topper. If you can reach 400, do it.
+This is our own working target, not a TGPSC number. It is 67 marks below the topper. If you can reach 400, do it.
 
 In the Kit's Mocks sheet, a score turns red below 63% and green at 63% or more.
 
@@ -148,7 +148,7 @@ Built for **about 6 months, 4 hours a day** (2 h morning + 2 h evening), 6 days 
 ## 8. తెలుగులో ముఖ్యాంశాలు
 
 - **మొదటి రోజు:** tgpsc.gov.in లో మీ ఓటీఆర్ (వన్ టైమ్ రిజిస్ట్రేషన్) వివరాలు సరిచూసుకోండి. యాప్‌లో ఈరోజు 2 టాపిక్స్ చూడండి. 2024 పేపర్ IV నుంచి 20 ప్రశ్నలు ప్రయత్నించండి.
-- **పరీక్ష:** 4 పేపర్లు, ఒక్కోటి 150 ప్రశ్నలు, 150 మార్కులు, 2½ గంటలు. మొత్తం 600 మార్కులు. **ఇంటర్వ్యూ లేదు**. రాత పరీక్ష మార్కులతోనే ఎంపిక, తర్వాత ధ్రువపత్రాల పరిశీలన మాత్రమే.
+- **పరీక్ష:** 4 పేపర్లు, ఒక్కోటి 150 ప్రశ్నలు, 150 మార్కులు, 2½ గంటలు. మొత్తం 600 మార్కులు. **ఇంటర్వ్యూ లేదు**. రాత పరీక్ష మార్కులతోనే ఎంపిక (2022లో కనీస మార్కులు: OC/EWS 40%, BC 35%, SC/ST/PH 30%), తర్వాత ధ్రువపత్రాల పరిశీలన, నియామకానికి ముందు వైద్య ధృవీకరణ.
 - **తప్పు జవాబుకు మైనస్ మార్కులు లేవు** (2022 నిబంధనలు). అందుకే ఏ ప్రశ్నా వదలొద్దు. కొత్త నోటిఫికేషన్ వచ్చినప్పుడు ఇది మళ్లీ చూసుకోండి.
 - **కొత్త మార్పు:** TGPSC పరీక్షలను కంప్యూటర్ ఆధారిత పరీక్షల (CBRT) వైపు మారుస్తోంది. అందుకే సగం మాక్ టెస్టులు ఫోన్/ల్యాప్‌టాప్‌లో, సగం OMR పత్రంపై రాయండి.
 - **పోటీ:** గతసారి 5.51 లక్షల మంది దరఖాస్తు చేశారు, 2.5 లక్షల మంది పరీక్ష రాశారు, 782 మందికి ఉద్యోగం వచ్చింది. అంటే రాసిన ప్రతి 320 మందిలో సుమారు ఒక్కరికి ఉద్యోగం.
@@ -172,7 +172,7 @@ Built for **about 6 months, 4 hours a day** (2 h morning + 2 h evening), 6 days 
 - **No new notification:** Sreedhar's CCE (Sep 2026), Testbook (Nov 2026). New notifications promised: Telangana Today (Feb 2026).
 - **Move to computer-based tests:** Siasat (1 Jun 2026), Telangana Today (28 Sep 2026). December 2026 CBRT schedule: Sakshi Education, FreeJobAlert (2 Dec 2026 web note).
 - **2015–16 Group 2 list:** cancelled 18 Nov 2025 (Telangana Today, Deccan Chronicle, The Hans India); stayed 27 Nov 2025 (Telangana Today, Siasat, Deccan Chronicle, Newsmeter).
-- **2024 Paper IV criticism:** Telangana Today, The New Indian Express.
+- **2024 Paper IV criticism:** Telangana Today, 16 Dec 2024 (https://telanganatoday.com/tgpsc-group-ii-paper-kicks-up-storm-with-its-political-bias-and-focus-on-naidu-tdp).
 - **Telugu Akademi statement:** Telangana Today (4 Oct 2024).
 - **Socio-Economic Outlook 2026:** The Hans India (21 Mar 2026), Outlook Business.
 - **SCERT textbooks:** Careers360, Manabadi, Teachersbadi.

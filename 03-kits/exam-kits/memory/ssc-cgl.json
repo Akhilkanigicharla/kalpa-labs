@@ -340,7 +340,7 @@
   },
   {
    "topic": "Geometry: familiarity with elementary geometric figures and facts: triangle and its various kinds of centres, congruence and similarity of triangles, circle and its chords, tangents, angles subtended by chords of a circle, common tangents to two or more circles",
-   "en": "An exterior angle of a triangle equals the two opposite interior angles. For triangle ABC: angle BIC = 90° + A/2 at the incentre; in an acute triangle, angle BOC = 2A at the circumcentre and angle BHC = 180° − A at the orthocentre. Right triangle: the circumcentre is the mid-point of the hypotenuse. The angle between a tangent and a chord equals the angle in the alternate segment.",
+   "en": "An exterior angle of a triangle equals the sum of the two opposite interior angles. For triangle ABC: angle BIC = 90° + A/2 at the incentre; in an acute triangle, angle BOC = 2A at the circumcentre and angle BHC = 180° − A at the orthocentre. Right triangle: the circumcentre is the mid-point of the hypotenuse. The angle between a tangent and a chord equals the angle in the alternate segment.",
    "te": "త్రిభుజ బాహ్య కోణం ఎదుటి రెండు అంతర కోణాల మొత్తానికి సమానం. త్రిభుజం ABC లో: అంతర కేంద్రం వద్ద కోణం BIC = 90° + A/2; అల్పకోణ త్రిభుజంలో పరికేంద్రం వద్ద కోణం BOC = 2A, లంబ కేంద్రం వద్ద కోణం BHC = 180° − A. లంబకోణ త్రిభుజంలో పరికేంద్రం కర్ణం మధ్య బిందువు. స్పర్శరేఖ, జ్యా మధ్య కోణం ఏకాంతర వృత్తఖండంలోని కోణానికి సమానం."
   },
   {
@@ -400,8 +400,8 @@
   },
   {
    "topic": "Vocabulary",
-   "en": "Learn words in families from one root: 'bene' (good) gives benefit, benevolent, benefactor; 'mal' (bad) gives malice, malfunction, malnutrition. Write ten new words a day with one sentence of your own for each. Cover the meanings and test yourself the next morning, after three days and after a week.",
-   "te": "ఒకే మూలం నుంచి వచ్చే పదాలను కుటుంబాలుగా నేర్చుకోండి: 'bene' (మంచి) నుంచి benefit, benevolent, benefactor; 'mal' (చెడు) నుంచి malice, malfunction, malnutrition. రోజుకు పది కొత్త పదాలను, ఒక్కోదానికి మీ సొంత వాక్యంతో రాయండి. అర్థాలను మూసి మరుసటి ఉదయం, మూడు రోజుల తర్వాత, వారం తర్వాత మిమ్మల్ని పరీక్షించుకోండి."
+   "en": "Learn words in families from one root: 'bene' (well) gives benefit, benevolent, benefactor; 'mal' (bad) gives malice, malfunction, malnutrition. Write ten new words a day with one sentence of your own for each. Cover the meanings and test yourself the next morning, after three days and after a week.",
+   "te": "ఒకే మూలం నుంచి వచ్చే పదాలను కుటుంబాలుగా నేర్చుకోండి: 'bene' (బాగా) నుంచి benefit, benevolent, benefactor; 'mal' (చెడు) నుంచి malice, malfunction, malnutrition. రోజుకు పది కొత్త పదాలను, ఒక్కోదానికి మీ సొంత వాక్యంతో రాయండి. అర్థాలను మూసి మరుసటి ఉదయం, మూడు రోజుల తర్వాత, వారం తర్వాత మిమ్మల్ని పరీక్షించుకోండి."
   },
   {
    "topic": "Grammar",

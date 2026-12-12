@@ -1,0 +1,326 @@
+[
+ {
+  "id": "gate-2027-cs:mem0",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (logic equivalences); saved official text gate-2027-cs-official-2027.txt (topic matches GATE 2027 CS syllabus)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem1",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation (brute-force count of relations, reflexive and symmetric relations for n=3 in python) + textbook; saved official text gate-2027-cs-official-2027.txt (topic matches GATE 2027 CS syllabus)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem2",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (algebraic structures, Lagrange's theorem); saved official text gate-2027-cs-official-2027.txt (topic matches GATE 2027 CS syllabus)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem3",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (handshake lemma, Euler's formula, e<=3v-6, Konig bipartite, K_n); saved official text gate-2027-cs-official-2027.txt (topic matches GATE 2027 CS syllabus)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem4",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation (derangements n=1..6, stars-and-bars brute force in python) + textbook (master theorem, generating functions); saved official text gate-2027-cs-official-2027.txt (topic matches GATE 2027 CS syllabus)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem5",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (determinant properties, Rouche-Capelli rank test); saved official text gate-2027-cs-official-2027.txt (topic matches GATE 2027 CS syllabus)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem6",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (eigenvalue properties, spectral theorem, LU forward/back substitution); saved official text gate-2027-cs-official-2027.txt (topic matches GATE 2027 CS syllabus)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem7",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (calculus: differentiability, second derivative test, MVT, L'Hopital, integration by parts); saved official text gate-2027-cs-official-2027.txt (topic matches GATE 2027 CS syllabus)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem8",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (standard distribution moments, 68-95-99.7 rule) + python simulation of Uniform(2,8) variance; saved official text gate-2027-cs-official-2027.txt (topic matches GATE 2027 CS syllabus)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem9",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (descriptive statistics); saved official text gate-2027-cs-official-2027.txt (topic matches GATE 2027 CS syllabus)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem10",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (conditional probability, total probability, Bayes); saved official text gate-2027-cs-official-2027.txt (topic matches GATE 2027 CS syllabus)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem11",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation (truth-table check of De Morgan, absorption, consensus in python) + textbook; saved official text gate-2027-cs-official-2027.txt (topic matches GATE 2027 CS syllabus)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem12",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (Karnaugh map, prime implicants, Quine-McCluskey); saved official text gate-2027-cs-official-2027.txt (topic matches GATE 2027 CS syllabus)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem13",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation (full adder truth table in python) + textbook (MUX/decoder realisation, carry look-ahead); saved official text gate-2027-cs-official-2027.txt (topic matches GATE 2027 CS syllabus)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem14",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation (JK and SR characteristic equations checked in python) + textbook (counters, Mealy/Moore); saved official text gate-2027-cs-official-2027.txt (topic matches GATE 2027 CS syllabus)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem15",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation (8-bit overflow rule exhaustively in python) + textbook (IEEE 754 binary32/binary64 layout); saved official text gate-2027-cs-official-2027.txt (topic matches GATE 2027 CS syllabus)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem16",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (addressing modes, Hamacher/Mano); saved official text gate-2027-cs-official-2027.txt (topic matches GATE 2027 CS syllabus)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem17",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation (Booth's algorithm simulated for all 8-bit signed pairs; overflow = Cin XOR Cout checked) + textbook; saved official text gate-2027-cs-official-2027.txt (topic matches GATE 2027 CS syllabus)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem18",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (hardwired control unit, Hamacher/Stallings); saved official text gate-2027-cs-official-2027.txt (topic matches GATE 2027 CS syllabus)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem19",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation (ceil(log2(m+1)) values) + textbook (horizontal vs vertical microprogramming); saved official text gate-2027-cs-official-2027.txt (topic matches GATE 2027 CS syllabus)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem20",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation (worked example) + textbook (hierarchical vs simultaneous access formulas); saved official text gate-2027-cs-official-2027.txt (topic matches GATE 2027 CS syllabus)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem21",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (cache address split, comparators per organisation); saved official text gate-2027-cs-official-2027.txt (topic matches GATE 2027 CS syllabus)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem22",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (programmed, interrupt-driven I/O, DMA cycle stealing vs burst); saved official text gate-2027-cs-official-2027.txt (topic matches GATE 2027 CS syllabus)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem23",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (pipeline speed-up, k+n-1 cycles, hazard types); saved official text gate-2027-cs-official-2027.txt (topic matches GATE 2027 CS syllabus)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem24",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (C standard: a[i]==*(a+i), array decay, pass by value, unsequenced modification is UB); saved official text gate-2027-cs-official-2027.txt (topic matches GATE 2027 CS syllabus)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem25",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation (memoised Fibonacci call count = 2n-1 for n=1..8; Hanoi 2^n-1 in python) + textbook; saved official text gate-2027-cs-official-2027.txt (topic matches GATE 2027 CS syllabus)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem26",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (row-major addressing, circular queue full test); saved official text gate-2027-cs-official-2027.txt (topic matches GATE 2027 CS syllabus)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem27",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (linked lists, Floyd cycle detection); saved official text gate-2027-cs-official-2027.txt (topic matches GATE 2027 CS syllabus)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem28",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (binary tree properties, binary heap); saved official text gate-2027-cs-official-2027.txt (topic matches GATE 2027 CS syllabus)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem29",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (graph representations, BFS/DFS, topological order iff DAG); saved official text gate-2027-cs-official-2027.txt (topic matches GATE 2027 CS syllabus)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem30",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (CLRS: sorting bounds, stability, hashing); saved official text gate-2027-cs-official-2027.txt (topic matches GATE 2027 CS syllabus)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem31",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation (growth order numerically at n=2^20) + textbook (master theorem, CLRS); saved official text gate-2027-cs-official-2027.txt (topic matches GATE 2027 CS syllabus)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem32",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (CLRS greedy algorithms); saved official text gate-2027-cs-official-2027.txt (topic matches GATE 2027 CS syllabus)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem33",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (CLRS dynamic programming costs); saved official text gate-2027-cs-official-2027.txt (topic matches GATE 2027 CS syllabus)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem34",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation (log2 7 = 2.807, log2 3 = 1.585; max-min ceil(3n/2)-2) + textbook; saved official text gate-2027-cs-official-2027.txt (topic matches GATE 2027 CS syllabus)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem35",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (CLRS: MST and shortest-path complexities, MST uniqueness with distinct weights); saved official text gate-2027-cs-official-2027.txt (topic matches GATE 2027 CS syllabus)",
+  "confidence": "high"
+ }
+]

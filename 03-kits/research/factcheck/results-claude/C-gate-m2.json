@@ -1,0 +1,317 @@
+[
+ {
+  "id": "gate-2027-cs:mem36",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (standard CS reference: Hopcroft-Ullman / Aho et al. / Silberschatz / Elmasri-Navathe / Kurose-Ross / Tanenbaum); subset construction 2^n bound, Myhill-Nerode uniqueness of minimal DFA up to isomorphism, closure properties",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem37",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (standard CS reference: Hopcroft-Ullman / Aho et al. / Silberschatz / Elmasri-Navathe / Kurose-Ross / Tanenbaum); CNF derivation length 2n-1 recomputed in python (n-1 binary steps + n terminal steps); CYK O(n^3)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem38",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (standard CS reference: Hopcroft-Ullman / Aho et al. / Silberschatz / Elmasri-Navathe / Kurose-Ross / Tanenbaum); CFL closure (union/concat/star yes, intersection/complement no, CFL ∩ regular is CF); Regular ⊂ DCFL ⊂ CFL proper",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem39",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (standard CS reference: Hopcroft-Ullman / Aho et al. / Silberschatz / Elmasri-Navathe / Kurose-Ross / Tanenbaum); chain is correct (context-sensitive omitted but chain still holds); halting problem RE but undecidable; Rice's theorem",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem40",
+  "verdict": "OK",
+  "problem": "Optional wording only: L-attributed inherited attributes may come from the parent's inherited attributes as well as from left siblings; 'from the left' is incomplete but not wrong.",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (standard CS reference: Hopcroft-Ullman / Aho et al. / Silberschatz / Elmasri-Navathe / Kurose-Ross / Tanenbaum) (Aho dragon book: SLR and LALR tables both have the LR(0) number of states); https://en.wikipedia.org/wiki/L-attributed_grammar (opened)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem41",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (standard CS reference: Hopcroft-Ullman / Aho et al. / Silberschatz / Elmasri-Navathe / Kurose-Ross / Tanenbaum) (Aho: activation record fields, control link = dynamic link to caller, access link = static link to enclosing scope)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem42",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (standard CS reference: Hopcroft-Ullman / Aho et al. / Silberschatz / Elmasri-Navathe / Kurose-Ross / Tanenbaum) (Aho: TAC, quadruples, triples, indirect triples, SSA with phi, DAG)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem43",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (standard CS reference: Hopcroft-Ullman / Aho et al. / Silberschatz / Elmasri-Navathe / Kurose-Ross / Tanenbaum) (Aho: leader rules; local optimisations; 2*x -> x+x is the dragon book's strength-reduction example)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem44",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (standard CS reference: Hopcroft-Ullman / Aho et al. / Silberschatz / Elmasri-Navathe / Kurose-Ross / Tanenbaum) (Aho: liveness backward, IN=USE∪(OUT−DEF), OUT=∪IN(succ); available expressions forward with intersection)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem45",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (standard CS reference: Hopcroft-Ullman / Aho et al. / Silberschatz / Elmasri-Navathe / Kurose-Ross / Tanenbaum); fork count 2^n recomputed in python (4 forks -> 16 processes)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem46",
+  "verdict": "OK",
+  "problem": "Optional wording only: 'its size' would be clearer as 'its absolute value', and this holds for the textbook (Silberschatz) implementation used in GATE.",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (standard CS reference: Hopcroft-Ullman / Aho et al. / Silberschatz / Elmasri-Navathe / Kurose-Ross / Tanenbaum) (Silberschatz implementation: negative value's magnitude = waiting processes); https://en.wikipedia.org/wiki/Semaphore_(programming) (opened: 'in some implementations')",
+  "confidence": "medium"
+ },
+ {
+  "id": "gate-2027-cs:mem47",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (standard CS reference: Hopcroft-Ullman / Aho et al. / Silberschatz / Elmasri-Navathe / Kurose-Ross / Tanenbaum); n(k−1)+1 bound recomputed in python (deadlock possible iff R ≤ n(k−1))",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem48",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (standard CS reference: Hopcroft-Ullman / Aho et al. / Silberschatz / Elmasri-Navathe / Kurose-Ross / Tanenbaum) (Silberschatz: SJF optimal for simultaneous arrival, SRTF with arrivals; RR→FCFS; SSTF/SCAN/C-SCAN)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem49",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (standard CS reference: Hopcroft-Ullman / Aho et al. / Silberschatz / Elmasri-Navathe / Kurose-Ross / Tanenbaum) (Silberschatz: EAT with page fault rate, LRU/OPT stack algorithms immune to Belady)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem50",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (standard CS reference: Hopcroft-Ullman / Aho et al. / Silberschatz / Elmasri-Navathe / Kurose-Ross / Tanenbaum); inode max-size formula recomputed in python for d=12, p=256, 1 KB blocks",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem51",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (standard CS reference: Hopcroft-Ullman / Aho et al. / Silberschatz / Elmasri-Navathe / Kurose-Ross / Tanenbaum) (Elmasri-Navathe ER-to-relational mapping; Chen notation double line = total participation)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem52",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (standard CS reference: Hopcroft-Ullman / Aho et al. / Silberschatz / Elmasri-Navathe / Kurose-Ross / Tanenbaum) (six fundamental RA operators; SQL logical evaluation order; COUNT semantics; Codd's theorem)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem53",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (standard CS reference: Hopcroft-Ullman / Aho et al. / Silberschatz / Elmasri-Navathe / Kurose-Ross / Tanenbaum) (Elmasri-Navathe/Korth: 2NF/3NF/BCNF definitions, 3NF synthesis, lossless-join test)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem54",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (standard CS reference: Hopcroft-Ullman / Aho et al. / Silberschatz / Elmasri-Navathe / Kurose-Ross / Tanenbaum) (Elmasri-Navathe: dense/sparse/secondary index; B-tree order p: ≤p−1 keys, non-root ≥ ⌈p/2⌉ children; B+ leaves linked)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem55",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (standard CS reference: Hopcroft-Ullman / Aho et al. / Silberschatz / Elmasri-Navathe / Kurose-Ross / Tanenbaum) (Korth/Elmasri: CSR iff acyclic precedence graph, CSR ⊂ VSR, 2PL, strict 2PL cascadeless)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem56",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (standard CS reference: Hopcroft-Ullman / Aho et al. / Silberschatz / Elmasri-Navathe / Kurose-Ross / Tanenbaum) (OSI 7 layers; RFC 1122 four-layer TCP/IP; PDU names; device layers)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem57",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (standard CS reference: Hopcroft-Ullman / Aho et al. / Silberschatz / Elmasri-Navathe / Kurose-Ross / Tanenbaum) (Kurose-Ross: store-and-forward over k links = k×(L/R + d/s) for equal links)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem58",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation (1/(2e)=0.1839, 1/e=0.3679); https://en.wikipedia.org/wiki/Cyclic_redundancy_check (opened: n-bit CRC detects any single burst ≤ n bits); textbook (standard CS reference: Hopcroft-Ullman / Aho et al. / Silberschatz / Elmasri-Navathe / Kurose-Ross / Tanenbaum) (Hamming distance, CSMA/CD Tt ≥ 2Tp, Ethernet 48-bit MAC and 64-byte minimum frame)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem59",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (standard CS reference: Hopcroft-Ullman / Aho et al. / Silberschatz / Elmasri-Navathe / Kurose-Ross / Tanenbaum) (Kurose-Ross: DV/Bellman-Ford/count-to-infinity/split horizon, RIP; LS flooding/Dijkstra, OSPF)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem60",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.rfc-editor.org/rfc/rfc3021 (opened: /31 addresses are host addresses, so the −2 rule correctly limited to n ≤ 30); textbook (standard CS reference: Hopcroft-Ullman / Aho et al. / Silberschatz / Elmasri-Navathe / Kurose-Ross / Tanenbaum) (RFC 791 header 20–60 bytes, 8-byte fragment offset; longest prefix match; NAT/NAPT)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem61",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.rfc-editor.org/rfc/rfc5681 (opened: ssthresh = max(FlightSize/2, 2*SMSS), cwnd = loss window = 1 segment, CA +~1 segment per RTT); textbook (standard CS reference: Hopcroft-Ullman / Aho et al. / Silberschatz / Elmasri-Navathe / Kurose-Ross / Tanenbaum) (effective window = min(rwnd, cwnd); Berkeley socket call order)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem62",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (standard CS reference: Hopcroft-Ullman / Aho et al. / Silberschatz / Elmasri-Navathe / Kurose-Ross / Tanenbaum) (RFC 1035 DNS on port 53 mostly UDP; RFC 3596 AAAA; RFC 9110/9112: HTTP over TCP 80/443, stateless, persistent connections default in HTTP/1.1)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem63",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (standard English grammar: each/every/either/neither singular; proximity rule for neither…nor; since = point of time, for = duration)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem64",
+  "verdict": "WRONG",
+  "problem": "Latin 'bene' means 'well' (etymonline: 'word-forming element meaning \"well\"'); 'good' is Latin 'bonus'. Minor, but the root meaning given is imprecise. 'mal' = bad/badly is correct (etymonline). Study-method sentence is advice, not a fact claim.",
+  "fix_en": "Learn words in families from one root: 'bene' (well) gives benefit, benevolent, benefactor; 'mal' (bad) gives malice, malfunction, malnutrition. For a word in context, put each option into the sentence: the right one keeps both the meaning and the tone. Write ten new words a day with a sentence of your own, and test yourself the next morning, after three days and after a week.",
+  "fix_te": "",
+  "basis": "https://www.etymonline.com/word/bene- and https://www.etymonline.com/word/mal- (both opened)",
+  "confidence": "medium"
+ },
+ {
+  "id": "gate-2027-cs:mem65",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (reading-comprehension and para-jumble technique; advice, no dated facts)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem66",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation (360°/100 = 3.6° per 1%); textbook percentage-change formula",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem67",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation in python (log change of base, nPr=210, nCr=35 for n=7,r=3; AP and finite/infinite GP sums checked numerically); 5/4 and 4/5 multipliers",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem68",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook mensuration formulas; computation (3²+4²=5², 5²+12²=13²); probability complement; median definition",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem69",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook logic (deductive validity vs inductive probability; Venn-diagram syllogism test)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem70",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook geometry (two perpendicular reflections = 180° rotation; two folds = 4 layers; opposite faces alternate in a straight row of a cube net)",
+  "confidence": "high"
+ }
+]

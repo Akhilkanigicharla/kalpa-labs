@@ -11,12 +11,13 @@ permissions:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: python 02-jobcard/apps/jyotish/tools/wikidata_names.py /tmp/wikidata-names.json
+        continue-on-error: true
       - name: Vishnu Sahasranama names (Hugging Face gnumanth/vishnu-sahasranama, MIT per its card)
         run: |
           curl -fsSL --retry 3 -A "KalpaLabs-names/1.0" -o /tmp/vishnu-sahasranama.jsonl https://huggingface.co/datasets/gnumanth/vishnu-sahasranama/resolve/main/vishnu_sahasranama.jsonl
@@ -25,6 +26,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: wikidata-names
+          if-no-files-found: warn
           path: |
             /tmp/wikidata-names.json
             /tmp/vishnu-sahasranama.jsonl

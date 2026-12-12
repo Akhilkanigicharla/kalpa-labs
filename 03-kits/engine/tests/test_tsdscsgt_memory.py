@@ -292,3 +292,21 @@ def test_memory_notes_for_part_vi_science_lines_26_to_30():
                  "National Egg Coordination Committee"):
         assert fact in text, fact
     assert "Part VI Science lines 26-30 done 13 Dec 2026, so Part VI is complete" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_part_vii_social_lines_1_to_5():
+    social = KIT["papers"][0]["sections"][6]["topics"]
+    assert len(social) == 49 and [n["topic"] for n in DOC["notes"][95:100]] == social[0:5]
+    for n in DOC["notes"][95:100]:
+        assert 120 <= len(n["en"]) <= 490 and 60 <= len(n["te"]) <= 560 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][95:100])
+    for fact in ("Survey of India (1767)", "representative fraction", "legend", "Milky Way", "nebular",
+                 "west to east", "23½°", "82½°E", "Mirzapur", "5 hours 30 minutes", "180°", "4 minutes",
+                 "fold mountains", "Deccan", "weathering", "alluvial", "78%", "21%", "troposphere", "ozone",
+                 "6.5 °C", "trade winds", "westerlies", "orographic", "Loo", "lithosphere", "hydrosphere",
+                 "71%", "97%", "biosphere"):
+        assert fact in text, fact
+    assert "Part VII Social lines 1-5 done 13 Dec 2026" in DOC["review"]["open"]

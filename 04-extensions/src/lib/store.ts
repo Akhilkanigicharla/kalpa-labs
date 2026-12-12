@@ -1,5 +1,6 @@
 // Sessions live in IndexedDB (not chrome.storage, whose quota and wipe-on-update stories sank OneTab users).
 import { openDB, type IDBPDatabase } from "idb";
+import { restorePlan } from "./backup";
 import type { Session } from "./model";
 
 export const LIMITS = { freeAutoSnapshots: 3, proAutoDays: 90 }; // pending CEO approval (E7)
@@ -50,7 +51,6 @@ export async function undoEdit(prev: Session[], trashIds: string[] = []) {
   const ss = tx.objectStore("sessions"), tr = tx.objectStore("trash");
   await all(tx, async () => { for (const s of prev) await ss.put(s); for (const id of trashIds) await tr.delete(id); });
 }
-export async function deleteSession(id: string) { await (await db()).delete("sessions", id); }
 
 /** v0.5.1 history thinning (Pro and trial). A snapshot every 5 minutes for 90 days would be ~26,000 copies of every tab
  *  (hundreds of MB, a slow popup). Keep: everything from the last 2 hours, the newest one per hour for the last 2 days,
@@ -78,8 +78,27 @@ export async function pruneAuto(plan: "free" | "pro", now = Date.now(), keep: st
   const thinned = thinHistory(plan === "pro" ? autos : autos.filter((s) => s.createdAt <= graceUntil), now);
   const newest = new Set(autos.slice(0, LIMITS.freeAutoSnapshots).map((s) => s.id));
   const drop = autos.filter((s) => !thinned.has(s.id) && (plan === "pro" || !newest.has(s.id)));
-  for (const s of drop) await deleteSession(s.id);
-  return drop.length;
+  return dropAutos(drop.map((s) => s.id));
+}
+/** Deletes the listed snapshots in one transaction, each only if it is still an unstarred automatic one: a snapshot
+ *  starred or edited after the list was read (it became "manual") is kept. Returns how many went. */
+export async function dropAutos(ids: string[]) {
+  const tx = (await db()).transaction("sessions", "readwrite"); const ss = tx.objectStore("sessions"); let n = 0;
+  await all(tx, async () => {
+    for (const id of ids) { const s = (await ss.get(id)) as Session | undefined; if (s && s.kind === "auto" && !s.starred) { await ss.delete(id); n++; } }
+  });
+  return n;
+}
+
+/** Restore a backup without eating newer edits (restorePlan). A "(from backup …)" copy already stored is left as it
+ *  is, so restoring the same file twice adds nothing. Returns how many sessions were written. */
+export async function restoreAll(sessions: Session[]) {
+  let n = 0;
+  for (const b of sessions) for (const x of restorePlan(await getSession(b.id), b)) {
+    if (x.id !== b.id && (await getSession(x.id))) continue;
+    await putSession(x); n++;
+  }
+  return n;
 }
 
 /** A231: Delete moves the session to "trash" in one transaction, so it is never in both lists or in neither. */

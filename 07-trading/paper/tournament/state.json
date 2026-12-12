@@ -1,6 +1,6 @@
 {
- "date": "2026-12-08",
- "run_ist": "2026-12-10 06:36",
+ "date": "2026-12-10",
+ "run_ist": "2026-12-12 09:12",
  "kill": false,
  "paper_only": true,
  "agents": [
@@ -14,36 +14,36 @@
   {
    "agent": "nifty_tsmom126",
    "market": "NIFTYBEES",
-   "score": 0.578,
-   "money_pct": 2.52,
+   "score": 0.371,
+   "money_pct": 1.95,
    "signal": 1.0
   },
   {
    "agent": "nifty_ma200",
    "market": "NIFTYBEES",
-   "score": 2.265,
-   "money_pct": 8.89,
+   "score": 2.009,
+   "money_pct": 9.44,
    "signal": 1.0
   },
   {
    "agent": "nifty_ma100",
    "market": "NIFTYBEES",
-   "score": 0.993,
-   "money_pct": 4.34,
+   "score": 0.813,
+   "money_pct": 4.28,
    "signal": 1.0
   },
   {
    "agent": "nifty_turtle55",
    "market": "NIFTYBEES",
-   "score": 0.616,
-   "money_pct": 2.69,
+   "score": 0.371,
+   "money_pct": 1.96,
    "signal": 1.0
   },
   {
    "agent": "nifty_ema12_50",
    "market": "NIFTYBEES",
-   "score": 0.864,
-   "money_pct": 3.77,
+   "score": 0.665,
+   "money_pct": 3.5,
    "signal": 1.0
   },
   {
@@ -64,35 +64,35 @@
    "agent": "nifty_macd",
    "market": "NIFTYBEES",
    "score": 2.374,
-   "money_pct": 8.89,
+   "money_pct": 9.44,
    "signal": 0.0
   },
   {
    "agent": "nifty_regime200",
    "market": "NIFTYBEES",
-   "score": 2.265,
-   "money_pct": 8.89,
+   "score": 2.009,
+   "money_pct": 9.44,
    "signal": 1.0
   },
   {
    "agent": "bank_tsmom252",
    "market": "BANKBEES",
-   "score": -0.047,
+   "score": -0.118,
    "money_pct": 0.0,
    "signal": 1.0
   },
   {
    "agent": "bank_ma200",
    "market": "BANKBEES",
-   "score": 0.723,
-   "money_pct": 5.33,
+   "score": 0.645,
+   "money_pct": 5.4,
    "signal": 1.0
   },
   {
    "agent": "bank_turtle20",
    "market": "BANKBEES",
-   "score": 1.107,
-   "money_pct": 8.15,
+   "score": 1.023,
+   "money_pct": 8.56,
    "signal": 1.0
   },
   {
@@ -105,49 +105,49 @@
   {
    "agent": "bank_macd",
    "market": "BANKBEES",
-   "score": 1.792,
-   "money_pct": 13.2,
+   "score": 1.668,
+   "money_pct": 13.96,
    "signal": 0.0
   },
   {
    "agent": "junior_tsmom252",
    "market": "JUNIORBEES",
-   "score": -0.009,
+   "score": -0.005,
    "money_pct": 0.0,
    "signal": 1.0
   },
   {
    "agent": "junior_ma150",
    "market": "JUNIORBEES",
-   "score": 0.046,
+   "score": 0.053,
    "money_pct": 0.0,
    "signal": 1.0
   },
   {
    "agent": "junior_high52",
    "market": "JUNIORBEES",
-   "score": -0.403,
+   "score": -0.416,
    "money_pct": 0.0,
    "signal": 1.0
   },
   {
    "agent": "gold_hold",
    "market": "GOLDBEES",
-   "score": -1.861,
+   "score": -1.74,
    "money_pct": 0.0,
    "signal": 1.0
   },
   {
    "agent": "gold_tsmom126",
    "market": "GOLDBEES",
-   "score": -2.202,
+   "score": -2.026,
    "money_pct": 0.0,
    "signal": 0.0
   },
   {
    "agent": "gold_ma200",
    "market": "GOLDBEES",
-   "score": -1.909,
+   "score": -1.736,
    "money_pct": 0.0,
    "signal": 0.0
   },
@@ -161,21 +161,21 @@
   {
    "agent": "us_hold",
    "market": "MON100",
-   "score": -1.185,
+   "score": -0.719,
    "money_pct": 0.0,
    "signal": 1.0
   },
   {
    "agent": "us_tsmom252",
    "market": "MON100",
-   "score": -1.185,
+   "score": -0.719,
    "money_pct": 0.0,
    "signal": 1.0
   },
   {
    "agent": "us_ema12_50",
    "market": "MON100",
-   "score": -1.833,
+   "score": -1.193,
    "money_pct": 0.0,
    "signal": 0.0
   }

@@ -117,6 +117,7 @@ export function sip(monthly: number, annualRate: number, years: number) {
 /** Loan EMI (reducing balance). */
 export function emi(principal: number, annualRate: number, years: number) {
   const n = Math.round(years * 12), r = annualRate / 12;
+  if (!(n > 0)) return { emi: 0, totalInterest: 0, totalPaid: 0 };
   const e = r === 0 ? principal / n : (principal * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
   const total = e * n;
   return { emi: Math.round(e), totalInterest: Math.round(total - principal), totalPaid: Math.round(total) };

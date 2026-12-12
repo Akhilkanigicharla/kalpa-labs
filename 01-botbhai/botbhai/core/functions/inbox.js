@@ -16,7 +16,8 @@ const L = require("./_lib.js");
 
 const HOUR = 3.6e6;
 const ACTIONS = new Set(["take_over", "reply", "resume", "resolve", "assign", "note"]);
-const CONTACT = /^(\d{8,15}|web:[\w-]{6,64})$/;
+const CONTACT = /^(\d{8,15}|web:[\w-]{6,64}|(tg|ig|fb):-?[\d_]{1,40})$/; // WhatsApp number, website visitor, Telegram, Instagram, Facebook
+const CHANNEL = { web: "web", tg: "telegram", ig: "instagram", fb: "facebook" };
 
 function displayStatus(row, nowMs) {
   if (row.status === "resolved") return "resolved";
@@ -31,7 +32,7 @@ function view(row, names, last, nowMs) {
     contact: row.contact, name: d.name || names[row.contact] || null, status: displayStatus(row, nowMs),
     human_until: row.status === "resolved" ? null : L.inboxStatus(s, nowMs).human_until,
     assigned_to: row.assigned_to || null, notes: row.notes || "", opted_out: !!s.optedOut,
-    channel: row.contact.startsWith("web:") ? "web" : "whatsapp", window_open: windowOpen(row, nowMs),
+    channel: CHANNEL[row.contact.split(":")[0]] || "whatsapp", window_open: windowOpen(row, nowMs),
     last_inbound_at: row.last_inbound_at || null, updated_at: row.updated_at || null,
     last: last ? { direction: last.direction, author: last.author || (last.direction === "in" ? "customer" : "bot"), body: String(last.body || "").slice(0, 140), created_at: last.created_at || null } : null,
   };
@@ -93,6 +94,7 @@ exports.handler = async (event) => {
     const text = typeof input.text === "string" ? input.text.trim() : "";
     if (!text || text.length > 4096) return L.json(400, { error: "write a message (up to 4096 characters)" }, false);
     if (contact.startsWith("web:")) return L.json(400, { error: "web_visitor", message: "Website visitors have no WhatsApp number. Ask them to message you on WhatsApp." }, false);
+    if (!/^\d+$/.test(contact)) return L.json(400, { error: "not_whatsapp", message: "This chat is not on WhatsApp, so you can't reply from here. Reply in the app they wrote from." }, false);
     if (state.optedOut) return L.json(409, { error: "opted_out", message: "This customer replied STOP. WhatsApp rules: don't message them unless they write START." }, false);
     if (!windowOpen(row, now)) return L.json(409, { error: "outside_24h", message: "Their last message was over 24 hours ago, so WhatsApp only allows an approved template. Call them, or wait for them to write." }, false);
     try { await L.sendText(client.phone_number_id, contact, text); }

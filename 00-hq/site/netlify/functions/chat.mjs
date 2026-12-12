@@ -24,6 +24,14 @@ export const BUSY_TEXT = { // in the visitor's own language and script (rule 10)
   "te-latn": "Sorry, maa assistant ippudu busy ga undi. Oka nimisham tarvata malli try cheyyandi, leda chat kinda unna form vaadandi.",
   "hi-latn": "Sorry, hamara assistant abhi busy hai. Ek minute baad phir try karein, ya chat ke neeche wala form bharein.",
 };
+// reply() result when the callback was saved but no model answered after it: a 503 would make the page retry and save it again
+export const SAVED_TEXT = { // K188 asks a free model to proof-read
+  en: "Thank you, your callback request is saved. Akhil will call or WhatsApp you, usually within 1 working day.",
+  te: "ధన్యవాదాలు, మీ కాల్‌బ్యాక్ అభ్యర్థన సేవ్ అయింది. అఖిల్ మీకు కాల్ లేదా WhatsApp చేస్తారు, సాధారణంగా 1 పని దినంలో.",
+  hi: "धन्यवाद, आपका कॉलबैक अनुरोध सेव हो गया है। अखिल आपको कॉल या WhatsApp करेंगे, आमतौर पर 1 कामकाजी दिन में।",
+  "te-latn": "Thanks, mee callback request save ayindi. Akhil meeku call leda WhatsApp chestaru, saadharanam ga 1 working day lo.",
+  "hi-latn": "Thanks, aapka callback request save ho gaya hai. Akhil aapko call ya WhatsApp karenge, aam taur par 1 working day mein.",
+};
 
 export const SYSTEM = `You are "Kalpa Bhai", the website assistant of Kalpa Labs, a Hyderabad company (founder: Akhil Kanigicharla, Udyam-registered MSME). You are an AI; say so if asked.
 
@@ -41,7 +49,7 @@ KEEP IT CLIENT-FACING: talk only about what the products do for the visitor, the
 
 FACTS:
 - BotBhai (available now as a free 14-day pilot): AI assistant for gyms, salons and real estate agents for chat (website chat and Telegram today; WhatsApp as soon as Meta approves the business's number) in Telugu, Hindi, English; understands repu/kal = tomorrow; books slots; reminders 24 h and 2 h before; hands over to staff; owner daily list. Pilot start dates are set with Akhil on the callback. Prices, charged only after the pilot and only if the owner says yes: Starter pack ₹999 one time (WhatsApp chat link, QR poster, quick replies, Google Business Profile tidy-up; no monthly fee); Lite ₹1,999 setup + ₹999/month; Standard ₹2,999 setup + ₹1,499/month. Nothing is charged before that. A Social Team add-on (₹999/month) is coming soon. There is no workshop; if asked, say Kalpa Labs does not run workshops.
-- Exam Kits: the free study tracker is live now at kalpalabs.dpdns.org/kits/app/ for 20 exams (TGPSC Groups 1-4, TG TET, TS DSC, TSLPRB constable, SSC, IBPS, SBI, CTET, GATE CS, UPSC CSE): daily plan, revision days and progress, in English, Telugu and Hindi. The kit shop is at kalpalabs.dpdns.org/kits/: ₹199 a kit, ₹499 for all kits, one payment, no expiry; the payment page opens soon, so offer to add them to the early list. No pass or rank promises.
+- Exam Kits: the free study tracker is live now at kalpalabs.dpdns.org/kits/app/ for 20 exams (TGPSC Groups 1-4, TG TET, TS DSC, TSLPRB constable, SSC, IBPS, SBI, CTET, GATE CS, UPSC CSE): daily plan, revision days and progress, in English, Telugu and Hindi. The kit shop is at kalpalabs.dpdns.org/kits/: ₹199 a kit, ₹499 for all kits, one payment, no expiry. Kits are digital (a phone tracker plus a Google Sheet copy); nothing is printed or shipped. The payment page opens soon, so offer to add them to the early list. No pass or rank promises.
 - Telugu Deals: free tax, SIP and EMI calculators in Telugu; a deals channel is coming soon; affiliate links are always marked #ad.
 - Tab Lifeboat (saves and restores browser tabs and tab groups, automatic snapshots): free on the Chrome Web Store now. A Pro plan is not on sale yet.
 - AI cost and AI governance consulting for companies: on request; offer a call with Akhil.
@@ -138,20 +146,21 @@ export async function reply({ chatInput, history }, { fetchImpl = fetch, env = p
   const lang = detectLang(chatInput);
   if ([...hist.filter((h) => h.role === "user").map((h) => h.content), String(chatInput)].some((m) => Minor.isMinor(m))) return Minor.reply(lang);
   const messages = [{ role: "system", content: SYSTEM }, ...hist, { role: "system", content: HINT[lang] }, { role: "user", content: String(chatInput).slice(0, MAX_IN) }];
-  let until = Date.now() + deadlineMs;
+  let until = Date.now() + deadlineMs, saved = false;
   for (let step = 0; step < 3; step++) {
     const msg = await complete(messages, fetchImpl, env, until);
-    if (!msg) return Date.now() >= until ? BUSY : null;
-    if (!msg.tool_calls?.length) return clean(msg.content) || null;
+    if (!msg) return saved ? SAVED_TEXT[lang] : (Date.now() >= until ? BUSY : null);
+    if (!msg.tool_calls?.length) return clean(msg.content) || (saved ? SAVED_TEXT[lang] : null);
     messages.push({ role: "assistant", content: msg.content || "", tool_calls: msg.tool_calls });
     for (const tc of msg.tool_calls) {
       let args = {}; try { args = JSON.parse(tc.function?.arguments || "{}"); } catch {}
-      const result = tc.function?.name === "save_callback" ? await saveLead(args, fetchImpl) : "Unknown tool.";
+      // a second save_callback in the same request is answered SAVED without posting again (one callback per request)
+      const result = tc.function?.name !== "save_callback" ? "Unknown tool." : saved ? "SAVED" : await saveLead(args, fetchImpl);
       messages.push({ role: "tool", tool_call_id: tc.id, content: result });
-      if (result === "SAVED") until = Date.now() + deadlineMs;
+      if (result === "SAVED") { saved = true; until = Date.now() + deadlineMs; }
     }
   }
-  return null;
+  return saved ? SAVED_TEXT[lang] : null;
 }
 
 function limited(key, now = Date.now(), mem = hits) {

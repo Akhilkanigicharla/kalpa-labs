@@ -20,4 +20,5 @@ assert.equal(heartbeatDue("30 15 * * *", new Date("2026-12-10T18:50:00Z")), fals
 assert.equal([...Array(24).keys()].filter((h) => heartbeatDue("20,50 * * * *", new Date(Date.UTC(2026, 11, 10, h, 50)))).length, 12);
 const toml = (await import("node:fs")).readFileSync(new URL("./wrangler.toml", import.meta.url), "utf8");
 assert.ok(toml.includes('"20,50 * * * *"'), "wrangler.toml cron for agents");
-console.log("PASS cf-timer: 14 checks");
+assert.match(toml, /^workers_dev = false$/m, "timer has no public workers.dev URL");
+console.log("PASS cf-timer: 15 checks");

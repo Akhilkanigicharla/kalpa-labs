@@ -1,0 +1,43 @@
+# Deploy the company site (kalpalabs.dpdns.org), step by step
+
+Written 12 Dec 2026 for the deploy before the 13 Dec soft launch. One Netlify site (`kalpa-labs`, id 187b4397-f16b-4642-ab64-87d15bd43b47) serves the home page, `/kits/` (shop) and `/kits/app/` (study tracker), so one deploy covers all three.
+
+**Where to run it:** a Claude Code session in Akhil's cloud environment **kalpa-labs** (the only one whose network reaches `netlify-mcp.netlify.app` and `api.netlify.com`). Other sessions get "fetch failed".
+
+**Needs:** Akhil's go for this deploy (rule 9). Nothing here takes money, opens accounts or messages anyone.
+
+## 1. Before
+1. Clone main. The latest **Kalpa quality** run on that exact commit is green (all jobs). If red, stop and fix first.
+2. `python3 00-hq/tools/deploy_budget.py --site kalpa-labs` exits 0.
+3. `node 00-hq/site/tests/chat.test.mjs`, `python3 00-hq/site/test_headers.py`, `python3 00-hq/site/tests/test_seo.py 00-hq/site` pass.
+
+## 2. Build the upload folder (same recipe as 10–11 Dec)
+```bash
+R=$PWD; S=/tmp/stage; rm -rf $S /tmp/trk; mkdir -p $S
+git archive HEAD 00-hq/site | tar -x -C $S --strip-components=2
+ids="ctet gate-2027-cs ibps-clerk ibps-po ibps-rrb-clerk ibps-rrb-po sbi-po ssc-cgl ssc-chsl ssc-gd ssc-mts tslprb-constable tg-tet tgpsc-group-1 tgpsc-group-2 tgpsc-group-3 tgpsc-group-4 ts-dsc-sa ts-dsc-sgt upsc-cse"
+a=""; for i in $ids; do a="$a --only $i"; done
+python3 03-kits/tracker-app/build.py $a --out /tmp/trk
+rm -rf $S/kits/app && mkdir -p $S/kits/app && cp -r /tmp/trk/* $S/kits/app/ && rm -f $S/kits/app/_headers
+npx -y esbuild@0.24.0 $R/00-hq/site/netlify/functions/chat.mjs --bundle --platform=node --format=esm \
+  --external:@netlify/blobs --outfile=$S/netlify/functions/chat.mjs --allow-overwrite
+node --check $S/netlify/functions/chat.mjs
+rm -rf $S/tests $S/test_headers.py $S/lighthouserc.json $S/site.js
+```
+Why: the chat function imports `01-botbhai/botbhai/core/minor.js` from outside the site folder, so it is bundled first; the tracker ships only the 20 kits whose syllabus is checked; test files and the unused `site.js` are never uploaded.
+
+## 3. Deploy
+Ask the Netlify connector for `deploy-site` with the site id above, then run the command it returns **from `$S`** with `NODE_USE_ENV_PROXY=1` in front (Node's fetch ignores the proxy otherwise).
+
+## 4. After (from outside, before telling Akhil it is live)
+1. Add a row to `00-hq/log/deploys.csv`; `python3 00-hq/launch/smoke.py --only hq-site kits-shop kits-tracker` passes; `python3 00-hq/site/tests/pentest_live.py https://kalpalabs.dpdns.org` passes.
+2. Phone check at 390 px, light and dark:
+   - top line reads "Website and Telegram chat today"; tree bubbles show tasks only (no robot names, no job card line);
+   - signup form: no "Try again" button until a send fails; consent box 22 px; EN/తెలుగు buttons at least 44 px;
+   - chat: ask "do you sell printed kits?" and it says kits are digital;
+   - `/kits/` lists 4 kits, `/kits/rrb-ntpc/` is 404; `/kits/app/` opens, a topic tick counts once on a double tap;
+   - `/netlify/functions/chat.mjs` and `/package.json` are 404.
+3. Anything wrong: roll back with `00-hq/launch/ROLLBACK.md` section 1 (publish the previous deploy, no new credit).
+
+## Not in this deploy
+- Kit checkout (Razorpay) is in draft PR #8 and the UPSC + Tax kits are in PR #14; neither is on main. They go out only after Akhil says yes to each and, for payments, sets his own Razorpay keys.

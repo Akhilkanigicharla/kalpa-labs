@@ -4,7 +4,7 @@
 
 CSV columns (header row; lines starting with '#' are comments):
   required  date, feature, model, input_tokens, output_tokens, cost
-  optional  provider, requests, cached_tokens, prompt_hash, status, is_retry
+  optional  provider, requests, cached_tokens, prompt_hash, status, is_retry, units
 `cost` is what the client was billed for that row, in --currency. It is the truth for spend.
 Savings re-price each row with one change through the Ledger Peaks engine (06-finops/src/price,
 genai-prices data) and apply that *ratio* to the billed cost, so the currency does not matter.
@@ -57,7 +57,8 @@ class Row:
     requests: int = 1
     cached: int = 0
     prompt_hash: str = ""
-    failed: bool = False
+    failed: bool | None = False   # None = the file has no status or is_retry column
+    units: int = 0          # business volume (conversations, user requests) for savings_share.py; 0 = not given
 
 
 def guess_provider(model: str) -> str:
@@ -72,7 +73,8 @@ def guess_provider(model: str) -> str:
 
 
 def load(path: str | Path) -> tuple[list[Row], list[str], bool]:
-    """Rows, problems (one line each), and whether the file says it is synthetic."""
+    """Rows, problems (one line each), and whether the file says it is synthetic.
+    Row.failed is None for every row when the file has no status or is_retry column."""
     text = Path(path).read_text(encoding="utf-8-sig")
     lines = text.splitlines()
     synthetic = any(ln.lstrip().startswith("#") and "SYNTHETIC" in ln.upper() for ln in lines)
@@ -82,7 +84,10 @@ def load(path: str | Path) -> tuple[list[Row], list[str], bool]:
     missing = [c for c in REQUIRED if c not in cols]
     if missing:
         raise ValueError(f"CSV is missing required column(s): {', '.join(missing)}")
+    has_status = "status" in cols or "is_retry" in cols
     rows, problems = [], []
+    if any(ln.lstrip().upper().startswith("# PARTIAL") for ln in lines):
+        problems.append("file is marked PARTIAL: the export stopped early, so spend is undercounted")
     for i, raw in enumerate(reader, start=2):
         r = {(k or "").strip().lower(): (v or "").strip() for k, v in raw.items()}
         try:
@@ -90,7 +95,8 @@ def load(path: str | Path) -> tuple[list[Row], list[str], bool]:
             cost = Decimal(r["cost"] or "0")
             req = int(r.get("requests") or 1)
             cached = int(r.get("cached_tokens") or 0)
-            if min(inp, out, req, cached) < 0 or cost < 0 or cached > inp:
+            units = int(r.get("units") or 0)
+            if min(inp, out, req, cached, units) < 0 or cost < 0 or cached > inp:
                 raise ValueError("negative value or cached_tokens > input_tokens")
             day = date.fromisoformat(r["date"][:10])
         except (ValueError, InvalidOperation) as e:
@@ -103,7 +109,8 @@ def load(path: str | Path) -> tuple[list[Row], list[str], bool]:
         status = r.get("status", "").lower()
         rows.append(Row(i, day, r["feature"] or "(untagged)", model,
                         (r.get("provider") or guess_provider(model)).lower(), inp, out, cost, req, cached,
-                        r.get("prompt_hash", ""), status in FAILED or r.get("is_retry", "").lower() in TRUE))
+                        r.get("prompt_hash", ""),
+                        (status in FAILED or r.get("is_retry", "").lower() in TRUE) if has_status else None, units))
     return rows, problems, synthetic
 
 
@@ -140,9 +147,9 @@ def analyse(rows: list[Row]) -> dict:
 
     # 1. retries / failed calls that were still billed
     failed = [r for r in rows if r.failed]
-    if not any(r.failed for r in rows):       # no status column: zero-output calls are a proxy
-        failed = [r for r in rows if r.out == 0 and r.inp > 0]
-        how = "calls billed with 0 output tokens (proxy: no status column)"
+    if any(r.failed is None for r in rows):   # no status column: zero-output calls are a proxy
+        failed = [r for r in rows if r.out == 0 and r.inp > 0 and "embed" not in r.model.lower()]
+        how = "non-embedding calls billed with 0 output tokens (proxy: no status or is_retry column)"
     else:
         how = "calls marked error/retry in the status or is_retry column"
     if failed:

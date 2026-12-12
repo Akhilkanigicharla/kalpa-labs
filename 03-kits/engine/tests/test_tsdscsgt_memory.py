@@ -1,0 +1,206 @@
+"""TS DSC SGT memory notes (A418, 11 Dec 2026): one EN + TE note per official 'Perspectives in Education' line, in syllabus order."""
+import json
+import pathlib
+import re
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+KIT = json.loads((ROOT / "exam-kits/exams/ts-dsc-sgt.json").read_text(encoding="utf-8"))
+DOC = json.loads((ROOT / "exam-kits/memory/ts-dsc-sgt.json").read_text(encoding="utf-8"))
+PERSP = KIT["papers"][0]["sections"][1]
+
+
+def test_notes_sit_only_on_real_official_lines():
+    lines = {t for s in KIT["papers"][0]["sections"] for t in s["topics"]}
+    assert DOC["exam"] == "ts-dsc-sgt" and DOC["review"]["source"] and DOC["review"]["open"]
+    assert all(n["topic"] in lines for n in DOC["notes"])
+
+
+def test_memory_notes_for_perspectives_lines_1_to_11():
+    assert PERSP["name"] == "Part II: Perspectives in Education" and len(PERSP["topics"]) == 31
+    assert [n["topic"] for n in DOC["notes"][:11]] == PERSP["topics"][:11]
+    for n in DOC["notes"][:11]:
+        assert 120 <= len(n["en"]) <= 400 and 60 <= len(n["te"]) <= 400 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][:11])
+    for fact in ("Charter Act 1813", "Macaulay's Minute 1835", "Wood's Despatch 1854", "Hunter Commission 1882",
+                 "Kothari Commission 1964-66", "NEP 2020 (5+3+3+4", "John Adams", "John Dewey", "Rishi Valley School (1926)",
+                 "Bal Mandir (1920)", "RTE Section 17", "RTE Section 28", "RTE Section 21", "Article 21A",
+                 "Theodore Schultz 1961", "Beti Bachao Beti Padhao (2015)", "cause and an effect"):
+        assert fact in text, fact
+    assert "Part II lines 1-11 done 11 Dec 2026" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_child_development_lines_12_to_16():
+    assert [n["topic"] for n in DOC["notes"][11:16]] == PERSP["topics"][11:16]
+    for n in DOC["notes"][11:16]:
+        assert 120 <= len(n["en"]) <= 400 and 60 <= len(n["te"]) <= 400 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][11:16])
+    for fact in ("Introspection", "Case study", "cephalocaudal", "proximodistal", "concrete operational 7-11",
+                 "identity vs role confusion", "Language Acquisition Device", "6 stages", "divergent",
+                 "Thorndike", "Pavlov", "Skinner", "insight", "Bandura", "zone of proximal development"):
+        assert fact in text, fact
+    assert "Sir John Adams" in DOC["notes"][2]["en"]
+    assert "lines 12-16 done 11 Dec 2026" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_professional_development_lines_17_to_22():
+    assert [n["topic"] for n in DOC["notes"][16:22]] == PERSP["topics"][16:22]
+    for n in DOC["notes"][16:22]:
+        assert 120 <= len(n["en"]) <= 400 and 60 <= len(n["te"]) <= 400 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][16:22])
+    for fact in ("RTE Section 23", "NISHTHA (from 21 August 2019)", "50 hours of CPD", "Action research", "cascade model",
+                 "reflective practitioner", "5+3+3+4", "RTE Section 24", "statutory 17 August 1995, NCTE Act 1993",
+                 "RCI Act 1992", "DIET (NPE 1986)"):
+        assert fact in text, fact
+    assert "lines 17-22 done 11 Dec 2026" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_contemporary_concerns_lines_23_to_31_finish_part_ii():
+    assert [n["topic"] for n in DOC["notes"][22:31]] == PERSP["topics"][22:31]
+    for n in DOC["notes"][22:31]:
+        assert 120 <= len(n["en"]) <= 400 and 60 <= len(n["te"]) <= 400 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][22:31])
+    for fact in ("Brundtland Report 1987", "Census 2011", "10-19 years", "10 core life skills", "21 disabilities",
+                 "RTE Section 12(1)(c), 25%", "Kothari Commission", "8 limbs", "11 December 2014", "DIKSHA (5 September 2017",
+                 "SWAYAM (9 July 2017", "Creative Commons", "21A", "51A(k)", "UNCRC 1989", "RPwD Act 2016"):
+        assert fact in text, fact
+    assert len(DOC["notes"]) >= 31 and "lines 23-31 done 11 Dec 2026" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_part_iii_telugu_lines_1_to_5():
+    tel = KIT["papers"][0]["sections"][2]
+    assert tel["name"] == "Part III: Language-I (Indian Languages): Telugu" and len(tel["topics"]) == 5
+    assert [n["topic"] for n in DOC["notes"][31:36]] == tel["topics"]
+    for n in DOC["notes"][31:36]:
+        assert 120 <= len(n["en"]) <= 400 and 60 <= len(n["te"]) <= 400 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][31:36])
+    for fact in ("Nannaya", "Pothana", "Manucharitra", "Kanyasulkam", "Jnanpith 1970", "Rajasekhara Charitramu",
+                 "Kasi Yatra Charitra", "Kalamalla", "Gidugu", "29 August", "Telugu Akademi (1968)", "hari",
+                 "5 parts of speech", "8 vibhaktulu", "dvigu"):
+        assert fact in text, fact
+    assert "Part III lines 1-5 done 11 Dec 2026" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_part_iv_english_lines_1_to_5():
+    eng = KIT["papers"][0]["sections"][3]
+    assert eng["name"] == "Part IV: Language-II (English)" and len(eng["topics"]) == 19
+    assert [n["topic"] for n in DOC["notes"][36:41]] == eng["topics"][:5]
+    for n in DOC["notes"][36:41]:
+        assert 120 <= len(n["en"]) <= 400 and 60 <= len(n["te"]) <= 400 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][36:41])
+    for fact in ("8 parts of speech", "FANBOYS", "12 tenses", "an hour", "a university", "much (uncountable)",
+                 "between (2)", "since + a point of time", "on 15 August"):
+        assert fact in text, fact
+    assert "Part IV English lines 1-5 done 12 Dec 2026" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_part_iv_english_lines_6_to_10():
+    eng = KIT["papers"][0]["sections"][3]["topics"]
+    assert [n["topic"] for n in DOC["notes"][41:46]] == eng[5:10]
+    for n in DOC["notes"][41:46]:
+        assert 120 <= len(n["en"]) <= 420 and 60 <= len(n["te"]) <= 420 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][41:46])
+    for fact in ("be + past participle", "one step back", "as + positive + as", "unless = if not",
+                 "who (people)", "Too ... to", "noun clause", "look after", "a piece of cake", "in spite of"):
+        assert fact in text, fact
+    assert "Part IV English lines 6-10 done 12 Dec 2026" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_part_iv_english_lines_11_to_15():
+    eng = KIT["papers"][0]["sections"][3]["topics"]
+    assert [n["topic"] for n in DOC["notes"][46:51]] == eng[10:15]
+    for n in DOC["notes"][46:51]:
+        assert 120 <= len(n["en"]) <= 420 and 60 <= len(n["te"]) <= 420 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][46:51])
+    for fact in ("Skimming", "scanning", "Précis", "one-third", "Homophones", "prefix", "suffix",
+                 "autobiography", "Illegible", "subject-verb agreement", "One of the"):
+        assert fact in text, fact
+    assert "i before e" not in text  # K376's rule has too many exceptions (rejected)
+    assert "Part IV English lines 11-15 done 12 Dec 2026" in DOC["review"]["open"]
+    assert "although + clause" in DOC["notes"][45]["en"] and "but although" not in DOC["notes"][45]["en"]
+
+
+def test_memory_notes_for_part_iv_english_lines_16_to_19():
+    eng = KIT["papers"][0]["sections"][3]["topics"]
+    assert len(eng) == 19 and [n["topic"] for n in DOC["notes"][51:55]] == eng[15:19]
+    for n in DOC["notes"][51:55]:
+        assert 120 <= len(n["en"]) <= 420 and 60 <= len(n["te"]) <= 420 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][51:55])
+    for fact in ("Simile", "Metaphor", "Personification", "Hyperbole", "Alliteration", "isn't she?",
+                 "won't you?", "shall we?", "aren't I?", "A stitch in time saves nine", "apostrophe", "its"):
+        assert fact in text, fact
+    assert "Part IV English lines 16-19 done 12 Dec 2026, so Part IV is complete" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_part_v_maths_lines_1_to_5():
+    maths = KIT["papers"][0]["sections"][4]["topics"]
+    assert len(maths) == 10 and [n["topic"] for n in DOC["notes"][55:60]] == maths[0:5]
+    for n in DOC["notes"][55:60]:
+        assert 120 <= len(n["en"]) <= 420 and 60 <= len(n["te"]) <= 420 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][55:60])
+    for fact in ("only even prime", "6 × 36 = 216 = 12 × 18", "7/20 = 0.35", "8, 15, 17", "15 workers take 4 days",
+                 "8:15", "Rs 1200", "Rs 2100", "20 m/s", "together 6 days", "102² = 10404", "x = 7", "2^10 = 1024"):
+        assert fact in text, fact
+    assert "Part V Maths lines 1-5 done 12 Dec 2026" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_part_v_maths_lines_6_to_10():
+    maths = KIT["papers"][0]["sections"][4]["topics"]
+    assert [n["topic"] for n in DOC["notes"][60:65]] == maths[5:10]
+    for n in DOC["notes"][60:65]:
+        assert 120 <= len(n["en"]) <= 420 and 60 <= len(n["te"]) <= 420 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][60:65])
+    for fact in ("divides each median 2:1", "tree of 8 m", "RHS", "co-interior angles add to 180", "rotational order 4",
+                 "10 × 7 - 40 = 30", "C = 44 cm", "A = 154", "1 m³ = 1000 litres", "40 ÷ 5 = 8", "gives 6",
+                 "Mode = 3 Median - 2 Mean", "90 degrees", "class mark 15", "at the median"):
+        assert fact in text, fact
+    assert "Part V Maths lines 6-10 done 12 Dec 2026, so Part V is complete" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_part_vi_science_lines_1_to_5():
+    science = KIT["papers"][0]["sections"][5]
+    assert science["name"] == "Part VI: Science (content)" and len(science["topics"]) == 30
+    assert [n["topic"] for n in DOC["notes"][65:70]] == science["topics"][:5]
+    for n in DOC["notes"][65:70]:
+        assert 120 <= len(n["en"]) <= 420 and 60 <= len(n["te"]) <= 420 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][65:70])
+    for fact in ("stack 10 coins", "1 mL = 1 cm³", "78% nitrogen", "76 cm of mercury", "cholera", "rain gauge",
+                 "about 25 years", "anemometer", "coke (nearly pure carbon", "dead sea organisms",
+                 "ignition temperature", "kJ/kg", "CO2 for oil and electrical fires", "inner dark (unburnt wax vapour)"):
+        assert fact in text, fact
+    assert "Part VI Science lines 1-5 done 12 Dec 2026" in DOC["review"]["open"]

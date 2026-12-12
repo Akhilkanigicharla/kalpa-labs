@@ -32,6 +32,23 @@ class QueueMerge(unittest.TestCase):
         theirs = q({"id": "K1", "status": "todo", "tries": 1, "updated": "2026-12-05T09:01Z"})
         self.assertEqual(json.loads(S.merge_queue(ours, theirs))[0]["tries"], 2)
 
+    def test_base_lets_main_reopen_and_delete_rows_we_did_not_touch(self):
+        base = q({"id": "K1", "status": "review", "updated": "2026-12-05T09:00Z"}, {"id": "K3", "status": "todo"})
+        ours = q({"id": "K1", "status": "review", "updated": "2026-12-05T09:00Z"}, {"id": "K3", "status": "todo"},
+                 {"id": "K2", "status": "todo", "title": "new from our run"})
+        theirs = q({"id": "K1", "status": "todo", "notes": "Claude: redo with sources"})  # K1 reopened, K3 deleted on main
+        got = {r["id"]: r for r in json.loads(S.merge_queue(ours, theirs, base))}
+        self.assertEqual(got["K1"]["status"], "todo")  # Claude's reopen is not undone
+        self.assertEqual(got["K1"]["notes"], "Claude: redo with sources")
+        self.assertIn("K2", got)  # a row new to our run is added
+        self.assertNotIn("K3", got)  # a row deleted on main stays deleted
+
+    def test_base_still_keeps_our_progress_on_rows_we_changed(self):
+        base = q({"id": "K1", "status": "todo"})
+        ours = q({"id": "K1", "status": "review", "updated": "2026-12-05T09:03Z"})
+        theirs = q({"id": "K1", "status": "todo", "updated": "2026-12-05T08:00Z"})
+        self.assertEqual(json.loads(S.merge_queue(ours, theirs, base))[0]["status"], "review")
+
     def test_missing_theirs_returns_ours(self):
         ours = q({"id": "K1", "status": "todo"})
         self.assertEqual(json.loads(S.merge_queue(ours, None)), json.loads(ours))
@@ -53,6 +70,15 @@ class OtherFiles(unittest.TestCase):
     def test_memory_lines_union_without_duplicates(self):
         got = S.merge_lines('{"a":1}\n{"b":2}\n', '{"a":1}\n{"c":3}\n')
         self.assertEqual(got, '{"a":1}\n{"c":3}\n{"b":2}\n')
+
+    def test_memory_lines_pruned_on_main_stay_pruned(self):
+        got = S.merge_lines('{"a":1}\n{"old":0}\n{"b":2}\n', '{"a":1}\n', '{"a":1}\n{"old":0}\n')
+        self.assertEqual(got, '{"a":1}\n{"b":2}\n')
+
+    def test_dispatch_passes_base(self):
+        base, ours = q({"id": "K1", "status": "review"}), q({"id": "K1", "status": "review"})
+        got = json.loads(S.merge_file("00-hq/tasks/b1.json", ours, q({"id": "K1", "status": "todo"}), base))
+        self.assertEqual(got[0]["status"], "todo")
 
     def test_knowledge_file_keeps_existing_copy(self):
         self.assertEqual(S.merge_file("00-hq/knowledge/K1.md", "ours", "theirs"), "theirs")

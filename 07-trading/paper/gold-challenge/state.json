@@ -1,29 +1,29 @@
 {
  "status": "running",
  "start": "2026-11-30",
- "today": "2026-12-10",
- "calendar_days": 10,
+ "today": "2026-12-12",
+ "calendar_days": 12,
  "paper_days_needed": 90,
  "risk": 0.01,
- "last_bar": "2026-12-09",
+ "last_bar": "2026-12-11",
  "rules": {
   "HF1": {
    "status": "active",
    "reason": "",
    "note": "",
    "phase": 0,
-   "equity": 99585,
-   "trading_days": 8,
-   "last": "2026-12-09"
+   "equity": 99851,
+   "trading_days": 10,
+   "last": "2026-12-11"
   },
   "GW2": {
    "status": "active",
    "reason": "",
    "note": "",
    "phase": 0,
-   "equity": 199171,
-   "trading_days": 8,
-   "last": "2026-12-09"
+   "equity": 199702,
+   "trading_days": 10,
+   "last": "2026-12-11"
   }
  }
 }

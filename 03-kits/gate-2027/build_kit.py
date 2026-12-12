@@ -203,6 +203,9 @@ def build(tier, out, pinned=None):
            "Weights guide your time; any subject can carry more marks in 2027."]
     for i, t in enumerate(src, 19):
         so[f"A{i}"] = t; so[f"A{i}"].alignment = Alignment(wrap_text=True); so.merge_cells(f"A{i}:E{i}"); so.row_dimensions[i].height = 32
+    bl = _books_link()
+    if bl and tier != "lite":  # plain link to our public book list; Amazon.in allows no affiliate links in a document
+        so["A24"] = f'=HYPERLINK("{bl}","Books worth buying: our short list (opens our website)")'
     if tier != "pro":  # Lite/Kit: keep the dates + syllabus sources, drop the weight table (a Pro feature)
         for rr in range(5, 17):
             for c in "ABCDE": so[f"{c}{rr}"] = None; so[f"{c}{rr}"].fill = PatternFill()
@@ -211,6 +214,13 @@ def build(tier, out, pinned=None):
     wb.properties.title = f"GATE 2027 CS Tracker ({tier})"; wb.properties.creator = "Kalpa Labs"
     pathlib.Path(out).parent.mkdir(parents=True, exist_ok=True); wb.save(out)
     return out
+
+
+def _books_link():
+    """../shop/books.json gate-2027-cs page while live, else None (same rule as exam-kits/build.py books_link)."""
+    import json
+    cfg = json.loads((pathlib.Path(__file__).resolve().parent.parent / "shop" / "books.json").read_text(encoding="utf-8"))
+    return f"{cfg['base'].rstrip('/')}/books/gate-2027-cs/" if cfg.get("live") and "gate-2027-cs" in cfg["exams"] else None
 
 
 # Exam-hall rules from the official GATE 2027 FAQ (gate2027.iitm.ac.in/faqs, checked 4 Dec 2026).

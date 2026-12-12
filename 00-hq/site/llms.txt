@@ -16,3 +16,5 @@
 - [TGPSC Group 3 kit](https://kalpalabs.dpdns.org/kits/tgpsc-group3/)
 - [SSC CGL kit](https://kalpalabs.dpdns.org/kits/ssc-cgl/)
 - [GATE 2027 CS kit](https://kalpalabs.dpdns.org/kits/gate-2027-cs/)
+- [UPSC CSE 2027 kit](https://kalpalabs.dpdns.org/kits/upsc-cse-2027/)
+- [Salary Tax and SIP Planner 2026-27](https://kalpalabs.dpdns.org/kits/tax-sip-2026-27/)

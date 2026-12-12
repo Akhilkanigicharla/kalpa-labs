@@ -454,17 +454,17 @@
   "created": "2026-12-13T00:00:00Z",
   "recurring": "security",
   "playbook": "testing-reality-checker",
-  "updated": "2026-12-12T18:55:53Z",
+  "updated": "2026-12-12T19:52:38Z",
   "kind": "review",
   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "vmodel": "openai/gpt-oss-120b",
   "scores": {
-   "accuracy": 5,
+   "accuracy": 2,
    "usefulness": 4,
-   "complete": 4,
-   "rules": 3
+   "complete": 3,
+   "rules": 5
   },
-  "tries": 1,
-  "vigil_notes": "FIX:\n- Reduce the table to a maximum of 5 rows (the KALPA rule limits lists to 5 items).  \n- Combine related risks (e.g., merge rate‑limiting and brute‑force protection into one row).  \n- Ensure any new combined row still includes “Exact Fix” and “Test That Proves It”.  \n- Verify the revised table still covers the most critical gaps from the eng‑check.  \n- Keep the language plain English and avoid any price or sales wording."
+  "tries": 2,
+  "vigil_notes": "FIX:\n- Mark all invented specifics (e.g., rate‑limiter thresholds, exact CSP header values, cookie flags, file‑size limits, backup retention periods) with **UNVERIFIED** or remove them.\n- Add a brief note that many items in the engineering checklist are still “manual” and need to be addressed in future sprints.\n- Ensure the risk table only contains facts verified in the repo or clearly labeled UNVERIFIED.\n- Keep the language plain English and limit the list to five items per section if expanding."
  }
 ]

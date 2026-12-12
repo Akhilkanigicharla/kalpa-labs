@@ -2168,7 +2168,7 @@
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-12T10:50:00Z",
   "updated": "2026-12-12T10:41:28Z",
   "tries": 0,
@@ -2180,7 +2180,9 @@
   ],
   "output": "00-hq/knowledge/K395.md",
   "title": "A418 goldfish review: TS DSC SGT Part VI Science memory notes 11-15 (a science teacher's read)",
-  "details": "The excerpt holds 5 notes (motion and speed; force and pressure; friction; time and pendulum; magnetism), each with 'en' and 'te'. Read as a school science teacher (NCERT/SCERT Classes 6-8). One row per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | Telugu says the same as English? Only flag real science or fact errors, not style. Re-check every number (72 km/h = 20 m/s; 120 km in 3 h = 40 km/h; 100 N on 2 m2 = 50 Pa; 40 s / 20 = 2 s). No invented sources."
+  "details": "The excerpt holds 5 notes (motion and speed; force and pressure; friction; time and pendulum; magnetism), each with 'en' and 'te'. Read as a school science teacher (NCERT/SCERT Classes 6-8). One row per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | Telugu says the same as English? Only flag real science or fact errors, not style. Re-check every number (72 km/h = 20 m/s; 120 km in 3 h = 40 km/h; 100 N on 2 m2 = 50 Pa; 40 s / 20 = 2 s). No invented sources.",
+  "reviewed": "2026-12-12T12:40:27Z",
+  "review_note": "Checked: all 5 notes ok, numbers match the notes in memory/ts-dsc-sgt.json lines 11-15"
  },
  {
   "world": "b3",
@@ -2218,5 +2220,41 @@
   "output": "00-hq/knowledge/K397.md",
   "title": "A418 research: facts for TS DSC SGT Part VI 'Science (content)' lines 26-30",
   "details": "For Part VI Science lines 26-30 (papers[0].sections[5].topics[25:30]: plant world; animal world; our environment water/ecosystems; bio-geochemical cycles and pollution; applied biology), list 4-5 exam facts per line, NCERT/SCERT Classes 6-8 level. One row per fact: n | line | fact | source | confidence. Use the exact line topics from the file, never invent chapter names. Write UNVERIFIED for any source you cannot name exactly."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "todo",
+  "created": "2026-12-12T12:45:00Z",
+  "updated": "2026-12-12T12:45:00Z",
+  "tries": 0,
+  "min_items": 5,
+  "id": "K398",
+  "owner": "Goldfish",
+  "read": [
+   "03-kits/exam-kits/memory/ts-dsc-sgt.json#L409-L434"
+  ],
+  "output": "00-hq/knowledge/K398.md",
+  "title": "A418 goldfish review: TS DSC SGT Part VI Science memory notes 16-20 (a science teacher's read)",
+  "details": "The excerpt holds 5 notes (electricity; states of matter; acids, bases and salts; fibres and plastics; metals and non-metals), each with 'en' and 'te'. Read as a school science teacher (NCERT/SCERT Classes 6-8). One row per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | Telugu says the same as English? Only flag real science or fact errors, not style. Re-check: dry cell 1.5 V, zinc case negative; China rose: acid dark pink, base green; nylon 1931; resin code 1 = PET; iron in copper sulphate turns blue to green. No invented sources."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "todo",
+  "created": "2026-12-12T12:45:00Z",
+  "updated": "2026-12-12T12:45:00Z",
+  "tries": 0,
+  "min_items": 5,
+  "id": "K399",
+  "owner": "Echo",
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sgt.json"
+  ],
+  "output": "00-hq/knowledge/K399.md",
+  "title": "A418 research: facts for TS DSC SGT Part VII 'Social Studies (content)' lines 1-5",
+  "details": "For Part VII Social Studies lines 1-5 (papers[0].sections[6].topics[0:5]: maps and globe; solar system and the Earth; major landforms; weather and climate; natural realms), list 4-5 exam facts per line at NCERT/SCERT Telangana Classes 6-8 level. One row per fact: n | line | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources; keep every row complete."
  }
 ]

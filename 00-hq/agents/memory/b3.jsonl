@@ -124,3 +124,4 @@
 {"at": "2026-12-12T10:42Z", "task": "K396", "lesson": "Vigil asked: Complete the unfinished draft which cuts off mid-sentence at item 18.; Mark facts not present in the repo files as UNVERIFIED."}
 {"at": "2026-12-12T10:44Z", "task": "K397", "lesson": "Vigil asked: Mark facts not found in the repo files as UNVERIFIED.; Ensure external textbook claims are explicitly labeled as UNVERIFIED."}
 {"at": "2026-12-12T10:50Z", "task": "K396", "lesson": "Vigil asked: Complete or remove row 20 since the text is cut off and unfinished.; Ensure all generated science facts outside the repo text remain correctly marked as UNVERIFIED."}
+{"at": "2026-12-12T12:40Z", "task": "A418", "lesson": "When a free-model fact row is rejected 3 times (K396), write the 5 notes from NCERT Class 6-8 facts directly and queue a goldfish review instead of a 4th retry."}

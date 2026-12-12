@@ -3,11 +3,12 @@ import "./options.css";
 import { stamp } from "../../lib/capture";
 import { prepareImport } from "../../lib/html-import";
 import { CAPS, restorable } from "../../lib/model";
-import { daysLeft, PRICES } from "../../lib/feedback";
+import { daysLeft, monthlySaving, PRICES } from "../../lib/feedback";
 import { type Row, renderSessions } from "../../lib/session-ui";
 import { backupReminder, daysAgo } from "../../lib/tools";
+import { translate } from "../../lib/i18n";
 import { LANG, startI18n } from "../../lib/i18n-dom";
-void startI18n();   // v0.6: Romanian (and later more) without touching the English text below
+void startI18n().then((l) => { for (const o of document.querySelectorAll<HTMLOptionElement>("#rest-after option, #archive-after option")) o.textContent = translate(o.textContent ?? "", l); });   // v0.6: Romanian (and later more) without touching the English text below
 
 type Status = { planKind: "free" | "trial" | "pro"; trialEnds: number | null; insights: "yes" | "no" | null; lastSnapshot: number | null; lastFileAt: number | null; sessions: number; persisted: boolean; plan: "free" | "pro"; every: number; limits: { freeAutoSnapshots: number; proAutoDays: number } };
 // Never throw: if the background is asleep or busy, callers get { ok: false } and show a plain message (UX pattern 20).
@@ -278,8 +279,13 @@ $("where").addEventListener("change", async () => {
 void refresh();
 
 // ---- Google Drive backup (Pro). Every message is answered with { ok, error } in plain words; nothing here can throw.
-type DriveStatus = { ready: boolean; pro: boolean; on: boolean; lastAt: number | null; error: { message: string; at: number } | null };
-type DriveRow = { id: string; createdTime: string; size: number; sessions: number; tabs: number; device: string };
+type DriveStatus = { ready: boolean; pro: boolean; on: boolean; lastAt: number | null; error: { message: string; at: number } | null; locked: boolean; verifiedAt: number | null; verifyOk: boolean | null };
+type DriveRow = { id: string; createdTime: string; size: number; sessions: number; tabs: number; device: string; locked: boolean };
+const openPass = () => $<HTMLInputElement>("open-pass").value;
+/** A locked backup was asked for: show the passphrase box once, next to the list. */
+function askPass(message: string) {
+  $("open-pass").hidden = false; $("open-pass-label").hidden = false; $<HTMLInputElement>("open-pass").focus(); driveMsg(message);
+}
 const kb = (b: number) => (b < 1024 * 1024 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1048576).toFixed(1)} MB`);
 function driveMsg(text: string, good = false) { $("drive-msg").textContent = text; $("drive-msg").classList.toggle("ok", good); $("drive-msg").classList.toggle("warn", !good && !!text); }
 async function driveRefresh() {
@@ -287,6 +293,13 @@ async function driveRefresh() {
   if (!r.ok) return;
   const on = r.on;
   $("drive-connect").hidden = on; $("drive-now").hidden = !on; $("drive-off").hidden = !on; $("drive-box").hidden = !on;
+  $("drive-check").hidden = !on; $("lock-box").hidden = !on; $("verify-state").hidden = !on || !r.verifiedAt;
+  if (r.verifiedAt) {
+    $("verify-state").textContent = r.verifyOk ? `Backup checked ${when(r.verifiedAt)}: it opens and matches your tabs.` : `The last check ${when(r.verifiedAt)} found a backup that didn't open. Press Back up now to make a fresh one.`;
+    $("verify-state").classList.toggle("ok", !!r.verifyOk); $("verify-state").classList.toggle("warn", r.verifyOk === false);
+  }
+  $("lock-form").hidden = r.locked; $("lock-off").hidden = !r.locked;
+  $("lock-state").textContent = r.locked ? "On. New backups are locked with your passphrase." : "Off. Backups are private to your Google account but not locked.";
   $("drive-state").textContent = !r.ready ? "Google Drive backup is being set up. It arrives in the next update."
     : !on ? "Off. Your tabs are only on this computer."
     : r.lastAt ? `On. Last backup ${when(r.lastAt)}. Checks every hour and uploads only when your tabs changed.` : "On. The first backup is on its way.";
@@ -315,6 +328,66 @@ $("drive-off").addEventListener("click", async () => {
   if (!confirm("Stop backing up to Google Drive? Backups already in your Drive stay there and can be restored if you connect again.")) return;
   await send({ type: "drive-disconnect" }); driveMsg("Disconnected. Your tabs are only on this computer now.", true); await driveRefresh();
 });
+$("drive-check").addEventListener("click", async () => {
+  const b = $<HTMLButtonElement>("drive-check"); b.disabled = true; b.textContent = "Checking…";
+  const r = await send<{ at: number | null; sessions: number; tabs: number; message?: string }>({ type: "drive-verify", text: openPass() || undefined });
+  b.disabled = false; b.textContent = "Check my backup";
+  if (!r.ok && r.error === "locked") { askPass(r.message ?? "Your newest backup is locked. Type its passphrase, then press Check my backup."); return; }
+  driveMsg(r.ok ? `Your newest backup${r.at ? ` (${when(r.at)})` : ""} opens fine: ${plural(r.sessions, "session")}, ${plural(r.tabs, "tab")}.` : err(r.error), r.ok);
+  await driveRefresh();
+});
+function lockMsg(text: string, good = false) { $("lock-msg").textContent = text; $("lock-msg").classList.toggle("ok", good); $("lock-msg").classList.toggle("warn", !good && !!text); }
+$("lock-on").addEventListener("click", async () => {
+  const a = $<HTMLInputElement>("lock-pass"), b2 = $<HTMLInputElement>("lock-pass2");
+  if (a.value.trim().length < 10) { lockMsg("Use at least 10 characters. A short sentence you will remember works well."); a.focus(); return; }
+  if (a.value !== b2.value) { lockMsg("The two passphrases are different. Type them again."); b2.focus(); return; }
+  if (!$<HTMLInputElement>("lock-ack").checked) { lockMsg("Tick the box once you have written the passphrase down."); return; }
+  const btn = $<HTMLButtonElement>("lock-on"); btn.disabled = true; btn.textContent = "Locking…";
+  const r = await send<{ uploaded?: boolean; warn?: string }>({ type: "drive-lock", text: a.value });
+  btn.disabled = false; btn.textContent = "Lock my backups";
+  if (r.ok) { a.value = ""; b2.value = ""; $<HTMLInputElement>("lock-ack").checked = false; }
+  lockMsg(r.ok ? (r.warn ? `Locked. ${r.warn}` : "Locked. A locked backup is in your Google Drive now. On a new computer, type this passphrase to restore.") : err(r.error), r.ok);
+  await driveRefresh();
+});
+$("lock-off").addEventListener("click", async () => {
+  if (!confirm("Stop locking new backups? Backups that are already locked still need your passphrase to open.")) return;
+  const r = await send<{ warn?: string }>({ type: "drive-unlock" });
+  lockMsg(r.ok ? "New backups are no longer locked." : err(r.error), r.ok); await driveRefresh();
+});
+// ---- v2.1 Tidy tabs: rest idle tabs, archive (Pro), snoozed list
+type RestStatus = { rest: number; archive: number; pro: boolean; resting: number; open: number };
+function tidyMsg(text: string, good = true) { $("tidy-msg").textContent = text; $("tidy-msg").classList.toggle("ok", good && !!text); $("tidy-msg").classList.toggle("warn", !good); }
+async function tidyRefresh() {
+  const r = await send<RestStatus>({ type: "rest-status" }); if (!r.ok) return;
+  $<HTMLSelectElement>("rest-after").value = String(r.rest); $<HTMLSelectElement>("archive-after").value = String(r.archive);
+  if (r.resting) $("tidy-msg").textContent = `${plural(r.resting, "tab")} resting now, out of ${plural(r.open, "open tab")}.`;
+  await snoozedRefresh();
+}
+async function snoozedRefresh() {
+  const ul = $("snoozed"); const r = await send<{ snoozed: { id: string; url: string; title: string; wakeAt: number }[] }>({ type: "snooze-list" });
+  const list = r.snoozed ?? [];
+  if (!r.ok || !list.length) { const li = document.createElement("li"); li.className = "empty"; li.textContent = r.ok ? "Nothing snoozed." : err(r.error); ul.replaceChildren(li); return; }
+  ul.replaceChildren(...list.map((x) => {
+    const li = document.createElement("li"); const meta = document.createElement("div"); meta.className = "meta";
+    const b = document.createElement("b"); b.textContent = x.title || x.url; b.setAttribute("translate", "no");
+    const sub = document.createElement("span"); sub.textContent = `Comes back ${new Date(x.wakeAt).toLocaleString(undefined, { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })}`;
+    meta.append(b, sub);
+    const open = document.createElement("button"); open.type = "button"; open.textContent = "Open now";
+    open.onclick = async () => { open.disabled = true; const r2 = await send({ type: "snooze-open", id: x.id }); if (!r2.ok) tidyMsg(err(r2.error), false); await snoozedRefresh(); };
+    const drop = document.createElement("button"); drop.type = "button"; drop.className = "ghost"; drop.textContent = "Cancel";
+    drop.onclick = async () => { if (!confirm("Cancel this snooze? The tab won't come back by itself.")) return; const r2 = await send({ type: "snooze-cancel", id: x.id }); if (!r2.ok) tidyMsg(err(r2.error), false); await snoozedRefresh(); };
+    li.append(meta, open, drop); return li;
+  }));
+}
+$("rest-after").addEventListener("change", async (e) => {
+  const v = (e.target as HTMLSelectElement).value; const r = await send({ type: "rest-set", name: v });
+  tidyMsg(r.ok ? (v === "0" ? "Tab rest is off." : "Saved. Idle tabs will rest by themselves; they reload when you click them.") : err(r.error), r.ok); if (!r.ok) await tidyRefresh();
+});
+$("archive-after").addEventListener("change", async (e) => {
+  const v = (e.target as HTMLSelectElement).value; const r = await send({ type: "archive-set", name: v });
+  tidyMsg(r.ok ? (v === "0" ? "Archiving is off." : "Saved. Old tabs will be saved as \"Archived tabs\", then closed.") : r.error === "pro" ? "Archiving old tabs is part of Pro." : err(r.error), r.ok); if (!r.ok) await tidyRefresh();
+});
+void tidyRefresh();
 $("drive-box").addEventListener("toggle", () => { if ((document.getElementById("drive-box") as HTMLDetailsElement).open) void driveFiles(); });
 async function driveFiles() {
   const ul = $("drive-files"); ul.setAttribute("aria-busy", "true");
@@ -325,13 +398,14 @@ async function driveFiles() {
   ul.replaceChildren(...files.map((f) => {
     const li = document.createElement("li"); const meta = document.createElement("div"); meta.className = "meta";
     const b = document.createElement("b"); b.textContent = when(Date.parse(f.createdTime));
-    const sub = document.createElement("span"); sub.textContent = `${f.device || "Unknown computer"} · ${plural(f.sessions, "session")} · ${plural(f.tabs, "tab")} · ${kb(f.size)}`;
+    const sub = document.createElement("span"); sub.textContent = `${f.device || "Unknown computer"} · ${plural(f.sessions, "session")} · ${plural(f.tabs, "tab")} · ${kb(f.size)}${f.locked ? " · locked 🔒" : ""}`;
     meta.append(b, sub);
     const go = document.createElement("button"); go.type = "button"; go.textContent = "Restore…"; let ready = false;
     go.onclick = async () => {   // two steps: see what's inside, then add it (UX pattern: destructive-action protection)
       go.disabled = true;
-      const r2 = await send<{ sessions: number; tabs: number }>({ type: ready ? "drive-restore" : "drive-preview", id: f.id });
+      const r2 = await send<{ sessions: number; tabs: number; message?: string }>({ type: ready ? "drive-restore" : "drive-preview", id: f.id, text: openPass() || undefined });
       go.disabled = false;
+      if (!r2.ok && r2.error === "locked") { go.textContent = "Open"; askPass(r2.message ?? "This backup is locked. Type your backup passphrase, then press Open."); return; }
       if (!r2.ok) { go.textContent = "Try again"; driveMsg(err(r2.error)); return; }
       if (!ready) { ready = true; go.textContent = `Add ${plural(r2.sessions, "session")}`; go.classList.add("primary"); return; }
       go.textContent = "Added ✓"; go.disabled = true; driveMsg(`Added ${plural(r2.sessions, "session")} (${plural(r2.tabs, "tab")}). Sessions you already had were not doubled.`, true); await refresh();
@@ -352,10 +426,9 @@ for (const el of document.querySelectorAll<HTMLElement>(".amt")) {
   const p = PRICES[el.dataset.bill as keyof typeof PRICES]; if (!p) continue;
   el.textContent = `${p[cur]}${p.per}`;
 }
-{ // "Save N%" from the shown currency's own numbers (₹ and $ differ)
-  const n = (t: string) => Number(t.replace(/[^0-9.]/g, ""));
-  const m = n(PRICES.month[cur]), y = n(PRICES.year[cur]);
-  const save = document.querySelector<HTMLElement>(".save"); if (save && m && y) save.textContent = `Save ${Math.round((1 - y / (12 * m)) * 100)}%`;
+{ // "Save N%" on the monthly card, from the shown currency's own numbers (₹ and $ differ)
+  const save = document.querySelector<HTMLElement>(".save"); const pc = monthlySaving(PRICES.week[cur], PRICES.month[cur]);
+  if (save) { save.textContent = `Save ${pc}%`; save.hidden = pc < 5; }
 }
 for (const b of document.querySelectorAll<HTMLButtonElement>(".buy")) b.addEventListener("click", () => {
   track("upgrade_clicked", { bill: b.dataset.bill, plan: planNow });
@@ -370,7 +443,7 @@ $<HTMLInputElement>("insights-on").addEventListener("change", async (e) => {
   const r = await send({ type: "insights-set", name: on ? "yes" : "no" });
   $("insights-msg").textContent = !r.ok ? (r.error || "Could not change that. Try again.") : on ? "Thank you. Sharing anonymous usage counts." : "Off. Nothing is shared, and anything waiting to be sent was deleted.";
 });
-const SECTION: Record<string, string> = { "#sessions": "sessions", "#h-trash-a": "trash", "#h-find-a": "find", "#import": "import", "#h-file-a": "file", "#h-auto-a": "auto", "#pro": "pro", "#h-priv-a": "priv" };
+const SECTION: Record<string, string> = { "#h-tidy-a": "tidy", "#sessions": "sessions", "#h-trash-a": "trash", "#h-find-a": "find", "#import": "import", "#h-file-a": "file", "#h-auto-a": "auto", "#pro": "pro", "#h-priv-a": "priv" };
 track("options_opened", { section: SECTION[location.hash] });
 
 // v0.6 language: Auto follows the browser; a choice is remembered and the pages reload in it

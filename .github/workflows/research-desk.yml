@@ -32,5 +32,4 @@ jobs:
           git add 07-trading/research/desk/latest.md 07-trading/research/desk/filings.json
           git diff --cached --quiet && exit 0
           git commit -q -m "desk: fact sheet $(date -u +%FT%TZ)"
-          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done
-          exit 1
+          for _ in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done; exit 1

@@ -31,7 +31,8 @@
      "by": "thread, Flipkart data provider via Firecrawl, observed 10:44 IST, in stock"
     }
    ],
-   "history_source": "own-log"
+   "history_source": "own-log",
+   "pid": "PRCH7NYSVZMHKZGG"
   },
   {
    "id": "fk-mi-20000-22w-pocket",
@@ -59,10 +60,11 @@
     {
      "date": "2026-12-12",
      "price": 1949,
-     "by": "weekend price-check routine 10:16 IST, reported in main chat; not re-read live"
+     "by": "launch thread, Flipkart data provider via Firecrawl, observed 13:28 IST, in stock (confirms the routine reading)"
     }
    ],
-   "history_source": "own-log"
+   "history_source": "own-log",
+   "pid": "PWBHCSJG45VDAYS4"
   },
   {
    "id": "fk-pigeon-amaze-plus-1-5l",
@@ -90,11 +92,12 @@
     {
      "date": "2026-12-12",
      "price": 771,
-     "by": "weekend price-check routine 10:16 IST, reported in main chat; not re-read live"
+     "by": "launch thread, Flipkart data provider via Firecrawl, observed 13:28 IST, in stock (confirms the routine reading: up from 747, so dropped by the rule)"
     }
    ],
    "history_source": "own-log",
-   "note_for_team": "Price rose ₹747 → ₹771 on 12 Dec: at today's price the verdict would say wait. Post only if the 13–14 Dec price is back at or below ₹747; otherwise drop it for Monday."
+   "note_for_team": "Price rose ₹747 → ₹771 on 12 Dec: at today's price the verdict would say wait. Post only if the 13–14 Dec price is back at or below ₹747; otherwise drop it for Monday.",
+   "pid": "EKTFTAQ2ECYM4ZF4"
   }
  ]
 }

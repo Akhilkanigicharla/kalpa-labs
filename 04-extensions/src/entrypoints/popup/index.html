@@ -41,6 +41,21 @@
         </div>
         <p id="save-msg" class="hint" role="status" aria-live="polite">Save keeps your tabs open. Save &amp; close frees memory; reopen them in one tap.</p>
       </section>
+      <section class="tools" aria-label="Tidy tabs">
+        <select id="snooze" class="tool" aria-label="Snooze this tab: close it now and bring it back later">
+          <option value="">Snooze this tab…</option>
+          <option value="hour">In 1 hour</option>
+          <option value="later">Later today (3 hours)</option>
+          <option value="tonight">This evening (8 PM)</option>
+          <option value="tomorrow">Tomorrow morning (9 AM)</option>
+          <option value="weekend">This weekend (Saturday 9 AM)</option>
+          <option value="nextweek">Next week (Monday 9 AM)</option>
+        </select>
+        <button id="group" type="button" class="tool" title="Put tabs from the same site in this window into one tab group. Nothing closes.">Group by site</button>
+        <button id="rest" type="button" class="tool" title="Unload every tab except this one to free memory. Tabs stay in the tab strip and reload when clicked.">Rest other tabs</button>
+        <button id="panel" type="button" class="tool" hidden>Keep open on the side</button>
+        <p id="tools-msg" class="hint" role="status" aria-live="polite"></p>
+      </section>
       <div class="list-head"><h2>Saved sessions</h2><span id="count" class="count"></span></div>
       <ul id="list" class="sess-list" aria-live="polite" aria-busy="true"><li class="empty">Loading…</li></ul>
       <p id="nudge" class="hint" role="status" aria-live="polite" hidden></p>

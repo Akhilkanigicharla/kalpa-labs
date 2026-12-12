@@ -166,9 +166,7 @@ async function handleMessage(client, v, msg, ctx = {}) { // ctx.sent: something 
 
 exports.handler = async (event) => {
   if (event.httpMethod === "GET") { // Meta verifies the webhook once
-    const q = event.queryStringParameters || {};
-    if (q["hub.mode"] === "subscribe" && q["hub.verify_token"] === process.env.WA_VERIFY_TOKEN) return { statusCode: 200, body: q["hub.challenge"] };
-    return { statusCode: 403, body: "forbidden" };
+    return L.metaHandshake(event.queryStringParameters || {});
   }
   if (event.httpMethod !== "POST") return L.json(405, { error: "method" });
   if (!validSignature(event)) return L.json(401, { error: "bad signature" });

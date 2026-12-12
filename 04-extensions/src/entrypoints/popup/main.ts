@@ -2,10 +2,12 @@ import { daysLeft } from "../../lib/feedback";
 import { restorable } from "../../lib/model";
 import { wireRestore } from "../../lib/restore-ui";
 import { favicon, hostOf, plural, type Row, relTime, renderSessions } from "../../lib/session-ui";
+import { findOpen } from "../../lib/sites";
 import { backupReminder, clock } from "../../lib/tools";
 import "./style.css";
+import { translate } from "../../lib/i18n";
 import { startI18n } from "../../lib/i18n-dom";
-void startI18n();   // v0.6: Romanian (and later more) without touching the English text below
+void startI18n().then((l) => { for (const o of document.querySelectorAll<HTMLOptionElement>("#snooze option")) o.textContent = translate(o.textContent ?? "", l); });   // v0.6: Romanian (and later more) without touching the English text below
 
 // Never throw: if the background is asleep or busy, callers get { ok: false } and show a plain message (UX pattern 20).
 const send = <T = Record<string, unknown>>(msg: object) =>
@@ -113,7 +115,7 @@ $("stale-save").addEventListener("click", async () => {
 });
 
 // ---- search every saved tab (title + address). "/" focuses, arrows move, Enter opens in a new tab, Esc clears.
-type Hit = { url: string; title: string; sessionName: string; alsoIn: number };
+type Hit = { url: string; title: string; sessionName: string; alsoIn: number; openId?: number; openWin?: number };
 let searchT: ReturnType<typeof setTimeout> | undefined;
 let hits: Hit[] = []; let pick = -1; let findT: ReturnType<typeof setTimeout> | undefined; let findSeq = 0;
 const find = $<HTMLInputElement>("find"), hitList = $("hits");
@@ -131,14 +133,29 @@ function showHits(text?: string) {
   if (pick >= 0) { find.setAttribute("aria-activedescendant", `hit-${pick}`); document.getElementById(`hit-${pick}`)?.scrollIntoView({ block: "nearest" }); }
   else find.removeAttribute("aria-activedescendant");
 }
-function openHit(i: number) { const h = hits[i]; if (h && restorable(h.url)) { track("tab_opened", { where: "popup" }); void browser.tabs.create({ url: h.url }); } }
+function openHit(i: number) {
+  const h = hits[i]; if (!h) return;
+  if (h.openId !== undefined) {   // v2.1 quick switch: an open tab is brought to the front instead of opened again
+    void browser.tabs.update(h.openId, { active: true }).then(() => (h.openWin !== undefined ? browser.windows.update(h.openWin, { focused: true }) : undefined)).then(() => { if (!inPanel) window.close(); }).catch(() => {});
+    return;
+  }
+  if (restorable(h.url)) { track("tab_opened", { where: "popup" }); void browser.tabs.create({ url: h.url }); }
+}
+/** v2.1: open tabs matching the search come first ("Open now": Enter switches to them). Private windows are left out. */
+async function openMatches(q: string): Promise<Hit[]> {
+  try {
+    const tabs = (await browser.tabs.query({})).filter((t) => !t.incognito && t.id !== undefined && t.windowId !== undefined && /^https?:/i.test(t.url ?? ""));
+    return findOpen(tabs.map((t) => ({ id: t.id as number, windowId: t.windowId as number, title: t.title ?? "", url: t.url ?? "" })), q, 5)
+      .map((h) => ({ url: h.url, title: h.title, sessionName: "Open now", alsoIn: 0, openId: h.id, openWin: h.windowId }));
+  } catch { return []; }
+}
 find.addEventListener("input", () => {
   clearTimeout(findT); const q = find.value; const seq = ++findSeq;
   if (!q.trim()) { hits = []; pick = -1; showHits(); return; }
   findT = setTimeout(async () => {   // debounced; an older answer arriving late is ignored
-    const r = await send<{ hits: Hit[] }>({ type: "search", text: q.slice(0, 200) });
+    const [r, open] = await Promise.all([send<{ hits: Hit[] }>({ type: "search", text: q.slice(0, 200) }), openMatches(q.slice(0, 200))]);
     if (seq !== findSeq) return;
-    hits = r.ok ? (r.hits ?? []).slice(0, 50) : []; pick = hits.length ? 0 : -1;
+    hits = [...open, ...(r.ok ? (r.hits ?? []).slice(0, 50) : [])]; pick = hits.length ? 0 : -1;
     clearTimeout(searchT); searchT = setTimeout(() => track("searched", { where: "popup", hits: hits.length }), 1500);   // one event per search, not per key
     showHits(!r.ok ? (r.error || "Search is busy. Try again.") : hits.length ? undefined : "No matches");
   }, 150);
@@ -170,3 +187,29 @@ async function rateAsk() { const r = await send<{ ask: boolean }>({ type: "rate-
 for (const [id, a] of [["rate-yes", "rate"], ["rate-no", "later"]] as const)
   $(id).addEventListener("click", async () => { $("rate").hidden = true; await send({ type: "rate-answer", name: a }); });
 void refresh(); void status(); void rateAsk(); void countOpen(); track("popup_opened");
+
+// ---- v2.1 tidy tools. Every reply is plain words; nothing here can throw.
+const inPanel = !browser.extension?.getViews?.({ type: "popup" }).includes(window);
+if (inPanel) document.documentElement.classList.add("panel");
+const sidePanel = (browser as unknown as { sidePanel?: { open(o: { windowId: number }): Promise<void> } }).sidePanel;
+let winId: number | undefined; void browser.windows.getCurrent().then((w) => { winId = w.id; }).catch(() => {});
+$("panel").hidden = inPanel || !sidePanel;
+const toolsMsg = (text: string, good = true) => { $("tools-msg").textContent = text; $("tools-msg").classList.toggle("warn", !good); };
+const whenBack = (at: number) => new Date(at).toLocaleString(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" });
+$<HTMLSelectElement>("snooze").addEventListener("change", async (e) => {
+  const sel = e.target as HTMLSelectElement; const id = sel.value; if (!id) return;
+  sel.disabled = true; const r = await send<{ wakeAt: number }>({ type: "snooze-add", id }); sel.disabled = false; sel.value = "";
+  toolsMsg(r.ok ? `Snoozed. It comes back ${whenBack(r.wakeAt)}. Find it in Backups & settings.` : (r.error || "Could not snooze this tab."), r.ok);
+});
+$("group").addEventListener("click", async () => {
+  const b = $<HTMLButtonElement>("group"); b.disabled = true; const r = await send<{ groups: number; tabs: number }>({ type: "group-sites" }); b.disabled = false;
+  toolsMsg(!r.ok ? (r.error || "Could not group tabs.") : r.groups ? `Grouped ${plural(r.tabs, "tab")} into ${plural(r.groups, "group")} by site. Nothing was closed.` : "No site has 2 or more loose tabs in this window.", r.ok);
+});
+$("rest").addEventListener("click", async () => {
+  const b = $<HTMLButtonElement>("rest"); b.disabled = true; const r = await send<{ rested: number }>({ type: "rest-now" }); b.disabled = false;
+  toolsMsg(!r.ok ? (r.error || "Could not rest tabs.") : r.rested ? `Rested ${plural(r.rested, "tab")}. They stay in your tab strip and reload when you click them.` : "No other tabs to rest right now.", r.ok);
+});
+$("panel").addEventListener("click", () => {   // must run inside the click, so the window id was read when the popup opened
+  if (!sidePanel || winId === undefined) { toolsMsg("This browser can't keep Tab Lifeboat on the side.", false); return; }
+  void sidePanel.open({ windowId: winId }).then(() => window.close()).catch(() => toolsMsg("This browser can't keep Tab Lifeboat on the side.", false));
+});

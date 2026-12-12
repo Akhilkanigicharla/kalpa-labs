@@ -191,8 +191,9 @@ def build(d: dict, now: datetime) -> str:
     if not title:
         raise post.GateError(f"{did}: title_te (Telugu title) is missing")
     link = str(d.get("link", "")).strip()
-    if not link.startswith("https://"):
-        raise post.GateError(f"{did}: link must be a full https:// address")
+    why = post.link_problem(link, CARD_HOSTS if kind == "credit_card" else post.STORE_HOSTS)
+    if why:
+        raise post.GateError(f"{did}: {why}")
     note = str(d.get("note_te", "")).strip()
     lines = [post.DISCLOSURE]
     fee_block = []
@@ -215,8 +216,8 @@ def build(d: dict, now: datetime) -> str:
         joining = _money(d["joining_fee"], "joining_fee", did)
         annual = _money(d["annual_fee"], "annual_fee", did)
         terms = str(d["terms_url"]).strip()
-        if not terms.startswith("https://"):
-            raise post.GateError(f"{did}: terms_url must be the issuer's https:// terms page")
+        if not terms.startswith("https://") or post.link_problem(terms, hosts=None):
+            raise post.GateError(f"{did}: terms_url must be the issuer's https:// terms page ({post.link_problem(terms, hosts=None) or 'https only'})")
         lifetime_free = d.get("lifetime_free") is True
         if lifetime_free and (joining or annual):
             raise post.GateError(f"{did}: lifetime_free needs joining_fee and annual_fee of 0")

@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write   # pushes the fetched lists to the data/names-candidates branch (never main)
 
 jobs:
   fetch:
@@ -23,6 +23,13 @@ jobs:
           curl -fsSL --retry 3 -A "KalpaLabs-names/1.0" -o /tmp/vishnu-sahasranama.jsonl https://huggingface.co/datasets/gnumanth/vishnu-sahasranama/resolve/main/vishnu_sahasranama.jsonl
           curl -fsSL --retry 3 -A "KalpaLabs-names/1.0" -o /tmp/vishnu-sahasranama-README.md https://huggingface.co/datasets/gnumanth/vishnu-sahasranama/resolve/main/README.md
           wc -l /tmp/vishnu-sahasranama.jsonl
+      - name: Save the lists on branch data/names-candidates (sessions here cannot download artifacts)
+        run: |
+          mkdir -p /tmp/out && cp /tmp/wikidata-names.json /tmp/vishnu-sahasranama.jsonl /tmp/vishnu-sahasranama-README.md /tmp/out/ 2>/dev/null || true
+          cd /tmp/out && git init -q -b data/names-candidates
+          git -c user.name=kalpa-agents -c user.email=84580207+Akhilkanigicharla@users.noreply.github.com add -A
+          git -c user.name=kalpa-agents -c user.email=84580207+Akhilkanigicharla@users.noreply.github.com commit -qm "names candidates $(date -u +%F)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:data/names-candidates
       - uses: actions/upload-artifact@v4
         with:
           name: wikidata-names

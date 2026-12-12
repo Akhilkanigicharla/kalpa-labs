@@ -211,6 +211,9 @@ bool NewEntryBlocked(string &why)
    if(WeekendCutActive())     { why = "friday_cut_weekend";    return true; }
    if(DailyStats.IsDailyLimitHit()) { why = "daily_limit";     return true; }
    if(KillLevel() > 0)        { why = "kill_switch";           return true; }   // A480
+   if(inp_DemoOnly && (AccountInfoInteger(ACCOUNT_TRADE_MODE) != ACCOUNT_TRADE_MODE_DEMO ||
+                       StringFind(AccountInfoString(ACCOUNT_SERVER), "MetaQuotes-Demo") != 0))
+                              { why = "demo_only_lock";        return true; }   // A484: a dummy-account preset never trades a real or prop-firm account
    return false;
 }
 

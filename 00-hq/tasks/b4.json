@@ -494,5 +494,60 @@
   "playbook": "support-legal-compliance-checker",
   "updated": "2026-12-11T18:41:45Z",
   "output": "00-hq/knowledge/R-b4-faq-20261212.md"
+ },
+ {
+  "id": "R-b4-enhance-20261213",
+  "world": "b4",
+  "priority": "P2",
+  "owner": "Pixel",
+  "title": "Weekly: 3 customer-visible improvements for 04-extensions",
+  "details": "From the UX check and README, pick 3 improvements a real customer on a 390 px phone would notice (clearer copy, empty/loading/error states, fewer taps, Telugu/Hindi support). Each: what to change, where, and how to test it on a phone. No new colours or fonts (Kalpa design system).",
+  "read": [
+   "04-extensions/design/ux-check.md",
+   "04-extensions/README.md"
+  ],
+  "status": "todo",
+  "created": "2026-12-13T00:00:00Z",
+  "recurring": "enhance",
+  "updated": "2026-12-12T18:57:25Z",
+  "kind": "indic",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 2,
+   "complete": 3,
+   "rules": 2
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Mark file paths (`popup/main.ts`, `popup/views/empty-state.html`, `i18n/te.json`) and code-structure claims as UNVERIFIED (not in repo files).\n- Row 1 (Optimistic UI) already ✅: Save shows \"Saved N tabs\" instantly; \"Faster Save Feedback\" may be redundant.\n- Row 5 (Empty states) already ✅: \"Nothing saved yet.\" passes; proposed rewrite is a suggestion, not a verified gap.\n- i18n.e2e.mjs tests 6 languages — verify Telugu is missing before proposing `te.json`.\n- \"All changes based on existing code structure\" is unverified; mark UNVERIFIED."
+ },
+ {
+  "id": "R-b4-outreach-20261213",
+  "world": "b4",
+  "priority": "P1",
+  "owner": "Doot",
+  "title": "Outreach drafts for Tab Lifeboat (first-10-customers plan)",
+  "details": "Follow the first-10 plan for b4 in the go-to-market sheet. Write two helpful answers for public questions about losing Chrome tabs after a crash, each solving the problem fully first and mentioning Tab Lifeboat once with 'I made this'. Legal in India: no cold calls or SMS (TRAI), WhatsApp only to people who opted in, no scraping of Google Maps, Justdial or Instagram, disclose that Kalpa Labs made the product. Use no personal names or numbers; leave [name] placeholders. Under 80 words per message. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
+  "read": [
+   "00-hq/marketing/gtm/README.md",
+   "04-extensions/README.md"
+  ],
+  "status": "todo",
+  "created": "2026-12-13T00:00:00Z",
+  "recurring": "outreach",
+  "playbook": "sales-offer-lead-gen-strategist",
+  "updated": "2026-12-12T18:54:50Z",
+  "kind": "reasoning",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 3,
+   "complete": 2,
+   "rules": 5
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Add a clear invitation to join the “first‑10 early‑list” for Tab Lifeboat’s free 14‑day pilot.\n- Mention that spots are limited to the first 10 customers who sign up.\n- Keep the call‑to‑action simple (e.g., “Reply ‘JOIN’ to this thread” or “Click the link to claim your spot”) and avoid any price or purchase language.\n- Ensure the draft still says “Free core, Pro later” without specifying Pro pricing.\n- Keep the tone short, friendly, and in English (or optionally in Tenglish/Hinglish)."
  }
 ]

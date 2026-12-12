@@ -32,8 +32,16 @@ def run(q, tries=5):
     return None
 
 
-def main(out):
+def main(out, prev=None):
     rows, seen = [], set()
+    # Keep rows from earlier runs: WDQS often answers only some queries during an outage, so runs add up.
+    if prev:
+        try:
+            for r in json.load(open(prev, encoding="utf-8"))["rows"]:
+                if r["qid"] not in seen:
+                    seen.add(r["qid"]); rows.append(r)
+        except (OSError, ValueError, KeyError):
+            pass
     for qid, g in TYPES.items():
         b = run(Q % qid)
         if b is None:
@@ -53,4 +61,4 @@ def main(out):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None)

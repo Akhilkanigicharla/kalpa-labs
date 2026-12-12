@@ -16,7 +16,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: python 02-jobcard/apps/jyotish/tools/wikidata_names.py /tmp/wikidata-names.json
+      - name: Earlier rows (runs add up)
+        run: git fetch --depth=1 origin data/names-candidates && git show FETCH_HEAD:wikidata-names.json > /tmp/prev.json || echo '{"rows":[]}' > /tmp/prev.json
+      - run: python 02-jobcard/apps/jyotish/tools/wikidata_names.py /tmp/wikidata-names.json /tmp/prev.json
         continue-on-error: true
       - name: Vishnu Sahasranama names (Hugging Face gnumanth/vishnu-sahasranama, MIT per its card)
         run: |

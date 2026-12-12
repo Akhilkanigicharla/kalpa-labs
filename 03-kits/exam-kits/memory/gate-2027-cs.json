@@ -4,7 +4,8 @@
  "review": {
   "source": "71 notes written 5 Dec 2026, one for each line of the official GATE 2027 CS and General Aptitude syllabus. They are standard textbook results (definitions, formulas, running times); the counting, logic-gate, number-format and series formulas were also run as code checks. English only, because the exam is in English.",
   "open": "No subject teacher has read these notes yet.",
-  "second_review": "5 Dec 2026: a second reviewer with no context read all 71 notes and found no wrong statement; 3 notes were tightened because a rule was stated without its condition (mean value theorem, sizeof of an array parameter, SJF against SRTF)."
+  "second_review": "5 Dec 2026: a second reviewer with no context read all 71 notes and found no wrong statement; 3 notes were tightened because a rule was stated without its condition (mean value theorem, sizeof of an array parameter, SJF against SRTF).",
+  "check_thrice": "2026-12-12: checked three times (official-source checker, expert/news checker, Gemini with Google Search + Qwen); errors fixed, see research/factcheck/ERRORS-2026-12-12.md"
  },
  "notes": [
   {
@@ -24,7 +25,7 @@
   },
   {
    "topic": "Graphs: connectivity, matching, colouring",
-   "en": "Sum of degrees = 2 × edges, so the number of odd-degree vertices is even. A tree on n vertices has n − 1 edges. Connected planar graph: v − e + f = 2 and, for v ≥ 3, e ≤ 3v − 6. Bipartite means no odd cycle, and 2 colours are enough. The complete graph K_n has n(n − 1)/2 edges and needs n colours. A perfect matching needs an even number of vertices.",
+   "en": "Sum of degrees = 2 × edges, so the number of odd-degree vertices is even. A tree on n vertices has n − 1 edges. Connected planar graph: v − e + f = 2; if it is also simple and v ≥ 3, then e ≤ 3v − 6. Bipartite means no odd cycle, and 2 colours are enough. The complete graph K_n has n(n − 1)/2 edges and needs n colours. A perfect matching needs an even number of vertices.",
    "te": ""
   },
   {
@@ -69,7 +70,7 @@
   },
   {
    "topic": "Minimization: algebraic technique, Karnaugh map, tabular method",
-   "en": "Karnaugh map: neighbouring cells differ in one bit, so label rows and columns 00, 01, 11, 10. Group the 1s in rectangles of 1, 2, 4 or 8 cells, as large as possible; the edges wrap around. A group of 2^k cells removes k variables. Take essential prime implicants first: each covers a 1 that no other prime implicant covers. The tabular method does the same pairing in a table.",
+   "en": "Karnaugh map: neighbouring cells differ in one bit, so label rows and columns 00, 01, 11, 10. Group the 1s in rectangles whose size is a power of 2 (1, 2, 4, 8, 16 …), as large as possible; the edges wrap around. A group of 2^k cells removes k variables. Take essential prime implicants first: each covers a 1 that no other prime implicant covers. The tabular method does the same pairing in a table.",
    "te": ""
   },
   {
@@ -134,7 +135,7 @@
   },
   {
    "topic": "Recursion",
-   "en": "Every recursive function needs a base case and a step that moves towards it. Draw the recursion tree: count the calls for time and the depth for stack space. Tail recursion (the call is the last action) can be turned into a loop. Naive Fibonacci makes an exponential number of calls; with memoisation it makes about n. Towers of Hanoi with n discs needs 2^n − 1 moves.",
+   "en": "Every recursive function needs a base case and a step towards it. Draw the recursion tree: count the calls for time and the depth for stack space. Tail recursion (call is the last action) can become a loop. Naive Fibonacci makes an exponential number of calls; with memoisation each value is computed once: O(n) time, 2n − 1 calls top-down. Towers of Hanoi with n discs needs 2^n − 1 moves.",
    "te": ""
   },
   {
@@ -274,7 +275,7 @@
   },
   {
    "topic": "Integrity constraints, normal forms",
-   "en": "Find candidate keys with attribute closure. 2NF: no non-prime attribute depends on part of a candidate key. 3NF: for every X → A, X is a superkey or A is a prime attribute. BCNF: for every non-trivial X → A, X is a superkey. A lossless, dependency-preserving 3NF decomposition always exists; BCNF may lose dependencies. Splitting R into R1 and R2 is lossless if R1 ∩ R2 is a superkey of R1 or of R2.",
+   "en": "Find keys with attribute closure. 2NF: no non-prime attribute depends on part of a candidate key. 3NF: for every non-trivial X → A, X is a superkey or A is a prime attribute. BCNF: for every non-trivial X → A, X is a superkey. A lossless, dependency-preserving 3NF split always exists; BCNF may lose dependencies. Splitting R into R1 and R2 is lossless if R1 ∩ R2 is a superkey of R1 or of R2.",
    "te": ""
   },
   {
@@ -309,7 +310,7 @@
   },
   {
    "topic": "IPv4: fragmentation, CIDR notation, Network Address Translation",
-   "en": "The IPv4 header is 20 to 60 bytes. Fragment offset is counted in units of 8 bytes, so the data of every fragment except the last is a multiple of 8 bytes. CIDR /n: n network bits and 2^(32 − n) addresses, 2 of them not usable for hosts. With overlapping routes use the longest prefix match. NAT rewrites private addresses and ports to a public address.",
+   "en": "IPv4 header: 20 to 60 bytes. Fragment offset is counted in units of 8 bytes: every fragment but the last carries a multiple of 8 data bytes. CIDR /n: n network bits and 2^(32 − n) addresses; for n ≤ 30, 2 of them (network and broadcast) are not usable, so there are 2^(32 − n) − 2 hosts. With overlapping routes use the longest prefix match. NAT maps private addresses and ports to a public one.",
    "te": ""
   },
   {
@@ -349,7 +350,7 @@
   },
   {
    "topic": "Quantitative aptitude: mensuration and geometry, elementary statistics and probability",
-   "en": "Circle: area πr², circumference 2πr. Sphere: volume (4/3)πr³, surface 4πr². Cylinder: volume πr²h. Cone: volume ⅓πr²h. If every length is multiplied by k, area is multiplied by k² and volume by k³. Triangles with sides 3-4-5 and 5-12-13 are right-angled. Probability = favourable ÷ total; 'at least one' = 1 − P(none). Mean = sum ÷ count; median = the middle value after sorting.",
+   "en": "Circle: area πr², circumference 2πr. Sphere: volume (4/3)πr³, surface 4πr². Cylinder: volume πr²h. Cone: volume ⅓πr²h. Scale lengths by k: area × k², volume × k³. 3-4-5 and 5-12-13 triangles are right-angled. Probability = favourable ÷ total; 'at least one' = 1 − P(none). Mean = sum ÷ count; median = the middle value after sorting (for an even count, the mean of the two middle values).",
    "te": ""
   },
   {

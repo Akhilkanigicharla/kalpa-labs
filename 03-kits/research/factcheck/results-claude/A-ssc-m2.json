@@ -1,0 +1,455 @@
+[
+ {
+  "id": "ssc-cgl:mem40",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf",
+   "https://www.toppr.com/guides/quantitative-aptitude/profit-and-loss/dishonest-dealers-faulty-weights/"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem41",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem42",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem43",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem44",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem45",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem46",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem47",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem48",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf",
+   "https://byjusexamprep.com/ssc-exam/ssc-centres-triangle",
+   "https://jpsaha.github.io/MOTP/assets/pdf/INMOTC/INMOTC26MPgeoTriangle_Centers.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem49",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem50",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf",
+   "https://www.mathwords.com/c/circle_circle_tangents.htm",
+   "https://www.bhanzu.com/math/geometry/common-tangents"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem51",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem52",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem53",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem54",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf",
+   "https://mathworld.wolfram.com/RegularTetrahedron.html",
+   "https://www.mathwords.com/r/regular_tetrahedron.htm"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem55",
+  "verdict": "WRONG",
+  "problem": "Quadrant signs stated as 'only sin in II, only tan in III, only cos in IV'. That is the ASTC memory aid, but as a fact it is false: cosec is also positive in II, cot in III and sec in IV. A question asking the sign of cosec/cot/sec in those quadrants would be answered wrongly. Rest of the claim (ratios, standard values, 1 rad = 57.3 deg) verified.",
+  "fix_en": "sin = opposite/hypotenuse, cos = adjacent/hypotenuse, tan = opposite/adjacent. sin of 0°, 30°, 45°, 60°, 90° = 0, 1/2, 1/√2, √3/2, 1; cos is the same list backwards; tan = 0, 1/√3, 1, √3, not defined. π radians = 180°, so 1 radian is about 57.3°. Signs by quadrant (ASTC): all positive in I; in II only sin and cosec are positive; in III only tan and cot; in IV only cos and sec.",
+  "fix_te": "sin = ఎదుటి భుజం/కర్ణం, cos = ఆసన్న భుజం/కర్ణం, tan = ఎదుటి భుజం/ఆసన్న భుజం. 0°, 30°, 45°, 60°, 90° లకు sin = 0, 1/2, 1/√2, √3/2, 1; cos కు ఇదే వరుస వెనక నుంచి; tan = 0, 1/√3, 1, √3, నిర్వచించలేదు. π రేడియన్లు = 180°; కాబట్టి 1 రేడియన్ సుమారు 57.3°. పాదాల వారీ గుర్తులు (ASTC): I లో అన్నీ ధనాత్మకం; II లో sin, cosec మాత్రమే; III లో tan, cot మాత్రమే; IV లో cos, sec మాత్రమే ధనాత్మకం.",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf",
+   "https://www.intmath.com/trigonometric-functions/5-signs-of-trigonometric-functions.php",
+   "https://www.vedantu.com/maths/sign-of-trigonometric-functions"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem56",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem57",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem58",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem59",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf",
+   "https://writing.wisc.edu/handbook/grammarpunct/subjectverb",
+   "https://getitwriteonline.com/agreement-neither-either-each/"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem60",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem61",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem62",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem63",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem64",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem65",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem66",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem67",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem68",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem69",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem70",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf",
+   "https://sathee.iitk.ac.in/notes-class-10/maths/statistics",
+   "https://www.cuemath.com/learn/relationship-between-mean-median-mode"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem71",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem72",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem73",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem74",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem75",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem76",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem77",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem78",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem79",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ }
+]

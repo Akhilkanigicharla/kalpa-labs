@@ -1,0 +1,450 @@
+[
+ {
+  "id": "gate-2027-cs:mem36",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Powerset_construction",
+   "https://en.wikipedia.org/wiki/DFA_minimization",
+   "https://en.wikipedia.org/wiki/Regular_language"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem37",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Chomsky_normal_form",
+   "https://en.wikipedia.org/wiki/CYK_algorithm",
+   "https://en.wikipedia.org/wiki/Deterministic_pushdown_automaton",
+   "computation: python3 counter-example script (checker B) (CNF steps = (n-1)+n = 2n-1 for n=1..5)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem38",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pumping_lemma_for_regular_languages",
+   "https://en.wikipedia.org/wiki/Context-free_language",
+   "https://en.wikipedia.org/wiki/Deterministic_context-free_language"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem39",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Recursive_language",
+   "https://en.wikipedia.org/wiki/Recursively_enumerable_language",
+   "https://en.wikipedia.org/wiki/Halting_problem",
+   "https://en.wikipedia.org/wiki/Rice%27s_theorem"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem40",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/LALR_parser",
+   "https://en.wikipedia.org/wiki/SLR_parser",
+   "https://en.wikipedia.org/wiki/L-attributed_grammar",
+   "https://en.wikipedia.org/wiki/S-attributed_grammar"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem41",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Call_stack",
+   "https://en.wikipedia.org/wiki/Evaluation_strategy"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem42",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Three-address_code",
+   "https://en.wikipedia.org/wiki/Static_single-assignment_form"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem43",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Basic_block",
+   "https://en.wikipedia.org/wiki/Strength_reduction"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem44",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Live-variable_analysis",
+   "https://en.wikipedia.org/wiki/Available_expression",
+   "https://en.wikipedia.org/wiki/Constant_folding"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem45",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Fork_(system_call)",
+   "computation: python3 counter-example script (checker B) (n forks in a row -> 2,4,8,16 processes in total incl. parent; 2^n - 1 are children)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem46",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Semaphore_(programming)",
+   "https://en.wikipedia.org/wiki/Critical_section"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "gate-2027-cs:mem47",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Banker%27s_algorithm",
+   "https://en.wikipedia.org/wiki/Deadlock_(computer_science)",
+   "computation: python3 counter-example script (checker B) (brute force for (n,k)=(3,2),(3,3),(4,3),(5,4): minimum deadlock-free units = n(k-1)+1)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem48",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Shortest_job_next",
+   "https://en.wikipedia.org/wiki/Shortest_remaining_time",
+   "https://en.wikipedia.org/wiki/Elevator_algorithm"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem49",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/B%C3%A9l%C3%A1dy%27s_anomaly",
+   "https://en.wikipedia.org/wiki/Translation_lookaside_buffer",
+   "computation: python3 counter-example script (checker B) (FIFO 9 vs 10 faults with 3 vs 4 frames on 1,2,3,4,1,2,5,1,2,3,4,5; no LRU anomaly in 20000 random strings)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem50",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Inode_pointer_structure",
+   "https://en.wikipedia.org/wiki/File_Allocation_Table"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem51",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Weak_entity",
+   "https://en.wikipedia.org/wiki/Entity%E2%80%93relationship_model"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem52",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Relational_algebra",
+   "https://en.wikipedia.org/wiki/Codd%27s_theorem"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem53",
+  "verdict": "WRONG",
+  "problem": "The 3NF definition omits 'non-trivial'. As written ('for every X → A, X is a superkey or A is prime') every relation with a non-prime attribute B fails 3NF, because the trivial FD B → B has B not a superkey and B not prime. Standard definition: for every NON-TRIVIAL X → A, X is a superkey or A is prime. The rest of the note (2NF, BCNF, 3NF synthesis, lossless test) is correct.",
+  "fix_en": "Find candidate keys with attribute closure. 2NF: no non-prime attribute depends on part of a candidate key. 3NF: for every non-trivial X → A, X is a superkey or A is a prime attribute. BCNF: for every non-trivial X → A, X is a superkey. A lossless, dependency-preserving 3NF decomposition always exists; BCNF may lose dependencies. Splitting R into R1 and R2 is lossless if R1 ∩ R2 is a superkey of R1 or of R2.",
+  "fix_te": "",
+  "sources": [
+   "https://www.geeksforgeeks.org/dbms/third-normal-form-3nf/",
+   "https://portoswego.com/images/pdf/database_normalization.pdf",
+   "https://en.wikipedia.org/wiki/Third_normal_form"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem54",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Database_index",
+   "https://en.wikipedia.org/wiki/B-tree",
+   "https://en.wikipedia.org/wiki/B%2B_tree"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "gate-2027-cs:mem55",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Serializability",
+   "https://en.wikipedia.org/wiki/Two-phase_locking",
+   "https://en.wikipedia.org/wiki/ACID"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem56",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/OSI_model",
+   "https://en.wikipedia.org/wiki/Internet_protocol_suite"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem57",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Store_and_forward",
+   "https://en.wikipedia.org/wiki/Transmission_delay",
+   "https://en.wikipedia.org/wiki/Propagation_delay"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem58",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Cyclic_redundancy_check",
+   "https://en.wikipedia.org/wiki/Hamming_distance",
+   "https://en.wikipedia.org/wiki/ALOHAnet",
+   "https://en.wikipedia.org/wiki/Ethernet_frame",
+   "computation: python3 counter-example script (checker B) (1/(2e)=0.184, 1/e=0.368)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem59",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Distance-vector_routing_protocol",
+   "https://en.wikipedia.org/wiki/Link-state_routing_protocol",
+   "https://en.wikipedia.org/wiki/Split_horizon_route_advertisement"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem60",
+  "verdict": "WRONG",
+  "problem": "Off-by-one style over-generalisation: '2^(32 − n) addresses, 2 of them not usable for hosts' fails for /31 (RFC 3021 allows both addresses on point-to-point links, so 0 lost) and /32 (1 address: 2^0 − 2 = −1). It holds only for n ≤ 30, which is the case GATE asks about. Header size, 8-byte fragment offset, longest prefix match and NAT are correct.",
+  "fix_en": "The IPv4 header is 20 to 60 bytes. Fragment offset is counted in units of 8 bytes, so the data of every fragment except the last is a multiple of 8 bytes. CIDR /n: n network bits and 2^(32 − n) addresses; for n ≤ 30, 2 of them (network and broadcast) are not usable for hosts, so there are 2^(32 − n) − 2 hosts. With overlapping routes use the longest prefix match. NAT rewrites private addresses and ports to a public address.",
+  "fix_te": "",
+  "sources": [
+   "https://www.rfc-editor.org/rfc/rfc791",
+   "https://www.rfc-editor.org/rfc/rfc3021",
+   "https://www.rfc-editor.org/rfc/rfc4632",
+   "computation: python3 counter-example script (checker B) (/30:4-2=2, /31:2-2=0, /32:1-2=-1)"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "gate-2027-cs:mem61",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://www.rfc-editor.org/rfc/rfc5681",
+   "https://en.wikipedia.org/wiki/Berkeley_sockets",
+   "computation: python3 counter-example script (checker B) (cwnd trace 1,2,4,8,16,17,18,19 with ssthresh 16)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem62",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://www.rfc-editor.org/rfc/rfc1035",
+   "https://www.rfc-editor.org/rfc/rfc9112",
+   "https://www.rfc-editor.org/rfc/rfc9110",
+   "https://www.rfc-editor.org/rfc/rfc3596"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem63",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/English_grammar",
+   "https://en.wikipedia.org/wiki/Grammatical_number"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "gate-2027-cs:mem64",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://www.etymonline.com/word/bene-",
+   "https://www.etymonline.com/word/mal-"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "gate-2027-cs:mem65",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Reading_comprehension"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "gate-2027-cs:mem66",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Percentage",
+   "https://en.wikipedia.org/wiki/Pie_chart"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem67",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Logarithm",
+   "https://en.wikipedia.org/wiki/Geometric_series",
+   "https://en.wikipedia.org/wiki/Arithmetic_progression",
+   "computation: python3 counter-example script (checker B) (GP a=3,r=2,n=5 sum 93 matches formula)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem68",
+  "verdict": "WRONG",
+  "problem": "Incomplete median rule: 'median = the middle value after sorting' only works for an odd count. For an even count there is no single middle value; the median is the mean of the two middle values (e.g. 1,2,3,10 has median 2.5). All mensuration, scaling, right-triangle and probability facts are correct.",
+  "fix_en": "Circle: area πr², circumference 2πr. Sphere: volume (4/3)πr³, surface 4πr². Cylinder: volume πr²h. Cone: volume ⅓πr²h. If every length is multiplied by k, area is multiplied by k² and volume by k³. Triangles with sides 3-4-5 and 5-12-13 are right-angled. Probability = favourable ÷ total; 'at least one' = 1 − P(none). Mean = sum ÷ count; median = the middle value after sorting (for an even count, the mean of the two middle values).",
+  "fix_te": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Median"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem69",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Deductive_reasoning",
+   "https://en.wikipedia.org/wiki/Inductive_reasoning",
+   "https://en.wikipedia.org/wiki/Syllogism"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "gate-2027-cs:mem70",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Reflection_(mathematics)",
+   "https://en.wikipedia.org/wiki/Rotation_(mathematics)",
+   "https://en.wikipedia.org/wiki/Cube#Nets",
+   "computation: python3 counter-example script (checker B) (reflect-x then reflect-y of (3,1) = (-3,-1) = 180° rotation; 2 folds = 4 layers)"
+  ],
+  "confidence": "medium"
+ }
+]

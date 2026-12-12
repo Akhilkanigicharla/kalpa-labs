@@ -15,648 +15,17 @@ TZNAME:IST
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261110@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261110T073000
-DTEND;TZID=Asia/Kolkata:20261110T083000
-SUMMARY:TGPSC Group 3 · Day 1: Current affairs: Telangana (regional) + Cur
- rent affairs: national
-DESCRIPTION:New today:\n• Current affairs: Telangana (regional) (కర
- ెంట్ అఫైర్స్: తెలంగాణ (ప్రాం
- తీయ))\n• Current affairs: national (కరెంట్ అఫై
- ర్స్: జాతీయ)\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261111@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261111T073000
-DTEND;TZID=Asia/Kolkata:20261111T083000
-SUMMARY:TGPSC Group 3 · Day 2: Current affairs: international + Internatio
- nal relations and events · revise 2
-DESCRIPTION:New today:\n• Current affairs: international (కరెంట
- ్ అఫైర్స్: అంతర్జాతీయ)\n• Internatio
- nal relations and events (అంతర్జాతీయ సంబంధ
- ాలు\, సంఘటనలు)\nRevise today:\n• Current affairs: Te
- langana (regional)\n• Current affairs: national\nMark them in your Kalpa
-  tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261112@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261112T073000
-DTEND;TZID=Asia/Kolkata:20261112T083000
-SUMMARY:TGPSC Group 3 · Day 3: General science in everyday life + India's 
- achievements in science and technology · revise 2
-DESCRIPTION:New today:\n• General science in everyday life (నిత్
- యజీవితంలో జనరల్ సైన్స్)\n• India
- 's achievements in science and technology (శాస్త్ర సాం
- కేతిక రంగాల్లో భారతదేశ విజ
- యాలు)\nRevise today:\n• Current affairs: international\n• Inte
- rnational relations and events\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261113@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261113T073000
-DTEND;TZID=Asia/Kolkata:20261113T083000
-SUMMARY:TGPSC Group 3 · Day 4: Environmental issues + Disaster management:
-  prevention and mitigation · revise 4
-DESCRIPTION:New today:\n• Environmental issues (పర్యావరణ 
- సమస్యలు)\n• Disaster management: prevention and mitigation
-  (విపత్తు నిర్వహణ: నివారణ\, ఉప
- శమన చర్యలు)\nRevise today:\n• Current affairs: Telanga
- na (regional)\n• Current affairs: national\n• General science in every
- day life\n• India's achievements in science and technology\nMark them in
-  your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261114@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261114T073000
-DTEND;TZID=Asia/Kolkata:20261114T083000
-SUMMARY:TGPSC Group 3 · Day 5: World geography + Indian geography · revis
- e 4
-DESCRIPTION:New today:\n• World geography (ప్రపంచ భౌగ
- ోళిక శాస్త్రం)\n• Indian geography (భారత
- దేశ భౌగోళిక శాస్త్రం)\nRevise today:\n
- • Current affairs: international\n• International relations and events
- \n• Environmental issues\n• Disaster management: prevention and mitiga
- tion\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261115@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261115T073000
-DTEND;TZID=Asia/Kolkata:20261115T083000
-SUMMARY:TGPSC Group 3 · Day 6: Telangana geography + History and cultural 
- heritage of India · revise 4
-DESCRIPTION:New today:\n• Telangana geography (తెలంగాణ భ
- ౌగోళిక శాస్త్రం)\n• History and cultural her
- itage of India (భారతదేశ చరిత్ర\, సాంస్
- కృతిక వారసత్వం)\nRevise today:\n• General scie
- nce in everyday life\n• India's achievements in science and technology\n
- • World geography\n• Indian geography\nMark them in your Kalpa tracker
- .
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261116@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261116T073000
-DTEND;TZID=Asia/Kolkata:20261116T083000
-SUMMARY:TGPSC Group 3 · Day 7: Society\, culture\, heritage\, arts and lit
- erature of Telangana + Policies of Telangana State · revise 4
-DESCRIPTION:New today:\n• Society\, culture\, heritage\, arts and literat
- ure of Telangana (తెలంగాణ సమాజం\, సంస్క
- ృతి\, వారసత్వం\, కళలు\, సాహిత్
- యం)\n• Policies of Telangana State (తెలంగాణ రాష
- ్ట్ర విధానాలు)\nRevise today:\n• Environmental i
- ssues\n• Disaster management: prevention and mitigation\n• Telangana g
- eography\n• History and cultural heritage of India\nMark them in your Ka
- lpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261117@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261117T073000
-DTEND;TZID=Asia/Kolkata:20261117T083000
-SUMMARY:TGPSC Group 3 · Day 8: Social exclusion\, rights issues and inclus
- ive policies + Logical reasoning · revise 6
-DESCRIPTION:New today:\n• Social exclusion\, rights issues and inclusive 
- policies (సామాజిక వెలి\, హక్కుల సమ
- స్యలు\, సమ్మిళిత విధానాలు)\n• 
- Logical reasoning (తార్కిక వివేచన)\nRevise today
- :\n• Current affairs: Telangana (regional)\n• Current affairs: nationa
- l\n• World geography\n• Indian geography\n• Society\, culture\, heri
- tage\, arts and literature of Telangana\n• Policies of Telangana State\n
- Mark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261118@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261118T073000
-DTEND;TZID=Asia/Kolkata:20261118T083000
-SUMMARY:TGPSC Group 3 · Day 9: Analytical ability and data interpretation 
- + Basic English (10th class standard) · revise 6
-DESCRIPTION:New today:\n• Analytical ability and data interpretation (వ
- ిశ్లేషణ సామర్థ్యం\, దత్తాంశ 
- విశ్లేషణ)\n• Basic English (10th class standard) (ప్
- రాథమిక ఇంగ్లీష్ (పదో తరగతి స
- ్థాయి))\nRevise today:\n• Current affairs: international\n• 
- International relations and events\n• Telangana geography\n• History a
- nd cultural heritage of India\n• Social exclusion\, rights issues and in
- clusive policies\n• Logical reasoning\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261119@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261119T073000
-DTEND;TZID=Asia/Kolkata:20261119T083000
-SUMMARY:TGPSC Group 3 · Day 10: Indus Valley Civilisation and the Vedic pe
- riod + Jainism and Buddhism\; Mauryas and Guptas · revise 6
-DESCRIPTION:New today:\n• Indus Valley Civilisation and the Vedic period 
- (సింధు నాగరికత\, వేద కాలం)\n• Jain
- ism and Buddhism\; Mauryas and Guptas (జైన\, బౌద్ధ మత
- ాలు\; మౌర్యులు\, గుప్తులు)\nRevise t
- oday:\n• General science in everyday life\n• India's achievements in s
- cience and technology\n• Society\, culture\, heritage\, arts and literat
- ure of Telangana\n• Policies of Telangana State\n• Analytical ability 
- and data interpretation\n• Basic English (10th class standard)\nMark the
- m in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261120@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261120T073000
-DTEND;TZID=Asia/Kolkata:20261120T083000
-SUMMARY:TGPSC Group 3 · Day 11: Medieval India: Delhi Sultanate\, Mughals\
- , Bhakti and Sufi movements + British rule and socio-religious reform move
- ments · revise 6
-DESCRIPTION:New today:\n• Medieval India: Delhi Sultanate\, Mughals\, Bha
- kti and Sufi movements (మధ్యయుగ భారతం: ఢిల
- ్లీ సుల్తానులు\, మొఘలులు\, భక
- ్తి\, సూఫీ ఉద్యమాలు)\n• British rule and s
- ocio-religious reform movements (బ్రిటిష్ పాలన\, 
- సామాజిక-మత సంస్కరణ ఉద్యమాల
- ు)\nRevise today:\n• Environmental issues\n• Disaster management: pr
- evention and mitigation\n• Social exclusion\, rights issues and inclusiv
- e policies\n• Logical reasoning\n• Indus Valley Civilisation and the V
- edic period\n• Jainism and Buddhism\; Mauryas and Guptas\nMark them in y
- our Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261121@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261121T073000
-DTEND;TZID=Asia/Kolkata:20261121T083000
-SUMMARY:TGPSC Group 3 · Day 12: Indian national movement (1885–1947) + S
- atavahanas\, Ikshvakus and Vishnukundins in Telangana · revise 6
-DESCRIPTION:New today:\n• Indian national movement (1885–1947) (భా
- రత జాతీయోద్యమం (1885–1947))\n• Satavahanas\,
-  Ikshvakus and Vishnukundins in Telangana (తెలంగాణలో శ
- ాతవాహనులు\, ఇక్ష్వాకులు\, వి
- ష్ణుకుండినులు)\nRevise today:\n• World geograp
- hy\n• Indian geography\n• Analytical ability and data interpretation\n
- • Basic English (10th class standard)\n• Medieval India: Delhi Sultana
- te\, Mughals\, Bhakti and Sufi movements\n• British rule and socio-relig
- ious reform movements\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261122@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261122T073000
-DTEND;TZID=Asia/Kolkata:20261122T083000
-SUMMARY:TGPSC Group 3 · Day 13: Kakatiyas: polity\, society\, economy and 
- culture + Qutb Shahis: society\, culture and architecture · revise 6
-DESCRIPTION:New today:\n• Kakatiyas: polity\, society\, economy and cultu
- re (కాకతీయులు: పాలన\, సమాజం\, ఆర
- ్థిక వ్యవస్థ\, సంస్కృతి)\n• Qutb S
- hahis: society\, culture and architecture (కుతుబ్ షాహీ
- లు: సమాజం\, సంస్కృతి\, వాస్తుక
- ళ)\nRevise today:\n• Telangana geography\n• History and cultural her
- itage of India\n• Indus Valley Civilisation and the Vedic period\n• Ja
- inism and Buddhism\; Mauryas and Guptas\n• Indian national movement (188
- 5–1947)\n• Satavahanas\, Ikshvakus and Vishnukundins in Telangana\nMar
- k them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261123@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261123T073000
-DTEND;TZID=Asia/Kolkata:20261123T083000
-SUMMARY:TGPSC Group 3 · Day 14: Asaf Jahi dynasty (Nizams): administration
-  and reforms + Socio-cultural awakening: Adi Hindu\, library and Andhra Ma
- hasabha movements · revise 6
-DESCRIPTION:New today:\n• Asaf Jahi dynasty (Nizams): administration and 
- reforms (అసఫ్ జాహీలు (నిజాంలు): పా
- లన\, సంస్కరణలు)\n• Socio-cultural awakening: Adi H
- indu\, library and Andhra Mahasabha movements (సామాజిక-స
- ాంస్కృతిక చైతన్యం: ఆది హింద
- ూ\, గ్రంథాలయ\, ఆంధ్ర మహాసభ ఉద్
- యమాలు)\nRevise today:\n• Society\, culture\, heritage\, arts a
- nd literature of Telangana\n• Policies of Telangana State\n• Medieval 
- India: Delhi Sultanate\, Mughals\, Bhakti and Sufi movements\n• British 
- rule and socio-religious reform movements\n• Kakatiyas: polity\, society
- \, economy and culture\n• Qutb Shahis: society\, culture and architectur
- e\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261124@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261124T073000
-DTEND;TZID=Asia/Kolkata:20261124T083000
-SUMMARY:TGPSC Group 3 · Day 15: Tribal and peasant revolts\; Telangana arm
- ed struggle (1946–51) + Police action (1948) and the end of Nizam rule 
- · revise 6
-DESCRIPTION:New today:\n• Tribal and peasant revolts\; Telangana armed st
- ruggle (1946–51) (గిరిజన\, రైతాంగ తిరు
- గుబాట్లు\; తెలంగాణ సాయుధ పోర
- ాటం (1946–51))\n• Police action (1948) and the end of Nizam rule
-  (పోలీస్ చర్య (1948)\, నిజాం పాలన 
- అంతం)\nRevise today:\n• Social exclusion\, rights issues and inc
- lusive policies\n• Logical reasoning\n• Indian national movement (1885
- –1947)\n• Satavahanas\, Ikshvakus and Vishnukundins in Telangana\n• 
- Asaf Jahi dynasty (Nizams): administration and reforms\n• Socio-cultural
-  awakening: Adi Hindu\, library and Andhra Mahasabha movements\nMark them 
- in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261125@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261125T073000
-DTEND;TZID=Asia/Kolkata:20261125T083000
-SUMMARY:TGPSC Group 3 · Day 16: Evolution of the Constitution\; Preamble a
- nd salient features + Fundamental Rights\, Directive Principles and Fundam
- ental Duties · revise 6
-DESCRIPTION:New today:\n• Evolution of the Constitution\; Preamble and sa
- lient features (రాజ్యాంగ పరిణామం\; ప్ర
- వేశిక\, ముఖ్య లక్షణాలు)\n• Fundament
- al Rights\, Directive Principles and Fundamental Duties (ప్రాథ
- మిక హక్కులు\, ఆదేశిక సూత్రాల
- ు\, ప్రాథమిక విధులు)\nRevise today:\n• Ana
- lytical ability and data interpretation\n• Basic English (10th class sta
- ndard)\n• Kakatiyas: polity\, society\, economy and culture\n• Qutb Sh
- ahis: society\, culture and architecture\n• Tribal and peasant revolts\;
-  Telangana armed struggle (1946–51)\n• Police action (1948) and the en
- d of Nizam rule\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261126@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261126T073000
-DTEND;TZID=Asia/Kolkata:20261126T083000
-SUMMARY:TGPSC Group 3 · Day 17: Union and State executive and legislature 
- + Centre–State relations and federalism · revise 6
-DESCRIPTION:New today:\n• Union and State executive and legislature (క
- ేంద్ర\, రాష్ట్ర కార్యనిర్వా
- హక వర్గం\, శాసన వ్యవస్థ)\n• Centre
- –State relations and federalism (కేంద్ర-రాష్ట్
- ర సంబంధాలు\, సమాఖ్య వ్యవస్థ)\n
- Revise today:\n• Indus Valley Civilisation and the Vedic period\n• Jai
- nism and Buddhism\; Mauryas and Guptas\n• Asaf Jahi dynasty (Nizams): ad
- ministration and reforms\n• Socio-cultural awakening: Adi Hindu\, librar
- y and Andhra Mahasabha movements\n• Evolution of the Constitution\; Prea
- mble and salient features\n• Fundamental Rights\, Directive Principles a
- nd Fundamental Duties\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261127@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261127T073000
-DTEND;TZID=Asia/Kolkata:20261127T083000
-SUMMARY:TGPSC Group 3 · Day 18: Judiciary: Supreme Court\, High Courts and
-  judicial review + 73rd and 74th Amendments: Panchayati Raj and urban loca
- l bodies · revise 6
-DESCRIPTION:New today:\n• Judiciary: Supreme Court\, High Courts and judi
- cial review (న్యాయ వ్యవస్థ: సుప్రీం
- కోర్టు\, హైకోర్టులు\, న్యాయ స
- మీక్ష)\n• 73rd and 74th Amendments: Panchayati Raj and urban l
- ocal bodies (73\, 74వ సవరణలు: పంచాయతీరాజ
- ్\, పట్టణ స్థానిక సంస్థలు)\nRevise
-  today:\n• Medieval India: Delhi Sultanate\, Mughals\, Bhakti and Sufi m
- ovements\n• British rule and socio-religious reform movements\n• Triba
- l and peasant revolts\; Telangana armed struggle (1946–51)\n• Police a
- ction (1948) and the end of Nizam rule\n• Union and State executive and 
- legislature\n• Centre–State relations and federalism\nMark them in you
- r Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261128@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261128T073000
-DTEND;TZID=Asia/Kolkata:20261128T083000
-SUMMARY:TGPSC Group 3 · Day 19: Electoral system\, Election Commission and
-  anti-defection law + Constitutional and statutory bodies (CAG\, UPSC\, Fi
- nance Commission\, NHRC) · revise 6
-DESCRIPTION:New today:\n• Electoral system\, Election Commission and anti
- -defection law (ఎన్నికల వ్యవస్థ\, ఎన్న
- ికల సంఘం\, పార్టీ ఫిరాయింపుల
-  నిరోధక చట్టం)\n• Constitutional and statutory bod
- ies (CAG\, UPSC\, Finance Commission\, NHRC) (రాజ్యాంగ\, 
- చట్టబద్ధ సంస్థలు (కాగ్\, యూప
- ీఎస్సీ\, ఆర్థిక సంఘం\, ఎన్‌హె
- చ్‌ఆర్‌సీ))\nRevise today:\n• Indian national movement
-  (1885–1947)\n• Satavahanas\, Ikshvakus and Vishnukundins in Telangana
- \n• Evolution of the Constitution\; Preamble and salient features\n• F
- undamental Rights\, Directive Principles and Fundamental Duties\n• Judic
- iary: Supreme Court\, High Courts and judicial review\n• 73rd and 74th A
- mendments: Panchayati Raj and urban local bodies\nMark them in your Kalpa 
- tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261129@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261129T073000
-DTEND;TZID=Asia/Kolkata:20261129T083000
-SUMMARY:TGPSC Group 3 · Day 20: Special provisions for SC\, ST\, BC\, wome
- n and minorities + Amendment procedure and important amendments · revise 
- 6
-DESCRIPTION:New today:\n• Special provisions for SC\, ST\, BC\, women and
-  minorities (ఎస్సీ\, ఎస్టీ\, బీసీ\, మహి
- ళలు\, మైనారిటీలకు ప్రత్యేక న
- ిబంధనలు)\n• Amendment procedure and important amendments (
- రాజ్యాంగ సవరణ విధానం\, ముఖ్య
-  సవరణలు)\nRevise today:\n• Kakatiyas: polity\, society\, eco
- nomy and culture\n• Qutb Shahis: society\, culture and architecture\n•
-  Union and State executive and legislature\n• Centre–State relations a
- nd federalism\n• Electoral system\, Election Commission and anti-defecti
- on law\n• Constitutional and statutory bodies (CAG\, UPSC\, Finance Comm
- ission\, NHRC)\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261130@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261130T073000
-DTEND;TZID=Asia/Kolkata:20261130T083000
-SUMMARY:TGPSC Group 3 · Day 21: Welfare mechanisms and judicial activism +
-  Indian social structure: caste\, family\, marriage\, kinship\, religion\,
-  tribe · revise 6
-DESCRIPTION:New today:\n• Welfare mechanisms and judicial activism (స
- ంక్షేమ యంత్రాంగం\, న్యాయ క్ర
- ియాశీలత)\n• Indian social structure: caste\, family\, marr
- iage\, kinship\, religion\, tribe (భారత సామాజిక న
- ిర్మాణం: కులం\, కుటుంబం\, వివా
- హం\, బంధుత్వం\, మతం\, తెగ)\nRevise today:\
- n• Asaf Jahi dynasty (Nizams): administration and reforms\n• Socio-cul
- tural awakening: Adi Hindu\, library and Andhra Mahasabha movements\n• J
- udiciary: Supreme Court\, High Courts and judicial review\n• 73rd and 74
- th Amendments: Panchayati Raj and urban local bodies\n• Special provisio
- ns for SC\, ST\, BC\, women and minorities\n• Amendment procedure and im
- portant amendments\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261201@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261201T073000
-DTEND;TZID=Asia/Kolkata:20261201T083000
-SUMMARY:TGPSC Group 3 · Day 22: Features of Telangana society + Social iss
- ues: inequality\, casteism\, communalism\, regionalism · revise 8
-DESCRIPTION:New today:\n• Features of Telangana society (తెలంగ
- ాణ సమాజ లక్షణాలు)\n• Social issues: inequali
- ty\, casteism\, communalism\, regionalism (సామాజిక సమస
- ్యలు: అసమానత\, కులతత్వం\, మతతత
- ్వం\, ప్రాంతీయవాదం)\nRevise today:\n• Curr
- ent affairs: Telangana (regional)\n• Current affairs: national\n• Trib
- al and peasant revolts\; Telangana armed struggle (1946–51)\n• Police 
- action (1948) and the end of Nizam rule\n• Electoral system\, Election C
- ommission and anti-defection law\n• Constitutional and statutory bodies 
- (CAG\, UPSC\, Finance Commission\, NHRC)\n• Welfare mechanisms and judic
- ial activism\n• Indian social structure: caste\, family\, marriage\, kin
- ship\, religion\, tribe\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261202@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261202T073000
-DTEND;TZID=Asia/Kolkata:20261202T083000
-SUMMARY:TGPSC Group 3 · Day 23: Violence against women\, child labour and 
- human trafficking + Disability and the aged · revise 8
-DESCRIPTION:New today:\n• Violence against women\, child labour and human
-  trafficking (మహిళలపై హింస\, బాల కార్
- మికులు\, మానవ అక్రమ రవాణా)\n• Di
- sability and the aged (వైకల్యం\, వృద్ధులు)\n
- Revise today:\n• Current affairs: international\n• International relat
- ions and events\n• Evolution of the Constitution\; Preamble and salient 
- features\n• Fundamental Rights\, Directive Principles and Fundamental Du
- ties\n• Special provisions for SC\, ST\, BC\, women and minorities\n• 
- Amendment procedure and important amendments\n• Features of Telangana so
- ciety\n• Social issues: inequality\, casteism\, communalism\, regionalis
- m\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261203@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261203T073000
-DTEND;TZID=Asia/Kolkata:20261203T083000
-SUMMARY:TGPSC Group 3 · Day 24: Social movements: peasant\, tribal\, Dalit
- \, backward class\, women\, environment + Social policies and welfare sche
- mes of India and Telangana · revise 8
-DESCRIPTION:New today:\n• Social movements: peasant\, tribal\, Dalit\, ba
- ckward class\, women\, environment (సామాజిక ఉద్యమ
- ాలు: రైతు\, గిరిజన\, దళిత\, బీసీ
- \, మహిళా\, పర్యావరణ)\n• Social policies and we
- lfare schemes of India and Telangana (భారత\, తెలంగాణ
-  సామాజిక విధానాలు\, సంక్షేమ 
- పథకాలు)\nRevise today:\n• General science in everyday life\n
- • India's achievements in science and technology\n• Union and State ex
- ecutive and legislature\n• Centre–State relations and federalism\n• 
- Welfare mechanisms and judicial activism\n• Indian social structure: cas
- te\, family\, marriage\, kinship\, religion\, tribe\n• Violence against 
- women\, child labour and human trafficking\n• Disability and the aged\nM
- ark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261204@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261204T073000
-DTEND;TZID=Asia/Kolkata:20261204T083000
-SUMMARY:TGPSC Group 3 · Day 25: Growth and development: concepts and natio
- nal income (GDP) + Population trends and the Human Development Index · re
- vise 8
-DESCRIPTION:New today:\n• Growth and development: concepts and national i
- ncome (GDP) (వృద్ధి\, అభివృద్ధి: భావ
- నలు\, జాతీయ ఆదాయం (జీడీపీ))\n• Pop
- ulation trends and the Human Development Index (జనాభా ధోర
- ణులు\, మానవాభివృద్ధి సూచిక)\nR
- evise today:\n• Environmental issues\n• Disaster management: preventio
- n and mitigation\n• Judiciary: Supreme Court\, High Courts and judicial 
- review\n• 73rd and 74th Amendments: Panchayati Raj and urban local bodie
- s\n• Features of Telangana society\n• Social issues: inequality\, cast
- eism\, communalism\, regionalism\n• Social movements: peasant\, tribal\,
-  Dalit\, backward class\, women\, environment\n• Social policies and wel
- fare schemes of India and Telangana\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261205@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261205T073000
-DTEND;TZID=Asia/Kolkata:20261205T083000
-SUMMARY:TGPSC Group 3 · Day 26: Poverty and unemployment + Economic planni
- ng: Five-Year Plans and NITI Aayog · revise 8
-DESCRIPTION:New today:\n• Poverty and unemployment (పేదరికం
- \, నిరుద్యోగం)\n• Economic planning: Five-Year Plans
-  and NITI Aayog (ఆర్థిక ప్రణాళిక: పంచవ
- ర్ష ప్రణాళికలు\, నీతి ఆయోగ్)\n
- Revise today:\n• World geography\n• Indian geography\n• Electoral sy
- stem\, Election Commission and anti-defection law\n• Constitutional and 
- statutory bodies (CAG\, UPSC\, Finance Commission\, NHRC)\n• Violence ag
- ainst women\, child labour and human trafficking\n• Disability and the a
- ged\n• Growth and development: concepts and national income (GDP)\n• P
- opulation trends and the Human Development Index\nMark them in your Kalpa 
- tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261206@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261206T073000
-DTEND;TZID=Asia/Kolkata:20261206T083000
-SUMMARY:TGPSC Group 3 · Day 27: Agriculture\, allied sectors and food secu
- rity + Industry and services sectors · revise 8
-DESCRIPTION:New today:\n• Agriculture\, allied sectors and food security 
- (వ్యవసాయం\, అనుబంధ రంగాలు\, ఆహ
- ార భద్రత)\n• Industry and services sectors (పారి
- శ్రామిక\, సేవా రంగాలు)\nRevise today:\n
- • Telangana geography\n• History and cultural heritage of India\n• S
- pecial provisions for SC\, ST\, BC\, women and minorities\n• Amendment p
- rocedure and important amendments\n• Social movements: peasant\, tribal\
- , Dalit\, backward class\, women\, environment\n• Social policies and we
- lfare schemes of India and Telangana\n• Poverty and unemployment\n• Ec
- onomic planning: Five-Year Plans and NITI Aayog\nMark them in your Kalpa t
+UID:tgpsc-group3-plan-20261212@kalpalabs
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=Asia/Kolkata:20261212T073000
+DTEND;TZID=Asia/Kolkata:20261212T083000
+SUMMARY:TGPSC Group 3 · Day 1: 1. Current Affairs – Regional\, National 
+ & International. + 2. International Relations and Events.
+DESCRIPTION:New today:\n• 1. Current Affairs – Regional\, National & In
+ ternational. (1. వర్తమాన అంశాలు – ప్రా
+ ంతీయ\, జాతీయ\, అంతర్జాతీయ.)\n• 2. 
+ International Relations and Events. (2. అంతర్జాతీయ స
+ ంబంధాలు\, సంఘటనలు.)\nMark them in your Kalpa t
  racker.
 CATEGORIES:Study plan
 BEGIN:VALARM
@@ -666,376 +35,22 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261207@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261207T073000
-DTEND;TZID=Asia/Kolkata:20261207T083000
-SUMMARY:TGPSC Group 3 · Day 28: Money\, banking\, RBI\, monetary policy an
- d inflation + Public finance: budget\, taxation\, GST and fiscal policy ·
-  revise 8
-DESCRIPTION:New today:\n• Money\, banking\, RBI\, monetary policy and inf
- lation (ద్రవ్యం\, బ్యాంకింగ్\, ఆర్
- బీఐ\, ద్రవ్య విధానం\, ద్రవ్యో
- ల్బణం)\n• Public finance: budget\, taxation\, GST and fiscal p
- olicy (ప్రభుత్వ విత్తం: బడ్జెట్\
- , పన్నులు\, జీఎస్టీ\, కోశ విధా
- నం)\nRevise today:\n• Society\, culture\, heritage\, arts and litera
- ture of Telangana\n• Policies of Telangana State\n• Welfare mechanisms
-  and judicial activism\n• Indian social structure: caste\, family\, marr
- iage\, kinship\, religion\, tribe\n• Growth and development: concepts an
- d national income (GDP)\n• Population trends and the Human Development I
- ndex\n• Agriculture\, allied sectors and food security\n• Industry and
-  services sectors\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261208@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261208T073000
-DTEND;TZID=Asia/Kolkata:20261208T083000
-SUMMARY:TGPSC Group 3 · Day 29: External sector: balance of payments\, tra
- de and FDI + Economic reforms of 1991: liberalisation\, privatisation\, gl
- obalisation · revise 8
-DESCRIPTION:New today:\n• External sector: balance of payments\, trade an
- d FDI (విదేశీ రంగం: చెల్లింపుల శ
- ేషం\, వాణిజ్యం\, ఎఫ్‌డీఐ)\n• Economi
- c reforms of 1991: liberalisation\, privatisation\, globalisation (1991 
- ఆర్థిక సంస్కరణలు: సరళీకరణ\, 
- ప్రైవేటీకరణ\, ప్రపంచీకరణ)\nRevis
- e today:\n• Social exclusion\, rights issues and inclusive policies\n•
-  Logical reasoning\n• Features of Telangana society\n• Social issues: 
- inequality\, casteism\, communalism\, regionalism\n• Poverty and unemplo
- yment\n• Economic planning: Five-Year Plans and NITI Aayog\n• Money\, 
- banking\, RBI\, monetary policy and inflation\n• Public finance: budget\
- , taxation\, GST and fiscal policy\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261209@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261209T073000
-DTEND;TZID=Asia/Kolkata:20261209T083000
-SUMMARY:TGPSC Group 3 · Day 30: Hyderabad State economy and Telangana's un
- der-development in united AP + Land reforms: abolition of jagirdari and za
- mindari\; tenancy · revise 8
-DESCRIPTION:New today:\n• Hyderabad State economy and Telangana's under-d
- evelopment in united AP (హైదరాబాద్ రాష్ట్ర
-  ఆర్థిక వ్యవస్థ\; ఉమ్మడి ఏపీ
- లో తెలంగాణ వెనుకబాటు)\n• Land reform
- s: abolition of jagirdari and zamindari\; tenancy (భూ సంస్క
- రణలు: జాగీర్దారీ\, జమీందారీ 
- రద్దు\; కౌలుదారీ)\nRevise today:\n• Analytical
-  ability and data interpretation\n• Basic English (10th class standard)\
- n• Violence against women\, child labour and human trafficking\n• Disa
- bility and the aged\n• Agriculture\, allied sectors and food security\n
- • Industry and services sectors\n• External sector: balance of payment
- s\, trade and FDI\n• Economic reforms of 1991: liberalisation\, privatis
- ation\, globalisation\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261210@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261210T073000
-DTEND;TZID=Asia/Kolkata:20261210T083000
-SUMMARY:TGPSC Group 3 · Day 31: Telangana agriculture and irrigation (tank
- s\, Mission Kakatiya\, projects) + Industry\, services and the IT sector i
- n Telangana · revise 8
-DESCRIPTION:New today:\n• Telangana agriculture and irrigation (tanks\, M
- ission Kakatiya\, projects) (తెలంగాణ వ్యవసాయ
- ం\, నీటిపారుదల (చెరువులు\, మిష
- న్ కాకతీయ\, ప్రాజెక్టులు))\n• In
- dustry\, services and the IT sector in Telangana (తెలంగాణల
- ో పరిశ్రమలు\, సేవా రంగం\, ఐటీ 
- రంగం)\nRevise today:\n• Indus Valley Civilisation and the Vedic 
- period\n• Jainism and Buddhism\; Mauryas and Guptas\n• Social movement
- s: peasant\, tribal\, Dalit\, backward class\, women\, environment\n• So
- cial policies and welfare schemes of India and Telangana\n• Money\, bank
- ing\, RBI\, monetary policy and inflation\n• Public finance: budget\, ta
- xation\, GST and fiscal policy\n• Hyderabad State economy and Telangana'
- s under-development in united AP\n• Land reforms: abolition of jagirdari
-  and zamindari\; tenancy\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261211@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261211T073000
-DTEND;TZID=Asia/Kolkata:20261211T083000
-SUMMARY:TGPSC Group 3 · Day 32: Telangana budget\, GSDP and per capita inc
- ome + Welfare and development schemes of Telangana · revise 8
-DESCRIPTION:New today:\n• Telangana budget\, GSDP and per capita income (
- తెలంగాణ బడ్జెట్\, జీఎస్‌డీప
- ీ\, తలసరి ఆదాయం)\n• Welfare and development scheme
- s of Telangana (తెలంగాణ సంక్షేమ\, అభివ
- ృద్ధి పథకాలు)\nRevise today:\n• Medieval India: De
- lhi Sultanate\, Mughals\, Bhakti and Sufi movements\n• British rule and 
- socio-religious reform movements\n• Growth and development: concepts and
-  national income (GDP)\n• Population trends and the Human Development In
- dex\n• External sector: balance of payments\, trade and FDI\n• Economi
- c reforms of 1991: liberalisation\, privatisation\, globalisation\n• Tel
- angana agriculture and irrigation (tanks\, Mission Kakatiya\, projects)\n
- • Industry\, services and the IT sector in Telangana\nMark them in your 
- Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261212@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261212T073000
-DTEND;TZID=Asia/Kolkata:20261212T083000
-SUMMARY:TGPSC Group 3 · Day 33: Regional and social inequality in developm
- ent + Development and displacement\; land acquisition and rehabilitation 
- · revise 8
-DESCRIPTION:New today:\n• Regional and social inequality in development (
- అభివృద్ధిలో ప్రాంతీయ\, సామా
- జిక అసమానతలు)\n• Development and displacement\; la
- nd acquisition and rehabilitation (అభివృద్ధి\, నిర
- ్వాసితులు\; భూసేకరణ\, పునరావ
- ాసం)\nRevise today:\n• Indian national movement (1885–1947)\n•
-  Satavahanas\, Ikshvakus and Vishnukundins in Telangana\n• Poverty and u
- nemployment\n• Economic planning: Five-Year Plans and NITI Aayog\n• Hy
- derabad State economy and Telangana's under-development in united AP\n• 
- Land reforms: abolition of jagirdari and zamindari\; tenancy\n• Telangan
- a budget\, GSDP and per capita income\n• Welfare and development schemes
-  of Telangana\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:tgpsc-group3-plan-20261213@kalpalabs
-DTSTAMP:20261110T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;TZID=Asia/Kolkata:20261213T073000
 DTEND;TZID=Asia/Kolkata:20261213T083000
-SUMMARY:TGPSC Group 3 · Day 34: Impact of economic reforms on growth\, pov
- erty and inequality + Sustainable development and the SDGs · revise 8
-DESCRIPTION:New today:\n• Impact of economic reforms on growth\, poverty 
- and inequality (వృద్ధి\, పేదరికం\, అసమా
- నతలపై ఆర్థిక సంస్కరణల ప్రభ
- ావం)\n• Sustainable development and the SDGs (సుస్థి
- ర అభివృద్ధి\, ఎస్‌డీజీలు)\nRevise 
- today:\n• Kakatiyas: polity\, society\, economy and culture\n• Qutb Sh
- ahis: society\, culture and architecture\n• Agriculture\, allied sectors
-  and food security\n• Industry and services sectors\n• Telangana agric
- ulture and irrigation (tanks\, Mission Kakatiya\, projects)\n• Industry\
- , services and the IT sector in Telangana\n• Regional and social inequal
- ity in development\n• Development and displacement\; land acquisition an
- d rehabilitation\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261214@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261214T073000
-DTEND;TZID=Asia/Kolkata:20261214T083000
-SUMMARY:TGPSC Group 3 · Day 35: Environment and climate change policies + 
- Science\, technology and economic development · revise 8
-DESCRIPTION:New today:\n• Environment and climate change policies (పర
- ్యావరణం\, వాతావరణ మార్పు విధ
- ానాలు)\n• Science\, technology and economic development (శ
- ాస్త్ర సాంకేతికత\, ఆర్థికాభ
- ివృద్ధి)\nRevise today:\n• Asaf Jahi dynasty (Nizams): adm
- inistration and reforms\n• Socio-cultural awakening: Adi Hindu\, library
-  and Andhra Mahasabha movements\n• Money\, banking\, RBI\, monetary poli
- cy and inflation\n• Public finance: budget\, taxation\, GST and fiscal p
- olicy\n• Telangana budget\, GSDP and per capita income\n• Welfare and 
- development schemes of Telangana\n• Impact of economic reforms on growth
- \, poverty and inequality\n• Sustainable development and the SDGs\nMark 
- them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261215@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261215T073000
-DTEND;TZID=Asia/Kolkata:20261215T083000
-SUMMARY:TGPSC Group 3 · Day 36: revise 8
-DESCRIPTION:Revise today:\n• Tribal and peasant revolts\; Telangana armed
-  struggle (1946–51)\n• Police action (1948) and the end of Nizam rule\
- n• External sector: balance of payments\, trade and FDI\n• Economic re
- forms of 1991: liberalisation\, privatisation\, globalisation\n• Regiona
- l and social inequality in development\n• Development and displacement\;
-  land acquisition and rehabilitation\n• Environment and climate change p
- olicies\n• Science\, technology and economic development\nMark them in y
- our Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261216@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261216T073000
-DTEND;TZID=Asia/Kolkata:20261216T083000
-SUMMARY:TGPSC Group 3 · Day 37: revise 6
-DESCRIPTION:Revise today:\n• Evolution of the Constitution\; Preamble and
-  salient features\n• Fundamental Rights\, Directive Principles and Funda
- mental Duties\n• Hyderabad State economy and Telangana's under-developme
- nt in united AP\n• Land reforms: abolition of jagirdari and zamindari\; 
- tenancy\n• Impact of economic reforms on growth\, poverty and inequality
- \n• Sustainable development and the SDGs\nMark them in your Kalpa tracke
- r.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261217@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261217T073000
-DTEND;TZID=Asia/Kolkata:20261217T083000
-SUMMARY:TGPSC Group 3 · Day 38: revise 6
-DESCRIPTION:Revise today:\n• Union and State executive and legislature\n
- • Centre–State relations and federalism\n• Telangana agriculture and
-  irrigation (tanks\, Mission Kakatiya\, projects)\n• Industry\, services
-  and the IT sector in Telangana\n• Environment and climate change polici
- es\n• Science\, technology and economic development\nMark them in your K
- alpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261218@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261218T073000
-DTEND;TZID=Asia/Kolkata:20261218T083000
-SUMMARY:TGPSC Group 3 · Day 39: revise 4
-DESCRIPTION:Revise today:\n• Judiciary: Supreme Court\, High Courts and j
- udicial review\n• 73rd and 74th Amendments: Panchayati Raj and urban loc
- al bodies\n• Telangana budget\, GSDP and per capita income\n• Welfare 
- and development schemes of Telangana\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261219@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261219T073000
-DTEND;TZID=Asia/Kolkata:20261219T083000
-SUMMARY:TGPSC Group 3 · Day 40: revise 4
-DESCRIPTION:Revise today:\n• Electoral system\, Election Commission and a
- nti-defection law\n• Constitutional and statutory bodies (CAG\, UPSC\, F
- inance Commission\, NHRC)\n• Regional and social inequality in developme
- nt\n• Development and displacement\; land acquisition and rehabilitation
- \nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261220@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261220T073000
-DTEND;TZID=Asia/Kolkata:20261220T083000
-SUMMARY:TGPSC Group 3 · Day 41: revise 4
-DESCRIPTION:Revise today:\n• Special provisions for SC\, ST\, BC\, women 
- and minorities\n• Amendment procedure and important amendments\n• Impa
- ct of economic reforms on growth\, poverty and inequality\n• Sustainable
-  development and the SDGs\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261221@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261221T073000
-DTEND;TZID=Asia/Kolkata:20261221T083000
-SUMMARY:TGPSC Group 3 · Day 42: revise 4
-DESCRIPTION:Revise today:\n• Welfare mechanisms and judicial activism\n
- • Indian social structure: caste\, family\, marriage\, kinship\, religio
- n\, tribe\n• Environment and climate change policies\n• Science\, tech
- nology and economic development\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261222@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261222T073000
-DTEND;TZID=Asia/Kolkata:20261222T083000
-SUMMARY:TGPSC Group 3 · Day 43: revise 2
-DESCRIPTION:Revise today:\n• Features of Telangana society\n• Social is
- sues: inequality\, casteism\, communalism\, regionalism\nMark them in your
-  Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261223@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261223T073000
-DTEND;TZID=Asia/Kolkata:20261223T083000
-SUMMARY:TGPSC Group 3 · Day 44: revise 2
-DESCRIPTION:Revise today:\n• Violence against women\, child labour and hu
- man trafficking\n• Disability and the aged\nMark them in your Kalpa trac
+SUMMARY:TGPSC Group 3 · Day 2: 3. General Science\; India’s Achievements
+  in Science and Technology. + 4. Environmental Issues\; Disaster Managemen
+ t- Prevention and Mitigation Strategies. · revise 2
+DESCRIPTION:New today:\n• 3. General Science\; India’s Achievements in 
+ Science and Technology. (3. జనరల్ సైన్స్\; శాస
+ ్త్ర\, సాంకేతిక రంగాల్లో భార
+ తదేశ విజయాలు.)\n• 4. Environmental Issues\; Disast
+ er Management- Prevention and Mitigation Strategies. (4. పర్యా
+ వరణ సమస్యలు\; విపత్తు నిర్వహ
+ ణ- నివారణ\, ఉపశమన వ్యూహాలు.)\nRevi
+ se today:\n• 1. Current Affairs – Regional\, National & International.
+ \n• 2. International Relations and Events.\nMark them in your Kalpa trac
  ker.
 CATEGORIES:Study plan
 BEGIN:VALARM
@@ -1045,14 +60,23 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261224@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261224T073000
-DTEND;TZID=Asia/Kolkata:20261224T083000
-SUMMARY:TGPSC Group 3 · Day 45: revise 2
-DESCRIPTION:Revise today:\n• Social movements: peasant\, tribal\, Dalit\,
-  backward class\, women\, environment\n• Social policies and welfare sch
- emes of India and Telangana\nMark them in your Kalpa tracker.
+UID:tgpsc-group3-plan-20261214@kalpalabs
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=Asia/Kolkata:20261214T073000
+DTEND;TZID=Asia/Kolkata:20261214T083000
+SUMMARY:TGPSC Group 3 · Day 3: 5. World Geography\, Indian Geography and G
+ eography of Telangana State. + 6. History and Cultural Heritage of India. 
+ · revise 2
+DESCRIPTION:New today:\n• 5. World Geography\, Indian Geography and Geogr
+ aphy of Telangana State. (5. ప్రపంచ భూగోళశాస
+ ్త్రం\, భారత భూగోళశాస్త్రం\, 
+ తెలంగాణ రాష్ట్ర భూగోళశాస్త
+ ్రం.)\n• 6. History and Cultural Heritage of India. (6. భార
+ తదేశ చరిత్ర\, సాంస్కృతిక వార
+ సత్వం.)\nRevise today:\n• 3. General Science\; India’s Achie
+ vements in Science and Technology.\n• 4. Environmental Issues\; Disaster
+  Management- Prevention and Mitigation Strategies.\nMark them in your Kalp
+ a tracker.
 CATEGORIES:Study plan
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -1061,13 +85,340 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261225@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261225T073000
-DTEND;TZID=Asia/Kolkata:20261225T083000
-SUMMARY:TGPSC Group 3 · Day 46: revise 2
-DESCRIPTION:Revise today:\n• Growth and development: concepts and nationa
- l income (GDP)\n• Population trends and the Human Development Index\nMar
+UID:tgpsc-group3-plan-20261215@kalpalabs
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=Asia/Kolkata:20261215T073000
+DTEND;TZID=Asia/Kolkata:20261215T083000
+SUMMARY:TGPSC Group 3 · Day 4: 7. Society\, Culture\, Heritage\, Arts and 
+ Literature of Telangana. + 8. Policies of Telangana State. · revise 4
+DESCRIPTION:New today:\n• 7. Society\, Culture\, Heritage\, Arts and Lite
+ rature of Telangana. (7. తెలంగాణ సమాజం\, సంస
+ ్కృతి\, వారసత్వం\, కళలు\, సాహి
+ త్యం.)\n• 8. Policies of Telangana State. (8. తెలంగా
+ ణ రాష్ట్ర విధానాలు.)\nRevise today:\n• 1
+ . Current Affairs – Regional\, National & International.\n• 2. Interna
+ tional Relations and Events.\n• 5. World Geography\, Indian Geography an
+ d Geography of Telangana State.\n• 6. History and Cultural Heritage of I
+ ndia.\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tgpsc-group3-plan-20261216@kalpalabs
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=Asia/Kolkata:20261216T073000
+DTEND;TZID=Asia/Kolkata:20261216T083000
+SUMMARY:TGPSC Group 3 · Day 5: 9. Social Exclusion\, Rights Issues and Inc
+ lusive Policies. + 10. Logical Reasoning\; Analytical Ability and Data Int
+ erpretation. · revise 4
+DESCRIPTION:New today:\n• 9. Social Exclusion\, Rights Issues and Inclusi
+ ve Policies. (9. సామాజిక వెలి\, హక్కుల 
+ సమస్యలు\, సమ్మిళిత విధానాలు.
+ )\n• 10. Logical Reasoning\; Analytical Ability and Data Interpretation.
+  (10. తార్కిక వివేచన\; విశ్లేషణ
+ ాత్మక సామర్థ్యం\, దత్తాంశ వ్
+ యాఖ్యానం.)\nRevise today:\n• 3. General Science\; India
+ ’s Achievements in Science and Technology.\n• 4. Environmental Issues\
+ ; Disaster Management- Prevention and Mitigation Strategies.\n• 7. Socie
+ ty\, Culture\, Heritage\, Arts and Literature of Telangana.\n• 8. Polici
+ es of Telangana State.\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tgpsc-group3-plan-20261217@kalpalabs
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=Asia/Kolkata:20261217T073000
+DTEND;TZID=Asia/Kolkata:20261217T083000
+SUMMARY:TGPSC Group 3 · Day 6: 11. Basic English. (8th Class Standard) + 1
+ . Satavahanas\, Ikshvakus\, Vishnukundins\, Mudigonda and Vemulawada Chalu
+ kyas and their contribution to culture\; Social and Religious conditions\;
+  Buddhism and Jainism in Ancient Telangana\; Growth of Language and Litera
+ ture\, Art and Architecture. · revise 4
+DESCRIPTION:New today:\n• 11. Basic English. (8th Class Standard) (11. 
+ ప్రాథమిక ఇంగ్లిష్. (8వ తరగతి 
+ స్థాయి))\n• 1. Satavahanas\, Ikshvakus\, Vishnukundins\, Mud
+ igonda and Vemulawada Chalukyas and their contribution to culture\; Social
+  and Religious conditions\; Buddhism and Jainism in Ancient Telangana\; Gr
+ owth of Language and Literature\, Art and Architecture. (1. శాతవ
+ ాహనులు\, ఇక్ష్వాకులు\, విష్ణ
+ ుకుండినులు\, ముదిగొండ\, వేము
+ లవాడ చాళుక్యులు\, సంస్కృతిక
+ ి వారి సేవలు\; సామాజిక\, మత పర
+ ిస్థితులు\; ప్రాచీన తెలంగాణ
+ లో బౌద్ధ\, జైన మతాలు\; భాష\, సాహ
+ ిత్యం\, కళ\, వాస్తుశిల్పాల వృ
+ ద్ధి.)\nRevise today:\n• 5. World Geography\, Indian Geography a
+ nd Geography of Telangana State.\n• 6. History and Cultural Heritage of 
+ India.\n• 9. Social Exclusion\, Rights Issues and Inclusive Policies.\n
+ • 10. Logical Reasoning\; Analytical Ability and Data Interpretation.\nM
+ ark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tgpsc-group3-plan-20261218@kalpalabs
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=Asia/Kolkata:20261218T073000
+DTEND;TZID=Asia/Kolkata:20261218T083000
+SUMMARY:TGPSC Group 3 · Day 7: 2. The establishment of Kakatiya kingdom an
+ d their contribution to socio-cultural development. Growth of Language and
+  Literature under the Kakatiyas\; Popular protest against Kakatiyas: Samma
+ kka - Sarakka Revolt\; Art\, Architecture and Fine Arts. Rachakonda and De
+ verakonda Velamas\, Social and Religious Conditions\; Growth of Language a
+ nd Literature\, Socio- Cultural contribution of Qutubshahis - Growth of La
+ nguage\, Literature\, Art\, Architecture\, Festivals\, Dance\, and Music. 
+ Emergence of Composite Culture. + 3. Asaf Jahi Dynasty\; Nizam-British Rel
+ ations: Salarjung Reforms and their impact\; Socio - Cultural- Religious C
+ onditions under the Nizams: Educational Reforms\, Establishment of Osmania
+  University\; Growth of Employment and the Rise of Middle Classes. · revi
+ se 4
+DESCRIPTION:New today:\n• 2. The establishment of Kakatiya kingdom and th
+ eir contribution to socio-cultural development. Growth of Language and Lit
+ erature under the Kakatiyas\; Popular protest against Kakatiyas: Sammakka 
+ - Sarakka Revolt\; Art\, Architecture and Fine Arts. Rachakonda and Devera
+ konda Velamas\, Social and Religious Conditions\; Growth of Language and L
+ iterature\, Socio- Cultural contribution of Qutubshahis - Growth of Langua
+ ge\, Literature\, Art\, Architecture\, Festivals\, Dance\, and Music. Emer
+ gence of Composite Culture. (2. కాకతీయ రాజ్య స్
+ థాపన\, సామాజిక-సాంస్కృతిక అభ
+ ివృద్ధికి వారి సేవలు. కాకతీ
+ యుల కాలంలో భాష\, సాహిత్యాల వ
+ ృద్ధి\; కాకతీయులపై ప్రజా నిర
+ సన: సమ్మక్క - సారక్క తిరుగుబ
+ ాటు\; కళ\, వాస్తుశిల్పం\, లలిత 
+ కళలు. రాచకొండ\, దేవరకొండ వెల
+ మలు\, సామాజిక\, మత పరిస్థితుల
+ ు\; భాష\, సాహిత్యాల వృద్ధి\, కు
+ తుబ్ షాహీల సామాజిక- సాంస్కృ
+ తిక సేవలు - భాష\, సాహిత్యం\, కళ\
+ , వాస్తుశిల్పం\, పండుగలు\, నృత
+ ్యం\, సంగీతాల వృద్ధి. మిశ్రమ 
+ సంస్కృతి ఆవిర్భావం.)\n• 3. Asaf Jahi D
+ ynasty\; Nizam-British Relations: Salarjung Reforms and their impact\; Soc
+ io - Cultural- Religious Conditions under the Nizams: Educational Reforms\
+ , Establishment of Osmania University\; Growth of Employment and the Rise 
+ of Middle Classes. (3. అసఫ్‌జాహీ వంశం\; ని
+ జాం-బ్రిటిష్ సంబంధాలు: సాలా
+ ర్‌జంగ్ సంస్కరణలు\, వాటి ప్ర
+ భావం\; నిజాంల కాలంలో సామాజిక
+  - సాంస్కృతిక- మత పరిస్థితుల
+ ు: విద్యా సంస్కరణలు\, ఉస్మాన
+ ియా విశ్వవిద్యాలయ స్థాపన\; ఉ
+ పాధి వృద్ధి\, మధ్యతరగతి ఆవిర
+ ్భావం.)\nRevise today:\n• 7. Society\, Culture\, Heritage\, Ar
+ ts and Literature of Telangana.\n• 8. Policies of Telangana State.\n• 
+ 11. Basic English. (8th Class Standard)\n• 1. Satavahanas\, Ikshvakus\, 
+ Vishnukundins\, Mudigonda and Vemulawada Chalukyas and their contribution 
+ to culture\; Social and Religious conditions\; Buddhism and Jainism in Anc
+ ient Telangana\; Growth of Language and Literature\, Art and Architecture.
+ \nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tgpsc-group3-plan-20261219@kalpalabs
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=Asia/Kolkata:20261219T073000
+DTEND;TZID=Asia/Kolkata:20261219T083000
+SUMMARY:TGPSC Group 3 · Day 8: 4. Socio-cultural and Political Awakening i
+ n Telangana: Role of Arya Samaj-Andhra Mahasabha\; Andhra Saraswatha Paris
+ hat\, Literary and Library movements\, Adi- Hindu movement\, Andhra Mahila
+  Sabha and the growth of Women’s movement\; Tribal Revolts\, Ramji Gond 
+ and Kumaram Bheem\, -The Telangana Peasant Armed Struggle \; Causes and Co
+ nsequences. + 5. Integration of Hyderabad State into Indian Union and form
+ ation of Andhra Pradesh. Gentlemen Agreement\; Mulki Movement 1952-56\; Vi
+ olation of Safeguards – Regional imbalances - Assertion of Telangana ide
+ ntity\; Agitation for Separate Telangana State 1969-70 - Growth of popular
+  protest against discrimination and movements towards the formation of Tel
+ angana State 1971-2014. · revise 6
+DESCRIPTION:New today:\n• 4. Socio-cultural and Political Awakening in Te
+ langana: Role of Arya Samaj-Andhra Mahasabha\; Andhra Saraswatha Parishat\
+ , Literary and Library movements\, Adi- Hindu movement\, Andhra Mahila Sab
+ ha and the growth of Women’s movement\; Tribal Revolts\, Ramji Gond and 
+ Kumaram Bheem\, -The Telangana Peasant Armed Struggle \; Causes and Conseq
+ uences. (4. తెలంగాణలో సామాజిక-సాంస
+ ్కృతిక\, రాజకీయ చైతన్యం: ఆర్
+ య సమాజం-ఆంధ్ర మహాసభ పాత్ర\; ఆ
+ ంధ్ర సారస్వత పరిషత్\, సాహిత్
+ య\, గ్రంథాలయ ఉద్యమాలు\, ఆది- హ
+ ిందూ ఉద్యమం\, ఆంధ్ర మహిళా సభ\,
+  మహిళా ఉద్యమ వృద్ధి\; గిరిజన 
+ తిరుగుబాట్లు\, రాంజీ గోండు\, 
+ కుమురం భీము\, -తెలంగాణ రైతాం
+ గ సాయుధ పోరాటం \; కారణాలు\, పర
+ ిణామాలు.)\n• 5. Integration of Hyderabad State into Indian
+  Union and formation of Andhra Pradesh. Gentlemen Agreement\; Mulki Moveme
+ nt 1952-56\; Violation of Safeguards – Regional imbalances - Assertion o
+ f Telangana identity\; Agitation for Separate Telangana State 1969-70 - Gr
+ owth of popular protest against discrimination and movements towards the f
+ ormation of Telangana State 1971-2014. (5. హైదరాబాద్ ర
+ ాష్ట్రం భారత యూనియన్‌లో వి
+ లీనం\, ఆంధ్రప్రదేశ్ ఏర్పాటు.
+  పెద్దమనుషుల ఒప్పందం\; ముల్క
+ ీ ఉద్యమం 1952-56\; రక్షణల ఉల్లంఘన 
+ – ప్రాంతీయ అసమతుల్యతలు - తెల
+ ంగాణ అస్తిత్వ ప్రకటన\; ప్రత్
+ యేక తెలంగాణ రాష్ట్రం కోసం ఉ
+ ద్యమం 1969-70 - వివక్షకు వ్యతిరే
+ కంగా ప్రజా నిరసన వృద్ధి\, తె
+ లంగాణ రాష్ట్ర ఏర్పాటు దిశగ
+ ా ఉద్యమాలు 1971-2014.)\nRevise today:\n• 1. Current Af
+ fairs – Regional\, National & International.\n• 2. International Relat
+ ions and Events.\n• 9. Social Exclusion\, Rights Issues and Inclusive Po
+ licies.\n• 10. Logical Reasoning\; Analytical Ability and Data Interpret
+ ation.\n• 2. The establishment of Kakatiya kingdom and their contributio
+ n to socio-cultural development. Growth of Language and Literature under t
+ he Kakatiyas\; Popular protest against Kakatiyas: Sammakka - Sarakka Revol
+ t\; Art\, Architecture and Fine Arts. Rachakonda and Deverakonda Velamas\,
+  Social and Religious Conditions\; Growth of Language and Literature\, Soc
+ io- Cultural contribution of Qutubshahis - Growth of Language\, Literature
+ \, Art\, Architecture\, Festivals\, Dance\, and Music. Emergence of Compos
+ ite Culture.\n• 3. Asaf Jahi Dynasty\; Nizam-British Relations: Salarjun
+ g Reforms and their impact\; Socio - Cultural- Religious Conditions under 
+ the Nizams: Educational Reforms\, Establishment of Osmania University\; Gr
+ owth of Employment and the Rise of Middle Classes.\nMark them in your Kalp
+ a tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tgpsc-group3-plan-20261220@kalpalabs
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=Asia/Kolkata:20261220T073000
+DTEND;TZID=Asia/Kolkata:20261220T083000
+SUMMARY:TGPSC Group 3 · Day 9: 1. Evolution of the Indian Constitution –
+  Nature and salient features – Preamble. + 2. Fundamental Rights – Dir
+ ective Principles of the State Policy – Fundamental Duties. · revise 6
+DESCRIPTION:New today:\n• 1. Evolution of the Indian Constitution – Nat
+ ure and salient features – Preamble. (1. భారత రాజ్యా
+ ంగ పరిణామం – స్వభావం\, ముఖ్య 
+ లక్షణాలు – ప్రవేశిక.)\n• 2. Fundamenta
+ l Rights – Directive Principles of the State Policy – Fundamental Duti
+ es. (2. ప్రాథమిక హక్కులు – ఆదేశి
+ క సూత్రాలు – ప్రాథమిక విధుల
+ ు.)\nRevise today:\n• 3. General Science\; India’s Achievements in S
+ cience and Technology.\n• 4. Environmental Issues\; Disaster Management-
+  Prevention and Mitigation Strategies.\n• 11. Basic English. (8th Class 
+ Standard)\n• 1. Satavahanas\, Ikshvakus\, Vishnukundins\, Mudigonda and 
+ Vemulawada Chalukyas and their contribution to culture\; Social and Religi
+ ous conditions\; Buddhism and Jainism in Ancient Telangana\; Growth of Lan
+ guage and Literature\, Art and Architecture.\n• 4. Socio-cultural and Po
+ litical Awakening in Telangana: Role of Arya Samaj-Andhra Mahasabha\; Andh
+ ra Saraswatha Parishat\, Literary and Library movements\, Adi- Hindu movem
+ ent\, Andhra Mahila Sabha and the growth of Women’s movement\; Tribal Re
+ volts\, Ramji Gond and Kumaram Bheem\, -The Telangana Peasant Armed Strugg
+ le \; Causes and Consequences.\n• 5. Integration of Hyderabad State into
+  Indian Union and formation of Andhra Pradesh. Gentlemen Agreement\; Mulki
+  Movement 1952-56\; Violation of Safeguards – Regional imbalances - Asse
+ rtion of Telangana identity\; Agitation for Separate Telangana State 1969-
+ 70 - Growth of popular protest against discrimination and movements toward
+ s the formation of Telangana State 1971-2014.\nMark them in your Kalpa tra
+ cker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tgpsc-group3-plan-20261221@kalpalabs
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=Asia/Kolkata:20261221T073000
+DTEND;TZID=Asia/Kolkata:20261221T083000
+SUMMARY:TGPSC Group 3 · Day 10: 3. Distinctive Features of the Indian Fede
+ ralism – Distribution of Legislative\, Financial and Administrative Powe
+ rs between the Union and States. + 4. Union and State Government – Presi
+ dent – Prime Minister and Council of Ministers\; Governor\, Chief Minist
+ er and Council of Ministers – Powers and Functions. · revise 6
+DESCRIPTION:New today:\n• 3. Distinctive Features of the Indian Federalis
+ m – Distribution of Legislative\, Financial and Administrative Powers be
+ tween the Union and States. (3. భారత సమాఖ్య విధ
+ ానం ప్రత్యేక లక్షణాలు – కేం
+ ద్రం\, రాష్ట్రాల మధ్య శాసన\, ఆ
+ ర్థిక\, పరిపాలనా అధికారాల పం
+ పిణీ.)\n• 4. Union and State Government – President – Prime 
+ Minister and Council of Ministers\; Governor\, Chief Minister and Council 
+ of Ministers – Powers and Functions. (4. కేంద్ర\, రాష
+ ్ట్ర ప్రభుత్వాలు – రాష్ట్ర
+ పతి – ప్రధానమంత్రి\, మంత్రిమ
+ ండలి\; గవర్నర్\, ముఖ్యమంత్రి\,
+  మంత్రిమండలి – అధికారాలు\, వ
+ ిధులు.)\nRevise today:\n• 5. World Geography\, Indian Geograph
+ y and Geography of Telangana State.\n• 6. History and Cultural Heritage 
+ of India.\n• 2. The establishment of Kakatiya kingdom and their contribu
+ tion to socio-cultural development. Growth of Language and Literature unde
+ r the Kakatiyas\; Popular protest against Kakatiyas: Sammakka - Sarakka Re
+ volt\; Art\, Architecture and Fine Arts. Rachakonda and Deverakonda Velama
+ s\, Social and Religious Conditions\; Growth of Language and Literature\, 
+ Socio- Cultural contribution of Qutubshahis - Growth of Language\, Literat
+ ure\, Art\, Architecture\, Festivals\, Dance\, and Music. Emergence of Com
+ posite Culture.\n• 3. Asaf Jahi Dynasty\; Nizam-British Relations: Salar
+ jung Reforms and their impact\; Socio - Cultural- Religious Conditions und
+ er the Nizams: Educational Reforms\, Establishment of Osmania University\;
+  Growth of Employment and the Rise of Middle Classes.\n• 1. Evolution of
+  the Indian Constitution – Nature and salient features – Preamble.\n
+ • 2. Fundamental Rights – Directive Principles of the State Policy –
+  Fundamental Duties.\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tgpsc-group3-plan-20261222@kalpalabs
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=Asia/Kolkata:20261222T073000
+DTEND;TZID=Asia/Kolkata:20261222T083000
+SUMMARY:TGPSC Group 3 · Day 11: 5. Indian Constitution\; Amendment Procedu
+ res and Amendment Acts. + 6. Rural and Urban Governance with special refer
+ ence to the 73rd and 74th Amendment Acts. · revise 6
+DESCRIPTION:New today:\n• 5. Indian Constitution\; Amendment Procedures a
+ nd Amendment Acts. (5. భారత రాజ్యాంగం\; సవ
+ రణ ప్రక్రియలు\, సవరణ చట్టాలు
+ .)\n• 6. Rural and Urban Governance with special reference to the 73rd a
+ nd 74th Amendment Acts. (6. 73వ\, 74వ సవరణ చట్టాల
+ ను ప్రత్యేకంగా ప్రస్తావిస్
+ తూ గ్రామీణ\, పట్టణ పాలన.)\nRevise toda
+ y:\n• 7. Society\, Culture\, Heritage\, Arts and Literature of Telangana
+ .\n• 8. Policies of Telangana State.\n• 4. Socio-cultural and Politica
+ l Awakening in Telangana: Role of Arya Samaj-Andhra Mahasabha\; Andhra Sar
+ aswatha Parishat\, Literary and Library movements\, Adi- Hindu movement\, 
+ Andhra Mahila Sabha and the growth of Women’s movement\; Tribal Revolts\
+ , Ramji Gond and Kumaram Bheem\, -The Telangana Peasant Armed Struggle \; 
+ Causes and Consequences.\n• 5. Integration of Hyderabad State into India
+ n Union and formation of Andhra Pradesh. Gentlemen Agreement\; Mulki Movem
+ ent 1952-56\; Violation of Safeguards – Regional imbalances - Assertion 
+ of Telangana identity\; Agitation for Separate Telangana State 1969-70 - G
+ rowth of popular protest against discrimination and movements towards the 
+ formation of Telangana State 1971-2014.\n• 3. Distinctive Features of th
+ e Indian Federalism – Distribution of Legislative\, Financial and Admini
+ strative Powers between the Union and States.\n• 4. Union and State Gove
+ rnment – President – Prime Minister and Council of Ministers\; Governo
+ r\, Chief Minister and Council of Ministers – Powers and Functions.\nMar
  k them in your Kalpa tracker.
 CATEGORIES:Study plan
 BEGIN:VALARM
@@ -1077,13 +428,199 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:tgpsc-group3-plan-20261223@kalpalabs
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=Asia/Kolkata:20261223T073000
+DTEND;TZID=Asia/Kolkata:20261223T083000
+SUMMARY:TGPSC Group 3 · Day 12: 7. Electoral Mechanism: Electoral Laws\, E
+ lection Commission\, Political Parties\, Anti defection Law and Electoral 
+ Reforms. + 8. Judicial System in India – Judicial Review\; Judicial Acti
+ vism\; Supreme Court and High Courts. · revise 6
+DESCRIPTION:New today:\n• 7. Electoral Mechanism: Electoral Laws\, Electi
+ on Commission\, Political Parties\, Anti defection Law and Electoral Refor
+ ms. (7. ఎన్నికల యంత్రాంగం: ఎన్ని
+ కల చట్టాలు\, ఎన్నికల సంఘం\, రా
+ జకీయ పార్టీలు\, పార్టీ ఫిరాయ
+ ింపుల నిరోధక చట్టం\, ఎన్నికల
+  సంస్కరణలు.)\n• 8. Judicial System in India – Judici
+ al Review\; Judicial Activism\; Supreme Court and High Courts. (8. భా
+ రత న్యాయవ్యవస్థ – న్యాయ సమీ
+ క్ష\; న్యాయ క్రియాశీలత\; సుప్
+ రీంకోర్టు\, హైకోర్టులు.)\nRevise tod
+ ay:\n• 9. Social Exclusion\, Rights Issues and Inclusive Policies.\n• 
+ 10. Logical Reasoning\; Analytical Ability and Data Interpretation.\n• 1
+ . Evolution of the Indian Constitution – Nature and salient features –
+  Preamble.\n• 2. Fundamental Rights – Directive Principles of the Stat
+ e Policy – Fundamental Duties.\n• 5. Indian Constitution\; Amendment P
+ rocedures and Amendment Acts.\n• 6. Rural and Urban Governance with spec
+ ial reference to the 73rd and 74th Amendment Acts.\nMark them in your Kalp
+ a tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tgpsc-group3-plan-20261224@kalpalabs
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=Asia/Kolkata:20261224T073000
+DTEND;TZID=Asia/Kolkata:20261224T083000
+SUMMARY:TGPSC Group 3 · Day 13: 9. a) Special Constitutional Provisions fo
+ r Scheduled Castes\, Scheduled Tribes\, Backward Classes\, Women\, Minorit
+ ies and Economically Weaker Sections (EWS). b) National Commissions for th
+ e Enforcement – National Commission for Scheduled Castes\, Scheduled Tri
+ bes\, Backward Classes\, Women\, Minorities and Human Rights. + 10. Nation
+ al Integration issues and challenges: Insurgency\; Internal Security\; Int
+ er-State Disputes. · revise 6
+DESCRIPTION:New today:\n• 9. a) Special Constitutional Provisions for Sch
+ eduled Castes\, Scheduled Tribes\, Backward Classes\, Women\, Minorities a
+ nd Economically Weaker Sections (EWS). b) National Commissions for the Enf
+ orcement – National Commission for Scheduled Castes\, Scheduled Tribes\,
+  Backward Classes\, Women\, Minorities and Human Rights. (9. ఎ) షె
+ డ్యూల్డ్ కులాలు\, షెడ్యూల్డ
+ ్ తెగలు\, వెనుకబడిన తరగతులు\, 
+ మహిళలు\, మైనారిటీలు\, ఆర్థిక
+ ంగా బలహీన వర్గాల (EWS) కోసం ప్ర
+ త్యేక రాజ్యాంగ నిబంధనలు. బి)
+  అమలు కోసం జాతీయ కమిషన్లు – 
+ షెడ్యూల్డ్ కులాలు\, షెడ్యూల
+ ్డ్ తెగలు\, వెనుకబడిన తరగతుల
+ ు\, మహిళలు\, మైనారిటీలు\, మానవ 
+ హక్కుల జాతీయ కమిషన్లు.)\n• 10. Nat
+ ional Integration issues and challenges: Insurgency\; Internal Security\; 
+ Inter-State Disputes. (10. జాతీయ సమైక్యత సమస
+ ్యలు\, సవాళ్లు: తిరుగుబాటు\; అ
+ ంతర్గత భద్రత\; అంతర్రాష్ట్ర 
+ వివాదాలు.)\nRevise today:\n• 11. Basic English. (8th Cla
+ ss Standard)\n• 1. Satavahanas\, Ikshvakus\, Vishnukundins\, Mudigonda a
+ nd Vemulawada Chalukyas and their contribution to culture\; Social and Rel
+ igious conditions\; Buddhism and Jainism in Ancient Telangana\; Growth of 
+ Language and Literature\, Art and Architecture.\n• 3. Distinctive Featur
+ es of the Indian Federalism – Distribution of Legislative\, Financial an
+ d Administrative Powers between the Union and States.\n• 4. Union and St
+ ate Government – President – Prime Minister and Council of Ministers\;
+  Governor\, Chief Minister and Council of Ministers – Powers and Functio
+ ns.\n• 7. Electoral Mechanism: Electoral Laws\, Election Commission\, Po
+ litical Parties\, Anti defection Law and Electoral Reforms.\n• 8. Judici
+ al System in India – Judicial Review\; Judicial Activism\; Supreme Court
+  and High Courts.\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tgpsc-group3-plan-20261225@kalpalabs
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=Asia/Kolkata:20261225T073000
+DTEND;TZID=Asia/Kolkata:20261225T083000
+SUMMARY:TGPSC Group 3 · Day 14: 1. Indian Social Structure: Salient Featur
+ es of Indian society: Family\, Marriage\, Kinship\, Caste\, Tribe\, Ethnic
+ ity\, Religion and Women. + 2. Social Issues: Inequality and Exclusion: Ca
+ steism\, Communalism\, Regionalism\, Violence against Women\, Child Labour
+ \, Human trafficking\, Disability\, Aged and Third / Trans-Gender Issues. 
+ · revise 6
+DESCRIPTION:New today:\n• 1. Indian Social Structure: Salient Features of
+  Indian society: Family\, Marriage\, Kinship\, Caste\, Tribe\, Ethnicity\,
+  Religion and Women. (1. భారత సామాజిక నిర్
+ మాణం: భారత సమాజం ముఖ్య లక్షణ
+ ాలు: కుటుంబం\, వివాహం\, బంధుత్
+ వం\, కులం\, తెగ\, జాతి\, మతం\, మహి
+ ళలు.)\n• 2. Social Issues: Inequality and Exclusion: Casteism\, Co
+ mmunalism\, Regionalism\, Violence against Women\, Child Labour\, Human tr
+ afficking\, Disability\, Aged and Third / Trans-Gender Issues. (2. సా
+ మాజిక సమస్యలు: అసమానత\, వెలి: 
+ కులతత్వం\, మతతత్వం\, ప్రాంతీ
+ యవాదం\, మహిళలపై హింస\, బాల కార
+ ్మికులు\, మానవ అక్రమ రవాణా\, వ
+ ైకల్యం\, వృద్ధులు\, ట్రాన్స్
+ ‌జెండర్ సమస్యలు.)\nRevise today:\n• 2. The e
+ stablishment of Kakatiya kingdom and their contribution to socio-cultural 
+ development. Growth of Language and Literature under the Kakatiyas\; Popul
+ ar protest against Kakatiyas: Sammakka - Sarakka Revolt\; Art\, Architectu
+ re and Fine Arts. Rachakonda and Deverakonda Velamas\, Social and Religiou
+ s Conditions\; Growth of Language and Literature\, Socio- Cultural contrib
+ ution of Qutubshahis - Growth of Language\, Literature\, Art\, Architectur
+ e\, Festivals\, Dance\, and Music. Emergence of Composite Culture.\n• 3.
+  Asaf Jahi Dynasty\; Nizam-British Relations: Salarjung Reforms and their 
+ impact\; Socio - Cultural- Religious Conditions under the Nizams: Educatio
+ nal Reforms\, Establishment of Osmania University\; Growth of Employment a
+ nd the Rise of Middle Classes.\n• 5. Indian Constitution\; Amendment Pro
+ cedures and Amendment Acts.\n• 6. Rural and Urban Governance with specia
+ l reference to the 73rd and 74th Amendment Acts.\n• 9. a) Special Consti
+ tutional Provisions for Scheduled Castes\, Scheduled Tribes\, Backward Cla
+ sses\, Women\, Minorities and Economically Weaker Sections (EWS). b) Natio
+ nal Commissions for the Enforcement – National Commission for Scheduled 
+ Castes\, Scheduled Tribes\, Backward Classes\, Women\, Minorities and Huma
+ n Rights.\n• 10. National Integration issues and challenges: Insurgency\
+ ; Internal Security\; Inter-State Disputes.\nMark them in your Kalpa track
+ er.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:tgpsc-group3-plan-20261226@kalpalabs
-DTSTAMP:20261110T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;TZID=Asia/Kolkata:20261226T073000
 DTEND;TZID=Asia/Kolkata:20261226T083000
-SUMMARY:TGPSC Group 3 · Day 47: revise 2
-DESCRIPTION:Revise today:\n• Poverty and unemployment\n• Economic plann
- ing: Five-Year Plans and NITI Aayog\nMark them in your Kalpa tracker.
+SUMMARY:TGPSC Group 3 · Day 15: 3. Social Movements: Peasant Movement\, Tr
+ ibal movement\, Backward Classes Movement\, Dalit Movement\, Environmental
+  Movement\, Women’s Movement\, Regional Autonomy Movement\, Human Rights
+  / Civil Rights Movement. + 4. Social Policies and Welfare Programmes: Aff
+ irmative Policies for SCs\, STs\, OBC\, Women\, Minorities\, Labour\, Disa
+ bled and Children\; Welfare Programmes: Employment\, Poverty Alleviation P
+ rogrammes\; Rural and Urban\, Women and Child Welfare\, Tribal Welfare. ·
+  revise 6
+DESCRIPTION:New today:\n• 3. Social Movements: Peasant Movement\, Tribal 
+ movement\, Backward Classes Movement\, Dalit Movement\, Environmental Move
+ ment\, Women’s Movement\, Regional Autonomy Movement\, Human Rights / Ci
+ vil Rights Movement. (3. సామాజిక ఉద్యమాలు: 
+ రైతు ఉద్యమం\, గిరిజన ఉద్యమం\, 
+ వెనుకబడిన తరగతుల ఉద్యమం\, దళ
+ ిత ఉద్యమం\, పర్యావరణ ఉద్యమం\, 
+ మహిళా ఉద్యమం\, ప్రాంతీయ స్వయ
+ ంప్రతిపత్తి ఉద్యమం\, మానవ హక
+ ్కులు / పౌర హక్కుల ఉద్యమం.)\n• 4
+ . Social Policies and Welfare Programmes: Affirmative Policies for SCs\, S
+ Ts\, OBC\, Women\, Minorities\, Labour\, Disabled and Children\; Welfare P
+ rogrammes: Employment\, Poverty Alleviation Programmes\; Rural and Urban\,
+  Women and Child Welfare\, Tribal Welfare. (4. సామాజిక వ
+ ిధానాలు\, సంక్షేమ కార్యక్రమ
+ ాలు: ఎస్సీ\, ఎస్టీ\, ఓబీసీ\, మహి
+ ళలు\, మైనారిటీలు\, కార్మికుల
+ ు\, దివ్యాంగులు\, పిల్లల కోసం 
+ సకారాత్మక విధానాలు\; సంక్షే
+ మ కార్యక్రమాలు: ఉపాధి\, పేదర
+ ిక నిర్మూలన కార్యక్రమాలు\; గ
+ ్రామీణ\, పట్టణ\, మహిళా\, శిశు స
+ ంక్షేమం\, గిరిజన సంక్షేమం.)\nRev
+ ise today:\n• 4. Socio-cultural and Political Awakening in Telangana: Ro
+ le of Arya Samaj-Andhra Mahasabha\; Andhra Saraswatha Parishat\, Literary 
+ and Library movements\, Adi- Hindu movement\, Andhra Mahila Sabha and the 
+ growth of Women’s movement\; Tribal Revolts\, Ramji Gond and Kumaram Bhe
+ em\, -The Telangana Peasant Armed Struggle \; Causes and Consequences.\n
+ • 5. Integration of Hyderabad State into Indian Union and formation of A
+ ndhra Pradesh. Gentlemen Agreement\; Mulki Movement 1952-56\; Violation of
+  Safeguards – Regional imbalances - Assertion of Telangana identity\; Ag
+ itation for Separate Telangana State 1969-70 - Growth of popular protest a
+ gainst discrimination and movements towards the formation of Telangana Sta
+ te 1971-2014.\n• 7. Electoral Mechanism: Electoral Laws\, Election Commi
+ ssion\, Political Parties\, Anti defection Law and Electoral Reforms.\n•
+  8. Judicial System in India – Judicial Review\; Judicial Activism\; Sup
+ reme Court and High Courts.\n• 1. Indian Social Structure: Salient Featu
+ res of Indian society: Family\, Marriage\, Kinship\, Caste\, Tribe\, Ethni
+ city\, Religion and Women.\n• 2. Social Issues: Inequality and Exclusion
+ : Casteism\, Communalism\, Regionalism\, Violence against Women\, Child La
+ bour\, Human trafficking\, Disability\, Aged and Third / Trans-Gender Issu
+ es.\nMark them in your Kalpa tracker.
 CATEGORIES:Study plan
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -1093,12 +630,50 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tgpsc-group3-plan-20261227@kalpalabs
-DTSTAMP:20261110T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;TZID=Asia/Kolkata:20261227T073000
 DTEND;TZID=Asia/Kolkata:20261227T083000
-SUMMARY:TGPSC Group 3 · Day 48: revise 2
-DESCRIPTION:Revise today:\n• Agriculture\, allied sectors and food securi
- ty\n• Industry and services sectors\nMark them in your Kalpa tracker.
+SUMMARY:TGPSC Group 3 · Day 16: 5. Society in Telangana: Socio- Cultural F
+ eatures and Issues in Telangana\; Vetti\, Jogini\, Devadasi System\, Child
+  Labour\, Girl Child\, Flourosis\, Migration\, Farmer’s\; Artisanal and 
+ Service Communities in Distress. + 1. Demography: Demographic Features of 
+ Indian Population – Size and Growth Rate of Population – Demographic D
+ ividend – Sectoral Distribution of Population – Population Policies of
+  India · revise 6
+DESCRIPTION:New today:\n• 5. Society in Telangana: Socio- Cultural Featur
+ es and Issues in Telangana\; Vetti\, Jogini\, Devadasi System\, Child Labo
+ ur\, Girl Child\, Flourosis\, Migration\, Farmer’s\; Artisanal and Servi
+ ce Communities in Distress. (5. తెలంగాణలో సమాజ
+ ం: తెలంగాణలో సామాజిక-సాంస్క
+ ృతిక లక్షణాలు\, సమస్యలు\; వెట
+ ్టి\, జోగిని\, దేవదాసీ వ్యవస్
+ థ\, బాల కార్మికులు\, బాలికలు\, 
+ ఫ్లోరోసిస్\, వలసలు\, రైతులు\; 
+ సంక్షోభంలో ఉన్న చేతివృత్తి
+ \, సేవా వర్గాలు.)\n• 1. Demography: Demographic Fe
+ atures of Indian Population – Size and Growth Rate of Population – Dem
+ ographic Dividend – Sectoral Distribution of Population – Population P
+ olicies of India (1. జనాభా: భారత జనాభా లక
+ ్షణాలు – జనాభా పరిమాణం\, వృద
+ ్ధి రేటు – జనాభా లాభాంశం – జ
+ నాభా రంగాల వారీ పంపిణీ – భార
+ త జనాభా విధానాలు)\nRevise today:\n• 1. Evolu
+ tion of the Indian Constitution – Nature and salient features – Preamb
+ le.\n• 2. Fundamental Rights – Directive Principles of the State Polic
+ y – Fundamental Duties.\n• 9. a) Special Constitutional Provisions for
+  Scheduled Castes\, Scheduled Tribes\, Backward Classes\, Women\, Minoriti
+ es and Economically Weaker Sections (EWS). b) National Commissions for the
+  Enforcement – National Commission for Scheduled Castes\, Scheduled Trib
+ es\, Backward Classes\, Women\, Minorities and Human Rights.\n• 10. Nati
+ onal Integration issues and challenges: Insurgency\; Internal Security\; I
+ nter-State Disputes.\n• 3. Social Movements: Peasant Movement\, Tribal m
+ ovement\, Backward Classes Movement\, Dalit Movement\, Environmental Movem
+ ent\, Women’s Movement\, Regional Autonomy Movement\, Human Rights / Civ
+ il Rights Movement.\n• 4. Social Policies and Welfare Programmes: Affirm
+ ative Policies for SCs\, STs\, OBC\, Women\, Minorities\, Labour\, Disable
+ d and Children\; Welfare Programmes: Employment\, Poverty Alleviation Prog
+ rammes\; Rural and Urban\, Women and Child Welfare\, Tribal Welfare.\nMark
+  them in your Kalpa tracker.
 CATEGORIES:Study plan
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -1108,13 +683,57 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tgpsc-group3-plan-20261228@kalpalabs
-DTSTAMP:20261110T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;TZID=Asia/Kolkata:20261228T073000
 DTEND;TZID=Asia/Kolkata:20261228T083000
-SUMMARY:TGPSC Group 3 · Day 49: revise 2
-DESCRIPTION:Revise today:\n• Money\, banking\, RBI\, monetary policy and 
- inflation\n• Public finance: budget\, taxation\, GST and fiscal policy\n
- Mark them in your Kalpa tracker.
+SUMMARY:TGPSC Group 3 · Day 17: 2. National Income: Concepts & Components 
+ of National Income – Measurement Methods – National Income Estimates i
+ n India and its Trends – Sectoral Contribution – Per Capita Income + 3
+ . Primary and Secondary Sectors: Agriculture and Allied Sectors – Contri
+ bution to National Income – Cropping Pattern – Agricultural Production
+  and Productivity – Green Revelation – Irrigation – Agricultural Fin
+ ance and Marketing – Agricultural Pricing – Agricultural Subsidies and
+  Food Security – Agricultural Labour – Growth and Performance of Allie
+ d Sectors · revise 6
+DESCRIPTION:New today:\n• 2. National Income: Concepts & Components of Na
+ tional Income – Measurement Methods – National Income Estimates in Ind
+ ia and its Trends – Sectoral Contribution – Per Capita Income (2. జ
+ ాతీయ ఆదాయం: జాతీయ ఆదాయ భావనల
+ ు\, అంశాలు – గణన పద్ధతులు – భా
+ రతదేశంలో జాతీయ ఆదాయ అంచనాల
+ ు\, ధోరణులు – రంగాల వారీ వాటా 
+ – తలసరి ఆదాయం)\n• 3. Primary and Secondary Sectors
+ : Agriculture and Allied Sectors – Contribution to National Income – C
+ ropping Pattern – Agricultural Production and Productivity – Green Rev
+ elation – Irrigation – Agricultural Finance and Marketing – Agricult
+ ural Pricing – Agricultural Subsidies and Food Security – Agricultural
+  Labour – Growth and Performance of Allied Sectors (3. ప్రాథ
+ మిక\, ద్వితీయ రంగాలు: వ్యవసా
+ యం\, అనుబంధ రంగాలు – జాతీయ ఆద
+ ాయంలో వాటా – పంటల సరళి – వ్య
+ వసాయ ఉత్పత్తి\, ఉత్పాదకత – హ
+ రిత విప్లవం – నీటిపారుదల – వ
+ ్యవసాయ రుణాలు\, మార్కెటింగ్ 
+ – వ్యవసాయ ధరలు – వ్యవసాయ సబ్
+ సిడీలు\, ఆహార భద్రత – వ్యవసా
+ య కార్మికులు – అనుబంధ రంగాల 
+ వృద్ధి\, పనితీరు)\nRevise today:\n• 3. Distinc
+ tive Features of the Indian Federalism – Distribution of Legislative\, F
+ inancial and Administrative Powers between the Union and States.\n• 4. U
+ nion and State Government – President – Prime Minister and Council of 
+ Ministers\; Governor\, Chief Minister and Council of Ministers – Powers 
+ and Functions.\n• 1. Indian Social Structure: Salient Features of Indian
+  society: Family\, Marriage\, Kinship\, Caste\, Tribe\, Ethnicity\, Religi
+ on and Women.\n• 2. Social Issues: Inequality and Exclusion: Casteism\, 
+ Communalism\, Regionalism\, Violence against Women\, Child Labour\, Human 
+ trafficking\, Disability\, Aged and Third / Trans-Gender Issues.\n• 5. S
+ ociety in Telangana: Socio- Cultural Features and Issues in Telangana\; Ve
+ tti\, Jogini\, Devadasi System\, Child Labour\, Girl Child\, Flourosis\, M
+ igration\, Farmer’s\; Artisanal and Service Communities in Distress.\n
+ • 1. Demography: Demographic Features of Indian Population – Size and 
+ Growth Rate of Population – Demographic Dividend – Sectoral Distributi
+ on of Population – Population Policies of India\nMark them in your Kalpa
+  tracker.
 CATEGORIES:Study plan
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -1124,13 +743,67 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tgpsc-group3-plan-20261229@kalpalabs
-DTSTAMP:20261110T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;TZID=Asia/Kolkata:20261229T073000
 DTEND;TZID=Asia/Kolkata:20261229T083000
-SUMMARY:TGPSC Group 3 · Day 50: revise 2
-DESCRIPTION:Revise today:\n• External sector: balance of payments\, trade
-  and FDI\n• Economic reforms of 1991: liberalisation\, privatisation\, g
- lobalisation\nMark them in your Kalpa tracker.
+SUMMARY:TGPSC Group 3 · Day 18: 4. Industry and Services Sectors: Growth a
+ nd Structure of Industry in India – Contribution to National Income –I
+ ndustrial Policies – Large Scale Industries – MSMEs – Industrial Fin
+ ance – Contribution of Services Sector to National Income – Importance
+  of Services Sector – Sub Sectors of Services – Economic Infrastructur
+ e – India’s Foreign Trade + 5. Planning\, NITI Aayog and Public Financ
+ e: Objectives of India’s Five Year Plans – Targets\, Achievements and 
+ Failures of Five Year Plans – NITI Aayog – Budget in India – Concept
+ s of Budget Deficits – FRBM – Recent Union Budgets – Public Revenue\
+ , Public Expenditure and Public Debt – Finance Commissions · revise 6
+DESCRIPTION:New today:\n• 4. Industry and Services Sectors: Growth and St
+ ructure of Industry in India – Contribution to National Income –Indust
+ rial Policies – Large Scale Industries – MSMEs – Industrial Finance 
+ – Contribution of Services Sector to National Income – Importance of S
+ ervices Sector – Sub Sectors of Services – Economic Infrastructure –
+  India’s Foreign Trade (4. పరిశ్రమ\, సేవా రం
+ గాలు: భారతదేశంలో పరిశ్రమల వ
+ ృద్ధి\, నిర్మాణం – జాతీయ ఆదా
+ యంలో వాటా – పారిశ్రామిక విధ
+ ానాలు – భారీ పరిశ్రమలు – MSMEల
+ ు – పారిశ్రామిక విత్తం – జాత
+ ీయ ఆదాయంలో సేవా రంగం వాటా – 
+ సేవా రంగ ప్రాముఖ్యం – సేవా ర
+ ంగ ఉప రంగాలు – ఆర్థిక మౌలిక 
+ సదుపాయాలు – భారత విదేశీ వాణ
+ ిజ్యం)\n• 5. Planning\, NITI Aayog and Public Finance: Objecti
+ ves of India’s Five Year Plans – Targets\, Achievements and Failures o
+ f Five Year Plans – NITI Aayog – Budget in India – Concepts of Budge
+ t Deficits – FRBM – Recent Union Budgets – Public Revenue\, Public E
+ xpenditure and Public Debt – Finance Commissions (5. ప్రణాళ
+ ికలు\, నీతి ఆయోగ్\, ప్రభుత్వ వ
+ ిత్తం: భారత పంచవర్ష ప్రణాళి
+ కల లక్ష్యాలు – పంచవర్ష ప్రణ
+ ాళికల లక్ష్యాలు\, విజయాలు\, వ
+ ైఫల్యాలు – నీతి ఆయోగ్ – భారత
+ దేశంలో బడ్జెట్ – బడ్జెట్ లో
+ టు భావనలు – FRBM – ఇటీవలి కేంద్
+ ర బడ్జెట్లు – ప్రభుత్వ రాబడ
+ ి\, ప్రభుత్వ వ్యయం\, ప్రభుత్వ 
+ రుణం – ఆర్థిక సంఘాలు)\nRevise today:\n
+ • 5. Indian Constitution\; Amendment Procedures and Amendment Acts.\n•
+  6. Rural and Urban Governance with special reference to the 73rd and 74th
+  Amendment Acts.\n• 3. Social Movements: Peasant Movement\, Tribal movem
+ ent\, Backward Classes Movement\, Dalit Movement\, Environmental Movement\
+ , Women’s Movement\, Regional Autonomy Movement\, Human Rights / Civil R
+ ights Movement.\n• 4. Social Policies and Welfare Programmes: Affirmativ
+ e Policies for SCs\, STs\, OBC\, Women\, Minorities\, Labour\, Disabled an
+ d Children\; Welfare Programmes: Employment\, Poverty Alleviation Programm
+ es\; Rural and Urban\, Women and Child Welfare\, Tribal Welfare.\n• 2. N
+ ational Income: Concepts & Components of National Income – Measurement M
+ ethods – National Income Estimates in India and its Trends – Sectoral 
+ Contribution – Per Capita Income\n• 3. Primary and Secondary Sectors: 
+ Agriculture and Allied Sectors – Contribution to National Income – Cro
+ pping Pattern – Agricultural Production and Productivity – Green Revel
+ ation – Irrigation – Agricultural Finance and Marketing – Agricultur
+ al Pricing – Agricultural Subsidies and Food Security – Agricultural L
+ abour – Growth and Performance of Allied Sectors\nMark them in your Kalp
+ a tracker.
 CATEGORIES:Study plan
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -1140,13 +813,58 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tgpsc-group3-plan-20261230@kalpalabs
-DTSTAMP:20261110T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;TZID=Asia/Kolkata:20261230T073000
 DTEND;TZID=Asia/Kolkata:20261230T083000
-SUMMARY:TGPSC Group 3 · Day 51: revise 2
-DESCRIPTION:Revise today:\n• Hyderabad State economy and Telangana's unde
- r-development in united AP\n• Land reforms: abolition of jagirdari and z
- amindari\; tenancy\nMark them in your Kalpa tracker.
+SUMMARY:TGPSC Group 3 · Day 19: 1. Structure and Growth of Telangana Econo
+ my: Telangana Economy in Undivided Andhra Pradesh (1956-2014) – State Fi
+ nances ( Dhar Commission\, Wanchu Committee\, Lalit Committee\, Bhargava C
+ ommittee) – Land Reforms - Growth and Development of Telangana Economy S
+ ince 2014 – Sectoral Contribution to State Income – Per Capita Income 
+ + 2. Demography and HRD: Size and Growth Rate of Population – Demographi
+ c Features of Telangana Economy – Age Structure of Population – Demogr
+ aphic Dividend. · revise 6
+DESCRIPTION:New today:\n• 1. Structure and Growth of Telangana Economy: T
+ elangana Economy in Undivided Andhra Pradesh (1956-2014) – State Finance
+ s ( Dhar Commission\, Wanchu Committee\, Lalit Committee\, Bhargava Commit
+ tee) – Land Reforms - Growth and Development of Telangana Economy Since 
+ 2014 – Sectoral Contribution to State Income – Per Capita Income (1. 
+ తెలంగాణ ఆర్థిక వ్యవస్థ నిర
+ ్మాణం\, వృద్ధి: ఉమ్మడి ఆంధ్ర
+ ప్రదేశ్‌లో తెలంగాణ ఆర్థిక 
+ వ్యవస్థ (1956-2014) – రాష్ట్ర ఆర్థ
+ ిక స్థితి (ధర్ కమిషన్\, వాంఛూ 
+ కమిటీ\, లలిత్ కమిటీ\, భార్గవ క
+ మిటీ) – భూ సంస్కరణలు - 2014 నుంచ
+ ి తెలంగాణ ఆర్థిక వ్యవస్థ వృ
+ ద్ధి\, అభివృద్ధి – రాష్ట్ర ఆ
+ దాయంలో రంగాల వారీ వాటా – తలస
+ రి ఆదాయం)\n• 2. Demography and HRD: Size and Growth Rate o
+ f Population – Demographic Features of Telangana Economy – Age Structu
+ re of Population – Demographic Dividend. (2. జనాభా\, మాన
+ వ వనరుల అభివృద్ధి: జనాభా పరి
+ మాణం\, వృద్ధి రేటు – తెలంగాణ 
+ జనాభా లక్షణాలు – జనాభా వయో న
+ ిర్మాణం – జనాభా లాభాంశం.)\nRevise 
+ today:\n• 7. Electoral Mechanism: Electoral Laws\, Election Commission\,
+  Political Parties\, Anti defection Law and Electoral Reforms.\n• 8. Jud
+ icial System in India – Judicial Review\; Judicial Activism\; Supreme Co
+ urt and High Courts.\n• 5. Society in Telangana: Socio- Cultural Feature
+ s and Issues in Telangana\; Vetti\, Jogini\, Devadasi System\, Child Labou
+ r\, Girl Child\, Flourosis\, Migration\, Farmer’s\; Artisanal and Servic
+ e Communities in Distress.\n• 1. Demography: Demographic Features of Ind
+ ian Population – Size and Growth Rate of Population – Demographic Divi
+ dend – Sectoral Distribution of Population – Population Policies of In
+ dia\n• 4. Industry and Services Sectors: Growth and Structure of Industr
+ y in India – Contribution to National Income –Industrial Policies – 
+ Large Scale Industries – MSMEs – Industrial Finance – Contribution o
+ f Services Sector to National Income – Importance of Services Sector –
+  Sub Sectors of Services – Economic Infrastructure – India’s Foreign
+  Trade\n• 5. Planning\, NITI Aayog and Public Finance: Objectives of Ind
+ ia’s Five Year Plans – Targets\, Achievements and Failures of Five Yea
+ r Plans – NITI Aayog – Budget in India – Concepts of Budget Deficits
+  – FRBM – Recent Union Budgets – Public Revenue\, Public Expenditure
+  and Public Debt – Finance Commissions\nMark them in your Kalpa tracker.
 CATEGORIES:Study plan
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -1156,13 +874,64 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tgpsc-group3-plan-20261231@kalpalabs
-DTSTAMP:20261110T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;TZID=Asia/Kolkata:20261231T073000
 DTEND;TZID=Asia/Kolkata:20261231T083000
-SUMMARY:TGPSC Group 3 · Day 52: revise 2
-DESCRIPTION:Revise today:\n• Telangana agriculture and irrigation (tanks\
- , Mission Kakatiya\, projects)\n• Industry\, services and the IT sector 
- in Telangana\nMark them in your Kalpa tracker.
+SUMMARY:TGPSC Group 3 · Day 20: 3. Agriculture and Allied Sectors: Importa
+ nce of Agriculture – Trends in Growth Rate of Agriculture – Contributi
+ on of Agriculture and Allied Sectors to GSDP/GSVA – Land Use and Land Ho
+ ldings Pattern – Cropping Pattern – Irrigation – Growth and Developm
+ ent of Allied Sectors – Agricultural Policies and Programmes + 4. Indust
+ ry and Service Sectors: Structure and Growth of Industry – Contribution 
+ of Industry to GSDP/GSVA – MSME – Industrial Policies – Components\,
+  Structure and Growth of Services Sector – Its Contribution to GSDP/GSVA
+  – Social and Economic Infrastructure · revise 6
+DESCRIPTION:New today:\n• 3. Agriculture and Allied Sectors: Importance o
+ f Agriculture – Trends in Growth Rate of Agriculture – Contribution of
+  Agriculture and Allied Sectors to GSDP/GSVA – Land Use and Land Holding
+ s Pattern – Cropping Pattern – Irrigation – Growth and Development o
+ f Allied Sectors – Agricultural Policies and Programmes (3. వ్యవ
+ సాయం\, అనుబంధ రంగాలు: వ్యవసా
+ య ప్రాముఖ్యం – వ్యవసాయ వృద్
+ ధి రేటులో ధోరణులు – GSDP/GSVAలో వ్
+ యవసాయం\, అనుబంధ రంగాల వాటా – 
+ భూ వినియోగం\, భూకమతాల సరళి – 
+ పంటల సరళి – నీటిపారుదల – అను
+ బంధ రంగాల వృద్ధి\, అభివృద్ధి
+  – వ్యవసాయ విధానాలు\, కార్యక
+ ్రమాలు)\n• 4. Industry and Service Sectors: Structure and Gr
+ owth of Industry – Contribution of Industry to GSDP/GSVA – MSME – In
+ dustrial Policies – Components\, Structure and Growth of Services Sector
+  – Its Contribution to GSDP/GSVA – Social and Economic Infrastructure 
+ (4. పరిశ్రమ\, సేవా రంగాలు: పరిశ
+ ్రమల నిర్మాణం\, వృద్ధి – GSDP/GSVA
+ లో పరిశ్రమల వాటా – MSME – పారిశ
+ ్రామిక విధానాలు – సేవా రంగం 
+ అంశాలు\, నిర్మాణం\, వృద్ధి – GSD
+ P/GSVAలో దాని వాటా – సామాజిక\, ఆర
+ ్థిక మౌలిక సదుపాయాలు)\nRevise today:\n
+ • 9. a) Special Constitutional Provisions for Scheduled Castes\, Schedul
+ ed Tribes\, Backward Classes\, Women\, Minorities and Economically Weaker 
+ Sections (EWS). b) National Commissions for the Enforcement – National C
+ ommission for Scheduled Castes\, Scheduled Tribes\, Backward Classes\, Wom
+ en\, Minorities and Human Rights.\n• 10. National Integration issues and
+  challenges: Insurgency\; Internal Security\; Inter-State Disputes.\n• 2
+ . National Income: Concepts & Components of National Income – Measuremen
+ t Methods – National Income Estimates in India and its Trends – Sector
+ al Contribution – Per Capita Income\n• 3. Primary and Secondary Sector
+ s: Agriculture and Allied Sectors – Contribution to National Income – 
+ Cropping Pattern – Agricultural Production and Productivity – Green Re
+ velation – Irrigation – Agricultural Finance and Marketing – Agricul
+ tural Pricing – Agricultural Subsidies and Food Security – Agricultura
+ l Labour – Growth and Performance of Allied Sectors\n• 1. Structure an
+ d Growth of Telangana Economy: Telangana Economy in Undivided Andhra Prade
+ sh (1956-2014) – State Finances ( Dhar Commission\, Wanchu Committee\, L
+ alit Committee\, Bhargava Committee) – Land Reforms - Growth and Develop
+ ment of Telangana Economy Since 2014 – Sectoral Contribution to State In
+ come – Per Capita Income\n• 2. Demography and HRD: Size and Growth Rat
+ e of Population – Demographic Features of Telangana Economy – Age Stru
+ cture of Population – Demographic Dividend.\nMark them in your Kalpa tra
+ cker.
 CATEGORIES:Study plan
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -1172,13 +941,55 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tgpsc-group3-plan-20270101@kalpalabs
-DTSTAMP:20261110T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;TZID=Asia/Kolkata:20270101T073000
 DTEND;TZID=Asia/Kolkata:20270101T083000
-SUMMARY:TGPSC Group 3 · Day 53: revise 2
-DESCRIPTION:Revise today:\n• Telangana budget\, GSDP and per capita incom
- e\n• Welfare and development schemes of Telangana\nMark them in your Kal
- pa tracker.
+SUMMARY:TGPSC Group 3 · Day 21: 5. State Finances\, Budget and Welfare Pol
+ icies: State Revenue\, Expenditure and Debt – State Budgets – Welfare 
+ Policies of the State + 1. Growth and Development: Concepts of Growth and 
+ Development – Characteristics of Development and Underdevelopment – Me
+ asurement of Economic Growth and Development – Human Development – Hum
+ an Development Indices – Human Development Reports · revise 6
+DESCRIPTION:New today:\n• 5. State Finances\, Budget and Welfare Policies
+ : State Revenue\, Expenditure and Debt – State Budgets – Welfare Polic
+ ies of the State (5. రాష్ట్ర విత్తం\, బడ్
+ జెట్\, సంక్షేమ విధానాలు: రాష
+ ్ట్ర రాబడి\, వ్యయం\, రుణం – రా
+ ష్ట్ర బడ్జెట్లు – రాష్ట్ర స
+ ంక్షేమ విధానాలు)\n• 1. Growth and Developmen
+ t: Concepts of Growth and Development – Characteristics of Development a
+ nd Underdevelopment – Measurement of Economic Growth and Development –
+  Human Development – Human Development Indices – Human Development Rep
+ orts (1. వృద్ధి\, అభివృద్ధి: వృద్ధ
+ ి\, అభివృద్ధి భావనలు – అభివృ
+ ద్ధి\, అల్పాభివృద్ధి లక్షణా
+ లు – ఆర్థిక వృద్ధి\, అభివృద్
+ ధి కొలమానం – మానవాభివృద్ధి 
+ – మానవాభివృద్ధి సూచీలు – మా
+ నవాభివృద్ధి నివేదికలు)\nRevise tod
+ ay:\n• 1. Indian Social Structure: Salient Features of Indian society: F
+ amily\, Marriage\, Kinship\, Caste\, Tribe\, Ethnicity\, Religion and Wome
+ n.\n• 2. Social Issues: Inequality and Exclusion: Casteism\, Communalism
+ \, Regionalism\, Violence against Women\, Child Labour\, Human trafficking
+ \, Disability\, Aged and Third / Trans-Gender Issues.\n• 4. Industry and
+  Services Sectors: Growth and Structure of Industry in India – Contribut
+ ion to National Income –Industrial Policies – Large Scale Industries 
+ – MSMEs – Industrial Finance – Contribution of Services Sector to Na
+ tional Income – Importance of Services Sector – Sub Sectors of Service
+ s – Economic Infrastructure – India’s Foreign Trade\n• 5. Planning
+ \, NITI Aayog and Public Finance: Objectives of India’s Five Year Plans 
+ – Targets\, Achievements and Failures of Five Year Plans – NITI Aayog 
+ – Budget in India – Concepts of Budget Deficits – FRBM – Recent Un
+ ion Budgets – Public Revenue\, Public Expenditure and Public Debt – Fi
+ nance Commissions\n• 3. Agriculture and Allied Sectors: Importance of Ag
+ riculture – Trends in Growth Rate of Agriculture – Contribution of Agr
+ iculture and Allied Sectors to GSDP/GSVA – Land Use and Land Holdings Pa
+ ttern – Cropping Pattern – Irrigation – Growth and Development of Al
+ lied Sectors – Agricultural Policies and Programmes\n• 4. Industry and
+  Service Sectors: Structure and Growth of Industry – Contribution of Ind
+ ustry to GSDP/GSVA – MSME – Industrial Policies – Components\, Struc
+ ture and Growth of Services Sector – Its Contribution to GSDP/GSVA – S
+ ocial and Economic Infrastructure\nMark them in your Kalpa tracker.
 CATEGORIES:Study plan
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -1188,13 +999,52 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tgpsc-group3-plan-20270102@kalpalabs
-DTSTAMP:20261110T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;TZID=Asia/Kolkata:20270102T073000
 DTEND;TZID=Asia/Kolkata:20270102T083000
-SUMMARY:TGPSC Group 3 · Day 54: revise 2
-DESCRIPTION:Revise today:\n• Regional and social inequality in developmen
- t\n• Development and displacement\; land acquisition and rehabilitation\
- nMark them in your Kalpa tracker.
+SUMMARY:TGPSC Group 3 · Day 22: 2. Social Development: Social Infrastructu
+ re – Health and Education – Social Sector – Social Inequalities – 
+ Caste – Gender – Religion – Social Transformation – Social Securit
+ y + 3. Poverty and Unemployment: Concepts of Poverty – Measurement of Po
+ verty – Income Inequalities - Concepts of Unemployment – Poverty\, Une
+ mployment and Welfare Programmes · revise 8
+DESCRIPTION:New today:\n• 2. Social Development: Social Infrastructure 
+ – Health and Education – Social Sector – Social Inequalities – Cas
+ te – Gender – Religion – Social Transformation – Social Security (
+ 2. సామాజిక అభివృద్ధి: సామాజి
+ క మౌలిక సదుపాయాలు – ఆరోగ్యం\
+ , విద్య – సామాజిక రంగం – సామా
+ జిక అసమానతలు – కులం – లింగం 
+ – మతం – సామాజిక పరివర్తన – స
+ ామాజిక భద్రత)\n• 3. Poverty and Unemployment: Conc
+ epts of Poverty – Measurement of Poverty – Income Inequalities - Conce
+ pts of Unemployment – Poverty\, Unemployment and Welfare Programmes (3. 
+ పేదరికం\, నిరుద్యోగం: పేదరిక
+ ం భావనలు – పేదరికం కొలమానం –
+  ఆదాయ అసమానతలు - నిరుద్యోగం 
+ భావనలు – పేదరికం\, నిరుద్యోగ
+ ం\, సంక్షేమ కార్యక్రమాలు)\nRevise 
+ today:\n• 1. Current Affairs – Regional\, National & International.\n
+ • 2. International Relations and Events.\n• 3. Social Movements: Peasa
+ nt Movement\, Tribal movement\, Backward Classes Movement\, Dalit Movement
+ \, Environmental Movement\, Women’s Movement\, Regional Autonomy Movemen
+ t\, Human Rights / Civil Rights Movement.\n• 4. Social Policies and Welf
+ are Programmes: Affirmative Policies for SCs\, STs\, OBC\, Women\, Minorit
+ ies\, Labour\, Disabled and Children\; Welfare Programmes: Employment\, Po
+ verty Alleviation Programmes\; Rural and Urban\, Women and Child Welfare\,
+  Tribal Welfare.\n• 1. Structure and Growth of Telangana Economy: Telang
+ ana Economy in Undivided Andhra Pradesh (1956-2014) – State Finances ( D
+ har Commission\, Wanchu Committee\, Lalit Committee\, Bhargava Committee) 
+ – Land Reforms - Growth and Development of Telangana Economy Since 2014 
+ – Sectoral Contribution to State Income – Per Capita Income\n• 2. De
+ mography and HRD: Size and Growth Rate of Population – Demographic Featu
+ res of Telangana Economy – Age Structure of Population – Demographic D
+ ividend.\n• 5. State Finances\, Budget and Welfare Policies: State Reven
+ ue\, Expenditure and Debt – State Budgets – Welfare Policies of the St
+ ate\n• 1. Growth and Development: Concepts of Growth and Development –
+  Characteristics of Development and Underdevelopment – Measurement of Ec
+ onomic Growth and Development – Human Development – Human Development 
+ Indices – Human Development Reports\nMark them in your Kalpa tracker.
 CATEGORIES:Study plan
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -1204,13 +1054,52 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tgpsc-group3-plan-20270103@kalpalabs
-DTSTAMP:20261110T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;TZID=Asia/Kolkata:20270103T073000
 DTEND;TZID=Asia/Kolkata:20270103T083000
-SUMMARY:TGPSC Group 3 · Day 55: revise 2
-DESCRIPTION:Revise today:\n• Impact of economic reforms on growth\, pover
- ty and inequality\n• Sustainable development and the SDGs\nMark them in 
- your Kalpa tracker.
+SUMMARY:TGPSC Group 3 · Day 23: 4. Regional Inequalities: Urbanization –
+  Migration – Land Acquisition – Resettlement and Rehabilitation + 5. E
+ nvironment and Sustainable Development: Concepts of Environment – Enviro
+ nmental Protection and Sustainable Development – Types of Pollution – 
+ Pollution Control – Effects of Environment – Environmental Policies of
+  India · revise 8
+DESCRIPTION:New today:\n• 4. Regional Inequalities: Urbanization – Migr
+ ation – Land Acquisition – Resettlement and Rehabilitation (4. ప్
+ రాంతీయ అసమానతలు: పట్టణీకరణ 
+ – వలసలు – భూసేకరణ – పునరావాస
+ ం\, పునర్నిర్మాణం)\n• 5. Environment and Sus
+ tainable Development: Concepts of Environment – Environmental Protection
+  and Sustainable Development – Types of Pollution – Pollution Control 
+ – Effects of Environment – Environmental Policies of India (5. పర
+ ్యావరణం\, సుస్థిర అభివృద్ధి:
+  పర్యావరణ భావనలు – పర్యావరణ 
+ పరిరక్షణ\, సుస్థిర అభివృద్ధ
+ ి – కాలుష్య రకాలు – కాలుష్య 
+ నియంత్రణ – పర్యావరణ ప్రభావ
+ ాలు – భారత పర్యావరణ విధానాల
+ ు)\nRevise today:\n• 3. General Science\; India’s Achievements in Sc
+ ience and Technology.\n• 4. Environmental Issues\; Disaster Management- 
+ Prevention and Mitigation Strategies.\n• 5. Society in Telangana: Socio-
+  Cultural Features and Issues in Telangana\; Vetti\, Jogini\, Devadasi Sys
+ tem\, Child Labour\, Girl Child\, Flourosis\, Migration\, Farmer’s\; Art
+ isanal and Service Communities in Distress.\n• 1. Demography: Demographi
+ c Features of Indian Population – Size and Growth Rate of Population –
+  Demographic Dividend – Sectoral Distribution of Population – Populati
+ on Policies of India\n• 3. Agriculture and Allied Sectors: Importance of
+  Agriculture – Trends in Growth Rate of Agriculture – Contribution of 
+ Agriculture and Allied Sectors to GSDP/GSVA – Land Use and Land Holdings
+  Pattern – Cropping Pattern – Irrigation – Growth and Development of
+  Allied Sectors – Agricultural Policies and Programmes\n• 4. Industry 
+ and Service Sectors: Structure and Growth of Industry – Contribution of 
+ Industry to GSDP/GSVA – MSME – Industrial Policies – Components\, St
+ ructure and Growth of Services Sector – Its Contribution to GSDP/GSVA 
+ – Social and Economic Infrastructure\n• 2. Social Development: Social 
+ Infrastructure – Health and Education – Social Sector – Social Inequ
+ alities – Caste – Gender – Religion – Social Transformation – So
+ cial Security\n• 3. Poverty and Unemployment: Concepts of Poverty – Me
+ asurement of Poverty – Income Inequalities - Concepts of Unemployment 
+ – Poverty\, Unemployment and Welfare Programmes\nMark them in your Kalpa
+  tracker.
 CATEGORIES:Study plan
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -1220,12 +1109,115 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tgpsc-group3-plan-20270104@kalpalabs
-DTSTAMP:20261110T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;TZID=Asia/Kolkata:20270104T073000
 DTEND;TZID=Asia/Kolkata:20270104T083000
-SUMMARY:TGPSC Group 3 · Day 56: revise 2
-DESCRIPTION:Revise today:\n• Environment and climate change policies\n•
-  Science\, technology and economic development\nMark them in your Kalpa tr
+SUMMARY:TGPSC Group 3 · Day 24: revise 8
+DESCRIPTION:Revise today:\n• 5. World Geography\, Indian Geography and Ge
+ ography of Telangana State.\n• 6. History and Cultural Heritage of India
+ .\n• 2. National Income: Concepts & Components of National Income – Me
+ asurement Methods – National Income Estimates in India and its Trends 
+ – Sectoral Contribution – Per Capita Income\n• 3. Primary and Second
+ ary Sectors: Agriculture and Allied Sectors – Contribution to National I
+ ncome – Cropping Pattern – Agricultural Production and Productivity 
+ – Green Revelation – Irrigation – Agricultural Finance and Marketing
+  – Agricultural Pricing – Agricultural Subsidies and Food Security –
+  Agricultural Labour – Growth and Performance of Allied Sectors\n• 5. 
+ State Finances\, Budget and Welfare Policies: State Revenue\, Expenditure 
+ and Debt – State Budgets – Welfare Policies of the State\n• 1. Growt
+ h and Development: Concepts of Growth and Development – Characteristics 
+ of Development and Underdevelopment – Measurement of Economic Growth and
+  Development – Human Development – Human Development Indices – Human
+  Development Reports\n• 4. Regional Inequalities: Urbanization – Migra
+ tion – Land Acquisition – Resettlement and Rehabilitation\n• 5. Envi
+ ronment and Sustainable Development: Concepts of Environment – Environme
+ ntal Protection and Sustainable Development – Types of Pollution – Pol
+ lution Control – Effects of Environment – Environmental Policies of In
+ dia\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tgpsc-group3-plan-20270105@kalpalabs
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=Asia/Kolkata:20270105T073000
+DTEND;TZID=Asia/Kolkata:20270105T083000
+SUMMARY:TGPSC Group 3 · Day 25: revise 6
+DESCRIPTION:Revise today:\n• 7. Society\, Culture\, Heritage\, Arts and L
+ iterature of Telangana.\n• 8. Policies of Telangana State.\n• 4. Indus
+ try and Services Sectors: Growth and Structure of Industry in India – Co
+ ntribution to National Income –Industrial Policies – Large Scale Indus
+ tries – MSMEs – Industrial Finance – Contribution of Services Sector
+  to National Income – Importance of Services Sector – Sub Sectors of S
+ ervices – Economic Infrastructure – India’s Foreign Trade\n• 5. Pl
+ anning\, NITI Aayog and Public Finance: Objectives of India’s Five Year 
+ Plans – Targets\, Achievements and Failures of Five Year Plans – NITI 
+ Aayog – Budget in India – Concepts of Budget Deficits – FRBM – Rec
+ ent Union Budgets – Public Revenue\, Public Expenditure and Public Debt 
+ – Finance Commissions\n• 2. Social Development: Social Infrastructure 
+ – Health and Education – Social Sector – Social Inequalities – Cas
+ te – Gender – Religion – Social Transformation – Social Security\n
+ • 3. Poverty and Unemployment: Concepts of Poverty – Measurement of Po
+ verty – Income Inequalities - Concepts of Unemployment – Poverty\, Une
+ mployment and Welfare Programmes\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tgpsc-group3-plan-20270106@kalpalabs
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=Asia/Kolkata:20270106T073000
+DTEND;TZID=Asia/Kolkata:20270106T083000
+SUMMARY:TGPSC Group 3 · Day 26: revise 6
+DESCRIPTION:Revise today:\n• 9. Social Exclusion\, Rights Issues and Incl
+ usive Policies.\n• 10. Logical Reasoning\; Analytical Ability and Data I
+ nterpretation.\n• 1. Structure and Growth of Telangana Economy: Telangan
+ a Economy in Undivided Andhra Pradesh (1956-2014) – State Finances ( Dha
+ r Commission\, Wanchu Committee\, Lalit Committee\, Bhargava Committee) 
+ – Land Reforms - Growth and Development of Telangana Economy Since 2014 
+ – Sectoral Contribution to State Income – Per Capita Income\n• 2. De
+ mography and HRD: Size and Growth Rate of Population – Demographic Featu
+ res of Telangana Economy – Age Structure of Population – Demographic D
+ ividend.\n• 4. Regional Inequalities: Urbanization – Migration – Lan
+ d Acquisition – Resettlement and Rehabilitation\n• 5. Environment and 
+ Sustainable Development: Concepts of Environment – Environmental Protect
+ ion and Sustainable Development – Types of Pollution – Pollution Contr
+ ol – Effects of Environment – Environmental Policies of India\nMark th
+ em in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tgpsc-group3-plan-20270107@kalpalabs
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=Asia/Kolkata:20270107T073000
+DTEND;TZID=Asia/Kolkata:20270107T083000
+SUMMARY:TGPSC Group 3 · Day 27: revise 4
+DESCRIPTION:Revise today:\n• 11. Basic English. (8th Class Standard)\n•
+  1. Satavahanas\, Ikshvakus\, Vishnukundins\, Mudigonda and Vemulawada Cha
+ lukyas and their contribution to culture\; Social and Religious conditions
+ \; Buddhism and Jainism in Ancient Telangana\; Growth of Language and Lite
+ rature\, Art and Architecture.\n• 3. Agriculture and Allied Sectors: Imp
+ ortance of Agriculture – Trends in Growth Rate of Agriculture – Contri
+ bution of Agriculture and Allied Sectors to GSDP/GSVA – Land Use and Lan
+ d Holdings Pattern – Cropping Pattern – Irrigation – Growth and Deve
+ lopment of Allied Sectors – Agricultural Policies and Programmes\n• 4.
+  Industry and Service Sectors: Structure and Growth of Industry – Contri
+ bution of Industry to GSDP/GSVA – MSME – Industrial Policies – Compo
+ nents\, Structure and Growth of Services Sector – Its Contribution to GS
+ DP/GSVA – Social and Economic Infrastructure\nMark them in your Kalpa tr
  acker.
 CATEGORIES:Study plan
 BEGIN:VALARM
@@ -1235,11 +1227,372 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:tgpsc-group3-plan-20270108@kalpalabs
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=Asia/Kolkata:20270108T073000
+DTEND;TZID=Asia/Kolkata:20270108T083000
+SUMMARY:TGPSC Group 3 · Day 28: revise 4
+DESCRIPTION:Revise today:\n• 2. The establishment of Kakatiya kingdom and
+  their contribution to socio-cultural development. Growth of Language and 
+ Literature under the Kakatiyas\; Popular protest against Kakatiyas: Sammak
+ ka - Sarakka Revolt\; Art\, Architecture and Fine Arts. Rachakonda and Dev
+ erakonda Velamas\, Social and Religious Conditions\; Growth of Language an
+ d Literature\, Socio- Cultural contribution of Qutubshahis - Growth of Lan
+ guage\, Literature\, Art\, Architecture\, Festivals\, Dance\, and Music. E
+ mergence of Composite Culture.\n• 3. Asaf Jahi Dynasty\; Nizam-British R
+ elations: Salarjung Reforms and their impact\; Socio - Cultural- Religious
+  Conditions under the Nizams: Educational Reforms\, Establishment of Osman
+ ia University\; Growth of Employment and the Rise of Middle Classes.\n• 
+ 5. State Finances\, Budget and Welfare Policies: State Revenue\, Expenditu
+ re and Debt – State Budgets – Welfare Policies of the State\n• 1. Gr
+ owth and Development: Concepts of Growth and Development – Characteristi
+ cs of Development and Underdevelopment – Measurement of Economic Growth 
+ and Development – Human Development – Human Development Indices – Hu
+ man Development Reports\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tgpsc-group3-plan-20270109@kalpalabs
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=Asia/Kolkata:20270109T073000
+DTEND;TZID=Asia/Kolkata:20270109T083000
+SUMMARY:TGPSC Group 3 · Day 29: revise 4
+DESCRIPTION:Revise today:\n• 4. Socio-cultural and Political Awakening in
+  Telangana: Role of Arya Samaj-Andhra Mahasabha\; Andhra Saraswatha Parish
+ at\, Literary and Library movements\, Adi- Hindu movement\, Andhra Mahila 
+ Sabha and the growth of Women’s movement\; Tribal Revolts\, Ramji Gond a
+ nd Kumaram Bheem\, -The Telangana Peasant Armed Struggle \; Causes and Con
+ sequences.\n• 5. Integration of Hyderabad State into Indian Union and fo
+ rmation of Andhra Pradesh. Gentlemen Agreement\; Mulki Movement 1952-56\; 
+ Violation of Safeguards – Regional imbalances - Assertion of Telangana i
+ dentity\; Agitation for Separate Telangana State 1969-70 - Growth of popul
+ ar protest against discrimination and movements towards the formation of T
+ elangana State 1971-2014.\n• 2. Social Development: Social Infrastructur
+ e – Health and Education – Social Sector – Social Inequalities – C
+ aste – Gender – Religion – Social Transformation – Social Security
+ \n• 3. Poverty and Unemployment: Concepts of Poverty – Measurement of 
+ Poverty – Income Inequalities - Concepts of Unemployment – Poverty\, U
+ nemployment and Welfare Programmes\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tgpsc-group3-plan-20270110@kalpalabs
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=Asia/Kolkata:20270110T073000
+DTEND;TZID=Asia/Kolkata:20270110T083000
+SUMMARY:TGPSC Group 3 · Day 30: revise 4
+DESCRIPTION:Revise today:\n• 1. Evolution of the Indian Constitution – 
+ Nature and salient features – Preamble.\n• 2. Fundamental Rights – D
+ irective Principles of the State Policy – Fundamental Duties.\n• 4. Re
+ gional Inequalities: Urbanization – Migration – Land Acquisition – R
+ esettlement and Rehabilitation\n• 5. Environment and Sustainable Develop
+ ment: Concepts of Environment – Environmental Protection and Sustainable
+  Development – Types of Pollution – Pollution Control – Effects of E
+ nvironment – Environmental Policies of India\nMark them in your Kalpa tr
+ acker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tgpsc-group3-plan-20270111@kalpalabs
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=Asia/Kolkata:20270111T073000
+DTEND;TZID=Asia/Kolkata:20270111T083000
+SUMMARY:TGPSC Group 3 · Day 31: revise 2
+DESCRIPTION:Revise today:\n• 3. Distinctive Features of the Indian Federa
+ lism – Distribution of Legislative\, Financial and Administrative Powers
+  between the Union and States.\n• 4. Union and State Government – Pres
+ ident – Prime Minister and Council of Ministers\; Governor\, Chief Minis
+ ter and Council of Ministers – Powers and Functions.\nMark them in your 
+ Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tgpsc-group3-plan-20270112@kalpalabs
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=Asia/Kolkata:20270112T073000
+DTEND;TZID=Asia/Kolkata:20270112T083000
+SUMMARY:TGPSC Group 3 · Day 32: revise 2
+DESCRIPTION:Revise today:\n• 5. Indian Constitution\; Amendment Procedure
+ s and Amendment Acts.\n• 6. Rural and Urban Governance with special refe
+ rence to the 73rd and 74th Amendment Acts.\nMark them in your Kalpa tracke
+ r.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tgpsc-group3-plan-20270113@kalpalabs
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=Asia/Kolkata:20270113T073000
+DTEND;TZID=Asia/Kolkata:20270113T083000
+SUMMARY:TGPSC Group 3 · Day 33: revise 2
+DESCRIPTION:Revise today:\n• 7. Electoral Mechanism: Electoral Laws\, Ele
+ ction Commission\, Political Parties\, Anti defection Law and Electoral Re
+ forms.\n• 8. Judicial System in India – Judicial Review\; Judicial Act
+ ivism\; Supreme Court and High Courts.\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tgpsc-group3-plan-20270114@kalpalabs
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=Asia/Kolkata:20270114T073000
+DTEND;TZID=Asia/Kolkata:20270114T083000
+SUMMARY:TGPSC Group 3 · Day 34: revise 2
+DESCRIPTION:Revise today:\n• 9. a) Special Constitutional Provisions for 
+ Scheduled Castes\, Scheduled Tribes\, Backward Classes\, Women\, Minoritie
+ s and Economically Weaker Sections (EWS). b) National Commissions for the 
+ Enforcement – National Commission for Scheduled Castes\, Scheduled Tribe
+ s\, Backward Classes\, Women\, Minorities and Human Rights.\n• 10. Natio
+ nal Integration issues and challenges: Insurgency\; Internal Security\; In
+ ter-State Disputes.\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tgpsc-group3-plan-20270115@kalpalabs
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=Asia/Kolkata:20270115T073000
+DTEND;TZID=Asia/Kolkata:20270115T083000
+SUMMARY:TGPSC Group 3 · Day 35: revise 2
+DESCRIPTION:Revise today:\n• 1. Indian Social Structure: Salient Features
+  of Indian society: Family\, Marriage\, Kinship\, Caste\, Tribe\, Ethnicit
+ y\, Religion and Women.\n• 2. Social Issues: Inequality and Exclusion: C
+ asteism\, Communalism\, Regionalism\, Violence against Women\, Child Labou
+ r\, Human trafficking\, Disability\, Aged and Third / Trans-Gender Issues.
+ \nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tgpsc-group3-plan-20270116@kalpalabs
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=Asia/Kolkata:20270116T073000
+DTEND;TZID=Asia/Kolkata:20270116T083000
+SUMMARY:TGPSC Group 3 · Day 36: revise 2
+DESCRIPTION:Revise today:\n• 3. Social Movements: Peasant Movement\, Trib
+ al movement\, Backward Classes Movement\, Dalit Movement\, Environmental M
+ ovement\, Women’s Movement\, Regional Autonomy Movement\, Human Rights /
+  Civil Rights Movement.\n• 4. Social Policies and Welfare Programmes: Af
+ firmative Policies for SCs\, STs\, OBC\, Women\, Minorities\, Labour\, Dis
+ abled and Children\; Welfare Programmes: Employment\, Poverty Alleviation 
+ Programmes\; Rural and Urban\, Women and Child Welfare\, Tribal Welfare.\n
+ Mark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tgpsc-group3-plan-20270117@kalpalabs
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=Asia/Kolkata:20270117T073000
+DTEND;TZID=Asia/Kolkata:20270117T083000
+SUMMARY:TGPSC Group 3 · Day 37: revise 2
+DESCRIPTION:Revise today:\n• 5. Society in Telangana: Socio- Cultural Fea
+ tures and Issues in Telangana\; Vetti\, Jogini\, Devadasi System\, Child L
+ abour\, Girl Child\, Flourosis\, Migration\, Farmer’s\; Artisanal and Se
+ rvice Communities in Distress.\n• 1. Demography: Demographic Features of
+  Indian Population – Size and Growth Rate of Population – Demographic 
+ Dividend – Sectoral Distribution of Population – Population Policies o
+ f India\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tgpsc-group3-plan-20270118@kalpalabs
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=Asia/Kolkata:20270118T073000
+DTEND;TZID=Asia/Kolkata:20270118T083000
+SUMMARY:TGPSC Group 3 · Day 38: revise 2
+DESCRIPTION:Revise today:\n• 2. National Income: Concepts & Components of
+  National Income – Measurement Methods – National Income Estimates in 
+ India and its Trends – Sectoral Contribution – Per Capita Income\n• 
+ 3. Primary and Secondary Sectors: Agriculture and Allied Sectors – Contr
+ ibution to National Income – Cropping Pattern – Agricultural Productio
+ n and Productivity – Green Revelation – Irrigation – Agricultural Fi
+ nance and Marketing – Agricultural Pricing – Agricultural Subsidies an
+ d Food Security – Agricultural Labour – Growth and Performance of Alli
+ ed Sectors\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tgpsc-group3-plan-20270119@kalpalabs
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=Asia/Kolkata:20270119T073000
+DTEND;TZID=Asia/Kolkata:20270119T083000
+SUMMARY:TGPSC Group 3 · Day 39: revise 2
+DESCRIPTION:Revise today:\n• 4. Industry and Services Sectors: Growth and
+  Structure of Industry in India – Contribution to National Income –Ind
+ ustrial Policies – Large Scale Industries – MSMEs – Industrial Finan
+ ce – Contribution of Services Sector to National Income – Importance o
+ f Services Sector – Sub Sectors of Services – Economic Infrastructure 
+ – India’s Foreign Trade\n• 5. Planning\, NITI Aayog and Public Finan
+ ce: Objectives of India’s Five Year Plans – Targets\, Achievements and
+  Failures of Five Year Plans – NITI Aayog – Budget in India – Concep
+ ts of Budget Deficits – FRBM – Recent Union Budgets – Public Revenue
+ \, Public Expenditure and Public Debt – Finance Commissions\nMark them i
+ n your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tgpsc-group3-plan-20270120@kalpalabs
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=Asia/Kolkata:20270120T073000
+DTEND;TZID=Asia/Kolkata:20270120T083000
+SUMMARY:TGPSC Group 3 · Day 40: revise 2
+DESCRIPTION:Revise today:\n• 1. Structure and Growth of Telangana Economy
+ : Telangana Economy in Undivided Andhra Pradesh (1956-2014) – State Fina
+ nces ( Dhar Commission\, Wanchu Committee\, Lalit Committee\, Bhargava Com
+ mittee) – Land Reforms - Growth and Development of Telangana Economy Sin
+ ce 2014 – Sectoral Contribution to State Income – Per Capita Income\n
+ • 2. Demography and HRD: Size and Growth Rate of Population – Demograp
+ hic Features of Telangana Economy – Age Structure of Population – Demo
+ graphic Dividend.\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tgpsc-group3-plan-20270121@kalpalabs
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=Asia/Kolkata:20270121T073000
+DTEND;TZID=Asia/Kolkata:20270121T083000
+SUMMARY:TGPSC Group 3 · Day 41: revise 2
+DESCRIPTION:Revise today:\n• 3. Agriculture and Allied Sectors: Importanc
+ e of Agriculture – Trends in Growth Rate of Agriculture – Contribution
+  of Agriculture and Allied Sectors to GSDP/GSVA – Land Use and Land Hold
+ ings Pattern – Cropping Pattern – Irrigation – Growth and Developmen
+ t of Allied Sectors – Agricultural Policies and Programmes\n• 4. Indus
+ try and Service Sectors: Structure and Growth of Industry – Contribution
+  of Industry to GSDP/GSVA – MSME – Industrial Policies – Components\
+ , Structure and Growth of Services Sector – Its Contribution to GSDP/GSV
+ A – Social and Economic Infrastructure\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tgpsc-group3-plan-20270122@kalpalabs
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=Asia/Kolkata:20270122T073000
+DTEND;TZID=Asia/Kolkata:20270122T083000
+SUMMARY:TGPSC Group 3 · Day 42: revise 2
+DESCRIPTION:Revise today:\n• 5. State Finances\, Budget and Welfare Polic
+ ies: State Revenue\, Expenditure and Debt – State Budgets – Welfare Po
+ licies of the State\n• 1. Growth and Development: Concepts of Growth and
+  Development – Characteristics of Development and Underdevelopment – M
+ easurement of Economic Growth and Development – Human Development – Hu
+ man Development Indices – Human Development Reports\nMark them in your K
+ alpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tgpsc-group3-plan-20270123@kalpalabs
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=Asia/Kolkata:20270123T073000
+DTEND;TZID=Asia/Kolkata:20270123T083000
+SUMMARY:TGPSC Group 3 · Day 43: revise 2
+DESCRIPTION:Revise today:\n• 2. Social Development: Social Infrastructure
+  – Health and Education – Social Sector – Social Inequalities – Ca
+ ste – Gender – Religion – Social Transformation – Social Security\
+ n• 3. Poverty and Unemployment: Concepts of Poverty – Measurement of P
+ overty – Income Inequalities - Concepts of Unemployment – Poverty\, Un
+ employment and Welfare Programmes\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tgpsc-group3-plan-20270124@kalpalabs
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=Asia/Kolkata:20270124T073000
+DTEND;TZID=Asia/Kolkata:20270124T083000
+SUMMARY:TGPSC Group 3 · Day 44: revise 2
+DESCRIPTION:Revise today:\n• 4. Regional Inequalities: Urbanization – M
+ igration – Land Acquisition – Resettlement and Rehabilitation\n• 5. 
+ Environment and Sustainable Development: Concepts of Environment – Envir
+ onmental Protection and Sustainable Development – Types of Pollution –
+  Pollution Control – Effects of Environment – Environmental Policies o
+ f India\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:tgpsc-group3-weekly@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261115T180000
-DTEND;TZID=Asia/Kolkata:20261115T183000
-RRULE:FREQ=WEEKLY;COUNT=8
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=Asia/Kolkata:20261213T180000
+DTEND;TZID=Asia/Kolkata:20261213T183000
+RRULE:FREQ=WEEKLY;COUNT=7
 SUMMARY:TGPSC Group 3 · Weekly check: update progress %\, check official d
  ates
 DESCRIPTION:Only trust dates on https://www.tgpsc.gov.in

@@ -119,9 +119,9 @@ def tax_sheet(wb):
     label(ws, "A5", "Your age band", bold=True); inp(ws, "B5", "Below 60", "@")
     dv = DataValidation(type="list", formula1="=Rules!$A$27:$A$29", allow_blank=False); ws.add_data_validation(dv); dv.add("B5")
     label(ws, "A7", "Old regime deductions (the sheet applies the caps)", bold=True, color=HERO)
-    ded = [("Sec 123 (was 80C): PF, PPF, ELSS, LIC, tuition… (cap ₹1,50,000)", 150000, 150000), ("Sec 126 (was 80D): health insurance (cap ₹1,00,000 incl. parents)", 0, 100000),
+    ded = [("Sec 123 (was 80C): PF, PPF, ELSS, LIC, tuition… (cap ₹1,50,000)", 150000, 150000), ("Sec 126 (was 80D): health insurance. You + family ₹25,000 (₹50,000 if 60+), parents ₹25,000 (₹50,000 if 60+): cap ₹75,000 below 60, ₹1,00,000 at 60+", 0, 'IF($B$5="Below 60",75000,100000)'),
            ("HRA exemption, Rule 279 (from the HRA tab)", "=HRA!B12", None), ("Sec 22 (was 24(b)): home-loan interest, self-occupied (cap ₹2,00,000)", 0, 200000),
-           ("Sec 124(3) (was 80CCD(1B)): own NPS (cap ₹50,000)", 0, 50000), ("Other deductions you're sure of", 0, None)]
+           ("Sec 124 (was 80CCD(1B)): your own extra NPS, over and above Sec 123 (cap ₹50,000)", 0, 50000), ("Other deductions you're sure of", 0, None)]
     ws["B7"] = "You enter"; ws["C7"] = "Counted"
     for i, (t, v, cap) in enumerate(ded, 8):
         label(ws, f"A{i}", t)

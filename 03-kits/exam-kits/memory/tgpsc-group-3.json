@@ -5,7 +5,8 @@
   "source": "70 notes copied unchanged from exam-kits/memory/tgpsc-group-2.json (independently fact-checked 4 Dec 2026). 9 notes for the Telangana socio-cultural history topics added 5 Dec 2026: every date, name and place in them is taken from those fact-checked Group 2 notes (no new fact was added); the rest of each note tells the student how to lay the topic out from their own book.",
   "open": "No subject teacher has read these notes yet.",
   "second_review": "6 Dec 2026: a second reviewer with no context read the 9 new notes: no wrong statement; 3 were tightened (where Nagarjunakonda lies today, what composite culture means, which Andhra Mahila Sabha).",
-  "syllabus": "6 Dec 2026: topics are now TGPSC's official numbered items, word for word; each note keeps the narrower line it was written for in 'line'."
+  "syllabus": "6 Dec 2026: topics are now TGPSC's official numbered items, word for word; each note keeps the narrower line it was written for in 'line'.",
+  "check_thrice": "2026-12-12: checked three times (official-source checker, expert/news checker, Gemini with Google Search + Qwen); errors fixed, see research/factcheck/ERRORS-2026-12-12.md"
  },
  "notes": [
   {
@@ -292,14 +293,14 @@
   },
   {
    "topic": "1. Demography: Demographic Features of Indian Population – Size and Growth Rate of Population – Demographic Dividend – Sectoral Distribution of Population – Population Policies of India",
-   "en": "Census years ended in 1 up to 2011; the next count is Census 2027. Census 2011 on one card: population 121 crore, sex ratio 943, literacy about 74%, density 382 per sq km. 1921 is called the Year of the Great Divide, because population grew steadily after it.",
-   "te": "2011 వరకు జనగణన సంవత్సరాలు 1తో ముగిశాయి; తదుపరి జనగణన 2027. 2011 జనగణనను ఒక కార్డుపై రాయండి: జనాభా 121 కోట్లు, లింగ నిష్పత్తి 943, అక్షరాస్యత సుమారు 74%, జనసాంద్రత చ.కి.మీ.కు 382. 1921ని మహా విభజన సంవత్సరం అంటారు, దాని తర్వాత జనాభా నిలకడగా పెరిగింది.",
+   "en": "The first census was in 1872; from 1881 (the first synchronous census) to 2011 every census year ended in 1; the next count is Census 2027. Census 2011 on one card: population 121 crore, sex ratio 943, literacy about 74%, density 382 per sq km. 1921 is called the Year of the Great Divide, because population grew steadily after it.",
+   "te": "మొట్టమొదటి జనగణన 1872లో జరిగింది; 1881 (తొలి సమకాలిక జనగణన) నుంచి 2011 వరకు ప్రతి జనగణన సంవత్సరం 1తో ముగిసింది; తదుపరి జనగణన 2027. 2011 జనగణనను ఒక కార్డుపై రాయండి: జనాభా 121 కోట్లు, లింగ నిష్పత్తి 943, అక్షరాస్యత సుమారు 74%, జనసాంద్రత చ.కి.మీ.కు 382. 1921ని మహా విభజన సంవత్సరం అంటారు, దాని తర్వాత జనాభా నిలకడగా పెరిగింది.",
    "line": "Demography: population size and growth, demographic dividend, sectoral distribution of population, population policies"
   },
   {
    "topic": "2. National Income: Concepts & Components of National Income – Measurement Methods – National Income Estimates in India and its Trends – Sectoral Contribution – Per Capita Income",
-   "en": "Three small sums: GDP minus depreciation is NDP. GDP plus net income from abroad is GNP. NNP at factor cost is the National Income. Per capita income is national income divided by population. Do each sum once with made-up numbers.",
-   "te": "మూడు చిన్న లెక్కలు: జీడీపీ నుంచి తరుగుదల తీస్తే ఎన్‌డీపీ. జీడీపీకి విదేశాల నుంచి నికర ఆదాయం కలిపితే జీఎన్‌పీ. ఉత్పత్తి కారకాల ధరల్లో ఎన్‌ఎన్‌పీయే జాతీయ ఆదాయం. తలసరి ఆదాయం అంటే జాతీయ ఆదాయాన్ని జనాభాతో భాగించడం. ప్రతి లెక్క ఊహా సంఖ్యలతో ఒకసారి చేయండి.",
+   "en": "Four small sums: GDP minus depreciation is NDP. GDP plus net income from abroad is GNP. NNP at factor cost is the National Income. Per capita income is national income divided by population. Do each sum once with made-up numbers.",
+   "te": "నాలుగు చిన్న లెక్కలు: జీడీపీ నుంచి తరుగుదల తీస్తే ఎన్‌డీపీ. జీడీపీకి విదేశాల నుంచి నికర ఆదాయం కలిపితే జీఎన్‌పీ. ఉత్పత్తి కారకాల ధరల్లో ఎన్‌ఎన్‌పీయే జాతీయ ఆదాయం. తలసరి ఆదాయం అంటే జాతీయ ఆదాయాన్ని జనాభాతో భాగించడం. ప్రతి లెక్క ఊహా సంఖ్యలతో ఒకసారి చేయండి.",
    "line": "National income: concepts, measurement, trends, sectoral contribution, per capita income"
   },
   {
@@ -413,7 +414,7 @@
   {
    "topic": "3. Poverty and Unemployment: Concepts of Poverty – Measurement of Poverty – Income Inequalities - Concepts of Unemployment – Poverty, Unemployment and Welfare Programmes",
    "en": "Poverty committees in order: Lakdawala (1993), Tendulkar (2009), Rangarajan (2014). Job data comes from the Periodic Labour Force Survey (PLFS). Types of unemployment: seasonal, disguised, structural, frictional; give one village example for each.",
-   "te": "పేదరిక కమిటీలు వరుసగా: లక్డావాలా (1993), టెండూల్కర్ (2009), రంగరాజన్ (2014). ఉపాధి గణాంకాలు పీరియాడిక్ లేబర్ ఫోర్స్ సర్వే (PLFS) నుంచి వస్తాయి. నిరుద్యోగ రకాలు: రుతుసంబంధ, ప్రచ్ఛన్న, నిర్మాణాత్మక, సంఘృష్ట; ఒక్కోదానికి ఒక పల్లె ఉదాహరణ ఇవ్వండి.",
+   "te": "పేదరిక కమిటీలు వరుసగా: లక్డావాలా (1993), టెండూల్కర్ (2009), రంగరాజన్ (2014). ఉపాధి గణాంకాలు పీరియాడిక్ లేబర్ ఫోర్స్ సర్వే (PLFS) నుంచి వస్తాయి. నిరుద్యోగ రకాలు: రుతుసంబంధ, ప్రచ్ఛన్న, నిర్మాణాత్మక, ఘర్షణాత్మక; ఒక్కోదానికి ఒక పల్లె ఉదాహరణ ఇవ్వండి.",
    "line": "Poverty and unemployment: concepts, measurement, income inequalities, welfare programmes"
   },
   {

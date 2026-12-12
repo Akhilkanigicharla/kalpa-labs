@@ -204,3 +204,20 @@ def test_memory_notes_for_part_vi_science_lines_1_to_5():
                  "ignition temperature", "kJ/kg", "CO2 for oil and electrical fires", "inner dark (unburnt wax vapour)"):
         assert fact in text, fact
     assert "Part VI Science lines 1-5 done 12 Dec 2026" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_part_vi_science_lines_6_to_10():
+    science = KIT["papers"][0]["sections"][5]["topics"]
+    assert [n["topic"] for n in DOC["notes"][70:75]] == science[5:10]
+    for n in DOC["notes"][70:75]:
+        assert 120 <= len(n["en"]) <= 420 and 60 <= len(n["te"]) <= 420 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][70:75])
+    for fact in ("angle of incidence = angle of reflection", "laterally inverted", "cannot travel in vacuum", "longitudinal",
+                 "343 m/s in air at 20°C", "20 Hz to 20,000 Hz", "above 80 dB", "100°C = 212°F", "37°C = 98.6°F",
+                 "35°C to 42°C", "like charges repel", "Mulugu, 5.3, 4 Dec 2024", "Seasons come from Earth's tilt",
+                 "Moon between Sun and Earth (new moon)", "Jupiter largest"):
+        assert fact in text, fact
+    assert "Part VI Science lines 6-10 done 12 Dec 2026" in DOC["review"]["open"]

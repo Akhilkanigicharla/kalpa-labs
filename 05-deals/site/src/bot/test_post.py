@@ -121,6 +121,19 @@ class TestDisclosureGate(Base):
     def test_refuses_non_https_link(self):
         self.refused(link="http://www.amazon.in/dp/X")
 
+    def test_refuses_link_tampering(self):  # hacker checklist 12 Dec 2026
+        for link in ["https://www.amazon.in@evil.example/dp/X", "https://evil.example/www.amazon.in/dp/X",
+                     "https://amazon.in.evil.example/dp/X", "https://bit.ly/3abcde", "https://www.amazon.in:8443/dp/X",
+                     "https://www.аmazon.in/dp/X", "https://93.184.216.34/dp/X", "https://www.amazon.in/dp/X<script>"]:
+            with self.subTest(link=link):
+                self.sent_messages.clear()
+                self.refused(link=link)
+
+    def test_store_links_pass(self):
+        for link in ["https://www.amazon.in/dp/B0X?tag=k-21", "https://amzn.to/3xyz", "https://dl.flipkart.com/s/abc", "https://ekaro.in/en/xyz"]:
+            with self.subTest(link=link):
+                self.assertEqual(post.link_problem(link), "")
+
     def test_bad_post_does_not_block_good_one(self):
         self.write(row(id="bad", text='"no disclosure"'), row(id="good"))
         r = self.go()

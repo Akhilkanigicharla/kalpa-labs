@@ -59,6 +59,11 @@ BANNED_HOSTS = [
     "bankbazaar.com", "paisabazaar.com", "kreditbee.in", "moneyview.in",
     "navi.com", "kissht.com", "mpokket.in", "cred.club",
 ]
+# Hacker checklist (12 Dec 2026, "link tampering"): a deal link may only go to a store or affiliate network we work with,
+# and must not hide its real host (user@host, ports, spaces, look-alike Unicode). Add a store here only after its
+# affiliate terms are checked. Generic shorteners (bit.ly etc.) are refused: they hide where the reader lands.
+STORE_HOSTS = ["amazon.in", "amzn.to", "amzn.in", "flipkart.com", "fkrt.it", "fktr.in",
+               "earnkaro.com", "ekaro.in", "bankkaro.com"]
 REQUIRED_COLUMNS = ["id", "post_at", "text", "link", "price", "price_as_of"]
 
 
@@ -140,6 +145,29 @@ def host_of(url: str) -> str:
     return (urllib.parse.urlparse(url).hostname or "").lower()
 
 
+def link_problem(url: str, hosts: list[str] | None = STORE_HOSTS) -> str:
+    """Why a link must not be posted, or "" if it is fine. hosts=None checks the shape only (e.g. a bank's terms page)."""
+    if not re.fullmatch(r"https://[\x21-\x7e]+", url or ""):
+        return "link must be a full https:// address with no spaces or non-ASCII letters"
+    if re.search(r"[<>\"'`{}|\\^]", url):
+        return "link must not contain < > quotes or backslashes"
+    try:
+        u = urllib.parse.urlsplit(url)
+        port = u.port
+    except ValueError:
+        return "link is not a valid address"
+    if u.username is not None or u.password is not None or "@" in u.netloc:
+        return "link must not contain user@host (it hides the real site)"
+    if port is not None:
+        return "link must not carry a port"
+    host = (u.hostname or "").lower().rstrip(".")
+    if not host or re.fullmatch(r"[\d.]+|\[.*\]", host):
+        return "link needs a real host name"
+    if hosts is not None and not any(host == h or host.endswith("." + h) for h in hosts):
+        return f"links to {host} are not allowed; stores: {', '.join(hosts)}"
+    return ""
+
+
 def check(deal: Deal, message: str, now: datetime) -> None:
     """Disclosure Gate. Raises GateError with the first broken rule."""
     first_two = "\n".join(message.splitlines()[:2])
@@ -147,8 +175,9 @@ def check(deal: Deal, message: str, now: datetime) -> None:
         raise GateError(f"{deal.id}: '#ad' must be in the first 2 lines")
     if DISCLOSURE.split(" · ")[1] not in first_two:
         raise GateError(f"{deal.id}: first 2 lines must say '{DISCLOSURE}'")
-    if not deal.link.startswith("https://") or not host_of(deal.link):
-        raise GateError(f"{deal.id}: link must be a full https:// address")
+    why = link_problem(deal.link)
+    if why:
+        raise GateError(f"{deal.id}: {why}")
     low = message.lower()
     for word in BANNED_WORDS:
         if word in low:

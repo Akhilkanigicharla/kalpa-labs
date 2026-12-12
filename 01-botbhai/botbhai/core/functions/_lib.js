@@ -208,5 +208,14 @@ function metaSignatureOk(event) {
 
 // A131: the database keeps only the SHA-256 of a dashboard key (a trigger hashes it and blanks the plain key).
 const keyHash = (t) => require("crypto").createHash("sha256").update(String(t), "utf8").digest("hex");
-module.exports = { keyHash, opsAlert, logError, metaSignatureOk, db, dbAll, json, enc, rateHit, turnstileOk, clientToken, istTodayIso, firstTime, forgetProcessed, inboxStatus, busySlots, bookSlot, setBookingStatus, applyCalendarEvents, saveLead, forgetMinor,
+// Meta's one-time webhook handshake (GET). Hacker checklist 12 Dec 2026: the old check passed when WA_VERIFY_TOKEN was unset
+// (undefined === undefined) and echoed any hub.challenge as an untyped body. Now: the token must be set and match (constant time),
+// only a plain challenge is echoed, always as text/plain. Same rules as 02-jobcard/bot/functions/jobcard.js.
+function metaHandshake(q = {}, want = process.env.WA_VERIFY_TOKEN) {
+  const text = { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
+  const got = String(q["hub.verify_token"] || ""), challenge = String(q["hub.challenge"] || ""), h = (x) => require("crypto").createHash("sha256").update(x).digest();
+  const ok = q["hub.mode"] === "subscribe" && !!want && !!got && require("crypto").timingSafeEqual(h(got), h(String(want))) && /^[A-Za-z0-9_-]{1,128}$/.test(challenge);
+  return ok ? { statusCode: 200, headers: text, body: challenge } : { statusCode: 403, headers: text, body: "forbidden" };
+}
+module.exports = { keyHash, metaHandshake, opsAlert, logError, metaSignatureOk, db, dbAll, json, enc, rateHit, turnstileOk, clientToken, istTodayIso, firstTime, forgetProcessed, inboxStatus, busySlots, bookSlot, setBookingStatus, applyCalendarEvents, saveLead, forgetMinor,
   graph, sendTemplate, sendText, sendImage, sendReply, cardUrl, alertOwner, templatesFor, tplParam, GRAPH };

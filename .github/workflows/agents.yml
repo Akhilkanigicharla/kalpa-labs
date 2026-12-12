@@ -52,7 +52,10 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           KL_PREFER: ${{ matrix.prefer }}
-        run: python3 00-hq/agents/runner.py --world ${{ matrix.world }} --max "${{ github.event.inputs.max || '2' }}"
+          MAX: ${{ github.event.inputs.max || '2' }}  # hacker checklist 12 Dec 2026: input via env, never pasted into the shell line
+        run: |
+          case "$MAX" in ''|*[!0-9]*) echo "max must be a whole number, got: $MAX"; exit 1;; esac
+          python3 00-hq/agents/runner.py --world ${{ matrix.world }} --max "$MAX"
       - name: Save results (each world only touches its own queue file)
         run: |
           git config user.name "kalpa-agents"

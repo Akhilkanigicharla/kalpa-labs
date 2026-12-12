@@ -17,8 +17,16 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: python 02-jobcard/apps/jyotish/tools/wikidata_names.py /tmp/wikidata-names.json
+      - name: Vishnu Sahasranama names (Hugging Face gnumanth/vishnu-sahasranama, MIT per its card)
+        run: |
+          curl -fsSL --retry 3 -A "KalpaLabs-names/1.0" -o /tmp/vishnu-sahasranama.jsonl https://huggingface.co/datasets/gnumanth/vishnu-sahasranama/resolve/main/vishnu_sahasranama.jsonl
+          curl -fsSL --retry 3 -A "KalpaLabs-names/1.0" -o /tmp/vishnu-sahasranama-README.md https://huggingface.co/datasets/gnumanth/vishnu-sahasranama/resolve/main/README.md
+          wc -l /tmp/vishnu-sahasranama.jsonl
       - uses: actions/upload-artifact@v4
         with:
           name: wikidata-names
-          path: /tmp/wikidata-names.json
+          path: |
+            /tmp/wikidata-names.json
+            /tmp/vishnu-sahasranama.jsonl
+            /tmp/vishnu-sahasranama-README.md
           retention-days: 30

@@ -42,6 +42,7 @@ import urllib.request
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
 
+import affiliate
 import post
 import verdict
 
@@ -61,7 +62,7 @@ KINDS = {"product", "credit_card"}
 # Card offers only through the issuer's affiliate channel (PLAN.md §3b).
 CARD_HOSTS = ["earnkaro.com", "ekaro.in", "bankkaro.com"]
 # Redirecting short links: adding query strings can break them, so no UTM.
-SHORTLINK_HOSTS = ["ekaro.in", "amzn.to", "fkrt.it", "fktr.in", "bit.ly"]
+SHORTLINK_HOSTS = ["ekaro.in", "amzn.to", "fkrt.it", "fktr.in", "bit.ly", "clnk.in", "linksredirect.com"]  # last two: Cuelinks (affiliate.py)
 UTM_SOURCE, UTM_MEDIUM = "telegram", "channel"
 USER_AGENT = "KalpaDealsLinkCheck/1.0 (dead-link check before posting)"
 
@@ -415,6 +416,7 @@ def main(argv: list[str] | None = None) -> int:
         deals = load_json(a.deals).get("deals", [])
         tips = load_json(a.tips).get("tips", []) if a.tips.exists() else []
         validate_deals(deals)
+        deals = affiliate.fill_links(deals, os.environ)  # product_page -> affiliate link (needs CUELINKS_API_KEY)
         state = load_state(a.state)
         check = link_status if a.check_links else None
         if a.day:

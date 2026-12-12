@@ -35,6 +35,14 @@ python3 channel.py                      # dry run of what is due now
 python3 -m unittest -v test_post.py test_channel.py test_verdict.py
 ```
 
+## `affiliate.py`: affiliate links by code (12 Dec 2026)
+
+A deal can carry `product_page` (the plain store URL) instead of a typed `link`. Before each pass, `channel.py` asks the
+Cuelinks API (secret `CUELINKS_API_KEY`, optional `CUELINKS_CHANNEL_ID`) for an affiliate link, uses it only if Cuelinks says
+it earns and its redirects land on the same product id, and skips the deal otherwise. No key = deals need a typed link
+(EarnKaro app). Why Cuelinks, and Akhil's one-time setup: `05-deals/docs/affiliate-links.md`.
+`python3 -m unittest test_affiliate.py` (dummy key, offline).
+
 ## `post.py`: one-off queue poster (roadmap A18)
 
 Posts due rows of `queue.csv`. Dry run by default; `--live` needs the two secrets. Queue columns:

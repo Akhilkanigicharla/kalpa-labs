@@ -2023,8 +2023,8 @@
   "context_chars": 30000,
   "status": "todo",
   "created": "2026-12-12T04:45:00Z",
-  "updated": "2026-12-12T04:46:01Z",
-  "tries": 1,
+  "updated": "2026-12-12T05:15:31Z",
+  "tries": 2,
   "id": "K388",
   "owner": "Echo",
   "min_items": 5,
@@ -2034,6 +2034,6 @@
   "output": "00-hq/knowledge/K388.md",
   "title": "A418 research: facts for TS DSC SGT Part VI 'Science (content)' lines 16-20",
   "details": "For Part VI Science lines 16-20 in the kit file (papers[0].sections[5].topics[15:20]), list 4-6 exam facts per line a D.El.Ed student must know (SI units, laws, standard values from NCERT/SCERT class 6-10 science). One row per fact: n | line | fact | source (site name you are sure exists, else UNVERIFIED) | confidence. No invented URLs; re-check every number.",
-  "vigil_notes": "FIX:\n- Mark facts not found in the repo files as UNVERIFIED.\n- Ensure all sources are marked UNVERIFIED unless explicitly present in the repository files."
+  "vigil_notes": "FIX:\n- Mark all facts found in the provided repo files as VERIFIED instead of UNVERIFIED, or ensure the DRAFT does not claim all sources are unverified when the repo contains the source text.\n- Reduce the list to at most 5 items per line or overall as requested by Kalpa rules (\"lists of 5 at most\").\n- Remove claims that all sources are unverified if repo facts are present.\n- Ensure plain short English without excessive technical jargon.\n- Check that no rules are violated (no personal data, free tools only)."
  }
 ]

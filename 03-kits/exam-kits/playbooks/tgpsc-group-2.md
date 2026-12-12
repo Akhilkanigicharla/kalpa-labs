@@ -6,7 +6,7 @@
 
 ## Start here: your first day (30 minutes)
 
-1. **Update your OTR on tgpsc.gov.in.** OTR = One Time Registration, your profile on the TGPSC website. New notifications use the details saved there (1 source: Telangana Today, Feb 2026).
+1. **Check your OTR on tgpsc.gov.in.** OTR = One Time Registration, your profile on the TGPSC website. New notifications use the details saved there. TGPSC's mandatory OTR update closed on 10 April 2026 and only those who completed it can apply; add any new qualification in the OTR 'editable tab'. First-time candidates can still register (Telangana Today, 25 Mar 2026; Siasat).
 2. **Open the Kit app, pick your language, and look at today's 2 topics.** The app gives you 2 new topics a day and brings each one back for revision.
 3. **Download the 2024 Paper IV from the Resources sheet and try 20 questions.** Don't worry about the score. You're only seeing what the real exam looks like.
 
@@ -35,11 +35,11 @@
 | Paper II | History, Polity & Society (3 parts × 50 marks) |
 | Paper III | Economy & Development (3 parts × 50 marks) |
 | Paper IV | Telangana Movement & State Formation (3 parts × 50 marks) |
-| After the exam | Certificate check only. **No interview.** Your written marks decide. |
+| After the exam | **No interview.** Your written marks decide (2022 minimums: 40% OC/EWS, 35% BC, 30% SC/ST/PH). Then certificate verification and a medical fitness check before appointment. |
 | Language | English, Telugu or Urdu |
 | Wrong answers | The official 2022 scheme lists **no minus marks**, so never leave a question blank. Check this again in the new notification. |
 | Last exam (on paper) | 15–16 Dec 2024. Papers I & II on day 1, III & IV on day 2. 10:00–12:30 and 3:00–5:30. |
-| Who can apply | A degree holder. Age limits and fees are in each notification. |
+| Who can apply | A graduate. Some posts need a specific degree, so check your post's eligibility. Age limits and fees are in each notification. |
 | Jobs it fills | Posts like Assistant Commercial Tax Officer (ACTO), Sub-Registrar Gr-II, Extension Officer, Municipal Commissioner Gr-III, Assistant Labour Officer. |
 
 **Plain meaning:** a 4-paper marathon over 2 days. Every paper counts equally, so no paper can be skipped.
@@ -52,14 +52,14 @@
 |---|---|
 | People who applied | 5,51,855 |
 | People who wrote all 4 papers | 2,49,964 (less than half of those who applied) |
-| Answer sheets invalidated (rejected) | 13,315 (TGPSC did not publish why) |
-| People in the final ranking list | 2,36,649 |
+| Candidates invalidated (left out of the ranking list) | 13,315 ('various reasons'; TGPSC did not list them) |
+| People in the General Ranking List (11 Mar 2025) | 2,36,649 |
 | Jobs given | 782 (for 783 posts) |
 | **Your real odds** | **about 1 job for every 320 people who wrote** |
 
 **Plain meaning:**
 - More than half the people who apply never write the exam. Writing it isn't enough, though: about 1 in 320 writers got a job.
-- 13,315 answer sheets were rejected. TGPSC didn't say why. Wrong bubbling of the booklet code or hall ticket number is a common reason in OMR exams, so practise filling the OMR in every paper mock (section 7).
+- 13,315 candidates were invalidated and left out of the ranking list. TGPSC said only 'various reasons'. Wrong bubbling of the booklet code or hall ticket number is a common reason in OMR exams, so practise filling the OMR in every paper mock (section 7).
 - Nobody can promise you a job. Under the government's 2024 coaching-ad rules, institutes may not claim 100% selection or guaranteed jobs. What this Kit does is make sure every hour you study goes where the marks are.
 
 ---

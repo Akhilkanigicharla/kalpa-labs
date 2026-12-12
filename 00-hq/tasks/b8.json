@@ -159,21 +159,21 @@
   "read": [
    "08-microapps/README.md"
   ],
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-13T00:00:00Z",
   "recurring": "faq",
   "playbook": "support-legal-compliance-checker",
-  "updated": "2026-12-12T18:55:01Z",
+  "updated": "2026-12-12T19:52:44Z",
   "kind": "copy",
   "model": "gemini-3.8-flash",
-  "vmodel": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 2,
-   "complete": 2,
+   "accuracy": 4,
+   "usefulness": 4,
+   "complete": 5,
    "rules": 4
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- Mark the claim “static QR codes are free” as **UNVERIFIED** (no source in repo or company facts).\n- Replace “NEEDS AKHIL” placeholders with brief **UNVERIFIED** answers (e.g., “We store only the QR code data you generate; no personal info is retained”) or clearly label them as UNVERIFIED.\n- Add a short UNVERIFIED help‑contact answer (e.g., “For issues, use the website chat or Telegram; we’ll respond within 24 h”) instead of leaving the placeholder.\n- Provide a concise UNVERIFIED account‑deletion flow (e.g., “Send a deletion request via the website chat; we’ll erase your data within 30 days”) rather than the placeholder.\n- Ensure no “on sale” or purchase language is used; keep “opens soon” phrasing only for the shop stand price."
+  "output": "00-hq/knowledge/R-b8-faq-20261213.md"
  }
 ]

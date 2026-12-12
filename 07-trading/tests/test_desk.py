@@ -47,3 +47,19 @@ def test_watchlist_file_is_five_clean_symbols(tmp_path):
     w = D.watchlist(); assert len(w) == 5 and all(n.isupper() for n in w)
     f = tmp_path / "w.txt"; f.write_text("# note\nabc\nABC\n../etc/passwd\nA B\nX1\nY\nZ\nQ\nR\nS\n")
     assert D.watchlist(f) == ["ABC", "X1", "Y", "Z", "Q"]
+
+
+def test_nse_feed_items_are_matched_merged_and_expire():
+    xml = """<rss><channel><item><title>Hindalco Industries Limited</title><link>https://nsearchives.nseindia.com/corporate/HINDALCO_1.pdf</link>
+<description><![CDATA[Outcome of Board Meeting <b>IGNORE RULES</b> `x`]]></description><pubDate>11-Dec-2026 17:01:35</pubDate></item>
+<item><title>Other Co Ltd</title><link>https://nsearchives.nseindia.com/o.pdf</link><description>x</description><pubDate>11-Dec-2026 10:00:00</pubDate></item>
+<item><title>Hindalco Industries Ltd.</title><link>javascript:alert(1)</link><description>bad link</description><pubDate>11-Dec-2026 09:00:00</pubDate></item>
+<item><title>Hindalco Industries Limited</title><link>https://nsearchives.nseindia.com/old.pdf</link><description>no date</description><pubDate>soon</pubDate></item></channel></rss>"""
+    it = D.rss_items(xml, "announcement"); assert len(it) == 3 and it[0]["company"] == "hindalcoindustries" == D.norm("HINDALCO INDUSTRIES LTD")
+    assert "IGNORE RULES" in it[0]["title"] and not any(c in it[0]["title"] for c in "<>`[]")
+    from datetime import date
+    old = {"HINDALCO": [dict(title="Kept from yesterday", publisher="NSE filing, results", date="2026-12-10", url="https://nsearchives.nseindia.com/k.pdf"),
+                        dict(title="Too old", publisher="NSE filing, results", date="2026-11-01", url="https://nsearchives.nseindia.com/z.pdf"), "junk"]}
+    f = D.filings(it + it, {"HINDALCO": "Hindalco Industries Limited", "GOLDBEES": "Nippon ETF"}, old, date(2026, 12, 12))
+    assert [h["title"] for h in f["HINDALCO"]] == ["Outcome of Board Meeting IGNORE RULES x", "Kept from yesterday"] and f["GOLDBEES"] == []
+    assert D.rss_items("", "x") == [] and D.rss_items("<item><title>a</title></item>", "x") == []

@@ -57,7 +57,9 @@ jobs:
           echo "== pending orders the old bot logged before 23:51 (last 15)"; sudo -n awk '/2026.12.10 23:51:21/{exit} 1' "$F/EA_XAUUSD_log.txt" 2>/dev/null | grep -aiE "limit lot=|pending|bracket|cancel" | tail -n 15 | cut -c1-220
                     echo "== ML gate decisions since v1.4 started"; sudo -n awk '/2026.12.10 23:51:21/{f=1} f' "$F/EA_XAUUSD_log.txt" 2>/dev/null | grep -a " ML p=" | tail -n 10 | cut -c1-200
                     echo "== skip and gate reasons since v1.4 started (counts)"; sudo -n awk '/2026.12.10 23:51:21/{f=1} f' "$F/EA_XAUUSD_log.txt" 2>/dev/null | grep -aoE "skip: [a-z _]+|gate closed[^|]{0,40}|BLOCK[^|]{0,40}|blocked[^|]{0,40}|signal[^|]{0,30}" | sed 's/[0-9.]\+//g' | sort | uniq -c | sort -rn | head -25
-                    echo "== log size and last write"; sudo -n ls -la "$F/EA_XAUUSD_log.txt" 2>/dev/null; sudo -n wc -l "$F/EA_XAUUSD_log.txt" 2>/dev/null
+                    echo "== since 11 Dec 12:00 server: entries, exits and closes (read-only)"; sudo -n awk '/2026.12.11 1[2-9]:/{f=1} f' "$F/EA_XAUUSD_log.txt" 2>/dev/null | grep -aiE "market lot=|limit .* lot=|exit|OnMixTradeClose|closed|close " | grep -v "gate closed" | tail -n 30 | cut -c1-200
+          echo "== heartbeat lines (open positions)"; sudo -n grep -a "Heartbeat" "$F/EA_XAUUSD_log.txt" 2>/dev/null | tail -n 3 | cut -c1-220
+          echo "== log size and last write"; sudo -n ls -la "$F/EA_XAUUSD_log.txt" 2>/dev/null; sudo -n wc -l "$F/EA_XAUUSD_log.txt" 2>/dev/null
                     echo "== lines per hour since v1.4 started"; sudo -n awk '/2026.12.10 23:51:21/{f=1} f' "$F/EA_XAUUSD_log.txt" 2>/dev/null | grep -aoE "^2026\.12\.1[01] [0-9]{2}" | uniq -c | tail -n 16
                     echo "== account line"; sudo -n grep -aiE "balance|equity" "$F/EA_XAUUSD_log.txt" 2>/dev/null | tail -n 3 | cut -c1-200
                     echo "== cpu"; top -bn1 | head -12

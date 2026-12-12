@@ -36,7 +36,7 @@ export const driveError = (kind: DriveErrorKind, status = 0) => new DriveError(k
 
 export interface DriveFile {
   id: string; name: string; size: number; createdTime: string;
-  appProperties: { format?: string; v?: string; sessions?: string; tabs?: string; device?: string; hash?: string; enc?: string };
+  appProperties: { format?: string; v?: string; sessions?: string; tabs?: string; device?: string; hash?: string; enc?: string; deviceId?: string };
 }
 
 /** One HTTP call with timeout, token refresh on 401 (once) and backoff on 429/5xx (up to 4 tries). */
@@ -174,7 +174,7 @@ export async function pack(json: string, vault: VaultKey | null): Promise<Uint8A
   const gz = await gzip(json);
   return vault ? lock(vault, gz) : gz;
 }
-export async function unpack(bytes: Uint8Array, opts: { vault?: VaultKey | null; passphrase?: string } = {}): Promise<string> {
+export async function unpack(bytes: Uint8Array, opts: { vault?: VaultKey | null; known?: VaultKey[]; passphrase?: string } = {}): Promise<string> {
   return gunzip(isLocked(bytes) ? await unlock(bytes, opts) : bytes);
 }
 /** Download one backup again and check it opens to exactly the text that was uploaded. */

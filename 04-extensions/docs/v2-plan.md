@@ -46,3 +46,16 @@ Partizion $10–12/month. Weekly $1.99 is his "like 2"; at that price about a qu
    client with redirect `https://<extension id>.chromiumapp.org/` (`WXT_GOOGLE_WEB_CLIENT_ID`). Scope `drive.appdata` only
    (non-sensitive, no Google security review).
 4. Store release (docs/store-publish.md) only after his "go".
+
+## 2.1 (12 Dec 2026): Akhil: "those are part of basic", more please
+Research: `research/v21-advanced-features-2026-12-12.md` (15 features rivals and users love that we lacked, with sources).
+Built, all on this computer, no new install warning, no paid API:
+| Feature | Who has it today | Where |
+|---|---|---|
+| Tab rest: unload idle tabs (off by default; 15 min to 2 h), "Rest other tabs" button | Auto Tab Discard, Chrome Memory Saver | `lib/rest.ts` `toRest`, `tabs.discard` |
+| Auto-archive (Pro): tabs unused 12 h / 1 day / 3 days are saved as "Archived tabs", then closed | Arc (12 h default) | `lib/rest.ts` `toArchive` |
+| Snooze a tab (right-click a page, or the popup): comes back at 1 h / 3 h / 8 PM / 9 AM / Saturday / Monday | Tab Snooze (4.9 rating) | `lib/snooze.ts`, `alarms` |
+| Group by site in one click (private alternative to cloud AI grouping) | Chrome Tab Organizer (cloud, US only) | `lib/sites.ts` `groupBySite` |
+| Quick switch: the search box finds open tabs first and jumps to them | Arc command bar, Chrome Tab Search | `lib/sites.ts` `findOpen`, popup |
+| Keep Tab Lifeboat open on the side (Chrome side panel) | Arc sidebar, Sidebery, Tabs Outliner | `sidePanel` permission (no warning) |
+Next from the research (not built yet): Spaces (one-click switch between Work / Study), lazy restore, two-way Drive sync between computers, on-device AI grouping on capable laptops, session diff, split-view save.

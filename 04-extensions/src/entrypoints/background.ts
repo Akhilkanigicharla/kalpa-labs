@@ -2,6 +2,9 @@ import { backupFileName, parseBackup, toBackup } from "../lib/backup";
 import { captureAll, restore } from "../lib/capture";
 import { DRIVE_SCOPE, type DriveDeps, DriveError, deviceName, download as driveDownload, driveFileName, list as driveList, pack, remove as driveRemove, sha256, toPrune, unpack, upload as driveUpload, verifyBackup } from "../lib/drive";
 import { authUrl, needsWebFlow, parseRedirect, randomState, type WebToken } from "../lib/oauth";
+import { ARCHIVE_CHOICES, archiveName, type LiveTab, REST_CHOICES, toArchive, toRest } from "../lib/rest";
+import { groupBySite, groupTitle } from "../lib/sites";
+import { addSnooze, cleanSnoozed, dueNow, nextWake, notDue, SNOOZE_CHOICES, type SnoozeChoice, type Snoozed, wakeTime } from "../lib/snooze";
 import { fromStored, LockedError, newVault, passphraseIssue, toStored, type VaultKey } from "../lib/vault";
 import { answerRating, daysLeft, RATE_DEFAULT, type RateState, STORE_REVIEW_URL, shouldAskRating, TRIAL_DAYS, trialActive, UNINSTALL_PAGE } from "../lib/feedback";
 import { supported, translate } from "../lib/i18n";
@@ -11,7 +14,7 @@ import { exportName, toCsv, toMarkdown, toUrlList } from "../lib/export";
 import { checkMsg, errorText, fromUs, type Msg } from "../lib/messages";
 import { LICENCE_TEXT, publicJwk, verifyLicence } from "../lib/licence";
 import { backoffMs, batchBody, bucket, clean, cleanFeedback, enqueue, FLUSH_AT, POSTHOG, post, type Queued } from "../lib/telemetry";
-import { CAPS, clip, countTabs, fingerprint, iconUrls, restorable, sameKey, type Session } from "../lib/model";
+import { CAPS, clip, countTabs, fingerprint, iconUrls, newId, restorable, safeUrl, sameKey, type SavedTab, type Session } from "../lib/model";
 import { applyEdit, deleteForever, getSession, undoEdit, LIMITS, listSessions, listTrash, pruneAuto, purgeTrash, putSession, restoreAll, trashSession, undeleteSession } from "../lib/store";
 import { BANNER_DAYS, type Banner, type BannerKind, backupDue, bannerSession, clock, findDuplicates, findStale, missingTabs, type OpenTab, searchTabs, skippedPart, staleSince, tabTimeline, upgradeNudge } from "../lib/tools";
 
@@ -62,7 +65,7 @@ async function snapshot() {
 }
 
 // ---- v0.3 Group A: stale-snapshot warning, restart/update banner
-const ALARMS: Record<string, number> = { snapshot: SNAPSHOT_MINUTES, "daily-backup": 60, "drive-backup": 60 };
+const ALARMS: Record<string, number> = { snapshot: SNAPSHOT_MINUTES, "daily-backup": 60, "drive-backup": 60, "tab-rest": 5 };
 /** Recreate any alarm that went missing (the usual reason auto-save silently stops). Existing alarms keep their schedule. */
 async function ensureAlarms() {
   for (const [name, every] of Object.entries(ALARMS)) if (!(await browser.alarms.get(name))) await browser.alarms.create(name, { periodInMinutes: every });
@@ -182,6 +185,75 @@ async function quickSave(scope: Scope, windowId?: number, where: "menu" | "short
     const text = plainError(e); await browser.action.setBadgeText({ text: "!" }).catch(() => {}); await browser.action.setTitle({ title: text }).catch(() => {});
   }
 }
+// ---- v2.1: Tab rest + auto-archive (lib/rest.ts), snooze (lib/snooze.ts), group by site (lib/sites.ts)
+async function restCfg(): Promise<{ rest: number; archive: number }> {
+  const r = (await browser.storage.local.get(["restMinutes", "archiveHours"])) as { restMinutes?: unknown; archiveHours?: unknown };
+  return { rest: (REST_CHOICES as readonly unknown[]).includes(r.restMinutes) ? (r.restMinutes as number) : 0,
+    archive: (ARCHIVE_CHOICES as readonly unknown[]).includes(r.archiveHours) ? (r.archiveHours as number) : 0 };
+}
+async function liveTabs(): Promise<LiveTab[]> {
+  return (await browser.tabs.query({})).filter((t) => t.id !== undefined && t.windowId !== undefined && !!t.url).map((t) => ({
+    id: t.id as number, windowId: t.windowId as number, url: t.url as string, title: t.title ?? "", active: !!t.active, pinned: !!t.pinned,
+    audible: !!t.audible, discarded: !!t.discarded, autoDiscardable: t.autoDiscardable, lastAccessed: (t as { lastAccessed?: number }).lastAccessed,
+    groupId: t.groupId, incognito: t.incognito }));
+}
+let resting: Promise<unknown> | null = null;   // one run at a time (alarm + button)
+/** Archive (Pro, off by default) saves first, then closes; rest unloads idle tabs, never closes them.
+ *  now=true: the "Rest other tabs now" button: every tab except the one in front, pinned or playing sound. */
+async function tabRest(now = false): Promise<{ rested: number; archived: number }> {
+  const t0 = Date.now(); const cfg = await restCfg(); let tabs = await liveTabs(); let archived = 0;
+  if (!now && cfg.archive > 0 && (await plan()) === "pro") {
+    const old = toArchive(tabs, t0, cfg.archive);
+    if (old.length) {
+      const wins = new Map<number, SavedTab[]>();
+      for (const t of old) { const u = safeUrl(t.url); if (!u) continue; const w = wins.get(t.windowId) ?? []; w.push({ url: u, title: clip(t.title, CAPS.title) || u }); wins.set(t.windowId, w); }
+      const session: Session = { id: newId(), name: archiveName(t0), createdAt: t0, kind: "manual", source: "archive", windows: [...wins.values()].map((x) => ({ tabs: x, groups: [] })) };
+      await putSession(session);   // saved before anything closes: an archive can never lose a tab
+      await browser.tabs.remove(old.map((t) => t.id)).catch(() => {});
+      archived = old.length; const gone = new Set(old.map((t) => t.id)); tabs = tabs.filter((t) => !gone.has(t.id));
+    }
+  }
+  const ids = toRest(tabs, t0, now ? 1e-9 : cfg.rest); let rested = 0;
+  for (const id of ids) { try { if (await browser.tabs.discard(id)) rested++; } catch { /* closed meanwhile, or the browser refused */ } }
+  return { rested, archived };
+}
+const restOnce = (now = false) => {
+  if (!resting) resting = tabRest(now).finally(() => { resting = null; });
+  return resting as Promise<{ rested: number; archived: number }>;
+};
+
+async function snoozedList(): Promise<Snoozed[]> { return cleanSnoozed((await browser.storage.local.get("snoozed")).snoozed); }
+async function scheduleSnooze(list: Snoozed[]) {
+  const n = nextWake(list);
+  if (n === null) await browser.alarms.clear("snooze"); else await browser.alarms.create("snooze", { when: Math.max(n, Date.now() + 1000) });
+}
+let snoozeLock: Promise<unknown> = Promise.resolve();   // storage read-modify-write one at a time
+const withSnooze = <T>(f: () => Promise<T>): Promise<T> => { const r = snoozeLock.then(f, f); snoozeLock = r.catch(() => {}); return r; };
+async function snoozeTab(tabId: number, choice: SnoozeChoice): Promise<number> {
+  return withSnooze(async () => {
+    const t = await browser.tabs.get(tabId);
+    if (t.incognito) throw new Error("Private tabs can't be snoozed.");
+    const now = Date.now(); const s: Snoozed = { id: newId(), url: t.url ?? "", title: clip(t.title, CAPS.title) || (t.url ?? ""), wakeAt: wakeTime(choice, now), at: now };
+    const list = addSnooze(await snoozedList(), s);
+    await browser.storage.local.set({ snoozed: list }); await scheduleSnooze(list);   // stored before the tab closes
+    await browser.tabs.remove(tabId).catch(() => {});
+    return s.wakeAt;
+  });
+}
+async function openSnoozed(items: Snoozed[], active = false) {
+  let windowId: number | undefined; try { windowId = (await browser.windows.getLastFocused({ windowTypes: ["normal"] })).id; } catch { /* no window: the browser makes one */ }
+  for (const s of items) await browser.tabs.create({ url: s.url, active, ...(windowId !== undefined ? { windowId } : {}) }).catch(() => {});
+}
+/** Opens every tab whose time has come (also after the browser was closed at that time). */
+function wakeSnoozed(): Promise<number> {
+  return withSnooze(async () => {
+    const now = Date.now(); const list = await snoozedList(); const due = dueNow(list, now);
+    if (due.length) await openSnoozed(due);
+    const rest = notDue(list, now); await browser.storage.local.set({ snoozed: rest }); await scheduleSnooze(rest);
+    return due.length;
+  });
+}
+
 const MENU: [Scope, string][] = [["all", "Save all tabs"], ["window", "Save this window"], ["selected", "Save selected tabs"]];
 
 let restoring = false;   // one restore at a time (a double click must not open everything twice)
@@ -394,15 +466,20 @@ export default defineBackground(() => {
   void (globalThis.navigator?.storage?.persist?.() ?? Promise.resolve(false));
   browser.runtime.onInstalled.addListener(() => browser.alarms.create("snapshot", { periodInMinutes: SNAPSHOT_MINUTES }));
   // v0.3: after a restart or an update the popup offers the last snapshot (Restore / Dismiss); nothing opens by itself
-  browser.runtime.onStartup.addListener(() => { void setBanner("restart", Date.now()); });
+  browser.runtime.onStartup.addListener(() => { void setBanner("restart", Date.now()); void wakeSnoozed().catch(() => {}); });
   browser.runtime.onInstalled.addListener((d) => { if (d.reason === "update" || d.reason === "chrome_update") void setBanner(d.reason === "update" ? "update" : "chrome-update", Date.now()); });
   browser.tabs.onCreated.addListener(healthSoon);
   // Right-click on the toolbar icon (contextMenus: no install warning). removeAll first so an update can't duplicate ids.
   browser.runtime.onInstalled.addListener(() => {
-    void browser.contextMenus.removeAll().then(() => { const lang = supported(browser.i18n?.getUILanguage?.() ?? navigator.language); for (const [id, title] of MENU) browser.contextMenus.create({ id: `save-${id}`, title: translate(title, lang), contexts: ["action"] }); }).catch(() => {});
+    void browser.contextMenus.removeAll().then(() => { const lang = supported(browser.i18n?.getUILanguage?.() ?? navigator.language); for (const [id, title] of MENU) browser.contextMenus.create({ id: `save-${id}`, title: translate(title, lang), contexts: ["action"] });
+      // v2.1: right-click on a page: Snooze this tab > In 1 hour … Next week
+      browser.contextMenus.create({ id: "snooze", title: translate("Snooze this tab", lang), contexts: ["page"] });
+      for (const c of SNOOZE_CHOICES) browser.contextMenus.create({ id: `snooze-${c.id}`, parentId: "snooze", title: translate(c.label, lang), contexts: ["page"] }); }).catch(() => {});
   });
   browser.contextMenus.onClicked.addListener((info, tab) => {
     const m = MENU.find(([id]) => info.menuItemId === `save-${id}`); if (m) void quickSave(m[0], tab?.windowId);
+    const c = SNOOZE_CHOICES.find((x) => info.menuItemId === `snooze-${x.id}`);
+    if (c && tab?.id !== undefined) void snoozeTab(tab.id, c.id).catch(() => { /* private tab or 500 already snoozed: nothing closes */ });
   });
   browser.commands.onCommand.addListener((cmd, tab) => { if (cmd === "save-all" || cmd === "save-window") void quickSave(cmd === "save-all" ? "all" : "window", tab?.windowId, "shortcut"); });   // checks at most once a minute while the browser is in use
   void ensureAlarms().catch(() => {}); healthSoon();
@@ -431,6 +508,8 @@ export default defineBackground(() => {
     else healthSoon();
     if (a.name === "daily-backup") { void dailyBackup(); void purgeTrash(); }
     if (a.name === "drive-backup") void driveOnce(false).catch(() => { /* error saved for the settings page */ });
+    if (a.name === "tab-rest") void restOnce().catch(() => {});
+    if (a.name === "snooze") void wakeSnoozed().catch(() => {});
   });
 
   browser.runtime.onMessage.addListener((raw: unknown, sender, reply) => {
@@ -626,6 +705,46 @@ export default defineBackground(() => {
             if (!(e instanceof DriveError) || e.kind === "bad") await browser.storage.local.set({ lastVerifiedAt: Date.now(), lastVerifyOk: false });
             return { ok: false, error: e instanceof DriveError ? e.message : plainError(e) };
           }
+        }
+        // ---- v2.1
+        case "rest-status": {
+          const cfg = await restCfg(); const tabs = await liveTabs();
+          return { ok: true, rest: cfg.rest, archive: cfg.archive, pro: (await plan()) === "pro", resting: tabs.filter((t) => t.discarded).length, open: tabs.filter((t) => !t.incognito).length };
+        }
+        case "rest-set": {
+          const m = Number(msg.name); if (!(REST_CHOICES as readonly number[]).includes(m)) return { ok: false, error: "Pick one of the choices." };
+          await browser.storage.local.set({ restMinutes: m }); return { ok: true };
+        }
+        case "archive-set": {
+          const h = Number(msg.name); if (!(ARCHIVE_CHOICES as readonly number[]).includes(h)) return { ok: false, error: "Pick one of the choices." };
+          if (h > 0 && (await plan()) !== "pro") return { ok: false, error: "pro" };
+          await browser.storage.local.set({ archiveHours: h }); return { ok: true };
+        }
+        case "rest-now": return { ok: true, ...(await restOnce(true)) };
+        case "group-sites": {   // the window in front only; nothing is closed, only grouped
+          let windowId: number | undefined; try { windowId = (await browser.windows.getLastFocused({ windowTypes: ["normal"] })).id; } catch { /* none */ }
+          const tabs = (await liveTabs()).filter((t) => t.windowId === windowId && !t.incognito);
+          let groups = 0, tabsGrouped = 0;
+          for (const g of groupBySite(tabs)) {
+            try { const gid = await browser.tabs.group({ tabIds: g.tabIds as [number, ...number[]], createProperties: { windowId: g.windowId } }); await browser.tabGroups.update(gid, { title: groupTitle(g.site), collapsed: false }); groups++; tabsGrouped += g.tabIds.length; }
+            catch { /* a tab closed meanwhile */ }
+          }
+          return { ok: true, groups, tabs: tabsGrouped };
+        }
+        case "snooze-add": {   // the popup's "Snooze this tab": the tab in front of the last used window
+          const c = SNOOZE_CHOICES.find((x) => x.id === msg.id); if (!c) return { ok: false, error: "Pick when it should come back." };
+          const [t] = await browser.tabs.query({ active: true, lastFocusedWindow: true });
+          if (!t?.id || !/^https?:\/\//i.test(t.url ?? "")) return { ok: false, error: "Only web pages can be snoozed." };
+          return { ok: true, wakeAt: await snoozeTab(t.id, c.id) };
+        }
+        case "snooze-list": return { ok: true, snoozed: (await snoozedList()).map((s) => ({ id: s.id, url: s.url, title: s.title, wakeAt: s.wakeAt })) };
+        case "snooze-open": case "snooze-cancel": {
+          return withSnooze(async () => {
+            const list = await snoozedList(); const hit = list.find((s) => s.id === msg.id); if (!hit) return { ok: false, error: "That snoozed tab is gone." };
+            if (msg.type === "snooze-open") await openSnoozed([hit], true);
+            const rest = list.filter((s) => s.id !== hit.id); await browser.storage.local.set({ snoozed: rest }); await scheduleSnooze(rest);
+            return { ok: true };
+          });
         }
         case "drive-disconnect": {
           await browser.storage.local.set({ driveOn: false });

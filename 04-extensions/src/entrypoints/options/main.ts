@@ -6,8 +6,9 @@ import { CAPS, restorable } from "../../lib/model";
 import { daysLeft, monthlySaving, PRICES } from "../../lib/feedback";
 import { type Row, renderSessions } from "../../lib/session-ui";
 import { backupReminder, daysAgo } from "../../lib/tools";
+import { translate } from "../../lib/i18n";
 import { LANG, startI18n } from "../../lib/i18n-dom";
-void startI18n();   // v0.6: Romanian (and later more) without touching the English text below
+void startI18n().then((l) => { for (const o of document.querySelectorAll<HTMLOptionElement>("#rest-after option, #archive-after option")) o.textContent = translate(o.textContent ?? "", l); });   // v0.6: Romanian (and later more) without touching the English text below
 
 type Status = { planKind: "free" | "trial" | "pro"; trialEnds: number | null; insights: "yes" | "no" | null; lastSnapshot: number | null; lastFileAt: number | null; sessions: number; persisted: boolean; plan: "free" | "pro"; every: number; limits: { freeAutoSnapshots: number; proAutoDays: number } };
 // Never throw: if the background is asleep or busy, callers get { ok: false } and show a plain message (UX pattern 20).
@@ -353,6 +354,40 @@ $("lock-off").addEventListener("click", async () => {
   const r = await send<{ warn?: string }>({ type: "drive-unlock" });
   lockMsg(r.ok ? "New backups are no longer locked." : err(r.error), r.ok); await driveRefresh();
 });
+// ---- v2.1 Tidy tabs: rest idle tabs, archive (Pro), snoozed list
+type RestStatus = { rest: number; archive: number; pro: boolean; resting: number; open: number };
+function tidyMsg(text: string, good = true) { $("tidy-msg").textContent = text; $("tidy-msg").classList.toggle("ok", good && !!text); $("tidy-msg").classList.toggle("warn", !good); }
+async function tidyRefresh() {
+  const r = await send<RestStatus>({ type: "rest-status" }); if (!r.ok) return;
+  $<HTMLSelectElement>("rest-after").value = String(r.rest); $<HTMLSelectElement>("archive-after").value = String(r.archive);
+  if (r.resting) $("tidy-msg").textContent = `${plural(r.resting, "tab")} resting now, out of ${plural(r.open, "open tab")}.`;
+  await snoozedRefresh();
+}
+async function snoozedRefresh() {
+  const ul = $("snoozed"); const r = await send<{ snoozed: { id: string; url: string; title: string; wakeAt: number }[] }>({ type: "snooze-list" });
+  const list = r.snoozed ?? [];
+  if (!r.ok || !list.length) { const li = document.createElement("li"); li.className = "empty"; li.textContent = r.ok ? "Nothing snoozed." : err(r.error); ul.replaceChildren(li); return; }
+  ul.replaceChildren(...list.map((x) => {
+    const li = document.createElement("li"); const meta = document.createElement("div"); meta.className = "meta";
+    const b = document.createElement("b"); b.textContent = x.title || x.url; b.setAttribute("translate", "no");
+    const sub = document.createElement("span"); sub.textContent = `Comes back ${new Date(x.wakeAt).toLocaleString(undefined, { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })}`;
+    meta.append(b, sub);
+    const open = document.createElement("button"); open.type = "button"; open.textContent = "Open now";
+    open.onclick = async () => { open.disabled = true; const r2 = await send({ type: "snooze-open", id: x.id }); if (!r2.ok) tidyMsg(err(r2.error), false); await snoozedRefresh(); };
+    const drop = document.createElement("button"); drop.type = "button"; drop.className = "ghost"; drop.textContent = "Cancel";
+    drop.onclick = async () => { if (!confirm("Cancel this snooze? The tab won't come back by itself.")) return; const r2 = await send({ type: "snooze-cancel", id: x.id }); if (!r2.ok) tidyMsg(err(r2.error), false); await snoozedRefresh(); };
+    li.append(meta, open, drop); return li;
+  }));
+}
+$("rest-after").addEventListener("change", async (e) => {
+  const v = (e.target as HTMLSelectElement).value; const r = await send({ type: "rest-set", name: v });
+  tidyMsg(r.ok ? (v === "0" ? "Tab rest is off." : "Saved. Idle tabs will rest by themselves; they reload when you click them.") : err(r.error), r.ok); if (!r.ok) await tidyRefresh();
+});
+$("archive-after").addEventListener("change", async (e) => {
+  const v = (e.target as HTMLSelectElement).value; const r = await send({ type: "archive-set", name: v });
+  tidyMsg(r.ok ? (v === "0" ? "Archiving is off." : "Saved. Old tabs will be saved as \"Archived tabs\", then closed.") : r.error === "pro" ? "Archiving old tabs is part of Pro." : err(r.error), r.ok); if (!r.ok) await tidyRefresh();
+});
+void tidyRefresh();
 $("drive-box").addEventListener("toggle", () => { if ((document.getElementById("drive-box") as HTMLDetailsElement).open) void driveFiles(); });
 async function driveFiles() {
   const ul = $("drive-files"); ul.setAttribute("aria-busy", "true");
@@ -408,7 +443,7 @@ $<HTMLInputElement>("insights-on").addEventListener("change", async (e) => {
   const r = await send({ type: "insights-set", name: on ? "yes" : "no" });
   $("insights-msg").textContent = !r.ok ? (r.error || "Could not change that. Try again.") : on ? "Thank you. Sharing anonymous usage counts." : "Off. Nothing is shared, and anything waiting to be sent was deleted.";
 });
-const SECTION: Record<string, string> = { "#sessions": "sessions", "#h-trash-a": "trash", "#h-find-a": "find", "#import": "import", "#h-file-a": "file", "#h-auto-a": "auto", "#pro": "pro", "#h-priv-a": "priv" };
+const SECTION: Record<string, string> = { "#h-tidy-a": "tidy", "#sessions": "sessions", "#h-trash-a": "trash", "#h-find-a": "find", "#import": "import", "#h-file-a": "file", "#h-auto-a": "auto", "#pro": "pro", "#h-priv-a": "priv" };
 track("options_opened", { section: SECTION[location.hash] });
 
 // v0.6 language: Auto follows the browser; a choice is remembered and the pages reload in it

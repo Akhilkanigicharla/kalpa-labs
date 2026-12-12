@@ -106,6 +106,25 @@
         <ul id="hits" class="sessions" aria-live="polite"></ul>
       </section>
 
+      <section id="h-tidy-a" class="card" aria-labelledby="h-tidy">
+        <h2 id="h-tidy">Tidy tabs</h2>
+        <p>Too many tabs open? Tab Lifeboat can rest the ones you aren't using and bring back tabs you snoozed. Nothing is ever closed without being saved first.</p>
+        <label for="rest-after">Rest idle tabs (unload them to free memory; they stay in the tab strip)</label>
+        <select id="rest-after">
+          <option value="0">Off</option><option value="15">After 15 minutes</option><option value="30">After 30 minutes</option>
+          <option value="60">After 1 hour</option><option value="120">After 2 hours</option>
+        </select>
+        <label for="archive-after">Archive old tabs (Pro: save them as a session, then close them)</label>
+        <select id="archive-after">
+          <option value="0">Off</option><option value="12">After 12 hours unused</option><option value="24">After 1 day unused</option><option value="72">After 3 days unused</option>
+        </select>
+        <p class="hint">Never touched: the tab you're on, pinned tabs, tabs playing sound, tabs in a tab group (for archiving), and private windows. Archived tabs are in your saved sessions as "Archived tabs".</p>
+        <p id="tidy-msg" class="hint" role="status" aria-live="polite"></p>
+        <h3 class="sub">Snoozed tabs</h3>
+        <p class="hint">Right-click any page and pick Snooze this tab, or use the menu in the Tab Lifeboat button. Snoozed tabs come back in the background at the time you picked.</p>
+        <ul id="snoozed" class="sessions" aria-live="polite"></ul>
+      </section>
+
       <section id="pro" class="card pro" aria-labelledby="h-pro">
         <h2 id="h-pro">Tab Lifeboat Pro: backups that look after themselves</h2>
         <p id="trial-state" class="trial-state" role="status" aria-live="polite">Pro · opens soon</p>

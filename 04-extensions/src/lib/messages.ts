@@ -9,6 +9,7 @@ export const TYPES = new Set([
   "save", "snapshot", "status", "list", "restore", "rate-ask", "rate-answer", "delete", "trash-list", "undelete", "delete-forever",
   "preview-import", "import", "search", "rename", "cleanup-preview", "cleanup", "timeline", "daily-backup",
   "drive-status", "drive-connect", "drive-now", "drive-list", "drive-preview", "drive-restore", "drive-disconnect", "drive-lock", "drive-unlock", "drive-verify",
+  "rest-status", "rest-set", "archive-set", "rest-now", "group-sites", "snooze-add", "snooze-list", "snooze-open", "snooze-cancel",
   "export", "preview-backup", "restore-backup", "banner-dismiss",
   "session-get", "edit-remove-tab", "edit-move-tab", "edit-merge", "edit-undo", "export-text", "star", "save-close", "track", "insights-set", "feedback-send", "licence-set",
 ]);

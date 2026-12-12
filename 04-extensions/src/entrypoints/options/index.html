@@ -118,11 +118,29 @@
         <select id="archive-after">
           <option value="0">Off</option><option value="12">After 12 hours unused</option><option value="24">After 1 day unused</option><option value="72">After 3 days unused</option>
         </select>
+        <label for="restore-mode">Restored tabs</label>
+        <select id="restore-mode">
+          <option value="big">Load big sessions asleep (more than 15 tabs)</option>
+          <option value="always">Always load asleep: each tab loads when you click it</option>
+          <option value="never">Always load right away</option>
+        </select>
         <p class="hint">Never touched: the tab you're on, pinned tabs, tabs playing sound, tabs in a tab group (for archiving), and private windows. Archived tabs are in your saved sessions as "Archived tabs".</p>
         <p id="tidy-msg" class="hint" role="status" aria-live="polite"></p>
         <h3 class="sub">Snoozed tabs</h3>
         <p class="hint">Right-click any page and pick Snooze this tab, or use the menu in the Tab Lifeboat button. Snoozed tabs come back in the background at the time you picked.</p>
         <ul id="snoozed" class="sessions" aria-live="polite"></ul>
+      </section>
+
+      <section id="h-diff-a" class="card" aria-labelledby="h-diff">
+        <h2 id="h-diff">What changed?</h2>
+        <p>See which pages you had open earlier and have closed since, from Tab Lifeboat's own snapshots. Reopen one or all of them.</p>
+        <label for="diff-since">Compare with</label>
+        <select id="diff-since">
+          <option value="morning">Since this morning</option><option value="hour">In the last hour</option><option value="yesterday">Since this time yesterday</option>
+        </select>
+        <p id="diff-msg" class="hint" role="status" aria-live="polite"></p>
+        <div class="row"><button id="diff-all" type="button" class="primary" hidden>Reopen all</button></div>
+        <ul id="diff-list" class="sessions" aria-live="polite"></ul>
       </section>
 
       <section id="pro" class="card pro" aria-labelledby="h-pro">
@@ -133,6 +151,8 @@
           <li>Backup to your own Google Drive every hour, and restore on any computer</li>
           <li>Every Drive backup is opened again and checked, so you know it will restore</li>
           <li>Lock your Drive backups with your own passphrase: even Google can't read them</li>
+          <li>Your saved sessions on every computer you use, synced through your own Google Drive</li>
+          <li>Auto-archive tabs you haven't used for a day, saved first so nothing is lost</li>
           <li>A backup file every day, saved by itself to Downloads/Tab Lifeboat</li>
           <li>Close duplicate tabs and tabs you haven't opened for a week, with an undo</li>
           <li>"Where did this tab go?": when a page was last open, and when it vanished</li>
@@ -156,6 +176,9 @@
             <div class="row"><button id="drive-check" type="button" class="ghost" hidden>Check my backup</button></div>
             <p class="hint"><label for="open-pass" id="open-pass-label" hidden>Passphrase for locked backups</label>
               <input id="open-pass" type="password" autocomplete="current-password" maxlength="500" hidden /></p>
+            <label class="check" id="sync-row" hidden><input id="sync-on" type="checkbox" /> Sync saved sessions between my computers</label>
+            <p id="sync-state" class="hint" role="status" aria-live="polite" hidden></p>
+            <div class="row"><button id="sync-now" type="button" class="ghost" hidden>Sync now</button></div>
             <details id="lock-box" hidden>
               <summary>Lock backups with a passphrase</summary>
               <p class="hint">Locked backups are scrambled on this computer before they reach Google Drive (AES-256). Nobody can read them without your passphrase: not Google, not Kalpa Labs.</p>

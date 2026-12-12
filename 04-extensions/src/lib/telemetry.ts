@@ -21,7 +21,7 @@ const ENUMS = {
   plan: ["free", "trial", "pro"],
   bill: ["week", "month", "year", "lifetime"],
   topic: ["bug", "idea", "pro", "praise", "other"],
-  section: ["sessions", "trash", "find", "import", "file", "auto", "pro", "priv", "tidy"],
+  section: ["sessions", "trash", "find", "import", "file", "auto", "pro", "priv", "tidy", "diff"],
   reason: ["restart", "update", "chrome-update"],
 } as const;
 type EnumKey = keyof typeof ENUMS;

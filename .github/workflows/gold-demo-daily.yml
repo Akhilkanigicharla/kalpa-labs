@@ -39,7 +39,7 @@ jobs:
         run: |
           pip install -q pandas==3.0.6
           cd 07-trading && python3 research/demo_vs_replay.py /tmp/demo.log "reports/demo-daily/$(date -u +%F).md"
-      # .gitignore keeps 07-trading/reports out of git (b7 rule), so the report is kept as a 30-day run artifact (A487).
+      # .gitignore keeps 07-trading/reports out of git (b7 rule), so the report is kept as a 30-day run artifact (A488).
       - name: Keep the report (run artifact)
         if: steps.window.outputs.run == '1'
         uses: actions/upload-artifact@v4

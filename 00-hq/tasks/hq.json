@@ -2169,5 +2169,64 @@
    "rules": 5
   },
   "tries": 1
+ },
+ {
+  "id": "R-hq-mentor-20261213",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Guru",
+  "title": "Weekly mentor review: the one move worth the most money next week",
+  "details": "Act as the mentor in 00-hq/marketing/skills/mentor.md and write exactly its 5 sections (scoreboard, one metric, one move with the quoted YC or Paul Graham line it follows, one thing to stop, one risk). Use only numbers from the repo files given; say 'no data' otherwise. Under 250 words. Advice for Akhil to decide; nothing is done or sent.",
+  "read": [
+   "00-hq/marketing/skills/mentor.md",
+   "00-hq/marketing/gtm/README.md",
+   "00-hq/revenue/received.csv",
+   "00-hq/launch/readiness.json",
+   "00-hq/SOFT-LAUNCH.md"
+  ],
+  "status": "todo",
+  "created": "2026-12-13T00:00:00Z",
+  "recurring": "mentor",
+  "playbook": "business-strategist",
+  "updated": "2026-12-12T18:54:42Z",
+  "kind": "review",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Remove the unverified claim “gets 3 owners to say yes” or mark it as UNVERIFIED.\n- Mark the time estimate “45 minutes (3 blocks × 15 min)” as UNVERIFIED, or replace with a verified figure.\n- Align the number of salon blocks: if Akhil walks “two salon blocks,” keep the cost calculation consistent (e.g., 30 min for 2 × 15 min) and update the text accordingly.\n- Ensure any invented outcome or metric is either omitted or clearly labeled UNVERIFIED."
+ },
+ {
+  "id": "R-hq-pm-20261213",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Disha",
+  "title": "Sunday product plan: next week's 5 agent items and Akhil's 3 smallest steps",
+  "details": "Follow your SOP. Use only ids that exist in the roadmap and launch files. Money and launch blockers first.",
+  "read": [
+   "00-hq/SOFT-LAUNCH.md",
+   "00-hq/ROADMAP.md#L14-L70"
+  ],
+  "status": "review",
+  "created": "2026-12-13T00:00:00Z",
+  "recurring": "pm",
+  "playbook": "product-manager",
+  "kind": "reasoning",
+  "context_chars": 20000,
+  "updated": "2026-12-12T18:58:02Z",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-hq-pm-20261213.md"
  }
 ]

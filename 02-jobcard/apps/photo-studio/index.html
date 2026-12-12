@@ -6,7 +6,16 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#1D3A25">
-<title>Kalpa Photo Studio · passport and visa photos</title>
+<title>Passport and visa photos on your phone · Kalpa Photo Studio</title>
+<meta name="description" content="Passport and visa photos on your phone for India (new 630 x 810 rule), the US, UK, Canada and Australia. Checked against official pages. Never uploaded.">
+<link rel="canonical" href="https://kalpalabs.dpdns.org/apps/photo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kalpa Photo Studio: passport and visa photos on your phone">
+<meta property="og:description" content="Photo rules checked against official pages. Your photo never leaves your phone.">
+<meta property="og:url" content="https://kalpalabs.dpdns.org/apps/photo/">
+<meta property="og:image" content="https://kalpalabs.dpdns.org/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://kalpalabs.dpdns.org/#org","name":"Kalpa Labs","url":"https://kalpalabs.dpdns.org/"},{"@type":"WebSite","name":"Kalpa Photo Studio","url":"https://kalpalabs.dpdns.org/apps/photo/","publisher":{"@id":"https://kalpalabs.dpdns.org/#org"}},{"@type":"WebApplication","name":"Kalpa Photo Studio","url":"https://kalpalabs.dpdns.org/apps/photo/","applicationCategory":"PhotographyApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"99","priceCurrency":"INR","description":"Clean photos and print sheets for 30 days"},"publisher":{"@id":"https://kalpalabs.dpdns.org/#org"}}]}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="tokens.css">
@@ -77,7 +86,12 @@
         <option value="600">Print size, 600 dpi</option>
       </select>
     </label>
-    <button class="btn primary wide" id="savePhoto" type="button">Save photo (JPG)</button>
+    <div class="paybox" id="payBox" aria-live="polite">
+      <p id="payState" class="hint">Free preview: saved photos carry a light "Kalpa preview" mark so you can check the crop first.</p>
+      <a class="btn primary wide" id="payIn" href="/apps/pay/photo-in/">Remove the mark: ₹99 for 30 days</a>
+      <p class="hint">Unlimited clean photos and print sheets on this phone for 30 days. Paying from outside India: $4.99, opens soon.</p>
+    </div>
+    <button class="btn wide" id="savePhoto" type="button">Save photo (JPG)</button>
 
     <label class="field">
       <span class="lab">Print sheet</span>
@@ -93,7 +107,7 @@
 </main>
 
 <footer class="foot">
-  <p>Prototype by Kalpa Labs. Photo rules are not yet checked against official pages; always confirm with the office that takes your application.</p>
+  <p>Made by Kalpa Labs. Each photo rule shows the date it was checked against the official page; rules can change, so confirm with the office that takes your application.</p>
 </footer>
 </body>
 </html>

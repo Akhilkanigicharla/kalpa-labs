@@ -17,7 +17,12 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - name: Earlier rows (runs add up)
-        run: git fetch --depth=1 origin data/names-candidates && git show FETCH_HEAD:wikidata-names.json > /tmp/prev.json || echo '{"rows":[]}' > /tmp/prev.json
+        run: |
+          if git fetch --depth=1 origin data/names-candidates; then
+            git show FETCH_HEAD:wikidata-names.json > /tmp/prev.json
+          else
+            echo '{"rows":[]}' > /tmp/prev.json
+          fi
       - run: python 02-jobcard/apps/jyotish/tools/wikidata_names.py /tmp/wikidata-names.json /tmp/prev.json
         continue-on-error: true
       - name: Vishnu Sahasranama names (Hugging Face gnumanth/vishnu-sahasranama, MIT per its card)
@@ -27,7 +32,10 @@ jobs:
           wc -l /tmp/vishnu-sahasranama.jsonl
       - name: Save the lists on branch data/names-candidates (sessions here cannot download artifacts)
         run: |
-          mkdir -p /tmp/out && cp /tmp/wikidata-names.json /tmp/vishnu-sahasranama.jsonl /tmp/vishnu-sahasranama-README.md /tmp/out/ 2>/dev/null || true
+          mkdir -p /tmp/out
+          for f in wikidata-names.json vishnu-sahasranama.jsonl vishnu-sahasranama-README.md; do
+            if [ -f "/tmp/$f" ]; then cp "/tmp/$f" /tmp/out/; fi
+          done
           cd /tmp/out && git init -q -b data/names-candidates
           git -c user.name=kalpa-agents -c user.email=84580207+Akhilkanigicharla@users.noreply.github.com add -A
           git -c user.name=kalpa-agents -c user.email=84580207+Akhilkanigicharla@users.noreply.github.com commit -qm "names candidates $(date -u +%F)"

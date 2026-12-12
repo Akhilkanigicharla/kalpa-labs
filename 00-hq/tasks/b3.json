@@ -2305,9 +2305,9 @@
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-13T00:20:00Z",
-  "updated": "2026-12-13T00:20:00Z",
+  "updated": "2026-12-12T18:56:37Z",
   "tries": 0,
   "min_items": 5,
   "id": "K404",
@@ -2316,7 +2316,17 @@
    "03-kits/exam-kits/memory/ts-dsc-sgt.json#L459-L484"
   ],
   "title": "A418 goldfish review: TS DSC SGT Part VI Science memory notes 26-30 (a science teacher's read)",
-  "details": "The excerpt holds 5 notes (plant world; animal world and deficiency diseases; ecosystems and conservation; bio-geochemical cycles and pollution; applied biology), each with 'en' and 'te'. Read as a school science teacher (NCERT/SCERT Classes 6-10). One row per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | Telugu says the same as English? Only flag real science or fact errors, not style. Re-check: cactus spines are leaves; vitamin B1 beriberi; Jim Corbett 1936 first national park; Montreal Protocol 1987; Catla surface, Rohu middle, Mrigal bottom; Ranikhet viral."
+  "details": "The excerpt holds 5 notes (plant world; animal world and deficiency diseases; ecosystems and conservation; bio-geochemical cycles and pollution; applied biology), each with 'en' and 'te'. Read as a school science teacher (NCERT/SCERT Classes 6-10). One row per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | Telugu says the same as English? Only flag real science or fact errors, not style. Re-check: cactus spines are leaves; vitamin B1 beriberi; Jim Corbett 1936 first national park; Montreal Protocol 1987; Catla surface, Rohu middle, Mrigal bottom; Ranikhet viral.",
+  "kind": "long",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 3,
+   "complete": 3,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/K404.md"
  },
  {
   "world": "b3",
@@ -2334,5 +2344,32 @@
   ],
   "title": "A418 research: facts for TS DSC SGT Part VII 'Social Studies (content)' lines 11-15",
   "details": "For Part VII Social Studies lines 11-15 (papers[0].sections[6].topics[10:15]), list 4-5 exam facts per line at NCERT/SCERT Telangana Classes 6-8 level. One row per fact: n | line | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources; keep every row complete."
+ },
+ {
+  "id": "R-b3-tip-20261213",
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "title": "Daily study tip post for exam-kit students (English + Telugu)",
+  "details": "One short, friendly 'how to remember' tip (spaced recall, active recall, chunking etc.) for an AP/TS state, bank or central govt exam, in English and Telugu script. Do NOT name Japanese/Chinese methods or use their words. No syllabus facts unless they are in the repo files.",
+  "read": [
+   "03-kits/README.md",
+   "03-kits/PLAN.md"
+  ],
+  "status": "review",
+  "created": "2026-12-13T00:00:00Z",
+  "recurring": "tip",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-12T18:55:21Z",
+  "kind": "indic",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b3-tip-20261213.md"
  }
 ]

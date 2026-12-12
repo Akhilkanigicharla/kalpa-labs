@@ -2227,8 +2227,8 @@
   "context_chars": 30000,
   "status": "todo",
   "created": "2026-12-12T12:45:00Z",
-  "updated": "2026-12-12T12:45:00Z",
-  "tries": 0,
+  "updated": "2026-12-12T12:41:22Z",
+  "tries": 1,
   "min_items": 5,
   "id": "K398",
   "owner": "Goldfish",
@@ -2237,7 +2237,8 @@
   ],
   "output": "00-hq/knowledge/K398.md",
   "title": "A418 goldfish review: TS DSC SGT Part VI Science memory notes 16-20 (a science teacher's read)",
-  "details": "The excerpt holds 5 notes (electricity; states of matter; acids, bases and salts; fibres and plastics; metals and non-metals), each with 'en' and 'te'. Read as a school science teacher (NCERT/SCERT Classes 6-8). One row per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | Telugu says the same as English? Only flag real science or fact errors, not style. Re-check: dry cell 1.5 V, zinc case negative; China rose: acid dark pink, base green; nylon 1931; resin code 1 = PET; iron in copper sulphate turns blue to green. No invented sources."
+  "details": "The excerpt holds 5 notes (electricity; states of matter; acids, bases and salts; fibres and plastics; metals and non-metals), each with 'en' and 'te'. Read as a school science teacher (NCERT/SCERT Classes 6-8). One row per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | Telugu says the same as English? Only flag real science or fact errors, not style. Re-check: dry cell 1.5 V, zinc case negative; China rose: acid dark pink, base green; nylon 1931; resin code 1 = PET; iron in copper sulphate turns blue to green. No invented sources.",
+  "vigil_notes": "FIX:\n*   Nylon year (1931) is verified in repo files; do not flag as wrong.\n*   Remove invented claim that NCERT states nylon was invented in 1935.\n*   Remove invented claim that DuPont invented nylon.\n*   Mark note 4 as \"ok\" since the fact matches the provided repo data.\n*   Remove the \"Explanation of the flagged error\" section as it contains unverified/invented facts."
  },
  {
   "world": "b3",
@@ -2245,8 +2246,8 @@
   "context_chars": 30000,
   "status": "todo",
   "created": "2026-12-12T12:45:00Z",
-  "updated": "2026-12-12T12:45:00Z",
-  "tries": 0,
+  "updated": "2026-12-12T12:42:16Z",
+  "tries": 1,
   "min_items": 5,
   "id": "K399",
   "owner": "Echo",
@@ -2255,6 +2256,7 @@
   ],
   "output": "00-hq/knowledge/K399.md",
   "title": "A418 research: facts for TS DSC SGT Part VII 'Social Studies (content)' lines 1-5",
-  "details": "For Part VII Social Studies lines 1-5 (papers[0].sections[6].topics[0:5]: maps and globe; solar system and the Earth; major landforms; weather and climate; natural realms), list 4-5 exam facts per line at NCERT/SCERT Telangana Classes 6-8 level. One row per fact: n | line | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources; keep every row complete."
+  "details": "For Part VII Social Studies lines 1-5 (papers[0].sections[6].topics[0:5]: maps and globe; solar system and the Earth; major landforms; weather and climate; natural realms), list 4-5 exam facts per line at NCERT/SCERT Telangana Classes 6-8 level. One row per fact: n | line | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources; keep every row complete.",
+  "vigil_notes": "FIX:\n- Mark specific chapter titles and textbook sources as UNVERIFIED if they cannot be found verbatim in the repository files.\n- Limit lists to 5 items maximum.\n- Use plain short English.\n- Avoid external textbook citations not present in repo."
  }
 ]

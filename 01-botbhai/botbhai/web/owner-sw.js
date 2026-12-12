@@ -1,8 +1,8 @@
 // BotBhai owner app service worker (A286 inbox → A134 dashboard + inbox): keeps the app shell so the home-screen app
 // opens offline, and shows hand-over / daily-summary alerts (Web Push). Network first, cache as fallback.
 // Chats, bookings and the API are never cached (customer data stays on the server).
-var CACHE = "botbhai-owner-v1";
-var SHELL = ["dashboard.html", "dashboard.js", "inbox.html", "inbox.js", "ownerapp.js", "daysummary.js", "owner.webmanifest",
+var CACHE = "botbhai-owner-v2";
+var SHELL = ["dashboard.html", "dashboard.js", "inbox.html", "inbox.js", "ownerapp.js", "daysummary.js", "tap.css", "tap.js", "owner.webmanifest",
   "fonts/fonts.css", "icons/inbox-192.png", "icons/inbox-512.png"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));

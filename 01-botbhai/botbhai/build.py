@@ -40,6 +40,8 @@ head = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="v
 (root / "dist-artifact").mkdir(exist_ok=True); (root / "dist-artifact" / "artifact.html").write_text(page.replace(APP_TAG, "<script>\n" + app.replace("</script", "<\\/script") + "\n</script>"))
 (dist / "artifact.html").unlink(missing_ok=True)
 shutil.copy(root / "web" / "widget.js", dist / "widget.js")
+for _f in ("tap.css", "tap.js"):  # Kalpa tap feedback on every page (00-hq/design, synced by 00-hq/tools/tap_sync.py)
+    shutil.copy(root / "web" / _f, dist / _f)
 shutil.copy(root / "web" / "inbox.html", dist / "inbox.html")  # shared inbox (A04); calls /.netlify/functions/inbox
 shutil.copy(root / "web" / "dashboard.html", dist / "dashboard.html")  # owner dashboard (A10); calls /.netlify/functions/leads
 shutil.copy(root / "web" / "billing.html", dist / "billing.html")

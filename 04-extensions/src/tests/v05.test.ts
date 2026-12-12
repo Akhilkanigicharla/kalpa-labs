@@ -77,8 +77,8 @@ describe("Pro trial", () => {
     expect(daysLeft(now - 1, now)).toBe(0);
   });
   it("shows launch prices in rupees and dollars, and the uninstall page is our own HTTPS site", () => {
-    expect(Object.keys(PRICES)).toEqual(["month", "year", "lifetime"]);
-    expect(PRICES.year).toMatchObject({ inr: "₹999", usd: "$19" });
+    expect(Object.keys(PRICES)).toEqual(["week", "month", "lifetime"]);   // v2.0: weekly, monthly, lifetime
+    for (const p of Object.values(PRICES)) for (const c of ["usd", "eur", "inr"] as const) expect(p[c]).toMatch(/^[$€₹]\d/);
     expect(new URL(UNINSTALL_PAGE).origin).toBe("https://akhilkanigicharla.github.io");
   });
 });
@@ -179,7 +179,8 @@ describe("v0.7 review fixes", () => {
   });
   it("the key list other languages are aligned to has not shifted", async () => {
     const { LANGS } = await import("../lib/i18n"); const keys = Object.keys(LANGS.ro!.dict);
-    expect([keys[0], keys[17], keys[78], keys[157], keys[224], keys[348], keys.length]).toEqual(["{n} tab", "just now", "Restore", "Feedback", "Language", "Something went wrong. Nothing was sent.", 349]);
+    // v2.0 appends 23 keys after 348; earlier positions must never move (other languages are lists by position)
+    expect([keys[0], keys[17], keys[78], keys[157], keys[224], keys[348], keys[349], keys[371], keys.length]).toEqual(["{n} tab", "just now", "Restore", "Feedback", "Language", "Something went wrong. Nothing was sent.", "Weekly", "Off. Backups are private to your Google account but not locked.", 372]);
   });
   it("old records without a groups list are completed when read", async () => {
     const { putSession, getSession, listSessions, _clearForTests } = await import("../lib/store"); const { countTabs } = await import("../lib/model");

@@ -1,6 +1,8 @@
 import { backupFileName, parseBackup, toBackup } from "../lib/backup";
 import { captureAll, restore } from "../lib/capture";
-import { DRIVE_SCOPE, type DriveDeps, DriveError, deviceName, download as driveDownload, driveFileName, list as driveList, remove as driveRemove, upload as driveUpload, gunzip, gzip, sha256, toPrune } from "../lib/drive";
+import { DRIVE_SCOPE, type DriveDeps, DriveError, deviceName, download as driveDownload, driveFileName, list as driveList, pack, remove as driveRemove, sha256, toPrune, unpack, upload as driveUpload, verifyBackup } from "../lib/drive";
+import { authUrl, needsWebFlow, parseRedirect, randomState, type WebToken } from "../lib/oauth";
+import { fromStored, LockedError, newVault, passphraseIssue, toStored, type VaultKey } from "../lib/vault";
 import { answerRating, daysLeft, RATE_DEFAULT, type RateState, STORE_REVIEW_URL, shouldAskRating, TRIAL_DAYS, trialActive, UNINSTALL_PAGE } from "../lib/feedback";
 import { supported, translate } from "../lib/i18n";
 import { detectAndParse, newImports, sessionsOf } from "../lib/importers";
@@ -214,20 +216,45 @@ async function dailyBackup(now = Date.now()) {
 }
 
 // ---- Pro: backup to the user's own Google Drive (hidden app folder). Plan: 04-extensions/docs/drive-backup-plan.md
-const hasClientId = () => !!(browser.runtime.getManifest() as { oauth2?: { client_id?: string } }).oauth2?.client_id;
+const hasChromeClient = () => !!(browser.runtime.getManifest() as { oauth2?: { client_id?: string } }).oauth2?.client_id;
+// v2.0: Edge, Brave, Opera and Vivaldi have no getAuthToken; they sign in through launchWebAuthFlow (lib/oauth.ts) with
+// a "Web application" client whose public id comes from the build setting WXT_GOOGLE_WEB_CLIENT_ID.
+const WEB_CLIENT = (import.meta.env.WXT_GOOGLE_WEB_CLIENT_ID as string | undefined)?.trim() || "";
+const hasClientId = () => hasChromeClient() || !!WEB_CLIENT;
+const useWebFlow = () => !hasChromeClient() || needsWebFlow(globalThis.navigator?.userAgent, !!(globalThis.navigator as { brave?: unknown })?.brave);
+async function webToken(interactive: boolean): Promise<string> {
+  const { webTok } = (await browser.storage.session.get("webTok")) as { webTok?: WebToken };
+  if (webTok && webTok.exp > Date.now()) return webTok.token;
+  if (!WEB_CLIENT) throw new Error("no web client id");
+  const redirectUri = browser.identity.getRedirectURL(); const state = randomState();
+  const back = await browser.identity.launchWebAuthFlow({ url: authUrl({ clientId: WEB_CLIENT, redirectUri, scope: DRIVE_SCOPE, state, interactive }), interactive });
+  const t = parseRedirect(back ?? "", { redirectUri, state });
+  await browser.storage.session.set({ webTok: t });   // session storage: gone when the browser closes, never synced
+  return t.token;
+}
 const driveDeps: DriveDeps = {
   fetch: (...a) => fetch(...a),
   token: async (interactive) => {
     if (!hasClientId()) throw new Error("no client id");
-    const r = await browser.identity.getAuthToken({ interactive, scopes: [DRIVE_SCOPE] }) as unknown as { token?: string } | string;
-    const t = typeof r === "string" ? r : r?.token;
-    if (!t) throw new Error("no token");
-    return t;
+    if (!useWebFlow()) {
+      try {
+        const r = await browser.identity.getAuthToken({ interactive, scopes: [DRIVE_SCOPE] }) as unknown as { token?: string } | string;
+        const t = typeof r === "string" ? r : r?.token;
+        if (t) return t;
+        throw new Error("no token");
+      } catch (e) { if (!WEB_CLIENT) throw e; }   // a Chromium that refuses getAuthToken falls through to the web flow
+    }
+    return webToken(interactive);
   },
-  dropToken: async (token) => { await browser.identity.removeCachedAuthToken({ token }); },
+  dropToken: async (token) => {
+    const { webTok } = (await browser.storage.session.get("webTok")) as { webTok?: WebToken };
+    if (webTok?.token === token) await browser.storage.session.remove("webTok");
+    else await browser.identity.removeCachedAuthToken({ token }).catch(() => {});
+  },
   sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
 };
-type DriveState = { driveOn?: boolean; lastDriveAt?: number; lastDriveHash?: string; lastDriveError?: { message: string; kind: string; at: number } | null };
+const vaultNow = async (): Promise<VaultKey | null> => fromStored((await browser.storage.local.get("vault")).vault);
+type DriveState = { driveOn?: boolean; lastDriveAt?: number; lastDriveHash?: string; lastDriveError?: { message: string; kind: string; at: number } | null; lastVerifiedAt?: number; lastVerifyOk?: boolean };
 let driveRunning: Promise<unknown> | null = null;   // one backup at a time (alarm + button can't race)
 
 /** Upload a backup if Drive is on and something changed since the last upload (force = the "Back up now" button). */
@@ -243,9 +270,13 @@ async function driveBackup(force = false, interactive = false): Promise<{ upload
   const now = Date.now();
   try {
     const counts = sessions.reduce((n, x) => n + countTabs(x).tabs, 0);
-    await driveUpload(driveDeps, await gzip(JSON.stringify(toBackup(sessions, now))), { name: driveFileName(now),
-      appProperties: { format: "tab-lifeboat-backup", v: "1", sessions: String(sessions.length), tabs: String(counts), device: deviceName(), hash } }, interactive);
+    const vault = await vaultNow();
+    const body = JSON.stringify(toBackup(sessions, now)); const bodyHash = await sha256(body);
+    const f = await driveUpload(driveDeps, await pack(body, vault), { name: driveFileName(now),
+      appProperties: { format: "tab-lifeboat-backup", v: "1", sessions: String(sessions.length), tabs: String(counts), device: deviceName(), hash, enc: vault ? "aesgcm" : "none" } }, interactive);
     await browser.storage.local.set({ lastDriveAt: now, lastDriveHash: hash, lastDriveError: null });
+    // v2.0: download it again and open it. Only a backup that opens to the same bytes is shown as checked.
+    try { const ok = await verifyBackup(driveDeps, f.id, bodyHash, vault); await browser.storage.local.set({ lastVerifiedAt: Date.now(), lastVerifyOk: ok }); } catch { /* offline now: the next run checks again */ }
     try { for (const id of toPrune(await driveList(driveDeps), now)) await driveRemove(driveDeps, id); } catch { /* pruning can wait for the next run */ }
     return { uploaded: true, at: now };
   } catch (e) {
@@ -329,7 +360,7 @@ function usageOf(msg: Msg, r: Record<string, unknown>): [string, Record<string, 
     case "delete": return ["deleted", {}];
     case "undelete": return ["undo", {}];
     case "import": { const f = String(r.format ?? "").toLowerCase().replace(/[^a-z]/g, "");
-      return ["imported", { format: ["onetab", "sessionbuddy", "toby", "pocket", "edge", "bookmarks", "tablifeboat", "csv", "url"].find((k) => f.includes(k))?.replace(/^url$/, "urls") ?? "unknown", tabs: r.tabs, sessions: r.sessions }]; }
+      return ["imported", { format: ["onetab", "sessionbuddy", "toby", "pocket", "edge", "bookmarks", "tablifeboat", "csv", "markdown", "url"].find((k) => f.includes(k))?.replace(/^url$/, "urls") ?? "unknown", tabs: r.tabs, sessions: r.sessions }]; }
     case "export": return ["exported", { kind: "json" }];
     case "export-text": return ["exported", { kind: msg.name === "csv" ? "csv" : msg.name === "md" ? "md" : "txt" }];
     case "restore-backup": return ["backup_restored", { sessions: r.sessions }];
@@ -338,6 +369,8 @@ function usageOf(msg: Msg, r: Record<string, unknown>): [string, Record<string, 
     case "timeline": return ["pro_feature", { feature: "timeline" }];
     case "daily-backup": return msg.name === "on" ? ["pro_feature", { feature: "daily_file" }] : null;
     case "drive-now": case "drive-connect": return ["pro_feature", { feature: "drive" }];
+    case "drive-lock": return r.ok ? ["pro_feature", { feature: "lock" }] : null;   // never the passphrase: only that the lock went on
+    case "drive-verify": return ["pro_feature", { feature: "verify" }];
     default: return null;
   }
 }
@@ -548,8 +581,9 @@ export default defineBackground(() => {
         case "timeline": { if ((await plan()) !== "pro") return { ok: false, error: "pro" }; return { ok: true, timeline: tabTimeline(await listSessions(), msg.text ?? "") }; }
         case "daily-backup": { await browser.storage.local.set({ dailyBackupOn: msg.name === "on" }); return { ok: true, made: msg.name === "on" ? await dailyBackup() : null }; }
         case "drive-status": {
-          const st = (await browser.storage.local.get(["driveOn", "lastDriveAt", "lastDriveError"])) as DriveState;
-          return { ok: true, ready: hasClientId(), pro: (await plan()) === "pro", on: !!st.driveOn && (await browser.permissions.contains({ permissions: ["identity"] })), lastAt: st.lastDriveAt ?? null, error: st.lastDriveError ?? null };
+          const st = (await browser.storage.local.get(["driveOn", "lastDriveAt", "lastDriveError", "lastVerifiedAt", "lastVerifyOk"])) as DriveState;
+          return { ok: true, ready: hasClientId(), pro: (await plan()) === "pro", on: !!st.driveOn && (await browser.permissions.contains({ permissions: ["identity"] })), lastAt: st.lastDriveAt ?? null, error: st.lastDriveError ?? null,
+            locked: !!(await vaultNow()), verifiedAt: st.lastVerifiedAt ?? null, verifyOk: st.lastVerifyOk ?? null };
         }
         case "drive-connect": {   // the page asked for the "identity" permission first, inside the user's click
           if ((await plan()) !== "pro") return { ok: false, error: "pro" };
@@ -560,19 +594,42 @@ export default defineBackground(() => {
         }
         case "drive-now": { try { return { ok: true, ...(await driveOnce(true)) }; } catch (e) { return { ok: false, error: driveMsg(e) }; } }
         case "drive-list": {
-          try { return { ok: true, files: (await driveList(driveDeps)).map((f) => ({ id: f.id, createdTime: f.createdTime, size: f.size, sessions: Number(f.appProperties.sessions ?? 0), tabs: Number(f.appProperties.tabs ?? 0), device: f.appProperties.device ?? "" })) }; }
+          try { return { ok: true, files: (await driveList(driveDeps)).map((f) => ({ id: f.id, createdTime: f.createdTime, size: f.size, sessions: Number(f.appProperties.sessions ?? 0), tabs: Number(f.appProperties.tabs ?? 0), device: f.appProperties.device ?? "", locked: f.appProperties.enc === "aesgcm" })) }; }
           catch (e) { return { ok: false, error: driveMsg(e) }; }
         }
         case "drive-preview": case "drive-restore": {
           try {
-            const p = parseBackup(await gunzip(await driveDownload(driveDeps, msg.id ?? "")));
+            const p = parseBackup(await unpack(await driveDownload(driveDeps, msg.id ?? ""), { vault: await vaultNow(), passphrase: msg.text }));
             const written = msg.type === "drive-restore" ? await restoreAll(p.sessions) : p.sessions.length;   // restore: only new or changed sessions
             return { ok: true, sessions: written, tabs: p.tabs, groups: p.groups, skipped: p.skipped };
-          } catch (e) { return { ok: false, error: plainError(e) }; }
+          } catch (e) { return e instanceof LockedError ? { ok: false, error: "locked", message: e.message } : { ok: false, error: plainError(e) }; }
+        }
+        case "drive-lock": {   // v2.0: lock every new Drive backup with the person's own passphrase (never stored)
+          if ((await plan()) !== "pro") return { ok: false, error: "pro" };
+          const issue = passphraseIssue(msg.text ?? ""); if (issue) return { ok: false, error: issue };
+          await browser.storage.local.set({ vault: await toStored(await newVault(msg.text ?? "")) });
+          try { return { ok: true, ...(await driveOnce(true)) }; } catch (e) { return { ok: true, uploaded: false, warn: driveMsg(e) }; }
+        }
+        case "drive-unlock": {   // stop locking new backups; backups already locked keep needing the passphrase
+          await browser.storage.local.remove("vault");
+          try { return { ok: true, ...(await driveOnce(true)) }; } catch (e) { return { ok: true, uploaded: false, warn: driveMsg(e) }; }
+        }
+        case "drive-verify": {   // the "Check my backup" button: open the newest backup in Drive right now
+          try {
+            const [f] = await driveList(driveDeps);
+            if (!f) return { ok: false, error: "No backups in your Google Drive yet." };
+            const p = parseBackup(await unpack(await driveDownload(driveDeps, f.id), { vault: await vaultNow(), passphrase: msg.text }));
+            await browser.storage.local.set({ lastVerifiedAt: Date.now(), lastVerifyOk: true });
+            return { ok: true, at: Date.parse(f.createdTime) || null, sessions: p.sessions.length, tabs: p.tabs };
+          } catch (e) {
+            if (e instanceof LockedError) return { ok: false, error: "locked", message: e.message };
+            if (!(e instanceof DriveError) || e.kind === "bad") await browser.storage.local.set({ lastVerifiedAt: Date.now(), lastVerifyOk: false });
+            return { ok: false, error: e instanceof DriveError ? e.message : plainError(e) };
+          }
         }
         case "drive-disconnect": {
           await browser.storage.local.set({ driveOn: false });
-          try { const t = await driveDeps.token(false); await browser.identity.removeCachedAuthToken({ token: t }); await fetch(`https://oauth2.googleapis.com/revoke?token=${encodeURIComponent(t)}`, { method: "POST" }); } catch { /* already signed out */ }
+          try { const t = await driveDeps.token(false); await driveDeps.dropToken(t); await fetch(`https://oauth2.googleapis.com/revoke?token=${encodeURIComponent(t)}`, { method: "POST" }); } catch { /* already signed out */ }
           await browser.permissions.remove({ permissions: ["identity"] }).catch(() => false);
           return { ok: true };
         }

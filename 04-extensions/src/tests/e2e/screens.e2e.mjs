@@ -156,8 +156,8 @@ try {
   // settings: trial text, prices, insights box ticked
   await pg.setViewportSize({ width: 390, height: 900 }); await pg.goto(`chrome-extension://${id}/options.html#pro`); await pg.waitForTimeout(700);
   check(/trial is on: 1[34] days left/.test((await pg.textContent("#trial-state")) || "") && (await pg.locator(".amt").count()) === 3 && await pg.isChecked("#insights-on"), "settings show the trial, three prices and the insights box ticked");
-  await pg.click("button.buy[data-bill=year]"); await pg.waitForTimeout(800);
-  check(/Checkout opens/.test((await pg.textContent("#buy-msg")) || ""), "Choose yearly explains checkout opens next update");
+  await pg.click("button.buy[data-bill=week]"); await pg.waitForTimeout(800);
+  check(/Checkout opens/.test((await pg.textContent("#buy-msg")) || ""), "Choose weekly explains checkout opens next update");
   await pg.locator("#pro").screenshot({ path: path.join(out, "options-pro-light.png") });
   await pg.uncheck("#insights-on"); await pg.waitForTimeout(400);
   const off = await pg.evaluate(() => chrome.storage.local.get(["insights", "tq"]));

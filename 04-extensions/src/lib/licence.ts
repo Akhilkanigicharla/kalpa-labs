@@ -3,19 +3,24 @@
 // that anyone could set. Now Pro needs a key signed by Kalpa Labs' private key; the extension holds only the PUBLIC key.
 //
 // Key format:  TLB1.<payload>.<signature>   (both base64url)
-//   payload   = JSON {v:1, id, kind:"month"|"year"|"lifetime", iat, exp}   (exp = null for lifetime; times in ms UTC)
+//   payload   = JSON {v:1, id, kind:"week"|"month"|"year"|"lifetime", iat, exp}   (exp = null for lifetime; times in ms UTC)
 //   signature = ECDSA P-256 / SHA-256 over the bytes "TLB1.<payload>", raw r||s (64 bytes), as WebCrypto makes it.
 // ECDSA P-256 rather than Ed25519: every Chromium and Firefox version we support has it in WebCrypto.
 // Keys are made and signed with tools/licence.mjs; the private key never enters this repo or the extension.
 
-export type LicenceKind = "month" | "year" | "lifetime";
+// v2.0 (Akhil, 12 Dec 2026): Pro is sold weekly, monthly or lifetime. "year" keys stay valid (none sold yet, kept so
+// a yearly plan can come back without a new extension).
+export type LicenceKind = "week" | "month" | "year" | "lifetime";
+export const KINDS: LicenceKind[] = ["week", "month", "year", "lifetime"];
 export interface Licence { v: 1; id: string; kind: LicenceKind; iat: number; exp: number | null }
 export type LicenceCheck = { ok: true; licence: Licence } | { ok: false; reason: "format" | "signature" | "expired" | "not-ready" };
 
 export const PREFIX = "TLB1";
 export const MAX_KEY = 1024;
-/** A renewal comes a little late sometimes: Pro keeps working for 3 days after exp. */
+/** A renewal comes a little late sometimes: Pro keeps working for 3 days after exp. Indian card and UPI renewals wait
+ *  24-48 hours after the bank's pre-debit notice (research 12 Dec 2026), so a weekly key gets 2 days, the rest 3. */
 export const GRACE_MS = 3 * 864e5;
+export const graceFor = (kind: LicenceKind) => (kind === "week" ? 2 * 864e5 : GRACE_MS);
 
 const b64urlToBytes = (s: string): Uint8Array | null => {
   if (!/^[A-Za-z0-9_-]+$/.test(s)) return null;
@@ -44,7 +49,7 @@ export function parseLicence(key: string): { signed: string; payload: Licence; s
   try { p = JSON.parse(new TextDecoder().decode(body)); } catch { return null; }
   const o = p as Record<string, unknown>;
   if (!o || typeof o !== "object" || o.v !== 1 || typeof o.id !== "string" || !/^[A-Za-z0-9_-]{4,64}$/.test(o.id)) return null;
-  if (!["month", "year", "lifetime"].includes(o.kind as string) || !Number.isSafeInteger(o.iat)) return null;
+  if (!KINDS.includes(o.kind as LicenceKind) || !Number.isSafeInteger(o.iat)) return null;
   if (o.kind === "lifetime" ? o.exp !== null : !Number.isSafeInteger(o.exp) || (o.exp as number) <= (o.iat as number)) return null;
   return { signed: `${pre}.${body64}`, payload: { v: 1, id: o.id as string, kind: o.kind as LicenceKind, iat: o.iat as number, exp: o.exp as number | null }, sig };
 }
@@ -60,7 +65,7 @@ export async function verifyLicence(key: string, pub: JsonWebKey | null, now = D
     good = await subtle.verify({ name: "ECDSA", hash: "SHA-256" }, k, p.sig as BufferSource, new TextEncoder().encode(p.signed) as BufferSource);
   } catch { good = false; }
   if (!good) return { ok: false, reason: "signature" };
-  if (p.payload.exp !== null && now > p.payload.exp + GRACE_MS) return { ok: false, reason: "expired" };
+  if (p.payload.exp !== null && now > p.payload.exp + graceFor(p.payload.kind)) return { ok: false, reason: "expired" };
   return { ok: true, licence: p.payload };
 }
 

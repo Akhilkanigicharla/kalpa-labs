@@ -90,11 +90,11 @@
 
       <section id="import" class="card" aria-labelledby="h-import">
         <h2 id="h-import">Move in from another tab saver</h2>
-        <p>OneTab, Session Buddy, Toby (JSON), Pocket (CSV or HTML), Edge Collections (CSV, or Favorites exported as HTML) and any browser's bookmarks file. Each bookmarks folder becomes a session. You see the count before anything is saved.</p>
+        <p>OneTab, Session Buddy, Toby (JSON), Pocket (CSV or HTML), Edge Collections (CSV, or Favorites exported as HTML), Arc and any Markdown list of links, and any browser's bookmarks file. Each bookmarks folder or Arc Space becomes a session. You see the count before anything is saved.</p>
         <label class="file">Open an export file (up to 20 MB)
-          <input id="importFile" type="file" accept=".json,.txt,.csv,.html,.htm,.zip,application/json,text/plain,text/csv,text/html" />
+          <input id="importFile" type="file" accept=".json,.txt,.csv,.md,.markdown,.html,.htm,.zip,application/json,text/plain,text/csv,text/markdown,text/html" />
         </label>
-        <textarea id="importText" rows="4" aria-label="Paste an export: OneTab text, JSON, CSV or bookmarks HTML" placeholder="https://example.com | Example"></textarea>
+        <textarea id="importText" rows="4" aria-label="Paste an export: OneTab text, JSON, CSV, Markdown or bookmarks HTML" placeholder="https://example.com | Example"></textarea>
         <p id="preview" class="hint" role="status" aria-live="polite"></p>
         <button id="doImport" type="button" disabled>Import</button>
       </section>
@@ -112,6 +112,8 @@
         <ul class="ticks">
           <li>90 days of snapshot history: go back to any day</li>
           <li>Backup to your own Google Drive every hour, and restore on any computer</li>
+          <li>Every Drive backup is opened again and checked, so you know it will restore</li>
+          <li>Lock your Drive backups with your own passphrase: even Google can't read them</li>
           <li>A backup file every day, saved by itself to Downloads/Tab Lifeboat</li>
           <li>Close duplicate tabs and tabs you haven't opened for a week, with an undo</li>
           <li>"Where did this tab go?": when a page was last open, and when it vanished</li>
@@ -131,7 +133,26 @@
               <p class="hint">Every backup from the last 2 days, then one a day for 30 days. Restoring adds sessions; it never doubles or deletes any.</p>
               <ul id="drive-files" class="sessions" aria-live="polite"></ul>
             </details>
-            <p class="hint">Saved in a hidden Tab Lifeboat folder in your own Google Drive. Only Tab Lifeboat can open it. Kalpa Labs never sees your tabs.</p>
+            <p id="verify-state" class="hint" role="status" aria-live="polite" hidden></p>
+            <div class="row"><button id="drive-check" type="button" class="ghost" hidden>Check my backup</button></div>
+            <p class="hint"><label for="open-pass" id="open-pass-label" hidden>Passphrase for locked backups</label>
+              <input id="open-pass" type="password" autocomplete="current-password" maxlength="500" hidden /></p>
+            <details id="lock-box" hidden>
+              <summary>Lock backups with a passphrase</summary>
+              <p class="hint">Locked backups are scrambled on this computer before they reach Google Drive (AES-256). Nobody can read them without your passphrase: not Google, not Kalpa Labs.</p>
+              <p id="lock-state" class="hint" role="status" aria-live="polite"></p>
+              <div id="lock-form" class="stack">
+                <label for="lock-pass">New passphrase (at least 10 characters)</label>
+                <input id="lock-pass" type="password" autocomplete="new-password" maxlength="500" />
+                <label for="lock-pass2">Type it again</label>
+                <input id="lock-pass2" type="password" autocomplete="new-password" maxlength="500" />
+                <label class="check"><input id="lock-ack" type="checkbox" /> I have written it down. If it is lost, locked backups can't be opened by anyone.</label>
+                <button id="lock-on" type="button" class="primary">Lock my backups</button>
+              </div>
+              <button id="lock-off" type="button" class="ghost" hidden>Stop locking new backups</button>
+              <p id="lock-msg" class="hint" role="status" aria-live="polite"></p>
+            </details>
+            <p class="hint">Saved in a hidden Tab Lifeboat folder in your own Google Drive. Only Tab Lifeboat can open it. Kalpa Labs never sees your tabs. Works in Chrome, Edge and Brave.</p>
           </section>
           <label class="check"><input id="daily" type="checkbox" /> Save a backup file every day</label>
           <p id="daily-msg" class="hint" role="status" aria-live="polite"></p>
@@ -142,9 +163,9 @@
         </div>
         <h3 class="sub">Launch prices</h3>
         <ul class="prices-grid">
-          <li class="price"><b>Monthly</b><span class="amt" data-bill="month"></span><button type="button" class="buy" data-bill="month">Choose monthly</button></li>
-          <li class="price best"><b>Yearly <em class="save">Save 47%</em></b><span class="amt" data-bill="year"></span><button type="button" class="buy solid" data-bill="year">Choose yearly</button></li>
-          <li class="price"><b>Lifetime</b><span class="amt" data-bill="lifetime"></span><button type="button" class="buy" data-bill="lifetime">Choose lifetime</button></li>
+          <li class="price"><b>Weekly</b><span class="amt" data-bill="week"></span><span class="hint">Try Pro for a week. Stop any time.</span><button type="button" class="buy" data-bill="week">Choose weekly</button></li>
+          <li class="price"><b>Monthly <em class="save">Save 54%</em></b><span class="amt" data-bill="month"></span><span class="hint">Cancel any time.</span><button type="button" class="buy" data-bill="month">Choose monthly</button></li>
+          <li class="price best"><b>Lifetime <em class="best-tag">Best value</em></b><span class="amt" data-bill="lifetime"></span><span class="hint">Pay once. Yours for good.</span><button type="button" class="buy solid" data-bill="lifetime">Choose lifetime</button></li>
         </ul>
         <p id="buy-msg" class="hint" role="status" aria-live="polite"></p>
         <p class="hint">Saving, restoring, imports, the last 3 snapshots and the backup file stay free forever, with no tab limit. If Pro ends, nothing you saved is deleted: snapshots made during Pro are kept for their full 90 days.</p>

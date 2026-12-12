@@ -11,6 +11,7 @@ on:
     paths:
       - "02-jobcard/apps/**"
       - "08-microapps/qr/**"
+      - "00-hq/site/netlify/functions/_apps/**"
       - "00-hq/site/tests/test_tap_sweep.py"
       - ".github/workflows/apps-taps.yml"
   schedule:
@@ -48,3 +49,31 @@ jobs:
           python -m http.server 8765 --directory "$APP" >/dev/null 2>&1 &
           sleep 1
           python 00-hq/site/tests/test_tap_sweep.py http://127.0.0.1:8765/
+
+  pay-page:
+    # The app checkout page (00-hq/site/netlify/functions/_apps/pay-core.mjs) at 390 px, light + dark: on sale (Photo Studio,
+    # with test keys so the Pay button and 18+ tick show) and off sale (naming kit). Static copy of the page; no payment is made.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install playwright==1.56.0 && python -m playwright install --with-deps chromium
+      - name: Write the two pay pages
+        run: |
+          mkdir -p /tmp/pay/on /tmp/pay/off
+          node --input-type=module -e "
+          import { payPage } from './00-hq/site/netlify/functions/_apps/pay-core.mjs';
+          import { writeFileSync } from 'node:fs';
+          const env = { RAZORPAY_KEY_ID: 'rzp_test_ci0000', RAZORPAY_KEY_SECRET: 'ci' };
+          writeFileSync('/tmp/pay/on/index.html', await payPage('photo-in', { env, nonce: 'ci' }).text());
+          writeFileSync('/tmp/pay/off/index.html', await payPage('naming-kit', { env, nonce: 'ci' }).text());"
+      - name: Tap sweep, on sale and off sale
+        run: |
+          python -m http.server 8766 --directory /tmp/pay >/dev/null 2>&1 &
+          sleep 1
+          python 00-hq/site/tests/test_tap_sweep.py http://127.0.0.1:8766/on/
+          python 00-hq/site/tests/test_tap_sweep.py http://127.0.0.1:8766/off/

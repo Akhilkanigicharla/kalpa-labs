@@ -68,6 +68,17 @@
     credits: ['astronomy-engine by Don Cross (MIT licence). Fonts: Rozha One and Anek (SIL Open Font Licence). Name list and syllable table written by Kalpa Labs; syllable lists vary by region, so follow your family custom.', 'astronomy-engine, Don Cross (MIT లైసెన్స్). ఫాంట్లు: Rozha One, Anek (SIL Open Font Licence). పేర్ల జాబితా, అక్షరాల పట్టిక Kalpa Labs తయారు చేసింది; ప్రాంతాన్ని బట్టి అక్షరాలు మారవచ్చు, మీ కుటుంబ ఆచారం పాటించండి.', 'astronomy-engine, Don Cross (MIT लाइसेंस)। फ़ॉन्ट: Rozha One और Anek (SIL Open Font Licence)। नामों की सूची और अक्षर तालिका Kalpa Labs ने लिखी है; क्षेत्र के अनुसार अक्षर बदलते हैं, अपने कुल की परंपरा मानें।'],
     errPrefix: ['Please check: {e}', 'దయచేసి సరిచూడండి: {e}', 'कृपया जाँचें: {e}'],
     otherSyl: ['Other syllables of {n}', '{n} లోని ఇతర అక్షరాలు', '{n} के अन्य अक्षर'],
+    kitBtn: ['Telugu naming kit', 'తెలుగు నామకరణ కిట్', 'तेलुगु नामकरण किट'],
+    kitH: ['Naming kit', 'నామకరణ కిట్', 'नामकरण किट'],
+    kitWhat: ['Birth star and pada, the name syllable in three scripts, names with meanings, and days for the naming ceremony from day 11. Print it or save it as a PDF.', 'జన్మ నక్షత్రం, పాదం, మూడు లిపుల్లో నామ అక్షరం, అర్థాలతో పేర్లు, 11వ రోజు నుండి నామకరణ రోజులు. ప్రింట్ చేయండి లేదా PDFగా సేవ్ చేయండి.', 'जन्म नक्षत्र और चरण, तीन लिपियों में नाम अक्षर, अर्थ सहित नाम, और 11वें दिन से नामकरण के दिन। प्रिंट करें या PDF में सहेजें।'],
+    kitNeedStar: ['Work out the birth star first, then open the kit.', 'ముందు జన్మ నక్షత్రం కనుక్కోండి, తర్వాత కిట్ తెరవండి.', 'पहले जन्म नक्षत्र निकालें, फिर किट खोलें।'],
+    kitThin: ['This syllable has {n} checked names so far. The kit opens once it has at least {m}.', 'ఈ అక్షరానికి ఇప్పటివరకు {n} పేర్లు ఉన్నాయి. కనీసం {m} అయ్యాక కిట్ తెరుచుకుంటుంది.', 'इस अक्षर के अभी {n} नाम हैं। कम से कम {m} होने पर किट खुलेगी।'],
+    kitPay: ['Get the full kit: ₹199', 'పూర్తి కిట్ పొందండి: ₹199', 'पूरी किट लें: ₹199'],
+    kitPrint: ['Print or save as PDF', 'ప్రింట్ లేదా PDFగా సేవ్', 'प्रिंट या PDF में सहेजें'],
+    kitPreview: ['Preview: the first 3 names', 'ముందుచూపు: మొదటి 3 పేర్లు', 'झलक: पहले 3 नाम'],
+    kitDays: ['Days for the naming ceremony', 'నామకరణానికి రోజులు', 'नामकरण के दिन'],
+    kitDaysNote: ['These days avoid amavasya and rikta tithi. Your family priest picks the exact muhurtham.', 'ఈ రోజులు అమావాస్య, రిక్త తిథులు కానివి. ఖచ్చితమైన ముహూర్తం మీ పురోహితులు నిర్ణయిస్తారు.', 'ये दिन अमावस्या और रिक्ता तिथि से बचते हैं। सही मुहूर्त आपके पुरोहित तय करेंगे।'],
+    kitOther: ['from another pada of the same star', 'అదే నక్షత్రంలోని వేరే పాదం నుండి', 'उसी नक्षत्र के दूसरे चरण से'],
   };
   const LANGS = ['en', 'te', 'hi'];
   function t(lang, key, vars) {

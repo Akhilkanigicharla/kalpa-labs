@@ -107,7 +107,7 @@ jobs:
         with: { node-version: "22" }
       - run: npm ci --no-audit --no-fund
         working-directory: 00-hq/site
-      - run: node 00-hq/site/tests/chat.test.mjs && node 00-hq/site/tests/limiter.test.mjs && node 00-hq/site/tests/limiter_blobs.test.mjs && node 00-hq/site/tests/load_chat.mjs
+      - run: node 00-hq/site/tests/chat.test.mjs && node 00-hq/site/tests/limiter.test.mjs && node 00-hq/site/tests/limiter_blobs.test.mjs && node 00-hq/site/tests/load_chat.mjs && node --test 00-hq/site/tests/app-pay.test.mjs
 
   site-taps:
     # Every customer tap on the Kalpa Labs site at 390 px, light + dark: nothing covered,

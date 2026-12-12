@@ -24,6 +24,8 @@ npx -y esbuild@0.24.0 $R/00-hq/site/netlify/functions/chat.mjs --bundle --platfo
 node --check $S/netlify/functions/chat.mjs
 rm -rf $S/tests $S/test_headers.py $S/lighthouserc.json $S/site.js
 ```
+**Apps (A489, from 12 Dec):** after the block above, run `bash 00-hq/launch/stage_apps.sh $S`. It adds Photo Studio, Jyotish, Bhasha Kids and Kalpa QR at `/apps/photo/`, `/apps/jyotish/`, `/apps/bhasha-kids/`, `/apps/qr/`, bundles the app checkout functions (`/apps/pay/:item/`, `/apps/api/order`, `/apps/api/verify`) and adds `/apps/photo/` to the sitemap. Only Photo Studio (₹99) takes money, and only once RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET are set; the other offers show "opens soon". After deploy also check at 390 px: `/apps/photo/` saves a photo with the preview mark; `/apps/pay/photo-in/` shows ₹99, the 18+ tick and the Pay button; `/apps/pay/naming-kit/` says opens soon.
+
 Why: the chat function imports `01-botbhai/botbhai/core/minor.js` from outside the site folder, so it is bundled first; the tracker ships only the 20 kits whose syllabus is checked; test files and the unused `site.js` are never uploaded.
 
 ## 3. Deploy

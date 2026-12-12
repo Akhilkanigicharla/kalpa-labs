@@ -2003,9 +2003,9 @@
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-12T04:45:00Z",
-  "updated": "2026-12-12T04:42:54Z",
+  "updated": "2026-12-12T04:43:59Z",
   "tries": 1,
   "id": "K387",
   "owner": "Echo",
@@ -2015,8 +2015,7 @@
   ],
   "output": "00-hq/knowledge/K387.md",
   "title": "A418 research: facts for TS DSC SGT Part VI 'Science (content)' lines 6-10 (redo of rejected K383)",
-  "details": "For Part VI Science lines 6-10 in the kit file (papers[0].sections[5].topics[5:10]), list 4-6 exam facts per line a D.El.Ed student must know (SI units, laws, standard values from NCERT/SCERT class 6-10 science). One row per fact: n | line | fact | source (site name you are sure exists, else UNVERIFIED) | confidence. No invented URLs; re-check every number.",
-  "vigil_notes": "FIX:\n- Limit the table to at most 5 rows/items per list rule.\n- Ensure only plain short English is used without complex formatting where not needed.\n- Check source names to match repository facts precisely.\n- Remove extraneous rows exceeding the limit of 5.\n- Confirm all data strictly adheres to verified repo content."
+  "details": "For Part VI Science lines 6-10 in the kit file (papers[0].sections[5].topics[5:10]), list 4-6 exam facts per line a D.El.Ed student must know (SI units, laws, standard values from NCERT/SCERT class 6-10 science). One row per fact: n | line | fact | source (site name you are sure exists, else UNVERIFIED) | confidence. No invented URLs; re-check every number."
  },
  {
   "world": "b3",
@@ -2024,8 +2023,8 @@
   "context_chars": 30000,
   "status": "todo",
   "created": "2026-12-12T04:45:00Z",
-  "updated": "2026-12-12T04:45:00Z",
-  "tries": 0,
+  "updated": "2026-12-12T04:46:01Z",
+  "tries": 1,
   "id": "K388",
   "owner": "Echo",
   "min_items": 5,
@@ -2034,6 +2033,7 @@
   ],
   "output": "00-hq/knowledge/K388.md",
   "title": "A418 research: facts for TS DSC SGT Part VI 'Science (content)' lines 16-20",
-  "details": "For Part VI Science lines 16-20 in the kit file (papers[0].sections[5].topics[15:20]), list 4-6 exam facts per line a D.El.Ed student must know (SI units, laws, standard values from NCERT/SCERT class 6-10 science). One row per fact: n | line | fact | source (site name you are sure exists, else UNVERIFIED) | confidence. No invented URLs; re-check every number."
+  "details": "For Part VI Science lines 16-20 in the kit file (papers[0].sections[5].topics[15:20]), list 4-6 exam facts per line a D.El.Ed student must know (SI units, laws, standard values from NCERT/SCERT class 6-10 science). One row per fact: n | line | fact | source (site name you are sure exists, else UNVERIFIED) | confidence. No invented URLs; re-check every number.",
+  "vigil_notes": "FIX:\n- Mark facts not found in the repo files as UNVERIFIED.\n- Ensure all sources are marked UNVERIFIED unless explicitly present in the repository files."
  }
 ]

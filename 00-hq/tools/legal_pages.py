@@ -83,7 +83,7 @@ REFUNDS = f"""
 <tr><td>Bhasha Kids family pack</td><td>Refund in full if you ask within 7 days of paying and it doesn't work as described.</td></tr>
 <tr><td>Kalpa QR shop stand</td><td>{todo("what happens if a stand arrives damaged or with a wrong code")}</td></tr>
 <tr><td>BotBhai</td><td>As written in your signed agreement. {todo("what happens if a yearly customer stops early")}</td></tr>
-<tr><td>Agent template</td><td>{todo("confirm: full refund within 14 days if it won't run?")}</td></tr>
+<tr><td>Agent template</td><td>Refund in full if you ask within 7 days of paying and it won't run as described.</td></tr>
 <tr><td>Tab Lifeboat Pro</td><td>As on the Tab Lifeboat terms page: ask within 14 days of buying for a full refund.</td></tr>
 </tbody>
 </table>

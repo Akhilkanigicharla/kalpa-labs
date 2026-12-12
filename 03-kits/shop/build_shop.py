@@ -125,7 +125,7 @@ def page(path, title, desc, body, ld, base):
     style = "\n" + E.TOKENS.read_text(encoding="utf-8") + CSS
     sha = "'sha256-" + base64.b64encode(hashlib.sha256(style.encode("utf-8")).digest()).decode() + "'"
     csp = (f"default-src 'none'; style-src {sha} 'self'; script-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'")
-    pre = _pre(base)
+    rel = "../" * path.count("/")   # relative, so the page finds the shop's own copy wherever the shop is served
     ldj = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -136,7 +136,7 @@ def page(path, title, desc, body, ld, base):
 <meta property="og:url" content="{url}"><meta property="og:image" content="{base}/og.png"><meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{ldj}</script>
-<style>{style}</style>{_tap(pre)}</head><body>
+<style>{style}</style>{_tap(rel)}</head><body>
 {body}
 <footer class="wrap"><p class="note">Kalpa Labs, Hyderabad · Udyam {UDYAM}. Not an official product of any exam body; dates come only from official sites.
 No pass or rank promises. Works-or-refund within 7 days: if the copy fails or a formula is wrong, we fix it within 48 h or refund in full.
@@ -272,8 +272,8 @@ Above ₹50 lakh the sheet warns you, because it does not add surcharge.</p>
 
 
 def _tap(pre):
-    """Kalpa tap feedback (00-hq/design/tap.css + tap.js, copied into the shop folder by build())."""
-    return f'<link rel="stylesheet" href="{pre}/tap.css"><script src="{pre}/tap.js" defer></script>'
+    """Kalpa tap feedback (00-hq/design/tap.css + tap.js, copied into the shop folder by build()); pre ends in "/" or is ""."""
+    return f'<link rel="stylesheet" href="{pre}tap.css"><script src="{pre}tap.js" defer></script>'
 
 
 NOT_FOUND = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -297,7 +297,7 @@ def build(out=DIST, base=None):
         f = out / path
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(page(path, title, desc, body, ld, base), encoding="utf-8")
-    (out / "404.html").write_text(NOT_FOUND.replace("__TAP__", _tap(_pre(base))), encoding="utf-8")
+    (out / "404.html").write_text(NOT_FOUND.replace("__TAP__", _tap(_pre(base) + "/")), encoding="utf-8")
     for f in ("tap.css", "tap.js"):
         shutil.copy(ROOT / "00-hq" / "design" / f, out / f)
     shutil.copy(ROOT / "00-hq" / "site" / "og.png", out / "og.png")

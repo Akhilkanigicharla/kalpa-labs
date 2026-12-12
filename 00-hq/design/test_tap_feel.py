@@ -21,16 +21,19 @@ DEFAULT = [
     ("02-jobcard/apps/bhasha-kids", ["/"]), ("08-microapps/qr", ["/", "/privacy.html"]),
 ]
 SEL = ("a[href],button,[role=button],[role=tab],summary,input[type=submit],input[type=button],"
-       "label:has(input[type=checkbox]),label:has(input[type=radio])")
+       "label:has(input[type=checkbox]),label:has(input[type=radio]),label:has(input[type=file])")
 
 PICK_JS = """sel=>{const vw=innerWidth,vh=innerHeight;
- for(const el of document.querySelectorAll(sel)){
-  if(el.closest('[data-no-tap]')||el.matches(':disabled'))continue;
-  const r=el.getBoundingClientRect(); if(r.width<24||r.height<24||r.top<0||r.bottom>vh||r.left<0||r.right>vw)continue;
-  const cs=getComputedStyle(el); if(cs.visibility!=='visible'||+cs.opacity<.5)continue;
+ const ok=el=>{if(el.closest('[data-no-tap]')||el.matches(':disabled'))return null;
+  const r=el.getBoundingClientRect(); if(r.width<24||r.height<24||r.top<0||r.bottom>vh||r.left<0||r.right>vw)return null;
+  const cs=getComputedStyle(el); if(cs.visibility!=='visible'||+cs.opacity<.5)return null;
   const x=r.left+r.width/2,y=r.top+r.height/2, top=document.elementFromPoint(x,y);
-  if(!top||!(top===el||el.contains(top)))continue;
-  el.setAttribute('data-tap-test','1'); return {x,y,w:r.width,h:r.height,tag:el.tagName,txt:(el.innerText||el.value||'').trim().slice(0,30)};}
+  if(!top||!(top===el||el.contains(top)))return null;
+  el.setAttribute('data-tap-test','1'); return {x,y,w:r.width,h:r.height,tag:el.tagName,txt:(el.innerText||el.value||'').trim().slice(0,30)}};
+ const all=[...document.querySelectorAll(sel)];
+ for(const el of all){const o=ok(el);if(o)return o}
+ for(const el of all){const r=el.getBoundingClientRect();if(r.width<24||r.height<24)continue;   // nothing on the first screen: scroll to the first control
+  el.scrollIntoView({block:'center',behavior:'instant'});const o=ok(el);if(o)return o}
  return null}"""
 STATE_JS = """()=>{const b=document.querySelector('.kl-tap'),el=document.querySelector('[data-tap-test]');
  const dot=b&&b.firstElementChild, a=dot&&dot.getAnimations()[0];
@@ -115,8 +118,6 @@ def check_page(ctx, url, scheme, motion, shots):
     if seen:
         out.append(f"{tag}: a scroll that started on a control flashed a ripple")
     # 3. keyboard: Enter on the focused control
-    page.evaluate("window.scrollTo(0,0)")
-    page.wait_for_timeout(100)
     page.focus("[data-tap-test]")
     page.keyboard.press("Enter")
     page.wait_for_timeout(30)

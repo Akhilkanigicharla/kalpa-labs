@@ -47,9 +47,9 @@
     const el = t.closest(SEL);
     if (!el || el.closest('[data-no-tap]')) return null;
     try { if (el.matches(':disabled,[aria-disabled="true"]')) return null; } catch (x) { return null; }
-    if (el.tagName === 'LABEL') { // a label for a text field gets no ripple; a checkbox/radio label does
-      const c = el.control;
-      if (!c || !c.matches('input[type=checkbox],input[type=radio]')) return null;
+    if (el.tagName === 'LABEL' && !el.matches('.btn,[class*="btn"]')) { // a label for a text field gets no ripple;
+      const c = el.control;                                              // checkbox, radio, file picker and button-styled labels do
+      if (!c || !c.matches('input[type=checkbox],input[type=radio],input[type=file]')) return null;
     }
     return el;
   }
@@ -98,8 +98,8 @@
     };
   }
 
-  function press(el) {
-    if (!canAnimate || still.matches) return null;
+  function press(el, kind) {
+    if (!canAnimate || still.matches || kind === 'mouse') return null; // a mouse has hover; the press-in is for fingers and pens
     const cs = getComputedStyle(el);
     if (cs.display === 'inline' || cs.display === 'contents') return null;
     for (const s of ownPress()) { try { if (el.matches(s)) return null; } catch (x) { /* selector this browser can't read */ } }
@@ -125,7 +125,7 @@
     if (!el) return;
     end(true);
     const t = { on: false, x: e.clientX, y: e.clientY, touch: e.pointerType === 'touch' };
-    t.show = () => { t.on = true; lastAt = performance.now(); t.rip = ripple(el, e.clientX, e.clientY); t.rel = press(el); };
+    t.show = () => { t.on = true; lastAt = performance.now(); t.rip = ripple(el, e.clientX, e.clientY); t.rel = press(el, e.pointerType); };
     cur = t;
     if (e.pointerType === 'touch') t.timer = setTimeout(() => { if (cur === t) t.show(); }, TOUCH_DELAY);
     else t.show();

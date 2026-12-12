@@ -82,7 +82,7 @@ def test_no_promises_and_no_script(site):
         text = re.sub(r"<style>.*?</style>|<[^>]+>", " ", h, flags=re.S)
         assert not re.search(r"guarantee|100%|sure success|only today|hurry", text), p
         # the only script is the shared Kalpa tap feedback file (Akhil, 12 Dec 2026), never inline code
-        rest = re.sub(r'<script src="[^"]*/tap\.js" defer></script>', "", h.replace('<script type="application/ld+json">', ""))
+        rest = re.sub(r'<script src="[^"]*tap\.js" defer></script>', "", h.replace('<script type="application/ld+json">', ""))
         assert "<script>" not in h and "<script " not in rest, p
         assert "default-src 'none'" in h
 

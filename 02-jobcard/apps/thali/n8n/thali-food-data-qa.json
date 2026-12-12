@@ -1,0 +1,329 @@
+{
+ "name": "Thali · Food data QA, 3 sources (b2 A487)",
+ "nodes": [
+  {
+   "parameters": {
+    "content": "## Thali food data QA (A487) · run by hand\nChecks every dish 3 ways: our table vs 2 free OpenRouter models vs USDA FoodData Central (public domain). Flags gaps over 15%.\nThen a person checks the flagged rows against IFCT 2017 / INDB before launch. The report is committed to the repo.\nCredentials: OpenRouter (house key), USDA key in the query placeholder (free at fdc.nal.usda.gov, Akhil's signup), GitHub (house).\nThrottled to 1 call / 3.5 s (OpenRouter free tier: 20 req/min).",
+    "width": 620,
+    "height": 240
+   },
+   "id": "2a48ef56-5bfd-53c7-bde1-6ae054434131",
+   "name": "Read me",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -560,
+    -320
+   ]
+  },
+  {
+   "parameters": {},
+   "id": "6559be79-b156-528d-bc2a-011135cfc400",
+   "name": "Run QA",
+   "type": "n8n-nodes-base.manualTrigger",
+   "typeVersion": 1,
+   "position": [
+    -560,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "url": "https://api.github.com/repos/Akhilkanigicharla/kalpa-labs/contents/02-jobcard/apps/thali/src/foods.js",
+    "authentication": "predefinedCredentialType",
+    "nodeCredentialType": "githubApi",
+    "options": {
+     "timeout": 20000
+    }
+   },
+   "id": "97d197d7-d983-52af-8d2d-c43a67c5ebb1",
+   "name": "Get foods.js from GitHub",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    -340,
+    0
+   ],
+   "credentials": {
+    "githubApi": {
+     "id": "",
+     "name": "GitHub account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "mode": "runOnceForAllItems",
+    "language": "javaScript",
+    "jsCode": "// GitHub file API -> one item per food row. Parses the ROWS table of src/foods.js (no eval).\nconst text = Buffer.from($input.first().json.content ?? '', 'base64').toString('utf8');\nconst rows = [...text.matchAll(/\\['([a-z0-9-]+)', '([^']+)', '[^']*', '[^']*', '[^']*', ([\\d.]+), ([\\d.]+), ([\\d.]+), ([\\d.]+), ([\\d.]+),/g)];\nreturn rows.map((m) => ({ json: { id: m[1], name: m[2], kcal: +m[3], protein: +m[4], carbs: +m[5], fat: +m[6] } }));"
+   },
+   "id": "a35decbd-184d-55d0-bdb1-125a55229372",
+   "name": "Read food rows",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    -120,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "https://openrouter.ai/api/v1/chat/completions",
+    "authentication": "predefinedCredentialType",
+    "nodeCredentialType": "openRouterApi",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ model: 'nvidia/nemotron-3.5-super-vl:free', temperature: 0, response_format: { type: 'json_object' }, messages: [{ role: 'system', content: 'You are a nutrition table. Reply only JSON {\"kcal\":n,\"protein\":n,\"carbs\":n,\"fat\":n} per 100 g of the dish as cooked in an Indian home. Use IFCT 2017 / Indian recipe values where you know them.' }, { role: 'user', content: $json.name }] }) }}",
+    "options": {
+     "timeout": 30000,
+     "batching": {
+      "batch": {
+       "batchSize": 1,
+       "batchInterval": 3500
+      }
+     },
+     "response": {
+      "response": {
+       "neverError": true
+      }
+     }
+    }
+   },
+   "id": "c5747451-147c-58e5-87ab-15d70aa2a899",
+   "name": "Model A (Nemotron)",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    100,
+    -120
+   ],
+   "credentials": {
+    "openRouterApi": {
+     "id": "",
+     "name": "OpenRouter account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "https://openrouter.ai/api/v1/chat/completions",
+    "authentication": "predefinedCredentialType",
+    "nodeCredentialType": "openRouterApi",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ model: 'google/gemma-4-31b-it:free', temperature: 0, response_format: { type: 'json_object' }, messages: [{ role: 'system', content: 'You are a nutrition table. Reply only JSON {\"kcal\":n,\"protein\":n,\"carbs\":n,\"fat\":n} per 100 g of the dish as cooked in an Indian home. Use IFCT 2017 / Indian recipe values where you know them.' }, { role: 'user', content: $json.name }] }) }}",
+    "options": {
+     "timeout": 30000,
+     "batching": {
+      "batch": {
+       "batchSize": 1,
+       "batchInterval": 3500
+      }
+     },
+     "response": {
+      "response": {
+       "neverError": true
+      }
+     }
+    }
+   },
+   "id": "ff91a7e9-49af-52ca-9503-c60be22d90ab",
+   "name": "Model B (Gemma)",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    100,
+    0
+   ],
+   "credentials": {
+    "openRouterApi": {
+     "id": "",
+     "name": "OpenRouter account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "url": "https://api.nal.usda.gov/fdc/v1/foods/search",
+    "sendQuery": true,
+    "queryParameters": {
+     "parameters": [
+      {
+       "name": "api_key",
+       "value": "<__PLACEHOLDER_VALUE__USDA FDC API key__>"
+      },
+      {
+       "name": "query",
+       "value": "={{ $('Read food rows').item.json.name }}"
+      },
+      {
+       "name": "dataType",
+       "value": "Survey (FNDDS)"
+      },
+      {
+       "name": "pageSize",
+       "value": "1"
+      }
+     ]
+    },
+    "options": {
+     "timeout": 20000,
+     "batching": {
+      "batch": {
+       "batchSize": 1,
+       "batchInterval": 1200
+      }
+     },
+     "response": {
+      "response": {
+       "neverError": true
+      }
+     }
+    }
+   },
+   "id": "4493fc54-e0e8-5f0d-934a-735b65ab36eb",
+   "name": "USDA FoodData Central",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    100,
+    120
+   ]
+  },
+  {
+   "parameters": {
+    "mode": "runOnceForAllItems",
+    "language": "javaScript",
+    "jsCode": "// Three opinions per dish: our table, model A, model B (+ USDA FDC when it has the dish). Flag > 15% kcal gaps.\nconst foods = $('Read food rows').all().map((x) => x.json);\nconst a = $('Model A (Nemotron)').all(), b = $('Model B (Gemma)').all(), u = $('USDA FoodData Central').all();\nconst val = (r) => { try { return JSON.parse(r.json.choices[0].message.content.match(/\\{[\\s\\S]*\\}/)[0]).kcal; } catch { return null; } };\nconst usda = (r) => { const f = r.json.foods?.[0]; const e = f?.foodNutrients?.find((n) => n.nutrientName === 'Energy' && n.unitName === 'KCAL'); return e ? { kcal: e.value, desc: f.description } : null; };\nconst rows = foods.map((f, i) => {\n  const A = val(a[i]), B = val(b[i]), U = usda(u[i]);\n  const others = [A, B, U?.kcal].filter((v) => Number.isFinite(v));\n  const worst = others.length ? Math.max(...others.map((v) => Math.abs(v - f.kcal) / f.kcal)) : null;\n  return { id: f.id, name: f.name, ours: f.kcal, modelA: A, modelB: B, usda: U?.kcal ?? null, usdaMatch: U?.desc ?? '', gapPct: worst === null ? null : Math.round(worst * 100), flag: worst === null || worst > 0.15 };\n});\nconst flagged = rows.filter((r) => r.flag);\nconst md = ['# Thali food data QA', '', `Run ${new Date().toISOString()} · ${rows.length} foods · ${flagged.length} flagged (> 15% gap or no second source)`, '',\n  '| id | ours | model A | model B | USDA | gap % | USDA match |', '|---|---|---|---|---|---|---|',\n  ...flagged.map((r) => `| ${r.id} | ${r.ours} | ${r.modelA ?? '-'} | ${r.modelB ?? '-'} | ${r.usda ?? '-'} | ${r.gapPct ?? '-'} | ${String(r.usdaMatch).slice(0, 40)} |`)].join('\\n');\nreturn [{ json: { md, flagged: flagged.length, total: rows.length } }];"
+   },
+   "id": "875bce45-1bbb-5aca-975b-1982d260d116",
+   "name": "Compare 3 sources",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    540,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "file",
+    "operation": "create",
+    "owner": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Akhilkanigicharla"
+    },
+    "repository": {
+     "__rl": true,
+     "mode": "name",
+     "value": "kalpa-labs"
+    },
+    "filePath": "=02-jobcard/apps/thali/data/qa-{{ $now.toFormat('yyyy-LL-dd') }}.md",
+    "fileContent": "={{ $json.md }}",
+    "commitMessage": "=b2 thali: food data QA {{ $now.toFormat('yyyy-LL-dd') }} ({{ $json.flagged }}/{{ $json.total }} flagged)"
+   },
+   "id": "28aeb9d0-bfbd-5243-985a-a1d10b21b9bb",
+   "name": "Commit report",
+   "type": "n8n-nodes-base.github",
+   "typeVersion": 1.1,
+   "position": [
+    760,
+    0
+   ],
+   "credentials": {
+    "githubApi": {
+     "id": "",
+     "name": "GitHub account"
+    }
+   }
+  }
+ ],
+ "connections": {
+  "Run QA": {
+   "main": [
+    [
+     {
+      "node": "Get foods.js from GitHub",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get foods.js from GitHub": {
+   "main": [
+    [
+     {
+      "node": "Read food rows",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Read food rows": {
+   "main": [
+    [
+     {
+      "node": "Model A (Nemotron)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Model A (Nemotron)": {
+   "main": [
+    [
+     {
+      "node": "Model B (Gemma)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Model B (Gemma)": {
+   "main": [
+    [
+     {
+      "node": "USDA FoodData Central",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "USDA FoodData Central": {
+   "main": [
+    [
+     {
+      "node": "Compare 3 sources",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Compare 3 sources": {
+   "main": [
+    [
+     {
+      "node": "Commit report",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "saveDataSuccessExecution": "none"
+ },
+ "tags": []
+}

@@ -214,8 +214,11 @@ jobs:
         run: npm ci && npm test
       - name: Load test (A313; 50 technicians, triple ✅, forged webhooks)
         run: node 02-jobcard/test/load_test.mjs
-      - name: b2 apps unit tests (jyotish, photo-studio, bhasha-kids; A328)
-        run: for a in jyotish photo-studio bhasha-kids; do (cd 02-jobcard/apps/$a && { [ ! -f package-lock.json ] || npm ci --ignore-scripts; } && npm test) || exit 1; done
+      - name: b2 apps unit tests (jyotish, photo-studio, bhasha-kids, thali; A328, A449)
+        run: for a in jyotish photo-studio bhasha-kids thali; do (cd 02-jobcard/apps/$a && { [ ! -f package-lock.json ] || npm ci --ignore-scripts; } && npm test) || exit 1; done
+      - name: b2 Thali store app (Expo), Jest (A489)
+        working-directory: 02-jobcard/apps/thali/mobile
+        run: npm ci --ignore-scripts && npm test
       - name: b8 Kalpa QR unit tests (A448; browser test runs locally with `npm run test:browser`)
         run: cd 08-microapps/qr && npm ci --ignore-scripts && npm test
       - name: Expo app, tsc + Jest (A36)

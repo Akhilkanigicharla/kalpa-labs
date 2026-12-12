@@ -39,6 +39,8 @@ WORLDS = {
     "jyotish": ("02-jobcard/apps/jyotish", ["02-jobcard/apps/jyotish/netlify.toml"], [], "02-jobcard/apps/jyotish/design"),
     "photo-studio": ("02-jobcard/apps/photo-studio", ["02-jobcard/apps/photo-studio/netlify.toml"], [], "02-jobcard/apps/photo-studio/design"),
     "bhasha-kids": ("02-jobcard/apps/bhasha-kids", ["02-jobcard/apps/bhasha-kids/netlify.toml"], [], "02-jobcard/apps/bhasha-kids/design"),
+    # b2 Kalpa Thali, Indian food calorie tracker (A449): static PWA + one AI helper function
+    "thali": ("02-jobcard/apps/thali", ["02-jobcard/apps/thali/netlify.toml"], ["02-jobcard/apps/thali/netlify/functions"], "02-jobcard/apps/thali/design"),
     # b8 micro-apps (A448): Kalpa QR v1, static PWA, no server functions
     "qr": ("08-microapps/qr", ["08-microapps/qr/netlify.toml"], [], "08-microapps/qr/design"),
     "extension-site": ("04-extensions/site", [], [], "04-extensions/design"),
@@ -53,7 +55,7 @@ WORLDS = {
     "deals": ("05-deals/site/dist", ["05-deals/site/public/_headers"], ["05-deals/site/functions"], "05-deals/design"),  # built output: run `npm run build` first
 }
 # World ids b1–b7 (as ROADMAP.md uses them) expand to every checker world in that folder (A328)
-GROUPS = {"hq": ["hq-site"], "b1": ["botbhai"], "b2": ["jobcard", "jyotish", "photo-studio", "bhasha-kids"], "b3": ["kits", "kit-tracker-site"],
+GROUPS = {"hq": ["hq-site"], "b1": ["botbhai"], "b2": ["jobcard", "jyotish", "photo-studio", "bhasha-kids", "thali"], "b3": ["kits", "kit-tracker-site"],
           "b4": ["extension-site", "extension"], "b5": ["deals"], "b6": ["finops", "finops-site"], "b7": ["trading"], "b8": ["qr"]}
 SKIP = re.compile(r"(node_modules|/dist/|/_dist/|/vendor/|\.test\.|/tests?/|/fixtures/)")
 # innerHTML uses read line by line by a person; re-review when these files change a lot (12 Nov 2026)

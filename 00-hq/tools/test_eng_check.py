@@ -13,8 +13,8 @@ def test_groups_cover_only_known_worlds():
 
 
 def test_expand():
-    assert e.expand(["b2"]) == ["jobcard", "jyotish", "photo-studio", "bhasha-kids"]
-    assert e.expand(["jobcard", "b2"]) == ["jobcard", "jyotish", "photo-studio", "bhasha-kids"]   # no duplicates
+    assert e.expand(["b2"]) == ["jobcard", "jyotish", "photo-studio", "bhasha-kids", "thali"]
+    assert e.expand(["jobcard", "b2"]) == ["jobcard", "jyotish", "photo-studio", "bhasha-kids", "thali"]   # no duplicates
     assert e.expand([]) == list(e.WORLDS)
 
 

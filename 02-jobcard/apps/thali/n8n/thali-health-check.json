@@ -1,0 +1,186 @@
+{
+ "name": "Thali · Health check every 6 h (b2, inactive)",
+ "nodes": [
+  {
+   "parameters": {
+    "content": "## Thali health check (A334 after go) · INACTIVE until the app is live\nEvery 6 hours: the page loads and the AI helper reads \"2 idli\" sensibly. Telegram alert to Akhil only when something fails.",
+    "width": 560,
+    "height": 160
+   },
+   "id": "2a48ef56-5bfd-53c7-bde1-6ae054434131",
+   "name": "Read me",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -560,
+    -260
+   ]
+  },
+  {
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "hours",
+       "hoursInterval": 6
+      }
+     ]
+    }
+   },
+   "id": "c41f4aac-9938-5632-a3bd-5e2a7b8180a2",
+   "name": "Every 6 hours",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.3,
+   "position": [
+    -560,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "url": "<__PLACEHOLDER_VALUE__Thali site URL, e.g. https://thali.example.netlify.app (after Akhil says go)__>/",
+    "options": {
+     "timeout": 15000,
+     "response": {
+      "response": {
+       "neverError": true,
+       "responseFormat": "text"
+      }
+     }
+    }
+   },
+   "id": "9c6095af-d52b-5852-96d1-eacb0ba546f9",
+   "name": "Open app page",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    -340,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "<__PLACEHOLDER_VALUE__Thali site URL, e.g. https://thali.example.netlify.app (after Akhil says go)__>/api/parse",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ text: '2 idli', lang: 'en' }) }}",
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "Origin",
+       "value": "<__PLACEHOLDER_VALUE__Thali site URL, e.g. https://thali.example.netlify.app (after Akhil says go)__>"
+      }
+     ]
+    },
+    "options": {
+     "timeout": 30000,
+     "response": {
+      "response": {
+       "neverError": true
+      }
+     }
+    }
+   },
+   "id": "a021429b-83ff-5127-8522-c9f7866a3e77",
+   "name": "AI reads \"2 idli\"",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    -120,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "mode": "runOnceForAllItems",
+    "language": "javaScript",
+    "jsCode": "// Two checks: the app page answers, and the AI helper still reads a known meal. Alert only on failure.\nconst page = $('Open app page').first().json;\nconst ai = $('AI reads \"2 idli\"').first().json;\nconst problems = [];\nif (!String(page.data ?? page.body ?? '').includes('Kalpa Thali')) problems.push('app page did not load');\nconst items = Array.isArray(ai.items) ? ai.items : [];\nif (!items.length) problems.push(ai.error === 'not_configured' ? 'AI key not set in Netlify' : `AI helper failed (${ai.error ?? (ai.fallback ? 'all models down' : 'no items')})`);\nelse if (!(items[0].kcal > 40 && items[0].kcal < 250)) problems.push(`AI estimate for 2 idli looks wrong: ${items[0].kcal} kcal`);\nreturn problems.length ? [{ json: { alert: `Thali health check: ${problems.join('; ')}. The app still works offline; AI logging may be down.` } }] : [];"
+   },
+   "id": "6e9a543f-3b87-5567-b597-9ca52d73a270",
+   "name": "Anything wrong?",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    100,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "chatId": "<__PLACEHOLDER_VALUE__Akhil Telegram chat id (house CEO bot)__>",
+    "text": "={{ $json.alert }}",
+    "additionalFields": {
+     "appendAttribution": false
+    }
+   },
+   "id": "4843a2ea-38b9-56de-be09-2d22c285f1cf",
+   "name": "Tell Akhil",
+   "type": "n8n-nodes-base.telegram",
+   "typeVersion": 1.2,
+   "position": [
+    320,
+    0
+   ],
+   "credentials": {
+    "telegramApi": {
+     "id": "",
+     "name": "Telegram account"
+    }
+   }
+  }
+ ],
+ "connections": {
+  "Every 6 hours": {
+   "main": [
+    [
+     {
+      "node": "Open app page",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Open app page": {
+   "main": [
+    [
+     {
+      "node": "AI reads \"2 idli\"",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "AI reads \"2 idli\"": {
+   "main": [
+    [
+     {
+      "node": "Anything wrong?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Anything wrong?": {
+   "main": [
+    [
+     {
+      "node": "Tell Akhil",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "saveDataSuccessExecution": "none"
+ },
+ "tags": []
+}

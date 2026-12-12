@@ -15,13 +15,13 @@ export const TIMEOUT_MS = 10_000;
 const ENUMS = {
   scope: ["all", "window", "selected", "here", "new"],
   where: ["popup", "options", "menu", "shortcut", "banner", "toast"],
-  format: ["onetab", "sessionbuddy", "toby", "pocket", "edge", "bookmarks", "urls", "tablifeboat", "csv", "unknown"],
+  format: ["onetab", "sessionbuddy", "toby", "pocket", "edge", "bookmarks", "urls", "tablifeboat", "csv", "markdown", "unknown"],
   kind: ["md", "txt", "csv", "json"],
-  feature: ["history", "daily_file", "drive", "cleanup", "timeline"],
+  feature: ["history", "daily_file", "drive", "cleanup", "timeline", "lock", "verify"],
   plan: ["free", "trial", "pro"],
-  bill: ["month", "year", "lifetime"],
+  bill: ["week", "month", "year", "lifetime"],
   topic: ["bug", "idea", "pro", "praise", "other"],
-  section: ["sessions", "trash", "find", "import", "file", "auto", "pro", "priv"],
+  section: ["sessions", "trash", "find", "import", "file", "auto", "pro", "priv", "tidy"],
   reason: ["restart", "update", "chrome-update"],
 } as const;
 type EnumKey = keyof typeof ENUMS;

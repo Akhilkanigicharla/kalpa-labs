@@ -70,7 +70,7 @@ jobs:
       - name: Openverse image helper tests (A209, offline)
         run: python3 00-hq/tools/test_openverse_images.py
       - name: Render free hours budget (A225; n8n keep-awake must fit 750 h)
-        run: cd 00-hq/n8n-selfhost && python3 test_hours_budget.py && python3 hours_budget.py
+        run: cd 00-hq/n8n-selfhost && python3 test_hours_budget.py && python3 hours_budget.py && node test_cloud_export_safety.js
       - name: Dependency audit, every package-lock.json (A311, eng row 33; high/critical fails)
         shell: bash  # bash -eo pipefail, so a FAIL is not hidden by tee
         run: python3 00-hq/tools/test_dep_audit.py && python3 00-hq/tools/dep_audit.py | tee -a "$GITHUB_STEP_SUMMARY"
@@ -95,6 +95,7 @@ jobs:
       - run: node 00-hq/agent-engine/flows/test_b5_deal_checker.js
       - run: node 00-hq/agent-engine/flows/test_hq_morning_brief.js
       - run: python3 00-hq/agents/test_council.py && python3 00-hq/agents/test_live_status.py
+      - run: KL_RETRY_WAIT=0 python3 00-hq/agents/test_runner.py && KL_RETRY_WAIT=0 python3 00-hq/agents/test_quality.py && python3 00-hq/agents/test_feeder.py  # A479 routing + quality gates
 
   site-chat:
     # A303: chat function tests (fake model + fake and real local Netlify Blobs store) and the local 50-user load test.
@@ -166,7 +167,7 @@ jobs:
           python -m pytest -q -rs tests/ consulting/tests/
       - name: b5 Deal Poster Bot (A18, stdlib only)
         working-directory: 05-deals/site/src/bot
-        run: python -m unittest -v test_post.py test_channel.py test_verdict.py
+        run: python -m unittest -v test_post.py test_channel.py test_verdict.py test_affiliate.py
 
   kits:
     runs-on: ubuntu-24.04  # pinned 13 Nov 2026: ubuntu-latest is 26.04, Playwright 1.56 has no Chromium for it

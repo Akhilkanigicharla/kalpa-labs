@@ -221,3 +221,55 @@ def test_memory_notes_for_part_vi_science_lines_6_to_10():
                  "Moon between Sun and Earth (new moon)", "Jupiter largest"):
         assert fact in text, fact
     assert "Part VI Science lines 6-10 done 12 Dec 2026" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_part_vi_science_lines_11_to_15():
+    science = KIT["papers"][0]["sections"][5]["topics"]
+    assert [n["topic"] for n in DOC["notes"][75:80]] == science[10:15]
+    for n in DOC["notes"][75:80]:
+        assert 120 <= len(n["en"]) <= 420 and 60 <= len(n["te"]) <= 420 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][75:80])
+    for fact in ("oscillatory", "120 km in 3 h = 40 km/h", "72 km/h = 20 m/s", "newton (N)", "10 N and 4 N",
+                 "pascal (Pa)", "static > sliding > rolling", "ball bearings", "streamlined",
+                 "20 oscillations in 40 s", "86,400 s", "iron, nickel, cobalt", "Repulsion is the sure test",
+                 "magnetic south pole", "Magnetic induction"):
+        assert fact in text, fact
+    assert "Part VI Science lines 11-15 done 12 Dec 2026" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_part_vi_science_lines_16_to_20():
+    science = KIT["papers"][0]["sections"][5]["topics"]
+    assert [n["topic"] for n in DOC["notes"][80:85]] == science[15:20]
+    for n in DOC["notes"][80:85]:
+        assert 120 <= len(n["en"]) <= 450 and 60 <= len(n["te"]) <= 520 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][80:85])
+    for fact in ("1.5 V", "tungsten", "in parallel (house wiring)", "low melting point", "MCB", "Distilled water hardly conducts",
+                 "object at negative terminal", "translucent", "Physical change makes no new substance", "sublime",
+                 "blue litmus red", "China rose", "salt + water + heat", "sulphur dioxide", "wood pulp", "nylon (1931)",
+                 "melt into a bead", "bakelite", "Resin code 1 is PET", "recover", "sonorous", "graphite",
+                 "Metal oxides are basic", "kerosene", "Iron displaces copper"):
+        assert fact in text, fact
+    assert "Part VI Science lines 16-20 done 12 Dec 2026" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_part_vi_science_lines_21_to_25():
+    science = KIT["papers"][0]["sections"][5]["topics"]
+    assert [n["topic"] for n in DOC["notes"][85:90]] == science[20:25]
+    for n in DOC["notes"][85:90]:
+        assert 120 <= len(n["en"]) <= 450 and 60 <= len(n["te"]) <= 520 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][85:90])
+    for fact in ("winnowing", "alum", "Sublimation", "Chromatography", "respiration, excretion", "roughage",
+                 "iodine turns starch blue-black", "Mendel", "Whittaker", "Linnaeus", "in-situ", "Red Data Book",
+                 "endemic", "water hyacinth", "Lactobacillus", "Rhizobium", "female Anopheles", "Antibiotics do not kill viruses",
+                 "1665", "Robert Brown", "lack a nuclear membrane", "suicide bags", "meiosis gives 4", "epithelial"):
+        assert fact in text, fact
+    assert "Part VI Science lines 21-25 done 12 Dec 2026" in DOC["review"]["open"]

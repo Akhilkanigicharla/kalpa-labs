@@ -20,7 +20,7 @@ Left out (reason + source in `allowed.json` → `excluded`): Hugging Face (no fr
 | Secret (HF Space → Settings → Variables and secrets) | What |
 |---|---|
 | `ENCRYPTION_KEY` | 64 hex characters; stores keys encrypted (required) |
-| `ROUTER_ADMIN_EMAIL`, `ROUTER_ADMIN_PASSWORD` | dashboard login, 8+ characters (required) |
+| `ROUTER_ADMIN_EMAIL`, `ROUTER_ADMIN_PASSWORD` | dashboard login, 8+ characters (required: the router refuses to start without both, 12 Dec 2026) |
 | `GROQ_API_KEY`, `OPENROUTER_API_KEY` | any you have; empty ones are skipped. Other providers' keys are ignored even if set |
 
 **Deploy:** GitHub → Actions → "LLM router" → Run workflow with `deploy` ticked. It needs the GitHub secret `HF_WRITE_TOKEN` and the variable `HF_SPACE` (for example `kalpalabs5145/kalpa-llm-router`).

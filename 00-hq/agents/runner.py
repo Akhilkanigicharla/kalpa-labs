@@ -126,7 +126,7 @@ def judges_for(writer_model):
     return [j for j in JUDGES if family(j[2]) != fam] or JUDGES
 
 
-RULES = """KALPA RULES (never break): free tools only; never invent prices, customers, results or dates; any fact you cannot see in the
+RULES = """KALPA RULES (never break): free tools only; never invent prices, customers, results or dates; nothing is on sale until COMPANY FACTS says so; any fact you cannot see in the
 provided repo files is marked UNVERIFIED; no personal data of real people; no scraping of Google Maps, Justdial, Instagram or
 LinkedIn; WhatsApp only with opt-in and templates; TRAI: no unsolicited calls/SMS; DPDP: consent and deletion on request;
 ASCI: affiliate links marked #ad; SEBI: no stock tips; plain short English (or Telugu when asked), lists of 5 at most; every Kalpa chatbot speaks 5 languages: English, Telugu, Hindi, Tenglish, Hinglish.
@@ -140,6 +140,17 @@ def style_rules(root=ROOT):
         return ""
     heads = re.findall(r"^### \d+\. (.+)$", open(p, encoding="utf-8").read(), re.M)
     return ("WRITE LIKE A PERSON (humanizer): avoid " + "; ".join(h.strip().lower() for h in heads) + ".") if heads else ""
+
+
+FACTS_FILE = "00-hq/agents/company-facts.md"
+
+
+def company_facts(root=ROOT):
+    """12 Dec 2026: the locked company facts (prices, what is on sale, refunds) every agent and every judge reads first."""
+    try:
+        return open(os.path.join(root, FACTS_FILE), encoding="utf-8").read()[:3000].strip()
+    except OSError:
+        return ""
 
 
 def now():
@@ -396,7 +407,10 @@ def work(task, env, post=http_post, root=ROOT, models=None):
     if lessons:
         user += "\n\nLESSONS FROM PAST TASKS (Vigil's earlier fixes; follow them):\n" + "\n".join(f"- {l}" for l in lessons)
     web = reach.context_for(f"{task['title']}\n{task.get('details', '')}", MAX_CONTEXT // 2)  # '' when no links
-    ctx = read_context(task.get("read"), root, context_limit(task) - len(web))
+    facts = company_facts(root)
+    if facts:
+        user += f"\n\nCOMPANY FACTS (locked by Akhil; they win over any other file):\n{facts}"
+    ctx = read_context(task.get("read"), root, max(2000, context_limit(task) - len(web) - len(facts)))
     if ctx:
         user += f"\n\nREPO FILES (the truth about what is built):\n{ctx}"
     if web:
@@ -410,7 +424,7 @@ def work(task, env, post=http_post, root=ROOT, models=None):
         got = count_items(draft)
         if got < need:
             return {"draft": draft, "model": model, "kind": kind, "verdict": f"FIX: incomplete, {got} of {need} required items. Write all {need}, numbered 1 to {need}.", "vmodel": "runner"}
-    lint = facts_check.check(draft, f"{ctx}\n{web}\n{task['title']}\n{task.get('details', '')}", root, kind=kind)
+    lint = facts_check.check(draft, f"{facts}\n{ctx}\n{web}\n{task['title']}\n{task.get('details', '')}", root, kind=kind)
     if lint and lint != task.get("lint_last"):  # A479: claims checked in code first; the same flags twice go to Vigil to judge
         return {"draft": draft, "model": model, "kind": kind, "lint": lint, "verdict": facts_check.as_fix(lint), "vmodel": "facts_check"}
     check = (f"You are Vigil, Kalpa Labs' fact and rules checker. {RULES}\nCheck the DRAFT for: invented facts not marked "
@@ -420,7 +434,7 @@ def work(task, env, post=http_post, root=ROOT, models=None):
              "rules = KALPA RULES kept). Second line: 'PASS' (only if every score is 3 or more) or 'FIX:' followed by at most 5 short bullet fixes."
              + (f"\nA code check flagged these lines; judge whether each is a real problem: {'; '.join(lint)}" if lint else ""))
     verdict, vmodel = call(judges_for(model), [{"role": "system", "content": check},
-                                          {"role": "user", "content": f"TASK: {task['title']}\n\nREPO FILES (facts found here are VERIFIED, do not flag them):\n{ctx[:max(5000, context_limit(task))]}\n\n{web[:2000]}\n\nDRAFT:\n{draft[:9000]}"}], env, post)
+                                          {"role": "user", "content": f"TASK: {task['title']}\n\nCOMPANY FACTS (locked; a draft that contradicts them, or says something with a price is on sale, fails accuracy):\n{facts}\n\nREPO FILES (facts found here are VERIFIED, do not flag them):\n{ctx[:max(5000, context_limit(task))]}\n\n{web[:2000]}\n\nDRAFT:\n{draft[:9000]}"}], env, post)
     return {"draft": draft, "model": model, "kind": kind, "lint": lint, "verdict": verdict, "vmodel": vmodel}
 
 

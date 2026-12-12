@@ -391,21 +391,21 @@
    "05-deals/README.md",
    "05-deals/PLAN.md"
   ],
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-13T00:00:00Z",
   "recurring": "post",
   "playbook": "marketing-content-creator",
-  "updated": "2026-12-12T18:56:15Z",
+  "updated": "2026-12-12T19:51:48Z",
   "kind": "indic",
-  "model": "gemini-3.8-flash",
+  "model": "qwen/qwen3.8-27b",
   "vmodel": "openai/gpt-oss-120b",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 3,
-   "complete": 4,
-   "rules": 2
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- Remove any price placeholders (e.g., {price}, {original_price}) because nothing is on sale today.\n- Delete the “Offer link” line that suggests a purchase; replace with “opens soon” and a link to the early‑access list.\n- Ensure no wording like “buy now”, “order now”, “available now”, or any payment‑related call‑to‑action appears.\n- Keep the template limited to the calculator description and the “opens soon” notice; avoid mentioning deals with prices.\n- Retain the bilingual (Telugu + Tenglish) format but omit any invented pricing details."
+  "output": "00-hq/knowledge/R-b5-post-20261213.md"
  }
 ]

@@ -131,6 +131,10 @@ Akhil
 Kalpa Labs, Hyderabad
 ```
 
+## Added 12 Dec 2026: UPSC CSE 2027 and the Tax and SIP Planner
+
+Both went on sale on 12 Dec (PR #14). Their emails and the 6-kit bundle email are in the Drive doc "Kalpa kit emails (copy and paste)", and their files (`Kalpa-Exam-Kit-upsc-cse.xlsx`, `Kalpa-Tax-SIP-Planner-2026-27.xlsx`) are in the same Drive folder. The checkout price list sells both at ₹199.
+
 ## Razorpay checkout on the site (Akhil, 10 Dec 2026: "Do you integrate razorpay")
 
 The kit pages can take payment themselves with Razorpay Standard Checkout instead of Payment Page links. The kit still goes out by email.

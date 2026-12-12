@@ -83,7 +83,7 @@ def test_smc_signal_matches_research():
 
 
 def test_wiring_and_presets():
-    for t in ("#define MIX_N 32", "#define MIX_SMC  10", "inp_W_FriendSMC       = 0.0;", "if(m_smc_n >= 2) return;", "sen + ss * 5.0 * MathAbs(sen - sst), 0.05);",
+    for t in ("#define MIX_N 33", "#define MIX_SMC  10", "inp_W_FriendSMC       = 0.0;", "if(m_smc_n >= 2) return;", "sen + ss * 5.0 * MathAbs(sen - sst), 0.05);",
               'Def(31, "Friend SMC M15",         PERIOD_M15, MIX_SMC,    0,  1, 96,', "if(uh < 13 || uh >= 19) return false;"):
         assert t in MIX, t
     P = ROOT / "ea" / "phase5" / "presets"

@@ -10,7 +10,7 @@ on:
         description: "Preset (Demo_* trades a DEMO account; E8_* presets are log-only until armed by hand)"
         type: choice
         default: Demo_v12_E8rules_10K.set
-        options: [Demo_v12_E8rules_10K.set, Demo_v14_E8rules_10K.set, E8_Pro_10K_v12_challenge.set, E8_Pro_10K_v12_funded.set]
+        options: [Demo_v12_E8rules_10K.set, Demo_v14_E8rules_10K.set, Demo_v15_brain_10K.set, E8_Pro_10K_v12_challenge.set, E8_Pro_10K_v12_funded.set]
 permissions: { contents: read }
 concurrency: { group: gold-bot-deploy, cancel-in-progress: false }
 jobs:

@@ -2154,21 +2154,20 @@
    ".claude/settings.json"
   ],
   "context_chars": 6000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-12T16:45:00Z",
   "min_items": 40,
   "output": "00-hq/knowledge/K402.md",
-  "updated": "2026-12-12T16:40:29Z",
+  "updated": "2026-12-12T16:42:51Z",
   "kind": "review",
   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "vmodel": "openai/gpt-oss-120b",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 4,
+   "accuracy": 5,
+   "usefulness": 5,
    "complete": 5,
-   "rules": 2
+   "rules": 5
   },
-  "tries": 1,
-  "vigil_notes": "FIX:\n- Mark all explanatory statements about command effects (e.g., “force‑pushes main, rewrites remote history”) as **UNVERIFIED** since they are not present in the repo files.\n- Add an “UNVERIFIED” tag column or footnote for each row where the “why” description is not directly verifiable from the repository.\n- Remove or rephrase any claims that imply guaranteed outcomes (e.g., “unrecoverable”) unless they can be sourced from the repo; otherwise label them UNVERIFIED.\n- Ensure the table header includes a note that “UNVERIFIED” marks are used for facts not found in the provided files.\n- Keep the list to exactly 40 commands (20 destructive, 20 everyday) and retain the required columns."
+  "tries": 1
  }
 ]

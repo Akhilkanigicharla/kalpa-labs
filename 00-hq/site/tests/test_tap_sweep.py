@@ -4,8 +4,8 @@ Fails if a form field runs past the screen edge, if a control is covered by some
 scrolling to it, or if a button/standalone link is under 44 px tall.
 Inline links inside running text are exempt from the size rule (WCAG 2.5.8).
 
-Run:  python3 00-hq/site/tests/test_tap_sweep.py [URL]
-Default serves 00-hq/site locally.
+Run:  python3 00-hq/site/tests/test_tap_sweep.py [URL] [/path/ ...]
+Default serves 00-hq/site locally. Paths (e.g. /botbhai/add-ons/) sweep those pages instead of the home page.
 """
 import functools, http.server, os, sys, threading
 from pathlib import Path
@@ -71,16 +71,21 @@ def sweep(page):
 
 
 def main():
-    url = sys.argv[1] if len(sys.argv) > 1 else None
+    args = sys.argv[1:]
+    paths = [a for a in args if a.startswith("/")]
+    url = next((a for a in args if not a.startswith("/")), None)
     srv = None
     if not url:
         srv, url = serve()
+    targets = [url.rstrip("/") + p for p in paths] or [url]
     problems = []
     with sync_playwright() as p:
         b = p.chromium.launch()
         runs = [("light", False), ("dark", False)] + ([("light+badge", True)] if srv else [])
-        for name, badge in runs:
+        for target, (name, badge) in [(t, r) for t in targets for r in runs]:
             scheme = name.split("+")[0]
+            if len(targets) > 1:
+                name = f"{name} /{target.split('/', 3)[-1]}"
             pg = b.new_page(viewport={"width": 390, "height": 844}, is_mobile=True,
                             has_touch=True, color_scheme=scheme)
             if badge:
@@ -89,7 +94,7 @@ def main():
                 pg.add_init_script(os.environ['TAP_INIT_JS'])
             errs = []
             pg.on("pageerror", lambda ex: errs.append(str(ex)[:100]))
-            pg.goto(url, wait_until="load", timeout=60000)
+            pg.goto(target, wait_until="load", timeout=60000)
             pg.wait_for_timeout(1500)
             found = sweep(pg)
             if badge:  # with a simulated badge, being covered by it is a real failure

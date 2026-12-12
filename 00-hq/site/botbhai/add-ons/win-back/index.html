@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BotBhai win-back: bring old customers back</title><meta name="description" content="A win-back campaign for salons, gyms and real estate agents: we pick past customers who agreed to hear from you and write an offer in their language.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-LmlNlhXNGqrYCWt51IlZaQmLZyjGLo2mQGJ78NRCkqk='; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark"><link rel="canonical" href="https://kalpalabs.dpdns.org/botbhai/add-ons/win-back/">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="BotBhai win-back: bring old customers back"><meta property="og:description" content="A win-back campaign for salons, gyms and real estate agents: we pick past customers who agreed to hear from you and write an offer in their language.">
+<meta property="og:url" content="https://kalpalabs.dpdns.org/botbhai/add-ons/win-back/"><meta property="og:image" content="https://kalpalabs.dpdns.org/og.png"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Win-back campaign", "description": "A win-back campaign for salons, gyms and real estate agents: we pick past customers who agreed to hear from you and write an offer in their language.", "provider": {"@type": "Organization", "name": "Kalpa Labs", "url": "https://kalpalabs.dpdns.org/", "logo": "https://kalpalabs.dpdns.org/og.png"}, "areaServed": "Hyderabad, India", "url": "https://kalpalabs.dpdns.org/botbhai/add-ons/win-back/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BotBhai add-ons", "item": "https://kalpalabs.dpdns.org/botbhai/add-ons/"}, {"@type": "ListItem", "position": 2, "name": "Win-back campaign", "item": "https://kalpalabs.dpdns.org/botbhai/add-ons/win-back/"}]}]}</script>
+<style>/* Kalpa design tokens (Kalpavruksha: the wish-fulfilling tree; leaf green, bark brown, fruit gold). Import in every product UI. Fonts: Rozha One (display), Anek Latin + Anek Telugu (body), JetBrains Mono (data). All OFL, Google Fonts. */
+:root{
+  --bg:#F2EEE3; --panel:#FCFAF4; --fg:#1E2A1F; --muted:#5A6152; --rule:#DCD5C3; --soft:#E9E3D3;
+  --accent:#2F6A3A; --accent-fg:#FFFFFF; --madder:#8A4A28; --gold:#C38E12; --flame:#B35E26;
+  --ok:#2C7A43; --warn:#A06400; --bad:#B13A2D;
+  --hero:#1D3A25; --hero-fg:#F4EEDC; --hero-mute:#BFCDAE;
+  --leaf:#5E9E4C; --bark:#6B4226;
+  --l0:#66655A; --l1:#8A4A28; --l2:#2F6F78; --l3:#3B7A3A; --l4:#7A3F5E; --l5:#9C700E; --l6:#A8324F; --l7:#4A5590;
+  --f-display:"Rozha One","Noto Serif",Georgia,serif;
+  --f-body:"Anek Latin","Anek Telugu",ui-sans-serif,system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r-s:8px; --r-m:12px; --r-l:18px;
+  /* Kalpavruksha vine band (replaces the old Kalamkari temple teeth): gold fruit between leaves */
+  --vine:radial-gradient(circle at 7px 5px,var(--gold) 2.2px,transparent 2.6px) 0 0/14px 10px,radial-gradient(ellipse 3.2px 2px at 3.5px 5px,var(--leaf) 90%,transparent) 0 0/7px 10px;
+  --shadow:0 1px 0 color-mix(in srgb,var(--fg) 6%,transparent),0 10px 24px -18px color-mix(in srgb,var(--accent) 55%,transparent);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1912; --panel:#16231A; --fg:#ECE7D8; --muted:#A8B39B; --rule:#2A3A2D; --soft:#1D2C21;
+  --accent:#8FCB8C; --accent-fg:#0F1912; --madder:#D98B5F; --gold:#E8B64A; --flame:#E5925A;
+  --ok:#6FD08F; --warn:#E8B64A; --bad:#F07A6B;
+  --hero:#17301F; --hero-fg:#F4EEDC; --hero-mute:#BFCDAE;
+  --leaf:#8FCB8C; --bark:#C08A5E;
+  --l0:#B4B3A4; --l1:#D98B5F; --l2:#6FC2CB; --l3:#6FD08F; --l4:#D59AB9; --l5:#E8B64A; --l6:#FF7F9E; --l7:#9DA8E6;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1912; --panel:#16231A; --fg:#ECE7D8; --muted:#A8B39B; --rule:#2A3A2D; --soft:#1D2C21;
+  --accent:#8FCB8C; --accent-fg:#0F1912; --madder:#D98B5F; --gold:#E8B64A; --flame:#E5925A;
+  --ok:#6FD08F; --warn:#E8B64A; --bad:#F07A6B;
+  --hero:#17301F; --hero-fg:#F4EEDC; --hero-mute:#BFCDAE;
+  --leaf:#8FCB8C; --bark:#C08A5E;
+  --l0:#B4B3A4; --l1:#D98B5F; --l2:#6FC2CB; --l3:#6FD08F; --l4:#D59AB9; --l5:#E8B64A; --l6:#FF7F9E; --l7:#9DA8E6;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--f-body);overflow-wrap:anywhere}
+a{color:var(--accent)}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 40px}
+.hero{background:var(--hero);color:var(--hero-fg);padding:24px 0 16px}
+.hero .wrap{padding-bottom:0}
+.hero h1{font:400 30px/1.12 var(--f-display);margin:0 0 8px}
+.hero p{margin:4px 0;color:var(--hero-mute)}
+.hero a{color:var(--hero-fg)}
+.te{font-family:"Anek Telugu",var(--f-body);display:block;font-size:15px;color:var(--hero-mute)}
+.vine{height:10px;background:var(--vine)}
+.crumb{font-size:14px;margin:12px 0 0;min-height:44px;display:flex;align-items:center}
+.crumb a{min-height:44px;display:inline-flex;align-items:center}
+h2{font:400 22px/1.2 var(--f-display);margin:28px 0 8px}
+h3{font-size:17px;margin:0 0 4px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-m);padding:16px;margin:10px 0;box-shadow:var(--shadow)}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.price{font:600 28px/1.1 var(--f-mono);color:var(--l1);margin:6px 0}
+.price.ask{font:700 18px/1.3 var(--f-body)}
+.note{font-size:14px;color:var(--muted)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 16px;border-radius:var(--r-s);background:var(--accent);color:var(--accent-fg);font-weight:700;text-decoration:none;margin-top:10px;text-align:center}
+.btn.alt{background:var(--panel);color:var(--accent);border:1px solid var(--accent)}
+ul.ticks,ol.steps{padding-left:24px}ul.ticks li,ol.steps li{margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border-top:1px solid var(--rule);padding:10px 8px;text-align:left;vertical-align:top}
+th{font-weight:700}
+td.n{font-family:var(--f-mono);white-space:nowrap}
+details{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-s);margin:8px 0}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;padding:8px 16px;font-weight:600}
+details p{margin:0;padding:0 16px 16px}
+footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:12px}
+</style></head><body>
+<header class="hero"><div class="wrap"><h1>Win back old customers</h1>
+<p>Most businesses have a phone full of customers who stopped coming. One friendly offer brings some of them back.</p><span class="te" lang="te">పాత కస్టమర్లను తిరిగి రప్పించండి.</span></div></header><div class="vine" aria-hidden="true"></div>
+<main class="wrap">
+<p class="crumb"><a href="/botbhai/add-ons/">All BotBhai add-ons</a></p><div class="card"><p class="price ask">Ask us for the price</p><p class="note">Per campaign. Akhil replies on WhatsApp with the price.</p><a class="btn" href="/?addon=win-back#signup">Ask about the Win-back campaign</a></div><h2>What you get</h2><ul class="ticks"><li>A list of past customers who gave you their number and have not visited for 60 days or more. Anyone who asked not to be messaged is left out.</li><li>One offer message written for your business, in English, Telugu or Hindi, with your offer and how to book.</li><li>Broadcast lists set up with you in your own WhatsApp Business app, ready for you to send. WhatsApp does not charge for these broadcasts.</li><li>A short result after 7 days: how many replied and how many booked.</li></ul><h2>What we need from you</h2><ul class="ticks"><li>Your customer list (from your register, phone contacts or billing app) and the offer you want to give.</li><li>Your OK on the message before anything is sent. You press send yourself.</li></ul><h2>How it works</h2><ol class="steps"><li>You choose the offer, for example 20% off this week.</li><li>We clean the list and write the message. You check it.</li><li>We set up the broadcast lists with you; you send on the day you pick.</li><li>After 7 days we count replies and bookings and share the result.</li></ol><h2>Questions</h2><details><summary>Will customers who never signed up get the message?</summary><p>No. We only use customers who gave you their number, and WhatsApp itself only delivers broadcasts to people who saved your number. Every message tells people how to stop getting offers.</p></details><details><summary>How many people can it reach?</summary><p>WhatsApp allows up to 256 people in each broadcast list, and you can make several lists. WhatsApp may also limit how many broadcasts some accounts send in a month, so we plan the lists around that.</p></details><details><summary>I&#x27;m on a BotBhai plan. Do I pay extra?</summary><p>No. Opt-in win-back offers are already part of the Standard and Pro plans.</p></details><div class="card"><h3>Want this for your business?</h3><p class="note">Leave your name and WhatsApp number. Akhil replies personally.</p><a class="btn" href="/?addon=win-back#signup">Ask about the Win-back campaign</a><a class="btn alt" href="/">See what BotBhai does</a></div>
+</main>
+<footer class="wrap"><p class="note">Kalpa Labs, Hyderabad · Udyam UDYAM-TS-02-0382711. BotBhai is for salons, gyms and real estate agents.
+We use your number only to reply to your request: <a href="/privacy">privacy notice</a>.</p></footer>
+</body></html>

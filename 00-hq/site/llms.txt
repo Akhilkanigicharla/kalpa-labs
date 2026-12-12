@@ -10,6 +10,7 @@
 ## Pages
 
 - [Home](https://kalpalabs.dpdns.org/): what BotBhai does, the live AI demo, products, how it works, FAQ and the free pilot form.
+- [BotBhai add-ons](https://kalpalabs.dpdns.org/botbhai/add-ons/): Starter pack (WhatsApp chat link, counter QR poster, quick replies, Google profile tidy-up), win-back campaigns to past customers who agreed to hear from the business, a yearly plan (pay 10 months, get 12) and a website glow-up.
 - [Exam kits](https://kalpalabs.dpdns.org/kits/): one-payment, no-expiry exam planners, trackers and exam-date alerts (Telugu for Telangana exams).
 - [TGPSC Group 2 kit](https://kalpalabs.dpdns.org/kits/tgpsc-group2/)
 - [TGPSC Group 3 kit](https://kalpalabs.dpdns.org/kits/tgpsc-group3/)

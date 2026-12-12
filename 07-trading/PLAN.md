@@ -34,7 +34,7 @@ Realistic ₹ result, net of costs (trading P&L on capital Akhil chooses to risk
 | Alternative | Price | What it means for b7 |
 |---|---|---|
 | Nifty 50 index fund, direct plan (for example Navi) | ~0.10% a year expense ratio | **This is the benchmark.** If the lab can't beat it after costs and tax over 12 months, the capital goes here. |
-| AlgoTest | one-time credit packs from ₹499 (500 credits, no expiry); paper 50 and live 100 credits per strategy per 28 days; 25 free backtests a week (docs.algotest.in, checked 6 Nov 2026) | Paid no-code backtest, paper and deploy. |
+| AlgoTest | one-time credit packs from ₹499 (500 credits, no expiry); paper 50 and live 100 credits per strategy per 28 days (docs.algotest.in, checked 6 Nov 2026); backtests are pay-per-use (100 backtests = 100 credits) or 599 credits for 7 days unlimited (AlgoTest pricing page, audit 11 Dec 2026); no free weekly backtests on that page | Paid no-code backtest, paper and deploy. |
 | Tradetron | about ₹1,000–4,000/month | Paid strategy marketplace and deploy. |
 | Streak (Zerodha) | about ₹500–1,500/month | Paid no-code scanner and backtest. |
 
@@ -82,7 +82,7 @@ Points that bite:
 | **Charges and tax calculator** (brokerage, STT, ICAI turnover, audit-flag check) | Yes. It is a tool, not advice. | b5 finance-calculator site |
 | **Trading-journal and tax-turnover Google Sheet** (₹199–299) | Yes, as long as it contains no NSE or Yahoo data and no signals | b3 Kits |
 | **Open-source `gate.py` and `costs.py`** (MIT) | Yes, with no data and no strategies included. Only bt and quantstats code may be used, never backtesting.py or vectorbt code. | GitHub, credibility for b6 |
-| Signals, tips, model portfolios, paid Telegram groups | **No**, unless registered as a SEBI Research Analyst: graduate, NISM Series XV certificate, about ₹5,000 in SEBI fees plus GST, a ₹1 lakh deposit for up to 150 clients, ongoing compliance. Part-time providers also have to register. | Not planned |
+| Signals, tips, model portfolios, paid Telegram groups | **No**, unless registered as a SEBI Research Analyst: graduate, NISM Series XV certificate, ₹5,000-15,000 in SEBI and BSE fees plus GST (sources disagree, unverified), a ₹1 lakh deposit for up to 150 clients, ongoing compliance. Part-time providers also have to register. | Not planned |
 | Selling or renting an algo to retail users | **No.** The provider must be empanelled with the exchange and each algo needs its own Algo ID. Black-box algos also need RA registration and a research report per algo. | Not planned |
 | Managing other people's money or copy-trading | **No.** That needs PMS/IA-level registration. | Never |
 

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Is the ML brain working?</title>
+<meta name="claude:search" content="A private phone-first check page for a gold trading bot's machine-learning filter. It shows a plain verdict on whether the filter is working, how many trade setups it scored, let through or blocked, each score against its pass mark, the trades that followed, and the bot's health. Like a monitoring status page or a model audit dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;600;700&family=JetBrains+Mono:wght@500&family=Rozha+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm instrument panel, plain words for a non-trader
+   IDEA: a doctor's check-up card for one model: verdict first, then the evidence
+   PICTURE: score-vs-pass-mark rails, one per setup
+   COLOUR and TYPE: Kalpa tokens (leaf green, bark, gold), world b7 indigo; Rozha One title, Anek Latin body, JetBrains Mono numbers
+   LAYOUT: one column on a phone, two above 860px */
+:root{color-scheme:light dark;
+  --bg:#F2EEE3;--panel:#FCFAF4;--fg:#1E2A1F;--muted:#5A6152;--rule:#DCD5C3;--soft:#E9E3D3;--accent:#2F6A3A;--accent-fg:#fff;
+  --gold:#C38E12;--ok:#2C7A43;--warn:#A06400;--bad:#B13A2D;--hero:#1D3A25;--hero-fg:#F4EEDC;--hero-mute:#BFCDAE;--l7:#4A5590;
+  --f-display:"Rozha One","Noto Serif",Georgia,serif;--f-body:"Anek Latin",ui-sans-serif,system-ui,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0F1912;--panel:#16231A;--fg:#ECE7D8;--muted:#A8B39B;--rule:#2A3A2D;--soft:#1D2C21;--accent:#8FCB8C;--accent-fg:#0F1912;--gold:#E8B64A;--ok:#6FD08F;--warn:#E8B64A;--bad:#F07A6B;--hero:#17301F;--l7:#9DA8E6}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0F1912;--panel:#16231A;--fg:#ECE7D8;--muted:#A8B39B;--rule:#2A3A2D;--soft:#1D2C21;--accent:#8FCB8C;--accent-fg:#0F1912;--gold:#E8B64A;--ok:#6FD08F;--warn:#E8B64A;--bad:#F07A6B;--hero:#17301F;--l7:#9DA8E6}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--f-body);overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:16px max(4vw,14px) 40px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;justify-content:space-between;margin-bottom:14px}
+h1{font:400 clamp(28px,6vw,40px)/1.05 var(--f-display);margin:0;text-wrap:balance}
+.sub{color:var(--muted);font-size:15px;margin:4px 0 0}
+button{font:600 16px var(--f-body);min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--rule);background:var(--panel);color:var(--fg);cursor:pointer}
+button.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button[disabled]{opacity:.6;cursor:wait}
+.verdict{background:var(--hero);color:var(--hero-fg);border-radius:18px;padding:20px 20px 18px;display:grid;gap:8px}
+.vline{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.dot{width:16px;height:16px;border-radius:50%;flex:none;background:var(--hero-mute)}
+.dot.ok{background:#6FD08F}.dot.warn{background:#E8B64A}.dot.bad{background:#F07A6B}
+.vword{font:400 clamp(30px,8vw,46px)/1 var(--f-display)}
+.vwhy{font-size:17px;max-width:62ch;margin:0}
+.vnote{font-size:15px;color:var(--hero-mute);margin:0}
+.grid{display:grid;gap:14px;margin-top:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.span2{grid-column:1/-1}}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:16px}
+.card h2{font:700 19px/1.2 var(--f-body);margin:0 0 4px}
+.card .hint{color:var(--muted);font-size:14px;margin:0 0 12px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:600px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tile{background:var(--soft);border-radius:12px;padding:10px 12px}
+.tile b{display:block;font:500 clamp(26px,7vw,34px)/1.1 var(--f-mono)}
+.tile span{font-size:14px;color:var(--muted)}
+.tile small{display:block;font-size:13px;color:var(--muted)}
+.rails{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.rail .top{display:flex;justify-content:space-between;gap:8px;font-size:14px;flex-wrap:wrap}
+.rail .who{font-weight:600}
+.rail .when{color:var(--muted);white-space:nowrap}
+.bar{position:relative;height:14px;border-radius:7px;background:var(--soft);margin:5px 0 3px;overflow:visible}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:var(--l7)}
+.fill.take{background:var(--ok)}.fill.skip{background:var(--bad)}
+.mark{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--fg);border-radius:2px}
+.rail .says{font-size:14px}
+.num{font-family:var(--f-mono);font-size:14px;white-space:nowrap}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.pill.take{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.pill.skip{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.pill.wait{background:var(--soft);color:var(--muted)}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:4px 8px;padding:9px 0;border-top:1px solid var(--rule)}
+.rows li:first-child{border-top:0}
+.rows .d{width:12px;height:12px;border-radius:50%;margin-top:6px;background:var(--muted)}
+.rows .d.ok{background:var(--ok)}.rows .d.warn{background:var(--warn)}.rows .d.bad{background:var(--bad)}
+.rows .k{font-weight:600}.rows .v{color:var(--muted);font-size:15px;grid-column:2}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--muted);font-weight:600;padding:6px 6px;border-bottom:1px solid var(--rule)}
+td{padding:9px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
+td.r,th.r{text-align:right}
+.pos{color:var(--ok)}.neg{color:var(--bad)}
+.empty{color:var(--muted);font-size:15px;padding:8px 0;margin:0}
+.banner{border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:15px;background:color-mix(in srgb,var(--gold) 22%,var(--panel));border:1px solid var(--gold)}
+.banner.err{background:color-mix(in srgb,var(--bad) 14%,var(--panel));border-color:var(--bad)}
+.sk{display:block;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--soft),var(--rule),var(--soft));background-size:200% 100%;animation:sh 1.2s linear infinite;margin:8px 0}
+@keyframes sh{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+details p,details li{font-size:15px;max-width:70ch}
+.foot{color:var(--muted);font-size:13px;margin-top:16px}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:8px 0;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:2px 0}.stack td.r{text-align:right}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Is the ML brain working?</h1>
+      <p class="sub">Gold bot on the demo account · <span id="checked">loading…</span></p>
+    </div>
+    <button id="refresh" type="button">Refresh</button>
+  </header>
+  <div id="banner"></div>
+  <section class="verdict" id="verdict" aria-live="polite">
+    <div class="vline"><span class="dot" id="vdot"></span><span class="vword" id="vword">Checking…</span></div>
+    <p class="vwhy" id="vwhy">Reading the bot's own log through your PostHog.</p>
+    <p class="vnote" id="vnote"></p>
+  </section>
+  <div class="grid">
+    <section class="card span2" id="counts">
+      <h2>Setups the ML filter judged in the last 7 days</h2>
+      <p class="hint">A setup is a trade idea one of the 32 strategies found. The ML filter scores the ones it covers and lets through only those that beat their pass mark.</p>
+      <div class="tiles" id="tiles"><span class="sk"></span><span class="sk"></span></div>
+      <p class="empty" id="pauses"></p>
+    </section>
+    <section class="card" id="value">
+      <h2>Is the filter saving money?</h2>
+      <p class="hint">What the trades it let through made, and what the ones it blocked would have made.</p>
+      <div id="valuebody"><span class="sk"></span></div>
+    </section>
+    <section class="card" id="health">
+      <h2>Bot health</h2>
+      <p class="hint">Green means fine, amber means worth a look, red means it needs fixing.</p>
+      <ul class="rows" id="healthrows"><li><span class="sk"></span></li></ul>
+    </section>
+    <section class="card span2" id="scores">
+      <h2>Latest scores against the pass mark</h2>
+      <p class="hint">The coloured bar is the ML score (0 to 100). The black line is that strategy's pass mark: its win rate in the tests. Past the line means let through.</p>
+      <ul class="rails" id="rails"><li><span class="sk"></span></li></ul>
+    </section>
+    <section class="card span2" id="trades">
+      <h2>Trades it opened</h2>
+      <p class="hint">Every order the bot sent in the last 30 days, with the ML score that let it through and how it ended.</p>
+      <div id="tradebody"><span class="sk"></span></div>
+    </section>
+  </div>
+  <details>
+    <summary>How to read this page</summary>
+    <ul>
+      <li><b>ML filter (the "brain"):</b> a model trained on years of gold data. For each setup it gives a score: its estimate, out of 100, that the trade wins.</li>
+      <li><b>Pass mark:</b> how often that strategy won in the tests. A setup goes ahead only if its score is above it, so the filter keeps the better-than-usual ones.</li>
+      <li><b>Working</b> means the bot is alive, the filter is switched on and it is giving real, varied scores. <b>Ready, no score yet</b> means all is switched on but no setup has come up yet; <b>Paused</b> means a safety guard is holding trades back; gold setups come mostly in London and New York hours, and none on weekends.</li>
+      <li><b>Inputs:</b> the filter reads 23 market numbers. With the news file loaded it reads 3 more about gold news (26 in all).</li>
+      <li><b>R:</b> a trade's result counted in risk units. +1R means it made what it risked; −1R means it lost what it risked.</li>
+      <li>Blocked setups and later steps (risk limits, spread checks) are separate: a setup can pass the filter and still be skipped for safety, for example when even the smallest lot (0.01) would risk more than that strategy's share on a $10K account.</li>
+      <li>Some strategies are not covered by the ML filter. Their trades show as "not gated" in the trades list.</li>
+    </ul>
+  </details>
+  <p class="foot" id="foot">Data: the bot's own log on its server, sent every 5 minutes to your PostHog and read here with your own PostHog connection. Nothing here can place or change a trade. Times are India time.</p>
+</div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const IST = new Intl.DateTimeFormat("en-IN", {timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit", hour12: true});
+const fmtT = d => d ? IST.format(d) : "—";
+const ago = ms => { const m = Math.round(ms / 60000); if (m < 1) return "just now"; if (m < 60) return m + " min ago"; const h = m / 60; if (h < 48) return Math.round(h) + " h ago"; return Math.round(h / 24) + " days ago"; };
+const num = v => { if (v === null || v === undefined || v === "" || v === "null" || v === "None") return null; const n = parseFloat(v); return isNaN(n) ? null : n; };
+const yes = v => /^(true|1)$/i.test(String(v ?? "").trim());
+const toDate = s => { if (!s) return null; const t = String(s).trim().replace(" ", "T").replace(/\.\d+$/, "").replace(/Z$/, ""); const d = new Date(t + "Z"); return isNaN(d) ? null : d; };
+const pct = p => p === null ? "—" : Math.round(p * 100);
+const EVENTS = "('gold_ml_decision','gold_order','gold_close','gold_boot')";
+const Q_STATUS = `SELECT toString(timestamp) AS t, properties.hb AS hb, properties.hb_age_min AS hb_age, properties.state AS state,
+  properties.preset AS preset, properties.MixMLGate AS gate, properties.MixMLNews AS newson, properties.DryRun AS dry,
+  properties.news.exists AS nf, properties.news.rows AS nrows, properties.news.last_day AS nlast, properties.news.age_h AS nage,
+  properties.service AS svc, properties.ex5_built_utc AS built, properties.suspend AS susp
+FROM events WHERE event = 'gold_status' AND distinct_id = 'kalpa-gold-bot' AND timestamp > now() - INTERVAL 7 DAY
+ORDER BY timestamp DESC LIMIT 1`;
+const Q_EVENTS = `SELECT toString(timestamp) AS t, event AS ev,
+  replaceRegexpAll(coalesce(toString(properties.strategy), ''), '[|\\n\\r]', ' ') AS st,
+  coalesce(toString(properties.decision), '') AS dec, coalesce(toString(properties.p), '') AS p,
+  coalesce(toString(properties.base), '') AS b, coalesce(toString(properties.inputs), '') AS inp,
+  coalesce(toString(properties.side), '') AS side, coalesce(toString(properties.ok), '') AS ok,
+  coalesce(toString(properties.pnl), '') AS pnl, coalesce(toString(properties.r), '') AS r,
+  coalesce(toString(properties.what), '') AS what
+FROM events WHERE event IN ${EVENTS} AND distinct_id = 'kalpa-gold-bot' AND timestamp > now() - INTERVAL 30 DAY
+ORDER BY timestamp DESC LIMIT 500`;
+const Q_SKIPS = `SELECT coalesce(toString(properties.stage), '') AS stage,
+  replaceRegexpAll(substring(coalesce(toString(properties.reason), ''), 1, 40), '[|\\n\\r]', ' ') AS why, count() AS n
+FROM events WHERE event = 'gold_skip' AND distinct_id = 'kalpa-gold-bot' AND timestamp > now() - INTERVAL 7 DAY
+GROUP BY stage, why ORDER BY n DESC LIMIT 60`;
+
+/* The PostHog connector answers with JSON whose "results" is a pipe table ("a|b\n1|2"), followed by a note. */
+function parseAnswer(payload) {
+  let obj = payload;
+  if (payload && typeof payload === "object" && !("results" in payload) && Array.isArray(payload.content)) payload = (payload.content.find(c => c.type === "text") || {}).text;
+  if (typeof payload === "string") {
+    const s = payload.indexOf("{"); obj = null;
+    for (let e = payload.lastIndexOf("}"); e > s && s >= 0; e = payload.lastIndexOf("}", e - 1)) {
+      try { obj = JSON.parse(payload.slice(s, e + 1)); break; } catch (_) {}
+    }
+  }
+  if (!obj || typeof obj.results !== "string") throw {code: "bad_answer", message: "PostHog sent an answer this page can't read."};
+  let text = obj.results;
+  const w = text.lastIndexOf("</taxonomy_warnings>");          // PostHog may put a note on unknown names first
+  if (w >= 0) text = text.slice(w + 20);
+  const lines = text.split("\n").filter(l => l.trim().length);
+  if (!lines.length) return [];
+  const head = lines[0].split("|");
+  if (lines.length === 1 && head.length === 1 && !/^[a-z_]+$/.test(head[0])) return [];
+  return lines.slice(1).map(l => { const c = l.split("|"); const o = {}; head.forEach((h, i) => o[h] = c[i] ?? ""); return o; });
+}
+
+let mcp = null, busy = false;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+async function query(sql) {
+  try { return await query1(sql); }
+  catch (e) { if (!e || !e.retryable) throw e; await wait(Math.min(e.retryAfterMs || 1500, 10000) + Math.random() * 800); return query1(sql); }
+}
+async function query1(sql) {
+  const r = await mcp.callTool("PostHog", "exec", {command: "call --json execute-sql " + JSON.stringify({query: sql, truncate: false}), context: "private page: gold bot ML filter check"}, {cache: {staleTime: 60000, gcTime: 3600000}});
+  return parseAnswer(r.payload !== undefined ? r.payload : r);
+}
+
+function setBanner(text, err) { $("banner").innerHTML = text ? `<div class="banner${err ? " err" : ""}">${esc(text)}</div>` : ""; }
+const ERR = {
+  needs_reauth: "Your PostHog connection needs signing in again: claude.ai Settings, Connectors, PostHog.",
+  server_not_connected: "PostHog isn't connected for you here. Add it in claude.ai Settings, Connectors.",
+  not_in_manifest: "This page isn't allowed to read PostHog for you. Refresh and choose Allow when asked.",
+  approval_required: "This page needs your OK to read PostHog. Tap Refresh and choose Allow.",
+  blocked_by_policy: "Reading PostHog isn't available on this page right now.",
+  held_export: "Live data can't load in this view. Open the page on claude.ai.",
+  server_unavailable: "PostHog didn't answer just now. Tap Refresh in a minute.",
+  response_too_large: "PostHog sent too much data at once.",
+  bad_answer: "PostHog sent an answer this page can't read."
+};
+
+/* ---------- the logic: turn rows into a verdict and sections ---------- */
+function model(status, rows, skips, now) {
+  const S = status[0] ? {t: toDate(status[0].t), hbAge: num(status[0].hb_age), hb: status[0].hb, state: status[0].state, preset: status[0].preset,
+    gate: status[0].gate, newson: status[0].newson, dry: status[0].dry, nf: status[0].nf, nrows: num(status[0].nrows), nlast: status[0].nlast,
+    nage: num(status[0].nage), svc: status[0].svc, built: toDate(status[0].built), susp: status[0].susp} : null;
+  const ev = rows.map(x => ({...x, d: toDate(x.t), p: num(x.p), b: num(x.b), inp: num(x.inp), pnl: num(x.pnl), r: num(x.r)})).filter(x => x.d).sort((a, b) => a.d - b.d);
+  const dec = ev.filter(x => x.ev === "gold_ml_decision");
+  const IST_MS = 19800000, week = now - 7 * 864e5, today = Math.floor((now + IST_MS) / 864e5) * 864e5 - IST_MS;   // India midnight
+  const inWeek = dec.filter(x => x.d >= week), inDay = dec.filter(x => x.d >= today);
+  const count = (list, k) => list.filter(x => x.dec === k).length;
+  // trades: each order, with the decision before it (same strategy, within 10 min) and the next close
+  const orders = ev.filter(x => x.ev === "gold_order");
+  const trades = orders.map(o => {
+    const before = dec.filter(x => x.st === o.st && x.d <= o.d && o.d - x.d < 6e5).pop();
+    const close = ev.find(x => x.ev === "gold_close" && x.st === o.st && x.d >= o.d);
+    return {o, ml: before, close};
+  }).reverse();
+  return {S, dec, inWeek, inDay, count, trades, skips, now};
+}
+
+function verdict(M) {
+  const {S, inWeek, now} = M;
+  const d = new Date(now), wd = d.getUTCDay(), h = d.getUTCHours();
+  const shut = wd === 6 || (wd === 5 && h >= 21) || (wd === 0 && h < 23);
+  if (!S) return {tone: "", word: "No data yet", why: "The reader on the bot's server hasn't sent anything yet. It sends every 5 minutes once it is installed.", note: ""};
+  const rep = (now - S.t) / 60000;
+  if (rep > 20) return {tone: "warn", word: "Can't tell", why: `The bot's server last reported ${ago(now - S.t)}, so this page can't see the bot right now.`, note: shut ? "The gold market is closed now." : "If this lasts, the server may be down."};
+  const hbNow = S.hbAge === null ? null : S.hbAge + rep;
+  if (S.hb === "missing" || (hbNow !== null && hbNow > 15 && !shut)) return {tone: "bad", word: "Not working", why: S.hb === "missing" ? "The bot has no heartbeat file, so it isn't running." : `The bot itself stopped: its last heartbeat was ${Math.round(hbNow)} minutes ago.`, note: ""};
+  const paused = /SUSPEND/i.test(S.state || "") && !/NONE/i.test(S.susp || "");
+  if (paused) return {tone: "warn", word: "Paused", why: `A safety guard of the bot (${guard(S.susp)}) is holding back new trades right now, so no setup can reach the ML filter until it lifts.`, note: (yes(S.gate) ? "The ML filter itself is switched on. " : "") + (shut ? "The gold market is closed now." : "")};
+  if (!yes(S.gate)) return {tone: "bad", word: "Not working", why: `The ML filter is switched off in the bot's settings${S.preset ? " (" + S.preset + ")" : ""}, so setups go ahead without a score.`, note: ""};
+  const scored = inWeek.filter(x => x.p !== null), nr = M.count(inWeek, "not_ready");
+  const last = [...inWeek].reverse().find(x => x.p !== null);
+  const news = yes(S.newson) ? (last ? (last.inp === 26 ? "It is also reading the gold-news inputs (26 inputs)." : "It is reading 23 market inputs; the 3 gold-news inputs haven't loaded yet, so for now it judges like v1.2.") : (yes(S.nf) ? "The gold-news file is loaded." : "The gold-news file hasn't loaded yet, so the first setups will be judged on 23 market inputs.")) : "";
+  if (!scored.length && nr) return {tone: "bad", word: "Not working", why: `The ML filter couldn't read its inputs for ${nr} setup${nr > 1 ? "s" : ""} this week, and the bot skips a setup it can't score.`, note: news};
+  if (!scored.length) return {tone: "", word: "Ready, no score yet", why: "The bot is running with the ML filter switched on, but no setup has reached the filter in the last 7 days, so there is no score to check yet.", note: (shut ? "The gold market is closed now. " : "Setups come mostly in London and New York hours. ") + news};
+  const ps = new Set(scored.map(x => x.p));
+  if (scored.length >= 3 && ps.size === 1) return {tone: "warn", word: "Check needed", why: `The ML score was ${pct(scored[0].p)} for all ${scored.length} setups this week. A working model gives different scores to different setups.`, note: news};
+  const t = M.count(inWeek, "take"), s = M.count(inWeek, "skip");
+  return {tone: "ok", word: "Working", why: `It scored ${scored.length} setup${scored.length > 1 ? "s" : ""} in the last 7 days with varied scores: let ${t} through and blocked ${s}.`, note: news};
+}
+
+const GUARD = {CIRCUIT_BREAKER: "the circuit breaker, which pauses trading for a cool-down after a sudden price swing", DAILY: "the daily loss limit", DRAWDOWN: "the loss limit", EQUITY: "the account loss limit", NEWS: "the news pause", SPREAD: "the spread check", SESSION: "the trading-hours check", PROP: "the prop-firm rules", COOLDOWN: "a cool-down after losses", HEALTH: "a system health check"};
+function guard(s) { const k = String(s || "").replace(/^SUSPEND_/, ""); for (const g in GUARD) if (k.includes(g)) return GUARD[g]; return k.toLowerCase().replace(/_/g, " ") || "unknown"; }
+const PAUSE = [[/^spread/, "spread too wide"], [/^circuit/, "circuit breaker"], [/scheduled_us_event|news_blackout/, "news pause"], [/^not_calm/, "sudden price jump"], [/^session/, "outside trading hours"], [/day room|floor room/, "risk limit"], [/^min lot/, "too small for the 0.01 lot on a $10K account"]];
+function pauses(skips) {
+  const t = {};
+  for (const r of skips) { const n = num(r.n) || 0, w = String(r.why || r.stage || ""); const hit = PAUSE.find(([re]) => re.test(w)); const k = hit ? hit[1] : (r.stage === "brain" ? "brain score too low" : r.stage === "order_check" ? "order checks" : w.slice(0, 30) || "other"); t[k] = (t[k] || 0) + n; }
+  return Object.entries(t).sort((a, b) => b[1] - a[1]).slice(0, 5);
+}
+
+/* ---------- drawing ---------- */
+function draw(M, sample) {
+  const V = verdict(M);
+  $("vdot").className = "dot " + V.tone; $("vword").textContent = V.word; $("vwhy").textContent = V.why; $("vnote").textContent = V.note || "";
+  $("checked").textContent = (sample ? "sample data, " : "") + "checked " + fmtT(new Date(M.now)) + (M.S ? " · bot reported " + ago(M.now - M.S.t) : "");
+  const tile = (n, label, sub) => `<div class="tile"><b>${esc(n)}</b><span>${esc(label)}</span><small>${esc(sub)}</small></div>`;
+  const c = M.count;
+  $("tiles").innerHTML = tile(M.inWeek.filter(x => x.p !== null).length, "scored", `${M.inDay.filter(x => x.p !== null).length} today`)
+    + tile(c(M.inWeek, "take"), "let through", `${c(M.inDay, "take")} today`)
+    + tile(c(M.inWeek, "skip"), "blocked", `${c(M.inDay, "skip")} today`)
+    + tile(c(M.inWeek, "not_ready"), "couldn't score", `${c(M.inDay, "not_ready")} today`);
+  const P = pauses(M.skips || []);
+  $("pauses").innerHTML = P.length ? "Before a setup reaches the filter, the bot's safety checks can hold trading back. In the last 7 days they did so for: " + P.map(([k, n]) => `${esc(k)} (${n}×)`).join(", ") + "." : "";
+  // value
+  const minLot = (M.skips || []).filter(r => r.stage === "min_lot").reduce((a, r) => a + (num(r.n) || 0), 0);
+  const closed = M.trades.filter(x => x.close), withMl = closed.filter(x => x.ml && x.ml.dec === "take");
+  const sumR = closed.reduce((a, x) => a + (x.close.r || 0), 0), sumP = closed.reduce((a, x) => a + (x.close.pnl || 0), 0);
+  const wins = closed.filter(x => (x.close.r || 0) > 0).length;
+  const sign = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(2);
+  $("valuebody").innerHTML = `<ul class="rows">
+    <li><span class="d ${minLot ? "warn" : ""}"></span><span class="k">Setups it let through</span>
+      <span class="v">${c(M.inWeek, "take")} this week${minLot ? `; ${minLot} of those stopped later because even the smallest lot (0.01) risks more than that strategy's share of a $10K account` : ""}.</span></li>
+    <li><span class="d ${closed.length ? (sumR >= 0 ? "ok" : "bad") : ""}"></span><span class="k">Trades closed in the last 30 days</span>
+      <span class="v">${closed.length ? `${closed.length} closed (${withMl.length} after an ML score; the rest come from strategies the filter doesn't cover), ${wins} won. Total <span class="num ${sumR >= 0 ? "pos" : "neg"}">${sign(sumR)}R</span>, <span class="num ${sumP >= 0 ? "pos" : "neg"}">${sumP < 0 ? "−" : ""}$${Math.abs(sumP).toFixed(2)}</span>.` : "No closed trade yet in the last 30 days."}</span></li>
+    <li><span class="d warn"></span><span class="k">Setups it blocked</span>
+      <span class="v">${c(M.inWeek, "skip")} this week. What they would have made isn't measured yet: the bot's log doesn't record a blocked setup's entry and stop. A small log change, waiting for your yes, adds it.</span></li>
+  </ul><p class="empty">One week is too few trades to judge the filter by results; the verdict above checks that it is alive and scoring.</p>`;
+  // health
+  const S = M.S, hrow = (tone, k, v) => `<li><span class="d ${tone}"></span><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></li>`;
+  if (!S) $("healthrows").innerHTML = hrow("", "No report from the server yet", "Health shows here once the reader on the bot's server sends its first report.");
+  else {
+    const rep = (M.now - S.t) / 60000, hbNow = S.hbAge === null ? null : S.hbAge + rep;
+    const ver = (S.preset.match(/v(\d)(\d)/i) || []).slice(1).join(".");
+    const lastInp = [...M.dec].reverse().find(x => x.p !== null);
+    $("healthrows").innerHTML =
+      hrow(hbNow !== null && hbNow < 15 ? "ok" : "bad", "Bot heartbeat", hbNow === null ? "No heartbeat file found." : `Last beat ${Math.round(hbNow)} min ago${S.state ? ", state " + S.state.replace(/^STATE_/, "").toLowerCase() : ""}.`)
+      + hrow(/SUSPEND/i.test(S.state || "") && !/NONE/i.test(S.susp || "") ? "warn" : "ok", "New trades", /SUSPEND/i.test(S.state || "") && !/NONE/i.test(S.susp || "") ? `Paused by ${guard(S.susp)}.` : "Allowed.")
+      + hrow(S.svc === "active" ? "ok" : "bad", "MetaTrader on the server", S.svc === "active" ? "Running." : `Not running (${S.svc || "unknown"}).`)
+      + hrow(yes(S.dry) ? "warn" : "ok", "Bot version and settings", `${ver ? "v" + ver + ", " : ""}${S.preset || "preset unknown"}${yes(S.dry) ? ", practice mode (no orders sent)" : ", demo account"}${S.built ? ". Built " + fmtT(S.built) : ""}.`)
+      + hrow(yes(S.gate) ? "ok" : "bad", "ML filter switch", yes(S.gate) ? "On." : "Off: setups go ahead without a score.")
+      + hrow(lastInp ? (lastInp.inp === 26 || !yes(S.newson) ? "ok" : "warn") : "", "Model inputs", lastInp ? `${lastInp.inp} inputs on the last setup (${fmtT(lastInp.d)}).` : "No setup scored yet, so nothing to show.")
+      + hrow(!yes(S.newson) ? "" : yes(S.nf) && S.nage !== null && S.nage < 26 ? "ok" : "warn", "Gold-news file", !yes(S.newson) ? "Not used by this version." : yes(S.nf) ? `${S.nrows ?? "?"} days of news, latest ${S.nlast || "?"}, updated ${S.nage === null ? "?" : Math.round(S.nage) + " h"} ago.` : "Not loaded yet, so the filter judges on 23 market inputs.")
+      + hrow(rep < 20 ? "ok" : "warn", "Reader on the server", `Last report ${ago(M.now - S.t)}.`);
+  }
+  // rails
+  const scored = M.dec.filter(x => x.p !== null || x.dec === "not_ready").slice(-15).reverse();
+  $("rails").innerHTML = scored.length ? scored.map(x => {
+    if (x.dec === "not_ready") return `<li class="rail"><div class="top"><span class="who">${esc(x.st)}</span><span class="when">${fmtT(x.d)}</span></div><div class="says"><span class="pill wait">couldn't score</span> inputs not ready, setup skipped</div></li>`;
+    const p = Math.max(0, Math.min(1, x.p)), b = Math.max(0, Math.min(1, x.b ?? 0));
+    return `<li class="rail"><div class="top"><span class="who">${esc(x.st)}</span><span class="when">${fmtT(x.d)}</span></div>
+      <div class="bar" role="img" aria-label="score ${pct(x.p)} against pass mark ${pct(x.b)}"><div class="fill ${x.dec}" style="width:${(p * 100).toFixed(1)}%"></div><div class="mark" style="left:calc(${(b * 100).toFixed(1)}% - 1px)"></div></div>
+      <div class="says"><span class="pill ${x.dec}">${x.dec === "take" ? "let through" : "blocked"}</span> <span class="num">score ${pct(x.p)} vs pass ${pct(x.b)}</span> · ${x.inp || "?"} inputs</div></li>`;
+  }).join("") : `<li><p class="empty">No setup has been scored yet. They appear here within 5 minutes of the bot scoring one.</p></li>`;
+  // trades
+  $("tradebody").innerHTML = M.trades.length ? `<table class="stack"><thead><tr><th>When</th><th>Strategy</th><th>Side</th><th class="r">ML score</th><th class="r">Result</th></tr></thead><tbody>${
+    M.trades.slice(0, 40).map(x => `<tr><td>${fmtT(x.o.d)}</td><td>${esc(x.o.st)}</td><td>${esc(x.o.side === "BUY" ? "Buy" : x.o.side === "SELL" ? "Sell" : x.o.side)}${yes(x.o.ok) ? "" : " (not filled)"}</td>
+      <td class="r num">${x.ml && x.ml.p !== null ? pct(x.ml.p) + " vs " + pct(x.ml.b) : "not gated"}</td>
+      <td class="r num ${x.close ? (x.close.r >= 0 ? "pos" : "neg") : ""}">${x.close ? (x.close.r >= 0 ? "+" : "−") + Math.abs(x.close.r).toFixed(2) + "R" : (!yes(x.o.ok) ? "—" : M.now - x.o.d < 864e5 ? "open" : "no close seen")}</td></tr>`).join("")
+  }</tbody></table>` : `<p class="empty">No order yet in the last 30 days. Strategies the ML filter doesn't cover still trade, and show here as "not gated".</p>`;
+}
+
+/* ---------- sample data, only on request, clearly labelled ---------- */
+function sample() {
+  const now = Date.now(), at = m => new Date(now - m * 60000).toISOString().replace("T", " ").replace("Z", "");
+  const status = [{t: at(3), hb: "ok", hb_age: "0.6", state: "STATE_RUNNING", preset: "Demo_v14_E8rules_10K.set", gate: "true", newson: "true", dry: "false", nf: "true", nrows: "45", nlast: "2026.12.10", nage: "4.2", svc: "active", built: at(600), susp: "SUSPEND_NONE"}];
+  const D = [[1500, "DonchH1", "skip", .41, .455, 23], [1400, "PullM30", "take", .61, .48, 23], [900, "DonchM30", "skip", .44, .47, 26], [600, "PullM30", "take", .57, .48, 26], [300, "DonchH1", "take", .52, .455, 26], [120, "PullM30", "skip", .39, .48, 26]];
+  const rows = D.map(([m, st, dec, p, b, inp]) => ({t: at(m), ev: "gold_ml_decision", st, dec, p: String(p), b: String(b), inp: String(inp)}));
+  rows.push({t: at(1399), ev: "gold_order", st: "PullM30", side: "BUY", ok: "true"}, {t: at(1100), ev: "gold_close", st: "PullM30", pnl: "48.10", r: "0.96"},
+    {t: at(599), ev: "gold_order", st: "PullM30", side: "SELL", ok: "true"}, {t: at(299), ev: "gold_order", st: "DonchH1", side: "BUY", ok: "true"},
+    {t: at(200), ev: "gold_close", st: "PullM30", pnl: "-50.00", r: "-1.00"});
+  return {status, rows, skips: [{stage: "trading_gate", why: "spread", n: "12"}, {stage: "trading_gate", why: "news_blackout:CPI@13:30", n: "2"}]};
+}
+
+async function load(force) {
+  if (busy) return; busy = true; $("refresh").disabled = true;
+  if (location.hash === "#sample") { const s = sample(); setBanner("Sample data: made-up numbers to show the layout. Remove #sample from the address for live data."); draw(model(s.status, s.rows, s.skips, Date.now()), true); busy = false; $("refresh").disabled = false; return; }
+  try {
+    if (!mcp) mcp = await claude.use("mcp");
+    if (!mcp) { setBanner("Live data needs your PostHog connection, which this view can't use. Open the page on claude.ai, or add #sample to the address to see the layout.", true); $("vword").textContent = "Can't load"; $("vwhy").textContent = "This view can't reach your PostHog.";
+      for (const id of ["tiles", "valuebody", "healthrows", "rails", "tradebody"]) $(id).innerHTML = '<p class="empty">Needs live data.</p>'; return; }
+    if (force) await mcp.invalidate("PostHog").catch(() => {});
+    const status = await query(Q_STATUS);          // first call alone: it is the one that asks to allow PostHog
+    const [rows, skips] = await Promise.all([query(Q_EVENTS), query(Q_SKIPS).catch(() => [])]);
+    setBanner("");
+    draw(model(status, rows, skips, Date.now()), false);
+  } catch (e) {
+    const code = e && e.code;
+    setBanner(ERR[code] || ("Couldn't load the data" + (code ? " (" + code + ")" : "") + ". Tap Refresh to try again."), true);
+    $("vdot").className = "dot warn"; $("vword").textContent = "Can't tell"; $("vwhy").textContent = "The data didn't load, so this page can't judge the ML filter right now.";
+  } finally { busy = false; $("refresh").disabled = false; }
+}
+$("refresh").addEventListener("click", () => load(true));
+window.addEventListener("hashchange", () => load(false));
+load(false);
+setInterval(() => { if (!document.hidden) load(true); }, 300000);
+}
+</script>
+</body>
+</html>

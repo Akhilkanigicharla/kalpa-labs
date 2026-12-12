@@ -1,0 +1,28 @@
+# A485: one research run of the trend-reset stock rule (trial T0039) on bias-free Nifty 100 lists.
+# Read-only: Yahoo daily prices are downloaded for the run and never committed; no secrets, no broker, no orders, no push.
+# Output: a JSON report and the trade list as an artifact (7 days). Started by hand only. Paper research, not advice.
+name: Stock trend-reset test (A485)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: stock-trend-test
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install numpy==2.5.4 pandas==3.0.6 pyarrow==26.0.0 yfinance==1.7.0 pytest==9.1.1  # same pins as 07-trading/requirements.txt
+      - run: cd 07-trading && python3 -m pytest -q tests/test_trend_reset.py
+      - run: python3 07-trading/research/trend_reset.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trend-reset
+          path: 07-trading/reports/trend-reset-*
+          retention-days: 7

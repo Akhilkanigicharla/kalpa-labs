@@ -157,14 +157,18 @@ def to_rows(observations: list[dict]) -> tuple[list[dict], list[str]]:
     return rows, notes
 
 
-def write_csv(rows: list[dict], path: str, *, source: str, synthetic: bool = False) -> None:
-    with open(path, "w", newline="", encoding="utf-8") as fh:
+def write_csv(rows: list[dict], path: str, *, source: str, synthetic: bool = False, partial: str = "") -> None:
+    tmp = path + ".tmp"   # write aside, then swap in: a crash never leaves a half CSV at `path`
+    with open(tmp, "w", newline="", encoding="utf-8") as fh:
+        if partial:
+            fh.write(f"# PARTIAL: {partial}\n")
         if synthetic:
             fh.write("# SYNTHETIC SAMPLE DATA - seeded into a throwaway demo Langfuse. Not a real client.\n")
         fh.write(f"# Source: Langfuse Observations API v2 ({source}). One row = day+feature+model bucket.\n")
         w = csv.DictWriter(fh, fieldnames=COLUMNS)
         w.writeheader()
         w.writerows(rows)
+    os.replace(tmp, path)
 
 
 def main(argv=None) -> int:
@@ -182,13 +186,16 @@ def main(argv=None) -> int:
         print(f"error: {e}", file=sys.stderr)
         return 2
     rows, notes = to_rows(obs)
-    if truncated:
-        notes.append(f"stopped after {MAX_PAGES} pages; narrow --from/--to and run again")
+    partial = f"stopped after {MAX_PAGES} pages; narrow --from/--to and run again" if truncated else ""
+    if partial:
+        notes.append(partial)
     write_csv(rows, a.out, source=f"{urllib.parse.urlparse(check_host(host)).hostname}, {a.start} to {a.end}",
-              synthetic=a.synthetic)
+              synthetic=a.synthetic, partial=partial)
     print(f"{len(obs)} generations -> {len(rows)} rows in {a.out}")
     for n in notes:
         print("note:", n)
+    if partial:
+        return 3
     return 0 if rows else 1
 
 

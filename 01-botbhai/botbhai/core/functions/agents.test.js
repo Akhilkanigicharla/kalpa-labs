@@ -137,5 +137,11 @@ const sign = (b) => "sha256=" + crypto.createHmac("sha256", "appsecret").update(
   const wk = toSalon().slice(b287);
   assert.strictEqual(wk.length, 1); assert.match(wk[0], /last 7 days/); assert.match(wk[0], /💬 WhatsApp cost, last 7 days: ₹0\.46 before GST \(paid: utility 4; 1 free\)/);
   console.log("  ✓ A287: Monday report shows WhatsApp cost, 1st of month sends ROI (bookings, revenue, cost)");
+  store.clients.push({ id: "tg1", name: "Telegram Salon", niche: "salon", owner_whatsapp: "919000000077", active: true, config: {} }); // Telegram pilot: no WhatsApp number
+  const calls0 = graph.calls.length;
+  await _ownerReports(Date.parse("2026-12-14T03:30:00Z"));
+  assert.ok(!graph.calls.slice(calls0).some((c) => /^undefined\//.test(c.path) || (c.body && c.body.to === "919000000077")), "no send from a missing WhatsApp number");
+  store.clients.pop();
+  console.log("  ✓ owner reports skip a salon with no WhatsApp number");
   console.log("\nagent tests passed");
 })().catch((e) => { console.error(e); process.exit(1); });

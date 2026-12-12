@@ -477,5 +477,22 @@
   "updated": "2026-12-09T19:26:47Z",
   "tries": 2,
   "output": "00-hq/knowledge/R-b4-security-20261210.md"
+ },
+ {
+  "id": "R-b4-faq-20261212",
+  "world": "b4",
+  "priority": "P2",
+  "owner": "Sahaya",
+  "title": "Customer FAQ for Tab Lifeboat: 5 questions a first-time user really asks",
+  "details": "Write 5 questions and short answers (under 60 words each) a first-time customer asks before trying or paying: what it does, what it costs, what data it keeps, how to get help, how to stop. Answer only from the world README and PLAN. Where the README has no answer, write 'NEEDS AKHIL: <question>' instead of guessing. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
+  "read": [
+   "04-extensions/README.md"
+  ],
+  "status": "review",
+  "created": "2026-12-12T00:00:00Z",
+  "recurring": "faq",
+  "playbook": "support-legal-compliance-checker",
+  "updated": "2026-12-11T18:41:45Z",
+  "output": "00-hq/knowledge/R-b4-faq-20261212.md"
  }
 ]

@@ -42,6 +42,7 @@ import urllib.request
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
 
+import affiliate
 import post
 import verdict
 
@@ -61,7 +62,7 @@ KINDS = {"product", "credit_card"}
 # Card offers only through the issuer's affiliate channel (PLAN.md §3b).
 CARD_HOSTS = ["earnkaro.com", "ekaro.in", "bankkaro.com"]
 # Redirecting short links: adding query strings can break them, so no UTM.
-SHORTLINK_HOSTS = ["ekaro.in", "amzn.to", "fkrt.it", "fktr.in", "bit.ly"]
+SHORTLINK_HOSTS = ["ekaro.in", "amzn.to", "fkrt.it", "fktr.in", "bit.ly", "clnk.in", "linksredirect.com"]  # last two: Cuelinks (affiliate.py)
 UTM_SOURCE, UTM_MEDIUM = "telegram", "channel"
 USER_AGENT = "KalpaDealsLinkCheck/1.0 (dead-link check before posting)"
 
@@ -190,8 +191,9 @@ def build(d: dict, now: datetime) -> str:
     if not title:
         raise post.GateError(f"{did}: title_te (Telugu title) is missing")
     link = str(d.get("link", "")).strip()
-    if not link.startswith("https://"):
-        raise post.GateError(f"{did}: link must be a full https:// address")
+    why = post.link_problem(link, CARD_HOSTS if kind == "credit_card" else post.STORE_HOSTS)
+    if why:
+        raise post.GateError(f"{did}: {why}")
     note = str(d.get("note_te", "")).strip()
     lines = [post.DISCLOSURE]
     fee_block = []
@@ -214,8 +216,8 @@ def build(d: dict, now: datetime) -> str:
         joining = _money(d["joining_fee"], "joining_fee", did)
         annual = _money(d["annual_fee"], "annual_fee", did)
         terms = str(d["terms_url"]).strip()
-        if not terms.startswith("https://"):
-            raise post.GateError(f"{did}: terms_url must be the issuer's https:// terms page")
+        if not terms.startswith("https://") or post.link_problem(terms, hosts=None):
+            raise post.GateError(f"{did}: terms_url must be the issuer's https:// terms page ({post.link_problem(terms, hosts=None) or 'https only'})")
         lifetime_free = d.get("lifetime_free") is True
         if lifetime_free and (joining or annual):
             raise post.GateError(f"{did}: lifetime_free needs joining_fee and annual_fee of 0")
@@ -415,6 +417,7 @@ def main(argv: list[str] | None = None) -> int:
         deals = load_json(a.deals).get("deals", [])
         tips = load_json(a.tips).get("tips", []) if a.tips.exists() else []
         validate_deals(deals)
+        deals = affiliate.fill_links(deals, os.environ)  # product_page -> affiliate link (needs CUELINKS_API_KEY)
         state = load_state(a.state)
         check = link_status if a.check_links else None
         if a.day:

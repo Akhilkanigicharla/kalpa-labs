@@ -100,13 +100,14 @@ def test_e8_v12_presets_match_e8_rules_and_v12_strategies():
              "inp_RiskPct", "inp_WeekendLossBudgetPct", "inp_DailyLossLimit", "inp_DryRun"}
     inputs = _inputs()
     for name, stage, dry in (("E8_Pro_10K_v12_challenge.set", "1", "true"), ("E8_Pro_10K_v12_funded.set", "3", "true"),
-                             ("Demo_v12_E8rules_10K.set", "1", "false")):
+                             ("Demo_v12_E8rules_10K.set", "1", "false"), ("Demo_v14_E8rules_10K.set", "1", "false")):
         kv = _kv(name)
         assert set(kv) <= inputs, (name, set(kv) - inputs)                      # every line is a real EA input
         assert kv["inp_FirmDailyLossPct"] == "2.5" and kv["inp_FirmMaxLossPct"] == "8" and kv["inp_MetalLeverage"] == "15"
         assert kv["inp_DailyProfitCapPct"] == "2.0" and kv["inp_AccountSize"] == "10000" and kv["inp_DailyLossLimit"] == "150"
         assert kv["inp_Stage"] == stage and kv["inp_DryRun"] == dry and kv["inp_MixRiskPct"] == "0.30"
         assert {k: v for k, v in kv.items() if k in v12 and k not in guard} == {k: v for k, v in v12.items() if k not in guard}
+        assert kv.get("inp_MixMLNews", "false") == ("true" if "v14" in name else "false")   # v1.4 = v1.2 + news tone only
     assert _kv("E8_Pro_10K_v12_challenge.set")["inp_ProfitTarget"] == "10850"   # 8.5%: closed profit lands above E8's 8%
     assert _kv("E8_Pro_10K_v12_funded.set")["inp_FloorAfterPayoutPct"] == "101"
 
@@ -118,6 +119,7 @@ def test_cloud_scripts_are_valid_and_installed():
     sh = (CLOUD / "setup_mt5_free_cloud.sh").read_text()
     assert "kalpa-telegram.timer" in sh and "chmod 600 /etc/kalpa/telegram.env" in sh
     assert 'PRESET="${PRESET:-E8_Pro_10K_v12_challenge.set}"' in sh                 # default is the log-only E8 preset
+    assert 'if [ "$SKIP_INSTALL" = "0" ]; then' in sh and "systemctl stop kalpa-watchdog.timer kalpa-mt5" in sh   # redeploy keeps the working wine
     tg = (CLOUD / "kalpa-telegram.sh").read_text()
     assert "curl -sS -m 20 -K -" in tg                                            # token is read from stdin, never argv
     kill = (CLOUD / "kalpa-kill.sh").read_text()

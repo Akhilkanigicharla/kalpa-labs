@@ -127,6 +127,36 @@ def test_end_to_end_into_audit_report(tmp_path, monkeypatch, capsys):
     assert "Demo Co" in report.read_text(encoding="utf-8")
 
 
+def _env(monkeypatch):
+    monkeypatch.setenv("LANGFUSE_HOST", "https://cloud.langfuse.com")
+    monkeypatch.setenv("LANGFUSE_PUBLIC_KEY", "pk-lf-test")
+    monkeypatch.setenv("LANGFUSE_SECRET_KEY", "sk-lf-test-secret")
+
+
+def test_truncated_pull_is_marked_partial_and_exits_3(tmp_path, monkeypatch):
+    _env(monkeypatch)
+    monkeypatch.setattr(lp, "fetch", lambda *a, **k: ([gen(1)], True))
+    out = tmp_path / "usage.csv"
+    assert lp.main(["--from", "2026-11-01", "--to", "2026-11-03", "--out", str(out)]) == 3
+    assert out.read_text(encoding="utf-8").startswith("# PARTIAL:")
+    rows, problems, _ = audit.load(out)
+    assert len(rows) == 1 and any("partial" in p.lower() for p in problems)
+
+
+def test_failed_write_keeps_the_old_csv(tmp_path, monkeypatch):
+    _env(monkeypatch)
+    monkeypatch.setattr(lp, "fetch", lambda *a, **k: ([gen(1)], False))
+    out = tmp_path / "usage.csv"
+    out.write_text("old\n", encoding="utf-8")
+
+    def boom(self, rows):
+        raise OSError("disk full")
+    monkeypatch.setattr(lp.csv.DictWriter, "writerows", boom)
+    with pytest.raises(OSError):
+        lp.main(["--from", "2026-11-01", "--to", "2026-11-03", "--out", str(out)])
+    assert out.read_text(encoding="utf-8") == "old\n"
+
+
 def test_main_fails_cleanly_without_keys(tmp_path, monkeypatch, capsys):
     for k in ("LANGFUSE_PUBLIC_KEY", "LANGFUSE_SECRET_KEY"):
         monkeypatch.delenv(k, raising=False)

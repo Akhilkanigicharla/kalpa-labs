@@ -1,29 +1,28 @@
-WORLD CHECK · 2026-12-10 · alerts only (the bot trades the tested trend rule)
+WORLD CHECK · 2026-12-12 · alerts only (the bot trades the tested trend rule)
 Risk flags on: 1/4 (Global trend)
-  [!] Global trend: S&P 500 7,258 vs 200-day avg 7,373
-  [ ] Fear: India VIX 14.4 vs 1-year top-20% line 17.5
-  [ ] Dollar squeeze: US 10Y -0.01 pts and USD/INR -2.7% in 3 months (alert at +0.50 and +2%)
-  [ ] Oil shock: Brent -18.2% in 3 months (alert at +30%)
+  [!] Global trend: S&P 500 7,066 vs 200-day avg 7,374
+  [ ] Fear: India VIX 14.9 vs 1-year top-20% line 17.5
+  [ ] Dollar squeeze: US 10Y -0.08 pts and USD/INR -3.7% in 3 months (alert at +0.50 and +2%)
+  [ ] Oil shock: Brent -21.4% in 3 months (alert at +30%)
 Markets (last, 1 day, 3 months):
-  Nifty 50       25,935.35   +0.05%    +8.64%
-  India VIX          14.43   -3.54%   +27.25%
-  S&P 500         7,258.07   +0.01%    -4.39%
-  Nasdaq-100     26,852.44   +0.60%    -7.73%
-  Nikkei 225     59,949.47   -0.10%    -6.64%
-  Hang Seng      22,552.78   +0.90%   -10.92%
-  US 10Y yield        4.94%   -1.34%    -0.14%
-  Dollar index      104.64   -0.09%    +5.60%
-  USD/INR            92.43   -0.12%    -2.74%
-  Brent oil          88.05   -2.98%   -18.19%
-  US VIX             20.73   -5.04%   +30.87%
-Coming up (14 days):
-  2026-12-10 US Fed (FOMC) decision, out after India close on Dec 9 US time; India reacts Dec 10
+  Nifty 50       25,921.80   +0.79%    +9.68%
+  India VIX          14.85   +2.27%   +32.24%
+  S&P 500         7,066.17   +0.28%    -7.27%
+  Nasdaq-100     26,312.85   +1.28%    -9.66%
+  Nikkei 225     57,564.61   -3.76%   -13.31%
+  Hang Seng      22,227.41   -0.88%   -10.39%
+  US 10Y yield        4.88%   -0.93%    -1.57%
+  Dollar index      105.49   -0.17%    +6.07%
+  USD/INR            92.42   -0.35%    -3.72%
+  Brent oil          83.04   -7.92%   -21.42%
+  US VIX             23.25  -11.36%   +35.17%
+Coming up (14 days): nothing on the calendar
 Latest Fed news:
+  - Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank
+  - Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system
   - Federal Reserve issues FOMC statement
-  - Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting
-  - Federal Reserve Board announces approval of application by First Bancorp
 Latest RBI news:
-  - Second Meeting of Payments Regulatory Board
-  - Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2019-20 Series VII due on December 10, 2026
-  - Directions under Section 35A read with Section 56 of the Banking Regulation Act, 1949 – The U.P Civil Secretariat Primary Co-operative Bank Ltd., Vidhan Bhawan, Lucknow, U.P – Extension of period
+  - Government Stock - Full Auction Results
+  - Government Stock - Auction Results: Cut-off
+  - Directions under Section 35A read with Section 56 of the Banking Regulation Act, 1949 – Loknete R.D. (Appa) Kshirsagar Sahakari Bank Ltd., Niphad, Tal. Niphad, Dist. Nashik – Extension of Period
 Not investment advice.

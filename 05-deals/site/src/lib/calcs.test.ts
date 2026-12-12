@@ -56,6 +56,12 @@ describe("the 10 calculators (PLAN.md top-10 list)", () => {
     expect(r.faqs[0]!.a.en).toContain("₹7.14 lakh"); expect(r.faqs[0]!.a.te).toContain("₹7.14 లక్షలు");
   });
 
+  it("empty or negative inputs never show ₹∞ or ₹NaN (EMI with no tenure, a minus sign typed)", () => {
+    const e = bySlug("emi");
+    for (const years of ["", 0, "-5"]) for (const row of e.compute({ ...defaults(e), years })) expect(row.value).not.toMatch(/NaN|Infinity|∞|-/);
+    expect(e.compute({ ...defaults(e), p: "-500000" })[0]!.value).toBe("₹0");
+  });
+
   it("kit links point at real kits and only claim 'this calculator' when the kit has it (PLAN: no kit for GST, gratuity)", () => {
     for (const [slug, l] of Object.entries(CALC_KIT)) {
       expect(CALCS.some((c) => c.slug === slug)).toBe(true);

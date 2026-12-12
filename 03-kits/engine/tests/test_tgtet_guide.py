@@ -387,3 +387,113 @@ def test_memory_notes_for_paper2_social_studies_pedagogy_lines():
     assert 2015 - 1951 == 64 and 1950 - 1949 == 1 and 21 - 18 == 3
     assert "Social Studies: Pedagogy' lines 1-10" in doc["review"]["source"]
     assert "10 Social Studies Pedagogy lines done 11 Dec 2026" in doc["review"]["open"]
+
+
+def test_memory_notes_for_paper2_cdp_lines_not_in_paper1():
+    """A418, 11 Dec 2026: the 6 Paper II 'Child Development and Pedagogy' lines that differ from Paper I get EN + TE notes
+    right after the Social Studies Pedagogy notes; numbers match in Telugu; no Hindi script in the Telugu text."""
+    doc = json.loads((ROOT / "exam-kits/memory/tg-tet.json").read_text(encoding="utf-8"))
+    p1 = set(KIT["papers"][0]["sections"][0]["topics"])
+    cdp2 = KIT["papers"][1]["sections"][0]
+    assert cdp2["name"] == "Child Development and Pedagogy"
+    new = [t for t in cdp2["topics"] if t not in p1]
+    assert len(new) == 6 and len(doc["notes"]) >= 224
+    assert [n["topic"] for n in doc["notes"][218:224]] == new
+    have = {n["topic"] for n in doc["notes"]}
+    assert all(t in have for t in cdp2["topics"])
+    for n in doc["notes"][218:224]:
+        assert 120 <= len(n["en"]) <= 400 and 60 <= len(n["te"]) <= 400 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in doc["notes"][218:224])
+    for fact in ("Cephalocaudal", "Proximodistal", "Leipzig lab, 1879", "Likert, 1932", "Animal Intelligence, 1898",
+                 "Kilpatrick, 1918", "6 steps", "Lewin, Lippitt, White, 1939", "Section 17", "POCSO 2012", "1098",
+                 "UNCRC 1989", "Yash Pal", "5 principles", "in force 1 April 2010", "25% seats", "30:1", "35:1"):
+        assert fact in text, fact
+    assert "Paper II 'Child Development and Pedagogy' lines not in Paper I" in doc["review"]["source"]
+    assert "6 Paper II CDP lines not in Paper I done 11 Dec 2026" in doc["review"]["open"]
+
+
+def test_memory_notes_for_paper2_telugu_lines_not_in_paper1():
+    """A418, 11 Dec 2026: the 7 Paper II 'Language I (Telugu)' pedagogy lines that differ from Paper I get EN + TE notes
+    right after the 6 CDP notes, pitched at Classes VI-VIII; numbers match in Telugu; no Hindi script, no UNVERIFIED."""
+    doc = json.loads((ROOT / "exam-kits/memory/tg-tet.json").read_text(encoding="utf-8"))
+    p1 = {t for s in KIT["papers"][0]["sections"] for t in s["topics"]}
+    tel2 = KIT["papers"][1]["sections"][1]
+    assert tel2["name"] == "Language I (Telugu)"
+    new = [t for t in tel2["topics"] if t not in p1]
+    assert len(new) == 7 and len(doc["notes"]) >= 231
+    assert [n["topic"] for n in doc["notes"][224:231]] == new
+    have = {n["topic"] for n in doc["notes"]}
+    assert all(t in have for t in tel2["topics"])
+    for n in doc["notes"][224:231]:
+        assert 120 <= len(n["en"]) <= 400 and 60 <= len(n["te"]) <= 400 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in doc["notes"][224:231])
+    for fact in ("Act 10 of 2018", "classical language in 2008", "Article 350A", "agglutinative", "Bullock Report 1975",
+                 "Halliday", "Bloom", "Herbart", "Dwight Allen", "36 minutes", "Dale", "DIKSHA", "FA1-FA4", "SA1, SA2",
+                 "Section 29(2)(h)", "RTE (Amendment) Act 2019"):
+        assert fact in text, fact
+    assert 6 + 6 + 12 + 6 + 6 == 36   # Indian micro-teaching cycle: teach, feedback, re-plan, re-teach, re-feedback
+    assert "Paper II 'Language I (Telugu)' lines not in Paper I" in doc["review"]["source"]
+    assert "7 Paper II Telugu lines not in Paper I done 11 Dec 2026" in doc["review"]["open"]
+
+
+def test_memory_notes_for_paper2_english_content_lines_not_in_paper1():
+    """A418, 11 Dec 2026: the 13 Paper II 'Language II (English): Content' lines not in Paper I get EN + TE notes
+    right after the 7 Telugu notes; every English example survives in the Telugu note; no Hindi script, no UNVERIFIED."""
+    doc = json.loads((ROOT / "exam-kits/memory/tg-tet.json").read_text(encoding="utf-8"))
+    p1 = {t for s in KIT["papers"][0]["sections"] for t in s["topics"]}
+    eng2 = KIT["papers"][1]["sections"][2]
+    assert eng2["name"] == "Language II (English): Content"
+    new = [t for t in eng2["topics"] if t not in p1]
+    assert len(new) == 13 and len(doc["notes"]) >= 244
+    assert [n["topic"] for n in doc["notes"][231:244]] == new
+    have = {n["topic"] for n in doc["notes"]}
+    assert all(t in have for t in eng2["topics"])
+    for n in doc["notes"][231:244]:
+        assert 120 <= len(n["en"]) <= 400 and 60 <= len(n["te"]) <= 420 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+        quotes = re.findall(r"'([A-Z][^']{5,})'", n["en"])
+        assert all(q in n["te"] for q in quotes), (n["topic"][:50], [q for q in quotes if q not in n["te"]])
+    text = " ".join(n["en"] for n in doc["notes"][231:244])
+    for fact in ("past participle", "an hour", "a university", "No other boy is as tall as Ravi", "FANBOYS",
+                 "Yours faithfully", "one third", "i before e except after c", "Seeing the tiger, he ran",
+                 "ought to", "is -> was", "put up with"):
+        assert fact in text, fact
+    assert len("for and nor but or yet so".split()) == 7    # FANBOYS
+    assert "Paper II 'Language II (English): Content' lines not in Paper I" in doc["review"]["source"]
+    assert "13 Paper II English Content lines not in Paper I done 11 Dec 2026" in doc["review"]["open"]
+
+
+def test_memory_notes_for_paper2_english_pedagogy_lines_not_in_paper1():
+    """A418, 11 Dec 2026: the 8 Paper II 'Language II (English): Pedagogy' lines not in Paper I get EN + TE notes
+    right after the 13 English Content notes; numbers match in Telugu; no Hindi script, no UNVERIFIED;
+    after them every Paper II line has a note."""
+    doc = json.loads((ROOT / "exam-kits/memory/tg-tet.json").read_text(encoding="utf-8"))
+    p1 = {t for s in KIT["papers"][0]["sections"] for t in s["topics"]}
+    ped = KIT["papers"][1]["sections"][3]
+    assert ped["name"] == "Language II (English): Pedagogy"
+    new = [t for t in ped["topics"] if t not in p1]
+    assert len(new) == 8 and len(doc["notes"]) >= 252
+    assert [n["topic"] for n in doc["notes"][244:252]] == new
+    have = {n["topic"] for n in doc["notes"]}
+    assert all(t in have for s in KIT["papers"][1]["sections"] for t in s["topics"])
+    for n in doc["notes"][244:252]:
+        assert 120 <= len(n["en"]) <= 400 and 60 <= len(n["te"]) <= 420 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in doc["notes"][244:252])
+    for fact in ("Macaulay's Minute 1835", "Official Languages Act 1963", "44 sounds", "/kæt/", "LSRW",
+                 "Edward Anthony (1963)", "Hymes 1972", "substitution table", "General Service List (1953)",
+                 "Cone of Experience (1946)", "NCF-SE 2023", "Section 29(2)(h)", "FA1-FA4"):
+        assert fact in text, fact
+    assert 24 + 20 == 44 and 12 + 8 == 20    # RP: consonants + vowels; pure vowels + diphthongs
+    assert "Paper II 'Language II (English): Pedagogy' lines not in Paper I" in doc["review"]["source"]
+    assert "8 Paper II English Pedagogy lines not in Paper I done 11 Dec 2026" in doc["review"]["open"]

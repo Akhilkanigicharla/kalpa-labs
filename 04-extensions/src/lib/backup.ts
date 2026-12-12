@@ -73,11 +73,12 @@ const when = (s: Session) => s.updatedAt ?? s.createdAt;
 
 /** What to write when restoring one backup session next to what is already stored (A357: a restore never eats an edit).
  *  Same id and same tabs: nothing. Backup strictly newer: it replaces the stored copy. Otherwise both are kept:
- *  the backup copy gets a new id and a "(from backup 12 Nov)" name. */
-export function restorePlan(stored: Session | undefined, b: Session, newId: () => string): Session[] {
+ *  the backup copy gets a "(from backup 12 Nov)" name and an id made from the backup's own id and version, so
+ *  restoring the same file again finds that copy instead of adding another. */
+export function restorePlan(stored: Session | undefined, b: Session): Session[] {
   if (!stored) return [b];
   if (sameTabs(stored, b)) return [];
   if (when(b) > when(stored)) return [b];
   const day = new Date(when(b)).toLocaleDateString("en-GB", { day: "numeric", month: "short" });   // the person's own time zone (was fixed to India time)
-  return [{ ...b, id: newId(), name: `${b.name} (from backup ${day})`.slice(0, CAPS.name) }];
+  return [{ ...b, id: `${b.id}-bk${when(b).toString(36)}`, name: `${b.name} (from backup ${day})`.slice(0, CAPS.name) }];
 }

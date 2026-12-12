@@ -10,11 +10,13 @@
   "read": [
    "07-trading/PLAN.md"
   ],
-  "status": "review",
+  "status": "done",
   "created": "2026-11-04T08:30:00Z",
   "updated": "2026-11-04T16:24:58Z",
   "last_error": "no model answered",
-  "output": "00-hq/knowledge/K021.md"
+  "output": "00-hq/knowledge/K021.md",
+  "reviewed": "2026-12-11T16:29:57Z",
+  "review_note": "Journal template and weekly checklist are correct, paper only, no tips. Usable as is."
  },
  {
   "id": "K031",
@@ -27,10 +29,12 @@
   "read": [
    "07-trading/PLAN.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-11-06T13:20:00Z",
   "updated": "2026-11-06T12:32:05Z",
-  "output": "00-hq/knowledge/K031.md"
+  "output": "00-hq/knowledge/K031.md",
+  "reviewed": "2026-12-11T16:29:57Z",
+  "review_note": "Position-size formula is wrong (size = capital x risk percent / stop distance) and the Telugu lines are the English sentence repeated. Check every formula and write real Telugu."
  },
  {
   "id": "K043",
@@ -45,10 +49,12 @@
    "07-trading/PLAN.md"
   ],
   "context_chars": 38000,
-  "status": "review",
+  "status": "rejected",
   "created": "2026-11-06T19:05:00Z",
   "updated": "2026-11-06T19:00:21Z",
-  "output": "00-hq/knowledge/K043.md"
+  "output": "00-hq/knowledge/K043.md",
+  "reviewed": "2026-12-11T16:29:57Z",
+  "review_note": "Stale review of an older PLAN.md, and it asks to unpin package versions, which breaks the house rule to pin them. A goldfish review must not argue against CLAUDE.md rules."
  },
  {
   "id": "K135",
@@ -141,10 +147,12 @@
   "context_chars": 20000,
   "min_items": 5,
   "tries": 0,
-  "status": "review",
+  "status": "rejected",
   "created": "2026-11-28T00:00:00Z",
   "updated": "2026-12-05T08:50:58Z",
-  "output": "00-hq/knowledge/K192.md"
+  "output": "00-hq/knowledge/K192.md",
+  "reviewed": "2026-12-11T16:29:57Z",
+  "review_note": "English is correct but the Telugu has a non-word for 'up' in line 1 and says 'like yesterday' for the random walk. Telugu must be read back by a second model before PASS."
  },
  {
   "id": "K193",
@@ -186,7 +194,7 @@
  {
   "priority": "P2",
   "context_chars": 8000,
-  "status": "review",
+  "status": "done",
   "created": "2026-11-28T05:30:00Z",
   "world": "b7",
   "id": "K198",
@@ -199,7 +207,9 @@
   "output": "00-hq/knowledge/K198.md",
   "min_items": 2,
   "updated": "2026-12-05T08:59:43Z",
-  "tries": 1
+  "tries": 1,
+  "reviewed": "2026-12-11T16:29:57Z",
+  "review_note": "Clear explainer; 25.9, 30.2 and about 9.5 percent match the A289/A290 roadmap lines. Other figures not rechecked."
  },
  {
   "priority": "P2",

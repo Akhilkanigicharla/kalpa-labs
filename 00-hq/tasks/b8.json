@@ -131,5 +131,22 @@
   "playbook": "sales-offer-lead-gen-strategist",
   "updated": "2026-12-10T20:38:19Z",
   "output": "00-hq/knowledge/R-b8-outreach-20261211.md"
+ },
+ {
+  "id": "R-b8-idea-20261212",
+  "world": "b8",
+  "priority": "P2",
+  "owner": "Scout",
+  "title": "Micro-apps: score 3 one-problem app ideas from our notes",
+  "details": "Pick 3 ideas from the repo notes and score each 1-5 on: clear problem, buyer in India, 1-week build, free to run. Table only; Akhil picks.",
+  "read": [
+   "08-microapps/README.md"
+  ],
+  "status": "review",
+  "created": "2026-12-12T00:00:00Z",
+  "recurring": "idea",
+  "playbook": "product-trend-researcher",
+  "updated": "2026-12-11T18:41:39Z",
+  "output": "00-hq/knowledge/R-b8-idea-20261212.md"
  }
 ]

@@ -13,7 +13,7 @@ export interface Kit {
 
 const SHEET_FAQ = [
   { q: "What do I get?", a: "A Google Sheet that copies into your own Google Drive with one tap, plus a short PDF guide. It works in the Google Sheets app on any phone. No account with us, no app to install." },
-  { q: "How do I receive it?", a: "Right after payment, the success page and your email receipt carry the copy link. Tap it, then “Make a copy”." },
+  { q: "How do I receive it?", a: "The success page shows the copy link right after payment. Tap it, then tap Make a copy." },
   { q: "Can I get a refund?", a: "Yes: if the link doesn't work or the kit isn't as described, email us within 7 days of buying for a full refund. See the refund policy." },
 ];
 
@@ -40,7 +40,7 @@ export const KITS: Kit[] = [
     tiers: [
       { id: "lite", name: "Lite", price: 0, gets: ["Countdown to Prelims", "Syllabus checklist (view-only)"] },
       { id: "kit", name: "Kit", price: 199, gets: ["Your own editable copy", "Daily log with a streak counter", "Spaced revision on days 1, 3, 7 and 21", "Weekly plan", "PDF guide + free updates"], earlyBird: { price: 99, buyers: 30, active: false } },
-      { id: "pro", name: "Kit Pro", price: 299, gets: ["Everything in Kit", "Subjects weighted by GATE 2023–25 marks (published analysis, cited in the kit)", "Mock analyser: careless vs concept errors", "Telugu and Hindi instructions tab"] },
+      { id: "pro", name: "Kit Pro", price: 299, gets: ["Everything in Kit", "Mock analyser: careless vs concept errors", "Telugu and Hindi instructions tab"] },
     ],
     faqs: [...SHEET_FAQ, { q: "Is this an official UPSC product?", a: "No. It's an independent planning sheet by Kalpa Labs. Always check upsc.gov.in for notices." }],
   },
@@ -112,6 +112,6 @@ export const LEGAL: Record<string, { title: string; body: string[] }> = {
     "Refunds go back to the original payment method, usually within 5–7 working days after we approve them." ] },
   delivery: { title: "Delivery policy", body: [
     "Kits are digital: nothing is shipped.",
-    "The copy link appears on the payment success page and in your email receipt within a few minutes of payment.",
+    "The payment success page shows the copy link within a minute of payment. Bookmark that page.",
     `If it hasn't arrived within 2 hours, email ${CONTACT.email} with your payment ID and we'll send it by hand.` ] },
 };

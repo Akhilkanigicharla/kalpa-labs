@@ -46,7 +46,7 @@ exports.handler = async (event) => {
   if (out.events.some((e) => e.type === "booking")) {
     const t = await L.turnstileOk(input.turnstile, ip, exports.siteverify); // tests inject a fake verifier
     if (!t.ok && t.setup === false) return L.json(200, { replies: [{ text: "Online booking is paused for a moment. Please message us on WhatsApp to book." }] });
-    if (!t.ok) return L.json(200, { replies: [{ text: "One quick check so we know you're not a robot: tap the box below. Your slot is not booked yet." }], check: { sitekey: t.sitekey } });
+    if (!t.ok) return L.json(200, { replies: [{ text: "Your slot is not booked yet. Tap the box below to show you're not a robot." }], check: { sitekey: t.sitekey } });
   }
   // One open booking per website visitor: a second booking moves the first one instead of taking another slot.
   if (out.events.some((e) => e.type === "booking" && !e.replaces)) {

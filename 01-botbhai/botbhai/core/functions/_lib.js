@@ -79,6 +79,11 @@ async function firstTime(key) {
   const rows = await db("processed?on_conflict=wamid", { method: "POST", prefer: "resolution=ignore-duplicates,return=representation", body: { wamid: key } });
   return Array.isArray(rows) && rows.length === 1;
 }
+// Undo firstTime when the work failed before anything was sent, so the platform's retry is handled. Never throws.
+async function forgetProcessed(key) {
+  try { await db(`processed?wamid=eq.${enc(key)}`, { method: "DELETE", prefer: "return=minimal" }); }
+  catch (e) { console.error("forgetProcessed", e.message.slice(0, 80)); }
+}
 
 // ---------- calendar (shared by WhatsApp, website chat and the voice agent)
 async function busySlots(clientId) {
@@ -116,7 +121,9 @@ async function forgetMinor(client, contact) {
 async function saveLead(client, contact, lead, prev) {
   const { niche, business, contact: _c, source, name, score, status, marketing_opt_in, ...details } = lead;
   const keep = (prev && prev.details) || {};
-  const merged = Object.assign({}, keep, details, { reminders: keep.reminders || details.reminders || {} });
+  // a new date or time is a new appointment: the old "already sent" flags must not block its reminders
+  const moved = details.date_iso && details.slot && (details.date_iso !== keep.date_iso || details.slot !== keep.slot);
+  const merged = Object.assign({}, keep, details, { reminders: (moved ? null : keep.reminders) || details.reminders || {} });
   return db("leads?on_conflict=client_id,contact", { method: "POST", prefer: "resolution=merge-duplicates,return=minimal", body: {
     client_id: client.id, contact, name, score, status, details: merged, source: (prev && prev.source) || source,
     marketing_opt_in: !!marketing_opt_in || !!(prev && prev.marketing_opt_in && status !== "opted_out"), updated_at: new Date().toISOString() } });
@@ -201,5 +208,14 @@ function metaSignatureOk(event) {
 
 // A131: the database keeps only the SHA-256 of a dashboard key (a trigger hashes it and blanks the plain key).
 const keyHash = (t) => require("crypto").createHash("sha256").update(String(t), "utf8").digest("hex");
-module.exports = { keyHash, opsAlert, logError, metaSignatureOk, db, dbAll, json, enc, rateHit, turnstileOk, clientToken, istTodayIso, firstTime, inboxStatus, busySlots, bookSlot, setBookingStatus, applyCalendarEvents, saveLead, forgetMinor,
+// Meta's one-time webhook handshake (GET). Hacker checklist 12 Dec 2026: the old check passed when WA_VERIFY_TOKEN was unset
+// (undefined === undefined) and echoed any hub.challenge as an untyped body. Now: the token must be set and match (constant time),
+// only a plain challenge is echoed, always as text/plain. Same rules as 02-jobcard/bot/functions/jobcard.js.
+function metaHandshake(q = {}, want = process.env.WA_VERIFY_TOKEN) {
+  const text = { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
+  const got = String(q["hub.verify_token"] || ""), challenge = String(q["hub.challenge"] || ""), h = (x) => require("crypto").createHash("sha256").update(x).digest();
+  const ok = q["hub.mode"] === "subscribe" && !!want && !!got && require("crypto").timingSafeEqual(h(got), h(String(want))) && /^[A-Za-z0-9_-]{1,128}$/.test(challenge);
+  return ok ? { statusCode: 200, headers: text, body: challenge } : { statusCode: 403, headers: text, body: "forbidden" };
+}
+module.exports = { keyHash, metaHandshake, opsAlert, logError, metaSignatureOk, db, dbAll, json, enc, rateHit, turnstileOk, clientToken, istTodayIso, firstTime, forgetProcessed, inboxStatus, busySlots, bookSlot, setBookingStatus, applyCalendarEvents, saveLead, forgetMinor,
   graph, sendTemplate, sendText, sendImage, sendReply, cardUrl, alertOwner, templatesFor, tplParam, GRAPH };

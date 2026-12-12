@@ -170,7 +170,7 @@ def kit_page(d, base):
 <h2>What you get</h2><ul class="ticks">
 <li><b>Study planner:</b> a daily plan of {d['plan']['topics_per_day']} topics, with revisions on days {', '.join(map(str, d['plan']['revision_days']))}, in your phone calendar.{t('plan')}</li>
 <li><b>Tracker:</b> a Google Sheet copy plus a phone page; tick topics and see % done per subject.{t('track')}</li>
-<li><b>Exam-date alerts:</b> alerts 7 days and 1 day before every official date ({f'{conf} confirmed today; ' if conf else 'no official date is out yet; '}we add each one the day {_h(d['body'])} announces it).{t('alert')}</li>
+<li><b>Exam-date alerts:</b> a Telegram reminder 7, 3 and 1 days before each official date ({f'{conf} confirmed today' if conf else 'no official date is out yet'}). We add a date after {_h(d['body'])} publishes it.{t('alert')}</li>
 </ul>
 <h2 id="buy">Price</h2><div class="grid">
 <div class="card"><h3>This kit</h3><p class="price">{rupees(p['kit'])}</p><p class="note">One payment, no expiry. No subscription.</p>{pay('kit', f"Buy the {d['short']} kit")}</div>
@@ -206,7 +206,7 @@ def home_page(ds, base):
 <p>Planner, tracker and exam-date alerts for Telangana and central government exams, Telugu first.</p>
 <p class="once">One payment, no expiry</p><span class="te" lang="te">{TE['once']}</span></div></header><div class="vine" aria-hidden="true"></div>
 <main class="wrap">
-<p>Mock-test apps sell tests by the month. We sell the plan: what to study each day, what to revise, and a nudge when the official date is out. Pair it with any free mock test.</p>
+<p>Mock-test apps sell tests by the month. We sell the plan: what to study each day, what to revise, and a reminder when the official date is out. Pair it with any free mock test.</p>
 <h2>Kits</h2><div class="grid">{cards}</div>
 <h2 id="buy">Prices</h2><div class="grid">
 <div class="card"><h3>One kit</h3><p class="price">{rupees(p['kit'])}</p><p class="note">One payment, no expiry.</p></div>

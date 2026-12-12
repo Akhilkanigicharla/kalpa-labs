@@ -409,5 +409,23 @@
   "updated": "2026-12-10T18:52:35Z",
   "tries": 1,
   "output": "00-hq/knowledge/R-b6-insight-20261211.md"
+ },
+ {
+  "id": "R-b6-security-20261212",
+  "world": "b6",
+  "priority": "P1",
+  "owner": "Guard",
+  "title": "Weekly security + engineering review of 06-finops (from its eng-check)",
+  "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
+  "read": [
+   "06-finops/design/eng-check.md",
+   "06-finops/README.md"
+  ],
+  "status": "review",
+  "created": "2026-12-12T00:00:00Z",
+  "recurring": "security",
+  "playbook": "testing-reality-checker",
+  "updated": "2026-12-11T18:41:13Z",
+  "output": "00-hq/knowledge/R-b6-security-20261212.md"
  }
 ]

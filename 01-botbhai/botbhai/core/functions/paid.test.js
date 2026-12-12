@@ -105,5 +105,15 @@ let k = 0; const ok = (name) => { k++; console.log("  ✓ " + name); };
 
   assert.strictEqual(_test.priceFor({ catalog }, "haircut (MEN)"), 25000); assert.strictEqual(_test.priceFor({ catalog }, "Bridal makeup"), null);
   ok("menu price lookup ignores case; 'from ₹…' is never guessed");
+  // the receipt went out but the inbox log failed: still "sent", so the owner doesn't send it twice
+  store.bookings.push({ id: "b8", client_id: "c1", contact: "919800000002", name: "Sita", service: "Haircut (men)", date_iso: "2026-12-09", slot: "11:00 AM", status: "confirmed" });
+  const real = global.fetch; let failed = 0;
+  global.fetch = async (url, opts = {}) => {
+    if (!failed && opts.method === "POST" && /\/rest\/v1\/messages$/.test(url)) { failed++; return { ok: false, status: 503, text: async () => "{}" }; }
+    return real(url, opts);
+  };
+  try { r = await call("POST", { action: "paid", booking_id: "b8", method: "cash" }); } finally { global.fetch = real; }
+  assert.strictEqual(failed, 1); assert.strictEqual(r.statusCode, 200); assert.strictEqual(r.data.sent, true); assert.ok(!r.data.reason, r.body);
+  ok("receipt sent but the inbox log failed → still reported as sent");
   console.log(`paid.test.js: ${k} checks passed`);
 })().catch((e) => { console.error(e); process.exit(1); });

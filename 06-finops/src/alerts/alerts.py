@@ -12,13 +12,16 @@ Delivery: Slack incoming webhook from env LP_SLACK_WEBHOOK (a secret the
 customer sets); without it the message is printed (dry run). Email is not
 wired: no free email tier has been verified for this yet.
 
-CLI: python -m alerts.alerts usage_daily.csv [--today YYYY-MM-DD] [--budget RUPEES]
+CLI: python -m alerts.alerts usage_daily.csv [--today YYYY-MM-DD] [--budget RUPEES] [--state FILE]
 Exit code 1 when any alert fired, so a GitHub Action / cron can flag it.
+A re-run on the same day with the same alerts does not post again (hash kept in
+--state, default <csv>.alert-state).
 """
 from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import os
 import statistics
@@ -128,13 +131,21 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("csv", type=Path)
     ap.add_argument("--today", type=date.fromisoformat, default=None)
     ap.add_argument("--budget", type=float, default=None, help="daily budget in rupees")
+    ap.add_argument("--state", type=Path, default=None, help="file that remembers the last post")
     a = ap.parse_args(argv)
     rows = load_csv(a.csv)
     today = a.today or max(date.fromisoformat(r["day"][:10]) for r in rows)
     budget = None if a.budget is None else round(a.budget * 100)
     found = check(rows, today, budget)
     if found:
-        send(format_message(found, today))
+        text = format_message(found, today)
+        state = a.state or a.csv.with_name(a.csv.name + ".alert-state")
+        digest = hashlib.sha256(f"{today.isoformat()}\n{text}".encode()).hexdigest()
+        if state.exists() and state.read_text(encoding="utf-8").strip() == digest:
+            print(f"same alerts already sent for {today.isoformat()}; not posting again")
+        else:
+            send(text)
+            state.write_text(digest + "\n", encoding="utf-8")
         return 1
     print(format_message(found, today))
     return 0

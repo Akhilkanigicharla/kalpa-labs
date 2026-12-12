@@ -24,6 +24,14 @@ export const BUSY_TEXT = { // in the visitor's own language and script (rule 10)
   "te-latn": "Sorry, maa assistant ippudu busy ga undi. Oka nimisham tarvata malli try cheyyandi, leda chat kinda unna form vaadandi.",
   "hi-latn": "Sorry, hamara assistant abhi busy hai. Ek minute baad phir try karein, ya chat ke neeche wala form bharein.",
 };
+// reply() result when the callback was saved but no model answered after it: a 503 would make the page retry and save it again
+export const SAVED_TEXT = { // K188 asks a free model to proof-read
+  en: "Thank you, your callback request is saved. Akhil will call or WhatsApp you, usually within 1 working day.",
+  te: "ధన్యవాదాలు, మీ కాల్‌బ్యాక్ అభ్యర్థన సేవ్ అయింది. అఖిల్ మీకు కాల్ లేదా WhatsApp చేస్తారు, సాధారణంగా 1 పని దినంలో.",
+  hi: "धन्यवाद, आपका कॉलबैक अनुरोध सेव हो गया है। अखिल आपको कॉल या WhatsApp करेंगे, आमतौर पर 1 कामकाजी दिन में।",
+  "te-latn": "Thanks, mee callback request save ayindi. Akhil meeku call leda WhatsApp chestaru, saadharanam ga 1 working day lo.",
+  "hi-latn": "Thanks, aapka callback request save ho gaya hai. Akhil aapko call ya WhatsApp karenge, aam taur par 1 working day mein.",
+};
 
 export const SYSTEM = `You are "Kalpa Bhai", the website assistant of Kalpa Labs, a Hyderabad company (founder: Akhil Kanigicharla, Udyam-registered MSME). You are an AI; say so if asked.
 
@@ -138,20 +146,21 @@ export async function reply({ chatInput, history }, { fetchImpl = fetch, env = p
   const lang = detectLang(chatInput);
   if ([...hist.filter((h) => h.role === "user").map((h) => h.content), String(chatInput)].some((m) => Minor.isMinor(m))) return Minor.reply(lang);
   const messages = [{ role: "system", content: SYSTEM }, ...hist, { role: "system", content: HINT[lang] }, { role: "user", content: String(chatInput).slice(0, MAX_IN) }];
-  let until = Date.now() + deadlineMs;
+  let until = Date.now() + deadlineMs, saved = false;
   for (let step = 0; step < 3; step++) {
     const msg = await complete(messages, fetchImpl, env, until);
-    if (!msg) return Date.now() >= until ? BUSY : null;
-    if (!msg.tool_calls?.length) return clean(msg.content) || null;
+    if (!msg) return saved ? SAVED_TEXT[lang] : (Date.now() >= until ? BUSY : null);
+    if (!msg.tool_calls?.length) return clean(msg.content) || (saved ? SAVED_TEXT[lang] : null);
     messages.push({ role: "assistant", content: msg.content || "", tool_calls: msg.tool_calls });
     for (const tc of msg.tool_calls) {
       let args = {}; try { args = JSON.parse(tc.function?.arguments || "{}"); } catch {}
-      const result = tc.function?.name === "save_callback" ? await saveLead(args, fetchImpl) : "Unknown tool.";
+      // a second save_callback in the same request is answered SAVED without posting again (one callback per request)
+      const result = tc.function?.name !== "save_callback" ? "Unknown tool." : saved ? "SAVED" : await saveLead(args, fetchImpl);
       messages.push({ role: "tool", tool_call_id: tc.id, content: result });
-      if (result === "SAVED") until = Date.now() + deadlineMs;
+      if (result === "SAVED") { saved = true; until = Date.now() + deadlineMs; }
     }
   }
-  return null;
+  return saved ? SAVED_TEXT[lang] : null;
 }
 
 function limited(key, now = Date.now(), mem = hits) {

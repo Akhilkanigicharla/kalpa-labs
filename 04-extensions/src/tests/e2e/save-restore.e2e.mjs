@@ -115,6 +115,16 @@ try {
   await popup.keyboard.type("page /b"); await popup.waitForTimeout(500);
   const hitN = await popup.locator("#hits [role=option]").count();
   check(hitN >= 1 && (await popup.locator("#hits").textContent()).includes("/b"), `popup search finds ${hitN} saved tab(s)`);
+  // v2.1 quick switch: a page that is open right now comes first ("Open now") and Enter brings it to the front
+  const openN = await popup.locator("#hits [role=option]", { hasText: "Open now" }).count();
+  if (openN) {
+    check((await popup.locator("#hits [role=option]").first().textContent()).includes("Open now"), `open tabs come first in search (${openN} open, ${hitN - openN} saved)`);
+    await popup.keyboard.press("Enter"); await popup.waitForTimeout(400);
+    const act = await popup.evaluate(async () => (await chrome.tabs.query({ active: true })).map((t) => t.url ?? "").join(" "));
+    check(/\/b\b/.test(act), `Enter on an open tab switches to it instead of opening a copy: ${act}`);
+    await popup.bringToFront(); await popup.locator("#find").focus();
+    for (let i = 0; i < openN; i++) await popup.keyboard.press("ArrowDown");   // move to the first saved-tab hit
+  }
   const newTab = ctx.waitForEvent("page");
   await popup.keyboard.press("Enter");
   const opened = await newTab; await opened.waitForLoadState().catch(() => {});
@@ -226,8 +236,14 @@ try {
   await sw.evaluate(() => chrome.storage.local.set({ trialEnds: Date.now() - 1000 }));
   const locked = await popup.evaluate(() => chrome.runtime.sendMessage({ type: "cleanup-preview" }));
   check(!locked.ok && locked.error === "pro", "cleanup is Pro-only for free users after the trial");
+  // hacker checklist (12 Dec 2026): the old hand-set "plan: pro" flag and a made-up key no longer unlock Pro
+  await sw.evaluate(() => chrome.storage.local.set({ plan: "pro", licence: "TLB1.eyJ2IjoxfQ.AAAA" }));
+  const hacked = await popup.evaluate(() => chrome.runtime.sendMessage({ type: "cleanup-preview" }));
+  check(!hacked.ok && hacked.error === "pro", "a hand-set plan flag or fake licence does not unlock Pro");
+  const fake = await popup.evaluate(() => chrome.runtime.sendMessage({ type: "licence-set", text: "TLB1.eyJ2IjoxfQ.AAAA" }));
+  check(!fake.ok, `a made-up licence key is refused (${fake.error})`);
+  await sw.evaluate(() => chrome.storage.local.remove(["plan", "licence"]));
   await sw.evaluate((t) => chrome.storage.local.set({ trialEnds: t }), trialEnds);
-  await sw.evaluate(() => chrome.storage.local.set({ plan: "pro" }));
   // A234 Google Drive backup card: visible for Pro; until the OAuth client id is in the build it says so and can't be pressed
   const opt = await ctx.newPage(); await opt.goto(`chrome-extension://${id}/options.html`); await opt.waitForTimeout(500);
   const dstate = await opt.locator("#drive-state").textContent();

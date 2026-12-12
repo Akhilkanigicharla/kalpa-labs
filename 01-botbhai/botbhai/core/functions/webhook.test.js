@@ -15,7 +15,19 @@ const inbound = (msg, from = "919812345678") => {
 
 (async () => {
   const v = await handler({ httpMethod: "GET", queryStringParameters: { "hub.mode": "subscribe", "hub.verify_token": "verify", "hub.challenge": "42" } });
-  assert.strictEqual(v.body, "42"); console.log("  ✓ webhook verification");
+  assert.strictEqual(v.body, "42"); assert.match(v.headers["Content-Type"], /^text\/plain/); console.log("  ✓ webhook verification");
+  { // hacker checklist 12 Dec 2026: no token set, missing token, or a script as the challenge → 403, nothing echoed
+    const { metaHandshake } = require("./_lib.js"); const evil = "<script>alert(1)</script>";
+    assert.strictEqual(metaHandshake({ "hub.mode": "subscribe", "hub.challenge": "42" }, undefined).statusCode, 403);
+    assert.strictEqual(metaHandshake({ "hub.mode": "subscribe", "hub.challenge": "42" }, "").statusCode, 403);
+    assert.strictEqual((await handler({ httpMethod: "GET", queryStringParameters: { "hub.mode": "subscribe", "hub.challenge": "42" } })).statusCode, 403);
+    const x = await handler({ httpMethod: "GET", queryStringParameters: { "hub.mode": "subscribe", "hub.verify_token": "verify", "hub.challenge": evil } });
+    assert.strictEqual(x.statusCode, 403); assert.ok(!x.body.includes("<")); console.log("  ✓ handshake refuses unset token and HTML challenge");
+    for (const f of ["./comments.js", "./metaleads.js"]) {
+      const r = await require(f).handler({ httpMethod: "GET", queryStringParameters: { "hub.mode": "subscribe", "hub.challenge": evil } });
+      assert.strictEqual(r.statusCode, 403, f);
+    }
+  }
   const bad = await handler({ httpMethod: "POST", headers: { "x-hub-signature-256": "sha256=00" }, body: "{}" });
   assert.strictEqual(bad.statusCode, 401); console.log("  ✓ rejects forged signature");
 
@@ -134,6 +146,12 @@ const inbound = (msg, from = "919812345678") => {
   assert.strictEqual(stopped.statusCode, 409); assert.strictEqual(stopped.data.error, "opted_out"); console.log("  ✓ reply refused to an opted-out customer");
   store.sessions.push({ client_id: "c1", contact: "web:visitor123", state: { step: -1 }, status: "bot" });
   assert.strictEqual((await api("POST", { action: "reply", contact: "web:visitor123", text: "hi" })).statusCode, 400); console.log("  ✓ reply refused to a website visitor");
+  store.sessions.push({ client_id: "c1", contact: "tg:777", state: { step: -1, humanUntil: new Date(Date.now() + 3.6e6).toISOString() }, status: "human", last_inbound_at: new Date().toISOString() });
+  const tgOpen = await api("GET", null, { contact: "tg:777" });
+  assert.strictEqual(tgOpen.statusCode, 200, tgOpen.body); assert.strictEqual(tgOpen.data.conversation.channel, "telegram");
+  assert.strictEqual((await api("POST", { action: "resume", contact: "tg:777" })).statusCode, 200); assert.strictEqual(sess("tg:777").status, "bot");
+  const tgReply = await api("POST", { action: "reply", contact: "tg:777", text: "hi" });
+  assert.strictEqual(tgReply.statusCode, 400); assert.strictEqual(tgReply.data.error, "not_whatsapp"); console.log("  ✓ Telegram chat (tg:777) opens and resumes in the inbox; WhatsApp reply refused");
   assert.strictEqual((await api("POST", { action: "reply", contact: "919811111111", text: "hi" })).statusCode, 404); console.log("  ✓ unknown contact → 404");
   assert.strictEqual((await api("POST", { action: "explode", contact: C })).statusCode, 400); console.log("  ✓ unknown action refused");
   assert.strictEqual((await inboxApi({ httpMethod: "DELETE", headers: { authorization: "Bearer " + TOKEN } })).statusCode, 405); console.log("  ✓ other methods refused");

@@ -114,3 +114,23 @@ console.log("site chat tests passed (9 groups)");
   assert.strictEqual(await reply({ chatInput: "booking for my son, he is 12" }, { fetchImpl: g, env }), "Sure, here are the prices.");
   console.log("under-18 path: PASS");
 }
+
+// review fix (11 Dec 2026): once a callback is saved, a failed later model call must not give 503, because the page would
+// retry and save the same callback again. reply() answers the fixed confirmation and the form is posted exactly once.
+{
+  const { SAVED_TEXT } = await import("../netlify/functions/chat.mjs");
+  const lead = { name: "Ravi Kumar", phone: "9876543210", interest: "salon_pilot", consent_said_yes: true };
+  const posts = (f) => f.calls.filter((c) => c.url.endsWith("/")).length;
+  let f = fake([call(lead), "fail", "fail", "fail", "fail", "fail", "fail"]); // every model call after the save fails
+  assert.strictEqual(await reply({ chatInput: "yes call me" }, { fetchImpl: f, env }), SAVED_TEXT.en);
+  assert.strictEqual(posts(f), 1, "callback posted more than once");
+  f = fake([call(lead), call(lead), "fail", "fail", "fail"]); // the model asks to save twice in one request
+  assert.strictEqual(await reply({ chatInput: "yes call me" }, { fetchImpl: f, env }), SAVED_TEXT.en);
+  assert.strictEqual(posts(f), 1, "second save_callback posted again");
+  f = fake([call(lead), { content: "<think>only thinking</think>" }]); // model answers nothing usable after the save
+  assert.strictEqual(await reply({ chatInput: "avunu, call cheyyandi" }, { fetchImpl: f, env }), SAVED_TEXT["te-latn"]);
+  for (const k of ["en", "te", "hi", "te-latn", "hi-latn"]) assert.ok(SAVED_TEXT[k], "SAVED_TEXT missing " + k);
+  f = fake([call({ ...lead, consent_said_yes: false }), "fail", "fail", "fail"]); // nothing saved: still 503, page may retry
+  assert.strictEqual(await reply({ chatInput: "call me" }, { fetchImpl: f, env }), null);
+  console.log("saved callback never retried: PASS");
+}

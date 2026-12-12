@@ -49,7 +49,7 @@ try {
   await pg.locator(".sess", { hasText: "My work" }).first().locator(".sess-toggle").click(); await pg.waitForTimeout(300);
   await pg.locator(".act", { hasText: /Edit|Editează|Editar|bearbeiten|Modifier|संपादित/ }).first().click(); await pg.waitForTimeout(500);
   await pg.locator("#edit-tabs button").first().click().catch(() => {}); await pg.waitForTimeout(400);
-  await pg.click("button.buy[data-bill=year]"); await pg.waitForTimeout(300);
+  await pg.click("button.buy[data-bill=week]"); await pg.waitForTimeout(300);
   await pg.locator("#find").fill("Page 5"); await pg.waitForTimeout(500);
   await pg.locator("#trash button").first().click(); await pg.waitForTimeout(400);
   await pg.locator("details.what summary").click(); await pg.waitForTimeout(200); await grab(pg);

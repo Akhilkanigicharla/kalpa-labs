@@ -45,7 +45,7 @@ jobs:
         run: |
           git config user.name "Akhilkanigicharla"
           git config user.email "84580207+Akhilkanigicharla@users.noreply.github.com"
-          git add 00-hq/knowledge/council
+          git add 00-hq/knowledge/council 00-hq/agents/usage
           git diff --cached --quiet && exit 0
           git commit -m "council: verdict ($(date -u +%Y-%m-%dT%H:%MZ))"
-          for _ in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+          for _ in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 5; done; exit 1

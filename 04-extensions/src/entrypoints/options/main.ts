@@ -303,7 +303,7 @@ async function driveRefresh() {
   $("lock-form").hidden = r.locked; $("lock-off").hidden = !r.locked;
   $("sync-row").hidden = !on; $("sync-now").hidden = !on || !r.syncOn; $("sync-state").hidden = !on || !r.syncOn;
   $<HTMLInputElement>("sync-on").checked = !!r.syncOn;
-  $("sync-state").textContent = !r.lastSyncAt ? "Sync is on. It checks your other computers' backups every hour." : `Last synced ${when(r.lastSyncAt)}.${r.syncLocked ? ` ${plural(r.syncLocked, "computer")} use a locked backup: open one of its backups below once with its passphrase, and sync takes it from then on.` : ""}`;
+  $("sync-state").textContent = !r.lastSyncAt ? "Sync is on. It checks your other computers' backups every hour." : `Last synced ${when(r.lastSyncAt)}.${r.syncLocked ? ` Locked backups from ${plural(r.syncLocked, "computer")}: open one of each below once with its passphrase, and sync takes them from then on.` : ""}`;
   $("lock-state").textContent = r.locked ? "On. New backups are locked with your passphrase." : "Off. Backups are private to your Google account but not locked.";
   $("drive-state").textContent = !r.ready ? "Google Drive backup is being set up. It arrives in the next update."
     : !on ? "Off. Your tabs are only on this computer."
@@ -419,7 +419,7 @@ async function diffRefresh() {
   if (!r.ok) { $("diff-msg").textContent = err(r.error); return; }
   if (r.none) { $("diff-msg").textContent = "No snapshot from that time yet. Tab Lifeboat takes one every 5 minutes while the browser is open."; return; }
   $("diff-msg").textContent = r.goneCount
-    ? `Compared with ${when(r.at)}: ${plural(r.goneCount, "page")} you had open are closed now. ${plural(r.added, "new page")} opened since.`
+    ? `Compared with ${when(r.at)}: ${plural(r.goneCount, "page")} closed since then, ${plural(r.added, "new page")} opened.`
     : `Nothing closed since ${when(r.at)}. ${plural(r.added, "new page")} opened since.`;
   $("diff-all").hidden = r.goneCount < 2; $("diff-all").textContent = `Reopen all ${n(r.goneCount)}`;
   ul.replaceChildren(...r.gone.map((t) => {

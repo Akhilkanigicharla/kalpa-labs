@@ -227,7 +227,7 @@ async function spacesRefresh() {
       if (sp.id === r.active) { spaceMsg(`You're in ${sp.name}.`); return; }
       for (const x of $("space-list").querySelectorAll("button")) (x as HTMLButtonElement).disabled = true;
       const s2 = await send<{ name: string; saved: string | null; tabs: number }>({ type: "space-switch", id: sp.id });
-      spaceMsg(!s2.ok ? (s2.error || "Could not switch.") : s2.saved ? `Switched to ${s2.name}. The ${plural(s2.tabs, "tab")} you had are saved in "${s2.saved}".` : `Switched to ${s2.name}.`, s2.ok);
+      spaceMsg(!s2.ok ? (s2.error || "Could not switch.") : s2.saved ? `Switched to ${s2.name}. What you had open (${plural(s2.tabs, "tab")}) is saved in "${s2.saved}".` : `Switched to ${s2.name}.`, s2.ok);
       await spacesRefresh(); void refresh();
     };
     return b;

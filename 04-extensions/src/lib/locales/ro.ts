@@ -260,4 +260,5 @@ export const RO: Dict = {
   "Sync now": "Sincronizează acum",
   "Your saved sessions on every computer you use, synced through your own Google Drive": "Sesiunile salvate pe fiecare calculator pe care îl folosești, sincronizate prin propriul tău Google Drive",
   "Auto-archive tabs you haven't used for a day, saved first so nothing is lost": "Arhivare automată a filelor nefolosite de o zi, salvate întâi ca să nu se piardă nimic",
+  "Up to 12 spaces (Free has 3)": "Până la 12 spații (Free are 3)",
 };

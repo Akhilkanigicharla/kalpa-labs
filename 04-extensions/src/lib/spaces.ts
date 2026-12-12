@@ -8,13 +8,17 @@ import { CAPS, clip, type SavedGroup, type SavedWindow, type Session } from "./m
 
 export const SPACE_SOURCE = "space";
 export const MAX_SPACES = 12;
+/** Akhil, 12 Dec 2026: "Yes, 3 free spaces". Free makes up to 3 spaces, Pro up to 12. A free user who already has more
+ *  (made during the trial or under Pro) keeps every one and can still switch to all of them; only new ones wait. */
+export const FREE_SPACES = 3;
 export const isSpace = (s: Pick<Session, "source">) => s.source === SPACE_SOURCE;
 
-export function spaceNameIssue(name: string, existing: string[]): string | null {
+export function spaceNameIssue(name: string, existing: string[], pro = true): string | null {
   const n = clip(name, CAPS.name);
   if (!n) return "Give the space a name, for example Work or Study.";
   if (existing.some((e) => e.toLowerCase() === n.toLowerCase())) return `You already have a space called "${n}".`;
   if (existing.length >= MAX_SPACES) return `You can have up to ${MAX_SPACES} spaces. Delete one first.`;
+  if (!pro && existing.length >= FREE_SPACES) return `Free includes ${FREE_SPACES} spaces. Pro gives you up to ${MAX_SPACES}; your spaces stay as they are.`;
   return null;
 }
 

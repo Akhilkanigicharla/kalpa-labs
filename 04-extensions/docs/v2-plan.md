@@ -63,7 +63,7 @@ Next from the research (not built yet): Spaces (one-click switch between Work / 
 ## 2.2 (12 Dec 2026): Akhil "Merge and build the rest"
 | Feature | Plan | Where |
 |---|---|---|
-| Spaces: save a window as "Work", "Study"…, switch with one click; tabs are saved into the space you leave before anything closes; pinned tabs stay | Free | `lib/spaces.ts`, popup |
+| Spaces: save a window as "Work", "Study"…, switch with one click; tabs are saved into the space you leave before anything closes; pinned tabs stay | 3 free, up to 12 in Pro (Akhil 12 Dec) | `lib/spaces.ts`, popup |
 | Sync saved sessions between computers through the person's own Drive folder (random computer ID per backup; snapshots stay local; deletes don't come back) | Pro | `lib/sync.ts` |
 | Restored tabs setting: asleep for big sessions (default), always asleep, always loaded | Free | `lib/capture.ts` `lazyAtFor` |
 | What changed? Pages open earlier (this morning / last hour / yesterday) that are closed now, reopen one or all | Free | `lib/diff.ts`, settings |

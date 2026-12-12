@@ -5,7 +5,7 @@ import { baseline, diffTabs } from "../lib/diff";
 import { download, driveFileName, pack, unpack, upload, type DriveFile } from "../lib/drive";
 import { checkMsg } from "../lib/messages";
 import type { Session } from "../lib/model";
-import { isSpace, MAX_SPACES, openPart, planLeave, SPACE_SOURCE, spaceNameIssue } from "../lib/spaces";
+import { FREE_SPACES, isSpace, MAX_SPACES, openPart, planLeave, SPACE_SOURCE, spaceNameIssue } from "../lib/spaces";
 import { cleanPulled, newDeviceId, syncable, toPull } from "../lib/sync";
 import { keyFor, LockedError, newVault, unlock } from "../lib/vault";
 import { fakeDrive } from "./fake-drive";
@@ -20,6 +20,14 @@ describe("spaces", () => {
     expect(spaceNameIssue("work", ["Work"])).toMatch(/already have/);
     expect(spaceNameIssue("New", Array.from({ length: MAX_SPACES }, (_, i) => `S${i}`))).toMatch(/up to 12/);
     expect(spaceNameIssue("Study", ["Work"])).toBeNull();
+  });
+  it("Free makes 3 spaces, Pro up to 12; nothing already made is taken away", () => {
+    expect(FREE_SPACES).toBe(3);
+    expect(spaceNameIssue("Third", ["A", "B"], false)).toBeNull();
+    expect(spaceNameIssue("Fourth", ["A", "B", "C"], false)).toMatch(/Free includes 3 spaces\. Pro gives you up to 12; your spaces stay/);
+    expect(spaceNameIssue("Fourth", ["A", "B", "C"], true)).toBeNull();
+    expect(spaceNameIssue("Sixth", ["A", "B", "C", "D", "E"], false)).toMatch(/Free includes 3/);   // trial left 5: kept, just no new ones
+    expect(spaceNameIssue("a", ["A", "B", "C"], false)).toMatch(/already have/);   // the clearer message wins
   });
   it("leaving a window: pinned tabs stay, web tabs and their groups are stored, every loose tab closes", () => {
     const tabs = [{ id: 1, url: "https://mail.test/", title: "Mail", pinned: true }, { id: 2, url: "https://a.test/", title: "A", pinned: false, groupId: 7 },

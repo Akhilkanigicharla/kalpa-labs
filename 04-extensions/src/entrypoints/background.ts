@@ -269,7 +269,7 @@ async function spaceMove(to: { name: string } | { id: string }): Promise<Record<
   const groups = browser.tabGroups ? await browser.tabGroups.query({ windowId: win.id }) : [];
   const leave = planLeave(tabs, groups); const now = Date.now();
   if ("name" in to) {   // "Save this window as a space": nothing closes
-    const issue = spaceNameIssue(to.name, spaces.map((s) => s.name)); if (issue) return { ok: false, error: issue };
+    const issue = spaceNameIssue(to.name, spaces.map((s) => s.name), (await plan()) === "pro"); if (issue) return { ok: false, error: issue };
     if (!leave.store.tabs.length) return { ok: false, error: "Open the tabs for this space first, then save it." };
     const s: Session = { id: newId(), name: clip(to.name, CAPS.name), createdAt: now, kind: "manual", source: SPACE_SOURCE, windows: [leave.store] };
     await putSession(s); act[key] = s.id; await browser.storage.session.set({ spaces: act });

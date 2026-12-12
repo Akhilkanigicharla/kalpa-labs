@@ -180,7 +180,7 @@ describe("v0.7 review fixes", () => {
   it("the key list other languages are aligned to has not shifted", async () => {
     const { LANGS } = await import("../lib/i18n"); const keys = Object.keys(LANGS.ro!.dict);
     // v2.0 appends 23 keys after 348, v2.1 31 more and v2.2 19 more; earlier positions must never move (other languages are lists by position)
-    expect([keys[0], keys[17], keys[78], keys[157], keys[224], keys[348], keys[349], keys[371], keys[372], keys[402], keys[403], keys[421], keys.length]).toEqual(["{n} tab", "just now", "Restore", "Feedback", "Language", "Something went wrong. Nothing was sent.", "Weekly", "Off. Backups are private to your Google account but not locked.", "Snooze this tab…", "Nothing snoozed.", "Spaces", "Auto-archive tabs you haven't used for a day, saved first so nothing is lost", 422]);
+    expect([keys[0], keys[17], keys[78], keys[157], keys[224], keys[348], keys[349], keys[371], keys[372], keys[402], keys[403], keys[421], keys[422], keys.length]).toEqual(["{n} tab", "just now", "Restore", "Feedback", "Language", "Something went wrong. Nothing was sent.", "Weekly", "Off. Backups are private to your Google account but not locked.", "Snooze this tab…", "Nothing snoozed.", "Spaces", "Auto-archive tabs you haven't used for a day, saved first so nothing is lost", "Up to 12 spaces (Free has 3)", 423]);
   });
   it("old records without a groups list are completed when read", async () => {
     const { putSession, getSession, listSessions, _clearForTests } = await import("../lib/store"); const { countTabs } = await import("../lib/model");

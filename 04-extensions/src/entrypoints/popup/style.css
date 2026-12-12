@@ -178,7 +178,7 @@ html.panel #panel { display: none; }
 .spaces { margin: 8px 0 4px; }
 .space-list { display: flex; flex-wrap: wrap; gap: 8px; }
 .space-list:empty { display: none; }
-.space-btn { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--rule); background: var(--panel); color: var(--fg); font: 500 13px var(--f-body); }
+.space-btn { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--rule); background: var(--panel); color: var(--fg); font: 500 13px var(--f-body); }
 .space-btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
 .space-form { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 8px; }
 .space-form input { min-height: 44px; border-radius: 12px; border: 1px solid var(--rule); background: var(--panel); color: var(--fg); padding: 0 10px; font: 14px var(--f-body); min-width: 0; }

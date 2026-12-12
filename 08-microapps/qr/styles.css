@@ -65,3 +65,4 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .nf .btn{width:auto}
 fieldset.f{border:0;padding:0;margin:0;min-width:0}
 .gap{margin-top:12px}
+.stand{display:block;width:100%;max-width:240px;height:auto;margin:12px auto;border:1px solid var(--rule);border-radius:var(--r-m)}

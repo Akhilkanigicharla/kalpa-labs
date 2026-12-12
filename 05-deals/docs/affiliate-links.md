@@ -1,0 +1,35 @@
+# Affiliate links by code: which provider, and how it runs (12 Dec 2026)
+
+Akhil, 12 Dec 2026: "Do I need to do that every time? Try to automate that too, assign an agent."
+
+## Options checked (12 Dec 2026)
+
+| Provider | Links by code? | Evidence | Verdict |
+|---|---|---|---|
+| **Cuelinks** | **Yes.** `POST https://developers.cuelinks.com/pub_api/v3/links/convert`, header `Authorization: Token <key>`; returns `tracking_url`, optional `short_url`, and `affiliated` (true = earns). Flipkart is a Cuelinks campaign. | Own API docs (developers.cuelinks.com, read 12 Dec); older v1 token API shown on Stack Overflow (question 36398749); sign-up free, minimum payout ₹500 to an Indian bank, Cuelinks keeps an unpublished share of commission (lilachbullock.com, Oct 2026, 1 source) | **Use this.** One-time setup by Akhil, then fully automatic |
+| EarnKaro | No public API found; "Make Links" and the Magic Tool are inside the signed-in app/site | earnkaro.com profitshala "What is Magic Tool" (no API or key mentioned); EarnKaro blog: Make Links → paste → Make Profit Link | Keep only as the manual fallback (Akhil's app) |
+| Flipkart Affiliate (direct) | Yes for members: API with `Fk-Affiliate-Id` + `Fk-Affiliate-Token`; returned URLs carry the tracking id | affiliate.flipkart.com/api-docs (registration page) | **New sign-ups paused** (cuelinks.com blog 26 May 2026, biased; haulpack.com 5 Sep 2026: "Flipkart has discontinued public affiliate sign-ups"). Not usable now |
+| Amazon Associates India | Links must use Amazon's own "tagged" formats; separate sign-up | affiliate-program.amazon.in operating agreement (updated Nov 2021) | Later: `05-deals/PLAN.md` keeps Amazon until the channel has ~300 members |
+
+Unverified: Cuelinks' exact commission share and whether a brand-new Telegram channel is approved for the Flipkart
+campaign straight away (`affiliated: false` in the API answer means "not approved yet", and the agent then skips the deal).
+
+## What runs on its own once the key is saved
+
+`05-deals/site/src/bot/affiliate.py`, called by `channel.py` before every pass (`deals-poster.yml`, 5 slots a day):
+1. For each deal that has a `product_page` but no typed `https://` link, it asks Cuelinks for an affiliate link.
+2. It uses the link only if Cuelinks says it earns (`affiliated: true`).
+3. It follows the link's redirects and checks they end on the **same store and product id** as the product page.
+4. The link goes into the post (`#ad` line first, as always). A deal that fails any step is skipped with a warning;
+   the other deals still post. Deals with a link typed by hand (e.g. an EarnKaro link) are left as they are.
+5. The key is read only from the GitHub secret, sent only in the request header, and never printed or saved.
+Tests: `python3 -m unittest test_affiliate.py` (dummy key, no network; also in CI).
+
+## Akhil's one-time setup (laptop, about 15 minutes; Claude cannot do it: it is an account in his name)
+1. Sign up as a publisher at cuelinks.com with the business Gmail, and add the Telegram channel as a channel.
+2. Open cuelinks.com/api-key, create a key with the scopes `write:links` and `read:campaigns`.
+3. GitHub → kalpa-labs → Settings → Secrets and variables → Actions → New repository secret:
+   `CUELINKS_API_KEY` = the key. Optional second secret `CUELINKS_CHANNEL_ID` = the channel's number in Cuelinks.
+4. Tell Claude "Cuelinks key saved": Claude runs the poster's full-day dry run (Actions → b5 deals poster → day)
+   and reports whether Cuelinks marked the links as earning.
+Never paste the key in chat.

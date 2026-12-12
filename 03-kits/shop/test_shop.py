@@ -25,7 +25,7 @@ def html(site, p):
 
 
 def test_every_kit_has_a_page(site):
-    ids = {d["id"] for d in S.on_sale()}
+    ids = {d["id"] for d in S.on_sale()} | ({S.TAX_ID} if S.tax_on_sale() else set())
     assert {p.split("/")[0] for p in site[1] if p != "index.html"} == ids
     for i in ids:
         assert f'href="/{i}/"' in html(site, "index.html")
@@ -35,7 +35,7 @@ def test_pitch_on_every_kit_page(site):
     for p in site[1]:
         h = html(site, p)
         assert "One payment, no expiry" in h
-        if p == "index.html":
+        if p in ("index.html", f"{S.TAX_ID}/index.html"):
             continue
         for word in ("Study planner", "Tracker", "Exam-date alerts", "mini-kit", "We do not sell mock tests"):
             assert word in h, (p, word)
@@ -50,7 +50,10 @@ def test_telugu_on_telangana_kits_only(site):
 
 def test_mock_links_are_listed_https_and_open_in_new_tab(site):
     for d in S.on_sale():
-        m = S.CFG["mocks"][d["id"]]
+        m = S.CFG["mocks"].get(d["id"])
+        if not m:   # UPSC: no mock partner; the page links the official previous papers instead
+            assert f'href="{d["official_site"]}"' in html(site, f"{d['id']}/index.html")
+            continue
         assert m["url"].startswith("https://")
         assert f'href="{m["url"]}" rel="noopener" target="_blank"' in html(site, f"{d['id']}/index.html")
 
@@ -61,7 +64,7 @@ def test_no_dead_buttons_while_links_are_empty(site):
         assert not re.search(r'href="(#|)"', h), p
         if not any(S.CFG["pay_url"].values()):
             assert "Payment page opens soon" in h
-        if not S.CFG["telegram_url"]:
+        if not S.CFG["telegram_url"] and p != f"{S.TAX_ID}/index.html":   # the tax planner has no exam channel
             assert "Telegram channel opens soon" in h
 
 
@@ -227,6 +230,9 @@ def test_checkout_on_links_to_our_razorpay_pay_page(monkeypatch, tmp_path):
     g2, home = (out / "tgpsc-group2" / "index.html").read_text(encoding="utf-8"), (out / "index.html").read_text(encoding="utf-8")
     assert 'href="/kits/pay/tgpsc-group2/"' in g2 and 'href="/kits/pay/bundle/"' in g2 and 'href="/kits/pay/bundle/"' in home
     assert "Payment page opens soon" in g2   # the institute card has no checkout yet
+    if S.tax_on_sale():
+        tax = (out / S.TAX_ID / "index.html").read_text(encoding="utf-8")
+        assert f'href="/kits/pay/{S.TAX_ID}/"' in tax and "/pay/None/" not in tax
 
 
 def test_checkout_price_list_matches_the_shop():
@@ -270,3 +276,15 @@ def test_razorpay_pay_page_at_390_light_and_dark(tmp_path):
             pg.close()
         b.close()
     assert not bad, bad
+
+def test_upsc_and_tax_planner_on_sale(site):
+    """Akhil, 12 Dec 2026: yes to selling UPSC CSE 2027 and the Salary Tax + SIP Planner at the kit price."""
+    home = html(site, "index.html")
+    assert 'href="/upsc-cse-2027/"' in home and f'href="/{S.TAX_ID}/"' in home
+    u = html(site, "upsc-cse-2027/index.html")
+    assert "2027-05-23" in u and "CONFIRMED" in u and "₹199" in u
+    t = html(site, f"{S.TAX_ID}/index.html")
+    assert "₹199" in t and "₹499" in t and "not tax, investment or legal advice" in t and "surcharge" in t
+    assert "Hyderabad" in t and "12 lakh" in t
+    llms = (site[0] / "llms.txt").read_text(encoding="utf-8")
+    assert "UPSC CSE 2027" in llms and "Tax and SIP Planner" in llms

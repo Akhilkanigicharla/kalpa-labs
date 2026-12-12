@@ -1,7 +1,9 @@
 {
   "_note": "A212 kit shop settings. Prices approved by Akhil 11 Nov 2026 ('prices all ok'). Links stay empty until Akhil makes the Razorpay Payment Pages (K-01) and the Telegram channel (K-04); empty = the page says 'opens soon' instead of a dead button. Mock links: checked live 14 Nov 2026 (HTTP 200, page title names the exam and offers free tests). Kalpa is not affiliated with them. 10 Dec 2026: one Rs 199 Payment Page per kit (kit:<id>), so the page itself says which kit was bought.",
   "base": "https://kalpalabs.dpdns.org/kits",
-  "official_checked": ["tgpsc-group2", "tgpsc-group3", "gate-2027-cs", "ssc-cgl"],
+  "official_checked": ["tgpsc-group2", "tgpsc-group3", "gate-2027-cs", "ssc-cgl", "upsc-cse-2027"],
+  "extra_on_sale": ["tax-sip-2026-27"],
+  "_note_12dec": "UPSC CSE 2027 kit and the Salary Tax + SIP Planner 2026-27 added at the kit price (Akhil, 12 Dec 2026: yes to selling both at Rs 199). UPSC syllabus checked against Notice 05/2026-CSE, dates from the UPSC Annual Calendar 2027; tax rules re-checked 10 Dec 2026.",
   "prices": {"kit": 199, "bundle": 499, "institute": 99, "institute_min": 30},
   "checkout": false,
   "pay_url": {"kit:tgpsc-group2": "", "kit:tgpsc-group3": "", "kit:ssc-cgl": "", "kit:gate-2027-cs": "", "bundle": "", "institute": ""},

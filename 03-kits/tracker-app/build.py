@@ -186,6 +186,8 @@ def exams():
         d = ke.load(f); errs = ke.validate(d)
         if errs:
             raise SystemExit(f"{f.name}: " + "; ".join(errs))
+        if d.get("same_as"):   # shop-only file for an exam the app already serves from its JSON kit (upsc-cse-2027 -> upsc-cse): no second app
+            continue
         yml[norm(d["id"])] = d
     rows = json.loads((KITS / "exam-kits" / "dates.json").read_text(encoding="utf-8"))
     out = []

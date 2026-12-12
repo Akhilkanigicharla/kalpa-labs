@@ -98,7 +98,10 @@ def catalog(ds, base):
     """What the checkout functions may sell, at which price (paise). The order function reads only this, never the browser."""
     pre, p = _pre(base), CFG["prices"]
     items = {d["id"]: {"name": f"{d['short']} exam kit", "paise": p["kit"] * 100, "page": f"{pre}/{d['id']}/"} for d in ds}
-    items["bundle"] = {"name": f"Kalpa exam kits bundle (all {len(ds)} kits)", "paise": p["bundle"] * 100, "page": f"{pre}/#buy"}
+    if tax_on_sale():
+        items[TAX_ID] = {"name": "Salary Tax and SIP Planner 2026-27", "paise": p["kit"] * 100, "page": f"{pre}/{TAX_ID}/"}
+    n = len(items)
+    items["bundle"] = {"name": f"Kalpa exam kits bundle (all {n} kits)", "paise": p["bundle"] * 100, "page": f"{pre}/#buy"}
     return {"_note": "Written by 03-kits/shop/build_shop.py from shop.json prices (approved 11 Nov 2026). Do not edit by hand.", "items": items}
 
 
@@ -231,6 +234,9 @@ def home_page(ds, base):
     cards = "".join(
         f'<div class="card"><h3>{_h(d["short"])}</h3><p class="note">{len(E.topics(d))} topics{" · Telugu + English" if "te" in d["languages"] else ""}</p>'
         f'<a class="btn alt" href="{_pre(base)}/{d["id"]}/">See the {_h(d["short"])} kit</a></div>' for d in ds)
+    if tax_on_sale():
+        cards += (f'<div class="card"><h3>Salary Tax and SIP Planner 2026-27</h3><p class="note">Old vs new regime · not an exam kit</p>'
+                  f'<a class="btn alt" href="{_pre(base)}/{TAX_ID}/">See the tax planner</a></div>')
     body = f"""<header class="hero"><div class="wrap"><h1>Kalpa exam kits</h1>
 <p>Planner, tracker and exam-date alerts for Telangana and central government exams, Telugu first.</p>
 <p class="once">One payment, no expiry</p><span class="te" lang="te">{TE['once']}</span></div></header><div class="vine" aria-hidden="true"></div>
@@ -245,12 +251,54 @@ def home_page(ds, base):
 {mini(True)}
 </main>"""
     title = "Kalpa exam kits: one payment, no expiry"
-    desc = f"Exam planners, trackers and date alerts for TGPSC, SSC, RRB and GATE, Telugu first. {rupees(p['kit'])} a kit, {rupees(p['bundle'])} for all, no expiry."
+    desc = f"Planners, trackers and date alerts for TGPSC, UPSC, SSC and GATE, Telugu first, plus a salary tax planner. {rupees(p['kit'])} a kit, {rupees(p['bundle'])} for all."
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "name": "Kalpa Labs", "url": base + "/", "logo": f"{base}/og.png"},
         {"@type": "WebSite", "name": "Kalpa exam kits", "url": base + "/"},
         {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{base}/{d['id']}/", "name": d["short"]}
                                                   for i, d in enumerate(ds)]}]}
+    return title, desc, body, ld
+
+
+TAX_ID = "tax-sip-2026-27"   # the one kit that is not an exam: tax-sip/build_kit.py (rules re-checked 10 Dec 2026)
+
+
+def tax_on_sale():
+    return TAX_ID in CFG.get("extra_on_sale", [])
+
+
+def tax_page(base):
+    """Salary tax + SIP planner page (Akhil said yes to selling it at the kit price, 12 Dec 2026)."""
+    p = CFG["prices"]
+    body = f"""<header class="hero"><div class="wrap"><p class="crumb"><a href="{_pre(base)}/">All Kalpa kits</a></p>
+<h1>Salary Tax and SIP Planner 2026-27</h1><p>Old or new tax regime: see which one costs you less, in rupees, on your phone.</p>
+<p class="once">One payment, no expiry</p><span class="te" lang="te">పాత లేదా కొత్త పన్ను విధానం: మీకు ఏది తక్కువో రూపాయల్లో చూడండి.</span></div></header><div class="vine" aria-hidden="true"></div>
+<main class="wrap">
+<p>A Google Sheet you copy to your own Drive. Type your salary and the deductions you really have, and it shows both regimes side by side for tax year 2026-27.</p>
+<h2>What you get</h2><ul class="ticks">
+<li><b>Old vs new regime:</b> slabs, the rebate up to ₹12 lakh with marginal relief, standard deduction and 4% cess, with the caps applied for you.</li>
+<li><b>HRA:</b> your exemption, with the 50% limit for Delhi, Mumbai, Chennai, Kolkata, Bengaluru, Hyderabad, Pune and Ahmedabad.</li>
+<li><b>SIP goal:</b> the monthly SIP a goal needs, with a yearly step-up. You choose the return; we name no funds.</li>
+<li><b>Home loan:</b> EMI, and how much an extra monthly payment saves.</li>
+<li><b>Self-check tab:</b> worked examples that must all say PASS, so you can trust the numbers.</li>
+</ul>
+<h2 id="buy">Price</h2><div class="grid">
+<div class="card"><h3>This planner</h3><p class="price">{rupees(p['kit'])}</p><p class="note">One payment, no expiry. No subscription. {BY_MAIL}</p>{pay('kit', 'Buy the tax planner', TAX_ID, base)}</div>
+<div class="card"><h3>All kits bundle</h3><p class="price">{rupees(p['bundle'])}</p><p class="note">Every kit in the shop, one payment. {BY_MAIL}</p>{pay('bundle', 'Buy the bundle', base=base)}</div>
+</div>
+<h2>Rules it follows</h2><div class="card"><p>Income-tax Act 2025 and Income-tax Rules 2026, re-checked on 10 Dec 2026 against incometaxindia.gov.in. For salaried residents.
+Above ₹50 lakh the sheet warns you, because it does not add surcharge.</p>
+<p class="note">A calculator, not tax, investment or legal advice. Check big decisions with a chartered accountant.</p></div>
+</main>"""
+    title = "Salary tax planner 2026-27: old vs new regime"
+    desc = f"Old vs new tax regime for 2026-27 on your phone, with HRA, SIP goal and home-loan tabs. {rupees(p['kit'])} once, no expiry."
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Product", "name": "Salary Tax and SIP Planner 2026-27", "description": desc, "brand": {"@type": "Brand", "name": "Kalpa Labs"},
+         "image": f"{base}/og.png", "offers": {"@type": "Offer", "price": str(p["kit"]), "priceCurrency": "INR", "url": f"{base}/{TAX_ID}/",
+                                               "availability": "https://schema.org/PreOrder"}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Kalpa exam kits", "item": base + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Tax and SIP Planner", "item": f"{base}/{TAX_ID}/"}]}]}
     return title, desc, body, ld
 
 
@@ -271,6 +319,8 @@ def build(out=DIST, base=None):
     if out.resolve() == DIST.resolve():   # only the real shop build writes the checkout price list (tests build elsewhere)
         CATALOG.write_text(json.dumps(catalog(ds, base), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     pages = {"index.html": home_page(ds, base)} | {f"{d['id']}/index.html": kit_page(d, base) for d in ds}
+    if tax_on_sale():
+        pages[f"{TAX_ID}/index.html"] = tax_page(base)
     for path, (title, desc, body, ld) in pages.items():
         f = out / path
         f.parent.mkdir(parents=True, exist_ok=True)
@@ -284,7 +334,8 @@ def build(out=DIST, base=None):
     locs = "".join(f"<url><loc>{base}/{p.removesuffix('index.html')}</loc></url>" for p in pages)
     (out / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{locs}</urlset>\n', encoding="utf-8")
     (out / "llms.txt").write_text("# Kalpa exam kits\n\nOne-payment, no-expiry exam planners, trackers and date alerts by Kalpa Labs (Hyderabad).\n\n"
-                                  + "".join(f"- [{d['short']} kit]({base}/{d['id']}/)\n" for d in ds), encoding="utf-8")
+                                  + "".join(f"- [{d['short']} kit]({base}/{d['id']}/)\n" for d in ds)
+                                  + (f"- [Salary Tax and SIP Planner 2026-27]({base}/{TAX_ID}/)\n" if tax_on_sale() else ""), encoding="utf-8")
     (out / "_headers").write_text("/*\n  X-Frame-Options: DENY\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n"
                                   "  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Strict-Transport-Security: max-age=31536000\n", encoding="utf-8")
     return out, list(pages)

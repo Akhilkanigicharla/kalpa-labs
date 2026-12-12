@@ -21,8 +21,18 @@
    "paise": 19900,
    "page": "/kits/ssc-cgl/"
   },
+  "upsc-cse-2027": {
+   "name": "UPSC CSE 2027 exam kit",
+   "paise": 19900,
+   "page": "/kits/upsc-cse-2027/"
+  },
+  "tax-sip-2026-27": {
+   "name": "Salary Tax and SIP Planner 2026-27",
+   "paise": 19900,
+   "page": "/kits/tax-sip-2026-27/"
+  },
   "bundle": {
-   "name": "Kalpa exam kits bundle (all 4 kits)",
+   "name": "Kalpa exam kits bundle (all 6 kits)",
    "paise": 49900,
    "page": "/kits/#buy"
   }

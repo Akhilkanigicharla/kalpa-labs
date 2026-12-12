@@ -2334,8 +2334,8 @@
   "context_chars": 30000,
   "status": "todo",
   "created": "2026-12-13T00:20:00Z",
-  "updated": "2026-12-12T19:52:15Z",
-  "tries": 1,
+  "updated": "2026-12-12T20:10:21Z",
+  "tries": 2,
   "min_items": 5,
   "id": "K403",
   "owner": "Echo",
@@ -2348,12 +2348,12 @@
   "model": "gemini-3.5-flash-lite",
   "vmodel": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "scores": {
-   "accuracy": 1,
-   "usefulness": 2,
-   "complete": 3,
-   "rules": 2
+   "accuracy": 4,
+   "usefulness": 3,
+   "complete": 2,
+   "rules": 5
   },
-  "vigil_notes": "FIX:\n- Mark every fact not found in the repo files as UNVERIFIED (the repo only contains topic titles, not textbook details).\n- Do not assign \"High\" confidence to unverified facts; use \"UNVERIFIED\" instead.\n- Keep the table format but add a column for verification status (VERIFIED/UNVERIFIED).\n- Ensure each row corresponds to one syllabus line (indices 10–14) and limit facts per line to what the task requires.\n- No invented prices, sales language, or personal data — the draft already avoids these, so no change needed there."
+  "vigil_notes": "FIX:\n- Missing facts for the 5th topic in lines 11‑15: \"History: India from 300 A.D. to 800 A.D.: The Gupta Empire, The Pushyabhuthi Dynasty (Harshavardhana)\" – add at least one fact row for this topic.\n- Consider limiting total facts to 5 (one per syllabus line) to match the “lists of 5 at most” guideline.\n- Keep all facts marked UNVERIFIED until they are cross‑checked with a textbook or official source."
  },
  {
   "id": "R-b3-tip-20261213",

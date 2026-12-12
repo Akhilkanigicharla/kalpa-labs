@@ -5,7 +5,8 @@ export default defineConfig({
   // Firefox has no /_favicon/ (the pages fall back to a letter tile), so the permission is left out there.
   hooks: {
     "build:manifestGenerated": (wxt, manifest) => {
-      if (wxt.config.browser === "firefox") manifest.permissions = manifest.permissions?.filter((p) => p !== "favicon");
+      // v2.1: Firefox has sidebar_action instead of Chrome's side panel, so both the permission and the key go there too
+      if (wxt.config.browser === "firefox") { manifest.permissions = manifest.permissions?.filter((p) => p !== "favicon" && p !== "sidePanel"); delete (manifest as { side_panel?: unknown }).side_panel; }
     },
   },
   manifest: {
@@ -16,7 +17,9 @@ export default defineConfig({
     // contextMenus: no install warning (developer.chrome.com/docs/extensions/reference/permissions-list, read 28 Nov 2026)
     // favicon (v0.4): site icons from Chrome's own cache via /_favicon/. No install warning when paired with "tabs"
     // (developer.chrome.com/docs/extensions/how-to/ui/favicons, read 4 Dec 2026), so the update is not paused for users.
-    permissions: ["tabs", "tabGroups", "alarms", "storage", "unlimitedStorage", "contextMenus", "favicon"],
+    // v2.1 sidePanel: the popup can stay open beside the page (no install warning: developer.chrome.com/docs/extensions/reference/permissions-list, research 12 Dec 2026)
+    permissions: ["tabs", "tabGroups", "alarms", "storage", "unlimitedStorage", "contextMenus", "favicon", "sidePanel"],
+    side_panel: { default_path: "popup.html" },
     // keyboard shortcuts (a manifest key, not a permission). Alt+Shift+Y is free in both browsers (checked 28 Nov 2026:
     // support.google.com/chrome/answer/157179, support.microsoft.com/en-us/edge/microsoft-edge-keyboard-shortcuts and
     // learn.microsoft.com/en-us/deployedge/edge-learnmore-configurable-edge-commands; Chromium 1243 accepts it in e2e).

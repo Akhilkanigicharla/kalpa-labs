@@ -123,7 +123,9 @@ jobs:
       - run: pip install playwright==1.56.0 pyyaml==6.0.3 pillow==12.3.0 openpyxl==3.1.5 && python -m playwright install --with-deps chromium
       - run: python 00-hq/site/tests/test_tap_sweep.py
       - run: python 00-hq/site/tests/test_tap_sweep.py /botbhai/add-ons/ /botbhai/add-ons/starter-pack/ /botbhai/add-ons/win-back/ /botbhai/add-ons/annual-plan/ /botbhai/add-ons/website-glow-up/
+      - run: python 00-hq/site/tests/test_tap_sweep.py /terms.html /refunds.html /shipping.html
       - run: python 00-hq/site/tests/test_seo.py
+      - run: python 00-hq/site/tests/test_legal_pages.py
       - run: python 00-hq/site/tests/test_form_ux.py
       - run: python 00-hq/site/tests/test_chat_button.py
       - name: Tap feedback at 390 px (light, dark, reduced motion) on the site, apps, tracker, BotBhai, Tab Lifeboat, Ledger Peaks

@@ -1,0 +1,198 @@
+#!/usr/bin/env python3
+"""Builds the company site's Terms, Refund and Shipping pages (12 Dec 2026, Akhil: "Draft those 3 pages").
+Razorpay asks for Terms and Conditions, Privacy, Refund and Cancellation, and Shipping pages before it switches on
+international cards (razorpay.com docs international-debit-credit-cards + its merchant activation checklist, read 12 Dec).
+The E-Commerce Rules 2020 ask for the seller's name, address, contact and grievance officer.
+DRAFT: every rule Akhil has not set is a highlighted blank. While any blank is left, the pages carry noindex and a draft
+banner, stay out of the sitemap, and tests/test_legal_pages.py says so. A lawyer reads them before launch (00-hq/docs/legal).
+Run: python3 00-hq/tools/legal_pages.py   (writes 00-hq/site/terms.html, refunds.html, shipping.html)"""
+import html, os, re
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+SITE = os.path.join(ROOT, "00-hq", "site")
+VERSION = "Draft 0.1 · 12 December 2026"
+EMAIL = "aakhiil51458@gmail.com"
+SELLER = "Kalpa Labs, a sole proprietorship of Akhil Kanigicharla"
+ADDRESS = "Hyderabad, Telangana, India"
+UDYAM = "UDYAM-TS-02-0382711"
+
+
+def todo(text):
+    return f'<mark class="todo">[To decide: {html.escape(text)}]</mark>'
+
+
+CONTACT = (f"<p>{SELLER}, {ADDRESS}. Udyam registration {UDYAM}.</p>"
+           f'<p>Email: <a href="mailto:{EMAIL}">{EMAIL}</a>. Grievance officer: Akhil Kanigicharla, at the same email. '
+           "We acknowledge every complaint within 48 hours and resolve it within one month.</p>")
+
+TERMS = f"""
+<h2>Who we are</h2>
+{CONTACT}
+<h2>What these terms cover</h2>
+<p>These terms apply when you buy anything from Kalpa Labs on kalpalabs.dpdns.org or in our apps. Our <a href="/privacy">privacy notice</a>, <a href="/refunds">refund and cancellation policy</a> and <a href="/shipping">shipping and delivery policy</a> are part of these terms.</p>
+<h2>What we sell</h2>
+<table>
+<thead><tr><th scope="col">Product</th><th scope="col">Price</th><th scope="col">What you get</th></tr></thead>
+<tbody>
+<tr><td>Exam kits</td><td>₹199 a kit, ₹499 for the bundle</td><td>A study sheet and guide for one exam, sent to your email</td></tr>
+<tr><td>Kalpa Photo Studio</td><td>₹99 (India), $4.99 (outside India)</td><td>Passport and visa photos without the preview mark, on one device for 30 days</td></tr>
+<tr><td>Telugu naming kit (Kalpa Jyotish)</td><td>₹199</td><td>A printable kit of birth star, name syllable, names and naming-ceremony days</td></tr>
+<tr><td>Bhasha Kids family pack</td><td>$9.99</td><td>All Telugu and Hindi lessons on one device</td></tr>
+<tr><td>Kalpa QR shop stand</td><td>₹399</td><td>A printed table stand with your Google review code and UPI code</td></tr>
+<tr><td>BotBhai setups, plans and add-ons</td><td>As quoted in your written agreement</td><td>Services for your business, under a separate agreement you sign</td></tr>
+<tr><td>Agent template</td><td>₹1,499 or $39; ₹2,999 or $79 for the larger tier</td><td>{todo("what the buyer receives and how it is delivered")}</td></tr>
+<tr><td>Tab Lifeboat Pro</td><td>As shown in the extension</td><td>Covered by the terms on the Tab Lifeboat site</td></tr>
+</tbody>
+</table>
+<p>A product is on sale only when its page shows a working buy button. The price shown at checkout is the full price you pay. {todo("confirm GST status: the kit pages say Kalpa Labs is not registered under GST, so no GST is added")}</p>
+<h2>Payments</h2>
+<p>Payments are handled by Razorpay. We never see your card number, UPI PIN or bank login. Payments in US dollars are taken only once international cards are switched on for our account.</p>
+<h2>Your licence</h2>
+<p>Digital products are for your own use, or your family's for the family pack. Please don't resell, share publicly or copy them for others. Schools and institutes can ask us for a separate licence.</p>
+<h2>Products that stay on your device</h2>
+<p>Photo Studio, the naming kit and Bhasha Kids work in your browser. Your photos and birth details stay on your device and are not sent to us. After you pay, the unlock is saved in that browser. If you clear your browser data or change phones, write to us with your payment ID and we will help you unlock it again.</p>
+<h2>What our products do not promise</h2>
+<ul>
+<li><b>Exam kits</b> are study aids. They don't promise marks, ranks or selection, and exam names belong to their conducting bodies, which don't endorse us.</li>
+<li><b>Photo Studio</b> checks each photo against the official rule on the date shown. The office that takes your application makes the final decision on your photo.</li>
+<li><b>Kalpa Jyotish and the naming kit</b> give traditional guidance only, with no health, legal or money predictions. Please confirm the ceremony time with your family priest.</li>
+</ul>
+<h2>Age</h2>
+<p>You must be 18 or older to buy. A parent or guardian buys for a child.</p>
+<h2>Our responsibility</h2>
+<p>{todo("limit of liability: for example, up to the amount you paid for the product; a lawyer should word this")}</p>
+<h2>Changes</h2>
+<p>We will post any change here with a new date. A change does not affect an order you have already paid for.</p>
+<h2>Law and courts</h2>
+<p>Indian law applies. Courts at Hyderabad, Telangana have jurisdiction.</p>
+"""
+
+REFUNDS = f"""
+<h2>How to ask for a refund</h2>
+<p>Email <a href="mailto:{EMAIL}?subject=Refund">{EMAIL}</a> with your payment ID and what went wrong. We reply within 48 hours.</p>
+<p>Approved refunds go back to the way you paid, usually within 5 to 7 working days. If money left your account but the payment failed, your bank or Razorpay usually returns it on its own; write to us if it hasn't arrived within 7 working days.</p>
+<h2>Cancelling an order</h2>
+<p>Digital products are delivered at once, so an order can't be cancelled after payment. You can still ask for a refund under the rules below. {todo("can a QR shop stand order be cancelled before it is printed or dispatched?")}</p>
+<h2>Refund rules for each product</h2>
+<table>
+<thead><tr><th scope="col">Product</th><th scope="col">Refund rule</th></tr></thead>
+<tbody>
+<tr><td>Exam kits</td><td>Works or refund within 7 days: if the copy link fails or a formula is wrong, we fix it within 48 hours or refund in full.</td></tr>
+<tr><td>Kalpa Photo Studio</td><td>{todo("refund rule for Photo Studio")}</td></tr>
+<tr><td>Telugu naming kit</td><td>{todo("refund rule for the naming kit")}</td></tr>
+<tr><td>Bhasha Kids family pack</td><td>{todo("refund rule for the family pack")}</td></tr>
+<tr><td>Kalpa QR shop stand</td><td>{todo("what happens if a stand arrives damaged or with a wrong code")}</td></tr>
+<tr><td>BotBhai</td><td>As written in your signed agreement. {todo("what happens if a yearly customer stops early")}</td></tr>
+<tr><td>Agent template</td><td>{todo("confirm: full refund within 14 days if it won't run?")}</td></tr>
+<tr><td>Tab Lifeboat Pro</td><td>As on the Tab Lifeboat terms page: ask within 14 days of buying for a full refund.</td></tr>
+</tbody>
+</table>
+<h2>Contact</h2>
+{CONTACT}
+"""
+
+SHIPPING = f"""
+<h2>Digital products: nothing is shipped</h2>
+<table>
+<thead><tr><th scope="col">Product</th><th scope="col">How you receive it</th></tr></thead>
+<tbody>
+<tr><td>Exam kits</td><td>Sent to the email you give at payment, within 24 hours.</td></tr>
+<tr><td>Kalpa Photo Studio, Telugu naming kit, Bhasha Kids family pack</td><td>Unlocked in your browser as soon as the payment is confirmed, usually within a minute.</td></tr>
+<tr><td>Agent template</td><td>{todo("how and how fast the agent template is delivered")}</td></tr>
+<tr><td>Tab Lifeboat Pro</td><td>Switched on inside the extension after payment.</td></tr>
+<tr><td>BotBhai</td><td>Set up for your business on the timeline in your signed agreement.</td></tr>
+</tbody>
+</table>
+<p>If something hasn't arrived in that time, email <a href="mailto:{EMAIL}">{EMAIL}</a> with your payment ID and we'll send it by hand.</p>
+<h2>Kalpa QR shop stand: shipped</h2>
+<ul>
+<li><b>Where we ship:</b> {todo("India only, or Hyderabad only at first?")}</li>
+<li><b>When it leaves:</b> {todo("days from payment to dispatch")}</li>
+<li><b>Delivery time:</b> {todo("days from dispatch to delivery")}</li>
+<li><b>Shipping charge:</b> {todo("included in ₹399, or extra")}</li>
+<li><b>Courier and tracking:</b> {todo("courier name, and whether you send a tracking link")}</li>
+</ul>
+<p>We don't ship outside India.</p>
+<h2>Contact</h2>
+{CONTACT}
+"""
+
+PAGES = {
+    "terms": ("Terms and conditions", "Terms for buying from Kalpa Labs, Hyderabad: what we sell, prices, payments by Razorpay, licences, age, and the law that applies.", TERMS),
+    "refunds": ("Refund and cancellation policy", "How to ask Kalpa Labs for a refund, how long it takes, and the refund rule for each product.", REFUNDS),
+    "shipping": ("Shipping and delivery policy", "How Kalpa Labs delivers digital products by email or in your browser, and how printed QR shop stands are shipped.", SHIPPING),
+}
+
+
+def css():
+    src = open(os.path.join(SITE, "privacy.html"), encoding="utf-8").read()
+    return src[src.index("<style>") + 7:src.index("</style>")]
+
+
+def page(slug, title, desc, body):
+    draft = "To decide:" in body
+    url = f"https://kalpalabs.dpdns.org/{slug}"
+    ld = ('{"@context": "https://schema.org", "@type": "WebPage", "name": "%s", "url": "%s", "inLanguage": "en", '
+          '"publisher": {"@type": "Organization", "name": "Kalpa Labs", "url": "https://kalpalabs.dpdns.org/"}}') % (title, url)
+    robots = '<meta name="robots" content="noindex">\n' if draft else ""
+    banner = ('<p class="draft" role="note">Draft for review. The highlighted parts are not decided yet, and a lawyer will read '
+              'this page before it goes live.</p>\n') if draft else ""
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{title} · Kalpa Labs, Hyderabad</title>
+<meta name="description" content="{html.escape(desc)}">
+{robots}<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FCFAF4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1912" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{title} · Kalpa Labs">
+<meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:site_name" content="Kalpa Labs">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="https://kalpalabs.dpdns.org/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{ld}</script>
+<link rel="preload" href="/fonts/rozha-one-latin-400-normal.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/fonts/anek-latin-latin-600-normal.woff" as="font" type="font/woff" crossorigin>
+<style>{css()}table{{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:16px}}
+th,td{{text-align:left;vertical-align:top;padding:8px 6px;border-bottom:1px solid var(--rule)}}
+th{{font-weight:600}}
+.todo{{background:color-mix(in srgb,var(--gold) 28%,transparent);color:inherit;padding:0 3px;border-radius:4px}}
+.draft{{border:1px solid var(--gold);border-radius:12px;padding:10px 14px;margin:0 0 20px;background:var(--panel)}}
+@media (max-width:480px){{thead{{display:none}}tr{{display:block;border-bottom:1px solid var(--rule);padding:8px 0}}td{{display:block;border:0;padding:2px 0}}td:first-child{{font-weight:600}}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="home" href="/">← Kalpa Labs</a>
+<main>
+<h1>{title}</h1>
+<p class="meta">{VERSION} · kalpalabs.dpdns.org</p>
+{banner}<section>
+{body.strip()}
+</section>
+</main>
+<footer><p>© 2026 Kalpa Labs · Hyderabad · <a href="/">Home</a> · <a href="/terms">Terms</a> · <a href="/refunds">Refunds</a> · <a href="/shipping">Shipping</a> · <a href="/privacy">Privacy</a></p></footer>
+</div>
+</body>
+</html>
+"""
+
+
+def main():
+    for slug, (title, desc, body) in PAGES.items():
+        out = page(slug, title, desc, body)
+        open(os.path.join(SITE, slug + ".html"), "w", encoding="utf-8").write(out)
+        print(slug, "blanks:", len(re.findall(r'class="todo"', out)))
+
+
+if __name__ == "__main__":
+    main()

@@ -24,16 +24,17 @@ SEL = ("a[href],button,[role=button],[role=tab],summary,input[type=submit],input
        "label:has(input[type=checkbox]),label:has(input[type=radio]),label:has(input[type=file])")
 
 PICK_JS = """sel=>{const vw=innerWidth,vh=innerHeight;
- const ok=el=>{if(el.closest('[data-no-tap]')||el.matches(':disabled'))return null;
-  const r=el.getBoundingClientRect(); if(r.width<24||r.height<24||r.top<0||r.bottom>vh||r.left<0||r.right>vw)return null;
+ const ok=(el,m)=>{if(el.closest('[data-no-tap]')||el.matches(':disabled'))return null;
+  const r=el.getBoundingClientRect(); if(r.width<m||r.height<m||r.top<0||r.bottom>vh||r.left<0||r.right>vw)return null;
   const cs=getComputedStyle(el); if(cs.visibility!=='visible'||+cs.opacity<.5)return null;
   const x=r.left+r.width/2,y=r.top+r.height/2, top=document.elementFromPoint(x,y);
   if(!top||!(top===el||el.contains(top)))return null;
   el.setAttribute('data-tap-test','1'); return {x,y,w:r.width,h:r.height,tag:el.tagName,txt:(el.innerText||el.value||'').trim().slice(0,30)}};
  const all=[...document.querySelectorAll(sel)];
- for(const el of all){const o=ok(el);if(o)return o}
- for(const el of all){const r=el.getBoundingClientRect();if(r.width<24||r.height<24)continue;   // nothing on the first screen: scroll to the first control
-  el.scrollIntoView({block:'center',behavior:'instant'});const o=ok(el);if(o)return o}
+ for(const m of [24,14]){   // a real button first; a page with only text links gets one of those
+  for(const el of all){const o=ok(el,m);if(o)return o}
+  for(const el of all){const r=el.getBoundingClientRect();if(r.width<m||r.height<m)continue;   // nothing on the first screen: scroll to it
+   el.scrollIntoView({block:'center',behavior:'instant'});const o=ok(el,m);if(o)return o}}
  return null}"""
 STATE_JS = """()=>{const b=document.querySelector('.kl-tap'),el=document.querySelector('[data-tap-test]');
  const dot=b&&b.firstElementChild, a=dot&&dot.getAnimations()[0];

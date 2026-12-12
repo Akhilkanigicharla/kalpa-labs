@@ -141,3 +141,18 @@ def test_memory_notes_for_part_iv_english_lines_11_to_15():
     assert "i before e" not in text  # K376's rule has too many exceptions (rejected)
     assert "Part IV English lines 11-15 done 12 Dec 2026" in DOC["review"]["open"]
     assert "although + clause" in DOC["notes"][45]["en"] and "but although" not in DOC["notes"][45]["en"]
+
+
+def test_memory_notes_for_part_iv_english_lines_16_to_19():
+    eng = KIT["papers"][0]["sections"][3]["topics"]
+    assert len(eng) == 19 and [n["topic"] for n in DOC["notes"][51:55]] == eng[15:19]
+    for n in DOC["notes"][51:55]:
+        assert 120 <= len(n["en"]) <= 420 and 60 <= len(n["te"]) <= 420 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][51:55])
+    for fact in ("Simile", "Metaphor", "Personification", "Hyperbole", "Alliteration", "isn't she?",
+                 "won't you?", "shall we?", "aren't I?", "A stitch in time saves nine", "apostrophe", "its"):
+        assert fact in text, fact
+    assert "Part IV English lines 16-19 done 12 Dec 2026, so Part IV is complete" in DOC["review"]["open"]

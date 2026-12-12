@@ -419,11 +419,13 @@
   ],
   "context_chars": 14000,
   "min_items": 8,
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-06T08:55:00Z",
   "output": "00-hq/knowledge/K248.md",
   "updated": "2026-12-06T08:49:46Z",
-  "tries": 1
+  "tries": 1,
+  "reviewed": "2026-12-12T00:40:53Z",
+  "review_note": "says the exam tracker is not built, but 03-kits/tracker-app exists with 58 passing tests; paths and gaps not checked against the repo"
  },
  {
   "id": "K251",
@@ -564,7 +566,7 @@
  },
  {
   "world": "b3",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-07T10:20:00Z",
   "updated": "2026-12-07T10:44:15Z",
   "tries": 1,
@@ -578,7 +580,9 @@
   ],
   "context_chars": 30000,
   "min_items": 20,
-  "output": "00-hq/knowledge/K268.md"
+  "output": "00-hq/knowledge/K268.md",
+  "reviewed": "2026-12-12T00:40:53Z",
+  "review_note": "spellings claimed as seen in job posts with no source; unverifiable, and one row repeats a misspelling as a skill"
  },
  {
   "world": "b3",
@@ -689,11 +693,13 @@
    "03-kits/README.md",
    "03-kits/PLAN.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-09T00:00:00Z",
   "recurring": "faq",
   "updated": "2026-12-08T20:56:32Z",
-  "output": "00-hq/knowledge/R-b3-faq-20261209.md"
+  "output": "00-hq/knowledge/R-b3-faq-20261209.md",
+  "reviewed": "2026-12-12T00:40:53Z",
+  "review_note": "exam dates (GATE 6-21 Feb, UPSC Prelims 23 May 2027) given without a checked source"
  },
  {
   "id": "R-b3-security-20261209",
@@ -706,13 +712,15 @@
    "03-kits/design/eng-check.md",
    "03-kits/README.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-09T00:00:00Z",
   "recurring": "security",
   "playbook": "testing-reality-checker",
   "updated": "2026-12-08T20:58:08Z",
   "tries": 2,
-  "output": "00-hq/knowledge/R-b3-security-20261209.md"
+  "output": "00-hq/knowledge/R-b3-security-20261209.md",
+  "reviewed": "2026-12-12T00:40:53Z",
+  "review_note": "generic rows not tied to 03-kits eng-check findings; suggests a paid Cloudflare load balancer"
  },
  {
   "world": "b3",
@@ -859,12 +867,14 @@
    "03-kits/README.md",
    "03-kits/PLAN.md"
   ],
-  "status": "review",
+  "status": "done",
   "created": "2026-12-10T00:00:00Z",
   "recurring": "tip",
   "playbook": "marketing-content-creator",
   "updated": "2026-12-09T20:44:42Z",
-  "output": "00-hq/knowledge/R-b3-tip-20261210.md"
+  "output": "00-hq/knowledge/R-b3-tip-20261210.md",
+  "reviewed": "2026-12-12T00:40:57Z",
+  "review_note": "retrieval-practice tip, no outside facts, Telugu matches; draft only, not posted"
  },
  {
   "world": "b3",
@@ -1786,7 +1796,7 @@
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-12T00:00:00Z",
   "updated": "2026-12-11T21:32:52Z",
   "tries": 1,
@@ -1798,13 +1808,15 @@
   ],
   "output": "00-hq/knowledge/K377.md",
   "title": "A418 research: facts for TS DSC SGT Part IV 'Language-II English' lines 16-19 (pedagogy)",
-  "details": "For Part IV English lines 16-19 in the kit file (papers[0].sections[3].topics[15:19]), list 4-6 exam facts a D.El.Ed student must know (methods, approaches, assessment), each with one example. One row per fact: n | line | fact | example | source (site name you are sure exists, else UNVERIFIED) | confidence. No invented URLs."
+  "details": "For Part IV English lines 16-19 in the kit file (papers[0].sections[3].topics[15:19]), list 4-6 exam facts a D.El.Ed student must know (methods, approaches, assessment), each with one example. One row per fact: n | line | fact | example | source (site name you are sure exists, else UNVERIFIED) | confidence. No invented URLs.",
+  "reviewed": "2026-12-12T00:40:57Z",
+  "review_note": "used as a cross-check for lines 16-19; its WH-question example is really a yes/no question, not copied"
  },
  {
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-12T00:00:00Z",
   "updated": "2026-12-11T22:41:36Z",
   "tries": 0,
@@ -1816,7 +1828,9 @@
   ],
   "output": "00-hq/knowledge/K378.md",
   "title": "A418 goldfish review: TS DSC SGT Part IV English memory notes 11-15 (an English teacher's read)",
-  "details": "The excerpt holds 5 notes (topics: Reading comprehension, Composition, Vocabulary, One word substitutes, Correction of sentences), each with 'en' and 'te'. Read as a school English teacher. One row per note: n | topic | ok or wrong | wrong phrase (quoted) | correction | Telugu says the same as English? Only flag real grammar or fact errors, not style. No invented sources."
+  "details": "The excerpt holds 5 notes (topics: Reading comprehension, Composition, Vocabulary, One word substitutes, Correction of sentences), each with 'en' and 'te'. Read as a school English teacher. One row per note: n | topic | ok or wrong | wrong phrase (quoted) | correction | Telugu says the same as English? Only flag real grammar or fact errors, not style. No invented sources.",
+  "reviewed": "2026-12-12T00:40:57Z",
+  "review_note": "all 5 notes ok and Telugu matches; no change"
  },
  {
   "world": "b3",
@@ -1853,5 +1867,59 @@
   "output": "00-hq/knowledge/K380.md",
   "title": "A418 research: facts for TS DSC SGT Part V 'Mathematics (content)' lines 6-10",
   "details": "For Part V Mathematics lines 6-10 in the kit file (papers[0].sections[4].topics[5:10]), list 4-6 exam facts a D.El.Ed student must know, each with one worked example whose arithmetic you have checked. One row per fact: n | line | fact | example | source (site name you are sure exists, else UNVERIFIED) | confidence. No invented URLs."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "todo",
+  "created": "2026-12-12T00:00:00Z",
+  "updated": "2026-12-12T00:00:00Z",
+  "tries": 0,
+  "id": "K381",
+  "owner": "Goldfish",
+  "min_items": 4,
+  "read": [
+   "03-kits/exam-kits/memory/ts-dsc-sgt.json#L264-L284"
+  ],
+  "output": "00-hq/knowledge/K381.md",
+  "title": "A418 goldfish review: TS DSC SGT Part IV English memory notes 16-19 (an English teacher's read)",
+  "details": "The excerpt holds 4 notes (topics: Figures of speech, Framing questions and question tags, Proverbs, Punctuation), each with 'en' and 'te'. Read as a school English teacher. One row per note: n | topic | ok or wrong | wrong phrase (quoted) | correction | Telugu says the same as English? Only flag real grammar or fact errors, not style. No invented sources."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "todo",
+  "created": "2026-12-12T00:00:00Z",
+  "updated": "2026-12-12T00:00:00Z",
+  "tries": 0,
+  "id": "K382",
+  "owner": "Echo",
+  "min_items": 5,
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sgt.json"
+  ],
+  "output": "00-hq/knowledge/K382.md",
+  "title": "A418 research: facts for TS DSC SGT Part VI 'Science (content)' lines 1-5",
+  "details": "For Part VI Science lines 1-5 in the kit file (papers[0].sections[5].topics[0:5]), list 4-6 exam facts per line a D.El.Ed student must know (SI units, laws, standard values from NCERT/SCERT class 6-10 science). One row per fact: n | line | fact | source (site name you are sure exists, else UNVERIFIED) | confidence. No invented URLs or numbers."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "todo",
+  "created": "2026-12-12T00:00:00Z",
+  "updated": "2026-12-12T00:00:00Z",
+  "tries": 0,
+  "id": "K383",
+  "owner": "Echo",
+  "min_items": 5,
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sgt.json"
+  ],
+  "output": "00-hq/knowledge/K383.md",
+  "title": "A418 research: facts for TS DSC SGT Part VI 'Science (content)' lines 6-10",
+  "details": "For Part VI Science lines 6-10 in the kit file (papers[0].sections[5].topics[5:10]), list 4-6 exam facts per line a D.El.Ed student must know (SI units, laws, standard values from NCERT/SCERT class 6-10 science). One row per fact: n | line | fact | source (site name you are sure exists, else UNVERIFIED) | confidence. No invented URLs or numbers."
  }
 ]

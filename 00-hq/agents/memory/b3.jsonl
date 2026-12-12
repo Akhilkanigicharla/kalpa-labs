@@ -103,3 +103,4 @@
 {"at": "2026-12-12T02:39Z", "task": "K379", "lesson": "Reviewer rejected 'A418 research: facts for TS DSC SGT Part V 'Mathematics (content)' lines 1-5': wrong maths: 'every integer' has a binary form (only positive integers do); fact 3 labelled unitary method is a percentage rule and repeats fact 4; line 1 fact (binary) is not on the syllabus line"}
 {"at": "2026-12-12T02:40Z", "task": "A418", "lesson": "Maths fact rows from the 20b model over-generalise ('every integer' has a binary form) and repeat rows; re-compute every worked number in Python before a note uses it"}
 {"at": "2026-12-12T02:41Z", "task": "K383", "lesson": "Vigil asked: Limit the list/table of facts to at most 5 items to comply with the list length rule."}
+{"at": "2026-12-12T02:43Z", "task": "K383", "lesson": "Vigil asked: Mark all external facts not found in the repo files as UNVERIFIED.; Ensure confidence and source columns reflect unverified status for external NCERT data."}

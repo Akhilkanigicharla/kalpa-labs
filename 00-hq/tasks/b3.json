@@ -1441,7 +1441,7 @@
   "world": "b3",
   "priority": "P2",
   "owner": "Echo",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-11T02:40:00Z",
   "updated": "2026-12-11T06:46:35Z",
   "tries": 1,
@@ -1450,14 +1450,16 @@
   "min_items": 8,
   "output": "00-hq/knowledge/K360.md",
   "title": "A418 research: facts for the 8 TG TET Paper II English Pedagogy lines (approaches, methods, phonetics, LSRW, CCE)",
-  "details": "For a B.Ed English-method exam, list the facts a teacher candidate must know, one table row per line: (1) history and nature of English, principles of teaching English as a second language; (2) phonetics: number of English phonemes (vowels, diphthongs, consonants) in RP and the IPA; (3) LSRW skills and communicative skills; (4) approach vs method vs technique (Edward Anthony 1963), grammar-translation, direct method, bilingual method (C.J. Dodson), structural approach, communicative approach; (5) teaching structures and vocabulary (situational, substitution tables); (6) TLM in ELT; (7) curriculum and textbooks, NCF 2005 on English; (8) CCE in ELT. Columns: n | line | fact | year/number | source URL | confidence. Give only facts you can source; write UNVERIFIED where you cannot. Do not invent books, years or URLs."
+  "details": "For a B.Ed English-method exam, list the facts a teacher candidate must know, one table row per line: (1) history and nature of English, principles of teaching English as a second language; (2) phonetics: number of English phonemes (vowels, diphthongs, consonants) in RP and the IPA; (3) LSRW skills and communicative skills; (4) approach vs method vs technique (Edward Anthony 1963), grammar-translation, direct method, bilingual method (C.J. Dodson), structural approach, communicative approach; (5) teaching structures and vocabulary (situational, substitution tables); (6) TLM in ELT; (7) curriculum and textbooks, NCF 2005 on English; (8) CCE in ELT. Columns: n | line | fact | year/number | source URL | confidence. Give only facts you can source; write UNVERIFIED where you cannot. Do not invent books, years or URLs.",
+  "reviewed": "2026-12-12T04:38:35Z",
+  "review_note": "RP phoneme count wrong: 20 vowels already include the 8 diphthongs, total is 44 not 52; most rows UNVERIFIED"
  },
  {
   "world": "b3",
   "priority": "P2",
   "owner": "Echo",
   "context_chars": 30000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-11T09:40:00Z",
   "updated": "2026-12-11T06:49:15Z",
   "tries": 1,
@@ -1468,14 +1470,16 @@
   ],
   "output": "00-hq/knowledge/K361.md",
   "title": "A418 goldfish review: TG TET memory notes for the 8 Paper II 'Language II (English): Pedagogy' lines not in Paper I",
-  "details": "The text you get is a slice of 03-kits/exam-kits/memory/tg-tet.json holding notes (fields 'topic', 'en', 'te'). You are a B.Ed English-method lecturer reading it cold. A row may say 'fine' only if you quote, in the 'quoted words' column, one exact sentence (10+ words) copied from that note's 'en' field. Otherwise quote the exact wrong words, say what is wrong, and give the correct fact with a real source (book + author, or an official URL). Also check the Telugu 'te' field says the same as 'en'. Columns: n | topic (first 6 words) | verdict (fine/wrong/unclear) | quoted words | correction + source. Never invent sources; write UNVERIFIED if unsure."
+  "details": "The text you get is a slice of 03-kits/exam-kits/memory/tg-tet.json holding notes (fields 'topic', 'en', 'te'). You are a B.Ed English-method lecturer reading it cold. A row may say 'fine' only if you quote, in the 'quoted words' column, one exact sentence (10+ words) copied from that note's 'en' field. Otherwise quote the exact wrong words, say what is wrong, and give the correct fact with a real source (book + author, or an official URL). Also check the Telugu 'te' field says the same as 'en'. Columns: n | topic (first 6 words) | verdict (fine/wrong/unclear) | quoted words | correction + source. Never invent sources; write UNVERIFIED if unsure.",
+  "reviewed": "2026-12-12T04:38:35Z",
+  "review_note": "all 8 TG TET English pedagogy notes read as fine; no change needed"
  },
  {
   "world": "b3",
   "priority": "P2",
   "owner": "Echo",
   "context_chars": 30000,
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-11T09:40:00Z",
   "updated": "2026-12-11T07:50:21Z",
   "tries": 1,
@@ -1483,7 +1487,9 @@
   "min_items": 6,
   "output": "00-hq/knowledge/K362.md",
   "title": "A418 research: Telangana SCERT English (Classes VI-VIII) academic standards and the CCE formative/summative tools and marks",
-  "details": "List, one row each, the academic standards Telangana SCERT uses for English in Classes VI-VIII, and the CCE pattern (FA1-FA4 tools and marks, SA1/SA2 marks) for English in TS government schools. Columns: n | item | detail | year | source URL | confidence. Use only scert.telangana.gov.in, schooledu.telangana.gov.in or a TS SCERT textbook/teacher handbook PDF; write UNVERIFIED where you cannot source it. Do not invent URLs."
+  "details": "List, one row each, the academic standards Telangana SCERT uses for English in Classes VI-VIII, and the CCE pattern (FA1-FA4 tools and marks, SA1/SA2 marks) for English in TS government schools. Columns: n | item | detail | year | source URL | confidence. Use only scert.telangana.gov.in, schooledu.telangana.gov.in or a TS SCERT textbook/teacher handbook PDF; write UNVERIFIED where you cannot source it. Do not invent URLs.",
+  "reviewed": "2026-12-12T04:38:35Z",
+  "review_note": "CCE mark split and year 2022 unsourced (every source UNVERIFIED); not usable as fact"
  },
  {
   "world": "b3",
@@ -1715,12 +1721,14 @@
    "03-kits/README.md",
    "03-kits/PLAN.md"
   ],
-  "status": "review",
+  "status": "done",
   "created": "2026-12-12T00:00:00Z",
   "recurring": "tip",
   "playbook": "marketing-content-creator",
   "updated": "2026-12-11T18:43:44Z",
-  "output": "00-hq/knowledge/R-b3-tip-20261212.md"
+  "output": "00-hq/knowledge/R-b3-tip-20261212.md",
+  "reviewed": "2026-12-12T04:38:35Z",
+  "review_note": "recall tip fine in EN + TE; draft only, not posted (rule 9)"
  },
  {
   "id": "R-b3-goldfish-20261212",
@@ -1732,11 +1740,13 @@
   "read": [
    "03-kits/PLAN.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-12T00:00:00Z",
   "recurring": "goldfish",
   "updated": "2026-12-11T18:44:35Z",
-  "output": "00-hq/knowledge/R-b3-goldfish-20261212.md"
+  "output": "00-hq/knowledge/R-b3-goldfish-20261212.md",
+  "reviewed": "2026-12-12T04:38:35Z",
+  "review_note": "proposes a 7-day refund and 24-hour support SLA that Akhil never approved; invented policy, not a fix"
  },
  {
   "id": "R-b3-enhance-20261212",
@@ -1937,7 +1947,7 @@
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-12T02:45:00Z",
   "updated": "2026-12-12T02:42:18Z",
   "tries": 0,
@@ -1949,7 +1959,9 @@
   ],
   "output": "00-hq/knowledge/K384.md",
   "title": "A418 goldfish review: TS DSC SGT Part V Maths memory notes 1-5 (a maths teacher's read)",
-  "details": "The excerpt holds 5 notes (number system; HCF/LCM, decimals, squares; units, proportion; percentages, interest, time-work, clocks; algebra identities, exponents), each with 'en' and 'te'. Read as a school maths teacher and re-do every worked number. One row per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct working | Telugu says the same as English? Only flag real maths or fact errors, not style. No invented sources."
+  "details": "The excerpt holds 5 notes (number system; HCF/LCM, decimals, squares; units, proportion; percentages, interest, time-work, clocks; algebra identities, exponents), each with 'en' and 'te'. Read as a school maths teacher and re-do every worked number. One row per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct working | Telugu says the same as English? Only flag real maths or fact errors, not style. No invented sources.",
+  "reviewed": "2026-12-12T04:38:35Z",
+  "review_note": "maths teacher read: all 5 Part V notes ok, Telugu matches"
  },
  {
   "world": "b3",
@@ -1968,5 +1980,59 @@
   "output": "00-hq/knowledge/K385.md",
   "title": "A418 research: facts for TS DSC SGT Part VI 'Science (content)' lines 11-15",
   "details": "For Part VI Science lines 11-15 in the kit file (papers[0].sections[5].topics[10:15]), list 4-6 exam facts a D.El.Ed student must know (class VI-VIII Telangana SCERT level), each with a number, name or law you are sure of. One row per fact: n | line | fact | source (site name you are sure exists, else UNVERIFIED) | confidence. No invented URLs."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "todo",
+  "created": "2026-12-12T04:45:00Z",
+  "updated": "2026-12-12T04:45:00Z",
+  "tries": 0,
+  "id": "K386",
+  "owner": "Goldfish",
+  "min_items": 5,
+  "read": [
+   "03-kits/exam-kits/memory/ts-dsc-sgt.json#L308-L333"
+  ],
+  "output": "00-hq/knowledge/K386.md",
+  "title": "A418 goldfish review: TS DSC SGT Part V Maths memory notes 6-10 (a maths teacher's read)",
+  "details": "The excerpt holds 5 notes (triangles, congruence, similar figures; lines, angles, symmetry; mensuration; mean, median, mode, pie chart; frequency tables, histogram, ogives), each with 'en' and 'te'. Read as a school maths teacher and re-do every worked number. One row per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct working | Telugu says the same as English? Only flag real maths or fact errors, not style. No invented sources."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "todo",
+  "created": "2026-12-12T04:45:00Z",
+  "updated": "2026-12-12T04:45:00Z",
+  "tries": 0,
+  "id": "K387",
+  "owner": "Echo",
+  "min_items": 5,
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sgt.json"
+  ],
+  "output": "00-hq/knowledge/K387.md",
+  "title": "A418 research: facts for TS DSC SGT Part VI 'Science (content)' lines 6-10 (redo of rejected K383)",
+  "details": "For Part VI Science lines 6-10 in the kit file (papers[0].sections[5].topics[5:10]), list 4-6 exam facts per line a D.El.Ed student must know (SI units, laws, standard values from NCERT/SCERT class 6-10 science). One row per fact: n | line | fact | source (site name you are sure exists, else UNVERIFIED) | confidence. No invented URLs; re-check every number."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "todo",
+  "created": "2026-12-12T04:45:00Z",
+  "updated": "2026-12-12T04:45:00Z",
+  "tries": 0,
+  "id": "K388",
+  "owner": "Echo",
+  "min_items": 5,
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sgt.json"
+  ],
+  "output": "00-hq/knowledge/K388.md",
+  "title": "A418 research: facts for TS DSC SGT Part VI 'Science (content)' lines 16-20",
+  "details": "For Part VI Science lines 16-20 in the kit file (papers[0].sections[5].topics[15:20]), list 4-6 exam facts per line a D.El.Ed student must know (SI units, laws, standard values from NCERT/SCERT class 6-10 science). One row per fact: n | line | fact | source (site name you are sure exists, else UNVERIFIED) | confidence. No invented URLs; re-check every number."
  }
 ]

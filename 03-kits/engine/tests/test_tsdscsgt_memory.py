@@ -171,3 +171,19 @@ def test_memory_notes_for_part_v_maths_lines_1_to_5():
                  "8:15", "Rs 1200", "Rs 2100", "20 m/s", "together 6 days", "102² = 10404", "x = 7", "2^10 = 1024"):
         assert fact in text, fact
     assert "Part V Maths lines 1-5 done 12 Dec 2026" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_part_v_maths_lines_6_to_10():
+    maths = KIT["papers"][0]["sections"][4]["topics"]
+    assert [n["topic"] for n in DOC["notes"][60:65]] == maths[5:10]
+    for n in DOC["notes"][60:65]:
+        assert 120 <= len(n["en"]) <= 420 and 60 <= len(n["te"]) <= 420 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][60:65])
+    for fact in ("divides each median 2:1", "tree of 8 m", "RHS", "co-interior angles add to 180", "rotational order 4",
+                 "10 × 7 - 40 = 30", "C = 44 cm", "A = 154", "1 m³ = 1000 litres", "40 ÷ 5 = 8", "gives 6",
+                 "Mode = 3 Median - 2 Mean", "90 degrees", "class mark 15", "at the median"):
+        assert fact in text, fact
+    assert "Part V Maths lines 6-10 done 12 Dec 2026, so Part V is complete" in DOC["review"]["open"]

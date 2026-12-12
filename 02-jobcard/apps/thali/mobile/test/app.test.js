@@ -1,5 +1,5 @@
 // Store app tests: the real screens rendered with React Native Testing Library, tapped the way a customer would.
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { configure, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { readFileSync } from 'fs';
 import path from 'path';
 import App from '../App';
@@ -9,6 +9,8 @@ import { COLORS } from '../theme';
 jest.mock('@react-native-async-storage/async-storage', () => require('@react-native-async-storage/async-storage/jest/async-storage-mock'));
 jest.mock('react-native-safe-area-context', () => require('react-native-safe-area-context/jest/mock').default);
 jest.mock('expo-localization', () => ({ getCalendars: () => [{ timeZone: 'Asia/Kolkata' }], getLocales: () => [{ languageTag: 'en-IN' }] }));
+
+configure({ asyncUtilTimeout: 5000 }); // the first render on a cold CI runner can take over the 1 s default
 
 const NOW = () => new Date(2026, 11, 12, 8, 30); // local time, so the meal guess is breakfast in any time zone
 const memStorage = (init = {}) => {

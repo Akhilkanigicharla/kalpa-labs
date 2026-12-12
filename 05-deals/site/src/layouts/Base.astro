@@ -34,6 +34,8 @@ const ogImage = new URL("/og.png", Astro.site).toString();
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;600&family=Anek+Telugu:wght@400;600&family=JetBrains+Mono:wght@500&family=Rozha+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/tap.css" />
+  <script is:inline src="/tap.js" defer></script>
   {ld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
 </head>
 <body>

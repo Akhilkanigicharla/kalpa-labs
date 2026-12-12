@@ -85,6 +85,7 @@ jobs:
         with: { node-version: "22" }
       - run: node 00-hq/design/vibecheck.test.mjs
       - run: node 00-hq/design/theme.test.mjs
+      - run: python3 00-hq/design/test_tap.py   # tap feedback copies + tags on every public page (Akhil, 12 Dec 2026)
       - run: node 00-hq/agents/tooling.test.mjs
       - run: node 00-hq/mods/smoke.test.mjs
       - run: node 00-hq/agent-engine/flows/test_b4_review_replies.js
@@ -113,7 +114,7 @@ jobs:
     # Every customer tap on the Kalpa Labs site at 390 px, light + dark: nothing covered,
     # no field off-screen, tap targets >= 44 px, chat buttons open the typing box.
     runs-on: ubuntu-24.04  # pinned 13 Nov 2026: ubuntu-latest is 26.04, Playwright 1.56 has no Chromium for it
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -124,6 +125,16 @@ jobs:
       - run: python 00-hq/site/tests/test_seo.py
       - run: python 00-hq/site/tests/test_form_ux.py
       - run: python 00-hq/site/tests/test_chat_button.py
+      - name: Tap feedback at 390 px (light, dark, reduced motion) on the site, apps, tracker, BotBhai, Tab Lifeboat, Ledger Peaks
+        run: |
+          python 00-hq/design/test_tap_feel.py --shots /tmp/tap-shots
+          (cd 03-kits/tracker-app && python build.py --only ssc-cgl --out /tmp/trk) && python 00-hq/design/test_tap_feel.py --site /tmp/trk /ssc-cgl/
+          python 06-finops/site/build.py && python 00-hq/design/test_tap_feel.py --site 06-finops/site/_dist /
+          node 04-extensions/site/build.mjs && python 00-hq/design/test_tap_feel.py --site 04-extensions/site/_dist /index.html /terms.html
+          (cd 01-botbhai/botbhai && python build.py salon) && python 00-hq/design/test_tap_feel.py --site 01-botbhai/botbhai/web/dist / /legal/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: tap-shots, path: /tmp/tap-shots, retention-days: 7, if-no-files-found: ignore }
 
   botbhai:
     runs-on: ubuntu-24.04  # pinned 13 Nov 2026: ubuntu-latest is 26.04, Playwright 1.56 has no Chromium for it

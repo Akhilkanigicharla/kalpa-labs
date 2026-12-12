@@ -15,6 +15,7 @@ const updated = process.env.POLICY_UPDATED || "18 October 2026";
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(path.join(dist, "vendor/fonts"), { recursive: true });
 fs.copyFileSync(path.join(root, "00-hq/design/tokens.css"), path.join(dist, "vendor/tokens.css"));
+for (const f of ["tap.css", "tap.js"]) fs.copyFileSync(path.join(root, "00-hq/design", f), path.join(dist, "vendor", f)); // Kalpa tap feedback
 for (const f of ["anek-latin-latin-600-normal.woff", "anek-latin-latin-700-normal.woff", "rozha-one-latin-400-normal.woff"]) fs.copyFileSync(path.join(root, "00-hq/design/fonts", f), path.join(dist, "vendor/fonts", f));
 fs.cpSync(path.join(here, "..", "src/public/icon"), path.join(dist, "icon"), { recursive: true });
 fs.mkdirSync(path.join(dist, "shots"));

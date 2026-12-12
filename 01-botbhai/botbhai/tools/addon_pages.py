@@ -181,7 +181,7 @@ def style_hash(style):
 def page(path, title, desc, h1, te, lead, body, ld):
     style = TOKENS.read_text().strip() + "\n" + CSS_PAGE
     url = BASE + path
-    csp = (f"default-src 'none'; style-src {style_hash(style)}; img-src 'self'; connect-src 'self'; "
+    csp = (f"default-src 'none'; style-src {style_hash(style)} 'self'; script-src 'self'; img-src 'self'; connect-src 'self'; "
            "base-uri 'none'; form-action 'none'; object-src 'none'")
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -193,7 +193,8 @@ def page(path, title, desc, h1, te, lead, body, ld):
 <meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}/og.png"><meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-<style>{style}</style></head><body>
+<style>{style}</style>
+<link rel="stylesheet" href="/tap.css"><script src="/tap.js" defer></script></head><body>
 <header class="hero"><div class="wrap"><h1>{esc(h1)}</h1>
 <p>{esc(lead)}</p><span class="te" lang="te">{esc(te)}</span></div></header><div class="vine" aria-hidden="true"></div>
 <main class="wrap">

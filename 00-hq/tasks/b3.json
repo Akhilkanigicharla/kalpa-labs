@@ -1759,12 +1759,14 @@
    "03-kits/design/ux-check.md",
    "03-kits/README.md"
   ],
-  "status": "review",
+  "status": "done",
   "created": "2026-12-12T00:00:00Z",
   "recurring": "enhance",
   "updated": "2026-12-11T20:44:48Z",
   "tries": 1,
-  "output": "00-hq/knowledge/R-b3-enhance-20261212.md"
+  "output": "00-hq/knowledge/R-b3-enhance-20261212.md",
+  "reviewed": "2026-12-12T06:41:19Z",
+  "review_note": "Ideas only, not built: placeholder copy, tracker empty state; its sample lines were marked unverified, no facts"
  },
  {
   "world": "b3",
@@ -1910,7 +1912,7 @@
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-12T00:00:00Z",
   "updated": "2026-12-12T00:44:06Z",
   "tries": 0,
@@ -1922,7 +1924,9 @@
   ],
   "output": "00-hq/knowledge/K382.md",
   "title": "A418 research: facts for TS DSC SGT Part VI 'Science (content)' lines 1-5",
-  "details": "For Part VI Science lines 1-5 in the kit file (papers[0].sections[5].topics[0:5]), list 4-6 exam facts per line a D.El.Ed student must know (SI units, laws, standard values from NCERT/SCERT class 6-10 science). One row per fact: n | line | fact | source (site name you are sure exists, else UNVERIFIED) | confidence. No invented URLs or numbers."
+  "details": "For Part VI Science lines 1-5 in the kit file (papers[0].sections[5].topics[0:5]), list 4-6 exam facts per line a D.El.Ed student must know (SI units, laws, standard values from NCERT/SCERT class 6-10 science). One row per fact: n | line | fact | source (site name you are sure exists, else UNVERIFIED) | confidence. No invented URLs or numbers.",
+  "reviewed": "2026-12-12T06:41:19Z",
+  "review_note": "Flame has three zones in NCERT Class 8 (outer blue, middle yellow, inner dark), not two; combustion/coal are NCERT Class 8, not 9/10; 0.02 mm vernier and 'rain gauge taught in class 6' unverified"
  },
  {
   "world": "b3",
@@ -1967,7 +1971,7 @@
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-12T02:45:00Z",
   "updated": "2026-12-12T02:45:05Z",
   "tries": 0,
@@ -1979,13 +1983,15 @@
   ],
   "output": "00-hq/knowledge/K385.md",
   "title": "A418 research: facts for TS DSC SGT Part VI 'Science (content)' lines 11-15",
-  "details": "For Part VI Science lines 11-15 in the kit file (papers[0].sections[5].topics[10:15]), list 4-6 exam facts a D.El.Ed student must know (class VI-VIII Telangana SCERT level), each with a number, name or law you are sure of. One row per fact: n | line | fact | source (site name you are sure exists, else UNVERIFIED) | confidence. No invented URLs."
+  "details": "For Part VI Science lines 11-15 in the kit file (papers[0].sections[5].topics[10:15]), list 4-6 exam facts a D.El.Ed student must know (class VI-VIII Telangana SCERT level), each with a number, name or law you are sure of. One row per fact: n | line | fact | source (site name you are sure exists, else UNVERIFIED) | confidence. No invented URLs.",
+  "reviewed": "2026-12-12T06:41:19Z",
+  "review_note": "Standard school physics, correct; kept as a cross-check for Part VI lines 11-15 (source labels unverified)"
  },
  {
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-12T04:45:00Z",
   "updated": "2026-12-12T04:42:02Z",
   "tries": 0,
@@ -1997,13 +2003,15 @@
   ],
   "output": "00-hq/knowledge/K386.md",
   "title": "A418 goldfish review: TS DSC SGT Part V Maths memory notes 6-10 (a maths teacher's read)",
-  "details": "The excerpt holds 5 notes (triangles, congruence, similar figures; lines, angles, symmetry; mensuration; mean, median, mode, pie chart; frequency tables, histogram, ogives), each with 'en' and 'te'. Read as a school maths teacher and re-do every worked number. One row per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct working | Telugu says the same as English? Only flag real maths or fact errors, not style. No invented sources."
+  "details": "The excerpt holds 5 notes (triangles, congruence, similar figures; lines, angles, symmetry; mensuration; mean, median, mode, pie chart; frequency tables, histogram, ogives), each with 'en' and 'te'. Read as a school maths teacher and re-do every worked number. One row per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct working | Telugu says the same as English? Only flag real maths or fact errors, not style. No invented sources.",
+  "reviewed": "2026-12-12T06:41:19Z",
+  "review_note": "Verdicts right (all 5 notes ok) but its own working has wrong maths: writes 22 - 16 = 6 and says no mode, while the note's examples give 3x8-2x8 and mode 3"
  },
  {
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-12T04:45:00Z",
   "updated": "2026-12-12T04:43:59Z",
   "tries": 1,
@@ -2015,7 +2023,9 @@
   ],
   "output": "00-hq/knowledge/K387.md",
   "title": "A418 research: facts for TS DSC SGT Part VI 'Science (content)' lines 6-10 (redo of rejected K383)",
-  "details": "For Part VI Science lines 6-10 in the kit file (papers[0].sections[5].topics[5:10]), list 4-6 exam facts per line a D.El.Ed student must know (SI units, laws, standard values from NCERT/SCERT class 6-10 science). One row per fact: n | line | fact | source (site name you are sure exists, else UNVERIFIED) | confidence. No invented URLs; re-check every number."
+  "details": "For Part VI Science lines 6-10 in the kit file (papers[0].sections[5].topics[5:10]), list 4-6 exam facts per line a D.El.Ed student must know (SI units, laws, standard values from NCERT/SCERT class 6-10 science). One row per fact: n | line | fact | source (site name you are sure exists, else UNVERIFIED) | confidence. No invented URLs; re-check every number.",
+  "reviewed": "2026-12-12T06:41:19Z",
+  "review_note": "Seasons come from the tilt of Earth's axis, not the Sun's north-south movement; 'Mercury has no atmosphere' is too strong (thin exosphere); all sources just 'NCERT'"
  },
  {
   "world": "b3",
@@ -2035,5 +2045,59 @@
   "title": "A418 research: facts for TS DSC SGT Part VI 'Science (content)' lines 16-20",
   "details": "For Part VI Science lines 16-20 in the kit file (papers[0].sections[5].topics[15:20]), list 4-6 exam facts per line a D.El.Ed student must know (SI units, laws, standard values from NCERT/SCERT class 6-10 science). One row per fact: n | line | fact | source (site name you are sure exists, else UNVERIFIED) | confidence. No invented URLs; re-check every number.",
   "vigil_notes": "FIX:\n- Mark all facts found in the provided repo files as VERIFIED instead of UNVERIFIED, or ensure the DRAFT does not claim all sources are unverified when the repo contains the source text.\n- Reduce the list to at most 5 items per line or overall as requested by Kalpa rules (\"lists of 5 at most\").\n- Remove claims that all sources are unverified if repo facts are present.\n- Ensure plain short English without excessive technical jargon.\n- Check that no rules are violated (no personal data, free tools only)."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "todo",
+  "created": "2026-12-12T06:55:00Z",
+  "updated": "2026-12-12T06:55:00Z",
+  "tries": 0,
+  "id": "K389",
+  "owner": "Goldfish",
+  "min_items": 5,
+  "read": [
+   "03-kits/exam-kits/memory/ts-dsc-sgt.json#L334-L359"
+  ],
+  "output": "00-hq/knowledge/K389.md",
+  "title": "A418 goldfish review: TS DSC SGT Part VI Science memory notes 1-5 (a science teacher's read)",
+  "details": "The excerpt holds 5 notes (measurement; air and water; weather and climate; coal and petroleum; combustion and flame), each with 'en' and 'te'. Read as a school science teacher (NCERT/SCERT Classes 6-8). One row per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | Telugu says the same as English? Only flag real science or fact errors, not style. Re-check every number. No invented sources."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "todo",
+  "created": "2026-12-12T06:55:00Z",
+  "updated": "2026-12-12T06:55:00Z",
+  "tries": 0,
+  "id": "K390",
+  "owner": "Echo",
+  "min_items": 5,
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sgt.json"
+  ],
+  "output": "00-hq/knowledge/K390.md",
+  "title": "A418 research: facts for TS DSC SGT Part VI 'Science (content)' lines 6-10 (redo of rejected K387)",
+  "details": "For Part VI Science lines 6-10 (papers[0].sections[5].topics[5:10]: light, sound, heat, natural phenomena, stars and solar system), list 4-5 exam facts per line from NCERT/SCERT Classes 6-8. One row per fact: n | line | fact | source (textbook class and chapter you are sure of, else UNVERIFIED) | confidence. Careful: seasons come from the tilt of Earth's axis (the Sun's apparent north-south movement is an effect, not the cause). No invented URLs; re-check every number."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "todo",
+  "created": "2026-12-12T06:55:00Z",
+  "updated": "2026-12-12T06:55:00Z",
+  "tries": 0,
+  "id": "K391",
+  "owner": "Echo",
+  "min_items": 5,
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sgt.json"
+  ],
+  "output": "00-hq/knowledge/K391.md",
+  "title": "A418 research: facts for TS DSC SGT Part VI 'Science (content)' lines 21-25",
+  "details": "For Part VI Science lines 21-25 in the kit file (papers[0].sections[5].topics[20:25]), list 4-5 exam facts per line from NCERT/SCERT Classes 6-8 science. One row per fact: n | line | fact | source (textbook class and chapter you are sure of, else UNVERIFIED) | confidence. No invented URLs; re-check every number."
  }
 ]

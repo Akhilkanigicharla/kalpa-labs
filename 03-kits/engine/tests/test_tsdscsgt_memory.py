@@ -187,3 +187,20 @@ def test_memory_notes_for_part_v_maths_lines_6_to_10():
                  "Mode = 3 Median - 2 Mean", "90 degrees", "class mark 15", "at the median"):
         assert fact in text, fact
     assert "Part V Maths lines 6-10 done 12 Dec 2026, so Part V is complete" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_part_vi_science_lines_1_to_5():
+    science = KIT["papers"][0]["sections"][5]
+    assert science["name"] == "Part VI: Science (content)" and len(science["topics"]) == 30
+    assert [n["topic"] for n in DOC["notes"][65:70]] == science["topics"][:5]
+    for n in DOC["notes"][65:70]:
+        assert 120 <= len(n["en"]) <= 420 and 60 <= len(n["te"]) <= 420 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][65:70])
+    for fact in ("stack 10 coins", "1 mL = 1 cm³", "78% nitrogen", "76 cm of mercury", "cholera", "rain gauge",
+                 "about 25 years", "anemometer", "coke (nearly pure carbon", "dead sea organisms",
+                 "ignition temperature", "kJ/kg", "CO2 for oil and electrical fires", "inner dark (unburnt wax vapour)"):
+        assert fact in text, fact
+    assert "Part VI Science lines 1-5 done 12 Dec 2026" in DOC["review"]["open"]

@@ -22,6 +22,6 @@ P = passes, F = failed and fixed in this PR, O = open (needs Akhil or a deploy),
 | 14 | Query your database | – | – | – | P (anon has no grants) | – | P | P | – | – |
 
 Also fixed: Telugu Deals link tampering (test 2/11 for links): deal links must be on a store or affiliate host
-(Amazon, Flipkart, EarnKaro, BankKaro), with no user@host, port, IP, look-alike letters, quotes or generic shorteners.
+(Amazon, Flipkart, Myntra, Ajio, EarnKaro, BankKaro, Cuelinks), with no user@host, port, IP, look-alike letters, quotes or generic shorteners.
 `agents.yml` no longer pastes the `max` input into the shell line.
 Open, low, parked: JobCard phone identity and free-card count (JobCard is parked).

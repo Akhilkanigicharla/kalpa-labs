@@ -62,8 +62,9 @@ BANNED_HOSTS = [
 # Hacker checklist (12 Dec 2026, "link tampering"): a deal link may only go to a store or affiliate network we work with,
 # and must not hide its real host (user@host, ports, spaces, look-alike Unicode). Add a store here only after its
 # affiliate terms are checked. Generic shorteners (bit.ly etc.) are refused: they hide where the reader lands.
-STORE_HOSTS = ["amazon.in", "amzn.to", "amzn.in", "flipkart.com", "fkrt.it", "fktr.in",
-               "earnkaro.com", "ekaro.in", "bankkaro.com"]
+STORE_HOSTS = ["amazon.in", "amzn.to", "amzn.in", "flipkart.com", "fkrt.it", "fktr.in", "myntra.com", "ajio.com",
+               "earnkaro.com", "ekaro.in", "bankkaro.com",
+               "clnk.in", "linksredirect.com"]  # Cuelinks links from affiliate.py, which checks they land on the same product
 REQUIRED_COLUMNS = ["id", "post_at", "text", "link", "price", "price_as_of"]
 
 

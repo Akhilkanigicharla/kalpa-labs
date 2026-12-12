@@ -130,7 +130,8 @@ class TestDisclosureGate(Base):
                 self.refused(link=link)
 
     def test_store_links_pass(self):
-        for link in ["https://www.amazon.in/dp/B0X?tag=k-21", "https://amzn.to/3xyz", "https://dl.flipkart.com/s/abc", "https://ekaro.in/en/xyz"]:
+        for link in ["https://www.amazon.in/dp/B0X?tag=k-21", "https://amzn.to/3xyz", "https://dl.flipkart.com/s/abc", "https://ekaro.in/en/xyz",
+                     "https://fkrt.clnk.in/xY7z", "https://linksredirect.com/?cid=456&source=api&url=https%3A%2F%2Fwww.flipkart.com%2Fx"]:
             with self.subTest(link=link):
                 self.assertEqual(post.link_problem(link), "")
 

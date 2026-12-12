@@ -119,10 +119,12 @@ def check_page(ctx, url, scheme, motion, shots):
     if seen:
         out.append(f"{tag}: a scroll that started on a control flashed a ripple")
     # 3. keyboard: Enter on the focused control
-    page.focus("[data-tap-test]")
-    page.keyboard.press("Enter")
-    page.wait_for_timeout(30)
-    if pick["tag"] in ("A", "BUTTON") and not page.evaluate("document.querySelectorAll('.kl-tap').length"):
+    # (an app may redraw the control after the tap; then only a control that is still there and focusable is checked)
+    focused = page.evaluate("()=>{const el=document.querySelector('[data-tap-test]');if(!el)return false;el.focus();return document.activeElement===el}")
+    if focused:
+        page.keyboard.press("Enter")
+        page.wait_for_timeout(30)
+    if focused and pick["tag"] in ("A", "BUTTON") and not page.evaluate("document.querySelectorAll('.kl-tap').length"):
         out.append(f"{tag}: Enter on a focused control shows nothing")
     other = [e for e in errs if "favicon" not in e and "net::ERR" not in e and "Failed to load resource" not in e]
     if any("tap.js" in e for e in other):

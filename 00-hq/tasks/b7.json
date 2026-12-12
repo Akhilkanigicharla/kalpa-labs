@@ -412,5 +412,59 @@
   "updated": "2026-12-05T22:10:57Z",
   "tries": 1,
   "output": "00-hq/knowledge/K236.md"
+ },
+ {
+  "id": "R-b7-goldfish-20261213",
+  "world": "b7",
+  "priority": "P2",
+  "owner": "Goldfish",
+  "title": "Weekly goldfish review of the trading PLAN.md (risk rules first)",
+  "details": "Read PLAN.md cold. Check stop-loss, daily loss cap and demo-before-real rules are clear. List up to 7 gaps with line refs and one-line fixes. Never suggest trades.",
+  "read": [
+   "07-trading/PLAN.md",
+   "07-trading/README.md"
+  ],
+  "status": "review",
+  "created": "2026-12-13T00:00:00Z",
+  "recurring": "goldfish",
+  "updated": "2026-12-12T18:57:04Z",
+  "kind": "review",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b7-goldfish-20261213.md"
+ },
+ {
+  "id": "R-b7-security-20261213",
+  "world": "b7",
+  "priority": "P1",
+  "owner": "Guard",
+  "title": "Weekly security + engineering review of 07-trading (from its eng-check)",
+  "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
+  "read": [
+   "07-trading/design/eng-check.md",
+   "07-trading/README.md"
+  ],
+  "status": "todo",
+  "created": "2026-12-13T00:00:00Z",
+  "recurring": "security",
+  "playbook": "testing-reality-checker",
+  "updated": "2026-12-12T18:55:53Z",
+  "kind": "review",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 3
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Reduce the table to a maximum of 5 rows (the KALPA rule limits lists to 5 items).  \n- Combine related risks (e.g., merge rate‑limiting and brute‑force protection into one row).  \n- Ensure any new combined row still includes “Exact Fix” and “Test That Proves It”.  \n- Verify the revised table still covers the most critical gaps from the eng‑check.  \n- Keep the language plain English and avoid any price or sales wording."
  }
 ]

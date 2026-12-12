@@ -801,6 +801,77 @@
    "read": [
     "07-trading/research/desk/latest.md"
    ]
+  },
+  {
+   "key": "books",
+   "world": "hq",
+   "owner": "Nidhi",
+   "playbook": "bookkeeper",
+   "kind": "extract",
+   "days": [
+    0
+   ],
+   "priority": "P2",
+   "title": "Weekly books: money in, money out, free-tier headroom (Monday)",
+   "details": "Follow your SOP. Count only what the repo files show: received.csv rows for money in, deploys.csv for Netlify credits. No estimates, no customer names.",
+   "read": [
+    "00-hq/revenue/received.csv",
+    "00-hq/log/deploys.csv",
+    "00-hq/revenue/README.md"
+   ]
+  },
+  {
+   "key": "compliance",
+   "world": "hq",
+   "owner": "Nyaya",
+   "playbook": "compliance-checker",
+   "kind": "review",
+   "days": [
+    2
+   ],
+   "priority": "P1",
+   "context_chars": 24000,
+   "title": "Weekly compliance check of the live company site and privacy notice (Wednesday)",
+   "details": "Follow your SOP. Check the home page and the privacy notice against DPDP, ASCI, TRAI, WhatsApp policy and honest-claims rules. Quote the exact words for every problem.",
+   "read": [
+    "00-hq/site/index.html",
+    "00-hq/site/privacy.html"
+   ]
+  },
+  {
+   "key": "security",
+   "world": "hq",
+   "owner": "Probe",
+   "playbook": "security-reviewer",
+   "kind": "code",
+   "days": [
+    3
+   ],
+   "priority": "P1",
+   "context_chars": 20000,
+   "title": "Weekly code security review of the site chat function (Thursday)",
+   "details": "Follow your SOP. Review the website chat function as an attacker would (input limits, prompt injection, secrets, rate limits, errors, headers). Defensive findings and smallest fixes only.",
+   "read": [
+    "00-hq/site/netlify/functions/chat.mjs"
+   ]
+  },
+  {
+   "key": "pm",
+   "world": "hq",
+   "owner": "Disha",
+   "playbook": "product-manager",
+   "kind": "reasoning",
+   "days": [
+    6
+   ],
+   "priority": "P1",
+   "context_chars": 20000,
+   "title": "Sunday product plan: next week's 5 agent items and Akhil's 3 smallest steps",
+   "details": "Follow your SOP. Use only ids that exist in the roadmap and launch files. Money and launch blockers first.",
+   "read": [
+    "00-hq/SOFT-LAUNCH.md",
+    "00-hq/ROADMAP.md#L14-L70"
+   ]
   }
  ]
 }

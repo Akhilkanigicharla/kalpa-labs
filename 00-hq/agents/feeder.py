@@ -31,8 +31,9 @@ def feed(world, day, root=ROOT, recipes=None):
         task = {"id": tid, "world": world, "priority": r.get("priority", "P2"), "owner": r["owner"],
                 "title": r["title"], "details": r["details"], "read": r.get("read", []), "status": "todo",
                 "created": f"{day:%Y-%m-%d}T00:00:00Z", "recurring": r["key"]}
-        if r.get("playbook"):
-            task["playbook"] = r["playbook"]
+        for f in ("playbook", "kind", "context_chars", "min_items"):  # A479: kind picks the model route
+            if r.get(f):
+                task[f] = r[f]
         queue.append(task)
         added.append(tid)
         open_n += 1

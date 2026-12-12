@@ -2168,9 +2168,9 @@
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-12T10:50:00Z",
-  "updated": "2026-12-12T10:50:00Z",
+  "updated": "2026-12-12T10:41:28Z",
   "tries": 0,
   "min_items": 5,
   "id": "K395",
@@ -2188,8 +2188,8 @@
   "context_chars": 30000,
   "status": "todo",
   "created": "2026-12-12T10:50:00Z",
-  "updated": "2026-12-12T10:50:00Z",
-  "tries": 0,
+  "updated": "2026-12-12T10:42:20Z",
+  "tries": 1,
   "min_items": 5,
   "id": "K396",
   "owner": "Echo",
@@ -2198,7 +2198,8 @@
   ],
   "output": "00-hq/knowledge/K396.md",
   "title": "A418 research: facts for TS DSC SGT Part VI 'Science (content)' lines 16-20",
-  "details": "For Part VI Science lines 16-20 (papers[0].sections[5].topics[15:20]: electricity; states of matter; acids, bases and salts; fibres and plastics; metals and non-metals), list 4-5 exam facts per line, NCERT/SCERT Classes 6-8 level. One row per fact: n | line | fact | source | confidence. Use the exact line topics from the file, never invent chapter names. Write UNVERIFIED for any source you cannot name exactly."
+  "details": "For Part VI Science lines 16-20 (papers[0].sections[5].topics[15:20]: electricity; states of matter; acids, bases and salts; fibres and plastics; metals and non-metals), list 4-5 exam facts per line, NCERT/SCERT Classes 6-8 level. One row per fact: n | line | fact | source | confidence. Use the exact line topics from the file, never invent chapter names. Write UNVERIFIED for any source you cannot name exactly.",
+  "vigil_notes": "FIX:\n- Limit lists or tables to at most 5 items per section to comply with the list length rule."
  },
  {
   "world": "b3",

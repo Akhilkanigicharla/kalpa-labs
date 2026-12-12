@@ -8,7 +8,7 @@ body: Staff Selection Commission (SSC)
 category: central-govt
 official_site: https://ssc.gov.in
 languages: [en]
-checked_on: 2026-12-05
+checked_on: 2026-12-10
 
 stages:
   - {name: "Tier-I · Computer Based Examination, 1 hour: General Intelligence and Reasoning, General Awareness, Quantitative Aptitude, English Comprehension (25 questions, 50 marks and a 15-minute sectional timer each); 0.50 marks cut for each wrong answer; shortlists for Tier-II"}
@@ -19,10 +19,10 @@ stages:
   - {name: "Post preference (online option form) and document verification by the user departments"}
 
 key_dates:
-  - {event: "Result: CGL 2026 Tier-I", status: NOT_ANNOUNCED, date: null, source: "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/writeup_04112026.pdf", note: "Tier-I was held from 30 Sep to 28 Oct 2026; tentative answer keys came on 4 Nov 2026 and challenges closed on 7 Nov 2026 (SSC notice of 04.11.2026, linked). No result on the ssc.gov.in notice board or results list on 5 Dec 2026."}
-  - {event: "Tier-II exam: CGL 2026", status: NOT_ANNOUNCED, date: null, source: "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf", note: "The Notice (linked) says only 'December, 2026' (tentative). No notice giving the days was on ssc.gov.in on 5 Dec 2026."}
+  - {event: "Result: CGL 2026 Tier-I", status: NOT_ANNOUNCED, date: null, source: "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/writeup_04112026.pdf", note: "Tier-I was held from 30 Sep to 28 Oct 2026; tentative answer keys came on 4 Nov 2026 and challenges closed on 7 Nov 2026 (SSC notice of 04.11.2026, linked). No result on the ssc.gov.in notice board on 10 Dec 2026."}
+  - {event: "Tier-II exam: CGL 2026", status: NOT_ANNOUNCED, date: null, source: "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf", note: "The Notice (linked) said 'December, 2026' (tentative). On 10 Dec 2026 the Tier-I result was not out and no Tier-II date was on ssc.gov.in, so expect Tier-II later than December."}
   - {event: "Final result: CGL 2026", status: NOT_ANNOUNCED, date: null, source: "https://ssc.gov.in/home/notice-board", note: ""}
-  - {event: "Notification: next cycle (CGL 2027)", status: NOT_ANNOUNCED, date: null, source: "https://ssc.gov.in/home/notice-board", note: "No CGL 2027 notice or calendar entry on ssc.gov.in on 5 Dec 2026. The CGL 2026 Notice came on 21 May 2026 and applications closed on 25 June 2026 (first 22 June, reopened by the SSC notice of 23.06.2026)."}
+  - {event: "Notification: next cycle (CGL 2027)", status: NOT_ANNOUNCED, date: null, source: "https://ssc.gov.in/home/notice-board", note: "No CGL 2027 notice or calendar entry on ssc.gov.in on 10 Dec 2026. The CGL 2026 Notice came on 21 May 2026 and applications closed on 25 June 2026 (first 22 June, reopened by the SSC notice of 23.06.2026)."}
 
 plan: {topics_per_day: 2, reminder_time: "07:00", revision_days: [1, 3, 7, 21]}
 

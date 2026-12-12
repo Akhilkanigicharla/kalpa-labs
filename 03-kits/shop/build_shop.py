@@ -41,7 +41,8 @@ a{color:var(--accent)}
 .once{display:inline-block;background:var(--accent);color:var(--accent-fg);font-weight:700;border-radius:var(--r-s);padding:4px 10px;margin:8px 0}
 h2{font:400 22px/1.2 var(--f-display);margin:28px 0 8px}
 h3{font-size:17px;margin:0 0 4px}
-.te{font-family:"Anek Telugu",var(--f-body);color:var(--muted);display:block;font-size:15px}
+[lang=te]{font-family:"Noto Sans Telugu",var(--f-body)}
+.te{font-family:"Noto Sans Telugu",var(--f-body);color:var(--muted);display:block;font-size:15px}
 .hero .once{color:var(--accent-fg)}.hero .te{color:var(--hero-mute)}
 .card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-m);padding:16px;margin:10px 0;box-shadow:var(--shadow)}
 .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
@@ -86,11 +87,28 @@ def rupees(n):
     return f"₹{n}"
 
 
+BY_MAIL = "After you pay, the kit comes to the email you give on the payment page within 24 hours."  # Akhil, 10 Dec 2026: kits go out by email
 AGE_LINE = "I am 18 or older, or I am the parent or guardian buying for a student under 18."
 
 
-def pay(kind, label):
-    url = CFG["pay_url"].get(kind, "")
+CATALOG = ROOT / "00-hq" / "site" / "netlify" / "functions" / "_kits" / "catalog.json"
+
+
+def catalog(ds, base):
+    """What the checkout functions may sell, at which price (paise). The order function reads only this, never the browser."""
+    pre, p = _pre(base), CFG["prices"]
+    items = {d["id"]: {"name": f"{d['short']} exam kit", "paise": p["kit"] * 100, "page": f"{pre}/{d['id']}/"} for d in ds}
+    items["bundle"] = {"name": f"Kalpa exam kits bundle (all {len(ds)} kits)", "paise": p["bundle"] * 100, "page": f"{pre}/#buy"}
+    return {"_note": "Written by 03-kits/shop/build_shop.py from shop.json prices (approved 11 Nov 2026). Do not edit by hand.", "items": items}
+
+
+def pay(kind, label, kit=None, base=None):
+    """kit: a kit id. With checkout on (Razorpay keys set in Netlify, shop.json "checkout": true) the button opens our own
+    pay page /pay/<kit>/; otherwise a Razorpay Payment Page link per kit ("kit:<id>") is used if one is set."""
+    if CFG.get("checkout") and kind in ("kit", "bundle"):
+        target = kit if kind == "kit" else "bundle"
+        return f'<a class="btn pay" href="{_pre(base or CFG["base"])}/pay/{_h(target)}/">{_h(label)}</a>'
+    url = (CFG["pay_url"].get(f"kit:{kit}") if kit else "") or CFG["pay_url"].get(kind, "")
     if url:  # A175 (DPDP): the buy link stays greyed until the 18+ / parent-guardian box is ticked (CSS only, no script)
         return (f'<div class="buy"><input type="checkbox" class="agechk" id="age-{kind}" name="age_consent" value="yes">'
                 f'<label class="age" for="age-{kind}">{AGE_LINE}</label>'
@@ -120,11 +138,22 @@ def _origin(base):
     return f"{scheme}://{rest.partition('/')[0]}"
 
 
+FONTS = HERE.parent / "tracker-app" / "web" / "fonts"   # Noto Sans Telugu: the reading font Akhil approved for the kits (5 Dec 2026)
+TE_FONTS = {400: "noto-sans-telugu-telugu-400-normal.woff2", 600: "noto-sans-telugu-telugu-600-normal.woff2"}
+
+
+def font_css(base):
+    """Self-hosted Telugu font (OFL), so Telugu reads the same on every phone instead of each phone's own fallback."""
+    return "".join(f'@font-face{{font-family:"Noto Sans Telugu";src:url({_pre(base)}/fonts/{f}) format("woff2");'
+                   f'font-weight:{"400" if w == 400 else "500 700"};font-display:swap;unicode-range:U+0C00-0C7F,U+200C-200D,U+25CC}}'
+                   for w, f in TE_FONTS.items())
+
+
 def page(path, title, desc, body, ld, base):
     url = base + "/" + path.removesuffix("index.html")
-    style = "\n" + E.TOKENS.read_text(encoding="utf-8") + CSS
+    style = "\n" + font_css(base) + E.TOKENS.read_text(encoding="utf-8") + CSS
     sha = "'sha256-" + base64.b64encode(hashlib.sha256(style.encode("utf-8")).digest()).decode() + "'"
-    csp = (f"default-src 'none'; style-src {sha}; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'")
+    csp = (f"default-src 'none'; style-src {sha}; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'")
     ldj = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -173,8 +202,8 @@ def kit_page(d, base):
 <li><b>Exam-date alerts:</b> a Telegram reminder 7, 3 and 1 days before each official date ({f'{conf} confirmed today' if conf else 'no official date is out yet'}). We add a date after {_h(d['body'])} publishes it.{t('alert')}</li>
 </ul>
 <h2 id="buy">Price</h2><div class="grid">
-<div class="card"><h3>This kit</h3><p class="price">{rupees(p['kit'])}</p><p class="note">One payment, no expiry. No subscription.</p>{pay('kit', f"Buy the {d['short']} kit")}</div>
-<div class="card"><h3>All kits bundle</h3><p class="price">{rupees(p['bundle'])}</p><p class="note">Every kit in the shop, one payment.</p>{pay('bundle', 'Buy the bundle')}</div>
+<div class="card"><h3>This kit</h3><p class="price">{rupees(p['kit'])}</p><p class="note">One payment, no expiry. No subscription. {BY_MAIL}</p>{pay('kit', f"Buy the {d['short']} kit", d['id'], base)}</div>
+<div class="card"><h3>All kits bundle</h3><p class="price">{rupees(p['bundle'])}</p><p class="note">Every kit in the shop, one payment. {BY_MAIL}</p>{pay('bundle', 'Buy the bundle', base=base)}</div>
 </div>
 <h2>Mock tests: use the free ones</h2><div class="card"><p>We do not sell mock tests. Take free mocks wherever you like and log your scores in the kit's mock sheet.{t('mock')}</p>
 {mock_html}<a class="btn alt" href="{_h(d['official_site'])}" rel="noopener" target="_blank">Previous papers: official site</a>
@@ -209,8 +238,8 @@ def home_page(ds, base):
 <p>Mock-test apps sell tests by the month. We sell the plan: what to study each day, what to revise, and a reminder when the official date is out. Pair it with any free mock test.</p>
 <h2>Kits</h2><div class="grid">{cards}</div>
 <h2 id="buy">Prices</h2><div class="grid">
-<div class="card"><h3>One kit</h3><p class="price">{rupees(p['kit'])}</p><p class="note">One payment, no expiry.</p></div>
-<div class="card"><h3>All kits bundle</h3><p class="price">{rupees(p['bundle'])}</p>{pay('bundle', 'Buy the bundle')}</div>
+<div class="card"><h3>One kit</h3><p class="price">{rupees(p['kit'])}</p><p class="note">One payment, no expiry. {BY_MAIL}</p></div>
+<div class="card"><h3>All kits bundle</h3><p class="price">{rupees(p['bundle'])}</p>{pay('bundle', 'Buy the bundle', base=base)}</div>
 <div class="card"><h3>Institutes</h3><p class="price">{rupees(p['institute'])}</p><p class="note">a copy, at least {p['institute_min']} copies.</p>{pay('institute', 'Order for an institute')}</div>
 </div>
 {mini(True)}
@@ -239,6 +268,8 @@ def build(out=DIST, base=None):
         shutil.rmtree(out)
     out.mkdir(parents=True)
     ds = on_sale()
+    if out.resolve() == DIST.resolve():   # only the real shop build writes the checkout price list (tests build elsewhere)
+        CATALOG.write_text(json.dumps(catalog(ds, base), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     pages = {"index.html": home_page(ds, base)} | {f"{d['id']}/index.html": kit_page(d, base) for d in ds}
     for path, (title, desc, body, ld) in pages.items():
         f = out / path
@@ -246,6 +277,9 @@ def build(out=DIST, base=None):
         f.write_text(page(path, title, desc, body, ld, base), encoding="utf-8")
     (out / "404.html").write_text(NOT_FOUND, encoding="utf-8")
     shutil.copy(ROOT / "00-hq" / "site" / "og.png", out / "og.png")
+    (out / "fonts").mkdir()
+    for f in [*TE_FONTS.values(), "OFL-noto.txt"]:
+        shutil.copy(FONTS / f, out / "fonts" / f)
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
     locs = "".join(f"<url><loc>{base}/{p.removesuffix('index.html')}</loc></url>" for p in pages)
     (out / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{locs}</urlset>\n', encoding="utf-8")

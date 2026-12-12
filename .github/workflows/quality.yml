@@ -106,6 +106,7 @@ jobs:
         with: { node-version: "22" }
       - run: npm ci --no-audit --no-fund
         working-directory: 00-hq/site
+      - run: node --test 00-hq/site/tests/kit-pay.test.mjs  # kit checkout, Razorpay API mocked
       - run: node 00-hq/site/tests/chat.test.mjs && node 00-hq/site/tests/limiter.test.mjs && node 00-hq/site/tests/limiter_blobs.test.mjs && node 00-hq/site/tests/load_chat.mjs
 
   site-taps:
@@ -194,6 +195,24 @@ jobs:
       - name: Explainer clip data + checks (A201, video tests skip without ffmpeg)
         working-directory: 03-kits/explainers
         run: python test_clips.py
+
+  kit-shop:
+    # Exam kits on sale: syllabus/date data vs the official texts, and every shop page at 390 px (light + dark taps,
+    # contrast, SEO, the self-hosted Telugu font). Added 10 Dec 2026 so the pages buyers see are tested on every push.
+    runs-on: ubuntu-24.04  # pinned 13 Nov 2026: ubuntu-latest is 26.04, Playwright 1.56 has no Chromium for it
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4   # the pay-page test renders the checkout function's page with node
+        with: { node-version: "22" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends libreoffice-calc-nogui
+      - run: pip install openpyxl==3.1.5 pyyaml==6.0.3 pytest==9.1.1 playwright==1.56.0 && python -m playwright install --with-deps chromium
+      - name: Kit data vs the official syllabus texts and dates
+        run: python -m pytest -q 03-kits/engine/tests
+      - name: Kit shop pages (content, prices, CSP, font, 390 px tap sweep light + dark)
+        run: python -m pytest -q 03-kits/shop/test_shop.py
 
   jobcard:
     runs-on: ubuntu-24.04  # pinned 13 Nov 2026: ubuntu-latest is 26.04, Playwright 1.56 has no Chromium for it

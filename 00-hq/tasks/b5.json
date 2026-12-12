@@ -379,5 +379,33 @@
   "playbook": "marketing-content-creator",
   "updated": "2026-12-11T18:42:15Z",
   "output": "00-hq/knowledge/R-b5-post-20261212.md"
+ },
+ {
+  "id": "R-b5-post-20261213",
+  "world": "b5",
+  "priority": "P2",
+  "owner": "Deals",
+  "title": "Telugu Deals: one channel post template for today's calculator",
+  "details": "Write one Telugu + Tenglish post template that points to one of our calculators (rotate daily). Must include the ASCI 'affiliate link' disclosure. No invented prices or deals: leave {price} placeholders.",
+  "read": [
+   "05-deals/README.md",
+   "05-deals/PLAN.md"
+  ],
+  "status": "todo",
+  "created": "2026-12-13T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-12T18:56:15Z",
+  "kind": "indic",
+  "model": "gemini-3.8-flash",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 3,
+   "complete": 4,
+   "rules": 2
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Remove any price placeholders (e.g., {price}, {original_price}) because nothing is on sale today.\n- Delete the “Offer link” line that suggests a purchase; replace with “opens soon” and a link to the early‑access list.\n- Ensure no wording like “buy now”, “order now”, “available now”, or any payment‑related call‑to‑action appears.\n- Keep the template limited to the calculator description and the “opens soon” notice; avoid mentioning deals with prices.\n- Retain the bilingual (Telugu + Tenglish) format but omit any invented pricing details."
  }
 ]

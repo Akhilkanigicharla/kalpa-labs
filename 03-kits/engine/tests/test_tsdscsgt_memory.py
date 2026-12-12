@@ -221,3 +221,20 @@ def test_memory_notes_for_part_vi_science_lines_6_to_10():
                  "Moon between Sun and Earth (new moon)", "Jupiter largest"):
         assert fact in text, fact
     assert "Part VI Science lines 6-10 done 12 Dec 2026" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_part_vi_science_lines_11_to_15():
+    science = KIT["papers"][0]["sections"][5]["topics"]
+    assert [n["topic"] for n in DOC["notes"][75:80]] == science[10:15]
+    for n in DOC["notes"][75:80]:
+        assert 120 <= len(n["en"]) <= 420 and 60 <= len(n["te"]) <= 420 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][75:80])
+    for fact in ("oscillatory", "120 km in 3 h = 40 km/h", "72 km/h = 20 m/s", "newton (N)", "10 N and 4 N",
+                 "pascal (Pa)", "static > sliding > rolling", "ball bearings", "streamlined",
+                 "20 oscillations in 40 s", "86,400 s", "iron, nickel, cobalt", "Repulsion is the sure test",
+                 "magnetic south pole", "Magnetic induction"):
+        assert fact in text, fact
+    assert "Part VI Science lines 11-15 done 12 Dec 2026" in DOC["review"]["open"]

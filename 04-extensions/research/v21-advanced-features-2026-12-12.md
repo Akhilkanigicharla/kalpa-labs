@@ -25,7 +25,7 @@ Permission baseline (from the Chrome permissions list, https://developer.chrome.
 **3. Arc-style auto-archive of idle tabs**
 - What: tabs left idle for more than N hours (Arc's default is 12, https://resources.arc.net/hc/en-us/articles/19228855311127) close themselves into a searchable "Archive" with one-click restore.
 - Who has it: Arc and Tab Wrangler.
-- Evidence: "The auto-archiving feature alone changed my browsing habits more than any Chrome extension ever did", with tab count falling from about 72 to about 14 (https://dev.to/pickuma/arc-browser-review-18-months-with-a-browser-that-thinks-differently-26o1, Apr 2026) [1src for the numbers].
+- Evidence: "The auto-archiving feature alone changed my browsing habits more than any Chrome extension ever did", and the same reviewer's average open tabs were about 72 in Chrome (Oct 2024) and about 14 in Arc (Apr 2026) (https://dev.to/pickuma/arc-browser-review-18-months-with-a-browser-that-thinks-differently-26o1) [1src: one reviewer, two browsers, not a before-and-after inside Arc; corrected in the 12 Dec 2026 fact check].
 - On-device: yes. Uses `lastAccessed`, `alarms` and storage. It reuses Tab Lifeboat's existing history and trash, which is a natural fit.
 
 **4. Spaces: one-click context switch**
@@ -52,14 +52,14 @@ Permission baseline (from the Chrome permissions list, https://developer.chrome.
 
 **8. Two-way sync across computers**
 - What: Tab Lifeboat already backs up to Drive. This adds live merge between PCs through the same app folder.
-- Who has it: Workona, Toby and Tab Session Manager. Session Buddy (1M users) still says "Does it sync across devices? No." (https://chromewebstore.google.com/detail/session-buddy-tab-bookmar/edacconmaakjimmfgnblocblbcdcpbko).
+- Who has it: Workona, Toby and Tab Session Manager. Session Buddy (1M users) has no sync: its data stays on the device, and its "Understanding and Preventing Data Loss" page says a cloud option with sync is being built (https://sessionbuddy.com/data-reliability; source corrected in the 12 Dec 2026 fact check).
 - Evidence: a Tabs Outliner reviewer cites "cloud sync and automated snapshots" in a rival as the missing piece (Dec 2024, review page above).
 - On-device: free, and the user's own Drive does the storing. No new permission, because Drive is already used.
 
 **9. On-device AI grouping and naming**
 - What: one click sorts the open tabs into named, coloured groups, working from titles and URLs only. Rules based on domain or opener tab are the fallback.
 - Who has it:
-  - Chrome Tab Organizer: cloud, sign-in needed, launched in the US only (https://techcrunch.com/2024/01/23/google-chrome-gains-ai-features-including-a-writing-helper-theme-creator-and-tab-organizer)
+  - Chrome Tab Organizer: needs Google sign-in and launched "starting in the U.S." in Jan 2024 (https://techcrunch.com/2024/01/23/google-chrome-gains-ai-features-including-a-writing-helper-theme-creator-and-tab-organizer). Corrected 12 Dec 2026: Google's help page now lists "Organize your tabs" among features that may use on-device AI (https://support.google.com/chrome/answer/16961953), and where it is offered today is unsettled (sources say US only, or "a supported region").
   - Opera Tab Islands: automatic, on by default (https://www.opera.com/features/tab-islands)
   - Toby "Smart features": paid plans only
 - Evidence: big browsers ship it by default, but the stand-alone AI tab extensions I checked have tiny adoption: 5 users (https://chromewebstore.google.com/detail/fenndkmfmgdkhlcdmcodgfnopkagigfn) and 19 users (https://chromewebstore.google.com/detail/hcpbchmdcjbgbmjihnenbfalepcdncnb). So it should be a free add-on, not the headline.

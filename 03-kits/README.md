@@ -2,7 +2,7 @@
 
 **What it is:** Google Sheets kits for exam aspirants (GATE, UPSC) and tax/SIP planning.
 **Status (13 Oct 2026):** Planned. Kit #1 (GATE) is built by agents first; selling needs Razorpay (Launch phase).
-**Price:** ₹199–299 per kit, ₹499 bundle.
+**Price:** ₹199 a kit, ₹499 bundle (all 6 kits), institute ₹99 a copy (30 minimum); decided, not on sale until the payment keys are set (`00-hq/agents/company-facts.md`).
 
 ## What's in this folder
 

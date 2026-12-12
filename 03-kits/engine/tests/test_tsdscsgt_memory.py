@@ -273,3 +273,22 @@ def test_memory_notes_for_part_vi_science_lines_21_to_25():
                  "1665", "Robert Brown", "lack a nuclear membrane", "suicide bags", "meiosis gives 4", "epithelial"):
         assert fact in text, fact
     assert "Part VI Science lines 21-25 done 12 Dec 2026" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_part_vi_science_lines_26_to_30():
+    science = KIT["papers"][0]["sections"][5]["topics"]
+    assert len(science) == 30 and [n["topic"] for n in DOC["notes"][90:95]] == science[25:30]
+    for n in DOC["notes"][90:95]:
+        assert 120 <= len(n["en"]) <= 490 and 60 <= len(n["te"]) <= 560 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][90:95])
+    for fact in ("Xylem", "phloem", "stomata", "pitcher plant", "Potato and ginger are stems", "pistil",
+                 "Kharif", "Oviparous", "viviparous", "night blindness", "scurvy", "kwashiorkor", "Cataract",
+                 "Murrah", "Operation Flood", "Abiotic", "about 10%", "pneumatophores", "methane", "Jim Corbett (1936)",
+                 "Rhizobium", "Primary pollutants", "marble cancer", "Montreal Protocol 1987", "decibels",
+                 "Catla (surface), Rohu (middle) and Mrigal (bottom)", "Bombyx mori", "broilers", "Ranikhet",
+                 "National Egg Coordination Committee"):
+        assert fact in text, fact
+    assert "Part VI Science lines 26-30 done 13 Dec 2026, so Part VI is complete" in DOC["review"]["open"]

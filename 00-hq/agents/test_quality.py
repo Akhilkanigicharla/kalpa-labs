@@ -128,5 +128,35 @@ class FactsCheck(unittest.TestCase):
         self.assertEqual(F.check("Fee ₹34.50", "", allowed=set(), kind="code"), [])
 
 
+class CompanyFacts(unittest.TestCase):
+    """12 Dec 2026: every agent and every judge reads the locked company facts; nothing priced may be called on sale."""
+    def test_real_facts_file_has_the_decisions(self):
+        f = R.company_facts()
+        for must in ("NOTHING", "₹999 per campaign", "₹4,999 per website", "$1.99 a week", "$12 lifetime", "₹299 / $9",
+                     "₹499 / $15", "20-minute call", "7 days", "₹99", "₹399", "$9.99", "all 6 kits"):
+            self.assertIn(must, f)
+        self.assertLessEqual(len(f), 3000)  # fits the free models' small context next to the task files
+
+    def test_writer_and_judge_both_see_the_facts(self):
+        root = tempfile.mkdtemp()
+        os.makedirs(os.path.join(root, "00-hq/agents"))
+        with open(os.path.join(root, R.FACTS_FILE), "w") as fh:
+            fh.write("ON SALE TODAY: NOTHING. Photo Studio ₹99.")
+        post = fake_post(["Photo Studio costs ₹99 and opens soon.", "SCORES accuracy=4 usefulness=4 complete=4 rules=4\nPASS"])
+        R.RUN_SKIP.clear(); R.USAGE.clear()
+        res = R.work({"id": "T5", "title": "Photo Studio caption", "owner": "Kavi"}, {"GROQ_API_KEY": "g"}, post, root)
+        self.assertIn("ON SALE TODAY: NOTHING", post.calls[0][1]["messages"][1]["content"])
+        self.assertIn("ON SALE TODAY: NOTHING", post.calls[1][1]["messages"][1]["content"])
+        self.assertTrue(R.vigil_ok(res["verdict"]))
+
+    def test_sale_claim_next_to_a_price_is_flagged(self):
+        c = lambda t: F.check(t, "", allowed={"99", "199"})
+        self.assertTrue(any(i.startswith("sale claim") for i in c("Photo Studio ₹99 - buy now!")))
+        self.assertTrue(any(i.startswith("sale claim") for i in c("Kits at ₹199, available now")))
+        self.assertEqual(c("The free tracker is available now."), [])  # free, no price
+        self.assertEqual(c("Photo Studio ₹99, opens soon."), [])
+        self.assertEqual(F.check("Pro is $2.99 a month (₹149)", "", root=F.ROOT), [])  # prices from company-facts.md
+
+
 if __name__ == "__main__":
     unittest.main()

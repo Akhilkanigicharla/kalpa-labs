@@ -62,4 +62,4 @@ These are goals, not forecasts. The dashboard shows the real numbers from store 
 - Roadmap items are A105–A113 and C52–C54.
 
 ## Prices approved by Akhil (11 Nov 2026, A213)
-Core free for ever: save and restore with no daily limit, imports (OneTab, Session Buddy JSON/CSV/text), local snapshots, backup file. Pro (Drive backup + cross-device restore): $2.99/month or $24 lifetime. Not shown in the product or site until Pro can really be bought (guard test in `src/tests/site.test.ts`).
+Core free for ever: save and restore with no daily limit, imports (OneTab, Session Buddy JSON/CSV/text), local snapshots, backup file. Pro (Drive backup + cross-device restore): $1.99 a week, $2.99 a month or $12 lifetime (₹99 / ₹149 / ₹599; Akhil, 12 Dec 2026, `00-hq/agents/company-facts.md`). Not shown in the product or site until Pro can really be bought (guard test in `src/tests/site.test.ts`).

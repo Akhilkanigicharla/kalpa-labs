@@ -41,5 +41,10 @@
       "<rootDir>/node_modules"
     ],
     "rootDir": "."
+  },
+  "overrides": {
+    "tar": "8.1.7",
+    "image-size": "2.3.0",
+    "postcss": "8.5.35"
   }
 }

@@ -39,8 +39,9 @@ cd 02-jobcard/apps/thali/mobile && npm ci --ignore-scripts && npm test          
 npx expo export --platform web --output-dir dist && python3 test/tap_sweep.py  # 390 px, light + dark
 npx expo start                                                                  # open in Expo Go on a phone
 ```
-`npm audit` lists build-tool advisories (glob, tar, postcss, image-size inside the Expo CLI and Metro); they run on
-the build machine, not in the app. Re-check when moving to the next Expo SDK.
+`package.json` overrides pin patched tar, image-size and postcss inside the Expo CLI and Metro (the repo's dependency
+audit fails on any high advisory). Jest, the web build and the tap sweep pass with them. The moderate advisories left are
+build tools that run on the build machine, not in the app. Drop the overrides when moving to the next Expo SDK.
 
 ## Before "go"
 1. **A487 food values**: run the QA workflow; a person checks flagged rows against IFCT 2017 / INDB (INDB has no licence file: ask the authors before copying values).

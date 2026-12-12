@@ -1,6 +1,6 @@
 // v2.1: "Group by site" and quick switch. Both run on this computer only: no AI service, no network.
 // Group by site is the private, works-everywhere answer to AI tab grouping (research #9: Chrome's own Tab Organizer
-// is cloud-based and US-only; on-device Gemini Nano needs 16 GB RAM or a 4 GB GPU, so most laptops can't run it).
+// needs Google sign-in and launched in the US first; fact check 12 Dec 2026: Google now says it may run on-device).
 
 /** "www.youtube.com" -> "youtube.com"; null for anything that isn't a web page. */
 export function siteOf(url: string): string | null {

@@ -8,6 +8,8 @@ import { type Row, renderSessions } from "../../lib/session-ui";
 import { backupReminder, daysAgo } from "../../lib/tools";
 import { translate } from "../../lib/i18n";
 import { LANG, startI18n } from "../../lib/i18n-dom";
+/** A confirmation box in the person's language (a browser confirm() is never translated by the page). */
+const ask = (text: string) => confirm(translate(text, LANG));
 void startI18n().then((l) => { for (const o of document.querySelectorAll<HTMLOptionElement>("#rest-after option, #archive-after option, #restore-mode option, #diff-since option")) o.textContent = translate(o.textContent ?? "", l); });   // v0.6: Romanian (and later more) without touching the English text below
 
 type Status = { planKind: "free" | "trial" | "pro"; trialEnds: number | null; insights: "yes" | "no" | null; lastSnapshot: number | null; lastFileAt: number | null; sessions: number; persisted: boolean; plan: "free" | "pro"; every: number; limits: { freeAutoSnapshots: number; proAutoDays: number } };
@@ -50,7 +52,7 @@ async function drawTrash() {
     const back = document.createElement("button"); back.type = "button"; back.textContent = "Put back"; back.setAttribute("aria-label", `Put back ${s.name}`);
     back.onclick = async () => { const x = await send({ type: "undelete", id: s.id }); if (!x.ok) back.textContent = err(x.error); await refresh(); };
     const gone = document.createElement("button"); gone.type = "button"; gone.className = "ghost"; gone.textContent = "Delete forever"; gone.setAttribute("aria-label", `Delete ${s.name} forever`);
-    gone.onclick = async () => { if (confirm(`Delete "${s.name}" forever? This can't be undone.`)) { await send({ type: "delete-forever", id: s.id }); await drawTrash(); } };
+    gone.onclick = async () => { if (ask(`Delete "${s.name}" forever? This can't be undone.`)) { await send({ type: "delete-forever", id: s.id }); await drawTrash(); } };
     li.append(meta, back, gone); ul.append(li);
   }
 }
@@ -257,7 +259,7 @@ $("find").addEventListener("input", () => {
 });
 
 const cleanup = async (mode: "dupes" | "stale") => {
-  if (!confirm("Close these tabs? All open tabs are saved first as \"Before cleanup\", so you can restore them.")) return;
+  if (!ask("Close these tabs? All open tabs are saved first as \"Before cleanup\", so you can restore them.")) return;
   const r = await send<{ closed: number }>({ type: "cleanup", name: mode });
   $("clean-preview").textContent = r.ok ? `Closed ${plural(r.closed, "tab")}. Restore "Before cleanup" to undo.` : err(r.error); await refresh();
 };
@@ -328,7 +330,7 @@ $("drive-now").addEventListener("click", async () => {
   await driveRefresh(); if ((document.getElementById("drive-box") as HTMLDetailsElement).open) void driveFiles();
 });
 $("drive-off").addEventListener("click", async () => {
-  if (!confirm("Stop backing up to Google Drive? Backups already in your Drive stay there and can be restored if you connect again.")) return;
+  if (!ask("Stop backing up to Google Drive? Backups already in your Drive stay there and can be restored if you connect again.")) return;
   await send({ type: "drive-disconnect" }); driveMsg("Disconnected. Your tabs are only on this computer now.", true); await driveRefresh();
 });
 $("drive-check").addEventListener("click", async () => {
@@ -353,7 +355,7 @@ $("lock-on").addEventListener("click", async () => {
   await driveRefresh();
 });
 $("lock-off").addEventListener("click", async () => {
-  if (!confirm("Stop locking new backups? Backups that are already locked still need your passphrase to open.")) return;
+  if (!ask("Stop locking new backups? Backups that are already locked still need your passphrase to open.")) return;
   const r = await send<{ warn?: string }>({ type: "drive-unlock" });
   lockMsg(r.ok ? "New backups are no longer locked." : err(r.error), r.ok); await driveRefresh();
 });
@@ -378,7 +380,7 @@ async function snoozedRefresh() {
     const open = document.createElement("button"); open.type = "button"; open.textContent = "Open now";
     open.onclick = async () => { open.disabled = true; const r2 = await send({ type: "snooze-open", id: x.id }); if (!r2.ok) tidyMsg(err(r2.error), false); await snoozedRefresh(); };
     const drop = document.createElement("button"); drop.type = "button"; drop.className = "ghost"; drop.textContent = "Cancel";
-    drop.onclick = async () => { if (!confirm("Cancel this snooze? The tab won't come back by itself.")) return; const r2 = await send({ type: "snooze-cancel", id: x.id }); if (!r2.ok) tidyMsg(err(r2.error), false); await snoozedRefresh(); };
+    drop.onclick = async () => { if (!ask("Cancel this snooze? The tab won't come back by itself.")) return; const r2 = await send({ type: "snooze-cancel", id: x.id }); if (!r2.ok) tidyMsg(err(r2.error), false); await snoozedRefresh(); };
     li.append(meta, open, drop); return li;
   }));
 }

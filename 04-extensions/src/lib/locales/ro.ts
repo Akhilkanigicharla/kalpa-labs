@@ -261,4 +261,10 @@ export const RO: Dict = {
   "Your saved sessions on every computer you use, synced through your own Google Drive": "Sesiunile salvate pe fiecare calculator pe care îl folosești, sincronizate prin propriul tău Google Drive",
   "Auto-archive tabs you haven't used for a day, saved first so nothing is lost": "Arhivare automată a filelor nefolosite de o zi, salvate întâi ca să nu se piardă nimic",
   "Up to 12 spaces (Free has 3)": "Până la 12 spații (Free are 3)",
+  // 12 Dec 2026 triple check: the confirmation boxes were English in every language
+  "Delete \"{s}\" forever? This can't be undone.": "Ștergi definitiv „$1”? Acțiunea nu poate fi anulată.",
+  "Close these tabs? All open tabs are saved first as \"Before cleanup\", so you can restore them.": "Închizi aceste file? Toate filele deschise sunt salvate întâi ca „Before cleanup”, ca să le poți restaura.",
+  "Stop backing up to Google Drive? Backups already in your Drive stay there and can be restored if you connect again.": "Oprești copiile în Google Drive? Copiile aflate deja în Drive rămân acolo și pot fi restaurate dacă te conectezi din nou.",
+  "Stop locking new backups? Backups that are already locked still need your passphrase to open.": "Nu mai blochezi copiile noi? Copiile deja blocate au nevoie în continuare de fraza ta de acces ca să fie deschise.",
+  "Cancel this snooze? The tab won't come back by itself.": "Anulezi amânarea? Fila nu va mai reveni singură.",
 };

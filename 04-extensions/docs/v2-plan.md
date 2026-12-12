@@ -36,7 +36,7 @@ Free stays as it is (unlimited saving, restoring, imports, last 3 snapshots, bac
 | Monthly | $3.99 | €3.99 | ₹249 |
 | Lifetime | $19 | €19 | ₹999 |
 
-Anchors (rivals, 12 Dec 2026): Tabs Outliner $15 once (Drive backup); Toby $6/month; Workona $7/month (one source);
+Anchors (rivals, 12 Dec 2026): Tabs Outliner $15 once (Drive backup); Toby $6/month; Workona $7/month (Capterra only; Workona hides its prices);
 Partizion $10–12/month. Weekly $1.99 is his "like 2"; at that price about a quarter goes to fees.
 
 ## Akhil's steps before Pro can sell (laptop)
@@ -55,7 +55,7 @@ Built, all on this computer, no new install warning, no paid API:
 | Tab rest: unload idle tabs (off by default; 15 min to 2 h), "Rest other tabs" button | Auto Tab Discard, Chrome Memory Saver | `lib/rest.ts` `toRest`, `tabs.discard` |
 | Auto-archive (Pro): tabs unused 12 h / 1 day / 3 days are saved as "Archived tabs", then closed | Arc (12 h default) | `lib/rest.ts` `toArchive` |
 | Snooze a tab (right-click a page, or the popup): comes back at 1 h / 3 h / 8 PM / 9 AM / Saturday / Monday | Tab Snooze (4.9 rating) | `lib/snooze.ts`, `alarms` |
-| Group by site in one click (private alternative to cloud AI grouping) | Chrome Tab Organizer (cloud, US only) | `lib/sites.ts` `groupBySite` |
+| Group by site in one click (private alternative to cloud AI grouping) | Chrome Tab Organizer (needs Google sign-in; launched in the US first) | `lib/sites.ts` `groupBySite` |
 | Quick switch: the search box finds open tabs first and jumps to them | Arc command bar, Chrome Tab Search | `lib/sites.ts` `findOpen`, popup |
 | Keep Tab Lifeboat open on the side (Chrome side panel) | Arc sidebar, Sidebery, Tabs Outliner | `sidePanel` permission (no warning) |
 Next from the research (not built yet): Spaces (one-click switch between Work / Study), lazy restore, two-way Drive sync between computers, on-device AI grouping on capable laptops, session diff, split-view save.

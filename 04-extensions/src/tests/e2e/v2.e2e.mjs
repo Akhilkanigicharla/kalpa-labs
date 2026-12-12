@@ -124,12 +124,12 @@ try {
   check(sy.ok && (sy.warn || sy.added === 0), `Pro (trial): sync turns on; without Google sign-in it says so: "${sy.warn ?? "nothing to add"}"`);
   await msg({ type: "sync-set", name: "off" });
   const dn = await msg({ type: "drive-now" });
-  check(!dn.ok && typeof dn.error === "string" && dn.error.length < 200, `Drive backup before sign-in gives a plain message: "${dn.error}"`);
+  check(dn.ok && dn.uploaded === false, "Back up now before Google sign-in uploads nothing and breaks nothing (the button only shows once connected)");
 
   console.log("What changed?");
   const H = 3600e3;
   const r0 = await msg({ type: "restore-backup", text: JSON.stringify({ format: "tab-lifeboat-backup", version: 1, exportedAt: "", sessions: [
-    { id: "then", name: "Auto snapshot", kind: "auto", createdAt: Date.now() - 2 * H, windows: [{ groups: [], tabs: [{ url: `${A}/gone1`, title: "Gone 1" }, { url: `${A}/gone2`, title: "Gone 2" }, { url: `${A}/s1`, title: "s1" }] }] }] }) });
+    { id: "then", name: "Auto snapshot", kind: "auto", createdAt: Date.now() - 2 * H, windows: [{ groups: [], tabs: [{ url: `${A}/gone1`, title: "Gone 1" }, { url: `${A}/gone2`, title: "Gone 2" }, { url: `${A}/pin`, title: "Pinned, still open" }] }] }] }) });
   check(r0.ok, "an older snapshot is in place");
   const d = await msg({ type: "diff", name: "hour" });
   check(d.ok && d.goneCount === 2 && d.gone.map((t) => t.title).sort().join() === "Gone 1,Gone 2", `pages closed in the last hour: ${d.gone?.map((t) => t.title).join(", ")}`);

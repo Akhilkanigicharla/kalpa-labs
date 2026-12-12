@@ -39,3 +39,12 @@ test('kit: ready only when the syllable has enough checked names; counts every s
   const k = K.buildKit(J, D, N, birth);
   assert.equal(k.ready, k.names.filter((n) => n.own).length >= K.MIN_NAMES);
 });
+
+test('candidate names never reach the app or the kit before review', () => {
+  const fs = require('node:fs'), path = require('node:path');
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  assert.doesNotMatch(html, /candidates|review-sheet|research\//);
+  for (const f of ['app.js', 'kit.js', 'names.js', 'core.js']) {
+    assert.doesNotMatch(fs.readFileSync(path.join(__dirname, '..', 'src', f), 'utf8'), /name-candidates|review-sheet/, f);
+  }
+});

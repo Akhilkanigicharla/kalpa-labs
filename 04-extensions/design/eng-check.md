@@ -14,7 +14,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py extension --md`; the re
 | Pagination + Limits (every list read has limit= or pages) | PASS | no unbounded list reads |
 | Failover (AI calls fall back to another model or a fixed reply) | PASS | no AI calls |
 | Graceful Degradation (browser fetch failures are caught) | PASS | 1 file(s) call the server, all catch errors |
-| Performance Budgets (page + JS < 250 KB) | PASS | index.html: 16 KB |
+| Performance Budgets (page + JS < 250 KB) | PASS | index.html: 18 KB |
 | Timeouts (every server fetch() call has signal: AbortSignal.timeout) | PASS | 0 server file(s) checked per call |
 | Authentication: login safety (tokens, JWT, roles, OTP, default passwords, account-exists replies) | PASS | no token in localStorage, JWTs verified, no default passwords |
 | Cookies, logs, redirects (COOKIE-FLAGS, LOG-SECRET, OPEN-REDIRECT) | PASS | no cookie missing HttpOnly/Secure/SameSite, no secret logged, no request-built redirect |
@@ -137,3 +137,11 @@ Machine rows come from `python3 00-hq/tools/eng_check.py extension --md`; the re
 | 111 | Pagination + Limits | done: no list reads (eng_check 111 PASS) |
 | 112 | Failover | not relevant: no AI calls |
 | 113 | Graceful Degradation | done: Drive backup errors are caught and named (offline, signed-out, quota, busy); the extension keeps saving tabs locally and retries in an hour (src/lib/drive.ts) |
+
+## 2.0 to 2.2 additions (triple check, 12 Dec 2026)
+- Input validation: every new message type (rest, archive, snooze, group, sync, spaces, diff, restore mode) is in the allowlist in `lib/messages.ts` and checks its own values (choices lists, name rules); a made-up choice is refused (tested in `v2.e2e.mjs`).
+- Limits: snoozed tabs 500, spaces 12 (Free 3), What changed? list 200, remembered passphrases 5, sync tombstones 2,000, tab rest 200 per run, group by site 20 groups per window.
+- Concurrency: one space switch, one restore, one Drive run and one sync at a time; snooze list changes go one at a time.
+- Graceful degradation: sync and Drive without Google sign-in do nothing and say so; restoring 100 tabs keeps 99 asleep (tested in a real browser, 5.3 s).
+- Data safety: switching spaces never closes a tab it could not save (local files, settings pages; bug found and fixed 12 Dec 2026).
+- Updates: CI now updates real saved data from the store version (0.7.0) and from 2.1 to this build (`upgrade.e2e.mjs`).

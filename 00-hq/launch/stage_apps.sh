@@ -14,7 +14,7 @@ cd "$R"
 copy() { # $1 repo folder, $2 target under /apps
   local dst="$S/apps/$2"; rm -rf "$dst"; mkdir -p "$dst"
   git archive HEAD "$1" | tar -x -C "$dst" --strip-components="$(echo "$1" | tr -cd / | wc -c | awk '{print $1+1}')"
-  rm -rf "$dst/test" "$dst/tests" "$dst/research" "$dst/design" "$dst/netlify.toml" "$dst/package.json" "$dst/package-lock.json" "$dst/README.md" "$dst/CLAUDE.md"
+  rm -rf "$dst/test" "$dst/tests" "$dst/tools" "$dst/research" "$dst/design" "$dst/netlify.toml" "$dst/package.json" "$dst/package-lock.json" "$dst/README.md" "$dst/CLAUDE.md"
 }
 copy 02-jobcard/apps/photo-studio photo
 copy 02-jobcard/apps/jyotish jyotish

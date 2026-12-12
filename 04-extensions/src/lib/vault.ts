@@ -55,11 +55,19 @@ export function header(b: Uint8Array): { iterations: number; salt: Uint8Array; i
 
 export const WRONG = "That passphrase doesn't open this backup. Check it and try again.";
 
-/** Opens a locked backup with a stored key (same salt) or the passphrase the person typed. */
-export async function unlock(b: Uint8Array, opts: { vault?: VaultKey | null; passphrase?: string }): Promise<Uint8Array> {
+const fits = (v: VaultKey | null | undefined, h: { iterations: number; salt: Uint8Array }) =>
+  !!v && v.iterations === h.iterations && v.salt.length === h.salt.length && v.salt.every((x, i) => x === h.salt[i]);
+/** v2.2: the key that opens this file, made from the passphrase and the file's own salt (kept so sync can open the
+ *  other computers' locked backups after the passphrase was typed once). */
+export async function keyFor(b: Uint8Array, passphrase: string): Promise<VaultKey> {
+  const h = header(b); return { key: await deriveKey(passphrase, h.salt, h.iterations), salt: h.salt, iterations: h.iterations };
+}
+/** Opens a locked backup with a stored key (same salt: this computer's own, or one remembered for another computer)
+ *  or the passphrase the person typed. */
+export async function unlock(b: Uint8Array, opts: { vault?: VaultKey | null; known?: VaultKey[]; passphrase?: string }): Promise<Uint8Array> {
   const h = header(b);
-  const sameSalt = !!opts.vault && opts.vault.iterations === h.iterations && opts.vault.salt.length === h.salt.length && opts.vault.salt.every((x, i) => x === h.salt[i]);
-  const key = sameSalt ? opts.vault!.key : opts.passphrase ? await deriveKey(opts.passphrase, h.salt, h.iterations) : null;
+  const stored = [opts.vault, ...(opts.known ?? [])].find((v) => fits(v, h));
+  const key = stored ? stored.key : opts.passphrase ? await deriveKey(opts.passphrase, h.salt, h.iterations) : null;
   if (!key) throw new LockedError();
   try {
     return new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: h.iv as BufferSource }, key, b.slice(HEAD) as BufferSource));

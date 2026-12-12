@@ -56,6 +56,15 @@
         <button id="panel" type="button" class="tool" hidden>Keep open on the side</button>
         <p id="tools-msg" class="hint" role="status" aria-live="polite"></p>
       </section>
+      <section class="spaces" aria-labelledby="spaces-h">
+        <div class="list-head"><h2 id="spaces-h">Spaces</h2></div>
+        <div id="space-list" class="space-list"></div>
+        <div class="space-form">
+          <input id="space-name" type="text" maxlength="60" autocomplete="off" placeholder="Name this window, e.g. Work" aria-label="Name for a new space made from this window" />
+          <button id="space-add" type="button" class="tool">Save as space</button>
+        </div>
+        <p id="space-msg" class="hint" role="status" aria-live="polite"></p>
+      </section>
       <div class="list-head"><h2>Saved sessions</h2><span id="count" class="count"></span></div>
       <ul id="list" class="sess-list" aria-live="polite" aria-busy="true"><li class="empty">Loading…</li></ul>
       <p id="nudge" class="hint" role="status" aria-live="polite" hidden></p>

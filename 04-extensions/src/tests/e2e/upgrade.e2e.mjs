@@ -44,6 +44,11 @@ const gone = await msg({ type: "save", name: "Deleted one" }); await msg({ type:
 const before = (await msg({ type: "list" })).sessions;
 const trashBefore = (await msg({ type: "trash-list" }))?.sessions ?? null;   // 0.1.0 had no Recently deleted
 check(before.length >= 3 && (trashBefore === null || trashBefore.length === 1), `old version holds ${before.length} sessions + ${trashBefore?.length ?? "no"} in Recently deleted`);
+// 2.1 and later: a snoozed tab and the tab-rest setting must survive the update too
+await tabs[3].bringToFront();
+const oldSnooze = await msg({ type: "snooze-add", id: "tomorrow" }).catch(() => null);
+if (oldSnooze?.ok) await msg({ type: "rest-set", name: "30" });
+console.log(`  · old version ${oldSnooze?.ok ? "has" : "has no"} snooze`);
 await ctx.close();
 
 // ---- update in place (same folder → same id; Chrome fires onInstalled "update")
@@ -66,6 +71,10 @@ for (const b of before) {
 const trashAfter = (await msg({ type: "trash-list" })).sessions;
 if (trashBefore) check(trashAfter.length === 1 && trashAfter[0].name === "Deleted one", "Recently deleted survived the update");
 else check(trashAfter.length === 0, "Recently deleted starts empty after an update from a version without it");
+if (oldSnooze?.ok) {
+  check((await msg({ type: "snooze-list" })).snoozed.length === 1, "the snoozed tab survived the update");
+  check((await msg({ type: "rest-status" })).rest === 30, "the tab-rest setting survived the update");
+}
 const full = await msg({ type: "session-get", id: saved.session.id });
 const g = full.session.windows.flatMap((w) => w.groups);
 check(g.some((x) => x.title === "Work 💼" && x.color === "purple"), "tab group name, emoji and colour survived");

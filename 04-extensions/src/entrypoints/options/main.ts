@@ -8,7 +8,9 @@ import { type Row, renderSessions } from "../../lib/session-ui";
 import { backupReminder, daysAgo } from "../../lib/tools";
 import { translate } from "../../lib/i18n";
 import { LANG, startI18n } from "../../lib/i18n-dom";
-void startI18n().then((l) => { for (const o of document.querySelectorAll<HTMLOptionElement>("#rest-after option, #archive-after option")) o.textContent = translate(o.textContent ?? "", l); });   // v0.6: Romanian (and later more) without touching the English text below
+/** A confirmation box in the person's language (a browser confirm() is never translated by the page). */
+const ask = (text: string) => confirm(translate(text, LANG));
+void startI18n().then((l) => { for (const o of document.querySelectorAll<HTMLOptionElement>("#rest-after option, #archive-after option, #restore-mode option, #diff-since option")) o.textContent = translate(o.textContent ?? "", l); });   // v0.6: Romanian (and later more) without touching the English text below
 
 type Status = { planKind: "free" | "trial" | "pro"; trialEnds: number | null; insights: "yes" | "no" | null; lastSnapshot: number | null; lastFileAt: number | null; sessions: number; persisted: boolean; plan: "free" | "pro"; every: number; limits: { freeAutoSnapshots: number; proAutoDays: number } };
 // Never throw: if the background is asleep or busy, callers get { ok: false } and show a plain message (UX pattern 20).
@@ -50,7 +52,7 @@ async function drawTrash() {
     const back = document.createElement("button"); back.type = "button"; back.textContent = "Put back"; back.setAttribute("aria-label", `Put back ${s.name}`);
     back.onclick = async () => { const x = await send({ type: "undelete", id: s.id }); if (!x.ok) back.textContent = err(x.error); await refresh(); };
     const gone = document.createElement("button"); gone.type = "button"; gone.className = "ghost"; gone.textContent = "Delete forever"; gone.setAttribute("aria-label", `Delete ${s.name} forever`);
-    gone.onclick = async () => { if (confirm(`Delete "${s.name}" forever? This can't be undone.`)) { await send({ type: "delete-forever", id: s.id }); await drawTrash(); } };
+    gone.onclick = async () => { if (ask(`Delete "${s.name}" forever? This can't be undone.`)) { await send({ type: "delete-forever", id: s.id }); await drawTrash(); } };
     li.append(meta, back, gone); ul.append(li);
   }
 }
@@ -257,7 +259,7 @@ $("find").addEventListener("input", () => {
 });
 
 const cleanup = async (mode: "dupes" | "stale") => {
-  if (!confirm("Close these tabs? All open tabs are saved first as \"Before cleanup\", so you can restore them.")) return;
+  if (!ask("Close these tabs? All open tabs are saved first as \"Before cleanup\", so you can restore them.")) return;
   const r = await send<{ closed: number }>({ type: "cleanup", name: mode });
   $("clean-preview").textContent = r.ok ? `Closed ${plural(r.closed, "tab")}. Restore "Before cleanup" to undo.` : err(r.error); await refresh();
 };
@@ -279,7 +281,7 @@ $("where").addEventListener("change", async () => {
 void refresh();
 
 // ---- Google Drive backup (Pro). Every message is answered with { ok, error } in plain words; nothing here can throw.
-type DriveStatus = { ready: boolean; pro: boolean; on: boolean; lastAt: number | null; error: { message: string; at: number } | null; locked: boolean; verifiedAt: number | null; verifyOk: boolean | null };
+type DriveStatus = { ready: boolean; pro: boolean; on: boolean; lastAt: number | null; error: { message: string; at: number } | null; locked: boolean; verifiedAt: number | null; verifyOk: boolean | null; syncOn: boolean; lastSyncAt: number | null; syncLocked: number };
 type DriveRow = { id: string; createdTime: string; size: number; sessions: number; tabs: number; device: string; locked: boolean };
 const openPass = () => $<HTMLInputElement>("open-pass").value;
 /** A locked backup was asked for: show the passphrase box once, next to the list. */
@@ -299,6 +301,9 @@ async function driveRefresh() {
     $("verify-state").classList.toggle("ok", !!r.verifyOk); $("verify-state").classList.toggle("warn", r.verifyOk === false);
   }
   $("lock-form").hidden = r.locked; $("lock-off").hidden = !r.locked;
+  $("sync-row").hidden = !on; $("sync-now").hidden = !on || !r.syncOn; $("sync-state").hidden = !on || !r.syncOn;
+  $<HTMLInputElement>("sync-on").checked = !!r.syncOn;
+  $("sync-state").textContent = !r.lastSyncAt ? "Sync is on. It checks your other computers' backups every hour." : `Last synced ${when(r.lastSyncAt)}.${r.syncLocked ? ` Locked backups from ${plural(r.syncLocked, "computer")}: open one of each below once with its passphrase, and sync takes them from then on.` : ""}`;
   $("lock-state").textContent = r.locked ? "On. New backups are locked with your passphrase." : "Off. Backups are private to your Google account but not locked.";
   $("drive-state").textContent = !r.ready ? "Google Drive backup is being set up. It arrives in the next update."
     : !on ? "Off. Your tabs are only on this computer."
@@ -325,7 +330,7 @@ $("drive-now").addEventListener("click", async () => {
   await driveRefresh(); if ((document.getElementById("drive-box") as HTMLDetailsElement).open) void driveFiles();
 });
 $("drive-off").addEventListener("click", async () => {
-  if (!confirm("Stop backing up to Google Drive? Backups already in your Drive stay there and can be restored if you connect again.")) return;
+  if (!ask("Stop backing up to Google Drive? Backups already in your Drive stay there and can be restored if you connect again.")) return;
   await send({ type: "drive-disconnect" }); driveMsg("Disconnected. Your tabs are only on this computer now.", true); await driveRefresh();
 });
 $("drive-check").addEventListener("click", async () => {
@@ -350,7 +355,7 @@ $("lock-on").addEventListener("click", async () => {
   await driveRefresh();
 });
 $("lock-off").addEventListener("click", async () => {
-  if (!confirm("Stop locking new backups? Backups that are already locked still need your passphrase to open.")) return;
+  if (!ask("Stop locking new backups? Backups that are already locked still need your passphrase to open.")) return;
   const r = await send<{ warn?: string }>({ type: "drive-unlock" });
   lockMsg(r.ok ? "New backups are no longer locked." : err(r.error), r.ok); await driveRefresh();
 });
@@ -375,7 +380,7 @@ async function snoozedRefresh() {
     const open = document.createElement("button"); open.type = "button"; open.textContent = "Open now";
     open.onclick = async () => { open.disabled = true; const r2 = await send({ type: "snooze-open", id: x.id }); if (!r2.ok) tidyMsg(err(r2.error), false); await snoozedRefresh(); };
     const drop = document.createElement("button"); drop.type = "button"; drop.className = "ghost"; drop.textContent = "Cancel";
-    drop.onclick = async () => { if (!confirm("Cancel this snooze? The tab won't come back by itself.")) return; const r2 = await send({ type: "snooze-cancel", id: x.id }); if (!r2.ok) tidyMsg(err(r2.error), false); await snoozedRefresh(); };
+    drop.onclick = async () => { if (!ask("Cancel this snooze? The tab won't come back by itself.")) return; const r2 = await send({ type: "snooze-cancel", id: x.id }); if (!r2.ok) tidyMsg(err(r2.error), false); await snoozedRefresh(); };
     li.append(meta, open, drop); return li;
   }));
 }
@@ -388,6 +393,53 @@ $("archive-after").addEventListener("change", async (e) => {
   tidyMsg(r.ok ? (v === "0" ? "Archiving is off." : "Saved. Old tabs will be saved as \"Archived tabs\", then closed.") : r.error === "pro" ? "Archiving old tabs is part of Pro." : err(r.error), r.ok); if (!r.ok) await tidyRefresh();
 });
 void tidyRefresh();
+// ---- v2.2 sync between computers, restored-tab mode, "What changed?"
+const syncText = (r: { added: number; computers: number; locked?: number; warn?: string }) =>
+  r.warn ? r.warn : !r.computers ? "Sync is on. Install Tab Lifeboat on your other computer and connect the same Google account there." : `Synced with ${plural(r.computers, "other computer")}: ${plural(r.added, "session")} added.`;
+$<HTMLInputElement>("sync-on").addEventListener("change", async (e) => {
+  const on = (e.target as HTMLInputElement).checked; const r = await send<{ added: number; computers: number; warn?: string }>({ type: "sync-set", name: on ? "on" : "off" });
+  driveMsg(!r.ok ? (r.error === "pro" ? "Sync is part of Pro." : err(r.error)) : on ? syncText(r) : "Sync is off. Saved sessions stay on this computer.", r.ok);
+  if (r.ok && on) await refresh(); await driveRefresh();
+});
+$("sync-now").addEventListener("click", async () => {
+  const b = $<HTMLButtonElement>("sync-now"); b.disabled = true; b.textContent = "Syncing…";
+  const r = await send<{ added: number; computers: number }>({ type: "sync-now" }); b.disabled = false; b.textContent = "Sync now";
+  driveMsg(r.ok ? syncText(r) : err(r.error), r.ok); if (r.ok) await refresh(); await driveRefresh();
+});
+void send<{ restoreMode: string }>({ type: "rest-status" }).then((r) => { if (r.ok && r.restoreMode) $<HTMLSelectElement>("restore-mode").value = r.restoreMode; });
+$("restore-mode").addEventListener("change", async (e) => {
+  const r = await send({ type: "restore-mode-set", name: (e.target as HTMLSelectElement).value });
+  tidyMsg(r.ok ? "Saved. Restores use this from now on." : err(r.error), r.ok);
+});
+type DiffRes = { none?: boolean; at: number; gone: { url: string; title: string }[]; goneCount: number; added: number; kept: number };
+async function diffRefresh() {
+  const since = $<HTMLSelectElement>("diff-since").value; const ul = $("diff-list");
+  const r = await send<DiffRes>({ type: "diff", name: since });
+  $("diff-all").hidden = true; ul.replaceChildren();
+  if (!r.ok) { $("diff-msg").textContent = err(r.error); return; }
+  if (r.none) { $("diff-msg").textContent = "No snapshot from that time yet. Tab Lifeboat takes one every 5 minutes while the browser is open."; return; }
+  $("diff-msg").textContent = r.goneCount
+    ? `Compared with ${when(r.at)}: ${plural(r.goneCount, "page")} closed since then, ${plural(r.added, "new page")} opened.`
+    : `Nothing closed since ${when(r.at)}. ${plural(r.added, "new page")} opened since.`;
+  $("diff-all").hidden = r.goneCount < 2; $("diff-all").textContent = `Reopen all ${n(r.goneCount)}`;
+  ul.replaceChildren(...r.gone.map((t) => {
+    const li = document.createElement("li"); const meta = document.createElement("div"); meta.className = "meta";
+    const b = document.createElement("b"); b.textContent = t.title; b.setAttribute("translate", "no");
+    const sub = document.createElement("span"); sub.textContent = t.url.replace(/^https?:\/\//, "").slice(0, 80); sub.setAttribute("translate", "no");
+    meta.append(b, sub);
+    const go = document.createElement("button"); go.type = "button"; go.textContent = "Reopen";
+    go.onclick = async () => { go.disabled = true; const r2 = await send({ type: "diff-reopen", name: since, url: t.url }); go.textContent = r2.ok ? "Opened ✓" : "Try again"; go.disabled = r2.ok; };
+    li.append(meta, go); return li;
+  }));
+}
+$("diff-since").addEventListener("change", () => void diffRefresh());
+$("diff-all").addEventListener("click", async () => {
+  const b = $<HTMLButtonElement>("diff-all"); b.disabled = true;
+  const r = await send<{ tabs: number }>({ type: "diff-reopen", name: $<HTMLSelectElement>("diff-since").value });
+  b.disabled = false; $("diff-msg").textContent = r.ok ? `Reopened ${plural(r.tabs, "page")} in a new window.` : err(r.error);
+  await diffRefresh();
+});
+void diffRefresh();
 $("drive-box").addEventListener("toggle", () => { if ((document.getElementById("drive-box") as HTMLDetailsElement).open) void driveFiles(); });
 async function driveFiles() {
   const ul = $("drive-files"); ul.setAttribute("aria-busy", "true");
@@ -443,7 +495,7 @@ $<HTMLInputElement>("insights-on").addEventListener("change", async (e) => {
   const r = await send({ type: "insights-set", name: on ? "yes" : "no" });
   $("insights-msg").textContent = !r.ok ? (r.error || "Could not change that. Try again.") : on ? "Thank you. Sharing anonymous usage counts." : "Off. Nothing is shared, and anything waiting to be sent was deleted.";
 });
-const SECTION: Record<string, string> = { "#h-tidy-a": "tidy", "#sessions": "sessions", "#h-trash-a": "trash", "#h-find-a": "find", "#import": "import", "#h-file-a": "file", "#h-auto-a": "auto", "#pro": "pro", "#h-priv-a": "priv" };
+const SECTION: Record<string, string> = { "#h-diff-a": "diff", "#h-tidy-a": "tidy", "#sessions": "sessions", "#h-trash-a": "trash", "#h-find-a": "find", "#import": "import", "#h-file-a": "file", "#h-auto-a": "auto", "#pro": "pro", "#h-priv-a": "priv" };
 track("options_opened", { section: SECTION[location.hash] });
 
 // v0.6 language: Auto follows the browser; a choice is remembered and the pages reload in it

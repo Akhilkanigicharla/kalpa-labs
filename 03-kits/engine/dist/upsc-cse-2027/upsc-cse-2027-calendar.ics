@@ -1,0 +1,1974 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kalpa Labs//Exam Kit Engine//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:UPSC CSE 2027 · Kalpa Exam Kit
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VTIMEZONE
+TZID:Asia/Kolkata
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0530
+TZOFFSETTO:+0530
+TZNAME:IST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:upsc-cse-2027-date-0@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:UPSC CSE 2027: Notification: CSE 2027
+DESCRIPTION:UPSC Annual Calendar 2027 (uploaded 20 May 2026 on upsc.gov.in)
+ \, read 10 Dec 2026\; cross-checked with Vision IAS\, Drishti IAS and Vaji
+ ram & Ravi. UPSC says calendar dates may change. Last date to apply: 2 Feb
+  2027. Official: https://www.upsc.gov.in/examinations/exam-calendar
+URL:https://www.upsc.gov.in/examinations/exam-calendar
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P7D
+DESCRIPTION:7 days to Notification: CSE 2027
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:Tomorrow: Notification: CSE 2027
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-date-1@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20270523
+DTEND;VALUE=DATE:20270524
+SUMMARY:UPSC CSE 2027: Preliminary exam: CSE 2027
+DESCRIPTION:UPSC Annual Calendar 2027 (uploaded 20 May 2026 on upsc.gov.in)
+ \, read 10 Dec 2026\; cross-checked with Vision IAS\, Drishti IAS and Vaji
+ ram & Ravi. UPSC says calendar dates may change. Sunday\, one day. Officia
+ l: https://www.upsc.gov.in/examinations/exam-calendar
+URL:https://www.upsc.gov.in/examinations/exam-calendar
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P7D
+DESCRIPTION:7 days to Preliminary exam: CSE 2027
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:Tomorrow: Preliminary exam: CSE 2027
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-date-2@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20270820
+DTEND;VALUE=DATE:20270821
+SUMMARY:UPSC CSE 2027: Main exam starts: CSE 2027
+DESCRIPTION:UPSC Annual Calendar 2027 (uploaded 20 May 2026 on upsc.gov.in)
+ \, read 10 Dec 2026\; cross-checked with Vision IAS\, Drishti IAS and Vaji
+ ram & Ravi. UPSC says calendar dates may change. Five days. Official: http
+ s://www.upsc.gov.in/examinations/exam-calendar
+URL:https://www.upsc.gov.in/examinations/exam-calendar
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P7D
+DESCRIPTION:7 days to Main exam starts: CSE 2027
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:Tomorrow: Main exam starts: CSE 2027
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20261211@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20261211T063000
+DTEND;TZID=Asia/Kolkata:20261211T073000
+SUMMARY:UPSC CSE 2027 · Day 1: Current events of national and internationa
+ l importance + History of India and Indian National Movement
+DESCRIPTION:New today:\n• Current events of national and international im
+ portance\n• History of India and Indian National Movement\nMark them in 
+ your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20261212@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20261212T063000
+DTEND;TZID=Asia/Kolkata:20261212T073000
+SUMMARY:UPSC CSE 2027 · Day 2: Indian and World Geography: Physical\, Soci
+ al\, Economic Geography of India and the World + Indian Polity and Governa
+ nce: Constitution\, Political System\, Panchayati Raj\, Public Policy\, Ri
+ ghts Issues\, etc. · revise 2
+DESCRIPTION:New today:\n• Indian and World Geography: Physical\, Social\,
+  Economic Geography of India and the World\n• Indian Polity and Governan
+ ce: Constitution\, Political System\, Panchayati Raj\, Public Policy\, Rig
+ hts Issues\, etc.\nRevise today:\n• Current events of national and inter
+ national importance\n• History of India and Indian National Movement\nMa
+ rk them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20261213@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20261213T063000
+DTEND;TZID=Asia/Kolkata:20261213T073000
+SUMMARY:UPSC CSE 2027 · Day 3: Economic and Social Development: Sustainabl
+ e Development\, Poverty\, Inclusion\, Demographics\, Social Sector Initiat
+ ives\, etc. + General issues on Environmental ecology\, Bio-diversity and 
+ Climate Change that do not require subject specialization · revise 2
+DESCRIPTION:New today:\n• Economic and Social Development: Sustainable De
+ velopment\, Poverty\, Inclusion\, Demographics\, Social Sector Initiatives
+ \, etc.\n• General issues on Environmental ecology\, Bio-diversity and C
+ limate Change that do not require subject specialization\nRevise today:\n
+ • Indian and World Geography: Physical\, Social\, Economic Geography of 
+ India and the World\n• Indian Polity and Governance: Constitution\, Poli
+ tical System\, Panchayati Raj\, Public Policy\, Rights Issues\, etc.\nMark
+  them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20261214@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20261214T063000
+DTEND;TZID=Asia/Kolkata:20261214T073000
+SUMMARY:UPSC CSE 2027 · Day 4: General Science + Comprehension · revise 4
+DESCRIPTION:New today:\n• General Science\n• Comprehension\nRevise toda
+ y:\n• Current events of national and international importance\n• Histo
+ ry of India and Indian National Movement\n• Economic and Social Developm
+ ent: Sustainable Development\, Poverty\, Inclusion\, Demographics\, Social
+  Sector Initiatives\, etc.\n• General issues on Environmental ecology\, 
+ Bio-diversity and Climate Change that do not require subject specializatio
+ n\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20261215@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20261215T063000
+DTEND;TZID=Asia/Kolkata:20261215T073000
+SUMMARY:UPSC CSE 2027 · Day 5: Interpersonal skills including communicatio
+ n skills + Logical reasoning and analytical ability · revise 4
+DESCRIPTION:New today:\n• Interpersonal skills including communication sk
+ ills\n• Logical reasoning and analytical ability\nRevise today:\n• Ind
+ ian and World Geography: Physical\, Social\, Economic Geography of India a
+ nd the World\n• Indian Polity and Governance: Constitution\, Political S
+ ystem\, Panchayati Raj\, Public Policy\, Rights Issues\, etc.\n• General
+  Science\n• Comprehension\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20261216@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20261216T063000
+DTEND;TZID=Asia/Kolkata:20261216T073000
+SUMMARY:UPSC CSE 2027 · Day 6: Decision making and problem solving + Gener
+ al mental ability · revise 4
+DESCRIPTION:New today:\n• Decision making and problem solving\n• Genera
+ l mental ability\nRevise today:\n• Economic and Social Development: Sust
+ ainable Development\, Poverty\, Inclusion\, Demographics\, Social Sector I
+ nitiatives\, etc.\n• General issues on Environmental ecology\, Bio-diver
+ sity and Climate Change that do not require subject specialization\n• In
+ terpersonal skills including communication skills\n• Logical reasoning a
+ nd analytical ability\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20261217@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20261217T063000
+DTEND;TZID=Asia/Kolkata:20261217T073000
+SUMMARY:UPSC CSE 2027 · Day 7: Basic numeracy (numbers and their relations
+ \, orders of magnitude\, etc.) (Class X level)\, Data interpretation (char
+ ts\, graphs\, tables\, data sufficiency etc.\; Class X level) + Indian Lan
+ guage paper: Comprehension of given passages · revise 4
+DESCRIPTION:New today:\n• Basic numeracy (numbers and their relations\, o
+ rders of magnitude\, etc.) (Class X level)\, Data interpretation (charts\,
+  graphs\, tables\, data sufficiency etc.\; Class X level)\n• Indian Lang
+ uage paper: Comprehension of given passages\nRevise today:\n• General Sc
+ ience\n• Comprehension\n• Decision making and problem solving\n• Gen
+ eral mental ability\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20261218@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20261218T063000
+DTEND;TZID=Asia/Kolkata:20261218T073000
+SUMMARY:UPSC CSE 2027 · Day 8: Indian Language paper: Precis Writing + Ind
+ ian Language paper: Usage and Vocabulary · revise 6
+DESCRIPTION:New today:\n• Indian Language paper: Precis Writing\n• Indi
+ an Language paper: Usage and Vocabulary\nRevise today:\n• Current events
+  of national and international importance\n• History of India and Indian
+  National Movement\n• Interpersonal skills including communication skill
+ s\n• Logical reasoning and analytical ability\n• Basic numeracy (numbe
+ rs and their relations\, orders of magnitude\, etc.) (Class X level)\, Dat
+ a interpretation (charts\, graphs\, tables\, data sufficiency etc.\; Class
+  X level)\n• Indian Language paper: Comprehension of given passages\nMar
+ k them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20261219@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20261219T063000
+DTEND;TZID=Asia/Kolkata:20261219T073000
+SUMMARY:UPSC CSE 2027 · Day 9: Indian Language paper: Short Essays + India
+ n Language paper: Translation from English to the Indian Language and vice
+ -versa · revise 6
+DESCRIPTION:New today:\n• Indian Language paper: Short Essays\n• Indian
+  Language paper: Translation from English to the Indian Language and vice-
+ versa\nRevise today:\n• Indian and World Geography: Physical\, Social\, 
+ Economic Geography of India and the World\n• Indian Polity and Governanc
+ e: Constitution\, Political System\, Panchayati Raj\, Public Policy\, Righ
+ ts Issues\, etc.\n• Decision making and problem solving\n• General men
+ tal ability\n• Indian Language paper: Precis Writing\n• Indian Languag
+ e paper: Usage and Vocabulary\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20261220@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20261220T063000
+DTEND;TZID=Asia/Kolkata:20261220T073000
+SUMMARY:UPSC CSE 2027 · Day 10: English paper: Comprehension of given pass
+ ages + English paper: Precis Writing · revise 6
+DESCRIPTION:New today:\n• English paper: Comprehension of given passages\
+ n• English paper: Precis Writing\nRevise today:\n• Economic and Social
+  Development: Sustainable Development\, Poverty\, Inclusion\, Demographics
+ \, Social Sector Initiatives\, etc.\n• General issues on Environmental e
+ cology\, Bio-diversity and Climate Change that do not require subject spec
+ ialization\n• Basic numeracy (numbers and their relations\, orders of ma
+ gnitude\, etc.) (Class X level)\, Data interpretation (charts\, graphs\, t
+ ables\, data sufficiency etc.\; Class X level)\n• Indian Language paper:
+  Comprehension of given passages\n• Indian Language paper: Short Essays\
+ n• Indian Language paper: Translation from English to the Indian Languag
+ e and vice-versa\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20261221@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20261221T063000
+DTEND;TZID=Asia/Kolkata:20261221T073000
+SUMMARY:UPSC CSE 2027 · Day 11: English paper: Usage and Vocabulary + Engl
+ ish paper: Short Essays · revise 6
+DESCRIPTION:New today:\n• English paper: Usage and Vocabulary\n• Englis
+ h paper: Short Essays\nRevise today:\n• General Science\n• Comprehensi
+ on\n• Indian Language paper: Precis Writing\n• Indian Language paper: 
+ Usage and Vocabulary\n• English paper: Comprehension of given passages\n
+ • English paper: Precis Writing\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20261222@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20261222T063000
+DTEND;TZID=Asia/Kolkata:20261222T073000
+SUMMARY:UPSC CSE 2027 · Day 12: Essays on multiple topics: keep closely to
+  the subject of the essay\, arrange ideas in orderly fashion and write con
+ cisely\; credit will be given for effective and exact expression + Indian 
+ culture: the salient aspects of Art Forms\, literature and Architecture fr
+ om ancient to modern times · revise 6
+DESCRIPTION:New today:\n• Essays on multiple topics: keep closely to the 
+ subject of the essay\, arrange ideas in orderly fashion and write concisel
+ y\; credit will be given for effective and exact expression\n• Indian cu
+ lture: the salient aspects of Art Forms\, literature and Architecture from
+  ancient to modern times\nRevise today:\n• Interpersonal skills includin
+ g communication skills\n• Logical reasoning and analytical ability\n• 
+ Indian Language paper: Short Essays\n• Indian Language paper: Translatio
+ n from English to the Indian Language and vice-versa\n• English paper: U
+ sage and Vocabulary\n• English paper: Short Essays\nMark them in your Ka
+ lpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20261223@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20261223T063000
+DTEND;TZID=Asia/Kolkata:20261223T073000
+SUMMARY:UPSC CSE 2027 · Day 13: Modern Indian history from about the middl
+ e of the eighteenth century until the present: significant events\, person
+ alities\, issues + The Freedom Struggle: its various stages and important 
+ contributors/contributions from different parts of the country · revise 6
+DESCRIPTION:New today:\n• Modern Indian history from about the middle of 
+ the eighteenth century until the present: significant events\, personaliti
+ es\, issues\n• The Freedom Struggle: its various stages and important co
+ ntributors/contributions from different parts of the country\nRevise today
+ :\n• Decision making and problem solving\n• General mental ability\n
+ • English paper: Comprehension of given passages\n• English paper: Pre
+ cis Writing\n• Essays on multiple topics: keep closely to the subject of
+  the essay\, arrange ideas in orderly fashion and write concisely\; credit
+  will be given for effective and exact expression\n• Indian culture: the
+  salient aspects of Art Forms\, literature and Architecture from ancient t
+ o modern times\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20261224@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20261224T063000
+DTEND;TZID=Asia/Kolkata:20261224T073000
+SUMMARY:UPSC CSE 2027 · Day 14: Post-independence consolidation and reorga
+ nization within the country + History of the world: events from 18th centu
+ ry such as industrial revolution\, world wars\, redrawal of national bound
+ aries\, colonization\, decolonization\, political philosophies like commun
+ ism\, capitalism\, socialism etc.\; their forms and effect on the society 
+ · revise 6
+DESCRIPTION:New today:\n• Post-independence consolidation and reorganizat
+ ion within the country\n• History of the world: events from 18th century
+  such as industrial revolution\, world wars\, redrawal of national boundar
+ ies\, colonization\, decolonization\, political philosophies like communis
+ m\, capitalism\, socialism etc.\; their forms and effect on the society\nR
+ evise today:\n• Basic numeracy (numbers and their relations\, orders of 
+ magnitude\, etc.) (Class X level)\, Data interpretation (charts\, graphs\,
+  tables\, data sufficiency etc.\; Class X level)\n• Indian Language pape
+ r: Comprehension of given passages\n• English paper: Usage and Vocabular
+ y\n• English paper: Short Essays\n• Modern Indian history from about t
+ he middle of the eighteenth century until the present: significant events\
+ , personalities\, issues\n• The Freedom Struggle: its various stages and
+  important contributors/contributions from different parts of the country\
+ nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20261225@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20261225T063000
+DTEND;TZID=Asia/Kolkata:20261225T073000
+SUMMARY:UPSC CSE 2027 · Day 15: Salient features of Indian Society\, Diver
+ sity of India + Role of women and women's organization\, population and as
+ sociated issues\, poverty and developmental issues\, urbanization\, their 
+ problems and their remedies · revise 6
+DESCRIPTION:New today:\n• Salient features of Indian Society\, Diversity 
+ of India\n• Role of women and women's organization\, population and asso
+ ciated issues\, poverty and developmental issues\, urbanization\, their pr
+ oblems and their remedies\nRevise today:\n• Indian Language paper: Preci
+ s Writing\n• Indian Language paper: Usage and Vocabulary\n• Essays on 
+ multiple topics: keep closely to the subject of the essay\, arrange ideas 
+ in orderly fashion and write concisely\; credit will be given for effectiv
+ e and exact expression\n• Indian culture: the salient aspects of Art For
+ ms\, literature and Architecture from ancient to modern times\n• Post-in
+ dependence consolidation and reorganization within the country\n• Histor
+ y of the world: events from 18th century such as industrial revolution\, w
+ orld wars\, redrawal of national boundaries\, colonization\, decolonizatio
+ n\, political philosophies like communism\, capitalism\, socialism etc.\; 
+ their forms and effect on the society\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20261226@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20261226T063000
+DTEND;TZID=Asia/Kolkata:20261226T073000
+SUMMARY:UPSC CSE 2027 · Day 16: Effects of globalization on Indian society
+  + Social empowerment\, communalism\, regionalism & secularism · revise 6
+DESCRIPTION:New today:\n• Effects of globalization on Indian society\n•
+  Social empowerment\, communalism\, regionalism & secularism\nRevise today
+ :\n• Indian Language paper: Short Essays\n• Indian Language paper: Tra
+ nslation from English to the Indian Language and vice-versa\n• Modern In
+ dian history from about the middle of the eighteenth century until the pre
+ sent: significant events\, personalities\, issues\n• The Freedom Struggl
+ e: its various stages and important contributors/contributions from differ
+ ent parts of the country\n• Salient features of Indian Society\, Diversi
+ ty of India\n• Role of women and women's organization\, population and a
+ ssociated issues\, poverty and developmental issues\, urbanization\, their
+  problems and their remedies\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20261227@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20261227T063000
+DTEND;TZID=Asia/Kolkata:20261227T073000
+SUMMARY:UPSC CSE 2027 · Day 17: Salient features of world's physical geogr
+ aphy + Distribution of key natural resources across the world (including S
+ outh Asia and the Indian sub-continent) · revise 6
+DESCRIPTION:New today:\n• Salient features of world's physical geography\
+ n• Distribution of key natural resources across the world (including Sou
+ th Asia and the Indian sub-continent)\nRevise today:\n• English paper: C
+ omprehension of given passages\n• English paper: Precis Writing\n• Pos
+ t-independence consolidation and reorganization within the country\n• Hi
+ story of the world: events from 18th century such as industrial revolution
+ \, world wars\, redrawal of national boundaries\, colonization\, decoloniz
+ ation\, political philosophies like communism\, capitalism\, socialism etc
+ .\; their forms and effect on the society\n• Effects of globalization on
+  Indian society\n• Social empowerment\, communalism\, regionalism & secu
+ larism\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20261228@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20261228T063000
+DTEND;TZID=Asia/Kolkata:20261228T073000
+SUMMARY:UPSC CSE 2027 · Day 18: Factors responsible for the location of pr
+ imary\, secondary\, and tertiary sector industries in various parts of the
+  world (including India) + Important Geophysical phenomena such as earthqu
+ akes\, Tsunami\, Volcanic activity\, cyclone etc.\, geographical features 
+ and their location\; changes in critical geographical features (including 
+ water-bodies and ice-caps) and in flora and fauna and the effects of such 
+ changes · revise 6
+DESCRIPTION:New today:\n• Factors responsible for the location of primary
+ \, secondary\, and tertiary sector industries in various parts of the worl
+ d (including India)\n• Important Geophysical phenomena such as earthquak
+ es\, Tsunami\, Volcanic activity\, cyclone etc.\, geographical features an
+ d their location\; changes in critical geographical features (including wa
+ ter-bodies and ice-caps) and in flora and fauna and the effects of such ch
+ anges\nRevise today:\n• English paper: Usage and Vocabulary\n• English
+  paper: Short Essays\n• Salient features of Indian Society\, Diversity o
+ f India\n• Role of women and women's organization\, population and assoc
+ iated issues\, poverty and developmental issues\, urbanization\, their pro
+ blems and their remedies\n• Salient features of world's physical geograp
+ hy\n• Distribution of key natural resources across the world (including 
+ South Asia and the Indian sub-continent)\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20261229@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20261229T063000
+DTEND;TZID=Asia/Kolkata:20261229T073000
+SUMMARY:UPSC CSE 2027 · Day 19: Indian Constitution: historical underpinni
+ ngs\, evolution\, features\, amendments\, significant provisions and basic
+  structure + Functions and responsibilities of the Union and the States\, 
+ issues and challenges pertaining to the federal structure\, devolution of 
+ powers and finances up to local levels and challenges therein · revise 6
+DESCRIPTION:New today:\n• Indian Constitution: historical underpinnings\,
+  evolution\, features\, amendments\, significant provisions and basic stru
+ cture\n• Functions and responsibilities of the Union and the States\, is
+ sues and challenges pertaining to the federal structure\, devolution of po
+ wers and finances up to local levels and challenges therein\nRevise today:
+ \n• Essays on multiple topics: keep closely to the subject of the essay\
+ , arrange ideas in orderly fashion and write concisely\; credit will be gi
+ ven for effective and exact expression\n• Indian culture: the salient as
+ pects of Art Forms\, literature and Architecture from ancient to modern ti
+ mes\n• Effects of globalization on Indian society\n• Social empowermen
+ t\, communalism\, regionalism & secularism\n• Factors responsible for th
+ e location of primary\, secondary\, and tertiary sector industries in vari
+ ous parts of the world (including India)\n• Important Geophysical phenom
+ ena such as earthquakes\, Tsunami\, Volcanic activity\, cyclone etc.\, geo
+ graphical features and their location\; changes in critical geographical f
+ eatures (including water-bodies and ice-caps) and in flora and fauna and t
+ he effects of such changes\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20261230@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20261230T063000
+DTEND;TZID=Asia/Kolkata:20261230T073000
+SUMMARY:UPSC CSE 2027 · Day 20: Separation of powers between various organ
+ s dispute redressal mechanisms and institutions + Comparison of the Indian
+  constitutional scheme with that of other countries · revise 6
+DESCRIPTION:New today:\n• Separation of powers between various organs dis
+ pute redressal mechanisms and institutions\n• Comparison of the Indian c
+ onstitutional scheme with that of other countries\nRevise today:\n• Mode
+ rn Indian history from about the middle of the eighteenth century until th
+ e present: significant events\, personalities\, issues\n• The Freedom St
+ ruggle: its various stages and important contributors/contributions from d
+ ifferent parts of the country\n• Salient features of world's physical ge
+ ography\n• Distribution of key natural resources across the world (inclu
+ ding South Asia and the Indian sub-continent)\n• Indian Constitution: hi
+ storical underpinnings\, evolution\, features\, amendments\, significant p
+ rovisions and basic structure\n• Functions and responsibilities of the U
+ nion and the States\, issues and challenges pertaining to the federal stru
+ cture\, devolution of powers and finances up to local levels and challenge
+ s therein\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20261231@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20261231T063000
+DTEND;TZID=Asia/Kolkata:20261231T073000
+SUMMARY:UPSC CSE 2027 · Day 21: Parliament and State legislatures: structu
+ re\, functioning\, conduct of business\, powers & privileges and issues ar
+ ising out of these + Structure\, organization and functioning of the Execu
+ tive and the Judiciary\; Ministries and Departments of the Government · r
+ evise 6
+DESCRIPTION:New today:\n• Parliament and State legislatures: structure\, 
+ functioning\, conduct of business\, powers & privileges and issues arising
+  out of these\n• Structure\, organization and functioning of the Executi
+ ve and the Judiciary\; Ministries and Departments of the Government\nRevis
+ e today:\n• Post-independence consolidation and reorganization within th
+ e country\n• History of the world: events from 18th century such as indu
+ strial revolution\, world wars\, redrawal of national boundaries\, coloniz
+ ation\, decolonization\, political philosophies like communism\, capitalis
+ m\, socialism etc.\; their forms and effect on the society\n• Factors re
+ sponsible for the location of primary\, secondary\, and tertiary sector in
+ dustries in various parts of the world (including India)\n• Important Ge
+ ophysical phenomena such as earthquakes\, Tsunami\, Volcanic activity\, cy
+ clone etc.\, geographical features and their location\; changes in critica
+ l geographical features (including water-bodies and ice-caps) and in flora
+  and fauna and the effects of such changes\n• Separation of powers betwe
+ en various organs dispute redressal mechanisms and institutions\n• Compa
+ rison of the Indian constitutional scheme with that of other countries\nMa
+ rk them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270101@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270101T063000
+DTEND;TZID=Asia/Kolkata:20270101T073000
+SUMMARY:UPSC CSE 2027 · Day 22: Pressure groups and formal/informal associ
+ ations and their role in the Polity + Salient features of the Representati
+ on of People's Act · revise 8
+DESCRIPTION:New today:\n• Pressure groups and formal/informal association
+ s and their role in the Polity\n• Salient features of the Representation
+  of People's Act\nRevise today:\n• Current events of national and intern
+ ational importance\n• History of India and Indian National Movement\n•
+  Salient features of Indian Society\, Diversity of India\n• Role of wome
+ n and women's organization\, population and associated issues\, poverty an
+ d developmental issues\, urbanization\, their problems and their remedies\
+ n• Indian Constitution: historical underpinnings\, evolution\, features\
+ , amendments\, significant provisions and basic structure\n• Functions a
+ nd responsibilities of the Union and the States\, issues and challenges pe
+ rtaining to the federal structure\, devolution of powers and finances up t
+ o local levels and challenges therein\n• Parliament and State legislatur
+ es: structure\, functioning\, conduct of business\, powers & privileges an
+ d issues arising out of these\n• Structure\, organization and functionin
+ g of the Executive and the Judiciary\; Ministries and Departments of the G
+ overnment\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270102@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270102T063000
+DTEND;TZID=Asia/Kolkata:20270102T073000
+SUMMARY:UPSC CSE 2027 · Day 23: Appointment to various Constitutional post
+ s\, powers\, functions and responsibilities of various Constitutional Bodi
+ es + Statutory\, regulatory and various quasi-judicial bodies · revise 8
+DESCRIPTION:New today:\n• Appointment to various Constitutional posts\, p
+ owers\, functions and responsibilities of various Constitutional Bodies\n
+ • Statutory\, regulatory and various quasi-judicial bodies\nRevise today
+ :\n• Indian and World Geography: Physical\, Social\, Economic Geography 
+ of India and the World\n• Indian Polity and Governance: Constitution\, P
+ olitical System\, Panchayati Raj\, Public Policy\, Rights Issues\, etc.\n
+ • Effects of globalization on Indian society\n• Social empowerment\, c
+ ommunalism\, regionalism & secularism\n• Separation of powers between va
+ rious organs dispute redressal mechanisms and institutions\n• Comparison
+  of the Indian constitutional scheme with that of other countries\n• Pre
+ ssure groups and formal/informal associations and their role in the Polity
+ \n• Salient features of the Representation of People's Act\nMark them in
+  your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270103@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270103T063000
+DTEND;TZID=Asia/Kolkata:20270103T073000
+SUMMARY:UPSC CSE 2027 · Day 24: Government policies and interventions for 
+ development in various sectors and issues arising out of their design and 
+ implementation + Development processes and the development industry: the r
+ ole of NGOs\, SHGs\, various groups and associations\, donors\, charities\
+ , institutional and other stakeholders · revise 8
+DESCRIPTION:New today:\n• Government policies and interventions for devel
+ opment in various sectors and issues arising out of their design and imple
+ mentation\n• Development processes and the development industry: the rol
+ e of NGOs\, SHGs\, various groups and associations\, donors\, charities\, 
+ institutional and other stakeholders\nRevise today:\n• Economic and Soci
+ al Development: Sustainable Development\, Poverty\, Inclusion\, Demographi
+ cs\, Social Sector Initiatives\, etc.\n• General issues on Environmental
+  ecology\, Bio-diversity and Climate Change that do not require subject sp
+ ecialization\n• Salient features of world's physical geography\n• Dist
+ ribution of key natural resources across the world (including South Asia a
+ nd the Indian sub-continent)\n• Parliament and State legislatures: struc
+ ture\, functioning\, conduct of business\, powers & privileges and issues 
+ arising out of these\n• Structure\, organization and functioning of the 
+ Executive and the Judiciary\; Ministries and Departments of the Government
+ \n• Appointment to various Constitutional posts\, powers\, functions and
+  responsibilities of various Constitutional Bodies\n• Statutory\, regula
+ tory and various quasi-judicial bodies\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270104@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270104T063000
+DTEND;TZID=Asia/Kolkata:20270104T073000
+SUMMARY:UPSC CSE 2027 · Day 25: Welfare schemes for vulnerable sections of
+  the population by the Centre and States and the performance of these sche
+ mes + Mechanisms\, laws\, institutions and Bodies constituted for the prot
+ ection and betterment of these vulnerable sections · revise 8
+DESCRIPTION:New today:\n• Welfare schemes for vulnerable sections of the 
+ population by the Centre and States and the performance of these schemes\n
+ • Mechanisms\, laws\, institutions and Bodies constituted for the protec
+ tion and betterment of these vulnerable sections\nRevise today:\n• Gener
+ al Science\n• Comprehension\n• Factors responsible for the location of
+  primary\, secondary\, and tertiary sector industries in various parts of 
+ the world (including India)\n• Important Geophysical phenomena such as e
+ arthquakes\, Tsunami\, Volcanic activity\, cyclone etc.\, geographical fea
+ tures and their location\; changes in critical geographical features (incl
+ uding water-bodies and ice-caps) and in flora and fauna and the effects of
+  such changes\n• Pressure groups and formal/informal associations and th
+ eir role in the Polity\n• Salient features of the Representation of Peop
+ le's Act\n• Government policies and interventions for development in var
+ ious sectors and issues arising out of their design and implementation\n
+ • Development processes and the development industry: the role of NGOs\,
+  SHGs\, various groups and associations\, donors\, charities\, institution
+ al and other stakeholders\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270105@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270105T063000
+DTEND;TZID=Asia/Kolkata:20270105T073000
+SUMMARY:UPSC CSE 2027 · Day 26: Issues relating to development and managem
+ ent of Social Sector/Services relating to Health\, Education\, Human Resou
+ rces + Issues relating to poverty and hunger · revise 8
+DESCRIPTION:New today:\n• Issues relating to development and management o
+ f Social Sector/Services relating to Health\, Education\, Human Resources\
+ n• Issues relating to poverty and hunger\nRevise today:\n• Interperson
+ al skills including communication skills\n• Logical reasoning and analyt
+ ical ability\n• Indian Constitution: historical underpinnings\, evolutio
+ n\, features\, amendments\, significant provisions and basic structure\n
+ • Functions and responsibilities of the Union and the States\, issues an
+ d challenges pertaining to the federal structure\, devolution of powers an
+ d finances up to local levels and challenges therein\n• Appointment to v
+ arious Constitutional posts\, powers\, functions and responsibilities of v
+ arious Constitutional Bodies\n• Statutory\, regulatory and various quasi
+ -judicial bodies\n• Welfare schemes for vulnerable sections of the popul
+ ation by the Centre and States and the performance of these schemes\n• M
+ echanisms\, laws\, institutions and Bodies constituted for the protection 
+ and betterment of these vulnerable sections\nMark them in your Kalpa track
+ er.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270106@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270106T063000
+DTEND;TZID=Asia/Kolkata:20270106T073000
+SUMMARY:UPSC CSE 2027 · Day 27: Important aspects of governance\, transpar
+ ency and accountability\, e-governance: applications\, models\, successes\
+ , limitations\, and potential + Citizens charters\, transparency & account
+ ability and institutional and other measures · revise 8
+DESCRIPTION:New today:\n• Important aspects of governance\, transparency 
+ and accountability\, e-governance: applications\, models\, successes\, lim
+ itations\, and potential\n• Citizens charters\, transparency & accountab
+ ility and institutional and other measures\nRevise today:\n• Decision ma
+ king and problem solving\n• General mental ability\n• Separation of po
+ wers between various organs dispute redressal mechanisms and institutions\
+ n• Comparison of the Indian constitutional scheme with that of other cou
+ ntries\n• Government policies and interventions for development in vario
+ us sectors and issues arising out of their design and implementation\n• 
+ Development processes and the development industry: the role of NGOs\, SHG
+ s\, various groups and associations\, donors\, charities\, institutional a
+ nd other stakeholders\n• Issues relating to development and management o
+ f Social Sector/Services relating to Health\, Education\, Human Resources\
+ n• Issues relating to poverty and hunger\nMark them in your Kalpa tracke
+ r.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270107@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270107T063000
+DTEND;TZID=Asia/Kolkata:20270107T073000
+SUMMARY:UPSC CSE 2027 · Day 28: Role of civil services in a democracy + In
+ dia and its neighborhood: relations · revise 8
+DESCRIPTION:New today:\n• Role of civil services in a democracy\n• Indi
+ a and its neighborhood: relations\nRevise today:\n• Basic numeracy (numb
+ ers and their relations\, orders of magnitude\, etc.) (Class X level)\, Da
+ ta interpretation (charts\, graphs\, tables\, data sufficiency etc.\; Clas
+ s X level)\n• Indian Language paper: Comprehension of given passages\n
+ • Parliament and State legislatures: structure\, functioning\, conduct o
+ f business\, powers & privileges and issues arising out of these\n• Stru
+ cture\, organization and functioning of the Executive and the Judiciary\; 
+ Ministries and Departments of the Government\n• Welfare schemes for vuln
+ erable sections of the population by the Centre and States and the perform
+ ance of these schemes\n• Mechanisms\, laws\, institutions and Bodies con
+ stituted for the protection and betterment of these vulnerable sections\n
+ • Important aspects of governance\, transparency and accountability\, e-
+ governance: applications\, models\, successes\, limitations\, and potentia
+ l\n• Citizens charters\, transparency & accountability and institutional
+  and other measures\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270108@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270108T063000
+DTEND;TZID=Asia/Kolkata:20270108T073000
+SUMMARY:UPSC CSE 2027 · Day 29: Bilateral\, regional and global groupings 
+ and agreements involving India and/or affecting India's interests + Effect
+  of policies and politics of developed and developing countries on India's
+  interests\, Indian diaspora · revise 8
+DESCRIPTION:New today:\n• Bilateral\, regional and global groupings and a
+ greements involving India and/or affecting India's interests\n• Effect o
+ f policies and politics of developed and developing countries on India's i
+ nterests\, Indian diaspora\nRevise today:\n• Indian Language paper: Prec
+ is Writing\n• Indian Language paper: Usage and Vocabulary\n• Pressure 
+ groups and formal/informal associations and their role in the Polity\n• 
+ Salient features of the Representation of People's Act\n• Issues relatin
+ g to development and management of Social Sector/Services relating to Heal
+ th\, Education\, Human Resources\n• Issues relating to poverty and hunge
+ r\n• Role of civil services in a democracy\n• India and its neighborho
+ od: relations\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270109@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270109T063000
+DTEND;TZID=Asia/Kolkata:20270109T073000
+SUMMARY:UPSC CSE 2027 · Day 30: Important International institutions\, age
+ ncies and fora: their structure\, mandate + Indian Economy and issues rela
+ ting to planning\, mobilization of resources\, growth\, development and em
+ ployment · revise 8
+DESCRIPTION:New today:\n• Important International institutions\, agencies
+  and fora: their structure\, mandate\n• Indian Economy and issues relati
+ ng to planning\, mobilization of resources\, growth\, development and empl
+ oyment\nRevise today:\n• Indian Language paper: Short Essays\n• Indian
+  Language paper: Translation from English to the Indian Language and vice-
+ versa\n• Appointment to various Constitutional posts\, powers\, function
+ s and responsibilities of various Constitutional Bodies\n• Statutory\, r
+ egulatory and various quasi-judicial bodies\n• Important aspects of gove
+ rnance\, transparency and accountability\, e-governance: applications\, mo
+ dels\, successes\, limitations\, and potential\n• Citizens charters\, tr
+ ansparency & accountability and institutional and other measures\n• Bila
+ teral\, regional and global groupings and agreements involving India and/o
+ r affecting India's interests\n• Effect of policies and politics of deve
+ loped and developing countries on India's interests\, Indian diaspora\nMar
+ k them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270110@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270110T063000
+DTEND;TZID=Asia/Kolkata:20270110T073000
+SUMMARY:UPSC CSE 2027 · Day 31: Inclusive growth and issues arising from i
+ t + Government Budgeting · revise 8
+DESCRIPTION:New today:\n• Inclusive growth and issues arising from it\n
+ • Government Budgeting\nRevise today:\n• English paper: Comprehension 
+ of given passages\n• English paper: Precis Writing\n• Government polic
+ ies and interventions for development in various sectors and issues arisin
+ g out of their design and implementation\n• Development processes and th
+ e development industry: the role of NGOs\, SHGs\, various groups and assoc
+ iations\, donors\, charities\, institutional and other stakeholders\n• R
+ ole of civil services in a democracy\n• India and its neighborhood: rela
+ tions\n• Important International institutions\, agencies and fora: their
+  structure\, mandate\n• Indian Economy and issues relating to planning\,
+  mobilization of resources\, growth\, development and employment\nMark the
+ m in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270111@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270111T063000
+DTEND;TZID=Asia/Kolkata:20270111T073000
+SUMMARY:UPSC CSE 2027 · Day 32: Major crops\, cropping patterns in various
+  parts of the country\, different types of irrigation and irrigation syste
+ ms\, storage\, transport and marketing of agricultural produce and issues 
+ and related constraints + e-technology in the aid of farmers · revise 8
+DESCRIPTION:New today:\n• Major crops\, cropping patterns in various part
+ s of the country\, different types of irrigation and irrigation systems\, 
+ storage\, transport and marketing of agricultural produce and issues and r
+ elated constraints\n• e-technology in the aid of farmers\nRevise today:\
+ n• English paper: Usage and Vocabulary\n• English paper: Short Essays\
+ n• Welfare schemes for vulnerable sections of the population by the Cent
+ re and States and the performance of these schemes\n• Mechanisms\, laws\
+ , institutions and Bodies constituted for the protection and betterment of
+  these vulnerable sections\n• Bilateral\, regional and global groupings 
+ and agreements involving India and/or affecting India's interests\n• Eff
+ ect of policies and politics of developed and developing countries on Indi
+ a's interests\, Indian diaspora\n• Inclusive growth and issues arising f
+ rom it\n• Government Budgeting\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270112@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270112T063000
+DTEND;TZID=Asia/Kolkata:20270112T073000
+SUMMARY:UPSC CSE 2027 · Day 33: Issues related to direct and indirect farm
+  subsidies and minimum support prices + Public Distribution System: object
+ ives\, functioning\, limitations\, revamping\; issues of buffer stocks and
+  food security · revise 8
+DESCRIPTION:New today:\n• Issues related to direct and indirect farm subs
+ idies and minimum support prices\n• Public Distribution System: objectiv
+ es\, functioning\, limitations\, revamping\; issues of buffer stocks and f
+ ood security\nRevise today:\n• Essays on multiple topics: keep closely t
+ o the subject of the essay\, arrange ideas in orderly fashion and write co
+ ncisely\; credit will be given for effective and exact expression\n• Ind
+ ian culture: the salient aspects of Art Forms\, literature and Architectur
+ e from ancient to modern times\n• Issues relating to development and man
+ agement of Social Sector/Services relating to Health\, Education\, Human R
+ esources\n• Issues relating to poverty and hunger\n• Important Interna
+ tional institutions\, agencies and fora: their structure\, mandate\n• In
+ dian Economy and issues relating to planning\, mobilization of resources\,
+  growth\, development and employment\n• Major crops\, cropping patterns 
+ in various parts of the country\, different types of irrigation and irriga
+ tion systems\, storage\, transport and marketing of agricultural produce a
+ nd issues and related constraints\n• e-technology in the aid of farmers\
+ nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270113@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270113T063000
+DTEND;TZID=Asia/Kolkata:20270113T073000
+SUMMARY:UPSC CSE 2027 · Day 34: Technology missions\; economics of animal-
+ rearing + Food processing and related industries in India: scope and signi
+ ficance\, location\, upstream and downstream requirements\, supply chain m
+ anagement · revise 8
+DESCRIPTION:New today:\n• Technology missions\; economics of animal-reari
+ ng\n• Food processing and related industries in India: scope and signifi
+ cance\, location\, upstream and downstream requirements\, supply chain man
+ agement\nRevise today:\n• Modern Indian history from about the middle of
+  the eighteenth century until the present: significant events\, personalit
+ ies\, issues\n• The Freedom Struggle: its various stages and important c
+ ontributors/contributions from different parts of the country\n• Importa
+ nt aspects of governance\, transparency and accountability\, e-governance:
+  applications\, models\, successes\, limitations\, and potential\n• Citi
+ zens charters\, transparency & accountability and institutional and other 
+ measures\n• Inclusive growth and issues arising from it\n• Government 
+ Budgeting\n• Issues related to direct and indirect farm subsidies and mi
+ nimum support prices\n• Public Distribution System: objectives\, functio
+ ning\, limitations\, revamping\; issues of buffer stocks and food security
+ \nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270114@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270114T063000
+DTEND;TZID=Asia/Kolkata:20270114T073000
+SUMMARY:UPSC CSE 2027 · Day 35: Land reforms in India + Effects of liberal
+ ization on the economy\, changes in industrial policy and their effects on
+  industrial growth · revise 8
+DESCRIPTION:New today:\n• Land reforms in India\n• Effects of liberaliz
+ ation on the economy\, changes in industrial policy and their effects on i
+ ndustrial growth\nRevise today:\n• Post-independence consolidation and r
+ eorganization within the country\n• History of the world: events from 18
+ th century such as industrial revolution\, world wars\, redrawal of nation
+ al boundaries\, colonization\, decolonization\, political philosophies lik
+ e communism\, capitalism\, socialism etc.\; their forms and effect on the 
+ society\n• Role of civil services in a democracy\n• India and its neig
+ hborhood: relations\n• Major crops\, cropping patterns in various parts 
+ of the country\, different types of irrigation and irrigation systems\, st
+ orage\, transport and marketing of agricultural produce and issues and rel
+ ated constraints\n• e-technology in the aid of farmers\n• Technology m
+ issions\; economics of animal-rearing\n• Food processing and related ind
+ ustries in India: scope and significance\, location\, upstream and downstr
+ eam requirements\, supply chain management\nMark them in your Kalpa tracke
+ r.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270115@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270115T063000
+DTEND;TZID=Asia/Kolkata:20270115T073000
+SUMMARY:UPSC CSE 2027 · Day 36: Infrastructure: Energy\, Ports\, Roads\, A
+ irports\, Railways etc. + Investment models · revise 8
+DESCRIPTION:New today:\n• Infrastructure: Energy\, Ports\, Roads\, Airpor
+ ts\, Railways etc.\n• Investment models\nRevise today:\n• Salient feat
+ ures of Indian Society\, Diversity of India\n• Role of women and women's
+  organization\, population and associated issues\, poverty and development
+ al issues\, urbanization\, their problems and their remedies\n• Bilatera
+ l\, regional and global groupings and agreements involving India and/or af
+ fecting India's interests\n• Effect of policies and politics of develope
+ d and developing countries on India's interests\, Indian diaspora\n• Iss
+ ues related to direct and indirect farm subsidies and minimum support pric
+ es\n• Public Distribution System: objectives\, functioning\, limitations
+ \, revamping\; issues of buffer stocks and food security\n• Land reforms
+  in India\n• Effects of liberalization on the economy\, changes in indus
+ trial policy and their effects on industrial growth\nMark them in your Kal
+ pa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270116@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270116T063000
+DTEND;TZID=Asia/Kolkata:20270116T073000
+SUMMARY:UPSC CSE 2027 · Day 37: Science and Technology: developments and t
+ heir applications and effects in everyday life + Achievements of Indians i
+ n science & technology\; indigenization of technology and developing new t
+ echnology · revise 8
+DESCRIPTION:New today:\n• Science and Technology: developments and their 
+ applications and effects in everyday life\n• Achievements of Indians in 
+ science & technology\; indigenization of technology and developing new tec
+ hnology\nRevise today:\n• Effects of globalization on Indian society\n
+ • Social empowerment\, communalism\, regionalism & secularism\n• Impor
+ tant International institutions\, agencies and fora: their structure\, man
+ date\n• Indian Economy and issues relating to planning\, mobilization of
+  resources\, growth\, development and employment\n• Technology missions\
+ ; economics of animal-rearing\n• Food processing and related industries 
+ in India: scope and significance\, location\, upstream and downstream requ
+ irements\, supply chain management\n• Infrastructure: Energy\, Ports\, R
+ oads\, Airports\, Railways etc.\n• Investment models\nMark them in your 
+ Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270117@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270117T063000
+DTEND;TZID=Asia/Kolkata:20270117T073000
+SUMMARY:UPSC CSE 2027 · Day 38: Awareness in the fields of IT\, Space\, Co
+ mputers\, robotics\, nano-technology\, bio-technology and issues relating 
+ to intellectual property rights + Conservation\, environmental pollution a
+ nd degradation\, environmental impact assessment · revise 8
+DESCRIPTION:New today:\n• Awareness in the fields of IT\, Space\, Compute
+ rs\, robotics\, nano-technology\, bio-technology and issues relating to in
+ tellectual property rights\n• Conservation\, environmental pollution and
+  degradation\, environmental impact assessment\nRevise today:\n• Salient
+  features of world's physical geography\n• Distribution of key natural r
+ esources across the world (including South Asia and the Indian sub-contine
+ nt)\n• Inclusive growth and issues arising from it\n• Government Budge
+ ting\n• Land reforms in India\n• Effects of liberalization on the econ
+ omy\, changes in industrial policy and their effects on industrial growth\
+ n• Science and Technology: developments and their applications and effec
+ ts in everyday life\n• Achievements of Indians in science & technology\;
+  indigenization of technology and developing new technology\nMark them in 
+ your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270118@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270118T063000
+DTEND;TZID=Asia/Kolkata:20270118T073000
+SUMMARY:UPSC CSE 2027 · Day 39: Disaster and disaster management + Linkage
+ s between development and spread of extremism · revise 8
+DESCRIPTION:New today:\n• Disaster and disaster management\n• Linkages 
+ between development and spread of extremism\nRevise today:\n• Factors re
+ sponsible for the location of primary\, secondary\, and tertiary sector in
+ dustries in various parts of the world (including India)\n• Important Ge
+ ophysical phenomena such as earthquakes\, Tsunami\, Volcanic activity\, cy
+ clone etc.\, geographical features and their location\; changes in critica
+ l geographical features (including water-bodies and ice-caps) and in flora
+  and fauna and the effects of such changes\n• Major crops\, cropping pat
+ terns in various parts of the country\, different types of irrigation and 
+ irrigation systems\, storage\, transport and marketing of agricultural pro
+ duce and issues and related constraints\n• e-technology in the aid of fa
+ rmers\n• Infrastructure: Energy\, Ports\, Roads\, Airports\, Railways et
+ c.\n• Investment models\n• Awareness in the fields of IT\, Space\, Com
+ puters\, robotics\, nano-technology\, bio-technology and issues relating t
+ o intellectual property rights\n• Conservation\, environmental pollution
+  and degradation\, environmental impact assessment\nMark them in your Kalp
+ a tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270119@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270119T063000
+DTEND;TZID=Asia/Kolkata:20270119T073000
+SUMMARY:UPSC CSE 2027 · Day 40: Role of external state and non-state actor
+ s in creating challenges to internal security + Challenges to internal sec
+ urity through communication networks\, role of media and social networking
+  sites in internal security challenges\, basics of cyber security · revis
+ e 8
+DESCRIPTION:New today:\n• Role of external state and non-state actors in 
+ creating challenges to internal security\n• Challenges to internal secur
+ ity through communication networks\, role of media and social networking s
+ ites in internal security challenges\, basics of cyber security\nRevise to
+ day:\n• Indian Constitution: historical underpinnings\, evolution\, feat
+ ures\, amendments\, significant provisions and basic structure\n• Functi
+ ons and responsibilities of the Union and the States\, issues and challeng
+ es pertaining to the federal structure\, devolution of powers and finances
+  up to local levels and challenges therein\n• Issues related to direct a
+ nd indirect farm subsidies and minimum support prices\n• Public Distribu
+ tion System: objectives\, functioning\, limitations\, revamping\; issues o
+ f buffer stocks and food security\n• Science and Technology: development
+ s and their applications and effects in everyday life\n• Achievements of
+  Indians in science & technology\; indigenization of technology and develo
+ ping new technology\n• Disaster and disaster management\n• Linkages be
+ tween development and spread of extremism\nMark them in your Kalpa tracker
+ .
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270120@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270120T063000
+DTEND;TZID=Asia/Kolkata:20270120T073000
+SUMMARY:UPSC CSE 2027 · Day 41: Money-laundering and its prevention + Secu
+ rity challenges and their management in border areas\; linkages of organiz
+ ed crime with terrorism · revise 8
+DESCRIPTION:New today:\n• Money-laundering and its prevention\n• Securi
+ ty challenges and their management in border areas\; linkages of organized
+  crime with terrorism\nRevise today:\n• Separation of powers between var
+ ious organs dispute redressal mechanisms and institutions\n• Comparison 
+ of the Indian constitutional scheme with that of other countries\n• Tech
+ nology missions\; economics of animal-rearing\n• Food processing and rel
+ ated industries in India: scope and significance\, location\, upstream and
+  downstream requirements\, supply chain management\n• Awareness in the f
+ ields of IT\, Space\, Computers\, robotics\, nano-technology\, bio-technol
+ ogy and issues relating to intellectual property rights\n• Conservation\
+ , environmental pollution and degradation\, environmental impact assessmen
+ t\n• Role of external state and non-state actors in creating challenges 
+ to internal security\n• Challenges to internal security through communic
+ ation networks\, role of media and social networking sites in internal sec
+ urity challenges\, basics of cyber security\nMark them in your Kalpa track
+ er.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270121@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270121T063000
+DTEND;TZID=Asia/Kolkata:20270121T073000
+SUMMARY:UPSC CSE 2027 · Day 42: Various Security forces and agencies and t
+ heir mandate + Ethics and Human Interface: Essence\, determinants and cons
+ equences of Ethics in human actions\; dimensions of ethics\; ethics in pri
+ vate and public relationships · revise 8
+DESCRIPTION:New today:\n• Various Security forces and agencies and their 
+ mandate\n• Ethics and Human Interface: Essence\, determinants and conseq
+ uences of Ethics in human actions\; dimensions of ethics\; ethics in priva
+ te and public relationships\nRevise today:\n• Parliament and State legis
+ latures: structure\, functioning\, conduct of business\, powers & privileg
+ es and issues arising out of these\n• Structure\, organization and funct
+ ioning of the Executive and the Judiciary\; Ministries and Departments of 
+ the Government\n• Land reforms in India\n• Effects of liberalization o
+ n the economy\, changes in industrial policy and their effects on industri
+ al growth\n• Disaster and disaster management\n• Linkages between deve
+ lopment and spread of extremism\n• Money-laundering and its prevention\n
+ • Security challenges and their management in border areas\; linkages of
+  organized crime with terrorism\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270122@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270122T063000
+DTEND;TZID=Asia/Kolkata:20270122T073000
+SUMMARY:UPSC CSE 2027 · Day 43: Human Values: lessons from the lives and t
+ eachings of great leaders\, reformers and administrators\; role of family 
+ society and educational institutions in inculcating values + Attitude: con
+ tent\, structure\, function\; its influence and relation with thought and 
+ behaviour\; moral and political attitudes\; social influence and persuasio
+ n · revise 8
+DESCRIPTION:New today:\n• Human Values: lessons from the lives and teachi
+ ngs of great leaders\, reformers and administrators\; role of family socie
+ ty and educational institutions in inculcating values\n• Attitude: conte
+ nt\, structure\, function\; its influence and relation with thought and be
+ haviour\; moral and political attitudes\; social influence and persuasion\
+ nRevise today:\n• Pressure groups and formal/informal associations and t
+ heir role in the Polity\n• Salient features of the Representation of Peo
+ ple's Act\n• Infrastructure: Energy\, Ports\, Roads\, Airports\, Railway
+ s etc.\n• Investment models\n• Role of external state and non-state ac
+ tors in creating challenges to internal security\n• Challenges to intern
+ al security through communication networks\, role of media and social netw
+ orking sites in internal security challenges\, basics of cyber security\n
+ • Various Security forces and agencies and their mandate\n• Ethics and
+  Human Interface: Essence\, determinants and consequences of Ethics in hum
+ an actions\; dimensions of ethics\; ethics in private and public relations
+ hips\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270123@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270123T063000
+DTEND;TZID=Asia/Kolkata:20270123T073000
+SUMMARY:UPSC CSE 2027 · Day 44: Aptitude and foundational values for Civil
+  Service\, integrity\, impartiality and non-partisanship\, objectivity\, d
+ edication to public service\, empathy\, tolerance and compassion towards t
+ he weaker-sections + Emotional intelligence: concepts\, and their utilitie
+ s and application in administration and governance · revise 8
+DESCRIPTION:New today:\n• Aptitude and foundational values for Civil Serv
+ ice\, integrity\, impartiality and non-partisanship\, objectivity\, dedica
+ tion to public service\, empathy\, tolerance and compassion towards the we
+ aker-sections\n• Emotional intelligence: concepts\, and their utilities 
+ and application in administration and governance\nRevise today:\n• Appoi
+ ntment to various Constitutional posts\, powers\, functions and responsibi
+ lities of various Constitutional Bodies\n• Statutory\, regulatory and va
+ rious quasi-judicial bodies\n• Science and Technology: developments and 
+ their applications and effects in everyday life\n• Achievements of India
+ ns in science & technology\; indigenization of technology and developing n
+ ew technology\n• Money-laundering and its prevention\n• Security chall
+ enges and their management in border areas\; linkages of organized crime w
+ ith terrorism\n• Human Values: lessons from the lives and teachings of g
+ reat leaders\, reformers and administrators\; role of family society and e
+ ducational institutions in inculcating values\n• Attitude: content\, str
+ ucture\, function\; its influence and relation with thought and behaviour\
+ ; moral and political attitudes\; social influence and persuasion\nMark th
+ em in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270124@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270124T063000
+DTEND;TZID=Asia/Kolkata:20270124T073000
+SUMMARY:UPSC CSE 2027 · Day 45: Contributions of moral thinkers and philos
+ ophers from India and world + Public/Civil service values and Ethics in Pu
+ blic administration: Status and problems\; ethical concerns and dilemmas i
+ n government and private institutions\; laws\, rules\, regulations and con
+ science as sources of ethical guidance · revise 8
+DESCRIPTION:New today:\n• Contributions of moral thinkers and philosopher
+ s from India and world\n• Public/Civil service values and Ethics in Publ
+ ic administration: Status and problems\; ethical concerns and dilemmas in 
+ government and private institutions\; laws\, rules\, regulations and consc
+ ience as sources of ethical guidance\nRevise today:\n• Government polici
+ es and interventions for development in various sectors and issues arising
+  out of their design and implementation\n• Development processes and the
+  development industry: the role of NGOs\, SHGs\, various groups and associ
+ ations\, donors\, charities\, institutional and other stakeholders\n• Aw
+ areness in the fields of IT\, Space\, Computers\, robotics\, nano-technolo
+ gy\, bio-technology and issues relating to intellectual property rights\n
+ • Conservation\, environmental pollution and degradation\, environmental
+  impact assessment\n• Various Security forces and agencies and their man
+ date\n• Ethics and Human Interface: Essence\, determinants and consequen
+ ces of Ethics in human actions\; dimensions of ethics\; ethics in private 
+ and public relationships\n• Aptitude and foundational values for Civil S
+ ervice\, integrity\, impartiality and non-partisanship\, objectivity\, ded
+ ication to public service\, empathy\, tolerance and compassion towards the
+  weaker-sections\n• Emotional intelligence: concepts\, and their utiliti
+ es and application in administration and governance\nMark them in your Kal
+ pa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270125@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270125T063000
+DTEND;TZID=Asia/Kolkata:20270125T073000
+SUMMARY:UPSC CSE 2027 · Day 46: Accountability and ethical governance\; st
+ rengthening of ethical and moral values in governance\; ethical issues in 
+ international relations and funding\; corporate governance + Probity in Go
+ vernance: Concept of public service\; Philosophical basis of governance an
+ d probity · revise 8
+DESCRIPTION:New today:\n• Accountability and ethical governance\; strengt
+ hening of ethical and moral values in governance\; ethical issues in inter
+ national relations and funding\; corporate governance\n• Probity in Gove
+ rnance: Concept of public service\; Philosophical basis of governance and 
+ probity\nRevise today:\n• Welfare schemes for vulnerable sections of the
+  population by the Centre and States and the performance of these schemes\
+ n• Mechanisms\, laws\, institutions and Bodies constituted for the prote
+ ction and betterment of these vulnerable sections\n• Disaster and disast
+ er management\n• Linkages between development and spread of extremism\n
+ • Human Values: lessons from the lives and teachings of great leaders\, 
+ reformers and administrators\; role of family society and educational inst
+ itutions in inculcating values\n• Attitude: content\, structure\, functi
+ on\; its influence and relation with thought and behaviour\; moral and pol
+ itical attitudes\; social influence and persuasion\n• Contributions of m
+ oral thinkers and philosophers from India and world\n• Public/Civil serv
+ ice values and Ethics in Public administration: Status and problems\; ethi
+ cal concerns and dilemmas in government and private institutions\; laws\, 
+ rules\, regulations and conscience as sources of ethical guidance\nMark th
+ em in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270126@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270126T063000
+DTEND;TZID=Asia/Kolkata:20270126T073000
+SUMMARY:UPSC CSE 2027 · Day 47: Information sharing and transparency in go
+ vernment\, Right to Information\, Codes of Ethics\, Codes of Conduct\, Cit
+ izen's Charters\, Work culture\, Quality of service delivery\, Utilization
+  of public funds\, challenges of corruption + Case Studies on above issues
+  · revise 8
+DESCRIPTION:New today:\n• Information sharing and transparency in governm
+ ent\, Right to Information\, Codes of Ethics\, Codes of Conduct\, Citizen'
+ s Charters\, Work culture\, Quality of service delivery\, Utilization of p
+ ublic funds\, challenges of corruption\n• Case Studies on above issues\n
+ Revise today:\n• Issues relating to development and management of Social
+  Sector/Services relating to Health\, Education\, Human Resources\n• Iss
+ ues relating to poverty and hunger\n• Role of external state and non-sta
+ te actors in creating challenges to internal security\n• Challenges to i
+ nternal security through communication networks\, role of media and social
+  networking sites in internal security challenges\, basics of cyber securi
+ ty\n• Aptitude and foundational values for Civil Service\, integrity\, i
+ mpartiality and non-partisanship\, objectivity\, dedication to public serv
+ ice\, empathy\, tolerance and compassion towards the weaker-sections\n• 
+ Emotional intelligence: concepts\, and their utilities and application in 
+ administration and governance\n• Accountability and ethical governance\;
+  strengthening of ethical and moral values in governance\; ethical issues 
+ in international relations and funding\; corporate governance\n• Probity
+  in Governance: Concept of public service\; Philosophical basis of governa
+ nce and probity\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270127@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270127T063000
+DTEND;TZID=Asia/Kolkata:20270127T073000
+SUMMARY:UPSC CSE 2027 · Day 48: Optional Subject - Paper 1 (the subject yo
+ u choose\; its syllabus is in the official notice\, not in this kit) + Opt
+ ional Subject - Paper 2 (the subject you choose\; its syllabus is in the o
+ fficial notice\, not in this kit) · revise 8
+DESCRIPTION:New today:\n• Optional Subject - Paper 1 (the subject you cho
+ ose\; its syllabus is in the official notice\, not in this kit)\n• Optio
+ nal Subject - Paper 2 (the subject you choose\; its syllabus is in the off
+ icial notice\, not in this kit)\nRevise today:\n• Important aspects of g
+ overnance\, transparency and accountability\, e-governance: applications\,
+  models\, successes\, limitations\, and potential\n• Citizens charters\,
+  transparency & accountability and institutional and other measures\n• M
+ oney-laundering and its prevention\n• Security challenges and their mana
+ gement in border areas\; linkages of organized crime with terrorism\n• C
+ ontributions of moral thinkers and philosophers from India and world\n• 
+ Public/Civil service values and Ethics in Public administration: Status an
+ d problems\; ethical concerns and dilemmas in government and private insti
+ tutions\; laws\, rules\, regulations and conscience as sources of ethical 
+ guidance\n• Information sharing and transparency in government\, Right t
+ o Information\, Codes of Ethics\, Codes of Conduct\, Citizen's Charters\, 
+ Work culture\, Quality of service delivery\, Utilization of public funds\,
+  challenges of corruption\n• Case Studies on above issues\nMark them in 
+ your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270128@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270128T063000
+DTEND;TZID=Asia/Kolkata:20270128T073000
+SUMMARY:UPSC CSE 2027 · Day 49: Record of the candidate's career\; questio
+ ns on matters of general interest + Intellectual qualities\, social traits
+  and interest in current affairs · revise 8
+DESCRIPTION:New today:\n• Record of the candidate's career\; questions on
+  matters of general interest\n• Intellectual qualities\, social traits a
+ nd interest in current affairs\nRevise today:\n• Role of civil services 
+ in a democracy\n• India and its neighborhood: relations\n• Various Sec
+ urity forces and agencies and their mandate\n• Ethics and Human Interfac
+ e: Essence\, determinants and consequences of Ethics in human actions\; di
+ mensions of ethics\; ethics in private and public relationships\n• Accou
+ ntability and ethical governance\; strengthening of ethical and moral valu
+ es in governance\; ethical issues in international relations and funding\;
+  corporate governance\n• Probity in Governance: Concept of public servic
+ e\; Philosophical basis of governance and probity\n• Optional Subject - 
+ Paper 1 (the subject you choose\; its syllabus is in the official notice\,
+  not in this kit)\n• Optional Subject - Paper 2 (the subject you choose\
+ ; its syllabus is in the official notice\, not in this kit)\nMark them in 
+ your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270129@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270129T063000
+DTEND;TZID=Asia/Kolkata:20270129T073000
+SUMMARY:UPSC CSE 2027 · Day 50: Qualities to be judged: mental alertness\,
+  critical powers of assimilation\, clear and logical exposition\, balance 
+ of judgement + Qualities to be judged: variety and depth of interest\, abi
+ lity for social cohesion and leadership\, intellectual and moral integrity
+  · revise 8
+DESCRIPTION:New today:\n• Qualities to be judged: mental alertness\, crit
+ ical powers of assimilation\, clear and logical exposition\, balance of ju
+ dgement\n• Qualities to be judged: variety and depth of interest\, abili
+ ty for social cohesion and leadership\, intellectual and moral integrity\n
+ Revise today:\n• Bilateral\, regional and global groupings and agreement
+ s involving India and/or affecting India's interests\n• Effect of polici
+ es and politics of developed and developing countries on India's interests
+ \, Indian diaspora\n• Human Values: lessons from the lives and teachings
+  of great leaders\, reformers and administrators\; role of family society 
+ and educational institutions in inculcating values\n• Attitude: content\
+ , structure\, function\; its influence and relation with thought and behav
+ iour\; moral and political attitudes\; social influence and persuasion\n
+ • Information sharing and transparency in government\, Right to Informat
+ ion\, Codes of Ethics\, Codes of Conduct\, Citizen's Charters\, Work cultu
+ re\, Quality of service delivery\, Utilization of public funds\, challenge
+ s of corruption\n• Case Studies on above issues\n• Record of the candi
+ date's career\; questions on matters of general interest\n• Intellectual
+  qualities\, social traits and interest in current affairs\nMark them in y
+ our Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270130@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270130T063000
+DTEND;TZID=Asia/Kolkata:20270130T073000
+SUMMARY:UPSC CSE 2027 · Day 51: Intelligent interest in special subjects o
+ f academic study\, events happening within and outside the candidate's own
+  State or Country\, modern currents of thought and new discoveries · revi
+ se 8
+DESCRIPTION:New today:\n• Intelligent interest in special subjects of aca
+ demic study\, events happening within and outside the candidate's own Stat
+ e or Country\, modern currents of thought and new discoveries\nRevise toda
+ y:\n• Important International institutions\, agencies and fora: their st
+ ructure\, mandate\n• Indian Economy and issues relating to planning\, mo
+ bilization of resources\, growth\, development and employment\n• Aptitud
+ e and foundational values for Civil Service\, integrity\, impartiality and
+  non-partisanship\, objectivity\, dedication to public service\, empathy\,
+  tolerance and compassion towards the weaker-sections\n• Emotional intel
+ ligence: concepts\, and their utilities and application in administration 
+ and governance\n• Optional Subject - Paper 1 (the subject you choose\; i
+ ts syllabus is in the official notice\, not in this kit)\n• Optional Sub
+ ject - Paper 2 (the subject you choose\; its syllabus is in the official n
+ otice\, not in this kit)\n• Qualities to be judged: mental alertness\, c
+ ritical powers of assimilation\, clear and logical exposition\, balance of
+  judgement\n• Qualities to be judged: variety and depth of interest\, ab
+ ility for social cohesion and leadership\, intellectual and moral integrit
+ y\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270131@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270131T063000
+DTEND;TZID=Asia/Kolkata:20270131T073000
+SUMMARY:UPSC CSE 2027 · Day 52: revise 7
+DESCRIPTION:Revise today:\n• Inclusive growth and issues arising from it\
+ n• Government Budgeting\n• Contributions of moral thinkers and philoso
+ phers from India and world\n• Public/Civil service values and Ethics in 
+ Public administration: Status and problems\; ethical concerns and dilemmas
+  in government and private institutions\; laws\, rules\, regulations and c
+ onscience as sources of ethical guidance\n• Record of the candidate's ca
+ reer\; questions on matters of general interest\n• Intellectual qualitie
+ s\, social traits and interest in current affairs\n• Intelligent interes
+ t in special subjects of academic study\, events happening within and outs
+ ide the candidate's own State or Country\, modern currents of thought and 
+ new discoveries\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270201@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270201T063000
+DTEND;TZID=Asia/Kolkata:20270201T073000
+SUMMARY:UPSC CSE 2027 · Day 53: revise 6
+DESCRIPTION:Revise today:\n• Major crops\, cropping patterns in various p
+ arts of the country\, different types of irrigation and irrigation systems
+ \, storage\, transport and marketing of agricultural produce and issues an
+ d related constraints\n• e-technology in the aid of farmers\n• Account
+ ability and ethical governance\; strengthening of ethical and moral values
+  in governance\; ethical issues in international relations and funding\; c
+ orporate governance\n• Probity in Governance: Concept of public service\
+ ; Philosophical basis of governance and probity\n• Qualities to be judge
+ d: mental alertness\, critical powers of assimilation\, clear and logical 
+ exposition\, balance of judgement\n• Qualities to be judged: variety and
+  depth of interest\, ability for social cohesion and leadership\, intellec
+ tual and moral integrity\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270202@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270202T063000
+DTEND;TZID=Asia/Kolkata:20270202T073000
+SUMMARY:UPSC CSE 2027 · Day 54: revise 5
+DESCRIPTION:Revise today:\n• Issues related to direct and indirect farm s
+ ubsidies and minimum support prices\n• Public Distribution System: objec
+ tives\, functioning\, limitations\, revamping\; issues of buffer stocks an
+ d food security\n• Information sharing and transparency in government\, 
+ Right to Information\, Codes of Ethics\, Codes of Conduct\, Citizen's Char
+ ters\, Work culture\, Quality of service delivery\, Utilization of public 
+ funds\, challenges of corruption\n• Case Studies on above issues\n• In
+ telligent interest in special subjects of academic study\, events happenin
+ g within and outside the candidate's own State or Country\, modern current
+ s of thought and new discoveries\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270203@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270203T063000
+DTEND;TZID=Asia/Kolkata:20270203T073000
+SUMMARY:UPSC CSE 2027 · Day 55: revise 4
+DESCRIPTION:Revise today:\n• Technology missions\; economics of animal-re
+ aring\n• Food processing and related industries in India: scope and sign
+ ificance\, location\, upstream and downstream requirements\, supply chain 
+ management\n• Optional Subject - Paper 1 (the subject you choose\; its s
+ yllabus is in the official notice\, not in this kit)\n• Optional Subject
+  - Paper 2 (the subject you choose\; its syllabus is in the official notic
+ e\, not in this kit)\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270204@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270204T063000
+DTEND;TZID=Asia/Kolkata:20270204T073000
+SUMMARY:UPSC CSE 2027 · Day 56: revise 4
+DESCRIPTION:Revise today:\n• Land reforms in India\n• Effects of libera
+ lization on the economy\, changes in industrial policy and their effects o
+ n industrial growth\n• Record of the candidate's career\; questions on m
+ atters of general interest\n• Intellectual qualities\, social traits and
+  interest in current affairs\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270205@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270205T063000
+DTEND;TZID=Asia/Kolkata:20270205T073000
+SUMMARY:UPSC CSE 2027 · Day 57: revise 4
+DESCRIPTION:Revise today:\n• Infrastructure: Energy\, Ports\, Roads\, Air
+ ports\, Railways etc.\n• Investment models\n• Qualities to be judged: 
+ mental alertness\, critical powers of assimilation\, clear and logical exp
+ osition\, balance of judgement\n• Qualities to be judged: variety and de
+ pth of interest\, ability for social cohesion and leadership\, intellectua
+ l and moral integrity\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270206@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270206T063000
+DTEND;TZID=Asia/Kolkata:20270206T073000
+SUMMARY:UPSC CSE 2027 · Day 58: revise 3
+DESCRIPTION:Revise today:\n• Science and Technology: developments and the
+ ir applications and effects in everyday life\n• Achievements of Indians 
+ in science & technology\; indigenization of technology and developing new 
+ technology\n• Intelligent interest in special subjects of academic study
+ \, events happening within and outside the candidate's own State or Countr
+ y\, modern currents of thought and new discoveries\nMark them in your Kalp
+ a tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270207@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270207T063000
+DTEND;TZID=Asia/Kolkata:20270207T073000
+SUMMARY:UPSC CSE 2027 · Day 59: revise 2
+DESCRIPTION:Revise today:\n• Awareness in the fields of IT\, Space\, Comp
+ uters\, robotics\, nano-technology\, bio-technology and issues relating to
+  intellectual property rights\n• Conservation\, environmental pollution 
+ and degradation\, environmental impact assessment\nMark them in your Kalpa
+  tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270208@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270208T063000
+DTEND;TZID=Asia/Kolkata:20270208T073000
+SUMMARY:UPSC CSE 2027 · Day 60: revise 2
+DESCRIPTION:Revise today:\n• Disaster and disaster management\n• Linkag
+ es between development and spread of extremism\nMark them in your Kalpa tr
+ acker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270209@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270209T063000
+DTEND;TZID=Asia/Kolkata:20270209T073000
+SUMMARY:UPSC CSE 2027 · Day 61: revise 2
+DESCRIPTION:Revise today:\n• Role of external state and non-state actors 
+ in creating challenges to internal security\n• Challenges to internal se
+ curity through communication networks\, role of media and social networkin
+ g sites in internal security challenges\, basics of cyber security\nMark t
+ hem in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270210@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270210T063000
+DTEND;TZID=Asia/Kolkata:20270210T073000
+SUMMARY:UPSC CSE 2027 · Day 62: revise 2
+DESCRIPTION:Revise today:\n• Money-laundering and its prevention\n• Sec
+ urity challenges and their management in border areas\; linkages of organi
+ zed crime with terrorism\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270211@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270211T063000
+DTEND;TZID=Asia/Kolkata:20270211T073000
+SUMMARY:UPSC CSE 2027 · Day 63: revise 2
+DESCRIPTION:Revise today:\n• Various Security forces and agencies and the
+ ir mandate\n• Ethics and Human Interface: Essence\, determinants and con
+ sequences of Ethics in human actions\; dimensions of ethics\; ethics in pr
+ ivate and public relationships\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270212@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270212T063000
+DTEND;TZID=Asia/Kolkata:20270212T073000
+SUMMARY:UPSC CSE 2027 · Day 64: revise 2
+DESCRIPTION:Revise today:\n• Human Values: lessons from the lives and tea
+ chings of great leaders\, reformers and administrators\; role of family so
+ ciety and educational institutions in inculcating values\n• Attitude: co
+ ntent\, structure\, function\; its influence and relation with thought and
+  behaviour\; moral and political attitudes\; social influence and persuasi
+ on\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270213@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270213T063000
+DTEND;TZID=Asia/Kolkata:20270213T073000
+SUMMARY:UPSC CSE 2027 · Day 65: revise 2
+DESCRIPTION:Revise today:\n• Aptitude and foundational values for Civil S
+ ervice\, integrity\, impartiality and non-partisanship\, objectivity\, ded
+ ication to public service\, empathy\, tolerance and compassion towards the
+  weaker-sections\n• Emotional intelligence: concepts\, and their utiliti
+ es and application in administration and governance\nMark them in your Kal
+ pa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270214@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270214T063000
+DTEND;TZID=Asia/Kolkata:20270214T073000
+SUMMARY:UPSC CSE 2027 · Day 66: revise 2
+DESCRIPTION:Revise today:\n• Contributions of moral thinkers and philosop
+ hers from India and world\n• Public/Civil service values and Ethics in P
+ ublic administration: Status and problems\; ethical concerns and dilemmas 
+ in government and private institutions\; laws\, rules\, regulations and co
+ nscience as sources of ethical guidance\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270215@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270215T063000
+DTEND;TZID=Asia/Kolkata:20270215T073000
+SUMMARY:UPSC CSE 2027 · Day 67: revise 2
+DESCRIPTION:Revise today:\n• Accountability and ethical governance\; stre
+ ngthening of ethical and moral values in governance\; ethical issues in in
+ ternational relations and funding\; corporate governance\n• Probity in G
+ overnance: Concept of public service\; Philosophical basis of governance a
+ nd probity\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270216@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270216T063000
+DTEND;TZID=Asia/Kolkata:20270216T073000
+SUMMARY:UPSC CSE 2027 · Day 68: revise 2
+DESCRIPTION:Revise today:\n• Information sharing and transparency in gove
+ rnment\, Right to Information\, Codes of Ethics\, Codes of Conduct\, Citiz
+ en's Charters\, Work culture\, Quality of service delivery\, Utilization o
+ f public funds\, challenges of corruption\n• Case Studies on above issue
+ s\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270217@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270217T063000
+DTEND;TZID=Asia/Kolkata:20270217T073000
+SUMMARY:UPSC CSE 2027 · Day 69: revise 2
+DESCRIPTION:Revise today:\n• Optional Subject - Paper 1 (the subject you 
+ choose\; its syllabus is in the official notice\, not in this kit)\n• Op
+ tional Subject - Paper 2 (the subject you choose\; its syllabus is in the 
+ official notice\, not in this kit)\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270218@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270218T063000
+DTEND;TZID=Asia/Kolkata:20270218T073000
+SUMMARY:UPSC CSE 2027 · Day 70: revise 2
+DESCRIPTION:Revise today:\n• Record of the candidate's career\; questions
+  on matters of general interest\n• Intellectual qualities\, social trait
+ s and interest in current affairs\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270219@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270219T063000
+DTEND;TZID=Asia/Kolkata:20270219T073000
+SUMMARY:UPSC CSE 2027 · Day 71: revise 2
+DESCRIPTION:Revise today:\n• Qualities to be judged: mental alertness\, c
+ ritical powers of assimilation\, clear and logical exposition\, balance of
+  judgement\n• Qualities to be judged: variety and depth of interest\, ab
+ ility for social cohesion and leadership\, intellectual and moral integrit
+ y\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-plan-20270220@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20270220T063000
+DTEND;TZID=Asia/Kolkata:20270220T073000
+SUMMARY:UPSC CSE 2027 · Day 72: revise 1
+DESCRIPTION:Revise today:\n• Intelligent interest in special subjects of 
+ academic study\, events happening within and outside the candidate's own S
+ tate or Country\, modern currents of thought and new discoveries\nMark the
+ m in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:upsc-cse-2027-weekly@kalpalabs
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Asia/Kolkata:20261213T180000
+DTEND;TZID=Asia/Kolkata:20261213T183000
+RRULE:FREQ=WEEKLY;COUNT=11
+SUMMARY:UPSC CSE 2027 · Weekly check: update progress %\, check official d
+ ates
+DESCRIPTION:Only trust dates on https://upsc.gov.in
+URL:https://upsc.gov.in
+END:VEVENT
+END:VCALENDAR

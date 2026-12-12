@@ -27,3 +27,21 @@ Tests (all PASS): `npm test` (34), `npm run test:screens` (real built extension,
 | 20 | Graceful error recovery | ✅ Fixed 9 Nov: if the background is busy or asleep, popup and options show "Tab Lifeboat is busy. Try again." instead of failing silently; import and restore errors are shown in words. |
 
 No ❌ left.
+
+## 2.0 to 2.2 (triple check, 12 Dec 2026)
+New: price cards, locked + checked Drive backups, tidy tools (snooze, group by site, rest), side panel, spaces, sync, restored-tab setting, What changed?. Checked in a real browser by `tests/e2e/v2.e2e.mjs`, all 6 languages by `i18n.e2e.mjs`, WCAG 2.1 AA by `a11y.e2e.mjs` (all in CI).
+
+| # | Pattern | Status |
+|---|---|---|
+| 1 | Optimistic UI | ✅ Every tool answers in words at once ("Grouped 7 tabs into 2 groups", "Switched to Work. The 2 tabs you had are saved in Study"). |
+| 2 | Skeleton loaders | ✅ Unchanged lists; What changed? fills in under a second from local snapshots. |
+| 5 | Loading and empty states | ✅ "Nothing snoozed.", "No snapshot from that time yet…", "Nothing closed since…"; an empty Spaces section shows the name box with "e.g. Work" and the Save as space button (the one next action). |
+| 6 | Autosave | ✅ Switching spaces saves the window first; auto-archive saves before it closes anything. |
+| 8 | Throttling | ✅ Space buttons, snooze menu, Group and Rest are disabled while they run; the background refuses a second space switch until the first ends. |
+| 9 | Smart validation | ✅ Space names: empty, duplicate (any case) and the Free/Pro limit refused with a plain reason. |
+| 13 | Keyboard shortcuts | ✅ Enter in the space name box saves; quick switch keeps Enter / arrows. |
+| 14 | Tier indicators | ✅ Pro list on the price cards names sync, auto-archive and "Up to 12 spaces (Free has 3)"; the archive setting says "(Pro: …)"; a Free user hitting the 4th space is told their spaces stay. |
+| 19 | Destructive protection | ✅ Nothing closes unsaved: spaces and archive save first; switching keeps tabs it can't save open (fixed 12 Dec). The 5 settings-page confirmations still use the browser's own box; fixed 12 Dec: they are now in the person's language. |
+| 20 | Error recovery | ✅ Drive, sync and lock errors are named; sync without Google sign-in says so instead of failing. |
+| 18 | Layout | ✅ Popup at 390 px light + dark in `screens.e2e`; no sideways scroll. |
+| 3, 4, 10, 11, 12, 15, 16, 17 | — | Unchanged from the table above. |

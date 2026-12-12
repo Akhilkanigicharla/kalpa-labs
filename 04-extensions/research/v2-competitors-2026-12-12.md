@@ -7,7 +7,7 @@
 | Product | Users | Rating (n) | Last updated | Backup / sync | Standout | Status |
 |---|---|---|---|---|---|---|
 | OneTab | 2,000,000 | 3.8 (14.6K) | 11 Oct 2026 | Local; site claims "encrypted cross-browser sync" (details not given, 1-src) | 1-click collapse, share as web page | Active, 2-src |
-| Session Buddy | 1,000,000 | 3.3 (25.2K) | 28 Apr 2026 | Local only, no account; "Does it sync? No"; cloud storage = future premium | Crash recovery, 15+ import/export formats, unified search | Active, 2-src |
+| Session Buddy | 1,000,000 | 3.3 (25.2K) | 28 Apr 2026 | Local only, no account; no sync (sessionbuddy.com/data-reliability); cloud storage = future premium | Crash recovery, 15+ import/export formats, unified search | Active, 2-src |
 | Toby | 300,000 | 3.9 (3.4K) | 26 Nov 2026 | Account + own cloud sync | Spaces/collections, side panel, saves tab groups with colour, notes | Active, 2-src |
 | Workona | 200,000 | 4.3 (3.8K) | 9 Oct 2026 | Account + own cloud; Pro = 90-day session backups | Project spaces, tab suspend, cloud-app search | Active, 1-src |
 | Tabs Outliner | 100,000 | 3.2 (3.3K / 53.3K, page shows both) | 23 Jul 2026 | Local; Pro = daily Google Drive backup | Tree view, crash recovery, export to Docs | Active but reviews say "abandoned", 1-src |
@@ -115,3 +115,6 @@ Never losing saved tabs, with verifiable and recoverable backups. Sync across de
 - Vendors: gettoby.com/pricing; workona.com/pricing; workona.com/help/subscriptions-billing; partizion.io/pricing; tabsoutliner.com; one-tab.com; raindrop.io/pro/buy; github.com/Glench/ExtPay; groups.google.com/g/sessionbuddy-discuss
 - Third-party: capterra.com/p/197971/Workona (+/reviews); makerstack.co/reviews/raindrop-io-review; toolradar.com/tools/workona/pricing; superchargebrowser.com/library/toby-alternative (written by a competitor, used for context only); superchargebrowser.com/library/arc-browser-status-2026; techcrunch.com/2026/10/22/arc-browser-sunsets-december-22-as-the-browser-company-doubles-down-on-dia; chromestory.com/2026/06/edge-workspaces-v2-what-changed; learn.microsoft.com/en-us/answers/questions/5825522; chromeunboxed.com/chrome-tab-groups-delete-themselves-after-quit; blog.google/products/chrome/google-chrome-update-september-2024
 - Subscription data: revenuecat.com/state-of-subscription-apps-2026 (+ -productivity); adapty.io/state-of-in-app-subscriptions-2026; newsroom.gendigital.com 2021-03-24 fleeceware release; sophos.com/blog/fleeceware-apps-persist-on-the-play-store; dev.to/ktg0215 (extension price points, 2–4% conversion); konabayev.com/blog/extension-monetization-statistics-2026
+
+## Fact check (12 Dec 2026)
+Every rival fact above was checked again three ways on 12 Dec 2026: see v2-fact-check-2026-12-12.md. 10 of 17 held as stated. Corrected: Session Buddy's no-sync source, the Arc 72-to-14 tab figure (one reviewer, Chrome vs Arc), and Chrome Tab Organizer (sign-in confirmed; "cloud only" and "US only" are out of date or unsettled). Still one source: Workona's $7/month. Unconfirmed: which cloud Tab Session Manager syncs to.

@@ -66,3 +66,16 @@ Rough yield (estimate, not counted): Sahasranama after cleaning maybe 300-400 us
 - https://www.kaggle.com/datasets/ananysharma/indian-names-dataset ; https://www.kaggle.com/datasets/meemr5/indian-names-boys-girls (licence not readable)
 - GitHub repository search via `gh search repos` (licence metadata from search results), 12 Dec 2026.
 - Not reachable from this session: query.wikidata.org (proxy 403), direct GitHub repo contents (access not enabled), huggingface.co file download by curl (proxy 403; HF tools worked). Firecrawl search was out of credits.
+
+## 5. Debug and second search (12 Dec 2026 evening, Akhil: "Do debug and search again ... All of them")
+**Matching debug (`src/core.js` syllableKey):** the 108 aksharas map to the right keys; vowel length is already ignored (का = क), ai/au fold into e/o, conjuncts use their first consonant (प्र = प), श and ष count as one. Empty syllables are not a matching bug: no name in the 239-name list starts with them. Edge cases for the priest to rule on, not changed in code:
+- ऋ/ृ counts as "i" (वृक्ष fits "Vi", कृष्ण fits "Ki"); क्ष counts as "Ka/Ki" (क्षितीश fits "Ki").
+- Names starting श्री (Sri/Shri) fall on key "Shi", which no pada uses, so Sri-names never show.
+- Telugu spelling made by Unicode offset writes न्त as న్త, where Telugu usually writes ంత (శాన్తిద vs శాంతిద). Rows with a Telugu label of their own keep it; every auto spelling is marked telugu_auto in the review sheet.
+
+**Second search:** Wikidata (CC0) given names with a Telugu, Hindi or Sanskrit native label: 402 items (fetched in GitHub Actions over three runs because WDQS was rate-limited to 1 request a minute during an outage), 227 new usable names after dropping ones with no Devanagari/Telugu form or already in our list. Vishnu Sahasranama (MIT, gnumanth/vishnu-sahasranama, licence line read 12 Dec): 1,000 rows, 776 new after cutting visarga/-am endings and long epithets. Hugging Face search for "telugu names", "sanskrit names", "indian baby names": no matching dataset (only US/AU/Canada baby-name sets).
+
+**If every candidate passed review** (`research/name-coverage-2026-12-12.txt`): syllables with 10+ names go from 1 to 35, empty ones from 33 to 28. Many Sahasranama rows are epithets, not baby names (e.g. "Vriksha" = tree, "Aushadha" = medicine), so the real number after review will be lower.
+Still empty: Chu, Cho, Lu, Vu, Vo, Nga, Ho, No, Yi, Ye, Ge, Tha, Jha, Nya, Do and the 13 retroflex padas (Ta/Tha/Da/Dha/Na series). For those the kit already offers the star's other padas.
+
+**Review sheet:** `research/name-review-sheet.csv` (1,003 rows; opens in Google Sheets). Columns for the reviewers: ok as a baby name, Telugu spelling fix, Kalpa's own meaning, reviewer, date. Approved rows move into `src/names.js` with their source; nothing in the sheet reaches the app or the kit before that (test in `test/kit.test.js`).

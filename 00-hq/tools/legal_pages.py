@@ -78,9 +78,9 @@ REFUNDS = f"""
 <thead><tr><th scope="col">Product</th><th scope="col">Refund rule</th></tr></thead>
 <tbody>
 <tr><td>Exam kits</td><td>Works or refund within 7 days: if the copy link fails or a formula is wrong, we fix it within 48 hours or refund in full.</td></tr>
-<tr><td>Kalpa Photo Studio</td><td>{todo("refund rule for Photo Studio")}</td></tr>
-<tr><td>Telugu naming kit</td><td>{todo("refund rule for the naming kit")}</td></tr>
-<tr><td>Bhasha Kids family pack</td><td>{todo("refund rule for the family pack")}</td></tr>
+<tr><td>Kalpa Photo Studio</td><td>Refund in full if you ask within 7 days of paying and it doesn't work as described.</td></tr>
+<tr><td>Telugu naming kit</td><td>Refund in full if you ask within 7 days of paying and it doesn't work as described.</td></tr>
+<tr><td>Bhasha Kids family pack</td><td>Refund in full if you ask within 7 days of paying and it doesn't work as described.</td></tr>
 <tr><td>Kalpa QR shop stand</td><td>{todo("what happens if a stand arrives damaged or with a wrong code")}</td></tr>
 <tr><td>BotBhai</td><td>As written in your signed agreement. {todo("what happens if a yearly customer stops early")}</td></tr>
 <tr><td>Agent template</td><td>{todo("confirm: full refund within 14 days if it won't run?")}</td></tr>

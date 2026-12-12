@@ -49,6 +49,8 @@ const EN = {
   storage_off: 'This browser is not saving data (private mode?). Your log will be lost when you close it.',
   offline: 'You are offline. Logging still works.', photo: 'Photo', photo_hint: 'Take a photo of your plate', added: 'Added',
   prev_day: 'Previous day', next_day: 'Next day', history_locked: 'Older days are in Pro.',
+  kb_mic: 'Tip: tap the mic on your phone keyboard to speak your meal.',
+  undo: 'Undo', removed: 'Removed', err_custom: 'Check the name, kcal (0 to 900) and grams.',
 };
 
 const TE = {
@@ -70,6 +72,8 @@ const TE = {
   see_target: 'నా లక్ష్యం చూపించు', start: 'నమోదు మొదలుపెట్టు', week: 'గత 7 రోజులు', streak: 'రోజుల వరుస',
   weight_log: 'బరువు', language: 'భాష', plan: 'మీ ప్లాన్', free: 'ఉచితం', start_trial: '7 రోజుల ఉచిత ట్రయల్',
   backup: 'కాపీ సేవ్ చేయి', delete_all: 'నా డేటా మొత్తం తొలగించు', added: 'చేర్చాం', photo: 'ఫోటో',
+  kb_mic: 'చిట్కా: మీ ఫోన్ కీబోర్డ్‌లో మైక్ నొక్కి మీ భోజనం చెప్పండి.',
+  undo: 'వెనక్కి తీసుకో', removed: 'తీసివేశాం',
 };
 
 const HI = {
@@ -91,6 +95,8 @@ const HI = {
   see_target: 'मेरा लक्ष्य दिखाएँ', start: 'दर्ज करना शुरू करें', week: 'पिछले 7 दिन', streak: 'दिन लगातार',
   weight_log: 'वज़न', language: 'भाषा', plan: 'आपका प्लान', free: 'मुफ़्त', start_trial: '7 दिन मुफ़्त ट्रायल',
   backup: 'कॉपी सेव करें', delete_all: 'मेरा सारा डेटा मिटाएँ', added: 'जोड़ा गया', photo: 'फ़ोटो',
+  kb_mic: 'टिप: फ़ोन कीबोर्ड का माइक दबाकर अपना खाना बोलें।',
+  undo: 'वापस लाएँ', removed: 'हटाया गया',
 };
 
 const TA = {
@@ -112,6 +118,8 @@ const TA = {
   see_target: 'என் இலக்கைக் காட்டு', start: 'பதிவு தொடங்கு', week: 'கடந்த 7 நாட்கள்', streak: 'நாட்கள் தொடர்ச்சி',
   weight_log: 'எடை', language: 'மொழி', plan: 'உங்கள் திட்டம்', free: 'இலவசம்', start_trial: '7 நாள் இலவச சோதனை',
   backup: 'நகல் சேமி', delete_all: 'என் தரவு முழுவதையும் அழி', added: 'சேர்க்கப்பட்டது', photo: 'புகைப்படம்',
+  kb_mic: 'குறிப்பு: போன் கீபோர்டில் உள்ள மைக்கை அழுத்தி உங்கள் உணவைச் சொல்லுங்கள்.',
+  undo: 'திரும்பப் பெறு', removed: 'நீக்கப்பட்டது',
 };
 
 const DICTS = { en: EN, te: TE, hi: HI, ta: TA };

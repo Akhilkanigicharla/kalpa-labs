@@ -48,3 +48,22 @@ jobs:
           python -m http.server 8765 --directory "$APP" >/dev/null 2>&1 &
           sleep 1
           python 00-hq/site/tests/test_tap_sweep.py http://127.0.0.1:8765/
+
+  thali:
+    # Kalpa Thali (A449, A487): web app and store app, each with its own sweep that walks real flows (Tamil included).
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: pip install playwright==1.56.0 && python -m playwright install --with-deps chromium
+      - name: Web app tap sweep (11 screens, light + dark)
+        run: python 02-jobcard/apps/thali/test/tap_sweep.py
+      - name: Store app web build
+        working-directory: 02-jobcard/apps/thali/mobile
+        run: npm ci --ignore-scripts && CI=1 EXPO_NO_TELEMETRY=1 npx expo export --platform web --output-dir dist
+      - name: Store app tap sweep (7 screens, light + dark)
+        run: python 02-jobcard/apps/thali/mobile/test/tap_sweep.py

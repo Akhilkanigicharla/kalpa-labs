@@ -9,7 +9,7 @@ export async function askAi({ text, image, lang }, fetchImpl = globalThis.fetch)
   const body = {};
   if (text) body.text = String(text).slice(0, 300);
   if (image) { if (image.length > MAX_IMAGE) return { ok: false, error: 'too_big' }; body.image = image; }
-  body.lang = ['en', 'te', 'hi'].includes(lang) ? lang : 'en';
+  body.lang = ['en', 'te', 'hi', 'ta'].includes(lang) ? lang : 'en';
   try {
     const r = await fetchImpl(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body), signal: AbortSignal.timeout(25000) });

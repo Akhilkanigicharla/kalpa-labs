@@ -5,3 +5,5 @@
 5c0e09e852c0f1f54bf77e1db5fb80d640e80a51:.github/workflows/social-voiceover.yml:generic-api-key:62
 # 13 Nov 2026 (A205): K088.md example text "MIIFAKE..." written by a free model, not a real key.
 d2fe0019dc749621da3d4ad912589cb6b88924ab:00-hq/knowledge/K088.md:private-key:19
+# 12 Dec 2026 (Tab Lifeboat 2.0, PR 48): a made-up OAuth test value in a unit test, not a secret; the test now uses "fake-token-for-tests".
+a7d5fee1403f2399804b93cc70512ef090617d1f:04-extensions/src/tests/v2.test.ts:generic-api-key:135

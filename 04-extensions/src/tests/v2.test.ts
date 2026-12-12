@@ -131,10 +131,10 @@ describe("Google sign-in on Edge, Brave, Opera (launchWebAuthFlow)", () => {
     expect(new URL(authUrl({ clientId: "c", redirectUri, scope: "x", state: "s", interactive: true })).searchParams.get("prompt")).toBe("select_account");
   });
   it("accepts only our redirect with our state; reads the token and an early expiry", () => {
-    const ok = parseRedirect(`${redirectUri}#access_token=ya29.abcdefghijkl&expires_in=3599&state=s1`, { redirectUri, state: "s1", now: 0 });
-    expect(ok).toEqual({ token: "ya29.abcdefghijkl", exp: 3539_000 });
-    expect(() => parseRedirect(`${redirectUri}#access_token=ya29.abcdefghijkl&state=other`, { redirectUri, state: "s1" })).toThrow(/didn't finish/);
-    expect(() => parseRedirect("https://evil.example/#access_token=ya29.abcdefghijkl&state=s1", { redirectUri, state: "s1" })).toThrow(/didn't finish/);
+    const ok = parseRedirect(`${redirectUri}#access_token=fake-token-for-tests&expires_in=3599&state=s1`, { redirectUri, state: "s1", now: 0 });
+    expect(ok).toEqual({ token: "fake-token-for-tests", exp: 3539_000 });
+    expect(() => parseRedirect(`${redirectUri}#access_token=fake-token-for-tests&state=other`, { redirectUri, state: "s1" })).toThrow(/didn't finish/);
+    expect(() => parseRedirect("https://evil.example/#access_token=fake-token-for-tests&state=s1", { redirectUri, state: "s1" })).toThrow(/didn't finish/);
     expect(() => parseRedirect(`${redirectUri}#error=access_denied&state=s1`, { redirectUri, state: "s1" })).toThrow(/cancelled/);
     expect(() => parseRedirect(`${redirectUri}#access_token=<script>&state=s1`, { redirectUri, state: "s1" })).toThrow(/didn't finish/);
     expect(() => parseRedirect("not a url", { redirectUri, state: "s1" })).toThrow(/didn't finish/);

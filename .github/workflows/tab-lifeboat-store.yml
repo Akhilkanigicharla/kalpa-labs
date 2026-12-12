@@ -1,0 +1,75 @@
+# Sends a Tab Lifeboat build to the Chrome Web Store through the Chrome Web Store API v2 (Akhil, 12 Dec 2026:
+# "make updates and push the latest code to Tab Lifeboat to Chrome store"). API v1.1 support ended 15 Oct 2026
+# (developer.chrome.com/blog/cws-api-v2, read 12 Dec 2026), so this uses v2 with a service account.
+#
+# Manual only (CLAUDE.md rule 9): Akhil presses Run workflow and picks what it does:
+#   check   = signs in to the store and checks the build, uploads nothing (use this first)
+#   upload  = uploads the new version as a draft; Akhil opens the Developer Dashboard and presses "Submit for review"
+#   publish = uploads and submits for review; it goes live when Google approves it
+# One-time setup (Akhil, laptop, about 10 minutes; steps in 04-extensions/docs/store-publish.md):
+#   secret   CWS_SERVICE_ACCOUNT_JSON = the service account's JSON key file, pasted whole
+#   variable CWS_PUBLISHER_ID         = Developer Dashboard > Publisher > Settings
+#   variable TLB_LICENCE_PUBLIC_KEY   = (only when Pro goes on sale) the line from tools/licence.mjs keygen
+name: Tab Lifeboat store release
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check (sign-in only), upload (draft, you submit), publish (submit for review)"
+        type: choice
+        options: [check, upload, publish]
+        default: check
+permissions: { contents: read }
+concurrency: { group: tab-lifeboat-store, cancel-in-progress: false }
+env:
+  EXTENSION_ID: kkdmhgljkdoclnifiegbiaklgjmnbfcc   # chromewebstore.google.com/detail/tab-lifeboat/kkdmhgljkdoclnifiegbiaklgjmnbfcc
+jobs:
+  release:
+    runs-on: ubuntu-24.04  # pinned 13 Nov 2026: ubuntu-latest is 26.04, Playwright 1.56 has no Chromium for it
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: 04-extensions/src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Setup is complete
+        env:
+          SA: ${{ secrets.CWS_SERVICE_ACCOUNT_JSON }}
+          PUB: ${{ vars.CWS_PUBLISHER_ID }}
+        run: |
+          [ -n "$SA" ] || { echo "Missing secret CWS_SERVICE_ACCOUNT_JSON (04-extensions/docs/store-publish.md, step 4)"; exit 1; }
+          [ -n "$PUB" ] || { echo "Missing variable CWS_PUBLISHER_ID (04-extensions/docs/store-publish.md, step 5)"; exit 1; }
+          jq -e '.client_email and .private_key' <<< "$SA" >/dev/null || { echo "CWS_SERVICE_ACCOUNT_JSON is not a service account JSON key"; exit 1; }
+      - run: npm ci
+      # Every check a customer-facing release needs, on this exact code (CLAUDE.md rule 5), before anything leaves.
+      - run: npm run compile
+      - run: npm run lint
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - run: npm run test:upgrade   # users on older versions keep every saved session after the update
+      - run: npm run test:i18n
+      - run: npm run test:a11y
+      - name: Build the store zip
+        env:
+          WXT_LICENCE_PUBLIC_KEY: ${{ vars.TLB_LICENCE_PUBLIC_KEY }}   # empty = licences stay off, Pro trial works as before
+          WXT_GOOGLE_CLIENT_ID: ${{ vars.TLB_GOOGLE_CLIENT_ID }}       # empty = Drive card says "being set up"
+        run: |
+          npx wxt zip
+          for z in .output/*-chrome.zip; do echo "zip: $z ($(stat -c %s "$z") bytes)"; done
+          node -e "const m=require('./.output/chrome-mv3/manifest.json');console.log('version',m.version,'permissions',m.permissions.join(','))"
+      - name: Send to the Chrome Web Store (API v2)
+        env:
+          SA: ${{ secrets.CWS_SERVICE_ACCOUNT_JSON }}
+          CHROME_PUBLISHER_ID: ${{ vars.CWS_PUBLISHER_ID }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          case "$MODE" in check) EXTRA=(--dry-run);; upload) EXTRA=(--chrome-skip-submit-review);; publish) EXTRA=();; *) echo "unknown mode"; exit 1;; esac
+          CHROME_SERVICE_ACCOUNT_CLIENT_EMAIL="$(jq -r .client_email <<< "$SA")"
+          CHROME_SERVICE_ACCOUNT_PRIVATE_KEY="$(jq -r .private_key <<< "$SA")"
+          export CHROME_SERVICE_ACCOUNT_CLIENT_EMAIL CHROME_SERVICE_ACCOUNT_PRIVATE_KEY
+          echo "::add-mask::$CHROME_SERVICE_ACCOUNT_CLIENT_EMAIL"
+          zips=(.output/*-chrome.zip)
+          npx wxt submit --chrome-api-version v2 --chrome-extension-id "$EXTENSION_ID" --chrome-zip "${zips[0]}" "${EXTRA[@]}"

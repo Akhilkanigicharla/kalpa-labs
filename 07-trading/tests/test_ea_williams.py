@@ -80,7 +80,7 @@ def test_source_has_the_transcribed_lines_and_is_off_by_default():
     hk = hk[:hk.index("datetime opened = (datetime)PositionGetInteger(POSITION_TIME);")]
     for line in ("bool bail = (wpos == 1) ? (wop > wen) : (wop + (wtk.ask - wtk.bid) < wen);", "if(!bail && wk < 6) { m_s[i].exit_bar = dbar; continue; }", "if(wk < 1) { m_s[i].exit_bar = dbar; continue; }"):
         assert line in hk, line
-    assert re.search(r"input double\s+inp_W_Williams\s*=\s*0\.0;", MIX) and "#define MIX_N 32" in MIX and "#define MIX_WILL  6" in MIX
+    assert re.search(r"input double\s+inp_W_Williams\s*=\s*0\.0;", MIX) and "#define MIX_N 33" in MIX and "#define MIX_WILL  6" in MIX
     assert re.search(r'Def\(27, "Williams breakout",\s*PERIOD_M1,\s*MIX_WILL,\s*0,\s*1, 0,\s*inp_W_Williams\);', MIX)
     act = MIX[MIX.index("void Act(int i, datetime bar)"):MIX.index("void Housekeep()")]
     assert act.index("GateOk(why)") < act.index("if(m_s[i].kind == MIX_WILL)") and "SendMarket(i, bar, wside, wdist);" in act
@@ -102,9 +102,9 @@ def test_one_lower_timeframe_trade_at_a_time_in_the_ea_and_the_everything_demo_p
     import sys as _s
     _s.path.insert(0, str(ROOT / "research")); import all_tf_firms as A  # noqa: E402
     lb = MIX[MIX.index("bool LowerBusy()"):MIX.index("int Positions(int i)")]
-    assert "bool low = (m_s[q].kind == MIX_DONCH && m_s[q].tf != PERIOD_H4) || m_s[q].kind == MIX_PULL || m_s[q].kind == MIX_EMT || m_s[q].kind == MIX_SMC;" in lb and "if(low && Positions(q) > 0) return true;" in lb
+    assert "bool low = (m_s[q].kind == MIX_DONCH && m_s[q].tf != PERIOD_H4) || m_s[q].kind == MIX_PULL || m_s[q].kind == MIX_EMT || m_s[q].kind == MIX_SMC || m_s[q].kind == MIX_VWF;" in lb and "if(low && Positions(q) > 0) return true;" in lb
     act = MIX[MIX.index("void Act(int i, datetime bar)"):MIX.index("void Housekeep()")]
-    assert act.count("inp_MixLowerOneAtATime && ") == 4 and "if(inp_MixLowerOneAtATime && m_s[i].tf != PERIOD_H4 && LowerBusy()) return;" in act   # A463: + EMT
+    assert act.count("inp_MixLowerOneAtATime && ") == 5 and "if(inp_MixLowerOneAtATime && m_s[i].tf != PERIOD_H4 && LowerBusy()) return;" in act   # A463: + EMT; A491: + VWAP fail
     assert re.search(r"input bool\s+inp_MixLowerOneAtATime\s*=\s*false;", MIX)
     import pandas as pd
     t = pd.DataFrame(dict(strategy=["X 5min entry, H4 exit", "X 15min entry, H4 exit", "12h buy", "Donchian H1 (H4 trend, Asia/London)"],

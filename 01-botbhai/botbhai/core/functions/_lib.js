@@ -79,6 +79,11 @@ async function firstTime(key) {
   const rows = await db("processed?on_conflict=wamid", { method: "POST", prefer: "resolution=ignore-duplicates,return=representation", body: { wamid: key } });
   return Array.isArray(rows) && rows.length === 1;
 }
+// Undo firstTime when the work failed before anything was sent, so the platform's retry is handled. Never throws.
+async function forgetProcessed(key) {
+  try { await db(`processed?wamid=eq.${enc(key)}`, { method: "DELETE", prefer: "return=minimal" }); }
+  catch (e) { console.error("forgetProcessed", e.message.slice(0, 80)); }
+}
 
 // ---------- calendar (shared by WhatsApp, website chat and the voice agent)
 async function busySlots(clientId) {
@@ -116,7 +121,9 @@ async function forgetMinor(client, contact) {
 async function saveLead(client, contact, lead, prev) {
   const { niche, business, contact: _c, source, name, score, status, marketing_opt_in, ...details } = lead;
   const keep = (prev && prev.details) || {};
-  const merged = Object.assign({}, keep, details, { reminders: keep.reminders || details.reminders || {} });
+  // a new date or time is a new appointment: the old "already sent" flags must not block its reminders
+  const moved = details.date_iso && details.slot && (details.date_iso !== keep.date_iso || details.slot !== keep.slot);
+  const merged = Object.assign({}, keep, details, { reminders: (moved ? null : keep.reminders) || details.reminders || {} });
   return db("leads?on_conflict=client_id,contact", { method: "POST", prefer: "resolution=merge-duplicates,return=minimal", body: {
     client_id: client.id, contact, name, score, status, details: merged, source: (prev && prev.source) || source,
     marketing_opt_in: !!marketing_opt_in || !!(prev && prev.marketing_opt_in && status !== "opted_out"), updated_at: new Date().toISOString() } });
@@ -201,5 +208,5 @@ function metaSignatureOk(event) {
 
 // A131: the database keeps only the SHA-256 of a dashboard key (a trigger hashes it and blanks the plain key).
 const keyHash = (t) => require("crypto").createHash("sha256").update(String(t), "utf8").digest("hex");
-module.exports = { keyHash, opsAlert, logError, metaSignatureOk, db, dbAll, json, enc, rateHit, turnstileOk, clientToken, istTodayIso, firstTime, inboxStatus, busySlots, bookSlot, setBookingStatus, applyCalendarEvents, saveLead, forgetMinor,
+module.exports = { keyHash, opsAlert, logError, metaSignatureOk, db, dbAll, json, enc, rateHit, turnstileOk, clientToken, istTodayIso, firstTime, forgetProcessed, inboxStatus, busySlots, bookSlot, setBookingStatus, applyCalendarEvents, saveLead, forgetMinor,
   graph, sendTemplate, sendText, sendImage, sendReply, cardUrl, alertOwner, templatesFor, tplParam, GRAPH };

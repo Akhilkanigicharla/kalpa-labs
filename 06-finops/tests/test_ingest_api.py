@@ -72,6 +72,19 @@ def test_callback_batches_and_keeps_events_when_post_fails():
     assert sent == [3] and lg.buf == []
 
 
+def test_callback_retry_resends_the_same_event_id():
+    sent = []
+    def post(events):
+        sent.append([e.get("event_id") for e in events])
+        if len(sent) == 1:
+            raise TimeoutError("read timed out after the server stored the batch")
+    lg = lc.LedgerPeaksLogger(api_key="lp_x", batch_size=1, post=post)
+    lg.add({**SLO, "id": "chatcmpl-abc 123/xyz"})
+    lg.flush()
+    assert sent == [["chatcmpl-abc123xyz"], ["chatcmpl-abc123xyz"]]
+    assert "event_id" not in lc.to_event({**SLO, "id": "short"})      # under 8 chars: no id
+
+
 def test_callback_buffer_is_bounded():
     lg = lc.LedgerPeaksLogger(api_key="lp_x", batch_size=1, post=lambda e: (_ for _ in ()).throw(OSError()))
     for _ in range(50):

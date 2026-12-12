@@ -215,6 +215,7 @@ ist,label,api_calls,output,input,cache_write,cache_read
 2026-12-11 00:19,Build sprint A418 TG TET Paper II Social Studies notes 35-50,31,30712,62,200328,5317214
 2026-12-11 00:21,A471 live news tone in the ML gate,0,0,0,0,0
 2026-12-11 02:13,Build sprint A418 TG TET Paper II Social Studies Pedagogy notes,40,25078,80,204024,6882500
+2026-12-11 02:42,site deploy 11 Dec,47,15449,90,116274,7686367
 2026-12-11 04:15,Build sprint A418 TG TET Paper II CDP notes,32,19230,64,211466,5788157
 2026-12-11 06:15,Build sprint A418 TG TET Paper II Telugu pedagogy notes,28,16941,58,130950,4988619
 2026-12-11 08:14,Build sprint A418 TG TET Paper II English Content notes,31,16831,64,151587,5569490
@@ -223,3 +224,12 @@ ist,label,api_calls,output,input,cache_write,cache_read
 2026-12-11 14:08,Build sprint A481,12,4880,26,96791,1849360
 2026-12-11 16:13,Build sprint A418 TS DSC SGT Child Development notes 12-16,19,10496,38,112030,3106025
 2026-12-11 18:19,Build sprint A418 TS DSC SGT Professional Development notes 17-22,28,15134,60,130447,4914428
+2026-12-11 20:15,Build sprint A418 TS DSC SGT contemporary concerns 23-31,26,17769,54,127918,4541658
+2026-12-11 22:14,Build sprint A418 TS DSC SGT Part III Telugu 1-5,26,15875,54,124927,4454936
+2026-12-12 00:10,Build sprint A418 TS DSC SGT Part IV English 1-5,25,11039,50,186291,4098642
+2026-12-12 02:12,Build sprint A418 TS DSC SGT Part IV English 6-10,35,14681,72,202160,6205705
+2026-12-12 04:11,Build sprint A418 TS DSC SGT Part IV English 11-15,27,12998,54,188924,4567611
+2026-12-12 06:12,Build sprint A418 TS DSC SGT Part IV English 16-19,31,12669,62,121323,5383331
+2026-12-12 08:10,Build sprint A418 TS DSC SGT Part V Maths 1-5,27,16482,54,120672,4593757
+2026-12-12 10:11,Build sprint A418 TS DSC SGT Part V Maths 6-10,28,18499,56,125716,4866001
+2026-12-12 12:11,Build sprint A418 TS DSC SGT Part VI Science 1-5,32,19643,66,132785,5692081

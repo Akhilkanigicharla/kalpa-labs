@@ -31,7 +31,7 @@ import kit_engine as ke  # noqa: E402  (engine loader + validator, unchanged)
 HTTPS = re.compile(r"^https://[a-z0-9.-]+\.[a-z]{2,}(/\S*)?$", re.I)
 ISO = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 EXAM = re.compile(r"\bexam|\bcbt\b|\bprelims?\b|\bmains\b|\bpaper\b|\btest\b|\btier\b", re.I)
-NOT_EXAM = re.compile(r"^\W*(admit|hall ticket|answer key|key|result|apply|application|online application|notification|last date|registration|fee)", re.I)
+NOT_EXAM = re.compile(r"^\W*(admit|hall ticket|answer key|key|result|apply|application|online application|notification|last date|registration|fee)|\bwindow (ends|closes)\b", re.I)   # a window's end is not an exam day
 MOCKS = HERE.parent / "exam-kits" / "mocks"
 SHELL = ["index.html", "404.html", "app.css", "core.js", "app.js", "labels.json", "sw.js", "icon.svg"]
 

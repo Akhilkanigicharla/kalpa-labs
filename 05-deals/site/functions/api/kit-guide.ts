@@ -6,6 +6,6 @@ export const onRequestGet = async ({ request, env }: { request: Request; env: Cf
   const s = await deliveryStatus(p, e);
   if (s.state !== "paid") return new Response("Not available", { status: 404, headers: noStore });
   const order = JSON.parse((await e.store.get(`pay:${p}`))!);
-  const pdf = await stampedGuide({ kit: s.kit, tier: s.tier, email: order.email, paymentId: p });
+  const pdf = await stampedGuide({ kit: s.kit, tier: s.tier, email: order.email, paymentId: p, name: s.name });
   return new Response(pdf, { headers: { ...noStore, "Content-Type": "application/pdf", "Content-Disposition": `attachment; filename="${s.kit}-guide.pdf"` } });
 };

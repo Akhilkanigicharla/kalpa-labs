@@ -130,6 +130,22 @@ def test_proxy_retries_and_no_hash_note(tmp_path):
     assert any(s["kind"] == "repeats-unknown" and s["saving"] == 0 for s in a["signals"])
 
 
+def test_status_column_all_ok_means_no_zero_output_proxy(tmp_path):
+    p = _csv(tmp_path, ["date,feature,model,provider,input_tokens,output_tokens,cost,status",
+                        "2026-10-01,chat,acme-llm-9,acme,400,0,1.00,ok",
+                        "2026-10-01,chat,acme-llm-9,acme,400,300,1.00,ok"])
+    a = audit.analyse(audit.load(p)[0])
+    assert not [s for s in a["signals"] if s["kind"] == "retries"]
+
+
+def test_proxy_skips_embedding_models(tmp_path):
+    p = _csv(tmp_path, [HEAD, "2026-10-01,search,text-embedding-3-small,400,0,1.00",
+                        "2026-10-01,chat,acme-llm-9,400,0,1.00"])
+    a = audit.analyse(audit.load(p)[0])
+    (r,) = [s for s in a["signals"] if s["kind"] == "retries"]
+    assert r["rows"] == 1 and r["cost"] == Decimal("1.00")
+
+
 def test_unknown_model_is_reported_not_guessed(tmp_path):
     p = _csv(tmp_path, ["date,feature,model,provider,input_tokens,output_tokens,cost",
                         "2026-10-01,chat,acme-llm-9,acme,300,40,5.00"])

@@ -164,20 +164,24 @@ def main(argv):
         for name in sorted(f for f in os.listdir(req) if f.endswith(".txt")):
             text = open(os.path.join(req, name), encoding="utf-8").read().strip()
             m = re.fullmatch(r"(C\d+)", text)
-            main(["--c-item", m.group(1)] if m else ["--question", text])
-            os.replace(os.path.join(req, name), os.path.join(done, name))
+            res = main(["--c-item", m.group(1)] if m else ["--question", text])
+            if res["chair_model"] != "none":  # no model answered: keep the request for the next run
+                os.replace(os.path.join(req, name), os.path.join(done, name))
         return
     decision = a.question or (c_item(a.c_item) if a.c_item else None)
     if not decision:
         raise SystemExit("give --question, --c-item or --requests")
     decision = re.sub(r"\s+", " ", decision).strip()[:1200]
     ctx = runner.read_context([p for p in a.context.split(",") if p], runner.ROOT) if a.context else ""
+    runner.load_usage("council")  # count these calls against the shared free-model daily caps
     res = run(decision, dict(os.environ), context=ctx)
+    runner.save_usage("council")
     when = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).strftime("%Y-%m-%d %H:%M IST")
     os.makedirs(OUT, exist_ok=True)
     path = os.path.join(OUT, f"{when[:10]}-{slug((a.c_item + ' ' if a.c_item else '') + decision)}.md")
     open(path, "w", encoding="utf-8").write(to_md(res, when))
     print(f"council: {res['majority']} {res['votes']} avg {res['avg']} -> {os.path.relpath(path, runner.ROOT)}")
+    return res
 
 
 if __name__ == "__main__":

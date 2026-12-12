@@ -28,6 +28,7 @@
 #include <Trade/Trade.mqh>
 #include "CBrainModel.mqh"          // A394: generated model arrays + BrainScore()
 #include "CMlGate.mqh"              // A443: ML gate (ensemble trees + 23 inputs)
+#include "CBrainAll.mqh"            // A491: ML brain check in front of every other entry (research/brain_all.py)
 
 input group    "=== A327 STRATEGY MIX ==="
 input bool     inp_MixEnabled        = true;   // Trade the 12 extra mix strategies
@@ -73,6 +74,8 @@ input double   inp_W_VolumeProfile   = 0.0;    // A450: volume-profile accumulat
 input double   inp_W_EMT             = 0.0;    // A461: Exhaustion Mean Theory, M5 (A460 failed: -0.077R; on by Akhil's decision 9 Dec 2026)
 input double   inp_W_FriendSMC       = 0.0;    // A468: friend's sweep -> CHoCH -> FVG M15 entry with our 24 h exit (F1: passed the money test on FTMO 2-Step and The5ers High Stakes only)
 input double   inp_W_OBStrong        = 0.0;    // A463: strong order-block first retest, H1 zones (A462: +0.211R, last two years -0.037R; on by Akhil's decision 9 Dec 2026)
+input double   inp_W_VwapFail        = 0.0;    // A491: VWAP band breakout fail, M5 (research/vwap_breakout_fail.py, trial 603); off unless a preset turns it on
+input bool     inp_MixBrainAll       = false;  // A491: the ML brain (CBrainAll) checks every entry outside the A443 gate; it blocks only the setups where its skips made money in the replay, and logs its view on the rest; no price history = no trade
 input double   inp_W_PullM5          = 0.0;    // A420: the same on M5 (A414: +0.093R, wins 1 trade in 11, negative at doubled spread)
 input bool     inp_MixStreakSizing   = false;  // A376: 1.5x after a win / 0.75x after a loss (off: not part of the EA-order test)
 input bool     inp_MixCushionSizing  = false;  // A421: risk x (equity - firm loss limit) / (start size - firm loss limit), never above 1: smaller trades the closer the limit
@@ -80,7 +83,7 @@ input double   inp_MixTargetR        = 2.0;    // A387: target of the limit-orde
 input bool     inp_MixKeepSlow       = false;  // A389: true = 12h+ limit orders rest through rollover/news/spike gates (A376). Off: the live-matched backtests (A386, A388) cancel on every gate, and that tested better
 input double   inp_BrainMin          = 0.0;    // A394: quant brain filter. Above 0 = place a limit order only when the brain's score is at least this (0 = off)
 
-#define MIX_N 32
+#define MIX_N 33
 #define MIX_FRESH 0
 #define MIX_QM    1
 #define MIX_EMA9  2
@@ -89,6 +92,7 @@ input double   inp_BrainMin          = 0.0;    // A394: quant brain filter. Abov
 #define MIX_PULL  5   // A420: small-chart pullback entry with the H4 trend, exit when that H4 trend ends
 #define MIX_VP    7   // A450: volume-profile accumulation box breakout (research/volume_profile.py, trial 596)
 #define MIX_EMT   8   // A461: Exhaustion Mean Theory (research/exhaustion_mean.py, trial 605)
+#define MIX_VWF  11   // A491: VWAP band breakout fail (research/vwap_breakout_fail.py, trial 603)
 #define MIX_SMC  10   // A468: friend's A+ SMC entry (research/friend_smc.py + friend_smc_enh.py F1)
 #define MIX_OB    9   // A463: strong order-block first retest (research/ob_strength.py, strong tier)
 #define MIX_WILL  6   // A434: Williams volatility breakout: day open +/- 0.5 x previous day range, stop 0.5 x range, bailout at the first profitable day open, 6-day cap
@@ -137,6 +141,9 @@ private:
    datetime m_smc_day;         // A468: server day of the trade counter below (the friend's 2-trades-a-day cap)
    int      m_smc_n;
    datetime m_emt_busy;        // A461: setups at or before this M5 bar are used
+   datetime m_vwf_day;         // A491: server day of the VWAP fail signal counter below (3 a day, as tested)
+   int      m_vwf_n;
+   datetime m_vwf_last;        // A491: last M5 bar checked
    ulong    m_thr_tk[32];
    datetime m_thr_t[32];
    int      m_thr_i;
@@ -374,9 +381,22 @@ private:
       return false;
    }
 
+   //--- A491: true = trade allowed (check off, not a brain-checked setup, or p >= the setup's cut). No inputs = no trade.
+   bool BrainAllPass(int i, int side, double dist)
+   {
+      if(!inp_MixBrainAll || CBrainAll::Slot(i) < 0) return true;
+      double p = 0, cut = 0; bool block = true;
+      if(!CBrainAll::Prob(i, TimeCurrent(), side, dist, p, cut, block)) { Logger.Info("MIX", m_s[i].name + " ML brain inputs not ready: skipped"); return false; }
+      bool ok = (p >= cut);
+      Logger.Info("MIX", StringFormat("%s ML brain %s p=%.3f cut=%.3f -> %s", m_s[i].name, side == 1 ? "BUY" : "SELL", p, cut,
+                  ok ? "take" : (block ? "skip" : "would skip, watching only (its skips lost money in the replay)")));
+      return ok || !block;
+   }
+
    void SendMarket(int i, datetime bar, int side, double dist)
    {
       string why;
+      if(!BrainAllPass(i, side, dist)) return;                                 // A491
       MqlTick tk; if(!SymbolInfoTick(EA_SYMBOL, tk)) return;
       double en = (side == 1) ? tk.ask : tk.bid;
       double st = en - side * dist;
@@ -572,6 +592,7 @@ private:
       double dist = side * (en - stop_px);
       if(dist < min_dist) return;                                              // as tested: stop under $1.50 is skipped (A468: $0.05)
       if(side * (tp_px - en) <= 0) return;                                     // target must be beyond the entry
+      if(!BrainAllPass(i, side, dist)) return;                                 // A491
       double r_usd; double lot = Lot(i, dist, r_usd);
       if(lot <= 0 || !RoomFor(r_usd)) return;
       if(!OrderAllowed(side, lot, en, why)) { Logger.Info("MIX", m_s[i].name + " skipped: " + why); return; }
@@ -699,6 +720,46 @@ private:
       if(chL && e9 > e21 && h1Bull && fvgL)  { side = 1;  stop = runLo - 0.10 * a; return true; }
       if(chS && e9 < e21 && !h1Bull && fvgS) { side = -1; stop = runHi + 0.10 * a; return true; }
       return false;
+   }
+
+   //--- A491: session VWAP of the typical price and +/- 2 standard deviations (equal weight per M1 bar) from the
+   //--- server day's first minute through the M1 bar starting at `last` (research/vwap_wave.py bands)
+   bool VwapBands(datetime day, datetime last, double &vw, double &up, double &dn)
+   {
+      MqlRates m[]; ArraySetAsSeries(m, false);
+      int nm = CopyRates(EA_SYMBOL, PERIOD_M1, day, last, m);
+      if(nm < 1) return false;
+      double s1 = 0, s2 = 0;
+      for(int j = 0; j < nm; j++) { double tp = (m[j].high + m[j].low + m[j].close) / 3.0; s1 += tp; s2 += tp * tp; }
+      vw = s1 / nm; double sd = MathSqrt(MathMax(s2 / nm - vw * vw, 0.0));
+      up = vw + 2.0 * sd; dn = vw - 2.0 * sd;
+      return true;
+   }
+
+   //--- A491: research/vwap_breakout_fail.py, trial 603. q = the M5 bar that just closed, k = the one before it.
+   bool VwfSignal(datetime bar, int &side, double &stop, double &tp)
+   {
+      if(bar <= m_vwf_last) return false;
+      m_vwf_last = bar;
+      MqlRates f[]; ArraySetAsSeries(f, false);
+      int n = CopyRates(EA_SYMBOL, PERIOD_M5, bar, 2, f);
+      if(n < 2 || f[1].time != bar) return false;
+      datetime day = bar - (bar % 86400);
+      if(f[0].time < day) return false;                                        // both bars on the same server day
+      double mins = (double)(bar + 300 - day) / 60.0;
+      if(mins < 60 || mins > 22 * 60) return false;                            // WARM .. LAST
+      double vk, uk, dk, vq, uq, dq;
+      if(!VwapBands(day, f[0].time + 240, vk, uk, dk) || !VwapBands(day, f[1].time + 240, vq, uq, dq)) return false;
+      int s = (f[0].close > uk && f[1].close < uq) ? -1 : (f[0].close < dk && f[1].close > dq) ? 1 : 0;
+      if(s == 0) return false;
+      if(day != m_vwf_day) { m_vwf_day = day; m_vwf_n = 0; }
+      if(m_vwf_n >= 3) return false;                                           // MAX_DAY
+      if(TimeCurrent() >= day + 23 * 3600 + 45 * 60) return false;             // entry before the 23:45 day cut
+      if((s == -1 && vq >= f[1].close) || (s == 1 && vq <= f[1].close)) return false;
+      m_vwf_n++;                                                               // research counts every signal, traded or not
+      side = s; tp = vq;
+      stop = (s == -1) ? MathMax(f[0].high, f[1].high) + 0.10 : MathMin(f[0].low, f[1].low) - 0.10;
+      return true;
    }
 
    //--- A461: research/exhaustion_mean.py, trial 605. q = the M5 bar that just closed.
@@ -882,7 +943,7 @@ private:
    {
       for(int q = 0; q < MIX_N; q++)
       {
-         bool low = (m_s[q].kind == MIX_DONCH && m_s[q].tf != PERIOD_H4) || m_s[q].kind == MIX_PULL || m_s[q].kind == MIX_EMT || m_s[q].kind == MIX_SMC;   // A461/A468: EMT and the friend's entry are lower-timeframe members
+         bool low = (m_s[q].kind == MIX_DONCH && m_s[q].tf != PERIOD_H4) || m_s[q].kind == MIX_PULL || m_s[q].kind == MIX_EMT || m_s[q].kind == MIX_SMC || m_s[q].kind == MIX_VWF;   // A461/A468/A491: EMT, the friend's entry and VWAP fail are lower-timeframe members
          if(low && Positions(q) > 0) return true;
       }
       return false;
@@ -1183,6 +1244,7 @@ private:
          if(!DonchSignal(b, dside, ddist)) return;
          if(m_s[i].tf != PERIOD_H4 && H4State() != dside) return;             // A420: H1 and M30 breakouts only with the H4 trend
          if(!MlPass(i, dside, ddist, bar)) return;                             // A443: ML gate (H1/M30 only; H4 is never gated)
+         if(!BrainAllPass(i, dside, ddist)) return;                            // A491: Donchian H4 is checked by the brain instead
          MqlTick dtk; if(!SymbolInfoTick(EA_SYMBOL, dtk)) return;
          double den = (dside == 1) ? dtk.ask : dtk.bid;
          double dst = den - dside * ddist;
@@ -1237,6 +1299,15 @@ private:
          SendBracket(i, bar, ss, sst, sen + ss * 5.0 * MathAbs(sen - sst), 0.05);
          return;
       }
+      if(m_s[i].kind == MIX_VWF)                                // A491: VWAP fail, 5-minute, target the session VWAP, one lower-timeframe trade at a time
+      {
+         if(TimeCurrent() - (bar + PeriodSeconds(m_s[i].tf)) > 300) return;
+         int vs = 0; double vst = 0, vtp = 0;
+         if(!VwfSignal(bar, vs, vst, vtp)) return;
+         if(inp_MixLowerOneAtATime && LowerBusy()) return;
+         SendBracket(i, bar, vs, vst, vtp);
+         return;
+      }
       if(m_s[i].kind == MIX_EMT)                                // A461: EMT, 5-minute, one lower-timeframe trade at a time
       {
          if(TimeCurrent() - (bar + PeriodSeconds(m_s[i].tf)) > 300) return;
@@ -1289,6 +1360,7 @@ private:
          double nmove = (npost - npre) / natr;
          if(MathAbs(nmove) < 1.0) { Logger.Info("MIX", StringFormat("%s: news move %.2f ATR, under 1.00: no trade", m_s[i].name, nmove)); return; }
          int nside = (nmove > 0) ? 1 : -1; double ndist = 2.0 * natr;
+         if(!BrainAllPass(i, nside, ndist)) return;                            // A491
          MqlTick ntk; if(!SymbolInfoTick(EA_SYMBOL, ntk)) return;
          double nen = (nside == 1) ? ntk.ask : ntk.bid;
          double nst = nen - nside * ndist;
@@ -1353,9 +1425,10 @@ private:
       if(!mirror) { en = top; sl = stop; tp = tp_m; }
       else        { en = 1.0 / top; sl = 1.0 / stop; tp = 1.0 / tp_m; }
       double dist = MathAbs(en - sl);
+      int lside = (!mirror) ? 1 : -1;
+      if(!BrainAllPass(i, lside, dist)) return;                                // A491: limit orders are checked when placed
       double r_usd; double lot = Lot(i, dist, r_usd);
       if(lot <= 0 || !RoomFor(r_usd)) return;
-      int lside = (!mirror) ? 1 : -1;
       if(!OrderAllowed(lside, lot, en, why)) { Logger.Info("MIX", m_s[i].name + " skipped: " + why); return; }   // A336 (#11/#15)
       datetime exp = TimeCurrent() + m_s[i].wait * PeriodSeconds(m_s[i].tf);
       string cm = StringFormat("m%d|%.2f|%I64d", i, r_usd, (long)bar);
@@ -1437,7 +1510,7 @@ private:
                Logger.Error("MIX", StringFormat("%s trend exit FAILED ticket=%I64u rc=%d (retry in 10 s)", m_s[i].name, tk, prc));
             continue;
          }
-         if(m_s[i].kind == MIX_EMT)                                // A461: exit at 23:45 server on the entry day (research day_cut)
+         if(m_s[i].kind == MIX_EMT || m_s[i].kind == MIX_VWF)      // A461/A491: exit at 23:45 server on the entry day (research day_cut)
          {
             datetime eo = (datetime)PositionGetInteger(POSITION_TIME);
             datetime ecut = eo - (eo % 86400) + 23 * 3600 + 45 * 60;
@@ -1494,7 +1567,7 @@ private:
 
 public:
    CMixEngine() : m_atr15(INVALID_HANDLE), m_ready(false), m_last_news_check(0),
-                  m_gate_time(0), m_gate_ok(false), m_gate_hard(true), m_keep_slow(false), m_gate_why(""), m_gate_logged(""), m_thr_i(0), m_vp_next(0), m_emt_busy(0), m_smc_day(0), m_smc_n(0)
+                  m_gate_time(0), m_gate_ok(false), m_gate_hard(true), m_keep_slow(false), m_gate_why(""), m_gate_logged(""), m_thr_i(0), m_vp_next(0), m_emt_busy(0), m_vwf_day(0), m_vwf_n(0), m_vwf_last(0), m_smc_day(0), m_smc_n(0)
    {
       ArrayInitialize(m_thr_tk, 0);
       ArrayInitialize(m_thr_t, 0);
@@ -1582,6 +1655,7 @@ public:
       Def(29, "EMT M5",                 PERIOD_M5,  MIX_EMT,    0,  1, 0,     inp_W_EMT);           // A461: exit at 23:45 in Housekeep
       Def(30, "Order block strong",     PERIOD_M1,  MIX_OB,     0,  1, 1440,  inp_W_OBStrong);      // A463: 24 h time exit
       Def(31, "Friend SMC M15",         PERIOD_M15, MIX_SMC,    0,  1, 96,    inp_W_FriendSMC);     // A468: 24 h time exit (96 M15 bars)
+      Def(32, "VWAP fail M5",           PERIOD_M5,  MIX_VWF,    0,  1, 0,     inp_W_VwapFail);      // A491: exit at 23:45 in Housekeep
       m_atr15 = iATR(EA_SYMBOL, PERIOD_M15, 14);
       m_trade.SetTypeFillingBySymbol(EA_SYMBOL);
       m_trade.SetDeviationInPoints((ulong)MathMax(1.0, MathRound(Config.PipsToPoints(Config.SlippageMax))));

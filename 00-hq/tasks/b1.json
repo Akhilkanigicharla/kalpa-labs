@@ -1491,5 +1491,23 @@
   "playbook": "marketing-content-creator",
   "updated": "2026-12-10T18:50:53Z",
   "output": "00-hq/knowledge/R-b1-post-20261211.md"
+ },
+ {
+  "id": "R-b1-post-20261212",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Kavi",
+  "title": "One social post draft for BotBhai (gyms, salons or real estate, rotate by day)",
+  "details": "Write 1 Instagram caption + 1 WhatsApp-status line in English and Tenglish for the BotBhai setup that matches today's weekday (Mon/Thu gyms, Tue/Fri salons, Wed/Sat real estate, Sun any). Only claim features that README/PLAN say are built. No prices unless in the docs.",
+  "read": [
+   "01-botbhai/README.md",
+   "01-botbhai/docs/OFFER.md"
+  ],
+  "status": "review",
+  "created": "2026-12-12T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-11T18:40:39Z",
+  "output": "00-hq/knowledge/R-b1-post-20261212.md"
  }
 ]

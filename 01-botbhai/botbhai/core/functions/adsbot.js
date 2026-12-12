@@ -17,7 +17,7 @@ async function ownerReports(nowMs) {
   const ist = new Date(nowMs + 330 * 60000), monday = ist.getUTCDay() === 1, first = ist.getUTCDate() === 1;
   if (!monday && !first) return;
   const month = Cost.prevMonthIst(nowMs);
-  for (const c of await dbAll("clients?active=eq.true&owner_whatsapp=not.is.null&select=*")) {
+  for (const c of await dbAll("clients?active=eq.true&phone_number_id=not.is.null&owner_whatsapp=not.is.null&select=*")) {
     try {
       const cfg = Object.assign({}, (SETUPS[c.niche] || {}), c.config || {}), name = cfg.business || c.name;
       const since = new Date(Math.min(nowMs - 8 * 864e5, Date.parse(month + "-01T00:00:00+05:30"))).toISOString();

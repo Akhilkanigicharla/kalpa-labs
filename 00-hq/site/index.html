@@ -203,7 +203,9 @@ html:not([lang=te]) .lang button[data-lang=te]{font-family:"Anek Latin",ui-sans-
 .ask button svg{width:20px;height:20px}
 .ask button:disabled{background:var(--muted);color:var(--panel);cursor:not-allowed;opacity:.75}
 .live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--live);margin-right:8px;vertical-align:middle;box-shadow:0 0 0 0 color-mix(in srgb,var(--live) 53%,transparent)}
-@media (prefers-reduced-motion:no-preference){.live-dot{animation:ping 2s infinite}@keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--live) 53%,transparent)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}}
+/* perf: the live ring grows with transform + opacity (runs on the graphics chip) instead of an animated box-shadow (repainted every frame) */
+.live-dot{position:relative}.live-dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--live);opacity:0}
+@media (prefers-reduced-motion:no-preference){.live-dot::after{animation:ping 2s ease-out infinite}@keyframes ping{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(3);opacity:0}}}
 .screen{height:600px}
 .demo-note{text-align:center;color:var(--muted);font-size:13px;margin-top:.75rem}
 .priv-link{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--accent)}
@@ -323,6 +325,10 @@ button.mate:hover{transform:translateY(-3px)}button.mate[aria-expanded=true]{bor
 .mate .say{font-size:13px;color:var(--fg);background:color-mix(in srgb,var(--accent) 10%,transparent);border-radius:10px;padding:.25rem .5rem;margin-top:.25rem}
 .mate .say[hidden]{display:none}
 .te .en-only{display:none}.en .te-only{display:none}
+/* perf (11 Dec 2026, "it lags when I open"): the browser skips styling and drawing any section that is off screen,
+   so the tree, robots and birds stop costing anything once you scroll past them (measured: fewer stutters than pausing
+   animations with a class, which restyled the whole tree each time). The chat demo is left out so its scroll keeps working. */
+main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:auto 900px}
 </style>
 </head>
 <body class="en">
@@ -421,7 +427,7 @@ button.mate:hover{transform:translateY(-3px)}button.mate[aria-expanded=true]{bor
 
 <section class="s" id="products">
  <div class="wrap">
-  <div class="s-head"><h2 data-i="p_h">Small, honest tools for real Indian work</h2><p data-i="p_p">Each product does one job well. Prices are in rupees, and nothing locks you in.</p></div>
+  <div class="s-head"><h2 data-i="p_h">Seven products, each for one job</h2><p data-i="p_p">Prices are in rupees. You can stop any time.</p></div>
   <div class="ptabs" role="tablist" id="ptabs"></div>
   <div class="card pview" id="pview" role="tabpanel"></div>
  </div>
@@ -447,7 +453,7 @@ button.mate:hover{transform:translateY(-3px)}button.mate[aria-expanded=true]{bor
    <div class="big">₹1,499<small data-i="f_per"> / month</small></div>
    <ul>
     <li data-i="f1">₹2,999 one-time setup, done for you</li>
-    <li data-i="f2">WhatsApp bot, bookings, reminders, owner alerts, dashboard</li>
+    <li data-i="f2">Chat assistant for your website and Telegram, then WhatsApp once Meta approves your number; bookings, reminders, owner alerts, dashboard</li>
     <li data-i="f3">Replies in English, Telugu, Hindi, Tenglish and Hinglish</li>
     <li data-i="f4">Optional Social Team add-on: ₹999 / month</li>
    </ul>
@@ -458,7 +464,7 @@ button.mate:hover{transform:translateY(-3px)}button.mate[aria-expanded=true]{bor
    <h2 style="font-size:clamp(1.7rem,4vw,2.4rem)" data-i="s_h">Not ready for a monthly plan?</h2>
    <div class="big">₹999<small class="muted" style="color:var(--hero-mute)" data-i="s_per"> once</small></div>
    <p class="muted" data-i="s_p">Starter pack: a WhatsApp chat link and a QR poster for your counter, ready-made quick replies, and a tidy-up of your Google Business Profile. No monthly fee.</p>
-   <p class="muted" data-i="s_lite">Lite plan: ₹1,999 setup + ₹999 a month for the WhatsApp bot with bookings, reminders, owner alerts and the dashboard.</p>
+   <p class="muted" data-i="s_lite">Lite plan: ₹1,999 setup + ₹999 a month for the chat assistant on your website and Telegram (WhatsApp once Meta approves your number) with bookings, reminders, owner alerts and the dashboard.</p>
    <a class="btn btn-gold" href="#signup" data-i="s_cta" data-pick="salon">Ask about Starter or Lite</a>
   </div>
  </div>
@@ -495,8 +501,8 @@ button.mate:hover{transform:translateY(-3px)}button.mate[aria-expanded=true]{bor
   <details><summary data-i="q1">Will my customers know it's a bot?</summary><p data-i="a1">Yes. BotBhai says it is an automated assistant at the start of a chat, and hands over to your staff whenever asked.</p></details>
   <details><summary data-i="q2">What if it gives a wrong answer?</summary><p data-i="a2">It only uses the prices and timings you give us. If it is not sure, or the customer is upset, it hands the chat to you instead of guessing.</p></details>
   <details><summary data-i="q3">Do I need a computer or a new phone number?</summary><p data-i="a3">No computer, no new number. It works on your website chat and Telegram today, and on WhatsApp as soon as Meta approves your number. We set everything up with you during the pilot.</p></details>
-  <details><summary data-i="q4">Is my customers' data safe?</summary><p data-i="a4">We follow India's DPDP Act: we act only on your instructions, keep it in a secure database we run for your salon, and delete it when you ask. Messages go only to customers who opted in.</p></details>
-  <details><summary data-i="q5">You are new. Why should I trust you?</summary><p data-i="a5">Fair question. Every business starts with a free 14-day pilot, so you see the results before you pay anything. You can stop any time, and your data is deleted on request.</p></details>
+  <details><summary data-i="q4">Is my customers' data safe?</summary><p data-i="a4">We follow India's DPDP Act: we act only on your instructions, keep it in a database we run for your business, and delete it when you ask. Messages go only to customers who opted in.</p></details>
+  <details><summary data-i="q5">You are new. Why should I trust you?</summary><p data-i="a5">Every business starts with a free 14-day pilot, so you see the results before you pay anything. You can stop any time, and your data is deleted on request.</p></details>
  </div>
 </section>
 
@@ -512,14 +518,14 @@ button.mate:hover{transform:translateY(-3px)}button.mate[aria-expanded=true]{bor
 
 <footer>
  <div class="wrap">
-  <div><b style="color:var(--fg)">Kalpa Labs</b> · <span data-i="ft0">One tree. Seven tools. Honest help.</span></div>
+  <div><b style="color:var(--fg)">Kalpa Labs</b> · <span data-i="ft0">7 products for small Indian businesses.</span></div>
   <div><span data-i="ft1">Hyderabad, Telangana · Udyam-registered MSME (proprietorship)</span></div>
   <div data-i="ft2">Clear prices. No hidden fees.</div>
   <div>© 2026 Kalpa Labs</div>
  </div>
 </footer>
-<div class="mbar"><a class="btn btn-gold" href="#demo" data-i="mb1">Chat with our AI</a><a class="btn btn-ghost" href="#founding" data-i="mb2">Free salon pilot</a></div>
+<div class="mbar"><a class="btn btn-gold" href="#demo" data-i="mb1">Chat with our AI</a><a class="btn btn-ghost" href="#founding" data-i="mb2">Free 14-day pilot</a></div>
 
-<script src="app.js?v=112db048" defer></script>
+<script src="app.js?v=dc88f10b" defer></script>
 </body>
 </html>

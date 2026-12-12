@@ -1,16 +1,16 @@
-import { backupFileName, parseBackup, restorePlan, toBackup } from "../lib/backup";
+import { backupFileName, parseBackup, toBackup } from "../lib/backup";
 import { captureAll, restore } from "../lib/capture";
 import { DRIVE_SCOPE, type DriveDeps, DriveError, deviceName, download as driveDownload, driveFileName, list as driveList, remove as driveRemove, upload as driveUpload, gunzip, gzip, sha256, toPrune } from "../lib/drive";
 import { answerRating, daysLeft, RATE_DEFAULT, type RateState, STORE_REVIEW_URL, shouldAskRating, TRIAL_DAYS, trialActive, UNINSTALL_PAGE } from "../lib/feedback";
 import { supported, translate } from "../lib/i18n";
-import { detectAndParse, sessionsOf } from "../lib/importers";
+import { detectAndParse, newImports, sessionsOf } from "../lib/importers";
 import { changedSince, isEmpty, mergeSessions, moveTab, removeTab, tabAt, version } from "../lib/edit";
 import { exportName, toCsv, toMarkdown, toUrlList } from "../lib/export";
 import { checkMsg, errorText, fromUs, type Msg } from "../lib/messages";
 import { backoffMs, batchBody, bucket, clean, cleanFeedback, enqueue, FLUSH_AT, POSTHOG, post, type Queued } from "../lib/telemetry";
-import { CAPS, clip, countTabs, fingerprint, iconUrls, newId, restorable, sameKey, type Session } from "../lib/model";
-import { applyEdit, deleteForever, getSession, undoEdit, LIMITS, listSessions, listTrash, pruneAuto, purgeTrash, putSession, trashSession, undeleteSession } from "../lib/store";
-import { BANNER_DAYS, type Banner, type BannerKind, backupDue, bannerSession, clock, findDuplicates, findStale, missingTabs, type OpenTab, searchTabs, staleSince, tabTimeline, upgradeNudge } from "../lib/tools";
+import { CAPS, clip, countTabs, fingerprint, iconUrls, restorable, sameKey, type Session } from "../lib/model";
+import { applyEdit, deleteForever, getSession, undoEdit, LIMITS, listSessions, listTrash, pruneAuto, purgeTrash, putSession, restoreAll, trashSession, undeleteSession } from "../lib/store";
+import { BANNER_DAYS, type Banner, type BannerKind, backupDue, bannerSession, clock, findDuplicates, findStale, missingTabs, type OpenTab, searchTabs, skippedPart, staleSince, tabTimeline, upgradeNudge } from "../lib/tools";
 
 export const SNAPSHOT_MINUTES = 5;
 
@@ -108,8 +108,6 @@ async function edit(prev: Session[], puts: Session[], trashed: string[] = [], un
   await browser.storage.session.set({ lastEdit }).then(() => { lastEdit = null; }, () => browser.storage.session.remove("lastEdit").catch(() => {}));
   return { ok: true, trashed: trashed.length > 0 };
 }
-/** Restore a backup without eating newer edits: see restorePlan (lib/backup.ts). */
-async function restoreAll(sessions: Session[]) { for (const b of sessions) for (const x of restorePlan(await getSession(b.id), b, newId)) await putSession(x); }
 async function takeLastEdit(): Promise<LastEdit | null> {
   const e = lastEdit ?? ((await browser.storage.session.get("lastEdit").catch(() => ({} as Record<string, unknown>))).lastEdit as LastEdit | undefined) ?? null;
   lastEdit = null; await browser.storage.session.remove("lastEdit").catch(() => {});
@@ -474,8 +472,8 @@ export default defineBackground(() => {
           try {
             if (msg.name === "dupes") {   // "Open N anyway": exactly the pages the last restore skipped, in the same place
               const mem = ((await browser.storage.session.get("skipped").catch(() => ({} as Record<string, unknown>))).skipped ?? null) as { id: string; keys: string[]; here: boolean } | null;
-              const keys = new Set(mem && mem.id === s.id && Array.isArray(mem.keys) ? mem.keys : []);
-              const part: Session = keys.size ? { ...s, windows: s.windows.map((w) => ({ ...w, tabs: w.tabs.filter((t) => keys.has(sameKey(t.url))) })).filter((w) => w.tabs.length) } : s;
+              const part = skippedPart(s, mem);   // memory of another session's restore (or none): open nothing
+              if (!part) return { ok: false, error: "Press Restore again to check which pages are open." };
               out = await restore(br, part, undefined, undefined, [], false, (mem?.here ?? false) ? (await browser.windows.getLastFocused({ windowTypes: ["normal"] })).id : undefined);
               await browser.storage.session.remove("skipped").catch(() => {});
             } else {
@@ -503,11 +501,12 @@ export default defineBackground(() => {
         case "delete-forever": return (await deleteForever(msg.id ?? "")) ? { ok: true } : { ok: false, error: "That session is already gone." };
         case "preview-import": { const p = detectAndParse(msg.text ?? ""); return { ok: true, tabs: p.tabs, groups: p.groups, sessions: sessionsOf(p).length, windows: p.session.windows.length, skipped: p.skipped, format: p.format }; }
         case "import": {
-          const p = detectAndParse(msg.text ?? ""); await applyEdit(sessionsOf(p));   // all sessions of one import in one transaction
+          const p = detectAndParse(msg.text ?? ""); const fresh = newImports(sessionsOf(p), await listSessions());   // same export again: nothing new
+          await applyEdit(fresh);   // all sessions of one import in one transaction
           const { lastNudge } = await browser.storage.local.get("lastNudge"); const now = Date.now();
           const nudge = upgradeNudge({ plan: await plan(), importedTabs: p.tabs, lastNudge: (lastNudge as number) ?? null, now });
           if (nudge) await browser.storage.local.set({ lastNudge: now });
-          return { ok: true, id: p.session.id, tabs: p.tabs, groups: p.groups, nudge, format: p.format, sessions: sessionsOf(p).length };
+          return { ok: true, id: p.session.id, tabs: p.tabs, groups: p.groups, nudge, format: p.format, sessions: fresh.length };
         }
         case "export-text": {   // v0.3: Markdown / URL list / CSV of one session or all, built here, downloaded by the page
           const all = await listSessions(); const pick = msg.id ? all.filter((x) => x.id === msg.id) : all;
@@ -546,8 +545,8 @@ export default defineBackground(() => {
         case "drive-preview": case "drive-restore": {
           try {
             const p = parseBackup(await gunzip(await driveDownload(driveDeps, msg.id ?? "")));
-            if (msg.type === "drive-restore") await restoreAll(p.sessions);   // same ids + same tabs → never doubled
-            return { ok: true, sessions: p.sessions.length, tabs: p.tabs, groups: p.groups, skipped: p.skipped };
+            const written = msg.type === "drive-restore" ? await restoreAll(p.sessions) : p.sessions.length;   // restore: only new or changed sessions
+            return { ok: true, sessions: written, tabs: p.tabs, groups: p.groups, skipped: p.skipped };
           } catch (e) { return { ok: false, error: plainError(e) }; }
         }
         case "drive-disconnect": {
@@ -558,7 +557,7 @@ export default defineBackground(() => {
         }
         case "export": { const now = Date.now(); await browser.storage.local.set({ lastFileAt: now }); return { ok: true, fileName: backupFileName(now), json: JSON.stringify(toBackup(await listSessions(), now)) }; }
         case "preview-backup": { const p = parseBackup(msg.text ?? ""); return { ok: true, sessions: p.sessions.length, tabs: p.tabs, groups: p.groups, skipped: p.skipped }; }
-        case "restore-backup": { const p = parseBackup(msg.text ?? ""); await restoreAll(p.sessions); return { ok: true, sessions: p.sessions.length, tabs: p.tabs }; }
+        case "restore-backup": { const p = parseBackup(msg.text ?? ""); return { ok: true, sessions: await restoreAll(p.sessions), tabs: p.tabs }; }
         default: return { ok: false, error: "unknown message" };
       }
     })().then((r) => { const u = usageOf(msg, (r ?? {}) as Record<string, unknown>); if (u) void track(u[0], u[1]); reply(r); }, (e) => reply({ ok: false, error: plainError(e) }));

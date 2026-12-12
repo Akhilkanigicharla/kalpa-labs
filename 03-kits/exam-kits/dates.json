@@ -48,6 +48,14 @@
   "checked": "2026-12-04"
  },
  {
+  "exam": "tg-tet",
+  "name": "TG TET January 2027",
+  "event": "Edit option for submitted applications closes (3 PM)",
+  "date": "2026-12-15",
+  "source": "https://tgtet.aptonline.in/UI/HomePage/HomePage.aspx",
+  "checked": "2026-12-12"
+ },
+ {
   "exam": "ibps-rrb-po",
   "name": "IBPS RRB PO (Officer Scale I)",
   "event": "Exam: mains (tentative)",
@@ -58,10 +66,10 @@
  {
   "exam": "tslprb-constable",
   "name": "TSLPRB Police Constable",
-  "event": "Exam: preliminary written test (tentative, forenoon)",
+  "event": "Exam: preliminary written test (forenoon)",
   "date": "2026-12-20",
   "source": "https://www.tgprb.in/SI_PC_2026/Press%20Note%20dated%2017-09-2026.pdf",
-  "checked": "2026-12-04"
+  "checked": "2026-12-12"
  },
  {
   "exam": "ibps-clerk",

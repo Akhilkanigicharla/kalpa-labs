@@ -10,11 +10,13 @@
   "read": [
    "07-trading/PLAN.md"
   ],
-  "status": "review",
+  "status": "done",
   "created": "2026-11-04T08:30:00Z",
   "updated": "2026-11-04T16:24:58Z",
   "last_error": "no model answered",
-  "output": "00-hq/knowledge/K021.md"
+  "output": "00-hq/knowledge/K021.md",
+  "reviewed": "2026-12-11T16:29:57Z",
+  "review_note": "Journal template and weekly checklist are correct, paper only, no tips. Usable as is."
  },
  {
   "id": "K031",
@@ -27,10 +29,12 @@
   "read": [
    "07-trading/PLAN.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-11-06T13:20:00Z",
   "updated": "2026-11-06T12:32:05Z",
-  "output": "00-hq/knowledge/K031.md"
+  "output": "00-hq/knowledge/K031.md",
+  "reviewed": "2026-12-11T16:29:57Z",
+  "review_note": "Position-size formula is wrong (size = capital x risk percent / stop distance) and the Telugu lines are the English sentence repeated. Check every formula and write real Telugu."
  },
  {
   "id": "K043",
@@ -45,10 +49,12 @@
    "07-trading/PLAN.md"
   ],
   "context_chars": 38000,
-  "status": "review",
+  "status": "rejected",
   "created": "2026-11-06T19:05:00Z",
   "updated": "2026-11-06T19:00:21Z",
-  "output": "00-hq/knowledge/K043.md"
+  "output": "00-hq/knowledge/K043.md",
+  "reviewed": "2026-12-11T16:29:57Z",
+  "review_note": "Stale review of an older PLAN.md, and it asks to unpin package versions, which breaks the house rule to pin them. A goldfish review must not argue against CLAUDE.md rules."
  },
  {
   "id": "K135",
@@ -141,10 +147,12 @@
   "context_chars": 20000,
   "min_items": 5,
   "tries": 0,
-  "status": "review",
+  "status": "rejected",
   "created": "2026-11-28T00:00:00Z",
   "updated": "2026-12-05T08:50:58Z",
-  "output": "00-hq/knowledge/K192.md"
+  "output": "00-hq/knowledge/K192.md",
+  "reviewed": "2026-12-11T16:29:57Z",
+  "review_note": "English is correct but the Telugu has a non-word for 'up' in line 1 and says 'like yesterday' for the random walk. Telugu must be read back by a second model before PASS."
  },
  {
   "id": "K193",
@@ -186,7 +194,7 @@
  {
   "priority": "P2",
   "context_chars": 8000,
-  "status": "review",
+  "status": "done",
   "created": "2026-11-28T05:30:00Z",
   "world": "b7",
   "id": "K198",
@@ -199,12 +207,14 @@
   "output": "00-hq/knowledge/K198.md",
   "min_items": 2,
   "updated": "2026-12-05T08:59:43Z",
-  "tries": 1
+  "tries": 1,
+  "reviewed": "2026-12-11T16:29:57Z",
+  "review_note": "Clear explainer; 25.9, 30.2 and about 9.5 percent match the A289/A290 roadmap lines. Other figures not rechecked."
  },
  {
   "priority": "P2",
   "context_chars": 8000,
-  "status": "review",
+  "status": "rejected",
   "created": "2026-11-28T05:30:00Z",
   "world": "b7",
   "id": "K199",
@@ -215,7 +225,9 @@
    "00-hq/ROADMAP.md"
   ],
   "output": "00-hq/knowledge/K199.md",
-  "updated": "2026-12-05T09:01:45Z"
+  "updated": "2026-12-05T09:01:45Z",
+  "reviewed": "2026-12-12T16:38:59Z",
+  "review_note": "Says it opened no source; every fact UNVERIFIED. A358 was done with the repo's own data check. Free-model drafts cannot confirm corporate actions without fetched pages."
  },
  {
   "priority": "P2",
@@ -235,7 +247,7 @@
  {
   "priority": "P2",
   "context_chars": 8000,
-  "status": "review",
+  "status": "rejected",
   "created": "2026-11-28T07:20:00Z",
   "world": "b7",
   "id": "K201",
@@ -246,12 +258,14 @@
    "07-trading/research/live-route.md"
   ],
   "output": "00-hq/knowledge/K201.md",
-  "updated": "2026-12-05T09:07:38Z"
+  "updated": "2026-12-05T09:07:38Z",
+  "reviewed": "2026-12-12T16:38:59Z",
+  "review_note": "Claims it read dhan.co docs on a date, but queue agents have no web access, so the source dates are invented. A359 already used the NSE FAQ checked by Claude."
  },
  {
   "priority": "P2",
   "context_chars": 8000,
-  "status": "review",
+  "status": "rejected",
   "created": "2026-11-28T09:10:00Z",
   "world": "b7",
   "id": "K202",
@@ -263,7 +277,9 @@
   ],
   "output": "00-hq/knowledge/K202.md",
   "updated": "2026-12-05T09:45:06Z",
-  "tries": 1
+  "tries": 1,
+  "reviewed": "2026-12-12T16:38:59Z",
+  "review_note": "Every row UNVERIFIED and the source URL is made up (hindustan-1-step.com). Prop rules must come from the firm's own page fetched by Claude."
  },
  {
   "priority": "P2",
@@ -285,27 +301,31 @@
   "world": "b7",
   "priority": "P2",
   "owner": "Trading",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-11-28T11:00:00Z",
   "context_chars": 8000,
   "title": "A307 prep: exact rules for two hourly gold strategies (session breakout, trend pullback)",
   "details": "Research for A307 (paper only, no tips). For gold (GC=F / XAUUSD) on 1-hour bars, write ONE precise, testable rule set each for (1) a London/New York session breakout and (2) a trend-pullback entry (e.g. price above 200 EMA, pullback to 20 EMA, resume). For each: session times in UTC, entry trigger, stop, target or exit, max trades per day, and one public source (book, paper or well-known article) with its URL. No backtest numbers from videos; mark anything unsourced 'unverified'. Output a markdown table with one row per rule field.",
   "min_items": 2,
   "updated": "2026-12-05T10:00:36Z",
-  "output": "00-hq/knowledge/K204.md"
+  "output": "00-hq/knowledge/K204.md",
+  "reviewed": "2026-12-12T16:38:59Z",
+  "review_note": "All rules marked UNVERIFIED and not the fixed rules A307 tested; A307 is done from research/validation. Strategy rules are written by Claude before testing, not by a draft."
  },
  {
   "id": "K205",
   "world": "b7",
   "priority": "P2",
   "owner": "Trading",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-11-28T17:00:00Z",
   "context_chars": 6000,
   "title": "A307 explainer: why the two hourly gold rules were dropped (English + Telugu)",
   "details": "Read 07-trading/reports/hourly-gold-prop-2026-11-28.md. Write a 6-line plain-English note for a beginner (what was tested, what 'R' and 'profit factor' mean in one line each, why beating the random baseline is not an edge, the verdict), then the same in Telugu script. Use only numbers that are in the report. Paper research, no tips.",
   "updated": "2026-12-05T10:01:54Z",
-  "output": "00-hq/knowledge/K205.md"
+  "output": "00-hq/knowledge/K205.md",
+  "reviewed": "2026-12-12T16:38:59Z",
+  "review_note": "Wrong definition: R is profit or loss divided by the risk of the trade (risk multiple), not a statistical match score. Explainers must define R that way."
  },
  {
   "id": "K206",

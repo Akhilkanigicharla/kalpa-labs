@@ -2,11 +2,12 @@
 
 Used by the agents workflow "Save results" step after `git rebase --abort`:
     python3 00-hq/agents/save_merge.py
-It reads the files our last commit changed (ours = HEAD, theirs = origin/main), resets to origin/main,
-writes a per-file merge and stages it. Queue rows merge by id (the further status wins: a row Claude
-marked done is never reopened, a row Claude queued meanwhile is kept); usage takes the max calls per
-model for the same day; lesson memory is a line union; a knowledge file that already exists upstream
-is kept as it is. Anything that will not parse keeps the upstream copy, so a save never breaks main.
+It reads the files our last commit changed (ours = HEAD, theirs = origin/main, base = HEAD~1, the main
+our run started from), resets to origin/main, writes a per-file merge and stages it. Queue rows merge by
+id (the further status wins: a row Claude marked done is never reopened, a row Claude queued meanwhile is
+kept); a row our run left as it was in base takes main's copy (so Claude can reopen it), and a row deleted
+on main stays deleted; usage takes the max calls per model for the same day; lesson memory is a line
+union that skips lines main pruned; a knowledge file that already exists upstream is kept as it is. Anything that will not parse keeps the upstream copy, so a save never breaks main.
 """
 import json
 import os
@@ -27,15 +28,17 @@ def _key(row):
     return (RANK.get(row.get("status"), 0), str(row.get("updated", "")))
 
 
-def merge_queue(ours, theirs):
+def merge_queue(ours, theirs, base=None):
     if theirs is None:
         return ours
     mine = {r["id"]: r for r in _rows(ours)}
+    old = {r["id"]: r for r in _rows(base)} if base is not None else {}
     out = []
     for row in _rows(theirs):
         other = mine.pop(row["id"], None)
-        out.append(other if other is not None and _key(other) > _key(row) else row)
-    out.extend(mine.values())  # rows only our run knows about
+        untouched = other is not None and old.get(row["id"]) == other  # our run did not change it: main's copy wins
+        out.append(other if other is not None and not untouched and _key(other) > _key(row) else row)
+    out.extend(r for i, r in mine.items() if i not in old)  # rows new to our run; rows deleted on main stay deleted
     return json.dumps(out, ensure_ascii=False, indent=1)
 
 
@@ -52,22 +55,23 @@ def merge_usage(ours, theirs):
     return json.dumps({**b, "calls": calls, "spent": spent}, indent=1, sort_keys=True)
 
 
-def merge_lines(ours, theirs):
+def merge_lines(ours, theirs, base=None):
     if theirs is None:
         return ours
     have = theirs.splitlines()
-    extra = [ln for ln in ours.splitlines() if ln and ln not in have]
+    old = set(base.splitlines()) if base is not None else set()
+    extra = [ln for ln in ours.splitlines() if ln and ln not in have and ln not in old]  # lines main pruned stay pruned
     return "\n".join(have + extra) + "\n"
 
 
-def merge_file(path, ours, theirs):
+def merge_file(path, ours, theirs, base=None):
     try:
         if path.startswith("00-hq/tasks/") and path.endswith(".json"):
-            return merge_queue(ours, theirs)
+            return merge_queue(ours, theirs, base)
         if path.startswith("00-hq/agents/usage/"):
             return merge_usage(ours, theirs)
         if path.endswith(".jsonl"):
-            return merge_lines(ours, theirs)
+            return merge_lines(ours, theirs, base)
     except (ValueError, TypeError, AttributeError):
         return theirs if theirs is not None else ours
     return theirs if theirs is not None else ours  # knowledge/*.md: the copy already on main stays
@@ -85,7 +89,8 @@ def _show(ref, path):
 def main():
     _git("fetch", "-q", "origin", "main")
     paths = [p for p in _git("diff", "--name-only", "HEAD~1", "HEAD").splitlines() if p]
-    merged = {p: merge_file(p, _show("HEAD", p), _show("origin/main", p)) for p in paths if _show("HEAD", p) is not None}
+    merged = {p: merge_file(p, _show("HEAD", p), _show("origin/main", p), _show("HEAD~1", p))
+              for p in paths if _show("HEAD", p) is not None}
     _git("reset", "-q", "--hard", "origin/main")
     for p, text in merged.items():
         os.makedirs(os.path.dirname(p) or ".", exist_ok=True)

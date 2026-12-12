@@ -50,6 +50,10 @@ describe("kits", () => {
     }
   });
 
+  test("no kit claims another exam's features (a GATE line only on the GATE kit)", () => {
+    for (const k of KITS) if (k.slug !== "gate-2027") for (const t of k.tiers) for (const g of t.gets) expect(g, `${k.slug} ${t.id}`).not.toMatch(/GATE/);
+  });
+
   test("no buy button points nowhere: a tier without a payment link says it opens soon", () => {
     for (const k of KITS) for (const t of k.tiers) if (t.price > 0 && t.buyUrl) expect(t.buyUrl).toMatch(/^https:\/\/(rzp\.io|pages\.razorpay\.com)\//);
   });

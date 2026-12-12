@@ -3,12 +3,12 @@
  "worlds": [
   {"id": "hq", "name": "HQ · Kalpa Labs", "live": "Website kalpalabs.dpdns.org with Kalpa Bhai chat (the 11 Dec fixes are built but not deployed yet)", "money_path": "none: the website sells nothing directly", "checked": "2026-12-10, phone-width browser check by the soft launch task"},
   {"id": "b1", "name": "BotBhai", "live": "Demo bot kalpa-botbhai.netlify.app; free 14-day pilot sign-ups on the website. No business uses it yet; WhatsApp number parked", "money_path": "none yet: paid plans start after a pilot proves it works", "checked": "2026-12-10, demo booked a test slot"},
-  {"id": "b2", "name": "Mobile app", "live": "Nothing live: idea stage (JobCard parked)", "money_path": "none yet", "checked": "2026-12-10, roadmap"},
+  {"id": "b2", "name": "Mobile app", "live": "Nothing live yet. Photo Studio is ready to sell at ₹99 (checkout built and tested, preview mark until paid); naming kit ₹199 built but held: only 1 of 108 name syllables has 10+ names; Bhasha Kids $9.99 held for a native-speaker check", "money_path": "Photo Studio ₹99 for 30 days, after your Razorpay keys and a site deploy (C134); $4.99 abroad after international payments (C135)", "checked": "2026-12-12, tests (app-pay 9, photo-studio 20, jyotish 30) + staging run"},
   {"id": "b3", "name": "Exam kits", "live": "Free study tracker for 20 exams (kalpalabs.dpdns.org/kits/app) and the kit shop page; buy buttons say 'opens soon'", "money_path": "none yet: the payment links in shop.json are empty until you make the Razorpay pages", "checked": "2026-12-10, live page and shop.json"},
   {"id": "b4", "name": "Tab Lifeboat", "live": "Chrome Web Store listing v0.7.0 (4 users, free)", "money_path": "none yet: Pro is not on sale", "checked": "2026-12-10, store listing"},
   {"id": "b5", "name": "Telugu deals", "live": "Deals bot runs as a dry run only; no posts go out until you say go", "money_path": "none yet: affiliate links not live", "checked": "2026-12-10, roadmap C42"},
   {"id": "b6", "name": "AI FinOps consulting", "live": "Nothing public yet: plans and demo audit only", "money_path": "none yet: no client", "checked": "2026-12-10, roadmap"},
   {"id": "b7", "name": "Trading Lab", "live": "Paper trading only (Nifty ETF and gold), no real money", "money_path": "none: paper only", "checked": "2026-12-10, GitHub runs"},
-  {"id": "b8", "name": "Micro-apps", "live": "Kalpa QR v1 built and tested, not live", "money_path": "none yet", "checked": "2026-12-10, 08-microapps/README.md"}
+  {"id": "b8", "name": "Micro-apps", "live": "Kalpa QR v1 built (free codes) + new shop stand card (review + UPI codes, both scan in tests); not live", "money_path": "₹399 printed review + UPI stand: waits on a print shop (C136)", "checked": "2026-12-12, qr tests 9 pass"}
  ]
 }

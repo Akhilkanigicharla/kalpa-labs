@@ -39,3 +39,6 @@ graft/
 .wrangler/
 00-hq/site/.lighthouseci/
 01-botbhai/botbhai/dist-artifact/
+
+# Tab Lifeboat licence private keys (tools/licence.mjs keygen) never go in git
+*.jwk

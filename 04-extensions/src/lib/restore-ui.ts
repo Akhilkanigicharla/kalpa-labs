@@ -23,6 +23,8 @@ export function wireRestore(btn: HTMLButtonElement, status: HTMLElement, id: str
     btn.disabled = false; status.textContent = mode === "dupes" && r.ok ? `Opened ${n(r.tabs)} again` : restoreText(r);
     if (r.ok) after?.();
     if (r.ok && mode === "go" && r.alreadyOpen) { mode = "dupes"; btn.textContent = `Open ${n(r.alreadyOpen)} anyway`; return; }
-    btn.textContent = r.ok ? label : was ?? label; if (r.ok) mode = tabs > CAPS.askAbove ? "ask" : "go";
+    // a failed "Open N anyway" (e.g. another session was restored since) goes back to plain Restore, as its error says
+    const reset = r.ok || mode === "dupes";
+    btn.textContent = reset ? label : was ?? label; if (reset) mode = tabs > CAPS.askAbove ? "ask" : "go";
   };
 }

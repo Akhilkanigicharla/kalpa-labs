@@ -210,6 +210,7 @@ bool NewEntryBlocked(string &why)
    }
    if(WeekendCutActive())     { why = "friday_cut_weekend";    return true; }
    if(DailyStats.IsDailyLimitHit()) { why = "daily_limit";     return true; }
+   if(KillLevel() > 0)        { why = "kill_switch";           return true; }   // A480
    return false;
 }
 

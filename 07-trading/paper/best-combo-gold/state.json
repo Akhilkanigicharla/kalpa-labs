@@ -2,44 +2,29 @@
  "status": "running",
  "start": "2026-11-21",
  "end": "2027-05-21",
- "days_done": 19,
+ "days_done": 21,
  "risk_per_trade_pct": 0.25,
- "data_up_to": "2026-12-10 00:00:00",
- "trades": 102,
- "wins": 42,
- "losses": 59,
+ "data_up_to": "2026-12-11 21:00:00",
+ "trades": 121,
+ "wins": 51,
+ "losses": 69,
  "breakeven": 1,
- "win_rate": 0.412,
- "avg_r": 0.082,
- "total_r": 8.3,
+ "win_rate": 0.421,
+ "avg_r": 0.085,
+ "total_r": 10.3,
  "open_trades": [
   {
    "strategy": "MSNR qm long 1h",
-   "t_in": "2026-12-09 23:00:00",
-   "side": "LONG"
-  },
-  {
-   "strategy": "EMA9 2h",
-   "t_in": "2026-12-09 20:00:00",
-   "side": "LONG"
-  },
-  {
-   "strategy": "EMA9 4h",
-   "t_in": "2026-12-09 20:00:00",
-   "side": "LONG"
-  },
-  {
-   "strategy": "MSNR fresh_v long 4h",
-   "t_in": "2026-12-07 00:00:00",
+   "t_in": "2026-12-10 01:00:00",
    "side": "LONG"
   }
  ],
- "profit_usd": 208.0,
- "worst_drop_pct": 2.3,
+ "profit_usd": 257.0,
+ "worst_drop_pct": 2.9,
  "worst_day_usd": -161.0,
  "best_day_usd": 245.0,
  "max_open_together": 8,
- "trades_per_month": 102.0,
+ "trades_per_month": 121.0,
  "profit_months": "1 of 2",
  "backtest_expected": {
   "avg_r": 0.143,
@@ -57,12 +42,12 @@
    "total_r": -1.4
   },
   "MSNR fresh_v long 1h": {
-   "trades": 23,
-   "wins": 11,
-   "losses": 12,
+   "trades": 26,
+   "wins": 12,
+   "losses": 14,
    "breakeven": 0,
-   "win_rate": 0.478,
-   "avg_r": 0.467,
+   "win_rate": 0.462,
+   "avg_r": 0.411,
    "total_r": 10.7
   },
   "MSNR qm long 1h": {
@@ -75,76 +60,76 @@
    "total_r": 1.6
   },
   "MSNR qm short 1h": {
+   "trades": 5,
+   "wins": 2,
+   "losses": 3,
+   "breakeven": 0,
+   "win_rate": 0.4,
+   "avg_r": 0.184,
+   "total_r": 0.9
+  },
+  "EMA9 2h": {
+   "trades": 14,
+   "wins": 6,
+   "losses": 8,
+   "breakeven": 0,
+   "win_rate": 0.429,
+   "avg_r": -0.128,
+   "total_r": -1.8
+  },
+  "MSNR fresh_v long 2h": {
+   "trades": 15,
+   "wins": 7,
+   "losses": 7,
+   "breakeven": 1,
+   "win_rate": 0.467,
+   "avg_r": 0.28,
+   "total_r": 4.2
+  },
+  "MSNR fresh_v short 2h": {
+   "trades": 14,
+   "wins": 5,
+   "losses": 9,
+   "breakeven": 0,
+   "win_rate": 0.357,
+   "avg_r": -0.072,
+   "total_r": -1.0
+  },
+  "MSNR qm long 2h": {
    "trades": 4,
    "wins": 1,
    "losses": 3,
    "breakeven": 0,
    "win_rate": 0.25,
-   "avg_r": -0.267,
-   "total_r": -1.1
+   "avg_r": -0.575,
+   "total_r": -2.3
   },
-  "EMA9 2h": {
+  "EMA9 4h": {
    "trades": 11,
    "wins": 5,
    "losses": 6,
    "breakeven": 0,
    "win_rate": 0.455,
-   "avg_r": -0.064,
-   "total_r": -0.7
-  },
-  "MSNR fresh_v long 2h": {
-   "trades": 13,
-   "wins": 6,
-   "losses": 6,
-   "breakeven": 1,
-   "win_rate": 0.462,
-   "avg_r": 0.319,
-   "total_r": 4.1
-  },
-  "MSNR fresh_v short 2h": {
-   "trades": 11,
-   "wins": 4,
-   "losses": 7,
-   "breakeven": 0,
-   "win_rate": 0.364,
-   "avg_r": -0.126,
-   "total_r": -1.4
-  },
-  "MSNR qm long 2h": {
-   "trades": 3,
-   "wins": 1,
-   "losses": 2,
-   "breakeven": 0,
-   "win_rate": 0.333,
-   "avg_r": -0.43,
-   "total_r": -1.3
-  },
-  "EMA9 4h": {
-   "trades": 9,
-   "wins": 4,
-   "losses": 5,
-   "breakeven": 0,
-   "win_rate": 0.444,
-   "avg_r": 0.107,
-   "total_r": 1.0
+   "avg_r": 0.056,
+   "total_r": 0.6
   },
   "MSNR fresh_v long 4h": {
-   "trades": 7,
-   "wins": 4,
+   "trades": 8,
+   "wins": 5,
    "losses": 3,
    "breakeven": 0,
-   "win_rate": 0.571,
-   "avg_r": 0.408,
-   "total_r": 2.9
+   "win_rate": 0.625,
+   "avg_r": 0.375,
+   "total_r": 3.0
   },
   "MSNR fresh_v short 4h": {
-   "trades": 7,
-   "wins": 1,
-   "losses": 6,
+   "trades": 10,
+   "wins": 3,
+   "losses": 7,
    "breakeven": 0,
-   "win_rate": 0.143,
-   "avg_r": -0.581,
-   "total_r": -4.1
+   "win_rate": 0.3,
+   "avg_r": -0.219,
+   "total_r": -2.2
   },
   "MSNR qm long 4h": {
    "trades": 1,
@@ -166,10 +151,10 @@
   }
  },
  "with_layer_A325": {
-  "streak_sized_total_r": 0.1,
-  "streak_sized_profit_usd": 1.0,
-  "near_news_trades": 10,
-  "near_news_avg_r": -0.231
+  "streak_sized_total_r": -0.4,
+  "streak_sized_profit_usd": -10.0,
+  "near_news_trades": 15,
+  "near_news_avg_r": -0.291
  },
  "verdict": "on track"
 }

@@ -20,17 +20,23 @@ Machine rows come from `python3 00-hq/tools/eng_check.py hq-site --md`; the rest
 | Encryption in Transit (no http:// links) | PASS |  |
 | Secrets Management (no keys in browser code) | PASS |  |
 | XSS sinks (innerHTML/eval with variables) | WARN | review: site.js |
+| Rate Limiting: 00-hq/site/netlify/functions/app-order.mjs | PASS | no limit |
+| Input caps: 00-hq/site/netlify/functions/app-order.mjs | PASS | no input length cap |
 | Rate Limiting: 00-hq/site/netlify/functions/chat.mjs | PASS | webhook: platform-signed, rate set by sender |
 | Input caps: 00-hq/site/netlify/functions/chat.mjs | PASS | no input length cap |
+| Rate Limiting: 00-hq/site/netlify/functions/app-pay.mjs | PASS | no limit |
+| Input caps: 00-hq/site/netlify/functions/app-pay.mjs | PASS | no input length cap |
+| Rate Limiting: 00-hq/site/netlify/functions/app-verify.mjs | PASS | no limit |
+| Input caps: 00-hq/site/netlify/functions/app-verify.mjs | PASS | no input length cap |
 | Pagination + Limits (every list read has limit= or pages) | PASS | no unbounded list reads |
 | Failover (AI calls fall back to another model or a fixed reply) | PASS | 1 file(s) call AI, all with fallback |
-| Graceful Degradation (browser fetch failures are caught) | PASS | 2 file(s) call the server, all catch errors |
-| Performance Budgets (page + JS < 250 KB) | PASS | index.html: 171 KB |
-| Timeouts (every server fetch() call has signal: AbortSignal.timeout) | PASS | 1 server file(s) checked per call |
+| Graceful Degradation (browser fetch failures are caught) | PASS | 3 file(s) call the server, all catch errors |
+| Performance Budgets (page + JS < 250 KB) | PASS | index.html: 176 KB |
+| Timeouts (every server fetch() call has signal: AbortSignal.timeout) | PASS | 5 server file(s) checked per call |
 | Authentication: login safety (tokens, JWT, roles, OTP, default passwords, account-exists replies) | PASS | no token in localStorage, JWTs verified, no default passwords |
 | Cookies, logs, redirects (COOKIE-FLAGS, LOG-SECRET, OPEN-REDIRECT) | PASS | no cookie missing HttpOnly/Secure/SameSite, no secret logged, no request-built redirect |
 | Injection (PATH-TRAVERSAL, TLS-OFF, SQL-STRING, CMD-INJECTION) | PASS | no request-built file path, TLS check left on, no string-built SQL or shell command |
-| CI safety (workflow permissions, job timeouts, SHA-pinned actions, no script injection or echoed secrets) | PASS | 50 workflow(s) checked |
+| CI safety (workflow permissions, job timeouts, SHA-pinned actions, no script injection or echoed secrets, cron runs locked) | PASS | 61 workflow(s) checked |
 
 ## All 113 items (fill: done / not relevant + why / missing + roadmap id)
 

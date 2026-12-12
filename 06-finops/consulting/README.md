@@ -13,6 +13,9 @@ Everything runs offline here (no network, no accounts, no secrets). Akhil review
 | `p1_cost_audit/` | P1 AI Cost Audit | `audit.py` turns a usage CSV into a markdown audit report (`--source langfuse`, `--fee fixed|savings-share` add the data line, paperwork pack and fee); `langfuse_pull.py` reads a client's own Langfuse into that CSV; `langfuse-handover.md` for the client; `sample_usage_SYNTHETIC.csv` (made-up data) |
 | `p2_guardrails/templates/` | P2 AI Guardrails Setup | DPDP privacy notice outline, AI use policy, AI system inventory (CSV, = model register), risk register (CSV), prompt-injection + data-leak tests, DPDP + EU AI Act Art. 50 checklist, staff one-pager |
 | `p2_guardrails/build_checklist.py` | P2 | rebuilds the DPDP + Art. 50 checklist from `../src/frameworks/*.json` |
+| `p1_cost_audit/savings_share.py` | P1 savings-share fee | baseline + after usage CSVs → savings-share statement (per-unit baseline, provider price changes, quality guard, fee); method in `offers/savings-share.md` |
+| `p2_guardrails/build_pack.py` | AI policy pack | client answers JSON (`pack_example_SYNTHETIC.json`) → filled AI usage policy, DPDP privacy notice, model register, read-me-first; refuses open blanks |
+| `offers/` | selling | `savings-share.md` and `policy-pack.md`: offer wording, method, market prices with sources, draft terms, what needs a lawyer and Akhil's yes (A478) |
 | `p3_iso42001/` | P3 ISO/IEC 42001 Readiness | `gap.py` turns an answers file into a scored gap report + 90-day roadmap; `areas.json` (Kalpa's own words); `answers_example_SYNTHETIC.json` |
 | `tests/` | | pytest for all the generators |
 

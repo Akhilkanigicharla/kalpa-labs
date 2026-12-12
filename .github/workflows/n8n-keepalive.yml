@@ -10,6 +10,7 @@ on:
     - cron: "3,17,31,45,59 0-18 * * *"   # UTC 00:03-18:59 = IST 05:33-00:29
   workflow_dispatch:
 permissions: {}
+concurrency: { group: n8n-keepalive, cancel-in-progress: false }   # A474: a late cron and a manual run never overlap
 jobs:
   ping:
     if: ${{ vars.N8N_SELF_URL != '' }}

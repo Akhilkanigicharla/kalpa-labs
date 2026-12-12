@@ -33,6 +33,12 @@ if (require.main === module) {
     console.error(`ENCRYPTION_KEY must be exactly 64 hex characters (got ${k.length}). Make a new one and paste all of it.`);
     process.exit(1);
   }
+  // Hacker checklist (12 Dec 2026, "admin at signup"): the router is public, so it never starts without its admin login.
+  // Akhil, 12 Dec 2026: "Both" (make the router require its admin login).
+  if (!(process.env.ROUTER_ADMIN_EMAIL || "").trim() || !(process.env.ROUTER_ADMIN_PASSWORD || "")) {
+    console.error("ROUTER_ADMIN_EMAIL and ROUTER_ADMIN_PASSWORD must both be set: the router is public and its dashboard needs a login.");
+    process.exit(1);
+  }
   const cfg = build(process.env);
   console.error(`router config: ${cfg.keys.length} provider key(s): ${cfg.keys.map((x) => x.platform).join(", ") || "none yet"}${isPiiSafe(process.env) ? " (PII-safe: no-training providers only)" : ""}`);
   process.stdout.write(JSON.stringify(cfg));

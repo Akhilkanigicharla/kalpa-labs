@@ -49,6 +49,9 @@ input double   inp_MetalLeverage        = 25.0;  // A337: firm leverage for gold
 input double   inp_PropDailyStopPct     = 4.0;   // Close all + pause when equity falls this % below the day base (max(balance,equity) at 00:00 server). Capped at firm limit - 1%
 input double   inp_FridayMaxOpenRiskPct = 1.25;  // Friday after inp_FridayCutHour: max total open risk held into the weekend (% equity)
 input int      inp_FridayCutHour        = 22;    // Friday cut hour (SERVER time): cancel pendings, shrink open risk, no new entries until Monday
+input string   inp_HolidayCutDates      = "2026.12.24,2026.12.31"; // A480: server dates before a gold market holiday: the Friday cut runs from inp_HolidayCutHour
+input int      inp_HolidayCutHour       = 16;    // A480: holiday-eve cut hour (SERVER time); gold closes early on these days
+input double   inp_EntryRoomSlipMult    = 1.25;  // A480: new risk counts x this (stop slippage) in the day-room and floor-room checks
 input int      inp_MaxOpenPositions     = 0;     // Max open positions + pendings across ALL our magics; 0 = no limit (re-test: a cap of 3 cut ~850 good trades). Set e.g. 3 if a firm needs it
 input bool     inp_AllowOpposite        = true;  // false = never hold a long and a short together (switch off if a firm treats it as hedging)
 input double   inp_WeekendGapPct        = 3.75;  // Weekend gap assumed when sizing Friday holds (% of price). Gold 2008-2026: worst 3.56%, p99 2.04%
@@ -121,6 +124,10 @@ input bool     inp_EnableCSVLog    = true;   // Write trade_log.csv
 input group "=== MANUAL CONTROLS ==="
 input bool     inp_ManualSuspend   = false;  // true = suspend all trading
 input bool     inp_ManualReset     = false;  // true = clear prop-firm lock (use with care)
+//--- A480: kill switch without re-loading the EA. Terminal global variable KALPA_KILL or the file
+//    MQL5/Files/kalpa_kill.txt: 1 = no new entries + cancel pendings, 2 = also close every open trade.
+input bool     inp_KillSwitchEnabled = true;  // read KALPA_KILL / kalpa_kill.txt every second
+input bool     inp_PushAlerts      = true;   // A480: SendNotification (MT5 phone app) + MQL5/Files/kalpa_alerts.log
 
 input group "=== MAGIC & IDENTITY ==="
 input long     inp_MagicNumber     = 20260522; // EA identifier for orders
@@ -265,6 +272,7 @@ public:
       if(inp_FirmMaxLossPct   != 0) ok &= ValidateDouble(inp_FirmMaxLossPct,   2.0, 30.0, "FirmMaxLossPct");
       ok &= ValidateDouble(inp_FridayMaxOpenRiskPct, 0.0,  5.0,  "FridayMaxOpenRiskPct");
       ok &= ValidateInt(   inp_FridayCutHour,        0,    23,   "FridayCutHour");
+      ok &= ValidateInt(   inp_HolidayCutHour,       0,    23,   "HolidayCutHour");   // A480
       ok &= ValidateInt(   inp_MaxOpenPositions,     0,    50,   "MaxOpenPositions");
       ok &= ValidateDouble(inp_WeekendGapPct,        0.5,  20.0, "WeekendGapPct");
       ok &= ValidateDouble(inp_WeekendLossBudgetPct, 0.1,  10.0, "WeekendLossBudgetPct");
@@ -291,6 +299,7 @@ public:
             "ACCOUNT SIZE MISMATCH - no new trades until inp_AccountSize is fixed",
             StringFormat("balance=%.2f inp_AccountSize=%.2f (more than 15%% apart)", bal_now, inp_AccountSize));
          Alert(EA_NAME, ": inp_AccountSize does not match the account balance - EA will NOT open trades. Fix the input.");
+         Notify("inp_AccountSize does not match the balance: EA will NOT trade. Fix the preset.");
       }
 
       // Copy validated values
@@ -426,13 +435,63 @@ int ServerDayOfWeek()
    return s.day_of_week;                       // 0 = Sunday ... 5 = Friday, 6 = Saturday
 }
 
+//--- A480: the eve of a market holiday (24 and 31 Dec: gold closes early, then a long break) gets the Friday cut
+bool HolidayEveCut(const MqlDateTime &s)
+{
+   if(StringLen(inp_HolidayCutDates) == 0 || s.hour < inp_HolidayCutHour) return false;
+   return StringFind(inp_HolidayCutDates, StringFormat("%04d.%02d.%02d", s.year, s.mon, s.day)) >= 0;
+}
+
 //--- A336 (#2): Friday after inp_FridayCutHour (server) until the market reopens on Monday
 bool WeekendCutActive()
 {
    MqlDateTime s;
    TimeToStruct(TimeTradeServer(), s);
    if(s.day_of_week == 6 || s.day_of_week == 0) return true;
-   return (s.day_of_week == 5 && s.hour >= inp_FridayCutHour);
+   if(s.day_of_week == 5 && s.hour >= inp_FridayCutHour) return true;
+   return HolidayEveCut(s);
+}
+
+//--- A480: push alert to the phone (MT5 app, MetaQuotes ID in Tools > Options > Notifications),
+//    one line in MQL5/Files/kalpa_alerts.log (the server forwards new lines to Telegram), and the journal.
+void Notify(string msg)
+{
+   string line = StringFormat("%s %s %s", TimeToString(TimeTradeServer(), TIME_DATE | TIME_SECONDS), EA_NAME, msg);
+   Print("KALPA_ALERT ", line);
+   if(!inp_PushAlerts || MQLInfoInteger(MQL_TESTER)) return;
+   static datetime last_push = 0;
+   static int pushed_this_min = 0;
+   if(TimeLocal() - last_push >= 60) { last_push = TimeLocal(); pushed_this_min = 0; }
+   if(pushed_this_min < 8 && TerminalInfoInteger(TERMINAL_NOTIFICATIONS_ENABLED))
+   {
+      pushed_this_min++;
+      SendNotification(StringSubstr(line, 0, 255));
+   }
+   int h = FileOpen("kalpa_alerts.log", FILE_READ | FILE_WRITE | FILE_TXT | FILE_ANSI | FILE_SHARE_READ);
+   if(h != INVALID_HANDLE) { FileSeek(h, 0, SEEK_END); FileWriteString(h, line + "\n"); FileClose(h); }
+}
+
+//--- A480: kill switch level (0 off, 1 no entries + cancel pendings, 2 also close all). Read at most once a second.
+int KillLevel()
+{
+   static datetime checked = 0;
+   static int level = 0;
+   if(!inp_KillSwitchEnabled) return 0;
+   if(checked == TimeLocal()) return level;
+   checked = TimeLocal();
+   int lv = 0;
+   if(GlobalVariableCheck("KALPA_KILL")) lv = (int)GlobalVariableGet("KALPA_KILL");
+   if(FileIsExist("kalpa_kill.txt"))
+   {
+      int f = 1;
+      int h = FileOpen("kalpa_kill.txt", FILE_READ | FILE_TXT | FILE_ANSI | FILE_SHARE_READ);
+      if(h != INVALID_HANDLE) { string t = FileReadString(h); FileClose(h); StringTrimLeft(t); StringTrimRight(t); if(t == "2") f = 2; }
+      lv = MathMax(lv, f);
+   }
+   lv = MathMax(0, MathMin(2, lv));
+   if(lv != level) Notify(StringFormat("kill switch %d -> %d", level, lv));
+   level = lv;
+   return level;
 }
 
 //--- A327: the EA's own magic or one of the mix strategies' magics

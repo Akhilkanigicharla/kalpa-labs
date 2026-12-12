@@ -1,92 +1,202 @@
 {
-  "_about": "Kalpa Photo Studio photo rules. Prototype data written from memory and a quick web check on 7 Nov 2026. Every entry is verified:false. A person must open verify_url (the official page), compare every number, then set verified:true and verified_on. The app shows a 'spec to be checked' badge until then. null means 'not known well enough to state'.",
+  "_about": "Kalpa Photo Studio photo rules. First written 7 Nov 2026; checked against official pages on 11 Dec 2026 (IST) for India passport, India e-Visa, US, UK, Canada and Australia (each 'sources' list = the pages read). Schengen and UAE are still verified:false: the app shows 'spec to be checked' for them. null means 'not stated well enough to use'. Re-check every 6 months or when a source changes.",
   "_fields": {
     "print_mm": "Printed photo size, width x height in millimetres.",
     "head_mm": "Head height on the photo, chin to top of head (crown, including hair), in mm.",
     "head_pct": "Head height as a percentage of photo height, used when the rule is stated that way.",
     "eye_from_bottom_mm": "Eye line distance from the bottom edge, in mm.",
     "background": "What the rule says, in words. fill_hex is only the colour the beta background tool paints.",
-    "digital": "Rules for an online upload file: pixel limits, square or not, file size in KB, format."
+    "digital": "Rules for an online upload file: pixel limits, square or not, file size in KB, format.",
+    "self_print": "false when the official rule says a home-made or self-printed photo is not accepted for that use (the app then warns).",
+    "sources": "Official pages (and for India, mission notices) read on verified_on, with what each one confirmed."
   },
   "specs": [
     {
       "id": "in-passport",
       "country": "India",
-      "document": "Passport (applications at Indian missions abroad)",
-      "print_mm": { "w": 51, "h": 51 },
+      "document": "Passport (Indian missions abroad, Global Passport Seva 2.0: ICAO photo)",
+      "print_mm": {
+        "w": 35,
+        "h": 45
+      },
       "head_mm": null,
-      "head_pct": { "min": 70, "max": 80 },
+      "head_pct": {
+        "min": 80,
+        "max": 85
+      },
       "eye_from_bottom_mm": null,
-      "background": "Plain white or off-white, no shadows",
+      "background": "Plain white only, no shadows",
       "fill_hex": "#FFFFFF",
-      "digital": null,
-      "notes": "Inside India the Passport Seva Kendra takes the photo itself. The 70-80% figure is how one embassy page words 'face occupies 70-80% of the photo'; check what it measures.",
-      "confidence": "medium",
-      "verify_url": "https://www.indianembassynetherlands.gov.in/page/basic-requirements-and-photo-specifications/",
-      "verify_also": ["https://www.passportindia.gov.in/"],
-      "verified": false,
-      "verified_on": null
+      "digital": {
+        "square": false,
+        "min_px": {
+          "w": 630,
+          "h": 810
+        },
+        "max_px": {
+          "w": 630,
+          "h": 810
+        },
+        "file_kb": null,
+        "format": "JPEG"
+      },
+      "notes": "New ICAO rule at Indian missions from 1 Sep 2025 (some missions 1 Dec 2025): 630 x 810 px, white background, face 80 to 85% of the photo, full head from top of hair to chin. Older 2 x 2 inch pages are out of date. The notices do not say how the 80-85% is measured; the app uses head height. Inside India the Passport Seva Kendra takes the photo itself.",
+      "confidence": "high",
+      "verify_url": "https://www.hcigaborone.gov.in/docs/1764218847Notice%20_%20New%20ICAO-Guidelines.pdf",
+      "verify_also": [
+        "https://eoimanila.gov.in//docs/Guidelines_for_ICAO_Compliant_Photographs_for_Passport_Applications.pdf",
+        "https://www.indembassybern.gov.in/docs/1764255598Guidelines%20for%20ICAO%20Compliant%20Photographs%20for%20Passport%20Application.pdf",
+        "https://gulfnews.com/uae/india-tightens-passport-photo-rules-heres-what-uae-expats-must-know-1.500249718"
+      ],
+      "verified": true,
+      "verified_on": "2026-12-11",
+      "self_print": true,
+      "sources": [
+        "HCI Gaborone notice: 630*810 px, white, face 80-85%, from 1 Dec 2025",
+        "EOI Manila guidelines: same numbers, ICAO-only from 1 Sep 2025",
+        "Embassy Bern guidelines: same numbers",
+        "Gulf News 29 Aug 2025: same numbers, from 1 Sep"
+      ]
     },
     {
       "id": "in-visa",
       "country": "India",
       "document": "e-Visa (online upload)",
-      "print_mm": { "w": 51, "h": 51 },
+      "print_mm": {
+        "w": 51,
+        "h": 51
+      },
       "head_mm": null,
       "head_pct": null,
       "eye_from_bottom_mm": null,
-      "background": "Plain white or light background",
+      "background": "Plain light-coloured or white",
       "fill_hex": "#FFFFFF",
-      "digital": { "square": true, "min_px": { "w": 350, "h": 350 }, "max_px": { "w": 1000, "h": 1000 }, "file_kb": { "min": 10, "max": 1024 }, "format": "JPEG" },
-      "notes": "No head-size number is stored, so the app uses a fallback and says so. Pixel and KB limits are from memory of the e-Visa page.",
+      "digital": {
+        "square": true,
+        "min_px": {
+          "w": 350,
+          "h": 350
+        },
+        "max_px": {
+          "w": 1000,
+          "h": 1000
+        },
+        "file_kb": {
+          "min": 10,
+          "max": 1024
+        },
+        "format": "JPEG"
+      },
+      "notes": "Official page: JPEG, 10 KB to 1 MB, height and width equal, full head from top of hair to chin, no glasses, no border. The page gives no pixel limits; 350 to 1000 px is a safe middle size the app uses. No head-size number, so the app uses a general size and says so.",
       "confidence": "medium",
       "verify_url": "https://indianvisaonline.gov.in/evisa/tvoa.html",
       "verify_also": [],
-      "verified": false,
-      "verified_on": null
+      "verified": true,
+      "verified_on": "2026-12-11",
+      "self_print": true,
+      "sources": [
+        "indianvisaonline.gov.in/evisa/tvoa.html: JPEG, 10 KB-1 MB, square, plain light or white"
+      ]
     },
     {
       "id": "us-passport-visa",
       "country": "United States",
       "document": "Passport and visa",
-      "print_mm": { "w": 51, "h": 51 },
-      "head_mm": { "min": 25, "max": 35 },
+      "print_mm": {
+        "w": 51,
+        "h": 51
+      },
+      "head_mm": {
+        "min": 25,
+        "max": 35
+      },
       "head_pct": null,
-      "eye_from_bottom_mm": { "min": 28, "max": 35 },
+      "eye_from_bottom_mm": null,
       "background": "Plain white or off-white",
       "fill_hex": "#FFFFFF",
-      "digital": { "square": true, "min_px": { "w": 600, "h": 600 }, "max_px": { "w": 1200, "h": 1200 }, "file_kb": { "min": null, "max": 240 }, "format": "JPEG" },
-      "notes": "2 x 2 inch; head 1 to 1 3/8 inch; eyes 1 1/8 to 1 3/8 inch from the bottom. Digital limits are the visa (DS-160) upload rules.",
+      "digital": {
+        "square": true,
+        "min_px": {
+          "w": 600,
+          "h": 600
+        },
+        "max_px": {
+          "w": 600,
+          "h": 600
+        },
+        "file_kb": {
+          "min": null,
+          "max": 240
+        },
+        "format": "JPEG"
+      },
+      "notes": "2 x 2 inch (51 x 51 mm); head 1 to 1 3/8 inch (25-35 mm) chin to top of head; white or off-white, no shadows; taken in the last 6 months; no glasses. Upload file: exactly 600 x 600 px, 240 KB or less, JPEG (Diversity Visa rule; also fits the DS-160 range). The passport page no longer states an eye line, so the app does not enforce one.",
       "confidence": "high",
       "verify_url": "https://travel.state.gov/content/travel/en/passports/how-apply/photos.html",
-      "verify_also": ["https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos.html"],
-      "verified": false,
-      "verified_on": null
+      "verify_also": [
+        "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos.html"
+      ],
+      "verified": true,
+      "verified_on": "2026-12-11",
+      "self_print": true,
+      "sources": [
+        "travel.state.gov passports/how-apply/photos: 51 x 51 mm, head 25-35 mm, white/off-white",
+        "travel.state.gov us-visas photos: 600 x 600 px, <=240 kB, head 50-69% of image height"
+      ]
     },
     {
       "id": "uk-passport",
       "country": "United Kingdom",
       "document": "Passport",
-      "print_mm": { "w": 35, "h": 45 },
-      "head_mm": { "min": 29, "max": 34 },
+      "print_mm": {
+        "w": 35,
+        "h": 45
+      },
+      "head_mm": {
+        "min": 29,
+        "max": 34
+      },
       "head_pct": null,
       "eye_from_bottom_mm": null,
-      "background": "Plain cream or light grey",
+      "background": "Plain cream or light grey, with clear contrast",
       "fill_hex": "#E8E8E8",
-      "digital": { "square": false, "min_px": { "w": 600, "h": 750 }, "max_px": null, "file_kb": { "min": 50, "max": 10240 }, "format": "JPEG" },
-      "notes": "Digital limits are for the online application.",
+      "digital": {
+        "square": false,
+        "min_px": {
+          "w": 600,
+          "h": 750
+        },
+        "max_px": null,
+        "file_kb": {
+          "min": 50,
+          "max": 10240
+        },
+        "format": "JPEG"
+      },
+      "notes": "Printed: 45 x 35 mm, not cut down from a bigger picture, head 29-34 mm, colour, plain white photo paper, no border, printed to a professional standard, unaltered by software. Online: at least 600 x 750 px, 50 KB to 10 MB.",
       "confidence": "high",
       "verify_url": "https://www.gov.uk/photos-for-passports",
       "verify_also": [],
-      "verified": false,
-      "verified_on": null
+      "verified": true,
+      "verified_on": "2026-12-11",
+      "self_print": true,
+      "sources": [
+        "gov.uk/photos-for-passports: digital 600 x 750 px min, 50 KB-10 MB",
+        "gov.uk/photos-for-passports/photo-requirements: 45 x 35 mm, head 29-34 mm, cream or light grey"
+      ]
     },
     {
       "id": "schengen-visa",
       "country": "Schengen area",
       "document": "Short-stay visa",
-      "print_mm": { "w": 35, "h": 45 },
-      "head_mm": { "min": 32, "max": 36 },
+      "print_mm": {
+        "w": 35,
+        "h": 45
+      },
+      "head_mm": {
+        "min": 32,
+        "max": 36
+      },
       "head_pct": null,
       "eye_from_bottom_mm": null,
       "background": "Plain light background (white or light grey; differs by country)",
@@ -97,49 +207,86 @@
       "verify_url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
       "verify_also": [],
       "verified": false,
-      "verified_on": null
+      "verified_on": null,
+      "self_print": true,
+      "sources": []
     },
     {
       "id": "ca-passport",
       "country": "Canada",
-      "document": "Passport",
-      "print_mm": { "w": 50, "h": 70 },
-      "head_mm": { "min": 31, "max": 36 },
-      "head_pct": null,
+      "document": "Passport (online renewal photo)",
+      "print_mm": {
+        "w": 50,
+        "h": 75
+      },
+      "head_mm": null,
+      "head_pct": {
+        "min": 45,
+        "max": 50
+      },
       "eye_from_bottom_mm": null,
       "background": "Plain white or light-coloured",
       "fill_hex": "#FFFFFF",
-      "digital": null,
-      "notes": "Printed photos are taken by a commercial photographer who stamps the back; check whether a self-made print is accepted.",
+      "digital": {
+        "square": false,
+        "min_px": {
+          "w": 600,
+          "h": 900
+        },
+        "max_px": null,
+        "file_kb": {
+          "min": 200,
+          "max": 5120
+        },
+        "format": "JPEG"
+      },
+      "notes": "This rule is the online renewal file: JPEG, 200 KB to 5 MB, 3:2 portrait (the app uses a 50 x 75 frame), chin to crown 45 to 50% of the height. Printed photos (50 x 70 mm, head 31-36 mm) must be taken by a commercial photographer or studio and stamped on the back; home-printed photos are not accepted.",
       "confidence": "high",
       "verify_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html",
       "verify_also": [],
-      "verified": false,
-      "verified_on": null
+      "verified": true,
+      "verified_on": "2026-12-11",
+      "self_print": false,
+      "sources": [
+        "canada.ca passports/photos: 50 x 70 mm, head 31-36 mm, studio only; online renewal JPEG 200 KB-5 MB, 3:2 portrait, 45-50%"
+      ]
     },
     {
       "id": "au-passport",
       "country": "Australia",
       "document": "Passport",
-      "print_mm": { "w": 35, "h": 45 },
-      "head_mm": { "min": 32, "max": 36 },
+      "print_mm": {
+        "w": 35,
+        "h": 45
+      },
+      "head_mm": {
+        "min": 32,
+        "max": 36
+      },
       "head_pct": null,
       "eye_from_bottom_mm": null,
       "background": "Plain white or light grey",
       "fill_hex": "#FFFFFF",
       "digital": null,
-      "notes": "",
+      "notes": "35-40 mm wide, 45-50 mm high, head 32-36 mm, plain white or light grey. Two colour prints made by dye sublimation, not an inkjet printer: print the sheet at a photo lab, not at home.",
       "confidence": "high",
       "verify_url": "https://www.passports.gov.au/getting-passport-how-it-works/photo-guidelines",
       "verify_also": [],
-      "verified": false,
-      "verified_on": null
+      "verified": true,
+      "verified_on": "2026-12-11",
+      "self_print": false,
+      "sources": [
+        "passports.gov.au photo-guidelines: 35-40 x 45-50 mm, head 32-36 mm, dye-sublimation prints only"
+      ]
     },
     {
       "id": "ae-visa",
       "country": "United Arab Emirates",
       "document": "Visa",
-      "print_mm": { "w": 43, "h": 55 },
+      "print_mm": {
+        "w": 43,
+        "h": 55
+      },
       "head_mm": null,
       "head_pct": null,
       "eye_from_bottom_mm": null,
@@ -149,9 +296,13 @@
       "notes": "Size seen on several third-party visa sites, not yet on a government page. Rules can differ by emirate and by sponsor (airline, hotel, ICP / GDRFA portal).",
       "confidence": "low",
       "verify_url": "https://icp.gov.ae/en/",
-      "verify_also": ["https://gdrfad.gov.ae/en"],
+      "verify_also": [
+        "https://gdrfad.gov.ae/en"
+      ],
       "verified": false,
-      "verified_on": null
+      "verified_on": null,
+      "self_print": true,
+      "sources": []
     }
   ]
 }

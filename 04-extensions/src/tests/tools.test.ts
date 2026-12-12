@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Session } from "../lib/model";
-import { backupDue, backupReminder, daysAgo, findDuplicates, findStale, normUrl, searchTabs, tabTimeline, upgradeNudge } from "../lib/tools";
+import { backupDue, backupReminder, daysAgo, findDuplicates, findStale, normUrl, searchTabs, skippedPart, tabTimeline, upgradeNudge } from "../lib/tools";
 
 const DAY = 864e5;
 const sess = (id: string, createdAt: number, tabs: [string, string][], kind: Session["kind"] = "auto"): Session => ({
@@ -86,4 +86,16 @@ describe("backupReminder (free nudge to keep a copy outside Chrome)", () => {
   it("daysAgo reads naturally, and a clock set backwards says today", () => {
     expect([daysAgo(now, now), daysAgo(now - day, now), daysAgo(now - 1200 * day, now), daysAgo(now + day, now)]).toEqual(["today", "yesterday", "1,200 days ago", "today"]);
   });
+});
+
+describe("Open N anyway only reopens what this session's restore skipped", () => {
+  const A: Session = { id: "A", name: "A", createdAt: 1, kind: "manual",
+    windows: [{ tabs: [{ url: "https://a.example/1", title: "1" }, { url: "https://a.example/2", title: "2" }], groups: [] }] };
+  it("memory from restoring session B opens nothing of A", () => expect(skippedPart(A, { id: "B", keys: ["https://a.example/1"] })).toBeNull());
+  it("no memory, or nothing was skipped: opens nothing", () => {
+    expect(skippedPart(A, null)).toBeNull();
+    expect(skippedPart(A, { id: "A", keys: [] })).toBeNull();
+  });
+  it("same session: only the skipped pages", () =>
+    expect(skippedPart(A, { id: "A", keys: ["https://a.example/1"] })?.windows.flatMap((w) => w.tabs.map((t) => t.url))).toEqual(["https://a.example/1"]));
 });

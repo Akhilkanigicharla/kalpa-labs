@@ -5,6 +5,7 @@ on:
     - cron: "7,37 * * * *"   # every 30 min, odd minutes (GitHub drops :00 crons)
   workflow_dispatch:
 permissions: { contents: read, actions: read }
+concurrency: { group: n8n-watchdog, cancel-in-progress: false }   # A474: a late cron and a manual run never overlap
 jobs:
   check:
     if: ${{ vars.N8N_SELF_URL != '' && vars.ORACLE_HOST != '' }}   # off until n8n is on Oracle (Render sleeps by design)

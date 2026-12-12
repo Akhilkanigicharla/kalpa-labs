@@ -112,8 +112,8 @@ exports.handler = async (event) => {
   if (!reason) {
     try {
       await L.sendText(client.phone_number_id, b.contact, text);
-      await L.db("messages", { method: "POST", prefer: "return=minimal", body: { client_id: client.id, contact: b.contact, direction: "out", author: "staff", body: text } });
-      body.sent = true;
+      body.sent = true; // it went out: a failed inbox log below must not show "not sent" (the owner would send it again)
+      await L.db("messages", { method: "POST", prefer: "return=minimal", body: { client_id: client.id, contact: b.contact, direction: "out", author: "staff", body: text } }).catch((e) => console.error("paid log", e.message.slice(0, 80)));
     } catch (e) {
       body.reason = /131047|Re-engagement/.test(e.message) ? "outside_24h" : "send_failed";
       if (body.reason === "send_failed") { console.error("paid send", e.message.slice(0, 120)); await L.opsAlert("paid", e); }

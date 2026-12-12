@@ -10,7 +10,8 @@
    "parameters": {
     "path": "n8n-dashboard",
     "responseMode": "responseNode",
-    "options": {}
+    "options": {},
+    "authentication": "basicAuth"
    },
    "id": "f007281b-d9eb-4280-b393-5e0ccd18dbb0",
    "name": "Open Dashboard",
@@ -19,7 +20,8 @@
    "position": [
     0,
     0
-   ]
+   ],
+   "notes": "Hacker checklist 12 Dec 2026: this page lists every workflow and run, so it needs a login. When importing, create a Basic Auth credential in n8n (your own user name and a long password) and pick it here."
   },
   {
    "parameters": {

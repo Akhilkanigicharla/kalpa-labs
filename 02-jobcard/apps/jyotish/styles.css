@@ -104,3 +104,10 @@ dd{margin:0;font-weight:600}
 /* 404 page (A328) */
 .nf{max-width:32rem;margin:0 auto;padding:max(48px,env(safe-area-inset-top)) 16px 48px}
 .nf .btn{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+/* Naming kit: print or "Save as PDF" shows only the kit (12 Dec 2026). */
+@media print {
+  header, nav, footer, .noprint, .view:not(#view-kit), #view-kit > .card.cap { display: none !important; }
+  #view-kit { display: block !important; }
+  body { background: none; }
+  .card { break-inside: avoid; box-shadow: none; }
+}

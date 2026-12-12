@@ -118,6 +118,13 @@ int OnInit()
       return INIT_FAILED;
    }
 
+   //--- A480: every mix strategy's magic must count as ours (guards, daily P&L, closes)
+   if(MIX_MAGIC_SPAN < MIX_N)
+   {
+      Print(StringFormat("[FATAL] MIX_MAGIC_SPAN %d < MIX_N %d: some strategies would be invisible to the guards", MIX_MAGIC_SPAN, MIX_N));
+      return INIT_FAILED;
+   }
+
    Logger.Info("INIT", "=== EA INITIALIZATION STARTING ===",
       StringFormat("version=%s build=%s symbol=%s account=%lld",
                    EA_VERSION, EA_BUILD_DATE, Symbol(),
@@ -364,6 +371,16 @@ int OnInit()
 //+------------------------------------------------------------------+
 //| TICK HANDLER — main EA loop, runs on every price tick             |
 //+------------------------------------------------------------------+
+//--- A480: kill switch action (level from KALPA_KILL / kalpa_kill.txt): 1 cancel pendings, 2 also close all
+void KillSwitchAct()
+{
+   int k = KillLevel();
+   if(k <= 0) return;
+   MixEngine.CancelPendings("kill_switch");
+   GuardCoordinator.CancelAllOurPendings("kill_switch");
+   if(k >= 2 && GuardCoordinator.HasAnyOurPosition()) GuardCoordinator.CloseAllOurPositions("kill_switch");
+}
+
 void OnTick()
 {
    // --- Track tick timing (stale price detection)
@@ -378,6 +395,7 @@ void OnTick()
    // --- A320/A336: equity floor + daily stop on EVERY tick, in EVERY state (terminal included, #5)
    bool safe = GuardCoordinator.FastSafetyCheck();
    NewsDerisk();                                            // A346: cut the book before scheduled news
+   KillSwitchAct();                                         // A480
 
    // --- A336 (#2): Friday weekend-gap cut (cancel pendings, shrink open risk)
    GuardCoordinator.WeekendRiskCut();
@@ -770,6 +788,7 @@ void OnTimer()
    TimerSystem.OnTimerFire();
    GuardCoordinator.FastSafetyCheck();
    NewsDerisk();                                            // A346
+   KillSwitchAct();                                         // A480
    GuardCoordinator.WeekendRiskCut();
    if(!TimerSystem.IsMinuteTick()) return;
 

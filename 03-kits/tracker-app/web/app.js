@@ -65,6 +65,9 @@
     if (!canSave) return warn(t('nosave'));
     try { window.localStorage.setItem(KEY, KT.exportState(S)); } catch (e) { canSave = false; warn(t('nosave')); }
   }
+  function reload() {   // another open copy (a second tab or the installed app) may have saved since: take its progress, never a blank one
+    try { var raw = window.localStorage.getItem(KEY); if (canSave && raw && KT.importState(raw, kit).ok) S = load(); } catch (e) { /* keep what is on screen */ }
+  }
   function warn(msg) { var w = document.getElementById('warn'); w.textContent = msg; w.hidden = !msg; }
 
   // ---------- chrome ----------
@@ -126,6 +129,8 @@
     if (!c) return h('section', { class: 'hero' }, [h('div', { class: 'stack' }, [h('b', { text: past ? t('date_past', { date: fmtDate(S.target) }) : t('no_date') }),
       h('p', { text: t('no_date_sub') }), h('button', { type: 'button', class: 'btn on-hero', text: t('date_add'), on: { click: dateDialog } })])]);
     if (c.days === 0) return h('section', { class: 'hero' }, [h('div', {}, [h('b', { text: t('exam_today') })])]);
+    if (c.win) return h('section', { class: 'hero' }, [h('div', { class: 'stack' }, [h('b', { text: t('win_on', { date: fmtDate(c.date) }) }),   // a started window: the student's own day is on the admit card
+      h('p', { text: t('win_sub') }), h('button', { type: 'button', class: 'btn on-hero', text: t('date_add'), on: { click: dateDialog } })])]);
     var tag = c.own ? ' ' + (officialNext() ? t('own_date') : t('tentative')) : tentative(c.date) ? ' ' + t('tentative') : '';   // a guessed date is tentative too
     return h('section', { class: 'hero', 'aria-label': c.days + ' ' + t('days_left') }, [
       h('span', { class: 'big num', text: String(c.days) }),
@@ -452,6 +457,8 @@
       h('p', { class: 'muted small' }, [next ? t('timer_for', { topic: name(next.topic) }) : '', studied ? (next ? ' · ' : '') + t('timer_today', { n: studied }) : ''])]);
   }
   function tap(x, btn) {
+    if (btn.dataset.busy) return;                               // a quick second tap before the redraw counts once (the redraw makes a new button)
+    btn.dataset.busy = 1;
     var d = day(), id = x.topic.id;
     btn.classList.toggle('done', !x.done); btn.setAttribute('aria-pressed', String(!x.done));   // optimistic: show it at once
     if (x.done) { KT.undo(S, id, x.kind, d); save(); toast(t('unmarked')); }
@@ -919,7 +926,9 @@
     rd.onload = function () {
       var r = KT.importState(String(rd.result), kit);
       if (!r.ok) return toast(t(r.error));
-      S = r.state; save(); applyTheme(); render(); toast(t('restored'));
+      var prev = S;
+      S = r.state; save(); applyTheme(); render();
+      toast(t('restored'), function () { S = prev; save(); applyTheme(); render(); });
     };
     rd.onerror = function () { toast(t('imp_bad')); };
     rd.readAsText(fl);
@@ -1038,7 +1047,11 @@
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installEvt = e; if (S && view === 'more') render(); });
   window.addEventListener('popstate', function () { view = fromHash(); if (S && S.welcomed && !dlg.open) { render(); window.scrollTo(0, 0); } });
   window.addEventListener('offline', function () { if (L) toast(t('offline')); });
-  document.addEventListener('visibilitychange', function () { if (!document.hidden && S && S.welcomed && !dlg.open) render(); if (!document.hidden && S) liveCheck(false); });  // a new day when the phone wakes
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && S && S.welcomed && !dlg.open) { reload(); applyTheme(); render(); } if (!document.hidden && S) liveCheck(false); });  // a new day when the phone wakes
+  window.addEventListener('storage', function (e) {   // the same exam open twice: each copy shows the other's ticks instead of overwriting them
+    if (!KEY || e.key !== KEY || !S || !S.welcomed) return;
+    reload(); if (!dlg.open && view !== 'test') { applyTheme(); render(); }
+  });
   window.addEventListener('online', function () { if (S) liveCheck(false); });
   if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(function () {});
 })();

@@ -12,6 +12,7 @@ import json, os, re, sys, time, urllib.request, urllib.error
 from datetime import datetime, timezone
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import memory  # noqa: E402  A171 lesson memory
+import facts_check  # noqa: E402  A479 claim check in code before Vigil
 
 import reach  # YouTube/Reddit/GitHub links in a task are read through Agent-Reach (no login), see reach.py
 
@@ -47,6 +48,84 @@ VIGIL_MODELS = [
     ("CLOUDFLARE_API_TOKEN", "https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/v1/chat/completions", "@cf/openai/gpt-oss-20b"),
 ]
 
+# A479 (11 Dec 2026, Akhil: "use best ai models for each task", "run agents on open router ... best open source models based on
+# the task ... googles free or whatever best"): each task type gets its own best-first free list, every step on another provider.
+# Checked 10 Dec 2026 (sources: 00-hq/research/model-map-2026-12-11.md): OpenRouter free list (openrouter.ai/models?max_price=0),
+# Groq models + rate limits, Google's Gemini model list, Cloudflare Workers AI, LMArena text board (benchleader mirror),
+# BenchLM (SWE-bench / GPQA), IndicLLMs (Telugu / Hindi). OpenRouter free has no DeepSeek, Qwen, Kimi, GLM or MiniMax today;
+# Qwen 3.8 is free on Groq. OpenRouter free = 50 requests a day for ALL free models together, so the bulk jobs (copy, extract,
+# review, long) may only use it while the day's OpenRouter count is under their soft cap; code, reasoning and Telugu get the rest.
+OR_URL, GQ_URL = "https://openrouter.ai/api/v1/chat/completions", "https://api.groq.com/openai/v1/chat/completions"
+GM_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+CF_URL = "https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/v1/chat/completions"
+OR, GQ, GM, CF = "OPENROUTER_API_KEY", "GROQ_API_KEY", "GEMINI_API_KEY", "CLOUDFLARE_API_TOKEN"
+ROUTES = {  # (key, url, model[, OpenRouter soft cap for this kind])
+    "code": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free"), (GQ, GQ_URL, "openai/gpt-oss-120b"),
+             (GM, GM_URL, "gemini-3.8-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b")],
+    "reasoning": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free"), (GM, GM_URL, "gemini-3.8-flash"),
+                  (GQ, GQ_URL, "openai/gpt-oss-120b"), (CF, CF_URL, "@cf/openai/gpt-oss-120b")],
+    "indic": [(GQ, GQ_URL, "qwen/qwen3.8-27b"), (OR, OR_URL, "google/gemma-4-26b-a4b-it:free"),
+              (GM, GM_URL, "gemini-3.8-flash"), (GQ, GQ_URL, "openai/gpt-oss-120b")],
+    "copy": [(GM, GM_URL, "gemini-3.8-flash"), (OR, OR_URL, "google/gemma-4-31b-it:free", 20), (GQ, GQ_URL, "openai/gpt-oss-120b"),
+             (GM, GM_URL, "gemini-3.5-flash-lite"), (CF, CF_URL, "@cf/openai/gpt-oss-120b")],
+    "review": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 30), (GQ, GQ_URL, "openai/gpt-oss-120b"),
+               (GM, GM_URL, "gemini-3.8-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b")],
+    "extract": [(GM, GM_URL, "gemini-3.5-flash-lite"), (GQ, GQ_URL, "openai/gpt-oss-20b"),
+                (OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 10), (CF, CF_URL, "@cf/openai/gpt-oss-20b")],
+    "long": [(GM, GM_URL, "gemini-3.5-flash-lite"), (OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 10),
+             (CF, CF_URL, "@cf/openai/gpt-oss-120b")],  # Groq free = 8k tokens/min: too small for 30k+ characters
+}
+# Judges: Vigil must come from another model family than the writer (Zheng et al. 2023; Panickssery et al. 2024: judges favour
+# their own family's text). First judge whose family differs wins.
+JUDGES = [(GQ, GQ_URL, "openai/gpt-oss-120b"), (GQ, GQ_URL, "qwen/qwen3.8-27b"), (OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 40),
+          (GM, GM_URL, "gemini-3.5-flash-lite"), (CF, CF_URL, "@cf/openai/gpt-oss-20b")]
+FAMILIES = [("gpt-oss", "openai"), ("qwen", "qwen"), ("gemma", "google"), ("gemini", "google"), ("nemotron", "nvidia"),
+            ("llama", "meta"), ("muse", "meta"), ("deepseek", "deepseek"), ("kimi", "moonshot"), ("glm", "zhipu")]
+CODE_OWNERS, REVIEW_OWNERS = {"Forge", "Probe"}, {"Goldfish", "Guard", "Vigil", "Nyaya"}
+REASON_OWNERS = {"Guru", "Ganaka", "Research", "Trading", "Ledger", "Kalpa", "FinOps", "Oracle", "Scout", "Nidhi", "Disha"}
+
+
+def family(model):
+    low = (model or "").lower()
+    return next((f for k, f in FAMILIES if k in low), "other")
+
+
+def task_kind(task):
+    """code | reasoning | indic | copy | review | extract | long: the explicit "kind" field wins, else read from owner/playbook/title."""
+    if task.get("kind") in ROUTES:
+        return task["kind"]
+    text = f"{task.get('title', '')} {task.get('details', '')}".lower()
+    owner, play = task.get("owner", ""), task.get("playbook") or ""
+    if int(task.get("context_chars") or 0) > 20000:
+        return "long"
+    if owner in CODE_OWNERS or play.startswith("engineering"):
+        return "code"
+    if owner in {"Translator", "Linguist"} or re.search(r"telugu|tenglish|hindi|hinglish|translat|తెలుగు|\b5 languages\b", text):
+        return "indic"
+    if re.search(r"\b(copy|caption|post|listing|offer page|landing page|pitch|email|reply templates?|what's new|faq|script for)\b", text) \
+            and not re.search(r"\b(goldfish|fact[- ]check)\b", text):
+        return "copy"
+    if owner in REVIEW_OWNERS or play.startswith("testing") or re.search(r"\b(review|audit|goldfish|fact[- ]check|verify|claims vs)\b", text):
+        return "review"
+    if re.search(r"\b(code|unit tests?|bug|\.py|\.js|\.mjs|sql|schema|regex|netlify\.toml|_headers)\b", text):
+        return "code"
+    if re.search(r"\b(summari[sz]e|extract|json|csv|scorecard|table of)\b", text):
+        return "extract"
+    if owner in REASON_OWNERS or play in {"business-strategist", "research-synthesist", "product-trend-researcher"} or \
+            re.search(r"\b(plan|strategy|pricing|forecast|analysis|compare|decide|decision|risk)\b", text):
+        return "reasoning"
+    return "copy"
+
+
+def models_for(task):
+    return ROUTES[task_kind(task)]
+
+
+def judges_for(writer_model):
+    fam = family(writer_model)
+    return [j for j in JUDGES if family(j[2]) != fam] or JUDGES
+
+
 RULES = """KALPA RULES (never break): free tools only; never invent prices, customers, results or dates; any fact you cannot see in the
 provided repo files is marked UNVERIFIED; no personal data of real people; no scraping of Google Maps, Justdial, Instagram or
 LinkedIn; WhatsApp only with opt-in and templates; TRAI: no unsolicited calls/SMS; DPDP: consent and deletion on request;
@@ -72,6 +151,7 @@ def now():
 # openrouter.ai/docs/api/reference/limits: 50 requests/day across all :free models while under $10 credits bought.
 # Gemini and Cloudflare are counted but not capped here (caps unverified).
 CAP_MODEL = {"GROQ_API_KEY": 1000}
+CAP_MODEL_ID = {"gemini-3.8-flash": 20}  # Google publishes no free numbers; 20/day is what developers report (aifreeapi, activepieces, Dec 2026)
 CAP_PROVIDER = {"OPENROUTER_API_KEY": 50}
 USAGE = {}  # {"date", "calls": {"KEY|model": n} made by this world today, "base": same for other worlds, "spent": [KEY]}
 USAGE_DIR = os.path.join(ROOT, "00-hq/agents/usage")  # one file per world so parallel jobs never conflict
@@ -138,7 +218,7 @@ def used(key, model):
 
 def at_cap(key, model):
     m, p = used(key, model)
-    return m >= CAP_MODEL.get(key, 10**9) or p >= CAP_PROVIDER.get(key, 10**9)
+    return m >= min(CAP_MODEL.get(key, 10**9), CAP_MODEL_ID.get(model, 10**9)) or p >= CAP_PROVIDER.get(key, 10**9)
 
 
 RUN_SKIP = set()  # providers that still answered 429 after the wait, but not for the day: skipped until the next run
@@ -164,8 +244,12 @@ def count(key, model):
 
 
 def call(models, messages, env, post):
-    for key, url, model in models:
+    for entry in models:
+        key, url, model = entry[:3]
         if not env.get(key):
+            continue
+        if len(entry) > 3 and used(key, model)[1] >= entry[3]:  # A479: bulk jobs leave OpenRouter's 50/day to code/reasoning
+            print(f"  model {model} skipped: kept for higher-value jobs (soft cap {entry[3]})", file=sys.stderr)
             continue
         if at_cap(key, model):  # free daily cap reached: don't waste a request (and a 30 s wait) on a sure 429
             print(f"  model {model} skipped: free daily cap reached", file=sys.stderr)
@@ -249,6 +333,9 @@ def read_context(paths, root=ROOT, limit=MAX_CONTEXT):
 def playbook(name, root=ROOT):
     if not name:
         return ""
+    sop = os.path.join(root, "00-hq/agents/sops", name + ".md")  # A479: Kalpa's own role SOPs (MetaGPT-style: inputs, steps, output)
+    if os.path.isfile(sop):
+        return open(sop, encoding="utf-8").read()[:2500]
     base = os.path.join(root, "00-hq/vendor/agency-agents")
     for dirpath, _, files in os.walk(base):
         for f in files:
@@ -270,11 +357,29 @@ def count_items(text):
     return len({int(n) for n in nums})
 
 
+SCORE_KEYS = ("accuracy", "usefulness", "complete", "rules")
+MIN_SCORE = 3
+
+
+def parse_verdict(text):
+    """Vigil answers 'SCORES accuracy=4 usefulness=3 complete=5 rules=5' then 'PASS' or 'FIX: ...' (G-Eval style rubric,
+    Liu et al. 2023). Returns (verdict starting at PASS/FIX, {score: n}). Old one-word answers still work (no scores)."""
+    text = text or ""
+    scores = {k: int(v) for k, v in re.findall(r"\b(" + "|".join(SCORE_KEYS) + r")\s*[=:]\s*([1-5])\b", text, re.I)}
+    scores = {k.lower(): v for k, v in scores.items()}
+    m = re.search(r"^\s*\**\s*(PASS\b|FIX\b)", text, re.I | re.M)
+    verdict = text[m.start(1):].strip() if m else text.strip()
+    low = [k for k in SCORE_KEYS if k in scores and scores[k] < MIN_SCORE]
+    if low and re.match(r"PASS\b", verdict, re.I):  # a PASS with a weak score is not a pass
+        verdict = "FIX:\n" + "\n".join(f"- raise {k} (scored {scores[k]} of 5)" for k in low)
+    return verdict, scores
+
+
 def vigil_ok(verdict):
-    return bool(re.match(r"\s*PASS\b", verdict or "", re.I))
+    return bool(re.match(r"\s*PASS\b", parse_verdict(verdict)[0], re.I))
 
 
-def work(task, env, post=http_post, root=ROOT):
+def work(task, env, post=http_post, root=ROOT, models=None):
     sys_msg = (f"You are {task.get('owner', 'a Kalpa Labs agent')}, an agent of Kalpa Labs (Hyderabad, one founder, Akhil). "
                f"Write the finished deliverable, ready to use, not a plan to make it.\n{RULES}\n{style_rules(root)}\n"
                + (f"\nYOUR PLAYBOOK:\n{playbook(task.get('playbook'), root)}" if task.get("playbook") else ""))
@@ -296,20 +401,34 @@ def work(task, env, post=http_post, root=ROOT):
         user += f"\n\nREPO FILES (the truth about what is built):\n{ctx}"
     if web:
         user += f"\n\n{web}"
-    draft, model = call(MODELS, [{"role": "system", "content": sys_msg}, {"role": "user", "content": user}], env, post)
+    kind = task_kind(task)
+    draft, model = call(models or ROUTES[kind], [{"role": "system", "content": sys_msg}, {"role": "user", "content": user}], env, post)
     if not draft:
         return None
     need = int(task.get("min_items") or 0)
     if need:  # e.g. a 20-row audit: a short draft goes back as a fix without spending a Vigil call
         got = count_items(draft)
         if got < need:
-            return {"draft": draft, "model": model, "verdict": f"FIX: incomplete, {got} of {need} required items. Write all {need}, numbered 1 to {need}.", "vmodel": "runner"}
+            return {"draft": draft, "model": model, "kind": kind, "verdict": f"FIX: incomplete, {got} of {need} required items. Write all {need}, numbered 1 to {need}.", "vmodel": "runner"}
+    lint = facts_check.check(draft, f"{ctx}\n{web}\n{task['title']}\n{task.get('details', '')}", root, kind=kind)
+    if lint and lint != task.get("lint_last"):  # A479: claims checked in code first; the same flags twice go to Vigil to judge
+        return {"draft": draft, "model": model, "kind": kind, "lint": lint, "verdict": facts_check.as_fix(lint), "vmodel": "facts_check"}
     check = (f"You are Vigil, Kalpa Labs' fact and rules checker. {RULES}\nCheck the DRAFT for: invented facts not marked "
              "UNVERIFIED (facts that appear in the REPO FILES are verified), broken rules, personal data, unfinished parts, wrong language. Minor style issues are NOT a reason to fail. "
-             "Answer 'PASS' or 'FIX:' followed by at most 5 short bullet fixes.")
-    verdict, vmodel = call(VIGIL_MODELS, [{"role": "system", "content": check},
+             "First line: SCORES accuracy=<1-5> usefulness=<1-5> complete=<1-5> rules=<1-5> (accuracy = every fact is in the REPO "
+             "FILES or marked UNVERIFIED; usefulness = Akhil could use it today with no rewrite; complete = every part the task asks for; "
+             "rules = KALPA RULES kept). Second line: 'PASS' (only if every score is 3 or more) or 'FIX:' followed by at most 5 short bullet fixes."
+             + (f"\nA code check flagged these lines; judge whether each is a real problem: {'; '.join(lint)}" if lint else ""))
+    verdict, vmodel = call(judges_for(model), [{"role": "system", "content": check},
                                           {"role": "user", "content": f"TASK: {task['title']}\n\nREPO FILES (facts found here are VERIFIED, do not flag them):\n{ctx[:max(5000, context_limit(task))]}\n\n{web[:2000]}\n\nDRAFT:\n{draft[:9000]}"}], env, post)
-    return {"draft": draft, "model": model, "verdict": verdict, "vmodel": vmodel}
+    return {"draft": draft, "model": model, "kind": kind, "lint": lint, "verdict": verdict, "vmodel": vmodel}
+
+
+def same_fix(old, new):
+    """The first fix bullet, normalised. Same bullet twice = the brief or the repo facts are missing, not the writing (MAST,
+    Cemri et al. 2025: a third retry on an unchanged gap wastes calls)."""
+    first = lambda t: re.sub(r"[^a-z0-9 ]", "", (re.findall(r"^\s*[-*]\s*(.+)$", t or "", re.M) or [""])[0].lower()).strip()
+    return bool(old) and bool(first(old)) and first(old) == first(new)
 
 
 def apply(task, result, root=ROOT):
@@ -321,19 +440,30 @@ def apply(task, result, root=ROOT):
         task["last_error"] = "vigil unavailable"
         return task["status"]
     task.pop("last_error", None)
-    if vigil_ok(result["verdict"]):
+    verdict, scores = parse_verdict(result["verdict"])
+    task.update(kind=result.get("kind", task.get("kind", "")), model=result["model"], vmodel=result.get("vmodel") or "")
+    if scores:
+        task["scores"] = scores
+    if result.get("lint"):
+        task["lint_last"] = result["lint"]
+    else:
+        task.pop("lint_last", None)
+    if re.match(r"PASS\b", verdict, re.I):
         os.makedirs(os.path.join(root, "00-hq/knowledge"), exist_ok=True)
         path = f"00-hq/knowledge/{task['id']}.md"
         with open(os.path.join(root, path), "w", encoding="utf-8") as f:
             f.write(f"# {task['id']} · {task['title']}\n\n_Agent: {task.get('owner', '?')} · model {result['model']} · "
-                    f"Vigil: PASS ({result['vmodel'] or 'n/a'}) · {task['updated']} · status: needs Akhil/Claude review_\n\n{result['draft']}\n")
+                    f"Vigil: PASS ({result['vmodel'] or 'n/a'}{', ' + ' '.join(f'{k} {v}/5' for k, v in scores.items()) if scores else ''}) · {task['updated']} · status: needs Akhil/Claude review_\n\n{result['draft']}\n")
         task.update(status="review", output=path)
         task.pop("vigil_notes", None)
         return "review"
     task["tries"] = task.get("tries", 0) + 1
-    task["vigil_notes"] = result["verdict"][:1500]
-    memory.store(task.get("world", "hq"), task["id"], memory.lesson_from_verdict(result["verdict"]), root)
-    task["status"] = "rejected" if task["tries"] >= 3 else "todo"
+    repeat = same_fix(task.get("vigil_notes"), verdict) and result.get("vmodel") != "facts_check"
+    task["vigil_notes"] = verdict[:1500]
+    memory.store(task.get("world", "hq"), task["id"], memory.lesson_from_verdict(verdict), root)
+    task["status"] = "rejected" if task["tries"] >= 3 or repeat else "todo"
+    if repeat:
+        task["last_error"] = "same fix asked twice: the brief or the repo facts are missing"
     return task["status"]
 
 

@@ -8,6 +8,7 @@ on:
 permissions:
   contents: read
   actions: read
+concurrency: { group: daily-brief, cancel-in-progress: false }   # A474: a late cron and a manual run never overlap
 jobs:
   brief:
     runs-on: ubuntu-latest

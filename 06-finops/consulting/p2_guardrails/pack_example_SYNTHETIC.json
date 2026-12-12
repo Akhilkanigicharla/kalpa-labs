@@ -1,0 +1,57 @@
+{
+  "_comment": "SYNTHETIC example answers made up by Kalpa Labs for testing and demos. Not a real client.",
+  "company": {
+    "legal_name": "Demo Chai Tech Private Limited",
+    "brand_name": "DemoChai",
+    "address": "Plot 0, Example Road, Hyderabad, Telangana 500000",
+    "website": "https://demochai.example",
+    "languages": ["English", "Telugu", "Hindi"],
+    "grievance_name": "Priya Demo (Privacy contact)",
+    "grievance_email": "privacy@demochai.example",
+    "grievance_phone": "+91 00000 00000",
+    "eu_users": false
+  },
+  "policy": {
+    "version": "1.0",
+    "owner_name": "Ravi Demo",
+    "owner_role": "CTO",
+    "approver_name": "Anita Demo, CEO",
+    "effective_date": "2027-01-15",
+    "review_date": "2028-01-15",
+    "purpose": "answer customer questions faster and summarise support tickets",
+    "banned_uses": ["hiring or firing decisions without a person deciding", "emotion recognition", "profiling children", "realistic fake images or voices of real people"],
+    "incident_channel": "the #ai-incidents Slack channel",
+    "log_retention_days": 365,
+    "consequences": "a warning, loss of tool access or action under the HR policy"
+  },
+  "notice": {
+    "date": "2027-01-15",
+    "data_items": [
+      {"item": "Name", "optional": false, "purposes": ["create your account", "address you in chat"]},
+      {"item": "Phone number", "optional": false, "purposes": ["send order updates on WhatsApp"]},
+      {"item": "Chat messages", "optional": false, "purposes": ["answer your question", "improve answers after removing your name and number"]},
+      {"item": "Birthday", "optional": true, "purposes": ["send a birthday offer"]}
+    ],
+    "services": ["ordering tea online", "order tracking", "customer support chat"],
+    "ai_features": [{"feature": "Support chat replies", "provider": "OpenAI (gpt-4o-mini)"}],
+    "human_review": true,
+    "processors": [
+      {"name": "OpenAI", "role": "AI chat replies", "region": "United States"},
+      {"name": "Supabase", "role": "database hosting", "region": "India (Mumbai)"}
+    ],
+    "storage_region": "India, with AI replies processed in the United States",
+    "retention": "while your account is active and for 1 year after your last order",
+    "withdraw_how": "the 'Withdraw consent' button in Settings, or reply STOP on WhatsApp",
+    "rights_how": "https://demochai.example/privacy/requests or privacy@demochai.example",
+    "response_days": 30,
+    "children": false
+  },
+  "systems": [
+    {"name": "Support chatbot", "purpose": "Answer customer FAQs on website and WhatsApp", "owner": "Support lead",
+     "status": "live", "users_affected": "customers", "model_provider": "openai", "model": "gpt-4o-mini",
+     "hosting_region": "US", "data_types": "chat text; name; phone", "personal_data": "yes", "children_data": "no",
+     "eu_users": "no", "human_review": "escalates to a person", "customer_facing": "yes", "discloses_ai": "yes",
+     "logs_kept_days": "365", "provider_terms_signed": "yes", "risk_level": "medium", "last_tested": "2027-01-10",
+     "notes": "SYNTHETIC"}
+  ]
+}

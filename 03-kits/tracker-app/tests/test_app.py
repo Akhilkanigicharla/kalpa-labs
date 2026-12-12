@@ -163,6 +163,19 @@ def test_labels_complete():
     assert used <= set(L["en"]), used - set(L["en"])
 
 
+
+def test_window_end_rows_are_not_exam_days():
+    """Review 11 Dec 2026: 'Tier-I exam window ends' (SSC CHSL) and 'Exam window closes' (TG TET) are the end of a window, not an exam day to count to."""
+    src = "https://example.gov.in/notice.pdf"
+    for ev in ("Tier-I exam window ends", "Exam window closes", "Admit card", "Last date to apply and pay fee"):
+        assert build.date_row("2027-01-15", ev, src)["exam"] is False, ev
+    for ev in ("Exam window opens (CBT, 3 to 15 Jan)", "Exam day 1 of 2", "Exam weekend 1 of 3", "Tier-I exam"):
+        assert build.date_row("2027-01-03", ev, src)["exam"] is True, ev
+    kits = {k["id"]: k for k in build.exams()}
+    assert not [x for x in kits["ssc-chsl"]["dates"] if x["exam"]]
+    assert [x["date"] for x in kits["tg-tet"]["dates"] if x["exam"]] == ["2027-01-03"]
+    assert [(x["date"], x.get("end")) for x in kits["gate-2027-cs"]["dates"] if x["exam"]] == [("2027-02-06", "2027-02-21")]
+
 # ---------------------------------------------------------------- flows
 def test_first_run_today_tick_undo_streak_and_reload(site, browser):
     _, url = site

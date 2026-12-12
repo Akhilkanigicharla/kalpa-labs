@@ -16,6 +16,9 @@
 <link rel="apple-touch-icon" href="icon.svg">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="app.css">
+<!-- perf: the plan files start downloading with the page, not after the scripts (Lighthouse LCP 3.7 s on a phone) -->
+<link rel="preload" href="kit.json" as="fetch" crossorigin>
+<link rel="preload" href="labels.json" as="fetch" crossorigin>
 </head>
 <body>
 <header class="top">

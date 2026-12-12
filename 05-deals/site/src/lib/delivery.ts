@@ -2,18 +2,21 @@
 // Cloudflare Pages Functions in /functions/api/. Rules from Razorpay's webhook docs (checked 16 Oct 2026):
 //   · X-Razorpay-Signature = HMAC-SHA256(raw body, webhook secret): verify the RAW body, never a re-serialised one
 //   · the same event can arrive more than once → x-razorpay-event-id makes it idempotent
-//   · events can arrive out of order → only payment.captured (or order.paid) delivers
+//   · events can arrive out of order → only payment.captured (or order.paid) delivers; a refund closes the order for good
 // Secrets live only in the host's environment: RAZORPAY_WEBHOOK_SECRET, KIT_COPY_URLS (JSON {"kit:tier": "…/copy"}).
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
-import { KITS } from "./kits";
+import { KITS, type Tier } from "./kits";
 
 export interface Store { get(k: string): Promise<string | null>; put(k: string, v: string): Promise<void> }
 export interface Env { RAZORPAY_WEBHOOK_SECRET?: string; KIT_COPY_URLS?: string; store: Store }
 export const memoryStore = (): Store => { const m = new Map<string, string>(); return { get: async (k) => m.get(k) ?? null, put: async (k, v) => { m.set(k, v); } }; };
 
-// slug → { name, prices by tier (₹) } straight from the landing-page data, so a price can't differ between page and delivery
-export const PRODUCTS: Record<string, { name: string; prices: Record<string, number> }> = Object.fromEntries(
-  KITS.map((k) => [k.slug, { name: k.name, prices: Object.fromEntries(k.tiers.filter((t) => t.price > 0).map((t) => [t.id, t.price])) }]));
+// slug → { name, priced tiers } straight from the landing-page data, so a price can't differ between page and delivery
+export const PRODUCTS: Record<string, { name: string; tiers: Record<string, Tier> }> = Object.fromEntries(
+  KITS.map((k) => [k.slug, { name: k.name, tiers: Object.fromEntries(k.tiers.filter((t) => t.price > 0).map((t) => [t.id, t])) }]));
+/** Amounts (₹) a tier may be paid at: its price, plus the early-bird price while that offer is on (KitCard shows it then). */
+export const validAmounts = (t: Tier) => [t.price, ...(t.earlyBird?.active ? [t.earlyBird.price] : [])];
+const copyUrlOf = (env: Env, kit: string, tier: string): string | null => JSON.parse(env.KIT_COPY_URLS || "{}")[`${kit}:${tier}`] || null;
 
 const hex = (b: ArrayBuffer) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
 async function hmac(secret: string, body: string) {
@@ -47,18 +50,29 @@ export async function handleWebhook(raw: string, signature: string, eventId: str
   if (secret.length < 8 || !signature || !sameString(await hmac(secret, raw), signature.trim().toLowerCase())) return { status: 401, result: "bad signature" };
   if (eventId && (await env.store.get(`evt:${eventId}`))) return { status: 200, result: "duplicate" };
   let ev: any; try { ev = JSON.parse(raw); } catch { return { status: 400, result: "bad json" }; }
+  if (["payment.refunded", "refund.processed"].includes(ev.event)) { // before the duplicate check: a refund must close a delivered order
+    const id = ev.payload?.refund?.entity?.payment_id || ev.payload?.payment?.entity?.id || "";
+    if (!/^pay_[A-Za-z0-9]{6,40}$/.test(id)) return { status: 400, result: "no payment id" };
+    const old = await env.store.get(`pay:${id}`); // none yet (refund came first): the stored record makes a later captured event a duplicate
+    await env.store.put(`pay:${id}`, JSON.stringify({ ...(old ? JSON.parse(old) : { paymentId: id, kit: null, tier: null }), status: "refunded", refundedAt: new Date().toISOString() }));
+    if (eventId) await env.store.put(`evt:${eventId}`, "1");
+    return { status: 200, result: "refunded" };
+  }
   if (!["payment.captured", "order.paid"].includes(ev.event)) { if (eventId) await env.store.put(`evt:${eventId}`, "1"); return { status: 200, result: "ignored" }; }
   const p = ev.payload?.payment?.entity || {};
   if (!/^pay_[A-Za-z0-9]{6,40}$/.test(p.id || "")) return { status: 400, result: "no payment id" };
   if (await env.store.get(`pay:${p.id}`)) { if (eventId) await env.store.put(`evt:${eventId}`, "1"); return { status: 200, result: "duplicate" }; }
   const prod = resolveProduct(p);
-  const price = prod ? PRODUCTS[prod.kit].prices[prod.tier] : undefined;
-  const priced = !!prod && price !== undefined && p.currency === "INR" && p.amount === price * 100;
+  const tier = prod ? PRODUCTS[prod.kit].tiers[prod.tier] : undefined;
+  const priced = !!tier && p.currency === "INR" && validAmounts(tier).some((a) => p.amount === a * 100);
   const consent = hasAgeConsent(p);
   const ok = priced && consent;
-  const order = { paymentId: p.id, kit: prod?.kit ?? null, tier: prod?.tier ?? null, amount: p.amount, email: p.email || "", status: ok ? "paid" : "review",
+  const order = { paymentId: p.id, kit: prod?.kit ?? null, tier: prod?.tier ?? null, name: prod ? PRODUCTS[prod.kit].name : null, amount: p.amount, email: p.email || "", status: ok ? "paid" : "review",
     reason: ok ? "" : !prod ? "unknown product" : !priced ? "amount does not match the price" : "no 18+ or parent/guardian consent", at: new Date().toISOString() };
   await env.store.put(`pay:${p.id}`, JSON.stringify(order));
+  // Nothing emails the owner yet: orders a human must handle are listed under review:<payId> in the KV store.
+  const todo = !ok ? order.reason : !copyUrlOf(env, prod!.kit, prod!.tier) ? `no copy link set for ${prod!.kit}:${prod!.tier}: email the buyer the sheet link` : "";
+  if (todo) await env.store.put(`review:${p.id}`, JSON.stringify({ paymentId: p.id, email: order.email, reason: todo, at: order.at }));
   if (eventId) await env.store.put(`evt:${eventId}`, "1");
   return { status: 200, result: ok ? "delivered" : "review" };
 }
@@ -69,9 +83,9 @@ export async function deliveryStatus(paymentId: string, env: Env) {
   const raw = await env.store.get(`pay:${paymentId}`);
   if (!raw) return { state: "pending" as const };                     // webhook not here yet: the page retries
   const o = JSON.parse(raw);
+  if (o.status === "refunded") return { state: "refunded" as const };
   if (o.status !== "paid") return { state: "review" as const };       // a human checks it (email on the page)
-  const urls = JSON.parse(env.KIT_COPY_URLS || "{}");
-  return { state: "paid" as const, kit: o.kit, tier: o.tier, copyUrl: urls[`${o.kit}:${o.tier}`] || null, name: PRODUCTS[o.kit].name };
+  return { state: "paid" as const, kit: o.kit, tier: o.tier, copyUrl: copyUrlOf(env, o.kit, o.tier), name: PRODUCTS[o.kit]?.name ?? o.name };
 }
 
 const GUIDE: Record<string, string[]> = {
@@ -90,12 +104,13 @@ const GUIDE: Record<string, string[]> = {
 };
 
 /** A short guide PDF stamped with the buyer's email and payment ID on every page (discourages forwarding). */
-export async function stampedGuide(o: { kit: string; tier: string; email: string; paymentId: string }) {
+export async function stampedGuide(o: { kit: string; tier: string; email: string; paymentId: string; name?: string }) {
+  const name = PRODUCTS[o.kit]?.name ?? o.name ?? o.kit;
   const doc = await PDFDocument.create(); const font = await doc.embedFont(StandardFonts.Helvetica); const bold = await doc.embedFont(StandardFonts.HelveticaBold);
-  doc.setTitle(`${PRODUCTS[o.kit].name}: guide`); doc.setAuthor("Kalpa Labs"); doc.setSubject(`Licensed to ${o.email} (${o.paymentId})`);
+  doc.setTitle(`${name}: guide`); doc.setAuthor("Kalpa Labs"); doc.setSubject(`Licensed to ${o.email} (${o.paymentId})`);
   const ink = rgb(0.098, 0.11, 0.2), hero = rgb(0.11, 0.14, 0.39), muted = rgb(0.36, 0.38, 0.47);
   const latin = (s: string) => s.replace(/[–—]/g, "-").replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/₹/g, "Rs ").replace(/[^\x20-\x7E]/g, "");
-  const pages = [[`${PRODUCTS[o.kit].name} (${o.tier === "pro" ? "Kit Pro" : "Kit"})`, "Thank you for buying from Kalpa Labs.", "", "How to start"],
+  const pages = [[`${name} (${o.tier === "pro" ? "Kit Pro" : "Kit"})`, "Thank you for buying from Kalpa Labs.", "", "How to start"],
                  ["Help", `Write to aakhiil51458@gmail.com with your payment ID (${o.paymentId}).`, "Refunds within 7 days if the kit isn't as described.", "",
                   "Personal licence: please don't share the copy link or this guide. Institutes can buy a 50-student licence."]];
   pages[0].push(...(GUIDE[o.kit] || []));

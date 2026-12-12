@@ -30,6 +30,16 @@ class History(unittest.TestCase):
         self.assertIn("పర్వాలేదు", self.line(1450))
         self.assertIn("ఆగండి", self.line(1700))
 
+    def test_lowest_says_how_long_we_watched_not_90_days(self):
+        short = [{"date": "2026-10-22", "price": 1500}, {"date": "2026-10-23", "price": 1400},
+                 {"date": "2026-10-24", "price": 1450}]
+        self.assertIn("గత 3 రోజులుగా", self.line(1299, short))
+        self.assertNotIn("90", self.line(1299, short))
+        self.assertIn("గత 35 రోజులుగా", self.line(1299))
+        flat = [{"date": f"2026-10-2{i}", "price": 1299} for i in (2, 3, 4)]
+        self.assertIn("ధర మారలేదు", self.line(1299, flat))
+        self.assertNotIn("మంచి డీల్", self.line(1299, flat))
+
     def test_needs_three_recent_points_and_lawful_source(self):
         old = HIST[:2] + [{"date": "2026-01-01", "price": 900}, {"date": "2026-10-25", "price": 1}]
         for bad in [lambda: self.line(1299, old), lambda: self.line(1299, src="scraped"),

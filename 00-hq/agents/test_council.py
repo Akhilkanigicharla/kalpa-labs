@@ -81,5 +81,34 @@ class Council(unittest.TestCase):
         self.assertTrue(len(txt) > 10)
 
 
+class Requests(unittest.TestCase):
+    def _run(self, post):
+        import tempfile
+        from unittest import mock
+        d = tempfile.mkdtemp()
+        os.makedirs(os.path.join(d, "requests"))
+        open(os.path.join(d, "requests", "q1.txt"), "w").write("Sell kits at Rs 49?")
+        orig = council.run
+        with mock.patch.object(council, "OUT", d), \
+                mock.patch.object(council, "run", lambda dec, env, context="": orig(dec, ENV, post, context=context)), \
+                mock.patch.object(council.runner, "load_usage") as load, mock.patch.object(council.runner, "save_usage") as save:
+            council.main(["--requests"])
+        return d, load, save
+
+    def test_request_kept_when_no_model_answered(self):
+        def down(url, hdr, pay):
+            raise OSError("all free models down")
+        d, _, _ = self._run(down)
+        self.assertTrue(os.path.exists(os.path.join(d, "requests", "q1.txt")))  # retried next run
+        self.assertFalse(os.path.exists(os.path.join(d, "requests", "done", "q1.txt")))
+
+    def test_answered_request_moves_to_done_and_usage_is_counted(self):
+        d, load, save = self._run(fake(["yes"]))
+        self.assertTrue(os.path.exists(os.path.join(d, "requests", "done", "q1.txt")))
+        self.assertFalse(os.path.exists(os.path.join(d, "requests", "q1.txt")))
+        load.assert_called_with("council")
+        save.assert_called_with("council")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,9 +1,9 @@
 import "fake-indexeddb/auto";
 import { beforeEach, describe, expect, it } from "vitest";
 import { captureAll, chromeMajor, restore, type Br } from "../lib/capture";
-import { detectAndParse, parseOneTab, parseSessionBuddy } from "../lib/importers";
+import { detectAndParse, newImports, parseOneTab, parseSessionBuddy, sessionsOf } from "../lib/importers";
 import { countTabs, restorable, type Session } from "../lib/model";
-import { _clearForTests, deleteForever, listSessions, listTrash, pruneAuto, purgeTrash, putSession, trashSession, undeleteSession } from "../lib/store";
+import { _clearForTests, applyEdit, deleteForever, dropAutos, listSessions, listTrash, pruneAuto, purgeTrash, putSession, restoreAll, trashSession, undeleteSession } from "../lib/store";
 // @ts-expect-error plain .mjs helper
 import { onetabText, sessionBuddyV3, sessionBuddyV4 } from "./fixtures/make-fixtures.mjs";
 
@@ -66,6 +66,25 @@ describe("store + auto-snapshot limits (E7)", () => {
     const day = 864e5, now = 200 * day;
     await putSession(mk("auto", now - 91 * day)); await putSession(mk("auto", now - 10 * day));
     expect(await pruneAuto("pro", now)).toBe(1);
+  });
+  it("a snapshot starred or edited after the prune list was read is kept", async () => {
+    for (let i = 1; i <= 3; i++) await putSession(mk("auto", i));
+    await putSession({ ...mk("auto", 1), kind: "manual", starred: true });   // starred in between: became the person's own
+    await putSession({ ...mk("auto", 2), starred: true });
+    expect(await dropAutos(["auto-1", "auto-2", "auto-3", "gone"])).toBe(1);
+    expect((await listSessions()).map((s) => s.id).sort()).toEqual(["auto-1", "auto-2"]);
+  });
+  it("restoring the same backup twice after an edit adds one copy, not two", async () => {
+    const b = mk("manual", 1);
+    await putSession({ ...b, name: "edited", updatedAt: 5 });
+    expect(await restoreAll([b])).toBe(1);
+    expect(await restoreAll([b])).toBe(0);
+    expect(await listSessions()).toHaveLength(2);
+  });
+  it("the same OneTab text imported twice (double click) is stored once", async () => {
+    const text = onetabText(5, 1);
+    for (let i = 0; i < 2; i++) await applyEdit(newImports(sessionsOf(detectAndParse(text)), await listSessions()));
+    expect(await listSessions()).toHaveLength(1);
   });
 });
 

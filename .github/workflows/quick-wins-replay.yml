@@ -1,0 +1,50 @@
+# A490/A491: replay of the quick-wins study (research/quick_wins.py) and the every-entry brain check (research/brain_all.py) on public OANDA gold 1-minute prices, 2009 to today.
+# Read-only research: no secrets, no server, no orders, no push. Results are an artifact kept 7 days.
+name: Gold quick-wins replay
+on:
+  workflow_dispatch:
+  push:
+    branches: [gold-quickwins]
+    paths: ["07-trading/research/quick_wins.py", "07-trading/research/brain_all.py", ".github/workflows/quick-wins-replay.yml"]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: 07-trading
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - name: Download OANDA XAU_USD 1-minute months 2009-01 to 2026-12
+        run: |
+          python - <<'PY'
+          import calendar, io, urllib.request, pandas as pd
+          base = "https://huggingface.co/datasets/bunqi/OANDA_XAUUSD_Gold/resolve/main/1/"
+          parts = []
+          for y in range(2009, 2027):
+              for mth in range(1, 13):
+                  last = calendar.monthrange(y, mth)[1]
+                  f = f"OANDA_XAUUSD_Gold_1_{y}-{mth:02d}-01_to_{y}-{mth:02d}-{last:02d}.parquet"
+                  try:
+                      d = pd.read_parquet(io.BytesIO(urllib.request.urlopen(base + f, timeout=60).read()))
+                      parts.append(d)
+                  except Exception as x:
+                      print("missing", f, x)
+          d = pd.concat(parts)
+          t = pd.to_datetime(d["time"], unit="s", utc=True)
+          out = pd.DataFrame(dict(time_utc=t, open=d.open.astype(float), high=d.high.astype(float), low=d.low.astype(float), close=d.close.astype(float)))
+          out = out.drop_duplicates("time_utc").sort_values("time_utc")
+          out.to_parquet("/tmp/oanda_m1.parquet", index=False); print(len(out), out.time_utc.min(), out.time_utc.max())
+          PY
+      - run: python3 research/brain_all.py /tmp/oanda_m1.parquet /tmp/qw
+      # quick_wins.py ran on 12 Dec (A490); run it by hand with: python3 research/quick_wins.py /tmp/oanda_m1.parquet /tmp/qw
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quick-wins
+          path: /tmp/qw
+          retention-days: 7

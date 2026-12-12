@@ -2,7 +2,7 @@
    only when the user ticks "Remember on this phone". */
 (function () {
   'use strict';
-  const J = window.Jyotish, D = window.JyotishData, N = window.JyotishNames, I = window.JyotishI18n;
+  const J = window.Jyotish, D = window.JyotishData, N = window.JyotishNames, I = window.JyotishI18n, K = window.JyotishKit;
   const $ = (id) => document.getElementById(id);
   const KEY = { birth: 'kj.birth', lang: 'kj.lang', theme: 'kj.theme' };
   const store = {
@@ -38,6 +38,7 @@
     fillCities($('b-city'), true);
     fillCities($('d-city'), false);
     fillNameControls();
+    if (!$('view-kit').hidden) renderKit();
   }
 
   function fillCities(sel, withOther) {
@@ -87,7 +88,8 @@
     const syl = h('div', { class: 'syl card' },
       h('p', { class: 'muted' }, t('akshara')),
       h('p', { class: 'syl-big' }, h('span', { lang: 'te' }, n.akshara.te), h('span', { lang: 'hi' }, n.akshara.dev), h('span', { lang: 'en' }, n.akshara.ro)),
-      h('button', { type: 'button', class: 'btn gold', id: 'go-names' }, t('seeNames')));
+      h('button', { type: 'button', class: 'btn gold', id: 'go-names' }, t('seeNames')),
+      h('button', { type: 'button', class: 'btn ghost', id: 'go-kit' }, t('kitBtn')));
     const list = h('dl', { class: 'card kvs' },
       kv(t('rasi'), L(c.rasi.name)),
       kv(t('nakshatra'), L(n.name), ', ', t('pada', { p: n.pada })),
@@ -99,6 +101,7 @@
     if (c.vara.beforeSunrise) notes.push(h('p', { class: 'muted' }, t('beforeSunrise')));
     if (c.sunrise.estimated) notes.push(h('p', { class: 'muted' }, t('estimated')));
     out.replaceChildren(syl, list, ...notes);
+    $('go-kit').addEventListener('click', () => { renderKit(); show('kit'); });
     $('go-names').addEventListener('click', () => {
       $('n-syl').value = n.index + ':' + (n.pada - 1);
       renderNames();
@@ -150,6 +153,47 @@
     if (!/[a-z]/i.test(name)) { $('n-check-out').textContent = ''; return; }
     const c = J.chaldean(name);
     $('n-check-out').textContent = t('total', { t: c.total, s: c.single });
+  }
+
+  /* ---------- naming kit (₹199, sold on the Kalpa site's pay page; the unlock is kept in this browser) ---------- */
+  function kitPaid() {
+    try {
+      const u = JSON.parse(store.get('kalpa-unlock:naming-kit') || 'null');
+      return !!(u && u.item === 'naming-kit' && /^pay_[A-Za-z0-9]{6,40}$/.test(String(u.pid)) && /^[a-f0-9]{32}$/.test(String(u.sig)));
+    } catch { return false; }
+  }
+  function kitDate(iso) {
+    return new Intl.DateTimeFormat(lang + '-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso + 'T00:00Z'));
+  }
+  function renderKit() {
+    const out = $('kit-out');
+    if (!lastChart) { out.replaceChildren(h('p', { class: 'card muted' }, t('kitNeedStar'))); return; }
+    const k = K.buildKit(J, D, N, lastChart.input);
+    const paid = kitPaid() && k.ready;
+    const head = h('dl', { class: 'card kvs' },
+      kv(t('nakshatra'), L(k.nakshatra.name), ', ', t('pada', { p: k.pada })),
+      kv(t('rasi'), L(k.rasi.name)),
+      kv(t('akshara'), h('span', { lang: 'te' }, k.syllable.te), ' · ', h('span', { lang: 'hi' }, k.syllable.dev), ' · ', h('span', { lang: 'en' }, k.syllable.ro)));
+    const names = (paid ? k.names : k.names.slice(0, 3)).map((r) => {
+      const li = nameCard(r);
+      if (!r.own) li.append(h('p', { class: 'meta' }, t('kitOther')));
+      return li;
+    });
+    const parts = [head, h('h3', null, paid ? t('countNames', { n: k.names.length }) : t('kitPreview')), h('ul', { class: 'name-list' }, names)];
+    if (paid) {
+      parts.push(h('h3', null, t('kitDays')), h('p', { class: 'muted' }, t('kitDaysNote')),
+        h('ol', { class: 'days' }, k.days.map((d) => h('li', { class: 'day card' }, h('p', { class: 'day-h' }, h('strong', null, kitDate(d.date))),
+          h('p', null, L(d.tithi.pakshaName), ' ', L(d.tithi.name), ' · ', L(d.nakshatra.name))))),
+        h('p', { class: 'disclaimer' }, t('disclaimer')));
+      const pr = h('button', { type: 'button', class: 'btn gold noprint', id: 'kit-print' }, t('kitPrint'));
+      pr.addEventListener('click', () => window.print());
+      parts.push(pr);
+    } else if (!k.ready) {
+      parts.push(h('p', { class: 'card muted' }, t('kitThin', { n: k.ownCount, m: K.MIN_NAMES })));
+    } else {
+      parts.push(h('a', { class: 'btn gold', href: '/apps/pay/naming-kit/' }, t('kitPay')));
+    }
+    out.replaceChildren(...parts);
   }
 
   /* ---------- good days ---------- */

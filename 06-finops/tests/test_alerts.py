@@ -92,3 +92,18 @@ def test_cli_exit_code(tmp_path, capsys, monkeypatch):
     p.write_text("\n".join(lines) + "\n")
     assert alerts.main([str(p), "--today", TODAY.isoformat()]) == 1
     assert "spend spike" in capsys.readouterr().out.lower()
+
+
+def test_same_day_rerun_does_not_repost(tmp_path, capsys, monkeypatch):
+    monkeypatch.delenv("LP_SLACK_WEBHOOK", raising=False)
+    sent = []
+    monkeypatch.setattr(alerts, "send", lambda text: sent.append(text) or "dry-run")
+    p = tmp_path / "u.csv"
+    lines = ["day,feature,customer_id_hash,cost_paise"]
+    lines += [f"{(TODAY - timedelta(days=13 - i)).isoformat()},chat,,{10000 if i < 13 else 90000}" for i in range(14)]
+    p.write_text("\n".join(lines) + "\n")
+    argv = [str(p), "--today", TODAY.isoformat(), "--state", str(tmp_path / "state")]
+    assert alerts.main(argv) == 1 and alerts.main(argv) == 1
+    assert len(sent) == 1                                    # second run: same alerts, not posted again
+    assert alerts.main(argv + ["--budget", "100"]) == 1      # new alert (over budget): posted
+    assert len(sent) == 2

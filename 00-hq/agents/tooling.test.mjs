@@ -1,6 +1,6 @@
 // A77: agent tooling policy guard. Run: node 00-hq/agents/tooling.test.mjs (no deps).
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -70,6 +70,20 @@ test('architecture.md has a mermaid diagram covering HQ, 7 worlds, n8n and Actio
   assert.ok(block, 'mermaid block');
   for (const t of ['HQ', 'BotBhai', 'JobCard', 'Kits', 'Tab Lifeboat', 'Deals', 'Ledger Peaks', 'Trading Lab',
     'Task Runner', 'GitHub Actions']) assert.ok(block[1].includes(t), `diagram missing ${t}`);
+});
+
+test('every workflow push-retry loop fails the step when all pushes fail', () => {
+  const dir = '.github/workflows';
+  let loops = 0;
+  for (const f of readdirSync(join(root, dir)).filter((n) => /\.ya?ml$/.test(n))) {
+    for (const m of read(`${dir}/${f}`).matchAll(/for [^\n]*?; do([\s\S]*?)\bdone([^\n]*)/g)) {
+      if (!m[1].includes('git push')) continue;
+      loops++;
+      assert.ok(!m[1].includes('&& break'), `${f}: push loop must not "break" (a lost push would show green)`);
+      assert.match(m[2], /^\s*;\s*exit 1\b/, `${f}: push loop must end with "done; exit 1"`);
+    }
+  }
+  assert.ok(loops >= 2, `found only ${loops} push loops`);
 });
 
 console.log(`\n${passed} tooling checks passed`);

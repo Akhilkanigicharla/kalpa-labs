@@ -1,0 +1,49 @@
+name: botbhai schema apply
+# Applies 01-botbhai/botbhai/supabase/schema.sql to the live BotBhai database whenever it changes on main
+# (Akhil, 11 Dec 2026: "make it do it online automatically"). schema.sql is built to be re-run safely;
+# the test job proves that on a throwaway Postgres (applied twice + test.sql) before the live apply runs.
+# Secret Akhil adds once (never in code): BOTBHAI_DB_URL, the Supabase session-pooler string also used by db-backup.yml.
+# Without it the apply step is skipped with a warning, so this workflow is safe before the BotBhai project exists.
+on:
+  push:
+    branches: [main]
+    paths: ['01-botbhai/botbhai/supabase/schema.sql', '.github/workflows/botbhai-schema.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: botbhai-schema
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    services:
+      pg:
+        image: postgres:16-alpine
+        env: { POSTGRES_PASSWORD: throwaway }
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    env: { PGHOST: localhost, PGUSER: postgres, PGPASSWORD: throwaway }
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash 01-botbhai/botbhai/supabase/test.sh
+
+  apply:
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply schema.sql to the live BotBhai database
+        env:
+          DB_URL: ${{ secrets.BOTBHAI_DB_URL }}
+          PSQL: docker run --rm -i --network host -e PGOPTIONS=-cclient_min_messages=warning postgres:17.12-alpine psql -X -q -v ON_ERROR_STOP=1
+        run: |
+          if [ -z "$DB_URL" ]; then
+            echo "::warning::BotBhai schema not applied: secret BOTBHAI_DB_URL is not set yet (no live BotBhai database)"; exit 0
+          fi
+          $PSQL "$DB_URL" -1 < 01-botbhai/botbhai/supabase/schema.sql
+          $PSQL "$DB_URL" -tA -c "select exists (select 1 from pg_proc where proname = 'book_slot')" | grep -qx t
+          echo "schema.sql applied; book_slot present"

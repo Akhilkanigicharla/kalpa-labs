@@ -2,6 +2,8 @@
    Reads the `company` dataset (00-hq/tools/company_status.py): one row per world. Loaded as files/company.js.
    Money is only what 00-hq/revenue/received.csv lists. Data values are shown with textContent only. */
 (function(){
+ dash.loader('company',{description:'Cloudflare D1 answers [{results:[rows]}] (table company_live, refreshed every 2 hours); this takes the rows.',
+  fn:({answer})=>{const a=typeof answer==='string'?JSON.parse(answer):answer; const f=Array.isArray(a)?a[0]:a; if(!f||!Array.isArray(f.results)) throw new Error('D1 answer had no results'); return f.results;}});
  dash.calc('company_totals',{inputs:['company'],title:'Company totals',
   description:'Money received across all worlds, worlds with something live, agent jobs in the last 7 days, and your open steps.',
   fn:(company)=>[{metric:'revenue',value:company.reduce((s,r)=>s+(Number(r.revenue_inr)||0),0)},

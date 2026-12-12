@@ -19,7 +19,7 @@ Tests: `npm test` (34 unit), `npm run test:e2e` (18 checks in real Chromium), `t
 | **Pro: close duplicate tabs + tabs unused for 7 days, with undo** | Pro | ✅ built 24 Oct; saves "Before cleanup" first | `findDuplicates`, `findStale`, background `cleanup` | unit + e2e "duplicate closed", "'Before cleanup' first" |
 | **Pro: "where did this tab go?" timeline** | Pro | ✅ built 24 Oct | `tabTimeline`, options | unit + e2e "timeline finds /b" |
 | **Honest upgrade nudge after a big import** (once a week, free users, no popups) | Sell | ✅ built 24 Oct | `upgradeNudge` | unit |
-| Pro licence key check (signed, offline) | Sell | ⛔ blocked (A53): needs the payment provider (C54) | — | — |
+| Pro licence key check (signed, offline) | Sell | ✅ built 12 Dec 2026 (ECDSA P-256 key signed by Kalpa Labs; a hand-set flag no longer unlocks Pro). The key box in Options and issuing keys after payment wait for the payment provider (C54) | `lib/licence.ts`, `tools/licence.mjs`, background `licence-set` | unit `licence.test.ts`, e2e "fake licence refused" |
 | Edge build | Ship | ✅ same Chrome MV3 package | `.output/chrome-mv3` | — |
 | Firefox build | Ship | 🟡 builds (`npm run build:firefox` → firefox-mv2, 24 Oct); not run-tested in Firefox yet → A111 | — | build log |
 | Store listing, screenshots, privacy form | Ship | ✅ built (A40); `downloads` justification added 24 Oct | `store/` | `test:store` |

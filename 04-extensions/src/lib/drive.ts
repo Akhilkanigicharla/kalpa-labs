@@ -3,6 +3,8 @@
 // Google docs (12 Nov 2026): files go in parents ["appDataFolder"], are listed with spaces=appDataFolder,
 // and drive.appdata is a "Recommended, Non-sensitive" scope. Only this extension can see that folder.
 
+import { isLocked, lock, unlock, type VaultKey } from "./vault";
+
 export const DRIVE_SCOPE = "https://www.googleapis.com/auth/drive.appdata";
 const API = "https://www.googleapis.com/drive/v3/files";
 const UPLOAD = "https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,size,createdTime,appProperties";
@@ -34,7 +36,7 @@ export const driveError = (kind: DriveErrorKind, status = 0) => new DriveError(k
 
 export interface DriveFile {
   id: string; name: string; size: number; createdTime: string;
-  appProperties: { format?: string; v?: string; sessions?: string; tabs?: string; device?: string; hash?: string };
+  appProperties: { format?: string; v?: string; sessions?: string; tabs?: string; device?: string; hash?: string; enc?: string };
 }
 
 /** One HTTP call with timeout, token refresh on 401 (once) and backoff on 429/5xx (up to 4 tries). */
@@ -163,3 +165,22 @@ export function deviceName(ua = globalThis.navigator?.userAgent ?? ""): string {
 
 /** tab-lifeboat-2026-11-12T22-05-00Z.json.gz */
 export const driveFileName = (now = Date.now()) => `tab-lifeboat-${new Date(now).toISOString().replace(/\.\d+Z$/, "Z").replace(/:/g, "-")}.json.gz`;
+
+// ---- v2.0: optional passphrase lock (lib/vault.ts) and a restore check after every upload.
+// The #1 complaint across seven rival tab managers is saved tabs lost after an update or crash
+// (/mnt/project-files/tab-lifeboat-2/research/competitors-2026-12-12.md), so a backup only counts as good once it has
+// been downloaded again, opened (unlocked, unzipped) and matched byte for byte against what was sent.
+export async function pack(json: string, vault: VaultKey | null): Promise<Uint8Array> {
+  const gz = await gzip(json);
+  return vault ? lock(vault, gz) : gz;
+}
+export async function unpack(bytes: Uint8Array, opts: { vault?: VaultKey | null; passphrase?: string } = {}): Promise<string> {
+  return gunzip(isLocked(bytes) ? await unlock(bytes, opts) : bytes);
+}
+/** Download one backup again and check it opens to exactly the text that was uploaded. */
+export async function verifyBackup(d: DriveDeps, id: string, expectHash: string, vault: VaultKey | null): Promise<boolean> {
+  try { return (await sha256(await unpack(await download(d, id), { vault }))) === expectHash; } catch (e) {
+    if (e instanceof DriveError && e.kind !== "bad") throw e;   // offline / busy: try again later, it isn't a bad backup
+    return false;
+  }
+}

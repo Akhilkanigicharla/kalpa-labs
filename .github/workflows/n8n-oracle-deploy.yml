@@ -1,44 +1,57 @@
-# A445: deploy/update n8n on the free Oracle VM over SSH. Needs (set by Akhil):
-#   variable ORACLE_HOST (public IP), secrets ORACLE_SSH_KEY (private key) and N8N_ENV (env lines copied from Render).
+# A445 v2 (11 Dec 2026, Akhil: "Use the Oracle server"): n8n + the 5-minute on-time timer on the SECOND free Oracle
+# server over SSH. Never the gold-bot server: the host must differ from vars.ORACLE_HOST, and bootstrap.sh stops if it
+# finds MT5/wine. Nothing is opened to the internet (n8n listens on 127.0.0.1; only SSH is open).
+# Needs: secret ORACLE_SSH_KEY (same key as the gold bot), host = input "host" or variable N8N_ORACLE_HOST.
+# Optional: secret GH_DISPATCH_TOKEN (fine-grained, kalpa-labs only, Actions: Read and write) so the timer can start
+# agents/heartbeat/daily-brief on time; CF_GH_TOKEN is accepted too. Without it only the n8n ping runs.
 name: n8n-oracle-deploy
 on:
   workflow_dispatch:
+    inputs:
+      host: { description: "Public IP of the second Oracle server (empty = variable N8N_ORACLE_HOST)", default: "" }
   push:
     branches: [main]
-    paths: ["00-hq/n8n-oracle/**"]
+    paths: ["00-hq/n8n-oracle/**", ".github/workflows/n8n-oracle-deploy.yml"]
 permissions: { contents: read }
 concurrency: { group: n8n-oracle-deploy, cancel-in-progress: false }
 jobs:
   deploy:
-    if: ${{ vars.ORACLE_HOST != '' }}
+    if: ${{ inputs.host != '' || vars.N8N_ORACLE_HOST != '' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
+    env:
+      HOST: ${{ inputs.host || vars.N8N_ORACLE_HOST }}
+      GOLD: ${{ vars.ORACLE_HOST }}
+      U: ${{ vars.ORACLE_USER || 'ubuntu' }}
     steps:
       - uses: actions/checkout@v4
-      - name: SSH key
-        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", HOST: "${{ vars.ORACLE_HOST }}" }
+      - name: Tests
+        run: python3 00-hq/n8n-oracle/test_kalpa_timer.py && bash -n 00-hq/n8n-oracle/bootstrap.sh
+      - name: Never the gold-bot server
         run: |
-          [ -n "$KEY" ] || { echo "ORACLE_SSH_KEY secret missing"; exit 1; }
+          [[ "$HOST" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]] || { echo "::error::host must be an IPv4 address"; exit 1; }
+          [ "$HOST" != "$GOLD" ] || { echo "::error::that is the gold-bot server (ORACLE_HOST); refusing"; exit 1; }
+      - name: SSH key
+        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}" }
+        run: |
+          [ -n "$KEY" ] || { echo "::error::ORACLE_SSH_KEY secret missing"; exit 1; }
           install -m 700 -d ~/.ssh
           printf '%s\n' "$KEY" > ~/.ssh/oracle && chmod 600 ~/.ssh/oracle
-          ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
-      - name: Copy kit + .env and run bootstrap
-        env: { ENVF: "${{ secrets.N8N_ENV }}", HOST: "${{ vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}" }
+          ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null || { echo "::error::$HOST does not answer on SSH"; exit 1; }
+      - name: Copy the kit and install
+        env: { TOK: "${{ secrets.GH_DISPATCH_TOKEN || secrets.CF_GH_TOKEN }}" }
         run: |
-          [ -n "$ENVF" ] || { echo "N8N_ENV secret missing"; exit 1; }
-          printf '%s\n' "$ENVF" | grep -E '^[A-Z0-9_]+=' | grep -vE '^(N8N_HOST|N8N_PROTOCOL|N8N_PORT|WEBHOOK_URL|N8N_WEBHOOK_URL|N8N_EDITOR_BASE_URL|NODE_OPTIONS|N8N_RUNNERS_.*|PORT)=' > 00-hq/n8n-oracle/.env
-          S="ssh -i ~/.ssh/oracle -o BatchMode=yes $U@$HOST"
-          $S 'mkdir -p ~/kalpa-n8n'
-          scp -i ~/.ssh/oracle -o BatchMode=yes 00-hq/n8n-oracle/{docker-compose.yml,Caddyfile,bootstrap.sh,.env} "$U@$HOST:~/kalpa-n8n/"
-          rm -f 00-hq/n8n-oracle/.env
-          $S "sudo bash ~/kalpa-n8n/bootstrap.sh $HOST"
-      - name: Check from outside (HTTPS, like a customer's phone would)
-        env: { HOST: "${{ vars.ORACLE_HOST }}" }
+          set -euo pipefail
+          O=(-i "$HOME/.ssh/oracle" -o BatchMode=yes -o ConnectTimeout=20)
+          ssh "${O[@]}" "$U@$HOST" 'mkdir -p ~/kalpa-n8n'
+          scp "${O[@]}" 00-hq/n8n-oracle/{docker-compose.yml,bootstrap.sh,kalpa_timer.py,kalpa-timer.service,kalpa-timer.timer} "$U@$HOST:~/kalpa-n8n/"
+          if [ -n "$TOK" ]; then  # sent over SSH stdin into a root-only file; never echoed
+            printf '%s' "$TOK" | ssh "${O[@]}" "$U@$HOST" 'sudo install -d -m 700 /etc/kalpa && sudo sh -c "umask 077; cat > /etc/kalpa/gh_token"'
+          fi
+          ssh "${O[@]}" "$U@$HOST" 'sudo bash ~/kalpa-n8n/bootstrap.sh'
+      - name: Status
         run: |
-          URL="https://$(echo "$HOST" | tr . -).sslip.io/healthz"
-          for i in $(seq 1 12); do
-            c=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$URL" || true)
-            echo "try $i: $URL -> $c"; [ "$c" = "200" ] && exit 0; sleep 15
-          done; exit 1
+          ssh -i ~/.ssh/oracle -o BatchMode=yes "$U@$HOST" \
+            'uname -m; free -m | head -2; sudo systemctl list-timers kalpa-timer.timer --no-pager | head -3; sudo journalctl -u kalpa-timer -n 3 --no-pager -o cat; sudo docker ps --format "{{.Names}} {{.Status}}"; sudo ss -tlnp | awk "NR==1 || /:5678|:22 /"'
       - if: always()
         run: rm -f ~/.ssh/oracle

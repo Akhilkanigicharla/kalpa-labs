@@ -45,7 +45,7 @@ def history_line(did: str, price: int, history, source, today: date) -> str:
         raise post.GateError(f"{did}: history_source must be 'own-log' or an https:// page (never scraped data)")
     if not isinstance(history, list):
         raise post.GateError(f"{did}: history must be a list of {{date, price}}")
-    pts = []
+    pts, first = [], None
     for h in history:
         try:
             d = date.fromisoformat(str(h["date"]))
@@ -54,11 +54,15 @@ def history_line(did: str, price: int, history, source, today: date) -> str:
         p = _int(h.get("price"), "history price", did, 1)
         if today - timedelta(days=HISTORY_DAYS) <= d < today:
             pts.append(p)
+            first = d if first is None or d < first else first
     if len(pts) < MIN_POINTS:
         raise post.GateError(f"{did}: history needs {MIN_POINTS}+ prices from the last {HISTORY_DAYS} days")
     low, mid = min(pts), median(pts)
+    span = (today - first).days  # 11 Dec 2026: say how long we actually watched, never "90 days" after 3 days of checks
+    if price == low == max(pts):  # flat price: not a drop, so never call it a good deal
+        return f"గత {span} రోజులుగా ధర మారలేదు ({_rupees(low)}). ప్రత్యేక తగ్గింపు కాదు, అవసరమైతేనే కొనండి."
     if price <= low:
-        return f"గత {HISTORY_DAYS} రోజుల్లో అతి తక్కువ ధర (ఇంతకు ముందు కనిష్ఠం {_rupees(low)}). మంచి డీల్."
+        return f"గత {span} రోజులుగా మేము చూసిన ధరల్లో అతి తక్కువ (ఇంతకు ముందు కనిష్ఠం {_rupees(low)}). మంచి డీల్."
     if price <= mid:
         return f"సాధారణ ధర {_rupees(mid)} కంటే తక్కువ, కానీ కనిష్ఠం {_rupees(low)}. పర్వాలేదు."
     return f"సాధారణ ధర {_rupees(mid)} కంటే ఎక్కువ. తొందర వద్దు, ఆగండి."

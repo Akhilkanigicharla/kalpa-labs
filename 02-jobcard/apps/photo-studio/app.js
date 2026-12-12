@@ -1,5 +1,6 @@
 // Kalpa Photo Studio UI. Everything runs on the device: no uploads, no outside requests (see the CSP in index.html).
 import { computeCrop, outputSize, sheetLayout, validate, replaceBackground, faceToHead, mmToPx, SHEETS } from './core.mjs';
+import { readUnlock, markLayout } from './unlock.mjs';
 
 const $ = id => document.getElementById(id);
 const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -25,13 +26,14 @@ function pickSpec(id) {
     ? `${s.digital.min_px.w} x ${s.digital.min_px.h} px minimum${s.digital.max_px ? `, ${s.digital.max_px.w} x ${s.digital.max_px.h} max` : ''}${s.digital.file_kb ? `, ${s.digital.file_kb.min ?? 0} to ${s.digital.file_kb.max} KB` : ''}, ${s.digital.format}`
     : 'No upload rule stored';
   $('specInfo').innerHTML = `
-    <p>${s.verified ? '' : '<span class="badge unchecked">spec to be checked</span>'}</p>
+    <p>${s.verified ? `<span class="badge checked">Checked ${esc(s.verified_on)}</span>` : '<span class="badge unchecked">spec to be checked</span>'}</p>
     <dl>
       <dt class="k">Size</dt><dd>${esc(s.print_mm.w)} x ${esc(s.print_mm.h)} mm</dd>
       <dt class="k">Head</dt><dd>${esc(head)}</dd>
       ${s.eye_from_bottom_mm ? `<dt class="k">Eyes</dt><dd>${range(s.eye_from_bottom_mm)} mm from bottom</dd>` : ''}
       <dt class="k">Background</dt><dd>${esc(s.background)}</dd>
       <dt class="k">Upload</dt><dd>${esc(dig)}</dd>
+      ${s.self_print === false ? '<dt class="k">Print</dt><dd>Home prints are not accepted: use the upload file, or print the sheet at a photo studio or lab</dd>' : ''}
     </dl>
     ${s.notes ? `<p class="hint">${esc(s.notes)}</p>` : ''}
     <p class="hint">${s.verified ? 'Checked' : 'Not yet checked'} against <a href="${esc(s.verify_url)}" rel="noreferrer noopener" target="_blank">the official page</a>.</p>`;
@@ -198,6 +200,34 @@ function refresh() {
 let raf = 0;
 function scheduleRefresh() { if (!raf) raf = requestAnimationFrame(() => { raf = 0; refresh(); }); }
 
+// ---------- paid unlock (Kalpa site checkout saves it in this browser) ----------
+let store = null;
+try { store = window.localStorage; } catch { store = null; }
+function unlock() { return readUnlock(store); }
+function showPay() {
+  const u = unlock();
+  const fmt = ms => new Date(ms).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+  $('payIn').hidden = u.paid;
+  $('payState').textContent = u.paid ? `Clean photos unlocked on this phone until ${fmt(u.until)}.`
+    : u.expired ? `Your 30 days ended on ${fmt(u.until)}. Saved photos carry the preview mark again.`
+    : 'Free preview: saved photos carry a light "Kalpa preview" mark so you can check the crop first.';
+  $('payBox').classList.toggle('paid', u.paid);
+}
+// Draw the preview mark over a finished canvas unless this phone has a paid unlock.
+function mark(c) {
+  if (unlock().paid) return c;
+  const ctx = c.getContext('2d'), m = markLayout(c.width, c.height);
+  ctx.save();
+  ctx.translate(c.width / 2, c.height / 2); ctx.rotate(m.angle); ctx.translate(-c.width / 2, -c.height / 2);
+  ctx.font = `700 ${m.size}px sans-serif`; ctx.textAlign = 'center';
+  ctx.fillStyle = 'rgba(120,120,120,0.35)';
+  for (const y of m.rows) for (let x = -c.width; x < c.width * 2; x += m.size * 9) ctx.fillText(m.text, x, y);
+  ctx.restore();
+  return c;
+}
+window.addEventListener('pageshow', showPay);
+window.addEventListener('storage', e => { if (e.key === 'kalpa-unlock:photo') showPay(); });
+
 // ---------- saving ----------
 const toBlob = (c, q) => new Promise(r => c.toBlob(r, 'image/jpeg', q));
 function download(blob, name) {
@@ -210,7 +240,7 @@ function download(blob, name) {
 async function savePhoto() {
   const cr = crop(), mode = outMode();
   const out = outputSize(state.spec, mode);
-  const c = renderPhoto(cr, out.w, out.h, $('bgOn').checked);
+  const c = mark(renderPhoto(cr, out.w, out.h, $('bgOn').checked));
   const kb = mode === 'digital' ? state.spec.digital?.file_kb : null;
   let q = 0.92, blob = await toBlob(c, q);
   // Fit the upload file-size rule: lower quality if too big, raise it if too small.
@@ -236,7 +266,7 @@ async function saveSheet() {
     ctx.drawImage(photo, px(p.x), px(p.y), pw, ph);
     ctx.strokeRect(px(p.x) - 0.5, px(p.y) - 0.5, pw + 1, ph + 1);
   }
-  download(await toBlob(c, 0.95), `kalpa-${state.spec.id}-sheet-${$('sheet').value}.jpg`);
+  download(await toBlob(mark(c), 0.95), `kalpa-${state.spec.id}-sheet-${$('sheet').value}.jpg`);
 }
 
 // ---------- wire up ----------
@@ -259,6 +289,7 @@ $('saveSheet').addEventListener('click', saveSheet);
 window.addEventListener('resize', () => { if (state.src) { sizeEditor(); refresh(); } });
 
 loadSpecs();
+showPay();
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   navigator.serviceWorker.register('sw.js');
 }

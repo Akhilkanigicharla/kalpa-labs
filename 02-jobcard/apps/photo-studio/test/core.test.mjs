@@ -12,11 +12,17 @@ const { specs } = JSON.parse(fs.readFileSync(path.join(dir, '../specs.json'), 'u
 const byId = Object.fromEntries(specs.map(s => [s.id, s]));
 const close = (a, b, eps = 1e-6) => assert.ok(Math.abs(a - b) <= eps, `${a} != ${b}`);
 
-test('specs.json: 8 entries, required fields, all unverified with an official-looking https url', () => {
+test('specs.json: 8 entries, required fields; checked ones carry a date and sources, the rest stay unchecked', () => {
   const ids = ['in-passport', 'in-visa', 'us-passport-visa', 'uk-passport', 'schengen-visa', 'ca-passport', 'au-passport', 'ae-visa'];
   assert.deepEqual(specs.map(s => s.id).sort(), [...ids].sort());
+  const checked = ['in-passport', 'in-visa', 'us-passport-visa', 'uk-passport', 'ca-passport', 'au-passport'];
   for (const s of specs) {
-    assert.equal(s.verified, false, `${s.id} must stay unverified until a person checks it`);
+    assert.equal(s.verified, checked.includes(s.id), `${s.id}: verified flag`);
+    if (s.verified) {
+      assert.match(s.verified_on, /^\d{4}-\d{2}-\d{2}$/, s.id);
+      assert.ok(Array.isArray(s.sources) && s.sources.length >= 1, `${s.id} needs the pages it was checked on`);
+    }
+    assert.equal(typeof s.self_print, 'boolean', s.id);
     assert.match(s.verify_url, /^https:\/\//);
     assert.ok(s.print_mm.w > 0 && s.print_mm.h > 0, s.id);
     assert.match(s.fill_hex, /^#[0-9A-F]{6}$/i);
@@ -41,8 +47,8 @@ test('faceToHead grows the box up to the crown and keeps it centred', () => {
 
 test('headRangeMm: mm rule, percent rule, fallback', () => {
   assert.deepEqual(headRangeMm(byId['uk-passport']), { min: 29, max: 34, target: 31.5, source: 'rule' });
-  const ind = headRangeMm(byId['in-passport']);
-  close(ind.min, 35.7); close(ind.max, 40.8); assert.equal(ind.source, 'rule');
+  const ind = headRangeMm(byId['in-passport']); // ICAO rule from 1 Sep 2025: 80-85% of a 35 x 45 frame
+  close(ind.min, 36); close(ind.max, 38.25); assert.equal(ind.source, 'rule');
   assert.equal(headRangeMm(byId['ae-visa']).source, 'fallback');
 });
 
@@ -58,16 +64,39 @@ test('computeCrop UK: head scaled to 31.5 mm, centred, 35:45 shape, inside image
   assert.equal(c.inside, true);
   const v = validate(spec, { image: { w: 2400, h: 3200 }, crop: c, out: outputSize(spec, 300) });
   assert.equal(v.pass, true, JSON.stringify(v.reasons));
-  assert.ok(v.reasons.some(r => r.code === 'spec-unchecked' && r.level === 'warn'));
+  assert.ok(!v.reasons.some(r => r.code === 'spec-unchecked'), 'UK rule is checked');
+  const sch = validate(byId['schengen-visa'], {});
+  assert.ok(sch.reasons.some(r => r.code === 'spec-unchecked' && r.level === 'warn'));
 });
 
-test('computeCrop US: eye line lands inside 28 to 35 mm from the bottom', () => {
+test('computeCrop US: head 25-35 mm, square, passes (no eye line on the official page any more)', () => {
   const spec = byId['us-passport-visa'];
+  assert.equal(spec.eye_from_bottom_mm, null);
   const c = computeCrop(spec, { w: 3000, h: 4000 }, { x: 1200, y: 1000, w: 480, h: 600 });
   const v = validate(spec, { image: { w: 3000, h: 4000 }, crop: c });
-  const eye = v.reasons.find(r => r.code === 'eye-line');
-  assert.equal(eye.level, 'pass', eye.msg);
+  assert.equal(v.pass, true, JSON.stringify(v.reasons));
   close(c.w, c.h); // square
+});
+
+test('India passport: ICAO 630 x 810 px upload, white background', () => {
+  const spec = byId['in-passport'];
+  assert.deepEqual(outputSize(spec, 'digital'), { w: 630, h: 810, dpi: null });
+  assert.equal(spec.fill_hex.toUpperCase(), '#FFFFFF');
+  const bad = validate(spec, { out: { w: 600, h: 600, dpi: null } });
+  assert.ok(bad.reasons.some(r => r.code === 'px-small'));
+});
+
+test('Canada online renewal: 2:3 portrait file, head 45-50%; studio-only prints warn', () => {
+  const spec = byId['ca-passport'];
+  const out = outputSize(spec, 'digital');
+  close(out.h / out.w, 1.5); assert.ok(out.w >= 600, JSON.stringify(out));
+  const r = headRangeMm(spec); close(r.min / spec.print_mm.h, 0.45); close(r.max / spec.print_mm.h, 0.5);
+  const print = validate(spec, { out: outputSize(spec, 300) });
+  assert.ok(print.reasons.some(x => x.code === 'studio-only' && x.level === 'warn'));
+  const file = validate(spec, { out, fileBytes: 300 * 1024 });
+  assert.ok(!file.reasons.some(x => x.code === 'studio-only'));
+  const small = validate(spec, { out, fileBytes: 100 * 1024 });
+  assert.ok(small.reasons.some(x => x.code === 'file-small'));
 });
 
 test('computeCrop from a detector face box gives the same result as the grown head box', () => {
@@ -106,6 +135,8 @@ test('outputSize: print sizes and digital rules', () => {
   assert.deepEqual(outputSize(byId['uk-passport'], 600), { w: 827, h: 1063, dpi: 600 });
   assert.deepEqual(outputSize(byId['us-passport-visa'], 'digital'), { w: 600, h: 600, dpi: null });
   assert.deepEqual(outputSize(byId['in-visa'], 'digital'), { w: 350, h: 350, dpi: null });
+  const au = validate(byId['au-passport'], { out: outputSize(byId['au-passport'], 300) });
+  assert.ok(au.reasons.some(r => r.code === 'studio-only'), 'AU prints must come from a photo lab');
   const uk = outputSize(byId['uk-passport'], 'digital');
   assert.ok(uk.w >= 600 && uk.h >= 750, JSON.stringify(uk));
   assert.match(outputSize(byId['au-passport'], 'digital').note, /No upload rule/);

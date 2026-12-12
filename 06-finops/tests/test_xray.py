@@ -97,6 +97,15 @@ def test_cli_on_a_real_export_shape(tmp_path, capsys):
     assert out.exists() and "wrote" in capsys.readouterr().out
 
 
+def test_cli_refuses_the_same_or_overlapping_export_twice(tmp_path, capsys):
+    out, f = tmp_path / "x.html", FIX / "generic.csv"
+    assert generate.main([str(f), str(f), "--out", str(out)]) == 2
+    copy = tmp_path / "copy.csv"
+    copy.write_bytes(f.read_bytes())
+    assert generate.main([str(f), str(copy), "--out", str(out)]) == 2
+    assert not out.exists() and "duplicate" in capsys.readouterr().out
+
+
 def test_renders_on_a_phone_light_and_dark_and_prints_2_pages(tmp_path, synth):
     pw = pytest.importorskip("playwright.sync_api")
     from xray.render import to_pdf

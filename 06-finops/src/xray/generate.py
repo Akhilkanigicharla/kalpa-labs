@@ -32,6 +32,12 @@ def synthetic_records():
     return sample.records(), revenue, answers, "Chaiwala AI (synthetic)"
 
 
+def _key(r) -> tuple:
+    """Same call in two exports: same source, time, model, tags and counts."""
+    return (r.source, r.ts, r.provider, r.model, r.feature, r.customer, r.input_tokens, r.output_tokens,
+            r.cache_read_tokens, r.cache_write_tokens, r.reasoning_tokens, r.requests, r.batch)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Make the 2-page LLM Bill X-ray.")
     ap.add_argument("files", nargs="*", type=Path, help="usage exports (OpenAI, Anthropic, LiteLLM, Langfuse, CSV/JSONL)")
@@ -48,16 +54,27 @@ def main(argv: list[str] | None = None) -> int:
     else:
         if not a.files:
             ap.error("give at least one usage file, or --synthetic")
-        records, lost = [], 0
+        paths = [f.resolve() for f in a.files]
+        if len(set(paths)) < len(paths):
+            print("ERROR: the same file was given twice; it would count its spend twice")
+            return 2
+        records, lost, seen, dupes = [], 0, set(), 0
         for f in a.files:
             res = load(f)
             if not res.balanced:
                 lost += 1
             for row, why in res.skipped:
                 print(f"  skipped {f.name} row {row}: {why}")
+            keys = {_key(r) for r in res.records}
+            dupes += sum(_key(r) in seen for r in res.records)
+            seen |= keys
             records += res.records
         if lost:
             print("ERROR: rows were lost while importing; not making a report")
+            return 2
+        if dupes:
+            print(f"ERROR: {dupes} duplicate record(s) appear in more than one file (overlapping exports?); "
+                  "not making a report")
             return 2
         revenue, answers, company = load_revenue(a.revenue), dpdp.load_answers(a.dpdp), a.company
     data = build(records, company=company, revenue=revenue, dpdp_answers=answers, synthetic=a.synthetic)

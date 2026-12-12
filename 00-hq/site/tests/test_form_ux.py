@@ -40,6 +40,7 @@ def main():
         pg.goto(url, wait_until="load")
         f = "form.signup"
         name, phone = pg.locator(f + " [name=name]"), pg.locator(f + " [name=phone]")
+        check(not pg.locator("#formretry").is_visible(), "Try again stays hidden until a send fails")
 
         # 9: bad phone -> inline message on blur, aria-invalid, no browser bubble needed
         name.fill("Ravi")
@@ -97,6 +98,14 @@ def main():
         phone.fill("123")
         phone.blur()
         check(any("ఀ" <= ch <= "౿" for ch in err.inner_text()), "phone error in Telugu")
+
+        # BotBhai add-on pages link to /?addon=<slug>#signup: BotBhai is picked and the add-on noted; unknown slugs ignored
+        pg2 = ctx.new_page()
+        pg2.goto(url.rstrip("/") + "/?addon=win-back#signup", wait_until="load")
+        check(pg2.locator(f + " input[name=notes]").input_value() == "Add-on: Win-back campaign", "add-on noted from ?addon=")
+        check(pg2.locator("#interest").input_value() == "salon", "BotBhai picked from ?addon=")
+        pg2.goto(url.rstrip("/") + "/?addon=__proto__#signup", wait_until="load")
+        check(pg2.locator(f + " input[name=notes]").input_value() == "", "unknown add-on ignored")
         b.close()
     if srv:
         srv.shutdown()

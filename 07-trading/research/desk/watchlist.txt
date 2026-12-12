@@ -1,0 +1,7 @@
+# A486: the 5 paper names the research desk follows. One NSE symbol per line; Akhil may change them (edit and push).
+# Start list = the paper Alpha Brain's last recorded picks (30 Oct 2026, research/a282_picks_2026.csv). Paper only, no tips.
+BAJAJFINSV
+HINDALCO
+INDUSINDBK
+SHRIRAMFIN
+GOLDBEES

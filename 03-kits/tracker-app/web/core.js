@@ -62,12 +62,13 @@
 
   // Countdown: the student's own exam date ("My exam date") if set and not past, else the first CONFIRMED official
   // exam day from today on (only official dates reach the kit, build.py). A multi-day window counts until its last day.
+  // win = that window has started: each student's own day is on the admit card, so the app asks for it.
   function countdown(kit, today, target) {
     var own = isIso(target) && target >= today, next = own ? target : (kit.dates || []).filter(function (x) { return x.exam && (x.date >= today || (x.end || '') >= today); })
-      .map(function (x) { return x.date >= today ? x.date : today; }).sort()[0];
+      .map(function (x) { return x.date >= today ? x.date : x.end; }).sort()[0];
     if (!next) return null;
-    var days = daysBetween(today, next);
-    return { date: next, days: days, finalStretch: days <= 90, own: own };
+    var days = daysBetween(today, next), win = !own && (kit.dates || []).some(function (x) { return x.exam && x.end === next && x.date < today; });
+    return { date: next, days: days, finalStretch: days <= 90, own: own, win: win };
   }
 
   // "My exam date": '' clears it; otherwise a real date from today up to 3 years ahead. Returns the clean value or null.
@@ -191,6 +192,8 @@
   // One day's work on a topic. The last planned day (or any day when time is short) closes it: first-study date set, revisions start.
   function study(kit, state, id, day) {
     var x = topicState(state, id);
+    if (isOpen(x) && x.kd === day) return;                 // already done today (a quick double tap counts once)
+    if (x.d === day && x.r === 0) return;
     if (x.s > 1 || x.d) return learn(state, id, day);
     var p = plan(kit, state, day), k = openK(x) + 1, q = isOpen(x) ? (p.squeeze ? k : openQ(x)) : p.depth;
     if (k >= q) { learn(state, id, day); if (q > 1) { state.topics[id].k = q; state.topics[id].q = q; } return; }
@@ -199,6 +202,7 @@
   }
   function revise(kit, state, id, day) {
     var rev = (kit.plan && kit.plan.revision) || [1, 3, 7, 21], x = topicState(state, id);
+    if (x.rd === day) return;                              // already revised today (a quick double tap counts once)
     if (!x.d) x.d = day;
     x.r = Math.min(x.r + 1, rev.length); x.rd = day;
     x.s = x.r >= rev.length ? 3 : Math.max(x.s, 2);

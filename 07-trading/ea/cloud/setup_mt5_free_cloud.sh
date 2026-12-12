@@ -59,6 +59,14 @@ if swapon --show | grep -q /swapfile; then ok "swap already on"; else
 fi
 
 say "2/7 Wine + invisible screen"
+# A480: a redeploy (KEEP_LOGIN=1) on a server where wine and MT5 already work skips the installs, so the
+# wine-staging build that runs MT5 is not upgraded under it.
+SKIP_INSTALL=0
+if [ "${KEEP_LOGIN:-0}" = "1" ] && [ "$DRY_RUN" != "1" ] && command -v wine >/dev/null 2>&1 && [ -f "${MT5_DIR}/terminal64.exe" ]; then
+  SKIP_INSTALL=1; ok "redeploy: wine and MT5 already installed, installs skipped"
+  systemctl stop kalpa-watchdog.timer kalpa-mt5 2>/dev/null || true; pkill -f terminal64.exe || true; sleep 3   # step 7 starts both again
+fi
+if [ "$SKIP_INSTALL" = "0" ]; then
 run apt-get update -qq
 run env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq xvfb x11vnc cabextract curl unzip ca-certificates
 if [ "$MODE" = "wine" ]; then
@@ -82,6 +90,7 @@ else
     run env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq "$deb"
   done
 fi
+fi   # SKIP_INSTALL
 if [ "$DRY_RUN" != "1" ]; then wine --version >/dev/null || fail "wine not working"; ok "$(wine --version)"; fi
 
 say "3/7 MetaTrader 5"
@@ -127,7 +136,7 @@ run mkdir -p "$(dirname "$EA_DIR")"
 run rm -rf "$EA_DIR"
 run cp -r "${SRC_DIR:-./${EA_NAME}}" "$EA_DIR"
 # A337: firm presets (.set) go to MQL5/Presets; PRESET=E8_Pro_10K_challenge.set picks one at start-up
-PRESET="${PRESET:-E8_Pro_10K_challenge.set}"
+PRESET="${PRESET:-E8_Pro_10K_v12_challenge.set}"   # A480: v1.2 with E8 rails, log-only until armed
 SYMBOL="${SYMBOL:-XAUUSD}"
 [[ "$PRESET" =~ ^[A-Za-z0-9._-]+\.set$ ]] || fail "PRESET must be a .set file name"
 [[ "$SYMBOL" =~ ^[A-Za-z0-9._#-]{3,20}$ ]] || fail "SYMBOL looks wrong"
@@ -162,6 +171,13 @@ say "6/7 Your MT5 login: demo first, then the prop-firm account (typed here only
 INI="${PREFIX}/drive_c/kalpa_start.ini"   # MT5 reads "/" as a new switch and splits at spaces, so: C:\kalpa_start.ini (27 Nov 2026 first run)
 if [ "$DRY_RUN" = "1" ]; then
   printf '    would ask for login / server / password and write %s (chmod 600)\n' "$INI"
+elif [ "${KEEP_LOGIN:-0}" = "1" ]; then
+  # A480: redeploy without typing (GitHub Actions): keep the saved login, change only the preset and symbol.
+  # The password never leaves this server.
+  [ -f "$INI" ] && grep -q '^Login=' "$INI" || fail "KEEP_LOGIN=1 but no saved MT5 login yet: run this script once by hand"
+  sed -i "s/^ExpertParameters=.*/ExpertParameters=${PRESET}/; s/^Symbol=.*/Symbol=${SYMBOL}/" "$INI"
+  NEW_ACCOUNT=0
+  ok "saved login kept (account $(sed -n 's/^Login=//p' "$INI" | sed 's/.*\(....\)$/...\1/')), preset ${PRESET}"
 else
   read -r -p "    MT5 login number: " LOGIN
   read -r -p "    MT5 server (exactly as shown by your broker or prop firm): " SERVER
@@ -246,6 +262,7 @@ WantedBy=timers.target
 EOF
 # A471: gold-news tone for the ML gate (GDELT, free, no key). Only the search query leaves the server; no account data.
 NEWS_PY="$(dirname "$0")/news_tone.py"
+[ -f "$NEWS_PY" ] || NEWS_PY="$(dirname "${SRC_DIR:-./x}")/cloud/news_tone.py"   # A480: or from the kit zip
 if [ -f "$NEWS_PY" ]; then
 install -m 0755 "$NEWS_PY" /usr/local/bin/kalpa-news-tone.py
 mkdir -p "${MT5_DIR}/MQL5/Files"; chown "${MT5_USER}:${MT5_USER}" "${MT5_DIR}/MQL5/Files"
@@ -256,7 +273,8 @@ After=network-online.target
 [Service]
 Type=oneshot
 User=${MT5_USER}
-TimeoutStartSec=600
+# A480: GDELT often answers 429 (busy); the fetcher backs off up to about 10 minutes a call
+TimeoutStartSec=1500
 ExecStart=/usr/bin/python3 /usr/local/bin/kalpa-news-tone.py "${MT5_DIR}/MQL5/Files/kalpa_news_tone.csv"
 EOF
 cat > /etc/systemd/system/kalpa-news.timer <<'EOF'
@@ -271,6 +289,41 @@ EOF
 systemctl daemon-reload; systemctl enable --now kalpa-news.timer; systemctl start kalpa-news.service || true
 ok "news tone timer on (file: MQL5/Files/kalpa_news_tone.csv)"
 fi
+# A481: read-only ML check feed for the private "Is the ML brain working?" page (no login or account data leaves)
+FEED_SH="$(dirname "$0")/install_mlfeed.sh"
+[ -f "$FEED_SH" ] || FEED_SH="$(dirname "${SRC_DIR:-./x}")/cloud/install_mlfeed.sh"
+if [ -f "$FEED_SH" ]; then
+  if bash "$FEED_SH"; then ok "ML check feed on"; else echo "    ML check feed not installed (the bot is not affected)"; fi
+fi
+# A480: kill switch, status and Telegram alerts (token only in /etc/kalpa/telegram.env, root, mode 600)
+# the scripts sit next to this one, or in the kit zip's cloud/ folder
+for t in kill status telegram; do
+  for D in "$(dirname "$0")" "$(dirname "${SRC_DIR:-./x}")/cloud"; do
+    if [ -f "$D/kalpa-$t.sh" ]; then install -m 0755 "$D/kalpa-$t.sh" "/usr/local/bin/kalpa-$t"; break; fi
+  done
+done
+mkdir -p /etc/kalpa /var/lib/kalpa; chmod 700 /etc/kalpa
+[ -f /etc/kalpa/telegram.env ] || printf '# Fill both, then the bot alerts reach Telegram within a minute.\nTG_TOKEN=\nTG_CHAT=\n' > /etc/kalpa/telegram.env
+chmod 600 /etc/kalpa/telegram.env
+cat > /etc/systemd/system/kalpa-telegram.service <<'UNIT'
+[Unit]
+Description=Send Kalpa gold EA alerts to Telegram
+After=network-online.target
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/kalpa-telegram
+UNIT
+cat > /etc/systemd/system/kalpa-telegram.timer <<'UNIT'
+[Unit]
+Description=Check for new gold EA alerts every minute
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=1min
+[Install]
+WantedBy=timers.target
+UNIT
+systemctl daemon-reload; systemctl enable --now kalpa-telegram.timer
+ok "kill switch (sudo kalpa-kill stop|close|off) and Telegram alerts timer installed"
 systemctl daemon-reload
 systemctl stop kalpa-mt5 2>/dev/null || true; pkill -f terminal64.exe || true; sleep 3
 # Release check 27 Nov: drop saved charts so only the start-up chart (new preset) runs the EA;
@@ -293,5 +346,7 @@ fi
 say "Done. Check trades on the MT5 phone app with the same login."
 echo "    Status:  systemctl status kalpa-mt5      Logs: journalctl -u kalpa-mt5 -n 50"
 echo "    Stop:    sudo systemctl stop kalpa-mt5   (the EA stops; open trades keep their stop-loss)"
+echo "    Kill:    sudo kalpa-kill stop   (no new trades)   sudo kalpa-kill close   (close all bot trades)   sudo kalpa-kill off"
+echo "    Alerts:  sudo nano /etc/kalpa/telegram.env   (TG_TOKEN and TG_CHAT; alerts start within a minute)"
 echo "    See the screen once (optional): on your PC run  ssh -L 5900:localhost:5900 ubuntu@SERVER_IP"
 echo "             then on the server  x11vnc -display :99 -localhost -nopw -once  and open a VNC viewer at localhost:5900"

@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+"""Offline tests for kalpa_timer.py. Run: python3 00-hq/n8n-oracle/test_kalpa_timer.py"""
+import os, sys
+from datetime import datetime, timezone
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import kalpa_timer as K
+
+n = 0
+def check(c, name):
+    global n
+    assert c, name
+    n += 1
+
+U = lambda h, m, s=0: datetime(2026, 12, 11, h, m, s, tzinfo=timezone.utc)
+check(K.in_n8n_window(U(0, 0)) and K.in_n8n_window(U(18, 55)), "05:30 and 00:25 IST ping")
+check(not K.in_n8n_window(U(19, 0)) and not K.in_n8n_window(U(23, 55)), "night: let n8n sleep")
+check(K.due(U(7, 20)) == ["agents.yml"], ":20 agents")
+check(K.due(U(18, 50)) == ["agents.yml", "heartbeat.yml"], ":50 of an even hour adds heartbeat")
+check(K.due(U(19, 50)) == ["agents.yml"], "odd hour: no heartbeat")
+check(K.due(U(15, 30)) == ["daily-brief.yml"], "21:00 IST daily brief")
+check(K.due(U(15, 35)) == [], "nothing at :35")
+check(sum(len(K.due(U(h, m))) for h in range(24) for m in range(0, 60, 5)) == 48 + 12 + 1, "61 starts a day")
+check(K.tick(U(7, 50, 3)) == U(7, 50) and K.tick(U(7, 52, 0)) == U(7, 50), "late start rounds down to the tick")
+
+calls = []
+def fake(method, url, headers=None, body=None):
+    calls.append((method, url, (headers or {}).get("Authorization", "")))
+    return 204 if "dispatches" in url else 200
+check(K.run(U(18, 50), {}, "tok", fake) == ["n8n 200", "agents.yml 204", "heartbeat.yml 204"], "ping + 2 starts")
+check(calls[1][1].endswith("/actions/workflows/agents.yml/dispatches") and calls[1][0] == "POST" and calls[1][2] == "Bearer tok", "dispatch call")
+check(K.run(U(20, 20), {}, "", fake) == ["skip agents.yml (no GitHub token)"], "no token: no start, no ping at night")
+check(K.run(U(10, 5), {"N8N_PING_URL": "https://x.example/healthz"}, "", fake) == ["n8n 200"] and calls[-1][1] == "https://x.example/healthz", "ping url from timer.env")
+check(K.run(U(10, 5), {}, "", lambda *a, **k: "error URLError") == ["n8n error URLError"], "network error is reported, not raised")
+check(K.main(["--now", "2026-12-11T15:30:00Z", "--dry-run"]) == 0, "dry run")
+print(f"PASS kalpa timer: {n} checks")

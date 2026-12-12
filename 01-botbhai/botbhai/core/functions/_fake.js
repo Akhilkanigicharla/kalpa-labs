@@ -31,6 +31,7 @@ module.exports = function installFake(seed) {
     const u = new URL(url); const table = u.pathname.split("/").pop(); const method = opts.method || "GET";
     if (u.pathname.endsWith("/rpc/book_slot")) { // same logic as the SQL function
       const p = JSON.parse(opts.body);
+      if (store.bookings.some((b) => b.client_id === p.p_client && b.contact === p.p_contact && b.date_iso === p.p_date && b.slot === p.p_slot && b.status === "confirmed")) return ok(true);
       const taken = store.bookings.filter((b) => b.client_id === p.p_client && b.date_iso === p.p_date && b.slot === p.p_slot && b.status === "confirmed" && !(p.p_replaces_date === p.p_date && p.p_replaces_slot === p.p_slot && b.contact === p.p_contact)).length;
       if (taken >= Math.max(p.p_capacity, 1)) return ok(false);
       if (p.p_replaces_date) store.bookings.filter((b) => b.client_id === p.p_client && b.contact === p.p_contact && b.date_iso === p.p_replaces_date && b.slot === p.p_replaces_slot && b.status === "confirmed").forEach((b) => { b.status = "rescheduled"; });
@@ -69,7 +70,7 @@ module.exports = function installFake(seed) {
       store.rate_hits.push({ key: p.p_key, at: now }); return ok(true);
     }
     const hashed = { dashboard_key_hash: (t) => t, owner_code_hash: (t) => t.slice(0, 8) }; // fixtures hold the plain key; the real DB trigger stores only these hashes
-    const get = (r, k) => (hashed[k] && r.dashboard_token ? require("crypto").createHash("sha256").update(hashed[k](r.dashboard_token)).digest("hex") : k.includes("->>") ? (r[k.split("->>")[0]] || {})[k.split("->>")[1]] : r[k]);
+    const get = (r, k) => (hashed[k] && r.dashboard_token ? require("crypto").createHash("sha256").update(hashed[k](r.dashboard_token)).digest("hex") : k.includes("->") ? k.split(/->>?/).reduce((o, p) => (o == null ? undefined : o[p]), r) : r[k]);
     const filt = (rows) => { for (const [k0, v] of u.searchParams) { const k = k0;
       if (v.startsWith("eq.")) rows = rows.filter((r) => String(get(r, k)) === decodeURIComponent(v.slice(3)));
       if (v.startsWith("gte.")) rows = rows.filter((r) => get(r, k) != null && String(get(r, k)) >= v.slice(4));

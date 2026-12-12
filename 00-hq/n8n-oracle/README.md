@@ -1,23 +1,27 @@
-# n8n 24/7 on the free Oracle server (A445)
+# n8n + on-time timer on the second free Oracle server (A445 v2, 11 Dec 2026)
 
-Why (checked 8 Dec 2026): Render free sleeps after 15 min with no traffic (render.com/docs/free); the logs show kalpa-n8n asleep 02:33–10:03 IST on 8 Dec, so night schedules never ran, and Render staff ask people not to keep free services awake with pings. Oracle Always Free A1 = 2 OCPU + 12 GB total for free accounts (Oracle docs, halved June 2026; InfoQ), never sleeps. Correction 8 Dec: the gold bot is on an **E2.1.Micro (1 GB)**, not A1, so n8n gets its **own new A1 VM: 1 OCPU, 2 GB, Ubuntu 24.04, Hyderabad**. Small on purpose: n8n uses roughly a third of 2 GB, which keeps it above Oracle's 20% idle-reclaim line (A1 counts memory too). If Oracle says "out of capacity", retry later.
-
-Claude Duet (claude.com, 8 Dec 2026): US-only waitlist, checks every few hours and uses Claude plan limits, so it is not the engine. Optional phone helper later.
+Akhil, 11 Dec 2026: "Use the Oracle server" (instead of the Cloudflare timer in `00-hq/cf-timer`, which is no longer used).
+Why: GitHub's cron started 14 of ~190 agent slots (7-10 Dec) and free Render n8n sleeps, so the 07:30 Morning Councils missed.
 
 ## What runs where
 | Piece | Where |
 |---|---|
-| n8n 2.46.4 (same pin) + Caddy HTTPS | Oracle VM, Docker, `https://<ip-with-dashes>.sslip.io` (free Let's Encrypt, no domain needed) |
-| Data: workflows, owner login, API key, credentials | **Same Supabase Postgres** as before (nothing to move) |
-| Deploy / update | `.github/workflows/n8n-oracle-deploy.yml` (SSH; runs on any change in this folder) |
-| Watchdog | `.github/workflows/n8n-watchdog.yml` every 30 min → Telegram to Akhil when down |
-| Workflows + credentials | `n8n-sync.yml` as before, once `N8N_SELF_URL` points to the new URL |
+| n8n 2.46.4 (same pin as Render) | Docker on the second Oracle server, **127.0.0.1:5678 only**; editor through an SSH tunnel |
+| On-time timer | systemd `kalpa-timer.timer`, every 5 min on the minute → `kalpa_timer.py`: pings n8n 05:30-00:29 IST; starts `agents.yml` (:20/:50), `heartbeat.yml` (:50 even UTC hours), `daily-brief.yml` (21:00 IST) |
+| Firewall | Oracle's Ubuntu image already allows only SSH (22); nothing else is opened |
+| Deploy / update | `.github/workflows/n8n-oracle-deploy.yml` (SSH key `ORACLE_SSH_KEY`); refuses the gold-bot server |
+| Gold bot | **Untouched**, on its own server (`vars.ORACLE_HOST`) |
 
-## Akhil's steps (laptop, about 10 min, once) = C124
-1. Render → kalpa-n8n → **Environment**: copy every variable line (NAME=value). GitHub → kalpa-labs → Settings → Secrets and variables → Actions → **New secret** `N8N_ENV`, paste them, save. Never paste them in chat.
-2. Oracle console → create the A1 VM above (Claude can do this in the built-in browser once you are signed in) and save its key. **New secret** `ORACLE_SSH_KEY`: open that key file in Notepad, copy all of it (including the BEGIN/END lines), paste, save.
-3. **Variables** tab → `ORACLE_HOST` = the new VM's public IP.
-4. Reply "oracle keys done". Claude opens ports 80/443 in the Oracle console (built-in browser, with your OK), runs the deploy, checks it from outside, switches `N8N_SELF_URL`, then pauses the Render service so schedules don't run twice.
+## Phases
+1. **Proof day (now):** n8n runs on its own SQLite data; Render n8n keeps running untouched; the timer pings Render n8n so its morning jobs run.
+2. **Switch (after a green day, with Akhil's OK):** put Render's DB_* lines + `N8N_ENCRYPTION_KEY` (secret `N8N_ENV`) in the server's `.env` so the same Supabase workflows, credentials and login carry over, point the timer's ping at the Oracle n8n, then pause Render.
 
-## Roll back
-Resume kalpa-n8n on Render and set `N8N_SELF_URL` back to `https://kalpa-n8n.onrender.com`. Same database, so nothing is lost.
+## Akhil's steps (laptop)
+- Secret `GH_DISPATCH_TOKEN`: GitHub → Settings → Developer settings → Fine-grained token, only kalpa-labs, **Actions: Read and write**. Without it the timer only pings n8n.
+- For the switch: secret `N8N_ENV` with the Render kalpa-n8n environment lines (never in chat).
+
+## Run / check
+- Tests: `python3 00-hq/n8n-oracle/test_kalpa_timer.py`
+- Deploy: Actions → n8n-oracle-deploy → Run workflow (host = the second server's IP, or set variable `N8N_ORACLE_HOST`).
+- On the server: `systemctl list-timers kalpa-timer.timer`, `journalctl -u kalpa-timer -n 20`.
+- Editor: `ssh -L 5678:127.0.0.1:5678 ubuntu@<server>` then open http://localhost:5678 (create the owner login there).

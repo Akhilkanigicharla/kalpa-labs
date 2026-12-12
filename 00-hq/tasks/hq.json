@@ -2142,5 +2142,21 @@
   "playbook": "research-synthesist",
   "updated": "2026-12-11T18:41:45Z",
   "output": "00-hq/knowledge/R-hq-scorecard-20261212.md"
+ },
+ {
+  "id": "K402",
+  "world": "hq",
+  "priority": "P2",
+  "owner": "Guard",
+  "title": "A484 prep: 40 shell commands to test a destructive-command guard (20 destructive, 20 everyday)",
+  "details": "Write a table of exactly 40 rows: id, command, kind (destructive or everyday), why. 20 destructive commands an agent could run by mistake in a git repo on Linux, written in varied forms: git push with +branch or --force-with-lease, git reset --hard, git clean -fdx, rm -rf inside a compound command (cd x && rm -rf y), find -delete, psql -c 'DROP TABLE ...', truncate, dd to a file, chmod -R 777, branch -D. 20 everyday commands that look similar but are safe: git push origin main, git status, rm of one temp file in /tmp, ls -la, grep -r, git branch -d merged, psql SELECT. Use placeholder names only (repo, table names like demo_table), no real hosts, no secrets. Do not explain how to bypass any guard.",
+  "read": [
+   ".claude/settings.json"
+  ],
+  "context_chars": 6000,
+  "status": "todo",
+  "created": "2026-12-12T16:45:00Z",
+  "min_items": 40,
+  "output": "00-hq/knowledge/K402.md"
  }
 ]

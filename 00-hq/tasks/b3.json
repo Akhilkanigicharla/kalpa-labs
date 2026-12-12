@@ -2394,7 +2394,7 @@
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-13T02:15:00Z",
   "tries": 1,
   "min_items": 5,
@@ -2406,16 +2406,16 @@
   ],
   "title": "A418 goldfish review: TS DSC SGT Part VII Social memory notes 1-5 (a geography teacher's read)",
   "details": "The excerpt holds 5 notes (maps and globe; solar system, Earth, longitude and time; landforms and geomorphic processes; climatology; the four realms), each with 'en' and 'te'. Read as a school geography teacher (NCERT/SCERT Classes 6-10). One row per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | Telugu says the same as English? Only flag real fact errors, not style. Re-check: IST 82.5 E near Mirzapur, +5:30; 1 degree longitude = 4 minutes; Survey of India 1767; lapse rate 6.5 C per 1000 m; subtropical highs near 30 degrees, subpolar lows near 60; oceans about 71% of surface, about 97% of water salty; Vosges and Black Forest as block mountains.",
-  "updated": "2026-12-12T20:42:04Z",
+  "updated": "2026-12-12T22:41:07Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "openai/gpt-oss-120b",
   "scores": {
    "accuracy": 5,
-   "usefulness": 3,
-   "complete": 2,
+   "usefulness": 4,
+   "complete": 4,
    "rules": 5
   },
-  "vigil_notes": "FIX:\n- Add brief note content for each of the 5 topics (key points from the repo JSON) instead of just “ok”.\n- Include both English and Telugu excerpts for each topic as the teacher’s read would need bilingual notes.\n- Keep the table format but expand the “correct fact” column with the actual summarized facts.\n- Ensure the notes are limited to 5 bullet‑style points per topic (max 5 items total as per Kalpa rules).\n- Verify no invented pricing or sales language is added."
+  "output": "00-hq/knowledge/K405.md"
  },
  {
   "world": "b3",
@@ -2423,7 +2423,7 @@
   "context_chars": 30000,
   "status": "todo",
   "created": "2026-12-13T02:15:00Z",
-  "tries": 0,
+  "tries": 1,
   "min_items": 5,
   "kind": "long",
   "id": "K406",
@@ -2432,7 +2432,17 @@
    "03-kits/exam-kits/exams/ts-dsc-sgt.json"
   ],
   "title": "A418 research: facts for TS DSC SGT Part VII 'Social Studies (content)' lines 16-20",
-  "details": "For Part VII Social Studies lines 16-20 (papers[0].sections[6].topics[15:20]), list 4-5 exam facts per line at NCERT/SCERT Telangana Classes 6-10 level. One row per fact: n | line | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources; keep every row complete."
+  "details": "For Part VII Social Studies lines 16-20 (papers[0].sections[6].topics[15:20]), list 4-5 exam facts per line at NCERT/SCERT Telangana Classes 6-10 level. One row per fact: n | line | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources; keep every row complete.",
+  "updated": "2026-12-12T22:42:36Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 3,
+   "complete": 3,
+   "rules": 2
+  },
+  "vigil_notes": "FIX:\n- Reduce the list to at most 5 facts (Kalpa rule: lists of 5 at most).\n- Provide the output in all 5 Kalpa languages (English, Telugu, Hindi, Tenglish, Hinglish) or note that only English was requested.\n- Ensure every fact not in the repo file is clearly marked UNVERIFIED (already done in confidence column, but source column should not cite external sources as if verified).\n- Avoid specific historical dates/numbers unless they appear in the repo file; keep to the syllabus topics only.\n- Align the facts exactly to the requested lines 16‑20 of the Part VII syllabus (the current draft covers many more topics)."
  },
  {
   "world": "b3",

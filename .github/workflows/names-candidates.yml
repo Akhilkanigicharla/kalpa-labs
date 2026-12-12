@@ -1,0 +1,24 @@
+# 12 Dec 2026 (Akhil: "Do debug and search again"): fetch candidate given names with Telugu or Hindi labels from Wikidata
+# (CC0) for the Jyotish naming kit. Output is an artifact only; nothing reaches the app until people check every name.
+name: names-candidates
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python 02-jobcard/apps/jyotish/tools/wikidata_names.py /tmp/wikidata-names.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wikidata-names
+          path: /tmp/wikidata-names.json
+          retention-days: 30

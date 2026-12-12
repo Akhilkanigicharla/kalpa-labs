@@ -2243,9 +2243,9 @@
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-12T12:45:00Z",
-  "updated": "2026-12-12T12:44:15Z",
+  "updated": "2026-12-12T12:54:52Z",
   "tries": 2,
   "min_items": 5,
   "id": "K399",
@@ -2255,7 +2255,6 @@
   ],
   "output": "00-hq/knowledge/K399.md",
   "title": "A418 research: facts for TS DSC SGT Part VII 'Social Studies (content)' lines 1-5",
-  "details": "For Part VII Social Studies lines 1-5 (papers[0].sections[6].topics[0:5]: maps and globe; solar system and the Earth; major landforms; weather and climate; natural realms), list 4-5 exam facts per line at NCERT/SCERT Telangana Classes 6-8 level. One row per fact: n | line | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources; keep every row complete.",
-  "vigil_notes": "FIX:\n- Reduce the list to at most 5 items to comply with the list length rule.\n- Ensure all facts not directly sourced verbatim from repo text remain marked UNVERIFIED."
+  "details": "For Part VII Social Studies lines 1-5 (papers[0].sections[6].topics[0:5]: maps and globe; solar system and the Earth; major landforms; weather and climate; natural realms), list 4-5 exam facts per line at NCERT/SCERT Telangana Classes 6-8 level. One row per fact: n | line | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources; keep every row complete."
  }
 ]

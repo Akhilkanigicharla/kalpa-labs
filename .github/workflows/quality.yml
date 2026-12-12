@@ -195,6 +195,17 @@ jobs:
         working-directory: 03-kits/explainers
         run: python test_clips.py
 
+  kit-addons:
+    runs-on: ubuntu-24.04  # pinned like the other jobs: Playwright 1.56 has no Chromium for 26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install openpyxl==3.1.5 pyyaml==6.0.3 pytest==9.1.1 playwright==1.56.0 && python -m playwright install --with-deps chromium
+      - name: Institute licence copies, book-list pages (390 px light + dark), UPSC 2027 kit data
+        run: python -m pytest -q -rs 03-kits/institute 03-kits/shop/test_books.py 03-kits/engine/tests/test_upsc_2027.py 03-kits/engine/tests/test_data.py
+
   jobcard:
     runs-on: ubuntu-24.04  # pinned 13 Nov 2026: ubuntu-latest is 26.04, Playwright 1.56 has no Chromium for it
     timeout-minutes: 10

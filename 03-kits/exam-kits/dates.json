@@ -104,6 +104,14 @@
   "checked": "2026-12-04"
  },
  {
+  "exam": "upsc-cse",
+  "name": "UPSC Civil Services 2027",
+  "event": "Notification out",
+  "date": "2027-01-13",
+  "source": "https://www.upsc.gov.in/examinations/exam-calendar",
+  "checked": "2026-12-10"
+ },
+ {
   "exam": "tg-tet",
   "name": "TG TET January 2027",
   "event": "Exam window closes",
@@ -118,6 +126,14 @@
   "date": "2027-01-30",
   "source": "https://www.ibps.in/wp-content/uploads/IBPS_CALENDAR_2026-27_final.pdf",
   "checked": "2026-12-04"
+ },
+ {
+  "exam": "upsc-cse",
+  "name": "UPSC Civil Services 2027",
+  "event": "Last date to apply",
+  "date": "2027-02-02",
+  "source": "https://www.upsc.gov.in/examinations/exam-calendar",
+  "checked": "2026-12-10"
  },
  {
   "exam": "gate-2027",
@@ -150,5 +166,21 @@
   "date": "2027-02-20",
   "source": "https://gate2027.iitm.ac.in/important_dates",
   "checked": "2026-12-04"
+ },
+ {
+  "exam": "upsc-cse",
+  "name": "UPSC Civil Services 2027",
+  "event": "Exam: Preliminary (Sunday)",
+  "date": "2027-05-23",
+  "source": "https://www.upsc.gov.in/examinations/exam-calendar",
+  "checked": "2026-12-10"
+ },
+ {
+  "exam": "upsc-cse",
+  "name": "UPSC Civil Services 2027",
+  "event": "Next stage exam: Main starts (5 days)",
+  "date": "2027-08-20",
+  "source": "https://www.upsc.gov.in/examinations/exam-calendar",
+  "checked": "2026-12-10"
  }
 ]

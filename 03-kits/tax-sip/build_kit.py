@@ -83,7 +83,7 @@ def tax_block(ws, r, gross, ded, age):
 
 
 def rules_sheet(wb):
-    ws = wb.create_sheet("Rules"); head(ws, "Rules used (tax year 2026-27)", "Income-tax Act 2025 · checked 16 Oct 2026 · don't edit unless the law changes")
+    ws = wb.create_sheet("Rules"); head(ws, "Rules used (tax year 2026-27)", "Income-tax Act 2025 · checked 10 Dec 2026 · don't edit unless the law changes")
     label(ws, "A3", "", bold=True); ws["B3"] = "New regime"; ws["C3"] = "Old regime"
     for c in ("B3", "C3"): ws[c].font = Font(name="Arial", bold=True)
     rows = [("Standard deduction for salaried (₹)", 75000, 50000), ("Rebate: taxable income up to (₹)", 1200000, 500000),
@@ -109,7 +109,7 @@ def rules_sheet(wb):
     for i, a in enumerate(AGES, 27): ws[f"A{i}"] = a
     label(ws, "A31", "HRA: metro cities that get the 50% limit (2026-27)", bold=True)
     for i, c in enumerate(["Delhi", "Mumbai", "Chennai", "Kolkata", "Bengaluru", "Hyderabad", "Pune", "Ahmedabad", "Other city"], 32): ws[f"A{i}"] = c
-    label(ws, "A42", "Sources: Finance Bill 2026 memorandum (no change in rates); incometaxindia.gov.in tax rates; Income-tax Act 2025. Surcharge above ₹50 lakh is not included in this kit.", color=MUTED)
+    label(ws, "A42", "Sources: Income-tax Act 2025 sections 202 (new regime), 156 (rebate, was 87A), 19 (standard deduction), 123/124/126/22 (deductions) on incometaxindia.gov.in; Income-tax Rules 2026 Rule 279 (HRA, 8 cities at 50%; Notification 22/2026, 20 Mar 2026); Finance Act 2026 (no change in rates). Re-checked 10 Dec 2026. Surcharge above ₹50 lakh is not included in this kit.", color=MUTED)
     return ws
 
 
@@ -119,9 +119,9 @@ def tax_sheet(wb):
     label(ws, "A5", "Your age band", bold=True); inp(ws, "B5", "Below 60", "@")
     dv = DataValidation(type="list", formula1="=Rules!$A$27:$A$29", allow_blank=False); ws.add_data_validation(dv); dv.add("B5")
     label(ws, "A7", "Old regime deductions (the sheet applies the caps)", bold=True, color=HERO)
-    ded = [("80C: PF, PPF, ELSS, LIC, tuition… (cap ₹1,50,000)", 150000, 150000), ("80D: health insurance (cap ₹1,00,000 incl. parents)", 0, 100000),
-           ("HRA exemption (from the HRA tab)", "=HRA!B12", None), ("Home-loan interest, self-occupied (cap ₹2,00,000)", 0, 200000),
-           ("NPS 80CCD(1B) (cap ₹50,000)", 0, 50000), ("Other deductions you're sure of", 0, None)]
+    ded = [("Sec 123 (was 80C): PF, PPF, ELSS, LIC, tuition… (cap ₹1,50,000)", 150000, 150000), ("Sec 126 (was 80D): health insurance (cap ₹1,00,000 incl. parents)", 0, 100000),
+           ("HRA exemption, Rule 279 (from the HRA tab)", "=HRA!B12", None), ("Sec 22 (was 24(b)): home-loan interest, self-occupied (cap ₹2,00,000)", 0, 200000),
+           ("Sec 124(3) (was 80CCD(1B)): own NPS (cap ₹50,000)", 0, 50000), ("Other deductions you're sure of", 0, None)]
     ws["B7"] = "You enter"; ws["C7"] = "Counted"
     for i, (t, v, cap) in enumerate(ded, 8):
         label(ws, f"A{i}", t)
@@ -249,7 +249,7 @@ def start_sheet(wb):
         ("5. Self-check ట్యాబ్‌లో అన్నీ PASS అని ఉండాలి.", False),
         ("", False),
         ("Yellow cells are for you; don't type over the white ones. If something breaks, make a fresh copy from your link.", False),
-        ("A calculator, not tax, investment or legal advice. Rules for tax year 2026-27 (Income-tax Act 2025), checked 16 Oct 2026. Income above ₹50 lakh: surcharge not included.", False),
+        ("A calculator, not tax, investment or legal advice. Rules for tax year 2026-27 (Income-tax Act 2025), checked 10 Dec 2026. Income above ₹50 lakh: surcharge not included.", False),
         ("Kalpa Labs · Udyam UDYAM-TS-02-0382711 · aakhiil51458@gmail.com", False),
     ]
     for i, (t, b) in enumerate(lines, 4):

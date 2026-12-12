@@ -246,6 +246,15 @@ def text_sheet(wb, title, sub, rows, heads):
     return ws
 
 
+def books_link(exam_id, path=None):
+    """Plain link to the public book list for this kit (shop/books.json), or None while those pages are not live."""
+    cfg = json.loads(pathlib.Path(path or HERE.parent / "shop" / "books.json").read_text(encoding="utf-8"))
+    if not cfg.get("live"): return None
+    for x, ex in cfg["exams"].items():
+        if exam_id in ex.get("kit_ids", []): return f"{cfg['base'].rstrip('/')}/books/{x}/"
+    return None
+
+
 def resources_sheet(wb, exam):
     ws = wb.create_sheet("Resources")
     res = exam.get("resources") or {}
@@ -267,6 +276,9 @@ def resources_sheet(wb, exam):
     block("1 · Official (always check here first)", res.get("official", []), "kind", lambda it: "official", "Official")
     block("2 · Free mock tests", res.get("mocks", []), "kind", lambda it: it.get("note", ""), "Free mock")
     block("3 · Best free YouTube teachers", res.get("channels", []), "subject", lambda it: it.get("lang", ""))
+    bl = books_link(exam["id"])
+    if bl:  # plain link to our own public page; Amazon.in allows no affiliate links inside a document (shop/build_books.py)
+        block("4 · Books worth buying", [{"url": bl, "title": "Our short book list for this exam (opens our website)"}], "kind", lambda it: "our website", "Book list")
     ws.cell(row=r, column=1, value="How to use this kit").font = Font(bold=True, color=HERO, size=12); r += 1
     for line in ("Learn: watch the ▶ video for a topic in Syllabus, then solve 20 questions on it the same day.",
                  "Practise: one free mock a week from the list above; log it in Mocks with your mistakes.",

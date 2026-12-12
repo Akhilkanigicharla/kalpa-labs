@@ -328,5 +328,45 @@
   "status": "NOT_ANNOUNCED",
   "date": null,
   "source": ""
+ },
+ {
+  "exam_id": "upsc-cse-2027",
+  "exam": "UPSC CSE 2027",
+  "exam_te": "",
+  "event": "Notification: CSE 2027",
+  "event_te": "",
+  "status": "CONFIRMED",
+  "date": "2027-01-13",
+  "source": "https://www.upsc.gov.in/examinations/exam-calendar"
+ },
+ {
+  "exam_id": "upsc-cse-2027",
+  "exam": "UPSC CSE 2027",
+  "exam_te": "",
+  "event": "Preliminary exam: CSE 2027",
+  "event_te": "",
+  "status": "CONFIRMED",
+  "date": "2027-05-23",
+  "source": "https://www.upsc.gov.in/examinations/exam-calendar"
+ },
+ {
+  "exam_id": "upsc-cse-2027",
+  "exam": "UPSC CSE 2027",
+  "exam_te": "",
+  "event": "Main exam starts: CSE 2027",
+  "event_te": "",
+  "status": "CONFIRMED",
+  "date": "2027-08-20",
+  "source": "https://www.upsc.gov.in/examinations/exam-calendar"
+ },
+ {
+  "exam_id": "upsc-cse-2027",
+  "exam": "UPSC CSE 2027",
+  "exam_te": "",
+  "event": "Prelims result",
+  "event_te": "",
+  "status": "NOT_ANNOUNCED",
+  "date": null,
+  "source": "https://upsc.gov.in"
  }
 ]

@@ -226,8 +226,14 @@ try {
   await sw.evaluate(() => chrome.storage.local.set({ trialEnds: Date.now() - 1000 }));
   const locked = await popup.evaluate(() => chrome.runtime.sendMessage({ type: "cleanup-preview" }));
   check(!locked.ok && locked.error === "pro", "cleanup is Pro-only for free users after the trial");
+  // hacker checklist (12 Dec 2026): the old hand-set "plan: pro" flag and a made-up key no longer unlock Pro
+  await sw.evaluate(() => chrome.storage.local.set({ plan: "pro", licence: "TLB1.eyJ2IjoxfQ.AAAA" }));
+  const hacked = await popup.evaluate(() => chrome.runtime.sendMessage({ type: "cleanup-preview" }));
+  check(!hacked.ok && hacked.error === "pro", "a hand-set plan flag or fake licence does not unlock Pro");
+  const fake = await popup.evaluate(() => chrome.runtime.sendMessage({ type: "licence-set", text: "TLB1.eyJ2IjoxfQ.AAAA" }));
+  check(!fake.ok, `a made-up licence key is refused (${fake.error})`);
+  await sw.evaluate(() => chrome.storage.local.remove(["plan", "licence"]));
   await sw.evaluate((t) => chrome.storage.local.set({ trialEnds: t }), trialEnds);
-  await sw.evaluate(() => chrome.storage.local.set({ plan: "pro" }));
   // A234 Google Drive backup card: visible for Pro; until the OAuth client id is in the build it says so and can't be pressed
   const opt = await ctx.newPage(); await opt.goto(`chrome-extension://${id}/options.html`); await opt.waitForTimeout(500);
   const dstate = await opt.locator("#drive-state").textContent();

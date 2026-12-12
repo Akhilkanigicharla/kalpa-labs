@@ -7,6 +7,7 @@ import { detectAndParse, newImports, sessionsOf } from "../lib/importers";
 import { changedSince, isEmpty, mergeSessions, moveTab, removeTab, tabAt, version } from "../lib/edit";
 import { exportName, toCsv, toMarkdown, toUrlList } from "../lib/export";
 import { checkMsg, errorText, fromUs, type Msg } from "../lib/messages";
+import { LICENCE_TEXT, publicJwk, verifyLicence } from "../lib/licence";
 import { backoffMs, batchBody, bucket, clean, cleanFeedback, enqueue, FLUSH_AT, POSTHOG, post, type Queued } from "../lib/telemetry";
 import { CAPS, clip, countTabs, fingerprint, iconUrls, restorable, sameKey, type Session } from "../lib/model";
 import { applyEdit, deleteForever, getSession, undoEdit, LIMITS, listSessions, listTrash, pruneAuto, purgeTrash, putSession, restoreAll, trashSession, undeleteSession } from "../lib/store";
@@ -14,11 +15,23 @@ import { BANNER_DAYS, type Banner, type BannerKind, backupDue, bannerSession, cl
 
 export const SNAPSHOT_MINUTES = 5;
 
-/** v0.5: "pro" when a licence is stored OR the 14-day Pro trial is running. planInfo says which. */
+/** v0.5: "pro" when a licence is stored OR the 14-day Pro trial is running. planInfo says which.
+ *  v0.8 (hacker checklist, 12 Dec 2026): "pro" only for a licence key signed by Kalpa Labs (lib/licence.ts); the old
+ *  hand-settable "plan: pro" flag no longer counts. The check is cached per key for an hour (WebCrypto verify is cheap,
+ *  but planInfo runs on every message). */
+const LICENCE_PUB = publicJwk(import.meta.env.WXT_LICENCE_PUBLIC_KEY);
+let licCache: { key: string; at: number; ok: boolean } | null = null;
+async function licenceOk(key: unknown, now: number): Promise<boolean> {
+  if (typeof key !== "string" || !key) return false;
+  if (licCache && licCache.key === key && now - licCache.at < 36e5) return licCache.ok;
+  const ok = (await verifyLicence(key, LICENCE_PUB, now)).ok;
+  licCache = { key, at: now, ok };
+  return ok;
+}
 async function planInfo(now = Date.now()): Promise<{ kind: "free" | "trial" | "pro"; trialEnds: number | null }> {
-  const { plan, trialEnds } = await browser.storage.local.get(["plan", "trialEnds"]);
+  const { licence, trialEnds } = await browser.storage.local.get(["licence", "trialEnds"]);
   const ends = num(trialEnds);
-  return { kind: plan === "pro" ? "pro" : trialActive(ends, now) ? "trial" : "free", trialEnds: ends };
+  return { kind: (await licenceOk(licence, now)) ? "pro" : trialActive(ends, now) ? "trial" : "free", trialEnds: ends };
 }
 async function plan(): Promise<"free" | "pro"> { return (await planInfo()).kind === "free" ? "free" : "pro"; }
 
@@ -298,8 +311,8 @@ async function activeDay(now = Date.now()) {
 }
 /** Starts the 14-day Pro trial once per computer (new installs and everyone updating to 0.5). A licence skips it. */
 async function startTrial(now = Date.now()) {
-  const { trialEnds, plan: lic } = await browser.storage.local.get(["trialEnds", "plan"]);
-  if (num(trialEnds) !== null || lic === "pro") return;
+  const { trialEnds, licence } = await browser.storage.local.get(["trialEnds", "licence"]);
+  if (num(trialEnds) !== null || (await licenceOk(licence, now))) return;
   await browser.storage.local.set({ trialEnds: now + TRIAL_DAYS * 864e5 });
   await track("trial_started", { days: TRIAL_DAYS }, now);
 }
@@ -408,6 +421,14 @@ export default defineBackground(() => {
         case "track": {   // events from our pages (popup opened, one tab opened, upgrade clicked…), checked in lib/telemetry.ts
           let props: Record<string, unknown> = {}; try { props = JSON.parse(msg.text ?? "{}"); } catch { /* ignore bad props */ }
           await track(msg.name ?? "", props && typeof props === "object" ? props : {}); return { ok: true };
+        }
+        case "licence-set": {   // the buyer pastes the key from their receipt; only a key that verifies is stored
+          const key = (msg.text ?? "").replace(/\s+/g, "");
+          const r = await verifyLicence(key, LICENCE_PUB);
+          if (!r.ok) return { ok: false, error: r.reason, message: LICENCE_TEXT[r.reason] };
+          await browser.storage.local.set({ licence: key }); await browser.storage.local.remove("plan");
+          licCache = null;
+          return { ok: true, kind: r.licence.kind, exp: r.licence.exp };
         }
         case "insights-set": {
           const yes = msg.name === "yes";

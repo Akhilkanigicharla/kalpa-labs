@@ -4,7 +4,7 @@
 import { describe, expect, it } from "vitest";
 import { translate } from "../lib/i18n";
 
-export const SAMPLES = [
+const SAMPLES = [
   // popup: tidy tools
   "Snoozed. It comes back 13/12 09:00. Find it in Backups & settings.", "Could not snooze this tab.", "Only web pages can be snoozed.",
   "Private tabs can't be snoozed.", "Pick when it should come back.", "You already have 500 snoozed tabs. Open or cancel some first.",

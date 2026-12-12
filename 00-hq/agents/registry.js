@@ -214,5 +214,6 @@ gtm.push(
   A({ id: "hq.editor", name: "Editor (Sampadak)", unit: "hq", team: "hq", mission: "After every agents run: rank the review pile (world money order, rubric score, claim flags, age) into 00-hq/knowledge/REVIEW-QUEUE.md.", trigger: { event: "agents run" }, runs_as: "code", code: "00-hq/agents/review_queue.py", tokens: 0, kpi: "Akhil reads the top 15, not 170", validator: { checks: ["python3 00-hq/agents/test_quality.py"] } }),
 );
 
+gtm.push(A({ id: "b5.linkmaker", name: "Affiliate Link Maker", unit: "b5", team: "sales", mission: "Before each deals post: turn a deal's product page into an affiliate link through the Cuelinks API, check it lands on the same product, skip the deal otherwise.", trigger: { cron: "with deals-poster.yml (5 slots a day)" }, runs_as: "code", code: "05-deals/site/src/bot/affiliate.py", tokens: 0, kpi: "Every posted deal has an earning link with no hand work", validator: { checks: ["affiliated true from Cuelinks", "redirects end on the same store + product id", "key never printed"] } }));
 const AGENTS = [].concat(...Object.keys(SETUPS).map(setupTeam), platform, hq, game, others, council, gtm);
 module.exports = { AGENTS, SETUPS, DAILY_TOKENS, WORLD_SHARE, PROPOSED_WORLD_SHARE };

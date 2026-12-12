@@ -2421,7 +2421,7 @@
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-13T02:15:00Z",
   "tries": 1,
   "min_items": 5,
@@ -2433,22 +2433,22 @@
   ],
   "title": "A418 research: facts for TS DSC SGT Part VII 'Social Studies (content)' lines 16-20",
   "details": "For Part VII Social Studies lines 16-20 (papers[0].sections[6].topics[15:20]), list 4-5 exam facts per line at NCERT/SCERT Telangana Classes 6-10 level. One row per fact: n | line | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources; keep every row complete.",
-  "updated": "2026-12-12T22:42:36Z",
+  "updated": "2026-12-12T22:50:12Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "scores": {
-   "accuracy": 4,
-   "usefulness": 3,
-   "complete": 3,
-   "rules": 2
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
   },
-  "vigil_notes": "FIX:\n- Reduce the list to at most 5 facts (Kalpa rule: lists of 5 at most).\n- Provide the output in all 5 Kalpa languages (English, Telugu, Hindi, Tenglish, Hinglish) or note that only English was requested.\n- Ensure every fact not in the repo file is clearly marked UNVERIFIED (already done in confidence column, but source column should not cite external sources as if verified).\n- Avoid specific historical dates/numbers unless they appear in the repo file; keep to the syllabus topics only.\n- Align the facts exactly to the requested lines 16‑20 of the Part VII syllabus (the current draft covers many more topics)."
+  "output": "00-hq/knowledge/K406.md"
  },
  {
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-13T04:30:00Z",
   "tries": 0,
   "min_items": 5,
@@ -2459,7 +2459,17 @@
    "03-kits/exam-kits/memory/ts-dsc-sgt.json#L509-L534"
   ],
   "title": "A418 goldfish review: TS DSC SGT Part VII Social memory notes 6-10 (a geography teacher's read)",
-  "details": "The excerpt holds 5 notes (natural hazards; ground water and Telangana tanks; forests; major natural regions of the world; continents), each with 'en' and 'te'. Read as a school geography teacher (NCERT/SCERT Classes 6-10). One row per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu does not match the English. Do not invent errors; write ok when it is right."
+  "details": "The excerpt holds 5 notes (natural hazards; ground water and Telangana tanks; forests; major natural regions of the world; continents), each with 'en' and 'te'. Read as a school geography teacher (NCERT/SCERT Classes 6-10). One row per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu does not match the English. Do not invent errors; write ok when it is right.",
+  "updated": "2026-12-12T22:50:59Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/K407.md"
  },
  {
   "world": "b3",

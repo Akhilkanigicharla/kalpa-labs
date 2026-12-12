@@ -1,7 +1,7 @@
 // Kalpa Thali store app (Android + iPhone, Expo). Same food list, parser, targets, prices and languages as the
 // web app: everything in ../src is shared, so a fix there reaches both. React Native Text never runs markup,
 // so food names and imported files can't inject anything. No microphone or camera permission: people speak
-// through their phone keyboard's mic, and the AI and photo helpers come to the store app with payments (A479).
+// through their phone keyboard's mic, and the AI and photo helpers come to the store app with payments (A488).
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, Pressable, ScrollView, Share, StyleSheet, Switch, Text, TextInput, View, useColorScheme } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';

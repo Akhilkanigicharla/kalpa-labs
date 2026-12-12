@@ -4,7 +4,7 @@ import { TA } from './foods-ta.js';
 // Values are per 100 g of the food as eaten (cooked, home style, "normal" oil), rounded.
 // Source status: "est" = compiled estimate from published Indian food tables and recipe maths,
 // NOT yet cross-checked row by row. Every row must pass the 3-source check (our value, USDA FDC,
-// IFCT 2017 / INDB) in n8n/thali-food-data-qa.json before launch (roadmap A478). Telugu and Hindi
+// IFCT 2017 / INDB) in n8n/thali-food-data-qa.json before launch (roadmap A487). Telugu and Hindi
 // names need a native speaker check, the same as Bhasha Kids (C94).
 //
 // Row: [id, english, telugu, hindi, aliases (roman, space separated), kcal, protein g, carbs g, fat g, fibre g,

@@ -1,6 +1,6 @@
 // Tamil names for the food list (Akhil chose Tamil as the 4th language, 12 Dec 2026), plus roman Tamil words
 // people type ("thayir sadam", "kozhi kuzhambu"). Kept apart from foods.js so the 13-column rows stay readable.
-// Needs a native Tamil speaker check before launch, the same as Telugu and Hindi (roadmap C132).
+// Needs a native Tamil speaker check before launch, the same as Telugu and Hindi (roadmap C134).
 // Entry: id -> [Tamil script name, extra roman aliases (space separated, may be empty)]
 export const TA = {
   'roti': ['சப்பாத்தி', 'chapathi'],

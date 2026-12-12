@@ -20,7 +20,7 @@ rate limit, size caps, origin check, timeouts, no storage. Env set by Akhil in N
 ## n8n (import files, all inactive)
 `n8n/build_workflows.py` writes them. Import in n8n cloud: Workflows → Import from file.
 - `thali-whatsapp-meal-logger.json`: WhatsApp a meal → calories reply + one-tap link into the app (`#say=`). Needs Akhil's Meta WhatsApp number. Go needed.
-- `thali-food-data-qa.json`: checks every dish 3 ways (our table, 2 free models, USDA FoodData Central) and commits a report (A478).
+- `thali-food-data-qa.json`: checks every dish 3 ways (our table, 2 free models, USDA FoodData Central) and commits a report (A487).
 - `thali-health-check.json`: every 6 h, page + AI check, Telegram alert on failure (A334, after go).
 
 ## Run and test
@@ -30,9 +30,21 @@ python3 02-jobcard/apps/thali/test/tap_sweep.py --shots /tmp/shots     # CHROME=
 python3 00-hq/tools/eng_check.py thali --md
 ```
 
+## Store app (`mobile/`, A489)
+Expo SDK 54 (React Native 0.81) for Android and iPhone. It imports the web app's `src/` directly, so foods, the meal
+reader, targets, prices and the four languages are the same code in both apps. Diary on the phone (AsyncStorage).
+No microphone or camera permission: people speak through their keyboard's mic; the AI and photo helpers come with A488.
+```
+cd 02-jobcard/apps/thali/mobile && npm ci --ignore-scripts && npm test          # Jest, 8 tests
+npx expo export --platform web --output-dir dist && python3 test/tap_sweep.py  # 390 px, light + dark
+npx expo start                                                                  # open in Expo Go on a phone
+```
+`npm audit` lists build-tool advisories (glob, tar, postcss, image-size inside the Expo CLI and Metro); they run on
+the build machine, not in the app. Re-check when moving to the next Expo SDK.
+
 ## Before "go"
-1. **A478 food values**: run the QA workflow; a person checks flagged rows against IFCT 2017 / INDB (INDB has no licence file: ask the authors before copying values).
+1. **A487 food values**: run the QA workflow; a person checks flagged rows against IFCT 2017 / INDB (INDB has no licence file: ask the authors before copying values).
 2. **Native speaker check** of Telugu, Hindi and Tamil names and screens (like C94).
-3. **Payments (A479)**: Razorpay (India) / Stripe or Play Billing (abroad) on Akhil's accounts; until then "Start free trial" is local only.
+3. **Payments (A488)**: Razorpay (India) / Stripe or Play Billing (abroad) on Akhil's accounts; until then "Start free trial" is local only.
 4. **A334 after go**: axe pass, uptime + health check, pen-test scan.
 Values are estimates (`src: 'est'`); the app says so on every day view.

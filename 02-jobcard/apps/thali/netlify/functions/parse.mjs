@@ -8,7 +8,7 @@
 //
 // Env (set by Akhil in Netlify, never in code): OPENROUTER_API_KEY, optional AI_MODELS (comma list), ALLOWED_ORIGINS (comma list).
 // Default models are the house picks in 00-hq/log/2026-10-19.md and 07-trading/research/validation/market-benchmark-2026-11-21.md
-// (both vision-capable). OpenRouter free tier: 20 requests/min, 50/day without credits; check before launch (A478).
+// (both vision-capable). OpenRouter free tier: 20 requests/min, 50/day without credits; check before launch (A487).
 
 const MAX_BODY = 1_500_000;      // bytes, fits a ~1 MB JPEG data URL
 const MAX_TEXT = 300;

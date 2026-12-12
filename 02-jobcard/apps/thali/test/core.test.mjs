@@ -190,7 +190,29 @@ test('i18n: every key used in app.js exists in English; Telugu and Hindi are rea
   assert.equal(makeT('te')('today'), 'ఈ రోజు');
   assert.equal(makeT('hi')('progress'), 'प्रगति');
   assert.equal(makeT('te')('pro_photo'), makeT('en')('pro_photo'), 'falls back to English');
-  for (const lang of ['te', 'hi']) for (const v of Object.values(_dicts[lang])) assert.match(v, lang === 'te' ? /[ఀ-౿]/ : /[ऀ-ॿ]/);
+  const SCRIPT = { te: /[ఀ-౿]/, hi: /[ऀ-ॿ]/, ta: /[஀-௿]/ };
+  for (const lang of ['te', 'hi', 'ta']) for (const v of Object.values(_dicts[lang])) assert.match(v, SCRIPT[lang]);
+  assert.equal(makeT('ta')('today'), 'இன்று');
+});
+
+test('Tamil: every dish has a Tamil name, and Tamil meals parse and search', async () => {
+  const { TA } = await import('../src/foods-ta.js');
+  assert.deepEqual(FOODS.filter((f) => !TA[f.id]).map((f) => f.id), [], 'a Tamil name for every dish');
+  assert.deepEqual(Object.keys(TA).filter((id) => !BY_ID.has(id)), [], 'no Tamil row for a dish that does not exist');
+  for (const f of FOODS) assert.match(f.names.ta, /[஀-௿]/, f.id);
+  const ids = (s) => parseMeal(s).items.map((i) => `${i.qty} ${i.unit} ${i.foodId}`);
+  assert.deepEqual(ids('ரெண்டு இட்லி ஒரு கிண்ணம் சாம்பார்'), ['2 piece idli', '1 katori sambar']);
+  assert.deepEqual(ids('அரை கிண்ணம் தயிர் சாதம்'), ['0.5 katori curd-rice']);
+  assert.deepEqual(ids('௨ வடை'), ['2 piece vada'], 'Tamil digits');
+  assert.deepEqual(ids('irandu dosai, oru kinnam sambar'), ['2 piece dosa', '1 katori sambar']);
+  assert.deepEqual(ids('thayir sadam matrum urugai'), ['1 katori curd-rice', '1 tbsp pickle']);
+  assert.deepEqual(ids('naalu idli saapten'), ['4 piece idli']);
+  assert.equal(search('தயிர்')[0].id, 'curd');
+  assert.equal(search('dosai')[0].id, 'dosa');
+  assert.equal(bestFood('kozhi kuzhambu').id, 'chicken-curry');
+  assert.equal(bestFood('meen varuval').id, 'fish-fry');
+  assert.equal(parseMeal('rice then dal').items.some((i) => i.foodId === 'honey'), false, '"then" is not honey');
+  assert.equal(sanitize({ prefs: { lang: 'ta' } }).prefs.lang, 'ta');
 });
 
 test('AI items: our food values win, AI estimates are validated', () => {

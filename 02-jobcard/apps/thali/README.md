@@ -4,7 +4,7 @@
 (https://claude.ai/artifact/EZhDZdn6NMxvVpRd1MLvtJ, option D: one app, two prices). Akhil said "Do it" on 8 Dec 2026.
 
 ## What it does
-- **140 Indian dishes** in English, Telugu and Hindi with katori / roti / piece / plate / glass portions (`src/foods.js`).
+- **140 Indian dishes** in English, Telugu, Hindi and Tamil (Tamil added 12 Dec 2026, Akhil's pick) with katori / roti / piece / plate / glass portions (`src/foods.js`).
 - **Say or type a meal** the way people talk: "rendu idli, oka katori sambar", "2 roti aur ek katori dal", "రెండు ఇడ్లీ ఒక కప్పు టీ". Offline, ₹0 per log (`src/parse.js`). Voice uses the phone's own speech typing.
 - **Oil level** per dish: less oil / home style / restaurant.
 - **Daily target**: Mifflin-St Jeor, Asian BMI bands, protein per kg, safety floors (no loss target for under-18s or pregnancy) (`src/nutrition.js`).
@@ -32,7 +32,7 @@ python3 00-hq/tools/eng_check.py thali --md
 
 ## Before "go"
 1. **A478 food values**: run the QA workflow; a person checks flagged rows against IFCT 2017 / INDB (INDB has no licence file: ask the authors before copying values).
-2. **Native speaker check** of Telugu and Hindi names and screens (like C94).
+2. **Native speaker check** of Telugu, Hindi and Tamil names and screens (like C94).
 3. **Payments (A479)**: Razorpay (India) / Stripe or Play Billing (abroad) on Akhil's accounts; until then "Start free trial" is local only.
 4. **A334 after go**: axe pass, uptime + health check, pen-test scan.
 Values are estimates (`src: 'est'`); the app says so on every day view.

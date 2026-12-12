@@ -6,8 +6,9 @@
 @font-face{font-family:"Anek Telugu";src:url(fonts/anek-telugu-telugu-400-normal.woff) format("woff");font-weight:400 600;font-display:swap}
 @font-face{font-family:"Anek Telugu";src:url(fonts/anek-telugu-telugu-700-normal.woff) format("woff");font-weight:700;font-display:swap}
 @font-face{font-family:"Anek Devanagari";src:url(fonts/anek-devanagari-devanagari-700-normal.woff) format("woff");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Anek Tamil";src:url(fonts/anek-tamil-tamil-700-normal.woff) format("woff");font-weight:400 700;font-display:swap}
 :root{--world:var(--l2);--ease-out:cubic-bezier(.23,1,.32,1);--tap:48px;--tabs:68px;
-  --f-body:"Anek Latin","Anek Telugu","Anek Devanagari",ui-sans-serif,system-ui,sans-serif}
+  --f-body:"Anek Latin","Anek Telugu","Anek Devanagari","Anek Tamil",ui-sans-serif,system-ui,sans-serif}
 *{box-sizing:border-box}
 html{scroll-padding:16px 0 calc(var(--tabs) + 32px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;background:var(--bg)}
 body{margin:0;min-height:100dvh;color:var(--fg);font:400 16px/1.5 var(--f-body);background:var(--bg);
@@ -154,5 +155,5 @@ details summary{min-height:44px;display:flex;align-items:center;font-weight:600;
 .nf{max-width:520px;margin:15vh auto 0;padding:24px;display:grid;gap:16px;text-align:center}
 @media (max-width:360px){.summary{grid-template-columns:1fr;justify-items:center}.grid2{grid-template-columns:1fr}}
 /* Rozha One and the mono face are Latin only: Telugu and Hindi headings use Anek (same family as body) so letters don't break apart */
-:lang(te) :is(h1,h2,.brand b,.brand small),:lang(hi) :is(h1,h2,.brand b,.brand small){font-family:"Anek Telugu","Anek Devanagari",var(--f-body);font-weight:700;letter-spacing:0;text-transform:none}
-:lang(te) h1,:lang(hi) h1{font-size:25px} :lang(te) h2,:lang(hi) h2{font-size:19px}
+:lang(te) :is(h1,h2,.brand b,.brand small),:lang(hi) :is(h1,h2,.brand b,.brand small),:lang(ta) :is(h1,h2,.brand b,.brand small){font-family:"Anek Telugu","Anek Devanagari","Anek Tamil",var(--f-body);font-weight:700;letter-spacing:0;text-transform:none}
+:lang(te) h1,:lang(hi) h1,:lang(ta) h1{font-size:25px} :lang(te) h2,:lang(hi) h2,:lang(ta) h2{font-size:19px}

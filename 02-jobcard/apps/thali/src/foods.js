@@ -1,3 +1,5 @@
+import { TA } from './foods-ta.js';
+
 // Kalpa Thali seed food list: common Indian home, tiffin, street and diaspora foods.
 // Values are per 100 g of the food as eaten (cooked, home style, "normal" oil), rounded.
 // Source status: "est" = compiled estimate from published Indian food tables and recipe maths,
@@ -177,7 +179,8 @@ export const UNITS = {
 };
 
 export const FOODS = ROWS.map(([id, en, te, hi, aliases, kcal, p, c, f, fib, unit, units, tags]) => Object.freeze({
-  id, names: Object.freeze({ en, te, hi }), aliases: aliases.split(' '),
+  id, names: Object.freeze({ en, te, hi, ta: TA[id]?.[0] || en }),
+  aliases: [...aliases.split(' '), ...(TA[id]?.[1] ? TA[id][1].split(' ') : [])],
   per100: Object.freeze({ kcal, p, c, f, fib }), unit, units: Object.freeze({ g: 1, ...units }),
   tags: tags.split(' '), src: 'est',
 }));

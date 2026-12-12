@@ -38,7 +38,7 @@ export function rateLimited(ip, now = Date.now()) {
 /** Validate the request body. Returns { ok, text?, image?, lang } or { ok:false, error }. */
 export function validateBody(b) {
   if (!b || typeof b !== 'object' || Array.isArray(b)) return { ok: false, error: 'bad_json' };
-  const lang = ['en', 'te', 'hi'].includes(b.lang) ? b.lang : 'en';
+  const lang = ['en', 'te', 'hi', 'ta'].includes(b.lang) ? b.lang : 'en';
   const text = typeof b.text === 'string' ? b.text.replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, MAX_TEXT) : '';
   let image = '';
   if (typeof b.image === 'string' && b.image) {

@@ -18,7 +18,7 @@ const CANON = new Map(Object.entries({
   dal: 'pappu', pappu: 'pappu', curd: 'curd', dahi: 'curd', perugu: 'curd', paneer: 'paneer', chicken: 'chicken-curry',
   roti: 'roti', rice: 'rice', egg: 'egg-boiled', eggs: 'egg-boiled', fish: 'fish-curry', mutton: 'mutton-curry', dosa: 'dosa',
   chai: 'tea', tea: 'tea', coffee: 'coffee', milk: 'milk', biryani: 'chicken-biryani', paratha: 'paratha', curry: 'mixed-veg',
-  sabji: 'mixed-veg', kura: 'mixed-veg', chutney: 'coconut-chutney', pickle: 'pickle', halwa: 'gajar-halwa', laddu: 'laddu',
+  sabji: 'mixed-veg', kura: 'mixed-veg', kuzhambu: 'mixed-veg', sadam: 'rice', soru: 'rice', thayir: 'curd', kozhi: 'chicken-curry', meen: 'fish-curry', muttai: 'egg-boiled', paruppu: 'pappu', dosai: 'dosa', vadai: 'vada', poriyal: 'mixed-veg', kootu: 'mixed-veg', chutney: 'coconut-chutney', pickle: 'pickle', halwa: 'gajar-halwa', laddu: 'laddu',
 }).map(([k, v]) => [fold(k), v]));
 
 // Aliases are stored space-separated, so phrases ("kodi kura") are rebuilt as 1- to 3-word windows.
@@ -31,7 +31,7 @@ function windows(words) {
 const INDEX = FOODS.map((f) => ({
   food: f,
   keys: [...new Set([f.names.en, ...windows(f.aliases), f.id.replace(/-/g, ' ')].map(fold))],
-  script: [f.names.te, f.names.hi].map((s) => s.normalize('NFC')),
+  script: [f.names.te, f.names.hi, f.names.ta].map((s) => s.normalize('NFC')),
 }));
 
 function scoreKey(q, key) {
@@ -62,6 +62,7 @@ export function search(query, { limit = 12, veg = false, vrat = false } = {}) {
       else if (k.startsWith(qs)) s = Math.max(s, 85);
       else if (qs.length >= 2 && k.includes(qs)) s = Math.max(s, 50);
     }
+    if (CANON.get(q) === f.id) s = 101; // a bare everyday word ("dosai") lists the everyday dish first
     if (s > 0) out.push({ food: f, score: s });
   }
   out.sort((a, b) => b.score - a.score || a.food.names.en.length - b.food.names.en.length);

@@ -1,4 +1,4 @@
-// Screen text in English, Telugu and Hindi. Telugu and Hindi need a native speaker check before launch
+// Screen text in English, Telugu, Hindi and Tamil (Tamil added 12 Dec 2026). Telugu, Hindi and Tamil need a native speaker check before launch
 // (same rule as Bhasha Kids, C94). Missing keys fall back to English, then to the key itself.
 const EN = {
   app: 'Thali', tagline: 'Indian food calorie tracker',
@@ -8,12 +8,12 @@ const EN = {
   protein: 'Protein', carbs: 'Carbs', fat: 'Fat', fibre: 'Fibre',
   add: 'Add', add_food: 'Add food', add_all: 'Add all', remove: 'Remove', cancel: 'Cancel', save: 'Save', back: 'Back', done: 'Done', change: 'Change',
   empty_meal: 'Nothing logged yet.', empty_day: 'Log your first meal: tap Log, then say or type what you ate.',
-  say_or_type: 'Say or type your meal', say_hint: 'Example: "2 idli, 1 katori sambar" or "rendu roti, oka katori pappu"',
+  say_or_type: 'Say or type your meal', say_hint: 'Example: "2 idli, 1 katori sambar", "rendu roti, oka katori pappu" or "irandu dosai, oru tumbler kaapi"',
   speak: 'Speak', listening: 'Listening… speak now', no_mic: 'Voice typing is not available in this browser. Type instead.',
   read_meal: 'Read my meal', found: 'We found', not_found: 'Not in our list yet:',
   ask_ai: 'Ask AI to estimate', ai_busy: 'Asking AI…', ai_failed: 'AI is not reachable right now. Pick the food from the list instead.',
   ai_note: 'AI estimate: check the amount.', pro_only: 'Pro feature',
-  search_food: 'Search food (English, తెలుగు, हिंदी)', no_results: 'No match. Add it as your own food.', recent: 'Recent',
+  search_food: 'Search food (English, తెలుగు, हिंदी, தமிழ்)', no_results: 'No match. Add it as your own food.', recent: 'Recent',
   qty: 'How much', unit_g: 'grams', unit_katori: 'katori', unit_plate: 'plate', unit_piece: 'piece', unit_slice: 'slice', unit_glass: 'glass',
   unit_cup: 'cup', unit_tbsp: 'tbsp', unit_tsp: 'tsp', unit_handful: 'handful', unit_scoop: 'scoop',
   oil: 'Oil', oil_less: 'Less oil', oil_home: 'Home style', oil_restaurant: 'Restaurant',
@@ -93,9 +93,30 @@ const HI = {
   backup: 'कॉपी सेव करें', delete_all: 'मेरा सारा डेटा मिटाएँ', added: 'जोड़ा गया', photo: 'फ़ोटो',
 };
 
-const DICTS = { en: EN, te: TE, hi: HI };
-export const LANGS = [['en', 'English'], ['te', 'తెలుగు'], ['hi', 'हिंदी']];
-export const SPEECH_LANG = { en: 'en-IN', te: 'te-IN', hi: 'hi-IN' };
+const TA = {
+  app: 'தாலி', tagline: 'இந்திய உணவு கலோரி டிராக்கர்',
+  today: 'இன்று', log: 'பதிவு', progress: 'முன்னேற்றம்', settings: 'அமைப்புகள்',
+  breakfast: 'காலை உணவு', lunch: 'மதிய உணவு', snacks: 'சிற்றுண்டி', dinner: 'இரவு உணவு',
+  kcal_left: 'கலோரி மீதம்', kcal_over: 'கலோரி அதிகம்', eaten: 'சாப்பிட்டது', target: 'இலக்கு',
+  protein: 'புரதம்', carbs: 'மாவுச்சத்து', fat: 'கொழுப்பு', fibre: 'நார்ச்சத்து',
+  add: 'சேர்', add_food: 'உணவு சேர்', add_all: 'எல்லாம் சேர்', remove: 'நீக்கு', cancel: 'ரத்து', save: 'சேமி', back: 'பின்', done: 'முடிந்தது', change: 'மாற்று',
+  empty_meal: 'இன்னும் எதுவும் பதிவு செய்யவில்லை.', empty_day: 'முதல் உணவைப் பதிவு செய்யுங்கள்: பதிவு அழுத்தி, என்ன சாப்பிட்டீர்கள் என்று சொல்லுங்கள் அல்லது டைப் செய்யுங்கள்.',
+  say_or_type: 'உங்கள் உணவைச் சொல்லுங்கள் அல்லது டைப் செய்யுங்கள்', say_hint: 'உதா: "ரெண்டு இட்லி, ஒரு கிண்ணம் சாம்பார்"',
+  speak: 'பேசுங்கள்', listening: 'கேட்கிறோம்… இப்போது பேசுங்கள்', no_mic: 'இந்த பிரவுசரில் குரல் டைப்பிங் இல்லை. டைப் செய்யுங்கள்.',
+  read_meal: 'என் உணவைப் படி', found: 'கிடைத்தவை', not_found: 'எங்கள் பட்டியலில் இன்னும் இல்லை:',
+  search_food: 'உணவைத் தேடுங்கள்', no_results: 'கிடைக்கவில்லை. உங்கள் சொந்த உணவாகச் சேருங்கள்.', recent: 'சமீபத்தியவை',
+  qty: 'எவ்வளவு', oil: 'எண்ணெய்', oil_less: 'குறைந்த எண்ணெய்', oil_home: 'வீட்டுச் சமையல்', oil_restaurant: 'ஹோட்டல்',
+  meal: 'உணவு', setup_title: 'உங்கள் தினசரி இலக்கு', setup_intro: 'நான்கு கேள்விகள். உங்கள் பதில்கள் இந்த போனிலேயே இருக்கும்.',
+  age: 'வயது', sex: 'பாலினம்', female: 'பெண்', male: 'ஆண்', height: 'உயரம் (செ.மீ)', weight: 'எடை (கிலோ)',
+  goal: 'உங்கள் இலக்கு', lose: 'எடை குறைக்க', maintain: 'இப்படியே இருக்க', gain: 'எடை கூட்ட',
+  see_target: 'என் இலக்கைக் காட்டு', start: 'பதிவு தொடங்கு', week: 'கடந்த 7 நாட்கள்', streak: 'நாட்கள் தொடர்ச்சி',
+  weight_log: 'எடை', language: 'மொழி', plan: 'உங்கள் திட்டம்', free: 'இலவசம்', start_trial: '7 நாள் இலவச சோதனை',
+  backup: 'நகல் சேமி', delete_all: 'என் தரவு முழுவதையும் அழி', added: 'சேர்க்கப்பட்டது', photo: 'புகைப்படம்',
+};
+
+const DICTS = { en: EN, te: TE, hi: HI, ta: TA };
+export const LANGS = [['en', 'English'], ['te', 'తెలుగు'], ['hi', 'हिंदी'], ['ta', 'தமிழ்']];
+export const SPEECH_LANG = { en: 'en-IN', te: 'te-IN', hi: 'hi-IN', ta: 'ta-IN' };
 
 export function makeT(lang) {
   const d = DICTS[lang] || EN;

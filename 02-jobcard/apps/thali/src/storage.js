@@ -44,7 +44,7 @@ export function sanitize(input) {
   const s = emptyState();
   if (!input || typeof input !== 'object') return s;
   const prefs = input.prefs || {};
-  s.prefs = { lang: ['en', 'te', 'hi'].includes(prefs.lang) ? prefs.lang : 'en', veg: !!prefs.veg,
+  s.prefs = { lang: ['en', 'te', 'hi', 'ta'].includes(prefs.lang) ? prefs.lang : 'en', veg: !!prefs.veg,
     theme: ['auto', 'light', 'dark'].includes(prefs.theme) ? prefs.theme : 'auto', vrat: !!prefs.vrat };
   if (input.profile && typeof input.profile === 'object') {
     const p = input.profile;

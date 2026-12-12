@@ -113,6 +113,13 @@ def main():
             check("today-te")
             tab(pg, "settings"); pg.click("label.seg-o:has-text('हिंदी')"); pg.wait_for_timeout(300); tab(pg, "log")
             check("log-hi")
+            tab(pg, "settings"); pg.click("label.seg-o:has-text('தமிழ்')"); pg.wait_for_timeout(300); tab(pg, "log")
+            pg.fill("#say", "ரெண்டு இட்லி, ஒரு கிண்ணம் சாம்பார், irandu dosai")
+            pg.click("text=என் உணவைப் படி"); pg.wait_for_selector("text=கிடைத்தவை")
+            check("log-ta")
+            pg.click("button:has-text('எல்லாம் சேர்')"); pg.wait_for_selector(".summary")
+            assert "இன்று" in pg.inner_text("main") and "இட்லி" in pg.inner_text("main"), "Tamil not applied"
+            check("today-ta")
             # 7 WhatsApp deep link
             pg.goto(url + "#say=" + "2%20idli%2C%201%20katori%20sambar", wait_until="load"); pg.wait_for_timeout(500)
             assert pg.locator(".entries li").count() >= 2, "deep link did not read the meal"
@@ -125,7 +132,7 @@ def main():
     srv.shutdown()
     for x in problems:
         print("FAIL", x)
-    print("PASS tap sweep (thali, 9 screens x light+dark + 404)" if not problems else f"{len(problems)} problem(s)")
+    print("PASS tap sweep (thali, 11 screens x light+dark + 404)" if not problems else f"{len(problems)} problem(s)")
     sys.exit(1 if problems else 0)
 
 

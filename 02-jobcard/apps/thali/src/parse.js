@@ -6,6 +6,7 @@
 import { bestFood, fold } from './search.js';
 
 const DIGITS = { '౦': 0, '౧': 1, '౨': 2, '౩': 3, '౪': 4, '౫': 5, '౬': 6, '౭': 7, '౮': 8, '౯': 9,
+  '௦': 0, '௧': 1, '௨': 2, '௩': 3, '௪': 4, '௫': 5, '௬': 6, '௭': 7, '௮': 8, '௯': 9,
   '०': 0, '१': 1, '२': 2, '३': 3, '४': 4, '५': 5, '६': 6, '७': 7, '८': 8, '९': 9 };
 
 // Keys are folded (see search.fold) so spelling variants meet: "teen"/"tin", "aadha"/"ada".
@@ -18,6 +19,10 @@ const NUMBER_WORDS = new Map(Object.entries({
   // Hindi (roman)
   ek: 1, do: 2, tin: 3, teen: 3, char: 4, chaar: 4, panch: 5, paanch: 5, che: 6, chhe: 6, sat: 7, saat: 7, nau: 9, das: 10,
   ada: 0.5, adha: 0.5, aadha: 0.5, aadhi: 0.5, dedh: 1.5, dhai: 2.5, sava: 1.25,
+  // Tamil (roman); "rendu" and "aaru" are the same as Telugu
+  oru: 1, onnu: 1, irandu: 2, moonu: 3, munu: 3, naalu: 4, nalu: 4, anju: 5, ainthu: 5, ezhu: 7, ettu: 8, ombodhu: 9, onbathu: 9, pathu: 10, arai: 0.5,
+  // Tamil script
+  'ஒரு': 1, 'ஒன்று': 1, 'இரண்டு': 2, 'ரெண்டு': 2, 'மூன்று': 3, 'நான்கு': 4, 'நாலு': 4, 'ஐந்து': 5, 'அஞ்சு': 5, 'ஆறு': 6, 'ஏழு': 7, 'எட்டு': 8, 'ஒன்பது': 9, 'பத்து': 10, 'அரை': 0.5,
   // Telugu script
   'ఒక': 1, 'ఒకటి': 1, 'రెండు': 2, 'మూడు': 3, 'నాలుగు': 4, 'ఐదు': 5, 'ఆరు': 6, 'ఏడు': 7, 'ఎనిమిది': 8, 'తొమ్మిది': 9, 'పది': 10, 'అర': 0.5,
   // Hindi script
@@ -33,23 +38,26 @@ const UNIT_WORDS = new Map(Object.entries({
   chencha: 'tbsp', tsp: 'tsp', teaspoon: 'tsp', handful: 'handful', gupedu: 'handful', mutthi: 'handful', scoop: 'scoop', scoops: 'scoop',
   g: 'g', gm: 'g', gms: 'g', gram: 'g', grams: 'g', ml: 'g', ladle: 'katori', karchi: 'katori', gareta: 'katori',
   'కటోరి': 'katori', 'గిన్నె': 'katori', 'కప్పు': 'cup', 'గ్లాసు': 'glass', 'గ్లాస్': 'glass', 'ప్లేట్': 'plate', 'ముక్క': 'piece', 'ముక్కలు': 'piece', 'చెంచా': 'tbsp', 'గుప్పెడు': 'handful',
+  kinnam: 'katori', karandi: 'katori', tumbler: 'glass', dumbler: 'glass', thattu: 'plate', thundu: 'piece',
+  'கிண்ணம்': 'katori', 'கரண்டி': 'katori', 'கப்': 'cup', 'டம்ளர்': 'glass', 'கிளாஸ்': 'glass', 'தட்டு': 'plate', 'பிளேட்': 'plate', 'துண்டு': 'piece', 'ஸ்பூன்': 'tbsp', 'கைப்பிடி': 'handful',
   'कटोरी': 'katori', 'कप': 'cup', 'गिलास': 'glass', 'प्लेट': 'plate', 'टुकड़ा': 'piece', 'पीस': 'piece', 'चम्मच': 'tbsp', 'मुट्ठी': 'handful',
 }).map(([k, v]) => [fold(k), v]));
 
 // Words that join items ("and", "with") in the three languages; also commas, "+" and full stops.
-const SPLIT = /\s*(?:,|\+|&|\.|;|\band\b|\bwith\b|\bplus\b|\baur\b|\bor\b|\bmariyu\b|\btho\b|\bthoti\b|\bsaath\b|\bke saath\b|మరియు|और|के साथ)\s*/iu;
+const SPLIT = /\s*(?:,|\+|&|\.|;|\band\b|\bwith\b|\bplus\b|\baur\b|\bor\b|\bmariyu\b|\btho\b|\bthoti\b|\bsaath\b|\bke saath\b|\bmatrum\b|మరియు|மற்றும்|और|के साथ)\s*/iu;
 // Filler words that carry no food or amount ("I had", "tinnanu", "khaya").
 const FILLER = new Set(['i', 'had', 'ate', 'have', 'eaten', 'my', 'for', 'breakfast', 'lunch', 'dinner', 'snack', 'snacks', 'today', 'of',
   'tinnanu', 'tinna', 'tagganu', 'tagina', 'khaya', 'khayi', 'piya', 'pi', 'liya', 'li', 'maine', 'mene', 'nenu', 'tiffin', 'lo', 'me', 'mein',
-  'some', 'the', 'just', 'only', 'bas', 'konchem', 'thoda'].map(fold));
-const OIL_WORDS = { less: /\b(less oil|low oil|no oil|takkuva nune|kam tel|oil free)\b/i, restaurant: /\b(restaurant|hotel|outside|bayata|bahar ka|dhaba)\b/i };
+  'some', 'the', 'just', 'only', 'bas', 'konchem', 'thoda',
+  'saapten', 'sapten', 'saapiten', 'saapitten', 'kudichen', 'konjam', 'சாப்பிட்டேன்', 'குடித்தேன்', 'குடிச்சேன்', 'கொஞ்சம்'].map(fold));
+const OIL_WORDS = { less: /\b(less oil|low oil|no oil|takkuva nune|kam tel|kammi ennai|oil free)\b/i, restaurant: /\b(restaurant|hotel|outside|bayata|bahar ka|dhaba)\b/i };
 
 const MAX_TEXT = 300;
 const MAX_ITEMS = 12;
 
 /** Parse one sentence. Returns { items: [{foodId, qty, unit, phrase}], unknown: [phrase], oil }. */
 export function parseMeal(text) {
-  const clean = String(text || '').slice(0, MAX_TEXT).replace(/[౦-౯०-९]/g, (d) => DIGITS[d]);
+  const clean = String(text || '').slice(0, MAX_TEXT).replace(/[౦-౯०-९௦-௯]/g, (d) => DIGITS[d]);
   const oil = OIL_WORDS.less.test(clean) ? 'less' : OIL_WORDS.restaurant.test(clean) ? 'restaurant' : 'home';
   const chunks = clean.split(SPLIT).map((s) => s.trim()).filter(Boolean);
   const items = [];

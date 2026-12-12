@@ -55,6 +55,8 @@ test('rate limit: 9th request in a minute from one IP gets 429', () => {
 test('validation caps text and rejects oversize images; cleaning drops impossible values', () => {
   assert.equal(validateBody({ text: 'a'.repeat(5000) }).text.length, 300);
   assert.equal(validateBody({ image: 'data:image/jpeg;base64,' + 'A'.repeat(1_600_000) }).ok, false);
+  assert.equal(validateBody({ text: '2 idli', lang: 'ta' }).lang, 'ta');
+  assert.equal(validateBody({ text: '2 idli', lang: 'xx' }).lang, 'en');
   assert.equal(validateBody([]).ok, false);
   assert.equal(cleanItems('no json here'), null);
   assert.deepEqual(cleanItems({ items: [{ name: 'oil', grams: 10, kcal: 500, protein: 0, carbs: 0, fat: 10 }] }), [], 'denser than oil is impossible');

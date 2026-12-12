@@ -506,21 +506,21 @@
    "04-extensions/design/ux-check.md",
    "04-extensions/README.md"
   ],
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-13T00:00:00Z",
   "recurring": "enhance",
-  "updated": "2026-12-12T18:57:25Z",
+  "updated": "2026-12-12T19:54:03Z",
   "kind": "indic",
   "model": "qwen/qwen3.8-27b",
   "vmodel": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 2,
-   "complete": 3,
-   "rules": 2
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- Mark file paths (`popup/main.ts`, `popup/views/empty-state.html`, `i18n/te.json`) and code-structure claims as UNVERIFIED (not in repo files).\n- Row 1 (Optimistic UI) already ✅: Save shows \"Saved N tabs\" instantly; \"Faster Save Feedback\" may be redundant.\n- Row 5 (Empty states) already ✅: \"Nothing saved yet.\" passes; proposed rewrite is a suggestion, not a verified gap.\n- i18n.e2e.mjs tests 6 languages — verify Telugu is missing before proposing `te.json`.\n- \"All changes based on existing code structure\" is unverified; mark UNVERIFIED."
+  "output": "00-hq/knowledge/R-b4-enhance-20261213.md"
  },
  {
   "id": "R-b4-outreach-20261213",
@@ -537,17 +537,17 @@
   "created": "2026-12-13T00:00:00Z",
   "recurring": "outreach",
   "playbook": "sales-offer-lead-gen-strategist",
-  "updated": "2026-12-12T18:54:50Z",
+  "updated": "2026-12-12T19:52:07Z",
   "kind": "reasoning",
   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "vmodel": "openai/gpt-oss-120b",
   "scores": {
-   "accuracy": 5,
-   "usefulness": 3,
-   "complete": 2,
-   "rules": 5
+   "accuracy": 2,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 3
   },
-  "tries": 1,
-  "vigil_notes": "FIX:\n- Add a clear invitation to join the “first‑10 early‑list” for Tab Lifeboat’s free 14‑day pilot.\n- Mention that spots are limited to the first 10 customers who sign up.\n- Keep the call‑to‑action simple (e.g., “Reply ‘JOIN’ to this thread” or “Click the link to claim your spot”) and avoid any price or purchase language.\n- Ensure the draft still says “Free core, Pro later” without specifying Pro pricing.\n- Keep the tone short, friendly, and in English (or optionally in Tenglish/Hinglish)."
+  "tries": 2,
+  "vigil_notes": "FIX:\n- Mark the “free 14‑day pilot” claim as **UNVERIFIED** (or remove it) because the repo only confirms a free plan, not a pilot.\n- Rephrase “first‑10 early‑list for a free 14‑day pilot” to “first‑10 early‑list for a free trial of the Tab Lifeboat free plan” and note it is **UNVERIFIED** if still uncertain.\n- Remove “Click the link to claim your spot” or replace with a generic call‑to‑action (e.g., “Reply JOIN”) since no link is provided.\n- Ensure no mention of payment or pricing beyond the free plan, which is already compliant.\n- Keep the language in English (or one of the allowed languages) and avoid any personal data."
  }
 ]

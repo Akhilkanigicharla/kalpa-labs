@@ -29,7 +29,7 @@ competitor study, and a solid new version with Google backup. Research: `researc
 
 Free stays as it is (unlimited saving, restoring, imports, last 3 snapshots, backup file). Old yearly keys still work.
 
-## Proposed prices (waiting on Akhil's yes; one line each in `lib/feedback.ts`)
+## Prices (approved by Akhil 12 Dec 2026, 19:28 IST; one line each in `lib/feedback.ts`)
 | Plan | USD | EUR | INR |
 |---|---|---|---|
 | Weekly | $1.99 | €1.99 | ₹99 |

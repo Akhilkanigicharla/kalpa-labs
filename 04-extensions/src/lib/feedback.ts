@@ -42,7 +42,7 @@ export const trialActive = (ends: number | null, now = Date.now()) => ends !== n
 export const daysLeft = (ends: number | null, now = Date.now()) => (ends !== null && ends > now ? Math.ceil((ends - now) / 864e5) : 0);
 /** "Why did you leave?" page, shown by the browser after an uninstall. Sends only if the person presses Send there. */
 export const UNINSTALL_PAGE = "https://akhilkanigicharla.github.io/kalpa-labs/uninstall.html";
-/** v2.0 prices (Akhil 12 Dec 2026: weekly "like 2 or 1", monthly and lifetime). PROPOSED, waiting on his yes; research
+/** v2.0 prices (Akhil 12 Dec 2026: weekly "like 2 or 1", monthly and lifetime). Approved by Akhil 12 Dec 2026 19:28 IST; research
  *  in /mnt/project-files/tab-lifeboat-2/research/. INR for India, EUR across Europe, USD elsewhere. Order = the cards. */
 export const PRICES = {
   week: { usd: "$1.99", eur: "€1.99", inr: "₹99", per: "/week" },

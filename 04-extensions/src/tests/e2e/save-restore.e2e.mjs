@@ -115,6 +115,16 @@ try {
   await popup.keyboard.type("page /b"); await popup.waitForTimeout(500);
   const hitN = await popup.locator("#hits [role=option]").count();
   check(hitN >= 1 && (await popup.locator("#hits").textContent()).includes("/b"), `popup search finds ${hitN} saved tab(s)`);
+  // v2.1 quick switch: a page that is open right now comes first ("Open now") and Enter brings it to the front
+  const openN = await popup.locator("#hits [role=option]", { hasText: "Open now" }).count();
+  if (openN) {
+    check((await popup.locator("#hits [role=option]").first().textContent()).includes("Open now"), `open tabs come first in search (${openN} open, ${hitN - openN} saved)`);
+    await popup.keyboard.press("Enter"); await popup.waitForTimeout(400);
+    const act = await popup.evaluate(async () => (await chrome.tabs.query({ active: true })).map((t) => t.url ?? "").join(" "));
+    check(/\/b\b/.test(act), `Enter on an open tab switches to it instead of opening a copy: ${act}`);
+    await popup.bringToFront(); await popup.locator("#find").focus();
+    for (let i = 0; i < openN; i++) await popup.keyboard.press("ArrowDown");   // move to the first saved-tab hit
+  }
   const newTab = ctx.waitForEvent("page");
   await popup.keyboard.press("Enter");
   const opened = await newTab; await opened.waitForLoadState().catch(() => {});

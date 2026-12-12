@@ -75,6 +75,16 @@ describe("restore asks first above 100 tabs; Open them anyway", () => {
     expect([st.textContent, b.textContent]).toEqual(["Opened 90, skipped 11 already open, they load when clicked", "Open 11 anyway"]);
     await b.onclick!(); expect(sent[1]).toEqual({ type: "restore", id: "s1", name: "dupes" }); expect(st.textContent).toBe("Opened 90 again");
   });
+  it("a refused \"Open N anyway\" (another session restored since) goes back to Restore", async () => {
+    const sent: object[] = []; const replies = [{ ok: true, tabs: 3, asleep: 0, alreadyOpen: 2 }, { ok: false, error: "Press Restore again to check which pages are open." }];
+    const send = async <T,>(m: object) => { sent.push(m); return replies[sent.length - 1] as unknown as T & { ok: boolean } };
+    const b = btn(), st = { textContent: "" };
+    wireRestore(b as unknown as HTMLButtonElement, st as unknown as HTMLElement, "A", 5, send);
+    await b.onclick!(); expect(b.textContent).toBe("Open 2 anyway");
+    await b.onclick!(); expect([st.textContent, b.textContent]).toEqual(["Press Restore again to check which pages are open.", "Restore"]);
+    replies.push({ ok: true, tabs: 0, asleep: 0, alreadyOpen: 5 }); await b.onclick!();
+    expect(sent[2]).toEqual({ type: "restore", id: "A" });
+  });
   it("100 tabs or fewer open at once; errors are shown, not thrown", async () => {
     const send = async <T,>() => ({ ok: false, error: "Already restoring. One moment." }) as unknown as T & { ok: boolean };
     const b = btn(), st = { textContent: "" };

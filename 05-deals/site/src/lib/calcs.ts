@@ -12,7 +12,7 @@ export interface Calc {
   fields: Field[]; compute: (v: Record<string, number | string>) => Row[]; faqs: Faq[];
 }
 
-const n = (v: number | string) => Number(String(v).replace(/[,₹\s]/g, "")) || 0;
+const n = (v: number | string) => Math.max(0, Number(String(v).replace(/[,₹\s]/g, "")) || 0);
 const pct = (v: number | string) => n(v) / 100;
 
 export const CALCS: Calc[] = [

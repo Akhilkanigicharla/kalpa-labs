@@ -73,7 +73,7 @@ test('undo removes a mistaken tick', () => {
 
 test('countdown: final stretch at 90 days or less; past exams ignored', () => {
   assert.equal(KT.countdown(kit, '2026-11-01').finalStretch, false);
-  assert.deepEqual(KT.countdown(kit, '2026-11-08'), { date: '2027-02-06', days: 90, finalStretch: true, own: false });
+  assert.deepEqual(KT.countdown(kit, '2026-11-08'), { date: '2027-02-06', days: 90, finalStretch: true, own: false, win: false });
   assert.equal(KT.countdown(kit, '2027-02-07'), null);
   assert.equal(KT.countdown({ ...kit, dates: [] }, '2026-11-08'), null);
 });
@@ -190,13 +190,13 @@ test('today shows at most 5 revisions; the rest wait for tomorrow, oldest first'
 const big = (n = 90) => ({ ...kit, dates: [], topics: Array.from({ length: n }, (_, i) => ({ id: 'b' + i, n: i + 1, sub: i % 2, en: 'B ' + i })) });
 
 test('my exam date: own date drives the countdown, past or junk dates fall back to the official one', () => {
-  assert.deepEqual(KT.countdown(kit, '2026-12-01', '2026-12-31'), { date: '2026-12-31', days: 30, finalStretch: true, own: true });
+  assert.deepEqual(KT.countdown(kit, '2026-12-01', '2026-12-31'), { date: '2026-12-31', days: 30, finalStretch: true, own: true, win: false });
   assert.equal(KT.countdown(kit, '2026-12-01', '2026-11-30').date, '2027-02-06');       // past own date: official again
   assert.equal(KT.countdown(kit, '2026-12-01', '<script>').own, false);
   assert.equal(KT.countdown({ ...kit, dates: [] }, '2026-12-01', ''), null);           // no official date, none typed
   assert.equal(KT.countdown({ ...kit, dates: [] }, '2026-12-01', '2027-03-01').days, 90);
   const win = { ...kit, dates: [{ exam: true, date: '2027-02-06', end: '2027-02-21', event: 'Exam day' }] };
-  assert.equal(KT.countdown(win, '2027-02-10').days, 0);                                // inside an exam window
+  assert.equal(KT.countdown(win, '2027-02-10').days, 11);                               // inside an exam window: counts to its last day
   assert.equal(KT.countdown(win, '2027-02-22'), null);
 });
 
@@ -617,3 +617,32 @@ test('practice paper: a good paper is kept, any bad part refuses the whole file,
   assert.strictEqual(sc.bySec.reduce((a, b) => a + b.n, 0), 150);
 });
 
+
+// ---------- review 11 Dec 2026: a quick double tap counts once; an exam window that has started is not "exam day" ----------
+test('double tap: revising twice on one day counts one revision', () => {
+  const s = S(); KT.learn(s, 't0', '2026-12-01');
+  KT.revise(kit, s, 't0', '2026-12-02'); KT.revise(kit, s, 't0', '2026-12-02');
+  assert.equal(s.topics.t0.r, 1);
+  KT.undo(s, 't0', 'revise', '2026-12-02');
+  assert.equal(s.topics.t0.r, 0);
+});
+
+test('double tap: studying twice on one day counts one day, also on the closing day', () => {
+  const k = big(10), s = KT.fresh(k, '2026-12-04'), d0 = '2026-12-04', d1 = '2026-12-05';
+  s.target = KT.addDays(d0, 24);                                          // depth 2
+  KT.study(k, s, 'b0', d0); KT.study(k, s, 'b0', d0);
+  assert.equal(s.topics.b0.k, 1);                                         // a middle day counted once
+  KT.study(k, s, 'b0', d1); KT.study(k, s, 'b0', d1);                     // the closing day, tapped twice
+  assert.equal(s.topics.b0.k, s.topics.b0.q); assert.equal(s.topics.b0.q, 2);
+  KT.undo(s, 'b0', 'learn', d1);                                          // one undo takes back one day, the topic stays
+  assert.deepEqual(s.topics.b0, { s: 1, d: '', r: 0, rd: '', k: 1, q: 2, kd: '' });
+});
+
+test('exam window: once it has started, count to its last day and say so; a window row that only ends is not an exam day', () => {
+  const gateKit = { ...kit, dates: [{ exam: true, date: '2027-02-06', end: '2027-02-21', event: 'Exam day' }] };
+  assert.ok(KT.countdown(gateKit, '2027-02-10', '').days > 0);
+  assert.deepEqual(KT.countdown(gateKit, '2027-02-10', ''), { date: '2027-02-21', days: 11, finalStretch: true, own: false, win: true });
+  assert.equal(KT.countdown(gateKit, '2027-02-01', '').win, false);                       // before the window: its first day
+  assert.equal(KT.countdown(gateKit, '2027-02-10', '2027-02-13').win, false);             // the student's own day wins
+  assert.ok(KT.plan(gateKit, KT.fresh(gateKit, '2027-02-10'), '2027-02-10').perDay > 0);   // still a plan, not "exam today"
+});

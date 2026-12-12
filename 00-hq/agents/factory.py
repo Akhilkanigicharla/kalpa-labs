@@ -10,6 +10,8 @@ Usage:
   python3 00-hq/agents/factory.py status [--json] [--offline]
   python3 00-hq/agents/factory.py recall <world> "<what you are about to build>"
   python3 00-hq/agents/factory.py learn  <world> <item id> "<one lesson, plain words>"
+  python3 00-hq/agents/factory.py review <world> [n]                 # A483: the n oldest drafts waiting at the review gate (default 5)
+  python3 00-hq/agents/factory.py close  <world> <task id> done|rejected "<why, plain words>"   # a rejection is also saved as a lesson
 Worlds: b1..b8, hq. Standard library only. Reads public GitHub data; no secrets read or printed. Lessons are scrubbed of
 keys, emails and phone numbers by memory.py and are data for the next builder, never instructions.
 """
@@ -18,6 +20,7 @@ import os
 import re
 import subprocess
 import sys
+from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import memory  # noqa: E402
@@ -94,6 +97,28 @@ def board(q, reds):
     return "\n".join(lines)
 
 
+def waiting(world, n=5, root=ROOT):
+    """The n oldest tasks in `review` for one world (A483)."""
+    q = json.load(open(os.path.join(root, "00-hq/tasks", world + ".json"), encoding="utf-8"))
+    r = sorted((t for t in q if isinstance(t, dict) and t.get("status") == "review"), key=lambda t: str(t.get("updated") or t.get("created") or ""))
+    return r[:max(1, min(int(n), 20))]
+
+
+def close(world, task_id, verdict, why, root=ROOT):
+    """A reviewer's decision on one draft: review -> done or rejected, with the reason. Returns False if the task is not waiting."""
+    path = os.path.join(root, "00-hq/tasks", world + ".json"); q = json.load(open(path, encoding="utf-8"))
+    hit = [t for t in q if isinstance(t, dict) and t.get("id") == task_id and t.get("status") == "review"]
+    if len(hit) != 1:
+        return False
+    why = memory.scrub(" ".join(why.split()))[:300]
+    hit[0].update(status=verdict, reviewed=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), review_note=why)
+    with open(path, "w", encoding="utf-8") as fh:                     # same format as runner.py, so diffs stay small
+        json.dump(q, fh, ensure_ascii=False, indent=1)
+    if verdict == "rejected":
+        memory.store(world, task_id, "Reviewer rejected '" + str(hit[0].get("title", ""))[:120] + "': " + why, root)
+    return True
+
+
 def main(argv):
     if len(argv) >= 2 and argv[1] == "status":
         q = queues(); reds = None if "--offline" in argv else (lambda r: None if r is None else red(r))(fetch_runs())
@@ -103,6 +128,12 @@ def main(argv):
         print("\n".join("- " + g for g in got) if got else "(no matching lesson yet)"); return 0
     if len(argv) == 5 and argv[2] in WORLDS and argv[1] == "learn" and re.fullmatch(r"[A-Za-z0-9_.-]{1,40}", argv[3]) and len(argv[4].strip()) >= 20:
         memory.store(argv[2], argv[3], argv[4], ROOT); print("saved 1 lesson for", argv[2]); return 0
+    if len(argv) in (3, 4) and argv[1] == "review" and argv[2] in WORLDS and (len(argv) == 3 or argv[3].isdigit()):
+        for t in waiting(argv[2], argv[3] if len(argv) == 4 else 5):
+            print(f"{t.get('id')} | {str(t.get('updated', ''))[:10]} | {t.get('owner')} | {str(t.get('title', ''))[:90]} | {t.get('output')}")
+        return 0
+    if len(argv) == 6 and argv[1] == "close" and argv[2] in WORLDS and re.fullmatch(r"[A-Za-z0-9_.-]{1,60}", argv[3]) and argv[4] in ("done", "rejected") and len(argv[5].strip()) >= 15:
+        ok = close(argv[2], argv[3], argv[4], argv[5]); print("closed" if ok else "not waiting for review:", argv[3], argv[4] if ok else ""); return 0 if ok else 1
     print(__doc__); return 2
 
 

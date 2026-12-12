@@ -88,10 +88,10 @@ const P=[
   for:['For salons, gyms and coaching centres','సెలూన్లు, జిమ్‌లు, కోచింగ్ సెంటర్ల కోసం'],
   pts:[['Website + Telegram chat in 5 languages, WhatsApp next','5 భాషల్లో వెబ్‌సైట్ + టెలిగ్రామ్ చాట్, తర్వాత WhatsApp'],['Bookings, 24 h and 2 h reminders','బుకింగ్స్, 24 గం, 2 గం రిమైండర్లు'],['Owner alerts and a one-tap shared inbox','యజమాని అలర్ట్స్, ఒక ట్యాప్ షేర్డ్ ఇన్‌బాక్స్']],
   price:['Free pilot, then ₹1,499/mo','ఉచిత పైలట్, తర్వాత ₹1,499/నెల'],cta:'#founding',more:'/botbhai/add-ons/',art:'chat'},
- {id:'kits',c:'--l3',name:'Exam & Money Kits',st:['Coming soon','త్వరలో'],stc:'--l0',
-  for:['For GATE aspirants and salaried savers','GATE అభ్యర్థులు, జీతం పొందేవారి కోసం'],
-  pts:[['GATE 2027 120-day tracker in Google Sheets','Google Sheetsలో GATE 2027 120 రోజుల ట్రాకర్'],['Tax regime + SIP goal planner FY 2026-27','పన్ను విధానం + SIP లక్ష్య ప్లానర్ 2026-27'],['GATE Study Coach skill pack for Claude','Claude కోసం GATE స్టడీ కోచ్ స్కిల్ ప్యాక్']],
-  price:['From ₹199','₹199 నుంచి'],cta:'#signup',art:'sheet'},
+ {id:'kits',c:'--l3',name:'Exam & Money Kits',st:['Free tracker live','ఉచిత ట్రాకర్ అందుబాటులో'],stc:'--ok',
+  for:['For government and GATE exam aspirants','ప్రభుత్వ, GATE పరీక్షల అభ్యర్థుల కోసం'],
+  pts:[['Free study tracker for 20 exams, in Telugu, English or Hindi','20 పరీక్షలకు ఉచిత స్టడీ ట్రాకర్, తెలుగు, ఇంగ్లీష్ లేదా హిందీలో'],['A daily plan: what to study and what to revise','రోజువారీ ప్లాన్: ఏం చదవాలి, ఏం రివిజన్ చేయాలి'],['Full kits for TGPSC Group 2 and 3, GATE CS and SSC CGL','TGPSC గ్రూప్ 2, 3, GATE CS, SSC CGL కోసం పూర్తి కిట్లు']],
+  price:['Tracker free · kits ₹199, payment page soon','ట్రాకర్ ఉచితం · కిట్లు ₹199, చెల్లింపు పేజీ త్వరలో'],cta:'/kits/app/',ctal:['Open the free tracker','ఉచిత ట్రాకర్ తెరవండి'],art:'sheet'},
  {id:'deals',c:'--l5',name:'Telugu Deals',st:['Coming soon','త్వరలో'],stc:'--l0',
   for:['For smart shoppers who read Telugu','తెలుగు చదివే తెలివైన కొనుగోలుదారుల కోసం'],
   pts:[['Checked deals on Telegram (channel coming soon)','టెలిగ్రామ్‌లో చెక్ చేసిన డీల్స్ (ఛానల్ త్వరలో)'],['Free tax, SIP, EMI calculators in Telugu','తెలుగులో ఉచిత పన్ను, SIP, EMI కాలిక్యులేటర్లు'],['Every affiliate link marked #ad','ప్రతి అఫిలియేట్ లింక్‌కి #ad గుర్తు']],
@@ -122,7 +122,7 @@ function renderProducts(){const L=lang==='te'?1:0; const tabs=document.getElemen
  v.innerHTML='<div class="txt"><span class="pill" style="--pc:var('+p.stc+')"><i></i><span class="st"></span></span><h3></h3><p class="for"></p><ul>'+p.pts.map(()=>'<li>'+CHK+'<span></span></li>').join('')+'</ul><div class="price"></div><a class="btn btn-acc" style="width:max-content"></a>'+(p.more?'<a class="btn more" style="width:max-content"></a>':'')+'</div><div class="art">'+ART[p.art]+'</div>';
  v.querySelector('.st').textContent=p.st[L]; v.querySelector('h3').textContent=p.name; v.querySelector('.for').textContent=p.for[L];
  v.querySelectorAll('li span').forEach((s,i)=>s.textContent=p.pts[i][L]); v.querySelector('.price').textContent=p.price[L];
- const a=v.querySelector('a'); a.href=p.cta; const ext=/^https:/.test(p.cta); if(ext){a.target='_blank';a.rel='noopener';} a.textContent=ext?(L?'Chromeకు జోడించండి':'Add to Chrome'):(L?'ఆసక్తి ఉంది':'I\'m interested'); a.addEventListener('click',()=>{const sel=document.getElementById('interest'); sel.value=p.id==='botbhai'?'salon':p.id==='kits'?'kits':'other';});
+ const a=v.querySelector('a'); a.href=p.cta; const ext=/^https:/.test(p.cta); if(ext){a.target='_blank';a.rel='noopener';} a.textContent=p.ctal?p.ctal[L]:ext?(L?'Chromeకు జోడించండి':'Add to Chrome'):(L?'ఆసక్తి ఉంది':'I\'m interested'); a.addEventListener('click',()=>{const sel=document.getElementById('interest'); sel.value=p.id==='botbhai'?'salon':p.id==='kits'?'kits':'other';});
  if(p.more){const m=v.querySelector('a.more');m.href=p.more;m.textContent=L?'యాడ్-ఆన్స్ చూడండి':'See add-ons';}}
 
 /* ---------- live AI chat (Netlify function netlify/functions/chat.mjs, A145; was n8n until the trial ended) ---------- */

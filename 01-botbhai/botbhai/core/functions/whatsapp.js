@@ -63,11 +63,12 @@ function textOf(msg) {
 }
 
 // M10: the owner answers the 9 PM list ("all done except 3"). Returns true when the message was that answer.
-async function closeTheDay(client, state, text) {
+async function closeTheDay(client, state, text, ctx = {}) {
   const dc = state.dayclose; const res = parseDayClose(text, dc.ids.length); if (!res) return false;
   const set = async (nums, status) => { for (const n of nums) await L.db(`bookings?id=eq.${L.enc(dc.ids[n - 1])}&client_id=eq.${client.id}`, { method: "PATCH", prefer: "return=minimal", body: { status } }); };
   await set(res.completed, "completed"); await set(res.no_show, "no_show");
   const left = dc.ids.length - res.completed.length - res.no_show.length;
+  ctx.sent = true;
   const msg = `✅ Day closed: ${res.completed.length} done, ${res.no_show.length} no-show` + (left ? `, ${left} not marked (no review ask for them)` : "") + ". Review requests go to the ones who came. Thank you!";
   await L.sendText(client.phone_number_id, client.owner_whatsapp, msg).catch((e) => console.error("dayclose reply", e.message));
   const next = Object.assign({}, state); delete next.dayclose;
@@ -83,7 +84,7 @@ function inboxHint(text) {
   return /reply to them from the WhatsApp Business app/.test(text) ? text.replace("reply to them from the WhatsApp Business app", link) : `${text} ${link}`;
 }
 
-async function handleMessage(client, v, msg) {
+async function handleMessage(client, v, msg, ctx = {}) { // ctx.sent: something already went out, so a retry would repeat it
   const phoneNumberId = client.phone_number_id; const contact = msg.from;
   const profileName = (v.contacts && v.contacts[0] && v.contacts[0].profile && v.contacts[0].profile.name) || null;
   const [[sess], [prev], busy] = await Promise.all([
@@ -97,8 +98,18 @@ async function handleMessage(client, v, msg) {
   if (form) { const t = Flow.readToken(form.token, process.env.WA_APP_SECRET, Date.now(), contact); if (!t || t.clientId !== String(client.id)) form = null; }
   let text = form ? form.texts[4] : textOf(msg);
   if (msg.type === "audio") text = (await transcribe(msg.audio.id)) || "";
-  if (contact === client.owner_whatsapp && state0.dayclose && (await closeTheDay(client, state0, text))) return;
+  if (contact === client.owner_whatsapp && state0.dayclose) {
+    if (await closeTheDay(client, state0, text, ctx)) return;
+    if (!state0.dayclose.shown) { // the 9 PM list went out as a template (24 h window closed): show the numbered list now
+      ctx.sent = true;
+      await L.sendText(phoneNumberId, contact, state0.dayclose.text);
+      const next = Object.assign({}, state0, { dayclose: Object.assign({}, state0.dayclose, { shown: true }) });
+      await L.db("sessions?on_conflict=client_id,contact", { method: "POST", prefer: "resolution=merge-duplicates,return=minimal", body: { client_id: client.id, contact, state: next, updated_at: new Date().toISOString() } });
+      return;
+    }
+  }
   if (!text) {
+    ctx.sent = true;
     if (!state0.optedOut) await L.sendText(phoneNumberId, contact, "Sorry, I can read text and voice notes only 🙏 Reply *menu* to see options.").catch(() => {});
     return;
   }
@@ -128,6 +139,7 @@ async function handleMessage(client, v, msg) {
     out.events.push({ type: "handoff", text: `⚠️ Unhappy customer ${profileName || contact}: "${text.slice(0, 160)}" — bot paused for this chat; please reply personally.` });
   }
 
+  ctx.sent = true;
   if (replies.length) await typing(phoneNumberId, msg.id);
   let budget = 4000; // stay well inside Meta's webhook timeout
   for (const r of replies) { const d = Math.min(typingDelayMs(r.text), budget); budget -= d; await sleep(d); await L.sendReply(phoneNumberId, contact, r).catch((e) => console.error("send", e.message)); }
@@ -161,17 +173,22 @@ exports.handler = async (event) => {
   if (event.httpMethod !== "POST") return L.json(405, { error: "method" });
   if (!validSignature(event)) return L.json(401, { error: "bad signature" });
   const body = JSON.parse(event.isBase64Encoded ? Buffer.from(event.body, "base64").toString() : event.body || "{}");
+  let retry = false;
   for (const entry of body.entry || []) for (const change of entry.changes || []) {
     const v = change.value || {}; const pnid = v.metadata && v.metadata.phone_number_id;
     for (const msg of v.messages || []) {
-      let client = null;
+      let client = null; let marked = false; const ctx = { sent: false };
       try {
         if (IGNORE.has(msg.type)) continue;                       // 👍 reactions etc. never get a bot reply
         if (!(await L.firstTime(msg.id))) continue;               // Meta retry → already handled
+        marked = true;
         [client] = await L.db(`clients?phone_number_id=eq.${L.enc(pnid)}&active=eq.true&select=*&limit=1`);
         if (!client) { console.warn("no client for", pnid); continue; }
-        await handleMessage(client, v, msg);
-      } catch (err) { console.error(err); if (client) await L.logError(client.id, "whatsapp", err); await L.opsAlert("whatsapp", err); }
+        await handleMessage(client, v, msg, ctx);
+      } catch (err) {
+        console.error(err); if (client) await L.logError(client.id, "whatsapp", err); await L.opsAlert("whatsapp", err);
+        if (!ctx.sent) { retry = true; if (marked) await L.forgetProcessed(msg.id); } // nothing went out yet: let Meta send it again
+      }
     }
     if ((v.statuses || []).length) { // A287 cost meter: Meta's pricing object per delivered message
       try {
@@ -181,7 +198,8 @@ exports.handler = async (event) => {
       } catch (err) { console.error("wa_charges", err.message); } // a missed cost row must never break the webhook
     }
   }
-  return L.json(200, { ok: true }); // always 200 fast, or Meta retries
+  if (retry) return L.json(500, { error: "retry" }); // a message failed before any reply: Meta retries it (handled ones are skipped)
+  return L.json(200, { ok: true }); // 200 fast, or Meta retries
 };
 exports._textOf = textOf;
 exports.ask = null; // tests inject a fake model here

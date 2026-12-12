@@ -37,6 +37,13 @@ describe("spaces", () => {
     expect(p.store.tabs).toEqual([{ url: "https://a.test/", title: "A", groupKey: "7" }, { url: "https://b.test/", title: "https://b.test/", groupKey: null }]);
     expect(p.store.groups).toEqual([{ key: "7", title: "Launch", color: "blue", collapsed: true }]);
   });
+  it("switching never closes a tab it could not save (local files, settings pages); empty new tabs do close", () => {
+    const tabs = [{ id: 1, url: "file:///home/me/report.pdf", title: "report.pdf", pinned: false }, { id: 2, url: "chrome://settings/", title: "Settings", pinned: false },
+      { id: 3, url: "https://a.test/", title: "A", pinned: false }, { id: 4, url: "about:blank", title: "", pinned: false }, { id: 5, url: "edge://newtab/", title: "", pinned: false }];
+    const p = planLeave(tabs, []);
+    expect(p.close).toEqual([3, 4, 5]);
+    expect(p.store.tabs.map((t) => t.url)).toEqual(["https://a.test/"]);
+  });
   it("a space opens without pinned tabs and is marked as a space", () => {
     const s = sess("w", NOW, [], { kind: "manual", source: SPACE_SOURCE, windows: [{ tabs: [{ url: "https://pin.test/", title: "p", pinned: true }, { url: "https://x.test/", title: "x" }], groups: [] }] });
     expect(isSpace(s)).toBe(true); expect(isSpace({ source: "onetab" })).toBe(false);

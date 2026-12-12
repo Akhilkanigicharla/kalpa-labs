@@ -237,12 +237,13 @@ jobs:
 
   tab-lifeboat:
     runs-on: ubuntu-24.04  # pinned 13 Nov 2026: ubuntu-latest is 26.04, Playwright 1.56 has no Chromium for it
-    timeout-minutes: 15
+    timeout-minutes: 40
     defaults:
       run:
         working-directory: 04-extensions/src
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }   # the update tests build the store version (0.7.0) and 2.1 from history
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
       - run: npm ci
@@ -251,6 +252,24 @@ jobs:
       - run: npm test
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+      # Triple check before 2.2 (12 Dec 2026): the 2.x features as a customer uses them, every screen in all 6 languages,
+      # accessibility, a big library, and updating from the store version (0.7.0) and from 2.1 with real saved data.
+      - run: node tests/e2e/v2.e2e.mjs
+      - name: Every screen in all 6 languages
+        run: |
+          bad=""
+          for l in ro es de fr pt hi; do LANG_CODE=$l node tests/e2e/i18n.e2e.mjs || bad="$bad $l"; done
+          if [ -n "$bad" ]; then echo "languages with English left:$bad"; exit 1; fi
+      - run: node tests/e2e/a11y.e2e.mjs
+      - run: node tests/e2e/load.e2e.mjs
+      - name: Build 0.7.0 (the store version) and 2.1 for the update tests
+        run: |
+          for v in 06b11962ca22ce28fbe1e839e6cb5fdb0ab5ed4c:0.7 47d2f1f883ebc79bfbf493ad2a434c78e64941c8:2.1; do
+            git worktree add "$RUNNER_TEMP/old-${v##*:}" "${v%%:*}"
+            (cd "$RUNNER_TEMP/old-${v##*:}/04-extensions/src" && npm ci --no-audit --no-fund && npx wxt build)
+          done
+      - run: OLD_EXT="$RUNNER_TEMP/old-0.7/04-extensions/src/.output/chrome-mv3" node tests/e2e/upgrade.e2e.mjs
+      - run: OLD_EXT="$RUNNER_TEMP/old-2.1/04-extensions/src/.output/chrome-mv3" node tests/e2e/upgrade.e2e.mjs
       - run: node tests/e2e/screens.e2e.mjs   # popup + options, light + dark, backup file round trip (A13)
       - run: pip install pillow==12.3.0           # store.e2e reads image sizes with PIL (A55)
       - run: node tests/e2e/store.e2e.mjs     # store images from the real extension, sizes checked (A40)

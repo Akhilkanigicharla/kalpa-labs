@@ -82,6 +82,7 @@ describe("group by site and quick switch", () => {
     ];
     expect(groupBySite(tabs)).toEqual([{ windowId: 1, site: "docs.google.com", tabIds: [3, 4, 5] }, { windowId: 1, site: "youtube.com", tabIds: [1, 2] }]);
     expect(groupTitle("docs.google.com")).toBe("docs.google"); expect(groupTitle("youtube.com")).toBe("youtube"); expect(groupTitle("localhost")).toBe("localhost");
+    expect(groupTitle("uidai.gov.in")).toBe("uidai"); expect(groupTitle("bbc.co.uk")).toBe("bbc"); expect(groupTitle("127.0.0.1")).toBe("127.0.0.1"); expect(groupTitle("example.in")).toBe("example");
     expect(siteOf("https://WWW.Example.COM/x")).toBe("example.com"); expect(siteOf("file:///x")).toBeNull();
   });
   it("never makes more than 20 groups in one window", () => {

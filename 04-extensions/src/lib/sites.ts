@@ -28,7 +28,13 @@ export function groupBySite(tabs: { id: number; windowId: number; url: string; p
   return out;
 }
 /** Group title: the site without its last part ("youtube.com" -> "youtube"), max 30 characters. */
-export const groupTitle = (site: string) => (site.split(".").length > 1 ? site.split(".").slice(0, -1).join(".") : site).slice(0, 30);
+/** "github.com" → "github", "uidai.gov.in" → "uidai", "bbc.co.uk" → "bbc"; an IP address or "localhost" stays whole. */
+export function groupTitle(site: string): string {
+  if (/^[\d.]+$|^\[|:/.test(site)) return site.slice(0, 30);
+  const p = site.split("."); if (p.length < 2) return site.slice(0, 30);
+  const two = p.length > 2 && /^[a-z]{2}$/.test(p[p.length - 1] as string) && /^(co|com|org|net|gov|ac|edu|nic|res|ltd|plc|gen|firm|ind|ne|or|go)$/.test(p[p.length - 2] as string);
+  return p.slice(0, two ? -2 : -1).join(".").slice(0, 30);
+}
 
 export interface OpenHit { id: number; windowId: number; title: string; url: string; score: number }
 /** Quick switch: open tabs matching every word typed (title or address), best first: a title that starts with the

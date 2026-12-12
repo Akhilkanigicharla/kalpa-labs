@@ -310,3 +310,21 @@ def test_memory_notes_for_part_vii_social_lines_1_to_5():
                  "71%", "97%", "biosphere"):
         assert fact in text, fact
     assert "Part VII Social lines 1-5 done 13 Dec 2026" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_part_vii_social_lines_6_to_10():
+    social = KIT["papers"][0]["sections"][6]["topics"]
+    assert [n["topic"] for n in DOC["notes"][100:105]] == social[5:10]
+    for n in DOC["notes"][100:105]:
+        assert 120 <= len(n["en"]) <= 560 and 60 <= len(n["te"]) <= 640 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][100:105])
+    for fact in ("Tsunami", "Tornado", "epicentre", "Richter", "Bay of Bengal", "Mission Kakatiya (2015)",
+                 "water table", "fluoride", "recharge", "dry deciduous", "Forest Rights Act 2006", "Amrabad",
+                 "social forestry", "tendu", "Equatorial", "Sahara", "Savanna", "pampas", "Mediterranean",
+                 "Taiga", "Tundra", "7 continents", "Andes", "Antarctica", "Maitri"):
+        assert fact in text, fact
+    assert "K401" in DOC["review"]["source"] and "12%" in DOC["review"]["source"]
+    assert "Part VII Social lines 6-10 done 13 Dec 2026" in DOC["review"]["open"]

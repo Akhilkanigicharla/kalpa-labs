@@ -33,8 +33,12 @@ Free stays as it is (unlimited saving, restoring, imports, last 3 snapshots, bac
 | Plan | USD | EUR | INR |
 |---|---|---|---|
 | Weekly | $1.99 | €1.99 | ₹99 |
-| Monthly | $3.99 | €3.99 | ₹249 |
-| Lifetime | $19 | €19 | ₹999 |
+| Monthly | $2.99 | €2.99 | ₹149 |
+| Lifetime | $12 | €12 | ₹599 |
+
+Lowered 12 Dec 2026 23:24 IST on Akhil's pick ("Keep week at $1.99"), after the wide rival search
+(research/wide-search and pricing files): was $3.99 a month and $19 lifetime. $2.99 a month is under every paid
+rival found ($4 to $9); $12 lifetime is under Tabs Outliner's $15. Fees at $2.99 are about 20%.
 
 Anchors (rivals, 12 Dec 2026): Tabs Outliner $15 once (Drive backup); Toby $6/month; Workona $7/month (Capterra only; Workona hides its prices);
 Partizion $10–12/month. Weekly $1.99 is his "like 2"; at that price about a quarter goes to fees.

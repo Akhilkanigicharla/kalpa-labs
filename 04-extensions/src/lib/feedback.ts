@@ -42,12 +42,13 @@ export const trialActive = (ends: number | null, now = Date.now()) => ends !== n
 export const daysLeft = (ends: number | null, now = Date.now()) => (ends !== null && ends > now ? Math.ceil((ends - now) / 864e5) : 0);
 /** "Why did you leave?" page, shown by the browser after an uninstall. Sends only if the person presses Send there. */
 export const UNINSTALL_PAGE = "https://akhilkanigicharla.github.io/kalpa-labs/uninstall.html";
-/** v2.0 prices (Akhil 12 Dec 2026: weekly "like 2 or 1", monthly and lifetime). Approved by Akhil 12 Dec 2026 19:28 IST; research
+/** v2.0 prices (Akhil 12 Dec 2026: weekly "like 2 or 1", monthly and lifetime). Approved by Akhil 12 Dec 2026 19:28 IST; month and lifetime
+ *  lowered on his pick 12 Dec 2026 23:24 IST ("Keep week at $1.99": $2.99 a month, $12 lifetime, after the wide rival search); research
  *  in /mnt/project-files/tab-lifeboat-2/research/. INR for India, EUR across Europe, USD elsewhere. Order = the cards. */
 export const PRICES = {
   week: { usd: "$1.99", eur: "€1.99", inr: "₹99", per: "/week" },
-  month: { usd: "$3.99", eur: "€3.99", inr: "₹249", per: "/month" },
-  lifetime: { usd: "$19", eur: "€19", inr: "₹999", per: " once" },
+  month: { usd: "$2.99", eur: "€2.99", inr: "₹149", per: "/month" },
+  lifetime: { usd: "$12", eur: "€12", inr: "₹599", per: " once" },
 } as const;
 /** "Save N%" for the monthly card: a month of weekly payments (52/12 weeks) against one monthly payment. */
 export function monthlySaving(week: string, month: string): number {

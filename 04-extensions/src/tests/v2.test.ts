@@ -40,6 +40,7 @@ describe("plans: weekly, monthly, lifetime", async () => {
     expect(Object.keys(PRICES)).toEqual(["week", "month", "lifetime"]);
     expect(monthlySaving("$1.99", "$3.99")).toBe(54);
     expect(monthlySaving("₹99", "₹249")).toBe(42);
+    expect(monthlySaving("$1.99", "$2.99")).toBe(65); expect(monthlySaving("₹99", "₹149")).toBe(65);   // prices of 12 Dec 2026 23:24 IST
     expect(monthlySaving("$1", "$9")).toBe(0);   // never a negative "saving"
     expect(monthlySaving("", "$3")).toBe(0);
   });

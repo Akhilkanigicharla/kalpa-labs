@@ -96,6 +96,22 @@
     <p class="note gap" data-t="forever"></p>
   </section>
 
+  <form class="card" id="standForm" novalidate>
+    <h2 data-ts="standH"></h2>
+    <p data-ts="standP"></p>
+    <label><span data-ts="fShop"></span><input name="shop" maxlength="40" autocomplete="organization"></label>
+    <label><span data-ts="fReview"></span><input name="review" type="url" inputmode="url" maxlength="1000" autocapitalize="none" spellcheck="false" placeholder="https://g.page/r/..."><span class="hint" data-ts="hReview"></span></label>
+    <label><span data-ts="fStandVpa"></span><input name="vpa" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="320" placeholder="shopname@okaxis"></label>
+    <button class="btn" type="submit" data-ts="standMake"></button>
+    <p class="err" id="standErr" role="alert"></p>
+    <div class="hidden" id="standOut" aria-live="polite">
+      <img class="stand" id="standImg" alt="" width="210" height="296">
+      <div class="acts"><a class="btn" id="standDl" download="kalpa-shop-stand.svg" href="#" data-ts="standDl"></a></div>
+      <p class="note" data-ts="standScan"></p>
+    </div>
+    <p class="note gap" data-ts="standOrder"></p>
+  </form>
+
   <section class="card">
     <h2 data-t="whyH"></h2>
     <p data-t="why1"></p>
@@ -109,5 +125,7 @@
 <script src="src/payload.js"></script>
 <script src="src/render.js"></script>
 <script src="src/app.js"></script>
+<script src="src/stand.js"></script>
+<script src="src/stand-ui.js"></script>
 </body>
 </html>

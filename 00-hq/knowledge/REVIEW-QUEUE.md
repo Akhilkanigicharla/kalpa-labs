@@ -6,7 +6,7 @@
 | # | Draft | World | Agent | Score | Flags | Age |
 |---|---|---|---|---|---|---|
 | 1 | [R-b1-post-20261213](R-b1-post-20261213.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | 5/5/5/5 |  | 0 d |
-| 2 | [K401](K401.md) A418 research: facts for TS DSC SGT Part VII 'Social Studies (content) | b3 | Echo | - |  | 0 d |
+| 2 | [K405](K405.md) A418 goldfish review: TS DSC SGT Part VII Social memory notes 1-5 (a g | b3 | Goldfish | 5/4/4/5 |  | 0 d |
 | 3 | [R-b1-post-20261212](R-b1-post-20261212.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 1 d |
 | 4 | [R-b1-post-20261211](R-b1-post-20261211.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 2 d |
 | 5 | [K312](K312.md) A133 follow-up: review the Telugu words on the salon onboarding form | b1 | Kavi | - |  | 3 d |

@@ -75,15 +75,15 @@ def main():
     assert d(wk["B4"].value) == dt.date(2026, 10, 12) and wk["B5"].value == 12 and wk["B6"].value == 35, (wk["B4"].value, wk["B5"].value)
     print("  ✓ streak 4 (today not logged yet counts up to yesterday); 14 h total; this week Mon 12 Oct: 12 of 35 h")
     so = p["Sources"]; w = {so[f"A{r}"].value: so[f"E{r}"].value for r in range(6, 17)}
-    assert w["Engineering Mathematics"] == 11.7 and w["Computer Organization and Architecture"] == 9.7 and w["General Aptitude"] == 15, w
-    assert sy["H5"].value == 11.7
+    assert w["Engineering Mathematics"] == 13 and w["Computer Organization and Architecture"] == 9.7 and w["General Aptitude"] == 15, w
+    assert sy["H5"].value == 13
     m = p["Mocks"]
     assert m["F4"].value == 47 and m["F5"].value == 44 and m["F6"].value == 44
     leak = next(m[f"B{r}"].value for r in range(30, 50) if m[f"A{r}"].value == "Biggest leak")
     assert leak == "Computer Networks", leak
     fix = {m[f"A{r}"].value: m[f"F{r}"].value for r in range(29, 40)}
     assert fix["Computer Networks"] == "Re-learn" and fix["Algorithms"] == "Slow down" and fix["Databases"] in ("", None)
-    print("  ✓ weights from GATE 2023–25 (Maths 11.7, COA 9.7, GA 15); mocks: best 47, avg 44; biggest leak Computer Networks (concept → re-learn)")
+    print("  ✓ weights from GATE 2023–25 (Maths = official 13, COA 9.7, GA 15); mocks: best 47, avg 44; biggest leak Computer Networks (concept → re-learn)")
     names = {t: R[t].sheetnames for t in R}
     assert "Daily log" not in names["lite"] and "Mocks" not in names["lite"] and "Mocks" not in names["kit"] and "Daily log" in names["kit"]
     assert "తెలుగు · हिंदी" in names["pro"] and "తెలుగు · हिंदी" not in names["kit"]

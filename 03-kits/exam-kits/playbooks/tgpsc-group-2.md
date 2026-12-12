@@ -69,7 +69,7 @@
 | Who | Marks out of 600 |
 |---|---|
 | State topper, Naru Venkata Haravardhan (2024 exam) | 447.088 |
-| Cut-off **estimates** made before results (they differ by category) | 335 to 400 *(estimates by two education websites, not official)* |
+| Cut-off | TGPSC published no single cut-off; it differs by post, zone and category |
 
 The cut-off is the lowest mark that still got a job. It differs by post, zone and category, and TGPSC didn't publish one number.
 
@@ -83,8 +83,8 @@ In the Kit's Mocks sheet, a score turns red below 63% and green at 63% or more.
 ## 4. Where the marks come from
 
 - **Papers II, III, IV:** each has 3 parts of exactly 50 marks. So the *Telangana movement 1991–2014* part is worth the same 50 marks as the whole *Indian Constitution* part. Don't over-study one part.
-- **Paper I (2024)** was the paper candidates found hardest and longest. Current affairs was about 36–38 questions (1 source), and many people ran out of time. **Practise Paper I against the clock from your second month.**
-- **Paper II (2024):** candidates found the history part the trickiest, especially Telangana history.
+- **Paper I** covers 11 broad areas, from current affairs to reasoning, in 150 minutes, so it rewards wide reading and speed. **Practise Paper I against the clock from your second month.**
+- **Paper II:** Part I covers Indian and Telangana socio-cultural history (5 long syllabus points), so give Telangana history its full share of time.
 - **Paper IV (2024)** tested the 1980s in depth: the rise of regional parties, including the TDP years (syllabus Paper IV, Part II, point 3). Some of these questions were criticised in the news, but they're in the official syllabus, so study that part fully.
 - **TRS is now BRS** (renamed in 2022). Exam questions about the movement use the old name, TRS.
 
@@ -99,7 +99,7 @@ In the Kit's Mocks sheet, a score turns red below 63% and green at 63% or more.
 | India's economy (Paper III, Part I) | **Economic Survey of India** + Union Budget highlights: indiabudget.gov.in | Free |
 | Current affairs (Paper I) | PIB press releases (pib.gov.in) + one daily Telugu current-affairs video (channels in the Resources sheet) | Free |
 | Real exam questions | **2024 Papers I–IV** in the Resources sheet. Papers I, III and IV come with the preliminary key; check the final key on tgpsc.gov.in. Paper II comes with the final key. | Free |
-| Telangana movement, Telangana history | Telugu Akademi books are what most people use (about ₹400–500 each online; 1 listing checked) | Paid, optional |
+| Telangana movement, Telangana history | Telugu Akademi books are what most people use (check the current price before buying) | Paid, optional |
 
 **Important:** in October 2024, in a court case about the Group 1 preliminary exam key, TGPSC told the High Court that its 2016 Telugu Akademi History-Culture and Geography books cannot be treated as an authentic source for disputed answers. Use these books to learn. When two books disagree on a fact, trust government sources: the Constitution's text, government reports and the official key.
 
@@ -113,7 +113,7 @@ Built for **about 6 months, 4 hours a day** (2 h morning + 2 h evening), 6 days 
 - **Every day:** 2 new topics (the app shows them on its Today screen). For each, watch 1 video or read 1 chapter, then solve **10–20 past-paper questions** on it *the same day*.
 - **Revise as the app tells you:** it brings each topic back 1, 3, 7 and 21 days after you learn it. Revise it *without looking first*, then check.
 - **Mistake Notebook:** every question you get wrong goes into the Kit's Mistakes sheet, with the right answer in your own words. Retry it on the 3 dates the sheet shows (1, 3 and 7 days later). A row turns red on the day a retry is due.
-- All 106 topics at 2 a day take about 9 weeks.
+- All 61 syllabus topics at 2 a day take about 31 study days (about 5 weeks at 6 days a week).
 
 ### Round 2 — Revise and test (about the next 2½ months)
 - Keep doing the app's revisions and the Mistakes retries.
@@ -162,11 +162,11 @@ Built for **about 6 months, 4 hours a day** (2 h morning + 2 h evening), 6 days 
 ## Sources (checked 4 Dec 2026)
 
 - **Scheme and syllabus:** TGPSC Group-II scheme & syllabus PDF (websitenew.tgpsc.gov.in), full text kept in the Kit; Testbook syllabus page; Careers360 syllabus page.
-- **No minus marks:** the official 2022 scheme lists none. Adda247 and CareerAdda also say none. (StudyIQ says 0.25, which conflicts with the official scheme.)
+- **No minus marks:** the official 2022 scheme and Notification 28/2022 list none. Some coaching sites say otherwise; trust the official scheme and check the new notification.
 - **Applied, wrote, invalidated, ranked:** Careers360 (11 Mar 2025), Deccan Chronicle, Siasat.
 - **782 selected:** Telangana Today and Siasat (28 Sep 2025), Deccan Chronicle, Careers360.
 - **Topper 447.088 (Naru Venkata Haravardhan):** Deccan Chronicle, Telangana Today, Sakshi Education.
-- **Cut-off estimates (not official):** Sakshi Education Telugu (up to 365), CollegeDekho (355–400).
+- **Cut-off:** TGPSC published no single cut-off; any figure on education websites is an estimate.
 - **Exam dates and timings:** Sakshi Education, Telangana Today.
 - **Gates closing and chappals rule:** Telangana Today (13 Dec 2024), Careers360.
 - **No new notification:** Sreedhar's CCE (Sep 2026), Testbook (Nov 2026). New notifications promised: Telangana Today (Feb 2026).

@@ -245,7 +245,7 @@
       fullyBooked: "Sorry, {day} is fully booked 😕 Which other day works for you?", optTomorrow: "Tomorrow", optDayAfter: "Day after tomorrow",
       quizIntro: "Let's go! 3 quick questions.", sureHeard: "Sure! {heard} 👍", letsBook: "Great, let's book your {bookWord}. Type *cancel* any time to stop.",
       missedTime: "{m} isn't free that day, so pick a time below.", missedShort: "{m} isn't free that day.", slotBooked: "Sorry, {m} is already booked that day 🙏 Closest free: {near}.", slotNotOffered: "We don't have a {m} slot 🙏 Closest free: {near}.", slotLate: "Sorry, {m} is too late for us. Our last booking is {last}{hours}. Closest free: {near}.", slotEarly: "Sorry, {m} is too early for us. Our first booking is {first}{hours}. Closest free: {near}.",
-      replyABCD: "Please reply A, B, C or D.", correct: "✅ Correct! ", notQuite: "❌ Not quite — answer: *{ans}*. ",
+      replyABCD: "Please reply A, B, C or D.", correct: "✅ Correct! ", notQuite: "❌ Not quite. The answer is *{ans}*. ",
       dateErr: "Sorry, I couldn't read that date (or it's already gone). Try *today*, *tomorrow*, a weekday, or *15/10*.",
       closedDay: "Sorry, {why} ({date}) 🙏 Which other day works?", tooFar: "We take bookings up to {n} days ahead. Could you pick a closer date?",
       justCheck: "Just to check: {a} or {b}?", didYouMean: "Did you mean {list}?", or: " or ", chooseOption: "Please choose one of the options (reply with the number).",
@@ -262,7 +262,7 @@
       welcomeBack: "Welcome back, {name}! 😊", sameAgain: " Same *{svc}* as last time? Reply *1* and I'll find you a slot.", welcomeBiz: "Welcome back to *{business}* 😊",
       menuMore: "Reply *menu* for more options.", haggle: "I understand 🙏 Our prices are fixed so every customer gets the same fair price.",
       haggleOffer: "\n\nGood news though: {offer}", haggleBook: "\n\nShall I book you a slot? Reply *1*.",
-      human: "Sure 🙂 I've told the team — someone from *{business}* will message you here shortly (working hours: {hours}). You can also call {phone}. Type *bot* to come back to me.",
+      human: "I've told the team. Someone from *{business}* will message you here during working hours, {hours}. You can also call {phone}. Type *bot* to come back to me.",
       sorry: "Sorry, I didn't quite get that. I can help with these:", optIn: "\n\nWant member-only offers (max 2 a month)? Reply *OFFERS*.",
       congrats: "💍 Congratulations! Our *{item}* packages are *{price}*, and every package includes a trial.",
       askEvents: "Which events, and on which dates? (e.g. *wedding 22 Jan, haldi 20 Jan*)", askBudget: "What budget do you have in mind for the whole package? (e.g. *50k*, or *not decided*)",
@@ -271,8 +271,8 @@
       fullDate: "So sorry 🙏 our {role} is fully committed on {date}. I've asked the owner to call you; they may be able to suggest another artist or arrangement.",
       thanks: "Thank you, {name} 💛 Our {role} has your details and will WhatsApp you shortly ({hours}).\n\nWould you like to book your *bridal trial* now? It's included in the package.",
       optTrial: "Book a bridal trial", optArtist: "Talk to the artist", trialStart: "Lovely! Let's book your *{trial}* 💄 Type *cancel* any time to stop.", team: "team", artist: "artist",
-      adv3: "Excellent — you're exam-ready on these topics. The full course has 5 mock tests to keep you sharp.",
-      adv2: "Good — one gap to fix. The 30-day plan targets exactly these weak areas.", adv1: "Let's build the basics. Start with the free daily question and chapter-wise practice.",
+      adv3: "You're ready for these topics. The full course has 5 more mock tests.",
+      adv2: "You have one gap to fix. The 30-day plan covers these weak topics.", adv1: "Let's build the basics. Start with the free daily question and chapter-wise practice.",
     },
     te: {
       menuAsk: "మీకు ఎలా సహాయం చేయగలను? నంబర్‌తో రిప్లై ఇవ్వండి:", catalogFoot: "బుక్ చేయడానికి *1* అని పంపండి.",
@@ -789,7 +789,7 @@
 
     function handle(stateIn, text, meta) {
       meta = meta || {};
-      const state = JSON.parse(JSON.stringify(stateIn || newState()));
+      const state = JSON.parse(JSON.stringify(Object.assign(newState(), stateIn))); // a partial saved state (e.g. only the 9 PM list) still gets every field
       if (meta.now) state.now = meta.now;
       state._busy = meta.busy || [];
       state.turns++;

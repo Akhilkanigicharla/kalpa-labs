@@ -128,6 +128,15 @@ export function bannerSession(sessions: Session[], at: number): Session | null {
   return before.find((s) => s.kind === "auto") ?? before[0] ?? null;
 }
 
+/** "Open N anyway": only the pages the last restore of this same session skipped. Null when that memory is about
+ *  another session, is empty, or none of those pages are left: then nothing should open. */
+export function skippedPart(s: Session, mem: { id?: unknown; keys?: unknown } | null): Session | null {
+  if (!mem || mem.id !== s.id || !Array.isArray(mem.keys) || !mem.keys.length) return null;
+  const keys = new Set(mem.keys);
+  const windows = s.windows.map((w) => ({ ...w, tabs: w.tabs.filter((t) => keys.has(sameKey(t.url))) })).filter((w) => w.tabs.length);
+  return windows.length ? { ...s, windows } : null;
+}
+
 /** Tabs of a session that are not open right now (exact address, trailing slash ignored). */
 export function missingTabs(s: Session, openUrls: Iterable<string>): number {
   const open = new Set([...openUrls].map(sameKey));

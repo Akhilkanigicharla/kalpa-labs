@@ -255,4 +255,14 @@ do $$ declare c uuid; ok boolean := false; begin
   delete from clients where id = c;
   if exists (select 1 from bot_errors where client_id = c) then raise exception 'bot_errors outlived its salon'; end if;
 end $$;
+-- book_slot: the same customer's last answer sent twice books once, keeps "true", and never takes a second chair
+do $$ declare c uuid; begin
+  insert into clients (name, niche) values ('Twice Salon', 'salon') returning id into c;
+  if not book_slot(c, '919811100009', 'Asha', 'Facial', '2029-07-01', '4:00 PM', 2) then raise exception 'first booking refused'; end if;
+  if not book_slot(c, '919811100009', 'Asha', 'Facial', '2029-07-01', '4:00 PM', 2) then raise exception 'repeat answer refused'; end if;
+  if (select count(*) from bookings where client_id = c and status = 'confirmed') <> 1 then raise exception 'repeat answer took a second chair'; end if;
+  if not book_slot(c, '919811100010', 'Ravi', 'Facial', '2029-07-01', '4:00 PM', 2) then raise exception 'second chair not free for another customer'; end if;
+  if book_slot(c, '919811100011', 'Kiran', 'Facial', '2029-07-01', '4:00 PM', 2) then raise exception 'capacity ignored'; end if;
+  delete from clients where id = c;
+end $$;
 select 'schema checks passed';

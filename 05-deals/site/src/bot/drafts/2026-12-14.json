@@ -1,5 +1,5 @@
 {
- "_how": "DRAFT for the Telugu Deals channel, not read by the poster. Prices read from each Flipkart product page on 2026-12-11 (IST) by fetching the page (one page each, not scraped). To post: (1) Akhil turns product_page into an EarnKaro profit link and puts it in link; (2) prices are read again on 12 and 13 Dec and added to history (own-log); (3) from Mon 14 Dec each deal moves into deals.json with price + price_as_of within 24 h of its slot and history_source 'own-log'. A deal whose price went up is dropped.",
+ "_how": "DRAFT for the Telugu Deals channel, not read by the poster. Prices read from each Flipkart product page on 2026-12-11 (IST) by fetching the page (one page each, not scraped). To post: (1) Akhil turns product_page into an EarnKaro profit link and puts it in link; (2) prices are read again on 12 and 13 Dec and added to history (own-log); (3) from Mon 14 Dec each deal moves into deals.json with price + price_as_of within 24 h of its slot and history_source 'own-log'. A deal whose price went up is dropped. 12 Dec: the weekend routine could not push its check (it has no repo connection), so this thread saved it. Reading tip: plain page fetches can return stored copies weeks old; the Flipkart data provider (Firecrawl) returns a live, timestamped price.",
  "first_post_day": "2026-12-14",
  "deals": [
   {
@@ -18,7 +18,20 @@
     "mrp": 2030,
     "rating": "4.2 (17,461)",
     "seller": "TTKPrestigeBangalore"
-   }
+   },
+   "history": [
+    {
+     "date": "2026-12-11",
+     "price": 1145,
+     "by": "thread, page fetch"
+    },
+    {
+     "date": "2026-12-12",
+     "price": 1145,
+     "by": "thread, Flipkart data provider via Firecrawl, observed 10:44 IST, in stock"
+    }
+   ],
+   "history_source": "own-log"
   },
   {
    "id": "fk-mi-20000-22w-pocket",
@@ -36,7 +49,20 @@
     "mrp": 4999,
     "rating": "4.4 (29,058)",
     "seller": "TBL Online"
-   }
+   },
+   "history": [
+    {
+     "date": "2026-12-11",
+     "price": 1949,
+     "by": "thread, page fetch (may have been a stored copy: unconfirmed as live)"
+    },
+    {
+     "date": "2026-12-12",
+     "price": 1949,
+     "by": "weekend price-check routine 10:16 IST, reported in main chat; not re-read live"
+    }
+   ],
+   "history_source": "own-log"
   },
   {
    "id": "fk-pigeon-amaze-plus-1-5l",
@@ -54,7 +80,21 @@
     "mrp": 990,
     "rating": "4.0 (292)",
     "seller": "Appliance Store"
-   }
+   },
+   "history": [
+    {
+     "date": "2026-12-11",
+     "price": 747,
+     "by": "thread, page fetch"
+    },
+    {
+     "date": "2026-12-12",
+     "price": 771,
+     "by": "weekend price-check routine 10:16 IST, reported in main chat; not re-read live"
+    }
+   ],
+   "history_source": "own-log",
+   "note_for_team": "Price rose ₹747 → ₹771 on 12 Dec: at today's price the verdict would say wait. Post only if the 13–14 Dec price is back at or below ₹747; otherwise drop it for Monday."
   }
  ]
 }

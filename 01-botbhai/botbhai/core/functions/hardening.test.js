@@ -266,5 +266,94 @@ let n = 0; const ok = async (name, fn) => { await fn(); n++; console.log("  ✓"
     try { await L.db("leads?x=1"); assert.fail("should throw"); } catch (e) { assert.match(e.message, /Supabase 400 22P02 on leads/); assert.doesNotMatch(e.message, /9811100001/); }
     global.fetch = real;
   });
+  // ---------- review findings, 11 Dec 2026
+  const { dueReminders, appointmentUtc } = require("../automations.js");
+  store.clients.push({ id: "s9", name: "Nine", niche: "salon", phone_number_id: "PN9", owner_whatsapp: "919000000009", active: true, config: { business: "Nine Salon" } });
+  const OWNER9 = "919000000009";
+  const sayTo = (pnid, from, text, id) => post(wa.handler, { entry: [{ changes: [{ value: { metadata: { phone_number_id: pnid }, contacts: [{ profile: { name: "C" } }], messages: [{ from, id: id || "wamid." + (++mid), type: "text", text: { body: text } }] } }] }] });
+  const errs9 = () => store.bot_errors.filter((e) => e.client_id === "s9").length;
+  await ok("9 PM list to an owner with no chat yet: their next 'hi' gets a reply, no bot error", async () => {
+    store.bookings.push({ id: "N1", client_id: "s9", contact: "919877700101", name: "Lata", service: "Facial", date_iso: "2026-11-20", slot: "11:00 AM", status: "confirmed" });
+    await require("./dayclose.js").handler({ queryStringParameters: { date: "2026-11-20" } });
+    assert.ok(store.sessions.find((x) => x.contact === OWNER9).state.dayclose, "list saved for the owner");
+    const before = toCustomer(OWNER9).length;
+    const r = await sayTo("PN9", OWNER9, "hi");
+    assert.strictEqual(r.statusCode, 200); assert.ok(toCustomer(OWNER9).length > before, "owner got a reply"); assert.strictEqual(errs9(), 0);
+  });
+  await ok("9 PM list sent as a template (24 h closed): the owner's next message gets the numbered list, then 'all done' closes it", async () => {
+    store.bookings.push({ id: "N2", client_id: "s9", contact: "919877700102", name: "Mona", service: "Facial", date_iso: "2026-11-21", slot: "11:00 AM", status: "confirmed" });
+    graph.failNextTextTo = OWNER9;
+    await require("./dayclose.js").handler({ queryStringParameters: { date: "2026-11-21" } });
+    assert.ok(graph.sent.some((m) => m.to === OWNER9 && m.template && m.template.name === "bb_owner_report"), "template went out");
+    await sayTo("PN9", OWNER9, "hello");
+    const list = graph.sent.filter((m) => m.to === OWNER9 && m.text).pop();
+    assert.ok(list && /Close the day/.test(list.text.body) && /1\. .*Mona/.test(list.text.body), JSON.stringify(list));
+    await sayTo("PN9", OWNER9, "all done");
+    assert.strictEqual(store.bookings.find((b) => b.id === "N2").status, "completed"); assert.strictEqual(errs9(), 0);
+  });
+  await ok("a rebooked customer gets the new booking's 24 h reminder (old 'sent' flags dropped)", async () => {
+    const prev = { details: { service: "Facial", date_iso: "2026-11-14", slot: "4:00 PM", reminders: { day_before: "x", two_hours: "x" } } };
+    await L.saveLead(store.clients[0], "919877700002", { status: "booked", service: "Facial", date_iso: "2026-11-20", slot: "11:00 AM", name: "Asha" }, prev);
+    const d = store.leads.find((l) => l.contact === "919877700002").details;
+    assert.deepStrictEqual(dueReminders({ status: "booked", details: d }, appointmentUtc("2026-11-20", "11:00 AM") - 24 * 3.6e6, "unmarked"), ["day_before"]);
+    await L.saveLead(store.clients[0], "919877700002", { status: "booked", service: "Facial", date_iso: "2026-11-20", slot: "11:00 AM", name: "Asha" }, { details: Object.assign({}, d, { reminders: { day_before: "y" } }) });
+    assert.strictEqual(store.leads.find((l) => l.contact === "919877700002").details.reminders.day_before, "y", "same booking keeps its flags");
+  });
+  await ok("the same last answer sent twice at once: one booking, no 'someone grabbed'", async () => {
+    const c = "919877700003";
+    for (const t of ["book", "facial", "next monday", "11 am"]) await say(c, t);
+    await Promise.all([say(c, "Meena"), say(c, "Meena")]);
+    assert.strictEqual(store.bookings.filter((b) => b.contact === c && b.status === "confirmed").length, 1);
+    const texts = toCustomer(c).map((m) => (m.text && m.text.body) || (m.interactive && m.interactive.body.text)).join(" | ");
+    assert.doesNotMatch(texts, /grabbed/); assert.match(texts, /Booking confirmed/);
+  });
+  await ok("a reminder whose 'sent' save fails is not sent again next hour (claim first, then send)", async () => {
+    const appt = Date.now() + 24 * 3.6e6, dd = new Date(appt + 330 * 60000), hh = dd.getUTCHours(), mm = dd.getUTCMinutes();
+    const slot = `${((hh + 11) % 12) + 1}:${String(mm).padStart(2, "0")} ${hh >= 12 ? "PM" : "AM"}`;
+    store.leads.push({ id: "LR5", client_id: "s1", contact: "919877700005", name: "Rita", status: "booked", marketing_opt_in: true, details: { service: "Facial", date_iso: dd.toISOString().slice(0, 10), slot } });
+    const real = global.fetch; let failed = 0;
+    global.fetch = async (url, opts = {}) => {
+      if (!failed && opts.method === "PATCH" && /\/rest\/v1\/leads\?id=eq\.LR5/.test(url)) { failed++; return { ok: false, status: 503, text: async () => "{}" }; }
+      return real(url, opts);
+    };
+    try { await reminders.handler(); await reminders.handler(); } finally { global.fetch = real; }
+    assert.strictEqual(failed, 1);
+    assert.strictEqual(graph.sent.filter((m) => m.to === "919877700005" && m.template).length, 1);
+    assert.ok(store.leads.find((l) => l.id === "LR5").details.reminders.day_before);
+  });
+  await ok("database down before any reply: 500 and the message is not marked handled, so Meta's retry gets an answer", async () => {
+    const c = "919877700006", id = "wamid.RETRY1"; const real = global.fetch; let failed = 0;
+    global.fetch = async (url, opts = {}) => {
+      if (!failed && (opts.method || "GET") === "GET" && url.includes("/rest/v1/sessions?") && url.includes(c)) { failed++; return { ok: false, status: 503, text: async () => "{}" }; }
+      return real(url, opts);
+    };
+    let r; try { r = await say(c, "hi", id); } finally { global.fetch = real; }
+    assert.strictEqual(r.statusCode, 500); assert.ok(!store.processed.some((p) => p.wamid === id), "processed row removed");
+    assert.strictEqual(toCustomer(c).length, 0);
+    r = await say(c, "hi", id);
+    assert.strictEqual(r.statusCode, 200); assert.ok(toCustomer(c).length > 0, "the retry is answered");
+  });
+  await ok("database down after the reply went out: 200 and the message stays handled (no double reply)", async () => {
+    const c = "919877700007", id = "wamid.RETRY2"; const real = global.fetch; let failed = 0;
+    global.fetch = async (url, opts = {}) => {
+      if (!failed && opts.method === "POST" && /\/rest\/v1\/messages$/.test(url) && String(opts.body).includes(c)) { failed++; return { ok: false, status: 503, text: async () => "{}" }; }
+      return real(url, opts);
+    };
+    let r; try { r = await say(c, "hi", id); } finally { global.fetch = real; }
+    assert.strictEqual(failed, 1); assert.strictEqual(r.statusCode, 200); assert.ok(store.processed.some((p) => p.wamid === id));
+  });
+  await ok("Meta lead: database down before the welcome → 500 and the lead id is not marked, so Meta's retry saves it", async () => {
+    graph.responses["420099"] = { ad_id: "AD1", form_id: "F1", created_time: "2026-11-13T04:00:00+0000", field_data: [{ name: "full_name", values: ["Sunil"] }, { name: "phone_number", values: ["+91 98777 00008"] }] };
+    const lead = { object: "page", entry: [{ changes: [{ field: "leadgen", value: { leadgen_id: "420099", page_id: "100200300", form_id: "F1", ad_id: "AD1" } }] }] };
+    const real = global.fetch; let failed = 0;
+    global.fetch = async (url, opts = {}) => {
+      if (!failed && opts.method === "POST" && /\/rest\/v1\/leads$/.test(url)) { failed++; return { ok: false, status: 503, text: async () => "{}" }; }
+      return real(url, opts);
+    };
+    let r; try { r = await post(metaleads.handler, lead); } finally { global.fetch = real; }
+    assert.strictEqual(r.statusCode, 500); assert.ok(!store.processed.some((p) => p.wamid === "lead:420099"));
+    r = await post(metaleads.handler, lead);
+    assert.strictEqual(r.statusCode, 200); assert.ok(store.leads.some((l) => l.contact === "919877700008"));
+  });
   console.log(`\n${n} tests passed`);
 })().catch((e) => { console.error(e); process.exit(1); });

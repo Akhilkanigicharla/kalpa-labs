@@ -1107,7 +1107,7 @@
   "priority": "P2",
   "owner": "Echo",
   "context_chars": 40000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-10T12:40:00Z",
   "updated": "2026-12-10T13:35:27Z",
   "tries": 1,
@@ -1118,7 +1118,9 @@
   ],
   "output": "00-hq/knowledge/K343.md",
   "title": "A418 goldfish review: TG TET memory notes for the 9 Paper II Science Pedagogy lines",
-  "details": "The text you get is a slice of 03-kits/exam-kits/memory/tg-tet.json holding 9 notes (fields 'topic', 'en', 'te') for the TG TET Paper II 'Science: Pedagogy' lines. You are a B.Ed science-methods lecturer reading it cold. A row may say 'fine' only if you quote, in the 'quoted words' column, one exact sentence (10+ words) copied from that note's 'en' field. Otherwise quote the exact wrong words, say what is wrong, and give the correct version with a D.El.Ed/B.Ed science-methods textbook or NCF 2005 / RTE 2009 source. Check every name and date (Schwab, Aryabhatiya 499 CE, Raman effect 28 February 1928 and Nobel 1930, Article 51A(h), Bloom 1956, Armstrong, Kilpatrick, Dewey, Edgar Dale, Yash Pal, NCF 2005's 6 validities for science, SCF-2011, the 4 Telangana FA tools) and recompute the item-analysis example ((20 + 10) / 50 and (20 - 10) / 25). Check that each 'te' says the same as its 'en' in standard Telangana Telugu-medium terms. Write 'unsure' instead of guessing. Table: | n | topic (first 60 characters) | quoted words | problem | correct version and source |."
+  "details": "The text you get is a slice of 03-kits/exam-kits/memory/tg-tet.json holding 9 notes (fields 'topic', 'en', 'te') for the TG TET Paper II 'Science: Pedagogy' lines. You are a B.Ed science-methods lecturer reading it cold. A row may say 'fine' only if you quote, in the 'quoted words' column, one exact sentence (10+ words) copied from that note's 'en' field. Otherwise quote the exact wrong words, say what is wrong, and give the correct version with a D.El.Ed/B.Ed science-methods textbook or NCF 2005 / RTE 2009 source. Check every name and date (Schwab, Aryabhatiya 499 CE, Raman effect 28 February 1928 and Nobel 1930, Article 51A(h), Bloom 1956, Armstrong, Kilpatrick, Dewey, Edgar Dale, Yash Pal, NCF 2005's 6 validities for science, SCF-2011, the 4 Telangana FA tools) and recompute the item-analysis example ((20 + 10) / 50 and (20 - 10) / 25). Check that each 'te' says the same as its 'en' in standard Telangana Telugu-medium terms. Write 'unsure' instead of guessing. Table: | n | topic (first 60 characters) | quoted words | problem | correct version and source |.",
+  "reviewed": "2026-12-12T02:39:48Z",
+  "review_note": "cross-check only: no errors found, item-analysis maths (0.6, 0.4) re-computed correct; its '(verified)' textbook-chapter sources are not real checks and were not used"
  },
  {
   "world": "b3",
@@ -1247,12 +1249,14 @@
    "03-kits/README.md",
    "03-kits/PLAN.md"
   ],
-  "status": "review",
+  "status": "done",
   "created": "2026-12-11T00:00:00Z",
   "recurring": "tip",
   "playbook": "marketing-content-creator",
   "updated": "2026-12-10T19:41:31Z",
-  "output": "00-hq/knowledge/R-b3-tip-20261211.md"
+  "output": "00-hq/knowledge/R-b3-tip-20261211.md",
+  "reviewed": "2026-12-12T02:39:48Z",
+  "review_note": "spaced-review tip, EN + TE match, no numbers claimed as fact; draft only, not posted"
  },
  {
   "world": "b3",
@@ -1836,7 +1840,7 @@
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-12T00:00:00Z",
   "updated": "2026-12-11T22:43:28Z",
   "tries": 1,
@@ -1848,13 +1852,15 @@
   ],
   "output": "00-hq/knowledge/K379.md",
   "title": "A418 research: facts for TS DSC SGT Part V 'Mathematics (content)' lines 1-5",
-  "details": "For Part V Mathematics lines 1-5 in the kit file (papers[0].sections[4].topics[0:5]), list 4-6 exam facts a D.El.Ed student must know, each with one worked example whose arithmetic you have checked. One row per fact: n | line | fact | example | source (site name you are sure exists, else UNVERIFIED) | confidence. No invented URLs."
+  "details": "For Part V Mathematics lines 1-5 in the kit file (papers[0].sections[4].topics[0:5]), list 4-6 exam facts a D.El.Ed student must know, each with one worked example whose arithmetic you have checked. One row per fact: n | line | fact | example | source (site name you are sure exists, else UNVERIFIED) | confidence. No invented URLs.",
+  "reviewed": "2026-12-12T02:39:34Z",
+  "review_note": "wrong maths: 'every integer' has a binary form (only positive integers do); fact 3 labelled unitary method is a percentage rule and repeats fact 4; line 1 fact (binary) is not on the syllabus line"
  },
  {
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-12T00:00:00Z",
   "updated": "2026-12-11T22:44:46Z",
   "tries": 0,
@@ -1866,13 +1872,15 @@
   ],
   "output": "00-hq/knowledge/K380.md",
   "title": "A418 research: facts for TS DSC SGT Part V 'Mathematics (content)' lines 6-10",
-  "details": "For Part V Mathematics lines 6-10 in the kit file (papers[0].sections[4].topics[5:10]), list 4-6 exam facts a D.El.Ed student must know, each with one worked example whose arithmetic you have checked. One row per fact: n | line | fact | example | source (site name you are sure exists, else UNVERIFIED) | confidence. No invented URLs."
+  "details": "For Part V Mathematics lines 6-10 in the kit file (papers[0].sections[4].topics[5:10]), list 4-6 exam facts a D.El.Ed student must know, each with one worked example whose arithmetic you have checked. One row per fact: n | line | fact | example | source (site name you are sure exists, else UNVERIFIED) | confidence. No invented URLs.",
+  "reviewed": "2026-12-12T02:39:34Z",
+  "review_note": "arithmetic checked (40, 37.70, 30, 8, 3); used only as a cross-check for later Part V notes"
  },
  {
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-12T00:00:00Z",
   "updated": "2026-12-12T00:43:14Z",
   "tries": 0,
@@ -1884,7 +1892,9 @@
   ],
   "output": "00-hq/knowledge/K381.md",
   "title": "A418 goldfish review: TS DSC SGT Part IV English memory notes 16-19 (an English teacher's read)",
-  "details": "The excerpt holds 4 notes (topics: Figures of speech, Framing questions and question tags, Proverbs, Punctuation), each with 'en' and 'te'. Read as a school English teacher. One row per note: n | topic | ok or wrong | wrong phrase (quoted) | correction | Telugu says the same as English? Only flag real grammar or fact errors, not style. No invented sources."
+  "details": "The excerpt holds 4 notes (topics: Figures of speech, Framing questions and question tags, Proverbs, Punctuation), each with 'en' and 'te'. Read as a school English teacher. One row per note: n | topic | ok or wrong | wrong phrase (quoted) | correction | Telugu says the same as English? Only flag real grammar or fact errors, not style. No invented sources.",
+  "reviewed": "2026-12-12T02:39:48Z",
+  "review_note": "its 'wrong' was a misread (an indirect question does take a full stop), but the example read unclearly, so note 4 now says 'an indirect question takes a full stop: He asked where I lived.'"
  },
  {
   "world": "b3",
@@ -1922,5 +1932,41 @@
   "title": "A418 research: facts for TS DSC SGT Part VI 'Science (content)' lines 6-10",
   "details": "For Part VI Science lines 6-10 in the kit file (papers[0].sections[5].topics[5:10]), list 4-6 exam facts per line a D.El.Ed student must know (SI units, laws, standard values from NCERT/SCERT class 6-10 science). One row per fact: n | line | fact | source (site name you are sure exists, else UNVERIFIED) | confidence. No invented URLs or numbers.",
   "vigil_notes": "FIX:\n* Mark facts not explicitly present in the repo files as UNVERIFIED.\n* Ensure all external scientific data points and values not in the syllabus text carry the UNVERIFIED tag."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "todo",
+  "created": "2026-12-12T02:45:00Z",
+  "updated": "2026-12-12T02:45:00Z",
+  "tries": 0,
+  "id": "K384",
+  "owner": "Goldfish",
+  "min_items": 5,
+  "read": [
+   "03-kits/exam-kits/memory/ts-dsc-sgt.json#L284-L308"
+  ],
+  "output": "00-hq/knowledge/K384.md",
+  "title": "A418 goldfish review: TS DSC SGT Part V Maths memory notes 1-5 (a maths teacher's read)",
+  "details": "The excerpt holds 5 notes (number system; HCF/LCM, decimals, squares; units, proportion; percentages, interest, time-work, clocks; algebra identities, exponents), each with 'en' and 'te'. Read as a school maths teacher and re-do every worked number. One row per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct working | Telugu says the same as English? Only flag real maths or fact errors, not style. No invented sources."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "todo",
+  "created": "2026-12-12T02:45:00Z",
+  "updated": "2026-12-12T02:45:00Z",
+  "tries": 0,
+  "id": "K385",
+  "owner": "Echo",
+  "min_items": 5,
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sgt.json"
+  ],
+  "output": "00-hq/knowledge/K385.md",
+  "title": "A418 research: facts for TS DSC SGT Part VI 'Science (content)' lines 11-15",
+  "details": "For Part VI Science lines 11-15 in the kit file (papers[0].sections[5].topics[10:15]), list 4-6 exam facts a D.El.Ed student must know (class VI-VIII Telangana SCERT level), each with a number, name or law you are sure of. One row per fact: n | line | fact | source (site name you are sure exists, else UNVERIFIED) | confidence. No invented URLs."
  }
 ]

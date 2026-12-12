@@ -156,3 +156,18 @@ def test_memory_notes_for_part_iv_english_lines_16_to_19():
                  "won't you?", "shall we?", "aren't I?", "A stitch in time saves nine", "apostrophe", "its"):
         assert fact in text, fact
     assert "Part IV English lines 16-19 done 12 Dec 2026, so Part IV is complete" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_part_v_maths_lines_1_to_5():
+    maths = KIT["papers"][0]["sections"][4]["topics"]
+    assert len(maths) == 10 and [n["topic"] for n in DOC["notes"][55:60]] == maths[0:5]
+    for n in DOC["notes"][55:60]:
+        assert 120 <= len(n["en"]) <= 420 and 60 <= len(n["te"]) <= 420 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][55:60])
+    for fact in ("only even prime", "6 × 36 = 216 = 12 × 18", "7/20 = 0.35", "8, 15, 17", "15 workers take 4 days",
+                 "8:15", "Rs 1200", "Rs 2100", "20 m/s", "together 6 days", "102² = 10404", "x = 7", "2^10 = 1024"):
+        assert fact in text, fact
+    assert "Part V Maths lines 1-5 done 12 Dec 2026" in DOC["review"]["open"]

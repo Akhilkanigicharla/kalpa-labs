@@ -110,19 +110,24 @@ def fetch(names: list[str]) -> list[dict]:
             row["tech"] = technicals(px[f"{n}.NS"]["Close"])
         except Exception as e:  # one bad name must not stop the sheet
             print("price failed", n, repr(e)[:80], file=sys.stderr)
-        try:
-            tk = yf.Ticker(f"{n}.NS"); info = tk.info or {}
-            for label, key, f in (("P/E", "trailingPE", "{:.1f}"), ("EPS", "trailingEps", "{:.1f}"), ("revenue growth", "revenueGrowth", "{:+.1%}"),
-                                  ("profit growth", "earningsGrowth", "{:+.1%}"), ("profit margin", "profitMargins", "{:.1%}")):
-                v = info.get(key)
-                if isinstance(v, (int, float)) and v == v:
-                    row["figures"][label] = f.format(v)
-            cal = tk.calendar or {}; ed = cal.get("Earnings Date") if isinstance(cal, dict) else None
-            ed = ed[0] if isinstance(ed, (list, tuple)) and ed else ed
-            row["earnings"] = clean(ed, 12) if ed else None
-            row["news"] = headlines(tk.news, now)
-        except Exception as e:
-            print("details failed", n, repr(e)[:80], file=sys.stderr)
+        tk = yf.Ticker(f"{n}.NS")
+        for part in ("figures", "earnings", "news"):                   # each on its own: Yahoo often refuses one of them
+            try:
+                if part == "figures":
+                    info = tk.info or {}
+                    for label, key, f in (("P/E", "trailingPE", "{:.1f}"), ("EPS", "trailingEps", "{:.1f}"), ("revenue growth", "revenueGrowth", "{:+.1%}"),
+                                          ("profit growth", "earningsGrowth", "{:+.1%}"), ("profit margin", "profitMargins", "{:.1%}")):
+                        v = info.get(key)
+                        if isinstance(v, (int, float)) and v == v:
+                            row["figures"][label] = f.format(v)
+                elif part == "earnings":
+                    cal = tk.calendar or {}; ed = cal.get("Earnings Date") if isinstance(cal, dict) else None
+                    ed = ed[0] if isinstance(ed, (list, tuple)) and ed else ed
+                    row["earnings"] = clean(ed, 12) if ed else None
+                else:
+                    row["news"] = headlines(tk.news, now)
+            except Exception as e:
+                print(part, "failed", n, repr(e)[:80], file=sys.stderr)
         rows.append(row)
     return rows
 

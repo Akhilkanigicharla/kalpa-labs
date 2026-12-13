@@ -165,3 +165,26 @@ test("verify and pay page have their own per-visitor limits", async () => {
   assert.equal(r.status, 429);
   assert.equal(payPage("ssc-cgl", { env: ENV, ip: ip() }).status, 200);
 });
+
+test("pay page script: a paid buyer whose verify call is refused (429, 503, 400) still sees their payment ID", async () => {
+  const h = await payPage("tgpsc-group2", { env: ENV, nonce: "N" }).text();
+  const code = h.match(/<script nonce="N">([\s\S]*?)<\/script>/)[1];
+  const el = (x = {}) => Object.assign({ className: "", textContent: "", innerHTML: "", disabled: false, on: {},
+    addEventListener(t, f) { this.on[t] = f; }, remove() {}, closest() { return { remove() {} }; } }, x);
+  const els = { age: el({ checked: true }), pay: el(), msg: el() };
+  let opts;
+  const replies = [[200, { order_id: "order_Test123456", amount: 19900, currency: "INR", key: "rzp_test_X", name: "Kalpa Labs" }],
+    [429, { error: "Too many tries. Please wait a minute; your payment is safe with Razorpay." }]];
+  const ctx = { document: { getElementById: (i) => els[i] }, navigator: { onLine: true }, AbortSignal,
+    fetch: async () => { const [s, j] = replies.shift(); return { status: s, json: async () => j }; },
+    Razorpay: function (o) { opts = o; this.on = () => {}; this.open = () => {}; } };
+  new Function(...Object.keys(ctx), code)(...Object.values(ctx));
+  els.pay.on.click();
+  await new Promise((r) => setTimeout(r, 0));
+  opts.handler({ razorpay_payment_id: "pay_Test654321", razorpay_order_id: "order_Test123456", razorpay_signature: "x" });
+  await new Promise((r) => setTimeout(r, 0));
+  assert.match(els.msg.textContent, /Too many tries/);
+  assert.match(els.msg.textContent, /pay_Test654321/);
+  assert.match(els.msg.textContent, /hustlerlobo29@gmail\.com/);
+  assert.equal(els.msg.className, "bad");
+});

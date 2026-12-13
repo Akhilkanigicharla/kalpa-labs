@@ -121,7 +121,14 @@ export async function verifyPayment(req, { env = process.env, fetchImpl = fetch,
     return json(202, { paid: false, status: p.j.status, payment_id: pid,
       message: `Razorpay has your payment and is confirming it. Keep this page open and tap "Check again" in a minute, or write to ${SUPPORT} with your payment ID: ${pid}.` });
   }
-  const unlock = { item: item.unlocks, pid, exp: item.days ? now + item.days * DAY : 0 };
+  // The days count from when the buyer paid (Razorpay's created_at, unix seconds), not from this check, so sending the same
+  // payment reply again later can't stretch a 30-day unlock for ever.
+  const paidAt = Number.isFinite(p.j.created_at) && p.j.created_at > 0 ? p.j.created_at * 1000 : now;
+  const unlock = { item: item.unlocks, pid, exp: item.days ? paidAt + item.days * DAY : 0 };
+  if (unlock.exp && unlock.exp <= now) {
+    return json(410, { paid: false, payment_id: pid,
+      error: `This payment's ${item.days} days ended on ${new Date(unlock.exp).toISOString().slice(0, 10)}. Questions? Write to ${SUPPORT} with your payment ID: ${pid}.` });
+  }
   unlock.sig = unlockSig(unlock, k.secret);
   return json(200, { paid: true, payment_id: pid, unlock, back: item.app, app_name: item.app_name,
     message: `Payment received for ${item.name}. Payment ID: ${pid}. Keep it in case you change phones.` });

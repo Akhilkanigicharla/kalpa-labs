@@ -55,6 +55,8 @@ for (const w of ["English", "Telugu script", "Hindi script", "Tenglish", "Hingli
 // client-facing only (Akhil, 12 Nov 2026): no company internals or "no customers" in what the bot is told to say
 for (const w of ["no paying customers", "one-person", "NOT YET LIVE", "BEING PLANNED", "IN DEVELOPMENT", "NOT ON SALE"]) assert.ok(!SYSTEM.includes(w), "brief must not carry: " + w);
 for (const w of ["revenue", "funding", "customer numbers", "can't share company details"]) assert.ok(SYSTEM.includes(w), "brief must forbid: " + w);
+// audit 13 Dec: a visitor who asks how to reach a person gets the public support email (same one as the site footer)
+assert.ok(SYSTEM.includes("hustlerlobo29@gmail.com"), "brief must carry the support email");
 // 9. Tenglish/Hinglish get a per-turn "English letters only" hint (models drift to script otherwise)
 const { detectLang } = await import("../netlify/functions/chat.mjs");
 assert.strictEqual(detectLang("repu salon pilot gurinchi cheppu, free aa?"), "te-latn");

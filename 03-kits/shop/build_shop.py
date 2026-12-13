@@ -16,6 +16,7 @@ E = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(E)
 _h = E._h
 CFG = json.loads((HERE / "shop.json").read_text(encoding="utf-8"))
 UDYAM = "UDYAM-TS-02-0382711"
+SUPPORT = "hustlerlobo29@gmail.com"   # kit buyers' support email (Akhil, 4 Dec 2026); same as SUPPORT in netlify/functions/_kits/pay-core.mjs
 
 TE = {  # Telugu lines (draft from K090, free-model output; a Telugu speaker reads them before go: CEO task)
     "once": "ఒకే చెల్లింపు, గడువు ముగింపు లేదు.",
@@ -173,7 +174,8 @@ def page(path, title, desc, body, ld, base):
 <footer class="wrap"><p class="note">Kalpa Labs, Hyderabad · Udyam {UDYAM}. Not an official product of any exam body; dates come only from official sites.
 No pass or rank promises. Works-or-refund within 7 days: if the copy fails or a formula is wrong, we fix it within 48 h or refund in full.
 Under 18? A parent or guardian buys for you. We keep only the buyer's email and payment ID, use no trackers, and send no marketing to students under 18:
-<a href="{_h(_origin(base))}/privacy.html#kits">privacy notice</a>.</p></footer>
+<a href="{_h(_origin(base))}/privacy.html#kits">privacy notice</a>.
+Questions, or a problem with your kit or payment? Write to <a href="mailto:{SUPPORT}">{SUPPORT}</a>.</p></footer>
 </body></html>
 """
 

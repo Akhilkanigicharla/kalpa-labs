@@ -69,6 +69,10 @@ home = (ROOT / "00-hq/site/index.html").read_text()
 foot = home[home.find("<footer"):home.find("</footer>")]
 check(SUPPORT in foot, "home footer: support email missing")
 check('href="/privacy"' in foot, "home footer: privacy notice link missing")
+# 5c. the Telugu home copy (app.js TE) says what the English says: no BotBhai "WhatsApp bot" while the number is parked (audit 13 Dec)
+for k in ("f2", "s_lite"):
+    m = re.search(rf"\b{k}:'([^']*)'", app)
+    check(m and "WhatsApp బాట్" not in m.group(1) and "టెలిగ్రామ్" in m.group(1), f"app.js TE {k}: must name website + Telegram, not a WhatsApp bot")
 
 # 6. the meta CSP's style hash matches the <style> text exactly, or the browser drops every style
 for slug, html in pages.items():

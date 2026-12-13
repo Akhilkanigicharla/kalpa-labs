@@ -69,6 +69,7 @@ select:focus-visible,input:focus-visible,.btn:focus-visible{outline:3px solid va
 .checks .pass .ic{color:var(--ok)}.checks .warn .ic{color:var(--warn)}.checks .fail .ic{color:var(--bad)}
 
 .foot{max-width:560px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:14px}
+.foot .mail{display:inline-flex;align-items:center;min-height:44px}
 
 @media (prefers-reduced-motion:no-preference){.card:not([hidden]){animation:rise .24s ease-out}}
 @keyframes rise{from{transform:translateY(8px)}to{transform:none}}

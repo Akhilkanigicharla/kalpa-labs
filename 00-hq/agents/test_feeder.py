@@ -5,7 +5,7 @@ import feeder
 
 ROOT = feeder.ROOT
 WORLD_DIR = {"b1": "01-botbhai", "b2": "02-jobcard", "b3": "03-kits", "b4": "04-extensions", "b5": "05-deals",
-             "b6": "06-finops", "b7": "07-trading", "b8": "08-microapps", "hq": "00-hq"}
+             "b6": "06-finops", "b7": "07-trading", "b8": "08-microapps", "hq": "00-hq", "legal": "00-hq", "advisory": "00-hq"}  # A491 teams
 
 
 def setup(queue):
@@ -30,6 +30,15 @@ assert added == ["R-b1-wk-20261208"], added                # idempotent: same id
 d = setup([{"id": f"K{i}", "status": "todo"} for i in range(6)])
 _, added, _ = feeder.feed("b1", TUE, d, R)
 assert added == [], added                                  # backlog cap: no pile-up when the models are rate-limited
+
+# A491: read_optional files join "read" only once they exist (draft legal pages before their PR merges)
+d = setup([])
+os.makedirs(os.path.join(d, "x"))
+open(os.path.join(d, "x/here.md"), "w").write("hi")
+Ropt = [{"key": "pages", "world": "b1", "owner": "Niti", "days": "daily", "title": "t", "details": "d", "read": ["a.md"],
+         "read_optional": ["x/here.md", "x/not-yet.md"]}]
+q, added, _ = feeder.feed("b1", MON, d, Ropt)
+assert q[-1]["read"] == ["a.md", "x/here.md"], q[-1]["read"]
 
 # real recipes: valid worlds, owners, unique keys per world, every read file exists, playbooks exist
 recipes = json.load(open(os.path.join(ROOT, "00-hq/agents/recurring.json")))["recipes"]

@@ -2483,7 +2483,7 @@
   "context_chars": 30000,
   "status": "todo",
   "created": "2026-12-13T04:30:00Z",
-  "tries": 0,
+  "tries": 1,
   "min_items": 5,
   "kind": "long",
   "id": "K408",
@@ -2492,7 +2492,17 @@
    "03-kits/exam-kits/exams/ts-dsc-sgt.json"
   ],
   "title": "A418 research: facts for TS DSC SGT Part VII 'Social Studies (content)' lines 11-15",
-  "details": "For Part VII Social Studies lines 11-15 (papers[0].sections[6].topics[10:15]), list 4-5 exam facts per line at NCERT/SCERT Telangana Classes 6-10 level. One row per fact: n | line | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources or percentages; keep every row complete."
+  "details": "For Part VII Social Studies lines 11-15 (papers[0].sections[6].topics[10:15]), list 4-5 exam facts per line at NCERT/SCERT Telangana Classes 6-10 level. One row per fact: n | line | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources or percentages; keep every row complete.",
+  "updated": "2026-12-13T00:42:18Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 2
+  },
+  "vigil_notes": "FIX:\n- The draft contains 20 facts in a single list/table, violating the \"lists of 5 at most\" rule. Restructure into 5 topic summaries (one per syllabus line) with up to 5 key facts each, or split into multiple smaller tables.\n- Source citations are generic (e.g., \"Class 9 Geography, NCERT / Telangana SCERT\") – add specific chapter numbers or official page URLs where possible.\n- All facts are marked UNVERIFIED (correct), but ensure no fact is presented as verified without repo evidence.\n- The table includes 20 rows; consider whether Akhil needs this many facts per topic or if a concise cheat-sheet (≤5 facts per topic) is more useful.\n- No language issue (English only), but if Telugu/Tenglish/Hinglish versions are needed later, plan for translation."
  },
  {
   "world": "b3",
@@ -2500,7 +2510,7 @@
   "context_chars": 30000,
   "status": "todo",
   "created": "2026-12-13T04:30:00Z",
-  "tries": 0,
+  "tries": 1,
   "min_items": 5,
   "kind": "long",
   "id": "K409",
@@ -2509,7 +2519,17 @@
    "03-kits/exam-kits/exams/ts-dsc-sgt.json"
   ],
   "title": "A418 research: facts for TS DSC SGT Part VII 'Social Studies (content)' lines 21-25",
-  "details": "For Part VII Social Studies lines 21-25 (papers[0].sections[6].topics[20:25]), list 4-5 exam facts per line at NCERT/SCERT Telangana Classes 6-10 level. One row per fact: n | line | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources or percentages; keep every row complete."
+  "details": "For Part VII Social Studies lines 21-25 (papers[0].sections[6].topics[20:25]), list 4-5 exam facts per line at NCERT/SCERT Telangana Classes 6-10 level. One row per fact: n | line | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources or percentages; keep every row complete.",
+  "updated": "2026-12-13T00:44:02Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 3,
+   "complete": 4,
+   "rules": 2
+  },
+  "vigil_notes": "FIX:\n- Reduce the list to at most 5 facts (one per syllabus line 21‑25) as per Kalpa’s “lists of 5 at most” rule.\n- Keep only the core fact for each of the five topics: Advent of Europeans, Cultural Heritage, India 1858‑1947, Economic & Social Sectors, Rise of Nationalism.\n- Remove the extra rows (currently 20 rows) and the “Source” column if not in repo; mark any non‑repo fact UNVERIFIED.\n- Ensure the output is plain short English, no more than 5 bullet points or table rows.\n- Do not add any price, sale language, or personal data."
  },
  {
   "world": "b3",

@@ -346,3 +346,21 @@ def test_memory_notes_for_part_vii_social_lines_11_to_15():
         assert fact in text, fact
     assert "ecostat.telangana.gov.in" in DOC["review"]["source"]
     assert "Part VII Social lines 11-15 done 13 Dec 2026" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_part_vii_social_lines_16_to_20():
+    social = KIT["papers"][0]["sections"][6]["topics"]
+    assert [n["topic"] for n in DOC["notes"][110:115]] == social[15:20]
+    for n in DOC["notes"][110:115]:
+        assert 120 <= len(n["en"]) <= 560 and 60 <= len(n["te"]) <= 640 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][110:115])
+    for fact in ("Pulakeshin II", "Mahabalipuram", "Brihadeeswara", "Uttaramerur", "Kailasa temple", "Devagiri",
+                 "Orugallu", "712 AD", "17 raids", "Somnath", "Tarain", "Qutub Minar", "Razia Sultana",
+                 "Daulatabad", "Chishti", "Rudramadevi", "1336", "Talikota", "1347", "1518", "Charminar (1591)",
+                 "1724", "Panipat (1526)", "Sher Shah", "Raigad (1674)", "Khalsa (1699)"):
+        assert fact in text, fact
+    assert "Charminar 1591" in DOC["review"]["source"]
+    assert "Part VII Social lines 16-20 done 13 Dec 2026" in DOC["review"]["open"]

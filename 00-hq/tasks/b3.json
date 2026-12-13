@@ -2564,5 +2564,39 @@
   ],
   "title": "A418 research: facts for TS DSC SGT Part VII 'Social Studies (content)' lines 26-30",
   "details": "For Part VII Social Studies lines 26-30 (papers[0].sections[6].topics[25:30]), list 4-5 exam facts per line at NCERT/SCERT Telangana Classes 6-10 level. One row per fact: n | line | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources or percentages; keep every date and number exactly as the source gives it."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "todo",
+  "created": "2026-12-13T08:30:00Z",
+  "tries": 0,
+  "min_items": 5,
+  "kind": "long",
+  "id": "K412",
+  "owner": "Goldfish",
+  "read": [
+   "03-kits/exam-kits/memory/ts-dsc-sgt.json#L559-L583"
+  ],
+  "title": "A418 goldfish review: TS DSC SGT Part VII Social memory notes 16-20 (a history teacher's read)",
+  "details": "The excerpt holds 5 notes (Deccan and South Indian kingdoms; Arab and Turkish invasions; Delhi Sultanate, Sufi and Bhakti; Kakatiya, Vijayanagara, Bahmani, Qutb Shahi, Asaf Jahi; Mughals, Marathas, Sikhs), each with 'en' and 'te'. Read as a school social studies teacher (SCERT Telangana Classes 6-10). One row per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu does not match the English. Do not invent errors; write ok when it is right."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "todo",
+  "created": "2026-12-13T08:30:00Z",
+  "tries": 0,
+  "min_items": 5,
+  "kind": "long",
+  "id": "K413",
+  "owner": "Echo",
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sgt.json"
+  ],
+  "title": "A418 research: facts for TS DSC SGT Part VII 'Social Studies (content)' lines 31-35",
+  "details": "For Part VII Social Studies lines 31-35 (papers[0].sections[6].topics[30:35]), list 4-5 exam facts per line at NCERT/SCERT Telangana Classes 6-10 level. One row per fact: n | line | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources or percentages; keep every date and number exactly as the source gives it."
  }
 ]

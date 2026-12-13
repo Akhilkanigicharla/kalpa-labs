@@ -1,0 +1,23 @@
+# b5 Telugu Deals: daily deals picker (13 Dec 2026). Free on GitHub Actions; Python standard library only.
+# Reads the Cuelinks Offers API for approved stores, logs each product's price once a day (our own price history),
+# and loads up to 3 checked deals into deals.json for the poster (deals-poster.yml). Posts nothing itself.
+name: b5 deals picker
+on:
+  push:
+    paths: ["05-deals/site/src/bot/**", ".github/workflows/deals-picker.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults: { run: { working-directory: 05-deals/site/src/bot } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Read the offers feed (read-only probe; never prints the key)
+        env:
+          CUELINKS_API_KEY: ${{ secrets.CUELINKS_API_KEY }}
+        run: python offers.py --probe

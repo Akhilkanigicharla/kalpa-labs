@@ -79,12 +79,14 @@ ROUTES = {  # (key, url, model[, OpenRouter soft cap for this kind])
     # models"). Checked 12-13 Dec (00-hq/research/agent-patterns-2026-12-13.md): OpenRouter's free list has no Chinese model
     # today, so Qwen 3.8 (Groq) and GLM 4.7 Flash (Cloudflare) are the Chinese open models in the chain. Legal = careful long
     # reading (Nemotron 3 Ultra, 1M context; public pages only, as NVIDIA's free endpoint logs prompts); advice = numbers.
-    "legal": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 35), (GQ, GQ_URL, "openai/gpt-oss-120b"),
-              (GM, GM_URL, "gemini-3.8-flash"), (GQ, GQ_URL, "qwen/qwen3.8-27b"), (CF, CF_URL, "@cf/zai-org/glm-4.7-flash"),
-              (CF, CF_URL, "@cf/openai/gpt-oss-120b")],
-    "advice": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 35), (GQ, GQ_URL, "openai/gpt-oss-120b"),
-               (GQ, GQ_URL, "qwen/qwen3.8-27b"), (GM, GM_URL, "gemini-3.8-flash"), (CF, CF_URL, "@cf/zai-org/glm-4.7-flash"),
-               (CF, CF_URL, "@cf/openai/gpt-oss-120b")],
+    # Team files are long (pages + checklist, 16-36k characters): the 13 Dec sample run got Groq 413/429 on them (free Groq =
+    # 8k tokens/min), so Gemini comes before Groq here; Groq stays for the shorter jobs.
+    "legal": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 35), (GM, GM_URL, "gemini-3.8-flash"),
+              (GM, GM_URL, "gemini-3.5-flash-lite"), (GQ, GQ_URL, "openai/gpt-oss-120b"), (GQ, GQ_URL, "qwen/qwen3.8-27b"),
+              (CF, CF_URL, "@cf/zai-org/glm-4.7-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b")],
+    "advice": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 35), (GM, GM_URL, "gemini-3.8-flash"),
+               (GQ, GQ_URL, "openai/gpt-oss-120b"), (GM, GM_URL, "gemini-3.5-flash-lite"), (GQ, GQ_URL, "qwen/qwen3.8-27b"),
+               (CF, CF_URL, "@cf/zai-org/glm-4.7-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b")],
 }
 # A491: what the judge must hold each team to (rubric added to Vigil's prompt for that kind).
 JUDGE_NOTES = {

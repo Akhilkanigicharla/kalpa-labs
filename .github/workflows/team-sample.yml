@@ -20,13 +20,14 @@ jobs:
         run: |
           git fetch -q --depth 1 origin draft/legal-pages
           git checkout FETCH_HEAD -- 00-hq/site/terms.html 00-hq/site/refunds.html 00-hq/site/shipping.html
+          git reset -q -- 00-hq/site/terms.html 00-hq/site/refunds.html 00-hq/site/shipping.html  # never staged or committed here
       - name: Queue a sample of each team's real work
         run: |
           python3 - <<'EOF'
           import datetime, json, sys
           sys.path.insert(0, "00-hq/agents")
           import feeder, team_watch
-          pick = {"legal": [("2026-12-14", "pages"), ("2026-12-18", "claims-lifeboat")],
+          pick = {"legal": [("2026-12-17", "pages-terms"), ("2026-12-18", "claims-lifeboat")],
                   "advisory": [("2026-12-17", "unit-economics"), ("2026-12-14", "pricing")]}
           for team, days in pick.items():
               queue = []
@@ -35,7 +36,7 @@ jobs:
                       r for r in json.load(open("00-hq/agents/recurring.json"))["recipes"] if r["world"] == team and r["key"] == key])
                   queue += [t for t in q if t["id"] in added]
               json.dump(queue, open(path, "w"), indent=1)
-              # round 2 (after the code-check fixes): only the four recipe tasks that went back with FIX in round 1
+              # round 3 (after the code-check and route fixes): the tasks not yet passed or not yet saved
               for t in queue:
                   t["created"] = "2026-12-13T00:00:00Z"
               json.dump(queue, open(path, "w"), indent=1)
@@ -66,7 +67,7 @@ jobs:
           rows = []
           prev = os.path.join(out, f"{team}-run.json")
           if os.path.exists(prev):
-              os.replace(prev, os.path.join(out, f"{team}-run-round1.json"))
+              os.replace(prev, os.path.join(out, f"{team}-run-round1.json"))  # round 2 was not saved (pull failed)
           for t in json.load(open(f"00-hq/tasks/{team}.json")):
               if t.get("output") and os.path.exists(t["output"]):
                   shutil.copy(t["output"], os.path.join(out, os.path.basename(t["output"])))
@@ -74,12 +75,13 @@ jobs:
           json.dump(rows, open(os.path.join(out, f"{team}-run.json"), "w"), indent=1, ensure_ascii=False)
           EOF
           done
-          cp 00-hq/knowledge/legal/REGISTER.md "$out/legal-REGISTER-round2.md"
-          cp 00-hq/knowledge/advisory/BOARD.md "$out/advisory-BOARD-round2.md"
+          cp 00-hq/knowledge/legal/REGISTER.md "$out/legal-REGISTER-round3.md"
+          cp 00-hq/knowledge/advisory/BOARD.md "$out/advisory-BOARD-round3.md"
           git config user.name "Akhilkanigicharla"
           git config user.email "84580207+Akhilkanigicharla@users.noreply.github.com"
           git add "$out"
           git diff --cached --quiet && exit 0
           git commit -q -m "A491 sample: legal + advisory team outputs ($(date -u +%FT%TZ))"
+          git stash -q  # queue and memory files of this one-off run are not kept
           git pull -q --rebase origin "${GITHUB_REF_NAME}"
           git push -q origin "HEAD:${GITHUB_REF_NAME}"

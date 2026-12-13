@@ -57,6 +57,7 @@ t("a rival link in backticks counts as a link: fine when in the files, caught wh
 # ---- runner wiring: routes, judge notes, code check before the judge
 for kind in ("legal", "advice"):
     r = runner.ROUTES[kind]
+    t(f"{kind}: Gemini (long context) is tried before Groq (8k tokens/min free)", [m[0] for m in r].index(runner.GM) < [m[0] for m in r].index(runner.GQ))
     t(f"{kind}: OpenRouter first with a soft cap, Chinese open models (Qwen, GLM) and Google in the chain",
       r[0][0] == runner.OR and len(r[0]) == 4 and any("qwen" in m[2] for m in r) and any("glm" in m[2] for m in r) and any(m[0] == runner.GM for m in r))
     t(f"{kind}: judge rubric added", kind in runner.JUDGE_NOTES)

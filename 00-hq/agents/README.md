@@ -59,7 +59,7 @@ Both are "worlds" of their own in `agents.yml` (queues `00-hq/tasks/legal.json`,
 | Team | Agent | When | What |
 |---|---|---|---|
 | Legal | Vidhi (legal-reviewer) | every run, up to 4 a day | each new public draft other agents put in review (posts, pages, listings, offers, emails) |
-| Legal | Niti (legal-pages-keeper) | Mon + Thu | privacy / terms / refunds / delivery pages vs COMPANY FACTS (the PR 52 pages join once they exist) |
+| Legal | Niti (legal-pages-keeper) | Mon privacy + footer, Thu terms / refunds / delivery | policy pages vs COMPANY FACTS (the PR 52 pages join once they exist) |
 | Legal | Satya (claims-checker) | Tue, Thu, Fri, Sun | kits page, BotBhai add-ons, Tab Lifeboat listing, Telugu Deals: claims, dark patterns, affiliate labels |
 | Legal | Raksha (sebi-data-guard) | Wed + Sat | trading lab (no calls/returns/strategies in public), Bhasha Kids and app privacy |
 | Legal | Legal Register (code) | after every legal run | `00-hq/knowledge/legal/REGISTER.md`: P0/P1 + NEEDS LAWYER, one page for the lawyer read (C23/C133) |
@@ -72,6 +72,6 @@ Both are "worlds" of their own in `agents.yml` (queues `00-hq/tasks/legal.json`,
 
 - Law list: `00-hq/agents/legal/CHECKLIST.md` (L1-L30, researched 13 Dec 2026 with sources: `00-hq/research/legal-india-2026-12-13.md`). Agents may cite nothing else; unsure = NEEDS LAWYER. They never call anything "legal" or "compliant".
 - Code checks before the judge (`team_checks.py`): a legal finding's quote must really be in the file reviewed; an advisory brief needs a verdict line, sources that exist (no invented URLs) and arithmetic that adds up (`a × b = c` is re-done in code). Patterns and papers behind this: `00-hq/research/agent-patterns-2026-12-13.md`.
-- Models (runner `ROUTES["legal"]`, `ROUTES["advice"]`): OpenRouter Nemotron 3 Ultra first (soft cap 35 of the 50 free calls a day), then Groq gpt-oss-120b, Gemini 3.8 Flash, Groq Qwen 3.8 and Cloudflare GLM 4.7 Flash (the free Chinese open models today; OpenRouter's free list has none), judge always from another model family.
+- Models (runner `ROUTES["legal"]`, `ROUTES["advice"]`): OpenRouter Nemotron 3 Ultra first (soft cap 35 of the 50 free calls a day), then Google Gemini 3.8 Flash / 3.5 Flash-Lite (long files), Groq gpt-oss-120b, Groq Qwen 3.8 and Cloudflare GLM 4.7 Flash (the free Chinese open models today; OpenRouter's free list has none), judge always from another model family.
 - Drafts only: nothing is published, signed, filed or sent; Akhil and a real lawyer decide.
 - Tests: `python3 00-hq/agents/test_team.py`.

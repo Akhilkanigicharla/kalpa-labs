@@ -105,6 +105,13 @@ class FillLinks(unittest.TestCase):
 
 
 
+class ChannelDefault(unittest.TestCase):
+    def test_links_are_made_for_the_telegram_channel_by_default(self):
+        calls = []
+        af.convert(PAGE, {"CUELINKS_API_KEY": KEY}, fake_post(calls=calls))
+        self.assertEqual(calls[0][1]["channel_id"], 342231)
+
+
 class Stores(unittest.TestCase):
     """13 Dec 2026: only stores whose Cuelinks page allows Telegram get links; Amazon links are never shortened."""
 

@@ -29,7 +29,7 @@ Until the key works, deals use EarnKaro app links, as on Monday 14 Dec.
    Copy the key once; treat it like a password; never paste it in chat.
 6. GitHub (laptop): kalpa-labs > Settings > Secrets and variables > Actions.
    - Secrets tab > New repository secret: name `CUELINKS_API_KEY`, value the key.
-   - Optional, same tab: `CUELINKS_CHANNEL_ID`, the number from step 3 (without it Cuelinks uses your default channel).
+   - No channel secret needed: the agent already uses channel 342231 (Telugu Deals, Telegram, Verified 13 Dec 2026).
    - Variables tab > New repository variable: name `DEALS_LIVE`, value `go`. This is the live switch for posting.
 7. Tell Claude "Cuelinks key saved". A full-day test run then checks that each link earns (`affiliated: true`) and
    opens the same product, before anything posts.

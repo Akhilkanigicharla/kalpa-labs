@@ -9,7 +9,8 @@ affiliate sign-ups are paused (cuelinks.com blog 26 May 2026; haulpack.com 5 Sep
 
 Secrets (Akhil adds them himself in GitHub > Settings > Secrets and variables > Actions; never in chat or files):
   CUELINKS_API_KEY      key with the write:links scope (cuelinks.com/api-key)
-  CUELINKS_CHANNEL_ID   optional number of the Telegram channel registered in Cuelinks
+  CUELINKS_CHANNEL_ID   optional; defaults to 342231, the "Telugu Deals" Telegram channel (t.me/Telugudeals2027),
+                        shown Verified in Akhil's Cuelinks My Channels on 13 Dec 2026 (not a secret)
 
 No key = no change: deals keep whatever link the team typed (EarnKaro links made in the app still work).
 A link is used only if Cuelinks says it earns (`affiliated: true`) AND following its redirects lands on the same
@@ -47,6 +48,7 @@ def store_of(url: str) -> str:
     host = (urllib.parse.urlsplit(url).hostname or "").lower().rstrip(".")
     return next((s for s in STORES if host == s or host.endswith("." + s)), "")
 MAX_HOPS = 8
+TELEGRAM_CHANNEL_ID = "342231"  # Cuelinks channel id of Telugu Deals (Telegram, Verified 13 Dec 2026)
 
 
 class LinkError(Exception):
@@ -82,7 +84,7 @@ def convert(product_page: str, env: dict, post=_http_post) -> str:
     if not rule["telegram"]:
         raise LinkError(f"{rule['name']} does not allow Telegram promotion through Cuelinks; use an EarnKaro app link")
     body = {"url": product_page, "shorten": rule["shorten"], "subid": "kalpa-telugu-deals"}
-    chan = (env.get("CUELINKS_CHANNEL_ID") or "").strip()
+    chan = (env.get("CUELINKS_CHANNEL_ID") or "").strip() or TELEGRAM_CHANNEL_ID
     if chan:
         if not chan.isdigit():
             raise LinkError("CUELINKS_CHANNEL_ID must be a number")

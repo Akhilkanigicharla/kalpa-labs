@@ -1,0 +1,326 @@
+[
+ {
+  "id": "tgpsc-group-2:mem36",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://en.wikipedia.org/wiki/Sri_Krishna_Devaraya_Telugu_Bhasha_Nilayam (1 Sep 1901, Sultan Bazar Hyderabad); https://en.wikipedia.org/wiki/Andhra_Mahasabha (Andhra Janasangham Nov 1921; first Mahasabha 1930 Jogipet, Suravaram Pratapa Reddy); Bhagya Reddy Varma Adi-Hindu: textbook",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem37",
+  "verdict": "OK",
+  "problem": "Minor: Hyderabad was integrated after the Nizam's surrender on 17 Sep 1948 (no Instrument of Accession; became a Part B state on 26 Jan 1950); 'joined India' is the common exam phrasing. Komaram Bheem's death is dated Oct 1940 (Gonds mark it on a different date); year 1940 is correct.",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://en.wikipedia.org/wiki/Ramji_Gond (hanged 1860, Nirmal area); https://en.wikipedia.org/wiki/Komaram_Bheem (Jodeghat, 1940, Jal Jangal Zameen); Komaraiah 4 Jul 1946, Operation Polo 13-17 Sep 1948: textbook",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem38",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook / knowindia.india.gov.in content (9 Dec 1946, 26 Nov 1949, 26 Jan 1950, Ambedkar, 42nd Amendment 1976)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem39",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "legislative.gov.in Constitution text (stable textbook knowledge of article numbers); 11 duties since 86th Amendment 2002",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem40",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "legislative.gov.in Constitution text (stable textbook knowledge of article numbers)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem41",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "legislative.gov.in Constitution text (stable textbook knowledge of article numbers)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem42",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "legislative.gov.in Constitution text (stable textbook knowledge of article numbers); amendment years textbook",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem43",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "legislative.gov.in Constitution text (stable textbook knowledge of article numbers) (243I, 243K for panchayats; 29 and 18 subjects)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem44",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "legislative.gov.in Constitution text (stable textbook knowledge of article numbers); RPA 1950/1951 textbook",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem45",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "legislative.gov.in Constitution text (stable textbook knowledge of article numbers); Kesavananda Bharati 1973 textbook",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem46",
+  "verdict": "OK",
+  "problem": "Note: 106th Amendment reservation (Lok Sabha, State Assemblies, Delhi) takes effect only after the delimitation following the next census.",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "legislative.gov.in Constitution text (stable textbook knowledge of article numbers)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem47",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "legislative.gov.in Constitution text (stable textbook knowledge of article numbers) (338, 338A by 89th Amdt, 338B by 102nd Amdt); NCW Act 1990, NCM Act 1992, PHRA 1993 textbook",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem48",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "legislative.gov.in Constitution text (stable textbook knowledge of article numbers) (Art 262)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem49",
+  "verdict": "OK",
+  "problem": "Study advice only; no checkable fact.",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "n/a",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem50",
+  "verdict": "OK",
+  "problem": "Definitions/study advice only.",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (stable)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem51",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (stable) (indiacode titles/years: ITPA 1956, DPA 1961, CLPRA 1986, PWDVA 2005, MWPSC 2007, POCSO 2012, RPwD 2016, TPPRA 2019)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem52",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (stable); telangana360 peasant movement page listed by checkers",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem53",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (stable) (Chipko 1973 Chamoli; Appiko Karnataka; NBA Medha Patkar; anti-arrack Dubagunta, Nellore 1992)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem54",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "legislative.gov.in Constitution text (stable textbook knowledge of article numbers); RTE Act 2009 ages 6-14; four labour codes subsumed 29 central laws (in force 21 Nov 2025) textbook/recent knowledge",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem55",
+  "verdict": "OK",
+  "problem": "Minor nuance: PIB says MGNREGA works pending were to be finished in a transition; the new Act applies nationwide from 1 Jul 2026 with 125 days.",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.newsonair.gov.in/centre-notifies-implementation-of-viksit-bharat-g-ram-g-act-from-1st-of-july/ (VB-G RAM G Act 2025, 125 days, from 1 Jul 2026, replaces MGNREGA 2005); https://pib.gov.in/PressReleasePage.aspx?PRID=2259773; NFSA 2013, ICDS 1975 textbook",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem56",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (stable)",
+  "confidence": "medium"
+ },
+ {
+  "id": "tgpsc-group-2:mem57",
+  "verdict": "OK",
+  "problem": "Note: 74.04% is the provisional/knowindia figure; final PCA literacy is about 73%. 'About 74%' matches the official knowindia page.",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://knowindia.india.gov.in/profile/literacy.php (74.04%); census history, 943, 382, 121 crore, 1921 Great Divide, Census 2027: textbook",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem58",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation (python: GDP 100, dep 10, NFIA 5 -> NDP 90, GNP 105) + textbook definitions",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem59",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (stable)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem60",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (stable) (CACP recommends MSP, CCEA approves, FCI procures/stores; NABARD 12 Jul 1982; NFSA 2013)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem61",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://newsonair.gov.in/govt-notifies-revised-criteria-for-classifying-msmes (revised investment+turnover limits from 1 April; notified 2025 per textbook knowledge); IPR 1948/1956/1991 textbook",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem62",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (stable) (services ~55% of GVA; crude petroleum largest import by value)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem63",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (stable) (NITI Aayog 1 Jan 2015, PM chairperson)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem64",
+  "verdict": "OK",
+  "problem": "Minor: 16th Finance Commission submitted its report in Nov 2025; 'was chaired' would be more precise, but chairmanship fact is correct.",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "legislative.gov.in Constitution text (stable textbook knowledge of article numbers); FRBM 2003; deficit definitions textbook",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem65",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (stable)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem66",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (stable) (S.K. Dhar Linguistic Provinces Commission Dec 1948; Lalit, Bhargava, Wanchoo all 1969)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem67",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (stable) (Jagir Abolition Regulation 1949; Hyderabad Tenancy and Agricultural Lands Act 1950; ceiling Acts 1961, 1973; Bhoodan Pochampally 18 Apr 1951)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem68",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (stable); Socio-Economic Outlook 2026 referenced by prsindia/telanganatoday URLs listed (not opened)",
+  "confidence": "medium"
+ },
+ {
+  "id": "tgpsc-group-2:mem69",
+  "verdict": "OK",
+  "problem": "Official state page gives literacy 66.54%; 'about 66.5%' is fine.",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://ecostat.telangana.gov.in/telangana_glance.html (3,50,03,674; 988; 66.54%)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem70",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (stable)",
+  "confidence": "medium"
+ },
+ {
+  "id": "tgpsc-group-2:mem71",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (stable) (Mission Kakatiya launched March 2015)",
+  "confidence": "high"
+ }
+]

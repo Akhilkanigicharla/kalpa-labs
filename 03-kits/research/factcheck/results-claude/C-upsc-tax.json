@@ -1,0 +1,551 @@
+[
+ {
+  "id": "upsc:pattern",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text /home/claude/kalpa-labs/03-kits/research/official/upsc-cse-official-2026.txt (UPSC Notice 05/2026-CSE, Appendix I): Section I paras 2-4 and Note II (0.33 penalty), Section II (A) 2 papers x 200 marks, 2 hours, GS-II qualifying 33%; Section II (B) Paper-A/B 300 marks qualifying at 25%, Papers I-VII 250 each = 1750, Personality Test 275, Grand Total 2025; Main papers conventional essay type, three hours each; notice gives no question counts. careerindia.com fact-check (5 Oct 2026) confirms no official pattern change for 2027.",
+  "confidence": "high"
+ },
+ {
+  "id": "upsc:paper0",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text /home/claude/kalpa-labs/03-kits/research/official/upsc-cse-official-2026.txt (UPSC Notice 05/2026-CSE, Appendix I): Part A Preliminary, Paper I 200 marks with 7 bullet topics, Paper II 200 marks with 6 bullet topics, Paper II qualifying 33%.",
+  "confidence": "high"
+ },
+ {
+  "id": "upsc:paper1",
+  "verdict": "OK",
+  "problem": "Topic counts are the kit's own sub-splits of the official bullets, not the notice's bullet counts; content matches.",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text /home/claude/kalpa-labs/03-kits/research/official/upsc-cse-official-2026.txt (UPSC Notice 05/2026-CSE, Appendix I): Section II (B) marks; Part B syllabus. Topic counts are the kit's splits of the official bullets (GS-I 12 bullets split to 13, GS-II 20 to 23, GS-III 20 to 24, GS-IV 8 to 11); all kit topics are the notice's own wording, none added or dropped (compared line by line with exam-kits/exams/upsc-cse.json).",
+  "confidence": "high"
+ },
+ {
+  "id": "upsc:paper2",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text /home/claude/kalpa-labs/03-kits/research/official/upsc-cse-official-2026.txt (UPSC Notice 05/2026-CSE, Appendix I): Section II (C) Interview/Personality Test, 275 marks; kit's 5 topics paraphrase paras 1-3.",
+  "confidence": "high"
+ },
+ {
+  "id": "upsc:stage0",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text /home/claude/kalpa-labs/03-kits/research/official/upsc-cse-official-2026.txt (UPSC Notice 05/2026-CSE, Appendix I): Section I para 2, Note I (33% in GS-II, merit list from GS-I total), Note II (one-third penalty). 'CSAT' is the common name for GS Paper-II, not used in the notice.",
+  "confidence": "high"
+ },
+ {
+  "id": "upsc:stage1",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text /home/claude/kalpa-labs/03-kits/research/official/upsc-cse-official-2026.txt (UPSC Notice 05/2026-CSE, Appendix I): Section I para 4 (9 conventional essay papers), Section II (B) marks and Note (ii) 25% qualifying, Part B (iii) three hours each.",
+  "confidence": "high"
+ },
+ {
+  "id": "upsc:stage2",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text /home/claude/kalpa-labs/03-kits/research/official/upsc-cse-official-2026.txt (UPSC Notice 05/2026-CSE, Appendix I): Section II table, Personality Test 275, Grand Total 2025.",
+  "confidence": "high"
+ },
+ {
+  "id": "upsc:date0",
+  "verdict": "OK",
+  "problem": "'CONFIRMED' means listed in the official planned calendar; the kit already says dates may change and the 2027 notice is not out.",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.upsc.gov.in/uploads/2026/06/Calendar-Year-2027-Engl-200526.pdf (opened 12 Dec 2026); https://upsc.gov.in/examination-calendar/: notification 13.01.2027, last date 02.02.2027, programme as on 20.05.2026, dates 'liable to alteration'; examination-calendar page shows no CSE 2027 notice posted yet; careerindia fact-check (Oct 2026) agrees.",
+  "confidence": "high"
+ },
+ {
+  "id": "upsc:date1",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.upsc.gov.in/uploads/2026/06/Calendar-Year-2027-Engl-200526.pdf (opened 12 Dec 2026); https://upsc.gov.in/examination-calendar/: Civil Services (Preliminary) Examination 2027 commences 23.05.2027 (Sunday), duration 1 day.",
+  "confidence": "high"
+ },
+ {
+  "id": "upsc:date2",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.upsc.gov.in/uploads/2026/06/Calendar-Year-2027-Engl-200526.pdf (opened 12 Dec 2026); https://upsc.gov.in/examination-calendar/: Civil Services (Main) Examination 2027 commences 20.08.2027 (Friday), duration 5 days.",
+  "confidence": "high"
+ },
+ {
+  "id": "upsc:date3",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://upsc.gov.in/examination-calendar/ and the 2027 programme PDF list no Prelims result date.",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L27",
+  "verdict": "OK",
+  "problem": "'60 to 80' means 60 to below 80; 80 itself falls in '80 and above'.",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.businesstoday.in/personal-finance/tax/story/tax-slabs-fy-2026-27-what-budget-2026-changed-for-individual-taxpayers-and-which-regime-works-best-514044-2026-02-01 (old regime bands below 60, 60-79, 80+); https://newsable.asianetnews.com/business/income-tax-slabs-fy-2026-27-new-and-old-regime-rates-after-budget-2026-articleshow-qfyug0k",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L66",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.incometaxindia.gov.in/w/section-19-206 (standard deduction); rounding of total income and tax to the nearest ₹10 is the long-standing rule (sec 288A/288B of the 1961 Act), textbook; the 2025 Act section number for it was not opened.",
+  "confidence": "medium"
+ },
+ {
+  "id": "tax:L67",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.incometaxindia.gov.in/w/section-156-88 (section 156 = rebate, marginal relief above ₹12 lakh); https://eztax.in/income-tax-act-2025/compare-old-new-section-codes (87A -> 155/156).",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L86",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.incometaxindia.gov.in/documents/81799/11848482/Updated-FQAs-on-Interplay%26Transitions.pdf/?t=1775128640970 (Income-tax Act 2025 in force from 01.04.2026; tax year 2026-27).",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L87",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.incometaxindia.gov.in/w/section-202-78 (section 202(1) rates; option under 202(4) = old regime); https://www.businesstoday.in/personal-finance/tax/story/tax-slabs-fy-2026-27-what-budget-2026-changed-for-individual-taxpayers-and-which-regime-works-best-514044-2026-02-01",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L89",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.incometaxindia.gov.in/w/section-19-206 (₹75,000 where tax is computed under 202(1), ₹50,000 otherwise); https://www.incometaxindia.gov.in/w/section-156-88 (₹12 lakh / ₹5 lakh limits).",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L90",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.incometaxindia.gov.in/w/section-156-88 (₹60,000 / ₹12,500); https://www.incometaxindia.gov.in/w/tax-rates-and-computation (cess 4% of tax plus surcharge).",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L94",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.incometaxindia.gov.in/w/section-202-78; computation: python3 re-run of the sheet's formulas (/tmp/taxchk.py) (rate-step SUMPRODUCT equals slab tax).",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L95",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.incometaxindia.gov.in/w/section-202-78 slab table 0-4L nil, 4-8 5%, 8-12 10%, 12-16 15%, 16-20 20%, 20-24 25%, above 24L 30%; https://www.businesstoday.in/personal-finance/tax/story/tax-slabs-fy-2026-27-what-budget-2026-changed-for-individual-taxpayers-and-which-regime-works-best-514044-2026-02-01 (unchanged by Budget 2026).",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L99",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.businesstoday.in/personal-finance/tax/story/tax-slabs-fy-2026-27-what-budget-2026-changed-for-individual-taxpayers-and-which-regime-works-best-514044-2026-02-01",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L100",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.businesstoday.in/personal-finance/tax/story/tax-slabs-fy-2026-27-what-budget-2026-changed-for-individual-taxpayers-and-which-regime-works-best-514044-2026-02-01; https://newsable.asianetnews.com/business/income-tax-slabs-fy-2026-27-new-and-old-regime-rates-after-budget-2026-articleshow-qfyug0k (below 60: 2.5L nil, 2.5-5L 5%, 5-10L 20%, above 10L 30%).",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L101",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.businesstoday.in/personal-finance/tax/story/tax-slabs-fy-2026-27-what-budget-2026-changed-for-individual-taxpayers-and-which-regime-works-best-514044-2026-02-01 (60-79: 3L nil, 3-5L 5%, 5-10L 20%, above 10L 30%); https://newsable.asianetnews.com/business/income-tax-slabs-fy-2026-27-new-and-old-regime-rates-after-budget-2026-articleshow-qfyug0k (₹3 lakh exemption).",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L102",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.businesstoday.in/personal-finance/tax/story/tax-slabs-fy-2026-27-what-budget-2026-changed-for-individual-taxpayers-and-which-regime-works-best-514044-2026-02-01 (80+: 5L nil, 5-10L 20%, above 10L 30%); the 10**15 row is a filler with 0% rate step, computation: python3 re-run of the sheet's formulas (/tmp/taxchk.py).",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L108",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.businesstoday.in/personal-finance/tax/story/tax-slabs-fy-2026-27-what-budget-2026-changed-for-individual-taxpayers-and-which-regime-works-best-514044-2026-02-01",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L110",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.incometaxindia.gov.in/w/rule-279-1 (50% for Mumbai, Kolkata, Delhi, Chennai, Hyderabad, Pune, Ahmedabad, Bengaluru; 40% elsewhere); https://moneylife.in/article/new-income-tax-rules-from-1st-april-hra-exemption-extended-to-8-cities-fewer-forms-but-landlord-disclosure-now-mandatory/79998.html (from 1 April 2026).",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L111",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.incometaxindia.gov.in/w/rule-279-1; https://moneylife.in/article/new-income-tax-rules-from-1st-april-hra-exemption-extended-to-8-cities-fewer-forms-but-landlord-disclosure-now-mandatory/79998.html",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L112",
+  "verdict": "OK",
+  "problem": "Mapping of 80CCD(1B) to section 124 is supported by eztax and upstox; taxguru (based on draft rules) maps it to section 125 read with Schedule XV. Official section text for 124 not opened.",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.incometaxindia.gov.in/w/section-202-78, https://www.incometaxindia.gov.in/w/section-156-88, https://www.incometaxindia.gov.in/w/section-19-206; https://eztax.in/income-tax-act-2025/compare-old-new-section-codes (123=80C, 124=80CCD, 126=80D, 22=sec 24); https://www.incometaxindia.gov.in/w/rule-279-1; https://www.incometaxindia.gov.in/w/notification-no.-22/2026-f.-no.-370142/41/2025-tpl-/-g.s.r.-198-e- (Notification 22/2026, Income-tax Rules 2026, dated 20/03/2026); https://www.businesstoday.in/personal-finance/tax/story/tax-slabs-fy-2026-27-what-budget-2026-changed-for-individual-taxpayers-and-which-regime-works-best-514044-2026-02-01 (Budget 2026 left slabs unchanged).",
+  "confidence": "medium"
+ },
+ {
+  "id": "tax:L118",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "Input default only; no tax fact.",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L119",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "Input default only; age bands as in tax:L27.",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L121",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "Label only; see tax:L122 for the one cap that is not applied correctly.",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L122",
+  "verdict": "WRONG",
+  "problem": "Sec 123 cap ₹1,50,000 is right, and the text of the Sec 126 limits is right (₹25,000 self/family, ₹50,000 if 60+; parents ₹25,000, ₹50,000 if a parent is 60+). But the sheet applies one combined cap chosen only by YOUR age: ₹75,000 below 60 is the maximum only when parents are 60+. A below-60 person whose parents are also below 60 can claim at most ₹50,000, yet the sheet counts up to ₹75,000. It also never applies the separate sub-caps, e.g. ₹60,000 paid for self/family alone (below 60) is counted in full though only ₹25,000 is allowed. Tax is understated for these users.",
+  "fix_en": "Split into two rows with their own caps and add a 'Parents' age' drop-down (Below 60 / 60 or above): 'Sec 126 (was 80D): you, spouse, children (cap ₹25,000; ₹50,000 if you are 60+)' with cap IF($B$5=\"Below 60\",25000,50000), and 'Sec 126 (was 80D): parents (cap ₹25,000; ₹50,000 if a parent is 60+)' with cap IF(parents_age=\"Below 60\",25000,50000). Preventive check-up up to ₹5,000 sits inside these caps.",
+  "fix_te": "",
+  "basis": "https://cleartax.in/s/medical-insurance (all below 60: ₹50,000; self below 60 and parents 60+: ₹75,000; all 60+: ₹1,00,000; check-up ₹5,000 inside); https://eztax.in/income-tax-act-2025/compare-old-new-section-codes (80D = section 126); https://www.businesstoday.in/personal-finance/tax/story/tax-slabs-fy-2026-27-what-budget-2026-changed-for-individual-taxpayers-and-which-regime-works-best-514044-2026-02-01 (no Budget 2026 change). Official section 126 text not opened.",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L123",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.incometaxindia.gov.in/w/rule-279-1 (HRA); https://eztax.in/income-tax-act-2025/compare-old-new-section-codes and https://taxguru.in/income-tax/income-tax-act-1961-2025-comparative-study.html (sec 24 -> sec 22); the ₹2,00,000 cap on self-occupied home-loan interest is the long-standing old-regime limit (textbook); no change reported in https://www.businesstoday.in/personal-finance/tax/story/tax-slabs-fy-2026-27-what-budget-2026-changed-for-individual-taxpayers-and-which-regime-works-best-514044-2026-02-01.",
+  "confidence": "medium"
+ },
+ {
+  "id": "tax:L124",
+  "verdict": "OK",
+  "problem": "taxguru (draft-rule based) maps 80CCD(1B) to section 125 read with Schedule XV; two sources say 124. Worth one look at the official section 124 text.",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://upstox.com/news/personal-finance/tax/30-tax-saving-sections-of-the-income-tax-act-2025-to-watch-out-for-in-budget-2026/article-188568 (additional ₹50,000 NPS deduction, 80CCD(1B), old regime); https://eztax.in/income-tax-act-2025/compare-old-new-section-codes (80CCD -> 124).",
+  "confidence": "medium"
+ },
+ {
+  "id": "tax:L131",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "Code: sums C8:C13, the six deduction rows written by the loop starting at row 8.",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L135",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation: python3 re-run of the sheet's formulas (/tmp/taxchk.py)",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L136",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation: python3 re-run of the sheet's formulas (/tmp/taxchk.py)",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L137",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "Label only.",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L138",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.incometaxindia.gov.in/w/tax-rates-and-computation (surcharge bands start above ₹50 lakh); textbook.",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L140",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "Disclaimer; no tax fact.",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L148",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.incometaxindia.gov.in/w/rule-279-1 (Hyderabad is a 50% city).",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L150",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.incometaxindia.gov.in/w/rule-279-1 (a) actual HRA received.",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L151",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.incometaxindia.gov.in/w/rule-279-1 (c) 50% of salary for the 8 cities, 40% elsewhere; salary includes DA if under terms of employment.",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L152",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.incometaxindia.gov.in/w/rule-279-1 (b) rent paid minus one-tenth of salary.",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L153",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.incometaxindia.gov.in/w/rule-279-1 (least of the three).",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L154",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "Arithmetic: HRA received minus exempt part.",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L155",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.incometaxindia.gov.in/documents/d/guest/form-124-faqs (landlord PAN if annual rent exceeds ₹1,00,000); https://moneylife.in/article/new-income-tax-rules-from-1st-april-hra-exemption-extended-to-8-cities-fewer-forms-but-landlord-disclosure-now-mandatory/79998.html; HRA exemption is not available in the new regime (textbook).",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L165",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation: python3 re-run of the sheet's formulas (/tmp/taxchk.py) (20 lakh at 6% for 10 years = ₹35,81,695).",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L166",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation: python3 re-run of the sheet's formulas (/tmp/taxchk.py)",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L167",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation: python3 re-run of the sheet's formulas (/tmp/taxchk.py)",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L168",
+  "verdict": "OK",
+  "problem": "The label says '₹1 a month this year', but B14 sums the step-up factors of all years; the number is right for the SIP formula.",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation: python3 re-run of the sheet's formulas (/tmp/taxchk.py) (annuity-due factor with yearly step-up = 304.59 for the defaults; checked against a month-by-month simulation).",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L169",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation: python3 re-run of the sheet's formulas (/tmp/taxchk.py) (defaults give ₹11,800 a month; simulation reaches ₹35.94 lakh >= ₹35.82 lakh needed).",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L170",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "Code check; consistent with the 40-row table.",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L190",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation: python3 re-run of the sheet's formulas (/tmp/taxchk.py) (₹30 lakh, 8.5%, 20 years: EMI ₹26,035).",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L191",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation: python3 re-run of the sheet's formulas (/tmp/taxchk.py) (₹32,48,327 interest).",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L192",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation: python3 re-run of the sheet's formulas (/tmp/taxchk.py) (₹20,75,271 with ₹5,000 extra a month).",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L193",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation: python3 re-run of the sheet's formulas (/tmp/taxchk.py)",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L194",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation: python3 re-run of the sheet's formulas (/tmp/taxchk.py) (164 months instead of 240: 76 months early, same as a direct amortization run).",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L204",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "General statement; no tax fact.",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L217",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation: python3 re-run of the sheet's formulas (/tmp/taxchk.py): the three fixtures (12.75L/1.5L -> 0 and 1,40,400; 13L/1.5L -> 26,000 and 1,48,200; 25L/1.5L -> 3,19,800 and 5,22,600) recompute exactly from https://www.incometaxindia.gov.in/w/section-202-78, https://www.incometaxindia.gov.in/w/section-156-88, https://www.incometaxindia.gov.in/w/section-19-206 and old slabs in https://www.businesstoday.in/personal-finance/tax/story/tax-slabs-fy-2026-27-what-budget-2026-changed-for-individual-taxpayers-and-which-regime-works-best-514044-2026-02-01.",
+  "confidence": "high"
+ },
+ {
+  "id": "tax:L252",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.incometaxindia.gov.in/documents/81799/11848482/Updated-FQAs-on-Interplay%26Transitions.pdf/?t=1775128640970 (2025 Act from 01.04.2026).",
+  "confidence": "high"
+ }
+]

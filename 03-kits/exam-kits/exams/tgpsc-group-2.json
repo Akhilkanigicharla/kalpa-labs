@@ -9,7 +9,7 @@
   "en",
   "te"
  ],
- "pattern": "Written exam: 4 objective papers, each 150 questions, 150 marks, 2½ hours (600 marks). Papers II–IV have 3 sections of 50 marks each. Selection is on written marks, followed by certificate verification only. Exam in English, Telugu and Urdu. Source: TGPSC Group-II scheme & syllabus (Notification 28/2022).",
+ "pattern": "Written exam: 4 objective papers, each 150 questions, 150 marks, 2½ hours (600 marks). Papers II–IV have 3 sections of 50 marks each. No interview: selection is on written marks (the 2022 notification set minimums of 40% for OC/EWS, 35% for BC, 30% for SC/ST/PH), then certificate verification and a medical fitness check before appointment. Exam in English, Telugu and Urdu. Source: TGPSC Group-II scheme & syllabus (Notification 28/2022).",
  "papers": [
   {
    "name": "Paper I: General Studies & General Abilities",
@@ -28,7 +28,8 @@
       "9. Social Exclusion, Rights Issues and Inclusive Policies.",
       "10. Logical Reasoning; Analytical Ability and Data Interpretation.",
       "11. Basic English. ( 10th Class Standard)"
-     ]
+     ],
+     "marks": 150
     }
    ],
    "name_te": "పేపర్ I: జనరల్ స్టడీస్, జనరల్ ఎబిలిటీస్",
@@ -274,7 +275,7 @@
   ]
  },
  "target_pct": 63,
- "target_note": "Target: 380 of 600 (63%, about 95 per paper). Our own working target: pre-result cut-off estimates were 335-400 (estimates, not official); the topper scored 447.",
+ "target_note": "Target: 380 of 600 (63%, about 95 per paper). This is our own working target, not a TGPSC number; TGPSC published no single cut-off. The 2024 topper scored 447.088.",
  "guide": {
   "checked": "2026-12-04",
   "sections": [
@@ -287,8 +288,8 @@
       "te": "4 పేపర్లు. ఒక్కోటి 150 బహుళైచ్ఛిక ప్రశ్నలు, 150 మార్కులు, 2½ గంటలు. మొత్తం 600 మార్కులు."
      },
      {
-      "en": "No interview. Selection is on written marks, then certificate verification only.",
-      "te": "ఇంటర్వ్యూ లేదు. రాత పరీక్ష మార్కులతోనే ఎంపిక, తర్వాత ధ్రువపత్రాల పరిశీలన మాత్రమే."
+      "en": "No interview. Selection is on written marks (minimums in 2022: 40% OC/EWS, 35% BC, 30% SC/ST/PH). Then certificate verification, and a medical fitness check before appointment.",
+      "te": "ఇంటర్వ్యూ లేదు. రాత పరీక్ష మార్కులతోనే ఎంపిక (2022లో కనీస మార్కులు: OC/EWS 40%, BC 35%, SC/ST/PH 30%). తర్వాత ధ్రువపత్రాల పరిశీలన, నియామకానికి ముందు వైద్య ధృవీకరణ."
      },
      {
       "en": "Papers II, III and IV each have 3 parts of 50 marks. Every part counts the same, so do not skip any.",
@@ -313,8 +314,8 @@
       "te": "5,51,855 మంది దరఖాస్తు చేశారు. 2,49,964 మంది 4 పేపర్లూ రాశారు. 782 మందికి ఉద్యోగం వచ్చింది: రాసిన ప్రతి 320 మందిలో సుమారు ఒక్కరికి."
      },
      {
-      "en": "13,315 answer sheets were rejected. TGPSC did not say why. Fill the OMR sheet with care.",
-      "te": "13,315 జవాబు పత్రాలు తిరస్కరించారు. కారణం TGPSC చెప్పలేదు. OMR పత్రాన్ని జాగ్రత్తగా నింపండి."
+      "en": "13,315 candidates who wrote the exam were invalidated and left out of the ranking list 'for various reasons'. TGPSC did not list the reasons. Fill the OMR sheet with care.",
+      "te": "పరీక్ష రాసిన 13,315 మంది అభ్యర్థులను 'వివిధ కారణాలతో' అనర్హులుగా ప్రకటించి ర్యాంకింగ్ జాబితాలో చేర్చలేదు. కారణాలను TGPSC వివరించలేదు. OMR పత్రాన్ని జాగ్రత్తగా నింపండి."
      },
      {
       "en": "The topper scored 447 out of 600.",
@@ -331,8 +332,8 @@
       "te": "మాక్ టెస్టుల్లో 600కి 380 లక్ష్యం పెట్టుకోండి: ప్రతి పేపర్‌లో 150కి సుమారు 95."
      },
      {
-      "en": "This is our working target, not a TGPSC number. Cut-off estimates made before the results ranged from 335 to 400. If you can reach 400, do it.",
-      "te": "ఇది మా అంచనా లక్ష్యం, TGPSC సంఖ్య కాదు. ఫలితాలకు ముందు వచ్చిన కటాఫ్ అంచనాలు 335 నుంచి 400 వరకు ఉన్నాయి. 400 చేరగలిగితే చేరండి."
+      "en": "This is our working target, not a TGPSC number. TGPSC did not publish one cut-off; it differs by post, zone and category. If you can reach 400, do it.",
+      "te": "ఇది మా అంచనా లక్ష్యం, TGPSC సంఖ్య కాదు. TGPSC ఒకే కటాఫ్ ప్రకటించలేదు; పోస్టు, జోన్, కేటగిరీని బట్టి మారుతుంది. 400 చేరగలిగితే చేరండి."
      }
     ]
    },
@@ -349,8 +350,8 @@
       "te": "తర్వాతి పరీక్ష కంప్యూటర్‌పై జరగవచ్చు. TGPSC తన పరీక్షలను కంప్యూటర్ ఆధారిత పరీక్షలకు మారుస్తోంది. సగం మాక్‌లు స్క్రీన్‌పై, సగం పేపర్‌పై సాధన చేయండి."
      },
      {
-      "en": "Update your OTR (One Time Registration) on tgpsc.gov.in now, so you are ready when the notification comes.",
-      "te": "tgpsc.gov.in లో మీ ఓటీఆర్ (వన్ టైమ్ రిజిస్ట్రేషన్) ఇప్పుడే సరిచేసుకోండి, నోటిఫికేషన్ వచ్చేసరికి సిద్ధంగా ఉంటారు."
+      "en": "Log in to your OTR (One Time Registration) on tgpsc.gov.in and check your details. TGPSC's mandatory OTR update closed on 10 April 2026, and it said only those who completed it can apply for new notifications. Add any new qualification in the OTR 'editable tab'. First-time candidates can still register.",
+      "te": "tgpsc.gov.in లో మీ ఓటీఆర్ (వన్ టైమ్ రిజిస్ట్రేషన్) వివరాలు చూసుకోండి. TGPSC తప్పనిసరి ఓటీఆర్ అప్‌డేట్ గడువు 10 ఏప్రిల్ 2026తో ముగిసింది; అది పూర్తి చేసినవారే కొత్త నోటిఫికేషన్లకు దరఖాస్తు చేయగలరని చెప్పింది. కొత్త అర్హత వస్తే ఓటీఆర్ 'ఎడిటబుల్ ట్యాబ్'లో చేర్చండి. మొదటిసారి వారు ఇప్పుడూ నమోదు చేసుకోవచ్చు."
      },
      {
       "en": "The syllabus can change in the new notification. This app follows the official 2022 syllabus until then.",

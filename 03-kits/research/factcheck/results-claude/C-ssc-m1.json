@@ -1,0 +1,362 @@
+[
+ {
+  "id": "ssc-cgl:mem0",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (stable method/standard reasoning technique); Telugu read and matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem1",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (stable method/standard reasoning technique); Telugu read and matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem2",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (stable method/standard reasoning technique); Telugu read and matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem3",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (stable method/standard reasoning technique); Telugu read and matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem4",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (stable method/standard reasoning technique); Telugu read and matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem5",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (stable method/standard reasoning technique); Telugu read and matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem6",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (stable method/standard reasoning technique); Telugu read and matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem7",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (stable method/standard reasoning technique); Telugu read and matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem8",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (stable method/standard reasoning technique); Telugu read and matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem9",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (stable method/standard reasoning technique); Telugu read and matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem10",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation (python: E=5,J=10,O=15,T=20,Y=25; M+N=13+14=27; A+Z, B+Y=27); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem11",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation (10-3+2=9) + textbook BODMAS left-to-right rule; Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem12",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (stable method/standard reasoning technique); Telugu read and matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem13",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (3-4-5, 5-12-13 Pythagorean triples); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem14",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (stable method/standard reasoning technique); Telugu read and matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem15",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (stable method/standard reasoning technique); Telugu read and matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem16",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (two folds = 4 layers -> 4 holes); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem17",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (cube net: alternate faces in a straight row are opposite); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem18",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (stable method/standard reasoning technique); Telugu read and matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem19",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (stable method/standard reasoning technique); Telugu read and matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem20",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (stable method/standard reasoning technique); Telugu read and matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem21",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (stable method/standard reasoning technique); Telugu read and matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem22",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (stable method/standard reasoning technique); Telugu read and matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem23",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (stable method/standard reasoning technique); Telugu read and matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem24",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook: Environment (Protection) Act, 1986; Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem25",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (stable method/standard reasoning technique); Telugu read and matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem26",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (NCERT Class 10 Science ch.2: baking soda = NaHCO3; boiling point rises with pressure); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem27",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (NCERT/standard modern Indian history: INC 1885, Partition 1905, Jallianwala 13 Apr 1919, NCM launched 1920, Dandi 1930, Quit India 1942, Independence 1947); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem28",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://en.wikipedia.org/wiki/Indian_classical_dance (SNA recognises 8 with these states) + https://www.indiaculture.gov.in/dance (Ministry page lists the same 8 plus Chhau); Telugu matches",
+  "confidence": "medium"
+ },
+ {
+  "id": "ssc-cgl:mem29",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://en.wikipedia.org/wiki/Borders_of_India (MHA counts 106 km Afghanistan border via India's Kashmir claim -> 7 with Afghanistan; Sri Lanka, Maldives maritime); phrased as India's count; Telugu 'భారత్ లెక్కలో' matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem30",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://pib.gov.in/PressReleasePage.aspx?PRID=1494580 (GST from 1 July 2017) + textbook (RBI, Finance Ministry/Budget); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem31",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://knowindia.india.gov.in/profile/fundamental-duties.php (Art 51A) + textbook (Constitution in force 26 Jan 1950; Part III Arts 12-35; Part IV Arts 36-51); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem32",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (ISRO space, DRDO defence, ICMR medical, CSIR scientific & industrial, ICAR agricultural research); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem33",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation (python: 50, 33.33, 25, 20, 16.67, 12.5, 11.11) + textbook divisibility rules; Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem34",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation (python: HCF*LCM=product for 12,18; fraction LCM/HCF rule checked on 2/3,4/9; last-digit cycles of 2,3,7,8 computed); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem35",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation (python: 16% of 25 = 25% of 16 = 4; +20/-20 -> -4; r=25 -> 20% cut keeps spend); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem36",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation (python: 8:12 = 2:3, 12:15 = 4:5) + textbook componendo-dividendo, mean proportional; Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem37",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation (python: squares end only in 0,1,4,5,6,9; 65^2=4225); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem38",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation (python: 40/60 km/h equal distances -> 48 = 2xy/(x+y); mean of 1..10 = 5.5); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem39",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation (python: P=1000,R=10: SI 200, CI 210, gap 10 = P(R/100)^2; 3-yr gap 31 = P(R/100)^2(3+R/100)); Telugu matches",
+  "confidence": "high"
+ }
+]

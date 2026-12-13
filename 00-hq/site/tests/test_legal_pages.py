@@ -4,7 +4,7 @@
 
 Checks: the built pages match the generator; each page names the seller, address, Udyam number, email and grievance
 officer, and the sections Razorpay looks for; every product on sale has a row on the refund page; pages that still
-have [To decide] blanks carry the draft banner and noindex and stay out of the sitemap; pages link to each other and
+have [To decide] blanks or no lawyer sign-off carry the draft banner and noindex and stay out of the sitemap; pages link to each other and
 to the privacy notice; no internal details leak (paths, GitHub, roadmap codes). Exit 1 on any FAIL.
 """
 import importlib.util, json, re, sys
@@ -27,7 +27,7 @@ def check(ok, msg):
 SECTIONS = {
     "terms": ["Who we are", "What we sell", "Payments", "Refund", "Law and courts", "Age"],
     "refunds": ["How to ask for a refund", "Cancelling an order", "Refund rules for each product", "5 to 7 working days"],
-    "shipping": ["Digital products", "Kalpa QR shop stand", "We don't ship outside India", "within 24 hours"],
+    "shipping": ["Digital products", "Kalpa QR shop stand", "We don't ship outside Hyderabad yet", "within 24 hours"],
 }
 PRODUCTS = ["Exam kits", "Kalpa Photo Studio", "Telugu naming kit", "Bhasha Kids family pack", "Kalpa QR shop stand",
             "BotBhai", "Agent template", "Tab Lifeboat Pro"]
@@ -47,13 +47,13 @@ for slug, (title, desc, body) in gen.PAGES.items():
         check(s in raw, f"{slug}: missing section {s!r}")
     for other in ("/terms", "/refunds", "/shipping", "/privacy"):
         check(f'href="{other}"' in raw, f"{slug}: no link to {other}")
-    draft = 'class="todo"' in raw
+    draft = 'class="todo"' in raw or not gen.LAWYER_REVIEWED
     has_banner = '<p class="draft" role="note">' in raw
     noindex = 'name="robots" content="noindex"' in raw
     in_map = f"https://kalpalabs.dpdns.org/{slug}<" in sitemap
     if draft:
-        check(has_banner and noindex, f"{slug}: has blanks, so it needs the draft banner and noindex")
-        check(not in_map, f"{slug}: has blanks, so it must stay out of the sitemap")
+        check(has_banner and noindex, f"{slug}: still a draft, so it needs the draft banner and noindex")
+        check(not in_map, f"{slug}: still a draft, so it must stay out of the sitemap")
     else:
         check(not has_banner and not noindex, f"{slug}: no blanks left, so drop the banner and noindex")
         check(in_map, f"{slug}: final, so add it to sitemap.xml")

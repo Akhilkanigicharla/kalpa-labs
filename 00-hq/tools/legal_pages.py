@@ -10,11 +10,14 @@ import html, os, re
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SITE = os.path.join(ROOT, "00-hq", "site")
-VERSION = "Draft 0.1 · 12 December 2026"
+VERSION = "Draft 0.2 · 13 December 2026"
 EMAIL = "aakhiil51458@gmail.com"
 SELLER = "Kalpa Labs, a sole proprietorship of Akhil Kanigicharla"
 ADDRESS = "Hyderabad, Telangana, India"
 UDYAM = "UDYAM-TS-02-0382711"
+# Stays False until a lawyer has read the pages and Akhil signs off. While False (or any blank is left) the pages
+# carry the draft banner and noindex and stay out of the sitemap.
+LAWYER_REVIEWED = False
 
 
 def todo(text):
@@ -40,7 +43,7 @@ TERMS = f"""
 <tr><td>Bhasha Kids family pack</td><td>$9.99</td><td>All Telugu and Hindi lessons on one device</td></tr>
 <tr><td>Kalpa QR shop stand</td><td>₹399</td><td>A printed table stand with your Google review code and UPI code</td></tr>
 <tr><td>BotBhai setups, plans and add-ons</td><td>As quoted in your written agreement</td><td>Services for your business, under a separate agreement you sign</td></tr>
-<tr><td>Agent template</td><td>₹299 or $9; ₹499 or $15 with a setup call</td><td>{todo("what the template includes and how it is delivered")} The setup-call version adds a 20-minute call and 7 days of email help.</td></tr>
+<tr><td>Agent template</td><td>₹299 or $9; ₹499 or $15 with a setup call</td><td>The agent runner, a second agent that checks each draft, a beginner setup guide that uses free AI keys, and two Claude skills, sent as a download. The setup-call version adds a 20-minute call and 7 days of email help.</td></tr>
 <tr><td>Tab Lifeboat Pro</td><td>As shown in the extension</td><td>Covered by the terms on the Tab Lifeboat site</td></tr>
 </tbody>
 </table>
@@ -60,7 +63,7 @@ TERMS = f"""
 <h2>Age</h2>
 <p>You must be 18 or older to buy. A parent or guardian buys for a child.</p>
 <h2>Our responsibility</h2>
-<p>{todo("limit of liability: for example, up to the amount you paid for the product; a lawyer should word this")}</p>
+<p>As far as the law allows, our total liability for any product is limited to the amount you paid for it. This doesn't limit your rights under the Consumer Protection Act, 2019, or our responsibility for fraud or wilful misconduct.</p>
 <h2>Changes</h2>
 <p>We will post any change here with a new date. A change does not affect an order you have already paid for.</p>
 <h2>Law and courts</h2>
@@ -72,7 +75,7 @@ REFUNDS = f"""
 <p>Email <a href="mailto:{EMAIL}?subject=Refund">{EMAIL}</a> with your payment ID and what went wrong. We reply within 48 hours.</p>
 <p>Approved refunds go back to the way you paid, usually within 5 to 7 working days. If money left your account but the payment failed, your bank or Razorpay usually returns it on its own; write to us if it hasn't arrived within 7 working days.</p>
 <h2>Cancelling an order</h2>
-<p>Digital products are delivered at once, so an order can't be cancelled after payment. You can still ask for a refund under the rules below. {todo("can a QR shop stand order be cancelled before it is printed or dispatched?")}</p>
+<p>A digital product can't be cancelled after payment, because it reaches you straight away or within 24 hours. You can still ask for a refund under the rules below. A QR shop stand can be cancelled for a full refund, with no charge, until we start printing it. Once printing starts it is made for your shop only, so it can't be cancelled.</p>
 <h2>Refund rules for each product</h2>
 <table>
 <thead><tr><th scope="col">Product</th><th scope="col">Refund rule</th></tr></thead>
@@ -81,7 +84,7 @@ REFUNDS = f"""
 <tr><td>Kalpa Photo Studio</td><td>Refund in full if you ask within 7 days of paying and it doesn't work as described.</td></tr>
 <tr><td>Telugu naming kit</td><td>Refund in full if you ask within 7 days of paying and it doesn't work as described.</td></tr>
 <tr><td>Bhasha Kids family pack</td><td>Refund in full if you ask within 7 days of paying and it doesn't work as described.</td></tr>
-<tr><td>Kalpa QR shop stand</td><td>{todo("what happens if a stand arrives damaged or with a wrong code")}</td></tr>
+<tr><td>Kalpa QR shop stand</td><td>If it arrives damaged, with a code that doesn't scan, or with details different from what you approved, send us a photo within 7 days of delivery. We replace it free or refund in full, whichever you choose. If it arrives later than our stated delivery time, you can ask for a full refund instead.</td></tr>
 <tr><td>BotBhai</td><td>As written in your signed agreement. You can ask for a refund within 7 days of paying. After 7 days there is no refund, including if you stop a yearly plan early.</td></tr>
 <tr><td>Agent template</td><td>Refund in full if you ask within 7 days of paying and it won't run as described.</td></tr>
 <tr><td>Tab Lifeboat Pro</td><td>As on the Tab Lifeboat terms page: ask within 14 days of buying for a full refund.</td></tr>
@@ -98,7 +101,7 @@ SHIPPING = f"""
 <tbody>
 <tr><td>Exam kits</td><td>Sent to the email you give at payment, within 24 hours.</td></tr>
 <tr><td>Kalpa Photo Studio, Telugu naming kit, Bhasha Kids family pack</td><td>Unlocked in your browser as soon as the payment is confirmed, usually within a minute.</td></tr>
-<tr><td>Agent template</td><td>{todo("how and how fast the agent template is delivered")}</td></tr>
+<tr><td>Agent template</td><td>A download link sent to the email you give at payment, within 24 hours.</td></tr>
 <tr><td>Tab Lifeboat Pro</td><td>Switched on inside the extension after payment.</td></tr>
 <tr><td>BotBhai</td><td>Set up for your business on the timeline in your signed agreement.</td></tr>
 </tbody>
@@ -106,13 +109,13 @@ SHIPPING = f"""
 <p>If something hasn't arrived in that time, email <a href="mailto:{EMAIL}">{EMAIL}</a> with your payment ID and we'll send it by hand.</p>
 <h2>Kalpa QR shop stand: shipped</h2>
 <ul>
-<li><b>Where we ship:</b> {todo("India only, or Hyderabad only at first?")}</li>
-<li><b>When it leaves:</b> {todo("days from payment to dispatch")}</li>
-<li><b>Delivery time:</b> {todo("days from dispatch to delivery")}</li>
-<li><b>Shipping charge:</b> {todo("included in ₹399, or extra")}</li>
-<li><b>Courier and tracking:</b> {todo("courier name, and whether you send a tracking link")}</li>
+<li><b>Where we ship:</b> Hyderabad only for now.</li>
+<li><b>When it leaves:</b> Within 3 working days after you approve the design proof we send you.</li>
+<li><b>Delivery time:</b> Usually within 2 working days after dispatch.</li>
+<li><b>Shipping charge:</b> Included in the ₹399 price. There is no extra charge.</li>
+<li><b>Courier and tracking:</b> India Post Speed Post or a local courier. We email you the tracking number when it leaves.</li>
 </ul>
-<p>We don't ship outside India.</p>
+<p>We don't ship outside Hyderabad yet.</p>
 <h2>Contact</h2>
 {CONTACT}
 """
@@ -130,13 +133,15 @@ def css():
 
 
 def page(slug, title, desc, body):
-    draft = "To decide:" in body
+    blanks = "To decide:" in body
+    draft = blanks or not LAWYER_REVIEWED
     url = f"https://kalpalabs.dpdns.org/{slug}"
     ld = ('{"@context": "https://schema.org", "@type": "WebPage", "name": "%s", "url": "%s", "inLanguage": "en", '
           '"publisher": {"@type": "Organization", "name": "Kalpa Labs", "url": "https://kalpalabs.dpdns.org/"}}') % (title, url)
     robots = '<meta name="robots" content="noindex">\n' if draft else ""
-    banner = ('<p class="draft" role="note">Draft for review. The highlighted parts are not decided yet, and a lawyer will read '
-              'this page before it goes live.</p>\n') if draft else ""
+    lead = "The highlighted parts are not decided yet, and a" if blanks else "A"
+    banner = (f'<p class="draft" role="note">Draft for review. {lead} lawyer will read this page before it goes live.</p>\n'
+              if draft else "")
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>

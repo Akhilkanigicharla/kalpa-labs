@@ -8,7 +8,7 @@ on:
   schedule:
     - cron: "30 0 * * *"      # 06:00 IST: write tomorrow's and the next day's posts, send the cards
     - cron: "30 12 * * *"     # 18:00 IST: redo drafts he asked for, send their cards
-    - cron: "15,45 1-17 * * *"  # 06:45-23:15 IST every 30 min: read taps, post what is due, new sign-ups
+    - cron: "15 1-17/3 * * *"   # every 3 h, 06:45-21:45 IST (was every 30 min; repo went private 13 Dec, free minutes are short until this moves to the Oracle server)
     - cron: "0 4 * * 1"       # Monday 09:30 IST: refresh the 60-day Instagram/Threads tokens
   workflow_dispatch:
     inputs:

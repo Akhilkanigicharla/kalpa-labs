@@ -27,7 +27,9 @@ pages to sitemap.xml (the test says so).
 | QR stand courier and tracking | India Post Speed Post or a local courier; tracking number by email at dispatch | E-Commerce Rules rules 6 and 7: delivery and shipment details; India Post track and trace (indiapost.gov.in premium services page excerpt) |
 
 ## Still open
-- Contact email: the pages use the business Gmail (the grievance contact in the kits draft). Kit buyers were given a
-  different support address; pick one before launch.
+- Emails (Akhil, 13 Dec): support hustlerlobo29@gmail.com for help, refunds and delivery; business
+  aakhiil51458@gmail.com for business, legal and grievance matters. Flagged, not changed: the Telugu Deals kit pages
+  (05-deals/site/src/lib/delivery.ts "Help" line and src/pages/kits/thanks.astro "Problem?" lines) still send buyers
+  to the business email. That site also has its own /legal/refunds and /legal/delivery pages, which should match these.
 - Lawyer review of all three pages.
 - Print shop deal for the QR stand (roadmap C136) must match the 3 + 2 working-day promise before the stand goes on sale.

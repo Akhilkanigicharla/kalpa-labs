@@ -11,7 +11,8 @@ import html, os, re
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SITE = os.path.join(ROOT, "00-hq", "site")
 VERSION = "Draft 0.2 · 13 December 2026"
-EMAIL = "aakhiil51458@gmail.com"
+EMAIL = "aakhiil51458@gmail.com"  # business and legal contact, grievance officer (Akhil, 13 Dec)
+SUPPORT = "hustlerlobo29@gmail.com"  # refunds, delivery and help (Akhil, 13 Dec)
 SELLER = "Kalpa Labs, a sole proprietorship of Akhil Kanigicharla"
 ADDRESS = "Hyderabad, Telangana, India"
 UDYAM = "UDYAM-TS-02-0382711"
@@ -25,8 +26,9 @@ def todo(text):
 
 
 CONTACT = (f"<p>{SELLER}, {ADDRESS}. Udyam registration {UDYAM}.</p>"
-           f'<p>Email: <a href="mailto:{EMAIL}">{EMAIL}</a>. Grievance officer: Akhil Kanigicharla, at the same email. '
-           "We acknowledge every complaint within 48 hours and resolve it within one month.</p>")
+           f'<p>Help with an order, refunds and delivery: <a href="mailto:{SUPPORT}">{SUPPORT}</a>.</p>'
+           f'<p>Business and legal matters: <a href="mailto:{EMAIL}">{EMAIL}</a>. Grievance officer: Akhil Kanigicharla, '
+           "at the same email. We acknowledge every complaint within 48 hours and resolve it within one month.</p>")
 
 TERMS = f"""
 <h2>Who we are</h2>
@@ -72,7 +74,7 @@ TERMS = f"""
 
 REFUNDS = f"""
 <h2>How to ask for a refund</h2>
-<p>Email <a href="mailto:{EMAIL}?subject=Refund">{EMAIL}</a> with your payment ID and what went wrong. We reply within 48 hours.</p>
+<p>Email <a href="mailto:{SUPPORT}?subject=Refund">{SUPPORT}</a> with your payment ID and what went wrong. We reply within 48 hours.</p>
 <p>Approved refunds go back to the way you paid, usually within 5 to 7 working days. If money left your account but the payment failed, your bank or Razorpay usually returns it on its own; write to us if it hasn't arrived within 7 working days.</p>
 <h2>Cancelling an order</h2>
 <p>A digital product can't be cancelled after payment, because it reaches you straight away or within 24 hours. You can still ask for a refund under the rules below. A QR shop stand can be cancelled for a full refund, with no charge, until we start printing it. Once printing starts it is made for your shop only, so it can't be cancelled.</p>
@@ -106,7 +108,7 @@ SHIPPING = f"""
 <tr><td>BotBhai</td><td>Set up for your business on the timeline in your signed agreement.</td></tr>
 </tbody>
 </table>
-<p>If something hasn't arrived in that time, email <a href="mailto:{EMAIL}">{EMAIL}</a> with your payment ID and we'll send it by hand.</p>
+<p>If something hasn't arrived in that time, email <a href="mailto:{SUPPORT}">{SUPPORT}</a> with your payment ID and we'll send it by hand.</p>
 <h2>Kalpa QR shop stand: shipped</h2>
 <ul>
 <li><b>Where we ship:</b> Hyderabad only for now.</li>

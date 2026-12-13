@@ -41,7 +41,7 @@ for slug, (title, desc, body) in gen.PAGES.items():
         continue
     raw = f.read_text(encoding="utf-8")
     check(raw == gen.page(slug, title, desc, body), f"{slug}.html is stale: rerun 00-hq/tools/legal_pages.py")
-    for must in [gen.SELLER, gen.ADDRESS, gen.UDYAM, gen.EMAIL, "Grievance officer", "within 48 hours", "one month"]:
+    for must in [gen.SELLER, gen.ADDRESS, gen.UDYAM, gen.EMAIL, gen.SUPPORT, "Grievance officer", "within 48 hours", "one month"]:
         check(must in raw, f"{slug}: missing seller detail {must!r}")
     for s in SECTIONS[slug]:
         check(s in raw, f"{slug}: missing section {s!r}")
@@ -67,6 +67,10 @@ for slug, (title, desc, body) in gen.PAGES.items():
     check("<table>" not in raw or '<th scope="col">' in raw, f"{slug}: table headers need scope")
 
 refunds = (SITE / "refunds.html").read_text(encoding="utf-8")
+check(f'mailto:{gen.SUPPORT}?subject=Refund' in refunds, "refunds: refund requests go to the support email")
+check(f'emails <a href="mailto:{gen.SUPPORT}"' in (SITE / "shipping.html").read_text(encoding="utf-8")
+      or f'email <a href="mailto:{gen.SUPPORT}"' in (SITE / "shipping.html").read_text(encoding="utf-8"),
+      "shipping: missing deliveries go to the support email")
 for p in PRODUCTS:
     check(f"<td>{p}" in refunds, f"refunds: no refund row for {p}")
 

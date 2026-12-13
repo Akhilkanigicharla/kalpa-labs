@@ -403,3 +403,22 @@ def test_memory_notes_for_part_vii_social_lines_26_to_30():
         assert fact in text, fact
     assert "131st Amendment" in DOC["review"]["source"] and "1 January 2019" in DOC["review"]["source"]
     assert "Part VII Social lines 26-30 done 13 Dec 2026" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_part_vii_social_lines_31_to_35():
+    social = KIT["papers"][0]["sections"][6]["topics"]
+    assert [n["topic"] for n in DOC["notes"][125:130]] == social[30:35]
+    for n in DOC["notes"][125:130]:
+        assert 120 <= len(n["en"]) <= 760 and 60 <= len(n["te"]) <= 760 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][125:130])
+    for fact in ("Communist Manifesto 1848", "Articles 25-28", "44th Amendment (1978)", "Article 300A", "Article 24",
+                 "29 April 1954", "Belgrade 1961", "London Declaration 1949", "Shimla Agreement", "8 December 1985",
+                 "24 October 1945", "15 members, 5 permanent", "The Hague", "UDHR 10 December 1948", "Rio Earth Summit 1992",
+                 "drives on the left", "Section 134A", "30 mg alcohol per 100 ml", "108", "112",
+                 "Pochampally Ikat", "Cheriyal", "UNESCO World Heritage Site in July 2021", "Gussadi", "Padma Shri 2022"):
+        assert fact in text, fact
+    assert "Ramappa Temple UNESCO" in DOC["review"]["source"] and "Section 134A" in DOC["review"]["source"]
+    assert "Part VII Social lines 31-35 done 13 Dec 2026" in DOC["review"]["open"]

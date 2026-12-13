@@ -9,7 +9,7 @@ body: IIT Madras (organising institute, GATE 2027)
 category: entrance
 official_site: https://gate2027.iitm.ac.in
 languages: [en]
-checked_on: 2026-12-05
+checked_on: 2026-12-10
 
 stages:
   - {name: "Single Computer Based Test (CBT) in English: 3 hours, 65 questions, 100 marks. General Aptitude 10 questions for 15 marks + CS paper 55 questions for 85 marks (Engineering Mathematics 13 marks + other CS subjects 72 marks)"}
@@ -210,7 +210,7 @@ guide:
       items:
         - en: "180 minutes for 65 questions is under 3 minutes a question. Time every mock, and write down where the minutes went."
         - en: "General Aptitude and Engineering Mathematics together carry 28 of the 100 marks. Give them a fixed slot every week."
-        - en: "Solve the official papers of 2021 to 2026 as timed papers and mark them with the official answer keys."
+        - en: "Solve the official papers of 2021 to 2026 as timed papers and mark them with the official answer keys. The 2027 syllabus dropped some topics (for example SMTP, FTP, UDP, ARP, DHCP, ICMP and secondary storage), so skip those questions."
 resources:
   mocks:
     - title: "GATE 2027 official mock tests (CS-1 and CS-2)"

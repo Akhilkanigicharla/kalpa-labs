@@ -83,6 +83,18 @@ test("verify: right signature + captured payment of the right amount gives a sig
   assert.equal(signature("o", "p", "k"), createHmac("sha256", "k").update("o|p").digest("hex"));
 });
 
+test("verify: the days count from when Razorpay took the payment, so an old reply can't renew the unlock", async () => {
+  const paid = Date.UTC(2026, 11, 1) / 1000; // created_at is unix seconds
+  const r = await verifyPayment(post(verifyBody()), { env, fetchImpl: fakeRzp({ payment: { created_at: paid } }), ip: ip(), now: Date.UTC(2026, 11, 12) });
+  assert.equal(r.status, 200);
+  assert.equal((await r.json()).unlock.exp, paid * 1000 + 30 * 86400000);
+  const late = await verifyPayment(post(verifyBody()), { env, fetchImpl: fakeRzp({ payment: { created_at: paid } }), ip: ip(), now: Date.UTC(2027, 0, 5) });
+  assert.equal(late.status, 410);
+  const lj = await late.json();
+  assert.equal(lj.paid, false); assert.equal(lj.unlock, undefined);
+  assert.match(lj.error, /2026-12-31/);
+});
+
 test("verify: forged signature, wrong amount, wrong currency, other order, not captured", async () => {
   const bad = verifyBody({ razorpay_signature: "0".repeat(64) });
   assert.equal((await verifyPayment(post(bad), { env, fetchImpl: fakeRzp(), ip: ip() })).status, 400);

@@ -64,6 +64,7 @@ BANNED_HOSTS = [
 # affiliate terms are checked. Generic shorteners (bit.ly etc.) are refused: they hide where the reader lands.
 STORE_HOSTS = ["amazon.in", "amzn.to", "amzn.in", "flipkart.com", "fkrt.it", "fktr.in", "myntra.com", "ajio.com",
                "earnkaro.com", "ekaro.in", "bankkaro.com",
+               "tatacliq.com", "boat-lifestyle.com",  # added 13 Dec 2026: Cuelinks pages allow social/Telegram
                "clnk.in", "linksredirect.com"]  # Cuelinks links from affiliate.py, which checks they land on the same product
 REQUIRED_COLUMNS = ["id", "post_at", "text", "link", "price", "price_as_of"]
 

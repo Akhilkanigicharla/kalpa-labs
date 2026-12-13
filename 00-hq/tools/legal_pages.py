@@ -29,7 +29,7 @@ def todo(text):
 # hours, and the grievance officer's designation; from 1 Jan 2027 every complainant gets a copy of the recorded complaint.
 CONTACT = (f"<p>{SELLER}, {ADDRESS}. Postal address: {todo('street address and PIN in Hyderabad, no PO box')}. Udyam registration {UDYAM}.</p>"
            f'<p>Help with an order, refunds and delivery: <a href="mailto:{SUPPORT}">{SUPPORT}</a>, phone {todo("customer-care mobile number")}, '
-           f"{todo('support hours, for example Monday to Saturday 10:00 to 18:00 IST')}.</p>"
+           "Monday to Saturday, 10:00 to 18:00 IST, except public holidays. We reply within one working day.</p>"
            f'<p>Business and legal matters: <a href="mailto:{EMAIL}">{EMAIL}</a>. Grievance officer: Akhil Kanigicharla, Proprietor, '
            "at the same email. We acknowledge every complaint within 48 hours, email you a copy of your complaint with a "
            "complaint number, and resolve it within one month.</p>")
@@ -92,7 +92,7 @@ REFUNDS = f"""
 <tr><td>Telugu naming kit</td><td>Refund in full if you ask within 7 days of paying and it doesn't work as described.</td></tr>
 <tr><td>Bhasha Kids family pack</td><td>Refund in full if you ask within 7 days of paying and it doesn't work as described.</td></tr>
 <tr><td>Kalpa QR shop stand</td><td>If it arrives damaged, with a code that doesn't scan, or with details different from what you approved, send us a photo within 7 days of delivery. We replace it free or refund in full, whichever you choose. If it arrives later than our stated delivery time, you can ask for a full refund instead.</td></tr>
-<tr><td>BotBhai</td><td>Your signed agreement sets the rules. You can ask for a full refund within 7 days of paying. Monthly plans: tell us before your next billing date and no further month is charged; the month already paid runs to its end. Yearly plans: {todo("refund of unused full months, or no refund")}.</td></tr>
+<tr><td>BotBhai</td><td>Your signed agreement sets the rules. You can ask for a full refund within 7 days of paying. Monthly plans: tell us before your next billing date and no further month is charged; the month already paid runs to its end. Yearly plans: after the first 7 days, you can cancel any time and we refund the full months not yet started, after charging the months already started at the monthly price (for example, Lite paid yearly at ₹9,990 and cancelled in month 4: 4 months at ₹999 are kept and ₹5,994 is refunded).</td></tr>
 <tr><td>Agent template</td><td>Refund in full if you ask within 7 days of paying and it doesn't work as described, for example if you follow the setup guide and can't get a first run working. Setup-call version: book the call within 14 days of buying; if we can't hold it in that time, we refund the call part, or the full price if you ask.</td></tr>
 <tr><td>Tab Lifeboat Pro</td><td>Full refund of any payment, including a renewal, if you ask within 14 days of that payment.</td></tr>
 </tbody>

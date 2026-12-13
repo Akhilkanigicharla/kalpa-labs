@@ -328,3 +328,21 @@ def test_memory_notes_for_part_vii_social_lines_6_to_10():
         assert fact in text, fact
     assert "K401" in DOC["review"]["source"] and "12%" in DOC["review"]["source"]
     assert "Part VII Social lines 6-10 done 13 Dec 2026" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_part_vii_social_lines_11_to_15():
+    social = KIT["papers"][0]["sections"][6]["topics"]
+    assert [n["topic"] for n in DOC["notes"][105:110]] == social[10:15]
+    for n in DOC["notes"][105:110]:
+        assert 120 <= len(n["en"]) <= 560 and 60 <= len(n["te"]) <= 640 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][105:110])
+    for fact in ("Tropic of Cancer", "82.5 E", "1,12,077 sq km", "Godavari", "Singareni", "regur",
+                 "Mohenjo-daro", "Lothal", "Rig Veda", "Later Vedic", "24th tirthankara", "Bodh Gaya",
+                 "Sarnath", "Eightfold Path", "16 Mahajanapadas", "326 BC", "Arthashastra", "Kalinga",
+                 "Kotilingala", "78 AD", "320 AD", "Allahabad pillar", "Fa-Hien", "606-647 AD", "Hiuen Tsang"):
+        assert fact in text, fact
+    assert "ecostat.telangana.gov.in" in DOC["review"]["source"]
+    assert "Part VII Social lines 11-15 done 13 Dec 2026" in DOC["review"]["open"]

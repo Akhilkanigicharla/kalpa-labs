@@ -2394,7 +2394,7 @@
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-13T02:15:00Z",
   "tries": 1,
   "min_items": 5,
@@ -2415,13 +2415,15 @@
    "complete": 4,
    "rules": 5
   },
-  "output": "00-hq/knowledge/K405.md"
+  "output": "00-hq/knowledge/K405.md",
+  "reviewed": "2026-12-13T00:40:32Z",
+  "review_note": "all 5 notes ok; matches the kit"
  },
  {
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-13T02:15:00Z",
   "tries": 1,
   "min_items": 5,
@@ -2442,13 +2444,15 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/K406.md"
+  "output": "00-hq/knowledge/K406.md",
+  "reviewed": "2026-12-13T00:40:32Z",
+  "review_note": "only restates the syllabus lines; kept as a line list for lines 16-20, no facts copied"
  },
  {
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-13T04:30:00Z",
   "tries": 0,
   "min_items": 5,
@@ -2469,7 +2473,9 @@
    "complete": 4,
    "rules": 5
   },
-  "output": "00-hq/knowledge/K407.md"
+  "output": "00-hq/knowledge/K407.md",
+  "reviewed": "2026-12-13T00:40:32Z",
+  "review_note": "all 5 notes ok, Telugu matches"
  },
  {
   "world": "b3",
@@ -2504,5 +2510,39 @@
   ],
   "title": "A418 research: facts for TS DSC SGT Part VII 'Social Studies (content)' lines 21-25",
   "details": "For Part VII Social Studies lines 21-25 (papers[0].sections[6].topics[20:25]), list 4-5 exam facts per line at NCERT/SCERT Telangana Classes 6-10 level. One row per fact: n | line | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources or percentages; keep every row complete."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "todo",
+  "created": "2026-12-13T06:30:00Z",
+  "tries": 0,
+  "min_items": 5,
+  "kind": "long",
+  "id": "K410",
+  "owner": "Goldfish",
+  "read": [
+   "03-kits/exam-kits/memory/ts-dsc-sgt.json#L534-L560"
+  ],
+  "title": "A418 goldfish review: TS DSC SGT Part VII Social memory notes 11-15 (a social studies teacher's read)",
+  "details": "The excerpt holds 5 notes (geography of India and Telangana; Bronze Age, Indus and Vedic; Jainism and Buddhism; India 200 BC-300 AD; Guptas and Harsha), each with 'en' and 'te'. Read as a school social studies teacher (SCERT Telangana Classes 6-10). One row per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu does not match the English. Do not invent errors; write ok when it is right."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "todo",
+  "created": "2026-12-13T06:30:00Z",
+  "tries": 0,
+  "min_items": 5,
+  "kind": "long",
+  "id": "K411",
+  "owner": "Echo",
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sgt.json"
+  ],
+  "title": "A418 research: facts for TS DSC SGT Part VII 'Social Studies (content)' lines 26-30",
+  "details": "For Part VII Social Studies lines 26-30 (papers[0].sections[6].topics[25:30]), list 4-5 exam facts per line at NCERT/SCERT Telangana Classes 6-10 level. One row per fact: n | line | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources or percentages; keep every date and number exactly as the source gives it."
  }
 ]

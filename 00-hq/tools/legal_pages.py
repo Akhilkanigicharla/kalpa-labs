@@ -4,7 +4,7 @@ Razorpay asks for Terms and Conditions, Privacy, Refund and Cancellation, and Sh
 international cards (razorpay.com docs international-debit-credit-cards + its merchant activation checklist, read 12 Dec).
 The E-Commerce Rules 2020 ask for the seller's name, address, contact and grievance officer.
 DRAFT: every rule Akhil has not set is a highlighted blank. While any blank is left, the pages carry noindex and a draft
-banner, stay out of the sitemap, and tests/test_legal_pages.py says so. A lawyer reads them before launch (00-hq/docs/legal).
+banner, stay out of the sitemap, and tests/test_legal_pages.py says so. A lawyer reads them before launch (00-hq/site/LEGAL-PAGES.md).
 Run: python3 00-hq/tools/legal_pages.py   (writes 00-hq/site/terms.html, refunds.html, shipping.html)"""
 import html, os, re
 

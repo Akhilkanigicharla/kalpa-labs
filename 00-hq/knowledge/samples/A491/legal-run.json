@@ -1,37 +1,25 @@
 [
  {
-  "id": "R-legal-pages-20261214",
+  "id": "R-legal-pages-terms-20261217",
   "owner": "Niti",
-  "title": "Policy pages vs company facts: privacy, terms, refunds, delivery (Mon + Thu)",
-  "status": "todo",
-  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-  "vmodel": "facts_check",
-  "scores": null,
-  "vigil_notes": "FIX:\n- line 5: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>",
+  "title": "Terms, refund and delivery pages vs company facts (Thursday)",
+  "status": "review",
+  "model": "gemini-3.8-flash",
+  "vmodel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "vigil_notes": null,
   "last_error": null,
-  "tries": 2
+  "tries": null
  },
  {
   "id": "R-legal-claims-lifeboat-20261218",
   "owner": "Satya",
   "title": "Claims and subscription-trap check: Tab Lifeboat store listing (Friday)",
-  "status": "todo",
-  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-  "vmodel": "qwen/qwen3.8-27b",
-  "scores": {
-   "accuracy": 2,
-   "usefulness": 3,
-   "complete": 4,
-   "rules": 2
-  },
-  "vigil_notes": "FIX:\n*   Remove invented dates (Q1 2027) and contact details (support@kalpa-labs.in) not in repo; mark as UNVERIFIED.\n*   Do not claim \"opens soon\" for Tab Lifeboat Pro; COMPANY FACTS states \"Nothing is on sale yet\" and \"No payment is switched on yet.\"\n*   Do not flag L1/L2 (Identity/Grievance) as P0 for a Chrome Web Store listing; these are website footer requirements, not extension store requirements.\n*   Do not flag L4 (Refunds) as P0 for a free listing; refund policies apply to paid transactions, which are not live.\n*   Do not flag L3/L8/L9 (Pricing/Auto-renew) as P0/P1 for a free listing; these apply only when the paid plan is live.",
-  "last_error": null,
-  "tries": 2
- },
- {
-  "id": "L-R-b4-outreach-20261213",
-  "owner": "Vidhi",
-  "title": "Legal check of R-b4-outreach-20261213 (b4): Outreach drafts for Tab Lifeboat (first-10-customers plan)",
   "status": "review",
   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "vmodel": "qwen/qwen3.8-27b",
@@ -43,6 +31,6 @@
   },
   "vigil_notes": null,
   "last_error": null,
-  "tries": 1
+  "tries": null
  }
 ]

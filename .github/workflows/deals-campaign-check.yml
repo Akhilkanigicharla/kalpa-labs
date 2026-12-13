@@ -1,0 +1,31 @@
+# b5 Telugu Deals: Cuelinks campaign status for the stores we may post. Run by hand. Requests access only for the
+# campaign ids typed in (each needs Akhil's yes). Posts nothing, never prints the key.
+name: b5 deals campaign check
+on:
+  workflow_dispatch:
+    inputs:
+      request_access:
+        description: "Campaign ids to request access for, space separated (only with Akhil's yes). Blank = status only."
+        default: ""
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults: { run: { working-directory: 05-deals/site/src/bot } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Campaign status
+        env:
+          CUELINKS_API_KEY: ${{ secrets.CUELINKS_API_KEY }}
+          REQUEST_IDS: ${{ inputs.request_access }}
+        run: |
+          if [ -n "$REQUEST_IDS" ]; then
+            case "$REQUEST_IDS" in *[!0-9\ ]*) echo "ids must be numbers"; exit 1;; esac
+            read -ra ids <<< "$REQUEST_IDS"
+            python campaigns.py --request-access "${ids[@]}"
+          fi
+          python campaigns.py

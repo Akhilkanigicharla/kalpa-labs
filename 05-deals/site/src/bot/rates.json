@@ -1,5 +1,5 @@
 {
- "_how": "Commission % used only to rank deals of equal priority (A214). Amazon rates read on 14 Nov 2026 from Amazon's own fee pages: https://affiliate-program.amazon.in/help/operating/advertisingfees/ and https://affiliate-program.amazon.in/help/node/topic/GRXPHT8U84RAYDXZ (table 'Oct-Nov 2026'). Akhil's dashboard (C68) wins if it differs. EarnKaro/Flipkart rates are not listed: unverified, so they rank as 0. Deal 'category' must match a key below; unknown = 'other'.",
+ "_how": "Commission % used only to rank deals of equal priority (A214). Amazon rates read on 14 Nov 2026 from Amazon's own fee pages: https://affiliate-program.amazon.in/help/operating/advertisingfees/ and https://affiliate-program.amazon.in/help/node/topic/GRXPHT8U84RAYDXZ (table 'Oct-Nov 2026'). Akhil's dashboard (C68) wins if it differs. Deal 'category' must match a key below; unknown = 'other'. 13 Dec 2026: flipkart, tata cliq and boat added from each store's Cuelinks campaign page ('Payout Upto', the lower figure where the page shows two; a ceiling, not a per-category rate, used only for ranking), checked against EarnKaro's store pages (Flipkart up to 7.5%, Tata CLiQ 3.8%, boAt 8.5%). Stores not listed rank as 0.",
  "checked": "2026-11-14",
  "stores": {
   "amazon": {
@@ -14,6 +14,9 @@
    "grocery": 2.5, "computers": 2.45, "home entertainment": 2.45, "large appliances": 2.45,
    "mobile phones": 1,
    "other": 5
-  }
+  },
+  "flipkart": {"other": 7.2},
+  "tata cliq": {"other": 3.6},
+  "boat": {"other": 7.2}
  }
 }

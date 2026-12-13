@@ -1,0 +1,397 @@
+[
+ {
+  "id": "gate-2027-cs:mem36",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Textbook: Hopcroft, Motwani, Ullman - Introduction to Automata Theory, Languages and Computation (3rd ed.)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem37",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Textbook: Hopcroft, Motwani, Ullman - Introduction to Automata Theory, Languages and Computation (3rd ed.)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem38",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Textbook: Hopcroft, Motwani, Ullman - Introduction to Automata Theory, Languages and Computation (3rd ed.)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem39",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Textbook: Hopcroft, Motwani, Ullman - Introduction to Automata Theory, Languages and Computation (3rd ed.)",
+   "Textbook: Sipser - Introduction to the Theory of Computation (3rd ed.)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem40",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Textbook: Aho, Lam, Sethi, Ullman - Compilers: Principles, Techniques and Tools (2nd ed.)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem41",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Textbook: Aho, Lam, Sethi, Ullman - Compilers: Principles, Techniques and Tools (2nd ed.)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem42",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Textbook: Aho, Lam, Sethi, Ullman - Compilers: Principles, Techniques and Tools (2nd ed.)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem43",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Textbook: Aho, Lam, Sethi, Ullman - Compilers: Principles, Techniques and Tools (2nd ed.)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem44",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Textbook: Aho, Lam, Sethi, Ullman - Compilers: Principles, Techniques and Tools (2nd ed.)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem45",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Textbook: Silberschatz, Galvin, Gagne - Operating System Concepts (10th ed.)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem46",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Textbook: Silberschatz, Galvin, Gagne - Operating System Concepts (10th ed.)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem47",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Textbook: Silberschatz, Galvin, Gagne - Operating System Concepts (10th ed.)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem48",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Textbook: Silberschatz, Galvin, Gagne - Operating System Concepts (10th ed.)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem49",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Textbook: Silberschatz, Galvin, Gagne - Operating System Concepts (10th ed.)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem50",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Textbook: Silberschatz, Galvin, Gagne - Operating System Concepts (10th ed.)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem51",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Textbook: Elmasri, Navathe - Fundamentals of Database Systems (7th ed.)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem52",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Textbook: Elmasri, Navathe - Fundamentals of Database Systems (7th ed.)",
+   "Textbook: Silberschatz, Korth, Sudarshan - Database System Concepts (7th ed.)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem53",
+  "verdict": "WRONG",
+  "problem": "The 3NF definition leaves out 'non-trivial'. As written ('for every X -> A, X is a superkey or A is a prime attribute') a trivial dependency such as B -> B with B a non-prime, non-key attribute would break 3NF, so almost no relation would be in 3NF. Standard definition (Zaniolo; Silberschatz; Navathe): for every non-trivial X -> A (or: X -> A is trivial, or X is a superkey, or A is prime). The rest of the note (2NF, BCNF, 3NF synthesis always lossless and dependency-preserving, BCNF may lose dependencies, binary lossless-join test) is correct.",
+  "fix_en": "Find candidate keys with attribute closure. 2NF: no non-prime attribute depends on part of a candidate key. 3NF: for every non-trivial X → A, X is a superkey or A is a prime attribute. BCNF: for every non-trivial X → A, X is a superkey. A lossless, dependency-preserving 3NF decomposition always exists; BCNF may lose dependencies. Splitting R into R1 and R2 is lossless if R1 ∩ R2 is a superkey of R1 or of R2.",
+  "fix_te": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Third_normal_form",
+   "Textbook: Silberschatz, Korth, Sudarshan - Database System Concepts (7th ed.)",
+   "Textbook: Elmasri, Navathe - Fundamentals of Database Systems (7th ed.)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem54",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Textbook: Elmasri, Navathe - Fundamentals of Database Systems (7th ed.)",
+   "Textbook: Silberschatz, Korth, Sudarshan - Database System Concepts (7th ed.)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem55",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Textbook: Silberschatz, Korth, Sudarshan - Database System Concepts (7th ed.)",
+   "Textbook: Elmasri, Navathe - Fundamentals of Database Systems (7th ed.)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem56",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Textbook: Kurose, Ross - Computer Networking: A Top-Down Approach (8th ed.)",
+   "Textbook: Tanenbaum, Wetherall - Computer Networks (5th ed.)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem57",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Textbook: Kurose, Ross - Computer Networking: A Top-Down Approach (8th ed.)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem58",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Textbook: Kurose, Ross - Computer Networking: A Top-Down Approach (8th ed.)",
+   "Textbook: Tanenbaum, Wetherall - Computer Networks (5th ed.)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem59",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Textbook: Kurose, Ross - Computer Networking: A Top-Down Approach (8th ed.)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem60",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Textbook: Kurose, Ross - Computer Networking: A Top-Down Approach (8th ed.)",
+   "https://www.rfc-editor.org/rfc/rfc3021"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem61",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://www.rfc-editor.org/rfc/rfc5681",
+   "Textbook: Kurose, Ross - Computer Networking: A Top-Down Approach (8th ed.)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem62",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Textbook: Kurose, Ross - Computer Networking: A Top-Down Approach (8th ed.)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem63",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Standard reference: Wren & Martin - High School English Grammar and Composition"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem64",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Standard etymology: Latin bene (well), malus/male (bad/badly)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem65",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Study-method advice; no checkable factual content beyond standard para-jumble technique"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem66",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Arithmetic check (python3): 360/100 = 3.6"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem67",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Standard algebra; GP formula checked numerically with python3 (a=3, r=2, n=5 -> 93 both ways)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem68",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Standard mensuration formulas (NCERT Class 9-10 Mathematics)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem69",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Standard logic/reasoning method"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem70",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Geometry check (python3): reflection in x-axis composed with reflection in y-axis = rotation by 180 degrees"
+  ],
+  "confidence": "high"
+ }
+]

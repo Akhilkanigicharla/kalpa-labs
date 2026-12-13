@@ -1203,7 +1203,7 @@ def test_group3_and_ssc_cgl_carry_the_exam_guide_links_and_notes(site, browser):
     pg.locator(".how").first.click(); note = pg.locator("#dlg[open] .mem p"); expect(note).to_be_visible()
     assert len(note.inner_text()) > 60 and note.evaluate("e => e.scrollWidth <= e.clientWidth + 1"); pg.keyboard.press("Escape")
     pg.get_by_role("button", name=re.compile("Know your exam")).click()
-    for fact in ("Each subject has its own 15-minute timer", "Each wrong answer costs 0.50 marks", "30% for unreserved", "30 September to 30 October 2026"):
+    for fact in ("Each subject has its own 15-minute timer", "Each wrong answer costs 0.50 marks", "30% for unreserved", "30 September to 28 October 2026"):
         expect(pg.locator("main")).to_contain_text(fact)
     no_sideways(pg); assert not pg.errors; ctx.close()
     gate = json.loads((out / "gate-2027-cs" / "kit.json").read_text(encoding="utf-8"))      # a YAML-only kit carries its guide, links and notes too

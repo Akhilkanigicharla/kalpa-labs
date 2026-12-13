@@ -1,5 +1,5 @@
 {
- "_how": "DRAFT for the Telugu Deals channel, not read by the poster. Prices read from each Flipkart product page on 2026-12-11 (IST) by fetching the page (one page each, not scraped). To post: (1) Akhil turns product_page into an EarnKaro profit link and puts it in link; (2) prices are read again on 12 and 13 Dec and added to history (own-log); (3) from Mon 14 Dec each deal moves into deals.json with price + price_as_of within 24 h of its slot and history_source 'own-log'. A deal whose price went up is dropped. 12 Dec: the weekend routine could not push its check (it has no repo connection), so this thread saved it. Reading tip: plain page fetches can return stored copies weeks old; the Flipkart data provider (Firecrawl) returns a live, timestamped price.",
+ "_how": "DRAFT for the Telugu Deals channel, not read by the poster. Prices read from each Flipkart product page on 2026-12-11 (IST) by fetching the page (one page each, not scraped). To post: (1) Akhil turns product_page into an EarnKaro profit link and puts it in link; (2) prices are read again on 12 and 13 Dec and added to history (own-log); (3) from Mon 14 Dec each deal moves into deals.json with price + price_as_of within 24 h of its slot and history_source 'own-log'. A deal whose price went up is dropped. 12 Dec: the weekend routine could not push its check (it has no repo connection), so this thread saved it. Reading tip: plain page fetches can return stored copies weeks old; the Flipkart data provider (Firecrawl) returns a live, timestamped price. 13 Dec 15:06 IST: Akhil sent both EarnKaro links (each checked to open its own Flipkart product with EarnKaro tracking); both deals loaded into deals.json for Mon 14 Dec with a 15:05/15:06 IST live price reading (within 24 h of the 09:00 and 12:30 slots).",
  "first_post_day": "2026-12-14",
  "deals": [
   {
@@ -8,10 +8,10 @@
    "title_te": "ప్రెస్టీజ్ జడ్జ్ క్లాసిక్ ACE 3 లీటర్ ప్రెషర్ కుక్కర్ (ఇండక్షన్‌పై కూడా పనిచేస్తుంది)",
    "store": "Flipkart",
    "product_page": "https://www.flipkart.com/prestige-judge-classic-ace-outer-lid-easy-grip-handle-long-lasting-regulator-3-l-induction-bottom-pressure-cooker/p/itm171b57ec256ae?pid=PRCH7NYSVZMHKZGG",
-   "link": "[EarnKaro profit link: Akhil makes it from product_page]",
+   "link": "https://fktr.in/3EY0RiW",
    "category": "kitchen",
    "priority": 3,
-   "note_te": "4.2★, 17,461 రేటింగ్‌లు. 5 ఏళ్ల తయారీదారు వారంటీ (Flipkart పేజీ ప్రకారం).",
+   "note_te": "4.2★, 17,510 రేటింగ్‌లు. 5 ఏళ్ల తయారీదారు వారంటీ (Flipkart పేజీ ప్రకారం).",
    "seen": {
     "date": "2026-12-11",
     "price": 1145,
@@ -29,6 +29,11 @@
      "date": "2026-12-12",
      "price": 1145,
      "by": "thread, Flipkart data provider via Firecrawl, observed 10:44 IST, in stock"
+    },
+    {
+     "date": "2026-12-13",
+     "price": 1145,
+     "by": "launch thread, Flipkart data provider via Firecrawl, observed 04:18 IST 13 Dec, in stock, MRP 2030"
     }
    ],
    "history_source": "own-log",
@@ -40,10 +45,10 @@
    "title_te": "Mi 20000 mAh 22.5W పాకెట్ సైజ్ పవర్ బ్యాంక్",
    "store": "Flipkart",
    "product_page": "https://www.flipkart.com/mi-20000-mah-22-5-w-pocket-size-power-bank/p/itm2be59ac9a8a0f",
-   "link": "[EarnKaro profit link: Akhil makes it from product_page]",
+   "link": "https://fktr.in/p8fV2xT",
    "category": "electronics",
    "priority": 2,
-   "note_te": "4.4★, 29,058 రేటింగ్‌లు. 1 ఏడాది వారంటీ.",
+   "note_te": "4.4★, 29,112 రేటింగ్‌లు. 1 ఏడాది వారంటీ.",
    "seen": {
     "date": "2026-12-11",
     "price": 1949,
@@ -61,6 +66,11 @@
      "date": "2026-12-12",
      "price": 1949,
      "by": "launch thread, Flipkart data provider via Firecrawl, observed 13:28 IST, in stock (confirms the routine reading)"
+    },
+    {
+     "date": "2026-12-13",
+     "price": 1949,
+     "by": "launch thread, Flipkart data provider via Firecrawl, observed 04:18 IST 13 Dec, in stock, MRP 4999"
     }
    ],
    "history_source": "own-log",
@@ -96,7 +106,7 @@
     }
    ],
    "history_source": "own-log",
-   "note_for_team": "Price rose ₹747 → ₹771 on 12 Dec: at today's price the verdict would say wait. Post only if the 13–14 Dec price is back at or below ₹747; otherwise drop it for Monday.",
+   "note_for_team": "Price rose ₹747 → ₹771 on 12 Dec: at today's price the verdict would say wait. Post only if the 13–14 Dec price is back at or below ₹747; otherwise drop it for Monday. 13 Dec: not found in a live Flipkart search for its name, so it stays dropped for Monday.",
    "pid": "EKTFTAQ2ECYM4ZF4"
   }
  ]

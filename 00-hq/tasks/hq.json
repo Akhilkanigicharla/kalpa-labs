@@ -2228,5 +2228,62 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/R-hq-pm-20261213.md"
+ },
+ {
+  "id": "K419",
+  "world": "hq",
+  "priority": "P2",
+  "owner": "Editor",
+  "title": "Find every doc line that still calls a NEW Hugging Face Docker/Gradio Space free",
+  "details": "Since ~July 2026 Hugging Face needs a paid plan (PRO) to create a new Gradio or Docker Space (facts rows 108/167/210 in 00-hq/audit/facts.md). List each line in the files given that still says or implies a new n8n, Activepieces or agent Space is free. One row per finding: file, quoted text, suggested rewording 'Docker Space needs HF PRO (paid); see C89'. Ignore lines about Spaces that already exist (A120 router) and ticked [x] history. Do not invent lines; quote exactly.",
+  "read": [
+   "00-hq/agent-engine/SETUP.md",
+   "00-hq/research/always-on-agents-2026-11-13.md",
+   "00-hq/LINKS.md",
+   "00-hq/PLAN.md"
+  ],
+  "context_chars": 20000,
+  "status": "review",
+  "created": "2026-12-13T08:50:00Z",
+  "output": "00-hq/knowledge/K419.md",
+  "kind": "review",
+  "updated": "2026-12-13T08:43:53Z",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 1
+ },
+ {
+  "id": "K420",
+  "world": "hq",
+  "priority": "P2",
+  "owner": "Disha",
+  "title": "A447 lane-S: plain-English status of its check (quality, kit links, smoke, nuclei report, first lane-S run)",
+  "details": "Read the A447 roadmap line and the logs given. For each of the 5 parts of its Check, write done / not done / unknown with the exact log line or file that proves it. No guesses; say unknown when no line proves it.",
+  "read": [
+   "00-hq/ROADMAP.md#L14-L20",
+   "00-hq/log/2026-12-12.md",
+   "00-hq/log/2026-12-13.md"
+  ],
+  "context_chars": 20000,
+  "status": "review",
+  "created": "2026-12-13T08:50:00Z",
+  "output": "00-hq/knowledge/K420.md",
+  "kind": "reasoning",
+  "min_items": 5,
+  "updated": "2026-12-13T08:41:32Z",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  }
  }
 ]

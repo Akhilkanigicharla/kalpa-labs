@@ -1,0 +1,404 @@
+[
+ {
+  "id": "tgpsc-group-2:mem72",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Telangana State Industrial Project Approval and Self-Certification System (TS-iPASS) Act, 2014 (state industries dept.)",
+   "T-Hub launched 5 Nov 2015 (standard reference)"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "tgpsc-group-2:mem73",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://www.thenewsminute.com/telangana/telangana-presents-rs-324-lakh-crore-budget-for-2026-27",
+   "https://telanganatoday.com/telangana-budget-on-march-20-session-to-continue-till-march-30",
+   "https://prsindia.org/budgets/states/telangana-budget-analysis-2026-27"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem74",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem75",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "UNDP Human Development Report 1990 / HDI technical notes (standard reference)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem76",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem77",
+  "verdict": "TELUGU_MISMATCH",
+  "problem": "Facts are right (Lakdawala 1993, Tendulkar 2009, Rangarajan 2014, PLFS). Only wording: Telugu 'సంఘృష్ట' for frictional unemployment is not the standard Telugu Academy term; students know it as 'ఘర్షణ (ఘర్షణాత్మక) నిరుద్యోగం'. Low-severity terminology fix.",
+  "fix_en": "",
+  "fix_te": "పేదరిక కమిటీలు వరుసగా: లక్డావాలా (1993), టెండూల్కర్ (2009), రంగరాజన్ (2014). ఉపాధి గణాంకాలు పీరియాడిక్ లేబర్ ఫోర్స్ సర్వే (PLFS) నుంచి వస్తాయి. నిరుద్యోగ రకాలు: రుతుసంబంధ, ప్రచ్ఛన్న, నిర్మాణాత్మక, ఘర్షణ (ఘర్షణాత్మక); ఒక్కోదానికి ఒక పల్లె ఉదాహరణ ఇవ్వండి.",
+  "sources": [
+   "Planning Commission/NITI Aayog poverty estimates (Lakdawala 1993, Tendulkar 2009, Rangarajan 2014) - standard reference"
+  ],
+  "confidence": "low"
+ },
+ {
+  "id": "tgpsc-group-2:mem78",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Right to Fair Compensation and Transparency in Land Acquisition, Rehabilitation and Resettlement Act, 2013, s.114 (repeal of LA Act 1894)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem79",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Our Common Future (Brundtland Report) 1987",
+   "UN 2030 Agenda (17 SDGs)",
+   "Wildlife (Protection) Act 1972; Water Act 1974; Air Act 1981; Environment (Protection) Act 1986"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem80",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://wikiwand.com/en/Hyderabad_State_(1948%E2%80%9356)",
+   "https://en.wikipedia.org/wiki/Marathwada (5 districts)"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "tgpsc-group-2:mem81",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "file:/home/claude/kalpa-labs/03-kits/research/official/tgpsc-group2-scheme-syllabus-2022.txt (TGPSC Group II syllabus, Paper IV)",
+   "Telangana State SCERT / Telugu Akademi Telangana movement texts (Firman 1919: 15 years residence)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem82",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://wikiwand.com/en/Hyderabad_State_(1948%E2%80%9356) (Chaudhuri 17 Sep 1948 - 1 Dec 1949; Vellodi 1 Dec 1949 - 6 Mar 1952)",
+   "file:/home/claude/kalpa-labs/03-kits/research/official/tgpsc-group2-scheme-syllabus-2022.txt (TGPSC Group II syllabus, Paper IV)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem83",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "file:/home/claude/kalpa-labs/03-kits/research/official/tgpsc-group2-scheme-syllabus-2022.txt (TGPSC Group II syllabus, Paper IV)",
+   "https://wikiwand.com/EN/List_of_chief_ministers_of_Hyderabad_State"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem84",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Report of the States Reorganisation Commission, 1955 (paras on Hyderabad/Vishalandhra)",
+   "B.R. Ambedkar, Thoughts on Linguistic States (1955)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem85",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "file:/home/claude/kalpa-labs/03-kits/research/official/tgpsc-group2-scheme-syllabus-2022.txt (TGPSC Group II syllabus, Paper IV)",
+   "Gentlemen's Agreement of 20 Feb 1956 (standard texts)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem86",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "file:/home/claude/kalpa-labs/03-kits/research/official/tgpsc-group2-scheme-syllabus-2022.txt (TGPSC Group II syllabus, Paper IV)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem87",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "file:/home/claude/kalpa-labs/03-kits/research/official/tgpsc-group2-scheme-syllabus-2022.txt (TGPSC Group II syllabus, Paper IV)",
+   "https://en.wikipedia.org/wiki/Pre-2004_Telangana_protests"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "tgpsc-group-2:mem88",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pre-2004_Telangana_protests",
+   "https://en.wikipedia.org/wiki/Telangana_issue"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem89",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pre-2004_Telangana_protests"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem90",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pre-2004_Telangana_protests",
+   "Constitution (32nd Amendment) Act, 1973; AP Public Employment (Organisation of Local Cadres...) Order, 1975; G.O.Ms.No.610 dt 30-12-1985"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem91",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Telangana movement texts (Jagityal Jaitra Yatra 7 Sep 1978; disturbed areas Oct 1978)"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "tgpsc-group-2:mem92",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "AP Scheduled Areas Land Transfer Regulation (Regulation 1 of 1970)",
+   "https://telanganatoday.com/tag/tudum-debba (Indravelli firing anniversary)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem93",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://telanganatoday.com/tgpsc-group-ii-paper-kicks-up-storm-with-its-political-bias-and-focus-on-naidu-tdp",
+   "https://www.magzter.com/hi/stories/newspaper/The-New-Indian-Express-Hyderabad/GII-EXAM-ENDS-SOME-QUESTIONS-RAISE-EYEBROWS"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "tgpsc-group-2:mem94",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "file:/home/claude/kalpa-labs/03-kits/research/official/tgpsc-group2-scheme-syllabus-2022.txt (TGPSC Group II syllabus, Paper IV)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem95",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://theprint.in/india/sc-st-sub-categorisation-a-struggle-of-three-decades-by-madiga-reservation-porata-samithi/2203074",
+   "https://en.wikipedia.org/wiki/Madiga_Reservation_Porata_Samiti",
+   "file:/home/claude/kalpa-labs/03-kits/research/official/tgpsc-group2-scheme-syllabus-2022.txt (TGPSC Group II syllabus, Paper IV)"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "tgpsc-group-2:mem96",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "file:/home/claude/kalpa-labs/03-kits/research/official/tgpsc-group2-scheme-syllabus-2022.txt (TGPSC Group II syllabus, Paper IV)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem97",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://kpiasacademy.com/bhuvanagiri-sabha-telangana-1997/",
+   "https://kpiasacademy.com/?p=14430",
+   "https://testbook.com/question-answer/which-of-the-statement-about-the-warangal-declarat--606887c17eccf15464cfd315",
+   "file:/home/claude/kalpa-labs/03-kits/research/official/tgpsc-group2-scheme-syllabus-2022.txt (TGPSC Group II syllabus, Paper IV)"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "tgpsc-group-2:mem98",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "file:/home/claude/kalpa-labs/03-kits/research/official/tgpsc-group2-scheme-syllabus-2022.txt (TGPSC Group II syllabus, Paper IV)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem99",
+  "verdict": "WRONG",
+  "problem": "Pranab Mukherjee Committee dates '2004–05' are off. The UPA cabinet sub-committee was set up on 8 January 2005, was still consulting in 2006 (Pranab said parties were 'miles away' from consensus, Jan 2006) and the TDP sent it its pro-Telangana letter in 2008; it never submitted a report. Rest verified: TRS 27 Apr 2001, 2004 Congress alliance and UPA entry, Girglani Commission on G.O. 610 violations (set up 2001), TRS->BRS 2022.",
+  "fix_en": "TRS was founded by K. Chandrashekar Rao on 27 April 2001. In 2004 it allied with Congress and joined the UPA government. Girglani Commission (2001) looked at G.O. 610 violations. Pranab Mukherjee Committee (UPA sub-committee set up in January 2005; parties sent it their views until 2008) was to find agreement among parties. TRS became BRS in 2022.",
+  "fix_te": "టీఆర్ఎస్‌ను కె. చంద్రశేఖర్ రావు 2001 ఏప్రిల్ 27న స్థాపించారు. 2004లో కాంగ్రెస్‌తో పొత్తు పెట్టుకుని యూపీఏ ప్రభుత్వంలో చేరింది. గిర్‌గ్లానీ కమిషన్ (2001) జీవో 610 ఉల్లంఘనలను పరిశీలించింది. ప్రణబ్ ముఖర్జీ కమిటీ (2005 జనవరిలో ఏర్పాటైన యూపీఏ ఉపసంఘం; 2008 వరకు పార్టీలు దానికి అభిప్రాయాలు పంపాయి) పార్టీల మధ్య ఏకాభిప్రాయం కోసం. టీఆర్ఎస్ 2022లో బీఆర్ఎస్ అయింది.",
+  "sources": [
+   "https://kpiasacademy.com/pranab-mukherjee-committee-telangana/",
+   "https://kpiasacademy.com/?p=14430",
+   "https://business-standard.com/article/economy-policy/pranab-throws-cold-water-on-trs-hopes-106012301038_1.html",
+   "https://en.wikipedia.org/wiki/Telangana_issue",
+   "https://en.wikipedia.org/wiki/Pre-2004_Telangana_protests"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "tgpsc-group-2:mem100",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Telangana_issue",
+   "file:/home/claude/kalpa-labs/03-kits/research/official/tgpsc-group2-scheme-syllabus-2022.txt (TGPSC Group II syllabus, Paper IV)"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "tgpsc-group-2:mem101",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://www.deccanchronicle.com/nation/politics/270523/bjp-gave-a-push-to-telangana-statehood-movement.html",
+   "https://testbook.com/question-answer/which-political-party-gave-the-slogan-one-vo--63e62b09edc4f2a4d2081c4d",
+   "https://en.wikipedia.org/wiki/Telangana_issue"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "tgpsc-group-2:mem102",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://kpiasacademy.com/telangana-cultural-revival-folk-art-dhoom-dham/",
+   "https://kpiasacademy.com/?p=14430"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "tgpsc-group-2:mem103",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Telangana_issue"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "tgpsc-group-2:mem104",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Telangana_issue",
+   "https://www.oneindia.com/2012/12/06/telangana-shinde-calls-all-party-meet-on-dec-28-1110005.html",
+   "https://business-standard.com/article/pti-stories/decision-on-telangana-within-a-month-shinde-112122800468_1.html"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem105",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Telangana_issue",
+   "Andhra Pradesh Reorganisation Act, 2014 (assent 1 Mar 2014; appointed day 2 Jun 2014)"
+  ],
+  "confidence": "high"
+ }
+]

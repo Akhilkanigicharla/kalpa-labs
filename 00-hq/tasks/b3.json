@@ -2595,7 +2595,7 @@
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-13T08:30:00Z",
   "tries": 1,
   "min_items": 5,
@@ -2607,10 +2607,16 @@
   ],
   "title": "A418 goldfish review: TS DSC SGT Part VII Social memory notes 16-20 (a history teacher's read)",
   "details": "The excerpt holds 5 notes (Deccan and South Indian kingdoms; Arab and Turkish invasions; Delhi Sultanate, Sufi and Bhakti; Kakatiya, Vijayanagara, Bahmani, Qutb Shahi, Asaf Jahi; Mughals, Marathas, Sikhs), each with 'en' and 'te'. Read as a school social studies teacher (SCERT Telangana Classes 6-10). One row per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu does not match the English. Do not invent errors; write ok when it is right.",
-  "updated": "2026-12-13T09:39:24Z",
+  "updated": "2026-12-13T10:42:23Z",
   "model": "gemini-3.5-flash-lite",
-  "vmodel": "runner",
-  "vigil_notes": "FIX: incomplete, 0 of 5 required items. Write all 5, numbered 1 to 5."
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/K412.md"
  },
  {
   "world": "b3",
@@ -2770,7 +2776,7 @@
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-13T10:45:00Z",
   "tries": 0,
   "min_items": 5,
@@ -2781,7 +2787,17 @@
    "03-kits/exam-kits/memory/ts-dsc-sgt.json#L634-L660"
   ],
   "title": "A418 goldfish review: TS DSC SGT Part VII Social memory notes 31-35 (a civics teacher's read)",
-  "details": "The excerpt holds 5 notes (socialism, secularism, right to property, child rights; foreign policy, Panchsheel, NAM, Commonwealth, SAARC; UNO organs and agencies, UDHR, environment summits; road safety and the Motor Vehicles Act; Telangana handlooms, crafts, monuments, performing arts, sports), each with 'en' and 'te'. Read as a school civics teacher (SCERT Telangana Classes 6-10). Write exactly 5 numbered rows, one per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu does not match the English. Do not invent errors; write ok when it is right."
+  "details": "The excerpt holds 5 notes (socialism, secularism, right to property, child rights; foreign policy, Panchsheel, NAM, Commonwealth, SAARC; UNO organs and agencies, UDHR, environment summits; road safety and the Motor Vehicles Act; Telangana handlooms, crafts, monuments, performing arts, sports), each with 'en' and 'te'. Read as a school civics teacher (SCERT Telangana Classes 6-10). Write exactly 5 numbered rows, one per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu does not match the English. Do not invent errors; write ok when it is right.",
+  "updated": "2026-12-13T10:43:41Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/K421.md"
  },
  {
   "world": "b3",

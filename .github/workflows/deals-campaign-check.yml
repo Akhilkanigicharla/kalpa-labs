@@ -1,8 +1,12 @@
-# b5 Telugu Deals: read-only Cuelinks campaign status for the stores we may post. Run by hand. Applies for nothing,
-# posts nothing, never prints the key.
+# b5 Telugu Deals: Cuelinks campaign status for the stores we may post. Run by hand. Requests access only for the
+# campaign ids typed in (each needs Akhil's yes). Posts nothing, never prints the key.
 name: b5 deals campaign check
 on:
   workflow_dispatch:
+    inputs:
+      request_access:
+        description: "Campaign ids to request access for, space separated (only with Akhil's yes). Blank = status only."
+        default: ""
 permissions:
   contents: read
 jobs:
@@ -17,4 +21,10 @@ jobs:
       - name: Campaign status
         env:
           CUELINKS_API_KEY: ${{ secrets.CUELINKS_API_KEY }}
-        run: python campaigns.py
+          REQUEST_IDS: ${{ inputs.request_access }}
+        run: |
+          if [ -n "$REQUEST_IDS" ]; then
+            case "$REQUEST_IDS" in *[!0-9\ ]*) echo "ids must be numbers"; exit 1;; esac
+            python campaigns.py --request-access $REQUEST_IDS
+          fi
+          python campaigns.py

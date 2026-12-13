@@ -74,5 +74,41 @@ def main() -> int:
     return 0
 
 
+
+
+PROMOTION = ("Telugu Deals is a Telugu-language Telegram channel (https://t.me/Telugudeals2027). We post a few checked "
+             "product deals a day with an affiliate disclosure in every post. Organic posts only: no paid ads, no "
+             "brand bidding, no cashback or coupon sharing.")
+
+
+def request_access(campaign_id: int, key: str, channel_id: int = 342231) -> str:
+    """Akhil's yes on 13 Dec 2026 ("Yes" to asking for Flipkart and Amazon India access). Run by hand only."""
+    req = urllib.request.Request(f"{BASE}/campaigns/{campaign_id}/request_access", method="POST",
+                                 data=json.dumps({"promotion_details": PROMOTION, "channel_id": channel_id}).encode(),
+                                 headers={"Authorization": f"Token {key}", "Content-Type": "application/json",
+                                          "User-Agent": "KalpaDealsCampaignCheck/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            d = (json.loads(r.read().decode()) or {}).get("data") or {}
+            return f"campaign {campaign_id}: HTTP {r.status}, request status {d.get('status')}"
+    except urllib.error.HTTPError as e:
+        try:
+            body = json.loads(e.read().decode())
+            why = body.get("error") or body.get("message") or body.get("errors")
+        except Exception:
+            why = ""
+        return f"campaign {campaign_id}: HTTP {e.code} {str(why)[:200]}"
+    except (urllib.error.URLError, TimeoutError, OSError) as e:
+        return f"campaign {campaign_id}: not reachable ({type(e).__name__})"
+
+
 if __name__ == "__main__":
+    if len(sys.argv) >= 3 and sys.argv[1] == "--request-access":
+        k = (os.environ.get("CUELINKS_API_KEY") or "").strip()
+        if not k:
+            print("CUELINKS_API_KEY secret: MISSING")
+            sys.exit(1)
+        for cid in sys.argv[2:]:
+            print(request_access(int(cid), k))
+        sys.exit(0)
     sys.exit(main())

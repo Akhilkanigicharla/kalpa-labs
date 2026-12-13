@@ -15,15 +15,18 @@ Machine rows come from `python3 00-hq/tools/eng_check.py deals --md`; the rest a
 | Clickjacking | PASS | frame-ancestors / X-Frame-Options |
 | Inline JS vs CSP | PASS | none |
 | Inline on*= handlers | PASS |  |
-| Custom 404 page | PASS |  |
+| Custom 404 page | FAIL | add a 404 page |
 | target=_blank has rel=noopener | PASS |  |
 | Encryption in Transit (no http:// links) | PASS |  |
 | Secrets Management (no keys in browser code) | PASS |  |
 | XSS sinks (innerHTML/eval with variables) | PASS |  |
 | Pagination + Limits (every list read has limit= or pages) | PASS | no unbounded list reads |
 | Failover (AI calls fall back to another model or a fixed reply) | PASS | no AI calls |
-| Graceful Degradation (browser fetch failures are caught) | PASS | 1 file(s) call the server, all catch errors |
-| Performance Budgets (page + JS < 250 KB) | PASS | index.html: 9 KB |
+| Graceful Degradation (browser fetch failures are caught) | PASS | no server calls |
+| Timeouts (every server fetch() call has signal: AbortSignal.timeout) | PASS | 4 server file(s) checked per call |
+| Authentication: login safety (tokens, JWT, roles, OTP, default passwords, account-exists replies) | PASS | no token in localStorage, JWTs verified, no default passwords |
+| Cookies, logs, redirects (COOKIE-FLAGS, LOG-SECRET, OPEN-REDIRECT) | PASS | no cookie missing HttpOnly/Secure/SameSite, no secret logged, no request-built redirect |
+| Injection (PATH-TRAVERSAL, TLS-OFF, SQL-STRING, CMD-INJECTION) | PASS | no request-built file path, TLS check left on, no string-built SQL or shell command |
 
 ## All 113 items (fill: done / not relevant + why / missing + roadmap id)
 
@@ -33,7 +36,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py deals --md`; the rest a
 | 2 | Rate Limiting | manual |
 | 3 | Environment Variables | manual |
 | 4 | Secrets Management | auto: PASS |
-| 5 | Authentication | manual |
+| 5 | Authentication | auto: PASS |
 | 6 | Authorization | manual |
 | 7 | Input Validation | manual |
 | 8 | HTTP Status Codes | manual |
@@ -46,7 +49,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py deals --md`; the rest a
 | 15 | CDNs | manual |
 | 16 | Logging | manual |
 | 17 | Monitoring | manual |
-| 18 | Timeouts | manual |
+| 18 | Timeouts | auto: PASS |
 | 19 | Exponential Backoff | manual |
 | 20 | Idempotency | manual |
 | 21 | Circuit Breakers | manual |
@@ -105,7 +108,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py deals --md`; the rest a
 | 74 | Data Privacy (GDPR) | manual |
 | 75 | Accessibility | manual |
 | 76 | Mobile Responsiveness | manual |
-| 77 | Performance Budgets | auto: PASS |
+| 77 | Performance Budgets | manual |
 | 78 | Technical Debt | manual |
 | 79 | Reading Documentation | manual |
 | 80 | Reading Error Messages | manual |

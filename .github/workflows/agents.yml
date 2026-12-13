@@ -21,14 +21,14 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: KL_RETRY_WAIT=0 python3 00-hq/agents/test_runner.py && python3 00-hq/agents/test_memory.py && python3 00-hq/agents/test_save_merge.py && python3 00-hq/agents/test_feeder.py && python3 00-hq/agents/test_factory.py && KL_RETRY_WAIT=0 python3 00-hq/agents/test_quality.py
+      - run: KL_RETRY_WAIT=0 python3 00-hq/agents/test_runner.py && python3 00-hq/agents/test_memory.py && python3 00-hq/agents/test_save_merge.py && python3 00-hq/agents/test_feeder.py && python3 00-hq/agents/test_factory.py && KL_RETRY_WAIT=0 python3 00-hq/agents/test_quality.py && python3 00-hq/agents/test_team.py
   world:
     needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
-      max-parallel: 9
+      max-parallel: 11
       matrix:
         include:
           # 50-50 (Akhil, 6 Nov 2026): 4 worlds start on Google Gemini (free tier), 4 on our Groq/OpenRouter setup.
@@ -41,11 +41,18 @@ jobs:
           - { world: b7, prefer: openrouter }
           - { world: b8, prefer: groq }   # A446: micro-apps world was never scheduled
           - { world: hq, prefer: gemini }
+          # A491 (Akhil, 13 Dec 2026: "create new team of legal agents ... assign advisory team as well ... work 24*7"):
+          # the legal and advisory teams have their own queues and the same 24/7 schedule (models per task kind: runner ROUTES).
+          - { world: legal, prefer: openrouter }
+          - { world: advisory, prefer: groq }
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }  # A397: start from the newest main (the previous run's results), not the push sha
       - name: Add today's recurring work (A446, idempotent)
         run: python3 00-hq/agents/feeder.py --world ${{ matrix.world }}
+      - name: Legal and advisory teams pick up new company work (A491, idempotent)
+        if: matrix.world == 'legal' || matrix.world == 'advisory'
+        run: python3 00-hq/agents/team_watch.py --team ${{ matrix.world }}
       - name: Agents of ${{ matrix.world }} work their queue
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
@@ -58,6 +65,9 @@ jobs:
         run: |
           case "$MAX" in ''|*[!0-9]*) echo "max must be a whole number, got: $MAX"; exit 1;; esac
           python3 00-hq/agents/runner.py --world ${{ matrix.world }} --max "$MAX"
+      - name: Legal register / advisory board (A491)
+        if: matrix.world == 'legal' || matrix.world == 'advisory'
+        run: python3 00-hq/agents/team_watch.py --digest ${{ matrix.world }}
       - name: Save results (each world only touches its own queue file)
         run: |
           git config user.name "kalpa-agents"

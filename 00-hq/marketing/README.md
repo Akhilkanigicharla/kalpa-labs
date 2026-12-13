@@ -1,5 +1,7 @@
 # 📣 Kalpa marketing team (every world)
 
+**Since 13 Dec 2026 the agents post to Kalpa's own brand accounts and Akhil only taps Post or Skip in Telegram: see `autopilot/` (README + SETUP).** Products are promoted only after they pass the production-grade check.
+
 The BotBhai Social Team engine (`01-botbhai/botbhai/social/`), run for Kalpa Labs itself and every world, in the Kalpa design system.
 
 | World | Profile | Colour | Notes |

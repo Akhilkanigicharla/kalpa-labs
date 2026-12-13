@@ -1,0 +1,899 @@
+#!/usr/bin/env python3
+"""Kalpa marketing autopilot: the marketing and sales agents post to Kalpa's own brand accounts, Akhil only taps.
+
+Akhil, 13 Dec 2026: "i wont market by meself dont ask me to promote let marketing and sale team do the things".
+Flow (GitHub Actions, free runner, standard library + Pillow for pictures):
+
+  plan     calendar.json -> one draft per slot and day (free models via pipeline.py, rubric + fact guard)
+  ask      each draft goes to Akhil's PRIVATE Telegram chat as a card: Post / Skip / New draft, plus "Approve all"
+  poll     reads his taps (getUpdates; only his user id counts), /pause /resume /status, and picks the brand channel
+  publish  approved + due posts go out through each channel's official API (channels.json); everything else waits
+  leads    new website sign-ups -> a card with the reply; the reply goes out only after he taps Send
+  refresh  keeps the 60-day Instagram/Threads tokens alive (writes the new token back as a GitHub secret)
+
+Hard rules: brand accounts only, never Akhil's personal ones; no post without his tap; a product is promoted only when
+products.json says it passed the production-grade check (30 days); audience posts carry no product, price, date or
+number that is not in facts.json; b7 trading never; nothing posts while paused. Secrets come only from the environment.
+
+  python3 00-hq/marketing/autopilot/autopilot.py plan --days 2 [--offline]
+  python3 00-hq/marketing/autopilot/autopilot.py ask | poll | publish | leads | refresh | status
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import hashlib
+import json
+import os
+import pathlib
+import re
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta, timezone
+
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+QUEUE = HERE / "queue"
+MEDIA = HERE / "media"
+STATE = HERE / "state.json"
+PRODUCTS = HERE / "products.json"
+CALENDAR = HERE / "calendar.json"
+FACTS = HERE / "facts.json"
+IST = timezone(timedelta(hours=5, minutes=30))
+RAW = "https://raw.githubusercontent.com/Akhilkanigicharla/kalpa-labs/main/"
+TG = "https://api.telegram.org/bot{token}/{method}"
+LATE_H = 12          # an approved post more than 12 h past its slot is not posted (stale), it expires
+NEVER_WORLDS = {"b7", "b5"}  # b7: SEBI, never promoted; b5: Telugu Deals has its own poster and growth team
+GUARD_CHECKS = {"safe", "length", "short sentences", "plain words", "calm", "hashtags", "honest"}
+RISKY = [r"₹\s?\d", r"\brs\.?\s?\d", r"\d+\s?%", r"\b20\d\d\b", r"\b\d{1,2}\s?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)",
+         r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s\d{1,2}\b", r"\b\d{2,}\s?(lakh|crore|users|students|installs)",
+         r"\bunverified\b", r"\[add link\]", r"\bguarantee", r"\brank\b"]
+
+
+def load(path: pathlib.Path, default=None):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (FileNotFoundError, ValueError):
+        return default
+
+
+def save(path: pathlib.Path, data) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def now_utc() -> datetime:
+    fixed = os.environ.get("KL_NOW")  # tests only
+    return datetime.fromisoformat(fixed) if fixed else datetime.now(timezone.utc)
+
+
+def ist(dt: datetime) -> str:
+    return dt.astimezone(IST).strftime("%a %d %b, %H:%M IST")
+
+
+# ---------------------------------------------------------------- HTTP (one place, so tests can swap it)
+def http(method: str, url: str, *, params=None, body=None, form=None, headers=None, raw=None, timeout=30):
+    if params:
+        url += ("&" if "?" in url else "?") + urllib.parse.urlencode(params)
+    data, hdr = None, dict(headers or {})
+    if body is not None:
+        data, hdr["Content-Type"] = json.dumps(body).encode(), "application/json"
+    elif form is not None:
+        data, hdr["Content-Type"] = urllib.parse.urlencode(form).encode(), "application/x-www-form-urlencoded"
+    elif raw is not None:
+        data = raw
+    req = urllib.request.Request(url, data, method=method, headers=hdr)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            txt = r.read().decode() or "{}"
+    except urllib.error.HTTPError as e:
+        msg = e.read().decode(errors="replace")[:300]
+        raise RuntimeError(f"HTTP {e.code} from {urllib.parse.urlsplit(url).netloc}: {redact(msg)}") from None
+    return json.loads(txt)
+
+
+HTTP = http
+
+
+def redact(text: str) -> str:
+    for k, v in os.environ.items():
+        if v and len(v) > 12 and any(w in k for w in ("TOKEN", "SECRET", "PASSWORD", "KEY", "OAUTH")):
+            text = text.replace(v, "[secret]")
+    return text
+
+
+# ---------------------------------------------------------------- gate: only production-grade products are promoted
+def products() -> dict:
+    return load(PRODUCTS, {"products": {}, "max_age_days": 30})
+
+
+def promotable(pid: str | None, when: datetime | None = None) -> tuple[bool, str]:
+    if not pid:
+        return False, "no product"
+    db = products()
+    p = db["products"].get(pid)
+    if not p:
+        return False, f"unknown product {pid}"
+    if p.get("world") in NEVER_WORLDS:
+        return False, "this world is never promoted here"
+    if p.get("grade") != "pass":
+        return False, f"{p['name']}: production-grade check is '{p.get('grade')}', not pass"
+    if not p.get("evidence") or not p.get("link"):
+        return False, f"{p['name']}: pass has no evidence or no link"
+    try:
+        checked = datetime.fromisoformat(p["checked_at"])
+    except (TypeError, ValueError, KeyError):
+        return False, f"{p['name']}: no check date"
+    if checked.tzinfo is None:
+        checked = checked.replace(tzinfo=timezone.utc)
+    if (when or now_utc()) - checked > timedelta(days=db.get("max_age_days", 30)):
+        return False, f"{p['name']}: production-grade check is older than {db.get('max_age_days', 30)} days"
+    return True, "passed"
+
+
+# ---------------------------------------------------------------- channels
+def channels() -> dict:
+    return load(HERE / "channels.json", {"auto": {}})["auto"]
+
+
+def state() -> dict:
+    s = load(STATE, {}) or {}
+    s.setdefault("tg_offset", 0)
+    s.setdefault("paused", False)
+    s.setdefault("telegram_channel", None)
+    s.setdefault("leads", {})
+    s.setdefault("tokens", {})
+    return s
+
+
+def ready(name: str, st: dict | None = None, env=None) -> tuple[bool, str]:
+    env = os.environ if env is None else env
+    ch = channels().get(name)
+    if not ch:
+        return False, "not an automatic channel"
+    missing = [s for s in ch["secrets"] if not env.get(s)]
+    if missing:
+        return False, "waiting for setup: " + ", ".join(missing)
+    if name == "telegram" and not (st or state()).get("telegram_channel"):
+        return False, "waiting for @Kalplabsbot to be admin of the Kalpa Labs channel"
+    return True, "ready"
+
+
+def verify_channel(st: dict, env=None) -> tuple[bool, str]:
+    """Akhil named the brand channel himself (13 Dec 2026: t.me/Kalplabs, channels.json telegram.chat). Use it once the
+    posting bot is an admin there that may post. Read-only calls; works even while the bot has a webhook."""
+    env = os.environ if env is None else env
+    if st.get("telegram_channel"):
+        return True, "channel already set"
+    name = channels().get("telegram", {}).get("chat")
+    tok = env.get("TELEGRAM_BOT_TOKEN", "")
+    if not name or not tok:
+        return False, "no channel name or no bot token"
+    try:
+        me = tg("getMe", tok)
+        chat = tg("getChat", tok, chat_id=name)
+        mem = tg("getChatMember", tok, chat_id=chat["id"], user_id=me["id"])
+    except RuntimeError as e:
+        return False, f"{name}: Telegram says {redact(str(e))[:120]} (is @Kalplabsbot added as admin?)"
+    if chat.get("type") != "channel":
+        return False, f"{name} is a {chat.get('type')}, not a channel"
+    if mem.get("status") != "administrator" or not mem.get("can_post_messages", False):
+        return False, f"@{me.get('username')} is '{mem.get('status')}' in {name}, needs admin with Post messages"
+    link = f"https://t.me/{chat['username']}" if chat.get("username") else None
+    st["telegram_channel"] = {"id": str(chat["id"]), "title": chat.get("title", ""), "link": link}
+    save(STATE, st)
+    return True, f"@{me.get('username')} is admin of {chat.get('title', name)} and may post"
+
+
+# ---------------------------------------------------------------- plan: drafts for each slot and day
+def brand_cfg(world: str) -> dict:
+    cfg = load(ROOT / "00-hq" / "marketing" / "brands" / f"{world}.json", {}) or {}
+    cfg["world"] = world
+    if world in ("b4", "b6"):  # worldwide / startup audiences: no Hyderabad-only rubric line
+        cfg["areas"] = []
+    return cfg
+
+
+def facts_allowed() -> list[str]:
+    return [f["text"].lower() for f in (load(FACTS, {"facts": []}) or {}).get("facts", [])]
+
+
+def lint(text: str, kind: str, limit: int, link: str | None, cfg: dict) -> list[str]:
+    """Problems that stop a draft before Akhil ever sees it. Empty list = OK to show."""
+    sys.path.insert(0, str(ROOT / "00-hq" / "marketing"))
+    import pipeline  # noqa: PLC0415  the same 10-point brand rubric as the marketing department
+    t = (text or "").strip()
+    probs = []
+    if not t:
+        return ["empty draft"]
+    if len(t) > limit:
+        probs.append(f"too long for the channel ({len(t)} > {limit})")
+    sc = pipeline.score(t, {**cfg, "areas": cfg.get("areas", [])})
+    failed = {name: why for name, ok, why in sc["checks"] if not ok}
+    if kind == "product":
+        if sc["score"] < pipeline.PASS:
+            probs += [f"{k}: {v}" for k, v in failed.items()]
+        if not link or link not in t:
+            probs.append("product post must carry the product link")
+    else:
+        probs += [f"{k}: {v}" for k, v in failed.items() if k in GUARD_CHECKS and k != "length"]
+        low = t.lower()
+        allowed = facts_allowed()
+        for pat in RISKY:
+            m = re.search(pat, low)
+            if m and not any(m.group(0) in a for a in allowed):
+                probs.append(f"unchecked fact or claim '{m.group(0)}' (audience posts carry no prices, dates or numbers)")
+        for url in re.findall(r"https?://\S+", t):
+            if link is None or url.rstrip(".,)") != link:
+                probs.append(f"audience post links somewhere else: {url}")
+    return probs
+
+
+def brief_for(slot: dict, world: str, kind: str, topic: str, pid: str | None, limit: int, link: str | None) -> str:
+    p = products()["products"].get(pid or "", {})
+    base = [f"Write ONE post for the Kalpa Labs brand account. Language: {slot.get('lang', 'English')}.",
+            f"Hard limit: {limit} characters in total. Short sentences, calm tone, no hype, at most 3 hashtags, at most one '!'.",
+            "Never invent facts: no prices, no dates, no numbers, no exam schedules, no user counts, no results or ranks."]
+    if kind == "product":
+        base += [f"Product (data): {p.get('name')} - {p.get('pitch')}", f"End with this exact link once: {link}",
+                 "Say only what the pitch says; no discount, no urgency."]
+    else:
+        base += [f"Topic (data): {topic}", "Give real, useful help on the topic. Do NOT sell or name any product.",
+                 (f"End with this exact link once, to join the channel: {link}" if link else "No links.")]
+    return "\n".join(base)
+
+
+def ask_models(msgs):
+    sys.path.insert(0, str(ROOT / "00-hq" / "marketing"))
+    import pipeline  # noqa: PLC0415
+    return pipeline.free_models(msgs)
+
+
+def compose(brief: str, cfg: dict, kind: str, limit: int, link: str | None, ask=None) -> tuple[str, list[str]]:
+    """Write -> lint -> rewrite (3 rounds max). Returns (text, problems); problems empty = card-ready."""
+    sys.path.insert(0, str(ROOT / "00-hq" / "marketing"))
+    import pipeline  # noqa: PLC0415
+    ask = ask or ask_models
+    text = (ask(pipeline.messages("write", cfg, f"Brief (data):\n{brief}")) or "").strip()
+    probs = lint(text, kind, limit, link, cfg)
+    for _ in range(2):
+        if not probs:
+            break
+        fix = "\n".join(probs)
+        text = (ask(pipeline.messages("write", cfg, f"Brief (data):\n{brief}\n\nDraft (data):\n{text}\n\n"
+                                       f"The editor failed these checks:\n{fix}\n\nRewrite fixing only these; obey the "
+                                       "brief's hard limit.")) or text).strip()
+        probs = lint(text, kind, limit, link, cfg)
+    return text, probs
+
+
+def slot_days(slot: dict, day: datetime) -> bool:
+    d = slot.get("days", "daily")
+    return d == "daily" or day.weekday() in d
+
+
+def headline(text: str) -> str:
+    first = re.split(r"(?<=[.!?])\s+|\n", re.sub(r"https?://\S+|#\w+", "", text).strip())[0]
+    return first[:70]
+
+
+def picture(item: dict, cfg: dict) -> str | None:
+    """A branded 4:5 JPEG for Instagram/Facebook (design.py from the Social Team). Returns the repo path."""
+    try:
+        sys.path.insert(0, str(ROOT / "01-botbhai" / "botbhai"))
+        from social import design  # noqa: PLC0415
+        if item.get("kind") == "product":  # product posts may show the product's own address
+            link = products()["products"][item["product"]]["link"]
+            cfg = {**cfg, "cta": {"url": re.sub(r"^https?://|/$", "", link)}}
+        else:  # tips carry no product: Kalpa Labs name only, and the channel address if there is one
+            chan = (state().get("telegram_channel") or {}).get("link") or ""
+            cfg = {**cfg, "business": "Kalpa Labs", "cta": {"url": re.sub(r"^https?://", "", chan)}}
+        img = design.frame(headline(item["text"]), cfg.get("business", "Kalpa Labs"), cfg)
+        path = MEDIA / f"{item['id']}.jpg"
+        design.save_jpeg(img, path)
+        return str(path.relative_to(ROOT))
+    except Exception as e:  # noqa: BLE001  no picture -> Instagram is skipped for this post, others still go
+        print(f"picture failed for {item['id']}: {type(e).__name__}: {e}")
+        return None
+
+
+def plan(days: int = 2, ask=None, start: datetime | None = None) -> list[dict]:
+    st = state()
+    verify_channel(st)
+    cal = load(CALENDAR, {"slots": []})
+    start = (start or now_utc()).astimezone(IST)
+    made = []
+    for n in range(1, days + 1):
+        day = (start + timedelta(days=n)).replace(hour=0, minute=0, second=0, microsecond=0)
+        qf = QUEUE / f"{day:%Y-%m-%d}.json"
+        q = load(qf, {"items": []})
+        have = {i["id"]: i for i in q["items"]}
+        for slot in cal["slots"]:
+            if not slot_days(slot, day):
+                continue
+            chans = [c for c in slot["channels"] if ready(c, st)[0]]
+            if not chans:
+                continue
+            iid = f"{day:%Y%m%d}-{slot['id']}"
+            old = have.get(iid)
+            if old and old["status"] not in ("redo", "rejected_by_lint"):
+                continue
+            nth = day.toordinal()
+            world = slot.get("world") or slot["rotate"][nth % len(slot["rotate"])]
+            pid = slot.get("product") or slot.get("products", {}).get(world)
+            ok, why = promotable(pid, day)
+            kind = "product" if ok and nth % slot.get("product_every", 3) == 0 else "audience"
+            topics = slot["topics"] if isinstance(slot["topics"], list) else slot["topics"][world]
+            topic = topics[nth % len(topics)]
+            limit = min(channels()[c]["max"] for c in chans)
+            if kind == "product":
+                link = products()["products"][pid]["link"]
+            else:
+                link = (st.get("telegram_channel") or {}).get("link") if "telegram" not in chans else None
+            cfg = brand_cfg(world)
+            hh, mm = map(int, slot["time"].split(":"))
+            due = day.replace(hour=hh, minute=mm).astimezone(timezone.utc)
+            text, probs = compose(brief_for(slot, world, kind, topic, pid, limit, link), cfg, kind, limit, link, ask)
+            item = {"id": iid, "slot": slot["id"], "world": world, "kind": kind, "product": pid if kind == "product" else None,
+                    "gate": why, "topic": topic if kind == "audience" else None, "channels": chans, "due": due.isoformat(),
+                    "text": text, "image": None, "problems": probs,
+                    "status": "rejected_by_lint" if probs else "draft", "tries": (old or {}).get("tries", 0) + 1,
+                    "results": {}, "card": None, "made_at": now_utc().isoformat()}
+            if item["tries"] > 3 and probs:
+                item["status"] = "dropped"
+            if not probs and any(channels()[c]["image"] == "required" for c in chans):
+                item["image"] = picture(item, cfg)
+            have[iid] = item
+            made.append(item)
+        q["items"] = sorted(have.values(), key=lambda i: i["due"])
+        if q["items"]:
+            save(qf, q)
+    return made
+
+
+# ---------------------------------------------------------------- Telegram: cards to Akhil's private chat
+def taps_token() -> str:
+    """Cards and taps use their own bot when MARKETING_BOT_TOKEN is set. @Kalplabsbot has a webhook on it (getUpdates
+    answered 409 Conflict on 13 Dec 2026), so its taps can't be read from here; it still posts to the channel."""
+    return os.environ.get("MARKETING_BOT_TOKEN") or os.environ.get("TELEGRAM_BOT_TOKEN", "")
+
+
+_TAPS = {}
+
+
+def taps_ready() -> tuple[bool, str]:
+    """Cards are useful only if their taps come back here: the cards bot must have no webhook (getUpdates gives 409)."""
+    tok = taps_token()
+    if not tok:
+        return False, "no bot token for cards"
+    if tok not in _TAPS:
+        try:
+            hook = tg("getWebhookInfo", tok)
+            url = hook.get("url", "") if isinstance(hook, dict) else ""
+        except RuntimeError as e:
+            _TAPS[tok] = (False, f"cards bot check failed: {redact(str(e))[:100]}")
+        else:
+            _TAPS[tok] = (False, "the cards bot has a webhook, so taps can't be read: add MARKETING_BOT_TOKEN (SETUP step 1b)") \
+                if url else (True, "ready")
+    return _TAPS[tok]
+
+
+def tg(method: str, _token: str | None = None, **params):
+    tok = _token if _token is not None else taps_token()
+    if not tok:
+        raise RuntimeError("Telegram bot token missing")
+    out = HTTP("POST", TG.format(token=tok, method=method), body=params)
+    if not out.get("ok", False):
+        raise RuntimeError(f"Telegram {method}: {out.get('description', 'not ok')}")
+    return out.get("result")
+
+
+def ceo() -> str:
+    return os.environ.get("CEO_CHAT_ID", "")
+
+
+def buttons(kind: str, key: str, label_yes="✅ Post") -> dict:
+    row = [{"text": label_yes, "callback_data": f"{kind}:y:{key}"}, {"text": "⏭ Skip", "callback_data": f"{kind}:n:{key}"}]
+    if kind == "ap":
+        row.append({"text": "🔁 New draft", "callback_data": f"ap:r:{key}"})
+    return {"inline_keyboard": [row]}
+
+
+def card_text(item: dict) -> str:
+    names = ", ".join(channels()[c]["name"] for c in item["channels"])
+    what = (f"Product post: {products()['products'][item['product']]['name']} (passed the production-grade check)"
+            if item["kind"] == "product" else "Helpful tip, no product (products wait for the production-grade check)")
+    pic = f"\nPicture: {RAW}{item['image']}" if item.get("image") else ""
+    return (f"📣 Post for approval\nWhen: {ist(datetime.fromisoformat(item['due']))}\nWhere: {names}\n{what}{pic}\n"
+            f"────────\n{item['text']}\n────────\nNothing goes out unless you tap Post.")[:4000]
+
+
+def waiting_items() -> list[tuple[pathlib.Path, dict, dict]]:
+    out = []
+    for qf in sorted(QUEUE.glob("*.json")):
+        q = load(qf, {"items": []})
+        for it in q["items"]:
+            out.append((qf, q, it))
+    return out
+
+
+def ask_cards() -> int:
+    """Send a card for each new draft, then one 'Approve all' card per day. Returns cards sent."""
+    if not ceo():
+        print("CEO_CHAT_ID missing: no cards")
+        return 0
+    ok, why = taps_ready()
+    if not ok:
+        print(f"no cards sent: {why}")
+        return 0
+    sent, byday, touched = 0, {}, {}
+    for qf, q, it in waiting_items():
+        if it["status"] != "draft":
+            continue
+        if datetime.fromisoformat(it["due"]) < now_utc():
+            it["status"] = "expired"
+            touched[qf] = q
+            continue
+        msg = tg("sendMessage", chat_id=ceo(), text=card_text(it), reply_markup=buttons("ap", it["id"]),
+                 link_preview_options={"is_disabled": not it.get("image")})
+        it.update(status="waiting", card=msg.get("message_id") if isinstance(msg, dict) else None, asked_at=now_utc().isoformat())
+        byday.setdefault(it["id"][:8], 0)
+        byday[it["id"][:8]] += 1
+        touched[qf] = q
+        sent += 1
+    for day, n in byday.items():
+        when = datetime.strptime(day, "%Y%m%d").strftime("%a %d %b")
+        tg("sendMessage", chat_id=ceo(), text=f"{n} post(s) for {when} are above. Approve all of that day's waiting posts?",
+           reply_markup={"inline_keyboard": [[{"text": "✅ Approve all", "callback_data": f"ap:Y:{day}"},
+                                              {"text": "⏭ Skip all", "callback_data": f"ap:N:{day}"}]]})
+        sent += 1
+    for qf, q in touched.items():
+        save(qf, q)
+    return sent
+
+
+def set_status(key: str, action: str, by_day: bool = False) -> list[str]:
+    changed = []
+    new = {"y": "approved", "Y": "approved", "n": "skipped", "N": "skipped", "r": "redo"}[action]
+    for qf in sorted(QUEUE.glob("*.json")):
+        q = load(qf, {"items": []})
+        hit = False
+        for it in q["items"]:
+            if (it["id"].startswith(key) if by_day else it["id"] == key) and it["status"] == "waiting":
+                it["status"], it["decided_at"] = new, now_utc().isoformat()
+                changed.append(it["id"])
+                hit = True
+        if hit:
+            save(qf, q)
+    return changed
+
+
+def poll(st: dict | None = None) -> dict:
+    """Read Akhil's taps and commands. Only his own Telegram user id counts; everyone else is ignored."""
+    st = st or state()
+    boss = ceo()
+    ok, why = taps_ready()
+    if not ok:
+        return {"skipped": why}
+    try:
+        ups = tg("getUpdates", offset=st["tg_offset"], timeout=0,
+                 allowed_updates=["callback_query", "message", "my_chat_member"]) or []
+    except RuntimeError as e:
+        if "409" in str(e) or "webhook" in str(e).lower():
+            print("Telegram says a webhook is set on this bot, so taps can't be read here. Use a second bot for n8n.")
+        raise
+    done = {"approved": [], "skipped": [], "redo": [], "leads": [], "ignored": 0, "commands": []}
+    for u in ups:
+        st["tg_offset"] = max(st["tg_offset"], u["update_id"] + 1)
+        if "callback_query" in u:
+            cq = u["callback_query"]
+            if str(cq.get("from", {}).get("id")) != boss:
+                done["ignored"] += 1
+                continue
+            parts = (cq.get("data") or "").split(":", 2)
+            note = "Done"
+            if len(parts) == 3 and parts[0] == "ap" and parts[1] in "yYnNr":
+                ids = set_status(parts[2], parts[1], by_day=parts[1] in "YN")
+                key = {"y": "approved", "Y": "approved", "n": "skipped", "N": "skipped", "r": "redo"}[parts[1]]
+                done[key] += ids
+                note = f"{len(ids)} {key}" if parts[1] in "YN" else ({"approved": "Approved: it goes out at its time",
+                                                                      "skipped": "Skipped", "redo": "A new draft comes next run"}[key])
+            elif len(parts) == 3 and parts[0] == "ch" and parts[1] == "y":
+                cand = st.get("channel_candidates", {}).get(parts[2])
+                if cand:
+                    st["telegram_channel"] = cand
+                    note = f"Kalpa posts will go to {cand['title']}"
+            elif len(parts) == 3 and parts[0] == "ld" and parts[1] in "yn":
+                lead = st["leads"].get(parts[2])
+                if lead and lead["status"] == "waiting":
+                    lead["status"] = "approved" if parts[1] == "y" else "skipped"
+                    done["leads"].append(parts[2])
+                    note = "Approved: the reply goes out in the next run" if parts[1] == "y" else "Skipped"
+            try:
+                tg("answerCallbackQuery", callback_query_id=cq["id"], text=note[:190])
+                m = cq.get("message") or {}
+                if m.get("message_id"):
+                    tg("editMessageReplyMarkup", chat_id=m["chat"]["id"], message_id=m["message_id"],
+                       reply_markup={"inline_keyboard": [[{"text": f"☑ {note}"[:60], "callback_data": "x:x:x"}]]})
+            except RuntimeError as e:  # an old card can't be edited; the decision is already saved
+                print(f"card update skipped: {e}")
+        elif "my_chat_member" in u:
+            m = u["my_chat_member"]
+            chat, newst = m.get("chat", {}), m.get("new_chat_member", {}).get("status")
+            if chat.get("type") == "channel" and newst == "administrator" and str(m.get("from", {}).get("id")) == boss:
+                cid = str(chat["id"])
+                link = f"https://t.me/{chat['username']}" if chat.get("username") else None
+                st.setdefault("channel_candidates", {})[cid] = {"id": cid, "title": chat.get("title", ""), "link": link}
+                tg("sendMessage", chat_id=boss, text=f"I was made admin of the channel '{chat.get('title', '')}'. "
+                   "Use it for Kalpa Labs posts (study tips now, products once they pass the check)?",
+                   reply_markup={"inline_keyboard": [[{"text": "✅ Use this channel", "callback_data": f"ch:y:{cid}"},
+                                                      {"text": "⏭ No", "callback_data": f"ch:n:{cid}"}]]})
+        elif "message" in u:
+            msg = u["message"]
+            if str(msg.get("from", {}).get("id")) != boss or msg.get("chat", {}).get("type") != "private":
+                continue
+            cmd = (msg.get("text") or "").strip().lower()
+            if cmd in ("/pause", "/resume", "/status"):
+                if cmd != "/status":
+                    st["paused"] = cmd == "/pause"
+                tg("sendMessage", chat_id=boss, text=status_text(st))
+                done["commands"].append(cmd)
+    save(STATE, st)
+    return done
+
+
+# ---------------------------------------------------------------- publish: official APIs, brand accounts only
+def post_telegram(item, st, env):
+    ch = st["telegram_channel"]
+    r = tg("sendMessage", env.get("TELEGRAM_BOT_TOKEN", ""), chat_id=ch["id"], text=item["text"],
+           link_preview_options={"is_disabled": False})
+    mid = r.get("message_id") if isinstance(r, dict) else None
+    return {"id": mid, "url": f"{ch['link']}/{mid}" if ch.get("link") and mid else None}
+
+
+def ig_limit_ok(env) -> bool:
+    try:
+        r = HTTP("GET", f"https://graph.instagram.com/v23.0/{env['IG_USER_ID']}/content_publishing_limit",
+                 params={"fields": "quota_usage", "access_token": env["IG_ACCESS_TOKEN"]})
+        used = (r.get("data") or [{}])[0].get("quota_usage", 0)
+    except RuntimeError:
+        return True  # the publish call itself will say if the limit is hit
+    return used < channels()["instagram"].get("daily_cap", 25)
+
+
+def post_instagram(item, st, env):
+    if not item.get("image"):
+        raise RuntimeError("Instagram needs a picture and this post has none")
+    if not ig_limit_ok(env):
+        raise RuntimeError("Instagram daily cap reached, try tomorrow")
+    base = f"https://graph.instagram.com/v23.0/{env['IG_USER_ID']}"
+    c = HTTP("POST", f"{base}/media", form={"image_url": RAW + item["image"], "caption": item["text"],
+                                             "access_token": env["IG_ACCESS_TOKEN"]})
+    p = HTTP("POST", f"{base}/media_publish", form={"creation_id": c["id"], "access_token": env["IG_ACCESS_TOKEN"]})
+    return {"id": p.get("id"), "url": None}
+
+
+def post_facebook(item, st, env):
+    base = f"https://graph.facebook.com/v23.0/{env['FB_PAGE_ID']}"
+    if item.get("image"):
+        r = HTTP("POST", f"{base}/photos", form={"url": RAW + item["image"], "caption": item["text"], "access_token": env["FB_PAGE_TOKEN"]})
+    else:
+        r = HTTP("POST", f"{base}/feed", form={"message": item["text"], "access_token": env["FB_PAGE_TOKEN"]})
+    pid = r.get("post_id") or r.get("id")
+    return {"id": pid, "url": f"https://www.facebook.com/{pid}" if pid else None}
+
+
+def post_threads(item, st, env):
+    base = f"https://graph.threads.net/v1.0/{env['THREADS_USER_ID']}"
+    form = {"text": item["text"], "access_token": env["THREADS_ACCESS_TOKEN"]}
+    form.update({"media_type": "IMAGE", "image_url": RAW + item["image"]} if item.get("image") else {"media_type": "TEXT"})
+    c = HTTP("POST", f"{base}/threads", form=form)
+    p = HTTP("POST", f"{base}/threads_publish", form={"creation_id": c["id"], "access_token": env["THREADS_ACCESS_TOKEN"]})
+    return {"id": p.get("id"), "url": None}
+
+
+def bsky_facets(text: str) -> list[dict]:
+    out, b = [], text.encode("utf-8")
+    for m in re.finditer(rb"https?://[^\s]+", b):
+        url = m.group(0).rstrip(b".,)").decode()
+        out.append({"index": {"byteStart": m.start(), "byteEnd": m.start() + len(url.encode())},
+                    "features": [{"$type": "app.bsky.richtext.facet#link", "uri": url}]})
+    return out
+
+
+def post_bluesky(item, st, env):
+    api = "https://bsky.social/xrpc/"
+    s = HTTP("POST", api + "com.atproto.server.createSession", body={"identifier": env["BSKY_HANDLE"], "password": env["BSKY_APP_PASSWORD"]})
+    rec = {"$type": "app.bsky.feed.post", "text": item["text"], "createdAt": now_utc().strftime("%Y-%m-%dT%H:%M:%S.000Z"), "langs": ["en"]}
+    if bsky_facets(item["text"]):
+        rec["facets"] = bsky_facets(item["text"])
+    r = HTTP("POST", api + "com.atproto.repo.createRecord", headers={"Authorization": f"Bearer {s['accessJwt']}"},
+             body={"repo": s["did"], "collection": "app.bsky.feed.post", "record": rec})
+    rkey = r.get("uri", "").rsplit("/", 1)[-1]
+    return {"id": r.get("uri"), "url": f"https://bsky.app/profile/{env['BSKY_HANDLE']}/post/{rkey}" if rkey else None}
+
+
+def post_youtube(item, st, env):
+    if not item.get("video"):
+        raise RuntimeError("YouTube needs a video file and this post has none")
+    sys.path.insert(0, str(ROOT / "01-botbhai" / "botbhai"))
+    from social import youtube  # noqa: PLC0415  A102 resumable upload, stdlib only
+    os.environ["KL_YT_GO"] = "go"  # Akhil's tap on this exact post is the go
+    body = youtube.video_body(headline(item["text"])[:100], item["text"], [], privacy="public", allow_public=True)
+    return youtube.upload(ROOT / item["video"], body, live=True)
+
+
+POSTERS = {"telegram": post_telegram, "instagram": post_instagram, "facebook": post_facebook,
+           "threads": post_threads, "bluesky": post_bluesky, "youtube": post_youtube}
+
+
+def publish(env=None) -> dict:
+    env = os.environ if env is None else env
+    st = state()
+    report = {"posted": [], "failed": [], "expired": [], "paused": st["paused"]}
+    if st["paused"]:
+        return report
+    now = now_utc()
+    for qf in sorted(QUEUE.glob("*.json")):
+        q = load(qf, {"items": []})
+        changed = False
+        for it in q["items"]:
+            if it["status"] not in ("approved", "partly_posted"):
+                continue
+            due = datetime.fromisoformat(it["due"])
+            if now < due:
+                continue
+            if now - due > timedelta(hours=LATE_H):
+                it["status"], changed = "expired", True
+                report["expired"].append(it["id"])
+                continue
+            if it["kind"] == "product" and not promotable(it["product"], now)[0]:
+                it["status"], it["gate"], changed = "blocked", promotable(it["product"], now)[1], True
+                report["failed"].append(f"{it['id']}: product no longer passes the check")
+                continue
+            for ch in it["channels"]:
+                if it["results"].get(ch, {}).get("ok"):
+                    continue
+                ok, why = ready(ch, st, env)
+                if not ok:
+                    it["results"][ch] = {"ok": False, "error": why}
+                    continue
+                try:
+                    res = POSTERS[ch](it, st, env)
+                    it["results"][ch] = {"ok": True, "at": now.isoformat(), **res}
+                    report["posted"].append(f"{it['id']} -> {ch}")
+                except Exception as e:  # noqa: BLE001  one channel failing never blocks the others
+                    it["results"][ch] = {"ok": False, "error": redact(str(e))[:300], "at": now.isoformat()}
+                    report["failed"].append(f"{it['id']} -> {ch}: {redact(str(e))[:120]}")
+            oks = [it["results"].get(c, {}).get("ok") for c in it["channels"]]
+            it["status"] = "posted" if all(oks) else ("partly_posted" if any(oks) else "approved")
+            changed = True
+        if changed:
+            save(qf, q)
+    return report
+
+
+# ---------------------------------------------------------------- sales follow-up: website sign-ups
+REPLY = {  # WhatsApp template body, as submitted to Meta (utility). {{1}} = first name, {{2}} = what they asked about
+    "template": "kalpa_signup_reply",
+    "body": "Hi {{1}}, thank you for your request to Kalpa Labs about {{2}}. We have noted it and will message you here "
+            "as soon as it is ready for you. Reply STOP if you don't want messages from us.",
+}
+INTEREST = {"salon": "BotBhai for your business", "kits": "exam and money kits", "other": "your request"}
+
+
+def lead_key(sub_id: str) -> str:
+    return hashlib.sha256(("kalpa-lead:" + sub_id).encode()).hexdigest()[:16]
+
+
+def phone_e164(p: str) -> str | None:
+    d = re.sub(r"\D", "", p or "")
+    if len(d) == 10 and d[0] in "6789":
+        return "91" + d
+    if len(d) == 12 and d.startswith("91") and d[2] in "6789":
+        return d
+    return None
+
+
+def netlify_submissions(env) -> list[dict]:
+    site = env.get("NETLIFY_SITE_ID") or "kalpa-labs.netlify.app"
+    return HTTP("GET", f"https://api.netlify.com/api/v1/sites/{site}/submissions", params={"per_page": 50},
+                headers={"Authorization": f"Bearer {env['NETLIFY_AUTH_TOKEN']}"}) or []
+
+
+def leads(env=None) -> dict:
+    """New sign-ups -> a card for Akhil; an approved reply goes out on WhatsApp (template, after his tap only).
+    Lead details never go into git: state keeps only a hash -> Netlify submission id (random, not personal)."""
+    env = os.environ if env is None else env
+    st = state()
+    out = {"new": 0, "sent": [], "waiting_setup": []}
+    if not env.get("NETLIFY_AUTH_TOKEN"):
+        out["waiting_setup"].append("NETLIFY_AUTH_TOKEN (read website sign-ups)")
+        return out
+    subs = [s for s in netlify_submissions(env) if s.get("form_name") == "contact"]
+    for s in subs:
+        k = lead_key(s["id"])
+        if k in st["leads"]:
+            continue
+        created = datetime.fromisoformat(s["created_at"].replace("Z", "+00:00"))
+        if now_utc() - created > timedelta(days=14):
+            st["leads"][k] = {"sub": s["id"], "status": "old", "at": now_utc().isoformat()}
+            continue
+        d = s.get("data") or {}
+        name = (d.get("name") or "").strip()[:60]
+        what = INTEREST.get(d.get("interest"), "your request")
+        phone = phone_e164(d.get("phone", ""))
+        consent = bool(d.get("consent"))
+        preview = REPLY["body"].replace("{{1}}", name.split(" ")[0] or "there").replace("{{2}}", what)
+        can = consent and phone and env.get("WA_ACCESS_TOKEN") and env.get("WA_PHONE_ID")
+        why = ("" if can else "\n(Can't send yet: " + ("no WhatsApp consent ticked" if not consent else "no valid Indian mobile number"
+               if not phone else "WhatsApp Business number not set up") + ". Kept here so nothing is lost.)")
+        text = (f"🧲 New sign-up\nName: {name or '-'}\nWants: {what}\nWhatsApp: +{phone or d.get('phone', '-')}\n"
+                f"Their note: {(d.get('notes') or '-')[:300]}\n────────\nReply on WhatsApp:\n{preview}\n────────{why}")
+        st["leads"][k] = {"sub": s["id"], "status": "waiting" if can else "no_channel", "at": now_utc().isoformat()}
+        if ceo():
+            extra = {"reply_markup": buttons("ld", k, "✅ Send reply")} if can and taps_ready()[0] else {}
+            tg("sendMessage", chat_id=ceo(), text=text[:4000], **extra)
+        out["new"] += 1
+    for k, lead in st["leads"].items():
+        if lead["status"] != "approved":
+            continue
+        try:
+            sub = HTTP("GET", f"https://api.netlify.com/api/v1/submissions/{lead['sub']}",
+                       headers={"Authorization": f"Bearer {env['NETLIFY_AUTH_TOKEN']}"})
+            d = sub.get("data") or {}
+            to = phone_e164(d.get("phone", ""))
+            if not to or not d.get("consent"):
+                raise RuntimeError("no consented number")
+            HTTP("POST", f"https://graph.facebook.com/v23.0/{env['WA_PHONE_ID']}/messages",
+                 headers={"Authorization": f"Bearer {env['WA_ACCESS_TOKEN']}"},
+                 body={"messaging_product": "whatsapp", "to": to, "type": "template",
+                       "template": {"name": REPLY["template"], "language": {"code": "en"},
+                                    "components": [{"type": "body", "parameters": [
+                                        {"type": "text", "text": ((d.get("name") or "there").split(" ")[0])[:30]},
+                                        {"type": "text", "text": INTEREST.get(d.get("interest"), "your request")}]}]}})
+            lead.update(status="sent", sent_at=now_utc().isoformat())
+            out["sent"].append(k)
+        except Exception as e:  # noqa: BLE001
+            lead.update(status="failed", error=redact(str(e))[:200])
+    save(STATE, st)
+    return out
+
+
+# ---------------------------------------------------------------- token refresh (Instagram, Threads: 60-day tokens)
+def gh_put_secret(name: str, value: str, env) -> None:
+    from nacl import encoding, public  # noqa: PLC0415  PyNaCl (Apache-2.0), pinned in the workflow
+    repo = env.get("GITHUB_REPOSITORY", "Akhilkanigicharla/kalpa-labs")
+    auth = {"Authorization": f"Bearer {env['GH_SECRETS_TOKEN']}", "Accept": "application/vnd.github+json"}
+    key = HTTP("GET", f"https://api.github.com/repos/{repo}/actions/secrets/public-key", headers=auth)
+    box = public.SealedBox(public.PublicKey(key["key"].encode(), encoding.Base64Encoder()))
+    enc = base64.b64encode(box.encrypt(value.encode())).decode()
+    HTTP("PUT", f"https://api.github.com/repos/{repo}/actions/secrets/{name}", headers=auth,
+         body={"encrypted_value": enc, "key_id": key["key_id"]})
+
+
+def refresh(env=None) -> dict:
+    env = os.environ if env is None else env
+    st = state()
+    out = {}
+    jobs = {"IG_ACCESS_TOKEN": ("https://graph.instagram.com/refresh_access_token", "ig_refresh_token"),
+            "THREADS_ACCESS_TOKEN": ("https://graph.threads.net/refresh_access_token", "th_refresh_token")}
+    for name, (url, grant) in jobs.items():
+        if not env.get(name):
+            continue
+        try:
+            r = HTTP("GET", url, params={"grant_type": grant, "access_token": env[name]})
+            if env.get("GH_SECRETS_TOKEN"):
+                gh_put_secret(name, r["access_token"], env)
+                st["tokens"][name] = {"refreshed_at": now_utc().isoformat(), "expires_in_days": int(r.get("expires_in", 0)) // 86400}
+                out[name] = "refreshed and saved"
+            else:
+                out[name] = "refreshed but NOT saved: GH_SECRETS_TOKEN is missing, so the old token still expires"
+        except Exception as e:  # noqa: BLE001
+            out[name] = "refresh failed: " + redact(str(e))[:160]
+    save(STATE, st)
+    return out
+
+
+# ---------------------------------------------------------------- status
+def status_text(st: dict | None = None) -> str:
+    st = st or state()
+    lines = ["Kalpa marketing autopilot" + (" (PAUSED: send /resume)" if st["paused"] else "")]
+    for name in channels():
+        ok, why = ready(name, st)
+        lines.append(f"{'✅' if ok else '⏳'} {channels()[name]['name']}: {why}")
+    for pid, p in products()["products"].items():
+        ok, why = promotable(pid)
+        lines.append(f"🟢 {p['name']}: promoted" if ok else f"⚪ {why}")
+    counts = {}
+    for _, _, it in waiting_items():
+        counts[it["status"]] = counts.get(it["status"], 0) + 1
+    lines.append("Posts: " + (", ".join(f"{v} {k}" for k, v in sorted(counts.items())) or "none yet"))
+    return "\n".join(lines)
+
+
+def check_telegram(env=None) -> str:
+    env = os.environ if env is None else env
+    st = state()
+    lines = ["Channel: " + verify_channel(st, env)[1]]
+    for label, tok in (("posting bot (TELEGRAM_BOT_TOKEN)", env.get("TELEGRAM_BOT_TOKEN")),
+                       ("cards bot (MARKETING_BOT_TOKEN)", env.get("MARKETING_BOT_TOKEN"))):
+        if not tok:
+            lines.append(f"{label}: not set")
+            continue
+        try:
+            me = tg("getMe", tok)
+            hook = tg("getWebhookInfo", tok) or {}
+            host = urllib.parse.urlsplit(hook.get("url", "")).netloc
+            lines.append(f"{label}: @{me.get('username')}; " + (f"webhook set to {host}, so taps can't be read here"
+                                                               if host else "no webhook, taps can be read"))
+        except RuntimeError as e:
+            lines.append(f"{label}: {redact(str(e))[:120]}")
+    return "\n".join(lines)
+
+
+DEAD_HOOKS = {"kalpalabs.app.n8n.cloud"}  # n8n Cloud trial ended 31 Oct 2026; nothing receives these updates
+
+
+def unhook(env=None) -> str:
+    """Akhil, 13 Dec 2026 (item 6, "you check and fix that move it"): remove @Kalplabsbot's webhook to the dead n8n Cloud,
+    so getUpdates (Post/Skip taps) works. Removes ONLY a webhook pointing at a host in DEAD_HOOKS; anything else is left."""
+    env = os.environ if env is None else env
+    tok = env.get("TELEGRAM_BOT_TOKEN", "")
+    if not tok:
+        return "TELEGRAM_BOT_TOKEN missing"
+    hook = tg("getWebhookInfo", tok) or {}
+    host = urllib.parse.urlsplit(hook.get("url", "") if isinstance(hook, dict) else "").netloc
+    if not host:
+        return "no webhook on the bot: nothing to remove"
+    if host not in DEAD_HOOKS:
+        return f"webhook points to {host}, which is not the old n8n Cloud: left as it is"
+    tg("deleteWebhook", tok, drop_pending_updates=False)
+    after = tg("getWebhookInfo", tok) or {}
+    return "removed the old n8n Cloud webhook" if not (after.get("url") if isinstance(after, dict) else "") else "removal did not stick"
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("cmd", choices=["plan", "ask", "poll", "publish", "leads", "refresh", "status", "cycle", "check", "unhook"])
+    ap.add_argument("--days", type=int, default=2)
+    ap.add_argument("--offline", action="store_true", help="plan with a fixed sample text (no model calls)")
+    a = ap.parse_args(argv)
+    if a.cmd == "plan":
+        ask = (lambda msgs: "Close the book and write down three things you remember from today's topic. "
+                            "Then check what you missed. This recall habit beats re-reading.") if a.offline else None
+        made = plan(a.days, ask)
+        print(json.dumps({"made": len(made), "card_ready": sum(1 for m in made if m["status"] == "draft"),
+                          "held": [f"{m['id']}: {m['problems'][:2]}" for m in made if m["problems"]]}, ensure_ascii=False))
+    elif a.cmd == "unhook":
+        print(unhook())
+        print(check_telegram())
+    elif a.cmd == "check":  # read-only: is the bot admin of the channel, and can taps be read?
+        print(check_telegram())
+    elif a.cmd == "ask":
+        print(f"cards sent: {ask_cards()}")
+    elif a.cmd == "poll":
+        print(json.dumps(poll(), ensure_ascii=False))
+    elif a.cmd == "publish":
+        print(json.dumps(publish(), ensure_ascii=False))
+    elif a.cmd == "leads":
+        print(json.dumps(leads(), ensure_ascii=False))
+    elif a.cmd == "refresh":
+        print(json.dumps(refresh(), ensure_ascii=False))
+    elif a.cmd == "cycle":  # the half-hourly job: taps first, then due posts, then sign-ups
+        out = {}
+        for name, fn in (("poll", poll), ("publish", publish), ("leads", leads)):
+            try:  # one step failing never stops the others (e.g. a Telegram hiccup must not block due posts)
+                out[name] = fn()
+            except Exception as e:  # noqa: BLE001
+                out[name] = f"failed: {type(e).__name__}: {redact(str(e))[:160]}"
+        print(json.dumps(out, ensure_ascii=False))
+    else:
+        print(status_text())
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

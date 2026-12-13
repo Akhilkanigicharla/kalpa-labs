@@ -131,6 +131,19 @@ let n = 0; const ok = async (name, fn) => { await fn(); n++; console.log("  ✓"
     for (let i = 0; i < 121; i++) last = await chat.handler({ httpMethod: "POST", headers: { "x-nf-client-connection-ip": "203.0.113.9" }, body: JSON.stringify({ client: c, visitor: "rot-" + String(i).padStart(4, "0"), text: "hi" }) });
     assert.strictEqual(last.statusCode, 429);
   });
+  await ok("audit 13 Dec: database down → website chat answers 503 with a polite reply in the visitor's language, never a raw crash", async () => {
+    const c = "11111111-2222-3333-4444-555555555555"; const real = global.fetch;
+    global.fetch = async (url, opts) => (String(url).includes("/rest/v1/") ? { ok: false, status: 503, text: async () => "{}" } : real(url, opts));
+    let en, te;
+    try {
+      en = await chat.handler({ httpMethod: "POST", headers: { "x-nf-client-connection-ip": "198.51.100.7" }, body: JSON.stringify({ client: c, visitor: "down-001", text: "hi" }) });
+      te = await chat.handler({ httpMethod: "POST", headers: { "x-nf-client-connection-ip": "198.51.100.7" }, body: JSON.stringify({ client: c, visitor: "down-002", text: "రేపు స్లాట్ ఉందా?" }) });
+    } finally { global.fetch = real; }
+    assert.strictEqual(en.statusCode, 503); assert.strictEqual(te.statusCode, 503);
+    const enText = JSON.parse(en.body).replies[0].text, teText = JSON.parse(te.body).replies[0].text;
+    assert.match(enText, /try again/i); assert.match(teText, /[ఀ-౿]/, "Telugu visitor gets Telugu");
+    assert.doesNotMatch(en.body, /Supabase|rest\/v1|stack/i, "no internal detail in the reply");
+  });
   await ok("audit: one open booking per website visitor (a second booking moves the first)", async () => {
     const c = "11111111-2222-3333-4444-555555555555";
     const web = (text) => chat.handler({ httpMethod: "POST", headers: { "x-nf-client-connection-ip": "198.51.100.7" }, body: JSON.stringify({ client: c, visitor: "two-bookings", text, turnstile: pass() }) }).then((r) => JSON.parse(r.body));

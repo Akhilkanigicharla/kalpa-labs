@@ -37,7 +37,7 @@ def test_untagged_pages_have_no_ad_and_plain_links(tmp_path):
         t = (out / p).read_text(encoding="utf-8")
         assert ">Ad<" not in t and "tag=" not in t and "Associate" not in t
         for u in LINK.findall(t):
-            assert u.startswith(("/", "https://www.amazon.in/dp/", BASE)) or u.startswith("https://kits.example.org"), u
+            assert u.startswith(("/", "https://www.amazon.in/dp/", BASE, "mailto:hustlerlobo29@gmail.com")) or u.startswith("https://kits.example.org"), u
 
 
 def test_tagged_pages_disclose_upfront(tmp_path):

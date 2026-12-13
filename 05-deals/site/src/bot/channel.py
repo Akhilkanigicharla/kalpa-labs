@@ -60,9 +60,9 @@ MAX_CARDS_PER_DAY = 1
 REPOST_AFTER = timedelta(days=30)
 SECRET_NAMES = ["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "TELEGRAM_CHANNEL_ID"]
 KINDS = {"product", "credit_card", "offer"}  # offer: a store's own sale/coupon from the Cuelinks feed (picker.py)
-OFFER_NOTE = ("మా మాట / Our note: ఇది స్టోర్ ప్రకటించిన ఆఫర్. 'వరకు' అంటే ప్రతి వస్తువుపై కాదు; మేము వస్తువుల ధరలు "
-              "చెక్ చేయలేదు, కొనేముందు ధర పోల్చండి. / This is the store's own offer; 'up to' is not on every item. "
-              "We did not check item prices, so compare before you buy.")
+OFFER_NOTE = ("మా మాట / Our note: ఇది స్టోర్ ప్రకటించిన ఆఫర్.{te} మేము వస్తువుల ధరలు చెక్ చేయలేదు, కొనేముందు ధర పోల్చండి. / "
+              "This is the store's own offer.{en} We did not check item prices, so compare before you buy.")
+UPTO_NOTE = (" 'వరకు' అంటే ప్రతి వస్తువుపై కాదు.", " 'Up to' is not on every item.")
 
 # Card offers only through the issuer's affiliate channel (PLAN.md §3b).
 CARD_HOSTS = ["earnkaro.com", "ekaro.in", "bankkaro.com"]
@@ -281,7 +281,8 @@ def _offer_lines(d: dict, now: datetime) -> list[str]:
         if not re.fullmatch(r"[A-Za-z0-9_-]{3,30}", code):
             raise post.GateError(f"{did}: coupon code looks wrong")
         out.append(f"కూపన్ కోడ్ / Coupon: {code} (నిబంధనలు స్టోర్ పేజీలో / terms on the store's page)")
-    out += [f"ఆఫర్ చివరి తేదీ / Ends: {end:%d %b %Y} (స్టోర్ ప్రకారం / as per the store)", OFFER_NOTE]
+    te_up, en_up = UPTO_NOTE if re.search(r"up\s*to|upto", en, re.IGNORECASE) else ("", "")
+    out += [f"ఆఫర్ చివరి తేదీ / Ends: {end:%d %b %Y} (స్టోర్ ప్రకారం / as per the store)", OFFER_NOTE.format(te=te_up, en=en_up)]
     return out
 
 

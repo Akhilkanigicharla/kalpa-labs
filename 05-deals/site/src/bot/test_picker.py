@@ -195,6 +195,10 @@ class OfferPosts(unittest.TestCase):
         self.assertIn("31 Dec 2026", msg)
         self.assertIn("We did not check item prices", msg)
         self.assertNotIn("₹", msg)
+        self.assertIn("'Up to' is not on every item", msg)
+        flat = channel.build(self.deal(title_en="Unlock Rs. 1000 Off on Premium Boat Audio Gear",
+                                       title_te="ప్రీమియం Boat ఆడియో గేర్‌పై రూ.1000 తగ్గింపు"), self.NOW)
+        self.assertNotIn("Up to", flat.split("Store's offer")[1].split("http")[0].replace("Unlock", ""))
 
     def test_refusals(self):
         for kw in ({"title_te": "Puma 90% తగ్గింపు ఇప్పుడే"}, {"source": "own-log"},

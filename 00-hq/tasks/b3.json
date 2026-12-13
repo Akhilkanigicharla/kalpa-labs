@@ -2831,9 +2831,9 @@
  {
   "world": "b3",
   "priority": "P2",
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-13T14:55:00Z",
-  "tries": 2,
+  "tries": 3,
   "kind": "long",
   "id": "K423",
   "owner": "Goldfish",
@@ -2844,21 +2844,21 @@
   ],
   "title": "A418 goldfish review: TS DSC SGT Part VII Social memory notes 36-40 (an economics teacher's read)",
   "details": "The excerpt holds 5 notes (economics definitions, goods, utility, factors, business forms; demand; supply; market forms and perfect competition; distribution, rent, wage, interest, profit), each with 'en' and 'te'. Read as a school economics teacher (SCERT Telangana Classes 9-10 and Intermediate). Write exactly 5 numbered rows, one per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu does not match the English or uses odd economics terms. Do not invent errors; write ok when it is right.",
-  "updated": "2026-12-13T14:54:40Z",
+  "updated": "2026-12-13T15:01:07Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "openai/gpt-oss-120b",
   "scores": {
-   "accuracy": 3,
+   "accuracy": 2,
    "usefulness": 4,
    "complete": 4,
-   "rules": 4
+   "rules": 2
   },
-  "vigil_notes": "FIX:\n- Mark the reference to “pages 36‑40” as UNVERIFIED (or remove it) since the repo does not specify page numbers."
+  "vigil_notes": "FIX:\n- Replace “UNVERIFIED” with “VERIFIED” for all entries that are directly supported by the repo JSON (e.g., definitions by Adam Smith, Marshall, Robbins, Samuelson; demand, supply, value, distribution details).\n- Add a citation note indicating the source lines (e.g., “source: ts‑dsc‑sgt.json L659‑L685”) for each verified fact in the table.\n- Ensure no other facts are presented without a proper verification label; if any new claim is added, mark it UNVERIFIED.\n- Keep the review free of any price or purchase language (already satisfied)."
  },
  {
   "world": "b3",
   "priority": "P2",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-13T14:55:00Z",
   "tries": 0,
   "kind": "long",
@@ -2870,6 +2870,16 @@
    "03-kits/exam-kits/exams/ts-dsc-sgt.json"
   ],
   "title": "A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' lines 1-5",
-  "details": "Read the first 5 topic lines of 'Part VIII: Teaching Methodology (Strategy Papers)'. Write at least 16 numbered rows: n | line number | fact | source | confidence. Facts a D.El.Ed methodology lecturer would put in a one-paragraph memory note (named thinkers, years, models, NCF 2005 / NCF-SE 2023 points). Source = a named official or textbook source (SCERT Telangana D.El.Ed, NCERT, NCF); mark UNVERIFIED when you are not sure. No invented page numbers."
+  "details": "Read the first 5 topic lines of 'Part VIII: Teaching Methodology (Strategy Papers)'. Write at least 16 numbered rows: n | line number | fact | source | confidence. Facts a D.El.Ed methodology lecturer would put in a one-paragraph memory note (named thinkers, years, models, NCF 2005 / NCF-SE 2023 points). Source = a named official or textbook source (SCERT Telangana D.El.Ed, NCERT, NCF); mark UNVERIFIED when you are not sure. No invented page numbers.",
+  "updated": "2026-12-13T15:01:57Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/K424.md"
  }
 ]

@@ -1,7 +1,7 @@
 {
  "_note": "Brand-owned channels only; never Akhil's personal accounts. 'auto' channels post through the provider's official free API after Akhil taps Approve. A channel is ready when every secret in 'secrets' is set (and, for Telegram, the brand channel was picked). Facts checked 13 Dec 2026, sources in README.md.",
  "auto": {
-  "telegram": {"name": "Kalpa Labs Telegram channel", "chat": "@Kalplabs", "max": 4000, "secrets": ["TELEGRAM_BOT_TOKEN"], "image": "optional"},
+  "telegram": {"name": "Kalpa Labs Telegram channel", "chat": "-1005948662582", "chat_note": "Kalpa Labs channel Akhil made 13 Dec (he gave t.me/Kalplabs; getChat on that name said not found, the bot sees this id)", "max": 4000, "secrets": ["TELEGRAM_BOT_TOKEN"], "image": "optional"},
   "instagram": {"name": "Kalpa Labs Instagram (Business or Creator)", "max": 2000, "secrets": ["IG_ACCESS_TOKEN", "IG_USER_ID"], "image": "required", "daily_cap": 25},
   "facebook": {"name": "Kalpa Labs Facebook Page", "max": 2000, "secrets": ["FB_PAGE_TOKEN", "FB_PAGE_ID"], "image": "optional"},
   "threads": {"name": "Kalpa Labs Threads", "max": 500, "secrets": ["THREADS_ACCESS_TOKEN", "THREADS_USER_ID"], "image": "optional"},

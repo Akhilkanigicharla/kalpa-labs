@@ -4,6 +4,11 @@
 name: Telegram chat ID
 on:
   workflow_dispatch:
+    inputs:
+      channel:
+        description: "Optional: public channel @username (works even when a webhook blocks getUpdates)"
+        required: false
+        default: ""
 permissions:
   contents: read
 jobs:
@@ -14,15 +19,34 @@ jobs:
       - name: Ask Telegram which chats the bot can see
         env:
           TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHANNEL: ${{ inputs.channel }}
         run: |
           python3 - <<'PY'
           import json, os, urllib.request
           tok = os.environ.get("TOKEN", "")
           if not tok:
               raise SystemExit("Add the TELEGRAM_BOT_TOKEN secret first (GitHub → Settings → Secrets and variables → Actions).")
-          with urllib.request.urlopen(f"https://api.telegram.org/bot{tok}/getUpdates?allowed_updates=%5B%22channel_post%22%2C%22my_chat_member%22%2C%22message%22%5D", timeout=30) as r:
-              ups = json.load(r).get("result", [])
+          import re, urllib.error, urllib.parse
+          api = f"https://api.telegram.org/bot{tok}/"
+          def call(m):
+              with urllib.request.urlopen(api + m, timeout=30) as r:
+                  return json.load(r).get("result")
           chats = {}
+          ch = os.environ.get("CHANNEL", "").strip()
+          if ch:
+              if not re.fullmatch(r"@?[A-Za-z0-9_]{5,32}", ch):
+                  raise SystemExit("channel must look like @my_channel (5-32 letters, digits or _).")
+              c = call("getChat?chat_id=" + urllib.parse.quote("@" + ch.lstrip("@")))
+              chats[c["id"]] = f'{c.get("type")}: {c.get("title") or c.get("username") or ""}'
+          try:
+              ups = call("getUpdates?allowed_updates=%5B%22channel_post%22%2C%22my_chat_member%22%2C%22message%22%5D") or []
+          except urllib.error.HTTPError as e:
+              if e.code != 409: raise
+              ups = []
+              if not chats:
+                  host = urllib.parse.urlparse((call("getWebhookInfo") or {}).get("url", "")).hostname or "another poller"
+                  raise SystemExit(f"Telegram says 409 Conflict: this bot already delivers updates to {host} (a webhook, e.g. an n8n Telegram trigger), so getUpdates is blocked. "
+                                   "Run again with the channel's @username in the 'channel' box, or read the chat id from that n8n run. Nothing was changed.")
           for u in ups:
               for k in ("channel_post", "my_chat_member", "message"):
                   c = (u.get(k) or {}).get("chat")

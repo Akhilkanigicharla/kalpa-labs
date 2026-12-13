@@ -422,3 +422,22 @@ def test_memory_notes_for_part_vii_social_lines_31_to_35():
         assert fact in text, fact
     assert "Ramappa Temple UNESCO" in DOC["review"]["source"] and "Section 134A" in DOC["review"]["source"]
     assert "Part VII Social lines 31-35 done 13 Dec 2026" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_part_vii_social_lines_36_to_40():
+    social = KIT["papers"][0]["sections"][6]["topics"]
+    assert [n["topic"] for n in DOC["notes"][130:135]] == social[35:40]
+    for n in DOC["notes"][130:135]:
+        assert 120 <= len(n["en"]) <= 760 and 60 <= len(n["te"]) <= 760 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][130:135])
+    for fact in ("Wealth of Nations, 1776", "Lionel Robbins (1932)", "Ragnar Frisch (1933)", "Wealth = stock, income = flow",
+                 "land, labour, capital, organisation", "co-operative", "Dx = f(Px, Y, Pr, T)", "Giffen", "Veblen",
+                 "curve slopes down", "Sx = f(Px, C, T)", "curve slopes up", "backward-bending", "homogeneous product",
+                 "price taker", "oligopoly", "duopoly (2 sellers)", "Marginal productivity", "David Ricardo (1817)",
+                 "quasi-rent", "real wage", "Keynes (1936) liquidity preference", "risk and uncertainty"):
+        assert fact in text, fact
+    assert "Ragnar Frisch named micro/macro in 1933" in DOC["review"]["source"] and "1817" in DOC["review"]["source"]
+    assert "Part VII Social lines 36-40 done 13 Dec 2026" in DOC["review"]["open"]

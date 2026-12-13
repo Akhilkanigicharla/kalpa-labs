@@ -7,7 +7,7 @@ aakhiil51458@gmail.com** for brand accounts. Never paste a token or password in 
 | # | What | Where | Minutes | Unlocks |
 |---|---|---|---|---|
 | 1 | Telegram brand channel | Telegram app on the phone | 5 | Daily study-tip posts; first channel to go (channel @Kalplabs made 13 Dec) |
-| 1b | Second bot for approval cards | Telegram on the phone + laptop for the secret | 5 | Your Post / Skip taps reach the agents |
+| 1b | ~~Second bot for approval cards~~ | not needed | 0 | Old webhook removed 13 Dec (your yes), so @Kalplabsbot's taps work |
 | 2 | GitHub secret writer | Laptop, GitHub | 5 | Instagram and Threads keep working past 60 days |
 | 3 | Meta: Instagram + Facebook Page + Threads | Laptop | 60–90 | The 12:30 post on three channels |
 | 4 | Bluesky | Laptop | 10 | The Mon/Wed/Fri evening tip |
@@ -22,7 +22,9 @@ aakhiil51458@gmail.com** for brand accounts. Never paste a token or password in 
 3. The agents check that @Kalplabsbot is admin there and use it; nothing to tap.
 Not the Telugu Deals channel: that one has its own poster.
 
-## 1b. Second bot for approval cards (5 min)
+## 1b. Second bot for approval cards (not needed since 13 Dec 2026)
+On Akhil's yes the agents removed @Kalplabsbot's webhook to the dead n8n Cloud (`autopilot.py unhook`), so taps on its cards now reach them. Keep these steps only in case another service ever puts a webhook on @Kalplabsbot again.
+
 @Kalplabsbot already has a webhook on it (Telegram answered "409 Conflict" when GitHub asked for its messages on 13 Dec), so
 your taps on its cards would never reach the agents. It keeps posting to the channel; the cards come from a second bot.
 1. Telegram → **@BotFather** → `/newbot` → name **Kalpa Marketing** → username e.g. `KalpaMarketingBot` → copy the token.

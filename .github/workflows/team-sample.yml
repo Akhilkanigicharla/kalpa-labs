@@ -27,8 +27,7 @@ jobs:
           import datetime, json, sys
           sys.path.insert(0, "00-hq/agents")
           import feeder, team_watch
-          pick = {"legal": [("2026-12-17", "pages-terms"), ("2026-12-18", "claims-lifeboat")],
-                  "advisory": [("2026-12-17", "unit-economics"), ("2026-12-14", "pricing")]}
+          pick = {"advisory": [("2026-12-17", "unit-economics"), ("2026-12-14", "pricing")]}  # round 4: the two money analysts
           for team, days in pick.items():
               queue = []
               for d, key in days:
@@ -36,7 +35,7 @@ jobs:
                       r for r in json.load(open("00-hq/agents/recurring.json"))["recipes"] if r["world"] == team and r["key"] == key])
                   queue += [t for t in q if t["id"] in added]
               json.dump(queue, open(path, "w"), indent=1)
-              # round 3 (after the code-check and route fixes): the tasks not yet passed or not yet saved
+              # round 4: only the advisory analysts that had not passed
               for t in queue:
                   t["created"] = "2026-12-13T00:00:00Z"
               json.dump(queue, open(path, "w"), indent=1)
@@ -65,18 +64,17 @@ jobs:
           import json, os, shutil, sys
           team, out = sys.argv[1], sys.argv[2]
           rows = []
-          prev = os.path.join(out, f"{team}-run.json")
-          if os.path.exists(prev):
-              os.replace(prev, os.path.join(out, f"{team}-run-round1.json"))  # round 2 was not saved (pull failed)
+          if not os.path.exists(f"00-hq/tasks/{team}.json"):
+              sys.exit(0)
           for t in json.load(open(f"00-hq/tasks/{team}.json")):
               if t.get("output") and os.path.exists(t["output"]):
                   shutil.copy(t["output"], os.path.join(out, os.path.basename(t["output"])))
               rows.append({k: t.get(k) for k in ("id", "owner", "title", "status", "model", "vmodel", "scores", "vigil_notes", "last_error", "tries")})
-          json.dump(rows, open(os.path.join(out, f"{team}-run.json"), "w"), indent=1, ensure_ascii=False)
+          if rows:
+              json.dump(rows, open(os.path.join(out, f"{team}-run-round4.json"), "w"), indent=1, ensure_ascii=False)
           EOF
           done
-          cp 00-hq/knowledge/legal/REGISTER.md "$out/legal-REGISTER-round3.md"
-          cp 00-hq/knowledge/advisory/BOARD.md "$out/advisory-BOARD-round3.md"
+          cp 00-hq/knowledge/advisory/BOARD.md "$out/advisory-BOARD-round4.md"
           git config user.name "Akhilkanigicharla"
           git config user.email "84580207+Akhilkanigicharla@users.noreply.github.com"
           git add "$out"

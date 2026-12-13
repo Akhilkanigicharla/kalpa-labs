@@ -25,9 +25,11 @@ SOURCES = re.compile(r"^\s*(?:#+\s*)?\**\s*sources?\s*\**\s*:?(.*)$", re.I | re.
 URL = re.compile(r"https?://[^\s)\]>`\"']+")
 PATH = re.compile(r"`([0-9A-Za-z_.-]+(?:/[0-9A-Za-z_.\[\]-]+)+)(?:#L\d+-L\d+)?`")
 NUM = r"[₹$]?\s?(\d[\d,]*(?:\.\d+)?)"
-SUM = re.compile(NUM + r"\s*([×x*/÷+−-])\s*" + NUM + r"\s*=\s*" + NUM)
+EQ = r"\s*(?:=|≈|~=)\s*"
+SUM = re.compile(NUM + r"\s*([×x*/÷+−-])\s*" + NUM + EQ + NUM)
 DOLLAR = re.compile(r"\$\s?(\d[\d,]*(?:\.\d+)?)")
-PCT = re.compile(r"(\d[\d,]*(?:\.\d+)?)\s?%\s*(?:of|×|x|\*)\s*" + NUM + r"\s*=\s*" + NUM)  # "2.36% of ₹999 = ₹23.58"
+PCT = re.compile(r"(\d[\d,]*(?:\.\d+)?)\s?%\s*(?:of|×|x|\*)\s*" + NUM + EQ + NUM)  # "2.36% of ₹999 = ₹23.58"
+PCT2 = re.compile(NUM + r"\s*(?:×|x|\*)\s*(\d[\d,]*(?:\.\d+)?)\s?%" + EQ + NUM)  # "₹999 × 2.36% = ₹23.58"
 DOMAIN = re.compile(r"^[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|in|io|org|net|co|ai|app|dev|so|gg|me|us|uk)(?:/|$)", re.I)
 
 
@@ -88,20 +90,32 @@ def maths(draft):
         want = {"×": a * b, "x": a * b, "*": a * b, "/": a / b if b else 0, "÷": a / b if b else 0, "+": a + b, "-": a - b, "−": a - b}[op]
         if abs(want - c) > max(0.51, 0.01 * abs(want)):
             bad.append(f"maths: \"{m.group(0)[:50]}\" is wrong; {m.group(1)} {op} {m.group(3)} = {round(want, 2):g}")
-    for m in PCT.finditer(draft or ""):
+    for m in _pcts(draft):
         want, c = _num(m.group(1)) / 100 * _num(m.group(2)), _num(m.group(3))
         if abs(want - c) > max(0.51, 0.01 * abs(want)):
             bad.append(f"maths: \"{m.group(0)[:50]}\" is wrong; {m.group(1)}% of {m.group(2)} = {round(want, 2):g}")
     return bad
 
 
+class _Pct:  # "₹999 × 2.36% = c" read as "2.36% of ₹999 = c"
+    def __init__(self, m):
+        self.m = m
+
+    def group(self, i):
+        return self.m.group(0) if i == 0 else self.m.group({1: 2, 2: 1, 3: 3}[i])
+
+
+def _pcts(draft):
+    return list(PCT.finditer(draft or "")) + [_Pct(m) for m in PCT2.finditer(draft or "")]
+
+
 def derived(draft):
-    """Amounts the draft worked out itself in correct 'a op b = c' lines: not invented prices, so facts_check lets them through."""
-    if maths(draft):
-        return set()
+    """Results of the draft's own correct sums ('a op b = c' → c): worked out, not invented, so facts_check lets them through.
+    Only results: every input still has to be in COMPANY FACTS or the files given."""
     out = set()
-    for m in list(SUM.finditer(draft or "")) + list(PCT.finditer(draft or "")):
-        out |= {g.replace(",", "").split(".")[0] for g in m.groups() if g and re.match(r"\d", g)}
+    for m in list(SUM.finditer(draft or "")) + _pcts(draft):
+        if not maths(m.group(0)):
+            out.add((m.group(4) if isinstance(m, re.Match) and m.re is SUM else m.group(3)).replace(",", "").split(".")[0])
     return out
 
 

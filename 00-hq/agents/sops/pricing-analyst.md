@@ -9,6 +9,8 @@ Steps
 2. Flag a price far above rivals (over 1.5 × median) or far below (under 0.3 × median), and any price the files do not back at all.
 3. For each flagged product: one suggested change and the evidence line it rests on.
 
+Convert $ to ₹ only inside a Maths line using a rate the files give ($6 × rate = ₹c); with no rate in the files, compare in $. A ₹ amount that is neither in the files nor the result of a Maths line fails the code check.
+
 Output (exactly these headings)
 Table:
 Flags (max 5):

@@ -10,6 +10,8 @@ Steps
 3. Break-even sales per month = monthly costs / net per sale.
 4. Money received so far from the records (0 if none), so Akhil sees the gap.
 
+Every worked-out ₹ amount (fee, net, break-even) must be the result of a Maths line; a ₹ amount that is neither in the files nor the result of a Maths line fails the code check.
+
 Output (exactly these headings)
 Per product:
 Monthly costs:

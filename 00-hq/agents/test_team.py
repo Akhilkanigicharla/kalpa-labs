@@ -50,7 +50,10 @@ t("other kinds are untouched", T.check("copy", "anything", "") == [])
 t("a heading line like '**P0 (fix now)**' is not a finding", T.check("legal", "**P0 (fix now)**\n" + GOOD, PAGE) == [])
 t("'not stated' / 'absent' count as a missing-item finding", T.check("legal", GOOD.replace("MISSING: grievance officer name and contact", "grievance officer is not stated"), PAGE) == [])
 t("percent maths is checked", T.maths("2.36% of ₹999 = ₹23.58") == [] and T.maths("2.36% of 999 = 40") != [])
-t("worked-out amounts from correct maths are allowed, wrong maths gives none", {"23", "999"} <= T.derived("fee 2.36% of ₹999 = ₹23.58") and T.derived("2 × 2 = 5") == set())
+t("results of correct sums are allowed (not their inputs); a wrong sum gives nothing",
+  T.derived("fee 2.36% of ₹999 = ₹23.58; 999 - 23.58 = ₹975.42; ₹999 × 2.36% = ₹23.58") == {"23", "975"} and T.derived("2 × 2 = 5") == set())
+t("one wrong sum does not block the others", T.derived("2 × 2 = 5 and 10 × 3 = 30") == {"30"})
+t("≈ counts as equals, and 'b × a%' is checked", T.maths("$6 × 83 ≈ ₹498") == [] and T.maths("₹999 × 2.36% = ₹40") != [])
 t("a rival link in backticks counts as a link: fine when in the files, caught when invented",
   T.check("advice", BRIEF + ", `example.org/rivals`", CTX, ROOT, None) == [] and any("not in the files given" in i for i in T.check("advice", BRIEF + ", `rival.io/pricing`", CTX, ROOT, None)))
 

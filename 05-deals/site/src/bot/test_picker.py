@@ -154,6 +154,17 @@ class LinksAndTitles(unittest.TestCase):
         self.assertEqual(picker.clean_title("Boat Sailor Play Headphones for Kids at a Cool Price of Rs. 1599!"),
                          "Boat Sailor Play Headphones for Kids!")
         self.assertEqual(picker.clean_title("Rs. 499 only"), "")
+        self.assertEqual(picker.clean_title("Unlock Rs. 1000 Off on Premium Boat Audio Gear"),
+                         "Unlock Rs. 1000 Off on Premium Boat Audio Gear")  # a discount amount stays
+
+    def test_rupee_discount_in_telugu(self):
+        en = "Unlock Rs. 1000 Off on Premium Boat Audio Gear"
+        self.assertFalse(picker.has_price(en))
+        self.assertEqual(picker.title_ok("ప్రీమియం Boat ఆడియో గేర్‌పై రూ.1000 తగ్గింపు", en), "")
+        self.assertTrue(picker.title_ok("ప్రీమియం Boat ఆడియో గేర్‌పై 1000 తగ్గింపు", en))
+        self.assertTrue(picker.title_ok("Boat గేర్‌పై రూ.2000 తగ్గింపు", en))
+        self.assertEqual(picker.template_title(en, "బోట్"), "బోట్ ఆఫర్: రూ.1000 తగ్గింపు")
+        self.assertTrue(picker.has_price("Earbuds at Rs. 999 with Rs. 100 off"))
 
     def test_our_channel_and_store_only(self):
         ok = "https://linksredirect.com/?cid=342231&source=api&url=https%3A%2F%2Fwww.tatacliq.com%2Fpuma"

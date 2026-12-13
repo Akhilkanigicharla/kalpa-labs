@@ -267,7 +267,7 @@ def _offer_lines(d: dict, now: datetime) -> list[str]:
     why = picker.title_ok(te, en)
     if why:
         raise post.GateError(f"{did}: Telugu title refused ({why})")
-    if picker.RUPEE.search(en) or picker.URGENCY.search(en):
+    if picker.has_price(en) or picker.URGENCY.search(en):
         raise post.GateError(f"{did}: offer title has a price or urgency words")
     try:
         end = date.fromisoformat(str(d.get("valid_until", "")))
@@ -280,7 +280,7 @@ def _offer_lines(d: dict, now: datetime) -> list[str]:
         code = str(d["coupon"]).strip()
         if not re.fullmatch(r"[A-Za-z0-9_-]{3,30}", code):
             raise post.GateError(f"{did}: coupon code looks wrong")
-        out.append(f"కూపన్ కోడ్ / Coupon: {code}")
+        out.append(f"కూపన్ కోడ్ / Coupon: {code} (నిబంధనలు స్టోర్ పేజీలో / terms on the store's page)")
     out += [f"ఆఫర్ చివరి తేదీ / Ends: {end:%d %b %Y} (స్టోర్ ప్రకారం / as per the store)", OFFER_NOTE]
     return out
 

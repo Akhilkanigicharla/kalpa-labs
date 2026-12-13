@@ -44,7 +44,10 @@ NO_COST = re.compile(r"no[\s-]*cost|నో\s*కాస్ట్", re.IGNORECASE)
 TELUGU = re.compile(r"[ఀ-౿]")
 UPTO = re.compile(r"(?:up\s*to|upto|min(?:imum)?|flat)\s*(\d{1,2})\s*%", re.IGNORECASE)
 PRICE_TAIL = re.compile(r"(?:[\s,:\-–@]|\b(?:at|a|an|cool|great|price|prices|of|for|just|only|from|starting|starts|now|"
-                        r"under|below|@)\b)*(?:₹|\brs\.?|\binr)\s*[\d,]+(?:\s*/-)?(?:\s*only)?[!.]*", re.IGNORECASE)
+                        r"under|below|@)\b)*(?:₹|\brs\.?|\binr)\s*[\d,]+(?![\d,])(?!\s*(?:/-\s*)?(?:off|discount|cashback|extra)\b)"
+                        r"(?:\s*/-)?(?:\s*only)?[!.]*", re.IGNORECASE)
+# "Rs. 1000 Off" is a discount amount, not an item price: it needs no 'as of' time, so it may stay.
+DISCOUNT_AMT = re.compile(r"(?:₹|\brs\.?|\binr)\s*([\d,]+)\s*(?:/-\s*)?(?:off|discount|cashback|extra)\b", re.IGNORECASE)
 START_PRICE = re.compile(r"(?:₹|rs\.?|inr)\s*([\d,]{3,})", re.IGNORECASE)
 # Telugu writing: same best-first free list as the agents' "indic" route (00-hq/agents/runner.py ROUTES, A479,
 # checked 10 Dec 2026 against IndicLLMs and provider model lists).
@@ -55,7 +58,8 @@ WRITERS = [
     ("GROQ_API_KEY", "https://api.groq.com/openai/v1/chat/completions", "openai/gpt-oss-120b"),
 ]
 PROMPT = ("Translate this Indian shopping offer title into short, natural Telugu for a Telugu deals channel. "
-          "Keep brand names in English letters. Keep every number exactly as it is, with its % sign. "
+          "Keep brand names in English letters. Keep every number exactly as it is, with its % sign; write a rupee "
+          "discount like 'Rs. 1000 Off' as 'రూ.1000 తగ్గింపు'. "
           "Do not add anything that is not in the title: no prices, no urgency, no 'free', no emojis, no hashtags. "
           "Reply with the Telugu title only, one line, at most 80 characters.\n\nTitle: ")
 
@@ -75,6 +79,11 @@ def save_cache(cache: dict, path: Path = CACHE) -> None:
 
 # ---------- the Telugu title ----------
 
+def has_price(en: str) -> bool:
+    """A rupee item price (not a discount amount) in the store's words."""
+    return bool(RUPEE.search(DISCOUNT_AMT.sub(" ", en)))
+
+
 def title_ok(te: str, en: str) -> str:
     """Why a Telugu title must not be used, or ''."""
     te = te.strip()
@@ -86,18 +95,24 @@ def title_ok(te: str, en: str) -> str:
         return "link, hashtag or rupee sign"
     if FREE.search(te) or NO_COST.search(te) or URGENCY.search(te):
         return "free / no-cost / urgency words"
-    en_nums = set(re.findall(r"\d+", en))
-    for m in re.finditer(r"\d+", te):
-        if m.group() not in en_nums:
-            return f"number {m.group()} is not in the store's title"
-        if not te[m.end():m.end() + 2].lstrip().startswith("%"):
-            return "numbers only as a percent"
+    en_nums = set(re.findall(r"\d+", en.replace(",", "")))
+    amounts = {a.replace(",", "") for a in DISCOUNT_AMT.findall(en)}
+    for m in re.finditer(r"\d+", te.replace(",", "")):
+        n, t = m.group(), te.replace(",", "")
+        if n not in en_nums:
+            return f"number {n} is not in the store's title"
+        pct = t[m.end():m.end() + 2].lstrip().startswith("%")
+        rupees = n in amounts and "రూ" in t[max(0, m.start() - 4):m.end() + 8]
+        if not (pct or rupees):
+            return "numbers only as a percent or the store's rupee discount (రూ.)"
     return ""
 
 
 def template_title(en: str, name_te: str) -> str:
-    m = UPTO.search(en)
-    return f"{name_te} ఆఫర్: {m.group(1)}% వరకు తగ్గింపు" if m else f"{name_te} స్టోర్ ఆఫర్"
+    m, a = UPTO.search(en), DISCOUNT_AMT.search(en)
+    if m:
+        return f"{name_te} ఆఫర్: {m.group(1)}% వరకు తగ్గింపు"
+    return f"{name_te} ఆఫర్: రూ.{a.group(1).replace(',', '')} తగ్గింపు" if a else f"{name_te} స్టోర్ ఆఫర్"
 
 
 def _chat(url: str, key: str, model: str, text: str, env: dict, timeout: float = 30) -> str:
@@ -189,7 +204,7 @@ def skip_reason(o: dict, day: date, cfg: dict) -> str:
         return "no start or end date"
     if not start <= day < end:
         return "not running, or ends today"
-    if RUPEE.search(title) or len(title) < 12:
+    if has_price(title) or len(title) < 12 or re.search(r"\b(unlock|get|save|enjoy|flat|extra)\s+off\b", title, re.I):
         return "title is only a price, or still has one"
     if URGENCY.search(title) or FREE.search(title) or NO_COST.search(title):
         return "urgency, free or no-cost words"

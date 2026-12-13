@@ -105,6 +105,16 @@ class FillLinks(unittest.TestCase):
 
 
 
+class OneTimeCheck(unittest.TestCase):
+    def test_check_reports_without_the_key(self):
+        lines = []
+        self.assertEqual(af.check(PAGE, ENV, lines.append, fake_post(), GOOD), 0)
+        self.assertEqual(af.check(PAGE, ENV, lines.append, fake_post(), WRONG), 1)
+        self.assertEqual(af.check(PAGE, ENV, lines.append, fake_post(affiliated=False), GOOD), 1)
+        self.assertEqual(af.check(PAGE, {}, lines.append, fake_post(), GOOD), 1)
+        self.assertNotIn(KEY, "\n".join(lines))
+
+
 class ChannelDefault(unittest.TestCase):
     def test_links_are_made_for_the_telegram_channel_by_default(self):
         calls = []

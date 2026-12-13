@@ -175,3 +175,25 @@ def fill_links(deals: list, env: dict, out=print, post=_http_post, hop=_next_hop
         out(f"{d['id']}: affiliate link made and checked")
         keep.append(d)
     return keep
+
+
+def check(product_page: str, env: dict, out=print, post=_http_post, hop=_next_hop) -> int:
+    """One-time check (13 Dec 2026): make one link with the saved key and confirm it earns and opens the same
+    product. Posts nothing. Prints no key. Exit 0 = good, 1 = not good."""
+    try:
+        link = convert(product_page, env, post)
+    except LinkError as e:
+        out(f"CHECK FAILED: {e}")
+        return 1
+    ok = lands_on(link, product_page, hop)
+    out(f"Cuelinks says the link earns: yes\nLink: {link}\nOpens the same product: {'yes' if ok else 'NO'}")
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    import os
+    import sys
+    if len(sys.argv) == 3 and sys.argv[1] == "--check":
+        sys.exit(check(sys.argv[2], os.environ))
+    print("usage: python affiliate.py --check <product page URL>")
+    sys.exit(2)

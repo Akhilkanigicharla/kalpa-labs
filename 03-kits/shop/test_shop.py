@@ -87,6 +87,14 @@ def test_no_promises_and_no_script(site):
         assert "default-src 'none'" in h
 
 
+def test_support_email_on_every_page(site):
+    """A customer with a payment or file problem finds the support address on every shop page, the same one the pay page shows."""
+    core = (ROOT / "00-hq/site/netlify/functions/_kits/pay-core.mjs").read_text(encoding="utf-8")
+    assert f'SUPPORT = "{S.SUPPORT}"' in core
+    for p in site[1]:
+        assert f'<a href="mailto:{S.SUPPORT}">{S.SUPPORT}</a>' in html(site, p), p
+
+
 def test_hostile_text_is_escaped():
     assert S._h('<img src=x onerror=alert(1)>"') == "&lt;img src=x onerror=alert(1)&gt;&quot;"
 

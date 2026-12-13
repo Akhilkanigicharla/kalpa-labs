@@ -1,0 +1,455 @@
+[
+ {
+  "id": "ssc-cgl:mem80",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf (syllabus topic wording, Para 13.11)",
+   "standard textbook fact checked from knowledge (no live fetch: shared web-search budget exhausted)"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "ssc-cgl:mem81",
+  "verdict": "TELUGU_MISMATCH",
+  "problem": "Telugu renders 'tone' as 'ధ్వని', which a student reads as 'sound' (confusing in a note about sound-alike words); English says the right synonym keeps meaning and tone. Minor English nit: affect/effect is only 'usually' verb/noun; 'effect' is a verb in 'effect a change', a known SSC trap.",
+  "fix_en": "Learn sound-alike pairs with one sentence each: accept (take), except (leaving out); affect (usually a verb: to influence), effect (usually a noun: result; as a verb 'effect a change' means bring about); principal (head, main), principle (rule); stationary (not moving), stationery (paper and pens); complement (completes), compliment (praise). For synonyms, put the option into the sentence: the right one keeps both the meaning and the tone.",
+  "fix_te": "ఒకేలా వినిపించే జంటలను ఒక్కో వాక్యంతో నేర్చుకోండి: accept (తీసుకోవడం), except (మినహా); affect (సాధారణంగా క్రియ: ప్రభావితం చేయడం), effect (సాధారణంగా నామవాచకం: ఫలితం; 'effect a change' లో క్రియ: సాధించడం); principal (అధిపతి, ముఖ్యమైన), principle (సూత్రం); stationary (కదలని), stationery (కాగితం, పెన్నులు); complement (పూర్తి చేసేది), compliment (ప్రశంస). సమానార్థకాలకు ఆప్షన్‌ను వాక్యంలో పెట్టి చూడండి: సరైనది అర్థాన్నీ, భావ ధోరణి (tone)నీ మార్చకుండా ఉంచుతుంది.",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf (syllabus topic wording, Para 13.11)",
+   "standard textbook fact checked from knowledge (no live fetch: shared web-search budget exhausted)"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "ssc-cgl:mem82",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf (syllabus topic wording, Para 13.11)",
+   "standard textbook fact checked from knowledge (no live fetch: shared web-search budget exhausted)"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "ssc-cgl:mem83",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf (syllabus topic wording, Para 13.11)",
+   "standard textbook fact checked from knowledge (no live fetch: shared web-search budget exhausted)"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "ssc-cgl:mem84",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf (syllabus topic wording, Para 13.11)",
+   "standard textbook fact checked from knowledge (no live fetch: shared web-search budget exhausted)"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "ssc-cgl:mem85",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf (syllabus topic wording, Para 13.11)",
+   "standard textbook fact checked from knowledge (no live fetch: shared web-search budget exhausted)"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "ssc-cgl:mem86",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf (syllabus topic wording, Para 13.11)",
+   "standard textbook fact checked from knowledge (no live fetch: shared web-search budget exhausted)"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "ssc-cgl:mem87",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf (syllabus topic wording, Para 13.11)",
+   "standard textbook fact checked from knowledge (no live fetch: shared web-search budget exhausted)"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "ssc-cgl:mem88",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf (syllabus topic wording, Para 13.11)",
+   "standard textbook fact checked from knowledge (no live fetch: shared web-search budget exhausted)"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "ssc-cgl:mem89",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf (syllabus topic wording, Para 13.11)",
+   "standard textbook fact checked from knowledge (no live fetch: shared web-search budget exhausted)"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "ssc-cgl:mem90",
+  "verdict": "WRONG",
+  "problem": "'Said to becomes told' is true only for statements. For a question the reporting verb becomes 'asked' (He said to me, 'Are you ready?' -> He asked me if I was ready; 'He told me if...' is wrong), and for an order 'ordered/told/requested'. As written, the note leads students to 'told ... if', a standard SSC error option.",
+  "fix_en": "'Said to' becomes 'told' for a statement, 'asked' for a question, and 'ordered', 'told' or 'requested' for an order. For a statement add 'that'; for a question use 'if' or the question word; for an order use 'to'. When the reporting verb is in the past, the tense goes one step back: is → was, will → would, has → had. A universal truth keeps its tense (He said that the earth moves round the sun). Words shift: now → then, today → that day, tomorrow → the next day, here → there, this → that.",
+  "fix_te": "ప్రకటనకు 'Said to' → 'told'; ప్రశ్నకు 'asked'; ఆజ్ఞకు 'ordered', 'told' లేదా 'requested'. ప్రకటనకు 'that' చేర్చండి; ప్రశ్నకు 'if' లేదా ప్రశ్న పదం; ఆజ్ఞకు 'to'. Reporting verb భూతకాలంలో ఉంటే కాలం ఒక మెట్టు వెనక్కి వెళ్తుంది: is → was, will → would, has → had. సార్వత్రిక సత్యానికి కాలం మారదు (He said that the earth moves round the sun). పదాలు మారతాయి: now → then, today → that day, tomorrow → the next day, here → there, this → that.",
+  "sources": [
+   "Wren & Martin, High School English Grammar and Composition, chapter on Direct and Indirect Speech (standard reference; not fetched)",
+   "standard textbook fact checked from knowledge (no live fetch: shared web-search budget exhausted)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem91",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf (syllabus topic wording, Para 13.11)",
+   "standard textbook fact checked from knowledge (no live fetch: shared web-search budget exhausted)"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "ssc-cgl:mem92",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf (syllabus topic wording, Para 13.11)",
+   "standard textbook fact checked from knowledge (no live fetch: shared web-search budget exhausted)"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "ssc-cgl:mem93",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf (syllabus topic wording, Para 13.11)",
+   "standard textbook fact checked from knowledge (no live fetch: shared web-search budget exhausted)"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "ssc-cgl:mem94",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf (syllabus topic wording, Para 13.11)",
+   "standard textbook fact checked from knowledge (no live fetch: shared web-search budget exhausted)"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "ssc-cgl:mem95",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf (syllabus topic wording, Para 13.11)",
+   "standard textbook fact checked from knowledge (no live fetch: shared web-search budget exhausted)"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "ssc-cgl:mem96",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf (syllabus topic wording, Para 13.11)",
+   "standard textbook fact checked from knowledge (no live fetch: shared web-search budget exhausted)"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "ssc-cgl:mem97",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf (Para 13.11.4.1 names six areas: History, Culture, Geography, Economic Scene, General policy, scientific research)",
+   "standard textbook fact checked from knowledge (no live fetch: shared web-search budget exhausted); capitals Kathmandu, Thimphu, Dhaka, Male unchanged to my knowledge, not re-checked live"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "ssc-cgl:mem98",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf (syllabus topic wording, Para 13.11)",
+   "standard textbook fact checked from knowledge (no live fetch: shared web-search budget exhausted)"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "ssc-cgl:mem99",
+  "verdict": "TELUGU_MISMATCH",
+  "problem": "English lists 'external hard disk' as a back-up device; Telugu drops 'external' and says just 'హార్డ్ డిస్క్' (the computer's own hard disk is not a back-up device). All facts in the English (1024 steps, RAM/ROM, ports, shortcuts incl. Win+E File Explorer, F2 rename) are correct.",
+  "fix_en": "",
+  "fix_te": "1 byte = 8 bits; 1 KB = 1024 bytes; 1 MB = 1024 KB; 1 GB = 1024 MB; 1 TB = 1024 GB. కరెంట్ పోతే RAM డేటాను మరచిపోతుంది; ROM ఉంచుకుంటుంది. బ్యాకప్: పెన్ డ్రైవ్, ఎక్స్‌టర్నల్ హార్డ్ డిస్క్, క్లౌడ్. పోర్టులు: USB, HDMI, Ethernet. కీలు: Ctrl + C కాపీ, Ctrl + V పేస్ట్, Ctrl + X కట్, Ctrl + Z అన్‌డూ, Ctrl + S సేవ్, Ctrl + A అన్నీ ఎంచుకోవడం, F2 పేరు మార్చడం, Alt + Tab విండో మార్చడం, Windows + E ఫైల్ ఎక్స్‌ప్లోరర్.",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf (syllabus topic wording, Para 13.11)",
+   "standard textbook fact checked from knowledge (no live fetch: shared web-search budget exhausted)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem100",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf (syllabus topic wording, Para 13.11)",
+   "standard textbook fact checked from knowledge (no live fetch: shared web-search budget exhausted)"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "ssc-cgl:mem101",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf (Commission website stated as https://ssc.gov.in)",
+   "standard textbook fact checked from knowledge (no live fetch: shared web-search budget exhausted)"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "ssc-cgl:mem102",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf (syllabus topic wording, Para 13.11)",
+   "standard textbook fact checked from knowledge (no live fetch: shared web-search budget exhausted)"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "ssc-cgl:mem103",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf (syllabus topic wording, Para 13.11)",
+   "standard textbook fact checked from knowledge (no live fetch: shared web-search budget exhausted)"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "ssc-cgl:mem104",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf (Para 13.9.10.1-13.9.10.2: DEST, about 2000 key depressions, 15 minutes; 2000/15 = 133.3 checked in python3)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem105",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf (syllabus topic wording, Para 13.11)",
+   "standard textbook fact checked from knowledge (no live fetch: shared web-search budget exhausted)"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "ssc-cgl:mem106",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf (Para 13.11.6, Paper-II Statistics syllabus)",
+   "formulas tested numerically with python3 (/tmp/ft.py, /tmp/ft2.py)",
+   "standard textbook fact checked from knowledge (no live fetch: shared web-search budget exhausted)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem107",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf (Para 13.11.6, Paper-II Statistics syllabus)",
+   "formulas tested numerically with python3 (/tmp/ft.py, /tmp/ft2.py)",
+   "standard textbook fact checked from knowledge (no live fetch: shared web-search budget exhausted)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem108",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf (Para 13.11.6, Paper-II Statistics syllabus)",
+   "formulas tested numerically with python3 (/tmp/ft.py, /tmp/ft2.py)",
+   "standard textbook fact checked from knowledge (no live fetch: shared web-search budget exhausted)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem109",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf (Para 13.11.6, Paper-II Statistics syllabus)",
+   "formulas tested numerically with python3 (/tmp/ft.py, /tmp/ft2.py)",
+   "standard textbook fact checked from knowledge (no live fetch: shared web-search budget exhausted)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem110",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf (Para 13.11.6, Paper-II Statistics syllabus)",
+   "formulas tested numerically with python3 (/tmp/ft.py, /tmp/ft2.py)",
+   "standard textbook fact checked from knowledge (no live fetch: shared web-search budget exhausted)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem111",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf (Para 13.11.6, Paper-II Statistics syllabus)",
+   "formulas tested numerically with python3 (/tmp/ft.py, /tmp/ft2.py)",
+   "standard textbook fact checked from knowledge (no live fetch: shared web-search budget exhausted)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem112",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf (Para 13.11.6, Paper-II Statistics syllabus)",
+   "formulas tested numerically with python3 (/tmp/ft.py, /tmp/ft2.py)",
+   "standard textbook fact checked from knowledge (no live fetch: shared web-search budget exhausted)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem113",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf (Para 13.11.6, Paper-II Statistics syllabus)",
+   "formulas tested numerically with python3 (/tmp/ft.py, /tmp/ft2.py)",
+   "standard textbook fact checked from knowledge (no live fetch: shared web-search budget exhausted)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem114",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf (Para 13.11.6, Paper-II Statistics syllabus)",
+   "formulas tested numerically with python3 (/tmp/ft.py, /tmp/ft2.py)",
+   "standard textbook fact checked from knowledge (no live fetch: shared web-search budget exhausted)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem115",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf (syllabus topic wording, Para 13.11)",
+   "standard textbook fact checked from knowledge (no live fetch: shared web-search budget exhausted)"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "ssc-cgl:mem116",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf (Para 13.11.6, Paper-II Statistics syllabus)",
+   "formulas tested numerically with python3 (/tmp/ft.py, /tmp/ft2.py)",
+   "standard textbook fact checked from knowledge (no live fetch: shared web-search budget exhausted)"
+  ],
+  "confidence": "high"
+ }
+]

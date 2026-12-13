@@ -1,0 +1,1499 @@
+[
+ {
+  "id": "g2:pattern",
+  "verdict": "WRONG",
+  "problem": "'Certificate verification only' is not accurate. Notification 28/2022 says selection is on written marks, but appointment is also subject to medical fitness (Prohibition & Excise SI posts also have height/chest standards and a medical exam), character/antecedents verification and web options; candidates also need minimum qualifying marks (OC/EWS/Sportsmen 40%, BC 35%, SC/ST/PH 30%) to be considered. No interview is correct.",
+  "fix_en": "Written exam: 4 objective papers, each 150 questions, 150 marks, 2½ hours (600 marks). Papers II–IV have 3 sections of 50 marks each. No interview: selection is on written marks (minimum qualifying marks: OC/EWS 40%, BC 35%, SC/ST/PH 30%), followed by certificate verification and, for appointment, medical fitness (physical standards for Excise SI posts). Exam in English, Telugu and Urdu. Source: TGPSC Group-II scheme & syllabus and Notification 28/2022.",
+  "fix_te": "",
+  "sources": [
+   "https://websitenew.tgpsc.gov.in/preview/UFJFU1NOT1RFL0dyb3VwLUlJIFNjaGVtZSBhbmQgU3lsbGFidXMyMDIyMTIzMDE0Mzg0NC5wZGY=r95v17a0y2d8i13v",
+   "file:/home/claude/kalpa-labs/03-kits/research/official/tgpsc-group2-scheme-syllabus-2022.txt",
+   "https://studycafe.in/wp-content/uploads/2022/12/TSPSC-Recruitment-2022-8.pdf",
+   "https://www.siasat.com/tgpsc-releases-general-ranking-list-for-group-2-exam-3193201",
+   "https://newsmeter.in/education/tgpsc-group-2-recruitment-777-candidates-selected-in-1-1-ratio-for-783-posts-748831"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:target",
+  "verdict": "UNSUPPORTED",
+  "problem": "Target arithmetic is right (380/600 = 63.3%, 95x4 = 380; topper 447.088 verified). But the '335' lower end of the pre-result estimates is not supported: the kit's own cited estimates (pb169) are Sakshi 'up to 365' and CollegeDekho '355–400', which give 355–400 at most; neither the 335 figure nor those two attributions could be checked in this run.",
+  "fix_en": "Target: 380 of 600 (63%, about 95 per paper). This is our own working target, not a TGPSC number; TGPSC published no single cut-off. The 2024 topper scored 447.088.",
+  "fix_te": "",
+  "sources": [
+   "https://deccanchronicle.com/southern-states/telangana/telangana-group-ii-results-released-tgpsc-publishes-general-rankings-and-scores-1866230",
+   "https://telanganatoday.com/hyderabad-tgpsc-releases-group-ii-general-ranking-list-men-bag-top-10-ranks"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "g2:paper0",
+  "verdict": "WRONG",
+  "problem": "Marks shown as '?'. Official scheme: Paper I General Studies and General Abilities = 150 questions, 150 marks, 2½ hours; 11 syllabus topics (count correct). It has no sections.",
+  "fix_en": "Paper I: General Studies & General Abilities (150 marks, 11 topics)",
+  "fix_te": "",
+  "sources": [
+   "https://websitenew.tgpsc.gov.in/preview/UFJFU1NOT1RFL0dyb3VwLUlJIFNjaGVtZSBhbmQgU3lsbGFidXMyMDIyMTIzMDE0Mzg0NC5wZGY=r95v17a0y2d8i13v",
+   "file:/home/claude/kalpa-labs/03-kits/research/official/tgpsc-group2-scheme-syllabus-2022.txt"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:paper1",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://websitenew.tgpsc.gov.in/preview/UFJFU1NOT1RFL0dyb3VwLUlJIFNjaGVtZSBhbmQgU3lsbGFidXMyMDIyMTIzMDE0Mzg0NC5wZGY=r95v17a0y2d8i13v",
+   "file:/home/claude/kalpa-labs/03-kits/research/official/tgpsc-group2-scheme-syllabus-2022.txt"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:paper2",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://websitenew.tgpsc.gov.in/preview/UFJFU1NOT1RFL0dyb3VwLUlJIFNjaGVtZSBhbmQgU3lsbGFidXMyMDIyMTIzMDE0Mzg0NC5wZGY=r95v17a0y2d8i13v",
+   "file:/home/claude/kalpa-labs/03-kits/research/official/tgpsc-group2-scheme-syllabus-2022.txt"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:paper3",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://websitenew.tgpsc.gov.in/preview/UFJFU1NOT1RFL0dyb3VwLUlJIFNjaGVtZSBhbmQgU3lsbGFidXMyMDIyMTIzMDE0Mzg0NC5wZGY=r95v17a0y2d8i13v",
+   "file:/home/claude/kalpa-labs/03-kits/research/official/tgpsc-group2-scheme-syllabus-2022.txt"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:guide0.0",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://websitenew.tgpsc.gov.in/preview/UFJFU1NOT1RFL0dyb3VwLUlJIFNjaGVtZSBhbmQgU3lsbGFidXMyMDIyMTIzMDE0Mzg0NC5wZGY=r95v17a0y2d8i13v",
+   "file:/home/claude/kalpa-labs/03-kits/research/official/tgpsc-group2-scheme-syllabus-2022.txt",
+   "https://studycafe.in/wp-content/uploads/2022/12/TSPSC-Recruitment-2022-8.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:guide0.1",
+  "verdict": "WRONG",
+  "problem": "'Certificate verification only' is not accurate. Notification 28/2022 says selection is on written marks, but appointment is also subject to medical fitness (Prohibition & Excise SI posts also have height/chest standards and a medical exam), character/antecedents verification and web options; candidates also need minimum qualifying marks (OC/EWS/Sportsmen 40%, BC 35%, SC/ST/PH 30%) to be considered. No interview is correct.",
+  "fix_en": "No interview. Selection is on written marks (you need at least 40% if OC/EWS, 35% if BC, 30% if SC/ST/PH). Then certificate verification, and before appointment a medical fitness check (Excise SI posts also have physical standards).",
+  "fix_te": "ఇంటర్వ్యూ లేదు. రాత పరీక్ష మార్కులతోనే ఎంపిక (కనీస అర్హత మార్కులు: OC/EWS 40%, BC 35%, SC/ST/PH 30%). తర్వాత ధ్రువపత్రాల పరిశీలన, నియామకానికి ముందు వైద్య ధృవీకరణ (ఎక్సైజ్ SI పోస్టులకు శారీరక ప్రమాణాలు కూడా).",
+  "sources": [
+   "https://studycafe.in/wp-content/uploads/2022/12/TSPSC-Recruitment-2022-8.pdf",
+   "https://www.siasat.com/tgpsc-releases-general-ranking-list-for-group-2-exam-3193201",
+   "https://newsmeter.in/education/tgpsc-group-2-recruitment-777-candidates-selected-in-1-1-ratio-for-783-posts-748831",
+   "https://news.careers360.com/tspsc-group-2-result-2025-declared-782-candidates-selected-for-appointment-how-check-scorecards-tgpsc-gov-in/amp"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:guide0.2",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://websitenew.tgpsc.gov.in/preview/UFJFU1NOT1RFL0dyb3VwLUlJIFNjaGVtZSBhbmQgU3lsbGFidXMyMDIyMTIzMDE0Mzg0NC5wZGY=r95v17a0y2d8i13v",
+   "file:/home/claude/kalpa-labs/03-kits/research/official/tgpsc-group2-scheme-syllabus-2022.txt"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:guide0.3",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://websitenew.tgpsc.gov.in/preview/UFJFU1NOT1RFL0dyb3VwLUlJIFNjaGVtZSBhbmQgU3lsbGFidXMyMDIyMTIzMDE0Mzg0NC5wZGY=r95v17a0y2d8i13v",
+   "file:/home/claude/kalpa-labs/03-kits/research/official/tgpsc-group2-scheme-syllabus-2022.txt",
+   "https://studycafe.in/wp-content/uploads/2022/12/TSPSC-Recruitment-2022-8.pdf",
+   "https://cdn.testbook.com/1737188550479-Gr-II-Preliminary-Keys-Webnote20250117190743.pdf/1737188553.pdf"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "g2:guide0.4",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://websitenew.tgpsc.gov.in/preview/UFJFU1NOT1RFL0dyb3VwLUlJIFNjaGVtZSBhbmQgU3lsbGFidXMyMDIyMTIzMDE0Mzg0NC5wZGY=r95v17a0y2d8i13v",
+   "file:/home/claude/kalpa-labs/03-kits/research/official/tgpsc-group2-scheme-syllabus-2022.txt",
+   "https://studycafe.in/wp-content/uploads/2022/12/TSPSC-Recruitment-2022-8.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:guide1.0",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://deccanchronicle.com/southern-states/telangana/telangana-group-ii-results-released-tgpsc-publishes-general-rankings-and-scores-1866230",
+   "https://telanganatoday.com/hyderabad-tgpsc-releases-group-ii-general-ranking-list-men-bag-top-10-ranks",
+   "https://news.careers360.com/tspsc-group-2-mains-2025-results-declared-on-tspscgovin/amp",
+   "https://telanganatoday.com/telangana-psc-releases-group-ii-services-final-results",
+   "https://news.careers360.com/tspsc-group-2-result-2025-declared-782-candidates-selected-for-appointment-how-check-scorecards-tgpsc-gov-in/amp"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:guide1.1",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://deccanchronicle.com/southern-states/telangana/telangana-group-ii-results-released-tgpsc-publishes-general-rankings-and-scores-1866230",
+   "https://www.siasat.com/tgpsc-releases-general-ranking-list-for-group-2-exam-3193201",
+   "https://telanganatoday.com/hyderabad-tgpsc-releases-group-ii-general-ranking-list-men-bag-top-10-ranks"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:guide1.2",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://deccanchronicle.com/southern-states/telangana/telangana-group-ii-results-released-tgpsc-publishes-general-rankings-and-scores-1866230",
+   "https://telanganatoday.com/hyderabad-tgpsc-releases-group-ii-general-ranking-list-men-bag-top-10-ranks"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:guide2.0",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:guide2.1",
+  "verdict": "UNSUPPORTED",
+  "problem": "The '335' lower bound of pre-result cut-off estimates could not be verified and conflicts with the kit's own cited estimates (Sakshi up to 365; CollegeDekho 355–400 → 355–400). Estimates are not official either way.",
+  "fix_en": "This is our working target, not a TGPSC number. TGPSC did not publish one cut-off; it differs by post, zone and category. If you can reach 400, do it.",
+  "fix_te": "ఇది మా అంచనా లక్ష్యం, TGPSC సంఖ్య కాదు. TGPSC ఒకే కటాఫ్ ప్రకటించలేదు; పోస్టు, జోన్, కేటగిరీని బట్టి మారుతుంది. 400 చేరగలిగితే చేరండి.",
+  "sources": [
+   "https://deccanchronicle.com/southern-states/telangana/telangana-group-ii-results-released-tgpsc-publishes-general-rankings-and-scores-1866230",
+   "https://telanganatoday.com/hyderabad-tgpsc-releases-group-ii-general-ranking-list-men-bag-top-10-ranks"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "g2:guide3.0",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://testbook.com/tspsc-group-2",
+   "https://www.sreedharscce.com/blogs/tspsc-group-2-notification/",
+   "https://telugucareer.in/tgpsc-group-2-exam-date-2026/"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:guide3.1",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://english.rtvlive.com/tgpsc-announces-fast-track-recruitment-reforms-3-new-notifications-to-be-released/",
+   "https://telanganatoday.com/tgpsc-releases-examination-schedule-for-recruitment-tests",
+   "https://www.freejobalert.com/articles/tgpsc-various-post-exam-dates-2026-3087210"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:guide3.2",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "medium"
+ },
+ {
+  "id": "g2:guide3.3",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://www.sreedharscce.com/blogs/tspsc-group-2-notification/"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:guide4.0",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://websitenew.tgpsc.gov.in/preview/UFJFU1NOT1RFL0dyb3VwLUlJIFNjaGVtZSBhbmQgU3lsbGFidXMyMDIyMTIzMDE0Mzg0NC5wZGY=r95v17a0y2d8i13v"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:guide4.1",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://telanganatoday.com/telangana-high-court-strikes-down-tgpsc-group-2-final-selection-list"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "g2:guide4.2",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://cdn.testbook.com/1732186399711-GR2-HT-INSTRNS-WEBNOTE20241120234519.pdf/1732186400.pdf",
+   "https://news.careers360.com/tspsc-group-2-hall-ticket-2024-issued-at-tspsc-gov-in-heres-how-download/amp",
+   "https://telanganatoday.com/telangana-group-ii-exam-december-15-and-16-shoes-not-allowed-in-centres"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:guide5.0",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://news.careers360.com/tspsc-group-2-mains-2025-results-declared-on-tspscgovin/amp",
+   "https://deccanchronicle.com/southern-states/telangana/telangana-group-ii-results-released-tgpsc-publishes-general-rankings-and-scores-1866230",
+   "https://www.siasat.com/tgpsc-releases-general-ranking-list-for-group-2-exam-3193201",
+   "https://telanganatoday.com/hyderabad-tgpsc-releases-group-ii-general-ranking-list-men-bag-top-10-ranks",
+   "https://telanganatoday.com/tgpsc-releases-examination-schedule-for-recruitment-tests"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "g2:stage0",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://websitenew.tgpsc.gov.in/preview/UFJFU1NOT1RFL0dyb3VwLUlJIFNjaGVtZSBhbmQgU3lsbGFidXMyMDIyMTIzMDE0Mzg0NC5wZGY=r95v17a0y2d8i13v",
+   "file:/home/claude/kalpa-labs/03-kits/research/official/tgpsc-group2-scheme-syllabus-2022.txt"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:stage1",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://websitenew.tgpsc.gov.in/preview/UFJFU1NOT1RFL0dyb3VwLUlJIFNjaGVtZSBhbmQgU3lsbGFidXMyMDIyMTIzMDE0Mzg0NC5wZGY=r95v17a0y2d8i13v",
+   "file:/home/claude/kalpa-labs/03-kits/research/official/tgpsc-group2-scheme-syllabus-2022.txt"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:stage2",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://websitenew.tgpsc.gov.in/preview/UFJFU1NOT1RFL0dyb3VwLUlJIFNjaGVtZSBhbmQgU3lsbGFidXMyMDIyMTIzMDE0Mzg0NC5wZGY=r95v17a0y2d8i13v",
+   "file:/home/claude/kalpa-labs/03-kits/research/official/tgpsc-group2-scheme-syllabus-2022.txt"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:stage3",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://websitenew.tgpsc.gov.in/preview/UFJFU1NOT1RFL0dyb3VwLUlJIFNjaGVtZSBhbmQgU3lsbGFidXMyMDIyMTIzMDE0Mzg0NC5wZGY=r95v17a0y2d8i13v",
+   "file:/home/claude/kalpa-labs/03-kits/research/official/tgpsc-group2-scheme-syllabus-2022.txt"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:stage4",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://studycafe.in/wp-content/uploads/2022/12/TSPSC-Recruitment-2022-8.pdf",
+   "https://newsmeter.in/education/tgpsc-group-2-recruitment-777-candidates-selected-in-1-1-ratio-for-783-posts-748831"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "g2:date0",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://testbook.com/tspsc-group-2",
+   "https://www.sreedharscce.com/blogs/tspsc-group-2-notification/"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:date1",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://testbook.com/tspsc-group-2"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:date2",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://testbook.com/tspsc-group-2"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:date3",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://news.careers360.com/tspsc-group-2-hall-ticket-2024-issued-at-tspsc-gov-in-heres-how-download/amp",
+   "https://cdn.testbook.com/1732186399711-GR2-HT-INSTRNS-WEBNOTE20241120234519.pdf/1732186400.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:date4",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://cdn.testbook.com/1732186399711-GR2-HT-INSTRNS-WEBNOTE20241120234519.pdf/1732186400.pdf",
+   "https://telanganatoday.com/a-minute-late-several-group-ii-aspirants-denied-entry-to-exam-centres-in-telangana"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:date5",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://testbook.com/tspsc-group-2"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:date6",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://testbook.com/tspsc-group-2"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb3",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "medium"
+ },
+ {
+  "id": "g2:pb9",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "medium"
+ },
+ {
+  "id": "g2:pb10",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "file:/home/claude/kalpa-labs/03-kits/engine/exams/tgpsc-group2.yaml"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb11",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "medium"
+ },
+ {
+  "id": "g2:pb17",
+  "verdict": "UNSUPPORTED",
+  "problem": "'No new notification' and the warning about job sites re-posting the 2022 783-post data are verified (e.g. telugucareer.in shows the 783 posts as a 2026 notification). The 'TGPSC said in February 2026 that new notifications were coming' part (Telangana Today, Feb 2026) could not be verified in this run. A verified, more recent statement exists: on 1 Jun 2026 TGPSC chairman said the Commission plans about 3 notifications a month and all future exams will be computer-based; none of those has been Group 2 so far.",
+  "fix_en": "- **No new Group 2 notification yet.** The last one was No. 28/2022 (783 posts). In June 2026 TGPSC's chairman said the Commission plans about three notifications a month, but none so far is for Group 2. Some job websites show a \"Group 2 2026 notification\" with 783 posts. That's the old 2022 data with a new year on it. Trust only tgpsc.gov.in.",
+  "fix_te": "",
+  "sources": [
+   "https://testbook.com/tspsc-group-2",
+   "https://www.sreedharscce.com/blogs/tspsc-group-2-notification/",
+   "https://english.rtvlive.com/tgpsc-announces-fast-track-recruitment-reforms-3-new-notifications-to-be-released/",
+   "https://telugucareer.in/tgpsc-group-2-exam-date-2026/"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "g2:pb18",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://english.rtvlive.com/tgpsc-announces-fast-track-recruitment-reforms-3-new-notifications-to-be-released/",
+   "https://www.freejobalert.com/articles/tgpsc-various-post-exam-dates-2026-3087210",
+   "https://indianopinion.org/telangana-psc-schedules-three-recruitment-exams-from-december-28-to-30",
+   "https://websitenew.tgpsc.gov.in/preview/RElSRUNUUkVDUlVJVE1FTlROT1RJL05PVElGSUNBVElPTi1BU1NULURJUi1UT1dOLVBMQU5OSU5HICgxKTIwMjYwNzA2MTgwNDExLnBkZg==r95v17a0y2d8i13v",
+   "https://telanganatoday.com/tgpsc-releases-examination-schedule-for-recruitment-tests"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb19",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb20",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://www.sreedharscce.com/blogs/tspsc-group-2-notification/"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb21",
+  "verdict": "UNSUPPORTED",
+  "problem": "Could not verify in this run that a 'Socio-Economic Outlook 2026' was released in March 2026 (the planning.telangana.gov.in page reached does not list it). The general fact (the Planning Department releases the Outlook each year with the budget; Paper III Part II needs current state data) is sound. Search budget for this run ran out before this item could be looked up; not verifiable from sources reached.",
+  "fix_en": "- **Use the latest Telangana Socio-Economic Outlook.** It's the state government's yearly report on its economy, released with the state budget. Paper III asks current state numbers, so use the newest edition, not an old one.",
+  "fix_te": "",
+  "sources": [
+   "https://planning.telangana.gov.in/"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "g2:pb22",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://telanganatoday.com/only-written-test-marks-considered-for-tspsc-group-1-and-2-jobs-government",
+   "https://studycafe.in/wp-content/uploads/2022/12/TSPSC-Recruitment-2022-8.pdf"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "g2:pb23",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://telanganatoday.com/telangana-high-court-strikes-down-tgpsc-group-2-final-selection-list",
+   "https://telanganatoday.com/major-relief-as-telangana-hc-stays-cancellation-of-2015-16-group-ii-recruitment-process"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "g2:pb31",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://websitenew.tgpsc.gov.in/preview/UFJFU1NOT1RFL0dyb3VwLUlJIFNjaGVtZSBhbmQgU3lsbGFidXMyMDIyMTIzMDE0Mzg0NC5wZGY=r95v17a0y2d8i13v",
+   "https://cdn.testbook.com/1737188550479-Gr-II-Preliminary-Keys-Webnote20250117190743.pdf/1737188553.pdf"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "g2:pb32",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://websitenew.tgpsc.gov.in/preview/UFJFU1NOT1RFL0dyb3VwLUlJIFNjaGVtZSBhbmQgU3lsbGFidXMyMDIyMTIzMDE0Mzg0NC5wZGY=r95v17a0y2d8i13v",
+   "file:/home/claude/kalpa-labs/03-kits/research/official/tgpsc-group2-scheme-syllabus-2022.txt"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb33",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://websitenew.tgpsc.gov.in/preview/UFJFU1NOT1RFL0dyb3VwLUlJIFNjaGVtZSBhbmQgU3lsbGFidXMyMDIyMTIzMDE0Mzg0NC5wZGY=r95v17a0y2d8i13v",
+   "file:/home/claude/kalpa-labs/03-kits/research/official/tgpsc-group2-scheme-syllabus-2022.txt"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb34",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://websitenew.tgpsc.gov.in/preview/UFJFU1NOT1RFL0dyb3VwLUlJIFNjaGVtZSBhbmQgU3lsbGFidXMyMDIyMTIzMDE0Mzg0NC5wZGY=r95v17a0y2d8i13v",
+   "file:/home/claude/kalpa-labs/03-kits/research/official/tgpsc-group2-scheme-syllabus-2022.txt"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb35",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://websitenew.tgpsc.gov.in/preview/UFJFU1NOT1RFL0dyb3VwLUlJIFNjaGVtZSBhbmQgU3lsbGFidXMyMDIyMTIzMDE0Mzg0NC5wZGY=r95v17a0y2d8i13v",
+   "file:/home/claude/kalpa-labs/03-kits/research/official/tgpsc-group2-scheme-syllabus-2022.txt"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb36",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://websitenew.tgpsc.gov.in/preview/UFJFU1NOT1RFL0dyb3VwLUlJIFNjaGVtZSBhbmQgU3lsbGFidXMyMDIyMTIzMDE0Mzg0NC5wZGY=r95v17a0y2d8i13v",
+   "file:/home/claude/kalpa-labs/03-kits/research/official/tgpsc-group2-scheme-syllabus-2022.txt"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb37",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://websitenew.tgpsc.gov.in/preview/UFJFU1NOT1RFL0dyb3VwLUlJIFNjaGVtZSBhbmQgU3lsbGFidXMyMDIyMTIzMDE0Mzg0NC5wZGY=r95v17a0y2d8i13v",
+   "file:/home/claude/kalpa-labs/03-kits/research/official/tgpsc-group2-scheme-syllabus-2022.txt"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb38",
+  "verdict": "WRONG",
+  "problem": "'Certificate verification only' is not accurate. Notification 28/2022 says selection is on written marks, but appointment is also subject to medical fitness (Prohibition & Excise SI posts also have height/chest standards and a medical exam), character/antecedents verification and web options; candidates also need minimum qualifying marks (OC/EWS/Sportsmen 40%, BC 35%, SC/ST/PH 30%) to be considered. No interview is correct.",
+  "fix_en": "| After the exam | **No interview.** Your written marks decide (minimum 40% OC/EWS, 35% BC, 30% SC/ST/PH to qualify). Then certificate verification, and before appointment a medical fitness check (Excise SI posts also have physical standards). |",
+  "fix_te": "",
+  "sources": [
+   "https://studycafe.in/wp-content/uploads/2022/12/TSPSC-Recruitment-2022-8.pdf",
+   "https://www.siasat.com/tgpsc-releases-general-ranking-list-for-group-2-exam-3193201",
+   "https://newsmeter.in/education/tgpsc-group-2-recruitment-777-candidates-selected-in-1-1-ratio-for-783-posts-748831",
+   "https://news.careers360.com/tspsc-group-2-result-2025-declared-782-candidates-selected-for-appointment-how-check-scorecards-tgpsc-gov-in/amp"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb39",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://websitenew.tgpsc.gov.in/preview/UFJFU1NOT1RFL0dyb3VwLUlJIFNjaGVtZSBhbmQgU3lsbGFidXMyMDIyMTIzMDE0Mzg0NC5wZGY=r95v17a0y2d8i13v",
+   "https://studycafe.in/wp-content/uploads/2022/12/TSPSC-Recruitment-2022-8.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb40",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://websitenew.tgpsc.gov.in/preview/UFJFU1NOT1RFL0dyb3VwLUlJIFNjaGVtZSBhbmQgU3lsbGFidXMyMDIyMTIzMDE0Mzg0NC5wZGY=r95v17a0y2d8i13v",
+   "file:/home/claude/kalpa-labs/03-kits/research/official/tgpsc-group2-scheme-syllabus-2022.txt",
+   "https://studycafe.in/wp-content/uploads/2022/12/TSPSC-Recruitment-2022-8.pdf"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "g2:pb41",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://cdn.testbook.com/1732186399711-GR2-HT-INSTRNS-WEBNOTE20241120234519.pdf/1732186400.pdf",
+   "https://telanganatoday.com/a-minute-late-several-group-ii-aspirants-denied-entry-to-exam-centres-in-telangana",
+   "https://education.sakshi.com/en/tspsc/education-news/telangana-group-2-exams-last-minute-guidelines-168357",
+   "https://deccanchronicle.com/southern-states/telangana/telangana-group-ii-results-released-tgpsc-publishes-general-rankings-and-scores-1866230"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb42",
+  "verdict": "WRONG",
+  "problem": "Oversimplified in a way that can mislead an applicant: Notification 28/2022 requires a degree for most posts, but some posts need a specific degree (e.g. ASO Finance: Maths/Economics/Commerce degree; ASO Law: Law degree; District Probation Officer: Social Work/Psychology or relevant M.A.), and the Assistant Development Officer (Handloom) post also accepts a Textile/Handloom Technology diploma. Age limits in 2022 were 18–44 (21–30 for Excise SI).",
+  "fix_en": "| Who can apply | A graduate. Some posts need a specific degree (for example Law for ASO Law, Maths/Economics/Commerce for ASO Finance), so check your post's eligibility. Age limits and fees are in each notification (2022: 18–44 years; Excise SI 21–30). |",
+  "fix_te": "",
+  "sources": [
+   "https://studycafe.in/wp-content/uploads/2022/12/TSPSC-Recruitment-2022-8.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb43",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://studycafe.in/wp-content/uploads/2022/12/TSPSC-Recruitment-2022-8.pdf",
+   "https://testbook.com/tspsc-group-2/post-list"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb45",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://websitenew.tgpsc.gov.in/preview/UFJFU1NOT1RFL0dyb3VwLUlJIFNjaGVtZSBhbmQgU3lsbGFidXMyMDIyMTIzMDE0Mzg0NC5wZGY=r95v17a0y2d8i13v",
+   "https://studycafe.in/wp-content/uploads/2022/12/TSPSC-Recruitment-2022-8.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb53",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://deccanchronicle.com/southern-states/telangana/telangana-group-ii-results-released-tgpsc-publishes-general-rankings-and-scores-1866230",
+   "https://telanganatoday.com/hyderabad-tgpsc-releases-group-ii-general-ranking-list-men-bag-top-10-ranks",
+   "https://news.careers360.com/tspsc-group-2-mains-2025-results-declared-on-tspscgovin/amp",
+   "https://www.siasat.com/tgpsc-releases-general-ranking-list-for-group-2-exam-3193201"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb54",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://deccanchronicle.com/southern-states/telangana/telangana-group-ii-results-released-tgpsc-publishes-general-rankings-and-scores-1866230",
+   "https://www.siasat.com/tgpsc-releases-general-ranking-list-for-group-2-exam-3193201"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb55",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://deccanchronicle.com/southern-states/telangana/telangana-group-ii-results-released-tgpsc-publishes-general-rankings-and-scores-1866230",
+   "https://www.siasat.com/tgpsc-releases-general-ranking-list-for-group-2-exam-3193201",
+   "https://telanganatoday.com/hyderabad-tgpsc-releases-group-ii-general-ranking-list-men-bag-top-10-ranks"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb56",
+  "verdict": "WRONG",
+  "problem": "2,36,649 is the number in the General Ranking List (GRL, released 11 Mar 2025), not a 'final ranking list'. The final selection list (28 Sep 2025) had 782 names.",
+  "fix_en": "| People in the General Ranking List (GRL) | 2,36,649 |",
+  "fix_te": "",
+  "sources": [
+   "https://deccanchronicle.com/southern-states/telangana/telangana-group-ii-results-released-tgpsc-publishes-general-rankings-and-scores-1866230",
+   "https://news.careers360.com/tspsc-group-2-mains-2025-results-declared-on-tspscgovin/amp",
+   "https://www.siasat.com/tgpsc-releases-general-ranking-list-for-group-2-exam-3193201"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb57",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://telanganatoday.com/telangana-psc-releases-group-ii-services-final-results",
+   "https://news.careers360.com/tspsc-group-2-result-2025-declared-782-candidates-selected-for-appointment-how-check-scorecards-tgpsc-gov-in/amp"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb58",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://deccanchronicle.com/southern-states/telangana/telangana-group-ii-results-released-tgpsc-publishes-general-rankings-and-scores-1866230",
+   "https://telanganatoday.com/telangana-psc-releases-group-ii-services-final-results"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb60",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb61",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://deccanchronicle.com/southern-states/telangana/telangana-group-ii-results-released-tgpsc-publishes-general-rankings-and-scores-1866230",
+   "https://telanganatoday.com/telangana-over-2-55-lakh-candidates-skip-group-ii-examination"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb62",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://deccanchronicle.com/southern-states/telangana/telangana-group-ii-results-released-tgpsc-publishes-general-rankings-and-scores-1866230",
+   "https://www.siasat.com/tgpsc-releases-general-ranking-list-for-group-2-exam-3193201"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "g2:pb63",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "medium"
+ },
+ {
+  "id": "g2:pb69",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb71",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://deccanchronicle.com/southern-states/telangana/telangana-group-ii-results-released-tgpsc-publishes-general-rankings-and-scores-1866230",
+   "https://telanganatoday.com/hyderabad-tgpsc-releases-group-ii-general-ranking-list-men-bag-top-10-ranks"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb72",
+  "verdict": "UNSUPPORTED",
+  "problem": "The '335 to 400' range is not supported: the kit's own source line (pb169) gives Sakshi 'up to 365' and CollegeDekho '355–400', so 335 has no listed source; neither attribution could be checked in this run.",
+  "fix_en": "| Cut-off | TGPSC did not publish one number; it differs by post, zone and category |",
+  "fix_te": "",
+  "sources": [
+   "https://deccanchronicle.com/southern-states/telangana/telangana-group-ii-results-released-tgpsc-publishes-general-rankings-and-scores-1866230",
+   "https://telanganatoday.com/hyderabad-tgpsc-releases-group-ii-general-ranking-list-men-bag-top-10-ranks"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "g2:pb74",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://deccanchronicle.com/southern-states/telangana/telangana-group-ii-results-released-tgpsc-publishes-general-rankings-and-scores-1866230",
+   "https://telanganatoday.com/telangana-psc-releases-group-ii-services-final-results"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "g2:pb76",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb77",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://deccanchronicle.com/southern-states/telangana/telangana-group-ii-results-released-tgpsc-publishes-general-rankings-and-scores-1866230"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "g2:pb79",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "medium"
+ },
+ {
+  "id": "g2:pb85",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://websitenew.tgpsc.gov.in/preview/UFJFU1NOT1RFL0dyb3VwLUlJIFNjaGVtZSBhbmQgU3lsbGFidXMyMDIyMTIzMDE0Mzg0NC5wZGY=r95v17a0y2d8i13v",
+   "file:/home/claude/kalpa-labs/03-kits/research/official/tgpsc-group2-scheme-syllabus-2022.txt"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb86",
+  "verdict": "UNSUPPORTED",
+  "problem": "Could not verify that 2024 Paper I had 36–38 current-affairs questions or that candidates found it hardest/longest (the kit itself marks it 1 source). Search budget for this run ran out before this item could be looked up; not verifiable from sources reached.",
+  "fix_en": "- **Paper I** covers 11 broad areas, from current affairs to reasoning and basic English, in 150 minutes. **Practise Paper I against the clock from your second month.**",
+  "fix_te": "",
+  "sources": [
+   "https://websitenew.tgpsc.gov.in/preview/UFJFU1NOT1RFL0dyb3VwLUlJIFNjaGVtZSBhbmQgU3lsbGFidXMyMDIyMTIzMDE0Mzg0NC5wZGY=r95v17a0y2d8i13v"
+  ],
+  "confidence": "low"
+ },
+ {
+  "id": "g2:pb87",
+  "verdict": "UNSUPPORTED",
+  "problem": "Candidate reaction to 2024 Paper II could not be verified from any source reached. Search budget for this run ran out before this item could be looked up; not verifiable from sources reached.",
+  "fix_en": "- **Paper II:** Part I covers Indian and Telangana socio-cultural history (5 long syllabus points); give Telangana history extra time.",
+  "fix_te": "",
+  "sources": [
+   "https://websitenew.tgpsc.gov.in/preview/UFJFU1NOT1RFL0dyb3VwLUlJIFNjaGVtZSBhbmQgU3lsbGFidXMyMDIyMTIzMDE0Mzg0NC5wZGY=r95v17a0y2d8i13v"
+  ],
+  "confidence": "low"
+ },
+ {
+  "id": "g2:pb88",
+  "verdict": "UNSUPPORTED",
+  "problem": "Syllabus reference is right (Paper IV, Part II, point 3 = Rise of Regional Parties in 1980s). The claims that 2024 Paper IV tested the 1980s/TDP years in depth and that questions were criticised in the news could not be verified in this run. Search budget for this run ran out before this item could be looked up; not verifiable from sources reached.",
+  "fix_en": "- **Paper IV, Part II, point 3** covers the rise of regional parties in the 1980s and its effect on Telangana. It is in the official syllabus, so study that part fully.",
+  "fix_te": "",
+  "sources": [
+   "https://websitenew.tgpsc.gov.in/preview/UFJFU1NOT1RFL0dyb3VwLUlJIFNjaGVtZSBhbmQgU3lsbGFidXMyMDIyMTIzMDE0Mzg0NC5wZGY=r95v17a0y2d8i13v",
+   "file:/home/claude/kalpa-labs/03-kits/research/official/tgpsc-group2-scheme-syllabus-2022.txt"
+  ],
+  "confidence": "low"
+ },
+ {
+  "id": "g2:pb89",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://websitenew.tgpsc.gov.in/preview/UFJFU1NOT1RFL0dyb3VwLUlJIFNjaGVtZSBhbmQgU3lsbGFidXMyMDIyMTIzMDE0Mzg0NC5wZGY=r95v17a0y2d8i13v"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "g2:pb95",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb97",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "medium"
+ },
+ {
+  "id": "g2:pb98",
+  "verdict": "UNSUPPORTED",
+  "problem": "A 2026 edition of the Telangana Socio-Economic Outlook could not be confirmed in this run (see pb21).",
+  "fix_en": "| Telangana economy, schemes, numbers (Paper III, Part II) | **Telangana Socio-Economic Outlook, latest edition** (Planning Department) | Free |",
+  "fix_te": "",
+  "sources": [
+   "https://planning.telangana.gov.in/"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "g2:pb99",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "medium"
+ },
+ {
+  "id": "g2:pb100",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "medium"
+ },
+ {
+  "id": "g2:pb101",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://cdn.testbook.com/1737188550479-Gr-II-Preliminary-Keys-Webnote20250117190743.pdf/1737188553.pdf"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "g2:pb102",
+  "verdict": "UNSUPPORTED",
+  "problem": "Telugu Akademi books are widely used, but the ₹400–500 price rests on one listing and could not be checked.",
+  "fix_en": "| Telangana movement, Telangana history | Telugu Akademi books are what most people use (check the current price before buying) | Paid, optional |",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "low"
+ },
+ {
+  "id": "g2:pb104",
+  "verdict": "UNSUPPORTED",
+  "problem": "The Oct 2024 TGPSC statement to the High Court about 2016 Telugu Akademi books (Telangana Today, 4 Oct 2024) could not be verified in this run. Search budget for this run ran out before this item could be looked up; not verifiable from sources reached.",
+  "fix_en": "**Important:** Use Telugu Akademi books to learn. When two books disagree on a fact, trust government sources: the Constitution's text, government reports and the official TGPSC key.",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "low"
+ },
+ {
+  "id": "g2:pb110",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb113",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb114",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "file:/home/claude/kalpa-labs/03-kits/engine/exams/tgpsc-group2.yaml"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb115",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb116",
+  "verdict": "WRONG",
+  "problem": "The app's Group 2 topic list has 61 topics (11 + 20 + 15 + 15, matching the official syllabus points; engine/exams/tgpsc-group2.yaml and the kit JSON both total 61), not 106. At 2 a day that is 31 study days, about 5 weeks at 6 days a week, not 9 weeks.",
+  "fix_en": "- All 61 topics at 2 a day take about 31 study days (about 5 weeks at 6 days a week). Use the rest of Round 1 for the app's revisions and past-paper questions.",
+  "fix_te": "",
+  "sources": [
+   "file:/home/claude/kalpa-labs/03-kits/engine/exams/tgpsc-group2.yaml",
+   "file:/home/claude/kalpa-labs/03-kits/research/official/tgpsc-group2-scheme-syllabus-2022.txt"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb119",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb120",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://cdn.testbook.com/1732186399711-GR2-HT-INSTRNS-WEBNOTE20241120234519.pdf/1732186400.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb121",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb125",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://cdn.testbook.com/1732186399711-GR2-HT-INSTRNS-WEBNOTE20241120234519.pdf/1732186400.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb126",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb127",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb129",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "medium"
+ },
+ {
+  "id": "g2:pb132",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://doi.org/10.1111/j.1467-9280.2006.01693.x"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb133",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://doi.org/10.1037/0033-2909.132.3.354"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb134",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://doi.org/10.1007/s11251-007-9015-8"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb135",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://doi.org/10.1037/0003-066X.54.7.493"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb141",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://telanganatoday.com/telangana-high-court-strikes-down-tgpsc-group-2-final-selection-list"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "g2:pb142",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://websitenew.tgpsc.gov.in/preview/UFJFU1NOT1RFL0dyb3VwLUlJIFNjaGVtZSBhbmQgU3lsbGFidXMyMDIyMTIzMDE0Mzg0NC5wZGY=r95v17a0y2d8i13v"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "g2:pb143",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://websitenew.tgpsc.gov.in/preview/UFJFU1NOT1RFL0dyb3VwLUlJIFNjaGVtZSBhbmQgU3lsbGFidXMyMDIyMTIzMDE0Mzg0NC5wZGY=r95v17a0y2d8i13v"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb144",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://cdn.testbook.com/1732186399711-GR2-HT-INSTRNS-WEBNOTE20241120234519.pdf/1732186400.pdf",
+   "https://telanganatoday.com/telangana-group-ii-exam-december-15-and-16-shoes-not-allowed-in-centres",
+   "https://news.careers360.com/tspsc-group-2-hall-ticket-2024-issued-at-tspsc-gov-in-heres-how-download/amp",
+   "https://education.sakshi.com/en/tspsc/education-news/telangana-group-2-exams-last-minute-guidelines-168357"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb150",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "medium"
+ },
+ {
+  "id": "g2:pb153",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://english.rtvlive.com/tgpsc-announces-fast-track-recruitment-reforms-3-new-notifications-to-be-released/",
+   "https://www.freejobalert.com/articles/tgpsc-various-post-exam-dates-2026-3087210",
+   "https://telanganatoday.com/tgpsc-releases-examination-schedule-for-recruitment-tests"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb156",
+  "verdict": "UNSUPPORTED",
+  "problem": "Same as pb21/pb98: '2026' edition of the Socio-Economic Outlook unverified. Rest is fine.",
+  "fix_en": "- **చదవాల్సినవి:** తెలంగాణ SCERT 6–10 తరగతుల పాఠ్యపుస్తకాలు, తెలంగాణ సామాజిక ఆర్థిక ముఖచిత్రం (Socio-Economic Outlook) తాజా సంచిక, గత ప్రశ్నపత్రాలు, కీ. తెలుగు అకాడమీ పుస్తకాలు ఉపయోగపడతాయి, కానీ రెండు పుస్తకాల్లో తేడా వస్తే ప్రభుత్వ మూలాలనే నమ్మండి.",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "medium"
+ },
+ {
+  "id": "g2:pb164",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://websitenew.tgpsc.gov.in/preview/UFJFU1NOT1RFL0dyb3VwLUlJIFNjaGVtZSBhbmQgU3lsbGFidXMyMDIyMTIzMDE0Mzg0NC5wZGY=r95v17a0y2d8i13v"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "g2:pb165",
+  "verdict": "UNSUPPORTED",
+  "problem": "Core fact verified (official scheme and the 2022 notification text reached list no negative marks). The attributions to Adda247, CareerAdda and StudyIQ could not be checked in this run.",
+  "fix_en": "- **No minus marks:** the official 2022 scheme and Notification 28/2022 list none. Some coaching sites claim 0.25; the official scheme does not say so.",
+  "fix_te": "",
+  "sources": [
+   "https://websitenew.tgpsc.gov.in/preview/UFJFU1NOT1RFL0dyb3VwLUlJIFNjaGVtZSBhbmQgU3lsbGFidXMyMDIyMTIzMDE0Mzg0NC5wZGY=r95v17a0y2d8i13v",
+   "https://studycafe.in/wp-content/uploads/2022/12/TSPSC-Recruitment-2022-8.pdf"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "g2:pb166",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://news.careers360.com/tspsc-group-2-mains-2025-results-declared-on-tspscgovin/amp",
+   "https://deccanchronicle.com/southern-states/telangana/telangana-group-ii-results-released-tgpsc-publishes-general-rankings-and-scores-1866230",
+   "https://www.siasat.com/tgpsc-releases-general-ranking-list-for-group-2-exam-3193201"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb167",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://telanganatoday.com/telangana-psc-releases-group-ii-services-final-results",
+   "https://news.careers360.com/tspsc-group-2-result-2025-declared-782-candidates-selected-for-appointment-how-check-scorecards-tgpsc-gov-in/amp"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "g2:pb168",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://deccanchronicle.com/southern-states/telangana/telangana-group-ii-results-released-tgpsc-publishes-general-rankings-and-scores-1866230",
+   "https://telanganatoday.com/hyderabad-tgpsc-releases-group-ii-general-ranking-list-men-bag-top-10-ranks"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "g2:pb169",
+  "verdict": "UNSUPPORTED",
+  "problem": "Could not verify Sakshi 'up to 365' or CollegeDekho '355–400' in this run; and these two do not support the 335 lower bound used in pb72/target.",
+  "fix_en": "- **Cut-off:** TGPSC did not publish one cut-off; any figure on education websites is an estimate.",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "low"
+ },
+ {
+  "id": "g2:pb170",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://education.sakshi.com/en/tspsc/education-news/telangana-group-2-exams-last-minute-guidelines-168357",
+   "https://telanganatoday.com/a-minute-late-several-group-ii-aspirants-denied-entry-to-exam-centres-in-telangana"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb171",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://telanganatoday.com/telangana-group-ii-exam-december-15-and-16-shoes-not-allowed-in-centres",
+   "https://news.careers360.com/tspsc-group-2-hall-ticket-2024-issued-at-tspsc-gov-in-heres-how-download/amp"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb172",
+  "verdict": "UNSUPPORTED",
+  "problem": "Sreedhar's CCE (status as of Sep 2026) and Testbook (now updated 12 Dec 2026) verified. 'Telangana Today (Feb 2026)' could not be verified; a verified alternative is RTV, 1 Jun 2026.",
+  "fix_en": "- **No new notification:** Sreedhar's CCE (Sep 2026), Testbook (Dec 2026). TGPSC's plans for new notifications: RTV (1 Jun 2026).",
+  "fix_te": "",
+  "sources": [
+   "https://www.sreedharscce.com/blogs/tspsc-group-2-notification/",
+   "https://testbook.com/tspsc-group-2",
+   "https://english.rtvlive.com/tgpsc-announces-fast-track-recruitment-reforms-3-new-notifications-to-be-released/"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "g2:pb173",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://english.rtvlive.com/tgpsc-announces-fast-track-recruitment-reforms-3-new-notifications-to-be-released/",
+   "https://telanganatoday.com/tgpsc-releases-examination-schedule-for-recruitment-tests",
+   "https://www.freejobalert.com/articles/tgpsc-various-post-exam-dates-2026-3087210"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "g2:pb174",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://telanganatoday.com/telangana-high-court-strikes-down-tgpsc-group-2-final-selection-list",
+   "https://telanganatoday.com/major-relief-as-telangana-hc-stays-cancellation-of-2015-16-group-ii-recruitment-process"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "g2:pb175",
+  "verdict": "UNSUPPORTED",
+  "problem": "Search budget for this run ran out before this item could be looked up; not verifiable from sources reached.",
+  "fix_en": "(Drop this source line, or keep it only after the 2024 Paper IV criticism is confirmed in Telangana Today / The New Indian Express.)",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "low"
+ },
+ {
+  "id": "g2:pb176",
+  "verdict": "UNSUPPORTED",
+  "problem": "Search budget for this run ran out before this item could be looked up; not verifiable from sources reached.",
+  "fix_en": "(Drop this source line, or keep it only after the Telangana Today 4 Oct 2024 report is re-confirmed.)",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "low"
+ },
+ {
+  "id": "g2:pb177",
+  "verdict": "UNSUPPORTED",
+  "problem": "Search budget for this run ran out before this item could be looked up; not verifiable from sources reached.",
+  "fix_en": "- **Socio-Economic Outlook:** Telangana Planning Department (use the latest edition released with the state budget).",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "low"
+ },
+ {
+  "id": "g2:pb178",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "low"
+ },
+ {
+  "id": "g2:pb179",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://www.siasat.com/tgpsc-releases-general-ranking-list-for-group-2-exam-3193201"
+  ],
+  "confidence": "low"
+ },
+ {
+  "id": "g2:pb180",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "medium"
+ },
+ {
+  "id": "g2:pb181",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://doi.org/10.1111/j.1467-9280.2006.01693.x",
+   "https://doi.org/10.1037/0033-2909.132.3.354",
+   "https://doi.org/10.1007/s11251-007-9015-8",
+   "https://doi.org/10.1037/0003-066X.54.7.493"
+  ],
+  "confidence": "high"
+ }
+]

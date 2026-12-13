@@ -1,0 +1,380 @@
+[
+ {
+  "id": "ssc-cgl:mem0",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem1",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem2",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem3",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem4",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem5",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem6",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem7",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem8",
+  "verdict": "TELUGU_MISMATCH",
+  "problem": "English logic is correct. Telugu \"'అన్ని A లు B లు': A, B లోపల\" is ambiguous: with the comma it reads as 'A and B are inside', not 'A is inside B'. A student could draw the wrong diagram.",
+  "fix_en": "",
+  "fix_te": "ప్రతి వాక్యానికి వృత్తాలు గీయండి. 'అన్ని A లు B లు': A వృత్తం B వృత్తం లోపల ఉంటుంది. 'కొన్ని A లు B లు': వృత్తాలు కలుస్తాయి. 'ఏ A కూడా B కాదు': వృత్తాలు విడిగా ఉంటాయి. మీరు గీయగల ప్రతి బొమ్మలోనూ నిజమైతేనే ఆ నిర్ధారణ సరైనది.",
+  "sources": [],
+  "confidence": "medium"
+ },
+ {
+  "id": "ssc-cgl:mem9",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem10",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem11",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem12",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem13",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem14",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem15",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem16",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem17",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem18",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem19",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem20",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem21",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem22",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem23",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem24",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://indiacode.nic.in/handle/123456789/1876?locale=en"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem25",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem26",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://satheejee.iitk.ac.in/ncert-books/nb-class-10/nb-science-10/sci-10-chapter-2-acids-bases-and-salts"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem27",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://www.india-seminar.com/2003/526/526%20timeline.htm",
+   "https://www.pw.live/upsc/exams/timeline-of-indian-independence"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem28",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Indian_classical_dance",
+   "https://www.indiaculture.gov.in/dance"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "ssc-cgl:mem29",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://sathee.iitk.ac.in/ncert-books/class-09/social-science/contemporary-india-01/chapter-01-india-size-and-location"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem30",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://pib.gov.in/PressReleasePage.aspx?PRID=1494580",
+   "https://gstcouncil.gov.in/sites/default/files/2024-10/18h_gst_press_information_bureau.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem31",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://knowindia.india.gov.in/profile/fundamental-duties.php",
+   "https://www.mea.gov.in/Images/pdf1/Part4.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem32",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem33",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem34",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem35",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem36",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem37",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem38",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem39",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ }
+]

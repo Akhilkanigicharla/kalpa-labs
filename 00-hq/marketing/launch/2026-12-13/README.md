@@ -27,3 +27,11 @@ Scored with the brand-voice rubric (`python3 00-hq/marketing/pipeline.py --world
 Not in Sunday's set, on purpose: Reddit and Product Hunt (data in `../../gtm/` shows launch sites don't move these products;
 answering existing questions works better, and those drafts come weekly from Doot); anything about paid kits, WhatsApp,
 Social Team, deals or the workshop.
+
+## Re-check on 13 Dec 2026 (before posting)
+Checked against the live site and the 12 Dec prices; none of the drafts carries a price, so the new prices change nothing here.
+- **APPSC removed** from drafts 2, 5, 6 and 8: the live tracker has no APPSC exam. Telangana police constable is there, so it is named instead.
+- **Hindi added**: the live tracker offers Telugu, English and Hindi.
+- **Draft 3** no longer says the 20 exams were "checked against the official syllabus": the 12 Dec accuracy check (PR #57) found errors in the TGPSC Group 2/3, SSC CGL, GATE and UPSC study notes, and the fixes are not live yet. It now says "with official dates", which holds (TG TET 3–15 Jan 2027 confirmed on the official TG TET site plus two news sources, and shown on the live tracker).
+- **Hold drafts 4 and 8 until PR #57 is merged and deployed.** Draft 4 sends TGPSC channel members straight to the Group 2/3 guides that still have wrong Paper I marks and old OTR advice; draft 8 goes to coaching institutes, who will spot those errors. Drafts 1, 2, 3, 5, 6 and 9 lead with TG TET or BotBhai and can go today.
+- Kits card on the home page now opens the free tracker (live, checked on a phone-sized screen 13 Dec).

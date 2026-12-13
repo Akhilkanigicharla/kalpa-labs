@@ -11,7 +11,7 @@
    "link": "[EarnKaro profit link: Akhil makes it from product_page]",
    "category": "kitchen",
    "priority": 3,
-   "note_te": "4.2★, 17,461 రేటింగ్‌లు. 5 ఏళ్ల తయారీదారు వారంటీ (Flipkart పేజీ ప్రకారం).",
+   "note_te": "4.2★, 17,510 రేటింగ్‌లు. 5 ఏళ్ల తయారీదారు వారంటీ (Flipkart పేజీ ప్రకారం).",
    "seen": {
     "date": "2026-12-11",
     "price": 1145,
@@ -29,6 +29,11 @@
      "date": "2026-12-12",
      "price": 1145,
      "by": "thread, Flipkart data provider via Firecrawl, observed 10:44 IST, in stock"
+    },
+    {
+     "date": "2026-12-13",
+     "price": 1145,
+     "by": "launch thread, Flipkart data provider via Firecrawl, observed 04:18 IST 13 Dec, in stock, MRP 2030"
     }
    ],
    "history_source": "own-log",
@@ -43,7 +48,7 @@
    "link": "[EarnKaro profit link: Akhil makes it from product_page]",
    "category": "electronics",
    "priority": 2,
-   "note_te": "4.4★, 29,058 రేటింగ్‌లు. 1 ఏడాది వారంటీ.",
+   "note_te": "4.4★, 29,112 రేటింగ్‌లు. 1 ఏడాది వారంటీ.",
    "seen": {
     "date": "2026-12-11",
     "price": 1949,
@@ -61,6 +66,11 @@
      "date": "2026-12-12",
      "price": 1949,
      "by": "launch thread, Flipkart data provider via Firecrawl, observed 13:28 IST, in stock (confirms the routine reading)"
+    },
+    {
+     "date": "2026-12-13",
+     "price": 1949,
+     "by": "launch thread, Flipkart data provider via Firecrawl, observed 04:18 IST 13 Dec, in stock, MRP 4999"
     }
    ],
    "history_source": "own-log",
@@ -96,7 +106,7 @@
     }
    ],
    "history_source": "own-log",
-   "note_for_team": "Price rose ₹747 → ₹771 on 12 Dec: at today's price the verdict would say wait. Post only if the 13–14 Dec price is back at or below ₹747; otherwise drop it for Monday.",
+   "note_for_team": "Price rose ₹747 → ₹771 on 12 Dec: at today's price the verdict would say wait. Post only if the 13–14 Dec price is back at or below ₹747; otherwise drop it for Monday. 13 Dec: not found in a live Flipkart search for its name, so it stays dropped for Monday.",
    "pid": "EKTFTAQ2ECYM4ZF4"
   }
  ]

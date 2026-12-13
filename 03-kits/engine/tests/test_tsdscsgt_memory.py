@@ -292,3 +292,114 @@ def test_memory_notes_for_part_vi_science_lines_26_to_30():
                  "National Egg Coordination Committee"):
         assert fact in text, fact
     assert "Part VI Science lines 26-30 done 13 Dec 2026, so Part VI is complete" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_part_vii_social_lines_1_to_5():
+    social = KIT["papers"][0]["sections"][6]["topics"]
+    assert len(social) == 49 and [n["topic"] for n in DOC["notes"][95:100]] == social[0:5]
+    for n in DOC["notes"][95:100]:
+        assert 120 <= len(n["en"]) <= 490 and 60 <= len(n["te"]) <= 560 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][95:100])
+    for fact in ("Survey of India (1767)", "representative fraction", "legend", "Milky Way", "nebular",
+                 "west to east", "23½°", "82½°E", "Mirzapur", "5 hours 30 minutes", "180°", "4 minutes",
+                 "fold mountains", "Deccan", "weathering", "alluvial", "78%", "21%", "troposphere", "ozone",
+                 "6.5 °C", "trade winds", "westerlies", "orographic", "Loo", "lithosphere", "hydrosphere",
+                 "71%", "97%", "biosphere"):
+        assert fact in text, fact
+    assert "Part VII Social lines 1-5 done 13 Dec 2026" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_part_vii_social_lines_6_to_10():
+    social = KIT["papers"][0]["sections"][6]["topics"]
+    assert [n["topic"] for n in DOC["notes"][100:105]] == social[5:10]
+    for n in DOC["notes"][100:105]:
+        assert 120 <= len(n["en"]) <= 560 and 60 <= len(n["te"]) <= 640 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][100:105])
+    for fact in ("Tsunami", "Tornado", "epicentre", "Richter", "Bay of Bengal", "Mission Kakatiya (2015)",
+                 "water table", "fluoride", "recharge", "dry deciduous", "Forest Rights Act 2006", "Amrabad",
+                 "social forestry", "tendu", "Equatorial", "Sahara", "Savanna", "pampas", "Mediterranean",
+                 "Taiga", "Tundra", "7 continents", "Andes", "Antarctica", "Maitri"):
+        assert fact in text, fact
+    assert "K401" in DOC["review"]["source"] and "12%" in DOC["review"]["source"]
+    assert "Part VII Social lines 6-10 done 13 Dec 2026" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_part_vii_social_lines_11_to_15():
+    social = KIT["papers"][0]["sections"][6]["topics"]
+    assert [n["topic"] for n in DOC["notes"][105:110]] == social[10:15]
+    for n in DOC["notes"][105:110]:
+        assert 120 <= len(n["en"]) <= 560 and 60 <= len(n["te"]) <= 640 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][105:110])
+    for fact in ("Tropic of Cancer", "82.5 E", "1,12,077 sq km", "Godavari", "Singareni", "regur",
+                 "Mohenjo-daro", "Lothal", "Rig Veda", "Later Vedic", "24th tirthankara", "Bodh Gaya",
+                 "Sarnath", "Eightfold Path", "16 Mahajanapadas", "326 BC", "Arthashastra", "Kalinga",
+                 "Kotilingala", "78 AD", "320 AD", "Allahabad pillar", "Fa-Hien", "606-647 AD", "Hiuen Tsang"):
+        assert fact in text, fact
+    assert "ecostat.telangana.gov.in" in DOC["review"]["source"]
+    assert "Part VII Social lines 11-15 done 13 Dec 2026" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_part_vii_social_lines_16_to_20():
+    social = KIT["papers"][0]["sections"][6]["topics"]
+    assert [n["topic"] for n in DOC["notes"][110:115]] == social[15:20]
+    for n in DOC["notes"][110:115]:
+        assert 120 <= len(n["en"]) <= 560 and 60 <= len(n["te"]) <= 640 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][110:115])
+    for fact in ("Pulakeshin II", "Mahabalipuram", "Brihadeeswara", "Uttaramerur", "Kailasa temple", "Devagiri",
+                 "Orugallu", "712 AD", "17 raids", "Somnath", "Tarain", "Qutub Minar", "Razia Sultana",
+                 "Daulatabad", "Chishti", "Rudramadevi", "1336", "Talikota", "1347", "1518", "Charminar (1591)",
+                 "1724", "Panipat (1526)", "Sher Shah", "Raigad (1674)", "Khalsa (1699)"):
+        assert fact in text, fact
+    assert "Charminar 1591" in DOC["review"]["source"]
+    assert "Part VII Social lines 16-20 done 13 Dec 2026" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_part_vii_social_lines_21_to_25():
+    social = KIT["papers"][0]["sections"][6]["topics"]
+    assert [n["topic"] for n in DOC["notes"][115:120]] == social[20:25]
+    for n in DOC["notes"][115:120]:
+        assert 120 <= len(n["en"]) <= 560 and 60 <= len(n["te"]) <= 640 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][115:120])
+    for fact in ("Calicut in 1498", "Wandiwash (1760)", "Plassey (1757)", "1857", "Brahmo Samaj", "Aligarh",
+                 "Wood's Despatch (1854)", "Osmania University (1918)", "Annamayya", "Proclamation (1858)",
+                 "1919 (dyarchy)", "Act 1935", "Durand Line (1893)", "Permanent Settlement", "Thane (1853)",
+                 "Jamshedpur (1907)", "1885 at Bombay", "1905 partition of Bengal", "Quit India 1942",
+                 "3 June 1947", "Operation Polo (17 September 1948)", "Goa in 1961"):
+        assert fact in text, fact
+    assert "Operation Polo 17 September 1948" in DOC["review"]["source"]
+    assert "Part VII Social lines 21-25 done 13 Dec 2026" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_part_vii_social_lines_26_to_30():
+    social = KIT["papers"][0]["sections"][6]["topics"]
+    assert [n["topic"] for n in DOC["notes"][120:125]] == social[25:30]
+    for n in DOC["notes"][120:125]:
+        assert 120 <= len(n["en"]) <= 660 and 60 <= len(n["te"]) <= 700 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][120:125])
+    for fact in ("Renaissance", "95 theses (1517)", "Copernicus", "Westphalia (1648)", "Bismarck", "Sarajevo (28 June 1914)",
+                 "Versailles (1919)", "League of Nations (1920, Geneva)", "1 September 1939", "Hiroshima",
+                 "United Nations (24 October 1945)", "73rd Amendment (1992)", "at most 550", "Telangana Assembly (119)",
+                 "1 January 2019", "Lok Adalats", "26 January 1950", "42nd Amendment, 1976", "Articles 12-35",
+                 "Article 51A", "86th Amendment, 2002", "Nagaur", "Article 324", "61st Amendment (1988)",
+                 "12 October 2005", "30 days, 48 hours"):
+        assert fact in text, fact
+    assert "131st Amendment" in DOC["review"]["source"] and "1 January 2019" in DOC["review"]["source"]
+    assert "Part VII Social lines 26-30 done 13 Dec 2026" in DOC["review"]["open"]

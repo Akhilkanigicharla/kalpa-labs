@@ -1,0 +1,413 @@
+[
+ {
+  "id": "tgpsc-group-2:mem0",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Study-method advice; no checkable fact. Telugu matches."
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem1",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Study-method advice; no checkable fact. Telugu matches."
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem2",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Study-method advice; no checkable fact. Telugu matches."
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem3",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Advice only (groupings named correctly; SAARC HQ Kathmandu, ASEAN Jakarta; G20/BRICS/Quad have rotating hosts, hence 'headquarters or host'). Telugu matches."
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem4",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "NCERT Class 10 Science ch.2 Acids, Bases and Salts (baking soda NaHCO3, washing soda Na2CO3.10H2O); NCERT Class 9 Science ch.1 (pressure raises boiling point)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem5",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "NCERT Class 6 Science ch.2 Components of Food (vitamin deficiency table); NCERT Class 10/11 Biology (vitamin K and clotting)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem6",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2023/aug/doc2023825244301.pdf",
+   "https://newindiasamachar.pib.gov.in/WriteReadData/flipbook/2023/Sep/2nd/English/files/basic-html/page20.html",
+   "https://wikipedia.com/wiki/List_of_ISRO_missions"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem7",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Standard reference: UN Conference on the Human Environment Stockholm 1972; UNCED Rio 1992; Paris Agreement adopted COP21 Dec 2015; Montreal Protocol 1987; Kyoto Protocol 1997 (NCERT Class 11 Geography / Class 12 Political Science ch. Environment and Natural Resources)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem8",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://www.indiacode.nic.in/bitstream/123456789/2045/1/A200553.pdf",
+   "https://prsindia.org/files/bills_acts/bills_parliament/2024/Bill_Summary-Disaster_Management_Amendment_Bill_2024.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem9",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Standard geography reference (7 continents, 5 oceans, Equator, Tropics of Cancer and Capricorn). Telugu adds the names of the two Tropics (కర్కటరేఖ, మకరరేఖ) correctly; not a mismatch."
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem10",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "NCERT Class 9 Contemporary India ch.3 Drainage (Himalayan rivers: Indus, Ganga, Brahmaputra; east-flowing Mahanadi, Godavari, Krishna, Kaveri; west-flowing Narmada, Tapi)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem11",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Study-method advice; no checkable fact. Telugu matches."
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem12",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_districts_of_Telangana",
+   "https://www.thestatesman.com/india/telangana-congress-govt-to-review-kcrs-district-reorganisation-exercise-1503539458.html",
+   "https://m.thewire.in/article/government/nine-years-after-brss-changes-congress-govt-to-reorganise-telanganas-districts"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "tgpsc-group-2:mem13",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Sangeet Natak Akademi list of 8 classical dances (standard reference; NCERT Class 11 Fine Arts / An Introduction to Indian Art)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem14",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://www.thehansindia.com/posts/index/Telangana/2014-06-17/Bonalu-Bathukamma-declared-State-festivals/98705",
+   "https://telanganatoday.com/heres-the-list-of-gi-tagged-products-from-telangana"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem15",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Telangana SCERT / Telugu Akademi Telangana History: Pampa court poet of Vemulawada Chalukya Arikesari II; Palkuriki Somanatha (Basava Puranam); Bammera Pothana (Andhra Maha Bhagavatam); C. Narayana Reddy Jnanpith 1988"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem16",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Advice only; Telangana Planning Department publishes the annual Telangana Socio Economic Outlook. Telugu matches."
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem17",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Standard reference: Scheduled Castes and Scheduled Tribes (Prevention of Atrocities) Act 1989; Rights of Persons with Disabilities Act 2016; Transgender Persons (Protection of Rights) Act 2019 (indiacode.nic.in)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem18",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Study-method advice; no checkable fact. Telugu matches."
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem19",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Arithmetic check: 1/3=33.33%, 1/6=16.67%, 1/8=12.5% (rounded values given are correct)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem20",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Study-method advice; no checkable fact. Telugu matches."
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem21",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "NCERT Class 12 Themes in Indian History Part I ch.1 Bricks, Beads and Bones (Harappa, Mohenjo-daro in Pakistan; Lothal, Dholavira Gujarat; Kalibangan Rajasthan; Rakhigarhi Haryana; Great Bath at Mohenjo-daro)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem22",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "NCERT Class 6 Our Pasts I chs. 4 and 7; NCERT Class 12 Themes I ch.4 (24th Tirthankara Mahavira; Lumbini, Bodh Gaya, Sarnath, Kushinagar)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem23",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "NCERT Class 6 Our Pasts I ch.8; NCERT Class 12 Themes I ch.2; Fa-Hien visited c.399-412 CE in the reign of Chandragupta II (standard reference)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem24",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "NCERT Class 6/7 history; NCERT Class 11 An Introduction to Indian Art (Shore Temple Mahabalipuram; Badami, Aihole, Pattadakal; Brihadeeswara Thanjavur by Rajaraja I); Harsha's capital Kanauj, Hiuen Tsang, Banabhatta's Harshacharita"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem25",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "NCERT Class 7 Our Pasts II ch.3 The Delhi Sultans and ch.8 Devotional Paths to the Divine (1206-1526; Nizamuddin Auliya Delhi; Moinuddin Chishti Ajmer)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem26",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "NCERT Class 7 Our Pasts II ch.4 The Mughal Empire (Babur won at Panipat 1526; Fatehpur Sikri by Akbar; Taj Mahal and Red Fort, Delhi by Shah Jahan)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem27",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "NCERT Class 7 Our Pasts II; Telangana SCERT history (Vijayanagara 1336 by Harihara and Bukka; Bahmani 1347; Talikota 1565; Amuktamalyada by Krishnadevaraya; Shivaji coronation at Raigad June 1674)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem28",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "NCERT Class 8 Our Pasts III chs.1-2; standard reference (Vasco da Gama at Calicut May 1498; Permanent Settlement 1793; Subsidiary Alliance (Wellesley 1798); sati abolished 1829; first railway Bombay-Thane 16 April 1853)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem29",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://www.forwardpress.in/2014/09/saluting-satyashodak-samajs-pioneering-work/",
+   "https://main.sci.gov.in/AMB/mahadsatyagraha.php",
+   "https://en.wikipedia.org/wiki/Sadhujana_Paripalana_Sangham",
+   "NCERT Class 8 Our Pasts III ch. Women, Caste and Reform (Arya Samaj 1875; SNDP; Self-Respect Movement)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem30",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "NCERT Class 8 Our Pasts III ch. The Making of the National Movement 1870s-1947"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem31",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kotilingala",
+   "Telangana SCERT / Telugu Akademi Telangana History (Satavahanas, Ikshvakus at Vijayapuri-Nagarjunakonda, Vishnukundins, Mudigonda and Vemulawada Chalukyas; Hala's Gathasaptasati)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem32",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://whc.unesco.org/en/list/1570",
+   "https://pib.gov.in/PressReleasePage.aspx?PRID=1738864",
+   "https://telanganatourism.gov.in/blog/20-08-charminar.html",
+   "Standard reference: Warangal fell to Ulugh Khan (Muhammad bin Tughlaq) in 1323; Ganapatideva shifted capital from Hanamkonda to Orugallu/Warangal"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem33",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Telangana SCERT / Telugu Akademi Telangana culture (Peerla panduga, Urs, Bathukamma, Bonalu, Medaram, Nagoba jatara at Keslapur, Edupayala jatara)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem34",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Mir_Turab_Ali_Khan,_Salar_Jung_I",
+   "https://www.osmania.ac.in/aboutus-originandhistory.php",
+   "Standard reference: Asaf Jahi dynasty 1724-1948, seven Nizams, Asaf Jah I Nizam-ul-Mulk to Mir Osman Ali Khan"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem35",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Telangana SCERT / Telugu Akademi Telangana History (feudal order under the Nizam: jagirdars, deshmukhs/doras; vetti forced labour; bhagela bonded farm servant)"
+  ],
+  "confidence": "high"
+ }
+]

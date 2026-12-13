@@ -1,0 +1,263 @@
+[
+ {
+  "id": "ssc:pattern",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text research/official/ssc-cgl-official-2026.txt (CGL 2026 Notice, 21.05.2026): Paras 13.1, 13.8, 13.8.2, 13.9 table, 13.9.3, 13.9.8, 13.9.9a, 13.9.10.3, 16.11-16.14; marks re-computed with python3 (25x4=100 q, 200 marks; 60x3=180; 70x3=210; 20x3=60)",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:paper0",
+  "verdict": "OK",
+  "problem": "Topic lists checked against Para 13.10.1-13.10.4; names and 50 marks each match.",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text research/official/ssc-cgl-official-2026.txt (CGL 2026 Notice, 21.05.2026): Para 13.8 table, 13.10",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:paper1",
+  "verdict": "OK",
+  "problem": "Names and marks match (30x3=90, 30x3=90, 45x3=135, 25x3=75, 20x3=60). Display nit only: 'None marks' for the DEST reads oddly; better 'qualifying, no marks' (the Notice shows '-').",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text research/official/ssc-cgl-official-2026.txt (CGL 2026 Notice, 21.05.2026): Para 13.9 table, 13.9.4, 13.11.1-13.11.5, 13.9.10.2; computation",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:paper2",
+  "verdict": "OK",
+  "problem": "12 topics match 13.11.6.1-13.11.6.12; 100x2=200 marks.",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text research/official/ssc-cgl-official-2026.txt (CGL 2026 Notice, 21.05.2026): Para 13.9 table, 13.9.3, 13.11.6",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:guide0.0",
+  "verdict": "OK",
+  "problem": "Telugu matches.",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text research/official/ssc-cgl-official-2026.txt (CGL 2026 Notice, 21.05.2026): Paras 13.1, 16.3, 16.10",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:guide0.1",
+  "verdict": "OK",
+  "problem": "Telugu matches. (Scribe-eligible candidates get 20 min per section; not stated, not wrong.)",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text research/official/ssc-cgl-official-2026.txt (CGL 2026 Notice, 21.05.2026): Para 13.8 table, 13.8.2; computation 25x4=100, 50x4=200",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:guide0.2",
+  "verdict": "OK",
+  "problem": "Telugu matches.",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text research/official/ssc-cgl-official-2026.txt (CGL 2026 Notice, 21.05.2026): Para 13.8.1",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:guide0.3",
+  "verdict": "OK",
+  "problem": "Telugu matches.",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text research/official/ssc-cgl-official-2026.txt (CGL 2026 Notice, 21.05.2026): Paras 13.9 table, 13.9.2, 13.9.8; computation",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:guide0.4",
+  "verdict": "OK",
+  "problem": "Telugu matches. (For some posts SSC sets higher CKT/DEST standards; the claim's 'only need a pass' is still right.)",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text research/official/ssc-cgl-official-2026.txt (CGL 2026 Notice, 21.05.2026): Paras 13.9 table, 13.9.9, 13.9.10.3, 16.6, 16.11-16.14",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:guide0.5",
+  "verdict": "OK",
+  "problem": "Matches Para 16.1. Note: the same minimums also apply to Section-III (Computer Knowledge Test) of Paper-I, which the sentence does not mention; not wrong. Telugu matches.",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text research/official/ssc-cgl-official-2026.txt (CGL 2026 Notice, 21.05.2026): Para 16.1; also https://formsarthi.com/blog/ssc-cgl-2026-tier-1-result-final-answer-key-awaited (opened, quotes para 16.1)",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:guide0.6",
+  "verdict": "OK",
+  "problem": "Para 13.2: normalised scores 'will be used to determine final merit and cut-off marks'. Telugu matches.",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text research/official/ssc-cgl-official-2026.txt (CGL 2026 Notice, 21.05.2026): Para 13.2",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:guide0.7",
+  "verdict": "OK",
+  "problem": "Official post name is Statistical Investigator Grade-II; 'Statistical Investigator posts' is acceptable. Telugu matches.",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text research/official/ssc-cgl-official-2026.txt (CGL 2026 Notice, 21.05.2026): Paras 13.9.3, 16.4",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:guide1.0",
+  "verdict": "OK",
+  "problem": "Telugu matches.",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/writeup_04112026.pdf (opened: 'conducted ... from 30.09.2026 to 28.10.2026'); saved EXTRACT 6",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:guide1.1",
+  "verdict": "OK",
+  "problem": "Dated statement holds; still no Tier-II date announced as of 10 Dec 2026 per formsarthi (updated 10.12.2026). Could not read the ssc.gov.in notice board itself (page is script-rendered). Telugu matches.",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text research/official/ssc-cgl-official-2026.txt (CGL 2026 Notice, 21.05.2026) (header: not found 05.12.2026); https://formsarthi.com/blog/ssc-cgl-2026-tier-1-result-final-answer-key-awaited; https://career.aglasem.com/ssc/ssc-cgl/result",
+  "confidence": "medium"
+ },
+ {
+  "id": "ssc:guide1.2",
+  "verdict": "OK",
+  "problem": "Telugu matches.",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text research/official/ssc-cgl-official-2026.txt (CGL 2026 Notice, 21.05.2026)",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:guide2.0",
+  "verdict": "OK",
+  "problem": "15 min x 60 / 25 = 36 s (python3). Telugu matches.",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text research/official/ssc-cgl-official-2026.txt (CGL 2026 Notice, 21.05.2026): Para 13.8 table; computation",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:guide2.1",
+  "verdict": "OK",
+  "problem": "Exam is computer based. Telugu matches.",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text research/official/ssc-cgl-official-2026.txt (CGL 2026 Notice, 21.05.2026): Para 13.1",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:guide2.2",
+  "verdict": "OK",
+  "problem": "Generic advice, no checkable fact. Telugu matches.",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "general",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:guide3.0",
+  "verdict": "OK",
+  "problem": "Para 13 = scheme, Para 16 = mode of selection; 12.09.2026 notice gave the schedule (30 Sep-30 Oct); 04.11.2026 notice gives held dates 30.09-28.10.2026. Telugu matches.",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text research/official/ssc-cgl-official-2026.txt (CGL 2026 Notice, 21.05.2026): EXTRACTS 2, 3, 5, 6; writeup_04112026.pdf opened",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:stage0",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text research/official/ssc-cgl-official-2026.txt (CGL 2026 Notice, 21.05.2026): Para 13.8, 13.8.2, 16.3; computation",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:stage1",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text research/official/ssc-cgl-official-2026.txt (CGL 2026 Notice, 21.05.2026): Para 13.9 table, 13.9.5.1-13.9.5.4, 13.9.8, 13.9.9a",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:stage2",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text research/official/ssc-cgl-official-2026.txt (CGL 2026 Notice, 21.05.2026): Paras 13.9.5.6, 13.9.10.1-13.9.10.3",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:stage3",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text research/official/ssc-cgl-official-2026.txt (CGL 2026 Notice, 21.05.2026): Para 13.9 table, 13.9.3, 13.9.8",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:stage4",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text research/official/ssc-cgl-official-2026.txt (CGL 2026 Notice, 21.05.2026): Para 13.9 table, 13.9.3, 13.9.8",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:stage5",
+  "verdict": "OK",
+  "problem": "Option form: Para 16.7. DV by user departments: Para 15.1 'Document Verification (DV) will be conducted by the User Departments/Organizations after declaration of the final result.'",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text research/official/ssc-cgl-official-2026.txt (CGL 2026 Notice, 21.05.2026): Para 16.7; https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf (opened, Para 15.1)",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:date0",
+  "verdict": "OK",
+  "problem": "Dates match the 04.11.2026 notice; result still undeclared as of 10 Dec 2026 per formsarthi.",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/writeup_04112026.pdf (opened); https://formsarthi.com/blog/ssc-cgl-2026-tier-1-result-final-answer-key-awaited (updated 10.12.2026)",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:date1",
+  "verdict": "OK",
+  "problem": "Notice page 1: Tier-II tentative 'December, 2026'. No days announced as of 10 Dec per formsarthi.",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text research/official/ssc-cgl-official-2026.txt (CGL 2026 Notice, 21.05.2026): EXTRACT 1; formsarthi page above",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:date2",
+  "verdict": "OK",
+  "problem": "Final result cannot exist before Tier-II; not announced.",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text research/official/ssc-cgl-official-2026.txt (CGL 2026 Notice, 21.05.2026); formsarthi page above",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:date3",
+  "verdict": "OK",
+  "problem": "Notice uploaded 21.05.2026; reopen notice 23.06.2026: window 23.06.2026 (23:00) to 25.06.2026 (23:00). pw.live page dated 12 Dec 2026 says the SSC 2027 calendar is still awaited and CGL 2027 notification 'To be announced'.",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text research/official/ssc-cgl-official-2026.txt (CGL 2026 Notice, 21.05.2026): EXTRACTS 1, 4; https://www.pw.live/ssc/exams/ssc-exam-calender-2027",
+  "confidence": "high"
+ }
+]

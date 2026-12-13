@@ -1,0 +1,308 @@
+[
+ {
+  "id": "tgpsc-group-2:mem72",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://en.wikipedia.org/wiki/TS-iPASS (Act 2014, single window, time limits); https://en.wikipedia.org/wiki/T-Hub (launched 5 Nov 2015, Hyderabad); https://en.wikipedia.org/wiki/Kakatiya_Mega_Textile_Park (Warangal district); TS to TG renaming 2024: textbook/current knowledge",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem73",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://prsindia.org/budgets/states/telangana-budget-analysis-2026-27 (presented 20 March 2026)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem74",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (concepts; per capita income, HDI, MPI are standard measures)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem75",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (UNDP HDR 1990; three dimensions; Mahbub ul Haq with Amartya Sen)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem76",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (study framing only)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem77",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (Lakdawala 1993, Tendulkar 2009, Rangarajan 2014; PLFS by NSO)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem78",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (RFCTLARR Act 2013 replaced Land Acquisition Act 1894)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem79",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (Brundtland 1987; 17 SDGs to 2030; Acts 1972/1974/1981/1986)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem80",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://en.wikipedia.org/wiki/Hyderabad_State_(1948%E2%80%931956) (16 districts; Telugu/Marathi/Kannada regions) + textbook for 8+5+3 split (Khammam formed 1953)",
+  "confidence": "medium"
+ },
+ {
+  "id": "tgpsc-group-2:mem81",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text tgpsc-group2-scheme-syllabus-2022.txt (names 1919 Farman and Mulki League 1935) + textbook (15-year residence definition)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem82",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://en.wikipedia.org/wiki/Hyderabad_State_(1948%E2%80%931956) (Chaudhuri to 1 Dec 1949; Vellodi 1 Dec 1949 to 6 Mar 1952)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem83",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://en.wikipedia.org/wiki/Hyderabad_State_(1948%E2%80%931956) (1952 election, Burgula first democratically elected CM, 1952 Mulki agitation) + saved official text tgpsc-group2-scheme-syllabus-2022.txt (City College, Jagan Mohan Reddy) + textbook (Sept 1952 firing)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem84",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://en.wikipedia.org/wiki/Telangana_issue (SRC two-thirds, after ~1961 elections) + textbook (members; Ambedkar 1955)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem85",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (Gentlemen Agreement 20 Feb 1956, Delhi; AP 1 Nov 1956, Sanjiva Reddy) + https://en.wikipedia.org/wiki/Hyderabad_State_(1948%E2%80%931956) (1 Nov 1956) + computation (~8.4 months)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem86",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text tgpsc-group2-scheme-syllabus-2022.txt (post-1970 development wording) + textbook",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem87",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text tgpsc-group2-scheme-syllabus-2022.txt (Kothagudem, Ravindranath) + https://en.wikipedia.org/wiki/Pre-2004_Telangana_protests (300+ died) + textbook (Khammam fast Jan 1969; 369 figure)",
+  "confidence": "medium"
+ },
+ {
+  "id": "tgpsc-group-2:mem88",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://en.wikipedia.org/wiki/Pre-2004_Telangana_protests (All party accord 19 Jan; Eight-point plan; TPS 10 of 14 in 1971) + https://eparlib.sansad.in/bitstream/123456789/843531/1/05_VI_27-11-1972_p127_p129_PII.pdf (PM five measures, 27 Nov 1972) + textbook (G.O. 36, merger with Congress 1971)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem89",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://en.wikipedia.org/wiki/Pre-2004_Telangana_protests (SC upheld Mulki rules end-1972; Six-Point Formula 21 Sep 1973) + textbook (judgement 3 Oct 1972; abolition of Mulki rules and Regional Committee)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem90",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://en.wikipedia.org/wiki/Pre-2004_Telangana_protests (32nd amendment) + https://en.wikipedia.org/wiki/Telangana_issue (G.O. 610 dated 30 Dec 1985) + textbook (371-D, 1975 Presidential Order six zones, Jayabharat Reddy committee)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem91",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (Jagityal Jaitra Yatra 7 Sep 1978; disturbed areas Oct 1978)",
+  "confidence": "medium"
+ },
+ {
+  "id": "tgpsc-group-2:mem92",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (AP Scheduled Areas Land Transfer Regulation 1 of 1970; Indravelli 20 Apr 1981; Kumram Bheem slogan)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem93",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://telanganatoday.com/tgpsc-group-ii-paper-kicks-up-storm-with-its-political-bias-and-focus-on-naidu-tdp (Paper IV, 16 Dec 2024, about four TDP items) + saved official text tgpsc-group2-scheme-syllabus-2022.txt (Telugu Jathi) + textbook (TDP 29 Mar 1982; Jan 1983)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem94",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text tgpsc-group2-scheme-syllabus-2022.txt (II.3 lists these businesses)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem95",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://theprint.in/india/sc-st-sub-categorisation-a-struggle-of-three-decades-by-madiga-reservation-porata-samithi/2203074 (June 1994, Eedumudi) + https://en.wikipedia.org/wiki/Madiga_Reservation_Porata_Samiti + saved official text tgpsc-group2-scheme-syllabus-2022.txt",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem96",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text tgpsc-group2-scheme-syllabus-2022.txt + textbook",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem97",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://kpiasacademy.com/?p=14430 (Bhuvanagiri 8-9 Mar 1997; Warangal Declaration 28-29 Dec 1997) + saved official text tgpsc-group2-scheme-syllabus-2022.txt (order)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem98",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text tgpsc-group2-scheme-syllabus-2022.txt (order matches)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem99",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://kpiasacademy.com/?p=14430 (TRS 27 Apr 2001; Pranab sub-committee 8 Jan 2005) + https://en.wikipedia.org/wiki/2004-2010_Telangana_protests (2004 alliance, joined UPA) + https://en.wikipedia.org/wiki/Pre-2004_Telangana_protests (Girglani, GO 610) + textbook (BRS 2022)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem100",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://kpiasacademy.com/?p=14430 (free zone 9 Oct 2009; JAC 24 Dec 2009) + https://en.wikipedia.org/wiki/Telangana_issue (29 Nov, 9 Dec, 23 Dec; Kodandaram convenor)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem101",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://testbook.com/question-answer/which-political-party-gave-the-slogan-one-vo--63e62b09edc4f2a4d2081c4d (BJP Kakinada 1997) + https://en.wikipedia.org/wiki/Telangana_issue (TDP 2008 letter) + textbook (Srikantachari died 3 Dec 2009)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem102",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://kpiasacademy.com/?p=14430 (first Dhoom-Dham 30 Sep 2002) + textbook (Andesri song adopted as state song 2024)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem103",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://en.wikipedia.org/wiki/Telangana_issue (non-cooperation from 17 Feb 2011 for 16 days; Million March 10 Mar 2011; strike from 13 Sep) + https://kpiasacademy.com/?p=14430 (Sagara Haram 30 Sep 2012) + computation (16 and 42 days)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem104",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://kpiasacademy.com/?p=14430 (set up 3 Feb 2010, submitted 30 Dec 2010) + https://en.wikipedia.org/wiki/Telangana_issue (six solutions; CWC 30 July) + https://business-standard.com/article/pti-stories/decision-on-telangana-within-a-month-shinde-112122800468_1.html (all-party 28 Dec 2012) + textbook (Antony committee Aug 2013)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem105",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://en.wikipedia.org/wiki/Telangana_issue (30 Jan voice vote; 18 Feb LS; RS; assent; 2 June, KCR) + https://kpiasacademy.com/?p=14430 (20 Feb RS) + textbook (assent 1 Mar 2014)",
+  "confidence": "high"
+ }
+]

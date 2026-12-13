@@ -1,0 +1,380 @@
+[
+ {
+  "id": "gate:stage0",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text research/official/gate-2027-cs-official-2027.txt (GATE 2027 Information Brochure rev. 17 Oct 2026) sections 4, 7.3, Table 8; arithmetic 13+72=85",
+  "confidence": "high"
+ },
+ {
+  "id": "gate:stage1",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text research/official/gate-2027-cs-official-2027.txt (GATE 2027 Information Brochure rev. 17 Oct 2026) sections 4 and 7.2.1",
+  "confidence": "high"
+ },
+ {
+  "id": "gate:stage2",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text research/official/gate-2027-cs-official-2027.txt (GATE 2027 Information Brochure rev. 17 Oct 2026) section 2 (valid THREE years from date of announcement of results)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate:date0",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://gate2027.iitm.ac.in/important_dates (fetched 12 Dec 2026) + saved official text research/official/gate-2027-cs-official-2027.txt (GATE 2027 Information Brochure rev. 17 Oct 2026) (City allotment notification 4 Jan 2027; brochure: Notification of Exam cities January 04, 2027)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate:date1",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://gate2027.iitm.ac.in/important_dates (fetched 12 Dec 2026) + saved official text research/official/gate-2027-cs-official-2027.txt (GATE 2027 Information Brochure rev. 17 Oct 2026) (Admit Card download still TBA on 12 Dec 2026)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate:date2",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://gate2027.iitm.ac.in/important_dates (fetched 12 Dec 2026) + saved official text research/official/gate-2027-cs-official-2027.txt (GATE 2027 Information Brochure rev. 17 Oct 2026) (exam day 6 Feb 2027; sessions 9:30-12:30 and 2:30-5:30; no paper-wise schedule on the page on 12 Dec 2026); CS two sessions: https://gate2027.iitm.ac.in/download lists CS-1 and CS-2 papers for 2024, 2025, 2026; https://gate2026.iitg.ac.in/examination-schedule.html (CS-1 FN, CS-2 AN on 8 Feb 2026); https://gate2024.iisc.ac.in/examination-schedule/ (CS multi-session)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate:date3",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://gate2027.iitm.ac.in/important_dates (fetched 12 Dec 2026) + saved official text research/official/gate-2027-cs-official-2027.txt (GATE 2027 Information Brochure rev. 17 Oct 2026) (exam day 7 Feb 2027; sessions 9:30-12:30 and 2:30-5:30; no paper-wise schedule on the page on 12 Dec 2026); CS two sessions: https://gate2027.iitm.ac.in/download lists CS-1 and CS-2 papers for 2024, 2025, 2026; https://gate2026.iitg.ac.in/examination-schedule.html (CS-1 FN, CS-2 AN on 8 Feb 2026); https://gate2024.iisc.ac.in/examination-schedule/ (CS multi-session)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate:date4",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://gate2027.iitm.ac.in/important_dates (fetched 12 Dec 2026) + saved official text research/official/gate-2027-cs-official-2027.txt (GATE 2027 Information Brochure rev. 17 Oct 2026) (exam day 13 Feb 2027; sessions 9:30-12:30 and 2:30-5:30; no paper-wise schedule on the page on 12 Dec 2026); CS two sessions: https://gate2027.iitm.ac.in/download lists CS-1 and CS-2 papers for 2024, 2025, 2026; https://gate2026.iitg.ac.in/examination-schedule.html (CS-1 FN, CS-2 AN on 8 Feb 2026); https://gate2024.iisc.ac.in/examination-schedule/ (CS multi-session)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate:date5",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://gate2027.iitm.ac.in/important_dates (fetched 12 Dec 2026) + saved official text research/official/gate-2027-cs-official-2027.txt (GATE 2027 Information Brochure rev. 17 Oct 2026) (exam day 14 Feb 2027; sessions 9:30-12:30 and 2:30-5:30; no paper-wise schedule on the page on 12 Dec 2026); CS two sessions: https://gate2027.iitm.ac.in/download lists CS-1 and CS-2 papers for 2024, 2025, 2026; https://gate2026.iitg.ac.in/examination-schedule.html (CS-1 FN, CS-2 AN on 8 Feb 2026); https://gate2024.iisc.ac.in/examination-schedule/ (CS multi-session)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate:date6",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://gate2027.iitm.ac.in/important_dates (fetched 12 Dec 2026) + saved official text research/official/gate-2027-cs-official-2027.txt (GATE 2027 Information Brochure rev. 17 Oct 2026) (exam day 20 Feb 2027; sessions 9:30-12:30 and 2:30-5:30; no paper-wise schedule on the page on 12 Dec 2026); CS two sessions: https://gate2027.iitm.ac.in/download lists CS-1 and CS-2 papers for 2024, 2025, 2026; https://gate2026.iitg.ac.in/examination-schedule.html (CS-1 FN, CS-2 AN on 8 Feb 2026); https://gate2024.iisc.ac.in/examination-schedule/ (CS multi-session)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate:date7",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://gate2027.iitm.ac.in/important_dates (fetched 12 Dec 2026) + saved official text research/official/gate-2027-cs-official-2027.txt (GATE 2027 Information Brochure rev. 17 Oct 2026) (exam day 21 Feb 2027; sessions 9:30-12:30 and 2:30-5:30; no paper-wise schedule on the page on 12 Dec 2026); CS two sessions: https://gate2027.iitm.ac.in/download lists CS-1 and CS-2 papers for 2024, 2025, 2026; https://gate2026.iitg.ac.in/examination-schedule.html (CS-1 FN, CS-2 AN on 8 Feb 2026); https://gate2024.iisc.ac.in/examination-schedule/ (CS multi-session)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate:date8",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://gate2027.iitm.ac.in/important_dates (fetched 12 Dec 2026) + saved official text research/official/gate-2027-cs-official-2027.txt (GATE 2027 Information Brochure rev. 17 Oct 2026) (Announcement of results 19 March 2027)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate:yguide0.0",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text research/official/gate-2027-cs-official-2027.txt (GATE 2027 Information Brochure rev. 17 Oct 2026) sections 4 and 7.3",
+  "confidence": "high"
+ },
+ {
+  "id": "gate:yguide0.1",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text research/official/gate-2027-cs-official-2027.txt (GATE 2027 Information Brochure rev. 17 Oct 2026) sections 7.3 and 7.3.1 (GA 5x1 + 5x2 marks; CS 85 marks incl. Engineering Mathematics 13)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate:yguide0.2",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text research/official/gate-2027-cs-official-2027.txt (GATE 2027 Information Brochure rev. 17 Oct 2026) (questions carry 1 or 2 marks) + computation: x+y=55, x+2y=85 gives 25 one-mark, 30 two-mark",
+  "confidence": "high"
+ },
+ {
+  "id": "gate:yguide0.3",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://gate2027.iitm.ac.in/important_dates (fetched 12 Dec 2026) + saved official text research/official/gate-2027-cs-official-2027.txt (GATE 2027 Information Brochure rev. 17 Oct 2026)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate:yguide0.4",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text research/official/gate-2027-cs-official-2027.txt (GATE 2027 Information Brochure rev. 17 Oct 2026) section 2",
+  "confidence": "high"
+ },
+ {
+  "id": "gate:yguide1.0",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text research/official/gate-2027-cs-official-2027.txt (GATE 2027 Information Brochure rev. 17 Oct 2026) sections 2 and 7.2.1",
+  "confidence": "high"
+ },
+ {
+  "id": "gate:yguide1.1",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text research/official/gate-2027-cs-official-2027.txt (GATE 2027 Information Brochure rev. 17 Oct 2026) section 7.2.1 (MSQ: no negative marking, no partial marks; full marks only for the exact correct combination)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate:yguide1.2",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text research/official/gate-2027-cs-official-2027.txt (GATE 2027 Information Brochure rev. 17 Oct 2026) section 7.2.1 (NAT: virtual numeric keypad, no choices, stem gives decimal places, round off only at the end, no negative or partial marking)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate:yguide1.3",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text research/official/gate-2027-cs-official-2027.txt (GATE 2027 Information Brochure rev. 17 Oct 2026) marking rules + computation: blind 4-option MCQ expected value 1/4*1 - 3/4*1/3 = 0 (and 1/4*2 - 3/4*2/3 = 0); after eliminating one option 1/3*1 - 2/3*1/3 = +1/9",
+  "confidence": "high"
+ },
+ {
+  "id": "gate:yguide2.0",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text research/official/gate-2027-cs-official-2027.txt (GATE 2027 Information Brochure rev. 17 Oct 2026) sections 2 and 7 (only on-screen virtual calculator; mock examination links with the virtual calculator on the official website)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate:yguide2.1",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text research/official/gate-2027-cs-official-2027.txt (GATE 2027 Information Brochure rev. 17 Oct 2026) section 7 (calculators, phones, watches, wallets, books, papers, pen boxes prohibited; disqualified regardless of use)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate:yguide2.2",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text research/official/gate-2027-cs-official-2027.txt (GATE 2027 Information Brochure rev. 17 Oct 2026) section 7.2.1 ('keyboard of the computer will be disabled'; answers via virtual numeric keypad on screen)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate:yguide2.3",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text research/official/gate-2027-cs-official-2027.txt (GATE 2027 Information Brochure rev. 17 Oct 2026) section 7 (scribble pads: name and registration number, one at a time, return before leaving)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate:yguide3.0",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://gate2026.iitg.ac.in/cut-off.html (CS: registered 259922, appeared 211020)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate:yguide3.1",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://gate2026.iitg.ac.in/cut-off.html (CS cut-off GEN 30, OBC-NCL/EWS 27, SC/ST/PwD 20)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate:yguide3.2",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://gate2026.iitg.ac.in/cut-off.html (disclaimer: 'Qualifying in GATE does not guarantee admission, scholarship, or a job'); institute/PSU selection sentence is general and consistent",
+  "confidence": "high"
+ },
+ {
+  "id": "gate:yguide4.0",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation: 180/65 = 2.77 minutes per question; saved official text research/official/gate-2027-cs-official-2027.txt (GATE 2027 Information Brochure rev. 17 Oct 2026)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate:yguide4.1",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation 15+13=28; saved official text research/official/gate-2027-cs-official-2027.txt (GATE 2027 Information Brochure rev. 17 Oct 2026) section 7.3",
+  "confidence": "high"
+ },
+ {
+  "id": "gate:yguide4.2",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://gate2027.iitm.ac.in/download (CS question papers with answer keys for 2021 to 2026)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate:weight:Engineering Mathematics",
+  "verdict": "WRONG",
+  "problem": "The figures are labelled as GO Classes analysis, but that analysis gives total Engineering Mathematics (Discrete Maths + other Engineering Maths) as 2023 = 10 (6+4), 2024 = 13 (5+8), 2025 = 12 (5+7), 3-year average 11.7. 13/13/13 is the official brochure allotment, not GO Classes' count, so 2023 and 2025 are misattributed.",
+  "fix_en": "GATE CS marks for Engineering Mathematics (incl. Discrete Mathematics): 2023 = 10, 2024 = 13, 2025 average = 12 (GO Classes analysis). The official GATE 2027 brochure allots 13 marks to Engineering Mathematics in the CS paper.",
+  "fix_te": "",
+  "basis": "https://www.goclasses.in/blog/a-strategic-analysis-of-subject-wise-weightage-trends-in-gate-cse-2023-2025 (fetched 12 Dec 2026) Table 3 + saved official text research/official/gate-2027-cs-official-2027.txt (GATE 2027 Information Brochure rev. 17 Oct 2026) (13 marks official). Note: GO Classes' own 2023 column sums to 94, not 100, so its counts are a coaching classification, not official.",
+  "confidence": "high"
+ },
+ {
+  "id": "gate:weight:Digital Logic",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.goclasses.in/blog/a-strategic-analysis-of-subject-wise-weightage-trends-in-gate-cse-2023-2025 (fetched 12 Dec 2026) (GO Classes table: 6/5/6 for 2023/2024/2025)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate:weight:Computer Organization and Architecture",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.goclasses.in/blog/a-strategic-analysis-of-subject-wise-weightage-trends-in-gate-cse-2023-2025 (fetched 12 Dec 2026) (GO Classes table: 12/9/8 for 2023/2024/2025)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate:weight:Programming and Data Structures",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.goclasses.in/blog/a-strategic-analysis-of-subject-wise-weightage-trends-in-gate-cse-2023-2025 (fetched 12 Dec 2026) (GO Classes table: 11/8/10 for 2023/2024/2025)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate:weight:Algorithms",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.goclasses.in/blog/a-strategic-analysis-of-subject-wise-weightage-trends-in-gate-cse-2023-2025 (fetched 12 Dec 2026) (GO Classes table: 6/8/8 for 2023/2024/2025)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate:weight:Theory of Computation",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.goclasses.in/blog/a-strategic-analysis-of-subject-wise-weightage-trends-in-gate-cse-2023-2025 (fetched 12 Dec 2026) (GO Classes table: 9/7/9 for 2023/2024/2025)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate:weight:Compiler Design",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.goclasses.in/blog/a-strategic-analysis-of-subject-wise-weightage-trends-in-gate-cse-2023-2025 (fetched 12 Dec 2026) (GO Classes table: 5/8/5 for 2023/2024/2025)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate:weight:Operating System",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.goclasses.in/blog/a-strategic-analysis-of-subject-wise-weightage-trends-in-gate-cse-2023-2025 (fetched 12 Dec 2026) (GO Classes table: 7/10/8 for 2023/2024/2025)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate:weight:Databases",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.goclasses.in/blog/a-strategic-analysis-of-subject-wise-weightage-trends-in-gate-cse-2023-2025 (fetched 12 Dec 2026) (GO Classes table: 5/8/8 for 2023/2024/2025)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate:weight:Computer Networks",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.goclasses.in/blog/a-strategic-analysis-of-subject-wise-weightage-trends-in-gate-cse-2023-2025 (fetched 12 Dec 2026) (GO Classes table: 8/9/8 for 2023/2024/2025)",
+  "confidence": "high"
+ },
+ {
+  "id": "gate:weight:General Aptitude",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.goclasses.in/blog/a-strategic-analysis-of-subject-wise-weightage-trends-in-gate-cse-2023-2025 (fetched 12 Dec 2026) (GA consistently 15) + saved official text research/official/gate-2027-cs-official-2027.txt (GATE 2027 Information Brochure rev. 17 Oct 2026) (GA 15 marks in every paper)",
+  "confidence": "high"
+ }
+]

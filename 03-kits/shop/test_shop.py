@@ -265,7 +265,8 @@ def test_checkout_price_list_matches_the_shop():
 
 def test_razorpay_pay_page_at_390_light_and_dark(tmp_path):
     """The checkout page the kit buttons open (00-hq/site/netlify/functions/_kits/pay-core.mjs), as a buyer's phone shows it:
-    no sideways scroll, taps >= 44 px, Pay stays off until the 18+ box is ticked. Razorpay's script is blocked here."""
+    no sideways scroll, taps >= 44 px, Pay stays off until a real email is typed and the 18+ box is ticked.
+    Razorpay's script is blocked here. (Test buy 13 Dec 2026: Razorpay's window asked no email, so our page asks.)"""
     from playwright.sync_api import sync_playwright
     core = ROOT / "00-hq" / "site" / "netlify" / "functions" / "_kits" / "pay-core.mjs"
     js = (f"import {{ payPage }} from {json.dumps(core.as_uri())};"
@@ -282,13 +283,20 @@ def test_razorpay_pay_page_at_390_light_and_dark(tmp_path):
             pg.set_content(html, wait_until="load")
             if pg.evaluate("document.documentElement.scrollWidth") > 390:
                 bad.append(f"[{scheme}] sideways scroll")
-            for sel in ("label", "#pay", "a.back"):
+            for sel in ("#email", "label[for=age], label:has(#age)", "#pay", "a.back"):
                 h = pg.eval_on_selector(sel, "e => e.getBoundingClientRect().height")
                 if h < 44:
                     bad.append(f"[{scheme}] {sel} is {h}px tall")
             if not pg.is_disabled("#pay"):
                 bad.append(f"[{scheme}] Pay works before the 18+ tick")
             pg.tap("#age")
+            if not pg.is_disabled("#pay"):
+                bad.append(f"[{scheme}] Pay works with no email")
+            pg.fill("#email", "name@gmail")
+            pg.eval_on_selector("#email", "e => e.blur()")
+            if not pg.is_disabled("#pay") or "incomplete" not in pg.inner_text("#emhint"):
+                bad.append(f"[{scheme}] a half-typed email is not caught")
+            pg.fill("#email", "name@gmail.com")
             if pg.is_disabled("#pay"):
                 bad.append(f"[{scheme}] Pay still off after the tick")
             pg.tap("#pay")          # Razorpay's script is blocked, so the buyer must get a plain message, not a dead button

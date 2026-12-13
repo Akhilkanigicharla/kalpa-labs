@@ -1,1 +1,67 @@
-[]
+[
+ {
+  "id": "D-C132",
+  "world": "advisory",
+  "priority": "P1",
+  "owner": "Mantri",
+  "playbook": "decision-brief",
+  "kind": "advice",
+  "title": "Decision brief for C132: b6 · (5 min, decide, phone) Consulting extras (A478): (1) AI policy pack price: ",
+  "details": "Akhil's open decision C132 is the first file (ROADMAP.md line 468). Follow your SOP: data from the files only, bull vs bear, pre-mortem, then RECOMMEND / DON'T / INSUFFICIENT DATA. Advice only.",
+  "read": [
+   "00-hq/ROADMAP.md#L468-L468",
+   "06-finops/consulting/offers/policy-pack.md",
+   "06-finops/consulting/offers/savings-share.md",
+   "06-finops/research/deep-scan-v2.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-13T00:00:00Z",
+  "source_task": "C132",
+  "updated": "2026-12-13T15:03:53Z",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "price ₹45 is not in the price files or the repo files given",
+   "maths: \" 200 × 30 = 600\" is wrong; 200 × 30 = 6000",
+   "maths: \" 200 × 30 = 360\" is wrong; 200 × 30 = 6000"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- price ₹45 is not in the price files or the repo files given\n- maths: \" 200 × 30 = 600\" is wrong; 200 × 30 = 6000\n- maths: \" 200 × 30 = 360\" is wrong; 200 × 30 = 6000"
+ },
+ {
+  "id": "D-C128",
+  "world": "advisory",
+  "priority": "P1",
+  "owner": "Mantri",
+  "playbook": "decision-brief",
+  "kind": "advice",
+  "title": "Decision brief for C128: b1 · (5 min, before the first salon signs) Policy pack (A135): open 01-botbhai/b",
+  "details": "Akhil's open decision C128 is the first file (ROADMAP.md line 514). Follow your SOP: data from the files only, bull vs bear, pre-mortem, then RECOMMEND / DON'T / INSUFFICIENT DATA. Advice only.",
+  "read": [
+   "00-hq/ROADMAP.md#L514-L514",
+   "01-botbhai/botbhai/web/legal/support.html",
+   "01-botbhai/botbhai/web/legal/refund.html",
+   "01-botbhai/research/social-team.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-13T00:00:00Z",
+  "source_task": "C128",
+  "updated": "2026-12-13T15:07:25Z",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "price ₹33 is not in the price files or the repo files given",
+   "price ₹832.5 is not in the price files or the repo files given",
+   "price ₹1,249.2 is not in the price files or the repo files given",
+   "price ₹4,165.8 is not in the price files or the repo files given",
+   "price ₹4,995 is not in the price files or the repo files given",
+   "price ₹7,495 is not in the price files or the repo files given",
+   "price ₹24,995 is not in the price files or the repo files given",
+   "price ₹7,493 is not in the price files or the repo files given"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- price ₹33 is not in the price files or the repo files given\n- price ₹832.5 is not in the price files or the repo files given\n- price ₹1,249.2 is not in the price files or the repo files given\n- price ₹4,165.8 is not in the price files or the repo files given\n- price ₹4,995 is not in the price files or the repo files given"
+ }
+]

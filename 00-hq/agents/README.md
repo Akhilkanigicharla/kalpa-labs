@@ -51,3 +51,27 @@ python3 -m pytest -q 00-hq/agents/test_autoresearch.py      # 19 tests
 `recurring.json` (posts, tips, FAQs, goldfish reviews, Chief of Staff top 3). Ids `R-<world>-<key>-<YYYYMMDD>`, once per day,
 never more than 6 open per world. Recipes only use repo files (no live web). `heartbeat.yml` alerts Akhil on Telegram if no
 agents run succeeds for 3 hours. Tests: `python3 00-hq/agents/test_feeder.py`.
+
+## Legal team + advisory team (A491, 13 Dec 2026)
+Akhil: "create new team of legal agents for our company too and make sure they also work 24*7 on company and tasks ... assign advisory team as well".
+Both are "worlds" of their own in `agents.yml` (queues `00-hq/tasks/legal.json`, `advisory.json`), so they run on the same 24/7 schedule (two cron slots an hour, the Oracle n8n timer, every push to the task files) and never touch another world's queue.
+
+| Team | Agent | When | What |
+|---|---|---|---|
+| Legal | Vidhi (legal-reviewer) | every run, up to 4 a day | each new public draft other agents put in review (posts, pages, listings, offers, emails) |
+| Legal | Niti (legal-pages-keeper) | Mon + Thu | privacy / terms / refunds / delivery pages vs COMPANY FACTS (the PR 52 pages join once they exist) |
+| Legal | Satya (claims-checker) | Tue, Thu, Fri, Sun | kits page, BotBhai add-ons, Tab Lifeboat listing, Telugu Deals: claims, dark patterns, affiliate labels |
+| Legal | Raksha (sebi-data-guard) | Wed + Sat | trading lab (no calls/returns/strategies in public), Bhasha Kids and app privacy |
+| Legal | Legal Register (code) | after every legal run | `00-hq/knowledge/legal/REGISTER.md`: P0/P1 + NEEDS LAWYER, one page for the lawyer read (C23/C133) |
+| Advisory | Mantri (decision-brief) | every run, up to 2 a day | each open "decide" item in the CEO queue: data, bull vs bear, pre-mortem, RECOMMEND / DON'T / INSUFFICIENT DATA |
+| Advisory | Mudra (pricing-analyst) | Mon | decided prices vs rival prices recorded in the repo |
+| Advisory | Spardha (competitor-analyst) | Tue, Fri | Tab Lifeboat, exam kits rivals, dated gaps, 3 cheapest moves |
+| Advisory | Ganit (unit-economics) | Thu | net per sale, known costs, break-even per product |
+| Advisory | Prachar (growth-analyst) | Sat | free, legal promotion channels ranked by the numbers in the files |
+| Advisory | Advisory Board (code) | after every advisory run | `00-hq/knowledge/advisory/BOARD.md`: each brief's verdict |
+
+- Law list: `00-hq/agents/legal/CHECKLIST.md` (L1-L30, researched 13 Dec 2026 with sources: `00-hq/research/legal-india-2026-12-13.md`). Agents may cite nothing else; unsure = NEEDS LAWYER. They never call anything "legal" or "compliant".
+- Code checks before the judge (`team_checks.py`): a legal finding's quote must really be in the file reviewed; an advisory brief needs a verdict line, sources that exist (no invented URLs) and arithmetic that adds up (`a × b = c` is re-done in code). Patterns and papers behind this: `00-hq/research/agent-patterns-2026-12-13.md`.
+- Models (runner `ROUTES["legal"]`, `ROUTES["advice"]`): OpenRouter Nemotron 3 Ultra first (soft cap 35 of the 50 free calls a day), then Groq gpt-oss-120b, Gemini 3.8 Flash, Groq Qwen 3.8 and Cloudflare GLM 4.7 Flash (the free Chinese open models today; OpenRouter's free list has none), judge always from another model family.
+- Drafts only: nothing is published, signed, filed or sent; Akhil and a real lawyer decide.
+- Tests: `python3 00-hq/agents/test_team.py`.

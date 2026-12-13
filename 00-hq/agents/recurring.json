@@ -872,6 +872,218 @@
     "00-hq/SOFT-LAUNCH.md",
     "00-hq/ROADMAP.md#L14-L70"
    ]
+  },
+  {
+   "key": "pages",
+   "world": "legal",
+   "owner": "Niti",
+   "playbook": "legal-pages-keeper",
+   "kind": "legal",
+   "days": [
+    0,
+    3
+   ],
+   "priority": "P1",
+   "context_chars": 24000,
+   "title": "Policy pages vs company facts: privacy, terms, refunds, delivery (Mon + Thu)",
+   "details": "Follow your SOP. Compare every price, refund window and delivery promise on the policy pages with COMPANY FACTS, then check them against L1-L30. A page shown as (not found) is not built yet: list it under Missing pages.",
+   "read": [
+    "00-hq/agents/legal/CHECKLIST.md",
+    "00-hq/site/privacy.html",
+    "00-hq/site/index.html#L521-L533"
+   ],
+   "read_optional": [
+    "00-hq/site/terms.html",
+    "00-hq/site/refunds.html",
+    "00-hq/site/shipping.html"
+   ]
+  },
+  {
+   "key": "claims-kits",
+   "world": "legal",
+   "owner": "Satya",
+   "playbook": "claims-checker",
+   "kind": "legal",
+   "days": [
+    1
+   ],
+   "priority": "P1",
+   "context_chars": 20000,
+   "title": "Claims and dark-patterns check: exam kits page (Tuesday)",
+   "details": "Follow your SOP. Edtech pages were fined in 2025-26 for fake urgency and outcome claims: check every claim, discount and 'free' line on the kits page.",
+   "read": [
+    "00-hq/agents/legal/CHECKLIST.md",
+    "00-hq/site/kits/index.html"
+   ]
+  },
+  {
+   "key": "claims-botbhai",
+   "world": "legal",
+   "owner": "Satya",
+   "playbook": "claims-checker",
+   "kind": "legal",
+   "days": [
+    3
+   ],
+   "priority": "P1",
+   "context_chars": 20000,
+   "title": "Claims and dark-patterns check: BotBhai add-on pages (Thursday)",
+   "details": "Follow your SOP. Check the add-on pages for unbacked results, WhatsApp claims (the number is parked), price and renewal wording.",
+   "read": [
+    "00-hq/agents/legal/CHECKLIST.md",
+    "00-hq/site/botbhai/add-ons/index.html",
+    "00-hq/site/botbhai/add-ons/win-back/index.html"
+   ]
+  },
+  {
+   "key": "claims-lifeboat",
+   "world": "legal",
+   "owner": "Satya",
+   "playbook": "claims-checker",
+   "kind": "legal",
+   "days": [
+    4
+   ],
+   "priority": "P1",
+   "context_chars": 16000,
+   "title": "Claims and subscription-trap check: Tab Lifeboat store listing (Friday)",
+   "details": "Follow your SOP. Weekly and monthly Pro plans renew: check renewal, cancel and refund wording (L8, L9) and every claim in the listing.",
+   "read": [
+    "00-hq/agents/legal/CHECKLIST.md",
+    "04-extensions/store/listing.md"
+   ]
+  },
+  {
+   "key": "claims-deals",
+   "world": "legal",
+   "owner": "Satya",
+   "playbook": "claims-checker",
+   "kind": "legal",
+   "days": [
+    6
+   ],
+   "priority": "P1",
+   "context_chars": 16000,
+   "title": "Affiliate and deal-price check: Telugu Deals site (Sunday)",
+   "details": "Follow your SOP. Check affiliate labels (L12, the Amazon Associates sentence), deal-price time stamps (L13) and disguised ads (L11).",
+   "read": [
+    "00-hq/agents/legal/CHECKLIST.md",
+    "05-deals/site/src/pages/index.astro",
+    "05-deals/site/src/pages/legal/[page].astro"
+   ]
+  },
+  {
+   "key": "sebi-data",
+   "world": "legal",
+   "owner": "Raksha",
+   "playbook": "sebi-data-guard",
+   "kind": "legal",
+   "days": [
+    2,
+    5
+   ],
+   "priority": "P1",
+   "context_chars": 20000,
+   "title": "SEBI and data guard: trading lab files and Bhasha Kids privacy (Wed + Sat)",
+   "details": "Follow your SOP. Say per file whether it is internal (for Akhil) or public. Public trading text with returns, calls or a strategy for sale is P0.",
+   "read": [
+    "00-hq/agents/legal/CHECKLIST.md",
+    "07-trading/README.md",
+    "02-jobcard/apps/bhasha-kids/README.md"
+   ]
+  },
+  {
+   "key": "pricing",
+   "world": "advisory",
+   "owner": "Mudra",
+   "playbook": "pricing-analyst",
+   "kind": "advice",
+   "days": [
+    0
+   ],
+   "priority": "P1",
+   "context_chars": 20000,
+   "title": "Weekly pricing review against recorded rival prices (Monday)",
+   "details": "Follow your SOP. Prices are in COMPANY FACTS; rival prices only from the research files given.",
+   "read": [
+    "04-extensions/research/v2-pricing-2026-12-12.md",
+    "00-hq/research/competitors-2026-11-11.md",
+    "01-botbhai/docs/sales/prices.json"
+   ]
+  },
+  {
+   "key": "rivals-lifeboat",
+   "world": "advisory",
+   "owner": "Spardha",
+   "playbook": "competitor-analyst",
+   "kind": "advice",
+   "days": [
+    1
+   ],
+   "priority": "P2",
+   "context_chars": 20000,
+   "title": "Competitor read-out: Tab Lifeboat (Tuesday)",
+   "details": "Follow your SOP for Tab Lifeboat. Date every fact with its file's date; data older than 60 days is a gap.",
+   "read": [
+    "04-extensions/research/v2-competitors-2026-12-12.md",
+    "04-extensions/research/competitor-teardown-2026-12-04.md"
+   ]
+  },
+  {
+   "key": "rivals-kits",
+   "world": "advisory",
+   "owner": "Spardha",
+   "playbook": "competitor-analyst",
+   "kind": "advice",
+   "days": [
+    4
+   ],
+   "priority": "P2",
+   "context_chars": 20000,
+   "title": "Competitor read-out: exam kits (Friday)",
+   "details": "Follow your SOP for the exam kits. Date every fact with its file's date; data older than 60 days is a gap.",
+   "read": [
+    "03-kits/research/a151-exam-market.md",
+    "03-kits/docs/go-to-market-2026-12-04.md"
+   ]
+  },
+  {
+   "key": "unit-economics",
+   "world": "advisory",
+   "owner": "Ganit",
+   "playbook": "unit-economics",
+   "kind": "advice",
+   "days": [
+    3
+   ],
+   "priority": "P1",
+   "context_chars": 20000,
+   "title": "Unit economics and break-even per product (Thursday)",
+   "details": "Follow your SOP. Payment fees from the go-to-market file; money received from received.csv; write every step as a × b = c.",
+   "read": [
+    "03-kits/docs/go-to-market-2026-12-04.md",
+    "00-hq/revenue/received.csv",
+    "00-hq/revenue/README.md"
+   ]
+  },
+  {
+   "key": "promotion",
+   "world": "advisory",
+   "owner": "Prachar",
+   "playbook": "growth-analyst",
+   "kind": "advice",
+   "days": [
+    5
+   ],
+   "priority": "P1",
+   "context_chars": 20000,
+   "title": "Promotion review: which free channel brings the first paying customers (Saturday)",
+   "details": "Follow your SOP. Rank channels by the numbers in the files, not by hope; flag any step that breaks Kalpa rules.",
+   "read": [
+    "00-hq/marketing/gtm/README.md",
+    "00-hq/SOFT-LAUNCH.md",
+    "00-hq/marketing/CONTENT-PLAN.md"
+   ]
   }
  ]
 }

@@ -13,12 +13,13 @@ from datetime import datetime, timezone
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import memory  # noqa: E402  A171 lesson memory
 import facts_check  # noqa: E402  A479 claim check in code before Vigil
+import team_checks  # noqa: E402  A491 legal quotes, advisory sources + maths checked in code before Vigil
 
 import reach  # YouTube/Reddit/GitHub links in a task are read through Agent-Reach (no login), see reach.py
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TASKS = os.path.join(ROOT, "00-hq/tasks")  # one queue file per world: b1.json … b8.json, hq.json
-WORLDS = ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8", "hq"]
+WORLDS = ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8", "hq", "legal", "advisory"]  # A491: legal + advisory teams have own queues
 KNOW = os.path.join(ROOT, "00-hq/knowledge")
 MAX_TASKS = 3
 MAX_CONTEXT_CAP = 40000  # a task may ask for more ("context_chars"), e.g. EGM goldfish reviews of a whole PLAN.md; Groq 413s then fall back to Gemini
@@ -74,6 +75,26 @@ ROUTES = {  # (key, url, model[, OpenRouter soft cap for this kind])
                 (OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 10), (CF, CF_URL, "@cf/openai/gpt-oss-20b")],
     "long": [(GM, GM_URL, "gemini-3.5-flash-lite"), (OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 10),
              (CF, CF_URL, "@cf/openai/gpt-oss-120b")],  # Groq free = 8k tokens/min: too small for 30k+ characters
+    # A491 (13 Dec 2026, Akhil: legal + advisory teams; "OpenRouter first, including Chinese open models and Google's free
+    # models"). Checked 12-13 Dec (00-hq/research/agent-patterns-2026-12-13.md): OpenRouter's free list has no Chinese model
+    # today, so Qwen 3.8 (Groq) and GLM 4.7 Flash (Cloudflare) are the Chinese open models in the chain. Legal = careful long
+    # reading (Nemotron 3 Ultra, 1M context; public pages only, as NVIDIA's free endpoint logs prompts); advice = numbers.
+    "legal": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 35), (GQ, GQ_URL, "openai/gpt-oss-120b"),
+              (GM, GM_URL, "gemini-3.8-flash"), (GQ, GQ_URL, "qwen/qwen3.8-27b"), (CF, CF_URL, "@cf/zai-org/glm-4.7-flash"),
+              (CF, CF_URL, "@cf/openai/gpt-oss-120b")],
+    "advice": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 35), (GQ, GQ_URL, "openai/gpt-oss-120b"),
+               (GQ, GQ_URL, "qwen/qwen3.8-27b"), (GM, GM_URL, "gemini-3.8-flash"), (CF, CF_URL, "@cf/zai-org/glm-4.7-flash"),
+               (CF, CF_URL, "@cf/openai/gpt-oss-120b")],
+}
+# A491: what the judge must hold each team to (rubric added to Vigil's prompt for that kind).
+JUDGE_NOTES = {
+    "legal": ("\nLEGAL REVIEW RUBRIC: every finding quotes words that are in the reviewed file (or says MISSING), names a check "
+              "L1-L30 and a fix; a finding the checklist does not support, a law outside the checklist, or calling anything "
+              "legal/compliant/safe fails accuracy; a real risk in the file that the draft missed fails complete; contracts, tax, "
+              "disputes and real people must say NEEDS LAWYER."),
+    "advice": ("\nADVISORY RUBRIC: every number names the repo file it came from, or the draft says no data; a verdict of "
+               "INSUFFICIENT DATA that lists the missing data is a GOOD answer, not a failure; a RECOMMEND that ignores the bear "
+               "case or rests on a number not in the files fails accuracy; opinions with no data behind them fail usefulness."),
 }
 # Judges: Vigil must come from another model family than the writer (Zheng et al. 2023; Panickssery et al. 2024: judges favour
 # their own family's text). First judge whose family differs wins.
@@ -424,7 +445,10 @@ def work(task, env, post=http_post, root=ROOT, models=None):
         got = count_items(draft)
         if got < need:
             return {"draft": draft, "model": model, "kind": kind, "verdict": f"FIX: incomplete, {got} of {need} required items. Write all {need}, numbered 1 to {need}.", "vmodel": "runner"}
-    lint = facts_check.check(draft, f"{facts}\n{ctx}\n{web}\n{task['title']}\n{task.get('details', '')}", root, kind=kind)
+    seen_text = f"{facts}\n{ctx}\n{web}\n{task['title']}\n{task.get('details', '')}"
+    lint = facts_check.check(draft, seen_text, root, kind=kind)
+    lint = (lint + [i for i in team_checks.check(kind, draft, seen_text, root, facts_check.allowed_amounts(seen_text, root))
+                    if i not in lint])[:8]  # A491
     if lint and lint != task.get("lint_last"):  # A479: claims checked in code first; the same flags twice go to Vigil to judge
         return {"draft": draft, "model": model, "kind": kind, "lint": lint, "verdict": facts_check.as_fix(lint), "vmodel": "facts_check"}
     check = (f"You are Vigil, Kalpa Labs' fact and rules checker. {RULES}\nCheck the DRAFT for: invented facts not marked "
@@ -432,6 +456,7 @@ def work(task, env, post=http_post, root=ROOT, models=None):
              "First line: SCORES accuracy=<1-5> usefulness=<1-5> complete=<1-5> rules=<1-5> (accuracy = every fact is in the REPO "
              "FILES or marked UNVERIFIED; usefulness = Akhil could use it today with no rewrite; complete = every part the task asks for; "
              "rules = KALPA RULES kept). Second line: 'PASS' (only if every score is 3 or more) or 'FIX:' followed by at most 5 short bullet fixes."
+             + JUDGE_NOTES.get(kind, "")
              + (f"\nA code check flagged these lines; judge whether each is a real problem: {'; '.join(lint)}" if lint else ""))
     verdict, vmodel = call(judges_for(model), [{"role": "system", "content": check},
                                           {"role": "user", "content": f"TASK: {task['title']}\n\nCOMPANY FACTS (locked; a draft that contradicts them, or says something with a price is on sale, fails accuracy):\n{facts}\n\nREPO FILES (facts found here are VERIFIED, do not flag them):\n{ctx[:max(5000, context_limit(task))]}\n\n{web[:2000]}\n\nDRAFT:\n{draft[:9000]}"}], env, post)

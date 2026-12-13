@@ -25,6 +25,7 @@ jobs:
         run: |
           if [ -n "$REQUEST_IDS" ]; then
             case "$REQUEST_IDS" in *[!0-9\ ]*) echo "ids must be numbers"; exit 1;; esac
-            python campaigns.py --request-access $REQUEST_IDS
+            read -ra ids <<< "$REQUEST_IDS"
+            python campaigns.py --request-access "${ids[@]}"
           fi
           python campaigns.py

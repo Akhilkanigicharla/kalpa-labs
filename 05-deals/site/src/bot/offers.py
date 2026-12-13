@@ -27,11 +27,11 @@ class FeedError(Exception):
     """The feed could not be read. The message never contains the key."""
 
 
-def fetch(campaign_id: int, key: str, day: date, get=campaigns.get) -> list[dict]:
-    """All live 'deal' offers of one campaign valid on `day`."""
+def fetch(campaign_id: int, key: str, day: date, get=campaigns.get, offer_type: str = "deal") -> list[dict]:
+    """All live offers of one campaign valid on `day` (offer_type 'deal' or 'coupon')."""
     rows: list[dict] = []
     for page in range(1, MAX_PAGES + 1):
-        code, res = get("/offers", key, {"campaign_id": campaign_id, "offer_type": "deal", "valid_on": day.isoformat(),
+        code, res = get("/offers", key, {"campaign_id": campaign_id, "offer_type": offer_type, "valid_on": day.isoformat(),
                                          "per_page": PER_PAGE, "page": page})
         if code == 403:
             raise FeedError("HTTP 403: the key lacks the read:offers scope (make a new key with it)")
@@ -69,6 +69,15 @@ def probe(stores: dict, key: str, day: date, out=print, get=campaigns.get) -> in
             continue
         priced = [o for o in rows if o.get("discount_price")]
         out(f"  live deal offers today: {len(rows)}, with a price: {len(priced)}")
+        try:
+            out(f"  live coupons today: {len(fetch(cid, key, day, get, 'coupon'))}")
+        except FeedError as e:
+            out(f"  coupons: {e}")
+        for o in rows[:12]:
+            u = campaigns.urllib.parse.urlsplit(str(o.get("tracking_url", "")))
+            out(f"  * [{o.get('id')}] {str(o.get('title', ''))[:90]} | {campaigns.text(o.get('description'))[:120]} | "
+                f"pct {o.get('percent_off')} | {o.get('start_date')}..{o.get('end_date')} | cats "
+                f"{[c.get('name') for c in o.get('categories') or []]} | {u.hostname}{u.path[:60]}")
         for o in priced[:3]:
             out(f"  - {str(o.get('title', ''))[:70]} | ₹{o.get('discount_price')} (was {o.get('original_price')}, "
                 f"{o.get('percent_off')}% off) | ends {o.get('end_date')} | link host "

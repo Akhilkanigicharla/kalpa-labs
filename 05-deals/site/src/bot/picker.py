@@ -43,6 +43,8 @@ FREE = re.compile(r"\bfree\b|ఫ్రీ|ఉచిత", re.IGNORECASE)
 NO_COST = re.compile(r"no[\s-]*cost|నో\s*కాస్ట్", re.IGNORECASE)
 TELUGU = re.compile(r"[ఀ-౿]")
 UPTO = re.compile(r"(?:up\s*to|upto|min(?:imum)?|flat)\s*(\d{1,2})\s*%", re.IGNORECASE)
+PRICE_TAIL = re.compile(r"(?:[\s,:\-–@]|\b(?:at|a|an|cool|great|price|prices|of|for|just|only|from|starting|starts|now|"
+                        r"under|below|@)\b)*(?:₹|\brs\.?|\binr)\s*[\d,]+(?:\s*/-)?(?:\s*only)?[!.]*", re.IGNORECASE)
 START_PRICE = re.compile(r"(?:₹|rs\.?|inr)\s*([\d,]{3,})", re.IGNORECASE)
 # Telugu writing: same best-first free list as the agents' "indic" route (00-hq/agents/runner.py ROUTES, A479,
 # checked 10 Dec 2026 against IndicLLMs and provider model lists).
@@ -132,7 +134,12 @@ def telugu_title(offer_id: str, en: str, name_te: str, env: dict, cache: dict, c
 # ---------- picking ----------
 
 def lands_on_store(link: str, domain: str, hop=affiliate._next_hop) -> bool:
-    """Follow redirects without reading any page body; True if they reach the store's own domain."""
+    """True if the link's own destination (Cuelinks' url= part) is the store's domain, or, when the link has none,
+    if its redirects reach the store's domain. No page body is read."""
+    q = dict(offers.campaigns.urllib.parse.parse_qsl(offers.campaigns.urllib.parse.urlsplit(link).query))
+    dest = (offers.campaigns.urllib.parse.urlsplit(q.get("url", "")).hostname or "").lower()
+    if dest:
+        return dest == domain or dest.endswith("." + domain)
     url = link
     for _ in range(affiliate.MAX_HOPS):
         host = (offers.campaigns.urllib.parse.urlsplit(url).hostname or "").lower()
@@ -148,8 +155,28 @@ def lands_on_store(link: str, domain: str, hop=affiliate._next_hop) -> bool:
     return False
 
 
+def clean_title(title: str) -> str:
+    """The store's title with any rupee price phrase cut out (a price needs an 'as of' time we can't give).
+    Removing a claim never adds one, so the rest stays the store's own words."""
+    t = re.sub(r"\s+", " ", str(title or "")).strip()
+    t = PRICE_TAIL.sub("", t).strip(" ,:-–")
+    return t + ("!" if str(title or "").rstrip().endswith("!") and not t.endswith("!") else "")
+
+
+def our_link(link: str, domain: str, channel_id: str) -> str:
+    """Why a Cuelinks tracking link must not be used, or ''. Checked from the link itself, no request."""
+    p = offers.campaigns.urllib.parse.urlsplit(link)
+    q = dict(offers.campaigns.urllib.parse.parse_qsl(p.query))
+    if q.get("cid") and q["cid"] != str(channel_id):
+        return f"link is for Cuelinks channel {q['cid']}, not ours ({channel_id})"
+    dest = (offers.campaigns.urllib.parse.urlsplit(q.get("url", "")).hostname or "").lower()
+    if dest and not (dest == domain or dest.endswith("." + domain)):
+        return f"link points to {dest}, not {domain}"
+    return ""
+
+
 def skip_reason(o: dict, day: date, cfg: dict) -> str:
-    title = re.sub(r"\s+", " ", str(o.get("title") or "")).strip()
+    title = clean_title(o.get("title"))
     desc = campaigns.text(o.get("description"))
     link = str(o.get("tracking_url") or "")
     host = (offers.campaigns.urllib.parse.urlsplit(link).hostname or "").lower()
@@ -162,11 +189,11 @@ def skip_reason(o: dict, day: date, cfg: dict) -> str:
         return "no start or end date"
     if not start <= day < end:
         return "not running, or ends today"
-    if RUPEE.search(title):
-        return "rupee price in the title (we can't say when it was true)"
+    if RUPEE.search(title) or len(title) < 12:
+        return "title is only a price, or still has one"
     if URGENCY.search(title) or FREE.search(title) or NO_COST.search(title):
         return "urgency, free or no-cost words"
-    m = START_PRICE.search(f"{title} {desc}")
+    m = START_PRICE.search(f"{o.get('title') or ''} {desc}")
     if m and int(m.group(1).replace(",", "")) > int(cfg.get("max_price", 15000)):
         return "starts above max_price"
     return ""
@@ -190,6 +217,7 @@ def auto_deals(day: date, env: dict, out=print, get=campaigns.get, chat=_chat, h
     cache = cache if cache is not None else load_cache()
     rates = rates if rates is not None else verdict.load_rates()
     key = (env.get("CUELINKS_API_KEY") or "").strip()
+    channel_id = (env.get("CUELINKS_CHANNEL_ID") or "").strip() or affiliate.TELEGRAM_CHANNEL_ID
     if not key or (env.get("DEALS_AUTO") or "").strip().lower() == "off":
         return []
     picked = []
@@ -205,12 +233,12 @@ def auto_deals(day: date, env: dict, out=print, get=campaigns.get, chat=_chat, h
         rows = []
         for kind in ("deal", "coupon"):
             try:
-                rows += offers.fetch(int(s["campaign_id"]), key, day, get, kind)
+                rows += offers.fetch(int(s["campaign_id"]), key, day, get, kind, channel_id)
             except offers.FeedError as e:
                 out(f"WARNING picker {name} {kind}s: {e}")
         good = []
         for o in rows:
-            why = skip_reason(o, day, cfg)
+            why = skip_reason(o, day, cfg) or our_link(str(o.get("tracking_url") or ""), domain, channel_id)
             if why:
                 out(f"PICKER skip {name} offer {o.get('id')}: {why}")
             else:
@@ -223,7 +251,7 @@ def auto_deals(day: date, env: dict, out=print, get=campaigns.get, chat=_chat, h
             if not lands_on_store(str(o["tracking_url"]), domain, hop):
                 out(f"PICKER skip {name} offer {o.get('id')}: link does not reach {domain}")
                 continue
-            en = re.sub(r"\s+", " ", str(o["title"])).strip()
+            en = clean_title(o["title"])
             te, by = telugu_title(f"cl{o['id']}", en, s["name_te"], env, cache, chat)
             picked.append({
                 "id": f"cl{o['id']}-{day:%Y%m%d}", "kind": "offer", "auto": True, "date": day.isoformat(),

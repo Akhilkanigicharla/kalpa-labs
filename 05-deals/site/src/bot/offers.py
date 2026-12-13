@@ -27,12 +27,14 @@ class FeedError(Exception):
     """The feed could not be read. The message never contains the key."""
 
 
-def fetch(campaign_id: int, key: str, day: date, get=campaigns.get, offer_type: str = "deal") -> list[dict]:
-    """All live offers of one campaign valid on `day` (offer_type 'deal' or 'coupon')."""
+def fetch(campaign_id: int, key: str, day: date, get=campaigns.get, offer_type: str = "deal",
+          channel_id: str = "342231") -> list[dict]:
+    """All live offers of one campaign valid on `day` (offer_type 'deal' or 'coupon'). channel_id puts our Telegram
+    channel into each tracking_url (without it the feed used another channel of the account, 13 Dec 2026 preview)."""
     rows: list[dict] = []
     for page in range(1, MAX_PAGES + 1):
         code, res = get("/offers", key, {"campaign_id": campaign_id, "offer_type": offer_type, "valid_on": day.isoformat(),
-                                         "per_page": PER_PAGE, "page": page})
+                                         "channel_id": channel_id, "per_page": PER_PAGE, "page": page})
         if code == 403:
             raise FeedError("HTTP 403: the key lacks the read:offers scope (make a new key with it)")
         if code == 401:

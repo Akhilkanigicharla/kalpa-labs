@@ -17,14 +17,14 @@ RATES = {"stores": {"boat": {"other": 7.2}, "tata cliq": {"other": 3.6}}}
 
 def offer(i, title, start="2026-12-10", end="2026-12-31", link=None, coupon=None, desc=""):
     return {"id": i, "title": title, "description": desc, "start_date": start, "end_date": end, "coupon_code": coupon,
-            "tracking_url": link or f"https://linksredirect.com/?cid={i}&source=api", "campaign_id": 0}
+            "tracking_url": link or f"https://linksredirect.com/?cid=342231&source=api&oid={i}", "campaign_id": 0}
 
 
 FEED = {4232: {"deal": [offer(1, "Up to 60% Off on boAt Earbuds"), offer(2, "Harry Potter boAt Gear Is Here"),
                         offer(3, "Sailor Play Headphones at a Cool Price of Rs. 1599!")],
                "coupon": [offer(4, "Extra 10% Off on Smartwatches", coupon="BOAT10")]},
         2588: {"deal": [offer(5, "Up to 70% Off on Puma Apparel & Footwear"),
-                        offer(6, "Tissot Watches Collection", desc="Prices begin at just Rs. 29,999!"),
+                        offer(6, "Tissot Watches Starting at Rs. 29,999"),
                         offer(7, "Hurry! Last chance: Up to 50% Off on Casio"),
                         offer(8, "Up to 40% Off on Bags", end="2026-12-15")], "coupon": []},
         817: {"deal": [offer(9, "Up to 80% Off on Amazon Fashion")], "coupon": []}}
@@ -60,7 +60,7 @@ ENV = {"CUELINKS_API_KEY": "k", "GROQ_API_KEY": "g"}
 def hop_any(url):  # boAt and Tata CLiQ links both land on their store
     if "boat-lifestyle.com" in url or "tatacliq.com" in url:
         return None
-    return "https://www.boat-lifestyle.com/p" if "cid=1" in url or "cid=2" in url or "cid=4" in url else "https://www.tatacliq.com/p"
+    return "https://www.boat-lifestyle.com/p" if any(f"oid={n}" in url for n in (1, 2, 3, 4)) else "https://www.tatacliq.com/p"
 
 
 def run(env=ENV, chat=good_chat, hop=hop_any, cfg=CFG, cache=None):
@@ -97,7 +97,7 @@ class Picking(unittest.TestCase):
     def test_picks_only_honest_offers_from_open_stores(self):
         got, log = run()
         ids = [d["offer_id"] for d in got]
-        self.assertNotIn(3, ids)  # rupee price in title
+        self.assertNotIn(3, [d["offer_id"] for d in got if "Rs" in d["title_en"]])  # price phrase cut from titles
         self.assertNotIn(6, ids)  # luxury, starts above max_price
         self.assertNotIn(7, ids)  # urgency words
         self.assertNotIn(8, ids)  # ends on the post day
@@ -147,6 +147,25 @@ class Picking(unittest.TestCase):
                                 rates=RATES, save=False)
         self.assertEqual(got, [])
         self.assertTrue(any("read:offers" in x for x in log))
+
+
+class LinksAndTitles(unittest.TestCase):
+    def test_price_phrase_cut(self):
+        self.assertEqual(picker.clean_title("Boat Sailor Play Headphones for Kids at a Cool Price of Rs. 1599!"),
+                         "Boat Sailor Play Headphones for Kids!")
+        self.assertEqual(picker.clean_title("Rs. 499 only"), "")
+
+    def test_our_channel_and_store_only(self):
+        ok = "https://linksredirect.com/?cid=342231&source=api&url=https%3A%2F%2Fwww.tatacliq.com%2Fpuma"
+        self.assertEqual(picker.our_link(ok, "tatacliq.com", "342231"), "")
+        self.assertIn("not ours", picker.our_link(ok.replace("342231", "342227"), "tatacliq.com", "342231"))
+        self.assertIn("not tatacliq.com", picker.our_link(ok.replace("tatacliq.com", "evil.example"), "tatacliq.com", "342231"))
+        self.assertTrue(picker.lands_on_store(ok, "tatacliq.com", hop=lambda u: 1 / 0))  # url= part, no request
+
+    def test_feed_asked_for_our_channel(self):
+        seen = []
+        offers.fetch(4232, "k", DAY, lambda p, k, q=None: seen.append(q) or (200, {"data": [], "meta": {}}), "deal", "342231")
+        self.assertEqual(seen[0]["channel_id"], "342231")
 
 
 class OfferPosts(unittest.TestCase):

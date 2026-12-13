@@ -157,8 +157,34 @@ def ready(name: str, st: dict | None = None, env=None) -> tuple[bool, str]:
     if missing:
         return False, "waiting for setup: " + ", ".join(missing)
     if name == "telegram" and not (st or state()).get("telegram_channel"):
-        return False, "waiting for the Kalpa Labs Telegram channel (add @Kalplabsbot as admin)"
+        return False, "waiting for @Kalplabsbot to be admin of the Kalpa Labs channel"
     return True, "ready"
+
+
+def verify_channel(st: dict, env=None) -> tuple[bool, str]:
+    """Akhil named the brand channel himself (13 Dec 2026: t.me/Kalplabs, channels.json telegram.chat). Use it once the
+    posting bot is an admin there that may post. Read-only calls; works even while the bot has a webhook."""
+    env = os.environ if env is None else env
+    if st.get("telegram_channel"):
+        return True, "channel already set"
+    name = channels().get("telegram", {}).get("chat")
+    tok = env.get("TELEGRAM_BOT_TOKEN", "")
+    if not name or not tok:
+        return False, "no channel name or no bot token"
+    try:
+        me = tg("getMe", tok)
+        chat = tg("getChat", tok, chat_id=name)
+        mem = tg("getChatMember", tok, chat_id=chat["id"], user_id=me["id"])
+    except RuntimeError as e:
+        return False, f"{name}: Telegram says {redact(str(e))[:120]} (is @Kalplabsbot added as admin?)"
+    if chat.get("type") != "channel":
+        return False, f"{name} is a {chat.get('type')}, not a channel"
+    if mem.get("status") != "administrator" or not mem.get("can_post_messages", False):
+        return False, f"@{me.get('username')} is '{mem.get('status')}' in {name}, needs admin with Post messages"
+    link = f"https://t.me/{chat['username']}" if chat.get("username") else None
+    st["telegram_channel"] = {"id": str(chat["id"]), "title": chat.get("title", ""), "link": link}
+    save(STATE, st)
+    return True, f"@{me.get('username')} is admin of {chat.get('title', name)} and may post"
 
 
 # ---------------------------------------------------------------- plan: drafts for each slot and day
@@ -275,6 +301,7 @@ def picture(item: dict, cfg: dict) -> str | None:
 
 def plan(days: int = 2, ask=None, start: datetime | None = None) -> list[dict]:
     st = state()
+    verify_channel(st)
     cal = load(CALENDAR, {"slots": []})
     start = (start or now_utc()).astimezone(IST)
     made = []
@@ -327,10 +354,36 @@ def plan(days: int = 2, ask=None, start: datetime | None = None) -> list[dict]:
 
 
 # ---------------------------------------------------------------- Telegram: cards to Akhil's private chat
-def tg(method: str, **params):
-    tok = os.environ.get("TELEGRAM_BOT_TOKEN")
+def taps_token() -> str:
+    """Cards and taps use their own bot when MARKETING_BOT_TOKEN is set. @Kalplabsbot has a webhook on it (getUpdates
+    answered 409 Conflict on 13 Dec 2026), so its taps can't be read from here; it still posts to the channel."""
+    return os.environ.get("MARKETING_BOT_TOKEN") or os.environ.get("TELEGRAM_BOT_TOKEN", "")
+
+
+_TAPS = {}
+
+
+def taps_ready() -> tuple[bool, str]:
+    """Cards are useful only if their taps come back here: the cards bot must have no webhook (getUpdates gives 409)."""
+    tok = taps_token()
     if not tok:
-        raise RuntimeError("TELEGRAM_BOT_TOKEN missing")
+        return False, "no bot token for cards"
+    if tok not in _TAPS:
+        try:
+            hook = tg("getWebhookInfo", tok)
+            url = hook.get("url", "") if isinstance(hook, dict) else ""
+        except RuntimeError as e:
+            _TAPS[tok] = (False, f"cards bot check failed: {redact(str(e))[:100]}")
+        else:
+            _TAPS[tok] = (False, "the cards bot has a webhook, so taps can't be read: add MARKETING_BOT_TOKEN (SETUP step 1b)") \
+                if url else (True, "ready")
+    return _TAPS[tok]
+
+
+def tg(method: str, _token: str | None = None, **params):
+    tok = _token if _token is not None else taps_token()
+    if not tok:
+        raise RuntimeError("Telegram bot token missing")
     out = HTTP("POST", TG.format(token=tok, method=method), body=params)
     if not out.get("ok", False):
         raise RuntimeError(f"Telegram {method}: {out.get('description', 'not ok')}")
@@ -370,6 +423,10 @@ def ask_cards() -> int:
     """Send a card for each new draft, then one 'Approve all' card per day. Returns cards sent."""
     if not ceo():
         print("CEO_CHAT_ID missing: no cards")
+        return 0
+    ok, why = taps_ready()
+    if not ok:
+        print(f"no cards sent: {why}")
         return 0
     sent, byday, touched = 0, {}, {}
     for qf, q, it in waiting_items():
@@ -417,6 +474,9 @@ def poll(st: dict | None = None) -> dict:
     """Read Akhil's taps and commands. Only his own Telegram user id counts; everyone else is ignored."""
     st = st or state()
     boss = ceo()
+    ok, why = taps_ready()
+    if not ok:
+        return {"skipped": why}
     try:
         ups = tg("getUpdates", offset=st["tg_offset"], timeout=0,
                  allowed_updates=["callback_query", "message", "my_chat_member"]) or []
@@ -487,7 +547,8 @@ def poll(st: dict | None = None) -> dict:
 # ---------------------------------------------------------------- publish: official APIs, brand accounts only
 def post_telegram(item, st, env):
     ch = st["telegram_channel"]
-    r = tg("sendMessage", chat_id=ch["id"], text=item["text"], link_preview_options={"is_disabled": False})
+    r = tg("sendMessage", env.get("TELEGRAM_BOT_TOKEN", ""), chat_id=ch["id"], text=item["text"],
+           link_preview_options={"is_disabled": False})
     mid = r.get("message_id") if isinstance(r, dict) else None
     return {"id": mid, "url": f"{ch['link']}/{mid}" if ch.get("link") and mid else None}
 
@@ -673,7 +734,7 @@ def leads(env=None) -> dict:
                 f"Their note: {(d.get('notes') or '-')[:300]}\n────────\nReply on WhatsApp:\n{preview}\n────────{why}")
         st["leads"][k] = {"sub": s["id"], "status": "waiting" if can else "no_channel", "at": now_utc().isoformat()}
         if ceo():
-            extra = {"reply_markup": buttons("ld", k, "✅ Send reply")} if can else {}
+            extra = {"reply_markup": buttons("ld", k, "✅ Send reply")} if can and taps_ready()[0] else {}
             tg("sendMessage", chat_id=ceo(), text=text[:4000], **extra)
         out["new"] += 1
     for k, lead in st["leads"].items():
@@ -753,9 +814,29 @@ def status_text(st: dict | None = None) -> str:
     return "\n".join(lines)
 
 
+def check_telegram(env=None) -> str:
+    env = os.environ if env is None else env
+    st = state()
+    lines = ["Channel: " + verify_channel(st, env)[1]]
+    for label, tok in (("posting bot (TELEGRAM_BOT_TOKEN)", env.get("TELEGRAM_BOT_TOKEN")),
+                       ("cards bot (MARKETING_BOT_TOKEN)", env.get("MARKETING_BOT_TOKEN"))):
+        if not tok:
+            lines.append(f"{label}: not set")
+            continue
+        try:
+            me = tg("getMe", tok)
+            hook = tg("getWebhookInfo", tok) or {}
+            host = urllib.parse.urlsplit(hook.get("url", "")).netloc
+            lines.append(f"{label}: @{me.get('username')}; " + (f"webhook set to {host}, so taps can't be read here"
+                                                               if host else "no webhook, taps can be read"))
+        except RuntimeError as e:
+            lines.append(f"{label}: {redact(str(e))[:120]}")
+    return "\n".join(lines)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("cmd", choices=["plan", "ask", "poll", "publish", "leads", "refresh", "status", "cycle"])
+    ap.add_argument("cmd", choices=["plan", "ask", "poll", "publish", "leads", "refresh", "status", "cycle", "check"])
     ap.add_argument("--days", type=int, default=2)
     ap.add_argument("--offline", action="store_true", help="plan with a fixed sample text (no model calls)")
     a = ap.parse_args(argv)
@@ -765,6 +846,8 @@ def main(argv=None) -> int:
         made = plan(a.days, ask)
         print(json.dumps({"made": len(made), "card_ready": sum(1 for m in made if m["status"] == "draft"),
                           "held": [f"{m['id']}: {m['problems'][:2]}" for m in made if m["problems"]]}, ensure_ascii=False))
+    elif a.cmd == "check":  # read-only: is the bot admin of the channel, and can taps be read?
+        print(check_telegram())
     elif a.cmd == "ask":
         print(f"cards sent: {ask_cards()}")
     elif a.cmd == "poll":
@@ -776,9 +859,13 @@ def main(argv=None) -> int:
     elif a.cmd == "refresh":
         print(json.dumps(refresh(), ensure_ascii=False))
     elif a.cmd == "cycle":  # the half-hourly job: taps first, then due posts, then sign-ups
-        tok = bool(os.environ.get("TELEGRAM_BOT_TOKEN"))
-        print(json.dumps({"poll": poll() if tok else "no TELEGRAM_BOT_TOKEN", "publish": publish(),
-                          "leads": leads() if tok else "no TELEGRAM_BOT_TOKEN"}, ensure_ascii=False))
+        out = {}
+        for name, fn in (("poll", poll), ("publish", publish), ("leads", leads)):
+            try:  # one step failing never stops the others (e.g. a Telegram hiccup must not block due posts)
+                out[name] = fn()
+            except Exception as e:  # noqa: BLE001
+                out[name] = f"failed: {type(e).__name__}: {redact(str(e))[:160]}"
+        print(json.dumps(out, ensure_ascii=False))
     else:
         print(status_text())
     return 0

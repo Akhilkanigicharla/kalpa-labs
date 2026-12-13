@@ -32,7 +32,7 @@ GitHub Actions cron can run late or skip a slot, so a post can go out later than
 ## Channels (facts checked 13 Dec 2026; full notes and links in `research/`)
 | Channel | Automatic? | Why / limit |
 |---|---|---|
-| Telegram channel "Kalpa Labs" | ✅ free | Bot posts as admin. Taps are read with getUpdates (kept 24 h), so a webhook on @Kalplabsbot would stop it. |
+| Telegram channel @Kalplabs | ✅ free | @Kalplabsbot posts as admin. It has a webhook (409 on 13 Dec), so the Post/Skip cards come from a second bot (MARKETING_BOT_TOKEN) whose taps are read with getUpdates (kept 24 h). |
 | Instagram (Business or Creator) | ✅ free | Instagram API with Instagram Login: no Facebook Page needed, no App Review for our own account. Picture must be a JPEG at a public address (the repo's raw link). Meta's pages give 50 and 100 posts a day; we cap at 25. Token 60 days, refreshed weekly. |
 | Facebook Page | ✅ free | Page token does not expire. The Meta app must be switched to Live, or posts are seen only by app testers. |
 | Threads | ✅ free | Tester role on our app, 250 posts a day, 500 characters. Token 60 days, refreshed weekly. |
@@ -58,7 +58,7 @@ Akhil as a card so nothing is lost, marked "can't send yet". Business-started Wh
 ```bash
 python3 00-hq/marketing/autopilot/autopilot.py status          # channels, product gate, queue counts
 python3 00-hq/marketing/autopilot/autopilot.py plan --offline  # drafts with a sample text, no model calls
-python3 00-hq/marketing/autopilot/test_autopilot.py            # 34 offline tests (also in BotBhai test-all.sh)
+python3 00-hq/marketing/autopilot/test_autopilot.py            # 38 offline tests (also in BotBhai test-all.sh)
 ```
 Workflow: `.github/workflows/promo-autopilot.yml` ("Marketing autopilot"; Run workflow → action `status`, `plan`, `cycle`, `refresh`).
 One-time setup that only Akhil can do: `SETUP.md`.

@@ -23,6 +23,7 @@ class Fake:
 
     def __init__(self, updates=None, fail=()):
         self.calls, self.updates, self.fail, self.mid = [], list(updates or []), set(fail), 100
+        self.webhook, self.member = "", {"status": "member"}
 
     def __call__(self, method, url, **kw):
         self.calls.append((method, url, kw))
@@ -34,6 +35,14 @@ class Fake:
             if m == "getUpdates":
                 ups, self.updates = self.updates, []
                 return {"ok": True, "result": ups}
+            if m == "getWebhookInfo":
+                return {"ok": True, "result": {"url": self.webhook}}
+            if m == "getMe":
+                return {"ok": True, "result": {"id": 77, "username": "Kalplabsbot"}}
+            if m == "getChat":
+                return {"ok": True, "result": {"id": -100321, "type": "channel", "title": "Kalpa Labs", "username": "Kalplabs"}}
+            if m == "getChatMember":
+                return {"ok": True, "result": self.member}
             if m == "sendMessage":
                 self.mid += 1
                 return {"ok": True, "result": {"message_id": self.mid}}
@@ -72,11 +81,12 @@ class Base(unittest.TestCase):
         ap.PRODUCTS.write_text(json.dumps(db))
         self.env_keep = dict(os.environ)
         for k in list(os.environ):
-            if k.startswith(("IG_", "FB_", "THREADS_", "BSKY_", "YT_", "TELEGRAM_", "NETLIFY_", "WA_", "GH_SECRETS")):
+            if k.startswith(("IG_", "FB_", "THREADS_", "BSKY_", "YT_", "TELEGRAM_", "MARKETING_", "NETLIFY_", "WA_", "GH_SECRETS")):
                 del os.environ[k]
         os.environ.update(CEO_CHAT_ID=BOSS, TELEGRAM_BOT_TOKEN="123:abc", KL_NOW="2026-12-13T01:00:00+00:00")
         self.fake = Fake()
         ap.HTTP = self.fake
+        ap._TAPS.clear()
 
     def tearDown(self):
         for k, v in self.saved.items():
@@ -372,6 +382,40 @@ class TelegramChannelPick(Base):
             "new_chat_member": {"status": "administrator"}}})
         ap.poll()
         self.assertNotIn("channel_candidates", ap.state())
+
+
+class TelegramByName(Base):
+    def test_named_channel_is_used_once_the_bot_is_admin(self):
+        self.assertFalse(ap.verify_channel(ap.state())[0])
+        self.fake.member = {"status": "administrator", "can_post_messages": True}
+        ok, why = ap.verify_channel(ap.state())
+        self.assertTrue(ok, why)
+        self.assertEqual(ap.state()["telegram_channel"], {"id": "-100321", "title": "Kalpa Labs", "link": "https://t.me/Kalplabs"})
+
+    def test_admin_without_post_right_is_not_enough(self):
+        self.fake.member = {"status": "administrator", "can_post_messages": False}
+        self.assertIn("needs admin with Post messages", ap.verify_channel(ap.state())[1])
+
+    def test_webhook_on_the_cards_bot_means_no_cards(self):
+        self.pick_channel()
+        ap.plan(1, ask=lambda m: TIP)
+        self.fake.webhook = "https://example.org/hook"
+        self.assertEqual(ap.ask_cards(), 0)
+        self.assertIn("MARKETING_BOT_TOKEN", ap.poll()["skipped"])
+
+    def test_separate_cards_bot_is_used_for_cards_and_main_bot_for_the_channel(self):
+        os.environ["MARKETING_BOT_TOKEN"] = "999:cards"
+        self.pick_channel()
+        ap.plan(1, ask=lambda m: TIP)
+        ap.ask_cards()
+        cards = [u for m, u, kw in self.fake.calls if u.endswith("sendMessage")]
+        self.assertTrue(cards and all("bot999:cards/" in u for u in cards))
+        iid = [it for _, _, it in ap.waiting_items()][0]["id"]
+        ap.set_status(iid, "y")
+        os.environ["KL_NOW"] = "2026-12-14T03:05:00+00:00"
+        ap.publish()
+        posts = [u for m, u, kw in self.fake.calls if u.endswith("sendMessage") and kw["body"]["chat_id"] == "-100777"]
+        self.assertTrue(posts and all("bot123:abc/" in u for u in posts))
 
 
 class Files(unittest.TestCase):

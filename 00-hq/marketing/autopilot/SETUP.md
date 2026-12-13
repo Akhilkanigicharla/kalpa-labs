@@ -6,7 +6,8 @@ aakhiil51458@gmail.com** for brand accounts. Never paste a token or password in 
 
 | # | What | Where | Minutes | Unlocks |
 |---|---|---|---|---|
-| 1 | Telegram brand channel | Telegram app on the phone | 5 | Daily study-tip posts; first channel to go |
+| 1 | Telegram brand channel | Telegram app on the phone | 5 | Daily study-tip posts; first channel to go (channel @Kalplabs made 13 Dec) |
+| 1b | Second bot for approval cards | Telegram on the phone + laptop for the secret | 5 | Your Post / Skip taps reach the agents |
 | 2 | GitHub secret writer | Laptop, GitHub | 5 | Instagram and Threads keep working past 60 days |
 | 3 | Meta: Instagram + Facebook Page + Threads | Laptop | 60–90 | The 12:30 post on three channels |
 | 4 | Bluesky | Laptop | 10 | The Mon/Wed/Fri evening tip |
@@ -18,8 +19,15 @@ aakhiil51458@gmail.com** for brand accounts. Never paste a token or password in 
 ## 1. Telegram brand channel (phone, 5 min)
 1. Telegram → pencil icon → **New Channel** → name **Kalpa Labs** → **Public**, link e.g. `t.me/kalpalabs_hq` (any free name).
 2. Channel → **Administrators** → **Add Admin** → search **@Kalplabsbot** → keep **Post messages** on → Save.
-3. Within 30 minutes the bot messages you: "Use it for Kalpa Labs posts?" → tap **✅ Use this channel**.
+3. The agents check that @Kalplabsbot is admin there and use it; nothing to tap.
 Not the Telugu Deals channel: that one has its own poster.
+
+## 1b. Second bot for approval cards (5 min)
+@Kalplabsbot already has a webhook on it (Telegram answered "409 Conflict" when GitHub asked for its messages on 13 Dec), so
+your taps on its cards would never reach the agents. It keeps posting to the channel; the cards come from a second bot.
+1. Telegram → **@BotFather** → `/newbot` → name **Kalpa Marketing** → username e.g. `KalpaMarketingBot` → copy the token.
+2. Open the new bot and send `/start` (a bot can only message you after that).
+3. Laptop: save the token as secret **MARKETING_BOT_TOKEN**. Don't add this bot to any channel or to n8n.
 
 ## 2. GitHub secret writer (laptop, 5 min)
 1. github.com → your photo → **Settings** → **Developer settings** → **Fine-grained tokens** → **Generate new token**.

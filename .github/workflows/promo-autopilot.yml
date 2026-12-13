@@ -12,7 +12,7 @@ on:
     - cron: "0 4 * * 1"       # Monday 09:30 IST: refresh the 60-day Instagram/Threads tokens
   workflow_dispatch:
     inputs:
-      action: { description: "plan, cycle, refresh or status", default: "status" }
+      action: { description: "plan, cycle, refresh, status or check", default: "status" }
   push:
     branches: [main]
     paths: ["00-hq/marketing/autopilot/**.py", "00-hq/marketing/autopilot/*.json", ".github/workflows/promo-autopilot.yml"]
@@ -34,6 +34,12 @@ jobs:
       - run: pip install pillow==12.3.0
       - run: python3 00-hq/marketing/autopilot/test_autopilot.py
       - run: python3 00-hq/marketing/autopilot/autopilot.py status
+      - name: Telegram check (read only; prints bot names and whether the bot is admin of @Kalplabs, never a token)
+        if: github.event_name != 'push'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          MARKETING_BOT_TOKEN: ${{ secrets.MARKETING_BOT_TOKEN }}
+        run: python3 00-hq/marketing/autopilot/autopilot.py check
   run:
     needs: test
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
@@ -43,6 +49,7 @@ jobs:
       contents: write   # only to save the queue, pictures and state (no lead details: those never enter git)
     env:
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      MARKETING_BOT_TOKEN: ${{ secrets.MARKETING_BOT_TOKEN }}
       CEO_CHAT_ID: ${{ vars.CEO_CHAT_ID || '1905524851' }}
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -80,7 +87,7 @@ jobs:
             "") a="${ACTION:-status}" ;;
             *) a=cycle ;;
           esac
-          case "$a" in plan|cycle|refresh|status) ;; *) echo "unknown action"; exit 1 ;; esac
+          case "$a" in plan|cycle|refresh|status|check) ;; *) echo "unknown action"; exit 1 ;; esac
           echo "action=$a" >> "$GITHUB_OUTPUT"
       - run: pip install pillow==12.3.0
         if: steps.pick.outputs.action == 'plan'
@@ -100,7 +107,7 @@ jobs:
             python3 00-hq/marketing/autopilot/autopilot.py "$A"
           fi
       - name: Save the queue and state
-        if: steps.pick.outputs.action != 'status'
+        if: steps.pick.outputs.action != 'status' && steps.pick.outputs.action != 'check'
         run: |
           git config user.name "kalpa-marketing"
           git config user.email "84580207+Akhilkanigicharla@users.noreply.github.com"

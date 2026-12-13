@@ -2243,21 +2243,20 @@
    "00-hq/PLAN.md"
   ],
   "context_chars": 20000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-13T08:50:00Z",
   "output": "00-hq/knowledge/K419.md",
   "kind": "review",
-  "updated": "2026-12-13T08:40:04Z",
+  "updated": "2026-12-13T08:43:53Z",
   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "vmodel": "openai/gpt-oss-120b",
   "scores": {
-   "accuracy": 4,
-   "usefulness": 4,
-   "complete": 4,
-   "rules": 2
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
   },
-  "tries": 1,
-  "vigil_notes": "FIX:\n- Remove or tag “see C89” as **UNVERIFIED** (the reference isn’t in the repo).\n- Keep only the lines that actually say a new Hugging Face Docker/Gradio Space is free (the two `(free)` lines in `SETUP.md`); drop the rows that don’t mention “free”.\n- Ensure each suggested rewording adds the verified note: “Docker Space needs HF PRO (paid)”.\n- If any invented fact remains, mark it **UNVERIFIED**.\n- Verify the final table contains only verified facts or UNVERIFIED tags."
+  "tries": 1
  },
  {
   "id": "K420",

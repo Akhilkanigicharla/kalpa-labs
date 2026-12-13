@@ -383,3 +383,23 @@ def test_memory_notes_for_part_vii_social_lines_21_to_25():
         assert fact in text, fact
     assert "Operation Polo 17 September 1948" in DOC["review"]["source"]
     assert "Part VII Social lines 21-25 done 13 Dec 2026" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_part_vii_social_lines_26_to_30():
+    social = KIT["papers"][0]["sections"][6]["topics"]
+    assert [n["topic"] for n in DOC["notes"][120:125]] == social[25:30]
+    for n in DOC["notes"][120:125]:
+        assert 120 <= len(n["en"]) <= 660 and 60 <= len(n["te"]) <= 700 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][120:125])
+    for fact in ("Renaissance", "95 theses (1517)", "Copernicus", "Westphalia (1648)", "Bismarck", "Sarajevo (28 June 1914)",
+                 "Versailles (1919)", "League of Nations (1920, Geneva)", "1 September 1939", "Hiroshima",
+                 "United Nations (24 October 1945)", "73rd Amendment (1992)", "at most 550", "Telangana Assembly (119)",
+                 "1 January 2019", "Lok Adalats", "26 January 1950", "42nd Amendment, 1976", "Articles 12-35",
+                 "Article 51A", "86th Amendment, 2002", "Nagaur", "Article 324", "61st Amendment (1988)",
+                 "12 October 2005", "30 days, 48 hours"):
+        assert fact in text, fact
+    assert "131st Amendment" in DOC["review"]["source"] and "1 January 2019" in DOC["review"]["source"]
+    assert "Part VII Social lines 26-30 done 13 Dec 2026" in DOC["review"]["open"]

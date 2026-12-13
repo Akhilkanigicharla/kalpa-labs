@@ -1,1 +1,109 @@
-[]
+[
+ {
+  "id": "R-legal-claims-deals-20261213",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Satya",
+  "title": "Affiliate and deal-price check: Telugu Deals site (Sunday)",
+  "details": "Follow your SOP. Check affiliate labels (L12, the Amazon Associates sentence), deal-price time stamps (L13) and disguised ads (L11).",
+  "status": "todo",
+  "read": [
+   "00-hq/agents/legal/CHECKLIST.md",
+   "05-deals/site/src/pages/index.astro",
+   "05-deals/site/src/pages/legal/[page].astro"
+  ],
+  "created": "2026-12-13T00:00:00Z",
+  "recurring": "claims-deals",
+  "playbook": "claims-checker",
+  "kind": "legal",
+  "context_chars": 16000,
+  "updated": "2026-12-13T15:02:00Z",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "unfinished placeholder \"XXXXXXXXXX\""
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- unfinished placeholder \"XXXXXXXXXX\""
+ },
+ {
+  "id": "L-R-b4-outreach-20261213",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b4-outreach-20261213 (b4): Outreach drafts for Tab Lifeboat (first-10-customers plan)",
+  "details": "Follow your SOP. The first file is the draft to check (written by Doot); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b4-outreach-20261213.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-13T00:00:00Z",
+  "source_task": "R-b4-outreach-20261213",
+  "updated": "2026-12-13T15:04:57Z",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "line 9: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- line 9: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>"
+ },
+ {
+  "id": "L-R-b8-faq-20261213",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b8-faq-20261213 (b8): Customer FAQ for Kalpa QR: 5 questions a first-time user really asks",
+  "details": "Follow your SOP. The first file is the draft to check (written by Sahaya); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b8-faq-20261213.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-13T00:00:00Z",
+  "source_task": "R-b8-faq-20261213"
+ },
+ {
+  "id": "L-R-b5-post-20261213",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b5-post-20261213 (b5): Telugu Deals: one channel post template for today's calculator",
+  "details": "Follow your SOP. The first file is the draft to check (written by Deals); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b5-post-20261213.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-13T00:00:00Z",
+  "source_task": "R-b5-post-20261213"
+ },
+ {
+  "id": "L-R-b1-post-20261213",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b1-post-20261213 (b1): One social post draft for BotBhai (gyms, salons or real estate, rotate",
+  "details": "Follow your SOP. The first file is the draft to check (written by Kavi); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b1-post-20261213.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-13T00:00:00Z",
+  "source_task": "R-b1-post-20261213"
+ }
+]

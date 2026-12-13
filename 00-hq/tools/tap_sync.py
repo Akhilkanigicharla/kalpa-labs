@@ -1,0 +1,155 @@
+"""Kalpa tap feedback everywhere (Akhil, 12 Dec 2026: "wherever anyone touch the page we need to provide some animation").
+
+One source, 00-hq/design/tap.css + tap.js. This script:
+  1. copies both files, unchanged, next to each site's own tokens.css copy (COPIES);
+  2. adds <link rel="stylesheet" href="…tap.css"> and <script src="…tap.js" defer></script> to every hand-written page
+     (PAGES), with the same path prefix the page already uses for tokens.css, and lets a page's own CSP meta tag load them;
+  3. lists the pages that generators write (GENERATED), so the check covers those too.
+
+    python3 00-hq/tools/tap_sync.py            # write copies and tags
+    python3 00-hq/tools/tap_sync.py --check    # exit 1 if any copy drifted or a page lacks the tags (CI: 00-hq/design/test_tap.py)
+
+A new page: add it to PAGES (or make its generator emit the two tags), run this script, and the test passes.
+"""
+import re, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SRC = ROOT / "00-hq/design"
+FILES = ("tap.css", "tap.js")
+
+# folders that serve their own copy (each sits beside that site's tokens.css, or at the site root)
+COPIES = [
+    "00-hq/site",                       # kalpalabs.dpdns.org root: /tap.css, /tap.js
+    "02-jobcard/apps/photo-studio",
+    "02-jobcard/apps/jyotish",
+    "02-jobcard/apps/bhasha-kids/vendor",
+    "08-microapps/qr",
+    "03-kits/tracker-app/web",          # build.py ships it into every /kits/app/<exam>/
+    "01-botbhai/botbhai/web",           # build.py copies it into web/dist
+    "05-deals/site/public",             # Astro serves public/ at the site root
+    "03-kits/shop/dist", "00-hq/site/kits",  # build_shop.py copies them in; listed so a stale build is caught
+]
+
+# hand-written pages: path -> prefix ("" or None = take the prefix the page uses for tokens.css)
+PAGES = {
+    "00-hq/site/index.html": "/", "00-hq/site/404.html": "/", "00-hq/site/privacy.html": "/",
+    "02-jobcard/apps/photo-studio/index.html": None, "02-jobcard/apps/photo-studio/404.html": None,
+    "02-jobcard/apps/jyotish/index.html": None, "02-jobcard/apps/jyotish/404.html": None,
+    "02-jobcard/apps/bhasha-kids/index.html": None, "02-jobcard/apps/bhasha-kids/404.html": None,
+    "08-microapps/qr/index.html": None, "08-microapps/qr/404.html": None, "08-microapps/qr/privacy.html": None,
+    "03-kits/tracker-app/web/index.html": None, "03-kits/tracker-app/web/404.html": None,
+    "04-extensions/site/index.html": None, "04-extensions/site/404.html": None,
+    "04-extensions/site/privacy.html": None, "04-extensions/site/privacy-ro.html": None,
+    "04-extensions/site/switch-onetab.html": None, "04-extensions/site/switch-session-buddy.html": None,
+    "04-extensions/site/terms.html": None, "04-extensions/site/uninstall.html": None,
+    "01-botbhai/botbhai/web/index.src.html": "/", "01-botbhai/botbhai/web/404.html": "/",
+    "01-botbhai/botbhai/web/admin.html": "/", "01-botbhai/botbhai/web/billing.html": "/",
+    "01-botbhai/botbhai/web/dashboard.html": "/", "01-botbhai/botbhai/web/inbox.html": "/",
+    "01-botbhai/botbhai/web/onboard.html": "/",
+    "06-finops/design/landing.html": None, "06-finops/design/xray.html": None, "06-finops/design/dashboard.html": None,
+}
+
+# pages a generator writes (its template carries the tags; this list only feeds --check)
+GENERATED = {
+    "00-hq/site/kits": "03-kits/shop/build_shop.py https://kalpalabs.dpdns.org/kits, copied from 03-kits/shop/dist",
+    "03-kits/shop/dist": "03-kits/shop/build_shop.py https://kalpalabs.dpdns.org/kits",
+    "00-hq/site/botbhai/add-ons": "01-botbhai/botbhai/tools/addon_pages.py",
+    "01-botbhai/botbhai/web/legal": "01-botbhai/botbhai/tools/legal_pack.js",
+}
+OTHER = {"05-deals/site/src/layouts/Base.astro": "every Deals page uses this layout"}
+
+TOKENS_LINK = re.compile(r'<link rel="stylesheet" href="([^"]*?)tokens\.css">')
+CSP_META = re.compile(r'(<meta http-equiv="Content-Security-Policy" content=")([^"]*)(")')
+
+
+def tags(prefix):
+    return (f'<link rel="stylesheet" href="{prefix}tap.css">', f'<script src="{prefix}tap.js" defer></script>')
+
+
+def has_tags(text):
+    return bool(re.search(r'href="[^"]*tap\.css"', text)) and bool(re.search(r'src="[^"]*tap\.js"[^>]*\bdefer\b', text))
+
+
+def allow_self(csp):
+    """A page's own CSP meta must let it load its own tap.css and tap.js (same origin only, never inline)."""
+    parts = [p.strip() for p in csp.split(";") if p.strip()]
+    names = [p.split()[0] for p in parts]
+    for d in ("style-src", "script-src"):
+        if d in names:
+            i = names.index(d)
+            vals = parts[i].split()[1:]
+            if "'self'" not in vals:
+                vals = [v for v in vals if v != "'none'"] + ["'self'"]
+                parts[i] = d + " " + " ".join(vals)
+        else:
+            dflt = parts[names.index("default-src")].split()[1:] if "default-src" in names else []
+            if "'self'" not in dflt:
+                parts.append(f"{d} 'self'")
+    return "; ".join(parts)
+
+
+def add_tags(text, prefix):
+    if prefix is None:
+        m = TOKENS_LINK.search(text)
+        if not m:
+            raise SystemExit("no tokens.css link to take the prefix from; give the page an explicit prefix in PAGES")
+        prefix = m.group(1)
+    css, js = tags(prefix)
+    if not re.search(r'href="[^"]*tap\.css"', text):
+        m = TOKENS_LINK.search(text) or re.search(r'<link rel="stylesheet" href="[^"]*fonts\.css">', text)
+        if m:
+            text = text[:m.end()] + "\n" + css + text[m.end():]
+        elif "</head>" in text:
+            text = text.replace("</head>", css + "\n</head>", 1)
+        else:
+            text = css + "\n" + text
+    if not re.search(r'src="[^"]*tap\.js"', text):
+        if "</head>" in text:
+            text = text.replace("</head>", js + "\n</head>", 1)
+        else:  # a body fragment (BotBhai's index.src.html): right after the stylesheet tag
+            i = text.index("tap.css") + text[text.index("tap.css"):].index(">") + 1
+            text = text[:i] + "\n" + js + text[i:]
+    return CSP_META.sub(lambda m: m.group(1) + allow_self(m.group(2)) + m.group(3), text, count=1)
+
+
+def problems():
+    out = []
+    for d in COPIES:
+        for f in FILES:
+            p = ROOT / d / f
+            if not p.exists() or p.read_bytes() != (SRC / f).read_bytes():
+                out.append(f"{d}/{f}: missing or differs from 00-hq/design/{f} (run python3 00-hq/tools/tap_sync.py)")
+    pages = [ROOT / p for p in PAGES] + [h for d in GENERATED for h in sorted((ROOT / d).rglob("*.html"))]
+    for p in pages + [ROOT / p for p in OTHER]:
+        t = p.read_text(encoding="utf-8")
+        if not has_tags(t):
+            out.append(f"{p.relative_to(ROOT)}: lacks the tap.css link or the deferred tap.js script")
+        m = CSP_META.search(t)
+        if m and allow_self(m.group(2)) != m.group(2):
+            out.append(f"{p.relative_to(ROOT)}: its CSP meta tag blocks tap.css or tap.js")
+    return out
+
+
+def main(argv):
+    if "--check" not in argv:
+        for d in COPIES:
+            for f in FILES:
+                (ROOT / d).mkdir(parents=True, exist_ok=True)
+                (ROOT / d / f).write_bytes((SRC / f).read_bytes())
+        for rel, prefix in PAGES.items():
+            p = ROOT / rel
+            t = p.read_text(encoding="utf-8")
+            n = add_tags(t, prefix)
+            if n != t:
+                p.write_text(n, encoding="utf-8")
+                print("tagged", rel)
+    bad = problems()
+    for b in bad:
+        print("FAIL", b)
+    print(f"tap feedback: {len(COPIES)} copies, {len(PAGES)} pages, {len(GENERATED)} generated folders, {len(bad)} problems")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

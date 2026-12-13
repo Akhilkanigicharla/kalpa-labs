@@ -1,0 +1,231 @@
+"""Tests for the daily deals picker (picker.py, offers.py) and offer posts in channel.py. Offline: no network."""
+import unittest
+from datetime import date, datetime
+
+import channel
+import offers
+import picker
+import post
+
+DAY = date(2026, 12, 15)
+CFG = {"stores": {"boAt": {"campaign_id": 4232, "domain": "boat-lifestyle.com", "store": "boAt", "name_te": "బోట్"},
+                  "Amazon": {"campaign_id": 817, "domain": "amazon.in", "store": "Amazon", "name_te": "అమెజాన్"},
+                  "Tata CLiQ": {"campaign_id": 2588, "domain": "tatacliq.com", "store": "Tata CLiQ", "name_te": "టాటా క్లిక్"}},
+       "per_day": 3, "per_store_max": 2, "max_price": 15000}
+RATES = {"stores": {"boat": {"other": 7.2}, "tata cliq": {"other": 3.6}}}
+
+
+def offer(i, title, start="2026-12-10", end="2026-12-31", link=None, coupon=None, desc=""):
+    return {"id": i, "title": title, "description": desc, "start_date": start, "end_date": end, "coupon_code": coupon,
+            "tracking_url": link or f"https://linksredirect.com/?cid=342231&source=api&oid={i}", "campaign_id": 0}
+
+
+FEED = {4232: {"deal": [offer(1, "Up to 60% Off on boAt Earbuds"), offer(2, "Harry Potter boAt Gear Is Here"),
+                        offer(3, "Sailor Play Headphones at a Cool Price of Rs. 1599!")],
+               "coupon": [offer(4, "Extra 10% Off on Smartwatches", coupon="BOAT10")]},
+        2588: {"deal": [offer(5, "Up to 70% Off on Puma Apparel & Footwear"),
+                        offer(6, "Tissot Watches Starting at Rs. 29,999"),
+                        offer(7, "Hurry! Last chance: Up to 50% Off on Casio"),
+                        offer(8, "Up to 40% Off on Bags", end="2026-12-15")], "coupon": []},
+        817: {"deal": [offer(9, "Up to 80% Off on Amazon Fashion")], "coupon": []}}
+ACCESS = {4232: "open", 2588: "approved", 817: "pending"}
+
+
+def fake_get(path, key, params=None):
+    if path.startswith("/campaigns/"):
+        return 200, {"data": {"access_status": ACCESS[int(path.rsplit("/", 1)[1])]}}
+    if path == "/offers":
+        rows = FEED[params["campaign_id"]][params["offer_type"]]
+        return 200, {"data": rows if params["page"] == 1 else [], "meta": {"next_page": None}}
+    return 404, None
+
+
+def hop_to(store_host):
+    return lambda url: None if store_host in url else f"https://www.{store_host}/x"
+
+
+def good_chat(url, key, model, text, env):
+    en = text.rsplit("Title: ", 1)[1]
+    m = picker.UPTO.search(en)
+    return f"బోట్ ఇయర్‌బడ్స్‌పై {m.group(1)}% వరకు తగ్గింపు" if m else "బోట్ కొత్త కలెక్షన్ వచ్చేసింది"
+
+
+def bad_chat(url, key, model, text, env):
+    return "బోట్ ఇయర్‌బడ్స్ ₹999 కే, త్వరపడండి!"
+
+
+ENV = {"CUELINKS_API_KEY": "k", "GROQ_API_KEY": "g"}
+
+
+def hop_any(url):  # boAt and Tata CLiQ links both land on their store
+    if "boat-lifestyle.com" in url or "tatacliq.com" in url:
+        return None
+    return "https://www.boat-lifestyle.com/p" if any(f"oid={n}" in url for n in (1, 2, 3, 4)) else "https://www.tatacliq.com/p"
+
+
+def run(env=ENV, chat=good_chat, hop=hop_any, cfg=CFG, cache=None):
+    log = []
+    got = picker.auto_deals(DAY, env, out=log.append, get=fake_get, chat=chat, hop=hop, cfg=cfg,
+                            cache={} if cache is None else cache, rates=RATES, save=False)
+    return got, log
+
+
+class TitleRules(unittest.TestCase):
+    def test_good_telugu(self):
+        self.assertEqual(picker.title_ok("Puma దుస్తులపై 70% వరకు తగ్గింపు", "Up to 70% Off on Puma"), "")
+
+    def test_number_not_in_store_title(self):
+        self.assertIn("not in the store", picker.title_ok("Puma దుస్తులపై 80% వరకు తగ్గింపు", "Up to 70% Off on Puma"))
+
+    def test_price_and_urgency_refused(self):
+        self.assertTrue(picker.title_ok("బోట్ ఇయర్‌బడ్స్ ₹999 కే", "boAt at Rs 999"))
+        self.assertTrue(picker.title_ok("బోట్ ఆఫర్, త్వరపడండి", "boAt offer"))
+        self.assertTrue(picker.title_ok("బోట్ ఉచిత డెలివరీ ఆఫర్", "boAt free delivery"))
+
+    def test_number_must_be_percent(self):
+        self.assertIn("percent", picker.title_ok("బోట్ 60 రోజుల ఆఫర్ ఇక్కడ", "boAt 60 day offer"))
+
+    def test_english_only_refused(self):
+        self.assertEqual(picker.title_ok("Up to 70% Off on Puma", "Up to 70% Off on Puma"), "not Telugu")
+
+    def test_template_passes_rules(self):
+        for en in ("Up to 70% Off on Puma", "Harry Potter boAt Gear"):
+            self.assertEqual(picker.title_ok(picker.template_title(en, "బోట్"), en), "")
+
+
+class Picking(unittest.TestCase):
+    def test_picks_only_honest_offers_from_open_stores(self):
+        got, log = run()
+        ids = [d["offer_id"] for d in got]
+        self.assertNotIn(3, [d["offer_id"] for d in got if "Rs" in d["title_en"]])  # price phrase cut from titles
+        self.assertNotIn(6, ids)  # luxury, starts above max_price
+        self.assertNotIn(7, ids)  # urgency words
+        self.assertNotIn(8, ids)  # ends on the post day
+        self.assertNotIn(9, ids)  # Amazon access pending
+        self.assertTrue(any(x.startswith("PICKER Amazon: skipped") for x in log))
+        self.assertEqual(sum(1 for d in got if d["store"] == "boAt"), 2)  # per_store_max
+        self.assertIn(5, ids)
+
+    def test_deal_shape(self):
+        d = run()[0][0]
+        self.assertEqual(d["kind"], "offer")
+        self.assertEqual(d["source"], "cuelinks-offers")
+        self.assertTrue(d["id"].endswith("-20261215"))
+        self.assertTrue(d["link"].startswith("https://linksredirect.com/"))
+
+    def test_bad_model_answer_falls_back_to_template(self):
+        got, _ = run(chat=bad_chat)
+        self.assertTrue(all(d["writer"] == "template" for d in got))
+        self.assertTrue(all(picker.title_ok(d["title_te"], d["title_en"]) == "" for d in got))
+
+    def test_no_model_keys_uses_template(self):
+        got, _ = run(env={"CUELINKS_API_KEY": "k"})
+        self.assertTrue(got and all(d["writer"] == "template" for d in got))
+
+    def test_link_must_reach_the_store(self):
+        got, log = run(hop=lambda url: "https://evil.example/x" if "evil" not in url else None)
+        self.assertEqual(got, [])
+        self.assertTrue(any("does not reach" in x for x in log))
+
+    def test_off_switch_and_no_key(self):
+        self.assertEqual(run(env={"CUELINKS_API_KEY": "k", "DEALS_AUTO": "off"})[0], [])
+        self.assertEqual(run(env={})[0], [])
+
+    def test_cache_reused_without_calling_model(self):
+        cache = {}
+        run(cache=cache)
+        self.assertTrue(cache)
+        calls = []
+        run(chat=lambda *a: calls.append(1) or "x", cache=cache)
+        self.assertEqual(calls, [])
+
+    def test_feed_errors_never_raise(self):
+        def broken(path, key, params=None):
+            return (200, {"data": {"access_status": "open"}}) if path.startswith("/campaigns/") else (403, None)
+        log = []
+        got = picker.auto_deals(DAY, ENV, out=log.append, get=broken, chat=good_chat, hop=hop_any, cfg=CFG, cache={},
+                                rates=RATES, save=False)
+        self.assertEqual(got, [])
+        self.assertTrue(any("read:offers" in x for x in log))
+
+
+class LinksAndTitles(unittest.TestCase):
+    def test_price_phrase_cut(self):
+        self.assertEqual(picker.clean_title("Boat Sailor Play Headphones for Kids at a Cool Price of Rs. 1599!"),
+                         "Boat Sailor Play Headphones for Kids!")
+        self.assertEqual(picker.clean_title("Rs. 499 only"), "")
+        self.assertEqual(picker.clean_title("Unlock Rs. 1000 Off on Premium Boat Audio Gear"),
+                         "Unlock Rs. 1000 Off on Premium Boat Audio Gear")  # a discount amount stays
+
+    def test_rupee_discount_in_telugu(self):
+        en = "Unlock Rs. 1000 Off on Premium Boat Audio Gear"
+        self.assertFalse(picker.has_price(en))
+        self.assertEqual(picker.title_ok("ప్రీమియం Boat ఆడియో గేర్‌పై రూ.1000 తగ్గింపు", en), "")
+        self.assertTrue(picker.title_ok("ప్రీమియం Boat ఆడియో గేర్‌పై 1000 తగ్గింపు", en))
+        self.assertTrue(picker.title_ok("Boat గేర్‌పై రూ.2000 తగ్గింపు", en))
+        self.assertEqual(picker.template_title(en, "బోట్"), "బోట్ ఆఫర్: రూ.1000 తగ్గింపు")
+        self.assertTrue(picker.has_price("Earbuds at Rs. 999 with Rs. 100 off"))
+
+    def test_our_channel_and_store_only(self):
+        ok = "https://linksredirect.com/?cid=342231&source=api&url=https%3A%2F%2Fwww.tatacliq.com%2Fpuma"
+        self.assertEqual(picker.our_link(ok, "tatacliq.com", "342231"), "")
+        self.assertIn("not ours", picker.our_link(ok.replace("342231", "342227"), "tatacliq.com", "342231"))
+        self.assertIn("not tatacliq.com", picker.our_link(ok.replace("tatacliq.com", "evil.example"), "tatacliq.com", "342231"))
+        self.assertTrue(picker.lands_on_store(ok, "tatacliq.com", hop=lambda u: 1 / 0))  # url= part, no request
+
+    def test_feed_asked_for_our_channel(self):
+        seen = []
+        offers.fetch(4232, "k", DAY, lambda p, k, q=None: seen.append(q) or (200, {"data": [], "meta": {}}), "deal", "342231")
+        self.assertEqual(seen[0]["channel_id"], "342231")
+
+
+class OfferPosts(unittest.TestCase):
+    def deal(self, **kw):
+        d = {"id": "cl5-20261215", "kind": "offer", "date": "2026-12-15", "store": "Tata CLiQ", "source": "cuelinks-offers",
+             "title_te": "Puma దుస్తులపై 70% వరకు తగ్గింపు", "title_en": "Up to 70% Off on Puma Apparel & Footwear",
+             "valid_until": "2026-12-31", "link": "https://linksredirect.com/?cid=5&source=api", "repost_after_days": 7}
+        d.update(kw)
+        return d
+
+    NOW = datetime(2026, 12, 15, 9, 0, tzinfo=post.IST)
+
+    def test_post_has_disclosure_end_date_and_note(self):
+        msg = channel.build(self.deal(), self.NOW)
+        self.assertIn("#ad", "\n".join(msg.splitlines()[:2]))
+        self.assertIn("31 Dec 2026", msg)
+        self.assertIn("We did not check item prices", msg)
+        self.assertNotIn("₹", msg)
+        self.assertIn("'Up to' is not on every item", msg)
+        flat = channel.build(self.deal(title_en="Unlock Rs. 1000 Off on Premium Boat Audio Gear",
+                                       title_te="ప్రీమియం Boat ఆడియో గేర్‌పై రూ.1000 తగ్గింపు"), self.NOW)
+        self.assertNotIn("Up to", flat.split("Store's offer")[1].split("http")[0].replace("Unlock", ""))
+
+    def test_refusals(self):
+        for kw in ({"title_te": "Puma 90% తగ్గింపు ఇప్పుడే"}, {"source": "own-log"},
+                   {"link": "https://www.tatacliq.com/x"}, {"valid_until": "2026-12-15"}, {"title_en": ""},
+                   {"coupon": "<b>"}):
+            with self.assertRaises(post.GateError, msg=kw):
+                channel.build(self.deal(**kw), self.NOW)
+
+    def test_offer_can_return_after_a_week_not_before(self):
+        d = self.deal(id="cl5-20261222", date="2026-12-22")
+        url = channel.normalise(d["link"])
+        state = channel.new_state()
+        state["posted"].append({"id": "cl5-20261215", "url": url, "kind": "offer", "slot": "2026-12-15 09:00",
+                                "at": "2026-12-15T09:00:00+05:30"})
+        later = datetime(2026, 12, 22, 9, 0, tzinfo=post.IST)
+        self.assertTrue(channel._eligible(d, state, later, True, set()))
+        d2 = self.deal(id="cl5-20261218", date="2026-12-18")
+        self.assertFalse(channel._eligible(d2, state, datetime(2026, 12, 18, 9, 0, tzinfo=post.IST), True, set()))
+
+    def test_coupon_line(self):
+        self.assertIn("Coupon: BOAT10", channel.build(self.deal(coupon="BOAT10"), self.NOW))
+
+    def test_feed_probe_counts(self):
+        log = []
+        offers.probe({"boAt": CFG["stores"]["boAt"]}, "k", DAY, out=log.append, get=fake_get)
+        self.assertTrue(any("live deal offers today: 3" in x for x in log))
+
+
+if __name__ == "__main__":
+    unittest.main()

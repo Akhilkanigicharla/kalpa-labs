@@ -8,7 +8,7 @@ purchases" before the list (Operating Agreement section 10). No redirects or clo
 
     python3 03-kits/shop/build_books.py            # writes 03-kits/shop/dist/books/ (run after build_shop.py)
 """
-import html, importlib.util, json, pathlib, re, sys
+import html, importlib.util, json, pathlib, re, shutil, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 _s = importlib.util.spec_from_file_location("build_shop", HERE / "build_shop.py")
@@ -109,6 +109,8 @@ def build(out=S.DIST, base=None):
             f.write_text(S.page(path, title, desc, body, ld, base), encoding="utf-8")
     finally:
         S.CSS = css0
+    for f in ("tap.css", "tap.js"):                      # Kalpa tap feedback, the same copy build_shop.py ships
+        shutil.copy(S.ROOT / "00-hq" / "design" / f, out / f)
     sm = out / "sitemap.xml"                              # build_shop.py wrote it: add the book pages once
     if sm.exists():
         t = sm.read_text(encoding="utf-8")

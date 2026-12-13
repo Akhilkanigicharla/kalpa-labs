@@ -22,6 +22,8 @@
    "link": "https://www.amazon.in/dp/EXAMPLE04", "category": "home", "history_source": "own-log", "history": [{"date": "2026-09-20", "price": 349}, {"date": "2026-10-05", "price": 379}, {"date": "2026-10-18", "price": 399}], "price": "399", "price_as_of": "2026-10-25 17:00"},
   {"id": "sample-steel-bottle", "kind": "product", "sample": true, "date": "2026-10-25",
    "title_te": "స్టీల్ వాటర్ బాటిల్ 1 లీటర్", "store": "Flipkart", "discount_pct": 40,
-   "link": "https://www.flipkart.com/EXAMPLE05", "category": "kitchen", "card_offer": {"bank": "Axis", "flat": 50, "min_order": 499}, "price": "349", "price_as_of": "2026-10-25 19:30"}
- ]
+   "link": "https://www.flipkart.com/EXAMPLE05", "category": "kitchen", "card_offer": {"bank": "Axis", "flat": 50, "min_order": 499}, "price": "349", "price_as_of": "2026-10-25 19:30"},
+  {"id": "fk-prestige-judge-ace-3l", "kind": "product", "date": "2026-12-14", "priority": 3, "title_te": "ప్రెస్టీజ్ జడ్జ్ క్లాసిక్ ACE 3 లీటర్ ప్రెషర్ కుక్కర్ (ఇండక్షన్‌పై కూడా పనిచేస్తుంది)", "store": "Flipkart", "note_te": "4.2★, 17,527 రేటింగ్‌లు. 5 ఏళ్ల తయారీదారు వారంటీ (Flipkart పేజీ ప్రకారం).", "link": "https://fktr.in/3EY0RiW", "category": "kitchen", "history_source": "own-log", "history": [{"date": "2026-12-11", "price": 1145}, {"date": "2026-12-12", "price": 1145}, {"date": "2026-12-13", "price": 1145}], "price": "1145", "price_as_of": "2026-12-13 15:06"},
+  {"id": "fk-mi-20000-22w-pocket", "kind": "product", "date": "2026-12-14", "priority": 2, "title_te": "Mi 20000 mAh 22.5W పాకెట్ సైజ్ పవర్ బ్యాంక్", "store": "Flipkart", "note_te": "4.4★, 29,125 రేటింగ్‌లు. 1 ఏడాది వారంటీ.", "link": "https://fktr.in/p8fV2xT", "category": "electronics", "history_source": "own-log", "history": [{"date": "2026-12-11", "price": 1949}, {"date": "2026-12-12", "price": 1949}, {"date": "2026-12-13", "price": 1949}], "price": "1949", "price_as_of": "2026-12-13 15:05"}
+]
 }

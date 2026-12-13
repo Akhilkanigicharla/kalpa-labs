@@ -33,7 +33,7 @@ ISO = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 EXAM = re.compile(r"\bexam|\bcbt\b|\bprelims?\b|\bmains\b|\bpaper\b|\btest\b|\btier\b", re.I)
 NOT_EXAM = re.compile(r"^\W*(admit|hall ticket|answer key|key|result|apply|application|online application|notification|last date|registration|fee)|\bwindow (ends|closes)\b", re.I)   # a window's end is not an exam day
 MOCKS = HERE.parent / "exam-kits" / "mocks"
-SHELL = ["index.html", "404.html", "app.css", "core.js", "app.js", "labels.json", "sw.js", "icon.svg"]
+SHELL = ["index.html", "404.html", "app.css", "core.js", "app.js", "labels.json", "sw.js", "icon.svg", "tap.css", "tap.js"]  # tap.*: Kalpa tap feedback
 
 
 def norm(i):
@@ -379,7 +379,7 @@ def build_one(k, out):
 
 
 def build_root(ks, out):
-    for f in ("app.css", "icon.svg", "404.html"):
+    for f in ("app.css", "icon.svg", "404.html", "tap.css", "tap.js"):
         shutil.copy2(WEB / f, out / f)
     shutil.copy2(WEB / "_headers", out / "_headers")
     shutil.copy2(TOKENS, out / "tokens.css")
@@ -400,6 +400,8 @@ def build_root(ks, out):
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="tap.css">
+<script src="tap.js" defer></script>
 </head>
 <body class="nf">
 <main class="nf-in">

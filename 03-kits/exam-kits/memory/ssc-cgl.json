@@ -4,7 +4,8 @@
  "review": {
   "source": "117 notes written 5 Dec 2026, one for each line of the official SSC CGL 2026 syllabus. Maths and statistics formulas were each run as a numeric check (58 checks). Reasoning, English and computer notes are working methods and standard rules. The dated or counted facts in the General Awareness notes are the ones already in the fact-checked Group 2 notes, plus three checked on 5 Dec 2026 against official pages and a second source: seven land neighbours (Ministry of Home Affairs), GST from 1 July 2017 (PIB), eight classical dances (Sangeet Natak Akademi).",
   "open": "Hindi versions are not written yet. The Telugu wording has not been read by a native speaker.",
-  "second_review": "5 Dec 2026: a second reviewer with no context read all 117 English notes, compared every figure in the Telugu with the English by script, and found no wrong statement; 6 notes were tightened because a rule was stated without its condition or exception (BODMAS order, remainders, circumcentre and orthocentre angles, 'i before e', reported speech, the count of classical dances)."
+  "second_review": "5 Dec 2026: a second reviewer with no context read all 117 English notes, compared every figure in the Telugu with the English by script, and found no wrong statement; 6 notes were tightened because a rule was stated without its condition or exception (BODMAS order, remainders, circumcentre and orthocentre angles, 'i before e', reported speech, the count of classical dances).",
+  "check_thrice": "2026-12-12: checked three times (official-source checker, expert/news checker, Gemini with Google Search + Qwen); errors fixed, see research/factcheck/ERRORS-2026-12-12.md"
  },
  "notes": [
   {
@@ -50,7 +51,7 @@
   {
    "topic": "Statement conclusion and syllogistic reasoning",
    "en": "Draw circles for every statement. 'All A are B': A inside B. 'Some A are B': the circles overlap. 'No A is B': the circles stay apart. A conclusion is true only if it holds in every picture you can draw.",
-   "te": "ప్రతి వాక్యానికి వృత్తాలు గీయండి. 'అన్ని A లు B లు': A, B లోపల. 'కొన్ని A లు B లు': వృత్తాలు కలుస్తాయి. 'ఏ A కూడా B కాదు': వృత్తాలు విడిగా ఉంటాయి. మీరు గీయగల ప్రతి బొమ్మలోనూ నిజమైతేనే ఆ నిర్ధారణ సరైనది."
+   "te": "ప్రతి వాక్యానికి వృత్తాలు గీయండి. 'అన్ని A లు B లు': A వృత్తం B వృత్తం లోపల ఉంటుంది. 'కొన్ని A లు B లు': వృత్తాలు కలుస్తాయి. 'ఏ A కూడా B కాదు': వృత్తాలు విడిగా ఉంటాయి. మీరు గీయగల ప్రతి బొమ్మలోనూ నిజమైతేనే ఆ నిర్ధారణ సరైనది."
   },
   {
    "topic": "Word building",
@@ -130,7 +131,7 @@
   {
    "topic": "General awareness of the environment and its application to society",
    "en": "Tie each idea to one thing you see every day: plastic to blocked drains, trees to shade and rain, vehicles to smog. Then write one law or body from your book next to each, such as the Environment (Protection) Act, 1986.",
-   "te": "ప్రతి అంశాన్ని రోజూ చూసే ఒక విషయంతో ముడిపెట్టండి: ప్లాస్టిక్‌ను మూసుకుపోయిన మురుగు కాలువలతో, చెట్లను నీడ, వానతో, వాహనాలను పొగమంచుతో. తర్వాత ఒక్కోదాని పక్కన మీ పుస్తకం నుంచి ఒక చట్టం లేదా సంస్థ రాయండి; ఉదా: పర్యావరణ (పరిరక్షణ) చట్టం, 1986."
+   "te": "ప్రతి అంశాన్ని రోజూ చూసే ఒక విషయంతో ముడిపెట్టండి: ప్లాస్టిక్‌ను మూసుకుపోయిన మురుగు కాలువలతో, చెట్లను నీడ, వానతో, వాహనాలను పొగ కాలుష్యం (స్మాగ్)తో. తర్వాత ఒక్కోదాని పక్కన మీ పుస్తకం నుంచి ఒక చట్టం లేదా సంస్థ రాయండి; ఉదా: పర్యావరణ (పరిరక్షణ) చట్టం, 1986."
   },
   {
    "topic": "Knowledge of current events",
@@ -284,8 +285,8 @@
   },
   {
    "topic": "Trigonometric ratio, degree and radian measures",
-   "en": "sin = opposite/hypotenuse, cos = adjacent/hypotenuse, tan = opposite/adjacent. sin of 0°, 30°, 45°, 60°, 90° = 0, 1/2, 1/√2, √3/2, 1; cos is the same list backwards; tan = 0, 1/√3, 1, √3, not defined. π radians = 180°, so 1 radian is about 57.3°. Signs by quadrant: all positive in I, only sin in II, only tan in III, only cos in IV.",
-   "te": "sin = ఎదుటి భుజం/కర్ణం, cos = ఆసన్న భుజం/కర్ణం, tan = ఎదుటి భుజం/ఆసన్న భుజం. 0°, 30°, 45°, 60°, 90° లకు sin = 0, 1/2, 1/√2, √3/2, 1; cos కు ఇదే వరుస వెనక నుంచి; tan = 0, 1/√3, 1, √3, నిర్వచించలేదు. π రేడియన్లు = 180°; కాబట్టి 1 రేడియన్ సుమారు 57.3°. పాదాల వారీ గుర్తులు: I లో అన్నీ ధనాత్మకం, II లో sin మాత్రమే, III లో tan మాత్రమే, IV లో cos మాత్రమే."
+   "en": "sin = opposite/hypotenuse, cos = adjacent/hypotenuse, tan = opposite/adjacent. sin of 0°, 30°, 45°, 60°, 90° = 0, 1/2, 1/√2, √3/2, 1; cos is the same list backwards; tan = 0, 1/√3, 1, √3, not defined. π radians = 180°, so 1 radian is about 57.3°. Signs by quadrant: all positive in I; in II only sin and cosec; in III only tan and cot; in IV only cos and sec.",
+   "te": "sin = ఎదుటి భుజం/కర్ణం, cos = ఆసన్న భుజం/కర్ణం, tan = ఎదుటి భుజం/ఆసన్న భుజం. 0°, 30°, 45°, 60°, 90° లకు sin = 0, 1/2, 1/√2, √3/2, 1; cos కు ఇదే వరుస వెనక నుంచి; tan = 0, 1/√3, 1, √3, నిర్వచించబడలేదు. π రేడియన్లు = 180°; కాబట్టి 1 రేడియన్ సుమారు 57.3°. పాదాల వారీ గుర్తులు: I లో అన్నీ ధనాత్మకం, II లో sin, cosec మాత్రమే; III లో tan, cot మాత్రమే; IV లో cos, sec మాత్రమే."
   },
   {
    "topic": "Standard identities and complementary angles",
@@ -339,7 +340,7 @@
   },
   {
    "topic": "Geometry: familiarity with elementary geometric figures and facts: triangle and its various kinds of centres, congruence and similarity of triangles, circle and its chords, tangents, angles subtended by chords of a circle, common tangents to two or more circles",
-   "en": "An exterior angle of a triangle equals the two opposite interior angles. For triangle ABC: angle BIC = 90° + A/2 at the incentre; in an acute triangle, angle BOC = 2A at the circumcentre and angle BHC = 180° − A at the orthocentre. Right triangle: the circumcentre is the mid-point of the hypotenuse. The angle between a tangent and a chord equals the angle in the alternate segment.",
+   "en": "An exterior angle of a triangle equals the sum of the two opposite interior angles. For triangle ABC: angle BIC = 90° + A/2 at the incentre; in an acute triangle, angle BOC = 2A at the circumcentre and angle BHC = 180° − A at the orthocentre. Right triangle: the circumcentre is the mid-point of the hypotenuse. The angle between a tangent and a chord equals the angle in the alternate segment.",
    "te": "త్రిభుజ బాహ్య కోణం ఎదుటి రెండు అంతర కోణాల మొత్తానికి సమానం. త్రిభుజం ABC లో: అంతర కేంద్రం వద్ద కోణం BIC = 90° + A/2; అల్పకోణ త్రిభుజంలో పరికేంద్రం వద్ద కోణం BOC = 2A, లంబ కేంద్రం వద్ద కోణం BHC = 180° − A. లంబకోణ త్రిభుజంలో పరికేంద్రం కర్ణం మధ్య బిందువు. స్పర్శరేఖ, జ్యా మధ్య కోణం ఏకాంతర వృత్తఖండంలోని కోణానికి సమానం."
   },
   {
@@ -379,8 +380,8 @@
   },
   {
    "topic": "Tier-II reasoning: semantic series, number series, figural series and trends",
-   "en": "Keep four lists ready: squares 1, 4, 9, 16, 25; cubes 1, 8, 27, 64, 125; primes 2, 3, 5, 7, 11, 13; triangular numbers 1, 3, 6, 10, 15. If one line of differences does not explain a series, split it into odd and even places. Word series follow dictionary order. Figure series: follow one element at a time through all the frames.",
-   "te": "నాలుగు జాబితాలు సిద్ధంగా ఉంచుకోండి: వర్గాలు 1, 4, 9, 16, 25; ఘనాలు 1, 8, 27, 64, 125; ప్రధాన సంఖ్యలు 2, 3, 5, 7, 11, 13; త్రిభుజ సంఖ్యలు 1, 3, 6, 10, 15. ఒక వరుస తేడాలతో శ్రేణి తేలకపోతే, దాన్ని బేసి, సరి స్థానాలుగా విడదీయండి. పదాల శ్రేణి నిఘంటువు క్రమంలో ఉంటుంది. బొమ్మల శ్రేణి: అన్ని ఫ్రేముల్లో ఒక్కో అంశాన్ని విడిగా అనుసరించండి."
+   "en": "Keep four lists: squares 1, 4, 9, 16, 25; cubes 1, 8, 27, 64, 125; primes 2, 3, 5, 7, 11, 13; triangular numbers 1, 3, 6, 10, 15. If one line of differences fails, split the series into odd and even places. Word series follow a logical order (size, stage, sequence of events: seed, plant, tree) or, when the question says so, dictionary order; check both. Figure series: follow one element at a time.",
+   "te": "నాలుగు జాబితాలు: వర్గాలు 1, 4, 9, 16, 25; ఘనాలు 1, 8, 27, 64, 125; ప్రధాన సంఖ్యలు 2, 3, 5, 7, 11, 13; త్రిభుజ సంఖ్యలు 1, 3, 6, 10, 15. తేడాలతో తేలకపోతే బేసి, సరి స్థానాలుగా విడదీయండి. పదాల శ్రేణి తార్కిక క్రమంలో (పరిమాణం, దశ, సంఘటనల వరుస; ఉదా. విత్తనం, మొక్క, చెట్టు) లేదా ప్రశ్న చెబితే నిఘంటువు క్రమంలో ఉంటుంది; రెండూ పరీక్షించండి. బొమ్మల శ్రేణి: ఒక్కో అంశాన్ని విడిగా అనుసరించండి."
   },
   {
    "topic": "Tier-II reasoning: symbolic operations, numerical operations, word building, coding and de-coding",
@@ -399,8 +400,8 @@
   },
   {
    "topic": "Vocabulary",
-   "en": "Learn words in families from one root: 'bene' (good) gives benefit, benevolent, benefactor; 'mal' (bad) gives malice, malfunction, malnutrition. Write ten new words a day with one sentence of your own for each. Cover the meanings and test yourself the next morning, after three days and after a week.",
-   "te": "ఒకే మూలం నుంచి వచ్చే పదాలను కుటుంబాలుగా నేర్చుకోండి: 'bene' (మంచి) నుంచి benefit, benevolent, benefactor; 'mal' (చెడు) నుంచి malice, malfunction, malnutrition. రోజుకు పది కొత్త పదాలను, ఒక్కోదానికి మీ సొంత వాక్యంతో రాయండి. అర్థాలను మూసి మరుసటి ఉదయం, మూడు రోజుల తర్వాత, వారం తర్వాత మిమ్మల్ని పరీక్షించుకోండి."
+   "en": "Learn words in families from one root: 'bene' (well) gives benefit, benevolent, benefactor; 'mal' (bad) gives malice, malfunction, malnutrition. Write ten new words a day with one sentence of your own for each. Cover the meanings and test yourself the next morning, after three days and after a week.",
+   "te": "ఒకే మూలం నుంచి వచ్చే పదాలను కుటుంబాలుగా నేర్చుకోండి: 'bene' (బాగా) నుంచి benefit, benevolent, benefactor; 'mal' (చెడు) నుంచి malice, malfunction, malnutrition. రోజుకు పది కొత్త పదాలను, ఒక్కోదానికి మీ సొంత వాక్యంతో రాయండి. అర్థాలను మూసి మరుసటి ఉదయం, మూడు రోజుల తర్వాత, వారం తర్వాత మిమ్మల్ని పరీక్షించుకోండి."
   },
   {
    "topic": "Grammar",
@@ -414,8 +415,8 @@
   },
   {
    "topic": "Synonyms / homonyms and their correct usage",
-   "en": "Learn sound-alike pairs with one sentence each: accept (take), except (leaving out); affect (verb), effect (noun); principal (head, main), principle (rule); stationary (not moving), stationery (paper and pens); complement (completes), compliment (praise). For synonyms, put the option into the sentence: the right one keeps both the meaning and the tone.",
-   "te": "ఒకేలా వినిపించే జంటలను ఒక్కో వాక్యంతో నేర్చుకోండి: accept (తీసుకోవడం), except (మినహా); affect (క్రియ), effect (నామవాచకం); principal (అధిపతి, ముఖ్యమైన), principle (సూత్రం); stationary (కదలని), stationery (కాగితం, పెన్నులు); complement (పూర్తి చేసేది), compliment (ప్రశంస). సమానార్థకాలకు ఆప్షన్‌ను వాక్యంలో పెట్టి చూడండి: సరైనది అర్థాన్నీ, ధ్వనినీ మార్చదు."
+   "en": "Sound-alike pairs, one sentence each: accept (take), except (leaving out); affect (usually a verb), effect (usually a noun; but 'effect a change' = bring it about); principal (head, main), principle (rule); stationary (not moving), stationery (paper and pens); complement (completes), compliment (praise). For synonyms, put the option in the sentence: the right one keeps meaning and tone.",
+   "te": "ఒకేలా వినిపించే జంటలు, ఒక్కో వాక్యంతో: accept (తీసుకోవడం), except (మినహా); affect (సాధారణంగా క్రియ), effect (సాధారణంగా నామవాచకం; 'effect a change' = సాధించడం); principal (అధిపతి, ముఖ్యమైన), principle (సూత్రం); stationary (కదలని), stationery (కాగితం, పెన్నులు); complement (పూర్తి చేసేది), compliment (ప్రశంస). సమానార్థకాలకు ఆప్షన్‌ను వాక్యంలో పెట్టండి: సరైనది అర్థం, ధోరణి (tone) మార్చదు."
   },
   {
    "topic": "Antonyms and their correct usage",
@@ -459,8 +460,8 @@
   },
   {
    "topic": "Conversion into direct / indirect narration",
-   "en": "'Said to' becomes 'told'. Add 'that'; for a question use 'if' or the question word; for an order use 'to'. When the reporting verb is in the past, the tense goes one step back: is → was, will → would, has → had. A universal truth keeps its tense (He said that the earth moves round the sun). Words shift: now → then, today → that day, tomorrow → the next day, here → there, this → that.",
-   "te": "'Said to' → 'told'. 'that' చేర్చండి; ప్రశ్నకు 'if' లేదా ప్రశ్న పదం; ఆజ్ఞకు 'to'. Reporting verb భూతకాలంలో ఉంటే కాలం ఒక మెట్టు వెనక్కి వెళ్తుంది: is → was, will → would, has → had. సార్వత్రిక సత్యానికి కాలం మారదు (He said that the earth moves round the sun). పదాలు మారతాయి: now → then, today → that day, tomorrow → the next day, here → there, this → that."
+   "en": "'Said to' becomes 'told' for a statement, 'asked' for a question, and 'ordered', 'told' or 'requested' for an order. Then add 'that', 'if' / the question word, or 'to'. If the reporting verb is past, tense goes one step back: is → was, will → would, has → had. A universal truth keeps its tense. Words shift: now → then, today → that day, tomorrow → the next day, here → there, this → that.",
+   "te": "ప్రకటనకు 'Said to' → 'told'; ప్రశ్నకు 'asked'; ఆజ్ఞకు 'ordered', 'told' లేదా 'requested'. తర్వాత 'that', 'if' / ప్రశ్న పదం, లేదా 'to' చేర్చండి. Reporting verb భూతకాలంలో ఉంటే కాలం ఒక మెట్టు వెనక్కి వెళ్తుంది: is → was, will → would, has → had. సార్వత్రిక సత్యానికి కాలం మారదు. పదాలు మారతాయి: now → then, today → that day, tomorrow → the next day, here → there, this → that."
   },
   {
    "topic": "Shuffling of sentence parts",
@@ -505,7 +506,7 @@
   {
    "topic": "Computer Basics: computer memory, memory organization, back up devices, PORTs, Windows Explorer, keyboard shortcuts",
    "en": "1 byte = 8 bits; 1 KB = 1024 bytes; 1 MB = 1024 KB; 1 GB = 1024 MB; 1 TB = 1024 GB. RAM forgets when the power goes; ROM keeps its data. Back-up: pen drive, external hard disk, cloud. Ports: USB, HDMI, Ethernet. Keys: Ctrl + C copy, Ctrl + V paste, Ctrl + X cut, Ctrl + Z undo, Ctrl + S save, Ctrl + A select all, F2 rename, Alt + Tab switch windows, Windows key + E opens File Explorer.",
-   "te": "1 byte = 8 bits; 1 KB = 1024 bytes; 1 MB = 1024 KB; 1 GB = 1024 MB; 1 TB = 1024 GB. కరెంట్ పోతే RAM డేటాను మరచిపోతుంది; ROM ఉంచుకుంటుంది. బ్యాకప్: పెన్ డ్రైవ్, హార్డ్ డిస్క్, క్లౌడ్. పోర్టులు: USB, HDMI, Ethernet. కీలు: Ctrl + C కాపీ, Ctrl + V పేస్ట్, Ctrl + X కట్, Ctrl + Z అన్‌డూ, Ctrl + S సేవ్, Ctrl + A అన్నీ ఎంచుకోవడం, F2 పేరు మార్చడం, Alt + Tab విండో మార్చడం, Windows + E ఫైల్ ఎక్స్‌ప్లోరర్."
+   "te": "1 byte = 8 bits; 1 KB = 1024 bytes; 1 MB = 1024 KB; 1 GB = 1024 MB; 1 TB = 1024 GB. కరెంట్ పోతే RAM మరచిపోతుంది; ROM ఉంచుకుంటుంది. బ్యాకప్: పెన్ డ్రైవ్, ఎక్స్‌టర్నల్ హార్డ్ డిస్క్, క్లౌడ్. పోర్టులు: USB, HDMI, Ethernet. కీలు: Ctrl + C కాపీ, Ctrl + V పేస్ట్, Ctrl + X కట్, Ctrl + Z అన్‌డూ, Ctrl + S సేవ్, Ctrl + A అన్నీ ఎంచుకో, F2 పేరు మార్చడం, Alt + Tab విండో మార్చడం, Windows + E ఫైల్ ఎక్స్‌ప్లోరర్."
   },
   {
    "topic": "Software: Windows Operating system including basics of Microsoft Office like MS Word, MS Excel and Power Point etc.",

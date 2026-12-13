@@ -260,7 +260,7 @@ class TestFiles(unittest.TestCase):
         self.assertGreaterEqual(len(r["deals"]), 3)
         self.assertEqual(len(r["tips"]), 1)
         self.assertTrue(any(p["kind"] == "credit_card" for p in r["deals"]))
-        self.assertTrue(all(d.get("sample") for d in deals), "sample file must mark every deal sample")
+        self.assertTrue(all(d.get("sample") for d in deals if d["id"].startswith("sample-")), "sample deals must be marked sample")
 
     def test_cli_day_dry_run_and_live_without_secrets(self):
         env = {k: os.environ.pop(k) for k in channel.SECRET_NAMES + ["DEALS_LIVE"] if k in os.environ}

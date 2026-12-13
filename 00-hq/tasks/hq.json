@@ -2169,5 +2169,121 @@
    "rules": 5
   },
   "tries": 1
+ },
+ {
+  "id": "R-hq-mentor-20261213",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Guru",
+  "title": "Weekly mentor review: the one move worth the most money next week",
+  "details": "Act as the mentor in 00-hq/marketing/skills/mentor.md and write exactly its 5 sections (scoreboard, one metric, one move with the quoted YC or Paul Graham line it follows, one thing to stop, one risk). Use only numbers from the repo files given; say 'no data' otherwise. Under 250 words. Advice for Akhil to decide; nothing is done or sent.",
+  "read": [
+   "00-hq/marketing/skills/mentor.md",
+   "00-hq/marketing/gtm/README.md",
+   "00-hq/revenue/received.csv",
+   "00-hq/launch/readiness.json",
+   "00-hq/SOFT-LAUNCH.md"
+  ],
+  "status": "review",
+  "created": "2026-12-13T00:00:00Z",
+  "recurring": "mentor",
+  "playbook": "business-strategist",
+  "updated": "2026-12-12T19:52:15Z",
+  "kind": "review",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 3,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/R-hq-mentor-20261213.md"
+ },
+ {
+  "id": "R-hq-pm-20261213",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Disha",
+  "title": "Sunday product plan: next week's 5 agent items and Akhil's 3 smallest steps",
+  "details": "Follow your SOP. Use only ids that exist in the roadmap and launch files. Money and launch blockers first.",
+  "read": [
+   "00-hq/SOFT-LAUNCH.md",
+   "00-hq/ROADMAP.md#L14-L70"
+  ],
+  "status": "review",
+  "created": "2026-12-13T00:00:00Z",
+  "recurring": "pm",
+  "playbook": "product-manager",
+  "kind": "reasoning",
+  "context_chars": 20000,
+  "updated": "2026-12-12T18:58:02Z",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-hq-pm-20261213.md"
+ },
+ {
+  "id": "K419",
+  "world": "hq",
+  "priority": "P2",
+  "owner": "Editor",
+  "title": "Find every doc line that still calls a NEW Hugging Face Docker/Gradio Space free",
+  "details": "Since ~July 2026 Hugging Face needs a paid plan (PRO) to create a new Gradio or Docker Space (facts rows 108/167/210 in 00-hq/audit/facts.md). List each line in the files given that still says or implies a new n8n, Activepieces or agent Space is free. One row per finding: file, quoted text, suggested rewording 'Docker Space needs HF PRO (paid); see C89'. Ignore lines about Spaces that already exist (A120 router) and ticked [x] history. Do not invent lines; quote exactly.",
+  "read": [
+   "00-hq/agent-engine/SETUP.md",
+   "00-hq/research/always-on-agents-2026-11-13.md",
+   "00-hq/LINKS.md",
+   "00-hq/PLAN.md"
+  ],
+  "context_chars": 20000,
+  "status": "review",
+  "created": "2026-12-13T08:50:00Z",
+  "output": "00-hq/knowledge/K419.md",
+  "kind": "review",
+  "updated": "2026-12-13T08:43:53Z",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 1
+ },
+ {
+  "id": "K420",
+  "world": "hq",
+  "priority": "P2",
+  "owner": "Disha",
+  "title": "A447 lane-S: plain-English status of its check (quality, kit links, smoke, nuclei report, first lane-S run)",
+  "details": "Read the A447 roadmap line and the logs given. For each of the 5 parts of its Check, write done / not done / unknown with the exact log line or file that proves it. No guesses; say unknown when no line proves it.",
+  "read": [
+   "00-hq/ROADMAP.md#L14-L20",
+   "00-hq/log/2026-12-12.md",
+   "00-hq/log/2026-12-13.md"
+  ],
+  "context_chars": 20000,
+  "status": "review",
+  "created": "2026-12-13T08:50:00Z",
+  "output": "00-hq/knowledge/K420.md",
+  "kind": "reasoning",
+  "min_items": 5,
+  "updated": "2026-12-13T08:41:32Z",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  }
  }
 ]

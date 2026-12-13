@@ -85,6 +85,7 @@ jobs:
         with: { node-version: "22" }
       - run: node 00-hq/design/vibecheck.test.mjs
       - run: node 00-hq/design/theme.test.mjs
+      - run: python3 00-hq/design/test_tap.py   # tap feedback copies + tags on every public page (Akhil, 12 Dec 2026)
       - run: node 00-hq/agents/tooling.test.mjs
       - run: node 00-hq/mods/smoke.test.mjs
       - run: node 00-hq/agent-engine/flows/test_b4_review_replies.js
@@ -95,7 +96,7 @@ jobs:
       - run: node 00-hq/agent-engine/flows/test_b5_deal_checker.js
       - run: node 00-hq/agent-engine/flows/test_hq_morning_brief.js
       - run: python3 00-hq/agents/test_council.py && python3 00-hq/agents/test_live_status.py
-      - run: KL_RETRY_WAIT=0 python3 00-hq/agents/test_runner.py && KL_RETRY_WAIT=0 python3 00-hq/agents/test_quality.py && python3 00-hq/agents/test_feeder.py  # A479 routing + quality gates
+      - run: KL_RETRY_WAIT=0 python3 00-hq/agents/test_runner.py && KL_RETRY_WAIT=0 python3 00-hq/agents/test_quality.py && python3 00-hq/agents/test_feeder.py && python3 00-hq/agents/test_team.py  # A479 routing + quality gates; A491 legal/advisory teams
 
   site-chat:
     # A303: chat function tests (fake model + fake and real local Netlify Blobs store) and the local 50-user load test.
@@ -107,23 +108,38 @@ jobs:
         with: { node-version: "22" }
       - run: npm ci --no-audit --no-fund
         working-directory: 00-hq/site
+      - run: node --test 00-hq/site/tests/kit-pay.test.mjs  # kit checkout, Razorpay API mocked
       - run: node 00-hq/site/tests/chat.test.mjs && node 00-hq/site/tests/limiter.test.mjs && node 00-hq/site/tests/limiter_blobs.test.mjs && node 00-hq/site/tests/load_chat.mjs && node --test 00-hq/site/tests/app-pay.test.mjs
 
   site-taps:
     # Every customer tap on the Kalpa Labs site at 390 px, light + dark: nothing covered,
     # no field off-screen, tap targets >= 44 px, chat buttons open the typing box.
     runs-on: ubuntu-24.04  # pinned 13 Nov 2026: ubuntu-latest is 26.04, Playwright 1.56 has no Chromium for it
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install playwright==1.56.0 && python -m playwright install --with-deps chromium
+      - run: pip install playwright==1.56.0 pyyaml==6.0.3 pillow==12.3.0 openpyxl==3.1.5 && python -m playwright install --with-deps chromium
       - run: python 00-hq/site/tests/test_tap_sweep.py
       - run: python 00-hq/site/tests/test_tap_sweep.py /botbhai/add-ons/ /botbhai/add-ons/starter-pack/ /botbhai/add-ons/win-back/ /botbhai/add-ons/annual-plan/ /botbhai/add-ons/website-glow-up/
       - run: python 00-hq/site/tests/test_seo.py
       - run: python 00-hq/site/tests/test_form_ux.py
       - run: python 00-hq/site/tests/test_chat_button.py
+      - name: Tap feedback at 390 px (light, dark, reduced motion) on the site, apps, tracker, BotBhai, Tab Lifeboat, Ledger Peaks
+        run: |
+          python 00-hq/design/test_tap_feel.py --shots /tmp/tap-shots
+          (cd 03-kits/tracker-app && python build.py --only ssc-cgl --out /tmp/trk)
+          python 00-hq/design/test_tap_feel.py --site /tmp/trk /ssc-cgl/
+          python 06-finops/site/build.py
+          python 00-hq/design/test_tap_feel.py --site 06-finops/site/_dist /
+          node 04-extensions/site/build.mjs
+          python 00-hq/design/test_tap_feel.py --site 04-extensions/site/_dist /index.html /terms.html
+          (cd 01-botbhai/botbhai && python build.py salon)
+          python 00-hq/design/test_tap_feel.py --site 01-botbhai/botbhai/web/dist / /legal/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: tap-shots, path: /tmp/tap-shots, retention-days: 7, if-no-files-found: ignore }
 
   botbhai:
     runs-on: ubuntu-24.04  # pinned 13 Nov 2026: ubuntu-latest is 26.04, Playwright 1.56 has no Chromium for it
@@ -196,6 +212,24 @@ jobs:
       - name: Explainer clip data + checks (A201, video tests skip without ffmpeg)
         working-directory: 03-kits/explainers
         run: python test_clips.py
+
+  kit-shop:
+    # Exam kits on sale: syllabus/date data vs the official texts, and every shop page at 390 px (light + dark taps,
+    # contrast, SEO, the self-hosted Telugu font). Added 10 Dec 2026 so the pages buyers see are tested on every push.
+    runs-on: ubuntu-24.04  # pinned 13 Nov 2026: ubuntu-latest is 26.04, Playwright 1.56 has no Chromium for it
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4   # the pay-page test renders the checkout function's page with node
+        with: { node-version: "22" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends libreoffice-calc-nogui
+      - run: pip install openpyxl==3.1.5 pyyaml==6.0.3 pytest==9.1.1 playwright==1.56.0 && python -m playwright install --with-deps chromium
+      - name: Kit data vs the official syllabus texts and dates
+        run: python -m pytest -q 03-kits/engine/tests
+      - name: Kit shop pages (content, prices, CSP, font, 390 px tap sweep light + dark)
+        run: python -m pytest -q 03-kits/shop/test_shop.py
 
   kit-addons:
     runs-on: ubuntu-24.04  # pinned like the other jobs: Playwright 1.56 has no Chromium for 26.04

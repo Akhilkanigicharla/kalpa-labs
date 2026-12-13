@@ -1,0 +1,26 @@
+[
+ {
+  "id": "R-advisory-unit-economics-20261217",
+  "owner": "Ganit",
+  "title": "Unit economics and break-even per product (Thursday)",
+  "status": "todo",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "facts_check",
+  "scores": null,
+  "vigil_notes": "FIX:\n- price ₹23.58 is not in the price files or the repo files given\n- price ₹975.42 is not in the price files or the repo files given\n- price ₹47.18 is not in the price files or the repo files given\n- price ₹1,951.82 is not in the price files or the repo files given\n- price ₹70.78 is not in the price files or the repo files given",
+  "last_error": null,
+  "tries": 2
+ },
+ {
+  "id": "R-advisory-pricing-20261214",
+  "owner": "Mudra",
+  "title": "Weekly pricing review against recorded rival prices (Monday)",
+  "status": "todo",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "facts_check",
+  "scores": null,
+  "vigil_notes": "FIX:\n- price ₹525 is not in the price files or the repo files given\n- price ₹1,950 is not in the price files or the repo files given\n- price ₹430 is not in the price files or the repo files given",
+  "last_error": null,
+  "tries": 2
+ }
+]

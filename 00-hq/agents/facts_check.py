@@ -14,7 +14,7 @@ Standard library only.
 import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-PRICE_FILES = ["01-botbhai/docs/sales/prices.json", "03-kits/shop/shop.json", "06-finops/README.md"]
+PRICE_FILES = ["00-hq/agents/company-facts.md", "01-botbhai/docs/sales/prices.json", "03-kits/shop/shop.json", "06-finops/README.md"]
 
 # (label, pattern). Matched case-insensitively per line; skipped when the line says UNVERIFIED or the repo files say it too.
 BANNED = [
@@ -26,6 +26,10 @@ BANNED = [
     ("whatsapp api claim", r"\b(?:official\s+whatsapp(?:\s+business)?\s+api|whatsapp\s+business\s+api|built on (?:the )?(?:official )?whatsapp)"),
     ("savings %", r"(?:\b(?:save|saves|saving|cut|cuts|reduce[sd]?|boost[s]?|increase[sd]?|more|fewer|less)\b[^.\n]{0,30}?\b\d{1,3}\s?(?:-|–|to)?\s?\d{0,3}\s?%[^.\n]{0,25}?\b(?:costs?|bills?|spend|bookings?|sales|revenue|leads?|no-shows?|customers?|profits?|savings|footfall|enquiries)|\b\d{1,3}\s?(?:-|–|to)\s?\d{1,3}\s?%\s+(?:savings|cheaper|more bookings|more sales))"),
 ]
+# 12 Dec 2026 (Akhil: "Does our business agents know that"): nothing is on sale until company-facts.md says so, so a line that
+# names a price and says it can be bought now is a false claim.
+SALE_CLAIM = r"\b(?:buy now|order now|shop now|pay now|purchase now|available now|now available|on sale now|now on sale|get it (?:now|today)|grab (?:it|yours)|checkout now)\b"
+PRICED = r"(?:₹|\bRs\.?\s?|\bINR\s?|\$|€)\s?\d"
 PLACEHOLDER = r"(\[(?:PRICE|AMOUNT|NUMBER|X+)\]|\bTBD\b|lorem ipsum|<insert|\bXXX+\b)"  # [Name]/{{name}} are merge fields, not gaps
 MONEY = r"(?:₹|\bRs\.?\s?|\bINR\s?)\s?(\d[\d,]*(?:\.\d+)?)"
 
@@ -63,6 +67,9 @@ def check(draft, context="", root=ROOT, allowed=None, kind=""):
             m = re.search(pat, low, re.I)
             if m and m.group(0).strip() not in ctx_low:
                 issues.append(f"{label}: \"{m.group(0).strip()[:60]}\" is not backed by the repo files (cut it or mark it UNVERIFIED)")
+        m = re.search(SALE_CLAIM, low)
+        if m and re.search(PRICED, line, re.I):
+            issues.append(f"sale claim: \"{m.group(0)}\" next to a price, but nothing is on sale yet (company-facts.md): write 'opens soon'")
         m = re.search(PLACEHOLDER, line, re.I)
         if m:
             issues.append(f"unfinished placeholder \"{m.group(0)[:30]}\"")

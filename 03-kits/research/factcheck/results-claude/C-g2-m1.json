@@ -1,0 +1,326 @@
+[
+ {
+  "id": "tgpsc-group-2:mem0",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "study advice only, no factual claim",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem1",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "study advice only, no factual claim",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem2",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "study advice only, no factual claim",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem3",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook; advice to check member lists on official sites is sound",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem4",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook: NCERT Class 9-10 science (boiling point vs pressure; NaHCO3, Na2CO3, acetic acid)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem5",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook: NCERT Class 6/10 nutrition (A night blindness, B1 beriberi, C scurvy, D rickets, K delayed clotting)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem6",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook / ISRO record: Aryabhata 19 Apr 1975; Chandrayaan-1 22 Oct 2008; MOM launch 5 Nov 2013, Mars orbit 24 Sep 2014; Chandrayaan-3 landing 23 Aug 2023 near lunar south pole",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem7",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook: Stockholm 1972, Rio 1992, Paris 2015, Montreal 1987 (ozone), Kyoto 1997 (GHG)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem8",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook / Disaster Management Act 2005 ss.3, 14, 25 (NDMA-PM, SDMA-CM, DDMA-Collector/DM/Deputy Commissioner); 2025 amendment did not change these chairs",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem9",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook: 7 continents, 5 oceans, Equator, Tropics of Cancer and Capricorn; Telugu adds the tropic names, same meaning",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem10",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook: NCERT Class 9/11 drainage (east-flowing peninsular, west-flowing Narmada/Tapi, Himalayan Indus/Ganga/Brahmaputra)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem11",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "study advice only, no factual claim",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem12",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://theprint.in/india/telangana-govt-to-appoint-committee-to-look-into-reorganisation-of-districts-cm/2825196/ (12 Jan 2026: 33 districts, only a committee proposed); https://telanganatoday.com/revanth-reddy-signals-policy-shift-on-districts-reorganisation (6 Apr 2026: Centre bars boundary changes until 31 Mar 2027, judicial commission only after that); https://en.wikipedia.org/wiki/List_of_districts_of_Telangana (33). Godavari north / Krishna south: textbook geography",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem13",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook: Sangeet Natak Akademi classical dance list and states",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem14",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook / Telangana GO 2014 declaring Bathukamma and Bonalu state festivals; Medaram biennial; crafts by place match GI/Telangana Tourism listings",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem15",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook: Pampa court poet of Arikesari II (Vemulawada Chalukya); Palkuriki Somanatha; Bammera Pothana, Andhra Maha Bhagavatamu; C. Narayana Reddy Jnanpith 1988",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem16",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "study advice; Socio-Economic Outlook is the Telangana Planning Department's annual publication",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem17",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook / India Code: SC and ST (Prevention of Atrocities) Act 1989; Rights of Persons with Disabilities Act 2016; Transgender Persons (Protection of Rights) Act 2019",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem18",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "study advice only, no factual claim",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem19",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation (python3): 50, 33.33, 25, 20, 16.67, 12.5",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem20",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "study advice only, no factual claim",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem21",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook: NCERT Themes in Indian History Part I (Harappan sites, Great Bath at Mohenjo-daro, Lothal dockyard)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem22",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook: NCERT (Vedas order, Mahavira 24th Tirthankara, Lumbini, Bodh Gaya, Sarnath, Kushinagar)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem23",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook: NCERT (Maurya and Gupta succession; Fa-Hien visited under Chandragupta II; Megasthenes Indica; Arthashastra attributed to Kautilya/Chanakya)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem24",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook: NCERT (Shore Temple, Badami/Aihole/Pattadakal, Brihadeeswara by Rajaraja I, Harsha at Kanauj, Hiuen Tsang, Banabhatta)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem25",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook: NCERT (Delhi Sultanate 1206-1526 dynasties; Chishti saints; Bhakti saints)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem26",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook: NCERT (Mughal succession, Panipat 1526, Fatehpur Sikri, Taj Mahal, Red Fort)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem27",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook: Vijayanagara 1336, Bahmani 1347, Shivaji coronation Raigad 1674, Amuktamalyada, Talikota 1565",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem28",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook: Vasco da Gama Calicut 1498; Permanent Settlement 1793; Subsidiary Alliance (Wellesley); Bentinck Regulation XVII of 1829; Dalhousie, Doctrine of Lapse, Bombay-Thane railway 16 Apr 1853",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem29",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook: Brahmo Samaj 1828; Arya Samaj 1875; Satyashodhak Samaj 1873; SNDP 1903; Sadhujana Paripalana Sangham 1907; Self-Respect Movement 1925; Bahishkrit Hitakarini Sabha 20 Jul 1924; Mahad satyagraha 20 Mar 1927",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem30",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook: NCERT modern India dates",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem31",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (Telugu Akademi Telangana history): Satavahana-Ikshvaku-Vishnukundin order; Kotilingala early coins; Hala Gathasaptasati; Gautamiputra Satakarni; Ikshvaku capital Vijayapuri",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem32",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook; UNESCO inscription of Ramappa (Rudreswara) Temple July 2021; Charminar 1591 by Muhammad Quli Qutb Shah; Kakatiya fall 1323",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem33",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook / Telangana Tourism festival listings (Nagoba at Keslapur, Medaram, Edupayala)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem34",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook: Asaf Jahi 1724-1948, Nizam-ul-Mulk Asaf Jah I to Mir Osman Ali Khan; Osmania University 1918; Salar Jung I Diwan 1853-1883",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-2:mem35",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (Telangana Group 2 Paper III syllabus names Vetti; vetti forced unpaid labour, bhagela bonded farm servant)",
+  "confidence": "high"
+ }
+]

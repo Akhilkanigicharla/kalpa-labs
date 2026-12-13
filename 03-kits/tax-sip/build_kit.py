@@ -118,20 +118,23 @@ def tax_sheet(wb):
     label(ws, "A4", "Gross salary for the year (₹)", bold=True); inp(ws, "B4", 1300000)
     label(ws, "A5", "Your age band", bold=True); inp(ws, "B5", "Below 60", "@")
     dv = DataValidation(type="list", formula1="=Rules!$A$27:$A$29", allow_blank=False); ws.add_data_validation(dv); dv.add("B5")
+    label(ws, "A6", "Is a parent you insure 60 or older?", bold=True); inp(ws, "B6", "No", "@")
+    pv = DataValidation(type="list", formula1='"No,Yes"', allow_blank=False); ws.add_data_validation(pv); pv.add("B6")
     label(ws, "A7", "Old regime deductions (the sheet applies the caps)", bold=True, color=HERO)
-    ded = [("Sec 123 (was 80C): PF, PPF, ELSS, LIC, tuition… (cap ₹1,50,000)", 150000, 150000), ("Sec 126 (was 80D): health insurance (cap ₹1,00,000 incl. parents)", 0, 100000),
+    ded = [("Sec 123 (was 80C): PF, PPF, ELSS, LIC, tuition… (cap ₹1,50,000)", 150000, 150000), ("Sec 126 (was 80D): health insurance for you, spouse, children (cap ₹25,000; ₹50,000 if you are 60+)", 0, 'IF($B$5="Below 60",25000,50000)'),
+           ("Sec 126 (was 80D): health insurance for parents (cap ₹25,000; ₹50,000 if a parent is 60+)", 0, 'IF($B$6="Yes",50000,25000)'),
            ("HRA exemption, Rule 279 (from the HRA tab)", "=HRA!B12", None), ("Sec 22 (was 24(b)): home-loan interest, self-occupied (cap ₹2,00,000)", 0, 200000),
-           ("Sec 124(3) (was 80CCD(1B)): own NPS (cap ₹50,000)", 0, 50000), ("Other deductions you're sure of", 0, None)]
+           ("Sec 124 (was 80CCD(1B)): your own extra NPS, over and above Sec 123 (cap ₹50,000)", 0, 50000), ("Other deductions you're sure of", 0, None)]
     ws["B7"] = "You enter"; ws["C7"] = "Counted"
     for i, (t, v, cap) in enumerate(ded, 8):
         label(ws, f"A{i}", t)
         if isinstance(v, str): out(ws, f"B{i}", v)
         else: inp(ws, f"B{i}", v)
         out(ws, f"C{i}", f"=MIN(MAX(0,B{i}),{cap})" if cap else f"=MAX(0,B{i})")
-    label(ws, "A14", "Total old-regime deductions (₹)", bold=True); out(ws, "C14", "=SUM(C8:C13)", bold=True)
-    ws["B16"] = "New regime"; ws["C16"] = "Old regime"
-    for c in ("B16", "C16"): ws[c].font = Font(name="Arial", bold=True, color="FFFFFF"); ws[c].fill = PatternFill("solid", fgColor=MADDER)
-    R = tax_block(ws, 17, "$B$4", "$C$14", "$B$5")
+    label(ws, "A15", "Total old-regime deductions (₹)", bold=True); out(ws, "C15", "=SUM(C8:C14)", bold=True)
+    ws["B17"] = "New regime"; ws["C17"] = "Old regime"
+    for c in ("B17", "C17"): ws[c].font = Font(name="Arial", bold=True, color="FFFFFF"); ws[c].fill = PatternFill("solid", fgColor=MADDER)
+    R = tax_block(ws, 18, "$B$4", "$C$15", "$B$5")
     label(ws, "A27", "Lower tax under", bold=True); out(ws, "B27", f'=IF(B{R["total"]}<=C{R["total"]},"New regime","Old regime")', "@", bold=True)
     label(ws, "A28", "You save (₹ a year)", bold=True); out(ws, "B28", f"=ABS(B{R['total']}-C{R['total']})", bold=True)
     label(ws, "A30", "Check", bold=True)

@@ -1,0 +1,48 @@
+[
+ {
+  "id": "R-advisory-unit-economics-20261217",
+  "owner": "Ganit",
+  "title": "Unit economics and break-even per product (Thursday)",
+  "status": "todo",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "facts_check",
+  "scores": null,
+  "vigil_notes": "FIX:\n- price ₹23.58 is not in the price files or the repo files given\n- price ₹975.42 is not in the price files or the repo files given\n- price ₹47.18 is not in the price files or the repo files given\n- price ₹1,951.82 is not in the price files or the repo files given\n- price ₹70.78 is not in the price files or the repo files given",
+  "last_error": null,
+  "tries": 2
+ },
+ {
+  "id": "R-advisory-pricing-20261214",
+  "owner": "Mudra",
+  "title": "Weekly pricing review against recorded rival prices (Monday)",
+  "status": "todo",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "facts_check",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 3,
+   "complete": 4,
+   "rules": 2
+  },
+  "vigil_notes": "FIX:\n- source `partizion.io/pricing` does not exist in the repo; cite only files you were given\n- source `aisensy.com/pricing` does not exist in the repo; cite only files you were given\n- source `wati.io/pricing` does not exist in the repo; cite only files you were given\n- source `miosalon.com/pricing` does not exist in the repo; cite only files you were given\n- source `testbook.com/pass` does not exist in the repo; cite only files you were given",
+  "last_error": null,
+  "tries": 2
+ },
+ {
+  "id": "D-C132",
+  "owner": "Mantri",
+  "title": "Decision brief for C132: b6 · (5 min, decide, phone) Consulting extras (A478): (1) AI policy pack price: ",
+  "status": "review",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "vigil_notes": null,
+  "last_error": null,
+  "tries": null
+ }
+]

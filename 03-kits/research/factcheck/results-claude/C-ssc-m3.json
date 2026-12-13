@@ -1,0 +1,335 @@
+[
+ {
+  "id": "ssc-cgl:mem80",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook English grammar (clause types, subordinators); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem81",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook usage (accept/except, affect/effect incl. 'effect a change', principal/principle, stationary/stationery, complement/compliment); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem82",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (negative prefixes un-, in-, im-, il-, ir-, dis-, non-); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem83",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook grammar ('between you and me', 'senior to', 'discuss' takes no 'about'); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem84",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (correlative pairs incl. hardly...when, no sooner...than); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem85",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook spelling (seize/weird/species as exceptions; letter doubling in accommodate, committee, occurrence, embarrass, necessary checked); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem86",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook idiom meanings; Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem87",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook word roots (-cide, -cracy, -phobia, -logy); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem88",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (parallel form, redundancy 'return back', 'repeat again'); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem89",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook passive voice; each tense pair checked; Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem90",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook reported speech (reporting verbs, backshift, universal truth, time/place words); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem91",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "exam technique; word-order points are textbook; Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem92",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "exam technique (cohesion cues); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem93",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "exam technique; Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem94",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text ssc-cgl-official-2026.txt para 13.11.3.1 (ctx wording matches) + exam technique; Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem95",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook science (CO2 from fossil fuels and warming; deforestation, soil erosion and floods); ctx matches saved official text ssc-cgl-official-2026.txt para 13.11.4.1; Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem96",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook science (rusting needs oxygen and moisture; salt lowers freezing/melting point of ice; sound needs a medium, light does not); ctx matches saved official text ssc-cgl-official-2026.txt para 13.11.4.1; Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem97",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text ssc-cgl-official-2026.txt para 13.11.4.1 lists History, Culture, Geography, Economic Scene, General policy, scientific research (six); capitals Kathmandu, Thimphu, Dhaka, Male are stable textbook facts; Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem98",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook computer organisation (ALU, CU, registers; I/O devices); ctx matches saved official text ssc-cgl-official-2026.txt para 13.11.5.1; Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem99",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (byte/KB..TB binary units, RAM volatile, ROM non-volatile, Windows shortcuts); Win+E confirmed at support.microsoft.com File Explorer page; F2 rename is standard Windows; Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem100",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook Office basics; F5 = start from first slide confirmed at support.microsoft.com PowerPoint shortcuts page; Ctrl+H replace in Word, = starts Excel formulas, .docx/.xlsx/.pptx standard; Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem101",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook internet basics (URL parts, HTTPS encryption, To/Cc/Bcc, download/upload, e-banking safety); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem102",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook networking (hub/switch/router/modem, LAN/MAN/WAN, HTTP(S), FTP, SMTP, POP3/IMAP, TCP/IP, DNS); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem103",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook cyber security definitions; ctx matches saved official text ssc-cgl-official-2026.txt para 13.11.5.4; Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem104",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text ssc-cgl-official-2026.txt para 13.9.10.2 (about 2000 key depressions, 15 minutes) and para 16.2 (error limits exist); computation 2000/15 = 133.3; home row textbook; Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem105",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook statistics (NCERT Class 11 Statistics for Economics: primary/secondary data, classification bases, table parts, class mark, ogive); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem106",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook formulas (grouped mean, median, mode; partition values); computation: AM 6.5, GM 6, HM 5.538 for 4 and 9, GM^2 = AM x HM = 36; Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem107",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook dispersion; computation confirmed mean deviation is minimised at the median; Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem108",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook moments, beta coefficients, Pearson and Bowley skewness, kurtosis classes; Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem109",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook; computation confirmed r unchanged under origin/scale change (positive scales), byx*bxy = r^2; Spearman and Yule's Q formulas standard; Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem110",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook probability rules, Bayes' theorem and three definitions; Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem111",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook; computation: normal 68.27/95.45/99.73 percent; exponential (rate 2) simulated mean 0.50, variance 0.25 = 1/lambda, 1/lambda^2; Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem112",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook sampling theory (standard error sigma/sqrt n, finite population correction sqrt((N-n)/(N-1))); method list consistent with saved official text ssc-cgl-official-2026.txt para 13.11.6.8; Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem113",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook inference (estimator properties, Type I/II errors, power, Z/t/F/chi-square use, df (r-1)(c-1), 1.96 for 95 percent); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem114",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook ANOVA degrees of freedom (one-way k-1, N-k, N-1; two-way without replication r-1, c-1, (r-1)(c-1)); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem115",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook time series components, models and methods; Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem116",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook index numbers; computation: Fisher index passes time reversal (product 1.0) and factor reversal (equals value ratio) tests on random data; Telugu matches",
+  "confidence": "high"
+ }
+]

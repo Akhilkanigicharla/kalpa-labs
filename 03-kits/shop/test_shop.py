@@ -62,7 +62,7 @@ def test_no_dead_buttons_while_links_are_empty(site):
     for p in site[1]:
         h = html(site, p)
         assert not re.search(r'href="(#|)"', h), p
-        if not S.CFG["pay_url"]["kit"]:
+        if not any(S.CFG["pay_url"].values()):
             assert "Payment page opens soon" in h
         if not S.CFG["telegram_url"] and p != f"{S.TAX_ID}/index.html":   # the tax planner has no exam channel
             assert "Telegram channel opens soon" in h
@@ -81,8 +81,29 @@ def test_no_promises_and_no_script(site):
         h = html(site, p).lower()
         text = re.sub(r"<style>.*?</style>|<[^>]+>", " ", h, flags=re.S)
         assert not re.search(r"guarantee|100%|sure success|only today|hurry", text), p
-        assert "<script>" not in h and "<script " not in h.replace('<script type="application/ld+json">', ""), p
+        # the only script is the shared Kalpa tap feedback file (Akhil, 12 Dec 2026), never inline code
+        rest = re.sub(r'<script src="[^"]*tap\.js" defer></script>', "", h.replace('<script type="application/ld+json">', ""))
+        assert "<script>" not in h and "<script " not in rest, p
         assert "default-src 'none'" in h
+
+
+def test_support_email_on_every_page(site):
+    """A customer with a payment or file problem finds the support address on every shop page, the same one the pay page shows."""
+    core = (ROOT / "00-hq/site/netlify/functions/_kits/pay-core.mjs").read_text(encoding="utf-8")
+    assert f'SUPPORT = "{S.SUPPORT}"' in core
+    for p in site[1]:
+        assert f'<a href="mailto:{S.SUPPORT}">{S.SUPPORT}</a>' in html(site, p), p
+
+
+def test_dist_is_fresh_and_the_deployed_copy_matches(tmp_path):
+    """The HQ deploy ships 00-hq/site/kits (git archive of 00-hq/site), not dist: a stale copy once shipped pages without the
+    delivery line or the Telugu font. dist must equal a fresh build, and the site copy must equal dist byte for byte."""
+    out, pages = S.build(tmp_path / "dist")
+    site = ROOT / "00-hq" / "site" / "kits"
+    for p in pages + ["tap.css", "tap.js"] + [f"fonts/{f.name}" for f in (out / "fonts").iterdir()]:
+        fresh = (out / p).read_bytes()
+        assert (S.DIST / p).read_bytes() == fresh, f"{p}: dist is stale, run python3 03-kits/shop/build_shop.py"
+        assert (site / p).read_bytes() == fresh, f"{p}: copy 03-kits/shop/dist/{p} to 00-hq/site/kits/{p}"
 
 
 def test_hostile_text_is_escaped():
@@ -195,6 +216,87 @@ def test_a126_csp_lets_same_origin_fetch_robots(site):
     for p in site[1]:
         assert "connect-src 'self'" in html(site, p)
 
+
+def test_telugu_uses_the_approved_noto_font_and_it_loads(site):
+    """Akhil, 5 Dec 2026: the machine-looking Telugu font was replaced by Noto Sans Telugu. The shop ships that font itself
+    (OFL licence beside it) and its CSP lets it load; without font-src each phone fell back to its own Telugu font."""
+    out = site[0]
+    for f in [*S.TE_FONTS.values(), "OFL-noto.txt"]:
+        assert (out / "fonts" / f).stat().st_size > 1000, f
+    for p in site[1]:
+        h = html(site, p)
+        assert "font-src 'self'" in h and '[lang=te]{font-family:"Noto Sans Telugu"' in h
+        assert '.te{font-family:"Noto Sans Telugu"' in h and "/fonts/noto-sans-telugu-telugu-400-normal.woff2" in h
+
+
+def test_each_kit_can_have_its_own_payment_page(monkeypatch, tmp_path):
+    monkeypatch.setitem(S.CFG, "pay_url", {"kit:tgpsc-group2": "https://rzp.example/g2", "kit:ssc-cgl": "https://rzp.example/cgl", "bundle": "", "institute": ""})
+    out, _ = S.build(tmp_path / "d", BASE)
+    g2, cgl, g3 = ((out / k / "index.html").read_text(encoding="utf-8") for k in ("tgpsc-group2", "ssc-cgl", "tgpsc-group3"))
+    assert 'href="https://rzp.example/g2"' in g2 and "rzp.example/cgl" not in g2
+    assert 'href="https://rzp.example/cgl"' in cgl and "rzp.example/g2" not in cgl
+    assert "rzp.example" not in g3 and "Payment page opens soon" in g3      # a kit without a page never borrows another kit's link
+
+
+def test_buyers_are_told_the_kit_comes_by_email(site):
+    """Akhil chose email delivery (10 Dec 2026): every page with a price says where and when the kit arrives."""
+    for p in site[1]:
+        assert "the kit comes to the email you give on the payment page within 24 hours" in html(site, p), p
+
+
+def test_checkout_on_links_to_our_razorpay_pay_page(monkeypatch, tmp_path):
+    """With shop.json "checkout": true (Razorpay keys set in Netlify), kit and bundle buttons open /kits/pay/<id>/."""
+    monkeypatch.setitem(S.CFG, "checkout", True)
+    out, _ = S.build(tmp_path / "d", "https://kalpalabs.dpdns.org/kits")
+    g2, home = (out / "tgpsc-group2" / "index.html").read_text(encoding="utf-8"), (out / "index.html").read_text(encoding="utf-8")
+    assert 'href="/kits/pay/tgpsc-group2/"' in g2 and 'href="/kits/pay/bundle/"' in g2 and 'href="/kits/pay/bundle/"' in home
+    assert "Payment page opens soon" in g2   # the institute card has no checkout yet
+    if S.tax_on_sale():
+        tax = (out / S.TAX_ID / "index.html").read_text(encoding="utf-8")
+        assert f'href="/kits/pay/{S.TAX_ID}/"' in tax and "/pay/None/" not in tax
+
+
+def test_checkout_price_list_matches_the_shop():
+    """The order function charges only what this file says; it must equal the shop's own kits and approved prices."""
+    got = json.loads(S.CATALOG.read_text(encoding="utf-8"))
+    assert got == S.catalog(S.on_sale(), S.CFG["base"].rstrip("/")), "run python3 03-kits/shop/build_shop.py"
+    assert got["items"]["bundle"]["paise"] == 49900 and {v["paise"] for k, v in got["items"].items() if k != "bundle"} == {19900}
+
+
+def test_razorpay_pay_page_at_390_light_and_dark(tmp_path):
+    """The checkout page the kit buttons open (00-hq/site/netlify/functions/_kits/pay-core.mjs), as a buyer's phone shows it:
+    no sideways scroll, taps >= 44 px, Pay stays off until the 18+ box is ticked. Razorpay's script is blocked here."""
+    from playwright.sync_api import sync_playwright
+    core = ROOT / "00-hq" / "site" / "netlify" / "functions" / "_kits" / "pay-core.mjs"
+    js = (f"import {{ payPage }} from {json.dumps(core.as_uri())};"
+          "const r = payPage('tgpsc-group2', { env: { RAZORPAY_KEY_ID: 'rzp_test_X1', RAZORPAY_KEY_SECRET: 's' } });"
+          "process.stdout.write(await r.text());")
+    html = subprocess.run(["node", "--input-type=module", "-e", js], capture_output=True, text=True, check=True).stdout
+    assert "Pay ₹199 with Razorpay" in html
+    bad = []
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        for scheme in ("light", "dark"):
+            pg = b.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, color_scheme=scheme)
+            pg.route("**/*", lambda r: r.abort() if "razorpay.com" in r.request.url else r.continue_())
+            pg.set_content(html, wait_until="load")
+            if pg.evaluate("document.documentElement.scrollWidth") > 390:
+                bad.append(f"[{scheme}] sideways scroll")
+            for sel in ("label", "#pay", "a.back"):
+                h = pg.eval_on_selector(sel, "e => e.getBoundingClientRect().height")
+                if h < 44:
+                    bad.append(f"[{scheme}] {sel} is {h}px tall")
+            if not pg.is_disabled("#pay"):
+                bad.append(f"[{scheme}] Pay works before the 18+ tick")
+            pg.tap("#age")
+            if pg.is_disabled("#pay"):
+                bad.append(f"[{scheme}] Pay still off after the tick")
+            pg.tap("#pay")          # Razorpay's script is blocked, so the buyer must get a plain message, not a dead button
+            if "did not load" not in pg.inner_text("#msg"):
+                bad.append(f"[{scheme}] no message when the payment window can't load: {pg.inner_text('#msg')!r}")
+            pg.close()
+        b.close()
+    assert not bad, bad
 
 def test_upsc_and_tax_planner_on_sale(site):
     """Akhil, 12 Dec 2026: yes to selling UPSC CSE 2027 and the Salary Tax + SIP Planner at the kit price."""

@@ -1,0 +1,389 @@
+[
+ {
+  "id": "g3:pattern",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text tgpsc-group3-scheme-syllabus-2022.txt (Notification 29/2022 Annexure-III); https://website.tgpsc.gov.in/preview/RElSRUNUUkVDUlVJVE1FTlROT1RJLzI5LTIwMjItR1JPVVAtSUlJLTIwMjIyMDIzMDEyNDE5NDgyOC5wZGY=r95v17a0y2d8i13v (selection by objective written exam)",
+  "confidence": "high"
+ },
+ {
+  "id": "g3:target",
+  "verdict": "OK",
+  "problem": "Note only: Sakshi's rank 92 (301.239) appears in its list of top female rankers; the figure is correct as a rank-mark pair.",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://education.sakshi.com/en/tspsc/education-news/tspsc-group-3-results-2025-check-top-10-scores-173563 (rank 1: 339.239; rank 92: 301.239); https://www.deccanchronicle.com/southern-states/telangana/1370-qualify-in-tgpsc-groupiii-exams-1924825 and https://www.freepressjournal.in/education/tspsc-group-3-final-result-2025-released-at-tgpscgovin-check-provisional-selection-list (1,370 provisionally selected); computation 300/450=66.7%",
+  "confidence": "high"
+ },
+ {
+  "id": "g3:paper0",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text tgpsc-group3-scheme-syllabus-2022.txt (Notification 29/2022 Annexure-III) (Paper I: 150 marks, 11 numbered topics)",
+  "confidence": "high"
+ },
+ {
+  "id": "g3:paper1",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text tgpsc-group3-scheme-syllabus-2022.txt (Notification 29/2022 Annexure-III) (150 = 3x50; sections I, II, III with 5, 10, 5 topics)",
+  "confidence": "high"
+ },
+ {
+  "id": "g3:paper2",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text tgpsc-group3-scheme-syllabus-2022.txt (Notification 29/2022 Annexure-III) (150 = 3x50; sections with 5, 5, 5 topics)",
+  "confidence": "high"
+ },
+ {
+  "id": "g3:guide0.0",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text tgpsc-group3-scheme-syllabus-2022.txt (Notification 29/2022 Annexure-III) (150 MCQ, 2½ h, 150 marks each, total 450); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "g3:guide0.1",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://website.tgpsc.gov.in/preview/RElSRUNUUkVDUlVJVE1FTlROT1RJLzI5LTIwMjItR1JPVVAtSUlJLTIwMjIyMDIzMDEyNDE5NDgyOC5wZGY=r95v17a0y2d8i13v (selection based on written exam marks; qualified candidates called for certificate verification; no interview); https://www.bizzbuzz.news/State/Telangana/tgpsc-group-3-certificate-verification-begins-tomorrow-1376896; Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "g3:guide0.2",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text tgpsc-group3-scheme-syllabus-2022.txt (Notification 29/2022 Annexure-III) (Papers II and III: 150(3x50)); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "g3:guide0.3",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text tgpsc-group3-scheme-syllabus-2022.txt (Notification 29/2022 Annexure-III) and https://website.tgpsc.gov.in/preview/RElSRUNUUkVDUlVJVE1FTlROT1RJLzI5LTIwMjItR1JPVVAtSUlJLTIwMjIyMDIzMDEyNDE5NDgyOC5wZGY=r95v17a0y2d8i13v (no negative marking stated anywhere in scheme or instructions read); https://adda247.com/exams/telangana/tspsc-group-3-syllabus (states no negative marking); Telugu matches",
+  "confidence": "medium"
+ },
+ {
+  "id": "g3:guide0.4",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text tgpsc-group3-scheme-syllabus-2022.txt (Notification 29/2022 Annexure-III) ('The written exam will be conducted in English, Telugu and Urdu'); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "g3:guide1.0",
+  "verdict": "OK",
+  "problem": "Note only: 2,69,483 is the Paper-III attendance; 2,67,921 attended all three papers (Telangana Today, Deccan Chronicle 14 Mar 2025). Either way 'about half' and 'about 1 in 200' hold.",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://telanganatoday.com/telangana-nearly-50-per-cent-skip-group-iii-recruitment-exam (536400 registered; 269483, 50.24%, wrote Paper III); https://www.siasat.com/boys-shine-in-tgpsc-group-iii-only-four-women-in-top-50-ranks-3194872/; https://www.deccanchronicle.com/southern-states/telangana/1370-qualify-in-tgpsc-groupiii-exams-1924825; computation 269483/536400=50.2%, 269483/1370=196.7",
+  "confidence": "high"
+ },
+ {
+  "id": "g3:guide1.1",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://education.sakshi.com/en/tspsc/education-news/tspsc-group-3-results-2025-check-top-10-scores-173563 (339.239); https://www.siasat.com/boys-shine-in-tgpsc-group-iii-only-four-women-in-top-50-ranks-3194872/ (339.24); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "g3:guide1.2",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://telanganatoday.com/tgpsc-to-release-group-iii-exam-general-ranking-list-and-final-keys-from-march-14 and https://www.deccanchronicle.com/southern-states/telangana/249-lakh-qualify-in-telangana-group-3-exam-1866898 (GRL 14 Mar 2025); https://www.freepressjournal.in/education/tspsc-group-3-final-result-2025-released-at-tgpscgovin-check-provisional-selection-list (19 Dec 2025) and https://www.deccanchronicle.com/southern-states/telangana/1370-qualify-in-tgpsc-groupiii-exams-1924825; exam 17-18 Nov 2024; computation ~13.0 months; Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "g3:guide2.0",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation 300/450, 100/150 per paper; Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "g3:guide2.1",
+  "verdict": "OK",
+  "problem": "Note only: 'high, safe aim' is the kit's own judgment (clearly labelled as such); the figures behind it are correct.",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://education.sakshi.com/en/tspsc/education-news/tspsc-group-3-results-2025-check-top-10-scores-173563 (rank 92: 301.239); https://www.deccanchronicle.com/southern-states/telangana/1370-qualify-in-tgpsc-groupiii-exams-1924825 (1,370 selected); Telugu matches",
+  "confidence": "medium"
+ },
+ {
+  "id": "g3:guide3.0",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://website.tgpsc.gov.in/directRecruitment (opened 12 Dec 2026: latest Group-III is 29/2022; 2026 notifications are other posts); https://telanganatoday.com/tag/group-iii (no new Group-III notification); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "g3:guide3.1",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.siasat.com/tgpsc-to-transition-to-computer-based-tests-for-all-exams-3480870/ (1 Jun 2026); https://www.deccanchronicle.com/southern-states/telangana/tgpsc-announces-monthly-job-notifications-shift-to-computer-based-exams-1960539; https://telanganatoday.com/tgpsc-releases-examination-schedule-for-recruitment-tests (28 Sep 2026, all exams CBT); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "g3:guide3.2",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.siasat.com/tgpsc-to-transition-to-computer-based-tests-for-all-exams-3480870/ (OTR compulsory; candidates can update qualifications/certificates once); Telugu matches",
+  "confidence": "medium"
+ },
+ {
+  "id": "g3:guide3.3",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text tgpsc-group3-scheme-syllabus-2022.txt (Notification 29/2022 Annexure-III) (2022 syllabus); https://website.tgpsc.gov.in/directRecruitment (opened 12 Dec 2026: latest Group-III is 29/2022; 2026 notifications are other posts); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "g3:guide4.0",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation 90+40+20=150; exam length 150 min per saved official text tgpsc-group3-scheme-syllabus-2022.txt (Notification 29/2022 Annexure-III); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "g3:guide4.1",
+  "verdict": "OK",
+  "problem": "Note only: the notification calls it Question Booklet Number / Paper Code; 'booklet code' is a fair plain-language rendering.",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://website.tgpsc.gov.in/preview/RElSRUNUUkVDUlVJVE1FTlROT1RJLzI5LTIwMjItR1JPVVAtSUlJLTIwMjIyMDIzMDEyNDE5NDgyOC5wZGY=r95v17a0y2d8i13v (OMR instructions: bubble Hall Ticket Number, Question Booklet Number and Paper Code; whitener/eraser strictly prohibited; sheets not replaced for wrong bubbling); Telugu matches",
+  "confidence": "medium"
+ },
+ {
+  "id": "g3:guide4.2",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://www.siasat.com/tgpsc-group-3-exams-commence-across-telangana-3132891 ('those who arrived late were not allowed entry'); https://telanganatoday.com/all-set-for-group-iii-exam-in-telangana-check-out-the-barred-items-list (no entry after gates close); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "g3:guide5.0",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text tgpsc-group3-scheme-syllabus-2022.txt (Notification 29/2022 Annexure-III) (Annexure-III is the Scheme and Syllabus); source articles listed were opened and carry the numbers cited; Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "g3:stage0",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text tgpsc-group3-scheme-syllabus-2022.txt (Notification 29/2022 Annexure-III); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "g3:stage1",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text tgpsc-group3-scheme-syllabus-2022.txt (Notification 29/2022 Annexure-III); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "g3:stage2",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text tgpsc-group3-scheme-syllabus-2022.txt (Notification 29/2022 Annexure-III); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "g3:stage3",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://website.tgpsc.gov.in/preview/RElSRUNUUkVDUlVJVE1FTlROT1RJLzI5LTIwMjItR1JPVVAtSUlJLTIwMjIyMDIzMDEyNDE5NDgyOC5wZGY=r95v17a0y2d8i13v (certificate verification after written exam); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "g3:date0",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://website.tgpsc.gov.in/directRecruitment (opened 12 Dec 2026: latest Group-III is 29/2022; 2026 notifications are other posts)",
+  "confidence": "high"
+ },
+ {
+  "id": "g3:date1",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://website.tgpsc.gov.in/directRecruitment (opened 12 Dec 2026: latest Group-III is 29/2022; 2026 notifications are other posts)",
+  "confidence": "high"
+ },
+ {
+  "id": "g3:date2",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://website.tgpsc.gov.in/directRecruitment (opened 12 Dec 2026: latest Group-III is 29/2022; 2026 notifications are other posts)",
+  "confidence": "high"
+ },
+ {
+  "id": "g3:date3",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://website.tgpsc.gov.in/directRecruitment (opened 12 Dec 2026: latest Group-III is 29/2022; 2026 notifications are other posts)",
+  "confidence": "high"
+ },
+ {
+  "id": "g3:date4",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://website.tgpsc.gov.in/directRecruitment (opened 12 Dec 2026: latest Group-III is 29/2022; 2026 notifications are other posts)",
+  "confidence": "high"
+ },
+ {
+  "id": "g3:date5",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://website.tgpsc.gov.in/directRecruitment (opened 12 Dec 2026: latest Group-III is 29/2022; 2026 notifications are other posts)",
+  "confidence": "high"
+ },
+ {
+  "id": "g3:date6",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://website.tgpsc.gov.in/directRecruitment (opened 12 Dec 2026: latest Group-III is 29/2022; 2026 notifications are other posts)",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-3:mem70",
+  "verdict": "OK",
+  "problem": "Note only: by period the Vemulawada Chalukyas (c. 8th-10th c.) come before the Mudigonda Chalukyas; the note lists them in the syllabus's wording, which is acceptable.",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text tgpsc-group3-scheme-syllabus-2022.txt (Notification 29/2022 Annexure-III) (topic 1 rulers); textbook (dynasty order); Telugu matches",
+  "confidence": "medium"
+ },
+ {
+  "id": "tgpsc-group-3:mem71",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook: Gathasaptasati attributed to Satavahana king Hala; Vijayapuri at Nagarjunakonda was the Ikshvaku capital, on the Andhra Pradesh (right-bank) side of Nagarjuna Sagar; Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-3:mem72",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook: Ganapatideva-Rudramadevi-Prataparudra; Kakatiya fall 1323 (Tughlaq conquest of Warangal); Ganapatideva moved capital from Hanamkonda to Orugallu/Warangal; Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-3:mem73",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook: Medaram Sammakka-Saralamma jatara is biennial; Ramappa (Rudreswara) Temple inscribed UNESCO World Heritage 2021 (whc.unesco.org/en/list/1570); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-3:mem74",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook: Recherla Velamas of Rachakonda/Devarakonda ruled in the 14th-15th c., after the Kakatiya fall (1323) and before Qutb Shahi rule (1518); Telugu matches",
+  "confidence": "medium"
+ },
+ {
+  "id": "tgpsc-group-3:mem75",
+  "verdict": "OK",
+  "problem": "Minor, not wrong: Muhammad Quli shifted the capital from Golconda to the new city of Hyderabad, where he built Charminar in 1591. 'Ruled from Golconda' is true of the early Qutb Shahis; adding the shift would give students a common exam point.",
+  "fix_en": "Start from two fixed points: the Qutb Shahis first ruled from Golconda; Muhammad Quli moved the capital to the new city of Hyderabad and built Charminar there in 1591. (rest unchanged)",
+  "fix_te": "రెండు స్థిరమైన గుర్తులతో మొదలుపెట్టండి: కుతుబ్‌షాహీలు మొదట గోల్కొండ నుంచి పాలించారు; మహమ్మద్ కులీ రాజధానిని కొత్త నగరం హైదరాబాద్‌కు మార్చి, అక్కడ 1591లో చార్మినార్ కట్టించాడు. (మిగతాది అలాగే)",
+  "basis": "https://en.wikipedia.org/wiki/Charminar (built 1591 by Muhammad Quli Qutb Shah after shifting capital from Golconda to Hyderabad); textbook for Dakhni, peerla panduga, Urs; Telugu matches",
+  "confidence": "medium"
+ },
+ {
+  "id": "tgpsc-group-3:mem76",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook: Osmania University founded 1918 under 7th Nizam Mir Osman Ali Khan; https://en.wikipedia.org/wiki/Sri_Krishna_Devaraya_Andhra_Bhasha_Nilayam (started 1 Sept 1901, Hyderabad); Telugu matches",
+  "confidence": "high"
+ },
+ {
+  "id": "tgpsc-group-3:mem77",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook: Bhagya Reddy Varma led the Adi-Hindu movement; Andhra Mahila Sabha (Nizam State) met with the Andhra Mahasabha from 1930 (Jogipet), distinct from Durgabai Deshmukh's Andhra Mahila Sabha in Madras (1937); Telugu matches",
+  "confidence": "medium"
+ },
+ {
+  "id": "tgpsc-group-3:mem78",
+  "verdict": "OK",
+  "problem": "Note only: 1978 and 1997 events checked from standard Telangana-movement textbook knowledge, not an opened page (the Wikipedia page does not cover them).",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://en.wikipedia.org/wiki/Telangana_movement (TPS 10 of 14 seats 1971; Six-Point Formula 1973; Million March 10 Mar 2011; Sakala Janula Samme Sept 2011; state 2 June 2014); textbook for Jagtial Jaitra Yatra (7 Sept 1978), Bhuvanagiri meeting (8 Mar 1997) and Warangal Declaration (Dec 1997); Telugu matches",
+  "confidence": "medium"
+ }
+]

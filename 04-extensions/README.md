@@ -2,7 +2,7 @@
 
 **What it is:** A Chrome extension that keeps backing up your tabs so they are never lost.
 **Status (13 Oct 2026):** Planned. Agent-only until another world frees a CEO day.
-**Price:** Free 5 uses/day, Pro $3–5/month via Dodo Payments.
+**Price:** Free core (3 spaces); Pro $1.99 a week, $2.99 a month or $12 lifetime (₹99 / ₹149 / ₹599), up to 12 spaces, decided 12 Dec 2026, not on sale yet (payment provider sign-up pending).
 
 ## What's in this folder
 

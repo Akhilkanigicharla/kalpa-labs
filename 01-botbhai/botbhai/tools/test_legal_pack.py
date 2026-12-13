@@ -49,7 +49,8 @@ def checks():
             bad.append(f"index: no link to {p}")
         if 'lang="te"' not in html or not re.search(r"[ఀ-౿]{3}", html):
             bad.append(f"{p}: no Telugu summary")
-        if "noindex" not in html or "<script" in html:
+        # the only script allowed is the shared Kalpa tap feedback file (same origin, no inline code)
+        if "noindex" not in html or "<script" in html.replace('<script src="/tap.js" defer></script>', ""):
             bad.append(f"{p}: must be noindex and script-free (draft, strict CSP)")
         if "Draft." not in html or "C23" not in html:
             bad.append(f"{p}: draft banner missing")

@@ -33,6 +33,10 @@ def render(data: dict) -> str:
     tokens = TOKENS.read_text(encoding="utf-8")
     html = html.replace('<link rel="stylesheet" href="../../00-hq/design/tokens.css">', f"<style>{tokens}</style>")
     html = html.replace('<link rel="stylesheet" href="lp.css">', f"<style>{_css()}</style>")
+    for f, tag in (("tap.css", '<link rel="stylesheet" href="../../00-hq/design/tap.css">'),    # Kalpa tap feedback, inlined
+                   ("tap.js", '<script src="../../00-hq/design/tap.js" defer></script>')):  # so the report stays one file
+        body = (TOKENS.parent / f).read_text(encoding="utf-8")
+        html = html.replace(tag, f"<style>{body}</style>" if f.endswith(".css") else f"<script>{body}</script>")
     js = (DESIGN / "lp.js").read_text(encoding="utf-8")
     html = html.replace('<script src="lp.js"></script>', f"<script>{js}</script>")
     html = re.sub(r'<a class="btn btn-ghost" href="landing.html"[^>]*>.*?</a>', "", html)

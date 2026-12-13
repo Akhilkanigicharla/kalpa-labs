@@ -59,7 +59,8 @@ def seo_head(name, title, desc):
 
 def page(src, name, title, desc):
     t = (DESIGN / src).read_text()
-    t = t.replace("../../00-hq/design/tokens.css", "vendor/tokens.css")
+    for f in ("tokens.css", "tap.css", "tap.js"):  # tap.*: Kalpa tap feedback
+        t = t.replace(f"../../00-hq/design/{f}", f"vendor/{f}")
     t = t.replace('href="landing.html"', 'href="/"').replace('href="xray.html"', 'href="/sample-x-ray"')
     t = t.replace('class="logo" href="#"', 'class="logo" href="/"')
     t = re.sub(r"<title>.*?</title>", f"<title>{html.escape(title)}</title>", t, count=1, flags=re.S)
@@ -81,7 +82,7 @@ def page(src, name, title, desc):
 NOT_FOUND = """<!doctype html>
 <html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Page not found · Ledger Peaks</title><meta name="robots" content="noindex">
-<link rel="stylesheet" href="/vendor/tokens.css"><link rel="stylesheet" href="/lp.css"></head>
+<link rel="stylesheet" href="/vendor/tokens.css"><link rel="stylesheet" href="/lp.css"><link rel="stylesheet" href="/vendor/tap.css"><script src="/vendor/tap.js" defer></script></head>
 <body><main class="wrap" style="padding:48px 0"><h1>This page is not here</h1>
 <p>The link may be old. <a href="/" style="display:inline-flex;min-height:44px;align-items:center">Go to Ledger Peaks home</a></p></main></body></html>
 """
@@ -100,7 +101,8 @@ Prices for paid plans are not live yet. Uploaded files are deleted after 14 days
 def build():
     shutil.rmtree(DIST, ignore_errors=True)
     (DIST / "vendor/fonts").mkdir(parents=True)
-    shutil.copy(ROOT / "00-hq/design/tokens.css", DIST / "vendor/tokens.css")
+    for f in ("tokens.css", "tap.css", "tap.js"):
+        shutil.copy(ROOT / "00-hq/design" / f, DIST / "vendor" / f)
     for f in FONTS:
         shutil.copy(ROOT / "00-hq/design/fonts" / f, DIST / "vendor/fonts" / f)
     css = (DESIGN / "lp.css").read_text().replace("../../00-hq/design/fonts/", "vendor/fonts/")

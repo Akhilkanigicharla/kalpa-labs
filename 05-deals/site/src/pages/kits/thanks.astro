@@ -1,18 +1,20 @@
 ---
 // Razorpay Payment Page → "Redirect after payment" → https://<site>/kits/thanks/  (Razorpay adds ?razorpay_payment_id=…)
 import Base from "../../layouts/Base.astro";
+import { CONTACT } from "../../lib/kits";
 ---
 <Base title="Thank you | Kalpa Kits" description="Your kit is ready." lang="en" path="/kits/thanks/" noAlt noindex>
   <h1>Thank you!</h1>
-  <div class="card" id="box" aria-live="polite"><p id="msg">Confirming your payment…</p><div id="go" hidden>
+  <div class="card" id="box" aria-live="polite" data-support={CONTACT.support}><p id="msg">Confirming your payment…</p><div id="go" hidden>
     <p id="copyrow"><a class="btn" id="copy" href="#" rel="noopener">Open your kit (Make a copy)</a></p>
     <p><a id="pdf" href="#">Download your guide (PDF)</a></p>
     <p class="muted small">Bookmark this page: the links keep working. Your Razorpay receipt has your payment ID.</p></div></div>
-  <p class="muted small">Problem? Email aakhiil51458@gmail.com with your payment ID. <a href="/legal/refunds/">Refunds</a> · <a href="/legal/delivery/">Delivery</a></p>
+  <p class="muted small">Problem? Email {CONTACT.support} with your payment ID. <a href="/legal/refunds/">Refunds</a> · <a href="/legal/delivery/">Delivery</a></p>
   <script>
     import { POLL_DELAYS_MS } from "../../lib/poll";
     const p = new URLSearchParams(location.search).get("razorpay_payment_id") || new URLSearchParams(location.search).get("p") || "";
     const msg = document.getElementById("msg")!, go = document.getElementById("go")!;
+    const SUPPORT = document.getElementById("box")!.dataset.support || "";
     let tries = 0;
     async function check() {
       if (!/^pay_[A-Za-z0-9]{6,40}$/.test(p)) { msg.textContent = "We couldn't find a payment ID in this link. Please use the link from your payment, or email us."; return; }
@@ -32,7 +34,7 @@ import Base from "../../layouts/Base.astro";
           (document.getElementById("pdf") as HTMLAnchorElement).href = "/api/kit-guide?p=" + encodeURIComponent(p);
           go.hidden = false; return;
         }
-        if (s.state === "review") { msg.textContent = "We've received your payment and are checking it by hand. Email aakhiil51458@gmail.com with your payment ID (" + p + ") and we'll reply within 2 working days."; return; }
+        if (s.state === "review") { msg.textContent = "We've received your payment and are checking it by hand. Email " + SUPPORT + " with your payment ID (" + p + ") and we'll reply within 2 working days."; return; }
         if (s.state === "refunded") { msg.textContent = "This payment was refunded, so the kit link is closed. Questions? Email us with your payment ID (" + p + ")."; return; }
       } catch (e) { /* offline: retry */ }
       if (tries < POLL_DELAYS_MS.length) setTimeout(check, POLL_DELAYS_MS[tries++]);

@@ -2566,7 +2566,7 @@
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-13T06:30:00Z",
   "tries": 0,
   "min_items": 5,
@@ -2587,7 +2587,9 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/K411.md"
+  "output": "00-hq/knowledge/K411.md",
+  "reviewed": "2026-12-13T10:38:18Z",
+  "review_note": "Drifted: listed syllabus lines 1-5 (regions, continents, Bronze Age, Buddhism) instead of lines 26-30; notes 26-30 were already written from checked sources"
  },
  {
   "world": "b3",
@@ -2614,7 +2616,7 @@
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-13T08:30:00Z",
   "tries": 0,
   "min_items": 5,
@@ -2625,13 +2627,15 @@
    "03-kits/exam-kits/exams/ts-dsc-sgt.json"
   ],
   "title": "A418 research: facts for TS DSC SGT Part VII 'Social Studies (content)' lines 31-35",
-  "details": "For Part VII Social Studies lines 31-35 (papers[0].sections[6].topics[30:35]), list 4-5 exam facts per line at NCERT/SCERT Telangana Classes 6-10 level. One row per fact: n | line | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources or percentages; keep every date and number exactly as the source gives it."
+  "details": "For Part VII Social Studies lines 31-35 (papers[0].sections[6].topics[30:35]), list 4-5 exam facts per line at NCERT/SCERT Telangana Classes 6-10 level. One row per fact: n | line | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources or percentages; keep every date and number exactly as the source gives it.",
+  "review_note": "Not needed: Claude wrote notes 31-35 from checked sources on 13 Dec 2026 (A418).",
+  "updated": "2026-12-13T10:45:00Z"
  },
  {
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-13T04:40:00Z",
   "tries": 2,
   "min_items": 5,
@@ -2652,7 +2656,9 @@
    "complete": 4,
    "rules": 5
   },
-  "output": "00-hq/knowledge/K414.md"
+  "output": "00-hq/knowledge/K414.md",
+  "reviewed": "2026-12-13T10:38:18Z",
+  "review_note": "Read notes 21-25: no fact flagged; matches the kit (1498, 1858, 1853, 1885, 1948, 1961)"
  },
  {
   "world": "b3",
@@ -2687,7 +2693,7 @@
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-13T06:45:00Z",
   "tries": 0,
   "min_items": 5,
@@ -2708,13 +2714,15 @@
    "complete": 3,
    "rules": 5
   },
-  "output": "00-hq/knowledge/K416.md"
+  "output": "00-hq/knowledge/K416.md",
+  "reviewed": "2026-12-13T10:38:18Z",
+  "review_note": "Read notes 26-30: no fact flagged; matches the kit"
  },
  {
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-13T06:45:00Z",
   "tries": 0,
   "min_items": 5,
@@ -2727,13 +2735,15 @@
   "updated": "2026-12-13T08:45:40Z",
   "model": "nvidia/nemotron-3.5-super-vl:free",
   "vmodel": "openai/gpt-oss-120b",
-  "output": "00-hq/knowledge/K417.md"
+  "output": "00-hq/knowledge/K417.md",
+  "reviewed": "2026-12-13T10:38:18Z",
+  "review_note": "Lines 36-40 right lines this time; standard textbook economics definitions, kept as UNVERIFIED drafts for the notes"
  },
  {
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-13T06:45:00Z",
   "tries": 0,
   "min_items": 5,
@@ -2752,6 +2762,40 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/K418.md"
+  "output": "00-hq/knowledge/K418.md",
+  "reviewed": "2026-12-13T10:38:18Z",
+  "review_note": "Lines 41-45 right lines; standard textbook definitions (mixed economy, GNP/NNP), kept as UNVERIFIED drafts"
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "todo",
+  "created": "2026-12-13T10:45:00Z",
+  "tries": 0,
+  "min_items": 5,
+  "kind": "long",
+  "id": "K421",
+  "owner": "Goldfish",
+  "read": [
+   "03-kits/exam-kits/memory/ts-dsc-sgt.json#L634-L660"
+  ],
+  "title": "A418 goldfish review: TS DSC SGT Part VII Social memory notes 31-35 (a civics teacher's read)",
+  "details": "The excerpt holds 5 notes (socialism, secularism, right to property, child rights; foreign policy, Panchsheel, NAM, Commonwealth, SAARC; UNO organs and agencies, UDHR, environment summits; road safety and the Motor Vehicles Act; Telangana handlooms, crafts, monuments, performing arts, sports), each with 'en' and 'te'. Read as a school civics teacher (SCERT Telangana Classes 6-10). Write exactly 5 numbered rows, one per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu does not match the English. Do not invent errors; write ok when it is right."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "todo",
+  "created": "2026-12-13T10:45:00Z",
+  "tries": 0,
+  "min_items": 16,
+  "kind": "long",
+  "id": "K422",
+  "owner": "Echo",
+  "read": [],
+  "title": "A418 research: facts for TS DSC SGT Part VII 'Social Studies (content)' lines 46-49",
+  "details": "The 4 syllabus lines are quoted here, use only these: line 46: Economics: Economic Growth and Development: Economic Growth, Economic development – concept, Indicators, Factors influencing Economic Development, Economic Development in India; line 47: Economics: Indian Economy: Characteristic of Indian Economy before Independence: Indian Economy since independence – organized and unorganized Sectors. Population in India – birth and death rate – occupational distribution of population in India and Telangana; line 48: Economics: Human Resource Development: Meaning of Human Resource Development – Role of Education and Health in Economic development – Human Development Index. Agriculture Sector in India: Importance – Characteristics of Indian agriculture, causes for low productivity, measures to increase agriculture productivity in India, Land reforms in India – Green Revolution; line 49: Economics: Industrial Sector: Role of Industrial Sector in Indian Economy – Classification of Industries. Tertiary Sector: Role and importance of Service Sector in Indian Economy. Problems of Indian Economy: Poverty, unemployment and regional disparities. Planning: Meaning and definition – Five Year Plans in India. Disaster management and types of disaster and natural disasters. Give 5 exam facts per line (n | line | fact | source | confidence); mark UNVERIFIED unless the source is in the repo. Do not repeat earlier lines."
  }
 ]

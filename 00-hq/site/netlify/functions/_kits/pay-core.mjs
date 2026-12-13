@@ -12,6 +12,7 @@ import CATALOG from "./catalog.json" with { type: "json" };
 
 const API = "https://api.razorpay.com/v1";
 export const SUPPORT = "hustlerlobo29@gmail.com"; // support email Akhil chose for kit buyers (4 Dec 2026)
+export const TERMS_VERSION = "draft-0.3-2026-12-13"; // legal read 13 Dec: the pay box also accepts the Terms, Refund and Delivery pages
 export const BY_MAIL = "Your kit comes to this email within 24 hours";
 const ID = /^[A-Za-z0-9_]{6,40}$/;
 const hits = new Map(); // per function copy: ip -> timestamps (a cheap brake on order spam; Razorpay orders cost nothing)
@@ -76,10 +77,10 @@ export async function createOrder(req, { env = process.env, fetchImpl = fetch, i
   const b = await readJson(req);
   const p = b && product(String(b.kit || ""));
   if (!p) return json(400, { error: "Unknown kit." });
-  if (b.age !== "yes") return json(400, { error: "Please tick the 18+ / parent or guardian box first." });
+  if (b.age !== "yes") return json(400, { error: "Please tick the box first (18+ or parent/guardian, and the terms)." });
   const receipt = `kit-${b.kit}-${Date.now().toString(36)}`.slice(0, 40);
   const r = await rzp("/orders", k, { method: "POST", fetchImpl, body: {
-    amount: p.paise, currency: "INR", receipt, notes: { kit: b.kit, kit_name: p.name, age_consent: "yes", delivery: "email" } } });
+    amount: p.paise, currency: "INR", receipt, notes: { kit: b.kit, kit_name: p.name, age_consent: "yes", terms_accepted: TERMS_VERSION, accepted_at: new Date().toISOString(), delivery: "email" } } });
   if (!r.ok || !ID.test(r.j.id || "") || r.j.amount !== p.paise) {
     console.error("razorpay order failed", r.status, r.j && r.j.error && r.j.error.code);
     return json(502, { error: "We could not start the payment. Nothing was charged. Please try again in a minute." });
@@ -139,10 +140,10 @@ button{background:var(--accent);color:var(--accent-fg)}button[disabled]{opacity:
 <p class="mute"><a href="${esc(back)}">← Back to the ${esc(p.name)}</a></p>
 <h1>Pay for the ${esc(p.name)}</h1>
 <div class="card"><p class="price">₹${p.paise / 100}</p><p class="mute">One payment, no expiry. ${BY_MAIL}: the one you type in the Razorpay window. Payments are handled by Razorpay; we never see your card or UPI PIN.</p>
-${on ? `<label><input type="checkbox" id="age"> I am 18 or older, or I am the parent or guardian buying for a student under 18.</label>
+${on ? `<label><input type="checkbox" id="age"> I am 18 or older, or I am the parent or guardian buying for a student under 18, and I agree to the <a href="/terms">Terms</a>, <a href="/refunds">Refund and cancellation policy</a> and <a href="/shipping">Delivery policy</a> (<a href="/privacy">Privacy notice</a>).</label>
 <button id="pay" type="button" disabled>Pay ₹${p.paise / 100} with Razorpay</button>` : `<p id="off"><b>Payments open soon.</b> Please check back shortly.</p>`}
 <p id="msg" role="status" aria-live="polite"></p></div>
-<p class="mute">Something wrong? Write to ${SUPPORT}. If a kit file fails or a formula is wrong, we fix it within 48 hours or refund in full within 7 days.</p>
+<p class="mute">Something wrong? Write to ${SUPPORT}. If the link fails or a formula is wrong, tell us within 7 days of paying: we fix it within 48 hours, or refund in full if we can't or you prefer.</p>
 <a class="back" href="${esc(back)}">Back to the kit page</a>
 </main>
 ${on ? `<script nonce="${nonce}" src="https://checkout.razorpay.com/v1/checkout.js" defer></script>

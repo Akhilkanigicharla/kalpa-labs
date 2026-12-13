@@ -106,6 +106,7 @@ test("pay page: on-sale item has the 18+ tick, checkout.js with a nonce, strict 
   assert.match(csp, /script-src 'nonce-N0nce' https:\/\/checkout\.razorpay\.com/);
   assert.match(csp, /frame-ancestors 'none'/);
   assert.match(html, /kalpa-unlock:/, "stores the unlock for the app");
+  for (const page of ["/terms", "/refunds", "/shipping", "/privacy"]) assert.match(html, new RegExp(`href="${page}"`), "the pay box accepts the policies (legal read 13 Dec)");
   assert.equal(r.headers.get("x-robots-tag"), "noindex");
 });
 

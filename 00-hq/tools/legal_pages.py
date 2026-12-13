@@ -10,7 +10,7 @@ import html, os, re
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SITE = os.path.join(ROOT, "00-hq", "site")
-VERSION = "Draft 0.2 · 13 December 2026"
+VERSION = "Draft 0.3 · 13 December 2026"
 EMAIL = "aakhiil51458@gmail.com"  # business and legal contact, grievance officer (Akhil, 13 Dec)
 SUPPORT = "hustlerlobo29@gmail.com"  # refunds, delivery and help (Akhil, 13 Dec)
 SELLER = "Kalpa Labs, a sole proprietorship of Akhil Kanigicharla"
@@ -25,10 +25,14 @@ def todo(text):
     return f'<mark class="todo">[To decide: {html.escape(text)}]</mark>'
 
 
-CONTACT = (f"<p>{SELLER}, {ADDRESS}. Udyam registration {UDYAM}.</p>"
-           f'<p>Help with an order, refunds and delivery: <a href="mailto:{SUPPORT}">{SUPPORT}</a>.</p>'
-           f'<p>Business and legal matters: <a href="mailto:{EMAIL}">{EMAIL}</a>. Grievance officer: Akhil Kanigicharla, '
-           "at the same email. We acknowledge every complaint within 48 hours and resolve it within one month.</p>")
+# 13 Dec 2026 legal read (E-Commerce Rules 2020 r.4; Razorpay contact-page rules): a street address, a customer-care phone and
+# hours, and the grievance officer's designation; from 1 Jan 2027 every complainant gets a copy of the recorded complaint.
+CONTACT = (f"<p>{SELLER}, {ADDRESS}. Postal address: {todo('street address and PIN in Hyderabad, no PO box')}. Udyam registration {UDYAM}.</p>"
+           f'<p>Help with an order, refunds and delivery: <a href="mailto:{SUPPORT}">{SUPPORT}</a>, phone {todo("customer-care mobile number")}, '
+           f"{todo('support hours, for example Monday to Saturday 10:00 to 18:00 IST')}.</p>"
+           f'<p>Business and legal matters: <a href="mailto:{EMAIL}">{EMAIL}</a>. Grievance officer: Akhil Kanigicharla, Proprietor, '
+           "at the same email. We acknowledge every complaint within 48 hours, email you a copy of your complaint with a "
+           "complaint number, and resolve it within one month.</p>")
 
 TERMS = f"""
 <h2>Who we are</h2>
@@ -39,14 +43,14 @@ TERMS = f"""
 <table>
 <thead><tr><th scope="col">Product</th><th scope="col">Price</th><th scope="col">What you get</th></tr></thead>
 <tbody>
-<tr><td>Exam kits</td><td>₹199 a kit, ₹499 for the bundle</td><td>A study sheet and guide for one exam, sent to your email</td></tr>
+<tr><td>Exam kits</td><td>₹199 a kit; ₹499 for all 6 (TGPSC Group 2, TGPSC Group 3, GATE 2027 CS, SSC CGL, UPSC CSE 2027, and the Salary Tax + SIP Planner 2026-27)</td><td>A study sheet and guide for one exam (or the planner), sent to the email you give at payment within 24 hours</td></tr>
 <tr><td>Kalpa Photo Studio</td><td>₹99 (India), $4.99 (outside India)</td><td>Passport and visa photos without the preview mark, on one device for 30 days</td></tr>
 <tr><td>Telugu naming kit (Kalpa Jyotish)</td><td>₹199</td><td>A printable kit of birth star, name syllable, names and naming-ceremony days</td></tr>
 <tr><td>Bhasha Kids family pack</td><td>$9.99</td><td>All Telugu and Hindi lessons on one device</td></tr>
 <tr><td>Kalpa QR shop stand</td><td>₹399</td><td>A printed table stand with your Google review code and UPI code</td></tr>
 <tr><td>BotBhai setups, plans and add-ons</td><td>As quoted in your written agreement</td><td>Services for your business, under a separate agreement you sign</td></tr>
 <tr><td>Agent template</td><td>₹299 or $9; ₹499 or $15 with a setup call</td><td>The agent runner, a second agent that checks each draft, a beginner setup guide that uses free AI keys, and two Claude skills, sent as a download. The setup-call version adds a 20-minute call and 7 days of email help.</td></tr>
-<tr><td>Tab Lifeboat Pro</td><td>As shown in the extension</td><td>Covered by the terms on the Tab Lifeboat site</td></tr>
+<tr><td>Tab Lifeboat Pro</td><td>$1.99 (₹99) a week or $2.99 (₹149) a month, renewing until you cancel; or $12 (₹599) once for lifetime</td><td>Pro features in the extension; renewals and cancelling as in our <a href="/refunds">refund and cancellation policy</a></td></tr>
 </tbody>
 </table>
 <p>A product is on sale only when its page shows a working buy button. The price shown at checkout is the full price you pay. Kalpa Labs is not registered under GST, so no GST is added.</p>
@@ -59,6 +63,7 @@ TERMS = f"""
 <h2>What our products do not promise</h2>
 <ul>
 <li><b>Exam kits</b> are study aids. They don't promise marks, ranks or selection, and exam names belong to their conducting bodies, which don't endorse us.</li>
+<li><b>The Salary Tax + SIP Planner</b> is a planning calculator. It is not tax, investment or financial advice and does not recommend any security or fund.</li>
 <li><b>Photo Studio</b> checks each photo against the official rule on the date shown. The office that takes your application makes the final decision on your photo.</li>
 <li><b>Kalpa Jyotish and the naming kit</b> give traditional guidance only, with no health, legal or money predictions. Please confirm the ceremony time with your family priest.</li>
 </ul>
@@ -69,12 +74,12 @@ TERMS = f"""
 <h2>Changes</h2>
 <p>We will post any change here with a new date. A change does not affect an order you have already paid for.</p>
 <h2>Law and courts</h2>
-<p>Indian law applies. Courts at Hyderabad, Telangana have jurisdiction.</p>
+<p>Indian law applies. For business customers, only the courts at Hyderabad, Telangana have jurisdiction. If you are a consumer, this does not take away your right to complain to a Consumer Commission where you live or work, or any other right under the Consumer Protection Act, 2019.</p>
 """
 
 REFUNDS = f"""
 <h2>How to ask for a refund</h2>
-<p>Email <a href="mailto:{SUPPORT}?subject=Refund">{SUPPORT}</a> with your payment ID and what went wrong. We reply within 48 hours.</p>
+<p>Email <a href="mailto:{SUPPORT}?subject=Refund">{SUPPORT}</a> with your payment ID and what went wrong. We reply within 48 hours and decide within 7 days. If we can't settle it, you can also contact the National Consumer Helpline at consumerhelpline.gov.in.</p>
 <p>Approved refunds go back to the way you paid, usually within 5 to 7 working days. If money left your account but the payment failed, your bank or Razorpay usually returns it on its own; write to us if it hasn't arrived within 7 working days.</p>
 <h2>Cancelling an order</h2>
 <p>A digital product can't be cancelled after payment, because it reaches you straight away or within 24 hours. You can still ask for a refund under the rules below. A QR shop stand can be cancelled for a full refund, with no charge, until we start printing it. Once printing starts it is made for your shop only, so it can't be cancelled.</p>
@@ -82,16 +87,19 @@ REFUNDS = f"""
 <table>
 <thead><tr><th scope="col">Product</th><th scope="col">Refund rule</th></tr></thead>
 <tbody>
-<tr><td>Exam kits</td><td>Works or refund within 7 days: if the copy link fails or a formula is wrong, we fix it within 48 hours or refund in full.</td></tr>
+<tr><td>Exam kits</td><td>If the link fails or a formula is wrong, tell us within 7 days of paying. We fix it within 48 hours; if we can't, or you prefer, we refund in full.</td></tr>
 <tr><td>Kalpa Photo Studio</td><td>Refund in full if you ask within 7 days of paying and it doesn't work as described.</td></tr>
 <tr><td>Telugu naming kit</td><td>Refund in full if you ask within 7 days of paying and it doesn't work as described.</td></tr>
 <tr><td>Bhasha Kids family pack</td><td>Refund in full if you ask within 7 days of paying and it doesn't work as described.</td></tr>
 <tr><td>Kalpa QR shop stand</td><td>If it arrives damaged, with a code that doesn't scan, or with details different from what you approved, send us a photo within 7 days of delivery. We replace it free or refund in full, whichever you choose. If it arrives later than our stated delivery time, you can ask for a full refund instead.</td></tr>
-<tr><td>BotBhai</td><td>As written in your signed agreement. You can ask for a refund within 7 days of paying. After 7 days there is no refund, including if you stop a yearly plan early.</td></tr>
-<tr><td>Agent template</td><td>Refund in full if you ask within 7 days of paying and it won't run as described.</td></tr>
-<tr><td>Tab Lifeboat Pro</td><td>As on the Tab Lifeboat terms page: ask within 14 days of buying for a full refund.</td></tr>
+<tr><td>BotBhai</td><td>Your signed agreement sets the rules. You can ask for a full refund within 7 days of paying. Monthly plans: tell us before your next billing date and no further month is charged; the month already paid runs to its end. Yearly plans: {todo("refund of unused full months, or no refund")}.</td></tr>
+<tr><td>Agent template</td><td>Refund in full if you ask within 7 days of paying and it doesn't work as described, for example if you follow the setup guide and can't get a first run working. Setup-call version: book the call within 14 days of buying; if we can't hold it in that time, we refund the call part, or the full price if you ask.</td></tr>
+<tr><td>Tab Lifeboat Pro</td><td>Full refund of any payment, including a renewal, if you ask within 14 days of that payment.</td></tr>
 </tbody>
 </table>
+<p>These time limits are our promise of a quick refund. If a product turns out to be faulty or not as described later, write to us anyway: we will fix it or refund it. Nothing in this policy limits your rights under the Consumer Protection Act, 2019.</p>
+<h2>Cancelling a subscription</h2>
+<p>Tab Lifeboat Pro weekly and monthly plans renew until you cancel. Cancel any time in the extension ({todo("menu path, for example Settings, then Plan, then Cancel")}) or by email to <a href="mailto:{SUPPORT}">{SUPPORT}</a>. Cancelling stops the next renewal; Pro stays on until the end of the period you paid for. For Indian cards and UPI, your bank or UPI app tells you at least 24 hours before each renewal.</p>
 <h2>Contact</h2>
 {CONTACT}
 """

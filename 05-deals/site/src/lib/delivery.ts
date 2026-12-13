@@ -5,7 +5,7 @@
 //   · events can arrive out of order → only payment.captured (or order.paid) delivers; a refund closes the order for good
 // Secrets live only in the host's environment: RAZORPAY_WEBHOOK_SECRET, KIT_COPY_URLS (JSON {"kit:tier": "…/copy"}).
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
-import { KITS, type Tier } from "./kits";
+import { CONTACT, KITS, type Tier } from "./kits";
 
 export interface Store { get(k: string): Promise<string | null>; put(k: string, v: string): Promise<void> }
 export interface Env { RAZORPAY_WEBHOOK_SECRET?: string; KIT_COPY_URLS?: string; store: Store }
@@ -111,7 +111,7 @@ export async function stampedGuide(o: { kit: string; tier: string; email: string
   const ink = rgb(0.098, 0.11, 0.2), hero = rgb(0.11, 0.14, 0.39), muted = rgb(0.36, 0.38, 0.47);
   const latin = (s: string) => s.replace(/[–—]/g, "-").replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/₹/g, "Rs ").replace(/[^\x20-\x7E]/g, "");
   const pages = [[`${name} (${o.tier === "pro" ? "Kit Pro" : "Kit"})`, "Thank you for buying from Kalpa Labs.", "", "How to start"],
-                 ["Help", `Write to aakhiil51458@gmail.com with your payment ID (${o.paymentId}).`, "Refunds within 7 days if the kit isn't as described.", "",
+                 ["Help", `Write to ${CONTACT.support} with your payment ID (${o.paymentId}).`, "Refunds within 7 days if the kit isn't as described.", "",
                   "Personal licence: please don't share the copy link or this guide. Institutes can buy a 50-student licence."]];
   pages[0].push(...(GUIDE[o.kit] || []));
   for (const lines of pages) {

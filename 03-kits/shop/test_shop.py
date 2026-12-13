@@ -95,6 +95,17 @@ def test_support_email_on_every_page(site):
         assert f'<a href="mailto:{S.SUPPORT}">{S.SUPPORT}</a>' in html(site, p), p
 
 
+def test_dist_is_fresh_and_the_deployed_copy_matches(tmp_path):
+    """The HQ deploy ships 00-hq/site/kits (git archive of 00-hq/site), not dist: a stale copy once shipped pages without the
+    delivery line or the Telugu font. dist must equal a fresh build, and the site copy must equal dist byte for byte."""
+    out, pages = S.build(tmp_path / "dist")
+    site = ROOT / "00-hq" / "site" / "kits"
+    for p in pages + ["tap.css", "tap.js"] + [f"fonts/{f.name}" for f in (out / "fonts").iterdir()]:
+        fresh = (out / p).read_bytes()
+        assert (S.DIST / p).read_bytes() == fresh, f"{p}: dist is stale, run python3 03-kits/shop/build_shop.py"
+        assert (site / p).read_bytes() == fresh, f"{p}: copy 03-kits/shop/dist/{p} to 00-hq/site/kits/{p}"
+
+
 def test_hostile_text_is_escaped():
     assert S._h('<img src=x onerror=alert(1)>"') == "&lt;img src=x onerror=alert(1)&gt;&quot;"
 

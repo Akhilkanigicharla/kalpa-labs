@@ -12,3 +12,6 @@ date_ist,site,deploy_id,why,approx_credits
 2026-12-07,kalpa-labs,6b15aec3,go all four: TGPSC Groups 1-4 official syllabus word for word + Group 4 practice paper + TET papers card (20 kits rebuilt; rest of site unchanged),15
 2026-12-11,kalpa-labs,6b1b14992ccfeb548c2e4502,Akhil yes 11 Dec: fixed site live (top line "Website and Telegram chat today"; chat facts; RRB NTPC off the shop; tracker 20 kits rebuilt from main 72f21a9),15
 2026-12-12,kalpa-labs,6b1cfeb62f144d020ea5390d,Akhil asked 12 Dec: latest main 89bab38 live (kit checkout off; 20 tracker kits rebuilt),15
+2026-12-13,kalpa-labs,6b1dad362be1c7b136834e3d,Akhil asked 12 Dec night: PR 54 tap animation live from main db18383 (site files same as green 4ab84ec; checkout off),15
+2026-12-13,kalpa-labs,6b1e80791749470caa032ec3,Akhil asked 13 Dec: main 2e9ee30 (PR 57 kit fixes + kit checkout code + PR 61 lint fix) live; no /apps/; Razorpay TEST keys set so /kits/pay/ works in test mode (not linked),15
+2026-12-13,kalpa-labs,6b1eace2f07e2dc84fc3da02,Akhil yes 13 Dec: PR 63 production fixes live from main 3b1dace (3rd deploy today on his ask; budget said WAIT),15

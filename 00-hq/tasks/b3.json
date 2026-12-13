@@ -2683,7 +2683,7 @@
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-13T06:45:00Z",
   "tries": 0,
   "min_items": 5,
@@ -2694,13 +2694,23 @@
    "03-kits/exam-kits/memory/ts-dsc-sgt.json#L609-L634"
   ],
   "title": "A418 goldfish review: TS DSC SGT Part VII Social memory notes 26-30 (a social studies teacher's read)",
-  "details": "The excerpt holds 5 notes (modern world: Renaissance, science, Reformation, nation states; the two World Wars, League of Nations, UN; civics: local government, executive, legislature, judiciary; Indian Constitution; Indian democracy, elections, RTI), each with 'en' and 'te'. Read as a school social studies teacher (SCERT Telangana Classes 6-10). Write exactly 5 numbered rows, one per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu does not match the English. Do not invent errors; write ok when it is right."
+  "details": "The excerpt holds 5 notes (modern world: Renaissance, science, Reformation, nation states; the two World Wars, League of Nations, UN; civics: local government, executive, legislature, judiciary; Indian Constitution; Indian democracy, elections, RTI), each with 'en' and 'te'. Read as a school social studies teacher (SCERT Telangana Classes 6-10). Write exactly 5 numbered rows, one per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu does not match the English. Do not invent errors; write ok when it is right.",
+  "updated": "2026-12-13T08:42:50Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 3,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/K416.md"
  },
  {
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-13T06:45:00Z",
   "tries": 0,
   "min_items": 5,
@@ -2709,7 +2719,11 @@
   "owner": "Echo",
   "read": [],
   "title": "A418 research: facts for TS DSC SGT Part VII 'Social Studies (content)' lines 36-40",
-  "details": "The 5 syllabus lines are quoted here, use only these: line 36: Economics – Meaning, Definition, Scope, importance – Classification of Economics (Micro & Macro) – Concepts of Economics – different types of goods, wealth, income, utility, value, price, wants and welfare. Basic elements of Economics – Types of utility, consumption, production, distribution, scarcity, Economic agents. Factors of production – Land, Labour, Capital and organization – forms of Business Organization; line 37: Economics: Theory of Demand: Meaning, determinants of demand, demand schedule – individual & market demand schedule, the law of demand, demand curve, demand function; line 38: Economics: Supply: Meaning, determinants of supply, supply schedule, Individual and market supply schedule, law of supply, supply curve; line 39: Economics: Theory of Value: Classification of markets, perfect competition features, price determination; line 40: Economics: Theory of Distribution: Distribution of income – determination of factor prices – rent, wage, interest and profit. List 4-5 exam facts per line at NCERT/SCERT Telangana Classes 9-10 economics level, each fact under its own line number. One row per fact: n | line number | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources or numbers; keep every date and number exactly as the source gives it. (Re-queue of K415, which answered with the wrong lines.)"
+  "details": "The 5 syllabus lines are quoted here, use only these: line 36: Economics – Meaning, Definition, Scope, importance – Classification of Economics (Micro & Macro) – Concepts of Economics – different types of goods, wealth, income, utility, value, price, wants and welfare. Basic elements of Economics – Types of utility, consumption, production, distribution, scarcity, Economic agents. Factors of production – Land, Labour, Capital and organization – forms of Business Organization; line 37: Economics: Theory of Demand: Meaning, determinants of demand, demand schedule – individual & market demand schedule, the law of demand, demand curve, demand function; line 38: Economics: Supply: Meaning, determinants of supply, supply schedule, Individual and market supply schedule, law of supply, supply curve; line 39: Economics: Theory of Value: Classification of markets, perfect competition features, price determination; line 40: Economics: Theory of Distribution: Distribution of income – determination of factor prices – rent, wage, interest and profit. List 4-5 exam facts per line at NCERT/SCERT Telangana Classes 9-10 economics level, each fact under its own line number. One row per fact: n | line number | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources or numbers; keep every date and number exactly as the source gives it. (Re-queue of K415, which answered with the wrong lines.)",
+  "updated": "2026-12-13T08:45:40Z",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "vmodel": "openai/gpt-oss-120b",
+  "output": "00-hq/knowledge/K417.md"
  },
  {
   "world": "b3",

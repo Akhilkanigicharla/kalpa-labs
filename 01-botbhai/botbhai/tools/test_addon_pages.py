@@ -61,6 +61,15 @@ for slug in ap.SLUGS:
     check(f"'{slug}':" in app, f"app.js ADDON map misses {slug}")
 check("more:'/botbhai/add-ons/'" in app, "home BotBhai card must link to the add-ons page")
 
+# 5b. a buyer can always reach a person: the support email on every add-on page and in the home page footer (audit 13 Dec)
+SUPPORT = 'href="mailto:hustlerlobo29@gmail.com"'
+for slug, html in pages.items():
+    check(SUPPORT in html, f"{slug or 'hub'}: support email missing")
+home = (ROOT / "00-hq/site/index.html").read_text()
+foot = home[home.find("<footer"):home.find("</footer>")]
+check(SUPPORT in foot, "home footer: support email missing")
+check('href="/privacy"' in foot, "home footer: privacy notice link missing")
+
 # 6. the meta CSP's style hash matches the <style> text exactly, or the browser drops every style
 for slug, html in pages.items():
     m = re.search(r"<style>(.*?)</style>", html, re.S)

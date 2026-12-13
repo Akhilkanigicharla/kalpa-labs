@@ -1,0 +1,20 @@
+{
+ "_note": "Brand-owned channels only; never Akhil's personal accounts. 'auto' channels post through the provider's official free API after Akhil taps Approve. A channel is ready when every secret in 'secrets' is set (and, for Telegram, the brand channel was picked). Facts checked 13 Dec 2026, sources in README.md.",
+ "auto": {
+  "telegram": {"name": "Kalpa Labs Telegram channel", "chat": "@Kalplabs", "max": 4000, "secrets": ["TELEGRAM_BOT_TOKEN"], "image": "optional"},
+  "instagram": {"name": "Kalpa Labs Instagram (Business or Creator)", "max": 2000, "secrets": ["IG_ACCESS_TOKEN", "IG_USER_ID"], "image": "required", "daily_cap": 25},
+  "facebook": {"name": "Kalpa Labs Facebook Page", "max": 2000, "secrets": ["FB_PAGE_TOKEN", "FB_PAGE_ID"], "image": "optional"},
+  "threads": {"name": "Kalpa Labs Threads", "max": 500, "secrets": ["THREADS_ACCESS_TOKEN", "THREADS_USER_ID"], "image": "optional"},
+  "bluesky": {"name": "Kalpa Labs Bluesky", "max": 300, "secrets": ["BSKY_HANDLE", "BSKY_APP_PASSWORD"], "image": "none"},
+  "youtube": {"name": "@KalpaLabs YouTube Shorts", "max": 5000, "secrets": ["YT_OAUTH_JSON"], "image": "video"}
+ },
+ "not_auto": {
+  "linkedin": "Posting as a company page needs LinkedIn's Community Management API approval (registered organisations only; review takes weeks). Drafts only until approved.",
+  "x": "No free posting tier: pay per post ($0.015, $0.20 with a link) and a card. Off.",
+  "whatsapp_channel": "WhatsApp has no API to post to a Channel; only unofficial logins that risk a ban. Off.",
+  "google_business": "Google lists online-only businesses as not eligible for a Business Profile. Off.",
+  "pinterest": "Pins stay private until a Standard-access review with a screen-recorded demo. Later.",
+  "reddit_quora_sharechat": "No official posting API (Quora, ShareChat, Moj) or bots need Reddit's approval and an App label; self-promotion reads as spam. Off.",
+  "newsletter": "Brevo free (300 emails a day) works, but it rewrites a gmail.com sender to brevosend.com; needs a sender on our own domain first. Later."
+ }
+}

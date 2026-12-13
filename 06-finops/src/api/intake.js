@@ -36,8 +36,8 @@ export function scanExport(text) {
   const keys = [...text.matchAll(/"([\w.]+)"\s*:/g)].map((k) => k[1].toLowerCase());
   const hit = BANNED.find((b) => head.includes(b) || keys.includes(b));
   if (hit) return `Your file has a "${hit}" column. Remove prompt and reply columns, then upload again. We only need model, tokens, time, feature and a hashed customer id.`;
-  if (EMAIL.test(text)) return 'Your file has customer email addresses. Hash customer ids first (our script does it), then upload again.';
-  if (PHONE.test(text)) return 'Your file has phone numbers. Hash customer ids first (our script does it), then upload again.';
+  if (EMAIL.test(text)) return 'Your file has customer email addresses. Replace customer ids with a one-way hash first, then upload again.';
+  if (PHONE.test(text)) return 'Your file has phone numbers. Replace customer ids with a one-way hash first, then upload again.';
   return null;
 }
 

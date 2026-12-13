@@ -58,7 +58,7 @@ Akhil as a card so nothing is lost, marked "can't send yet". Business-started Wh
 ```bash
 python3 00-hq/marketing/autopilot/autopilot.py status          # channels, product gate, queue counts
 python3 00-hq/marketing/autopilot/autopilot.py plan --offline  # drafts with a sample text, no model calls
-python3 00-hq/marketing/autopilot/test_autopilot.py            # 38 offline tests (also in BotBhai test-all.sh)
+python3 00-hq/marketing/autopilot/test_autopilot.py            # 39 offline tests (also in BotBhai test-all.sh)
 ```
 Workflow: `.github/workflows/promo-autopilot.yml` ("Marketing autopilot"; Run workflow → action `status`, `plan`, `cycle`, `refresh`).
 One-time setup that only Akhil can do: `SETUP.md`.

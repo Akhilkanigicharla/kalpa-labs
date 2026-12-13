@@ -418,6 +418,22 @@ class TelegramByName(Base):
         self.assertTrue(posts and all("bot123:abc/" in u for u in posts))
 
 
+class Unhook(Base):
+    def test_only_the_dead_n8n_cloud_hook_is_removed(self):
+        self.fake.webhook = "https://example.org/hook"
+        self.assertIn("left as it is", ap.unhook())
+        self.assertFalse([u for m, u, kw in self.fake.calls if u.endswith("deleteWebhook")])
+        self.fake.webhook = "https://kalpalabs.app.n8n.cloud/webhook/abc/webhook"
+        orig = self.fake.__call__
+
+        def fake(method, url, **kw):
+            if url.endswith("deleteWebhook"):
+                self.fake.webhook = ""
+            return orig(method, url, **kw)
+        ap.HTTP = fake
+        self.assertEqual(ap.unhook(), "removed the old n8n Cloud webhook")
+
+
 class Files(unittest.TestCase):
     def test_config_files_are_consistent(self):
         cal = json.loads((HERE / "calendar.json").read_text())

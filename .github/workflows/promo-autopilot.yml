@@ -12,7 +12,7 @@ on:
     - cron: "0 4 * * 1"       # Monday 09:30 IST: refresh the 60-day Instagram/Threads tokens
   workflow_dispatch:
     inputs:
-      action: { description: "plan, cycle, refresh, status or check", default: "status" }
+      action: { description: "plan, cycle, refresh, status, check or unhook", default: "status" }
   push:
     branches: [main]
     paths: ["00-hq/marketing/autopilot/**.py", "00-hq/marketing/autopilot/*.json", ".github/workflows/promo-autopilot.yml"]
@@ -87,7 +87,7 @@ jobs:
             "") a="${ACTION:-status}" ;;
             *) a=cycle ;;
           esac
-          case "$a" in plan|cycle|refresh|status|check) ;; *) echo "unknown action"; exit 1 ;; esac
+          case "$a" in plan|cycle|refresh|status|check|unhook) ;; *) echo "unknown action"; exit 1 ;; esac
           echo "action=$a" >> "$GITHUB_OUTPUT"
       - run: pip install pillow==12.3.0
         if: steps.pick.outputs.action == 'plan'
@@ -107,7 +107,7 @@ jobs:
             python3 00-hq/marketing/autopilot/autopilot.py "$A"
           fi
       - name: Save the queue and state
-        if: steps.pick.outputs.action != 'status' && steps.pick.outputs.action != 'check'
+        if: steps.pick.outputs.action == 'plan' || steps.pick.outputs.action == 'cycle' || steps.pick.outputs.action == 'refresh'
         run: |
           git config user.name "kalpa-marketing"
           git config user.email "84580207+Akhilkanigicharla@users.noreply.github.com"

@@ -834,9 +834,30 @@ def check_telegram(env=None) -> str:
     return "\n".join(lines)
 
 
+DEAD_HOOKS = {"kalpalabs.app.n8n.cloud"}  # n8n Cloud trial ended 31 Oct 2026; nothing receives these updates
+
+
+def unhook(env=None) -> str:
+    """Akhil, 13 Dec 2026 (item 6, "you check and fix that move it"): remove @Kalplabsbot's webhook to the dead n8n Cloud,
+    so getUpdates (Post/Skip taps) works. Removes ONLY a webhook pointing at a host in DEAD_HOOKS; anything else is left."""
+    env = os.environ if env is None else env
+    tok = env.get("TELEGRAM_BOT_TOKEN", "")
+    if not tok:
+        return "TELEGRAM_BOT_TOKEN missing"
+    hook = tg("getWebhookInfo", tok) or {}
+    host = urllib.parse.urlsplit(hook.get("url", "") if isinstance(hook, dict) else "").netloc
+    if not host:
+        return "no webhook on the bot: nothing to remove"
+    if host not in DEAD_HOOKS:
+        return f"webhook points to {host}, which is not the old n8n Cloud: left as it is"
+    tg("deleteWebhook", tok, drop_pending_updates=False)
+    after = tg("getWebhookInfo", tok) or {}
+    return "removed the old n8n Cloud webhook" if not (after.get("url") if isinstance(after, dict) else "") else "removal did not stick"
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("cmd", choices=["plan", "ask", "poll", "publish", "leads", "refresh", "status", "cycle", "check"])
+    ap.add_argument("cmd", choices=["plan", "ask", "poll", "publish", "leads", "refresh", "status", "cycle", "check", "unhook"])
     ap.add_argument("--days", type=int, default=2)
     ap.add_argument("--offline", action="store_true", help="plan with a fixed sample text (no model calls)")
     a = ap.parse_args(argv)
@@ -846,6 +867,9 @@ def main(argv=None) -> int:
         made = plan(a.days, ask)
         print(json.dumps({"made": len(made), "card_ready": sum(1 for m in made if m["status"] == "draft"),
                           "held": [f"{m['id']}: {m['problems'][:2]}" for m in made if m["problems"]]}, ensure_ascii=False))
+    elif a.cmd == "unhook":
+        print(unhook())
+        print(check_telegram())
     elif a.cmd == "check":  # read-only: is the bot admin of the channel, and can taps be read?
         print(check_telegram())
     elif a.cmd == "ask":

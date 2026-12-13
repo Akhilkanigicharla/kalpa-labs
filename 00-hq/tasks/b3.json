@@ -2613,7 +2613,7 @@
   "context_chars": 30000,
   "status": "todo",
   "created": "2026-12-13T04:40:00Z",
-  "tries": 0,
+  "tries": 1,
   "min_items": 5,
   "kind": "long",
   "id": "K414",
@@ -2622,7 +2622,17 @@
    "03-kits/exam-kits/memory/ts-dsc-sgt.json#L584-L609"
   ],
   "title": "A418 goldfish review: TS DSC SGT Part VII Social memory notes 21-25 (a history teacher's read)",
-  "details": "The excerpt holds 5 notes (Europeans and British rule, reformers; cultural heritage, education and Bhakti; British policies 1858-1947; economy and society under British rule; nationalism, freedom movement, Hyderabad and Goa), each with 'en' and 'te'. Read as a school social studies teacher (SCERT Telangana Classes 6-10). One row per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu does not match the English. Do not invent errors; write ok when it is right."
+  "details": "The excerpt holds 5 notes (Europeans and British rule, reformers; cultural heritage, education and Bhakti; British policies 1858-1947; economy and society under British rule; nationalism, freedom movement, Hyderabad and Goa), each with 'en' and 'te'. Read as a school social studies teacher (SCERT Telangana Classes 6-10). One row per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu does not match the English. Do not invent errors; write ok when it is right.",
+  "updated": "2026-12-13T04:41:14Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 5
+  },
+  "vigil_notes": "FIX:\n- Correct the European arrival order: Portuguese (1498), Dutch, English East India Company (1600), French; do not claim British arrived before Dutch.\n- Any fact not present in the repo (e.g., “Morley‑Minto (1909)”, “early list”, etc.) must be marked UNVERIFIED or removed.\n- Replace the fact‑check table with a short review of the “TS DSC SGT Part VII Social memory notes 21‑25” as a history teacher would, highlighting strengths, clarity, and usefulness.\n- Include bilingual (EN/TE) excerpts directly from the repo for each point you cite, without altering the content.\n- Keep the response in plain English (or Telugu if asked) and ensure no mention of prices, sales, or promotional language."
  },
  {
   "world": "b3",
@@ -2630,7 +2640,7 @@
   "context_chars": 30000,
   "status": "todo",
   "created": "2026-12-13T04:40:00Z",
-  "tries": 0,
+  "tries": 1,
   "min_items": 5,
   "kind": "long",
   "id": "K415",
@@ -2639,6 +2649,16 @@
    "03-kits/exam-kits/exams/ts-dsc-sgt.json"
   ],
   "title": "A418 research: facts for TS DSC SGT Part VII 'Social Studies (content)' lines 36-40",
-  "details": "For Part VII Social Studies lines 36-40 (papers[0].sections[6].topics[35:40]), list 4-5 exam facts per line at NCERT/SCERT Telangana Classes 6-10 level. One row per fact: n | line | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources or percentages; keep every date and number exactly as the source gives it."
+  "details": "For Part VII Social Studies lines 36-40 (papers[0].sections[6].topics[35:40]), list 4-5 exam facts per line at NCERT/SCERT Telangana Classes 6-10 level. One row per fact: n | line | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources or percentages; keep every date and number exactly as the source gives it.",
+  "updated": "2026-12-13T04:42:04Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 3,
+   "complete": 2,
+   "rules": 5
+  },
+  "vigil_notes": "FIX:\n- Delete all rows that are not about lines 36‑40 of Part VII (keep only the five topics: Advent of Europeans, Cultural Heritage, India 1858‑1947, Economic & Social Sectors, Rise of Nationalism).\n- Ensure each remaining fact is clearly tied to its specific line/topic and keep the “UNVERIFIED” label.\n- Limit the table to a maximum of 5 rows (one per line 36‑40).\n- Adjust the “line” column to show the exact line numbers (36‑40) instead of generic topic names.\n- Keep the table format unchanged and do not add any promotional or price‑related language."
  }
 ]

@@ -201,7 +201,8 @@ def page(path, title, desc, h1, te, lead, body, ld):
 {body}
 </main>
 <footer class="wrap"><p class="note">Kalpa Labs, Hyderabad · Udyam UDYAM-TS-02-0382711. BotBhai is for salons, gyms and real estate agents.
-We use your number only to reply to your request: <a href="/privacy">privacy notice</a>.</p></footer>
+We use your number only to reply to your request: <a href="/privacy">privacy notice</a>.
+Questions or help: <a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a>.</p></footer>
 </body></html>
 """
 

@@ -12,6 +12,7 @@ on:
         required: false
 permissions:
   contents: write
+  actions: read   # the Telegram step reads the last smoke run's result so it alerts once, not every 6 h
 concurrency:
   group: smoke
   cancel-in-progress: false
@@ -32,8 +33,8 @@ jobs:
           ONLY: ${{ github.event.inputs.only }}
         run: |
           set +e
-          if [ -n "$ONLY" ]; then python3 00-hq/launch/smoke.py --only "$ONLY"; else python3 00-hq/launch/smoke.py; fi
-          echo "code=$?" >> "$GITHUB_OUTPUT"
+          if [ -n "$ONLY" ]; then python3 00-hq/launch/smoke.py --only "$ONLY"; else python3 00-hq/launch/smoke.py; fi | tee "$RUNNER_TEMP/smoke.out"
+          echo "code=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
       - name: Commit results
         run: |
           git config user.name "Akhilkanigicharla"
@@ -42,6 +43,27 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -q -m "smoke: live results $(date -u +%FT%TZ) [skip ci]"
           for _ in 1 2 3 4 5; do git pull --rebase -q && git push -q && exit 0; sleep $((RANDOM % 10 + 3)); done; exit 1
+      # Audit 13 Dec 2026: a broken live page used to reach Akhil only in the 9 PM daily brief (if that cron fired).
+      # Now the first failing run Telegrams his private chat at once; later runs that still fail stay quiet.
+      - name: Telegram Akhil when a live URL breaks (first failing run only)
+        if: always() && steps.run.outcome == 'success' && steps.run.outputs.code != '0' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ vars.CEO_CHAT_ID || '1905524851' }}
+        run: |
+          prev=$(gh run list -R "$GITHUB_REPOSITORY" -w smoke -b main -L 10 --json databaseId,conclusion \
+                   -q "[.[] | select(.databaseId != $GITHUB_RUN_ID and (.conclusion == \"success\" or .conclusion == \"failure\"))][0].conclusion // \"\"") || prev=""
+          if [ "$prev" = "failure" ]; then echo "the last smoke run failed too; Akhil was already told"; exit 0; fi
+          bad=$(grep '^FAIL' "$RUNNER_TEMP/smoke.out" | head -5 | cut -c1-200)
+          msg=$(printf 'Kalpa live check failed:\n%s\n%s/%s/actions/runs/%s' "${bad:-see the run}" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")
+          echo "$msg"
+          if [ -n "$TOKEN" ]; then
+            curl -s -o /dev/null --max-time 20 "https://api.telegram.org/bot${TOKEN}/sendMessage" \
+              --data-urlencode "chat_id=${CHAT}" --data-urlencode "text=${msg}"
+          else
+            echo "::warning::TELEGRAM_BOT_TOKEN is not set, so this alert reached nobody"
+          fi
       - name: Fail the run if a live URL failed
         if: steps.run.outputs.code != '0'
         run: exit 1

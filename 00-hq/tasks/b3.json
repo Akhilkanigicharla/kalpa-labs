@@ -2595,7 +2595,7 @@
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-13T08:30:00Z",
   "tries": 1,
   "min_items": 5,
@@ -2616,7 +2616,9 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/K412.md"
+  "output": "00-hq/knowledge/K412.md",
+  "reviewed": "2026-12-13T14:39:27Z",
+  "review_note": "history teacher read of notes 16-20: all 5 ok, standard SCERT dates (712, 1192, 1336, 1347, 1526, 1674, 1699, 1707) match the notes"
  },
  {
   "world": "b3",
@@ -2776,7 +2778,7 @@
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-13T10:45:00Z",
   "tries": 0,
   "min_items": 5,
@@ -2797,7 +2799,9 @@
    "complete": 4,
    "rules": 5
   },
-  "output": "00-hq/knowledge/K421.md"
+  "output": "00-hq/knowledge/K421.md",
+  "reviewed": "2026-12-13T14:39:27Z",
+  "review_note": "civics teacher read of notes 31-35: all 5 ok, matches the facts checked 13 Dec (Ramappa 2021, SAARC 1985, MV Act s185, Padma 2021/2022)"
  },
  {
   "world": "b3",
@@ -2813,5 +2817,39 @@
   "read": [],
   "title": "A418 research: facts for TS DSC SGT Part VII 'Social Studies (content)' lines 46-49",
   "details": "The 4 syllabus lines are quoted here, use only these: line 46: Economics: Economic Growth and Development: Economic Growth, Economic development – concept, Indicators, Factors influencing Economic Development, Economic Development in India; line 47: Economics: Indian Economy: Characteristic of Indian Economy before Independence: Indian Economy since independence – organized and unorganized Sectors. Population in India – birth and death rate – occupational distribution of population in India and Telangana; line 48: Economics: Human Resource Development: Meaning of Human Resource Development – Role of Education and Health in Economic development – Human Development Index. Agriculture Sector in India: Importance – Characteristics of Indian agriculture, causes for low productivity, measures to increase agriculture productivity in India, Land reforms in India – Green Revolution; line 49: Economics: Industrial Sector: Role of Industrial Sector in Indian Economy – Classification of Industries. Tertiary Sector: Role and importance of Service Sector in Indian Economy. Problems of Indian Economy: Poverty, unemployment and regional disparities. Planning: Meaning and definition – Five Year Plans in India. Disaster management and types of disaster and natural disasters. Give 5 exam facts per line (n | line | fact | source | confidence); mark UNVERIFIED unless the source is in the repo. Do not repeat earlier lines."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-13T14:55:00Z",
+  "tries": 0,
+  "kind": "long",
+  "id": "K423",
+  "owner": "Goldfish",
+  "context_chars": 30000,
+  "min_items": 5,
+  "read": [
+   "03-kits/exam-kits/memory/ts-dsc-sgt.json#L659-L685"
+  ],
+  "title": "A418 goldfish review: TS DSC SGT Part VII Social memory notes 36-40 (an economics teacher's read)",
+  "details": "The excerpt holds 5 notes (economics definitions, goods, utility, factors, business forms; demand; supply; market forms and perfect competition; distribution, rent, wage, interest, profit), each with 'en' and 'te'. Read as a school economics teacher (SCERT Telangana Classes 9-10 and Intermediate). Write exactly 5 numbered rows, one per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu does not match the English or uses odd economics terms. Do not invent errors; write ok when it is right."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-13T14:55:00Z",
+  "tries": 0,
+  "kind": "long",
+  "id": "K424",
+  "owner": "Echo",
+  "context_chars": 20000,
+  "min_items": 16,
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sgt.json"
+  ],
+  "title": "A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' lines 1-5",
+  "details": "Read the first 5 topic lines of 'Part VIII: Teaching Methodology (Strategy Papers)'. Write at least 16 numbered rows: n | line number | fact | source | confidence. Facts a D.El.Ed methodology lecturer would put in a one-paragraph memory note (named thinkers, years, models, NCF 2005 / NCF-SE 2023 points). Source = a named official or textbook source (SCERT Telangana D.El.Ed, NCERT, NCF); mark UNVERIFIED when you are not sure. No invented page numbers."
  }
 ]

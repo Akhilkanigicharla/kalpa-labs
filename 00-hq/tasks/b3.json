@@ -2539,9 +2539,9 @@
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-13T06:30:00Z",
-  "tries": 2,
+  "tries": 3,
   "min_items": 5,
   "kind": "long",
   "id": "K410",
@@ -2551,12 +2551,12 @@
   ],
   "title": "A418 goldfish review: TS DSC SGT Part VII Social memory notes 11-15 (a social studies teacher's read)",
   "details": "The excerpt holds 5 notes (geography of India and Telangana; Bronze Age, Indus and Vedic; Jainism and Buddhism; India 200 BC-300 AD; Guptas and Harsha), each with 'en' and 'te'. Read as a school social studies teacher (SCERT Telangana Classes 6-10). One row per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu does not match the English. Do not invent errors; write ok when it is right.",
-  "updated": "2026-12-13T06:42:41Z",
+  "updated": "2026-12-13T08:39:27Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "openai/gpt-oss-120b",
-  "vigil_notes": "FIX:\n- Mark any factual claim not directly in the repo (e.g., “Factually sound per SCERT Class 6‑10 text” and “Telugu matches English”) as **UNVERIFIED**.\n- Expand the draft into an actual review narrative (strengths, weaknesses, usefulness for teachers, overall rating) instead of only a table.\n- Ensure each table entry cites the exact line numbers that contain the referenced content; adjust line references if they don’t match the repo.\n- Remove or re‑phrase any unverified evaluative statements until they are either sourced or marked UNVERIFIED.\n- Keep the format concise (max 5 bullet points per list) and maintain plain English (or Telugu if requested).",
+  "vigil_notes": "FIX:\n- Remove the “UNVERIFIED” label from facts that are directly taken from the repo (they are VERIFIED).  \n- Extend the review to cover the content of notes 11‑15 as the task specifies, not just topics 1‑5.  \n- Correct the source line references to match the actual line numbers in `ts-dsc-sgt.json` (e.g., L534‑L560).  \n- Ensure any evaluative statements (e.g., overall rating) are either supported by the repo or clearly marked UNVERIFIED.  \n- Add a brief concluding paragraph summarizing the suitability of notes 11‑15 for teachers and students.",
   "scores": {
-   "accuracy": 2,
+   "accuracy": 3,
    "usefulness": 2,
    "complete": 2,
    "rules": 5
@@ -2566,7 +2566,7 @@
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-13T06:30:00Z",
   "tries": 0,
   "min_items": 5,
@@ -2577,7 +2577,17 @@
    "03-kits/exam-kits/exams/ts-dsc-sgt.json"
   ],
   "title": "A418 research: facts for TS DSC SGT Part VII 'Social Studies (content)' lines 26-30",
-  "details": "For Part VII Social Studies lines 26-30 (papers[0].sections[6].topics[25:30]), list 4-5 exam facts per line at NCERT/SCERT Telangana Classes 6-10 level. One row per fact: n | line | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources or percentages; keep every date and number exactly as the source gives it."
+  "details": "For Part VII Social Studies lines 26-30 (papers[0].sections[6].topics[25:30]), list 4-5 exam facts per line at NCERT/SCERT Telangana Classes 6-10 level. One row per fact: n | line | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources or percentages; keep every date and number exactly as the source gives it.",
+  "updated": "2026-12-13T08:42:04Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/K411.md"
  },
  {
   "world": "b3",

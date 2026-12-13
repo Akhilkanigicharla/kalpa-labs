@@ -10,6 +10,8 @@ Steps
 3. Check the 13 dark patterns in L6-L11 and the subscription rules L8-L9. Check affiliate labels (L12, L13) and SEBI words (L19-L22) where they appear.
 4. One finding per problem with the exact quoted words, or MISSING: <what>.
 
+Severity: start from the checklist's Sev column for that check; go one step higher only for a page that is already live.
+
 Output (exactly this shape)
 Scope: <file> · <page purpose in one line>
 Findings (max 10, P0 first):

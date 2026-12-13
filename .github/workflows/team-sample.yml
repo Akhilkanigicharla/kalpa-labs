@@ -12,7 +12,7 @@ concurrency: { group: agents, cancel-in-progress: false }  # never at the same t
 jobs:
   sample:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - run: python3 00-hq/agents/test_team.py
@@ -35,8 +35,7 @@ jobs:
                       r for r in json.load(open("00-hq/agents/recurring.json"))["recipes"] if r["world"] == team and r["key"] == key])
                   queue += [t for t in q if t["id"] in added]
               json.dump(queue, open(path, "w"), indent=1)
-              q, added, _ = team_watch.watch(team, datetime.date(2026, 12, 13))
-              queue += [t for t in q if t["id"] in added][:1]  # one live watcher task per team
+              # round 2 (after the code-check fixes): only the four recipe tasks that went back with FIX in round 1
               for t in queue:
                   t["created"] = "2026-12-13T00:00:00Z"
               json.dump(queue, open(path, "w"), indent=1)
@@ -50,7 +49,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          for pass in 1 2; do
+          for _ in 1 2; do
             KL_PREFER=openrouter python3 00-hq/agents/runner.py --world legal --max 3 || true
             KL_PREFER=groq python3 00-hq/agents/runner.py --world advisory --max 3 || true
           done
@@ -65,6 +64,9 @@ jobs:
           import json, os, shutil, sys
           team, out = sys.argv[1], sys.argv[2]
           rows = []
+          prev = os.path.join(out, f"{team}-run.json")
+          if os.path.exists(prev):
+              os.replace(prev, os.path.join(out, f"{team}-run-round1.json"))
           for t in json.load(open(f"00-hq/tasks/{team}.json")):
               if t.get("output") and os.path.exists(t["output"]):
                   shutil.copy(t["output"], os.path.join(out, os.path.basename(t["output"])))
@@ -72,11 +74,12 @@ jobs:
           json.dump(rows, open(os.path.join(out, f"{team}-run.json"), "w"), indent=1, ensure_ascii=False)
           EOF
           done
-          cp 00-hq/knowledge/legal/REGISTER.md "$out/legal-REGISTER.md"
-          cp 00-hq/knowledge/advisory/BOARD.md "$out/advisory-BOARD.md"
+          cp 00-hq/knowledge/legal/REGISTER.md "$out/legal-REGISTER-round2.md"
+          cp 00-hq/knowledge/advisory/BOARD.md "$out/advisory-BOARD-round2.md"
           git config user.name "Akhilkanigicharla"
           git config user.email "84580207+Akhilkanigicharla@users.noreply.github.com"
           git add "$out"
           git diff --cached --quiet && exit 0
           git commit -q -m "A491 sample: legal + advisory team outputs ($(date -u +%FT%TZ))"
-          git push -q origin HEAD:${GITHUB_REF_NAME}
+          git pull -q --rebase origin "${GITHUB_REF_NAME}"
+          git push -q origin "HEAD:${GITHUB_REF_NAME}"

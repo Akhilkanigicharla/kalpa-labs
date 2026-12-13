@@ -446,8 +446,9 @@ def work(task, env, post=http_post, root=ROOT, models=None):
         if got < need:
             return {"draft": draft, "model": model, "kind": kind, "verdict": f"FIX: incomplete, {got} of {need} required items. Write all {need}, numbered 1 to {need}.", "vmodel": "runner"}
     seen_text = f"{facts}\n{ctx}\n{web}\n{task['title']}\n{task.get('details', '')}"
-    lint = facts_check.check(draft, seen_text, root, kind=kind)
-    lint = (lint + [i for i in team_checks.check(kind, draft, seen_text, root, facts_check.allowed_amounts(seen_text, root))
+    allowed = facts_check.allowed_amounts(seen_text, root) | (team_checks.derived(draft) if kind == "advice" else set())
+    lint = facts_check.check(draft, seen_text, root, allowed=allowed, kind=kind)
+    lint = (lint + [i for i in team_checks.check(kind, draft, seen_text, root, allowed)
                     if i not in lint])[:8]  # A491
     if lint and lint != task.get("lint_last"):  # A479: claims checked in code first; the same flags twice go to Vigil to judge
         return {"draft": draft, "model": model, "kind": kind, "lint": lint, "verdict": facts_check.as_fix(lint), "vmodel": "facts_check"}

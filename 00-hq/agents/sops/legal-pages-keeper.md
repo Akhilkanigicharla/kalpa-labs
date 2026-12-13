@@ -10,6 +10,8 @@ Steps
 3. Check the pages together against L1, L2, L3, L4, L5, L8, L9, L23, L24, L26, L27.
 4. Write one finding per problem with the exact quoted words, or MISSING: <what>.
 
+Severity: start from the checklist's Sev column for that check; go one step higher only for a page that is already live.
+
 Output (exactly this shape)
 Scope: <files> · Missing pages: <list or none>
 Findings (max 10, P0 first):

@@ -11,6 +11,8 @@ Steps
 4. Rank: P0 (complaint or penalty risk if published), P1 (fix before selling), P2 (tidy).
 5. Anything about contracts, tax, a dispute, a real person or a law not in the checklist = NEEDS LAWYER.
 
+Severity: start from the checklist's Sev column for that check; go one step higher only for a page that is already live.
+
 Output (exactly this shape)
 Scope: <file> · <purpose in one line>
 Findings (max 10, P0 first):

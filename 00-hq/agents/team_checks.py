@@ -15,6 +15,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 
 FINDING = re.compile(r"^\s*(?:[-*]\s*)?(?:\*\*)?(?:\d{1,2}[.)]\s*)?(?:\*\*)?\s*(P[012])\b(?!\s*=)")  # "1. P0 · L12 · ..."
 QUOTE = re.compile(r"[\"“]([^\"“”\n]{3,240})[\"”]")
+ABSENT = re.compile(r"\b(?:missing|absent|not (?:found|present|stated|shown|listed|given|mentioned|named)|no (?:mention|sign) of|"
+                    r"does not (?:say|state|show|list|mention|name|give)|nowhere)\b", re.I)
 CHECK_ID = re.compile(r"\bL(?:[1-9]|[12]\d|30)\b")
 CERTAIN = re.compile(r"\b(?:fully|100\s?%|completely|totally)\s+(?:legal|compliant|safe)\b|\bno legal (?:risk|issues?)\b|"
                      r"\b(?:this|the) (?:page|draft|offer|listing|site|post) is (?:legal|compliant|legally safe)\b|\bguaranteed? (?:to be )?compliant\b", re.I)
@@ -25,6 +27,8 @@ PATH = re.compile(r"`([0-9A-Za-z_.-]+(?:/[0-9A-Za-z_.\[\]-]+)+)(?:#L\d+-L\d+)?`"
 NUM = r"[₹$]?\s?(\d[\d,]*(?:\.\d+)?)"
 SUM = re.compile(NUM + r"\s*([×x*/÷+−-])\s*" + NUM + r"\s*=\s*" + NUM)
 DOLLAR = re.compile(r"\$\s?(\d[\d,]*(?:\.\d+)?)")
+PCT = re.compile(r"(\d[\d,]*(?:\.\d+)?)\s?%\s*(?:of|×|x|\*)\s*" + NUM + r"\s*=\s*" + NUM)  # "2.36% of ₹999 = ₹23.58"
+DOMAIN = re.compile(r"^[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|in|io|org|net|co|ai|app|dev|so|gg|me|us|uk)(?:/|$)", re.I)
 
 
 def plain(text):
@@ -45,11 +49,11 @@ def legal(draft, context):
     issues, ctx = [], plain(context)
     findings = 0
     for n, line in enumerate((draft or "").splitlines(), 1):
-        if not FINDING.match(line):
-            continue
+        if not FINDING.match(line) or len(re.findall(r"[A-Za-z0-9]+", FINDING.sub("", line, 1))) < 4:
+            continue  # not a finding, or a heading such as "**P0 (fix now)**"
         findings += 1
         quotes = QUOTE.findall(re.split(r"\b(?:rule|fix|why|replace(?:ment)?)\s*:", line, maxsplit=1, flags=re.I)[0])  # quotes in the fix are new text
-        if not quotes and "missing" not in line.lower():
+        if not quotes and not ABSENT.search(line):
             issues.append(f"line {n}: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>")
         for q in quotes:
             if not quote_found(q, ctx):
@@ -74,7 +78,7 @@ def _num(s):
 
 
 def maths(draft):
-    """Re-do every 'a op b = c' in the draft. Rupee and dollar rounding: within 1 unit or 1%."""
+    """Re-do every 'a op b = c' in the draft. Rupee and dollar rounding: within half a unit (rounding) or 1%."""
     bad = []
     for m in SUM.finditer(draft or ""):
         a, op, b, c = _num(m.group(1)), m.group(2), _num(m.group(3)), _num(m.group(4))
@@ -82,9 +86,23 @@ def maths(draft):
             bad.append(f"maths: division by zero in \"{m.group(0)[:40]}\"")
             continue
         want = {"×": a * b, "x": a * b, "*": a * b, "/": a / b if b else 0, "÷": a / b if b else 0, "+": a + b, "-": a - b, "−": a - b}[op]
-        if abs(want - c) > max(1.0, 0.01 * abs(want)):
+        if abs(want - c) > max(0.51, 0.01 * abs(want)):
             bad.append(f"maths: \"{m.group(0)[:50]}\" is wrong; {m.group(1)} {op} {m.group(3)} = {round(want, 2):g}")
+    for m in PCT.finditer(draft or ""):
+        want, c = _num(m.group(1)) / 100 * _num(m.group(2)), _num(m.group(3))
+        if abs(want - c) > max(0.51, 0.01 * abs(want)):
+            bad.append(f"maths: \"{m.group(0)[:50]}\" is wrong; {m.group(1)}% of {m.group(2)} = {round(want, 2):g}")
     return bad
+
+
+def derived(draft):
+    """Amounts the draft worked out itself in correct 'a op b = c' lines: not invented prices, so facts_check lets them through."""
+    if maths(draft):
+        return set()
+    out = set()
+    for m in list(SUM.finditer(draft or "")) + list(PCT.finditer(draft or "")):
+        out |= {g.replace(",", "").split(".")[0] for g in m.groups() if g and re.match(r"\d", g)}
+    return out
 
 
 def advice(draft, context, root=ROOT, allowed=None):
@@ -99,10 +117,14 @@ def advice(draft, context, root=ROOT, allowed=None):
     if not src or not (paths or urls):
         if not insufficient:
             issues.append("add 'Sources:' with the repo files (in `backticks`) your numbers came from")
+    ctx_low = (context or "").lower()
     for p in paths:
+        if DOMAIN.match(p):  # `rival.com/pricing` is a link, not a repo file: it must appear in the files given
+            if p.lower().rstrip("/") not in ctx_low:
+                issues.append(f"source {p[:60]} is not in the files given; cite only links that appear there (no invented URLs)")
+            continue
         if not os.path.exists(os.path.join(root, p)):
             issues.append(f"source `{p}` does not exist in the repo; cite only files you were given")
-    ctx_low = (context or "").lower()
     for u in urls:
         if u.rstrip(".,;").lower() not in ctx_low:
             issues.append(f"source {u[:60]} is not in the files given; cite only links that appear there (no invented URLs)")

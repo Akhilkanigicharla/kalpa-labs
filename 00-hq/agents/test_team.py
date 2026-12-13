@@ -47,6 +47,13 @@ t("an invented dollar price is caught", any("$49" in i for i in T.check("advice"
 t("INSUFFICIENT DATA without sources is a valid answer", T.check("advice", "Verdict: INSUFFICIENT DATA - no rival prices\nMissing data: rival prices", "", ROOT, None) == [])
 t("other kinds are untouched", T.check("copy", "anything", "") == [])
 
+t("a heading line like '**P0 (fix now)**' is not a finding", T.check("legal", "**P0 (fix now)**\n" + GOOD, PAGE) == [])
+t("'not stated' / 'absent' count as a missing-item finding", T.check("legal", GOOD.replace("MISSING: grievance officer name and contact", "grievance officer is not stated"), PAGE) == [])
+t("percent maths is checked", T.maths("2.36% of ₹999 = ₹23.58") == [] and T.maths("2.36% of 999 = 40") != [])
+t("worked-out amounts from correct maths are allowed, wrong maths gives none", {"23", "999"} <= T.derived("fee 2.36% of ₹999 = ₹23.58") and T.derived("2 × 2 = 5") == set())
+t("a rival link in backticks counts as a link: fine when in the files, caught when invented",
+  T.check("advice", BRIEF + ", `example.org/rivals`", CTX, ROOT, None) == [] and any("not in the files given" in i for i in T.check("advice", BRIEF + ", `rival.io/pricing`", CTX, ROOT, None)))
+
 # ---- runner wiring: routes, judge notes, code check before the judge
 for kind in ("legal", "advice"):
     r = runner.ROUTES[kind]
@@ -59,6 +66,7 @@ t("legal and advisory are runner worlds", {"legal", "advisory"} <= set(runner.WO
 root = tempfile.mkdtemp()
 os.makedirs(os.path.join(root, "00-hq/agents"))
 open(os.path.join(root, "x.html"), "w").write(PAGE)
+open(os.path.join(root, "00-hq/agents/company-facts.md"), "w").write("Kit ₹999.")
 calls = []
 
 
@@ -69,8 +77,15 @@ def post(url, hdr, pay):
 
 task = {"id": "L-1", "world": "legal", "owner": "Vidhi", "kind": "legal", "title": "Legal check", "details": "", "read": ["x.html"]}
 res = runner.work(task, {"OPENROUTER_API_KEY": "k", "GROQ_API_KEY": "k", "KL_RETRY_WAIT": "0"}, post, root)
+n_legal = len(calls)
+calls.clear()
+sums = "Verdict: RECOMMEND keep\nMaths: fee 2.36% of ₹999 = ₹23.58; 999 - 23.58 = ₹975.42\nSources: `00-hq/agents/company-facts.md`"
+res2 = runner.work({"id": "A-1", "world": "advisory", "owner": "Ganit", "kind": "advice", "title": "Unit economics", "details": "", "read": []},
+                   {"GROQ_API_KEY": "k", "KL_RETRY_WAIT": "0"},
+                   lambda u, h, p: (calls.append(p["model"]), {"choices": [{"message": {"content": sums if len(calls) == 1 else "SCORES accuracy=4 usefulness=4 complete=4 rules=5\nPASS"}, "finish_reason": "stop"}]})[1], root)
+t("an advisory draft's own correct sums are not flagged as invented prices", res2["vmodel"] != "facts_check" and res2["verdict"].endswith("PASS"))
 t("an invented legal quote goes back as FIX without spending a judge call",
-  res["vmodel"] == "facts_check" and "not in the file" in res["verdict"] and len(calls) == 1)
+  res["vmodel"] == "facts_check" and "not in the file" in res["verdict"] and n_legal == 1)
 
 # ---- watchers
 root = tempfile.mkdtemp()

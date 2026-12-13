@@ -9,6 +9,8 @@ Steps
 2. Data: list what data each product collects, where it goes, how long it is kept, how it is deleted. Flag any gap against L26-L28 and against the product's own privacy promise.
 3. One finding per problem with the exact quoted words, or MISSING: <what>.
 
+Severity: start from the checklist's Sev column for that check; go one step higher only for a page that is already live.
+
 Output (exactly this shape)
 Scope: <files> · internal or public, per file
 Findings (max 10, P0 first):

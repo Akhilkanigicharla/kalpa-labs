@@ -63,11 +63,16 @@ def ceo_decisions(root):
 def decision_reads(text, root):
     """Files the CEO-queue line names in `backticks`, plus the newest research note of its world."""
     reads = []
-    for p in re.findall(r"`([0-9A-Za-z_.-]+(?:/[0-9A-Za-z_.\[\]-]+)+)`", text):
+    w = re.match(r"\s*(b\d|hq)", text)
+    wdir = WORLD_DIRS.get(w.group(1) if w else "hq", "00-hq")
+    for p in re.findall(r"`?\b([0-9A-Za-z_.-]+(?:/[0-9A-Za-z_.\[\]-]+)*\.(?:md|json|html|csv|py|js))\b`?", text):  # `path` or a bare file name
+        if not os.path.isfile(os.path.join(root, p)):  # "offers/x.md" written relative to the world: find it there
+            hits = sorted(os.path.relpath(os.path.join(dp, f), root) for dp, _, fs in os.walk(os.path.join(root, wdir))
+                          for f in fs if os.path.relpath(os.path.join(dp, f), root).endswith("/" + p))
+            p = hits[0] if len(hits) == 1 else p
         if os.path.isfile(os.path.join(root, p)) and p not in reads:
             reads.append(p)
-    w = re.match(r"\s*(b\d|hq)", text)
-    rdir = os.path.join(root, WORLD_DIRS.get(w.group(1) if w else "hq", "00-hq"), "research")
+    rdir = os.path.join(root, wdir, "research")
     if os.path.isdir(rdir):
         notes = sorted((f for f in os.listdir(rdir) if f.endswith(".md")), key=lambda f: (re.findall(r"\d{4}-\d{2}-\d{2}", f) or [""])[0], reverse=True)
         reads += [os.path.relpath(os.path.join(rdir, f), root) for f in notes[:1]]

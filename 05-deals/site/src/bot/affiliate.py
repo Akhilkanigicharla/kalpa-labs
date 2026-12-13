@@ -92,7 +92,9 @@ def convert(product_page: str, env: dict, post=_http_post) -> str:
     data = (post(API, body, {"Authorization": f"Token {key}", "Content-Type": "application/json",
                              "User-Agent": USER_AGENT}) or {}).get("data") or {}
     if data.get("affiliated") is not True:
-        raise LinkError("Cuelinks says this link would not earn (campaign inactive or account needs approval)")
+        camp = data.get("campaign") or {}
+        seen = f"campaign matched: {camp.get('name')}" if camp.get("name") else "no campaign matched"
+        raise LinkError(f"Cuelinks says this link would not earn ({seen}; campaign inactive or account needs approval)")
     link = str((data.get("short_url") if rule["shorten"] else None) or data.get("tracking_url") or "")
     if not link.startswith("https://"):
         raise LinkError("Cuelinks returned no https link")

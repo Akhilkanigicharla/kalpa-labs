@@ -23,4 +23,8 @@ jobs:
           CUELINKS_API_KEY: ${{ secrets.CUELINKS_API_KEY }}
           CUELINKS_CHANNEL_ID: ${{ secrets.CUELINKS_CHANNEL_ID }}
           PRODUCT_PAGE: ${{ inputs.product_page }}
-        run: python affiliate.py --check "$PRODUCT_PAGE"
+          DEALS_LIVE: ${{ vars.DEALS_LIVE }}
+        run: |
+          if [ -n "$CUELINKS_API_KEY" ]; then echo "CUELINKS_API_KEY secret: saved"; else echo "CUELINKS_API_KEY secret: MISSING"; fi
+          if [ "$DEALS_LIVE" = "go" ]; then echo "DEALS_LIVE variable: go"; else echo "DEALS_LIVE variable: not go"; fi
+          python affiliate.py --check "$PRODUCT_PAGE"

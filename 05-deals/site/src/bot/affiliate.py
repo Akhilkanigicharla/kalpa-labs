@@ -23,6 +23,29 @@ import urllib.request
 
 API = "https://developers.cuelinks.com/pub_api/v3/links/convert"
 USER_AGENT = "KalpaDealsLinkCheck/1.0 (affiliate link check before posting)"
+
+# Which stores the Cuelinks agent may make links for, read from each store's Cuelinks campaign page on 13 Dec 2026
+# (cuelinks.com/campaigns/<store>-affiliate-program, fields "Social media" and Allowed/Disallowed Media).
+# telegram=False: Cuelinks forbids Telegram/social promotion for that store, so the agent never makes its link;
+#   the team may still post it with an EarnKaro app link (EarnKaro's own 2026 store pages allow Telegram).
+# shorten=False: the store forbids cloaked or masked links (Amazon: "You will not cloak, hide..."), so we post the
+#   full tracking link, not a short one.
+# A store not listed here is refused until its terms are checked. See 05-deals/docs/affiliate-links.md.
+STORES = {
+    "flipkart.com":       {"name": "Flipkart",  "telegram": True,  "shorten": True},
+    "amazon.in":          {"name": "Amazon",    "telegram": True,  "shorten": False},
+    "tatacliq.com":       {"name": "Tata CLiQ", "telegram": True,  "shorten": True},
+    "boat-lifestyle.com": {"name": "boAt",      "telegram": True,  "shorten": True},
+    "myntra.com":         {"name": "Myntra",    "telegram": False, "shorten": True},
+    "ajio.com":           {"name": "Ajio",      "telegram": False, "shorten": True},  # also "API traffic" not allowed
+    "nykaa.com":          {"name": "Nykaa",     "telegram": False, "shorten": True},
+}
+
+
+def store_of(url: str) -> str:
+    """The STORES key for a URL, or "" if the store is not one we checked."""
+    host = (urllib.parse.urlsplit(url).hostname or "").lower().rstrip(".")
+    return next((s for s in STORES if host == s or host.endswith("." + s)), "")
 MAX_HOPS = 8
 
 
@@ -52,7 +75,13 @@ def convert(product_page: str, env: dict, post=_http_post) -> str:
         raise LinkError("no CUELINKS_API_KEY secret")
     if not product_page.startswith("https://"):
         raise LinkError("product_page must be a full https:// address")
-    body = {"url": product_page, "shorten": True, "subid": "kalpa-telugu-deals"}
+    store = store_of(product_page)
+    if not store:
+        raise LinkError("store not on the checked list (terms not read yet)")
+    rule = STORES[store]
+    if not rule["telegram"]:
+        raise LinkError(f"{rule['name']} does not allow Telegram promotion through Cuelinks; use an EarnKaro app link")
+    body = {"url": product_page, "shorten": rule["shorten"], "subid": "kalpa-telugu-deals"}
     chan = (env.get("CUELINKS_CHANNEL_ID") or "").strip()
     if chan:
         if not chan.isdigit():
@@ -62,7 +91,7 @@ def convert(product_page: str, env: dict, post=_http_post) -> str:
                              "User-Agent": USER_AGENT}) or {}).get("data") or {}
     if data.get("affiliated") is not True:
         raise LinkError("Cuelinks says this link would not earn (campaign inactive or account needs approval)")
-    link = str(data.get("short_url") or data.get("tracking_url") or "")
+    link = str((data.get("short_url") if rule["shorten"] else None) or data.get("tracking_url") or "")
     if not link.startswith("https://"):
         raise LinkError("Cuelinks returned no https link")
     return link
@@ -72,10 +101,13 @@ def _item_key(url: str):
     """Store + product id, so two different URLs of the same product match."""
     p = urllib.parse.urlsplit(url)
     host = (p.hostname or "").lower()
-    store = next((s for s in ("flipkart.com", "amazon.in", "myntra.com", "ajio.com") if host == s or host.endswith("." + s)), host)
+    store = store_of(url) or host
     q = dict(urllib.parse.parse_qsl(p.query))
     m = (re.search(r"/p/(itm[0-9a-z]+)", p.path) or re.search(r"/(?:dp|gp/product)/([A-Z0-9]{10})", p.path)
-         or re.search(r"/(\d{5,})/buy", p.path))
+         or re.search(r"/(\d{5,})/buy", p.path)  # Myntra
+         or re.search(r"/p-(mp\d+)", p.path)  # Tata CLiQ
+         or re.search(r"/products/([a-z0-9-]+)", p.path)  # boAt (Shopify)
+         or re.search(r"/p/(\d+)", p.path))  # Nykaa
     return store, (q.get("pid") or (m.group(1) if m else p.path.rstrip("/")))
 
 

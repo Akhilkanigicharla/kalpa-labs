@@ -1,0 +1,114 @@
+# Kalpa marketing autopilot (00-hq/marketing/autopilot): the marketing and sales agents post to Kalpa's OWN brand accounts,
+# Akhil only taps Post or Skip on a card in his private Telegram chat (Akhil, 13 Dec 2026: "i wont market by meself").
+# Nothing is posted without his tap; products are promoted only after products.json says they passed the production-grade
+# check; a channel stays silent until its own secrets exist (README.md lists them). /pause in the bot chat stops everything.
+# Free: public repo, GitHub-hosted runner, standard library + pinned Pillow (pictures) and PyNaCl (token refresh only).
+name: Marketing autopilot
+on:
+  schedule:
+    - cron: "30 0 * * *"      # 06:00 IST: write tomorrow's and the next day's posts, send the cards
+    - cron: "30 12 * * *"     # 18:00 IST: redo drafts he asked for, send their cards
+    - cron: "15,45 1-17 * * *"  # 06:45-23:15 IST every 30 min: read taps, post what is due, new sign-ups
+    - cron: "0 4 * * 1"       # Monday 09:30 IST: refresh the 60-day Instagram/Threads tokens
+  workflow_dispatch:
+    inputs:
+      action: { description: "plan, cycle, refresh or status", default: "status" }
+  push:
+    branches: [main]
+    paths: ["00-hq/marketing/autopilot/**.py", "00-hq/marketing/autopilot/*.json", ".github/workflows/promo-autopilot.yml"]
+  pull_request:
+    paths: ["00-hq/marketing/autopilot/**", "00-hq/marketing/pipeline.py", ".github/workflows/promo-autopilot.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: promo-autopilot   # one run at a time: no double posts, no state clashes
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pillow==12.3.0
+      - run: python3 00-hq/marketing/autopilot/test_autopilot.py
+      - run: python3 00-hq/marketing/autopilot/autopilot.py status
+  run:
+    needs: test
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write   # only to save the queue, pictures and state (no lead details: those never enter git)
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      CEO_CHAT_ID: ${{ vars.CEO_CHAT_ID || '1905524851' }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+      THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+      THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+      BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
+      BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
+      YT_OAUTH_JSON: ${{ secrets.YT_OAUTH_JSON }}
+      NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+      NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }}
+      WA_ACCESS_TOKEN: ${{ secrets.WA_ACCESS_TOKEN }}
+      WA_PHONE_ID: ${{ secrets.WA_PHONE_ID }}
+      GH_SECRETS_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Pick the job
+        id: pick
+        env:
+          ACTION: ${{ github.event.inputs.action }}
+          CRON: ${{ github.event.schedule }}
+        run: |
+          case "$CRON" in
+            "30 0 * * *"|"30 12 * * *") a=plan ;;
+            "0 4 * * 1") a=refresh ;;
+            "") a="${ACTION:-status}" ;;
+            *) a=cycle ;;
+          esac
+          case "$a" in plan|cycle|refresh|status) ;; *) echo "unknown action"; exit 1 ;; esac
+          echo "action=$a" >> "$GITHUB_OUTPUT"
+      - run: pip install pillow==12.3.0
+        if: steps.pick.outputs.action == 'plan'
+      - run: pip install pynacl==1.6.2
+        if: steps.pick.outputs.action == 'refresh'
+      - name: Run
+        env:
+          A: ${{ steps.pick.outputs.action }}
+        run: |
+          if [ "$A" = plan ]; then
+            python3 00-hq/marketing/autopilot/autopilot.py plan --days 2
+            if [ -n "$TELEGRAM_BOT_TOKEN" ]; then
+              python3 00-hq/marketing/autopilot/autopilot.py poll
+              python3 00-hq/marketing/autopilot/autopilot.py ask
+            fi
+          else
+            python3 00-hq/marketing/autopilot/autopilot.py "$A"
+          fi
+      - name: Save the queue and state
+        if: steps.pick.outputs.action != 'status'
+        run: |
+          git config user.name "kalpa-marketing"
+          git config user.email "84580207+Akhilkanigicharla@users.noreply.github.com"
+          git add 00-hq/marketing/autopilot/queue 00-hq/marketing/autopilot/media 00-hq/marketing/autopilot/state.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -q -m "marketing autopilot: ${{ steps.pick.outputs.action }} $(date -u +%FT%TZ)"
+          for _ in 1 2 3 4 5; do
+            git pull --rebase -q && git push -q && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep $((RANDOM % 10 + 3))
+          done; exit 1

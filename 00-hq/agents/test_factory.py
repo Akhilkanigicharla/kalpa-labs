@@ -38,7 +38,7 @@ class FactoryTest(unittest.TestCase):
 
     def test_board_text(self):
         q = {w: dict(todo=0, doing=0, review=1, done=2, rejected=0, lessons=3) for w in F.WORLDS}
-        self.assertIn("waiting at the review gate: 9", F.board(q, [])); self.assertIn("red workflows: none", F.board(q, []))
+        self.assertIn(f"waiting at the review gate: {len(F.WORLDS)}", F.board(q, []))  # A491: + legal, advisory; self.assertIn("red workflows: none", F.board(q, []))
         self.assertIn("unknown", F.board(q, None)); self.assertIn("fix these before new items", F.board(q, [dict(workflow="W", sha="1", at="t", url="u")]))
 
     def test_cli_refuses_bad_input(self):

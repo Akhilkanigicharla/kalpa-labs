@@ -13,3 +13,20 @@ posts, pays or files anything.
 | compliance-checker.md | Nyaya | review |
 | product-manager.md | Disha | reasoning |
 | security-reviewer.md | Probe | code |
+
+**Legal and advisory teams (A491, 13 Dec 2026, Akhil: "create new team of legal agents ... assign advisory team as well ... 24*7").**
+They run in their own queues (`00-hq/tasks/legal.json`, `advisory.json`) on the same 24/7 `agents.yml` schedule. Legal SOPs cite only
+`00-hq/agents/legal/CHECKLIST.md` (L1-L30); advisory SOPs end in RECOMMEND / DON'T / INSUFFICIENT DATA with sources.
+`team_checks.py` checks both in code before the judge (quotes must be in the file, sources must exist, maths must add up).
+
+| File | Agent | Kind (model route) |
+|---|---|---|
+| legal-reviewer.md | Vidhi | legal |
+| legal-pages-keeper.md | Niti | legal |
+| claims-checker.md | Satya | legal |
+| sebi-data-guard.md | Raksha | legal |
+| decision-brief.md | Mantri | advice |
+| pricing-analyst.md | Mudra | advice |
+| competitor-analyst.md | Spardha | advice |
+| unit-economics.md | Ganit | advice |
+| growth-analyst.md | Prachar | advice |

@@ -2809,21 +2809,25 @@
   "context_chars": 30000,
   "status": "todo",
   "created": "2026-12-13T10:45:00Z",
-  "tries": 0,
+  "tries": 1,
   "min_items": 16,
   "kind": "long",
   "id": "K422",
   "owner": "Echo",
   "read": [],
   "title": "A418 research: facts for TS DSC SGT Part VII 'Social Studies (content)' lines 46-49",
-  "details": "The 4 syllabus lines are quoted here, use only these: line 46: Economics: Economic Growth and Development: Economic Growth, Economic development – concept, Indicators, Factors influencing Economic Development, Economic Development in India; line 47: Economics: Indian Economy: Characteristic of Indian Economy before Independence: Indian Economy since independence – organized and unorganized Sectors. Population in India – birth and death rate – occupational distribution of population in India and Telangana; line 48: Economics: Human Resource Development: Meaning of Human Resource Development – Role of Education and Health in Economic development – Human Development Index. Agriculture Sector in India: Importance – Characteristics of Indian agriculture, causes for low productivity, measures to increase agriculture productivity in India, Land reforms in India – Green Revolution; line 49: Economics: Industrial Sector: Role of Industrial Sector in Indian Economy – Classification of Industries. Tertiary Sector: Role and importance of Service Sector in Indian Economy. Problems of Indian Economy: Poverty, unemployment and regional disparities. Planning: Meaning and definition – Five Year Plans in India. Disaster management and types of disaster and natural disasters. Give 5 exam facts per line (n | line | fact | source | confidence); mark UNVERIFIED unless the source is in the repo. Do not repeat earlier lines."
+  "details": "The 4 syllabus lines are quoted here, use only these: line 46: Economics: Economic Growth and Development: Economic Growth, Economic development – concept, Indicators, Factors influencing Economic Development, Economic Development in India; line 47: Economics: Indian Economy: Characteristic of Indian Economy before Independence: Indian Economy since independence – organized and unorganized Sectors. Population in India – birth and death rate – occupational distribution of population in India and Telangana; line 48: Economics: Human Resource Development: Meaning of Human Resource Development – Role of Education and Health in Economic development – Human Development Index. Agriculture Sector in India: Importance – Characteristics of Indian agriculture, causes for low productivity, measures to increase agriculture productivity in India, Land reforms in India – Green Revolution; line 49: Economics: Industrial Sector: Role of Industrial Sector in Indian Economy – Classification of Industries. Tertiary Sector: Role and importance of Service Sector in Indian Economy. Problems of Indian Economy: Poverty, unemployment and regional disparities. Planning: Meaning and definition – Five Year Plans in India. Disaster management and types of disaster and natural disasters. Give 5 exam facts per line (n | line | fact | source | confidence); mark UNVERIFIED unless the source is in the repo. Do not repeat earlier lines.",
+  "updated": "2026-12-13T14:41:45Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "runner",
+  "vigil_notes": "FIX: incomplete, 5 of 16 required items. Write all 16, numbered 1 to 16."
  },
  {
   "world": "b3",
   "priority": "P2",
   "status": "todo",
   "created": "2026-12-13T14:55:00Z",
-  "tries": 0,
+  "tries": 1,
   "kind": "long",
   "id": "K423",
   "owner": "Goldfish",
@@ -2833,7 +2837,17 @@
    "03-kits/exam-kits/memory/ts-dsc-sgt.json#L659-L685"
   ],
   "title": "A418 goldfish review: TS DSC SGT Part VII Social memory notes 36-40 (an economics teacher's read)",
-  "details": "The excerpt holds 5 notes (economics definitions, goods, utility, factors, business forms; demand; supply; market forms and perfect competition; distribution, rent, wage, interest, profit), each with 'en' and 'te'. Read as a school economics teacher (SCERT Telangana Classes 9-10 and Intermediate). Write exactly 5 numbered rows, one per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu does not match the English or uses odd economics terms. Do not invent errors; write ok when it is right."
+  "details": "The excerpt holds 5 notes (economics definitions, goods, utility, factors, business forms; demand; supply; market forms and perfect competition; distribution, rent, wage, interest, profit), each with 'en' and 'te'. Read as a school economics teacher (SCERT Telangana Classes 9-10 and Intermediate). Write exactly 5 numbered rows, one per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu does not match the English or uses odd economics terms. Do not invent errors; write ok when it is right.",
+  "updated": "2026-12-13T14:42:34Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 2,
+   "rules": 5
+  },
+  "vigil_notes": "FIX:\n- Add a brief introductory sentence explaining that this is a review of the TS DSC SGT Part VII social‑memory notes (pages 36‑40) for an economics teacher.\n- Include a short overall impression (e.g., clarity, depth, usefulness for teaching) and a simple rating (e.g., ★★★★☆).\n- Mention the “goldfish” reference only as a metaphor or title, not as a factual claim, to align with the task title.\n- Keep the five‑point list but prepend each item with a concise comment on its relevance or quality (e.g., “Well‑covered definitions”, “Clear demand equation”, etc.).\n- Ensure no new facts are added without a UNVERIFIED tag."
  },
  {
   "world": "b3",

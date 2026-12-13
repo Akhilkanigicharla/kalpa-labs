@@ -1,0 +1,36 @@
+[
+ {
+  "id": "R-legal-pages-terms-20261217",
+  "owner": "Niti",
+  "title": "Terms, refund and delivery pages vs company facts (Thursday)",
+  "status": "review",
+  "model": "gemini-3.8-flash",
+  "vmodel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "vigil_notes": null,
+  "last_error": null,
+  "tries": null
+ },
+ {
+  "id": "R-legal-claims-lifeboat-20261218",
+  "owner": "Satya",
+  "title": "Claims and subscription-trap check: Tab Lifeboat store listing (Friday)",
+  "status": "review",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "vigil_notes": null,
+  "last_error": null,
+  "tries": null
+ }
+]

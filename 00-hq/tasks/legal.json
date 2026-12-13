@@ -17,14 +17,17 @@
   "playbook": "claims-checker",
   "kind": "legal",
   "context_chars": 16000,
-  "updated": "2026-12-13T15:02:00Z",
+  "updated": "2026-12-13T15:09:10Z",
   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-  "vmodel": "facts_check",
-  "lint_last": [
-   "unfinished placeholder \"XXXXXXXXXX\""
-  ],
-  "tries": 1,
-  "vigil_notes": "FIX:\n- unfinished placeholder \"XXXXXXXXXX\""
+  "vmodel": "openai/gpt-oss-120b",
+  "tries": 2,
+  "vigil_notes": "FIX:\n- Remove “MISSING” findings for L13, L12, L11 – they are not applicable because the page lists no prices or affiliate links.\n- Add a P0 finding for L1 – the page lacks a footer with legal name, address, email and phone.\n- Add a P0 finding for L2 – no grievance officer name or contact details are present.\n- Note that L3‑L30 are not applicable (no pricing, no sales, no subscriptions), but explicitly state they are N/A rather than “MISSING”.\n- Ensure the draft states “no issue found against checks L1‑L30 that apply; not legal advice” per the checklist wording.",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 4
+  }
  },
  {
   "id": "L-R-b4-outreach-20261213",
@@ -43,14 +46,14 @@
   "status": "todo",
   "created": "2026-12-13T00:00:00Z",
   "source_task": "R-b4-outreach-20261213",
-  "updated": "2026-12-13T15:04:57Z",
+  "updated": "2026-12-13T15:12:32Z",
   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "vmodel": "facts_check",
   "lint_last": [
-   "line 9: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>"
+   "unfinished placeholder \"XXXXXXXXXX\""
   ],
-  "tries": 1,
-  "vigil_notes": "FIX:\n- line 9: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>"
+  "tries": 2,
+  "vigil_notes": "FIX:\n- unfinished placeholder \"XXXXXXXXXX\""
  },
  {
   "id": "L-R-b8-faq-20261213",

@@ -2481,7 +2481,7 @@
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-13T04:30:00Z",
   "tries": 2,
   "min_items": 5,
@@ -2502,13 +2502,15 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/K408.md"
+  "output": "00-hq/knowledge/K408.md",
+  "reviewed": "2026-12-13T04:40:32Z",
+  "review_note": "arrived after notes 11-15 were written; generic and UNVERIFIED, nothing copied; consistent with the notes"
  },
  {
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-13T04:30:00Z",
   "tries": 1,
   "min_items": 5,
@@ -2529,7 +2531,9 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/K409.md"
+  "output": "00-hq/knowledge/K409.md",
+  "reviewed": "2026-12-13T04:40:32Z",
+  "review_note": "one generic line per topic, all UNVERIFIED; used as a line list only for notes 21-25"
  },
  {
   "world": "b3",
@@ -2602,5 +2606,39 @@
   ],
   "title": "A418 research: facts for TS DSC SGT Part VII 'Social Studies (content)' lines 31-35",
   "details": "For Part VII Social Studies lines 31-35 (papers[0].sections[6].topics[30:35]), list 4-5 exam facts per line at NCERT/SCERT Telangana Classes 6-10 level. One row per fact: n | line | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources or percentages; keep every date and number exactly as the source gives it."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "todo",
+  "created": "2026-12-13T04:40:00Z",
+  "tries": 0,
+  "min_items": 5,
+  "kind": "long",
+  "id": "K414",
+  "owner": "Goldfish",
+  "read": [
+   "03-kits/exam-kits/memory/ts-dsc-sgt.json#L584-L609"
+  ],
+  "title": "A418 goldfish review: TS DSC SGT Part VII Social memory notes 21-25 (a history teacher's read)",
+  "details": "The excerpt holds 5 notes (Europeans and British rule, reformers; cultural heritage, education and Bhakti; British policies 1858-1947; economy and society under British rule; nationalism, freedom movement, Hyderabad and Goa), each with 'en' and 'te'. Read as a school social studies teacher (SCERT Telangana Classes 6-10). One row per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu does not match the English. Do not invent errors; write ok when it is right."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "todo",
+  "created": "2026-12-13T04:40:00Z",
+  "tries": 0,
+  "min_items": 5,
+  "kind": "long",
+  "id": "K415",
+  "owner": "Echo",
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sgt.json"
+  ],
+  "title": "A418 research: facts for TS DSC SGT Part VII 'Social Studies (content)' lines 36-40",
+  "details": "For Part VII Social Studies lines 36-40 (papers[0].sections[6].topics[35:40]), list 4-5 exam facts per line at NCERT/SCERT Telangana Classes 6-10 level. One row per fact: n | line | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources or percentages; keep every date and number exactly as the source gives it."
  }
 ]

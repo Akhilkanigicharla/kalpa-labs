@@ -2595,7 +2595,7 @@
   "context_chars": 30000,
   "status": "todo",
   "created": "2026-12-13T08:30:00Z",
-  "tries": 0,
+  "tries": 1,
   "min_items": 5,
   "kind": "long",
   "id": "K412",
@@ -2604,7 +2604,11 @@
    "03-kits/exam-kits/memory/ts-dsc-sgt.json#L559-L583"
   ],
   "title": "A418 goldfish review: TS DSC SGT Part VII Social memory notes 16-20 (a history teacher's read)",
-  "details": "The excerpt holds 5 notes (Deccan and South Indian kingdoms; Arab and Turkish invasions; Delhi Sultanate, Sufi and Bhakti; Kakatiya, Vijayanagara, Bahmani, Qutb Shahi, Asaf Jahi; Mughals, Marathas, Sikhs), each with 'en' and 'te'. Read as a school social studies teacher (SCERT Telangana Classes 6-10). One row per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu does not match the English. Do not invent errors; write ok when it is right."
+  "details": "The excerpt holds 5 notes (Deccan and South Indian kingdoms; Arab and Turkish invasions; Delhi Sultanate, Sufi and Bhakti; Kakatiya, Vijayanagara, Bahmani, Qutb Shahi, Asaf Jahi; Mughals, Marathas, Sikhs), each with 'en' and 'te'. Read as a school social studies teacher (SCERT Telangana Classes 6-10). One row per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu does not match the English. Do not invent errors; write ok when it is right.",
+  "updated": "2026-12-13T09:39:24Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "runner",
+  "vigil_notes": "FIX: incomplete, 0 of 5 required items. Write all 5, numbered 1 to 5."
  },
  {
   "world": "b3",
@@ -2729,7 +2733,7 @@
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-13T06:45:00Z",
   "tries": 0,
   "min_items": 5,
@@ -2738,6 +2742,16 @@
   "owner": "Echo",
   "read": [],
   "title": "A418 research: facts for TS DSC SGT Part VII 'Social Studies (content)' lines 41-45",
-  "details": "The 5 syllabus lines are quoted here, use only these: line 41: Economics: Types of Economics – Capitalistic, Socialistic & Mixed Economy; line 42: Economics: National Income: Definition of National Income – Concepts – Gross National Product, Net National Product – National Income at factor cost – personal income – disposable income – per capita income – nominal and real G.N.P., National income and distribution – Standard of living, Human development Index – Economic inequalities and poverty line; line 43: Economics: Budget: Meaning, definition, central and state budgets, Types of budget – Surplus, balanced & deficit, Types of Revenue – Taxation – direct and indirect taxes, Classification of revenue & expenditure in budget, Types of deficits; line 44: Economics: Money: Definition – functions of money, Classification of money, supply of money; line 45: Economics: Banking: Commercial banks – Functions, Central Bank – origin and functions, Reserve Bank of India. List 4-5 exam facts per line at NCERT/SCERT Telangana Classes 9-10 economics level, each fact under its own line number. One row per fact: n | line number | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources or numbers; keep every date and number exactly as the source gives it."
+  "details": "The 5 syllabus lines are quoted here, use only these: line 41: Economics: Types of Economics – Capitalistic, Socialistic & Mixed Economy; line 42: Economics: National Income: Definition of National Income – Concepts – Gross National Product, Net National Product – National Income at factor cost – personal income – disposable income – per capita income – nominal and real G.N.P., National income and distribution – Standard of living, Human development Index – Economic inequalities and poverty line; line 43: Economics: Budget: Meaning, definition, central and state budgets, Types of budget – Surplus, balanced & deficit, Types of Revenue – Taxation – direct and indirect taxes, Classification of revenue & expenditure in budget, Types of deficits; line 44: Economics: Money: Definition – functions of money, Classification of money, supply of money; line 45: Economics: Banking: Commercial banks – Functions, Central Bank – origin and functions, Reserve Bank of India. List 4-5 exam facts per line at NCERT/SCERT Telangana Classes 9-10 economics level, each fact under its own line number. One row per fact: n | line number | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources or numbers; keep every date and number exactly as the source gives it.",
+  "updated": "2026-12-13T09:38:36Z",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/K418.md"
  }
 ]

@@ -20,6 +20,13 @@
    "kind": "offer",
    "slot": "2026-12-16 09:00",
    "at": "2026-12-16T10:55:00+05:30"
+  },
+  {
+   "id": "cl131241-20261216",
+   "url": "https://linksredirect.com/?cid=342231&source=api&url=https%3A%2F%2Fwww.tatacliq.com%2Fsearch%2F%3FsearchCategory%3Dall%26text%3Dadidas",
+   "kind": "offer",
+   "slot": "2026-12-16 12:30",
+   "at": "2026-12-16T12:36:00+05:30"
   }
  ],
  "dead": [],

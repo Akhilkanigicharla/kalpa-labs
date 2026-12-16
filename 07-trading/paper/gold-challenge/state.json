@@ -5,25 +5,25 @@
  "calendar_days": 16,
  "paper_days_needed": 90,
  "risk": 0.01,
- "last_bar": "2026-12-15",
+ "last_bar": "2026-12-16",
  "rules": {
   "HF1": {
    "status": "active",
    "reason": "",
    "note": "",
    "phase": 0,
-   "equity": 100029,
-   "trading_days": 12,
-   "last": "2026-12-15"
+   "equity": 100177,
+   "trading_days": 13,
+   "last": "2026-12-16"
   },
   "GW2": {
    "status": "active",
    "reason": "",
    "note": "",
    "phase": 0,
-   "equity": 200057,
-   "trading_days": 12,
-   "last": "2026-12-15"
+   "equity": 200353,
+   "trading_days": 13,
+   "last": "2026-12-16"
   }
  }
 }

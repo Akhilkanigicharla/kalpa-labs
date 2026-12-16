@@ -1,55 +1,55 @@
 {
- "date": "2026-12-16",
+ "date": "2026-12-15",
  "paper_only": true,
  "rebalance_day": false,
- "run_ist": "2026-12-16 10:23",
+ "run_ist": "2026-12-17 01:33",
  "picks": {
   "ADANIPORTS": 2000,
-  "COALINDIA": 2000,
+  "INDUSINDBK": 2000,
+  "JSWSTEEL": 2000,
   "MON100": 2000,
-  "DRREDDY": 2000,
   "BAJFINANCE": 2000
  },
  "top10": [
   [
-   "ADANIPORTS",
-   0.933
-  ],
-  [
    "ADANIENT",
-   0.885
+   0.923
   ],
   [
-   "COALINDIA",
-   0.798
+   "ADANIPORTS",
+   0.913
   ],
   [
-   "MON100",
-   0.788
-  ],
-  [
-   "DRREDDY",
-   0.769
-  ],
-  [
-   "BAJFINANCE",
-   0.769
+   "INDUSINDBK",
+   0.856
   ],
   [
    "JSWSTEEL",
-   0.76
+   0.837
   ],
   [
-   "SBIN",
-   0.76
+   "MON100",
+   0.808
   ],
   [
    "ULTRACEMCO",
-   0.75
+   0.798
   ],
   [
-   "BAJAJ-AUTO",
-   0.721
+   "BAJFINANCE",
+   0.788
+  ],
+  [
+   "TATASTEEL",
+   0.76
+  ],
+  [
+   "GRASIM",
+   0.76
+  ],
+  [
+   "RELIANCE",
+   0.731
   ]
  ]
 }

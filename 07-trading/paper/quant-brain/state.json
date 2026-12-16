@@ -1,12 +1,12 @@
 {
- "date": "2026-12-15",
- "run_ist": "2026-12-15 13:27",
+ "date": "2026-12-16",
+ "run_ist": "2026-12-16 10:22",
  "paper_only": true,
  "funded": {
-  "breadth_6/3": 0.447,
+  "breadth_6/3": 0.301,
   "vwap_revert_10/5": 0.5
  },
  "trades": 1,
- "net_rs": 105.35,
- "charges_rs": 23.56
+ "net_rs": -63.66,
+ "charges_rs": 15.88
 }

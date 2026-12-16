@@ -1,28 +1,28 @@
-WORLD CHECK · 2026-12-15 · alerts only (the bot trades the tested trend rule)
+WORLD CHECK · 2026-12-16 · alerts only (the bot trades the tested trend rule)
 Risk flags on: 1/4 (Global trend)
-  [!] Global trend: S&P 500 6,985 vs 200-day avg 7,375
-  [ ] Fear: India VIX 14.4 vs 1-year top-20% line 17.5
-  [ ] Dollar squeeze: US 10Y -0.14 pts and USD/INR -4.2% in 3 months (alert at +0.50 and +2%)
-  [ ] Oil shock: Brent -19.9% in 3 months (alert at +30%)
+  [!] Global trend: S&P 500 6,893 vs 200-day avg 7,375
+  [ ] Fear: India VIX 14.6 vs 1-year top-20% line 17.5
+  [ ] Dollar squeeze: US 10Y -0.17 pts and USD/INR -3.9% in 3 months (alert at +0.50 and +2%)
+  [ ] Oil shock: Brent -22.1% in 3 months (alert at +30%)
 Markets (last, 1 day, 3 months):
-  Nifty 50       25,973.90   +0.16%   +10.63%
-  India VIX          14.36   -4.04%   +21.74%
-  S&P 500         6,984.58   -1.15%    -7.92%
-  Nasdaq-100     25,951.63   -1.37%   -10.32%
-  Nikkei 225     58,198.21   -0.83%   -10.66%
-  Hang Seng      22,145.56   -0.84%   -10.22%
-  US 10Y yield        4.86%   -0.49%    -2.74%
-  Dollar index      105.96   +0.04%    +5.64%
-  USD/INR            92.09   -0.32%    -4.20%
-  Brent oil          84.81   +0.04%   -19.86%
-  US VIX             24.61   +5.85%   +38.96%
+  Nifty 50       25,785.75   -0.56%    +9.83%
+  India VIX          14.61   -2.40%   +23.81%
+  S&P 500         6,893.46   -1.30%    -8.72%
+  Nasdaq-100     25,728.48   -0.86%   -11.11%
+  Nikkei 225     58,152.15   -0.91%   -10.73%
+  Hang Seng      21,943.49   -1.74%   -11.04%
+  US 10Y yield        4.84%   -0.41%    -3.34%
+  Dollar index      106.01   +0.08%    +5.68%
+  USD/INR            92.07   -0.12%    -3.89%
+  Brent oil          82.43   -2.77%   -22.11%
+  US VIX             25.40   +3.21%   +64.51%
 Coming up (14 days): nothing on the calendar
 Latest Fed news:
   - Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank
   - Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system
   - Federal Reserve issues FOMC statement
 Latest RBI news:
-  - Scheduled Banks’ Statement of Position in India as on November 30, 2026
-  - Money Market Operations as on December 14, 2026
-  - Auction of Government of India Dated Securities
+  - Money Market Operations as on December 15, 2026
+  - RBI Issues Amendment Directions on ‘Branch Authorisation’
+  - RBI to conduct 14-day Variable Rate Repo (VRR) auction under LAF on December 16, 2026
 Not investment advice.

@@ -1,0 +1,800 @@
+{
+ "note": "Research only. Agree filters on the bot's own entries; patterns never trade alone.",
+ "data": "repo trade lists in research/validation (2009-03 to 2026-12-04, server clock, spread $0.20 in each list); $10K at 0.30% risk = $30 a 1R, no lot rounding; doubled spread approximated as r - 0.20 / stop distance",
+ "caveats": [
+  "Saved event lists are the A454/A462 trade lists, thinned by one-trade-at-a-time, market-closed gates and the $1.50 minimum stop (A454 337 of 415 signals, A462 277 of 460), so they under-count pattern events.",
+  "v1.5 brain gate (News drift, EMT) and A443 tree gate (lower-timeframe members) need prices; B2 is ungated."
+ ],
+ "bases": {
+  "B1 v1.5 core (5 setups v1.5 runs without a brain block)": {
+   "trades": 4806,
+   "win": 0.464,
+   "pf": 1.22,
+   "r": 0.109,
+   "usd_10k": 15785.0,
+   "max_dd_usd": 1109.0,
+   "r_before_2018": 0.115,
+   "r_after_2018": 0.105,
+   "r_last_2y": 0.149,
+   "n_last_2y": 559,
+   "r_doubled_spread": 0.084
+  },
+  "B2 all 11 members, no gates (info)": {
+   "trades": 15614,
+   "win": 0.343,
+   "pf": 1.11,
+   "r": 0.069,
+   "usd_10k": 32384.0,
+   "max_dd_usd": 9219.0,
+   "r_before_2018": 0.097,
+   "r_after_2018": 0.046,
+   "r_last_2y": 0.134,
+   "n_last_2y": 2146,
+   "r_doubled_spread": 0.014
+  },
+  "B1 per setup": {
+   "12h buy": {
+    "trades": 598,
+    "win": 0.398,
+    "pf": 1.24,
+    "r": 0.146,
+    "usd_10k": 2626.0,
+    "max_dd_usd": 667.0,
+    "r_before_2018": 0.123,
+    "r_after_2018": 0.169,
+    "r_last_2y": 0.226,
+    "n_last_2y": 60,
+    "r_doubled_spread": 0.131
+   },
+   "Donchian H4": {
+    "trades": 316,
+    "win": 0.377,
+    "pf": 1.61,
+    "r": 0.326,
+    "usd_10k": 3087.0,
+    "max_dd_usd": 661.0,
+    "r_before_2018": 0.401,
+    "r_after_2018": 0.265,
+    "r_last_2y": 0.591,
+    "n_last_2y": 39,
+    "r_doubled_spread": 0.312
+   },
+   "Order block strong": {
+    "trades": 277,
+    "win": 0.426,
+    "pf": 1.38,
+    "r": 0.211,
+    "usd_10k": 1756.0,
+    "max_dd_usd": 240.0,
+    "r_before_2018": 0.254,
+    "r_after_2018": 0.178,
+    "r_last_2y": -0.037,
+    "n_last_2y": 39,
+    "r_doubled_spread": 0.151
+   },
+   "Volume profile H1": {
+    "trades": 1351,
+    "win": 0.438,
+    "pf": 1.09,
+    "r": 0.039,
+    "usd_10k": 1591.0,
+    "max_dd_usd": 515.0,
+    "r_before_2018": 0.054,
+    "r_after_2018": 0.024,
+    "r_last_2y": 0.03,
+    "n_last_2y": 147,
+    "r_doubled_spread": 0.014
+   },
+   "Williams breakout": {
+    "trades": 2264,
+    "win": 0.513,
+    "pf": 1.2,
+    "r": 0.099,
+    "usd_10k": 6725.0,
+    "max_dd_usd": 562.0,
+    "r_before_2018": 0.098,
+    "r_after_2018": 0.1,
+    "r_last_2y": 0.159,
+    "n_last_2y": 274,
+    "r_doubled_spread": 0.074
+   }
+  }
+ },
+ "saved_list_mode": {
+  "F1 hammer/shooting star + confirmation (A454 list)": {
+   "events": 337,
+   "base": "B1",
+   "base_score": {
+    "trades": 4806,
+    "win": 0.464,
+    "pf": 1.22,
+    "r": 0.109,
+    "usd_10k": 15785.0,
+    "max_dd_usd": 1109.0,
+    "r_before_2018": 0.115,
+    "r_after_2018": 0.105,
+    "r_last_2y": 0.149,
+    "n_last_2y": 559,
+    "r_doubled_spread": 0.084
+   },
+   "B1 within 1h": {
+    "kept": {
+     "trades": 2,
+     "win": 0.0,
+     "pf": 0.0,
+     "r": -1.0,
+     "usd_10k": -60.0,
+     "max_dd_usd": 30.0,
+     "r_before_2018": -1.0,
+     "r_after_2018": null,
+     "r_last_2y": null,
+     "n_last_2y": 0,
+     "r_doubled_spread": -1.028
+    },
+    "beats_random": 0.006,
+    "verdict": "not enough trades (and lower R a trade)",
+    "kept_by_setup": {
+     "Volume profile H1": [
+      1,
+      -1.0
+     ],
+     "Williams breakout": [
+      1,
+      -1.0
+     ]
+    }
+   },
+   "B2 within 1h": {
+    "kept": {
+     "trades": 8,
+     "win": 0.25,
+     "pf": 0.06,
+     "r": -0.59,
+     "usd_10k": -142.0,
+     "max_dd_usd": 121.0,
+     "r_before_2018": -0.664,
+     "r_after_2018": -0.367,
+     "r_last_2y": 0.265,
+     "n_last_2y": 1,
+     "r_doubled_spread": -0.637
+    },
+    "beats_random": 0.206,
+    "verdict": "not enough trades (and lower R a trade)",
+    "kept_by_setup": {
+     "Donchian H1": [
+      1,
+      -1.0
+     ],
+     "Donchian M30": [
+      2,
+      -0.521
+     ],
+     "EMT M5": [
+      2,
+      0.162
+     ],
+     "Pullback M15": [
+      1,
+      -1.0
+     ],
+     "Volume profile H1": [
+      1,
+      -1.0
+     ],
+     "Williams breakout": [
+      1,
+      -1.0
+     ]
+    }
+   },
+   "B1 within 4h": {
+    "kept": {
+     "trades": 17,
+     "win": 0.294,
+     "pf": 1.31,
+     "r": 0.222,
+     "usd_10k": 113.0,
+     "max_dd_usd": 270.0,
+     "r_before_2018": 0.122,
+     "r_after_2018": 0.365,
+     "r_last_2y": 3.123,
+     "n_last_2y": 2,
+     "r_doubled_spread": 0.196
+    },
+    "beats_random": 0.662,
+    "verdict": "not enough trades",
+    "kept_by_setup": {
+     "12h buy": [
+      2,
+      -1.0
+     ],
+     "Donchian H4": [
+      1,
+      3.291
+     ],
+     "Order block strong": [
+      2,
+      -1.0
+     ],
+     "Volume profile H1": [
+      1,
+      -1.0
+     ],
+     "Williams breakout": [
+      11,
+      0.498
+     ]
+    }
+   },
+   "B2 within 4h": {
+    "kept": {
+     "trades": 79,
+     "win": 0.342,
+     "pf": 0.5,
+     "r": -0.322,
+     "usd_10k": -762.0,
+     "max_dd_usd": 1023.0,
+     "r_before_2018": -0.299,
+     "r_after_2018": -0.343,
+     "r_last_2y": 0.357,
+     "n_last_2y": 13,
+     "r_doubled_spread": -0.38
+    },
+    "beats_random": 0.108,
+    "verdict": "not enough trades (and lower R a trade)",
+    "kept_by_setup": {
+     "12h buy": [
+      2,
+      -1.0
+     ],
+     "Donchian H1": [
+      2,
+      -0.853
+     ],
+     "Donchian H4": [
+      1,
+      3.291
+     ],
+     "Donchian M30": [
+      8,
+      -0.224
+     ],
+     "EMT M5": [
+      18,
+      0.231
+     ],
+     "Order block strong": [
+      2,
+      -1.0
+     ],
+     "Pullback M15": [
+      11,
+      -0.82
+     ],
+     "Pullback M5": [
+      23,
+      -0.905
+     ],
+     "Volume profile H1": [
+      1,
+      -1.0
+     ],
+     "Williams breakout": [
+      11,
+      0.498
+     ]
+    }
+   },
+   "B1 within 24h": {
+    "kept": {
+     "trades": 148,
+     "win": 0.439,
+     "pf": 1.21,
+     "r": 0.113,
+     "usd_10k": 501.0,
+     "max_dd_usd": 509.0,
+     "r_before_2018": 0.238,
+     "r_after_2018": -0.042,
+     "r_last_2y": 0.249,
+     "n_last_2y": 16,
+     "r_doubled_spread": 0.088
+    },
+    "beats_random": 0.527,
+    "verdict": "not enough trades",
+    "kept_by_setup": {
+     "12h buy": [
+      19,
+      -0.368
+     ],
+     "Donchian H4": [
+      7,
+      0.322
+     ],
+     "Order block strong": [
+      4,
+      -0.516
+     ],
+     "Volume profile H1": [
+      42,
+      -0.017
+     ],
+     "Williams breakout": [
+      76,
+      0.319
+     ]
+    }
+   },
+   "B2 within 24h": {
+    "kept": {
+     "trades": 456,
+     "win": 0.371,
+     "pf": 0.76,
+     "r": -0.143,
+     "usd_10k": -1958.0,
+     "max_dd_usd": 3264.0,
+     "r_before_2018": 0.024,
+     "r_after_2018": -0.28,
+     "r_last_2y": 0.277,
+     "n_last_2y": 57,
+     "r_doubled_spread": -0.198
+    },
+    "beats_random": 0.077,
+    "verdict": "hurts",
+    "kept_by_setup": {
+     "12h buy": [
+      19,
+      -0.368
+     ],
+     "Donchian H1": [
+      20,
+      -0.065
+     ],
+     "Donchian H4": [
+      7,
+      0.322
+     ],
+     "Donchian M30": [
+      43,
+      -0.122
+     ],
+     "EMT M5": [
+      85,
+      -0.014
+     ],
+     "News drift": [
+      12,
+      -0.428
+     ],
+     "Order block strong": [
+      4,
+      -0.516
+     ],
+     "Pullback M15": [
+      59,
+      -0.515
+     ],
+     "Pullback M5": [
+      89,
+      -0.435
+     ],
+     "Volume profile H1": [
+      42,
+      -0.017
+     ],
+     "Williams breakout": [
+      76,
+      0.319
+     ]
+    }
+   },
+   "B1 opposite-direction event within 4h (info)": {
+    "kept": {
+     "trades": 36,
+     "win": 0.528,
+     "pf": 2.2,
+     "r": 0.493,
+     "usd_10k": 533.0,
+     "max_dd_usd": 150.0,
+     "r_before_2018": 0.92,
+     "r_after_2018": 0.306,
+     "r_last_2y": 0.602,
+     "n_last_2y": 4,
+     "r_doubled_spread": 0.464
+    },
+    "beats_random": 0.948,
+    "verdict": "not enough trades",
+    "kept_by_setup": {
+     "12h buy": [
+      3,
+      0.0
+     ],
+     "Donchian H4": [
+      4,
+      1.072
+     ],
+     "Order block strong": [
+      5,
+      -0.4
+     ],
+     "Volume profile H1": [
+      11,
+      0.275
+     ],
+     "Williams breakout": [
+      13,
+      0.957
+     ]
+    }
+   },
+   "judged": "not enough trades"
+  },
+  "F2 strong order block retest (A462 list)": {
+   "events": 277,
+   "base": "B1 without setup 30",
+   "base_score": {
+    "trades": 4529,
+    "win": 0.466,
+    "pf": 1.21,
+    "r": 0.103,
+    "usd_10k": 14029.0,
+    "max_dd_usd": 1106.0,
+    "r_before_2018": 0.107,
+    "r_after_2018": 0.1,
+    "r_last_2y": 0.163,
+    "n_last_2y": 520,
+    "r_doubled_spread": 0.08
+   },
+   "B1 within 1h": {
+    "kept": {
+     "trades": 0
+    },
+    "beats_random": null,
+    "verdict": "not enough trades",
+    "kept_by_setup": {}
+   },
+   "B2 within 1h": {
+    "kept": {
+     "trades": 51,
+     "win": 0.471,
+     "pf": 0.48,
+     "r": -0.262,
+     "usd_10k": -400.0,
+     "max_dd_usd": 473.0,
+     "r_before_2018": -0.586,
+     "r_after_2018": -0.151,
+     "r_last_2y": 0.065,
+     "n_last_2y": 7,
+     "r_doubled_spread": -0.325
+    },
+    "beats_random": 0.262,
+    "verdict": "not enough trades (and lower R a trade)",
+    "kept_by_setup": {
+     "EMT M5": [
+      26,
+      -0.034
+     ],
+     "Pullback M15": [
+      13,
+      -0.77
+     ],
+     "Pullback M5": [
+      12,
+      -0.203
+     ]
+    }
+   },
+   "B1 within 4h": {
+    "kept": {
+     "trades": 6,
+     "win": 0.333,
+     "pf": 0.29,
+     "r": -0.474,
+     "usd_10k": -85.0,
+     "max_dd_usd": 74.0,
+     "r_before_2018": -0.46,
+     "r_after_2018": -0.488,
+     "r_last_2y": -0.488,
+     "n_last_2y": 3,
+     "r_doubled_spread": -0.482
+    },
+    "beats_random": 0.142,
+    "verdict": "not enough trades (and lower R a trade)",
+    "kept_by_setup": {
+     "Donchian H4": [
+      1,
+      -1.0
+     ],
+     "Volume profile H1": [
+      2,
+      -1.0
+     ],
+     "Williams breakout": [
+      3,
+      0.051
+     ]
+    }
+   },
+   "B2 within 4h": {
+    "kept": {
+     "trades": 94,
+     "win": 0.447,
+     "pf": 0.38,
+     "r": -0.3,
+     "usd_10k": -847.0,
+     "max_dd_usd": 854.0,
+     "r_before_2018": -0.586,
+     "r_after_2018": -0.185,
+     "r_last_2y": -0.003,
+     "n_last_2y": 21,
+     "r_doubled_spread": -0.36
+    },
+    "beats_random": 0.113,
+    "verdict": "not enough trades (and lower R a trade)",
+    "kept_by_setup": {
+     "Donchian H1": [
+      1,
+      -0.08
+     ],
+     "Donchian H4": [
+      1,
+      -1.0
+     ],
+     "Donchian M30": [
+      1,
+      0.886
+     ],
+     "EMT M5": [
+      46,
+      -0.088
+     ],
+     "Pullback M15": [
+      19,
+      -0.655
+     ],
+     "Pullback M5": [
+      21,
+      -0.461
+     ],
+     "Volume profile H1": [
+      2,
+      -1.0
+     ],
+     "Williams breakout": [
+      3,
+      0.051
+     ]
+    }
+   },
+   "B1 within 24h": {
+    "kept": {
+     "trades": 77,
+     "win": 0.39,
+     "pf": 0.87,
+     "r": -0.076,
+     "usd_10k": -177.0,
+     "max_dd_usd": 416.0,
+     "r_before_2018": -0.272,
+     "r_after_2018": 0.104,
+     "r_last_2y": -0.023,
+     "n_last_2y": 12,
+     "r_doubled_spread": -0.095
+    },
+    "beats_random": 0.131,
+    "verdict": "not enough trades (and lower R a trade)",
+    "kept_by_setup": {
+     "12h buy": [
+      13,
+      -0.077
+     ],
+     "Donchian H4": [
+      5,
+      -1.0
+     ],
+     "Volume profile H1": [
+      17,
+      0.164
+     ],
+     "Williams breakout": [
+      42,
+      -0.064
+     ]
+    }
+   },
+   "B2 within 24h": {
+    "kept": {
+     "trades": 467,
+     "win": 0.33,
+     "pf": 1.13,
+     "r": 0.085,
+     "usd_10k": 1198.0,
+     "max_dd_usd": 2111.0,
+     "r_before_2018": 0.41,
+     "r_after_2018": -0.092,
+     "r_last_2y": -0.405,
+     "n_last_2y": 96,
+     "r_doubled_spread": 0.028
+    },
+    "beats_random": 0.576,
+    "verdict": "no clear gain",
+    "kept_by_setup": {
+     "12h buy": [
+      13,
+      -0.077
+     ],
+     "Donchian H1": [
+      19,
+      0.563
+     ],
+     "Donchian H4": [
+      5,
+      -1.0
+     ],
+     "Donchian M30": [
+      60,
+      0.195
+     ],
+     "EMT M5": [
+      112,
+      -0.041
+     ],
+     "News drift": [
+      6,
+      -0.429
+     ],
+     "Pullback M15": [
+      70,
+      0.552
+     ],
+     "Pullback M5": [
+      123,
+      -0.065
+     ],
+     "Volume profile H1": [
+      17,
+      0.164
+     ],
+     "Williams breakout": [
+      42,
+      -0.064
+     ]
+    }
+   },
+   "B1 opposite-direction event within 4h (info)": {
+    "kept": {
+     "trades": 85,
+     "win": 0.576,
+     "pf": 1.33,
+     "r": 0.109,
+     "usd_10k": 279.0,
+     "max_dd_usd": 238.0,
+     "r_before_2018": 0.047,
+     "r_after_2018": 0.153,
+     "r_last_2y": -0.01,
+     "n_last_2y": 12,
+     "r_doubled_spread": 0.091
+    },
+    "beats_random": 0.538,
+    "verdict": "not enough trades",
+    "kept_by_setup": {
+     "12h buy": [
+      5,
+      0.2
+     ],
+     "Donchian H4": [
+      2,
+      -0.805
+     ],
+     "Volume profile H1": [
+      32,
+      0.102
+     ],
+     "Williams breakout": [
+      46,
+      0.145
+     ]
+    }
+   },
+   "judged": "not enough trades (and lower R a trade)"
+  },
+  "F1 or F2 (info)": {
+   "B1 without setup 30 within 1h": {
+    "kept": {
+     "trades": 2,
+     "win": 0.0,
+     "pf": 0.0,
+     "r": -1.0,
+     "usd_10k": -60.0,
+     "max_dd_usd": 30.0,
+     "r_before_2018": -1.0,
+     "r_after_2018": null,
+     "r_last_2y": null,
+     "n_last_2y": 0,
+     "r_doubled_spread": -1.028
+    },
+    "beats_random": 0.007,
+    "verdict": "not enough trades (and lower R a trade)",
+    "kept_by_setup": {
+     "Volume profile H1": [
+      1,
+      -1.0
+     ],
+     "Williams breakout": [
+      1,
+      -1.0
+     ]
+    }
+   },
+   "B1 without setup 30 within 4h": {
+    "kept": {
+     "trades": 21,
+     "win": 0.333,
+     "pf": 1.21,
+     "r": 0.139,
+     "usd_10k": 88.0,
+     "max_dd_usd": 237.0,
+     "r_before_2018": 0.07,
+     "r_after_2018": 0.232,
+     "r_last_2y": 0.956,
+     "n_last_2y": 5,
+     "r_doubled_spread": 0.12
+    },
+    "beats_random": 0.566,
+    "verdict": "not enough trades",
+    "kept_by_setup": {
+     "12h buy": [
+      2,
+      -1.0
+     ],
+     "Donchian H4": [
+      2,
+      1.145
+     ],
+     "Volume profile H1": [
+      3,
+      -1.0
+     ],
+     "Williams breakout": [
+      14,
+      0.403
+     ]
+    }
+   },
+   "B1 without setup 30 within 24h": {
+    "kept": {
+     "trades": 218,
+     "win": 0.427,
+     "pf": 1.13,
+     "r": 0.068,
+     "usd_10k": 443.0,
+     "max_dd_usd": 311.0,
+     "r_before_2018": 0.098,
+     "r_after_2018": 0.033,
+     "r_last_2y": 0.175,
+     "n_last_2y": 27,
+     "r_doubled_spread": 0.046
+    },
+    "beats_random": 0.358,
+    "verdict": "hurts",
+    "kept_by_setup": {
+     "12h buy": [
+      31,
+      -0.226
+     ],
+     "Donchian H4": [
+      12,
+      -0.229
+     ],
+     "Volume profile H1": [
+      59,
+      0.035
+     ],
+     "Williams breakout": [
+      116,
+      0.194
+     ]
+    }
+   }
+  }
+ },
+ "price_mode": "not run: needs OANDA 1-minute gold prices (quick-wins workflow download step); T0042-T0044 stay pre-registered"
+}

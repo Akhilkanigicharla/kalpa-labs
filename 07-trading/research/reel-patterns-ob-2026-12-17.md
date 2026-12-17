@@ -41,6 +41,30 @@ A "helps" earns the A442 money test on the firm rule sets; anything else changes
 
 Script: `research/reel_patterns_ob.py` (saved-list mode runs on the repo files; price mode needs `/tmp/oanda_m1.parquet` from the quick-wins workflow's download step).
 
-## 2. Result
+## 2. Result (run 17 Dec 2026; rules committed first in `c600b44` on branch research/reel-patterns-ob)
 
-(filled after the run)
+**Neither reel helps the bot. Both are too rare to pass, and the strong order block makes the bot's trades worse, not better.**
+
+Saved-list mode (T0040, T0041). Bot trades from the repo lists, 2009-03 to 2026-12-04. Doubled spread is approximated (r minus $0.20 / stop distance; for setup 30 it gives +0.151 against the simulator's +0.141).
+
+| Set | Trades | Win | PF | Avg R | $10K net | Max DD | Before 2018 | After 2018 | Last 2 yrs | Doubled spread | Beats random | Verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| B1 v1.5 core (baseline) | 4,806 | 46.4% | 1.22 | +0.109 | +15,785 | 1,109 | +0.115 | +0.105 | +0.149 (559) | +0.084 | | |
+| T0040 hammer/star agrees, 4 h (judged) | 17 | 29.4% | 1.31 | +0.222 | +113 | 270 | +0.122 | +0.365 | 2 trades | +0.196 | 66% | not enough trades |
+| hammer/star agrees, 24 h (info) | 148 | 43.9% | 1.21 | +0.113 | +501 | 509 | +0.238 | -0.042 | +0.249 (16) | +0.088 | 53% | not enough trades |
+| B1 without setup 30 (baseline for OB) | 4,529 | 46.6% | 1.21 | +0.103 | +14,029 | 1,106 | +0.107 | +0.100 | +0.163 (520) | +0.080 | | |
+| T0041 strong OB agrees, 4 h (judged) | 6 | 33.3% | 0.29 | -0.474 | -85 | 74 | -0.460 | -0.488 | 3 trades | -0.482 | 14% | not enough trades, lower R |
+| strong OB agrees, 24 h (info) | 77 | 39.0% | 0.87 | -0.076 | -177 | 416 | -0.272 | +0.104 | -0.023 (12) | -0.095 | 13% | not enough trades, lower R |
+| hammer/star or strong OB, 24 h (info) | 218 | 42.7% | 1.13 | +0.068 | +443 | 311 | +0.098 | +0.033 | +0.175 (27) | +0.046 | 36% | lower R |
+
+On B2 (all 11 members, no gates; info only) the 24 h hammer/star filter keeps 456 trades at -0.143R a trade (B2 baseline +0.069R) and the 24 h strong-OB filter 467 at +0.085R: no gain either.
+
+Read:
+- **"No pattern works alone" holds, and here the pattern does not help as a partner either.** A filter has to keep enough trades to mean anything: 337 hammer/star events and 277 strong-OB retests in 17 years leave 6 to 148 bot trades, against 4,806. The few kept trades are no better than random picks of the same size (13-66%, the bar is 95%).
+- **Strong order blocks point the wrong way as a filter.** Bot trades that line up with a recent strong-OB retest average -0.47R (4 h) and -0.08R (24 h), against +0.10R for the rest. The OB strength stays useful as its own setup (setup 30, A462), not as a gate on the others.
+- Info only, not a rule: bot trades taken against a fresh hammer/star (opposite direction, 4 h) made +0.49R on 36 trades. That fits A454 (the confirmed hammer itself loses), but 36 trades found after looking is not evidence; it would need its own pre-registered test.
+- Nothing passed, so no money test on the firm rule sets. **Bot unchanged.**
+
+**Not run in this session (T0042 engulfing, morning/evening star, hammer/star from bars; T0043 double bottom/triple top, H&S, flags, descending triangle; T0044 OB weak/normal/strong zones):** they need the OANDA 1-minute prices, and this session's network does not reach the price hosts. The code and its tests are in `research/reel_patterns_ob.py`; `python3 research/reel_patterns_ob.py /tmp/oanda_m1.parquet` after the quick-wins workflow's download step fills `price_mode` in the report. They stay pre-registered; the rules above do not change. Wolfe wave: not tested (no sound rule).
+
+Files: `reports/reel-patterns-ob-2026-12-17.json`, `research/reel_patterns_ob.py`, `tests/test_reel_patterns_ob.py`. Trials T0040-T0041 run (study count 620), T0042-T0044 pre-registered, not yet run.

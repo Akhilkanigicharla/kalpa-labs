@@ -2,6 +2,12 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-R-hq-youtube-20261217 · Legal check of R-hq-youtube-20261217 (hq): YouTube Short script for @KalpaLabs: this week'
+_2026-12-17T22:21:48Z · `00-hq/knowledge/L-R-hq-youtube-20261217.md`_
+- 1. P0 · L1 · MISSING: legal name, address, email, and phone in footer · Rule: Display legal entity name, geographic address, email, and telephone number · Fix: Add a footer block with Kalpa Labs contact details.
+- 2. P0 · L2 · MISSING: Grievance Officer name and contact details · Rule: Publish Grievance Officer name and contact details with resolution timelines · Fix: Add Grievance Officer contact info to the footer.
+- 3. P1 · L18 · MISSING: educational outcome disclaimer · Rule: Edtech content must not guarantee selection or outcomes · Fix: Add a note stating that study tools do not guarantee exam qualification.
+
 ### L-R-b4-faq-20261212 · Legal check of R-b4-faq-20261212 (b4): Customer FAQ for Tab Lifeboat: 5 questions a first-
 _2026-12-17T22:16:34Z · `00-hq/knowledge/L-R-b4-faq-20261212.md`_
 - 1. P0 · L3 · "Free tier – up to 5 uses per day." · Rule: Pricing and limits must match company facts exactly · Fix: Free plan: 3 spaces (per COMPANY FACTS).

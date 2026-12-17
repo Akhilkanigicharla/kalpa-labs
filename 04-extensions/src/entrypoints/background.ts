@@ -56,6 +56,8 @@ async function snapshot() {
   // …and that stored snapshot must still be an untouched automatic one (editing or starring it makes it the person's own)
   const last = !empty && prev?.fp === fp && typeof prev.id === "string" ? await getSession(prev.id) : undefined;
   if (last && last.kind === "auto" && fingerprint(last) === fp) {
+    // v2.3: thinning is by age, so it runs even when nothing changed (a still window for hours must not keep every 5-minute copy)
+    await pruneAuto(await plan(), Date.now(), [...(await keepIds()), last.id], (await planInfo()).trialEnds ?? 0);
     await browser.storage.local.set({ lastSnapshot: Date.now(), lastAutoRun: Date.now() }); await setBadge(null); return null;
   }
   if (!empty) {

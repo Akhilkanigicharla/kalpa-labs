@@ -154,4 +154,21 @@ do $$ begin
 end $$;
 reset role;
 
+-- ---- audit 17 Dec 2026: the 14-day purge is scheduled inside the database; the same file twice is stored once
+do $$ declare j cron.job; n int; begin
+  select count(*) into n from cron.job where jobname = 'ledger-purge-xray-intake';
+  if n <> 1 then raise exception 'expected one purge job, found %', n; end if;   -- migrations ran twice: still one job
+  select * into j from cron.job where jobname = 'ledger-purge-xray-intake';
+  if j.schedule <> '17 * * * *' then raise exception 'purge job is not hourly: %', j.schedule; end if;
+  insert into xray_intake (company,email,filename,bytes,sha256,export_text,consent_at,delete_after) values
+    ('Late Co','d@late.in','u.csv',1,repeat('d',64),'x',now()-interval '15 days',now()-interval '1 hour');
+  execute j.command;  -- run exactly what the scheduler runs
+  if exists (select 1 from xray_intake where company = 'Late Co') then raise exception 'scheduled purge kept an expired row'; end if;
+  if not exists (select 1 from xray_intake where company = 'New Co') then raise exception 'scheduled purge removed a live row'; end if;
+  begin insert into xray_intake (company,email,filename,bytes,sha256,export_text,consent_at,delete_after)
+        values ('New Co','b@new.in','u.csv',1,repeat('b',64),'x',now(),now()+interval '14 days');
+        raise exception 'the same file from the same email was stored twice';
+  exception when unique_violation then null; end;
+end $$;
+
 select 'ALL LEDGER PEAKS SCHEMA TESTS PASSED';

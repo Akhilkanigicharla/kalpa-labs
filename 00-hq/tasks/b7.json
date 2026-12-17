@@ -499,24 +499,24 @@
   "owner": "Oracle",
   "title": "Research desk: bull and bear points for the 5 paper names",
   "details": "Read the fact sheet (A486). For each name give one bull point and one bear point that follow from the sheet's figures, filings or headlines (give the link for each news fact), and any dated event in the next 30 days. If the sheet has no news for a name, say so in 3 words. Use only facts in the sheet; mark anything else UNVERIFIED. Never say buy, sell or hold. End with the line: Paper research for Akhil's own use, not advice.",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "07-trading/research/desk/latest.md"
   ],
   "created": "2026-12-17T00:00:00Z",
   "recurring": "desk-news",
-  "updated": "2026-12-17T14:42:23Z",
+  "updated": "2026-12-17T14:56:46Z",
   "kind": "reasoning",
   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "vmodel": "openai/gpt-oss-120b",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 4,
-   "complete": 4,
+   "accuracy": 3,
+   "usefulness": 5,
+   "complete": 5,
    "rules": 5
   },
-  "tries": 2,
-  "vigil_notes": "FIX:\n- Replace “Next 30 days: no dated event” with the actual upcoming results dates from the repo (e.g., BAJAJFINSV – results 2027‑02‑04, HINDALCO – 2027‑02‑11, INDUSINDBK – 2027‑01‑21, SHRIRAMFIN – 2027‑01‑22; GOLDBEES has no date).  \n- If a stock has no upcoming event, state “No scheduled corporate events in the next 30 days.”  \n- Consolidate the “No news found” statements into a single line per paper or a brief summary, rather than repeating them five times.  \n- Ensure each bullet point cites the Yahoo Finance link as already done.  \n- Verify that all statements now directly match the verified repo data."
+  "tries": 3,
+  "vigil_notes": "FIX:\n- GOLDBEES “Next event” line is not in the repo; replace with “Next results date: not available (Yahoo Finance)” or mark as UNVERIFIED."
  },
  {
   "id": "R-b7-desk-technicals-20261217",

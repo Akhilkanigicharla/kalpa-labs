@@ -519,8 +519,8 @@ def test_gate_own_paper_day_overrides_official(site, browser):
     ctx, pg = phone(browser)
     start(pg, url)
     pg.get_by_role("button", name="More").click()
-    expect(pg.locator(".dates li")).to_have_count(3)                           # city allotment, one exam-window row, result (all official)
-    expect(pg.locator(".dates li").filter(has_text="–")).to_have_count(1)
+    expect(pg.locator(".dates li")).to_have_count(4)                           # city allotment, CS paper days 6 and 7 Feb (tentative CS schedule), result
+    expect(pg.locator(".dates li").filter(has_text="–")).to_have_count(0)      # two differently worded CS days: no window row
     pg.locator(".card").filter(has_text="My exam date").get_by_role("button").first.click()
     pg.locator("#dlg").get_by_label("My exam date").fill("2027-02-14"); pg.get_by_role("button", name="Save date").click()
     pg.get_by_role("button", name="Today").click()
@@ -1185,7 +1185,7 @@ def test_group3_and_ssc_cgl_carry_the_exam_guide_links_and_notes(site, browser):
     g3 = json.loads((out / "tgpsc-group-3" / "kit.json").read_text(encoding="utf-8")); cgl = json.loads((out / "ssc-cgl" / "kit.json").read_text(encoding="utf-8"))
     assert all(t.get("mem", {}).get("en") and t["mem"].get("te") for t in g3["topics"]) and len(g3["topics"]) == 46       # every official item has notes, both languages
     assert g3["target"] == 67 and g3["guide_checked"] == "2026-12-05" and len(g3["res"]["papers"]) == 2 and len(g3["res"]["read"]) == 5
-    assert len(cgl["res"]["channels"]) == 8 and len(cgl["res"]["papers"]) == 3 and cgl["target"] == 0                    # no target without numbers to base it on
+    assert len(cgl["res"]["channels"]) == 8 and len(cgl["res"]["papers"]) == 2 and cgl["target"] == 0                    # no target without numbers to base it on
     assert len(cgl["topics"]) == 126 and all(t.get("mem", {}).get("en") and t["mem"].get("te") for t in cgl["topics"])    # a split line carries its note on every portion
     two = [t for t in cgl["topics"] if t.get("part")]; assert len(two) == 17 and two[0]["mem"] == two[1]["mem"]
     for kit in (g3, cgl):

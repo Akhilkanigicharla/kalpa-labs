@@ -230,10 +230,12 @@ def lint(text: str, kind: str, limit: int, link: str | None, cfg: dict) -> list[
         if not link or link not in t:
             probs.append("product post must carry the product link")
     else:
-        probs += [f"{k}: {v}" for k, v in failed.items() if k in GUARD_CHECKS and k != "length"]
+        # kit notes are checked study text: acronyms (BRICS), maths (n!) and long definitions are fine there
+        skip = {"length"} | ({"calm", "short sentences"} if kind == "verified" else set())
+        probs += [f"{k}: {v}" for k, v in failed.items() if k in GUARD_CHECKS and k not in skip]
         low = t.lower()
         allowed = facts_allowed()
-        for pat in RISKY:
+        for pat in (RISKY if kind != "verified" else []):  # verified = kit notes already fact-checked three ways (12 Dec 2026)
             m = re.search(pat, low)
             if m and not any(m.group(0) in a for a in allowed):
                 probs.append(f"unchecked fact or claim '{m.group(0)}' (audience posts carry no prices, dates or numbers)")
@@ -305,6 +307,45 @@ def compose(brief: str, cfg: dict, kind: str, limit: int, link: str | None, ask=
     return text, probs
 
 
+# 17 Dec 2026: study posts come from the exam-kit notes that were fact-checked three ways on 12 Dec 2026
+# (03-kits/research/factcheck/ERRORS-2026-12-12.md), not from a model writing tips from nothing. Only kits on sale.
+NOTES_DIR = ROOT / "03-kits" / "exam-kits" / "memory"
+EXAM_NAMES = {"tgpsc-group-2": ("TGPSC Group 2", "#TGPSC #Group2"), "tgpsc-group-3": ("TGPSC Group 3", "#TGPSC #Group3"),
+              "ssc-cgl": ("SSC CGL", "#SSCCGL"), "gate-2027-cs": ("GATE CS", "#GATE #GATECSE")}
+
+
+def _short(topic: str) -> str:
+    t = re.sub(r"^\s*[\dIVX]+[.)]\s*", "", str(topic or "")).strip()
+    t = re.split(r"[:;(]|\s[–-]\s", t)[0].strip().rstrip(".")
+    return t if len(t) <= 45 else t[:45].rsplit(" ", 1)[0].rstrip(",")
+
+
+def kit_post(exam: str, nth: int, limit: int) -> tuple[str, str]:
+    """Three checked notes in a row from one exam's syllabus (Telugu first where the kit has it), as one numbered post."""
+    notes = [x for x in (load(NOTES_DIR / f"{exam}.json", {}) or {}).get("notes", []) if x.get("en")]
+    if len(notes) < 3:
+        return "", ""
+    name, tags = EXAM_NAMES[exam]
+    cap = min(limit, 2100)  # under Instagram's 2,200 so one post works on every channel
+    for k in range(len(notes)):  # the day's window, or the next one that fits
+        i = (nth * 3 + k * 3) % (len(notes) - 2)
+        text, about = _kit_text(notes[i:i + 3], name, tags)
+        if len(text) <= cap:
+            return text, about
+    return "", ""
+
+
+def _kit_text(picked: list, name: str, tags: str) -> tuple[str, str]:
+    about = _short(picked[0].get("topic"))
+    head = f"{name} · {about}: 3 memory tricks from the syllabus"
+    body = []
+    for n, x in enumerate(picked, 1):
+        lab = _short(x.get("topic"))
+        te = f"\n   {x['te'].strip()}" if x.get("te") else ""
+        body.append(f"{n}. {lab}{te}\n   {x['en'].strip()}")
+    return "\n\n".join([head, *body, f"Save this post for revision. {tags}"]), about
+
+
 def slot_days(slot: dict, day: datetime) -> bool:
     d = slot.get("days", "daily")
     return d == "daily" or day.weekday() in d
@@ -371,7 +412,12 @@ def plan(days: int = 2, ask=None, start: datetime | None = None) -> list[dict]:
             cfg = brand_cfg(world)
             hh, mm = map(int, slot["time"].split(":"))
             due = day.replace(hour=hh, minute=mm).astimezone(timezone.utc)
-            text, probs = compose(brief_for(slot, world, kind, topic, pid, limit, link), cfg, kind, limit, link, ask)
+            if kind == "audience" and slot.get("source") == "kit-notes":
+                exams = slot["exams"]
+                text, topic = kit_post(exams[nth % len(exams)], nth // len(exams), limit)
+                probs = lint(text, "verified", limit, link, cfg)
+            else:
+                text, probs = compose(brief_for(slot, world, kind, topic, pid, limit, link), cfg, kind, limit, link, ask)
             item = {"id": iid, "slot": slot["id"], "world": world, "kind": kind, "product": pid if kind == "product" else None,
                     "gate": why, "topic": topic if kind == "audience" else None, "channels": chans, "due": due.isoformat(),
                     "text": text, "image": None, "problems": probs,

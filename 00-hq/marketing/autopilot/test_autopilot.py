@@ -76,7 +76,12 @@ class Fake:
 class Base(unittest.TestCase):
     def setUp(self):
         self.tmp = pathlib.Path(tempfile.mkdtemp())
-        self.saved = {k: getattr(ap, k) for k in ("QUEUE", "MEDIA", "STATE", "PRODUCTS", "FACTS", "HTTP")}
+        self.saved = {k: getattr(ap, k) for k in ("QUEUE", "MEDIA", "STATE", "PRODUCTS", "FACTS", "HTTP", "CALENDAR")}
+        # These tests cover the model-written path; the kit-notes slots have their own test (KitNotesSlot).
+        cal = json.loads((HERE / "calendar.json").read_text())
+        cal["slots"] = [{k: v for k, v in s.items() if k not in ("source", "exams")} for s in cal["slots"] if s["id"] != "tg-evening"]
+        ap.CALENDAR = self.tmp / "calendar.json"
+        ap.CALENDAR.write_text(json.dumps(cal))
         ap.QUEUE, ap.MEDIA, ap.STATE = self.tmp / "queue", self.tmp / "media", self.tmp / "state.json"
         ap.FACTS = self.tmp / "facts.json"
         db = json.loads((HERE / "products.json").read_text())
@@ -164,6 +169,17 @@ class Lint(Base):
         brief = ap.brief_for({"lang": "Telugu first, then the same in English"}, "b3", "audience", "x", None, 4000, None)
         self.assertIn("Write ONLY the post", brief)
         self.assertIn("spoken Telugu", brief)
+
+    def test_study_posts_come_from_checked_kit_notes(self):
+        for exam in ap.EXAM_NAMES:
+            for n in range(5):
+                text, about = ap.kit_post(exam, n, 4000)
+                self.assertTrue(text, exam)
+                self.assertEqual(ap.lint(text, "verified", 4000, None, ap.brand_cfg("b3")), [], (exam, n))
+                self.assertLessEqual(len(about), 45)
+        self.assertNotEqual(ap.kit_post("ssc-cgl", 0, 4000)[0], ap.kit_post("ssc-cgl", 1, 4000)[0], "a new day gives new notes")
+        self.assertEqual(ap.kit_post("ssc-cgl", 0, 200)[0], "", "too long for the channel gives no post")
+        self.assertTrue(all(len(ap.kit_post(e, n, 4000)[0]) <= 2100 for e in ap.EXAM_NAMES for n in range(30)))
 
     def test_invented_facts_and_prices_are_stopped(self):
         for bad in ["TG TET is on 3 Jan 2027, revise now.", "Kits from ₹199 for everyone today.", "Used by 5000 students."]:
@@ -466,6 +482,16 @@ class Unhook(Base):
             return orig(method, url, **kw)
         ap.HTTP = fake
         self.assertEqual(ap.unhook(), "removed the old n8n Cloud webhook")
+
+
+class KitNotesSlot(Base):
+    def test_real_calendar_makes_two_checked_study_posts_a_day_without_a_model(self):
+        self.pick_channel()
+        ap.CALENDAR = HERE / "calendar.json"
+        made = ap.plan(1, ask=lambda m: self.fail("kit-note slots never call a model"))
+        self.assertEqual(sorted(m["slot"] for m in made), ["tg-evening", "tg-study"])
+        self.assertTrue(all(m["status"] == "draft" and m["text"] for m in made), [m["problems"] for m in made])
+        self.assertNotEqual(made[0]["text"], made[1]["text"])
 
 
 class Files(unittest.TestCase):

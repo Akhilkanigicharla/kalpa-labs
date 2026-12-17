@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tab Lifeboat · welcome</title>
+    <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="/tap.css">
+<script src="/tap.js" defer></script>
+</head>
+  <body class="page">
+    <div class="temple" aria-hidden="true"></div>
+    <main class="wrap narrow">
+      <header class="top">
+        <div><h1>Your tabs are safe now</h1><span class="eyebrow">Tab Lifeboat is on · no account, nothing to set up</span></div>
+      </header>
+      <section class="card" aria-labelledby="h-done">
+        <h2 id="h-done">Already working</h2>
+        <p>Tab Lifeboat saves every open window, tab and tab group every 5 minutes, on this computer only. If the browser crashes or closes, open Tab Lifeboat and press Restore.</p>
+        <p id="saved-now" class="hint" role="status" aria-live="polite"></p>
+      </section>
+      <section class="card" aria-labelledby="h-steps">
+        <h2 id="h-steps">Three things worth a minute</h2>
+        <ol class="steps">
+          <li><b>Pin the button.</b> Click the puzzle piece next to the address bar, then the pin beside Tab Lifeboat. <span class="hint">Or press <kbd>Alt+Shift+Y</kbd> to save all tabs from anywhere.</span></li>
+          <li><b>Bring your old tabs.</b> Import from OneTab, Session Buddy, Toby, Arc, a bookmarks file or a list of links. Nothing is lost if the import fails.
+            <div class="row"><button id="go-import" type="button" class="primary">Import tabs</button></div></li>
+          <li><b>Keep a copy outside the browser.</b> Download a backup file now and then, or back up to your own Google Drive with Pro.
+            <div class="row"><button id="go-backup" type="button" class="ghost">Backups and settings</button></div></li>
+        </ol>
+      </section>
+      <section class="card" aria-labelledby="h-pro">
+        <h2 id="h-pro">14 days of Pro, free</h2>
+        <p>Every feature is open for 14 days: Google Drive backup, sync between your computers, up to 12 spaces, auto-archive and the full snapshot history. No card needed. After that, saving and restoring stay free forever.</p>
+      </section>
+      <p class="hint privacy">Private by design: your tabs never leave this computer unless you turn on Google Drive backup, and then they go only to your own Drive.</p>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

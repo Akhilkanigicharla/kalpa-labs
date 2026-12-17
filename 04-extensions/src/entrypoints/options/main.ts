@@ -4,6 +4,7 @@ import { stamp } from "../../lib/capture";
 import { prepareImport } from "../../lib/html-import";
 import { CAPS, restorable } from "../../lib/model";
 import { daysLeft, monthlySaving, PRICES } from "../../lib/feedback";
+import { allTags, sessionMatches } from "../../lib/notes";
 import { type Row, renderSessions } from "../../lib/session-ui";
 import { backupReminder, daysAgo } from "../../lib/tools";
 import { translate } from "../../lib/i18n";
@@ -28,12 +29,26 @@ const track = (name: string, props: Record<string, unknown> = {}) => void send({
 let rows: Row[] = [];
 function draw() {
   const q = $<HTMLInputElement>("q").value.trim().toLowerCase();
-  const shown = rows.filter((r) => !q || r.name.toLowerCase().includes(q));
+  const shown = rows.filter((r) => sessionMatches(r, q));
+  drawTags(q);
   renderSessions($("list"), shown, {
     send, refresh, pageSize: 200, where: "options", track,
     deleted: (r) => offerUndo(r.id, r.name),
     extra: (r) => { const b = document.createElement("button"); b.type = "button"; b.textContent = "Edit tabs"; b.setAttribute("aria-label", `Edit tabs: ${r.name}`); b.onclick = () => void openEditor(r.id); return [b]; },
   }, rows.length ? "No session matches." : "Nothing saved yet. Use the toolbar button: Save all tabs.");
+}
+
+/** v2.3: one chip per tag in use (most used first); a tap filters the list to that tag, a second tap clears it. */
+function drawTags(q: string) {
+  const box = $("tag-chips"); const tags = allTags(rows).slice(0, 30);
+  $("tag-box").hidden = !tags.length;
+  box.replaceChildren(...tags.map(({ tag, count }) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "tag-chip"; b.setAttribute("translate", "no");
+    const on = q === `#${tag.toLowerCase()}`; b.setAttribute("aria-pressed", String(on));
+    b.textContent = `#${tag} · ${count}`;
+    b.onclick = () => { $<HTMLInputElement>("q").value = on ? "" : `#${tag}`; draw(); };
+    return b;
+  }));
 }
 
 type Gone = Row & { deletedAt: number };

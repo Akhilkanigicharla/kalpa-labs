@@ -110,4 +110,18 @@ export const FR: Listed = {
   504: "Ordinateur inconnu", 505: "verrouillée 🔒", 506: ["$1 page", "$1 pages"], 507: ["$1 page", "$1 pages"],
   508: ["$1 nouvelle page", "$1 nouvelles pages"], 509: ["$1 nouvelle page", "$1 nouvelles pages"], 510: ["$1 onglet ouvert", "$1 onglets ouverts"], 511: ["$1 onglet ouvert", "$1 onglets ouverts"],
   512: ["$1 autre ordinateur", "$1 autres ordinateurs"], 513: ["$1 autre ordinateur", "$1 autres ordinateurs"], 514: ["$1 ordinateur", "$1 ordinateurs"], 515: ["$1 ordinateur", "$1 ordinateurs"],
+  // v2.3 (17 Dec 2026): notes and tags, welcome page
+  516: "Modifier la note", 517: "Ajouter une note", 518: "Note et étiquettes : $1",
+  519: "Note", 520: "À quoi sert cette session ?", 521: "Étiquettes (jusqu’à $1, séparées par des virgules)",
+  522: "ex. travail, recherche", 523: "$1 caractères restants", 524: "Enregistrer la note",
+  525: "Annuler", 526: "Impossible d’enregistrer la note. Votre texte est toujours là.", 527: "Note enregistrée.",
+  528: "Note et étiquettes supprimées.", 529: "Chercher noms, notes, #étiquettes", 530: "Chercher les sessions enregistrées par nom, note ou étiquette",
+  531: "Afficher seulement les sessions avec cette étiquette", 532: "bienvenue", 533: "Vos onglets sont maintenant en sécurité",
+  534: "Tab Lifeboat est activé", 535: "pas de compte, rien à configurer", 536: "Déjà en marche",
+  537: "Tab Lifeboat enregistre toutes les 5 minutes chaque fenêtre, onglet et groupe d’onglets ouverts, sur cet ordinateur uniquement. Si le navigateur plante ou se ferme, ouvrez Tab Lifeboat et appuyez sur Restaurer.", 538: "Première copie enregistrée à l’instant.", 539: "La première copie est enregistrée dans les 5 minutes.",
+  540: "Trois choses qui valent une minute", 541: "Épinglez le bouton.", 542: "Cliquez sur la pièce de puzzle à côté de la barre d’adresse, puis sur l’épingle à côté de Tab Lifeboat.",
+  543: "Ou appuyez sur", 544: "pour enregistrer tous les onglets de n’importe où.", 545: "Récupérez vos anciens onglets.",
+  546: "Importez depuis OneTab, Session Buddy, Toby, Arc, un fichier de favoris ou une liste de liens. Rien n’est perdu si l’import échoue.", 547: "Importer des onglets", 548: "Gardez une copie hors du navigateur.",
+  549: "Téléchargez de temps en temps un fichier de sauvegarde, ou sauvegardez dans votre propre Google Drive avec Pro.", 550: "14 jours de Pro, gratuits", 551: "Toutes les fonctions sont ouvertes pendant 14 jours : sauvegarde Google Drive, synchronisation entre vos ordinateurs, jusqu’à 12 espaces, archivage automatique et tout l’historique des instantanés. Sans carte. Ensuite, enregistrer et restaurer restent gratuits pour toujours.",
+  552: "Privé par conception : vos onglets ne quittent jamais cet ordinateur, sauf si vous activez la sauvegarde Google Drive, et ils vont alors uniquement dans votre propre Drive.",
 };

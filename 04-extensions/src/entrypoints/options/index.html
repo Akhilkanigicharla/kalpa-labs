@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tab Lifeboat · saved tabs, backups and settings</title>
     <meta name="manifest.open_in_tab" content="true" />
-  </head>
+  <link rel="stylesheet" href="/tap.css">
+<script src="/tap.js" defer></script>
+</head>
   <body class="page">
     <div class="temple" aria-hidden="true"></div>
     <main class="wrap">
@@ -29,7 +31,8 @@
 
       <section id="sessions" class="card" aria-labelledby="h-list">
         <div class="row"><h2 id="h-list">Saved sessions</h2>
-          <input id="q" type="search" placeholder="Search names" aria-label="Search saved sessions" /></div>
+          <input id="q" type="search" placeholder="Search names, notes, #tags" aria-label="Search saved sessions by name, note or tag" /></div>
+        <fieldset id="tag-box" class="tag-box" hidden><legend class="sr-only">Show only sessions with this tag</legend><div id="tag-chips" class="tag-chips"></div></fieldset>
         <p id="undo" class="hint undo" role="status" aria-live="polite" hidden><span id="undo-msg"></span> <button id="undo-btn" type="button">Undo</button></p>
         <ul id="list" class="sess-list" aria-live="polite"><li class="empty">Loading…</li></ul>
       </section>

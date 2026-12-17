@@ -12,6 +12,8 @@ export function toMarkdown(sessions: Session[]): string {
   const out: string[] = [];
   for (const s of sessions) {
     out.push(`## ${mdText(s.name)}`, "");
+    if (s.tags?.length) out.push(s.tags.map((t) => `\\#${mdText(t)}`).join(" "), "");
+    if (s.note) out.push(...s.note.split("\n").map((l) => `> ${mdText(l)}`), "");
     const cant: string[] = [];
     for (const w of s.windows) {
       let group: string | null | undefined;

@@ -110,4 +110,18 @@ export const ES: Listed = {
   504: "Ordenador desconocido", 505: "bloqueada 🔒", 506: ["$1 página", "$1 páginas"], 507: ["$1 página", "$1 páginas"],
   508: ["$1 página nueva", "$1 páginas nuevas"], 509: ["$1 página nueva", "$1 páginas nuevas"], 510: ["$1 pestaña abierta", "$1 pestañas abiertas"], 511: ["$1 pestaña abierta", "$1 pestañas abiertas"],
   512: ["$1 ordenador más", "$1 ordenadores más"], 513: ["$1 ordenador más", "$1 ordenadores más"], 514: ["$1 ordenador", "$1 ordenadores"], 515: ["$1 ordenador", "$1 ordenadores"],
+  // v2.3 (17 Dec 2026): notes and tags, welcome page
+  516: "Editar nota", 517: "Añadir nota", 518: "Nota y etiquetas: $1",
+  519: "Nota", 520: "¿Para qué es esta sesión?", 521: "Etiquetas (hasta $1, separadas por comas)",
+  522: "p. ej. trabajo, investigación", 523: "Quedan $1 caracteres", 524: "Guardar nota",
+  525: "Cancelar", 526: "No se pudo guardar la nota. Tu texto sigue aquí.", 527: "Nota guardada.",
+  528: "Nota y etiquetas eliminadas.", 529: "Buscar nombres, notas, #etiquetas", 530: "Buscar sesiones guardadas por nombre, nota o etiqueta",
+  531: "Mostrar solo las sesiones con esta etiqueta", 532: "bienvenida", 533: "Tus pestañas ya están a salvo",
+  534: "Tab Lifeboat está activado", 535: "sin cuenta, nada que configurar", 536: "Ya está funcionando",
+  537: "Tab Lifeboat guarda cada 5 minutos todas las ventanas, pestañas y grupos abiertos, solo en este ordenador. Si el navegador se cierra o falla, abre Tab Lifeboat y pulsa Restaurar.", 538: "Primera copia guardada ahora mismo.", 539: "La primera copia se guarda en menos de 5 minutos.",
+  540: "Tres cosas que valen un minuto", 541: "Fija el botón.", 542: "Haz clic en la pieza de puzle junto a la barra de direcciones y luego en la chincheta junto a Tab Lifeboat.",
+  543: "O pulsa", 544: "para guardar todas las pestañas desde cualquier sitio.", 545: "Trae tus pestañas antiguas.",
+  546: "Importa desde OneTab, Session Buddy, Toby, Arc, un archivo de marcadores o una lista de enlaces. No se pierde nada si la importación falla.", 547: "Importar pestañas", 548: "Guarda una copia fuera del navegador.",
+  549: "Descarga de vez en cuando un archivo de copia o haz copias en tu propio Google Drive con Pro.", 550: "14 días de Pro, gratis", 551: "Todas las funciones están abiertas 14 días: copias en Google Drive, sincronización entre tus ordenadores, hasta 12 espacios, archivado automático y todo el historial de instantáneas. Sin tarjeta. Después, guardar y restaurar siguen gratis para siempre.",
+  552: "Privado por diseño: tus pestañas nunca salen de este ordenador salvo que actives las copias en Google Drive, y entonces van solo a tu propio Drive.",
 };

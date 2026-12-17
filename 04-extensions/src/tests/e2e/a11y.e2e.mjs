@@ -12,7 +12,7 @@ try {
   const pg = await ctx.newPage(); await pg.setViewportSize({ width: 390, height: 900 }); await pg.goto(`chrome-extension://${id}/popup.html`);
   await pg.evaluate((x) => chrome.runtime.sendMessage(x), { type: "import", text: "https://example.com/a | Alpha\nhttps://example.com/b | Beta\n\nhttps://example.org/c | Gamma" });
   await pg.evaluate((x) => chrome.runtime.sendMessage(x), { type: "snapshot" });
-  for (const scheme of ["light", "dark"]) for (const page of ["popup.html", "options.html", "feedback.html"]) {
+  for (const scheme of ["light", "dark"]) for (const page of ["popup.html", "options.html", "feedback.html", "welcome.html"]) {
     await pg.emulateMedia({ colorScheme: scheme }); await pg.goto(`chrome-extension://${id}/${page}`); await pg.waitForTimeout(600);
     const t = pg.locator(".sess-toggle").first(); if (await t.count()) { await t.click(); await pg.waitForTimeout(300); }
     await pg.evaluate(axe);   // the page CSP blocks injected script tags (good); evaluate runs it in the page for the test only

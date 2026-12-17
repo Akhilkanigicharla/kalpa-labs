@@ -45,3 +45,19 @@ New: price cards, locked + checked Drive backups, tidy tools (snooze, group by s
 | 20 | Error recovery | ✅ Drive, sync and lock errors are named; sync without Google sign-in says so instead of failing. |
 | 18 | Layout | ✅ Popup at 390 px light + dark in `screens.e2e`; no sideways scroll. |
 | 3, 4, 10, 11, 12, 15, 16, 17 | — | Unchanged from the table above. |
+
+## 2.3 (17 Dec 2026): notes and tags, welcome page, tap feedback
+| # | Pattern | Status |
+|---|---|---|
+| 1 | Optimistic UI | ✅ "Note saved." at once; the list redraws with the note and tags. |
+| 5 | Loading and empty states | ✅ Tag chips appear only when a tag exists; the welcome page says "First copy saved just now" or when it will be. |
+| 6 | Autosave | ✅ The welcome page takes the first snapshot itself. |
+| 8 | Throttling | ✅ Save note is disabled while saving. |
+| 9 | Smart validation | ✅ 500-character note with a live count; tags cleaned (no #, no duplicates in any case, at most 8 of 30 characters). |
+| 12 | Advanced filtering | ✅ Search by name, note or #tag; tag chips filter the list and show their count; a second tap clears. |
+| 13 | Keyboard | ✅ Esc closes the note form; Enter in the tags box saves. |
+| 15 | Onboarding | ✅ Welcome page on a fresh install only: what already works, 3 optional steps (pin, import, backup), the 14-day Pro trial, the privacy promise. No sign-up. |
+| 18 | Layout | ✅ No sideways scroll at 390 px (welcome page checked in `v2.e2e.mjs`); 44 px buttons and fields, 16 px inputs. |
+| 19 | Destructive protection | ✅ Saving empty fields removes the note and tags, and says so; nothing else changes. |
+| 20 | Error recovery | ✅ If saving fails, the form stays open with the text ("Your text is still here."). |
+| — | Tap feedback | ✅ Kalpa tap ripple (00-hq/design/tap.js) on every button of the popup, settings, feedback and welcome pages. |

@@ -1,3 +1,4 @@
+import { withNote } from "../lib/notes";
 import { backupFileName, parseBackup, toBackup } from "../lib/backup";
 import { captureAll, lazyAtFor, restore } from "../lib/capture";
 import { baseline, diffTabs, SINCE, type Since } from "../lib/diff";
@@ -48,13 +49,16 @@ const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : n
 
 async function snapshot() {
   const s = await captureAll(browser, "auto");
-  const empty = countTabs(s).tabs === 0;
+  // v2.3: a window of only new-tab, settings or our own pages is nothing to keep (a backup file could not restore it either)
+  const empty = !s.windows.some((w) => w.tabs.some((t) => safeUrl(t.url)));
   // v0.5.1: nothing changed since the last snapshot (same tabs, pins, groups) → don't store a copy; it's still protected
   const fp = fingerprint(s); const { lastSnapFp } = await browser.storage.local.get("lastSnapFp");
   const prev = lastSnapFp && typeof lastSnapFp === "object" ? (lastSnapFp as { id?: unknown; fp?: unknown }) : null;
   // …and that stored snapshot must still be an untouched automatic one (editing or starring it makes it the person's own)
   const last = !empty && prev?.fp === fp && typeof prev.id === "string" ? await getSession(prev.id) : undefined;
   if (last && last.kind === "auto" && fingerprint(last) === fp) {
+    // v2.3: thinning is by age, so it runs even when nothing changed (a still window for hours must not keep every 5-minute copy)
+    await pruneAuto(await plan(), Date.now(), [...(await keepIds()), last.id], (await planInfo()).trialEnds ?? 0);
     await browser.storage.local.set({ lastSnapshot: Date.now(), lastAutoRun: Date.now() }); await setBadge(null); return null;
   }
   if (!empty) {
@@ -62,6 +66,7 @@ async function snapshot() {
     await pruneAuto(await plan(), Date.now(), await keepIds(), (await planInfo()).trialEnds ?? 0);
     await browser.storage.local.set({ lastSnapshot: s.createdAt }); // shown in the popup: proof backups happen
   }
+  else await pruneAuto(await plan(), Date.now(), await keepIds(), (await planInfo()).trialEnds ?? 0);   // thinning is by age: it runs with nothing to save too
   await browser.storage.local.set({ lastAutoRun: Date.now() });   // ran fine (even with nothing to save): clears the stale warning
   await setBadge(null);
   return empty ? null : s;
@@ -295,7 +300,8 @@ const MENU: [Scope, string][] = [["all", "Save all tabs"], ["window", "Save this
 let restoring = false;   // one restore at a time (a double click must not open everything twice)
 const GONE = { ok: false, error: "That session changed or is gone. The page has been refreshed." };
 const CHANGED = { ok: false, error: "This session changed in another window. The page has been reloaded with the newest copy." };
-const row = (s: Session) => ({ id: s.id, name: s.name, kind: s.kind, createdAt: s.createdAt, starred: !!s.starred, icons: iconUrls(s), ...countTabs(s) });
+const row = (s: Session) => ({ id: s.id, name: s.name, kind: s.kind, createdAt: s.createdAt, starred: !!s.starred, icons: iconUrls(s), ...countTabs(s),
+  ...(s.note ? { note: s.note } : {}), ...(s.tags?.length ? { tags: s.tags } : {}) });
 
 async function openUrlsUnlessDupes(): Promise<string[]> {
   const { openDupes } = await browser.storage.local.get("openDupes");
@@ -579,7 +585,11 @@ export default defineBackground(() => {
   browser.storage.onChanged.addListener((ch, area) => { if (area === "local" && ch.lang) void setUninstall(); });
   browser.runtime.onInstalled.addListener((d) => {
     void (async () => {
-      if (d.reason === "install") { await browser.storage.local.set({ installedAt: Date.now() }); await track("installed"); }
+      if (d.reason === "install") {
+        await browser.storage.local.set({ installedAt: Date.now() }); await track("installed");
+        // v2.3: one welcome tab on a fresh install (never on an update): the first copy is taken there and import is one click away
+        void browser.tabs.create({ url: browser.runtime.getURL("/welcome.html" as "/options.html"), active: true }).catch(() => {});
+      }
       else if (d.reason === "update") { const { installedAt } = await browser.storage.local.get("installedAt"); if (num(installedAt) === null) await browser.storage.local.set({ installedAt: Date.now() }); await track("updated"); }
       if (d.reason === "install" || d.reason === "update") await startTrial();
       await setUninstall();
@@ -738,6 +748,11 @@ export default defineBackground(() => {
           return { ok: true, ...f, fileName: exportName(msg.id ? pick[0]!.name : "all-sessions", f.ext) };
         }
         case "search": return { ok: true, hits: searchTabs(await listSessions(), msg.text ?? "") };
+        case "note-set": {   // v2.3: note in text, tags as "a, b" in name; a note makes a snapshot a kept session, like a star
+          const s = await getSession(msg.id ?? ""); if (!s) return GONE; if (changedSince(s, msg.v)) return CHANGED;
+          const next = withNote(s, msg.text ?? "", msg.name ?? ""); if ((next.note || next.tags) && next.kind === "auto") next.kind = "manual";
+          const r = await edit([s], [next], [], false); return { ...r, note: next.note ?? "", tags: next.tags ?? [] };
+        }
         case "rename": { const s = await getSession(msg.id ?? ""); if (!s) return GONE; if (changedSince(s, msg.v)) return CHANGED; return edit([s], [{ ...s, name: clip(msg.name, CAPS.name) || s.name }], [], msg.scope !== "quiet"); }
         case "cleanup-preview": { if ((await plan()) !== "pro") return { ok: false, error: "pro" }; const t = await openTabs(); return { ok: true, duplicates: findDuplicates(t).length, stale: findStale(t, STALE_DAYS).length, days: STALE_DAYS }; }
         case "cleanup": { // saves everything first, so a cleanup can always be undone from the list

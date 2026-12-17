@@ -2889,7 +2889,7 @@
  {
   "world": "b3",
   "priority": "P2",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-17T10:50:00Z",
   "tries": 1,
   "kind": "long",
@@ -2911,7 +2911,9 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/K425.md"
+  "output": "00-hq/knowledge/K425.md",
+  "reviewed": "2026-12-17T16:44:12Z",
+  "review_note": "all 5 rows ok, matches notes 41-45 in ts-dsc-sgt.json; no fact changes"
  },
  {
   "world": "b3",
@@ -3046,5 +3048,22 @@
   },
   "tries": 1,
   "vigil_notes": "FIX:\n- Finish the FAQ section (add remaining questions and answers).\n- Add a closing paragraph summarizing the plan and linking to the free study tracker.\n- Ensure the English version ends with a proper closing line.\n- Verify all headings are properly closed and formatted.\n- Keep the “free today” wording without any sales language."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-17T17:10:00Z",
+  "tries": 0,
+  "kind": "long",
+  "context_chars": 30000,
+  "id": "K430",
+  "owner": "Goldfish",
+  "min_items": 5,
+  "read": [
+   "03-kits/exam-kits/memory/ts-dsc-sgt.json#L729-L756"
+  ],
+  "title": "A418 goldfish review: TS DSC SGT Part VIII Telugu methodology memory notes 1-5 (a B.Ed Telugu methods lecturer's read)",
+  "details": "The excerpt holds 5 notes (language, origin theories and families; objectives, MLLs, academic standards, three-language formula; LSRW skills, barriers, special needs; curriculum, textbook, annual/unit/period plans; TLM, language lab, library, reference books), each with 'en' and 'te'. Read as a B.Ed Telugu methods lecturer (TS DSC SGT level). Write exactly 5 numbered rows, one per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu is not natural or does not match the English. Do not invent errors; write ok when it is right."
  }
 ]

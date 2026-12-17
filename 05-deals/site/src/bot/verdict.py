@@ -38,6 +38,22 @@ def _num(v, field: str, did: str, lo: float, hi: float) -> float:
     return float(v)
 
 
+# The "wait" verdict: the price is above what we usually see. Such a product is not posted as today's deal (17 Dec 2026
+# audit: a deal post must not tell readers to wait); channel.py skips it and the next deal takes the slot.
+WAIT = "తొందర వద్దు, ఆగండి."
+
+
+def says_wait(d: dict, today: date) -> bool:
+    """True when a product's price-history verdict is the 'wait' line. Bad data is left for the gate to refuse."""
+    if d.get("kind") != "product" or "history" not in d:
+        return False
+    try:
+        price = int(str(d.get("price", "")).replace(",", "").lstrip("₹").strip())
+        return history_line(d["id"], price, d["history"], d.get("history_source"), today).endswith(WAIT)
+    except (post.GateError, ValueError, KeyError):
+        return False
+
+
 def history_line(did: str, price: int, history, source, today: date) -> str:
     """Price vs our own log. source = 'own-log' (team typed prices seen in their browser) or an https page."""
     src = str(source or "").strip()
@@ -65,7 +81,7 @@ def history_line(did: str, price: int, history, source, today: date) -> str:
         return f"గత {span} రోజులుగా మేము చూసిన ధరల్లో అతి తక్కువ (ఇంతకు ముందు కనిష్ఠం {_rupees(low)}). మంచి డీల్."
     if price <= mid:
         return f"సాధారణ ధర {_rupees(mid)} కంటే తక్కువ, కానీ కనిష్ఠం {_rupees(low)}. పర్వాలేదు."
-    return f"సాధారణ ధర {_rupees(mid)} కంటే ఎక్కువ. తొందర వద్దు, ఆగండి."
+    return f"సాధారణ ధర {_rupees(mid)} కంటే ఎక్కువ. {WAIT}"
 
 
 def emi_cost(price: int, months: int, rate_pa: float, fee: int, gst_pct: float) -> dict:

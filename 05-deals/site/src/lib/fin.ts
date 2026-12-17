@@ -9,9 +9,14 @@
  *  - Surcharge + 4% Health & Education Cess: same Memorandum.
  *  - HRA: lowest of actual HRA, 50%/40% of salary, rent - 10% of salary; old regime only. Income-tax
  *    Rules 2026 extend 50% to Bengaluru, Hyderabad, Pune, Ahmedabad (with Delhi, Mumbai, Chennai,
- *    Kolkata). https://cleartax.in/s/hra-house-rent-allowance (verify against the CBDT notification).
- *  - PPF 7.1% for Oct-Dec 2026 (Q3 FY27, unchanged). https://www.businesstoday.in/personal-finance/story/small-savings-scheme-interest-rates-unchanged-for-q3-fy27-check-ppf-scss-ssy-rates-558892-2026-09-30
+ *    Kolkata). https://cleartax.in/s/hra-house-rent-allowance; re-checked 17 Dec 2026 against two reports of the
+ *    notified rules (Rule 279, from 1 Apr 2026): upstox.com (20 Mar 2026) and moneylife.in. CBDT gazette itself not fetched.
+ *  - PPF and post office RD rates: ./rates.ts (one dated file, a test fails when its quarter is over).
+ *  - Telangana professional tax slabs (Telangana Tax on Professions Act 1987 schedule, as listed 17 Dec 2026 by
+ *    cleartax.in/s/professional-tax-telangana, zoho.com/in/payroll and greythr.com; official TS CT page not fetched):
+ *    monthly salary up to ₹15,000 nil, ₹15,001–20,000 ₹150, above ₹20,000 ₹200.
  */
+import { SMALL_SAVINGS } from "./rates";
 
 export type Regime = "new" | "old";
 export type AgeBand = "below60" | "60to80" | "above80";
@@ -30,9 +35,9 @@ export const RULES = {
   newSurchargeCap: 0.25,
   cess: 0.04,
   hraMetros: ["Delhi", "Mumbai", "Chennai", "Kolkata", "Bengaluru", "Hyderabad", "Pune", "Ahmedabad"],
-  ppfRate: 0.071,
+  ppfRate: SMALL_SAVINGS.ppf,
   ppfMaxPerYear: 150000,
-  telanganaProfTaxMonthly: 200,
+  telanganaProfTaxSlabs: [[15000, 0], [20000, 150], [Infinity, 200]] as [number, number][], // [monthly salary up to, ₹ a month]
   pfWageCeiling: 15000,
   // A17 · GST 2.0 slabs from 22 Sept 2025 (56th GST Council): 5%, 18%, 40%; 3% gold/silver, 0.25% rough diamonds/stones
   gstRates: [5, 18, 40, 3, 0.25],
@@ -40,8 +45,7 @@ export const RULES = {
   // a month = 26 working days, ceiling ₹20 lakh; tax-free up to ₹20 lakh (Income-tax Act 2025 Schedule II; s.10(10) of the 1961 Act)
   gratuityCeiling: 2000000,
   gratuityMinYears: 5,
-  // Post office 5-year RD, Oct–Dec 2026 (Ministry of Finance quarterly notification, unchanged)
-  postOfficeRd: 0.067,
+  postOfficeRd: SMALL_SAVINGS.postOfficeRd, // post office 5-year RD (rates.ts)
 };
 
 const round10 = (x: number) => Math.round(x / 10) * 10; // s.288A/288B style rounding to the nearest ₹10
@@ -144,6 +148,9 @@ export function hra(basicPlusDa: number, hraReceived: number, rentPaid: number, 
   return { exempt: Math.round(exempt), taxable: Math.round(hraReceived - exempt), metro, limits: limits.map(Math.round) };
 }
 
+/** Telangana professional tax for one month of salary (₹). */
+export const profTaxMonthly = (monthlySalary: number) => RULES.telanganaProfTaxSlabs.find(([upto]) => monthlySalary <= upto)![1];
+
 /** Salary in hand from CTC (new regime by default; Telangana professional tax). */
 export function salary(ctc: number, opts: { basicPct?: number; pfOnFullBasic?: boolean; regime?: Regime; deductions?: number } = {}) {
   const basic = ctc * (opts.basicPct ?? 0.4);
@@ -152,8 +159,8 @@ export function salary(ctc: number, opts: { basicPct?: number; pfOnFullBasic?: b
   const employeePf = 0.12 * pfBase;
   const gross = ctc - employerPf;
   const tax = incomeTax({ gross, regime: opts.regime ?? "new", deductions: (opts.deductions ?? 0) + (opts.regime === "old" ? employeePf : 0) });
-  const profTax = RULES.telanganaProfTaxMonthly * 12;
-  const inHand = gross - employeePf - tax.total - profTax;
+  const profTax = profTaxMonthly(gross / 12) * 12;
+  const inHand = Math.max(0, gross - employeePf - tax.total - profTax); // never show a negative take-home
   return { gross: Math.round(gross), employeePf: Math.round(employeePf), tax: tax.total, profTax, inHandYear: Math.round(inHand), inHandMonth: Math.round(inHand / 12) };
 }
 

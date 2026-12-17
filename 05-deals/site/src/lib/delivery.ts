@@ -8,7 +8,10 @@ import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 import { CONTACT, KITS, type Tier } from "./kits";
 
 export interface Store { get(k: string): Promise<string | null>; put(k: string, v: string): Promise<void> }
-export interface Env { RAZORPAY_WEBHOOK_SECRET?: string; KIT_COPY_URLS?: string; store: Store }
+// notify: tells the owner about an order a human must handle (Telegram in functions/api/_store.ts); never throws into the webhook
+export interface Env { RAZORPAY_WEBHOOK_SECRET?: string; KIT_COPY_URLS?: string; store: Store; notify?: (text: string) => Promise<void> }
+/** Events that take a kit back: a refund, or a chargeback the seller lost (17 Dec 2026 audit, payments case 11). */
+export const CLOSING_EVENTS = ["payment.refunded", "refund.processed", "payment.dispute.lost"];
 export const memoryStore = (): Store => { const m = new Map<string, string>(); return { get: async (k) => m.get(k) ?? null, put: async (k, v) => { m.set(k, v); } }; };
 
 // slug → { name, priced tiers } straight from the landing-page data, so a price can't differ between page and delivery
@@ -50,12 +53,13 @@ export async function handleWebhook(raw: string, signature: string, eventId: str
   if (secret.length < 8 || !signature || !sameString(await hmac(secret, raw), signature.trim().toLowerCase())) return { status: 401, result: "bad signature" };
   if (eventId && (await env.store.get(`evt:${eventId}`))) return { status: 200, result: "duplicate" };
   let ev: any; try { ev = JSON.parse(raw); } catch { return { status: 400, result: "bad json" }; }
-  if (["payment.refunded", "refund.processed"].includes(ev.event)) { // before the duplicate check: a refund must close a delivered order
-    const id = ev.payload?.refund?.entity?.payment_id || ev.payload?.payment?.entity?.id || "";
+  if (CLOSING_EVENTS.includes(ev.event)) { // before the duplicate check: a refund or lost dispute must close a delivered order
+    const id = ev.payload?.refund?.entity?.payment_id || ev.payload?.dispute?.entity?.payment_id || ev.payload?.payment?.entity?.id || "";
     if (!/^pay_[A-Za-z0-9]{6,40}$/.test(id)) return { status: 400, result: "no payment id" };
     const old = await env.store.get(`pay:${id}`); // none yet (refund came first): the stored record makes a later captured event a duplicate
-    await env.store.put(`pay:${id}`, JSON.stringify({ ...(old ? JSON.parse(old) : { paymentId: id, kit: null, tier: null }), status: "refunded", refundedAt: new Date().toISOString() }));
+    await env.store.put(`pay:${id}`, JSON.stringify({ ...(old ? JSON.parse(old) : { paymentId: id, kit: null, tier: null }), status: "refunded", refundedAt: new Date().toISOString(), closedBy: ev.event }));
     if (eventId) await env.store.put(`evt:${eventId}`, "1");
+    if (ev.event === "payment.dispute.lost") await tell(env, `Kit order ${id}: chargeback lost, the kit link is now closed.`);
     return { status: 200, result: "refunded" };
   }
   if (!["payment.captured", "order.paid"].includes(ev.event)) { if (eventId) await env.store.put(`evt:${eventId}`, "1"); return { status: 200, result: "ignored" }; }
@@ -70,11 +74,18 @@ export async function handleWebhook(raw: string, signature: string, eventId: str
   const order = { paymentId: p.id, kit: prod?.kit ?? null, tier: prod?.tier ?? null, name: prod ? PRODUCTS[prod.kit].name : null, amount: p.amount, email: p.email || "", status: ok ? "paid" : "review",
     reason: ok ? "" : !prod ? "unknown product" : !priced ? "amount does not match the price" : "no 18+ or parent/guardian consent", at: new Date().toISOString() };
   await env.store.put(`pay:${p.id}`, JSON.stringify(order));
-  // Nothing emails the owner yet: orders a human must handle are listed under review:<payId> in the KV store.
+  // Orders a human must handle are listed under review:<payId> in the KV store, and the owner gets a Telegram message.
   const todo = !ok ? order.reason : !copyUrlOf(env, prod!.kit, prod!.tier) ? `no copy link set for ${prod!.kit}:${prod!.tier}: email the buyer the sheet link` : "";
-  if (todo) await env.store.put(`review:${p.id}`, JSON.stringify({ paymentId: p.id, email: order.email, reason: todo, at: order.at }));
+  if (todo) {
+    await env.store.put(`review:${p.id}`, JSON.stringify({ paymentId: p.id, email: order.email, reason: todo, at: order.at }));
+    await tell(env, `Kit order ${p.id} needs you: ${todo}. Buyer's email is in KV review:${p.id}.`); // no email in the chat
+  }
   if (eventId) await env.store.put(`evt:${eventId}`, "1");
   return { status: 200, result: ok ? "delivered" : "review" };
+}
+
+async function tell(env: Env, text: string) {
+  try { await env.notify?.(text); } catch { /* an alert failing must never fail Razorpay's webhook (it would retry) */ }
 }
 
 /** What the success page may show. Only a paid order gets the copy link. */

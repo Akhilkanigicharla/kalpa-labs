@@ -114,6 +114,30 @@ describe("delivery", () => {
     expect((await deliveryStatus(id, e)).state).toBe("refunded");
   });
 
+  test("a lost chargeback closes the kit like a refund, and tells the owner (17 Dec 2026 audit)", async () => {
+    const said: string[] = []; const e = { ...env(), notify: async (t: string) => { said.push(t); } };
+    const cap = payment(); await handleWebhook(cap, await sign(cap), "evt_d1", e);
+    const d = JSON.stringify({ event: "payment.dispute.lost", payload: { dispute: { entity: { id: "disp_TEST00000001", payment_id: "pay_TESTabcdefgh12" } }, payment: { entity: { id: "pay_TESTabcdefgh12" } } } });
+    expect(await handleWebhook(d, await sign(d), "evt_d2", e)).toMatchObject({ status: 200, result: "refunded" });
+    expect((await deliveryStatus("pay_TESTabcdefgh12", e)).state).toBe("refunded");
+    expect(said.join()).toContain("chargeback lost");
+  });
+
+  test("an order put in review alerts the owner once, without the buyer's email; a failing alert never fails the webhook", async () => {
+    const said: string[] = []; const e = { ...env(), notify: async (t: string) => { said.push(t); } };
+    const b = payment({ id: "pay_TESTwrongamt01", amount: 100 });
+    expect(await handleWebhook(b, await sign(b), "evt_a1", e)).toMatchObject({ result: "review" });
+    await handleWebhook(b, await sign(b), "evt_a1", e); // Razorpay retries the same event
+    expect(said).toHaveLength(1);
+    expect(said[0]).toContain("pay_TESTwrongamt01"); expect(said[0]).toContain("amount does not match"); expect(said[0]).not.toContain("@");
+    const ok = payment(); const quiet: string[] = [];
+    await handleWebhook(ok, await sign(ok), "evt_a2", { ...env(), notify: async (t: string) => { quiet.push(t); } });
+    expect(quiet).toEqual([]); // a normal delivered order sends nothing
+    const broken = { ...env(), notify: async () => { throw new Error("telegram down"); } };
+    const b2 = payment({ id: "pay_TESTwrongamt02", amount: 100 });
+    expect(await handleWebhook(b2, await sign(b2), "evt_a3", broken)).toMatchObject({ status: 200, result: "review" });
+  });
+
   test("a paid kit with no copy link set still confirms (PDF works) and is queued for review", async () => {
     const e = env(); const b = payment({ id: "pay_TESTupscpro001", amount: 29900, notes: { kit: "upsc-2027", tier: "pro", age_consent: "yes" } });
     expect(await handleWebhook(b, await sign(b), "evt_nc", e)).toMatchObject({ result: "delivered" });

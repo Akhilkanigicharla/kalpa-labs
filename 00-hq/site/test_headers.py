@@ -246,6 +246,7 @@ class GoLinks(unittest.TestCase):
         rules = [r for r in cfg.get("redirects", []) if r["from"].startswith("/go/")]
         self.assertEqual(len(rules), 1)
         self.assertTrue(rules[0]["to"].startswith("https://clnk.in/"), rules[0])
+        self.assertEqual((rules[0]["from"], rules[0]["to"]), ("/go/:code", "https://clnk.in/:code"))  # one segment, no splat
         self.assertEqual(rules[0]["status"], 302)
         self.assertIn("Disallow: /go/", (ROOT / "00-hq/site/robots.txt").read_text())
 

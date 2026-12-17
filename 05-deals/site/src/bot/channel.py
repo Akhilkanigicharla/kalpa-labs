@@ -67,7 +67,8 @@ UPTO_NOTE = (" 'వరకు' అంటే ప్రతి వస్తువు
 # Card offers only through the issuer's affiliate channel (PLAN.md §3b).
 CARD_HOSTS = ["earnkaro.com", "ekaro.in", "bankkaro.com"]
 # Redirecting short links: adding query strings can break them, so no UTM.
-SHORTLINK_HOSTS = ["ekaro.in", "amzn.to", "fkrt.it", "fktr.in", "bit.ly", "clnk.in", "linksredirect.com",  # Cuelinks (affiliate.py)
+SHORTLINK_HOSTS = ["ekaro.in", "amzn.to", "fkrt.it", "fktr.in", "clnk.in",  # no bit.ly: post.py refuses generic shorteners
+                   "linksredirect.com",  # Cuelinks (affiliate.py)
                    "kalpalabs.dpdns.org"]  # Kalpa /go/ short links: a query string would break the gate and the redirect
 UTM_SOURCE, UTM_MEDIUM = "telegram", "channel"
 USER_AGENT = "KalpaDealsLinkCheck/1.0 (dead-link check before posting)"
@@ -349,7 +350,7 @@ def _cards_today(state: dict, day: date) -> int:
 
 def _pass(deals, tips, state, now, send, check_link, out, live) -> dict:
     """One scheduler pass at `now`. send=None means dry run (state untouched)."""
-    result = {"posted": [], "dry_run": [], "refused": [], "dead": [], "tips": [], "failed": []}
+    result = {"posted": [], "dry_run": [], "refused": [], "dead": [], "tips": [], "failed": [], "waiting": []}
     day, refused, taken = now.date(), set(), set()
     done_slots = {p["slot"] for p in state["posted"]}
     for hhmm in SLOTS:
@@ -364,6 +365,11 @@ def _pass(deals, tips, state, now, send, check_link, out, live) -> dict:
             if d["id"] in refused or not _eligible(d, state, now, live, taken):
                 continue
             if d["kind"] == "credit_card" and cards >= MAX_CARDS_PER_DAY:
+                continue
+            if verdict.says_wait(d, day):  # above its usual price: not today's deal (not an error, so not "refused")
+                refused.add(d["id"])
+                result["waiting"].append(d["id"])
+                out(f"SKIPPED {d['id']}: price is above its usual price (verdict says wait), next deal takes the {hhmm} slot")
                 continue
             try:
                 message = build(d, now)
@@ -452,6 +458,22 @@ def simulate_day(deals, tips, state, day: date, check_link=None, out=print) -> d
     return plan
 
 
+def day_report(state: dict, now: datetime) -> str:
+    """Posts made today against the daily target (eng row 17: the channel under-posting must be visible). Also written to
+    the Actions run summary when GITHUB_STEP_SUMMARY is set."""
+    day = now.date().isoformat()
+    made = sum(1 for p in state["posted"] if p["slot"].startswith(day))
+    last = _at(now.date(), SLOTS[-1]) + GRACE
+    line = f"today {day}: {made} of {MAX_PER_DAY} deal posts"
+    if now > last and made < MAX_PER_DAY:
+        line += f" · UNDER TARGET: add deals to deals.json or check the Cuelinks feed"
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as f:
+            f.write(f"- Telugu Deals: {line}\n")
+    return line
+
+
 # ---------- CLI ----------
 
 def main(argv: list[str] | None = None) -> int:
@@ -503,7 +525,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"FILE ERROR {e}")
         return 2
     print(f"{now:%Y-%m-%d %H:%M} IST: {len(r['posted'])} posted, {len(r['dry_run'])} dry-run, "
-          f"{len(r['tips'])} tip, {len(r['refused'])} refused, {len(r['dead'])} dead links")
+          f"{len(r['tips'])} tip, {len(r['refused'])} refused, {len(r['waiting'])} waiting (price above usual), "
+          f"{len(r['dead'])} dead links")
+    print(day_report(state, now))
     return 1 if set(r["refused"]) - auto_ids else 0  # a refused feed offer is skipped, not a failure
 
 

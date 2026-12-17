@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SMALL_SAVINGS, ratesCurrent, todayIst } from "./rates";
-import { RULES } from "./fin";
+import { RULES, SMALL_SAVINGS, ratesCurrent, todayIst } from "./fin";
 import { bySlug } from "./calcs";
 
 describe("small savings rates (PPF, post office RD)", () => {

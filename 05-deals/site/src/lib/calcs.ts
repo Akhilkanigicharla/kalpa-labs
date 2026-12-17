@@ -1,7 +1,6 @@
 // Calculator definitions shared by the pages (server render) and the browser script.
 // English + Telugu copy. Telugu text needs a native speaker's check before launch (CEO queue).
-import { compareRegimes, emi, fd, gratuity, gst, hra, inr, inrPaise, ppf, rd, RULES, salary, sip } from "./fin";
-import { SMALL_SAVINGS } from "./rates";
+import { compareRegimes, emi, fd, gratuity, gst, hra, inr, inrPaise, ppf, rd, RULES, salary, sip, SMALL_SAVINGS } from "./fin";
 
 export type Lang = "en" | "te";
 export interface Option { value: string; en: string; te: string }

@@ -2918,7 +2918,7 @@
   "priority": "P2",
   "status": "todo",
   "created": "2026-12-17T10:50:00Z",
-  "tries": 0,
+  "tries": 1,
   "kind": "long",
   "context_chars": 30000,
   "id": "K426",
@@ -2928,7 +2928,17 @@
    "03-kits/exam-kits/exams/ts-dsc-sgt.json"
   ],
   "title": "A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' Telugu lines 1-5",
-  "details": "Part VIII lines 1-5 are TELUGU language methodology, exactly these: 1. Telugu: language - definitions, theories of its origin, language families; 2. Telugu: mother tongue - teaching objectives and specifications, Minimum Levels of Learning (M.L.Ls), Academic Standards, Telugu as a second language, the three-language formula; 3. Telugu: Language skills - barriers in acquiring them, steps to develop them, how the skills relate to each other; language development of children with special needs; 4. Telugu: mother tongue - curriculum, syllabus, making of textbooks, annual plan, unit plan, period plan; 5. Telugu: teaching-learning material, language laboratory, libraries, reading rooms, reference books. Write at least 16 numbered rows: n | line | fact | source | confidence. Facts a D.El.Ed/B.Ed Telugu methodology teacher would test (definitions of language, theories of origin, Dravidian family, LSRW skills, MLLs, academic standards, plan types, TLM). Mark UNVERIFIED unless you quote a named SCERT Telangana or NCERT document. Do not write facts for any other line."
+  "details": "Part VIII lines 1-5 are TELUGU language methodology, exactly these: 1. Telugu: language - definitions, theories of its origin, language families; 2. Telugu: mother tongue - teaching objectives and specifications, Minimum Levels of Learning (M.L.Ls), Academic Standards, Telugu as a second language, the three-language formula; 3. Telugu: Language skills - barriers in acquiring them, steps to develop them, how the skills relate to each other; language development of children with special needs; 4. Telugu: mother tongue - curriculum, syllabus, making of textbooks, annual plan, unit plan, period plan; 5. Telugu: teaching-learning material, language laboratory, libraries, reading rooms, reference books. Write at least 16 numbered rows: n | line | fact | source | confidence. Facts a D.El.Ed/B.Ed Telugu methodology teacher would test (definitions of language, theories of origin, Dravidian family, LSRW skills, MLLs, academic standards, plan types, TLM). Mark UNVERIFIED unless you quote a named SCERT Telangana or NCERT document. Do not write facts for any other line.",
+  "updated": "2026-12-17T14:56:54Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 2
+  },
+  "vigil_notes": "FIX:\n- Reduce the list to at most 5 items (Kalpa rule: lists of 5 at most).\n- Align the output with the task request for \"lines 1-5\" only; remove extra lines.\n- Since the repo does not contain Part VIII topics, keep all facts marked UNVERIFIED but note that they are not sourced from the official syllabus.\n- Ensure each fact is a single short sentence in plain English (or Telugu if asked).\n- No invented prices, customers, results, or dates; the draft complies here."
  },
  {
   "world": "b3",
@@ -3024,7 +3034,17 @@
   "created": "2026-12-17T00:00:00Z",
   "recurring": "seo",
   "playbook": "marketing-growth-hacker",
-  "updated": "2026-12-17T14:42:42Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-17T14:54:51Z",
+  "kind": "indic",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 5
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Finish the FAQ section (add remaining questions and answers).\n- Add a closing paragraph summarizing the plan and linking to the free study tracker.\n- Ensure the English version ends with a proper closing line.\n- Verify all headings are properly closed and formatted.\n- Keep the “free today” wording without any sales language."
  }
 ]

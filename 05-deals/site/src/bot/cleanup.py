@@ -24,7 +24,11 @@ def run(env=os.environ, call=None) -> dict:
             res = call("deleteMessage", chat_id=chat, message_id=int(mid))
             ok = bool(res.get("ok")) or "not found" in str(res.get("description", "")).lower()  # already gone
         except Exception as e:  # noqa: BLE001  already gone or not ours: report, never retry blindly
-            ok, res = False, {"description": type(e).__name__}
+            try:  # Telegram puts the reason in the error body, e.g. "message can't be deleted"
+                res = json.loads(e.read().decode())  # type: ignore[attr-defined]
+            except Exception:  # noqa: BLE001
+                res = {"description": type(e).__name__}
+            ok = "not found" in str(res.get("description", "")).lower()
         (out["deleted"] if ok else out["failed"]).append(mid if ok else f"{mid}: {res.get('description', '')[:80]}")
         if ok:
             cfg["deleted"].append(mid)

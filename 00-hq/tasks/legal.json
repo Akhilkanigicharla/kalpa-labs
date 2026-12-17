@@ -198,15 +198,15 @@
   "playbook": "claims-checker",
   "kind": "legal",
   "context_chars": 20000,
-  "updated": "2026-12-17T21:58:13Z",
+  "updated": "2026-12-17T22:06:14Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "facts_check",
   "lint_last": [
-   "line 6: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>"
+   "line 3: the quoted words \"Each business starts with a free 14-day pilot, and\" are not in the file reviewed; copy them exactly or drop the finding",
+   "end with 'Lawyer read: NEEDS LAWYER - <why>' or 'Lawyer read: none needed for these findings'"
   ],
-  "tries": 1,
-  "vigil_notes": "FIX:\n- line 6: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>",
-  "last_error": "vigil unavailable"
+  "tries": 2,
+  "vigil_notes": "FIX:\n- line 3: the quoted words \"Each business starts with a free 14-day pilot, and\" are not in the file reviewed; copy them exactly or drop the finding\n- end with 'Lawyer read: NEEDS LAWYER - <why>' or 'Lawyer read: none needed for these findings'"
  },
  {
   "id": "L-R-b2-store-copy-20261212",
@@ -283,14 +283,17 @@
   "status": "todo",
   "created": "2026-12-17T00:00:00Z",
   "source_task": "R-b4-faq-20261212",
-  "updated": "2026-12-17T21:59:02Z",
+  "updated": "2026-12-17T22:08:05Z",
   "model": "gemini-3.5-flash-lite",
-  "vmodel": "facts_check",
-  "lint_last": [
-   "line 4: the quoted words \"Grievance officer name and contact\" are not in the file reviewed; copy them exactly or drop the finding"
-  ],
-  "tries": 1,
-  "vigil_notes": "FIX:\n- line 4: the quoted words \"Grievance officer name and contact\" are not in the file reviewed; copy them exactly or drop the finding"
+  "vmodel": "qwen/qwen3.8-27b",
+  "tries": 2,
+  "vigil_notes": "FIX:\n*   Mark \"Dodo Payments\" as UNVERIFIED or remove; COMPANY FACTS states payment keys are not live.\n*   Add \"NEEDS LAWYER\" to the \"Lawyer read\" line; the checklist mandates this for contracts/data disputes.\n*   Do not state \"none needed\"; the checklist forbids declaring items legal/safe without legal counsel.\n*   Ensure \"5 uses\" vs \"3 spaces\" discrepancy is flagged as a contradiction of locked COMPANY FACTS, not just a repo mismatch.\n*   Verify if \"Dodo Payments\" is a real, verified partner in the repo; if not, it is an invented fact.",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 3,
+   "complete": 3,
+   "rules": 2
+  }
  },
  {
   "id": "L-R-hq-youtube-20261217",

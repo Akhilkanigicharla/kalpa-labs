@@ -452,14 +452,25 @@
   "owner": "Deals",
   "title": "Telugu Deals: one channel post template for today's calculator",
   "details": "Write one Telugu + Tenglish post template that points to one of our calculators (rotate daily). Must include the ASCI 'affiliate link' disclosure. No invented prices or deals: leave {price} placeholders.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "05-deals/README.md",
    "05-deals/PLAN.md"
   ],
   "created": "2026-12-18T00:00:00Z",
   "recurring": "post",
-  "playbook": "marketing-content-creator"
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-17T18:46:40Z",
+  "kind": "indic",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b5-post-20261218.md"
  },
  {
   "id": "R-b5-security-20261218",
@@ -504,16 +515,17 @@
   "created": "2026-12-18T00:00:00Z",
   "recurring": "seo",
   "playbook": "marketing-growth-hacker",
-  "updated": "2026-12-17T18:43:11Z",
+  "updated": "2026-12-17T18:45:52Z",
   "kind": "indic",
-  "model": "gemini-3.8-flash",
-  "vmodel": "facts_check",
-  "lint_last": [
-   "price ₹30,000 is not in the price files or the repo files given",
-   "price ₹3,000 is not in the price files or the repo files given",
-   "price ₹27,000 is not in the price files or the repo files given"
-  ],
-  "tries": 1,
-  "vigil_notes": "FIX:\n- price ₹30,000 is not in the price files or the repo files given\n- price ₹3,000 is not in the price files or the repo files given\n- price ₹27,000 is not in the price files or the repo files given"
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-120b",
+  "tries": 2,
+  "vigil_notes": "FIX:\n- Acknowledge that the `b5 Telugu Deals` section is not present in the provided repo files, so exact details are UNVERIFIED.\n- Draft a generic SEO page outline for the next “todo” row of Telugu Deals, using placeholders (e.g., **[PAGE TITLE]**, **[TARGET WORDS]**, **[EVIDENCE]**) and clearly label any invented details as **UNVERIFIED**.\n- Ensure no pricing, “buy now”, or payment language appears; use “opens soon” and “early‑list sign‑up” phrasing only.\n- Keep the draft in plain English (or Telugu if requested) and limit the list of suggestions to five items or fewer.\n- Remove any personal data or speculative claims; only include facts from the repo or mark them UNVERIFIED.",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 5
+  }
  }
 ]

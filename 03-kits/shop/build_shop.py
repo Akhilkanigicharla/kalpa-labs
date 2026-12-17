@@ -161,6 +161,15 @@ def font_css(base):
         for fam, w, f, d in LATIN_FONTS)
 
 
+def copy_fonts(out):
+    """The font files font_css() points at, plus their OFL licences (build_books.py uses it too)."""
+    (out / "fonts").mkdir(parents=True, exist_ok=True)
+    for f in [*TE_FONTS.values(), "OFL-noto.txt"]:
+        shutil.copy(FONTS / f, out / "fonts" / f)
+    for f in [*(x[2] for x in LATIN_FONTS), "OFL-anek.txt", "OFL-rozha-one.txt"]:
+        shutil.copy(KALPA_FONTS / f, out / "fonts" / f)
+
+
 def page(path, title, desc, body, ld, base):
     url = base + "/" + path.removesuffix("index.html")
     style = "\n" + font_css(base) + E.TOKENS.read_text(encoding="utf-8") + CSS
@@ -345,13 +354,7 @@ def build(out=DIST, base=None):
     for f in ("tap.css", "tap.js"):
         shutil.copy(ROOT / "00-hq" / "design" / f, out / f)
     shutil.copy(ROOT / "00-hq" / "site" / "og.png", out / "og.png")
-    (out / "fonts").mkdir()
-    for f in [*TE_FONTS.values(), "OFL-noto.txt"]:
-        shutil.copy(FONTS / f, out / "fonts" / f)
-    for _, _, f, _ in LATIN_FONTS:
-        shutil.copy(KALPA_FONTS / f, out / "fonts" / f)
-    for f in ("OFL-anek.txt", "OFL-rozha-one.txt"):
-        shutil.copy(KALPA_FONTS / f, out / "fonts" / f)
+    copy_fonts(out)
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
     locs = "".join(f"<url><loc>{base}/{p.removesuffix('index.html')}</loc></url>" for p in pages)
     (out / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{locs}</urlset>\n', encoding="utf-8")

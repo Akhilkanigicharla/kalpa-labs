@@ -510,7 +510,7 @@ const dayLong = (t: number) => new Date(t).toLocaleDateString(LANG === "en" ? "e
 async function drawKey() {
   const st = await send<ProState>({ type: "licence-status" }); if (!st.ok) return;
   const on = st.phase !== "none" && st.phase !== "ended";
-  $("key-off").hidden = st.phase === "none"; $("key-form").hidden = on;
+  $("key-off").hidden = st.phase === "none"; $("key-form").hidden = on; $("key-box").hidden = on;   // a working key: only "Remove" is offered
   const lines: Record<Phase, string> = {
     none: "", lifetime: "You have Pro for life. Thank you for supporting Tab Lifeboat.",
     active: `You have Pro, ${planWord(st.kind)}. It renews or ends on ${dayLong(st.endsAt ?? 0)}.`,

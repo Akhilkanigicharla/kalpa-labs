@@ -364,9 +364,26 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-18T00:00:00Z",
-  "source_task": "R-b1-post-20261217"
+  "source_task": "R-b1-post-20261217",
+  "updated": "2026-12-17T22:52:27Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "facts_check",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 2,
+   "complete": 1,
+   "rules": 5
+  },
+  "tries": 3,
+  "vigil_notes": "FIX:\n- line 10: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>\n- line 11: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>\n- line 12: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>\n- add the line 'Not legal advice: checked against Kalpa checks L1-L30 only.'",
+  "lint_last": [
+   "line 10: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>",
+   "line 11: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>",
+   "line 12: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>",
+   "add the line 'Not legal advice: checked against Kalpa checks L1-L30 only.'"
+  ]
  },
  {
   "id": "L-R-b6-insight-20261218",
@@ -382,9 +399,19 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-18T00:00:00Z",
-  "source_task": "R-b6-insight-20261218"
+  "source_task": "R-b6-insight-20261218",
+  "updated": "2026-12-17T22:41:46Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-R-b6-insight-20261218.md"
  },
  {
   "id": "L-R-b5-seo-20261218",
@@ -400,9 +427,20 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-18T00:00:00Z",
-  "source_task": "R-b5-seo-20261218"
+  "source_task": "R-b5-seo-20261218",
+  "updated": "2026-12-17T22:53:46Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/L-R-b5-seo-20261218.md"
  },
  {
   "id": "R-legal-claims-lifeboat-20261218",

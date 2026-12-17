@@ -1,10 +1,10 @@
 {
  "calls": {
-  "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-20b": 17,
-  "GEMINI_API_KEY|gemini-3.5-flash-lite": 25,
+  "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-20b": 23,
+  "GEMINI_API_KEY|gemini-3.5-flash-lite": 31,
   "GEMINI_API_KEY|gemini-3.8-flash": 2,
-  "GROQ_API_KEY|openai/gpt-oss-120b": 50,
-  "GROQ_API_KEY|qwen/qwen3.8-27b": 35,
+  "GROQ_API_KEY|openai/gpt-oss-120b": 62,
+  "GROQ_API_KEY|qwen/qwen3.8-27b": 43,
   "OPENROUTER_API_KEY|google/gemma-4-26b-a4b-it:free": 4,
   "OPENROUTER_API_KEY|nvidia/nemotron-3-ultra-550b-a55b:free": 1
  },

@@ -72,3 +72,12 @@ Akhil: the long tracking links "look fishy", shorten them and show them with the
   Limit: dpdns.org is a free subdomain; a Kalpa .in domain would look more trusted later.
 - **Public shorteners (bit.ly etc.): no.** A third party sees every click and they are widely used in spam;
   `affiliate.short_link` refuses anything that is not clnk.in.
+
+## Amazon Associates India (17 Dec 2026)
+- Akhil's own Associates account; tracking/store ID `kalpalabs-21` (not a secret: it shows in every Amazon link).
+- `affiliate.py` makes `https://www.amazon.in/dp/<ASIN>/?tag=kalpalabs-21` from a deal's `product_page`, with no network
+  call and no Cuelinks; any typed amazon.in link gets our tag (another tag is replaced). No UTM, no short or redirecting link.
+- Every Amazon post carries the Operating Agreement s.10 statement "As an Amazon Associate I earn from qualifying purchases."
+  next to the link (affiliate-program.amazon.in/gp/associates/agreement, read 17 Dec 2026). Prices keep their "as of" time
+  and "may change" line (s.11.3.3 item 14).
+- Override for a new ID: env/secret `AMAZON_ASSOCIATE_TAG` (format name-21).

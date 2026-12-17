@@ -1,10 +1,10 @@
 {
- "at": "2026-12-13T04:54:32Z",
+ "at": "2026-12-17T22:28:31Z",
  "results": [
   {
    "name": "hq-site",
    "url": "https://kalpalabs.dpdns.org/",
-   "at": "2026-12-17T21:07:19Z",
+   "at": "2026-12-17T22:28:31Z",
    "ok": true,
    "detail": "page, headers, chat, tap",
    "steps": {
@@ -18,7 +18,7 @@
     },
     "chat": {
      "ok": true,
-     "detail": "answered (35 chars)"
+     "detail": "answered (187 chars)"
     },
     "tap": {
      "ok": true,
@@ -27,9 +27,26 @@
    }
   },
   {
+   "name": "kits-pay",
+   "url": "https://kalpalabs.dpdns.org/kits/pay/ssc-cgl/",
+   "at": "2026-12-17T22:28:54Z",
+   "ok": true,
+   "detail": "page, headers",
+   "steps": {
+    "page": {
+     "ok": true,
+     "detail": "200 HTML"
+    },
+    "headers": {
+     "ok": true,
+     "detail": "6 headers OK"
+    }
+   }
+  },
+  {
    "name": "kits-shop",
    "url": "https://kalpalabs.dpdns.org/kits/",
-   "at": "2026-12-17T21:07:27Z",
+   "at": "2026-12-17T22:28:44Z",
    "ok": true,
    "detail": "page, headers, tap",
    "steps": {
@@ -50,7 +67,7 @@
   {
    "name": "kits-tracker",
    "url": "https://kalpalabs.dpdns.org/kits/app/",
-   "at": "2026-12-17T21:07:36Z",
+   "at": "2026-12-17T22:28:53Z",
    "ok": true,
    "detail": "page, headers, tap",
    "steps": {
@@ -71,7 +88,7 @@
   {
    "name": "tab-lifeboat-site",
    "url": "https://akhilkanigicharla.github.io/kalpa-labs/",
-   "at": "2026-12-13T04:54:32Z",
+   "at": "2026-12-17T22:28:37Z",
    "ok": true,
    "detail": "page, tap",
    "steps": {

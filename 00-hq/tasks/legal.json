@@ -198,14 +198,15 @@
   "playbook": "claims-checker",
   "kind": "legal",
   "context_chars": 20000,
-  "updated": "2026-12-17T21:58:13Z",
+  "updated": "2026-12-17T22:20:58Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "facts_check",
   "lint_last": [
-   "line 6: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>"
+   "line 3: the quoted words \"Each business starts with a free 14-day pilot, and\" are not in the file reviewed; copy them exactly or drop the finding",
+   "end with 'Lawyer read: NEEDS LAWYER - <why>' or 'Lawyer read: none needed for these findings'"
   ],
-  "tries": 1,
-  "vigil_notes": "FIX:\n- line 6: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>",
+  "tries": 2,
+  "vigil_notes": "FIX:\n- line 3: the quoted words \"Each business starts with a free 14-day pilot, and\" are not in the file reviewed; copy them exactly or drop the finding\n- end with 'Lawyer read: NEEDS LAWYER - <why>' or 'Lawyer read: none needed for these findings'",
   "last_error": "vigil unavailable"
  },
  {
@@ -280,17 +281,20 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-17T00:00:00Z",
   "source_task": "R-b4-faq-20261212",
-  "updated": "2026-12-17T21:59:02Z",
+  "updated": "2026-12-17T22:16:34Z",
   "model": "gemini-3.5-flash-lite",
-  "vmodel": "facts_check",
-  "lint_last": [
-   "line 4: the quoted words \"Grievance officer name and contact\" are not in the file reviewed; copy them exactly or drop the finding"
-  ],
-  "tries": 1,
-  "vigil_notes": "FIX:\n- line 4: the quoted words \"Grievance officer name and contact\" are not in the file reviewed; copy them exactly or drop the finding"
+  "vmodel": "qwen/qwen3.8-27b",
+  "tries": 2,
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-R-b4-faq-20261212.md"
  },
  {
   "id": "L-R-hq-youtube-20261217",
@@ -306,9 +310,19 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-17T00:00:00Z",
-  "source_task": "R-hq-youtube-20261217"
+  "source_task": "R-hq-youtube-20261217",
+  "updated": "2026-12-17T22:21:48Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-R-hq-youtube-20261217.md"
  },
  {
   "id": "L-R-b8-seo-20261217",

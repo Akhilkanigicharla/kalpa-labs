@@ -2889,7 +2889,7 @@
  {
   "world": "b3",
   "priority": "P2",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-17T10:50:00Z",
   "tries": 1,
   "kind": "long",
@@ -2911,14 +2911,16 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/K425.md"
+  "output": "00-hq/knowledge/K425.md",
+  "reviewed": "2026-12-17T16:44:12Z",
+  "review_note": "all 5 rows ok, matches notes 41-45 in ts-dsc-sgt.json; no fact changes"
  },
  {
   "world": "b3",
   "priority": "P2",
   "status": "todo",
   "created": "2026-12-17T10:50:00Z",
-  "tries": 1,
+  "tries": 2,
   "kind": "long",
   "context_chars": 30000,
   "id": "K426",
@@ -2929,16 +2931,16 @@
   ],
   "title": "A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' Telugu lines 1-5",
   "details": "Part VIII lines 1-5 are TELUGU language methodology, exactly these: 1. Telugu: language - definitions, theories of its origin, language families; 2. Telugu: mother tongue - teaching objectives and specifications, Minimum Levels of Learning (M.L.Ls), Academic Standards, Telugu as a second language, the three-language formula; 3. Telugu: Language skills - barriers in acquiring them, steps to develop them, how the skills relate to each other; language development of children with special needs; 4. Telugu: mother tongue - curriculum, syllabus, making of textbooks, annual plan, unit plan, period plan; 5. Telugu: teaching-learning material, language laboratory, libraries, reading rooms, reference books. Write at least 16 numbered rows: n | line | fact | source | confidence. Facts a D.El.Ed/B.Ed Telugu methodology teacher would test (definitions of language, theories of origin, Dravidian family, LSRW skills, MLLs, academic standards, plan types, TLM). Mark UNVERIFIED unless you quote a named SCERT Telangana or NCERT document. Do not write facts for any other line.",
-  "updated": "2026-12-17T14:56:54Z",
+  "updated": "2026-12-17T16:48:29Z",
   "model": "gemini-3.5-flash-lite",
-  "vmodel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "runner",
   "scores": {
    "accuracy": 5,
    "usefulness": 2,
    "complete": 2,
    "rules": 2
   },
-  "vigil_notes": "FIX:\n- Reduce the list to at most 5 items (Kalpa rule: lists of 5 at most).\n- Align the output with the task request for \"lines 1-5\" only; remove extra lines.\n- Since the repo does not contain Part VIII topics, keep all facts marked UNVERIFIED but note that they are not sourced from the official syllabus.\n- Ensure each fact is a single short sentence in plain English (or Telugu if asked).\n- No invented prices, customers, results, or dates; the draft complies here."
+  "vigil_notes": "FIX: incomplete, 5 of 16 required items. Write all 16, numbered 1 to 16."
  },
  {
   "world": "b3",
@@ -3034,17 +3036,34 @@
   "created": "2026-12-17T00:00:00Z",
   "recurring": "seo",
   "playbook": "marketing-growth-hacker",
-  "updated": "2026-12-17T14:54:51Z",
+  "updated": "2026-12-17T16:47:39Z",
   "kind": "indic",
   "model": "qwen/qwen3.8-27b",
   "vmodel": "openai/gpt-oss-120b",
   "scores": {
    "accuracy": 5,
-   "usefulness": 2,
-   "complete": 2,
+   "usefulness": 1,
+   "complete": 1,
    "rules": 5
   },
-  "tries": 1,
-  "vigil_notes": "FIX:\n- Finish the FAQ section (add remaining questions and answers).\n- Add a closing paragraph summarizing the plan and linking to the free study tracker.\n- Ensure the English version ends with a proper closing line.\n- Verify all headings are properly closed and formatted.\n- Keep the “free today” wording without any sales language."
+  "tries": 2,
+  "vigil_notes": "FIX:\n- Remove the placeholder tool‑call snippets; they belong in internal checks, not the draft.\n- Write the full SEO page draft for the next “todo” row: **TG TET January 2027 – 20‑day revision plan + countdown**.\n- Include a title, meta description, H1‑H3 headings, introductory paragraph, key sections (syllabus overview, daily revision schedule, free exam‑kit tracker, countdown timer), and a CTA that says “opens soon – join the early list”.\n- Provide the content in both English and Telugu (no more than 5 bullet points or list items per section) and avoid any “buy now”, “order now”, or price‑specific language (prices are not on sale yet).\n- Use only verified facts from the COMPANY FACTS (e.g., exam‑kit price ₹199 per kit, ₹499 bundle, free 14‑day BotBhai pilot, free exam‑study tracker) and link syllabus items to the official notification (no broken links)."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-17T17:10:00Z",
+  "tries": 0,
+  "kind": "long",
+  "context_chars": 30000,
+  "id": "K430",
+  "owner": "Goldfish",
+  "min_items": 5,
+  "read": [
+   "03-kits/exam-kits/memory/ts-dsc-sgt.json#L729-L756"
+  ],
+  "title": "A418 goldfish review: TS DSC SGT Part VIII Telugu methodology memory notes 1-5 (a B.Ed Telugu methods lecturer's read)",
+  "details": "The excerpt holds 5 notes (language, origin theories and families; objectives, MLLs, academic standards, three-language formula; LSRW skills, barriers, special needs; curriculum, textbook, annual/unit/period plans; TLM, language lab, library, reference books), each with 'en' and 'te'. Read as a B.Ed Telugu methods lecturer (TS DSC SGT level). Write exactly 5 numbered rows, one per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu is not natural or does not match the English. Do not invent errors; write ok when it is right."
  }
 ]

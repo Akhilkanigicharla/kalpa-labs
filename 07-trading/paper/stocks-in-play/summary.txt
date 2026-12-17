@@ -1,5 +1,7 @@
-Kalpa b7 · Stocks-in-Play 5-min ORB · PAPER · 2026-12-16 · Rs 5,000
-Busiest sectors by opening volume (x normal): Infra 2.94x, Financials 2.93x, Consumer 1.48x
-  SBIN       Financials short vol 2.22x in 09:25 @ 1109.38 out 09:25 @ 1111.79 (stop) -0.32%
-Running: 10 trades over 19 sessions, win 10%, net -0.46% of capital
+Kalpa b7 · Stocks-in-Play 5-min ORB · PAPER · 2026-12-17 · Rs 5,000
+Busiest sectors by opening volume (x normal): Financials 1.51x, Energy 1.35x, FMCG 1.27x
+  JIOFIN     Financials short vol 2.0x in 09:25 @ 210.56 out 09:25 @ 210.98 (stop) -0.31%
+  RELIANCE   Energy     short vol 1.83x in 09:45 @ 1236.55 out 12:15 @ 1239.44 (stop) -0.34%
+  ITC        FMCG       short vol 1.27x in 09:25 @ 295.04 out 09:25 @ 295.63 (stop) -0.31%
+Running: 13 trades over 20 sessions, win 8%, net -0.78% of capital
 REJECTED on Aug-Nov 2026 data (-3.7% after costs). Paper only. Not advice.

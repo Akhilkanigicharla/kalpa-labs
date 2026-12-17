@@ -124,4 +124,6 @@ export const FR: Listed = {
   546: "Importez depuis OneTab, Session Buddy, Toby, Arc, un fichier de favoris ou une liste de liens. Rien n’est perdu si l’import échoue.", 547: "Importer des onglets", 548: "Gardez une copie hors du navigateur.",
   549: "Téléchargez de temps en temps un fichier de sauvegarde, ou sauvegardez dans votre propre Google Drive avec Pro.", 550: "14 jours de Pro, gratuits", 551: "Toutes les fonctions sont ouvertes pendant 14 jours : sauvegarde Google Drive, synchronisation entre vos ordinateurs, jusqu’à 12 espaces, archivage automatique et tout l’historique des instantanés. Sans carte. Ensuite, enregistrer et restaurer restent gratuits pour toujours.",
   552: "Privé par conception : vos onglets ne quittent jamais cet ordinateur, sauf si vous activez la sauvegarde Google Drive, et ils vont alors uniquement dans votre propre Drive.",
+  553: "Fichier de favoris",
+  554: "Fichier de favoris : Chrome, Edge, Brave, Firefox et Safari peuvent l'importer.",
 };

@@ -124,4 +124,6 @@ export const DE: Listed = {
   546: "Importiere aus OneTab, Session Buddy, Toby, Arc, einer Lesezeichendatei oder einer Linkliste. Nichts geht verloren, wenn der Import fehlschlägt.", 547: "Tabs importieren", 548: "Bewahre eine Kopie außerhalb des Browsers auf.",
   549: "Lade ab und zu eine Backup-Datei herunter oder sichere mit Pro in dein eigenes Google Drive.", 550: "14 Tage Pro, kostenlos", 551: "Alle Funktionen sind 14 Tage offen: Sicherung in Google Drive, Sync zwischen deinen Computern, bis zu 12 Bereiche, automatisches Archivieren und der ganze Verlauf der Schnappschüsse. Keine Karte nötig. Danach bleiben Speichern und Wiederherstellen für immer kostenlos.",
   552: "Privat von Grund auf: Deine Tabs verlassen diesen Computer nie, außer du schaltest die Sicherung in Google Drive ein, und dann gehen sie nur in dein eigenes Drive.",
+  553: "Lesezeichendatei",
+  554: "Lesezeichendatei: Chrome, Edge, Brave, Firefox und Safari können sie importieren.",
 };

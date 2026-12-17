@@ -124,4 +124,6 @@ export const ES: Listed = {
   546: "Importa desde OneTab, Session Buddy, Toby, Arc, un archivo de marcadores o una lista de enlaces. No se pierde nada si la importación falla.", 547: "Importar pestañas", 548: "Guarda una copia fuera del navegador.",
   549: "Descarga de vez en cuando un archivo de copia o haz copias en tu propio Google Drive con Pro.", 550: "14 días de Pro, gratis", 551: "Todas las funciones están abiertas 14 días: copias en Google Drive, sincronización entre tus ordenadores, hasta 12 espacios, archivado automático y todo el historial de instantáneas. Sin tarjeta. Después, guardar y restaurar siguen gratis para siempre.",
   552: "Privado por diseño: tus pestañas nunca salen de este ordenador salvo que actives las copias en Google Drive, y entonces van solo a tu propio Drive.",
+  553: "Archivo de marcadores",
+  554: "Archivo de marcadores: Chrome, Edge, Brave, Firefox y Safari pueden importarlo.",
 };

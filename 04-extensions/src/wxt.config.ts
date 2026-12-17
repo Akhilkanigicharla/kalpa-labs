@@ -27,6 +27,7 @@ export default defineConfig({
     commands: {
       "save-all": { suggested_key: { default: "Alt+Shift+Y" }, description: "Save all tabs" },
       "save-window": { description: "Save this window" },
+      "save-close-window": { description: "Save and close this window (Reopen brings it back)" },
     },
     // asked only when a Pro user turns on: the daily backup file (downloads) / Google Drive backup (identity)
     optional_permissions: ["downloads", "identity"],

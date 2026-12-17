@@ -35,7 +35,9 @@ try {
   const onetab = ["Research", "Shopping", "Reading"].map((g, i) => Array.from({ length: 5 + i * 4 }, (_, j) => `https://example.com/${g.toLowerCase()}/${j} | ${g} — page ${j + 1}`).join("\n")).join("\n\n");
   await msg({ type: "import", text: onetab });
   const open = []; for (const p of Object.keys(titles)) { const t = await ctx.newPage(); await t.goto(base + p); open.push(t); }
-  await msg({ type: "save", name: "Before the Chrome update" });
+  const kept = await msg({ type: "save", name: "Before the Chrome update" });
+  // v2.4: a note and tags, as a real user keeps them (store shot 4)
+  await msg({ type: "note-set", id: kept.session.id, text: "Client deck: send the final version on Friday.", name: "work, client" });
   await msg({ type: "snapshot" });
   for (const t of open) await t.close();
 
@@ -53,6 +55,9 @@ try {
     await pg.setViewportSize({ width: 820, height: 1000 }); await pg.goto(`chrome-extension://${id}/options.html`);
     await pg.waitForSelector("#list li"); await pg.evaluate(() => document.fonts.ready); await pg.waitForTimeout(300);
     await pg.screenshot({ path: path.join(raw, `options-${scheme}.png`) });
+    // v2.4: notes and tags: the #work chip pressed, so the list shows only that session with its note
+    await pg.locator(".tag-chip", { hasText: "#work" }).first().click(); await pg.waitForTimeout(300);
+    await pg.screenshot({ path: path.join(raw, `options-notes-${scheme}.png`) });
   }
 
   // composed listing images: headline on the left, the real screen on the right (Kalpavruksha, world colour l4)
@@ -66,17 +71,18 @@ try {
     .brand{display:flex;gap:12px;align-items:center;font:400 28px "Rozha One",serif;color:var(--l4);margin-bottom:22px}.brand img{width:44px}</style><body><div class="temple"></div>${body}</body></html>`;
   const icon = png(path.resolve(import.meta.dirname, "../../public/icon/128.png"));
   const slides = [
-    ["1-save", "Save every tab in one click.", ["All windows, pinned tabs and tab groups.", "Open one tab or the whole session.", "Save & close frees memory."], "popup", 700],
-    ["2-proof", "See that your tabs are safe.", ["Automatic snapshots on your computer.", "The last one, right at the top."], "options", 660],
-    ["3-import", "Move in from OneTab or Session Buddy.", ["Preview first, then import.", "Groups keep their names and colours."], "popup-import", 520],
-    ["4-private", "We never see your tabs.", ["No account, no servers, no analytics.", "Download a backup file you own."], "options", 660],
+    ["1-save", "Every tab, saved in one click.", ["All windows, pinned tabs and tab groups.", "Open one tab or the whole session.", "Save & close frees memory."], "popup", 700],
+    ["2-proof", "Saved every 5 minutes, by itself.", ["Automatic snapshots on your computer.", "The newest one, right at the top."], "options", 660],
+    ["3-import", "Move in from any tab saver.", ["OneTab, Session Buddy, Toby, Arc or bookmarks.", "Preview first, then import."], "popup-import", 520],
+    ["4-notes", "Find any session by note or #tag.", ["Add a note and tags to what you saved.", "Search names, notes and tags at once."], "options-notes", 660],
+    ["5-private", "Your tabs stay on your computer.", ["No account. Nothing is sent unless you say yes.", "A backup file you own, any time."], "options", 660],
   ];
   for (const scheme of ["light", "dark"]) {
     for (const [name, h, lines, screen, height] of slides) {
       const img = png(path.join(raw, `${screen}-${scheme}.png`));
       await comp.setViewportSize({ width: 1280, height: 800 });
       await comp.setContent(frame(1280, 800, scheme, `<div class="t"><div class="brand"><img src="${icon}">Tab Lifeboat</div><h1>${h}</h1>${lines.map((l) => `<p>${l}</p>`).join("")}</div>
-        <img class="shot" src="${img}" style="${screen === "popup-import" ? "width:600px;height:auto" : `height:${height}px`};${screen === "options" ? "width:600px;object-fit:cover;object-position:center top" : ""}">`));
+        <img class="shot" src="${img}" style="${screen === "popup-import" ? "width:600px;height:auto" : `height:${height}px`};${screen.startsWith("options") ? "width:600px;object-fit:cover;object-position:center top" : ""}">`));
       await comp.evaluate(() => document.fonts.ready);
       await comp.screenshot({ path: path.join(store, `screenshot-${name}-${scheme}.png`) });
     }

@@ -11,7 +11,7 @@ on:
     - cron: "23 3 * * 1"   # Mondays 08:53 IST
 
 permissions:
-  contents: read
+  contents: write   # only to keep the pictures on branch ui-shots-<branch> (see last step)
 
 concurrency:
   group: ui-audit-${{ github.ref }}
@@ -27,7 +27,7 @@ jobs:
         with: { python-version: "3.12" }
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
-      - run: pip install playwright==1.56.0 pyyaml==6.0.3 && python -m playwright install --with-deps chromium
+      - run: pip install playwright==1.56.0 pyyaml==6.0.3 pillow==12.3.0 openpyxl==3.1.5 && python -m playwright install --with-deps chromium
       - name: Build every world's pages (a failed build shows up in the table as "not built")
         run: |
           (cd 01-botbhai/botbhai && python build.py salon) || echo "::warning::BotBhai build failed"
@@ -35,9 +35,21 @@ jobs:
           (cd 03-kits/tracker-app && python build.py --only ssc-cgl --out "$GITHUB_WORKSPACE/_build/trk") || echo "::warning::tracker build failed"
           node 04-extensions/site/build.mjs || echo "::warning::Tab Lifeboat site build failed"
           python 06-finops/site/build.py || echo "::warning::Ledger Peaks build failed"
+          node 02-jobcard/web/build.mjs || echo "::warning::JobCard build failed"
       - run: python 00-hq/design/ui_audit.py --out /tmp/ui
       - if: always()
         run: cat /tmp/ui/ui-audit.md >> "$GITHUB_STEP_SUMMARY" || true
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: ui-audit, path: /tmp/ui, retention-days: 14, if-no-files-found: ignore }
+      # Artifacts need a browser sign-in to open, so the pictures also go to one throw-away branch per branch
+      # (force-pushed, one commit, never merged). Not on the Monday run.
+      - name: Keep the pictures on branch ui-shots-<branch>
+        if: always() && github.event_name != 'schedule'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          [ -f /tmp/ui/ui-audit.md ] || exit 0
+          b="ui-shots-${GITHUB_REF_NAME//\//-}"
+          cd /tmp/ui && git init -q -b "$b" && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "ui-audit pictures for ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$b:$b"

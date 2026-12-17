@@ -6,7 +6,7 @@ every world is served from its built folder on 127.0.0.1.
   python3 00-hq/design/ui_audit.py --out /tmp/ui                 # every world (build the worlds first, see ui-audit.yml)
   python3 00-hq/design/ui_audit.py --out /tmp/ui --only site      # one world by its key
 
-Writes <out>/ui-audit.md (score table, worst first), <out>/ui-audit.json and <out>/shots/<world>/<page>-<scheme>[-full].png.
+Writes <out>/ui-audit.md (score table, worst first), <out>/ui-audit.json and <out>/shots/<world>/<page>-<light|dark|full>.jpg.
 Exit code is always 0: this is a scorecard, the gates stay in quality.yml.
 """
 import argparse, functools, http.server, json, re, sys, threading
@@ -20,6 +20,8 @@ WORLDS = [
     ("kits", "Exam kits shop + notes", "00-hq/site", ["/kits/", "/kits/ssc-cgl/", "/kits/notes/", "/kits/notes/ssc-cgl/"]),
     ("botbhai-addons", "BotBhai add-on pages", "00-hq/site", ["/botbhai/add-ons/", "/botbhai/add-ons/win-back/"]),
     ("botbhai", "BotBhai salon page + chat", "01-botbhai/botbhai/web/dist", ["/", "/legal/"]),
+    ("botbhai-owner", "BotBhai owner screens", "01-botbhai/botbhai/web/dist", ["/dashboard.html", "/inbox.html"]),
+    ("jobcard", "JobCard my-customers app", "02-jobcard/web", ["/"]),
     ("deals", "Telugu Deals calculators", "05-deals/site/dist", ["/", "/te/", "/sip/", "/te/emi/", "/kits/", "/404.html"]),
     ("tracker", "Exam tracker app", "_build/trk", ["/ssc-cgl/"]),
     ("tablifeboat", "Tab Lifeboat site", "04-extensions/site/_dist", ["/index.html", "/switch-onetab.html", "/404.html"]),
@@ -47,9 +49,13 @@ PROBE = r"""() => {
    const r = el.getBoundingClientRect(); if (!r.width || !r.height) continue;
    const cs = getComputedStyle(el); if (cs.visibility !== 'visible' || cs.display === 'none') continue;
    const txt = (el.innerText || el.value || '').trim(); if (!txt || txt.includes('\n')) continue;
-   const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.3;
-   const inner = r.height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - parseFloat(cs.borderTopWidth) - parseFloat(cs.borderBottomWidth);
-   if (inner > lh * 1.6) out.wrapped.push(txt.slice(0, 40));
+   // text line boxes only (not icons): a second line starts at least 0.8 em below the first
+   const fs = parseFloat(cs.fontSize), tops = [];
+   const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+   for (let n; (n = tw.nextNode());) { if (!n.textContent.trim()) continue; const r2 = document.createRange();
+     r2.selectNodeContents(n); for (const x of r2.getClientRects()) if (x.width > 1) tops.push(x.top); }
+   tops.sort((a, b) => a - b);
+   if (tops.length && tops[tops.length - 1] - tops[0] > fs * 0.8) out.wrapped.push(txt.slice(0, 40));
    if (r.height < 44 && !el.closest('p,li')) out.small.push(`${txt.slice(0, 30)} ${Math.round(r.width)}x${Math.round(r.height)}`);
  }
  out.zoomInputs = [...document.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]),select,textarea')]
@@ -149,9 +155,9 @@ def run(out, only):
                         r[scheme] = d
                         dest = shots / key
                         dest.mkdir(parents=True, exist_ok=True)
-                        pg.screenshot(path=str(dest / f"{slug(p)}-{scheme}.png"))
+                        pg.screenshot(path=str(dest / f"{slug(p)}-{scheme}.jpg"), type="jpeg", quality=72)
                         if scheme == "light":
-                            pg.screenshot(path=str(dest / f"{slug(p)}-full.png"), full_page=True,
+                            pg.screenshot(path=str(dest / f"{slug(p)}-full.jpg"), full_page=True, type="jpeg", quality=60,
                                           clip={"x": 0, "y": 0, "width": 390, "height": min(d["height"], 6000)})
                     except Exception as e:  # a page that won't open is itself a finding
                         r["error"] = str(e).splitlines()[0][:120]

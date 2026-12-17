@@ -266,6 +266,12 @@ class Approvals(Base):
         os.environ["KL_NOW"] = "2026-12-14T18:00:00+00:00"
         self.assertEqual(len(ap.publish()["expired"]), 1)
 
+    def test_untapped_card_expires_after_its_time(self):
+        ap.ask_cards()
+        os.environ["KL_NOW"] = "2026-12-15T18:00:00+00:00"
+        self.assertEqual(len(ap.publish()["expired"]), 2)
+        self.assertTrue(all(i["status"] == "expired" for i in self.items()))
+
     def test_redo_makes_a_new_draft(self):
         ap.ask_cards()
         iid = self.items()[0]["id"]

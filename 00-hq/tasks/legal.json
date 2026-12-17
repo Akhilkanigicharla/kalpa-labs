@@ -137,20 +137,20 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-13T00:00:00Z",
   "source_task": "R-b1-post-20261213",
-  "updated": "2026-12-17T14:57:23Z",
-  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "updated": "2026-12-17T16:50:45Z",
+  "model": "gemini-3.5-flash-lite",
   "vmodel": "openai/gpt-oss-120b",
   "scores": {
-   "accuracy": 4,
-   "usefulness": 4,
-   "complete": 4,
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
    "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- Revise Finding 1: L29 is unrelated; either cite no checklist ID (or note “UNVERIFIED”) for the WhatsApp Business API claim issue, or remove the L‑id reference.\n- Clarify that mentioning “BotBhai handles bookings on WhatsApp” does not imply a Business API claim and is permissible under COMPANY FACTS.\n- Ensure the WhatsApp statement complies with the rule “No WhatsApp Business API claim (the WhatsApp number is parked)”.\n- Add Kalpa Labs’ legal name, registered address, contact email and phone to the Instagram bio/WhatsApp profile (L1 compliance).\n- Include grievance officer name, email and phone in the bio/profile as required (L2 compliance)."
+  "output": "00-hq/knowledge/L-R-b1-post-20261213.md"
  },
  {
   "id": "R-legal-pages-terms-20261217",
@@ -167,7 +167,15 @@
   "recurring": "pages-terms",
   "playbook": "legal-pages-keeper",
   "kind": "legal",
-  "context_chars": 34000
+  "context_chars": 34000,
+  "updated": "2026-12-17T16:51:49Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "line 3: the quoted words \"MISSING: terms, refunds, and shipping pages\" are not in the file reviewed; copy them exactly or drop the finding"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- line 3: the quoted words \"MISSING: terms, refunds, and shipping pages\" are not in the file reviewed; copy them exactly or drop the finding"
  },
  {
   "id": "R-legal-claims-botbhai-20261217",

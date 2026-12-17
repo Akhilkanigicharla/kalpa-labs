@@ -2,6 +2,12 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-R-b1-post-20261213 · Legal check of R-b1-post-20261213 (b1): One social post draft for BotBhai (gyms, salons or
+_2026-12-17T16:50:45Z · `00-hq/knowledge/L-R-b1-post-20261213.md`_
+- 1. P0 · L1 · MISSING: legal name, address, email, phone in foot · Rule: Display legal name, address, email, and phone in the footer · Fix: Add Kalpa Labs' legal name, registered address, contact email, and phone.
+- 2. P0 · L2 · MISSING: grievance officer name and contact · Rule: Display grievance officer name, email, and phone · Fix: Include grievance officer details in the footer or contact section.
+- 3. P0 · L29 · "BotBhai handles bookings on WhatsApp, Website, and Telegram." · Rule: Ensure messaging complies with opt-in and consent rules; note that the WhatsApp Business API is unverified/parked as per COMPANY FACTS. · Fix: Clarify that WhatsApp messaging is subject to opt-in rules and the numbe
+
 ### L-R-b5-post-20261213 · Legal check of R-b5-post-20261213 (b5): Telugu Deals: one channel post template for today'
 _2026-12-17T14:48:25Z · `00-hq/knowledge/L-R-b5-post-20261213.md`_
 - 1. P0 · L1 · MISSING: legal name, address, email, phone in footer · Rule: E-Commerce Rules require identity details in footer · Fix: Add footer line "Kalpa Labs, [registered address], [contact email], [phone]"

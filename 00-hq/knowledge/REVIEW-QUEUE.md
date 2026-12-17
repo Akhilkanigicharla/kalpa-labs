@@ -17,6 +17,6 @@
 | 10 | [K319](K319.md) A136 Telugu review: team activity feed words | b1 | Kavi | - |  | 8 d |
 | 11 | [K320](K320.md) A136 goldfish review: abuse cases for the agent approval feed | b1 | Vigil | - |  | 8 d |
 | 12 | [R-b1-post-20261210](R-b1-post-20261210.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 8 d |
-| 13 | [K275](K275.md) A123 prep: MoneyPrinterTurbo facts for a Kalpa Shorts maker | b1 | Research | - |  | 9 d |
-| 14 | [K285](K285.md) A155: check the 25 growth-agent messages (Telugu, Hindi, Tenglish, Hin | b1 | Translator | - |  | 9 d |
-| 15 | [R-b1-post-20261208](R-b1-post-20261208.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 9 d |
+| 13 | [K285](K285.md) A155: check the 25 growth-agent messages (Telugu, Hindi, Tenglish, Hin | b1 | Translator | - |  | 9 d |
+| 14 | [R-b1-post-20261208](R-b1-post-20261208.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 9 d |
+| 15 | [R-b1-objections-20261208](R-b1-objections-20261208.md) Weekly: 5 owner objections + short honest replies for BotBhai | b1 | Kavi | - |  | 9 d |

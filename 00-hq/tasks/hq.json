@@ -2341,5 +2341,31 @@
   },
   "tries": 3,
   "vigil_notes": "FIX:\n- Remove or label all statements that are not in the repo as **UNVERIFIED** (e.g., licence audit of minor.js, HTML/JS hallucination risk, timing side‑channel, CSP need).\n- Rewrite the review in plain text without markdown tables, headings, or bullet formatting; keep it as simple sentences.\n- Delete any invented technical details that are not verified (e.g., “no licence/audit visible”, “JSON API needs no CSP”).\n- Keep the language simple, 1‑4 short sentences per point, and avoid lists longer than five items.\n- Ensure the final draft only contains verified facts or clearly marked UNVERIFIED statements."
+ },
+ {
+  "id": "R-hq-goldfish-20261218",
+  "world": "hq",
+  "priority": "P2",
+  "owner": "Goldfish",
+  "title": "Weekly goldfish review of HQ PLAN.md",
+  "details": "Read PLAN.md cold. List up to 7 gaps, contradictions or unclear steps, each with the line it refers to and a one-line fix. Never suggest payments, sign-ups or taking money (build-mode rule).",
+  "status": "review",
+  "read": [
+   "00-hq/PLAN.md",
+   "00-hq/VISION.md"
+  ],
+  "created": "2026-12-18T00:00:00Z",
+  "recurring": "goldfish",
+  "updated": "2026-12-17T18:41:10Z",
+  "kind": "review",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-hq-goldfish-20261218.md"
  }
 ]

@@ -74,8 +74,11 @@ export function parseTranscript(raw, { now = new Date() } = {}) {
 
   const phone = text.replace(/(\d)[\s-](?=\d)/g, "$1").match(/(?:\+?91)?([6-9]\d{9})\b/);
   if (phone) card.customer.phone = phone[1];
-  const name = text.match(/(?:[Cc]ustomer|[Nn]ame|[Pp]eru|పేరు|[Nn]aam)\s*(?:is|:|-)?\s*([A-Z][a-z]+(?:\s[A-Z][a-z]+)?)/) || // keyword may be capitalised by STT; the name must be
-               text.match(/\b([A-Z][a-z]+)\s+(?:garu|gaaru|గారు|ji)\b/);
+  // A Latin name is capitalised (so "customer ki gas refill" is not a name) and may carry ' or - (D'Souza, Mary-Anne);
+  // a Telugu or Devanagari name has no capitals, so any word in that script after the keyword counts (check 115: real names).
+  const NAME = String.raw`(?:[A-Z](?:[a-z]+(?:[-'’][A-Za-z][a-z]+)?|['’][A-Z][a-z]+)(?![A-Za-z])(?:\s[A-Z](?:[a-z]+(?:[-'’][A-Za-z][a-z]+)?|['’][A-Z][a-z]+)(?![A-Za-z]))?|[\p{Script=Telugu}\p{Script=Devanagari}]+(?:\s[\p{Script=Telugu}\p{Script=Devanagari}]+)?)`;
+  const name = text.match(new RegExp(String.raw`(?:[Cc]ustomer|[Nn]ame|[Pp]eru|పేరు|[Nn]aam|नाम)\s*(?:is|:|-)?\s*(${NAME})`, "u")) || // keyword may be capitalised by STT
+               text.match(new RegExp(String.raw`(?<![\p{L}\p{M}])(${NAME})\s+(?:garu|gaaru|గారు|ji|जी)(?![\p{L}\p{M}])`, "u"));
   if (name) card.customer.name = name[1];
   const area = text.match(/\b(Ameerpet|SR Nagar|Kukatpally|Madhapur|Gachibowli|Kondapur|Miyapur|Begumpet|Jubilee Hills|Banjara Hills|Secunderabad|Dilsukhnagar|LB Nagar|Uppal|Mehdipatnam|Tolichowki|Manikonda|Kompally|Bachupally)\b/i); // "Ameerpet lo", "in Ameerpet"
   if (area) card.customer.area = area[1];

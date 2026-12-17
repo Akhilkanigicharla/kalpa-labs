@@ -4,8 +4,11 @@
   var API = "/.netlify/functions/billing", KEY = "kalpa.billing.key";
   var params = new URLSearchParams(location.search), DEMO = params.get("demo") === "1";
   var $ = function (id) { return document.getElementById(id); };
-  var store = { get: function () { try { return localStorage.getItem(KEY) || ""; } catch (e) { return ""; } },
-                set: function (v) { try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch (e) {} } };
+  // The master admin key lives in sessionStorage: gone when the tab closes, never left on a phone (audit 17 Dec 2026, row 99).
+  // An old copy in localStorage (before that fix) is moved once and wiped.
+  try { var old = localStorage.getItem(KEY); if (old) { sessionStorage.setItem(KEY, old); localStorage.removeItem(KEY); } } catch (e) {}
+  var store = { get: function () { try { return sessionStorage.getItem(KEY) || ""; } catch (e) { return ""; } },
+                set: function (v) { try { v ? sessionStorage.setItem(KEY, v) : sessionStorage.removeItem(KEY); } catch (e) {} } };
   var frag = /(?:^|[#&])key=([^&]{32,200})/.exec(location.hash);
   if (frag) { store.set(decodeURIComponent(frag[1])); history.replaceState(null, "", location.pathname + location.search); }
   var S = { key: store.get(), filter: "open", data: null, armed: null, paying: null, busy: false };
@@ -41,11 +44,27 @@
     if (S.busy) return Promise.resolve(); S.busy = true;
     return call("POST", body).then(function (r) {
       S.busy = false;
-      if (r.status !== 200) { toast((r.data && r.data.error) || "That didn't work."); return; }
-      S.armed = null; S.paying = null; if (done) toast(done);
+      var d = r.data || {};
+      if (r.status !== 200) { if (d.copy) handOver(d.copy); toast((d.error || "That didn't work.") + (d.copy ? " The message is below to send yourself." : "")); return; }
+      S.armed = null; S.paying = null;
+      // No WhatsApp for this salon yet (or it failed): the server hands back the message for Akhil to send himself (audit 17 Dec 2026).
+      if (d.copy) { handOver(d.copy); toast(d.already ? "Already marked paid." : "Not sent: this salon has no WhatsApp set up. Copy the message below and send it yourself."); }
+      else if (d.already) toast("Already marked paid. Nothing changed.");
+      else if (done) toast(typeof done === "function" ? done(d) : done);
       return load().then(function () { return r.data; });
     }, function () { S.busy = false; toast("You're offline. Nothing changed."); });
   }
+
+  function handOver(text) {
+    $("copy-text").value = text; $("copybox").hidden = false;
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { $("copy-note").textContent = "Copied. Paste it in your chat with the salon."; }, function () {});
+  }
+  $("copy-btn").addEventListener("click", function () {
+    var t = $("copy-text"); t.select();
+    (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(function () { $("copy-note").textContent = "Copied. Paste it in your chat with the salon."; },
+      function () { $("copy-note").textContent = "Selected. Press and hold, then Copy."; });
+  });
+  $("copy-close").addEventListener("click", function () { $("copybox").hidden = true; $("copy-note").textContent = ""; });
 
   // ---------- render
   function render() {
@@ -93,7 +112,7 @@
       if (S.paying === i.number) {
         var ref = el("input", { id: "ref", inputmode: "numeric", maxlength: "35", placeholder: "12-digit UPI ref (optional)", autocomplete: "off" });
         li.appendChild(el("div", { class: "paybox" }, [el("div", { class: "field" }, [el("label", { for: "ref", text: "UPI reference (from your UPI app)" }), ref]),
-          el("button", { class: "btn ok", text: "Save as paid", onclick: function () { act({ action: "paid", number: i.number, ref: ref.value.replace(/\s+/g, "") }, "Marked paid."); } })]));
+          el("button", { class: "btn ok", text: "Save as paid", onclick: function () { act({ action: "paid", number: i.number, ref: ref.value.replace(/\s+/g, "") }, function (d) { return d.notified ? "Marked paid. 'Payment received' sent to the salon on WhatsApp." : "Marked paid."; }); } })]));
       }
       ul.appendChild(li);
     });

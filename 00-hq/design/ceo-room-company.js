@@ -11,6 +11,9 @@
    {metric:'jobs_week',value:company.reduce((s,r)=>s+(Number(r.jobs_week)||0),0)},
    {metric:'your_steps',value:company.reduce((s,r)=>s+(Number(r.your_steps)||0),0)}]});
  const h=(tag,cls,t)=>{const e=document.createElement(tag); if(cls) e.className=cls; if(t!=null) e.textContent=t; return e;};
+ // UX 20 (17 Dec audit): a failed box says so and offers Retry, never a dead end
+ const failBox=(...ids)=>{const x=h('div','kx-fail',"Couldn't load this."); const b=h('button','kx-btn','Retry'); b.type='button';
+  b.addEventListener('click',()=>{b.disabled=true; b.textContent='Loading…'; ids.forEach(id=>{try{dash.refresh(id);}catch(_){}});}); x.append(b); return x;};
  const mark=(e,src,field,where)=>{e.setAttribute('data-source',src); e.setAttribute('data-field',field); if(where) e.setAttribute('data-where',where); return e;};
  const inr=n=>'₹'+Number(n||0).toLocaleString('en-IN');
  const ago=iso=>{if(!iso) return 'no job yet'; const m=Math.round((Date.now()-new Date(iso).getTime())/60000);
@@ -29,7 +32,7 @@
  function draw(){
   const box=document.getElementById('co-list'), sum=document.getElementById('co-sum'); if(!box) return;
   const d=dash.data('company'), t=dash.data('company_totals');
-  if(d.status!=='ok'){ if(d.status==='error'){box.replaceChildren(h('div','kx-fail','Failed to load'));} else if(d.status==='loading'&&!box.children.length){box.replaceChildren(h('p','kx-note','Loading the worlds…'));} return; }
+  if(d.status!=='ok'){ if(d.status==='error'){box.replaceChildren(failBox('company'));} else if(d.status==='loading'&&!box.children.length){box.replaceChildren(h('p','kx-note','Loading the worlds…'));} return; }
   const tv=m=>t.status==='ok'?(t.data.find(r=>r.metric===m)||{}).value:null;
   sum.replaceChildren(...[['revenue','Money received',v=>inr(v)],['live_worlds','Worlds with something live',v=>v+' of '+d.data.length],['jobs_week','Agent jobs, last 7 days',v=>String(v)],['your_steps','Steps waiting on you',v=>String(v)]].map(([m,k,f])=>{
    const x=h('div','kx-fact'); x.append(h('div','k',k)); const v=tv(m); x.append(mark(h('div','kx-count',v==null?'—':f(v)),'company_totals','value','metric='+m)); return x;}));

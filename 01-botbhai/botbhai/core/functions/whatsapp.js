@@ -33,7 +33,7 @@ const IGNORE = new Set(["reaction", "system", "unsupported", "ephemeral", "reque
 
 function validSignature(event) {
   const secret = process.env.WA_APP_SECRET;
-  if (!secret) return process.env.ALLOW_UNSIGNED === "1"; // only for the first local test; never in production
+  if (!secret) return L.unsignedAllowed(); // only for the first local test; ignored on any deployed function
   const sig = event.headers["x-hub-signature-256"] || "";
   const raw = event.isBase64Encoded ? Buffer.from(event.body, "base64") : Buffer.from(event.body || "");
   const expected = "sha256=" + crypto.createHmac("sha256", secret).update(raw).digest("hex");

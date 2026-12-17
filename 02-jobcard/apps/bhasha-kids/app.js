@@ -36,7 +36,10 @@ async function boot() {
       lessons[l] = lessonsFor(data[l]);
     }));
   } catch (e) {
-    app.innerHTML = `<p class="note">Lessons could not load (${esc(e.message)}). Open this app from a local web server, see README.</p>`;
+    // Plain words and a way out for the family, never developer text (audit 17 Dec 2026, UX 20).
+    console.error('lessons failed to load', e);
+    app.innerHTML = `<div class="stack"><p class="note" role="alert">Lessons could not load. Check your internet and tap Retry.</p>
+      <button class="btn wide" data-act="retry">Retry</button></div>`;
     return;
   }
   render();
@@ -213,7 +216,7 @@ function doneCard() {
   const n = view.earned;
   const line = n === 3 ? 'Super star!' : n === 2 ? 'Great work!' : n === 1 ? 'Good try!' : 'Keep practising!';
   return `<div class="card done-card">
-      <h1>${line}</h1>
+      <h2>${line}</h2>
       <p class="small">${view.right} of ${view.total} right</p>
       <div class="pop">${stars(n, 'stars bigstars')}</div>
     </div>
@@ -363,7 +366,10 @@ function settingsPanel(l) {
     <p class="small"><b>Listen:</b> ${v}</p>
     <p class="small"><b>Say it:</b> ${sayTxt}</p>${chk}${dl}${cloud}
     <p class="small"><b>Your data:</b> no accounts, no ads, no chat. Progress is kept only in this browser${store.persistent ? '' : ' (not saved: this browser blocks storage, so progress ends when the tab closes)'}. Nothing is sent to Kalpa Labs.</p>
-    <div class="row"><button class="btn ghost" data-act="export">Save a copy</button><button class="btn ghost danger" data-act="reset">Reset progress</button></div>
+    ${view.confirmReset
+    ? `<div class="confirm" role="alert"><p class="small"><b>Delete all Telugu and Hindi progress on this device?</b> Stars, streak and known words go. Tap "Save a copy" first if you may want them back.</p>
+      <div class="row"><button class="btn ghost" data-act="reset-no">Keep progress</button><button class="btn ghost danger" data-act="reset-yes">Yes, delete progress</button></div></div>`
+    : `<div class="row"><button class="btn ghost" data-act="export">Save a copy</button><button class="btn ghost danger" data-act="reset">Reset progress</button></div>`}
   </section>`;
 }
 
@@ -382,6 +388,7 @@ document.addEventListener('click', async e => {
   const b = e.target.closest('[data-act]');
   if (!b || b.dataset.act === 'cloud') return;
   const a = b.dataset.act;
+  if (a === 'retry') { app.innerHTML = '<p class="loading">Loading lessons...</p>'; return boot(); }
   if (a === 'home') return go({ name: 'home' });
   if (a === 'gate') return go({ name: 'gate', ch: makeChallenge(), wrong: false, focus: '#ans' });
   if (a === 'lang') { state.settings.lang = b.dataset.lang; save(); return render(); }
@@ -420,10 +427,13 @@ document.addEventListener('click', async e => {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     return;
   }
-  if (a === 'reset') {
-    if (!confirm('Delete all progress on this device? This cannot be undone.')) return;
+  // Reset asks in the page, naming what goes (no browser confirm dialog, audit 17 Dec 2026, UX 19).
+  if (a === 'reset') { view.confirmReset = true; view.focus = '[data-act="reset-no"]'; return render(); }
+  if (a === 'reset-no') { view.confirmReset = false; view.focus = '[data-act="reset"]'; return render(); }
+  if (a === 'reset-yes') {
     const keepLang = state.settings.lang;
     state = newState(); state.settings.lang = keepLang; store.clear(); save();
+    view.confirmReset = false; say('Progress deleted.');
     return render();
   }
 });

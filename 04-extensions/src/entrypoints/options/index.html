@@ -85,9 +85,10 @@
         <button id="restore-go" type="button" hidden>Add these sessions</button>
         <h3 class="sub">Export as text</h3>
         <p>Markdown for notes apps (Obsidian, Notion), a plain list of links (OneTab format), or CSV for Excel and Google Sheets.</p>
+        <p class="hint">Bookmarks file: Chrome, Edge, Brave, Firefox and Safari can all import it.</p>
         <label class="field" for="exp-which">Which sessions</label>
         <select id="exp-which"><option value="">All sessions</option></select>
-        <div class="row exp"><button id="exp-md" type="button">Markdown</button><button id="exp-txt" type="button">Link list</button><button id="exp-csv" type="button">CSV</button></div>
+        <div class="row exp"><button id="exp-md" type="button">Markdown</button><button id="exp-txt" type="button">Link list</button><button id="exp-csv" type="button">CSV</button><button id="exp-html" type="button">Bookmarks file</button></div>
         <p id="exp-msg" class="hint" role="status" aria-live="polite"></p>
       </section>
 
@@ -171,15 +172,8 @@
               <button id="drive-off" type="button" class="ghost" hidden>Disconnect</button>
             </div>
             <p id="drive-msg" class="hint" role="status" aria-live="polite"></p>
-            <details id="drive-box" hidden>
-              <summary>Restore from Google Drive</summary>
-              <p class="hint">Every backup from the last 2 days, then one a day for 30 days. Restoring adds sessions; it never doubles or deletes any.</p>
-              <ul id="drive-files" class="sessions" aria-live="polite"></ul>
-            </details>
             <p id="verify-state" class="hint" role="status" aria-live="polite" hidden></p>
             <div class="row"><button id="drive-check" type="button" class="ghost" hidden>Check my backup</button></div>
-            <p class="hint"><label for="open-pass" id="open-pass-label" hidden>Passphrase for locked backups</label>
-              <input id="open-pass" type="password" autocomplete="current-password" maxlength="500" hidden /></p>
             <label class="check" id="sync-row" hidden><input id="sync-on" type="checkbox" /> Sync saved sessions between my computers</label>
             <p id="sync-state" class="hint" role="status" aria-live="polite" hidden></p>
             <div class="row"><button id="sync-now" type="button" class="ghost" hidden>Sync now</button></div>
@@ -207,6 +201,14 @@
           <input id="where" type="url" placeholder="Paste a page address" aria-label="Where did this tab go" />
           <p id="where-msg" class="hint" role="status" aria-live="polite"></p>
         </div>
+        <!-- v2.4: outside the Pro tools, so restoring from Drive still works after Pro ends (backups are never held back) -->
+        <details id="drive-box" hidden>
+          <summary>Restore from Google Drive</summary>
+          <p class="hint">Every backup from the last 2 days, then one a day for 30 days. Restoring adds sessions; it never doubles or deletes any.</p>
+          <ul id="drive-files" class="sessions" aria-live="polite"></ul>
+          <p class="hint"><label for="open-pass" id="open-pass-label" hidden>Passphrase for locked backups</label>
+            <input id="open-pass" type="password" autocomplete="current-password" maxlength="500" hidden /></p>
+        </details>
         <h3 class="sub">Launch prices</h3>
         <ul class="prices-grid">
           <li class="price"><b>Weekly</b><span class="amt" data-bill="week"></span><span class="hint">Try Pro for a week. Stop any time.</span><button type="button" class="buy" data-bill="week">Choose weekly</button></li>
@@ -214,6 +216,19 @@
           <li class="price best"><b>Lifetime <em class="best-tag">Best value</em></b><span class="amt" data-bill="lifetime"></span><span class="hint">Pay once. Yours for good.</span><button type="button" class="buy solid" data-bill="lifetime">Choose lifetime</button></li>
         </ul>
         <p id="buy-msg" class="hint" role="status" aria-live="polite"></p>
+        <p class="hint reassure">Secure checkout by our payment partner; Kalpa Labs never sees your card. The price shown includes taxes. Weekly and monthly renew until you cancel, and you can cancel any time from your receipt email. Ask within 14 days for a full refund.</p>
+        <details id="key-box" class="key-box">
+          <summary>Already bought Pro? Enter your licence key</summary>
+          <form id="key-form" class="stack" novalidate>
+            <label for="key-in">Licence key</label>
+            <input id="key-in" type="text" autocomplete="off" spellcheck="false" maxlength="1024" placeholder="TLB1.…" />
+            <p class="hint">Your key is in the receipt email from our payment partner. It starts with TLB1.</p>
+            <button id="key-go" type="submit" class="primary">Turn on Pro</button>
+          </form>
+          <p id="key-msg" class="hint" role="status" aria-live="polite"></p>
+        </details>
+        <!-- outside the box: a buyer can always see how to take their key off a computer they no longer use -->
+        <div class="row"><button id="key-off" type="button" class="ghost" hidden>Remove the key from this computer</button></div>
         <p class="hint">Saving, restoring, imports, the last 3 snapshots and the backup file stay free forever, with no tab limit. If Pro ends, nothing you saved is deleted: snapshots made during Pro are kept for their full 90 days.</p>
       </section>
 

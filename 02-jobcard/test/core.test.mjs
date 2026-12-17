@@ -118,6 +118,17 @@ test("customer name after a capitalised keyword (found while building the A13 sc
   assert.equal(parseTranscript("customer ki gas refill 2500").customer.name, undefined);
 });
 
+test("real names reach the bill: apostrophes, hyphens, Telugu and Hindi script (audit 17 Dec 2026, check 115)", () => {
+  assert.equal(parseTranscript("customer D'Souza 9000033333, gas refill 2500").customer.name, "D'Souza");
+  assert.equal(parseTranscript("Customer O’Brien, capacitor 450").customer.name, "O’Brien");
+  assert.equal(parseTranscript("Name: Mary-Anne Rao, fridge service 600").customer.name, "Mary-Anne Rao");
+  assert.equal(parseTranscript("customer సీత, gas refill 2500").customer.name, "సీత");
+  assert.equal(parseTranscript("పేరు సీత దేవి, gas refill 2500").customer.name, "సీత దేవి");
+  assert.equal(parseTranscript("नाम सीता, gas refill 2500").customer.name, "सीता");
+  assert.equal(parseTranscript("Customer name Sita Devi Ameerpet lo split AC").customer.name, "Sita Devi", "at most two Latin words");
+  assert.equal(parseTranscript("Name: Kiran Kumar, LG split AC").customer.name, "Kiran Kumar");
+});
+
 test("a part never takes the next part's price or the spoken total (found while building A35/A36)", () => {
   const a = parseTranscript("capacitor, gas refill 2500");
   assert.deepEqual(a.parts.map((p) => [p.desc, p.rate]), [["Gas refill", 2500], ["Capacitor", null]]);

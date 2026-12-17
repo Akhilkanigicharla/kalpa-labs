@@ -79,6 +79,15 @@ for slug, html in pages.items():
     m = re.search(r"<style>(.*?)</style>", html, re.S)
     check(m and ap.style_hash(m.group(1)) in html, f"{slug or 'hub'}: CSP style hash does not match the <style> block")
 
+# 6b. fonts (audit 17 Dec 2026, F4/F5): body text has a real 400-weight face (it used to render semibold from the 600
+#     file), every font file a page names exists in the HQ site, and no page uses the mono family it never loads.
+for slug, html in pages.items():
+    style = re.search(r"<style>(.*?)</style>", html, re.S).group(1)
+    check(re.search(r'font-family:"Anek Latin";src:url\(/fonts/[^)]*-400-normal\.woff2?\)[^}]*font-weight:400;', style), f"{slug or 'hub'}: no 400-weight Anek Latin face")
+    for f in re.findall(r"url\((/fonts/[^)]+)\)", style):
+        check((ROOT / "00-hq/site" / f.lstrip("/")).exists(), f"{slug or 'hub'}: font file {f} missing from 00-hq/site")
+    check("var(--f-mono)" not in style or '@font-face{font-family:"JetBrains Mono"' in style, f"{slug or 'hub'}: uses --f-mono without loading it")
+
 # 7. edge cases of the money formatter (Indian grouping)
 for n, want in ((999, "₹999"), (14990, "₹14,990"), (149900, "₹1,49,900"), (10000000, "₹1,00,00,000")):
     check(ap.rupees(n) == want, f"rupees({n}) = {ap.rupees(n)}, want {want}")

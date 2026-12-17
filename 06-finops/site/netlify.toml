@@ -1,0 +1,10 @@
+# Ledger Peaks site (06-finops). Deploy from this folder after `python3 build.py`; nothing is deployed until Akhil's "go".
+# Headers live in _dist/_headers (written by build.py). The X-ray form's API is functions/xray-intake.mjs, switched off
+# until SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY and XRAY_INTAKE_ON=yes are set in Netlify.
+[build]
+  publish = "_dist"
+  command = "python3 build.py"
+
+[functions]
+  directory = "functions"
+  node_bundler = "esbuild"

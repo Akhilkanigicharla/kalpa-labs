@@ -455,5 +455,32 @@
   },
   "tries": 1,
   "output": "00-hq/knowledge/R-b6-outreach-20261217.md"
+ },
+ {
+  "id": "R-b6-insight-20261218",
+  "world": "b6",
+  "priority": "P2",
+  "owner": "Ledger",
+  "title": "AI FinOps + guardrails: one LinkedIn-style insight post from our consulting plan",
+  "details": "One 120-word post for small Indian businesses on cutting AI cost or adding guardrails, using only points in the plan. Consultant tone (Akhil is the consultant). No client names, no invented numbers.",
+  "status": "review",
+  "read": [
+   "06-finops/README.md",
+   "06-finops/research/a150-consulting-plan.md"
+  ],
+  "created": "2026-12-18T00:00:00Z",
+  "recurring": "insight",
+  "playbook": "research-synthesist",
+  "updated": "2026-12-17T18:41:43Z",
+  "kind": "copy",
+  "model": "gemini-3.8-flash",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b6-insight-20261218.md"
  }
 ]

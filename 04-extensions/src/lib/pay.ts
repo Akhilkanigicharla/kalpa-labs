@@ -1,0 +1,54 @@
+// Tab Lifeboat payments, the parts that live in the extension (Akhil, 17 Dec 2026: "check every use case thrice … after
+// payment it should throw notification payment completed … consider psychology and comfort").
+// Kalpa payment standard: 00-hq/standards/payments.md. The provider (checkout, receipts, cancel, refunds) and the
+// server that signs keys are not in the extension; the extension only checks a signed key, shows where Pro stands,
+// and says thank you the moment a key arrives. Honest by rule: no false urgency, no nagging, no confirm-shaming
+// (India's Guidelines for Prevention and Regulation of Dark Patterns, 2023).
+import { graceFor, type Licence, type LicenceKind } from "./licence";
+
+/** Where a licence stands. "soon" = a timed plan within its last days (shown once, as information, not pressure). */
+export type Phase = "none" | "lifetime" | "active" | "soon" | "grace" | "ended";
+export interface ProState { phase: Phase; kind: LicenceKind | null; endsAt: number | null; graceUntil: number | null }
+
+/** Days before the end of a timed plan when the extension mentions it: 2 for a week, 3 for longer plans. */
+export const soonFor = (kind: LicenceKind) => (kind === "week" ? 2 : 3) * 864e5;
+
+/** The licence's phase at `now`. `expired` = the signature was good but exp + grace has passed (lib/licence.ts). */
+export function proState(lic: Licence | null, now = Date.now()): ProState {
+  if (!lic) return { phase: "none", kind: null, endsAt: null, graceUntil: null };
+  if (lic.exp === null) return { phase: "lifetime", kind: lic.kind, endsAt: null, graceUntil: null };
+  const graceUntil = lic.exp + graceFor(lic.kind);
+  const phase: Phase = now > graceUntil ? "ended" : now > lic.exp ? "grace" : lic.exp - now <= soonFor(lic.kind) ? "soon" : "active";
+  return { phase, kind: lic.kind, endsAt: lic.exp, graceUntil };
+}
+
+/** What Pro unlocks, in the order the Pro card lists it (the same English strings, so they are already translated).
+ *  When Pro ends: nothing saved is deleted; these stop, and the free limits come back. */
+export const UNLOCKS = [
+  "90 days of snapshot history: go back to any day",
+  "Backup to your own Google Drive every hour, and restore on any computer",
+  "Every Drive backup is opened again and checked, so you know it will restore",
+  "Lock your Drive backups with your own passphrase: even Google can't read them",
+  "Your saved sessions on every computer you use, synced through your own Google Drive",
+  "Up to 12 spaces (Free has 3)",
+  "Auto-archive tabs you haven't used for a day, saved first so nothing is lost",
+  "A backup file every day, saved by itself to Downloads/Tab Lifeboat",
+  "Close duplicate tabs and tabs you haven't opened for a week, with an undo",
+] as const;
+
+/** The only site allowed to hand a key straight to the extension after checkout (manifest externally_connectable).
+ *  Even from there, only a key the extension can verify is stored; anything else is refused. */
+export const PAY_ORIGINS = ["https://kalpalabs.dpdns.org"];
+
+/** An external message (from the thank-you page after checkout) is accepted only from PAY_ORIGINS, only as
+ *  {type: "licence-set", key: "TLB1…"} and only under 1 KB. Returns the key, or null. */
+export function externalKey(origin: string | undefined, m: unknown): string | null {
+  if (!origin || !PAY_ORIGINS.includes(origin)) return null;
+  if (!m || typeof m !== "object" || Array.isArray(m)) return null;
+  const o = m as Record<string, unknown>;
+  if (o.type !== "licence-set" || typeof o.key !== "string" || o.key.length > 1024 || !o.key.startsWith("TLB1.")) return null;
+  return o.key.replace(/\s+/g, "");
+}
+
+/** The plan's name in a sentence ("weekly", "monthly", "yearly", "for life"). */
+export const planWord = (k: LicenceKind | null) => (k === "week" ? "weekly" : k === "month" ? "monthly" : k === "year" ? "yearly" : "for life");

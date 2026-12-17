@@ -64,12 +64,11 @@ def checks():
                 bad.append(f"{page}: setup price for {tier['id']} not shown")
     if f"{prices['terms']['live_in_days']} days" not in text(pages["refund"]):
         bad.append("refund: go-live days differ from prices.json")
-    schema = (ROOT / "supabase/schema.sql").read_text()
-    for days, what in ((180, "messages"), (30, "bot_errors")):
-        if not re.search(rf"{what}.*interval '{days} days'", schema):
-            bad.append(f"schema.sql no longer keeps {what} {days} days: update data-retention")
-    if "interval '13 months'" not in schema:
-        bad.append("schema.sql wa_charges retention changed: update data-retention")
+    # the daily clean-up job (core/functions/housekeeping.js, audit 17 Dec 2026) is where retention lives now
+    keep = (ROOT / "core/functions/housekeeping.js").read_text()
+    for days, what in ((180, "messages"), (30, "bot_errors"), (396, "wa_charges")):
+        if not re.search(rf'table: "{what}", col: "\w+", days: {days}\b', keep):
+            bad.append(f"housekeeping.js no longer keeps {what} {days} days: update data-retention")
     agreement = subprocess.run(["node", "-e", "process.stdout.write(require('./tools/sales_kit.js').agreement())"],
                                cwd=ROOT, capture_output=True, text=True).stdout
     for fact in ("chat messages for 180 days", "within 24 hours", "within 7 days", "within 30 days", "access logs kept for 1 year"):
@@ -84,6 +83,14 @@ def checks():
             bad.append(f"{f}: no link to /legal/")
     if 'web" / "legal"' not in (ROOT / "build.py").read_text():
         bad.append("build.py does not copy web/legal")
+    # Telugu summary box: Latin words in it (BotBhai, WhatsApp) keep Kalpa's Anek Latin, not a system font (audit 17 Dec 2026, F6)
+    for p, html in pages.items():
+        m = re.search(r"\.te\{font-family:([^;}]*)", html)
+        if not m or '"Anek Latin"' not in m.group(1):
+            bad.append(f"{p}: .te font stack lacks Anek Latin")
+    # Data retention promises a daily clean-up: the job must be scheduled (audit 17 Dec 2026, row 74a)
+    if '[functions."housekeeping"]' not in (ROOT / "netlify.toml").read_text():
+        bad.append("data-retention promises a daily clean-up but housekeeping is not scheduled in netlify.toml")
     return bad
 
 

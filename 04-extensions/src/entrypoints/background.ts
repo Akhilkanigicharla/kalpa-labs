@@ -1,3 +1,4 @@
+import { withNote } from "../lib/notes";
 import { backupFileName, parseBackup, toBackup } from "../lib/backup";
 import { captureAll, lazyAtFor, restore } from "../lib/capture";
 import { baseline, diffTabs, SINCE, type Since } from "../lib/diff";
@@ -13,9 +14,10 @@ import { answerRating, daysLeft, RATE_DEFAULT, type RateState, STORE_REVIEW_URL,
 import { supported, translate } from "../lib/i18n";
 import { detectAndParse, newImports, sessionsOf } from "../lib/importers";
 import { changedSince, isEmpty, mergeSessions, moveTab, removeTab, tabAt, version } from "../lib/edit";
-import { exportName, toCsv, toMarkdown, toUrlList } from "../lib/export";
+import { toBookmarksHtml, exportName, toCsv, toMarkdown, toUrlList } from "../lib/export";
 import { checkMsg, errorText, fromUs, type Msg } from "../lib/messages";
-import { LICENCE_TEXT, publicJwk, verifyLicence } from "../lib/licence";
+import { LICENCE_TEXT, publicJwk, verifyLicence, parseLicence } from "../lib/licence";
+import { externalKey, proState } from "../lib/pay";
 import { backoffMs, batchBody, bucket, clean, cleanFeedback, enqueue, FLUSH_AT, POSTHOG, post, type Queued } from "../lib/telemetry";
 import { CAPS, clip, countTabs, fingerprint, iconUrls, newId, restorable, safeUrl, sameKey, type SavedTab, type Session } from "../lib/model";
 import { applyEdit, deleteForever, getSession, undoEdit, LIMITS, listSessions, listTrash, pruneAuto, purgeTrash, putSession, restoreAll, trashSession, undeleteSession } from "../lib/store";
@@ -42,26 +44,51 @@ async function planInfo(now = Date.now()): Promise<{ kind: "free" | "trial" | "p
   return { kind: (await licenceOk(licence, now)) ? "pro" : trialActive(ends, now) ? "trial" : "free", trialEnds: ends };
 }
 async function plan(): Promise<"free" | "pro"> { return (await planInfo()).kind === "free" ? "free" : "pro"; }
+/** v2.4 payments: where the stored licence stands (lib/pay.ts). An expired key still says when it ended. */
+async function licenceStatus(now = Date.now()) {
+  const { licence } = await browser.storage.local.get("licence");
+  if (typeof licence !== "string" || !licence) return proState(null, now);
+  const r = await verifyLicence(licence, LICENCE_PUB, now);
+  if (r.ok) return proState(r.licence, now);
+  return r.reason === "expired" ? proState(parseLicence(licence)?.payload ?? null, now) : proState(null, now);
+}
+/** Snapshots made while Pro was on (trial or paid) keep the Pro history after it ends: the later of the trial's end and
+ *  a paid plan's end (with its grace days). Promised on the Pro card: "nothing you saved is deleted". */
+async function proUntil(now = Date.now()): Promise<number> {
+  const st = await licenceStatus(now); const ends = (await planInfo(now)).trialEnds ?? 0;
+  return Math.max(ends, st.phase === "lifetime" ? now : (st.graceUntil ?? 0));
+}
+/** The moment a key is accepted: a tick on the icon and the "Payment complete" page, straight away. */
+async function celebrate() {
+  await browser.action.setBadgeText({ text: "✓" }).catch(() => {}); await browser.action.setBadgeBackgroundColor({ color: "#1D3A25" }).catch(() => {});
+  setTimeout(() => { void setBadge(null).catch(() => {}); }, 6000);
+  await browser.tabs.create({ url: browser.runtime.getURL("/thanks.html" as "/options.html"), active: true }).catch(() => {});
+  void track("pro_activated", {});
+}
 
 /** Storage can hold anything (an old version, a bad write): read numbers through this, never trust the type. */
 const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : null);
 
 async function snapshot() {
   const s = await captureAll(browser, "auto");
-  const empty = countTabs(s).tabs === 0;
+  // v2.3: a window of only new-tab, settings or our own pages is nothing to keep (a backup file could not restore it either)
+  const empty = !s.windows.some((w) => w.tabs.some((t) => safeUrl(t.url)));
   // v0.5.1: nothing changed since the last snapshot (same tabs, pins, groups) → don't store a copy; it's still protected
   const fp = fingerprint(s); const { lastSnapFp } = await browser.storage.local.get("lastSnapFp");
   const prev = lastSnapFp && typeof lastSnapFp === "object" ? (lastSnapFp as { id?: unknown; fp?: unknown }) : null;
   // …and that stored snapshot must still be an untouched automatic one (editing or starring it makes it the person's own)
   const last = !empty && prev?.fp === fp && typeof prev.id === "string" ? await getSession(prev.id) : undefined;
   if (last && last.kind === "auto" && fingerprint(last) === fp) {
+    // v2.3: thinning is by age, so it runs even when nothing changed (a still window for hours must not keep every 5-minute copy)
+    await pruneAuto(await plan(), Date.now(), [...(await keepIds()), last.id], await proUntil());
     await browser.storage.local.set({ lastSnapshot: Date.now(), lastAutoRun: Date.now() }); await setBadge(null); return null;
   }
   if (!empty) {
     await putSession(s); await browser.storage.local.set({ lastSnapFp: { id: s.id, fp } });
-    await pruneAuto(await plan(), Date.now(), await keepIds(), (await planInfo()).trialEnds ?? 0);
+    await pruneAuto(await plan(), Date.now(), await keepIds(), await proUntil());
     await browser.storage.local.set({ lastSnapshot: s.createdAt }); // shown in the popup: proof backups happen
   }
+  else await pruneAuto(await plan(), Date.now(), await keepIds(), await proUntil());   // thinning is by age: it runs with nothing to save too
   await browser.storage.local.set({ lastAutoRun: Date.now() });   // ran fine (even with nothing to save): clears the stale warning
   await setBadge(null);
   return empty ? null : s;
@@ -176,10 +203,12 @@ async function closeSaved(stored: Stored[], focusWin?: number): Promise<number> 
 }
 let lastQuickSave = 0;
 /** Menu and shortcut saves: ignored if repeated within 2 s; result shown on the icon (text, not colour alone). */
-async function quickSave(scope: Scope, windowId?: number, where: "menu" | "shortcut" = "menu") {
+async function quickSave(scope: Scope, windowId?: number, where: "menu" | "shortcut" = "menu", close = false) {
   const now = Date.now(); if (now - lastQuickSave < 2000) return; lastQuickSave = now;
   try {
-    const { counts } = await saveScoped(scope, undefined, windowId);
+    const { counts, stored, only } = await saveScoped(scope, undefined, windowId);
+    // v2.4 shortcut "Save and close this window": saved first (above), so the list's Reopen brings every tab back
+    if (close) await closeSaved(stored, only?.windowId);
     void track("saved", { scope, where, ...counts });
     await browser.action.setBadgeText({ text: "✓" }); await browser.action.setBadgeBackgroundColor({ color: "#1D3A25" });
     await browser.action.setTitle({ title: `Saved ${counts.tabs} tab${counts.tabs === 1 ? "" : "s"}` });
@@ -295,7 +324,8 @@ const MENU: [Scope, string][] = [["all", "Save all tabs"], ["window", "Save this
 let restoring = false;   // one restore at a time (a double click must not open everything twice)
 const GONE = { ok: false, error: "That session changed or is gone. The page has been refreshed." };
 const CHANGED = { ok: false, error: "This session changed in another window. The page has been reloaded with the newest copy." };
-const row = (s: Session) => ({ id: s.id, name: s.name, kind: s.kind, createdAt: s.createdAt, starred: !!s.starred, icons: iconUrls(s), ...countTabs(s) });
+const row = (s: Session) => ({ id: s.id, name: s.name, kind: s.kind, createdAt: s.createdAt, starred: !!s.starred, icons: iconUrls(s), ...countTabs(s),
+  ...(s.note ? { note: s.note } : {}), ...(s.tags?.length ? { tags: s.tags } : {}) });
 
 async function openUrlsUnlessDupes(): Promise<string[]> {
   const { openDupes } = await browser.storage.local.get("openDupes");
@@ -524,7 +554,7 @@ function usageOf(msg: Msg, r: Record<string, unknown>): [string, Record<string, 
     case "import": { const f = String(r.format ?? "").toLowerCase().replace(/[^a-z]/g, "");
       return ["imported", { format: ["onetab", "sessionbuddy", "toby", "pocket", "edge", "bookmarks", "tablifeboat", "csv", "markdown", "url"].find((k) => f.includes(k))?.replace(/^url$/, "urls") ?? "unknown", tabs: r.tabs, sessions: r.sessions }]; }
     case "export": return ["exported", { kind: "json" }];
-    case "export-text": return ["exported", { kind: msg.name === "csv" ? "csv" : msg.name === "md" ? "md" : "txt" }];
+    case "export-text": return ["exported", { kind: msg.name === "csv" ? "csv" : msg.name === "md" ? "md" : msg.name === "html" ? "html" : "txt" }];
     case "restore-backup": return ["backup_restored", { sessions: r.sessions }];
     case "edit-remove-tab": case "edit-move-tab": case "edit-merge": return ["edited", {}];
     case "cleanup": return ["pro_feature", { feature: "cleanup" }];
@@ -571,7 +601,7 @@ export default defineBackground(() => {
     const c = SNOOZE_CHOICES.find((x) => info.menuItemId === `snooze-${x.id}`);
     if (c && tab?.id !== undefined) void snoozeTab(tab.id, c.id).catch(() => { /* private tab or 500 already snoozed: nothing closes */ });
   });
-  browser.commands.onCommand.addListener((cmd, tab) => { if (cmd === "save-all" || cmd === "save-window") void quickSave(cmd === "save-all" ? "all" : "window", tab?.windowId, "shortcut"); });   // checks at most once a minute while the browser is in use
+  browser.commands.onCommand.addListener((cmd, tab) => { if (cmd === "save-all" || cmd === "save-window" || cmd === "save-close-window") void quickSave(cmd === "save-all" ? "all" : "window", tab?.windowId, "shortcut", cmd === "save-close-window"); });   // checks at most once a minute while the browser is in use
   void ensureAlarms().catch(() => {}); healthSoon();
   // Feedback (27 Nov 2026): the uninstall form opens once, only when the user removes Tab Lifeboat; off until Akhil sets the link.
   // v0.5: a short "why did you leave?" page on our site (sends only if the person presses Send there)
@@ -579,7 +609,11 @@ export default defineBackground(() => {
   browser.storage.onChanged.addListener((ch, area) => { if (area === "local" && ch.lang) void setUninstall(); });
   browser.runtime.onInstalled.addListener((d) => {
     void (async () => {
-      if (d.reason === "install") { await browser.storage.local.set({ installedAt: Date.now() }); await track("installed"); }
+      if (d.reason === "install") {
+        await browser.storage.local.set({ installedAt: Date.now() }); await track("installed");
+        // v2.3: one welcome tab on a fresh install (never on an update): the first copy is taken there and import is one click away
+        void browser.tabs.create({ url: browser.runtime.getURL("/welcome.html" as "/options.html"), active: true }).catch(() => {});
+      }
       else if (d.reason === "update") { const { installedAt } = await browser.storage.local.get("installedAt"); if (num(installedAt) === null) await browser.storage.local.set({ installedAt: Date.now() }); await track("updated"); }
       if (d.reason === "install" || d.reason === "update") await startTrial();
       await setUninstall();
@@ -602,6 +636,19 @@ export default defineBackground(() => {
     if (a.name === "snooze") void wakeSnoozed().catch(() => {});
   });
 
+  // v2.4: the thank-you page on our own site hands the key over right after checkout (manifest externally_connectable).
+  // Only a key signed by Kalpa Labs is stored; any other message from any other place gets "no".
+  browser.runtime.onMessageExternal?.addListener((raw: unknown, sender, reply) => {
+    const key = externalKey(sender.origin ?? (sender.url ? new URL(sender.url).origin : undefined), raw);
+    if (!key) { reply({ ok: false }); return; }
+    void (async () => {
+      const r = await verifyLicence(key, LICENCE_PUB);
+      if (!r.ok) return reply({ ok: false, error: r.reason });
+      await browser.storage.local.set({ licence: key }); await browser.storage.local.remove("plan"); licCache = null;
+      await celebrate(); reply({ ok: true });
+    })();
+    return true;
+  });
   browser.runtime.onMessage.addListener((raw: unknown, sender, reply) => {
     const msg = checkMsg(raw);
     if (!msg || !fromUs(sender, browser.runtime.id, browser.runtime.getURL("/"))) { reply({ ok: false, error: "unknown message" }); return false; }
@@ -629,9 +676,11 @@ export default defineBackground(() => {
           const r = await verifyLicence(key, LICENCE_PUB);
           if (!r.ok) return { ok: false, error: r.reason, message: LICENCE_TEXT[r.reason] };
           await browser.storage.local.set({ licence: key }); await browser.storage.local.remove("plan");
-          licCache = null;
+          licCache = null; await celebrate();
           return { ok: true, kind: r.licence.kind, exp: r.licence.exp };
         }
+        case "licence-status": return { ok: true, ...(await licenceStatus()) };
+        case "licence-clear": { await browser.storage.local.remove("licence"); licCache = null; return { ok: true }; }
         case "insights-set": {
           const yes = msg.name === "yes";
           await serial(() => browser.storage.local.set(yes ? { insights: "yes" } as Insights : { insights: "no", tq: [] } as Insights));
@@ -734,10 +783,15 @@ export default defineBackground(() => {
         case "export-text": {   // v0.3: Markdown / URL list / CSV of one session or all, built here, downloaded by the page
           const all = await listSessions(); const pick = msg.id ? all.filter((x) => x.id === msg.id) : all;
           if (!pick.length) return { ok: false, error: "Nothing saved yet to export." };
-          const f = msg.name === "md" ? { text: toMarkdown(pick), ext: "md", mime: "text/markdown" } : msg.name === "csv" ? { text: toCsv(pick), ext: "csv", mime: "text/csv" } : { text: toUrlList(pick), ext: "txt", mime: "text/plain" };
+          const f = msg.name === "html" ? { text: toBookmarksHtml(pick), ext: "html", mime: "text/html" } : msg.name === "md" ? { text: toMarkdown(pick), ext: "md", mime: "text/markdown" } : msg.name === "csv" ? { text: toCsv(pick), ext: "csv", mime: "text/csv" } : { text: toUrlList(pick), ext: "txt", mime: "text/plain" };
           return { ok: true, ...f, fileName: exportName(msg.id ? pick[0]!.name : "all-sessions", f.ext) };
         }
         case "search": return { ok: true, hits: searchTabs(await listSessions(), msg.text ?? "") };
+        case "note-set": {   // v2.3: note in text, tags as "a, b" in name; a note makes a snapshot a kept session, like a star
+          const s = await getSession(msg.id ?? ""); if (!s) return GONE; if (changedSince(s, msg.v)) return CHANGED;
+          const next = withNote(s, msg.text ?? "", msg.name ?? ""); if ((next.note || next.tags) && next.kind === "auto") next.kind = "manual";
+          const r = await edit([s], [next], [], false); return { ...r, note: next.note ?? "", tags: next.tags ?? [] };
+        }
         case "rename": { const s = await getSession(msg.id ?? ""); if (!s) return GONE; if (changedSince(s, msg.v)) return CHANGED; return edit([s], [{ ...s, name: clip(msg.name, CAPS.name) || s.name }], [], msg.scope !== "quiet"); }
         case "cleanup-preview": { if ((await plan()) !== "pro") return { ok: false, error: "pro" }; const t = await openTabs(); return { ok: true, duplicates: findDuplicates(t).length, stale: findStale(t, STALE_DAYS).length, days: STALE_DAYS }; }
         case "cleanup": { // saves everything first, so a cleanup can always be undone from the list

@@ -31,7 +31,7 @@ const page = `<!DOCTYPE html><html><head><meta name="viewport" content="width=de
  :root{--color-fg:#1b1b1b;--color-fg-muted:#666;--color-bg:#fff;--color-panel:#f6f3ea;--color-border-line:#ddd;--color-ok:#2e7d4f;--color-warn:#b7791f;--color-bad:#c0392b}
  @media (prefers-color-scheme:dark){:root{--color-fg:#eee;--color-fg-muted:#aaa;--color-bg:#111;--color-panel:#1c231d;--color-border-line:#333}}
  body{margin:0;padding:12px;background:var(--color-bg);color:var(--color-fg);font-family:sans-serif}</style></head>
- <body><div id="dash-root">${markup}</div><script>${stub}</script><script>${js}</script></body></html>`;
+ <body><div id="dash-root"><span class="kx-live stale" id="kx-live"><i></i><span>Data age unknown</span></span>${markup}</div><script>${stub}</script><script>${js}</script></body></html>`;
 
 (async () => {
   const b = await chromium.launch();
@@ -49,6 +49,12 @@ const page = `<!DOCTYPE html><html><head><meta name="viewport" content="width=de
     assert.strictEqual(await pg.locator('.lr-bot').count(), AGENTS.length, tag + ' Show all shows every robot');
     assert.match(await pg.textContent('#lr-sum'), /20 ready/, tag + ' roster states counted');
     assert.match(await pg.textContent('#lr-updated'), /Updated 4 min ago/, tag + ' freshness shown');
+    // 17 Dec audit: the hero pill says how old the data is, and goes amber after 6 h instead of a fixed green "Live"
+    assert.strictEqual(await pg.textContent('#kx-live'), 'Live · updated 4 min ago', tag + ' hero pill shows data age');
+    assert(!(await pg.locator('#kx-live').evaluate(e => e.classList.contains('stale'))), tag + ' fresh data is not amber');
+    const age = await pg.evaluate(() => [kxDataAge(new Date(Date.now() - 7 * 36e5).toISOString()), kxDataAge(''), kxDataAge(new Date(Date.now() - 5 * 36e5).toISOString())]);
+    assert.deepStrictEqual(age.map(a => a.stale), [true, true, false], tag + ' amber after 6 h or when unknown');
+    assert.match(age[0].text, /Old data · from 7 h ago/, tag + ' old data says so');
     assert.match(await pg.textContent('#lr-sum'), /1 working now/, tag + ' summary counts');
     assert.match(await pg.textContent('#lr-room-b7'), /No agent working here yet/, tag + ' empty room says so');
     assert.strictEqual(await pg.locator('.lr-bot.lr-working').count(), 1, tag + ' working robot styled');

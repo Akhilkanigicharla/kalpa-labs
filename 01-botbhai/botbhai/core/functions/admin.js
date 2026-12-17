@@ -4,11 +4,15 @@
 //                                                              reminders_week, errors_today }] }
 //   POST { action: "pause" | "resume", client_id }         flips clients.active (every bot function skips paused salons)
 //   POST { action: "view", client_id }                     last 40 messages, numbers masked; written to audit_log FIRST
+//   POST { action: "erase", client_id, contact?, confirm: "ERASE" }   the privacy promise (audit 17 Dec 2026, row 118):
+//        with contact: that one customer's chats, lead, bookings, session and member row are deleted ("erased on request");
+//        without: every customer's data of a PAUSED salon (after it stops; export first). Invoices and the salon's own
+//        row are kept (tax law). The audit_log row lands before anything is deleted, with the number masked.
 //
 // Who gets in (kalpa_admin only): header  Authorization: Bearer <token>, where the token is either
 //   - BILLING_ADMIN_KEY (Akhil's existing 32+ character admin key, set by him in Netlify), or
 //   - a Supabase Auth access token of a user listed in kalpa_admins (A131; the login screen itself is A134).
-// A salon owner's or staff login gets 403. Nothing here can send, edit or delete a message.
+// A salon owner's or staff login gets 403. Nothing here can send or edit a message; only "erase" deletes.
 const crypto = require("crypto");
 const L = require("./_lib.js");
 
@@ -83,7 +87,7 @@ exports.handler = async (event) => {
 
     if ((event.body || "").length > 4000) return send(413, { error: "Too big." });
     let b; try { b = JSON.parse(event.body || "{}"); } catch (e) { return send(400, { error: "Bad JSON." }); }
-    if (!b || !["pause", "resume", "view"].includes(b.action)) return send(400, { error: "Unknown action." });
+    if (!b || !["pause", "resume", "view", "erase"].includes(b.action)) return send(400, { error: "Unknown action." });
     if (!UUID.test(String(b.client_id || ""))) return send(400, { error: "Bad client id." });
     const id = L.enc(b.client_id);
     const [client] = await L.db(`clients?id=eq.${id}&select=id,name,config,active&limit=1`);
@@ -97,6 +101,8 @@ exports.handler = async (event) => {
         messages: (msgs || []).map((m) => ({ contact: mask(m.contact), direction: m.direction === "out" ? "out" : "in", body: String(m.body || "").slice(0, 1000), at: m.created_at })) });
     }
 
+    if (b.action === "erase") return await erase(client, b, who);
+
     const active = b.action === "resume";
     await L.db(`clients?id=eq.${id}`, { method: "PATCH", prefer: "return=minimal", body: { active } });
     await L.db("audit_log", { method: "POST", prefer: "return=minimal", body: { client_id: client.id, action: `admin_${b.action}`, detail: { by: who.by } } });
@@ -106,5 +112,23 @@ exports.handler = async (event) => {
     return send(500, { error: "Something broke. Try again." });
   }
 };
+// Customer data per salon. One contact: rows keyed by that contact (members by phone). Whole salon: also the work queue
+// and the agent feed, which can carry names and numbers. Never invoices, receipts counters or the clients row.
+const BY_CONTACT = ["messages", "leads", "sessions", "bookings"];
+const WHOLE = BY_CONTACT.concat(["members", "jobs", "client_activity"]);
+async function erase(client, b, who) {
+  if (b.confirm !== "ERASE") return send(400, { error: 'Type ERASE to confirm. This deletes customer data for good.' });
+  const contact = b.contact == null || b.contact === "" ? null : String(b.contact).trim();
+  if (contact !== null && !/^(web:[\w-]{6,64}|\+?[0-9 ]{8,20})$/.test(contact)) return send(400, { error: "Bad customer number." });
+  if (contact === null && client.active !== false) return send(409, { error: "Pause the salon first. Whole-salon erase is only for a salon that has stopped." });
+  const id = L.enc(client.id), c = contact && !contact.startsWith("web:") ? contact.replace(/\D/g, "") : contact;
+  try { await L.db("audit_log", { method: "POST", prefer: "return=minimal", body: { client_id: client.id, action: contact ? "erase_contact" : "erase_all", detail: { by: who.by, contact: contact ? mask(c) : null } } }); }
+  catch (e) { return send(503, { error: "Erase is off while the audit log is down." }); }
+  const del = (path) => L.db(path, { method: "DELETE", prefer: "return=minimal" });
+  if (contact) await Promise.all(BY_CONTACT.map((t) => del(`${t}?client_id=eq.${id}&contact=eq.${L.enc(c)}`)).concat(del(`members?client_id=eq.${id}&phone=eq.${L.enc(c)}`)));
+  else await Promise.all(WHOLE.map((t) => del(`${t}?client_id=eq.${id}`)));
+  return send(200, { erased: contact ? "contact" : "all", client_id: client.id });
+}
+
 exports._test = { stamps, mask, istMidnightIso };
 exports.whoIs = whoIs; exports.authUser = authUser; // shared with onboard.js (A133)

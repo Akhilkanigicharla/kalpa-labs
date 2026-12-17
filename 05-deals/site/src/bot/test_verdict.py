@@ -113,7 +113,8 @@ class Ranking(unittest.TestCase):
         self.assertEqual(v.rate_for({"store": "Amazon", "category": "Beauty"}, r), 8)
         self.assertEqual(v.rate_for({"store": "Amazon", "category": "mobile phones"}, r), 1)
         self.assertEqual(v.rate_for({"store": "Amazon", "category": "weird"}, r), 5)
-        self.assertEqual(v.rate_for({"store": "Flipkart", "category": "beauty"}, r), 0)
+        self.assertEqual(v.rate_for({"store": "Flipkart", "category": "beauty"}, r), 7.2)  # Cuelinks ceiling, 13 Dec 2026
+        self.assertEqual(v.rate_for({"store": "Croma", "category": "beauty"}, r), 0)
 
     def test_higher_commission_first_at_equal_priority(self):
         a = {"id": "phone", "store": "Amazon", "category": "mobile phones", "date": "2026-10-25"}

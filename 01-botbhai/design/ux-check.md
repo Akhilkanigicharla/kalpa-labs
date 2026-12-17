@@ -10,7 +10,7 @@ Tests: `bash 01-botbhai/botbhai/tools/test-all.sh` (includes `test_web_ux.py` fo
 | 3 | Command palette | ➖ Phone-first tools with 3–4 tabs; nothing to search across. |
 | 4 | Persistent navigation | ✅ Dashboard tab bar fixed at the bottom on phones; inbox keeps the chat list one tap away (← back). |
 | 5 | Loading and empty states | ✅ "No bookings today yet…", "Nobody is waiting for you. 🙌 The bot has it.", "No messages yet." |
-| 6 | Autosave | ✅ Inbox reply draft and private note survive the 15-second refresh; the chat page keeps the conversation. Forms are one field, so nothing else to save. |
+| 6 | Autosave | ✅ Inbox reply draft and private note survive the 15-second refresh; the chat page keeps the conversation. The onboarding form (9 fields + services) keeps a draft on the phone (sessionStorage), restored on reload, cleared after sending, consent never kept; "Step 1/2/3 of 3" labels (test_onboard_ui.py, 17 Dec 2026). |
 | 7 | Debouncing | ✅ Fixed 9 Nov. Lead search waits 250 ms after the last letter (test: 5 letters → at most 2 re-draws). |
 | 8 | Throttling | ✅ One action at a time (`S.busy`) in inbox and billing; refresh only while the tab is visible. |
 | 9 | Smart form validation | ✅ Fixed 9 Nov. Sign-in key on all 3 screens is checked when you leave the field, shows a plain error, and clears as soon as it is right (`aria-invalid`). |

@@ -1,0 +1,231 @@
+[
+ {
+  "id": "D-C132",
+  "world": "advisory",
+  "priority": "P1",
+  "owner": "Mantri",
+  "playbook": "decision-brief",
+  "kind": "advice",
+  "title": "Decision brief for C132: b6 · (5 min, decide, phone) Consulting extras (A478): (1) AI policy pack price: ",
+  "details": "Akhil's open decision C132 is the first file (ROADMAP.md line 468). Follow your SOP: data from the files only, bull vs bear, pre-mortem, then RECOMMEND / DON'T / INSUFFICIENT DATA. Advice only.",
+  "read": [
+   "00-hq/ROADMAP.md#L468-L468",
+   "06-finops/consulting/offers/policy-pack.md",
+   "06-finops/consulting/offers/savings-share.md",
+   "06-finops/research/deep-scan-v2.md"
+  ],
+  "context_chars": 16000,
+  "status": "review",
+  "created": "2026-12-13T00:00:00Z",
+  "source_task": "C132",
+  "updated": "2026-12-13T15:11:57Z",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "openai/gpt-oss-120b",
+  "tries": 1,
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/D-C132.md"
+ },
+ {
+  "id": "D-C128",
+  "world": "advisory",
+  "priority": "P1",
+  "owner": "Mantri",
+  "playbook": "decision-brief",
+  "kind": "advice",
+  "title": "Decision brief for C128: b1 · (5 min, before the first salon signs) Policy pack (A135): open 01-botbhai/b",
+  "details": "Akhil's open decision C128 is the first file (ROADMAP.md line 514). Follow your SOP: data from the files only, bull vs bear, pre-mortem, then RECOMMEND / DON'T / INSUFFICIENT DATA. Advice only.",
+  "read": [
+   "00-hq/ROADMAP.md#L514-L514",
+   "01-botbhai/botbhai/web/legal/support.html",
+   "01-botbhai/botbhai/web/legal/refund.html",
+   "01-botbhai/research/social-team.md"
+  ],
+  "context_chars": 16000,
+  "status": "review",
+  "created": "2026-12-13T00:00:00Z",
+  "source_task": "C128",
+  "updated": "2026-12-13T15:14:52Z",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "qwen/qwen3.8-27b",
+  "tries": 1,
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/D-C128.md"
+ },
+ {
+  "id": "R-advisory-unit-economics-20261217",
+  "world": "advisory",
+  "priority": "P1",
+  "owner": "Ganit",
+  "title": "Unit economics and break-even per product (Thursday)",
+  "details": "Follow your SOP. Payment fees from the go-to-market file; money received from received.csv; write every step as a × b = c.",
+  "status": "review",
+  "read": [
+   "03-kits/docs/go-to-market-2026-12-04.md",
+   "00-hq/revenue/received.csv",
+   "00-hq/revenue/README.md"
+  ],
+  "created": "2026-12-17T00:00:00Z",
+  "recurring": "unit-economics",
+  "playbook": "unit-economics",
+  "kind": "advice",
+  "context_chars": 20000,
+  "updated": "2026-12-17T14:45:25Z",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-advisory-unit-economics-20261217.md"
+ },
+ {
+  "id": "D-C126",
+  "world": "advisory",
+  "priority": "P1",
+  "owner": "Mantri",
+  "playbook": "decision-brief",
+  "kind": "advice",
+  "title": "Decision brief for C126: b2 · (3 min, decide) JobCard web login (A174): how should a shop owner get the s",
+  "details": "Akhil's open decision C126 is the first file (ROADMAP.md line 467). Follow your SOP: data from the files only, bull vs bear, pre-mortem, then RECOMMEND / DON'T / INSUFFICIENT DATA. Advice only.",
+  "read": [
+   "00-hq/ROADMAP.md#L467-L467",
+   "02-jobcard/research/a174-login-cost.md",
+   "02-jobcard/research/b2-b8-rank-2026-12-11.md"
+  ],
+  "context_chars": 16000,
+  "status": "review",
+  "created": "2026-12-17T00:00:00Z",
+  "source_task": "C126",
+  "updated": "2026-12-17T14:56:05Z",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "openai/gpt-oss-120b",
+  "tries": 2,
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/D-C126.md"
+ },
+ {
+  "id": "D-C125",
+  "world": "advisory",
+  "priority": "P1",
+  "owner": "Mantri",
+  "playbook": "decision-brief",
+  "kind": "advice",
+  "title": "Decision brief for C125: b8 · (2 min, decide) Kalpa QR v1 (A448) makes codes that hold the link/UPI/Wi-Fi",
+  "details": "Akhil's open decision C125 is the first file (ROADMAP.md line 483). Follow your SOP: data from the files only, bull vs bear, pre-mortem, then RECOMMEND / DON'T / INSUFFICIENT DATA. Advice only.",
+  "read": [
+   "00-hq/ROADMAP.md#L483-L483",
+   "08-microapps/qr/README.md",
+   "08-microapps/research/earning-paths-qr-bhasha-2026-12-11.md"
+  ],
+  "context_chars": 16000,
+  "status": "review",
+  "created": "2026-12-17T00:00:00Z",
+  "source_task": "C125",
+  "updated": "2026-12-17T16:48:36Z",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/D-C125.md"
+ },
+ {
+  "id": "R-advisory-rivals-kits-20261218",
+  "world": "advisory",
+  "priority": "P2",
+  "owner": "Spardha",
+  "title": "Competitor read-out: exam kits (Friday)",
+  "details": "Follow your SOP for the exam kits. Date every fact with its file's date; data older than 60 days is a gap.",
+  "status": "todo",
+  "read": [
+   "03-kits/research/a151-exam-market.md",
+   "03-kits/docs/go-to-market-2026-12-04.md"
+  ],
+  "created": "2026-12-18T00:00:00Z",
+  "recurring": "rivals-kits",
+  "playbook": "competitor-analyst",
+  "kind": "advice",
+  "context_chars": 20000
+ },
+ {
+  "id": "D-C123",
+  "world": "advisory",
+  "priority": "P1",
+  "owner": "Mantri",
+  "playbook": "decision-brief",
+  "kind": "advice",
+  "title": "Decision brief for C123: b5 · (decide, 3 min, phone) Telugu Deals calculators (A154): read \"The short ans",
+  "details": "Akhil's open decision C123 is the first file (ROADMAP.md line 499). Follow your SOP: data from the files only, bull vs bear, pre-mortem, then RECOMMEND / DON'T / INSUFFICIENT DATA. Advice only.",
+  "read": [
+   "00-hq/ROADMAP.md#L499-L499",
+   "05-deals/docs/a154-calculators.md",
+   "05-deals/research/growth-and-bonus-2026-12-13.md"
+  ],
+  "context_chars": 16000,
+  "status": "review",
+  "created": "2026-12-18T00:00:00Z",
+  "source_task": "C123",
+  "updated": "2026-12-17T20:42:32Z",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "tries": 1,
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/D-C123.md"
+ },
+ {
+  "id": "D-C122",
+  "world": "advisory",
+  "priority": "P1",
+  "owner": "Mantri",
+  "playbook": "decision-brief",
+  "kind": "advice",
+  "title": "Decision brief for C122: b2 · (decide, 3 min, phone) New app to sell (A152): read §4 of 02-jobcard/resear",
+  "details": "Akhil's open decision C122 is the first file (ROADMAP.md line 498). Follow your SOP: data from the files only, bull vs bear, pre-mortem, then RECOMMEND / DON'T / INSUFFICIENT DATA. Advice only.",
+  "read": [
+   "00-hq/ROADMAP.md#L498-L498",
+   "02-jobcard/research/a152-fresh-2026-12-08.md",
+   "02-jobcard/research/b2-b8-rank-2026-12-11.md"
+  ],
+  "context_chars": 16000,
+  "status": "review",
+  "created": "2026-12-18T00:00:00Z",
+  "source_task": "C122",
+  "updated": "2026-12-17T20:43:56Z",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 2,
+  "output": "00-hq/knowledge/D-C122.md"
+ }
+]

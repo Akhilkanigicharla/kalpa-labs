@@ -131,6 +131,19 @@ let n = 0; const ok = async (name, fn) => { await fn(); n++; console.log("  ✓"
     for (let i = 0; i < 121; i++) last = await chat.handler({ httpMethod: "POST", headers: { "x-nf-client-connection-ip": "203.0.113.9" }, body: JSON.stringify({ client: c, visitor: "rot-" + String(i).padStart(4, "0"), text: "hi" }) });
     assert.strictEqual(last.statusCode, 429);
   });
+  await ok("audit 13 Dec: database down → website chat answers 503 with a polite reply in the visitor's language, never a raw crash", async () => {
+    const c = "11111111-2222-3333-4444-555555555555"; const real = global.fetch;
+    global.fetch = async (url, opts) => (String(url).includes("/rest/v1/") ? { ok: false, status: 503, text: async () => "{}" } : real(url, opts));
+    let en, te;
+    try {
+      en = await chat.handler({ httpMethod: "POST", headers: { "x-nf-client-connection-ip": "198.51.100.7" }, body: JSON.stringify({ client: c, visitor: "down-001", text: "hi" }) });
+      te = await chat.handler({ httpMethod: "POST", headers: { "x-nf-client-connection-ip": "198.51.100.7" }, body: JSON.stringify({ client: c, visitor: "down-002", text: "రేపు స్లాట్ ఉందా?" }) });
+    } finally { global.fetch = real; }
+    assert.strictEqual(en.statusCode, 503); assert.strictEqual(te.statusCode, 503);
+    const enText = JSON.parse(en.body).replies[0].text, teText = JSON.parse(te.body).replies[0].text;
+    assert.match(enText, /try again/i); assert.match(teText, /[ఀ-౿]/, "Telugu visitor gets Telugu");
+    assert.doesNotMatch(en.body, /Supabase|rest\/v1|stack/i, "no internal detail in the reply");
+  });
   await ok("audit: one open booking per website visitor (a second booking moves the first)", async () => {
     const c = "11111111-2222-3333-4444-555555555555";
     const web = (text) => chat.handler({ httpMethod: "POST", headers: { "x-nf-client-connection-ip": "198.51.100.7" }, body: JSON.stringify({ client: c, visitor: "two-bookings", text, turnstile: pass() }) }).then((r) => JSON.parse(r.body));
@@ -259,6 +272,28 @@ let n = 0; const ok = async (name, fn) => { await fn(); n++; console.log("  ✓"
     assert.strictEqual((await leads.handler({ queryStringParameters: { token: "c".repeat(36) }, headers: {} })).statusCode, 401);
     const r = await leads.handler({ headers: { authorization: "Bearer " + "c".repeat(36) } });
     assert.strictEqual(r.statusCode, 200); assert.ok(!("Access-Control-Allow-Origin" in r.headers));
+  });
+  await ok("audit 17 Dec: ALLOW_UNSIGNED never opens a deployed webhook (production context or any cloud run)", async () => {
+    assert.strictEqual(L.unsignedAllowed({ ALLOW_UNSIGNED: "1" }), true, "local first test still works");
+    assert.strictEqual(L.unsignedAllowed({ ALLOW_UNSIGNED: "1", CONTEXT: "production" }), false);
+    assert.strictEqual(L.unsignedAllowed({ ALLOW_UNSIGNED: "1", CONTEXT: "deploy-preview", AWS_LAMBDA_FUNCTION_NAME: "whatsapp" }), false);
+    assert.strictEqual(L.unsignedAllowed({}), false);
+    const saved = process.env.WA_APP_SECRET; delete process.env.WA_APP_SECRET;
+    Object.assign(process.env, { ALLOW_UNSIGNED: "1", CONTEXT: "production" });
+    try {
+      const r = await wa.handler({ httpMethod: "POST", headers: {}, body: JSON.stringify(msgFrom("919811177777", { type: "text", text: { body: "hi" } })) });
+      assert.strictEqual(r.statusCode, 401, "unsigned webhook refused in production");
+    } finally { process.env.WA_APP_SECRET = saved; delete process.env.ALLOW_UNSIGNED; delete process.env.CONTEXT; }
+  });
+  await ok("audit 17 Dec: dashboard API rate limit lives in the database (30 a minute per IP) and the reply is never cached", async () => {
+    const leads = require("./leads.js"); const ip = { "x-nf-client-connection-ip": "203.0.113.77" };
+    const r = await leads.handler({ headers: Object.assign({ authorization: "Bearer " + "c".repeat(36) }, ip) });
+    assert.strictEqual(r.headers["Cache-Control"], "no-store", "names and numbers must not sit in a cache");
+    for (let i = 0; i < 29; i++) await leads.handler({ headers: Object.assign({ authorization: "Bearer " + "d".repeat(36) }, ip) });
+    const last = await leads.handler({ headers: Object.assign({ authorization: "Bearer " + "c".repeat(36) }, ip) });
+    assert.strictEqual(last.statusCode, 429, "31st try in a minute is refused");
+    assert.ok(store.rate_hits.some((h) => h.key === "leads:ip:203.0.113.77"), "counted through rpc/rate_hit, not in memory");
+    assert.ok(!/new Map\(/.test(require("fs").readFileSync(require("path").join(__dirname, "leads.js"), "utf8")), "no in-memory limiter");
   });
   await ok("audit: database errors never carry the response body (customer text) into logs", async () => {
     const real = global.fetch;

@@ -81,9 +81,13 @@ export const CONTACT = {
   seller: "Kalpa Labs (sole proprietorship of Akhil Kanigicharla)",
   udyam: "UDYAM-TS-02-0382711",
   address: "Hyderabad, Telangana, India",
-  email: "aakhiil51458@gmail.com",
+  email: "aakhiil51458@gmail.com", // business, legal and grievance (Akhil, 13 Dec 2026)
+  support: "hustlerlobo29@gmail.com", // help, refunds and delivery (Akhil, 13 Dec 2026)
   grievanceOfficer: "Akhil Kanigicharla",
 };
+
+// The policy pages' "Last updated" line. Change it whenever any text above or below changes (contacts changed 13 Dec 2026).
+export const LEGAL_UPDATED = "13 Dec 2026";
 
 export const LEGAL: Record<string, { title: string; body: string[] }> = {
   about: { title: "About us", body: [
@@ -91,7 +95,8 @@ export const LEGAL: Record<string, { title: string; body: string[] }> = {
     "We make free money calculators in English and Telugu, and low-cost Google Sheets kits for exams and personal finance.",
     "The calculators are free and need no sign-up. They are calculators, not financial, tax or investment advice." ] },
   contact: { title: "Contact us", body: [
-    `Email: ${CONTACT.email}. We reply within 2 working days.`,
+    `Help with an order, refunds and delivery: ${CONTACT.support}. We reply within 48 hours.`,
+    `Business and legal matters: ${CONTACT.email}.`,
     `Grievance officer: ${CONTACT.grievanceOfficer}, ${CONTACT.email}. We acknowledge every complaint within 48 hours and resolve it within one month.`,
     `Address: ${CONTACT.address}. Udyam ${CONTACT.udyam}.` ] },
   terms: { title: "Terms and conditions", body: [
@@ -107,11 +112,12 @@ export const LEGAL: Record<string, { title: string; body: string[] }> = {
     "We use your email only to deliver the kit, send updates to it, and answer you. Marketing emails go only to people who ask for them, and every one has an unsubscribe link.",
     `We keep order records for 8 years for tax purposes and delete everything else on request. Write to ${CONTACT.email} to see, correct or delete your data (Digital Personal Data Protection Act, 2023).` ] },
   refunds: { title: "Cancellation and refund policy", body: [
-    "Kits are digital and delivered at once, so an order can't be cancelled after payment.",
-    `If the copy link doesn't work or the kit isn't as described, email ${CONTACT.email} within 7 days of buying for a full refund.`,
-    "Refunds go back to the original payment method, usually within 5–7 working days after we approve them." ] },
+    "A kit is digital and can't be cancelled after payment, because it reaches you straight away or within 24 hours.",
+    "Works or refund within 7 days: if the copy link fails or a formula is wrong, we fix it within 48 hours or refund in full.",
+    `To ask, email ${CONTACT.support} with your payment ID and what went wrong. We reply within 48 hours.`,
+    "Approved refunds go back to the way you paid, usually within 5 to 7 working days. If money left your account but the payment failed, your bank or Razorpay usually returns it on its own; write to us if it hasn't arrived within 7 working days." ] },
   delivery: { title: "Delivery policy", body: [
     "Kits are digital: nothing is shipped.",
     "The payment success page shows the copy link within a minute of payment. Bookmark that page.",
-    `If it hasn't arrived within 2 hours, email ${CONTACT.email} with your payment ID and we'll send it by hand.` ] },
+    `If the link isn't there, email ${CONTACT.support} with your payment ID and we'll send it by hand within 24 hours.` ] },
 };

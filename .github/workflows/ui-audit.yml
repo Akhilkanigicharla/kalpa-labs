@@ -1,0 +1,55 @@
+# 17 Dec 2026 (Akhil: "What about UI things and everything"): a picture and a score of every customer page in every
+# world at 390 px, light + dark, the way a customer on a phone sees it. Kept apart from quality.yml: this is a
+# scorecard with pictures, not a gate. Local servers only; nothing is deployed.
+name: ui-audit
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["ui/**"]
+  schedule:
+    - cron: "23 3 * * 1"   # Mondays 08:53 IST
+
+permissions:
+  contents: write   # only to keep the pictures on branch ui-shots-<branch> (see last step)
+
+concurrency:
+  group: ui-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04  # same pin as quality.yml: Playwright 1.56 has no Chromium for ubuntu-latest (26.04)
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: pip install playwright==1.56.0 pyyaml==6.0.3 pillow==12.3.0 openpyxl==3.1.5 && python -m playwright install --with-deps chromium
+      - name: Build every world's pages (a failed build shows up in the table as "not built")
+        run: |
+          (cd 01-botbhai/botbhai && python build.py salon) || echo "::warning::BotBhai build failed"
+          (cd 05-deals/site && npm ci --no-audit --no-fund && npm run build) || echo "::warning::deals build failed"
+          (cd 03-kits/tracker-app && python build.py --only ssc-cgl --out "$GITHUB_WORKSPACE/_build/trk") || echo "::warning::tracker build failed"
+          node 04-extensions/site/build.mjs || echo "::warning::Tab Lifeboat site build failed"
+          python 06-finops/site/build.py || echo "::warning::Ledger Peaks build failed"
+          node 02-jobcard/web/build.mjs || echo "::warning::JobCard build failed"
+      - run: python 00-hq/design/ui_audit.py --out /tmp/ui
+      - if: always()
+        run: cat /tmp/ui/ui-audit.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: ui-audit, path: /tmp/ui, retention-days: 14, if-no-files-found: ignore }
+      # Artifacts need a browser sign-in to open, so the pictures also go to one throw-away branch per branch
+      # (force-pushed, one commit, never merged). Not on the Monday run.
+      - name: Keep the pictures on branch ui-shots-<branch>
+        if: always() && github.event_name != 'schedule'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          [ -f /tmp/ui/ui-audit.md ] || exit 0
+          b="ui-shots-${GITHUB_REF_NAME//\//-}"
+          cd /tmp/ui && git init -q -b "$b" && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "ui-audit pictures for ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$b:$b"

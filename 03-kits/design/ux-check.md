@@ -102,7 +102,7 @@ Tests: `node --test 03-kits/tracker-app/tests/core.test.js` (46) and `python3 -m
 | 13 | Onboarding | Done: kits with either/or papers ask "Which papers are you taking?" on Today until answered. |
 | 14 | Tier-based UI | Not relevant: nothing is locked. |
 | 15 | Search and filter | Not relevant. |
-| 16 | Mobile-optimised layout | Done: every kit x 3 languages x every screen swept at 390 px on 5 Dec 2026 (864 checks, 0 problems); slim version runs in CI (28 kits). The exam's full name shows in the header (two lines if needed). |
+| 16 | Mobile-optimised layout | Done: every kit x 3 languages x every screen swept at 390 px on 5 Dec 2026 (864 checks, 0 problems); since 17 Dec 2026 the tracker's phone tests (`tests/test_app.py`, incl. the 390 px tap sweep light + dark) and its 57 logic tests run in CI (Kalpa quality, job `kit-tracker`); before that they did not, whatever this row said. The exam's full name shows in the header (two lines if needed). |
 | 17 | Custom 404 | Done: unchanged. |
 | 18 | Settings | Done: "My papers" under More. |
 | 19 | Accessible contrast and structure | Done: axe-core (WCAG 2 A/AA + best practice) on 8 screens in Telugu light/dark, English, Hindi dark: 0 violations after the header became the page's h1. |

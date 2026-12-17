@@ -1,0 +1,30 @@
+# b5 Telugu Deals: one-time check that the saved Cuelinks key makes an earning link that opens the right product.
+# Run by hand only. Posts nothing; never prints the key.
+name: b5 deals link check
+on:
+  workflow_dispatch:
+    inputs:
+      product_page:
+        description: "Store product page to turn into a Cuelinks link"
+        default: "https://www.flipkart.com/prestige-judge-classic-ace-outer-lid-easy-grip-handle-long-lasting-regulator-3-l-induction-bottom-pressure-cooker/p/itm171b57ec256ae?pid=PRCH7NYSVZMHKZGG"
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults: { run: { working-directory: 05-deals/site/src/bot } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Make one link and check it
+        env:
+          CUELINKS_API_KEY: ${{ secrets.CUELINKS_API_KEY }}
+          CUELINKS_CHANNEL_ID: ${{ secrets.CUELINKS_CHANNEL_ID }}
+          PRODUCT_PAGE: ${{ inputs.product_page }}
+          DEALS_LIVE: ${{ vars.DEALS_LIVE }}
+        run: |
+          if [ -n "$CUELINKS_API_KEY" ]; then echo "CUELINKS_API_KEY secret: saved"; else echo "CUELINKS_API_KEY secret: MISSING"; fi
+          if [ "$DEALS_LIVE" = "go" ]; then echo "DEALS_LIVE variable: go"; else echo "DEALS_LIVE variable: not go"; fi
+          python affiliate.py --check "$PRODUCT_PAGE"

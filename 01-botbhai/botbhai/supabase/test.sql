@@ -112,6 +112,10 @@ begin
     if not exists (select 1 from audit_log where action = 'invoice_created' and detail->>'number' = 'KL/26-27/001') then raise exception 'invoice not audited'; end if;
     ok2 := false; begin delete from audit_log where client_id = c3; exception when insufficient_privilege then ok2 := true; end;
     if not ok2 then raise exception 'audit log deletable'; end if;
+    -- data retention: a row older than a year may go (housekeeping.js), a recent one still may not
+    insert into audit_log (client_id, action, at) values (c3, 'old_row', now() - interval '13 months');
+    delete from audit_log where client_id = c3 and action = 'old_row';
+    if exists (select 1 from audit_log where client_id = c3 and action = 'old_row') then raise exception 'year-old audit row not deletable'; end if;
     ok2 := false; begin perform rotate_dashboard_token(gen_random_uuid()); exception when others then ok2 := true; end;
     if not ok2 then raise exception 'rotated a missing client'; end if;
     delete from clients where id = c3;

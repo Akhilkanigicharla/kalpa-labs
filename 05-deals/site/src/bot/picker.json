@@ -1,0 +1,11 @@
+{
+ "_how": "Daily deals picker settings (picker.py). Every key here is read by picker.py or channel.py (per_day); 17 Dec 2026: min_percent_off and min_price removed, nothing read them. Stores: Cuelinks campaign ids read with campaigns.py on 13 Dec 2026. A store is used only while Cuelinks shows this account 'approved' for it, so Amazon switches on by itself once approved. Flipkart is paused on Cuelinks (13 Dec 2026): Flipkart deals stay manual with EarnKaro app links, and EarnKaro sales do not count toward the Cuelinks bonus.",
+ "stores": {
+  "boAt": {"campaign_id": 4232, "domain": "boat-lifestyle.com", "store": "boAt", "name_te": "బోట్"},
+  "Tata CLiQ": {"campaign_id": 2588, "domain": "tatacliq.com", "store": "Tata CLiQ", "name_te": "టాటా క్లిక్"},
+  "Amazon": {"campaign_id": 817, "domain": "amazon.in", "store": "Amazon", "name_te": "అమెజాన్"}
+ },
+ "per_day": 3,
+ "per_store_max": 2,
+ "max_price": 15000
+}

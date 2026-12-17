@@ -15,6 +15,9 @@ import { createHash } from "node:crypto";
 const SITE = process.env.URL || "https://kalpalabs.dpdns.org";
 const MAX_IN = 600, MAX_HISTORY = 8;
 const hits = new Map(); // this copy's own count, used when the shared store is slow or down: key -> [timestamps]
+const saves = new Map(); // this copy's own count of saved callbacks per visitor per day (fallback when the store is down)
+export const SAVE_CAP = 3; // row 122 (17 Dec 2026 audit): callbacks one visitor can save in a day, so a script can't flood the leads
+export const CAP_REPLY = "NOT SAVED. This visitor already left several callback requests today. Tell them Akhil has their earlier request and will reply; do not ask for the details again.";
 export const LIMIT = 12; // messages a minute per visitor
 export const BUSY = Object.freeze({ busy: true }); // reply() result when every free model is too slow
 export const BUSY_TEXT = { // in the visitor's own language and script (rule 10); K188 asks a free model to proof-read
@@ -54,6 +57,7 @@ FACTS:
 - Tab Lifeboat (saves and restores browser tabs and tab groups, automatic snapshots): free on the Chrome Web Store now. A Pro plan is not on sale yet.
 - AI cost and AI governance consulting for companies: on request; offer a call with Akhil.
 - Data: we act only on the business's instructions and delete data on request; India's DPDP Act duties start 13 May 2027 (never say we are DPDP compliant).
+- Support: anyone can email hustlerlobo29@gmail.com with questions or for help, or ask for a callback here.
 
 WHAT YOU DO:
 1. Answer questions honestly using the facts and status above. If you don't know, say Akhil will confirm, and offer a callback.
@@ -119,6 +123,13 @@ async function saveLead(a, fetchImpl) {
   } catch { return "NOT SAVED. Our system had a problem; ask them to use the form below the chat."; }
 }
 
+// Incomplete details cost nothing (the model is told what is missing); a complete save first asks the daily cap.
+async function trySave(args, fetchImpl, allowSave) {
+  if (checkLead(args).length) return saveLead(args, fetchImpl);
+  let ok = true; try { ok = await allowSave(); } catch { /* cap check broken: let the real visitor through */ }
+  return ok ? saveLead(args, fetchImpl) : CAP_REPLY;
+}
+
 async function complete(messages, fetchImpl, env, until = Infinity) {
   for (const m of MODELS) {
     if (!env[m.key]) continue;
@@ -139,7 +150,7 @@ const clean = (s) => String(s || "").replace(/<think>[\s\S]*?<\/think>/g, "").re
 
 // deadlineMs: time for the model calls before we say "busy" (A303: keep p95 under 5 s). After a callback is saved the
 // clock restarts, so a slow model never makes the visitor retry and save the same callback twice.
-export async function reply({ chatInput, history }, { fetchImpl = fetch, env = process.env, deadlineMs = +(env.CHAT_DEADLINE_MS || 4500) } = {}) {
+export async function reply({ chatInput, history }, { fetchImpl = fetch, env = process.env, deadlineMs = +(env.CHAT_DEADLINE_MS || 4500), allowSave = async () => true } = {}) {
   const hist = (Array.isArray(history) ? history : []).slice(-MAX_HISTORY)
     .filter((h) => h && (h.role === "user" || h.role === "assistant") && typeof h.content === "string")
     .map((h) => ({ role: h.role, content: h.content.slice(0, MAX_IN) }));
@@ -155,7 +166,7 @@ export async function reply({ chatInput, history }, { fetchImpl = fetch, env = p
     for (const tc of msg.tool_calls) {
       let args = {}; try { args = JSON.parse(tc.function?.arguments || "{}"); } catch {}
       // a second save_callback in the same request is answered SAVED without posting again (one callback per request)
-      const result = tc.function?.name !== "save_callback" ? "Unknown tool." : saved ? "SAVED" : await saveLead(args, fetchImpl);
+      const result = tc.function?.name !== "save_callback" ? "Unknown tool." : saved ? "SAVED" : await trySave(args, fetchImpl, allowSave);
       messages.push({ role: "tool", tool_call_id: tc.id, content: result });
       if (result === "SAVED") { saved = true; until = Date.now() + deadlineMs; }
     }
@@ -194,6 +205,23 @@ export async function limitedShared(ip, { store, mem = hits, now = Date.now(), t
   } catch { return local; }
 }
 
+// One more saved callback for this visitor today? Same day-salted hash and store as the message limit (key "<day>/L<hash>",
+// so the daily sweep deletes it too). Store slow or down: this copy's own count decides.
+export async function leadAllowed(ip, { store, mem = saves, now = Date.now(), timeoutMs = 800 } = {}) {
+  const day = new Date(now).toISOString().slice(0, 10);
+  const key = `${day}/L${createHash("sha256").update(`${day}|lead|${ip}`).digest("hex").slice(0, 32)}`;
+  const local = (mem.get(key) || 0) + 1; mem.set(key, local);
+  if (mem.size > 5000) mem.clear();
+  if (!store) return local <= SAVE_CAP;
+  try {
+    return await timebox((async () => {
+      const n = ((await store.get(key, { type: "json" }))?.n || 0) + 1;
+      await store.setJSON(key, { t: now, n });
+      return n <= SAVE_CAP && local <= SAVE_CAP;
+    })(), timeoutMs);
+  } catch { return local <= SAVE_CAP; }
+}
+
 function sharedStore() {
   try { return getStore({ name: "chat-limit", consistency: "strong" }); } catch { return null; } // no Blobs (local tests): local count only
 }
@@ -223,13 +251,14 @@ export default async (req, context) => {
 async function handle(req, context) {
   if (req.method !== "POST") return json(405, { error: "method" });
   const ip = context?.ip || req.headers.get("x-nf-client-connection-ip") || "anon";
-  if (await limitedShared(ip, { store: sharedStore() })) return json(429, { output: "You're sending messages very fast 🙂 Please wait a minute and try again." });
+  const store = sharedStore();
+  if (await limitedShared(ip, { store })) return json(429, { output: "You're sending messages very fast 🙂 Please wait a minute and try again." });
   let body; try { body = await req.json(); } catch { return json(400, { error: "json" }); }
   if (body?.type === "client_error") { log(204, Date.now(), { client_error: cleanClientError(body) }); return new Response(null, { status: 204 }); }
   const text = String(body?.chatInput || "").trim();
   if (!text) return json(400, { error: "empty" });
   if (text.length > 1000) return json(413, { error: "too long" }); // the box allows 500; anything bigger is not a person typing
-  const out = await reply({ chatInput: text, history: body.history });
+  const out = await reply({ chatInput: text, history: body.history }, { allowSave: () => leadAllowed(ip, { store }) });
   if (out === BUSY) return json(429, { busy: true, output: BUSY_TEXT[detectLang(text)] || BUSY_TEXT.en }, { "Retry-After": "60" });
   return out ? json(200, { output: out }) : json(503, { error: "models unavailable" });
 }

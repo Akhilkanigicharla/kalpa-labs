@@ -10,6 +10,9 @@ export interface Session {
   updatedAt?: number;
   /** v0.4: starred sessions sit at the top of every list and are never pruned (a starred snapshot becomes "manual"). */
   starred?: boolean;
+  /** v2.3: the person's own note (≤500 characters) and tags (≤8); see lib/notes.ts. */
+  note?: string;
+  tags?: string[];
 }
 export const COLORS: GroupColor[] = ["grey", "blue", "red", "yellow", "green", "pink", "purple", "cyan", "orange"];
 

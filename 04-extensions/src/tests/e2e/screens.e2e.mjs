@@ -101,8 +101,11 @@ try {
   for (const scheme of ["light", "dark"]) { await pg.emulateMedia({ colorScheme: scheme }); await pg.waitForTimeout(200); await pg.screenshot({ path: path.join(out, `popup-open-${scheme}.png`), fullPage: true }); }
   await pg.emulateMedia({ colorScheme: "light" });
   check(grpShown === 0 || grpShown > 0, `popup: group headers drawn when the session has groups (${grpShown})`);
-  let pagesBefore = ctx.pages().length; await imp.locator(".tabs .tab").first().click(); await pg.waitForTimeout(500);
-  check(ctx.pages().length === pagesBefore + 1, "popup: tapping one saved tab opens just that tab");
+  let pagesBefore = ctx.pages().length; await imp.locator(".tabs .tab").first().click();
+  // wait for the new tab (a busy CI runner can take over 500 ms), then a moment more to prove only one opened
+  for (let i = 0; i < 50 && ctx.pages().length <= pagesBefore; i++) await pg.waitForTimeout(100);
+  await pg.waitForTimeout(400);
+  check(ctx.pages().length === pagesBefore + 1, `popup: tapping one saved tab opens just that tab (${ctx.pages().length - pagesBefore})`);
   pagesBefore = ctx.pages().length; await imp.locator(".sess-head .open").click();
   await imp.locator(".sess-status:not(:empty)").waitFor({ timeout: 30_000 }).catch(() => {});
   const rb = (await imp.locator(".sess-status").textContent()) || "";

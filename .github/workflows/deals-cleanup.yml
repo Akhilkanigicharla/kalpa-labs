@@ -1,0 +1,28 @@
+# One-time removal of named test posts from the Telugu Deals channel (Akhil's yes, 17 Dec 2026: the two VERIFY-CL posts).
+# Runs when 05-deals/site/src/bot/cleanup.json changes on main, or by hand. Deletes only the ids listed there.
+name: Deals channel cleanup
+on:
+  push:
+    branches: [main]
+    paths: ["05-deals/site/src/bot/cleanup.json"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: deals-poster   # never at the same time as the poster
+  cancel-in-progress: false
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    defaults: { run: { working-directory: 05-deals/site/src/bot } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python test_cleanup.py
+      - env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        run: python cleanup.py

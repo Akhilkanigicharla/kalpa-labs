@@ -12,6 +12,8 @@ export function toMarkdown(sessions: Session[]): string {
   const out: string[] = [];
   for (const s of sessions) {
     out.push(`## ${mdText(s.name)}`, "");
+    if (s.tags?.length) out.push(s.tags.map((t) => `\\#${mdText(t)}`).join(" "), "");
+    if (s.note) out.push(...s.note.split("\n").map((l) => `> ${mdText(l)}`), "");
     const cant: string[] = [];
     for (const w of s.windows) {
       let group: string | null | undefined;
@@ -56,4 +58,37 @@ export function exportName(what: string, ext: string, now = new Date()): string 
   const d = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
   const base = `tab-lifeboat-${d}-${what}`.replace(/[^\w.-]+/g, "-").replace(/-+/g, "-").replace(/-$/, "").slice(0, 100 - ext.length - 1);
   return `${base}.${ext}`;
+}
+
+/** HTML text or attribute value: the five characters HTML could act on, escaped. */
+export const htmlText = (s: string) => line(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] as string);
+
+/** v2.4: the browser bookmarks file (Netscape format) that Chrome, Edge, Brave, Firefox and Safari all import.
+ *  One folder per session inside a "Tab Lifeboat" folder; a tab group becomes a subfolder. Web pages only. */
+export function toBookmarksHtml(sessions: Session[], now = Date.now()): string {
+  const secs = (ms: number) => String(Math.floor(ms / 1000));
+  const out = ["<!DOCTYPE NETSCAPE-Bookmark-file-1>", "<!-- This is an automatically generated file. It will be read and overwritten. DO NOT EDIT! -->",
+    '<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">', "<TITLE>Bookmarks</TITLE>", "<H1>Bookmarks</H1>", "<DL><p>",
+    `    <DT><H3 ADD_DATE="${secs(now)}">Tab Lifeboat</H3>`, "    <DL><p>"];
+  const link = (pad: string, url: string, title: string, at: number) => `${pad}<DT><A HREF="${htmlText(url)}" ADD_DATE="${secs(at)}">${htmlText(title || url)}</A>`;
+  for (const s of sessions) {
+    const at = s.createdAt || now; const rows: string[] = [];
+    for (const w of s.windows) {
+      const seen = new Set<string>();
+      for (const t of w.tabs) {
+        if (!restorable(t.url)) continue;
+        const g = t.groupKey ? w.groups.find((x) => x.key === t.groupKey) : undefined;
+        if (!g) { rows.push(link("            ", t.url, t.title, at)); continue; }
+        if (seen.has(g.key)) continue;
+        seen.add(g.key);
+        rows.push(`            <DT><H3 ADD_DATE="${secs(at)}">${htmlText(g.title || "Tab group")}</H3>`, "            <DL><p>");
+        for (const u of w.tabs) if (u.groupKey === g.key && restorable(u.url)) rows.push(link("                ", u.url, u.title, at));
+        rows.push("            </DL><p>");
+      }
+    }
+    if (!rows.length) continue;
+    out.push(`        <DT><H3 ADD_DATE="${secs(at)}">${htmlText(s.name || "Session")}</H3>`, "        <DL><p>", ...rows, "        </DL><p>");
+  }
+  out.push("    </DL><p>", "</DL><p>", "");
+  return out.join("\n");
 }

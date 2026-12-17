@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Privacy notice · Kalpa Labs, Hyderabad</title>
 <meta name="description" content="What Kalpa Labs collects from its contact form and website chat, why, who helps us, how long we keep it, and how to delete it with one message.">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#FCFAF4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0F1912" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FCFAF4"><!-- cream on every phone, like the home page -->
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -24,7 +23,7 @@
 <meta property="og:image:alt" content="Kalpa Labs: replies in Telugu, Hindi or English, even at 11 PM.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://kalpalabs.dpdns.org/og.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Privacy notice", "url": "https://kalpalabs.dpdns.org/privacy", "inLanguage": ["en", "te", "hi"], "dateModified": "2026-11-27", "publisher": {"@id": "https://kalpalabs.dpdns.org/#org"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Privacy notice", "url": "https://kalpalabs.dpdns.org/privacy", "inLanguage": ["en", "te", "hi"], "dateModified": "2026-12-13", "publisher": {"@id": "https://kalpalabs.dpdns.org/#org"}}</script>
 <!-- perf: fonts preloaded and body font "optional" (as on the home page) so text does not jump when they arrive (CLS was 0.10-0.12) -->
 <link rel="preload" href="/fonts/rozha-one-latin-400-normal.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/fonts/anek-latin-latin-600-normal.woff" as="font" type="font/woff" crossorigin>
@@ -33,7 +32,9 @@
 @font-face{font-family:"Anek Latin";src:url(/fonts/anek-latin-latin-600-normal.woff) format("woff");font-weight:400 600;font-display:optional}
 @font-face{font-family:"Anek Telugu";src:url(/fonts/anek-telugu-telugu-400-normal.woff) format("woff");font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC}
 :root{--bg:#F2EEE3;--panel:#FCFAF4;--fg:#1E2A1F;--muted:#5A6152;--rule:#DCD5C3;--accent:#2F6A3A;--accent-fg:#fff;--gold:#C38E12}
-@media (prefers-color-scheme:dark){:root{--bg:#141A15;--panel:#1C241D;--fg:#EEE8D8;--muted:#A9AE9E;--rule:#2E3A2F;--accent:#7DB462;--accent-fg:#10170F}}
+/* polish 10 (17 Dec 2026 audit): tokens.css values. The page is cream like the home page (data-theme="light", Akhil 31 Oct);
+   the dark block applies only if a page ever drops that attribute, and then in the same greens as tokens.css. */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0F1912;--panel:#16231A;--fg:#ECE7D8;--muted:#A8B39B;--rule:#2A3A2D;--accent:#8FCB8C;--accent-fg:#0F1912;--gold:#E8B64A}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -77,7 +78,7 @@ footer{color:var(--muted);font-size:14px;text-align:center}
 <section id="en" lang="en">
 <h2>English</h2>
 <h3>Who we are</h3>
-<p>Kalpa Labs, a sole proprietorship of Akhil Kanigicharla, Hyderabad, Telangana, India. Grievance officer: Akhil Kanigicharla, Proprietor, <a href="mailto:aakhiil51458@gmail.com">aakhiil51458@gmail.com</a>. He answers every data question and complaint.</p>
+<p>Kalpa Labs, a sole proprietorship of Akhil Kanigicharla, Hyderabad, Telangana, India. Grievance officer: Akhil Kanigicharla, Proprietor, <a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a>. He answers every data question and complaint.</p>
 <h3>What we collect and why</h3>
 <ul>
  <li><b>Contact form:</b> what you need, your name and your WhatsApp number, and your tick on the consent box. Why: to reply to your request on WhatsApp or by phone.</li>
@@ -103,7 +104,7 @@ footer{color:var(--muted);font-size:14px;text-align:center}
 <h3>How long we keep it</h3>
 <p>Form and callback details are deleted 12 months after our last contact with you, unless you become a customer. Payment and order records (email, phone, payment ID, amount, date) are kept for as long as Indian tax and accounts law requires, then deleted. BotBhai clients' data is kept as their signed agreement says.</p>
 <h3>Delete or stop, with one message</h3>
-<p>Email <a href="mailto:aakhiil51458@gmail.com?subject=Delete%20my%20data">aakhiil51458@gmail.com</a> or reply <b>DELETE</b> on WhatsApp to any message from us. We stop contacting you, delete your details and tell you when it is done. Saying no never stops you from using the site or the chat.</p>
+<p>Email <a href="mailto:hustlerlobo29@gmail.com?subject=Delete%20my%20data">hustlerlobo29@gmail.com</a> or reply <b>DELETE</b> on WhatsApp to any message from us. We stop contacting you, delete your details and tell you when it is done. Saying no never stops you from using the site or the chat.</p>
 <h3>Your rights</h3>
 <p>You can ask to see a summary of your data and who it was shared with, correct it, delete it, or name someone to act for you if you die or cannot act. Write to the email above. We acknowledge within 48 hours and resolve it within one month.</p>
 <h3>Complaints</h3>
@@ -116,7 +117,7 @@ footer{color:var(--muted);font-size:14px;text-align:center}
 <section id="te" lang="te" class="te">
 <h2>తెలుగు</h2>
 <h3>మేము ఎవరు</h3>
-<p>Kalpa Labs, అఖిల్ కనిగిచర్ల యాజమాన్య సంస్థ, హైదరాబాద్, తెలంగాణ, భారతదేశం. మీ డేటా గురించి ప్రతి ప్రశ్నకు, ఫిర్యాదుకు అఖిల్ జవాబు ఇస్తారు: <a href="mailto:aakhiil51458@gmail.com">aakhiil51458@gmail.com</a>.</p>
+<p>Kalpa Labs, అఖిల్ కనిగిచర్ల యాజమాన్య సంస్థ, హైదరాబాద్, తెలంగాణ, భారతదేశం. మీ డేటా గురించి ప్రతి ప్రశ్నకు, ఫిర్యాదుకు అఖిల్ జవాబు ఇస్తారు: <a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a>.</p>
 <h3>మేము ఏమి సేకరిస్తాము, ఎందుకు</h3>
 <ul>
  <li><b>కాంటాక్ట్ ఫారం:</b> మీకు ఏమి కావాలి, మీ పేరు, మీ WhatsApp నంబర్, సమ్మతి బాక్స్‌లో మీ టిక్. ఎందుకు: మీ అభ్యర్థనకు WhatsAppలో లేదా ఫోన్‌లో జవాబు ఇవ్వడానికి.</li>
@@ -137,7 +138,7 @@ footer{color:var(--muted);font-size:14px;text-align:center}
 <h3>ఎంత కాలం ఉంచుతాము</h3>
 <p>మీతో చివరి సంప్రదింపు తర్వాత 12 నెలలకు ఫారం, కాల్‌బ్యాక్ వివరాలు తొలగిస్తాము, మీరు కస్టమర్ అయితే తప్ప. కస్టమర్ వివరాలు మీ సర్వీస్ ఒప్పందం ప్రకారం ఉంటాయి.</p>
 <h3>ఒక్క మెసేజ్‌తో తొలగించండి లేదా ఆపండి</h3>
-<p><a href="mailto:aakhiil51458@gmail.com?subject=Delete%20my%20data">aakhiil51458@gmail.com</a>కు ఈమెయిల్ చేయండి, లేదా మా ఏ WhatsApp మెసేజ్‌కైనా <b>DELETE</b> అని జవాబు ఇవ్వండి. మేము సంప్రదించడం ఆపి, మీ వివరాలు తొలగించి, పూర్తయిందని చెబుతాము. "వద్దు" అన్నా సైట్, చాట్ వాడుకోవచ్చు.</p>
+<p><a href="mailto:hustlerlobo29@gmail.com?subject=Delete%20my%20data">hustlerlobo29@gmail.com</a>కు ఈమెయిల్ చేయండి, లేదా మా ఏ WhatsApp మెసేజ్‌కైనా <b>DELETE</b> అని జవాబు ఇవ్వండి. మేము సంప్రదించడం ఆపి, మీ వివరాలు తొలగించి, పూర్తయిందని చెబుతాము. "వద్దు" అన్నా సైట్, చాట్ వాడుకోవచ్చు.</p>
 <h3>మీ హక్కులు</h3>
 <p>మీ డేటా సారాంశం, అది ఎవరితో పంచుకున్నామో చూడమని, సరిచేయమని, తొలగించమని అడగవచ్చు; మీ తరఫున పని చేయడానికి ఒకరిని నామినేట్ చేయవచ్చు. పై ఈమెయిల్‌కు రాయండి. 48 గంటల్లో జవాబు, 30 రోజుల్లో పూర్తి.</p>
 <h3>ఫిర్యాదులు</h3>
@@ -150,7 +151,7 @@ footer{color:var(--muted);font-size:14px;text-align:center}
 <section id="hi" lang="hi" class="hi">
 <h2>हिन्दी</h2>
 <h3>हम कौन हैं</h3>
-<p>Kalpa Labs, अखिल कनिगिचर्ला की एकल स्वामित्व फर्म, हैदराबाद, तेलंगाना, भारत। आपके डेटा से जुड़े हर सवाल और शिकायत का जवाब अखिल देते हैं: <a href="mailto:aakhiil51458@gmail.com">aakhiil51458@gmail.com</a>।</p>
+<p>Kalpa Labs, अखिल कनिगिचर्ला की एकल स्वामित्व फर्म, हैदराबाद, तेलंगाना, भारत। आपके डेटा से जुड़े हर सवाल और शिकायत का जवाब अखिल देते हैं: <a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a>।</p>
 <h3>हम क्या लेते हैं और क्यों</h3>
 <ul>
  <li><b>संपर्क फ़ॉर्म:</b> आपको क्या चाहिए, आपका नाम, आपका WhatsApp नंबर और सहमति बॉक्स पर आपका टिक। क्यों: आपके अनुरोध का जवाब WhatsApp या फ़ोन पर देने के लिए।</li>
@@ -171,7 +172,7 @@ footer{color:var(--muted);font-size:14px;text-align:center}
 <h3>कितने समय तक रखते हैं</h3>
 <p>आपसे आख़िरी संपर्क के 12 महीने बाद फ़ॉर्म और कॉलबैक की जानकारी मिटा दी जाती है, जब तक आप ग्राहक न बनें। ग्राहक की जानकारी आपके सेवा अनुबंध के अनुसार रहती है।</p>
 <h3>एक संदेश से मिटाएँ या रोकें</h3>
-<p><a href="mailto:aakhiil51458@gmail.com?subject=Delete%20my%20data">aakhiil51458@gmail.com</a> पर ईमेल करें, या हमारे किसी भी WhatsApp संदेश पर <b>DELETE</b> लिखें। हम संपर्क बंद करेंगे, आपकी जानकारी मिटाएँगे और पूरा होने पर बताएँगे। "ना" कहने पर भी आप साइट और चैट इस्तेमाल कर सकते हैं।</p>
+<p><a href="mailto:hustlerlobo29@gmail.com?subject=Delete%20my%20data">hustlerlobo29@gmail.com</a> पर ईमेल करें, या हमारे किसी भी WhatsApp संदेश पर <b>DELETE</b> लिखें। हम संपर्क बंद करेंगे, आपकी जानकारी मिटाएँगे और पूरा होने पर बताएँगे। "ना" कहने पर भी आप साइट और चैट इस्तेमाल कर सकते हैं।</p>
 <h3>आपके अधिकार</h3>
 <p>आप अपने डेटा का सारांश और यह किसके साथ साझा हुआ, देखने, सुधारने या मिटाने को कह सकते हैं, और अपनी ओर से काम करने के लिए किसी को नामित कर सकते हैं। ऊपर के ईमेल पर लिखें। 48 घंटे में जवाब, 30 दिन में काम पूरा।</p>
 <h3>शिकायत</h3>
@@ -184,7 +185,7 @@ footer{color:var(--muted);font-size:14px;text-align:center}
 <section id="tenglish" lang="en">
 <h2>Tenglish</h2>
 <h3>Memu evaru</h3>
-<p>Kalpa Labs, Akhil Kanigicharla gari proprietorship, Hyderabad, Telangana. Mee data gurinchi prathi question ki, complaint ki Akhil reply istaru: <a href="mailto:aakhiil51458@gmail.com">aakhiil51458@gmail.com</a>.</p>
+<p>Kalpa Labs, Akhil Kanigicharla gari proprietorship, Hyderabad, Telangana. Mee data gurinchi prathi question ki, complaint ki Akhil reply istaru: <a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a>.</p>
 <h3>Memu emi teesukuntamu, enduku</h3>
 <ul>
  <li><b>Contact form:</b> meeku emi kavali, mee peru, mee WhatsApp number, consent box lo mee tick. Enduku: mee request ki WhatsApp lo leda phone lo reply ivvadaniki.</li>
@@ -205,7 +206,7 @@ footer{color:var(--muted);font-size:14px;text-align:center}
 <h3>Entha kalam unchutamu</h3>
 <p>Meetho last contact tarvata 12 months ki form, callback details delete chestamu, meeru customer aite tappa. Customer details mee service agreement prakaram untayi.</p>
 <h3>Okka message tho delete leda stop</h3>
-<p><a href="mailto:aakhiil51458@gmail.com?subject=Delete%20my%20data">aakhiil51458@gmail.com</a> ki email cheyandi, leda maa e WhatsApp message ki aina <b>DELETE</b> ani reply ivvandi. Memu contact aapi, mee details delete chesi, ayipoyindi ani cheptamu. "Vaddu" annaa site, chat vaadukovachu.</p>
+<p><a href="mailto:hustlerlobo29@gmail.com?subject=Delete%20my%20data">hustlerlobo29@gmail.com</a> ki email cheyandi, leda maa e WhatsApp message ki aina <b>DELETE</b> ani reply ivvandi. Memu contact aapi, mee details delete chesi, ayipoyindi ani cheptamu. "Vaddu" annaa site, chat vaadukovachu.</p>
 <h3>Mee rights</h3>
 <p>Mee data summary, adi evaritho share chesamo chudamani, correct cheyamani, delete cheyamani adagavachu; mee taraphuna act cheyadaniki okarini nominate cheyavachu. Paina email ki rayandi. 48 hours lo reply, 30 days lo complete.</p>
 <h3>Complaints</h3>
@@ -218,7 +219,7 @@ footer{color:var(--muted);font-size:14px;text-align:center}
 <section id="hinglish" lang="en">
 <h2>Hinglish</h2>
 <h3>Hum kaun hain</h3>
-<p>Kalpa Labs, Akhil Kanigicharla ki proprietorship firm, Hyderabad, Telangana. Aapke data ke har sawaal aur complaint ka jawab Akhil dete hain: <a href="mailto:aakhiil51458@gmail.com">aakhiil51458@gmail.com</a>.</p>
+<p>Kalpa Labs, Akhil Kanigicharla ki proprietorship firm, Hyderabad, Telangana. Aapke data ke har sawaal aur complaint ka jawab Akhil dete hain: <a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a>.</p>
 <h3>Hum kya lete hain aur kyun</h3>
 <ul>
  <li><b>Contact form:</b> aapko kya chahiye, aapka naam, aapka WhatsApp number aur consent box par aapka tick. Kyun: aapki request ka jawab WhatsApp ya phone par dene ke liye.</li>
@@ -239,7 +240,7 @@ footer{color:var(--muted);font-size:14px;text-align:center}
 <h3>Kitne time tak rakhte hain</h3>
 <p>Aapse last contact ke 12 mahine baad form aur callback details delete kar dete hain, jab tak aap customer na banein. Customer details aapke service agreement ke hisaab se rehti hain.</p>
 <h3>Ek message se delete ya stop</h3>
-<p><a href="mailto:aakhiil51458@gmail.com?subject=Delete%20my%20data">aakhiil51458@gmail.com</a> par email kariye, ya hamare kisi bhi WhatsApp message par <b>DELETE</b> likhiye. Hum contact band karenge, aapki details delete karenge aur ho jaane par batayenge. "Na" kehne par bhi aap site aur chat use kar sakte hain.</p>
+<p><a href="mailto:hustlerlobo29@gmail.com?subject=Delete%20my%20data">hustlerlobo29@gmail.com</a> par email kariye, ya hamare kisi bhi WhatsApp message par <b>DELETE</b> likhiye. Hum contact band karenge, aapki details delete karenge aur ho jaane par batayenge. "Na" kehne par bhi aap site aur chat use kar sakte hain.</p>
 <h3>Aapke rights</h3>
 <p>Aap apne data ka summary aur woh kisse share hua, dekhne, sahi karne ya delete karne ko keh sakte hain, aur apni taraf se kaam karne ke liye kisi ko nominate kar sakte hain. Upar wale email par likhiye. 48 ghante mein jawab, 30 din mein kaam poora.</p>
 <h3>Complaint</h3>

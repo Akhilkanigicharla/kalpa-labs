@@ -24,7 +24,7 @@ import os
 import re
 import urllib.error
 import urllib.request
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 import affiliate
@@ -141,7 +141,7 @@ def telugu_title(offer_id: str, en: str, name_te: str, env: dict, cache: dict, c
         except (urllib.error.URLError, TimeoutError, OSError, ValueError, KeyError, IndexError, TypeError):
             continue
         if not title_ok(te, en):
-            cache[offer_id] = {"en": en, "te": te, "by": model, "at": (now or datetime.utcnow()).strftime("%Y-%m-%d %H:%M UTC")}
+            cache[offer_id] = {"en": en, "te": te, "by": model, "at": (now or datetime.now(timezone.utc)).strftime("%Y-%m-%d %H:%M UTC")}
             return te, model
     return template_title(en, name_te), "template"
 

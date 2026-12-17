@@ -374,3 +374,44 @@ class TestAuditFixes(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestAuditFixes2(Base):
+    """17 Dec 2026 audit, second pass."""
+
+    def test_wait_verdict_is_not_posted_as_todays_deal(self):
+        r = self.go([product(1, price="1700"), product(2)], f"{DAY} 09:05")
+        self.assertEqual(len(self.sent), 1)
+        self.assertIn("X2", self.sent[0])
+        self.assertEqual((r["waiting"], r["refused"]), (["p1"], []))  # skipped, not a gate failure
+        self.assertTrue(any(line.startswith("SKIPPED p1") for line in self.lines))
+        self.assertNotIn(verdict.WAIT, "\n".join(self.sent))
+
+    def test_says_wait_only_for_the_wait_line(self):
+        today = date.fromisoformat(DAY)
+        self.assertTrue(verdict.says_wait(product(1, price="1700"), today))
+        self.assertFalse(verdict.says_wait(product(1), today))
+        self.assertFalse(verdict.says_wait(product(1, price="oops"), today))  # bad data: the gate refuses it instead
+        self.assertFalse(verdict.says_wait(card(), today))
+
+    def test_day_report_counts_posts_against_the_target(self):
+        self.go([product(1)], f"{DAY} 09:05")
+        early = channel.day_report(self.state, post.parse_ist(f"{DAY} 12:00"))
+        self.assertIn(f"1 of {channel.MAX_PER_DAY}", early)
+        self.assertNotIn("UNDER TARGET", early)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "summary.md"
+            os.environ["GITHUB_STEP_SUMMARY"] = str(path)
+            try:
+                late = channel.day_report(self.state, post.parse_ist(f"{DAY} 23:59"))
+            finally:
+                del os.environ["GITHUB_STEP_SUMMARY"]
+            self.assertIn("UNDER TARGET", late)
+            self.assertIn("Telugu Deals", path.read_text(encoding="utf-8"))
+
+    def test_config_has_no_dead_keys_and_short_link_list_matches_the_gate(self):
+        code = (channel.HERE / "picker.py").read_text(encoding="utf-8") + (channel.HERE / "channel.py").read_text(encoding="utf-8")
+        cfg = channel.load_json(channel.HERE / "picker.json")
+        self.assertEqual([k for k in cfg if not k.startswith("_") and f'"{k}"' not in code], [])
+        for host in channel.SHORTLINK_HOSTS:
+            self.assertNotIn(host, ["bit.ly", "tinyurl.com"], "generic shorteners are refused by post.py")

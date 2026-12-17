@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { compareRegimes, emi, fd, gratuity, gst, hra, incomeTax, ppf, rd, RULES, salary, sip, inr, inrPaise } from "./fin";
+import { compareRegimes, profTaxMonthly, emi, fd, gratuity, gst, hra, incomeTax, ppf, rd, RULES, salary, sip, inr, inrPaise } from "./fin";
 
 describe("income tax, tax year 2026-27 (A15 fixtures)", () => {
   const cases: [number, number, number][] = [
@@ -78,6 +78,13 @@ describe("other calculators (A16)", () => {
     expect(s.gross).toBe(1178400);
     expect(s.tax).toBe(0);                      // taxable ≤ ₹12L after ₹75,000 standard deduction
     expect(s.inHandMonth).toBe(Math.round((1178400 - 21600 - 2400) / 12));
+  });
+  it("charges Telangana professional tax by slab and never shows a negative take-home (17 Dec 2026 audit)", () => {
+    expect([10000, 15000, 15001, 20000, 20001].map(profTaxMonthly)).toEqual([0, 0, 150, 150, 200]);
+    expect(salary(0)).toMatchObject({ profTax: 0, inHandMonth: 0 });
+    expect(salary(180000, { basicPct: 0.5 }).profTax).toBe(0);    // ₹14,100 a month after employer PF
+    expect(salary(240000, { basicPct: 0.5 }).profTax).toBe(1800); // ₹18,920 a month → ₹150
+    for (const ctc of [0, 1, 1000, 50000, 200000]) expect(salary(ctc).inHandMonth).toBeGreaterThanOrEqual(0);
   });
   it("Indian number format", () => {
     expect(inr(2323391)).toBe("₹23,23,391");

@@ -295,7 +295,7 @@ const files = [];
 for (const [dk, d] of Object.entries(DIRS)) for (const [sk, [body, sc, w, h]] of Object.entries(SURF)) for (const theme of ["light", "dark"]) {
   const f = path.join(out, `${dk}-${sk}-${theme}.html`);
   writeFileSync(f, `<!doctype html><html lang="en" data-theme="${theme}"><head><meta charset="utf-8"><title>${d.name} · ${sk}</title><style>${css(d)}${sc(dk)}</style></head><body>${body(dk)}</body></html>`);
-  files.push({ f, w, h, name: `${dk}-${sk}-${theme}` });
+  files.push({ f, w, h, name: `${dk}-${sk}-${theme}`, ui: dk === "harbor" ? "Inter" : "Figtree" });
 }
 console.log(`wrote ${files.length} pages to ${out}`);
 
@@ -303,11 +303,11 @@ if (process.argv.includes("--shots")) {
   const { chromium } = await import(path.join(NM, "playwright/index.mjs"));
   const shots = path.join(here, "shots"); mkdirSync(shots, { recursive: true });
   const browser = await chromium.launch();
-  for (const { f, w, h, name } of files) {
+  for (const { f, w, h, name, ui } of files) {
     const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 2 });
     await page.goto(`file://${f}`); await page.evaluate(() => document.fonts.ready);
     const fam = await page.evaluate(() => [...document.fonts].filter((x) => x.status === "loaded").map((x) => x.family));
-    if (fam.length < 2) throw new Error(`${name}: fonts did not load (${fam.join(", ")})`);
+    if (!fam.includes(ui)) throw new Error(`${name}: the ${ui} font did not load (${fam.join(", ") || "none"})`);
     await page.screenshot({ path: path.join(shots, `${name}.png`), fullPage: true });
     await page.close();
   }

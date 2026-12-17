@@ -66,6 +66,15 @@ def main():
             assert pg.inner_text("#e-business") == "" and pg.inner_text("#e-owner_name") == ""
             taps_ok(pg)
             print(f"  ✓ [{scheme}] worst-case input (long Telugu+emoji, <script>, 900-minute service, look-alike link) caught; add/remove rows")
+            # audit 17 Dec 2026 (UX pattern 6, L4): the half-filled form survives a reload; consent is never kept; 3 step labels
+            pg.wait_for_timeout(500); assert "Saved on this phone" in pg.inner_text("#saved")
+            pg.reload(); pg.wait_for_selector("#svcs .svc")
+            assert pg.input_value("#owner_email") == "owner@example.com" and pg.input_value("#open") == "09:30"
+            assert pg.input_value("#svcs .svc >> nth=0 >> [data-k=name]") == "Haircut (men)" and pg.locator("#svcs .svc").count() == 3
+            assert pg.get_attribute("#days .chip >> nth=2", "aria-pressed") == "true" and not pg.is_checked("#consent")
+            assert pg.locator(".step").count() == 3 and "Step 1 of 3" in pg.inner_text(".step >> nth=0")
+            taps_ok(pg)
+            print(f"  ✓ [{scheme}] reload keeps the draft (consent not kept); Step 1/2/3 of 3 labels")
             assert not errs, errs
             pg.close()
 

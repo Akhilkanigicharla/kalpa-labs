@@ -103,6 +103,11 @@ function invoiceHTML(inv, seller, { now = new Date(), sample = false } = {}) {
 <p class="noprint"><a class="btn" href="${esc(link)}">Pay with a UPI app on this phone</a></p>
 <p class="muted small">Please write <b class="mono">${esc(inv.number)}</b> in the note if you pay another way.</p></div></section>`;
   } else if (due) pay = `<section class="pay"><div><p class="eyebrow">How to pay</p><p>Please contact us to pay: ${esc(seller.phone || seller.email || "")}. Quote <b class="mono">${esc(inv.number)}</b>.</p></div></section>`;
+  // Payments case 3 / row 117 (audit 17 Dec 2026): a salon that already paid is told what happens, so it never pays twice.
+  if (due && !sample) {
+    const reach = seller.email || seller.phone;
+    pay += `<p class="note already">Paid already? ${reach ? `Send your UPI reference (UTR) to <b>${esc(reach)}</b>` : "Reply to the message that brought you this link with your UPI reference (UTR)"}. We mark it within 1 working day and send you a "Payment received" message; there is no need to pay again.</p>`;
+  }
   const late = overdueDays(inv, now);
   const stamp = sample ? `<p class="stamp late">Sample only: do not pay</p>` : inv.status === "paid" ? `<p class="stamp paid">Paid on ${esc(nice(inv.paid_on))}${inv.paid_ref ? ` · UPI ref ${esc(inv.paid_ref)}` : ""}</p>`
     : inv.status === "void" ? `<p class="stamp void">Cancelled: this invoice is void</p>`
@@ -112,6 +117,7 @@ function invoiceHTML(inv, seller, { now = new Date(), sample = false } = {}) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Invoice ${esc(inv.number)}</title>
 <link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/tap.css"><script src="/tap.js" defer></script>
 <style>
 :root{${TOKENS_LIGHT};--f-display:"Rozha One","Noto Serif",Georgia,serif;--f-body:"Anek Latin",ui-sans-serif,system-ui,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
 --temple:radial-gradient(circle at 7px 5px,var(--gold) 2.4px,transparent 2.8px) 0 0/14px 10px,radial-gradient(ellipse 3.2px 2px at 3.5px 5px,var(--leaf,#5E9E4C) 90%,transparent) 0 0/7px 10px}

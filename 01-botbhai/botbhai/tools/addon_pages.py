@@ -38,7 +38,8 @@ def esc(s):
 
 CSS_PAGE = """
 @font-face{font-family:"Rozha One";src:url(/fonts/rozha-one-latin-400-normal.woff) format("woff");font-display:swap}
-@font-face{font-family:"Anek Latin";src:url(/fonts/anek-latin-latin-600-normal.woff) format("woff");font-weight:400 600;font-display:swap}
+@font-face{font-family:"Anek Latin";src:url(/fonts/anek-latin-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Anek Latin";src:url(/fonts/anek-latin-latin-600-normal.woff) format("woff");font-weight:600;font-display:swap}
 @font-face{font-family:"Anek Latin";src:url(/fonts/anek-latin-latin-700-normal.woff) format("woff");font-weight:700;font-display:swap}
 @font-face{font-family:"Anek Telugu";src:url(/fonts/anek-telugu-telugu-400-normal.woff) format("woff");font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC}
 *{box-sizing:border-box}
@@ -58,7 +59,7 @@ h2{font:400 22px/1.2 var(--f-display);margin:28px 0 8px}
 h3{font-size:17px;margin:0 0 4px}
 .card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-m);padding:16px;margin:10px 0;box-shadow:var(--shadow)}
 .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.price{font:600 28px/1.1 var(--f-mono);color:var(--l1);margin:6px 0}
+.price{font:600 28px/1.1 var(--f-body);font-variant-numeric:tabular-nums;color:var(--l1);margin:6px 0}
 .price.ask{font:700 18px/1.3 var(--f-body)}
 .note{font-size:14px;color:var(--muted)}
 .btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 16px;border-radius:var(--r-s);background:var(--accent);color:var(--accent-fg);font-weight:700;text-decoration:none;margin-top:10px;text-align:center}
@@ -67,7 +68,7 @@ ul.ticks,ol.steps{padding-left:24px}ul.ticks li,ol.steps li{margin:8px 0}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{border-top:1px solid var(--rule);padding:10px 8px;text-align:left;vertical-align:top}
 th{font-weight:700}
-td.n{font-family:var(--f-mono);white-space:nowrap}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 details{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-s);margin:8px 0}
 summary{cursor:pointer;min-height:48px;display:flex;align-items:center;padding:8px 16px;font-weight:600}
 details p{margin:0;padding:0 16px 16px}

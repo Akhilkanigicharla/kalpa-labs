@@ -3,6 +3,7 @@ import { expect, test } from "vitest";
 import { onRequestPost } from "./razorpay-webhook";
 import { onRequestGet as kit } from "./kit";
 import { onRequestGet as guide } from "./kit-guide";
+import { telegramNotify, webhookLog } from "./_store";
 
 const kv = () => { const m = new Map<string, string>(); return { get: async (k: string) => m.get(k) ?? null, put: async (k: string, v: string) => { m.set(k, v); } }; };
 async function sign(body: string, secret: string) {
@@ -25,4 +26,18 @@ test("webhook → status → stamped guide, end to end through the Pages handler
   expect((await guide({ request: new Request("https://x/api/kit-guide?p=pay_TESTnotpaid0001"), env })).status).toBe(404);
   const forged = await onRequestPost({ request: new Request("https://x/api/razorpay-webhook", { method: "POST", body, headers: { "x-razorpay-signature": "00" } }), env });
   expect(forged.status).toBe(401);
+});
+
+test("owner alerts go to Telegram only when both settings look right, and the log line holds nothing personal", async () => {
+  expect(telegramNotify({})).toBeUndefined();
+  expect(telegramNotify({ ALERT_BOT_TOKEN: "nonsense", ALERT_CHAT_ID: "123456" })).toBeUndefined();
+  const calls: [string, RequestInit][] = [];
+  const fake = (async (u: string, i: RequestInit) => { calls.push([u, i]); return new Response("{}"); }) as unknown as typeof fetch;
+  await telegramNotify({ ALERT_BOT_TOKEN: "123456:FAKE_fake_FAKE_fake_FAKE_0", ALERT_CHAT_ID: "987654" }, fake)!("hello");
+  expect(calls[0][0]).toBe("https://api.telegram.org/bot123456:FAKE_fake_FAKE_fake_FAKE_0/sendMessage");
+  expect(JSON.parse(String(calls[0][1].body))).toMatchObject({ chat_id: "987654", text: "hello" });
+  const line = JSON.parse(webhookLog(JSON.stringify({ event: "payment.captured", payload: { payment: { entity: { id: "pay_X", email: "a@b.in" } } } }), { status: 200, result: "delivered" }));
+  expect(line).toMatchObject({ fn: "razorpay-webhook", event: "payment.captured", status: 200, result: "delivered" });
+  expect(JSON.stringify(line)).not.toMatch(/a@b\.in|pay_X/);
+  expect(JSON.parse(webhookLog("{not json", { status: 400, result: "bad json" })).event).toBe("unreadable");
 });

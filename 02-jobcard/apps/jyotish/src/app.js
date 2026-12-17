@@ -10,7 +10,9 @@
     set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode: ignore */ } },
     del(k) { try { localStorage.removeItem(k); } catch { /* ignore */ } },
   };
-  let lang = I.LANGS.includes(store.get(KEY.lang)) ? store.get(KEY.lang) : 'en';
+  // Nothing saved yet: start in the phone's own language when it is Telugu or Hindi (audit 17 Dec 2026, law L19).
+  const phoneLang = () => { try { const l = String(navigator.language || '').slice(0, 2).toLowerCase(); return I.LANGS.includes(l) ? l : 'en'; } catch { return 'en'; } };
+  let lang = I.LANGS.includes(store.get(KEY.lang)) ? store.get(KEY.lang) : phoneLang();
   const t = (k, v) => I.t(lang, k, v);
   const L = (obj) => obj[lang] || obj.en; // pick a label from a {en,te,hi} object
 
@@ -64,6 +66,8 @@
     if (v !== 'other') { const c = D.CITIES[Number(v)]; return { lat: c.lat, lon: c.lon, tz: c.tz }; }
     return { lat: parseFloat($(latId).value), lon: parseFloat($(lonId).value), tz: $(tzId).value.trim() };
   }
+  // Plain words in the chosen language for a bad entry (audit 17 Dec 2026, UX 9), never core.js's English sentence.
+  const errText = (err) => t('errPrefix', { e: t(err && err.code && I.T['e_' + err.code] ? 'e_' + err.code : 'e_other') });
   let lastChart = null;
   function onStar(e) {
     e.preventDefault();
@@ -76,7 +80,7 @@
       else store.del(KEY.birth);
       renderStar();
     } catch (err) {
-      $('star-err').textContent = t('errPrefix', { e: err.message });
+      $('star-err').textContent = errText(err);
     }
   }
   function kv(label, ...value) { return h('div', { class: 'kv' }, h('dt', null, label), h('dd', null, ...value)); }
@@ -156,12 +160,9 @@
   }
 
   /* ---------- naming kit (₹199, sold on the Kalpa site's pay page; the unlock is kept in this browser) ---------- */
-  function kitPaid() {
-    try {
-      const u = JSON.parse(store.get('kalpa-unlock:naming-kit') || 'null');
-      return !!(u && u.item === 'naming-kit' && /^pay_[A-Za-z0-9]{6,40}$/.test(String(u.pid)) && /^[a-f0-9]{32}$/.test(String(u.sig)));
-    } catch { return false; }
-  }
+  // The kit is off sale. Before it opens, wire the server check (POST /apps/api/unlock, as Kalpa Photo Studio does) and pass
+  // its answer here; until then no unlock stored in this browser opens the kit, so one typed by hand gets nothing.
+  function kitPaid() { return K.kitUnlocked(store.get('kalpa-unlock:naming-kit'), false); }
   function kitDate(iso) {
     return new Intl.DateTimeFormat(lang + '-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso + 'T00:00Z'));
   }
@@ -217,7 +218,7 @@
       });
       $('d-list').replaceChildren(...(items.length ? items : [h('li', { class: 'card muted' }, t('noDays'))]));
     } catch (err) {
-      $('days-err').textContent = t('errPrefix', { e: err.message });
+      $('days-err').textContent = errText(err);
     }
   }
 
@@ -260,8 +261,19 @@
       lang = b.dataset.lang; store.set(KEY.lang, lang); applyLabels(); renderStar();
     }));
     $('theme').addEventListener('click', toggleTheme);
+    // Delete keeps the old details in memory for 10 seconds with an Undo button (audit 17 Dec 2026, UX 19).
+    let undoTimer = 0;
     $('clear').addEventListener('click', () => {
-      store.del(KEY.birth); $('b-remember').checked = false; $('cleared').textContent = t('cleared');
+      const old = store.get(KEY.birth), out = $('cleared');
+      store.del(KEY.birth); $('b-remember').checked = false;
+      clearTimeout(undoTimer);
+      if (!old) { out.textContent = t('cleared'); return; }
+      const undo = h('button', { type: 'button', class: 'btn ghost', id: 'undo-clear' }, t('undo'));
+      undo.addEventListener('click', () => {
+        clearTimeout(undoTimer); store.set(KEY.birth, old); $('b-remember').checked = true; out.textContent = t('restored');
+      });
+      out.replaceChildren(t('cleared'), ' ', undo);
+      undoTimer = setTimeout(() => { out.textContent = t('cleared'); }, 10000);
     });
     show(['names', 'days', 'about'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'star');
   }

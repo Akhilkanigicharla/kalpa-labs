@@ -6,7 +6,7 @@
   const status = document.getElementById('xf-status'), send = document.getElementById('xf-send');
   const FREE = /@(gmail|googlemail|yahoo|outlook|hotmail|live|icloud|rediffmail|proton|protonmail|aol|zoho|yandex)\.(com|co\.in|me)$/i;
   const rules = {
-    company: (i) => { const v = i.value.trim(); return v.length < 2 || v.length > 120 || /[<>]/.test(v) ? 'Enter your company name (2 to 120 characters).' : ''; },
+    company: (i) => { const v = i.value.trim(); return v.length < 2 || v.length > 120 || /[<>`]|\$[({]/.test(v) ? 'Enter your company name (2 to 120 characters).' : ''; },
     email: (i) => { const v = i.value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'Enter a valid email, like name@yourcompany.in.';
       return FREE.test(v) ? 'Use your work email, not a personal Gmail or Yahoo address.' : ''; },
@@ -59,6 +59,7 @@
         say('Please fix the marked field and send again.', true);
         const first = form.querySelector('[aria-invalid=true]'); if (first) first.focus();
       } else if (r.status === 429) say(body.error || 'Too many uploads from this network. Try again in an hour.', true);
+      else if (r.status === 503 && body.closed) say(body.error, true);  // intake not open yet: no Retry, nothing was kept
       else say("We couldn't save your file just now. Nothing was kept. Please try again.", true, true);
     } catch (e) {
       say(e.name === 'AbortError' ? 'The upload took too long. Nothing was kept. Check your connection and tap Retry.'

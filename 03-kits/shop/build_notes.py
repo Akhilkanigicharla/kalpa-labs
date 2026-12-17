@@ -26,6 +26,12 @@ JOIN = (f'<div class="card"><p><b>Two new notes a day, free:</b> join the Kalpa 
         f'<a class="btn alt" href="{CHANNEL}" rel="noopener" target="_blank">Join on Telegram</a></div>')
 
 
+def _subjects(kit):
+    """Syllabus line -> (subject, Telugu subject) from the exam's own file (the same file the kit and shop use)."""
+    d = next(x for x in S.exams() if x["id"] == kit)
+    return {t["en"]: (t["subject"], t["subject_te"]) for t in S.E.topics(d)}
+
+
 def notes(kit):
     d = json.loads((MEMORY / f"{EXAMS[kit][0]}.json").read_text(encoding="utf-8"))
     return [n for n in d["notes"] if str(n.get("en", "")).strip()]
@@ -35,10 +41,21 @@ def exam_page(kit, base):
     _, short, te_name = EXAMS[kit]
     ns = notes(kit)
     te = any(n.get("te") for n in ns)
-    cards = "".join(
-        f'<div class="card nt"><h3>{_h(n.get("topic") or n.get("line"))}</h3>'
-        + (f'<p class="te" lang="te">{_h(n["te"])}</p>' if n.get("te") else "")
-        + f'<p>{_h(n["en"])}</p></div>' for n in ns)
+    card = lambda n: (f'<div class="card nt"><h3>{_h(n.get("topic") or n.get("line"))}</h3>'
+                      + (f'<p class="te" lang="te">{_h(n["te"])}</p>' if n.get("te") else "")
+                      + f'<p>{_h(n["en"])}</p></div>')
+    # Audit 17 Dec 2026 (Laws of UX L8): up to 117 notes on one page with no way to jump. Notes are now grouped under the
+    # syllabus subject they belong to (from the exam's own syllabus file), with a jump list at the top.
+    groups = []
+    for n in ns:
+        sub = _subjects(kit).get(n.get("topic"), ("Other notes", ""))
+        if not groups or groups[-1][0] != sub:
+            groups.append((sub, []))
+        groups[-1][1].append(n)
+    jump = ('<nav class="card" aria-label="Subjects"><p><b>Jump to a subject</b></p><ul class="ticks">'
+            + "".join(f'<li><a href="#s{i + 1}">{_h(en)}</a> ({len(g)})</li>' for i, ((en, _t), g) in enumerate(groups)) + "</ul></nav>")
+    cards = "".join(f'<h2 id="s{i + 1}">{_h(en)}</h2>' + (f'<span class="te" lang="te">{_h(te_s)}</span>' if te_s else "")
+                    + "".join(card(n) for n in g) for i, ((en, te_s), g) in enumerate(groups))
     kit_link = (f'<a class="btn" href="{S._pre(base)}/{_h(kit)}/">See the {_h(short)} exam kit</a>'
                 if kit in S.CFG.get("official_checked", []) else "")
     body = f"""<header class="hero"><div class="wrap"><p class="crumb"><a href="{S._pre(base)}/notes/">All free notes</a></p>
@@ -48,7 +65,7 @@ def exam_page(kit, base):
 <div class="vine" aria-hidden="true"></div><main class="wrap">
 <div class="card"><p><b>How to use these:</b> read one note, close the page, and say the idea back in your own words. Come back to the
 same note after a day and again after a week.</p>{kit_link}</div>
-{JOIN}<h2>{len(ns)} notes, in syllabus order</h2>{cards}{JOIN}
+{JOIN}<p><b>{len(ns)} notes, in syllabus order.</b></p>{jump}{cards}{JOIN}
 <h2>How these were checked</h2><div class="card"><p>Every note was checked against the exam body's own syllabus and official
 sources, then by expert sources, and checked again in a full audit in December 2026. Spot a mistake? Write to us and we
 fix it. Check the official site for dates and changes.</p></div></main>"""

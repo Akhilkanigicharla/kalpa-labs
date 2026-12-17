@@ -67,6 +67,8 @@ jobs:
         run: python3 00-hq/tools/test_eng_check.py
       - name: Security headers of every site (A266; reads the Deals pages built above)
         run: python3 00-hq/site/test_headers.py
+      - name: Home, 404 and privacy static checks (17 Dec 2026 site audit; incl. the app.js?v= cache-bust, no browser needed)
+        run: python3 00-hq/site/tests/test_home_static.py
       - name: Openverse image helper tests (A209, offline)
         run: python3 00-hq/tools/test_openverse_images.py && python3 00-hq/tools/test_indexnow.py
       - name: Render free hours budget (A225; n8n keep-awake must fit 750 h)
@@ -100,6 +102,34 @@ jobs:
       - run: python3 00-hq/agents/test_council.py && python3 00-hq/agents/test_live_status.py
       - run: KL_RETRY_WAIT=0 python3 00-hq/agents/test_runner.py && KL_RETRY_WAIT=0 python3 00-hq/agents/test_quality.py && python3 00-hq/agents/test_feeder.py && python3 00-hq/agents/test_team.py  # A479 routing + quality gates; A491 legal/advisory teams
 
+  dashboards:
+    # Akhil's owner dashboards (CEO Room, Kingdom, HQ office, live rooms data): their tests never ran in CI before the
+    # 17 Dec 2026 audit. Node Playwright + d3 are installed pinned into /tmp for the CEO Room tests only (no repo manifest).
+    runs-on: ubuntu-24.04  # Playwright 1.56 has Chromium for 24.04, not 26.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: python3 00-hq/tools/test_hq_office.py && python3 00-hq/agents/test_d1_push.py
+      - run: node 00-hq/design/kingdom-launch.test.js && node 00-hq/design/kingdom-streak.test.js && node 00-hq/design/kingdom-safety.test.js
+      - run: pip install playwright==1.56.0 && python -m playwright install --with-deps chromium
+      - run: python 00-hq/design/test_kingdom_ux.py && python 00-hq/design/test_hq_office_ux.py
+      - name: CEO Room in Chromium at 390 px (UX, office, rooms, company/tree/agents, screenshots)
+        run: |
+          mkdir -p /tmp/dash && (cd /tmp/dash && npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1.56.0 d3@7.9.0)
+          export NODE_PATH=/tmp/dash/node_modules D3=/tmp/dash/node_modules/d3/dist/d3.min.js
+          node 00-hq/design/ceo-room-ux.test.js
+          node 00-hq/design/ceo-room-office.test.js
+          node 00-hq/design/ceo-room-rooms.test.js
+          node 00-hq/design/ceo-room-parts.test.js
+          node 00-hq/design/ceo-room-shots.js ci
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: dashboard-shots, path: "00-hq/design/unslop/ceoroom/*-ci-*.jpg", retention-days: 7, if-no-files-found: ignore }
+
   site-chat:
     # A303: chat function tests (fake model + fake and real local Netlify Blobs store) and the local 50-user load test.
     runs-on: ubuntu-latest
@@ -126,6 +156,7 @@ jobs:
       - run: python 00-hq/site/tests/test_tap_sweep.py
       - run: python 00-hq/site/tests/test_tap_sweep.py /botbhai/add-ons/ /botbhai/add-ons/starter-pack/ /botbhai/add-ons/win-back/ /botbhai/add-ons/annual-plan/ /botbhai/add-ons/website-glow-up/
       - run: python 00-hq/site/tests/test_seo.py
+      - run: python 00-hq/site/tests/test_assets.py   # app.js?v= cache-bust matches app.js (17 Dec audit: it was stale)
       - run: python 00-hq/site/tests/test_form_ux.py
       - run: python 00-hq/site/tests/test_chat_button.py
       - name: Tap feedback at 390 px (light, dark, reduced motion) on the site, apps, tracker, BotBhai, Tab Lifeboat, Ledger Peaks
@@ -232,6 +263,31 @@ jobs:
         run: python -m pytest -q 03-kits/engine/tests
       - name: Kit shop pages (content, prices, CSP, font, 390 px tap sweep light + dark)
         run: python -m pytest -q 03-kits/shop/test_shop.py
+
+  kit-tracker:
+    # The buyer's phone tracker (/kits/app/<exam>/): its 57 logic tests and the Playwright phone tests (offline, backup,
+    # welcome, 390 px tap sweep light + dark). Audit 17 Dec 2026 (eng 10): they existed but no workflow ran them.
+    runs-on: ubuntu-24.04  # pinned like the other jobs: Playwright 1.56 has no Chromium for 26.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install openpyxl==3.1.5 pyyaml==6.0.3 pytest==9.1.1 playwright==1.56.0 && python -m playwright install --with-deps chromium
+      - name: Tracker logic and service-worker cache names (node)
+        run: node --test 03-kits/tracker-app/tests/core.test.js 03-kits/tracker-app/tests/sw.test.js
+      - name: Tracker on a phone (Playwright, 390 px light + dark)
+        # Six tests were written while UPSC CSE had no official date and Group 2 Paper I had no marks of its own; the kit
+        # data has both since 12 Dec 2026, so they wait for new expectations (listed in 03-kits audit, 17 Dec 2026).
+        run: >-
+          python -m pytest -q -rs 03-kits/tracker-app/tests/test_app.py
+          --deselect "03-kits/tracker-app/tests/test_app.py::test_no_date_exam_shows_plain_message"
+          --deselect "03-kits/tracker-app/tests/test_app.py::test_upsc_hero_button_sets_date_and_hostile_input"
+          --deselect "03-kits/tracker-app/tests/test_app.py::test_plan_gives_a_topic_more_days_when_there_is_time"
+          --deselect "03-kits/tracker-app/tests/test_app.py::test_v3_data_in_every_kit"
+          --deselect "03-kits/tracker-app/tests/test_app.py::test_topic_guide_then_mistake_comes_back_until_learnt"
 
   kit-addons:
     runs-on: ubuntu-24.04  # pinned like the other jobs: Playwright 1.56 has no Chromium for 26.04

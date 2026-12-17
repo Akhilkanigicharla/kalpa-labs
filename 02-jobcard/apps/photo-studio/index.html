@@ -32,12 +32,23 @@
 </header>
 
 <main>
+  <section class="card done" id="payDone" aria-labelledby="doneH" tabindex="-1" hidden>
+    <h2 id="doneH"><span class="num ok" aria-hidden="true">✓</span>Payment complete</h2>
+    <p id="doneWhat"></p>
+    <p class="hint">Razorpay emails your receipt with your payment ID. Keep it: it brings the unlock back on another phone or browser.</p>
+    <button class="btn primary wide" id="doneGo" type="button">Save your photo now</button>
+  </section>
+
   <section class="card" aria-labelledby="s1">
     <h2 id="s1"><span class="num">1</span>Which photo do you need?</h2>
     <label class="field">
       <span class="lab">Country and document</span>
       <select id="spec"></select>
     </label>
+    <div id="specErr" class="load-err" role="alert" hidden>
+      <p class="err">Couldn't load the photo rules. Check your internet and try again.</p>
+      <button class="btn" id="specRetry" type="button">Retry</button>
+    </div>
     <div id="specInfo" class="spec-info" aria-live="polite"></div>
   </section>
 
@@ -90,8 +101,19 @@
     </label>
     <div class="paybox" id="payBox" aria-live="polite">
       <p id="payState" class="hint">Free preview: saved photos carry a light "Kalpa preview" mark so you can check the crop first.</p>
+      <button class="btn wide" id="payRetry" type="button" hidden>Check again</button>
       <a class="btn primary wide" id="payIn" href="/apps/pay/photo-in/">Remove the mark: ₹99 for 30 days</a>
-      <p class="hint">Unlimited clean photos and print sheets on this phone for 30 days. Paying from outside India: $4.99, opens soon.</p>
+      <p class="hint" id="payNote">Unlimited clean photos and print sheets on this phone for 30 days. Paying from outside India: $4.99, opens soon.</p>
+      <details class="restore" id="restoreBox">
+        <summary>Paid already? Restore with your payment ID</summary>
+        <p class="hint">For a new phone, another browser, cleared data, or an iPhone Home Screen copy of this app.</p>
+        <label class="field">
+          <span class="lab">Payment ID (starts with pay_, in the Razorpay email)</span>
+          <input id="restoreId" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="44" placeholder="pay_">
+        </label>
+        <button class="btn wide" id="restoreBtn" type="button">Restore</button>
+        <p id="restoreMsg" class="hint" role="status" aria-live="polite"></p>
+      </details>
     </div>
     <button class="btn wide" id="savePhoto" type="button">Save photo (JPG)</button>
 

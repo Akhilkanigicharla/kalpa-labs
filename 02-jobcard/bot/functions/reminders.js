@@ -33,6 +33,9 @@ async function sendTemplate(to, lang, count, names) {
 
 export async function runReminders({ now = Date.now() } = {}) {
   const today = istToday(now); const out = { technicians: 0, sent: 0, skipped: 0, failed: 0 };
+  // DPDP: message ids are only needed while Meta may still retry a webhook (up to 7 days), so keep 8 days (check 74)
+  try { await db(`wa_processed?at=lt.${encodeURIComponent(new Date(now - 8 * DAY).toISOString())}`, { method: "DELETE", prefer: "return=minimal" }); }
+  catch (e) { console.error("reminders purge", e.message); }
   const techs = await dbAll("technicians?select=id,name,phone,language,plan");
   for (const t of techs) {
     if (!REMINDER_PLANS.has(t.plan)) { out.skipped++; continue; }

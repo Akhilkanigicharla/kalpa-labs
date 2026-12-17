@@ -196,10 +196,16 @@ function templatesFor(setupId) {
   const dir = { salon: "salon", realestate: "realestate", gym: "gym", examkits: "examkits" }[setupId];
   return require(`../../setups/${dir}/templates.json`);
 }
+// ALLOW_UNSIGNED=1 lets a webhook through without WA_APP_SECRET, for a first local test only. It is ignored on any
+// deployed function (Netlify's production context, or any real cloud run), so a stray env var can't open the door
+// (audit 17 Dec 2026, row 41).
+function unsignedAllowed(env = process.env) {
+  return env.ALLOW_UNSIGNED === "1" && env.CONTEXT !== "production" && !env.AWS_LAMBDA_FUNCTION_NAME;
+}
 // Meta webhook signature (X-Hub-Signature-256 over the raw body). Fails closed without WA_APP_SECRET.
 function metaSignatureOk(event) {
   const secret = process.env.WA_APP_SECRET;
-  if (!secret) return process.env.ALLOW_UNSIGNED === "1"; // only for a first local test
+  if (!secret) return unsignedAllowed(); // only for a first local test
   const sig = (event.headers || {})["x-hub-signature-256"] || "";
   const raw = event.isBase64Encoded ? Buffer.from(event.body, "base64") : Buffer.from(event.body || "");
   const expected = "sha256=" + require("crypto").createHmac("sha256", secret).update(raw).digest("hex");
@@ -217,5 +223,5 @@ function metaHandshake(q = {}, want = process.env.WA_VERIFY_TOKEN) {
   const ok = q["hub.mode"] === "subscribe" && !!want && !!got && require("crypto").timingSafeEqual(h(got), h(String(want))) && /^[A-Za-z0-9_-]{1,128}$/.test(challenge);
   return ok ? { statusCode: 200, headers: text, body: challenge } : { statusCode: 403, headers: text, body: "forbidden" };
 }
-module.exports = { keyHash, metaHandshake, opsAlert, logError, metaSignatureOk, db, dbAll, json, enc, rateHit, turnstileOk, clientToken, istTodayIso, firstTime, forgetProcessed, inboxStatus, busySlots, bookSlot, setBookingStatus, applyCalendarEvents, saveLead, forgetMinor,
+module.exports = { unsignedAllowed, keyHash, metaHandshake, opsAlert, logError, metaSignatureOk, db, dbAll, json, enc, rateHit, turnstileOk, clientToken, istTodayIso, firstTime, forgetProcessed, inboxStatus, busySlots, bookSlot, setBookingStatus, applyCalendarEvents, saveLead, forgetMinor,
   graph, sendTemplate, sendText, sendImage, sendReply, cardUrl, alertOwner, templatesFor, tplParam, GRAPH };

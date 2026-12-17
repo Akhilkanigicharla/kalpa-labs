@@ -140,6 +140,16 @@ class TestUtm(unittest.TestCase):
 
     def test_short_links_are_left_alone(self):
         self.assertEqual(channel.add_utm("https://ekaro.in/abc", "d1", date(2026, 10, 25)), "https://ekaro.in/abc")
+        go = "https://kalpalabs.dpdns.org/go/E8gU"  # Kalpa's own short link (17 Dec 2026)
+        self.assertEqual(channel.add_utm(go, "d1", date(2026, 10, 25)), go)
+
+    def test_offer_post_with_a_kalpa_go_link_passes_the_gate(self):
+        from datetime import datetime
+        d = {"id": "cl1-20261218", "kind": "offer", "auto": True, "source": "cuelinks-offers", "store": "boAt",
+             "title_te": "boAt ఇయర్‌బడ్స్‌పై 50% వరకు తగ్గింపు", "title_en": "Up to 50% Off on boAt Earbuds",
+             "valid_until": "2026-12-25", "link": "https://kalpalabs.dpdns.org/go/E8gU", "date": "2026-12-18"}
+        text = post.shape(channel.build(d, datetime(2026, 12, 18, 12, 30)))["text"]
+        self.assertTrue(text.endswith("🔗 https://kalpalabs.dpdns.org/go/E8gU"))
 
     def test_normalise_strips_utm_and_case(self):
         self.assertEqual(channel.normalise("https://WWW.Amazon.in/dp/X/?utm_source=t&tag=a"),
@@ -318,5 +328,90 @@ class TestLinkCheck(unittest.TestCase):
         self.assertEqual(channel.link_status("https://a.in", opener=opener(exc=TimeoutError())), "dead")
 
 
+
+class TestAuditFixes(unittest.TestCase):
+    """17 Dec 2026 independent audit of the deals bot."""
+
+    def test_same_store_offer_not_reposted_under_a_new_short_link(self):
+        from datetime import datetime
+        now = datetime(2026, 12, 19, 12, 30, tzinfo=channel.IST)
+        state = {"posted": [{"id": "cl9-20261218", "url": "https://kalpalabs.dpdns.org/go/AAAA", "kind": "offer",
+                             "slot": "2026-12-18 12:30", "at": "2026-12-18T12:30:00+05:30", "offer_id": 9}],
+                 "dead": [], "tips": []}
+        d = {"id": "cl9-20261219", "kind": "offer", "offer_id": 9, "link": "https://kalpalabs.dpdns.org/go/BBBB",
+             "date": "2026-12-19"}
+        self.assertFalse(channel._eligible(d, state, now, True, set()))
+
+    def test_retry_on_429_then_success(self):
+        import urllib.error
+        calls = []
+
+        class Resp(io.BytesIO):
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+        def opener(req, timeout=20):
+            calls.append(1)
+            if len(calls) == 1:
+                raise urllib.error.HTTPError(req.full_url, 429, "Too Many", {},
+                                             io.BytesIO(b'{"ok":false,"parameters":{"retry_after":1}}'))
+            return Resp(b'{"ok":true,"result":{"message_id":7}}')
+        waits = []
+        r = post.telegram_send("t", "c", "hello", opener=opener, sleep=waits.append)
+        self.assertTrue(r["ok"])
+        self.assertEqual((len(calls), waits), (2, [1.0]))
+
+    def test_bad_request_is_not_retried(self):
+        import urllib.error
+
+        def opener(req, timeout=20):
+            raise urllib.error.HTTPError(req.full_url, 400, "Bad", {}, io.BytesIO(b'{"ok":false,"description":"chat not found"}'))
+        with self.assertRaisesRegex(RuntimeError, "chat not found"):
+            post.telegram_send("t", "c", "hello", opener=opener, sleep=lambda s: None)
+
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestAuditFixes2(Base):
+    """17 Dec 2026 audit, second pass."""
+
+    def test_wait_verdict_is_not_posted_as_todays_deal(self):
+        r = self.go([product(1, price="1700"), product(2)], f"{DAY} 09:05")
+        self.assertEqual(len(self.sent), 1)
+        self.assertIn("X2", self.sent[0])
+        self.assertEqual((r["waiting"], r["refused"]), (["p1"], []))  # skipped, not a gate failure
+        self.assertTrue(any(line.startswith("SKIPPED p1") for line in self.lines))
+        self.assertNotIn(verdict.WAIT, "\n".join(self.sent))
+
+    def test_says_wait_only_for_the_wait_line(self):
+        today = date.fromisoformat(DAY)
+        self.assertTrue(verdict.says_wait(product(1, price="1700"), today))
+        self.assertFalse(verdict.says_wait(product(1), today))
+        self.assertFalse(verdict.says_wait(product(1, price="oops"), today))  # bad data: the gate refuses it instead
+        self.assertFalse(verdict.says_wait(card(), today))
+
+    def test_day_report_counts_posts_against_the_target(self):
+        self.go([product(1)], f"{DAY} 09:05")
+        early = channel.day_report(self.state, post.parse_ist(f"{DAY} 12:00"))
+        self.assertIn(f"1 of {channel.MAX_PER_DAY}", early)
+        self.assertNotIn("UNDER TARGET", early)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "summary.md"
+            os.environ["GITHUB_STEP_SUMMARY"] = str(path)
+            try:
+                late = channel.day_report(self.state, post.parse_ist(f"{DAY} 23:59"))
+            finally:
+                del os.environ["GITHUB_STEP_SUMMARY"]
+            self.assertIn("UNDER TARGET", late)
+            self.assertIn("Telugu Deals", path.read_text(encoding="utf-8"))
+
+    def test_config_has_no_dead_keys_and_short_link_list_matches_the_gate(self):
+        code = (channel.HERE / "picker.py").read_text(encoding="utf-8") + (channel.HERE / "channel.py").read_text(encoding="utf-8")
+        cfg = channel.load_json(channel.HERE / "picker.json")
+        self.assertEqual([k for k in cfg if not k.startswith("_") and f'"{k}"' not in code], [])
+        for host in channel.SHORTLINK_HOSTS:
+            self.assertNotIn(host, ["bit.ly", "tinyurl.com"], "generic shorteners are refused by post.py")

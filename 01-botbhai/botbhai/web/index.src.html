@@ -1,10 +1,9 @@
-<title>BotBhai Live Demo</title>
+<title>BotBhai demo: a chat front desk that books, in 5 languages</title>
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/tap.css">
 <script src="/tap.js" defer></script>
-<!-- SheetJS is used only to WRITE the Excel export (the 0.18.5 advisories are in file parsing, which we never do).
-     Pinned with Subresource Integrity (hash from cdnjs) so a changed CDN file is refused (REA audit, 16 Oct 2026). -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" integrity="sha512-r22gChDnGvBylk90+2e/ycr3RVrDi8DIOkIGNhJlKfuyQM4tIRAI062MaV8sfjQKYVGjOBaZBOA87z+IhZE9DA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<!-- SheetJS (Excel export) is no longer in the head: page.js loads it, with the same SRI pin, only when "Excel" is tapped
+     (audit 17 Dec 2026: it was a render-blocking ~880 KB script on every page view, also inside the chat widget). -->
 <style>
 /* Layout: a working phone (chat / voice) beside the owner's console (leads, export, setup) — the demo IS the product. */
 /* Kalpa design tokens (Kalpavruksha): copied from 00-hq/design/tokens.css; keep in sync. */
@@ -95,6 +94,8 @@ header a{color:var(--hero-fg);text-decoration-color:var(--gold);text-underline-o
 .quick::-webkit-scrollbar{display:none}
 .quick button{flex:none;background:var(--panel);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:999px;min-height:44px;padding:8px 16px;font:600 14px var(--f-body);cursor:pointer;white-space:nowrap}
 .compose{display:flex;gap:8px;padding:8px 12px 12px;background:var(--chat-bg)}
+/* DPDP s.5 notice at collection (audit 17 Dec 2026, row 74b): one line under the composer, the visitor's own language */
+.privacy{margin:0;padding:0 12px 10px;background:var(--chat-bg);color:var(--muted);font-size:12.5px;line-height:1.4}.privacy a{color:inherit;text-decoration:underline;text-underline-offset:2px;display:inline-block;min-height:24px;padding:2px 0}
 .compose input{flex:1;min-width:0;border:1px solid var(--line);border-radius:999px;padding:12px 16px;font:16px var(--f-body);background:var(--panel);color:var(--chat-ink)}
 .round{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:0;background:var(--accent);color:var(--accent-fg);cursor:pointer;flex:none}
 .round.ghost{background:var(--panel);color:var(--accent);border:1px solid var(--line)}
@@ -128,7 +129,7 @@ header a{color:var(--hero-fg);text-decoration-color:var(--gold);text-underline-o
 .kpi b{display:block;font:400 28px/1.1 var(--f-display);font-variant-numeric:tabular-nums}
 .kpi span{font:600 11px var(--f-mono);color:var(--muted)}
 .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.toolbar select,.toolbar input{min-height:44px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:var(--r-s);padding:8px 12px;font:15px var(--f-body);min-width:0}
+.toolbar select,.toolbar input{min-height:44px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:var(--r-s);padding:8px 12px;font:16px var(--f-body);min-width:0}
 .btn{min-height:44px;border:0;border-radius:999px;padding:8px 16px;font:600 14px var(--f-body);cursor:pointer;background:var(--accent);color:var(--accent-ink)}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .spacer{flex:1}
@@ -155,7 +156,7 @@ h2{font:400 21px/1.2 var(--f-display);margin:0}
 .arch div{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:var(--r-m);padding:16px 12px 12px;font-size:13.5px;color:var(--muted)}
 .arch div::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(135deg,var(--world) 0 25%,transparent 25% 50%,var(--world) 50% 75%,transparent 75%) 0 0/8px 6px,color-mix(in srgb,var(--world) 30%,transparent)}
 .arch b{display:block;font-size:14.5px;color:var(--fg)}
-footer{color:var(--muted);font-size:12.5px}
+footer{color:var(--muted);font-size:12.5px;padding-bottom:calc(72px + env(safe-area-inset-bottom))}footer p{margin:0}footer a{color:inherit;white-space:nowrap}
 .cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
 .cardgrid figure{margin:0;display:flex;flex-direction:column;gap:8px}
 .cardgrid img{width:100%;height:auto;aspect-ratio:1;border-radius:var(--r-m);border:1px solid var(--line);background:var(--bg)}
@@ -179,9 +180,9 @@ body.embed{padding:0}body.embed header,body.embed .console,body.embed footer,bod
   <header>
     <div>
       <h1>Bot<span>Bhai</span>: your front desk that answers and books, in 5 languages, set up and run by us</h1>
-      <p class="eyebrow">Kalpa Labs · b1 · live demo</p>
-      <p class="sub">Replies on WhatsApp in English, Telugu, Hindi, Tenglish or Hinglish, books real slots and reminds customers. We set it up with your prices and keep it running: no software to learn, no per-staff fee. <a href="#offer">See prices</a>.</p>
-      <p class="sub">Try it now: pick a business, chat as a customer on the phone, and watch the lead appear in the owner's console. Same engine runs on real WhatsApp, the website chat and the voice agent.</p>
+      <p class="eyebrow">Kalpa Labs · live demo</p>
+      <p class="sub">Replies on your website chat and Telegram today (WhatsApp once Meta approves your business number) in English, Telugu, Hindi, Tenglish or Hinglish, books real slots and reminds customers. We set it up with your prices and keep it running: no software to learn, no per-staff fee. <a href="#offer">See prices</a>.</p>
+      <p class="sub">Try it now: pick a business, chat as a customer on the phone, and watch the lead appear in the owner's console. Same engine runs on the website chat, Telegram and the voice agent, and on WhatsApp once your number is approved.</p>
     </div>
     <div class="niches" id="niches" role="group" aria-label="Business type"></div>
   </header>
@@ -213,6 +214,7 @@ body.embed{padding:0}body.embed header,body.embed .console,body.embed footer,bod
         <button type="button" class="round ghost" id="mic" aria-label="Speak instead of typing"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
         <button class="round" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2-7z"/></svg></button>
       </form>
+      <p class="privacy" id="privacy-line"><span id="privacy-text">Your name and number are used only to answer you and book your slot.</span> <a id="privacy-link" href="/legal/privacy.html" target="_blank" rel="noopener">Privacy notice</a></p>
     </section>
 
     <section class="console" aria-label="Owner console">
@@ -220,9 +222,9 @@ body.embed{padding:0}body.embed header,body.embed .console,body.embed footer,bod
         <button class="tab" role="tab" aria-selected="true" data-tab="leads">Leads dashboard</button>
         <button class="tab" role="tab" aria-selected="false" data-tab="convo">Conversations</button>
         <button class="tab" role="tab" aria-selected="false" data-tab="cards">Smile cards</button>
-        <button class="tab" role="tab" aria-selected="false" data-tab="widget">Website widget</button>
+        <!--SALES--><button class="tab" role="tab" aria-selected="false" data-tab="widget">Website widget</button>
         <button class="tab" role="tab" aria-selected="false" data-tab="finder">Lead finder</button>
-        <button class="tab" role="tab" aria-selected="false" data-tab="how">How it's built</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="how">How it's built</button><!--/SALES-->
       </div>
 
       <div class="pane" data-pane="leads">
@@ -260,6 +262,8 @@ body.embed{padding:0}body.embed header,body.embed .console,body.embed footer,bod
         <div class="cardgrid" id="cardgrid"></div>
       </div>
 
+      <!--SALES--><!-- Sales-only panes (build.py keeps them in the private artifact copy only; the public build drops
+           everything between the SALES markers: audit 17 Dec 2026 L14/L18, Akhil's client-page rule). -->
       <div class="pane" data-pane="widget" hidden>
         <h2>Add the bot to any website in one line</h2>
         <p class="note">The same engine answers on the client's website. Leads from the site land in the same dashboard, tagged "web".</p>
@@ -305,7 +309,7 @@ body.embed{padding:0}body.embed header,body.embed .console,body.embed footer,bod
           <li><div><b>Replies go out as WhatsApp buttons or lists</b>Customers tap instead of typing.</div></li>
           <li><div><b>Lead saved and owner alerted</b>Score goes cold → warm → hot; the owner gets a WhatsApp ping on every booking.</div></li>
         </ol>
-      </div>
+      </div><!--/SALES-->
     </section>
   </div>
   <!--BOOKFIG-->
@@ -313,19 +317,20 @@ body.embed{padding:0}body.embed header,body.embed .console,body.embed footer,bod
     <h2 id="offer-h">Start small. Upgrade when it pays.</h2>
     <p class="eyebrow">Prices · no per-staff fee</p>
     <div class="tiers"><!--LADDER--></div>
+    <p class="note">WhatsApp replies start once Meta approves your business number; until then BotBhai answers on your website chat and Telegram.</p>
     <p class="note">Lite and Standard: free 14-day pilot first, then stop any month (no lock-in). Setup fee is paid half on signing, half at go-live. WhatsApp's own message fees (about <!--FEES-->) go from you to Meta on your own account; we add no markup. No per-staff fee: same price whether you have 2 staff or 12.</p>
     <div class="compare" id="compare" role="table" aria-label="Software you must learn vs BotBhai">
       <div class="crow chead" role="row"><span role="columnheader"></span><span role="columnheader">Software you must learn</span><span role="columnheader">BotBhai</span></div>
       <div class="crow" role="row"><span role="rowheader">Who sets it up</span><span role="cell">You and your staff</span><span role="cell">We do, with your price list</span></div>
       <div class="crow" role="row"><span role="rowheader">Who answers at 11 PM</span><span role="cell">Nobody, until morning</span><span role="cell">BotBhai, and it books the slot</span></div>
       <div class="crow" role="row"><span role="rowheader">Languages</span><span role="cell">Usually English menus</span><span role="cell">English, Telugu, Hindi, Tenglish, Hinglish</span></div>
-      <div class="crow" role="row"><span role="rowheader">Staff training</span><span role="cell">Needed</span><span role="cell">None: it works inside WhatsApp</span></div>
+      <div class="crow" role="row"><span role="rowheader">Staff training</span><span role="cell">Needed</span><span role="cell">None: customers just chat, you read one phone screen</span></div>
       <div class="crow" role="row"><span role="rowheader">Price grows with staff</span><span role="cell">Often per staff or per seat</span><span role="cell">No per-staff fee</span></div>
       <div class="crow" role="row"><span role="rowheader">Your billing software</span><span role="cell">Move everything into it</span><span role="cell">Keep it; BotBhai sits in front</span></div>
     </div>
     <p><a class="btn" href="https://kalpalabs.dpdns.org/#signup">Ask for the free 14-day pilot</a></p>
   </section>
-  <footer>BotBhai by Kalpa Labs · demo data is fictional; business names are examples.</footer>
+  <footer><p>BotBhai by Kalpa Labs · <a href="/legal/">Policies</a> · <a href="/legal/privacy.html">Privacy</a> · demo data is fictional; business names are examples.</p></footer>
 </div>
 
 <!-- engine + setups + page script are built into app.js (strict CSP: no inline scripts) -->

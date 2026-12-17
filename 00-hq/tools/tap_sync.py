@@ -50,6 +50,7 @@ PAGES = {
     "01-botbhai/botbhai/web/admin.html": "/", "01-botbhai/botbhai/web/billing.html": "/",
     "01-botbhai/botbhai/web/dashboard.html": "/", "01-botbhai/botbhai/web/inbox.html": "/",
     "01-botbhai/botbhai/web/onboard.html": "/",
+    "02-jobcard/web/index.html": None,  # tap files land in web/vendor/ via web/build.mjs (vendor/ is built, not committed)
     "06-finops/design/landing.html": None, "06-finops/design/xray.html": None, "06-finops/design/dashboard.html": None,
 }
 

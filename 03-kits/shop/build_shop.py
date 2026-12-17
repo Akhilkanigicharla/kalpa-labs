@@ -213,7 +213,9 @@ def kit_page(d, base):
         f'<tr><td>{_h(k["event"])}{(f"<span class=te lang=te>{_h(k["event_te"])}</span>") if te and k.get("event_te") else ""}</td>'
         f'<td>{_h(k["date"]) if k.get("date") else "—"}<br><span class="badge {k["status"]}">{k["status"].replace("_", " ")}</span></td></tr>'
         for k in d["key_dates"])
-    mock_html = (f'<a class="btn alt" href="{_h(mock["url"])}" rel="noopener" target="_blank">{_h(mock["title"])}</a>' if mock else "")
+    mock_html = (f'<a class="btn alt" href="{_h(mock["url"])}" rel="noopener" target="_blank" aria-label="Free mock tests: {_h(mock["title"])}">Free mock tests</a>' if mock else "")
+    # 17 Dec 2026 (design polish tip 5): the full "Testbook SSC CGL free mock tests" wrapped to two lines at 390 px;
+    # the button now says what it does and the full name stays for screen readers
     body = f"""<header class="hero"><div class="wrap"><p class="crumb"><a href="{_pre(base)}/">All Kalpa exam kits</a></p>
 <h1>{_h(d['short'])} exam kit</h1><p>{_h(d['name'])}{(' · <span lang=te>' + _h(d['name_te']) + '</span>') if te and d.get('name_te') else ''}</p>
 <p class="once">One payment, no expiry</p>{t('once')}</div></header><div class="vine" aria-hidden="true"></div>

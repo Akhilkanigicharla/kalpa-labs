@@ -219,7 +219,9 @@ def price_block(o):
 
 
 def cta(slug, o):
-    return f'<a class="btn" href="/?addon={slug}#signup">Ask about the {esc(o["name"])}</a>'
+    # 17 Dec 2026 (design polish tip 5): "Ask about the Win-back campaign" wrapped at 390 px; the page's own heading
+    # already names the add-on, the label stays one line and the full name stays for screen readers
+    return f'<a class="btn" href="/?addon={slug}#signup" aria-label="Ask about this add-on: {esc(o["name"])}">Ask about this add-on</a>'
 
 
 def org():

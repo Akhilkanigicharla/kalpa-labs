@@ -68,12 +68,14 @@ PROBE = r"""() => {
  const m = n => document.querySelector(`meta[name="${n}"],meta[property="${n}"]`);
  out.meta = { title: !!document.title.trim(), description: !!m('description'), ogImage: !!m('og:image'),
    canonical: !!document.querySelector('link[rel=canonical]'), viewport: !!m('viewport'),
-   lang: !!document.documentElement.lang, h1: document.querySelectorAll('h1').length };
+   lang: !!document.documentElement.lang, h1: document.querySelectorAll('h1').length,
+   noindex: /noindex/i.test((m('robots') || {}).content || '') };
  out.noAlt = [...document.images].filter(i => !i.hasAttribute('alt')).length;
  out.brokenImg = [...document.images].filter(i => i.complete && i.naturalWidth === 0 && i.getBoundingClientRect().width).length;
  const bg = getComputedStyle(document.body).backgroundColor, html = getComputedStyle(document.documentElement).backgroundColor;
  out.bg = bg === 'rgba(0, 0, 0, 0)' ? html : bg;
  out.textCol = getComputedStyle(document.body).color;
+ out.lightByChoice = document.documentElement.dataset.theme === 'light';  // e.g. the site's cream theme (Akhil, 31 Oct)
  out.height = document.documentElement.scrollHeight;
  return out; }"""
 
@@ -120,11 +122,12 @@ def score(r):
         out.append(f"{lt['noAlt']} image(s) without alt text")
     m = lt.get("meta", {})
     miss = [k for k in ("title", "description", "ogImage", "canonical", "viewport", "lang") if not m.get(k)]
-    if not r["path"].endswith("404.html") and miss:
+    if not r["path"].endswith("404.html") and not m.get("noindex") and miss:  # app screens kept out of search skip SEO
         out.append("missing " + ", ".join(miss))
     if m and m.get("h1") != 1:
         out.append(f"{m.get('h1')} H1 headings (want 1)")
-    if lt.get("bg") and lt.get("bg") == dk.get("bg") and lt.get("textCol") == dk.get("textCol"):
+    if (lt.get("bg") and lt.get("bg") == dk.get("bg") and lt.get("textCol") == dk.get("textCol")
+            and not lt.get("lightByChoice")):
         out.append("no dark mode (same colours in dark)")
     return out
 
@@ -156,7 +159,13 @@ def run(out, only):
                     pg = ctx.new_page()
                     errs = []
                     pg.on("pageerror", lambda e: errs.append(str(e)))
-                    pg.on("console", lambda m: m.type == "error" and errs.append(m.text))
+                    # console "Failed to load resource" lines carry no address; the response listener names it instead.
+                    # Calls to /.netlify/functions/ need the live server and are not page faults here.
+                    pg.on("console", lambda m: m.type == "error" and "Failed to load resource" not in m.text
+                          and errs.append(m.text))
+                    pg.on("response", lambda rs: rs.status >= 400 and "/.netlify/functions/" not in rs.url
+                          and not rs.url.endswith("favicon.ico") and not rs.url.endswith(p)
+                          and errs.append(f"HTTP {rs.status} {rs.url.split('127.0.0.1', 1)[-1][6:]}"))
                     try:
                         resp = pg.goto(url + p, wait_until="networkidle", timeout=20000)
                         if resp and resp.status >= 400 and not p.endswith("404.html"):

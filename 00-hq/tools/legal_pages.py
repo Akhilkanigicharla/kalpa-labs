@@ -25,14 +25,17 @@ def todo(text):
     return f'<mark class="todo">[To decide: {html.escape(text)}]</mark>'
 
 
-# 13 Dec 2026 legal read (E-Commerce Rules 2020 r.4; Razorpay contact-page rules): a street address, a customer-care phone and
-# hours, and the grievance officer's designation; from 1 Jan 2027 every complainant gets a copy of the recorded complaint.
-CONTACT = (f"<p>{SELLER}, {ADDRESS}. Postal address: {todo('street address and PIN in Hyderabad, no PO box')}. Udyam registration {UDYAM}.</p>"
-           f'<p>Help with an order, refunds and delivery: <a href="mailto:{SUPPORT}">{SUPPORT}</a>, phone {todo("customer-care mobile number")}, '
+# 13 Dec 2026 legal read (E-Commerce Rules 2020 r.4(2): legal name, principal geographic address, customer-care and
+# grievance-officer contact "like e-mail address"; from 1 Jan 2027 every complainant gets a copy of the recorded complaint).
+# 17 Dec 2026, Akhil: "dont show address of mine any where". So the pages name the city and state only, give email and the
+# site chat callback as the contact routes (no phone), and accept legal notices by email. Remaining risk is in the risk table.
+CONTACT = (f"<p>{SELLER}, {ADDRESS}. Udyam registration {UDYAM}.</p>"
+           f'<p>Help with an order, refunds and delivery: <a href="mailto:{SUPPORT}">{SUPPORT}</a>, or ask for a callback in the chat on this site. '
            "Monday to Saturday, 10:00 to 18:00 IST, except public holidays. We reply within one working day.</p>"
            f'<p>Business and legal matters: <a href="mailto:{EMAIL}">{EMAIL}</a>. Grievance officer: Akhil Kanigicharla, Proprietor, '
            "at the same email. We acknowledge every complaint within 48 hours, email you a copy of your complaint with a "
-           "complaint number, and resolve it within one month.</p>")
+           "complaint number, and resolve it within one month. Formal and legal notices to us can be sent by email to this "
+           "address and count as received on the day we receive them.</p>")
 
 TERMS = f"""
 <h2>Who we are</h2>
@@ -99,7 +102,7 @@ REFUNDS = f"""
 </table>
 <p>These time limits are our promise of a quick refund. If a product turns out to be faulty or not as described later, write to us anyway: we will fix it or refund it. Nothing in this policy limits your rights under the Consumer Protection Act, 2019.</p>
 <h2>Cancelling a subscription</h2>
-<p>Tab Lifeboat Pro weekly and monthly plans renew until you cancel. Cancel any time in the extension ({todo("menu path, for example Settings, then Plan, then Cancel")}) or by email to <a href="mailto:{SUPPORT}">{SUPPORT}</a>. Cancelling stops the next renewal; Pro stays on until the end of the period you paid for. For Indian cards and UPI, your bank or UPI app tells you at least 24 hours before each renewal.</p>
+<p>Tab Lifeboat Pro weekly and monthly plans renew until you cancel. Cancel any time by email to <a href="mailto:{SUPPORT}">{SUPPORT}</a>. Cancelling stops the next renewal; Pro stays on until the end of the period you paid for. For Indian cards and UPI, your bank or UPI app tells you at least 24 hours before each renewal.</p>
 <h2>Contact</h2>
 {CONTACT}
 """

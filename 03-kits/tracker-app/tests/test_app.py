@@ -1129,7 +1129,7 @@ def test_live_update_new_official_date_reaches_a_student_who_already_has_the_app
         assert link.get_attribute("href").startswith("https://websitenew.tgpsc.gov.in/") and link.get_attribute("rel") == "noopener noreferrer"
         expect(pg.locator(".hero")).to_contain_text("100"); expect(pg.locator(".hero")).to_contain_text("days to the exam")   # countdown and plan use it at once
         for b in card.locator("button, a").all():
-            box = b.bounding_box(); assert box["height"] >= 44 and box["x"] >= 0 and box["x"] + box["width"] <= 390
+            box = b.bounding_box(); assert round(box["height"], 2) >= 44 and box["x"] >= 0 and box["x"] + box["width"] <= 390   # CI Chromium gave 43.99997 px: float noise, not a short target
         no_sideways(pg)
         ctx.set_offline(True); pg.reload()                                      # offline next morning: the news and the date are still there
         expect(pg.locator(".card.live")).to_contain_text("14 Mar 2027"); expect(pg.locator(".hero")).to_contain_text("days to the exam")

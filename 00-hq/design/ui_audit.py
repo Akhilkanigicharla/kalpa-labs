@@ -24,7 +24,9 @@ WORLDS = [
     ("jobcard", "JobCard my-customers app", "02-jobcard/web", ["/"]),
     ("deals", "Telugu Deals calculators", "05-deals/site/dist", ["/", "/te/", "/sip/", "/te/emi/", "/kits/", "/404.html"]),
     ("tracker", "Exam tracker app", "_build/trk", ["/ssc-cgl/"]),
-    ("tablifeboat", "Tab Lifeboat site", "04-extensions/site/_dist", ["/index.html", "/switch-onetab.html", "/404.html"]),
+    # served under /kalpa-labs/ like GitHub Pages, so its absolute /kalpa-labs/... links resolve
+    ("tablifeboat", "Tab Lifeboat site", "04-extensions/site/_dist@kalpa-labs",
+     ["/kalpa-labs/index.html", "/kalpa-labs/switch-onetab.html", "/kalpa-labs/404.html"]),
     ("ledger", "Ledger Peaks", "06-finops/site/_dist", ["/"]),
     ("photo", "Photo Studio app", "02-jobcard/apps/photo-studio", ["/"]),
     ("jyotish", "Jyotish naming app", "02-jobcard/apps/jyotish", ["/"]),
@@ -58,8 +60,11 @@ PROBE = r"""() => {
    if (tops.length && tops[tops.length - 1] - tops[0] > fs * 0.8) out.wrapped.push(txt.slice(0, 40));
    if (r.height < 44 && !el.closest('p,li')) out.small.push(`${txt.slice(0, 30)} ${Math.round(r.width)}x${Math.round(r.height)}`);
  }
- out.zoomInputs = [...document.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]),select,textarea')]
-   .filter(e => e.getBoundingClientRect().width && parseFloat(getComputedStyle(e).fontSize) < 16).length;
+ // fields a person types in: under 16 px the phone zooms in (skip hidden honeypots, file pickers, off-screen boxes)
+ out.zoomInputs = [...document.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]),select,textarea')]
+   .filter(e => { const r = e.getBoundingClientRect(); return r.width && r.right > 0 && e.tabIndex !== -1 && !e.closest('[aria-hidden=true]')
+     && parseFloat(getComputedStyle(e).fontSize) < 16; })
+   .map(e => `${e.tagName.toLowerCase()}#${e.id || e.name || '?'} ${getComputedStyle(e).fontSize}`);
  const m = n => document.querySelector(`meta[name="${n}"],meta[property="${n}"]`);
  out.meta = { title: !!document.title.trim(), description: !!m('description'), ogImage: !!m('og:image'),
    canonical: !!document.querySelector('link[rel=canonical]'), viewport: !!m('viewport'),
@@ -83,6 +88,7 @@ def serve(folder):
 
 
 def slug(p):
+    p = p.replace("/kalpa-labs/", "/")
     return re.sub(r"[^a-z0-9]+", "-", p.strip("/").lower()).strip("-") or "home"
 
 
@@ -107,7 +113,7 @@ def score(r):
     if lt.get("small"):
         out.append(f"{len(lt['small'])} button(s) under 44px: " + "; ".join(lt["small"][:2]))
     if lt.get("zoomInputs"):
-        out.append(f"{lt['zoomInputs']} field(s) under 16px text (phone zooms in)")
+        out.append(f"{len(lt['zoomInputs'])} field(s) under 16px text, phone zooms in: " + ", ".join(lt["zoomInputs"][:3]))
     if lt.get("brokenImg"):
         out.append(f"{lt['brokenImg']} broken image(s)")
     if lt.get("noAlt"):
@@ -131,8 +137,14 @@ def run(out, only):
         for key, label, folder, pages in WORLDS:
             if only and key not in only:
                 continue
+            folder, _, mount = folder.partition("@")
             base = ROOT / folder
-            if not base.exists():
+            if base.exists() and mount:  # serve the folder under /<mount>/, as its host does
+                import tempfile
+                tmp = Path(tempfile.mkdtemp())
+                (tmp / mount).symlink_to(base.resolve())
+                base = tmp
+            if not (ROOT / folder).exists():
                 results.append({"world": key, "label": label, "path": "-", "error": f"not built ({folder})"})
                 continue
             srv, url = serve(base)

@@ -620,8 +620,10 @@ document.querySelectorAll('a[href="#demo"]').forEach(a=>a.addEventListener('clic
 
 // Design polish (17 Dec 2026, tips 9 + 12, Akhil's reel): on phones the bottom bar hides while the pricing cards or the
 // signup form are on screen. Those sections carry their own buttons, so the bar would only add a second highlight and
-// cover the form's Send button. It slides back as soon as they leave the screen.
+// cover the form's Send button. It slides back as soon as they leave the screen. Second look the same day: on the
+// first screen it doubled the hero's own two buttons (four buttons, two accents), so it also waits for the hero's.
 (()=>{const bar=document.querySelector('.mbar');if(!bar||!('IntersectionObserver' in window))return;
  const on=new Set(),io=new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?on.add(e.target):on.delete(e.target);
   bar.classList.toggle('mbar-off',on.size>0);},{threshold:0.15});
- for(const id of ['founding','signup']){const el=document.getElementById(id);if(el)io.observe(el);}})();
+ for(const id of ['founding','signup']){const el=document.getElementById(id);if(el)io.observe(el);}
+ const hc=document.querySelector('.hero .ctas');if(hc)io.observe(hc);})();

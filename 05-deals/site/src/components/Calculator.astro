@@ -46,13 +46,15 @@ const rows = c.compute(defaults(c));
 <style>
   .fields { display: grid; gap: 12px; }
   label { display: grid; gap: 4px; font-weight: 600; font-size: 15px; }
-  input, select { min-height: 44px; width: 100%; padding: 8px 12px; border-radius: var(--r-m); border: 1px solid var(--rule); background: var(--bg); color: var(--fg); font: 500 17px var(--f-mono); }
+  input, select { min-height: 44px; width: 100%; padding: 8px 12px; border-radius: var(--r-m); border: 1px solid var(--rule); background: var(--bg); color: var(--fg); font: 500 17px var(--f-body); font-variant-numeric: tabular-nums; }
+  /* 17 Dec 2026 (design polish tip 7): rupee amounts in the body face with even-width digits; the mono fallback on
+     phones drew slashed zeros in prices (₹12,ØØ,ØØØ). Slashed zeros are for codes only. */
   select { font-family: var(--f-body); } /* options are words (Telugu too), never the mono face */
   input:focus, select:focus { outline: 3px solid var(--gold); outline-offset: 1px; }
   .rows { display: grid; gap: 2px; margin-top: 16px; border-top: 1px dashed var(--rule); padding-top: 12px; }
   /* rows are re-rendered by the script, so their styles must be global under .rows */
   .rows :global(.row) { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; }
-  .rows :global(.row strong) { font-family: var(--f-mono); font-variant-numeric: tabular-nums; text-align: right; }
+  .rows :global(.row strong) { font-family: var(--f-body); font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
   .rows :global(.row strong.word) { font-family: var(--f-body); }
   .rows :global(.row.big strong) { font-family: var(--f-display); font-weight: 400; font-size: 30px; color: var(--accent); }
   .rows :global(.row.big) { align-items: baseline; border-bottom: 1px solid var(--rule); padding-bottom: 10px; margin-bottom: 4px; }

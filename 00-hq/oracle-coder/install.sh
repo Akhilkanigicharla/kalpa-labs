@@ -13,7 +13,10 @@ fi
 case "$(uname -m)" in x86_64) NA=x64;; aarch64) NA=arm64;; *) echo "unsupported CPU $(uname -m)"; exit 1;; esac
 
 echo "1/4 git + Node.js 22"
-DEBIAN_FRONTEND=noninteractive apt-get -y -qq install git xz-utils ca-certificates curl >/dev/null
+# skip apt when the tools are there; otherwise wait for unattended-upgrades to release the dpkg lock
+if ! { command -v git && command -v xz && command -v curl; } >/dev/null 2>&1; then
+  DEBIAN_FRONTEND=noninteractive apt-get -y -qq -o DPkg::Lock::Timeout=600 install git xz-utils ca-certificates curl >/dev/null
+fi
 if ! node -e 'process.exit(+process.versions.node.split(".")[0] < 22)' 2>/dev/null; then
   base=https://nodejs.org/dist/latest-v22.x; t=$(mktemp -d)
   curl -fsSL "$base/SHASUMS256.txt" -o "$t/SHASUMS256.txt"

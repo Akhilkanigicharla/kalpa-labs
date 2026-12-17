@@ -459,16 +459,19 @@
   "playbook": "claims-checker",
   "kind": "legal",
   "context_chars": 16000,
-  "updated": "2026-12-17T23:23:08Z",
+  "updated": "2026-12-17T23:50:33Z",
   "model": "gemini-3.5-flash-lite",
-  "vmodel": "qwen/qwen3.8-27b",
+  "vmodel": "facts_check",
   "scores": {
    "accuracy": 2,
    "usefulness": 3,
    "complete": 3,
    "rules": 4
   },
-  "tries": 1,
-  "vigil_notes": "FIX:\n- L8/L9: Draft misses subscription trap check for \"Pro\" ($1.99/week) mentioned in repo; must verify auto-renewal/cancel clarity.\n- L1: Draft omits mandatory identity check (legal name/address) for the listing footer.\n- L2: Draft omits mandatory grievance officer check.\n- L24: Draft omits check for live payment pages (currently not live per COMPANY FACTS).\n- Accuracy: \"Lawyer read: none needed\" is incorrect; legal findings require lawyer review per checklist."
+  "tries": 2,
+  "vigil_notes": "FIX:\n- line 6: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>",
+  "lint_last": [
+   "line 6: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>"
+  ]
  }
 ]

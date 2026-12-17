@@ -90,11 +90,15 @@ def report(ev: dict, replay: pd.DataFrame, now: pd.Timestamp) -> str:
     return "\n".join(lines) + "\n\nResearch only, not investment advice.\n"
 
 
+BLOCKERS = {"looking for entries": "state=STATE_SEEK_ENTRY", "guard check": "state=STATE_GUARD_CHECK", "suspended": "state=STATE_SUSPENDED", "no fresh prices": "Stale price detected",
+            "spread too wide": "gate closed: spread", "news calendar missing": "Economic calendar unavailable", "restarts": "=== EA BOOT ==="}
+
+
 def diagnose(text: str, ev: dict, start: pd.Timestamp = START) -> list[str]:
     """Why few trades (Akhil, 18 Dec 2026): per-day counts and the bot's most common log lines since the start.
     Numbers are masked (#), so no price, ticket or account id leaves the server in the report."""
     from collections import Counter
-    kinds, days = Counter(), {}
+    kinds, days, blocks = Counter(), {}, {}
     for k in ("ml", "minlot", "open", "close", "room"):
         for d in ev[k]:
             days.setdefault(d["t"].normalize(), Counter())[k] += 1
@@ -102,8 +106,13 @@ def diagnose(text: str, ev: dict, start: pd.Timestamp = START) -> list[str]:
         m = re.search(TS + r".*?\[(?P<tag>[A-Za-z_]+)\s*\]\s*(?P<msg>.*)", line)
         if m and pd.Timestamp(m["t"].replace(".", "-")) >= start:
             kinds[(m["tag"], re.sub(r"-?\d+(?:\.\d+)?", "#", m["msg"])[:90])] += 1
+            for key, needle in BLOCKERS.items():
+                if needle in m["msg"]:
+                    blocks.setdefault(pd.Timestamp(m["t"].replace(".", "-")).normalize(), Counter())[key] += 1
     out = ["", "## Why so few trades: what the bot logged", "", "| Day (server) | Signals at the ML gate | Too small for 0.01 lot | Opened | Closed | Safety skips |", "|---|---|---|---|---|---|"]
     out += [f"| {d:%d %b} | {c['ml']} | {c['minlot']} | {c['open']} | {c['close']} | {c['room']} |" for d, c in sorted(days.items())] or ["| (no signal lines yet) | 0 | 0 | 0 | 0 | 0 |"]
+    out += ["", "| Day (server) | " + " | ".join(BLOCKERS) + " |", "|---|" + "---|" * len(BLOCKERS)]
+    out += [f"| {d:%d %b} | " + " | ".join(str(c[k]) for k in BLOCKERS) + " |" for d, c in sorted(blocks.items())]
     out += ["", "Most common log lines (numbers masked):"] + [f"- {n}x [{tag}] {msg}" for (tag, msg), n in kinds.most_common(14)]
     return out
 

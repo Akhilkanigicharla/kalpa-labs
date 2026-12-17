@@ -45,7 +45,7 @@ try {
     await pg.waitForFunction(() => !/Checking/.test(document.querySelector("#key-msg").textContent), null, { timeout: 5000 });
     return (await pg.textContent("#key-msg")).trim();
   };
-  check(/Paste the whole key/.test(await tryKey("")), "an empty box asks for the key, nothing is sent");
+  check(/Paste the whole licence key/.test(await tryKey("")), "an empty box asks for the key, nothing is sent");
   check(/doesn't look like a Tab Lifeboat key/.test(await tryKey("hello")), "a random text is refused in plain words");
   check(/isn't valid/.test(await tryKey(await key("month", 0, stranger))), "a key signed by someone else is refused");
   check(/run out/.test(await tryKey(await key("week", 30 * DAY))), "an expired weekly key is refused (renew message)");

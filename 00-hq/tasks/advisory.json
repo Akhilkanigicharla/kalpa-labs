@@ -68,7 +68,7 @@
   "owner": "Ganit",
   "title": "Unit economics and break-even per product (Thursday)",
   "details": "Follow your SOP. Payment fees from the go-to-market file; money received from received.csv; write every step as a × b = c.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "03-kits/docs/go-to-market-2026-12-04.md",
    "00-hq/revenue/received.csv",
@@ -79,8 +79,16 @@
   "playbook": "unit-economics",
   "kind": "advice",
   "context_chars": 20000,
-  "updated": "2026-12-17T13:10:28Z",
-  "last_error": "vigil unavailable"
+  "updated": "2026-12-17T14:45:25Z",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-advisory-unit-economics-20261217.md"
  },
  {
   "id": "D-C126",
@@ -100,14 +108,17 @@
   "status": "todo",
   "created": "2026-12-17T00:00:00Z",
   "source_task": "C126",
-  "updated": "2026-12-17T13:12:39Z",
+  "updated": "2026-12-17T14:47:21Z",
   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-  "vmodel": "facts_check",
-  "lint_last": [
-   "price ₹12,000, is not in the price files or the repo files given"
-  ],
-  "tries": 1,
-  "vigil_notes": "FIX:\n- price ₹12,000, is not in the price files or the repo files given"
+  "vmodel": "openai/gpt-oss-120b",
+  "tries": 2,
+  "vigil_notes": "FIX:\n- Mark the rupee conversion “≈ ₹7 per SMS” and the “~35× cheaper” claim as UNVERIFIED (they are derived, not in repo).\n- Add UNVERIFIED label to the “WhatsApp ~30–40× cheaper” statement (cost multiplier not directly verified).\n- Change the “Cheapest test … under 1 hour, free” line to either remove it or label it UNVERIFIED, as the time and cost are not sourced.\n- Ensure any other derived numbers (e.g., ₹0.15 midpoint, ₹6.91 per SMS) are marked UNVERIFIED.\n- Review the brief to keep only facts directly from the repo or clearly marked UNVERIFIED.",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  }
  },
  {
   "id": "D-C125",

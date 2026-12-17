@@ -2931,7 +2931,7 @@
   ],
   "title": "A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' Telugu lines 1-5",
   "details": "Part VIII lines 1-5 are TELUGU language methodology, exactly these: 1. Telugu: language - definitions, theories of its origin, language families; 2. Telugu: mother tongue - teaching objectives and specifications, Minimum Levels of Learning (M.L.Ls), Academic Standards, Telugu as a second language, the three-language formula; 3. Telugu: Language skills - barriers in acquiring them, steps to develop them, how the skills relate to each other; language development of children with special needs; 4. Telugu: mother tongue - curriculum, syllabus, making of textbooks, annual plan, unit plan, period plan; 5. Telugu: teaching-learning material, language laboratory, libraries, reading rooms, reference books. Write at least 16 numbered rows: n | line | fact | source | confidence. Facts a D.El.Ed/B.Ed Telugu methodology teacher would test (definitions of language, theories of origin, Dravidian family, LSRW skills, MLLs, academic standards, plan types, TLM). Mark UNVERIFIED unless you quote a named SCERT Telangana or NCERT document. Do not write facts for any other line.",
-  "updated": "2026-12-17T16:48:29Z",
+  "updated": "2026-12-17T18:28:18Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "runner",
   "scores": {
@@ -2940,7 +2940,8 @@
    "complete": 2,
    "rules": 2
   },
-  "vigil_notes": "FIX: incomplete, 5 of 16 required items. Write all 16, numbered 1 to 16."
+  "vigil_notes": "FIX: incomplete, 5 of 16 required items. Write all 16, numbered 1 to 16.",
+  "last_error": "vigil unavailable"
  },
  {
   "world": "b3",
@@ -3027,7 +3028,7 @@
   "owner": "Sutra",
   "title": "SEO page draft for Exam kits: next 'todo' row in the content plan",
   "details": "Open CONTENT-PLAN.md, section b3. Take the first row whose status is todo and is not already drafted in 00-hq/knowledge (search the knowledge folder titles first). Write the full page: meta title 30-60 chars, meta description 70-160 chars, one H1, H2s in order, 400-800 words, an FAQ block of 3 questions, and the target words used naturally. Write English first, then the Telugu version where the plan says Telugu. Claim only what the world README says is built; use only prices that file states; give the official source for every date or law. End with a 'Sources' list. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/design/SEO-CHECKS.md",
@@ -3036,18 +3037,18 @@
   "created": "2026-12-17T00:00:00Z",
   "recurring": "seo",
   "playbook": "marketing-growth-hacker",
-  "updated": "2026-12-17T16:47:39Z",
+  "updated": "2026-12-17T18:27:23Z",
   "kind": "indic",
   "model": "qwen/qwen3.8-27b",
   "vmodel": "openai/gpt-oss-120b",
   "scores": {
-   "accuracy": 5,
-   "usefulness": 1,
-   "complete": 1,
-   "rules": 5
+   "accuracy": 2,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 3
   },
-  "tries": 2,
-  "vigil_notes": "FIX:\n- Remove the placeholder tool‑call snippets; they belong in internal checks, not the draft.\n- Write the full SEO page draft for the next “todo” row: **TG TET January 2027 – 20‑day revision plan + countdown**.\n- Include a title, meta description, H1‑H3 headings, introductory paragraph, key sections (syllabus overview, daily revision schedule, free exam‑kit tracker, countdown timer), and a CTA that says “opens soon – join the early list”.\n- Provide the content in both English and Telugu (no more than 5 bullet points or list items per section) and avoid any “buy now”, “order now”, or price‑specific language (prices are not on sale yet).\n- Use only verified facts from the COMPANY FACTS (e.g., exam‑kit price ₹199 per kit, ₹499 bundle, free 14‑day BotBhai pilot, free exam‑study tracker) and link syllabus items to the official notification (no broken links)."
+  "tries": 3,
+  "vigil_notes": "FIX:\n- Mark the TG TET exam dates (3–15 January 2027) as **UNVERIFIED** or rephrase to “according to the official notification (date to be confirmed)”.\n- Add an **UNVERIFIED** label next to any other facts not found in the repo (e.g., exact exam schedule if not verified).\n- Ensure any invented details are clearly flagged as UNVERIFIED to comply with Kalpa Rules."
  },
  {
   "world": "b3",

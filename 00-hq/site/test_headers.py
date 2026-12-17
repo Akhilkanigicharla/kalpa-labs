@@ -238,6 +238,18 @@ class MetaFontRule(unittest.TestCase):
         self.assertEqual(bad, [], "pages load fonts their CSP blocks")
 
 
+class GoLinks(unittest.TestCase):
+    """17 Dec 2026: /go/<code> short links for Telugu Deals posts may only ever forward to Cuelinks' clnk.in."""
+
+    def test_go_rule_only_reaches_clnk_in(self):
+        cfg = tomllib.loads((ROOT / "00-hq/site/netlify.toml").read_text())
+        rules = [r for r in cfg.get("redirects", []) if r["from"].startswith("/go/")]
+        self.assertEqual(len(rules), 1)
+        self.assertTrue(rules[0]["to"].startswith("https://clnk.in/"), rules[0])
+        self.assertEqual(rules[0]["status"], 302)
+        self.assertIn("Disallow: /go/", (ROOT / "00-hq/site/robots.txt").read_text())
+
+
 class Parsers(unittest.TestCase):
     def test_overlap_is_refused(self):
         with self.assertRaises(AssertionError):

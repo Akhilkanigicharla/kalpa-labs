@@ -126,6 +126,7 @@ jobs:
       - run: python 00-hq/site/tests/test_tap_sweep.py
       - run: python 00-hq/site/tests/test_tap_sweep.py /botbhai/add-ons/ /botbhai/add-ons/starter-pack/ /botbhai/add-ons/win-back/ /botbhai/add-ons/annual-plan/ /botbhai/add-ons/website-glow-up/
       - run: python 00-hq/site/tests/test_seo.py
+      - run: python 00-hq/site/tests/test_assets.py   # app.js?v= cache-bust matches app.js (17 Dec audit: it was stale)
       - run: python 00-hq/site/tests/test_form_ux.py
       - run: python 00-hq/site/tests/test_chat_button.py
       - name: Tap feedback at 390 px (light, dark, reduced motion) on the site, apps, tracker, BotBhai, Tab Lifeboat, Ledger Peaks

@@ -328,5 +328,49 @@ class TestLinkCheck(unittest.TestCase):
         self.assertEqual(channel.link_status("https://a.in", opener=opener(exc=TimeoutError())), "dead")
 
 
+
+class TestAuditFixes(unittest.TestCase):
+    """17 Dec 2026 independent audit of the deals bot."""
+
+    def test_same_store_offer_not_reposted_under_a_new_short_link(self):
+        from datetime import datetime
+        now = datetime(2026, 12, 19, 12, 30, tzinfo=channel.IST)
+        state = {"posted": [{"id": "cl9-20261218", "url": "https://kalpalabs.dpdns.org/go/AAAA", "kind": "offer",
+                             "slot": "2026-12-18 12:30", "at": "2026-12-18T12:30:00+05:30", "offer_id": 9}],
+                 "dead": [], "tips": []}
+        d = {"id": "cl9-20261219", "kind": "offer", "offer_id": 9, "link": "https://kalpalabs.dpdns.org/go/BBBB",
+             "date": "2026-12-19"}
+        self.assertFalse(channel._eligible(d, state, now, True, set()))
+
+    def test_retry_on_429_then_success(self):
+        import urllib.error
+        calls = []
+
+        class Resp(io.BytesIO):
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+        def opener(req, timeout=20):
+            calls.append(1)
+            if len(calls) == 1:
+                raise urllib.error.HTTPError(req.full_url, 429, "Too Many", {},
+                                             io.BytesIO(b'{"ok":false,"parameters":{"retry_after":1}}'))
+            return Resp(b'{"ok":true,"result":{"message_id":7}}')
+        waits = []
+        r = post.telegram_send("t", "c", "hello", opener=opener, sleep=waits.append)
+        self.assertTrue(r["ok"])
+        self.assertEqual((len(calls), waits), (2, [1.0]))
+
+    def test_bad_request_is_not_retried(self):
+        import urllib.error
+
+        def opener(req, timeout=20):
+            raise urllib.error.HTTPError(req.full_url, 400, "Bad", {}, io.BytesIO(b'{"ok":false,"description":"chat not found"}'))
+        with self.assertRaisesRegex(RuntimeError, "chat not found"):
+            post.telegram_send("t", "c", "hello", opener=opener, sleep=lambda s: None)
+
 if __name__ == "__main__":
     unittest.main()

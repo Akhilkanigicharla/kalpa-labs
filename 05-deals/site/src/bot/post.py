@@ -32,6 +32,7 @@ import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
@@ -244,14 +245,39 @@ def shape(text: str) -> dict:
             "link_preview_options": json.dumps({"url": last, "prefer_large_media": True})}
 
 
-def telegram_send(token: str, chat_id: str, text: str) -> dict:
+def telegram_send(token: str, chat_id: str, text: str, opener=None, sleep=None, tries: int = 3) -> dict:
+    """Send once; on Telegram's 429 (waits its retry_after, at most 30 s) or a 5xx or network error, try again up to
+    `tries` times with backoff (17 Dec 2026 audit: a busy moment lost the post). A 4xx other than 429 is final."""
+    import time
+    opener = opener or urllib.request.urlopen
+    sleep = sleep or time.sleep
     url = f"https://api.telegram.org/bot{token}/sendMessage"
     body = urllib.parse.urlencode({"chat_id": chat_id, **shape(text)}).encode()
-    with urllib.request.urlopen(urllib.request.Request(url, data=body), timeout=20) as r:
-        reply = json.loads(r.read().decode())
-    if not reply.get("ok"):
-        raise RuntimeError(f"Telegram said no: {reply.get('description', 'unknown error')}")
-    return reply
+    last = "unknown error"
+    for n in range(tries):
+        try:
+            with opener(urllib.request.Request(url, data=body), timeout=20) as r:
+                reply = json.loads(r.read().decode())
+        except urllib.error.HTTPError as e:
+            try:
+                reply = json.loads(e.read().decode() or "{}")
+            except ValueError:
+                reply = {}
+            last = reply.get("description") or f"HTTP {e.code}"
+            if e.code != 429 and e.code < 500:
+                break
+            wait = (reply.get("parameters") or {}).get("retry_after") or 2 ** n
+            sleep(min(float(wait), 30))
+            continue
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            last = f"no answer ({type(e).__name__})"
+            sleep(2 ** n)
+            continue
+        if reply.get("ok"):
+            return reply
+        last = reply.get("description", "unknown error")
+        break
+    raise RuntimeError(f"Telegram said no: {last}")
 
 
 def run(queue: Path, sent_path: Path, now: datetime, live: bool, send=None, out=print) -> dict:

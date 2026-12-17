@@ -324,7 +324,11 @@ def _eligible(d: dict, state: dict, now: datetime, live: bool, taken: set) -> bo
     for p in state["posted"]:
         if p["id"] == d["id"]:
             return False
-        if p["url"] == url and now - datetime.fromisoformat(p["at"]) < timedelta(days=int(d.get("repost_after_days", REPOST_AFTER.days))):
+        recent = now - datetime.fromisoformat(p["at"]) < timedelta(days=int(d.get("repost_after_days", REPOST_AFTER.days)))
+        # 17 Dec 2026 audit: a store offer's short link can differ from day to day, so the same offer is also matched
+        # by its Cuelinks offer id, not only by its link
+        same_offer = d.get("offer_id") is not None and str(p.get("offer_id")) == str(d.get("offer_id"))
+        if recent and (p["url"] == url or same_offer):
             return False
     if d.get("date") and d["date"] != day.isoformat():
         return False
@@ -345,7 +349,7 @@ def _cards_today(state: dict, day: date) -> int:
 
 def _pass(deals, tips, state, now, send, check_link, out, live) -> dict:
     """One scheduler pass at `now`. send=None means dry run (state untouched)."""
-    result = {"posted": [], "dry_run": [], "refused": [], "dead": [], "tips": []}
+    result = {"posted": [], "dry_run": [], "refused": [], "dead": [], "tips": [], "failed": []}
     day, refused, taken = now.date(), set(), set()
     done_slots = {p["slot"] for p in state["posted"]}
     for hhmm in SLOTS:
@@ -382,9 +386,15 @@ def _pass(deals, tips, state, now, send, check_link, out, live) -> dict:
                 result["dry_run"].append(d["id"])
                 out(f"DRY RUN {d['id']} @ {slot} IST:\n{message}\n---")
             else:
-                send(message)
+                try:
+                    send(message)
+                except Exception as e:  # noqa: BLE001  keep what was already posted this pass; stop, report, retry next pass
+                    result["failed"].append(d["id"])
+                    out(f"SEND FAILED {d['id']} @ {slot}: {e}")
+                    return result
                 state["posted"].append({"id": d["id"], "url": normalise(d["link"]), "kind": d["kind"],
-                                        "slot": slot, "at": now.isoformat()})
+                                        "slot": slot, "at": now.isoformat(),
+                                        **({"offer_id": d["offer_id"]} if d.get("offer_id") is not None else {})})
                 result["posted"].append({"id": d["id"], "kind": d["kind"], "slot": slot, "message": message})
             break
     _tip_pass(tips, state, now, send, out, result)
@@ -485,7 +495,10 @@ def main(argv: list[str] | None = None) -> int:
         # Live: link check always. Dry run: link check only with --check-links; state never changes.
         r = _pass(deals, tips, state, now, send, check, print, live=send is not None)
         if send is not None and (r["posted"] or r["dead"] or r["tips"]):
-            save_state(a.state, state)
+            save_state(a.state, state)  # also after a failed send, so posts already made are never repeated
+        if r["failed"]:
+            print(f"SEND FAILED for {', '.join(r['failed'])}: Telegram refused or did not answer; the next pass tries again")
+            return 3
     except (post.GateError, ValueError, json.JSONDecodeError) as e:
         print(f"FILE ERROR {e}")
         return 2

@@ -640,6 +640,10 @@ def publish(env=None) -> dict:
         q = load(qf, {"items": []})
         changed = False
         for it in q["items"]:
+            if it["status"] in ("waiting", "draft") and now - datetime.fromisoformat(it["due"]) > timedelta(hours=LATE_H):
+                it["status"], changed = "expired", True  # an untapped card whose time has passed never posts later
+                report["expired"].append(it["id"])
+                continue
             if it["status"] not in ("approved", "partly_posted"):
                 continue
             due = datetime.fromisoformat(it["due"])

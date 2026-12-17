@@ -43,13 +43,18 @@ function pickSpec(id) {
 // ---------- choosing a photo ----------
 async function loadFile(file) {
   $('fileErr').hidden = true;
-  if (!file || !file.type.startsWith('image/')) return showErr('Please choose a photo file.');
+  // iPhone photos are HEIC. iPhones hand us a JPG copy, but a HEIC sent to an Android phone or a computer may arrive
+  // with no type at all, and most browsers there cannot open it (17 Dec 2026 standard, row 116).
+  const heic = file && (/\.(heic|heif)$/i.test(file.name || '') || /image\/hei[cf]/i.test(file.type));
+  if (!file || !(file.type.startsWith('image/') || heic)) return showErr('Please choose a photo file.');
+  if (file.size > 40 * 1024 * 1024) return showErr('This photo is very large (over 40 MB). Please choose a smaller copy.');
   try {
     const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
     state.src = bmp;
     state.img = { w: bmp.width, h: bmp.height };
   } catch {
-    return showErr('This photo could not be opened. Try a JPG or PNG.');
+    return showErr(heic ? 'This is an iPhone (HEIC) photo, which this browser cannot open. Pick it again on the iPhone, or save it as JPG first (Google Photos: Share, then Save as JPG).'
+      : 'This photo could not be opened. Try a JPG or PNG.');
   }
   const w = state.img.w * 0.35;
   state.box = { x: (state.img.w - w) / 2, y: state.img.h * 0.18, w, h: w * 1.3 };

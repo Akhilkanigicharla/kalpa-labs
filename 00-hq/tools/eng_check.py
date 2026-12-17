@@ -1,5 +1,5 @@
 """Kalpa engineering standard checker: runs the machine-checkable rows of
-00-hq/design/ENGINEERING-CHECKS.md (113 items) against every world's web code.
+00-hq/design/ENGINEERING-CHECKS.md (123 items) against every world's web code.
 
 Usage:
   python3 00-hq/tools/eng_check.py            # all worlds, table + exit 1 on any FAIL
@@ -23,6 +23,8 @@ What it checks (per world, where it applies):
   pagination (111)  every database list read (select=) carries a limit= or goes through dbAll/restAll paging
   failover (112)    every server file that calls an AI model has a fallback model or reply
   degradation (113) every browser file that calls the server catches the failure (page keeps working)
+  user breaks (114-121) email lowercased before lookups, names/relay emails not rejected, HEIC photos accepted,
+                    no wildcard CORS on login routes, debug off in production, no public storage buckets (17 Dec 2026 reels)
   login safety      token in localStorage, unverified/hard-coded JWT, role from the request, OTP in a reply,
                     default passwords, 'account not found' replies (A267, from the retired quality/eng_audit.py)
 Items that need a person or a running system (load test, pen test, backups...) stay in the md file as "manual".
@@ -177,6 +179,8 @@ def sql_hits(paths):
                 continue   # private schemas are not exposed by the Supabase API
             if full.split(".")[-1].strip('"').lower() not in rls:
                 out.append(("RLS-MISSING", p.name, ln(t, m)))
+        for m in re.finditer(r"(?is)insert\s+into\s+storage\.buckets\b[^;]*?\btrue\b", t):   # row 123: public bucket
+            out.append(("STORAGE-PUBLIC", p.name, ln(t, m)))
         for m in re.finditer(r"(?is)create\s+(?:or\s+replace\s+)?view\s+([\w.\"]+)(.{0,200}?)\bas\b", t):
             if "security_invoker" not in m.group(2).lower():
                 out.append(("VIEW-DEFINER", p.name, ln(t, m)))
@@ -190,7 +194,7 @@ def sql_row(paths):
     if not paths:
         return None
     bad = [f"{r} {f}:{n}" for r, f, n in sql_hits(paths)]
-    return ("Database rules (RLS on every table, security_invoker views, DEFINER functions pin search_path)",
+    return ("Database rules (RLS on every table, security_invoker views, DEFINER functions pin search_path, private storage buckets)",
             "FAIL" if bad else "PASS", ", ".join(bad[:6]) or f"{len(paths)} SQL file(s) checked")
 
 
@@ -354,6 +358,45 @@ def py_safety_row(paths):
             note + (f" (+{len(hits) - 4} more)" if len(hits) > 4 else ""))
 
 
+# Rows 114-123 (17 Dec 2026, Akhil's reels "10 ways a normal user breaks your app" + "19 security holes"):
+# (row name, verdict when hit, pattern, where). where: "server" = server files only, "any" = server + browser.
+USERS = [
+    ("Email Normalisation (trim + lowercase before storing or looking up)", "WARN",
+     re.compile(r"email=eq\.|\.eq\(\s*['\"]email['\"]|WHERE\s+email\s*=", re.I), "any"),
+    ("Real Names (apostrophes, accents, Indian scripts pass)", "WARN",
+     re.compile(r"(?i)^(?=.*name).*\[(?:a-z|A-Z){1,2}(?: |\\s)*\][+*{]"), "any"),   # a letters-only class on a line about names
+    ("Relay and Alias Emails (Hide My Email, plus-addresses, long domains pass)", "WARN",
+     re.compile(r"(?i)privaterelay|\\\.\[a-z\]\{2,[34]\}\$|\\\.\[A-Za-z\]\{2,[34]\}\$"), "any"),
+    ("CORS Lockdown (no wildcard origin on routes that read a login)", "WARN", None, "server"),
+    ("Debug Mode Off in Production", "FAIL",
+     re.compile(r"(?i)\bapp\.run\([^)]*debug\s*=\s*True|^\s*DEBUG\s*=\s*True\b|[\"']debug[\"']\s*:\s*true\b|\bsourcemap\s*:\s*true\b"), "any"),
+]
+
+
+def users_rows(browser, server, pages=()):
+    """Rows 114-121 for one world. A file is a hit once per rule; `eng-check: ok <why>` on the line waives it."""
+    out = []
+    for name, verdict, pat, where in USERS:
+        hits = []
+        for p in list(server) + ([] if where == "server" else list(browser)):
+            src = p.read_text(encoding="utf-8", errors="ignore")
+            if pat is None:   # CORS: wildcard origin in a file that also reads a login (Authorization header or cookie)
+                if re.search(r"Access-Control-Allow-Origin[\"']?\]?\s*[:,=]\s*[\"']\*", src) and re.search(r"(?i)headers\.(authorization|cookie)|\[[\"'](authorization|cookie)[\"']\]|get\([\"'](authorization|cookie)[\"']\)", src):
+                    hits.append(p.name)
+                if re.search(r"Access-Control-Allow-Origin[\"']?\]?\s*[:,=]\s*[^,}\n]*headers\.origin", src) and re.search(r"Allow-Credentials[\"']?\s*[:,]\s*[\"']true", src):
+                    hits.append(p.name + " (echoes Origin with credentials)")
+                continue
+            lines = [l for l in src.splitlines() if not WAIVE.search(l) and not l.strip().startswith(("//", "#", "*"))]
+            if any(pat.search(l) for l in lines):
+                if name.startswith("Email") and re.search(r"toLowerCase\(\)|\.lower\(\)|lower\(", src):
+                    continue
+                hits.append(p.name)
+        out.append((name, verdict if hits else "PASS", ", ".join(sorted(set(hits))[:4]) or "no hit"))
+    imgs = [p.name for p in pages if re.search(r"<input[^>]+type=\"file\"[^>]+accept=\"(?![^\"]*image/\*)(?=[^\"]*image/)(?![^\"]*hei[cf])[^\"]*\"", p.read_text(encoding="utf-8", errors="ignore"))]
+    out.append(("Phone Photo Uploads (iPhone HEIC accepted: accept=\"image/*\" or lists heic)", "WARN" if imgs else "PASS", ", ".join(imgs[:4]) or "no photo input that shuts out HEIC"))
+    return out
+
+
 def files(folder, exts):
     base = ROOT / folder
     if not base.exists():
@@ -389,6 +432,7 @@ def run_py(name):
     add("Timeouts (every HTTP call has timeout=)", not nt, ", ".join(sorted(set(nt))[:5]))
     up = [b for p in py if p.suffix == ".py" for b in unpaged(p)]
     add("Pagination + Limits (every list read has limit=)", not up, "; ".join(up[:4]) or "no unbounded list reads")
+    res += [r for r in users_rows([], [p for p in py if p.suffix in (".py", ".js")]) if not r[0].startswith("Phone Photo")]
     res.append(login_row([], [p for p in py if p.suffix in (".py", ".js")]))
     res.append(inj_row([], [p for p in py if p.suffix == ".py"], INJ_PY))
     res.append(py_safety_row([p for p in py if p.suffix == ".py"]))
@@ -476,6 +520,7 @@ def run(name):
         size = big.stat().st_size + sum(p.stat().st_size for p in files(web, {".js", ".mjs"}) if p.parent == big.parent)
         add("Performance Budgets (page + JS < 250 KB)", size < 250_000, f"{big.name}: {size // 1024} KB")
     res.append(timeout_row(srv))
+    res += users_rows([p for p in js if p.suffix != ".html"], srv, pages)
     res.append(login_row([p for p in js if p.suffix != ".html"], srv))
     res.append(web_row([p for p in js if p.suffix != ".html"], srv))
     res.append(inj_row([p for p in js if p.suffix != ".html"], srv))
@@ -490,7 +535,7 @@ def write_md(name, res):
     in the items table, and every section added below it (20 Nov 2026 fix: --md used to wipe them)."""
     rows = {r[0].split(":")[0]: r for r in res}
     items = [l.split("|")[2].strip() for l in (ROOT / "00-hq/design/ENGINEERING-CHECKS.md").read_text().splitlines() if re.match(r"\| \d+ \|", l)]
-    out = [f"# Engineering checks: {name}", "", f"Standard: `00-hq/design/ENGINEERING-CHECKS.md` ({len(items)}) + `UX-PATTERNS.md` (20) + `SEO-CHECKS.md` (20).",
+    out = [f"# Engineering checks: {name}", "", f"Standard: `00-hq/design/ENGINEERING-CHECKS.md` ({len(items)}) + `UX-PATTERNS.md` (20) + `SEO-CHECKS.md` (20) + `DESIGN-POLISH.md` (17).",
            "Machine rows come from `python3 00-hq/tools/eng_check.py " + name + " --md`; the rest are filled by hand.", "",
            "## Automatic checks", "", "| Check | Result | Note |", "|---|---|---|"]
     out += [f"| {a} | {b} | {c} |" for a, b, c in res]

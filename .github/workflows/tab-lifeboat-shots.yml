@@ -44,7 +44,8 @@ jobs:
           mkdir -p out/store out/screens && cd out
           cp "$SRC"/store/*.png store/
           cp "$SRC"/design/screens/*.png screens/ 2>/dev/null || true
-          mkdir -p directions && cp "$SRC"/design/directions/shots/*.png directions/ 2>/dev/null || true
+          mkdir -p directions
+          cp "$SRC"/design/directions/shots/*.png directions/ 2>/dev/null || true
           # Is the public privacy page (linked from the store listing) up? Read-only GET, result kept with the shots.
           for u in https://akhilkanigicharla.github.io/kalpa-labs/privacy.html https://akhilkanigicharla.github.io/kalpa-labs/ https://kalpalabs.dpdns.org/; do
             printf '%s %s\n' "$(curl -s -o /dev/null -w '%{http_code}' -L --max-time 20 "$u")" "$u" >> live.txt

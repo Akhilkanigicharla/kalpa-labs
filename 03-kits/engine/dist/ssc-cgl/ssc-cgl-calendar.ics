@@ -15,705 +15,15 @@ TZNAME:IST
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:ssc-cgl-plan-20261110@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261110T070000
-DTEND;TZID=Asia/Kolkata:20261110T080000
-SUMMARY:SSC CGL · Day 1: Number system + Simplification and BODMAS
-DESCRIPTION:New today:\n• Number system\n• Simplification and BODMAS\nM
- ark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261111@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261111T070000
-DTEND;TZID=Asia/Kolkata:20261111T080000
-SUMMARY:SSC CGL · Day 2: Percentages + Ratio and proportion · revise 2
-DESCRIPTION:New today:\n• Percentages\n• Ratio and proportion\nRevise t
- oday:\n• Number system\n• Simplification and BODMAS\nMark them in your
-  Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261112@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261112T070000
-DTEND;TZID=Asia/Kolkata:20261112T080000
-SUMMARY:SSC CGL · Day 3: Averages + Profit\, loss and discount · revise 2
-DESCRIPTION:New today:\n• Averages\n• Profit\, loss and discount\nRevis
- e today:\n• Percentages\n• Ratio and proportion\nMark them in your Kal
- pa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261113@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261113T070000
-DTEND;TZID=Asia/Kolkata:20261113T080000
-SUMMARY:SSC CGL · Day 4: Simple and compound interest + Time and work · r
- evise 4
-DESCRIPTION:New today:\n• Simple and compound interest\n• Time and work
- \nRevise today:\n• Number system\n• Simplification and BODMAS\n• Ave
- rages\n• Profit\, loss and discount\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261114@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261114T070000
-DTEND;TZID=Asia/Kolkata:20261114T080000
-SUMMARY:SSC CGL · Day 5: Pipes and cisterns + Time\, speed and distance ·
-  revise 4
-DESCRIPTION:New today:\n• Pipes and cisterns\n• Time\, speed and distan
- ce\nRevise today:\n• Percentages\n• Ratio and proportion\n• Simple a
- nd compound interest\n• Time and work\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261115@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261115T070000
-DTEND;TZID=Asia/Kolkata:20261115T080000
-SUMMARY:SSC CGL · Day 6: Mixture and alligation + Algebra: identities and 
- linear equations · revise 4
-DESCRIPTION:New today:\n• Mixture and alligation\n• Algebra: identities
-  and linear equations\nRevise today:\n• Averages\n• Profit\, loss and 
- discount\n• Pipes and cisterns\n• Time\, speed and distance\nMark them
-  in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261116@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261116T070000
-DTEND;TZID=Asia/Kolkata:20261116T080000
-SUMMARY:SSC CGL · Day 7: Geometry: triangles\, congruence and similarity +
-  Geometry: circles\, chords and tangents · revise 4
-DESCRIPTION:New today:\n• Geometry: triangles\, congruence and similarity
- \n• Geometry: circles\, chords and tangents\nRevise today:\n• Simple a
- nd compound interest\n• Time and work\n• Mixture and alligation\n• A
- lgebra: identities and linear equations\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261117@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261117T070000
-DTEND;TZID=Asia/Kolkata:20261117T080000
-SUMMARY:SSC CGL · Day 8: Mensuration: 2D figures + Mensuration: 3D solids 
- · revise 6
-DESCRIPTION:New today:\n• Mensuration: 2D figures\n• Mensuration: 3D so
- lids\nRevise today:\n• Number system\n• Simplification and BODMAS\n•
-  Pipes and cisterns\n• Time\, speed and distance\n• Geometry: triangle
- s\, congruence and similarity\n• Geometry: circles\, chords and tangents
- \nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261118@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261118T070000
-DTEND;TZID=Asia/Kolkata:20261118T080000
-SUMMARY:SSC CGL · Day 9: Trigonometry: ratios and identities + Heights and
-  distances · revise 6
-DESCRIPTION:New today:\n• Trigonometry: ratios and identities\n• Height
- s and distances\nRevise today:\n• Percentages\n• Ratio and proportion\
- n• Mixture and alligation\n• Algebra: identities and linear equations\
- n• Mensuration: 2D figures\n• Mensuration: 3D solids\nMark them in you
- r Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261119@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261119T070000
-DTEND;TZID=Asia/Kolkata:20261119T080000
-SUMMARY:SSC CGL · Day 10: Data interpretation: tables\, bar\, pie and line
-  charts + Statistics basics: mean\, median\, mode · revise 6
-DESCRIPTION:New today:\n• Data interpretation: tables\, bar\, pie and lin
- e charts\n• Statistics basics: mean\, median\, mode\nRevise today:\n• 
- Averages\n• Profit\, loss and discount\n• Geometry: triangles\, congru
- ence and similarity\n• Geometry: circles\, chords and tangents\n• Trig
- onometry: ratios and identities\n• Heights and distances\nMark them in y
- our Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261120@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261120T070000
-DTEND;TZID=Asia/Kolkata:20261120T080000
-SUMMARY:SSC CGL · Day 11: Analogy + Classification (odd one out) · revise
-  6
-DESCRIPTION:New today:\n• Analogy\n• Classification (odd one out)\nRevi
- se today:\n• Simple and compound interest\n• Time and work\n• Mensur
- ation: 2D figures\n• Mensuration: 3D solids\n• Data interpretation: ta
- bles\, bar\, pie and line charts\n• Statistics basics: mean\, median\, m
- ode\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261121@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261121T070000
-DTEND;TZID=Asia/Kolkata:20261121T080000
-SUMMARY:SSC CGL · Day 12: Number and letter series + Coding-decoding · re
- vise 6
-DESCRIPTION:New today:\n• Number and letter series\n• Coding-decoding\n
- Revise today:\n• Pipes and cisterns\n• Time\, speed and distance\n• 
- Trigonometry: ratios and identities\n• Heights and distances\n• Analog
- y\n• Classification (odd one out)\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261122@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261122T070000
-DTEND;TZID=Asia/Kolkata:20261122T080000
-SUMMARY:SSC CGL · Day 13: Blood relations + Direction and distance · revi
- se 6
-DESCRIPTION:New today:\n• Blood relations\n• Direction and distance\nRe
- vise today:\n• Mixture and alligation\n• Algebra: identities and linea
- r equations\n• Data interpretation: tables\, bar\, pie and line charts\n
- • Statistics basics: mean\, median\, mode\n• Number and letter series\
- n• Coding-decoding\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261123@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261123T070000
-DTEND;TZID=Asia/Kolkata:20261123T080000
-SUMMARY:SSC CGL · Day 14: Order and ranking + Syllogism · revise 6
-DESCRIPTION:New today:\n• Order and ranking\n• Syllogism\nRevise today:
- \n• Geometry: triangles\, congruence and similarity\n• Geometry: circl
- es\, chords and tangents\n• Analogy\n• Classification (odd one out)\n
- • Blood relations\n• Direction and distance\nMark them in your Kalpa t
- racker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261124@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261124T070000
-DTEND;TZID=Asia/Kolkata:20261124T080000
-SUMMARY:SSC CGL · Day 15: Venn diagrams + Mathematical operations and symb
- ol substitution · revise 6
-DESCRIPTION:New today:\n• Venn diagrams\n• Mathematical operations and 
- symbol substitution\nRevise today:\n• Mensuration: 2D figures\n• Mensu
- ration: 3D solids\n• Number and letter series\n• Coding-decoding\n• 
- Order and ranking\n• Syllogism\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261125@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261125T070000
-DTEND;TZID=Asia/Kolkata:20261125T080000
-SUMMARY:SSC CGL · Day 16: Missing number and matrix + Paper folding and cu
- tting · revise 6
-DESCRIPTION:New today:\n• Missing number and matrix\n• Paper folding an
- d cutting\nRevise today:\n• Trigonometry: ratios and identities\n• Hei
- ghts and distances\n• Blood relations\n• Direction and distance\n• V
- enn diagrams\n• Mathematical operations and symbol substitution\nMark th
- em in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261126@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261126T070000
-DTEND;TZID=Asia/Kolkata:20261126T080000
-SUMMARY:SSC CGL · Day 17: Mirror and water images + Embedded figures and f
- igure counting · revise 6
-DESCRIPTION:New today:\n• Mirror and water images\n• Embedded figures a
- nd figure counting\nRevise today:\n• Data interpretation: tables\, bar\,
-  pie and line charts\n• Statistics basics: mean\, median\, mode\n• Ord
- er and ranking\n• Syllogism\n• Missing number and matrix\n• Paper fo
- lding and cutting\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261127@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261127T070000
-DTEND;TZID=Asia/Kolkata:20261127T080000
-SUMMARY:SSC CGL · Day 18: Dice and cubes + Seating arrangement and puzzles
-  · revise 6
-DESCRIPTION:New today:\n• Dice and cubes\n• Seating arrangement and puz
- zles\nRevise today:\n• Analogy\n• Classification (odd one out)\n• Ve
- nn diagrams\n• Mathematical operations and symbol substitution\n• Mirr
- or and water images\n• Embedded figures and figure counting\nMark them i
- n your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261128@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261128T070000
-DTEND;TZID=Asia/Kolkata:20261128T080000
-SUMMARY:SSC CGL · Day 19: Reading comprehension + Cloze test · revise 6
-DESCRIPTION:New today:\n• Reading comprehension\n• Cloze test\nRevise t
- oday:\n• Number and letter series\n• Coding-decoding\n• Missing numb
- er and matrix\n• Paper folding and cutting\n• Dice and cubes\n• Seat
- ing arrangement and puzzles\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261129@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261129T070000
-DTEND;TZID=Asia/Kolkata:20261129T080000
-SUMMARY:SSC CGL · Day 20: Spot the error + Sentence improvement · revise 
- 6
-DESCRIPTION:New today:\n• Spot the error\n• Sentence improvement\nRevis
- e today:\n• Blood relations\n• Direction and distance\n• Mirror and 
- water images\n• Embedded figures and figure counting\n• Reading compre
- hension\n• Cloze test\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261130@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261130T070000
-DTEND;TZID=Asia/Kolkata:20261130T080000
-SUMMARY:SSC CGL · Day 21: Fill in the blanks + Synonyms · revise 6
-DESCRIPTION:New today:\n• Fill in the blanks\n• Synonyms\nRevise today:
- \n• Order and ranking\n• Syllogism\n• Dice and cubes\n• Seating ar
- rangement and puzzles\n• Spot the error\n• Sentence improvement\nMark 
- them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261201@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261201T070000
-DTEND;TZID=Asia/Kolkata:20261201T080000
-SUMMARY:SSC CGL · Day 22: Antonyms + Idioms and phrases · revise 8
-DESCRIPTION:New today:\n• Antonyms\n• Idioms and phrases\nRevise today:
- \n• Number system\n• Simplification and BODMAS\n• Venn diagrams\n•
-  Mathematical operations and symbol substitution\n• Reading comprehensio
- n\n• Cloze test\n• Fill in the blanks\n• Synonyms\nMark them in your
-  Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261202@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261202T070000
-DTEND;TZID=Asia/Kolkata:20261202T080000
-SUMMARY:SSC CGL · Day 23: One-word substitution + Spelling correction · r
- evise 8
-DESCRIPTION:New today:\n• One-word substitution\n• Spelling correction\
- nRevise today:\n• Percentages\n• Ratio and proportion\n• Missing num
- ber and matrix\n• Paper folding and cutting\n• Spot the error\n• Sen
- tence improvement\n• Antonyms\n• Idioms and phrases\nMark them in your
-  Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261203@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261203T070000
-DTEND;TZID=Asia/Kolkata:20261203T080000
-SUMMARY:SSC CGL · Day 24: Active and passive voice + Direct and indirect s
- peech · revise 8
-DESCRIPTION:New today:\n• Active and passive voice\n• Direct and indire
- ct speech\nRevise today:\n• Averages\n• Profit\, loss and discount\n
- • Mirror and water images\n• Embedded figures and figure counting\n•
-  Fill in the blanks\n• Synonyms\n• One-word substitution\n• Spelling
-  correction\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261204@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261204T070000
-DTEND;TZID=Asia/Kolkata:20261204T080000
-SUMMARY:SSC CGL · Day 25: Sentence rearrangement (para jumbles) + Ancient 
- and medieval Indian history · revise 8
-DESCRIPTION:New today:\n• Sentence rearrangement (para jumbles)\n• Anci
- ent and medieval Indian history\nRevise today:\n• Simple and compound in
- terest\n• Time and work\n• Dice and cubes\n• Seating arrangement and
-  puzzles\n• Antonyms\n• Idioms and phrases\n• Active and passive voi
- ce\n• Direct and indirect speech\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261205@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261205T070000
-DTEND;TZID=Asia/Kolkata:20261205T080000
-SUMMARY:SSC CGL · Day 26: Modern Indian history and the freedom struggle +
-  Indian polity and Constitution · revise 8
-DESCRIPTION:New today:\n• Modern Indian history and the freedom struggle\
- n• Indian polity and Constitution\nRevise today:\n• Pipes and cisterns
- \n• Time\, speed and distance\n• Reading comprehension\n• Cloze test
- \n• One-word substitution\n• Spelling correction\n• Sentence rearran
- gement (para jumbles)\n• Ancient and medieval Indian history\nMark them 
- in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261206@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261206T070000
-DTEND;TZID=Asia/Kolkata:20261206T080000
-SUMMARY:SSC CGL · Day 27: Indian economy + Geography: India and the world 
- · revise 8
-DESCRIPTION:New today:\n• Indian economy\n• Geography: India and the wo
- rld\nRevise today:\n• Mixture and alligation\n• Algebra: identities an
- d linear equations\n• Spot the error\n• Sentence improvement\n• Acti
- ve and passive voice\n• Direct and indirect speech\n• Modern Indian hi
- story and the freedom struggle\n• Indian polity and Constitution\nMark t
- hem in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261207@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261207T070000
-DTEND;TZID=Asia/Kolkata:20261207T080000
-SUMMARY:SSC CGL · Day 28: Physics basics + Chemistry basics · revise 8
-DESCRIPTION:New today:\n• Physics basics\n• Chemistry basics\nRevise to
- day:\n• Geometry: triangles\, congruence and similarity\n• Geometry: c
- ircles\, chords and tangents\n• Fill in the blanks\n• Synonyms\n• Se
- ntence rearrangement (para jumbles)\n• Ancient and medieval Indian histo
- ry\n• Indian economy\n• Geography: India and the world\nMark them in y
- our Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261208@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261208T070000
-DTEND;TZID=Asia/Kolkata:20261208T080000
-SUMMARY:SSC CGL · Day 29: Biology basics + Art and culture · revise 8
-DESCRIPTION:New today:\n• Biology basics\n• Art and culture\nRevise tod
- ay:\n• Mensuration: 2D figures\n• Mensuration: 3D solids\n• Antonyms
- \n• Idioms and phrases\n• Modern Indian history and the freedom strugg
- le\n• Indian polity and Constitution\n• Physics basics\n• Chemistry 
- basics\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261209@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261209T070000
-DTEND;TZID=Asia/Kolkata:20261209T080000
-SUMMARY:SSC CGL · Day 30: Static GK: awards\, books\, important days + Spo
- rts · revise 8
-DESCRIPTION:New today:\n• Static GK: awards\, books\, important days\n•
-  Sports\nRevise today:\n• Trigonometry: ratios and identities\n• Heigh
- ts and distances\n• One-word substitution\n• Spelling correction\n• 
- Indian economy\n• Geography: India and the world\n• Biology basics\n
- • Art and culture\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261210@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261210T070000
-DTEND;TZID=Asia/Kolkata:20261210T080000
-SUMMARY:SSC CGL · Day 31: Government schemes + Current affairs (last 6–1
- 2 months) · revise 8
-DESCRIPTION:New today:\n• Government schemes\n• Current affairs (last 6
- –12 months)\nRevise today:\n• Data interpretation: tables\, bar\, pie 
- and line charts\n• Statistics basics: mean\, median\, mode\n• Active a
- nd passive voice\n• Direct and indirect speech\n• Physics basics\n• 
- Chemistry basics\n• Static GK: awards\, books\, important days\n• Spor
- ts\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261211@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261211T070000
-DTEND;TZID=Asia/Kolkata:20261211T080000
-SUMMARY:SSC CGL · Day 32: Computer fundamentals and hardware + Software an
- d operating systems · revise 8
-DESCRIPTION:New today:\n• Computer fundamentals and hardware\n• Softwar
- e and operating systems\nRevise today:\n• Analogy\n• Classification (o
- dd one out)\n• Sentence rearrangement (para jumbles)\n• Ancient and me
- dieval Indian history\n• Biology basics\n• Art and culture\n• Govern
- ment schemes\n• Current affairs (last 6–12 months)\nMark them in your 
- Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261212@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261212T070000
-DTEND;TZID=Asia/Kolkata:20261212T080000
-SUMMARY:SSC CGL · Day 33: MS Office: Word\, Excel\, PowerPoint + Internet 
- and email · revise 8
-DESCRIPTION:New today:\n• MS Office: Word\, Excel\, PowerPoint\n• Inter
- net and email\nRevise today:\n• Number and letter series\n• Coding-dec
- oding\n• Modern Indian history and the freedom struggle\n• Indian poli
- ty and Constitution\n• Static GK: awards\, books\, important days\n• S
- ports\n• Computer fundamentals and hardware\n• Software and operating 
- systems\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261213@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261213T070000
-DTEND;TZID=Asia/Kolkata:20261213T080000
-SUMMARY:SSC CGL · Day 34: Networking basics + Computer security: viruses\,
-  firewalls · revise 8
-DESCRIPTION:New today:\n• Networking basics\n• Computer security: virus
- es\, firewalls\nRevise today:\n• Blood relations\n• Direction and dist
- ance\n• Indian economy\n• Geography: India and the world\n• Governme
- nt schemes\n• Current affairs (last 6–12 months)\n• MS Office: Word\
- , Excel\, PowerPoint\n• Internet and email\nMark them in your Kalpa trac
- ker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261214@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261214T070000
-DTEND;TZID=Asia/Kolkata:20261214T080000
-SUMMARY:SSC CGL · Day 35: Data Entry Speed Test practice (typing) + Collec
- tion\, classification and presentation of data · revise 8
-DESCRIPTION:New today:\n• Data Entry Speed Test practice (typing)\n• Co
- llection\, classification and presentation of data\nRevise today:\n• Ord
- er and ranking\n• Syllogism\n• Physics basics\n• Chemistry basics\n
- • Computer fundamentals and hardware\n• Software and operating systems
- \n• Networking basics\n• Computer security: viruses\, firewalls\nMark 
- them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261215@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261215T070000
-DTEND;TZID=Asia/Kolkata:20261215T080000
-SUMMARY:SSC CGL · Day 36: Measures of central tendency + Measures of dispe
- rsion · revise 8
-DESCRIPTION:New today:\n• Measures of central tendency\n• Measures of d
- ispersion\nRevise today:\n• Venn diagrams\n• Mathematical operations a
- nd symbol substitution\n• Biology basics\n• Art and culture\n• MS Of
- fice: Word\, Excel\, PowerPoint\n• Internet and email\n• Data Entry Sp
- eed Test practice (typing)\n• Collection\, classification and presentati
- on of data\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261216@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261216T070000
-DTEND;TZID=Asia/Kolkata:20261216T080000
-SUMMARY:SSC CGL · Day 37: Correlation and regression + Probability theory 
- and distributions · revise 8
-DESCRIPTION:New today:\n• Correlation and regression\n• Probability the
- ory and distributions\nRevise today:\n• Missing number and matrix\n• P
- aper folding and cutting\n• Static GK: awards\, books\, important days\n
- • Sports\n• Networking basics\n• Computer security: viruses\, firewa
- lls\n• Measures of central tendency\n• Measures of dispersion\nMark th
- em in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:ssc-cgl-plan-20261217@kalpalabs
-DTSTAMP:20261110T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;TZID=Asia/Kolkata:20261217T070000
 DTEND;TZID=Asia/Kolkata:20261217T080000
-SUMMARY:SSC CGL · Day 38: Sampling theory + Index numbers and time series 
- · revise 8
-DESCRIPTION:New today:\n• Sampling theory\n• Index numbers and time ser
- ies\nRevise today:\n• Mirror and water images\n• Embedded figures and 
- figure counting\n• Government schemes\n• Current affairs (last 6–12 
- months)\n• Data Entry Speed Test practice (typing)\n• Collection\, cla
- ssification and presentation of data\n• Correlation and regression\n• 
- Probability theory and distributions\nMark them in your Kalpa tracker.
+SUMMARY:SSC CGL · Day 1: Analogies: semantic analogy\, symbolic/number ana
+ logy and figural analogy + Similarities and differences
+DESCRIPTION:New today:\n• Analogies: semantic analogy\, symbolic/number a
+ nalogy and figural analogy\n• Similarities and differences\nMark them in
+  your Kalpa tracker.
 CATEGORIES:Study plan
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -723,278 +33,18 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ssc-cgl-plan-20261218@kalpalabs
-DTSTAMP:20261110T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;TZID=Asia/Kolkata:20261218T070000
 DTEND;TZID=Asia/Kolkata:20261218T080000
-SUMMARY:SSC CGL · Day 39: revise 8
-DESCRIPTION:Revise today:\n• Dice and cubes\n• Seating arrangement and 
- puzzles\n• Computer fundamentals and hardware\n• Software and operatin
- g systems\n• Measures of central tendency\n• Measures of dispersion\n
- • Sampling theory\n• Index numbers and time series\nMark them in your 
- Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261219@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261219T070000
-DTEND;TZID=Asia/Kolkata:20261219T080000
-SUMMARY:SSC CGL · Day 40: revise 6
-DESCRIPTION:Revise today:\n• Reading comprehension\n• Cloze test\n• M
- S Office: Word\, Excel\, PowerPoint\n• Internet and email\n• Correlati
- on and regression\n• Probability theory and distributions\nMark them in 
- your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261220@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261220T070000
-DTEND;TZID=Asia/Kolkata:20261220T080000
-SUMMARY:SSC CGL · Day 41: revise 6
-DESCRIPTION:Revise today:\n• Spot the error\n• Sentence improvement\n
- • Networking basics\n• Computer security: viruses\, firewalls\n• Sam
- pling theory\n• Index numbers and time series\nMark them in your Kalpa t
- racker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261221@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261221T070000
-DTEND;TZID=Asia/Kolkata:20261221T080000
-SUMMARY:SSC CGL · Day 42: revise 4
-DESCRIPTION:Revise today:\n• Fill in the blanks\n• Synonyms\n• Data E
- ntry Speed Test practice (typing)\n• Collection\, classification and pre
- sentation of data\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261222@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261222T070000
-DTEND;TZID=Asia/Kolkata:20261222T080000
-SUMMARY:SSC CGL · Day 43: revise 4
-DESCRIPTION:Revise today:\n• Antonyms\n• Idioms and phrases\n• Measur
- es of central tendency\n• Measures of dispersion\nMark them in your Kalp
- a tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261223@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261223T070000
-DTEND;TZID=Asia/Kolkata:20261223T080000
-SUMMARY:SSC CGL · Day 44: revise 4
-DESCRIPTION:Revise today:\n• One-word substitution\n• Spelling correcti
- on\n• Correlation and regression\n• Probability theory and distributio
- ns\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261224@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261224T070000
-DTEND;TZID=Asia/Kolkata:20261224T080000
-SUMMARY:SSC CGL · Day 45: revise 4
-DESCRIPTION:Revise today:\n• Active and passive voice\n• Direct and ind
- irect speech\n• Sampling theory\n• Index numbers and time series\nMark
-  them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261225@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261225T070000
-DTEND;TZID=Asia/Kolkata:20261225T080000
-SUMMARY:SSC CGL · Day 46: revise 2
-DESCRIPTION:Revise today:\n• Sentence rearrangement (para jumbles)\n• A
- ncient and medieval Indian history\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261226@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261226T070000
-DTEND;TZID=Asia/Kolkata:20261226T080000
-SUMMARY:SSC CGL · Day 47: revise 2
-DESCRIPTION:Revise today:\n• Modern Indian history and the freedom strugg
- le\n• Indian polity and Constitution\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261227@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261227T070000
-DTEND;TZID=Asia/Kolkata:20261227T080000
-SUMMARY:SSC CGL · Day 48: revise 2
-DESCRIPTION:Revise today:\n• Indian economy\n• Geography: India and the
-  world\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261228@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261228T070000
-DTEND;TZID=Asia/Kolkata:20261228T080000
-SUMMARY:SSC CGL · Day 49: revise 2
-DESCRIPTION:Revise today:\n• Physics basics\n• Chemistry basics\nMark t
- hem in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261229@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261229T070000
-DTEND;TZID=Asia/Kolkata:20261229T080000
-SUMMARY:SSC CGL · Day 50: revise 2
-DESCRIPTION:Revise today:\n• Biology basics\n• Art and culture\nMark th
- em in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261230@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261230T070000
-DTEND;TZID=Asia/Kolkata:20261230T080000
-SUMMARY:SSC CGL · Day 51: revise 2
-DESCRIPTION:Revise today:\n• Static GK: awards\, books\, important days\n
- • Sports\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20261231@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261231T070000
-DTEND;TZID=Asia/Kolkata:20261231T080000
-SUMMARY:SSC CGL · Day 52: revise 2
-DESCRIPTION:Revise today:\n• Government schemes\n• Current affairs (las
- t 6–12 months)\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20270101@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20270101T070000
-DTEND;TZID=Asia/Kolkata:20270101T080000
-SUMMARY:SSC CGL · Day 53: revise 2
-DESCRIPTION:Revise today:\n• Computer fundamentals and hardware\n• Soft
- ware and operating systems\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20270102@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20270102T070000
-DTEND;TZID=Asia/Kolkata:20270102T080000
-SUMMARY:SSC CGL · Day 54: revise 2
-DESCRIPTION:Revise today:\n• MS Office: Word\, Excel\, PowerPoint\n• In
- ternet and email\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20270103@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20270103T070000
-DTEND;TZID=Asia/Kolkata:20270103T080000
-SUMMARY:SSC CGL · Day 55: revise 2
-DESCRIPTION:Revise today:\n• Networking basics\n• Computer security: vi
- ruses\, firewalls\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ssc-cgl-plan-20270104@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20270104T070000
-DTEND;TZID=Asia/Kolkata:20270104T080000
-SUMMARY:SSC CGL · Day 56: revise 2
-DESCRIPTION:Revise today:\n• Data Entry Speed Test practice (typing)\n•
-  Collection\, classification and presentation of data\nMark them in your K
+SUMMARY:SSC CGL · Day 2: Classification: semantic classification\, symboli
+ c/number classification and figural classification + Series: semantic seri
+ es\, arithmetic number series\, figural series and non-verbal series · re
+ vise 2
+DESCRIPTION:New today:\n• Classification: semantic classification\, symbo
+ lic/number classification and figural classification\n• Series: semantic
+  series\, arithmetic number series\, figural series and non-verbal series\
+ nRevise today:\n• Analogies: semantic analogy\, symbolic/number analogy 
+ and figural analogy\n• Similarities and differences\nMark them in your K
  alpa tracker.
 CATEGORIES:Study plan
 BEGIN:VALARM
@@ -1004,13 +54,359 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:ssc-cgl-plan-20261219@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261219T070000
+DTEND;TZID=Asia/Kolkata:20261219T080000
+SUMMARY:SSC CGL · Day 3: Problem solving\, analysis\, judgment and decisio
+ n making + Visual memory\, discrimination and observation · revise 2
+DESCRIPTION:New today:\n• Problem solving\, analysis\, judgment and decis
+ ion making\n• Visual memory\, discrimination and observation\nRevise tod
+ ay:\n• Classification: semantic classification\, symbolic/number classif
+ ication and figural classification\n• Series: semantic series\, arithmet
+ ic number series\, figural series and non-verbal series\nMark them in your
+  Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20261220@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261220T070000
+DTEND;TZID=Asia/Kolkata:20261220T080000
+SUMMARY:SSC CGL · Day 4: Relationship concepts + Arithmetical reasoning ·
+  revise 4
+DESCRIPTION:New today:\n• Relationship concepts\n• Arithmetical reasoni
+ ng\nRevise today:\n• Analogies: semantic analogy\, symbolic/number analo
+ gy and figural analogy\n• Similarities and differences\n• Problem solv
+ ing\, analysis\, judgment and decision making\n• Visual memory\, discrim
+ ination and observation\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20261221@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261221T070000
+DTEND;TZID=Asia/Kolkata:20261221T080000
+SUMMARY:SSC CGL · Day 5: Statement conclusion and syllogistic reasoning + 
+ Word building · revise 4
+DESCRIPTION:New today:\n• Statement conclusion and syllogistic reasoning\
+ n• Word building\nRevise today:\n• Classification: semantic classifica
+ tion\, symbolic/number classification and figural classification\n• Seri
+ es: semantic series\, arithmetic number series\, figural series and non-ve
+ rbal series\n• Relationship concepts\n• Arithmetical reasoning\nMark t
+ hem in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20261222@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261222T070000
+DTEND;TZID=Asia/Kolkata:20261222T080000
+SUMMARY:SSC CGL · Day 6: Coding and de-coding + Numerical operations and s
+ ymbolic operations · revise 4
+DESCRIPTION:New today:\n• Coding and de-coding\n• Numerical operations 
+ and symbolic operations\nRevise today:\n• Problem solving\, analysis\, j
+ udgment and decision making\n• Visual memory\, discrimination and observ
+ ation\n• Statement conclusion and syllogistic reasoning\n• Word buildi
+ ng\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20261223@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261223T070000
+DTEND;TZID=Asia/Kolkata:20261223T080000
+SUMMARY:SSC CGL · Day 7: Trends + Space orientation (spatial orientation) 
+ and space visualization · revise 4
+DESCRIPTION:New today:\n• Trends\n• Space orientation (spatial orientat
+ ion) and space visualization\nRevise today:\n• Relationship concepts\n
+ • Arithmetical reasoning\n• Coding and de-coding\n• Numerical operat
+ ions and symbolic operations\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20261224@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261224T070000
+DTEND;TZID=Asia/Kolkata:20261224T080000
+SUMMARY:SSC CGL · Day 8: Venn diagrams + Drawing inferences · revise 6
+DESCRIPTION:New today:\n• Venn diagrams\n• Drawing inferences\nRevise t
+ oday:\n• Analogies: semantic analogy\, symbolic/number analogy and figur
+ al analogy\n• Similarities and differences\n• Statement conclusion and
+  syllogistic reasoning\n• Word building\n• Trends\n• Space orientati
+ on (spatial orientation) and space visualization\nMark them in your Kalpa 
+ tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20261225@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261225T070000
+DTEND;TZID=Asia/Kolkata:20261225T080000
+SUMMARY:SSC CGL · Day 9: Punched hole / pattern-folding and un-folding + F
+ igural pattern-folding and completion · revise 6
+DESCRIPTION:New today:\n• Punched hole / pattern-folding and un-folding\n
+ • Figural pattern-folding and completion\nRevise today:\n• Classificat
+ ion: semantic classification\, symbolic/number classification and figural 
+ classification\n• Series: semantic series\, arithmetic number series\, f
+ igural series and non-verbal series\n• Coding and de-coding\n• Numeric
+ al operations and symbolic operations\n• Venn diagrams\n• Drawing infe
+ rences\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20261226@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261226T070000
+DTEND;TZID=Asia/Kolkata:20261226T080000
+SUMMARY:SSC CGL · Day 10: Indexing\, address matching\, date and city matc
+ hing + Classification of centre codes/roll numbers · revise 6
+DESCRIPTION:New today:\n• Indexing\, address matching\, date and city mat
+ ching\n• Classification of centre codes/roll numbers\nRevise today:\n•
+  Problem solving\, analysis\, judgment and decision making\n• Visual mem
+ ory\, discrimination and observation\n• Trends\n• Space orientation (s
+ patial orientation) and space visualization\n• Punched hole / pattern-fo
+ lding and un-folding\n• Figural pattern-folding and completion\nMark the
+ m in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20261227@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261227T070000
+DTEND;TZID=Asia/Kolkata:20261227T080000
+SUMMARY:SSC CGL · Day 11: Small and capital letters/numbers coding\, decod
+ ing and classification + Embedded figures · revise 6
+DESCRIPTION:New today:\n• Small and capital letters/numbers coding\, deco
+ ding and classification\n• Embedded figures\nRevise today:\n• Relation
+ ship concepts\n• Arithmetical reasoning\n• Venn diagrams\n• Drawing 
+ inferences\n• Indexing\, address matching\, date and city matching\n• 
+ Classification of centre codes/roll numbers\nMark them in your Kalpa track
+ er.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20261228@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261228T070000
+DTEND;TZID=Asia/Kolkata:20261228T080000
+SUMMARY:SSC CGL · Day 12: Critical thinking + Emotional intelligence and s
+ ocial intelligence · revise 6
+DESCRIPTION:New today:\n• Critical thinking\n• Emotional intelligence a
+ nd social intelligence\nRevise today:\n• Statement conclusion and syllog
+ istic reasoning\n• Word building\n• Punched hole / pattern-folding and
+  un-folding\n• Figural pattern-folding and completion\n• Small and cap
+ ital letters/numbers coding\, decoding and classification\n• Embedded fi
+ gures\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20261229@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261229T070000
+DTEND;TZID=Asia/Kolkata:20261229T080000
+SUMMARY:SSC CGL · Day 13: General awareness of the environment and its app
+ lication to society + Knowledge of current events · revise 6
+DESCRIPTION:New today:\n• General awareness of the environment and its ap
+ plication to society\n• Knowledge of current events\nRevise today:\n• 
+ Coding and de-coding\n• Numerical operations and symbolic operations\n
+ • Indexing\, address matching\, date and city matching\n• Classificati
+ on of centre codes/roll numbers\n• Critical thinking\n• Emotional inte
+ lligence and social intelligence\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20261230@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261230T070000
+DTEND;TZID=Asia/Kolkata:20261230T080000
+SUMMARY:SSC CGL · Day 14: Matters of every day observations and experience
+  in their scientific aspect\, as may be expected of any educated person + 
+ India and its neighboring countries: History · revise 6
+DESCRIPTION:New today:\n• Matters of every day observations and experienc
+ e in their scientific aspect\, as may be expected of any educated person\n
+ • India and its neighboring countries: History\nRevise today:\n• Trend
+ s\n• Space orientation (spatial orientation) and space visualization\n
+ • Small and capital letters/numbers coding\, decoding and classification
+ \n• Embedded figures\n• General awareness of the environment and its a
+ pplication to society\n• Knowledge of current events\nMark them in your 
+ Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20261231@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261231T070000
+DTEND;TZID=Asia/Kolkata:20261231T080000
+SUMMARY:SSC CGL · Day 15: India and its neighboring countries: Culture + I
+ ndia and its neighboring countries: Geography · revise 6
+DESCRIPTION:New today:\n• India and its neighboring countries: Culture\n
+ • India and its neighboring countries: Geography\nRevise today:\n• Ven
+ n diagrams\n• Drawing inferences\n• Critical thinking\n• Emotional i
+ ntelligence and social intelligence\n• Matters of every day observations
+  and experience in their scientific aspect\, as may be expected of any edu
+ cated person\n• India and its neighboring countries: History\nMark them 
+ in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270101@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270101T070000
+DTEND;TZID=Asia/Kolkata:20270101T080000
+SUMMARY:SSC CGL · Day 16: India and its neighboring countries: Economic Sc
+ ene + India and its neighboring countries: General Policy · revise 6
+DESCRIPTION:New today:\n• India and its neighboring countries: Economic S
+ cene\n• India and its neighboring countries: General Policy\nRevise toda
+ y:\n• Punched hole / pattern-folding and un-folding\n• Figural pattern
+ -folding and completion\n• General awareness of the environment and its 
+ application to society\n• Knowledge of current events\n• India and its
+  neighboring countries: Culture\n• India and its neighboring countries: 
+ Geography\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270102@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270102T070000
+DTEND;TZID=Asia/Kolkata:20270102T080000
+SUMMARY:SSC CGL · Day 17: India and its neighboring countries: Scientific 
+ Research + Computation of whole numbers\, decimals and fractions · revise
+  6
+DESCRIPTION:New today:\n• India and its neighboring countries: Scientific
+  Research\n• Computation of whole numbers\, decimals and fractions\nRevi
+ se today:\n• Indexing\, address matching\, date and city matching\n• C
+ lassification of centre codes/roll numbers\n• Matters of every day obser
+ vations and experience in their scientific aspect\, as may be expected of 
+ any educated person\n• India and its neighboring countries: History\n•
+  India and its neighboring countries: Economic Scene\n• India and its ne
+ ighboring countries: General Policy\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270103@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270103T070000
+DTEND;TZID=Asia/Kolkata:20270103T080000
+SUMMARY:SSC CGL · Day 18: Relationships between numbers + Percentages · r
+ evise 6
+DESCRIPTION:New today:\n• Relationships between numbers\n• Percentages\
+ nRevise today:\n• Small and capital letters/numbers coding\, decoding an
+ d classification\n• Embedded figures\n• India and its neighboring coun
+ tries: Culture\n• India and its neighboring countries: Geography\n• In
+ dia and its neighboring countries: Scientific Research\n• Computation of
+  whole numbers\, decimals and fractions\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270104@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270104T070000
+DTEND;TZID=Asia/Kolkata:20270104T080000
+SUMMARY:SSC CGL · Day 19: Ratio and proportion + Square roots · revise 6
+DESCRIPTION:New today:\n• Ratio and proportion\n• Square roots\nRevise 
+ today:\n• Critical thinking\n• Emotional intelligence and social intel
+ ligence\n• India and its neighboring countries: Economic Scene\n• Indi
+ a and its neighboring countries: General Policy\n• Relationships between
+  numbers\n• Percentages\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:ssc-cgl-plan-20270105@kalpalabs
-DTSTAMP:20261110T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;TZID=Asia/Kolkata:20270105T070000
 DTEND;TZID=Asia/Kolkata:20270105T080000
-SUMMARY:SSC CGL · Day 57: revise 2
-DESCRIPTION:Revise today:\n• Measures of central tendency\n• Measures o
- f dispersion\nMark them in your Kalpa tracker.
+SUMMARY:SSC CGL · Day 20: Averages + Interest · revise 6
+DESCRIPTION:New today:\n• Averages\n• Interest\nRevise today:\n• Gene
+ ral awareness of the environment and its application to society\n• Knowl
+ edge of current events\n• India and its neighboring countries: Scientifi
+ c Research\n• Computation of whole numbers\, decimals and fractions\n•
+  Ratio and proportion\n• Square roots\nMark them in your Kalpa tracker.
 CATEGORIES:Study plan
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -1020,12 +416,15 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ssc-cgl-plan-20270106@kalpalabs
-DTSTAMP:20261110T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;TZID=Asia/Kolkata:20270106T070000
 DTEND;TZID=Asia/Kolkata:20270106T080000
-SUMMARY:SSC CGL · Day 58: revise 2
-DESCRIPTION:Revise today:\n• Correlation and regression\n• Probability 
- theory and distributions\nMark them in your Kalpa tracker.
+SUMMARY:SSC CGL · Day 21: Profit and loss + Discount · revise 6
+DESCRIPTION:New today:\n• Profit and loss\n• Discount\nRevise today:\n
+ • Matters of every day observations and experience in their scientific a
+ spect\, as may be expected of any educated person\n• India and its neigh
+ boring countries: History\n• Relationships between numbers\n• Percenta
+ ges\n• Averages\n• Interest\nMark them in your Kalpa tracker.
 CATEGORIES:Study plan
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -1035,12 +434,1509 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ssc-cgl-plan-20270107@kalpalabs
-DTSTAMP:20261110T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;TZID=Asia/Kolkata:20270107T070000
 DTEND;TZID=Asia/Kolkata:20270107T080000
-SUMMARY:SSC CGL · Day 59: revise 2
-DESCRIPTION:Revise today:\n• Sampling theory\n• Index numbers and time 
- series\nMark them in your Kalpa tracker.
+SUMMARY:SSC CGL · Day 22: Partnership business + Mixture and alligation ·
+  revise 8
+DESCRIPTION:New today:\n• Partnership business\n• Mixture and alligatio
+ n\nRevise today:\n• Analogies: semantic analogy\, symbolic/number analog
+ y and figural analogy\n• Similarities and differences\n• India and its
+  neighboring countries: Culture\n• India and its neighboring countries: 
+ Geography\n• Ratio and proportion\n• Square roots\n• Profit and loss
+ \n• Discount\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270108@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270108T070000
+DTEND;TZID=Asia/Kolkata:20270108T080000
+SUMMARY:SSC CGL · Day 23: Time and distance + Time and work · revise 8
+DESCRIPTION:New today:\n• Time and distance\n• Time and work\nRevise to
+ day:\n• Classification: semantic classification\, symbolic/number classi
+ fication and figural classification\n• Series: semantic series\, arithme
+ tic number series\, figural series and non-verbal series\n• India and it
+ s neighboring countries: Economic Scene\n• India and its neighboring cou
+ ntries: General Policy\n• Averages\n• Interest\n• Partnership busine
+ ss\n• Mixture and alligation\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270109@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270109T070000
+DTEND;TZID=Asia/Kolkata:20270109T080000
+SUMMARY:SSC CGL · Day 24: Basic algebraic identities of school algebra and
+  elementary surds + Graphs of linear equations · revise 8
+DESCRIPTION:New today:\n• Basic algebraic identities of school algebra an
+ d elementary surds\n• Graphs of linear equations\nRevise today:\n• Pro
+ blem solving\, analysis\, judgment and decision making\n• Visual memory\
+ , discrimination and observation\n• India and its neighboring countries:
+  Scientific Research\n• Computation of whole numbers\, decimals and frac
+ tions\n• Profit and loss\n• Discount\n• Time and distance\n• Time 
+ and work\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270110@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270110T070000
+DTEND;TZID=Asia/Kolkata:20270110T080000
+SUMMARY:SSC CGL · Day 25: Triangle and its various kinds of centres + Cong
+ ruence and similarity of triangles · revise 8
+DESCRIPTION:New today:\n• Triangle and its various kinds of centres\n• 
+ Congruence and similarity of triangles\nRevise today:\n• Relationship co
+ ncepts\n• Arithmetical reasoning\n• Relationships between numbers\n•
+  Percentages\n• Partnership business\n• Mixture and alligation\n• Ba
+ sic algebraic identities of school algebra and elementary surds\n• Graph
+ s of linear equations\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270111@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270111T070000
+DTEND;TZID=Asia/Kolkata:20270111T080000
+SUMMARY:SSC CGL · Day 26: Circle and its chords\, tangents\, angles subten
+ ded by chords of a circle\, common tangents to two or more circles + Trian
+ gle\, quadrilaterals\, regular polygons and circle · revise 8
+DESCRIPTION:New today:\n• Circle and its chords\, tangents\, angles subte
+ nded by chords of a circle\, common tangents to two or more circles\n• T
+ riangle\, quadrilaterals\, regular polygons and circle\nRevise today:\n•
+  Statement conclusion and syllogistic reasoning\n• Word building\n• Ra
+ tio and proportion\n• Square roots\n• Time and distance\n• Time and 
+ work\n• Triangle and its various kinds of centres\n• Congruence and si
+ milarity of triangles\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270112@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270112T070000
+DTEND;TZID=Asia/Kolkata:20270112T080000
+SUMMARY:SSC CGL · Day 27: Right prism\, right circular cone and right circ
+ ular cylinder + Sphere\, hemispheres and rectangular parallelepiped · rev
+ ise 8
+DESCRIPTION:New today:\n• Right prism\, right circular cone and right cir
+ cular cylinder\n• Sphere\, hemispheres and rectangular parallelepiped\nR
+ evise today:\n• Coding and de-coding\n• Numerical operations and symbo
+ lic operations\n• Averages\n• Interest\n• Basic algebraic identities
+  of school algebra and elementary surds\n• Graphs of linear equations\n
+ • Circle and its chords\, tangents\, angles subtended by chords of a cir
+ cle\, common tangents to two or more circles\n• Triangle\, quadrilateral
+ s\, regular polygons and circle\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270113@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270113T070000
+DTEND;TZID=Asia/Kolkata:20270113T080000
+SUMMARY:SSC CGL · Day 28: Regular right pyramid with triangular or square 
+ base + Trigonometric ratio\, degree and radian measures · revise 8
+DESCRIPTION:New today:\n• Regular right pyramid with triangular or square
+  base\n• Trigonometric ratio\, degree and radian measures\nRevise today:
+ \n• Trends\n• Space orientation (spatial orientation) and space visual
+ ization\n• Profit and loss\n• Discount\n• Triangle and its various k
+ inds of centres\n• Congruence and similarity of triangles\n• Right pri
+ sm\, right circular cone and right circular cylinder\n• Sphere\, hemisph
+ eres and rectangular parallelepiped\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270114@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270114T070000
+DTEND;TZID=Asia/Kolkata:20270114T080000
+SUMMARY:SSC CGL · Day 29: Standard identities and complementary angles + H
+ eights and distances · revise 8
+DESCRIPTION:New today:\n• Standard identities and complementary angles\n
+ • Heights and distances\nRevise today:\n• Venn diagrams\n• Drawing i
+ nferences\n• Partnership business\n• Mixture and alligation\n• Circl
+ e and its chords\, tangents\, angles subtended by chords of a circle\, com
+ mon tangents to two or more circles\n• Triangle\, quadrilaterals\, regul
+ ar polygons and circle\n• Regular right pyramid with triangular or squar
+ e base\n• Trigonometric ratio\, degree and radian measures\nMark them in
+  your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270115@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270115T070000
+DTEND;TZID=Asia/Kolkata:20270115T080000
+SUMMARY:SSC CGL · Day 30: Histogram\, frequency polygon\, bar diagram and 
+ pie chart + Ability to understand correct English · revise 8
+DESCRIPTION:New today:\n• Histogram\, frequency polygon\, bar diagram and
+  pie chart\n• Ability to understand correct English\nRevise today:\n• 
+ Punched hole / pattern-folding and un-folding\n• Figural pattern-folding
+  and completion\n• Time and distance\n• Time and work\n• Right prism
+ \, right circular cone and right circular cylinder\n• Sphere\, hemispher
+ es and rectangular parallelepiped\n• Standard identities and complementa
+ ry angles\n• Heights and distances\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270116@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270116T070000
+DTEND;TZID=Asia/Kolkata:20270116T080000
+SUMMARY:SSC CGL · Day 31: Basic comprehension + Writing ability · revise 
+ 8
+DESCRIPTION:New today:\n• Basic comprehension\n• Writing ability\nRevis
+ e today:\n• Indexing\, address matching\, date and city matching\n• Cl
+ assification of centre codes/roll numbers\n• Basic algebraic identities 
+ of school algebra and elementary surds\n• Graphs of linear equations\n
+ • Regular right pyramid with triangular or square base\n• Trigonometri
+ c ratio\, degree and radian measures\n• Histogram\, frequency polygon\, 
+ bar diagram and pie chart\n• Ability to understand correct English\nMark
+  them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270117@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270117T070000
+DTEND;TZID=Asia/Kolkata:20270117T080000
+SUMMARY:SSC CGL · Day 32: Number Systems: computation of whole number\, de
+ cimal and fractions\; relationship between numbers + Fundamental arithmeti
+ cal operations: percentages\, ratio and proportion\, square roots\, averag
+ es\, interest (simple and compound) · revise 8
+DESCRIPTION:New today:\n• Number Systems: computation of whole number\, d
+ ecimal and fractions\; relationship between numbers\n• Fundamental arith
+ metical operations: percentages\, ratio and proportion\, square roots\, av
+ erages\, interest (simple and compound)\nRevise today:\n• Small and capi
+ tal letters/numbers coding\, decoding and classification\n• Embedded fig
+ ures\n• Triangle and its various kinds of centres\n• Congruence and si
+ milarity of triangles\n• Standard identities and complementary angles\n
+ • Heights and distances\n• Basic comprehension\n• Writing ability\nM
+ ark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270118@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270118T070000
+DTEND;TZID=Asia/Kolkata:20270118T080000
+SUMMARY:SSC CGL · Day 33: Fundamental arithmetical operations: profit and 
+ loss\, discount\, partnership business\, mixture and alligation\, time and
+  distance\, time and work + Algebra: basic algebraic identities of school 
+ algebra and elementary surds (simple problems) and graphs of linear equati
+ ons · revise 8
+DESCRIPTION:New today:\n• Fundamental arithmetical operations: profit and
+  loss\, discount\, partnership business\, mixture and alligation\, time an
+ d distance\, time and work\n• Algebra: basic algebraic identities of sch
+ ool algebra and elementary surds (simple problems) and graphs of linear eq
+ uations\nRevise today:\n• Critical thinking\n• Emotional intelligence 
+ and social intelligence\n• Circle and its chords\, tangents\, angles sub
+ tended by chords of a circle\, common tangents to two or more circles\n•
+  Triangle\, quadrilaterals\, regular polygons and circle\n• Histogram\, 
+ frequency polygon\, bar diagram and pie chart\n• Ability to understand c
+ orrect English\n• Number Systems: computation of whole number\, decimal 
+ and fractions\; relationship between numbers\n• Fundamental arithmetical
+  operations: percentages\, ratio and proportion\, square roots\, averages\
+ , interest (simple and compound)\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270119@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270119T070000
+DTEND;TZID=Asia/Kolkata:20270119T080000
+SUMMARY:SSC CGL · Day 34: Geometry: familiarity with elementary geometric 
+ figures and facts: triangle and its various kinds of centres\, congruence 
+ and similarity of triangles\, circle and its chords\, tangents\, angles su
+ btended by chords of a circle\, common tangents to two or more circles + M
+ ensuration: triangle\, quadrilaterals\, regular polygons\, circle\, right 
+ prism\, right circular cone\, right circular cylinder\, sphere\, hemispher
+ es\, rectangular parallelepiped\, regular right pyramid with triangular or
+  square base · revise 8
+DESCRIPTION:New today:\n• Geometry: familiarity with elementary geometric
+  figures and facts: triangle and its various kinds of centres\, congruence
+  and similarity of triangles\, circle and its chords\, tangents\, angles s
+ ubtended by chords of a circle\, common tangents to two or more circles\n
+ • Mensuration: triangle\, quadrilaterals\, regular polygons\, circle\, r
+ ight prism\, right circular cone\, right circular cylinder\, sphere\, hemi
+ spheres\, rectangular parallelepiped\, regular right pyramid with triangul
+ ar or square base\nRevise today:\n• General awareness of the environment
+  and its application to society\n• Knowledge of current events\n• Righ
+ t prism\, right circular cone and right circular cylinder\n• Sphere\, he
+ mispheres and rectangular parallelepiped\n• Basic comprehension\n• Wri
+ ting ability\n• Fundamental arithmetical operations: profit and loss\, d
+ iscount\, partnership business\, mixture and alligation\, time and distanc
+ e\, time and work\n• Algebra: basic algebraic identities of school algeb
+ ra and elementary surds (simple problems) and graphs of linear equations\n
+ Mark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270120@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270120T070000
+DTEND;TZID=Asia/Kolkata:20270120T080000
+SUMMARY:SSC CGL · Day 35: Trigonometry: trigonometric ratios\, complementa
+ ry angles\, height and distances (simple problems only)\, standard identit
+ ies like sin²θ + cos²θ = 1 etc. + Statistics and probability: use of t
+ ables and graphs: histogram\, frequency polygon\, bar-diagram\, pie-chart 
+ · revise 8
+DESCRIPTION:New today:\n• Trigonometry: trigonometric ratios\, complement
+ ary angles\, height and distances (simple problems only)\, standard identi
+ ties like sin²θ + cos²θ = 1 etc.\n• Statistics and probability: use 
+ of tables and graphs: histogram\, frequency polygon\, bar-diagram\, pie-ch
+ art\nRevise today:\n• Matters of every day observations and experience i
+ n their scientific aspect\, as may be expected of any educated person\n•
+  India and its neighboring countries: History\n• Regular right pyramid w
+ ith triangular or square base\n• Trigonometric ratio\, degree and radian
+  measures\n• Number Systems: computation of whole number\, decimal and f
+ ractions\; relationship between numbers\n• Fundamental arithmetical oper
+ ations: percentages\, ratio and proportion\, square roots\, averages\, int
+ erest (simple and compound)\n• Geometry: familiarity with elementary geo
+ metric figures and facts: triangle and its various kinds of centres\, cong
+ ruence and similarity of triangles\, circle and its chords\, tangents\, an
+ gles subtended by chords of a circle\, common tangents to two or more circ
+ les\n• Mensuration: triangle\, quadrilaterals\, regular polygons\, circl
+ e\, right prism\, right circular cone\, right circular cylinder\, sphere\,
+  hemispheres\, rectangular parallelepiped\, regular right pyramid with tri
+ angular or square base\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270121@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270121T070000
+DTEND;TZID=Asia/Kolkata:20270121T080000
+SUMMARY:SSC CGL · Day 36: Statistics and probability: measures of central 
+ tendency: mean\, median\, mode\, standard deviation + Statistics and proba
+ bility: calculation of simple probabilities · revise 8
+DESCRIPTION:New today:\n• Statistics and probability: measures of central
+  tendency: mean\, median\, mode\, standard deviation\n• Statistics and p
+ robability: calculation of simple probabilities\nRevise today:\n• India 
+ and its neighboring countries: Culture\n• India and its neighboring coun
+ tries: Geography\n• Standard identities and complementary angles\n• He
+ ights and distances\n• Fundamental arithmetical operations: profit and l
+ oss\, discount\, partnership business\, mixture and alligation\, time and 
+ distance\, time and work\n• Algebra: basic algebraic identities of schoo
+ l algebra and elementary surds (simple problems) and graphs of linear equa
+ tions\n• Trigonometry: trigonometric ratios\, complementary angles\, hei
+ ght and distances (simple problems only)\, standard identities like sin²
+ θ + cos²θ = 1 etc.\n• Statistics and probability: use of tables and g
+ raphs: histogram\, frequency polygon\, bar-diagram\, pie-chart\nMark them 
+ in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270122@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270122T070000
+DTEND;TZID=Asia/Kolkata:20270122T080000
+SUMMARY:SSC CGL · Day 37: Tier-II reasoning: semantic analogy\, symbolic/n
+ umber analogy and figural analogy + Tier-II reasoning: semantic classifica
+ tion\, symbolic/number classification and figural classification · revise
+  8
+DESCRIPTION:New today:\n• Tier-II reasoning: semantic analogy\, symbolic/
+ number analogy and figural analogy\n• Tier-II reasoning: semantic classi
+ fication\, symbolic/number classification and figural classification\nRevi
+ se today:\n• India and its neighboring countries: Economic Scene\n• In
+ dia and its neighboring countries: General Policy\n• Histogram\, frequen
+ cy polygon\, bar diagram and pie chart\n• Ability to understand correct 
+ English\n• Geometry: familiarity with elementary geometric figures and f
+ acts: triangle and its various kinds of centres\, congruence and similarit
+ y of triangles\, circle and its chords\, tangents\, angles subtended by ch
+ ords of a circle\, common tangents to two or more circles\n• Mensuration
+ : triangle\, quadrilaterals\, regular polygons\, circle\, right prism\, ri
+ ght circular cone\, right circular cylinder\, sphere\, hemispheres\, recta
+ ngular parallelepiped\, regular right pyramid with triangular or square ba
+ se\n• Statistics and probability: measures of central tendency: mean\, m
+ edian\, mode\, standard deviation\n• Statistics and probability: calcula
+ tion of simple probabilities\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270123@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270123T070000
+DTEND;TZID=Asia/Kolkata:20270123T080000
+SUMMARY:SSC CGL · Day 38: Tier-II reasoning: semantic series\, number seri
+ es\, figural series and trends + Tier-II reasoning: symbolic operations\, 
+ numerical operations\, word building\, coding and de-coding · revise 8
+DESCRIPTION:New today:\n• Tier-II reasoning: semantic series\, number ser
+ ies\, figural series and trends\n• Tier-II reasoning: symbolic operation
+ s\, numerical operations\, word building\, coding and de-coding\nRevise to
+ day:\n• India and its neighboring countries: Scientific Research\n• Co
+ mputation of whole numbers\, decimals and fractions\n• Basic comprehensi
+ on\n• Writing ability\n• Trigonometry: trigonometric ratios\, compleme
+ ntary angles\, height and distances (simple problems only)\, standard iden
+ tities like sin²θ + cos²θ = 1 etc.\n• Statistics and probability: us
+ e of tables and graphs: histogram\, frequency polygon\, bar-diagram\, pie-
+ chart\n• Tier-II reasoning: semantic analogy\, symbolic/number analogy a
+ nd figural analogy\n• Tier-II reasoning: semantic classification\, symbo
+ lic/number classification and figural classification\nMark them in your Ka
+ lpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270124@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270124T070000
+DTEND;TZID=Asia/Kolkata:20270124T080000
+SUMMARY:SSC CGL · Day 39: Tier-II reasoning: space orientation\, Venn diag
+ rams\, drawing inferences\, punched hole / pattern-folding and unfolding\,
+  figural pattern-folding and completion\, embedded figures + Tier-II reaso
+ ning: critical thinking\, problem solving\, emotional intelligence\, socia
+ l intelligence\, other sub-topics\, if any · revise 8
+DESCRIPTION:New today:\n• Tier-II reasoning: space orientation\, Venn dia
+ grams\, drawing inferences\, punched hole / pattern-folding and unfolding\
+ , figural pattern-folding and completion\, embedded figures\n• Tier-II r
+ easoning: critical thinking\, problem solving\, emotional intelligence\, s
+ ocial intelligence\, other sub-topics\, if any\nRevise today:\n• Relatio
+ nships between numbers\n• Percentages\n• Number Systems: computation o
+ f whole number\, decimal and fractions\; relationship between numbers\n•
+  Fundamental arithmetical operations: percentages\, ratio and proportion\,
+  square roots\, averages\, interest (simple and compound)\n• Statistics 
+ and probability: measures of central tendency: mean\, median\, mode\, stan
+ dard deviation\n• Statistics and probability: calculation of simple prob
+ abilities\n• Tier-II reasoning: semantic series\, number series\, figura
+ l series and trends\n• Tier-II reasoning: symbolic operations\, numerica
+ l operations\, word building\, coding and de-coding\nMark them in your Kal
+ pa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270125@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270125T070000
+DTEND;TZID=Asia/Kolkata:20270125T080000
+SUMMARY:SSC CGL · Day 40: Vocabulary + Grammar · revise 8
+DESCRIPTION:New today:\n• Vocabulary\n• Grammar\nRevise today:\n• Rat
+ io and proportion\n• Square roots\n• Fundamental arithmetical operatio
+ ns: profit and loss\, discount\, partnership business\, mixture and alliga
+ tion\, time and distance\, time and work\n• Algebra: basic algebraic ide
+ ntities of school algebra and elementary surds (simple problems) and graph
+ s of linear equations\n• Tier-II reasoning: semantic analogy\, symbolic/
+ number analogy and figural analogy\n• Tier-II reasoning: semantic classi
+ fication\, symbolic/number classification and figural classification\n• 
+ Tier-II reasoning: space orientation\, Venn diagrams\, drawing inferences\
+ , punched hole / pattern-folding and unfolding\, figural pattern-folding a
+ nd completion\, embedded figures\n• Tier-II reasoning: critical thinking
+ \, problem solving\, emotional intelligence\, social intelligence\, other 
+ sub-topics\, if any\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270126@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270126T070000
+DTEND;TZID=Asia/Kolkata:20270126T080000
+SUMMARY:SSC CGL · Day 41: Sentence structure + Synonyms / homonyms and the
+ ir correct usage · revise 8
+DESCRIPTION:New today:\n• Sentence structure\n• Synonyms / homonyms and
+  their correct usage\nRevise today:\n• Averages\n• Interest\n• Geome
+ try: familiarity with elementary geometric figures and facts: triangle and
+  its various kinds of centres\, congruence and similarity of triangles\, c
+ ircle and its chords\, tangents\, angles subtended by chords of a circle\,
+  common tangents to two or more circles\n• Mensuration: triangle\, quadr
+ ilaterals\, regular polygons\, circle\, right prism\, right circular cone\
+ , right circular cylinder\, sphere\, hemispheres\, rectangular parallelepi
+ ped\, regular right pyramid with triangular or square base\n• Tier-II re
+ asoning: semantic series\, number series\, figural series and trends\n• 
+ Tier-II reasoning: symbolic operations\, numerical operations\, word build
+ ing\, coding and de-coding\n• Vocabulary\n• Grammar\nMark them in your
+  Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270127@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270127T070000
+DTEND;TZID=Asia/Kolkata:20270127T080000
+SUMMARY:SSC CGL · Day 42: Antonyms and their correct usage + Spot the erro
+ r · revise 8
+DESCRIPTION:New today:\n• Antonyms and their correct usage\n• Spot the 
+ error\nRevise today:\n• Profit and loss\n• Discount\n• Trigonometry:
+  trigonometric ratios\, complementary angles\, height and distances (simpl
+ e problems only)\, standard identities like sin²θ + cos²θ = 1 etc.\n
+ • Statistics and probability: use of tables and graphs: histogram\, freq
+ uency polygon\, bar-diagram\, pie-chart\n• Tier-II reasoning: space orie
+ ntation\, Venn diagrams\, drawing inferences\, punched hole / pattern-fold
+ ing and unfolding\, figural pattern-folding and completion\, embedded figu
+ res\n• Tier-II reasoning: critical thinking\, problem solving\, emotiona
+ l intelligence\, social intelligence\, other sub-topics\, if any\n• Sent
+ ence structure\n• Synonyms / homonyms and their correct usage\nMark them
+  in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270128@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270128T070000
+DTEND;TZID=Asia/Kolkata:20270128T080000
+SUMMARY:SSC CGL · Day 43: Fill in the blanks + Spellings / detecting mis-s
+ pelt words · revise 8
+DESCRIPTION:New today:\n• Fill in the blanks\n• Spellings / detecting m
+ is-spelt words\nRevise today:\n• Partnership business\n• Mixture and a
+ lligation\n• Statistics and probability: measures of central tendency: m
+ ean\, median\, mode\, standard deviation\n• Statistics and probability: 
+ calculation of simple probabilities\n• Vocabulary\n• Grammar\n• Anto
+ nyms and their correct usage\n• Spot the error\nMark them in your Kalpa 
+ tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270129@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270129T070000
+DTEND;TZID=Asia/Kolkata:20270129T080000
+SUMMARY:SSC CGL · Day 44: Idioms and phrases + One word substitution · re
+ vise 8
+DESCRIPTION:New today:\n• Idioms and phrases\n• One word substitution\n
+ Revise today:\n• Time and distance\n• Time and work\n• Tier-II reaso
+ ning: semantic analogy\, symbolic/number analogy and figural analogy\n• 
+ Tier-II reasoning: semantic classification\, symbolic/number classificatio
+ n and figural classification\n• Sentence structure\n• Synonyms / homon
+ yms and their correct usage\n• Fill in the blanks\n• Spellings / detec
+ ting mis-spelt words\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270130@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270130T070000
+DTEND;TZID=Asia/Kolkata:20270130T080000
+SUMMARY:SSC CGL · Day 45: Improvement of sentences + Active / passive voic
+ e of verbs · revise 8
+DESCRIPTION:New today:\n• Improvement of sentences\n• Active / passive 
+ voice of verbs\nRevise today:\n• Basic algebraic identities of school al
+ gebra and elementary surds\n• Graphs of linear equations\n• Tier-II re
+ asoning: semantic series\, number series\, figural series and trends\n• 
+ Tier-II reasoning: symbolic operations\, numerical operations\, word build
+ ing\, coding and de-coding\n• Antonyms and their correct usage\n• Spot
+  the error\n• Idioms and phrases\n• One word substitution\nMark them i
+ n your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270131@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270131T070000
+DTEND;TZID=Asia/Kolkata:20270131T080000
+SUMMARY:SSC CGL · Day 46: Conversion into direct / indirect narration + Sh
+ uffling of sentence parts · revise 8
+DESCRIPTION:New today:\n• Conversion into direct / indirect narration\n
+ • Shuffling of sentence parts\nRevise today:\n• Triangle and its vario
+ us kinds of centres\n• Congruence and similarity of triangles\n• Tier-
+ II reasoning: space orientation\, Venn diagrams\, drawing inferences\, pun
+ ched hole / pattern-folding and unfolding\, figural pattern-folding and co
+ mpletion\, embedded figures\n• Tier-II reasoning: critical thinking\, pr
+ oblem solving\, emotional intelligence\, social intelligence\, other sub-t
+ opics\, if any\n• Fill in the blanks\n• Spellings / detecting mis-spel
+ t words\n• Improvement of sentences\n• Active / passive voice of verbs
+ \nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270201@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270201T070000
+DTEND;TZID=Asia/Kolkata:20270201T080000
+SUMMARY:SSC CGL · Day 47: Shuffling of sentences in a passage + Cloze pass
+ age · revise 8
+DESCRIPTION:New today:\n• Shuffling of sentences in a passage\n• Cloze 
+ passage\nRevise today:\n• Circle and its chords\, tangents\, angles subt
+ ended by chords of a circle\, common tangents to two or more circles\n• 
+ Triangle\, quadrilaterals\, regular polygons and circle\n• Vocabulary\n
+ • Grammar\n• Idioms and phrases\n• One word substitution\n• Conver
+ sion into direct / indirect narration\n• Shuffling of sentence parts\nMa
+ rk them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270202@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270202T070000
+DTEND;TZID=Asia/Kolkata:20270202T080000
+SUMMARY:SSC CGL · Day 48: Comprehension passage: three or more paragraphs\
+ ; at least one simple one based on a book or a story\, the other two on cu
+ rrent affairs\, based on a report or an editorial + Tier-II general awaren
+ ess of the environment around the candidates and its application to societ
+ y · revise 8
+DESCRIPTION:New today:\n• Comprehension passage: three or more paragraphs
+ \; at least one simple one based on a book or a story\, the other two on c
+ urrent affairs\, based on a report or an editorial\n• Tier-II general aw
+ areness of the environment around the candidates and its application to so
+ ciety\nRevise today:\n• Right prism\, right circular cone and right circ
+ ular cylinder\n• Sphere\, hemispheres and rectangular parallelepiped\n
+ • Sentence structure\n• Synonyms / homonyms and their correct usage\n
+ • Improvement of sentences\n• Active / passive voice of verbs\n• Shu
+ ffling of sentences in a passage\n• Cloze passage\nMark them in your Kal
+ pa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270203@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270203T070000
+DTEND;TZID=Asia/Kolkata:20270203T080000
+SUMMARY:SSC CGL · Day 49: Tier-II general awareness: knowledge of current 
+ events and of such matters of everyday observation and experience in their
+  scientific aspect as may be expected of an educated person + Tier-II gene
+ ral awareness: India and its neighboring countries\, especially History\, 
+ Culture\, Geography\, Economic Scene\, General policy and scientific resea
+ rch · revise 8
+DESCRIPTION:New today:\n• Tier-II general awareness: knowledge of current
+  events and of such matters of everyday observation and experience in thei
+ r scientific aspect as may be expected of an educated person\n• Tier-II 
+ general awareness: India and its neighboring countries\, especially Histor
+ y\, Culture\, Geography\, Economic Scene\, General policy and scientific r
+ esearch\nRevise today:\n• Regular right pyramid with triangular or squar
+ e base\n• Trigonometric ratio\, degree and radian measures\n• Antonyms
+  and their correct usage\n• Spot the error\n• Conversion into direct /
+  indirect narration\n• Shuffling of sentence parts\n• Comprehension pa
+ ssage: three or more paragraphs\; at least one simple one based on a book 
+ or a story\, the other two on current affairs\, based on a report or an ed
+ itorial\n• Tier-II general awareness of the environment around the candi
+ dates and its application to society\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270204@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270204T070000
+DTEND;TZID=Asia/Kolkata:20270204T080000
+SUMMARY:SSC CGL · Day 50: Computer Basics: organization of a computer\, Ce
+ ntral Processing Unit (CPU)\, input/output devices + Computer Basics: comp
+ uter memory\, memory organization\, back up devices\, PORTs\, Windows Expl
+ orer\, keyboard shortcuts · revise 8
+DESCRIPTION:New today:\n• Computer Basics: organization of a computer\, C
+ entral Processing Unit (CPU)\, input/output devices\n• Computer Basics: 
+ computer memory\, memory organization\, back up devices\, PORTs\, Windows 
+ Explorer\, keyboard shortcuts\nRevise today:\n• Standard identities and 
+ complementary angles\n• Heights and distances\n• Fill in the blanks\n
+ • Spellings / detecting mis-spelt words\n• Shuffling of sentences in a
+  passage\n• Cloze passage\n• Tier-II general awareness: knowledge of c
+ urrent events and of such matters of everyday observation and experience i
+ n their scientific aspect as may be expected of an educated person\n• Ti
+ er-II general awareness: India and its neighboring countries\, especially 
+ History\, Culture\, Geography\, Economic Scene\, General policy and scient
+ ific research\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270205@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270205T070000
+DTEND;TZID=Asia/Kolkata:20270205T080000
+SUMMARY:SSC CGL · Day 51: Software: Windows Operating system including bas
+ ics of Microsoft Office like MS Word\, MS Excel and Power Point etc. + Wor
+ king with Internet and e-mails: web browsing and searching\, downloading a
+ nd uploading\, managing an e-mail account\, e-banking · revise 8
+DESCRIPTION:New today:\n• Software: Windows Operating system including ba
+ sics of Microsoft Office like MS Word\, MS Excel and Power Point etc.\n•
+  Working with Internet and e-mails: web browsing and searching\, downloadi
+ ng and uploading\, managing an e-mail account\, e-banking\nRevise today:\n
+ • Histogram\, frequency polygon\, bar diagram and pie chart\n• Ability
+  to understand correct English\n• Idioms and phrases\n• One word subst
+ itution\n• Comprehension passage: three or more paragraphs\; at least on
+ e simple one based on a book or a story\, the other two on current affairs
+ \, based on a report or an editorial\n• Tier-II general awareness of the
+  environment around the candidates and its application to society\n• Com
+ puter Basics: organization of a computer\, Central Processing Unit (CPU)\,
+  input/output devices\n• Computer Basics: computer memory\, memory organ
+ ization\, back up devices\, PORTs\, Windows Explorer\, keyboard shortcuts\
+ nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270206@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270206T070000
+DTEND;TZID=Asia/Kolkata:20270206T080000
+SUMMARY:SSC CGL · Day 52: Basics of networking and cyber security: network
+ ing devices and protocols + Basics of networking and cyber security: netwo
+ rk and information security threats (like hacking\, virus\, worms\, Trojan
+  etc.) and preventive measures · revise 8
+DESCRIPTION:New today:\n• Basics of networking and cyber security: networ
+ king devices and protocols\n• Basics of networking and cyber security: n
+ etwork and information security threats (like hacking\, virus\, worms\, Tr
+ ojan etc.) and preventive measures\nRevise today:\n• Basic comprehension
+ \n• Writing ability\n• Improvement of sentences\n• Active / passive 
+ voice of verbs\n• Tier-II general awareness: knowledge of current events
+  and of such matters of everyday observation and experience in their scien
+ tific aspect as may be expected of an educated person\n• Tier-II general
+  awareness: India and its neighboring countries\, especially History\, Cul
+ ture\, Geography\, Economic Scene\, General policy and scientific research
+ \n• Software: Windows Operating system including basics of Microsoft Off
+ ice like MS Word\, MS Excel and Power Point etc.\n• Working with Interne
+ t and e-mails: web browsing and searching\, downloading and uploading\, ma
+ naging an e-mail account\, e-banking\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270207@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270207T070000
+DTEND;TZID=Asia/Kolkata:20270207T080000
+SUMMARY:SSC CGL · Day 53: Data Entry Speed Test (DEST): a passage of about
+  2000 key depressions for a duration of 15 minutes + Collection\, Classifi
+ cation and Presentation of Statistical Data: primary and secondary data\, 
+ methods of data collection\; tabulation of data\; graphs and charts\; freq
+ uency distributions\; diagrammatic presentation of frequency distributions
+  · revise 8
+DESCRIPTION:New today:\n• Data Entry Speed Test (DEST): a passage of abou
+ t 2000 key depressions for a duration of 15 minutes\n• Collection\, Clas
+ sification and Presentation of Statistical Data: primary and secondary dat
+ a\, methods of data collection\; tabulation of data\; graphs and charts\; 
+ frequency distributions\; diagrammatic presentation of frequency distribut
+ ions\nRevise today:\n• Number Systems: computation of whole number\, dec
+ imal and fractions\; relationship between numbers\n• Fundamental arithme
+ tical operations: percentages\, ratio and proportion\, square roots\, aver
+ ages\, interest (simple and compound)\n• Conversion into direct / indire
+ ct narration\n• Shuffling of sentence parts\n• Computer Basics: organi
+ zation of a computer\, Central Processing Unit (CPU)\, input/output device
+ s\n• Computer Basics: computer memory\, memory organization\, back up de
+ vices\, PORTs\, Windows Explorer\, keyboard shortcuts\n• Basics of netwo
+ rking and cyber security: networking devices and protocols\n• Basics of 
+ networking and cyber security: network and information security threats (l
+ ike hacking\, virus\, worms\, Trojan etc.) and preventive measures\nMark t
+ hem in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270208@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270208T070000
+DTEND;TZID=Asia/Kolkata:20270208T080000
+SUMMARY:SSC CGL · Day 54: Measures of Central Tendency: common measures of
+  central tendency (mean\, median and mode)\; partition values (quartiles\,
+  deciles\, percentiles) + Measures of Dispersion: common measures of dispe
+ rsion (range\, quartile deviations\, mean deviation and standard deviation
+ )\; measures of relative dispersion · revise 8
+DESCRIPTION:New today:\n• Measures of Central Tendency: common measures o
+ f central tendency (mean\, median and mode)\; partition values (quartiles\
+ , deciles\, percentiles)\n• Measures of Dispersion: common measures of d
+ ispersion (range\, quartile deviations\, mean deviation and standard devia
+ tion)\; measures of relative dispersion\nRevise today:\n• Fundamental ar
+ ithmetical operations: profit and loss\, discount\, partnership business\,
+  mixture and alligation\, time and distance\, time and work\n• Algebra: 
+ basic algebraic identities of school algebra and elementary surds (simple 
+ problems) and graphs of linear equations\n• Shuffling of sentences in a 
+ passage\n• Cloze passage\n• Software: Windows Operating system includi
+ ng basics of Microsoft Office like MS Word\, MS Excel and Power Point etc.
+ \n• Working with Internet and e-mails: web browsing and searching\, down
+ loading and uploading\, managing an e-mail account\, e-banking\n• Data E
+ ntry Speed Test (DEST): a passage of about 2000 key depressions for a dura
+ tion of 15 minutes\n• Collection\, Classification and Presentation of St
+ atistical Data: primary and secondary data\, methods of data collection\; 
+ tabulation of data\; graphs and charts\; frequency distributions\; diagram
+ matic presentation of frequency distributions\nMark them in your Kalpa tra
+ cker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270209@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270209T070000
+DTEND;TZID=Asia/Kolkata:20270209T080000
+SUMMARY:SSC CGL · Day 55: Moments\, Skewness and Kurtosis: different types
+  of moments and their relationship\; meaning of skewness and kurtosis\; di
+ fferent measures of skewness and kurtosis + Correlation and Regression: sc
+ atter diagram\; simple correlation coefficient\; simple regression lines\;
+  Spearman's rank correlation\; measures of association of attributes\; mul
+ tiple regression\; multiple and partial correlation (for three variables o
+ nly) · revise 8
+DESCRIPTION:New today:\n• Moments\, Skewness and Kurtosis: different type
+ s of moments and their relationship\; meaning of skewness and kurtosis\; d
+ ifferent measures of skewness and kurtosis\n• Correlation and Regression
+ : scatter diagram\; simple correlation coefficient\; simple regression lin
+ es\; Spearman's rank correlation\; measures of association of attributes\;
+  multiple regression\; multiple and partial correlation (for three variabl
+ es only)\nRevise today:\n• Geometry: familiarity with elementary geometr
+ ic figures and facts: triangle and its various kinds of centres\, congruen
+ ce and similarity of triangles\, circle and its chords\, tangents\, angles
+  subtended by chords of a circle\, common tangents to two or more circles\
+ n• Mensuration: triangle\, quadrilaterals\, regular polygons\, circle\, 
+ right prism\, right circular cone\, right circular cylinder\, sphere\, hem
+ ispheres\, rectangular parallelepiped\, regular right pyramid with triangu
+ lar or square base\n• Comprehension passage: three or more paragraphs\; 
+ at least one simple one based on a book or a story\, the other two on curr
+ ent affairs\, based on a report or an editorial\n• Tier-II general aware
+ ness of the environment around the candidates and its application to socie
+ ty\n• Basics of networking and cyber security: networking devices and pr
+ otocols\n• Basics of networking and cyber security: network and informat
+ ion security threats (like hacking\, virus\, worms\, Trojan etc.) and prev
+ entive measures\n• Measures of Central Tendency: common measures of cent
+ ral tendency (mean\, median and mode)\; partition values (quartiles\, deci
+ les\, percentiles)\n• Measures of Dispersion: common measures of dispers
+ ion (range\, quartile deviations\, mean deviation and standard deviation)\
+ ; measures of relative dispersion\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270210@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270210T070000
+DTEND;TZID=Asia/Kolkata:20270210T080000
+SUMMARY:SSC CGL · Day 56: Probability Theory: meaning of probability\; dif
+ ferent definitions of probability\; conditional probability\; compound pro
+ bability\; independent events\; Bayes' theorem + Random Variable and Proba
+ bility Distributions: random variable\; probability functions\; expectatio
+ n and variance of a random variable\; higher moments of a random variable\
+ ; Binomial\, Poisson\, Normal and Exponential distributions\; joint distri
+ bution of two random variable (discrete) · revise 8
+DESCRIPTION:New today:\n• Probability Theory: meaning of probability\; di
+ fferent definitions of probability\; conditional probability\; compound pr
+ obability\; independent events\; Bayes' theorem\n• Random Variable and P
+ robability Distributions: random variable\; probability functions\; expect
+ ation and variance of a random variable\; higher moments of a random varia
+ ble\; Binomial\, Poisson\, Normal and Exponential distributions\; joint di
+ stribution of two random variable (discrete)\nRevise today:\n• Trigonome
+ try: trigonometric ratios\, complementary angles\, height and distances (s
+ imple problems only)\, standard identities like sin²θ + cos²θ = 1 etc.
+ \n• Statistics and probability: use of tables and graphs: histogram\, fr
+ equency polygon\, bar-diagram\, pie-chart\n• Tier-II general awareness: 
+ knowledge of current events and of such matters of everyday observation an
+ d experience in their scientific aspect as may be expected of an educated 
+ person\n• Tier-II general awareness: India and its neighboring countries
+ \, especially History\, Culture\, Geography\, Economic Scene\, General pol
+ icy and scientific research\n• Data Entry Speed Test (DEST): a passage o
+ f about 2000 key depressions for a duration of 15 minutes\n• Collection\
+ , Classification and Presentation of Statistical Data: primary and seconda
+ ry data\, methods of data collection\; tabulation of data\; graphs and cha
+ rts\; frequency distributions\; diagrammatic presentation of frequency dis
+ tributions\n• Moments\, Skewness and Kurtosis: different types of moment
+ s and their relationship\; meaning of skewness and kurtosis\; different me
+ asures of skewness and kurtosis\n• Correlation and Regression: scatter d
+ iagram\; simple correlation coefficient\; simple regression lines\; Spearm
+ an's rank correlation\; measures of association of attributes\; multiple r
+ egression\; multiple and partial correlation (for three variables only)\nM
+ ark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270211@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270211T070000
+DTEND;TZID=Asia/Kolkata:20270211T080000
+SUMMARY:SSC CGL · Day 57: Sampling Theory: concept of population and sampl
+ e\; parameter and statistic\, sampling and non-sampling errors\; probabili
+ ty and non-probability sampling techniques (simple random sampling\, strat
+ ified sampling\, multistage sampling\, multiphase sampling\, cluster sampl
+ ing\, systematic sampling\, purposive sampling\, convenience sampling and 
+ quota sampling)\; sampling distribution (statement only)\; sample size dec
+ isions + Statistical Inference: point estimation and interval estimation\,
+  properties of a good estimator\, methods of estimation (moments method\, 
+ maximum likelihood method\, least squares method)\, testing of hypothesis\
+ , basic concept of testing\, small sample and large sample tests\, tests b
+ ased on Z\, t\, Chi-square and F statistic\, confidence intervals · revis
+ e 8
+DESCRIPTION:New today:\n• Sampling Theory: concept of population and samp
+ le\; parameter and statistic\, sampling and non-sampling errors\; probabil
+ ity and non-probability sampling techniques (simple random sampling\, stra
+ tified sampling\, multistage sampling\, multiphase sampling\, cluster samp
+ ling\, systematic sampling\, purposive sampling\, convenience sampling and
+  quota sampling)\; sampling distribution (statement only)\; sample size de
+ cisions\n• Statistical Inference: point estimation and interval estimati
+ on\, properties of a good estimator\, methods of estimation (moments metho
+ d\, maximum likelihood method\, least squares method)\, testing of hypothe
+ sis\, basic concept of testing\, small sample and large sample tests\, tes
+ ts based on Z\, t\, Chi-square and F statistic\, confidence intervals\nRev
+ ise today:\n• Statistics and probability: measures of central tendency: 
+ mean\, median\, mode\, standard deviation\n• Statistics and probability:
+  calculation of simple probabilities\n• Computer Basics: organization of
+  a computer\, Central Processing Unit (CPU)\, input/output devices\n• Co
+ mputer Basics: computer memory\, memory organization\, back up devices\, P
+ ORTs\, Windows Explorer\, keyboard shortcuts\n• Measures of Central Tend
+ ency: common measures of central tendency (mean\, median and mode)\; parti
+ tion values (quartiles\, deciles\, percentiles)\n• Measures of Dispersio
+ n: common measures of dispersion (range\, quartile deviations\, mean devia
+ tion and standard deviation)\; measures of relative dispersion\n• Probab
+ ility Theory: meaning of probability\; different definitions of probabilit
+ y\; conditional probability\; compound probability\; independent events\; 
+ Bayes' theorem\n• Random Variable and Probability Distributions: random 
+ variable\; probability functions\; expectation and variance of a random va
+ riable\; higher moments of a random variable\; Binomial\, Poisson\, Normal
+  and Exponential distributions\; joint distribution of two random variable
+  (discrete)\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270212@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270212T070000
+DTEND;TZID=Asia/Kolkata:20270212T080000
+SUMMARY:SSC CGL · Day 58: Analysis of Variance: analysis of one-way classi
+ fied data and two-way classified data + Time Series Analysis: components o
+ f time series\, determinations of trend component by different methods\, m
+ easurement of seasonal variation by different methods · revise 8
+DESCRIPTION:New today:\n• Analysis of Variance: analysis of one-way class
+ ified data and two-way classified data\n• Time Series Analysis: componen
+ ts of time series\, determinations of trend component by different methods
+ \, measurement of seasonal variation by different methods\nRevise today:\n
+ • Tier-II reasoning: semantic analogy\, symbolic/number analogy and figu
+ ral analogy\n• Tier-II reasoning: semantic classification\, symbolic/num
+ ber classification and figural classification\n• Software: Windows Opera
+ ting system including basics of Microsoft Office like MS Word\, MS Excel a
+ nd Power Point etc.\n• Working with Internet and e-mails: web browsing a
+ nd searching\, downloading and uploading\, managing an e-mail account\, e-
+ banking\n• Moments\, Skewness and Kurtosis: different types of moments a
+ nd their relationship\; meaning of skewness and kurtosis\; different measu
+ res of skewness and kurtosis\n• Correlation and Regression: scatter diag
+ ram\; simple correlation coefficient\; simple regression lines\; Spearman'
+ s rank correlation\; measures of association of attributes\; multiple regr
+ ession\; multiple and partial correlation (for three variables only)\n• 
+ Sampling Theory: concept of population and sample\; parameter and statisti
+ c\, sampling and non-sampling errors\; probability and non-probability sam
+ pling techniques (simple random sampling\, stratified sampling\, multistag
+ e sampling\, multiphase sampling\, cluster sampling\, systematic sampling\
+ , purposive sampling\, convenience sampling and quota sampling)\; sampling
+  distribution (statement only)\; sample size decisions\n• Statistical In
+ ference: point estimation and interval estimation\, properties of a good e
+ stimator\, methods of estimation (moments method\, maximum likelihood meth
+ od\, least squares method)\, testing of hypothesis\, basic concept of test
+ ing\, small sample and large sample tests\, tests based on Z\, t\, Chi-squ
+ are and F statistic\, confidence intervals\nMark them in your Kalpa tracke
+ r.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270213@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270213T070000
+DTEND;TZID=Asia/Kolkata:20270213T080000
+SUMMARY:SSC CGL · Day 59: Index Numbers: meaning of index numbers\, proble
+ ms in the construction of index numbers\, types of index number\, differen
+ t formulae\, base shifting and splicing of index numbers\, cost of living 
+ index numbers\, uses of index numbers · revise 8
+DESCRIPTION:New today:\n• Index Numbers: meaning of index numbers\, probl
+ ems in the construction of index numbers\, types of index number\, differe
+ nt formulae\, base shifting and splicing of index numbers\, cost of living
+  index numbers\, uses of index numbers\nRevise today:\n• Tier-II reasoni
+ ng: semantic series\, number series\, figural series and trends\n• Tier-
+ II reasoning: symbolic operations\, numerical operations\, word building\,
+  coding and de-coding\n• Basics of networking and cyber security: networ
+ king devices and protocols\n• Basics of networking and cyber security: n
+ etwork and information security threats (like hacking\, virus\, worms\, Tr
+ ojan etc.) and preventive measures\n• Probability Theory: meaning of pro
+ bability\; different definitions of probability\; conditional probability\
+ ; compound probability\; independent events\; Bayes' theorem\n• Random V
+ ariable and Probability Distributions: random variable\; probability funct
+ ions\; expectation and variance of a random variable\; higher moments of a
+  random variable\; Binomial\, Poisson\, Normal and Exponential distributio
+ ns\; joint distribution of two random variable (discrete)\n• Analysis of
+  Variance: analysis of one-way classified data and two-way classified data
+ \n• Time Series Analysis: components of time series\, determinations of 
+ trend component by different methods\, measurement of seasonal variation b
+ y different methods\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270214@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270214T070000
+DTEND;TZID=Asia/Kolkata:20270214T080000
+SUMMARY:SSC CGL · Day 60: revise 7
+DESCRIPTION:Revise today:\n• Tier-II reasoning: space orientation\, Venn 
+ diagrams\, drawing inferences\, punched hole / pattern-folding and unfoldi
+ ng\, figural pattern-folding and completion\, embedded figures\n• Tier-I
+ I reasoning: critical thinking\, problem solving\, emotional intelligence\
+ , social intelligence\, other sub-topics\, if any\n• Data Entry Speed Te
+ st (DEST): a passage of about 2000 key depressions for a duration of 15 mi
+ nutes\n• Collection\, Classification and Presentation of Statistical Dat
+ a: primary and secondary data\, methods of data collection\; tabulation of
+  data\; graphs and charts\; frequency distributions\; diagrammatic present
+ ation of frequency distributions\n• Sampling Theory: concept of populati
+ on and sample\; parameter and statistic\, sampling and non-sampling errors
+ \; probability and non-probability sampling techniques (simple random samp
+ ling\, stratified sampling\, multistage sampling\, multiphase sampling\, c
+ luster sampling\, systematic sampling\, purposive sampling\, convenience s
+ ampling and quota sampling)\; sampling distribution (statement only)\; sam
+ ple size decisions\n• Statistical Inference: point estimation and interv
+ al estimation\, properties of a good estimator\, methods of estimation (mo
+ ments method\, maximum likelihood method\, least squares method)\, testing
+  of hypothesis\, basic concept of testing\, small sample and large sample 
+ tests\, tests based on Z\, t\, Chi-square and F statistic\, confidence int
+ ervals\n• Index Numbers: meaning of index numbers\, problems in the cons
+ truction of index numbers\, types of index number\, different formulae\, b
+ ase shifting and splicing of index numbers\, cost of living index numbers\
+ , uses of index numbers\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270215@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270215T070000
+DTEND;TZID=Asia/Kolkata:20270215T080000
+SUMMARY:SSC CGL · Day 61: revise 6
+DESCRIPTION:Revise today:\n• Vocabulary\n• Grammar\n• Measures of Cen
+ tral Tendency: common measures of central tendency (mean\, median and mode
+ )\; partition values (quartiles\, deciles\, percentiles)\n• Measures of 
+ Dispersion: common measures of dispersion (range\, quartile deviations\, m
+ ean deviation and standard deviation)\; measures of relative dispersion\n
+ • Analysis of Variance: analysis of one-way classified data and two-way 
+ classified data\n• Time Series Analysis: components of time series\, det
+ erminations of trend component by different methods\, measurement of seaso
+ nal variation by different methods\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270216@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270216T070000
+DTEND;TZID=Asia/Kolkata:20270216T080000
+SUMMARY:SSC CGL · Day 62: revise 5
+DESCRIPTION:Revise today:\n• Sentence structure\n• Synonyms / homonyms 
+ and their correct usage\n• Moments\, Skewness and Kurtosis: different ty
+ pes of moments and their relationship\; meaning of skewness and kurtosis\;
+  different measures of skewness and kurtosis\n• Correlation and Regressi
+ on: scatter diagram\; simple correlation coefficient\; simple regression l
+ ines\; Spearman's rank correlation\; measures of association of attributes
+ \; multiple regression\; multiple and partial correlation (for three varia
+ bles only)\n• Index Numbers: meaning of index numbers\, problems in the 
+ construction of index numbers\, types of index number\, different formulae
+ \, base shifting and splicing of index numbers\, cost of living index numb
+ ers\, uses of index numbers\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270217@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270217T070000
+DTEND;TZID=Asia/Kolkata:20270217T080000
+SUMMARY:SSC CGL · Day 63: revise 4
+DESCRIPTION:Revise today:\n• Antonyms and their correct usage\n• Spot t
+ he error\n• Probability Theory: meaning of probability\; different defin
+ itions of probability\; conditional probability\; compound probability\; i
+ ndependent events\; Bayes' theorem\n• Random Variable and Probability Di
+ stributions: random variable\; probability functions\; expectation and var
+ iance of a random variable\; higher moments of a random variable\; Binomia
+ l\, Poisson\, Normal and Exponential distributions\; joint distribution of
+  two random variable (discrete)\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270218@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270218T070000
+DTEND;TZID=Asia/Kolkata:20270218T080000
+SUMMARY:SSC CGL · Day 64: revise 4
+DESCRIPTION:Revise today:\n• Fill in the blanks\n• Spellings / detectin
+ g mis-spelt words\n• Sampling Theory: concept of population and sample\;
+  parameter and statistic\, sampling and non-sampling errors\; probability 
+ and non-probability sampling techniques (simple random sampling\, stratifi
+ ed sampling\, multistage sampling\, multiphase sampling\, cluster sampling
+ \, systematic sampling\, purposive sampling\, convenience sampling and quo
+ ta sampling)\; sampling distribution (statement only)\; sample size decisi
+ ons\n• Statistical Inference: point estimation and interval estimation\,
+  properties of a good estimator\, methods of estimation (moments method\, 
+ maximum likelihood method\, least squares method)\, testing of hypothesis\
+ , basic concept of testing\, small sample and large sample tests\, tests b
+ ased on Z\, t\, Chi-square and F statistic\, confidence intervals\nMark th
+ em in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270219@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270219T070000
+DTEND;TZID=Asia/Kolkata:20270219T080000
+SUMMARY:SSC CGL · Day 65: revise 4
+DESCRIPTION:Revise today:\n• Idioms and phrases\n• One word substitutio
+ n\n• Analysis of Variance: analysis of one-way classified data and two-w
+ ay classified data\n• Time Series Analysis: components of time series\, 
+ determinations of trend component by different methods\, measurement of se
+ asonal variation by different methods\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270220@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270220T070000
+DTEND;TZID=Asia/Kolkata:20270220T080000
+SUMMARY:SSC CGL · Day 66: revise 3
+DESCRIPTION:Revise today:\n• Improvement of sentences\n• Active / passi
+ ve voice of verbs\n• Index Numbers: meaning of index numbers\, problems 
+ in the construction of index numbers\, types of index number\, different f
+ ormulae\, base shifting and splicing of index numbers\, cost of living ind
+ ex numbers\, uses of index numbers\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270221@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270221T070000
+DTEND;TZID=Asia/Kolkata:20270221T080000
+SUMMARY:SSC CGL · Day 67: revise 2
+DESCRIPTION:Revise today:\n• Conversion into direct / indirect narration\
+ n• Shuffling of sentence parts\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270222@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270222T070000
+DTEND;TZID=Asia/Kolkata:20270222T080000
+SUMMARY:SSC CGL · Day 68: revise 2
+DESCRIPTION:Revise today:\n• Shuffling of sentences in a passage\n• Clo
+ ze passage\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270223@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270223T070000
+DTEND;TZID=Asia/Kolkata:20270223T080000
+SUMMARY:SSC CGL · Day 69: revise 2
+DESCRIPTION:Revise today:\n• Comprehension passage: three or more paragra
+ phs\; at least one simple one based on a book or a story\, the other two o
+ n current affairs\, based on a report or an editorial\n• Tier-II general
+  awareness of the environment around the candidates and its application to
+  society\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270224@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270224T070000
+DTEND;TZID=Asia/Kolkata:20270224T080000
+SUMMARY:SSC CGL · Day 70: revise 2
+DESCRIPTION:Revise today:\n• Tier-II general awareness: knowledge of curr
+ ent events and of such matters of everyday observation and experience in t
+ heir scientific aspect as may be expected of an educated person\n• Tier-
+ II general awareness: India and its neighboring countries\, especially His
+ tory\, Culture\, Geography\, Economic Scene\, General policy and scientifi
+ c research\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270225@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270225T070000
+DTEND;TZID=Asia/Kolkata:20270225T080000
+SUMMARY:SSC CGL · Day 71: revise 2
+DESCRIPTION:Revise today:\n• Computer Basics: organization of a computer\
+ , Central Processing Unit (CPU)\, input/output devices\n• Computer Basic
+ s: computer memory\, memory organization\, back up devices\, PORTs\, Windo
+ ws Explorer\, keyboard shortcuts\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270226@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270226T070000
+DTEND;TZID=Asia/Kolkata:20270226T080000
+SUMMARY:SSC CGL · Day 72: revise 2
+DESCRIPTION:Revise today:\n• Software: Windows Operating system including
+  basics of Microsoft Office like MS Word\, MS Excel and Power Point etc.\n
+ • Working with Internet and e-mails: web browsing and searching\, downlo
+ ading and uploading\, managing an e-mail account\, e-banking\nMark them in
+  your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270227@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270227T070000
+DTEND;TZID=Asia/Kolkata:20270227T080000
+SUMMARY:SSC CGL · Day 73: revise 2
+DESCRIPTION:Revise today:\n• Basics of networking and cyber security: net
+ working devices and protocols\n• Basics of networking and cyber security
+ : network and information security threats (like hacking\, virus\, worms\,
+  Trojan etc.) and preventive measures\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270228@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270228T070000
+DTEND;TZID=Asia/Kolkata:20270228T080000
+SUMMARY:SSC CGL · Day 74: revise 2
+DESCRIPTION:Revise today:\n• Data Entry Speed Test (DEST): a passage of a
+ bout 2000 key depressions for a duration of 15 minutes\n• Collection\, C
+ lassification and Presentation of Statistical Data: primary and secondary 
+ data\, methods of data collection\; tabulation of data\; graphs and charts
+ \; frequency distributions\; diagrammatic presentation of frequency distri
+ butions\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270301@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270301T070000
+DTEND;TZID=Asia/Kolkata:20270301T080000
+SUMMARY:SSC CGL · Day 75: revise 2
+DESCRIPTION:Revise today:\n• Measures of Central Tendency: common measure
+ s of central tendency (mean\, median and mode)\; partition values (quartil
+ es\, deciles\, percentiles)\n• Measures of Dispersion: common measures o
+ f dispersion (range\, quartile deviations\, mean deviation and standard de
+ viation)\; measures of relative dispersion\nMark them in your Kalpa tracke
+ r.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270302@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270302T070000
+DTEND;TZID=Asia/Kolkata:20270302T080000
+SUMMARY:SSC CGL · Day 76: revise 2
+DESCRIPTION:Revise today:\n• Moments\, Skewness and Kurtosis: different t
+ ypes of moments and their relationship\; meaning of skewness and kurtosis\
+ ; different measures of skewness and kurtosis\n• Correlation and Regress
+ ion: scatter diagram\; simple correlation coefficient\; simple regression 
+ lines\; Spearman's rank correlation\; measures of association of attribute
+ s\; multiple regression\; multiple and partial correlation (for three vari
+ ables only)\nMark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270303@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270303T070000
+DTEND;TZID=Asia/Kolkata:20270303T080000
+SUMMARY:SSC CGL · Day 77: revise 2
+DESCRIPTION:Revise today:\n• Probability Theory: meaning of probability\;
+  different definitions of probability\; conditional probability\; compound
+  probability\; independent events\; Bayes' theorem\n• Random Variable an
+ d Probability Distributions: random variable\; probability functions\; exp
+ ectation and variance of a random variable\; higher moments of a random va
+ riable\; Binomial\, Poisson\, Normal and Exponential distributions\; joint
+  distribution of two random variable (discrete)\nMark them in your Kalpa t
+ racker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270304@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270304T070000
+DTEND;TZID=Asia/Kolkata:20270304T080000
+SUMMARY:SSC CGL · Day 78: revise 2
+DESCRIPTION:Revise today:\n• Sampling Theory: concept of population and s
+ ample\; parameter and statistic\, sampling and non-sampling errors\; proba
+ bility and non-probability sampling techniques (simple random sampling\, s
+ tratified sampling\, multistage sampling\, multiphase sampling\, cluster s
+ ampling\, systematic sampling\, purposive sampling\, convenience sampling 
+ and quota sampling)\; sampling distribution (statement only)\; sample size
+  decisions\n• Statistical Inference: point estimation and interval estim
+ ation\, properties of a good estimator\, methods of estimation (moments me
+ thod\, maximum likelihood method\, least squares method)\, testing of hypo
+ thesis\, basic concept of testing\, small sample and large sample tests\, 
+ tests based on Z\, t\, Chi-square and F statistic\, confidence intervals\n
+ Mark them in your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270305@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270305T070000
+DTEND;TZID=Asia/Kolkata:20270305T080000
+SUMMARY:SSC CGL · Day 79: revise 2
+DESCRIPTION:Revise today:\n• Analysis of Variance: analysis of one-way cl
+ assified data and two-way classified data\n• Time Series Analysis: compo
+ nents of time series\, determinations of trend component by different meth
+ ods\, measurement of seasonal variation by different methods\nMark them in
+  your Kalpa tracker.
+CATEGORIES:Study plan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Study block in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssc-cgl-plan-20270306@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270306T070000
+DTEND;TZID=Asia/Kolkata:20270306T080000
+SUMMARY:SSC CGL · Day 80: revise 1
+DESCRIPTION:Revise today:\n• Index Numbers: meaning of index numbers\, pr
+ oblems in the construction of index numbers\, types of index number\, diff
+ erent formulae\, base shifting and splicing of index numbers\, cost of liv
+ ing index numbers\, uses of index numbers\nMark them in your Kalpa tracker
+ .
 CATEGORIES:Study plan
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -1050,10 +1946,10 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ssc-cgl-weekly@kalpalabs
-DTSTAMP:20261110T000000Z
-DTSTART;TZID=Asia/Kolkata:20261115T180000
-DTEND;TZID=Asia/Kolkata:20261115T183000
-RRULE:FREQ=WEEKLY;COUNT=9
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261220T180000
+DTEND;TZID=Asia/Kolkata:20261220T183000
+RRULE:FREQ=WEEKLY;COUNT=12
 SUMMARY:SSC CGL · Weekly check: update progress %\, check official dates
 DESCRIPTION:Only trust dates on https://ssc.gov.in
 URL:https://ssc.gov.in

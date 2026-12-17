@@ -70,7 +70,7 @@ def build(exam, out, pinned=None):
 
     # Syllabus first (Start refers to it)
     sy = wb.active; sy.title = "Syllabus"
-    head(sy, f"{exam['name']}: syllabus tracker", "Yellow cells are yours. Next revision follows 1 → 3 → 7 → 21 days. Red = revise today.", 9)
+    head(sy, exam.get("syllabus_title") or f"{exam['name']}: syllabus tracker", "Yellow cells are yours. Next revision follows 1 → 3 → 7 → 21 days. Red = revise today.", 9)
     cols(sy, 4, ["Paper", "Section", "Topic", "Status", "Last studied", "Revisions done", "Next revision", "Video / free resource link", "Notes"],
          [26, 30, 52, 13, 13, 11, 14, 34, 24])
     dv = DataValidation(type="list", formula1='"' + ",".join(STATUSES) + '"', allow_blank=False); sy.add_data_validation(dv)
@@ -214,7 +214,7 @@ EXAM_DAY = [
     ("Night before", "Sleep 7–8 hours. Sleep after study is when memory is saved; an all-nighter costs more marks than it adds."),
     ("Morning", "Light breakfast, leave early. Read the instructions sheet fully before the timer starts."),
     ("In the hall", "First pass: answer what you know fast. Mark the rest. Second pass: the marked ones. Never fight one question for more than 2 minutes."),
-    ("In the hall", "Negative marking? Guess only if you can remove 2 options. Blank is better than a blind guess."),
+    ("In the hall", "Negative marking? Check the official rule. With 4 options and a penalty of 1/3 mark or less, guess once you can rule out even one option. No negative marking? Answer every question."),
     ("After", "Note your answers right after the exam; compare with the official answer key when the exam body publishes it. Raise objections only inside the window."),
 ]
 
@@ -222,11 +222,11 @@ MIND = [
     ("Can't start today?", "2-minute rule: open the Syllabus, pick one red or yellow row, study it for just 2 minutes. Starting is the hard part; most people keep going."),
     ("Make it automatic", "Write one if-then line and keep it: 'If it is 7 pm, then I study 2 topics.' Plans tied to a time and place are kept far more often (Gollwitzer 1999)."),
     ("Re-reading feels good but tests work", "Close the book and recall, then check. Mocks, past questions and self-quizzing beat re-reading (Roediger & Karpicke 2006)."),
-    ("Forgetting is normal", "That is why Next revision follows 1 → 3 → 7 → 21 days. Spaced revision keeps facts for exam day (Cepeda et al. 2006)."),
+    ("Forgetting is normal", "Next revision follows 1 → 3 → 7 → 21 days, each gap longer than the last (our schedule). Research shows spaced revision keeps facts longer than cramming (Cepeda et al. 2006)."),
     ("Mix topics", "In the practice phase do mixed sets, not one chapter at a time. Harder now, better on exam day (Rohrer & Taylor 2007)."),
     ("Bad mock?", "A mock is a list of what to fix, not a verdict on you. Write every wrong answer in the Mistakes sheet with why you got it wrong (silly slip / did not know / ran out of time), fix the top 3, move on."),
     ("Missed a few days?", "Do not try to 'catch up' everything. Restart on the next Monday with the plan (fresh-start effect, Dai et al. 2014) and keep the streak from there."),
-    ("Exam nerves", "A racing heart before the exam is your body getting ready. Tell yourself 'I'm excited', breathe in for 4, out for 6, five times (Jamieson et al. 2010)."),
+    ("Exam nerves", "A racing heart before the exam is your body getting ready. Remind yourself it can help you: students told this scored higher (Jamieson et al. 2010). Saying 'I'm excited' also helped (Brooks 2014). Then breathe in for 4, out for 6, five times."),
     ("Phone", "Phone in another room while studying, or the app timer on. Every notification costs minutes of focus to come back."),
     ("Sleep and food", "7–8 hours of sleep and regular meals are part of the syllabus. Tired brains score lower."),
 ]
@@ -258,12 +258,15 @@ def books_link(exam_id, path=None):
 def resources_sheet(wb, exam):
     ws = wb.create_sheet("Resources")
     res = exam.get("resources") or {}
-    head(ws, f"{exam['name']}: free resources we checked", f"Every link opened and checked on {res.get('checked', '(not yet)')}. Free tiers may ask you to sign up. Always trust the official site first.", 3)
+    sub = (f"Links checked on {res['checked']}; sites change, so check again before relying on them. Free tiers may ask you to sign up. Always trust the official site first."
+           if res.get("checked") else "Always trust the official site first. Free tiers of other sites may ask you to sign up.")
+    head(ws, f"{exam['name']}: free resources", sub, 3)
     for w, c in zip((34, 60, 30), "ABC"):
         ws.column_dimensions[c].width = w
     r = 4
     def block(title, items, label, extra, fallback=""):
         nonlocal r
+        if not items: return   # an empty section is left out, never shown as a bare heading
         ws.cell(row=r, column=1, value=title).font = Font(bold=True, color=HERO, size=12); r += 1
         for it in items:
             ws.cell(row=r, column=1, value=it.get(label, fallback))
@@ -280,8 +283,10 @@ def resources_sheet(wb, exam):
     if bl:  # plain link to our own public page; Amazon.in allows no affiliate links inside a document (shop/build_books.py)
         block("4 · Books worth buying", [{"url": bl, "title": "Our short book list for this exam (opens our website)"}], "kind", lambda it: "our website", "Book list")
     ws.cell(row=r, column=1, value="How to use this kit").font = Font(bold=True, color=HERO, size=12); r += 1
-    for line in ("Learn: watch the ▶ video for a topic in Syllabus, then solve 20 questions on it the same day.",
-                 "Practise: one free mock a week from the list above; log it in Mocks with your mistakes.",
+    for line in (("Learn: watch the ▶ video for a topic in Syllabus, then solve 20 questions on it the same day." if res.get("channels")
+                  else "Learn: study one Syllabus topic from your book, then solve 20 questions on it the same day."),
+                 ("Practise: one free mock a week from the list above; log it in Mocks with your mistakes." if res.get("mocks")
+                  else "Practise: one free mock or one previous paper a week; log it in Mocks with your mistakes."),
                  "Revise: red rows in Syllabus are due today. Exam day sheet tells you the last 7 days."):
         ws.cell(row=r, column=1, value="•"); ws.cell(row=r, column=2, value=line).alignment = Alignment(wrap_text=True); r += 1
     return ws
@@ -329,7 +334,7 @@ def final_stretch(wb, name, on, today, items, T, te=True, extra=()):
     L = (lambda k: f"{FS[k][0]} / {FS[k][1]}") if te else (lambda k: FS[k][0])
     days, n = (on - today).days, len(items)
     ws = wb.create_sheet("Final Stretch", 1)
-    head(ws, f"{L('title')} · {name}", f"Built {today:%d %b %Y} for the exam on {on:%d %b %Y}. Yellow cells are yours. Topic order follows marks and your Status.", 11)
+    head(ws, f"{L('title')} · {name}", f"Built {today:%d %b %Y} with {on:%d %b %Y} as the exam date: change it to the date on your admit card. Yellow cells are yours. Topic order follows marks and your Status.", 11)
     for c, w in zip("ABCDEFGHIJKLMN", (14, 10, 40, 40, 9, 9, 9, 10, 10, 9, 30, 3, 5, 44)):
         ws.column_dimensions[c].width = w
     ws["A4"], ws["B4"] = L("date"), on; ws["B4"].fill = INPUT; ws["B4"].number_format = "dd-mmm-yyyy"

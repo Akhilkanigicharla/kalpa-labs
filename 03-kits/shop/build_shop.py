@@ -194,29 +194,29 @@ def kit_page(d, base):
     t = lambda k: f'<span class="te" lang="te">{TE[k]}</span>' if te else ""
     rows = "".join(
         f'<tr><td>{_h(k["event"])}{(f"<span class=te lang=te>{_h(k["event_te"])}</span>") if te and k.get("event_te") else ""}</td>'
-        f'<td>{_h(k["date"]) if k.get("date") else "—"}<br><span class="badge {k["status"]}">{k["status"].replace("_", " ")}</span></td></tr>'
+        f'<td>{_h(k["date"]) if k.get("date") else "—"}<br><span class="badge {k["status"]}">{"OFFICIAL" if k["status"] == "CONFIRMED" else k["status"].replace("_", " ")}</span></td></tr>'
         for k in d["key_dates"])
     mock_html = (f'<a class="btn alt" href="{_h(mock["url"])}" rel="noopener" target="_blank">{_h(mock["title"])}</a>' if mock else "")
     body = f"""<header class="hero"><div class="wrap"><p class="crumb"><a href="{_pre(base)}/">All Kalpa exam kits</a></p>
 <h1>{_h(d['short'])} exam kit</h1><p>{_h(d['name'])}{(' · <span lang=te>' + _h(d['name_te']) + '</span>') if te and d.get('name_te') else ''}</p>
 <p class="once">One payment, no expiry</p>{t('once')}</div></header><div class="vine" aria-hidden="true"></div>
 <main class="wrap">
-<p>Mock-test passes stop working when they expire. This kit is yours for good: a plan, a tracker and date alerts for {_h(d['short'])}, {'built from the official syllabus' if d['id'] in CFG.get('official_checked', []) else 'with a syllabus list that is being re-checked against the official notice'} ({n} topics).</p>
+<p>Mock-test passes stop working when they expire. This kit is yours for good: a plan, a tracker and date alerts for {_h(d['short'])}, {CFG.get('syllabus_note', {}).get(d['id']) or 'built from the official syllabus' if d['id'] in CFG.get('official_checked', []) else 'with a syllabus list that is being re-checked against the official notice'} ({n} topics).</p>
 <h2>What you get</h2><ul class="ticks">
 <li><b>Study planner:</b> a daily plan of {d['plan']['topics_per_day']} topics, with revisions on days {', '.join(map(str, d['plan']['revision_days']))}, in your phone calendar.{t('plan')}</li>
 <li><b>Tracker:</b> a Google Sheet copy plus a phone page; tick topics and see % done per subject.{t('track')}</li>
-<li><b>Exam-date alerts:</b> a Telegram reminder 7, 3 and 1 days before each official date ({f'{conf} confirmed today' if conf else 'no official date is out yet'}). We add a date after {_h(d['body'])} publishes it.{t('alert')}</li>
+<li><b>Exam-date alerts:</b> a Telegram reminder 7 days before, the day before and on the day of each official date ({CFG.get('dates_note', {}).get(d['id']) or (f'{conf} official dates so far; {_h(d["body"])} can still change them' if conf else 'no official date is out yet')}). We add or update a date when {_h(d['body'])} publishes it.{t('alert')}</li>
 </ul>
 <h2 id="buy">Price</h2><div class="grid">
 <div class="card"><h3>This kit</h3><p class="price">{rupees(p['kit'])}</p><p class="note">One payment, no expiry. No subscription. {BY_MAIL}</p>{pay('kit', f"Buy the {d['short']} kit", d['id'], base)}</div>
 <div class="card"><h3>All kits bundle</h3><p class="price">{rupees(p['bundle'])}</p><p class="note">Every kit in the shop, one payment. {BY_MAIL}</p>{pay('bundle', 'Buy the bundle', base=base)}</div>
 </div>
 <h2>Mock tests: use the free ones</h2><div class="card"><p>We do not sell mock tests. Take free mocks wherever you like and log your scores in the kit's mock sheet.{t('mock')}</p>
-{mock_html}<a class="btn alt" href="{_h(d['official_site'])}" rel="noopener" target="_blank">Previous papers: official site</a>
-<p class="note">Syllabus PDF and previous papers come from {_h(d['body'])}. Kalpa is not linked to any mock-test company.</p></div>
+{mock_html}<a class="btn alt" href="{_h(d['official_site'])}" rel="noopener" target="_blank">Official site</a>
+<p class="note">The syllabus PDF comes from {_h(d['body'])}. {_h(CFG.get('papers_note', {}).get(d['id'], ''))} Kalpa is not linked to any mock-test company.</p></div>
 {mini(te)}
 <h2>Official dates in the kit</h2><div class="card"><table>{rows}</table></div>
-<p class="note">Dates checked {_h(d['checked_on'])}. Only CONFIRMED dates come from the official site; the rest are shown as not announced until they are.</p>
+<p class="note">Dates checked {_h(d['checked_on'])}. OFFICIAL dates come from the official site and can still be changed by it; the rest are shown as not announced until they are.</p>
 <h2>For coaching institutes</h2><div class="card"><p>{rupees(p['institute'])} a copy, at least {p['institute_min']} copies, each with the student's name.</p>{pay('institute', 'Order for an institute')}</div>
 </main>"""
     title = f"{d['short']} exam kit: one payment, no expiry"
@@ -283,7 +283,7 @@ def tax_page(base):
 <li><b>HRA:</b> your exemption, with the 50% limit for Delhi, Mumbai, Chennai, Kolkata, Bengaluru, Hyderabad, Pune and Ahmedabad.</li>
 <li><b>SIP goal:</b> the monthly SIP a goal needs, with a yearly step-up. You choose the return; we name no funds.</li>
 <li><b>Home loan:</b> EMI, and how much an extra monthly payment saves.</li>
-<li><b>Self-check tab:</b> worked examples that must all say PASS, so you can trust the numbers.</li>
+<li><b>Self-check tab:</b> 3 worked salaries run through the same formulas; all must say PASS.</li>
 </ul>
 <h2 id="buy">Price</h2><div class="grid">
 <div class="card"><h3>This planner</h3><p class="price">{rupees(p['kit'])}</p><p class="note">One payment, no expiry. No subscription. {BY_MAIL}</p>{pay('kit', 'Buy the tax planner', TAX_ID, base)}</div>

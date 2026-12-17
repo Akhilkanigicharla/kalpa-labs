@@ -35,6 +35,10 @@ SCENARIOS = {
     "v1.6 all time frames": dict(lower_w=1.0, one_at_a_time=False, day_cap=False),
     "v1.6 but keep 2% day cap": dict(lower_w=1.0, one_at_a_time=False, day_cap=True),
     "v1.6 but keep one-at-a-time": dict(lower_w=1.0, one_at_a_time=True, day_cap=False),
+    "each frame free, v1.5 weights, no day cap": dict(lower_w=None, one_at_a_time=False, day_cap=False),
+    "each frame free, v1.5 weights, keep day cap": dict(lower_w=None, one_at_a_time=False, day_cap=True),
+    "each frame free, weights 0.5, no day cap": dict(lower_w=0.5, one_at_a_time=False, day_cap=False),
+    "each frame free, weights 0.25, no day cap": dict(lower_w=0.25, one_at_a_time=False, day_cap=False),
 }
 
 

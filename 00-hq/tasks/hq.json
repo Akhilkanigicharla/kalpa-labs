@@ -2330,7 +2330,7 @@
   "playbook": "security-reviewer",
   "kind": "code",
   "context_chars": 20000,
-  "updated": "2026-12-17T14:43:27Z",
+  "updated": "2026-12-17T14:56:56Z",
   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "vmodel": "gemini-3.5-flash-lite",
   "scores": {
@@ -2340,6 +2340,7 @@
    "rules": 2
   },
   "tries": 2,
-  "vigil_notes": "FIX:\n- Cut the security review table to at most 5 rows to follow the rule for lists of 5 at most."
+  "vigil_notes": "FIX:\n- Cut the security review table to at most 5 rows to follow the rule for lists of 5 at most.",
+  "last_error": "vigil unavailable"
  }
 ]

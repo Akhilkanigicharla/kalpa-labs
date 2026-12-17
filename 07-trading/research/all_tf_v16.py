@@ -3,8 +3,8 @@
 Akhil: "take trades in all the time frames every day, fix that as a priority". v1.5 lets few lower-timeframe trades
 through: one lower-timeframe trade open at a time (A438), weights 0.5/0.35/0.25/0.125 on Donchian H1/M30 and
 pullback M15/M5 (on $10K most of their stops need more than 0.01 lot allows, so the EA skips them), and the E8 2% day
-profit cap. v1.6: each time frame independent (no one-at-a-time), those four at weight 1.0, no day profit cap.
-Kept: 0.30% risk a trade, the $150 day loss stop, the 2% open-risk cap, one trade per setup at a time, the ML checks.
+profit cap. Picked for v1.6 (A496): each time frame independent (no one-at-a-time) and no day profit cap, weights as
+v1.5 (weight 1.0 on the four lower frames replayed to about 4x the v1.5 drawdown). Kept: 0.30% risk a trade x weight, the $150 day loss stop, the 2% open-risk cap, one trade per setup at a time, the ML checks.
 
 Replay: the v1.5 trade list (research/quick_exits_v15.v15_entries, 2016 to today) through an account model that
 applies, in time order, the min-lot skip, the open-risk cap, the day loss stop, the day profit cap (v1.5 only) and the

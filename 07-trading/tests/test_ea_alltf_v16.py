@@ -14,8 +14,7 @@ def test_v16_is_v15_with_every_time_frame_on_its_own():
     a, b = _kv("Demo_v15_brain_10K.set"), _kv("Demo_v16_alltf_10K.set")
     assert set(a) == set(b)
     changed = {k: b[k] for k in a if a[k] != b[k]}
-    assert changed == {"inp_MixLowerOneAtATime": "false", "inp_W_DonchH1": "1.0", "inp_W_DonchM30": "1.0", "inp_W_PullM15": "1.0",
-                       "inp_W_PullM5": "1.0", "inp_DailyProfitCapPct": "0.0"}
+    assert changed == {"inp_MixLowerOneAtATime": "false", "inp_DailyProfitCapPct": "0.0"}   # weights 1.0 replayed to 4x the drawdown
     # the account protections stay
     for k, v in {"inp_MixRiskPct": "0.30", "inp_DailyLossLimit": "150", "inp_PropDailyStopPct": "1.5", "inp_MixMLGate": "true",
                  "inp_MixBrainAll": "true", "inp_DryRun": "false"}.items():

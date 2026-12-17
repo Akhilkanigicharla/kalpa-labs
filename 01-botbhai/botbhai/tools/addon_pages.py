@@ -71,7 +71,8 @@ td.n{font-family:var(--f-mono);white-space:nowrap}
 details{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-s);margin:8px 0}
 summary{cursor:pointer;min-height:48px;display:flex;align-items:center;padding:8px 16px;font-weight:600}
 details p{margin:0;padding:0 16px 16px}
-footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:12px}
+footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:12px;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+footer a{white-space:nowrap}
 """
 
 

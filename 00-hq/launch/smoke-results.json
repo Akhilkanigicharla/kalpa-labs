@@ -1,10 +1,10 @@
 {
- "at": "2026-12-13T04:54:25Z",
+ "at": "2026-12-13T04:54:32Z",
  "results": [
   {
    "name": "hq-site",
    "url": "https://kalpalabs.dpdns.org/",
-   "at": "2026-12-13T04:54:25Z",
+   "at": "2026-12-17T21:07:19Z",
    "ok": true,
    "detail": "page, headers, chat, tap",
    "steps": {
@@ -18,7 +18,7 @@
     },
     "chat": {
      "ok": true,
-     "detail": "answered (110 chars)"
+     "detail": "answered (35 chars)"
     },
     "tap": {
      "ok": true,
@@ -29,7 +29,7 @@
   {
    "name": "kits-shop",
    "url": "https://kalpalabs.dpdns.org/kits/",
-   "at": "2026-12-13T04:54:38Z",
+   "at": "2026-12-17T21:07:27Z",
    "ok": true,
    "detail": "page, headers, tap",
    "steps": {
@@ -50,7 +50,7 @@
   {
    "name": "kits-tracker",
    "url": "https://kalpalabs.dpdns.org/kits/app/",
-   "at": "2026-12-13T04:54:46Z",
+   "at": "2026-12-17T21:07:36Z",
    "ok": true,
    "detail": "page, headers, tap",
    "steps": {

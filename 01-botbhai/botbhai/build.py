@@ -33,7 +33,16 @@ def tier(x, up=False):
 page = page.replace("<!--LADDER-->", tier(T["starter"]) + tier(T["lite"]) + tier(T["standard"], up=True)).replace(
     "<!--FEES-->", f'{inr(P["whatsapp_fees"]["lite_no_marketing"])}–{inr(P["whatsapp_fees"]["typical"])} a month')
 dist = root / "web" / "dist"; dist.mkdir(parents=True, exist_ok=True)
-head = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>'
+# 17 Dec 2026 UI audit: the public demo had no description, share card or canonical, so a WhatsApp share showed a bare
+# link (design polish tip 2, SEO-CHECKS 4-6). The share picture is the Kalpa Labs site's own card.
+_site = os.environ.get("SITE_URL", "https://kalpa-botbhai.netlify.app").rstrip("/")
+_desc = "Try BotBhai: a front desk that answers customers in Telugu, Hindi or English, books slots and sends reminders. Free 14-day pilot."
+head = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
+        f'<meta name="description" content="{_desc}"><link rel="canonical" href="{_site}/">'
+        f'<meta property="og:title" content="BotBhai live demo · Kalpa Labs"><meta property="og:description" content="{_desc}">'
+        f'<meta property="og:url" content="{_site}/"><meta property="og:type" content="website">'
+        '<meta property="og:image" content="https://kalpalabs.dpdns.org/og.png"><meta name="twitter:card" content="summary_large_image">'
+        '</head><body>')
 (dist / "index.html").write_text(head + page + "</body></html>")
 (dist / "app.js").write_text(app)
 # Single-file copy for Claude artifacts (inline script). Kept outside dist so the live site never serves an inline-script page.

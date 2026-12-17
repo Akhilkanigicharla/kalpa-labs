@@ -140,6 +140,16 @@ class TestUtm(unittest.TestCase):
 
     def test_short_links_are_left_alone(self):
         self.assertEqual(channel.add_utm("https://ekaro.in/abc", "d1", date(2026, 10, 25)), "https://ekaro.in/abc")
+        go = "https://kalpalabs.dpdns.org/go/E8gU"  # Kalpa's own short link (17 Dec 2026)
+        self.assertEqual(channel.add_utm(go, "d1", date(2026, 10, 25)), go)
+
+    def test_offer_post_with_a_kalpa_go_link_passes_the_gate(self):
+        from datetime import datetime
+        d = {"id": "cl1-20261218", "kind": "offer", "auto": True, "source": "cuelinks-offers", "store": "boAt",
+             "title_te": "boAt ఇయర్‌బడ్స్‌పై 50% వరకు తగ్గింపు", "title_en": "Up to 50% Off on boAt Earbuds",
+             "valid_until": "2026-12-25", "link": "https://kalpalabs.dpdns.org/go/E8gU", "date": "2026-12-18"}
+        text = post.shape(channel.build(d, datetime(2026, 12, 18, 12, 30)))["text"]
+        self.assertTrue(text.endswith("🔗 https://kalpalabs.dpdns.org/go/E8gU"))
 
     def test_normalise_strips_utm_and_case(self):
         self.assertEqual(channel.normalise("https://WWW.Amazon.in/dp/X/?utm_source=t&tag=a"),

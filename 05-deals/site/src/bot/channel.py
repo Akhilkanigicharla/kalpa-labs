@@ -67,7 +67,8 @@ UPTO_NOTE = (" 'వరకు' అంటే ప్రతి వస్తువు
 # Card offers only through the issuer's affiliate channel (PLAN.md §3b).
 CARD_HOSTS = ["earnkaro.com", "ekaro.in", "bankkaro.com"]
 # Redirecting short links: adding query strings can break them, so no UTM.
-SHORTLINK_HOSTS = ["ekaro.in", "amzn.to", "fkrt.it", "fktr.in", "bit.ly", "clnk.in", "linksredirect.com"]  # last two: Cuelinks (affiliate.py)
+SHORTLINK_HOSTS = ["ekaro.in", "amzn.to", "fkrt.it", "fktr.in", "bit.ly", "clnk.in", "linksredirect.com",  # Cuelinks (affiliate.py)
+                   "kalpalabs.dpdns.org"]  # Kalpa /go/ short links: a query string would break the gate and the redirect
 UTM_SOURCE, UTM_MEDIUM = "telegram", "channel"
 USER_AGENT = "KalpaDealsLinkCheck/1.0 (dead-link check before posting)"
 

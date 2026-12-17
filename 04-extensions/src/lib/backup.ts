@@ -26,18 +26,20 @@ export function parseBackup(text: string): BackupPreview {
   try { data = JSON.parse(text); } catch { throw new Error("This file is not a Tab Lifeboat backup."); }
   if (!data || data.format !== BACKUP_FORMAT || !Array.isArray(data.sessions)) throw new Error("This file is not a Tab Lifeboat backup.");
   if (typeof data.version !== "number" || data.version > BACKUP_VERSION) throw new Error("This backup was made by a newer version of Tab Lifeboat. Update the extension first.");
-  if (data.sessions.length > CAPS.sessions) throw new Error(`This backup has ${data.sessions.length.toLocaleString("en-US")} sessions; Tab Lifeboat restores up to ${CAPS.sessions.toLocaleString("en-US")} at a time.`);
+  if (data.sessions.length > CAPS.backupSessions) throw new Error(`This backup has ${data.sessions.length.toLocaleString("en-US")} sessions; Tab Lifeboat restores up to ${CAPS.backupSessions.toLocaleString("en-US")} at a time.`);
   let tabs = 0, groups = 0, skipped = 0;
   const sessions: Session[] = [];
   for (const r of data.sessions as Record<string, unknown>[]) {
-    if (!r || typeof r !== "object" || !str(r.id)) { skipped++; continue; }
+    if (!r || typeof r !== "object" || !str(r.id) || str(r.id).length > 200) { skipped++; continue; }   // longer ids could not be opened or deleted later
     const windows: SavedWindow[] = [];
     for (const w of (Array.isArray(r.windows) ? r.windows : []) as Record<string, unknown>[]) {
       const ts: SavedTab[] = [];
       for (const t of (Array.isArray(w?.tabs) ? w.tabs : []) as Record<string, unknown>[]) {
         const url = safeUrl(t?.url);
         if (!url) { skipped++; continue; }
-        if (++tabs > CAPS.tabs) throw new Error(`This backup has more than ${CAPS.tabs.toLocaleString("en-US")} tabs; Tab Lifeboat restores up to that many at a time.`);
+        // v2.5 audit: our own backups hold every snapshot (a Pro history of 160 × 130 tabs is 20,800), so the backup cap is the
+        // file size (20 MB) plus a far higher tab count; imports from other apps keep CAPS.tabs.
+        if (++tabs > CAPS.backupTabs) throw new Error(`This backup has more than ${CAPS.backupTabs.toLocaleString("en-US")} tabs; Tab Lifeboat restores up to that many at a time.`);
         const tab: SavedTab = { url, title: clip(t.title, CAPS.title) || url };
         if (t.pinned === true) tab.pinned = true;
         if (typeof t.groupKey === "string") tab.groupKey = t.groupKey; else if (t.groupKey === null) tab.groupKey = null;

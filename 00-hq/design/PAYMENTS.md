@@ -22,7 +22,7 @@ written next to it, because providers change.
 | 3 | Payment pending (UPI collect, bank delay) | "Payment received, confirming with your bank" | Unlock only on the provider's success event; never on the button press |
 | 4 | Payment failed or cancelled | Plain reason from the provider and "Nothing was charged" when true | Nothing unlocks; the cart is kept so they can try again |
 | 5 | Renewal succeeded | Nothing (no nagging); receipt email from the provider | New end date |
-| 6 | Renewal late (India: card and UPI renewals wait 24–48 h after the bank's pre-debit notice) | "Your renewal is being processed. Pro stays on until {date}" | Grace days: 2 for weekly, 3 for monthly and longer |
+| 6 | Renewal late (India: Dodo debits card and UPI renewals 48–51 h after the renewal date, docs read 17 Dec 2026) | "Your renewal is being processed. Pro stays on until {date}" | 3 grace days on every plan (weekly was 2 before 2.6, too short for India) |
 | 7 | Renewal failed after grace | "Your Pro ended on {date}. Everything you saved is still here" | Paid features stop; no data is deleted or held back |
 | 8 | Last days of a timed plan | One calm line with the date, no countdown or red | Shown in the product; the provider's own reminder email covers the rest |
 | 9 | Cancel | Cancel from the receipt email or the provider's customer portal, as easy as buying | Access runs to the end of the period already paid |
@@ -88,11 +88,14 @@ invoices, update the payment method and get their key again (dodopayments.com/di
 docs.dodopayments.com/features/customer-portal). Whether a receipt email goes out after every payment is set in the
 dashboard; check it in test mode before going live.
 
-For Tab Lifeboat: on `subscription.active` / `subscription.renewed` / `payment.succeeded` the server signs a `TLB1` key
-with exp = period end (`04-extensions/src/tools/licence.mjs`), emails it and, on the thank-you page at
-`https://kalpalabs.dpdns.org`, hands it to the extension (manifest `externally_connectable`), which verifies it and opens
-"Payment complete" by itself. A refunded or lost-dispute lifetime key needs an online revocation check; until that
-exists, refunds of lifetime keys are rare and handled by hand.
+For Tab Lifeboat (built 17 Dec 2026, `00-hq/site/netlify/functions/tlb-*.mjs`, tests `00-hq/site/tests/tlb.test.mjs`):
+the server signs a `TLB1` key on `payment.succeeded` (lifetime) and `subscription.active` / `renewed` (exp = next billing
+date). The thank-you page `https://kalpalabs.dpdns.org/tab-lifeboat/thanks/` fetches it (the buyer's email must match)
+and hands it to the extension (manifest `externally_connectable`), which opens "Payment complete" by itself. If that page
+never opened, the licence key Dodo emails can be pasted into Tab Lifeboat; the server swaps it for our key. The
+extension asks the server for the renewed key near each renewal, and checks weekly so a refund or lost dispute ends Pro
+(lifetime too). The server never emails anyone itself. One Dodo product per plan and currency (USD, EUR, INR), so the
+price shown is the price charged. Buying lifetime asks Dodo to stop the buyer's weekly or monthly plan from renewing.
 
 ## Akhil's steps before real money (laptop)
 Provider account (Dodo, PAN), products at the approved prices, test-mode purchase on a phone, licence signing key

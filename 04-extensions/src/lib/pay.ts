@@ -35,6 +35,8 @@ export const UNLOCKS = [
   "A backup file every day, saved by itself to Downloads/Tab Lifeboat",
   "Close duplicate tabs and tabs you haven't opened for a week, with an undo",
 ] as const;
+/** v2.6: Drive lines only where Google Drive backup can actually be turned on (no OAuth client yet = not promised). */
+export const unlocksFor = (driveReady: boolean): string[] => UNLOCKS.filter((u) => driveReady || !/Drive/.test(u));
 
 /** The only site allowed to hand a key straight to the extension after checkout (manifest externally_connectable).
  *  Even from there, only a key the extension can verify is stored; anything else is refused. */
@@ -52,3 +54,22 @@ export function externalKey(origin: string | undefined, m: unknown): string | nu
 
 /** The plan's name in a sentence ("weekly", "monthly", "yearly", "for life"). */
 export const planWord = (k: LicenceKind | null) => (k === "week" ? "weekly" : k === "month" ? "monthly" : k === "year" ? "yearly" : "for life");
+
+/** v2.6: a key handed over by our checkout page replaces the working key only if it gives more Pro (never lifetime -> weekly). */
+export const replaces = (cur: Pick<Licence, "exp">, next: Pick<Licence, "exp">): boolean =>
+  cur.exp !== null && (next.exp === null || next.exp > cur.exp);
+
+/** v2.6: our licence server (00-hq/site/netlify/functions/tlb-refresh.mjs). It gets only the key, never tabs. */
+export const LICENCE_API = "https://kalpalabs.dpdns.org/tlb/api/refresh";
+/** The licence key Dodo Payments emails the buyer (not our TLB1 format); our server swaps it for a TLB1 key. */
+export const DODO_KEY = /^[A-Za-z0-9][A-Za-z0-9_-]{7,99}$/;
+const H = 36e5, D = 864e5;
+/** When to ask the server for a newer key: a timed key from 2 days before its end until 30 days after (a renewal that
+ *  came late still arrives); a lifetime key once a week (so a refund or lost dispute can end it). Never more than every 6 h. */
+export function refreshDue(lic: Pick<Licence, "exp"> | null | undefined, lastCheck: number | null, now: number): boolean {
+  if (!lic) return false;
+  if (lastCheck !== null && now - lastCheck < 6 * H) return false;
+  if (lic.exp === null) return lastCheck === null || now - lastCheck >= 7 * D;
+  if (now > lic.exp + 30 * D) return false;
+  return now >= lic.exp - 2 * D || lastCheck === null || now - lastCheck >= 7 * D;   // near renewal, or weekly so a refund ends a monthly plan too
+}

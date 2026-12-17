@@ -93,7 +93,7 @@ for (const [r, h, part] of bell) { cyl(`bell.${part}`, BELL, r, bz, h, { tone: "
 A.settle(R, P);
 const audit = A.auditOrExit(R, P);
 const body = R.items.slice().sort((a, b) => a.key - b.key).map((it) => it.svg).join("");
-const svg = k.figureSvg({ width: W, height: H, label: "An appointment book on a desk. Each time slot has a sliding lock; when a customer books on WhatsApp, the slot's lock slides shut so nobody else can take that time.", body });
+const svg = k.figureSvg({ width: W, height: H, label: "An appointment book on a desk. Each time slot has a sliding lock; when a customer books in the chat, the slot's lock slides shut so nobody else can take that time.", body });
 const css = fs.readFileSync(path.join(here, "booking-figure.css"), "utf8").replace(/\s*\n\s*/g, "");
 const iso = k.ISO_CSS.replace(/\s*\n\s*/g, "");
 const step = (s) => `<li data-step="${s.id}"><span>${s.en}</span><span lang="te">${s.te}</span></li>`;

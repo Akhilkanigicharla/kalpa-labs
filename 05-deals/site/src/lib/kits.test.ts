@@ -62,6 +62,9 @@ describe("kits", () => {
     expect(Object.keys(LEGAL).sort()).toEqual(["about", "contact", "delivery", "privacy", "refunds", "terms"]);
     expect(CONTACT.grievanceOfficer).toBeTruthy();
     expect(CONTACT.email).toMatch(/@/);
+    expect(CONTACT.support).toBe("hustlerlobo29@gmail.com");
+    expect(LEGAL.refunds.body.join(" ")).toContain(CONTACT.support);
+    expect(LEGAL.delivery.body.join(" ")).toContain(CONTACT.support);
     expect(LEGAL.contact.body.join(" ")).toMatch(/48 hours/);
     expect(LEGAL.refunds.body.join(" ")).toMatch(/7 days/);
     expect(LEGAL.delivery.body.join(" ")).toMatch(/digital|link/i);

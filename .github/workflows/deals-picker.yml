@@ -1,0 +1,35 @@
+# b5 Telugu Deals: preview of the daily deals picker (13 Dec 2026). Posts nothing and commits nothing.
+# The picker itself runs inside every deals-poster.yml pass (picker.py), so there is no extra schedule to drift.
+# This workflow checks the Cuelinks offers feed and prints the next 3 days of posts exactly as they would go out.
+name: b5 deals picker preview
+on:
+  push:
+    paths: ["05-deals/site/src/bot/**", ".github/workflows/deals-picker.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults: { run: { working-directory: 05-deals/site/src/bot } }
+    env:
+      CUELINKS_API_KEY: ${{ secrets.CUELINKS_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      DEALS_AUTO: ${{ vars.DEALS_AUTO }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python -m unittest test_picker.py test_channel.py test_post.py test_verdict.py test_affiliate.py
+      - name: Offers feed (read-only; never prints the key)
+        run: python offers.py --probe
+      - name: Next 3 days of posts (dry run, nothing sent)
+        run: |
+          for n in 1 2 3; do
+            d=$(TZ=Asia/Kolkata date -d "+$n day" +%F)
+            echo "================ $d ================"
+            python channel.py --day "$d" --check-links || true
+          done

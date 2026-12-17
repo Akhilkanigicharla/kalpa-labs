@@ -10,22 +10,24 @@
   var S = { token: "", client: Q.get("c") || "", armed: false, busy: false, errors: [], status: null };
 
   var T = {
-    en: { title: "Set up your BotBhai", sub: "Five minutes. Your WhatsApp bot is built from these answers, tested, and stays off until you tap Go live.",
+    en: { title: "Set up your BotBhai", sub: "Five minutes. Your bot is built from these answers, tested, and stays off until you tap Go live.",
       about: "Your salon", business: "Salon name", owner_name: "Your name", address: "Full address", owner_whatsapp: "Your WhatsApp number",
       owner_email: "Email (your login link goes here)", open: "Opens at", close: "Closes at", weekly_off: "Weekly holiday (tap the days you are closed)",
       services: "Services and prices", s_name: "Service", s_price: "Price ₹", s_min: "Minutes", add: "+ Add a service", remove: "Remove",
       review_link: "Google review link (optional)", consent: "I agree to the", privacy: "privacy notice", submit: "Send to Kalpa", sending: "Sending…",
+      step1: "Step 1 of 3: about you", step2: "Step 2 of 3: days and services", step3: "Step 3 of 3: review link and consent", saved: "Saved on this phone. You can close this page and finish later.",
       demo: "See a filled-in demo", sent: "Got it", sent2: "We built your bot from these answers. Kalpa will run 10 test chats and email you a login link. Your bot stays off until you tap Go live.",
       golive: "Go live", again: "Tap again to turn your bot on", isLive: "Your bot is on ✅", fix: "Some answers need a fix (marked in red).",
       human: "Please finish the 'I am human' check below.", net: "No internet? Your answers are still here. Try again.",
       passed: "test chats passed", notyet: "Kalpa has not run the test chats yet. We will message you.", stale: "Your setup changed after the test. Kalpa will test again.",
       needAll: "Go live opens when all 10 pass.", foot: "Your answers are used only to set up your bot (DPDP). Questions? WhatsApp Kalpa Labs.", lang: "తెలుగు",
       days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], signin: "Your login link has expired. Ask Kalpa for a new one." },
-    te: { title: "మీ BotBhai సెటప్", sub: "ఐదు నిమిషాలు. ఈ జవాబులతో మీ WhatsApp బాట్ తయారై, టెస్ట్ అవుతుంది. మీరు Go live నొక్కే వరకు ఆఫ్‌లోనే ఉంటుంది.",
+    te: { title: "మీ BotBhai సెటప్", sub: "ఐదు నిమిషాలు. ఈ జవాబులతో మీ బాట్ తయారై, టెస్ట్ అవుతుంది. మీరు Go live నొక్కే వరకు ఆఫ్‌లోనే ఉంటుంది.",
       about: "మీ సలూన్", business: "సలూన్ పేరు", owner_name: "మీ పేరు", address: "పూర్తి చిరునామా", owner_whatsapp: "మీ WhatsApp నంబర్",
       owner_email: "ఈమెయిల్ (లాగిన్ లింక్ ఇక్కడికి వస్తుంది)", open: "తెరిచే సమయం", close: "మూసే సమయం", weekly_off: "వారపు సెలవు (మూసి ఉండే రోజులు నొక్కండి)",
       services: "సేవలు, ధరలు", s_name: "సేవ", s_price: "ధర ₹", s_min: "నిమిషాలు", add: "+ సేవ చేర్చండి", remove: "తీసేయండి",
       review_link: "Google రివ్యూ లింక్ (ఐచ్ఛికం)", consent: "నేను ఒప్పుకుంటున్నాను:", privacy: "ప్రైవసీ నోటీసు", submit: "Kalpaకు పంపండి", sending: "పంపుతున్నాం…",
+      step1: "దశ 1 / 3: మీ వివరాలు", step2: "దశ 2 / 3: సెలవులు, సేవలు", step3: "దశ 3 / 3: రివ్యూ లింక్, అంగీకారం", saved: "ఈ ఫోన్‌లో సేవ్ అయింది. పేజీ మూసి, తర్వాత పూర్తి చేయవచ్చు.",
       demo: "నింపిన డెమో చూడండి", sent: "అందింది", sent2: "ఈ జవాబులతో మీ బాట్ తయారైంది. Kalpa 10 టెస్ట్ చాట్లు చేసి మీకు లాగిన్ లింక్ ఈమెయిల్ చేస్తుంది. మీరు Go live నొక్కే వరకు బాట్ ఆఫ్‌లోనే ఉంటుంది.",
       golive: "Go live", again: "బాట్ ఆన్ చేయాలా? మళ్ళీ నొక్కండి", isLive: "మీ బాట్ ఆన్ అయింది ✅", fix: "కొన్ని జవాబులు సరిచేయాలి (ఎరుపులో చూపాం).",
       human: "కింద 'నేను మనిషిని' చెక్ పూర్తి చేయండి.", net: "ఇంటర్నెట్ లేదా? మీ జవాబులు ఇక్కడే ఉన్నాయి. మళ్ళీ ప్రయత్నించండి.",
@@ -123,7 +125,20 @@
       $("e-form").textContent = d.error || t("net");
     }).catch(function () { $("e-form").textContent = t("net"); }).then(function () { S.busy = false; $("submit").disabled = false; $("submit").textContent = t("submit"); });
   }
-  function done() { $("form").hidden = true; $("sent").hidden = false; $("sent").focus(); }
+  function done() { clearDraft(); $("form").hidden = true; $("sent").hidden = false; $("sent").focus(); }
+
+  // ---- autosave (audit 17 Dec 2026, UX pattern 6): a half-filled form survives a phone sleep or reload. Kept in
+  // sessionStorage on this phone only (gone when the tab closes), cleared once Kalpa has the form. Consent is never kept.
+  var DRAFT = "kalpa.onboard.draft", saveT = null;
+  function saveDraft() {
+    clearTimeout(saveT);
+    saveT = setTimeout(function () {
+      var f = read(); delete f.consent;
+      try { sessionStorage.setItem(DRAFT, JSON.stringify(f)); $("saved").textContent = t("saved"); } catch (e) {}
+    }, 300);
+  }
+  function loadDraft() { try { var d = JSON.parse(sessionStorage.getItem(DRAFT) || "null"); return d && typeof d === "object" ? d : null; } catch (e) { return null; } }
+  function clearDraft() { clearTimeout(saveT); try { sessionStorage.removeItem(DRAFT); } catch (e) {} }
 
   // ---- owner mode
   function renderOwner() {
@@ -173,6 +188,7 @@
   $("lang").addEventListener("click", function () { lang = lang === "en" ? "te" : "en"; try { localStorage.setItem("kalpa.onboard.lang", lang); } catch (e) {} paint(); });
   $("add").addEventListener("click", function () { if ($("svcs").children.length < 60) { addSvc(); $("svcs").lastChild.querySelector("input").focus(); } });
   $("form").addEventListener("submit", function (e) { e.preventDefault(); submit(); });
+  if (!DEMO) { $("form").addEventListener("input", saveDraft); $("form").addEventListener("click", function (e) { if (e.target.closest("button")) saveDraft(); }); }
   $("live").addEventListener("click", goLive);
 
   var hash = new URLSearchParams(location.hash.slice(1)), at = hash.get("access_token");
@@ -187,6 +203,14 @@
     Object.keys(demo).forEach(function (k) { $(k).value = demo[k]; });
     [{ name: "Haircut (men)", price: 250, minutes: 30 }, { name: "Threading", price: 50, minutes: 10 }, { name: "Bridal makeup", price: 15000, minutes: 180 }].forEach(addSvc);
     S.off = [2];
-  } else { addSvc(); addSvc(); addSvc(); }
+  } else {
+    var draft = loadDraft();
+    if (draft) {
+      ["business", "owner_name", "address", "owner_whatsapp", "owner_email", "open", "close", "review_link"].forEach(function (k) { if (typeof draft[k] === "string") $(k).value = draft[k].slice(0, 200); });
+      (Array.isArray(draft.services) ? draft.services.slice(0, 60) : []).forEach(function (x) { addSvc({ name: String(x.name || ""), price: String(x.price || ""), minutes: x.minutes || "" }); });
+      S.off = (Array.isArray(draft.weekly_off) ? draft.weekly_off : []).filter(function (d) { return d >= 0 && d <= 6; });
+    }
+    while ($("svcs").children.length < 3) addSvc();
+  }
   paint();
 })();

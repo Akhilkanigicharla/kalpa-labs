@@ -38,7 +38,7 @@ Status is for the public site (`00-hq/site`). Items that only matter where there
 | 30 | SQL Injection | no SQL on site | BotBhai |
 | 31 | XSS (Cross-Site Scripting) | textContent only; 404 hostile-address test | done |
 | 32 | CSRF | - | n/a no cookies on site |
-| 33 | Dependency Vulnerabilities | site has 0 dependencies | done |
+| 33 | Dependency Vulnerabilities | HQ site: 1 pinned dependency (`@netlify/blobs`); `00-hq/tools/dep_audit.py` audits every package-lock.json in CI, high/critical fails | done |
 | 34 | Principle of Least Privilege | - | all worlds |
 | 35 | Race Conditions | - | BotBhai bookings |
 | 36 | Connection Pooling | - | BotBhai |
@@ -90,7 +90,7 @@ Status is for the public site (`00-hq/site`). Items that only matter where there
 | 82 | Security Headers | + X-Frame-Options, Permissions-Policy, COOP | done |
 | 83 | Clickjacking | frame-ancestors 'none' + DENY | done |
 | 84 | SSRF | chat fn calls fixed hosts only | done |
-| 85 | Open Redirects | no redirect params | done |
+| 85 | Open Redirects | no redirect params; the one off-site rule `/go/*` reaches only `https://clnk.in/` (`test_headers.py`) and is `Disallow`ed in robots.txt | done |
 | 86 | Path Traversal | no file paths from users | done |
 | 87 | Command Injection | no shell from users | done |
 | 88 | Mass Assignment | lead fields whitelisted | done |
@@ -125,3 +125,23 @@ Its 20 items were compared with the list above. 14 were already covered. These 6
 | 111 | Pagination + Limits | every list read pages (dbAll/restAll) or has limit=; machine-checked | done (eng_check 111) |
 | 112 | Failover | AI calls fall back model → model → fixed reply; DB calls time out; machine-checked | done (eng_check 112) |
 | 113 | Graceful Degradation | every browser call catches failure and the page keeps working; machine-checked | done (eng_check 113) |
+
+### Added 17 Dec 2026: two of Akhil's reels ("10 Ways a NORMAL User Breaks Your Vibe Coded App" and "19 security holes to close on your vibe-coded SaaS app")
+Akhil, 17 Dec 2026: "enhance the whole kalpalabs with all the features and add this a standard for going forward". Each reel item was matched to the list above first; only the 10 that were missing became new rows. (Row numbers are this file's; `00-hq/quality/ENGINEERING-CHECKLIST.md` numbers its own 114 practices separately.) Audit of every world: `00-hq/audit/reel-checklists-2026-12-17.md`.
+
+**Already covered (reel item → row):**
+Normal user: double-tapped pay → 20 Idempotency (pay buttons lock on the first tap, the server checks the order) · password reset email → 92 · another time zone → 67 (store UTC, show the user's zone, "today" is the user's today) · 10,000 at once → 36 Connection Pooling + 14 Caching + 64 Load Testing (load test before a launch, not after).
+Security holes: row level security → 97 · auth on every API route → 5, 6 (+ eng_check login row) · never trust the frontend → 39 · rate limiting → 2 · sanitize user input → 7, 31 · parameterized queries → 30 (eng_check SQL-STRING) · HTTPS everywhere → 27, 104 · stop IDOR bugs → 89 · log admin actions → 102 · hide admin pages properly → 96 + hacker test 1 (a hidden link is not a lock; the server checks the role) · update vulnerable packages → 33 · check file upload types → 40 · Claude security review → 107 + 58 (run the `security-review` skill on any change to login, payments or uploads) · security headers → 82 · verify webhook signatures → 41.
+
+| # | Item | Kalpa rule | Status |
+|---|---|---|---|
+| 114 | Email Normalisation | trim + lowercase an email before storing, comparing or looking it up (`Ravi@Gmail.com ` and `ravi@gmail.com` are one person); show it back as typed | eng_check WARN rule; per world in eng-check.md |
+| 115 | Real Names | names with apostrophes, hyphens, dots, accents, Telugu/Hindi script and emoji are accepted (O'Brien, D'Souza, Sai-Kiran, రవి); escape on output and use parameterised writes instead of rejecting characters | eng_check WARN rule (letters-only name regex) |
+| 116 | Phone Photo Uploads | photo inputs use `accept="image/*"` (an iPhone then hands over a JPG copy of its HEIC photo); a HEIC that arrives anyway gets a clear "save it as JPG" message; huge photos get a size message; EXIF rotation respected | eng_check WARN rule (photo input that shuts out HEIC) |
+| 117 | Payment After Lost Signal | if the phone loses signal after paying: the payment is checked on the server (verify retry or a signed webhook), the page offers "Check again" with the payment ID, delivery never depends on the browser staying open, and nobody is charged twice | manual, per payment flow |
+| 118 | Delete Account and Data | every product that keeps a person's data has an in-product delete (local apps: one "clear everything" button) or a one-message delete request that really deletes (DPDP right to erasure; app stores require in-app account deletion when an app creates accounts) | manual, per product |
+| 119 | Relay and Alias Emails | Apple "Hide My Email" (`@privaterelay.appleid.com`), `+tags` and long domains (`.photography`) pass every email check; never demand a "real" address | eng_check WARN rule (relay block or 2-4 letter domain cap) |
+| 120 | CORS Lockdown | `Access-Control-Allow-Origin: *` only on public, login-free endpoints (website chat); routes that read a login send no CORS header (same-site only); never echo `Origin` with credentials | eng_check WARN rule |
+| 121 | Debug Mode Off in Production | no `debug=True`, `DEBUG = True`, `"debug": true` or public source maps in anything deployed; errors reach users as plain words, stack traces stay in logs | eng_check FAIL rule |
+| 122 | Bot Check on Public Forms | every public form that sends a message, books or creates something has a free bot check: Cloudflare Turnstile (BotBhai bookings), or a honeypot field + rate limit for simple contact forms | manual, per form |
+| 123 | Private Storage Buckets | Supabase/R2 buckets are private; files go out by short signed links; no bucket is created `public` | eng_check FAIL rule (STORAGE-PUBLIC in the database row) |

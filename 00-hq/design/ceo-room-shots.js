@@ -5,7 +5,9 @@ const { chromium } = require('playwright');
 const tag = process.argv[2] || 'after', out = path.join(__dirname, 'unslop', 'ceoroom');
 const d3 = fs.readFileSync(process.env.D3 || require.resolve('d3/dist/d3.min.js'), 'utf8');
 const page0 = fs.readFileSync(path.join(__dirname, 'ceo-room-dashboard.html'), 'utf8')
-  .replace('<link rel="stylesheet" href="office.css">', '').replace('<script src="office.js"></script>', '').replace('<script src="rooms.js"></script>', '');
+  .replace('<link rel="stylesheet" href="office.css">', '').replace('<script src="office.js"></script>', '').replace('<script src="rooms.js"></script>', '')
+  .replace('<link rel="stylesheet" href="tap.css">', () => `<style>${fs.readFileSync(path.join(__dirname, 'tap.css'), 'utf8')}</style>`)
+  .replace('<script src="tap.js" defer></script>', () => `<script>${fs.readFileSync(path.join(__dirname, 'tap.js'), 'utf8')}</script>`);
 const roadmap = [
   { id: 'A198', queue: 'Agents', status: 'doing', world: 'HQ', title: 'Unslop every Kalpa UI' },
   { id: 'A203', queue: 'Agents', status: 'to do', world: 'b6', title: 'Ledger Peaks free X-ray intake form' },
@@ -27,6 +29,7 @@ const shell = s => `<!doctype html><html><head><meta charset=utf-8><meta name=vi
   const b = await chromium.launch(); let bad = 0;
   for (const s of ['light', 'dark']) {
     const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, colorScheme: s, hasTouch: true, reducedMotion: 'reduce' });
+    await ctx.route(/fonts\.(googleapis|gstatic)\.com/, r => r.fulfill({ contentType: 'text/css', body: '' })); // Kalpa fonts: offline in tests
     await ctx.route('http://kalpa.test/**', r => r.fulfill({ contentType: 'text/html', body: shell(s) }));
     const p = await ctx.newPage(); p.on('pageerror', e => { bad++; console.error(String(e)); });
     await p.goto('http://kalpa.test/'); await p.waitForTimeout(300);

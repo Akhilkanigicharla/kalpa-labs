@@ -7,6 +7,12 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# Kit shop fonts (audit 17 Dec 2026, SEO 13): same long cache as /fonts/*; file names change when a font changes.
+[[headers]]
+  for = "/kits/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
 [[headers]]
   for = "/*"
   [headers.values]
@@ -19,17 +25,27 @@
     # style-src keeps 'unsafe-inline' because index/404/privacy carry style="" attributes and site.js/app.js set element.style; scripts stay 'self' only.
     Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
 
+# Kalpa Bhasha Kids "Say it" listens to the child (audit 17 Dec 2026, fix 4). Its own netlify.toml (microphone=(self)) is not
+# copied by 00-hq/launch/stage_apps.sh, so the site-wide microphone=() above would block it at /apps/bhasha-kids/. Same policy as
+# /*, with the microphone for that app only. Keep this rule after /*: if Netlify sends both values as one comma-joined header, the
+# later key wins (Permissions-Policy is a structured-field dictionary, RFC 8941 4.2.2), which test_headers.py models.
+[[headers]]
+  for = "/apps/bhasha-kids/*"
+  [headers.values]
+    Permissions-Policy = "camera=(), microphone=(self), geolocation=(), payment=(), usb=(), interest-cohort=()"
+
 [[headers]]
   for = "/app.js"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
 # Kalpa study tracker under /kits/app/ (Akhil: "go tracker", 6 Dec 2026). Not indexed; only the tracker's own scripts may run there.
+# script-src 'self' (audit 17 Dec 2026, eng 56): the old full https://kalpalabs.dpdns.org/kits/app/ source blocked the tracker on deploy previews.
 [[headers]]
   for = "/kits/app/*"
   [headers.values]
     X-Robots-Tag = "noindex"
-    Content-Security-Policy = "default-src 'self'; script-src https://kalpalabs.dpdns.org/kits/app/; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests"
 
 [[headers]]
   for = "/kits/app/:exam/sw.js"
@@ -46,6 +62,16 @@
   node_bundler = "esbuild" # A351: inlines core/minor.js from 01-botbhai into chat.mjs
 
 # Row 107 pen test (20 Nov 2026): source and test files in this folder must not be served.
+# Kalpa short links for Telugu Deals posts (Akhil, 17 Dec 2026: the long links "look fishy"; he picked a short link on
+# Kalpa's own site). /go/<code> sends the reader on to Cuelinks' own short link https://clnk.in/<code>, which carries
+# the affiliate tracking, so no list of links lives here and no deploy is needed per deal. Only clnk.in can be reached.
+# The deals bot uses a /go/ link only after checking it redirects to the right clnk.in code (05-deals/site/src/bot/picker.py).
+# One path segment only (17 Dec 2026 audit, eng row 85): /go/a/b/c is not forwarded, so the rule can't carry any other path.
+[[redirects]]
+  from = "/go/:code"
+  to = "https://clnk.in/:code"
+  status = 302
+  force = true
 [[redirects]]
   from = "/tests/*"
   to = "/404.html"

@@ -1,0 +1,48 @@
+{
+ "items": [
+  {
+   "id": "20261219-tg-study",
+   "slot": "tg-study",
+   "world": "b3",
+   "kind": "audience",
+   "product": null,
+   "gate": "Free exam study tracker: production-grade check is 'unchecked', not pass",
+   "topic": "Current affairs",
+   "channels": [
+    "telegram"
+   ],
+   "due": "2026-12-19T03:00:00+00:00",
+   "text": "TGPSC Group 3 · Current affairs: 3 memory tricks from the syllabus\n\n1. Current affairs\n   వారానికి ఒక పేజీ పెట్టుకోండి: 5 తెలంగాణ వార్తలు, ప్రతిదీ ఎవరు, ఏమిటి, ఎక్కడ అని. ఆదివారం పేజీ మూసి ఐదూ పైకి చెప్పండి. ఒక పథకాన్ని అది ఉపయోగపడే మీకు తెలిసిన ఒక వ్యక్తితో ముడిపెడితే గుర్తుంటుంది.\n   Keep one page a week: 5 Telangana headlines, each as who, what, where. On Sunday cover the page and say all 5 aloud. A scheme sticks when you tie it to one person you know who would use it.\n\n2. Current affairs\n   రోజుకు ఒక లైన్ రాయండి: తేదీ, సంఘటన, ఒక సంఖ్య. నెల చివర మీ 30 లైన్లు 10 నిమిషాల్లో చదవండి. పాత పేపర్లు రివిజన్ చేయడం కష్టం; మీ సొంత 30 లైన్లు సులభం.\n   Write one line a day: date, event, one number. At the end of the month read your 30 lines in 10 minutes. Old newspapers are hard to revise; your own 30 lines are easy.\n\n3. Current affairs\n   ప్రతి సంఘటనను ప్రపంచ పటంపై పెట్టండి: దేశాన్ని చూపించి సంఘటన చెప్పండి. ఒక సదస్సుకు మూడే గుర్తుంచుకోండి: ఆతిథ్య నగరం, సంవత్సరం, ఒక నిర్ణయం.\n   Hang every event on a world map: point to the country and say the event. For a summit remember three things only: host city, year, one decision.\n\nSave this post for revision. #TGPSC #Group3",
+   "image": null,
+   "problems": [],
+   "status": "waiting",
+   "tries": 2,
+   "results": {},
+   "card": 123,
+   "made_at": "2026-12-17T15:01:36.002324+00:00",
+   "asked_at": "2026-12-17T15:01:38.795554+00:00"
+  },
+  {
+   "id": "20261219-tg-evening",
+   "slot": "tg-evening",
+   "world": "b3",
+   "kind": "audience",
+   "product": null,
+   "gate": "Free exam study tracker: production-grade check is 'unchecked', not pass",
+   "topic": "Design of control unit",
+   "channels": [
+    "telegram"
+   ],
+   "due": "2026-12-19T14:00:00+00:00",
+   "text": "GATE CS · Design of control unit: 3 memory tricks from the syllabus\n\n1. Design of control unit\n   Hardwired control makes the control signals with gates, flip-flops, a decoder and a step counter. Each signal is a Boolean function of the opcode, the step count and the flags. It is fast and hard to change, and is the usual choice in RISC processors. Compare it with microprogrammed control (the next topic): speed against ease of change.\n\n2. Design of control unit\n   Control signals come from a control memory: one control word (microinstruction) per step, and one word can start several micro-operations. Horizontal: one bit per signal, wide words, no decoding. Vertical: signals encoded in fields, narrow words, decoders needed, slower. A field of m signals with at most one on needs ⌈log₂(m + 1)⌉ bits. Easy to change, slower than hardwired.\n\n3. Memory interfacing and hierarchy\n   Faster means smaller and dearer: registers, cache, main memory, disk. If the cache is checked first (hierarchical access): average time = hit rate × cache time + (1 − hit rate) × (cache time + memory time). If both are tried together (simultaneous access): hit rate × cache time + (1 − hit rate) × memory time. Read which one the question means.\n\nSave this post for revision. #GATE #GATECSE",
+   "image": null,
+   "problems": [],
+   "status": "waiting",
+   "tries": 1,
+   "results": {},
+   "card": 124,
+   "made_at": "2026-12-17T15:01:36.004160+00:00",
+   "asked_at": "2026-12-17T15:01:39.350738+00:00"
+  }
+ ]
+}

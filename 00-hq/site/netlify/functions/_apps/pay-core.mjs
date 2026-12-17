@@ -7,10 +7,15 @@
 //   3. checkout.js modal         buyer pays; Razorpay returns razorpay_payment_id, razorpay_order_id, razorpay_signature
 //   4. POST /apps/api/verify     HMAC-SHA256(order_id|payment_id, key_secret) == signature, then order + payment are fetched:
 //                                only a captured payment of the right amount and currency for that order counts.
-//   5. The page saves a signed unlock in this browser (localStorage "kalpa-unlock:<unlocks>") and sends the buyer back to the app.
-// The apps run on the buyer's phone with no server, so the unlock lives in the browser: clearing site data removes it; the
-// buyer writes to support with the payment ID and gets it back. Keys: RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET (Akhil sets them
-// in Netlify, Functions scope). The secret never leaves the server. No database: Razorpay keeps the order (notes) and payment.
+//   5. The page saves the server-signed unlock in this browser (localStorage "kalpa-unlock:<unlocks>") and sends the buyer back.
+//   6. POST /apps/api/unlock     the app asks the server whether a stored unlock is real (audit 17 Dec 2026, fix 1): the
+//                                signature is HMAC-SHA256 over item|payment id|end date with APP_UNLOCK_SECRET, which never
+//                                leaves the server, so an unlock typed into the browser by hand is refused.
+//   7. POST /apps/api/restore    {payment_id, unlocks}: a buyer whose tab closed, who cleared data or changed phone gets the
+//                                same signed unlock back; Razorpay is asked again (captured, amount, currency, item of its order).
+// Keys: RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET and APP_UNLOCK_SECRET (32+ random characters), all set by Akhil in Netlify
+// (Functions scope). Until APP_UNLOCK_SECRET is set, the checkout takes no money ("Payments open soon"), because an unlock it
+// gave could not be told from a typed one. No database: Razorpay keeps the order (notes) and payment.
 import { createHmac, timingSafeEqual, randomBytes } from "node:crypto";
 import CATALOG from "./catalog.json" with { type: "json" };
 
@@ -47,10 +52,27 @@ export function signature(orderId, paymentId, secret) {
   return createHmac("sha256", secret).update(`${orderId}|${paymentId}`).digest("hex");
 }
 
-// The unlock is signed with a key derived from the Razorpay secret, so a later server check can tell a real one from a typed one.
-export function unlockSig(u, secret) {
-  const k = createHmac("sha256", secret).update("kalpa-app-unlock-v1").digest();
-  return createHmac("sha256", k).update(`${u.item}|${u.pid}|${u.exp}`).digest("hex").slice(0, 32);
+// The unlock's own signing key (not derived from the Razorpay secret, so rotating Razorpay keys keeps every unlock valid).
+export function unlockKey(env) {
+  const k = (env.APP_UNLOCK_SECRET || "").trim();
+  return k.length >= 32 ? k : null;
+}
+
+// Money is taken only when Razorpay keys and the unlock key are both set.
+export const ready = (env) => !!(keys(env) && unlockKey(env));
+
+export function unlockSig(u, key) {
+  return createHmac("sha256", key).update(`kalpa-app-unlock-v2|${u.item}|${u.pid}|${u.exp}`).digest("hex");
+}
+
+// Catalog item that gives this unlock (several offers can unlock the same thing, e.g. photo-in and photo-intl).
+function byUnlock(unlocks) {
+  return Object.values(CATALOG.items).find((x) => x.unlocks === unlocks) || null;
+}
+
+// One JSON line per checkout event, for the Netlify function log: no email, phone or card, only what links a payment to an unlock.
+export function log(evt, f = {}) {
+  console.log(JSON.stringify({ evt, item: f.item || null, pid: f.pid || null, status: f.status ?? null }));
 }
 
 function same(a, b) {
@@ -90,23 +112,43 @@ export async function createOrder(req, { env = process.env, fetchImpl = fetch, i
   if (!p) return json(400, { error: "Unknown item." });
   if (!p.on_sale) return json(409, { error: p.off || "This is not on sale yet." });
   const k = keys(env);
-  if (!k) return json(503, { error: "Payments are not switched on yet. Please try again later." });
+  if (!k || !unlockKey(env)) return json(503, { error: "Payments are not switched on yet. Please try again later." });
   if (b.age !== "yes") return json(400, { error: "Please tick the 18+ box first." });
   const receipt = `app-${id}-${Date.now().toString(36)}`.slice(0, 40);
   const r = await rzp("/orders", k, { method: "POST", fetchImpl, body: {
     amount: p.amount, currency: p.currency, receipt, notes: { item: id, item_name: p.name, age_consent: "yes" } } });
   if (!r.ok || !ID.test(r.j.id || "") || r.j.amount !== p.amount) {
     console.error("razorpay order failed", r.status, r.j && r.j.error && r.j.error.code);
+    log("order_failed", { item: id, status: r.status });
     return json(502, { error: "We could not start the payment. Nothing was charged. Please try again in a minute." });
   }
+  log("order", { item: id, status: 200 });
   return json(200, { order_id: r.j.id, amount: p.amount, currency: p.currency, key: k.id, name: "Kalpa Labs", description: p.name });
+}
+
+const day = (ms) => new Date(ms).toISOString().slice(0, 10);
+
+// The signed unlock for a captured payment. The days count from when the buyer paid (Razorpay's created_at, unix seconds),
+// not from this check, so sending the same payment reply (or restoring) later can't stretch a 30-day unlock for ever.
+function issue(item, pid, payment, now, key) {
+  const paidAt = Number.isFinite(payment.created_at) && payment.created_at > 0 ? payment.created_at * 1000 : now;
+  const unlock = { item: item.unlocks, pid, exp: item.days ? paidAt + item.days * DAY : 0 };
+  if (unlock.exp && unlock.exp <= now) return { expired: true, exp: unlock.exp };
+  unlock.sig = unlockSig(unlock, key);
+  return { unlock };
+}
+
+function paidBody(item, pid, unlock, how) {
+  const until = unlock.exp ? day(unlock.exp) : "";
+  return { paid: true, payment_id: pid, unlock, back: item.app, app_name: item.app_name, item_name: item.name, until,
+    message: `${how} for ${item.name}. Payment ID: ${pid}. Keep it in case you change phones.` };
 }
 
 export async function verifyPayment(req, { env = process.env, fetchImpl = fetch, ip, now = Date.now() } = {}) {
   if (req.method !== "POST") return json(405, { error: "Use POST." });
   if (limited(ip, Date.now(), "verify")) return json(429, { error: "Too many tries. Please wait a minute; your payment is safe with Razorpay." });
-  const k = keys(env);
-  if (!k) return json(503, { error: "Payments are not switched on yet." });
+  const k = keys(env), uk = unlockKey(env);
+  if (!k || !uk) return json(503, { error: "Payments are not switched on yet." });
   const b = await readJson(req);
   const oid = b && String(b.razorpay_order_id || ""), pid = b && String(b.razorpay_payment_id || ""), sig = b && String(b.razorpay_signature || "");
   if (!b || !ID.test(oid) || !ID.test(pid) || !/^[a-f0-9]{64}$/.test(sig)) return json(400, { error: "That payment reply was not complete." });
@@ -115,16 +157,74 @@ export async function verifyPayment(req, { env = process.env, fetchImpl = fetch,
   const id = o.ok ? String((o.j.notes && o.j.notes.item) || "") : "", item = id && product(id);
   if (!item || !p.ok || p.j.order_id !== oid || p.j.amount !== item.amount || o.j.amount !== item.amount || p.j.currency !== item.currency) {
     console.error("razorpay verify mismatch", o.status, p.status);
+    log("verify_mismatch", { item: id, pid, status: 502 });
     return json(502, { error: `Your payment reached Razorpay but we could not check it just now. Write to ${SUPPORT} with your payment ID: ${pid}.` });
   }
   if (p.j.status !== "captured") {
+    log("verify_pending", { item: id, pid, status: p.j.status });
     return json(202, { paid: false, status: p.j.status, payment_id: pid,
       message: `Razorpay has your payment and is confirming it. Keep this page open and tap "Check again" in a minute, or write to ${SUPPORT} with your payment ID: ${pid}.` });
   }
-  const unlock = { item: item.unlocks, pid, exp: item.days ? now + item.days * DAY : 0 };
-  unlock.sig = unlockSig(unlock, k.secret);
-  return json(200, { paid: true, payment_id: pid, unlock, back: item.app, app_name: item.app_name,
-    message: `Payment received for ${item.name}. Payment ID: ${pid}. Keep it in case you change phones.` });
+  const r = issue(item, pid, p.j, now, uk);
+  if (r.expired) {
+    log("verify_expired", { item: id, pid, status: 410 });
+    return json(410, { paid: false, payment_id: pid,
+      error: `This payment's ${item.days} days ended on ${day(r.exp)}. Questions? Write to ${SUPPORT} with your payment ID: ${pid}.` });
+  }
+  log("unlock_issued", { item: id, pid, status: 200 });
+  return json(200, paidBody(item, pid, r.unlock, "Payment complete"));
+}
+
+// POST /apps/api/unlock {unlock}: is this stored unlock one the server signed, and still running? Never needs Razorpay.
+export async function checkUnlock(req, { env = process.env, ip, now = Date.now() } = {}) {
+  if (req.method !== "POST") return json(405, { error: "Use POST." });
+  if (limited(ip, Date.now(), "unlock", PAGE_LIMIT)) return json(429, { error: "Too many checks. Please wait a minute." });
+  const key = unlockKey(env);
+  if (!key) return json(503, { ok: false, error: "Unlocks are not switched on yet." });
+  const b = await readJson(req), u = b && b.unlock;
+  const shape = u && typeof u === "object" && typeof u.item === "string" && /^[a-z-]{2,30}$/.test(u.item)
+    && /^pay_[A-Za-z0-9]{6,40}$/.test(String(u.pid)) && Number.isSafeInteger(u.exp) && u.exp >= 0 && /^[a-f0-9]{64}$/.test(String(u.sig));
+  if (!shape) return json(400, { ok: false, error: "That unlock is not complete." });
+  const item = byUnlock(u.item);
+  // A real unlock for a timed offer always has an end date; exp 0 ("no end") is only for lifetime offers.
+  if (!item || (item.days > 0) !== (u.exp > 0) || !same(unlockSig(u, key), u.sig)) {
+    log("unlock_refused", { item: u.item, pid: u.pid, status: 200 });
+    return json(200, { ok: false });
+  }
+  if (u.exp && u.exp <= now) return json(200, { ok: false, expired: true, exp: u.exp });
+  return json(200, { ok: true, item: u.item, exp: u.exp });
+}
+
+// POST /apps/api/restore {payment_id, unlocks}: the same signed unlock again, after Razorpay confirms the payment once more.
+export async function restoreUnlock(req, { env = process.env, fetchImpl = fetch, ip, now = Date.now() } = {}) {
+  if (req.method !== "POST") return json(405, { error: "Use POST." });
+  if (limited(ip, Date.now(), "restore", 10)) return json(429, { error: "Too many tries. Please wait a minute and try again." });
+  const k = keys(env), uk = unlockKey(env);
+  if (!k || !uk) return json(503, { error: "Restoring is not switched on yet. Please write to " + SUPPORT + " with your payment ID." });
+  const b = await readJson(req);
+  const pid = b && String(b.payment_id || "").trim(), want = b && String(b.unlocks || "");
+  if (!/^pay_[A-Za-z0-9]{6,40}$/.test(pid || "")) return json(400, { error: "A payment ID starts with pay_ and is in the email Razorpay sent you." });
+  if (!byUnlock(want)) return json(400, { error: "Unknown app." });
+  const p = await rzp(`/payments/${pid}`, k, { fetchImpl });
+  if (p.status === 400 || p.status === 404) return json(404, { error: `We could not find that payment ID. Check it in the Razorpay email, or write to ${SUPPORT}.` });
+  const oid = p.ok ? String(p.j.order_id || "") : "";
+  const o = ID.test(oid) ? await rzp(`/orders/${oid}`, k, { fetchImpl }) : { ok: false, status: p.status, j: {} };
+  const id = o.ok ? String((o.j.notes && o.j.notes.item) || "") : "", item = id && product(id);
+  if (!p.ok || !o.ok) {
+    log("restore_failed", { pid, status: p.status || o.status });
+    return json(502, { error: `We could not reach Razorpay just now. Please try again in a minute, or write to ${SUPPORT} with your payment ID.` });
+  }
+  if (!item || item.unlocks !== want || p.j.amount !== item.amount || o.j.amount !== item.amount || p.j.currency !== item.currency) {
+    log("restore_mismatch", { item: id, pid, status: 409 });
+    return json(409, { error: `That payment was not for this app. Questions? Write to ${SUPPORT} with your payment ID.` });
+  }
+  if (p.j.status !== "captured") {
+    return json(202, { paid: false, payment_id: pid, message: `Razorpay is still confirming this payment. Try again in a few minutes, or write to ${SUPPORT}.` });
+  }
+  const r = issue(item, pid, p.j, now, uk);
+  if (r.expired) return json(410, { paid: false, payment_id: pid, error: `This payment's ${item.days} days ended on ${day(r.exp)}.` });
+  log("unlock_restored", { item: id, pid, status: 200 });
+  return json(200, paidBody(item, pid, r.unlock, "Restored"));
 }
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -135,60 +235,91 @@ export function payPage(id, { env = process.env, nonce = randomBytes(16).toStrin
   const p = product(id);
   if (!p) return new Response(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Not found · Kalpa Labs</title></head><body><h1>Not found</h1><p><a href="/">Kalpa Labs home</a></p></body></html>`,
     { status: 404, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
-  const on = p.on_sale && !!keys(env), cost = price(p);
+  const live = ready(env), on = p.on_sale && live, cost = price(p);
   const why = !p.on_sale ? `<p id="off"><b>${esc(p.off)}</b></p>` : `<p id="off"><b>Payments open soon.</b> Please check back shortly.</p>`;
+  // Kalpa design system: tokens (staged at /apps/tokens.css by stage_apps.sh), the site's own fonts and tap feedback.
   const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><meta name="color-scheme" content="light dark"><title>Pay for ${esc(p.name)} · Kalpa Labs</title>
+<link rel="stylesheet" href="/apps/tokens.css"><link rel="stylesheet" href="/tap.css">
 <style>
-:root{--bg:#fbf8f1;--fg:#2b2118;--mute:#6b5d4f;--panel:#fff;--rule:#d9cdb8;--accent:#2f6b3a;--accent-fg:#fff;--bad:#a3341f;--ok:#2f6b3a}
-@media (prefers-color-scheme:dark){:root{--bg:#171310;--fg:#f1e9dc;--mute:#c2b4a2;--panel:#221c17;--rule:#4a3f34;--accent:#8fd19a;--accent-fg:#10210f;--bad:#ff9a85;--ok:#8fd19a}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,"Noto Sans","Noto Sans Telugu",sans-serif}
-main{max-width:560px;margin:0 auto;padding:20px 16px 40px}h1{font-size:24px;line-height:1.2;margin:8px 0}a{color:var(--accent)}
-.card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px;margin:16px 0}
-.price{font:700 28px/1.1 ui-monospace,monospace}.mute{color:var(--mute);font-size:14px}
-label{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:center;min-height:44px;font-size:15px}
+@font-face{font-family:"Rozha One";src:url(/fonts/rozha-one-latin-400-normal.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Anek Latin";src:url(/fonts/anek-latin-latin-600-normal.woff) format("woff");font-weight:400 600;font-display:swap}
+@font-face{font-family:"Anek Latin";src:url(/fonts/anek-latin-latin-700-normal.woff) format("woff");font-weight:700;font-display:swap}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.55 var(--f-body)}
+main{max-width:560px;margin:0 auto;padding:20px 16px 40px}h1,h2{font-family:var(--f-display);font-weight:400;line-height:1.2;margin:8px 0}h1{font-size:28px}h2{font-size:22px}
+a{color:var(--accent)}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-l);box-shadow:var(--shadow);padding:16px;margin:16px 0}
+.price{font:700 28px/1.1 var(--f-mono)}.mute{color:var(--muted);font-size:15px}
+label.tick{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:center;min-height:44px;font-size:15px}
 input[type=checkbox]{width:24px;height:24px;margin:0;accent-color:var(--accent)}
-button,.back{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border:0;border-radius:8px;font:700 16px/1.2 inherit;margin-top:12px;text-decoration:none;cursor:pointer}
-button{background:var(--accent);color:var(--accent-fg)}button[disabled]{opacity:.5;cursor:not-allowed}
-.back{background:transparent;color:var(--accent);border:1px solid var(--accent)}
-#msg{min-height:24px;margin-top:12px}#msg.bad{color:var(--bad)}#msg.ok{color:var(--ok);font-weight:700}
+input[type=text]{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--rule);border-radius:var(--r-m);background:var(--bg);color:var(--fg);font:400 16px/1.2 var(--f-mono)}
+button,.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border:1px solid var(--accent);border-radius:var(--r-m);font:700 16px/1.2 var(--f-body);margin-top:12px;text-decoration:none;cursor:pointer}
+button.primary,.btn.primary{background:var(--accent);color:var(--accent-fg)}button.ghost,.btn{background:transparent;color:var(--accent)}button[disabled]{opacity:.5;cursor:not-allowed}
+#msg,#rmsg{min-height:24px;margin-top:12px}.bad{color:var(--bad)}.ok{color:var(--ok);font-weight:700}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;color:var(--accent)}
+.done{border-color:var(--ok)}.done .mark{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ok);color:var(--accent-fg);font:700 24px/1 var(--f-body)}
+.done ul{padding-left:20px;margin:8px 0}.done li{margin:4px 0}
 .skel{display:inline-block;height:14px;width:40%;border-radius:6px;background:linear-gradient(90deg,var(--rule),transparent,var(--rule));background-size:200% 100%;animation:s 1.2s infinite}
 @keyframes s{to{background-position:-200% 0}}@media (prefers-reduced-motion:reduce){.skel{animation:none}}
 </style></head><body><main>
 <p class="mute"><a href="${esc(p.app)}">← Back to ${esc(p.app_name)}</a></p>
 <h1>${esc(p.name)}</h1>
-<div class="card"><p class="price">${cost}</p><p>${esc(p.what)}</p><p class="mute">One payment, no subscription. Payments are handled by Razorpay; we never see your card or UPI PIN.</p>
-${on ? `<label><input type="checkbox" id="age"> I am 18 or older${p.unlocks === "kids-pack" ? ", and I am the parent or guardian" : ""}.</label>
-<button id="pay" type="button" disabled>Pay ${cost} with Razorpay</button>` : why}
+<div class="card" id="buy"><p class="price">${cost}</p><p>${esc(p.what)}</p><p class="mute">One payment, no subscription. Payments are handled by Razorpay; we never see your card or UPI PIN.</p>
+${on ? `<label class="tick"><input type="checkbox" id="age"> I am 18 or older${p.unlocks === "kids-pack" ? ", and I am the parent or guardian" : ""}.</label>
+<button id="pay" class="primary" type="button" disabled>Pay ${cost} with Razorpay</button>` : why}
 <p id="msg" role="status" aria-live="polite"></p></div>
-<p class="mute">Something wrong, or changed phones? Write to ${SUPPORT} with your payment ID.</p>
-<a class="back" id="back" href="${esc(p.app)}">Back to ${esc(p.app_name)}</a>
+<section class="card done" id="done" hidden aria-labelledby="doneH">
+<p><span class="mark" aria-hidden="true">✓</span></p><h2 id="doneH" tabindex="-1">Payment complete</h2>
+<p id="doneWhat"></p>
+<ul><li>Receipt: Razorpay emails it to you, with your payment ID.</li>
+<li>Your payment ID: <b id="donePid"></b>. Keep it: it brings the unlock back on another phone or browser.</li>
+<li>Added ${esc(p.app_name)} to your iPhone Home Screen? Open it there and use "Paid already? Restore" with this payment ID.</li></ul>
+<a class="btn primary" id="next" href="${esc(p.app)}">${esc(p.next || `Open ${p.app_name}`)}</a></section>
+${live ? `<details class="card" id="rs"><summary>Paid already? Restore with your payment ID</summary>
+<p class="mute">For a new phone, another browser, cleared data, or a page that closed after paying.</p>
+<label for="rpid">Payment ID (starts with pay_, in the Razorpay email)</label>
+<input type="text" id="rpid" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text" maxlength="44" placeholder="pay_">
+<button id="rbtn" class="ghost" type="button">Restore</button><p id="rmsg" role="status" aria-live="polite"></p></details>` : ""}
+<p class="mute">Something wrong? Write to ${SUPPORT} with your payment ID.</p>
+<a class="btn" id="back" href="${esc(p.app)}">Back to ${esc(p.app_name)}</a>
 </main>
-${on ? `<script nonce="${nonce}" src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
-<script nonce="${nonce}">
-(function(){var item=${JSON.stringify(id)},age=document.getElementById("age"),pay=document.getElementById("pay"),msg=document.getElementById("msg"),busy=false,pending=null;
-function say(t,cls){msg.className=cls||"";msg.textContent=t}
-function wait(){msg.className="";var k=document.createElement("span");k.className="skel";k.setAttribute("aria-hidden","true");var w=document.createElement("span");w.className="mute";w.textContent=" Working…";msg.replaceChildren(k,w)}
-age.addEventListener("change",function(){pay.disabled=(!age.checked&&!pending)||busy});
+<script nonce="${nonce}" src="/tap.js" defer></script>
+${on ? `<script nonce="${nonce}" src="https://checkout.razorpay.com/v1/checkout.js" defer></script>` : ""}
+${live ? `<script nonce="${nonce}">
+(function(){var item=${JSON.stringify(id)},unl=${JSON.stringify(p.unlocks)},age=document.getElementById("age"),pay=document.getElementById("pay"),msg=document.getElementById("msg"),busy=false,pending=null;
+function say(el,t,cls){el.className=cls||"";el.textContent=t}
+function wait(el){el.className="";var k=document.createElement("span");k.className="skel";k.setAttribute("aria-hidden","true");var w=document.createElement("span");w.className="mute";w.textContent=" Working…";el.replaceChildren(k,w)}
 function post(u,b){return fetch(u,{method:"POST",signal:AbortSignal.timeout?AbortSignal.timeout(20000):undefined,headers:{"content-type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json().catch(function(){return {error:"Unexpected reply. Please try again."}}).then(function(j){j._s=r.status;return j})})}
+function fmt(ms){try{return new Date(ms).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}catch(e){return new Date(ms).toISOString().slice(0,10)}}
+function success(v){try{localStorage.setItem("kalpa-unlock:"+v.unlock.item,JSON.stringify(v.unlock))}catch(e){}
+ document.getElementById("buy").hidden=true;var rs=document.getElementById("rs");if(rs)rs.hidden=true;document.getElementById("back").hidden=true;
+ document.getElementById("doneWhat").textContent=v.unlock.exp?"Unlocked in this browser until "+fmt(v.unlock.exp)+".":"Unlocked in this browser.";
+ document.getElementById("donePid").textContent=v.payment_id;var d=document.getElementById("done");d.hidden=false;document.getElementById("doneH").focus()}
+${on ? `age.addEventListener("change",function(){pay.disabled=(!age.checked&&!pending)||busy});
 function done(){busy=false;pay.disabled=!age.checked}
-function check(r){pending=null;wait();post("/apps/api/verify",r).then(function(v){busy=false;
- if(v.paid&&v.unlock){try{localStorage.setItem("kalpa-unlock:"+v.unlock.item,JSON.stringify(v.unlock))}catch(e){}
-  pay.remove();age.closest("label").remove();say(v.message,"ok");var b=document.getElementById("back");b.textContent="Back to "+v.app_name+" (unlocked)";b.className="back";b.style.background="var(--accent)";b.style.color="var(--accent-fg)";b.focus()}
- else if(v.message){pending=r;say(v.message,"");pay.textContent="Check again";pay.disabled=false}
- else{say(v.error||"We could not confirm the payment. Write to ${SUPPORT} with your payment ID: "+r.razorpay_payment_id,"bad")}})
- .catch(function(){busy=false;say("Network problem while confirming. Your payment ID is "+r.razorpay_payment_id+". Tap Check again, or write to ${SUPPORT}.","bad");pending=r;pay.textContent="Check again";pay.disabled=false})}
-pay.addEventListener("click",function(){if(busy)return;if(pending){busy=true;pay.disabled=true;check(pending);return}if(!age.checked)return;if(!navigator.onLine){say("You seem to be offline. Connect to the internet and try again.","bad");return}
-if(typeof Razorpay!=="function"){say("The payment window did not load. Check your internet and reload this page.","bad");return}
-busy=true;pay.disabled=true;wait();
-post("/apps/api/order",{item:item,age:"yes"}).then(function(o){if(o.error||!o.order_id){say(o.error||"Could not start the payment. Nothing was charged.","bad");done();return}
+function check(r){pending=null;wait(msg);post("/apps/api/verify",r).then(function(v){busy=false;
+ if(v.paid&&v.unlock){success(v)}
+ else if(v.message){pending=r;say(msg,v.message,"");pay.textContent="Check again";pay.disabled=false}
+ else{say(msg,v.error||"We could not confirm the payment. Write to ${SUPPORT} with your payment ID: "+r.razorpay_payment_id,"bad")}})
+ .catch(function(){busy=false;say(msg,"Network problem while confirming. Your payment ID is "+r.razorpay_payment_id+". Tap Check again, or write to ${SUPPORT}.","bad");pending=r;pay.textContent="Check again";pay.disabled=false})}
+pay.addEventListener("click",function(){if(busy)return;if(pending){busy=true;pay.disabled=true;check(pending);return}if(!age.checked)return;if(!navigator.onLine){say(msg,"You seem to be offline. Connect to the internet and try again.","bad");return}
+if(typeof Razorpay!=="function"){say(msg,"The payment window did not load. Check your internet and reload this page.","bad");return}
+busy=true;pay.disabled=true;wait(msg);
+post("/apps/api/order",{item:item,age:"yes"}).then(function(o){if(o.error||!o.order_id){say(msg,o.error||"Could not start the payment. Nothing was charged.","bad");done();return}
 var rz=new Razorpay({key:o.key,amount:o.amount,currency:o.currency,name:o.name,description:o.description,order_id:o.order_id,notes:{item:item},theme:{color:"#2f6b3a"},
-modal:{ondismiss:function(){if(busy){say("Payment cancelled. Nothing was charged. You can try again.","");done()}}},handler:check});
-rz.on("payment.failed",function(e){var d=e&&e.error&&e.error.description;say("Payment failed"+(d?": "+d:"")+". Nothing was charged for this try. You can try again with another method.","bad");done()});
-rz.open()}).catch(function(){say("Network problem. Nothing was charged. Please try again.","bad");done()})})})();
+modal:{ondismiss:function(){if(busy){say(msg,"Payment cancelled. Nothing was charged. You can try again.","");done()}}},handler:check});
+rz.on("payment.failed",function(e){var d=e&&e.error&&e.error.description;say(msg,"Payment failed"+(d?": "+d:"")+". Nothing was charged for this try. You can try again with another method.","bad");done()});
+rz.open()}).catch(function(){say(msg,"Network problem. Nothing was charged. Please try again.","bad");done()})});` : ""}
+var rb=document.getElementById("rbtn"),ri=document.getElementById("rpid"),rm=document.getElementById("rmsg"),rbusy=false;
+rb.addEventListener("click",function(){if(rbusy)return;var v=ri.value.trim();
+ if(!/^pay_[A-Za-z0-9]{6,40}$/.test(v)){say(rm,"A payment ID starts with pay_ (for example pay_N1a2B3c4D5e6F7). Copy it from the Razorpay email.","bad");ri.focus();return}
+ rbusy=true;rb.disabled=true;wait(rm);
+ post("/apps/api/restore",{payment_id:v,unlocks:unl}).then(function(j){rbusy=false;rb.disabled=false;if(j.paid&&j.unlock){success(j)}else{say(rm,j.error||j.message||"We could not restore it. Please try again.","bad")}})
+ .catch(function(){rbusy=false;rb.disabled=false;say(rm,"Network problem. Please check your internet and try again.","bad")})});
+})();
 </script>` : ""}
 </body></html>`;
-  const csp = ["default-src 'none'", `script-src 'nonce-${nonce}' https://checkout.razorpay.com`, "style-src 'unsafe-inline' https://checkout.razorpay.com",
+  const csp = ["default-src 'none'", `script-src 'nonce-${nonce}' https://checkout.razorpay.com`, "style-src 'self' 'unsafe-inline' https://checkout.razorpay.com",
     "img-src 'self' data: https://*.razorpay.com", "font-src 'self' https://*.razorpay.com", "connect-src 'self' https://*.razorpay.com",
     "frame-src https://api.razorpay.com https://checkout.razorpay.com", "base-uri 'none'", "form-action 'none'", "object-src 'none'", "frame-ancestors 'none'"].join("; ");
   return new Response(html, { status: 200, headers: {

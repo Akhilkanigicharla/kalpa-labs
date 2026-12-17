@@ -1,0 +1,34 @@
+# Legal register (legal team, A491)
+
+P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
+
+### L-R-b2-store-copy-20261212 · Legal check of R-b2-store-copy-20261212 (b2): Store listing draft for one b2 app (rotate: 
+_2026-12-17T20:43:51Z · `00-hq/knowledge/L-R-b2-store-copy-20261212.md`_
+- 1. P0 · L26 · MISSING: data retention period and delete route in app description · Rule: Privacy notice must state data purpose, retention and deletion route · Fix: Add a sentence noting that since all processing stays local, users can delete data by clearing app storage.
+- Lawyer read: NEEDS LAWYER for final verification of L1/L2/L26 implementation.
+
+### R-legal-pages-terms-20261217 · Terms, refund and delivery pages vs company facts (Thursday)
+_2026-12-17T18:42:15Z · `00-hq/knowledge/R-legal-pages-terms-20261217.md`_
+- 1. P0 · L24 · MISSING: Terms, Refund and Delivery pages · Rule: 6 pages live and consistent for Razorpay · Fix: Build and link drafts for Terms, Refund and Shipping matching COMPANY FACTS before switching on payments.
+
+### L-R-b1-post-20261213 · Legal check of R-b1-post-20261213 (b1): One social post draft for BotBhai (gyms, salons or
+_2026-12-17T16:50:45Z · `00-hq/knowledge/L-R-b1-post-20261213.md`_
+- 1. P0 · L1 · MISSING: legal name, address, email, phone in foot · Rule: Display legal name, address, email, and phone in the footer · Fix: Add Kalpa Labs' legal name, registered address, contact email, and phone.
+- 2. P0 · L2 · MISSING: grievance officer name and contact · Rule: Display grievance officer name, email, and phone · Fix: Include grievance officer details in the footer or contact section.
+- 3. P0 · L29 · "BotBhai handles bookings on WhatsApp, Website, and Telegram." · Rule: Ensure messaging complies with opt-in and consent rules; note that the WhatsApp Business API is unverified/parked as per COMPANY FACTS. · Fix: Clarify that WhatsApp messaging is subject to opt-in rules and the numbe
+
+### L-R-b5-post-20261213 · Legal check of R-b5-post-20261213 (b5): Telugu Deals: one channel post template for today'
+_2026-12-17T14:48:25Z · `00-hq/knowledge/L-R-b5-post-20261213.md`_
+- 1. P0 · L1 · MISSING: legal name, address, email, phone in footer · Rule: E-Commerce Rules require identity details in footer · Fix: Add footer line "Kalpa Labs, [registered address], [contact email], [phone]"
+- 2. P0 · L2 · MISSING: grievance officer name and contact · Rule: Grievance officer details with 48 h / 1 month timeline required · Fix: Add "Grievance Officer: [name], [email], [phone]"
+- 3. P0 · L12 · "Some links in this post may be affiliate links. #ad" · Rule: Affiliate links must be clearly labelled "Affiliate/Ad" upfront and include Amazon Associates sentence · Fix: Replace with "Affiliate link #ad. As an Amazon Associate we earn from qualifying purchases."
+- 4. P0 · L26 · MISSING: privacy notice with data, purpose, retention, delete route, contact · Rule: DPDP/SPDI requires privacy disclosure at collection point · Fix: Add "Privacy: [link] — we collect only what you share; delete on request"
+- 5. P1 · L21 · MISSING: disclosure that SIP calculator uses price data ≥3 months old · Rule: SEBI education content must use data ≥3 months old · Fix: Add note "Calculator uses historical data ≥3 months old per SEBI guidelines"
+- 6. P1 · L27 · "Join this list to hear about new tools and deals first." · Rule: Marketing and WhatsApp opt-in must be separate · Fix: Change to "Join for email updates on new tools. WhatsApp opt-in separate."
+- 7. P0 · L7 · "deals" in early-access context implies future paid offerings with undated launch · Rule: Urgency or "opens soon" claims must be true and dated · Fix: Replace "deals" with "tools" or add specific launch date
+- Lawyer read: NEEDS LAWYER - SIP Goal Calculator as financial education tool may require SEBI compliance review beyond L19-L21 scope | none needed for these findings
+
+### L-R-b4-outreach-20261213 · Legal check of R-b4-outreach-20261213 (b4): Outreach drafts for Tab Lifeboat (first-10-cus
+_2026-12-13T15:22:22Z · `00-hq/knowledge/L-R-b4-outreach-20261213.md`_
+- 1. P0 · L7 · "First‑10 early‑list" · Rule: Artificial scarcity or urgency claims must be true and dated. · Fix: "Early-list"
+- 2. P0 · L11 · "Tab Lifeboat (Kalpa Labs)" · Rule: Promotional posts on public forums must clearly disclose commercial intent or material connection. · Fix: "#ad Tab Lifeboat (Kalpa Labs)"

@@ -285,8 +285,13 @@ create table if not exists audit_log (
   by_role   text not null default current_user
 );
 create index if not exists audit_log_client_at on audit_log (client_id, at desc);
+-- Append-only, except the data-retention promise (web/legal/data-retention.html: access logs kept 1 year, then deleted):
+-- rows older than a year may be deleted, which core/functions/housekeeping.js does daily (audit 17 Dec 2026).
 create or replace function audit_append_only() returns trigger language plpgsql set search_path = public, pg_temp as $$
-begin raise exception 'audit_log is append-only' using errcode = 'insufficient_privilege'; end $$;
+begin
+  if tg_op = 'DELETE' and old.at < now() - interval '1 year' then return old; end if;
+  raise exception 'audit_log is append-only' using errcode = 'insufficient_privilege';
+end $$;
 drop trigger if exists audit_log_no_change on audit_log;
 create trigger audit_log_no_change before update or delete on audit_log for each row execute function audit_append_only();
 create or replace function audit_clients() returns trigger language plpgsql security definer set search_path = public, pg_temp as $$
@@ -480,7 +485,7 @@ create table if not exists bot_errors (
 create index if not exists bot_errors_client_at on bot_errors (client_id, at desc);
 alter table bot_errors enable row level security;
 revoke all on bot_errors from anon, authenticated;
--- housekeeping (daily): delete from bot_errors where at < now() - interval '30 days';
+-- retention: bot_errors older than 30 days are deleted by core/functions/housekeeping.js (daily)
 -- A134 owner app: one row per phone that turned on alerts (Web Push subscription). Server (service_role) only:
 -- the endpoint + keys let anyone push to that phone, so no page or login can read them. Max 10 per salon (push.js).
 create table if not exists push_subs (
@@ -536,13 +541,10 @@ revoke all on client_activity from anon, authenticated;
 grant select on client_activity to authenticated;
 drop policy if exists team_read on client_activity;
 create policy team_read on client_activity for select to authenticated using (client_role(client_id) is not null);
--- housekeeping (monthly): delete from client_activity where created_at < now() - interval '13 months';
--- housekeeping (daily): delete from rate_hits where at < now() - interval '1 day';
--- housekeeping (monthly): delete from processed where at < now() - interval '30 days';
--- housekeeping (monthly): delete from wa_charges where at < now() - interval '13 months';
-
--- Data retention (DPDP Act 2023: keep only what you need). Run monthly, or schedule with pg_cron:
--- delete from messages where created_at < now() - interval '180 days';
+-- Data retention (DPDP Act 2023: keep only what you need): core/functions/housekeeping.js runs every day (netlify.toml)
+-- and deletes messages > 180 days, bot_errors > 30 days, rate_hits > 1 day, processed > 30 days, wa_charges and
+-- client_activity > 13 months, audit_log > 1 year. Its RETENTION list is the one source; housekeeping.test.js ties it
+-- to the policy page (audit 17 Dec 2026: these deletes were only comments here, while the policy promised a daily clean-up).
 
 -- Example client (edit, then run):
 -- insert into clients (name, niche, phone_number_id, owner_whatsapp, config)

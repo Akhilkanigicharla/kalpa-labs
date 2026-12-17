@@ -23,16 +23,35 @@ export function installFake(seed = {}) {
     if (u.pathname === "/rest/v1/rpc/next_invoice_no_for") { const p = JSON.parse(opts.body); const [y, m] = p.p_date.split("-").map(Number); const s0 = m < 4 ? y - 1 : y;
       const fy = `${String(s0).slice(2)}-${String(s0 + 1).slice(2)}`; let c = store.invoice_counters.find((x) => x.technician_id === p.p_tech && x.fy === fy);
       if (!c) store.invoice_counters.push((c = { technician_id: p.p_tech, fy, last_seq: 0 })); c.last_seq++; return ok(`JC/${fy}/${String(c.last_seq).padStart(4, "0")}`); }
+    if (u.pathname === "/rest/v1/rpc/save_job_and_invoice") { // mirrors migrations/0003_save_bill.sql: all four rows or none
+      if (fx.saveFails) return fail(400);
+      const p = JSON.parse(opts.body); const c = p.p_customer || {}; let cust = null;
+      if (c.phone) { cust = store.customers.find((r) => r.technician_id === p.p_tech && r.phone === c.phone);
+        if (cust) { if (c.name) cust.name = c.name; if (c.area) cust.area = c.area; }
+        else store.customers.push((cust = { id: crypto.randomUUID(), technician_id: p.p_tech, name: c.name || "Customer", phone: c.phone, area: c.area || null })); }
+      else if (c.name) store.customers.push((cust = { id: crypto.randomUUID(), technician_id: p.p_tech, name: c.name, phone: null, area: c.area || null }));
+      const job = { id: crypto.randomUUID(), technician_id: p.p_tech, customer_id: cust ? cust.id : null, status: "invoiced", ...p.p_job, visited_at: new Date().toISOString() };
+      store.job_cards.push(job);
+      const [y, m] = p.p_date.split("-").map(Number); const s0 = m < 4 ? y - 1 : y; const fy = `${String(s0).slice(2)}-${String(s0 + 1).slice(2)}`;
+      let k = store.invoice_counters.find((x) => x.technician_id === p.p_tech && x.fy === fy);
+      if (!k) store.invoice_counters.push((k = { technician_id: p.p_tech, fy, last_seq: 0 })); k.last_seq++;
+      const number = `JC/${fy}/${String(k.last_seq).padStart(4, "0")}`; const inv = { id: crypto.randomUUID(), technician_id: p.p_tech, job_card_id: job.id,
+        customer_id: cust ? cust.id : null, number, fy, issued_on: p.p_date, ...p.p_bill };
+      store.invoices.push(inv);
+      return ok({ number, customer_id: inv.customer_id, job_card_id: job.id, invoice_id: inv.id });
+    }
     if (u.pathname === "/rest/v1/rpc/add_usage") { const p = JSON.parse(opts.body); const month = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 8) + "01";
       let r = store.usage_minutes.find((x) => x.technician_id === p.p_tech && x.month === month); if (!r) store.usage_minutes.push((r = { technician_id: p.p_tech, month, seconds: 0 })); r.seconds += p.p_seconds; return ok(r.seconds); }
     const table = u.pathname.split("/").pop(); const rows = store[table]; if (!rows) return fail(404);
     const filt = (list) => { for (const [k, v] of u.searchParams) {
       if (v.startsWith("eq.")) list = list.filter((r) => String(r[k]) === decodeURIComponent(v.slice(3)));
+      if (v.startsWith("lt.")) list = list.filter((r) => r[k] != null && String(r[k]) < decodeURIComponent(v.slice(3)));
       if (v.startsWith("lte.")) list = list.filter((r) => r[k] != null && String(r[k]) <= v.slice(4));
       if (v.startsWith("gte.")) list = list.filter((r) => r[k] != null && String(r[k]) >= v.slice(4));
       if (v.startsWith("in.(")) { const set = v.slice(4, -1).split(","); list = list.filter((r) => set.includes(String(r[k]))); } }
       return list; };
     if (method === "GET") return ok(filt(rows));
+    if (method === "DELETE") { const hit = new Set(filt(rows)); store[table] = rows.filter((r) => !hit.has(r)); return ok(); }
     if (method === "PATCH") { const b = JSON.parse(opts.body); const hit = filt(rows); hit.forEach((r) => Object.assign(r, b)); return ok(hit); }
     const prefer = (opts.headers || {}).Prefer || ""; const keys = (u.searchParams.get("on_conflict") || "").split(",").filter(Boolean); const out = [];
     for (const row of [].concat(JSON.parse(opts.body))) {

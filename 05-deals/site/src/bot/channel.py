@@ -43,6 +43,7 @@ from datetime import date, datetime, time, timedelta
 from pathlib import Path
 
 import affiliate
+import picker
 import post
 import verdict
 
@@ -52,17 +53,23 @@ SLOTS = ["09:00", "12:30", "17:30", "20:00", "21:30"]  # IST; the workflow cron 
 TIP_SLOT = "10:30"  # IST, Sundays only
 GRACE = timedelta(hours=2)  # a slot missed by more than this is not posted late
 MIN_PER_DAY = 3
-MAX_PER_DAY = 3  # A214: few deals a day, each checked
+# A214: few deals a day, each checked. 13 Dec 2026: the number lives in picker.json "per_day" (1 to the 5 slots).
+MAX_PER_DAY = max(1, min(len(SLOTS), int(picker.load_config().get("per_day", 3))))
 RATES = verdict.load_rates()
 MAX_CARDS_PER_DAY = 1
 REPOST_AFTER = timedelta(days=30)
 SECRET_NAMES = ["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "TELEGRAM_CHANNEL_ID"]
-KINDS = {"product", "credit_card"}
+KINDS = {"product", "credit_card", "offer"}  # offer: a store's own sale/coupon from the Cuelinks feed (picker.py)
+OFFER_NOTE = ("మా మాట / Our note: ఇది స్టోర్ ప్రకటించిన ఆఫర్.{te} కొనేముందు ధర పోల్చండి. / "
+              "This is the store's own offer.{en} Compare the price before you buy.")
+UPTO_NOTE = (" 'వరకు' అంటే ప్రతి వస్తువుపై కాదు.", " 'Up to' is not on every item.")
 
 # Card offers only through the issuer's affiliate channel (PLAN.md §3b).
 CARD_HOSTS = ["earnkaro.com", "ekaro.in", "bankkaro.com"]
 # Redirecting short links: adding query strings can break them, so no UTM.
-SHORTLINK_HOSTS = ["ekaro.in", "amzn.to", "fkrt.it", "fktr.in", "bit.ly", "clnk.in", "linksredirect.com"]  # last two: Cuelinks (affiliate.py)
+SHORTLINK_HOSTS = ["ekaro.in", "amzn.to", "fkrt.it", "fktr.in", "clnk.in",  # no bit.ly: post.py refuses generic shorteners
+                   "linksredirect.com",  # Cuelinks (affiliate.py)
+                   "kalpalabs.dpdns.org"]  # Kalpa /go/ short links: a query string would break the gate and the redirect
 UTM_SOURCE, UTM_MEDIUM = "telegram", "channel"
 USER_AGENT = "KalpaDealsLinkCheck/1.0 (dead-link check before posting)"
 
@@ -197,7 +204,9 @@ def build(d: dict, now: datetime) -> str:
     note = str(d.get("note_te", "")).strip()
     lines = [post.DISCLOSURE]
     fee_block = []
-    if kind == "product":
+    if kind == "offer":
+        lines += _offer_lines(d, now)
+    elif kind == "product":
         store = str(d.get("store", "")).strip()
         lines.append(f"నేటి డీల్ ({store}): {title}" if store else f"నేటి డీల్: {title}")
         if d.get("discount_pct") not in (None, ""):
@@ -246,6 +255,39 @@ def build(d: dict, now: datetime) -> str:
     return message
 
 
+def _offer_lines(d: dict, now: datetime) -> list[str]:
+    """A store's own sale or coupon (picker.py). No item price is stated, so no 'as of' line; the end date and an
+    honest note take the verdict's place."""
+    did = d["id"]
+    if d.get("source") != "cuelinks-offers":
+        raise post.GateError(f"{did}: offers come only from the Cuelinks offers feed (source 'cuelinks-offers')")
+    if not _on(_host(str(d.get("link", ""))), list(picker.CUELINKS_HOSTS)):
+        raise post.GateError(f"{did}: an offer link must be the Cuelinks tracking link")
+    store, te, en = (str(d.get(k, "")).strip() for k in ("store", "title_te", "title_en"))
+    if not store or not en:
+        raise post.GateError(f"{did}: offer needs store and title_en (the store's own words)")
+    why = picker.title_ok(te, en)
+    if why:
+        raise post.GateError(f"{did}: Telugu title refused ({why})")
+    if picker.has_price(en) or picker.URGENCY.search(en):
+        raise post.GateError(f"{did}: offer title has a price or urgency words")
+    try:
+        end = date.fromisoformat(str(d.get("valid_until", "")))
+    except ValueError:
+        raise post.GateError(f"{did}: offer needs valid_until (YYYY-MM-DD)") from None
+    if end <= now.date():
+        raise post.GateError(f"{did}: offer ends today or has ended")
+    out = [f"నేటి ఆఫర్ ({store}): {te}", f"Store's offer: {en}"]
+    if d.get("coupon"):
+        code = str(d["coupon"]).strip()
+        if not re.fullmatch(r"[A-Za-z0-9_-]{3,30}", code):
+            raise post.GateError(f"{did}: coupon code looks wrong")
+        out.append(f"కూపన్ కోడ్ / Coupon: {code} (నిబంధనలు స్టోర్ పేజీలో / terms on the store's page)")
+    te_up, en_up = UPTO_NOTE if re.search(r"up\s*to|upto", en, re.IGNORECASE) else ("", "")
+    out += [f"ఆఫర్ చివరి తేదీ / Ends: {end:%d %b %Y} (స్టోర్ ప్రకారం / as per the store)", OFFER_NOTE.format(te=te_up, en=en_up)]
+    return out
+
+
 def build_tip(t: dict) -> str:
     te, en = str(t.get("te", "")).strip(), str(t.get("en", "")).strip()
     if not te:
@@ -283,7 +325,11 @@ def _eligible(d: dict, state: dict, now: datetime, live: bool, taken: set) -> bo
     for p in state["posted"]:
         if p["id"] == d["id"]:
             return False
-        if p["url"] == url and now - datetime.fromisoformat(p["at"]) < REPOST_AFTER:
+        recent = now - datetime.fromisoformat(p["at"]) < timedelta(days=int(d.get("repost_after_days", REPOST_AFTER.days)))
+        # 17 Dec 2026 audit: a store offer's short link can differ from day to day, so the same offer is also matched
+        # by its Cuelinks offer id, not only by its link
+        same_offer = d.get("offer_id") is not None and str(p.get("offer_id")) == str(d.get("offer_id"))
+        if recent and (p["url"] == url or same_offer):
             return False
     if d.get("date") and d["date"] != day.isoformat():
         return False
@@ -304,7 +350,7 @@ def _cards_today(state: dict, day: date) -> int:
 
 def _pass(deals, tips, state, now, send, check_link, out, live) -> dict:
     """One scheduler pass at `now`. send=None means dry run (state untouched)."""
-    result = {"posted": [], "dry_run": [], "refused": [], "dead": [], "tips": []}
+    result = {"posted": [], "dry_run": [], "refused": [], "dead": [], "tips": [], "failed": [], "waiting": []}
     day, refused, taken = now.date(), set(), set()
     done_slots = {p["slot"] for p in state["posted"]}
     for hhmm in SLOTS:
@@ -319,6 +365,11 @@ def _pass(deals, tips, state, now, send, check_link, out, live) -> dict:
             if d["id"] in refused or not _eligible(d, state, now, live, taken):
                 continue
             if d["kind"] == "credit_card" and cards >= MAX_CARDS_PER_DAY:
+                continue
+            if verdict.says_wait(d, day):  # above its usual price: not today's deal (not an error, so not "refused")
+                refused.add(d["id"])
+                result["waiting"].append(d["id"])
+                out(f"SKIPPED {d['id']}: price is above its usual price (verdict says wait), next deal takes the {hhmm} slot")
                 continue
             try:
                 message = build(d, now)
@@ -341,9 +392,15 @@ def _pass(deals, tips, state, now, send, check_link, out, live) -> dict:
                 result["dry_run"].append(d["id"])
                 out(f"DRY RUN {d['id']} @ {slot} IST:\n{message}\n---")
             else:
-                send(message)
+                try:
+                    send(message)
+                except Exception as e:  # noqa: BLE001  keep what was already posted this pass; stop, report, retry next pass
+                    result["failed"].append(d["id"])
+                    out(f"SEND FAILED {d['id']} @ {slot}: {e}")
+                    return result
                 state["posted"].append({"id": d["id"], "url": normalise(d["link"]), "kind": d["kind"],
-                                        "slot": slot, "at": now.isoformat()})
+                                        "slot": slot, "at": now.isoformat(),
+                                        **({"offer_id": d["offer_id"]} if d.get("offer_id") is not None else {})})
                 result["posted"].append({"id": d["id"], "kind": d["kind"], "slot": slot, "message": message})
             break
     _tip_pass(tips, state, now, send, out, result)
@@ -401,6 +458,22 @@ def simulate_day(deals, tips, state, day: date, check_link=None, out=print) -> d
     return plan
 
 
+def day_report(state: dict, now: datetime) -> str:
+    """Posts made today against the daily target (eng row 17: the channel under-posting must be visible). Also written to
+    the Actions run summary when GITHUB_STEP_SUMMARY is set."""
+    day = now.date().isoformat()
+    made = sum(1 for p in state["posted"] if p["slot"].startswith(day))
+    last = _at(now.date(), SLOTS[-1]) + GRACE
+    line = f"today {day}: {made} of {MAX_PER_DAY} deal posts"
+    if now > last and made < MAX_PER_DAY:
+        line += f" · UNDER TARGET: add deals to deals.json or check the Cuelinks feed"
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as f:
+            f.write(f"- Telugu Deals: {line}\n")
+    return line
+
+
 # ---------- CLI ----------
 
 def main(argv: list[str] | None = None) -> int:
@@ -418,13 +491,17 @@ def main(argv: list[str] | None = None) -> int:
         tips = load_json(a.tips).get("tips", []) if a.tips.exists() else []
         validate_deals(deals)
         deals = affiliate.fill_links(deals, os.environ)  # product_page -> affiliate link (needs CUELINKS_API_KEY)
+        pick_day = date.fromisoformat(a.day) if a.day else (post.parse_ist(a.now) if a.now else datetime.now(IST)).date()
+        auto = picker.auto_deals(pick_day, os.environ)  # store offers from the Cuelinks feed; [] without the key
+        deals += auto
+        auto_ids = {d["id"] for d in auto}
         state = load_state(a.state)
         check = link_status if a.check_links else None
         if a.day:
             plan = simulate_day(deals, tips, copy.deepcopy(state), date.fromisoformat(a.day), check)
             print(f"day {a.day}: {len(plan['deals'])} deals, {len(plan['tips'])} tip, "
                   f"{len(plan['refused'])} refused (dry run, nothing sent)")
-            return 1 if plan["refused"] else 0
+            return 1 if set(plan["refused"]) - auto_ids else 0
         now = post.parse_ist(a.now) if a.now else datetime.now(IST).replace(second=0, microsecond=0)
         send = None
         if a.live:
@@ -440,13 +517,18 @@ def main(argv: list[str] | None = None) -> int:
         # Live: link check always. Dry run: link check only with --check-links; state never changes.
         r = _pass(deals, tips, state, now, send, check, print, live=send is not None)
         if send is not None and (r["posted"] or r["dead"] or r["tips"]):
-            save_state(a.state, state)
+            save_state(a.state, state)  # also after a failed send, so posts already made are never repeated
+        if r["failed"]:
+            print(f"SEND FAILED for {', '.join(r['failed'])}: Telegram refused or did not answer; the next pass tries again")
+            return 3
     except (post.GateError, ValueError, json.JSONDecodeError) as e:
         print(f"FILE ERROR {e}")
         return 2
     print(f"{now:%Y-%m-%d %H:%M} IST: {len(r['posted'])} posted, {len(r['dry_run'])} dry-run, "
-          f"{len(r['tips'])} tip, {len(r['refused'])} refused, {len(r['dead'])} dead links")
-    return 1 if r["refused"] else 0
+          f"{len(r['tips'])} tip, {len(r['refused'])} refused, {len(r['waiting'])} waiting (price above usual), "
+          f"{len(r['dead'])} dead links")
+    print(day_report(state, now))
+    return 1 if set(r["refused"]) - auto_ids else 0  # a refused feed offer is skipped, not a failure
 
 
 if __name__ == "__main__":

@@ -104,5 +104,57 @@ class FillLinks(unittest.TestCase):
             self.assertNotIn(KEY, log)
 
 
+
+class OneTimeCheck(unittest.TestCase):
+    def test_check_reports_without_the_key(self):
+        lines = []
+        self.assertEqual(af.check(PAGE, ENV, lines.append, fake_post(), GOOD), 0)
+        self.assertEqual(af.check(PAGE, ENV, lines.append, fake_post(), WRONG), 1)
+        self.assertEqual(af.check(PAGE, ENV, lines.append, fake_post(affiliated=False), GOOD), 1)
+        self.assertEqual(af.check(PAGE, {}, lines.append, fake_post(), GOOD), 1)
+        self.assertNotIn(KEY, "\n".join(lines))
+
+
+class ChannelDefault(unittest.TestCase):
+    def test_links_are_made_for_the_telegram_channel_by_default(self):
+        calls = []
+        af.convert(PAGE, {"CUELINKS_API_KEY": KEY}, fake_post(calls=calls))
+        self.assertEqual(calls[0][1]["channel_id"], 342231)
+
+
+class Stores(unittest.TestCase):
+    """13 Dec 2026: only stores whose Cuelinks page allows Telegram get links; Amazon links are never shortened."""
+
+    def test_stores_that_forbid_telegram_or_are_unchecked_get_no_link(self):
+        for page in ["https://www.myntra.com/tshirts/roadster/roadster-men-tshirt/12345678/buy",
+                     "https://www.ajio.com/x/p/469581234_blue", "https://www.nykaa.com/lakme-kajal/p/123456",
+                     "https://www.meesho.com/saree/p/2abcd", "https://evil.example/www.flipkart.com/p/itm1"]:
+            with self.subTest(page=page), self.assertRaises(af.LinkError) as c:
+                af.convert(page, ENV, fake_post())
+            self.assertNotIn(KEY, str(c.exception))
+
+    def test_amazon_link_is_never_shortened(self):
+        calls = []
+        link = af.convert("https://www.amazon.in/dp/B0CHX1W1XY", ENV, fake_post(calls=calls))
+        self.assertFalse(calls[0][1]["shorten"])
+        self.assertEqual(link, TRACK)
+
+    def test_new_stores_get_links_and_match_their_product(self):
+        cases = {
+            "https://www.tatacliq.com/apple-airpods/p-mp000000017623722": "https://www.tatacliq.com/x/p-mp000000017623722?cid=k",
+            "https://www.boat-lifestyle.com/products/airdopes-141": "https://www.boat-lifestyle.com/products/airdopes-141?utm_source=cue",
+        }
+        for page, landing in cases.items():
+            with self.subTest(page=page):
+                self.assertEqual(af.convert(page, ENV, fake_post()), SHORT)
+                self.assertTrue(af.lands_on(SHORT, page, hops({SHORT: TRACK, TRACK: landing})))
+                self.assertFalse(af.lands_on(SHORT, page, hops({SHORT: TRACK, TRACK: landing.replace("17623722", "1").replace("141", "131")})))
+
+    def test_every_listed_store_host_is_allowed_by_the_post_gate(self):
+        import post
+        for store, rule in af.STORES.items():
+            if rule["telegram"]:
+                self.assertEqual(post.link_problem(f"https://www.{store}/p/x"), "", store)
+
 if __name__ == "__main__":
     unittest.main()

@@ -17,7 +17,11 @@ export async function saveJob(db: LocalDb, card: Card, { techId, newId, now = Da
   await db.execAsync('begin');
   try {
     if (c.phone || c.name) {
-      customerId = newId();
+      // repeat customer: reuse the id this phone already has for that number (audit 17 Dec 2026, Fix 4)
+      const known = c.phone ? await db.getFirstAsync<{ id: string }>('select id from customers where phone = ?', c.phone) : null;
+      customerId = known ? known.id : newId();
+      if (c.phone && !known)
+        await db.runAsync('insert into customers (phone, id) values (?, ?)', c.phone, customerId);
       await enqueue(db, 'customer', customerId, { id: customerId, technician_id: techId, name: c.name || 'Customer', phone: c.phone || null, area: c.area || null }, now);
     }
     await db.runAsync('insert into jobs (id, card, audio_uri, created_at) values (?, ?, ?, ?)', jobId, JSON.stringify({ ...card, customer_id: customerId }), audioUri, now);

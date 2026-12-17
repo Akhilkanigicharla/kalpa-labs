@@ -1,6 +1,6 @@
 # Engineering checks: botbhai
 
-Standard: `00-hq/design/ENGINEERING-CHECKS.md` (113) + `UX-PATTERNS.md` (20) + `SEO-CHECKS.md` (20).
+Standard: `00-hq/design/ENGINEERING-CHECKS.md` (123) + `UX-PATTERNS.md` (20) + `SEO-CHECKS.md` (20) + `DESIGN-POLISH.md` (17).
 Machine rows come from `python3 00-hq/tools/eng_check.py botbhai --md`; the rest are filled by hand.
 
 ## Automatic checks
@@ -59,14 +59,20 @@ Machine rows come from `python3 00-hq/tools/eng_check.py botbhai --md`; the rest
 | Pagination + Limits (every list read has limit= or pages) | PASS | no unbounded list reads |
 | Failover (AI calls fall back to another model or a fixed reply) | PASS | 1 file(s) call AI, all with fallback |
 | Graceful Degradation (browser fetch failures are caught) | PASS | 9 file(s) call the server, all catch errors |
-| Performance Budgets (page + JS < 250 KB) | PASS | index.src.html: 162 KB |
+| Performance Budgets (page + JS < 250 KB) | PASS | booking-figure.html: 126 KB |
 | Timeouts (every server fetch() call has signal: AbortSignal.timeout) | PASS | 21 server file(s) checked per call |
+| Email Normalisation (trim + lowercase before storing or looking up) | PASS | no hit |
+| Real Names (apostrophes, accents, Indian scripts pass) | PASS | no hit |
+| Relay and Alias Emails (Hide My Email, plus-addresses, long domains pass) | PASS | no hit |
+| CORS Lockdown (no wildcard origin on routes that read a login) | PASS | no hit |
+| Debug Mode Off in Production | PASS | no hit |
+| Phone Photo Uploads (iPhone HEIC accepted: accept="image/*" or lists heic) | PASS | no photo input that shuts out HEIC |
 | Authentication: login safety (tokens, JWT, roles, OTP, default passwords, account-exists replies) | PASS | no token in localStorage, JWTs verified, no default passwords |
 | Cookies, logs, redirects (COOKIE-FLAGS, LOG-SECRET, OPEN-REDIRECT) | PASS | no cookie missing HttpOnly/Secure/SameSite, no secret logged, no request-built redirect |
 | Injection (PATH-TRAVERSAL, TLS-OFF, SQL-STRING, CMD-INJECTION) | PASS | no request-built file path, TLS check left on, no string-built SQL or shell command |
-| Database rules (RLS on every table, security_invoker views, DEFINER functions pin search_path) | PASS | 3 SQL file(s) checked |
+| Database rules (RLS on every table, security_invoker views, DEFINER functions pin search_path, private storage buckets) | PASS | 3 SQL file(s) checked |
 
-## All 113 items (fill: done / not relevant + why / missing + roadmap id)
+## All 123 items (fill: done / not relevant + why / missing + roadmap id)
 
 | # | Item | Status |
 |---|---|---|
@@ -110,7 +116,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py botbhai --md`; the rest
 | 38 | Soft Deletes | done: a client is switched off (active=false), invoices are voided never deleted (on delete restrict); every delete/switch-off lands in audit_log (A221) |
 | 39 | Data Validation on the Server | done: DB checks (niche list, invoice number pattern, total > 0, unique numbers) on top of function checks |
 | 40 | File Upload Security | not relevant: customers send no files to our storage |
-| 41 | Webhooks | done: Meta webhooks checked with x-hub-signature-256 + timingSafeEqual, verify token on subscribe, deduped (webhook.test.js) |
+| 41 | Webhooks | done: Meta webhooks checked with x-hub-signature-256 + timingSafeEqual, verify token on subscribe, deduped (webhook.test.js); ALLOW_UNSIGNED is ignored on any deployed function (`_lib.unsignedAllowed`, hardening.test.js, 17 Dec 2026) |
 | 42 | Background Jobs | done: scheduled Netlify functions (netlify.toml) |
 | 43 | Cron Jobs | done: schedules in netlify.toml, times in UTC with the IST time noted |
 | 44 | Cache Invalidation | not relevant: no server cache; static files change with each deploy |
@@ -143,8 +149,8 @@ Machine rows come from `python3 00-hq/tools/eng_check.py botbhai --md`; the rest
 | 71 | Memory Leaks | not relevant: short-lived functions |
 | 72 | Cost Monitoring | done: free tiers only; Netlify deploys counted by 00-hq/tools/deploy_budget.py |
 | 73 | Disaster Recovery | built 21 Nov (A310): monthly restore check (row counts + grants + schema tests) and disaster-day steps in `00-hq/backups/README.md`; first real run after C93 |
-| 74 | Data Privacy (GDPR) | done: marketing only with marketing_opt_in (DPDP + WhatsApp policy); Meta tokens in Vault; 180-day message retention is a manual monthly SQL (schema.sql note) |
-| 75 | Accessibility | done: 390 px light/dark tap tests + design/ux-check.md |
+| 74 | Data Privacy (GDPR) | done: marketing only with marketing_opt_in (DPDP + WhatsApp policy); Meta tokens in Vault; daily scheduled `housekeeping.js` deletes what the data-retention page promises (messages 180 d, bot errors 30 d, fee records 13 mo, access logs 1 y; housekeeping.test.js); privacy-notice line under the website chat (test_offer.py) (17 Dec 2026) |
+| 75 | Accessibility | done: 390 px light/dark tap tests + design/ux-check.md; website widget has aria-expanded/controls, focus in and back, Escape closes (web/widget.test.js, 17 Dec 2026) |
 | 76 | Mobile Responsiveness | done: 390 px tap sweep before ticks (rule 5) |
 | 77 | Performance Budgets | auto: PASS |
 | 78 | Technical Debt | done: open gaps are roadmap items (this table points to them) |
@@ -159,7 +165,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py botbhai --md`; the rest
 | 87 | Command Injection | not relevant: no shell commands run |
 | 88 | Mass Assignment | done: functions build each DB row field by field; no request body is spread into a row |
 | 89 | IDOR | done: inbox/leads read only the key's client_id; another salon's key gets 404 for this chat (webhook.test.js, A221) |
-| 90 | Brute Force Protection | done: rate_hit() per IP on inbox, leads, billing and chat; Cloudflare Turnstile on website bookings |
+| 90 | Brute Force Protection | done: rate_hit() per IP on inbox, leads (moved from an in-memory map 17 Dec 2026, hardening.test.js), billing and chat; Cloudflare Turnstile on website bookings |
 | 91 | Account Lockout | not relevant: no passwords; a 144-bit key can't be guessed and guesses are rate-limited |
 | 92 | Password Reset Flows | not relevant: no passwords; a lost or leaked link is replaced with rotate_dashboard_token() |
 | 93 | Magic Links | not relevant: no email logins |
@@ -168,7 +174,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py botbhai --md`; the rest
 | 96 | Role-Based Access Control | done: two roles: salon owner (dashboard key) and Akhil (BILLING_ADMIN_KEY); customers are anonymous |
 | 97 | Row-Level Security | done: RLS on every table with no policies, so the public key reads nothing (schema.sql) |
 | 98 | API Keys | done: one dashboard key per client, one admin key, Meta tokens per client in Vault |
-| 99 | Token Expiration and Refresh | done: keys don't expire by time (owners would lose the inbox); they rotate on demand with rotate_dashboard_token() (A221) |
+| 99 | Token Expiration and Refresh | done: owner keys don't expire by time (owners would lose the inbox); they rotate on demand with rotate_dashboard_token() (A221); Akhil's master admin key is kept in sessionStorage only, gone when the tab closes (billing.test.js, 17 Dec 2026) |
 | 100 | Cookie Flags (HttpOnly, Secure, SameSite) | not relevant: no cookies |
 | 101 | Secret Rotation | done: rotate_dashboard_token() (A221, tested; since A131 only the key's SHA-256 is stored and revoke_dashboard_key() kills a link without a new one); Meta tokens replaced with set_client_token in the SQL editor; Netlify env keys replaced by Akhil |
 | 102 | Audit Logs | done: append-only audit_log for client create/delete, key rotation, on/off, number changes and invoice changes; never stores a token (A221, supabase/test.sql) |
@@ -183,6 +189,16 @@ Machine rows come from `python3 00-hq/tools/eng_check.py botbhai --md`; the rest
 | 111 | Pagination + Limits | done 20 Nov 2026: scheduled jobs read every client/booking page by page (dbAll, 500 per page, 20,000 cap); single-row lookups use limit=1; owner screens capped (200–5,000); test core/functions/paging.test.js (1,203 clients) |
 | 112 | Failover | done: AI replies fall back to the next free model, then to the fixed menu reply (core/fallback.js, aifallback.test.js); database calls time out after 10 s (20 Nov) |
 | 113 | Graceful Degradation | done: owner screens catch failed calls and keep working (eng_check 113); the WhatsApp bot answers from the fixed menu when AI is down |
+| 114 | Email Normalisation | auto: PASS |
+| 115 | Real Names | auto: PASS |
+| 116 | Phone Photo Uploads | auto: PASS |
+| 117 | Payment After Lost Signal | done: a due invoice tells a salon that already paid to send its UPI reference and not pay again; marking paid sends a 'Payment received' message with the invoice as receipt, and a second tap changes nothing (billing.test.js, 17 Dec 2026) |
+| 118 | Delete Account and Data | done: admin action `erase` (one customer, or a paused salon's customers), audit-logged first, invoices kept (admin.test.js, 17 Dec 2026); processor agreement + data-retention page |
+| 119 | Relay and Alias Emails | auto: PASS |
+| 120 | CORS Lockdown | auto: PASS |
+| 121 | Debug Mode Off in Production | auto: PASS |
+| 122 | Bot Check on Public Forms | done: Cloudflare Turnstile before a booking (chat.js) |
+| 123 | Private Storage Buckets | done: no public bucket (eng_check database row) |
 
 ## Webhook door (A245, `botbhai/webhook-door/`, 14 Nov 2026)
 Test: `node 01-botbhai/botbhai/webhook-door/test.mjs` (37 checks, also in `test-all.sh`).

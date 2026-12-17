@@ -23,9 +23,14 @@ class Page(HTMLParser):
         self.title, self._in_title, self.meta, self.links, self.heads = "", False, {}, [], []
         self.imgs, self.ids, self.hrefs, self.srcs, self.ldjson, self._ld = [], set(), [], [], [], None
         self.canonical = []
+        self.svgs, self._svg_depth = [], 0  # outermost inline <svg> attributes (row 9: decorative ones are hidden from screen readers)
 
     def handle_starttag(self, tag, a):
         a = {k: (v or "") for k, v in a}
+        if tag == "svg":
+            if not self._svg_depth:
+                self.svgs.append(a)
+            self._svg_depth += 1
         if "id" in a:
             self.ids.add(a["id"])
         if tag == "title" and not self.title:  # only the page title, not an <svg><title>
@@ -53,6 +58,8 @@ class Page(HTMLParser):
                 self._ld = ""
 
     def handle_endtag(self, tag):
+        if tag == "svg" and self._svg_depth:
+            self._svg_depth -= 1
         if tag == "title":
             self._in_title = False
         if tag == "script" and self._ld is not None:
@@ -127,6 +134,9 @@ def check_page(name, p, base, folder):
             fail(9, f"<img src={img.get('src')!r}> has no alt")
         if not (img.get("width") and img.get("height")):
             fail(13, f"<img src={img.get('src')!r}> needs width and height")
+    for svg in p.svgs:  # 17 Dec 2026 audit: an inline icon is either hidden (decorative) or named (meaningful)
+        if svg.get("aria-hidden") != "true" and not (svg.get("aria-label") or svg.get("aria-labelledby")):
+            fail(9, f"inline <svg{' id=' + repr(svg['id']) if svg.get('id') else ''}> needs aria-hidden=\"true\" (decorative) or aria-label / aria-labelledby")
     if not p.ldjson:
         fail(10, "no JSON-LD schema")
     types = set()

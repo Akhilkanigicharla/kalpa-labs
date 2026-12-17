@@ -129,3 +129,38 @@ describe('sync to Supabase', () => {
     await expect(out({ kind: 'customer', rowId: 'c', payload: {} })).rejects.toThrow(/not signed in/);
   });
 });
+
+// Independent audit 17 Dec 2026, Fix 4: the second job for a repeat customer must not make a second customer id.
+describe('repeat customers', () => {
+  it('a second job for the same phone reuses the customer id', async () => {
+    const db = await freshDb();
+    const a = await saveJob(db, parseTranscript('gas refill 2500, customer Sita 9000033333'), { techId: 't1', newId, now: NOW });
+    const b = await saveJob(db, parseTranscript('capacitor 450, customer Sita 9000033333'), { techId: 't1', newId, now: NOW });
+    expect(b.customerId).toBe(a.customerId);
+    const c = await saveJob(db, parseTranscript('capacitor 450, customer Ravi 9000044444'), { techId: 't1', newId, now: NOW });
+    expect(c.customerId).not.toBe(a.customerId);
+  });
+
+  it('a customer the server already has (409) switches the queued job, bill and local copy to the server id', async () => {
+    const db = await freshDb();
+    const { jobId, customerId } = await saveJob(db, parseTranscript('gas refill 2500, customer Sita 9000033333'), { techId: 't1', newId, now: NOW });
+    await makeBill(db, jobId, tech, { now: NOW, newId });
+    const posted: Array<{ url: string; body: any }> = [];
+    const fetchFn = jest.fn(async (url: string, init?: any) => {
+      if (init && init.body)
+        posted.push({ url, body: JSON.parse(init.body) });
+      if (url.includes('/customers?on_conflict'))
+        return { ok: false, status: 409 } as any;
+      if (url.includes('/customers?phone=eq.9000033333'))
+        return { ok: true, status: 200, json: async () => [{ id: 'server-sita' }] } as any;
+      return { ok: true, status: 201 } as any;
+    }) as unknown as typeof fetch;
+    const send = supabaseSender({ url: 'https://p.supabase.co', anonKey: 'anon', getToken: async () => 'x.e30.y', fetchFn });
+    expect(await flush(db, send, { now: NOW })).toMatchObject({ sent: 3, parked: 0, left: 0 });
+    expect(posted.find(p => p.url.includes('/job_cards'))!.body.customer_id).toBe('server-sita');
+    expect(posted.find(p => p.url.includes('/invoices'))!.body.customer_id).toBe('server-sita');
+    const again = await saveJob(db, parseTranscript('capacitor 450, customer Sita 9000033333'), { techId: 't1', newId, now: NOW });
+    expect(again.customerId).toBe('server-sita');
+    expect(customerId).not.toBe('server-sita');
+  });
+});

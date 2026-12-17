@@ -5,9 +5,10 @@
 // icons and lets you open one; our v0.3 list showed only a name and a count (research/competitor-teardown-2026-12-04.md).
 import { CAPS, restorable, type Session } from "./model";
 import { LANG } from "./i18n-dom";
+import { NOTE_MAX, TAG_LEN, TAG_MAX } from "./notes";
 import { wireRestore } from "./restore-ui";
 
-export type Row = { id: string; name: string; kind: string; createdAt: number; tabs: number; groups: number; windows: number; starred?: boolean; icons?: string[] };
+export type Row = { id: string; name: string; kind: string; createdAt: number; tabs: number; groups: number; windows: number; starred?: boolean; icons?: string[]; note?: string; tags?: string[] };
 type Send = <T = Record<string, unknown>>(msg: object) => Promise<T & { ok: boolean; error?: string }>;
 export interface ListOpts {
   send: Send;
@@ -92,6 +93,9 @@ function sessionRow(r: Row, o: ListOpts): HTMLLIElement {
   const name = el("strong", "", r.name); name.title = r.name;
   const sub = el("span", "sub", [KIND[r.kind] ?? "", plural(r.tabs, "tab"), r.groups ? plural(r.groups, "group") : "", r.windows > 1 ? plural(r.windows, "window") : "", relTime(r.createdAt)].filter(Boolean).join(" · "));
   meta.append(name, sub);
+  // v2.3 note and tags: the person's own words, never translated (translate="no"), shown as text only
+  if (r.tags?.length) { const tg = el("span", "tag-row"); tg.setAttribute("translate", "no"); for (const t of r.tags) tg.append(el("span", "tag", `#${t}`)); meta.append(tg); }
+  if (r.note) { const nt = el("span", "note-line", r.note.split("\n")[0]!); nt.setAttribute("translate", "no"); nt.title = r.note; meta.append(nt); }
   toggle.append(icons, meta);
   if (r.starred) { const s = el("span", "star-mark", "★"); s.setAttribute("aria-label", "Starred"); toggle.append(s); }
   const status = el("p", "sess-status"); status.setAttribute("role", "status"); status.setAttribute("aria-live", "polite");
@@ -131,11 +135,13 @@ async function fillBody(body: HTMLElement, r: Row, o: ListOpts, status: HTMLElem
     try { await navigator.clipboard.writeText(lines); o.track?.("copied_links", { tabs: countOf(s) }); status.textContent = `Copied ${plural(countOf(s), "link")}. Paste into notes, email or another tab saver.`; }
     catch { status.textContent = "Could not copy. Use Export in Backups and settings."; }
   };
+  const noteBtn = button(r.note || r.tags?.length ? "Edit note" : "Add note", "", `Note and tags: ${r.name}`);
+  noteBtn.onclick = () => noteEditor(r, o, body, bar, status, noteBtn);
   const ren = button("Rename", "", `Rename ${r.name}`);
   ren.onclick = () => rename(r, o, name, status, ren);
   const del = button("Delete", "danger", `Delete ${r.name}`);
   del.onclick = async () => { openIds.delete(r.id); const x = await o.send({ type: "delete", id: r.id }); if (!x.ok) { status.textContent = x.error || "Could not delete."; return; } o.deleted(r); await o.refresh(); };
-  const tools = [here, star, copy, ren, ...(o.extra?.(r) ?? []), del];
+  const tools = [here, star, noteBtn, copy, ren, ...(o.extra?.(r) ?? []), del];
   for (const b of tools) b.classList.add("act");
   bar.append(...tools);
   body.append(bar);
@@ -175,6 +181,35 @@ function tabItem(url: string, title: string, pinned: boolean, grouped: boolean, 
   b.onclick = () => { opened?.(); void browser.tabs.create({ url, active: true }); };
   li.append(b);
   return li;
+}
+
+/** v2.3: a small form under the toolbar. Saving with both fields empty removes the note and tags. */
+function noteEditor(r: Row, o: ListOpts, body: HTMLElement, bar: HTMLElement, status: HTMLElement, btn: HTMLButtonElement) {
+  if (body.querySelector(".note-form")) { body.querySelector<HTMLTextAreaElement>(".note-form textarea")?.focus(); return; }
+  const form = el("form", "note-form"); form.noValidate = true;
+  const id = `note-${r.id}`;
+  const l1 = el("label", "", "Note"); l1.htmlFor = `${id}-text`;
+  const ta = el("textarea", ""); ta.id = `${id}-text`; ta.maxLength = NOTE_MAX; ta.rows = 3; ta.value = r.note ?? ""; ta.placeholder = "What is this session for?";
+  const l2 = el("label", "", `Tags (up to ${TAG_MAX}, separated by commas)`); l2.htmlFor = `${id}-tags`;
+  const tg = el("input", ""); tg.id = `${id}-tags`; tg.type = "text"; tg.maxLength = TAG_MAX * (TAG_LEN + 2); tg.value = (r.tags ?? []).join(", "); tg.placeholder = "e.g. work, research"; tg.autocomplete = "off";
+  const left = el("span", "hint count", ""); const upd = () => { left.textContent = `${n(NOTE_MAX - ta.value.length)} characters left`; }; upd(); ta.oninput = upd;
+  const save = button("Save note", "primary"); save.type = "submit";
+  const cancel = button("Cancel", "ghost");
+  const row = el("div", "row"); row.append(save, cancel);
+  form.append(l1, ta, left, l2, tg, row);
+  bar.after(form); ta.focus(); btn.disabled = true;
+  const close = () => { form.remove(); btn.disabled = false; btn.focus(); };
+  cancel.onclick = close;
+  form.onkeydown = (e) => { if (e.key === "Escape") { e.stopPropagation(); close(); } };
+  form.onsubmit = async (e) => {
+    e.preventDefault(); save.disabled = true;   // one save at a time (UX pattern 8)
+    const x = await o.send<{ note: string; tags: string[] }>({ type: "note-set", id: r.id, text: ta.value, name: tg.value });
+    save.disabled = false;
+    if (!x.ok) { status.textContent = x.error || "Could not save the note. Your text is still here."; return; }   // the form stays, nothing typed is lost (pattern 20)
+    status.textContent = x.note || x.tags?.length ? "Note saved." : "Note and tags removed.";
+    o.track?.("note_saved");
+    await o.refresh();
+  };
 }
 
 function rename(r: Row, o: ListOpts, name: HTMLElement, status: HTMLElement, btn: HTMLButtonElement) {

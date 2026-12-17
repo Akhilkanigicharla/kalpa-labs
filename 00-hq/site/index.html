@@ -6,7 +6,7 @@
 <title>Kalpa Labs · AI helpers for Indian small businesses</title>
 <meta name="description" content="Kalpa Labs, Hyderabad: an AI helper that answers your customers in Telugu, Hindi and English and books slots. Free 14-day pilot for gyms, salons, real estate.">
 <meta name="theme-color" content="#FCFAF4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0F1912" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FCFAF4" media="(prefers-color-scheme: dark)"><!-- cream on every phone (data-theme=light, 31 Oct), so the address bar matches -->
 <meta property="og:title" content="Kalpa Labs · AI helpers for Indian small businesses">
 <meta property="og:description" content="BotBhai answers your customers in 5 languages, books slots and site visits, and reminds them. For gyms, salons and real estate agents.">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -25,10 +25,11 @@
 <meta name="twitter:image" content="https://kalpalabs.dpdns.org/og.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://kalpalabs.dpdns.org/#org", "name": "Kalpa Labs", "url": "https://kalpalabs.dpdns.org/", "logo": "https://kalpalabs.dpdns.org/og.png", "description": "AI helpers for Indian small businesses: website and Telegram chat assistants that reply in Telugu, Hindi and English, with WhatsApp next.", "address": {"@type": "PostalAddress", "addressLocality": "Hyderabad", "addressRegion": "Telangana", "addressCountry": "IN"}, "areaServed": "IN", "knowsLanguage": ["en", "te", "hi"]}, {"@type": "WebSite", "@id": "https://kalpalabs.dpdns.org/#site", "name": "Kalpa Labs", "url": "https://kalpalabs.dpdns.org/", "inLanguage": ["en", "te"], "publisher": {"@id": "https://kalpalabs.dpdns.org/#org"}}]}</script>
 <link rel="preload" href="fonts/rozha-one-latin-400-normal.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/anek-latin-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/anek-latin-latin-600-normal.woff" as="font" type="font/woff" crossorigin>
 <style>
 @font-face{font-family:"Rozha One";src:url(fonts/rozha-one-latin-400-normal.woff) format("woff");font-weight:400;font-display:swap}
-@font-face{font-family:"Anek Latin";src:url(fonts/anek-latin-latin-600-normal.woff) format("woff");font-weight:400 600;font-display:optional}
+@font-face{font-family:"Anek Latin";src:url(fonts/anek-latin-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:optional}@font-face{font-family:"Anek Latin";src:url(fonts/anek-latin-latin-600-normal.woff) format("woff");font-weight:500 600;font-display:optional}
 @font-face{font-family:"Anek Latin";src:url(fonts/anek-latin-latin-700-normal.woff) format("woff");font-weight:700;font-display:optional}
 @font-face{font-family:"Anek Telugu";src:url(fonts/anek-telugu-telugu-400-normal.woff) format("woff");font-weight:400;font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC}
 @font-face{font-family:"Anek Telugu";src:url(fonts/anek-telugu-telugu-700-normal.woff) format("woff");font-weight:700;font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC}
@@ -43,9 +44,10 @@
 :root[data-theme=dark]{--bg:#0F1912;--panel:#16231A;--fg:#ECE7D8;--muted:#A8B39B;--rule:#2A3A2D;--soft:#1D2C21;--accent:#8FCB8C;--accent-fg:#0F1912;--madder:#D98B5F;--gold:#E8B64A;--ok:#6FD08F;--warn:#E8B64A;--hero:#17301F;
  --leaf:#8FCB8C; --bark:#C08A5E; --l0:#B4B3A4;--l1:#D98B5F;--l2:#6FC2CB;--l3:#6FD08F;--l4:#D59AB9;--l5:#E8B64A;--l6:#FF7F9E;--l7:#9DA8E6;--wa-bg:#0b141a;--bubble-in:#202c33;--bubble-out:#005c4b;--bubble-fg:#e9edef;color-scheme:dark}
 *{box-sizing:border-box}
-html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{overflow-x:clip;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.chat{scroll-behavior:smooth}}
 body{margin:0;overflow-x:clip;background:var(--bg);color:var(--fg);font:400 17px/1.55 var(--f-body);
- background-image:linear-gradient(var(--sky),var(--bg) 900px);background-repeat:no-repeat}
+ background-image:linear-gradient(var(--sky),color-mix(in srgb,var(--sky) 70%,var(--bg)) 270px,color-mix(in srgb,var(--sky) 35%,var(--bg)) 540px,color-mix(in srgb,var(--sky) 10%,var(--bg)) 765px,var(--bg) 900px);background-repeat:no-repeat}
 a{color:var(--accent)}
 img,svg{max-width:100%}
 .wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
@@ -74,7 +76,7 @@ html:not([lang=te]) .lang button[data-lang=te]{font-family:"Anek Latin",ui-sans-
 .snd svg{width:20px;height:20px}.snd .w{display:none}.snd[aria-pressed=true]{background:var(--hero);color:var(--hero-fg);border-color:var(--hero)}.snd[aria-pressed=true] .w{display:inline}.snd[aria-pressed=true] .x{display:none}
 @media (max-width:860px){nav.links{display:none}.lang{margin-left:auto}header .btn-cta{display:none}}
 /* hero */
-.hero{background:radial-gradient(70% 75% at 78% 42%,color-mix(in srgb,var(--leaf) 20%,transparent),transparent 70%),var(--panel);color:var(--fg);position:relative;overflow:hidden;border-bottom:1px solid var(--rule)}
+.hero{background:radial-gradient(70% 75% at 78% 42%,color-mix(in srgb,var(--leaf) 20%,transparent),color-mix(in srgb,var(--leaf) 13%,transparent) 22%,color-mix(in srgb,var(--leaf) 6%,transparent) 44%,color-mix(in srgb,var(--leaf) 2%,transparent) 58%,transparent 70%),var(--panel);color:var(--fg);position:relative;overflow:hidden;border-bottom:1px solid var(--rule)}
 .temple{height:12px;background:radial-gradient(circle at 6px 3px,var(--gold) 2.2px,transparent 2.6px) 0 0/12px 12px repeat-x,
  radial-gradient(ellipse 4px 2.4px at 6px 3px,var(--leaf) 90%,transparent) 0 6px/12px 6px repeat-x}
 .hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:2rem;align-items:center;padding-block:clamp(28px,5vw,64px);position:relative;z-index:1}
@@ -185,14 +187,14 @@ html:not([lang=te]) .lang button[data-lang=te]{font-family:"Anek Latin",ui-sans-
 .wa-head .av{width:36px;height:36px;border-radius:50%;background:var(--on-color);display:grid;place-items:center}
 .wa-head .av svg{width:28px;height:28px}
 .wa-head b{display:block;font-size:15px}.wa-head small{opacity:.85;font-size:12px}
-.chat{flex:1;overflow-y:auto;padding:1rem .75rem;display:flex;flex-direction:column;gap:.5rem;scroll-behavior:smooth}
-.msg{max-width:82%;padding:.5rem .75rem .25rem;border-radius:12px;font-size:14.5px;line-height:1.4;color:var(--bubble-fg);box-shadow:0 1px 1px color-mix(in srgb,var(--shade) 13%,transparent);animation:pop .28s ease-out both;overflow-wrap:anywhere}
+.chat{flex:1;overflow-y:auto;padding:1rem .75rem;display:flex;flex-direction:column;gap:.5rem}
+.msg{max-width:82%;padding:.5rem .75rem .25rem;border-radius:12px;font-size:14.5px;line-height:1.4;color:var(--bubble-fg);box-shadow:0 1px 1px color-mix(in srgb,color-mix(in srgb,var(--wa-bg) 60%,var(--shade)) 22%,transparent);overflow-wrap:anywhere}
 .msg.in{background:var(--bubble-in);align-self:flex-start;border-top-left-radius:4px}
 .msg.out{background:var(--bubble-out);align-self:flex-end;border-top-right-radius:4px}
 .msg time{display:block;text-align:right;font-size:10.5px;opacity:.6;margin-top:2px}
 .typing{align-self:flex-start;background:var(--bubble-in);border-radius:12px;padding:.5rem .75rem;display:flex;gap:4px}
-.typing i{width:7px;height:7px;border-radius:50%;background:var(--typing);animation:blink 1.2s infinite}
-.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--typing);opacity:.6}
+@media (prefers-reduced-motion:no-preference){.msg{animation:pop .28s ease-out both}.typing i{animation:blink 1.2s infinite}.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}}
 .chips{display:flex;gap:.5rem;overflow-x:auto;padding:.5rem .5rem;background:color-mix(in srgb,var(--wa-bg) 85%,var(--shade) 4%);scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chips button{flex:none;border:1px solid var(--wa-ink);color:var(--wa-ink);background:var(--bubble-in);border-radius:999px;min-height:44px;padding:0 .75rem;font:600 13.5px var(--f-body);cursor:pointer}
@@ -286,13 +288,16 @@ details p{margin:.5rem 0 0;color:var(--muted)}
 .founder{display:grid;grid-template-columns:auto 1fr;gap:1.5rem;align-items:center;padding:clamp(24px,4vw,40px)}
 @media (max-width:640px){.founder{grid-template-columns:1fr}}
 .founder svg{width:120px;height:120px}
+.founder h2{hanging-punctuation:first}@supports not (hanging-punctuation:first){.founder h2{text-indent:-.45em}}
 footer{border-top:1px solid var(--rule);padding-block:40px 64px;color:var(--muted);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between}
 /* bottom bar (phone) */
 .mbar{display:none}
 @media (max-width:760px){html{scroll-padding-bottom:calc(96px + var(--badge-h,0px))}.mbar{display:flex;position:fixed;left:0;right:0;bottom:var(--badge-h,0px);z-index:30;gap:8px;padding:12px max(12px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:var(--panel);border-top:1px solid var(--rule)}
  .mbar .btn{flex:1;min-height:48px;font-size:15px}
- footer{padding-bottom:112px}
+ .mbar{transition:transform .2s ease-out,visibility .2s}.mbar.mbar-off{transform:translateY(110%);visibility:hidden}
+ @media (prefers-reduced-motion:reduce){.mbar{transition:none}}
+ footer{padding-bottom:calc(112px + var(--badge-h,0px))}
  #ask{scroll-margin-bottom:112px}}
 /* robot animations: Kalpa helper bots */
 .limb{transform-box:fill-box;transform-origin:50% 8%}
@@ -342,7 +347,7 @@ main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:aut
   </nav>
   <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="te" aria-pressed="false">తెలుగు</button></div>
   <button type="button" class="snd" id="snd" aria-pressed="false" aria-label="Nature sounds" title="Breeze and birds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="x" d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-  <a class="btn btn-acc btn-cta" href="#founding" data-i="cta_salon">Get a free 14-day pilot</a>
+  <a class="btn btn-ghost btn-cta" href="#founding" data-i="cta_salon">Get a free 14-day pilot</a>
  </div>
 </header>
 
@@ -355,9 +360,9 @@ main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:aut
    <p class="lead" data-i="lead">BotBhai answers customers of gyms, salons and real estate agents, books the slot and sends reminders. Free 14-day pilot, and no payment until you say yes.</p>
    <div class="ctas"><a class="btn btn-acc" href="#founding" data-i="cta_salon">Get a free 14-day pilot</a><a class="btn btn-ghost" href="#demo" data-i="cta_demo">Chat with our AI</a></div>
    <div class="trust">
-    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg><span data-i="trust1">Website and Telegram chat today</span></span>
-    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M12 4v16"/></svg><span data-i="trust2">No app to install</span></span>
-    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><span data-i="trust3">Udyam-registered MSME</span></span>
+    <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg><span data-i="trust1">Website and Telegram chat today</span></span>
+    <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M12 4v16"/></svg><span data-i="trust2">No app to install</span></span>
+    <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><span data-i="trust3">Udyam-registered MSME</span></span>
    </div>
   </div>
   <div>
@@ -394,7 +399,7 @@ main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:aut
 
 <div class="wrap strip">
  <div class="stats">
-  <div class="stat"><b class="gold">7</b><span data-i="st_products">products growing on one tree</span></div>
+  <div class="stat"><b class="gold">6</b><span data-i="st_products">products growing on one tree</span></div>
   <div class="stat"><b>₹0</b><span data-i="st_try">to try BotBhai for 14 days</span></div>
   <div class="stat"><b class="madder">24×7</b><span data-i="st_agents">replies, even after your shop closes</span></div>
   <div class="stat"><b>5</b><span data-i="st_langs">languages: English, Telugu, Hindi, Tenglish, Hinglish</span></div>
@@ -407,9 +412,9 @@ main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:aut
    <h2 id="dh" style="font-size:clamp(1.8rem,4.2vw,2.8rem)" data-i="d_h">Talk to our AI right now</h2>
    <p style="color:var(--muted);font-size:1.08rem" data-i="d_p">Kalpa Bhai is a real AI, the same kind BotBhai puts in your business. If it can't help, it asks for your number so Akhil can call you.</p>
    <ul>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span data-i="d_l1">Ask about prices, the free pilot or how setup works</span></li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span data-i="d_l2">Type in Telugu, Hindi, English or a mix</span></li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span data-i="d_l3">Say "call me" and leave your number</span></li>
+    <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span data-i="d_l1">Ask about prices, the free pilot or how setup works</span></li>
+    <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span data-i="d_l2">Type in Telugu, Hindi, English or a mix</span></li>
+    <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span data-i="d_l3">Say "call me" and leave your number</span></li>
    </ul>
   </div>
   <div>
@@ -418,7 +423,7 @@ main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:aut
      <div class="wa-head"><div class="av"><svg viewBox="-20 -74 40 78" aria-hidden="true"><g data-bot="#25D366"></g></svg></div><div><b>Kalpa Bhai</b><small><span class="live-dot" id="livedot"></span><span data-i="online">AI assistant · 5 languages</span></small></div></div>
      <div class="chat" id="chat" aria-live="polite"></div>
      <div class="chips" id="chips"></div>
-     <form class="ask" id="ask" autocomplete="off"><input id="askin" maxlength="500" aria-label="Type your message" placeholder="Type in any language…" data-ph="ph"><button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></button></form>
+     <form class="ask" id="ask" autocomplete="off"><input id="askin" maxlength="500" aria-label="Type your message" placeholder="Type in any language…" data-ph="ph"><button type="submit" aria-label="Send"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></button></form>
     </div>
    </div>
    <p class="demo-note" data-i="demo_note">This is a real AI, the same kind BotBhai puts in your business. Ask anything, or ask for a call back.</p>
@@ -429,9 +434,10 @@ main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:aut
 
 <section class="s" id="products">
  <div class="wrap">
-  <div class="s-head"><h2 data-i="p_h">Seven products, each for one job</h2><p data-i="p_p">Prices are in rupees. You can stop any time.</p></div>
-  <div class="ptabs" role="tablist" id="ptabs"></div>
-  <div class="card pview" id="pview" role="tabpanel"></div>
+  <div class="s-head"><h2 data-i="p_h">Six products, each for one job</h2><p data-i="p_p">Prices are in rupees. You can stop any time.</p></div>
+  <!-- UX 2 (17 Dec 2026 audit): the default BotBhai panel is in the HTML, so products show before app.js runs; app.js redraws it -->
+  <div class="ptabs" role="tablist" id="ptabs" aria-label="Products"><button type="button" role="tab" id="ptab-botbhai" aria-selected="true" aria-controls="pview" tabindex="0" style="--c:var(--l1)"><i></i>BotBhai</button><button type="button" role="tab" id="ptab-kits" aria-selected="false" aria-controls="pview" tabindex="-1" style="--c:var(--l3)"><i></i>Exam &amp; Money Kits</button><button type="button" role="tab" id="ptab-lifeboat" aria-selected="false" aria-controls="pview" tabindex="-1" style="--c:var(--l4)"><i></i>Tab Lifeboat</button><button type="button" role="tab" id="ptab-soon" aria-selected="false" aria-controls="pview" tabindex="-1" style="--c:var(--l0)"><i></i>Coming soon</button></div>
+  <div class="card pview" id="pview" role="tabpanel" aria-labelledby="ptab-botbhai" style="--c:var(--l1)"><div class="txt"><span class="pill" style="--pc:var(--ok)"><i></i><span class="st">Free 14-day pilot</span></span><h3>BotBhai</h3><p class="for">For gyms, salons and real estate agents</p><ul><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Website + Telegram chat in 5 languages, WhatsApp next</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Bookings, 24 h and 2 h reminders</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Owner alerts and a one-tap shared inbox</span></li></ul><div class="price">Free pilot, then ₹1,499/mo</div><a class="btn btn-acc" style="width:max-content" href="#founding">I'm interested</a><a class="btn btn-ghost more" style="width:max-content" href="/botbhai/add-ons/">See add-ons</a></div><div class="art"><svg aria-hidden="true" viewBox="0 0 200 160"><rect x="20" y="16" width="120" height="34" rx="12" fill="#fff"/><rect x="60" y="62" width="120" height="34" rx="12" fill="#d9fdd3"/><rect x="20" y="108" width="100" height="34" rx="12" fill="#fff"/><g fill="#8a8fa8"><rect x="32" y="28" width="80" height="6" rx="3"/><rect x="72" y="74" width="90" height="6" rx="3"/><rect x="32" y="120" width="60" height="6" rx="3"/></g></svg></div></div>
  </div>
 </section>
 
@@ -461,13 +467,14 @@ main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:aut
    </ul>
    <a class="btn btn-gold" href="#signup" data-i="f_cta" data-pick="salon">Ask for a pilot</a>
    <p class="muted" style="margin:0;color:var(--muted);font-size:14px" data-i="f_small">No payment until the pilot ends and you say yes.</p>
+   <p class="muted" style="margin:0;color:var(--muted);font-size:14px" data-i="f_stop">Monthly plan. Stop any time with one WhatsApp message.</p>
   </div>
   <div class="card offer dark-card" id="starter">
    <h2 style="font-size:clamp(1.7rem,4vw,2.4rem)" data-i="s_h">Not ready for a monthly plan?</h2>
    <div class="big">₹999<small class="muted" style="color:var(--hero-mute)" data-i="s_per"> once</small></div>
    <p class="muted" data-i="s_p">Starter pack: a WhatsApp chat link and a QR poster for your counter, ready-made quick replies, and a tidy-up of your Google Business Profile. No monthly fee.</p>
    <p class="muted" data-i="s_lite">Lite plan: ₹1,999 setup + ₹999 a month for the chat assistant on your website and Telegram (WhatsApp once Meta approves your number) with bookings, reminders, owner alerts and the dashboard.</p>
-   <a class="btn btn-gold" href="#signup" data-i="s_cta" data-pick="salon">Ask about Starter or Lite</a>
+   <a class="btn btn-ghost" href="#signup" data-i="s_cta" data-pick="salon">Ask about Starter or Lite</a>
   </div>
  </div>
 </section>
@@ -483,7 +490,7 @@ main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:aut
    <p class="hp"><label>Company <input name="company" tabindex="-1" autocomplete="off"></label></p>
    <label><span data-i="l_interest">I'm interested in</span>
     <select name="interest" id="interest" style="min-height:48px;border-radius:12px;border:1px solid var(--rule);background:var(--panel);color:var(--fg);padding:0 .75rem;font:400 16px var(--f-body)">
-     <option value="salon" data-i="o_salon">BotBhai for my gym, salon or real estate business (free pilot)</option>
+     <option value="salon" data-i="o_salon">BotBhai free pilot for my business</option>
      <option value="kits" data-i="o_kits">Exam / money kits</option>
      <option value="other" data-i="o_other">Something else</option>
     </select></label>
@@ -492,7 +499,7 @@ main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:aut
    <label class="consent"><input type="checkbox" name="consent" required><span data-i="l_consent">I am 18 or older, and I agree that Kalpa Labs may contact me on WhatsApp about this request. I can ask for my data to be deleted any time.</span></label><span class="field-err" id="consent-err" hidden></span>
    <a class="priv-link" href="/privacy" data-i="priv_form">How we use your details (privacy notice)</a>
    <button class="btn btn-acc" type="submit" data-i="l_send">Send</button>
-   <div class="form-msg" id="formmsg" role="status"></div><button class="btn" type="button" id="formretry" hidden>Try again</button>
+   <div class="form-msg" id="formmsg" role="status"></div><button class="btn btn-ghost" type="button" id="formretry" hidden>Try again</button>
   </form>
  </div>
 </section>
@@ -520,14 +527,15 @@ main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:aut
 
 <footer>
  <div class="wrap">
-  <div><b style="color:var(--fg)">Kalpa Labs</b> · <span data-i="ft0">7 products for small Indian businesses.</span></div>
+  <div><b style="color:var(--fg)">Kalpa Labs</b> · <span data-i="ft0">6 products for small Indian businesses.</span></div>
   <div><span data-i="ft1">Hyderabad, Telangana · Udyam-registered MSME (proprietorship)</span></div>
   <div data-i="ft2">Clear prices. No hidden fees.</div>
   <div>© 2026 Kalpa Labs</div>
+  <div><span data-i="ft3">Questions or help:</span> <a class="priv-link" href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a> · <a class="priv-link" href="/privacy" data-i="ft4">Privacy notice</a></div>
  </div>
 </footer>
 <div class="mbar"><a class="btn btn-gold" href="#demo" data-i="mb1">Chat with our AI</a><a class="btn btn-ghost" href="#founding" data-i="mb2">Free 14-day pilot</a></div>
 
-<script src="app.js?v=14900f30" defer></script>
+<script src="app.js?v=e81eda19" defer></script>
 </body>
 </html>

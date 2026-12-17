@@ -6,7 +6,9 @@ const { chromium } = require('playwright');
 const dir = __dirname;
 const d3 = fs.readFileSync(process.env.D3 || require.resolve('d3/dist/d3.min.js'), 'utf8');
 const page0 = fs.readFileSync(path.join(dir, 'ceo-room-dashboard.html'), 'utf8')
-  .replace('<link rel="stylesheet" href="office.css">', '').replace('<script src="office.js"></script>', '').replace('<script src="rooms.js"></script>', '');
+  .replace('<link rel="stylesheet" href="office.css">', '').replace('<script src="office.js"></script>', '').replace('<script src="rooms.js"></script>', '')
+  .replace('<link rel="stylesheet" href="tap.css">', () => `<style>${fs.readFileSync(path.join(__dirname, 'tap.css'), 'utf8')}</style>`)
+  .replace('<script src="tap.js" defer></script>', () => `<script>${fs.readFileSync(path.join(__dirname, 'tap.js'), 'utf8')}</script>`);
 
 // every CEO task is done -> "needs you" is empty; no workers yet; game_worlds fails to load
 const roadmap = [{ id: 'A1', queue: 'Agents', status: 'to do', world: 'HQ', title: 'Robot office' },
@@ -27,6 +29,7 @@ const shell = scheme => `<!doctype html><html><head><meta name=viewport content=
   const browser = await chromium.launch(); let fails = 0;
   for (const scheme of ['light', 'dark']) {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: scheme, hasTouch: true });
+    await ctx.route(/fonts\.(googleapis|gstatic)\.com/, r => r.fulfill({ contentType: 'text/css', body: '' })); // Kalpa fonts: offline in tests
     await ctx.route('http://kalpa.test/**', r => r.fulfill({ contentType: 'text/html', body: shell(scheme) }));
     const p = await ctx.newPage(), errors = [];
     p.on('pageerror', e => errors.push(String(e))); p.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
@@ -34,6 +37,17 @@ const shell = scheme => `<!doctype html><html><head><meta name=viewport content=
       await p.goto('http://kalpa.test/'); await p.waitForTimeout(200);
       // 5: empty "needs you" says so
       assert.match(await p.locator('#needlist .kx-empty').textContent(), /Nothing is waiting/, 'needs-you empty state');
+      // 17 Dec audit: every tab is a labelled 44 px button in a bottom bar on a phone; past launch dates are not shown
+      const tabs = await p.evaluate(() => [...document.querySelectorAll('.kx-tab')].map(t => { const r = t.getBoundingClientRect(), l = t.querySelector('.t');
+        return [t.id, r.width, r.height, r.bottom, l && getComputedStyle(l).display !== 'none' && l.getBoundingClientRect().width > 0]; }));
+      assert.ok(tabs.length >= 6, 'tabs found');
+      for (const [id, w, h, bottom, label] of tabs) {
+        assert.ok(w >= 44 && h >= 44, id + ' tab ≥ 44 px (' + Math.round(w) + 'x' + Math.round(h) + ')');
+        assert.ok(bottom <= 844 && bottom > 844 - 120, id + ' sits in the bottom bar');
+        assert.ok(label, id + ' shows its label under the icon');
+      }
+      assert.ok(await p.locator('#countdown').isHidden(), 'past Pilot Day / soft launch pills are gone');
+      assert.match(await p.textContent('#kx-live'), /Data age unknown/, 'no green Live without data');
       // 20: a failed box offers Retry (44 px) that re-asks its dataset
       await p.locator('#tab-game').tap();
       const retry = p.locator('#gmap .kx-fail button');

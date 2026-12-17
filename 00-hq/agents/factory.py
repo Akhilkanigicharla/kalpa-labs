@@ -26,7 +26,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import memory  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-WORLDS = ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8", "hq"]
+WORLDS = ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8", "hq", "legal", "advisory"]  # A491
 REPO = "Akhilkanigicharla/kalpa-labs"
 STATES = ["todo", "doing", "review", "done", "rejected"]
 
@@ -82,9 +82,9 @@ def red(runs):
 
 
 def board(q, reds):
-    lines = ["world  todo doing review done rejected lessons"]
+    lines = ["world     todo doing review done rejected lessons"]
     for w in WORLDS:
-        r = q[w]; lines.append(f"{w:<5} {r['todo']:>5} {r['doing']:>5} {r['review']:>6} {r['done']:>4} {r['rejected']:>8} {r['lessons']:>7}")
+        r = q[w]; lines.append(f"{w:<8} {r['todo']:>5} {r['doing']:>5} {r['review']:>6} {r['done']:>4} {r['rejected']:>8} {r['lessons']:>7}")
     tot = sum(q[w]["review"] for w in WORLDS)
     lines.append(f"waiting at the review gate: {tot}")
     if reds is None:

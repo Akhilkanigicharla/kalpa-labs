@@ -4,6 +4,8 @@ import { stamp } from "../../lib/capture";
 import { prepareImport } from "../../lib/html-import";
 import { CAPS, restorable } from "../../lib/model";
 import { daysLeft, monthlySaving, PRICES } from "../../lib/feedback";
+import { allTags, sessionMatches } from "../../lib/notes";
+import { type Phase, planWord, type ProState } from "../../lib/pay";
 import { type Row, renderSessions } from "../../lib/session-ui";
 import { backupReminder, daysAgo } from "../../lib/tools";
 import { translate } from "../../lib/i18n";
@@ -28,12 +30,26 @@ const track = (name: string, props: Record<string, unknown> = {}) => void send({
 let rows: Row[] = [];
 function draw() {
   const q = $<HTMLInputElement>("q").value.trim().toLowerCase();
-  const shown = rows.filter((r) => !q || r.name.toLowerCase().includes(q));
+  const shown = rows.filter((r) => sessionMatches(r, q));
+  drawTags(q);
   renderSessions($("list"), shown, {
     send, refresh, pageSize: 200, where: "options", track,
     deleted: (r) => offerUndo(r.id, r.name),
     extra: (r) => { const b = document.createElement("button"); b.type = "button"; b.textContent = "Edit tabs"; b.setAttribute("aria-label", `Edit tabs: ${r.name}`); b.onclick = () => void openEditor(r.id); return [b]; },
   }, rows.length ? "No session matches." : "Nothing saved yet. Use the toolbar button: Save all tabs.");
+}
+
+/** v2.3: one chip per tag in use (most used first); a tap filters the list to that tag, a second tap clears it. */
+function drawTags(q: string) {
+  const box = $("tag-chips"); const tags = allTags(rows).slice(0, 30);
+  $("tag-box").hidden = !tags.length;
+  box.replaceChildren(...tags.map(({ tag, count }) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "tag-chip"; b.setAttribute("translate", "no");
+    const on = q === `#${tag.toLowerCase()}`; b.setAttribute("aria-pressed", String(on));
+    b.textContent = `#${tag} · ${count}`;
+    b.onclick = () => { $<HTMLInputElement>("q").value = on ? "" : `#${tag}`; draw(); };
+    return b;
+  }));
 }
 
 type Gone = Row & { deletedAt: number };
@@ -145,6 +161,7 @@ async function refresh() {
   $("trial-state").textContent = st.planKind === "pro" ? "You have Pro. Thank you for supporting Tab Lifeboat."
     : st.planKind === "trial" ? `Your free Pro trial is on: ${left} day${left === 1 ? "" : "s"} left (until ${new Date(st.trialEnds ?? 0).toLocaleDateString(LANG === "en" ? "en-GB" : LANG, { day: "numeric", month: "short" })}). Everything below is unlocked.`
     : st.trialEnds ? "Your Pro trial has ended. Your saved sessions and trial snapshots are all still here." : "Pro · opens soon";
+  void drawKey();   // a bought plan (or one that ended) says so in place of the line above
   $<HTMLInputElement>("insights-on").checked = st.insights === "yes";
   $("pro-tools").hidden = st.plan !== "pro";
   if (st.plan === "pro") void driveRefresh();
@@ -163,7 +180,7 @@ async function refresh() {
 
 $("q").addEventListener("input", draw);
 // v0.3: exports are built by the background and downloaded here as a Blob (never a data: URL)
-for (const [id, kind] of [["exp-md", "md"], ["exp-txt", "txt"], ["exp-csv", "csv"]] as const) $(id).addEventListener("click", async () => {
+for (const [id, kind] of [["exp-md", "md"], ["exp-txt", "txt"], ["exp-csv", "csv"], ["exp-html", "html"]] as const) $(id).addEventListener("click", async () => {
   const b = $<HTMLButtonElement>(id); b.disabled = true;
   const r = await send<{ text: string; mime: string; fileName: string }>({ type: "export-text", name: kind, id: $<HTMLSelectElement>("exp-which").value || undefined });
   b.disabled = false;
@@ -487,6 +504,37 @@ for (const b of document.querySelectorAll<HTMLButtonElement>(".buy")) b.addEvent
   $("buy-msg").textContent = planNow === "trial"
     ? `Thanks! Checkout opens in the next update. Your trial keeps Pro on for ${trialLeft} more day${trialLeft === 1 ? "" : "s"}, and you'll see the button here.`
     : "Thanks! Checkout opens in the next update; you'll see it right here.";
+});
+// v2.4 payments: paste a key, see where Pro stands, remove the key. The "Payment complete" page opens by itself on success.
+const dayLong = (t: number) => new Date(t).toLocaleDateString(LANG === "en" ? "en-GB" : LANG, { day: "numeric", month: "short", year: "numeric" });
+async function drawKey() {
+  const st = await send<ProState>({ type: "licence-status" }); if (!st.ok) return;
+  const on = st.phase !== "none" && st.phase !== "ended";
+  $("key-off").hidden = st.phase === "none"; $("key-form").hidden = on; $("key-box").hidden = on;   // a working key: only "Remove" is offered
+  const lines: Record<Phase, string> = {
+    none: "", lifetime: "You have Pro for life. Thank you for supporting Tab Lifeboat.",
+    active: `You have Pro, ${planWord(st.kind)}. It renews or ends on ${dayLong(st.endsAt ?? 0)}.`,
+    soon: `You have Pro, ${planWord(st.kind)}. It renews or ends on ${dayLong(st.endsAt ?? 0)}.`,
+    grace: `Your Pro renewal is being processed. Pro stays on until ${dayLong(st.graceUntil ?? 0)}.`,
+    ended: `Your Pro ended on ${dayLong(st.endsAt ?? 0)}. Everything you saved is still here.`,
+  };
+  if (st.phase !== "none") { $("trial-state").textContent = lines[st.phase]; ($("key-box") as HTMLDetailsElement).open = st.phase === "ended"; }
+}
+$("key-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const key = $<HTMLInputElement>("key-in").value.trim(); const go = $<HTMLButtonElement>("key-go");
+  if (!key) { $("key-msg").textContent = "Paste the whole key from your receipt email (it starts with TLB1.)."; $("key-in").focus(); return; }
+  go.disabled = true; $("key-msg").textContent = "Checking your key…";
+  const r = await send<{ message?: string }>({ type: "licence-set", text: key }); go.disabled = false;
+  if (!r.ok) { $("key-msg").textContent = r.message || err(r.error); $("key-in").focus(); return; }
+  $<HTMLInputElement>("key-in").value = ""; $("key-msg").textContent = "Payment complete. Pro is on."; void refresh();
+});
+$("key-off").addEventListener("click", async () => {
+  if (!ask("Remove the licence key from this computer? Pro turns off here; everything you saved stays.")) return;
+  const r = await send({ type: "licence-clear" });
+  ($("key-box") as HTMLDetailsElement).open = true;   // the message sits in the box
+  $("key-msg").textContent = r.ok ? "Key removed. Pro is off on this computer; everything you saved is still here." : err(r.error);
+  void refresh();
 });
 let proSeen = false;
 new IntersectionObserver((es, ob) => { if (!proSeen && es.some((e) => e.isIntersecting)) { proSeen = true; ob.disconnect(); track("upgrade_viewed", { plan: planNow, trial_left: trialLeft }); } }, { threshold: 0.4 }).observe($("pro"));

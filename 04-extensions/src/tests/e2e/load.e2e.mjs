@@ -17,6 +17,9 @@ try {
   const id = new URL(sw.url()).host;
   const pg = await ctx.newPage(); await pg.setViewportSize({ width: 390, height: 900 });
   await pg.goto(`chrome-extension://${id}/popup.html`);
+  // v2.3: a fresh install opens the welcome tab (checked in v2.e2e); close it so timing is measured on the page in front
+  await pg.waitForTimeout(500); for (const p of ctx.pages()) if (p.url().endsWith("/welcome.html")) await p.close();
+  await pg.bringToFront();
   const msg = (m) => pg.evaluate((x) => chrome.runtime.sendMessage(x), m);
   const now = Date.now(); const day = 864e5;
   const tab = (i, s) => ({ url: `https://site${i % 97}.example.org/${s}/${i}?q=${"x".repeat(i % 40)}`, title: `${i % 7 ? "Page" : "పేజీ 🚀 <b>bold</b>"} ${i} ${"long ".repeat(i % 3 ? 1 : 60)}` });

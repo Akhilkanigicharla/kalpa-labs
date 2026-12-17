@@ -1,6 +1,6 @@
 # Engineering checks: finops-site
 
-Standard: `00-hq/design/ENGINEERING-CHECKS.md` (113) + `UX-PATTERNS.md` (20) + `SEO-CHECKS.md` (20).
+Standard: `00-hq/design/ENGINEERING-CHECKS.md` (123) + `UX-PATTERNS.md` (20) + `SEO-CHECKS.md` (20) + `DESIGN-POLISH.md` (17).
 Machine rows come from `python3 00-hq/tools/eng_check.py finops-site --md`; the rest are filled by hand.
 
 ## Automatic checks
@@ -23,9 +23,19 @@ Machine rows come from `python3 00-hq/tools/eng_check.py finops-site --md`; the 
 | Pagination + Limits (every list read has limit= or pages) | PASS | no unbounded list reads |
 | Failover (AI calls fall back to another model or a fixed reply) | PASS | no AI calls |
 | Graceful Degradation (browser fetch failures are caught) | PASS | 1 file(s) call the server, all catch errors |
-| Performance Budgets (page + JS < 250 KB) | PASS | index.html: 30 KB |
+| Performance Budgets (page + JS < 250 KB) | PASS | index.html: 31 KB |
+| Timeouts (every server fetch() call has signal: AbortSignal.timeout) | PASS | 4 server file(s) checked per call |
+| Email Normalisation (trim + lowercase before storing or looking up) | PASS | no hit |
+| Real Names (apostrophes, accents, Indian scripts pass) | PASS | no hit |
+| Relay and Alias Emails (Hide My Email, plus-addresses, long domains pass) | PASS | no hit |
+| CORS Lockdown (no wildcard origin on routes that read a login) | PASS | no hit |
+| Debug Mode Off in Production | PASS | no hit |
+| Phone Photo Uploads (iPhone HEIC accepted: accept="image/*" or lists heic) | PASS | no photo input that shuts out HEIC |
+| Authentication: login safety (tokens, JWT, roles, OTP, default passwords, account-exists replies) | PASS | no token in localStorage, JWTs verified, no default passwords |
+| Cookies, logs, redirects (COOKIE-FLAGS, LOG-SECRET, OPEN-REDIRECT) | PASS | no cookie missing HttpOnly/Secure/SameSite, no secret logged, no request-built redirect |
+| Injection (PATH-TRAVERSAL, TLS-OFF, SQL-STRING, CMD-INJECTION) | PASS | no request-built file path, TLS check left on, no string-built SQL or shell command |
 
-## All 113 items (fill: done / not relevant + why / missing + roadmap id)
+## All 123 items (fill: done / not relevant + why / missing + roadmap id)
 
 | # | Item | Status |
 |---|---|---|
@@ -33,7 +43,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py finops-site --md`; the 
 | 2 | Rate Limiting | manual |
 | 3 | Environment Variables | manual |
 | 4 | Secrets Management | auto: PASS |
-| 5 | Authentication | manual |
+| 5 | Authentication | auto: PASS |
 | 6 | Authorization | manual |
 | 7 | Input Validation | manual |
 | 8 | HTTP Status Codes | manual |
@@ -46,7 +56,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py finops-site --md`; the 
 | 15 | CDNs | manual |
 | 16 | Logging | manual |
 | 17 | Monitoring | manual |
-| 18 | Timeouts | manual |
+| 18 | Timeouts | auto: PASS |
 | 19 | Exponential Backoff | manual |
 | 20 | Idempotency | manual |
 | 21 | Circuit Breakers | manual |
@@ -142,3 +152,13 @@ Machine rows come from `python3 00-hq/tools/eng_check.py finops-site --md`; the 
 | 111 | Pagination + Limits | done: no list reads |
 | 112 | Failover | not relevant: no AI calls |
 | 113 | Graceful Degradation | done: the X-ray upload page catches a failed call and shows a message (eng_check 113 PASS) |
+| 114 | Email Normalisation | auto: PASS |
+| 115 | Real Names | auto: PASS |
+| 116 | Phone Photo Uploads | auto: PASS |
+| 117 | Payment After Lost Signal | not relevant: no online payment |
+| 118 | Delete Account and Data | done: X-ray uploads deleted after 14 days |
+| 119 | Relay and Alias Emails | auto: PASS |
+| 120 | CORS Lockdown | auto: PASS |
+| 121 | Debug Mode Off in Production | auto: PASS |
+| 122 | Bot Check on Public Forms | done: honeypot on the X-ray form |
+| 123 | Private Storage Buckets | done: no public bucket |

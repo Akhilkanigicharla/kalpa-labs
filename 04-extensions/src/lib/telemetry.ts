@@ -32,7 +32,7 @@ export const EVENTS: Record<string, readonly (EnumKey | NumKey | "ok")[]> = {
   popup_opened: [], options_opened: ["section"],
   saved: ["scope", "where", "tabs", "groups", "windows"], saved_closed: ["scope", "tabs", "closed"],
   restored: ["scope", "where", "tabs", "ok"], tab_opened: ["where"], session_opened: ["where", "tabs"],
-  searched: ["where", "hits"], starred: ["ok"], copied_links: ["tabs"], renamed: [], deleted: ["where"], undo: [],
+  searched: ["where", "hits"], starred: ["ok"], copied_links: ["tabs"], renamed: [], note_saved: [], pro_activated: [], deleted: ["where"], undo: [],
   imported: ["format", "tabs", "sessions"], exported: ["kind"], backup_restored: ["sessions"],
   edited: [], pro_feature: ["feature"], trial_started: ["days"], trial_ended: [],
   upgrade_viewed: ["plan", "trial_left"], upgrade_clicked: ["bill", "plan"],

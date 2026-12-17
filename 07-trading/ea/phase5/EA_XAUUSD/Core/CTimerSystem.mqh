@@ -98,6 +98,7 @@ public:
    //--- Called from EA OnTimer() (every second)
    void OnTimerFire()
    {
+      Logger.Flush();                                              // A496: the log reached disk only when its buffer filled; since 12 Dec it never did
       if(!m_initialized) return;
       m_second_count++;
       m_minute_tick = false;

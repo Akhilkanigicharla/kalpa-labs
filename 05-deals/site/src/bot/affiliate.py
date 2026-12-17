@@ -9,7 +9,8 @@ affiliate sign-ups are paused (cuelinks.com blog 26 May 2026; haulpack.com 5 Sep
 
 Secrets (Akhil adds them himself in GitHub > Settings > Secrets and variables > Actions; never in chat or files):
   CUELINKS_API_KEY      key with the write:links scope (cuelinks.com/api-key)
-  CUELINKS_CHANNEL_ID   optional number of the Telegram channel registered in Cuelinks
+  CUELINKS_CHANNEL_ID   optional; defaults to 342231, the "Telugu Deals" Telegram channel (t.me/Telugudeals2027),
+                        shown Verified in Akhil's Cuelinks My Channels on 13 Dec 2026 (not a secret)
 
 No key = no change: deals keep whatever link the team typed (EarnKaro links made in the app still work).
 A link is used only if Cuelinks says it earns (`affiliated: true`) AND following its redirects lands on the same
@@ -23,7 +24,31 @@ import urllib.request
 
 API = "https://developers.cuelinks.com/pub_api/v3/links/convert"
 USER_AGENT = "KalpaDealsLinkCheck/1.0 (affiliate link check before posting)"
+
+# Which stores the Cuelinks agent may make links for, read from each store's Cuelinks campaign page on 13 Dec 2026
+# (cuelinks.com/campaigns/<store>-affiliate-program, fields "Social media" and Allowed/Disallowed Media).
+# telegram=False: Cuelinks forbids Telegram/social promotion for that store, so the agent never makes its link;
+#   the team may still post it with an EarnKaro app link (EarnKaro's own 2026 store pages allow Telegram).
+# shorten=False: the store forbids cloaked or masked links (Amazon: "You will not cloak, hide..."), so we post the
+#   full tracking link, not a short one.
+# A store not listed here is refused until its terms are checked. See 05-deals/docs/affiliate-links.md.
+STORES = {
+    "flipkart.com":       {"name": "Flipkart",  "telegram": True,  "shorten": True},
+    "amazon.in":          {"name": "Amazon",    "telegram": True,  "shorten": False},
+    "tatacliq.com":       {"name": "Tata CLiQ", "telegram": True,  "shorten": True},
+    "boat-lifestyle.com": {"name": "boAt",      "telegram": True,  "shorten": True},
+    "myntra.com":         {"name": "Myntra",    "telegram": False, "shorten": True},
+    "ajio.com":           {"name": "Ajio",      "telegram": False, "shorten": True},  # also "API traffic" not allowed
+    "nykaa.com":          {"name": "Nykaa",     "telegram": False, "shorten": True},
+}
+
+
+def store_of(url: str) -> str:
+    """The STORES key for a URL, or "" if the store is not one we checked."""
+    host = (urllib.parse.urlsplit(url).hostname or "").lower().rstrip(".")
+    return next((s for s in STORES if host == s or host.endswith("." + s)), "")
 MAX_HOPS = 8
+TELEGRAM_CHANNEL_ID = "342231"  # Cuelinks channel id of Telugu Deals (Telegram, Verified 13 Dec 2026)
 
 
 class LinkError(Exception):
@@ -52,8 +77,14 @@ def convert(product_page: str, env: dict, post=_http_post) -> str:
         raise LinkError("no CUELINKS_API_KEY secret")
     if not product_page.startswith("https://"):
         raise LinkError("product_page must be a full https:// address")
-    body = {"url": product_page, "shorten": True, "subid": "kalpa-telugu-deals"}
-    chan = (env.get("CUELINKS_CHANNEL_ID") or "").strip()
+    store = store_of(product_page)
+    if not store:
+        raise LinkError("store not on the checked list (terms not read yet)")
+    rule = STORES[store]
+    if not rule["telegram"]:
+        raise LinkError(f"{rule['name']} does not allow Telegram promotion through Cuelinks; use an EarnKaro app link")
+    body = {"url": product_page, "shorten": rule["shorten"], "subid": "kalpa-telugu-deals"}
+    chan = (env.get("CUELINKS_CHANNEL_ID") or "").strip() or TELEGRAM_CHANNEL_ID
     if chan:
         if not chan.isdigit():
             raise LinkError("CUELINKS_CHANNEL_ID must be a number")
@@ -61,21 +92,60 @@ def convert(product_page: str, env: dict, post=_http_post) -> str:
     data = (post(API, body, {"Authorization": f"Token {key}", "Content-Type": "application/json",
                              "User-Agent": USER_AGENT}) or {}).get("data") or {}
     if data.get("affiliated") is not True:
-        raise LinkError("Cuelinks says this link would not earn (campaign inactive or account needs approval)")
-    link = str(data.get("short_url") or data.get("tracking_url") or "")
+        camp = data.get("campaign") or {}
+        seen = f"campaign matched: {camp.get('name')}" if camp.get("name") else "no campaign matched"
+        raise LinkError(f"Cuelinks says this link would not earn ({seen}; campaign inactive or account needs approval)")
+    link = str((data.get("short_url") if rule["shorten"] else None) or data.get("tracking_url") or "")
     if not link.startswith("https://"):
         raise LinkError("Cuelinks returned no https link")
     return link
+
+
+SHORT_HOST = "clnk.in"  # Cuelinks' own short links (developers.cuelinks.com links/convert, read 17 Dec 2026)
+
+
+def short_link(tracking_link: str, env: dict, post=_http_post, landing: str = "") -> str:
+    """17 Dec 2026 (Akhil: the deal links "look fishy", shorten them): the offer's own store address, converted again by
+    Cuelinks with shorten=true, gives a short link like https://fkrt.clnk.in/xY7z that earns for the same channel.
+    Cuelinks' own shortener, not a public one: tracking stays with the network and no third party sees the clicks.
+    Only stores whose terms allow short links (shorten=True; Amazon never). Raises LinkError when there is none."""
+    q = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(tracking_link).query))
+    dest = q.get("url", "") or landing  # landing: where the link's redirects end, when it names no url=
+    store = store_of(dest)
+    if not store or not STORES[store]["shorten"]:
+        raise LinkError("this store's terms do not allow a short link")
+    link = convert(dest, env, post)
+    host = (urllib.parse.urlsplit(link).hostname or "").lower()
+    if not (host == SHORT_HOST or host.endswith("." + SHORT_HOST)):
+        raise LinkError(f"Cuelinks gave no {SHORT_HOST} short link")
+    return link
+
+
+GO_BASE = "https://kalpalabs.dpdns.org/go/"  # 00-hq/site/netlify.toml: /go/<code> -> https://clnk.in/<code>
+GO_CODE = re.compile(r"[A-Za-z0-9]{3,16}")
+
+
+def kalpa_link(short: str) -> str:
+    """17 Dec 2026 (Akhil picked a short link on Kalpa's own site): https://clnk.in/E8g3 -> https://kalpalabs.dpdns.org/go/E8g3,
+    or '' when the link is not a bare clnk.in code. The caller still checks the /go/ address really redirects there."""
+    u = urllib.parse.urlsplit(short)
+    code = u.path.strip("/")
+    if u.scheme != "https" or (u.hostname or "").lower() != SHORT_HOST or u.query or not GO_CODE.fullmatch(code):
+        return ""
+    return GO_BASE + code
 
 
 def _item_key(url: str):
     """Store + product id, so two different URLs of the same product match."""
     p = urllib.parse.urlsplit(url)
     host = (p.hostname or "").lower()
-    store = next((s for s in ("flipkart.com", "amazon.in", "myntra.com", "ajio.com") if host == s or host.endswith("." + s)), host)
+    store = store_of(url) or host
     q = dict(urllib.parse.parse_qsl(p.query))
     m = (re.search(r"/p/(itm[0-9a-z]+)", p.path) or re.search(r"/(?:dp|gp/product)/([A-Z0-9]{10})", p.path)
-         or re.search(r"/(\d{5,})/buy", p.path))
+         or re.search(r"/(\d{5,})/buy", p.path)  # Myntra
+         or re.search(r"/p-(mp\d+)", p.path)  # Tata CLiQ
+         or re.search(r"/products/([a-z0-9-]+)", p.path)  # boAt (Shopify)
+         or re.search(r"/p/(\d+)", p.path))  # Nykaa
     return store, (q.get("pid") or (m.group(1) if m else p.path.rstrip("/")))
 
 
@@ -141,3 +211,25 @@ def fill_links(deals: list, env: dict, out=print, post=_http_post, hop=_next_hop
         out(f"{d['id']}: affiliate link made and checked")
         keep.append(d)
     return keep
+
+
+def check(product_page: str, env: dict, out=print, post=_http_post, hop=_next_hop) -> int:
+    """One-time check (13 Dec 2026): make one link with the saved key and confirm it earns and opens the same
+    product. Posts nothing. Prints no key. Exit 0 = good, 1 = not good."""
+    try:
+        link = convert(product_page, env, post)
+    except LinkError as e:
+        out(f"CHECK FAILED: {e}")
+        return 1
+    ok = lands_on(link, product_page, hop)
+    out(f"Cuelinks says the link earns: yes\nLink: {link}\nOpens the same product: {'yes' if ok else 'NO'}")
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    import os
+    import sys
+    if len(sys.argv) == 3 and sys.argv[1] == "--check":
+        sys.exit(check(sys.argv[2], os.environ))
+    print("usage: python affiliate.py --check <product page URL>")
+    sys.exit(2)

@@ -1,0 +1,18 @@
+{
+ "tg_offset": 492694388,
+ "paused": false,
+ "telegram_channel": {
+  "id": "-1005948662582",
+  "title": "Kalpa Labs",
+  "link": "https://t.me/kalpalabs"
+ },
+ "leads": {},
+ "tokens": {},
+ "channel_candidates": {
+  "-1005948662582": {
+   "id": "-1005948662582",
+   "title": "Kalpa Labs",
+   "link": "https://t.me/kalpalabs"
+  }
+ }
+}

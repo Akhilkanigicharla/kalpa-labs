@@ -22,7 +22,7 @@ written next to it, because providers change.
 | 3 | Payment pending (UPI collect, bank delay) | "Payment received, confirming with your bank" | Unlock only on the provider's success event; never on the button press |
 | 4 | Payment failed or cancelled | Plain reason from the provider and "Nothing was charged" when true | Nothing unlocks; the cart is kept so they can try again |
 | 5 | Renewal succeeded | Nothing (no nagging); receipt email from the provider | New end date |
-| 6 | Renewal late (India: card and UPI renewals wait 24–48 h after the bank's pre-debit notice) | "Your renewal is being processed. Pro stays on until {date}" | Grace days: 2 for weekly, 3 for monthly and longer |
+| 6 | Renewal late (India: Dodo debits card and UPI renewals 48–51 h after the renewal date, docs read 17 Dec 2026) | "Your renewal is being processed. Pro stays on until {date}" | 3 grace days on every plan (weekly was 2 before 2.6, too short for India) |
 | 7 | Renewal failed after grace | "Your Pro ended on {date}. Everything you saved is still here" | Paid features stop; no data is deleted or held back |
 | 8 | Last days of a timed plan | One calm line with the date, no countdown or red | Shown in the product; the provider's own reminder email covers the rest |
 | 9 | Cancel | Cancel from the receipt email or the provider's customer portal, as easy as buying | Access runs to the end of the period already paid |

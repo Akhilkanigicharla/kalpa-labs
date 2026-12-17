@@ -18,11 +18,12 @@ describe("proState: the life of a plan", () => {
   });
   it("after the end date, inside the grace days: grace (Pro stays on while the bank's renewal goes through)", () => {
     const s = proState(lic("week", NOW - D), NOW);
-    expect(s.phase).toBe("grace"); expect(s.graceUntil).toBe(NOW + D);   // a week gets 2 grace days
+    expect(s.phase).toBe("grace"); expect(s.graceUntil).toBe(NOW + 2 * D);   // v2.6: a week gets 3 grace days too (India debits 48-51 h late)
     expect(proState(lic("month", NOW - 3 * D), NOW).phase).toBe("grace");   // a month gets 3
   });
   it("past the grace days: ended", () => {
-    expect(proState(lic("week", NOW - 2 * D - 1), NOW).phase).toBe("ended");
+    expect(proState(lic("week", NOW - 2.5 * D), NOW).phase).toBe("grace");   // 60 h after renewal day: still on
+    expect(proState(lic("week", NOW - 3 * D - 1), NOW).phase).toBe("ended");
     expect(proState(lic("month", NOW - 3 * D - 1), NOW).phase).toBe("ended");
   });
   it("plan words", () => expect(["week", "month", "year", "lifetime"].map((k) => planWord(k as Licence["kind"]))).toEqual(["weekly", "monthly", "yearly", "for life"]));

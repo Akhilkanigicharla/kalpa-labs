@@ -17,10 +17,11 @@ export type LicenceCheck = { ok: true; licence: Licence } | { ok: false; reason:
 
 export const PREFIX = "TLB1";
 export const MAX_KEY = 1024;
-/** A renewal comes a little late sometimes: Pro keeps working for 3 days after exp. Indian card and UPI renewals wait
- *  24-48 hours after the bank's pre-debit notice (research 12 Dec 2026), so a weekly key gets 2 days, the rest 3. */
+/** A renewal comes a little late sometimes: Pro keeps working for 3 days after exp, on every plan. Dodo's India docs
+ *  (read 17 Dec 2026, docs.dodopayments.com/features/payment-methods/india) say an Indian card or UPI renewal is debited
+ *  48-51 hours after the renewal date, so the 2 days a weekly key had before v2.6 could lock out a paying buyer. */
 export const GRACE_MS = 3 * 864e5;
-export const graceFor = (kind: LicenceKind) => (kind === "week" ? 2 * 864e5 : GRACE_MS);
+export const graceFor = (_kind: LicenceKind) => GRACE_MS;
 
 const b64urlToBytes = (s: string): Uint8Array | null => {
   if (!/^[A-Za-z0-9_-]+$/.test(s)) return null;

@@ -189,4 +189,5 @@ export const FR: Listed = {
   615: "Prix",
   616: "Si tu achètes l'offre à vie, ton offre hebdomadaire ou mensuelle ne se renouvelle plus.",
   617: "Tu as déjà Pro à vie sur cet ordinateur.",
+  618: "$1 enregistrées · une nouvelle copie toutes les 5 minutes",
 };

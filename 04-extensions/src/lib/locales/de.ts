@@ -189,4 +189,5 @@ export const DE: Listed = {
   615: "Preise",
   616: "Wenn du „Lebenslang“ kaufst, verlängert sich dein Wochen- oder Monatsplan nicht mehr.",
   617: "Du hast auf diesem Computer bereits Pro auf Lebenszeit.",
+  618: "$1 gesichert · alle 5 Minuten eine neue Kopie",
 };

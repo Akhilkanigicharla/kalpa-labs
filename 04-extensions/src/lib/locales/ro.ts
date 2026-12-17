@@ -454,4 +454,5 @@ export const RO: Dict = {
   "Prices": "Prețuri",
   "Buying lifetime stops your weekly or monthly plan from renewing.": "Dacă cumperi planul pe viață, planul săptămânal sau lunar nu se mai reînnoiește.",
   "You already have Pro for life on this computer.": "Ai deja Pro pe viață pe acest calculator.",
+  "{t} saved · a new copy every 5 minutes": "$1 salvate · o copie nouă la fiecare 5 minute",
 };

@@ -189,4 +189,5 @@ export const ES: Listed = {
   615: "Precios",
   616: "Si compras el plan de por vida, tu plan semanal o mensual deja de renovarse.",
   617: "Ya tienes Pro de por vida en este ordenador.",
+  618: "$1 guardadas · una copia nueva cada 5 minutos",
 };

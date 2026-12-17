@@ -189,4 +189,5 @@ export const PT: Listed = {
   615: "Preços",
   616: "Se você comprar o vitalício, seu plano semanal ou mensal deixa de renovar.",
   617: "Você já tem Pro vitalício neste computador.",
+  618: "$1 salvas · uma cópia nova a cada 5 minutos",
 };

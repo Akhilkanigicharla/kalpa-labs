@@ -2891,7 +2891,7 @@
   "priority": "P2",
   "status": "todo",
   "created": "2026-12-17T10:50:00Z",
-  "tries": 0,
+  "tries": 1,
   "kind": "long",
   "context_chars": 30000,
   "id": "K425",
@@ -2901,7 +2901,17 @@
    "03-kits/exam-kits/memory/ts-dsc-sgt.json#L684-L710"
   ],
   "title": "A418 goldfish review: TS DSC SGT Part VII Social memory notes 41-45 (an economics teacher's read)",
-  "details": "The excerpt holds 5 notes (types of economies; national income and HDI; budget, taxes and deficits; money and money supply; banking and RBI), each with 'en' and 'te'. Read as a school economics teacher (SCERT Telangana Classes 9-10 and Intermediate). Write exactly 5 numbered rows, one per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu does not match the English or uses odd economics terms. Do not invent errors; write ok when it is right."
+  "details": "The excerpt holds 5 notes (types of economies; national income and HDI; budget, taxes and deficits; money and money supply; banking and RBI), each with 'en' and 'te'. Read as a school economics teacher (SCERT Telangana Classes 9-10 and Intermediate). Write exactly 5 numbered rows, one per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu does not match the English or uses odd economics terms. Do not invent errors; write ok when it is right.",
+  "updated": "2026-12-17T13:13:26Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 3,
+   "complete": 2,
+   "rules": 4
+  },
+  "vigil_notes": "FIX:\n- Change \"pages 36–40\" to \"notes 41-45\" to match the task.\n- Remove \"faithful to SCERT Telangana and Intermediate syllabi\" as it is not in the repo files (UNVERIFIED).\n- Remove \"★★★★☆\" rating as it is an invented result not in the repo files.\n- Remove \"A418 goldfish review\" reference if present in final output (not in draft, but ensure no external context leaks).\n- Ensure no personal data or invented customer results are implied by the \"teacher's read\" persona if it implies a real person's opinion not in repo."
  },
  {
   "world": "b3",
@@ -2970,5 +2980,32 @@
   ],
   "title": "A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' English lines 11-15",
   "details": "Exact lines: 11 'English: Development of Language skills: (a) Listening, Speaking, Reading & Writing (LSRW) (b) Communicative skills'; 12 'English: Approaches, Methods and Techniques of Teaching English, Remedial Teaching'; 13 'English: Teaching of Structures and Vocabulary items'; 14 'English: Teaching Learning Materials in English'; 15 'English: Curriculum & Textbooks'. Write 5 rows per line (25 rows): n | line | fact (D.El.Ed English methodology: e.g. Direct Method, Structural Approach, CLT, names and years only if sure) | source or UNVERIFIED | confidence. Only these 5 lines; nothing on general pedagogy."
+ },
+ {
+  "id": "R-b3-tip-20261217",
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "title": "Daily study tip post for exam-kit students (English + Telugu)",
+  "details": "One short, friendly 'how to remember' tip (spaced recall, active recall, chunking etc.) for an AP/TS state, bank or central govt exam, in English and Telugu script. Do NOT name Japanese/Chinese methods or use their words. No syllabus facts unless they are in the repo files.",
+  "status": "review",
+  "read": [
+   "03-kits/README.md",
+   "03-kits/PLAN.md"
+  ],
+  "created": "2026-12-17T00:00:00Z",
+  "recurring": "tip",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-17T13:11:32Z",
+  "kind": "indic",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b3-tip-20261217.md"
  }
 ]

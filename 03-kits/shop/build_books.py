@@ -111,6 +111,7 @@ def build(out=S.DIST, base=None):
         S.CSS = css0
     for f in ("tap.css", "tap.js"):                      # Kalpa tap feedback, the same copy build_shop.py ships
         shutil.copy(S.ROOT / "00-hq" / "design" / f, out / f)
+    S.copy_fonts(out)                                     # S.page() points at /fonts/: ship them when books build alone
     sm = out / "sitemap.xml"                              # build_shop.py wrote it: add the book pages once
     if sm.exists():
         t = sm.read_text(encoding="utf-8")

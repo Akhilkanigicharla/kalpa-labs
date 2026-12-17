@@ -1,22 +1,22 @@
 # Review queue, best first (made by review_queue.py, A479)
 
-158 drafts wait for review: advisory 2, b1 40, b2 10, b3 2, b4 15, b5 18, b6 13, b7 7, b8 7, hq 43, legal 1.
-3 have claim-check flags (fix before use). Read from the top; stop when time runs out.
+155 drafts wait for review: advisory 2, b1 41, b2 10, b3 1, b4 15, b5 14, b6 13, b7 8, b8 7, hq 43, legal 1.
+2 have claim-check flags (fix before use). Read from the top; stop when time runs out.
 
 | # | Draft | World | Agent | Score | Flags | Age |
 |---|---|---|---|---|---|---|
-| 1 | [R-b1-post-20261213](R-b1-post-20261213.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | 5/5/5/5 |  | 0 d |
-| 2 | [K424](K424.md) A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' l | b3 | Echo | 5/4/5/5 |  | 0 d |
-| 3 | [K422](K422.md) A418 research: facts for TS DSC SGT Part VII 'Social Studies (content) | b3 | Echo | 5/4/4/5 |  | 0 d |
-| 4 | [R-b1-post-20261212](R-b1-post-20261212.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 1 d |
-| 5 | [R-b1-post-20261211](R-b1-post-20261211.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 2 d |
-| 6 | [R-b1-post-20261210](R-b1-post-20261210.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 3 d |
-| 7 | [R-b1-post-20261209](R-b1-post-20261209.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 4 d |
-| 8 | [K312](K312.md) A133 follow-up: review the Telugu words on the salon onboarding form | b1 | Kavi | - |  | 4 d |
-| 9 | [K313](K313.md) A134 follow-up: review the Telugu words in the BotBhai owner app | b1 | Kavi | - |  | 4 d |
-| 10 | [K316](K316.md) A135 follow-up: full Telugu version of the 8 BotBhai policy pages | b1 | Kavi | - |  | 4 d |
-| 11 | [K319](K319.md) A136 Telugu review: team activity feed words | b1 | Kavi | - |  | 4 d |
-| 12 | [K320](K320.md) A136 goldfish review: abuse cases for the agent approval feed | b1 | Vigil | - |  | 4 d |
-| 13 | [K273](K273.md) A349 prep: one-year retention notice text (English + Telugu) | b1 | Research | - |  | 5 d |
-| 14 | [K275](K275.md) A123 prep: MoneyPrinterTurbo facts for a Kalpa Shorts maker | b1 | Research | - |  | 5 d |
-| 15 | [K285](K285.md) A155: check the 25 growth-agent messages (Telugu, Hindi, Tenglish, Hin | b1 | Translator | - |  | 5 d |
+| 1 | [R-b3-tip-20261217](R-b3-tip-20261217.md) Daily study tip post for exam-kit students (English + Telugu) | b3 | Echo | 5/5/5/5 |  | 0 d |
+| 2 | [R-b1-post-20261213](R-b1-post-20261213.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | 5/5/5/5 |  | 4 d |
+| 3 | [R-b1-post-20261212](R-b1-post-20261212.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 5 d |
+| 4 | [R-b1-post-20261211](R-b1-post-20261211.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 6 d |
+| 5 | [R-b1-post-20261210](R-b1-post-20261210.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 7 d |
+| 6 | [R-b1-post-20261209](R-b1-post-20261209.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 8 d |
+| 7 | [K312](K312.md) A133 follow-up: review the Telugu words on the salon onboarding form | b1 | Kavi | - |  | 8 d |
+| 8 | [K313](K313.md) A134 follow-up: review the Telugu words in the BotBhai owner app | b1 | Kavi | - |  | 8 d |
+| 9 | [K316](K316.md) A135 follow-up: full Telugu version of the 8 BotBhai policy pages | b1 | Kavi | - |  | 8 d |
+| 10 | [K319](K319.md) A136 Telugu review: team activity feed words | b1 | Kavi | - |  | 8 d |
+| 11 | [K320](K320.md) A136 goldfish review: abuse cases for the agent approval feed | b1 | Vigil | - |  | 8 d |
+| 12 | [K273](K273.md) A349 prep: one-year retention notice text (English + Telugu) | b1 | Research | - |  | 9 d |
+| 13 | [K275](K275.md) A123 prep: MoneyPrinterTurbo facts for a Kalpa Shorts maker | b1 | Research | - |  | 9 d |
+| 14 | [K285](K285.md) A155: check the 25 growth-agent messages (Telugu, Hindi, Tenglish, Hin | b1 | Translator | - |  | 9 d |
+| 15 | [R-b1-post-20261208](R-b1-post-20261208.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 9 d |

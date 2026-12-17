@@ -427,5 +427,33 @@
   "playbook": "testing-reality-checker",
   "updated": "2026-12-11T18:41:13Z",
   "output": "00-hq/knowledge/R-b6-security-20261212.md"
+ },
+ {
+  "id": "R-b6-outreach-20261217",
+  "world": "b6",
+  "priority": "P1",
+  "owner": "Doot",
+  "title": "Outreach drafts for AI FinOps + guardrails (first-10-customers plan)",
+  "details": "Follow the first-10 plan for b6 in the go-to-market sheet. Write two public replies for founders who already posted about high LLM bills: a useful cost tip with numbers from the repo's sample X-ray, then one line offering a free pilot. Never say certified. Legal in India: no cold calls or SMS (TRAI), WhatsApp only to people who opted in, no scraping of Google Maps, Justdial or Instagram, disclose that Kalpa Labs made the product. Use no personal names or numbers; leave [name] placeholders. Under 80 words per message. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
+  "status": "todo",
+  "read": [
+   "00-hq/marketing/gtm/README.md",
+   "06-finops/README.md"
+  ],
+  "created": "2026-12-17T00:00:00Z",
+  "recurring": "outreach",
+  "playbook": "sales-offer-lead-gen-strategist",
+  "updated": "2026-12-17T13:09:04Z",
+  "kind": "reasoning",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 3,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 2
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Mark the token‑cost figures (₹0.02/1k vs ₹0.45/1k) as UNVERIFIED or remove them, as they are not in the repo.\n- Ensure any price‑related statements are either verified in the repo or flagged UNVERIFIED.\n- Eliminate any implied “sale” language; keep only the free‑pilot offer.\n- Re‑phrase “3 free AI cost + DPDP pilots” to match the repo wording “3 free pilots”.\n- Retain the [name] placeholder and avoid any personal data."
  }
 ]

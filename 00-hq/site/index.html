@@ -45,7 +45,7 @@
 *{box-sizing:border-box}
 html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;overflow-x:clip;background:var(--bg);color:var(--fg);font:400 17px/1.55 var(--f-body);
- background-image:linear-gradient(var(--sky),var(--bg) 900px);background-repeat:no-repeat}
+ background-image:linear-gradient(var(--sky),color-mix(in srgb,var(--sky) 70%,var(--bg)) 270px,color-mix(in srgb,var(--sky) 35%,var(--bg)) 540px,color-mix(in srgb,var(--sky) 10%,var(--bg)) 765px,var(--bg) 900px);background-repeat:no-repeat}
 a{color:var(--accent)}
 img,svg{max-width:100%}
 .wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
@@ -74,7 +74,7 @@ html:not([lang=te]) .lang button[data-lang=te]{font-family:"Anek Latin",ui-sans-
 .snd svg{width:20px;height:20px}.snd .w{display:none}.snd[aria-pressed=true]{background:var(--hero);color:var(--hero-fg);border-color:var(--hero)}.snd[aria-pressed=true] .w{display:inline}.snd[aria-pressed=true] .x{display:none}
 @media (max-width:860px){nav.links{display:none}.lang{margin-left:auto}header .btn-cta{display:none}}
 /* hero */
-.hero{background:radial-gradient(70% 75% at 78% 42%,color-mix(in srgb,var(--leaf) 20%,transparent),transparent 70%),var(--panel);color:var(--fg);position:relative;overflow:hidden;border-bottom:1px solid var(--rule)}
+.hero{background:radial-gradient(70% 75% at 78% 42%,color-mix(in srgb,var(--leaf) 20%,transparent),color-mix(in srgb,var(--leaf) 13%,transparent) 22%,color-mix(in srgb,var(--leaf) 6%,transparent) 44%,color-mix(in srgb,var(--leaf) 2%,transparent) 58%,transparent 70%),var(--panel);color:var(--fg);position:relative;overflow:hidden;border-bottom:1px solid var(--rule)}
 .temple{height:12px;background:radial-gradient(circle at 6px 3px,var(--gold) 2.2px,transparent 2.6px) 0 0/12px 12px repeat-x,
  radial-gradient(ellipse 4px 2.4px at 6px 3px,var(--leaf) 90%,transparent) 0 6px/12px 6px repeat-x}
 .hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:2rem;align-items:center;padding-block:clamp(28px,5vw,64px);position:relative;z-index:1}
@@ -292,6 +292,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-bet
 .mbar{display:none}
 @media (max-width:760px){html{scroll-padding-bottom:calc(96px + var(--badge-h,0px))}.mbar{display:flex;position:fixed;left:0;right:0;bottom:var(--badge-h,0px);z-index:30;gap:8px;padding:12px max(12px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:var(--panel);border-top:1px solid var(--rule)}
  .mbar .btn{flex:1;min-height:48px;font-size:15px}
+ .mbar{transition:transform .2s ease-out,visibility .2s}.mbar.mbar-off{transform:translateY(110%);visibility:hidden}
+ @media (prefers-reduced-motion:reduce){.mbar{transition:none}}
  footer{padding-bottom:calc(112px + var(--badge-h,0px))}
  #ask{scroll-margin-bottom:112px}}
 /* robot animations: Kalpa helper bots */
@@ -483,7 +485,7 @@ main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:aut
    <p class="hp"><label>Company <input name="company" tabindex="-1" autocomplete="off"></label></p>
    <label><span data-i="l_interest">I'm interested in</span>
     <select name="interest" id="interest" style="min-height:48px;border-radius:12px;border:1px solid var(--rule);background:var(--panel);color:var(--fg);padding:0 .75rem;font:400 16px var(--f-body)">
-     <option value="salon" data-i="o_salon">BotBhai for my gym, salon or real estate business (free pilot)</option>
+     <option value="salon" data-i="o_salon">BotBhai free pilot for my business</option>
      <option value="kits" data-i="o_kits">Exam / money kits</option>
      <option value="other" data-i="o_other">Something else</option>
     </select></label>
@@ -529,6 +531,6 @@ main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:aut
 </footer>
 <div class="mbar"><a class="btn btn-gold" href="#demo" data-i="mb1">Chat with our AI</a><a class="btn btn-ghost" href="#founding" data-i="mb2">Free 14-day pilot</a></div>
 
-<script src="app.js?v=0245649e" defer></script>
+<script src="app.js?v=74ce6110" defer></script>
 </body>
 </html>

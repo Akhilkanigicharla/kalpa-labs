@@ -446,4 +446,9 @@ export const RO: Dict = {
   "The last daily backup file couldn't be saved. Use Download backup file above for now.": "Ultimul fișier zilnic de rezervă nu a putut fi salvat. Deocamdată folosește „Descarcă fișierul de rezervă” de mai sus.",
   "A backup from one of your other computers couldn't be read, so it was skipped. Everything else synced.": "O copie de pe unul dintre celelalte calculatoare nu a putut fi citită, așa că a fost sărită. Restul s-a sincronizat.",
   "If something fails, it also says which part failed and a short fixed reason, such as \"Drive backup: offline\". Never the error text.": "Dacă ceva nu merge, spune și ce parte nu a mers și un motiv scurt și fix, de exemplu „copie Drive: fără internet”. Niciodată textul erorii.",
+  "This purchase was refunded, so Pro is off on this computer. Everything you saved stays.": "Această plată a fost rambursată, așa că Pro e oprit pe acest calculator. Tot ce ai salvat rămâne.",
+  "Your licence key is in the email from our payment partner.": "Cheia de licență e în emailul de la partenerul nostru de plată.",
+  "That doesn't look like a Tab Lifeboat key. Paste the whole licence key from your email.": "Nu pare o cheie Tab Lifeboat. Lipește toată cheia de licență din email.",
+  "Your key isn't ready yet. Try again in a minute.": "Cheia nu e gata încă. Încearcă din nou peste un minut.",
+  "Couldn't check that key right now. Check your connection and try again.": "Nu am putut verifica cheia acum. Verifică conexiunea și încearcă din nou.",
 };

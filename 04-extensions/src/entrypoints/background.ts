@@ -17,7 +17,7 @@ import { changedSince, isEmpty, mergeSessions, moveTab, removeTab, tabAt, versio
 import { toBookmarksHtml, exportName, toCsv, toMarkdown, toUrlList } from "../lib/export";
 import { checkMsg, errorText, fromUs, type Msg } from "../lib/messages";
 import { LICENCE_TEXT, publicJwk, verifyLicence, parseLicence } from "../lib/licence";
-import { externalKey, proState, replaces } from "../lib/pay";
+import { DODO_KEY, externalKey, LICENCE_API, proState, refreshDue, replaces } from "../lib/pay";
 import { backoffMs, batchBody, bucket, clean, cleanFeedback, enqueue, failWord, FLUSH_AT, POSTHOG, post, type Queued } from "../lib/telemetry";
 import { CAPS, clip, countTabs, fingerprint, iconUrls, newId, restorable, safeUrl, sameKey, type SavedTab, type Session } from "../lib/model";
 import { applyEdit, deleteForever, emptyTrash, getSession, undoEdit, LIMITS, listSessions, listTrash, pruneAuto, purgeTrash, putSession, restoreAll, trashAll, trashSession, undeleteSession } from "../lib/store";
@@ -51,6 +51,25 @@ async function licenceStatus(now = Date.now()) {
   const r = await verifyLicence(licence, LICENCE_PUB, now);
   if (r.ok) return proState(r.licence, now);
   return r.reason === "expired" ? proState(parseLicence(licence)?.payload ?? null, now) : proState(null, now);
+}
+/** v2.6: renewals and refunds. A weekly or monthly key is swapped for the newest one our server signed after Dodo
+ *  renewed the plan; a refunded or charged-back purchase ends Pro here. Only the key is sent (licence id, plan, dates).
+ *  No key, or no public key in this build: no request at all. */
+async function refreshLicence(now = Date.now()) {
+  if (!LICENCE_PUB) return;
+  const { licence, licCheckAt } = await browser.storage.local.get(["licence", "licCheckAt"]);
+  if (typeof licence !== "string" || !licence) return;
+  const lic = parseLicence(licence)?.payload ?? null;
+  if (!refreshDue(lic, num(licCheckAt), now)) return;
+  await browser.storage.local.set({ licCheckAt: now });
+  const r = (await fetch(LICENCE_API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ key: licence }), credentials: "omit", cache: "no-store" })
+    .then((x) => (x.ok ? x.json() : null)).catch(() => null)) as { state?: string; key?: unknown } | null;
+  if (!r || !lic) return;
+  if (r.state === "revoked") { await browser.storage.local.remove("licence"); await browser.storage.local.set({ licenceRevokedAt: now }); licCache = null; return; }
+  if (r.state === "newer" && typeof r.key === "string") {
+    const v = await verifyLicence(r.key, LICENCE_PUB, now);
+    if (v.ok && replaces(lic, v.licence)) { await browser.storage.local.set({ licence: r.key }); licCache = null; }   // quiet: a renewal needs no message
+  }
 }
 /** Snapshots made while Pro was on (trial or paid) keep the Pro history after it ends: the later of the trial's end and
  *  a paid plan's end (with its grace days). Promised on the Pro card: "nothing you saved is deleted". */
@@ -638,7 +657,7 @@ export default defineBackground(() => {
     if (a.name === "insights") { void activeDay().then(() => flush()); void setUninstall(); }
     if (a.name === "snapshot") void snapshot().catch((e) => { plainError(e); oops("snapshot", e); });   // a failed run leaves lastAutoRun old, so the warning shows; disk full says so
     else healthSoon();
-    if (a.name === "daily-backup") { void dailyBackup().catch(() => undefined); void purgeTrash().catch(() => undefined); }
+    if (a.name === "daily-backup") { void dailyBackup().catch(() => undefined); void purgeTrash().catch(() => undefined); void refreshLicence().catch(() => undefined); }
     if (a.name === "drive-backup") void driveOnce(false).catch(() => { /* error saved for the settings page */ }).finally(() => { void syncOnce().catch(() => {}); });
     if (a.name === "tab-rest") void restOnce().catch(() => {});
     if (a.name === "snooze") void wakeSnoozed().catch(() => {});
@@ -658,7 +677,7 @@ export default defineBackground(() => {
       if (cur === key) return reply({ ok: true });
       const c = typeof cur === "string" ? await verifyLicence(cur, LICENCE_PUB) : null;
       if (c?.ok && !replaces(c.licence, r.licence)) return reply({ ok: true });
-      await browser.storage.local.set({ licence: key }); await browser.storage.local.remove("plan"); licCache = null;
+      await browser.storage.local.set({ licence: key }); await browser.storage.local.remove(["plan", "licenceRevokedAt", "licCheckAt"]); licCache = null;
       await celebrate(); reply({ ok: true });
     })();
     return true;
@@ -686,14 +705,22 @@ export default defineBackground(() => {
           await track(msg.name ?? "", props && typeof props === "object" ? props : {}); return { ok: true };
         }
         case "licence-set": {   // the buyer pastes the key from their receipt; only a key that verifies is stored
-          const key = (msg.text ?? "").replace(/\s+/g, "");
+          let key = (msg.text ?? "").replace(/\s+/g, "");
+          if (!key.startsWith("TLB1.") && LICENCE_PUB && DODO_KEY.test(key)) {   // v2.6: the key Dodo emailed: swap it for ours
+            const x = (await fetch(LICENCE_API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ dodoKey: key }), credentials: "omit", cache: "no-store" })
+              .then((y) => (y.ok ? y.json() : null)).catch(() => null)) as { state?: string; key?: unknown } | null;
+            if (!x) return { ok: false, error: "offline", message: "Couldn't check that key right now. Check your connection and try again." };
+            if (x.state === "refunded") return { ok: false, error: "refunded", message: "This purchase was refunded, so Pro is off on this computer. Everything you saved stays." };
+            if (x.state !== "ready" || typeof x.key !== "string") return { ok: false, error: "waiting", message: x.state === "bad-key" ? LICENCE_TEXT.format : "Your key isn't ready yet. Try again in a minute." };
+            key = x.key;
+          }
           const r = await verifyLicence(key, LICENCE_PUB);
           if (!r.ok) return { ok: false, error: r.reason, message: LICENCE_TEXT[r.reason] };
-          await browser.storage.local.set({ licence: key }); await browser.storage.local.remove("plan");
+          await browser.storage.local.set({ licence: key }); await browser.storage.local.remove(["plan", "licenceRevokedAt", "licCheckAt"]);
           licCache = null; await celebrate();
           return { ok: true, kind: r.licence.kind, exp: r.licence.exp };
         }
-        case "licence-status": return { ok: true, ...(await licenceStatus()) };
+        case "licence-status": { void refreshLicence().catch(() => undefined); const { licenceRevokedAt } = await browser.storage.local.get("licenceRevokedAt"); return { ok: true, ...(await licenceStatus()), refundedAt: num(licenceRevokedAt) }; }
         case "licence-clear": { await browser.storage.local.remove("licence"); licCache = null; return { ok: true }; }
         case "insights-set": {
           const yes = msg.name === "yes";

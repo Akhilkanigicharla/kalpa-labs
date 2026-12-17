@@ -181,4 +181,9 @@ export const PT: Listed = {
   607: "Não foi possível salvar o último arquivo de backup diário. Por enquanto, use \"Baixar arquivo de backup\" acima.",
   608: "Não foi possível ler um backup de outro dos seus computadores, então ele foi ignorado. Todo o resto foi sincronizado.",
   609: "Se algo falhar, também diz qual parte falhou e um motivo curto e fixo, como \"backup no Drive: offline\". Nunca o texto do erro.",
+  610: "Esta compra foi reembolsada, então o Pro está desligado neste computador. Tudo o que você salvou continua aqui.",
+  611: "Sua chave de licença está no e-mail do nosso parceiro de pagamento.",
+  612: "Isso não parece uma chave do Tab Lifeboat. Cole a chave de licença completa do seu e-mail.",
+  613: "Sua chave ainda não está pronta. Tente de novo em um minuto.",
+  614: "Não foi possível verificar a chave agora. Confira sua conexão e tente de novo.",
 };

@@ -181,4 +181,9 @@ export const ES: Listed = {
   607: "No se pudo guardar el último archivo de copia diario. Por ahora usa «Descargar archivo de copia» más arriba.",
   608: "No se pudo leer una copia de otro de tus ordenadores, así que se omitió. Todo lo demás se sincronizó.",
   609: "Si algo falla, también indica qué parte falló y un motivo breve y fijo, como «copia en Drive: sin conexión». Nunca el texto del error.",
+  610: "Esta compra se reembolsó, así que Pro está desactivado en este ordenador. Todo lo que guardaste se queda.",
+  611: "Tu clave de licencia está en el correo de nuestro socio de pagos.",
+  612: "Eso no parece una clave de Tab Lifeboat. Pega la clave de licencia completa de tu correo.",
+  613: "Tu clave aún no está lista. Inténtalo de nuevo en un minuto.",
+  614: "No se pudo comprobar la clave ahora. Revisa tu conexión e inténtalo de nuevo.",
 };

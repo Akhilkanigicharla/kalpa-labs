@@ -181,4 +181,9 @@ export const DE: Listed = {
   607: "Die letzte tägliche Backup-Datei konnte nicht gespeichert werden. Nutze vorerst oben „Backup-Datei herunterladen“.",
   608: "Ein Backup von einem deiner anderen Computer konnte nicht gelesen werden und wurde übersprungen. Alles andere wurde synchronisiert.",
   609: "Wenn etwas fehlschlägt, sagt es auch, welcher Teil betroffen war, mit einem kurzen festen Grund wie „Drive-Backup: offline“. Nie den Fehlertext.",
+  610: "Dieser Kauf wurde erstattet, deshalb ist Pro auf diesem Computer aus. Alles Gespeicherte bleibt.",
+  611: "Dein Lizenzschlüssel steht in der E-Mail unseres Zahlungspartners.",
+  612: "Das sieht nicht wie ein Tab-Lifeboat-Schlüssel aus. Füge den ganzen Lizenzschlüssel aus deiner E-Mail ein.",
+  613: "Dein Schlüssel ist noch nicht bereit. Versuch es in einer Minute noch einmal.",
+  614: "Der Schlüssel konnte gerade nicht geprüft werden. Prüfe deine Verbindung und versuch es noch einmal.",
 };

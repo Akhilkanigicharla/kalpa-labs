@@ -72,7 +72,7 @@ export async function verifyLicence(key: string, pub: JsonWebKey | null, now = D
 
 export const LICENCE_TEXT: Record<Exclude<LicenceCheck, { ok: true }>["reason"], string> = {
   "not-ready": "Licence keys open when Pro goes on sale.",
-  format: "That doesn't look like a Tab Lifeboat key. Paste the whole key from your receipt email (it starts with TLB1.).",
+  format: "That doesn't look like a Tab Lifeboat key. Paste the whole licence key from your email.",
   signature: "This key isn't valid. Check you pasted all of it, or reply to your receipt email and we'll help.",
   expired: "This key has run out. Renew Pro to keep it going; everything you saved stays here.",
 };

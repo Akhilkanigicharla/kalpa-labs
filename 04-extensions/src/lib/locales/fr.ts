@@ -181,4 +181,9 @@ export const FR: Listed = {
   607: "Le dernier fichier de sauvegarde quotidien n'a pas pu être enregistré. Pour l'instant, utilise « Télécharger le fichier de sauvegarde » plus haut.",
   608: "Une sauvegarde d'un de tes autres ordinateurs n'a pas pu être lue, elle a donc été ignorée. Tout le reste est synchronisé.",
   609: "Si quelque chose échoue, il indique aussi quelle partie a échoué et une courte raison fixe, comme « sauvegarde Drive : hors ligne ». Jamais le texte de l'erreur.",
+  610: "Cet achat a été remboursé, donc Pro est désactivé sur cet ordinateur. Tout ce que tu as enregistré reste là.",
+  611: "Ta clé de licence est dans l'e-mail de notre partenaire de paiement.",
+  612: "Ça ne ressemble pas à une clé Tab Lifeboat. Colle la clé de licence complète de ton e-mail.",
+  613: "Ta clé n'est pas encore prête. Réessaie dans une minute.",
+  614: "Impossible de vérifier cette clé pour l'instant. Vérifie ta connexion et réessaie.",
 };

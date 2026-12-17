@@ -520,7 +520,8 @@ for (const b of document.querySelectorAll<HTMLButtonElement>(".buy")) b.addEvent
 // v2.4 payments: paste a key, see where Pro stands, remove the key. The "Payment complete" page opens by itself on success.
 const dayLong = (t: number) => new Date(t).toLocaleDateString(LANG === "en" ? "en-GB" : LANG, { day: "numeric", month: "short", year: "numeric" });
 async function drawKey() {
-  const st = await send<ProState>({ type: "licence-status" }); if (!st.ok) return;
+  const st = await send<ProState & { refundedAt?: number | null }>({ type: "licence-status" }); if (!st.ok) return;
+  if (st.phase === "none" && st.refundedAt) $("key-msg").textContent = "This purchase was refunded, so Pro is off on this computer. Everything you saved stays.";
   const on = st.phase !== "none" && st.phase !== "ended";
   $("key-off").hidden = st.phase === "none"; $("key-form").hidden = on; $("key-box").hidden = on;   // a working key: only "Remove" is offered
   const lines: Record<Phase, string> = {
@@ -535,7 +536,7 @@ async function drawKey() {
 $("key-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const key = $<HTMLInputElement>("key-in").value.trim(); const go = $<HTMLButtonElement>("key-go");
-  if (!key) { $("key-msg").textContent = "Paste the whole key from your receipt email (it starts with TLB1.)."; $("key-in").focus(); return; }
+  if (!key) { $("key-msg").textContent = "That doesn't look like a Tab Lifeboat key. Paste the whole licence key from your email."; $("key-in").focus(); return; }
   go.disabled = true; $("key-msg").textContent = "Checking your key…";
   const r = await send<{ message?: string }>({ type: "licence-set", text: key }); go.disabled = false;
   if (!r.ok) { $("key-msg").textContent = r.message || err(r.error); $("key-in").focus(); return; }

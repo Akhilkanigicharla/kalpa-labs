@@ -70,5 +70,6 @@ export function refreshDue(lic: Pick<Licence, "exp"> | null | undefined, lastChe
   if (!lic) return false;
   if (lastCheck !== null && now - lastCheck < 6 * H) return false;
   if (lic.exp === null) return lastCheck === null || now - lastCheck >= 7 * D;
-  return now >= lic.exp - 2 * D && now <= lic.exp + 30 * D;
+  if (now > lic.exp + 30 * D) return false;
+  return now >= lic.exp - 2 * D || lastCheck === null || now - lastCheck >= 7 * D;   // near renewal, or weekly so a refund ends a monthly plan too
 }

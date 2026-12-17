@@ -78,7 +78,8 @@ describe("v2.6 renewals and refunds reach the extension", () => {
     const { refreshDue } = await import("../lib/pay");
     const D = 864e5, now = 1_800_000_000_000;
     expect(refreshDue(null, null, now)).toBe(false);
-    expect(refreshDue({ exp: now + 5 * D }, null, now)).toBe(false);           // mid-week: nothing to ask
+    expect(refreshDue({ exp: now + 5 * D }, now - 36e5 * 24, now)).toBe(false);  // mid-plan, asked yesterday: nothing to ask
+    expect(refreshDue({ exp: now + 20 * D }, now - 8 * D, now)).toBe(true);    // mid-month: a weekly look for a refund
     expect(refreshDue({ exp: now + 1 * D }, null, now)).toBe(true);            // renewal coming
     expect(refreshDue({ exp: now - 2 * D }, null, now)).toBe(true);            // in grace: the renewed key may be waiting
     expect(refreshDue({ exp: now - 31 * D }, null, now)).toBe(false);          // long over

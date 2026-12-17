@@ -186,4 +186,7 @@ export const PT: Listed = {
   612: "Isso não parece uma chave do Tab Lifeboat. Cole a chave de licença completa do seu e-mail.",
   613: "Sua chave ainda não está pronta. Tente de novo em um minuto.",
   614: "Não foi possível verificar a chave agora. Confira sua conexão e tente de novo.",
+  615: "Preços",
+  616: "Se você comprar o vitalício, seu plano semanal ou mensal deixa de renovar.",
+  617: "Você já tem Pro vitalício neste computador.",
 };

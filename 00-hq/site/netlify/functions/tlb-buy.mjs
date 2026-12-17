@@ -1,16 +1,23 @@
 // GET /tlb/buy?bill=week|month|lifetime : makes a Dodo checkout session for Tab Lifeboat Pro and sends the buyer there.
 // Rate limit: 20 a minute per visitor. Until Akhil sets the DODO_* and TLB_* settings it answers 503 and nothing is sold.
-import { checkoutBody, KINDS, limited, okCheckoutUrl, settings } from "./_tlb/core.mjs";
+import { checkoutBody, CURS, KINDS, limited, logLine, okCheckoutUrl, settings } from "./_tlb/core.mjs";
 export async function buy(req, { env = process.env, ip, fetchFn = fetch } = {}) {
   const s = settings(env);
-  const bill = new URL(req.url).searchParams.get("bill") || "";
-  if (!KINDS.includes(bill)) return new Response("Pick weekly, monthly or lifetime.", { status: 400 });
-  if (limited(ip, "tlb-buy", 20)) return new Response("Too many tries. Please wait a minute.", { status: 429, headers: { "retry-after": "60" } });
-  if (s.missing.length) return new Response("Tab Lifeboat Pro checkout opens soon.", { status: 503 });
-  const r = await fetchFn(`${s.api}/checkouts`, { method: "POST", headers: { authorization: `Bearer ${s.apiKey}`, "content-type": "application/json" }, body: JSON.stringify(checkoutBody(s, bill)) }).catch(() => null);
+  const q = new URL(req.url).searchParams; const bill = q.get("bill") || "";
+  const cur = CURS.includes(q.get("cur") || "") ? q.get("cur") : "usd";   // the currency the extension showed; its own product, its own price
+  if (!KINDS.includes(bill)) return page("Pick a plan", "Open Tab Lifeboat, go to Pro and choose weekly, monthly or lifetime.", 400);
+  if (limited(ip, "tlb-buy", 20)) return page("Too many tries", "Please wait a minute, then try again from Tab Lifeboat.", 429);
+  if (s.missing.length) return page("Checkout opens soon", "Tab Lifeboat Pro isn't on sale yet. Your trial and everything you saved keep working.", 503);
+  const r = await fetchFn(`${s.api}/checkouts`, { method: "POST", headers: { authorization: `Bearer ${s.apiKey}`, "content-type": "application/json" }, body: JSON.stringify(checkoutBody(s, bill, cur)), signal: AbortSignal.timeout(8000) }).catch(() => null);
   const j = r?.ok ? await r.json().catch(() => null) : null;
-  if (!j || !okCheckoutUrl(j.checkout_url)) return new Response("Checkout isn't reachable right now. Nothing was charged. Please try again in a minute.", { status: 502 });
+  if (!j || !okCheckoutUrl(j.checkout_url)) { logLine("buy", { bill, cur, result: "dodo-error", status: r?.status ?? 0 }); return page("Checkout isn't reachable right now", "Nothing was charged. Please try again in a minute from Tab Lifeboat, under Pro.", 502); }
   return new Response(null, { status: 303, headers: { location: j.checkout_url, "cache-control": "no-store", "referrer-policy": "no-referrer" } });
+}
+/** A plain, readable page (not bare text) for every answer that isn't a redirect, with a way back. */
+const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+function page(title, line, status) {
+  const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>${esc(title)} · Tab Lifeboat</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;font:16px/1.5 system-ui,sans-serif;background:#F6F1E7;color:#2A2024}@media (prefers-color-scheme:dark){body{background:#1A1417;color:#F3EBE4}}main{max-width:480px}h1{font-size:24px;margin:0 0 8px}p{margin:0 0 16px}</style></head><body><main><h1>${esc(title)}</h1><p>${esc(line)}</p><p>Questions: hustlerlobo29@gmail.com</p></main></body></html>`;
+  return new Response(html, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", ...(status === 429 ? { "retry-after": "60" } : {}) } });
 }
 export default async (req, context) => buy(req, { ip: context.ip });
 export const config = { path: "/tlb/buy", method: "GET" };

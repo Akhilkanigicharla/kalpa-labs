@@ -2,7 +2,7 @@
 // purchase was refunded. It sends only the key (licence id, plan, dates): never tabs. Only extension pages get CORS.
 import { blobStore, extCors, json, limited, redeem, refresh, settings } from "./_tlb/core.mjs";
 export async function refreshKey(req, { env = process.env, store, ip } = {}) {
-  const cors = extCors(req.headers.get("origin"));
+  const cors = extCors(req.headers.get("origin"), settings(env).extIds);
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
   if (limited(ip, "tlb-refresh", 30)) return json({ state: "slow-down" }, 429, cors);
   const s = settings(env); if (s.missing.length) return json({ state: "not-set-up" }, 503, cors);

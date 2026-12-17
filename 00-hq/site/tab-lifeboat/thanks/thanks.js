@@ -3,15 +3,19 @@
 // externally_connectable allows only this site), and if the extension isn't in this browser, shows the key to paste.
 (() => {
   const EXT = ["kkdmhgljkdoclnifiegbiaklgjmnbfcc"];   // Chrome Web Store id; Edge Add-ons id added when listed there
-  const q = new URLSearchParams(location.search);
-  const ids = { payment_id: q.get("payment_id") || "", subscription_id: q.get("subscription_id") || "", email: q.get("email") || "" };
+  // Dodo's return_url values, kept for this tab only, so a reload still finds the purchase after the address is cleaned.
+  const q = new URLSearchParams(location.search); const KEEP = "tlb-thanks";
+  let ids = { payment_id: q.get("payment_id") || "", subscription_id: q.get("subscription_id") || "", email: q.get("email") || "", status: q.get("status") || "" };
+  try { if (ids.payment_id || ids.subscription_id) sessionStorage.setItem(KEEP, JSON.stringify(ids)); else ids = { ...ids, ...JSON.parse(sessionStorage.getItem(KEEP) || "{}") }; } catch { /* private mode: no reload memory */ }
+  const status = ids.status; delete ids.status;
   const $ = (id) => document.getElementById(id);
   const say = (title, line, mark = "…", ok = false) => { $("title").textContent = title; $("line").textContent = line; $("mark").textContent = mark; $("mark").classList.toggle("ok", ok); };
   // Keep the payment id and email out of the address bar and history once read.
   try { history.replaceState(null, "", location.pathname); } catch { /* ignore */ }
 
-  if (!ids.payment_id && !ids.subscription_id) return say("We couldn't find your purchase", "Open the link in your receipt email, or write to us and we'll send your key.", "?");
-  if (/^(failed|cancelled)$/i.test(q.get("status") || "")) return say("The payment didn't go through", "Nothing was charged for this attempt. You can try again from Tab Lifeboat, under Pro.", "!");
+  if (ids.subscription_id) $("cancel-line").hidden = false;   // only subscriptions have anything to cancel
+  if (!ids.payment_id && !ids.subscription_id) return say("We couldn't find your purchase", "Paste the licence key from your Dodo Payments email into Tab Lifeboat, under Pro. Or write to us and we'll help.", "?");
+  if (/^(failed|cancelled)$/i.test(status)) return say("The payment didn't go through", "Nothing was charged for this attempt. You can try again from Tab Lifeboat, under Pro.", "!");
 
   const handOver = (key) => new Promise((done) => {
     const rt = globalThis.chrome && chrome.runtime && chrome.runtime.sendMessage;
@@ -41,12 +45,11 @@
       }
       case "refunded": return say("This purchase was refunded", "Pro is not active for it. Everything you saved in Tab Lifeboat stays.", "i");
       case "failed": case "cancelled": return say("The payment didn't go through", "Nothing was charged for this attempt. You can try again from Tab Lifeboat, under Pro.", "!");
-      case "not-found": return say("We couldn't match this purchase", "Open the link in your receipt email, or write to us and we'll send your key.", "?");
       case "processing": say("Payment received, confirming with your bank", "UPI and bank payments can take a few minutes. You can close this page: your key also comes by email."); break;
       default: say("Getting your Pro key ready", "This takes a few seconds after the payment.");
     }
     if (tries < 40) setTimeout(tick, tries < 15 ? 2000 : 6000);
-    else say("Your key is on its way", "It's taking longer than usual. Your key comes by email from Dodo Payments; you can close this page.", "…");
+    else say("Your key is on its way", "It's taking longer than usual. Paste the licence key from your Dodo Payments email into Tab Lifeboat, under Pro; you can close this page.", "…");
   };
   void tick();
 })();

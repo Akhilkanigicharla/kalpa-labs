@@ -451,4 +451,7 @@ export const RO: Dict = {
   "That doesn't look like a Tab Lifeboat key. Paste the whole licence key from your email.": "Nu pare o cheie Tab Lifeboat. Lipește toată cheia de licență din email.",
   "Your key isn't ready yet. Try again in a minute.": "Cheia nu e gata încă. Încearcă din nou peste un minut.",
   "Couldn't check that key right now. Check your connection and try again.": "Nu am putut verifica cheia acum. Verifică conexiunea și încearcă din nou.",
+  "Prices": "Prețuri",
+  "Buying lifetime stops your weekly or monthly plan from renewing.": "Dacă cumperi planul pe viață, planul săptămânal sau lunar nu se mai reînnoiește.",
+  "You already have Pro for life on this computer.": "Ai deja Pro pe viață pe acest calculator.",
 };

@@ -186,4 +186,7 @@ export const DE: Listed = {
   612: "Das sieht nicht wie ein Tab-Lifeboat-Schlüssel aus. Füge den ganzen Lizenzschlüssel aus deiner E-Mail ein.",
   613: "Dein Schlüssel ist noch nicht bereit. Versuch es in einer Minute noch einmal.",
   614: "Der Schlüssel konnte gerade nicht geprüft werden. Prüfe deine Verbindung und versuch es noch einmal.",
+  615: "Preise",
+  616: "Wenn du „Lebenslang“ kaufst, verlängert sich dein Wochen- oder Monatsplan nicht mehr.",
+  617: "Du hast auf diesem Computer bereits Pro auf Lebenszeit.",
 };

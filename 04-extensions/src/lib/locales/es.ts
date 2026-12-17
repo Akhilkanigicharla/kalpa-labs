@@ -186,4 +186,7 @@ export const ES: Listed = {
   612: "Eso no parece una clave de Tab Lifeboat. Pega la clave de licencia completa de tu correo.",
   613: "Tu clave aún no está lista. Inténtalo de nuevo en un minuto.",
   614: "No se pudo comprobar la clave ahora. Revisa tu conexión e inténtalo de nuevo.",
+  615: "Precios",
+  616: "Si compras el plan de por vida, tu plan semanal o mensual deja de renovarse.",
+  617: "Ya tienes Pro de por vida en este ordenador.",
 };

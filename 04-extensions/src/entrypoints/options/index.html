@@ -211,7 +211,9 @@
           <p class="hint"><label for="open-pass" id="open-pass-label" hidden>Passphrase for locked backups</label>
             <input id="open-pass" type="password" autocomplete="current-password" maxlength="500" hidden /></p>
         </details>
-        <h3 class="sub">Launch prices</h3>
+        <div id="prices-box">
+        <h3 class="sub">Prices</h3>
+        <p id="upgrade-note" class="hint" hidden>Buying lifetime stops your weekly or monthly plan from renewing.</p>
         <ul class="prices-grid">
           <li class="price"><b>Weekly</b><span class="amt" data-bill="week"></span><span class="hint">Renews every week until you cancel.</span><button type="button" class="buy" data-bill="week">Choose weekly</button></li>
           <li class="price"><b>Monthly <em class="save">Save 65%</em></b><span class="amt" data-bill="month"></span><span class="hint">Renews every month until you cancel.</span><button type="button" class="buy" data-bill="month">Choose monthly</button></li>
@@ -219,6 +221,7 @@
         </ul>
         <p id="buy-msg" class="hint" role="status" aria-live="polite"></p>
         <p class="hint reassure">Secure checkout by our payment partner; Kalpa Labs never sees your card. The price shown includes taxes. Weekly and monthly renew until you cancel, and you can cancel any time from your receipt email. Ask within 14 days for a full refund.</p>
+        </div>
         <details id="key-box" class="key-box">
           <summary>Already bought Pro? Enter your licence key</summary>
           <form id="key-form" class="stack" novalidate>

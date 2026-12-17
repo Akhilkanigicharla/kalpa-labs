@@ -514,7 +514,10 @@ for (const el of document.querySelectorAll<HTMLElement>(".amt")) {
 for (const b of document.querySelectorAll<HTMLButtonElement>(".buy")) b.addEventListener("click", () => {
   track("upgrade_clicked", { bill: b.dataset.bill, plan: planNow });
   // v2.6: checkout opens only in a build made with WXT_CHECKOUT_OPEN=1 (Release B, after Akhil's "go"); our server makes the Dodo session.
-  if (import.meta.env.WXT_CHECKOUT_OPEN === "1" && /^(week|month|lifetime)$/.test(b.dataset.bill ?? "")) { void browser.tabs.create({ url: `https://kalpalabs.dpdns.org/tlb/buy?bill=${b.dataset.bill}` }); return; }
+  if (import.meta.env.WXT_CHECKOUT_OPEN === "1" && /^(week|month|lifetime)$/.test(b.dataset.bill ?? "")) {
+    for (const x of document.querySelectorAll<HTMLButtonElement>(".buy")) { x.disabled = true; setTimeout(() => { x.disabled = false; }, 4000); }   // one tap, one checkout
+    void browser.tabs.create({ url: `https://kalpalabs.dpdns.org/tlb/buy?bill=${b.dataset.bill}&cur=${cur}` }); return;   // the currency shown is the currency charged
+  }
   $("buy-msg").textContent = planNow === "trial"
     ? `Thanks! Checkout opens in the next update. Your trial keeps Pro on for ${trialLeft} more day${trialLeft === 1 ? "" : "s"}, and you'll see the button here.`
     : "Thanks! Checkout opens in the next update; you'll see it right here.";
@@ -533,6 +536,9 @@ async function drawKey() {
     grace: `Your Pro renewal is being processed. Pro stays on until ${dayLong(st.graceUntil ?? 0)}.`,
     ended: `Your Pro ended on ${dayLong(st.endsAt ?? 0)}. Everything you saved is still here.`,
   };
+  // v2.6: no price cards for someone who has Pro for life; a subscriber is told what buying lifetime does to their plan
+  $("prices-box").hidden = st.phase === "lifetime";
+  $("upgrade-note").hidden = !(on && st.phase !== "lifetime");
   if (st.phase !== "none") { $("trial-state").textContent = lines[st.phase]; ($("key-box") as HTMLDetailsElement).open = st.phase === "ended"; }
 }
 $("key-form").addEventListener("submit", async (e) => {

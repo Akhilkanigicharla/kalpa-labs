@@ -716,6 +716,11 @@ export default defineBackground(() => {
           }
           const r = await verifyLicence(key, LICENCE_PUB);
           if (!r.ok) return { ok: false, error: r.reason, message: LICENCE_TEXT[r.reason] };
+          { // v2.6: a pasted shorter key never replaces Pro for life
+            const { licence: cur } = await browser.storage.local.get("licence");
+            const c = typeof cur === "string" && cur !== key ? await verifyLicence(cur, LICENCE_PUB) : null;
+            if (c?.ok && c.licence.exp === null && r.licence.exp !== null) return { ok: false, error: "lifetime", message: "You already have Pro for life on this computer." };
+          }
           await browser.storage.local.set({ licence: key }); await browser.storage.local.remove(["plan", "licenceRevokedAt", "licCheckAt"]);
           licCache = null; await celebrate();
           return { ok: true, kind: r.licence.kind, exp: r.licence.exp };

@@ -15,10 +15,10 @@ Status words: **done** (built and tested here), **laptop** (only Akhil can do it
 | Audit fails fixed (12 of 14) | done | PR 86; 262 unit tests, e2e in CI |
 | Weekly grace 3 days (Dodo debits Indian renewals 48–51 h late) | done | src/lib/licence.ts |
 | Opt-in error counts (`error` event: part + fixed reason word) | done | src/lib/telemetry.ts |
-| Licence server: checkout, signed webhooks, keys, refresh, refunds, Dodo-key swap | done (test mode, Dodo faked) | 00-hq/site/netlify/functions/tlb-*.mjs, 12 tests in 00-hq/site/tests/tlb.test.mjs |
+| Licence server: checkout per currency, signed webhooks (atomic dedupe), keys, refresh, refunds in any order, upgrades stop old renewals, Dodo-key swap, log line per event | done (test mode, Dodo faked) | 00-hq/site/netlify/functions/tlb-*.mjs, 17 tests in 00-hq/site/tests/tlb.test.mjs |
 | Thank-you page that hands the key to the extension | done | 00-hq/site/tab-lifeboat/thanks/ |
 | Renewals and refunds reach the extension | done | src/entrypoints/background.ts refreshLicence() |
-| Listing text, permission justifications (identity added), privacy pages | done | store/listing.md, site/privacy*.html |
+| Listing text, permission justifications (identity added), privacy pages | done for Release A; Release B text drafted (data kept, 3 years, delete on request), legal read before B | store/listing.md, site/privacy*.html |
 | Two design directions to pick | done, waiting on Akhil's pick | design/directions/ |
 
 ## Cannot be checked until the laptop steps are done
@@ -37,10 +37,10 @@ Status words: **done** (built and tested here), **laptop** (only Akhil can do it
 5. Say "go": the workflow uploads 2.6; then in the Dashboard paste the listing text and screenshots from store/ and tick the privacy form as store/listing.md says.
 
 ### Release B (Pro on sale), after A
-6. Dodo Payments: sign up as an Individual with PAN, finish KYC. Make 3 products: weekly $1.99 (interval Week, subscription period 20 years), monthly $2.99 (Month, 20 years), lifetime $12 one-time; turn on licence keys and receipt emails.
+6. Dodo Payments: sign up as an Individual with PAN, finish KYC. Make 9 products, prices tax-inclusive: weekly $1.99 / €1.99 / ₹99 (interval Week, subscription period 20 years), monthly $2.99 / €2.99 / ₹149 (Month, 20 years), lifetime $12 / €12 / ₹599 one-time. Turn on licence keys and receipt emails.
 7. On the laptop: `node 04-extensions/src/tools/licence.mjs keygen ~/tab-lifeboat-licence.jwk`. The printed public line goes to GitHub variable `TLB_LICENCE_PUBLIC_KEY` and Netlify `TLB_LICENCE_PUBLIC_KEY`; the file's contents go to Netlify secret `TLB_LICENCE_PRIVATE_JWK`.
-8. Netlify (kalpalabs site) environment: `DODO_ENV=test`, `DODO_API_KEY` (test key), `DODO_WEBHOOK_SECRET`, `TLB_PRODUCT_WEEK`, `TLB_PRODUCT_MONTH`, `TLB_PRODUCT_LIFETIME`.
-9. Dodo dashboard: webhook to `https://kalpalabs.dpdns.org/tlb/api/webhook` with the events in 04-extensions/research/v26-payments-2026-12-17.md.
+8. Netlify (kalpalabs site) environment: `DODO_ENV=test`, `DODO_API_KEY` (test key), `DODO_WEBHOOK_SECRET`, and the 9 product ids: `TLB_PRODUCT_WEEK`, `TLB_PRODUCT_MONTH`, `TLB_PRODUCT_LIFETIME` (USD) and the same with `_EUR` and `_INR` on the end.
+9. Dodo dashboard: webhook to `https://kalpalabs.dpdns.org/tlb/api/webhook` with these events: payment.succeeded, payment.processing, payment.failed, payment.cancelled, subscription.active, subscription.renewed, subscription.updated, subscription.plan_changed, subscription.on_hold, subscription.past_due, subscription.failed, subscription.cancelled, subscription.expired, refund.succeeded, dispute.lost, license_key.created (and entitlement_grant.created if Dodo shows it instead).
 10. Say "deploy": the site goes out with the server; then one test purchase on the phone (card 4576238912771450, or UPI `success@upi`). Claude checks the webhook fields and fixes anything before live.
 11. Switch Dodo and Netlify to live keys, and say "go" for the extension build that opens the buy buttons.
 

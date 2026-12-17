@@ -15,7 +15,8 @@ import { verifyLicence, publicJwk } from "../../../04-extensions/src/lib/licence
 const kp = await webcrypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
 const priv = await webcrypto.subtle.exportKey("jwk", kp.privateKey), pub = await webcrypto.subtle.exportKey("jwk", kp.publicKey);
 const SECRET_RAW = Buffer.from("test-only-webhook-secret-0123456789");
-const env = { DODO_ENV: "test", DODO_API_KEY: "test_key", DODO_WEBHOOK_SECRET: `whsec_${SECRET_RAW.toString("base64")}`, TLB_PRODUCT_WEEK: "pdt_week", TLB_PRODUCT_MONTH: "pdt_month", TLB_PRODUCT_LIFETIME: "pdt_life", TLB_LICENCE_PRIVATE_JWK: JSON.stringify(priv), TLB_LICENCE_PUBLIC_KEY: `${pub.x}.${pub.y}` };
+const env = { DODO_ENV: "test", DODO_API_KEY: "test_key", DODO_WEBHOOK_SECRET: `whsec_${SECRET_RAW.toString("base64")}`, TLB_LICENCE_PRIVATE_JWK: JSON.stringify(priv), TLB_LICENCE_PUBLIC_KEY: `${pub.x}.${pub.y}`,
+  TLB_PRODUCT_WEEK: "pdt_week", TLB_PRODUCT_MONTH: "pdt_month", TLB_PRODUCT_LIFETIME: "pdt_life", TLB_PRODUCT_WEEK_INR: "pdt_week_inr", TLB_PRODUCT_MONTH_INR: "pdt_month_inr", TLB_PRODUCT_LIFETIME_INR: "pdt_life_inr", TLB_PRODUCT_WEEK_EUR: "pdt_week_eur", TLB_PRODUCT_MONTH_EUR: "pdt_month_eur", TLB_PRODUCT_LIFETIME_EUR: "pdt_life_eur" };
 const S = settings(env); const PUB = publicJwk(env.TLB_LICENCE_PUBLIC_KEY);
 const NOW = Date.UTC(2026, 11, 17, 12);
 const memStore = () => { const m = new Map(); return { m, get: async (k) => (m.has(k) ? structuredClone(m.get(k)) : null), set: async (k, v) => void m.set(k, structuredClone(v)) }; };
@@ -32,7 +33,11 @@ const pay = (type, over = {}) => ({ type, data: { payment_id: "pay_TEST01", prod
 test("nothing is sold until every setting is in place", async () => {
   const r = await buy(new Request("https://x/tlb/buy?bill=week"), { env: {}, ip: "1.1.1.1" });
   assert.equal(r.status, 503);
-  assert.deepEqual(settings({}).missing.sort(), ["DODO_API_KEY", "DODO_WEBHOOK_SECRET", "TLB_LICENCE_PRIVATE_JWK", "TLB_LICENCE_PUBLIC_KEY", "TLB_PRODUCT_LIFETIME", "TLB_PRODUCT_MONTH", "TLB_PRODUCT_WEEK"]);
+  assert.equal(settings({}).missing.length, 13);   // 4 secrets/keys + 9 products (3 plans × USD, EUR, INR)
+  assert.deepEqual(settings(env).missing, []);
+  const wrongPair = { ...env, TLB_LICENCE_PUBLIC_KEY: "AAAA.BBBB" };   // a private key that doesn't match the public key in the extension
+  assert.match(settings(wrongPair).missing.join(), /not a P-256 key matching/);
+  assert.equal((await webhook(signed(pay("payment.succeeded")), { env: wrongPair, store: memStore() })).status, 503);
   assert.equal((await webhook(signed(pay("payment.succeeded")), { env: {}, store: memStore() })).status, 503);
   assert.equal(settings({ DODO_ENV: "live" }).api, "https://live.dodopayments.com");
   assert.equal(settings({}).api, "https://test.dodopayments.com");
@@ -41,15 +46,15 @@ test("nothing is sold until every setting is in place", async () => {
 test("checkout: our product, our thank-you page, our metadata; only a Dodo address is followed", async () => {
   const calls = [];
   const fake = (url) => async (u, init) => { calls.push({ u, init }); return new Response(JSON.stringify({ session_id: "cks_1", checkout_url: url }), { status: 200 }); };
-  const r = await buy(new Request("https://x/tlb/buy?bill=month"), { env, ip: "2.2.2.2", fetchFn: fake("https://test.checkout.dodopayments.com/session/cks_1") });
+  const r = await buy(new Request("https://x/tlb/buy?bill=month&cur=inr"), { env, ip: "2.2.2.2", fetchFn: fake("https://test.checkout.dodopayments.com/session/cks_1") });
   assert.equal(r.status, 303); assert.equal(r.headers.get("location"), "https://test.checkout.dodopayments.com/session/cks_1");
   assert.equal(calls[0].u, "https://test.dodopayments.com/checkouts");
   const b = JSON.parse(calls[0].init.body);
-  assert.deepEqual(b, { product_cart: [{ product_id: "pdt_month", quantity: 1 }], return_url: "https://kalpalabs.dpdns.org/tab-lifeboat/thanks/", metadata: { app: "tab-lifeboat", bill: "month" } });
+  assert.deepEqual(b, { product_cart: [{ product_id: "pdt_month_inr", quantity: 1 }], return_url: "https://kalpalabs.dpdns.org/tab-lifeboat/thanks/", metadata: { app: "tab-lifeboat", bill: "month", cur: "inr" } });   // ₹149 shown, ₹149 product charged
   assert.equal(calls[0].init.headers.authorization, "Bearer test_key");
   assert.equal((await buy(new Request("https://x/tlb/buy?bill=month"), { env, ip: "2.2.2.3", fetchFn: fake("https://evil.example/pay") })).status, 502);
   const down = await buy(new Request("https://x/tlb/buy?bill=week"), { env, ip: "2.2.2.4", fetchFn: async () => { throw new Error("offline"); } });
-  assert.equal(down.status, 502); assert.match(await down.text(), /Nothing was charged/);
+  assert.equal(down.status, 502); assert.match(await down.text(), /Nothing was charged/); assert.match(down.headers.get("content-type"), /text\/html/);
   assert.equal((await buy(new Request("https://x/tlb/buy?bill=yearly"), { env, ip: "2.2.2.5" })).status, 400);
 });
 
@@ -76,7 +81,8 @@ test("case 1 and 2: lifetime paid; the thank-you page gets the key even if the t
   assert.equal(got.state, "ready"); assert.equal(got.kind, "lifetime");
   const v = await verifyLicence(got.key, PUB, NOW + 3650 * DAY);   // the extension's own check
   assert.equal(v.ok, true); assert.deepEqual([v.licence.kind, v.licence.exp, v.licence.id], ["lifetime", null, "pay_TEST01"]);
-  assert.equal((await lookup(st, { paymentId: "pay_TEST01", email: "someone@else.com" }, NOW)).state, "not-found");
+  assert.equal((await lookup(st, { paymentId: "pay_TEST01", email: "someone@else.com" }, NOW)).state, "waiting");   // says nothing to a stranger
+  assert.equal((await lookup(st, { paymentId: "pay_TEST01", email: "" }, NOW)).state, "waiting");
   const http = await keyFn(new Request("https://x/tlb/api/key?payment_id=pay_TEST01&email=buyer%40example.com"), { env, store: st, ip: "3.3.3.3", now: NOW });
   assert.equal((await http.json()).state, "ready");
 });
@@ -89,7 +95,7 @@ test("the same webhook twice (Dodo retries) is handled once; another Kalpa produ
   const k1 = (await st.get("lic:pay_TEST01")).key;
   const r2 = await webhook(req2, { env, store: st, now: NOW + 1000 });
   assert.equal((await r2.json()).duplicate, true); assert.equal((await st.get("lic:pay_TEST01")).key, k1);
-  const other = await webhook(signed(pay("payment.succeeded", { payment_id: "pay_KIT001", product_cart: [{ product_id: "pdt_kit" }], metadata: {} })), { env, store: st, now: NOW });
+  const other = await webhook(signed(pay("payment.succeeded", { payment_id: "pay_KIT001", product_cart: [{ product_id: "pdt_kit" }] })), { env, store: st, now: NOW });   // metadata says Tab Lifeboat lifetime, product says otherwise
   assert.equal((await other.json()).ignored, true); assert.equal(await st.get("lic:pay_KIT001"), null);
 });
 
@@ -197,4 +203,55 @@ test("case 2 and 17: the licence key Dodo emails can be pasted into Tab Lifeboat
   await handleEvent(S, st, pay("payment.succeeded", { payment_id: "pay_L9" }), NOW);
   await handleEvent(S, st, { type: "entitlement_grant.created", data: { license_key: { key: "LK-LIFE-9999-0000" }, payment_id: "pay_L9" } }, NOW);
   assert.equal((await redeem(st, "LK-LIFE-9999-0000")).kind, "lifetime");
+});
+
+test("audit 2: a payment whose payload has no email gets it from Dodo; without an email no key is ever handed out", async () => {
+  const st = memStore(); const asked = [];
+  const fetchFn = async (u, init) => { asked.push([u, init?.method ?? "GET"]); return new Response(JSON.stringify({ customer: { email: "Real@Buyer.in" } }), { status: 200 }); };
+  await webhook(signed(pay("payment.succeeded", { payment_id: "pay_NOMAIL", customer: {} })), { env, store: st, now: NOW, fetchFn });
+  assert.deepEqual(asked[0], ["https://test.dodopayments.com/payments/pay_NOMAIL", "GET"]);
+  assert.equal((await lookup(st, { paymentId: "pay_NOMAIL", email: "real@buyer.in" }, NOW)).state, "ready");
+  const st2 = memStore();   // Dodo can't be reached: the record has no email, so the page waits and the buyer pastes the emailed key instead
+  await webhook(signed(pay("payment.succeeded", { payment_id: "pay_NOMAIL", customer: {} })), { env, store: st2, now: NOW, fetchFn: async () => { throw new Error("down"); } });
+  assert.equal((await lookup(st2, { paymentId: "pay_NOMAIL", email: "" }, NOW)).state, "waiting");
+  assert.equal((await lookup(st2, { paymentId: "pay_NOMAIL", email: "anyone@x.com" }, NOW)).state, "waiting");
+});
+
+test("audit 6: a refund that arrives before its payment still ends Pro; a subscription refund without a product id too", async () => {
+  const st = memStore();
+  await handleEvent(S, st, { type: "refund.succeeded", data: { payment_id: "pay_EARLY1" } }, NOW);
+  await handleEvent(S, st, pay("payment.succeeded", { payment_id: "pay_EARLY1" }), NOW + 1000);
+  assert.equal((await st.get("lic:pay_EARLY1")).status, "revoked");
+  await handleEvent(S, st, { type: "payment.succeeded", data: { payment_id: "pay_S5", subscription_id: "sub_S5" } }, NOW);   // no product id, no metadata
+  await handleEvent(S, st, sub("subscription.active", { subscription_id: "sub_S5", payment_id: "pay_S5" }), NOW);
+  await handleEvent(S, st, { type: "refund.succeeded", data: { payment_id: "pay_S5" } }, NOW + DAY);
+  assert.equal((await refresh(S, st, (await st.get("lic:sub_S5")).key)).state, "revoked");
+});
+
+test("audit 5 / case 12: buying lifetime stops the same buyer's weekly plan from renewing", async () => {
+  const st = memStore(); const calls = [];
+  const fetchFn = async (u, init) => { calls.push([u, init?.method, init?.body]); return new Response("{}", { status: 200 }); };
+  await webhook(signed(sub("subscription.active")), { env, store: st, now: NOW, fetchFn });
+  await webhook(signed(pay("payment.succeeded", { payment_id: "pay_UPG2", customer: { email: "buyer@example.com" } }), { now: NOW + DAY }), { env, store: st, now: NOW + DAY, fetchFn });
+  assert.deepEqual(calls.at(-1), ["https://test.dodopayments.com/subscriptions/sub_TEST01", "PATCH", JSON.stringify({ cancel_at_next_billing_date: true })]);
+  assert.equal((await st.get("lic:sub_TEST01")).status, "cancelled");
+  assert.equal((await st.get("lic:pay_UPG2")).status, "active");
+});
+
+test("audit: two copies of one webhook arriving together run once (atomic claim); a failed event can be retried", async () => {
+  const base = memStore(); let handled = 0;
+  const st = { ...base, claim: async (k, v) => { if (base.m.has(k)) return false; base.m.set(k, v); return true; }, del: async (k) => void base.m.delete(k), set: async (k, v) => { if (k.startsWith("lic:")) handled++; return base.set(k, v); } };
+  const a = signed(pay("payment.succeeded"), { id: "msg_twin" }), b = signed(pay("payment.succeeded"), { id: "msg_twin" });
+  const [r1, r2] = await Promise.all([webhook(a, { env, store: st, now: NOW }), webhook(b, { env, store: st, now: NOW })]);
+  assert.deepEqual([(await r1.json()).duplicate ?? false, (await r2.json()).duplicate ?? false].sort(), [false, true]); assert.equal(handled, 1);
+  const bad = signed(sub("subscription.active", { next_billing_date: "not a date", subscription_id: "sub_BADDATE" }), { id: "msg_retry" });
+  assert.equal((await webhook(bad, { env, store: st, now: NOW })).status, 500);
+  assert.equal(base.m.has("hook:msg_retry"), false);   // released, so Dodo's retry is handled
+});
+
+test("audit: the refresh API answers CORS only for our own extension", async () => {
+  const st = memStore(); await handleEvent(S, st, pay("payment.succeeded"), NOW);
+  const k = (await st.get("lic:pay_TEST01")).key;
+  const other = await refreshKey(new Request("https://x/tlb/api/refresh", { method: "POST", headers: { origin: "chrome-extension://abcdefghijklmnopabcdefghijklmnop" }, body: JSON.stringify({ key: k }) }), { env, store: st, ip: "6.6.6.6" });
+  assert.equal(other.headers.get("access-control-allow-origin"), null);
 });

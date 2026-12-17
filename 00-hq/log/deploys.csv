@@ -15,3 +15,4 @@ date_ist,site,deploy_id,why,approx_credits
 2026-12-13,kalpa-labs,6b1dad362be1c7b136834e3d,Akhil asked 12 Dec night: PR 54 tap animation live from main db18383 (site files same as green 4ab84ec; checkout off),15
 2026-12-13,kalpa-labs,6b1e80791749470caa032ec3,Akhil asked 13 Dec: main 2e9ee30 (PR 57 kit fixes + kit checkout code + PR 61 lint fix) live; no /apps/; Razorpay TEST keys set so /kits/pay/ works in test mode (not linked),15
 2026-12-13,kalpa-labs,6b1eace2f07e2dc84fc3da02,Akhil yes 13 Dec: PR 63 production fixes live from main 3b1dace (3rd deploy today on his ask; budget said WAIT),15
+2026-12-17,kalpa-labs,6b244ecf6724c79a33f3afc1,Akhil asked 17 Dec: main b8f6b3d (PR 83 audit fixes + /go/ short deal links + UI pass) live; no /apps/; Razorpay LIVE keys accept orders,15

@@ -441,3 +441,23 @@ def test_memory_notes_for_part_vii_social_lines_36_to_40():
         assert fact in text, fact
     assert "Ragnar Frisch named micro/macro in 1933" in DOC["review"]["source"] and "1817" in DOC["review"]["source"]
     assert "Part VII Social lines 36-40 done 13 Dec 2026" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_part_vii_social_lines_41_to_45():
+    social = KIT["papers"][0]["sections"][6]["topics"]
+    assert [n["topic"] for n in DOC["notes"][135:140]] == social[40:45]
+    for n in DOC["notes"][135:140]:
+        assert 120 <= len(n["en"]) <= 760 and 60 <= len(n["te"]) <= 760 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][135:140])
+    for fact in ("invisible hand", "central planning authority", "India is a mixed economy", "1991 reforms",
+                 "GNP = GDP + net factor income from abroad", "NNP = GNP - depreciation", "- indirect taxes + subsidies",
+                 "disposable income = personal income - direct taxes", "base-year prices", "Human Development Report 1990",
+                 "Article 112", "Article 202", "primary deficit = fiscal deficit - interest payments", "non-debt capital receipts",
+                 "double coincidence of wants", "standard of deferred payments", "M3 (broad money) = M1 + time deposits",
+                 "lender of last resort", "RBI Act, 1934", "1 April 1935", "nationalised in 1949"):
+        assert fact in text, fact
+    assert "1 April 1935" in DOC["review"]["source"] and "Article 202" in DOC["review"]["source"]
+    assert "Part VII Social lines 41-45 done 17 Dec 2026" in DOC["review"]["open"]

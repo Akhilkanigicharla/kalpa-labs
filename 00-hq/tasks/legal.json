@@ -198,7 +198,7 @@
   "playbook": "claims-checker",
   "kind": "legal",
   "context_chars": 20000,
-  "updated": "2026-12-17T18:44:54Z",
+  "updated": "2026-12-17T18:46:57Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "facts_check",
   "lint_last": [
@@ -224,7 +224,18 @@
   "context_chars": 16000,
   "status": "todo",
   "created": "2026-12-17T00:00:00Z",
-  "source_task": "R-b2-store-copy-20261212"
+  "source_task": "R-b2-store-copy-20261212",
+  "updated": "2026-12-17T18:48:15Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 3,
+   "rules": 5
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- L1/L2/L26 findings are valid but the draft misses L7 (urgency) and L17 (superlatives) checks explicitly, though no violations found; add \"No issues found for L7, L17\" to be complete.\n- \"Lawyer read: none needed\" is risky; L1/L2/L26 involve regulatory compliance where a lawyer should verify the final implementation, so change to \"NEEDS LAWYER for final verification of L1/L2/L26 implementation\".\n- The draft states \"Facts check: match\" but does not explicitly confirm that no \"on sale\" or payment claims are present, which is a key COMPANY FACTS constraint; add explicit confirmation.\n- The draft does not mention the 5-language requirement check; while the file has 3 languages, the task implies a store listing which may need all 5, but the file only has 3. Clarify if 3 is sufficient or flag missing Hindi/Telugu/English completeness if 5 are required by KALPA RULES for chatbots (note: this is a store listing, not a chatbot, so 5 languages may not apply, but worth noting).\n- The draft is concise but could explicitly state that \"No price or refund claims\" aligns with COMPANY FACTS \"ON SALE TODAY: NOTHING\"."
  },
  {
   "id": "L-R-b5-post-20261212",
@@ -315,5 +326,23 @@
   "status": "todo",
   "created": "2026-12-18T00:00:00Z",
   "source_task": "R-b1-post-20261217"
+ },
+ {
+  "id": "L-R-b6-insight-20261218",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b6-insight-20261218 (b6): AI FinOps + guardrails: one LinkedIn-style insight post from our consu",
+  "details": "Follow your SOP. The first file is the draft to check (written by Ledger); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b6-insight-20261218.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-18T00:00:00Z",
+  "source_task": "R-b6-insight-20261218"
  }
 ]

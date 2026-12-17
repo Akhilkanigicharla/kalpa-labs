@@ -53,3 +53,19 @@ second source EarnKaro's own store pages. No store reached three agreeing source
 
 Open: Amazon's own Nov 2026 fee page may now show lower rates than rates.json (e.g. beauty 6.4% vs 8%); re-check
 before ranking Amazon beauty deals higher. Cuelinks' own cut is "nominal", no percentage published.
+
+## Short links (17 Dec 2026)
+Akhil: the long tracking links "look fishy", shorten them and show them with the product. Checked options:
+- **Cuelinks' own short link (used).** `links/convert` with `shorten: true` returns `short_url` on clnk.in with a store prefix,
+  e.g. `https://fkrt.clnk.in/xY7z` (developers.cuelinks.com/docs/reference/links/convert, read 17 Dec 2026). Same network,
+  same channel id and subid, so tracking stays intact. Cuelinks' terms (cuelinks.com/terms, read 17 Dec 2026) have no
+  clause against redirects or short links. `picker.py` asks for one per offer and keeps it only if its redirects land on
+  the store; otherwise the long link stays. Posts show the short link under the product plus the Open-the-offer button.
+- **Amazon: never shortened or redirected by us.** Amazon's linking rules bar links that make it "unclear that you are
+  linking to an Amazon Site" and disqualify sales sent through an intermediate site's automatic redirect (Associates
+  Program linking requirements, §4(v), §4(w), §2(e), read 17 Dec 2026). Amazon's own amzn.to is the only short form.
+- **Our own /go/ links on kalpalabs.dpdns.org: not now.** Every new deal would need a site deploy (deploys only go through
+  Akhil's kalpa-labs session), the free dpdns.org subdomain is not a trusted-looking domain, and an extra automatic hop
+  breaks Amazon's rule above. Revisit once Kalpa has its own .in domain.
+- **Public shorteners (bit.ly etc.): no.** A third party sees every click and they are widely used in spam;
+  `affiliate.short_link` refuses anything that is not clnk.in.

@@ -214,14 +214,28 @@ def due(deals: list[Deal], sent: set[str], now: datetime) -> tuple[list[Deal], l
 BUTTON = "🛒 ఆఫర్ చూడండి / Open the offer"
 
 
+# Short links from the affiliate network or the store itself, safe to show as text (they never carry tracking junk).
+SHORT_HOSTS = ("clnk.in", "amzn.to", "ekaro.in", "fkrt.it", "fktr.in")
+
+
+def is_short(url: str) -> bool:
+    host = (urllib.parse.urlsplit(url).hostname or "").lower()
+    return any(host == h or host.endswith("." + h) for h in SHORT_HOSTS) and len(url) <= 40
+
+
 def shape(text: str) -> dict:
     """17 Dec 2026: posts showed 200-character tracking links as raw text. When the last line is the deal link alone, it
-    becomes a tap button and the preview card instead; the text keeps every disclosure line. Anything else goes as is."""
+    becomes a tap button and the preview card instead; the text keeps every disclosure line. A short link (Akhil, 17 Dec:
+    "shorten the url and paste it with products") also stays in the text under the product, so it can be copied and
+    shared. Anything else goes as is."""
     lines = text.rstrip("\n").split("\n")
     last = lines[-1].strip() if lines else ""
     if len(lines) < 2 or not re.fullmatch(r"https://\S+", last) or link_problem(last):
         return {"text": text}
-    return {"text": "\n".join(lines[:-1]).rstrip(),
+    body = "\n".join(lines[:-1]).rstrip()
+    if is_short(last):
+        body += "\n🔗 " + last
+    return {"text": body,
             "reply_markup": json.dumps({"inline_keyboard": [[{"text": BUTTON, "url": last}]]}),
             "link_preview_options": json.dumps({"url": last, "prefer_large_media": True})}
 

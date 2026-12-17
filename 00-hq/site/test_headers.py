@@ -220,6 +220,24 @@ class FilePages(unittest.TestCase, Common):
                 self.assertIn(c.get("base-uri"), (["'none'"], ["'self'"]), f.name)
 
 
+class MetaFontRule(unittest.TestCase):
+    """17 Dec 2026: the BotBhai add-on pages loaded Kalpa's fonts under a <meta> CSP of default-src 'none' with no
+    font-src, so every phone showed system fonts. A page whose own CSP starts from 'none' must allow the fonts it loads."""
+
+    def test_meta_csp_allows_its_fonts(self):
+        bad = []
+        for f in (ROOT / "00-hq/site").rglob("*.html"):
+            if "node_modules" in f.parts:
+                continue
+            t = f.read_text(errors="ignore")
+            m = re.search(r'http-equiv="Content-Security-Policy" content="([^"]*)"', t)
+            if not m or "default-src 'none'" not in m.group(1):
+                continue
+            if re.search(r"\.woff2?\b", t) and "font-src" not in m.group(1):
+                bad.append(str(f.relative_to(ROOT)))
+        self.assertEqual(bad, [], "pages load fonts their CSP blocks")
+
+
 class Parsers(unittest.TestCase):
     def test_overlap_is_refused(self):
         with self.assertRaises(AssertionError):

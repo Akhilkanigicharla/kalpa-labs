@@ -185,7 +185,7 @@ def style_hash(style):
 def page(path, title, desc, h1, te, lead, body, ld):
     style = TOKENS.read_text().strip() + "\n" + CSS_PAGE
     url = BASE + path
-    csp = (f"default-src 'none'; style-src {style_hash(style)} 'self'; script-src 'self'; img-src 'self'; connect-src 'self'; "
+    csp = (f"default-src 'none'; style-src {style_hash(style)} 'self'; script-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; "
            "base-uri 'none'; form-action 'none'; object-src 'none'")
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

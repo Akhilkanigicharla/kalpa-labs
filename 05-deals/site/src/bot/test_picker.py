@@ -63,11 +63,50 @@ def hop_any(url):  # boAt and Tata CLiQ links both land on their store
     return "https://www.boat-lifestyle.com/p" if any(f"oid={n}" in url for n in (1, 2, 3, 4)) else "https://www.tatacliq.com/p"
 
 
-def run(env=ENV, chat=good_chat, hop=hop_any, cfg=CFG, cache=None):
+def no_short(url, body, headers):  # Cuelinks convert unavailable: the long tracking link is kept
+    raise picker.affiliate.LinkError("Cuelinks not reachable (URLError)")
+
+
+def run(env=ENV, chat=good_chat, hop=hop_any, cfg=CFG, cache=None, post=no_short):
     log = []
     got = picker.auto_deals(DAY, env, out=log.append, get=fake_get, chat=chat, hop=hop, cfg=cfg,
-                            cache={} if cache is None else cache, rates=RATES, save=False)
+                            cache={} if cache is None else cache, rates=RATES, save=False, post=post)
     return got, log
+
+
+class ShortLinks(unittest.TestCase):
+    """17 Dec 2026: Akhil found the long tracking links fishy; store-allowed offers get Cuelinks' own short link."""
+
+    @staticmethod
+    def short_ok(url, body, headers):
+        slug = "boat" if "boat-lifestyle" in body["url"] else "tcq"
+        return {"data": {"affiliated": True, "tracking_url": "https://linksredirect.com/?x=1",
+                         "short_url": f"https://{slug}.clnk.in/Ab12"}}
+
+    def test_short_link_used_when_it_reaches_the_store(self):
+        hop = lambda u: "https://www.boat-lifestyle.com/p" if "boat.clnk.in" in u else ("https://www.tatacliq.com/p" if "tcq.clnk.in" in u else hop_any(u))
+        got, log = run(post=self.short_ok, hop=hop)
+        self.assertTrue(got)
+        for d in got:
+            self.assertRegex(d["link"], r"^https://[a-z]+\.clnk\.in/Ab12$")
+            self.assertIn("linksredirect.com", d["tracking_url"], "long link kept on record")
+
+    def test_short_link_that_lands_elsewhere_is_dropped(self):
+        hop = lambda u: "https://evil.example.com/" if ".clnk.in" in u else (None if "evil." in u else hop_any(u))
+        got, log = run(post=self.short_ok, hop=hop)
+        self.assertTrue(got)
+        self.assertTrue(all("linksredirect.com" in d["link"] for d in got))
+        self.assertTrue(any("long link kept" in x for x in log))
+
+    def test_no_short_link_for_amazon(self):
+        with self.assertRaises(picker.affiliate.LinkError):
+            picker.affiliate.short_link("https://linksredirect.com/?cid=1&url=https%3A%2F%2Fwww.amazon.in%2Fdp%2FB0X", ENV,
+                                        post=self.short_ok)
+
+    def test_public_shorteners_refused(self):
+        bad = lambda url, body, headers: {"data": {"affiliated": True, "short_url": "https://bit.ly/x"}}
+        with self.assertRaises(picker.affiliate.LinkError):
+            picker.affiliate.short_link("https://linksredirect.com/?url=https%3A%2F%2Fwww.boat-lifestyle.com%2Fc", ENV, post=bad)
 
 
 class TitleRules(unittest.TestCase):
@@ -144,7 +183,7 @@ class Picking(unittest.TestCase):
             return (200, {"data": {"access_status": "open"}}) if path.startswith("/campaigns/") else (403, None)
         log = []
         got = picker.auto_deals(DAY, ENV, out=log.append, get=broken, chat=good_chat, hop=hop_any, cfg=CFG, cache={},
-                                rates=RATES, save=False)
+                                rates=RATES, save=False, post=no_short)
         self.assertEqual(got, [])
         self.assertTrue(any("read:offers" in x for x in log))
 

@@ -194,6 +194,17 @@ class TestShape(unittest.TestCase):
         self.assertEqual(json.loads(out["reply_markup"])["inline_keyboard"][0][0]["url"], self.LINK)
         self.assertEqual(json.loads(out["link_preview_options"])["url"], self.LINK)
 
+    def test_short_link_stays_visible_under_the_product(self):
+        import json
+        out = post.shape("#ad · affiliate link / అనుబంధ లింక్\nనేటి ఆఫర్ (boAt)\nhttps://boat.clnk.in/Ab12")
+        self.assertTrue(out["text"].endswith("\n🔗 https://boat.clnk.in/Ab12"))
+        self.assertEqual(json.loads(out["reply_markup"])["inline_keyboard"][0][0]["url"], "https://boat.clnk.in/Ab12")
+
+    def test_long_or_unknown_short_links_are_not_shown_as_text(self):
+        self.assertFalse(post.is_short("https://bit.ly/abc"))
+        self.assertFalse(post.is_short(self.LINK))
+        self.assertTrue(post.is_short("https://amzn.to/3xYz"))
+
     def test_text_without_a_final_link_goes_unchanged(self):
         for text in ("Weekly money tip\nSave first.", self.LINK, "line\nhttps://evil.example.com/x"):
             self.assertEqual(post.shape(text), {"text": text})

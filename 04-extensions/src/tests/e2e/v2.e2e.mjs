@@ -40,7 +40,10 @@ try {
   check(!!wel, "a fresh install opens the welcome page once");
   if (wel) {
     await wel.waitForSelector("#saved-now:not(:empty)", { timeout: 8000 }).catch(() => {});
-    check(/First copy saved just now/.test((await wel.textContent("#saved-now")) || ""), `welcome page: "${(await wel.textContent("#saved-now"))?.trim()}"`);
+    // honest either way: a fresh test browser has no web pages open, so nothing is saved yet (never a copy of blank tabs)
+    const said = ((await wel.textContent("#saved-now")) || "").trim();
+    const autos0 = (await msg({ type: "list" })).sessions.filter((s) => s.kind === "auto").length;
+    check(autos0 ? /First copy saved just now/.test(said) : /within 5 minutes/.test(said), `welcome page: "${said}" (${autos0} automatic copies)`);
     const wide = await wel.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
     check(wide, "welcome page has no sideways scroll");
     await wel.click("#go-import"); await wel.waitForURL(/options\.html#import/, { timeout: 5000 }).catch(() => {});

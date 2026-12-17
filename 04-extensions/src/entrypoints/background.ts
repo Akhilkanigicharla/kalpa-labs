@@ -49,7 +49,8 @@ const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : n
 
 async function snapshot() {
   const s = await captureAll(browser, "auto");
-  const empty = countTabs(s).tabs === 0;
+  // v2.3: a window of only new-tab, settings or our own pages is nothing to keep (a backup file could not restore it either)
+  const empty = !s.windows.some((w) => w.tabs.some((t) => safeUrl(t.url)));
   // v0.5.1: nothing changed since the last snapshot (same tabs, pins, groups) → don't store a copy; it's still protected
   const fp = fingerprint(s); const { lastSnapFp } = await browser.storage.local.get("lastSnapFp");
   const prev = lastSnapFp && typeof lastSnapFp === "object" ? (lastSnapFp as { id?: unknown; fp?: unknown }) : null;
@@ -65,6 +66,7 @@ async function snapshot() {
     await pruneAuto(await plan(), Date.now(), await keepIds(), (await planInfo()).trialEnds ?? 0);
     await browser.storage.local.set({ lastSnapshot: s.createdAt }); // shown in the popup: proof backups happen
   }
+  else await pruneAuto(await plan(), Date.now(), await keepIds(), (await planInfo()).trialEnds ?? 0);   // thinning is by age: it runs with nothing to save too
   await browser.storage.local.set({ lastAutoRun: Date.now() });   // ran fine (even with nothing to save): clears the stale warning
   await setBadge(null);
   return empty ? null : s;

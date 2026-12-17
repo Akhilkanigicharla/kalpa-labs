@@ -21,6 +21,7 @@ PUSH = f"{STATE_DIR}/push"      # owned by root: only this clone ever sees the G
 CLAUDE = "/opt/kalpa-coder/npm/bin/claude"
 ENV_FILE, TOKEN_FILE = "/etc/kalpa/coder.env", "/etc/kalpa/gh_token"
 QUEUE = "00-hq/agents/coder-queue.md"
+RUNUSER = "/usr/sbin/runuser"  # absolute: the coder's clean PATH has no sbin (17 Dec: smoke failed "No such file: runuser")
 # Free OpenRouter models, best first (agentic/tool-calling strength on OpenRouter's free list, checked 13-17 Dec 2026;
 # see README). The smoke test keeps the first one that finishes a real tool-using task.
 DEFAULT_MODELS = ["nvidia/nemotron-3-ultra-550b-a55b:free", "nvidia/nemotron-3.5-super-vl:free",
@@ -94,7 +95,7 @@ def save_state(state):
 
 def sh(cmd, user=None, env=None, cwd=None, timeout=600, check=True):
     if user:
-        cmd = ["runuser", "-u", user, "--"] + cmd
+        cmd = [RUNUSER, "-u", user, "--"] + cmd
     r = subprocess.run(cmd, cwd=cwd, env=env, timeout=timeout, capture_output=True, text=True)
     if check and r.returncode:
         raise RuntimeError(f"{cmd[:4]}... exit {r.returncode}: {r.stderr[-400:]}")
@@ -181,7 +182,7 @@ def deliver(token, branch):
         sh(["git", "clone", "-q", "--filter=blob:none", f"https://github.com/{REPO}.git", PUSH], timeout=900)
     g = lambda a, **kw: sh(["git"] + a, cwd=PUSH, env=env, **kw)
     g(["fetch", "-q", "origin", "main"], timeout=600)
-    g(["-c", "protocol.file.allow=always", "fetch", "-q", "--upload-pack=runuser -u kalpacoder -- git-upload-pack",
+    g(["-c", "protocol.file.allow=always", "fetch", "-q", f"--upload-pack={RUNUSER} -u kalpacoder -- git-upload-pack",
        f"file://{WORK}", f"+refs/heads/{branch}:refs/coder/{branch}"], timeout=300)
     changed = g(["diff", "--name-only", f"origin/main...refs/coder/{branch}"]).stdout.split()
     bad = blocked_paths(changed)

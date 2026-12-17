@@ -75,3 +75,22 @@ test('no new palettes: every colour in styles.css comes from tokens (two dark-te
   for (const h of hex) assert.ok(tokens.includes(h), `${h} not a Kalpa token`);
   assert.equal(read('tokens.css'), fs.readFileSync(path.join(ROOT, '../../../00-hq/design/tokens.css'), 'utf8'), 'tokens.css drifted from HQ');
 });
+
+test('every input error from core.js shows in the chosen language, never as an English sentence (audit 17 Dec 2026, UX 9)', () => {
+  const codes = [...read('src/core.js').matchAll(/bad\('(\w+)'/g)].map((m) => m[1]);
+  assert.ok(codes.length >= 7, 'core.js throws coded errors');
+  assert.doesNotMatch(read('src/core.js'), /throw new Error\(/);
+  for (const c of [...codes, 'other']) {
+    assert.ok(I.T['e_' + c], `no words for e_${c}`);
+    assert.doesNotMatch(I.t('te', 'errPrefix', { e: I.t('te', 'e_' + c) }), /must be|No such|Unknown/);
+  }
+  const app = read('src/app.js');
+  assert.doesNotMatch(app, /err\.message/);
+  assert.equal((app.match(/errText\(err\)/g) || []).length, 2);
+});
+
+test('delete saved details has a 10-second Undo; first visit follows the phone language (audit UX 19, law L19)', () => {
+  const app = read('src/app.js');
+  assert.match(app, /t\('undo'\)/); assert.match(app, /store\.set\(KEY\.birth, old\)/); assert.match(app, /setTimeout\([^)]*10000\)|, 10000\)/);
+  assert.match(app, /navigator\.language/);
+});

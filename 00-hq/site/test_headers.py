@@ -54,9 +54,20 @@ def headers_for(rules, path):
             for k, v in vals.items():
                 if k == "content-security-policy" and k in out and out[k] != v:  # two CSPs = two policies, both enforced;
                     out[k] += ", " + v; continue                                  # one comma-joined header means the same (CSP3)
+                if k == "permissions-policy" and k in out and out[k] != v:       # one comma-joined dictionary: the later key
+                    out[k] += ", " + v; continue                                  # wins (RFC 8941 4.2.2), see permissions()
                 assert k not in out or out[k] == v, f"{path}: two rules set {k}; Netlify could merge them"
                 out[k] = v
     return out
+
+
+def permissions(value):
+    """{feature: allowlist} of a Permissions-Policy header; a repeated feature keeps its last value (RFC 8941 dictionary)."""
+    d = {}
+    for part in value.split(","):
+        k, _, v = part.strip().partition("=")
+        if k: d[k.strip()] = v.strip()
+    return d
 
 
 def csp(value):
@@ -100,10 +111,10 @@ class Common:
         self.assertEqual(h.get("strict-transport-security"), HSTS, name)
         self.assertEqual(h.get("x-content-type-options"), "nosniff", name)
         self.assertEqual(h.get("referrer-policy"), "strict-origin-when-cross-origin", name)
-        pp = h.get("permissions-policy", "")
-        self.assertIn("camera=()", pp, f"{name}: no page needs the camera API (photo-studio uses a file picker)")
-        self.assertIn("geolocation=()", pp, name)
-        self.assertIn("microphone=(self)" if mic else "microphone=()", pp, name)
+        pp = permissions(h.get("permissions-policy", ""))
+        self.assertEqual(pp.get("camera"), "()", f"{name}: no page needs the camera API (photo-studio uses a file picker)")
+        self.assertEqual(pp.get("geolocation"), "()", name)
+        self.assertEqual(pp.get("microphone"), "(self)" if mic else "()", name)
 
     def assert_csp(self, name, value, framed=False):
         c = csp(value)
@@ -137,6 +148,18 @@ class NetlifySites(unittest.TestCase, Common):
                     p = self.assert_page(name, f)
                     if p.meta_csp:  # page also carries a meta CSP for file:// use: the header must be at least as strict for scripts
                         self.assertNotIn("'unsafe-inline'", csp(p.meta_csp).get("script-src", []), f.name)
+
+    def test_staged_apps_on_hq(self):
+        # The four apps are served from the HQ site under /apps/ (00-hq/launch/stage_apps.sh drops their own netlify.toml):
+        # only Bhasha Kids gets the microphone (Say it); the others and the site keep it off (audit 17 Dec 2026, fix 4).
+        rules = netlify_rules("00-hq/site/netlify.toml")
+        for path, mic in [("/apps/bhasha-kids/", True), ("/apps/bhasha-kids/index.html", True), ("/apps/photo/index.html", False),
+                          ("/apps/jyotish/", False), ("/apps/qr/index.html", False), ("/index.html", False), ("/apps/pay/photo-in/", False)]:
+            with self.subTest(path=path):
+                h = headers_for(rules, path)
+                self.assert_basics(path, h, mic)
+                self.assertEqual(h.get("x-frame-options"), "DENY", path)
+                self.assert_csp(path, h["content-security-policy"])
 
     def test_hq_style_unsafe_inline_is_documented(self):
         # style-src 'unsafe-inline' only where the page/script writes style="" attributes; the toml must say why
@@ -258,6 +281,9 @@ class Parsers(unittest.TestCase):
         # two CSPs stay two policies (BotBhai owner pages: site-wide + frame-ancestors 'none'), sent as one comma-joined header
         self.assertEqual(headers_for([("/*", {"content-security-policy": "a"}), ("/x", {"content-security-policy": "b"})], "/x"),
                          {"content-security-policy": "a, b"})
+        # a later rule's microphone wins inside one comma-joined Permissions-Policy
+        h = headers_for([("/*", {"permissions-policy": "camera=(), microphone=()"}), ("/x/*", {"permissions-policy": "camera=(), microphone=(self)"})], "/x/a")
+        self.assertEqual(permissions(h["permissions-policy"]), {"camera": "()", "microphone": "(self)"})
 
     def test_inline_script_is_caught(self):
         p = Page('<script type="application/ld+json">{}</script><script>alert(1)</script><a target="_blank" href="x">x</a><b onclick="x()"></b>')

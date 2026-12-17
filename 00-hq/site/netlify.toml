@@ -25,6 +25,15 @@
     # style-src keeps 'unsafe-inline' because index/404/privacy carry style="" attributes and site.js/app.js set element.style; scripts stay 'self' only.
     Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
 
+# Kalpa Bhasha Kids "Say it" listens to the child (audit 17 Dec 2026, fix 4). Its own netlify.toml (microphone=(self)) is not
+# copied by 00-hq/launch/stage_apps.sh, so the site-wide microphone=() above would block it at /apps/bhasha-kids/. Same policy as
+# /*, with the microphone for that app only. Keep this rule after /*: if Netlify sends both values as one comma-joined header, the
+# later key wins (Permissions-Policy is a structured-field dictionary, RFC 8941 4.2.2), which test_headers.py models.
+[[headers]]
+  for = "/apps/bhasha-kids/*"
+  [headers.values]
+    Permissions-Policy = "camera=(), microphone=(self), geolocation=(), payment=(), usb=(), interest-cohort=()"
+
 [[headers]]
   for = "/app.js"
   [headers.values]

@@ -183,5 +183,21 @@ class TestCli(unittest.TestCase):
             post.check(d, post.compose(d), now)
 
 
+class TestShape(unittest.TestCase):
+    LINK = "https://linksredirect.com/?cid=342231&source=api&url=https%3A%2F%2Fwww.boat-lifestyle.com%2Fcollections%2Fx"
+
+    def test_link_line_becomes_a_button_and_preview(self):
+        import json
+        out = post.shape("#ad · affiliate link / అనుబంధ లింక్\nనేటి ఆఫర్\n" + self.LINK)
+        self.assertNotIn("linksredirect", out["text"])
+        self.assertTrue(out["text"].startswith("#ad"), "disclosure stays first")
+        self.assertEqual(json.loads(out["reply_markup"])["inline_keyboard"][0][0]["url"], self.LINK)
+        self.assertEqual(json.loads(out["link_preview_options"])["url"], self.LINK)
+
+    def test_text_without_a_final_link_goes_unchanged(self):
+        for text in ("Weekly money tip\nSave first.", self.LINK, "line\nhttps://evil.example.com/x"):
+            self.assertEqual(post.shape(text), {"text": text})
+
+
 if __name__ == "__main__":
     unittest.main()

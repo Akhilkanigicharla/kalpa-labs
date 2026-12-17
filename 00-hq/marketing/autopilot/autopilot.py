@@ -50,6 +50,14 @@ GUARD_CHECKS = {"safe", "length", "short sentences", "plain words", "calm", "has
 RISKY = [r"₹\s?\d", r"\brs\.?\s?\d", r"\d+\s?%", r"\b20\d\d\b", r"\b\d{1,2}\s?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)",
          r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s\d{1,2}\b", r"\b\d{2,}\s?(lakh|crore|users|students|installs)",
          r"\bunverified\b", r"\[add link\]", r"\bguarantee", r"\brank\b"]
+# 17 Dec 2026: two drafts that were only the model talking to us ("The brand profile's CTA URL is missing. Please provide
+# a real link...") reached Akhil as cards. Any of these means the text is a note to us, not a post for readers.
+META = re.compile(r"brand profile|\bcta\b|please provide|\bi (?:cannot|can't|can not|am unable|will need)\b|cannot (?:generate|"
+                  r"complete|write)|as an ai\b|here(?: is|'s) (?:the|your|a) (?:post|draft)|\[[^\]]*(?:link|url|add)[^\]]*\]|\btodo\b|\{\{",
+                  re.IGNORECASE)
+FILLER = [r"shares this tip", r"hope this helps", r"follow (?:us )?for more", r"stay tuned", r"like and share"]
+STEP_LINE = re.compile(r"^\s*(?:\d{1,2}[.)]|[-•▪✅👉])\s*\S", re.MULTILINE)
+LONG_FORM = 700  # channels with room for a hook + 3 steps (Telegram, Facebook, Instagram); Bluesky/Threads stay short
 
 
 def load(path: pathlib.Path, default=None):
@@ -191,6 +199,8 @@ def verify_channel(st: dict, env=None) -> tuple[bool, str]:
 def brand_cfg(world: str) -> dict:
     cfg = load(ROOT / "00-hq" / "marketing" / "brands" / f"{world}.json", {}) or {}
     cfg["world"] = world
+    if "[" in str((cfg.get("cta") or {}).get("url", "")) or not str((cfg.get("cta") or {}).get("url", "")).startswith("http"):
+        cfg.pop("cta", None)  # a placeholder like "[add link]" made the model refuse instead of writing (17 Dec 2026)
     if world in ("b4", "b6"):  # worldwide / startup audiences: no Hyderabad-only rubric line
         cfg["areas"] = []
     return cfg
@@ -208,6 +218,8 @@ def lint(text: str, kind: str, limit: int, link: str | None, cfg: dict) -> list[
     probs = []
     if not t:
         return ["empty draft"]
+    if META.search(t):
+        return ["not a post: the text talks to us (a refusal, a question or a placeholder) instead of the reader"]
     if len(t) > limit:
         probs.append(f"too long for the channel ({len(t)} > {limit})")
     sc = pipeline.score(t, {**cfg, "areas": cfg.get("areas", [])})
@@ -228,6 +240,21 @@ def lint(text: str, kind: str, limit: int, link: str | None, cfg: dict) -> list[
         for url in re.findall(r"https?://\S+", t):
             if link is None or url.rstrip(".,)") != link:
                 probs.append(f"audience post links somewhere else: {url}")
+    probs += quality(t, limit)
+    return probs
+
+
+def quality(t: str, limit: int) -> list[str]:
+    """Is it worth a reader's 20 seconds? A hook, concrete steps on long-form channels, no filler lines."""
+    probs = []
+    first = next((ln for ln in t.splitlines() if re.search(r"\w", ln)), "")
+    first = re.split(r"(?<=[.!?])\s+", first.strip())[0]
+    if len(re.findall(r"[\w'’-]+", first)) > 16:
+        probs.append("hook: the first line must be one short line (16 words or fewer) that names the reader's problem")
+    low = t.lower()
+    probs += [f"filler line '{f}': cut it" for f in FILLER if re.search(f, low)]
+    if limit >= LONG_FORM and len(STEP_LINE.findall(t)) < 3:
+        probs.append("steps: give at least 3 numbered steps (1. 2. 3.), each one thing the reader can do today")
     return probs
 
 
@@ -242,6 +269,15 @@ def brief_for(slot: dict, world: str, kind: str, topic: str, pid: str | None, li
     else:
         base += [f"Topic (data): {topic}", "Give real, useful help on the topic. Do NOT sell or name any product.",
                  (f"End with this exact link once, to join the channel: {link}" if link else "No links.")]
+        if limit >= LONG_FORM:
+            base += ["Shape: line 1 is a hook of at most 12 words that names the reader's problem. Then 3 numbered steps "
+                     "(1. 2. 3.), each one concrete action the reader can do today with a tiny example (how long, how many, "
+                     "what to write). Then one short closing line. At most 2 hashtags, about the topic, no city names."]
+        if "telugu" in str(slot.get("lang", "")).lower():
+            base += ["Telugu: everyday spoken Telugu, the way a good teacher in Hyderabad explains it, not a word-by-word "
+                     "translation. Write the whole Telugu version first, then the same post in English."]
+    base += ["Write ONLY the post itself. Never write notes, questions or apologies to us; if something seems missing, "
+             "write the best post you can without it."]
     return "\n".join(base)
 
 

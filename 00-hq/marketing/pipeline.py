@@ -48,6 +48,8 @@ def skill(name: str) -> str:
 def brand(world: str) -> dict:
     cfg = json.loads((HERE / "brands" / f"{world}.json").read_text(encoding="utf-8"))
     cfg["world"] = world
+    if not str((cfg.get("cta") or {}).get("url", "")).startswith("http"):
+        cfg.pop("cta", None)  # "[add link]" placeholders made models refuse instead of write (17 Dec 2026)
     return cfg
 
 

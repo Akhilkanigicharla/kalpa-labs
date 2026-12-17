@@ -193,7 +193,7 @@ class OfferPosts(unittest.TestCase):
         msg = channel.build(self.deal(), self.NOW)
         self.assertIn("#ad", "\n".join(msg.splitlines()[:2]))
         self.assertIn("31 Dec 2026", msg)
-        self.assertIn("We did not check item prices", msg)
+        self.assertIn("Compare the price before you buy", msg)
         self.assertNotIn("₹", msg)
         self.assertIn("'Up to' is not on every item", msg)
         flat = channel.build(self.deal(title_en="Unlock Rs. 1000 Off on Premium Boat Audio Gear",
@@ -225,6 +225,17 @@ class OfferPosts(unittest.TestCase):
         log = []
         offers.probe({"boAt": CFG["stores"]["boAt"]}, "k", DAY, out=log.append, get=fake_get)
         self.assertTrue(any("live deal offers today: 3" in x for x in log))
+
+
+class VagueLanding(unittest.TestCase):
+    def test_home_and_search_pages_rank_below_a_sale_page(self):
+        base = "https://linksredirect.com/?cid=342231&source=api&url="
+        home = {"tracking_url": base + "https%3A%2F%2Fwww.boat-lifestyle.com%2F"}
+        search = {"tracking_url": base + "https%3A%2F%2Fwww.tatacliq.com%2Fsearch%2F%3Ftext%3Dadidas"}
+        sale = {"tracking_url": base + "https%3A%2F%2Fwww.boat-lifestyle.com%2Fcollections%2Fget-extra-1000-off"}
+        self.assertTrue(picker.vague_landing(home))
+        self.assertTrue(picker.vague_landing(search))
+        self.assertFalse(picker.vague_landing(sale))
 
 
 if __name__ == "__main__":

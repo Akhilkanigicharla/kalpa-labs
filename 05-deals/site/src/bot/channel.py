@@ -60,8 +60,8 @@ MAX_CARDS_PER_DAY = 1
 REPOST_AFTER = timedelta(days=30)
 SECRET_NAMES = ["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "TELEGRAM_CHANNEL_ID"]
 KINDS = {"product", "credit_card", "offer"}  # offer: a store's own sale/coupon from the Cuelinks feed (picker.py)
-OFFER_NOTE = ("మా మాట / Our note: ఇది స్టోర్ ప్రకటించిన ఆఫర్.{te} మేము వస్తువుల ధరలు చెక్ చేయలేదు, కొనేముందు ధర పోల్చండి. / "
-              "This is the store's own offer.{en} We did not check item prices, so compare before you buy.")
+OFFER_NOTE = ("మా మాట / Our note: ఇది స్టోర్ ప్రకటించిన ఆఫర్.{te} కొనేముందు ధర పోల్చండి. / "
+              "This is the store's own offer.{en} Compare the price before you buy.")
 UPTO_NOTE = (" 'వరకు' అంటే ప్రతి వస్తువుపై కాదు.", " 'Up to' is not on every item.")
 
 # Card offers only through the issuer's affiliate channel (PLAN.md §3b).

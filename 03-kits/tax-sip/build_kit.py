@@ -50,9 +50,10 @@ def out(ws, cell, formula, fmt=RS, bold=False):
 
 
 # ---------------------------------------------------------------- the one place tax formulas are written
-def tax_formulas(gross, ded, age):
-    """Formulas for one person. gross/ded/age are cell references. Returns {key: (new, old)}."""
-    t_new = f"MAX(0,ROUND(({gross}-Rules!$B$4)/10,0)*10)"
+def tax_formulas(gross, ded, age, ded_new=None):
+    """Formulas for one person. gross/ded/age are cell references; ded_new (optional) is a deduction the new regime
+    also allows (employer's NPS, Sec 124). Returns {key: (new, old)}."""
+    t_new = f"MAX(0,ROUND(({gross}-Rules!$B$4{'-MAX(0,' + ded_new + ')' if ded_new else ''})/10,0)*10)"
     t_old = f"MAX(0,ROUND(({gross}-Rules!$C$4-{ded})/10,0)*10)"
     slab = lambda t, lo, d: f"SUMPRODUCT(({t}>{lo})*({t}-{lo})*{d})"
     s_new = slab("{T}", "Rules!$A$9:$A$15", "Rules!$C$9:$C$15")
@@ -60,9 +61,9 @@ def tax_formulas(gross, ded, age):
     return {"taxable": (t_new, t_old), "slab": (s_new, s_old)}
 
 
-def tax_block(ws, r, gross, ded, age):
+def tax_block(ws, r, gross, ded, age, ded_new=None):
     """Writes taxable/slab/rebate/after/cess/total/monthly for New (col B) and Old (col C) from row r. Returns row map."""
-    f = tax_formulas(gross, ded, age); rows = {}
+    f = tax_formulas(gross, ded, age, ded_new); rows = {}
     names = [("Standard deduction (₹)", "std"), ("Taxable income (₹, rounded to ₹10)", "taxable"), ("Tax on slabs (₹)", "slab"),
              ("Rebate u/s 156, ex-87A, with marginal relief (₹)", "rebate"), ("Tax after rebate (₹)", "after"),
              ("Health and education cess, 4% (₹)", "cess"), ("Total tax for the year (₹)", "total"), ("Per month (₹)", "monthly")]
@@ -120,10 +121,11 @@ def tax_sheet(wb):
     dv = DataValidation(type="list", formula1="=Rules!$A$27:$A$29", allow_blank=False); ws.add_data_validation(dv); dv.add("B5")
     label(ws, "A6", "Is a parent you insure 60 or older?", bold=True); inp(ws, "B6", "No", "@")
     pv = DataValidation(type="list", formula1='"No,Yes"', allow_blank=False); ws.add_data_validation(pv); pv.add("B6")
+    label(ws, "D5", "Is your spouse 60 or older?", bold=True); inp(ws, "E5", "No", "@"); pv.add("E5")
     label(ws, "A7", "Old regime deductions (the sheet applies the caps)", bold=True, color=HERO)
-    ded = [("Sec 123 (was 80C): PF, PPF, ELSS, LIC, tuition… (cap ₹1,50,000)", 150000, 150000), ("Sec 126 (was 80D): health insurance for you, spouse, children (cap ₹25,000; ₹50,000 if you are 60+)", 0, 'IF($B$5="Below 60",25000,50000)'),
+    ded = [("Sec 123 (was 80C): PF, PPF, ELSS, LIC, tuition… (cap ₹1,50,000)", 150000, 150000), ("Sec 126 (was 80D): health insurance for you, spouse, children (cap ₹25,000; ₹50,000 if you or your spouse is 60+)", 0, 'IF(OR($B$5<>"Below 60",$E$5="Yes"),50000,25000)'),
            ("Sec 126 (was 80D): health insurance for parents (cap ₹25,000; ₹50,000 if a parent is 60+)", 0, 'IF($B$6="Yes",50000,25000)'),
-           ("HRA exemption, Rule 279 (from the HRA tab)", "=HRA!B12", None), ("Sec 22 (was 24(b)): home-loan interest, self-occupied (cap ₹2,00,000)", 0, 200000),
+           ("HRA exemption, Rule 279 (from the HRA tab)", "=HRA!B12", None), ("Sec 22 (was 24(b)): home-loan interest, self-occupied (cap ₹2,00,000 if the loan bought or built the house and it was finished within 5 years; otherwise ₹30,000)", 0, 200000),
            ("Sec 124 (was 80CCD(1B)): your own extra NPS, over and above Sec 123 (cap ₹50,000)", 0, 50000), ("Other deductions you're sure of", 0, None)]
     ws["B7"] = "You enter"; ws["C7"] = "Counted"
     for i, (t, v, cap) in enumerate(ded, 8):
@@ -131,10 +133,12 @@ def tax_sheet(wb):
         if isinstance(v, str): out(ws, f"B{i}", v)
         else: inp(ws, f"B{i}", v)
         out(ws, f"C{i}", f"=MIN(MAX(0,B{i}),{cap})" if cap else f"=MAX(0,B{i})")
-    label(ws, "A15", "Total old-regime deductions (₹)", bold=True); out(ws, "C15", "=SUM(C8:C14)", bold=True)
+    label(ws, "A15", "Total old-regime deductions (₹)", bold=True); out(ws, "C15", "=SUM(C8:C14)+MAX(0,B16)", bold=True)
+    label(ws, "A16", "Employer's NPS contribution, Sec 124 (was 80CCD(2)): counts in both regimes. Up to 14% of basic+DA (old regime: 10% for a private employer). Don't repeat it above.")
+    inp(ws, "B16", 0)
     ws["B17"] = "New regime"; ws["C17"] = "Old regime"
     for c in ("B17", "C17"): ws[c].font = Font(name="Arial", bold=True, color="FFFFFF"); ws[c].fill = PatternFill("solid", fgColor=MADDER)
-    R = tax_block(ws, 18, "$B$4", "$C$15", "$B$5")
+    R = tax_block(ws, 18, "$B$4", "$C$15", "$B$5", "$B$16")
     label(ws, "A27", "Lower tax under", bold=True); out(ws, "B27", f'=IF(B{R["total"]}<=C{R["total"]},"New regime","Old regime")', "@", bold=True)
     label(ws, "A28", "You save (₹ a year)", bold=True); out(ws, "B28", f"=ABS(B{R['total']}-C{R['total']})", bold=True)
     label(ws, "A30", "Check", bold=True)
@@ -168,7 +172,7 @@ def sip_sheet(wb):
     label(ws, "A11", "Goal in future money (₹)"); out(ws, "B11", "=B4*(1+B6)^B5")
     label(ws, "A12", "Your savings will grow to (₹)"); out(ws, "B12", "=B9*(1+B7)^B5")
     label(ws, "A13", "Still needed (₹)"); out(ws, "B13", "=MAX(0,B11-B12)")
-    label(ws, "A14", "₹1 a month this year grows to (₹)"); out(ws, "B14", "=SUM(D20:D59)", "#,##0.00")
+    label(ws, "A14", "₹1 a month to start, raised each year by your step-up, grows by the goal to (₹)"); out(ws, "B14", "=SUM(D20:D59)", "#,##0.00")
     label(ws, "A15", "Start your SIP at (₹ a month, rounded up to ₹100)", bold=True); out(ws, "B15", '=IF(B14=0,0,CEILING(B13/B14,100))', bold=True)
     label(ws, "A16", "Check", bold=True); ws["B16"] = '=IF(OR(B5<1,B5>40),"Use 1 to 40 years","OK")'
     for c, t in zip("ABCD", ["Year", "Monthly SIP this year (₹)", "Step-up factor", "₹1/month factor at the goal"]):
@@ -212,7 +216,7 @@ FIXTURES = [(1275000, 150000, 0, 140400), (1300000, 150000, 26000, 148200), (250
 
 
 def selfcheck_sheet(wb, extra=()):
-    ws = wb.create_sheet("Self-check", 5); head(ws, "Self-check: this sheet against official examples", "Every row runs the same formulas as the Tax tab · all rows must say PASS")
+    ws = wb.create_sheet("Self-check", 5); head(ws, "Self-check: this sheet against 3 worked examples", "Every row runs the same formulas as the Tax tab · all rows must say PASS")
     cols = ["Gross (₹)", "Deductions (₹)", "Age", "New: sheet", "New: expected", "Old: sheet", "Old: expected", "Result"]
     for i, t in enumerate(cols):
         c = chr(65 + i); ws[f"{c}4"] = t; ws[f"{c}4"].font = Font(name="Arial", bold=True, color="FFFFFF"); ws[f"{c}4"].fill = HEAD; ws.column_dimensions[c].width = 15
@@ -237,19 +241,20 @@ def start_sheet(wb):
     ws = wb.active; ws.title = "Start"; head(ws, "Salary Tax-Regime + SIP Goal Planner 2026-27", "Kalpa Labs · Kit v1.0 · personal licence")
     lines = [
         ("How to use (English)", True),
-        ("1. Tax tab: type your yearly gross salary and age band. Fill the old-regime deductions you really have.", False),
+        ("1. Tax tab: type your yearly gross salary and age band, and whether your spouse or a parent you insure is 60 or older. Fill the old-regime deductions you really have, and your employer's NPS contribution if any.", False),
         ("2. HRA tab: only if you pay rent and get HRA. The result flows into the Tax tab.", False),
         ("3. The Tax tab shows both regimes, which is lower, and how much you save.", False),
         ("4. SIP goal tab: a goal, years, and your own return assumption → the monthly SIP to start with.", False),
         ("5. Loan tab: EMI, and how much interest an extra monthly payment saves.", False),
-        ("6. Self-check tab: every row must say PASS. That proves the formulas match official examples.", False),
+        ("6. Self-check tab: every row must say PASS. It re-runs the Tax tab's formulas on 3 sample salaries (below 60) and compares them with answers worked out from the official slabs.", False),
         ("", False),
         ("ఎలా వాడాలి (తెలుగు)", True),
-        ("1. Tax ట్యాబ్: మీ ఏడాది మొత్తం జీతం, వయసు ఎంచుకోండి. పాత విధానం మినహాయింపులు నిజంగా ఉన్నవే రాయండి.", False),
+        ("1. Tax ట్యాబ్: మీ ఏడాది మొత్తం జీతం, వయసు ఎంచుకోండి; మీ జీవిత భాగస్వామి లేదా బీమా చేసిన తల్లిదండ్రులు 60 ఏళ్లు పైబడినవారా అని చెప్పండి. పాత విధానం మినహాయింపులు నిజంగా ఉన్నవే రాయండి; యజమాని NPS వాటా ఉంటే అదీ రాయండి.", False),
         ("2. HRA ట్యాబ్: అద్దె కట్టి HRA వస్తేనే నింపండి. ఫలితం Tax ట్యాబ్‌కు వెళ్తుంది.", False),
         ("3. Tax ట్యాబ్‌లో రెండు విధానాలు, ఏది తక్కువ, ఎంత ఆదా అవుతుంది అన్నీ కనిపిస్తాయి.", False),
         ("4. SIP goal ట్యాబ్: లక్ష్యం, సంవత్సరాలు, మీరు అనుకునే రాబడి → నెలకు ఎంత SIP మొదలుపెట్టాలి.", False),
-        ("5. Self-check ట్యాబ్‌లో అన్నీ PASS అని ఉండాలి.", False),
+        ("5. Loan ట్యాబ్: EMI, ప్రతి నెలా కొంచెం అదనంగా కడితే ఎంత వడ్డీ ఆదా అవుతుందో చూడండి.", False),
+        ("6. Self-check ట్యాబ్: అన్ని వరుసల్లో PASS రావాలి. ఇది 3 నమూనా జీతాలపై (60 ఏళ్ల లోపు) Tax ట్యాబ్ ఫార్ములాలను మళ్లీ లెక్కించి, అధికారిక స్లాబుల ప్రకారం వేసిన జవాబులతో పోలుస్తుంది.", False),
         ("", False),
         ("Yellow cells are for you; don't type over the white ones. If something breaks, make a fresh copy from your link.", False),
         ("A calculator, not tax, investment or legal advice. Rules for tax year 2026-27 (Income-tax Act 2025), checked 10 Dec 2026. Income above ₹50 lakh: surcharge not included.", False),

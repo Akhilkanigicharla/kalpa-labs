@@ -87,7 +87,7 @@ def test_build_every_exam(site):
     gate = json.loads((out / "gate-2027-cs" / "kit.json").read_text(encoding="utf-8"))
     assert [d["date"] for d in gate["dates"] if d["exam"]][0] == "2027-02-06"
     win = [d for d in gate["dates"] if d.get("end")]
-    assert len(gate["dates"]) == 3 and len(win) == 1 and win[0]["end"] == "2027-02-21"     # six same-worded exam days -> one window row; plus city allotment and result
+    assert len(gate["dates"]) == 4 and not win and [d["date"] for d in gate["dates"] if d["exam"]] == ["2027-02-06", "2027-02-07"]   # CS papers only (tentative CS schedule, 14 Dec 2026); plus city allotment and result
     assert tg["lang"] == "te" and gate["lang"] == "en"                              # Telugu first for TS/AP kits
     assert all(json.loads((out / i / "kit.json").read_text(encoding="utf-8"))["lang"] == "te" for i in ids if re.match(r"(tgpsc|appsc|tslprb|ts|tg|ap)-", i))
     assert gate["contact"] == build.contact()["email"]
@@ -175,7 +175,7 @@ def test_window_end_rows_are_not_exam_days():
     kits = {k["id"]: k for k in build.exams()}
     assert not [x for x in kits["ssc-chsl"]["dates"] if x["exam"]]
     assert [x["date"] for x in kits["tg-tet"]["dates"] if x["exam"]] == ["2027-01-03"]
-    assert [(x["date"], x.get("end")) for x in kits["gate-2027-cs"]["dates"] if x["exam"]] == [("2027-02-06", "2027-02-21")]
+    assert [(x["date"], x.get("end")) for x in kits["gate-2027-cs"]["dates"] if x["exam"]] == [("2027-02-06", None), ("2027-02-07", None)]   # the GATE family's other weekends are not CS days
 
 # ---------------------------------------------------------------- flows
 def test_first_run_today_tick_undo_streak_and_reload(site, browser):
@@ -519,8 +519,8 @@ def test_gate_own_paper_day_overrides_official(site, browser):
     ctx, pg = phone(browser)
     start(pg, url)
     pg.get_by_role("button", name="More").click()
-    expect(pg.locator(".dates li")).to_have_count(3)                           # city allotment, one exam-window row, result (all official)
-    expect(pg.locator(".dates li").filter(has_text="–")).to_have_count(1)
+    expect(pg.locator(".dates li")).to_have_count(4)                           # city allotment, CS paper days 6 and 7 Feb (tentative CS schedule), result
+    expect(pg.locator(".dates li").filter(has_text="–")).to_have_count(0)      # two differently worded CS days: no window row
     pg.locator(".card").filter(has_text="My exam date").get_by_role("button").first.click()
     pg.locator("#dlg").get_by_label("My exam date").fill("2027-02-14"); pg.get_by_role("button", name="Save date").click()
     pg.get_by_role("button", name="Today").click()
@@ -679,7 +679,7 @@ def test_v3_data_in_every_kit(site):
             assert r["u"].startswith("https://") and r["t"], (f, r)
     g = json.loads((out / G2 / "kit.json").read_text(encoding="utf-8"))
     assert [p["m"] for p in g["papers"]] == [150, 150, 150, 150] and g["target"] == 63 and len(g["guide"]) >= 5
-    assert all(s["m"] == 50 for s in g["subjects"] if s["p"] > 0) and g["subjects"][0]["p"] == 0 and g["subjects"][0]["m"] == 0
+    assert all(s["m"] == 50 for s in g["subjects"] if s["p"] > 0) and g["subjects"][0]["p"] == 0 and g["subjects"][0]["m"] == 150   # Paper I has no sections: the whole paper, 150 marks
     assert all(it["en"] and it["te"] for sec in g["guide"] for it in sec["items"]), "every guide line needs English and Telugu"
     assert not re.search(r"interview 75|guarantee|100%", json.dumps(g["guide"]), re.I)
 
@@ -1185,7 +1185,7 @@ def test_group3_and_ssc_cgl_carry_the_exam_guide_links_and_notes(site, browser):
     g3 = json.loads((out / "tgpsc-group-3" / "kit.json").read_text(encoding="utf-8")); cgl = json.loads((out / "ssc-cgl" / "kit.json").read_text(encoding="utf-8"))
     assert all(t.get("mem", {}).get("en") and t["mem"].get("te") for t in g3["topics"]) and len(g3["topics"]) == 46       # every official item has notes, both languages
     assert g3["target"] == 67 and g3["guide_checked"] == "2026-12-05" and len(g3["res"]["papers"]) == 2 and len(g3["res"]["read"]) == 5
-    assert len(cgl["res"]["channels"]) == 8 and len(cgl["res"]["papers"]) == 3 and cgl["target"] == 0                    # no target without numbers to base it on
+    assert len(cgl["res"]["channels"]) == 8 and len(cgl["res"]["papers"]) == 2 and cgl["target"] == 0                    # no target without numbers to base it on
     assert len(cgl["topics"]) == 126 and all(t.get("mem", {}).get("en") and t["mem"].get("te") for t in cgl["topics"])    # a split line carries its note on every portion
     two = [t for t in cgl["topics"] if t.get("part")]; assert len(two) == 17 and two[0]["mem"] == two[1]["mem"]
     for kit in (g3, cgl):

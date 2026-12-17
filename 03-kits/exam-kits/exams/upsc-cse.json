@@ -9,7 +9,7 @@
   "hi",
   "te"
  ],
- "pattern": "Civil Services Examination, 2026 notice. Preliminary: 2 objective-type (multiple choice) papers, 200 marks and two hours each; one-third (0.33) of a question's marks is deducted for each wrong answer; General Studies Paper-II is qualifying (minimum 33%). Main: 9 conventional essay-type papers of three hours each: Paper-A (Indian Language) and Paper-B (English), 300 marks each, qualifying at 25%; Papers I to VII, 250 marks each (1750); then Interview/Personality Test 275; Grand Total 2025. The notice does not state the number of questions. The syllabi of Optional Subject Papers VI and VII are not in this kit.",
+ "pattern": "2026 notice. Prelims: 2 objective-type (multiple choice) papers, 200 marks and two hours each; one-third (0.33) of a question's marks is deducted for each wrong answer; General Studies Paper-II is qualifying (minimum 33%). Mains: 9 conventional essay-type papers, three hours each; Paper-A, Paper-B 300 each, qualifying at 25%; Papers I to VII, 250 marks each (1750); Interview/Personality Test 275; Grand Total 2025. The notice does not state the number of questions. Optionals not in this kit.",
  "papers": [
   {
    "name": "Civil Services (Preliminary) Examination",
@@ -212,5 +212,23 @@
   "https://www.upsc.gov.in/examination-calendar/"
  ],
  "id": "upsc-cse",
- "checked": "2026-12-05"
+ "checked": "2026-12-05",
+ "resources": {
+  "checked": "2026-12-17",
+  "official": [
+   {
+    "title": "CSE 2026 notice No. 05/2026-CSE (syllabus, scheme, rules)",
+    "url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf"
+   },
+   {
+    "title": "UPSC exam calendar (CSE 2027 dates)",
+    "url": "https://www.upsc.gov.in/examinations/exam-calendar"
+   },
+   {
+    "title": "Previous question papers (free, on UPSC's site)",
+    "url": "https://www.upsc.gov.in/examinations/previous-question-papers"
+   }
+  ],
+  "official_only": true
+ }
 }

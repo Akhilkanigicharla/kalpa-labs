@@ -49,8 +49,11 @@ with tempfile.TemporaryDirectory() as tmp:
             check(res.get("checked"), f"{eid}: resources need a checked date")
             hosts = [host] + e.get("official_hosts", [])  # exam portals run for the board on another govt-contracted domain (TG TET: tgtet.aptonline.in)
             check(res["official"] and all(any(h in o["url"] for h in hosts) for o in res["official"]), f"{eid}: official links must be on {hosts}")
-            check(len(res.get("mocks", [])) >= 2 and all(o.get("note") for o in res["mocks"]), f"{eid}: 2+ free mocks, each with a note (sign-up etc.)")
-            check(len(res.get("channels", [])) >= 4 and all(c["url"].startswith("https://www.youtube.com/@") for c in res["channels"]), f"{eid}: 4+ YouTube channels as @handle links")
+            if not res.get("official_only"):  # official_only: only the exam body's own links are checked so far (Resources shows no empty sections)
+                check(len(res.get("mocks", [])) >= 2 and all(o.get("note") for o in res["mocks"]), f"{eid}: 2+ free mocks, each with a note (sign-up etc.)")
+                check(len(res.get("channels", [])) >= 4 and all(c["url"].startswith("https://www.youtube.com/@") for c in res["channels"]), f"{eid}: 4+ YouTube channels as @handle links")
+            else:
+                check(not res.get("mocks") and not res.get("channels"), f"{eid}: official_only resources list no mocks or channels")
             vids = e.get("topic_videos", {})
             names = {t for _, _, t in rows}
             check(set(vids) <= names, f"{eid}: video for unknown topic {set(vids) - names}")

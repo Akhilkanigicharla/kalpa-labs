@@ -2958,7 +2958,7 @@
   ],
   "title": "A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' lines 6-10",
   "details": "Write facts only for Part VIII lines 6-10, exactly these: 6. Telugu: evaluation - Continuous Comprehensive Evaluation, tests, assessment; 7. English: Aspects of English: (a) English language – History, Nature, Importance, Principles of English as Second Language (b) Problems of Teaching / Learning English; 8. English: Objectives of Teaching English; 9. English: Multilingualism; 10. English: Phonetics. At least 16 numbered rows: n | line | fact | source | confidence. Mark UNVERIFIED unless you quote a named SCERT Telangana or NCERT document. Do not write facts for any other line.",
-  "updated": "2026-12-17T21:21:50Z",
+  "updated": "2026-12-17T21:32:38Z",
   "last_error": "vigil unavailable"
  },
  {
@@ -2976,7 +2976,9 @@
    "03-kits/exam-kits/memory/ts-dsc-sgt.json#L709-L731"
   ],
   "title": "A418 goldfish review: TS DSC SGT Part VII Social memory notes 46-49 (an economics teacher's read)",
-  "details": "The excerpt holds 4 notes (growth and development; Indian economy before/after independence, sectors, population; HRD, agriculture, land reforms, Green Revolution; industry, services, poverty/unemployment, planning, disasters), each with 'en' and 'te'. Read as a school economics teacher (SCERT Telangana Classes 9-10). Write exactly 4 numbered rows, one per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu does not match the English. Do not invent errors; write ok when it is right."
+  "details": "The excerpt holds 4 notes (growth and development; Indian economy before/after independence, sectors, population; HRD, agriculture, land reforms, Green Revolution; industry, services, poverty/unemployment, planning, disasters), each with 'en' and 'te'. Read as a school economics teacher (SCERT Telangana Classes 9-10). Write exactly 4 numbered rows, one per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu does not match the English. Do not invent errors; write ok when it is right.",
+  "updated": "2026-12-17T21:34:29Z",
+  "last_error": "vigil unavailable"
  },
  {
   "world": "b3",

@@ -44,6 +44,8 @@ def main():
         wb["HRA"]["B4"], wb["HRA"]["B5"], wb["HRA"]["B6"], wb["HRA"]["B7"] = 540000, 216000, 300000, "Other city"
         sp = wb["SIP goal"]; sp["B4"], sp["B5"], sp["B6"], sp["B7"], sp["B8"], sp["B9"] = 1000000, 12, 0, 0.11, 0, 0
         ln = wb["Loan"]; ln["B4"], ln["B5"], ln["B6"], ln["B7"] = 2500000, 0.09, 15, 0
+        # Tax tab: spouse 60+ lifts the Sec 126 cap to ₹50,000; employer's NPS (Sec 124) counts in both regimes
+        tx = wb["Tax"]; tx["B4"], tx["B5"], tx["E5"], tx["B8"], tx["B9"], tx["B16"] = 1500000, "Below 60", "Yes", 150000, 60000, 60000
         wb.save(src)
         r = recalc(src, tmp)
     s = r["Self-check"]
@@ -61,6 +63,12 @@ def main():
     e = fin("console.log(JSON.stringify(m.emi(2500000, 0.09, 15)))")
     assert r["Loan"]["B9"].value == e["emi"] and abs(r["Loan"]["B10"].value - e["totalInterest"]) <= 1 and r["Loan"]["B12"].value == 0 and r["Loan"]["B13"].value == 0, (r["Loan"]["B9"].value, r["Loan"]["B10"].value, e)
     print(f"  ✓ HRA ₹{h:,} · SIP factor {fv:.2f} · EMI ₹{e['emi']:,} (interest ₹{e['totalInterest']:,}) match fin.ts; no prepayment = no savings")
+    tx = r["Tax"]; hx = r["HRA"]["B12"].value
+    assert tx["C9"].value == 50000, ("spouse 60+ cap", tx["C9"].value)
+    nw = fin("console.log(JSON.stringify(m.compareRegimes(1440000, 0, 'below60').new.total))")
+    od = fin(f"console.log(JSON.stringify(m.compareRegimes(1500000, {150000 + 50000 + hx + 60000}, 'below60').old.total))")
+    assert (tx["B24"].value, tx["C24"].value) == (nw, od), ((tx["B24"].value, tx["C24"].value), (nw, od))
+    print(f"  ✓ Tax tab: spouse 60+ gives the ₹50,000 health cap; employer NPS ₹60,000 lowers both regimes (new ₹{nw:,}, old ₹{od:,})")
     for name in ["Start", "Tax", "HRA", "SIP goal", "Loan", "Self-check", "Rules"]:
         assert name in r.sheetnames, name
     print("tax kit tests passed")

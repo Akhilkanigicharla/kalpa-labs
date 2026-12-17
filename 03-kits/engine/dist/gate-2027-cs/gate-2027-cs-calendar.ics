@@ -16,7 +16,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:gate-2027-cs-date-0@kalpalabs
-DTSTAMP:20261212T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:GATE 2027 CS: City allotment notification
@@ -38,187 +38,61 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:gate-2027-cs-date-2@kalpalabs
-DTSTAMP:20261212T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270206
 DTEND;VALUE=DATE:20270207
-SUMMARY:GATE 2027 CS: Exam day (all papers\; CS ran in two sessions in 2024
-  to 2026 and you write only one\; your date and session are on the admit c
- ard)
-DESCRIPTION:Official important-dates page and Information Brochure (revised
-  17 Oct 2026)\, read 5 Dec 2026. Sessions: 9:30 AM to 12:30 PM and 2:30 PM
-  to 5:30 PM. The paper-wise schedule was not on the official site on 5 Dec
-  2026. All dates are liable to change. Official: https://gate2027.iitm.ac.
- in/important_dates
-URL:https://gate2027.iitm.ac.in/important_dates
+SUMMARY:GATE 2027 CS: Exam day: CS1 forenoon and CS2 afternoon (tentative C
+ S schedule\; your session is on the admit card)
+DESCRIPTION:GATE 2027 runs on 6\, 7\, 13\, 14\, 20 and 21 Feb 2027\; the of
+ ficial CS paper schedule (tentative\, released 14 Dec 2026\, read 17 Dec 2
+ 026) puts CS1 on 6 Feb forenoon\, CS2 on 6 Feb afternoon and CS3 on 7 Feb 
+ forenoon. Dates are liable to change. Official: https://gate2027.iitm.ac.i
+ n/examination_schedule
+URL:https://gate2027.iitm.ac.in/examination_schedule
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P7D
-DESCRIPTION:7 days to Exam day (all papers\; CS ran in two sessions in 2024
-  to 2026 and you write only one\; your date and session are on the admit c
- ard)
+DESCRIPTION:7 days to Exam day: CS1 forenoon and CS2 afternoon (tentative C
+ S schedule\; your session is on the admit card)
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P1D
-DESCRIPTION:Tomorrow: Exam day (all papers\; CS ran in two sessions in 2024
-  to 2026 and you write only one\; your date and session are on the admit c
- ard)
+DESCRIPTION:Tomorrow: Exam day: CS1 forenoon and CS2 afternoon (tentative C
+ S schedule\; your session is on the admit card)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:gate-2027-cs-date-3@kalpalabs
-DTSTAMP:20261212T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270207
 DTEND;VALUE=DATE:20270208
-SUMMARY:GATE 2027 CS: Exam day (all papers\; CS ran in two sessions in 2024
-  to 2026 and you write only one\; your date and session are on the admit c
- ard)
-DESCRIPTION:Official important-dates page and Information Brochure (revised
-  17 Oct 2026)\, read 5 Dec 2026. Sessions: 9:30 AM to 12:30 PM and 2:30 PM
-  to 5:30 PM. The paper-wise schedule was not on the official site on 5 Dec
-  2026. All dates are liable to change. Official: https://gate2027.iitm.ac.
- in/important_dates
-URL:https://gate2027.iitm.ac.in/important_dates
+SUMMARY:GATE 2027 CS: Exam day: CS3 forenoon (tentative CS schedule\; your 
+ session is on the admit card)
+DESCRIPTION:GATE 2027 runs on 6\, 7\, 13\, 14\, 20 and 21 Feb 2027\; the of
+ ficial CS paper schedule (tentative\, released 14 Dec 2026\, read 17 Dec 2
+ 026) puts CS1 on 6 Feb forenoon\, CS2 on 6 Feb afternoon and CS3 on 7 Feb 
+ forenoon. Dates are liable to change. Official: https://gate2027.iitm.ac.i
+ n/examination_schedule
+URL:https://gate2027.iitm.ac.in/examination_schedule
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P7D
-DESCRIPTION:7 days to Exam day (all papers\; CS ran in two sessions in 2024
-  to 2026 and you write only one\; your date and session are on the admit c
- ard)
+DESCRIPTION:7 days to Exam day: CS3 forenoon (tentative CS schedule\; your 
+ session is on the admit card)
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P1D
-DESCRIPTION:Tomorrow: Exam day (all papers\; CS ran in two sessions in 2024
-  to 2026 and you write only one\; your date and session are on the admit c
- ard)
+DESCRIPTION:Tomorrow: Exam day: CS3 forenoon (tentative CS schedule\; your 
+ session is on the admit card)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:gate-2027-cs-date-4@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;VALUE=DATE:20270213
-DTEND;VALUE=DATE:20270214
-SUMMARY:GATE 2027 CS: Exam day (all papers\; CS ran in two sessions in 2024
-  to 2026 and you write only one\; your date and session are on the admit c
- ard)
-DESCRIPTION:Official important-dates page and Information Brochure (revised
-  17 Oct 2026)\, read 5 Dec 2026. Sessions: 9:30 AM to 12:30 PM and 2:30 PM
-  to 5:30 PM. The paper-wise schedule was not on the official site on 5 Dec
-  2026. All dates are liable to change. Official: https://gate2027.iitm.ac.
- in/important_dates
-URL:https://gate2027.iitm.ac.in/important_dates
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P7D
-DESCRIPTION:7 days to Exam day (all papers\; CS ran in two sessions in 2024
-  to 2026 and you write only one\; your date and session are on the admit c
- ard)
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P1D
-DESCRIPTION:Tomorrow: Exam day (all papers\; CS ran in two sessions in 2024
-  to 2026 and you write only one\; your date and session are on the admit c
- ard)
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:gate-2027-cs-date-5@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;VALUE=DATE:20270214
-DTEND;VALUE=DATE:20270215
-SUMMARY:GATE 2027 CS: Exam day (all papers\; CS ran in two sessions in 2024
-  to 2026 and you write only one\; your date and session are on the admit c
- ard)
-DESCRIPTION:Official important-dates page and Information Brochure (revised
-  17 Oct 2026)\, read 5 Dec 2026. Sessions: 9:30 AM to 12:30 PM and 2:30 PM
-  to 5:30 PM. The paper-wise schedule was not on the official site on 5 Dec
-  2026. All dates are liable to change. Official: https://gate2027.iitm.ac.
- in/important_dates
-URL:https://gate2027.iitm.ac.in/important_dates
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P7D
-DESCRIPTION:7 days to Exam day (all papers\; CS ran in two sessions in 2024
-  to 2026 and you write only one\; your date and session are on the admit c
- ard)
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P1D
-DESCRIPTION:Tomorrow: Exam day (all papers\; CS ran in two sessions in 2024
-  to 2026 and you write only one\; your date and session are on the admit c
- ard)
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:gate-2027-cs-date-6@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;VALUE=DATE:20270220
-DTEND;VALUE=DATE:20270221
-SUMMARY:GATE 2027 CS: Exam day (all papers\; CS ran in two sessions in 2024
-  to 2026 and you write only one\; your date and session are on the admit c
- ard)
-DESCRIPTION:Official important-dates page and Information Brochure (revised
-  17 Oct 2026)\, read 5 Dec 2026. Sessions: 9:30 AM to 12:30 PM and 2:30 PM
-  to 5:30 PM. The paper-wise schedule was not on the official site on 5 Dec
-  2026. All dates are liable to change. Official: https://gate2027.iitm.ac.
- in/important_dates
-URL:https://gate2027.iitm.ac.in/important_dates
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P7D
-DESCRIPTION:7 days to Exam day (all papers\; CS ran in two sessions in 2024
-  to 2026 and you write only one\; your date and session are on the admit c
- ard)
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P1D
-DESCRIPTION:Tomorrow: Exam day (all papers\; CS ran in two sessions in 2024
-  to 2026 and you write only one\; your date and session are on the admit c
- ard)
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:gate-2027-cs-date-7@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;VALUE=DATE:20270221
-DTEND;VALUE=DATE:20270222
-SUMMARY:GATE 2027 CS: Exam day (all papers\; CS ran in two sessions in 2024
-  to 2026 and you write only one\; your date and session are on the admit c
- ard)
-DESCRIPTION:Official important-dates page and Information Brochure (revised
-  17 Oct 2026)\, read 5 Dec 2026. Sessions: 9:30 AM to 12:30 PM and 2:30 PM
-  to 5:30 PM. The paper-wise schedule was not on the official site on 5 Dec
-  2026. All dates are liable to change. Official: https://gate2027.iitm.ac.
- in/important_dates
-URL:https://gate2027.iitm.ac.in/important_dates
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P7D
-DESCRIPTION:7 days to Exam day (all papers\; CS ran in two sessions in 2024
-  to 2026 and you write only one\; your date and session are on the admit c
- ard)
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P1D
-DESCRIPTION:Tomorrow: Exam day (all papers\; CS ran in two sessions in 2024
-  to 2026 and you write only one\; your date and session are on the admit c
- ard)
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:gate-2027-cs-date-8@kalpalabs
-DTSTAMP:20261212T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270319
 DTEND;VALUE=DATE:20270320
 SUMMARY:GATE 2027 CS: Result
@@ -239,10 +113,10 @@ DESCRIPTION:Tomorrow: Result
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20261212@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20261212T073000
-DTEND;TZID=Asia/Kolkata:20261212T083000
+UID:gate-2027-cs-plan-20261217@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261217T073000
+DTEND;TZID=Asia/Kolkata:20261217T083000
 SUMMARY:GATE 2027 CS · Day 1: Discrete Mathematics: propositional and firs
  t order logic + Sets\, relations\, functions\, partial orders and lattices
 DESCRIPTION:New today:\n• Discrete Mathematics: propositional and first o
@@ -256,10 +130,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20261213@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20261213T073000
-DTEND;TZID=Asia/Kolkata:20261213T083000
+UID:gate-2027-cs-plan-20261218@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261218T073000
+DTEND;TZID=Asia/Kolkata:20261218T083000
 SUMMARY:GATE 2027 CS · Day 2: Monoids\, groups + Graphs: connectivity\, ma
  tching\, colouring · revise 2
 DESCRIPTION:New today:\n• Monoids\, groups\n• Graphs: connectivity\, ma
@@ -274,10 +148,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20261214@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20261214T073000
-DTEND;TZID=Asia/Kolkata:20261214T083000
+UID:gate-2027-cs-plan-20261219@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261219T073000
+DTEND;TZID=Asia/Kolkata:20261219T083000
 SUMMARY:GATE 2027 CS · Day 3: Combinatorics: counting\, recurrence relatio
  ns\, generating functions + Linear Algebra: matrices\, determinants\, syst
  em of linear equations · revise 2
@@ -293,10 +167,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20261215@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20261215T073000
-DTEND;TZID=Asia/Kolkata:20261215T083000
+UID:gate-2027-cs-plan-20261220@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261220T073000
+DTEND;TZID=Asia/Kolkata:20261220T083000
 SUMMARY:GATE 2027 CS · Day 4: Eigenvalues and eigenvectors\, LU decomposit
  ion + Calculus: limits\, continuity and differentiability\, maxima and min
  ima\, mean value theorem\, integration · revise 4
@@ -315,10 +189,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20261216@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20261216T073000
-DTEND;TZID=Asia/Kolkata:20261216T083000
+UID:gate-2027-cs-plan-20261221@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261221T073000
+DTEND;TZID=Asia/Kolkata:20261221T083000
 SUMMARY:GATE 2027 CS · Day 5: Probability and Statistics: random variables
  \; uniform\, normal\, exponential\, Poisson and binomial distributions + M
  ean\, median\, mode and standard deviation · revise 4
@@ -337,10 +211,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20261217@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20261217T073000
-DTEND;TZID=Asia/Kolkata:20261217T083000
+UID:gate-2027-cs-plan-20261222@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261222T073000
+DTEND;TZID=Asia/Kolkata:20261222T083000
 SUMMARY:GATE 2027 CS · Day 6: Conditional probability and Bayes theorem + 
  Boolean algebra · revise 4
 DESCRIPTION:New today:\n• Conditional probability and Bayes theorem\n• 
@@ -358,10 +232,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20261218@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20261218T073000
-DTEND;TZID=Asia/Kolkata:20261218T083000
+UID:gate-2027-cs-plan-20261223@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261223T073000
+DTEND;TZID=Asia/Kolkata:20261223T083000
 SUMMARY:GATE 2027 CS · Day 7: Minimization: algebraic technique\, Karnaugh
   map\, tabular method + Design of combinational circuits · revise 4
 DESCRIPTION:New today:\n• Minimization: algebraic technique\, Karnaugh ma
@@ -378,10 +252,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20261219@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20261219T073000
-DTEND;TZID=Asia/Kolkata:20261219T083000
+UID:gate-2027-cs-plan-20261224@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261224T073000
+DTEND;TZID=Asia/Kolkata:20261224T083000
 SUMMARY:GATE 2027 CS · Day 8: Design of sequential circuits + Number repre
  sentation and arithmetic (fixed and floating point) · revise 6
 DESCRIPTION:New today:\n• Design of sequential circuits\n• Number repre
@@ -400,10 +274,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20261220@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20261220T073000
-DTEND;TZID=Asia/Kolkata:20261220T083000
+UID:gate-2027-cs-plan-20261225@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261225T073000
+DTEND;TZID=Asia/Kolkata:20261225T083000
 SUMMARY:GATE 2027 CS · Day 9: Instruction set and addressing modes + Desig
  n of arithmetic and logic unit (ALU) · revise 6
 DESCRIPTION:New today:\n• Instruction set and addressing modes\n• Desig
@@ -420,10 +294,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20261221@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20261221T073000
-DTEND;TZID=Asia/Kolkata:20261221T083000
+UID:gate-2027-cs-plan-20261226@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261226T073000
+DTEND;TZID=Asia/Kolkata:20261226T083000
 SUMMARY:GATE 2027 CS · Day 10: Design of control unit: hardwired + Design 
  of control unit: microprogrammed · revise 6
 DESCRIPTION:New today:\n• Design of control unit: hardwired\n• Design o
@@ -441,10 +315,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20261222@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20261222T073000
-DTEND;TZID=Asia/Kolkata:20261222T083000
+UID:gate-2027-cs-plan-20261227@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261227T073000
+DTEND;TZID=Asia/Kolkata:20261227T083000
 SUMMARY:GATE 2027 CS · Day 11: Memory interfacing and hierarchy: performan
  ce + Cache memory mapping · revise 6
 DESCRIPTION:New today:\n• Memory interfacing and hierarchy: performance\n
@@ -462,10 +336,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20261223@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20261223T073000
-DTEND;TZID=Asia/Kolkata:20261223T083000
+UID:gate-2027-cs-plan-20261228@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261228T073000
+DTEND;TZID=Asia/Kolkata:20261228T083000
 SUMMARY:GATE 2027 CS · Day 12: I/O interface (interrupt and DMA) + Instruc
  tion pipelining\, pipeline hazards · revise 6
 DESCRIPTION:New today:\n• I/O interface (interrupt and DMA)\n• Instruct
@@ -483,10 +357,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20261224@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20261224T073000
-DTEND;TZID=Asia/Kolkata:20261224T083000
+UID:gate-2027-cs-plan-20261229@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261229T073000
+DTEND;TZID=Asia/Kolkata:20261229T083000
 SUMMARY:GATE 2027 CS · Day 13: Programming in C + Recursion · revise 6
 DESCRIPTION:New today:\n• Programming in C\n• Recursion\nRevise today:\
  n• Conditional probability and Bayes theorem\n• Boolean algebra\n• D
@@ -501,10 +375,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20261225@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20261225T073000
-DTEND;TZID=Asia/Kolkata:20261225T083000
+UID:gate-2027-cs-plan-20261230@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261230T073000
+DTEND;TZID=Asia/Kolkata:20261230T083000
 SUMMARY:GATE 2027 CS · Day 14: Arrays\, stacks\, queues + Linked lists · 
  revise 6
 DESCRIPTION:New today:\n• Arrays\, stacks\, queues\n• Linked lists\nRev
@@ -520,10 +394,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20261226@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20261226T073000
-DTEND;TZID=Asia/Kolkata:20261226T083000
+UID:gate-2027-cs-plan-20261231@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261231T073000
+DTEND;TZID=Asia/Kolkata:20261231T083000
 SUMMARY:GATE 2027 CS · Day 15: Trees\, binary search trees\, binary heaps 
  + Graphs · revise 6
 DESCRIPTION:New today:\n• Trees\, binary search trees\, binary heaps\n•
@@ -539,10 +413,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20261227@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20261227T073000
-DTEND;TZID=Asia/Kolkata:20261227T083000
+UID:gate-2027-cs-plan-20270101@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270101T073000
+DTEND;TZID=Asia/Kolkata:20270101T083000
 SUMMARY:GATE 2027 CS · Day 16: Searching\, sorting\, hashing + Asymptotic 
  worst case time and space complexity · revise 6
 DESCRIPTION:New today:\n• Searching\, sorting\, hashing\n• Asymptotic w
@@ -558,10 +432,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20261228@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20261228T073000
-DTEND;TZID=Asia/Kolkata:20261228T083000
+UID:gate-2027-cs-plan-20270102@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270102T073000
+DTEND;TZID=Asia/Kolkata:20270102T083000
 SUMMARY:GATE 2027 CS · Day 17: Algorithm design techniques: greedy + Algor
  ithm design techniques: dynamic programming · revise 6
 DESCRIPTION:New today:\n• Algorithm design techniques: greedy\n• Algori
@@ -578,10 +452,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20261229@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20261229T073000
-DTEND;TZID=Asia/Kolkata:20261229T083000
+UID:gate-2027-cs-plan-20270103@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270103T073000
+DTEND;TZID=Asia/Kolkata:20270103T083000
 SUMMARY:GATE 2027 CS · Day 18: Algorithm design techniques: divide-and-con
  quer + Graph traversals\, minimum spanning trees\, shortest paths · revis
  e 6
@@ -599,10 +473,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20261230@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20261230T073000
-DTEND;TZID=Asia/Kolkata:20261230T083000
+UID:gate-2027-cs-plan-20270104@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270104T073000
+DTEND;TZID=Asia/Kolkata:20270104T083000
 SUMMARY:GATE 2027 CS · Day 19: Regular expressions and finite automata + C
  ontext-free grammars and push-down automata · revise 6
 DESCRIPTION:New today:\n• Regular expressions and finite automata\n• Co
@@ -620,10 +494,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20261231@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20261231T073000
-DTEND;TZID=Asia/Kolkata:20261231T083000
+UID:gate-2027-cs-plan-20270105@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270105T073000
+DTEND;TZID=Asia/Kolkata:20270105T083000
 SUMMARY:GATE 2027 CS · Day 20: Regular and context-free languages\, pumpin
  g lemma + Turing machines and undecidability · revise 6
 DESCRIPTION:New today:\n• Regular and context-free languages\, pumping le
@@ -640,10 +514,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20270101@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270101T073000
-DTEND;TZID=Asia/Kolkata:20270101T083000
+UID:gate-2027-cs-plan-20270106@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270106T073000
+DTEND;TZID=Asia/Kolkata:20270106T083000
 SUMMARY:GATE 2027 CS · Day 21: Lexical analysis\, parsing\, syntax-directe
  d translation + Runtime environments · revise 6
 DESCRIPTION:New today:\n• Lexical analysis\, parsing\, syntax-directed tr
@@ -660,10 +534,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20270102@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270102T073000
-DTEND;TZID=Asia/Kolkata:20270102T083000
+UID:gate-2027-cs-plan-20270107@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270107T073000
+DTEND;TZID=Asia/Kolkata:20270107T083000
 SUMMARY:GATE 2027 CS · Day 22: Intermediate code generation + Local optimi
  sation · revise 8
 DESCRIPTION:New today:\n• Intermediate code generation\n• Local optimis
@@ -681,10 +555,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20270103@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270103T073000
-DTEND;TZID=Asia/Kolkata:20270103T083000
+UID:gate-2027-cs-plan-20270108@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270108T073000
+DTEND;TZID=Asia/Kolkata:20270108T083000
 SUMMARY:GATE 2027 CS · Day 23: Data flow analyses: constant propagation\, 
  liveness analysis\, common sub expression elimination + System calls\, pro
  cesses\, threads\, inter-process communication · revise 8
@@ -704,10 +578,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20270104@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270104T073000
-DTEND;TZID=Asia/Kolkata:20270104T083000
+UID:gate-2027-cs-plan-20270109@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270109T073000
+DTEND;TZID=Asia/Kolkata:20270109T083000
 SUMMARY:GATE 2027 CS · Day 24: Concurrency and synchronization + Deadlock 
  · revise 8
 DESCRIPTION:New today:\n• Concurrency and synchronization\n• Deadlock\n
@@ -727,10 +601,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20270105@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270105T073000
-DTEND;TZID=Asia/Kolkata:20270105T083000
+UID:gate-2027-cs-plan-20270110@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270110T073000
+DTEND;TZID=Asia/Kolkata:20270110T083000
 SUMMARY:GATE 2027 CS · Day 25: CPU and I/O scheduling + Memory management 
  and virtual memory · revise 8
 DESCRIPTION:New today:\n• CPU and I/O scheduling\n• Memory management a
@@ -749,10 +623,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20270106@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270106T073000
-DTEND;TZID=Asia/Kolkata:20270106T083000
+UID:gate-2027-cs-plan-20270111@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270111T073000
+DTEND;TZID=Asia/Kolkata:20270111T083000
 SUMMARY:GATE 2027 CS · Day 26: File systems + ER-model · revise 8
 DESCRIPTION:New today:\n• File systems\n• ER-model\nRevise today:\n• 
  Probability and Statistics: random variables\; uniform\, normal\, exponent
@@ -771,10 +645,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20270107@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270107T073000
-DTEND;TZID=Asia/Kolkata:20270107T083000
+UID:gate-2027-cs-plan-20270112@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270112T073000
+DTEND;TZID=Asia/Kolkata:20270112T083000
 SUMMARY:GATE 2027 CS · Day 27: Relational model: relational algebra\, tupl
  e calculus\, SQL + Integrity constraints\, normal forms · revise 8
 DESCRIPTION:New today:\n• Relational model: relational algebra\, tuple ca
@@ -791,10 +665,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20270108@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270108T073000
-DTEND;TZID=Asia/Kolkata:20270108T083000
+UID:gate-2027-cs-plan-20270113@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270113T073000
+DTEND;TZID=Asia/Kolkata:20270113T083000
 SUMMARY:GATE 2027 CS · Day 28: File organization\, indexing (e.g.\, B and 
  B+ trees) + Transactions and concurrency control · revise 8
 DESCRIPTION:New today:\n• File organization\, indexing (e.g.\, B and B+ t
@@ -813,10 +687,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20270109@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270109T073000
-DTEND;TZID=Asia/Kolkata:20270109T083000
+UID:gate-2027-cs-plan-20270114@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270114T073000
+DTEND;TZID=Asia/Kolkata:20270114T083000
 SUMMARY:GATE 2027 CS · Day 29: Principles of layering + Basics of switchin
  g (circuit\, packet and virtual circuit) and performance metrics · revise
   8
@@ -835,10 +709,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20270110@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270110T073000
-DTEND;TZID=Asia/Kolkata:20270110T083000
+UID:gate-2027-cs-plan-20270115@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270115T073000
+DTEND;TZID=Asia/Kolkata:20270115T083000
 SUMMARY:GATE 2027 CS · Day 30: Data link layer: error detection\, Medium A
  ccess Control\, Ethernet + Distance vector and link state routing · revis
  e 8
@@ -860,10 +734,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20270111@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270111T073000
-DTEND;TZID=Asia/Kolkata:20270111T083000
+UID:gate-2027-cs-plan-20270116@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270116T073000
+DTEND;TZID=Asia/Kolkata:20270116T083000
 SUMMARY:GATE 2027 CS · Day 31: IPv4: fragmentation\, CIDR notation\, Netwo
  rk Address Translation + TCP: flow control and congestion control\, socket
   API · revise 8
@@ -883,10 +757,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20270112@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270112T073000
-DTEND;TZID=Asia/Kolkata:20270112T083000
+UID:gate-2027-cs-plan-20270117@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270117T073000
+DTEND;TZID=Asia/Kolkata:20270117T083000
 SUMMARY:GATE 2027 CS · Day 32: DNS and HTTP + Verbal aptitude: basic Engli
  sh grammar (tenses\, articles\, adjectives\, prepositions\, conjunctions\,
   verb-noun agreement\, and other parts of speech) · revise 8
@@ -907,10 +781,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20270113@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270113T073000
-DTEND;TZID=Asia/Kolkata:20270113T083000
+UID:gate-2027-cs-plan-20270118@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270118T073000
+DTEND;TZID=Asia/Kolkata:20270118T083000
 SUMMARY:GATE 2027 CS · Day 33: Verbal aptitude: basic vocabulary (words\, 
  idioms\, and phrases in context) + Verbal aptitude: reading and comprehens
  ion\, narrative sequencing · revise 8
@@ -931,10 +805,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20270114@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270114T073000
-DTEND;TZID=Asia/Kolkata:20270114T083000
+UID:gate-2027-cs-plan-20270119@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270119T073000
+DTEND;TZID=Asia/Kolkata:20270119T083000
 SUMMARY:GATE 2027 CS · Day 34: Quantitative aptitude: data interpretation:
   data graphs (bar graphs\, pie charts\, and other graphs representing data
  )\, 2- and 3-dimensional plots\, maps\, and tables + Quantitative aptitude
@@ -961,10 +835,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20270115@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270115T073000
-DTEND;TZID=Asia/Kolkata:20270115T083000
+UID:gate-2027-cs-plan-20270120@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270120T073000
+DTEND;TZID=Asia/Kolkata:20270120T083000
 SUMMARY:GATE 2027 CS · Day 35: Quantitative aptitude: mensuration and geom
  etry\, elementary statistics and probability + Analytical aptitude: logic 
  (deduction and induction)\, analogy\, numerical relations and reasoning ·
@@ -990,10 +864,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20270116@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270116T073000
-DTEND;TZID=Asia/Kolkata:20270116T083000
+UID:gate-2027-cs-plan-20270121@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270121T073000
+DTEND;TZID=Asia/Kolkata:20270121T083000
 SUMMARY:GATE 2027 CS · Day 36: Spatial aptitude: transformation of shapes 
  (translation\, rotation\, scaling\, mirroring\, assembling\, and grouping)
  \; paper folding\, cutting\, and patterns in 2 and 3 dimensions · revise 
@@ -1017,10 +891,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20270117@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270117T073000
-DTEND;TZID=Asia/Kolkata:20270117T083000
+UID:gate-2027-cs-plan-20270122@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270122T073000
+DTEND;TZID=Asia/Kolkata:20270122T083000
 SUMMARY:GATE 2027 CS · Day 37: revise 7
 DESCRIPTION:Revise today:\n• Searching\, sorting\, hashing\n• Asymptoti
  c worst case time and space complexity\n• Data link layer: error detecti
@@ -1041,10 +915,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20270118@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270118T073000
-DTEND;TZID=Asia/Kolkata:20270118T083000
+UID:gate-2027-cs-plan-20270123@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270123T073000
+DTEND;TZID=Asia/Kolkata:20270123T083000
 SUMMARY:GATE 2027 CS · Day 38: revise 6
 DESCRIPTION:Revise today:\n• Algorithm design techniques: greedy\n• Alg
  orithm design techniques: dynamic programming\n• IPv4: fragmentation\, C
@@ -1061,10 +935,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20270119@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270119T073000
-DTEND;TZID=Asia/Kolkata:20270119T083000
+UID:gate-2027-cs-plan-20270124@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270124T073000
+DTEND;TZID=Asia/Kolkata:20270124T083000
 SUMMARY:GATE 2027 CS · Day 39: revise 5
 DESCRIPTION:Revise today:\n• Algorithm design techniques: divide-and-conq
  uer\n• Graph traversals\, minimum spanning trees\, shortest paths\n• D
@@ -1082,10 +956,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20270120@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270120T073000
-DTEND;TZID=Asia/Kolkata:20270120T083000
+UID:gate-2027-cs-plan-20270125@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270125T073000
+DTEND;TZID=Asia/Kolkata:20270125T083000
 SUMMARY:GATE 2027 CS · Day 40: revise 4
 DESCRIPTION:Revise today:\n• Regular expressions and finite automata\n•
   Context-free grammars and push-down automata\n• Verbal aptitude: basic 
@@ -1100,10 +974,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20270121@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270121T073000
-DTEND;TZID=Asia/Kolkata:20270121T083000
+UID:gate-2027-cs-plan-20270126@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270126T073000
+DTEND;TZID=Asia/Kolkata:20270126T083000
 SUMMARY:GATE 2027 CS · Day 41: revise 4
 DESCRIPTION:Revise today:\n• Regular and context-free languages\, pumping
   lemma\n• Turing machines and undecidability\n• Quantitative aptitude:
@@ -1120,10 +994,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20270122@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270122T073000
-DTEND;TZID=Asia/Kolkata:20270122T083000
+UID:gate-2027-cs-plan-20270127@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270127T073000
+DTEND;TZID=Asia/Kolkata:20270127T083000
 SUMMARY:GATE 2027 CS · Day 42: revise 4
 DESCRIPTION:Revise today:\n• Lexical analysis\, parsing\, syntax-directed
   translation\n• Runtime environments\n• Quantitative aptitude: mensura
@@ -1138,10 +1012,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20270123@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270123T073000
-DTEND;TZID=Asia/Kolkata:20270123T083000
+UID:gate-2027-cs-plan-20270128@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270128T073000
+DTEND;TZID=Asia/Kolkata:20270128T083000
 SUMMARY:GATE 2027 CS · Day 43: revise 3
 DESCRIPTION:Revise today:\n• Intermediate code generation\n• Local opti
  misation\n• Spatial aptitude: transformation of shapes (translation\, ro
@@ -1156,10 +1030,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20270124@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270124T073000
-DTEND;TZID=Asia/Kolkata:20270124T083000
+UID:gate-2027-cs-plan-20270129@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270129T073000
+DTEND;TZID=Asia/Kolkata:20270129T083000
 SUMMARY:GATE 2027 CS · Day 44: revise 2
 DESCRIPTION:Revise today:\n• Data flow analyses: constant propagation\, l
  iveness analysis\, common sub expression elimination\n• System calls\, p
@@ -1173,10 +1047,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20270125@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270125T073000
-DTEND;TZID=Asia/Kolkata:20270125T083000
+UID:gate-2027-cs-plan-20270130@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270130T073000
+DTEND;TZID=Asia/Kolkata:20270130T083000
 SUMMARY:GATE 2027 CS · Day 45: revise 2
 DESCRIPTION:Revise today:\n• Concurrency and synchronization\n• Deadloc
  k\nMark them in your Kalpa tracker.
@@ -1188,10 +1062,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20270126@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270126T073000
-DTEND;TZID=Asia/Kolkata:20270126T083000
+UID:gate-2027-cs-plan-20270131@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270131T073000
+DTEND;TZID=Asia/Kolkata:20270131T083000
 SUMMARY:GATE 2027 CS · Day 46: revise 2
 DESCRIPTION:Revise today:\n• CPU and I/O scheduling\n• Memory managemen
  t and virtual memory\nMark them in your Kalpa tracker.
@@ -1203,10 +1077,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20270127@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270127T073000
-DTEND;TZID=Asia/Kolkata:20270127T083000
+UID:gate-2027-cs-plan-20270201@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270201T073000
+DTEND;TZID=Asia/Kolkata:20270201T083000
 SUMMARY:GATE 2027 CS · Day 47: revise 2
 DESCRIPTION:Revise today:\n• File systems\n• ER-model\nMark them in you
  r Kalpa tracker.
@@ -1218,10 +1092,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20270128@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270128T073000
-DTEND;TZID=Asia/Kolkata:20270128T083000
+UID:gate-2027-cs-plan-20270202@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270202T073000
+DTEND;TZID=Asia/Kolkata:20270202T083000
 SUMMARY:GATE 2027 CS · Day 48: revise 2
 DESCRIPTION:Revise today:\n• Relational model: relational algebra\, tuple
   calculus\, SQL\n• Integrity constraints\, normal forms\nMark them in yo
@@ -1234,10 +1108,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20270129@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270129T073000
-DTEND;TZID=Asia/Kolkata:20270129T083000
+UID:gate-2027-cs-plan-20270203@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270203T073000
+DTEND;TZID=Asia/Kolkata:20270203T083000
 SUMMARY:GATE 2027 CS · Day 49: revise 2
 DESCRIPTION:Revise today:\n• File organization\, indexing (e.g.\, B and B
  + trees)\n• Transactions and concurrency control\nMark them in your Kalp
@@ -1250,10 +1124,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20270130@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270130T073000
-DTEND;TZID=Asia/Kolkata:20270130T083000
+UID:gate-2027-cs-plan-20270204@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270204T073000
+DTEND;TZID=Asia/Kolkata:20270204T083000
 SUMMARY:GATE 2027 CS · Day 50: revise 2
 DESCRIPTION:Revise today:\n• Principles of layering\n• Basics of switch
  ing (circuit\, packet and virtual circuit) and performance metrics\nMark t
@@ -1266,10 +1140,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20270131@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270131T073000
-DTEND;TZID=Asia/Kolkata:20270131T083000
+UID:gate-2027-cs-plan-20270205@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270205T073000
+DTEND;TZID=Asia/Kolkata:20270205T083000
 SUMMARY:GATE 2027 CS · Day 51: revise 2
 DESCRIPTION:Revise today:\n• Data link layer: error detection\, Medium Ac
  cess Control\, Ethernet\n• Distance vector and link state routing\nMark 
@@ -1282,95 +1156,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gate-2027-cs-plan-20270201@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270201T073000
-DTEND;TZID=Asia/Kolkata:20270201T083000
-SUMMARY:GATE 2027 CS · Day 52: revise 2
-DESCRIPTION:Revise today:\n• IPv4: fragmentation\, CIDR notation\, Networ
- k Address Translation\n• TCP: flow control and congestion control\, sock
- et API\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:gate-2027-cs-plan-20270202@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270202T073000
-DTEND;TZID=Asia/Kolkata:20270202T083000
-SUMMARY:GATE 2027 CS · Day 53: revise 2
-DESCRIPTION:Revise today:\n• DNS and HTTP\n• Verbal aptitude: basic Eng
- lish grammar (tenses\, articles\, adjectives\, prepositions\, conjunctions
- \, verb-noun agreement\, and other parts of speech)\nMark them in your Kal
- pa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:gate-2027-cs-plan-20270203@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270203T073000
-DTEND;TZID=Asia/Kolkata:20270203T083000
-SUMMARY:GATE 2027 CS · Day 54: revise 2
-DESCRIPTION:Revise today:\n• Verbal aptitude: basic vocabulary (words\, i
- dioms\, and phrases in context)\n• Verbal aptitude: reading and comprehe
- nsion\, narrative sequencing\nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:gate-2027-cs-plan-20270204@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270204T073000
-DTEND;TZID=Asia/Kolkata:20270204T083000
-SUMMARY:GATE 2027 CS · Day 55: revise 2
-DESCRIPTION:Revise today:\n• Quantitative aptitude: data interpretation: 
- data graphs (bar graphs\, pie charts\, and other graphs representing data)
- \, 2- and 3-dimensional plots\, maps\, and tables\n• Quantitative aptitu
- de: numerical computation and estimation (ratios\, percentages\, powers\, 
- exponents and logarithms\, permutations and combinations\, and series)\nMa
- rk them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:gate-2027-cs-plan-20270205@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270205T073000
-DTEND;TZID=Asia/Kolkata:20270205T083000
-SUMMARY:GATE 2027 CS · Day 56: revise 2
-DESCRIPTION:Revise today:\n• Quantitative aptitude: mensuration and geome
- try\, elementary statistics and probability\n• Analytical aptitude: logi
- c (deduction and induction)\, analogy\, numerical relations and reasoning\
- nMark them in your Kalpa tracker.
-CATEGORIES:Study plan
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Study block in 10 minutes
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:gate-2027-cs-weekly@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20261213T180000
-DTEND;TZID=Asia/Kolkata:20261213T183000
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261220T180000
+DTEND;TZID=Asia/Kolkata:20261220T183000
 RRULE:FREQ=WEEKLY;COUNT=8
 SUMMARY:GATE 2027 CS · Weekly check: update progress %\, check official da
  tes

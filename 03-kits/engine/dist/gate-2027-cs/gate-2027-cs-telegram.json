@@ -2,7 +2,7 @@
 "exam": "gate-2027-cs",
 "short": "GATE 2027 CS",
 "timezone": "Asia/Kolkata",
-"start": "2026-12-12",
+"start": "2026-12-17",
 "topics_per_day": 2,
 "flow": "BotBhai Telegram (01-botbhai/botbhai/core/functions/telegram.js) · Library of Ranks channel / opted-in subscribers",
 "method": "sendMessage",
@@ -14,64 +14,13 @@
 ],
 "messages": [
 {
-"id": "gate-2027-cs-20261212-en",
-"send_at": "2026-12-12T07:30:00+05:30",
+"id": "gate-2027-cs-20261217-en",
+"send_at": "2026-12-17T07:30:00+05:30",
 "lang": "en",
 "kinds": [
 "study"
 ],
 "text": "📚 GATE 2027 CS · Day 1\nNew today:\n• Discrete Mathematics: propositional and first order logic\n• Sets, relations, functions, partial orders and lattices\nMark them Done in your tracker."
-},
-{
-"id": "gate-2027-cs-20261213-en",
-"send_at": "2026-12-13T07:30:00+05:30",
-"lang": "en",
-"kinds": [
-"study",
-"revision",
-"weekly"
-],
-"text": "📚 GATE 2027 CS · Day 2\nNew today:\n• Monoids, groups\n• Graphs: connectivity, matching, colouring\nRevise today:\n• Discrete Mathematics: propositional and first order logic\n• Sets, relations, functions, partial orders and lattices\nMark them Done in your tracker.\n🗓 Weekly check: update your progress %.\nNot announced yet: Admit card download. Only trust https://gate2027.iitm.ac.in."
-},
-{
-"id": "gate-2027-cs-20261214-en",
-"send_at": "2026-12-14T07:30:00+05:30",
-"lang": "en",
-"kinds": [
-"study",
-"revision"
-],
-"text": "📚 GATE 2027 CS · Day 3\nNew today:\n• Combinatorics: counting, recurrence relations, generating functions\n• Linear Algebra: matrices, determinants, system of linear equations\nRevise today:\n• Monoids, groups\n• Graphs: connectivity, matching, colouring\nMark them Done in your tracker."
-},
-{
-"id": "gate-2027-cs-20261215-en",
-"send_at": "2026-12-15T07:30:00+05:30",
-"lang": "en",
-"kinds": [
-"study",
-"revision"
-],
-"text": "📚 GATE 2027 CS · Day 4\nNew today:\n• Eigenvalues and eigenvectors, LU decomposition\n• Calculus: limits, continuity and differentiability, maxima and minima, mean value theorem, integration\nRevise today:\n• Discrete Mathematics: propositional and first order logic\n• Sets, relations, functions, partial orders and lattices\n• Combinatorics: counting, recurrence relations, generating functions\n• Linear Algebra: matrices, determinants, system of linear equations\nMark them Done in your tracker."
-},
-{
-"id": "gate-2027-cs-20261216-en",
-"send_at": "2026-12-16T07:30:00+05:30",
-"lang": "en",
-"kinds": [
-"study",
-"revision"
-],
-"text": "📚 GATE 2027 CS · Day 5\nNew today:\n• Probability and Statistics: random variables; uniform, normal, exponential, Poisson and binomial distributions\n• Mean, median, mode and standard deviation\nRevise today:\n• Monoids, groups\n• Graphs: connectivity, matching, colouring\n• Eigenvalues and eigenvectors, LU decomposition\n• Calculus: limits, continuity and differentiability, maxima and minima, mean value theorem, integration\nMark them Done in your tracker."
-},
-{
-"id": "gate-2027-cs-20261217-en",
-"send_at": "2026-12-17T07:30:00+05:30",
-"lang": "en",
-"kinds": [
-"study",
-"revision"
-],
-"text": "📚 GATE 2027 CS · Day 6\nNew today:\n• Conditional probability and Bayes theorem\n• Boolean algebra\nRevise today:\n• Combinatorics: counting, recurrence relations, generating functions\n• Linear Algebra: matrices, determinants, system of linear equations\n• Probability and Statistics: random variables; uniform, normal, exponential, Poisson and binomial distributions\n• Mean, median, mode and standard deviation\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20261218-en",
@@ -81,7 +30,7 @@
 "study",
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 7\nNew today:\n• Minimization: algebraic technique, Karnaugh map, tabular method\n• Design of combinational circuits\nRevise today:\n• Eigenvalues and eigenvectors, LU decomposition\n• Calculus: limits, continuity and differentiability, maxima and minima, mean value theorem, integration\n• Conditional probability and Bayes theorem\n• Boolean algebra\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 2\nNew today:\n• Monoids, groups\n• Graphs: connectivity, matching, colouring\nRevise today:\n• Discrete Mathematics: propositional and first order logic\n• Sets, relations, functions, partial orders and lattices\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20261219-en",
@@ -91,7 +40,7 @@
 "study",
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 8\nNew today:\n• Design of sequential circuits\n• Number representation and arithmetic (fixed and floating point)\nRevise today:\n• Discrete Mathematics: propositional and first order logic\n• Sets, relations, functions, partial orders and lattices\n• Probability and Statistics: random variables; uniform, normal, exponential, Poisson and binomial distributions\n• Mean, median, mode and standard deviation\n• Minimization: algebraic technique, Karnaugh map, tabular method\n• Design of combinational circuits\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 3\nNew today:\n• Combinatorics: counting, recurrence relations, generating functions\n• Linear Algebra: matrices, determinants, system of linear equations\nRevise today:\n• Monoids, groups\n• Graphs: connectivity, matching, colouring\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20261220-en",
@@ -102,7 +51,7 @@
 "revision",
 "weekly"
 ],
-"text": "📚 GATE 2027 CS · Day 9\nNew today:\n• Instruction set and addressing modes\n• Design of arithmetic and logic unit (ALU)\nRevise today:\n• Monoids, groups\n• Graphs: connectivity, matching, colouring\n• Conditional probability and Bayes theorem\n• Boolean algebra\n• Design of sequential circuits\n• Number representation and arithmetic (fixed and floating point)\nMark them Done in your tracker.\n🗓 Weekly check: update your progress %.\nNot announced yet: Admit card download. Only trust https://gate2027.iitm.ac.in."
+"text": "📚 GATE 2027 CS · Day 4\nNew today:\n• Eigenvalues and eigenvectors, LU decomposition\n• Calculus: limits, continuity and differentiability, maxima and minima, mean value theorem, integration\nRevise today:\n• Discrete Mathematics: propositional and first order logic\n• Sets, relations, functions, partial orders and lattices\n• Combinatorics: counting, recurrence relations, generating functions\n• Linear Algebra: matrices, determinants, system of linear equations\nMark them Done in your tracker.\n🗓 Weekly check: update your progress %.\nNot announced yet: Admit card download. Only trust https://gate2027.iitm.ac.in."
 },
 {
 "id": "gate-2027-cs-20261221-en",
@@ -112,7 +61,7 @@
 "study",
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 10\nNew today:\n• Design of control unit: hardwired\n• Design of control unit: microprogrammed\nRevise today:\n• Combinatorics: counting, recurrence relations, generating functions\n• Linear Algebra: matrices, determinants, system of linear equations\n• Minimization: algebraic technique, Karnaugh map, tabular method\n• Design of combinational circuits\n• Instruction set and addressing modes\n• Design of arithmetic and logic unit (ALU)\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 5\nNew today:\n• Probability and Statistics: random variables; uniform, normal, exponential, Poisson and binomial distributions\n• Mean, median, mode and standard deviation\nRevise today:\n• Monoids, groups\n• Graphs: connectivity, matching, colouring\n• Eigenvalues and eigenvectors, LU decomposition\n• Calculus: limits, continuity and differentiability, maxima and minima, mean value theorem, integration\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20261222-en",
@@ -122,7 +71,7 @@
 "study",
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 11\nNew today:\n• Memory interfacing and hierarchy: performance\n• Cache memory mapping\nRevise today:\n• Eigenvalues and eigenvectors, LU decomposition\n• Calculus: limits, continuity and differentiability, maxima and minima, mean value theorem, integration\n• Design of sequential circuits\n• Number representation and arithmetic (fixed and floating point)\n• Design of control unit: hardwired\n• Design of control unit: microprogrammed\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 6\nNew today:\n• Conditional probability and Bayes theorem\n• Boolean algebra\nRevise today:\n• Combinatorics: counting, recurrence relations, generating functions\n• Linear Algebra: matrices, determinants, system of linear equations\n• Probability and Statistics: random variables; uniform, normal, exponential, Poisson and binomial distributions\n• Mean, median, mode and standard deviation\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20261223-en",
@@ -132,7 +81,7 @@
 "study",
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 12\nNew today:\n• I/O interface (interrupt and DMA)\n• Instruction pipelining, pipeline hazards\nRevise today:\n• Probability and Statistics: random variables; uniform, normal, exponential, Poisson and binomial distributions\n• Mean, median, mode and standard deviation\n• Instruction set and addressing modes\n• Design of arithmetic and logic unit (ALU)\n• Memory interfacing and hierarchy: performance\n• Cache memory mapping\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 7\nNew today:\n• Minimization: algebraic technique, Karnaugh map, tabular method\n• Design of combinational circuits\nRevise today:\n• Eigenvalues and eigenvectors, LU decomposition\n• Calculus: limits, continuity and differentiability, maxima and minima, mean value theorem, integration\n• Conditional probability and Bayes theorem\n• Boolean algebra\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20261224-en",
@@ -142,7 +91,7 @@
 "study",
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 13\nNew today:\n• Programming in C\n• Recursion\nRevise today:\n• Conditional probability and Bayes theorem\n• Boolean algebra\n• Design of control unit: hardwired\n• Design of control unit: microprogrammed\n• I/O interface (interrupt and DMA)\n• Instruction pipelining, pipeline hazards\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 8\nNew today:\n• Design of sequential circuits\n• Number representation and arithmetic (fixed and floating point)\nRevise today:\n• Discrete Mathematics: propositional and first order logic\n• Sets, relations, functions, partial orders and lattices\n• Probability and Statistics: random variables; uniform, normal, exponential, Poisson and binomial distributions\n• Mean, median, mode and standard deviation\n• Minimization: algebraic technique, Karnaugh map, tabular method\n• Design of combinational circuits\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20261225-en",
@@ -152,7 +101,7 @@
 "study",
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 14\nNew today:\n• Arrays, stacks, queues\n• Linked lists\nRevise today:\n• Minimization: algebraic technique, Karnaugh map, tabular method\n• Design of combinational circuits\n• Memory interfacing and hierarchy: performance\n• Cache memory mapping\n• Programming in C\n• Recursion\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 9\nNew today:\n• Instruction set and addressing modes\n• Design of arithmetic and logic unit (ALU)\nRevise today:\n• Monoids, groups\n• Graphs: connectivity, matching, colouring\n• Conditional probability and Bayes theorem\n• Boolean algebra\n• Design of sequential circuits\n• Number representation and arithmetic (fixed and floating point)\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20261226-en",
@@ -162,7 +111,7 @@
 "study",
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 15\nNew today:\n• Trees, binary search trees, binary heaps\n• Graphs\nRevise today:\n• Design of sequential circuits\n• Number representation and arithmetic (fixed and floating point)\n• I/O interface (interrupt and DMA)\n• Instruction pipelining, pipeline hazards\n• Arrays, stacks, queues\n• Linked lists\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 10\nNew today:\n• Design of control unit: hardwired\n• Design of control unit: microprogrammed\nRevise today:\n• Combinatorics: counting, recurrence relations, generating functions\n• Linear Algebra: matrices, determinants, system of linear equations\n• Minimization: algebraic technique, Karnaugh map, tabular method\n• Design of combinational circuits\n• Instruction set and addressing modes\n• Design of arithmetic and logic unit (ALU)\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20261227-en",
@@ -173,7 +122,7 @@
 "revision",
 "weekly"
 ],
-"text": "📚 GATE 2027 CS · Day 16\nNew today:\n• Searching, sorting, hashing\n• Asymptotic worst case time and space complexity\nRevise today:\n• Instruction set and addressing modes\n• Design of arithmetic and logic unit (ALU)\n• Programming in C\n• Recursion\n• Trees, binary search trees, binary heaps\n• Graphs\nMark them Done in your tracker.\n🗓 Weekly check: update your progress %.\nNot announced yet: Admit card download. Only trust https://gate2027.iitm.ac.in."
+"text": "📚 GATE 2027 CS · Day 11\nNew today:\n• Memory interfacing and hierarchy: performance\n• Cache memory mapping\nRevise today:\n• Eigenvalues and eigenvectors, LU decomposition\n• Calculus: limits, continuity and differentiability, maxima and minima, mean value theorem, integration\n• Design of sequential circuits\n• Number representation and arithmetic (fixed and floating point)\n• Design of control unit: hardwired\n• Design of control unit: microprogrammed\nMark them Done in your tracker.\n🗓 Weekly check: update your progress %.\nNot announced yet: Admit card download. Only trust https://gate2027.iitm.ac.in."
 },
 {
 "id": "gate-2027-cs-20261228-en",
@@ -184,7 +133,7 @@
 "study",
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 17\n⏰ 7 days to City allotment notification (04 Jan 2027). Official: https://gate2027.iitm.ac.in/important_dates\nNew today:\n• Algorithm design techniques: greedy\n• Algorithm design techniques: dynamic programming\nRevise today:\n• Design of control unit: hardwired\n• Design of control unit: microprogrammed\n• Arrays, stacks, queues\n• Linked lists\n• Searching, sorting, hashing\n• Asymptotic worst case time and space complexity\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 12\n⏰ 7 days to City allotment notification (04 Jan 2027). Official: https://gate2027.iitm.ac.in/important_dates\nNew today:\n• I/O interface (interrupt and DMA)\n• Instruction pipelining, pipeline hazards\nRevise today:\n• Probability and Statistics: random variables; uniform, normal, exponential, Poisson and binomial distributions\n• Mean, median, mode and standard deviation\n• Instruction set and addressing modes\n• Design of arithmetic and logic unit (ALU)\n• Memory interfacing and hierarchy: performance\n• Cache memory mapping\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20261229-en",
@@ -194,7 +143,7 @@
 "study",
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 18\nNew today:\n• Algorithm design techniques: divide-and-conquer\n• Graph traversals, minimum spanning trees, shortest paths\nRevise today:\n• Memory interfacing and hierarchy: performance\n• Cache memory mapping\n• Trees, binary search trees, binary heaps\n• Graphs\n• Algorithm design techniques: greedy\n• Algorithm design techniques: dynamic programming\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 13\nNew today:\n• Programming in C\n• Recursion\nRevise today:\n• Conditional probability and Bayes theorem\n• Boolean algebra\n• Design of control unit: hardwired\n• Design of control unit: microprogrammed\n• I/O interface (interrupt and DMA)\n• Instruction pipelining, pipeline hazards\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20261230-en",
@@ -204,7 +153,7 @@
 "study",
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 19\nNew today:\n• Regular expressions and finite automata\n• Context-free grammars and push-down automata\nRevise today:\n• I/O interface (interrupt and DMA)\n• Instruction pipelining, pipeline hazards\n• Searching, sorting, hashing\n• Asymptotic worst case time and space complexity\n• Algorithm design techniques: divide-and-conquer\n• Graph traversals, minimum spanning trees, shortest paths\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 14\nNew today:\n• Arrays, stacks, queues\n• Linked lists\nRevise today:\n• Minimization: algebraic technique, Karnaugh map, tabular method\n• Design of combinational circuits\n• Memory interfacing and hierarchy: performance\n• Cache memory mapping\n• Programming in C\n• Recursion\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20261231-en",
@@ -214,7 +163,7 @@
 "study",
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 20\nNew today:\n• Regular and context-free languages, pumping lemma\n• Turing machines and undecidability\nRevise today:\n• Programming in C\n• Recursion\n• Algorithm design techniques: greedy\n• Algorithm design techniques: dynamic programming\n• Regular expressions and finite automata\n• Context-free grammars and push-down automata\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 15\nNew today:\n• Trees, binary search trees, binary heaps\n• Graphs\nRevise today:\n• Design of sequential circuits\n• Number representation and arithmetic (fixed and floating point)\n• I/O interface (interrupt and DMA)\n• Instruction pipelining, pipeline hazards\n• Arrays, stacks, queues\n• Linked lists\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20270101-en",
@@ -224,7 +173,7 @@
 "study",
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 21\nNew today:\n• Lexical analysis, parsing, syntax-directed translation\n• Runtime environments\nRevise today:\n• Arrays, stacks, queues\n• Linked lists\n• Algorithm design techniques: divide-and-conquer\n• Graph traversals, minimum spanning trees, shortest paths\n• Regular and context-free languages, pumping lemma\n• Turing machines and undecidability\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 16\nNew today:\n• Searching, sorting, hashing\n• Asymptotic worst case time and space complexity\nRevise today:\n• Instruction set and addressing modes\n• Design of arithmetic and logic unit (ALU)\n• Programming in C\n• Recursion\n• Trees, binary search trees, binary heaps\n• Graphs\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20270102-en",
@@ -234,7 +183,7 @@
 "study",
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 22\nNew today:\n• Intermediate code generation\n• Local optimisation\nRevise today:\n• Discrete Mathematics: propositional and first order logic\n• Sets, relations, functions, partial orders and lattices\n• Trees, binary search trees, binary heaps\n• Graphs\n• Regular expressions and finite automata\n• Context-free grammars and push-down automata\n• Lexical analysis, parsing, syntax-directed translation\n• Runtime environments\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 17\nNew today:\n• Algorithm design techniques: greedy\n• Algorithm design techniques: dynamic programming\nRevise today:\n• Design of control unit: hardwired\n• Design of control unit: microprogrammed\n• Arrays, stacks, queues\n• Linked lists\n• Searching, sorting, hashing\n• Asymptotic worst case time and space complexity\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20270103-en",
@@ -246,7 +195,7 @@
 "revision",
 "weekly"
 ],
-"text": "📚 GATE 2027 CS · Day 23\n⏰ Tomorrow: City allotment notification. Official: https://gate2027.iitm.ac.in/important_dates\nNew today:\n• Data flow analyses: constant propagation, liveness analysis, common sub expression elimination\n• System calls, processes, threads, inter-process communication\nRevise today:\n• Monoids, groups\n• Graphs: connectivity, matching, colouring\n• Searching, sorting, hashing\n• Asymptotic worst case time and space complexity\n• Regular and context-free languages, pumping lemma\n• Turing machines and undecidability\n• Intermediate code generation\n• Local optimisation\nMark them Done in your tracker.\n🗓 Weekly check: update your progress %.\nNot announced yet: Admit card download. Only trust https://gate2027.iitm.ac.in."
+"text": "📚 GATE 2027 CS · Day 18\n⏰ Tomorrow: City allotment notification. Official: https://gate2027.iitm.ac.in/important_dates\nNew today:\n• Algorithm design techniques: divide-and-conquer\n• Graph traversals, minimum spanning trees, shortest paths\nRevise today:\n• Memory interfacing and hierarchy: performance\n• Cache memory mapping\n• Trees, binary search trees, binary heaps\n• Graphs\n• Algorithm design techniques: greedy\n• Algorithm design techniques: dynamic programming\nMark them Done in your tracker.\n🗓 Weekly check: update your progress %.\nNot announced yet: Admit card download. Only trust https://gate2027.iitm.ac.in."
 },
 {
 "id": "gate-2027-cs-20270104-en",
@@ -257,7 +206,7 @@
 "study",
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 24\n📌 Today: City allotment notification. All the best!\nNew today:\n• Concurrency and synchronization\n• Deadlock\nRevise today:\n• Combinatorics: counting, recurrence relations, generating functions\n• Linear Algebra: matrices, determinants, system of linear equations\n• Algorithm design techniques: greedy\n• Algorithm design techniques: dynamic programming\n• Lexical analysis, parsing, syntax-directed translation\n• Runtime environments\n• Data flow analyses: constant propagation, liveness analysis, common sub expression elimination\n• System calls, processes, threads, inter-process communication\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 19\n📌 Today: City allotment notification. All the best!\nNew today:\n• Regular expressions and finite automata\n• Context-free grammars and push-down automata\nRevise today:\n• I/O interface (interrupt and DMA)\n• Instruction pipelining, pipeline hazards\n• Searching, sorting, hashing\n• Asymptotic worst case time and space complexity\n• Algorithm design techniques: divide-and-conquer\n• Graph traversals, minimum spanning trees, shortest paths\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20270105-en",
@@ -267,7 +216,7 @@
 "study",
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 25\nNew today:\n• CPU and I/O scheduling\n• Memory management and virtual memory\nRevise today:\n• Eigenvalues and eigenvectors, LU decomposition\n• Calculus: limits, continuity and differentiability, maxima and minima, mean value theorem, integration\n• Algorithm design techniques: divide-and-conquer\n• Graph traversals, minimum spanning trees, shortest paths\n• Intermediate code generation\n• Local optimisation\n• Concurrency and synchronization\n• Deadlock\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 20\nNew today:\n• Regular and context-free languages, pumping lemma\n• Turing machines and undecidability\nRevise today:\n• Programming in C\n• Recursion\n• Algorithm design techniques: greedy\n• Algorithm design techniques: dynamic programming\n• Regular expressions and finite automata\n• Context-free grammars and push-down automata\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20270106-en",
@@ -277,7 +226,7 @@
 "study",
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 26\nNew today:\n• File systems\n• ER-model\nRevise today:\n• Probability and Statistics: random variables; uniform, normal, exponential, Poisson and binomial distributions\n• Mean, median, mode and standard deviation\n• Regular expressions and finite automata\n• Context-free grammars and push-down automata\n• Data flow analyses: constant propagation, liveness analysis, common sub expression elimination\n• System calls, processes, threads, inter-process communication\n• CPU and I/O scheduling\n• Memory management and virtual memory\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 21\nNew today:\n• Lexical analysis, parsing, syntax-directed translation\n• Runtime environments\nRevise today:\n• Arrays, stacks, queues\n• Linked lists\n• Algorithm design techniques: divide-and-conquer\n• Graph traversals, minimum spanning trees, shortest paths\n• Regular and context-free languages, pumping lemma\n• Turing machines and undecidability\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20270107-en",
@@ -287,7 +236,7 @@
 "study",
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 27\nNew today:\n• Relational model: relational algebra, tuple calculus, SQL\n• Integrity constraints, normal forms\nRevise today:\n• Conditional probability and Bayes theorem\n• Boolean algebra\n• Regular and context-free languages, pumping lemma\n• Turing machines and undecidability\n• Concurrency and synchronization\n• Deadlock\n• File systems\n• ER-model\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 22\nNew today:\n• Intermediate code generation\n• Local optimisation\nRevise today:\n• Discrete Mathematics: propositional and first order logic\n• Sets, relations, functions, partial orders and lattices\n• Trees, binary search trees, binary heaps\n• Graphs\n• Regular expressions and finite automata\n• Context-free grammars and push-down automata\n• Lexical analysis, parsing, syntax-directed translation\n• Runtime environments\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20270108-en",
@@ -297,7 +246,7 @@
 "study",
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 28\nNew today:\n• File organization, indexing (e.g., B and B+ trees)\n• Transactions and concurrency control\nRevise today:\n• Minimization: algebraic technique, Karnaugh map, tabular method\n• Design of combinational circuits\n• Lexical analysis, parsing, syntax-directed translation\n• Runtime environments\n• CPU and I/O scheduling\n• Memory management and virtual memory\n• Relational model: relational algebra, tuple calculus, SQL\n• Integrity constraints, normal forms\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 23\nNew today:\n• Data flow analyses: constant propagation, liveness analysis, common sub expression elimination\n• System calls, processes, threads, inter-process communication\nRevise today:\n• Monoids, groups\n• Graphs: connectivity, matching, colouring\n• Searching, sorting, hashing\n• Asymptotic worst case time and space complexity\n• Regular and context-free languages, pumping lemma\n• Turing machines and undecidability\n• Intermediate code generation\n• Local optimisation\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20270109-en",
@@ -307,7 +256,7 @@
 "study",
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 29\nNew today:\n• Principles of layering\n• Basics of switching (circuit, packet and virtual circuit) and performance metrics\nRevise today:\n• Design of sequential circuits\n• Number representation and arithmetic (fixed and floating point)\n• Intermediate code generation\n• Local optimisation\n• File systems\n• ER-model\n• File organization, indexing (e.g., B and B+ trees)\n• Transactions and concurrency control\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 24\nNew today:\n• Concurrency and synchronization\n• Deadlock\nRevise today:\n• Combinatorics: counting, recurrence relations, generating functions\n• Linear Algebra: matrices, determinants, system of linear equations\n• Algorithm design techniques: greedy\n• Algorithm design techniques: dynamic programming\n• Lexical analysis, parsing, syntax-directed translation\n• Runtime environments\n• Data flow analyses: constant propagation, liveness analysis, common sub expression elimination\n• System calls, processes, threads, inter-process communication\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20270110-en",
@@ -318,7 +267,7 @@
 "revision",
 "weekly"
 ],
-"text": "📚 GATE 2027 CS · Day 30\nNew today:\n• Data link layer: error detection, Medium Access Control, Ethernet\n• Distance vector and link state routing\nRevise today:\n• Instruction set and addressing modes\n• Design of arithmetic and logic unit (ALU)\n• Data flow analyses: constant propagation, liveness analysis, common sub expression elimination\n• System calls, processes, threads, inter-process communication\n• Relational model: relational algebra, tuple calculus, SQL\n• Integrity constraints, normal forms\n• Principles of layering\n• Basics of switching (circuit, packet and virtual circuit) and performance metrics\nMark them Done in your tracker.\n🗓 Weekly check: update your progress %.\nNot announced yet: Admit card download. Only trust https://gate2027.iitm.ac.in."
+"text": "📚 GATE 2027 CS · Day 25\nNew today:\n• CPU and I/O scheduling\n• Memory management and virtual memory\nRevise today:\n• Eigenvalues and eigenvectors, LU decomposition\n• Calculus: limits, continuity and differentiability, maxima and minima, mean value theorem, integration\n• Algorithm design techniques: divide-and-conquer\n• Graph traversals, minimum spanning trees, shortest paths\n• Intermediate code generation\n• Local optimisation\n• Concurrency and synchronization\n• Deadlock\nMark them Done in your tracker.\n🗓 Weekly check: update your progress %.\nNot announced yet: Admit card download. Only trust https://gate2027.iitm.ac.in."
 },
 {
 "id": "gate-2027-cs-20270111-en",
@@ -328,7 +277,7 @@
 "study",
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 31\nNew today:\n• IPv4: fragmentation, CIDR notation, Network Address Translation\n• TCP: flow control and congestion control, socket API\nRevise today:\n• Design of control unit: hardwired\n• Design of control unit: microprogrammed\n• Concurrency and synchronization\n• Deadlock\n• File organization, indexing (e.g., B and B+ trees)\n• Transactions and concurrency control\n• Data link layer: error detection, Medium Access Control, Ethernet\n• Distance vector and link state routing\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 26\nNew today:\n• File systems\n• ER-model\nRevise today:\n• Probability and Statistics: random variables; uniform, normal, exponential, Poisson and binomial distributions\n• Mean, median, mode and standard deviation\n• Regular expressions and finite automata\n• Context-free grammars and push-down automata\n• Data flow analyses: constant propagation, liveness analysis, common sub expression elimination\n• System calls, processes, threads, inter-process communication\n• CPU and I/O scheduling\n• Memory management and virtual memory\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20270112-en",
@@ -338,7 +287,7 @@
 "study",
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 32\nNew today:\n• DNS and HTTP\n• Verbal aptitude: basic English grammar (tenses, articles, adjectives, prepositions, conjunctions, verb-noun agreement, and other parts of speech)\nRevise today:\n• Memory interfacing and hierarchy: performance\n• Cache memory mapping\n• CPU and I/O scheduling\n• Memory management and virtual memory\n• Principles of layering\n• Basics of switching (circuit, packet and virtual circuit) and performance metrics\n• IPv4: fragmentation, CIDR notation, Network Address Translation\n• TCP: flow control and congestion control, socket API\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 27\nNew today:\n• Relational model: relational algebra, tuple calculus, SQL\n• Integrity constraints, normal forms\nRevise today:\n• Conditional probability and Bayes theorem\n• Boolean algebra\n• Regular and context-free languages, pumping lemma\n• Turing machines and undecidability\n• Concurrency and synchronization\n• Deadlock\n• File systems\n• ER-model\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20270113-en",
@@ -348,7 +297,7 @@
 "study",
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 33\nNew today:\n• Verbal aptitude: basic vocabulary (words, idioms, and phrases in context)\n• Verbal aptitude: reading and comprehension, narrative sequencing\nRevise today:\n• I/O interface (interrupt and DMA)\n• Instruction pipelining, pipeline hazards\n• File systems\n• ER-model\n• Data link layer: error detection, Medium Access Control, Ethernet\n• Distance vector and link state routing\n• DNS and HTTP\n• Verbal aptitude: basic English grammar (tenses, articles, adjectives, prepositions, conjunctions, verb-noun agreement, and other parts of speech)\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 28\nNew today:\n• File organization, indexing (e.g., B and B+ trees)\n• Transactions and concurrency control\nRevise today:\n• Minimization: algebraic technique, Karnaugh map, tabular method\n• Design of combinational circuits\n• Lexical analysis, parsing, syntax-directed translation\n• Runtime environments\n• CPU and I/O scheduling\n• Memory management and virtual memory\n• Relational model: relational algebra, tuple calculus, SQL\n• Integrity constraints, normal forms\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20270114-en",
@@ -358,7 +307,7 @@
 "study",
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 34\nNew today:\n• Quantitative aptitude: data interpretation: data graphs (bar graphs, pie charts, and other graphs representing data), 2- and 3-dimensional plots, maps, and tables\n• Quantitative aptitude: numerical computation and estimation (ratios, percentages, powers, exponents and logarithms, permutations and combinations, and series)\nRevise today:\n• Programming in C\n• Recursion\n• Relational model: relational algebra, tuple calculus, SQL\n• Integrity constraints, normal forms\n• IPv4: fragmentation, CIDR notation, Network Address Translation\n• TCP: flow control and congestion control, socket API\n• Verbal aptitude: basic vocabulary (words, idioms, and phrases in context)\n• Verbal aptitude: reading and comprehension, narrative sequencing\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 29\nNew today:\n• Principles of layering\n• Basics of switching (circuit, packet and virtual circuit) and performance metrics\nRevise today:\n• Design of sequential circuits\n• Number representation and arithmetic (fixed and floating point)\n• Intermediate code generation\n• Local optimisation\n• File systems\n• ER-model\n• File organization, indexing (e.g., B and B+ trees)\n• Transactions and concurrency control\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20270115-en",
@@ -368,7 +317,7 @@
 "study",
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 35\nNew today:\n• Quantitative aptitude: mensuration and geometry, elementary statistics and probability\n• Analytical aptitude: logic (deduction and induction), analogy, numerical relations and reasoning\nRevise today:\n• Arrays, stacks, queues\n• Linked lists\n• File organization, indexing (e.g., B and B+ trees)\n• Transactions and concurrency control\n• DNS and HTTP\n• Verbal aptitude: basic English grammar (tenses, articles, adjectives, prepositions, conjunctions, verb-noun agreement, and other parts of speech)\n• Quantitative aptitude: data interpretation: data graphs (bar graphs, pie charts, and other graphs representing data), 2- and 3-dimensional plots, maps, and tables\n• Quantitative aptitude: numerical computation and estimation (ratios, percentages, powers, exponents and logarithms, permutations and combinations, and series)\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 30\nNew today:\n• Data link layer: error detection, Medium Access Control, Ethernet\n• Distance vector and link state routing\nRevise today:\n• Instruction set and addressing modes\n• Design of arithmetic and logic unit (ALU)\n• Data flow analyses: constant propagation, liveness analysis, common sub expression elimination\n• System calls, processes, threads, inter-process communication\n• Relational model: relational algebra, tuple calculus, SQL\n• Integrity constraints, normal forms\n• Principles of layering\n• Basics of switching (circuit, packet and virtual circuit) and performance metrics\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20270116-en",
@@ -378,53 +327,58 @@
 "study",
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 36\nNew today:\n• Spatial aptitude: transformation of shapes (translation, rotation, scaling, mirroring, assembling, and grouping); paper folding, cutting, and patterns in 2 and 3 dimensions\nRevise today:\n• Trees, binary search trees, binary heaps\n• Graphs\n• Principles of layering\n• Basics of switching (circuit, packet and virtual circuit) and performance metrics\n• Verbal aptitude: basic vocabulary (words, idioms, and phrases in context)\n• Verbal aptitude: reading and comprehension, narrative sequencing\n• Quantitative aptitude: mensuration and geometry, elementary statistics and probability\n• Analytical aptitude: logic (deduction and induction), analogy, numerical relations and reasoning\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 31\nNew today:\n• IPv4: fragmentation, CIDR notation, Network Address Translation\n• TCP: flow control and congestion control, socket API\nRevise today:\n• Design of control unit: hardwired\n• Design of control unit: microprogrammed\n• Concurrency and synchronization\n• Deadlock\n• File organization, indexing (e.g., B and B+ trees)\n• Transactions and concurrency control\n• Data link layer: error detection, Medium Access Control, Ethernet\n• Distance vector and link state routing\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20270117-en",
 "send_at": "2027-01-17T07:30:00+05:30",
 "lang": "en",
 "kinds": [
+"study",
 "revision",
 "weekly"
 ],
-"text": "📚 GATE 2027 CS · Day 37\nRevise today:\n• Searching, sorting, hashing\n• Asymptotic worst case time and space complexity\n• Data link layer: error detection, Medium Access Control, Ethernet\n• Distance vector and link state routing\n• Quantitative aptitude: data interpretation: data graphs (bar graphs, pie charts, and other graphs representing data), 2- and 3-dimensional plots, maps, and tables\n• Quantitative aptitude: numerical computation and estimation (ratios, percentages, powers, exponents and logarithms, permutations and combinations, and series)\n• Spatial aptitude: transformation of shapes (translation, rotation, scaling, mirroring, assembling, and grouping); paper folding, cutting, and patterns in 2 and 3 dimensions\nMark them Done in your tracker.\n🗓 Weekly check: update your progress %.\nNot announced yet: Admit card download. Only trust https://gate2027.iitm.ac.in."
+"text": "📚 GATE 2027 CS · Day 32\nNew today:\n• DNS and HTTP\n• Verbal aptitude: basic English grammar (tenses, articles, adjectives, prepositions, conjunctions, verb-noun agreement, and other parts of speech)\nRevise today:\n• Memory interfacing and hierarchy: performance\n• Cache memory mapping\n• CPU and I/O scheduling\n• Memory management and virtual memory\n• Principles of layering\n• Basics of switching (circuit, packet and virtual circuit) and performance metrics\n• IPv4: fragmentation, CIDR notation, Network Address Translation\n• TCP: flow control and congestion control, socket API\nMark them Done in your tracker.\n🗓 Weekly check: update your progress %.\nNot announced yet: Admit card download. Only trust https://gate2027.iitm.ac.in."
 },
 {
 "id": "gate-2027-cs-20270118-en",
 "send_at": "2027-01-18T07:30:00+05:30",
 "lang": "en",
 "kinds": [
+"study",
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 38\nRevise today:\n• Algorithm design techniques: greedy\n• Algorithm design techniques: dynamic programming\n• IPv4: fragmentation, CIDR notation, Network Address Translation\n• TCP: flow control and congestion control, socket API\n• Quantitative aptitude: mensuration and geometry, elementary statistics and probability\n• Analytical aptitude: logic (deduction and induction), analogy, numerical relations and reasoning\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 33\nNew today:\n• Verbal aptitude: basic vocabulary (words, idioms, and phrases in context)\n• Verbal aptitude: reading and comprehension, narrative sequencing\nRevise today:\n• I/O interface (interrupt and DMA)\n• Instruction pipelining, pipeline hazards\n• File systems\n• ER-model\n• Data link layer: error detection, Medium Access Control, Ethernet\n• Distance vector and link state routing\n• DNS and HTTP\n• Verbal aptitude: basic English grammar (tenses, articles, adjectives, prepositions, conjunctions, verb-noun agreement, and other parts of speech)\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20270119-en",
 "send_at": "2027-01-19T07:30:00+05:30",
 "lang": "en",
 "kinds": [
+"study",
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 39\nRevise today:\n• Algorithm design techniques: divide-and-conquer\n• Graph traversals, minimum spanning trees, shortest paths\n• DNS and HTTP\n• Verbal aptitude: basic English grammar (tenses, articles, adjectives, prepositions, conjunctions, verb-noun agreement, and other parts of speech)\n• Spatial aptitude: transformation of shapes (translation, rotation, scaling, mirroring, assembling, and grouping); paper folding, cutting, and patterns in 2 and 3 dimensions\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 34\nNew today:\n• Quantitative aptitude: data interpretation: data graphs (bar graphs, pie charts, and other graphs representing data), 2- and 3-dimensional plots, maps, and tables\n• Quantitative aptitude: numerical computation and estimation (ratios, percentages, powers, exponents and logarithms, permutations and combinations, and series)\nRevise today:\n• Programming in C\n• Recursion\n• Relational model: relational algebra, tuple calculus, SQL\n• Integrity constraints, normal forms\n• IPv4: fragmentation, CIDR notation, Network Address Translation\n• TCP: flow control and congestion control, socket API\n• Verbal aptitude: basic vocabulary (words, idioms, and phrases in context)\n• Verbal aptitude: reading and comprehension, narrative sequencing\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20270120-en",
 "send_at": "2027-01-20T07:30:00+05:30",
 "lang": "en",
 "kinds": [
+"study",
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 40\nRevise today:\n• Regular expressions and finite automata\n• Context-free grammars and push-down automata\n• Verbal aptitude: basic vocabulary (words, idioms, and phrases in context)\n• Verbal aptitude: reading and comprehension, narrative sequencing\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 35\nNew today:\n• Quantitative aptitude: mensuration and geometry, elementary statistics and probability\n• Analytical aptitude: logic (deduction and induction), analogy, numerical relations and reasoning\nRevise today:\n• Arrays, stacks, queues\n• Linked lists\n• File organization, indexing (e.g., B and B+ trees)\n• Transactions and concurrency control\n• DNS and HTTP\n• Verbal aptitude: basic English grammar (tenses, articles, adjectives, prepositions, conjunctions, verb-noun agreement, and other parts of speech)\n• Quantitative aptitude: data interpretation: data graphs (bar graphs, pie charts, and other graphs representing data), 2- and 3-dimensional plots, maps, and tables\n• Quantitative aptitude: numerical computation and estimation (ratios, percentages, powers, exponents and logarithms, permutations and combinations, and series)\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20270121-en",
 "send_at": "2027-01-21T07:30:00+05:30",
 "lang": "en",
 "kinds": [
+"study",
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 41\nRevise today:\n• Regular and context-free languages, pumping lemma\n• Turing machines and undecidability\n• Quantitative aptitude: data interpretation: data graphs (bar graphs, pie charts, and other graphs representing data), 2- and 3-dimensional plots, maps, and tables\n• Quantitative aptitude: numerical computation and estimation (ratios, percentages, powers, exponents and logarithms, permutations and combinations, and series)\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 36\nNew today:\n• Spatial aptitude: transformation of shapes (translation, rotation, scaling, mirroring, assembling, and grouping); paper folding, cutting, and patterns in 2 and 3 dimensions\nRevise today:\n• Trees, binary search trees, binary heaps\n• Graphs\n• Principles of layering\n• Basics of switching (circuit, packet and virtual circuit) and performance metrics\n• Verbal aptitude: basic vocabulary (words, idioms, and phrases in context)\n• Verbal aptitude: reading and comprehension, narrative sequencing\n• Quantitative aptitude: mensuration and geometry, elementary statistics and probability\n• Analytical aptitude: logic (deduction and induction), analogy, numerical relations and reasoning\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20270122-en",
@@ -433,7 +387,7 @@
 "kinds": [
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 42\nRevise today:\n• Lexical analysis, parsing, syntax-directed translation\n• Runtime environments\n• Quantitative aptitude: mensuration and geometry, elementary statistics and probability\n• Analytical aptitude: logic (deduction and induction), analogy, numerical relations and reasoning\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 37\nRevise today:\n• Searching, sorting, hashing\n• Asymptotic worst case time and space complexity\n• Data link layer: error detection, Medium Access Control, Ethernet\n• Distance vector and link state routing\n• Quantitative aptitude: data interpretation: data graphs (bar graphs, pie charts, and other graphs representing data), 2- and 3-dimensional plots, maps, and tables\n• Quantitative aptitude: numerical computation and estimation (ratios, percentages, powers, exponents and logarithms, permutations and combinations, and series)\n• Spatial aptitude: transformation of shapes (translation, rotation, scaling, mirroring, assembling, and grouping); paper folding, cutting, and patterns in 2 and 3 dimensions\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20270123-en",
@@ -442,7 +396,7 @@
 "kinds": [
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 43\nRevise today:\n• Intermediate code generation\n• Local optimisation\n• Spatial aptitude: transformation of shapes (translation, rotation, scaling, mirroring, assembling, and grouping); paper folding, cutting, and patterns in 2 and 3 dimensions\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 38\nRevise today:\n• Algorithm design techniques: greedy\n• Algorithm design techniques: dynamic programming\n• IPv4: fragmentation, CIDR notation, Network Address Translation\n• TCP: flow control and congestion control, socket API\n• Quantitative aptitude: mensuration and geometry, elementary statistics and probability\n• Analytical aptitude: logic (deduction and induction), analogy, numerical relations and reasoning\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20270124-en",
@@ -452,7 +406,7 @@
 "revision",
 "weekly"
 ],
-"text": "📚 GATE 2027 CS · Day 44\nRevise today:\n• Data flow analyses: constant propagation, liveness analysis, common sub expression elimination\n• System calls, processes, threads, inter-process communication\nMark them Done in your tracker.\n🗓 Weekly check: update your progress %.\nNot announced yet: Admit card download. Only trust https://gate2027.iitm.ac.in."
+"text": "📚 GATE 2027 CS · Day 39\nRevise today:\n• Algorithm design techniques: divide-and-conquer\n• Graph traversals, minimum spanning trees, shortest paths\n• DNS and HTTP\n• Verbal aptitude: basic English grammar (tenses, articles, adjectives, prepositions, conjunctions, verb-noun agreement, and other parts of speech)\n• Spatial aptitude: transformation of shapes (translation, rotation, scaling, mirroring, assembling, and grouping); paper folding, cutting, and patterns in 2 and 3 dimensions\nMark them Done in your tracker.\n🗓 Weekly check: update your progress %.\nNot announced yet: Admit card download. Only trust https://gate2027.iitm.ac.in."
 },
 {
 "id": "gate-2027-cs-20270125-en",
@@ -461,7 +415,7 @@
 "kinds": [
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 45\nRevise today:\n• Concurrency and synchronization\n• Deadlock\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 40\nRevise today:\n• Regular expressions and finite automata\n• Context-free grammars and push-down automata\n• Verbal aptitude: basic vocabulary (words, idioms, and phrases in context)\n• Verbal aptitude: reading and comprehension, narrative sequencing\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20270126-en",
@@ -470,7 +424,7 @@
 "kinds": [
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 46\nRevise today:\n• CPU and I/O scheduling\n• Memory management and virtual memory\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 41\nRevise today:\n• Regular and context-free languages, pumping lemma\n• Turing machines and undecidability\n• Quantitative aptitude: data interpretation: data graphs (bar graphs, pie charts, and other graphs representing data), 2- and 3-dimensional plots, maps, and tables\n• Quantitative aptitude: numerical computation and estimation (ratios, percentages, powers, exponents and logarithms, permutations and combinations, and series)\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20270127-en",
@@ -479,7 +433,7 @@
 "kinds": [
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 47\nRevise today:\n• File systems\n• ER-model\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 42\nRevise today:\n• Lexical analysis, parsing, syntax-directed translation\n• Runtime environments\n• Quantitative aptitude: mensuration and geometry, elementary statistics and probability\n• Analytical aptitude: logic (deduction and induction), analogy, numerical relations and reasoning\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20270128-en",
@@ -488,7 +442,7 @@
 "kinds": [
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 48\nRevise today:\n• Relational model: relational algebra, tuple calculus, SQL\n• Integrity constraints, normal forms\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 43\nRevise today:\n• Intermediate code generation\n• Local optimisation\n• Spatial aptitude: transformation of shapes (translation, rotation, scaling, mirroring, assembling, and grouping); paper folding, cutting, and patterns in 2 and 3 dimensions\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20270129-en",
@@ -497,7 +451,7 @@
 "kinds": [
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 49\nRevise today:\n• File organization, indexing (e.g., B and B+ trees)\n• Transactions and concurrency control\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 44\nRevise today:\n• Data flow analyses: constant propagation, liveness analysis, common sub expression elimination\n• System calls, processes, threads, inter-process communication\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20270130-en",
@@ -507,17 +461,18 @@
 "date_alert",
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 50\n⏰ 7 days to Exam day (all papers; CS ran in two sessions in 2024 to 2026 and you write only one; your date and session are on the admit card) (06 Feb 2027). Official: https://gate2027.iitm.ac.in/important_dates\nRevise today:\n• Principles of layering\n• Basics of switching (circuit, packet and virtual circuit) and performance metrics\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 45\n⏰ 7 days to Exam day: CS1 forenoon and CS2 afternoon (tentative CS schedule; your session is on the admit card) (06 Feb 2027). Official: https://gate2027.iitm.ac.in/examination_schedule\nRevise today:\n• Concurrency and synchronization\n• Deadlock\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20270131-en",
 "send_at": "2027-01-31T07:30:00+05:30",
 "lang": "en",
 "kinds": [
+"date_alert",
 "revision",
 "weekly"
 ],
-"text": "📚 GATE 2027 CS · Day 51\nRevise today:\n• Data link layer: error detection, Medium Access Control, Ethernet\n• Distance vector and link state routing\nMark them Done in your tracker.\n🗓 Weekly check: update your progress %.\nNot announced yet: Admit card download. Only trust https://gate2027.iitm.ac.in."
+"text": "📚 GATE 2027 CS · Day 46\n⏰ 7 days to Exam day: CS3 forenoon (tentative CS schedule; your session is on the admit card) (07 Feb 2027). Official: https://gate2027.iitm.ac.in/examination_schedule\nRevise today:\n• CPU and I/O scheduling\n• Memory management and virtual memory\nMark them Done in your tracker.\n🗓 Weekly check: update your progress %.\nNot announced yet: Admit card download. Only trust https://gate2027.iitm.ac.in."
 },
 {
 "id": "gate-2027-cs-20270201-en",
@@ -526,7 +481,7 @@
 "kinds": [
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 52\nRevise today:\n• IPv4: fragmentation, CIDR notation, Network Address Translation\n• TCP: flow control and congestion control, socket API\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 47\nRevise today:\n• File systems\n• ER-model\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20270202-en",
@@ -535,7 +490,7 @@
 "kinds": [
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 53\nRevise today:\n• DNS and HTTP\n• Verbal aptitude: basic English grammar (tenses, articles, adjectives, prepositions, conjunctions, verb-noun agreement, and other parts of speech)\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 48\nRevise today:\n• Relational model: relational algebra, tuple calculus, SQL\n• Integrity constraints, normal forms\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20270203-en",
@@ -544,7 +499,7 @@
 "kinds": [
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 54\nRevise today:\n• Verbal aptitude: basic vocabulary (words, idioms, and phrases in context)\n• Verbal aptitude: reading and comprehension, narrative sequencing\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 49\nRevise today:\n• File organization, indexing (e.g., B and B+ trees)\n• Transactions and concurrency control\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20270204-en",
@@ -553,7 +508,7 @@
 "kinds": [
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 55\nRevise today:\n• Quantitative aptitude: data interpretation: data graphs (bar graphs, pie charts, and other graphs representing data), 2- and 3-dimensional plots, maps, and tables\n• Quantitative aptitude: numerical computation and estimation (ratios, percentages, powers, exponents and logarithms, permutations and combinations, and series)\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 50\nRevise today:\n• Principles of layering\n• Basics of switching (circuit, packet and virtual circuit) and performance metrics\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20270205-en",
@@ -563,25 +518,27 @@
 "date_alert",
 "revision"
 ],
-"text": "📚 GATE 2027 CS · Day 56\n⏰ Tomorrow: Exam day (all papers; CS ran in two sessions in 2024 to 2026 and you write only one; your date and session are on the admit card). Official: https://gate2027.iitm.ac.in/important_dates\nRevise today:\n• Quantitative aptitude: mensuration and geometry, elementary statistics and probability\n• Analytical aptitude: logic (deduction and induction), analogy, numerical relations and reasoning\nMark them Done in your tracker."
+"text": "📚 GATE 2027 CS · Day 51\n⏰ Tomorrow: Exam day: CS1 forenoon and CS2 afternoon (tentative CS schedule; your session is on the admit card). Official: https://gate2027.iitm.ac.in/examination_schedule\nRevise today:\n• Data link layer: error detection, Medium Access Control, Ethernet\n• Distance vector and link state routing\nMark them Done in your tracker."
 },
 {
 "id": "gate-2027-cs-20270206-en",
 "send_at": "2027-02-06T07:30:00+05:30",
 "lang": "en",
 "kinds": [
+"date_alert",
 "date_alert"
 ],
-"text": "📌 GATE 2027 CS\n📌 Today: Exam day (all papers; CS ran in two sessions in 2024 to 2026 and you write only one; your date and session are on the admit card). All the best!"
+"text": "📌 GATE 2027 CS\n📌 Today: Exam day: CS1 forenoon and CS2 afternoon (tentative CS schedule; your session is on the admit card). All the best!\n⏰ Tomorrow: Exam day: CS3 forenoon (tentative CS schedule; your session is on the admit card). Official: https://gate2027.iitm.ac.in/examination_schedule"
 },
 {
 "id": "gate-2027-cs-20270207-en",
 "send_at": "2027-02-07T07:30:00+05:30",
 "lang": "en",
 "kinds": [
+"date_alert",
 "weekly"
 ],
-"text": "🗓 GATE 2027 CS · weekly check\n🗓 Weekly check: update your progress %.\nNot announced yet: Admit card download. Only trust https://gate2027.iitm.ac.in."
+"text": "🗓 GATE 2027 CS · weekly check\n📌 Today: Exam day: CS3 forenoon (tentative CS schedule; your session is on the admit card). All the best!\n🗓 Weekly check: update your progress %.\nNot announced yet: Admit card download. Only trust https://gate2027.iitm.ac.in."
 },
 {
 "id": "gate-2027-cs-20270214-en",

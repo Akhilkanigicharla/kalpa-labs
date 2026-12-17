@@ -42,6 +42,45 @@ one pattern could look good on a single measure, which is why all four are requi
 **What a pass changes.** A passing pattern goes to the money test on five firms (must raise the brain's mean payout
 without more lost accounts) before any EA code. A fail adds nothing. The demo bot is not touched by this item.
 
-## 2. Results
+## 2. Results (18 Dec 2026)
 
-(filled after the run)
+Gold H1, 2009 to 4 Dec 2026. R = one trade's risk. "Stress" = double spread.
+
+| Pattern | Trades | Wins | Avg R | Before 2018 | From 2018 | Last 2 yrs | Stress | A401 |
+|---|---|---|---|---|---|---|---|---|
+| 620 Hammer | 1678 | 36% | +0.013 | -0.001 | +0.028 | +0.070 | -0.047 | fail |
+| 621 Bullish engulfing | 953 | 36% | -0.059 | -0.136 | -0.006 | -0.013 | -0.092 | fail |
+| 622 Double bottom | 454 | 57% | +0.000 | -0.058 | +0.051 | +0.049 | -0.017 | fail |
+| 623 Inverse head and shoulders | 183 | 58% | +0.102 | +0.178 | +0.033 | +0.159 | +0.081 | fail |
+| 624 Wolfe wave | 399 | 43% | +0.043 | -0.012 | +0.091 | +0.025 | -0.004 | fail |
+| 625 Bull flag | 830 | 42% | +0.032 | +0.026 | +0.038 | +0.090 | +0.005 | PASS |
+| 626 Morning star | 100 | 38% | -0.085 | -0.042 | -0.136 | -0.240 | -0.126 | fail |
+| 627 Shooting star | 1536 | 32% | -0.087 | -0.123 | -0.054 | +0.133 | -0.149 | fail |
+| 628 Bearish engulfing | 1028 | 34% | -0.067 | -0.065 | -0.069 | -0.006 | -0.121 | fail |
+| 629 Head and shoulders | 170 | 48% | -0.006 | +0.005 | -0.014 | +0.068 | -0.010 | fail |
+| 630 Triple top | 65 | 58% | +0.054 | +0.085 | +0.018 | +0.382 | +0.035 | fail |
+| 631 Descending triangle | 172 | 47% | -0.032 | -0.038 | -0.027 | +0.161 | -0.046 | fail |
+| 632 Evening star | 114 | 40% | +0.128 | +0.109 | +0.147 | -0.500 | +0.041 | fail |
+| 633 Bear flag | 656 | 38% | -0.067 | -0.036 | -0.103 | -0.078 | -0.096 | fail |
+
+**13 of 14 fail. Only the bull flag passes**, and thinly: +0.032 R a trade, +0.005 R at double spread.
+Its mirror, the bear flag, loses (-0.067 R), and buy patterns as a group do better than sell patterns, so most of
+this is gold's long rise, not the shape. The inverse head and shoulders is positive in every period (+0.102 R) but has
+183 trades, under the 200 needed, so it fails by the rule. With 14 patterns tried, one thin pass is what luck gives.
+
+**Money test for the bull flag** (v1.2 brain, $10K, 0.30%, starts 2012-2023; mean paid per account, accounts lost):
+
+| Firm | v1.2 | v1.2 + bull flag | |
+|---|---|---|---|
+| E8 Pro | $228, 1 lost | $202, 7 lost | fail |
+| FTMO 2-Step | $724, 0 lost | $860, 4 lost | fail |
+| FTMO 1-Step | $1284, 0 lost | $1249, 35 lost | fail |
+| The5ers Hyper Growth | $620, 12 lost | $615, 31 lost | fail |
+| The5ers High Stakes | $839, 0 lost | $988, 2 lost | fail |
+
+**Fails on all five firms**: lost accounts rise everywhere (FTMO 1-Step 0 -> 35). **Nothing is added to the bot.**
+Trial count 633. Trades per pattern: `fourteen-patterns-6xx-trades-2009-2026.csv`.
+
+Notes: the reel gives names only, so every number in section 1 is my textbook reading, fixed before the run; other
+readings could score differently, and trying them now would be curve fitting. Morning star (100), evening star (114)
+and triple top (65) have too few trades to say anything.

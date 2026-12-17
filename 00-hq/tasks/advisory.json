@@ -135,19 +135,19 @@
    "08-microapps/research/earning-paths-qr-bhasha-2026-12-11.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-17T00:00:00Z",
   "source_task": "C125",
-  "updated": "2026-12-17T14:58:48Z",
-  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-  "vmodel": "openai/gpt-oss-120b",
+  "updated": "2026-12-17T16:48:36Z",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 3,
+   "accuracy": 5,
+   "usefulness": 4,
    "complete": 4,
-   "rules": 4
+   "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- Mark speculative pre‑mortem points (e.g., “print costs exceed ₹100/unit”, “dynamic‑first stalls 3 months”, “GPay/PhonePe scan fails”) as UNVERIFIED or remove them.\n- Add UNVERIFIED tags to margin calculations and break‑even statements derived from unverified print costs.\n- Ensure any invented numbers (e.g., cost ₹14‑₹50, print/lamination ₹50‑₹100) are labeled UNVERIFIED.\n- Review the “Maths” section to flag all derived figures as UNVERIFIED.\n- Verify no “on sale” language is used; replace any such phrasing with “opens soon” if needed."
+  "output": "00-hq/knowledge/D-C125.md"
  }
 ]

@@ -64,8 +64,11 @@ Akhil: the long tracking links "look fishy", shorten them and show them with the
 - **Amazon: never shortened or redirected by us.** Amazon's linking rules bar links that make it "unclear that you are
   linking to an Amazon Site" and disqualify sales sent through an intermediate site's automatic redirect (Associates
   Program linking requirements, §4(v), §4(w), §2(e), read 17 Dec 2026). Amazon's own amzn.to is the only short form.
-- **Our own /go/ links on kalpalabs.dpdns.org: not now.** Every new deal would need a site deploy (deploys only go through
-  Akhil's kalpa-labs session), the free dpdns.org subdomain is not a trusted-looking domain, and an extra automatic hop
-  breaks Amazon's rule above. Revisit once Kalpa has its own .in domain.
+- **Kalpa's own short link (Akhil's pick, 17 Dec 2026: "Use that").** `https://kalpalabs.dpdns.org/go/<code>` is one
+  rule in `00-hq/site/netlify.toml` that forwards to `https://clnk.in/<code>`, so no per-deal deploy and no link list;
+  tracking stays with Cuelinks' short link. `picker.py` uses the /go/ address only after checking that it really
+  redirects to that clnk.in code, so until the site deploy carries the rule, posts keep the clnk.in link. Only clnk.in can
+  be reached through /go/, and the post gate accepts only `/go/<code>` on Kalpa's site. Never for Amazon (rule above).
+  Limit: dpdns.org is a free subdomain; a Kalpa .in domain would look more trusted later.
 - **Public shorteners (bit.ly etc.): no.** A third party sees every click and they are widely used in spam;
   `affiliate.short_link` refuses anything that is not clnk.in.

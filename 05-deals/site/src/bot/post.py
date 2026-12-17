@@ -65,7 +65,8 @@ BANNED_HOSTS = [
 STORE_HOSTS = ["amazon.in", "amzn.to", "amzn.in", "flipkart.com", "fkrt.it", "fktr.in", "myntra.com", "ajio.com",
                "earnkaro.com", "ekaro.in", "bankkaro.com",
                "tatacliq.com", "boat-lifestyle.com",  # added 13 Dec 2026: Cuelinks pages allow social/Telegram
-               "clnk.in", "linksredirect.com"]  # Cuelinks links from affiliate.py, which checks they land on the same product
+               "clnk.in", "linksredirect.com",  # Cuelinks links from affiliate.py, which checks they land on the same product
+               "kalpalabs.dpdns.org"]  # only /go/<code> (Kalpa's short link to clnk.in), see link_problem
 REQUIRED_COLUMNS = ["id", "post_at", "text", "link", "price", "price_as_of"]
 
 
@@ -167,6 +168,9 @@ def link_problem(url: str, hosts: list[str] | None = STORE_HOSTS) -> str:
         return "link needs a real host name"
     if hosts is not None and not any(host == h or host.endswith("." + h) for h in hosts):
         return f"links to {host} are not allowed; stores: {', '.join(hosts)}"
+    if hosts is not None and host.endswith("kalpalabs.dpdns.org") and (
+            host != "kalpalabs.dpdns.org" or u.query or u.fragment or not re.fullmatch(r"/go/[A-Za-z0-9]{3,16}", u.path)):
+        return "on Kalpa's own site only /go/<code> short links may be posted"
     return ""
 
 
@@ -215,12 +219,12 @@ BUTTON = "🛒 ఆఫర్ చూడండి / Open the offer"
 
 
 # Short links from the affiliate network or the store itself, safe to show as text (they never carry tracking junk).
-SHORT_HOSTS = ("clnk.in", "amzn.to", "ekaro.in", "fkrt.it", "fktr.in")
+SHORT_HOSTS = ("kalpalabs.dpdns.org", "clnk.in", "amzn.to", "ekaro.in", "fkrt.it", "fktr.in")
 
 
 def is_short(url: str) -> bool:
     host = (urllib.parse.urlsplit(url).hostname or "").lower()
-    return any(host == h or host.endswith("." + h) for h in SHORT_HOSTS) and len(url) <= 40
+    return any(host == h or host.endswith("." + h) for h in SHORT_HOSTS) and len(url) <= 48 and not link_problem(url)
 
 
 def shape(text: str) -> dict:

@@ -46,6 +46,15 @@
   node_bundler = "esbuild" # A351: inlines core/minor.js from 01-botbhai into chat.mjs
 
 # Row 107 pen test (20 Nov 2026): source and test files in this folder must not be served.
+# Kalpa short links for Telugu Deals posts (Akhil, 17 Dec 2026: the long links "look fishy"; he picked a short link on
+# Kalpa's own site). /go/<code> sends the reader on to Cuelinks' own short link https://clnk.in/<code>, which carries
+# the affiliate tracking, so no list of links lives here and no deploy is needed per deal. Only clnk.in can be reached.
+# The deals bot uses a /go/ link only after checking it redirects to the right clnk.in code (05-deals/site/src/bot/picker.py).
+[[redirects]]
+  from = "/go/*"
+  to = "https://clnk.in/:splat"
+  status = 302
+  force = true
 [[redirects]]
   from = "/tests/*"
   to = "/404.html"

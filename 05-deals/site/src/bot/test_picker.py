@@ -91,6 +91,37 @@ class ShortLinks(unittest.TestCase):
             self.assertRegex(d["link"], r"^https://[a-z]+\.clnk\.in/Ab12$")
             self.assertIn("linksredirect.com", d["tracking_url"], "long link kept on record")
 
+    def test_kalpa_go_link_used_once_the_site_serves_it(self):
+        def hop(u):
+            if u.startswith("https://kalpalabs.dpdns.org/go/"):
+                return "https://clnk.in/" + u.rsplit("/", 1)[1]
+            if "clnk.in/" in u:
+                return "https://www.boat-lifestyle.com/p" if "boat" in u or u.endswith("Ab12") else "https://www.tatacliq.com/p"
+            return hop_any(u)
+        short = lambda url, body, headers: {"data": {"affiliated": True, "short_url": "https://clnk.in/Ab12"}}
+        got, log = run(post=short, hop=hop)
+        self.assertTrue(got)
+        self.assertTrue(any(d["link"] == "https://kalpalabs.dpdns.org/go/Ab12" for d in got), [d["link"] for d in got])
+
+    def test_kalpa_go_link_not_used_before_the_site_serves_it(self):
+        def hop(u):
+            if u.startswith("https://kalpalabs.dpdns.org/"):
+                return None  # 404 page: no redirect yet
+            if "clnk.in/" in u:
+                return "https://www.boat-lifestyle.com/p"
+            return hop_any(u)
+        short = lambda url, body, headers: {"data": {"affiliated": True, "short_url": "https://clnk.in/Ab12"}}
+        got, log = run(post=short, hop=hop)
+        self.assertTrue(all("kalpalabs" not in d["link"] for d in got))
+        self.assertTrue(any("not live yet" in x for x in log))
+
+    def test_kalpa_link_shape(self):
+        k = picker.affiliate.kalpa_link
+        self.assertEqual(k("https://clnk.in/E8g3"), "https://kalpalabs.dpdns.org/go/E8g3")
+        for bad in ("https://evil.clnk.in/E8g3", "http://clnk.in/E8g3", "https://clnk.in/E8g3?x=1", "https://clnk.in/a/b",
+                    "https://bit.ly/E8g3"):
+            self.assertEqual(k(bad), "", bad)
+
     def test_short_link_that_lands_elsewhere_is_dropped(self):
         hop = lambda u: "https://evil.example.com/" if ".clnk.in" in u else (None if "evil." in u else hop_any(u))
         got, log = run(post=self.short_ok, hop=hop)

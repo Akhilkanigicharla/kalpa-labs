@@ -200,6 +200,13 @@ class TestShape(unittest.TestCase):
         self.assertTrue(out["text"].endswith("\n🔗 https://boat.clnk.in/Ab12"))
         self.assertEqual(json.loads(out["reply_markup"])["inline_keyboard"][0][0]["url"], "https://boat.clnk.in/Ab12")
 
+    def test_only_go_codes_allowed_on_kalpas_own_site(self):
+        self.assertEqual(post.link_problem("https://kalpalabs.dpdns.org/go/E8g3"), "")
+        for bad in ("https://kalpalabs.dpdns.org/", "https://kalpalabs.dpdns.org/go/E8g3?u=x", "https://kalpalabs.dpdns.org/kits/",
+                    "https://evil.kalpalabs.dpdns.org/go/E8g3", "https://kalpalabs.dpdns.org/go/a/b"):
+            self.assertNotEqual(post.link_problem(bad), "", bad)
+        self.assertTrue(post.is_short("https://kalpalabs.dpdns.org/go/E8g3"))
+
     def test_long_or_unknown_short_links_are_not_shown_as_text(self):
         self.assertFalse(post.is_short("https://bit.ly/abc"))
         self.assertFalse(post.is_short(self.LINK))

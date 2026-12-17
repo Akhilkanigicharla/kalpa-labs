@@ -35,7 +35,7 @@ import verdict
 HERE = Path(__file__).resolve().parent
 CONFIG = HERE / "picker.json"
 CACHE = HERE / "offers_te.json"
-CUELINKS_HOSTS = ("linksredirect.com", "clnk.in")  # clnk.in: Cuelinks' own short links (affiliate.short_link)
+CUELINKS_HOSTS = ("linksredirect.com", "clnk.in", "kalpalabs.dpdns.org")  # last: /go/ codes only, see post.link_problem  # clnk.in: Cuelinks' own short links (affiliate.short_link)
 RUPEE = re.compile(r"(₹|\brs\.?|\binr)\s*[\d,]+", re.IGNORECASE)
 URGENCY = re.compile(r"hurry|last chance|limited[- ]time|don'?t miss|not to miss|ends? (today|soon)|only today|"
                      r"grab (it )?now|త్వరపడ|తొందర|ఇప్పుడే|చివరి అవకాశం|మిస్ కా", re.IGNORECASE)
@@ -293,6 +293,14 @@ def auto_deals(day: date, env: dict, out=print, get=campaigns.get, chat=_chat, h
                 short = affiliate.short_link(link, env, post, landing_url(link, hop))
                 if lands_on_store(short, domain, hop):
                     link = short
+                    go = affiliate.kalpa_link(short)  # Kalpa's own short address, once the site serves /go/
+                    try:
+                        if go and hop(go) == short:
+                            link = go
+                        elif go:
+                            out(f"PICKER {name} offer {o.get('id')}: kalpalabs /go/ not live yet, clnk.in link kept")
+                    except affiliate.LinkError:
+                        out(f"PICKER {name} offer {o.get('id')}: kalpalabs /go/ not reachable, clnk.in link kept")
                 else:
                     out(f"PICKER {name} offer {o.get('id')}: short link does not reach {domain}, long link kept")
             except affiliate.LinkError as e:

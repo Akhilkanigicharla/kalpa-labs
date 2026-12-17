@@ -121,6 +121,20 @@ def short_link(tracking_link: str, env: dict, post=_http_post, landing: str = ""
     return link
 
 
+GO_BASE = "https://kalpalabs.dpdns.org/go/"  # 00-hq/site/netlify.toml: /go/<code> -> https://clnk.in/<code>
+GO_CODE = re.compile(r"[A-Za-z0-9]{3,16}")
+
+
+def kalpa_link(short: str) -> str:
+    """17 Dec 2026 (Akhil picked a short link on Kalpa's own site): https://clnk.in/E8g3 -> https://kalpalabs.dpdns.org/go/E8g3,
+    or '' when the link is not a bare clnk.in code. The caller still checks the /go/ address really redirects there."""
+    u = urllib.parse.urlsplit(short)
+    code = u.path.strip("/")
+    if u.scheme != "https" or (u.hostname or "").lower() != SHORT_HOST or u.query or not GO_CODE.fullmatch(code):
+        return ""
+    return GO_BASE + code
+
+
 def _item_key(url: str):
     """Store + product id, so two different URLs of the same product match."""
     p = urllib.parse.urlsplit(url)

@@ -23,3 +23,4 @@
 - [GATE CS notes](https://kalpalabs.dpdns.org/kits/notes/gate-2027-cs/)
 - [UPSC CSE 2027 kit](https://kalpalabs.dpdns.org/kits/upsc-cse-2027/)
 - [Salary Tax and SIP Planner 2026-27](https://kalpalabs.dpdns.org/kits/tax-sip-2026-27/)
+- [Kalpa Photo Studio](https://kalpalabs.dpdns.org/apps/photo/): passport and visa photos made on your phone (India, US, UK, Canada, Australia), checked against official pages; free preview with a light mark, ₹99 for 30 days of clean photos and print sheets. Photos never leave the phone.

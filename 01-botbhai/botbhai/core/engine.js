@@ -2,7 +2,7 @@
  * BotBhai conversation engine — Kalpa Labs                                  v3.0
  * One engine; each industry setup (salon, real estate, gym, exam kits) plugs in its own config.
  * Pure JavaScript, no dependencies. Runs in the browser (demo, website widget) and in
- * Node / Netlify Functions (WhatsApp webhook, website chat).
+ * the server (WhatsApp webhook, website chat).
  *
  *   const bot = BotBhai.createBot("salon", { business: "My Salon" });
  *   let state = BotBhai.newState();
@@ -213,7 +213,7 @@
   // The customer gets replies in Telugu or Hindi when they write in that script, tap a language, or type
   // "telugu" / "hindi" / "english". Tenglish / Hinglish typed in English letters gets replies the same way
   // ("tg" / "hg", Roman script; service names, dates and times stay in English letters).
-  // Owner alerts stay in English. Translations: Claude, 22 Oct 2026; a Telugu speaker reviews before go-live.
+  // Owner alerts stay in English. Translations 22 Oct 2026; a Telugu speaker reviews before go-live.
   const LANG_PICK = {
     te: /^(telugu|telugulo|telugu lo|telugu please|తెలుగు|తెలుగులో)$/,
     hi: /^(hindi|hindi me|hindi mein|hindi please|हिंदी|हिन्दी|हिंदी में)$/,

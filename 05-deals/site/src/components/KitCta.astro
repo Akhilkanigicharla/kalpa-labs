@@ -14,7 +14,7 @@ const price = kit?.tiers.find((t) => t.id === "kit")?.price;
   <aside class="cta">
     <p class="eyebrow">{lang === "en" ? "Kalpa Kit" : "కల్ప కిట్"}</p>
     <p><b>{kit.name}</b><br>{lead[lang] + what[lang]}</p>
-    <a href={`/kits/${kit.slug}/`}>{lang === "en" ? `See the kit · ₹${price}` : `కిట్ చూడండి · ₹${price}`}</a>
+    <a href={`/kits/${kit.slug}/`} hreflang={lang === "te" ? "en" : undefined}>{lang === "en" ? `See the kit · ₹${price}` : `కిట్ చూడండి (పేజీ ఇంగ్లీష్‌లో) · ₹${price}`}</a>
   </aside>
 )}
 <style>

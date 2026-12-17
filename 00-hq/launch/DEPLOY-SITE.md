@@ -9,7 +9,7 @@ Written 12 Dec 2026 for the deploy before the 13 Dec soft launch. One Netlify si
 ## 1. Before
 1. Clone main. The latest **Kalpa quality** run on that exact commit is green (all jobs). If red, stop and fix first.
 2. `python3 00-hq/tools/deploy_budget.py --site kalpa-labs` exits 0.
-3. `node 00-hq/site/tests/chat.test.mjs`, `python3 00-hq/site/test_headers.py`, `python3 00-hq/site/tests/test_seo.py 00-hq/site` pass.
+3. `node 00-hq/site/tests/chat.test.mjs`, `python3 00-hq/site/test_headers.py`, `python3 00-hq/site/tests/test_seo.py 00-hq/site` and `python3 00-hq/site/tests/test_home_static.py` pass. The last one fails if `index.html` loads a stale `app.js?v=` (app.js is cached for a year, so a stale version keeps old JS on returning phones); fix with `python3 00-hq/site/tests/test_assets.py --fix` and commit.
 
 ## 2. Build the upload folder (same recipe as 10–11 Dec)
 ```bash
@@ -24,12 +24,14 @@ npx -y esbuild@0.24.0 $R/00-hq/site/netlify/functions/chat.mjs --bundle --platfo
 node --check $S/netlify/functions/chat.mjs
 rm -rf $S/tests $S/test_headers.py $S/lighthouserc.json $S/site.js
 ```
-**Apps (A489, from 12 Dec):** after the block above, run `bash 00-hq/launch/stage_apps.sh $S`. It adds Photo Studio, Jyotish, Bhasha Kids and Kalpa QR at `/apps/photo/`, `/apps/jyotish/`, `/apps/bhasha-kids/`, `/apps/qr/`, bundles the app checkout functions (`/apps/pay/:item/`, `/apps/api/order`, `/apps/api/verify`) and adds `/apps/photo/` to the sitemap. Only Photo Studio (₹99) takes money, and only once RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET are set; the other offers show "opens soon". After deploy also check at 390 px: `/apps/photo/` saves a photo with the preview mark; `/apps/pay/photo-in/` shows ₹99, the 18+ tick and the Pay button; `/apps/pay/naming-kit/` says opens soon.
+**Apps (A489, from 12 Dec):** after the block above, run `bash 00-hq/launch/stage_apps.sh $S`. It adds Photo Studio, Jyotish, Bhasha Kids and Kalpa QR at `/apps/photo/`, `/apps/jyotish/`, `/apps/bhasha-kids/`, `/apps/qr/`, bundles the app checkout functions (`/apps/pay/:item/`, `/apps/api/order`, `/apps/api/verify`, `/apps/api/unlock`, `/apps/api/restore`), copies the design tokens to `/apps/tokens.css` and adds `/apps/photo/` to the sitemap. Only Photo Studio (₹99) takes money, and only once RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET **and APP_UNLOCK_SECRET** (32+ random characters, Functions scope; it signs every unlock, audit 17 Dec 2026) are set; the other offers show "opens soon". Also check with `curl -sI <deploy preview>/apps/bhasha-kids/` that Permissions-Policy allows `microphone=(self)` (two header rules match that path). After deploy also check at 390 px: `/apps/photo/` saves a photo with the preview mark; `/apps/pay/photo-in/` shows ₹99, the 18+ tick and the Pay button; `/apps/pay/naming-kit/` says opens soon.
 
 Why: the chat function imports `01-botbhai/botbhai/core/minor.js` from outside the site folder, so it is bundled first; the tracker ships only the 20 kits whose syllabus is checked; test files and the unused `site.js` are never uploaded.
 
 ## 3. Deploy
 Ask the Netlify connector for `deploy-site` with the site id above, then run the command it returns **from `$S`** with `NODE_USE_ENV_PROXY=1` in front (Node's fetch ignores the proxy otherwise).
+
+**Draft first (eng row 56, 17 Dec 2026 audit):** run that command once **without `--prod`**. Netlify answers with a draft URL (`https://<id>--kalpa-labs.netlify.app`) that real visitors never see. Against it, run `python3 00-hq/site/tests/pentest_live.py <draft URL>` and `python3 00-hq/site/tests/test_tap_sweep.py <draft URL>/` (where Playwright is installed), and open it on a phone. Only when both pass, run the same command with `--prod`. A draft deploy does not publish anything.
 
 ## 4. After (from outside, before telling Akhil it is live)
 1. Add a row to `00-hq/log/deploys.csv`; `python3 00-hq/launch/smoke.py --only hq-site kits-shop kits-tracker` passes; `python3 00-hq/site/tests/pentest_live.py https://kalpalabs.dpdns.org` passes.

@@ -17,7 +17,9 @@ CSV = b"timestamp,model,input_tokens,output_tokens,feature,customer_id_hash\n202
 
 def test_form_markup():
     html = (DESIGN / "landing.html").read_text()
-    assert "coming soon" not in html and "disabled aria-disabled" not in html
+    # the form itself is open (the monthly price cards elsewhere on the page say "coming soon" since 17 Dec 2026)
+    xray = html[html.index('<section id="xray">'):html.index("</section>", html.index('<section id="xray">'))]
+    assert "coming soon" not in xray.lower() and "disabled" not in xray
     for name in ("company", "email", "file", "consent"):
         assert f'name="{name}"' in html and f'id="xf-{name}-err"' in html
     assert "14 days after the X-ray" in html and "withdraw consent" in html
@@ -112,5 +114,23 @@ def test_offline_and_unreachable(site):
     ctx.set_offline(True)
     pg.click("#xf-status button")
     pg.wait_for_function("document.getElementById('xf-status').textContent.includes('offline')")
+    assert pg.is_enabled("#xf-send")
+    ctx.close()
+
+
+def test_intake_not_open_yet_says_so_without_retry(site):
+    # the Netlify function answers 503 {closed: true} until Akhil switches it on (site/functions/xray-intake.mjs)
+    b, origin = site
+    ctx = b.new_context(viewport={"width": 390, "height": 844})
+    pg = ctx.new_page()
+    pg.route(origin + "/api/xray-intake", lambda r: r.fulfill(status=503, content_type="application/json",
+             body=json.dumps({"error": "The free X-ray opens soon. Nothing was sent or kept.", "closed": True})))
+    pg.goto(origin + "/06-finops/design/landing.html#xray")
+    pg.fill("#xf-company", "Acme"); pg.fill("#xf-email", "a@acme.in")
+    pg.set_input_files("#xf-file", files=[{"name": "u.csv", "mimeType": "text/csv", "buffer": CSV}])
+    pg.check("#xf-consent")
+    pg.click("#xf-send")
+    pg.wait_for_function("document.getElementById('xf-status').textContent.includes('opens soon')")
+    assert pg.locator("#xf-status button").count() == 0
     assert pg.is_enabled("#xf-send")
     ctx.close()

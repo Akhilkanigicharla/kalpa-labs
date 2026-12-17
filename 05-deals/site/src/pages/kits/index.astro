@@ -18,9 +18,10 @@ const list = { "@context": "https://schema.org", "@type": "ItemList", itemListEl
 </Base>
 <style>
   .kits { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 12px; }
-  .kit { display: flex; flex-direction: column; gap: 4px; color: var(--fg); text-decoration: none; border-top: 5px solid var(--gold); }
+  /* align-items/text-align: the global "lone link" rule centres a flex link; every card reads left (17 Dec 2026 audit) */
+  .kit { display: flex; flex-direction: column; align-items: stretch; text-align: left; gap: 4px; color: var(--fg); text-decoration: none; border-top: 5px solid var(--gold); }
   .kit b { font-size: 17px; } .kit > span { color: var(--muted); }
-  .row { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
   .d { font: 500 12.5px var(--f-mono); color: var(--muted); } .p { font-weight: 600; color: var(--accent); }
   .prices { width: 100%; border-collapse: collapse; } .prices td { padding: 10px 6px; border-bottom: 1px solid var(--rule); } .prices td:last-child { text-align: right; font-weight: 600; white-space: nowrap; }
   .small { font-size: 13px; }

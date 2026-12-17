@@ -37,7 +37,7 @@ def pages(tmp):
         "directions": "Screen-test sample: from Ameerpet metro, walk towards Mythrivanam and turn right at the bakery.", "landmarks": ["Ameerpet metro", "Mythrivanam"]}}}), site)
     demo = (ROOT / "web" / "dist" / "index.html").as_uri()
     out = [("demo-leads", demo, True, None)]
-    for tab in ["convo", "cards", "widget", "finder", "how"]:
+    for tab in ["convo", "cards"]:  # widget, finder and how are sales-only panes, left out of the public build (audit 17 Dec 2026)
         out.append((f"demo-{tab}", demo, True, f"document.querySelector('[data-tab={tab}]').click()"))
     out.append(("demo-voice", demo, True, "document.getElementById('m-voice').click()"))
     out.append(("demo-embed", demo + "?embed=1", True, None))

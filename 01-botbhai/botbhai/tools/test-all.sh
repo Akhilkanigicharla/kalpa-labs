@@ -19,6 +19,7 @@ node core/nudges.test.js
 node core/realestate.test.js
 node core/whocomesback.test.js
 node web/figure/booking-model.test.js
+node web/widget.test.js   # audit 17 Dec 2026: chat frame loads on first tap, aria-expanded, Escape, focus, press feedback
 node web/figure/build.mjs --audit | tail -1 | grep -qx "audit passed"  # A81 anatomy geometry audit
 node webhook-door/test.mjs
 node core/lang.test.js
@@ -36,6 +37,7 @@ node core/functions/opsalert.test.js
 NO_DELAY=1 node core/functions/paging.test.js
 NO_DELAY=1 node core/functions/billing.test.js
 node core/functions/admin.test.js
+node core/functions/housekeeping.test.js   # audit 17 Dec 2026: daily data-retention clean-up matches the policy page
 NO_DELAY=1 node core/functions/push.test.js   # A134 owner app alerts: VAPID + aes128gcm (http_ece golden), subscribe rules, hand-over + 9 PM summary
 NO_DELAY=1 node core/functions/activity.test.js   # A136 agent ↔ owner feed: per-agent keys, OK/No once, posts only after OK
 NO_DELAY=1 node core/functions/onboard.test.js   # A133 form → config → invite → 10 test chats → owner go live

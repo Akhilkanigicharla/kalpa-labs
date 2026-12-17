@@ -476,7 +476,8 @@ def run(name):
         handlers = [p.name for p in pages if re.search(r"\son(click|load|error|submit|change|input)=\"", p.read_text(encoding="utf-8", errors="ignore"))]
         add("Inline on*= handlers", not handlers, ", ".join(handlers[:4]))
         spa = re.search(r'from = "/\*"\s*\n\s*to = "/index\.html"\s*\n\s*status = 200', conf)
-        has404 = bool(spa) or any(p.name.startswith("404") for p in pages) or (ROOT / web / "404.html").exists() or (ROOT / web / "pages/404.astro").exists()
+        has404 = bool(spa) or any(p.name.startswith("404") for p in pages) or (ROOT / web / "404.html").exists() or (ROOT / web / "pages/404.astro").exists() \
+            or (ROOT / web).parent.joinpath("src/pages/404.astro").exists()  # Astro source, so an unbuilt dist/ doesn't fail it
         add("Custom 404 page", has404, "single-page app: unknown paths open the app" if spa else "" if has404 else "add a 404 page")
     blank = [p.name for p in pages if blank_without_noopener(p.read_text(encoding="utf-8", errors="ignore"))]
     add("target=_blank has rel=noopener", not blank, ", ".join(blank[:4]))

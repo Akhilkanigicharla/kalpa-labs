@@ -206,10 +206,12 @@ def exams():
                     "subjects": subjects, "topics": topics, "dates": dates, "plan": plan, "checked": y["checked_on"],
                     **extras({"papers": [], **{f: y[f] for f in ("guide", "resources") if f in y}}, None, subjects)})   # a YAML-only kit keeps its guide and links in the YAML
     for k in out:   # dates.json rows: same exam id, or the exam family (gate-2027 -> gate-2027-cs)
+        own_exam_days = any(x["exam"] for x in k["dates"])
         for r in rows:
-            if r.get("exam") == k["id"] or k["id"].startswith(str(r.get("exam")) + "-"):
+            same = r.get("exam") == k["id"]
+            if same or k["id"].startswith(str(r.get("exam")) + "-"):
                 x = date_row(r.get("date"), r.get("event", ""), r.get("source"))
-                if x:
+                if x and (same or not (own_exam_days and x["exam"])):   # a paper's own exam days beat the family's (GATE CS: 6-7 Feb only)
                     k["dates"].append(x)
         k["dates"] = sorted({(x["date"], x["exam"] or x["event"]): x for x in reversed(k["dates"])}.values(), key=lambda x: x["date"])   # one row per exam day (the first source wins)
         k["dates"] = windows(k["dates"])

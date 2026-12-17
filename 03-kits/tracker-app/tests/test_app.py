@@ -87,7 +87,7 @@ def test_build_every_exam(site):
     gate = json.loads((out / "gate-2027-cs" / "kit.json").read_text(encoding="utf-8"))
     assert [d["date"] for d in gate["dates"] if d["exam"]][0] == "2027-02-06"
     win = [d for d in gate["dates"] if d.get("end")]
-    assert len(gate["dates"]) == 3 and len(win) == 1 and win[0]["end"] == "2027-02-21"     # six same-worded exam days -> one window row; plus city allotment and result
+    assert len(gate["dates"]) == 4 and not win and [d["date"] for d in gate["dates"] if d["exam"]] == ["2027-02-06", "2027-02-07"]   # CS papers only (tentative CS schedule, 14 Dec 2026); plus city allotment and result
     assert tg["lang"] == "te" and gate["lang"] == "en"                              # Telugu first for TS/AP kits
     assert all(json.loads((out / i / "kit.json").read_text(encoding="utf-8"))["lang"] == "te" for i in ids if re.match(r"(tgpsc|appsc|tslprb|ts|tg|ap)-", i))
     assert gate["contact"] == build.contact()["email"]
@@ -174,7 +174,7 @@ def test_window_end_rows_are_not_exam_days():
     kits = {k["id"]: k for k in build.exams()}
     assert not [x for x in kits["ssc-chsl"]["dates"] if x["exam"]]
     assert [x["date"] for x in kits["tg-tet"]["dates"] if x["exam"]] == ["2027-01-03"]
-    assert [(x["date"], x.get("end")) for x in kits["gate-2027-cs"]["dates"] if x["exam"]] == [("2027-02-06", "2027-02-21")]
+    assert [(x["date"], x.get("end")) for x in kits["gate-2027-cs"]["dates"] if x["exam"]] == [("2027-02-06", None), ("2027-02-07", None)]   # the GATE family's other weekends are not CS days
 
 # ---------------------------------------------------------------- flows
 def test_first_run_today_tick_undo_streak_and_reload(site, browser):
@@ -677,7 +677,7 @@ def test_v3_data_in_every_kit(site):
             assert r["u"].startswith("https://") and r["t"], (f, r)
     g = json.loads((out / G2 / "kit.json").read_text(encoding="utf-8"))
     assert [p["m"] for p in g["papers"]] == [150, 150, 150, 150] and g["target"] == 63 and len(g["guide"]) >= 5
-    assert all(s["m"] == 50 for s in g["subjects"] if s["p"] > 0) and g["subjects"][0]["p"] == 0 and g["subjects"][0]["m"] == 0
+    assert all(s["m"] == 50 for s in g["subjects"] if s["p"] > 0) and g["subjects"][0]["p"] == 0 and g["subjects"][0]["m"] == 150   # Paper I has no sections: the whole paper, 150 marks
     assert all(it["en"] and it["te"] for sec in g["guide"] for it in sec["items"]), "every guide line needs English and Telugu"
     assert not re.search(r"interview 75|guarantee|100%", json.dumps(g["guide"]), re.I)
 

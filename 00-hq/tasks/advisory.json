@@ -167,18 +167,14 @@
   "playbook": "competitor-analyst",
   "kind": "advice",
   "context_chars": 20000,
-  "updated": "2026-12-17T23:22:58Z",
-  "model": "gemini-3.5-flash-lite",
+  "updated": "2026-12-17T23:50:36Z",
+  "model": "openai/gpt-oss-120b",
   "vmodel": "facts_check",
   "lint_last": [
-   "source https://razorpay.com/blog/razorpay-payment-gateway-pricing-e is not in the files given; cite only links that appear there (no invented URLs)",
-   "source https://cashfree.com/blog/payment-gateway-charges-india-free is not in the files given; cite only links that appear there (no invented URLs)",
-   "source https://topmate.io/fees is not in the files given; cite only links that appear there (no invented URLs)",
-   "source https://www.instamojo.com/pricing is not in the files given; cite only links that appear there (no invented URLs)",
-   "source https://telegram.org/faq_channels is not in the files given; cite only links that appear there (no invented URLs)"
+   "add 'Sources:' with the repo files (in `backticks`) your numbers came from"
   ],
-  "tries": 1,
-  "vigil_notes": "FIX:\n- source https://razorpay.com/blog/razorpay-payment-gateway-pricing-e is not in the files given; cite only links that appear there (no invented URLs)\n- source https://cashfree.com/blog/payment-gateway-charges-india-free is not in the files given; cite only links that appear there (no invented URLs)\n- source https://topmate.io/fees is not in the files given; cite only links that appear there (no invented URLs)\n- source https://www.instamojo.com/pricing is not in the files given; cite only links that appear there (no invented URLs)\n- source https://telegram.org/faq_channels is not in the files given; cite only links that appear there (no invented URLs)"
+  "tries": 2,
+  "vigil_notes": "FIX:\n- add 'Sources:' with the repo files (in `backticks`) your numbers came from"
  },
  {
   "id": "D-C123",

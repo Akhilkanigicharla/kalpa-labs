@@ -90,6 +90,15 @@ def report(ev: dict, replay: pd.DataFrame, now: pd.Timestamp) -> str:
     return "\n".join(lines) + "\n\nResearch only, not investment advice.\n"
 
 
+def silence_line(last_log: pd.Timestamp, server_now: pd.Timestamp) -> str:
+    """First line of the report (Telegram shows it): how old the bot's last log line is. The EA logs a heartbeat every
+    10 minutes, weekends included, so more than 3 hours of silence means it is not running (12-17 Dec 2026: 5 days unseen)."""
+    h = (server_now - last_log).total_seconds() / 3600
+    if h > 3:
+        return f"**BOT SILENT: last log line {last_log:%d %b %H:%M} server time, {h:.0f} hours ago. It is not running; check the server.**\n\n"
+    return f"Bot alive: last log line {last_log:%d %b %H:%M} server time.\n\n"
+
+
 BLOCKERS = {"looking for entries": "state=STATE_SEEK_ENTRY", "guard check": "state=STATE_GUARD_CHECK", "suspended": "state=STATE_SUSPENDED", "no fresh prices": "Stale price detected",
             "spread too wide": "gate closed: spread", "news calendar missing": "Economic calendar unavailable", "restarts": "=== EA BOOT ==="}
 
@@ -130,6 +139,7 @@ def main(log: str, out: str, replay: str = str(REPLAY)) -> int:
     stamps = re.findall(r"\d{4}\.\d{2}\.\d{2} \d{2}:\d{2}:\d{2}", text)        # last line of any kind = how far the log goes
     now = max([pd.Timestamp(x.replace(".", "-")) for x in stamps[-50:]] + [START])
     md = report(ev, pd.read_csv(replay), now)
+    md = silence_line(now, pd.Timestamp.now("UTC").tz_localize(None) + pd.Timedelta(hours=2)) + md
     md = md.replace("\n\nResearch only, not investment advice.\n", "\n" + "\n".join(diagnose(text, ev)) + "\n\nResearch only, not investment advice.\n")
     Path(out).parent.mkdir(parents=True, exist_ok=True); Path(out).write_text(md); print(md)
     return 0

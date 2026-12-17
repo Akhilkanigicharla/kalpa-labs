@@ -1,0 +1,51 @@
+# 12 Dec 2026 (Akhil: "Do debug and search again"): fetch candidate given names with Telugu or Hindi labels from Wikidata
+# (CC0) for the Jyotish naming kit. Output is an artifact only; nothing reaches the app until people check every name.
+name: names-candidates
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write   # pushes the fetched lists to the data/names-candidates branch (never main)
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Earlier rows (runs add up)
+        run: |
+          if git fetch --depth=1 origin data/names-candidates; then
+            git show FETCH_HEAD:wikidata-names.json > /tmp/prev.json
+          else
+            echo '{"rows":[]}' > /tmp/prev.json
+          fi
+      - run: python 02-jobcard/apps/jyotish/tools/wikidata_names.py /tmp/wikidata-names.json /tmp/prev.json
+        continue-on-error: true
+      - name: Vishnu Sahasranama names (Hugging Face gnumanth/vishnu-sahasranama, MIT per its card)
+        run: |
+          curl -fsSL --retry 3 -A "KalpaLabs-names/1.0" -o /tmp/vishnu-sahasranama.jsonl https://huggingface.co/datasets/gnumanth/vishnu-sahasranama/resolve/main/vishnu_sahasranama.jsonl
+          curl -fsSL --retry 3 -A "KalpaLabs-names/1.0" -o /tmp/vishnu-sahasranama-README.md https://huggingface.co/datasets/gnumanth/vishnu-sahasranama/resolve/main/README.md
+          wc -l /tmp/vishnu-sahasranama.jsonl
+      - name: Save the lists on branch data/names-candidates (sessions here cannot download artifacts)
+        run: |
+          mkdir -p /tmp/out
+          for f in wikidata-names.json vishnu-sahasranama.jsonl vishnu-sahasranama-README.md; do
+            if [ -f "/tmp/$f" ]; then cp "/tmp/$f" /tmp/out/; fi
+          done
+          cd /tmp/out && git init -q -b data/names-candidates
+          git -c user.name=kalpa-agents -c user.email=84580207+Akhilkanigicharla@users.noreply.github.com add -A
+          git -c user.name=kalpa-agents -c user.email=84580207+Akhilkanigicharla@users.noreply.github.com commit -qm "names candidates $(date -u +%F)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:data/names-candidates
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wikidata-names
+          if-no-files-found: warn
+          path: |
+            /tmp/wikidata-names.json
+            /tmp/vishnu-sahasranama.jsonl
+            /tmp/vishnu-sahasranama-README.md
+          retention-days: 30

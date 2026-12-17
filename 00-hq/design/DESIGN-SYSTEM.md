@@ -46,6 +46,7 @@ All four are OFL on Google Fonts. Load them with one `<link>` (see the Kingdom h
 3. Motion: one rise-in on view change, confetti only on quest complete; honour `prefers-reduced-motion`.
 4. Telugu text uses the body font; never put Telugu in Rozha One (it has no Telugu glyphs).
 5. Copy: plain words from the user's side ("Complete", "Book slot"), never system words.
+6. Tap feedback (Akhil, 12 Dec 2026: "wherever anyone touch the page we need to provide some animation"): every page loads `tap.css` + `tap.js` (source here, copies made by `python3 00-hq/tools/tap_sync.py`). Links, buttons, tabs, toggles and cards answer a touch, click or Enter with a soft ripple from the finger plus a small press-in; reduced motion gets a still highlight. A new page or generator adds the two tags (or goes in `PAGES` of the sync script); `00-hq/design/test_tap.py` (CI) fails otherwise, and `test_tap_feel.py` taps it at 390 px. Opt out with `data-no-tap` (e.g. a drawing canvas), opt in with `data-tap`.
 
 ## Free UI toolkit (all licences checked on npm, 13 Oct 2026)
 | Need | Adopt | Licence | Notes |

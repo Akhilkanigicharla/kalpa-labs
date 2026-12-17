@@ -1,0 +1,201 @@
+"""Affiliate-link agent for the Telugu Deals channel (Akhil, 12 Dec 2026: "automate that too, assign an agent").
+
+Turns a deal's `product_page` (a plain Flipkart/Amazon/Myntra… product URL) into an affiliate link by code, so nobody
+makes links by hand. Provider: Cuelinks Publisher API v3, `POST /pub_api/v3/links/convert`
+(https://developers.cuelinks.com/docs/reference/links/convert, read 12 Dec 2026): header `Authorization: Token <key>`,
+body {url, channel_id?, shorten?, subid?}, response data.tracking_url / data.short_url / data.affiliated.
+Why Cuelinks: EarnKaro publishes no developer API (its link tools need a signed-in account), and Flipkart's own
+affiliate sign-ups are paused (cuelinks.com blog 26 May 2026; haulpack.com 5 Sep 2026), see 05-deals/docs/affiliate-links.md.
+
+Secrets (Akhil adds them himself in GitHub > Settings > Secrets and variables > Actions; never in chat or files):
+  CUELINKS_API_KEY      key with the write:links scope (cuelinks.com/api-key)
+  CUELINKS_CHANNEL_ID   optional; defaults to 342231, the "Telugu Deals" Telegram channel (t.me/Telugudeals2027),
+                        shown Verified in Akhil's Cuelinks My Channels on 13 Dec 2026 (not a secret)
+
+No key = no change: deals keep whatever link the team typed (EarnKaro links made in the app still work).
+A link is used only if Cuelinks says it earns (`affiliated: true`) AND following its redirects lands on the same
+product (same store, same item id). The key is never printed, logged or written to a file.
+"""
+import json
+import re
+import urllib.error
+import urllib.parse
+import urllib.request
+
+API = "https://developers.cuelinks.com/pub_api/v3/links/convert"
+USER_AGENT = "KalpaDealsLinkCheck/1.0 (affiliate link check before posting)"
+
+# Which stores the Cuelinks agent may make links for, read from each store's Cuelinks campaign page on 13 Dec 2026
+# (cuelinks.com/campaigns/<store>-affiliate-program, fields "Social media" and Allowed/Disallowed Media).
+# telegram=False: Cuelinks forbids Telegram/social promotion for that store, so the agent never makes its link;
+#   the team may still post it with an EarnKaro app link (EarnKaro's own 2026 store pages allow Telegram).
+# shorten=False: the store forbids cloaked or masked links (Amazon: "You will not cloak, hide..."), so we post the
+#   full tracking link, not a short one.
+# A store not listed here is refused until its terms are checked. See 05-deals/docs/affiliate-links.md.
+STORES = {
+    "flipkart.com":       {"name": "Flipkart",  "telegram": True,  "shorten": True},
+    "amazon.in":          {"name": "Amazon",    "telegram": True,  "shorten": False},
+    "tatacliq.com":       {"name": "Tata CLiQ", "telegram": True,  "shorten": True},
+    "boat-lifestyle.com": {"name": "boAt",      "telegram": True,  "shorten": True},
+    "myntra.com":         {"name": "Myntra",    "telegram": False, "shorten": True},
+    "ajio.com":           {"name": "Ajio",      "telegram": False, "shorten": True},  # also "API traffic" not allowed
+    "nykaa.com":          {"name": "Nykaa",     "telegram": False, "shorten": True},
+}
+
+
+def store_of(url: str) -> str:
+    """The STORES key for a URL, or "" if the store is not one we checked."""
+    host = (urllib.parse.urlsplit(url).hostname or "").lower().rstrip(".")
+    return next((s for s in STORES if host == s or host.endswith("." + s)), "")
+MAX_HOPS = 8
+TELEGRAM_CHANNEL_ID = "342231"  # Cuelinks channel id of Telugu Deals (Telegram, Verified 13 Dec 2026)
+
+
+class LinkError(Exception):
+    """A link could not be made or checked. The message never contains the API key."""
+
+
+def needs_link(d: dict) -> bool:
+    link = str(d.get("link", "")).strip()
+    return bool(d.get("product_page")) and not link.startswith("https://")
+
+
+def _http_post(url: str, body: dict, headers: dict, timeout: float = 15) -> dict:
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST", headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return json.loads(r.read().decode())
+    except urllib.error.HTTPError as e:  # 401 bad key, 403 missing write:links scope, 422 no channel
+        raise LinkError(f"Cuelinks refused the request (HTTP {e.code})") from None
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError) as e:
+        raise LinkError(f"Cuelinks not reachable ({type(e).__name__})") from None
+
+
+def convert(product_page: str, env: dict, post=_http_post) -> str:
+    key = (env.get("CUELINKS_API_KEY") or "").strip()
+    if not key:
+        raise LinkError("no CUELINKS_API_KEY secret")
+    if not product_page.startswith("https://"):
+        raise LinkError("product_page must be a full https:// address")
+    store = store_of(product_page)
+    if not store:
+        raise LinkError("store not on the checked list (terms not read yet)")
+    rule = STORES[store]
+    if not rule["telegram"]:
+        raise LinkError(f"{rule['name']} does not allow Telegram promotion through Cuelinks; use an EarnKaro app link")
+    body = {"url": product_page, "shorten": rule["shorten"], "subid": "kalpa-telugu-deals"}
+    chan = (env.get("CUELINKS_CHANNEL_ID") or "").strip() or TELEGRAM_CHANNEL_ID
+    if chan:
+        if not chan.isdigit():
+            raise LinkError("CUELINKS_CHANNEL_ID must be a number")
+        body["channel_id"] = int(chan)
+    data = (post(API, body, {"Authorization": f"Token {key}", "Content-Type": "application/json",
+                             "User-Agent": USER_AGENT}) or {}).get("data") or {}
+    if data.get("affiliated") is not True:
+        camp = data.get("campaign") or {}
+        seen = f"campaign matched: {camp.get('name')}" if camp.get("name") else "no campaign matched"
+        raise LinkError(f"Cuelinks says this link would not earn ({seen}; campaign inactive or account needs approval)")
+    link = str((data.get("short_url") if rule["shorten"] else None) or data.get("tracking_url") or "")
+    if not link.startswith("https://"):
+        raise LinkError("Cuelinks returned no https link")
+    return link
+
+
+def _item_key(url: str):
+    """Store + product id, so two different URLs of the same product match."""
+    p = urllib.parse.urlsplit(url)
+    host = (p.hostname or "").lower()
+    store = store_of(url) or host
+    q = dict(urllib.parse.parse_qsl(p.query))
+    m = (re.search(r"/p/(itm[0-9a-z]+)", p.path) or re.search(r"/(?:dp|gp/product)/([A-Z0-9]{10})", p.path)
+         or re.search(r"/(\d{5,})/buy", p.path)  # Myntra
+         or re.search(r"/p-(mp\d+)", p.path)  # Tata CLiQ
+         or re.search(r"/products/([a-z0-9-]+)", p.path)  # boAt (Shopify)
+         or re.search(r"/p/(\d+)", p.path))  # Nykaa
+    return store, (q.get("pid") or (m.group(1) if m else p.path.rstrip("/")))
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None
+
+
+def _next_hop(url: str, timeout: float = 10) -> str | None:
+    """One request without following redirects; returns the Location, or None when we arrived."""
+    opener = urllib.request.build_opener(_NoRedirect)
+    for method in ("HEAD", "GET"):
+        req = urllib.request.Request(url, method=method, headers={"User-Agent": USER_AGENT})
+        try:
+            with opener.open(req, timeout=timeout):
+                return None
+        except urllib.error.HTTPError as e:
+            if e.code in (301, 302, 303, 307, 308) and e.headers.get("Location"):
+                return urllib.parse.urljoin(url, e.headers["Location"])
+            if method == "HEAD" and e.code in (403, 405, 429):
+                continue
+            if e.code in (403, 429, 503):  # the store blocks bots on the final page: we still saw where it points
+                return None
+            raise LinkError(f"link answered HTTP {e.code}") from None
+        except (urllib.error.URLError, TimeoutError, OSError):
+            raise LinkError("link not reachable") from None
+    return None
+
+
+def lands_on(link: str, product_page: str, hop=_next_hop) -> bool:
+    """Follow the affiliate link's redirects (at most MAX_HOPS) and compare store + item id with the product page."""
+    want, url = _item_key(product_page), link
+    for _ in range(MAX_HOPS):
+        if _item_key(url) == want:
+            return True
+        nxt = hop(url)
+        if not nxt:
+            return False
+        url = nxt
+    return _item_key(url) == want
+
+
+def fill_links(deals: list, env: dict, out=print, post=_http_post, hop=_next_hop) -> list:
+    """For each deal that has a product_page but no https link: make one, check it, put it in. Returns the deals that
+    can post; a deal whose link could not be made or checked is left out with a WARNING (the rest still post)."""
+    if not (env.get("CUELINKS_API_KEY") or "").strip():
+        if any(needs_link(d) for d in deals):
+            out("NOTE no CUELINKS_API_KEY secret: deals without a typed affiliate link are skipped")
+        return [d for d in deals if not needs_link(d)]
+    keep = []
+    for d in deals:
+        if not needs_link(d):
+            keep.append(d)
+            continue
+        try:
+            link = convert(str(d["product_page"]), env, post)
+            if not lands_on(link, str(d["product_page"]), hop):
+                raise LinkError("the affiliate link does not open the same product")
+        except LinkError as e:
+            out(f"WARNING {d.get('id')}: no affiliate link ({e}); deal skipped")
+            continue
+        d = dict(d, link=link, link_made_by="cuelinks-api")
+        out(f"{d['id']}: affiliate link made and checked")
+        keep.append(d)
+    return keep
+
+
+def check(product_page: str, env: dict, out=print, post=_http_post, hop=_next_hop) -> int:
+    """One-time check (13 Dec 2026): make one link with the saved key and confirm it earns and opens the same
+    product. Posts nothing. Prints no key. Exit 0 = good, 1 = not good."""
+    try:
+        link = convert(product_page, env, post)
+    except LinkError as e:
+        out(f"CHECK FAILED: {e}")
+        return 1
+    ok = lands_on(link, product_page, hop)
+    out(f"Cuelinks says the link earns: yes\nLink: {link}\nOpens the same product: {'yes' if ok else 'NO'}")
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    import os
+    import sys
+    if len(sys.argv) == 3 and sys.argv[1] == "--check":
+        sys.exit(check(sys.argv[2], os.environ))
+    print("usage: python affiliate.py --check <product page URL>")
+    sys.exit(2)

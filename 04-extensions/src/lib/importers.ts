@@ -1,6 +1,6 @@
 // Importers for people switching from OneTab and Session Buddy (E6). Pure functions: text in, Session out.
 // Formats were read from public exports and docs, not copied from any GPL/MPL code.
-import { CAPS, clip, fingerprint, type SavedTab, type SavedWindow, type Session, newId, safeUrl } from "./model";
+import { CAPS, COLORS, clip, fingerprint, type SavedGroup, type SavedTab, type SavedWindow, type Session, newId, safeUrl } from "./model";
 
 export interface ImportPreview { session: Session; tabs: number; groups: number; skipped: number; format: string; sessions?: Session[] }
 /** Every session an import makes (v0.3 formats can make one per folder/collection). */
@@ -145,6 +145,7 @@ export function detectAndParse(text: string, now = Date.now()): ImportPreview {
       return parseByColumn(t, head.includes("collection") ? "collection" : "collection name", (v) => v || "Edge collection", "edge", "edge-collections-csv", now);
     return parseCsv(t, now);
   }
+  if (looksMarkdown(t)) return parseMarkdown(t, now);
   const pairs = pairBlocks(t);
   if (pairs) {
     const tabs = pairs.map(([title, url]) => toTab({ url, title }, null));   // pairBlocks only accepts http(s) lines
@@ -238,4 +239,57 @@ function parseByColumn(text: string, by: string, name: (v: string) => string, so
   }
   const p = fromLists([...lists.values()], source, format, now);
   return { ...p, skipped: p.skipped + bad };
+}
+
+// ---- v2.0: Markdown link lists. Arc's Settings > Advanced > Export Data writes "Arc Data Export.md" with one section
+// per Space listing its Favorites, pinned tabs and folders as links (resources.arc.net/hc/en-us/articles/25583851606039,
+// read 12 Dec 2026). Arc stops working on 22 Dec 2026 (techrepublic.com, same day). The exact nesting of folders is not
+// documented, so this reads any Markdown tolerantly: the top heading level that splits the file becomes sessions,
+// deeper headings become tab groups, and links before any heading go into "Imported links". Notion, Obsidian and
+// "copy as Markdown" link lists import the same way.
+const MD_LINK = /\[([^\]\n]{0,1000})\]\((https?:\/\/[^\s()]+(?:\([^\s()]*\)[^\s()]*)*)(?:\s+"[^"\n]*")?\)/gi;
+const OTHER_LINK = /\[[^\]\n]{0,1000}\]\([a-z][a-z0-9+.-]{0,30}:[^\s)]*\)?\)?/gi;
+const BARE = /<(https?:\/\/[^\s>]+)>|(https?:\/\/[^\s<>()[\]"']+)/gi;
+
+export const looksMarkdown = (t: string) => /\]\(https?:\/\//i.test(t) && (/^#{1,6}\s/m.test(t) || /^\s*(?:[-*+]|\d+\.)\s+\[/m.test(t));
+
+export function parseMarkdown(text: string, now = Date.now()): ImportPreview {
+  const lines = text.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n").split("\n");
+  const heads = lines.map((l) => /^(#{1,6})\s+(.*?)\s*#*\s*$/.exec(l)).map((m) => (m ? { level: m[1]!.length, title: m[2]! } : null));
+  const levels = heads.filter((h) => h !== null).map((h) => h!.level);
+  let top = levels.length ? Math.min(...levels) : 7;
+  // "# Arc Data Export" above "## Space" sections: one title heading over the real sections -> split on the next level
+  const atTop = heads.filter((h) => h?.level === top).length;
+  if (atTop === 1 && levels.some((l) => l > top)) top = Math.min(...levels.filter((l) => l > top));
+  const sessions: Session[] = []; let skipped = 0, tabs = 0;
+  let cur: Session | null = null; let group: SavedGroup | null = null;
+  const win = () => {
+    if (!cur) { cur = { id: newId(), name: "Imported links", createdAt: now - sessions.length, kind: "import", source: "markdown", windows: [{ tabs: [], groups: [] }] }; sessions.push(cur); }
+    return cur.windows[0]!;
+  };
+  const add = (url: string, title: string) => {
+    const u = safeUrl(url.replace(/[.,;:!?]+$/, ""));
+    if (!u) { skipped++; return; }
+    if (++tabs > CAPS.tabs) checkCaps(tabs, 0);
+    const w = win(); const t: SavedTab = { url: u, title: clip(title, CAPS.title) || u };
+    if (group) { t.groupKey = group.key; if (!w.groups.includes(group)) w.groups.push(group); }
+    w.tabs.push(t);
+  };
+  lines.forEach((line, i) => {
+    const h = heads[i];
+    if (h) {
+      if (h.level <= top) { cur = null; group = null; checkCaps(0, sessions.length + 1); cur = { id: newId(), name: clip(h.title.replace(/[*_`]/g, ""), CAPS.name) || "Imported", createdAt: now - sessions.length, kind: "import", source: "markdown", windows: [{ tabs: [], groups: [] }] }; sessions.push(cur); }
+      else { const n = (cur?.windows[0]?.groups.length ?? 0); group = { key: `md-${sessions.length}-${n + 1}`, title: clip(h.title.replace(/[*_`]/g, ""), CAPS.group), color: COLORS[1 + (n % (COLORS.length - 1))]!, collapsed: false }; }
+      return;
+    }
+    let rest = line;
+    rest = rest.replace(MD_LINK, (_m, title: string, url: string) => { add(url, title.replace(/[*_`]/g, "")); return " "; });
+    rest = rest.replace(OTHER_LINK, () => { skipped++; return " "; });   // [x](javascript:…), [x](ftp://…), [x](file:…)
+    rest.replace(BARE, (_m, a?: string, b?: string) => { add(a ?? b ?? "", ""); return " "; });
+  });
+  const kept = sessions.filter((s) => s.windows[0]!.tabs.length);
+  for (const s of kept) s.windows[0]!.groups = s.windows[0]!.groups.filter((g) => s.windows[0]!.tabs.some((t) => t.groupKey === g.key));
+  if (!kept.length) throw new Error(skipped ? `No web links found: ${skipped.toLocaleString("en-US")} links can't be reopened and were left out.` : "No links found in this file.");
+  checkCaps(tabs, kept.length);
+  return { session: kept[0]!, sessions: kept, tabs, groups: kept.reduce((n, s) => n + s.windows[0]!.groups.length, 0), skipped, format: "markdown-links" };
 }

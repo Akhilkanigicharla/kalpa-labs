@@ -2050,7 +2050,7 @@
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-12T06:55:00Z",
   "updated": "2026-12-12T06:43:06Z",
   "tries": 0,
@@ -2062,13 +2062,15 @@
   ],
   "output": "00-hq/knowledge/K389.md",
   "title": "A418 goldfish review: TS DSC SGT Part VI Science memory notes 1-5 (a science teacher's read)",
-  "details": "The excerpt holds 5 notes (measurement; air and water; weather and climate; coal and petroleum; combustion and flame), each with 'en' and 'te'. Read as a school science teacher (NCERT/SCERT Classes 6-8). One row per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | Telugu says the same as English? Only flag real science or fact errors, not style. Re-check every number. No invented sources."
+  "details": "The excerpt holds 5 notes (measurement; air and water; weather and climate; coal and petroleum; combustion and flame), each with 'en' and 'te'. Read as a school science teacher (NCERT/SCERT Classes 6-8). One row per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | Telugu says the same as English? Only flag real science or fact errors, not style. Re-check every number. No invented sources.",
+  "reviewed": "2026-12-12T08:42:20Z",
+  "review_note": "Its one flag is wrong: jaundice (hepatitis A and E) does spread through dirty water (NCERT Class 7 wastewater chapter lists hepatitis); the other 4 rows ok"
  },
  {
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-12T06:55:00Z",
   "updated": "2026-12-12T06:45:42Z",
   "tries": 0,
@@ -2080,13 +2082,15 @@
   ],
   "output": "00-hq/knowledge/K390.md",
   "title": "A418 research: facts for TS DSC SGT Part VI 'Science (content)' lines 6-10 (redo of rejected K387)",
-  "details": "For Part VI Science lines 6-10 (papers[0].sections[5].topics[5:10]: light, sound, heat, natural phenomena, stars and solar system), list 4-5 exam facts per line from NCERT/SCERT Classes 6-8. One row per fact: n | line | fact | source (textbook class and chapter you are sure of, else UNVERIFIED) | confidence. Careful: seasons come from the tilt of Earth's axis (the Sun's apparent north-south movement is an effect, not the cause). No invented URLs; re-check every number."
+  "details": "For Part VI Science lines 6-10 (papers[0].sections[5].topics[5:10]: light, sound, heat, natural phenomena, stars and solar system), list 4-5 exam facts per line from NCERT/SCERT Classes 6-8. One row per fact: n | line | fact | source (textbook class and chapter you are sure of, else UNVERIFIED) | confidence. Careful: seasons come from the tilt of Earth's axis (the Sun's apparent north-south movement is an effect, not the cause). No invented URLs; re-check every number.",
+  "reviewed": "2026-12-12T08:42:20Z",
+  "review_note": "All 25 facts are standard NCERT Class 6-8 science; used as a cross-check for Part VI notes 6-10"
  },
  {
   "world": "b3",
   "priority": "P2",
   "context_chars": 30000,
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-12T06:55:00Z",
   "updated": "2026-12-12T06:46:43Z",
   "tries": 0,
@@ -2098,6 +2102,910 @@
   ],
   "output": "00-hq/knowledge/K391.md",
   "title": "A418 research: facts for TS DSC SGT Part VI 'Science (content)' lines 21-25",
-  "details": "For Part VI Science lines 21-25 in the kit file (papers[0].sections[5].topics[20:25]), list 4-5 exam facts per line from NCERT/SCERT Classes 6-8 science. One row per fact: n | line | fact | source (textbook class and chapter you are sure of, else UNVERIFIED) | confidence. No invented URLs; re-check every number."
+  "details": "For Part VI Science lines 21-25 in the kit file (papers[0].sections[5].topics[20:25]), list 4-5 exam facts per line from NCERT/SCERT Classes 6-8 science. One row per fact: n | line | fact | source (textbook class and chapter you are sure of, else UNVERIFIED) | confidence. No invented URLs; re-check every number.",
+  "reviewed": "2026-12-12T08:42:20Z",
+  "review_note": "Cites chapters that do not exist (Class 7 'Living World', Class 8 'Cell and Tissues') with High confidence; row 15 'head, trunk, limbs' is not a general fact"
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "done",
+  "created": "2026-12-12T14:30:00Z",
+  "updated": "2026-12-12T08:44:12Z",
+  "tries": 0,
+  "min_items": 5,
+  "id": "K392",
+  "owner": "Goldfish",
+  "read": [
+   "03-kits/exam-kits/memory/ts-dsc-sgt.json#L359-L384"
+  ],
+  "output": "00-hq/knowledge/K392.md",
+  "title": "A418 goldfish review: TS DSC SGT Part VI Science memory notes 6-10 (a science teacher's read)",
+  "details": "The excerpt holds 5 notes (light; sound; heat; charges, lightning and earthquakes; stars and solar system), each with 'en' and 'te'. Read as a school science teacher (NCERT/SCERT Classes 6-8). One row per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | Telugu says the same as English? Only flag real science or fact errors, not style. Jaundice (hepatitis A) IS water-borne; seasons come from Earth's tilt. Re-check every number. No invented sources.",
+  "reviewed": "2026-12-12T10:40:34Z",
+  "review_note": "Only flag was Mulugu 5.3 (4 Dec 2024), already checked by search on seismo.gov.in + Telangana Today; no change"
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "done",
+  "created": "2026-12-12T14:30:00Z",
+  "updated": "2026-12-12T10:36:23Z",
+  "tries": 2,
+  "min_items": 5,
+  "id": "K393",
+  "owner": "Echo",
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sgt.json"
+  ],
+  "output": "00-hq/knowledge/K393.md",
+  "title": "A418 research: facts for TS DSC SGT Part VI 'Science (content)' lines 11-15",
+  "details": "For Part VI Science lines 11-15 in the kit file (papers[0].sections[5].topics[10:15]), list 4-5 exam facts per line from NCERT/SCERT Classes 6-8 science. One row per fact: n | line | fact | source (write UNVERIFIED unless you are sure of the exact class and chapter title) | confidence. No invented URLs or chapter names; re-check every number.",
+  "reviewed": "2026-12-12T10:40:34Z",
+  "review_note": "Used as cross-check for Part VI lines 11-15 (speed, newton, friction, second, poles); all consistent"
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "done",
+  "created": "2026-12-12T14:30:00Z",
+  "updated": "2026-12-12T08:48:14Z",
+  "tries": 0,
+  "min_items": 5,
+  "id": "K394",
+  "owner": "Echo",
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sgt.json"
+  ],
+  "output": "00-hq/knowledge/K394.md",
+  "title": "A418 research: facts for TS DSC SGT Part VI 'Science (content)' lines 21-25 (redo of rejected K391)",
+  "details": "For Part VI Science lines 21-25 (papers[0].sections[5].topics[20:25]: separation of substances; living and non-living; living world and biodiversity; microbial world; cell and tissues), list 4-5 exam facts per line. One row per fact: n | line | fact | source | confidence. K391 was rejected for invented chapter names: write UNVERIFIED as the source unless you are sure of the exact chapter title. No invented URLs; re-check every number.",
+  "reviewed": "2026-12-12T14:40:21Z",
+  "review_note": "Facts correct (sources blank); used only as a cross-check for notes 21-25"
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "done",
+  "created": "2026-12-12T10:50:00Z",
+  "updated": "2026-12-12T10:41:28Z",
+  "tries": 0,
+  "min_items": 5,
+  "id": "K395",
+  "owner": "Goldfish",
+  "read": [
+   "03-kits/exam-kits/memory/ts-dsc-sgt.json#L384-L409"
+  ],
+  "output": "00-hq/knowledge/K395.md",
+  "title": "A418 goldfish review: TS DSC SGT Part VI Science memory notes 11-15 (a science teacher's read)",
+  "details": "The excerpt holds 5 notes (motion and speed; force and pressure; friction; time and pendulum; magnetism), each with 'en' and 'te'. Read as a school science teacher (NCERT/SCERT Classes 6-8). One row per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | Telugu says the same as English? Only flag real science or fact errors, not style. Re-check every number (72 km/h = 20 m/s; 120 km in 3 h = 40 km/h; 100 N on 2 m2 = 50 Pa; 40 s / 20 = 2 s). No invented sources.",
+  "reviewed": "2026-12-12T12:40:27Z",
+  "review_note": "Checked: all 5 notes ok, numbers match the notes in memory/ts-dsc-sgt.json lines 11-15"
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "rejected",
+  "created": "2026-12-12T10:50:00Z",
+  "updated": "2026-12-12T10:50:30Z",
+  "tries": 3,
+  "min_items": 5,
+  "id": "K396",
+  "owner": "Echo",
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sgt.json"
+  ],
+  "output": "00-hq/knowledge/K396.md",
+  "title": "A418 research: facts for TS DSC SGT Part VI 'Science (content)' lines 16-20",
+  "details": "For Part VI Science lines 16-20 (papers[0].sections[5].topics[15:20]: electricity; states of matter; acids, bases and salts; fibres and plastics; metals and non-metals), list 4-5 exam facts per line, NCERT/SCERT Classes 6-8 level. One row per fact: n | line | fact | source | confidence. Use the exact line topics from the file, never invent chapter names. Write UNVERIFIED for any source you cannot name exactly.",
+  "vigil_notes": "FIX:\n- Complete or remove row 20 since the text is cut off and unfinished.\n- Ensure all generated science facts outside the repo text remain correctly marked as UNVERIFIED."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "done",
+  "created": "2026-12-12T10:50:00Z",
+  "updated": "2026-12-12T10:51:50Z",
+  "tries": 1,
+  "min_items": 5,
+  "id": "K397",
+  "owner": "Echo",
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sgt.json"
+  ],
+  "output": "00-hq/knowledge/K397.md",
+  "title": "A418 research: facts for TS DSC SGT Part VI 'Science (content)' lines 26-30",
+  "details": "For Part VI Science lines 26-30 (papers[0].sections[5].topics[25:30]: plant world; animal world; our environment water/ecosystems; bio-geochemical cycles and pollution; applied biology), list 4-5 exam facts per line, NCERT/SCERT Classes 6-8 level. One row per fact: n | line | fact | source | confidence. Use the exact line topics from the file, never invent chapter names. Write UNVERIFIED for any source you cannot name exactly.",
+  "reviewed": "2026-12-12T18:41:14Z",
+  "review_note": "used as cross-check for Part VI 26-30; generic, sources UNVERIFIED, no fact copied unchecked"
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "done",
+  "created": "2026-12-12T12:45:00Z",
+  "updated": "2026-12-12T12:42:56Z",
+  "tries": 1,
+  "min_items": 5,
+  "id": "K398",
+  "owner": "Goldfish",
+  "read": [
+   "03-kits/exam-kits/memory/ts-dsc-sgt.json#L409-L434"
+  ],
+  "output": "00-hq/knowledge/K398.md",
+  "title": "A418 goldfish review: TS DSC SGT Part VI Science memory notes 16-20 (a science teacher's read)",
+  "details": "The excerpt holds 5 notes (electricity; states of matter; acids, bases and salts; fibres and plastics; metals and non-metals), each with 'en' and 'te'. Read as a school science teacher (NCERT/SCERT Classes 6-8). One row per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | Telugu says the same as English? Only flag real science or fact errors, not style. Re-check: dry cell 1.5 V, zinc case negative; China rose: acid dark pink, base green; nylon 1931; resin code 1 = PET; iron in copper sulphate turns blue to green. No invented sources.",
+  "reviewed": "2026-12-12T14:40:21Z",
+  "review_note": "All 5 verdicts ok; matches notes 16-20 and Telugu agrees"
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "done",
+  "created": "2026-12-12T12:45:00Z",
+  "updated": "2026-12-12T12:54:52Z",
+  "tries": 2,
+  "min_items": 5,
+  "id": "K399",
+  "owner": "Echo",
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sgt.json"
+  ],
+  "output": "00-hq/knowledge/K399.md",
+  "title": "A418 research: facts for TS DSC SGT Part VII 'Social Studies (content)' lines 1-5",
+  "details": "For Part VII Social Studies lines 1-5 (papers[0].sections[6].topics[0:5]: maps and globe; solar system and the Earth; major landforms; weather and climate; natural realms), list 4-5 exam facts per line at NCERT/SCERT Telangana Classes 6-8 level. One row per fact: n | line | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources; keep every row complete.",
+  "reviewed": "2026-12-12T20:40:18Z",
+  "review_note": "used as cross-check for Part VII 1-5 notes; facts generic and correct, sources UNVERIFIED so not cited"
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "done",
+  "created": "2026-12-12T14:45:00Z",
+  "updated": "2026-12-12T14:41:08Z",
+  "tries": 0,
+  "min_items": 5,
+  "id": "K400",
+  "owner": "Goldfish",
+  "read": [
+   "03-kits/exam-kits/memory/ts-dsc-sgt.json#L434-L459"
+  ],
+  "output": "00-hq/knowledge/K400.md",
+  "title": "A418 goldfish review: TS DSC SGT Part VI Science memory notes 21-25 (a science teacher's read)",
+  "details": "The excerpt holds 5 notes (separation of substances; biology introduction; living world and biodiversity; microbial world; cell and tissues), each with 'en' and 'te'. Read as a school science teacher (NCERT/SCERT Classes 6-9). One row per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | Telugu says the same as English? Only flag real science or fact errors, not style. Re-check: Whittaker five kingdoms 1969; Hooke cork cells 1665; mitosis 2 cells, meiosis 4; malaria spread by female Anopheles; antibiotics do not kill viruses. No invented sources.",
+  "reviewed": "2026-12-12T18:41:14Z",
+  "review_note": "goldfish read of 21-25: all 5 ok, matches our own re-read"
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "done",
+  "created": "2026-12-12T14:45:00Z",
+  "updated": "2026-12-12T14:42:01Z",
+  "tries": 0,
+  "min_items": 5,
+  "id": "K401",
+  "owner": "Echo",
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sgt.json"
+  ],
+  "output": "00-hq/knowledge/K401.md",
+  "title": "A418 research: facts for TS DSC SGT Part VII 'Social Studies (content)' lines 6-10",
+  "details": "For Part VII Social Studies lines 6-10 (papers[0].sections[6].topics[5:10]), list 4-5 exam facts per line at NCERT/SCERT Telangana Classes 6-8 level. One row per fact: n | line | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources; keep every row complete.",
+  "reviewed": "2026-12-12T22:40:16Z",
+  "review_note": "Used as a cross-check for Part VII lines 6-10; its Telangana forest cover 'about 12%' has no official support and was not used; sources are textbook guesses."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "done",
+  "created": "2026-12-13T00:20:00Z",
+  "updated": "2026-12-12T18:56:37Z",
+  "tries": 0,
+  "min_items": 5,
+  "id": "K404",
+  "owner": "Goldfish",
+  "read": [
+   "03-kits/exam-kits/memory/ts-dsc-sgt.json#L459-L484"
+  ],
+  "title": "A418 goldfish review: TS DSC SGT Part VI Science memory notes 26-30 (a science teacher's read)",
+  "details": "The excerpt holds 5 notes (plant world; animal world and deficiency diseases; ecosystems and conservation; bio-geochemical cycles and pollution; applied biology), each with 'en' and 'te'. Read as a school science teacher (NCERT/SCERT Classes 6-10). One row per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | Telugu says the same as English? Only flag real science or fact errors, not style. Re-check: cactus spines are leaves; vitamin B1 beriberi; Jim Corbett 1936 first national park; Montreal Protocol 1987; Catla surface, Rohu middle, Mrigal bottom; Ranikhet viral.",
+  "kind": "long",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 3,
+   "complete": 3,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/K404.md",
+  "reviewed": "2026-12-12T20:40:18Z",
+  "review_note": "goldfish read of Part VI 26-30: all 5 ok, matches the notes"
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "rejected",
+  "created": "2026-12-13T00:20:00Z",
+  "updated": "2026-12-12T20:41:17Z",
+  "tries": 3,
+  "min_items": 5,
+  "id": "K403",
+  "owner": "Echo",
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sgt.json"
+  ],
+  "title": "A418 research: facts for TS DSC SGT Part VII 'Social Studies (content)' lines 11-15",
+  "details": "For Part VII Social Studies lines 11-15 (papers[0].sections[6].topics[10:15]), list 4-5 exam facts per line at NCERT/SCERT Telangana Classes 6-8 level. One row per fact: n | line | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources; keep every row complete.",
+  "kind": "long",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "runner",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 3,
+   "complete": 2,
+   "rules": 5
+  },
+  "vigil_notes": "FIX: incomplete, 4 of 5 required items. Write all 5, numbered 1 to 5."
+ },
+ {
+  "id": "R-b3-tip-20261213",
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "title": "Daily study tip post for exam-kit students (English + Telugu)",
+  "details": "One short, friendly 'how to remember' tip (spaced recall, active recall, chunking etc.) for an AP/TS state, bank or central govt exam, in English and Telugu script. Do NOT name Japanese/Chinese methods or use their words. No syllabus facts unless they are in the repo files.",
+  "read": [
+   "03-kits/README.md",
+   "03-kits/PLAN.md"
+  ],
+  "status": "done",
+  "created": "2026-12-13T00:00:00Z",
+  "recurring": "tip",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-12T18:55:21Z",
+  "kind": "indic",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b3-tip-20261213.md",
+  "reviewed": "2026-12-12T20:40:18Z",
+  "review_note": "5-minute recall tip; retrieval practice is sound, EN and TE match"
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "done",
+  "created": "2026-12-13T02:15:00Z",
+  "tries": 1,
+  "min_items": 5,
+  "kind": "long",
+  "id": "K405",
+  "owner": "Goldfish",
+  "read": [
+   "03-kits/exam-kits/memory/ts-dsc-sgt.json#L484-L509"
+  ],
+  "title": "A418 goldfish review: TS DSC SGT Part VII Social memory notes 1-5 (a geography teacher's read)",
+  "details": "The excerpt holds 5 notes (maps and globe; solar system, Earth, longitude and time; landforms and geomorphic processes; climatology; the four realms), each with 'en' and 'te'. Read as a school geography teacher (NCERT/SCERT Classes 6-10). One row per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | Telugu says the same as English? Only flag real fact errors, not style. Re-check: IST 82.5 E near Mirzapur, +5:30; 1 degree longitude = 4 minutes; Survey of India 1767; lapse rate 6.5 C per 1000 m; subtropical highs near 30 degrees, subpolar lows near 60; oceans about 71% of surface, about 97% of water salty; Vosges and Black Forest as block mountains.",
+  "updated": "2026-12-12T22:41:07Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/K405.md",
+  "reviewed": "2026-12-13T00:40:32Z",
+  "review_note": "all 5 notes ok; matches the kit"
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "done",
+  "created": "2026-12-13T02:15:00Z",
+  "tries": 1,
+  "min_items": 5,
+  "kind": "long",
+  "id": "K406",
+  "owner": "Echo",
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sgt.json"
+  ],
+  "title": "A418 research: facts for TS DSC SGT Part VII 'Social Studies (content)' lines 16-20",
+  "details": "For Part VII Social Studies lines 16-20 (papers[0].sections[6].topics[15:20]), list 4-5 exam facts per line at NCERT/SCERT Telangana Classes 6-10 level. One row per fact: n | line | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources; keep every row complete.",
+  "updated": "2026-12-12T22:50:12Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/K406.md",
+  "reviewed": "2026-12-13T00:40:32Z",
+  "review_note": "only restates the syllabus lines; kept as a line list for lines 16-20, no facts copied"
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "done",
+  "created": "2026-12-13T04:30:00Z",
+  "tries": 0,
+  "min_items": 5,
+  "kind": "long",
+  "id": "K407",
+  "owner": "Goldfish",
+  "read": [
+   "03-kits/exam-kits/memory/ts-dsc-sgt.json#L509-L534"
+  ],
+  "title": "A418 goldfish review: TS DSC SGT Part VII Social memory notes 6-10 (a geography teacher's read)",
+  "details": "The excerpt holds 5 notes (natural hazards; ground water and Telangana tanks; forests; major natural regions of the world; continents), each with 'en' and 'te'. Read as a school geography teacher (NCERT/SCERT Classes 6-10). One row per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu does not match the English. Do not invent errors; write ok when it is right.",
+  "updated": "2026-12-12T22:50:59Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/K407.md",
+  "reviewed": "2026-12-13T00:40:32Z",
+  "review_note": "all 5 notes ok, Telugu matches"
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "done",
+  "created": "2026-12-13T04:30:00Z",
+  "tries": 2,
+  "min_items": 5,
+  "kind": "long",
+  "id": "K408",
+  "owner": "Echo",
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sgt.json"
+  ],
+  "title": "A418 research: facts for TS DSC SGT Part VII 'Social Studies (content)' lines 11-15",
+  "details": "For Part VII Social Studies lines 11-15 (papers[0].sections[6].topics[10:15]), list 4-5 exam facts per line at NCERT/SCERT Telangana Classes 6-10 level. One row per fact: n | line | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources or percentages; keep every row complete.",
+  "updated": "2026-12-13T03:21:17Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/K408.md",
+  "reviewed": "2026-12-13T04:40:32Z",
+  "review_note": "arrived after notes 11-15 were written; generic and UNVERIFIED, nothing copied; consistent with the notes"
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "done",
+  "created": "2026-12-13T04:30:00Z",
+  "tries": 1,
+  "min_items": 5,
+  "kind": "long",
+  "id": "K409",
+  "owner": "Echo",
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sgt.json"
+  ],
+  "title": "A418 research: facts for TS DSC SGT Part VII 'Social Studies (content)' lines 21-25",
+  "details": "For Part VII Social Studies lines 21-25 (papers[0].sections[6].topics[20:25]), list 4-5 exam facts per line at NCERT/SCERT Telangana Classes 6-10 level. One row per fact: n | line | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources or percentages; keep every row complete.",
+  "updated": "2026-12-13T02:41:55Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/K409.md",
+  "reviewed": "2026-12-13T04:40:32Z",
+  "review_note": "one generic line per topic, all UNVERIFIED; used as a line list only for notes 21-25"
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "rejected",
+  "created": "2026-12-13T06:30:00Z",
+  "tries": 3,
+  "min_items": 5,
+  "kind": "long",
+  "id": "K410",
+  "owner": "Goldfish",
+  "read": [
+   "03-kits/exam-kits/memory/ts-dsc-sgt.json#L534-L560"
+  ],
+  "title": "A418 goldfish review: TS DSC SGT Part VII Social memory notes 11-15 (a social studies teacher's read)",
+  "details": "The excerpt holds 5 notes (geography of India and Telangana; Bronze Age, Indus and Vedic; Jainism and Buddhism; India 200 BC-300 AD; Guptas and Harsha), each with 'en' and 'te'. Read as a school social studies teacher (SCERT Telangana Classes 6-10). One row per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu does not match the English. Do not invent errors; write ok when it is right.",
+  "updated": "2026-12-13T08:39:27Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "vigil_notes": "FIX:\n- Remove the “UNVERIFIED” label from facts that are directly taken from the repo (they are VERIFIED).  \n- Extend the review to cover the content of notes 11‑15 as the task specifies, not just topics 1‑5.  \n- Correct the source line references to match the actual line numbers in `ts-dsc-sgt.json` (e.g., L534‑L560).  \n- Ensure any evaluative statements (e.g., overall rating) are either supported by the repo or clearly marked UNVERIFIED.  \n- Add a brief concluding paragraph summarizing the suitability of notes 11‑15 for teachers and students.",
+  "scores": {
+   "accuracy": 3,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 5
+  }
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "rejected",
+  "created": "2026-12-13T06:30:00Z",
+  "tries": 0,
+  "min_items": 5,
+  "kind": "long",
+  "id": "K411",
+  "owner": "Echo",
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sgt.json"
+  ],
+  "title": "A418 research: facts for TS DSC SGT Part VII 'Social Studies (content)' lines 26-30",
+  "details": "For Part VII Social Studies lines 26-30 (papers[0].sections[6].topics[25:30]), list 4-5 exam facts per line at NCERT/SCERT Telangana Classes 6-10 level. One row per fact: n | line | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources or percentages; keep every date and number exactly as the source gives it.",
+  "updated": "2026-12-13T08:42:04Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/K411.md",
+  "reviewed": "2026-12-13T10:38:18Z",
+  "review_note": "Drifted: listed syllabus lines 1-5 (regions, continents, Bronze Age, Buddhism) instead of lines 26-30; notes 26-30 were already written from checked sources"
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "done",
+  "created": "2026-12-13T08:30:00Z",
+  "tries": 1,
+  "min_items": 5,
+  "kind": "long",
+  "id": "K412",
+  "owner": "Goldfish",
+  "read": [
+   "03-kits/exam-kits/memory/ts-dsc-sgt.json#L559-L583"
+  ],
+  "title": "A418 goldfish review: TS DSC SGT Part VII Social memory notes 16-20 (a history teacher's read)",
+  "details": "The excerpt holds 5 notes (Deccan and South Indian kingdoms; Arab and Turkish invasions; Delhi Sultanate, Sufi and Bhakti; Kakatiya, Vijayanagara, Bahmani, Qutb Shahi, Asaf Jahi; Mughals, Marathas, Sikhs), each with 'en' and 'te'. Read as a school social studies teacher (SCERT Telangana Classes 6-10). One row per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu does not match the English. Do not invent errors; write ok when it is right.",
+  "updated": "2026-12-13T10:42:23Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/K412.md",
+  "reviewed": "2026-12-13T14:39:27Z",
+  "review_note": "history teacher read of notes 16-20: all 5 ok, standard SCERT dates (712, 1192, 1336, 1347, 1526, 1674, 1699, 1707) match the notes"
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "rejected",
+  "created": "2026-12-13T08:30:00Z",
+  "tries": 0,
+  "min_items": 5,
+  "kind": "long",
+  "id": "K413",
+  "owner": "Echo",
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sgt.json"
+  ],
+  "title": "A418 research: facts for TS DSC SGT Part VII 'Social Studies (content)' lines 31-35",
+  "details": "For Part VII Social Studies lines 31-35 (papers[0].sections[6].topics[30:35]), list 4-5 exam facts per line at NCERT/SCERT Telangana Classes 6-10 level. One row per fact: n | line | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources or percentages; keep every date and number exactly as the source gives it.",
+  "review_note": "Not needed: Claude wrote notes 31-35 from checked sources on 13 Dec 2026 (A418).",
+  "updated": "2026-12-13T10:45:00Z"
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "done",
+  "created": "2026-12-13T04:40:00Z",
+  "tries": 2,
+  "min_items": 5,
+  "kind": "long",
+  "id": "K414",
+  "owner": "Goldfish",
+  "read": [
+   "03-kits/exam-kits/memory/ts-dsc-sgt.json#L584-L609"
+  ],
+  "title": "A418 goldfish review: TS DSC SGT Part VII Social memory notes 21-25 (a history teacher's read)",
+  "details": "The excerpt holds 5 notes (Europeans and British rule, reformers; cultural heritage, education and Bhakti; British policies 1858-1947; economy and society under British rule; nationalism, freedom movement, Hyderabad and Goa), each with 'en' and 'te'. Read as a school social studies teacher (SCERT Telangana Classes 6-10). One row per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu does not match the English. Do not invent errors; write ok when it is right.",
+  "updated": "2026-12-13T06:41:52Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/K414.md",
+  "reviewed": "2026-12-13T10:38:18Z",
+  "review_note": "Read notes 21-25: no fact flagged; matches the kit (1498, 1858, 1853, 1885, 1948, 1961)"
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "rejected",
+  "created": "2026-12-13T04:40:00Z",
+  "tries": 1,
+  "min_items": 5,
+  "kind": "long",
+  "id": "K415",
+  "owner": "Echo",
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sgt.json"
+  ],
+  "title": "A418 research: facts for TS DSC SGT Part VII 'Social Studies (content)' lines 36-40",
+  "details": "For Part VII Social Studies lines 36-40 (papers[0].sections[6].topics[35:40]), list 4-5 exam facts per line at NCERT/SCERT Telangana Classes 6-10 level. One row per fact: n | line | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources or percentages; keep every date and number exactly as the source gives it.",
+  "updated": "2026-12-13T04:43:35Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/K415.md",
+  "reviewed": "2026-12-13T06:38:25Z",
+  "review_note": "Wrong lines: the 5 facts repeat Part VII lines 21-25 (Europeans, 1858-1947, nationalism), not lines 36-40; all UNVERIFIED"
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "done",
+  "created": "2026-12-13T06:45:00Z",
+  "tries": 0,
+  "min_items": 5,
+  "kind": "long",
+  "id": "K416",
+  "owner": "Goldfish",
+  "read": [
+   "03-kits/exam-kits/memory/ts-dsc-sgt.json#L609-L634"
+  ],
+  "title": "A418 goldfish review: TS DSC SGT Part VII Social memory notes 26-30 (a social studies teacher's read)",
+  "details": "The excerpt holds 5 notes (modern world: Renaissance, science, Reformation, nation states; the two World Wars, League of Nations, UN; civics: local government, executive, legislature, judiciary; Indian Constitution; Indian democracy, elections, RTI), each with 'en' and 'te'. Read as a school social studies teacher (SCERT Telangana Classes 6-10). Write exactly 5 numbered rows, one per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu does not match the English. Do not invent errors; write ok when it is right.",
+  "updated": "2026-12-13T08:42:50Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 3,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/K416.md",
+  "reviewed": "2026-12-13T10:38:18Z",
+  "review_note": "Read notes 26-30: no fact flagged; matches the kit"
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "done",
+  "created": "2026-12-13T06:45:00Z",
+  "tries": 0,
+  "min_items": 5,
+  "kind": "long",
+  "id": "K417",
+  "owner": "Echo",
+  "read": [],
+  "title": "A418 research: facts for TS DSC SGT Part VII 'Social Studies (content)' lines 36-40",
+  "details": "The 5 syllabus lines are quoted here, use only these: line 36: Economics – Meaning, Definition, Scope, importance – Classification of Economics (Micro & Macro) – Concepts of Economics – different types of goods, wealth, income, utility, value, price, wants and welfare. Basic elements of Economics – Types of utility, consumption, production, distribution, scarcity, Economic agents. Factors of production – Land, Labour, Capital and organization – forms of Business Organization; line 37: Economics: Theory of Demand: Meaning, determinants of demand, demand schedule – individual & market demand schedule, the law of demand, demand curve, demand function; line 38: Economics: Supply: Meaning, determinants of supply, supply schedule, Individual and market supply schedule, law of supply, supply curve; line 39: Economics: Theory of Value: Classification of markets, perfect competition features, price determination; line 40: Economics: Theory of Distribution: Distribution of income – determination of factor prices – rent, wage, interest and profit. List 4-5 exam facts per line at NCERT/SCERT Telangana Classes 9-10 economics level, each fact under its own line number. One row per fact: n | line number | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources or numbers; keep every date and number exactly as the source gives it. (Re-queue of K415, which answered with the wrong lines.)",
+  "updated": "2026-12-13T08:45:40Z",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "vmodel": "openai/gpt-oss-120b",
+  "output": "00-hq/knowledge/K417.md",
+  "reviewed": "2026-12-13T10:38:18Z",
+  "review_note": "Lines 36-40 right lines this time; standard textbook economics definitions, kept as UNVERIFIED drafts for the notes"
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "done",
+  "created": "2026-12-13T06:45:00Z",
+  "tries": 0,
+  "min_items": 5,
+  "kind": "long",
+  "id": "K418",
+  "owner": "Echo",
+  "read": [],
+  "title": "A418 research: facts for TS DSC SGT Part VII 'Social Studies (content)' lines 41-45",
+  "details": "The 5 syllabus lines are quoted here, use only these: line 41: Economics: Types of Economics – Capitalistic, Socialistic & Mixed Economy; line 42: Economics: National Income: Definition of National Income – Concepts – Gross National Product, Net National Product – National Income at factor cost – personal income – disposable income – per capita income – nominal and real G.N.P., National income and distribution – Standard of living, Human development Index – Economic inequalities and poverty line; line 43: Economics: Budget: Meaning, definition, central and state budgets, Types of budget – Surplus, balanced & deficit, Types of Revenue – Taxation – direct and indirect taxes, Classification of revenue & expenditure in budget, Types of deficits; line 44: Economics: Money: Definition – functions of money, Classification of money, supply of money; line 45: Economics: Banking: Commercial banks – Functions, Central Bank – origin and functions, Reserve Bank of India. List 4-5 exam facts per line at NCERT/SCERT Telangana Classes 9-10 economics level, each fact under its own line number. One row per fact: n | line number | fact | source (textbook chapter or official page) | confidence. Mark any fact you cannot tie to a source as UNVERIFIED. No invented sources or numbers; keep every date and number exactly as the source gives it.",
+  "updated": "2026-12-13T09:38:36Z",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/K418.md",
+  "reviewed": "2026-12-13T10:38:18Z",
+  "review_note": "Lines 41-45 right lines; standard textbook definitions (mixed economy, GNP/NNP), kept as UNVERIFIED drafts"
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "done",
+  "created": "2026-12-13T10:45:00Z",
+  "tries": 0,
+  "min_items": 5,
+  "kind": "long",
+  "id": "K421",
+  "owner": "Goldfish",
+  "read": [
+   "03-kits/exam-kits/memory/ts-dsc-sgt.json#L634-L660"
+  ],
+  "title": "A418 goldfish review: TS DSC SGT Part VII Social memory notes 31-35 (a civics teacher's read)",
+  "details": "The excerpt holds 5 notes (socialism, secularism, right to property, child rights; foreign policy, Panchsheel, NAM, Commonwealth, SAARC; UNO organs and agencies, UDHR, environment summits; road safety and the Motor Vehicles Act; Telangana handlooms, crafts, monuments, performing arts, sports), each with 'en' and 'te'. Read as a school civics teacher (SCERT Telangana Classes 6-10). Write exactly 5 numbered rows, one per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu does not match the English. Do not invent errors; write ok when it is right.",
+  "updated": "2026-12-13T10:43:41Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/K421.md",
+  "reviewed": "2026-12-13T14:39:27Z",
+  "review_note": "civics teacher read of notes 31-35: all 5 ok, matches the facts checked 13 Dec (Ramappa 2021, SAARC 1985, MV Act s185, Padma 2021/2022)"
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "context_chars": 30000,
+  "status": "done",
+  "created": "2026-12-13T10:45:00Z",
+  "tries": 1,
+  "min_items": 16,
+  "kind": "long",
+  "id": "K422",
+  "owner": "Echo",
+  "read": [],
+  "title": "A418 research: facts for TS DSC SGT Part VII 'Social Studies (content)' lines 46-49",
+  "details": "The 4 syllabus lines are quoted here, use only these: line 46: Economics: Economic Growth and Development: Economic Growth, Economic development – concept, Indicators, Factors influencing Economic Development, Economic Development in India; line 47: Economics: Indian Economy: Characteristic of Indian Economy before Independence: Indian Economy since independence – organized and unorganized Sectors. Population in India – birth and death rate – occupational distribution of population in India and Telangana; line 48: Economics: Human Resource Development: Meaning of Human Resource Development – Role of Education and Health in Economic development – Human Development Index. Agriculture Sector in India: Importance – Characteristics of Indian agriculture, causes for low productivity, measures to increase agriculture productivity in India, Land reforms in India – Green Revolution; line 49: Economics: Industrial Sector: Role of Industrial Sector in Indian Economy – Classification of Industries. Tertiary Sector: Role and importance of Service Sector in Indian Economy. Problems of Indian Economy: Poverty, unemployment and regional disparities. Planning: Meaning and definition – Five Year Plans in India. Disaster management and types of disaster and natural disasters. Give 5 exam facts per line (n | line | fact | source | confidence); mark UNVERIFIED unless the source is in the repo. Do not repeat earlier lines.",
+  "updated": "2026-12-13T14:53:51Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/K422.md",
+  "reviewed": "2026-12-17T10:40:25Z",
+  "review_note": "Lines 46-49 right lines; generic textbook facts, all UNVERIFIED, kept as a line list only"
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "status": "rejected",
+  "created": "2026-12-13T14:55:00Z",
+  "tries": 3,
+  "kind": "long",
+  "id": "K423",
+  "owner": "Goldfish",
+  "context_chars": 30000,
+  "min_items": 5,
+  "read": [
+   "03-kits/exam-kits/memory/ts-dsc-sgt.json#L659-L685"
+  ],
+  "title": "A418 goldfish review: TS DSC SGT Part VII Social memory notes 36-40 (an economics teacher's read)",
+  "details": "The excerpt holds 5 notes (economics definitions, goods, utility, factors, business forms; demand; supply; market forms and perfect competition; distribution, rent, wage, interest, profit), each with 'en' and 'te'. Read as a school economics teacher (SCERT Telangana Classes 9-10 and Intermediate). Write exactly 5 numbered rows, one per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu does not match the English or uses odd economics terms. Do not invent errors; write ok when it is right.",
+  "updated": "2026-12-13T15:01:07Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 2
+  },
+  "vigil_notes": "FIX:\n- Replace “UNVERIFIED” with “VERIFIED” for all entries that are directly supported by the repo JSON (e.g., definitions by Adam Smith, Marshall, Robbins, Samuelson; demand, supply, value, distribution details).\n- Add a citation note indicating the source lines (e.g., “source: ts‑dsc‑sgt.json L659‑L685”) for each verified fact in the table.\n- Ensure no other facts are presented without a proper verification label; if any new claim is added, mark it UNVERIFIED.\n- Keep the review free of any price or purchase language (already satisfied)."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "status": "rejected",
+  "created": "2026-12-13T14:55:00Z",
+  "tries": 0,
+  "kind": "long",
+  "id": "K424",
+  "owner": "Echo",
+  "context_chars": 20000,
+  "min_items": 16,
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sgt.json"
+  ],
+  "title": "A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' lines 1-5",
+  "details": "Read the first 5 topic lines of 'Part VIII: Teaching Methodology (Strategy Papers)'. Write at least 16 numbered rows: n | line number | fact | source | confidence. Facts a D.El.Ed methodology lecturer would put in a one-paragraph memory note (named thinkers, years, models, NCF 2005 / NCF-SE 2023 points). Source = a named official or textbook source (SCERT Telangana D.El.Ed, NCERT, NCF); mark UNVERIFIED when you are not sure. No invented page numbers.",
+  "updated": "2026-12-13T15:01:57Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/K424.md",
+  "reviewed": "2026-12-17T10:40:25Z",
+  "review_note": "Wrong lines: Part VIII lines 1-5 are Telugu methodology (language, mother tongue objectives, skills, curriculum, TLM), not general teaching methodology"
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-17T10:50:00Z",
+  "tries": 1,
+  "kind": "long",
+  "context_chars": 30000,
+  "id": "K425",
+  "owner": "Goldfish",
+  "min_items": 5,
+  "read": [
+   "03-kits/exam-kits/memory/ts-dsc-sgt.json#L684-L710"
+  ],
+  "title": "A418 goldfish review: TS DSC SGT Part VII Social memory notes 41-45 (an economics teacher's read)",
+  "details": "The excerpt holds 5 notes (types of economies; national income and HDI; budget, taxes and deficits; money and money supply; banking and RBI), each with 'en' and 'te'. Read as a school economics teacher (SCERT Telangana Classes 9-10 and Intermediate). Write exactly 5 numbered rows, one per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu does not match the English or uses odd economics terms. Do not invent errors; write ok when it is right.",
+  "updated": "2026-12-17T13:13:26Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 3,
+   "complete": 2,
+   "rules": 4
+  },
+  "vigil_notes": "FIX:\n- Change \"pages 36–40\" to \"notes 41-45\" to match the task.\n- Remove \"faithful to SCERT Telangana and Intermediate syllabi\" as it is not in the repo files (UNVERIFIED).\n- Remove \"★★★★☆\" rating as it is an invented result not in the repo files.\n- Remove \"A418 goldfish review\" reference if present in final output (not in draft, but ensure no external context leaks).\n- Ensure no personal data or invented customer results are implied by the \"teacher's read\" persona if it implies a real person's opinion not in repo."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-17T10:50:00Z",
+  "tries": 0,
+  "kind": "long",
+  "context_chars": 30000,
+  "id": "K426",
+  "owner": "Echo",
+  "min_items": 16,
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sgt.json"
+  ],
+  "title": "A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' Telugu lines 1-5",
+  "details": "Part VIII lines 1-5 are TELUGU language methodology, exactly these: 1. Telugu: language - definitions, theories of its origin, language families; 2. Telugu: mother tongue - teaching objectives and specifications, Minimum Levels of Learning (M.L.Ls), Academic Standards, Telugu as a second language, the three-language formula; 3. Telugu: Language skills - barriers in acquiring them, steps to develop them, how the skills relate to each other; language development of children with special needs; 4. Telugu: mother tongue - curriculum, syllabus, making of textbooks, annual plan, unit plan, period plan; 5. Telugu: teaching-learning material, language laboratory, libraries, reading rooms, reference books. Write at least 16 numbered rows: n | line | fact | source | confidence. Facts a D.El.Ed/B.Ed Telugu methodology teacher would test (definitions of language, theories of origin, Dravidian family, LSRW skills, MLLs, academic standards, plan types, TLM). Mark UNVERIFIED unless you quote a named SCERT Telangana or NCERT document. Do not write facts for any other line."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-17T10:50:00Z",
+  "tries": 0,
+  "kind": "long",
+  "context_chars": 30000,
+  "id": "K427",
+  "owner": "Echo",
+  "min_items": 16,
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sgt.json"
+  ],
+  "title": "A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' lines 6-10",
+  "details": "Write facts only for Part VIII lines 6-10, exactly these: 6. Telugu: evaluation - Continuous Comprehensive Evaluation, tests, assessment; 7. English: Aspects of English: (a) English language – History, Nature, Importance, Principles of English as Second Language (b) Problems of Teaching / Learning English; 8. English: Objectives of Teaching English; 9. English: Multilingualism; 10. English: Phonetics. At least 16 numbered rows: n | line | fact | source | confidence. Mark UNVERIFIED unless you quote a named SCERT Telangana or NCERT document. Do not write facts for any other line."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-17T13:00:00Z",
+  "tries": 0,
+  "kind": "long",
+  "context_chars": 30000,
+  "id": "K428",
+  "owner": "Goldfish",
+  "min_items": 4,
+  "read": [
+   "03-kits/exam-kits/memory/ts-dsc-sgt.json#L709-L731"
+  ],
+  "title": "A418 goldfish review: TS DSC SGT Part VII Social memory notes 46-49 (an economics teacher's read)",
+  "details": "The excerpt holds 4 notes (growth and development; Indian economy before/after independence, sectors, population; HRD, agriculture, land reforms, Green Revolution; industry, services, poverty/unemployment, planning, disasters), each with 'en' and 'te'. Read as a school economics teacher (SCERT Telangana Classes 9-10). Write exactly 4 numbered rows, one per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu does not match the English. Do not invent errors; write ok when it is right."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-17T13:00:00Z",
+  "tries": 0,
+  "kind": "long",
+  "context_chars": 30000,
+  "id": "K429",
+  "owner": "Echo",
+  "min_items": 5,
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sgt.json"
+  ],
+  "title": "A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' English lines 11-15",
+  "details": "Exact lines: 11 'English: Development of Language skills: (a) Listening, Speaking, Reading & Writing (LSRW) (b) Communicative skills'; 12 'English: Approaches, Methods and Techniques of Teaching English, Remedial Teaching'; 13 'English: Teaching of Structures and Vocabulary items'; 14 'English: Teaching Learning Materials in English'; 15 'English: Curriculum & Textbooks'. Write 5 rows per line (25 rows): n | line | fact (D.El.Ed English methodology: e.g. Direct Method, Structural Approach, CLT, names and years only if sure) | source or UNVERIFIED | confidence. Only these 5 lines; nothing on general pedagogy."
+ },
+ {
+  "id": "R-b3-tip-20261217",
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "title": "Daily study tip post for exam-kit students (English + Telugu)",
+  "details": "One short, friendly 'how to remember' tip (spaced recall, active recall, chunking etc.) for an AP/TS state, bank or central govt exam, in English and Telugu script. Do NOT name Japanese/Chinese methods or use their words. No syllabus facts unless they are in the repo files.",
+  "status": "review",
+  "read": [
+   "03-kits/README.md",
+   "03-kits/PLAN.md"
+  ],
+  "created": "2026-12-17T00:00:00Z",
+  "recurring": "tip",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-17T13:11:32Z",
+  "kind": "indic",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b3-tip-20261217.md"
  }
 ]

@@ -63,6 +63,13 @@ const last = () => toCustomer().slice(-1)[0].body;
   assert.ok(!store.clients[0].config.owner_telegram_chat_id, "wrong code ignored");
   await say("/owner abcdefgh", owner);
   assert.strictEqual(store.clients[0].config.owner_telegram_chat_id, 555);
+  { // hacker checklist 12 Dec 2026: guessing the 8-character code is capped at 5 tries an hour per chat
+    const guesser = { id: 777, type: "private", first_name: "Guess" };
+    for (let i = 0; i < 5; i++) await say("/owner 0000000" + i, guesser);
+    await say("/owner abcdefgh", guesser); // the right code, but over the limit
+    assert.strictEqual(store.clients[0].config.owner_telegram_chat_id, 555, "6th try refused even with the right code");
+    console.log("  ✓ /owner code guesses capped");
+  }
   console.log("  ✓ /owner <code> links the owner's chat; wrong code does nothing");
 
   // groups are ignored

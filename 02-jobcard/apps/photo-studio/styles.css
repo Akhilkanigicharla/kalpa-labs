@@ -69,6 +69,7 @@ select:focus-visible,input:focus-visible,.btn:focus-visible{outline:3px solid va
 .checks .pass .ic{color:var(--ok)}.checks .warn .ic{color:var(--warn)}.checks .fail .ic{color:var(--bad)}
 
 .foot{max-width:560px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:14px}
+.foot .mail{display:inline-flex;align-items:center;min-height:44px}
 
 @media (prefers-reduced-motion:no-preference){.card:not([hidden]){animation:rise .24s ease-out}}
 @keyframes rise{from{transform:translateY(8px)}to{transform:none}}
@@ -76,3 +77,6 @@ select:focus-visible,input:focus-visible,.btn:focus-visible{outline:3px solid va
 /* 404 page (A328) */
 .nf{max-width:32rem;margin:0 auto;padding:max(48px,env(safe-area-inset-top)) 16px 48px}
 .nf .btn{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.paybox{border:1px solid var(--rule);border-radius:var(--r-m);padding:12px 14px;margin:12px 0;background:var(--soft)}
+.paybox.paid{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--panel))}
+.paybox a.btn{text-decoration:none}

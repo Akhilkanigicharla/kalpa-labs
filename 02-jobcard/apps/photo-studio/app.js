@@ -1,5 +1,6 @@
 // Kalpa Photo Studio UI. Everything runs on the device: no uploads, no outside requests (see the CSP in index.html).
 import { computeCrop, outputSize, sheetLayout, validate, replaceBackground, faceToHead, mmToPx, SHEETS } from './core.mjs';
+import { readUnlock, markLayout } from './unlock.mjs';
 
 const $ = id => document.getElementById(id);
 const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -42,13 +43,18 @@ function pickSpec(id) {
 // ---------- choosing a photo ----------
 async function loadFile(file) {
   $('fileErr').hidden = true;
-  if (!file || !file.type.startsWith('image/')) return showErr('Please choose a photo file.');
+  // iPhone photos are HEIC. iPhones hand us a JPG copy, but a HEIC sent to an Android phone or a computer may arrive
+  // with no type at all, and most browsers there cannot open it (17 Dec 2026 standard, row 116).
+  const heic = file && (/\.(heic|heif)$/i.test(file.name || '') || /image\/hei[cf]/i.test(file.type));
+  if (!file || !(file.type.startsWith('image/') || heic)) return showErr('Please choose a photo file.');
+  if (file.size > 40 * 1024 * 1024) return showErr('This photo is very large (over 40 MB). Please choose a smaller copy.');
   try {
     const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
     state.src = bmp;
     state.img = { w: bmp.width, h: bmp.height };
   } catch {
-    return showErr('This photo could not be opened. Try a JPG or PNG.');
+    return showErr(heic ? 'This is an iPhone (HEIC) photo, which this browser cannot open. Pick it again on the iPhone, or save it as JPG first (Google Photos: Share, then Save as JPG).'
+      : 'This photo could not be opened. Try a JPG or PNG.');
   }
   const w = state.img.w * 0.35;
   state.box = { x: (state.img.w - w) / 2, y: state.img.h * 0.18, w, h: w * 1.3 };
@@ -199,6 +205,34 @@ function refresh() {
 let raf = 0;
 function scheduleRefresh() { if (!raf) raf = requestAnimationFrame(() => { raf = 0; refresh(); }); }
 
+// ---------- paid unlock (Kalpa site checkout saves it in this browser) ----------
+let store = null;
+try { store = window.localStorage; } catch { store = null; }
+function unlock() { return readUnlock(store); }
+function showPay() {
+  const u = unlock();
+  const fmt = ms => new Date(ms).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+  $('payIn').hidden = u.paid;
+  $('payState').textContent = u.paid ? `Clean photos unlocked on this phone until ${fmt(u.until)}.`
+    : u.expired ? `Your 30 days ended on ${fmt(u.until)}. Saved photos carry the preview mark again.`
+    : 'Free preview: saved photos carry a light "Kalpa preview" mark so you can check the crop first.';
+  $('payBox').classList.toggle('paid', u.paid);
+}
+// Draw the preview mark over a finished canvas unless this phone has a paid unlock.
+function mark(c) {
+  if (unlock().paid) return c;
+  const ctx = c.getContext('2d'), m = markLayout(c.width, c.height);
+  ctx.save();
+  ctx.translate(c.width / 2, c.height / 2); ctx.rotate(m.angle); ctx.translate(-c.width / 2, -c.height / 2);
+  ctx.font = `700 ${m.size}px sans-serif`; ctx.textAlign = 'center';
+  ctx.fillStyle = 'rgba(120,120,120,0.35)';
+  for (const y of m.rows) for (let x = -c.width; x < c.width * 2; x += m.size * 9) ctx.fillText(m.text, x, y);
+  ctx.restore();
+  return c;
+}
+window.addEventListener('pageshow', showPay);
+window.addEventListener('storage', e => { if (e.key === 'kalpa-unlock:photo') showPay(); });
+
 // ---------- saving ----------
 const toBlob = (c, q) => new Promise(r => c.toBlob(r, 'image/jpeg', q));
 function download(blob, name) {
@@ -211,7 +245,7 @@ function download(blob, name) {
 async function savePhoto() {
   const cr = crop(), mode = outMode();
   const out = outputSize(state.spec, mode);
-  const c = renderPhoto(cr, out.w, out.h, $('bgOn').checked);
+  const c = mark(renderPhoto(cr, out.w, out.h, $('bgOn').checked));
   const kb = mode === 'digital' ? state.spec.digital?.file_kb : null;
   let q = 0.92, blob = await toBlob(c, q);
   // Fit the upload file-size rule: lower quality if too big, raise it if too small.
@@ -237,7 +271,7 @@ async function saveSheet() {
     ctx.drawImage(photo, px(p.x), px(p.y), pw, ph);
     ctx.strokeRect(px(p.x) - 0.5, px(p.y) - 0.5, pw + 1, ph + 1);
   }
-  download(await toBlob(c, 0.95), `kalpa-${state.spec.id}-sheet-${$('sheet').value}.jpg`);
+  download(await toBlob(mark(c), 0.95), `kalpa-${state.spec.id}-sheet-${$('sheet').value}.jpg`);
 }
 
 // ---------- wire up ----------
@@ -260,6 +294,7 @@ $('saveSheet').addEventListener('click', saveSheet);
 window.addEventListener('resize', () => { if (state.src) { sizeEditor(); refresh(); } });
 
 loadSpecs();
+showPay();
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   navigator.serviceWorker.register('sw.js');
 }

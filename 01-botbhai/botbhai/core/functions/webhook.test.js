@@ -15,7 +15,19 @@ const inbound = (msg, from = "919812345678") => {
 
 (async () => {
   const v = await handler({ httpMethod: "GET", queryStringParameters: { "hub.mode": "subscribe", "hub.verify_token": "verify", "hub.challenge": "42" } });
-  assert.strictEqual(v.body, "42"); console.log("  ✓ webhook verification");
+  assert.strictEqual(v.body, "42"); assert.match(v.headers["Content-Type"], /^text\/plain/); console.log("  ✓ webhook verification");
+  { // hacker checklist 12 Dec 2026: no token set, missing token, or a script as the challenge → 403, nothing echoed
+    const { metaHandshake } = require("./_lib.js"); const evil = "<script>alert(1)</script>";
+    assert.strictEqual(metaHandshake({ "hub.mode": "subscribe", "hub.challenge": "42" }, undefined).statusCode, 403);
+    assert.strictEqual(metaHandshake({ "hub.mode": "subscribe", "hub.challenge": "42" }, "").statusCode, 403);
+    assert.strictEqual((await handler({ httpMethod: "GET", queryStringParameters: { "hub.mode": "subscribe", "hub.challenge": "42" } })).statusCode, 403);
+    const x = await handler({ httpMethod: "GET", queryStringParameters: { "hub.mode": "subscribe", "hub.verify_token": "verify", "hub.challenge": evil } });
+    assert.strictEqual(x.statusCode, 403); assert.ok(!x.body.includes("<")); console.log("  ✓ handshake refuses unset token and HTML challenge");
+    for (const f of ["./comments.js", "./metaleads.js"]) {
+      const r = await require(f).handler({ httpMethod: "GET", queryStringParameters: { "hub.mode": "subscribe", "hub.challenge": evil } });
+      assert.strictEqual(r.statusCode, 403, f);
+    }
+  }
   const bad = await handler({ httpMethod: "POST", headers: { "x-hub-signature-256": "sha256=00" }, body: "{}" });
   assert.strictEqual(bad.statusCode, 401); console.log("  ✓ rejects forged signature");
 

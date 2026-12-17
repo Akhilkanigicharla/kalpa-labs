@@ -56,3 +56,4 @@ footer a{color:var(--muted);display:inline-block;min-height:44px;line-height:44p
 #bye .btn{justify-self:start;cursor:pointer}#thanks h2{outline:none}
 #policy,[data-t="reinstall"]{display:inline-block;padding:12px 0}
 #bye[hidden]{display:none}
+code,kbd,pre,samp{font-variant-numeric:slashed-zero}

@@ -1,0 +1,26 @@
+{
+ "items": [
+  {
+   "id": "20261219-tg-study",
+   "slot": "tg-study",
+   "world": "b3",
+   "kind": "audience",
+   "product": null,
+   "gate": "Free exam study tracker: production-grade check is 'unchecked', not pass",
+   "topic": "How to revise a topic you studied a week ago in 15 minutes",
+   "channels": [
+    "telegram"
+   ],
+   "due": "2026-12-19T03:00:00+00:00",
+   "text": "Cannot generate the post because the required CTA link is missing.",
+   "image": null,
+   "problems": [],
+   "status": "waiting",
+   "tries": 1,
+   "results": {},
+   "card": 115,
+   "made_at": "2026-12-16T21:19:31.959651+00:00",
+   "asked_at": "2026-12-16T21:19:34.338470+00:00"
+  }
+ ]
+}

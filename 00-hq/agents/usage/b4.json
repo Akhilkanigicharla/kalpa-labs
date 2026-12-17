@@ -1,8 +1,11 @@
 {
  "calls": {
+  "GEMINI_API_KEY|gemini-3.8-flash": 1,
   "GROQ_API_KEY|openai/gpt-oss-120b": 2,
-  "GROQ_API_KEY|qwen/qwen3.8-27b": 2
+  "GROQ_API_KEY|qwen/qwen3.8-27b": 1,
+  "OPENROUTER_API_KEY|google/gemma-4-31b-it:free": 2,
+  "OPENROUTER_API_KEY|nvidia/nemotron-3-ultra-550b-a55b:free": 1
  },
- "date": "2026-12-11",
+ "date": "2026-12-17",
  "spent": []
 }

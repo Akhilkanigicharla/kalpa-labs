@@ -65,8 +65,9 @@ Save and restore the user's browser tabs, windows and tab groups, including auto
 - **alarms**: take an automatic snapshot every few minutes.
 - **storage**: keep settings and snapshot times.
 - **unlimitedStorage**: keep large sessions (thousands of tabs) in IndexedDB without hitting the default quota.
-- **contextMenus**: the right-click menu on the toolbar icon ("Save all tabs", "Save this window", "Save selected tabs"). It reads nothing from pages and shows no install warning.
+- **contextMenus**: the right-click menu on the toolbar icon ("Save all tabs", "Save this window", "Save selected tabs") and, on a page, "Snooze this tab" (keeps only that tab's address and title on the computer until it comes back). It reads nothing else from pages and shows no install warning.
 - **favicon**: shows the small site icon next to each saved tab, read from Chrome's own icon cache. No request goes to any website; paired with "tabs" it shows no install warning.
+- **sidePanel**: lets the person keep Tab Lifeboat open beside the page ("Keep open on the side"). Same screen as the toolbar popup; reads nothing new; no install warning.
 - **downloads** (optional, requested only when a Pro user turns on the daily backup file): save one backup file a day to Downloads/Tab Lifeboat on the user's own computer.
 - Remote code: none. All code ships in the package. (Network: only Google Drive for the optional Pro backup, and `eu.i.posthog.com` for opt-in usage counts and feedback the person sends. No scripts are loaded from the network.)
 

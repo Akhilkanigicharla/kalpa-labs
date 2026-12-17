@@ -1,6 +1,6 @@
 # Engineering checks: extension-site
 
-Standard: `00-hq/design/ENGINEERING-CHECKS.md` (113) + `UX-PATTERNS.md` (20) + `SEO-CHECKS.md` (20).
+Standard: `00-hq/design/ENGINEERING-CHECKS.md` (123) + `UX-PATTERNS.md` (20) + `SEO-CHECKS.md` (20) + `DESIGN-POLISH.md` (17).
 Machine rows come from `python3 00-hq/tools/eng_check.py extension-site --md`; the rest are filled by hand.
 
 ## Automatic checks
@@ -23,9 +23,19 @@ Machine rows come from `python3 00-hq/tools/eng_check.py extension-site --md`; t
 | Pagination + Limits (every list read has limit= or pages) | PASS | no unbounded list reads |
 | Failover (AI calls fall back to another model or a fixed reply) | PASS | no AI calls |
 | Graceful Degradation (browser fetch failures are caught) | PASS | 1 file(s) call the server, all catch errors |
-| Performance Budgets (page + JS < 250 KB) | PASS | privacy-ro.html: 32 KB |
+| Performance Budgets (page + JS < 250 KB) | PASS | privacy-ro.html: 33 KB |
+| Timeouts (every server fetch() call has signal: AbortSignal.timeout) | PASS | 0 server file(s) checked per call |
+| Email Normalisation (trim + lowercase before storing or looking up) | PASS | no hit |
+| Real Names (apostrophes, accents, Indian scripts pass) | PASS | no hit |
+| Relay and Alias Emails (Hide My Email, plus-addresses, long domains pass) | PASS | no hit |
+| CORS Lockdown (no wildcard origin on routes that read a login) | PASS | no hit |
+| Debug Mode Off in Production | PASS | no hit |
+| Phone Photo Uploads (iPhone HEIC accepted: accept="image/*" or lists heic) | PASS | no photo input that shuts out HEIC |
+| Authentication: login safety (tokens, JWT, roles, OTP, default passwords, account-exists replies) | PASS | no token in localStorage, JWTs verified, no default passwords |
+| Cookies, logs, redirects (COOKIE-FLAGS, LOG-SECRET, OPEN-REDIRECT) | PASS | no cookie missing HttpOnly/Secure/SameSite, no secret logged, no request-built redirect |
+| Injection (PATH-TRAVERSAL, TLS-OFF, SQL-STRING, CMD-INJECTION) | PASS | no request-built file path, TLS check left on, no string-built SQL or shell command |
 
-## All 113 items (fill: done / not relevant + why / missing + roadmap id)
+## All 123 items (fill: done / not relevant + why / missing + roadmap id)
 
 | # | Item | Status |
 |---|---|---|
@@ -142,3 +152,13 @@ Machine rows come from `python3 00-hq/tools/eng_check.py extension-site --md`; t
 | 111 | Pagination + Limits | done: no list reads |
 | 112 | Failover | not relevant: no AI calls |
 | 113 | Graceful Degradation | not relevant: static page, no server calls |
+| 114 | Email Normalisation | auto: PASS |
+| 115 | Real Names | auto: PASS |
+| 116 | Phone Photo Uploads | auto: PASS |
+| 117 | Payment After Lost Signal | not relevant: no payment on the site |
+| 118 | Delete Account and Data | not relevant: site keeps no data |
+| 119 | Relay and Alias Emails | auto: PASS |
+| 120 | CORS Lockdown | auto: PASS |
+| 121 | Debug Mode Off in Production | auto: PASS |
+| 122 | Bot Check on Public Forms | not relevant: uninstall note goes only to PostHog, which limits it |
+| 123 | Private Storage Buckets | not relevant: no storage |

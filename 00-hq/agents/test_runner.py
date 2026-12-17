@@ -1,6 +1,7 @@
 import io, json, os, sys, tempfile, unittest
 sys.path.insert(0, os.path.dirname(__file__))
 import runner as R
+from runner import family
 
 
 def fake_post(script):
@@ -54,16 +55,19 @@ class Runner(unittest.TestCase):
         self.assertIn("invented price", self.task["vigil_notes"])
 
     def test_model_fallback_and_no_keys(self):
+        env = dict(self.env, GEMINI_API_KEY="m")  # copy route: Gemini 3.8 Flash, OpenRouter Gemma 4 31B, Groq gpt-oss-120b, Flash-Lite
         post = fake_post([RuntimeError("429"), RuntimeError("down"), "ok draft", "PASS"])
-        res = R.work(self.task, self.env, post, self.root)
-        self.assertEqual(res["model"], "nvidia/nemotron-3.5-super-vl:free")
+        res = R.work(self.task, env, post, self.root)
+        self.assertEqual(res["model"], "openai/gpt-oss-120b")
+        self.assertEqual(res["kind"], "copy")
+        self.assertEqual(family(post.calls[3][1]["model"]) != "openai", True)  # judge from another family
         self.assertIsNone(R.work(self.task, {}, fake_post([]), self.root))
         self.assertEqual(R.apply(self.task, None, self.root), "skipped")
         self.assertEqual(self.task["status"], "todo")
 
     def test_cut_off_or_unclosed_think_tries_next_model(self):
         post = fake_post([("half a dra", "length"), "<think>still thinking", "full draft", "PASS"])
-        res = R.work(self.task, self.env, post, self.root)
+        res = R.work(self.task, dict(self.env, GEMINI_API_KEY="m"), post, self.root)
         self.assertEqual(res["draft"], "full draft")
         self.assertEqual(len(post.calls), 4)
 

@@ -1,24 +1,45 @@
 import { backupFileName, parseBackup, toBackup } from "../lib/backup";
-import { captureAll, restore } from "../lib/capture";
-import { DRIVE_SCOPE, type DriveDeps, DriveError, deviceName, download as driveDownload, driveFileName, list as driveList, remove as driveRemove, upload as driveUpload, gunzip, gzip, sha256, toPrune } from "../lib/drive";
+import { captureAll, lazyAtFor, restore } from "../lib/capture";
+import { baseline, diffTabs, SINCE, type Since } from "../lib/diff";
+import { isSpace, MAX_SPACES, openPart, planLeave, SPACE_SOURCE, spaceNameIssue } from "../lib/spaces";
+import { cleanPulled, isDeviceId, newDeviceId, syncable, toPull } from "../lib/sync";
+import { DRIVE_SCOPE, type DriveDeps, DriveError, deviceName, download as driveDownload, driveFileName, list as driveList, pack, remove as driveRemove, sha256, toPrune, unpack, upload as driveUpload, verifyBackup } from "../lib/drive";
+import { authUrl, needsWebFlow, parseRedirect, randomState, type WebToken } from "../lib/oauth";
+import { ARCHIVE_CHOICES, archiveName, type LiveTab, REST_CHOICES, toArchive, toRest } from "../lib/rest";
+import { groupBySite, groupTitle } from "../lib/sites";
+import { addSnooze, cleanSnoozed, dueNow, nextWake, notDue, SNOOZE_CHOICES, type SnoozeChoice, type Snoozed, wakeTime } from "../lib/snooze";
+import { fromStored, isLocked as isLockedBytes, keyFor, LockedError, newVault, passphraseIssue, toStored, type VaultKey } from "../lib/vault";
 import { answerRating, daysLeft, RATE_DEFAULT, type RateState, STORE_REVIEW_URL, shouldAskRating, TRIAL_DAYS, trialActive, UNINSTALL_PAGE } from "../lib/feedback";
 import { supported, translate } from "../lib/i18n";
 import { detectAndParse, newImports, sessionsOf } from "../lib/importers";
 import { changedSince, isEmpty, mergeSessions, moveTab, removeTab, tabAt, version } from "../lib/edit";
 import { exportName, toCsv, toMarkdown, toUrlList } from "../lib/export";
 import { checkMsg, errorText, fromUs, type Msg } from "../lib/messages";
+import { LICENCE_TEXT, publicJwk, verifyLicence } from "../lib/licence";
 import { backoffMs, batchBody, bucket, clean, cleanFeedback, enqueue, FLUSH_AT, POSTHOG, post, type Queued } from "../lib/telemetry";
-import { CAPS, clip, countTabs, fingerprint, iconUrls, restorable, sameKey, type Session } from "../lib/model";
+import { CAPS, clip, countTabs, fingerprint, iconUrls, newId, restorable, safeUrl, sameKey, type SavedTab, type Session } from "../lib/model";
 import { applyEdit, deleteForever, getSession, undoEdit, LIMITS, listSessions, listTrash, pruneAuto, purgeTrash, putSession, restoreAll, trashSession, undeleteSession } from "../lib/store";
 import { BANNER_DAYS, type Banner, type BannerKind, backupDue, bannerSession, clock, findDuplicates, findStale, missingTabs, type OpenTab, searchTabs, skippedPart, staleSince, tabTimeline, upgradeNudge } from "../lib/tools";
 
 export const SNAPSHOT_MINUTES = 5;
 
-/** v0.5: "pro" when a licence is stored OR the 14-day Pro trial is running. planInfo says which. */
+/** v0.5: "pro" when a licence is stored OR the 14-day Pro trial is running. planInfo says which.
+ *  v0.8 (hacker checklist, 12 Dec 2026): "pro" only for a licence key signed by Kalpa Labs (lib/licence.ts); the old
+ *  hand-settable "plan: pro" flag no longer counts. The check is cached per key for an hour (WebCrypto verify is cheap,
+ *  but planInfo runs on every message). */
+const LICENCE_PUB = publicJwk(import.meta.env.WXT_LICENCE_PUBLIC_KEY);
+let licCache: { key: string; at: number; ok: boolean } | null = null;
+async function licenceOk(key: unknown, now: number): Promise<boolean> {
+  if (typeof key !== "string" || !key) return false;
+  if (licCache && licCache.key === key && now - licCache.at < 36e5) return licCache.ok;
+  const ok = (await verifyLicence(key, LICENCE_PUB, now)).ok;
+  licCache = { key, at: now, ok };
+  return ok;
+}
 async function planInfo(now = Date.now()): Promise<{ kind: "free" | "trial" | "pro"; trialEnds: number | null }> {
-  const { plan, trialEnds } = await browser.storage.local.get(["plan", "trialEnds"]);
+  const { licence, trialEnds } = await browser.storage.local.get(["licence", "trialEnds"]);
   const ends = num(trialEnds);
-  return { kind: plan === "pro" ? "pro" : trialActive(ends, now) ? "trial" : "free", trialEnds: ends };
+  return { kind: (await licenceOk(licence, now)) ? "pro" : trialActive(ends, now) ? "trial" : "free", trialEnds: ends };
 }
 async function plan(): Promise<"free" | "pro"> { return (await planInfo()).kind === "free" ? "free" : "pro"; }
 
@@ -47,7 +68,7 @@ async function snapshot() {
 }
 
 // ---- v0.3 Group A: stale-snapshot warning, restart/update banner
-const ALARMS: Record<string, number> = { snapshot: SNAPSHOT_MINUTES, "daily-backup": 60, "drive-backup": 60 };
+const ALARMS: Record<string, number> = { snapshot: SNAPSHOT_MINUTES, "daily-backup": 60, "drive-backup": 60, "tab-rest": 5 };
 /** Recreate any alarm that went missing (the usual reason auto-save silently stops). Existing alarms keep their schedule. */
 async function ensureAlarms() {
   for (const [name, every] of Object.entries(ALARMS)) if (!(await browser.alarms.get(name))) await browser.alarms.create(name, { periodInMinutes: every });
@@ -167,6 +188,108 @@ async function quickSave(scope: Scope, windowId?: number, where: "menu" | "short
     const text = plainError(e); await browser.action.setBadgeText({ text: "!" }).catch(() => {}); await browser.action.setTitle({ title: text }).catch(() => {});
   }
 }
+// ---- v2.1: Tab rest + auto-archive (lib/rest.ts), snooze (lib/snooze.ts), group by site (lib/sites.ts)
+async function restCfg(): Promise<{ rest: number; archive: number }> {
+  const r = (await browser.storage.local.get(["restMinutes", "archiveHours"])) as { restMinutes?: unknown; archiveHours?: unknown };
+  return { rest: (REST_CHOICES as readonly unknown[]).includes(r.restMinutes) ? (r.restMinutes as number) : 0,
+    archive: (ARCHIVE_CHOICES as readonly unknown[]).includes(r.archiveHours) ? (r.archiveHours as number) : 0 };
+}
+async function liveTabs(): Promise<LiveTab[]> {
+  return (await browser.tabs.query({})).filter((t) => t.id !== undefined && t.windowId !== undefined && !!t.url).map((t) => ({
+    id: t.id as number, windowId: t.windowId as number, url: t.url as string, title: t.title ?? "", active: !!t.active, pinned: !!t.pinned,
+    audible: !!t.audible, discarded: !!t.discarded, autoDiscardable: t.autoDiscardable, lastAccessed: (t as { lastAccessed?: number }).lastAccessed,
+    groupId: t.groupId, incognito: t.incognito }));
+}
+let resting: Promise<unknown> | null = null;   // one run at a time (alarm + button)
+/** Archive (Pro, off by default) saves first, then closes; rest unloads idle tabs, never closes them.
+ *  now=true: the "Rest other tabs now" button: every tab except the one in front, pinned or playing sound. */
+async function tabRest(now = false): Promise<{ rested: number; archived: number }> {
+  const t0 = Date.now(); const cfg = await restCfg(); let tabs = await liveTabs(); let archived = 0;
+  if (!now && cfg.archive > 0 && (await plan()) === "pro") {
+    const old = toArchive(tabs, t0, cfg.archive);
+    if (old.length) {
+      const wins = new Map<number, SavedTab[]>();
+      for (const t of old) { const u = safeUrl(t.url); if (!u) continue; const w = wins.get(t.windowId) ?? []; w.push({ url: u, title: clip(t.title, CAPS.title) || u }); wins.set(t.windowId, w); }
+      const session: Session = { id: newId(), name: archiveName(t0), createdAt: t0, kind: "manual", source: "archive", windows: [...wins.values()].map((x) => ({ tabs: x, groups: [] })) };
+      await putSession(session);   // saved before anything closes: an archive can never lose a tab
+      await browser.tabs.remove(old.map((t) => t.id)).catch(() => {});
+      archived = old.length; const gone = new Set(old.map((t) => t.id)); tabs = tabs.filter((t) => !gone.has(t.id));
+    }
+  }
+  const ids = toRest(tabs, t0, now ? 1e-9 : cfg.rest); let rested = 0;
+  for (const id of ids) { try { if (await browser.tabs.discard(id)) rested++; } catch { /* closed meanwhile, or the browser refused */ } }
+  return { rested, archived };
+}
+const restOnce = (now = false) => {
+  if (!resting) resting = tabRest(now).finally(() => { resting = null; });
+  return resting as Promise<{ rested: number; archived: number }>;
+};
+
+async function snoozedList(): Promise<Snoozed[]> { return cleanSnoozed((await browser.storage.local.get("snoozed")).snoozed); }
+async function scheduleSnooze(list: Snoozed[]) {
+  const n = nextWake(list);
+  if (n === null) await browser.alarms.clear("snooze"); else await browser.alarms.create("snooze", { when: Math.max(n, Date.now() + 1000) });
+}
+let snoozeLock: Promise<unknown> = Promise.resolve();   // storage read-modify-write one at a time
+const withSnooze = <T>(f: () => Promise<T>): Promise<T> => { const r = snoozeLock.then(f, f); snoozeLock = r.catch(() => {}); return r; };
+async function snoozeTab(tabId: number, choice: SnoozeChoice): Promise<number> {
+  return withSnooze(async () => {
+    const t = await browser.tabs.get(tabId);
+    if (t.incognito) throw new Error("Private tabs can't be snoozed.");
+    const now = Date.now(); const s: Snoozed = { id: newId(), url: t.url ?? "", title: clip(t.title, CAPS.title) || (t.url ?? ""), wakeAt: wakeTime(choice, now), at: now };
+    const list = addSnooze(await snoozedList(), s);
+    await browser.storage.local.set({ snoozed: list }); await scheduleSnooze(list);   // stored before the tab closes
+    await browser.tabs.remove(tabId).catch(() => {});
+    return s.wakeAt;
+  });
+}
+async function openSnoozed(items: Snoozed[], active = false) {
+  let windowId: number | undefined; try { windowId = (await browser.windows.getLastFocused({ windowTypes: ["normal"] })).id; } catch { /* no window: the browser makes one */ }
+  for (const s of items) await browser.tabs.create({ url: s.url, active, ...(windowId !== undefined ? { windowId } : {}) }).catch(() => {});
+}
+/** Opens every tab whose time has come (also after the browser was closed at that time). */
+function wakeSnoozed(): Promise<number> {
+  return withSnooze(async () => {
+    const now = Date.now(); const list = await snoozedList(); const due = dueNow(list, now);
+    if (due.length) await openSnoozed(due);
+    const rest = notDue(list, now); await browser.storage.local.set({ snoozed: rest }); await scheduleSnooze(rest);
+    return due.length;
+  });
+}
+
+// ---- v2.2 spaces (lib/spaces.ts). The space a window is in lives in storage.session (window ids last one browser run).
+let spacing = false;
+async function spaceMove(to: { name: string } | { id: string }): Promise<Record<string, unknown>> {
+  const win = await browser.windows.getLastFocused({ windowTypes: ["normal"], populate: true });
+  if (win.id === undefined || win.incognito) return { ok: false, error: "Spaces work in normal windows only." };
+  const { spaces: act0 } = (await browser.storage.session.get("spaces").catch(() => ({}))) as { spaces?: Record<string, string> };
+  const act = { ...(act0 ?? {}) }; const key = String(win.id);
+  const all = await listSessions(); const spaces = all.filter(isSpace);
+  const tabs = (win.tabs ?? []).filter((t) => t.id !== undefined).map((t) => ({ id: t.id as number, url: t.url ?? "", title: t.title ?? "", pinned: !!t.pinned, groupId: t.groupId }));
+  const groups = browser.tabGroups ? await browser.tabGroups.query({ windowId: win.id }) : [];
+  const leave = planLeave(tabs, groups); const now = Date.now();
+  if ("name" in to) {   // "Save this window as a space": nothing closes
+    const issue = spaceNameIssue(to.name, spaces.map((s) => s.name), (await plan()) === "pro"); if (issue) return { ok: false, error: issue };
+    if (!leave.store.tabs.length) return { ok: false, error: "Open the tabs for this space first, then save it." };
+    const s: Session = { id: newId(), name: clip(to.name, CAPS.name), createdAt: now, kind: "manual", source: SPACE_SOURCE, windows: [leave.store] };
+    await putSession(s); act[key] = s.id; await browser.storage.session.set({ spaces: act });
+    return { ok: true, id: s.id, name: s.name, tabs: leave.store.tabs.length };
+  }
+  const target = spaces.find((s) => s.id === to.id); if (!target) return { ok: false, error: "That space is gone." };
+  if (act[key] === target.id) return { ok: true, same: true, name: target.name };
+  // 1. keep what this window holds: in the space it was in, or in a new saved session
+  const from = spaces.find((s) => s.id === act[key]);
+  if (from) await putSession({ ...from, windows: [leave.store], updatedAt: now });
+  else if (leave.store.tabs.length) await putSession({ id: newId(), name: `Before switching to ${target.name}`.slice(0, CAPS.name), createdAt: now, kind: "manual", windows: [leave.store] });
+  // 2. open the target space here, 3. only then close the old tabs
+  const part = openPart(target);
+  if (part.windows.length) await restore(browser, part, undefined, undefined, [], false, win.id, lazyAtFor((await browser.storage.local.get("restoreMode")).restoreMode));
+  else await browser.tabs.create({ windowId: win.id, active: true });
+  await browser.tabs.remove(leave.close).catch(() => {});
+  act[key] = target.id; await browser.storage.session.set({ spaces: act });
+  return { ok: true, name: target.name, saved: from ? from.name : leave.store.tabs.length ? "Before switching" : null, tabs: leave.store.tabs.length, max: MAX_SPACES };
+}
+
 const MENU: [Scope, string][] = [["all", "Save all tabs"], ["window", "Save this window"], ["selected", "Save selected tabs"]];
 
 let restoring = false;   // one restore at a time (a double click must not open everything twice)
@@ -201,20 +324,67 @@ async function dailyBackup(now = Date.now()) {
 }
 
 // ---- Pro: backup to the user's own Google Drive (hidden app folder). Plan: 04-extensions/docs/drive-backup-plan.md
-const hasClientId = () => !!(browser.runtime.getManifest() as { oauth2?: { client_id?: string } }).oauth2?.client_id;
+const hasChromeClient = () => !!(browser.runtime.getManifest() as { oauth2?: { client_id?: string } }).oauth2?.client_id;
+// v2.0: Edge, Brave, Opera and Vivaldi have no getAuthToken; they sign in through launchWebAuthFlow (lib/oauth.ts) with
+// a "Web application" client whose public id comes from the build setting WXT_GOOGLE_WEB_CLIENT_ID.
+const WEB_CLIENT = (import.meta.env.WXT_GOOGLE_WEB_CLIENT_ID as string | undefined)?.trim() || "";
+const hasClientId = () => hasChromeClient() || !!WEB_CLIENT;
+const useWebFlow = () => !hasChromeClient() || needsWebFlow(globalThis.navigator?.userAgent, !!(globalThis.navigator as { brave?: unknown })?.brave);
+async function webToken(interactive: boolean): Promise<string> {
+  const { webTok } = (await browser.storage.session.get("webTok")) as { webTok?: WebToken };
+  if (webTok && webTok.exp > Date.now()) return webTok.token;
+  if (!WEB_CLIENT) throw new Error("no web client id");
+  const redirectUri = browser.identity.getRedirectURL(); const state = randomState();
+  const back = await browser.identity.launchWebAuthFlow({ url: authUrl({ clientId: WEB_CLIENT, redirectUri, scope: DRIVE_SCOPE, state, interactive }), interactive });
+  const t = parseRedirect(back ?? "", { redirectUri, state });
+  await browser.storage.session.set({ webTok: t });   // session storage: gone when the browser closes, never synced
+  return t.token;
+}
 const driveDeps: DriveDeps = {
   fetch: (...a) => fetch(...a),
   token: async (interactive) => {
     if (!hasClientId()) throw new Error("no client id");
-    const r = await browser.identity.getAuthToken({ interactive, scopes: [DRIVE_SCOPE] }) as unknown as { token?: string } | string;
-    const t = typeof r === "string" ? r : r?.token;
-    if (!t) throw new Error("no token");
-    return t;
+    if (!useWebFlow()) {
+      try {
+        const r = await browser.identity.getAuthToken({ interactive, scopes: [DRIVE_SCOPE] }) as unknown as { token?: string } | string;
+        const t = typeof r === "string" ? r : r?.token;
+        if (t) return t;
+        throw new Error("no token");
+      } catch (e) { if (!WEB_CLIENT) throw e; }   // a Chromium that refuses getAuthToken falls through to the web flow
+    }
+    return webToken(interactive);
   },
-  dropToken: async (token) => { await browser.identity.removeCachedAuthToken({ token }); },
+  dropToken: async (token) => {
+    const { webTok } = (await browser.storage.session.get("webTok")) as { webTok?: WebToken };
+    if (webTok?.token === token) await browser.storage.session.remove("webTok");
+    else await browser.identity.removeCachedAuthToken({ token }).catch(() => {});
+  },
   sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
 };
-type DriveState = { driveOn?: boolean; lastDriveAt?: number; lastDriveHash?: string; lastDriveError?: { message: string; kind: string; at: number } | null };
+const vaultNow = async (): Promise<VaultKey | null> => fromStored((await browser.storage.local.get("vault")).vault);
+// v2.2: keys for other computers' locked backups, remembered after the passphrase was typed once here (at most 5)
+async function vaultKnown(): Promise<VaultKey[]> {
+  const raw = (await browser.storage.local.get("vaultKnown")).vaultKnown;
+  return (await Promise.all((Array.isArray(raw) ? raw.slice(0, 5) : []).map((x) => fromStored(x)))).filter((v): v is VaultKey => !!v);
+}
+async function rememberKey(bytes: Uint8Array, passphrase: string | undefined) {
+  if (!passphrase || !isLockedBytes(bytes)) return;
+  const raw = (await browser.storage.local.get("vaultKnown")).vaultKnown;
+  const list = [await toStored(await keyFor(bytes, passphrase)), ...(Array.isArray(raw) ? raw : [])].slice(0, 5);
+  await browser.storage.local.set({ vaultKnown: list });
+}
+async function deviceId(): Promise<string> {
+  const { deviceId: d } = await browser.storage.local.get("deviceId");
+  if (isDeviceId(d)) return d;
+  const id = newDeviceId(); await browser.storage.local.set({ deviceId: id }); return id;
+}
+async function openBackup(id: string, passphrase?: string): Promise<string> {
+  const bytes = await driveDownload(driveDeps, id);
+  const text = await unpack(bytes, { vault: await vaultNow(), known: await vaultKnown(), passphrase });
+  await rememberKey(bytes, passphrase).catch(() => {});
+  return text;
+}
+type DriveState = { driveOn?: boolean; lastDriveAt?: number; lastDriveHash?: string; lastDriveError?: { message: string; kind: string; at: number } | null; lastVerifiedAt?: number; lastVerifyOk?: boolean };
 let driveRunning: Promise<unknown> | null = null;   // one backup at a time (alarm + button can't race)
 
 /** Upload a backup if Drive is on and something changed since the last upload (force = the "Back up now" button). */
@@ -230,9 +400,13 @@ async function driveBackup(force = false, interactive = false): Promise<{ upload
   const now = Date.now();
   try {
     const counts = sessions.reduce((n, x) => n + countTabs(x).tabs, 0);
-    await driveUpload(driveDeps, await gzip(JSON.stringify(toBackup(sessions, now))), { name: driveFileName(now),
-      appProperties: { format: "tab-lifeboat-backup", v: "1", sessions: String(sessions.length), tabs: String(counts), device: deviceName(), hash } }, interactive);
+    const vault = await vaultNow();
+    const body = JSON.stringify(toBackup(sessions, now)); const bodyHash = await sha256(body);
+    const f = await driveUpload(driveDeps, await pack(body, vault), { name: driveFileName(now),
+      appProperties: { format: "tab-lifeboat-backup", v: "1", sessions: String(sessions.length), tabs: String(counts), device: deviceName(), deviceId: await deviceId(), hash, enc: vault ? "aesgcm" : "none" } }, interactive);
     await browser.storage.local.set({ lastDriveAt: now, lastDriveHash: hash, lastDriveError: null });
+    // v2.0: download it again and open it. Only a backup that opens to the same bytes is shown as checked.
+    try { const ok = await verifyBackup(driveDeps, f.id, bodyHash, vault); await browser.storage.local.set({ lastVerifiedAt: Date.now(), lastVerifyOk: ok }); } catch { /* offline now: the next run checks again */ }
     try { for (const id of toPrune(await driveList(driveDeps), now)) await driveRemove(driveDeps, id); } catch { /* pruning can wait for the next run */ }
     return { uploaded: true, at: now };
   } catch (e) {
@@ -244,6 +418,38 @@ async function driveBackup(force = false, interactive = false): Promise<{ upload
 const driveOnce = (force: boolean, interactive = false) => {
   if (!driveRunning) driveRunning = driveBackup(force, interactive).finally(() => { driveRunning = null; });
   return driveRunning as Promise<{ uploaded: boolean; at?: number }>;
+};
+// ---- v2.2 sync between computers through the same Drive folder (lib/sync.ts). Pro, Drive on, and switched on.
+type SyncState = { syncOn?: boolean; lastSyncAt?: number; syncLocked?: number; syncPulled?: unknown; syncGone?: unknown };
+async function goneIds(): Promise<Set<string>> {
+  const { syncGone } = (await browser.storage.local.get("syncGone")) as SyncState;
+  return new Set([...(Array.isArray(syncGone) ? syncGone.filter((x): x is string => typeof x === "string") : []), ...(await listTrash()).map((s) => s.id)]);
+}
+async function markGone(id: string, gone: boolean) {
+  const { syncGone } = (await browser.storage.local.get("syncGone")) as SyncState;
+  const list = (Array.isArray(syncGone) ? syncGone.filter((x): x is string => typeof x === "string" && x !== id) : []);
+  await browser.storage.local.set({ syncGone: (gone ? [id, ...list] : list).slice(0, 2000) });
+}
+let syncing: Promise<unknown> | null = null;
+async function driveSync(): Promise<{ added: number; computers: number; locked: number }> {
+  const st = (await browser.storage.local.get(["syncOn", "driveOn", "syncPulled"])) as SyncState & DriveState;
+  if (!st.syncOn || !st.driveOn || (await plan()) !== "pro" || !(await browser.permissions.contains({ permissions: ["identity"] }))) return { added: 0, computers: 0, locked: 0 };
+  const files = await driveList(driveDeps); const pulled = cleanPulled(st.syncPulled); const me = await deviceId();
+  const gone = await goneIds(); let added = 0, locked = 0; const todo = toPull(files, me, pulled);
+  for (const f of todo) {
+    try {
+      const p = parseBackup(await openBackup(f.id));
+      added += await restoreAll(syncable(p.sessions).filter((s) => !gone.has(s.id)));
+      pulled[f.appProperties.deviceId as string] = f.createdTime;
+    } catch (e) { if (e instanceof LockedError) locked++; else if (e instanceof DriveError && e.kind !== "bad") throw e; }
+  }
+  const computers = new Set(files.map((f) => f.appProperties.deviceId).filter((d) => isDeviceId(d) && d !== me)).size;
+  await browser.storage.local.set({ syncPulled: pulled, lastSyncAt: Date.now(), syncLocked: locked });
+  return { added, computers, locked };
+}
+const syncOnce = () => {
+  if (!syncing) syncing = driveSync().finally(() => { syncing = null; });
+  return syncing as Promise<{ added: number; computers: number; locked: number }>;
 };
 const driveMsg = (e: unknown) => (e instanceof DriveError ? e.message : "Google Drive isn't reachable right now. Try again in a minute.");
 
@@ -298,8 +504,8 @@ async function activeDay(now = Date.now()) {
 }
 /** Starts the 14-day Pro trial once per computer (new installs and everyone updating to 0.5). A licence skips it. */
 async function startTrial(now = Date.now()) {
-  const { trialEnds, plan: lic } = await browser.storage.local.get(["trialEnds", "plan"]);
-  if (num(trialEnds) !== null || lic === "pro") return;
+  const { trialEnds, licence } = await browser.storage.local.get(["trialEnds", "licence"]);
+  if (num(trialEnds) !== null || (await licenceOk(licence, now))) return;
   await browser.storage.local.set({ trialEnds: now + TRIAL_DAYS * 864e5 });
   await track("trial_started", { days: TRIAL_DAYS }, now);
 }
@@ -316,7 +522,7 @@ function usageOf(msg: Msg, r: Record<string, unknown>): [string, Record<string, 
     case "delete": return ["deleted", {}];
     case "undelete": return ["undo", {}];
     case "import": { const f = String(r.format ?? "").toLowerCase().replace(/[^a-z]/g, "");
-      return ["imported", { format: ["onetab", "sessionbuddy", "toby", "pocket", "edge", "bookmarks", "tablifeboat", "csv", "url"].find((k) => f.includes(k))?.replace(/^url$/, "urls") ?? "unknown", tabs: r.tabs, sessions: r.sessions }]; }
+      return ["imported", { format: ["onetab", "sessionbuddy", "toby", "pocket", "edge", "bookmarks", "tablifeboat", "csv", "markdown", "url"].find((k) => f.includes(k))?.replace(/^url$/, "urls") ?? "unknown", tabs: r.tabs, sessions: r.sessions }]; }
     case "export": return ["exported", { kind: "json" }];
     case "export-text": return ["exported", { kind: msg.name === "csv" ? "csv" : msg.name === "md" ? "md" : "txt" }];
     case "restore-backup": return ["backup_restored", { sessions: r.sessions }];
@@ -325,6 +531,8 @@ function usageOf(msg: Msg, r: Record<string, unknown>): [string, Record<string, 
     case "timeline": return ["pro_feature", { feature: "timeline" }];
     case "daily-backup": return msg.name === "on" ? ["pro_feature", { feature: "daily_file" }] : null;
     case "drive-now": case "drive-connect": return ["pro_feature", { feature: "drive" }];
+    case "drive-lock": return r.ok ? ["pro_feature", { feature: "lock" }] : null;   // never the passphrase: only that the lock went on
+    case "drive-verify": return ["pro_feature", { feature: "verify" }];
     default: return null;
   }
 }
@@ -348,15 +556,20 @@ export default defineBackground(() => {
   void (globalThis.navigator?.storage?.persist?.() ?? Promise.resolve(false));
   browser.runtime.onInstalled.addListener(() => browser.alarms.create("snapshot", { periodInMinutes: SNAPSHOT_MINUTES }));
   // v0.3: after a restart or an update the popup offers the last snapshot (Restore / Dismiss); nothing opens by itself
-  browser.runtime.onStartup.addListener(() => { void setBanner("restart", Date.now()); });
+  browser.runtime.onStartup.addListener(() => { void setBanner("restart", Date.now()); void wakeSnoozed().catch(() => {}); });
   browser.runtime.onInstalled.addListener((d) => { if (d.reason === "update" || d.reason === "chrome_update") void setBanner(d.reason === "update" ? "update" : "chrome-update", Date.now()); });
   browser.tabs.onCreated.addListener(healthSoon);
   // Right-click on the toolbar icon (contextMenus: no install warning). removeAll first so an update can't duplicate ids.
   browser.runtime.onInstalled.addListener(() => {
-    void browser.contextMenus.removeAll().then(() => { const lang = supported(browser.i18n?.getUILanguage?.() ?? navigator.language); for (const [id, title] of MENU) browser.contextMenus.create({ id: `save-${id}`, title: translate(title, lang), contexts: ["action"] }); }).catch(() => {});
+    void browser.contextMenus.removeAll().then(() => { const lang = supported(browser.i18n?.getUILanguage?.() ?? navigator.language); for (const [id, title] of MENU) browser.contextMenus.create({ id: `save-${id}`, title: translate(title, lang), contexts: ["action"] });
+      // v2.1: right-click on a page: Snooze this tab > In 1 hour … Next week
+      browser.contextMenus.create({ id: "snooze", title: translate("Snooze this tab", lang), contexts: ["page"] });
+      for (const c of SNOOZE_CHOICES) browser.contextMenus.create({ id: `snooze-${c.id}`, parentId: "snooze", title: translate(c.label, lang), contexts: ["page"] }); }).catch(() => {});
   });
   browser.contextMenus.onClicked.addListener((info, tab) => {
     const m = MENU.find(([id]) => info.menuItemId === `save-${id}`); if (m) void quickSave(m[0], tab?.windowId);
+    const c = SNOOZE_CHOICES.find((x) => info.menuItemId === `snooze-${x.id}`);
+    if (c && tab?.id !== undefined) void snoozeTab(tab.id, c.id).catch(() => { /* private tab or 500 already snoozed: nothing closes */ });
   });
   browser.commands.onCommand.addListener((cmd, tab) => { if (cmd === "save-all" || cmd === "save-window") void quickSave(cmd === "save-all" ? "all" : "window", tab?.windowId, "shortcut"); });   // checks at most once a minute while the browser is in use
   void ensureAlarms().catch(() => {}); healthSoon();
@@ -384,7 +597,9 @@ export default defineBackground(() => {
     if (a.name === "snapshot") void snapshot().catch((e) => plainError(e));   // a failed run leaves lastAutoRun old, so the warning shows; disk full says so
     else healthSoon();
     if (a.name === "daily-backup") { void dailyBackup(); void purgeTrash(); }
-    if (a.name === "drive-backup") void driveOnce(false).catch(() => { /* error saved for the settings page */ });
+    if (a.name === "drive-backup") void driveOnce(false).catch(() => { /* error saved for the settings page */ }).finally(() => { void syncOnce().catch(() => {}); });
+    if (a.name === "tab-rest") void restOnce().catch(() => {});
+    if (a.name === "snooze") void wakeSnoozed().catch(() => {});
   });
 
   browser.runtime.onMessage.addListener((raw: unknown, sender, reply) => {
@@ -408,6 +623,14 @@ export default defineBackground(() => {
         case "track": {   // events from our pages (popup opened, one tab opened, upgrade clicked…), checked in lib/telemetry.ts
           let props: Record<string, unknown> = {}; try { props = JSON.parse(msg.text ?? "{}"); } catch { /* ignore bad props */ }
           await track(msg.name ?? "", props && typeof props === "object" ? props : {}); return { ok: true };
+        }
+        case "licence-set": {   // the buyer pastes the key from their receipt; only a key that verifies is stored
+          const key = (msg.text ?? "").replace(/\s+/g, "");
+          const r = await verifyLicence(key, LICENCE_PUB);
+          if (!r.ok) return { ok: false, error: r.reason, message: LICENCE_TEXT[r.reason] };
+          await browser.storage.local.set({ licence: key }); await browser.storage.local.remove("plan");
+          licCache = null;
+          return { ok: true, kind: r.licence.kind, exp: r.licence.exp };
         }
         case "insights-set": {
           const yes = msg.name === "yes";
@@ -480,7 +703,7 @@ export default defineBackground(() => {
               const openNow = await openUrlsUnlessDupes(); const openKeys = new Set(openNow.map(sameKey));
               const skipKeys = [...new Set(s.windows.flatMap((w) => w.tabs).filter((t) => restorable(t.url) && openKeys.has(sameKey(t.url))).map((t) => sameKey(t.url)))];
               await browser.storage.session.set({ skipped: { id: s.id, keys: skipKeys, here: msg.scope === "here" } }).catch(() => {});
-              out = await restore(br, s, undefined, undefined, openNow, false, msg.scope === "here" ? (await browser.windows.getLastFocused({ windowTypes: ["normal"] })).id : undefined);
+              out = await restore(br, s, undefined, undefined, openNow, false, msg.scope === "here" ? (await browser.windows.getLastFocused({ windowTypes: ["normal"] })).id : undefined, lazyAtFor((await browser.storage.local.get("restoreMode")).restoreMode));
             }
           } finally { restoring = false; }
           const { rate } = await browser.storage.local.get("rate"); const r = { ...RATE_DEFAULT, ...(rate as RateState | undefined) };
@@ -495,9 +718,9 @@ export default defineBackground(() => {
           if (a === "rate") await browser.tabs.create({ url: STORE_REVIEW_URL });
           return { ok: true };
         }
-        case "delete": return (await trashSession(msg.id ?? "")) ? { ok: true } : { ok: false, error: "That session is already gone." };   // A231: 7 days in Recently deleted
+        case "delete": await markGone(msg.id ?? "", true).catch(() => {}); return (await trashSession(msg.id ?? "")) ? { ok: true } : { ok: false, error: "That session is already gone." };   // A231: 7 days in Recently deleted
         case "trash-list": return { ok: true, sessions: (await listTrash()).map((s) => ({ id: s.id, name: s.name, kind: s.kind, createdAt: s.createdAt, deletedAt: s.deletedAt, ...countTabs(s) })) };
-        case "undelete": return (await undeleteSession(msg.id ?? "")) ? { ok: true } : { ok: false, error: "That session is no longer in Recently deleted." };
+        case "undelete": await markGone(msg.id ?? "", false).catch(() => {}); return (await undeleteSession(msg.id ?? "")) ? { ok: true } : { ok: false, error: "That session is no longer in Recently deleted." };
         case "delete-forever": return (await deleteForever(msg.id ?? "")) ? { ok: true } : { ok: false, error: "That session is already gone." };
         case "preview-import": { const p = detectAndParse(msg.text ?? ""); return { ok: true, tabs: p.tabs, groups: p.groups, sessions: sessionsOf(p).length, windows: p.session.windows.length, skipped: p.skipped, format: p.format }; }
         case "import": {
@@ -527,8 +750,10 @@ export default defineBackground(() => {
         case "timeline": { if ((await plan()) !== "pro") return { ok: false, error: "pro" }; return { ok: true, timeline: tabTimeline(await listSessions(), msg.text ?? "") }; }
         case "daily-backup": { await browser.storage.local.set({ dailyBackupOn: msg.name === "on" }); return { ok: true, made: msg.name === "on" ? await dailyBackup() : null }; }
         case "drive-status": {
-          const st = (await browser.storage.local.get(["driveOn", "lastDriveAt", "lastDriveError"])) as DriveState;
-          return { ok: true, ready: hasClientId(), pro: (await plan()) === "pro", on: !!st.driveOn && (await browser.permissions.contains({ permissions: ["identity"] })), lastAt: st.lastDriveAt ?? null, error: st.lastDriveError ?? null };
+          const st = (await browser.storage.local.get(["driveOn", "lastDriveAt", "lastDriveError", "lastVerifiedAt", "lastVerifyOk"])) as DriveState;
+          return { ok: true, ready: hasClientId(), pro: (await plan()) === "pro", on: !!st.driveOn && (await browser.permissions.contains({ permissions: ["identity"] })), lastAt: st.lastDriveAt ?? null, error: st.lastDriveError ?? null,
+            locked: !!(await vaultNow()), verifiedAt: st.lastVerifiedAt ?? null, verifyOk: st.lastVerifyOk ?? null,
+            ...(await (async () => { const y = (await browser.storage.local.get(["syncOn", "lastSyncAt", "syncLocked"])) as SyncState; return { syncOn: !!y.syncOn, lastSyncAt: y.lastSyncAt ?? null, syncLocked: y.syncLocked ?? 0 }; })()) };
         }
         case "drive-connect": {   // the page asked for the "identity" permission first, inside the user's click
           if ((await plan()) !== "pro") return { ok: false, error: "pro" };
@@ -539,19 +764,119 @@ export default defineBackground(() => {
         }
         case "drive-now": { try { return { ok: true, ...(await driveOnce(true)) }; } catch (e) { return { ok: false, error: driveMsg(e) }; } }
         case "drive-list": {
-          try { return { ok: true, files: (await driveList(driveDeps)).map((f) => ({ id: f.id, createdTime: f.createdTime, size: f.size, sessions: Number(f.appProperties.sessions ?? 0), tabs: Number(f.appProperties.tabs ?? 0), device: f.appProperties.device ?? "" })) }; }
+          try { return { ok: true, files: (await driveList(driveDeps)).map((f) => ({ id: f.id, createdTime: f.createdTime, size: f.size, sessions: Number(f.appProperties.sessions ?? 0), tabs: Number(f.appProperties.tabs ?? 0), device: f.appProperties.device ?? "", locked: f.appProperties.enc === "aesgcm" })) }; }
           catch (e) { return { ok: false, error: driveMsg(e) }; }
         }
         case "drive-preview": case "drive-restore": {
           try {
-            const p = parseBackup(await gunzip(await driveDownload(driveDeps, msg.id ?? "")));
+            const p = parseBackup(await openBackup(msg.id ?? "", msg.text));
             const written = msg.type === "drive-restore" ? await restoreAll(p.sessions) : p.sessions.length;   // restore: only new or changed sessions
             return { ok: true, sessions: written, tabs: p.tabs, groups: p.groups, skipped: p.skipped };
-          } catch (e) { return { ok: false, error: plainError(e) }; }
+          } catch (e) { return e instanceof LockedError ? { ok: false, error: "locked", message: e.message } : { ok: false, error: plainError(e) }; }
+        }
+        case "drive-lock": {   // v2.0: lock every new Drive backup with the person's own passphrase (never stored)
+          if ((await plan()) !== "pro") return { ok: false, error: "pro" };
+          const issue = passphraseIssue(msg.text ?? ""); if (issue) return { ok: false, error: issue };
+          await browser.storage.local.set({ vault: await toStored(await newVault(msg.text ?? "")) });
+          try { return { ok: true, ...(await driveOnce(true)) }; } catch (e) { return { ok: true, uploaded: false, warn: driveMsg(e) }; }
+        }
+        case "drive-unlock": {   // stop locking new backups; backups already locked keep needing the passphrase
+          await browser.storage.local.remove("vault");
+          try { return { ok: true, ...(await driveOnce(true)) }; } catch (e) { return { ok: true, uploaded: false, warn: driveMsg(e) }; }
+        }
+        case "drive-verify": {   // the "Check my backup" button: open the newest backup in Drive right now
+          try {
+            const [f] = await driveList(driveDeps);
+            if (!f) return { ok: false, error: "No backups in your Google Drive yet." };
+            const p = parseBackup(await openBackup(f.id, msg.text));
+            await browser.storage.local.set({ lastVerifiedAt: Date.now(), lastVerifyOk: true });
+            return { ok: true, at: Date.parse(f.createdTime) || null, sessions: p.sessions.length, tabs: p.tabs };
+          } catch (e) {
+            if (e instanceof LockedError) return { ok: false, error: "locked", message: e.message };
+            if (!(e instanceof DriveError) || e.kind === "bad") await browser.storage.local.set({ lastVerifiedAt: Date.now(), lastVerifyOk: false });
+            return { ok: false, error: e instanceof DriveError ? e.message : plainError(e) };
+          }
+        }
+        // ---- v2.2
+        case "sync-set": {
+          if (msg.name === "on" && (await plan()) !== "pro") return { ok: false, error: "pro" };
+          await browser.storage.local.set({ syncOn: msg.name === "on" });
+          if (msg.name !== "on") return { ok: true };
+          try { return { ok: true, ...(await syncOnce()) }; } catch (e) { return { ok: true, added: 0, warn: driveMsg(e) }; }
+        }
+        case "sync-now": { try { return { ok: true, ...(await syncOnce()) }; } catch (e) { return { ok: false, error: driveMsg(e) }; } }
+        case "restore-mode-set": {
+          if (!["big", "always", "never"].includes(msg.name ?? "")) return { ok: false, error: "Pick one of the choices." };
+          await browser.storage.local.set({ restoreMode: msg.name }); return { ok: true };
+        }
+        case "space-list": {
+          const win = await browser.windows.getLastFocused({ windowTypes: ["normal"] }).catch(() => null);
+          const { spaces: act } = (await browser.storage.session.get("spaces").catch(() => ({}))) as { spaces?: Record<string, string> };
+          const list = (await listSessions()).filter(isSpace).sort((a, b) => a.name.localeCompare(b.name));
+          return { ok: true, active: (win?.id !== undefined && act?.[String(win.id)]) || null, spaces: list.map((s) => ({ id: s.id, name: s.name, tabs: countTabs(s).tabs })) };
+        }
+        case "space-new": case "space-switch": {
+          if (spacing) return { ok: false, error: "Switching. One moment." };
+          spacing = true;
+          try { return await spaceMove(msg.type === "space-new" ? { name: msg.name ?? "" } : { id: msg.id ?? "" }); } finally { spacing = false; }
+        }
+        case "diff": case "diff-reopen": {
+          const since = (SINCE.find((x) => x.id === msg.name)?.id ?? "morning") as Since;
+          const then = baseline(await listSessions(), since, Date.now());
+          if (!then) return { ok: true, none: true };
+          const nowTabs = (await browser.tabs.query({})).filter((t) => !t.incognito).map((t) => ({ url: t.url ?? "" }));
+          const d = diffTabs(then, nowTabs);
+          if (msg.type === "diff") return { ok: true, at: d.at, gone: d.gone.slice(0, 200), goneCount: d.gone.length, added: d.added, kept: d.kept };
+          const pick = msg.url ? d.gone.filter((t) => t.url === msg.url) : d.gone;
+          if (!pick.length) return { ok: false, error: "Those pages are already open." };
+          const out = await restore(br, { id: "diff", name: "", createdAt: Date.now(), kind: "manual", windows: [{ tabs: pick, groups: [] }] }, undefined, undefined, [], false,
+            pick.length === 1 ? (await browser.windows.getLastFocused({ windowTypes: ["normal"] })).id : undefined, lazyAtFor((await browser.storage.local.get("restoreMode")).restoreMode));
+          return { ok: true, tabs: out.tabs };
+        }
+        // ---- v2.1
+        case "rest-status": {
+          const cfg = await restCfg(); const tabs = await liveTabs();
+          const { restoreMode } = await browser.storage.local.get("restoreMode");
+          return { ok: true, rest: cfg.rest, archive: cfg.archive, pro: (await plan()) === "pro", resting: tabs.filter((t) => t.discarded).length, open: tabs.filter((t) => !t.incognito).length, restoreMode: ["always", "never"].includes(restoreMode as string) ? restoreMode : "big" };
+        }
+        case "rest-set": {
+          const m = Number(msg.name); if (!(REST_CHOICES as readonly number[]).includes(m)) return { ok: false, error: "Pick one of the choices." };
+          await browser.storage.local.set({ restMinutes: m }); return { ok: true };
+        }
+        case "archive-set": {
+          const h = Number(msg.name); if (!(ARCHIVE_CHOICES as readonly number[]).includes(h)) return { ok: false, error: "Pick one of the choices." };
+          if (h > 0 && (await plan()) !== "pro") return { ok: false, error: "pro" };
+          await browser.storage.local.set({ archiveHours: h }); return { ok: true };
+        }
+        case "rest-now": return { ok: true, ...(await restOnce(true)) };
+        case "group-sites": {   // the window in front only; nothing is closed, only grouped
+          let windowId: number | undefined; try { windowId = (await browser.windows.getLastFocused({ windowTypes: ["normal"] })).id; } catch { /* none */ }
+          const tabs = (await liveTabs()).filter((t) => t.windowId === windowId && !t.incognito);
+          let groups = 0, tabsGrouped = 0;
+          for (const g of groupBySite(tabs)) {
+            try { const gid = await browser.tabs.group({ tabIds: g.tabIds as [number, ...number[]], createProperties: { windowId: g.windowId } }); await browser.tabGroups.update(gid, { title: groupTitle(g.site), collapsed: false }); groups++; tabsGrouped += g.tabIds.length; }
+            catch { /* a tab closed meanwhile */ }
+          }
+          return { ok: true, groups, tabs: tabsGrouped };
+        }
+        case "snooze-add": {   // the popup's "Snooze this tab": the tab in front of the last used window
+          const c = SNOOZE_CHOICES.find((x) => x.id === msg.id); if (!c) return { ok: false, error: "Pick when it should come back." };
+          const [t] = await browser.tabs.query({ active: true, lastFocusedWindow: true });
+          if (!t?.id || !/^https?:\/\//i.test(t.url ?? "")) return { ok: false, error: "Only web pages can be snoozed." };
+          return { ok: true, wakeAt: await snoozeTab(t.id, c.id) };
+        }
+        case "snooze-list": return { ok: true, snoozed: (await snoozedList()).map((s) => ({ id: s.id, url: s.url, title: s.title, wakeAt: s.wakeAt })) };
+        case "snooze-open": case "snooze-cancel": {
+          return withSnooze(async () => {
+            const list = await snoozedList(); const hit = list.find((s) => s.id === msg.id); if (!hit) return { ok: false, error: "That snoozed tab is gone." };
+            if (msg.type === "snooze-open") await openSnoozed([hit], true);
+            const rest = list.filter((s) => s.id !== hit.id); await browser.storage.local.set({ snoozed: rest }); await scheduleSnooze(rest);
+            return { ok: true };
+          });
         }
         case "drive-disconnect": {
           await browser.storage.local.set({ driveOn: false });
-          try { const t = await driveDeps.token(false); await browser.identity.removeCachedAuthToken({ token: t }); await fetch(`https://oauth2.googleapis.com/revoke?token=${encodeURIComponent(t)}`, { method: "POST" }); } catch { /* already signed out */ }
+          try { const t = await driveDeps.token(false); await driveDeps.dropToken(t); await fetch(`https://oauth2.googleapis.com/revoke?token=${encodeURIComponent(t)}`, { method: "POST" }); } catch { /* already signed out */ }
           await browser.permissions.remove({ permissions: ["identity"] }).catch(() => false);
           return { ok: true };
         }

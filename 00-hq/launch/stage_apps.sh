@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Adds the four Kalpa apps and their checkout to a staged company-site folder (12 Dec 2026, A489; Akhil said yes to the prices).
+# Run after step 2 of DEPLOY-SITE.md:  bash 00-hq/launch/stage_apps.sh /tmp/stage
+#   /apps/photo/        Kalpa Photo Studio  (02-jobcard/apps/photo-studio)
+#   /apps/jyotish/      Kalpa Jyotish       (02-jobcard/apps/jyotish)
+#   /apps/bhasha-kids/  Kalpa Bhasha Kids   (02-jobcard/apps/bhasha-kids)
+#   /apps/qr/           Kalpa QR            (08-microapps/qr)
+#   /apps/pay/:item/, /apps/api/order, /apps/api/verify  (Netlify functions, bundled here like chat.mjs)
+# Only committed files are copied (git archive), never tests, research, design notes, node_modules or per-app netlify.toml.
+set -euo pipefail
+S="${1:?usage: stage_apps.sh STAGE_DIR}"
+R="$(git rev-parse --show-toplevel)"
+cd "$R"
+copy() { # $1 repo folder, $2 target under /apps
+  local dst="$S/apps/$2"; rm -rf "$dst"; mkdir -p "$dst"
+  git archive HEAD "$1" | tar -x -C "$dst" --strip-components="$(echo "$1" | tr -cd / | wc -c | awk '{print $1+1}')"
+  rm -rf "$dst/test" "$dst/tests" "$dst/tools" "$dst/research" "$dst/design" "$dst/netlify.toml" "$dst/package.json" "$dst/package-lock.json" "$dst/README.md" "$dst/CLAUDE.md"
+}
+copy 02-jobcard/apps/photo-studio photo
+copy 02-jobcard/apps/jyotish jyotish
+copy 02-jobcard/apps/bhasha-kids bhasha-kids
+copy 08-microapps/qr qr
+for f in app-pay app-order app-verify; do
+  npx -y esbuild@0.25.0 "$R/00-hq/site/netlify/functions/$f.mjs" --bundle --platform=node --format=esm --target=node20 \
+    --outfile="$S/netlify/functions/$f.mjs" --allow-overwrite --log-level=warning
+  node --check "$S/netlify/functions/$f.mjs"
+done
+rm -rf "$S/netlify/functions/_apps"
+# Kalpa QR was built as its own site; point its canonical at its place here. Only the app on sale goes in the sitemap.
+sed -i 's#https://kalpa-qr.netlify.app/#https://kalpalabs.dpdns.org/apps/qr/#g' "$S/apps/qr/index.html"
+rm -f "$S/apps/qr/sitemap.xml" "$S/apps/qr/robots.txt"
+grep -q '/apps/photo/' "$S/sitemap.xml" || sed -i "s#</urlset>#  <url><loc>https://kalpalabs.dpdns.org/apps/photo/</loc><lastmod>$(date -u +%F)</lastmod></url>\n</urlset>#" "$S/sitemap.xml"
+echo "apps staged: $(ls "$S/apps" | tr '\n' ' ')"

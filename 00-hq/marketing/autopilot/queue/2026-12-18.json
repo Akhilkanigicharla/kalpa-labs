@@ -1,0 +1,26 @@
+{
+ "items": [
+  {
+   "id": "20261218-tg-study",
+   "slot": "tg-study",
+   "world": "b3",
+   "kind": "audience",
+   "product": null,
+   "gate": "Free exam study tracker: production-grade check is 'unchecked', not pass",
+   "topic": "How to stop phone distraction while studying at home",
+   "channels": [
+    "telegram"
+   ],
+   "due": "2026-12-18T03:00:00+00:00",
+   "text": "ఇంట్లో చదువుతున్నప్పుడు ఫోన్ దృష్టి భంగం అవుతుంది. దాన్ని నియంత్రించడానికి కొన్ని సులభమైన మార్గాలు ఉన్నాయి. మొదట, చదువు స్థలానికి ఫోన్‌ను దూరంగా పెట్టండి. మీరు చదువుతున్న గదిలో దాని దృశ్యాన్ని తగ్గించండి. తర్వాత, నోటిఫికేషన్లను ఆఫ్ చేయండి లేదా “డూ నాట్ డిస్టర్బ్” మోడ్‌లో పెట్టండి. అవసరమైన కాల్‌లు మాత్రమే అనుమతించండి. చదువు సమయాన్ని బ్లాక్‌లుగా విభజించండి, ప్రతి బ్లాక్ తర్వాత చిన్న విరామం తీసుకోండి. విరామంలో ఫోన్‌ను చూసే బదులు, నీరు తాగండి లేదా స్ట్రెచ్ చేయండి. చివరగా, మీ లక్ష్యాన్ని రాసి, దాన్ని చూసి ప్రేరణ పొందండి.\n\nStudying at home can be interrupted by the phone. Here are a few simple steps. First, keep the phone away from your study spot. Hide it out of sight in the room. Next, turn off notifications or use Do Not Disturb mode. Allow only essential calls. Break your study time into short blocks and take a brief pause after each block. During the break, avoid the phone; drink water or stretch instead. Finally, write down your goal and glance at it for motivation.\n\n#Hyderabad #StudyTips #Focus",
+   "image": null,
+   "problems": [],
+   "status": "waiting",
+   "tries": 1,
+   "results": {},
+   "card": 109,
+   "made_at": "2026-12-15T19:46:41.760517+00:00",
+   "asked_at": "2026-12-15T19:46:43.730332+00:00"
+  }
+ ]
+}

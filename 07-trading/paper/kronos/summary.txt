@@ -1,5 +1,4 @@
-Kalpa b7 · Kronos daily signal · PAPER · 2026-12-11 · Rs 5,000
-Already done today (no new bar). No action.
-Nifty close 25,657.40, Kronos predicts 25,386.24 (-1.06%) -> LIQUID ETF from tomorrow's open
-Paper equity Rs 5,021.82 (+0.44%) vs holding NIFTYBEES Rs 5,087.64 (+1.75%); booked days 16, up days 15
-Paper days: 17/90. Out-of-sample test: +13% vs +2% (Aug 2025-Nov 2026). Paper only. Not advice.
+Kalpa b7 · Kronos daily signal · PAPER · 2026-12-15 · Rs 5,000
+Nifty close 25,900.60, Kronos predicts 25,738.54 (-0.63%) -> LIQUID ETF from tomorrow's open
+Paper equity Rs 5,022.73 (+0.45%) vs holding NIFTYBEES Rs 5,093.13 (+1.86%); booked days 17, up days 16
+Paper days: 20/90. Out-of-sample test: +13% vs +2% (Aug 2025-Nov 2026). Paper only. Not advice.

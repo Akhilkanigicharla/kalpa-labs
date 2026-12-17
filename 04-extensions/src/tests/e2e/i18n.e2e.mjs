@@ -40,6 +40,11 @@ try {
   await pg.locator(".sess", { has: pg.locator(".meta strong", { hasText: /^My work$/ }) }).first().locator(".act.danger").click(); await pg.waitForTimeout(300); await grab(pg);
   await pg.click("#toast-btn"); await pg.waitForTimeout(400);
   await pg.click("#insights-yes").catch(() => {}); await pg.waitForTimeout(400); await grab(pg);
+  // v2.x (triple check 12 Dec 2026): every reply the tidy tools and spaces can show
+  for (const sel of ["#group", "#rest"]) { await pg.click(sel); await pg.waitForTimeout(400); await grab(pg); }
+  await pg.selectOption("#snooze", "hour"); await pg.waitForTimeout(400); await grab(pg);
+  await pg.click("#space-add"); await pg.waitForTimeout(300); await grab(pg);
+  await pg.fill("#space-name", "My work"); await pg.click("#space-add"); await pg.waitForTimeout(400); await grab(pg);
   check((await pg.locator(".meta strong", { hasText: /^My work$/ }).count()) === 1, "session names are left exactly as saved");
   // options: every section, editor, trash, import preview, exports, pro, prices, privacy
   await pg.setViewportSize({ width: 390, height: 1200 }); await pg.goto(`chrome-extension://${id}/options.html`); await pg.waitForSelector("#list .sess"); await pg.waitForTimeout(700);
@@ -49,10 +54,12 @@ try {
   await pg.locator(".sess", { hasText: "My work" }).first().locator(".sess-toggle").click(); await pg.waitForTimeout(300);
   await pg.locator(".act", { hasText: /Edit|Editează|Editar|bearbeiten|Modifier|संपादित/ }).first().click(); await pg.waitForTimeout(500);
   await pg.locator("#edit-tabs button").first().click().catch(() => {}); await pg.waitForTimeout(400);
-  await pg.click("button.buy[data-bill=year]"); await pg.waitForTimeout(300);
+  await pg.click("button.buy[data-bill=week]"); await pg.waitForTimeout(300);
   await pg.locator("#find").fill("Page 5"); await pg.waitForTimeout(500);
   await pg.locator("#trash button").first().click(); await pg.waitForTimeout(400);
   await pg.locator("details.what summary").click(); await pg.waitForTimeout(200); await grab(pg);
+  for (const v of ["hour", "yesterday", "morning"]) { await pg.selectOption("#diff-since", v); await pg.waitForTimeout(400); await grab(pg); }
+  await pg.selectOption("#rest-after", "15"); await pg.waitForTimeout(300); await pg.selectOption("#restore-mode", "never"); await pg.waitForTimeout(300); await grab(pg);
   // feedback: empty, bad email, sent
   await pg.setViewportSize({ width: 390, height: 900 }); await pg.goto(`chrome-extension://${id}/feedback.html`); await pg.waitForTimeout(500);
   await pg.screenshot({ path: path.join(out, `feedback-${L}.png`), fullPage: true });

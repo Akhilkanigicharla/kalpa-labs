@@ -1,6 +1,6 @@
 # Engineering checks: botbhai
 
-Standard: `00-hq/design/ENGINEERING-CHECKS.md` (113) + `UX-PATTERNS.md` (20) + `SEO-CHECKS.md` (20).
+Standard: `00-hq/design/ENGINEERING-CHECKS.md` (123) + `UX-PATTERNS.md` (20) + `SEO-CHECKS.md` (20) + `DESIGN-POLISH.md` (17).
 Machine rows come from `python3 00-hq/tools/eng_check.py botbhai --md`; the rest are filled by hand.
 
 ## Automatic checks
@@ -61,12 +61,18 @@ Machine rows come from `python3 00-hq/tools/eng_check.py botbhai --md`; the rest
 | Graceful Degradation (browser fetch failures are caught) | PASS | 9 file(s) call the server, all catch errors |
 | Performance Budgets (page + JS < 250 KB) | PASS | booking-figure.html: 126 KB |
 | Timeouts (every server fetch() call has signal: AbortSignal.timeout) | PASS | 21 server file(s) checked per call |
+| Email Normalisation (trim + lowercase before storing or looking up) | PASS | no hit |
+| Real Names (apostrophes, accents, Indian scripts pass) | PASS | no hit |
+| Relay and Alias Emails (Hide My Email, plus-addresses, long domains pass) | PASS | no hit |
+| CORS Lockdown (no wildcard origin on routes that read a login) | PASS | no hit |
+| Debug Mode Off in Production | PASS | no hit |
+| Phone Photo Uploads (iPhone HEIC accepted: accept="image/*" or lists heic) | PASS | no photo input that shuts out HEIC |
 | Authentication: login safety (tokens, JWT, roles, OTP, default passwords, account-exists replies) | PASS | no token in localStorage, JWTs verified, no default passwords |
 | Cookies, logs, redirects (COOKIE-FLAGS, LOG-SECRET, OPEN-REDIRECT) | PASS | no cookie missing HttpOnly/Secure/SameSite, no secret logged, no request-built redirect |
 | Injection (PATH-TRAVERSAL, TLS-OFF, SQL-STRING, CMD-INJECTION) | PASS | no request-built file path, TLS check left on, no string-built SQL or shell command |
-| Database rules (RLS on every table, security_invoker views, DEFINER functions pin search_path) | PASS | 3 SQL file(s) checked |
+| Database rules (RLS on every table, security_invoker views, DEFINER functions pin search_path, private storage buckets) | PASS | 3 SQL file(s) checked |
 
-## All 113 items (fill: done / not relevant + why / missing + roadmap id)
+## All 123 items (fill: done / not relevant + why / missing + roadmap id)
 
 | # | Item | Status |
 |---|---|---|
@@ -183,6 +189,16 @@ Machine rows come from `python3 00-hq/tools/eng_check.py botbhai --md`; the rest
 | 111 | Pagination + Limits | done 20 Nov 2026: scheduled jobs read every client/booking page by page (dbAll, 500 per page, 20,000 cap); single-row lookups use limit=1; owner screens capped (200–5,000); test core/functions/paging.test.js (1,203 clients) |
 | 112 | Failover | done: AI replies fall back to the next free model, then to the fixed menu reply (core/fallback.js, aifallback.test.js); database calls time out after 10 s (20 Nov) |
 | 113 | Graceful Degradation | done: owner screens catch failed calls and keep working (eng_check 113); the WhatsApp bot answers from the fixed menu when AI is down |
+| 114 | Email Normalisation | auto: PASS |
+| 115 | Real Names | auto: PASS |
+| 116 | Phone Photo Uploads | auto: PASS |
+| 117 | Payment After Lost Signal | not relevant: owners pay by invoice; only the Kalpa admin marks paid (paid.js) |
+| 118 | Delete Account and Data | done: processor agreement + data-retention page; deleted on the business's request |
+| 119 | Relay and Alias Emails | auto: PASS |
+| 120 | CORS Lockdown | auto: PASS |
+| 121 | Debug Mode Off in Production | auto: PASS |
+| 122 | Bot Check on Public Forms | done: Cloudflare Turnstile before a booking (chat.js) |
+| 123 | Private Storage Buckets | done: no public bucket (eng_check database row) |
 
 ## Webhook door (A245, `botbhai/webhook-door/`, 14 Nov 2026)
 Test: `node 01-botbhai/botbhai/webhook-door/test.mjs` (37 checks, also in `test-all.sh`).

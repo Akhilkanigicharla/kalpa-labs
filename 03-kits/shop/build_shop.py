@@ -16,6 +16,7 @@ E = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(E)
 _h = E._h
 CFG = json.loads((HERE / "shop.json").read_text(encoding="utf-8"))
 UDYAM = "UDYAM-TS-02-0382711"
+SUPPORT = "hustlerlobo29@gmail.com"   # kit buyers' support email (Akhil, 4 Dec 2026); same as SUPPORT in netlify/functions/_kits/pay-core.mjs
 
 TE = {  # Telugu lines (draft from K090, free-model output; a Telugu speaker reads them before go: CEO task)
     "once": "ఒకే చెల్లింపు, గడువు ముగింపు లేదు.",
@@ -41,10 +42,11 @@ a{color:var(--accent)}
 .once{display:inline-block;background:var(--accent);color:var(--accent-fg);font-weight:700;border-radius:var(--r-s);padding:4px 10px;margin:8px 0}
 h2{font:400 22px/1.2 var(--f-display);margin:28px 0 8px}
 h3{font-size:17px;margin:0 0 4px}
-.te{font-family:"Anek Telugu",var(--f-body);color:var(--muted);display:block;font-size:15px}
+[lang=te]{font-family:"Noto Sans Telugu",var(--f-body)}
+.te{font-family:"Noto Sans Telugu",var(--f-body);color:var(--muted);display:block;font-size:15px}
 .hero .once{color:var(--accent-fg)}.hero .te{color:var(--hero-mute)}
 .card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-m);padding:16px;margin:10px 0;box-shadow:var(--shadow)}
-.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
 .price{font:600 28px/1.1 var(--f-mono);color:var(--l3)}
 .btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 16px;border-radius:var(--r-s);background:var(--accent);color:var(--accent-fg);font-weight:700;text-decoration:none;margin-top:10px}
 .btn.alt{background:var(--panel);color:var(--accent);border:1px solid var(--accent)}
@@ -86,11 +88,31 @@ def rupees(n):
     return f"₹{n}"
 
 
+BY_MAIL = "After you pay, the kit comes to the email you give on the payment page within 24 hours."  # Akhil, 10 Dec 2026: kits go out by email
 AGE_LINE = "I am 18 or older, or I am the parent or guardian buying for a student under 18."
 
 
-def pay(kind, label):
-    url = CFG["pay_url"].get(kind, "")
+CATALOG = ROOT / "00-hq" / "site" / "netlify" / "functions" / "_kits" / "catalog.json"
+
+
+def catalog(ds, base):
+    """What the checkout functions may sell, at which price (paise). The order function reads only this, never the browser."""
+    pre, p = _pre(base), CFG["prices"]
+    items = {d["id"]: {"name": f"{d['short']} exam kit", "paise": p["kit"] * 100, "page": f"{pre}/{d['id']}/"} for d in ds}
+    if tax_on_sale():
+        items[TAX_ID] = {"name": "Salary Tax and SIP Planner 2026-27", "paise": p["kit"] * 100, "page": f"{pre}/{TAX_ID}/"}
+    n = len(items)
+    items["bundle"] = {"name": f"Kalpa exam kits bundle (all {n} kits)", "paise": p["bundle"] * 100, "page": f"{pre}/#buy"}
+    return {"_note": "Written by 03-kits/shop/build_shop.py from shop.json prices (approved 11 Nov 2026). Do not edit by hand.", "items": items}
+
+
+def pay(kind, label, kit=None, base=None):
+    """kit: a kit id. With checkout on (Razorpay keys set in Netlify, shop.json "checkout": true) the button opens our own
+    pay page /pay/<kit>/; otherwise a Razorpay Payment Page link per kit ("kit:<id>") is used if one is set."""
+    if CFG.get("checkout") and kind in ("kit", "bundle"):
+        target = kit if kind == "kit" else "bundle"
+        return f'<a class="btn pay" href="{_pre(base or CFG["base"])}/pay/{_h(target)}/">{_h(label)}</a>'
+    url = (CFG["pay_url"].get(f"kit:{kit}") if kit else "") or CFG["pay_url"].get(kind, "")
     if url:  # A175 (DPDP): the buy link stays greyed until the 18+ / parent-guardian box is ticked (CSS only, no script)
         return (f'<div class="buy"><input type="checkbox" class="agechk" id="age-{kind}" name="age_consent" value="yes">'
                 f'<label class="age" for="age-{kind}">{AGE_LINE}</label>'
@@ -120,11 +142,31 @@ def _origin(base):
     return f"{scheme}://{rest.partition('/')[0]}"
 
 
+FONTS = HERE.parent / "tracker-app" / "web" / "fonts"   # Noto Sans Telugu: the reading font Akhil approved for the kits (5 Dec 2026)
+TE_FONTS = {400: "noto-sans-telugu-telugu-400-normal.woff2", 600: "noto-sans-telugu-telugu-600-normal.woff2"}
+# Design polish tip 10 (17 Dec 2026, "use my design system"): the kit pages named the Kalpa fonts in tokens.css but never
+# loaded them, so phones showed their own system font. The shop now ships the same OFL files the HQ site uses.
+KALPA_FONTS = HERE.parents[1] / "00-hq" / "site" / "fonts"
+LATIN_FONTS = [("Rozha One", "400", "rozha-one-latin-400-normal.woff", "swap"),
+               ("Anek Latin", "400 600", "anek-latin-latin-600-normal.woff", "optional"),
+               ("Anek Latin", "700", "anek-latin-latin-700-normal.woff", "optional")]
+
+
+def font_css(base):
+    """Self-hosted Telugu font (OFL), so Telugu reads the same on every phone instead of each phone's own fallback."""
+    return "".join(f'@font-face{{font-family:"Noto Sans Telugu";src:url({_pre(base)}/fonts/{f}) format("woff2");'
+                   f'font-weight:{"400" if w == 400 else "500 700"};font-display:swap;unicode-range:U+0C00-0C7F,U+200C-200D,U+25CC}}'
+                   for w, f in TE_FONTS.items()) + "".join(
+        f'@font-face{{font-family:"{fam}";src:url({_pre(base)}/fonts/{f}) format("woff");font-weight:{w};font-display:{d}}}'
+        for fam, w, f, d in LATIN_FONTS)
+
+
 def page(path, title, desc, body, ld, base):
     url = base + "/" + path.removesuffix("index.html")
-    style = "\n" + E.TOKENS.read_text(encoding="utf-8") + CSS
+    style = "\n" + font_css(base) + E.TOKENS.read_text(encoding="utf-8") + CSS
     sha = "'sha256-" + base64.b64encode(hashlib.sha256(style.encode("utf-8")).digest()).decode() + "'"
-    csp = (f"default-src 'none'; style-src {sha}; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'")
+    csp = (f"default-src 'none'; style-src {sha} 'self'; script-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'")
+    rel = "../" * path.count("/")   # relative, so the page finds the shop's own copy wherever the shop is served
     ldj = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -135,12 +177,13 @@ def page(path, title, desc, body, ld, base):
 <meta property="og:url" content="{url}"><meta property="og:image" content="{base}/og.png"><meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{ldj}</script>
-<style>{style}</style></head><body>
+<style>{style}</style>{_tap(rel)}</head><body>
 {body}
 <footer class="wrap"><p class="note">Kalpa Labs, Hyderabad · Udyam {UDYAM}. Not an official product of any exam body; dates come only from official sites.
 No pass or rank promises. Works-or-refund within 7 days: if the copy fails or a formula is wrong, we fix it within 48 h or refund in full.
 Under 18? A parent or guardian buys for you. We keep only the buyer's email and payment ID, use no trackers, and send no marketing to students under 18:
-<a href="{_h(_origin(base))}/privacy.html#kits">privacy notice</a>.</p></footer>
+<a href="{_h(_origin(base))}/privacy.html#kits">privacy notice</a>.
+Questions, or a problem with your kit or payment? Write to <a href="mailto:{SUPPORT}">{SUPPORT}</a>.</p></footer>
 </body></html>
 """
 
@@ -173,8 +216,8 @@ def kit_page(d, base):
 <li><b>Exam-date alerts:</b> a Telegram reminder 7, 3 and 1 days before each official date ({f'{conf} confirmed today' if conf else 'no official date is out yet'}). We add a date after {_h(d['body'])} publishes it.{t('alert')}</li>
 </ul>
 <h2 id="buy">Price</h2><div class="grid">
-<div class="card"><h3>This kit</h3><p class="price">{rupees(p['kit'])}</p><p class="note">One payment, no expiry. No subscription.</p>{pay('kit', f"Buy the {d['short']} kit")}</div>
-<div class="card"><h3>All kits bundle</h3><p class="price">{rupees(p['bundle'])}</p><p class="note">Every kit in the shop, one payment.</p>{pay('bundle', 'Buy the bundle')}</div>
+<div class="card"><h3>This kit</h3><p class="price">{rupees(p['kit'])}</p><p class="note">One payment, no expiry. No subscription. {BY_MAIL}</p>{pay('kit', f"Buy the {d['short']} kit", d['id'], base)}</div>
+<div class="card"><h3>All kits bundle</h3><p class="price">{rupees(p['bundle'])}</p><p class="note">Every kit in the shop, one payment. {BY_MAIL}</p>{pay('bundle', 'Buy the bundle', base=base)}</div>
 </div>
 <h2>Mock tests: use the free ones</h2><div class="card"><p>We do not sell mock tests. Take free mocks wherever you like and log your scores in the kit's mock sheet.{t('mock')}</p>
 {mock_html}<a class="btn alt" href="{_h(d['official_site'])}" rel="noopener" target="_blank">Previous papers: official site</a>
@@ -202,6 +245,9 @@ def home_page(ds, base):
     cards = "".join(
         f'<div class="card"><h3>{_h(d["short"])}</h3><p class="note">{len(E.topics(d))} topics{" · Telugu + English" if "te" in d["languages"] else ""}</p>'
         f'<a class="btn alt" href="{_pre(base)}/{d["id"]}/">See the {_h(d["short"])} kit</a></div>' for d in ds)
+    if tax_on_sale():
+        cards += (f'<div class="card"><h3>Salary Tax and SIP Planner 2026-27</h3><p class="note">Old vs new regime · not an exam kit</p>'
+                  f'<a class="btn alt" href="{_pre(base)}/{TAX_ID}/">See the tax planner</a></div>')
     body = f"""<header class="hero"><div class="wrap"><h1>Kalpa exam kits</h1>
 <p>Planner, tracker and exam-date alerts for Telangana and central government exams, Telugu first.</p>
 <p class="once">One payment, no expiry</p><span class="te" lang="te">{TE['once']}</span></div></header><div class="vine" aria-hidden="true"></div>
@@ -209,14 +255,14 @@ def home_page(ds, base):
 <p>Mock-test apps sell tests by the month. We sell the plan: what to study each day, what to revise, and a reminder when the official date is out. Pair it with any free mock test.</p>
 <h2>Kits</h2><div class="grid">{cards}</div>
 <h2 id="buy">Prices</h2><div class="grid">
-<div class="card"><h3>One kit</h3><p class="price">{rupees(p['kit'])}</p><p class="note">One payment, no expiry.</p></div>
-<div class="card"><h3>All kits bundle</h3><p class="price">{rupees(p['bundle'])}</p>{pay('bundle', 'Buy the bundle')}</div>
+<div class="card"><h3>One kit</h3><p class="price">{rupees(p['kit'])}</p><p class="note">One payment, no expiry. {BY_MAIL}</p></div>
+<div class="card"><h3>All kits bundle</h3><p class="price">{rupees(p['bundle'])}</p>{pay('bundle', 'Buy the bundle', base=base)}</div>
 <div class="card"><h3>Institutes</h3><p class="price">{rupees(p['institute'])}</p><p class="note">a copy, at least {p['institute_min']} copies.</p>{pay('institute', 'Order for an institute')}</div>
 </div>
 {mini(True)}
 </main>"""
     title = "Kalpa exam kits: one payment, no expiry"
-    desc = f"Exam planners, trackers and date alerts for TGPSC, SSC, RRB and GATE, Telugu first. {rupees(p['kit'])} a kit, {rupees(p['bundle'])} for all, no expiry."
+    desc = f"Planners, trackers and date alerts for TGPSC, UPSC, SSC and GATE, Telugu first, plus a salary tax planner. {rupees(p['kit'])} a kit, {rupees(p['bundle'])} for all."
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "name": "Kalpa Labs", "url": base + "/", "logo": f"{base}/og.png"},
         {"@type": "WebSite", "name": "Kalpa exam kits", "url": base + "/"},
@@ -225,8 +271,55 @@ def home_page(ds, base):
     return title, desc, body, ld
 
 
+TAX_ID = "tax-sip-2026-27"   # the one kit that is not an exam: tax-sip/build_kit.py (rules re-checked 10 Dec 2026)
+
+
+def tax_on_sale():
+    return TAX_ID in CFG.get("extra_on_sale", [])
+
+
+def tax_page(base):
+    """Salary tax + SIP planner page (Akhil said yes to selling it at the kit price, 12 Dec 2026)."""
+    p = CFG["prices"]
+    body = f"""<header class="hero"><div class="wrap"><p class="crumb"><a href="{_pre(base)}/">All Kalpa kits</a></p>
+<h1>Salary Tax and SIP Planner 2026-27</h1><p>Old or new tax regime: see which one costs you less, in rupees, on your phone.</p>
+<p class="once">One payment, no expiry</p><span class="te" lang="te">పాత లేదా కొత్త పన్ను విధానం: మీకు ఏది తక్కువో రూపాయల్లో చూడండి.</span></div></header><div class="vine" aria-hidden="true"></div>
+<main class="wrap">
+<p>A Google Sheet you copy to your own Drive. Type your salary and the deductions you really have, and it shows both regimes side by side for tax year 2026-27.</p>
+<h2>What you get</h2><ul class="ticks">
+<li><b>Old vs new regime:</b> slabs, the rebate up to ₹12 lakh with marginal relief, standard deduction and 4% cess, with the caps applied for you.</li>
+<li><b>HRA:</b> your exemption, with the 50% limit for Delhi, Mumbai, Chennai, Kolkata, Bengaluru, Hyderabad, Pune and Ahmedabad.</li>
+<li><b>SIP goal:</b> the monthly SIP a goal needs, with a yearly step-up. You choose the return; we name no funds.</li>
+<li><b>Home loan:</b> EMI, and how much an extra monthly payment saves.</li>
+<li><b>Self-check tab:</b> worked examples that must all say PASS, so you can trust the numbers.</li>
+</ul>
+<h2 id="buy">Price</h2><div class="grid">
+<div class="card"><h3>This planner</h3><p class="price">{rupees(p['kit'])}</p><p class="note">One payment, no expiry. No subscription. {BY_MAIL}</p>{pay('kit', 'Buy the tax planner', TAX_ID, base)}</div>
+<div class="card"><h3>All kits bundle</h3><p class="price">{rupees(p['bundle'])}</p><p class="note">Every kit in the shop, one payment. {BY_MAIL}</p>{pay('bundle', 'Buy the bundle', base=base)}</div>
+</div>
+<h2>Rules it follows</h2><div class="card"><p>Income-tax Act 2025 and Income-tax Rules 2026, re-checked on 10 Dec 2026 against incometaxindia.gov.in. For salaried residents.
+Above ₹50 lakh the sheet warns you, because it does not add surcharge.</p>
+<p class="note">A calculator, not tax, investment or legal advice. Check big decisions with a chartered accountant.</p></div>
+</main>"""
+    title = "Salary tax planner 2026-27: old vs new regime"
+    desc = f"Old vs new tax regime for 2026-27 on your phone, with HRA, SIP goal and home-loan tabs. {rupees(p['kit'])} once, no expiry."
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Product", "name": "Salary Tax and SIP Planner 2026-27", "description": desc, "brand": {"@type": "Brand", "name": "Kalpa Labs"},
+         "image": f"{base}/og.png", "offers": {"@type": "Offer", "price": str(p["kit"]), "priceCurrency": "INR", "url": f"{base}/{TAX_ID}/",
+                                               "availability": "https://schema.org/PreOrder"}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Kalpa exam kits", "item": base + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Tax and SIP Planner", "item": f"{base}/{TAX_ID}/"}]}]}
+    return title, desc, body, ld
+
+
+def _tap(pre):
+    """Kalpa tap feedback (00-hq/design/tap.css + tap.js, copied into the shop folder by build()); pre ends in "/" or is ""."""
+    return f'<link rel="stylesheet" href="{pre}tap.css"><script src="{pre}tap.js" defer></script>'
+
+
 NOT_FOUND = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>Page not found · Kalpa exam kits</title></head>
+<meta name="robots" content="noindex"><title>Page not found · Kalpa exam kits</title>__TAP__</head>
 <body style="font:16px/1.5 system-ui,sans-serif;max-width:600px;margin:40px auto;padding:0 16px">
 <h1>Page not found</h1><p><a href="/" style="display:inline-block;min-height:44px;line-height:44px">See all Kalpa exam kits</a></p></body></html>
 """
@@ -239,18 +332,32 @@ def build(out=DIST, base=None):
         shutil.rmtree(out)
     out.mkdir(parents=True)
     ds = on_sale()
+    if out.resolve() == DIST.resolve():   # only the real shop build writes the checkout price list (tests build elsewhere)
+        CATALOG.write_text(json.dumps(catalog(ds, base), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     pages = {"index.html": home_page(ds, base)} | {f"{d['id']}/index.html": kit_page(d, base) for d in ds}
+    if tax_on_sale():
+        pages[f"{TAX_ID}/index.html"] = tax_page(base)
     for path, (title, desc, body, ld) in pages.items():
         f = out / path
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(page(path, title, desc, body, ld, base), encoding="utf-8")
-    (out / "404.html").write_text(NOT_FOUND, encoding="utf-8")
+    (out / "404.html").write_text(NOT_FOUND.replace("__TAP__", _tap(_pre(base) + "/")), encoding="utf-8")
+    for f in ("tap.css", "tap.js"):
+        shutil.copy(ROOT / "00-hq" / "design" / f, out / f)
     shutil.copy(ROOT / "00-hq" / "site" / "og.png", out / "og.png")
+    (out / "fonts").mkdir()
+    for f in [*TE_FONTS.values(), "OFL-noto.txt"]:
+        shutil.copy(FONTS / f, out / "fonts" / f)
+    for _, _, f, _ in LATIN_FONTS:
+        shutil.copy(KALPA_FONTS / f, out / "fonts" / f)
+    for f in ("OFL-anek.txt", "OFL-rozha-one.txt"):
+        shutil.copy(KALPA_FONTS / f, out / "fonts" / f)
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
     locs = "".join(f"<url><loc>{base}/{p.removesuffix('index.html')}</loc></url>" for p in pages)
     (out / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{locs}</urlset>\n', encoding="utf-8")
     (out / "llms.txt").write_text("# Kalpa exam kits\n\nOne-payment, no-expiry exam planners, trackers and date alerts by Kalpa Labs (Hyderabad).\n\n"
-                                  + "".join(f"- [{d['short']} kit]({base}/{d['id']}/)\n" for d in ds), encoding="utf-8")
+                                  + "".join(f"- [{d['short']} kit]({base}/{d['id']}/)\n" for d in ds)
+                                  + (f"- [Salary Tax and SIP Planner 2026-27]({base}/{TAX_ID}/)\n" if tax_on_sale() else ""), encoding="utf-8")
     (out / "_headers").write_text("/*\n  X-Frame-Options: DENY\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n"
                                   "  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Strict-Transport-Security: max-age=31536000\n", encoding="utf-8")
     return out, list(pages)

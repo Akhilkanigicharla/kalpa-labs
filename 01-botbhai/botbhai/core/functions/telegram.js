@@ -52,6 +52,12 @@ async function handleUpdate(client, update, ctx = {}) { // ctx.sent: something a
 
   // Owner links their Telegram once: "/owner <dashboard token's first 8 characters>". Never shown to customers.
   const own = /^\/owner\s+(\S{8})$/.exec(text);
+  // Hacker checklist 12 Dec 2026: the code is 8 hex characters, so guesses are capped (5 an hour per chat, 20 an hour per business).
+  if (own && client.owner_code_hash && !((await L.rateHit(`tgowner:${chatId}`, 3600, 5)) && (await L.rateHit(`tgowner-c:${client.id}`, 3600, 20)))) {
+    ctx.sent = true;
+    await tg("sendMessage", { chat_id: chatId, text: "Too many tries. Please wait an hour, or ask Kalpa Labs for help." }).catch(() => {});
+    return [];
+  }
   if (own && client.owner_code_hash && L.keyHash(own[1].toLowerCase()) === client.owner_code_hash) {
     await L.db(`clients?id=eq.${client.id}`, { method: "PATCH", prefer: "return=minimal", body: { config: Object.assign({}, cfg, { owner_telegram_chat_id: chatId }) } });
     ctx.sent = true;

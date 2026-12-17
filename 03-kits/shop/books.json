@@ -1,0 +1,73 @@
+{
+ "_note": "Recommended books pages (/kits/books/<exam>/). Amazon.in rules (read 10 Dec 2026, affiliate-program.amazon.in help topic GQ5CMSPVXBXSFDFV + Operating Agreement 11.3.4): affiliate links may NOT go inside the kit files, PDFs or emails, only on a public website. So kits carry a plain link to these pages, and only these pages carry Amazon links. live=false: nothing links here until Akhil says go (CLAUDE.md rule 9). affiliate_tag stays empty until Akhil joins Amazon Associates himself; with it empty the links earn nothing and need no Ad label. Every book needs status VERIFIED (edition and ASIN opened on amazon.in by a person) before live=true.",
+ "live": false,
+ "base": "https://kalpalabs.dpdns.org/kits",
+ "affiliate_tag": "",
+ "checked": "2026-12-10",
+ "exams": {
+  "upsc-cse-2027": {
+   "short": "UPSC CSE 2027", "kit_ids": ["upsc-cse"],
+   "sources": ["https://vajiramandravi.com/upsc-exam/upsc-book-list/", "https://www.studyiq.com/articles/upsc-books-list", "https://testbook.com/upsc-civil-services/books"],
+   "free_first": "Read the NCERT books for classes 6 to 12 first: they are free on ncert.nic.in and every coaching list starts with them.",
+   "books": [
+    {"title": "Indian Polity", "author": "M. Laxmikanth", "publisher": "McGraw Hill", "edition": "8th edition (2025)", "asin": "9364447670", "for": "Prelims GS Paper I polity, Mains GS Paper II", "why": "Covers the Constitution article by article; the most named polity book in every list we read.", "status": "TO_VERIFY"},
+    {"title": "A Brief History of Modern India", "author": "Rajiv Ahir", "publisher": "Spectrum", "edition": "latest edition", "asin": "8179309479", "for": "Prelims modern history, Mains GS Paper I", "why": "Short, exam-sized chapters on 1757 to 1947 and the freedom struggle.", "status": "TO_VERIFY"},
+    {"title": "India's Struggle for Independence", "author": "Bipan Chandra and others", "publisher": "Penguin", "edition": "", "asin": "0140107819", "for": "Mains GS Paper I freedom struggle", "why": "Depth for answer writing once the short book is done.", "status": "TO_VERIFY"},
+    {"title": "Indian Economy", "author": "Ramesh Singh", "publisher": "McGraw Hill", "edition": "17th edition", "asin": "9364445449", "for": "Prelims economy, Mains GS Paper III", "why": "Explains planning, money, banking and the budget in one place.", "status": "TO_VERIFY"},
+    {"title": "Certificate Physical and Human Geography", "author": "G. C. Leong", "publisher": "Oxford", "edition": "", "asin": "0195628160", "for": "Prelims world geography, Mains GS Paper I", "why": "Climate, landforms and regions with clear diagrams.", "status": "TO_VERIFY"},
+    {"title": "Environment", "author": "Shankar IAS Academy", "publisher": "Shankar IAS", "edition": "11th edition", "asin": "B0DY22KLYV", "for": "Prelims ecology and environment, Mains GS Paper III", "why": "The usual single book for ecology, biodiversity and climate topics.", "status": "TO_VERIFY"},
+    {"title": "Indian Art and Culture", "author": "Nitin Singhania", "publisher": "McGraw Hill", "edition": "6th edition", "asin": "9364448790", "for": "Prelims art and culture, Mains GS Paper I", "why": "Architecture, painting, music and dance arranged the way questions ask them.", "status": "TO_VERIFY"},
+    {"title": "Lexicon for Ethics, Integrity and Aptitude", "author": "Niraj Kumar", "publisher": "Chronicle", "edition": "2026 edition", "asin": "B0G269ZXZN", "for": "Mains GS Paper IV", "why": "Short definitions of the ethics terms the paper uses.", "status": "TO_VERIFY"}
+   ]
+  },
+  "tgpsc-group2": {
+   "short": "TGPSC Group 2", "kit_ids": ["tgpsc-group-2"],
+   "sources": ["https://www.freshersnow.com/best-books-for-tspsc-group-2-exam/", "https://www.shreebooksquare.com/telugu-academy-books/", "https://targetgroups123.blogspot.com/2021/07/tspsc-group2-best-telugu-medium-books-2021-updated.html"],
+   "free_first": "Start with the official syllabus in your kit and the free Telangana government reports (Socio Economic Outlook) on telangana.gov.in.",
+   "books": [
+    {"title": "Telangana History and Culture", "author": "Telugu Akademi", "publisher": "Telugu Akademi", "edition": "Telugu medium", "asin": "8181803051", "for": "Paper II (history and culture)", "why": "The state's own textbook house; the base book most lists start from.", "status": "TO_VERIFY"},
+    {"title": "Telangana Movement and State Formation", "author": "Telugu Akademi", "publisher": "Telugu Akademi", "edition": "English medium", "asin": "8181803469", "for": "Paper IV (Telangana movement)", "why": "Covers 1948 to 2014 in the order the Paper IV syllabus uses.", "status": "TO_VERIFY"},
+    {"title": "Telangana Economy", "author": "Telugu Akademi", "publisher": "Telugu Akademi", "edition": "English medium", "asin": "8181803183", "for": "Paper III (economy)", "why": "State economy chapters that national economy books leave out.", "status": "TO_VERIFY"},
+    {"title": "Social Structure, Issues and Public Policies", "author": "Telugu Akademi", "publisher": "Telugu Akademi", "edition": "", "asin": "818180306X", "for": "Paper II (society)", "why": "Matches the third section of Paper II by name.", "status": "TO_VERIFY"},
+    {"title": "Telangana Regional Geography", "author": "Telugu Akademi", "publisher": "Telugu Akademi", "edition": "English medium, 2022", "asin": "818180757X", "for": "Paper I (general studies)", "why": "Rivers, soils and districts of Telangana for the geography questions.", "status": "TO_VERIFY"}
+   ]
+  },
+  "tgpsc-group3": {
+   "short": "TGPSC Group 3", "kit_ids": ["tgpsc-group-3"],
+   "sources": ["https://www.shreebooksquare.com/telugu-academy-books/", "https://www.freshersnow.com/best-books-for-tspsc-group-2-exam/", "https://targetgroups123.blogspot.com/2021/07/tspsc-group2-best-telugu-medium-books-2021-updated.html"],
+   "free_first": "Group 3 shares Papers I to III with Group 2: start with the official syllabus in your kit.",
+   "books": [
+    {"title": "Telangana History and Culture", "author": "Telugu Akademi", "publisher": "Telugu Akademi", "edition": "Telugu medium", "asin": "8181803051", "for": "Paper II (history and state formation)", "why": "The state's own textbook house; the base book most lists start from.", "status": "TO_VERIFY"},
+    {"title": "Telangana Economy", "author": "Telugu Akademi", "publisher": "Telugu Akademi", "edition": "English medium", "asin": "8181803183", "for": "Paper III (economy)", "why": "State economy chapters that national economy books leave out.", "status": "TO_VERIFY"},
+    {"title": "Social Structure, Issues and Public Policies", "author": "Telugu Akademi", "publisher": "Telugu Akademi", "edition": "", "asin": "818180306X", "for": "Paper II (society)", "why": "Matches the third section of Paper II by name.", "status": "TO_VERIFY"},
+    {"title": "Telangana Regional Geography", "author": "Telugu Akademi", "publisher": "Telugu Akademi", "edition": "English medium, 2022", "asin": "818180757X", "for": "Paper I (general studies)", "why": "Rivers, soils and districts of Telangana for the geography questions.", "status": "TO_VERIFY"}
+   ]
+  },
+  "ssc-cgl": {
+   "short": "SSC CGL", "kit_ids": ["ssc-cgl"],
+   "sources": ["https://www.oliveboard.in/blog/best-books-for-ssc-cgl/", "https://competition.careers360.com/articles/ssc-cgl-books"],
+   "free_first": "Old SSC papers are the best practice book and they are free: answer keys sit on ssc.gov.in.",
+   "books": [
+    {"title": "SSC Elementary and Advanced Mathematics", "author": "Kiran Think Tank", "publisher": "Kiran Prakashan", "edition": "2024 edition", "asin": "9361693123", "for": "Quantitative Aptitude (Tier I and II)", "why": "Old SSC maths questions sorted by chapter.", "status": "TO_VERIFY"},
+    {"title": "SSC Mathematics 7300+ (type-wise)", "author": "Rakesh Yadav", "publisher": "Rakesh Yadav Readers", "edition": "", "asin": "B08494DGPS", "for": "Quantitative Aptitude", "why": "Question types grouped so you can drill one kind at a time.", "status": "TO_VERIFY"},
+    {"title": "A Modern Approach to Verbal and Non-Verbal Reasoning", "author": "R. S. Aggarwal", "publisher": "S. Chand", "edition": "2026 edition", "asin": "B0GM7STLC8", "for": "General Intelligence and Reasoning", "why": "Every reasoning type in the CGL syllabus with worked examples.", "status": "TO_VERIFY"},
+    {"title": "English for General Competitions: Plinth to Paramount, Vol 1", "author": "Neetu Singh", "publisher": "KD Publication", "edition": "", "asin": "8193305361", "for": "English Comprehension", "why": "Grammar rules and error-spotting, the largest share of SSC English.", "status": "TO_VERIFY"},
+    {"title": "Lucent's General Knowledge", "author": "Lucent", "publisher": "Lucent", "edition": "15th edition (2026)", "asin": "B0FGDWQJX8", "for": "General Awareness", "why": "Static GK in one short book; add monthly current affairs from PIB.", "status": "TO_VERIFY"}
+   ]
+  },
+  "gate-2027-cs": {
+   "short": "GATE 2027 CS", "kit_ids": ["gate-2027-cs"],
+   "sources": ["https://gateatzeal.com/blogs/best-books-for-gate-cse-2027/", "https://testbook.com/gate-cs/best-books-for-preparation", "https://engineering.careers360.com/articles/what-are-best-books-for-gate-cse"],
+   "free_first": "Previous GATE papers are free on the GATE site and NPTEL lectures are free on nptel.ac.in: use them before buying.",
+   "books": [
+    {"title": "Introduction to Algorithms", "author": "Cormen, Leiserson, Rivest, Stein", "publisher": "MIT Press", "edition": "4th edition", "asin": "026204630X", "for": "Algorithms, Data Structures", "why": "The reference for proofs and time complexity.", "status": "TO_VERIFY"},
+    {"title": "Operating System Concepts", "author": "Silberschatz, Galvin, Gagne", "publisher": "Wiley", "edition": "10th edition", "asin": "935746056X", "for": "Operating System", "why": "Scheduling, deadlocks, memory and file systems as GATE asks them.", "status": "TO_VERIFY"},
+    {"title": "Database System Concepts", "author": "Silberschatz, Korth, Sudarshan", "publisher": "McGraw Hill", "edition": "7th edition", "asin": "9390727502", "for": "Databases", "why": "Relational algebra, normal forms and transactions.", "status": "TO_VERIFY"},
+    {"title": "Computer Networking: A Top-Down Approach", "author": "Kurose, Ross", "publisher": "Pearson", "edition": "8th edition", "asin": "9356061319", "for": "Computer Networks", "why": "Layer by layer, with the routing and TCP topics still in the 2027 syllabus.", "status": "TO_VERIFY"},
+    {"title": "Compilers: Principles, Techniques and Tools", "author": "Aho, Lam, Sethi, Ullman", "publisher": "Pearson", "edition": "2nd edition", "asin": "9332518661", "for": "Compiler Design", "why": "Parsing and syntax-directed translation.", "status": "TO_VERIFY"},
+    {"title": "Computer Organization and Embedded Systems", "author": "Hamacher and others", "publisher": "McGraw Hill", "edition": "6th edition", "asin": "9355323727", "for": "Computer Organization and Architecture", "why": "Pipelining, cache and memory hierarchy.", "status": "TO_VERIFY"},
+    {"title": "Discrete Mathematics and Its Applications", "author": "Kenneth Rosen", "publisher": "McGraw Hill", "edition": "8th edition", "asin": "9390727359", "for": "Engineering and Discrete Mathematics", "why": "Logic, sets, graphs and counting with many solved problems.", "status": "TO_VERIFY"}
+   ]
+  }
+ }
+}

@@ -179,7 +179,7 @@ def test_pattern_says_only_what_the_notice_says():
 
 
 def test_dates_say_only_what_dated_ssc_notices_say():
-    """On 5 Dec 2026 no coming CGL event has an official day, so every row is NOT_ANNOUNCED with no date. Days already past are told
+    """On 10 Dec 2026 (re-checked; first checked 5 Dec 2026) no coming CGL event has an official day, so every row is NOT_ANNOUNCED with no date. Days already past are told
     in the notes, each from a dated SSC notice (EXTRACTS 1, 4, 5, 6). They are not CONFIRMED rows: in this engine a CONFIRMED row
     is a coming day that sets reminders (tests/test_outputs.py::test_telegram) and, if named "exam", the study plan's end."""
     base = "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/"
@@ -202,7 +202,7 @@ def test_dates_say_only_what_dated_ssc_notices_say():
                  "came on 21 May 2026", "closed on 25 June 2026", "first 22 June"):
         assert said in notes, said
     days = set(re.findall(r"\b\d{1,2} (?:Jan|Feb|Mar|Apr|May|June|July|Aug|Sep|Oct|Nov|Dec)[a-z]* 2026|\b\d\d\.\d\d\.2026", notes))
-    assert days == {"28 Oct 2026", "4 Nov 2026", "7 Nov 2026", "5 Dec 2026", "21 May 2026", "25 June 2026", "04.11.2026", "23.06.2026"}, days
+    assert days == {"28 Oct 2026", "4 Nov 2026", "7 Nov 2026", "10 Dec 2026", "21 May 2026", "25 June 2026", "04.11.2026", "23.06.2026"}, days
 
 
 def test_sheet_and_app_carry_the_same_kit():
@@ -214,7 +214,7 @@ def test_sheet_and_app_carry_the_same_kit():
         assert [p for p in papers if p == s["paper"] or p.startswith(s["paper"] + ":")] == [pname]
     n = sum(len(s["topics"]) for s in YAML["subjects"])
     assert n == 117 and "Percentages" in _topics("Quantitative Aptitude")
-    assert str(YAML["checked_on"]) == "2026-12-05" and SHEET["checked"] == "2026-12-05"
+    assert str(YAML["checked_on"]) == "2026-12-10" and SHEET["checked"] == "2026-12-05"
     assert SHEET["sources"][0] == SHEET["official_url"] == "https://ssc.gov.in" and len(SHEET["sources"]) == 3
     assert all(u.startswith("https://ssc.gov.in") for u in SHEET["sources"]) and SHEET["sources"][2].endswith("Notice_of_adv_cgl_2026.pdf")
     assert set(SHEET["topic_videos"]) <= {t for _, s in _sections() for t in s["topics"]}

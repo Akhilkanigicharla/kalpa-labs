@@ -9,17 +9,17 @@ body: Telangana State Public Service Commission (TGPSC)
 category: state-govt
 official_site: https://www.tgpsc.gov.in
 languages: [en, te]
-checked_on: 2026-12-04
+checked_on: 2026-12-10
 
 stages:
-  - {name: "Paper I · General Studies and General Abilities (150 marks, objective)", name_te: "పేపర్ I · సాధారణ అధ్యయనాలు, సాధారణ సామర్థ్యాలు"}
-  - {name: "Paper II · History, Polity and Society (150 marks, objective)", name_te: "పేపర్ II · చరిత్ర, రాజనీతి, సమాజం"}
-  - {name: "Paper III · Economy and Development (150 marks, objective)", name_te: "పేపర్ III · ఆర్థిక వ్యవస్థ, అభివృద్ధి"}
-  - {name: "Paper IV · Telangana Movement and State Formation (150 marks, objective)", name_te: "పేపర్ IV · తెలంగాణ ఉద్యమం, రాష్ట్ర ఆవిర్భావం"}
+  - {name: "Paper I · General Studies and General Abilities (150 marks, objective, 2½ hours)", name_te: "పేపర్ I · సాధారణ అధ్యయనాలు, సాధారణ సామర్థ్యాలు"}
+  - {name: "Paper II · History, Polity and Society (150 marks, objective, 2½ hours)", name_te: "పేపర్ II · చరిత్ర, రాజనీతి, సమాజం"}
+  - {name: "Paper III · Economy and Development (150 marks, objective, 2½ hours)", name_te: "పేపర్ III · ఆర్థిక వ్యవస్థ, అభివృద్ధి"}
+  - {name: "Paper IV · Telangana Movement and State Formation (150 marks, objective, 2½ hours)", name_te: "పేపర్ IV · తెలంగాణ ఉద్యమం, రాష్ట్ర ఆవిర్భావం"}
   - {name: "Certificate verification", name_te: "ధ్రువపత్రాల పరిశీలన"}
 
 key_dates:
-  - {event: "Notification (new Group 2 recruitment)", event_te: "నోటిఫికేషన్", status: NOT_ANNOUNCED, date: null, source: "https://www.tgpsc.gov.in", note: "Not out as of 4 Dec 2026. Check tgpsc.gov.in."}
+  - {event: "Notification (new Group 2 recruitment)", event_te: "నోటిఫికేషన్", status: NOT_ANNOUNCED, date: null, source: "https://www.tgpsc.gov.in", note: "Not out as of 10 Dec 2026. Check tgpsc.gov.in."}
   - {event: "Online application opens", event_te: "ఆన్‌లైన్ దరఖాస్తు ప్రారంభం", status: NOT_ANNOUNCED, date: null, source: null, note: "Given in the notification."}
   - {event: "Last date to apply", event_te: "దరఖాస్తుకు చివరి తేదీ", status: NOT_ANNOUNCED, date: null, source: null, note: "Given in the notification."}
   - {event: "Hall ticket download", event_te: "హాల్ టికెట్ డౌన్‌లోడ్", status: NOT_ANNOUNCED, date: null, source: null, note: "Usually about a week before the exam."}

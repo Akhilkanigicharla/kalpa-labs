@@ -1,0 +1,336 @@
+[
+ {
+  "id": "ssc:pattern",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:paper0",
+  "verdict": "OK",
+  "problem": "Marks and subject names match Notice Para 13.8; topic counts are the kit's own split of Para 13.10 and match the official topic list.",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:paper1",
+  "verdict": "WRONG",
+  "problem": "Display bug: Section-IV reads 'None marks, 1 topics'. The DEST has no marks; it is a qualifying skill test (Notice Paras 13.9 table, 13.9.10.3). All other names and marks match the Notice: Maths 30x3=90, Reasoning 30x3=90, English 45x3=135, GA 25x3=75, CKT 20x3=60.",
+  "fix_en": "Tier-II Paper-I: Section-I A: Mathematical Abilities (90 marks, 10 topics); Section-I B: Reasoning and General Intelligence (90 marks, 6 topics); Section-II A: English Language and Comprehension (135 marks, 17 topics); Section-II B: General Awareness (75 marks, 3 topics); Section-III: Computer Knowledge Test (60 marks, qualifying, 6 topics); Section-IV: Data Entry Speed Test (qualifying, no marks, 1 topic)",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:paper2",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:guide0.0",
+  "verdict": "OK",
+  "problem": "Para 16.3 (Tier-I marks shortlist for Tier-II) and Para 16.10 (merit on Tier-II only). Telugu matches.",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:guide0.1",
+  "verdict": "OK",
+  "problem": "Para 13.8: '1 hour (with sectional timer of 15 minutes for each subject)', 25 Q / 50 marks each; Para 13.8.2: 0.50 per wrong answer. Telugu matches. (Scribe-eligible candidates get 15+5=20 minutes per subject; optional to add.)",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf",
+   "https://www.careerpower.in/ssc-cgl.html"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:guide0.2",
+  "verdict": "OK",
+  "problem": "Para 13.8.1. Telugu matches.",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:guide0.3",
+  "verdict": "OK",
+  "problem": "Para 13.9 table and 13.9.8. Telugu matches.",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:guide0.4",
+  "verdict": "OK",
+  "problem": "Paras 13.9.9, 13.9.10.3, 16.6, 16.14. Telugu matches.",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:guide0.5",
+  "verdict": "OK",
+  "problem": "Para 16.1. Note: the same minimum also applies to Section-III (Computer test), Paper-II and Paper-III; the claim is not false, only incomplete. Telugu matches.",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:guide0.6",
+  "verdict": "OK",
+  "problem": "Para 13.2 (procedure of Notice dated 02-06-2025; normalised scores used for merit and cut-offs). Telugu matches.",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:guide0.7",
+  "verdict": "OK",
+  "problem": "Para 13.9.3 (JSO and Statistical Investigator Grade-II). Telugu matches.",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:guide1.0",
+  "verdict": "WRONG",
+  "problem": "30 Sep to 30 Oct 2026 was the schedule in SSC's notice of 12.09.2026. SSC's notice of 04.11.2026 says Tier-I was actually conducted from 30.09.2026 to 28.10.2026. The kit's own key_dates (ssc:date0) already says 28 Oct, so the guide contradicts it.",
+  "fix_en": "Tier I of CGL 2026 was held from 30 September to 28 October 2026.",
+  "fix_te": "CGL 2026 టైర్ I పరీక్ష 2026 సెప్టెంబర్ 30 నుంచి అక్టోబర్ 28 వరకు జరిగింది.",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/writeup_04112026.pdf",
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Important%20Notice%202026_cgle_2026_12092026.pdf",
+   "https://vocab24.com/ssc-cgl/result",
+   "https://career.aglasem.com/ssc/ssc-cgl/result"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:guide1.1",
+  "verdict": "OK",
+  "problem": "ssc.gov.in itself is blocked from this checker's network; third-party trackers (vocab24 notice-board check of 12 Dec 2026, Careerpower 3 Dec 2026) confirm no Tier-II date notified as of 12 Dec 2026. Telugu matches. Consider updating the check date.",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://vocab24.com/ssc-cgl/result",
+   "https://career.aglasem.com/ssc/ssc-cgl/result",
+   "https://www.careerpower.in/ssc-cgl.html"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "ssc:guide1.2",
+  "verdict": "OK",
+  "problem": "Telugu matches.",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:guide2.0",
+  "verdict": "OK",
+  "problem": "15 min = 900 s / 25 = 36 s. Para 13.8. Telugu matches.",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:guide2.1",
+  "verdict": "OK",
+  "problem": "Study advice; CBE confirmed (Para 13.1). Telugu matches.",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:guide2.2",
+  "verdict": "OK",
+  "problem": "Study advice, no factual content. Telugu matches.",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:guide3.0",
+  "verdict": "OUTDATED",
+  "problem": "Para 13 and 16 citation is correct. But the Tier I dates now given (held 30 Sep to 28 Oct) come from SSC's notice of 04.11.2026, not the 12.09.2026 schedule notice (which said 30 Sep to 30 Oct). The list of media outlets 'reporting' it cannot be verified for all four and is not needed when the SSC notices are cited.",
+  "fix_en": "Pattern, minus marks, qualifying marks and selection: SSC's notice for the Combined Graduate Level Examination, 2026 (paragraphs 13 and 16). Tier I dates: SSC's notice of 12 September 2026 (schedule) and SSC's notice of 4 November 2026 (dates the exam was actually held).",
+  "fix_te": "పరీక్ష విధానం, మైనస్ మార్కులు, అర్హత మార్కులు, ఎంపిక: కంబైన్డ్ గ్రాడ్యుయేట్ లెవెల్ ఎగ్జామినేషన్, 2026 కోసం SSC నోటీసు (పేరా 13, 16). టైర్ I తేదీలు: 2026 సెప్టెంబర్ 12 నాటి SSC నోటీసు (షెడ్యూల్), 2026 నవంబర్ 4 నాటి SSC నోటీసు (పరీక్ష వాస్తవంగా జరిగిన తేదీలు).",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf",
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Important%20Notice%202026_cgle_2026_12092026.pdf",
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/writeup_04112026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:stage0",
+  "verdict": "OK",
+  "problem": "Para 13.8, 13.8.2, 16.3.",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf",
+   "https://www.careerpower.in/ssc-cgl.html"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:stage1",
+  "verdict": "OK",
+  "problem": "Para 13.9 table, 13.9.5.1-13.9.5.4, 13.9.8, 13.9.9.",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:stage2",
+  "verdict": "OK",
+  "problem": "Para 13.9.5.6, 13.9.10.2, 13.9.10.3.",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:stage3",
+  "verdict": "OK",
+  "problem": "Para 13.9 table, 13.9.3, 13.9.8.",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:stage4",
+  "verdict": "OK",
+  "problem": "Para 13.9 table, 13.9.3, 13.9.8.",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ssc:stage5",
+  "verdict": "OK",
+  "problem": "Para 16.7 (online option form); Para 15.1 per WebFetch of the Notice: 'Document Verification (DV) will be conducted by the User Departments/Organizations after declaration of the final result.' (para 15 not in the saved extract; read via fetch tool, not line-checked).",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "ssc:date0",
+  "verdict": "OK",
+  "problem": "Held 30.09-28.10.2026, answer-key challenge 04.11.2026 (9 PM) to 07.11.2026 (9 PM) confirmed in SSC notice of 04.11.2026. Result still not declared as of 12 Dec 2026 per vocab24 (SSC notice board checked 12 Dec) and Careerpower (3 Dec); ssc.gov.in notice board itself not readable from this checker.",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/writeup_04112026.pdf",
+   "https://vocab24.com/ssc-cgl/result",
+   "https://career.aglasem.com/ssc/ssc-cgl/result",
+   "https://www.careerpower.in/ssc-cgl.html"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "ssc:date1",
+  "verdict": "OK",
+  "problem": "Notice page 1: Tier-II tentative 'December, 2026'. No Tier-II schedule notice found as of 12 Dec 2026 (third-party trackers; ssc.gov.in board not directly readable).",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf",
+   "https://vocab24.com/ssc-cgl/result",
+   "https://www.careerpower.in/ssc-cgl.html"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "ssc:date2",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://vocab24.com/ssc-cgl/result",
+   "https://career.aglasem.com/ssc/ssc-cgl/result"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "ssc:date3",
+  "verdict": "OK",
+  "problem": "Notice dated 21.05.2026; window 21.05-22.06.2026, reopened 23.06.2026 (23:00) to 25.06.2026 (23:00) by notice of 23.06.2026. No CGL 2027 notice/calendar found as of 12 Dec 2026 (PW page of 12 Dec 2026: 2027 calendar awaited).",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf",
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/CGLE_Reopen_23062026.pdf",
+   "https://www.pw.live/ssc/exams/ssc-exam-calender-2027"
+  ],
+  "confidence": "medium"
+ }
+]

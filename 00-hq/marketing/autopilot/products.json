@@ -1,0 +1,13 @@
+{
+ "_note": "Promotion gate (Akhil, 13 Dec 2026: no promotion of products that are not production grade). A product is promoted only when grade is 'pass', checked_at is within max_age_days, evidence is filled and link is set. The production-grade check writes grade/checked_at/evidence here; nothing else may set 'pass'. Everything else gets only no-product 'audience' posts (tips, no offer, no link to the product).",
+ "max_age_days": 30,
+ "products": {
+  "hq-site": {"world": "hq", "name": "Kalpa Labs website", "link": "https://kalpalabs.dpdns.org/", "pitch": "Small tools for exam aspirants and small businesses in Hyderabad, in Telugu and English.", "grade": "unchecked", "checked_at": null, "evidence": ""},
+  "b3-tracker": {"world": "b3", "name": "Free exam study tracker", "link": "https://kalpalabs.dpdns.org/kits/", "pitch": "A free study tracker for Telugu state and central exams, in Telugu, English and Hindi.", "grade": "unchecked", "checked_at": null, "evidence": ""},
+  "b3-kits": {"world": "b3", "name": "Kalpa exam kits", "link": null, "pitch": "Exam kits with a study plan, tracker and revision method for one exam.", "grade": "unchecked", "checked_at": null, "evidence": ""},
+  "b1-botbhai-pilot": {"world": "b1", "name": "BotBhai free 14-day pilot", "link": "https://kalpalabs.dpdns.org/#signup", "pitch": "A booking and enquiry assistant for salons, gyms and real estate offices that replies in Telugu and English.", "grade": "unchecked", "checked_at": null, "evidence": ""},
+  "b4-tab-lifeboat": {"world": "b4", "name": "Tab Lifeboat", "link": null, "pitch": "A Chrome extension that saves your tabs and tab groups so a crash or update doesn't lose them.", "grade": "unchecked", "checked_at": null, "evidence": ""},
+  "b6-ai-cost-audit": {"world": "b6", "name": "AI cost and guardrails consulting", "link": null, "pitch": "An audit of what your AI features cost per customer, with guardrails set up.", "grade": "unchecked", "checked_at": null, "evidence": ""},
+  "b8-kalpa-qr": {"world": "b8", "name": "Kalpa QR", "link": null, "pitch": "Free static QR codes, including UPI, that never expire.", "grade": "unchecked", "checked_at": null, "evidence": ""}
+ }
+}

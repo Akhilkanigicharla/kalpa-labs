@@ -29,10 +29,13 @@ def feed(world, day, root=ROOT, recipes=None):
         if tid in ids:
             continue
         task = {"id": tid, "world": world, "priority": r.get("priority", "P2"), "owner": r["owner"],
-                "title": r["title"], "details": r["details"], "read": r.get("read", []), "status": "todo",
+                "title": r["title"], "details": r["details"], "status": "todo",
+                # A491: "read_optional" = files that may not exist yet (e.g. draft legal pages before their PR merges)
+                "read": r.get("read", []) + [p for p in r.get("read_optional", []) if os.path.exists(os.path.join(root, p.split("#L")[0]))],
                 "created": f"{day:%Y-%m-%d}T00:00:00Z", "recurring": r["key"]}
-        if r.get("playbook"):
-            task["playbook"] = r["playbook"]
+        for f in ("playbook", "kind", "context_chars", "min_items"):  # A479: kind picks the model route
+            if r.get(f):
+                task[f] = r[f]
         queue.append(task)
         added.append(tid)
         open_n += 1

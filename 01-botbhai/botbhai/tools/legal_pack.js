@@ -50,7 +50,9 @@ const page = (slug, title, te, body) => `<!DOCTYPE html>
 <title>${esc(title)} · BotBhai</title>
 <meta name="description" content="${esc(title)}: BotBhai by ${KALPA.name}, in plain English.">
 <link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/tap.css">
 <style>${CSS}</style>
+<script src="/tap.js" defer></script>
 </head>
 <body>
 <main id="main">

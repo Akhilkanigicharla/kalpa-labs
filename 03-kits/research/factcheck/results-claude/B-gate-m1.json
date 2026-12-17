@@ -1,0 +1,433 @@
+[
+ {
+  "id": "gate-2027-cs:mem0",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Rosen, Discrete Mathematics and Its Applications (7th ed.), Ch.1 logic and quantifier negation",
+   "computed by checker B: brute-force python script (relations, Boolean identities, flip-flops, two's complement, Booth, MUX, recurrences)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem1",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Rosen, Discrete Mathematics and Its Applications (7th ed.), Ch.9 relations; counts brute-forced for n=3",
+   "computed by checker B: brute-force python script (relations, Boolean identities, flip-flops, two's complement, Booth, MUX, recurrences)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem2",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Gallian, Contemporary Abstract Algebra, Lagrange's theorem and corollaries",
+   "computed by checker B: brute-force python script (relations, Boolean identities, flip-flops, two's complement, Booth, MUX, recurrences)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem3",
+  "verdict": "WRONG",
+  "problem": "Minor but exam-relevant: e <= 3v - 6 holds only for SIMPLE connected planar graphs with v >= 3 (Rosen, Corollary 1 of Euler's formula). A planar multigraph, e.g. 3 vertices with 10 parallel edges, breaks it. Everything else (handshake lemma, tree edges, Euler's formula, bipartite/odd cycle, K_n edges and chromatic number, perfect matching parity) is correct.",
+  "fix_en": "Sum of degrees = 2 × edges, so the number of odd-degree vertices is even. A tree on n vertices has n − 1 edges. Connected planar graph: v − e + f = 2; if it is also simple and v ≥ 3, then e ≤ 3v − 6. Bipartite means no odd cycle, and 2 colours are enough. The complete graph K_n has n(n − 1)/2 edges and needs n colours. A perfect matching needs an even number of vertices.",
+  "fix_te": "",
+  "sources": [
+   "Rosen, Discrete Mathematics and Its Applications (7th ed.), Sec 10.7, Euler's formula and Corollary 1 (connected planar simple graph, v >= 3)",
+   "computed by checker B: counter-example 3-vertex multigraph"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem4",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Rosen, Ch.6 and Ch.8 (counting, derangements, generating functions); derangement formula brute-forced n=1..7",
+   "computed by checker B: brute-force python script (relations, Boolean identities, flip-flops, two's complement, Booth, MUX, recurrences)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem5",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Standard linear algebra (Strang, Introduction to Linear Algebra)",
+   "computed by checker B: brute-force python script (relations, Boolean identities, flip-flops, two's complement, Booth, MUX, recurrences)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem6",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Strang, Introduction to Linear Algebra, eigenvalues and LU",
+   "computed by checker B: brute-force python script (relations, Boolean identities, flip-flops, two's complement, Booth, MUX, recurrences)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem7",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Standard calculus (Thomas' Calculus): MVT, L'Hopital, second derivative test",
+   "computed by checker B: brute-force python script (relations, Boolean identities, flip-flops, two's complement, Booth, MUX, recurrences)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem8",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Standard probability (Ross, A First Course in Probability)",
+   "computed by checker B: brute-force python script (relations, Boolean identities, flip-flops, two's complement, Booth, MUX, recurrences)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem9",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Standard statistics definitions",
+   "computed by checker B: brute-force python script (relations, Boolean identities, flip-flops, two's complement, Booth, MUX, recurrences)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem10",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Ross, A First Course in Probability: conditional probability, Bayes",
+   "computed by checker B: brute-force python script (relations, Boolean identities, flip-flops, two's complement, Booth, MUX, recurrences)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem11",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Mano, Digital Design; identities verified by truth table",
+   "computed by checker B: brute-force python script (relations, Boolean identities, flip-flops, two's complement, Booth, MUX, recurrences)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem12",
+  "verdict": "WRONG",
+  "problem": "Group sizes listed as '1, 2, 4 or 8 cells' leave out 16 (all cells of a 4-variable map, and larger groups in 5/6-variable maps). Rule should be: any power of 2. Rest (Gray-code labels, wrap-around, 2^k cells remove k variables, essential prime implicant definition) is correct.",
+  "fix_en": "Karnaugh map: neighbouring cells differ in one bit, so label rows and columns 00, 01, 11, 10. Group the 1s in rectangles of a power of 2 cells (1, 2, 4, 8, 16), as large as possible; the edges wrap around. A group of 2^k cells removes k variables. Take essential prime implicants first: each covers a 1 that no other prime implicant covers. The tabular method does the same pairing in a table.",
+  "fix_te": "",
+  "sources": [
+   "Mano, Digital Design (K-map simplification)"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "gate-2027-cs:mem13",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Mano, Digital Design; full adder and 4:1 MUX for all 256 3-variable functions verified by computation",
+   "computed by checker B: brute-force python script (relations, Boolean identities, flip-flops, two's complement, Booth, MUX, recurrences)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem14",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Mano, Digital Design; JK/SR characteristic equations and Johnson counter verified by simulation",
+   "computed by checker B: brute-force python script (relations, Boolean identities, flip-flops, two's complement, Booth, MUX, recurrences)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem15",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "IEEE 754-2008 binary32/binary64 formats; overflow rule verified exhaustively for 6-bit",
+   "computed by checker B: brute-force python script (relations, Boolean identities, flip-flops, two's complement, Booth, MUX, recurrences)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem16",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Hamacher/Vranesic/Zaky, Computer Organization: addressing modes",
+   "computed by checker B: brute-force python script (relations, Boolean identities, flip-flops, two's complement, Booth, MUX, recurrences)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem17",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Hamacher et al., Computer Organization; Booth multiplication verified exhaustively for 6-bit signed operands",
+   "computed by checker B: brute-force python script (relations, Boolean identities, flip-flops, two's complement, Booth, MUX, recurrences)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem18",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Hamacher et al., Computer Organization: hardwired control",
+   "computed by checker B: brute-force python script (relations, Boolean identities, flip-flops, two's complement, Booth, MUX, recurrences)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem19",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Hamacher et al., Computer Organization: microprogrammed control; ceil(log2(m+1)) checked",
+   "computed by checker B: brute-force python script (relations, Boolean identities, flip-flops, two's complement, Booth, MUX, recurrences)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem20",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Hamacher et al. / Hennessy-Patterson: average memory access time",
+   "computed by checker B: brute-force python script (relations, Boolean identities, flip-flops, two's complement, Booth, MUX, recurrences)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem21",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Hennessy-Patterson, Computer Architecture: cache address fields",
+   "computed by checker B: brute-force python script (relations, Boolean identities, flip-flops, two's complement, Booth, MUX, recurrences)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem22",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Hamacher et al., Computer Organization: interrupts and DMA",
+   "computed by checker B: brute-force python script (relations, Boolean identities, flip-flops, two's complement, Booth, MUX, recurrences)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem23",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Hennessy-Patterson: pipelining and hazards",
+   "computed by checker B: brute-force python script (relations, Boolean identities, flip-flops, two's complement, Booth, MUX, recurrences)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem24",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "ISO C11 6.5p2 (unsequenced side effects are undefined); K&R",
+   "computed by checker B: brute-force python script (relations, Boolean identities, flip-flops, two's complement, Booth, MUX, recurrences)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem25",
+  "verdict": "WRONG",
+  "problem": "'With memoisation it makes about n' calls is loose: the usual top-down memoised fib(n) makes 2n − 1 calls (computed: 9 calls for n=5, 19 for n=10, 39 for n=20); what is about n (n + 1) is the number of distinct values computed. GATE asks exact call counts, so a student could lose marks. Hanoi 2^n − 1 and naive exponential calls verified.",
+  "fix_en": "Every recursive function needs a base case and a step that moves towards it. Draw the recursion tree: count the calls for time and the depth for stack space. Tail recursion (the call is the last action) can be turned into a loop. Naive Fibonacci makes an exponential number of calls; with memoisation each value is computed only once, so the time is O(n) (the usual top-down version makes 2n − 1 calls). Towers of Hanoi with n discs needs 2^n − 1 moves.",
+  "fix_te": "",
+  "sources": [
+   "computed by checker B: counted calls of top-down memoised Fibonacci (n=5,10,20 -> 9,19,39) and naive (15,177,21891)",
+   "CLRS, Introduction to Algorithms, Ch.15 memoization"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "gate-2027-cs:mem26",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Standard data structures text (Weiss / Tanenbaum)",
+   "computed by checker B: brute-force python script (relations, Boolean identities, flip-flops, two's complement, Booth, MUX, recurrences)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem27",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "Standard data structures text; Floyd cycle detection",
+   "computed by checker B: brute-force python script (relations, Boolean identities, flip-flops, two's complement, Booth, MUX, recurrences)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem28",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "CLRS, Introduction to Algorithms, Ch.6 heaps and Ch.12 BSTs",
+   "computed by checker B: brute-force python script (relations, Boolean identities, flip-flops, two's complement, Booth, MUX, recurrences)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem29",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "CLRS Ch.22: BFS, DFS, topological sort",
+   "computed by checker B: brute-force python script (relations, Boolean identities, flip-flops, two's complement, Booth, MUX, recurrences)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem30",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "CLRS Ch.2,6,7,8,11: sorting lower bound, hashing",
+   "computed by checker B: brute-force python script (relations, Boolean identities, flip-flops, two's complement, Booth, MUX, recurrences)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem31",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "CLRS Ch.3-4: asymptotics and master theorem; recurrences checked numerically",
+   "computed by checker B: brute-force python script (relations, Boolean identities, flip-flops, two's complement, Booth, MUX, recurrences)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem32",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "CLRS Ch.16, 23, 24: greedy algorithms",
+   "computed by checker B: brute-force python script (relations, Boolean identities, flip-flops, two's complement, Booth, MUX, recurrences)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem33",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "CLRS Ch.15, 24, 25: dynamic programming costs",
+   "computed by checker B: brute-force python script (relations, Boolean identities, flip-flops, two's complement, Booth, MUX, recurrences)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem34",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "CLRS Ch.4 and 9.1 (max-min in 3*floor(n/2) comparisons); log2 7=2.807, log2 3=1.585 computed; max-min pair method counted",
+   "computed by checker B: brute-force python script (relations, Boolean identities, flip-flops, two's complement, Booth, MUX, recurrences)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate-2027-cs:mem35",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "CLRS Ch.23-25: MST and shortest-path running times",
+   "computed by checker B: brute-force python script (relations, Boolean identities, flip-flops, two's complement, Booth, MUX, recurrences)"
+  ],
+  "confidence": "high"
+ }
+]

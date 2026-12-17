@@ -494,5 +494,116 @@
   "playbook": "support-legal-compliance-checker",
   "updated": "2026-12-11T18:41:45Z",
   "output": "00-hq/knowledge/R-b4-faq-20261212.md"
+ },
+ {
+  "id": "R-b4-enhance-20261213",
+  "world": "b4",
+  "priority": "P2",
+  "owner": "Pixel",
+  "title": "Weekly: 3 customer-visible improvements for 04-extensions",
+  "details": "From the UX check and README, pick 3 improvements a real customer on a 390 px phone would notice (clearer copy, empty/loading/error states, fewer taps, Telugu/Hindi support). Each: what to change, where, and how to test it on a phone. No new colours or fonts (Kalpa design system).",
+  "read": [
+   "04-extensions/design/ux-check.md",
+   "04-extensions/README.md"
+  ],
+  "status": "review",
+  "created": "2026-12-13T00:00:00Z",
+  "recurring": "enhance",
+  "updated": "2026-12-12T19:54:03Z",
+  "kind": "indic",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/R-b4-enhance-20261213.md"
+ },
+ {
+  "id": "R-b4-outreach-20261213",
+  "world": "b4",
+  "priority": "P1",
+  "owner": "Doot",
+  "title": "Outreach drafts for Tab Lifeboat (first-10-customers plan)",
+  "details": "Follow the first-10 plan for b4 in the go-to-market sheet. Write two helpful answers for public questions about losing Chrome tabs after a crash, each solving the problem fully first and mentioning Tab Lifeboat once with 'I made this'. Legal in India: no cold calls or SMS (TRAI), WhatsApp only to people who opted in, no scraping of Google Maps, Justdial or Instagram, disclose that Kalpa Labs made the product. Use no personal names or numbers; leave [name] placeholders. Under 80 words per message. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
+  "read": [
+   "00-hq/marketing/gtm/README.md",
+   "04-extensions/README.md"
+  ],
+  "status": "review",
+  "created": "2026-12-13T00:00:00Z",
+  "recurring": "outreach",
+  "playbook": "sales-offer-lead-gen-strategist",
+  "updated": "2026-12-12T20:09:37Z",
+  "kind": "reasoning",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "tries": 2,
+  "output": "00-hq/knowledge/R-b4-outreach-20261213.md"
+ },
+ {
+  "id": "R-b4-listing-20261217",
+  "world": "b4",
+  "priority": "P2",
+  "owner": "Lifeboat",
+  "title": "Tab Lifeboat: 3 store-listing or feedback-form improvements for worldwide users",
+  "details": "Most installs are from Romania. Suggest 3 concrete, testable improvements (listing text, screenshots order, feedback form question) and one Romanian-language line to test. Ground it in BUSINESS.md.",
+  "status": "todo",
+  "read": [
+   "04-extensions/BUSINESS.md",
+   "04-extensions/README.md"
+  ],
+  "created": "2026-12-17T00:00:00Z",
+  "recurring": "listing",
+  "playbook": "marketing-growth-hacker",
+  "updated": "2026-12-17T13:12:12Z",
+  "kind": "copy",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 3,
+   "complete": 2,
+   "rules": 3
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Remove Section 4 (Romanian); task asks for 3 improvements, not 4, and this section is negative space.\n- Change \"14-day pilot\" to \"14-day refund\" in Variant B; BUSINESS.md specifies a 14-day refund policy, not a pilot for this product.\n- Mark \"unlimited saves\" as UNVERIFIED or remove; only \"3 spaces\" is verified in COMPANY FACTS.\n- Remove \"Verified by Kalpa Labs\" from screenshot suggestion; store badges are issued by the store, not the developer.\n- Clarify that A/B testing store listings is not natively supported by Chrome Web Store; suggest sequential testing or landing page testing instead."
+ },
+ {
+  "id": "R-b4-security-20261217",
+  "world": "b4",
+  "priority": "P1",
+  "owner": "Guard",
+  "title": "Weekly security + engineering review of 04-extensions (from its eng-check)",
+  "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
+  "status": "todo",
+  "read": [
+   "04-extensions/design/eng-check.md",
+   "04-extensions/README.md"
+  ],
+  "created": "2026-12-17T00:00:00Z",
+  "recurring": "security",
+  "playbook": "testing-reality-checker",
+  "updated": "2026-12-17T13:10:51Z",
+  "kind": "review",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 3,
+   "complete": 4,
+   "rules": 5
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Mark any statements about `manifest.json` CSP, security‑header presence, or test file contents as **UNVERIFIED** (or delete them) because they are not in the provided repo files.  \n- Remove or re‑phrase the “grep … shows …” claims; they assert file contents that cannot be verified.  \n- Change any “Add row …” or “Add evidence line …” suggestions that cite specific file paths or test names to a generic recommendation without asserting the existence of those files.  \n- Ensure all factual claims are either directly supported by the repo snippet or labeled UNVERIFIED.  \n- Keep the review concise and in English (or the requested language) without adding unverified details."
  }
 ]

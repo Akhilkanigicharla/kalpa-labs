@@ -1,0 +1,362 @@
+[
+ {
+  "id": "ssc-cgl:mem40",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (standard profit-loss conventions) + computation: SP 120 at +/-20% gives 4% loss = 20^2/100; 900 g for 1 kg gives 11.11% = 100/900x100",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem41",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook + computation: 20%+10% successive = 28% (1-0.8x0.9); CP100, P20, D20 gives MP150 = 100x120/80",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem42",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation 5000x12 = 6000x10 = 60000; textbook partnership rule",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem43",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation: c=10,d=20,m=14 ratio 6:4 gives mean 14; 40 L, 4 L taken twice gives 32.4 = 40x0.9^2; textbook",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem44",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (unit conversion, relative speed, boats and streams b=(D+U)/2, s=(D-U)/2)",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem45",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation 30/(3+2)=6; textbook (pipes, MDH/W rule)",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem46",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation: identities checked numerically at several values (residuals ~1e-15); textbook NCERT algebra",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem47",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook NCERT Class 10 Ch 3 (pair of linear equations consistency conditions); intercept/area formulas derived",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem48",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook + computation: equilateral side 1 gives r=0.2887=1/(2*sqrt3), R=0.5774=1/sqrt3 from r=area/s, R=abc/(4 area)",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem49",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook NCERT Class 9/10 congruence and similarity (BPT, area ratio k^2)",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem50",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook NCERT Class 9/10 circles + computation of common tangent lengths (d=10, r 4 and 2: 9.80 and 8)",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem51",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook mensuration and polygon formulas",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem52",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook NCERT Class 10 surface areas and volumes",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem53",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook NCERT Class 10 surface areas and volumes",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem54",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation: tetrahedron with vertices (1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1), edge 2*sqrt2: volume 2.667 = a^3/(6 sqrt2), surface 13.856 = sqrt3 a^2; textbook pyramid formulas",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem55",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook NCERT Class 10/11 trigonometry + computation 180/pi = 57.296",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem56",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook NCERT trigonometric identities and complementary angles",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem57",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook NCERT Class 10 heights and distances (tan 60 = sqrt3, tan 30 = 1/sqrt3)",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem58",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation 360/100 = 3.6, 18/3.6 = 5; textbook statistics (histogram, frequency polygon)",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem59",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "https://getitwriteonline.com/agreement-neither-either-each/ (opened: each/either/neither singular; either/or, neither/nor agree with nearer subject); textbook grammar",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem60",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "study advice, no checkable fact; consistent with comprehension topic in saved official text /home/claude/kalpa-labs/03-kits/research/official/ssc-cgl-official-2026.txt (SSC CGL 2026 Notice, Paras 13.8.1, 13.10, 13.11)",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem61",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "saved official text /home/claude/kalpa-labs/03-kits/research/official/ssc-cgl-official-2026.txt (SSC CGL 2026 Notice, Paras 13.8.1, 13.10, 13.11): 13.8.1 'Tier-I will consist of Objective Type, Multiple choice questions'; 13.10.4 English Comprehension includes 'writing ability'",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem62",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation: 72 has 12 divisors; 56 mod 5 = 1; n=10 sums 55, 100, 110; 27/99 = 0.2727",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem63",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation: ln2/ln1.08 = 9.006 vs 72/8 = 9; avg of 10,20,30 plus 40 = 25 both ways; textbook interest rules",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem64",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation 150 x 0.8 = 120, profit 20 on 100; textbook",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem65",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook algebra (AM-GM for x+1/x; sum of squares of differences); surd identity",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem66",
+  "verdict": "OK",
+  "problem": "Minor wording only, not an error: English 'equals the two opposite interior angles' is clearer as 'equals the sum of the two opposite interior angles'; Telugu already says sum (మొత్తానికి).",
+  "fix_en": "An exterior angle of a triangle equals the sum of the two opposite interior angles.",
+  "fix_te": "",
+  "basis": "computation: numeric triangle (angles 60.3, 81.9, 37.9) gives BIC=90+A/2, BOC=2A, BHC=180-A exactly; textbook (exterior angle theorem, alternate segment theorem)",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem67",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation: 1.1^2 = 1.21, 1.1^3 = 1.331; path 10x6 field, w=1: 36 = 2w(l+b+2w)",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem68",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation: 3 sin+4 cos range -5..5; 3 sin^2+4 cos^2 range 3..4; sin cos and sec-tan identities checked at theta=0.7 rad",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem69",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook (percentage change, pie chart value); rest is study advice",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem70",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation: data 2,4,4,4,5,5,7,9 SD 2; +5 keeps SD 2; x(-3) gives mean -15, SD 6; textbook NCERT empirical relation mode = 3 median - 2 mean",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem71",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation: 6 of 36 two-dice outcomes sum to 7; textbook NCERT probability and standard 52-card deck",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem72",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "topic list matches saved official text /home/claude/kalpa-labs/03-kits/research/official/ssc-cgl-official-2026.txt (SSC CGL 2026 Notice, Paras 13.8.1, 13.10, 13.11) 13.11.2.1; content is solving technique",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem73",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "topic list matches saved official text /home/claude/kalpa-labs/03-kits/research/official/ssc-cgl-official-2026.txt (SSC CGL 2026 Notice, Paras 13.8.1, 13.10, 13.11) 13.11.2.1; content is solving technique",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem74",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "computation of squares, cubes, primes, triangular numbers; topic matches saved official text /home/claude/kalpa-labs/03-kits/research/official/ssc-cgl-official-2026.txt (SSC CGL 2026 Notice, Paras 13.8.1, 13.10, 13.11) 13.11.2.1",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem75",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "topic list matches saved official text /home/claude/kalpa-labs/03-kits/research/official/ssc-cgl-official-2026.txt (SSC CGL 2026 Notice, Paras 13.8.1, 13.10, 13.11) 13.11.2.1; content is solving technique",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem76",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook reasoning conventions (mirror vs water image, paper folding); topics match saved official text /home/claude/kalpa-labs/03-kits/research/official/ssc-cgl-official-2026.txt (SSC CGL 2026 Notice, Paras 13.8.1, 13.10, 13.11) 13.11.2.1",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem77",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "topics (critical thinking, emotional and social intelligence) match saved official text /home/claude/kalpa-labs/03-kits/research/official/ssc-cgl-official-2026.txt (SSC CGL 2026 Notice, Paras 13.8.1, 13.10, 13.11) 13.11.2.1; content is solving technique",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem78",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook etymology: Latin bene 'well/good', mal- 'bad'; study advice",
+  "confidence": "high"
+ },
+ {
+  "id": "ssc-cgl:mem79",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "basis": "textbook English grammar (traditional eight parts of speech, subjunctive were, since/for, did + base verb)",
+  "confidence": "high"
+ }
+]

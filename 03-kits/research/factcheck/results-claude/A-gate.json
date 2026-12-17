@@ -1,0 +1,520 @@
+[
+ {
+  "id": "gate:stage0",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate:stage1",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate:stage2",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate:date0",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://gate2027.iitm.ac.in/important_dates",
+   "https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate:date1",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://gate2027.iitm.ac.in/important_dates",
+   "https://gate2027.iitm.ac.in/"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate:date2",
+  "verdict": "WRONG",
+  "problem": "Dates and session times are right (brochure section 3 and the official dates page, read again 12 Dec 2026). But 'one session per paper' is wrong: the brochure says some papers may be held in multiple sessions and each candidate sits only one of them. The CS paper ran in two sessions (CS-1 and CS-2) in 2024, 2025 and 2026, as the official download page shows, so CS may well be split again.",
+  "fix_en": "Exam day (each candidate writes in only one session; some papers, CS in recent years, run in more than one session; your date and session are on the admit card): status CONFIRMED, date 2027-02-06. Official important-dates page and Information Brochure (revised 17 Oct 2026), read 5 Dec 2026. Sessions: 9:30 AM to 12:30 PM and 2:30 PM to 5:30 PM. The paper-wise schedule was not on the official site on 5 Dec 2026. All dates are liable to change.",
+  "fix_te": "",
+  "sources": [
+   "https://gate2027.iitm.ac.in/important_dates",
+   "https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf",
+   "https://gate2027.iitm.ac.in/download"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate:date3",
+  "verdict": "WRONG",
+  "problem": "Dates and session times are right (brochure section 3 and the official dates page, read again 12 Dec 2026). But 'one session per paper' is wrong: the brochure says some papers may be held in multiple sessions and each candidate sits only one of them. The CS paper ran in two sessions (CS-1 and CS-2) in 2024, 2025 and 2026, as the official download page shows, so CS may well be split again.",
+  "fix_en": "Exam day (each candidate writes in only one session; some papers, CS in recent years, run in more than one session; your date and session are on the admit card): status CONFIRMED, date 2027-02-07. Official important-dates page and Information Brochure (revised 17 Oct 2026), read 5 Dec 2026. Sessions: 9:30 AM to 12:30 PM and 2:30 PM to 5:30 PM. The paper-wise schedule was not on the official site on 5 Dec 2026. All dates are liable to change.",
+  "fix_te": "",
+  "sources": [
+   "https://gate2027.iitm.ac.in/important_dates",
+   "https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf",
+   "https://gate2027.iitm.ac.in/download"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate:date4",
+  "verdict": "WRONG",
+  "problem": "Dates and session times are right (brochure section 3 and the official dates page, read again 12 Dec 2026). But 'one session per paper' is wrong: the brochure says some papers may be held in multiple sessions and each candidate sits only one of them. The CS paper ran in two sessions (CS-1 and CS-2) in 2024, 2025 and 2026, as the official download page shows, so CS may well be split again.",
+  "fix_en": "Exam day (each candidate writes in only one session; some papers, CS in recent years, run in more than one session; your date and session are on the admit card): status CONFIRMED, date 2027-02-13. Official important-dates page and Information Brochure (revised 17 Oct 2026), read 5 Dec 2026. Sessions: 9:30 AM to 12:30 PM and 2:30 PM to 5:30 PM. The paper-wise schedule was not on the official site on 5 Dec 2026. All dates are liable to change.",
+  "fix_te": "",
+  "sources": [
+   "https://gate2027.iitm.ac.in/important_dates",
+   "https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf",
+   "https://gate2027.iitm.ac.in/download"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate:date5",
+  "verdict": "WRONG",
+  "problem": "Dates and session times are right (brochure section 3 and the official dates page, read again 12 Dec 2026). But 'one session per paper' is wrong: the brochure says some papers may be held in multiple sessions and each candidate sits only one of them. The CS paper ran in two sessions (CS-1 and CS-2) in 2024, 2025 and 2026, as the official download page shows, so CS may well be split again.",
+  "fix_en": "Exam day (each candidate writes in only one session; some papers, CS in recent years, run in more than one session; your date and session are on the admit card): status CONFIRMED, date 2027-02-14. Official important-dates page and Information Brochure (revised 17 Oct 2026), read 5 Dec 2026. Sessions: 9:30 AM to 12:30 PM and 2:30 PM to 5:30 PM. The paper-wise schedule was not on the official site on 5 Dec 2026. All dates are liable to change.",
+  "fix_te": "",
+  "sources": [
+   "https://gate2027.iitm.ac.in/important_dates",
+   "https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf",
+   "https://gate2027.iitm.ac.in/download"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate:date6",
+  "verdict": "WRONG",
+  "problem": "Dates and session times are right (brochure section 3 and the official dates page, read again 12 Dec 2026). But 'one session per paper' is wrong: the brochure says some papers may be held in multiple sessions and each candidate sits only one of them. The CS paper ran in two sessions (CS-1 and CS-2) in 2024, 2025 and 2026, as the official download page shows, so CS may well be split again.",
+  "fix_en": "Exam day (each candidate writes in only one session; some papers, CS in recent years, run in more than one session; your date and session are on the admit card): status CONFIRMED, date 2027-02-20. Official important-dates page and Information Brochure (revised 17 Oct 2026), read 5 Dec 2026. Sessions: 9:30 AM to 12:30 PM and 2:30 PM to 5:30 PM. The paper-wise schedule was not on the official site on 5 Dec 2026. All dates are liable to change.",
+  "fix_te": "",
+  "sources": [
+   "https://gate2027.iitm.ac.in/important_dates",
+   "https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf",
+   "https://gate2027.iitm.ac.in/download"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate:date7",
+  "verdict": "WRONG",
+  "problem": "Dates and session times are right (brochure section 3 and the official dates page, read again 12 Dec 2026). But 'one session per paper' is wrong: the brochure says some papers may be held in multiple sessions and each candidate sits only one of them. The CS paper ran in two sessions (CS-1 and CS-2) in 2024, 2025 and 2026, as the official download page shows, so CS may well be split again.",
+  "fix_en": "Exam day (each candidate writes in only one session; some papers, CS in recent years, run in more than one session; your date and session are on the admit card): status CONFIRMED, date 2027-02-21. Official important-dates page and Information Brochure (revised 17 Oct 2026), read 5 Dec 2026. Sessions: 9:30 AM to 12:30 PM and 2:30 PM to 5:30 PM. The paper-wise schedule was not on the official site on 5 Dec 2026. All dates are liable to change.",
+  "fix_te": "",
+  "sources": [
+   "https://gate2027.iitm.ac.in/important_dates",
+   "https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf",
+   "https://gate2027.iitm.ac.in/download"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate:date8",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://gate2027.iitm.ac.in/important_dates",
+   "https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate:yguide0.0",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate:yguide0.1",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate:yguide0.2",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate:yguide0.3",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://gate2027.iitm.ac.in/important_dates",
+   "https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate:yguide0.4",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate:yguide1.0",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate:yguide1.1",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate:yguide1.2",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate:yguide1.3",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate:yguide2.0",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf",
+   "https://gate2027.iitm.ac.in/"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate:yguide2.1",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate:yguide2.2",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate:yguide2.3",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate:yguide3.0",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://gate2026.iitg.ac.in/cut-off.html",
+   "https://www.pw.live/gate/exams/gate-2026-performance-report"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate:yguide3.1",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://gate2026.iitg.ac.in/cut-off.html",
+   "https://www.pw.live/gate/exams/gate-2026-performance-report"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate:yguide3.2",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://gate2026.iitg.ac.in/cut-off.html",
+   "https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "gate:yguide4.0",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate:yguide4.1",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate:yguide4.2",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://gate2027.iitm.ac.in/download"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate:weight:Engineering Mathematics",
+  "verdict": "WRONG",
+  "problem": "The figures match GO Classes (2023 = 10, 2024 = 13, 2025 average = 12, counting Discrete Maths inside Maths), but the official brochures for GATE 2023, 2025 and 2027 fix Engineering Mathematics (Discrete Maths included) at 13 marks in the CS paper. So 10 and 12 show how one coaching institute sorted questions into subjects, not the real maths share. Other analyses disagree too: Testbook puts 2023 at 16 (Discrete Maths 9 + Engineering Maths 7). Wider issues with this table: GO Classes' own 2023 column adds up to only 94 of 100 marks (69 core + 10 maths + 15 GA) and its 2025 averages add up to 97, so marks are missing. Its 2024 column matches IMS's Set 1 (shift 1) breakdown exactly; 2024 and 2025 each had two CS papers (CS-1, CS-2), so a single 2024 figure is one set only. No official subject-wise weightage exists.",
+  "fix_en": "Engineering Mathematics (with Discrete Maths) carries 13 marks in every GATE CS paper by the official pattern (GATE 2023 to 2027 brochures). Coaching analyses sort questions differently: GO Classes counts 10 (2023), 13 (2024, Set 1) and about 12 (2025 average).",
+  "fix_te": "",
+  "sources": [
+   "https://gate.iitk.ac.in/GATE2023/doc/GATE_2023_brochure_V2B.pdf",
+   "https://news.careers360.com/gate-2025-marking-scheme-iit-roorkee-cs-me-ag-in-branch-wise-marks-distribution",
+   "https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf",
+   "https://www.goclasses.in/blog/a-strategic-analysis-of-subject-wise-weightage-trends-in-gate-cse-2023-2025",
+   "https://testbook.com/gate-cs/paper-analysis",
+   "https://www.pw.live/gate/exams/gate-cse-subject-wise-weightage",
+   "https://imsindia.com/?p=5368"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gate:weight:Digital Logic",
+  "verdict": "UNSUPPORTED",
+  "problem": "Matches GO Classes (and PW for 2023), but Testbook's 2023 breakdown, which adds up to 100, gives Digital Logic 8 marks, not 6. 2024 = 5 is backed by IMS for both sets. 2025 average comes from GO Classes only. Wider issues with this table: GO Classes' own 2023 column adds up to only 94 of 100 marks (69 core + 10 maths + 15 GA) and its 2025 averages add up to 97, so marks are missing. Its 2024 column matches IMS's Set 1 (shift 1) breakdown exactly; 2024 and 2025 each had two CS papers (CS-1, CS-2), so a single 2024 figure is one set only. No official subject-wise weightage exists.",
+  "fix_en": "GATE CS marks for Digital Logic, as counted by GO Classes: 2023 = 6, 2024 (Set 1) = 5, 2025 average = 6. Other analyses differ (Testbook counts 8 for 2023), so treat these as rough guides: about 5 to 8 marks.",
+  "fix_te": "",
+  "sources": [
+   "https://www.goclasses.in/blog/a-strategic-analysis-of-subject-wise-weightage-trends-in-gate-cse-2023-2025",
+   "https://testbook.com/gate-cs/paper-analysis",
+   "https://www.pw.live/gate/exams/gate-cse-subject-wise-weightage",
+   "https://imsindia.com/?p=5368"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "gate:weight:Computer Organization and Architecture",
+  "verdict": "UNSUPPORTED",
+  "problem": "Matches GO Classes, but Testbook's 2023 breakdown gives COA 7 marks, not 12. IMS gives 2024 Set 1 = 9 and Set 2 = 11. 2025 average comes from GO Classes only. Wider issues with this table: GO Classes' own 2023 column adds up to only 94 of 100 marks (69 core + 10 maths + 15 GA) and its 2025 averages add up to 97, so marks are missing. Its 2024 column matches IMS's Set 1 (shift 1) breakdown exactly; 2024 and 2025 each had two CS papers (CS-1, CS-2), so a single 2024 figure is one set only. No official subject-wise weightage exists.",
+  "fix_en": "GATE CS marks for Computer Organization and Architecture, as counted by GO Classes: 2023 = 12, 2024 (Set 1) = 9, 2025 average = 8. Other analyses differ (Testbook counts 7 for 2023; IMS counts 11 for 2024 Set 2), so treat these as rough guides: about 7 to 12 marks.",
+  "fix_te": "",
+  "sources": [
+   "https://www.goclasses.in/blog/a-strategic-analysis-of-subject-wise-weightage-trends-in-gate-cse-2023-2025",
+   "https://testbook.com/gate-cs/paper-analysis",
+   "https://www.pw.live/gate/exams/gate-cse-subject-wise-weightage",
+   "https://imsindia.com/?p=5368"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "gate:weight:Programming and Data Structures",
+  "verdict": "UNSUPPORTED",
+  "problem": "Matches GO Classes, but Testbook's 2023 breakdown gives 10 marks, not 11. IMS gives 2024 Set 1 = 8 and Set 2 = 11. 2025 average comes from GO Classes only. Wider issues with this table: GO Classes' own 2023 column adds up to only 94 of 100 marks (69 core + 10 maths + 15 GA) and its 2025 averages add up to 97, so marks are missing. Its 2024 column matches IMS's Set 1 (shift 1) breakdown exactly; 2024 and 2025 each had two CS papers (CS-1, CS-2), so a single 2024 figure is one set only. No official subject-wise weightage exists.",
+  "fix_en": "GATE CS marks for Programming and Data Structures, as counted by GO Classes: 2023 = 11, 2024 (Set 1) = 8, 2025 average = 10. Other analyses differ (IMS counts 11 for 2024 Set 2), so treat these as rough guides: about 8 to 11 marks.",
+  "fix_te": "",
+  "sources": [
+   "https://www.goclasses.in/blog/a-strategic-analysis-of-subject-wise-weightage-trends-in-gate-cse-2023-2025",
+   "https://testbook.com/gate-cs/paper-analysis",
+   "https://www.pw.live/gate/exams/gate-cse-subject-wise-weightage",
+   "https://imsindia.com/?p=5368"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "gate:weight:Algorithms",
+  "verdict": "UNSUPPORTED",
+  "problem": "2023 = 6 agrees across GO Classes, PW and Testbook. 2024 = 8 is Set 1 only (IMS); IMS gives Set 2 = 5. 2025 average comes from GO Classes only. Wider issues with this table: GO Classes' own 2023 column adds up to only 94 of 100 marks (69 core + 10 maths + 15 GA) and its 2025 averages add up to 97, so marks are missing. Its 2024 column matches IMS's Set 1 (shift 1) breakdown exactly; 2024 and 2025 each had two CS papers (CS-1, CS-2), so a single 2024 figure is one set only. No official subject-wise weightage exists.",
+  "fix_en": "GATE CS marks for Algorithms, as counted by GO Classes: 2023 = 6, 2024 (Set 1) = 8, 2025 average = 8. IMS counts 5 for 2024 Set 2, so expect about 5 to 8 marks.",
+  "fix_te": "",
+  "sources": [
+   "https://www.goclasses.in/blog/a-strategic-analysis-of-subject-wise-weightage-trends-in-gate-cse-2023-2025",
+   "https://testbook.com/gate-cs/paper-analysis",
+   "https://www.pw.live/gate/exams/gate-cse-subject-wise-weightage",
+   "https://imsindia.com/?p=5368"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "gate:weight:Theory of Computation",
+  "verdict": "UNSUPPORTED",
+  "problem": "2023 = 9 agrees across GO Classes, PW and Testbook. 2024 = 7 is Set 1 only (IMS); IMS gives Set 2 = 5. 2025 average comes from GO Classes only. Wider issues with this table: GO Classes' own 2023 column adds up to only 94 of 100 marks (69 core + 10 maths + 15 GA) and its 2025 averages add up to 97, so marks are missing. Its 2024 column matches IMS's Set 1 (shift 1) breakdown exactly; 2024 and 2025 each had two CS papers (CS-1, CS-2), so a single 2024 figure is one set only. No official subject-wise weightage exists.",
+  "fix_en": "GATE CS marks for Theory of Computation, as counted by GO Classes: 2023 = 9, 2024 (Set 1) = 7, 2025 average = 9. IMS counts 5 for 2024 Set 2, so expect about 5 to 9 marks.",
+  "fix_te": "",
+  "sources": [
+   "https://www.goclasses.in/blog/a-strategic-analysis-of-subject-wise-weightage-trends-in-gate-cse-2023-2025",
+   "https://testbook.com/gate-cs/paper-analysis",
+   "https://www.pw.live/gate/exams/gate-cse-subject-wise-weightage",
+   "https://imsindia.com/?p=5368"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "gate:weight:Compiler Design",
+  "verdict": "UNSUPPORTED",
+  "problem": "Matches GO Classes, but Testbook's 2023 breakdown gives 7 marks, not 5. IMS gives 2024 Set 1 = 8 and Set 2 = 10. 2025 average comes from GO Classes only. Wider issues with this table: GO Classes' own 2023 column adds up to only 94 of 100 marks (69 core + 10 maths + 15 GA) and its 2025 averages add up to 97, so marks are missing. Its 2024 column matches IMS's Set 1 (shift 1) breakdown exactly; 2024 and 2025 each had two CS papers (CS-1, CS-2), so a single 2024 figure is one set only. No official subject-wise weightage exists.",
+  "fix_en": "GATE CS marks for Compiler Design, as counted by GO Classes: 2023 = 5, 2024 (Set 1) = 8, 2025 average = 5. Other analyses differ (Testbook counts 7 for 2023; IMS counts 10 for 2024 Set 2), so treat these as rough guides: about 5 to 10 marks.",
+  "fix_te": "",
+  "sources": [
+   "https://www.goclasses.in/blog/a-strategic-analysis-of-subject-wise-weightage-trends-in-gate-cse-2023-2025",
+   "https://testbook.com/gate-cs/paper-analysis",
+   "https://www.pw.live/gate/exams/gate-cse-subject-wise-weightage",
+   "https://imsindia.com/?p=5368"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "gate:weight:Operating System",
+  "verdict": "UNSUPPORTED",
+  "problem": "Matches GO Classes, but Testbook's 2023 breakdown gives 9 marks, not 7. IMS gives 2024 Set 1 = 10 and Set 2 = 8. 2025 average comes from GO Classes only. Wider issues with this table: GO Classes' own 2023 column adds up to only 94 of 100 marks (69 core + 10 maths + 15 GA) and its 2025 averages add up to 97, so marks are missing. Its 2024 column matches IMS's Set 1 (shift 1) breakdown exactly; 2024 and 2025 each had two CS papers (CS-1, CS-2), so a single 2024 figure is one set only. No official subject-wise weightage exists.",
+  "fix_en": "GATE CS marks for Operating System, as counted by GO Classes: 2023 = 7, 2024 (Set 1) = 10, 2025 average = 8. Other analyses differ (Testbook counts 9 for 2023; IMS counts 8 for 2024 Set 2), so treat these as rough guides: about 7 to 10 marks.",
+  "fix_te": "",
+  "sources": [
+   "https://www.goclasses.in/blog/a-strategic-analysis-of-subject-wise-weightage-trends-in-gate-cse-2023-2025",
+   "https://testbook.com/gate-cs/paper-analysis",
+   "https://www.pw.live/gate/exams/gate-cse-subject-wise-weightage",
+   "https://imsindia.com/?p=5368"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "gate:weight:Databases",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://www.goclasses.in/blog/a-strategic-analysis-of-subject-wise-weightage-trends-in-gate-cse-2023-2025",
+   "https://testbook.com/gate-cs/paper-analysis",
+   "https://www.pw.live/gate/exams/gate-cse-subject-wise-weightage",
+   "https://imsindia.com/?p=5368"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "gate:weight:Computer Networks",
+  "verdict": "UNSUPPORTED",
+  "problem": "2023 = 8 agrees across GO Classes, PW and Testbook. 2024 = 9 is Set 1 only (IMS); IMS gives Set 2 = 7. 2025 average comes from GO Classes only. Wider issues with this table: GO Classes' own 2023 column adds up to only 94 of 100 marks (69 core + 10 maths + 15 GA) and its 2025 averages add up to 97, so marks are missing. Its 2024 column matches IMS's Set 1 (shift 1) breakdown exactly; 2024 and 2025 each had two CS papers (CS-1, CS-2), so a single 2024 figure is one set only. No official subject-wise weightage exists.",
+  "fix_en": "GATE CS marks for Computer Networks, as counted by GO Classes: 2023 = 8, 2024 (Set 1) = 9, 2025 average = 8. IMS counts 7 for 2024 Set 2, so expect about 7 to 9 marks.",
+  "fix_te": "",
+  "sources": [
+   "https://www.goclasses.in/blog/a-strategic-analysis-of-subject-wise-weightage-trends-in-gate-cse-2023-2025",
+   "https://testbook.com/gate-cs/paper-analysis",
+   "https://www.pw.live/gate/exams/gate-cse-subject-wise-weightage",
+   "https://imsindia.com/?p=5368"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "gate:weight:General Aptitude",
+  "verdict": "OK",
+  "problem": "",
+  "fix_en": "",
+  "fix_te": "",
+  "sources": [
+   "https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf",
+   "https://gate.iitk.ac.in/GATE2023/doc/GATE_2023_brochure_V2B.pdf",
+   "https://news.careers360.com/gate-2025-marking-scheme-iit-roorkee-cs-me-ag-in-branch-wise-marks-distribution",
+   "https://www.goclasses.in/blog/a-strategic-analysis-of-subject-wise-weightage-trends-in-gate-cse-2023-2025"
+  ],
+  "confidence": "high"
+ }
+]

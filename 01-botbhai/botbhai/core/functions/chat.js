@@ -8,7 +8,7 @@ const Push = require("./push.js");
 const { humanize, detectLanguage, mirrorLanguage } = require("../humanize.js");
 const AI = require("../aiask.js");
 
-exports.handler = async (event) => {
+async function handle(event) {
   if (event.httpMethod === "OPTIONS") return { statusCode: 204, headers: { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "Content-Type" } };
   if (event.httpMethod !== "POST") return L.json(405, { error: "method" });
   let input; try { input = JSON.parse(event.body || "{}"); } catch (e) { return L.json(400, { error: "bad json" }); }
@@ -75,5 +75,22 @@ exports.handler = async (event) => {
   if (!out.state.minor) await L.db("messages", { method: "POST", prefer: "return=minimal", body: [{ client_id: client.id, contact, direction: "in", author: "customer", body: text },
     ...replies.map((r) => ({ client_id: client.id, contact, direction: "out", author: AI.authorOf(out), body: r.text }))] }).catch(() => {});
   return L.json(200, { replies });
+}
+
+// Database, engine or model failure: a polite reply in the visitor's language (page.js shows `replies`), one ops alert,
+// and nothing internal in the body (audit 13 Dec 2026: before this the visitor got a raw 502 and Akhil heard nothing).
+const DOWN = { // proof-read by a Telugu and a Hindi speaker before go-live (same queue as K188)
+  en: "Sorry, our chat has a problem right now. Please try again in a few minutes, or call or WhatsApp us directly.",
+  te: "క్షమించండి, మా చాట్‌లో ఇప్పుడు సమస్య ఉంది. కొన్ని నిమిషాల తర్వాత మళ్ళీ ప్రయత్నించండి, లేదా మాకు నేరుగా కాల్ లేదా WhatsApp చేయండి.",
+  hi: "माफ़ कीजिए, हमारी चैट में अभी दिक्कत है। कुछ मिनट बाद फिर कोशिश करें, या हमें सीधे कॉल या WhatsApp करें।",
+};
+exports.handler = async (event) => {
+  try { return await handle(event); } catch (err) {
+    console.error("chat", String((err && err.message) || err).slice(0, 120)); // status + table only (L.db never logs the body)
+    await L.opsAlert("chat", err);
+    let lang = "en";
+    try { const b = JSON.parse(event.body || "{}"); const d = ["te", "hi"].includes(b.lang) ? b.lang : detectLanguage(String(b.text || "")); if (DOWN[d]) lang = d; } catch (e) { /* keep en */ }
+    return L.json(503, { error: "unavailable", replies: [{ text: DOWN[lang] }] });
+  }
 };
 exports.ask = null; // tests inject a fake model here

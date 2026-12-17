@@ -76,7 +76,7 @@
   el('ellipse',{cx,cy,rx:100,ry:36,fill:'none',stroke:'var(--kv-gold)','stroke-width':1.4,opacity:lit?.95:.4},T);
   seats.forEach((n,i)=>{const ang=-Math.PI/2+i*(2*Math.PI/seats.length), sx=cx+Math.cos(ang)*136, sy=cy+Math.sin(ang)*58;
    const v=verdict(latest[n].status), s=el('g',{class:'bot','data-agent':n,transform:`translate(${sx.toFixed(1)},${sy.toFixed(1)}) scale(.62)`,tabindex:'0',role:'button','aria-label':n+': latest job '+word(latest[n].status)},T);
-   if(window.kxBot) window.kxBot(s,v==='ok'?'var(--color-ok)':v==='bad'?'var(--color-bad)':'var(--kv-gold)',{delay:(i*.3).toFixed(1)});
+   if(window.kxBot) window.kxBot(s,v==='ok'?'var(--color-ok)':v==='bad'?'var(--color-bad)':'var(--kv-gold)',{delay:(i*.3).toFixed(1),hit:110}); // hit: 44 px at .62 scale on a phone
    const open=()=>openJobs(n); s.addEventListener('click',open); s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault(); open();}});
    const tag=el('text',{x:sx,y:sy+14,'text-anchor':'middle',class:'sign-s','data-kx':''},labels); tag.textContent=short(n,14);});
   const sign=(lit?'Council in session':'Council table · sits 06:00 IST')+(last?' · last '+fmt(last):'');

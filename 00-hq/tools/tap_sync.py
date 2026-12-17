@@ -4,7 +4,9 @@ One source, 00-hq/design/tap.css + tap.js. This script:
   1. copies both files, unchanged, next to each site's own tokens.css copy (COPIES);
   2. adds <link rel="stylesheet" href="…tap.css"> and <script src="…tap.js" defer></script> to every hand-written page
      (PAGES), with the same path prefix the page already uses for tokens.css, and lets a page's own CSP meta tag load them;
-  3. lists the pages that generators write (GENERATED), so the check covers those too.
+  3. lists the pages that generators write (GENERATED), so the check covers those too;
+  4. inlines both files, between data-kl-tap markers, into Akhil's single-document owner dashboards (INLINE): claude.ai
+     artifacts published as one HTML file, where a second file can't be served (dashboards audit, 17 Dec 2026).
 
     python3 00-hq/tools/tap_sync.py            # write copies and tags
     python3 00-hq/tools/tap_sync.py --check    # exit 1 if any copy drifted or a page lacks the tags (CI: 00-hq/design/test_tap.py)
@@ -52,7 +54,13 @@ PAGES = {
     "01-botbhai/botbhai/web/onboard.html": "/",
     "02-jobcard/web/index.html": None,  # tap files land in web/vendor/ via web/build.mjs (vendor/ is built, not committed)
     "06-finops/design/landing.html": None, "06-finops/design/xray.html": None, "06-finops/design/dashboard.html": None,
+    "00-hq/design/ceo-room-dashboard.html": "",  # CEO Room artifact (published from files: tap.css + tap.js sit beside it)
 }
+
+# owner dashboards published as ONE html document (Kingdom control room, HQ office template -> hq_office.py output)
+INLINE = ["00-hq/design/kingdom-control-room.html", "00-hq/design/hq-office-template.html"]
+INLINE_CSS = re.compile(r"<style data-kl-tap>.*?</style>", re.S)
+INLINE_JS = re.compile(r"<script data-kl-tap>.*?</script>", re.S)
 
 # pages a generator writes (its template carries the tags; this list only feeds --check)
 GENERATED = {
@@ -117,6 +125,29 @@ def add_tags(text, prefix):
     return CSP_META.sub(lambda m: m.group(1) + allow_self(m.group(2)) + m.group(3), text, count=1)
 
 
+def inline_blocks():
+    css, js = ((SRC / f).read_text(encoding="utf-8") for f in FILES)
+    assert "</" not in js and "</" not in css, "tap.css/tap.js must not contain '</' (they are inlined in <style>/<script>)"
+    return f"<style data-kl-tap>\n{css}</style>", f"<script data-kl-tap>\n{js}</script>"
+
+
+def add_inline(text):
+    """Write (or refresh) the inlined copies: CSS after the page's first </style>, JS before </body> or at the end."""
+    css, js = inline_blocks()
+    if INLINE_CSS.search(text):
+        text = INLINE_CSS.sub(lambda m: css, text, count=1)
+    else:
+        i = text.index("</style>") + len("</style>")
+        text = text[:i] + "\n" + css + text[i:]
+    if INLINE_JS.search(text):
+        text = INLINE_JS.sub(lambda m: js, text, count=1)
+    elif "</body>" in text:
+        text = text.replace("</body>", js + "\n</body>", 1)
+    else:
+        text = text.rstrip("\n") + "\n" + js + "\n"
+    return text
+
+
 def problems():
     out = []
     for d in COPIES:
@@ -132,6 +163,12 @@ def problems():
         m = CSP_META.search(t)
         if m and allow_self(m.group(2)) != m.group(2):
             out.append(f"{p.relative_to(ROOT)}: its CSP meta tag blocks tap.css or tap.js")
+    css, js = inline_blocks()
+    for rel in INLINE:
+        t = (ROOT / rel).read_text(encoding="utf-8")
+        a, b = INLINE_CSS.findall(t), INLINE_JS.findall(t)
+        if a != [css] or b != [js]:
+            out.append(f"{rel}: inlined tap.css/tap.js missing or differs from 00-hq/design (run python3 00-hq/tools/tap_sync.py)")
     return out
 
 
@@ -148,10 +185,17 @@ def main(argv):
             if n != t:
                 p.write_text(n, encoding="utf-8")
                 print("tagged", rel)
+        for rel in INLINE:
+            p = ROOT / rel
+            t = p.read_text(encoding="utf-8")
+            n = add_inline(t)
+            if n != t:
+                p.write_text(n, encoding="utf-8")
+                print("inlined", rel)
     bad = problems()
     for b in bad:
         print("FAIL", b)
-    print(f"tap feedback: {len(COPIES)} copies, {len(PAGES)} pages, {len(GENERATED)} generated folders, {len(bad)} problems")
+    print(f"tap feedback: {len(COPIES)} copies, {len(PAGES)} pages, {len(INLINE)} inlined, {len(GENERATED)} generated folders, {len(bad)} problems")
     return 1 if bad else 0
 
 

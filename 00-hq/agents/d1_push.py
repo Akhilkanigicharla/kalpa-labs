@@ -7,6 +7,9 @@ company_live on 12 Dec 2026). Anything else in the file stops the push.
 
   python3 00-hq/agents/live_status.py --sql > /tmp/live.sql
   python3 00-hq/agents/d1_push.py /tmp/live.sql          # needs CLOUDFLARE_D1_TOKEN (D1:Edit) + CLOUDFLARE_ACCOUNT_ID
+
+Missing secrets fail the run (exit 1, red in Actions) instead of a green skip (dashboards audit, 17 Dec 2026): a green
+no-op let the CEO Room's rooms freeze while every check looked fine.
 """
 import json, os, re, sys, urllib.request
 
@@ -66,7 +69,15 @@ def push(sql: str, env=os.environ, post=None) -> dict:
     return {"ok": bool(res.get("success")), "errors": [e.get("message") for e in res.get("errors", [])][:3]}
 
 
+def exit_code(res: dict) -> int:
+    """0 only when D1 took the rows. A skip (no secrets), a refused file or a Cloudflare error is a red run."""
+    return 0 if res.get("ok") else 1
+
+
 if __name__ == "__main__":
     res = push(open(sys.argv[1], encoding="utf-8").read())
     print(json.dumps(res))
-    sys.exit(0 if res.get("ok") or res.get("skipped") else 1)
+    if res.get("skipped"):
+        print(f"::error title=Live rooms not refreshed::{res['skipped']}. The CEO Room rooms and 'Company right now' "
+              "stay frozen until Akhil adds both secrets (GitHub repo Settings > Secrets and variables > Actions).")
+    sys.exit(exit_code(res))

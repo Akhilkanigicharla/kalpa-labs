@@ -10,7 +10,9 @@ const css = fs.readFileSync(path.join(dir, 'ceo-room-office.css'), 'utf8');
 const js = fs.readFileSync(path.join(dir, 'ceo-room-office.js'), 'utf8');
 const page0 = fs.readFileSync(path.join(dir, 'ceo-room-dashboard.html'), 'utf8')
   .replace('<link rel="stylesheet" href="office.css">', () => `<style>${css}</style>`)
-  .replace('<script src="office.js"></script>', () => `<script>${js}</script>`);
+  .replace('<script src="office.js"></script>', () => `<script>${js}</script>`)
+  .replace('<link rel="stylesheet" href="tap.css">', () => `<style>${fs.readFileSync(path.join(__dirname, 'tap.css'), 'utf8')}</style>`)
+  .replace('<script src="tap.js" defer></script>', () => `<script>${fs.readFileSync(path.join(__dirname, 'tap.js'), 'utf8')}</script>`);
 
 // ---- fixtures shaped like the real n8n answers (30 Oct 2026) ----
 const NOW = Date.now(), ago = m => new Date(NOW - m * 60000).toISOString();
@@ -55,6 +57,7 @@ body{margin:0;background:var(--color-bg)}</style><script>${d3}</script><script>$
   const browser = await chromium.launch(); let fails = 0;
   for (const [scheme, motion] of [['light', 'no-preference'], ['dark', 'no-preference'], ['light', 'reduce']]) {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: scheme, reducedMotion: motion });
+    await ctx.route(/fonts\.(googleapis|gstatic)\.com/, r => r.fulfill({ contentType: 'text/css', body: '' })); // Kalpa fonts: offline in tests
     const p = await ctx.newPage(), errors = [];
     p.on('console', m => { if (m.type() === 'error') errors.push(m.text()); }); p.on('pageerror', e => errors.push(String(e)));
     await p.setContent(shell(scheme)); await p.waitForTimeout(400);
@@ -75,6 +78,10 @@ body{margin:0;background:var(--color-bg)}</style><script>${d3}</script><script>$
       assert.strictEqual(got.couriers > 4, motion !== 'reduce', 'couriers walk to Vigil only when motion is allowed');
       if (motion === 'reduce') assert.ok(got.bubbles.filter(b => b[2] === '1').length <= 4 && got.bubbles.some(b => b[2] === '1'), 'reduced motion: up to 4 static live bubbles');
       assert.ok(!got.overflowX, 'no sideways page scroll at 390 px');
+      // 17 Dec audit: every robot you can tap is at least 44 px on a 390 px phone
+      const tiny = await p.evaluate(() => [...document.querySelectorAll('#scene g.bot[role=button]')].map(g => [g.dataset.agent, g.getBoundingClientRect()])
+        .filter(([, r]) => r.width < 44 || r.height < 44).map(([n, r]) => n + ' ' + Math.round(r.width) + 'x' + Math.round(r.height)));
+      assert.deepStrictEqual(tiny, [], 'robot tap targets under 44 px');
       // the labels this file adds (council sign + seat names) must not sit on top of each other
       const clash = await p.evaluate(() => { const r = [...document.querySelectorAll('#scene text[data-kx]')].map(t => [t.textContent, t.getBBox()]);
         const hit = (a, b) => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;

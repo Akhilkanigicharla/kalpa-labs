@@ -13,7 +13,7 @@
 }
 @media (prefers-color-scheme: dark) { :root {
   --bg:#0F1912; --panel:#16231A; --fg:#ECE7D8; --muted:#A8B39B; --rule:#2A3A2D; --accent:#D59AB9; --accent-fg:#0F1912;
-  --madder:#D98B5F; --gold:#E8B64A; --hero:#17301F; --bad:#F07A6B; --ok:#6FCF97; --shadow: 0 1px 2px rgb(0 0 0 / .3); color-scheme: dark; } }
+  --madder:#D98B5F; --gold:#E8B64A; --hero:#17301F; --bad:#F07A6B; --ok:#6FCF97; --shadow: 0 1px 2px rgb(4 10 6 / .45); color-scheme: dark; } }
 * { box-sizing: border-box; }
 body { margin: 0; width: 380px; background: var(--bg); color: var(--fg); font: 14px/1.45 var(--f-body); -webkit-font-smoothing: antialiased; }
 .temple { height: 4px; background: radial-gradient(circle at 4px 2px, var(--gold) 1.2px, transparent 1.6px) 0 0/8px 4px, var(--hero); }
@@ -146,8 +146,10 @@ textarea { width: 100%; margin-top: 8px; border-radius: 12px; border: 1px solid 
 /* footer + toast */
 .foot { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 12px; margin-top: 12px; border-top: 1px solid var(--rule); padding-top: 4px; }
 .foot .link { margin: 0; font-size: 12.5px; padding: 0 6px; }
-.toast { position: fixed; left: 12px; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 12px; border-radius: 12px; background: var(--fg); color: var(--bg); box-shadow: 0 6px 20px rgb(0 0 0 / .25); font-size: 13px; z-index: 5; }
+.toast { position: fixed; left: 12px; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 12px; border-radius: 12px; background: var(--fg); color: var(--bg); box-shadow: 0 6px 20px rgb(30 42 31 / .3); font-size: 13px; z-index: 5; }
 .toast[hidden] { display: none; }
+/* design polish tip 9/12 (17 Dec): while the undo toast shows, the page grows so it never covers the last button */
+body:has(.toast:not([hidden])) main { padding-bottom: 72px; }
 .toast-msg { flex: 1; min-width: 0; }
 #toast-btn { background: transparent; color: var(--bg); border-color: color-mix(in srgb, var(--bg) 40%, transparent); }
 @media (prefers-reduced-motion: no-preference) { .toast:not([hidden]) { animation: up .2s ease-out; } @keyframes up { from { transform: translateY(8px); opacity: 0; } } .sess-body:not([hidden]) { animation: fade .15s ease-out; } @keyframes fade { from { opacity: 0; } } }

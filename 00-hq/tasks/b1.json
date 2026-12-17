@@ -1544,7 +1544,7 @@
   "owner": "Kavi",
   "title": "One social post draft for BotBhai (gyms, salons or real estate, rotate by day)",
   "details": "Write 1 Instagram caption + 1 WhatsApp-status line in English and Tenglish for the BotBhai setup that matches today's weekday (Mon/Thu gyms, Tue/Fri salons, Wed/Sat real estate, Sun any). Only claim features that README/PLAN say are built. No prices unless in the docs.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "01-botbhai/README.md",
    "01-botbhai/docs/OFFER.md"
@@ -1552,18 +1552,18 @@
   "created": "2026-12-17T00:00:00Z",
   "recurring": "post",
   "playbook": "marketing-content-creator",
-  "updated": "2026-12-17T13:09:35Z",
+  "updated": "2026-12-17T14:54:15Z",
   "kind": "indic",
-  "model": "openai/gpt-oss-120b",
-  "vmodel": "qwen/qwen3.8-27b",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-120b",
   "scores": {
-   "accuracy": 4,
-   "usefulness": 3,
-   "complete": 2,
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 3,
    "rules": 5
   },
-  "tries": 1,
-  "vigil_notes": "FIX:\n*   Add Hindi, Telugu, and Hinglish versions (Rule: 5 languages).\n*   Change \"live for real-estate\" to \"coming soon\" or \"pilot opens soon\" (Status: Selling not started).\n*   Remove \"closed deals\" claim (Rule: No results/guarantees).\n*   Add #ad tag if affiliate links are used (Rule: ASCI)."
+  "tries": 2,
+  "output": "00-hq/knowledge/R-b1-post-20261217.md"
  },
  {
   "id": "R-b1-goldfish-20261217",
@@ -1597,12 +1597,50 @@
   "owner": "Pixel",
   "title": "Weekly: 3 customer-visible improvements for 01-botbhai",
   "details": "From the UX check and README, pick 3 improvements a real customer on a 390 px phone would notice (clearer copy, empty/loading/error states, fewer taps, Telugu/Hindi support). Each: what to change, where, and how to test it on a phone. No new colours or fonts (Kalpa design system).",
-  "status": "todo",
+  "status": "review",
   "read": [
    "01-botbhai/design/ux-check.md",
    "01-botbhai/README.md"
   ],
   "created": "2026-12-17T00:00:00Z",
-  "recurring": "enhance"
+  "recurring": "enhance",
+  "updated": "2026-12-17T14:42:00Z",
+  "kind": "indic",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b1-enhance-20261217.md"
+ },
+ {
+  "id": "R-b1-post-20261218",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Kavi",
+  "title": "One social post draft for BotBhai (gyms, salons or real estate, rotate by day)",
+  "details": "Write 1 Instagram caption + 1 WhatsApp-status line in English and Tenglish for the BotBhai setup that matches today's weekday (Mon/Thu gyms, Tue/Fri salons, Wed/Sat real estate, Sun any). Only claim features that README/PLAN say are built. No prices unless in the docs.",
+  "status": "review",
+  "read": [
+   "01-botbhai/README.md",
+   "01-botbhai/docs/OFFER.md"
+  ],
+  "created": "2026-12-18T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-17T18:41:09Z",
+  "kind": "indic",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b1-post-20261218.md"
  }
 ]

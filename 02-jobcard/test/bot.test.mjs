@@ -140,3 +140,39 @@ test("quota: free plan stops at 20 voice minutes and 10 bills a month; Pro goes 
   await inbound(text("gas refill 2500, customer Sita 9000033333"), from); await inbound(okBtn, from);
   assert.match(last().text.body, /free plan makes 10 bills a month/); assert.equal(fx.store.invoices.length, bills);
 });
+
+// Independent audit 17 Dec 2026 (Fixes 6, 7, 8): one atomic save, an answer on every failure, no dead "reply PRO".
+test("a failed save tells the technician, keeps the card, and bills nothing; the retry bills once", async () => {
+  fx.store.bot_sessions.forEach((s) => { s.pending = null; });
+  await inbound(text("gas refill 2500, customer Hari 9100022222"));
+  const bills = fx.store.invoices.length, jobs = fx.store.job_cards.length;
+  fx.saveFails = true; await inbound(okBtn); fx.saveFails = false;
+  assert.match(last().text.body, /తప్పు జరిగింది/, "technician told in his language");
+  assert.equal(fx.store.invoices.length, bills); assert.equal(fx.store.job_cards.length, jobs, "no half-saved job card");
+  await inbound(okBtn); assert.equal(fx.store.invoices.length, bills + 1, "the kept card bills on the next ✅");
+  assert.equal(fx.store.job_cards.length, jobs + 1);
+});
+
+test("a database outage still gets a reply; an unknown number is answered once a day", async () => {
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, o) => (String(url).includes("/rest/v1/technicians") ? { ok: false, status: 503, text: async () => "{}", json: async () => ({}) } : realFetch(url, o));
+  process.env.NO_DELAY = "1";
+  await inbound(text("gas refill 2500")); globalThis.fetch = realFetch;
+  assert.match(last().text.body, /something went wrong/); assert.match(last().text.body, /తప్పు జరిగింది/);
+  const n = fx.sent.length;
+  await inbound(text("hi"), "919888888888"); await inbound(text("hi again"), "919888888888");
+  assert.equal(fx.sent.length, n + 1, "second message from the same unknown number the same day gets no reply");
+});
+
+test("no message offers a Pro upgrade that doesn't exist (reply PRO)", () => {
+  const src = fs.readFileSync(new URL("../bot/functions/jobcard.js", import.meta.url), "utf8");
+  assert.doesNotMatch(src, /\bPRO\b/, "a 'reply PRO' line came back but nothing handles PRO");
+});
+
+test("daily cron drops webhook message ids older than 8 days (DPDP)", async () => {
+  const { runReminders } = await import("../bot/functions/reminders.js");
+  const old = new Date(Date.now() - 9 * 86400000).toISOString(), fresh = new Date().toISOString();
+  fx.store.wa_processed.push({ id: "wamid.old", at: old }, { id: "wamid.fresh", at: fresh });
+  await runReminders();
+  assert.ok(!fx.store.wa_processed.some((r) => r.id === "wamid.old")); assert.ok(fx.store.wa_processed.some((r) => r.id === "wamid.fresh"));
+});

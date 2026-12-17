@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DriveError, backoff, call, deviceName, download, driveFileName, gunzip, gzip, list, remove, sha256, toPrune, upload, type DriveFile } from "../lib/drive";
+import { DriveError, backoff, deviceName, download, driveFileName, gunzip, gzip, list, remove, sha256, toPrune, upload, type DriveFile } from "../lib/drive";
 import { fakeDrive } from "./fake-drive";
 
 const meta = (n = 1) => ({ name: driveFileName(Date.UTC(2026, 10, 12)), appProperties: { format: "tab-lifeboat-backup", v: "1", sessions: String(n), tabs: "20", device: "Chrome on Windows", hash: "abc" } });

@@ -31,4 +31,7 @@ check("claude env has no GitHub token", not any("GH" in x or "GITHUB" in x for x
 check("all model slots use the free model", {e[x] for x in e if "MODEL" in x} == {"m:free"})
 check("custom model list", k.models({"CODER_MODELS": "a:free, b:free"}) == ["a:free", "b:free"])
 check("default models all free", all(m.endswith(":free") or m == "openrouter/free" for m in k.models({})))
+import inspect
+src = inspect.getsource(k)
+check("runuser called by absolute path", '"runuser"' not in src and "upload-pack=runuser" not in src and k.RUNUSER.startswith("/"))
 sys.exit(1 if fails else 0)

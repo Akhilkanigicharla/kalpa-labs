@@ -45,6 +45,9 @@ let k = 0; const ok = (name) => { k++; console.log("  ✓ " + name); };
   assert.match(page.headers["Content-Security-Policy"], /default-src 'none'/); assert.strictEqual(page.headers["Cache-Control"], "no-store");
   assert.match(page.headers["X-Robots-Tag"], /noindex/); assert.ok(!("Access-Control-Allow-Origin" in page.headers));
   ok("public page: invoice HTML with UPI link, strict CSP, no-store, noindex, no CORS");
+  assert.match(page.body, /<script src="\/tap\.js" defer><\/script>/); assert.match(page.body, /href="\/tap\.css"/);
+  assert.match(page.body, /Paid already\? Send your UPI reference \(UTR\) to <b>\+91 90000 00000<\/b>.*no need to pay again/s);
+  ok("public page: tap feedback on the pay button; a due invoice says what to do if already paid (audit 17 Dec)");
   assert.strictEqual((await call("GET", null, { key: null, query: { v: "0".repeat(32) } })).statusCode, 404);
   assert.strictEqual((await call("GET", null, { key: null, query: { v: "../etc" } })).statusCode, 404);
   ok("public page: unknown or malformed key → 404");
@@ -74,11 +77,26 @@ let k = 0; const ok = (name) => { k++; console.log("  ✓ " + name); };
   assert.deepStrictEqual(list.clients.map((c) => c.name).sort(), ["Glow Studio", "Shine Salon"]); assert.strictEqual(list.seller.upi_ready, true);
   ok("list: invoices with overdue days, clients for the form, seller readiness");
   assert.strictEqual((await call("POST", { action: "paid", number: inv.number, ref: "62981234 5678" })).statusCode, 400);
+  const before = toOwner("919000000000").length;
   r = await call("POST", { action: "paid", number: inv.number, ref: "629812345678" }); assert.strictEqual(r.statusCode, 200);
   assert.strictEqual(store.invoices[0].status, "paid"); assert.ok(store.invoices[0].paid_on); assert.strictEqual(store.invoices[0].paid_ref, "629812345678");
+  const rec = toOwner("919000000000").pop(); assert.strictEqual(toOwner("919000000000").length, before + 1); assert.strictEqual(r.data.notified, true);
+  assert.match(rec.text.body, /Payment received/); assert.match(rec.text.body, /₹2,999\.00/); assert.match(rec.text.body, /629812345678/); assert.match(rec.text.body, new RegExp("v=" + key));
+  ok("paid: the salon gets a 'Payment received' message with amount, UPI ref and the invoice link as receipt (audit 17 Dec)");
+  const paidOn = store.invoices[0].paid_on; store.invoices[0].paid_on = "2026-01-02";
+  r = await call("POST", { action: "paid", number: inv.number, ref: "999999999999" });
+  assert.strictEqual(r.statusCode, 200); assert.strictEqual(r.data.already, true);
+  assert.strictEqual(store.invoices[0].paid_on, "2026-01-02"); assert.strictEqual(store.invoices[0].paid_ref, "629812345678"); assert.strictEqual(toOwner("919000000000").length, before + 1);
+  store.invoices[0].paid_on = paidOn; ok("paid twice: the first date and ref stay, no second message");
   page = await call("GET", null, { key: null, query: { v: key } });
   assert.match(page.body, /class="stamp paid"/); assert.doesNotMatch(page.body, /upi:\/\/pay/); ok("paid: UPI ref checked and saved; page shows PAID and no pay button");
   assert.strictEqual((await call("POST", { action: "remind", number: inv.number })).statusCode, 409); ok("remind refused for a paid invoice");
+  // c2 has no WhatsApp set up (the number is parked): send/remind/paid hand Akhil the message to send himself
+  store.clients[1].phone_number_id = null;
+  r = await call("POST", { action: "send", number: store.invoices[1].number });
+  assert.strictEqual(r.statusCode, 200); assert.strictEqual(r.data.notified, false); assert.match(r.data.copy, /Invoice KL\/\d\d-\d\d\/002/); assert.match(r.data.copy, /v=[0-9a-f]{32}/);
+  assert.ok(!store.invoices[1].sent_at, "not marked sent: Akhil sends it");
+  ok("send without WhatsApp: the message comes back to copy, nothing marked sent (audit 17 Dec)");
   r = await call("POST", { action: "void", number: store.invoices[1].number }); assert.strictEqual(r.statusCode, 200); assert.strictEqual(store.invoices[1].status, "void");
   assert.strictEqual((await call("POST", { action: "paid", number: store.invoices[1].number })).statusCode, 409);
   assert.strictEqual(store.invoices.length, 2); ok("void keeps the number (never deleted); a void invoice can't be marked paid");
@@ -89,5 +107,15 @@ let k = 0; const ok = (name) => { k++; console.log("  ✓ " + name); };
   // ---- public page is rate-limited per IP (keys can't be guessed by brute force)
   let last; for (let i = 0; i < 70; i++) last = await call("GET", null, { key: null, ip: "9.9.9.9", query: { v: "1".repeat(32) } });
   assert.strictEqual(last.statusCode, 429); ok("public page rate-limited per IP");
+  // ---- the screens: master key only in sessionStorage; the hand-over box exists for messages Akhil sends himself
+  const fs = require("fs"), web = require("path").join(__dirname, "../../web");
+  for (const f of ["billing.js", "admin.js"]) {
+    const src = fs.readFileSync(require("path").join(web, f), "utf8");
+    assert.match(src, /sessionStorage\.getItem\(KEY\)/, f + " reads the admin key from sessionStorage");
+    assert.doesNotMatch(src, /localStorage\.setItem\(KEY/, f + " never writes the admin key to localStorage");
+  }
+  const bh = fs.readFileSync(require("path").join(web, "billing.html"), "utf8");
+  for (const id of ["copybox", "copy-text", "copy-btn", "copy-close", "copy-note"]) assert.ok(bh.includes(`id="${id}"`), "billing.html #" + id);
+  ok("screens: admin key in sessionStorage only (gone with the tab); copy box for hand-sent messages (audit 17 Dec)");
   console.log(`\nbilling function tests passed (${k})`);
 })().catch((e) => { console.error(e); process.exit(1); });

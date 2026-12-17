@@ -3,9 +3,9 @@
 (function (root) {
   "use strict";
   var SLOTS = ["10:00", "11:00", "12:00", "2:00", "3:00", "4:00"];
-  // Labels: Claude draft 5 Dec 2026; K221 (free model) and a Telugu speaker cross-check before go-live.
+  // Labels drafted 5 Dec 2026; a Telugu speaker cross-checks before go-live.
   var STEPS = [
-    { id: "ask", en: "Customer asks on WhatsApp", te: "కస్టమర్ వాట్సాప్‌లో అడుగుతారు" },
+    { id: "ask", en: "Customer asks in the chat", te: "కస్టమర్ చాట్‌లో అడుగుతారు" },
     { id: "show", en: "Bot shows free slots", te: "బాట్ ఖాళీ స్లాట్లు చూపిస్తుంది" },
     { id: "pick", en: "Customer picks a time", te: "కస్టమర్ టైమ్ ఎంచుకుంటారు" },
     { id: "lock", en: "Slot locks for them", te: "స్లాట్ వారికి లాక్ అవుతుంది" },

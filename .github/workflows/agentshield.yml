@@ -18,6 +18,8 @@ jobs:
         with: { node-version: "22" }
       - name: Scan
         run: |
+          # npm lockfiles are not agent config; their public sha512 "integrity" hashes read as Azure keys (37 false criticals, 17 Dec 2026)
+          find . -name package-lock.json -not -path "*/node_modules/*" -delete
           npm i -s --ignore-scripts --no-save ecc-agentshield@1.6.0
           npx --no-install agentshield scan --path . --format markdown > agentshield.md || true
           cat agentshield.md >> "$GITHUB_STEP_SUMMARY"

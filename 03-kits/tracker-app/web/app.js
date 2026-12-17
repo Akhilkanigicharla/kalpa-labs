@@ -960,7 +960,7 @@
     var N = 4, steps = h('div', { class: 'steps', 'aria-hidden': 'true' }, [1, 2, 3, 4].map(function (n) { return h('i', { class: n <= step ? 'on' : '' }); }));
     var body = [steps, h('p', { class: 'small', text: t('w_step', { a: step, b: N }) })], check = null;
     if (step === 1) {
-      body.push(h('h1', { text: t('w1_title', { exam: kit.short }) }), h('p', { text: t('w1_body') }), h('h2', { class: 'w-h', text: t('w2_title') }));
+      body.push(h('h2', { class: 'w-t', text: t('w1_title', { exam: kit.short }) }), h('p', { text: t('w1_body') }), h('h3', { class: 'w-h', text: t('w2_title') }));
       body.push(h('div', { class: 'langs', role: 'group', 'aria-label': t('w2_title') }, ['en', 'te', 'hi'].map(function (l) {
         return h('button', { type: 'button', lang: l, 'aria-pressed': String(S.lang === l), text: L[l].lang_name, on: { click: function () { S.lang = l; applyLang(); welcome(1); } } });
       })));
@@ -969,7 +969,7 @@
     if (step === 2) {
       if (W.date === null) W.date = S.target;
       var f = dateField(W.date);
-      body.push(svg('today', 'w-art'), h('h1', { text: t('w_date_title') }), dateNote(), f.el, h('p', { class: 'small', text: t('w_date_body') }));
+      body.push(svg('today', 'w-art'), h('h2', { class: 'w-t', text: t('w_date_title') }), dateNote(), f.el, h('p', { class: 'small', text: t('w_date_body') }));
       check = function () {
         var v = KT.checkTarget(f.inp.value.trim(), day());
         if (v === null) { f.inp.setAttribute('aria-invalid', 'true'); document.getElementById('f-target-e').textContent = t('err_target'); f.inp.focus(); return false; }
@@ -977,7 +977,7 @@
       };
     }
     if (step === 3) body.push.apply(body, whereStep());
-    if (step === 4) body.push(h('h1', { text: t('w_load_title') }), loadSeg(function () { welcome(4); }), loadFit(),
+    if (step === 4) body.push(h('h2', { class: 'w-t', text: t('w_load_title') }), loadSeg(function () { welcome(4); }), loadFit(),
       h('p', { class: 'small', text: t('w3_title') + '. ' + t('w3_body') }));
     var next = h('button', { type: 'button', class: 'btn primary wide', text: step < N ? t('next') : t('start'), on: { click: function () {
       if (check && !check()) return;
@@ -992,7 +992,7 @@
   }
   // Step 3: "I'm starting fresh" (default) or tick whole subjects / single topics already finished.
   function whereStep() {
-    var out = [h('h1', { text: t('w_where_title') }), h('p', { text: t('w_where_body') }),
+    var out = [h('h2', { class: 'w-t', text: t('w_where_title') }), h('p', { text: t('w_where_body') }),
       h('div', { class: 'langs', role: 'group', 'aria-label': t('w_where_title') }, [[false, 'w_fresh'], [true, 'w_some']].map(function (o) {
         return h('button', { type: 'button', 'aria-pressed': String(W.some === o[0]), text: t(o[1]), on: { click: function () { W.some = o[0]; welcome(3); } } });
       }))];

@@ -76,17 +76,23 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-13T00:00:00Z",
   "source_task": "R-b8-faq-20261213",
-  "updated": "2026-12-17T13:10:21Z",
+  "updated": "2026-12-17T14:55:09Z",
   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "vmodel": "facts_check",
+  "tries": 3,
+  "vigil_notes": "FIX:\n- line 9: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 2
+  },
   "lint_last": [
-   "unfinished placeholder \"XXXXXXXXXX\""
-  ],
-  "tries": 1,
-  "vigil_notes": "FIX:\n- unfinished placeholder \"XXXXXXXXXX\""
+   "line 9: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>"
+  ]
  },
  {
   "id": "L-R-b5-post-20261213",
@@ -102,20 +108,20 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-13T00:00:00Z",
   "source_task": "R-b5-post-20261213",
-  "updated": "2026-12-17T13:12:56Z",
+  "updated": "2026-12-17T14:48:25Z",
   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-  "vmodel": "facts_check",
-  "lint_last": [
-   "unfinished placeholder \"XXXXXXXXXX\"",
-   "line 4: the quoted words \"MISSING: legal name, address, email, phone in foot\" are not in the file reviewed; copy them exactly or drop the finding",
-   "line 5: the quoted words \"MISSING: grievance officer name and contact\" are not in the file reviewed; copy them exactly or drop the finding",
-   "line 6: the quoted words \"MISSING: privacy policy link or data handling noti\" are not in the file reviewed; copy them exactly or drop the finding"
-  ],
+  "vmodel": "openai/gpt-oss-120b",
   "tries": 1,
-  "vigil_notes": "FIX:\n- unfinished placeholder \"XXXXXXXXXX\"\n- line 4: the quoted words \"MISSING: legal name, address, email, phone in foot\" are not in the file reviewed; copy them exactly or drop the finding\n- line 5: the quoted words \"MISSING: grievance officer name and contact\" are not in the file reviewed; copy them exactly or drop the finding\n- line 6: the quoted words \"MISSING: privacy policy link or data handling noti\" are not in the file reviewed; copy them exactly or drop the finding"
+  "scores": {
+   "accuracy": 3,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 3
+  },
+  "output": "00-hq/knowledge/L-R-b5-post-20261213.md"
  },
  {
   "id": "L-R-b1-post-20261213",
@@ -131,9 +137,20 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-13T00:00:00Z",
-  "source_task": "R-b1-post-20261213"
+  "source_task": "R-b1-post-20261213",
+  "updated": "2026-12-17T16:50:45Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/L-R-b1-post-20261213.md"
  },
  {
   "id": "R-legal-pages-terms-20261217",
@@ -142,7 +159,7 @@
   "owner": "Niti",
   "title": "Terms, refund and delivery pages vs company facts (Thursday)",
   "details": "Follow your SOP. Compare every price, refund window and delivery promise on these pages with COMPANY FACTS, then check them against L1-L30. If no page follows the checklist, the pages are not built yet: list terms, refunds and shipping under Missing pages and stop.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "00-hq/agents/legal/CHECKLIST.md"
   ],
@@ -150,7 +167,18 @@
   "recurring": "pages-terms",
   "playbook": "legal-pages-keeper",
   "kind": "legal",
-  "context_chars": 34000
+  "context_chars": 34000,
+  "updated": "2026-12-17T18:42:15Z",
+  "model": "gemini-3.8-flash",
+  "vmodel": "openai/gpt-oss-120b",
+  "tries": 2,
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-legal-pages-terms-20261217.md"
  },
  {
   "id": "R-legal-claims-botbhai-20261217",
@@ -169,7 +197,16 @@
   "recurring": "claims-botbhai",
   "playbook": "claims-checker",
   "kind": "legal",
-  "context_chars": 20000
+  "context_chars": 20000,
+  "updated": "2026-12-17T21:32:10Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "line 6: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- line 6: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>",
+  "last_error": "vigil unavailable"
  },
  {
   "id": "L-R-b2-store-copy-20261212",
@@ -185,9 +222,20 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-17T00:00:00Z",
-  "source_task": "R-b2-store-copy-20261212"
+  "source_task": "R-b2-store-copy-20261212",
+  "updated": "2026-12-17T20:43:51Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/L-R-b2-store-copy-20261212.md"
  },
  {
   "id": "L-R-b5-post-20261212",
@@ -203,9 +251,20 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-17T00:00:00Z",
-  "source_task": "R-b5-post-20261212"
+  "source_task": "R-b5-post-20261212",
+  "updated": "2026-12-17T21:33:32Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/L-R-b5-post-20261212.md"
  },
  {
   "id": "L-R-b4-faq-20261212",
@@ -224,5 +283,95 @@
   "status": "todo",
   "created": "2026-12-17T00:00:00Z",
   "source_task": "R-b4-faq-20261212"
+ },
+ {
+  "id": "L-R-hq-youtube-20261217",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-hq-youtube-20261217 (hq): YouTube Short script for @KalpaLabs: this week's row in the content pl",
+  "details": "Follow your SOP. The first file is the draft to check (written by Reel); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-hq-youtube-20261217.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-17T00:00:00Z",
+  "source_task": "R-hq-youtube-20261217"
+ },
+ {
+  "id": "L-R-b8-seo-20261217",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b8-seo-20261217 (b8): SEO page draft for Kalpa QR: next 'todo' row in the content plan",
+  "details": "Follow your SOP. The first file is the draft to check (written by Sutra); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b8-seo-20261217.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-18T00:00:00Z",
+  "source_task": "R-b8-seo-20261217"
+ },
+ {
+  "id": "L-R-b1-post-20261217",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b1-post-20261217 (b1): One social post draft for BotBhai (gyms, salons or real estate, rotate",
+  "details": "Follow your SOP. The first file is the draft to check (written by Kavi); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b1-post-20261217.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-18T00:00:00Z",
+  "source_task": "R-b1-post-20261217"
+ },
+ {
+  "id": "L-R-b6-insight-20261218",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b6-insight-20261218 (b6): AI FinOps + guardrails: one LinkedIn-style insight post from our consu",
+  "details": "Follow your SOP. The first file is the draft to check (written by Ledger); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b6-insight-20261218.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-18T00:00:00Z",
+  "source_task": "R-b6-insight-20261218"
+ },
+ {
+  "id": "L-R-b5-seo-20261218",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b5-seo-20261218 (b5): SEO page draft for Telugu Deals: next 'todo' row in the content plan",
+  "details": "Follow your SOP. The first file is the draft to check (written by Sutra); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b5-seo-20261218.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-18T00:00:00Z",
+  "source_task": "R-b5-seo-20261218"
  }
 ]

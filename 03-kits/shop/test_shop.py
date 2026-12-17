@@ -168,13 +168,13 @@ def test_shop_under_a_sub_path_keeps_its_links_inside_it(tmp_path):
 def test_a175_age_tick_before_every_pay_link_and_privacy_line(monkeypatch, tmp_path, site):
     for p in site[1]:  # every page, even before payment links exist: under-18 line + privacy link, no trackers
         h = html(site, p)
-        assert "A parent or guardian buys for you" in h and 'href="https://kits.example.org/privacy.html#kits"' in h, p
+        assert "A parent or guardian buys for you" in h and 'href="https://kits.example.org/privacy#kits"' in h, p
         assert not re.search(r"gtag|googletagmanager|umami|plausible|facebook\.net|clarity\.ms", h, re.I), p
     monkeypatch.setitem(S.CFG, "pay_url", {"kit": "https://rzp.example/kit", "bundle": "https://rzp.example/b", "institute": "https://rzp.example/i"})
     out, pages = S.build(tmp_path / "d", "https://example.org/kits")
     for p in pages:
         h = (out / p).read_text(encoding="utf-8")
-        assert 'href="https://example.org/privacy.html#kits"' in h, p
+        assert 'href="https://example.org/privacy#kits"' in h, p
         for m in re.finditer(r'<a class="btn pay" href="https://rzp\.example/', h):  # each pay link sits right after its own unticked box
             before = h[:m.start()]
             box = before.rfind('<input type="checkbox" class="agechk"')

@@ -40,11 +40,11 @@ Machine rows come from `python3 00-hq/tools/eng_check.py photo-studio --md`; the
 | # | Item | Status |
 |---|---|---|
 | 1 | Load Balancing | not relevant: static PWA, no server, database or accounts |
-| 2 | Rate Limiting | not relevant: static PWA, no server, database or accounts (nothing to rate-limit) |
+| 2 | Rate Limiting | done: the app is static; its checkout functions limit per IP (order/verify 20/min, unlock check 60/min, restore 10/min, `00-hq/site/netlify/functions/_apps/pay-core.mjs`). In-memory per function copy (reset on cold start). |
 | 3 | Environment Variables | not relevant: no secrets or server config |
 | 4 | Secrets Management | auto: PASS |
 | 5 | Authentication | not relevant: no accounts or logins |
-| 6 | Authorization | not relevant: no accounts or logins |
+| 6 | Authorization | done (17 Dec 2026): clean photos only when the Kalpa server confirms the stored unlock (HMAC with APP_UNLOCK_SECRET, `POST /apps/api/unlock`); a hand-typed unlock is refused (`test/unlock.test.mjs`). |
 | 7 | Input Validation | done: form/file inputs checked in the browser; nothing reaches a server |
 | 8 | HTTP Status Codes | done: static host returns 200/404; custom 404.html (A328) |
 | 9 | Error Handling | done: try/catch around storage, parsing and device APIs; errors shown in place |
@@ -54,11 +54,11 @@ Machine rows come from `python3 00-hq/tools/eng_check.py photo-studio --md`; the
 | 13 | Backups | done: code in git; user data never leaves the device (nothing of ours to back up) |
 | 14 | Caching | done: service worker / browser cache of our own files |
 | 15 | CDNs | done: Netlify's CDN when deployed (netlify.toml); not live yet |
-| 16 | Logging | not relevant: static PWA, no server, database or accounts (no server logs) |
+| 16 | Logging | done (17 Dec 2026): one JSON line per order / verify / unlock / restore in the Netlify function log (`log()` in pay-core.mjs: event, item, payment ID, status; no email or phone). |
 | 17 | Monitoring | missing until live: uptime check after go → A331 |
 | 18 | Timeouts | not relevant: static PWA, no server, database or accounts (no outside fetch) |
 | 19 | Exponential Backoff | not relevant: static PWA, no server, database or accounts (no outside fetch) |
-| 20 | Idempotency | not relevant: static PWA, no server, database or accounts |
+| 20 | Idempotency | done: pay button locks while busy; verify and restore give the same unlock for the same payment; Save buttons run one save at a time (`once()` in app.js). |
 | 21 | Circuit Breakers | not relevant: static PWA, no server, database or accounts |
 | 22 | Reverse Proxies | not relevant: static PWA, no server, database or accounts |
 | 23 | API Gateways | not relevant: static PWA, no server, database or accounts |
@@ -77,9 +77,9 @@ Machine rows come from `python3 00-hq/tools/eng_check.py photo-studio --md`; the
 | 36 | Connection Pooling | not relevant: static PWA, no server, database or accounts |
 | 37 | Database Normalization | not relevant: static PWA, no server, database or accounts |
 | 38 | Soft Deletes | not relevant: static PWA, no server, database or accounts |
-| 39 | Data Validation on the Server | not relevant: static PWA, no server, database or accounts |
+| 39 | Data Validation on the Server | done: amount, currency and item come from catalog.json; verify and restore re-fetch the payment and order from Razorpay (captured, amount, currency, item). |
 | 40 | File Upload Security | done: photo stays on the phone; only image/* accepted, decode errors caught, never uploaded |
-| 41 | Webhooks | not relevant: static PWA, no server, database or accounts |
+| 41 | Webhooks | missing: no Razorpay `payment.captured` webhook yet (needs Akhil to create it and its secret); "Restore with payment ID" covers a closed page meanwhile. |
 | 42 | Background Jobs | not relevant: static PWA, no server, database or accounts |
 | 43 | Cron Jobs | not relevant: static PWA, no server, database or accounts |
 | 44 | Cache Invalidation | done: versioned cache name in sw.js, old caches deleted on activate |
@@ -137,9 +137,9 @@ Machine rows come from `python3 00-hq/tools/eng_check.py photo-studio --md`; the
 | 96 | Role-Based Access Control | not relevant: no accounts or logins |
 | 97 | Row-Level Security | not relevant: static PWA, no server, database or accounts |
 | 98 | API Keys | not relevant: no API keys used |
-| 99 | Token Expiration and Refresh | not relevant: no accounts or logins |
+| 99 | Token Expiration and Refresh | done (17 Dec 2026): the unlock end date is inside the signature; "no end" is refused for the 30-day offer; restore never stretches it (days count from Razorpay's payment time). |
 | 100 | Cookie Flags (HttpOnly, Secure, SameSite) | not relevant: no cookies |
-| 101 | Secret Rotation | not relevant: no secrets |
+| 101 | Secret Rotation | done (17 Dec 2026): unlocks are signed with their own APP_UNLOCK_SECRET, not the Razorpay secret, so Razorpay keys can rotate without breaking unlocks. Rotating APP_UNLOCK_SECRET itself would end every unlock (buyers restore with their payment ID). |
 | 102 | Audit Logs | not relevant: no accounts or logins |
 | 103 | Encryption at Rest | not relevant: nothing stored by us; device storage is the phone's |
 | 104 | Encryption in Transit | auto: PASS |
@@ -155,7 +155,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py photo-studio --md`; the
 | 114 | Email Normalisation | auto: PASS |
 | 115 | Real Names | auto: PASS |
 | 116 | Phone Photo Uploads | auto: PASS |
-| 117 | Payment After Lost Signal | not relevant: paid unlock goes through the HQ checkout |
+| 117 | Payment After Lost Signal | done (17 Dec 2026): "Paid already? Restore with your payment ID" in the app and on the pay page asks Razorpay again and gives the same unlock. |
 | 118 | Delete Account and Data | done: photos are never stored or sent |
 | 119 | Relay and Alias Emails | auto: PASS |
 | 120 | CORS Lockdown | auto: PASS |

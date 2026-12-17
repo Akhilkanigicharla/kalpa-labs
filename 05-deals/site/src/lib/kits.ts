@@ -86,6 +86,9 @@ export const CONTACT = {
   grievanceOfficer: "Akhil Kanigicharla",
 };
 
+// The policy pages' "Last updated" line. Change it whenever any text above or below changes (contacts changed 13 Dec 2026).
+export const LEGAL_UPDATED = "13 Dec 2026";
+
 export const LEGAL: Record<string, { title: string; body: string[] }> = {
   about: { title: "About us", body: [
     `${CONTACT.seller}, Udyam ${CONTACT.udyam}, ${CONTACT.address}.`,

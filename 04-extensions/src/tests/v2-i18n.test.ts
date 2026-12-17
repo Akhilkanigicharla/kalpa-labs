@@ -47,10 +47,22 @@ const SAMPLES = [
   "Google sign-in didn't finish. Press Connect again.", "Google sign-in needed. Press Connect Google Drive again.",
   "Google sign-in was cancelled. Press Connect again when you're ready.", "Unknown computer · 3 sessions · 20 tabs · 12 KB · locked 🔒",
   "Save 17%", "After 15 minutes", "After 1 hour", "After 2 hours",
+  // v2.3 notes and tags, welcome page (17 Dec 2026)
+  "Edit note", "Add note", "Note and tags: Work 💼", "What is this session for?", "Tags (up to 8, separated by commas)", "e.g. work, research",
+  "487 characters left", "Save note", "Could not save the note. Your text is still here.", "Note saved.", "Note and tags removed.",
+  "Search names, notes, #tags", "Search saved sessions by name, note or tag", "Show only sessions with this tag",
+  "Your tabs are safe now", "Tab Lifeboat is on · no account, nothing to set up", "Already working",
+  "Tab Lifeboat saves every open window, tab and tab group every 5 minutes, on this computer only. If the browser crashes or closes, open Tab Lifeboat and press Restore.",
+  "First copy saved just now.", "The first copy is saved within 5 minutes.", "Three things worth a minute", "Pin the button.",
+  "Click the puzzle piece next to the address bar, then the pin beside Tab Lifeboat.", "to save all tabs from anywhere.", "Bring your old tabs.",
+  "Import from OneTab, Session Buddy, Toby, Arc, a bookmarks file or a list of links. Nothing is lost if the import fails.", "Import tabs",
+  "Keep a copy outside the browser.", "Download a backup file now and then, or back up to your own Google Drive with Pro.", "14 days of Pro, free",
+  "Every feature is open for 14 days: Google Drive backup, sync between your computers, up to 12 spaces, auto-archive and the full snapshot history. No card needed. After that, saving and restoring stay free forever.",
+  "Private by design: your tabs never leave this computer unless you turn on Google Drive backup, and then they go only to your own Drive.",
 ];
 const NAMES = ["Work 💼", "Study", "work", "Archived tabs"];
 
-const KEEP = [...NAMES, "Tab Lifeboat", "Google Drive", "Google", "Pro", "Free", "KB"];
+const KEEP = [...NAMES, "Tab Lifeboat", "Google Drive", "Google", "Pro", "Free", "KB", "OneTab", "Session Buddy", "Toby", "Arc"];
 const strip = (x: string) => { let r = x; for (const k of KEEP) r = r.split(k).join(" "); return r.toLowerCase(); };
 /** Three English words in a row from the original still in the output means a sentence was left in English. */
 function leftEnglish(src: string, out: string): boolean {

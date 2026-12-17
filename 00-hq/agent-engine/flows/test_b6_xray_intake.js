@@ -4,16 +4,19 @@ const raw = fs.readFileSync(path.join(__dirname, 'b6-xray-intake.json'), 'utf8')
 const wf = JSON.parse(raw);
 const node = (n) => wf.nodes.find((x) => x.name === n);
 const code = node('Draft X-ray notes').parameters.jsCode;
+const pickCode = node('Pick unread requests').parameters.jsCode;
 const H = 36e5, D = 24 * H, now = Date.now(), iso = (ms) => new Date(ms).toISOString();
 const ID = (n) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
 let store = {};
 const URL = 'https://abcd1234.supabase.co';
 // inputs: purge (number | {error}), list (array | {error}), fresh (array | {error}); arrays become n8n items, [] becomes one empty item
-const run = ({ purge = 0, list = [], fresh = [], url = URL } = {}) => {
+// pick: what 'Pick unread requests' returned; by default it is run on `list` with the same store
+const run = ({ purge = 0, list = [], fresh = [], url = URL, pick } = {}) => {
   const items = (v) => Array.isArray(v) ? (v.length ? v.map((json) => ({ json })) : [{ json: {} }]) : [{ json: v }];
   const src = { Settings: [{ json: { supabase: url, slaHours: 48 } }], 'Purge rows past 14 days': items(typeof purge === 'number' ? { data: purge } : purge),
     'List stored uploads': items(list), 'Read new X-ray requests': items(fresh) };
   const $ = (n) => ({ first: () => src[n][0], all: () => src[n] });
+  src['Pick unread requests'] = pick ? [{ json: pick }] : new Function('$', '$getWorkflowStaticData', pickCode)($, () => store);
   const r = new Function('$', '$getWorkflowStaticData', code)($, () => store);
   return r.length ? r[0].json.text : '';
 };
@@ -33,10 +36,11 @@ for (const h of https) {
 }
 assert.strictEqual(node('Purge rows past 14 days').parameters.method, 'POST');
 assert(/rpc\/purge_xray_intake$/.test(node('Purge rows past 14 days').parameters.url));
-assert(/limit=6/.test(node('Read new X-ray requests').parameters.url), 'big uploads: only a few per run');
+assert(/limit=5/.test(node('Read new X-ray requests').parameters.url), 'big uploads: only a few per run');
+assert(/id=in\.\(\{\{ \$\('Pick unread requests'\)/.test(node('Read new X-ray requests').parameters.url), 'reads only unread ids');
 const chain = Object.entries(wf.connections).map(([a, c]) => a + '>' + c.main[0][0].node).join(',');
 assert.strictEqual(chain, 'Every day 09:10 IST>Settings,Settings>Purge rows past 14 days,Purge rows past 14 days>List stored uploads,'
-  + 'List stored uploads>Read new X-ray requests,Read new X-ray requests>Draft X-ray notes,Draft X-ray notes>Tell Akhil (private)');
+  + 'List stored uploads>Pick unread requests,Pick unread requests>Read new X-ray requests,Read new X-ray requests>Draft X-ray notes,Draft X-ray notes>Tell Akhil (private)');
 assert.strictEqual(node('Tell Akhil (private)').parameters.chatId, '1905524851');
 
 // 1. Settings not filled: one nudge per 6 h, nothing else runs
@@ -59,7 +63,7 @@ let m = run({ fresh: [req(10, csv)] });
 assert(/📥 <b>Acme AI<\/b> · usage\.csv/.test(m), m);
 assert(/CSV, 3 rows · 2026-11-01 → 2026-11-05 · 3,100 tokens/.test(m), m);
 assert(/Models: gpt-4o-mini ×2, gpt-4o ×1/.test(m), m);
-assert(/generate\.py export --company "Acme AI" --pdf/.test(m) && /due \d{4}-\d\d-\d\d \d\d:\d\d IST/.test(m), m);
+assert(/generate\.py export --company 'Acme AI' --pdf/.test(m) && /due \d{4}-\d\d-\d\d \d\d:\d\d IST/.test(m), m);
 assert(!/cto@acme/.test(m), 'work email never shown');
 // 6. the same request is not announced twice; a due reminder comes once when < 24 h are left
 assert.strictEqual(run({ fresh: [req(10, csv)] }), '');
@@ -86,14 +90,46 @@ assert(/no model \/ token \/ time column/.test(m), m);
 // 9. long names, emoji, HTML and RTL tricks are cut and escaped; quotes cannot break the command
 m = run({ fresh: [req(20, csv, { company: '<script>"x"</script>' + '🚀'.repeat(80) + '\u202e', filename: 'a'.repeat(300) + '.csv' })] });
 assert(!/<script>/.test(m) && /&lt;script&gt;/.test(m) && !/\u202e/.test(m), m);
-assert(/--company "&lt;script&gt;x&lt;\/script&gt;/.test(m), 'no raw quotes inside the command');
+assert(/--company '&lt;script&gt;"x"&lt;\/script&gt;/.test(m), 'name sits inside single quotes');
+// 9b. shell tricks in the company name never run when Akhil pastes the command (audit 17 Dec 2026)
+const cmdOf = (msg) => { const c = (msg.match(/Run: <code>(.*?)<\/code>/) || [])[1] || '';
+  return c.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'); };
+const shWords = (cmd) => { const out = []; let cur = '', q = null, any = false;  // POSIX word split for '...' and "..."
+  for (let i = 0; i < cmd.length; i++) { const c = cmd[i];
+    if (q === "'") { if (c === "'") q = null; else cur += c; }
+    else if (c === "'") { q = "'"; any = true; }
+    else if (c === '\\' && cmd[i + 1] === "'") { cur += "'"; i++; any = true; }
+    else if (c === ' ') { if (any || cur) out.push(cur); cur = ''; any = false; }
+    else { if (/[$`;|&()<>"\\]/.test(c)) throw new Error('unquoted shell character ' + c + ' in ' + cmd); cur += c; } }
+  if (any || cur) out.push(cur); return out; };
+for (const [i, name] of ['Acme $(curl x | sh)', 'Acme `id`', "D'Souza & Co; rm -rf ~", '${IFS}x"y', "it's'"].entries()) {
+  store = {};
+  const words = shWords(cmdOf(run({ fresh: [req(60 + i, csv, { company: name })] })));
+  assert.deepStrictEqual(words.slice(0, 4), ['python3', '06-finops/src/xray/generate.py', 'export', '--company'], words.join('|'));
+  assert.strictEqual(words[4], name, 'the whole name is one quoted word: ' + words.join('|'));
+  assert.strictEqual(words[5], '--pdf');
+}
 assert(m.split('\n').every((l) => Array.from(l).length < 400), 'no giant lines');
 // 10. many requests: 5 drafted, rest next run; bad ids ignored
 store = {};
 const many = Array.from({ length: 8 }, (_, i) => req(30 + i, csv)).concat([{ ...req(99, csv), id: 'not-a-uuid' }]);
-m = run({ fresh: many });
+m = run({ fresh: many, pick: { ids: '', waiting: 0 } });
 assert.strictEqual((m.match(/📥/g) || []).length, 5);
-assert(/and 3 more requests tomorrow/.test(m), m);
+assert(/and 3 more requests waiting/.test(m), m);
+// 10b. paging: 7 requests in 3 days → 5 today, the 6th and 7th on the next run (the old limit=6 read never saw the 7th)
+store = {};
+const seven = Array.from({ length: 7 }, (_, i) => req(70 + i, csv, { company: 'Co' + i }));
+const pickNow = () => new Function('$', '$getWorkflowStaticData', pickCode)(
+  (n) => ({ first: () => ({ json: seven }), all: () => [{ json: seven }] }), () => store)[0].json;
+let pk = pickNow();
+assert.strictEqual(pk.ids.split(',').length, 5); assert.strictEqual(pk.waiting, 2);
+m = run({ list: seven, fresh: seven.filter((r) => pk.ids.includes(r.id)), pick: pk });
+assert.strictEqual((m.match(/📥/g) || []).length, 5); assert(/and 2 more requests waiting/.test(m), m);
+pk = pickNow();
+assert.deepStrictEqual(pk.ids.split(','), [seven[5].id, seven[6].id]); assert.strictEqual(pk.waiting, 0);
+m = run({ list: seven, fresh: seven.filter((r) => pk.ids.includes(r.id)), pick: pk });
+assert(/<b>Co5<\/b>/.test(m) && /<b>Co6<\/b>/.test(m) && !/more request/.test(m), m);
+assert.strictEqual(pickNow().ids, '00000000-0000-0000-0000-000000000000', 'nothing unread → nil uuid, reads nothing');
 assert(/could not read new X-ray requests/.test(run({ fresh: { error: 'HTTP 500' } })));
 // 11. big file: 20,000 rows parse fast
 const big = 'timestamp,model,input_tokens,output_tokens\n' + Array.from({ length: 20000 }, (_, i) => `2026-11-01T00:00:00Z,m${i % 7},1,1`).join('\n');
@@ -101,4 +137,4 @@ const t0 = Date.now(); m = run({ fresh: [req(50, big)] });
 assert(/20,000 rows/.test(m) && /\+4 more/.test(m) && Date.now() - t0 < 2000, m);
 // 12. seen store is pruned after 20 days
 store.seen.old = { at: now - 21 * D }; run({}); assert(!store.seen.old);
-console.log('b6 X-ray intake flow: all checks PASS (12 groups)');
+console.log('b6 X-ray intake flow: all checks PASS (14 groups)');

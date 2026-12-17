@@ -1,5 +1,5 @@
 /* Options page: full tab, phone-safe down to 360 px. Shares the popup's Kalpavruksha tokens (plum --l4 as accent). */
-body.page { width: auto; min-height: 100vh; min-height: 100svh;
+body.page { width: auto; min-height: 100svh; /* svh: Chrome 108+ */
   background-color: var(--bg);
   background-image: radial-gradient(circle, color-mix(in srgb, var(--accent) 14%, transparent) 1px, transparent 1.4px);
   background-size: 18px 18px; }
@@ -77,3 +77,10 @@ section[id] { scroll-margin-top: 56px; }
 .what summary { min-height: 44px; display: flex; align-items: center; font-weight: 600; color: var(--accent); cursor: pointer; }
 .btn-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--accent); color: var(--accent-fg); font: 600 14px var(--f-body); text-decoration: none; }
 .btn-link:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+/* v2.4 payments: reassurance under the prices, and the licence key box */
+.reassure { margin-top: 8px; }
+.key-box { margin-top: 12px; }
+.key-box form { display: grid; gap: 6px; margin-top: 8px; }
+.key-box form[hidden] { display: none; }
+.key-box input { min-height: 44px; font: 16px var(--f-mono, monospace); }
+.key-box .primary { justify-self: start; width: auto; padding: 0 20px; }

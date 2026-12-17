@@ -38,7 +38,7 @@ Status is for the public site (`00-hq/site`). Items that only matter where there
 | 30 | SQL Injection | no SQL on site | BotBhai |
 | 31 | XSS (Cross-Site Scripting) | textContent only; 404 hostile-address test | done |
 | 32 | CSRF | - | n/a no cookies on site |
-| 33 | Dependency Vulnerabilities | site has 0 dependencies | done |
+| 33 | Dependency Vulnerabilities | HQ site: 1 pinned dependency (`@netlify/blobs`); `00-hq/tools/dep_audit.py` audits every package-lock.json in CI, high/critical fails | done |
 | 34 | Principle of Least Privilege | - | all worlds |
 | 35 | Race Conditions | - | BotBhai bookings |
 | 36 | Connection Pooling | - | BotBhai |
@@ -90,7 +90,7 @@ Status is for the public site (`00-hq/site`). Items that only matter where there
 | 82 | Security Headers | + X-Frame-Options, Permissions-Policy, COOP | done |
 | 83 | Clickjacking | frame-ancestors 'none' + DENY | done |
 | 84 | SSRF | chat fn calls fixed hosts only | done |
-| 85 | Open Redirects | no redirect params | done |
+| 85 | Open Redirects | no redirect params; the one off-site rule `/go/*` reaches only `https://clnk.in/` (`test_headers.py`) and is `Disallow`ed in robots.txt | done |
 | 86 | Path Traversal | no file paths from users | done |
 | 87 | Command Injection | no shell from users | done |
 | 88 | Mass Assignment | lead fields whitelisted | done |

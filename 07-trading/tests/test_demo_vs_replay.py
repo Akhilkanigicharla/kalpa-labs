@@ -60,3 +60,15 @@ def test_scorecard_per_strategy_with_learning_trades():
     rows = D.scorecard(ev["close"])
     assert any(r.startswith("| EMT M5 | 2 (0) | 2 | 100% | +17.29") for r in rows)
     assert any(r.startswith("| Pullback M5 | 1 (1) | 0 | 0% | -11.00") and r.endswith("| -11.00 |") for r in rows)
+
+
+def test_diagnose_counts_by_day_and_masks_numbers():
+    import importlib, sys as _s
+    _s.path.insert(0, str(Path(__file__).resolve().parents[1] / "research")); D = importlib.import_module("demo_vs_replay")
+    log = "\n".join(["2026.12.11 10:00:00 [MIX   ] 5min ML p=0.412 base=0.091 -> take", "2026.12.11 10:00:01 [MIX   ] 5min skipped: min lot (budget 3.75 < 0.01 lot risk 6.20)",
+                      "2026.12.12 09:00:00 [MIX   ] 15min ML p=0.050 base=0.123 -> skip", "2026.12.12 09:05:00 [INFO  ] account 50123456 connected ticket 99887766",
+                      "2026.12.09 09:05:00 [MIX   ] before the start, ignored", "garbage line"])
+    out = "\n".join(D.diagnose(log, D.parse(log)))
+    assert "| 11 Dec | 1 | 1 | 0 | 0 | 0 |" in out and "| 12 Dec | 1 | 0 | 0 | 0 | 0 |" in out
+    assert "50123456" not in out and "99887766" not in out and "[INFO] account # connected ticket #" in out and "before the start" not in out
+    assert "1x [MIX] #min skipped: min lot (budget # < # lot risk #)" in out

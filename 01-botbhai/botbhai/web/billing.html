@@ -118,7 +118,7 @@ footer{color:var(--muted);font-size:12.5px;text-align:center}
 
   <section class="card signin" id="signin" hidden aria-labelledby="signin-h">
     <h2 id="signin-h">Open billing</h2>
-    <p>Paste the billing key you saved in Netlify (BILLING_ADMIN_KEY). It stays on this phone only.</p>
+    <p>Paste the billing key you saved in Netlify (BILLING_ADMIN_KEY). It is forgotten when you close this tab.</p>
     <form id="signin-form" class="inline">
       <label class="sr" for="key">Billing key</label>
       <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="Billing key" required>
@@ -135,6 +135,13 @@ footer{color:var(--muted);font-size:12.5px;text-align:center}
   </section>
 
   <div id="main" hidden>
+    <section class="card copybox" id="copybox" hidden aria-labelledby="copy-h" style="margin-top:16px">
+      <h2 id="copy-h">Send this message yourself</h2>
+      <label class="sr" for="copy-text">Message for the salon</label>
+      <textarea id="copy-text" readonly rows="4" style="width:100%;font:16px var(--f-body);padding:10px;border:1px solid var(--rule);border-radius:var(--r-s);background:var(--panel);color:var(--fg)"></textarea>
+      <div class="inline" style="margin-top:8px"><button class="btn" type="button" id="copy-btn">Copy message</button><button class="btn ghost" type="button" id="copy-close">Done</button></div>
+      <p class="note" id="copy-note" role="status"></p>
+    </section>
     <p class="banner" id="upi-warn" hidden>Invoices have no UPI QR yet. Add your business UPI ID as <b>BILLING_UPI_ID</b> in Netlify → Environment variables.</p>
     <section class="card" aria-labelledby="new-h" style="margin-top:16px">
       <h2 id="new-h">New invoice</h2>

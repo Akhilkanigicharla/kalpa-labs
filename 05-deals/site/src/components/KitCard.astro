@@ -12,7 +12,7 @@ const early = tier.earlyBird && tier.earlyBird.active && tier.buyUrl ? tier.earl
   {early && <p class="note">Early-bird price for the first {early.buyers} buyers. We change this page the moment they're gone.</p>}
   <ul>{tier.gets.map((g) => <li>{g}</li>)}</ul>
   {tier.price === 0
-    ? <a class="btn ghost" href={tier.buyUrl || "#lite"}>{tier.buyUrl ? "Get the free Lite sheet" : "Free Lite sheet: opening soon"}</a>
+    ? tier.buyUrl ? <a class="btn ghost" href={tier.buyUrl}>Get the free Lite sheet</a> : <span class="btn off" aria-disabled="true">Free Lite sheet: opening soon</span>
     : tier.buyUrl
       ? <a class="btn" href={tier.buyUrl} rel="noopener">Buy {tier.name}: {early ? `₹${early.price}` : priceLabel(tier)}</a>
       : <span class="btn off" aria-disabled="true">Opens soon</span>}

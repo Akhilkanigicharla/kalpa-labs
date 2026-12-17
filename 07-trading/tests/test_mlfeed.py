@@ -168,3 +168,17 @@ def test_backfill_resends_only_named_lines(tmp_path, monkeypatch):
     got.clear()
     feed.main([])                                         # once only
     assert [e["event"] for e in got[0]] == ["gold_status"]
+
+
+def test_brain_all_lines_v15():
+    """17 Dec: the v1.5 brain logs 'ML brain BUY p=.. cut=..'; the feed missed them from 12 Dec."""
+    f = feed
+    ev, pr = f.parse_line("[INFO]     2026.12.17 19:38:00 [MIX         ] Williams breakout ML brain BUY p=0.624 cut=0.513 -> take", 7200)
+    assert ev == "gold_ml_decision" and pr["strategy"] == "Williams breakout" and pr["side"] == "BUY" and pr["decision"] == "take"
+    assert pr["p"] == 0.624 and pr["base"] == 0.513 and pr["margin"] == 0.111
+    ev, pr = f.parse_line("[INFO]     2026.12.17 20:30:00 [MIX         ] EMT M5 ML brain SELL p=0.706 cut=0.740 -> skip", 7200)
+    assert pr["strategy"] == "EMT M5" and pr["decision"] == "skip"
+    ev, pr = f.parse_line("[INFO]     2026.12.17 20:35:00 [MIX         ] Volume profile H1 ML brain SELL p=0.300 cut=0.427 -> would skip, watching only (its skips lost money in the replay)", 7200)
+    assert pr["strategy"] == "Volume profile H1" and pr["decision"] == "watch"
+    ev, pr = f.parse_line("[INFO]     2026.12.17 20:40:00 [MIX         ] EMT M5 ML brain inputs not ready: skipped", 7200)
+    assert ev == "gold_ml_decision" and pr["decision"] == "not_ready" and pr["strategy"] == "EMT M5"

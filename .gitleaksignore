@@ -7,3 +7,6 @@
 d2fe0019dc749621da3d4ad912589cb6b88924ab:00-hq/knowledge/K088.md:private-key:19
 # 12 Dec 2026 (Tab Lifeboat 2.0, PR 48): a made-up OAuth test value in a unit test, not a secret; the test now uses "fake-token-for-tests".
 a7d5fee1403f2399804b93cc70512ef090617d1f:04-extensions/src/tests/v2.test.ts:generic-api-key:135
+# Tab Lifeboat licence server tests: made-up Dodo licence key "LK-ABCD-1234-EFGH" (17 Dec 2026)
+5564470f0a0fb69b647250294b16ce8cfab6bf7e:00-hq/site/tests/tlb.test.mjs:generic-api-key:185
+5564470f0a0fb69b647250294b16ce8cfab6bf7e:00-hq/site/tests/tlb.test.mjs:generic-api-key:192

@@ -78,7 +78,7 @@ Save and restore the user's browser tabs, windows and tab groups, including auto
 - **sidePanel**: lets the person keep Tab Lifeboat open beside the page ("Keep open on the side"). Same screen as the toolbar popup; reads nothing new; no install warning.
 - **downloads** (optional, requested only when a Pro user turns on the daily backup file): save one backup file a day to Downloads/Tab Lifeboat on the user's own computer.
 - **identity** (optional, in the manifest since 2.0; requested only when a Pro user presses "Connect Google Drive"): get Google's permission for the `drive.appdata` scope, which is Tab Lifeboat's hidden app folder in the user's own Drive. It cannot see any other file in their Drive. Until the Google OAuth client is set up, the button is turned off and the permission is never requested.
-- Remote code: none. All code ships in the package. (Network: only Google Drive for the optional Pro backup, and `eu.i.posthog.com` for opt-in usage counts and feedback the person sends. No scripts are loaded from the network.)
+- Remote code: none. All code ships in the package. (Network: only Google Drive for the optional Pro backup, `eu.i.posthog.com` for opt-in usage counts and feedback the person sends, and, for people who bought Pro, `kalpalabs.dpdns.org/tlb/api/refresh`, which receives only the licence key and returns a renewed key or "refunded". No scripts are loaded from the network; every Pro decision is made by code in the package.)
 
 ## Privacy practices form (Developer Dashboard → Privacy)
 

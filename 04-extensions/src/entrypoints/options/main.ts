@@ -513,6 +513,8 @@ for (const el of document.querySelectorAll<HTMLElement>(".amt")) {
 }
 for (const b of document.querySelectorAll<HTMLButtonElement>(".buy")) b.addEventListener("click", () => {
   track("upgrade_clicked", { bill: b.dataset.bill, plan: planNow });
+  // v2.6: checkout opens only in a build made with WXT_CHECKOUT_OPEN=1 (Release B, after Akhil's "go"); our server makes the Dodo session.
+  if (import.meta.env.WXT_CHECKOUT_OPEN === "1" && /^(week|month|lifetime)$/.test(b.dataset.bill ?? "")) { void browser.tabs.create({ url: `https://kalpalabs.dpdns.org/tlb/buy?bill=${b.dataset.bill}` }); return; }
   $("buy-msg").textContent = planNow === "trial"
     ? `Thanks! Checkout opens in the next update. Your trial keeps Pro on for ${trialLeft} more day${trialLeft === 1 ? "" : "s"}, and you'll see the button here.`
     : "Thanks! Checkout opens in the next update; you'll see it right here.";

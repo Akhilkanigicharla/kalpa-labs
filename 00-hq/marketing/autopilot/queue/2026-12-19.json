@@ -15,12 +15,13 @@
    "text": "Cannot generate the post because the required CTA link is missing.",
    "image": null,
    "problems": [],
-   "status": "waiting",
+   "status": "redo",
    "tries": 1,
    "results": {},
    "card": 115,
    "made_at": "2026-12-16T21:19:31.959651+00:00",
-   "asked_at": "2026-12-16T21:19:34.338470+00:00"
+   "asked_at": "2026-12-16T21:19:34.338470+00:00",
+   "redo_why": "17 Dec 2026 quality pass: draft failed the new checks (refusal text or no hook/steps); old card taps are ignored"
   }
  ]
 }

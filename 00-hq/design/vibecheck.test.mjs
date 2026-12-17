@@ -39,6 +39,8 @@ const GOOD = `<style>.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,
 <table><tr><td>—</td></tr></table><p>Free 14-day pilot: no payment until you say yes.</p>`;
 const g = scan(GOOD);
 for (const [id] of CHECKS) assert.equal(verdict(id, g[id]), 'ok', `${id} false alarm: ${g[id]}`);
+assert.equal(verdict('grain-texture', scan('<p>Food Security Act: food grain as a legal right.</p>')['grain-texture']), 'ok', 'prose word grain is not a texture');
+assert.equal(verdict('grain-texture', scan('<div class="bg grain"></div>')['grain-texture']), 'FAIL');
 console.log('  ✓ clean Kalpa markup passes (number tiles, empty-cell dash, label under the headline)');
 
 assert.ok(contrast('#A8B39B', '#0F1912') >= 4.5 && contrast('#444444', '#111111') < 4.5);

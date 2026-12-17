@@ -4,8 +4,8 @@
  "review": {
   "source": "71 notes written 5 Dec 2026, one for each line of the official GATE 2027 CS and General Aptitude syllabus. They are standard textbook results (definitions, formulas, running times); the counting, logic-gate, number-format and series formulas were also run as code checks. English only, because the exam is in English.",
   "open": "No subject teacher has read these notes yet.",
-  "second_review": "5 Dec 2026: a second reviewer with no context read all 71 notes and found no wrong statement; 3 notes were tightened because a rule was stated without its condition (mean value theorem, sizeof of an array parameter, SJF against SRTF).",
-  "check_thrice": "2026-12-12: checked three times (official-source checker, expert/news checker, Gemini with Google Search + Qwen); errors fixed, see research/factcheck/ERRORS-2026-12-12.md"
+  "second_review": "5 Dec 2026: all 71 notes were re-read by a second reviewer; 3 notes were tightened to add a missing condition (mean value theorem, sizeof of an array parameter, SJF against SRTF).",
+  "check_thrice": "Facts in these notes were checked again in December 2026 against official exam documents and published sources. Spot a mistake? Write to us and we will fix it."
  },
  "notes": [
   {
@@ -30,7 +30,7 @@
   },
   {
    "topic": "Combinatorics: counting, recurrence relations, generating functions",
-   "en": "Order matters: nPr = n!/(n − r)!. Order does not matter: nCr = n!/(r!(n − r)!). n identical things into r boxes: C(n + r − 1, r − 1). Derangements of n things: n!(1 − 1/1! + 1/2! − … ± 1/n!). Recurrences: a(n) = a(n − 1) + a(n − 2) is Fibonacci; T(n) = 2T(n/2) + n gives n log n. The generating function of 1, 1, 1, … is 1/(1 − x).",
+   "en": "Order matters: nPr = n!/(n − r)!. Order does not matter: nCr = n!/(r!(n − r)!). n identical things into r distinct boxes, empty boxes allowed: C(n + r − 1, r − 1); with no box empty: C(n − 1, r − 1). Derangements of n things: n!(1 − 1/1! + 1/2! − … ± 1/n!). Recurrences: a(n) = a(n − 1) + a(n − 2) is Fibonacci; T(n) = 2T(n/2) + n gives n log n. The generating function of 1, 1, 1, … is 1/(1 − x).",
    "te": ""
   },
   {
@@ -105,7 +105,7 @@
   },
   {
    "topic": "Design of control unit: microprogrammed",
-   "en": "Control signals are read from a control memory, one control word for each micro-operation. Horizontal microprogramming: one bit per signal, wide words, no decoding, many signals at once. Vertical: signals are encoded in fields, narrow words, decoders needed, slower. A field of m signals of which at most one is on needs ⌈log₂(m + 1)⌉ bits. Easy to change, slower than hardwired control.",
+   "en": "Control signals come from a control memory: one control word (microinstruction) per step, and one word can start several micro-operations. Horizontal: one bit per signal, wide words, no decoding. Vertical: signals encoded in fields, narrow words, decoders needed, slower. A field of m signals with at most one on needs ⌈log₂(m + 1)⌉ bits. Easy to change, slower than hardwired.",
    "te": ""
   },
   {
@@ -135,7 +135,7 @@
   },
   {
    "topic": "Recursion",
-   "en": "Every recursive function needs a base case and a step towards it. Draw the recursion tree: count the calls for time and the depth for stack space. Tail recursion (call is the last action) can become a loop. Naive Fibonacci makes an exponential number of calls; with memoisation each value is computed once: O(n) time, 2n − 1 calls top-down. Towers of Hanoi with n discs needs 2^n − 1 moves.",
+   "en": "Every recursive function needs a base case and a step towards it. Draw the recursion tree: count the calls for time and the depth for stack space. Tail recursion (call is the last action) can become a loop. Naive Fibonacci makes an exponential number of calls; memoised, each value is computed once, so O(n) time (about 2n calls; count them for the code given). Towers of Hanoi: 2^n − 1 moves.",
    "te": ""
   },
   {
@@ -240,7 +240,7 @@
   },
   {
    "topic": "Concurrency and synchronization",
-   "en": "A critical-section solution needs mutual exclusion, progress and bounded waiting. A semaphore is an integer with two atomic operations: wait (P) decrements and may block; signal (V) increments and may wake a process. A binary semaphore used as a lock starts at 1. When a counting semaphore is negative, its size is the number of waiting processes.",
+   "en": "A critical-section solution needs mutual exclusion, progress and bounded waiting. A semaphore is an integer with two atomic operations: wait (P) decrements and may block; signal (V) increments and may wake a process. A binary semaphore used as a lock starts at 1. If wait decrements first and then blocks, a negative value's size is the number of waiting processes.",
    "te": ""
   },
   {

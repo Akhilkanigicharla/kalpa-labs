@@ -162,22 +162,23 @@ ${on ? `<div class="field"><label class="em" for="email">Email for your kit</lab
 </main>
 ${on ? `<script nonce="${nonce}" src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
 <script nonce="${nonce}">
-(function(){var kit=${JSON.stringify(kit)},age=document.getElementById("age"),em=document.getElementById("email"),hint=document.getElementById("emhint"),pay=document.getElementById("pay"),msg=document.getElementById("msg"),busy=false;
+(function(){var kit=${JSON.stringify(kit)},age=document.getElementById("age"),em=document.getElementById("email"),hint=document.getElementById("emhint"),pay=document.getElementById("pay"),msg=document.getElementById("msg"),busy=false,pending=null;
 function say(t,cls){msg.className=cls||"";msg.textContent=t}
 function wait(){msg.className="";msg.innerHTML='<span class="skel" aria-hidden="true"></span><span class="mute"> Working…</span>'}
 function okEmail(){return /^[^\\s@<>()"',;:]{1,64}@[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+$/.test(em.value.trim())&&em.value.trim().length<=254}
-function ready(){pay.disabled=!age.checked||!okEmail()||busy}
+function ready(){pay.disabled=(!pending&&(!age.checked||!okEmail()))||busy}
 age.addEventListener("change",ready);em.addEventListener("input",function(){em.removeAttribute("aria-invalid");hint.className="mute";hint.textContent="Check it carefully: the kit goes only to this address.";ready()});
 em.addEventListener("blur",function(){if(em.value.trim()&&!okEmail()){em.setAttribute("aria-invalid","true");hint.className="bad";hint.textContent="That email looks incomplete, for example name@gmail.com."}});
 function post(u,b){return fetch(u,{method:"POST",signal:AbortSignal.timeout?AbortSignal.timeout(20000):undefined,headers:{"content-type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json().catch(function(){return {error:"Unexpected reply. Please try again."}}).then(function(j){j._s=r.status;return j})})}
 function done(){busy=false;ready()}
-pay.addEventListener("click",function(){if(busy||!age.checked||!okEmail())return;if(!navigator.onLine){say("You seem to be offline. Connect to the internet and try again.","bad");return}
+function check(r){pending=null;wait();post("/kits/api/verify",r).then(function(v){busy=false;if(v.paid){pay.remove();age.closest("label").remove();em.closest(".field").remove();say(v.message,"ok")}else if(v.message){pending=r;say(v.message,"");pay.textContent="Check again";ready()}else{var e=v.error||"We could not confirm the payment.",id=r.razorpay_payment_id;say(e.indexOf(id)<0?e+" Your payment ID is "+id+": keep it and write to ${SUPPORT} if the kit does not arrive.":e,"bad")}}).catch(function(){busy=false;pending=r;pay.textContent="Check again";ready();say("Your connection dropped while we confirmed the payment. Your money is safe with Razorpay and the kit still comes to "+em.value.trim()+". Tap Check again when you are back online. Payment ID: "+r.razorpay_payment_id+".","bad")})}
+pay.addEventListener("click",function(){if(busy)return;if(pending){busy=true;pay.disabled=true;check(pending);return}if(!age.checked||!okEmail())return;if(!navigator.onLine){say("You seem to be offline. Connect to the internet and try again.","bad");return}
 if(typeof Razorpay!=="function"){say("The payment window did not load. Check your internet and reload this page.","bad");return}
 busy=true;pay.disabled=true;wait();
 post("/kits/api/order",{kit:kit,age:"yes",email:em.value.trim()}).then(function(o){if(o.error||!o.order_id){say(o.error||"Could not start the payment. Nothing was charged.","bad");done();return}
 var rz=new Razorpay({key:o.key,amount:o.amount,currency:o.currency,name:o.name,description:o.description,order_id:o.order_id,notes:{kit:kit},prefill:{email:o.email||em.value.trim()},theme:{color:"#2f6b3a"},
 modal:{ondismiss:function(){if(busy){say("Payment cancelled. Nothing was charged. You can try again.","");done()}}},
-handler:function(r){wait();post("/kits/api/verify",r).then(function(v){busy=false;if(v.paid){pay.remove();age.closest("label").remove();em.closest(".field").remove();say(v.message,"ok")}else if(v.message){say(v.message,"")}else{var e=v.error||"We could not confirm the payment.",id=r.razorpay_payment_id;say(e.indexOf(id)<0?e+" Your payment ID is "+id+": keep it and write to ${SUPPORT} if the kit does not arrive.":e,"bad")}}).catch(function(){busy=false;say("Network problem while confirming. Your payment ID is "+r.razorpay_payment_id+". Write to ${SUPPORT} and we will check it.","bad")})}});
+handler:check});
 rz.on("payment.failed",function(e){var d=e&&e.error&&e.error.description;say("Payment failed"+(d?": "+d:"")+". Nothing was charged for this try. You can try again with another method.","bad");done()});
 rz.open()}).catch(function(){say("Network problem. Nothing was charged. Please try again.","bad");done()})})})();
 </script>` : ""}

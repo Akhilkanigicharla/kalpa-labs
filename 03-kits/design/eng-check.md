@@ -1,6 +1,6 @@
 # Engineering checks: kits
 
-Standard: `00-hq/design/ENGINEERING-CHECKS.md` (113) + `UX-PATTERNS.md` (20) + `SEO-CHECKS.md` (20).
+Standard: `00-hq/design/ENGINEERING-CHECKS.md` (123) + `UX-PATTERNS.md` (20) + `SEO-CHECKS.md` (20) + `DESIGN-POLISH.md` (17).
 Machine rows come from `python3 00-hq/tools/eng_check.py kits --md`; the rest are filled by hand.
 
 ## Automatic checks
@@ -10,11 +10,16 @@ Machine rows come from `python3 00-hq/tools/eng_check.py kits --md`; the rest ar
 | Secrets Management (no keys in code) | PASS | keys only from environment / GitHub secrets |
 | Timeouts (every HTTP call has timeout=) | PASS |  |
 | Pagination + Limits (every list read has limit=) | PASS | no unbounded list reads |
+| Email Normalisation (trim + lowercase before storing or looking up) | PASS | no hit |
+| Real Names (apostrophes, accents, Indian scripts pass) | PASS | no hit |
+| Relay and Alias Emails (Hide My Email, plus-addresses, long domains pass) | PASS | no hit |
+| CORS Lockdown (no wildcard origin on routes that read a login) | PASS | no hit |
+| Debug Mode Off in Production | PASS | no hit |
 | Authentication: login safety (tokens, JWT, roles, OTP, default passwords, account-exists replies) | PASS | no token in localStorage, JWTs verified, no default passwords |
 | Injection (PATH-TRAVERSAL, TLS-OFF, SQL-STRING, CMD-INJECTION) | PASS | no request-built file path, TLS check left on, no string-built SQL or shell command |
 | Python safety (UNSAFE-LOAD, TEXT-ENCODING, NAIVE-DATETIME) | PASS | no pickle/yaml/torch load of outside data, text files opened with encoding=, time zones on every now() |
 
-## All 113 items (fill: done / not relevant + why / missing + roadmap id)
+## All 123 items (fill: done / not relevant + why / missing + roadmap id)
 
 | # | Item | Status |
 |---|---|---|
@@ -131,6 +136,16 @@ Machine rows come from `python3 00-hq/tools/eng_check.py kits --md`; the rest ar
 | 111 | Pagination + Limits | done: no unbounded list reads (eng_check 111 PASS) |
 | 112 | Failover | not relevant: no live AI calls (kit content is made in batch and reviewed) |
 | 113 | Graceful Degradation | not relevant: no live server calls |
+| 114 | Email Normalisation | auto: PASS |
+| 115 | Real Names | auto: PASS |
+| 116 | Phone Photo Uploads | manual |
+| 117 | Payment After Lost Signal | done: see the HQ site row (kit checkout, 17 Dec 2026) |
+| 118 | Delete Account and Data | done: privacy.html kit section; delete by one message |
+| 119 | Relay and Alias Emails | auto: PASS |
+| 120 | CORS Lockdown | auto: PASS |
+| 121 | Debug Mode Off in Production | auto: PASS |
+| 122 | Bot Check on Public Forms | not relevant: no public form in the kit builders |
+| 123 | Private Storage Buckets | not relevant: no storage buckets |
 
 ## A242 engine flow: exam-date alert drafts (`00-hq/agent-engine/flows/b3-exam-alerts.json`, 20 Nov 2026)
 | Check | Status |

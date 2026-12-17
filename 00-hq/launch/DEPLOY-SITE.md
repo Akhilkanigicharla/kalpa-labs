@@ -9,7 +9,7 @@ Written 12 Dec 2026 for the deploy before the 13 Dec soft launch. One Netlify si
 ## 1. Before
 1. Clone main. The latest **Kalpa quality** run on that exact commit is green (all jobs). If red, stop and fix first.
 2. `python3 00-hq/tools/deploy_budget.py --site kalpa-labs` exits 0.
-3. `node 00-hq/site/tests/chat.test.mjs`, `python3 00-hq/site/test_headers.py`, `python3 00-hq/site/tests/test_seo.py 00-hq/site` pass.
+3. `node 00-hq/site/tests/chat.test.mjs`, `python3 00-hq/site/test_headers.py`, `python3 00-hq/site/tests/test_seo.py 00-hq/site` and `python3 00-hq/site/tests/test_home_static.py` pass. The last one fails if `index.html` loads a stale `app.js?v=` (app.js is cached for a year, so a stale version keeps old JS on returning phones); fix with `python3 00-hq/site/tests/test_assets.py --fix` and commit.
 
 ## 2. Build the upload folder (same recipe as 10–11 Dec)
 ```bash
@@ -30,6 +30,8 @@ Why: the chat function imports `01-botbhai/botbhai/core/minor.js` from outside t
 
 ## 3. Deploy
 Ask the Netlify connector for `deploy-site` with the site id above, then run the command it returns **from `$S`** with `NODE_USE_ENV_PROXY=1` in front (Node's fetch ignores the proxy otherwise).
+
+**Draft first (eng row 56, 17 Dec 2026 audit):** run that command once **without `--prod`**. Netlify answers with a draft URL (`https://<id>--kalpa-labs.netlify.app`) that real visitors never see. Against it, run `python3 00-hq/site/tests/pentest_live.py <draft URL>` and `python3 00-hq/site/tests/test_tap_sweep.py <draft URL>/` (where Playwright is installed), and open it on a phone. Only when both pass, run the same command with `--prod`. A draft deploy does not publish anything.
 
 ## 4. After (from outside, before telling Akhil it is live)
 1. Add a row to `00-hq/log/deploys.csv`; `python3 00-hq/launch/smoke.py --only hq-site kits-shop kits-tracker` passes; `python3 00-hq/site/tests/pentest_live.py https://kalpalabs.dpdns.org` passes.

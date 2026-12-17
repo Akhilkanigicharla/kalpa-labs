@@ -178,6 +178,11 @@ def run(out, only):
                         dest.mkdir(parents=True, exist_ok=True)
                         pg.screenshot(path=str(dest / f"{slug(p)}-{scheme}.jpg"), type="jpeg", quality=72)
                         if scheme == "light":
+                            # sections with content-visibility:auto stay blank in a full-page shot unless drawn first (17 Dec 2026 site audit, F7)
+                            try:
+                                pg.add_style_tag(content="*{content-visibility:visible!important}")
+                            except Exception:
+                                pass  # a page whose CSP blocks inline styles keeps its own drawing
                             pg.screenshot(path=str(dest / f"{slug(p)}-full.jpg"), full_page=True, type="jpeg", quality=60,
                                           clip={"x": 0, "y": 0, "width": 390, "height": min(d["height"], 6000)})
                     except Exception as e:  # a page that won't open is itself a finding

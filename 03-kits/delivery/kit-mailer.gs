@@ -1,0 +1,71 @@
+// Kalpa kit mailer: a Google Apps Script web app that emails a buyer their kit link right after a verified payment.
+// The site's webhook (00-hq/site/netlify/functions/_kits/webhook.mjs, via deliver.mjs) calls it; nothing else should.
+// Why Apps Script (research 17 Dec 2026, see 03-kits/delivery.md): the mail is sent by Gmail itself from the support
+// account, so it passes gmail.com's own checks and lands in the inbox; it is free (100 recipients a day on a Gmail account).
+// Safety: the caller sends only facts (email, kit name, Google links, payment ID) and this script writes the email itself,
+// so a leaked secret cannot be used to send any other text. One email per payment ID (6-hour memory), whatever retries.
+// Setup steps for Akhil: 03-kits/delivery.md, "Automatic kit email". Paste this whole file into Code.gs.
+
+var SUPPORT = 'hustlerlobo29@gmail.com';
+var LINK = /^https:\/\/(docs|drive)\.google\.com\/[^\s"'<>]{1,400}$/;
+var EMAIL = /^[^\s@<>()",;:]{1,64}@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/;
+var PID = /^pay_[A-Za-z0-9]{6,30}$/;
+
+function out_(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function same_(a, b) {                       // compare every character, so timing does not leak the secret
+  a = String(a); b = String(b);
+  var d = a.length ^ b.length;
+  for (var i = 0; i < Math.max(a.length, b.length); i++) d |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0);
+  return d === 0;
+}
+
+function esc_(s) {
+  return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
+}
+
+function clean_(s, n) { return String(s || '').replace(/[\u0000-\u001f<>]/g, ' ').trim().slice(0, n); }
+
+function doPost(e) {
+  try {
+    var secret = PropertiesService.getScriptProperties().getProperty('KIT_MAIL_SECRET') || '';
+    var b = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    if (secret.length < 24 || !same_(b.secret || '', secret)) return out_({ ok: false, error: 'denied' });
+    var to = String(b.to || '').trim().toLowerCase(), pid = String(b.pid || ''), kit = clean_(b.kit, 80);
+    var links = (Array.isArray(b.links) ? b.links : []).slice(0, 8).filter(function (l) { return l && LINK.test(String(l.url)); });
+    if (to.length > 254 || !EMAIL.test(to) || !PID.test(pid) || !kit || !links.length) return out_({ ok: false, error: 'bad_request' });
+    var cache = CacheService.getScriptCache();
+    if (cache.get('sent:' + pid)) return out_({ ok: true, duplicate: true, left: MailApp.getRemainingDailyQuota() });
+    if (MailApp.getRemainingDailyQuota() < 1) return out_({ ok: false, error: 'quota' });
+
+    var text = ['Hi,', '', 'Thank you for buying the ' + kit + ' from Kalpa Labs. Here is your kit:', ''];
+    var rows = '';
+    links.forEach(function (l) {
+      var name = clean_(l.name, 80) || kit;
+      text.push(name + ': ' + l.url);
+      rows += '<p style="margin:16px 0"><a href="' + esc_(l.url) + '" style="display:inline-block;background:#2F6A3A;color:#ffffff;'
+        + 'padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold">Open your ' + esc_(name) + '</a></p>'
+        + '<p style="margin:0 0 8px;font-size:13px;color:#5A6152">If the button does not work, copy this link: ' + esc_(l.url) + '</p>';
+    });
+    text = text.concat(['', 'The link opens your own copy in Google Sheets. Keep this email: the link works on any device.', '',
+      'Payment ID (your receipt): ' + pid,
+      'If a kit file fails or a formula is wrong, we fix it within 48 hours or refund in full within 7 days.',
+      'Questions? Just reply to this email.', '', 'Kalpa Labs']);
+    var html = '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#1E2A1F;max-width:560px">'
+      + '<p>Hi,</p><p>Thank you for buying the <b>' + esc_(kit) + '</b> from Kalpa Labs. Here is your kit:</p>' + rows
+      + '<p>The link opens your own copy in Google Sheets. Keep this email: the link works on any device.</p>'
+      + '<p><b>Payment ID (your receipt):</b> ' + esc_(pid) + '</p>'
+      + '<p style="font-size:13px;color:#5A6152">If a kit file fails or a formula is wrong, we fix it within 48 hours or refund in full within 7 days. '
+      + 'Questions? Just reply to this email.</p><p>Kalpa Labs</p></div>';
+
+    MailApp.sendEmail({ to: to, subject: 'Your Kalpa kit: ' + kit, body: text.join('\n'), htmlBody: html, name: 'Kalpa Labs', replyTo: SUPPORT });
+    cache.put('sent:' + pid, '1', 21600);
+    return out_({ ok: true, left: MailApp.getRemainingDailyQuota() });
+  } catch (err) {
+    return out_({ ok: false, error: 'script_error' });   // no details: the caller logs only this word
+  }
+}
+
+function doGet() { return out_({ ok: false, error: 'use_post' }); }

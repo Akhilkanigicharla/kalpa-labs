@@ -166,7 +166,9 @@
   "recurring": "rivals-kits",
   "playbook": "competitor-analyst",
   "kind": "advice",
-  "context_chars": 20000
+  "context_chars": 20000,
+  "updated": "2026-12-17T21:32:00Z",
+  "last_error": "vigil unavailable"
  },
  {
   "id": "D-C123",

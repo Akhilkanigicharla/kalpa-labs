@@ -250,12 +250,6 @@
   ],
   "mocks": [
    {
-    "title": "Adda247: free SSC CGL Tier 1 mock tests",
-    "url": "https://www.adda247.com/ssc-cgl-kerala/mock-tests-kit",
-    "note": "Free tier; sign-up needed",
-    "bot_blocked": "2026-11-07"
-   },
-   {
     "title": "PracticeMock: 1 free full Tier 1 + 1 free Tier 2 mock, 300+ free topic quizzes",
     "url": "https://www.practicemock.com/ssc-cgl-test-series/",
     "note": "Free tier; Hindi + English"
@@ -263,7 +257,7 @@
    {
     "title": "Prepp: free full SSC CGL Tier 1 tests",
     "url": "https://prepp.in/ssc-cgl-exam/mock-test",
-    "note": "Free tier; sign-up needed",
+    "note": "Free tier; may ask you to sign up",
     "bot_blocked": "2026-11-07"
    }
   ],
@@ -476,5 +470,6 @@
     ]
    }
   ]
- }
+ },
+ "syllabus_title": "SSC CGL 2026: syllabus tracker (Tier-I, Tier-II Paper-I and Paper-II Statistics; Paper-III is not included)"
 }

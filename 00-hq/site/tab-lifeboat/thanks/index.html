@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Payment complete · Tab Lifeboat Pro</title>
+<meta name="description" content="Your Tab Lifeboat Pro purchase: your licence key and the one step that turns Pro on.">
+<meta name="color-scheme" content="light dark">
+<style>
+@font-face{font-family:"Anek Latin";src:url(/fonts/anek-latin-latin-600-normal.woff) format("woff");font-weight:400 600;font-display:swap}
+@font-face{font-family:"Rozha One";src:url(/fonts/rozha-one-latin-400-normal.woff) format("woff");font-display:swap}
+/* v2.6 thank-you page after Dodo checkout. Never shows a price or an upsell; says what happened in plain words. */
+:root{--bg:#F6F1E7;--surface:#FFFDF8;--divider:#E4DACB;--text:#2A2024;--text-2:#5E5258;--accent:#7A3F5E;--accent-fg:#FFF8F0;--accent-subtle:#F4E6EC;--ok:#2E6B47;--warn:#8A6212;--bad:#A8321F}
+@media (prefers-color-scheme:dark){:root{--bg:#1A1417;--surface:#231B1F;--divider:#3A2F35;--text:#F3EBE4;--text-2:#C2B4B9;--accent:#E3A6C4;--accent-fg:#2A1020;--accent-subtle:#3A2330;--ok:#7DD3A0;--warn:#E2B95A;--bad:#FF9A85}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.55 "Anek Latin",system-ui,sans-serif}
+main{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px}
+.card{width:100%;max-width:520px;background:var(--surface);border:1px solid var(--divider);border-radius:20px;padding:32px 24px}
+.mark{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--accent-subtle);color:var(--accent);font-size:26px;font-weight:700}
+.mark.ok{background:var(--ok);color:var(--surface)}
+h1{font:400 32px/1.15 "Rozha One",Georgia,serif;margin:16px 0 8px}
+p{margin:0 0 10px;color:var(--text-2)}
+.key{margin:16px 0 8px;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--divider);font:500 13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all;color:var(--text)}
+ol{margin:8px 0 0;padding-left:20px;color:var(--text-2)}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+button,a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;font:600 16px "Anek Latin",system-ui,sans-serif;border:1px solid var(--divider);background:var(--surface);color:var(--text);text-decoration:none;cursor:pointer}
+button.p{background:var(--accent);color:var(--accent-fg);border-color:transparent}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.small{font-size:14px;margin-top:16px;padding-top:12px;border-top:1px solid var(--divider)}
+.small a{color:var(--accent)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:no-preference){.card{animation:rise .22s cubic-bezier(.05,.7,.1,1) both}@keyframes rise{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<main>
+  <section class="card" aria-live="polite">
+    <div id="mark" class="mark" aria-hidden="true">…</div>
+    <h1 id="title" tabindex="-1">Getting your Pro key ready</h1>
+    <p id="line">This takes a few seconds after the payment.</p>
+    <div id="keybox" hidden>
+      <div id="key" class="key"></div>
+      <div class="row"><button id="copy" type="button" class="p">Copy key</button></div>
+      <ol>
+        <li>Open Tab Lifeboat and choose <b>Backups &amp; settings</b>.</li>
+        <li>Under <b>Pro</b>, open <b>Enter your licence key</b>, paste it and press <b>Turn on Pro</b>.</li>
+      </ol>
+    </div>
+    <p class="small">Your receipt is in your email from Dodo Payments, our payment partner.<span id="cancel-line" hidden> Cancel any time from that email.</span> Questions: <a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a>.</p>
+  </section>
+</main>
+<script src="./thanks.js" defer></script>
+<link rel="stylesheet" href="/tap.css">
+<script src="/tap.js" defer></script>
+</body>
+</html>

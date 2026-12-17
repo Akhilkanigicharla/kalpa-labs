@@ -70,6 +70,14 @@ describe("Google Drive backup (Pro)", () => {
     const files = [mk("h1", 1), mk("h47", 47), mk("d3a", 72), mk("d3b", 73), mk("d10", 240), mk("old", 31 * 24), { ...mk("weird", 0), createdTime: "?" }];
     expect(toPrune(files, now).sort()).toEqual(["d3b", "old"]);
   });
+  it("v2.5 audit: each computer prunes only its own backups, and never its newest", () => {
+    const now = Date.UTC(2026, 11, 17); const D = 864e5;
+    const f = (id: string, ago: number, dev: string): DriveFile => ({ id, name: id, size: 1, createdTime: new Date(now - ago).toISOString(), appProperties: { deviceId: dev } });
+    const files = [f("me-new", 3 * 3600e3, "me"), f("me-old", 40 * D, "me"), f("lap-1", 35 * D, "laptop"), f("lap-2", 36 * D, "laptop")];
+    expect(toPrune(files, now, "me")).toEqual(["me-old"]);            // the laptop's month-old backups stay for the laptop
+    expect(toPrune(files, now, "laptop")).toEqual(["lap-2"]);         // the laptop keeps its newest one, however old
+
+  });
   it("small helpers: backoff doubles with jitter, device names, file names, stable hashes", async () => {
     expect([backoff(0, () => 0), backoff(1, () => 0), backoff(2, () => 0.999)]).toEqual([1000, 2000, 4249]);
     expect(deviceName("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0 Safari/537.36")).toBe("Chrome on Windows");

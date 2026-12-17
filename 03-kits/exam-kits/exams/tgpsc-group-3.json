@@ -262,11 +262,11 @@
     "bot_blocked": "2026-12-05"
    },
    {
-    "title": "2024 Group 3 question papers with the first key (Sakshi Education, free). Check the final key before you count marks",
+    "title": "2024 Group 3 question papers with an early answer key (Sakshi Education, free; it may not be TGPSC's official key). Check TGPSC's final key before you count marks",
     "url": "https://education.sakshi.com/en/tspsc/education-news/download-tgpsc-group-3-question-papers-key-pdfs-167115",
     "kind": "Real past paper",
     "note": "Free.",
-    "title_te": "2024 గ్రూప్ 3 ప్రశ్నపత్రాలు, ప్రాథమిక కీతో (సాక్షి ఎడ్యుకేషన్, ఉచితం). మార్కులు లెక్కించే ముందు తుది కీ చూడండి",
+    "title_te": "2024 గ్రూప్ 3 ప్రశ్నపత్రాలు, ముందస్తు జవాబుల కీతో (సాక్షి ఎడ్యుకేషన్, ఉచితం; ఇది TGPSC అధికారిక కీ కాకపోవచ్చు). మార్కులు లెక్కించే ముందు TGPSC తుది కీ చూడండి",
     "bot_blocked": "2026-12-05"
    }
   ],
@@ -279,11 +279,11 @@
     "subject_te": "3 పేపర్లూ (తెలుగు)"
    },
    {
-    "subject": "Society, Telangana history, development (Telugu)",
+    "subject": "General competitive exams and job updates (Telugu)",
     "title": "SKY Academy Telugu",
     "url": "https://www.youtube.com/@Skyacademytelugu",
     "lang": "te",
-    "subject_te": "సమాజం, తెలంగాణ చరిత్ర, అభివృద్ధి (తెలుగు)"
+    "subject_te": "పోటీ పరీక్షలు, ఉద్యోగ సమాచారం (తెలుగు)"
    },
    {
     "subject": "Telangana movement, TG updates (Telugu)",
@@ -324,7 +324,7 @@
     "paper": "Paper II",
     "title": "Constitution of India: full official text",
     "title_te": "భారత రాజ్యాంగం: పూర్తి అధికారిక పాఠం",
-    "url": "https://legislative.gov.in/constitution-of-india/"
+    "url": "https://lddashboard.legislative.gov.in/constitution-of-india"
    },
    {
     "paper": "Paper III",

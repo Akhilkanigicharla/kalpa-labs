@@ -33,9 +33,18 @@ export function product(kit) {
   return Object.prototype.hasOwnProperty.call(CATALOG.items, kit) ? CATALOG.items[kit] : null;
 }
 
+// Live keys take real money, so live sales stay closed ("Payments open soon", order/verify 503) until BOTH
+// RAZORPAY_WEBHOOK_SECRET is set (without the webhook a buyer who closes the tab before the verify call would
+// pay and get no kit) AND Akhil turns sales on with the Netlify env var KIT_SALES=on after he has tested one
+// real sale himself (his yes, 17 Dec 2026). Any other KIT_SALES value, or none, keeps live sales closed.
+// Test keys work without either.
+export const salesSwitch = (env) => String(env.KIT_SALES || "").trim().toLowerCase();
 export function keys(env) {
   const id = (env.RAZORPAY_KEY_ID || "").trim(), secret = (env.RAZORPAY_KEY_SECRET || "").trim();
-  return /^rzp_(test|live)_[A-Za-z0-9]+$/.test(id) && secret ? { id, secret, mode: id.startsWith("rzp_live_") ? "live" : "test" } : null;
+  if (!/^rzp_(test|live)_[A-Za-z0-9]+$/.test(id) || !secret) return null;
+  const mode = id.startsWith("rzp_live_") ? "live" : "test";
+  if (mode === "live" && (!String(env.RAZORPAY_WEBHOOK_SECRET || "").trim() || salesSwitch(env) !== "on")) return null;
+  return { id, secret, mode };
 }
 
 export function limited(ip, now = Date.now(), bucket = "order", max = LIMIT) {   // one bucket per route: page, order, verify

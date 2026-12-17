@@ -17,10 +17,10 @@ import { changedSince, isEmpty, mergeSessions, moveTab, removeTab, tabAt, versio
 import { toBookmarksHtml, exportName, toCsv, toMarkdown, toUrlList } from "../lib/export";
 import { checkMsg, errorText, fromUs, type Msg } from "../lib/messages";
 import { LICENCE_TEXT, publicJwk, verifyLicence, parseLicence } from "../lib/licence";
-import { externalKey, proState } from "../lib/pay";
-import { backoffMs, batchBody, bucket, clean, cleanFeedback, enqueue, FLUSH_AT, POSTHOG, post, type Queued } from "../lib/telemetry";
+import { DODO_KEY, externalKey, LICENCE_API, proState, refreshDue, replaces } from "../lib/pay";
+import { backoffMs, batchBody, bucket, clean, cleanFeedback, enqueue, failWord, FLUSH_AT, POSTHOG, post, type Queued } from "../lib/telemetry";
 import { CAPS, clip, countTabs, fingerprint, iconUrls, newId, restorable, safeUrl, sameKey, type SavedTab, type Session } from "../lib/model";
-import { applyEdit, deleteForever, getSession, undoEdit, LIMITS, listSessions, listTrash, pruneAuto, purgeTrash, putSession, restoreAll, trashSession, undeleteSession } from "../lib/store";
+import { applyEdit, deleteForever, emptyTrash, getSession, undoEdit, LIMITS, listSessions, listTrash, pruneAuto, purgeTrash, putSession, restoreAll, trashAll, trashSession, undeleteSession } from "../lib/store";
 import { BANNER_DAYS, type Banner, type BannerKind, backupDue, bannerSession, clock, findDuplicates, findStale, missingTabs, type OpenTab, searchTabs, skippedPart, staleSince, tabTimeline, upgradeNudge } from "../lib/tools";
 
 export const SNAPSHOT_MINUTES = 5;
@@ -51,6 +51,25 @@ async function licenceStatus(now = Date.now()) {
   const r = await verifyLicence(licence, LICENCE_PUB, now);
   if (r.ok) return proState(r.licence, now);
   return r.reason === "expired" ? proState(parseLicence(licence)?.payload ?? null, now) : proState(null, now);
+}
+/** v2.6: renewals and refunds. A weekly or monthly key is swapped for the newest one our server signed after Dodo
+ *  renewed the plan; a refunded or charged-back purchase ends Pro here. Only the key is sent (licence id, plan, dates).
+ *  No key, or no public key in this build: no request at all. */
+async function refreshLicence(now = Date.now()) {
+  if (!LICENCE_PUB) return;
+  const { licence, licCheckAt } = await browser.storage.local.get(["licence", "licCheckAt"]);
+  if (typeof licence !== "string" || !licence) return;
+  const lic = parseLicence(licence)?.payload ?? null;
+  if (!refreshDue(lic, num(licCheckAt), now)) return;
+  await browser.storage.local.set({ licCheckAt: now });
+  const r = (await fetch(LICENCE_API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ key: licence }), credentials: "omit", cache: "no-store" })
+    .then((x) => (x.ok ? x.json() : null)).catch(() => null)) as { state?: string; key?: unknown } | null;
+  if (!r || !lic) return;
+  if (r.state === "revoked") { await browser.storage.local.remove("licence"); await browser.storage.local.set({ licenceRevokedAt: now }); licCache = null; return; }
+  if (r.state === "newer" && typeof r.key === "string") {
+    const v = await verifyLicence(r.key, LICENCE_PUB, now);
+    if (v.ok && replaces(lic, v.licence)) { await browser.storage.local.set({ licence: r.key }); licCache = null; }   // quiet: a renewal needs no message
+  }
 }
 /** Snapshots made while Pro was on (trial or paid) keep the Pro history after it ends: the later of the trial's end and
  *  a paid plan's end (with its grace days). Promised on the Pro card: "nothing you saved is deleted". */
@@ -348,8 +367,13 @@ async function dailyBackup(now = Date.now()) {
   if (!(await browser.permissions.contains({ permissions: ["downloads"] }))) return null;
   const json = JSON.stringify(toBackup(await listSessions(), now));
   const url = `data:application/json;charset=utf-8,${encodeURIComponent(json)}`;
-  await browser.downloads.download({ url, filename: `Tab Lifeboat/${backupFileName(now)}`, saveAs: false, conflictAction: "overwrite" });
-  await browser.storage.local.set({ lastBackupAt: now });
+  try {
+    await browser.downloads.download({ url, filename: `Tab Lifeboat/${backupFileName(now)}`, saveAs: false, conflictAction: "overwrite" });
+  } catch (e) {   // v2.6: a very large history can be too big for one download; say so in settings instead of failing silently
+    await browser.storage.local.set({ dailyBackupFailedAt: now }); oops("daily_file", e);
+    return null;
+  }
+  await browser.storage.local.set({ lastBackupAt: now }); await browser.storage.local.remove("dailyBackupFailedAt");
   return now;
 }
 
@@ -437,11 +461,11 @@ async function driveBackup(force = false, interactive = false): Promise<{ upload
     await browser.storage.local.set({ lastDriveAt: now, lastDriveHash: hash, lastDriveError: null });
     // v2.0: download it again and open it. Only a backup that opens to the same bytes is shown as checked.
     try { const ok = await verifyBackup(driveDeps, f.id, bodyHash, vault); await browser.storage.local.set({ lastVerifiedAt: Date.now(), lastVerifyOk: ok }); } catch { /* offline now: the next run checks again */ }
-    try { for (const id of toPrune(await driveList(driveDeps), now)) await driveRemove(driveDeps, id); } catch { /* pruning can wait for the next run */ }
+    try { const me = await deviceId(); for (const id of toPrune(await driveList(driveDeps), now, me)) await driveRemove(driveDeps, id); } catch { /* pruning can wait for the next run */ }
     return { uploaded: true, at: now };
   } catch (e) {
     const err = e instanceof DriveError ? { message: e.message, kind: e.kind } : { message: "Google Drive backup failed. Tab Lifeboat will try again in an hour.", kind: "server" };
-    await browser.storage.local.set({ lastDriveError: { ...err, at: now } });
+    await browser.storage.local.set({ lastDriveError: { ...err, at: now } }); oops("drive_backup", e);
     throw e;
   }
 }
@@ -450,31 +474,32 @@ const driveOnce = (force: boolean, interactive = false) => {
   return driveRunning as Promise<{ uploaded: boolean; at?: number }>;
 };
 // ---- v2.2 sync between computers through the same Drive folder (lib/sync.ts). Pro, Drive on, and switched on.
-type SyncState = { syncOn?: boolean; lastSyncAt?: number; syncLocked?: number; syncPulled?: unknown; syncGone?: unknown };
+type SyncState = { syncOn?: boolean; lastSyncAt?: number; syncLocked?: number; syncSkipped?: number; syncPulled?: unknown; syncGone?: unknown };
 async function goneIds(): Promise<Set<string>> {
   const { syncGone } = (await browser.storage.local.get("syncGone")) as SyncState;
   return new Set([...(Array.isArray(syncGone) ? syncGone.filter((x): x is string => typeof x === "string") : []), ...(await listTrash()).map((s) => s.id)]);
 }
-async function markGone(id: string, gone: boolean) {
+async function markGone(id: string | string[], gone: boolean) {
+  const ids = new Set(Array.isArray(id) ? id : [id]);
   const { syncGone } = (await browser.storage.local.get("syncGone")) as SyncState;
-  const list = (Array.isArray(syncGone) ? syncGone.filter((x): x is string => typeof x === "string" && x !== id) : []);
-  await browser.storage.local.set({ syncGone: (gone ? [id, ...list] : list).slice(0, 2000) });
+  const list = (Array.isArray(syncGone) ? syncGone.filter((x): x is string => typeof x === "string" && !ids.has(x)) : []);
+  await browser.storage.local.set({ syncGone: (gone ? [...ids, ...list] : list).slice(0, 2000) });
 }
 let syncing: Promise<unknown> | null = null;
 async function driveSync(): Promise<{ added: number; computers: number; locked: number }> {
   const st = (await browser.storage.local.get(["syncOn", "driveOn", "syncPulled"])) as SyncState & DriveState;
   if (!st.syncOn || !st.driveOn || (await plan()) !== "pro" || !(await browser.permissions.contains({ permissions: ["identity"] }))) return { added: 0, computers: 0, locked: 0 };
   const files = await driveList(driveDeps); const pulled = cleanPulled(st.syncPulled); const me = await deviceId();
-  const gone = await goneIds(); let added = 0, locked = 0; const todo = toPull(files, me, pulled);
+  const gone = await goneIds(); let added = 0, locked = 0, skipped = 0; const todo = toPull(files, me, pulled);
   for (const f of todo) {
     try {
       const p = parseBackup(await openBackup(f.id));
       added += await restoreAll(syncable(p.sessions).filter((s) => !gone.has(s.id)));
       pulled[f.appProperties.deviceId as string] = f.createdTime;
-    } catch (e) { if (e instanceof LockedError) locked++; else if (e instanceof DriveError && e.kind !== "bad") throw e; }
+    } catch (e) { if (e instanceof LockedError) locked++; else if (e instanceof DriveError && e.kind !== "bad") throw e; else { skipped++; oops("drive_sync", e); } }   // v2.6: counted and shown, never silent
   }
   const computers = new Set(files.map((f) => f.appProperties.deviceId).filter((d) => isDeviceId(d) && d !== me)).size;
-  await browser.storage.local.set({ syncPulled: pulled, lastSyncAt: Date.now(), syncLocked: locked });
+  await browser.storage.local.set({ syncPulled: pulled, lastSyncAt: Date.now(), syncLocked: locked, syncSkipped: skipped });
   return { added, computers, locked };
 }
 const syncOnce = () => {
@@ -491,6 +516,8 @@ type Insights = { insights?: "yes" | "no"; tid?: string; tq?: Queued[]; tfails?:
 let tq: Promise<unknown> = Promise.resolve();
 const serial = <T>(f: () => Promise<T>): Promise<T> => { const r = tq.then(f, f); tq = r.catch(() => {}); return r; };
 function track(event: string, raw: Record<string, unknown> = {}, now = Date.now()) { return serial(() => trackNow(event, raw, now)); }
+/** v2.6: count a failure (opt-in insights only): which part, and a fixed reason word; never the error text. */
+function oops(area: "snapshot" | "drive_backup" | "drive_sync" | "daily_file", e: unknown) { void Promise.resolve(track("error", { area, fail: failWord(e) })).catch(() => {}); }
 async function trackNow(event: string, raw: Record<string, unknown>, now: number) {
   try {
     const props = clean(event, raw); if (!props) return;
@@ -628,9 +655,9 @@ export default defineBackground(() => {
   browser.runtime.onStartup.addListener(() => browser.alarms.create("drive-backup", { periodInMinutes: 60 }));
   browser.alarms.onAlarm.addListener((a) => {
     if (a.name === "insights") { void activeDay().then(() => flush()); void setUninstall(); }
-    if (a.name === "snapshot") void snapshot().catch((e) => plainError(e));   // a failed run leaves lastAutoRun old, so the warning shows; disk full says so
+    if (a.name === "snapshot") void snapshot().catch((e) => { plainError(e); oops("snapshot", e); });   // a failed run leaves lastAutoRun old, so the warning shows; disk full says so
     else healthSoon();
-    if (a.name === "daily-backup") { void dailyBackup(); void purgeTrash(); }
+    if (a.name === "daily-backup") { void dailyBackup().catch(() => undefined); void purgeTrash().catch(() => undefined); void refreshLicence().catch(() => undefined); }
     if (a.name === "drive-backup") void driveOnce(false).catch(() => { /* error saved for the settings page */ }).finally(() => { void syncOnce().catch(() => {}); });
     if (a.name === "tab-rest") void restOnce().catch(() => {});
     if (a.name === "snooze") void wakeSnoozed().catch(() => {});
@@ -644,7 +671,13 @@ export default defineBackground(() => {
     void (async () => {
       const r = await verifyLicence(key, LICENCE_PUB);
       if (!r.ok) return reply({ ok: false, error: r.reason });
-      await browser.storage.local.set({ licence: key }); await browser.storage.local.remove("plan"); licCache = null;
+      // v2.6: the thank-you page may hand the same key over again (reload, second visit): no second "Payment complete" tab,
+      // and a working key that gives more Pro (lifetime) is never swapped for a shorter one.
+      const { licence: cur } = await browser.storage.local.get("licence");
+      if (cur === key) return reply({ ok: true });
+      const c = typeof cur === "string" ? await verifyLicence(cur, LICENCE_PUB) : null;
+      if (c?.ok && !replaces(c.licence, r.licence)) return reply({ ok: true });
+      await browser.storage.local.set({ licence: key }); await browser.storage.local.remove(["plan", "licenceRevokedAt", "licCheckAt"]); licCache = null;
       await celebrate(); reply({ ok: true });
     })();
     return true;
@@ -672,14 +705,27 @@ export default defineBackground(() => {
           await track(msg.name ?? "", props && typeof props === "object" ? props : {}); return { ok: true };
         }
         case "licence-set": {   // the buyer pastes the key from their receipt; only a key that verifies is stored
-          const key = (msg.text ?? "").replace(/\s+/g, "");
+          let key = (msg.text ?? "").replace(/\s+/g, "");
+          if (!key.startsWith("TLB1.") && LICENCE_PUB && DODO_KEY.test(key)) {   // v2.6: the key Dodo emailed: swap it for ours
+            const x = (await fetch(LICENCE_API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ dodoKey: key }), credentials: "omit", cache: "no-store" })
+              .then((y) => (y.ok ? y.json() : null)).catch(() => null)) as { state?: string; key?: unknown } | null;
+            if (!x) return { ok: false, error: "offline", message: "Couldn't check that key right now. Check your connection and try again." };
+            if (x.state === "refunded") return { ok: false, error: "refunded", message: "This purchase was refunded, so Pro is off on this computer. Everything you saved stays." };
+            if (x.state !== "ready" || typeof x.key !== "string") return { ok: false, error: "waiting", message: x.state === "bad-key" ? LICENCE_TEXT.format : "Your key isn't ready yet. Try again in a minute." };
+            key = x.key;
+          }
           const r = await verifyLicence(key, LICENCE_PUB);
           if (!r.ok) return { ok: false, error: r.reason, message: LICENCE_TEXT[r.reason] };
-          await browser.storage.local.set({ licence: key }); await browser.storage.local.remove("plan");
+          { // v2.6: a pasted shorter key never replaces Pro for life
+            const { licence: cur } = await browser.storage.local.get("licence");
+            const c = typeof cur === "string" && cur !== key ? await verifyLicence(cur, LICENCE_PUB) : null;
+            if (c?.ok && c.licence.exp === null && r.licence.exp !== null) return { ok: false, error: "lifetime", message: "You already have Pro for life on this computer." };
+          }
+          await browser.storage.local.set({ licence: key }); await browser.storage.local.remove(["plan", "licenceRevokedAt", "licCheckAt"]);
           licCache = null; await celebrate();
           return { ok: true, kind: r.licence.kind, exp: r.licence.exp };
         }
-        case "licence-status": return { ok: true, ...(await licenceStatus()) };
+        case "licence-status": { void refreshLicence().catch(() => undefined); const { licenceRevokedAt } = await browser.storage.local.get("licenceRevokedAt"); return { ok: true, ...(await licenceStatus()), refundedAt: num(licenceRevokedAt) }; }
         case "licence-clear": { await browser.storage.local.remove("licence"); licCache = null; return { ok: true }; }
         case "insights-set": {
           const yes = msg.name === "yes";
@@ -770,6 +816,8 @@ export default defineBackground(() => {
         case "delete": await markGone(msg.id ?? "", true).catch(() => {}); return (await trashSession(msg.id ?? "")) ? { ok: true } : { ok: false, error: "That session is already gone." };   // A231: 7 days in Recently deleted
         case "trash-list": return { ok: true, sessions: (await listTrash()).map((s) => ({ id: s.id, name: s.name, kind: s.kind, createdAt: s.createdAt, deletedAt: s.deletedAt, ...countTabs(s) })) };
         case "undelete": await markGone(msg.id ?? "", false).catch(() => {}); return (await undeleteSession(msg.id ?? "")) ? { ok: true } : { ok: false, error: "That session is no longer in Recently deleted." };
+        case "delete-all": { const ids = await trashAll(); await markGone(ids, true).catch(() => {}); return { ok: true, n: ids.length }; }
+        case "trash-empty": return { ok: true, n: await emptyTrash() };
         case "delete-forever": return (await deleteForever(msg.id ?? "")) ? { ok: true } : { ok: false, error: "That session is already gone." };
         case "preview-import": { const p = detectAndParse(msg.text ?? ""); return { ok: true, tabs: p.tabs, groups: p.groups, sessions: sessionsOf(p).length, windows: p.session.windows.length, skipped: p.skipped, format: p.format }; }
         case "import": {
@@ -807,7 +855,7 @@ export default defineBackground(() => {
           const st = (await browser.storage.local.get(["driveOn", "lastDriveAt", "lastDriveError", "lastVerifiedAt", "lastVerifyOk"])) as DriveState;
           return { ok: true, ready: hasClientId(), pro: (await plan()) === "pro", on: !!st.driveOn && (await browser.permissions.contains({ permissions: ["identity"] })), lastAt: st.lastDriveAt ?? null, error: st.lastDriveError ?? null,
             locked: !!(await vaultNow()), verifiedAt: st.lastVerifiedAt ?? null, verifyOk: st.lastVerifyOk ?? null,
-            ...(await (async () => { const y = (await browser.storage.local.get(["syncOn", "lastSyncAt", "syncLocked"])) as SyncState; return { syncOn: !!y.syncOn, lastSyncAt: y.lastSyncAt ?? null, syncLocked: y.syncLocked ?? 0 }; })()) };
+            ...(await (async () => { const y = (await browser.storage.local.get(["syncOn", "lastSyncAt", "syncLocked", "syncSkipped"])) as SyncState; return { syncOn: !!y.syncOn, lastSyncAt: y.lastSyncAt ?? null, syncLocked: y.syncLocked ?? 0, syncSkipped: y.syncSkipped ?? 0 }; })()) };
         }
         case "drive-connect": {   // the page asked for the "identity" permission first, inside the user's click
           if ((await plan()) !== "pro") return { ok: false, error: "pro" };

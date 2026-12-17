@@ -28,6 +28,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run build
       - run: pip install pillow==12.3.0
+      - run: node ../design/directions/render.mjs --shots   # v2.6: the two design directions for Akhil to pick
       - run: node tests/e2e/store.e2e.mjs
       - run: node tests/e2e/screens.e2e.mjs
       - run: LANG_CODE=hi node tests/e2e/i18n.e2e.mjs
@@ -43,6 +44,12 @@ jobs:
           mkdir -p out/store out/screens && cd out
           cp "$SRC"/store/*.png store/
           cp "$SRC"/design/screens/*.png screens/ 2>/dev/null || true
+          mkdir -p directions
+          cp "$SRC"/design/directions/shots/*.png directions/ 2>/dev/null || true
+          # Is the public privacy page (linked from the store listing) up? Read-only GET, result kept with the shots.
+          for u in https://akhilkanigicharla.github.io/kalpa-labs/privacy.html https://akhilkanigicharla.github.io/kalpa-labs/ https://kalpalabs.dpdns.org/; do
+            printf '%s %s\n' "$(curl -s -o /dev/null -w '%{http_code}' -L --max-time 20 "$u")" "$u" >> live.txt
+          done
           printf '# Tab Lifeboat screenshots\n\nBuilt from commit %s. Store images are in store/, every screen in screens/.\n' "$REF" > README.md
           git init -q -b shots/tab-lifeboat
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" add -A

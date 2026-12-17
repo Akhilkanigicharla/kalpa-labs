@@ -39,7 +39,7 @@ export default defineConfig({
     // A357: explicit CSP for our pages (research/v03-hardening-2026-11-27.md 1.1). Only our own scripts, no plugins,
     // images from the extension or data: (favicons we draw), network only to Google Drive + its token endpoint, and (v0.5) PostHog EU for opt-in insights and feedback the person sends.
     content_security_policy: {
-      extension_pages: "default-src 'self'; script-src 'self'; object-src 'none'; img-src 'self' data:; connect-src https://www.googleapis.com https://oauth2.googleapis.com https://eu.i.posthog.com; base-uri 'none'; form-action 'none'",
+      extension_pages: "default-src 'self'; script-src 'self'; object-src 'none'; img-src 'self' data:; connect-src https://www.googleapis.com https://oauth2.googleapis.com https://eu.i.posthog.com https://kalpalabs.dpdns.org; base-uri 'none'; form-action 'none'",
     },
   },
 });

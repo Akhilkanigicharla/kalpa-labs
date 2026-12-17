@@ -100,7 +100,7 @@ def test_6_mix_passes_guards():
 
 def test_7_no_duplicate_pendings():
     m = src("Execution/CMixEngine.mqh")
-    assert "Positions(i) > 0 || Pendings(i) > 0" in m and "PendingForBar(i, bar)" in m
+    assert "Positions(i) >= MaxPerSetup(i) || Pendings(i) > 0" in m and "PendingForBar(i, bar)" in m and "inp_MixMaxPerSetup = 1;" in m   # A497: one per setup by default; stacking only where a preset asks
     assert '"m%d|%.2f|%I64d"' in m
     assert "EAX_LOCK_" in src("EA_XAUUSD.mq5")
 

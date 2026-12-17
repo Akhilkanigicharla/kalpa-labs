@@ -58,6 +58,10 @@ assert page.count("<!--SALES-->") == page.count("<!--/SALES-->") == 2, "index.sr
 public = re.sub(r"<!--SALES-->.*?<!--/SALES-->", "", page, flags=re.S)
 (dist / "index.html").write_text(head + public + "</body></html>")
 (dist / "app.js").write_text(app)
+# Client-facing rule (Akhil, Nov 2026): the public demo never names Kalpa's stack, models or internal tools. The 17 Dec
+# re-check found the public app.js still did in an embed sample and code comments; this stops it coming back.
+_leak = re.findall(r"(?i)supabase|openrouter|groq|gemini|lead ?finder|claude draft", app)
+assert not _leak, f"public app.js names internal details: {sorted(set(_leak))}"
 # Single-file copy for Claude artifacts (inline script). Kept outside dist so the live site never serves an inline-script page.
 (root / "dist-artifact").mkdir(exist_ok=True); (root / "dist-artifact" / "artifact.html").write_text(page.replace(APP_TAG, "<script>\n" + app.replace("</script", "<\\/script") + "\n</script>"))
 (dist / "artifact.html").unlink(missing_ok=True)

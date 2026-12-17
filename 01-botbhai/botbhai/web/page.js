@@ -261,8 +261,8 @@ document.querySelectorAll(".tab").forEach((t) => t.onclick = () => {
 function renderEmbed() {
   if (!$("#embed")) return;
   $("#embed").textContent = `<!-- BotBhai chat for ${B.NICHES[niche].business} -->
-<script src="https://YOUR-SITE.netlify.app/widget.js"
-        data-client="CLIENT-UUID-FROM-SUPABASE" defer><\/script>`;
+<script src="https://YOUR-SITE/widget.js"
+        data-client="YOUR-CLIENT-ID" defer><\/script>`;
 }
 if ($("#copy-embed")) $("#copy-embed").onclick = () => { const t = $("#embed").textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast("Copied"), () => { const r = document.createRange(); r.selectNodeContents($("#embed")); getSelection().removeAllRanges(); getSelection().addRange(r); toast("Selected. Press Ctrl+C"); }); };
 

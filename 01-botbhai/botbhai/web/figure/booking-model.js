@@ -3,7 +3,7 @@
 (function (root) {
   "use strict";
   var SLOTS = ["10:00", "11:00", "12:00", "2:00", "3:00", "4:00"];
-  // Labels: Claude draft 5 Dec 2026; K221 (free model) and a Telugu speaker cross-check before go-live.
+  // Labels drafted 5 Dec 2026; a Telugu speaker cross-checks before go-live.
   var STEPS = [
     { id: "ask", en: "Customer asks in the chat", te: "కస్టమర్ చాట్‌లో అడుగుతారు" },
     { id: "show", en: "Bot shows free slots", te: "బాట్ ఖాళీ స్లాట్లు చూపిస్తుంది" },

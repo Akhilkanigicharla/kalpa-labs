@@ -31,6 +31,7 @@ jobs:
       - run: node tests/e2e/store.e2e.mjs
       - run: node tests/e2e/screens.e2e.mjs
       - run: LANG_CODE=hi node tests/e2e/i18n.e2e.mjs
+      - run: node tests/e2e/pay.e2e.mjs   # last: rebuilds with a throwaway test key
       - name: Push the images to shots/tab-lifeboat
         working-directory: ${{ runner.temp }}
         env:

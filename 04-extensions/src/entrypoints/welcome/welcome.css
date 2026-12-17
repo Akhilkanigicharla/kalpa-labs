@@ -4,3 +4,6 @@
 .steps .row { margin-top: 8px; }
 .steps .primary { width: auto; padding: 0 24px; margin-top: 0; }
 .privacy { margin: 16px 0 32px; }
+/* v2.4 payment complete page */
+.done h2 .tick { color: var(--accent); margin-right: 6px; }
+.done { border-top: 3px solid var(--accent); }

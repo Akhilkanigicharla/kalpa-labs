@@ -85,8 +85,8 @@ Machine rows come from `python3 00-hq/tools/eng_check.py jobcard --md`; the rest
 | 39 | Data Validation on the Server | done: invoice_integrity trigger checks kind, number, FY and totals for app and bot alike |
 | 40 | File Upload Security | done: no uploads to our storage; WhatsApp voice notes fetched from Meta, size-capped at 16 MB |
 | 41 | Webhooks | done: Meta webhook: x-hub-signature-256 + timingSafeEqual, verify token, challenge pattern, dedupe (bot.test.mjs) |
-| 42 | Background Jobs | done: scheduled Netlify functions (netlify.toml) |
-| 43 | Cron Jobs | done: schedules in netlify.toml, times in UTC with the IST time noted |
+| 42 | Background Jobs | done: scheduled Netlify function `bot/functions/reminders.js` (its `config.schedule`); it also drops webhook ids older than 8 days |
+| 43 | Cron Jobs | done: `30 3 * * *` in the function's own `config` (reminders.js), UTC with the IST time noted (corrected 17 Dec 2026: it is not in netlify.toml) |
 | 44 | Cache Invalidation | not relevant: no server cache; static files change with each deploy |
 | 45 | Read Replicas | not relevant: one small Supabase database |
 | 46 | Horizontal vs Vertical Scaling | not relevant: serverless, scales per request |

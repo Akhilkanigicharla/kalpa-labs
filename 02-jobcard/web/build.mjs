@@ -13,7 +13,7 @@ const vendor = path.join(here, "vendor");
 fs.rmSync(vendor, { recursive: true, force: true }); fs.mkdirSync(path.join(vendor, "fonts"), { recursive: true });
 for (const f of ["parse.mjs", "reminders.mjs", "quota.mjs"]) fs.copyFileSync(path.join(here, "..", "lib", f), path.join(vendor, f));
 fs.copyFileSync(path.join(root, "00-hq/design/tokens.css"), path.join(vendor, "tokens.css"));
-const fonts = ["anek-latin-latin-600-normal.woff", "anek-latin-latin-700-normal.woff", "anek-telugu-telugu-400-normal.woff", "anek-telugu-telugu-700-normal.woff", "rozha-one-latin-400-normal.woff"];
+const fonts = ["anek-latin-latin-400-normal.woff2", "anek-latin-latin-600-normal.woff", "anek-devanagari-devanagari-700-normal.woff", "anek-latin-latin-700-normal.woff", "anek-telugu-telugu-400-normal.woff", "anek-telugu-telugu-700-normal.woff", "rozha-one-latin-400-normal.woff"];
 for (const f of fonts) fs.copyFileSync(path.join(root, "00-hq/design/fonts", f), path.join(vendor, "fonts", f));
 // Kalpa tap feedback (Akhil, 12 Dec 2026: an animation wherever anyone touches the page); the UI audit of 17 Dec found
 // JobCard was the one customer app without it

@@ -10,7 +10,7 @@ export type LocalDb = {
   getFirstAsync: <T>(sql: string, ...params: SQLParam[]) => Promise<T | null>;
 };
 
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 export async function migrate(db: LocalDb): Promise<void> {
   await db.execAsync(`
@@ -35,6 +35,10 @@ export async function migrate(db: LocalDb): Promise<void> {
     create table if not exists counters (     -- offline invoice series per financial year
       fy          text primary key,
       last_seq    integer not null
+    );
+    create table if not exists customers (    -- v2: one id per customer phone, so a repeat customer is never a new row
+      phone       text primary key,           -- (the server has unique(technician_id, phone) and refused the second id)
+      id          text not null
     );
     pragma user_version = ${SCHEMA_VERSION};
   `);

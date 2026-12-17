@@ -115,7 +115,7 @@ h1{font-family:var(--f-display);font-weight:400;font-size:clamp(26px,6vw,36px);l
 .btn.warmth{background:var(--madder);color:#fff}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .msgs{flex:1;overflow-y:auto;padding:12px 12px;display:flex;flex-direction:column;gap:8px;background:var(--chat-bg);min-height:240px}
-.b{max-width:86%;padding:8px 12px 4px;border-radius:10px;font-size:14.5px;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 1px .5px rgba(0,0,0,.13)}
+.b{max-width:86%;padding:8px 12px 4px;border-radius:10px;font-size:14.5px;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 1px .5px color-mix(in srgb,var(--fg) 14%,transparent)}
 .b.customer{background:var(--bubble-in);align-self:flex-start;border-top-left-radius:2px}
 .b.bot{background:var(--bubble-bot);align-self:flex-end;border-top-right-radius:2px}
 .b.staff{background:var(--bubble-staff);align-self:flex-end;border-top-right-radius:2px}
@@ -142,7 +142,7 @@ details.more summary{cursor:pointer;min-height:44px;display:flex;align-items:cen
 .signin{padding:24px 16px;display:flex;flex-direction:column;gap:12px;max-width:520px}
 .signin h2{font:400 24px/1.15 var(--f-display);margin:0}
 .signin p{margin:0;color:var(--muted)}
-.toast{position:fixed;left:16px;right:16px;bottom:16px;margin:0 auto;max-width:520px;background:var(--hero);color:var(--hero-fg);border-radius:var(--r-m);padding:12px 16px;box-shadow:var(--shadow);font-size:14px}
+.toast{position:fixed;left:16px;right:16px;bottom:16px;margin:0 auto;max-width:520px;background:var(--hero);color:var(--hero-fg);border-radius:var(--r-m);padding:12px 16px;box-shadow:var(--shadow);font-size:14px}body:has(.toast:not([hidden])){padding-bottom:80px}
 .toast[hidden]{display:none}
 .rise{animation:rise .3s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){.rise{animation:none}}

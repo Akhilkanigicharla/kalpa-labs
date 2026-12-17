@@ -2285,5 +2285,61 @@
    "complete": 5,
    "rules": 5
   }
+ },
+ {
+  "id": "R-hq-youtube-20261217",
+  "world": "hq",
+  "priority": "P2",
+  "owner": "Reel",
+  "title": "YouTube Short script for @KalpaLabs: this week's row in the content plan",
+  "details": "Open CONTENT-PLAN.md, section 'Kalpa Labs YouTube'. Take the row for the coming week. Write a 25-45 second faceless Short: a hook in the first 3 seconds, timed lines, on-screen text, and a description with one link to that world's free offer. Write it in the row's language. Claim only what the world README says is built; no prices, no rank or income promises; never trading. Draft only: it waits for Akhil's OK and is never posted by an agent (rule 9).",
+  "status": "todo",
+  "read": [
+   "00-hq/marketing/CONTENT-PLAN.md",
+   "00-hq/marketing/gtm/README.md"
+  ],
+  "created": "2026-12-17T00:00:00Z",
+  "recurring": "youtube",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-17T13:12:51Z",
+  "kind": "copy",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 2
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n* Remove the `reel-trials.md` log; it invents GitHub Actions results and tool usage not in the repo.\n* Remove the `#ad` tag; the link is to Kalpa's own free tool, not an affiliate link.\n* Mark the URL `https://kalpalabs.com/qr/static-generator` as UNVERIFIED or remove it, as it is not in the repo.\n* Do not claim the topic is from the \"Kalpa Labs YouTube\" row; the provided CONTENT-PLAN.md does not contain this row.\n* Remove the claim \"never lose a customer again\" as it implies a result not verified in the repo."
+ },
+ {
+  "id": "R-hq-security-20261217",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Probe",
+  "title": "Weekly code security review of the site chat function (Thursday)",
+  "details": "Follow your SOP. Review the website chat function as an attacker would (input limits, prompt injection, secrets, rate limits, errors, headers). Defensive findings and smallest fixes only.",
+  "status": "todo",
+  "read": [
+   "00-hq/site/netlify/functions/chat.mjs"
+  ],
+  "created": "2026-12-17T00:00:00Z",
+  "recurring": "security",
+  "playbook": "security-reviewer",
+  "kind": "code",
+  "context_chars": 20000,
+  "updated": "2026-12-17T13:11:28Z",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 5,
+   "complete": 4,
+   "rules": 5
+  },
+  "tries": 1,
+  "vigil_notes": "FIX: Ensure any unverified assumption is marked UNVERIFIED.\nFIX: Use plain short English.\nFIX: Keep lists to 5 items at most.\nFIX: Never invent prices or dates.\nFIX: Ensure all 5 required languages are respected if applicable."
  }
 ]

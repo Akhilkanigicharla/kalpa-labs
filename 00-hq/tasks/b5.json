@@ -11,11 +11,13 @@
    "05-deals/PLAN.md",
    "00-hq/SOFT-LAUNCH.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-11-04T08:00:00Z",
   "updated": "2026-11-06T09:29:42Z",
   "tries": 1,
-  "output": "00-hq/knowledge/K006.md"
+  "output": "00-hq/knowledge/K006.md",
+  "reviewed": "2026-12-17T12:38:25Z",
+  "review_note": "30 dated templates for Nov 2026, all dates now past, and each day is only a placeholder title + price, no real content"
  },
  {
   "id": "K007",
@@ -28,11 +30,13 @@
   "read": [
    "05-deals/PLAN.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-11-04T08:00:00Z",
   "updated": "2026-11-04T16:24:32Z",
   "last_error": "no model answered",
-  "output": "00-hq/knowledge/K007.md"
+  "output": "00-hq/knowledge/K007.md",
+  "reviewed": "2026-12-17T12:38:25Z",
+  "review_note": "Invents a 'Telugu Money Talk' blog and promises ~200 subscribers in a week with no source; tactics usable only after facts are removed"
  },
  {
   "id": "K008",
@@ -45,11 +49,13 @@
   "read": [
    "05-deals/PLAN.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-11-04T08:00:00Z",
   "updated": "2026-11-06T09:30:35Z",
   "tries": 2,
-  "output": "00-hq/knowledge/K008.md"
+  "output": "00-hq/knowledge/K008.md",
+  "reviewed": "2026-12-17T12:38:25Z",
+  "review_note": "6 of the 10 calculators named (prepayment, retirement, home/car loan eligibility, savings goal, compound) are not the site's 10 (calcs.ts: income-tax, salary, sip, emi, fd, ppf, hra, gst, gratuity, rd)"
  },
  {
   "id": "K029",
@@ -62,10 +68,12 @@
   "read": [
    "05-deals/PLAN.md"
   ],
-  "status": "review",
+  "status": "done",
   "created": "2026-11-06T13:20:00Z",
   "updated": "2026-11-06T12:31:01Z",
-  "output": "00-hq/knowledge/K029.md"
+  "output": "00-hq/knowledge/K029.md",
+  "reviewed": "2026-12-17T12:38:25Z",
+  "review_note": "20 evergreen money tips, no stock tips and no invented numbers; strip the Dec dates and fix 'rain-y-day' before use; Telugu lines still need the native reader (C137)"
  },
  {
   "id": "K041",
@@ -80,10 +88,12 @@
    "05-deals/PLAN.md"
   ],
   "context_chars": 38000,
-  "status": "review",
+  "status": "rejected",
   "created": "2026-11-06T19:05:00Z",
   "updated": "2026-11-06T18:55:58Z",
-  "output": "00-hq/knowledge/K041.md"
+  "output": "00-hq/knowledge/K041.md",
+  "reviewed": "2026-12-17T12:38:25Z",
+  "review_note": "Cites PLAN.md line numbers that no longer hold those items, and its blocker (formulas missing) is wrong: 05-deals/site/src/lib/fin.ts has sip, emi, incomeTax with tests"
  },
  {
   "id": "K053",
@@ -407,5 +417,32 @@
   },
   "tries": 1,
   "output": "00-hq/knowledge/R-b5-post-20261213.md"
+ },
+ {
+  "id": "R-b5-post-20261217",
+  "world": "b5",
+  "priority": "P2",
+  "owner": "Deals",
+  "title": "Telugu Deals: one channel post template for today's calculator",
+  "details": "Write one Telugu + Tenglish post template that points to one of our calculators (rotate daily). Must include the ASCI 'affiliate link' disclosure. No invented prices or deals: leave {price} placeholders.",
+  "status": "review",
+  "read": [
+   "05-deals/README.md",
+   "05-deals/PLAN.md"
+  ],
+  "created": "2026-12-17T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-17T13:08:02Z",
+  "kind": "indic",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b5-post-20261217.md"
  }
 ]

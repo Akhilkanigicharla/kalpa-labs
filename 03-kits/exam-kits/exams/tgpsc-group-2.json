@@ -77,7 +77,7 @@
      "marks": 50
     }
    ],
-   "name_te": "పేపర్ II: చరిత్ర, రాజ్యాంగం, సమాజం"
+   "name_te": "పేపర్ II: చరిత్ర, రాజకీయ వ్యవస్థ (పాలిటీ), సమాజం"
   },
   {
    "name": "Paper III: Economy & Development",
@@ -161,7 +161,7 @@
  "sources": [
   "https://www.tgpsc.gov.in",
   "https://websitenew.tgpsc.gov.in/preview/UFJFU1NOT1RFL0dyb3VwLUlJIFNjaGVtZSBhbmQgU3lsbGFidXMyMDIyMTIzMDE0Mzg0NC5wZGY=r95v17a0y2d8i13v",
-  "https://testbook.com/tspsc-group-2/syllabus-exam-pattern",
+  "https://www.tgpsc.gov.in/",
   "https://education.sakshi.com/en/tspsc/education-news/telangana-group-2-question-paper-key-2024-pdfs-168587"
  ],
  "id": "tgpsc-group-2",
@@ -207,11 +207,11 @@
     "subject_te": "4 పేపర్లూ (తెలుగు)"
    },
    {
-    "subject": "Society, Telangana history, development (Telugu)",
+    "subject": "General competitive exams and job updates (Telugu)",
     "title": "SKY Academy Telugu",
     "url": "https://www.youtube.com/@Skyacademytelugu",
     "lang": "te",
-    "subject_te": "సమాజం, తెలంగాణ చరిత్ర, అభివృద్ధి (తెలుగు)"
+    "subject_te": "పోటీ పరీక్షలు, ఉద్యోగ సమాచారం (తెలుగు)"
    },
    {
     "subject": "Telangana movement, TG updates (Telugu)",
@@ -252,7 +252,7 @@
     "paper": "Paper II",
     "title": "Constitution of India: full official text",
     "title_te": "భారత రాజ్యాంగం: పూర్తి అధికారిక పాఠం",
-    "url": "https://legislative.gov.in/constitution-of-india/"
+    "url": "https://lddashboard.legislative.gov.in/constitution-of-india"
    },
    {
     "paper": "Paper III",
@@ -270,7 +270,7 @@
     "paper": "Paper IV",
     "title": "India Code: search here for the Andhra Pradesh Reorganisation Act, 2014 (official text)",
     "title_te": "ఇండియా కోడ్: ఆంధ్రప్రదేశ్ పునర్వ్యవస్థీకరణ చట్టం, 2014 అధికారిక పాఠం ఇక్కడ వెతకండి",
-    "url": "https://www.indiacode.nic.in/"
+    "url": "https://indiacode.gov.in/"
    }
   ]
  },

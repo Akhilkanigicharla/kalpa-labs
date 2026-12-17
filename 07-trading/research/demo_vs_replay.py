@@ -106,11 +106,24 @@ def report(ev: dict, replay: pd.DataFrame, now: pd.Timestamp) -> str:
     return "\n".join(lines) + "\n\nResearch only, not investment advice.\n"
 
 
+def silence_line(last_log: pd.Timestamp, server_now: pd.Timestamp) -> str:
+    """First line of the report (Telegram shows it): how old the bot's last log line is. The EA logs a heartbeat every
+    10 minutes, weekends included, so more than 3 hours of silence means it is not running (12-17 Dec 2026: 5 days unseen)."""
+    h = (server_now - last_log).total_seconds() / 3600
+    if h > 3:
+        return f"**BOT SILENT: last log line {last_log:%d %b %H:%M} server time, {h:.0f} hours ago. It is not running; check the server.**\n\n"
+    return f"Bot alive: last log line {last_log:%d %b %H:%M} server time.\n\n"
+
+
+BLOCKERS = {"looking for entries": "state=STATE_SEEK_ENTRY", "guard check": "state=STATE_GUARD_CHECK", "suspended": "state=STATE_SUSPENDED", "no fresh prices": "Stale price detected",
+            "spread too wide": "gate closed: spread", "news calendar missing": "Economic calendar unavailable", "restarts": "=== EA BOOT ==="}
+
+
 def diagnose(text: str, ev: dict, start: pd.Timestamp = START) -> list[str]:
     """Why few trades (Akhil, 18 Dec 2026): per-day counts and the bot's most common log lines since the start.
     Numbers are masked (#), so no price, ticket or account id leaves the server in the report."""
     from collections import Counter
-    kinds, days = Counter(), {}
+    kinds, days, blocks, hours, tail, last = Counter(), {}, {}, {}, [], None
     for k in ("ml", "minlot", "open", "close", "room"):
         for d in ev[k]:
             days.setdefault(d["t"].normalize(), Counter())[k] += 1
@@ -118,8 +131,20 @@ def diagnose(text: str, ev: dict, start: pd.Timestamp = START) -> list[str]:
         m = re.search(TS + r".*?\[(?P<tag>[A-Za-z_]+)\s*\]\s*(?P<msg>.*)", line)
         if m and pd.Timestamp(m["t"].replace(".", "-")) >= start:
             kinds[(m["tag"], re.sub(r"-?\d+(?:\.\d+)?", "#", m["msg"])[:90])] += 1
+            t = pd.Timestamp(m["t"].replace(".", "-")); tail.append(f"{t:%d %b %H:%M} [{m['tag']}] " + re.sub(r"-?\d+(?:\.\d+)?", "#", m["msg"])[:110]); del tail[:-12]
+            if last is None or t.normalize() != last.normalize():
+                hours = {}
+            last = t
+            for key, needle in BLOCKERS.items():
+                if needle in m["msg"]:
+                    blocks.setdefault(t.normalize(), Counter())[key] += 1; hours.setdefault(t.hour, Counter())[key] += 1
     out = ["", "## Why so few trades: what the bot logged", "", "| Day (server) | Signals at the ML gate | Too small for 0.01 lot | Opened | Closed | Safety skips |", "|---|---|---|---|---|---|"]
     out += [f"| {d:%d %b} | {c['ml']} | {c['minlot']} | {c['open']} | {c['close']} | {c['room']} |" for d, c in sorted(days.items())] or ["| (no signal lines yet) | 0 | 0 | 0 | 0 | 0 |"]
+    out += ["", "| Day (server) | " + " | ".join(BLOCKERS) + " |", "|---|" + "---|" * len(BLOCKERS)]
+    out += [f"| {d:%d %b} | " + " | ".join(str(c[k]) for k in BLOCKERS) + " |" for d, c in sorted(blocks.items())]
+    if hours:
+        out += ["", f"Last day by hour (server time; last log line {last:%d %b %H:%M}): " + ", ".join(f"{h:02d}h {c['looking for entries']}/{c['guard check'] + c['suspended']}/{c['no fresh prices']}" for h, c in sorted(hours.items())) + "  (looking / blocked / no prices)"]
+        out += ["", "Last log lines (numbers masked):"] + [f"- {x}" for x in tail[-12:]]
     out += ["", "Most common log lines (numbers masked):"] + [f"- {n}x [{tag}] {msg}" for (tag, msg), n in kinds.most_common(14)]
     return out
 
@@ -130,6 +155,7 @@ def main(log: str, out: str, replay: str = str(REPLAY)) -> int:
     stamps = re.findall(r"\d{4}\.\d{2}\.\d{2} \d{2}:\d{2}:\d{2}", text)        # last line of any kind = how far the log goes
     now = max([pd.Timestamp(x.replace(".", "-")) for x in stamps[-50:]] + [START])
     md = report(ev, pd.read_csv(replay), now)
+    md = silence_line(now, pd.Timestamp.now("UTC").tz_localize(None) + pd.Timedelta(hours=2)) + md
     md = md.replace("\n\nResearch only, not investment advice.\n", "\n" + "\n".join(diagnose(text, ev)) + "\n\nResearch only, not investment advice.\n")
     Path(out).parent.mkdir(parents=True, exist_ok=True); Path(out).write_text(md); print(md)
     return 0

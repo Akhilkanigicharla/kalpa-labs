@@ -72,3 +72,9 @@ def test_diagnose_counts_by_day_and_masks_numbers():
     assert "| 11 Dec | 1 | 1 | 0 | 0 | 0 |" in out and "| 12 Dec | 1 | 0 | 0 | 0 | 0 |" in out
     assert "50123456" not in out and "99887766" not in out and "[INFO] account # connected ticket #" in out and "before the start" not in out
     assert "1x [MIX] #min skipped: min lot (budget # < # lot risk #)" in out
+
+
+def test_silence_line_shouts_after_three_hours():
+    import importlib; D = importlib.import_module("demo_vs_replay"); T = pd.Timestamp
+    assert D.silence_line(T("2026-12-17 23:53"), T("2026-12-17 23:58")).startswith("Bot alive: last log line 17 Dec 23:53")
+    s = D.silence_line(T("2026-12-11 23:59"), T("2026-12-15 18:00")); assert s.startswith("**BOT SILENT") and "90 hours ago" in s

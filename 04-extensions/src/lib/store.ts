@@ -117,6 +117,16 @@ export async function undeleteSession(id: string) {
 export async function deleteForever(id: string) {
   const d = await db(); const had = !!(await d.get("trash", id)); await d.delete("trash", id); return had;
 }
+/** v2.6 "Delete all saved sessions": everything moves to Recently deleted in one transaction (7 days to change your mind). */
+export async function trashAll(now = Date.now()): Promise<string[]> {
+  const tx = (await db()).transaction(["sessions", "trash"], "readwrite"); const ids: string[] = [];
+  for (const s of (await tx.objectStore("sessions").getAll()) as Session[]) { await tx.objectStore("trash").put({ ...s, deletedAt: now }); await tx.objectStore("sessions").delete(s.id); ids.push(s.id); }
+  await tx.done; return ids;
+}
+/** v2.6 "Empty Recently deleted": gone for good now, without waiting 7 days. Returns how many went. */
+export async function emptyTrash(): Promise<number> {
+  const d = await db(); const n = await d.count("trash"); await d.clear("trash"); return n;
+}
 /** Drops sessions deleted more than TRASH_DAYS ago; returns how many went. */
 export async function purgeTrash(now = Date.now()) {
   const d = await db(); let n = 0;

@@ -18,14 +18,14 @@ const FAST = 2000;   // PBKDF2 iterations in tests; the extension uses 600,000
 
 describe("plans: weekly, monthly, lifetime", async () => {
   const a = await keygen(); const pub = publicJwk(a.publicLine);
-  it("a weekly key unlocks Pro for 7 days plus a 2-day grace, then stops", async () => {
+  it("a weekly key unlocks Pro for 7 days plus a 3-day grace (India renewals debit 48-51 h late), then stops", async () => {
     const key = await sign(a.priv, { kind: "week", id: "pay_WEEK01", now: NOW });
     expect((await verifyLicence(key, pub, NOW + 6 * DAY)).ok).toBe(true);
-    expect((await verifyLicence(key, pub, NOW + 8.9 * DAY)).ok).toBe(true);
-    expect(await verifyLicence(key, pub, NOW + 9.1 * DAY)).toEqual({ ok: false, reason: "expired" });
+    expect((await verifyLicence(key, pub, NOW + 9.9 * DAY)).ok).toBe(true);
+    expect(await verifyLicence(key, pub, NOW + 10.1 * DAY)).toEqual({ ok: false, reason: "expired" });
   });
   it("monthly keeps the 3-day grace; lifetime never runs out; old yearly keys still work", async () => {
-    expect(graceFor("week")).toBe(2 * DAY); expect(graceFor("month")).toBe(GRACE_MS);
+    expect(graceFor("week")).toBe(GRACE_MS); expect(graceFor("month")).toBe(GRACE_MS);
     const month = await sign(a.priv, { kind: "month", id: "pay_MONTH1", now: NOW });
     expect((await verifyLicence(month, pub, NOW + 33 * DAY)).ok).toBe(true);
     expect((await verifyLicence(month, pub, NOW + 35 * DAY)).ok).toBe(false);

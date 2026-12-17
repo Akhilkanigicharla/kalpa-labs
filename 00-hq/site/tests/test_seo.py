@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://kalpalabs.dpdns.org"
-PRIVATE = {"404.html"}
+PRIVATE = {"404.html", "tab-lifeboat/thanks/index.html"}   # v2.6: the Tab Lifeboat thank-you page carries a purchase id; never indexed
 
 
 class Page(HTMLParser):

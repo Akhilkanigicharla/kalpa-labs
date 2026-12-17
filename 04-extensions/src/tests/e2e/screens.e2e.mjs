@@ -30,7 +30,7 @@ const LAYOUT = `() => {
   }
   const small = [...document.querySelectorAll('main button:not([hidden])')].filter((b) => { const r = b.getBoundingClientRect(); return r.width && r.height < 44; }).map((b) => b.textContent.trim().slice(0, 24));
   return { scrollW: document.documentElement.scrollWidth, vw, bad: bad.slice(0, 5), small,
-    rozha: [...document.fonts].some((f) => f.family.includes('Rozha') && f.status === 'loaded'),
+    fonts: ['Fraunces', 'Figtree'].every((n) => [...document.fonts].some((f) => f.family.includes(n) && f.status === 'loaded')),
     bg: getComputedStyle(document.body).backgroundColor };
 }`;
 try {
@@ -74,7 +74,7 @@ try {
       bgs.push(r.bg);
       const tag = `${name} ${scheme}`;
       check(r.scrollW <= r.vw && !r.bad.length, `${tag}: no sideways scroll (${r.scrollW}/${r.vw}) ${r.bad.join(", ")}`);
-      check(r.rozha, `${tag}: Rozha One loaded from the bundle`);
+      check(r.fonts, `${tag}: Fraunces and Figtree loaded from the bundle`);
       check(!r.small.length, `${tag}: buttons at least 44 px tall ${r.small.join(", ")}`);
       if (name === "options") {
         const st = await pg.evaluate(() => [...document.querySelectorAll(".stats b")].map((b) => b.textContent));
@@ -82,7 +82,7 @@ try {
       }
       await pg.screenshot({ path: path.join(out, `${name}-${scheme}.png`), fullPage: true });
     }
-    if (scheme === "dark") check(bgs.every((b) => b !== "rgb(242, 238, 227)"), "dark theme really switches the background");
+    if (scheme === "dark") check(bgs.every((b) => b !== "rgb(246, 241, 231)"), "dark theme really switches the background");
   }
   // popup button opens the options page
   await pg.emulateMedia({ colorScheme: "light" }); await pg.goto(`chrome-extension://${id}/popup.html`);

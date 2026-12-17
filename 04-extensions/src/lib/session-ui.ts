@@ -195,7 +195,7 @@ function noteEditor(r: Row, o: ListOpts, body: HTMLElement, bar: HTMLElement, st
   const left = el("span", "hint count", ""); const upd = () => { left.textContent = `${n(NOTE_MAX - ta.value.length)} characters left`; }; upd(); ta.oninput = upd;
   const save = button("Save note", "primary"); save.type = "submit";
   const cancel = button("Cancel", "ghost");
-  const row = el("div", "row"); row.append(save, cancel);
+  const row = el("div", "note-row"); row.append(save, cancel);
   form.append(l1, ta, left, l2, tg, row);
   bar.after(form); ta.focus(); btn.disabled = true;
   const close = () => { form.remove(); btn.disabled = false; btn.focus(); };

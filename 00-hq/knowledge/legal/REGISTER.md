@@ -2,6 +2,11 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-R-b2-store-copy-20261212 · Legal check of R-b2-store-copy-20261212 (b2): Store listing draft for one b2 app (rotate: 
+_2026-12-17T20:43:51Z · `00-hq/knowledge/L-R-b2-store-copy-20261212.md`_
+- 1. P0 · L26 · MISSING: data retention period and delete route in app description · Rule: Privacy notice must state data purpose, retention and deletion route · Fix: Add a sentence noting that since all processing stays local, users can delete data by clearing app storage.
+- Lawyer read: NEEDS LAWYER for final verification of L1/L2/L26 implementation.
+
 ### R-legal-pages-terms-20261217 · Terms, refund and delivery pages vs company facts (Thursday)
 _2026-12-17T18:42:15Z · `00-hq/knowledge/R-legal-pages-terms-20261217.md`_
 - 1. P0 · L24 · MISSING: Terms, Refund and Delivery pages · Rule: 6 pages live and consistent for Razorpay · Fix: Build and link drafts for Terms, Refund and Shipping matching COMPANY FACTS before switching on payments.

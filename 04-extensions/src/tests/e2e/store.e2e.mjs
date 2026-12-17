@@ -46,7 +46,7 @@ try {
     await pg.setViewportSize({ width: 380, height: 780 }); await pg.goto(`chrome-extension://${id}/popup.html`);
     await pg.waitForSelector("#list li"); await pg.evaluate(() => document.fonts.ready); await pg.waitForTimeout(300);
     // v0.4: the store shot shows a session opened, with its tabs, groups and site icons
-    await pg.locator(".sess", { hasText: "Imported from OneTab" }).locator(".sess-toggle").click(); await pg.waitForTimeout(1200);   // the tap ripple fades first
+    await pg.locator(".sess", { hasText: "Imported from OneTab" }).locator(".sess-toggle").click(); await pg.mouse.move(2, 2); await pg.waitForTimeout(1200);   // pointer off the row, the tap ripple fades first
     await pg.screenshot({ path: path.join(raw, `popup-${scheme}.png`) });
     await pg.setViewportSize({ width: 820, height: 1000 }); await pg.goto(`chrome-extension://${id}/options.html#import`);
     await pg.waitForSelector("#importText"); await pg.fill("#importText", "https://example.com/reading/1 | Reading — page 1\nhttps://example.com/reading/2 | Reading — page 2");
@@ -56,7 +56,7 @@ try {
     await pg.waitForSelector("#list li"); await pg.evaluate(() => document.fonts.ready); await pg.waitForTimeout(300);
     await pg.screenshot({ path: path.join(raw, `options-${scheme}.png`) });
     // v2.4: notes and tags: the #work chip pressed, so the list shows only that session with its note
-    await pg.locator(".tag-chip", { hasText: "#work" }).first().click(); await pg.waitForTimeout(1200);
+    await pg.locator(".tag-chip", { hasText: "#work" }).first().click(); await pg.mouse.move(2, 2); await pg.waitForTimeout(1200);
     await pg.screenshot({ path: path.join(raw, `options-notes-${scheme}.png`) });
   }
 

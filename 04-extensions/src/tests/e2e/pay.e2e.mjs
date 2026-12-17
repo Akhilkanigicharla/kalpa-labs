@@ -93,8 +93,13 @@ try {
   await put(await key("lifetime"));
   await pg.reload(); await pg.waitForTimeout(800);
   check((await status()).phase === "lifetime" && /Pro for life/.test(await pg.textContent("#trial-state")), "lifetime: settings say Pro for life");
-  pg.once("dialog", (d) => d.accept());
-  await pg.click("#key-off"); await pg.waitForTimeout(800);
+  await pg.click("#key-off"); await pg.locator("#ask-box").waitFor({ state: "visible" });
+  await pg.keyboard.press("Escape"); await pg.waitForTimeout(300);
+  check(await pg.isVisible("#key-off") && !(await pg.isVisible("#ask-box")), "Esc on the confirm box keeps the key");
+  await pg.click("#key-off"); await pg.locator("#ask-box").waitFor({ state: "visible" });
+  check((await pg.evaluate(() => document.activeElement?.id)) === "ask-no", "the confirm box opens with Cancel focused, in the page itself");
+  await pg.screenshot({ path: path.join(out, "pay-confirm-box.png") });
+  await pg.click("#ask-yes"); await pg.waitForTimeout(800);
   check(/Key removed/.test(await pg.textContent("#key-msg")) && (await status()).phase === "none", "removing the key turns Pro off here and says so");
   await pg.screenshot({ path: path.join(out, "pay-settings-removed.png") });
   // 5. a key handed over by a page that is not ours is ignored (our own site is the only one allowed, manifest)

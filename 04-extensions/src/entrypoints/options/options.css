@@ -24,7 +24,7 @@ body.page { width: auto; min-height: 100svh; /* svh: Chrome 108+ */
 .file input::file-selector-button { min-height: 44px; padding: 0 16px; margin-right: 12px; border-radius: 999px; border: 1px solid var(--rule); background: var(--bg); color: var(--accent); font: 600 13px var(--f-body); cursor: pointer; }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 input[type="search"], input[type="url"] { min-height: 44px; border-radius: 999px; border: 1px solid var(--rule); background: var(--bg); color: var(--fg); padding: 0 16px; font: 14px var(--f-body); flex: 1 1 160px; max-width: 260px; }
-input:focus-visible { outline: 3px solid var(--gold); outline-offset: 1px; }
+input:focus-visible { outline: 3px solid var(--ring); outline-offset: 1px; }
 .sessions { max-height: none; margin-top: 8px; }
 .sessions li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 8px; align-items: center; }
 @media (max-width: 480px) { .sessions li { grid-template-columns: 1fr auto auto auto; } .sessions .meta { grid-column: 1 / -1; } .sessions li button:first-of-type { grid-column: 2; } }
@@ -48,7 +48,7 @@ input:focus-visible { outline: 3px solid var(--gold); outline-offset: 1px; }
 /* v0.3 Group B: session editor */
 .field { display: block; margin-top: 12px; font-weight: 600; color: var(--fg); }
 input[type="text"], select { min-height: 44px; border-radius: 12px; border: 1px solid var(--rule); background: var(--bg); color: var(--fg); padding: 0 12px; font: 16px var(--f-body); flex: 1 1 180px; min-width: 0; max-width: 100%; }
-select:focus-visible, input[type="text"]:focus-visible { outline: 3px solid var(--gold); outline-offset: 1px; }
+select:focus-visible, input[type="text"]:focus-visible { outline: 3px solid var(--ring); outline-offset: 1px; }
 #edit-tabs li { grid-template-columns: minmax(0, 1fr) auto auto; }
 #edit-tabs .meta span { overflow-wrap: anywhere; white-space: normal; }
 @media (max-width: 480px) { #edit-tabs li { grid-template-columns: 1fr auto auto; } }
@@ -60,7 +60,7 @@ h3.sub { margin: 16px 0 4px; font: 400 18px/1.2 var(--f-display); }
 .jump { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 4px; scrollbar-width: none; position: sticky; top: 0; z-index: 3; background: var(--bg); }
 .jump a { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--rule); background: var(--panel); color: var(--accent); font: 600 13px var(--f-body); text-decoration: none; }
 .jump a:hover { border-color: var(--accent); }
-.jump a:focus-visible { outline: 3px solid var(--gold); outline-offset: 1px; }
+.jump a:focus-visible { outline: 3px solid var(--ring); outline-offset: 1px; }
 section[id] { scroll-margin-top: 56px; }
 #sessions .sess-list { margin-top: 8px; }
 #sessions .sess-body .tabs { max-height: 480px; }
@@ -76,7 +76,7 @@ section[id] { scroll-margin-top: 56px; }
 .price button { width: 100%; }
 .what summary { min-height: 44px; display: flex; align-items: center; font-weight: 600; color: var(--accent); cursor: pointer; }
 .btn-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--accent); color: var(--accent-fg); font: 600 14px var(--f-body); text-decoration: none; }
-.btn-link:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.btn-link:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
 /* v2.4 payments: reassurance under the prices, and the licence key box */
 .reassure { margin-top: 8px; }
 .key-box { margin-top: 12px; }
@@ -84,3 +84,11 @@ section[id] { scroll-margin-top: 56px; }
 .key-box form[hidden] { display: none; }
 .key-box input { min-height: 44px; font: 16px var(--f-mono, monospace); }
 .key-box .primary { justify-self: start; width: auto; padding: 0 20px; }
+/* v2.6 in-page confirm box (replaces the browser's untranslated confirm()) */
+.ask-box { max-width: min(440px, calc(100vw - 32px)); border: 1px solid var(--rule); border-radius: 16px; background: var(--panel); color: var(--fg); padding: 20px; box-shadow: var(--shadow); }
+.ask-box::backdrop { background: rgb(15 25 18 / .45); }
+.ask-box p { margin: 0 0 16px; font-size: 15px; line-height: 1.5; }
+.ask-box .actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+@media (prefers-reduced-motion: no-preference) { .ask-box[open] { animation: rise .15s ease-out; } }
+.row .danger { color: var(--bad); }
+#key-in { font: 500 13px var(--f-mono); font-variant-numeric: slashed-zero; letter-spacing: .02em; }   /* v2.6: a pasted key is easy to check (0 vs O, l vs 1) */

@@ -10,8 +10,16 @@ import { type Row, renderSessions } from "../../lib/session-ui";
 import { backupReminder, daysAgo } from "../../lib/tools";
 import { translate } from "../../lib/i18n";
 import { LANG, startI18n } from "../../lib/i18n-dom";
-/** A confirmation box in the person's language (a browser confirm() is never translated by the page). */
-const ask = (text: string) => confirm(translate(text, LANG));
+/** v2.6: a confirmation box in the page itself, in the person's language. Cancel has the focus, Esc cancels. */
+const ask = (text: string) => new Promise<boolean>((done) => {
+  const box = document.getElementById("ask-box") as HTMLDialogElement;
+  document.getElementById("ask-text")!.textContent = translate(text, LANG);
+  box.returnValue = "";
+  box.addEventListener("close", () => done(box.returnValue === "yes"), { once: true });
+  box.showModal(); document.getElementById("ask-no")!.focus();
+});
+document.getElementById("ask-yes")!.addEventListener("click", () => (document.getElementById("ask-box") as HTMLDialogElement).close("yes"));
+document.getElementById("ask-no")!.addEventListener("click", () => (document.getElementById("ask-box") as HTMLDialogElement).close("no"));
 void startI18n().then((l) => { for (const o of document.querySelectorAll<HTMLOptionElement>("#rest-after option, #archive-after option, #restore-mode option, #diff-since option")) o.textContent = translate(o.textContent ?? "", l); });   // v0.6: Romanian (and later more) without touching the English text below
 
 type Status = { planKind: "free" | "trial" | "pro"; trialEnds: number | null; insights: "yes" | "no" | null; lastSnapshot: number | null; lastFileAt: number | null; sessions: number; persisted: boolean; plan: "free" | "pro"; every: number; limits: { freeAutoSnapshots: number; proAutoDays: number } };
@@ -57,6 +65,7 @@ async function drawTrash() {
   const r = await send<{ sessions: Gone[] }>({ type: "trash-list" }); const ul = $("trash"); ul.replaceChildren();
   const one = (t: string) => { const li = document.createElement("li"); li.className = "empty"; li.textContent = t; ul.append(li); };
   if (!r.ok) return one(err(r.error));
+  $("trash-empty").hidden = !r.sessions?.length;
   if (!r.sessions?.length) return one("Nothing deleted in the last 7 days.");
   for (const s of r.sessions) {
     const li = document.createElement("li");
@@ -68,7 +77,7 @@ async function drawTrash() {
     const back = document.createElement("button"); back.type = "button"; back.textContent = "Put back"; back.setAttribute("aria-label", `Put back ${s.name}`);
     back.onclick = async () => { const x = await send({ type: "undelete", id: s.id }); if (!x.ok) back.textContent = err(x.error); await refresh(); };
     const gone = document.createElement("button"); gone.type = "button"; gone.className = "ghost"; gone.textContent = "Delete forever"; gone.setAttribute("aria-label", `Delete ${s.name} forever`);
-    gone.onclick = async () => { if (ask(`Delete "${s.name}" forever? This can't be undone.`)) { await send({ type: "delete-forever", id: s.id }); await drawTrash(); } };
+    gone.onclick = async () => { if (await ask(`Delete "${s.name}" forever? This can't be undone.`)) { await send({ type: "delete-forever", id: s.id }); await drawTrash(); } };
     li.append(meta, back, gone); ul.append(li);
   }
 }
@@ -164,11 +173,12 @@ async function refresh() {
   void drawKey();   // a bought plan (or one that ended) says so in place of the line above
   $<HTMLInputElement>("insights-on").checked = st.insights === "yes";
   $("pro-tools").hidden = st.plan !== "pro";
-  if (st.plan === "pro") void driveRefresh();
+  void driveRefresh();   // v2.5 audit: on any plan, so "Restore from Google Drive" stays after Pro ends (backups are never held back)
   if (st.plan === "pro") {
     const c = await send<{ duplicates: number; stale: number; days: number }>({ type: "cleanup-preview" });
     if (c.ok) $("clean-preview").textContent = `Open now: ${plural(c.duplicates, "duplicate tab")}, ${plural(c.stale, "tab")} not opened for ${c.days} days. Everything is saved as "Before cleanup" first.`;
-    const { dailyBackupOn } = await browser.storage.local.get("dailyBackupOn"); $<HTMLInputElement>("daily").checked = !!dailyBackupOn;
+    const { dailyBackupOn, dailyBackupFailedAt } = await browser.storage.local.get(["dailyBackupOn", "dailyBackupFailedAt"]); $<HTMLInputElement>("daily").checked = !!dailyBackupOn;
+    if (dailyBackupOn && typeof dailyBackupFailedAt === "number") { $("daily-msg").textContent = "The last daily backup file couldn't be saved. Use Download backup file above for now."; $("daily-msg").classList.add("warn"); }
   }
   $("every").textContent = String(st.every ?? 5);
   if (st.limits) { $("free-n").textContent = String(st.limits.freeAutoSnapshots); $("pro-d").textContent = String(st.limits.proAutoDays); }
@@ -276,7 +286,7 @@ $("find").addEventListener("input", () => {
 });
 
 const cleanup = async (mode: "dupes" | "stale") => {
-  if (!ask("Close these tabs? All open tabs are saved first as \"Before cleanup\", so you can restore them.")) return;
+  if (!(await ask("Close these tabs? All open tabs are saved first as \"Before cleanup\", so you can restore them."))) return;
   const r = await send<{ closed: number }>({ type: "cleanup", name: mode });
   $("clean-preview").textContent = r.ok ? `Closed ${plural(r.closed, "tab")}. Restore "Before cleanup" to undo.` : err(r.error); await refresh();
 };
@@ -298,7 +308,7 @@ $("where").addEventListener("change", async () => {
 void refresh();
 
 // ---- Google Drive backup (Pro). Every message is answered with { ok, error } in plain words; nothing here can throw.
-type DriveStatus = { ready: boolean; pro: boolean; on: boolean; lastAt: number | null; error: { message: string; at: number } | null; locked: boolean; verifiedAt: number | null; verifyOk: boolean | null; syncOn: boolean; lastSyncAt: number | null; syncLocked: number };
+type DriveStatus = { ready: boolean; pro: boolean; on: boolean; lastAt: number | null; error: { message: string; at: number } | null; locked: boolean; verifiedAt: number | null; verifyOk: boolean | null; syncOn: boolean; syncSkipped?: number; lastSyncAt: number | null; syncLocked: number };
 type DriveRow = { id: string; createdTime: string; size: number; sessions: number; tabs: number; device: string; locked: boolean };
 const openPass = () => $<HTMLInputElement>("open-pass").value;
 /** A locked backup was asked for: show the passphrase box once, next to the list. */
@@ -306,7 +316,7 @@ function askPass(message: string) {
   $("open-pass").hidden = false; $("open-pass-label").hidden = false; $<HTMLInputElement>("open-pass").focus(); driveMsg(message);
 }
 const kb = (b: number) => (b < 1024 * 1024 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1048576).toFixed(1)} MB`);
-function driveMsg(text: string, good = false) { $("drive-msg").textContent = text; $("drive-msg").classList.toggle("ok", good); $("drive-msg").classList.toggle("warn", !good && !!text); }
+function driveMsg(text: string, good = false) { for (const id of ["drive-msg", "drive-box-msg"]) { $(id).textContent = text; $(id).classList.toggle("ok", good); $(id).classList.toggle("warn", !good && !!text); } }
 async function driveRefresh() {
   const r = await send<DriveStatus>({ type: "drive-status" });
   if (!r.ok) return;
@@ -326,7 +336,9 @@ async function driveRefresh() {
     : !on ? "Off. Your tabs are only on this computer."
     : r.lastAt ? `On. Last backup ${when(r.lastAt)}. Checks every hour and uploads only when your tabs changed.` : "On. The first backup is on its way.";
   $<HTMLButtonElement>("drive-connect").disabled = !r.ready;
+  for (const li of document.querySelectorAll<HTMLElement>(".ticks .needs-drive")) li.hidden = !r.ready;   // no Drive promise until it can be turned on
   if (on && r.error && (!r.lastAt || r.error.at > r.lastAt)) driveMsg(r.error.message);
+  else if (on && r.syncOn && r.syncSkipped) driveMsg("A backup from one of your other computers couldn't be read, so it was skipped. Everything else synced.");
 }
 $("drive-connect").addEventListener("click", async () => {
   const b = $<HTMLButtonElement>("drive-connect");
@@ -347,7 +359,7 @@ $("drive-now").addEventListener("click", async () => {
   await driveRefresh(); if ((document.getElementById("drive-box") as HTMLDetailsElement).open) void driveFiles();
 });
 $("drive-off").addEventListener("click", async () => {
-  if (!ask("Stop backing up to Google Drive? Backups already in your Drive stay there and can be restored if you connect again.")) return;
+  if (!(await ask("Stop backing up to Google Drive? Backups already in your Drive stay there and can be restored if you connect again."))) return;
   await send({ type: "drive-disconnect" }); driveMsg("Disconnected. Your tabs are only on this computer now.", true); await driveRefresh();
 });
 $("drive-check").addEventListener("click", async () => {
@@ -372,7 +384,7 @@ $("lock-on").addEventListener("click", async () => {
   await driveRefresh();
 });
 $("lock-off").addEventListener("click", async () => {
-  if (!ask("Stop locking new backups? Backups that are already locked still need your passphrase to open.")) return;
+  if (!(await ask("Stop locking new backups? Backups that are already locked still need your passphrase to open."))) return;
   const r = await send<{ warn?: string }>({ type: "drive-unlock" });
   lockMsg(r.ok ? "New backups are no longer locked." : err(r.error), r.ok); await driveRefresh();
 });
@@ -397,7 +409,7 @@ async function snoozedRefresh() {
     const open = document.createElement("button"); open.type = "button"; open.textContent = "Open now";
     open.onclick = async () => { open.disabled = true; const r2 = await send({ type: "snooze-open", id: x.id }); if (!r2.ok) tidyMsg(err(r2.error), false); await snoozedRefresh(); };
     const drop = document.createElement("button"); drop.type = "button"; drop.className = "ghost"; drop.textContent = "Cancel";
-    drop.onclick = async () => { if (!ask("Cancel this snooze? The tab won't come back by itself.")) return; const r2 = await send({ type: "snooze-cancel", id: x.id }); if (!r2.ok) tidyMsg(err(r2.error), false); await snoozedRefresh(); };
+    drop.onclick = async () => { if (!(await ask("Cancel this snooze? The tab won't come back by itself."))) return; const r2 = await send({ type: "snooze-cancel", id: x.id }); if (!r2.ok) tidyMsg(err(r2.error), false); await snoozedRefresh(); };
     li.append(meta, open, drop); return li;
   }));
 }
@@ -530,7 +542,7 @@ $("key-form").addEventListener("submit", async (e) => {
   $<HTMLInputElement>("key-in").value = ""; $("key-msg").textContent = "Payment complete. Pro is on."; void refresh();
 });
 $("key-off").addEventListener("click", async () => {
-  if (!ask("Remove the licence key from this computer? Pro turns off here; everything you saved stays.")) return;
+  if (!(await ask("Remove the licence key from this computer? Pro turns off here; everything you saved stays."))) return;
   const r = await send({ type: "licence-clear" });
   ($("key-box") as HTMLDetailsElement).open = true;   // the message sits in the box
   $("key-msg").textContent = r.ok ? "Key removed. Pro is off on this computer; everything you saved is still here." : err(r.error);
@@ -549,3 +561,16 @@ track("options_opened", { section: SECTION[location.hash] });
 // v0.6 language: Auto follows the browser; a choice is remembered and the pages reload in it
 void browser.storage.local.get("lang").then(({ lang }) => { $<HTMLSelectElement>("lang").value = typeof lang === "string" && ["en", "ro", "es", "de", "fr", "pt", "hi"].includes(lang) ? lang : "auto"; });
 $<HTMLSelectElement>("lang").addEventListener("change", async (e) => { await browser.storage.local.set({ lang: (e.target as HTMLSelectElement).value }); location.reload(); });
+
+// v2.6 delete your data: everything to Recently deleted first (7 days to undo), and a way to empty it now.
+$("delete-all").addEventListener("click", async () => {
+  if (!(await ask("Delete all saved sessions? They move to Recently deleted, where you can put them back for 7 days."))) return;
+  const r = await send<{ n: number }>({ type: "delete-all" });
+  $("delete-all-msg").textContent = r.ok ? `Moved ${plural(r.n, "session")} to Recently deleted.` : err(r.error);
+  await refresh(); await drawTrash();
+});
+$("trash-empty").addEventListener("click", async () => {
+  if (!(await ask("Empty Recently deleted? These sessions are erased for good. This can't be undone."))) return;
+  const r = await send<{ n: number }>({ type: "trash-empty" }); if (!r.ok) return;
+  await drawTrash();
+});

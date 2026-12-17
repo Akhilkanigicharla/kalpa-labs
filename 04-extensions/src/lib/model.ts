@@ -24,7 +24,7 @@ export function restorable(url: string): boolean {
 }
 
 /** Limits from 04-extensions/research/v03-hardening-2026-11-27.md rule 3. */
-export const CAPS = { fileBytes: 20 * 1024 * 1024, tabs: 20_000, sessions: 1_000, depth: 32, url: 8192, title: 1000, name: 200, group: 100, askAbove: 100 };
+export const CAPS = { fileBytes: 20 * 1024 * 1024, tabs: 20_000, backupTabs: 250_000, backupSessions: 20_000, sessions: 1_000, depth: 32, url: 8192, title: 1000, name: 200, group: 100, askAbove: 100 };
 
 /** The one URL gate (hardening rule 2): ≤ 8,192 chars, parses, and is http: or https:. Returns the address as the user
  *  saved it (not re-encoded, so Telugu paths and missing trailing slashes are kept), else null. */

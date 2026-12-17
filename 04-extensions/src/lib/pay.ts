@@ -35,6 +35,8 @@ export const UNLOCKS = [
   "A backup file every day, saved by itself to Downloads/Tab Lifeboat",
   "Close duplicate tabs and tabs you haven't opened for a week, with an undo",
 ] as const;
+/** v2.6: Drive lines only where Google Drive backup can actually be turned on (no OAuth client yet = not promised). */
+export const unlocksFor = (driveReady: boolean): string[] => UNLOCKS.filter((u) => driveReady || !/Drive/.test(u));
 
 /** The only site allowed to hand a key straight to the extension after checkout (manifest externally_connectable).
  *  Even from there, only a key the extension can verify is stored; anything else is refused. */
@@ -52,3 +54,7 @@ export function externalKey(origin: string | undefined, m: unknown): string | nu
 
 /** The plan's name in a sentence ("weekly", "monthly", "yearly", "for life"). */
 export const planWord = (k: LicenceKind | null) => (k === "week" ? "weekly" : k === "month" ? "monthly" : k === "year" ? "yearly" : "for life");
+
+/** v2.6: a key handed over by our checkout page replaces the working key only if it gives more Pro (never lifetime -> weekly). */
+export const replaces = (cur: Pick<Licence, "exp">, next: Pick<Licence, "exp">): boolean =>
+  cur.exp !== null && (next.exp === null || next.exp > cur.exp);

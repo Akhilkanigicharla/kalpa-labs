@@ -41,3 +41,33 @@ describe("externalKey: only our own site, only a key", () => {
   });
   it("copy-paste spaces are removed", () => expect(externalKey("https://kalpalabs.dpdns.org", { type: "licence-set", key: "TLB1.ab c.d\nef" })).toBe("TLB1.abc.def"));
 });
+
+describe("v2.6 audit fixes", () => {
+  it("a key from checkout never swaps a longer plan for a shorter one", async () => {
+    const { replaces } = await import("../lib/pay");
+    expect(replaces({ exp: null }, { exp: 9e12 })).toBe(false);   // lifetime stays
+    expect(replaces({ exp: 100 }, { exp: null })).toBe(true);     // weekly -> lifetime
+    expect(replaces({ exp: 100 }, { exp: 200 })).toBe(true);      // renewal key
+    expect(replaces({ exp: 200 }, { exp: 100 })).toBe(false);     // an old key handed over again
+  });
+  it("Drive lines are only promised where Drive backup can be turned on", async () => {
+    const { unlocksFor, UNLOCKS } = await import("../lib/pay");
+    expect(unlocksFor(true)).toEqual([...UNLOCKS]);
+    expect(unlocksFor(false).some((u) => /Drive/.test(u))).toBe(false);
+    expect(unlocksFor(false).length).toBe(UNLOCKS.length - 4);
+  });
+});
+
+describe("v2.6 error counts", () => {
+  it("only a part name and a fixed reason word are ever sent", async () => {
+    const { clean, failWord } = await import("../lib/telemetry");
+    const { DriveError } = await import("../lib/drive");
+    expect(failWord(new DriveError("offline", "x"))).toBe("offline");
+    expect(failWord(Object.assign(new Error("x"), { name: "QuotaExceededError" }))).toBe("disk_full");
+    expect(failWord(new Error("This backup has more than 250,000 tabs."))).toBe("too_big");
+    expect(failWord(new Error("https://secret.example/path failed"))).toBe("unknown");
+    expect(clean("error", { area: "drive_backup", fail: "offline", message: "https://secret.example" })).toEqual({ area: "drive_backup", fail: "offline" });
+    expect(clean("error", { area: "elsewhere", fail: "offline" })).toEqual({ fail: "offline" });
+    expect(clean("exported", { kind: "html" })).toEqual({ kind: "html" });
+  });
+});

@@ -77,6 +77,7 @@ Save and restore the user's browser tabs, windows and tab groups, including auto
 - **favicon**: shows the small site icon next to each saved tab, read from Chrome's own icon cache. No request goes to any website; paired with "tabs" it shows no install warning.
 - **sidePanel**: lets the person keep Tab Lifeboat open beside the page ("Keep open on the side"). Same screen as the toolbar popup; reads nothing new; no install warning.
 - **downloads** (optional, requested only when a Pro user turns on the daily backup file): save one backup file a day to Downloads/Tab Lifeboat on the user's own computer.
+- **identity** (optional, in the manifest since 2.0; requested only when a Pro user presses "Connect Google Drive"): get Google's permission for the `drive.appdata` scope, which is Tab Lifeboat's hidden app folder in the user's own Drive. It cannot see any other file in their Drive. Until the Google OAuth client is set up, the button is turned off and the permission is never requested.
 - Remote code: none. All code ships in the package. (Network: only Google Drive for the optional Pro backup, and `eu.i.posthog.com` for opt-in usage counts and feedback the person sends. No scripts are loaded from the network.)
 
 ## Privacy practices form (Developer Dashboard → Privacy)
@@ -90,4 +91,4 @@ Save and restore the user's browser tabs, windows and tab groups, including auto
 | Certify: not used or transferred to determine creditworthiness or for lending | ✅ |
 | Privacy policy URL | `https://akhilkanigicharla.github.io/kalpa-labs/privacy.html` |
 
-When Google Drive backup ships (A234, needs the OAuth client id), add the **identity** permission justification: "optional; asked only when a Pro user turns on Google Drive backup, to get Google's permission for the drive.appdata scope (Tab Lifeboat's hidden app folder in the user's own Drive)". When Pro opens (E8 licence, E13 Drive), add **Authentication information** (licence key → the payment company Akhil chooses, C54) and update both this form and the policy in the same release.
+The **identity** justification is in the list above (added 2.6: the manifest already asks for it as optional, so the Dashboard will want the text). When Pro opens (E8 licence, E13 Drive), add **Authentication information** (licence key → the payment company Akhil chooses, C54) and update both this form and the policy in the same release.

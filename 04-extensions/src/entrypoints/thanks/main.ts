@@ -2,7 +2,7 @@ import "../popup/style.css";
 import "../options/options.css";
 import "../welcome/welcome.css";
 import { startI18n } from "../../lib/i18n-dom";
-import { planWord, type ProState, UNLOCKS } from "../../lib/pay";
+import { planWord, type ProState, unlocksFor } from "../../lib/pay";
 void startI18n();
 
 // v2.4 "Payment complete" page: opened by the extension itself the moment a signed licence key is accepted (pasted in
@@ -14,9 +14,10 @@ const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as 
 const LANG = (document.documentElement.lang || "en").slice(0, 2);
 const day = (t: number) => new Date(t).toLocaleDateString(LANG === "en" ? "en-GB" : LANG, { day: "numeric", month: "short", year: "numeric" });
 
-for (const u of UNLOCKS) { const li = document.createElement("li"); li.textContent = u; $("unlocked").append(li); }
 $("go-pro").addEventListener("click", () => void browser.tabs.update({ url: browser.runtime.getURL("/options.html#pro" as "/options.html") }));
 void (async () => {
+  const drive = await send<{ ready?: boolean }>({ type: "drive-status" });
+  for (const u of unlocksFor(!(drive.ok && drive.ready === false))) { const li = document.createElement("li"); li.textContent = u; $("unlocked").append(li); }
   const st = await send<ProState>({ type: "licence-status" });
   const line = $("plan-line");
   if (!st.ok || st.phase === "none" || st.phase === "ended") {

@@ -23,4 +23,4 @@
 .fb-done h2 { outline: none; }
 .privacy { text-align: center; }
 .privacy a { color: var(--accent); }
-.stars input:focus-visible + span, .chips input:focus-visible + .c { outline: 3px solid var(--gold); outline-offset: 1px; }
+.stars input:focus-visible + span, .chips input:focus-visible + .c { outline: 3px solid var(--ring); outline-offset: 1px; }

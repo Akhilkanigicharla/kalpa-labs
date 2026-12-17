@@ -51,6 +51,7 @@
         <h2 id="h-trash">Recently deleted</h2>
         <p class="hint">Deleted sessions stay here for 7 days, then they are gone for good.</p>
         <ul id="trash" class="sessions" aria-live="polite"><li class="empty">Loading…</li></ul>
+        <div class="row"><button id="trash-empty" type="button" class="ghost" hidden>Empty Recently deleted</button></div>
       </section>
       <section id="h-auto-a" class="card" aria-labelledby="h-auto">
         <h2 id="h-auto">Automatic snapshots</h2>
@@ -152,10 +153,10 @@
         <p id="trial-state" class="trial-state" role="status" aria-live="polite">Pro · opens soon</p>
         <ul class="ticks">
           <li>90 days of snapshot history: go back to any day</li>
-          <li>Backup to your own Google Drive every hour, and restore on any computer</li>
-          <li>Every Drive backup is opened again and checked, so you know it will restore</li>
-          <li>Lock your Drive backups with your own passphrase: even Google can't read them</li>
-          <li>Your saved sessions on every computer you use, synced through your own Google Drive</li>
+          <li class="needs-drive">Backup to your own Google Drive every hour, and restore on any computer</li>
+          <li class="needs-drive">Every Drive backup is opened again and checked, so you know it will restore</li>
+          <li class="needs-drive">Lock your Drive backups with your own passphrase: even Google can't read them</li>
+          <li class="needs-drive">Your saved sessions on every computer you use, synced through your own Google Drive</li>
           <li>Up to 12 spaces (Free has 3)</li>
           <li>Auto-archive tabs you haven't used for a day, saved first so nothing is lost</li>
           <li>A backup file every day, saved by itself to Downloads/Tab Lifeboat</li>
@@ -206,13 +207,14 @@
           <summary>Restore from Google Drive</summary>
           <p class="hint">Every backup from the last 2 days, then one a day for 30 days. Restoring adds sessions; it never doubles or deletes any.</p>
           <ul id="drive-files" class="sessions" aria-live="polite"></ul>
+          <p id="drive-box-msg" class="hint" role="status" aria-live="polite"></p>
           <p class="hint"><label for="open-pass" id="open-pass-label" hidden>Passphrase for locked backups</label>
             <input id="open-pass" type="password" autocomplete="current-password" maxlength="500" hidden /></p>
         </details>
         <h3 class="sub">Launch prices</h3>
         <ul class="prices-grid">
-          <li class="price"><b>Weekly</b><span class="amt" data-bill="week"></span><span class="hint">Try Pro for a week. Stop any time.</span><button type="button" class="buy" data-bill="week">Choose weekly</button></li>
-          <li class="price"><b>Monthly <em class="save">Save 65%</em></b><span class="amt" data-bill="month"></span><span class="hint">Cancel any time.</span><button type="button" class="buy" data-bill="month">Choose monthly</button></li>
+          <li class="price"><b>Weekly</b><span class="amt" data-bill="week"></span><span class="hint">Renews every week until you cancel.</span><button type="button" class="buy" data-bill="week">Choose weekly</button></li>
+          <li class="price"><b>Monthly <em class="save">Save 65%</em></b><span class="amt" data-bill="month"></span><span class="hint">Renews every month until you cancel.</span><button type="button" class="buy" data-bill="month">Choose monthly</button></li>
           <li class="price best"><b>Lifetime <em class="best-tag">Best value</em></b><span class="amt" data-bill="lifetime"></span><span class="hint">Pay once. Yours for good.</span><button type="button" class="buy solid" data-bill="lifetime">Choose lifetime</button></li>
         </ul>
         <p id="buy-msg" class="hint" role="status" aria-live="polite"></p>
@@ -239,13 +241,23 @@
         <label class="check"><input id="insights-on" type="checkbox" /> Share anonymous usage counts to help us improve Tab Lifeboat</label>
         <details class="what"><summary>Exactly what is shared</summary>
           <p class="hint">Only when the box is ticked: which features are used (for example "saved a window", "restored", "opened one tab"), rounded counts (for example "26–50 tabs"), the Tab Lifeboat and browser version, your plan, days since install, and the country your connection comes from. Each event carries a random ID made on this computer. <b>Never</b> your tabs, web addresses, page titles, session names, searches or anything you type. Sent to Kalpa Labs' PostHog project in the EU, with IP addresses discarded. Unticking deletes anything not yet sent.</p>
+          <p class="hint">If something fails, it also says which part failed and a short fixed reason, such as "Drive backup: offline". Never the error text.</p>
         </details>
         <p id="insights-msg" class="hint" role="status" aria-live="polite"></p>
         <h3 class="sub">Feedback</h3>
         <p>Found a bug, or want a feature? A real person reads every message.</p>
         <a class="btn-link" href="feedback.html?from=options">Send feedback</a>
+        <h3 class="sub">Delete your data</h3>
+        <p class="hint">Moves every saved session and snapshot to Recently deleted, where you have 7 days to put them back. To erase everything at once, empty Recently deleted afterwards, or remove Tab Lifeboat from Chrome.</p>
+        <div class="row"><button id="delete-all" type="button" class="ghost danger">Delete all saved sessions</button></div>
+        <p id="delete-all-msg" class="hint" role="status" aria-live="polite"></p>
       </section>
     </main>
+    <!-- v2.6: our own confirm box, in the page's language and style (a browser confirm() is never translated and looks like a warning from Chrome) -->
+    <dialog id="ask-box" class="ask-box" aria-labelledby="ask-text">
+      <p id="ask-text"></p>
+      <div class="actions"><button id="ask-no" type="button" class="ghost">Cancel</button><button id="ask-yes" type="button" class="solid">Yes, go ahead</button></div>
+    </dialog>
     <script type="module" src="./main.ts"></script>
   </body>
 </html>

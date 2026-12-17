@@ -36,7 +36,8 @@ $<HTMLFormElement>("form").addEventListener("submit", async (e) => {
   if (!r.ok) { msg.textContent = r.error || "Couldn't send. Your message is still here; try again."; msg.classList.add("warn"); return; }
   try { sessionStorage.removeItem(DRAFT); } catch { /* ignore */ }
   $("form").hidden = true; $("done").hidden = false;
-  const happy = (rating ?? 0) >= 4; $("store-ask").hidden = !happy; $("rate").hidden = !happy;
+  // Store link for every rating (no review gating); the thank-you line only fits happy ratings.
+  $("store-ask").hidden = (rating ?? 0) < 4; $("rate").hidden = false;
   $("done").querySelector("h2")?.focus();
 });
 $("rate").addEventListener("click", () => void browser.tabs.create({ url: STORE_REVIEW_URL }));

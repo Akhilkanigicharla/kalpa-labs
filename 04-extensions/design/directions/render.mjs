@@ -168,7 +168,7 @@ function sessions(dir) {
   const r = (favs, t, tabs, groups, when, note = "") => `<div class="srow">${favs}<div class="st"><b>${t}</b>${note ? `<span class="note">${icon("sticky-note")}${note}</span>` : ""}</div><span class="c">${tabs}</span><span class="c">${groups}</span><span class="c w">${when}</span><span class="ra"><button class="btn secondary sm">${icon("rotate-ccw")}Restore</button></span></div>`;
   const list = `
       <div class="label">Today</div>
-      <div class="table">
+      <div class="table first">
         ${r(stack(["arx", "docs", "gh"]), "Thesis research", "24 tabs", "3 groups", "10:42", "Read chapter 3 notes first")}
         ${r(stack(["book", "maps", "mail"]), "Trip to Goa", "12 tabs", "1 group", "09:15")}
       </div>
@@ -197,7 +197,7 @@ body { width: 1280px; }
 .table { display: grid; }
 .srow { display: grid; grid-template-columns: 52px 1fr 90px 90px 110px 110px; align-items: center; gap: 8px; height: ${dir === "lantern" ? "52px" : "44px"}; padding: 0 12px; border-radius: var(--r-row); }
 .srow + .srow { box-shadow: 0 -1px 0 var(--divider); }
-.table:first-of-type .srow:first-child { background: var(--surface-2); box-shadow: none; }
+.table.first .srow:first-child { background: var(--surface-2); box-shadow: none; }
 .srow:first-child + .srow { box-shadow: none; }
 .srow:first-child { box-shadow: none; }
 .st { display: flex; align-items: baseline; gap: 12px; min-width: 0; } .st b { font-weight: var(--title-w); font-size: 14px; white-space: nowrap; }

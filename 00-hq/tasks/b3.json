@@ -3001,7 +3001,7 @@
   "owner": "Echo",
   "title": "Daily study tip post for exam-kit students (English + Telugu)",
   "details": "One short, friendly 'how to remember' tip (spaced recall, active recall, chunking etc.) for an AP/TS state, bank or central govt exam, in English and Telugu script. Do NOT name Japanese/Chinese methods or use their words. No syllabus facts unless they are in the repo files.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "03-kits/README.md",
    "03-kits/PLAN.md"
@@ -3019,7 +3019,9 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b3-tip-20261217.md"
+  "output": "00-hq/knowledge/R-b3-tip-20261217.md",
+  "reviewed": "2026-12-17T18:40:25Z",
+  "review_note": "Telugu typo: 'చూసకుండా' should be 'చూడకుండా'; tip itself (retrieval practice) is sound"
  },
  {
   "id": "R-b3-seo-20261217",
@@ -3066,5 +3068,39 @@
   ],
   "title": "A418 goldfish review: TS DSC SGT Part VIII Telugu methodology memory notes 1-5 (a B.Ed Telugu methods lecturer's read)",
   "details": "The excerpt holds 5 notes (language, origin theories and families; objectives, MLLs, academic standards, three-language formula; LSRW skills, barriers, special needs; curriculum, textbook, annual/unit/period plans; TLM, language lab, library, reference books), each with 'en' and 'te'. Read as a B.Ed Telugu methods lecturer (TS DSC SGT level). Write exactly 5 numbered rows, one per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu is not natural or does not match the English. Do not invent errors; write ok when it is right."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-17T18:50:00Z",
+  "tries": 0,
+  "kind": "long",
+  "context_chars": 30000,
+  "min_items": 5,
+  "id": "K431",
+  "owner": "Goldfish",
+  "read": [
+   "03-kits/exam-kits/memory/ts-dsc-sgt.json#L754-L779"
+  ],
+  "title": "A418 goldfish review: TS DSC SGT Part VIII memory notes 6-10 (Telugu CCE; English history, objectives, multilingualism, phonetics)",
+  "details": "The excerpt holds 5 notes (CCE in Telugu; history, nature, ESL principles and problems of English; objectives of teaching English; multilingualism with Census 2011 figures; English phonetics, 44 sounds), each with 'en' and 'te'. Read as a D.El.Ed/B.Ed English and Telugu methods lecturer (TS DSC SGT level). Write exactly 5 numbered rows, one per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu is not natural or does not match the English. Do not invent errors; write ok when it is right."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-17T18:50:00Z",
+  "tries": 0,
+  "kind": "long",
+  "context_chars": 30000,
+  "min_items": 5,
+  "id": "K432",
+  "owner": "Echo",
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sgt.json"
+  ],
+  "title": "A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' English lines 16-20",
+  "details": "Exact lines: 16 'English: Academic Standards/ Learning outcomes: competencies and discourses - features of discourses'; 17 'English: Lesson Planning'; 18 'English: Continuous Professional Development'; 19 'English: Using ICT in Teaching English language'; 20 'English: Evaluation in English Language, Continuous Comprehensive Evaluation (CCE), tools and techniques for evaluation, types of tests and features of a good test'. Write 5 rows per line (25 rows): n | line | fact (D.El.Ed English methodology as used in Telangana SCERT textbooks; names and years only if sure) | source or UNVERIFIED. Never guess a number."
  }
 ]

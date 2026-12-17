@@ -56,6 +56,7 @@ h3{font-size:17px;margin:0 0 4px}
 .buy .pay{grid-column:1/-1}
 .agechk:not(:checked)~.pay{opacity:.5;pointer-events:none}
 .soon{display:block;margin-top:10px;padding:10px;border:1px dashed var(--rule);border-radius:var(--r-s);font-size:14px;color:var(--muted)}
+.soon a{display:inline-flex;align-items:center;min-height:44px}
 ul.ticks{padding-left:20px}ul.ticks li{margin:8px 0}
 table{width:100%;border-collapse:collapse;font-size:14px}
 td{border-top:1px solid var(--rule);padding:8px;vertical-align:top}
@@ -98,12 +99,27 @@ CATALOG = ROOT / "00-hq" / "site" / "netlify" / "functions" / "_kits" / "catalog
 def catalog(ds, base):
     """What the checkout functions may sell, at which price (paise). The order function reads only this, never the browser."""
     pre, p = _pre(base), CFG["prices"]
-    items = {d["id"]: {"name": f"{d['short']} exam kit", "paise": p["kit"] * 100, "page": f"{pre}/{d['id']}/"} for d in ds}
+    notes = _notes_ids()
+    # te: the pay page adds Telugu lines (Telangana kits); first: the one first step on the "Payment complete" screen
+    # (audit 17 Dec 2026, Payments case 1: the free notes for that exam, or the kit's own page when it has none)
+    first = lambda d: ({"url": f"{pre}/notes/{d['id']}/", "label": f"Start today: read the free {d['short']} memory notes"} if d["id"] in notes
+                       else {"url": f"{pre}/{d['id']}/", "label": "See everything your kit covers"})
+    items = {d["id"]: {"name": f"{d['short']} exam kit", "paise": p["kit"] * 100, "page": f"{pre}/{d['id']}/",
+                       "te": "te" in d["languages"], "first": first(d)} for d in ds}
     if tax_on_sale():
-        items[TAX_ID] = {"name": "Salary Tax and SIP Planner 2026-27", "paise": p["kit"] * 100, "page": f"{pre}/{TAX_ID}/"}
+        items[TAX_ID] = {"name": "Salary Tax and SIP Planner 2026-27", "paise": p["kit"] * 100, "page": f"{pre}/{TAX_ID}/",
+                         "te": False, "first": {"url": f"{pre}/{TAX_ID}/", "label": "See everything your planner covers"}}
     n = len(items)
-    items["bundle"] = {"name": f"Kalpa exam kits bundle (all {n} kits)", "paise": p["bundle"] * 100, "page": f"{pre}/#buy"}
+    items["bundle"] = {"name": f"Kalpa exam kits bundle (all {n} kits)", "paise": p["bundle"] * 100, "page": f"{pre}/#buy",
+                       "te": False, "first": {"url": f"{pre}/notes/", "label": "Start today: read the free memory notes"}}
     return {"_note": "Written by 03-kits/shop/build_shop.py from shop.json prices (approved 11 Nov 2026). Do not edit by hand.", "items": items}
+
+
+def _notes_ids():
+    """Kits that have a free notes page (build_notes.py; loaded here, not at the top, because it imports this file)."""
+    spec = importlib.util.spec_from_file_location("build_notes", HERE / "build_notes.py")
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    return set(m.EXAMS)
 
 
 def pay(kind, label, kit=None, base=None):
@@ -117,7 +133,10 @@ def pay(kind, label, kit=None, base=None):
         return (f'<div class="buy"><input type="checkbox" class="agechk" id="age-{kind}" name="age_consent" value="yes">'
                 f'<label class="age" for="age-{kind}">{AGE_LINE}</label>'
                 f'<a class="btn pay" href="{_h(url)}" rel="noopener">{_h(label)}</a></div>')
-    return '<span class="soon">Payment page opens soon. Join the Telegram channel below to hear first.</span>'
+    # Audit 17 Dec 2026 (UX 5): this used to send buyers to a Telegram channel that also said "opens soon" (a dead end).
+    hear = ("Join the Telegram channel below to hear first." if CFG["telegram_url"] else
+            f'Write to <a href="mailto:{SUPPORT}?subject=Tell%20me%20when%20kits%20open">{SUPPORT}</a> and we tell you the day it opens.')
+    return f'<span class="soon">Payment page opens soon. {hear}</span>'
 
 
 def mini(te):
@@ -147,9 +166,15 @@ TE_FONTS = {400: "noto-sans-telugu-telugu-400-normal.woff2", 600: "noto-sans-tel
 # Design polish tip 10 (17 Dec 2026, "use my design system"): the kit pages named the Kalpa fonts in tokens.css but never
 # loaded them, so phones showed their own system font. The shop now ships the same OFL files the HQ site uses.
 KALPA_FONTS = HERE.parents[1] / "00-hq" / "site" / "fonts"
+# Audit 17 Dec 2026 (fonts 4/5): body text showed the fallback font (Anek was font-display:optional, and 400 was mapped to the
+# 600 file), and JetBrains Mono for prices was never shipped. Now Anek 400 and JetBrains Mono 600 (OFL, same Fontsource files
+# BotBhai ships) live in 03-kits/shop/fonts/, and every face swaps in when it arrives.
+SHOP_FONTS = HERE / "fonts"
 LATIN_FONTS = [("Rozha One", "400", "rozha-one-latin-400-normal.woff", "swap"),
-               ("Anek Latin", "400 600", "anek-latin-latin-600-normal.woff", "optional"),
-               ("Anek Latin", "700", "anek-latin-latin-700-normal.woff", "optional")]
+               ("Anek Latin", "400", "anek-latin-latin-400-normal.woff2", "swap"),
+               ("Anek Latin", "500 600", "anek-latin-latin-600-normal.woff", "swap"),
+               ("Anek Latin", "700", "anek-latin-latin-700-normal.woff", "swap"),
+               ("JetBrains Mono", "600", "jetbrains-mono-latin-600-normal.woff2", "swap")]
 
 
 def font_css(base):
@@ -157,7 +182,7 @@ def font_css(base):
     return "".join(f'@font-face{{font-family:"Noto Sans Telugu";src:url({_pre(base)}/fonts/{f}) format("woff2");'
                    f'font-weight:{"400" if w == 400 else "500 700"};font-display:swap;unicode-range:U+0C00-0C7F,U+200C-200D,U+25CC}}'
                    for w, f in TE_FONTS.items()) + "".join(
-        f'@font-face{{font-family:"{fam}";src:url({_pre(base)}/fonts/{f}) format("woff");font-weight:{w};font-display:{d}}}'
+        f'@font-face{{font-family:"{fam}";src:url({_pre(base)}/fonts/{f}) format("{f.rsplit(".", 1)[1]}");font-weight:{w};font-display:{d}}}'
         for fam, w, f, d in LATIN_FONTS)
 
 
@@ -166,8 +191,8 @@ def copy_fonts(out):
     (out / "fonts").mkdir(parents=True, exist_ok=True)
     for f in [*TE_FONTS.values(), "OFL-noto.txt"]:
         shutil.copy(FONTS / f, out / "fonts" / f)
-    for f in [*(x[2] for x in LATIN_FONTS), "OFL-anek.txt", "OFL-rozha-one.txt"]:
-        shutil.copy(KALPA_FONTS / f, out / "fonts" / f)
+    for f in [*(x[2] for x in LATIN_FONTS), "OFL-anek.txt", "OFL-rozha-one.txt", "OFL-jetbrains-mono.txt"]:
+        shutil.copy((SHOP_FONTS if (SHOP_FONTS / f).exists() else KALPA_FONTS) / f, out / "fonts" / f)
 
 
 def page(path, title, desc, body, ld, base):
@@ -191,7 +216,7 @@ def page(path, title, desc, body, ld, base):
 <footer class="wrap"><p class="note">Kalpa Labs, Hyderabad · Udyam {UDYAM}. Not an official product of any exam body; dates come only from official sites.
 No pass or rank promises. Works-or-refund within 7 days: if the copy fails or a formula is wrong, we fix it within 48 h or refund in full.
 Under 18? A parent or guardian buys for you. We keep only the buyer's email and payment ID, use no trackers, and send no marketing to students under 18:
-<a href="{_h(_origin(base))}/privacy.html#kits">privacy notice</a>.
+<a href="{_h(_origin(base))}/privacy#kits">privacy notice</a>.
 Questions, or a problem with your kit or payment? Write to <a href="mailto:{SUPPORT}">{SUPPORT}</a>.</p></footer>
 </body></html>
 """
@@ -208,6 +233,11 @@ def kit_page(d, base):
     p = CFG["prices"]
     conf = sum(k["status"] == "CONFIRMED" for k in d["key_dates"])
     mock = CFG["mocks"].get(d["id"])
+    # C10 (audit 17 Dec 2026): the Telegram reminders need the channel; until shop.json has it, the page promises only what
+    # the tracker already does (a calendar reminder file made on the phone, and new official dates when it is opened online)
+    alerts = ("a Telegram reminder 7, 3 and 1 days before each official date" if CFG["telegram_url"] else
+              "the phone tracker puts a daily study reminder and the exam day, with a reminder the day before, in your phone "
+              "calendar, and shows a new official date the next time you open it online")
     t = lambda k: f'<span class="te" lang="te">{TE[k]}</span>' if te else ""
     rows = "".join(
         f'<tr><td>{_h(k["event"])}{(f"<span class=te lang=te>{_h(k["event_te"])}</span>") if te and k.get("event_te") else ""}</td>'
@@ -224,7 +254,7 @@ def kit_page(d, base):
 <h2>What you get</h2><ul class="ticks">
 <li><b>Study planner:</b> a daily plan of {d['plan']['topics_per_day']} topics, with revisions on days {', '.join(map(str, d['plan']['revision_days']))}, in your phone calendar.{t('plan')}</li>
 <li><b>Tracker:</b> a Google Sheet copy plus a phone page; tick topics and see % done per subject.{t('track')}</li>
-<li><b>Exam-date alerts:</b> a Telegram reminder 7, 3 and 1 days before each official date ({f'{conf} confirmed today' if conf else 'no official date is out yet'}). We add a date after {_h(d['body'])} publishes it.{t('alert')}</li>
+<li><b>Exam-date alerts:</b> {alerts} ({f'{conf} confirmed today' if conf else 'no official date is out yet'}). We add a date after {_h(d['body'])} publishes it.{t('alert')}</li>
 </ul>
 <h2 id="buy">Price</h2><div class="grid">
 <div class="card"><h3>This kit</h3><p class="price">{rupees(p['kit'])}</p><p class="note">One payment, no expiry. No subscription. {BY_MAIL}</p>{pay('kit', f"Buy the {d['short']} kit", d['id'], base)}</div>
@@ -277,8 +307,9 @@ def home_page(ds, base):
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "name": "Kalpa Labs", "url": base + "/", "logo": f"{base}/og.png"},
         {"@type": "WebSite", "name": "Kalpa exam kits", "url": base + "/"},
-        {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{base}/{d['id']}/", "name": d["short"]}
-                                                  for i, d in enumerate(ds)]}]}
+        {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": u, "name": n} for i, (u, n) in enumerate(
+            [(f"{base}/{d['id']}/", d["short"]) for d in ds]
+            + ([(f"{base}/{TAX_ID}/", "Salary Tax and SIP Planner 2026-27")] if tax_on_sale() else []))]}]}
     return title, desc, body, ld
 
 

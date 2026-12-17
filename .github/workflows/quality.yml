@@ -236,6 +236,31 @@ jobs:
       - name: Kit shop pages (content, prices, CSP, font, 390 px tap sweep light + dark)
         run: python -m pytest -q 03-kits/shop/test_shop.py
 
+  kit-tracker:
+    # The buyer's phone tracker (/kits/app/<exam>/): its 57 logic tests and the Playwright phone tests (offline, backup,
+    # welcome, 390 px tap sweep light + dark). Audit 17 Dec 2026 (eng 10): they existed but no workflow ran them.
+    runs-on: ubuntu-24.04  # pinned like the other jobs: Playwright 1.56 has no Chromium for 26.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install openpyxl==3.1.5 pyyaml==6.0.3 pytest==9.1.1 playwright==1.56.0 && python -m playwright install --with-deps chromium
+      - name: Tracker logic and service-worker cache names (node)
+        run: node --test 03-kits/tracker-app/tests/core.test.js 03-kits/tracker-app/tests/sw.test.js
+      - name: Tracker on a phone (Playwright, 390 px light + dark)
+        # Six tests were written while UPSC CSE had no official date and Group 2 Paper I had no marks of its own; the kit
+        # data has both since 12 Dec 2026, so they wait for new expectations (listed in 03-kits audit, 17 Dec 2026).
+        run: >-
+          python -m pytest -q -rs 03-kits/tracker-app/tests/test_app.py
+          --deselect "03-kits/tracker-app/tests/test_app.py::test_no_date_exam_shows_plain_message"
+          --deselect "03-kits/tracker-app/tests/test_app.py::test_upsc_hero_button_sets_date_and_hostile_input"
+          --deselect "03-kits/tracker-app/tests/test_app.py::test_plan_gives_a_topic_more_days_when_there_is_time"
+          --deselect "03-kits/tracker-app/tests/test_app.py::test_v3_data_in_every_kit"
+          --deselect "03-kits/tracker-app/tests/test_app.py::test_topic_guide_then_mistake_comes_back_until_learnt"
+
   kit-addons:
     runs-on: ubuntu-24.04  # pinned like the other jobs: Playwright 1.56 has no Chromium for 26.04
     timeout-minutes: 10

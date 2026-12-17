@@ -16,7 +16,9 @@ VERDICT = {"review": "PASS: saved for review", "done": "PASS: done and accepted"
 
 
 def js(v):
-    return json.dumps(v, ensure_ascii=False)
+    """JSON for inside <script>: agent titles and Vigil notes are free-model text, so "</script>" or "<!--" in them must
+    not end the script block (dashboards audit 17 Dec 2026). "<\\/" and "\\u003c!--" read back as the same string."""
+    return json.dumps(v, ensure_ascii=False).replace("</", "<\\/").replace("<!--", "\\u003c!--")
 
 
 def short(t, n):

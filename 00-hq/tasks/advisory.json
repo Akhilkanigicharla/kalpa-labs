@@ -105,20 +105,20 @@
    "02-jobcard/research/b2-b8-rank-2026-12-11.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-17T00:00:00Z",
   "source_task": "C126",
-  "updated": "2026-12-17T14:47:21Z",
+  "updated": "2026-12-17T14:56:05Z",
   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "vmodel": "openai/gpt-oss-120b",
   "tries": 2,
-  "vigil_notes": "FIX:\n- Mark the rupee conversion “≈ ₹7 per SMS” and the “~35× cheaper” claim as UNVERIFIED (they are derived, not in repo).\n- Add UNVERIFIED label to the “WhatsApp ~30–40× cheaper” statement (cost multiplier not directly verified).\n- Change the “Cheapest test … under 1 hour, free” line to either remove it or label it UNVERIFIED, as the time and cost are not sourced.\n- Ensure any other derived numbers (e.g., ₹0.15 midpoint, ₹6.91 per SMS) are marked UNVERIFIED.\n- Review the brief to keep only facts directly from the repo or clearly marked UNVERIFIED.",
   "scores": {
-   "accuracy": 2,
+   "accuracy": 5,
    "usefulness": 4,
-   "complete": 4,
+   "complete": 5,
    "rules": 5
-  }
+  },
+  "output": "00-hq/knowledge/D-C126.md"
  },
  {
   "id": "D-C125",
@@ -137,6 +137,17 @@
   "context_chars": 16000,
   "status": "todo",
   "created": "2026-12-17T00:00:00Z",
-  "source_task": "C125"
+  "source_task": "C125",
+  "updated": "2026-12-17T14:58:48Z",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 3,
+   "complete": 4,
+   "rules": 4
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Mark speculative pre‑mortem points (e.g., “print costs exceed ₹100/unit”, “dynamic‑first stalls 3 months”, “GPay/PhonePe scan fails”) as UNVERIFIED or remove them.\n- Add UNVERIFIED tags to margin calculations and break‑even statements derived from unverified print costs.\n- Ensure any invented numbers (e.g., cost ₹14‑₹50, print/lamination ₹50‑₹100) are labeled UNVERIFIED.\n- Review the “Maths” section to flag all derived figures as UNVERIFIED.\n- Verify no “on sale” language is used; replace any such phrasing with “opens soon” if needed."
  }
 ]

@@ -29,6 +29,19 @@ is shown to Akhil first: he asked before seeing A494's numbers, a live demo is r
 last inputs added without a pass (news tone, A471) cut the gate's profit by 60%. It is ported only if he says so
 again after seeing this. Trial count 633 -> 634.
 
-## 2. Results
+## 2. Results (18 Dec 2026)
 
-(filled after the run)
+7,928 lower-timeframe trades scored out of sample, 2009-2026; 48% had at least one pattern in the 6 hours before entry.
+
+| | 23 inputs (v1.2) | 27 inputs (with patterns) |
+|---|---|---|
+| M1 skill (AUC) | 0.5762 | 0.5780 (+0.002; needed +0.020; shuffled controls 0.5752 to 0.5778) |
+| M2 trades kept by the gate | 3,532 | 3,509 |
+| M2 total R of kept trades | +838.7 | +832.6 |
+| M2 average R of kept trades | +0.2374 | +0.2373 |
+
+**M1 fail, M2 fail. Verdict: no proven gain; not ported until Akhil decides.** The patterns change almost nothing:
+the gain is the size of the shuffled controls (one control scored 0.5778 with the inputs on the wrong trades), and
+the gate keeps nearly the same trades for 6 R less. Unlike the news tone (A471) they do no real harm either.
+The ML already sees what the patterns describe: its price inputs (trend, range, where the bar closed) carry the
+same information. Trial count 634. The EA and the demo are unchanged.

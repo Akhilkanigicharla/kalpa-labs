@@ -234,6 +234,23 @@ jobs:
       - name: Kit shop pages (content, prices, CSP, font, 390 px tap sweep light + dark)
         run: python -m pytest -q 03-kits/shop/test_shop.py
 
+  kit-tracker:
+    # The buyer's phone tracker (/kits/app/<exam>/): its 57 logic tests and the Playwright phone tests (offline, backup,
+    # welcome, 390 px tap sweep light + dark). Audit 17 Dec 2026 (eng 10): they existed but no workflow ran them.
+    runs-on: ubuntu-24.04  # pinned like the other jobs: Playwright 1.56 has no Chromium for 26.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install openpyxl==3.1.5 pyyaml==6.0.3 pytest==9.1.1 playwright==1.56.0 && python -m playwright install --with-deps chromium
+      - name: Tracker logic and service-worker cache names (node)
+        run: node --test 03-kits/tracker-app/tests/core.test.js 03-kits/tracker-app/tests/sw.test.js
+      - name: Tracker on a phone (Playwright, 390 px light + dark)
+        run: python -m pytest -q -rs 03-kits/tracker-app/tests/test_app.py
+
   kit-addons:
     runs-on: ubuntu-24.04  # pinned like the other jobs: Playwright 1.56 has no Chromium for 26.04
     timeout-minutes: 10

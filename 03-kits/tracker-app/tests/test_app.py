@@ -466,7 +466,8 @@ def test_telugu_first_for_ts_kits(site, browser):
     _, url = site
     ctx, pg = phone(browser)
     pg.goto(url + "tgpsc-group-2/")
-    expect(pg.locator(".welcome h1")).to_have_text(re.compile("[ఀ-౿]"))      # first screen already in Telugu
+    expect(pg.locator(".welcome .w-t")).to_have_text(re.compile("[ఀ-౿]"))      # first screen already in Telugu
+    expect(pg.locator("h1")).to_have_count(1)                                   # one page heading during the welcome too (audit 17 Dec 2026)
     expect(pg.get_by_role("button", name="తెలుగు")).to_have_attribute("aria-pressed", "true")
     pg.get_by_role("button", name="English").click()                         # still changeable
     expect(pg.get_by_role("button", name="Next")).to_be_visible()

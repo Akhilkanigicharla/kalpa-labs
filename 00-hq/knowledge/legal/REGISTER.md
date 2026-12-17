@@ -2,6 +2,12 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-R-b5-seo-20261218 · Legal check of R-b5-seo-20261218 (b5): SEO page draft for Telugu Deals: next 'todo' row in
+_2026-12-17T22:53:46Z · `00-hq/knowledge/L-R-b5-seo-20261218.md`_
+- 1. P0 · L7 · "Opens soon" · Rule: "Limited/ends/opens soon" is true and dated · Fix: "Opens soon (Target: Q1 2027)"
+- 2. P0 · L26 · MISSING: Privacy notice containing data, purpose, retention, and delete route. · Rule: Privacy notice required for data collection · Fix: Add a privacy note detailing data collection, purpose, retention period, and a deletion contact route.
+- 3. P0 · L29 · MISSING: Explicit "STOP" command instructions for messaging. · Rule: Opt-in and STOP mechanism required for messaging · Fix: Add "Reply STOP to any message to unsubscribe instantly."
+
 ### L-R-b6-insight-20261218 · Legal check of R-b6-insight-20261218 (b6): AI FinOps + guardrails: one LinkedIn-style insi
 _2026-12-17T22:41:46Z · `00-hq/knowledge/L-R-b6-insight-20261218.md`_
 - 1. P0 · L1 · MISSING: legal name, address, email, and phone in the footer. · Rule: Identity: Legal name, address, email, phone in footer · Fix: Add a footer line with Kalpa Labs contact details.

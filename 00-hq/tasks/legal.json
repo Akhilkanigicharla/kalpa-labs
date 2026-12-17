@@ -364,20 +364,26 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-18T00:00:00Z",
   "source_task": "R-b1-post-20261217",
-  "updated": "2026-12-17T22:49:38Z",
+  "updated": "2026-12-17T22:52:27Z",
   "model": "gemini-3.5-flash-lite",
-  "vmodel": "openai/gpt-oss-120b",
+  "vmodel": "facts_check",
   "scores": {
    "accuracy": 2,
    "usefulness": 2,
    "complete": 1,
    "rules": 5
   },
-  "tries": 2,
-  "vigil_notes": "FIX:\n- Correct Finding 1 to cite the appropriate checklist item (L8/L9 for WhatsApp API claim) or remove it if not covered by L1‑L30.\n- Align Finding 3 with a relevant privacy‑related phrase from the draft (e.g., mention “reminders” or “bookings” if they involve data) or drop the finding if no privacy statement is present.\n- Add missing high‑priority checks (L1 Identity footer, L2 Grievance contact, L3 Total price disclosure, L4 Refund conditions, L6 Pre‑ticked consent) or note them as “no issue found”.\n- Remove the “Lawyer read: NEEDS LAWYER” tag unless the draft actually involves contracts, tax, disputes or real‑person data; otherwise replace with “No legal advice provided”.\n- Ensure each finding quotes the exact wording from the source file and references the correct checklist ID."
+  "tries": 3,
+  "vigil_notes": "FIX:\n- line 10: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>\n- line 11: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>\n- line 12: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>\n- add the line 'Not legal advice: checked against Kalpa checks L1-L30 only.'",
+  "lint_last": [
+   "line 10: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>",
+   "line 11: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>",
+   "line 12: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>",
+   "add the line 'Not legal advice: checked against Kalpa checks L1-L30 only.'"
+  ]
  },
  {
   "id": "L-R-b6-insight-20261218",
@@ -421,20 +427,20 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-18T00:00:00Z",
   "source_task": "R-b5-seo-20261218",
-  "updated": "2026-12-17T22:50:57Z",
+  "updated": "2026-12-17T22:53:46Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "qwen/qwen3.8-27b",
   "scores": {
-   "accuracy": 4,
+   "accuracy": 5,
    "usefulness": 4,
-   "complete": 3,
+   "complete": 4,
    "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n*   **L7 (P0):** \"Opens soon\" is used without a date. Checklist L7 requires \"Limited/ends/opens soon\" to be true and **dated**. Fix: Add a specific target date or remove the phrase.\n*   **L26 (P0):** MISSING: Privacy policy link or data retention/deletion details. The draft mentions \"No spam\" and \"Consent\" but lacks the required privacy notice (data, purpose, retention, delete route).\n*   **L29 (P0):** MISSING: Explicit \"STOP\" command instructions for the early list. Checklist L29 requires \"STOP honoured\" for messaging.\n*   **Completeness:** The task asks for the \"next 'todo' row in the content plan.\" The draft notes this is UNVERIFIED but does not provide a specific row format or content that Akhil can directly paste into the plan, reducing immediate usefulness."
+  "output": "00-hq/knowledge/L-R-b5-seo-20261218.md"
  },
  {
   "id": "R-legal-claims-lifeboat-20261218",

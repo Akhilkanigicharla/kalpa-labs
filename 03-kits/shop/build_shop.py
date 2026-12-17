@@ -56,6 +56,7 @@ h3{font-size:17px;margin:0 0 4px}
 .buy .pay{grid-column:1/-1}
 .agechk:not(:checked)~.pay{opacity:.5;pointer-events:none}
 .soon{display:block;margin-top:10px;padding:10px;border:1px dashed var(--rule);border-radius:var(--r-s);font-size:14px;color:var(--muted)}
+.soon a{display:inline-flex;align-items:center;min-height:44px}
 ul.ticks{padding-left:20px}ul.ticks li{margin:8px 0}
 table{width:100%;border-collapse:collapse;font-size:14px}
 td{border-top:1px solid var(--rule);padding:8px;vertical-align:top}

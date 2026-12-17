@@ -124,4 +124,7 @@ export const PT: Listed = {
   546: "Importe do OneTab, Session Buddy, Toby, Arc, de um arquivo de favoritos ou de uma lista de links. Nada se perde se a importação falhar.", 547: "Importar abas", 548: "Guarde uma cópia fora do navegador.",
   549: "Baixe um arquivo de backup de vez em quando ou faça backup no seu próprio Google Drive com o Pro.", 550: "14 dias de Pro, grátis", 551: "Todos os recursos ficam abertos por 14 dias: backup no Google Drive, sincronização entre seus computadores, até 12 espaços, arquivamento automático e todo o histórico de registros. Sem cartão. Depois disso, salvar e restaurar continuam grátis para sempre.",
   552: "Privado por design: suas abas nunca saem deste computador, a menos que você ligue o backup no Google Drive, e aí vão só para o seu próprio Drive.",
+  553: "Arquivo de favoritos",
+  554: "Arquivo de favoritos: Chrome, Edge, Brave, Firefox e Safari conseguem importá-lo.",
+  555: "Todos os recursos ficam abertos por 14 dias: até 12 espaços, arquivamento automático e todo o histórico de instantâneos. Sem cartão. Depois disso, salvar e restaurar continuam grátis para sempre.",
 };

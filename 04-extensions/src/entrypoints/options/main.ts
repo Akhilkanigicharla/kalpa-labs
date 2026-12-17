@@ -178,7 +178,7 @@ async function refresh() {
 
 $("q").addEventListener("input", draw);
 // v0.3: exports are built by the background and downloaded here as a Blob (never a data: URL)
-for (const [id, kind] of [["exp-md", "md"], ["exp-txt", "txt"], ["exp-csv", "csv"]] as const) $(id).addEventListener("click", async () => {
+for (const [id, kind] of [["exp-md", "md"], ["exp-txt", "txt"], ["exp-csv", "csv"], ["exp-html", "html"]] as const) $(id).addEventListener("click", async () => {
   const b = $<HTMLButtonElement>(id); b.disabled = true;
   const r = await send<{ text: string; mime: string; fileName: string }>({ type: "export-text", name: kind, id: $<HTMLSelectElement>("exp-which").value || undefined });
   b.disabled = false;

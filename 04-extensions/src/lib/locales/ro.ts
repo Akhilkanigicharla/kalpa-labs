@@ -389,4 +389,7 @@ export const RO: Dict = {
   "14 days of Pro, free": "14 zile de Pro, gratuit",
   "Every feature is open for 14 days: Google Drive backup, sync between your computers, up to 12 spaces, auto-archive and the full snapshot history. No card needed. After that, saving and restoring stay free forever.": "Toate funcțiile sunt deschise 14 zile: copii în Google Drive, sincronizare între calculatoare, până la 12 spații, arhivare automată și tot istoricul copiilor. Fără card. După aceea, salvarea și restaurarea rămân gratuite pentru totdeauna.",
   "Private by design: your tabs never leave this computer unless you turn on Google Drive backup, and then they go only to your own Drive.": "Privat din construcție: filele tale nu pleacă niciodată de pe acest calculator decât dacă pornești copiile în Google Drive, și atunci merg doar în propriul tău Drive.",
+  "Bookmarks file": "Fișier de marcaje",
+  "Bookmarks file: Chrome, Edge, Brave, Firefox and Safari can all import it.": "Fișier de marcaje: Chrome, Edge, Brave, Firefox și Safari îl pot importa.",
+  "Every feature is open for 14 days: up to 12 spaces, auto-archive and the full snapshot history. No card needed. After that, saving and restoring stay free forever.": "Toate funcțiile sunt deschise 14 zile: până la 12 spații, arhivare automată și tot istoricul copiilor. Fără card. După aceea, salvarea și restaurarea rămân gratuite pentru totdeauna.",
 };

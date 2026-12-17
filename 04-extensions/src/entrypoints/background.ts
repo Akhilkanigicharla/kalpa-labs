@@ -14,7 +14,7 @@ import { answerRating, daysLeft, RATE_DEFAULT, type RateState, STORE_REVIEW_URL,
 import { supported, translate } from "../lib/i18n";
 import { detectAndParse, newImports, sessionsOf } from "../lib/importers";
 import { changedSince, isEmpty, mergeSessions, moveTab, removeTab, tabAt, version } from "../lib/edit";
-import { exportName, toCsv, toMarkdown, toUrlList } from "../lib/export";
+import { toBookmarksHtml, exportName, toCsv, toMarkdown, toUrlList } from "../lib/export";
 import { checkMsg, errorText, fromUs, type Msg } from "../lib/messages";
 import { LICENCE_TEXT, publicJwk, verifyLicence } from "../lib/licence";
 import { backoffMs, batchBody, bucket, clean, cleanFeedback, enqueue, FLUSH_AT, POSTHOG, post, type Queued } from "../lib/telemetry";
@@ -181,10 +181,12 @@ async function closeSaved(stored: Stored[], focusWin?: number): Promise<number> 
 }
 let lastQuickSave = 0;
 /** Menu and shortcut saves: ignored if repeated within 2 s; result shown on the icon (text, not colour alone). */
-async function quickSave(scope: Scope, windowId?: number, where: "menu" | "shortcut" = "menu") {
+async function quickSave(scope: Scope, windowId?: number, where: "menu" | "shortcut" = "menu", close = false) {
   const now = Date.now(); if (now - lastQuickSave < 2000) return; lastQuickSave = now;
   try {
-    const { counts } = await saveScoped(scope, undefined, windowId);
+    const { counts, stored, only } = await saveScoped(scope, undefined, windowId);
+    // v2.4 shortcut "Save and close this window": saved first (above), so the list's Reopen brings every tab back
+    if (close) await closeSaved(stored, only?.windowId);
     void track("saved", { scope, where, ...counts });
     await browser.action.setBadgeText({ text: "✓" }); await browser.action.setBadgeBackgroundColor({ color: "#1D3A25" });
     await browser.action.setTitle({ title: `Saved ${counts.tabs} tab${counts.tabs === 1 ? "" : "s"}` });
@@ -530,7 +532,7 @@ function usageOf(msg: Msg, r: Record<string, unknown>): [string, Record<string, 
     case "import": { const f = String(r.format ?? "").toLowerCase().replace(/[^a-z]/g, "");
       return ["imported", { format: ["onetab", "sessionbuddy", "toby", "pocket", "edge", "bookmarks", "tablifeboat", "csv", "markdown", "url"].find((k) => f.includes(k))?.replace(/^url$/, "urls") ?? "unknown", tabs: r.tabs, sessions: r.sessions }]; }
     case "export": return ["exported", { kind: "json" }];
-    case "export-text": return ["exported", { kind: msg.name === "csv" ? "csv" : msg.name === "md" ? "md" : "txt" }];
+    case "export-text": return ["exported", { kind: msg.name === "csv" ? "csv" : msg.name === "md" ? "md" : msg.name === "html" ? "html" : "txt" }];
     case "restore-backup": return ["backup_restored", { sessions: r.sessions }];
     case "edit-remove-tab": case "edit-move-tab": case "edit-merge": return ["edited", {}];
     case "cleanup": return ["pro_feature", { feature: "cleanup" }];
@@ -577,7 +579,7 @@ export default defineBackground(() => {
     const c = SNOOZE_CHOICES.find((x) => info.menuItemId === `snooze-${x.id}`);
     if (c && tab?.id !== undefined) void snoozeTab(tab.id, c.id).catch(() => { /* private tab or 500 already snoozed: nothing closes */ });
   });
-  browser.commands.onCommand.addListener((cmd, tab) => { if (cmd === "save-all" || cmd === "save-window") void quickSave(cmd === "save-all" ? "all" : "window", tab?.windowId, "shortcut"); });   // checks at most once a minute while the browser is in use
+  browser.commands.onCommand.addListener((cmd, tab) => { if (cmd === "save-all" || cmd === "save-window" || cmd === "save-close-window") void quickSave(cmd === "save-all" ? "all" : "window", tab?.windowId, "shortcut", cmd === "save-close-window"); });   // checks at most once a minute while the browser is in use
   void ensureAlarms().catch(() => {}); healthSoon();
   // Feedback (27 Nov 2026): the uninstall form opens once, only when the user removes Tab Lifeboat; off until Akhil sets the link.
   // v0.5: a short "why did you leave?" page on our site (sends only if the person presses Send there)
@@ -744,7 +746,7 @@ export default defineBackground(() => {
         case "export-text": {   // v0.3: Markdown / URL list / CSV of one session or all, built here, downloaded by the page
           const all = await listSessions(); const pick = msg.id ? all.filter((x) => x.id === msg.id) : all;
           if (!pick.length) return { ok: false, error: "Nothing saved yet to export." };
-          const f = msg.name === "md" ? { text: toMarkdown(pick), ext: "md", mime: "text/markdown" } : msg.name === "csv" ? { text: toCsv(pick), ext: "csv", mime: "text/csv" } : { text: toUrlList(pick), ext: "txt", mime: "text/plain" };
+          const f = msg.name === "html" ? { text: toBookmarksHtml(pick), ext: "html", mime: "text/html" } : msg.name === "md" ? { text: toMarkdown(pick), ext: "md", mime: "text/markdown" } : msg.name === "csv" ? { text: toCsv(pick), ext: "csv", mime: "text/csv" } : { text: toUrlList(pick), ext: "txt", mime: "text/plain" };
           return { ok: true, ...f, fileName: exportName(msg.id ? pick[0]!.name : "all-sessions", f.ext) };
         }
         case "search": return { ok: true, hits: searchTabs(await listSessions(), msg.text ?? "") };

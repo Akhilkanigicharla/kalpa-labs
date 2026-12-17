@@ -1,7 +1,7 @@
 # Chrome Web Store listing · Tab Lifeboat (E10)
 
 Images in this folder come from the real built extension (`npm run test:store` in `04-extensions/src`):
-- Screenshots 1280×800: `screenshot-1-save`, `-2-proof`, `-3-import`, `-4-private` (light and dark; upload the light set, or mix).
+- Screenshots 1280×800: `screenshot-1-save`, `-2-proof`, `-3-import`, `-4-notes`, `-5-private` (light and dark; upload the light set, or mix).
 - Small promo tile 440×280: `promo-small-440x280.png`. Marquee 1400×560: `promo-marquee-1400x560.png`.
 
 ## Name
@@ -10,11 +10,13 @@ Tab Lifeboat
 
 ## Short description
 
-Keep a copy of every tab and tab group: automatic snapshots on your computer, one-click restore, notes, tags and spaces.
+Too many tabs, or worried about a crash? Tab Lifeboat saves every tab and group every 5 minutes, on your computer. No account.
 
 ## Description
 
 A crash, an update or a cleanup can wipe a whole day of work. Tab Lifeboat keeps a copy of your tabs on your computer, all the time, so you can bring them back.
+
+No account to make, no cap on how many tabs you save, and it never takes over your new-tab page.
 
 • Automatic snapshots every 5 minutes of every window, pinned tab and tab group, including tabs you forgot to save.
 • One-click restore brings back group names, colours and collapsed state. Big sessions reopen asleep, so the browser doesn't freeze.
@@ -23,6 +25,8 @@ A crash, an update or a cleanup can wipe a whole day of work. Tab Lifeboat keeps
 • Snooze a tab until later, rest idle tabs to free memory, and group a window's tabs by site. Nothing closes without being saved.
 • "What changed?" lists the pages you closed since this morning, with one-click reopen.
 • Move in from OneTab, Session Buddy, Toby, Arc, a bookmarks file or a list of links, with a preview before anything is added.
+• Export to Markdown, CSV, a list of links, or a bookmarks file that Chrome, Edge, Brave, Firefox and Safari can import.
+• Keyboard shortcuts: save all tabs (Alt+Shift+Y), save this window, or save and close this window. Change them at chrome://extensions/shortcuts.
 • Deleted sessions wait 7 days in Recently deleted, with Undo.
 • One backup file holds every session. Restoring it twice never makes doubles. A reminder comes when your last backup file is over a week old.
 • In 7 languages: English, Română, Español, Deutsch, Français, Português and हिन्दी.
@@ -48,10 +52,11 @@ Moving from another tab saver? Step-by-step guides: https://akhilkanigicharla.gi
 
 ## Screenshot captions
 
-1. Save every tab and group in one click.
-2. Automatic snapshots: proof your tabs are kept.
-3. Move in from OneTab or Session Buddy with a preview.
-4. Your tabs stay on your computer. No account, no tracking.
+1. Every tab, saved in one click.
+2. Saved every 5 minutes, by itself.
+3. Move in from any tab saver.
+4. Find any session by note or #tag.
+5. Your tabs stay on your computer.
 
 ## Category · language
 

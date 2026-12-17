@@ -61,3 +61,7 @@ New: price cards, locked + checked Drive backups, tidy tools (snooze, group by s
 | 19 | Destructive protection | ✅ Saving empty fields removes the note and tags, and says so; nothing else changes. |
 | 20 | Error recovery | ✅ If saving fails, the form stays open with the text ("Your text is still here."). |
 | — | Tap feedback | ✅ Kalpa tap ripple (00-hq/design/tap.js) on every button of the popup, settings, feedback and welcome pages. |
+## 2.4 (17 Dec 2026) · rival cross-check
+Rival check (research/v24-rivals-2026-12-17.md): gaps closed here are export to a browser bookmarks file, a save-and-close shortcut,
+a problem-first store listing with 5 screenshots (notes and tags added), and a no-account / no-cap / no new-tab takeover line.
+Left for later: live cross-device sync beyond Drive backup, Firefox store listing, Tabs Outliner / Tab Session Manager import (formats not verified).

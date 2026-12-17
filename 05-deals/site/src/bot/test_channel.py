@@ -6,7 +6,7 @@ import sys
 import tempfile
 import unittest
 from contextlib import redirect_stdout
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -108,9 +108,7 @@ class TestMessages(Base):
         self.assertIn("ఇయర్‌బడ్స్ మోడల్ 1", msg)
         self.assertIn("40% తగ్గింపు", msg)
         self.assertIn("₹1,299 as of 25 Oct, 8:30 am; may change", msg)
-        self.assertTrue(lines[-1].startswith("https://www.amazon.in/dp/X1?utm_source=telegram"), lines[-1])
-        self.assertIn("utm_campaign=deals-20261025", lines[-1])
-        self.assertIn("utm_content=p1", lines[-1])
+        self.assertEqual(lines[-1], "https://www.amazon.in/dp/X1?tag=kalpalabs-21")  # Amazon: our tag, no UTM
 
     def test_card_post_carries_fees_eligibility_terms_and_rbi_disclaimer(self):
         self.go([card()], f"{DAY} 09:05")
@@ -129,8 +127,8 @@ class TestMessages(Base):
 
 class TestUtm(unittest.TestCase):
     def test_keeps_existing_query_and_fragment(self):
-        u = channel.add_utm("https://www.amazon.in/dp/X?tag=kalpa-21#top", "d1", date(2026, 10, 25))
-        self.assertTrue(u.startswith("https://www.amazon.in/dp/X?tag=kalpa-21&utm_source=telegram"), u)
+        u = channel.add_utm("https://www.tatacliq.com/p-mp1?x=1#top", "d1", date(2026, 10, 25))
+        self.assertTrue(u.startswith("https://www.tatacliq.com/p-mp1?x=1&utm_source=telegram"), u)
         self.assertTrue(u.endswith("#top"))
 
     def test_does_not_override_existing_utm(self):
@@ -371,6 +369,28 @@ class TestAuditFixes(unittest.TestCase):
             raise urllib.error.HTTPError(req.full_url, 400, "Bad", {}, io.BytesIO(b'{"ok":false,"description":"chat not found"}'))
         with self.assertRaisesRegex(RuntimeError, "chat not found"):
             post.telegram_send("t", "c", "hello", opener=opener, sleep=lambda s: None)
+
+class AmazonPosts(unittest.TestCase):
+    NOW = datetime(2026, 12, 18, 9, 0, tzinfo=post.IST)
+
+    def deal(self, link):
+        return {"id": "az1", "kind": "product", "title_te": "బోట్ ఇయర్‌బడ్స్", "store": "Amazon", "link": link,
+                "price": "999", "price_as_of": "2026-12-18 08:30", "history_source": "own-log",
+                "history": [{"date": "2026-12-15", "price": 1199}, {"date": "2026-12-16", "price": 1099},
+                            {"date": "2026-12-17", "price": 1099}]}
+
+    def test_disclosure_and_untouched_link(self):
+        msg = channel.build(self.deal("https://www.amazon.in/dp/B09N3ZNHTY/?tag=kalpalabs-21"), self.NOW)
+        self.assertIn("As an Amazon Associate I earn from qualifying purchases.", msg)
+        self.assertTrue(msg.rstrip().endswith("https://www.amazon.in/dp/B09N3ZNHTY/?tag=kalpalabs-21"))
+        self.assertNotIn("utm_", msg)
+
+    def test_untagged_or_other_tag_gets_ours(self):
+        for link in ("https://www.amazon.in/dp/B09N3ZNHTY/", "https://www.amazon.in/dp/B09N3ZNHTY/?tag=someone-21&th=1"):
+            last = channel.build(self.deal(link), self.NOW).rstrip().splitlines()[-1]
+            self.assertIn("tag=kalpalabs-21", last)
+            self.assertNotIn("someone", last)
+
 
 if __name__ == "__main__":
     unittest.main()

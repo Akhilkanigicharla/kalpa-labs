@@ -138,7 +138,7 @@ def normalise(url: str) -> str:
 
 
 def add_utm(url: str, deal_id: str, day: date) -> str:
-    if _on(_host(url), SHORTLINK_HOSTS):
+    if _on(_host(url), SHORTLINK_HOSTS) or affiliate.is_amazon(url):  # Amazon: keep its own tagged format untouched
         return url
     p = urllib.parse.urlsplit(url)
     have = {k for k, _ in urllib.parse.parse_qsl(p.query, keep_blank_values=True)}
@@ -241,12 +241,18 @@ def build(d: dict, now: datetime) -> str:
                       f"బ్యాంకు నిబంధనలు / Issuer terms: {terms}", CARD_DISCLAIMER]
     if note:
         lines.append(note)
+    try:
+        link = affiliate.tag_amazon(link, os.environ)  # our Associates tracking ID on every amazon.in link
+    except affiliate.LinkError as e:
+        raise post.GateError(f"{did}: {e}") from None
     deal = post.Deal(id=did, post_at=now, text="\n".join(lines), link=add_utm(link, did, now.date()),
                      price=str(d.get("price", "")).strip() if kind == "product" else "",
                      price_as_of=post.parse_ist(d["price_as_of"]) if kind == "product" and d.get("price_as_of") else None)
     message = post.compose(deal)
     if kind == "product":
         fee_block = verdict.lines(d, now.date())
+    if affiliate.is_amazon(link):  # Amazon Associates: tagged link + the exact s.10 statement next to it
+        fee_block = [*fee_block, affiliate.AMAZON_DISCLOSURE]
     if fee_block:
         body, last = message.rsplit("\n", 1)
         message = "\n".join([body, *fee_block, last])

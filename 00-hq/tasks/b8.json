@@ -192,17 +192,17 @@
   "created": "2026-12-17T00:00:00Z",
   "recurring": "seo",
   "playbook": "marketing-growth-hacker",
-  "updated": "2026-12-17T13:08:07Z",
+  "updated": "2026-12-17T14:41:48Z",
   "kind": "indic",
   "model": "qwen/qwen3.8-27b",
   "vmodel": "openai/gpt-oss-120b",
   "scores": {
    "accuracy": 2,
-   "usefulness": 4,
-   "complete": 4,
-   "rules": 5
+   "usefulness": 2,
+   "complete": 1,
+   "rules": 4
   },
-  "tries": 1,
-  "vigil_notes": "FIX:\n- Add UNVERIFIED tags to any claim about Kalpa QR being free, static‑only, no data storage, no monthly fee, or “free today”.\n- Remove or qualify statements that assert Kalpa QR’s features (e.g., “generates static QR codes”, “no sign‑up”, “no hidden fees”) unless they are verified; otherwise mark them UNVERIFIED.\n- Ensure the source list does not imply the “Kalpa QR shop stand” fact proves the QR generator is free; clarify the distinction or remove that reference.\n- Verify that any technical description of static vs dynamic QR behavior is either sourced from repo files or marked UNVERIFIED.\n- Keep the draft free of prohibited language (“buy now”, “order now”, etc.) and maintain the required plain English style."
+  "tries": 2,
+  "vigil_notes": "FIX:\n- Mark any statement about Kalpa QR’s features (e.g., “Kalpa QR is a tool for generating QR codes”) with **UNVERIFIED** since the repo does not verify those details.\n- Complete the unfinished sections (finish the “Why Do People Think QR Codes Expire?” bullet list, add “How to Check if Your QR Code Still Works”, “FAQ”, and a brief conclusion).\n- Add a safe call‑to‑action that follows company policy, e.g., “Kalpa QR will open soon – join the early‑access list.”\n- Ensure the final word count stays within 400‑800 words.\n- Review the draft for any accidental promotional language (“buy now”, price claims) and remove it."
  }
 ]

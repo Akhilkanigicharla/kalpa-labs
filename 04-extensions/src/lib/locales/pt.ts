@@ -126,4 +126,5 @@ export const PT: Listed = {
   552: "Privado por design: suas abas nunca saem deste computador, a menos que você ligue o backup no Google Drive, e aí vão só para o seu próprio Drive.",
   553: "Arquivo de favoritos",
   554: "Arquivo de favoritos: Chrome, Edge, Brave, Firefox e Safari conseguem importá-lo.",
+  555: "Todos os recursos ficam abertos por 14 dias: até 12 espaços, arquivamento automático e todo o histórico de instantâneos. Sem cartão. Depois disso, salvar e restaurar continuam grátis para sempre.",
 };

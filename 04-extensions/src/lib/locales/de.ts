@@ -126,4 +126,5 @@ export const DE: Listed = {
   552: "Privat von Grund auf: Deine Tabs verlassen diesen Computer nie, außer du schaltest die Sicherung in Google Drive ein, und dann gehen sie nur in dein eigenes Drive.",
   553: "Lesezeichendatei",
   554: "Lesezeichendatei: Chrome, Edge, Brave, Firefox und Safari können sie importieren.",
+  555: "Alle Funktionen sind 14 Tage offen: bis zu 12 Bereiche, automatisches Archivieren und der ganze Verlauf der Schnappschüsse. Keine Karte nötig. Danach bleiben Speichern und Wiederherstellen für immer kostenlos.",
 };

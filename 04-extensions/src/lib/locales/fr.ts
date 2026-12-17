@@ -126,4 +126,5 @@ export const FR: Listed = {
   552: "Privé par conception : vos onglets ne quittent jamais cet ordinateur, sauf si vous activez la sauvegarde Google Drive, et ils vont alors uniquement dans votre propre Drive.",
   553: "Fichier de favoris",
   554: "Fichier de favoris : Chrome, Edge, Brave, Firefox et Safari peuvent l'importer.",
+  555: "Toutes les fonctions sont ouvertes pendant 14 jours : jusqu'à 12 espaces, l'archivage automatique et tout l'historique des instantanés. Sans carte. Ensuite, enregistrer et restaurer restent gratuits pour toujours.",
 };

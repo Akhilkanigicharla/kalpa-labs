@@ -126,4 +126,5 @@ export const ES: Listed = {
   552: "Privado por diseño: tus pestañas nunca salen de este ordenador salvo que actives las copias en Google Drive, y entonces van solo a tu propio Drive.",
   553: "Archivo de marcadores",
   554: "Archivo de marcadores: Chrome, Edge, Brave, Firefox y Safari pueden importarlo.",
+  555: "Todas las funciones están abiertas 14 días: hasta 12 espacios, archivado automático y todo el historial de instantáneas. Sin tarjeta. Después, guardar y restaurar siguen gratis para siempre.",
 };

@@ -80,6 +80,32 @@ A "helps" earns the A442 money test on the firm rule sets; anything else changes
 Script: `research/reel_harmonic.py` (needs `/tmp/oanda_m1.parquet`); in GitHub's cloud: workflow
 `.github/workflows/reel-harmonic-replay.yml` (read-only research, no secrets, no server, no orders).
 
-## 2. Result
+## 2. Result (run 17 Dec 2026 in GitHub's cloud, workflow run 50104231340; rules committed first in `675b363`)
 
-Not run yet.
+**Harmonic patterns do not help the gold bot. They are far too rare on H1 gold, and the few bot trades that line up with
+one do worse, not better.**
+
+OANDA gold 1-minute prices 2009-01-01 to 2026-12-11 (6,269,640 minutes, 108,881 H1 bars). B1 baseline as T0040:
+4,806 trades, +0.109R a trade, +$15,785 at $10K / 0.30%.
+
+| Set (B1 kept within the window) | Events | Kept | Win | PF | Avg R | $10K net | Before 2018 | After 2018 | Doubled spread | Beats random | Verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| **Any harmonic, 24 h (judged)** | 32 (13 buys) | 20 | 35.0% | 0.56 | -0.284 | -170 | -0.871 | +0.107 | -0.312 | 9% | not enough trades, lower R |
+| Any harmonic, 4 h (info) | 32 | 4 | 50.0% | 1.19 | +0.095 | +11 | -1.000 | +0.460 | +0.068 | 54% | not enough trades, lower R |
+| Any harmonic, 1 h (info) | 32 | 2 | 50.0% | 1.54 | +0.269 | +16 | -1.000 | +1.539 | +0.249 | 59% | not enough trades |
+| Gartley, 24 h (info) | 15 | 7 | 28.6% | 0.74 | -0.187 | -39 | -1.000 | +0.423 | -0.210 | 29% | not enough trades, lower R |
+| Bat, 24 h (info) | 7 | 6 | 33.3% | 0.37 | -0.419 | -75 | -1.000 | +0.163 | -0.454 | 17% | not enough trades, lower R |
+| Butterfly, 24 h (info) | 10 | 7 | 42.9% | 0.53 | -0.266 | -56 | -0.482 | -0.180 | -0.292 | 23% | not enough trades, lower R |
+| Crab, 24 h (info) | 0 | 0 | | | | | | | | | none found |
+
+Read:
+- With Carney's ratios and confirmed H1 pivots there were only 32 complete harmonics in 17 years of gold (about two a
+  year). A filter that keeps 20 of 4,806 bot trades cannot change the bot, whatever its score.
+- The 20 kept trades (14 Williams breakout, 5 Volume profile, 1 12h buy) average -0.28R against +0.11R for all bot
+  trades, and do worse than 91% of random picks of the same size.
+- The reel's drawing is on a 15-minute bitcoin chart and is hand-picked for an ad; one chart shows nothing about how
+  often the pattern works.
+- Nothing passed, so no money test on the firm rule sets. **Bot unchanged.** Trials T0045 run (5 configs; study count 625).
+
+Files: `reports/reel-harmonic-2026-12-17.json`, `research/reel_harmonic.py`, `tests/test_reel_harmonic.py`,
+`.github/workflows/reel-harmonic-replay.yml`.

@@ -74,6 +74,7 @@ summary{cursor:pointer;min-height:48px;display:flex;align-items:center;padding:8
 details p{margin:0;padding:0 16px 16px}
 footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:12px;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 footer a{white-space:nowrap}
+footer .note{margin:6px 0}
 """
 
 
@@ -206,9 +207,9 @@ def page(path, title, desc, h1, te, lead, body, ld):
 <main class="wrap">
 {body}
 </main>
-<footer class="wrap"><p class="note">Kalpa Labs, Hyderabad · Udyam UDYAM-TS-02-0382711. BotBhai is for salons, gyms and real estate agents.
-We use your number only to reply to your request: <a href="/privacy">privacy notice</a>.
-Questions or help: <a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a>.</p></footer>
+<footer class="wrap"><p class="note">Kalpa Labs, Hyderabad · Udyam UDYAM-TS-02-0382711. BotBhai is for salons, gyms and real estate agents.</p>
+<p class="note"><a href="/privacy">Privacy notice</a>: we use your number only to reply to your request.</p>
+<p class="note"><a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a> for questions or help.</p></footer>
 </body></html>
 """
 

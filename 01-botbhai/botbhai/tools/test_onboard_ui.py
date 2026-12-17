@@ -72,7 +72,7 @@ def main():
             assert pg.input_value("#owner_email") == "owner@example.com" and pg.input_value("#open") == "09:30"
             assert pg.input_value("#svcs .svc >> nth=0 >> [data-k=name]") == "Haircut (men)" and pg.locator("#svcs .svc").count() == 3
             assert pg.get_attribute("#days .chip >> nth=2", "aria-pressed") == "true" and not pg.is_checked("#consent")
-            assert pg.locator(".step").count() == 3 and "Step 1 of 3" in pg.inner_text(".step >> nth=0")
+            assert pg.locator(".step").count() == 3 and "Step 1 of 3" in pg.text_content(".step >> nth=0")  # shown in capitals by CSS
             taps_ok(pg)
             print(f"  ✓ [{scheme}] reload keeps the draft (consent not kept); Step 1/2/3 of 3 labels")
             assert not errs, errs

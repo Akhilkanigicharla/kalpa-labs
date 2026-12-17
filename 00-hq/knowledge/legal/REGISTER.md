@@ -2,6 +2,12 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-R-b6-insight-20261218 · Legal check of R-b6-insight-20261218 (b6): AI FinOps + guardrails: one LinkedIn-style insi
+_2026-12-17T22:41:46Z · `00-hq/knowledge/L-R-b6-insight-20261218.md`_
+- 1. P0 · L1 · MISSING: legal name, address, email, and phone in the footer. · Rule: Identity: Legal name, address, email, phone in footer · Fix: Add a footer line with Kalpa Labs contact details.
+- 2. P0 · L2 · MISSING: Grievance Officer name and contact details. · Rule: Grievance: Officer name and contact; 48 h / 1 month · Fix: Add Grievance Officer details.
+- 3. P1 · L11 · "Kalpa Labs offers a free AI bill audit for three pilot businesses looking to review spend and safety setup." · Rule: Disguised ads: Ads styled as news or reviews are labelled · Fix: Label the promotional offer clearly as an advertisement or sponsored post.
+
 ### L-R-b8-seo-20261217 · Legal check of R-b8-seo-20261217 (b8): SEO page draft for Kalpa QR: next 'todo' row in the
 _2026-12-17T22:34:28Z · `00-hq/knowledge/L-R-b8-seo-20261217.md`_
 - 1. P0 · L1 · MISSING: legal name, address, email, and phone in the footer · Rule: Display legal entity details in footer · Fix: Add footer with Kalpa Labs contact details.

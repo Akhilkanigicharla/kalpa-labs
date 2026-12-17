@@ -3,25 +3,30 @@
 import Base from "../../layouts/Base.astro";
 import { CONTACT } from "../../lib/kits";
 ---
-<Base title="Thank you | Kalpa Kits" description="Your kit is ready." lang="en" path="/kits/thanks/" noAlt noindex>
-  <h1>Thank you!</h1>
-  <div class="card" id="box" aria-live="polite" data-support={CONTACT.support}><p id="msg">Confirming your payment…</p><div id="go" hidden>
+<Base title="Thank you | Kalpa Kits" description="Your Kalpa kit after payment: its status, your Google Sheet copy link and your PDF guide." lang="en" path="/kits/thanks/" noAlt noindex>
+  <!-- 17 Dec 2026 audit: the heading follows the payment's state (no "Thank you!" before it is confirmed) -->
+  <h1 id="head" tabindex="-1">Confirming your payment</h1>
+  <div class="card" id="box" aria-live="polite" data-support={CONTACT.support}><p id="msg">Confirming your payment…</p>
+    <p id="againrow" hidden><button class="btn" id="again" type="button">Check again</button></p><div id="go" hidden>
+    <p class="done"><span aria-hidden="true">✓</span> <span id="unlocked">Your kit is unlocked: the Google Sheet to copy and your PDF guide.</span></p>
     <p id="copyrow"><a class="btn" id="copy" href="#" rel="noopener">Open your kit (Make a copy)</a></p>
     <p><a id="pdf" href="#">Download your guide (PDF)</a></p>
-    <p class="muted small">Bookmark this page: the links keep working. Your Razorpay receipt has your payment ID.</p></div></div>
+    <p class="muted small">Bookmark this page: the links keep working. Your Razorpay receipt has your payment ID. Not as described? <a href="/legal/refunds/">Full refund within 7 days</a>.</p></div></div>
   <p class="muted small">Problem? Email {CONTACT.support} with your payment ID. <a href="/legal/refunds/">Refunds</a> · <a href="/legal/delivery/">Delivery</a></p>
   <script>
     import { POLL_DELAYS_MS } from "../../lib/poll";
     const p = new URLSearchParams(location.search).get("razorpay_payment_id") || new URLSearchParams(location.search).get("p") || "";
-    const msg = document.getElementById("msg")!, go = document.getElementById("go")!;
+    const msg = document.getElementById("msg")!, go = document.getElementById("go")!, head = document.getElementById("head")!;
+    const againRow = document.getElementById("againrow")!;
+    const say = (h: string, m: string) => { head.textContent = h; msg.textContent = m; };
     const SUPPORT = document.getElementById("box")!.dataset.support || "";
     let tries = 0;
     async function check() {
-      if (!/^pay_[A-Za-z0-9]{6,40}$/.test(p)) { msg.textContent = "We couldn't find a payment ID in this link. Please use the link from your payment, or email us."; return; }
+      if (!/^pay_[A-Za-z0-9]{6,40}$/.test(p)) { say("Payment link not found", "We couldn't find a payment ID in this link. Please use the link from your payment, or email " + SUPPORT + "."); return; }
       try {
         const s = await (await fetch("/api/kit?p=" + encodeURIComponent(p), { cache: "no-store" })).json();
         if (s.state === "paid") {
-          msg.textContent = "Payment confirmed: " + s.name + ".";
+          say("Payment complete", "Payment confirmed: " + s.name + ".");
           if (s.copyUrl) {
             // Only a Google Sheets copy link may become the button's target (no open redirect / javascript: URL).
             const u = new URL(String(s.copyUrl), location.href);
@@ -30,17 +35,22 @@ import { CONTACT } from "../../lib/kits";
           } else { // no sheet link set for this kit yet: the order is in the owner's review list
             document.getElementById("copyrow")!.hidden = true;
             msg.textContent += " We'll email your sheet link.";
+            document.getElementById("unlocked")!.textContent = "Your PDF guide is ready below. We'll email your Google Sheet link within 24 hours.";
           }
           (document.getElementById("pdf") as HTMLAnchorElement).href = "/api/kit-guide?p=" + encodeURIComponent(p);
           go.hidden = false; return;
         }
-        if (s.state === "review") { msg.textContent = "We've received your payment and are checking it by hand. Email " + SUPPORT + " with your payment ID (" + p + ") and we'll reply within 2 working days."; return; }
-        if (s.state === "refunded") { msg.textContent = "This payment was refunded, so the kit link is closed. Questions? Email us with your payment ID (" + p + ")."; return; }
+        if (s.state === "review") { say("Payment received", "We've received your payment and are checking it by hand. Email " + SUPPORT + " with your payment ID (" + p + ") and we'll reply within 2 working days."); return; }
+        if (s.state === "refunded") { say("Payment refunded", "This payment was refunded, so the kit link is closed. Questions? Email " + SUPPORT + " with your payment ID (" + p + ")."); return; }
       } catch (e) { /* offline: retry */ }
       if (tries < POLL_DELAYS_MS.length) setTimeout(check, POLL_DELAYS_MS[tries++]);
-      else msg.textContent = "Razorpay hasn't confirmed your payment yet. Refresh this page in a minute, or email us with your payment ID (" + p + ").";
+      else { // signal lost or Razorpay slow (eng row 117): say so and let the buyer ask again with one tap
+        say("Still confirming your payment", "Razorpay hasn't confirmed your payment yet. Tap Check again in a minute, or email " + SUPPORT + " with your payment ID (" + p + ").");
+        againRow.hidden = false;
+      }
     }
+    document.getElementById("again")!.addEventListener("click", () => { againRow.hidden = true; tries = 0; say("Confirming your payment", "Confirming your payment…"); check(); });
     check();
   </script>
 </Base>
-<style>.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 999px; background: var(--accent); color: var(--accent-fg); text-decoration: none; font-weight: 600; } .small { font-size: 13px; }</style>
+<style>.small { font-size: 13px; } button.btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; } .done { font-weight: 600; } .done span { color: var(--accent); font-size: 20px; margin-right: 4px; }</style>

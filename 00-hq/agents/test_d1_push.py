@@ -19,6 +19,13 @@ class D1Push(unittest.TestCase):
     def test_no_secret_means_skip_not_fail(self):
         self.assertIn("skipped", d1_push.push(GOOD, env={}))
 
+    def test_missing_secrets_fail_the_run(self):
+        # 17 Dec audit: a green skip hid frozen rooms; only a real D1 success may exit 0
+        self.assertEqual(d1_push.exit_code(d1_push.push(GOOD, env={})), 1)
+        self.assertEqual(d1_push.exit_code({"ok": False, "refused": ["x"]}), 1)
+        self.assertEqual(d1_push.exit_code({"ok": False, "errors": ["boom"]}), 1)
+        self.assertEqual(d1_push.exit_code({"ok": True, "errors": []}), 0)
+
     def test_refused_file_is_never_sent(self):
         sent = []
         res = d1_push.push("DROP TABLE agents_live", env={"CLOUDFLARE_D1_TOKEN": "t", "CLOUDFLARE_ACCOUNT_ID": "a"},

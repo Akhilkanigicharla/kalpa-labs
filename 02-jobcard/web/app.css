@@ -1,16 +1,22 @@
 /* "My customers" PWA on the Kalpavruksha tokens (vendor/tokens.css, from 00-hq/design). World colour --l2.
    Mobile baseline from the mobile-native skill: no tap flash, 16px inputs, press feedback on :active, hover only with a mouse. */
 @font-face{font-family:"Rozha One";src:url(/vendor/fonts/rozha-one-latin-400-normal.woff) format("woff");font-weight:400;font-display:swap}
-@font-face{font-family:"Anek Latin";src:url(/vendor/fonts/anek-latin-latin-600-normal.woff) format("woff");font-weight:400 600;font-display:swap}
+@font-face{font-family:"Anek Latin";src:url(/vendor/fonts/anek-latin-latin-400-normal.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"Anek Latin";src:url(/vendor/fonts/anek-latin-latin-600-normal.woff) format("woff");font-weight:600;font-display:swap}
 @font-face{font-family:"Anek Latin";src:url(/vendor/fonts/anek-latin-latin-700-normal.woff) format("woff");font-weight:700;font-display:swap}
 @font-face{font-family:"Anek Telugu";src:url(/vendor/fonts/anek-telugu-telugu-400-normal.woff) format("woff");font-weight:400 600;font-display:swap}
 @font-face{font-family:"Anek Telugu";src:url(/vendor/fonts/anek-telugu-telugu-700-normal.woff) format("woff");font-weight:700;font-display:swap}
-:root{--world:var(--l2);--ease-out:cubic-bezier(.23,1,.32,1)}
+/* Hindi: the Kalpa set has Anek Devanagari in 700 only, so it is used for bold lines (headings, names, amounts) and body text
+   stays on the phone's own Devanagari font instead of turning every line bold. */
+@font-face{font-family:"Anek Devanagari";src:url(/vendor/fonts/anek-devanagari-devanagari-700-normal.woff) format("woff");font-weight:700;font-display:swap}
+:root{--world:var(--l2);--ease-out:cubic-bezier(.23,1,.32,1);
+  --shadow:0 1px 0 color-mix(in srgb,var(--fg) 6%,transparent),0 10px 24px -18px color-mix(in srgb,var(--world) 55%,transparent)} /* one hue: the world colour */
 *{box-sizing:border-box}
 html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior:none;background:var(--bg)}
 body{margin:0;min-height:100dvh;background:var(--bg);color:var(--fg);font:400 16px/1.5 var(--f-body);
   padding:0 0 calc(80px + env(safe-area-inset-bottom,0px))}
 html[lang=te] body{font-family:"Anek Telugu",var(--f-body)}
+html[lang=hi] :is(h2,.name,.num,.strong,.btn,.tag,.tabs button,strong){font-family:"Anek Latin","Anek Devanagari",var(--f-body)}
 h1,h2{font-family:var(--f-display);font-weight:400;line-height:1.15;margin:0}
 h2{font-family:inherit;font-weight:700;font-size:15px;color:var(--muted);letter-spacing:.02em;margin:16px 0 8px}
 p{margin:0}
@@ -28,6 +34,7 @@ main{max-width:600px;margin:0 auto;padding:0 16px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .name{font-weight:700;overflow-wrap:anywhere}
 .meta{font-size:13px;color:var(--muted)}
+.code,#code{font-variant-numeric:slashed-zero tabular-nums}
 .num{font-family:var(--f-body);font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
 .tag{font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--soft);color:var(--muted);white-space:nowrap}
 .tag.late{background:color-mix(in srgb,var(--madder) 14%,transparent);color:var(--madder)}
@@ -36,7 +43,7 @@ main{max-width:600px;margin:0 auto;padding:0 16px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:var(--r-m);border:0;
   font:inherit;font-weight:700;text-decoration:none;cursor:pointer;background:var(--accent);color:var(--accent-fg);
   transition:transform 120ms var(--ease-out),opacity 120ms}
-.btn.wa{background:var(--ok);color:var(--accent-fg);flex:1}
+.btn.wa{background:transparent;color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 45%,transparent);flex:1} /* one per row: outlined, so no screen has a wall of filled buttons */
 .btn.line{background:transparent;color:var(--world);border:1px solid var(--rule)}
 .btn:active{transform:scale(.97)}
 .btn[disabled]{opacity:.5}

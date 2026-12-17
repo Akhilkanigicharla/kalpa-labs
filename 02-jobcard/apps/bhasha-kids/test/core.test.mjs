@@ -268,3 +268,19 @@ test('A331: if a local probe crashed the tab last time, skip it next time', asyn
   const g = probeGuard({ localStorage: { getItem: () => { throw new Error('blocked'); }, setItem: () => { throw new Error('blocked'); } } });
   assert.equal(g.get(), false); g.set(true); // storage blocked: no throw
 });
+
+test('page UX fixes from the 17 Dec 2026 audit: in-page reset confirm, plain load error with Retry, reduced motion, one h1', () => {
+  const app = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
+  const css = readFileSync(new URL('../app.css', import.meta.url), 'utf8');
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.doesNotMatch(app, /\bconfirm\(/, 'no browser confirm()');
+  assert.match(app, /Delete all Telugu and Hindi progress on this device\?/);
+  assert.match(app, /data-act="reset-yes"/); assert.match(app, /data-act="reset-no"/);
+  assert.doesNotMatch(app, /local web server|see README/, 'no developer text for families');
+  assert.match(app, /Lessons could not load\. Check your internet and tap Retry\./); assert.match(app, /data-act="retry"/);
+  const rm = css.slice(css.indexOf('prefers-reduced-motion'));
+  for (const sel of ['.m.miss', '.btn', '.progress i']) assert.ok(rm.slice(0, 200).includes(sel), `reduced motion stops ${sel}`);
+  const done = app.slice(app.indexOf('function doneCard'));
+  assert.doesNotMatch(done.slice(0, done.indexOf('\nfunction ', 10)), /<h1>/, 'done card adds no second h1');
+  assert.match(html, /<meta name="robots" content="noindex">/);
+});

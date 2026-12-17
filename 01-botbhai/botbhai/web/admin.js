@@ -4,21 +4,24 @@
   var API = "/.netlify/functions/admin", KEY = "kalpa.billing.key"; // same admin key as billing: one sign-in for both
   var DEMO = new URLSearchParams(location.search).get("demo") === "1";
   var $ = function (id) { return document.getElementById(id); };
-  var store = { get: function () { try { return localStorage.getItem(KEY) || ""; } catch (e) { return ""; } },
-                set: function (v) { try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch (e) {} },
+  // The master admin key lives in sessionStorage: gone when the tab closes, never left on a phone (audit 17 Dec 2026, row 99).
+  // An old copy in localStorage (before that fix) is moved once and wiped.
+  try { var old = localStorage.getItem(KEY); if (old) { sessionStorage.setItem(KEY, old); localStorage.removeItem(KEY); } } catch (e) {}
+  var store = { get: function () { try { return sessionStorage.getItem(KEY) || ""; } catch (e) { return ""; } },
+                set: function (v) { try { v ? sessionStorage.setItem(KEY, v) : sessionStorage.removeItem(KEY); } catch (e) {} },
                 lang: function (v) { try { if (v) localStorage.setItem("kalpa.admin.lang", v); return localStorage.getItem("kalpa.admin.lang") || "en"; } catch (e) { return v || "en"; } } };
   var S = { key: store.get(), data: null, armed: null, busy: false, lang: store.lang() };
 
   // Words from K307 (free-model draft, checked by Claude 9 Dec 2026).
   var T = {
     en: { title: "Salons", open: "Open admin", openbtn: "Open", list: "Health", demo: "See a demo with sample salons", back: "Back to salons",
-      keyhelp: "Paste your Kalpa admin key (the BILLING_ADMIN_KEY you saved in Netlify). It stays on this phone only.",
+      keyhelp: "Paste your Kalpa admin key (the BILLING_ADMIN_KEY you saved in Netlify). It is forgotten when you close this tab.",
       ro: "Read-only. Opening this was written to the audit log.", last: "Last message", rem: "Reminders this week", err: "Errors today",
       pause: "Pause bot", resume: "Turn bot on", again: "Tap again to pause", view: "Support view", none: "No salons yet", never: "never",
       ok: "OK", errors: "Errors", quiet: "Quiet 3+ days", paused: "Paused", nomsg: "No messages yet.", lang: "తెలుగు",
       k_salons: "salons", k_err: "with errors", k_paused: "paused" },
     te: { title: "సలూన్లు", open: "అడ్మిన్ తెరవండి", openbtn: "తెరవండి", list: "ఆరోగ్యం", demo: "నమూనా సలూన్లతో డెమో చూడండి", back: "సలూన్లకు తిరిగి",
-      keyhelp: "మీ Kalpa అడ్మిన్ కీ (Netlifyలో పెట్టిన BILLING_ADMIN_KEY) ఇక్కడ పెట్టండి. ఇది ఈ ఫోన్‌లోనే ఉంటుంది.",
+      keyhelp: "మీ Kalpa అడ్మిన్ కీ (Netlifyలో పెట్టిన BILLING_ADMIN_KEY) ఇక్కడ పెట్టండి. ఈ ట్యాబ్ మూసేస్తే ఇది మరిచిపోతుంది.",
       ro: "చదవడానికి మాత్రమే. ఇది తెరిచినట్లు ఆడిట్ లాగ్‌లో రాశాం.", last: "చివరి సందేశం", rem: "ఈ వారం రిమైండర్లు", err: "ఈ రోజు తప్పులు",
       pause: "బాట్‌ను నిలిపివేయండి", resume: "బాట్ ఆన్ చేయండి", again: "బాట్ నిలిపివేయాలా? మళ్ళీ నొక్కండి", view: "సపోర్ట్ వ్యూ", none: "ఇంకా సలూన్లు లేవు", never: "ఎప్పుడూ లేదు",
       ok: "బాగుంది", errors: "తప్పులు", quiet: "3+ రోజులు నిశ్శబ్దం", paused: "ఆపేశారు", nomsg: "ఇంకా సందేశాలు లేవు.", lang: "English",

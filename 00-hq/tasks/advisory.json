@@ -183,18 +183,20 @@
    "05-deals/research/growth-and-bonus-2026-12-13.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-18T00:00:00Z",
   "source_task": "C123",
-  "updated": "2026-12-17T18:47:16Z",
+  "updated": "2026-12-17T20:42:32Z",
   "model": "openai/gpt-oss-120b",
-  "vmodel": "facts_check",
-  "lint_last": [
-   "add a line 'Verdict: RECOMMEND <option> | DON'T | INSUFFICIENT DATA - <why>'",
-   "maths: \" 0.175 × 0.03 = 6.3\" is wrong; 0.175 × 0.03 = 0.01"
-  ],
+  "vmodel": "qwen/qwen3.8-27b",
   "tries": 1,
-  "vigil_notes": "FIX:\n- add a line 'Verdict: RECOMMEND <option> | DON'T | INSUFFICIENT DATA - <why>'\n- maths: \" 0.175 × 0.03 = 6.3\" is wrong; 0.175 × 0.03 = 0.01"
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/D-C123.md"
  },
  {
   "id": "D-C122",
@@ -211,19 +213,19 @@
    "02-jobcard/research/b2-b8-rank-2026-12-11.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-18T00:00:00Z",
   "source_task": "C122",
-  "updated": "2026-12-17T18:48:43Z",
-  "model": "gemini-3.5-flash-lite",
-  "vmodel": "openai/gpt-oss-120b",
+  "updated": "2026-12-17T20:43:56Z",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "gemini-3.5-flash-lite",
   "scores": {
-   "accuracy": 3,
-   "usefulness": 4,
-   "complete": 3,
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
    "rules": 5
   },
   "tries": 2,
-  "vigil_notes": "FIX:\n- Mark the calculated prior‑year revenue (₹18.315 cr) as UNVERIFIED or remove it, since it is a derived figure not present in the repo.\n- End the brief with a clear decision line containing only the chosen number (e.g., “3”)."
+  "output": "00-hq/knowledge/D-C122.md"
  }
 ]

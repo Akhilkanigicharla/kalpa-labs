@@ -1,6 +1,6 @@
 // A17 check: 10 calculators, each complete in English and Telugu, every default computes, and kit links stay honest.
 import { describe, expect, it } from "vitest";
-import { CALCS, bySlug, defaults } from "./calcs";
+import { CALCS, CITY_OPTIONS, bySlug, defaults, readInputs, results } from "./calcs";
 import { RULES } from "./fin";
 import { CALC_KIT, KITS } from "./kits";
 
@@ -69,5 +69,42 @@ describe("the 10 calculators (PLAN.md top-10 list)", () => {
     }
     expect(CALC_KIT.gst).toBeUndefined(); expect(CALC_KIT.gratuity).toBeUndefined();
     expect(CALC_KIT.rd!.same).toBe(false); expect(CALC_KIT.ppf!.same).toBe(false);
+  });
+});
+
+describe("input checks (17 Dec 2026 audit: bad input never becomes a silent ₹0)", () => {
+  it("every number field has a min and max, and its default sits inside them", () => {
+    for (const c of CALCS) for (const f of c.fields) if (!f.kind || f.kind === "number") {
+      expect([c.slug, f.id, typeof f.min, typeof f.max]).toEqual([c.slug, f.id, "number", "number"]);
+      expect(Number(f.value)).toBeGreaterThanOrEqual(f.min!); expect(Number(f.value)).toBeLessThanOrEqual(f.max!);
+    }
+  });
+  it("defaults give no hints", () => {
+    for (const c of CALCS) expect(readInputs(c, defaults(c)).hints).toEqual([]);
+  });
+  it("empty, letters, negative and too-big values are clamped with a hint in both languages", () => {
+    const c = bySlug("emi");
+    const r = readInputs(c, { p: "", rate: "-3", years: "500" });
+    expect(r.values).toEqual({ p: 0, rate: 0, years: 40 });
+    expect(r.hints.map((h) => h.id)).toEqual(["p", "rate", "years"]);
+    for (const h of r.hints) { expect(h.en).toMatch(/\d/); expect(h.te).toMatch(TE); }
+    expect(readInputs(c, { p: "abc", rate: "8.5", years: "20" }).hints[0].en).toContain("Enter a number");
+    expect(readInputs(c, { p: "5,00,000", rate: "8.5", years: "20" }).values.p).toBe(500000);
+  });
+  it("an empty optional field is quiet, and PPF below 15 years says so", () => {
+    expect(readInputs(bySlug("gratuity"), { ...defaults(bySlug("gratuity")), total: "" }).hints).toEqual([]);
+    const p = readInputs(bySlug("ppf"), { yearly: "200000", years: "10" });
+    expect(p.values).toEqual({ yearly: 150000, years: 15 });
+    expect(p.hints.map((h) => h.id)).toEqual(["yearly", "years"]);
+  });
+  it("no calculator prints a negative rupee figure or NaN, even for hostile input", () => {
+    for (const c of CALCS) for (const bad of ["", "-1", "0", "1e400", "abc", "999999999999999"]) {
+      const raw = Object.fromEntries(c.fields.map((f) => [f.id, f.kind ? "<script>" : bad]));
+      for (const row of results(c, raw).rows) expect(row.value, `${c.slug} ${row.en}`).not.toMatch(/-|NaN|Infinity|undefined/);
+    }
+  });
+  it("Telugu pages name the HRA cities in Telugu but send the English value", () => {
+    expect(CITY_OPTIONS.every((o) => TE.test(o.te) && !TE.test(o.value))).toBe(true);
+    expect(CITY_OPTIONS.map((o) => o.value).slice(0, 8).sort()).toEqual([...RULES.hraMetros].sort());
   });
 });

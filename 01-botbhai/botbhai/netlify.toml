@@ -109,6 +109,9 @@
 [functions."adsbot"]
   schedule = "30 3 * * *"   # 9:00 AM IST daily
 
+[functions."housekeeping"]
+  schedule = "30 21 * * *"  # 3:00 AM IST daily: data-retention clean-up (policy page "data retention"; audit 17 Dec 2026)
+
 # Owner phone app (A286 inbox → A134 dashboard + inbox): the service worker and manifest must never be stale; the sample poster stays out of search.
 [[headers]]
   for = "/owner-sw.js"

@@ -2918,9 +2918,9 @@
  {
   "world": "b3",
   "priority": "P2",
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-17T10:50:00Z",
-  "tries": 2,
+  "tries": 3,
   "kind": "long",
   "context_chars": 30000,
   "id": "K426",
@@ -2931,17 +2931,16 @@
   ],
   "title": "A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' Telugu lines 1-5",
   "details": "Part VIII lines 1-5 are TELUGU language methodology, exactly these: 1. Telugu: language - definitions, theories of its origin, language families; 2. Telugu: mother tongue - teaching objectives and specifications, Minimum Levels of Learning (M.L.Ls), Academic Standards, Telugu as a second language, the three-language formula; 3. Telugu: Language skills - barriers in acquiring them, steps to develop them, how the skills relate to each other; language development of children with special needs; 4. Telugu: mother tongue - curriculum, syllabus, making of textbooks, annual plan, unit plan, period plan; 5. Telugu: teaching-learning material, language laboratory, libraries, reading rooms, reference books. Write at least 16 numbered rows: n | line | fact | source | confidence. Facts a D.El.Ed/B.Ed Telugu methodology teacher would test (definitions of language, theories of origin, Dravidian family, LSRW skills, MLLs, academic standards, plan types, TLM). Mark UNVERIFIED unless you quote a named SCERT Telangana or NCERT document. Do not write facts for any other line.",
-  "updated": "2026-12-17T20:42:58Z",
+  "updated": "2026-12-17T21:20:29Z",
   "model": "gemini-3.5-flash-lite",
-  "vmodel": "runner",
+  "vmodel": "openai/gpt-oss-120b",
   "scores": {
    "accuracy": 5,
    "usefulness": 2,
    "complete": 2,
-   "rules": 2
+   "rules": 5
   },
-  "vigil_notes": "FIX: incomplete, 5 of 16 required items. Write all 16, numbered 1 to 16.",
-  "last_error": "vigil unavailable"
+  "vigil_notes": "FIX:\n- Limit output to exactly the five requested lines (lines 1‑5) for Part VIII “Teaching Methodology”.\n- Ensure each fact is clearly marked **UNVERIFIED** (none are in the repo files).\n- Align the content with the TS DSC SGT syllabus context (e.g., teaching‑methodology objectives, instructional strategies, assessment methods) rather than generic language theories.\n- Remove any extra lines beyond the first five and any unrelated statements.\n- Keep language concise, plain English (or Telugu if asked), and avoid marketing or price references."
  },
  {
   "world": "b3",
@@ -2959,7 +2958,7 @@
   ],
   "title": "A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' lines 6-10",
   "details": "Write facts only for Part VIII lines 6-10, exactly these: 6. Telugu: evaluation - Continuous Comprehensive Evaluation, tests, assessment; 7. English: Aspects of English: (a) English language – History, Nature, Importance, Principles of English as Second Language (b) Problems of Teaching / Learning English; 8. English: Objectives of Teaching English; 9. English: Multilingualism; 10. English: Phonetics. At least 16 numbered rows: n | line | fact | source | confidence. Mark UNVERIFIED unless you quote a named SCERT Telangana or NCERT document. Do not write facts for any other line.",
-  "updated": "2026-12-17T20:44:15Z",
+  "updated": "2026-12-17T21:32:38Z",
   "last_error": "vigil unavailable"
  },
  {
@@ -2977,7 +2976,9 @@
    "03-kits/exam-kits/memory/ts-dsc-sgt.json#L709-L731"
   ],
   "title": "A418 goldfish review: TS DSC SGT Part VII Social memory notes 46-49 (an economics teacher's read)",
-  "details": "The excerpt holds 4 notes (growth and development; Indian economy before/after independence, sectors, population; HRD, agriculture, land reforms, Green Revolution; industry, services, poverty/unemployment, planning, disasters), each with 'en' and 'te'. Read as a school economics teacher (SCERT Telangana Classes 9-10). Write exactly 4 numbered rows, one per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu does not match the English. Do not invent errors; write ok when it is right."
+  "details": "The excerpt holds 4 notes (growth and development; Indian economy before/after independence, sectors, population; HRD, agriculture, land reforms, Green Revolution; industry, services, poverty/unemployment, planning, disasters), each with 'en' and 'te'. Read as a school economics teacher (SCERT Telangana Classes 9-10). Write exactly 4 numbered rows, one per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu does not match the English. Do not invent errors; write ok when it is right.",
+  "updated": "2026-12-17T21:34:29Z",
+  "last_error": "vigil unavailable"
  },
  {
   "world": "b3",

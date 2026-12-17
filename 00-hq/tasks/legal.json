@@ -198,7 +198,7 @@
   "playbook": "claims-checker",
   "kind": "legal",
   "context_chars": 20000,
-  "updated": "2026-12-17T20:42:30Z",
+  "updated": "2026-12-17T21:32:10Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "facts_check",
   "lint_last": [
@@ -251,9 +251,20 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-17T00:00:00Z",
-  "source_task": "R-b5-post-20261212"
+  "source_task": "R-b5-post-20261212",
+  "updated": "2026-12-17T21:33:32Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/L-R-b5-post-20261212.md"
  },
  {
   "id": "L-R-b4-faq-20261212",
@@ -344,5 +355,23 @@
   "status": "todo",
   "created": "2026-12-18T00:00:00Z",
   "source_task": "R-b6-insight-20261218"
+ },
+ {
+  "id": "L-R-b5-seo-20261218",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b5-seo-20261218 (b5): SEO page draft for Telugu Deals: next 'todo' row in the content plan",
+  "details": "Follow your SOP. The first file is the draft to check (written by Sutra); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b5-seo-20261218.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-18T00:00:00Z",
+  "source_task": "R-b5-seo-20261218"
  }
 ]

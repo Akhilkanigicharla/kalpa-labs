@@ -31,7 +31,13 @@ test("keys: only well-formed Razorpay key ids count; mode is read from the id", 
   assert.equal(keys({ RAZORPAY_KEY_ID: "abc", RAZORPAY_KEY_SECRET: "x" }), null);
   assert.equal(keys({ RAZORPAY_KEY_ID: "rzp_test_A1", RAZORPAY_KEY_SECRET: "" }), null);
   assert.equal(keys(ENV).mode, "test");
-  assert.equal(keys({ RAZORPAY_KEY_ID: "rzp_live_A1", RAZORPAY_KEY_SECRET: "s" }).mode, "live");
+  assert.equal(keys({ RAZORPAY_KEY_ID: "rzp_live_A1", RAZORPAY_KEY_SECRET: "s" }), null, "live stays closed without the webhook secret");
+  assert.equal(keys({ RAZORPAY_KEY_ID: "rzp_live_A1", RAZORPAY_KEY_SECRET: "s", RAZORPAY_WEBHOOK_SECRET: " " }), null);
+  assert.equal(keys({ RAZORPAY_KEY_ID: "rzp_live_A1", RAZORPAY_KEY_SECRET: "s", RAZORPAY_WEBHOOK_SECRET: "w" }), null, "live stays closed until KIT_SALES=on");
+  for (const v of ["", "off", "yes", "true", "1"]) assert.equal(keys({ RAZORPAY_KEY_ID: "rzp_live_A1", RAZORPAY_KEY_SECRET: "s", RAZORPAY_WEBHOOK_SECRET: "w", KIT_SALES: v }), null, v);
+  assert.equal(keys({ RAZORPAY_KEY_ID: "rzp_live_A1", RAZORPAY_KEY_SECRET: "s", KIT_SALES: "on" }), null, "on alone is not enough without the webhook");
+  assert.equal(keys({ RAZORPAY_KEY_ID: "rzp_live_A1", RAZORPAY_KEY_SECRET: "s", RAZORPAY_WEBHOOK_SECRET: "w", KIT_SALES: " On " }).mode, "live");
+  assert.equal(keys({ RAZORPAY_KEY_ID: "rzp_test_A1", RAZORPAY_KEY_SECRET: "s", KIT_SALES: "off" }).mode, "test", "test keys ignore the switch");
 });
 
 test("order: amount comes from the catalog, never from the browser; key secret never sent back", async () => {
@@ -408,7 +414,7 @@ test("Pay page on the Kalpa design system: tokens equal tokens.css, Kalpa fonts,
 
 test("Fix 14: test keys show a TEST MODE strip; live keys and 'payments off' never do", async () => {
   assert.match(await payPage("ssc-cgl", { env: ENV }).text(), /TEST MODE: Razorpay test keys are on, so no real money is taken/);
-  assert.ok(!(await payPage("ssc-cgl", { env: { RAZORPAY_KEY_ID: "rzp_live_A1", RAZORPAY_KEY_SECRET: "s" } }).text()).includes("TEST MODE"));
+  assert.ok(!(await payPage("ssc-cgl", { env: { RAZORPAY_KEY_ID: "rzp_live_A1", RAZORPAY_KEY_SECRET: "s", RAZORPAY_WEBHOOK_SECRET: "w", KIT_SALES: "on" } }).text()).includes("TEST MODE"));
   assert.ok(!(await payPage("ssc-cgl", { env: {} }).text()).includes("TEST MODE"));
 });
 
@@ -515,4 +521,17 @@ test("webhook: if Telegram fails the event is not marked, so Razorpay's retry st
   assert.equal((await kitWebhook(hook(event()), { env: WENV, fetchImpl: down.f })).status, 502);
   assert.equal((await (await kitWebhook(hook(event()), { env: WENV, fetchImpl: up.f })).json()).result, "sale");
   assert.equal(up.sent.length, 1);
+});
+
+test("live keys with the webhook secret but KIT_SALES not on: no live sale can start (page says open soon, order and verify 503)", async () => {
+  const LIVE = { RAZORPAY_KEY_ID: "rzp_live_A1", RAZORPAY_KEY_SECRET: "s", RAZORPAY_WEBHOOK_SECRET: "w" };
+  let called = 0; const fetchImpl = async () => { called++; return new Response("{}"); };
+  const page = await (await payPage("ssc-cgl", { env: LIVE })).text();
+  assert.ok(page.includes("Payments open soon") && !page.includes("checkout.razorpay.com"), "no checkout on the page");
+  const body = JSON.stringify({ kit: "ssc-cgl", email: "a@b.in", age: true });
+  const o = await createOrder(new Request("https://x/kits/api/order", { method: "POST", body }), { env: LIVE, fetchImpl, ip: "198.51.100.71" });
+  assert.equal(o.status, 503);
+  const v = await verifyPayment(new Request("https://x/kits/api/verify", { method: "POST", body: JSON.stringify({ razorpay_order_id: "order_1", razorpay_payment_id: "pay_1", razorpay_signature: "x" }) }), { env: LIVE, fetchImpl, ip: "198.51.100.72" });
+  assert.equal(v.status, 503);
+  assert.equal(called, 0, "Razorpay is never called");
 });

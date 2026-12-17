@@ -171,8 +171,22 @@ async function offer(filename, data, mime) {
   try { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([data], { type: mime })); a.download = filename; document.body.appendChild(a); a.click(); a.remove(); saved("Saved " + filename + " to your Downloads folder."); }
   catch (e) { saved("Download blocked here. Use the live dashboard."); }
 }
-$("#x-xlsx").onclick = () => {
-  if (!window.XLSX) return saved("Excel library didn't load. Try CSV.");
+// SheetJS is used only to WRITE the Excel file (the 0.18.5 advisories are in file parsing, which we never do). It is pinned
+// with Subresource Integrity and loaded only on the first Excel tap, never on page load or inside the chat widget
+// (audit 17 Dec 2026: it was a render-blocking ~880 KB script on every view).
+const XLSX_SRC = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
+const XLSX_SRI = "sha512-r22gChDnGvBylk90+2e/ycr3RVrDi8DIOkIGNhJlKfuyQM4tIRAI062MaV8sfjQKYVGjOBaZBOA87z+IhZE9DA==";
+let xlsxLoad = null;
+function loadXlsx() {
+  if (window.XLSX) return Promise.resolve(window.XLSX);
+  return xlsxLoad || (xlsxLoad = new Promise((ok, no) => {
+    const sc = document.createElement("script"); sc.src = XLSX_SRC; sc.integrity = XLSX_SRI; sc.crossOrigin = "anonymous"; sc.referrerPolicy = "no-referrer";
+    sc.onload = () => (window.XLSX ? ok(window.XLSX) : no(new Error("xlsx"))); sc.onerror = () => { xlsxLoad = null; sc.remove(); no(new Error("xlsx")); };
+    document.head.appendChild(sc);
+  }));
+}
+$("#x-xlsx").onclick = async () => {
+  if (!window.XLSX) { $("#x-note").textContent = "Preparing the Excel file…"; try { await loadXlsx(); } catch (e) { return saved("Excel library didn't load. Try CSV."); } }
   const ws = XLSX.utils.json_to_sheet(tableRows()); ws["!cols"] = COLS.concat(["updated", "sample"]).map((c) => ({ wch: c === "business" ? 26 : c === "name" ? 18 : 12 }));
   const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "Leads");
   const out = XLSX.write(wb, { bookType: "xlsx", type: "array" });
@@ -192,8 +206,13 @@ resetBtn.onclick = () => {
 // ---- voice agent (free: the browser's own speech engine, no key; Chrome on Android/desktop, Safari on iOS)
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 const LANG_NAME = { "en-IN": "English", "te-IN": "Telugu", "hi-IN": "Hindi" };
+// Privacy line under the composer follows the language buttons (Telugu/Hindi proof-read with the K188 queue before go-live).
+const PRIV = { "en-IN": ["Your name and number are used only to answer you and book your slot.", "Privacy notice"],
+  "te-IN": ["మీ పేరు, నంబర్ మీకు జవాబివ్వడానికి, మీ స్లాట్ బుక్ చేయడానికి మాత్రమే వాడతాం.", "గోప్యతా నోటీసు"],
+  "hi-IN": ["आपका नाम और नंबर सिर्फ़ आपको जवाब देने और आपका स्लॉट बुक करने के लिए इस्तेमाल होता है।", "प्राइवेसी नोटिस"] };
 function setLang(l) {
   lang = l; store.set("bf_lang", l);
+  const pv = PRIV[l] || PRIV["en-IN"]; $("#privacy-text").textContent = pv[0]; $("#privacy-link").textContent = pv[1];
   document.querySelectorAll(".langs button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
   $("#vstatus").textContent = SR ? `Listening in ${LANG_NAME[l]}. Replies come in ${LANG_NAME[l]} and are read aloud.` : "This browser can't listen. Type instead; replies are still read aloud.";
 }
@@ -238,13 +257,14 @@ document.querySelectorAll(".tab").forEach((t) => t.onclick = () => {
   document.querySelectorAll(".pane").forEach((p) => { p.hidden = p.dataset.pane !== t.dataset.tab; p.classList.toggle("rise", !p.hidden); });
 });
 
-// ---- widget embed code
+// ---- widget embed code (sales-only pane: the public demo build leaves it out, so every use is guarded)
 function renderEmbed() {
+  if (!$("#embed")) return;
   $("#embed").textContent = `<!-- BotBhai chat for ${B.NICHES[niche].business} -->
 <script src="https://YOUR-SITE.netlify.app/widget.js"
         data-client="CLIENT-UUID-FROM-SUPABASE" defer><\/script>`;
 }
-$("#copy-embed").onclick = () => { const t = $("#embed").textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast("Copied"), () => { const r = document.createRange(); r.selectNodeContents($("#embed")); getSelection().removeAllRanges(); getSelection().addRange(r); toast("Selected. Press Ctrl+C"); }); };
+if ($("#copy-embed")) $("#copy-embed").onclick = () => { const t = $("#embed").textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast("Copied"), () => { const r = document.createRange(); r.selectNodeContents($("#embed")); getSelection().removeAllRanges(); getSelection().addRange(r); toast("Selected. Press Ctrl+C"); }); };
 
 function toast(msg) { const d = document.createElement("div"); d.className = "toast"; d.textContent = msg; document.body.appendChild(d); setTimeout(() => d.remove(), 2200); }
 
@@ -260,7 +280,16 @@ async function loadLive() {
   } catch (e) { $("#mode-note").textContent = "This dashboard link isn't valid. Ask Kalpa Labs for a new one."; }
 }
 
-if (qs.get("embed")) document.body.classList.add("embed");
+if (qs.get("embed")) {
+  document.body.classList.add("embed");
+  // Inside widget.js's frame: Escape closes the chat (the client's page can't hear keys pressed in here).
+  if (window.parent !== window) addEventListener("keydown", (e) => { if (e.key === "Escape") window.parent.postMessage({ botbhai: "close" }, "*"); });
+}
+// DPDP notice at collection (audit 17 Dec 2026, row 74b): a client's own notice, passed by widget.js as ?privacy=, replaces
+// the default BotBhai customer notice. Taken only inside the widget's frame on the client's site (so a shared link to our
+// own page can't point the notice elsewhere) and only as a plain https:// address.
+const PRIVACY = qs.get("privacy");
+if (qs.get("embed") && window.parent !== window && PRIVACY && /^https:\/\/[^\s"'<>]+$/.test(PRIVACY) && PRIVACY.length <= 300) $("#privacy-link").href = PRIVACY;
 if (qs.get("niche") && B.NICHES[qs.get("niche")]) niche = qs.get("niche");
 setNiche(niche); renderLeads(); renderConvos();
 if (LIVE_TOKEN) { loadLive(); setInterval(loadLive, 30000); }

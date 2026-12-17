@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BotBhai win-back: bring old customers back</title><meta name="description" content="A win-back campaign for salons, gyms and real estate agents: we pick past customers who agreed to hear from you and write an offer in their language.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-3aEV5aLBjJEvrZalFXgih3k3uOv40pzMpPivbeN2ddU=' 'self'; script-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-YVSwC7PvmGXdOLUdKtQX590M58zkzE5OelIFij6b1R4=' 'self'; script-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark"><link rel="canonical" href="https://kalpalabs.dpdns.org/botbhai/add-ons/win-back/">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:title" content="BotBhai win-back: bring old customers back"><meta property="og:description" content="A win-back campaign for salons, gyms and real estate agents: we pick past customers who agreed to hear from you and write an offer in their language.">
@@ -42,7 +42,8 @@
   color-scheme:dark}
 
 @font-face{font-family:"Rozha One";src:url(/fonts/rozha-one-latin-400-normal.woff) format("woff");font-display:swap}
-@font-face{font-family:"Anek Latin";src:url(/fonts/anek-latin-latin-600-normal.woff) format("woff");font-weight:400 600;font-display:swap}
+@font-face{font-family:"Anek Latin";src:url(/fonts/anek-latin-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Anek Latin";src:url(/fonts/anek-latin-latin-600-normal.woff) format("woff");font-weight:600;font-display:swap}
 @font-face{font-family:"Anek Latin";src:url(/fonts/anek-latin-latin-700-normal.woff) format("woff");font-weight:700;font-display:swap}
 @font-face{font-family:"Anek Telugu";src:url(/fonts/anek-telugu-telugu-400-normal.woff) format("woff");font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC}
 *{box-sizing:border-box}
@@ -62,7 +63,7 @@ h2{font:400 22px/1.2 var(--f-display);margin:28px 0 8px}
 h3{font-size:17px;margin:0 0 4px}
 .card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-m);padding:16px;margin:10px 0;box-shadow:var(--shadow)}
 .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.price{font:600 28px/1.1 var(--f-mono);color:var(--l1);margin:6px 0}
+.price{font:600 28px/1.1 var(--f-body);font-variant-numeric:tabular-nums;color:var(--l1);margin:6px 0}
 .price.ask{font:700 18px/1.3 var(--f-body)}
 .note{font-size:14px;color:var(--muted)}
 .btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 16px;border-radius:var(--r-s);background:var(--accent);color:var(--accent-fg);font-weight:700;text-decoration:none;margin-top:10px;text-align:center}
@@ -71,12 +72,13 @@ ul.ticks,ol.steps{padding-left:24px}ul.ticks li,ol.steps li{margin:8px 0}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{border-top:1px solid var(--rule);padding:10px 8px;text-align:left;vertical-align:top}
 th{font-weight:700}
-td.n{font-family:var(--f-mono);white-space:nowrap}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 details{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-s);margin:8px 0}
 summary{cursor:pointer;min-height:48px;display:flex;align-items:center;padding:8px 16px;font-weight:600}
 details p{margin:0;padding:0 16px 16px}
 footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:12px;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 footer a{white-space:nowrap}
+footer .note{margin:6px 0}
 </style>
 <link rel="stylesheet" href="/tap.css"><script src="/tap.js" defer></script></head><body>
 <header class="hero"><div class="wrap"><h1>Win back old customers</h1>
@@ -84,7 +86,7 @@ footer a{white-space:nowrap}
 <main class="wrap">
 <p class="crumb"><a href="/botbhai/add-ons/">All BotBhai add-ons</a></p><div class="card"><p class="price">₹999</p><p class="note">Per campaign.</p><a class="btn" href="/?addon=win-back#signup" aria-label="Ask about this add-on: Win-back campaign">Ask about this add-on</a></div><h2>What you get</h2><ul class="ticks"><li>A list of past customers who gave you their number and have not visited for 60 days or more. Anyone who asked not to be messaged is left out.</li><li>One offer message written for your business, in English, Telugu or Hindi, with your offer and how to book.</li><li>Broadcast lists set up with you in your own WhatsApp Business app, ready for you to send. WhatsApp does not charge for these broadcasts.</li><li>A short result after 7 days: how many replied and how many booked.</li></ul><h2>What we need from you</h2><ul class="ticks"><li>Your customer list (from your register, phone contacts or billing app) and the offer you want to give.</li><li>Your OK on the message before anything is sent. You press send yourself.</li></ul><h2>How it works</h2><ol class="steps"><li>You choose the offer, for example 20% off this week.</li><li>We clean the list and write the message. You check it.</li><li>We set up the broadcast lists with you; you send on the day you pick.</li><li>After 7 days we count replies and bookings and share the result.</li></ol><h2>Questions</h2><details><summary>Will customers who never signed up get the message?</summary><p>No. We only use customers who gave you their number, and WhatsApp itself only delivers broadcasts to people who saved your number. Every message tells people how to stop getting offers.</p></details><details><summary>How many people can it reach?</summary><p>WhatsApp allows up to 256 people in each broadcast list, and you can make several lists. WhatsApp may also limit how many broadcasts some accounts send in a month, so we plan the lists around that.</p></details><details><summary>I&#x27;m on a BotBhai plan. Do I pay extra?</summary><p>No. Opt-in win-back offers are already part of the Standard and Pro plans.</p></details><div class="card"><h3>Want this for your business?</h3><p class="note">Leave your name and WhatsApp number. Akhil replies personally.</p><a class="btn" href="/?addon=win-back#signup" aria-label="Ask about this add-on: Win-back campaign">Ask about this add-on</a><a class="btn alt" href="/">See what BotBhai does</a></div>
 </main>
-<footer class="wrap"><p class="note">Kalpa Labs, Hyderabad · Udyam UDYAM-TS-02-0382711. BotBhai is for salons, gyms and real estate agents.
-We use your number only to reply to your request: <a href="/privacy">privacy notice</a>.
-Questions or help: <a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a>.</p></footer>
+<footer class="wrap"><p class="note">Kalpa Labs, Hyderabad · Udyam UDYAM-TS-02-0382711. BotBhai is for salons, gyms and real estate agents.</p>
+<p class="note"><a href="/privacy">Privacy notice</a>: we use your number only to reply to your request.</p>
+<p class="note"><a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a> for questions or help.</p></footer>
 </body></html>

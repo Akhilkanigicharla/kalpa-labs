@@ -186,8 +186,15 @@
   "status": "todo",
   "created": "2026-12-18T00:00:00Z",
   "source_task": "C123",
-  "updated": "2026-12-17T18:41:49Z",
-  "last_error": "vigil unavailable"
+  "updated": "2026-12-17T18:47:16Z",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "add a line 'Verdict: RECOMMEND <option> | DON'T | INSUFFICIENT DATA - <why>'",
+   "maths: \" 0.175 × 0.03 = 6.3\" is wrong; 0.175 × 0.03 = 0.01"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- add a line 'Verdict: RECOMMEND <option> | DON'T | INSUFFICIENT DATA - <why>'\n- maths: \" 0.175 × 0.03 = 6.3\" is wrong; 0.175 × 0.03 = 0.01"
  },
  {
   "id": "D-C122",
@@ -207,16 +214,16 @@
   "status": "todo",
   "created": "2026-12-18T00:00:00Z",
   "source_task": "C122",
-  "updated": "2026-12-17T18:44:07Z",
-  "model": "gemini-3.8-flash",
+  "updated": "2026-12-17T18:48:43Z",
+  "model": "gemini-3.5-flash-lite",
   "vmodel": "openai/gpt-oss-120b",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 2,
-   "complete": 2,
-   "rules": 2
+   "accuracy": 3,
+   "usefulness": 4,
+   "complete": 3,
+   "rules": 5
   },
-  "tries": 1,
-  "vigil_notes": "FIX:\n- Remove or mark as UNVERIFIED any invented pricing (e.g., “₹99/month”, “₹149/month”, “$4.99/month”, “$5/month”) for the new app ideas.\n- Flag all speculative future outcomes (the “Three months later … failed” statements) as UNVERIFIED or delete them.\n- Provide a clear decision answer by stating the chosen option number (1, 2, or 3) as required by the task.\n- Eliminate any unverified claims presented as facts without the UNVERIFIED label.\n- Ensure no other invented facts (e.g., model accuracy benchmarks) appear without the UNVERIFIED tag."
+  "tries": 2,
+  "vigil_notes": "FIX:\n- Mark the calculated prior‑year revenue (₹18.315 cr) as UNVERIFIED or remove it, since it is a derived figure not present in the repo.\n- End the brief with a clear decision line containing only the chosen number (e.g., “3”)."
  }
 ]

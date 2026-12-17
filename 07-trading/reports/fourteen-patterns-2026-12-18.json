@@ -1,0 +1,296 @@
+{
+ "620 Hammer": {
+  "trades": 1678,
+  "per_week": 1.8,
+  "win": 0.356,
+  "r": 0.013,
+  "r_h1": -0.001,
+  "r_h2": 0.028,
+  "r_recent": 0.07,
+  "usd": 484.0,
+  "buys": [
+   1678,
+   0.013
+  ],
+  "sells": [
+   0,
+   null
+  ],
+  "r_stress": -0.047,
+  "passed": false,
+  "signals": 2318
+ },
+ "621 Bullish engulfing": {
+  "trades": 953,
+  "per_week": 1.0,
+  "win": 0.355,
+  "r": -0.059,
+  "r_h1": -0.136,
+  "r_h2": -0.006,
+  "r_recent": -0.013,
+  "usd": -139.0,
+  "buys": [
+   953,
+   -0.059
+  ],
+  "sells": [
+   0,
+   null
+  ],
+  "r_stress": -0.092,
+  "passed": false,
+  "signals": 1177
+ },
+ "622 Double bottom": {
+  "trades": 454,
+  "per_week": 0.5,
+  "win": 0.57,
+  "r": 0.0,
+  "r_h1": -0.058,
+  "r_h2": 0.051,
+  "r_recent": 0.049,
+  "usd": 176.0,
+  "buys": [
+   454,
+   0.0
+  ],
+  "sells": [
+   0,
+   null
+  ],
+  "r_stress": -0.017,
+  "passed": false,
+  "signals": 598
+ },
+ "623 Inverse head and shoulders": {
+  "trades": 183,
+  "per_week": 0.2,
+  "win": 0.579,
+  "r": 0.102,
+  "r_h1": 0.178,
+  "r_h2": 0.033,
+  "r_recent": 0.159,
+  "usd": 200.0,
+  "buys": [
+   183,
+   0.102
+  ],
+  "sells": [
+   0,
+   null
+  ],
+  "r_stress": 0.081,
+  "passed": false,
+  "signals": 236
+ },
+ "624 Wolfe wave": {
+  "trades": 399,
+  "per_week": 0.4,
+  "win": 0.431,
+  "r": 0.043,
+  "r_h1": -0.012,
+  "r_h2": 0.091,
+  "r_recent": 0.025,
+  "usd": 281.0,
+  "buys": [
+   399,
+   0.043
+  ],
+  "sells": [
+   0,
+   null
+  ],
+  "r_stress": -0.004,
+  "passed": false,
+  "signals": 473
+ },
+ "625 Bull flag": {
+  "trades": 830,
+  "per_week": 0.9,
+  "win": 0.418,
+  "r": 0.032,
+  "r_h1": 0.026,
+  "r_h2": 0.038,
+  "r_recent": 0.09,
+  "usd": 187.0,
+  "buys": [
+   830,
+   0.032
+  ],
+  "sells": [
+   0,
+   null
+  ],
+  "r_stress": 0.005,
+  "passed": true,
+  "signals": 1369
+ },
+ "626 Morning star": {
+  "trades": 100,
+  "per_week": 0.1,
+  "win": 0.38,
+  "r": -0.085,
+  "r_h1": -0.042,
+  "r_h2": -0.136,
+  "r_recent": -0.24,
+  "usd": 86.0,
+  "buys": [
+   100,
+   -0.085
+  ],
+  "sells": [
+   0,
+   null
+  ],
+  "r_stress": -0.126,
+  "passed": false,
+  "signals": 113
+ },
+ "627 Shooting star": {
+  "trades": 1536,
+  "per_week": 1.7,
+  "win": 0.318,
+  "r": -0.087,
+  "r_h1": -0.123,
+  "r_h2": -0.054,
+  "r_recent": 0.133,
+  "usd": 54.0,
+  "buys": [
+   0,
+   null
+  ],
+  "sells": [
+   1536,
+   -0.087
+  ],
+  "r_stress": -0.149,
+  "passed": false,
+  "signals": 2264
+ },
+ "628 Bearish engulfing": {
+  "trades": 1028,
+  "per_week": 1.1,
+  "win": 0.341,
+  "r": -0.067,
+  "r_h1": -0.065,
+  "r_h2": -0.069,
+  "r_recent": -0.006,
+  "usd": -381.0,
+  "buys": [
+   0,
+   null
+  ],
+  "sells": [
+   1028,
+   -0.067
+  ],
+  "r_stress": -0.121,
+  "passed": false,
+  "signals": 1312
+ },
+ "629 Head and shoulders": {
+  "trades": 170,
+  "per_week": 0.2,
+  "win": 0.482,
+  "r": -0.006,
+  "r_h1": 0.005,
+  "r_h2": -0.014,
+  "r_recent": 0.068,
+  "usd": 288.0,
+  "buys": [
+   0,
+   null
+  ],
+  "sells": [
+   170,
+   -0.006
+  ],
+  "r_stress": -0.01,
+  "passed": false,
+  "signals": 216
+ },
+ "630 Triple top": {
+  "trades": 65,
+  "per_week": 0.1,
+  "win": 0.585,
+  "r": 0.054,
+  "r_h1": 0.085,
+  "r_h2": 0.018,
+  "r_recent": 0.382,
+  "usd": 140.0,
+  "buys": [
+   0,
+   null
+  ],
+  "sells": [
+   65,
+   0.054
+  ],
+  "r_stress": 0.035,
+  "passed": false,
+  "signals": 77
+ },
+ "631 Descending triangle": {
+  "trades": 172,
+  "per_week": 0.2,
+  "win": 0.471,
+  "r": -0.032,
+  "r_h1": -0.038,
+  "r_h2": -0.027,
+  "r_recent": 0.161,
+  "usd": 128.0,
+  "buys": [
+   0,
+   null
+  ],
+  "sells": [
+   172,
+   -0.032
+  ],
+  "r_stress": -0.046,
+  "passed": false,
+  "signals": 215
+ },
+ "632 Evening star": {
+  "trades": 114,
+  "per_week": 0.1,
+  "win": 0.404,
+  "r": 0.128,
+  "r_h1": 0.109,
+  "r_h2": 0.147,
+  "r_recent": -0.5,
+  "usd": -33.0,
+  "buys": [
+   0,
+   null
+  ],
+  "sells": [
+   114,
+   0.128
+  ],
+  "r_stress": 0.041,
+  "passed": false,
+  "signals": 126
+ },
+ "633 Bear flag": {
+  "trades": 656,
+  "per_week": 0.7,
+  "win": 0.377,
+  "r": -0.067,
+  "r_h1": -0.036,
+  "r_h2": -0.103,
+  "r_recent": -0.078,
+  "usd": -360.0,
+  "buys": [
+   0,
+   null
+  ],
+  "sells": [
+   656,
+   -0.067
+  ],
+  "r_stress": -0.096,
+  "passed": false,
+  "signals": 1052
+ }
+}

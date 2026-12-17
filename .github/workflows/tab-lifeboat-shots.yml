@@ -28,11 +28,11 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run build
       - run: pip install pillow==12.3.0
+      - run: node ../design/directions/render.mjs --shots   # v2.6: the two design directions for Akhil to pick
       - run: node tests/e2e/store.e2e.mjs
       - run: node tests/e2e/screens.e2e.mjs
       - run: LANG_CODE=hi node tests/e2e/i18n.e2e.mjs
       - run: node tests/e2e/pay.e2e.mjs   # last: rebuilds with a throwaway test key
-      - run: node ../design/directions/render.mjs --shots   # v2.6: the two design directions for Akhil to pick
       - name: Push the images to shots/tab-lifeboat
         working-directory: ${{ runner.temp }}
         env:

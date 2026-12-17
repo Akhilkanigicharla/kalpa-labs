@@ -58,7 +58,11 @@ try {
   await thanks.waitForLoadState(); await thanks.waitForFunction(() => document.querySelector("#plan-line").textContent.length > 10, null, { timeout: 5000 });
   check(/payment complete/i.test(thanks.url() + (await thanks.textContent("h1"))), `payment page opened: "${(await thanks.textContent("h1")).trim()}"`);
   check(/Pro, monthly\. It renews or ends on/.test(await thanks.textContent("#plan-line")), `plan line: "${(await thanks.textContent("#plan-line")).trim()}"`);
-  check((await thanks.locator("#unlocked li").count()) === 9, "the page lists the 9 things Pro unlocks");
+  { // v2.6: Drive lines only when this build can turn Drive on (no OAuth client in CI builds)
+    const drive = await thanks.evaluate(() => chrome.runtime.sendMessage({ type: "drive-status" }));
+    const items = await thanks.locator("#unlocked li").allTextContents();
+    check(drive.ready ? items.length === 9 : items.length === 5 && !items.some((t) => /Drive/.test(t)), `the page lists what Pro unlocks here (${items.length}, Drive ${drive.ready ? "ready" : "not set up, so not promised"})`);
+  }
   check(/receipt/.test(await thanks.textContent("main")) && /14 days/.test(await thanks.textContent("main")), "the page says where the receipt is and the 14-day refund");
   check(await sw.evaluate(() => chrome.action.getBadgeText({})) === "✓", "the toolbar icon shows a tick");
   const wide = await thanks.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);

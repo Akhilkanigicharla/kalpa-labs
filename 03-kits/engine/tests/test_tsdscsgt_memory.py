@@ -514,3 +514,20 @@ def test_memory_notes_for_part_viii_lines_6_to_10():
         assert fact in text, fact
     assert "19,569" in DOC["review"]["source"] and "2 Feb 1835" in DOC["review"]["source"]
     assert "Part VIII lines 6-10 done 18 Dec 2026" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_part_viii_lines_11_to_15():
+    method = KIT["papers"][0]["sections"][7]
+    assert [n["topic"] for n in DOC["notes"][154:159]] == method["topics"][10:15]
+    for n in DOC["notes"][154:159]:
+        assert 120 <= len(n["en"]) <= 1200 and 60 <= len(n["te"]) <= 1200 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][154:159])
+    for fact in ("receptive skills", "skimming", "coined 'communicative competence' in 1966", "1972",
+                 "Edward Anthony (1963)", "C.J. Dodson, 1967", "diagnostic test", "General Service List (1953)",
+                 "2,000", "Cone of Experience (1946", "Audio-Visual Methods in Teaching", "NCF 2005", "Supplementary readers"):
+        assert fact in text, fact
+    assert "2,000 headwords" in DOC["review"]["source"] and "Anthony 1963" in DOC["review"]["source"]
+    assert "Part VIII lines 11-15 done 18 Dec 2026" in DOC["review"]["open"]

@@ -3120,5 +3120,39 @@
   "created": "2026-12-18T00:00:00Z",
   "recurring": "tip",
   "playbook": "marketing-content-creator"
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-18T02:30:00Z",
+  "tries": 0,
+  "kind": "long",
+  "context_chars": 30000,
+  "min_items": 5,
+  "id": "K433",
+  "owner": "Goldfish",
+  "read": [
+   "03-kits/exam-kits/memory/ts-dsc-sgt.json#L779-L805"
+  ],
+  "title": "A418 goldfish review: TS DSC SGT Part VIII memory notes 11-15 (English LSRW, methods and remedial teaching, structures and vocabulary, TLM, curriculum and textbooks)",
+  "details": "The excerpt holds 5 notes, each with 'en' and 'te'. Read as a D.El.Ed/B.Ed English methods lecturer (TS DSC SGT level). Write exactly 5 numbered rows, one per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu is not natural or does not match the English. Do not invent errors; write ok when it is right."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-18T02:30:00Z",
+  "tries": 0,
+  "kind": "long",
+  "context_chars": 30000,
+  "min_items": 5,
+  "id": "K434",
+  "owner": "Echo",
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sgt.json"
+  ],
+  "title": "A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' lines 21-25",
+  "details": "Exact lines: 21 'Mathematics: Nature and History of Mathematics: Meaning and Definition – Nature of Mathematics - Aspects of Mathematics: Concepts, Processes, Symbols and Language - Mathematical thinking and Reasoning – Validation Processes - Truth Criteria - Use of Mathematics in daily life - Correlation with other subjects/ disciplines – Contributions of Indians, Greeks, Egyptians'; 22 'Mathematics: Nature and History of Mathematics: Pythagoras, Euclid, Baudhayana, Aryabhatta, Brahmagupta, Bhaskaracharya-ll, Ferma, Srinivasa Ramanujan'; 23 'Mathematics: How children learn mathematics: Pre Mathematical Concepts in Child before coming to the School – Psychological implications of learning mathematics - Jean Piaget, Lev Vygotsky – Cognitive development of Child at Primary and Upper Primary Stages – Concept formation and development – Concept Ladder - Gradation of Content from Primary to Upper Primary stage – Readiness programmes - Evolving strategies for identification of Individual differences, Learning difficulties and Catering their needs through Differential Activities – ELPS'; 24 'Mathematics: Aims and Objectives of teaching Mathematics: Aims of Teaching Mathematics - Imbibing the Values through Mathematics Teaching - Objectives of teaching Mathematics at Primary and Upper Primary Level - Blooms Taxonomy - Anderson and Krathwohl's Taxonomy - Teaching Objectives and Specifications - Learning Outcomes/ Indicators in Mathematics and Academic Standards'; 25 'Mathematics: Approaches, Strategies, Methods and Techniques of Teaching and Learning Mathematics: Natural Learning Experiences – Constructivist Approach – Collaborative Learning Approach (CLA) and Role of Teacher - Approaches and strategies for concept formation – Methods of Teaching Mathematics: Activity Based, Inductive and Deductive; Analytic and Synthetic, Heuristic, Laboratory, Project, Problem Solving - 5 E Learning Model – Multi Level and Multi Grade Teaching – Process of Mathematisation'. Write 5 rows per line (25 rows): n | line | fact (D.El.Ed methodology as used in Telangana SCERT textbooks; names and years only if sure) | source or UNVERIFIED. Never guess a number."
  }
 ]

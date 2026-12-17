@@ -372,17 +372,17 @@
   "created": "2026-12-18T00:00:00Z",
   "recurring": "seo-photo",
   "playbook": "marketing-growth-hacker",
-  "updated": "2026-12-17T18:41:42Z",
+  "updated": "2026-12-17T18:45:58Z",
   "kind": "extract",
   "model": "gemini-3.5-flash-lite",
-  "vmodel": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-120b",
   "scores": {
-   "accuracy": 5,
-   "usefulness": 4,
-   "complete": 3,
+   "accuracy": 4,
+   "usefulness": 5,
+   "complete": 5,
    "rules": 5
   },
-  "tries": 1,
-  "vigil_notes": "FIX:\n- Add the ₹99 price and \"opens soon\" status (payment not live).\n- Clarify that \"face 80-85%\" refers to head height, not the whole face.\n- Add a note that inside India, Passport Seva Kendra takes the photo."
+  "tries": 2,
+  "vigil_notes": "FIX:\n- Mark the claim “Photos never leave your phone” as **UNVERIFIED** (or remove it) because it isn’t verified in the repo files."
  }
 ]

@@ -1,5 +1,4 @@
 # Instructions for every Claude session working on Kalpa Labs
-
 Read this before touching anything. The CEO is Akhil (beginner, 1 hour a day, Hyderabad, IST). Claude does the building; Akhil does accounts, decisions and selling.
 
 ## Project

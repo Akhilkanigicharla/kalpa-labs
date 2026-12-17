@@ -532,6 +532,7 @@ $("key-form").addEventListener("submit", async (e) => {
 $("key-off").addEventListener("click", async () => {
   if (!ask("Remove the licence key from this computer? Pro turns off here; everything you saved stays.")) return;
   const r = await send({ type: "licence-clear" });
+  ($("key-box") as HTMLDetailsElement).open = true;   // the message sits in the box
   $("key-msg").textContent = r.ok ? "Key removed. Pro is off on this computer; everything you saved is still here." : err(r.error);
   void refresh();
 });

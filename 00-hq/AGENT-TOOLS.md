@@ -75,5 +75,8 @@ Kept 2 of 6 skills, because they caught what Superpowers missed (details: `00-hq
 - **gstack destructive-command guard:** not installed. A484 tests it against our deny list first.
 - **Karpathy rules, Matt Pocock's skills:** already in use (CLAUDE.md, TOOLKIT row 35).
 
+## 12. Reel tools, 18 Dec 2026 (`07-trading/research/reel-quant-formulas-2026-12-18.md`)
+- **quant-formulas-trading (DipperPol, MIT, Claude Code plugin):** not installed. Its formulas match the papers and our own `07-trading/src/metrics.py`, but its `/quant-report` and skill tell the agent to pip-install packages at run time, the repo is a week old with one push, and the owner's only other repo is a "jailbreak" prompt. Reference only; our own tested formulas stay the source.
+
 ## Enforcement
 `.claude/settings.json` deny list (browser profile folders, Claude in Chrome), `enableAllProjectMcpServers: false`, and the test `node 00-hq/agents/tooling.test.mjs`. A rule written only in prose is a wish; a deny rule or a test is a lock.

@@ -2,6 +2,11 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-R-b8-seo-20261217 · Legal check of R-b8-seo-20261217 (b8): SEO page draft for Kalpa QR: next 'todo' row in the
+_2026-12-17T22:34:28Z · `00-hq/knowledge/L-R-b8-seo-20261217.md`_
+- 1. P0 · L1 · MISSING: legal name, address, email, and phone in the footer · Rule: Display legal entity details in footer · Fix: Add footer with Kalpa Labs contact details.
+- 2. P0 · L2 · MISSING: Grievance Officer name and contact details · Rule: Publish grievance contact info · Fix: Add Grievance Officer details.
+
 ### L-R-hq-youtube-20261217 · Legal check of R-hq-youtube-20261217 (hq): YouTube Short script for @KalpaLabs: this week'
 _2026-12-17T22:21:48Z · `00-hq/knowledge/L-R-hq-youtube-20261217.md`_
 - 1. P0 · L1 · MISSING: legal name, address, email, and phone in footer · Rule: Display legal entity name, geographic address, email, and telephone number · Fix: Add a footer block with Kalpa Labs contact details.

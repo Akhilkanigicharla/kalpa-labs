@@ -142,7 +142,7 @@ details.more summary{cursor:pointer;min-height:44px;display:flex;align-items:cen
 .signin{padding:24px 16px;display:flex;flex-direction:column;gap:12px;max-width:520px}
 .signin h2{font:400 24px/1.15 var(--f-display);margin:0}
 .signin p{margin:0;color:var(--muted)}
-.toast{position:fixed;left:16px;right:16px;bottom:16px;margin:0 auto;max-width:520px;background:var(--hero);color:var(--hero-fg);border-radius:var(--r-m);padding:12px 16px;box-shadow:var(--shadow);font-size:14px}
+.toast{position:fixed;left:16px;right:16px;bottom:16px;margin:0 auto;max-width:520px;background:var(--hero);color:var(--hero-fg);border-radius:var(--r-m);padding:12px 16px;box-shadow:var(--shadow);font-size:14px}body:has(.toast:not([hidden])){padding-bottom:80px}
 .toast[hidden]{display:none}
 .rise{animation:rise .3s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){.rise{animation:none}}

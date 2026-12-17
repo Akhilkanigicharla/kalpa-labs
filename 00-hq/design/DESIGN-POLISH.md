@@ -47,3 +47,16 @@ browser plus a code read of every customer UI:
 - Home contact select: the BotBhai option text was cut off at 390 px; shortened to "BotBhai free pilot for my business".
 - Tips 1, 4, 8, 14, 17 met already (no pull quotes anywhere; urgency is in words, e.g. kit dates say "NOT ANNOUNCED").
 
+
+Third pass on 17 Dec 2026 (Akhil asked for the same UI fixes on BotBhai and Tab Lifeboat):
+- BotBhai add-on pages (`00-hq/site/botbhai/add-ons/`, made by `01-botbhai/botbhai/tools/addon_pages.py`) and the
+  BotBhai 404 page named Kalpa's fonts but never loaded them; both now load them (tip 10).
+- BotBhai "How a booking works" figure: its glow and its red, green and blue lines now use BotBhai's own colours
+  (hero green, bad, ok, gold) instead of black and stock red/green/blue (tips 4, 16).
+- BotBhai owner pages (dashboard, inbox, billing, onboard, admin) and the offer page, plus the Tab Lifeboat popup: while
+  a toast shows, the page gets room at the bottom so the toast never sits over the last button (tips 9, 12).
+- Tab Lifeboat popup: the toast shadow and the dark-mode shadow are tinted green instead of black (tip 16).
+- Tab Lifeboat switch pages: "Add Tab Lifeboat to Chrome, free" shortened to "Add to Chrome, free" so it stays on one
+  line at 390 px (tip 5).
+- Already met in both: smooth gradients (only dot and stripe patterns, no long fades), svh full screens, design tokens
+  and fonts on every other page.

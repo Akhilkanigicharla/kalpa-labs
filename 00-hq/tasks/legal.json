@@ -198,7 +198,7 @@
   "playbook": "claims-checker",
   "kind": "legal",
   "context_chars": 20000,
-  "updated": "2026-12-17T20:42:30Z",
+  "updated": "2026-12-17T21:21:21Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "facts_check",
   "lint_last": [
@@ -253,7 +253,18 @@
   "context_chars": 16000,
   "status": "todo",
   "created": "2026-12-17T00:00:00Z",
-  "source_task": "R-b5-post-20261212"
+  "source_task": "R-b5-post-20261212",
+  "updated": "2026-12-17T21:22:38Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 3,
+   "complete": 3,
+   "rules": 5
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n*   L12: The draft claims \"Affiliate link #ad\" is a P0 issue, but the template places it immediately after the link, which satisfies the \"upfront\" requirement for a short social post; no fix needed.\n*   L1: MISSING legal name, address, email, and phone in the template footer; add a footer line with Kalpa Labs contact details.\n*   L2: MISSING Grievance Officer name and contact details; add to the footer or link to a page containing this info.\n*   L26: MISSING privacy notice (data purpose, retention, deletion route); add a link to the Privacy Policy or a brief disclaimer.\n*   L13: MISSING timestamp or \"may change\" note for the calculator result; add a small note that results are estimates and may vary."
  },
  {
   "id": "L-R-b4-faq-20261212",
@@ -344,5 +355,23 @@
   "status": "todo",
   "created": "2026-12-18T00:00:00Z",
   "source_task": "R-b6-insight-20261218"
+ },
+ {
+  "id": "L-R-b5-seo-20261218",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b5-seo-20261218 (b5): SEO page draft for Telugu Deals: next 'todo' row in the content plan",
+  "details": "Follow your SOP. The first file is the draft to check (written by Sutra); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b5-seo-20261218.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-18T00:00:00Z",
+  "source_task": "R-b5-seo-20261218"
  }
 ]

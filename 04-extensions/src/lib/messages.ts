@@ -2,11 +2,14 @@
 // The result is a fresh object with only the known fields, so nothing from a payload (e.g. "__proto__") leaks through.
 
 export const MAX_TEXT = 21 * 1024 * 1024;   // a 20 MB import file as text, plus room for UTF-16 surprises
+/** v2.6: a Tab Lifeboat backup file (our own export) may be bigger than an import; the restore page allows 50 MB. */
+export const MAX_BACKUP = 51 * 1024 * 1024;
+const BIG_TEXT = new Set(["preview-backup", "restore-backup"]);
 export const MAX_ID = 200;
 export const MAX_NAME = 500;
 
 export const TYPES = new Set([
-  "save", "snapshot", "status", "list", "restore", "rate-ask", "rate-answer", "delete", "trash-list", "undelete", "delete-forever",
+  "save", "snapshot", "status", "list", "restore", "rate-ask", "rate-answer", "delete", "trash-list", "undelete", "delete-forever", "delete-all", "trash-empty",
   "preview-import", "import", "search", "rename", "cleanup-preview", "cleanup", "timeline", "daily-backup",
   "drive-status", "drive-connect", "drive-now", "drive-list", "drive-preview", "drive-restore", "drive-disconnect", "drive-lock", "drive-unlock", "drive-verify",
   "rest-status", "rest-set", "archive-set", "rest-now", "group-sites", "snooze-add", "snooze-list", "snooze-open", "snooze-cancel",
@@ -26,7 +29,7 @@ export function checkMsg(m: unknown): Msg | null {
   const o = m as Record<string, unknown>;
   if (typeof o.type !== "string" || !TYPES.has(o.type)) return null;
   const out: Msg = { type: o.type };
-  const fields: [keyof Msg, unknown, number][] = [["id", o.id, MAX_ID], ["to", o.to, MAX_ID], ["text", o.text, MAX_TEXT], ["name", o.name, MAX_NAME], ["url", o.url, 8192], ["scope", o.scope, MAX_ID]];
+  const fields: [keyof Msg, unknown, number][] = [["id", o.id, MAX_ID], ["to", o.to, MAX_ID], ["text", o.text, BIG_TEXT.has(o.type as string) ? MAX_BACKUP : MAX_TEXT], ["name", o.name, MAX_NAME], ["url", o.url, 8192], ["scope", o.scope, MAX_ID]];
   for (const [k, v, max] of fields) {
     if (v === undefined || v === null) continue;
     const s = str(v, max); if (s === undefined) return null;

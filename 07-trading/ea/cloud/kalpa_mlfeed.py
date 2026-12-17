@@ -7,7 +7,8 @@ kalpa_start.ini), and it never talks to MT5. It sends no login, password, accoun
 Runs every 5 minutes (kalpa-mlfeed.timer). Standard library only.
 
 Events (distinct_id "kalpa-gold-bot", no person profile):
-  gold_ml_decision  one per "<strategy> ML p=.. base=.. -> take|skip" line (or "ML inputs not ready")
+  gold_ml_decision  one per "<strategy> ML p=.. base=.. -> take|skip" line, one per "<strategy> ML brain BUY|SELL p=.. cut=..
+                    -> take|skip|would skip" line (base = the cut, decision "watch" for would skip), or "ML inputs not ready"
   gold_order        an order the EA sent (market or limit), with ok and return code
   gold_close        a mix trade closed: pnl and R
   gold_skip         a setup stopped after the ML gate (risk room, order checks, brain score, trading gate)
@@ -45,7 +46,8 @@ LINE = re.compile(r"^\[(\w+)\]\s+(\d{4}\.\d\d\.\d\d \d\d:\d\d:\d\d) \[(\w+)\s*\]
 NAME = r"(\S.{0,60}?)"          # strategy names have spaces: "EMT M5", "MSNR qm long H1" (11 Dec fix)
 R_ML = re.compile(NAME + r" ML p=([-\d.]+) base=([-\d.]+)(.*?) -> (take|skip)$")
 R_NEWS = re.compile(r"news\(([-\d.]+) ([-\d.]+) ([-\d.]+)\)")
-R_NOTREADY = re.compile(NAME + r" ML inputs not ready: skipped$")
+R_NOTREADY = re.compile(NAME + r" ML (?:brain )?inputs not ready: skipped$")
+R_BRAINALL = re.compile(NAME + r" ML brain (BUY|SELL) p=([-\d.]+) cut=([-\d.]+) -> (take|skip|would skip.*)$")   # A491 brain (v1.5 on), 17 Dec fix
 R_ORDER = re.compile(r"^" + NAME + r" (BUY|SELL) (market|limit)( [\d.]+)? lot=([\d.]+) sl=([\d.]+)(.*?) ok=(\d) rc=(\d+)")
 R_DRY = re.compile(r"^DRY-RUN " + NAME + r" (BUY|SELL) (market|limit)")
 R_CLOSE = re.compile(NAME + r" closed pnl=([-\d.]+) R=([-\d.]+)$")
@@ -81,6 +83,11 @@ def parse_line(line, offset_s):
                                        "news_t1": float(n[1]) if n else None, "news_t5": float(n[2]) if n else None,
                                        "news_vol": float(n[3]) if n else None,
                                        "news_note": "" if n else g[4].strip()})
+        elif (g := R_BRAINALL.match(msg)):
+            p, b = float(g[3]), float(g[4])
+            ev = ("gold_ml_decision", {"strategy": g[1], "side": g[2], "p": p, "base": b, "margin": round(p - b, 4),
+                                       "decision": "watch" if g[5].startswith("would") else g[5], "brain": "all",
+                                       "inputs": 16, "news_used": False})
         elif (g := R_NOTREADY.match(msg)):
             ev = ("gold_ml_decision", {"strategy": g[1], "decision": "not_ready", "inputs": 0, "news_used": False})
         elif (g := R_DRY.match(msg)):

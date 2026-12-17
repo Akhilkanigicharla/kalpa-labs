@@ -122,7 +122,7 @@ def test_dates_are_the_official_ones():
             page = re.compile(rf"\b{d.day} (st|nd|rd|th) {d:%B %Y}")            # 6 th February 2027
             assert brochure in FLAT and page.search(_part(4)), (k["event"], brochure)
     assert confirmed == {"City allotment notification": [dt.date(2027, 1, 4)], "Result": [dt.date(2027, 3, 19)],
-                         "Exam day": [dt.date(2027, 2, d) for d in (6, 7, 13, 14, 20, 21)]}
+                         "Exam day": [dt.date(2027, 2, d) for d in (6, 7)]}   # CS papers only: official tentative schedule, 14 Dec 2026
     admit = [k for k in YAML["key_dates"] if "admit card" in k["event"].lower() and "exam day" not in k["event"].lower()]
     assert len(admit) == 1 and admit[0]["status"] == "NOT_ANNOUNCED" and admit[0]["date"] is None
     assert "Admit Cards download To be Announced (TBA)" in FLAT and re.search(r"Admit Card download\s+TBA", _part(4))

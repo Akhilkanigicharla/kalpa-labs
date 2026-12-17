@@ -79,17 +79,17 @@ Machine rows come from `python3 00-hq/tools/eng_check.py extension --md`; the re
 | 47 | Stateless Services | not relevant: no server |
 | 48 | Health Checks | done: health() checks the last snapshot time and shows it on the toolbar badge/title |
 | 49 | Graceful Shutdown | done: MV3 service worker can stop any time; all state is in storage, nothing only in memory except caches |
-| 50 | Alerting | missing: no alert to Kalpa Labs when many users hit errors (opt-in counts only); roadmap: watch store reviews + feedback form (Listen stage) |
+| 50 | Alerting | partly: since 2.6 the extension sends an opt-in `error` event (part + fixed reason word, lib/telemetry.ts failWord). The PostHog alert on a spike of that event is not set up yet: it is an outside change that waits on Akhil's yes. Until then: store reviews + feedback form |
 | 51 | Distributed Tracing | not relevant: single process, no services to trace |
 | 52 | Structured Logging | done: usage events are fixed names + bucketed numbers (lib/telemetry.ts clean()) |
-| 53 | Error Tracking | done: opt-in error/feedback reports with personal data scrubbed (cleanFeedback); nothing sent without the user's yes |
+| 53 | Error Tracking | done (2.6): opt-in `error` event for failed snapshots, Drive backup, Drive sync and the daily file, with a part name and a fixed reason word only (failWord, tests/pay.test.ts); feedback reports scrubbed (cleanFeedback). Before 2.6 this row said done but no error was counted. Nothing is sent without the user's yes |
 | 54 | Uptime Monitoring | not relevant: no server to monitor; the policy site is static on GitHub Pages and checked by smoke.yml |
 | 55 | Feature Flags | done: Pro features gated by plan(); Drive card hidden until a client id is in the build |
 | 56 | Staging Environments | done: unpacked dev build + e2e in Chromium before any store upload; store release needs Akhil's go |
 | 57 | Infrastructure as Code | not relevant: no infrastructure; build config is code (wxt.config.ts) |
 | 58 | Code Review | done: changes go through PRs with Kalpa quality checks |
 | 59 | Branching Strategies | done: feature branches → PR → main |
-| 60 | Semantic Versioning | done: package.json version 0.7.0 → store version; release notes in store/ |
+| 60 | Semantic Versioning | done: package.json version (2.6.0) → store version; release notes in store/ |
 | 61 | API Versioning | done: message types are a fixed allow-list; backup file has a version field (lib/backup.ts) |
 | 62 | API Documentation | done: lib files carry plain-English headers; DEPTH.md maps features to code and tests |
 | 63 | Unit vs Integration vs End-to-End Tests | done: unit (vitest) + integration (fake IndexedDB) + e2e (real Chromium) |

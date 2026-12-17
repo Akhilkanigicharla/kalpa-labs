@@ -49,9 +49,9 @@ def exam_page(kit, base):
 <div class="card"><p><b>How to use these:</b> read one note, close the page, and say the idea back in your own words. Come back to the
 same note after a day and again after a week.</p>{kit_link}</div>
 {JOIN}<h2>{len(ns)} notes, in syllabus order</h2>{cards}{JOIN}
-<h2>How these were checked</h2><div class="card"><p>Every note was checked three times on 12 December 2026: against the exam body's
-own syllabus and official sources, then by expert sources, then again on the corrected text. Check the official site for
-dates and changes.</p></div></main>"""
+<h2>How these were checked</h2><div class="card"><p>Every note was checked against the exam body's own syllabus and official
+sources, then by expert sources, and checked again in a full audit in December 2026. Spot a mistake? Write to us and we
+fix it. Check the official site for dates and changes.</p></div></main>"""
     title = f"{short} memory notes{' in Telugu & English' if te else ' for every syllabus topic'}: free"
     desc = (f"{len(ns)} free, checked memory notes for the {short} syllabus{', in Telugu and English' if te else ''}: "
             "one simple way to remember each topic.")

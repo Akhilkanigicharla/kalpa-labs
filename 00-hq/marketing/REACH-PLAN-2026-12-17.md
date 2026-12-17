@@ -29,7 +29,7 @@ useful study material is what people join for.
 
 ## What is built (PR 77, tests green locally)
 1. **Free notes pages that can rank:** `/kits/notes/` + TGPSC Group 2, Group 3, SSC CGL and GATE CS: 373 checked notes
-   (Telugu and English for Telangana exams), each page linking to its kit and to the Telegram channel. SEO test passes.
+   (Telugu and English for Telangana exams; the 17 Dec kit audit's corrections from PR 71 included), each page linking to its kit and to the Telegram channel. SEO test passes.
 2. **Two study posts a day on Telegram (08:30 and 19:30 IST), no model needed:** each post is 3 of those checked notes,
    numbered, Telugu first. 373 notes give about 2 months of posts before any repeat.
 3. **Model drafts can no longer reach Akhil as refusals** (the 17 and 19 Dec cards), and need a hook + 3 steps.

@@ -2321,7 +2321,7 @@
   "owner": "Probe",
   "title": "Weekly code security review of the site chat function (Thursday)",
   "details": "Follow your SOP. Review the website chat function as an attacker would (input limits, prompt injection, secrets, rate limits, errors, headers). Defensive findings and smallest fixes only.",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "00-hq/site/netlify/functions/chat.mjs"
   ],
@@ -2330,17 +2330,42 @@
   "playbook": "security-reviewer",
   "kind": "code",
   "context_chars": 20000,
-  "updated": "2026-12-17T14:56:56Z",
+  "updated": "2026-12-17T16:49:13Z",
   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-  "vmodel": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
   "scores": {
-   "accuracy": 5,
+   "accuracy": 2,
    "usefulness": 3,
    "complete": 4,
    "rules": 2
   },
-  "tries": 2,
-  "vigil_notes": "FIX:\n- Cut the security review table to at most 5 rows to follow the rule for lists of 5 at most.",
-  "last_error": "vigil unavailable"
+  "tries": 3,
+  "vigil_notes": "FIX:\n- Remove or label all statements that are not in the repo as **UNVERIFIED** (e.g., licence audit of minor.js, HTML/JS hallucination risk, timing side‑channel, CSP need).\n- Rewrite the review in plain text without markdown tables, headings, or bullet formatting; keep it as simple sentences.\n- Delete any invented technical details that are not verified (e.g., “no licence/audit visible”, “JSON API needs no CSP”).\n- Keep the language simple, 1‑4 short sentences per point, and avoid lists longer than five items.\n- Ensure the final draft only contains verified facts or clearly marked UNVERIFIED statements."
+ },
+ {
+  "id": "R-hq-goldfish-20261218",
+  "world": "hq",
+  "priority": "P2",
+  "owner": "Goldfish",
+  "title": "Weekly goldfish review of HQ PLAN.md",
+  "details": "Read PLAN.md cold. List up to 7 gaps, contradictions or unclear steps, each with the line it refers to and a one-line fix. Never suggest payments, sign-ups or taking money (build-mode rule).",
+  "status": "review",
+  "read": [
+   "00-hq/PLAN.md",
+   "00-hq/VISION.md"
+  ],
+  "created": "2026-12-18T00:00:00Z",
+  "recurring": "goldfish",
+  "updated": "2026-12-17T18:41:10Z",
+  "kind": "review",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-hq-goldfish-20261218.md"
  }
 ]

@@ -330,5 +330,59 @@
   "recurring": "store-copy",
   "updated": "2026-12-11T18:43:16Z",
   "output": "00-hq/knowledge/R-b2-store-copy-20261212.md"
+ },
+ {
+  "id": "R-b2-enhance-20261218",
+  "world": "b2",
+  "priority": "P2",
+  "owner": "Pixel",
+  "title": "Weekly: 3 customer-visible improvements for Kalpa Photo Studio",
+  "details": "From the UX check and README of Photo Studio (ranked first to earn, 11 Dec), pick 3 improvements a real customer on a 390 px phone would notice (clearer copy, empty/loading/error states, fewer taps, Telugu/Hindi support). Each: what to change, in which file, and how to test it on a phone. Never change a photo rule number in specs.json: those come only from official pages. No new colours or fonts (Kalpa design system).",
+  "status": "review",
+  "read": [
+   "02-jobcard/apps/photo-studio/design/ux-check.md",
+   "02-jobcard/apps/photo-studio/README.md"
+  ],
+  "created": "2026-12-18T00:00:00Z",
+  "recurring": "enhance",
+  "updated": "2026-12-17T18:42:29Z",
+  "kind": "indic",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b2-enhance-20261218.md"
+ },
+ {
+  "id": "R-b2-seo-photo-20261218",
+  "world": "b2",
+  "priority": "P1",
+  "owner": "Sutra",
+  "title": "SEO page draft for Kalpa Photo Studio: one checked photo rule per page",
+  "details": "Pick the next document in specs.json with verified:true that has no page draft in 00-hq/knowledge yet (search titles first; start with the India passport ICAO 630 x 810 rule). Write one help page: meta title 30-60 chars, meta description 70-160 chars, one H1, H2s, 400-700 words, 3 FAQs. Use only the numbers and sources in specs.json for that id, say the date it was checked, and say photos never leave the phone. No price, no promise of acceptance, no 'guaranteed'. Draft only, never posted (rule 9).",
+  "status": "todo",
+  "read": [
+   "02-jobcard/apps/photo-studio/specs.json",
+   "02-jobcard/apps/photo-studio/README.md"
+  ],
+  "created": "2026-12-18T00:00:00Z",
+  "recurring": "seo-photo",
+  "playbook": "marketing-growth-hacker",
+  "updated": "2026-12-17T18:45:58Z",
+  "kind": "extract",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 2,
+  "vigil_notes": "FIX:\n- Mark the claim “Photos never leave your phone” as **UNVERIFIED** (or remove it) because it isn’t verified in the repo files."
  }
 ]

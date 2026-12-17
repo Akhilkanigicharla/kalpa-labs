@@ -2889,7 +2889,7 @@
  {
   "world": "b3",
   "priority": "P2",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-17T10:50:00Z",
   "tries": 1,
   "kind": "long",
@@ -2911,14 +2911,16 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/K425.md"
+  "output": "00-hq/knowledge/K425.md",
+  "reviewed": "2026-12-17T16:44:12Z",
+  "review_note": "all 5 rows ok, matches notes 41-45 in ts-dsc-sgt.json; no fact changes"
  },
  {
   "world": "b3",
   "priority": "P2",
   "status": "todo",
   "created": "2026-12-17T10:50:00Z",
-  "tries": 1,
+  "tries": 2,
   "kind": "long",
   "context_chars": 30000,
   "id": "K426",
@@ -2929,16 +2931,17 @@
   ],
   "title": "A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' Telugu lines 1-5",
   "details": "Part VIII lines 1-5 are TELUGU language methodology, exactly these: 1. Telugu: language - definitions, theories of its origin, language families; 2. Telugu: mother tongue - teaching objectives and specifications, Minimum Levels of Learning (M.L.Ls), Academic Standards, Telugu as a second language, the three-language formula; 3. Telugu: Language skills - barriers in acquiring them, steps to develop them, how the skills relate to each other; language development of children with special needs; 4. Telugu: mother tongue - curriculum, syllabus, making of textbooks, annual plan, unit plan, period plan; 5. Telugu: teaching-learning material, language laboratory, libraries, reading rooms, reference books. Write at least 16 numbered rows: n | line | fact | source | confidence. Facts a D.El.Ed/B.Ed Telugu methodology teacher would test (definitions of language, theories of origin, Dravidian family, LSRW skills, MLLs, academic standards, plan types, TLM). Mark UNVERIFIED unless you quote a named SCERT Telangana or NCERT document. Do not write facts for any other line.",
-  "updated": "2026-12-17T14:56:54Z",
+  "updated": "2026-12-17T18:45:54Z",
   "model": "gemini-3.5-flash-lite",
-  "vmodel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "runner",
   "scores": {
    "accuracy": 5,
    "usefulness": 2,
    "complete": 2,
    "rules": 2
   },
-  "vigil_notes": "FIX:\n- Reduce the list to at most 5 items (Kalpa rule: lists of 5 at most).\n- Align the output with the task request for \"lines 1-5\" only; remove extra lines.\n- Since the repo does not contain Part VIII topics, keep all facts marked UNVERIFIED but note that they are not sourced from the official syllabus.\n- Ensure each fact is a single short sentence in plain English (or Telugu if asked).\n- No invented prices, customers, results, or dates; the draft complies here."
+  "vigil_notes": "FIX: incomplete, 5 of 16 required items. Write all 16, numbered 1 to 16.",
+  "last_error": "vigil unavailable"
  },
  {
   "world": "b3",
@@ -2955,7 +2958,9 @@
    "03-kits/exam-kits/exams/ts-dsc-sgt.json"
   ],
   "title": "A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' lines 6-10",
-  "details": "Write facts only for Part VIII lines 6-10, exactly these: 6. Telugu: evaluation - Continuous Comprehensive Evaluation, tests, assessment; 7. English: Aspects of English: (a) English language – History, Nature, Importance, Principles of English as Second Language (b) Problems of Teaching / Learning English; 8. English: Objectives of Teaching English; 9. English: Multilingualism; 10. English: Phonetics. At least 16 numbered rows: n | line | fact | source | confidence. Mark UNVERIFIED unless you quote a named SCERT Telangana or NCERT document. Do not write facts for any other line."
+  "details": "Write facts only for Part VIII lines 6-10, exactly these: 6. Telugu: evaluation - Continuous Comprehensive Evaluation, tests, assessment; 7. English: Aspects of English: (a) English language – History, Nature, Importance, Principles of English as Second Language (b) Problems of Teaching / Learning English; 8. English: Objectives of Teaching English; 9. English: Multilingualism; 10. English: Phonetics. At least 16 numbered rows: n | line | fact | source | confidence. Mark UNVERIFIED unless you quote a named SCERT Telangana or NCERT document. Do not write facts for any other line.",
+  "updated": "2026-12-17T18:46:47Z",
+  "last_error": "vigil unavailable"
  },
  {
   "world": "b3",
@@ -2998,7 +3003,7 @@
   "owner": "Echo",
   "title": "Daily study tip post for exam-kit students (English + Telugu)",
   "details": "One short, friendly 'how to remember' tip (spaced recall, active recall, chunking etc.) for an AP/TS state, bank or central govt exam, in English and Telugu script. Do NOT name Japanese/Chinese methods or use their words. No syllabus facts unless they are in the repo files.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "03-kits/README.md",
    "03-kits/PLAN.md"
@@ -3016,7 +3021,9 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b3-tip-20261217.md"
+  "output": "00-hq/knowledge/R-b3-tip-20261217.md",
+  "reviewed": "2026-12-17T18:40:25Z",
+  "review_note": "Telugu typo: 'చూసకుండా' should be 'చూడకుండా'; tip itself (retrieval practice) is sound"
  },
  {
   "id": "R-b3-seo-20261217",
@@ -3025,7 +3032,7 @@
   "owner": "Sutra",
   "title": "SEO page draft for Exam kits: next 'todo' row in the content plan",
   "details": "Open CONTENT-PLAN.md, section b3. Take the first row whose status is todo and is not already drafted in 00-hq/knowledge (search the knowledge folder titles first). Write the full page: meta title 30-60 chars, meta description 70-160 chars, one H1, H2s in order, 400-800 words, an FAQ block of 3 questions, and the target words used naturally. Write English first, then the Telugu version where the plan says Telugu. Claim only what the world README says is built; use only prices that file states; give the official source for every date or law. End with a 'Sources' list. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/design/SEO-CHECKS.md",
@@ -3034,17 +3041,84 @@
   "created": "2026-12-17T00:00:00Z",
   "recurring": "seo",
   "playbook": "marketing-growth-hacker",
-  "updated": "2026-12-17T14:54:51Z",
+  "updated": "2026-12-17T18:27:23Z",
   "kind": "indic",
   "model": "qwen/qwen3.8-27b",
   "vmodel": "openai/gpt-oss-120b",
   "scores": {
-   "accuracy": 5,
-   "usefulness": 2,
-   "complete": 2,
-   "rules": 5
+   "accuracy": 2,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 3
   },
-  "tries": 1,
-  "vigil_notes": "FIX:\n- Finish the FAQ section (add remaining questions and answers).\n- Add a closing paragraph summarizing the plan and linking to the free study tracker.\n- Ensure the English version ends with a proper closing line.\n- Verify all headings are properly closed and formatted.\n- Keep the “free today” wording without any sales language."
+  "tries": 3,
+  "vigil_notes": "FIX:\n- Mark the TG TET exam dates (3–15 January 2027) as **UNVERIFIED** or rephrase to “according to the official notification (date to be confirmed)”.\n- Add an **UNVERIFIED** label next to any other facts not found in the repo (e.g., exact exam schedule if not verified).\n- Ensure any invented details are clearly flagged as UNVERIFIED to comply with Kalpa Rules."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-17T17:10:00Z",
+  "tries": 0,
+  "kind": "long",
+  "context_chars": 30000,
+  "id": "K430",
+  "owner": "Goldfish",
+  "min_items": 5,
+  "read": [
+   "03-kits/exam-kits/memory/ts-dsc-sgt.json#L729-L756"
+  ],
+  "title": "A418 goldfish review: TS DSC SGT Part VIII Telugu methodology memory notes 1-5 (a B.Ed Telugu methods lecturer's read)",
+  "details": "The excerpt holds 5 notes (language, origin theories and families; objectives, MLLs, academic standards, three-language formula; LSRW skills, barriers, special needs; curriculum, textbook, annual/unit/period plans; TLM, language lab, library, reference books), each with 'en' and 'te'. Read as a B.Ed Telugu methods lecturer (TS DSC SGT level). Write exactly 5 numbered rows, one per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu is not natural or does not match the English. Do not invent errors; write ok when it is right."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-17T18:50:00Z",
+  "tries": 0,
+  "kind": "long",
+  "context_chars": 30000,
+  "min_items": 5,
+  "id": "K431",
+  "owner": "Goldfish",
+  "read": [
+   "03-kits/exam-kits/memory/ts-dsc-sgt.json#L754-L779"
+  ],
+  "title": "A418 goldfish review: TS DSC SGT Part VIII memory notes 6-10 (Telugu CCE; English history, objectives, multilingualism, phonetics)",
+  "details": "The excerpt holds 5 notes (CCE in Telugu; history, nature, ESL principles and problems of English; objectives of teaching English; multilingualism with Census 2011 figures; English phonetics, 44 sounds), each with 'en' and 'te'. Read as a D.El.Ed/B.Ed English and Telugu methods lecturer (TS DSC SGT level). Write exactly 5 numbered rows, one per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu is not natural or does not match the English. Do not invent errors; write ok when it is right."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-17T18:50:00Z",
+  "tries": 0,
+  "kind": "long",
+  "context_chars": 30000,
+  "min_items": 5,
+  "id": "K432",
+  "owner": "Echo",
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sgt.json"
+  ],
+  "title": "A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' English lines 16-20",
+  "details": "Exact lines: 16 'English: Academic Standards/ Learning outcomes: competencies and discourses - features of discourses'; 17 'English: Lesson Planning'; 18 'English: Continuous Professional Development'; 19 'English: Using ICT in Teaching English language'; 20 'English: Evaluation in English Language, Continuous Comprehensive Evaluation (CCE), tools and techniques for evaluation, types of tests and features of a good test'. Write 5 rows per line (25 rows): n | line | fact (D.El.Ed English methodology as used in Telangana SCERT textbooks; names and years only if sure) | source or UNVERIFIED. Never guess a number."
+ },
+ {
+  "id": "R-b3-tip-20261218",
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "title": "Daily study tip post for exam-kit students (English + Telugu)",
+  "details": "One short, friendly 'how to remember' tip (spaced recall, active recall, chunking etc.) for an AP/TS state, bank or central govt exam, in English and Telugu script. Do NOT name Japanese/Chinese methods or use their words. No syllabus facts unless they are in the repo files.",
+  "status": "todo",
+  "read": [
+   "03-kits/README.md",
+   "03-kits/PLAN.md"
+  ],
+  "created": "2026-12-18T00:00:00Z",
+  "recurring": "tip",
+  "playbook": "marketing-content-creator"
  }
 ]

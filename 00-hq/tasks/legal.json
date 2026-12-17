@@ -137,20 +137,20 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-13T00:00:00Z",
   "source_task": "R-b1-post-20261213",
-  "updated": "2026-12-17T14:57:23Z",
-  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "updated": "2026-12-17T16:50:45Z",
+  "model": "gemini-3.5-flash-lite",
   "vmodel": "openai/gpt-oss-120b",
   "scores": {
-   "accuracy": 4,
-   "usefulness": 4,
-   "complete": 4,
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
    "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- Revise Finding 1: L29 is unrelated; either cite no checklist ID (or note “UNVERIFIED”) for the WhatsApp Business API claim issue, or remove the L‑id reference.\n- Clarify that mentioning “BotBhai handles bookings on WhatsApp” does not imply a Business API claim and is permissible under COMPANY FACTS.\n- Ensure the WhatsApp statement complies with the rule “No WhatsApp Business API claim (the WhatsApp number is parked)”.\n- Add Kalpa Labs’ legal name, registered address, contact email and phone to the Instagram bio/WhatsApp profile (L1 compliance).\n- Include grievance officer name, email and phone in the bio/profile as required (L2 compliance)."
+  "output": "00-hq/knowledge/L-R-b1-post-20261213.md"
  },
  {
   "id": "R-legal-pages-terms-20261217",
@@ -159,7 +159,7 @@
   "owner": "Niti",
   "title": "Terms, refund and delivery pages vs company facts (Thursday)",
   "details": "Follow your SOP. Compare every price, refund window and delivery promise on these pages with COMPANY FACTS, then check them against L1-L30. If no page follows the checklist, the pages are not built yet: list terms, refunds and shipping under Missing pages and stop.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "00-hq/agents/legal/CHECKLIST.md"
   ],
@@ -167,7 +167,18 @@
   "recurring": "pages-terms",
   "playbook": "legal-pages-keeper",
   "kind": "legal",
-  "context_chars": 34000
+  "context_chars": 34000,
+  "updated": "2026-12-17T18:42:15Z",
+  "model": "gemini-3.8-flash",
+  "vmodel": "openai/gpt-oss-120b",
+  "tries": 2,
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-legal-pages-terms-20261217.md"
  },
  {
   "id": "R-legal-claims-botbhai-20261217",
@@ -186,7 +197,16 @@
   "recurring": "claims-botbhai",
   "playbook": "claims-checker",
   "kind": "legal",
-  "context_chars": 20000
+  "context_chars": 20000,
+  "updated": "2026-12-17T18:46:57Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "line 6: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- line 6: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>",
+  "last_error": "vigil unavailable"
  },
  {
   "id": "L-R-b2-store-copy-20261212",
@@ -204,7 +224,18 @@
   "context_chars": 16000,
   "status": "todo",
   "created": "2026-12-17T00:00:00Z",
-  "source_task": "R-b2-store-copy-20261212"
+  "source_task": "R-b2-store-copy-20261212",
+  "updated": "2026-12-17T18:48:15Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 3,
+   "rules": 5
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- L1/L2/L26 findings are valid but the draft misses L7 (urgency) and L17 (superlatives) checks explicitly, though no violations found; add \"No issues found for L7, L17\" to be complete.\n- \"Lawyer read: none needed\" is risky; L1/L2/L26 involve regulatory compliance where a lawyer should verify the final implementation, so change to \"NEEDS LAWYER for final verification of L1/L2/L26 implementation\".\n- The draft states \"Facts check: match\" but does not explicitly confirm that no \"on sale\" or payment claims are present, which is a key COMPANY FACTS constraint; add explicit confirmation.\n- The draft does not mention the 5-language requirement check; while the file has 3 languages, the task implies a store listing which may need all 5, but the file only has 3. Clarify if 3 is sufficient or flag missing Hindi/Telugu/English completeness if 5 are required by KALPA RULES for chatbots (note: this is a store listing, not a chatbot, so 5 languages may not apply, but worth noting).\n- The draft is concise but could explicitly state that \"No price or refund claims\" aligns with COMPANY FACTS \"ON SALE TODAY: NOTHING\"."
  },
  {
   "id": "L-R-b5-post-20261212",
@@ -259,5 +290,59 @@
   "status": "todo",
   "created": "2026-12-17T00:00:00Z",
   "source_task": "R-hq-youtube-20261217"
+ },
+ {
+  "id": "L-R-b8-seo-20261217",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b8-seo-20261217 (b8): SEO page draft for Kalpa QR: next 'todo' row in the content plan",
+  "details": "Follow your SOP. The first file is the draft to check (written by Sutra); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b8-seo-20261217.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-18T00:00:00Z",
+  "source_task": "R-b8-seo-20261217"
+ },
+ {
+  "id": "L-R-b1-post-20261217",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b1-post-20261217 (b1): One social post draft for BotBhai (gyms, salons or real estate, rotate",
+  "details": "Follow your SOP. The first file is the draft to check (written by Kavi); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b1-post-20261217.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-18T00:00:00Z",
+  "source_task": "R-b1-post-20261217"
+ },
+ {
+  "id": "L-R-b6-insight-20261218",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b6-insight-20261218 (b6): AI FinOps + guardrails: one LinkedIn-style insight post from our consu",
+  "details": "Follow your SOP. The first file is the draft to check (written by Ledger); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b6-insight-20261218.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-18T00:00:00Z",
+  "source_task": "R-b6-insight-20261218"
  }
 ]

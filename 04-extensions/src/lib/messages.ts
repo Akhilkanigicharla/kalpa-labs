@@ -12,7 +12,7 @@ export const TYPES = new Set([
   "rest-status", "rest-set", "archive-set", "rest-now", "group-sites", "snooze-add", "snooze-list", "snooze-open", "snooze-cancel",
   "sync-set", "sync-now", "restore-mode-set", "space-list", "space-new", "space-switch", "diff", "diff-reopen",
   "export", "preview-backup", "restore-backup", "banner-dismiss",
-  "session-get", "edit-remove-tab", "edit-move-tab", "edit-merge", "edit-undo", "export-text", "star", "note-set", "save-close", "track", "insights-set", "feedback-send", "licence-set",
+  "session-get", "edit-remove-tab", "edit-move-tab", "edit-merge", "edit-undo", "export-text", "star", "note-set", "save-close", "track", "insights-set", "feedback-send", "licence-set", "licence-status", "licence-clear",
 ]);
 
 export interface Msg { type: string; id?: string; to?: string; text?: string; name?: string; wi?: number; ti?: number; url?: string; scope?: string; v?: number }

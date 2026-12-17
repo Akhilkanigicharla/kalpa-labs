@@ -2,6 +2,8 @@
 
 Each brief's verdict, newest first. Advice from repo data only; Akhil decides. Rebuilt after every run.
 
+- **D-C125** Decision brief for C125: b8 · (2 min, decide) Kalpa QR v1 (A448) makes codes that hold the → ** RECOMMEND launch – the product can “open soon” at ₹399, leveraging a clear price gap and minimal server cost, while monitoring the UNVERIFIED cost risks. (`00-hq/knowledge/D-C125.md`)
+
 - **D-C126** Decision brief for C126: b2 · (3 min, decide) JobCard web login (A174): how should a shop  → INSUFFICIENT DATA - WhatsApp per-message cost and Meta account readiness are unverified; email deliverability for target users unknown; SMS is the only fully verified cost but needs DLT. (`00-hq/knowledge/D-C126.md`)
 
 - **R-advisory-unit-economics-20261217** Unit economics and break-even per product (Thursday) → DON'T change — zero monthly cost means every rupee after payment fee is margin; the only risk is the unverified ₹199 KYC fee at sign-up (one-time, not monthly) (`00-hq/knowledge/R-advisory-unit-economics-20261217.md`)

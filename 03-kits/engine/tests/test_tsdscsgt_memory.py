@@ -479,3 +479,38 @@ def test_memory_notes_for_part_vii_social_lines_46_to_49():
         assert fact in text, fact
     assert "18 April 1951" in DOC["review"]["source"] and "1 January 2015" in DOC["review"]["source"]
     assert "Part VII Social lines 46-49 done 17 Dec 2026" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_part_viii_telugu_methodology_lines_1_to_5():
+    method = KIT["papers"][0]["sections"][7]
+    assert method["name"].startswith("Part VIII") and [n["topic"] for n in DOC["notes"][144:149]] == method["topics"][:5]
+    for n in DOC["notes"][144:149]:
+        assert 120 <= len(n["en"]) <= 1200 and 60 <= len(n["te"]) <= 1200 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][144:149])
+    for fact in ("Sapir (1921)", "bow-wow", "South-Central Dravidian", "Comparative Grammar (1856)",
+                 "classical language status in 2008", "report of 1991", "Kothari Commission (1964-66)", "adopted in 1968",
+                 "receptive", "RPwD Act 2016 lists 21 disabilities", "NCF 2005", "five formal steps",
+                 "Language laboratory", "Reference books"):
+        assert fact in text, fact
+    assert "1856" in DOC["review"]["source"] and "21 disabilities" in DOC["review"]["source"]
+    assert "Part VIII Telugu methodology lines 1-5 done 17 Dec 2026" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_part_viii_lines_6_to_10():
+    method = KIT["papers"][0]["sections"][7]
+    assert [n["topic"] for n in DOC["notes"][149:154]] == method["topics"][5:10]
+    for n in DOC["notes"][149:154]:
+        assert 120 <= len(n["en"]) <= 1200 and 60 <= len(n["te"]) <= 1200 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][149:154])
+    for fact in ("Section 29(2)(h)", "slip test", "2 February 1835", "Wood's Despatch (1854)", "Official Languages Act 1963",
+                 "habit formation", "four skills (LSRW)", "19,569", "121 languages", "Eighth Schedule",
+                 "44 sounds", "24 consonants and 20 vowels", "1886", "rising tone"):
+        assert fact in text, fact
+    assert "19,569" in DOC["review"]["source"] and "2 Feb 1835" in DOC["review"]["source"]
+    assert "Part VIII lines 6-10 done 18 Dec 2026" in DOC["review"]["open"]

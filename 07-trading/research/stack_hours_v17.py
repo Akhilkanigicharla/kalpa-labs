@@ -99,9 +99,22 @@ def lower_list(m, closed, sigs, kmax, last_hour) -> pd.DataFrame:
     return pd.concat(out, ignore_index=True)
 
 
+def events_file(m) -> str:
+    """The research event file when present; otherwise US payrolls by rule (first Friday, 08:30 New York) and the
+    ISM/ADP dates live_gates adds itself. Same file for every scenario, so the comparison stays fair."""
+    if Path(L.EVENTS).exists():
+        return L.EVENTS
+    out = []
+    for p in pd.period_range(m.index[0], m.index[-1], freq="M"):
+        fri = next(d for d in pd.date_range(p.start_time, p.end_time) if d.dayofweek == 4)
+        out.append(pd.Timestamp(f"{fri.date()} 08:30", tz="America/New_York").tz_convert("UTC"))
+    f = "/tmp/nfp_events.csv"; pd.DataFrame(dict(event_utc=out)).to_csv(f, index=False); print("event file missing: payrolls by rule only", flush=True)
+    return f
+
+
 def main(path, out_dir=None):
     out = Path(out_dir) if out_dir else HERE.parent / "reports"; out.mkdir(parents=True, exist_ok=True)
-    m = L.load(path); gs, ge = L.gates(m, extended=True); closed = N.closed_mask(m, gs, ge)
+    m = L.load(path); gs, ge = L.gates(m, events_csv=events_file(m), extended=True); closed = N.closed_mask(m, gs, ge)
     base = Q.v15_entries(m); upper = base[~base.name.isin(Q.LOWER)]; sigs = lower_signals(m)
     res = {}
     a = A.account(base, None, False, False); res["v1.6 live (research lists)"] = A.score(a)

@@ -14,8 +14,7 @@ Kalpa Labs: a one-person company in Hyderabad (Udyam MSME), CEO Akhil, building 
 - `00-hq/HANDOFF.md`: current state and the next big job. Read it first. `00-hq/APP-FACTORY.md`: the loop every world runs (queue → harness → review gate → lessons); board and lessons: `python3 00-hq/agents/factory.py status|recall|learn`.
 - `README.md`: the map of HQ + seven worlds. Each world folder has `README.md` (label card), `PLAN.md`, `research/`, `docs/`, `design/` and its code folder.
 - `00-hq/ROADMAP.md`: **the single source of what to do next.** Agent queue = your work. CEO queue = Akhil's.
-- `00-hq/PLAN.md`: company order, money and rhythm. `00-hq/LINKS.md`: artifacts, docs, scheduled tasks, accounts.
-- `00-hq/log/YYYY-MM-DD.md`: what each session did. Append, never rewrite earlier entries.
+- `00-hq/PLAN.md`: company order, money and rhythm. `00-hq/LINKS.md`: artifacts, docs, scheduled tasks, accounts. `00-hq/log/YYYY-MM-DD.md`: what each session did. Append, never rewrite earlier entries.
 - `00-hq/PROJECT-DOCS.md`: the 15 project docs (constraints, architecture, decisions, flow, handover, checklist, bugs, roadmap, rollback, dependencies, env, models, mental model…) and where each lives; new decisions go in `00-hq/DECISIONS.md`, bugs in `00-hq/BUGS.md`, model changes in `00-hq/MODELS.md`, new data flows in `00-hq/FLOW.md` (17 Dec 2026).
 - `00-hq/agents/`: the 300-agent registry and orchestrator (`node 00-hq/agents/run.js today`), and the roadmap task engine (`node 00-hq/agents/tasks.js next|list|show|validate|stats`).
 - `00-hq/vendor/`: unmodified MIT open source we rely on (Superpowers skills). `.claude/skills/short-answers/`: how to write to Akhil.

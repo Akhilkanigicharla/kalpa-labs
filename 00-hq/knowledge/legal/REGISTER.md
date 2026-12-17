@@ -2,6 +2,31 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-R-b6-insight-20261218 · Legal check of R-b6-insight-20261218 (b6): AI FinOps + guardrails: one LinkedIn-style insi
+_2026-12-17T22:41:46Z · `00-hq/knowledge/L-R-b6-insight-20261218.md`_
+- 1. P0 · L1 · MISSING: legal name, address, email, and phone in the footer. · Rule: Identity: Legal name, address, email, phone in footer · Fix: Add a footer line with Kalpa Labs contact details.
+- 2. P0 · L2 · MISSING: Grievance Officer name and contact details. · Rule: Grievance: Officer name and contact; 48 h / 1 month · Fix: Add Grievance Officer details.
+- 3. P1 · L11 · "Kalpa Labs offers a free AI bill audit for three pilot businesses looking to review spend and safety setup." · Rule: Disguised ads: Ads styled as news or reviews are labelled · Fix: Label the promotional offer clearly as an advertisement or sponsored post.
+
+### L-R-b8-seo-20261217 · Legal check of R-b8-seo-20261217 (b8): SEO page draft for Kalpa QR: next 'todo' row in the
+_2026-12-17T22:34:28Z · `00-hq/knowledge/L-R-b8-seo-20261217.md`_
+- 1. P0 · L1 · MISSING: legal name, address, email, and phone in the footer · Rule: Display legal entity details in footer · Fix: Add footer with Kalpa Labs contact details.
+- 2. P0 · L2 · MISSING: Grievance Officer name and contact details · Rule: Publish grievance contact info · Fix: Add Grievance Officer details.
+
+### L-R-hq-youtube-20261217 · Legal check of R-hq-youtube-20261217 (hq): YouTube Short script for @KalpaLabs: this week'
+_2026-12-17T22:21:48Z · `00-hq/knowledge/L-R-hq-youtube-20261217.md`_
+- 1. P0 · L1 · MISSING: legal name, address, email, and phone in footer · Rule: Display legal entity name, geographic address, email, and telephone number · Fix: Add a footer block with Kalpa Labs contact details.
+- 2. P0 · L2 · MISSING: Grievance Officer name and contact details · Rule: Publish Grievance Officer name and contact details with resolution timelines · Fix: Add Grievance Officer contact info to the footer.
+- 3. P1 · L18 · MISSING: educational outcome disclaimer · Rule: Edtech content must not guarantee selection or outcomes · Fix: Add a note stating that study tools do not guarantee exam qualification.
+
+### L-R-b4-faq-20261212 · Legal check of R-b4-faq-20261212 (b4): Customer FAQ for Tab Lifeboat: 5 questions a first-
+_2026-12-17T22:16:34Z · `00-hq/knowledge/L-R-b4-faq-20261212.md`_
+- 1. P0 · L3 · "Free tier – up to 5 uses per day." · Rule: Pricing and limits must match company facts exactly · Fix: Free plan: 3 spaces (per COMPANY FACTS).
+- 2. P0 · L3 · "Pro tier – $3 – $5 per month, paid through Dodo Payments." · Rule: Prices and payment partners must match COMPANY FACTS; payment keys and Dodo are unverified/not live · Fix: Pro tier: $2.99 a month (₹149) [UNVERIFIED payment partner].
+- 3. P0 · L1 · MISSING: Legal name, address, email, and phone in footer · Rule: Footer must contain entity contact details · Fix: Add Kalpa Labs legal footer.
+- 4. P0 · L2 · MISSING: Grievance officer name and contact details · Rule: FAQ or support pages must list grievance officer · Fix: Add grievance officer details.
+- Lawyer read: NEEDS LAWYER - involves data storage scope, SaaS terms, and unverified third-party payment integration.
+
 ### L-R-b5-post-20261212 · Legal check of R-b5-post-20261212 (b5): Telugu Deals: one channel post template for today'
 _2026-12-17T21:33:32Z · `00-hq/knowledge/L-R-b5-post-20261212.md`_
 - 1. P0 · L1 · MISSING: Kalpa Labs legal name, address, email, and phone in the template footer · Rule: Display identity details in footer · Fix: Add footer line with Kalpa Labs contact details

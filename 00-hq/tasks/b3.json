@@ -2958,15 +2958,15 @@
   ],
   "title": "A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' lines 6-10",
   "details": "Write facts only for Part VIII lines 6-10, exactly these: 6. Telugu: evaluation - Continuous Comprehensive Evaluation, tests, assessment; 7. English: Aspects of English: (a) English language – History, Nature, Importance, Principles of English as Second Language (b) Problems of Teaching / Learning English; 8. English: Objectives of Teaching English; 9. English: Multilingualism; 10. English: Phonetics. At least 16 numbered rows: n | line | fact | source | confidence. Mark UNVERIFIED unless you quote a named SCERT Telangana or NCERT document. Do not write facts for any other line.",
-  "updated": "2026-12-17T21:58:28Z",
+  "updated": "2026-12-17T22:41:21Z",
   "last_error": "vigil unavailable"
  },
  {
   "world": "b3",
   "priority": "P2",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-17T13:00:00Z",
-  "tries": 1,
+  "tries": 2,
   "kind": "long",
   "context_chars": 30000,
   "id": "K428",
@@ -2977,16 +2977,16 @@
   ],
   "title": "A418 goldfish review: TS DSC SGT Part VII Social memory notes 46-49 (an economics teacher's read)",
   "details": "The excerpt holds 4 notes (growth and development; Indian economy before/after independence, sectors, population; HRD, agriculture, land reforms, Green Revolution; industry, services, poverty/unemployment, planning, disasters), each with 'en' and 'te'. Read as a school economics teacher (SCERT Telangana Classes 9-10). Write exactly 4 numbered rows, one per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu does not match the English. Do not invent errors; write ok when it is right.",
-  "updated": "2026-12-17T21:59:19Z",
+  "updated": "2026-12-17T22:17:18Z",
   "model": "gemini-3.5-flash-lite",
-  "vmodel": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 3,
-   "complete": 2,
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
    "rules": 5
   },
-  "vigil_notes": "FIX:\n- Change “pages 36–40” to “pages 46–49” to match the task request.\n- Verify the note numbering; if the notes correspond to the four topics in the repo, label them as “Note 46”, “Note 47”, etc., or mark any uncertain mapping with UNVERIFIED.\n- Add a brief statement that the review is for an economics teacher’s read, confirming the audience.\n- Ensure any factual claim not directly in the repo (e.g., “The Telugu translations match the English text accurately”) is marked UNVERIFIED if you cannot confirm it.\n- Keep the rating and overall tone, but remove any invented specifics not supported by the repo."
+  "output": "00-hq/knowledge/K428.md"
  },
  {
   "world": "b3",
@@ -3003,7 +3003,9 @@
    "03-kits/exam-kits/exams/ts-dsc-sgt.json"
   ],
   "title": "A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' English lines 11-15",
-  "details": "Exact lines: 11 'English: Development of Language skills: (a) Listening, Speaking, Reading & Writing (LSRW) (b) Communicative skills'; 12 'English: Approaches, Methods and Techniques of Teaching English, Remedial Teaching'; 13 'English: Teaching of Structures and Vocabulary items'; 14 'English: Teaching Learning Materials in English'; 15 'English: Curriculum & Textbooks'. Write 5 rows per line (25 rows): n | line | fact (D.El.Ed English methodology: e.g. Direct Method, Structural Approach, CLT, names and years only if sure) | source or UNVERIFIED | confidence. Only these 5 lines; nothing on general pedagogy."
+  "details": "Exact lines: 11 'English: Development of Language skills: (a) Listening, Speaking, Reading & Writing (LSRW) (b) Communicative skills'; 12 'English: Approaches, Methods and Techniques of Teaching English, Remedial Teaching'; 13 'English: Teaching of Structures and Vocabulary items'; 14 'English: Teaching Learning Materials in English'; 15 'English: Curriculum & Textbooks'. Write 5 rows per line (25 rows): n | line | fact (D.El.Ed English methodology: e.g. Direct Method, Structural Approach, CLT, names and years only if sure) | source or UNVERIFIED | confidence. Only these 5 lines; nothing on general pedagogy.",
+  "updated": "2026-12-17T22:42:40Z",
+  "last_error": "vigil unavailable"
  },
  {
   "id": "R-b3-tip-20261217",

@@ -187,7 +187,7 @@
   "owner": "Satya",
   "title": "Claims and dark-patterns check: BotBhai add-on pages (Thursday)",
   "details": "Follow your SOP. Check the add-on pages for unbacked results, WhatsApp claims (the number is parked), price and renewal wording.",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "00-hq/agents/legal/CHECKLIST.md",
    "00-hq/site/botbhai/add-ons/index.html",
@@ -198,15 +198,14 @@
   "playbook": "claims-checker",
   "kind": "legal",
   "context_chars": 20000,
-  "updated": "2026-12-17T21:58:13Z",
+  "updated": "2026-12-17T22:33:07Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "facts_check",
   "lint_last": [
-   "line 6: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>"
+   "line 3: the quoted words \"Each business starts with a free 14-day pilot, and\" are not in the file reviewed; copy them exactly or drop the finding"
   ],
-  "tries": 1,
-  "vigil_notes": "FIX:\n- line 6: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>",
-  "last_error": "vigil unavailable"
+  "tries": 3,
+  "vigil_notes": "FIX:\n- line 3: the quoted words \"Each business starts with a free 14-day pilot, and\" are not in the file reviewed; copy them exactly or drop the finding"
  },
  {
   "id": "L-R-b2-store-copy-20261212",
@@ -280,17 +279,20 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-17T00:00:00Z",
   "source_task": "R-b4-faq-20261212",
-  "updated": "2026-12-17T21:59:02Z",
+  "updated": "2026-12-17T22:16:34Z",
   "model": "gemini-3.5-flash-lite",
-  "vmodel": "facts_check",
-  "lint_last": [
-   "line 4: the quoted words \"Grievance officer name and contact\" are not in the file reviewed; copy them exactly or drop the finding"
-  ],
-  "tries": 1,
-  "vigil_notes": "FIX:\n- line 4: the quoted words \"Grievance officer name and contact\" are not in the file reviewed; copy them exactly or drop the finding"
+  "vmodel": "qwen/qwen3.8-27b",
+  "tries": 2,
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-R-b4-faq-20261212.md"
  },
  {
   "id": "L-R-hq-youtube-20261217",
@@ -306,9 +308,19 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-17T00:00:00Z",
-  "source_task": "R-hq-youtube-20261217"
+  "source_task": "R-hq-youtube-20261217",
+  "updated": "2026-12-17T22:21:48Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-R-hq-youtube-20261217.md"
  },
  {
   "id": "L-R-b8-seo-20261217",
@@ -324,9 +336,19 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-18T00:00:00Z",
-  "source_task": "R-b8-seo-20261217"
+  "source_task": "R-b8-seo-20261217",
+  "updated": "2026-12-17T22:34:28Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-R-b8-seo-20261217.md"
  },
  {
   "id": "L-R-b1-post-20261217",
@@ -344,7 +366,18 @@
   "context_chars": 16000,
   "status": "todo",
   "created": "2026-12-18T00:00:00Z",
-  "source_task": "R-b1-post-20261217"
+  "source_task": "R-b1-post-20261217",
+  "updated": "2026-12-17T22:40:29Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 3,
+   "complete": 2,
+   "rules": 2
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- L1/L2: Do not flag social media posts for missing website footer details (L1/L2 apply to e-commerce sites, not Instagram/WhatsApp status).\n- L7: Flag \"Pilot opens soon\" as P0 (L7) because it lacks a specific date, violating the \"true and dated\" requirement.\n- L29: Flag \"WhatsApp\" mentions as P0 (L29) because COMPANY FACTS states \"No WhatsApp Business API claim\" and the number is parked; the post implies active WhatsApp functionality.\n- L26/L27: Flag missing privacy/consent notice (L26/L27) for collecting user data via the bot, as the post promotes a data-collecting service without a privacy link.\n- Accuracy: Remove \"Lawyer read: none needed\" if any finding implies a legal conclusion; ensure \"no issue found\" is not used for the flagged items."
  },
  {
   "id": "L-R-b6-insight-20261218",
@@ -360,9 +393,19 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-18T00:00:00Z",
-  "source_task": "R-b6-insight-20261218"
+  "source_task": "R-b6-insight-20261218",
+  "updated": "2026-12-17T22:41:46Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-R-b6-insight-20261218.md"
  },
  {
   "id": "L-R-b5-seo-20261218",
@@ -381,5 +424,23 @@
   "status": "todo",
   "created": "2026-12-18T00:00:00Z",
   "source_task": "R-b5-seo-20261218"
+ },
+ {
+  "id": "R-legal-claims-lifeboat-20261218",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Satya",
+  "title": "Claims and subscription-trap check: Tab Lifeboat store listing (Friday)",
+  "details": "Follow your SOP. Weekly and monthly Pro plans renew: check renewal, cancel and refund wording (L8, L9) and every claim in the listing.",
+  "status": "todo",
+  "read": [
+   "00-hq/agents/legal/CHECKLIST.md",
+   "04-extensions/store/listing.md"
+  ],
+  "created": "2026-12-18T00:00:00Z",
+  "recurring": "claims-lifeboat",
+  "playbook": "claims-checker",
+  "kind": "legal",
+  "context_chars": 16000
  }
 ]

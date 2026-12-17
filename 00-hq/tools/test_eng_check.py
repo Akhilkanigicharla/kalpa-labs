@@ -228,6 +228,29 @@ def test_injection_rules(tmp_path):   # A428 rules 14-17, JS + Python, one bad l
     assert e.web_hits(goodpy, True, e.INJ_PY) == []
     assert e.inj_row([], [goodpy], e.INJ_PY)[1] == "PASS"
 
+def test_user_break_rules(tmp_path):   # rows 114-123 (17 Dec 2026 reels): one bad file per rule and a safe twin
+    def f(name, text):
+        q = tmp_path / name
+        q.write_text(text, encoding="utf-8")
+        return q
+    rows = lambda browser, server, pages=(): {r[0].split(" (")[0]: r[1] for r in e.users_rows(browser, server, pages)}
+    bad = rows([f("ui.js", "const ok = /^[a-zA-Z ]+$/.test(name);\nconst em = /^[^@]+@[^@]+\\.[a-z]{2,4}$/;")],
+               [f("api.js", "const r = await db(`users?email=eq.${email}`);\n"
+                            "headers['Access-Control-Allow-Origin'] = '*'; const a = event.headers.authorization;\n"
+                            "app.run(debug=True)")],
+               [f("up.html", '<input type="file" accept="image/jpeg,image/png">')])
+    assert bad == {"Email Normalisation": "WARN", "Real Names": "WARN", "Relay and Alias Emails": "WARN",
+                   "CORS Lockdown": "WARN", "Debug Mode Off in Production": "FAIL", "Phone Photo Uploads": "WARN"}, bad
+    good = rows([f("ui2.js", "const ok = name.trim().length > 0 && name.length < 80;\nconst em = /^[^@]+@[^@]+\\.[^@]{2,}$/;")],
+                [f("api2.js", "const r = await db(`users?email=eq.${email.trim().toLowerCase()}`);\n"
+                              "const pub = { 'Access-Control-Allow-Origin': '*' };   // website chat, no login\n")],
+                [f("up2.html", '<input type="file" accept="image/*">'), f("up3.html", '<input type="file" accept="image/jpeg,image/heic">')])
+    assert set(good.values()) == {"PASS"}, good
+    sql = f("b.sql", "insert into storage.buckets (id, name, public) values ('kits', 'kits', true);\n")
+    assert ("STORAGE-PUBLIC", "b.sql", 1) in e.sql_hits([sql])
+    assert not [h for h in e.sql_hits([f("c.sql", "insert into storage.buckets (id, name, public) values ('kits', 'kits', false);\n")]) if h[0] == "STORAGE-PUBLIC"]
+
+
 if __name__ == "__main__":   # CI runs this file with plain python3 (quality.yml), so give tmp_path tests a folder
     import inspect, tempfile
     tests = [(n, f) for n, f in list(globals().items()) if n.startswith("test_") and callable(f)]

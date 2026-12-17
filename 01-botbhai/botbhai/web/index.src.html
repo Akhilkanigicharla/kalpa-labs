@@ -144,7 +144,7 @@ td.mono{font-family:var(--f-mono);font-size:12.5px}
 .sample{font-size:11px;color:var(--muted)}
 .note{font-size:13px;color:var(--muted);margin:0}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--hero);color:var(--hero-fg);border:1px solid var(--gold);padding:12px 16px;border-radius:999px;max-width:calc(100vw - 32px);font-weight:600;font-size:14px;z-index:9}
-pre{background:var(--soft);border:1px solid var(--line);border-radius:var(--r-m);padding:12px;overflow-x:auto;font:12.5px/1.55 var(--f-mono);margin:0}
+pre{font-variant-numeric:slashed-zero;background:var(--soft);border:1px solid var(--line);border-radius:var(--r-m);padding:12px;overflow-x:auto;font:12.5px/1.55 var(--f-mono);margin:0}
 .steps{display:grid;gap:12px;margin:0;padding:0;list-style:none;counter-reset:s}
 .steps li{counter-increment:s;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start}
 .steps li::before{content:counter(s);width:26px;height:26px;border-radius:50%;background:var(--hero);color:var(--gold);display:grid;place-items:center;font:600 13px var(--f-mono);box-shadow:0 0 0 2px var(--gold)}
@@ -172,7 +172,7 @@ footer{color:var(--muted);font-size:12.5px}
 .crow>span{padding:10px 12px;overflow-wrap:anywhere}.crow>span:last-child{color:var(--fg);font-weight:600}.crow [role=rowheader]{color:var(--muted)}
 .chead{background:var(--soft,var(--bg));font-weight:600}
 @media (max-width:520px){.crow{grid-template-columns:1fr 1fr}.crow [role=rowheader]{grid-column:1/-1;padding-bottom:0;font-size:12.5px}.chead [role=columnheader]:first-child{display:none}}
-body.embed{padding:0}body.embed header,body.embed .console,body.embed footer,body.embed .offer{display:none}body.embed .grid{grid-template-columns:minmax(0,1fr)}body.embed .phone{height:100vh;max-height:none;border:0;border-radius:0}
+body.embed{padding:0}body.embed header,body.embed .console,body.embed footer,body.embed .offer{display:none}body.embed .grid{grid-template-columns:minmax(0,1fr)}body.embed .phone{height:100vh;height:100svh;max-height:none;border:0;border-radius:0}
 </style>
 
 <div class="wrap">

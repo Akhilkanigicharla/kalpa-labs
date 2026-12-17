@@ -12,9 +12,9 @@ def _kv(name):
 
 def test_v17_is_v16_with_stacking_and_all_hours():
     a, b = _kv("Demo_v16_alltf_10K.set"), _kv("Demo_v17_stack_10K.set")
-    assert set(b) - set(a) == {"inp_MixMaxPerSetup"} and set(a) <= set(b)
+    assert set(b) - set(a) == {"inp_MixMaxPerSetup", "inp_MixMinLotRiskX"} and set(a) <= set(b)
     changed = {k: b[k] for k in b if a.get(k) != b[k]}
-    assert changed == {"inp_MixMaxPerSetup": "2", "inp_DonchLastEntryHour": "23"}
+    assert changed == {"inp_MixMaxPerSetup": "2", "inp_DonchLastEntryHour": "23", "inp_MixMinLotRiskX": "2.0"}   # A499: 2x, Akhil 18 Dec
     for k, v in {"inp_MixRiskPct": "0.30", "inp_DailyLossLimit": "150", "inp_PropDailyStopPct": "1.5",
                  "inp_MixMLGate": "true", "inp_MixBrainAll": "true", "inp_DryRun": "false"}.items():
         assert b[k] == v, k
@@ -40,3 +40,9 @@ def test_stacked_trades_all_get_the_exit():
 def test_deploy_offers_v17():
     wf = (ROOT.parent / ".github" / "workflows" / "gold-bot-deploy.yml").read_text()
     assert "Demo_v17_stack_10K.set" in wf
+
+
+def test_min_lot_rule_default_and_bounds():
+    """A499: the 0.01-lot rule was fixed at 1.5x the budget; now an input, default 1.5, clamped to 1-3x."""
+    assert "input double   inp_MixMinLotRiskX = 1.5;" in MIX
+    assert MIX.count("MathMax(1.0, MathMin(3.0, inp_MixMinLotRiskX))") == 2 and "<= 1.5 * target" not in MIX

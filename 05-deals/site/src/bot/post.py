@@ -211,9 +211,24 @@ def due(deals: list[Deal], sent: set[str], now: datetime) -> tuple[list[Deal], l
     return to_post, too_late
 
 
+BUTTON = "🛒 ఆఫర్ చూడండి / Open the offer"
+
+
+def shape(text: str) -> dict:
+    """17 Dec 2026: posts showed 200-character tracking links as raw text. When the last line is the deal link alone, it
+    becomes a tap button and the preview card instead; the text keeps every disclosure line. Anything else goes as is."""
+    lines = text.rstrip("\n").split("\n")
+    last = lines[-1].strip() if lines else ""
+    if len(lines) < 2 or not re.fullmatch(r"https://\S+", last) or link_problem(last):
+        return {"text": text}
+    return {"text": "\n".join(lines[:-1]).rstrip(),
+            "reply_markup": json.dumps({"inline_keyboard": [[{"text": BUTTON, "url": last}]]}),
+            "link_preview_options": json.dumps({"url": last, "prefer_large_media": True})}
+
+
 def telegram_send(token: str, chat_id: str, text: str) -> dict:
     url = f"https://api.telegram.org/bot{token}/sendMessage"
-    body = urllib.parse.urlencode({"chat_id": chat_id, "text": text}).encode()
+    body = urllib.parse.urlencode({"chat_id": chat_id, **shape(text)}).encode()
     with urllib.request.urlopen(urllib.request.Request(url, data=body), timeout=20) as r:
         reply = json.loads(r.read().decode())
     if not reply.get("ok"):

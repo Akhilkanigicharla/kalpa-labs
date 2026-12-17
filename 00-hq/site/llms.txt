@@ -16,5 +16,10 @@
 - [TGPSC Group 3 kit](https://kalpalabs.dpdns.org/kits/tgpsc-group3/)
 - [SSC CGL kit](https://kalpalabs.dpdns.org/kits/ssc-cgl/)
 - [GATE 2027 CS kit](https://kalpalabs.dpdns.org/kits/gate-2027-cs/)
+- [Free exam memory notes](https://kalpalabs.dpdns.org/kits/notes/): checked notes for each syllabus line, Telugu and English for Telangana exams.
+- [TGPSC Group 2 notes](https://kalpalabs.dpdns.org/kits/notes/tgpsc-group2/)
+- [TGPSC Group 3 notes](https://kalpalabs.dpdns.org/kits/notes/tgpsc-group3/)
+- [SSC CGL notes](https://kalpalabs.dpdns.org/kits/notes/ssc-cgl/)
+- [GATE CS notes](https://kalpalabs.dpdns.org/kits/notes/gate-2027-cs/)
 - [UPSC CSE 2027 kit](https://kalpalabs.dpdns.org/kits/upsc-cse-2027/)
 - [Salary Tax and SIP Planner 2026-27](https://kalpalabs.dpdns.org/kits/tax-sip-2026-27/)

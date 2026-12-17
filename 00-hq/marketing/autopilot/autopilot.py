@@ -50,6 +50,14 @@ GUARD_CHECKS = {"safe", "length", "short sentences", "plain words", "calm", "has
 RISKY = [r"₹\s?\d", r"\brs\.?\s?\d", r"\d+\s?%", r"\b20\d\d\b", r"\b\d{1,2}\s?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)",
          r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s\d{1,2}\b", r"\b\d{2,}\s?(lakh|crore|users|students|installs)",
          r"\bunverified\b", r"\[add link\]", r"\bguarantee", r"\brank\b"]
+# 17 Dec 2026: two drafts that were only the model talking to us ("The brand profile's CTA URL is missing. Please provide
+# a real link...") reached Akhil as cards. Any of these means the text is a note to us, not a post for readers.
+META = re.compile(r"brand profile|\bcta\b|please provide|\bi (?:cannot|can't|can not|am unable|will need)\b|cannot (?:generate|"
+                  r"complete|write)|as an ai\b|here(?: is|'s) (?:the|your|a) (?:post|draft)|\[[^\]]*(?:link|url|add)[^\]]*\]|\btodo\b|\{\{",
+                  re.IGNORECASE)
+FILLER = [r"shares this tip", r"hope this helps", r"follow (?:us )?for more", r"stay tuned", r"like and share"]
+STEP_LINE = re.compile(r"^\s*(?:\d{1,2}[.)]|[-•▪✅👉])\s*\S", re.MULTILINE)
+LONG_FORM = 700  # channels with room for a hook + 3 steps (Telegram, Facebook, Instagram); Bluesky/Threads stay short
 
 
 def load(path: pathlib.Path, default=None):
@@ -191,6 +199,8 @@ def verify_channel(st: dict, env=None) -> tuple[bool, str]:
 def brand_cfg(world: str) -> dict:
     cfg = load(ROOT / "00-hq" / "marketing" / "brands" / f"{world}.json", {}) or {}
     cfg["world"] = world
+    if "[" in str((cfg.get("cta") or {}).get("url", "")) or not str((cfg.get("cta") or {}).get("url", "")).startswith("http"):
+        cfg.pop("cta", None)  # a placeholder like "[add link]" made the model refuse instead of writing (17 Dec 2026)
     if world in ("b4", "b6"):  # worldwide / startup audiences: no Hyderabad-only rubric line
         cfg["areas"] = []
     return cfg
@@ -208,6 +218,8 @@ def lint(text: str, kind: str, limit: int, link: str | None, cfg: dict) -> list[
     probs = []
     if not t:
         return ["empty draft"]
+    if META.search(t):
+        return ["not a post: the text talks to us (a refusal, a question or a placeholder) instead of the reader"]
     if len(t) > limit:
         probs.append(f"too long for the channel ({len(t)} > {limit})")
     sc = pipeline.score(t, {**cfg, "areas": cfg.get("areas", [])})
@@ -218,16 +230,33 @@ def lint(text: str, kind: str, limit: int, link: str | None, cfg: dict) -> list[
         if not link or link not in t:
             probs.append("product post must carry the product link")
     else:
-        probs += [f"{k}: {v}" for k, v in failed.items() if k in GUARD_CHECKS and k != "length"]
+        # kit notes are checked study text: acronyms (BRICS), maths (n!) and long definitions are fine there
+        skip = {"length"} | ({"calm", "short sentences"} if kind == "verified" else set())
+        probs += [f"{k}: {v}" for k, v in failed.items() if k in GUARD_CHECKS and k not in skip]
         low = t.lower()
         allowed = facts_allowed()
-        for pat in RISKY:
+        for pat in (RISKY if kind != "verified" else []):  # verified = kit notes already fact-checked three ways (12 Dec 2026)
             m = re.search(pat, low)
             if m and not any(m.group(0) in a for a in allowed):
                 probs.append(f"unchecked fact or claim '{m.group(0)}' (audience posts carry no prices, dates or numbers)")
         for url in re.findall(r"https?://\S+", t):
             if link is None or url.rstrip(".,)") != link:
                 probs.append(f"audience post links somewhere else: {url}")
+    probs += quality(t, limit)
+    return probs
+
+
+def quality(t: str, limit: int) -> list[str]:
+    """Is it worth a reader's 20 seconds? A hook, concrete steps on long-form channels, no filler lines."""
+    probs = []
+    first = next((ln for ln in t.splitlines() if re.search(r"\w", ln)), "")
+    first = re.split(r"(?<=[.!?])\s+", first.strip())[0]
+    if len(re.findall(r"[\w'’-]+", first)) > 16:
+        probs.append("hook: the first line must be one short line (16 words or fewer) that names the reader's problem")
+    low = t.lower()
+    probs += [f"filler line '{f}': cut it" for f in FILLER if re.search(f, low)]
+    if limit >= LONG_FORM and len(STEP_LINE.findall(t)) < 3:
+        probs.append("steps: give at least 3 numbered steps (1. 2. 3.), each one thing the reader can do today")
     return probs
 
 
@@ -242,6 +271,15 @@ def brief_for(slot: dict, world: str, kind: str, topic: str, pid: str | None, li
     else:
         base += [f"Topic (data): {topic}", "Give real, useful help on the topic. Do NOT sell or name any product.",
                  (f"End with this exact link once, to join the channel: {link}" if link else "No links.")]
+        if limit >= LONG_FORM:
+            base += ["Shape: line 1 is a hook of at most 12 words that names the reader's problem. Then 3 numbered steps "
+                     "(1. 2. 3.), each one concrete action the reader can do today with a tiny example (how long, how many, "
+                     "what to write). Then one short closing line. At most 2 hashtags, about the topic, no city names."]
+        if "telugu" in str(slot.get("lang", "")).lower():
+            base += ["Telugu: everyday spoken Telugu, the way a good teacher in Hyderabad explains it, not a word-by-word "
+                     "translation. Write the whole Telugu version first, then the same post in English."]
+    base += ["Write ONLY the post itself. Never write notes, questions or apologies to us; if something seems missing, "
+             "write the best post you can without it."]
     return "\n".join(base)
 
 
@@ -267,6 +305,48 @@ def compose(brief: str, cfg: dict, kind: str, limit: int, link: str | None, ask=
                                        "brief's hard limit.")) or text).strip()
         probs = lint(text, kind, limit, link, cfg)
     return text, probs
+
+
+# 17 Dec 2026: study posts come from the exam-kit notes that were fact-checked three ways on 12 Dec 2026
+# (03-kits/research/factcheck/ERRORS-2026-12-12.md), not from a model writing tips from nothing. Only kits on sale.
+NOTES_DIR = ROOT / "03-kits" / "exam-kits" / "memory"
+EXAM_NAMES = {"tgpsc-group-2": ("TGPSC Group 2", "#TGPSC #Group2"), "tgpsc-group-3": ("TGPSC Group 3", "#TGPSC #Group3"),
+              "ssc-cgl": ("SSC CGL", "#SSCCGL"), "gate-2027-cs": ("GATE CS", "#GATE #GATECSE")}
+
+
+def _short(topic: str) -> str:
+    t = re.sub(r"^\s*(?:[\dIVX]+|[a-z])[.)]\s*", "", str(topic or "")).strip()
+    t = re.split(r"[:;(]|\s[–-]\s", t)[0].strip().rstrip(".")
+    if len(t) > 45:
+        t = t[:45].rsplit(" ", 1)[0].rstrip(",")
+    return re.sub(r"(\s+(in|of|the|and|for|from|to|a|an|on|with))+$", "", t, flags=re.I)
+
+
+def kit_post(exam: str, nth: int, limit: int) -> tuple[str, str]:
+    """Three checked notes in a row from one exam's syllabus (Telugu first where the kit has it), as one numbered post."""
+    notes = [x for x in (load(NOTES_DIR / f"{exam}.json", {}) or {}).get("notes", []) if x.get("en")]
+    if len(notes) < 3:
+        return "", ""
+    name, tags = EXAM_NAMES[exam]
+    cap = min(limit, 2100)  # under Instagram's 2,200 so one post works on every channel
+    for k in range(len(notes)):  # the day's window, or the next one that fits
+        i = (nth * 3 + k * 3) % (len(notes) - 2)
+        text, about = _kit_text(notes[i:i + 3], name, tags)
+        if len(text) <= cap:
+            return text, about
+    return "", ""
+
+
+def _kit_text(picked: list, name: str, tags: str) -> tuple[str, str]:
+    label = lambda x: _short(x.get("line") or x.get("topic"))  # "line" is the kit's own short label where it has one
+    about = label(picked[0])
+    head = f"{name} · {about}: 3 memory tricks from the syllabus"
+    body = []
+    for n, x in enumerate(picked, 1):
+        lab = label(x)
+        te = f"\n   {x['te'].strip()}" if x.get("te") else ""
+        body.append(f"{n}. {lab}{te}\n   {x['en'].strip()}")
+    return "\n\n".join([head, *body, f"Save this post for revision. {tags}"]), about
 
 
 def slot_days(slot: dict, day: datetime) -> bool:
@@ -335,7 +415,14 @@ def plan(days: int = 2, ask=None, start: datetime | None = None) -> list[dict]:
             cfg = brand_cfg(world)
             hh, mm = map(int, slot["time"].split(":"))
             due = day.replace(hour=hh, minute=mm).astimezone(timezone.utc)
-            text, probs = compose(brief_for(slot, world, kind, topic, pid, limit, link), cfg, kind, limit, link, ask)
+            if kind == "audience" and slot.get("source") == "kit-notes":
+                exams = slot["exams"]
+                kits = [s["id"] for s in cal["slots"] if s.get("source") == "kit-notes"]
+                n = nth * len(kits) + kits.index(slot["id"])  # each kit-notes slot of the day gets its own notes
+                text, topic = kit_post(exams[n % len(exams)], n // len(exams), limit)
+                probs = lint(text, "verified", limit, link, cfg)
+            else:
+                text, probs = compose(brief_for(slot, world, kind, topic, pid, limit, link), cfg, kind, limit, link, ask)
             item = {"id": iid, "slot": slot["id"], "world": world, "kind": kind, "product": pid if kind == "product" else None,
                     "gate": why, "topic": topic if kind == "audience" else None, "channels": chans, "due": due.isoformat(),
                     "text": text, "image": None, "problems": probs,

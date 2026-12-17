@@ -67,7 +67,8 @@ export const CHECKS = [
   ['buzzwords', 'Generic buzzword copy', (t, c) => c.copy(t).match(BUZZ) || []],
   ['serif-italic-accent', 'Serif italics for accent words', t => /<h[12][^>]*>[^<]*<(em|i)\b/i.test(t) && /(em|i)\s*\{[^}]*font-style\s*:\s*italic/i.test(t) ? ['italic accent in heading'] : []],
   ['grotesk-instrument', 'Space Grotesk + Instrument Serif', t => /(Space Grotesk|Space\+Grotesk|Instrument Serif|Instrument\+Serif)/i.test(t) ? ['font pair'] : []],
-  ['grain-texture', 'Grain texture over a gradient', t => /(feTurbulence|\bgrain\b|noise\.(png|svg))/i.test(t) ? ['grain'] : []],
+  // markup and CSS only: study notes say "food grain" in prose (17 Dec 2026), which is not a texture
+  ['grain-texture', 'Grain texture over a gradient', t => /(feTurbulence|(class|id)\s*=\s*["'][^"']*\bgrain\b|\.grain\b|url\([^)]*(grain|noise)|noise\.(png|svg))/i.test(t) ? ['grain'] : []],
 ];
 // per-site limits: em dashes / buzzwords / spacing are counted, the rest fail on any hit
 const LIMITS = {};

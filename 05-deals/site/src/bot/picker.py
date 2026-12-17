@@ -222,7 +222,15 @@ def score(o: dict, store: str, day: date, rates: dict) -> float:
     except ValueError:
         age = 99
     s = verdict.rate_for({"store": store}, rates) * 10 + pct / 2 + max(0, 14 - age)
-    return s + (8 if o.get("coupon_code") else 0)  # Tata CLiQ pays only on Cuelinks or on-site coupons
+    return s + (8 if o.get("coupon_code") else 0) - (12 if vague_landing(o) else 0)  # Tata CLiQ pays only on coupons
+
+
+def vague_landing(o: dict) -> bool:
+    """17 Dec 2026: posts that open a store's home page or a search page read as ads, not deals. Prefer offers that
+    land on one sale collection or carry a coupon code."""
+    q = dict(offers.campaigns.urllib.parse.parse_qsl(offers.campaigns.urllib.parse.urlsplit(str(o.get("tracking_url") or "")).query))
+    dest = offers.campaigns.urllib.parse.urlsplit(q.get("url", ""))
+    return dest.path in ("", "/") or "/search" in dest.path or "text=" in dest.query
 
 
 def auto_deals(day: date, env: dict, out=print, get=campaigns.get, chat=_chat, hop=affiliate._next_hop,

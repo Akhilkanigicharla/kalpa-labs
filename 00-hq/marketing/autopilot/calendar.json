@@ -1,19 +1,148 @@
 {
  "_note": "What the marketing agents post, when (IST), and where. kind is decided per day: a product post only when that product passes the gate (products.json) and the day is a product day (every product_every-th occurrence); otherwise an audience post (useful tip, no product, no prices, no dates). Briefs are data for the writer; facts must not be invented.",
  "slots": [
-  {"id": "tg-study", "days": "daily", "time": "08:30", "channels": ["telegram"], "world": "b3", "lang": "Telugu first, then the same in English", "product": "b3-tracker", "product_every": 3,
-   "topics": ["One way to remember what you read today, using recall instead of re-reading", "How to plan a 45-minute study block with one short break", "Why writing a one-line summary after each topic helps revision", "How to use old question papers to decide what to revise first", "A 10-minute evening review routine before sleep", "How to stop phone distraction while studying at home", "How to revise a topic you studied a week ago in 15 minutes"]},
-  {"id": "social-main", "days": "daily", "time": "12:30", "channels": ["instagram", "facebook", "threads"], "rotate": ["b1", "b3", "b8", "b4", "b6"], "lang": "English with one Telugu line where the brand uses Telugu", "product_every": 3,
-   "products": {"b1": "b1-botbhai-pilot", "b3": "b3-tracker", "b8": "b8-kalpa-qr", "b4": "b4-tab-lifeboat", "b6": "b6-ai-cost-audit"},
-   "topics": {"b1": ["What a salon loses when calls go unanswered during a busy hour", "Three questions every gym enquiry asks, and how to answer them fast", "How a property agent can reply to evening enquiries next morning without losing them"],
-              "b3": ["A simple daily study routine for working aspirants", "How to keep a study streak when you miss a day", "Recall practice: close the book and write what you remember"],
-              "b8": ["Static vs dynamic QR codes: which one never stops working", "Why a printed QR code can stop working", "What to check before you print a QR code for your shop"],
-              "b4": ["How to keep 40 research tabs safe before a browser update", "Tab groups: one simple way to sort tabs by task", "What to do right after the browser closes all your tabs"],
-              "b6": ["How to see what one AI feature costs per customer", "Three simple guardrails before you launch an AI chatbot", "Why prompt length drives your AI bill"]}},
-  {"id": "short-tip", "days": [0, 2, 4], "time": "19:00", "channels": ["bluesky", "threads"], "rotate": ["b4", "b6", "b8"], "lang": "English", "product_every": 3,
-   "products": {"b4": "b4-tab-lifeboat", "b6": "b6-ai-cost-audit", "b8": "b8-kalpa-qr"},
-   "topics": {"b4": ["One keyboard habit that saves lost tabs", "Restore a closed window in Chrome in one step"],
-              "b6": ["A one-line habit that cuts AI API bills", "Log the cost of every AI call from day one"],
-              "b8": ["A static QR code has no expiry date", "Test a QR code from 1 metre before printing"]}}
+  {
+   "id": "tg-study",
+   "days": "daily",
+   "time": "08:30",
+   "channels": [
+    "telegram"
+   ],
+   "world": "b3",
+   "lang": "Telugu first, then the same in English",
+   "product": "b3-tracker",
+   "product_every": 3,
+   "topics": [
+    "One way to remember what you read today, using recall instead of re-reading",
+    "How to plan a 45-minute study block with one short break",
+    "Why writing a one-line summary after each topic helps revision",
+    "How to use old question papers to decide what to revise first",
+    "A 10-minute evening review routine before sleep",
+    "How to stop phone distraction while studying at home",
+    "How to revise a topic you studied a week ago in 15 minutes"
+   ],
+   "source": "kit-notes",
+   "exams": [
+    "tgpsc-group-2",
+    "ssc-cgl",
+    "tgpsc-group-3",
+    "gate-2027-cs"
+   ],
+   "_source_note": "17 Dec 2026: posts are 3 fact-checked kit notes (Telugu then English); topics below are the fallback for a model draft only"
+  },
+  {
+   "id": "tg-evening",
+   "days": "daily",
+   "time": "19:30",
+   "channels": [
+    "telegram"
+   ],
+   "world": "b3",
+   "lang": "Telugu first, then the same in English",
+   "product": "b3-tracker",
+   "product_every": 3,
+   "source": "kit-notes",
+   "exams": [
+    "tgpsc-group-2",
+    "ssc-cgl",
+    "tgpsc-group-3",
+    "gate-2027-cs"
+   ],
+   "topics": [
+    "How to revise today's topic in 10 minutes before sleep"
+   ]
+  },
+  {
+   "id": "social-main",
+   "days": "daily",
+   "time": "12:30",
+   "channels": [
+    "instagram",
+    "facebook",
+    "threads"
+   ],
+   "rotate": [
+    "b1",
+    "b3",
+    "b8",
+    "b4",
+    "b6"
+   ],
+   "lang": "English with one Telugu line where the brand uses Telugu",
+   "product_every": 3,
+   "products": {
+    "b1": "b1-botbhai-pilot",
+    "b3": "b3-tracker",
+    "b8": "b8-kalpa-qr",
+    "b4": "b4-tab-lifeboat",
+    "b6": "b6-ai-cost-audit"
+   },
+   "topics": {
+    "b1": [
+     "What a salon loses when calls go unanswered during a busy hour",
+     "Three questions every gym enquiry asks, and how to answer them fast",
+     "How a property agent can reply to evening enquiries next morning without losing them"
+    ],
+    "b3": [
+     "A simple daily study routine for working aspirants",
+     "How to keep a study streak when you miss a day",
+     "Recall practice: close the book and write what you remember"
+    ],
+    "b8": [
+     "Static vs dynamic QR codes: which one never stops working",
+     "Why a printed QR code can stop working",
+     "What to check before you print a QR code for your shop"
+    ],
+    "b4": [
+     "How to keep 40 research tabs safe before a browser update",
+     "Tab groups: one simple way to sort tabs by task",
+     "What to do right after the browser closes all your tabs"
+    ],
+    "b6": [
+     "How to see what one AI feature costs per customer",
+     "Three simple guardrails before you launch an AI chatbot",
+     "Why prompt length drives your AI bill"
+    ]
+   }
+  },
+  {
+   "id": "short-tip",
+   "days": [
+    0,
+    2,
+    4
+   ],
+   "time": "19:00",
+   "channels": [
+    "bluesky",
+    "threads"
+   ],
+   "rotate": [
+    "b4",
+    "b6",
+    "b8"
+   ],
+   "lang": "English",
+   "product_every": 3,
+   "products": {
+    "b4": "b4-tab-lifeboat",
+    "b6": "b6-ai-cost-audit",
+    "b8": "b8-kalpa-qr"
+   },
+   "topics": {
+    "b4": [
+     "One keyboard habit that saves lost tabs",
+     "Restore a closed window in Chrome in one step"
+    ],
+    "b6": [
+     "A one-line habit that cuts AI API bills",
+     "Log the cost of every AI call from day one"
+    ],
+    "b8": [
+     "A static QR code has no expiry date",
+     "Test a QR code from 1 metre before printing"
+    ]
+   }
+  }
  ]
 }

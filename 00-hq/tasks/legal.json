@@ -79,14 +79,17 @@
   "status": "todo",
   "created": "2026-12-13T00:00:00Z",
   "source_task": "R-b8-faq-20261213",
-  "updated": "2026-12-17T13:10:21Z",
+  "updated": "2026-12-17T14:44:46Z",
   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-  "vmodel": "facts_check",
-  "lint_last": [
-   "unfinished placeholder \"XXXXXXXXXX\""
-  ],
-  "tries": 1,
-  "vigil_notes": "FIX:\n- unfinished placeholder \"XXXXXXXXXX\""
+  "vmodel": "openai/gpt-oss-120b",
+  "tries": 2,
+  "vigil_notes": "FIX:\n- Mark all product descriptions (e.g., “static QR codes do not expire”, supported link types) as **[UNVERIFIED]** or remove them until verified.\n- Add a footer with Kalpa Labs’ legal name, registered address, contact email (contact@kalpalabs.in) and phone as required by L1.\n- Include grievance officer details (name, email, phone) in the FAQ to satisfy L2.\n- Replace “opens soon” with a specific date or remove the claim to meet L7, and add a clear refund policy for the Kalpa QR shop stand (full refund within 7 days if not as described) per L4.\n- Provide a link to the privacy policy and specify data retention and deletion process to satisfy L26.",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 2
+  }
  },
  {
   "id": "L-R-b5-post-20261213",
@@ -102,20 +105,20 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-13T00:00:00Z",
   "source_task": "R-b5-post-20261213",
-  "updated": "2026-12-17T13:12:56Z",
+  "updated": "2026-12-17T14:48:25Z",
   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-  "vmodel": "facts_check",
-  "lint_last": [
-   "unfinished placeholder \"XXXXXXXXXX\"",
-   "line 4: the quoted words \"MISSING: legal name, address, email, phone in foot\" are not in the file reviewed; copy them exactly or drop the finding",
-   "line 5: the quoted words \"MISSING: grievance officer name and contact\" are not in the file reviewed; copy them exactly or drop the finding",
-   "line 6: the quoted words \"MISSING: privacy policy link or data handling noti\" are not in the file reviewed; copy them exactly or drop the finding"
-  ],
+  "vmodel": "openai/gpt-oss-120b",
   "tries": 1,
-  "vigil_notes": "FIX:\n- unfinished placeholder \"XXXXXXXXXX\"\n- line 4: the quoted words \"MISSING: legal name, address, email, phone in foot\" are not in the file reviewed; copy them exactly or drop the finding\n- line 5: the quoted words \"MISSING: grievance officer name and contact\" are not in the file reviewed; copy them exactly or drop the finding\n- line 6: the quoted words \"MISSING: privacy policy link or data handling noti\" are not in the file reviewed; copy them exactly or drop the finding"
+  "scores": {
+   "accuracy": 3,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 3
+  },
+  "output": "00-hq/knowledge/L-R-b5-post-20261213.md"
  },
  {
   "id": "L-R-b1-post-20261213",

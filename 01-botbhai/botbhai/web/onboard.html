@@ -98,7 +98,7 @@ ul.invs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;ga
 .signin{display:flex;flex-direction:column;gap:12px}
 .signin p{margin:0;color:var(--muted)}
 .inline{display:flex;gap:8px}.inline input{flex:1;min-width:0;min-height:44px;border:1px solid var(--rule);background:var(--panel);border-radius:var(--r-s);padding:8px 12px;font-size:15px}
-.toast{position:fixed;left:16px;right:16px;bottom:16px;margin:0 auto;max-width:520px;background:var(--hero);color:var(--hero-fg);border-radius:var(--r-m);padding:12px 16px;box-shadow:var(--shadow);font-size:14px}
+.toast{position:fixed;left:16px;right:16px;bottom:16px;margin:0 auto;max-width:520px;background:var(--hero);color:var(--hero-fg);border-radius:var(--r-m);padding:12px 16px;box-shadow:var(--shadow);font-size:14px}body:has(.toast:not([hidden])){padding-bottom:80px}
 footer{color:var(--muted);font-size:12.5px;text-align:center}
 @media (max-width:420px){.row2{grid-template-columns:minmax(0,1fr)}}
 #key[aria-invalid=true]{border-color:var(--warn);box-shadow:0 0 0 2px var(--warn)}
@@ -125,6 +125,7 @@ footer{color:var(--muted);font-size:12.5px;text-align:center}
 .field textarea{width:100%;min-height:88px;border:1px solid var(--rule);background:var(--panel);border-radius:var(--r-s);padding:8px 12px;font:inherit;font-size:15px;color:inherit;resize:vertical}
 .field input[aria-invalid=true],.field textarea[aria-invalid=true],.svc input[aria-invalid=true]{border-color:var(--bad);box-shadow:0 0 0 2px color-mix(in srgb,var(--bad) 35%,transparent)}
 .ferr{margin:0;color:var(--bad);font-size:13px}
+.step{margin:8px 0 -4px;font:600 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.saved{margin:0;font-size:13px;color:var(--muted)}
 .ferr:empty{display:none}
 .hint{margin:0;color:var(--muted);font-size:13px}
 fieldset{border:0;margin:0;padding:0;min-width:0}
@@ -156,10 +157,11 @@ legend{font:600 11px var(--f-mono);color:var(--muted);padding:0;margin-bottom:4p
     <h1 id="title" data-t="title">Set up your BotBhai</h1>
     <p class="eyebrow">Kalpa Labs · BotBhai</p>
     <button class="lang" id="lang" type="button" lang="te">తెలుగు</button>
-    <p class="hint" style="color:var(--hero-mute)" data-t="sub">Five minutes. Your WhatsApp bot is built from these answers, tested, and stays off until you tap Go live.</p>
+    <p class="hint" style="color:var(--hero-mute)" data-t="sub">Five minutes. Your bot is built from these answers, tested, and stays off until you tap Go live.</p>
   </header>
 
   <form class="card" id="form" novalidate aria-labelledby="form-h">
+    <p class="step" data-t="step1">Step 1 of 3: about you</p>
     <h2 id="form-h" data-t="about">Your salon</h2>
     <div class="field"><label for="business" data-t="business">Salon name</label><input id="business" name="business" maxlength="80" autocomplete="organization" required><p class="ferr" id="e-business"></p></div>
     <div class="field"><label for="owner_name" data-t="owner_name">Your name</label><input id="owner_name" name="owner_name" maxlength="60" autocomplete="name" required><p class="ferr" id="e-owner_name"></p></div>
@@ -172,6 +174,7 @@ legend{font:600 11px var(--f-mono);color:var(--muted);padding:0;margin-bottom:4p
       <div class="field"><label for="open" data-t="open">Opens at</label><input id="open" name="open" type="time" value="10:00" required><p class="ferr" id="e-open"></p></div>
       <div class="field"><label for="close" data-t="close">Closes at</label><input id="close" name="close" type="time" value="21:00" required><p class="ferr" id="e-close"></p></div>
     </div>
+    <p class="step" data-t="step2">Step 2 of 3: days and services</p>
     <fieldset><legend data-t="weekly_off">Weekly holiday (tap the days you are closed)</legend><div class="presets" id="days"></div><p class="ferr" id="e-weekly_off"></p></fieldset>
     <fieldset>
       <legend data-t="services">Services and prices</legend>
@@ -180,12 +183,14 @@ legend{font:600 11px var(--f-mono);color:var(--muted);padding:0;margin-bottom:4p
       <p class="ferr" id="e-services"></p>
       <button class="btn ghost" type="button" id="add" data-t="add">+ Add a service</button>
     </fieldset>
+    <p class="step" data-t="step3">Step 3 of 3: review link and consent</p>
     <div class="field"><label for="review_link" data-t="review_link">Google review link (optional)</label><input id="review_link" name="review_link" type="url" inputmode="url" placeholder="https://g.page/r/…/review"><p class="ferr" id="e-review_link"></p></div>
     <label class="tick"><input type="checkbox" id="consent"><span><span data-t="consent">I agree to the</span> <a href="https://kalpalabs.dpdns.org/privacy" target="_blank" rel="noopener" data-t="privacy">privacy notice</a>.</span></label>
     <p class="ferr" id="e-consent"></p>
     <div id="ts" hidden></div>
     <p class="ferr" id="e-form" role="alert"></p>
     <button class="btn" type="submit" id="submit" data-t="submit">Send to Kalpa</button>
+    <p class="saved" id="saved" role="status" aria-live="polite"></p>
     <p class="hint"><a href="?demo=1" data-t="demo">See a filled-in demo</a></p>
   </form>
 

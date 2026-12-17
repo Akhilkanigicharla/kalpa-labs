@@ -4,37 +4,72 @@
   "tgpsc-group2": {
    "name": "TGPSC Group 2 exam kit",
    "paise": 19900,
-   "page": "/kits/tgpsc-group2/"
+   "page": "/kits/tgpsc-group2/",
+   "te": true,
+   "first": {
+    "url": "/kits/notes/tgpsc-group2/",
+    "label": "Start today: read the free TGPSC Group 2 memory notes"
+   }
   },
   "tgpsc-group3": {
    "name": "TGPSC Group 3 exam kit",
    "paise": 19900,
-   "page": "/kits/tgpsc-group3/"
+   "page": "/kits/tgpsc-group3/",
+   "te": true,
+   "first": {
+    "url": "/kits/notes/tgpsc-group3/",
+    "label": "Start today: read the free TGPSC Group 3 memory notes"
+   }
   },
   "gate-2027-cs": {
    "name": "GATE 2027 CS exam kit",
    "paise": 19900,
-   "page": "/kits/gate-2027-cs/"
+   "page": "/kits/gate-2027-cs/",
+   "te": false,
+   "first": {
+    "url": "/kits/notes/gate-2027-cs/",
+    "label": "Start today: read the free GATE 2027 CS memory notes"
+   }
   },
   "ssc-cgl": {
    "name": "SSC CGL exam kit",
    "paise": 19900,
-   "page": "/kits/ssc-cgl/"
+   "page": "/kits/ssc-cgl/",
+   "te": false,
+   "first": {
+    "url": "/kits/notes/ssc-cgl/",
+    "label": "Start today: read the free SSC CGL memory notes"
+   }
   },
   "upsc-cse-2027": {
    "name": "UPSC CSE 2027 exam kit",
    "paise": 19900,
-   "page": "/kits/upsc-cse-2027/"
+   "page": "/kits/upsc-cse-2027/",
+   "te": false,
+   "first": {
+    "url": "/kits/upsc-cse-2027/",
+    "label": "See everything your kit covers"
+   }
   },
   "tax-sip-2026-27": {
    "name": "Salary Tax and SIP Planner 2026-27",
    "paise": 19900,
-   "page": "/kits/tax-sip-2026-27/"
+   "page": "/kits/tax-sip-2026-27/",
+   "te": false,
+   "first": {
+    "url": "/kits/tax-sip-2026-27/",
+    "label": "See everything your planner covers"
+   }
   },
   "bundle": {
    "name": "Kalpa exam kits bundle (all 6 kits)",
    "paise": 49900,
-   "page": "/kits/#buy"
+   "page": "/kits/#buy",
+   "te": false,
+   "first": {
+    "url": "/kits/notes/",
+    "label": "Start today: read the free memory notes"
+   }
   }
  }
 }

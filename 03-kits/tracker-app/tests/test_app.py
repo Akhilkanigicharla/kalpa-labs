@@ -146,6 +146,7 @@ def test_no_foreign_words_reach_the_student():
         extra = json.dumps([kit.get("guide"), kit.get("plan"), kit.get("x"), [t.get("mem") for t in kit["topics"]]], ensure_ascii=False)
         extra = extra.replace("పాకిస్తాన్, ఆఫ్ఘనిస్తాన్, చైనా, నేపాల్", "")   # India's neighbours in a geography note: a map fact, not a study-method label
         extra = extra.replace("చైనా: సన్ యట్-సేన్", "").replace("చైనాతో పంచశీల", "")   # TG TET syllabus lines name China (history facts, A418), not a study-method label
+        extra = extra.replace("ఈజిప్టు, చైనా (హువాంగ్ హో)", "").replace("పంచశీల: చైనాతో", "").replace("ఫ్రాన్స్, రష్యా, చైనా)", "")   # TS DSC SGT notes: river civilisations, Panchsheel, UN veto members (history facts)
         assert not bad.search(extra), (e["id"], bad.search(extra).group(0))
     app = (HERE / "web/app.js").read_text(encoding="utf-8")
     assert "_o'" not in app and "ROLE_O" not in app             # no "where it comes from" line is drawn
@@ -466,7 +467,8 @@ def test_telugu_first_for_ts_kits(site, browser):
     _, url = site
     ctx, pg = phone(browser)
     pg.goto(url + "tgpsc-group-2/")
-    expect(pg.locator(".welcome h1")).to_have_text(re.compile("[ఀ-౿]"))      # first screen already in Telugu
+    expect(pg.locator(".welcome .w-t")).to_have_text(re.compile("[ఀ-౿]"))      # first screen already in Telugu
+    expect(pg.locator("h1")).to_have_count(1)                                   # one page heading during the welcome too (audit 17 Dec 2026)
     expect(pg.get_by_role("button", name="తెలుగు")).to_have_attribute("aria-pressed", "true")
     pg.get_by_role("button", name="English").click()                         # still changeable
     expect(pg.get_by_role("button", name="Next")).to_be_visible()
@@ -1127,7 +1129,7 @@ def test_live_update_new_official_date_reaches_a_student_who_already_has_the_app
         assert link.get_attribute("href").startswith("https://websitenew.tgpsc.gov.in/") and link.get_attribute("rel") == "noopener noreferrer"
         expect(pg.locator(".hero")).to_contain_text("100"); expect(pg.locator(".hero")).to_contain_text("days to the exam")   # countdown and plan use it at once
         for b in card.locator("button, a").all():
-            box = b.bounding_box(); assert box["height"] >= 44 and box["x"] >= 0 and box["x"] + box["width"] <= 390
+            box = b.bounding_box(); assert round(box["height"], 2) >= 44 and box["x"] >= 0 and box["x"] + box["width"] <= 390   # CI Chromium gave 43.99997 px: float noise, not a short target
         no_sideways(pg)
         ctx.set_offline(True); pg.reload()                                      # offline next morning: the news and the date are still there
         expect(pg.locator(".card.live")).to_contain_text("14 Mar 2027"); expect(pg.locator(".hero")).to_contain_text("days to the exam")

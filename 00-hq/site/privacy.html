@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Privacy notice · Kalpa Labs, Hyderabad</title>
 <meta name="description" content="What Kalpa Labs collects from its contact form and website chat, why, who helps us, how long we keep it, and how to delete it with one message.">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#FCFAF4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0F1912" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FCFAF4"><!-- cream on every phone, like the home page -->
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -33,7 +32,9 @@
 @font-face{font-family:"Anek Latin";src:url(/fonts/anek-latin-latin-600-normal.woff) format("woff");font-weight:400 600;font-display:optional}
 @font-face{font-family:"Anek Telugu";src:url(/fonts/anek-telugu-telugu-400-normal.woff) format("woff");font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC}
 :root{--bg:#F2EEE3;--panel:#FCFAF4;--fg:#1E2A1F;--muted:#5A6152;--rule:#DCD5C3;--accent:#2F6A3A;--accent-fg:#fff;--gold:#C38E12}
-@media (prefers-color-scheme:dark){:root{--bg:#141A15;--panel:#1C241D;--fg:#EEE8D8;--muted:#A9AE9E;--rule:#2E3A2F;--accent:#7DB462;--accent-fg:#10170F}}
+/* polish 10 (17 Dec 2026 audit): tokens.css values. The page is cream like the home page (data-theme="light", Akhil 31 Oct);
+   the dark block applies only if a page ever drops that attribute, and then in the same greens as tokens.css. */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0F1912;--panel:#16231A;--fg:#ECE7D8;--muted:#A8B39B;--rule:#2A3A2D;--accent:#8FCB8C;--accent-fg:#0F1912;--gold:#E8B64A}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

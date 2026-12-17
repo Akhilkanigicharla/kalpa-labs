@@ -37,6 +37,11 @@ def esc(s):
 
 
 CSS_PAGE = """
+@font-face{font-family:"Rozha One";src:url(/fonts/rozha-one-latin-400-normal.woff) format("woff");font-display:swap}
+@font-face{font-family:"Anek Latin";src:url(/fonts/anek-latin-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Anek Latin";src:url(/fonts/anek-latin-latin-600-normal.woff) format("woff");font-weight:600;font-display:swap}
+@font-face{font-family:"Anek Latin";src:url(/fonts/anek-latin-latin-700-normal.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:"Anek Telugu";src:url(/fonts/anek-telugu-telugu-400-normal.woff) format("woff");font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--f-body);overflow-wrap:anywhere}
 a{color:var(--accent)}
@@ -54,7 +59,7 @@ h2{font:400 22px/1.2 var(--f-display);margin:28px 0 8px}
 h3{font-size:17px;margin:0 0 4px}
 .card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-m);padding:16px;margin:10px 0;box-shadow:var(--shadow)}
 .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.price{font:600 28px/1.1 var(--f-mono);color:var(--l1);margin:6px 0}
+.price{font:600 28px/1.1 var(--f-body);font-variant-numeric:tabular-nums;color:var(--l1);margin:6px 0}
 .price.ask{font:700 18px/1.3 var(--f-body)}
 .note{font-size:14px;color:var(--muted)}
 .btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 16px;border-radius:var(--r-s);background:var(--accent);color:var(--accent-fg);font-weight:700;text-decoration:none;margin-top:10px;text-align:center}
@@ -63,11 +68,13 @@ ul.ticks,ol.steps{padding-left:24px}ul.ticks li,ol.steps li{margin:8px 0}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{border-top:1px solid var(--rule);padding:10px 8px;text-align:left;vertical-align:top}
 th{font-weight:700}
-td.n{font-family:var(--f-mono);white-space:nowrap}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 details{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-s);margin:8px 0}
 summary{cursor:pointer;min-height:48px;display:flex;align-items:center;padding:8px 16px;font-weight:600}
 details p{margin:0;padding:0 16px 16px}
-footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:12px}
+footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:12px;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+footer a{white-space:nowrap}
+footer .note{margin:6px 0}
 """
 
 
@@ -181,7 +188,7 @@ def style_hash(style):
 def page(path, title, desc, h1, te, lead, body, ld):
     style = TOKENS.read_text().strip() + "\n" + CSS_PAGE
     url = BASE + path
-    csp = (f"default-src 'none'; style-src {style_hash(style)} 'self'; script-src 'self'; img-src 'self'; connect-src 'self'; "
+    csp = (f"default-src 'none'; style-src {style_hash(style)} 'self'; script-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; "
            "base-uri 'none'; form-action 'none'; object-src 'none'")
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -200,9 +207,9 @@ def page(path, title, desc, h1, te, lead, body, ld):
 <main class="wrap">
 {body}
 </main>
-<footer class="wrap"><p class="note">Kalpa Labs, Hyderabad · Udyam UDYAM-TS-02-0382711. BotBhai is for salons, gyms and real estate agents.
-We use your number only to reply to your request: <a href="/privacy">privacy notice</a>.
-Questions or help: <a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a>.</p></footer>
+<footer class="wrap"><p class="note">Kalpa Labs, Hyderabad · Udyam UDYAM-TS-02-0382711. BotBhai is for salons, gyms and real estate agents.</p>
+<p class="note"><a href="/privacy">Privacy notice</a>: we use your number only to reply to your request.</p>
+<p class="note"><a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a> for questions or help.</p></footer>
 </body></html>
 """
 
@@ -215,7 +222,9 @@ def price_block(o):
 
 
 def cta(slug, o):
-    return f'<a class="btn" href="/?addon={slug}#signup">Ask about the {esc(o["name"])}</a>'
+    # 17 Dec 2026 (design polish tip 5): "Ask about the Win-back campaign" wrapped at 390 px; the page's own heading
+    # already names the add-on, the label stays one line and the full name stays for screen readers
+    return f'<a class="btn" href="/?addon={slug}#signup" aria-label="Ask about this add-on: {esc(o["name"])}">Ask about this add-on</a>'
 
 
 def org():

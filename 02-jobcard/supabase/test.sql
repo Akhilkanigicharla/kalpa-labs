@@ -8,6 +8,7 @@ insert into public.technicians (id, name, phone) values
 set role authenticated;
 -- ---- technician A
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000a', false);
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000a","phone":"919000022222"}', false);  -- verified login phone
 insert into public.customers (name, phone) values ('Sita Devi', '9848012345');
 insert into public.job_cards (customer_id, appliance, issues, parts)
   select id, 'split_ac', '{gas_leak}', '[{"desc":"Gas refill","rate":2500}]' from public.customers where phone = '9848012345';
@@ -43,6 +44,7 @@ end $$;
 
 -- ---- technician B sees nothing of A's and cannot write into A's account
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000b', false);
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000b","phone":"919000044444"}', false);
 do $$ declare c int; a_customer uuid; begin
   select count(*) into c from public.customers; assert c = 0, 'B can see A''s customers';
   select count(*) into c from public.job_cards; assert c = 0, 'B can see A''s job cards';
@@ -167,8 +169,96 @@ do $$ declare n text; begin
   if n is not null then raise exception 'anon still has table grants: %', n; end if;
   if has_function_privilege('anon', 'public.next_invoice_no(date)', 'execute') then raise exception 'anon can take invoice numbers'; end if;
   select string_agg(p.proname, ', ') into n from pg_proc p where p.pronamespace = 'public'::regnamespace and p.prolang <> 13 -- skip C (extension) functions
-    and p.proname in ('fy_of','next_invoice_no','next_invoice_no_for','add_usage','same_owner_check','invoice_owner_check','plan_guard','invoice_integrity','audit_row','audit_append_only')
+    and p.proname in ('fy_of','next_invoice_no','next_invoice_no_for','add_usage','same_owner_check','invoice_owner_check','plan_guard','invoice_integrity','audit_row','audit_append_only','verified_phone','save_job_and_invoice','stamp_opt_in')
     and not exists (select 1 from unnest(coalesce(p.proconfig, '{}')) c where c like 'search_path=%');
   if n is not null then raise exception 'functions without a fixed search_path: %', n; end if;
 end $$;
+-- ---- independent audit 17 Dec 2026, Fix 1 (migrations/0002_phone_owner.sql): nobody can take another technician's number
+reset role;
+insert into auth.users values ('00000000-0000-0000-0000-00000000000c'), ('00000000-0000-0000-0000-00000000000d'), ('00000000-0000-0000-0000-00000000000e');
+set role authenticated;
+-- the attacker signs in with his own phone and types the victim's (A's) number: the row keeps the login phone
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000c', false);
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000c","phone":"919000099999"}', false);
+do $$ declare p text; c int; begin
+  insert into public.technicians (id, name, phone) values ('00000000-0000-0000-0000-00000000000c', 'Attacker', '9000022222');
+  select phone into p from public.technicians; assert p = '9000099999', 'insert kept a typed number: ' || p;
+  update public.technicians set phone = '9000022222'; select phone into p from public.technicians;
+  assert p = '9000099999', 'update moved the account to a typed number: ' || p;
+end $$;
+-- a second account whose login phone is already taken is refused, and an account with no verified phone can't be made
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000d', false);
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000d","phone":"919000022222"}', false);
+do $$ begin
+  begin insert into public.technicians (id, name, phone) values ('00000000-0000-0000-0000-00000000000d', 'Twin', '9000022222');
+        raise exception 'two accounts on one phone';
+  exception when unique_violation then null; end;
+end $$;
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000e', false);
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000e"}', false);
+do $$ begin
+  begin insert into public.technicians (id, name, phone) values ('00000000-0000-0000-0000-00000000000e', 'NoPhone', '9000077777');
+        raise exception 'profile made without a verified phone';
+  exception when insufficient_privilege then null; end;
+end $$;
+reset role;
+do $$ declare c int; begin
+  select count(*) into c from public.technicians where phone = '9000022222'; assert c = 1, 'the victim''s number is on ' || c || ' accounts';
+end $$;
+
+-- ---- Fix 6 (migrations/0003_save_bill.sql): the bot's save is one transaction
+set role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000a', false);
+do $$ begin
+  begin perform public.save_job_and_invoice('00000000-0000-0000-0000-00000000000a', '{}', '{}', '{}'); raise exception 'app called the bot''s save';
+  exception when insufficient_privilege then null; end;
+end $$;
+reset role;
+set role service_role;
+do $$ declare r jsonb; r2 jsonb; jobs int; seq int; custs int; inv record;
+  bill jsonb := '{"kind":"unregistered","lines":[{"desc":"Gas refill","qty":1,"rate":2500}],"taxable_paise":250000,"payable_paise":250000}';
+begin
+  select count(*) into custs from public.customers where technician_id = '00000000-0000-0000-0000-00000000000a';
+  -- repeat customer (A's Sita, same phone): the same row is reused and the saved name survives a blank one
+  r := public.save_job_and_invoice('00000000-0000-0000-0000-00000000000a', '{"phone":"9848012345","area":"Ameerpet"}',
+       '{"appliance":"split_ac","issues":["gas_leak"],"parts":[{"desc":"Gas refill","qty":1,"rate":2500}],"capacity_tons":1.5}', bill, '2026-10-20');
+  assert (select count(*) from public.customers where technician_id = '00000000-0000-0000-0000-00000000000a') = custs, 'repeat customer made a second row';
+  assert (select name from public.customers where id = (r ->> 'customer_id')::uuid) = 'Sita Devi', 'blank name wiped the saved one';
+  select * into inv from public.invoices where id = (r ->> 'invoice_id')::uuid;
+  assert inv.number = r ->> 'number' and inv.job_card_id = (r ->> 'job_card_id')::uuid and inv.payable_paise = 250000, 'invoice not linked';
+  -- a bill the database refuses (payable is not taxable + GST) leaves NO job card and NO used number behind
+  select count(*) into jobs from public.job_cards; select last_seq into seq from public.invoice_counters where technician_id = '00000000-0000-0000-0000-00000000000a' and fy = '26-27';
+  begin
+    perform public.save_job_and_invoice('00000000-0000-0000-0000-00000000000a', '{"phone":"9000033333","name":"Hari"}', '{"parts":[{"desc":"x","rate":1}]}',
+      '{"kind":"unregistered","lines":[{"desc":"x"}],"taxable_paise":100,"payable_paise":99900}', '2026-10-20');
+    raise exception 'bad bill saved';
+  exception when check_violation then null; end;
+  assert (select count(*) from public.job_cards) = jobs, 'half-saved job card left behind';
+  assert (select last_seq from public.invoice_counters where technician_id = '00000000-0000-0000-0000-00000000000a' and fy = '26-27') = seq, 'invoice number used by a failed bill (GST gap)';
+  assert not exists (select 1 from public.customers where phone = '9000033333' and technician_id = '00000000-0000-0000-0000-00000000000a'), 'customer left by a failed bill';
+  -- the next good bill takes the very next number
+  r2 := public.save_job_and_invoice('00000000-0000-0000-0000-00000000000a', '{"name":"Walk-in"}', '{"parts":[{"desc":"x","rate":5}]}',
+       '{"kind":"unregistered","lines":[{"desc":"x"}],"taxable_paise":500,"payable_paise":500}', '2026-10-20');
+  assert split_part(r2 ->> 'number', '/', 3)::int = split_part(r ->> 'number', '/', 3)::int + 1, 'series has a gap: ' || (r ->> 'number') || ' then ' || (r2 ->> 'number');
+end $$;
+reset role;
+
+-- ---- check 123 + 74 (migrations/0004_voice_bucket.sql): private voice bucket, dated opt-in
+do $$ begin assert (select not public from storage.buckets where id = 'voice'), 'voice bucket missing or public'; end $$;
+set role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000a', false);
+do $$ declare c int; t timestamptz; begin
+  insert into storage.objects (bucket_id, name) values ('voice', '00000000-0000-0000-0000-00000000000a/job1.wav');
+  begin insert into storage.objects (bucket_id, name) values ('voice', '00000000-0000-0000-0000-00000000000b/job1.wav');
+        raise exception 'A wrote into B''s voice folder';
+  exception when insufficient_privilege then null; end;
+  update public.customers set opted_in_whatsapp = true, opted_in_at = '2020-01-01' where phone = '9848012345';
+  select opted_in_at into t from public.customers where phone = '9848012345';
+  assert t > now() - interval '1 minute', 'opt-in not stamped by the database (or back-dated)';
+  update public.customers set opted_in_whatsapp = false where phone = '9848012345';
+  assert (select opted_in_at from public.customers where phone = '9848012345') is null, 'opt-out kept the consent date';
+end $$;
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000b', false);
+do $$ declare c int; begin select count(*) into c from storage.objects; assert c = 0, 'B sees A''s voice notes'; end $$;
+reset role;
 select 'ALL JOBCARD SCHEMA TESTS PASSED' as result;

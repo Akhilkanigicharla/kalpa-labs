@@ -1,18 +1,26 @@
 // Kalpa Photo Studio UI. Everything runs on the device: no uploads, no outside requests (see the CSP in index.html).
 import { computeCrop, outputSize, sheetLayout, validate, replaceBackground, faceToHead, mmToPx, SHEETS } from './core.mjs';
-import { readUnlock, markLayout } from './unlock.mjs';
+import { checkUnlock, restoreUnlock, markLayout } from './unlock.mjs';
 
 const $ = id => document.getElementById(id);
 const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 const state = { specs: [], spec: null, src: null, img: { w: 0, h: 0 }, box: null, drag: null, scale: 1 };
 
 // ---------- photo rules ----------
+// A failed first load (offline before the app was cached, a bad deploy) shows a plain message and a Retry button, never a blank picker.
 async function loadSpecs() {
-  const res = await fetch('specs.json');
-  const { specs } = await res.json();
-  state.specs = specs;
-  $('spec').innerHTML = specs.map(s => `<option value="${esc(s.id)}">${esc(s.country)} · ${esc(s.document)}</option>`).join('');
-  pickSpec(specs[0].id);
+  $('specErr').hidden = true;
+  try {
+    const res = await fetch('specs.json');
+    if (!res.ok) throw new Error(String(res.status));
+    const { specs } = await res.json();
+    if (!Array.isArray(specs) || !specs.length) throw new Error('empty');
+    state.specs = specs;
+    $('spec').innerHTML = specs.map(s => `<option value="${esc(s.id)}">${esc(s.country)} · ${esc(s.document)}</option>`).join('');
+    pickSpec(specs[0].id);
+  } catch {
+    $('specErr').hidden = false;
+  }
 }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const range = r => (r ? `${r.min} to ${r.max}` : null);
@@ -43,13 +51,18 @@ function pickSpec(id) {
 // ---------- choosing a photo ----------
 async function loadFile(file) {
   $('fileErr').hidden = true;
-  if (!file || !file.type.startsWith('image/')) return showErr('Please choose a photo file.');
+  // iPhone photos are HEIC. iPhones hand us a JPG copy, but a HEIC sent to an Android phone or a computer may arrive
+  // with no type at all, and most browsers there cannot open it (17 Dec 2026 standard, row 116).
+  const heic = file && (/\.(heic|heif)$/i.test(file.name || '') || /image\/hei[cf]/i.test(file.type));
+  if (!file || !(file.type.startsWith('image/') || heic)) return showErr('Please choose a photo file.');
+  if (file.size > 40 * 1024 * 1024) return showErr('This photo is very large (over 40 MB). Please choose a smaller copy.');
   try {
     const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
     state.src = bmp;
     state.img = { w: bmp.width, h: bmp.height };
   } catch {
-    return showErr('This photo could not be opened. Try a JPG or PNG.');
+    return showErr(heic ? 'This is an iPhone (HEIC) photo, which this browser cannot open. Pick it again on the iPhone, or save it as JPG first (Google Photos: Share, then Save as JPG).'
+      : 'This photo could not be opened. Try a JPG or PNG.');
   }
   const w = state.img.w * 0.35;
   state.box = { x: (state.img.w - w) / 2, y: state.img.h * 0.18, w, h: w * 1.3 };
@@ -200,22 +213,54 @@ function refresh() {
 let raf = 0;
 function scheduleRefresh() { if (!raf) raf = requestAnimationFrame(() => { raf = 0; refresh(); }); }
 
-// ---------- paid unlock (Kalpa site checkout saves it in this browser) ----------
+// ---------- paid unlock (Kalpa site checkout saves it in this browser; the Kalpa server confirms it) ----------
 let store = null;
 try { store = window.localStorage; } catch { store = null; }
-function unlock() { return readUnlock(store); }
+let pay = { paid: false, until: 0, why: 'none' };
+let payCheck = Promise.resolve(pay);
+const fmt = ms => new Date(ms).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+function refreshPay() {
+  payCheck = checkUnlock(store).then(r => { pay = r; showPay(); return r; });
+  return payCheck;
+}
 function showPay() {
-  const u = unlock();
-  const fmt = ms => new Date(ms).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
-  $('payIn').hidden = u.paid;
+  const u = pay;
+  const unsure = u.why === 'offline' || u.why === 'off';
+  $('payIn').hidden = u.paid || unsure;
+  $('payRetry').hidden = !unsure;
+  $('restoreBox').hidden = u.paid;
   $('payState').textContent = u.paid ? `Clean photos unlocked on this phone until ${fmt(u.until)}.`
     : u.expired ? `Your 30 days ended on ${fmt(u.until)}. Saved photos carry the preview mark again.`
+    : unsure ? 'Your unlock could not be checked just now (no internet?). Saved photos carry the preview mark until it is. Connect and tap Check again.'
+    : u.why === 'refused' ? 'The unlock saved on this phone is not valid. If you paid, restore it below with your payment ID.'
     : 'Free preview: saved photos carry a light "Kalpa preview" mark so you can check the crop first.';
   $('payBox').classList.toggle('paid', u.paid);
+  // First time a new paid unlock shows here: a clear "Payment complete" moment with one next step (audit 17 Dec 2026, fix 5).
+  let seen = null;
+  try { seen = store && store.getItem('kalpa-unlock-seen:photo'); } catch { seen = null; }
+  if (u.paid && seen !== u.pid) {
+    $('doneWhat').textContent = `Clean photos and print sheets are unlocked on this phone until ${fmt(u.until)}.`;
+    $('payDone').hidden = false;
+    try { store.setItem('kalpa-unlock-seen:photo', u.pid); } catch { /* private mode */ }
+    $('payDone').focus();
+  } else if (!u.paid) $('payDone').hidden = true;
+}
+async function restore() {
+  const btn = $('restoreBtn');
+  if (btn.disabled) return;
+  btn.disabled = true;
+  $('restoreMsg').className = 'hint';
+  $('restoreMsg').textContent = 'Checking with Razorpay…';
+  const r = await restoreUnlock(store, $('restoreId').value);
+  btn.disabled = false;
+  if (!r.ok) { $('restoreMsg').className = 'err'; $('restoreMsg').textContent = r.message; return; }
+  $('restoreMsg').textContent = '';
+  $('restoreId').value = '';
+  await refreshPay();
 }
 // Draw the preview mark over a finished canvas unless this phone has a paid unlock.
 function mark(c) {
-  if (unlock().paid) return c;
+  if (pay.paid) return c;
   const ctx = c.getContext('2d'), m = markLayout(c.width, c.height);
   ctx.save();
   ctx.translate(c.width / 2, c.height / 2); ctx.rotate(m.angle); ctx.translate(-c.width / 2, -c.height / 2);
@@ -225,8 +270,9 @@ function mark(c) {
   ctx.restore();
   return c;
 }
-window.addEventListener('pageshow', showPay);
-window.addEventListener('storage', e => { if (e.key === 'kalpa-unlock:photo') showPay(); });
+window.addEventListener('pageshow', e => { if (e.persisted) refreshPay(); });
+window.addEventListener('online', () => { if (pay.why === 'offline') refreshPay(); });
+window.addEventListener('storage', e => { if (e.key === 'kalpa-unlock:photo') refreshPay(); });
 
 // ---------- saving ----------
 const toBlob = (c, q) => new Promise(r => c.toBlob(r, 'image/jpeg', q));
@@ -235,6 +281,15 @@ function download(blob, name) {
   const a = Object.assign(document.createElement('a'), { href: url, download: name });
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+// One save at a time: a double tap gives one file, and the unlock check finishes before the mark is decided.
+let saving = false;
+async function once(fn) {
+  if (saving) return;
+  saving = true;
+  $('savePhoto').disabled = $('saveSheet').disabled = true;
+  try { await payCheck; await fn(); } finally { saving = false; $('savePhoto').disabled = $('saveSheet').disabled = false; }
 }
 
 async function savePhoto() {
@@ -284,12 +339,20 @@ $('bgOn').addEventListener('change', () => { $('bgTune').hidden = $('bgNote').hi
 $('bgThr').addEventListener('input', scheduleRefresh);
 $('outMode').addEventListener('change', refresh);
 $('sheet').addEventListener('change', refresh);
-$('savePhoto').addEventListener('click', savePhoto);
-$('saveSheet').addEventListener('click', saveSheet);
+$('savePhoto').addEventListener('click', () => once(savePhoto));
+$('saveSheet').addEventListener('click', () => once(saveSheet));
+$('specRetry').addEventListener('click', loadSpecs);
+$('payRetry').addEventListener('click', refreshPay);
+$('restoreBtn').addEventListener('click', restore);
+$('restoreId').addEventListener('keydown', e => { if (e.key === 'Enter') restore(); });
+$('doneGo').addEventListener('click', () => {
+  $('payDone').hidden = true;
+  if (state.src) { $('savePhoto').scrollIntoView({ block: 'center' }); $('savePhoto').focus(); } else $('file').click();
+});
 window.addEventListener('resize', () => { if (state.src) { sizeEditor(); refresh(); } });
 
 loadSpecs();
-showPay();
+refreshPay();
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   navigator.serviceWorker.register('sw.js');
 }

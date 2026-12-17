@@ -5,7 +5,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 
 execFileSync(process.execPath, [new URL("../web/build.mjs", import.meta.url).pathname], { env: { ...process.env, SUPABASE_URL: "", SUPABASE_ANON_KEY: "" } });
-const { createApi, demoData, filterCustomers, normPhone, views } = await import("../web/logic.mjs");
+const { BILLS_SHOWN, createApi, demoData, filterCustomers, normPhone, views } = await import("../web/logic.mjs");
 const { STR } = await import("../web/i18n.mjs");
 
 test("phone numbers", () => {
@@ -62,4 +62,58 @@ test("te / hi / en have the same keys; built files are in place", () => {
   const m = JSON.parse(fs.readFileSync(new URL("../web/manifest.webmanifest", import.meta.url)));
   assert.equal(m.display, "standalone"); assert.ok(m.icons.some((i) => i.sizes === "512x512" && i.purpose === "maskable"));
   assert.match(fs.readFileSync(new URL("../web/config.js", import.meta.url), "utf8"), /"demo":true/);
+});
+
+// Independent audit 17 Dec 2026: money totals count every bill, bad ?lang never crashes, every call times out.
+test("money to collect and customer totals count every bill, not just the newest 100", () => {
+  const today = "2026-10-18"; const d = demoData(today);
+  const many = Array.from({ length: 250 }, (_, i) => ({ id: `x${i}`, number: `JC/26-27/${String(100 + i).padStart(4, "0")}`, customer_id: "c1", issued_on: today, payable_paise: 10000, paid: i % 2 === 0 }));
+  const data = { ...d, invoices: [...many, ...d.invoices] };
+  const v = views(data, today, "en");
+  assert.equal(v.bills.length, BILLS_SHOWN, "list is capped"); assert.equal(v.billCount, 256);
+  assert.equal(v.unpaidPaise, 125 * 10000 + 345000, "unpaid total includes bills beyond the newest 100");
+  assert.equal(v.customers.find((c) => c.id === "c1").spentPaise, 250 * 10000 + 250000, "customer total includes every bill");
+  const only = views(data, today, "en", { unpaidOnly: true });
+  assert.ok(only.bills.every((b) => !b.paid)); assert.equal(only.billCount, 126);
+});
+
+test("?lang= and profile languages are checked; Tenglish/Hinglish get a Latin-script screen", async () => {
+  const { okLang, t } = await import("../web/i18n.mjs");
+  for (const bad of ["xx", "<script>", "", null, "te-IN-x"]) assert.equal(okLang(bad), null, String(bad));
+  assert.equal(okLang("te"), "te"); assert.equal(okLang("HI"), "hi"); assert.equal(okLang("te-latn"), "en"); assert.equal(okLang("hi-latn"), "en");
+  assert.doesNotMatch(t("en", "offline"), /still work/, "offline text must not promise lists that aren't cached");
+  const app = fs.readFileSync(new URL("../web/app.mjs", import.meta.url), "utf8");
+  assert.doesNotMatch(app, /params\.get\("lang"\) \|\|/, "raw ?lang= used without okLang");
+  assert.doesNotMatch(app, /\$\("#heard"\)\.innerHTML/, "#heard written without a guard (tab switch while recording)");
+  assert.doesNotMatch(app, /x\.message \|\| L\("error"\)/, "raw Supabase error text shown to the technician");
+  assert.doesNotMatch(fs.readFileSync(new URL("../web/index.html", import.meta.url), "utf8"), /<main[^>]*aria-live/, "aria-live on all of main re-reads every list");
+});
+
+test("every browser call has a timeout; auth errors carry a code the screen can translate; mark paid", async () => {
+  const seen = []; const mem = new Map(); const store = { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, v), removeItem: (k) => mem.delete(k) };
+  const fetchFn = async (url, init = {}) => {
+    seen.push({ url, init }); const res = (s, j) => ({ ok: s < 300, status: s, json: async () => j, text: async () => JSON.stringify(j) });
+    if (url.endsWith("/auth/v1/verify")) return JSON.parse(init.body).token === "123456" ? res(200, { access_token: "A", refresh_token: "R", expires_in: 3600 }) : res(400, { msg: "Token has expired or is invalid" });
+    if (url.includes("/functions/v1/")) return res(200, { text: "x" });
+    return res(200, []);
+  };
+  const api = createApi({ url: "https://p.supabase.co", anonKey: "anon", fetchFn, store });
+  const err = await api.verifyOtp("9000022222", "000000").catch((e) => e); assert.equal(err.auth, "verify"); assert.equal(err.status, 400);
+  await api.verifyOtp("9000022222", "123456"); await api.load("2026-10-18"); await api.transcribe("AA", "audio/webm", "te"); await api.setPaid("i1", true);
+  for (const c of seen) assert.ok(c.init.signal, `no timeout on ${c.url}`);
+  const inv = seen.find((c) => c.url.includes("/rest/v1/invoices?select")); assert.match(inv.url, /limit=500&offset=0/, "bills read page by page");
+  const paid = seen.find((c) => c.init.method === "PATCH"); assert.match(paid.url, /invoices\?id=eq\.i1$/); assert.deepEqual(JSON.parse(paid.init.body), { paid: true });
+});
+
+test("first sign-in makes the profile for the signed-in user (phone comes from the login, not the form)", async () => {
+  const seen = []; const mem = new Map(); const store = { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, v), removeItem: (k) => mem.delete(k) };
+  const fetchFn = async (url, init = {}) => { seen.push({ url, init }); const res = (s, j) => ({ ok: s < 300, status: s, json: async () => j, text: async () => (j === undefined ? "" : JSON.stringify(j)) });
+    return url.endsWith("/auth/v1/verify") ? res(200, { access_token: "A", refresh_token: "R", expires_in: 3600, user: { id: "u1", phone: "919000022222" } }) : res(201); };
+  const api = createApi({ url: "https://p.supabase.co", anonKey: "anon", fetchFn, store });
+  await api.verifyOtp("9000022222", "123456");
+  await api.createProfile({ name: "  Ravi  ", business_name: "", language: "te" });
+  const post = seen.at(-1); assert.match(post.url, /\/rest\/v1\/technicians$/); assert.equal(post.init.method, "POST");
+  assert.deepEqual(JSON.parse(post.init.body), { id: "u1", name: "Ravi", business_name: null, language: "te", phone: "9000022222" });
+  assert.ok(createApi({ url: "https://p.supabase.co", anonKey: "anon", fetchFn, store }), "session with phone survives a reload");
+  assert.equal(JSON.parse(mem.get("jobcard.session")).phone, "919000022222");
 });

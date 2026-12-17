@@ -183,5 +183,39 @@ class TestCli(unittest.TestCase):
             post.check(d, post.compose(d), now)
 
 
+class TestShape(unittest.TestCase):
+    LINK = "https://linksredirect.com/?cid=342231&source=api&url=https%3A%2F%2Fwww.boat-lifestyle.com%2Fcollections%2Fx"
+
+    def test_link_line_becomes_a_button_and_preview(self):
+        import json
+        out = post.shape("#ad · affiliate link / అనుబంధ లింక్\nనేటి ఆఫర్\n" + self.LINK)
+        self.assertNotIn("linksredirect", out["text"])
+        self.assertTrue(out["text"].startswith("#ad"), "disclosure stays first")
+        self.assertEqual(json.loads(out["reply_markup"])["inline_keyboard"][0][0]["url"], self.LINK)
+        self.assertEqual(json.loads(out["link_preview_options"])["url"], self.LINK)
+
+    def test_short_link_stays_visible_under_the_product(self):
+        import json
+        out = post.shape("#ad · affiliate link / అనుబంధ లింక్\nనేటి ఆఫర్ (boAt)\nhttps://boat.clnk.in/Ab12")
+        self.assertTrue(out["text"].endswith("\n🔗 https://boat.clnk.in/Ab12"))
+        self.assertEqual(json.loads(out["reply_markup"])["inline_keyboard"][0][0]["url"], "https://boat.clnk.in/Ab12")
+
+    def test_only_go_codes_allowed_on_kalpas_own_site(self):
+        self.assertEqual(post.link_problem("https://kalpalabs.dpdns.org/go/E8g3"), "")
+        for bad in ("https://kalpalabs.dpdns.org/", "https://kalpalabs.dpdns.org/go/E8g3?u=x", "https://kalpalabs.dpdns.org/kits/",
+                    "https://evil.kalpalabs.dpdns.org/go/E8g3", "https://kalpalabs.dpdns.org/go/a/b"):
+            self.assertNotEqual(post.link_problem(bad), "", bad)
+        self.assertTrue(post.is_short("https://kalpalabs.dpdns.org/go/E8g3"))
+
+    def test_long_or_unknown_short_links_are_not_shown_as_text(self):
+        self.assertFalse(post.is_short("https://bit.ly/abc"))
+        self.assertFalse(post.is_short(self.LINK))
+        self.assertTrue(post.is_short("https://amzn.to/3xYz"))
+
+    def test_text_without_a_final_link_goes_unchanged(self):
+        for text in ("Weekly money tip\nSave first.", self.LINK, "line\nhttps://evil.example.com/x"):
+            self.assertEqual(post.shape(text), {"text": text})
+
+
 if __name__ == "__main__":
     unittest.main()

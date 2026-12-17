@@ -376,7 +376,7 @@ def build_one(k, out):
     man = json.loads(MANUAL.read_text(encoding="utf-8"))   # A369 "How to use" screen: the manual's app sections, offline
     (o / "manual.json").write_text(json.dumps(manual_json(man, contact()), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     hsh = hashlib.sha1(b"".join(p.read_bytes() for p in sorted(o.rglob("*")) if p.is_file() and p.name not in ("sw.js", "live.json"))).hexdigest()[:12]
-    sw = o / "sw.js"; sw.write_text(sw.read_text(encoding="utf-8").replace("__VERSION__", hsh).replace("/*TESTS*/", "".join(f"'{x['file']}', " for x in tests)), encoding="utf-8")
+    sw = o / "sw.js"; sw.write_text(sw.read_text(encoding="utf-8").replace("__EXAM__", k["id"]).replace("__VERSION__", hsh).replace("/*TESTS*/", "".join(f"'{x['file']}', " for x in tests)), encoding="utf-8")
     return o
 
 

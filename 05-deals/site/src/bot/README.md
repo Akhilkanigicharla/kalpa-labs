@@ -17,7 +17,8 @@ Python standard library only. Two posters share one Disclosure Gate (`post.py`).
   Credit cards: EarnKaro/BankKaro links only, joining fee, annual fee, eligibility, issuer terms link and the RBI
   disclaimer on every post, "free" only for lifetime-free cards, at most 1 card post a day.
 - **Links:** UTM tags added (`utm_source=telegram&utm_medium=channel&utm_campaign=deals-YYYYMMDD&utm_content=<id>`);
-  short links (ekaro.in, amzn.to, fkrt.it, bit.ly) are left alone. Before a live post the link is checked
+  store and affiliate short links (ekaro.in, amzn.to, fkrt.it, clnk.in) are left alone; generic shorteners such as
+  bit.ly are refused by the gate. Before a live post the link is checked
   (HEAD, then GET, 10 s timeout); 404/410/unreachable = dead, skipped, next deal takes the slot.
 - **Verdict on every product post (A214, `verdict.py`):** a `తీర్పు / Verdict:` block from at least one of
   `history` (our own recorded prices, `history_source: "own-log"` or an https page, 3+ points in 90 days → lowest /

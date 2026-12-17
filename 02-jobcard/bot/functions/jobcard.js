@@ -92,8 +92,9 @@ const S = {
         needRates: "I still need the amount for:", needParts: "I didn't hear any work or amounts. Please say what you did and the price.",
         saved: "Saved. Bill {no} for {amt} is below — forward it to the customer.", none: "No job card is waiting. Send a voice note after the job.",
         noPdf: "Saved bill {no} for {amt}. Open the JobCard app to share the Telugu bill.",
-        quota: "You've used this month's {min} voice minutes. Type the job instead, or upgrade to Pro (150 min) — reply PRO.",
-        cards: "The free plan makes {n} bills a month and this month's are used. Upgrade to Pro for unlimited bills — reply PRO." },
+        quota: "You've used this month's {min} voice minutes. Please type the job instead.",
+        cards: "The free plan makes {n} bills a month and this month's are used. You can make bills again from the 1st.",
+        error: "Sorry, something went wrong on our side. Check the Bills tab in the JobCard app, then send the job again if it isn't there." },
   te: { unknown: "ఈ నంబర్ JobCard లో లేదు. ముందు JobCard యాప్‌లో చేరండి, తర్వాత పని వివరాలు వాయిస్ నోట్‌గా పంపండి.",
         deaf: "క్షమించండి, వాయిస్ నోట్ వినిపించలేదు. పని టైప్ చేయండి, ఉదా. \"Split AC gas refill 2500, customer Sita 9000033333\".",
         long: "నోట్ 2 నిమిషాల కంటే ఎక్కువ ఉంది. పని, ధరలు మాత్రమే చెప్పి చిన్న నోట్ పంపండి.",
@@ -102,8 +103,9 @@ const S = {
         needRates: "వీటి ధర ఇంకా కావాలి:", needParts: "పని లేదా ధరలు వినిపించలేదు. ఏం చేశారో, ధర ఎంతో చెప్పండి.",
         saved: "సేవ్ అయింది. బిల్ {no}, మొత్తం {amt} కింద ఉంది — కస్టమర్‌కి ఫార్వర్డ్ చేయండి.", none: "ఏ జాబ్ కార్డ్ పెండింగ్‌లో లేదు. పని అయ్యాక వాయిస్ నోట్ పంపండి.",
         noPdf: "బిల్ {no} ({amt}) సేవ్ అయింది. తెలుగు బిల్ కోసం JobCard యాప్ ఓపెన్ చేయండి.",
-        quota: "ఈ నెల {min} వాయిస్ నిమిషాలు అయిపోయాయి. పని టైప్ చేయండి, లేదా Pro (150 నిమిషాలు) తీసుకోండి — PRO అని పంపండి.",
-        cards: "ఫ్రీ ప్లాన్‌లో నెలకు {n} బిల్లులు మాత్రమే, ఈ నెలవి అయిపోయాయి. అపరిమిత బిల్లుల కోసం Pro — PRO అని పంపండి." },
+        quota: "ఈ నెల {min} వాయిస్ నిమిషాలు అయిపోయాయి. పని టైప్ చేసి పంపండి.",
+        cards: "ఫ్రీ ప్లాన్‌లో నెలకు {n} బిల్లులు మాత్రమే, ఈ నెలవి అయిపోయాయి. 1వ తేదీ నుంచి మళ్ళీ బిల్లులు చేయవచ్చు.",
+        error: "క్షమించండి, మా వైపు ఏదో తప్పు జరిగింది. JobCard యాప్‌లో బిల్లుల ట్యాబ్ చూడండి; బిల్ లేకపోతే పని మళ్ళీ పంపండి." },
   // Tenglish and Hinglish (Akhil, 5 Nov 2026: every Kalpa bot speaks 5 languages), casual like a fellow technician.
   "te-latn": { unknown: "Ee number JobCard lo inka register avvaledu. Mundu JobCard app lo sign up cheyyandi, tarvata job ni voice note ga pampandi.",
         deaf: "Sorry, aa note sariga vinapadaledu. Job ni type cheyyandi, e.g. \"Split AC gas refill 2500, customer Sita 9000033333\".",
@@ -113,8 +115,9 @@ const S = {
         needRates: "Veetiki amount inka kavali:", needParts: "Pani leda amounts emi vinapadaledu. Emi chesaro, entha ani cheppandi.",
         saved: "Save ayindi. Bill {no}, {amt} kinda undi, customer ki forward cheyyandi.", none: "Ippudu ye job card wait cheyatledu. Job ayyaka voice note pampandi.",
         noPdf: "Bill {no}, {amt} save ayindi. Telugu bill share cheyyadaniki JobCard app open cheyyandi.",
-        quota: "Ee nela {min} voice nimishalu ayipoyayi. Job ni type cheyyandi, leda Pro (150 min) teesukondi, PRO ani reply cheyyandi.",
-        cards: "Free plan lo nelaki {n} bills, ee nelavi ayipoyayi. Unlimited bills kosam Pro teesukondi, PRO ani reply cheyyandi." },
+        quota: "Ee nela {min} voice nimishalu ayipoyayi. Job ni type chesi pampandi.",
+        cards: "Free plan lo nelaki {n} bills, ee nelavi ayipoyayi. 1st nundi malli bills cheyochu.",
+        error: "Sorry, maa vaipu edo problem vachindi. JobCard app lo Bills tab chudandi; bill lekapothe job malli pampandi." },
   "hi-latn": { unknown: "Yeh number abhi JobCard mein registered nahi hai. Pehle JobCard app mein sign up kariye, phir job voice note mein bhejiye.",
         deaf: "Sorry, woh note sun nahi paya. Job type kar dijiye, jaise \"Split AC gas refill 2500, customer Sita 9000033333\".",
         long: "Yeh note 2 minute se lamba hai. Chhota note bhejiye (bas kaam aur amount).",
@@ -123,8 +126,9 @@ const S = {
         needRates: "Inka amount abhi chahiye:", needParts: "Koi kaam ya amount sunai nahi diya. Kya kaam kiya aur kitne ka, bataiye.",
         saved: "Save ho gaya. Bill {no}, {amt} neeche hai, customer ko forward kar dijiye.", none: "Abhi koi job card wait nahi kar raha. Kaam ke baad voice note bhejiye.",
         noPdf: "Bill {no}, {amt} save ho gaya. Telugu bill share karne ke liye JobCard app kholiye.",
-        quota: "Is mahine ke {min} voice minute khatam. Job type kar dijiye, ya Pro (150 min) le lijiye, PRO reply kariye.",
-        cards: "Free plan mein mahine ke {n} bill hote hain, is mahine ke ho gaye. Unlimited bill ke liye Pro le lijiye, PRO reply kariye." },
+        quota: "Is mahine ke {min} voice minute khatam. Job type karke bhej dijiye.",
+        cards: "Free plan mein mahine ke {n} bill hote hain, is mahine ke ho gaye. 1 tareekh se phir bill bana sakte hain.",
+        error: "Sorry, hamari taraf kuch gadbad hui. JobCard app mein Bills tab dekhiye; bill nahi hai to job phir bhejiye." },
   hi: { unknown: "यह नंबर JobCard में नहीं है। पहले JobCard ऐप में जुड़ें, फिर काम का वॉइस नोट भेजें।",
         deaf: "माफ़ कीजिए, वॉइस नोट सुनाई नहीं दिया। काम टाइप करें, जैसे \"Split AC gas refill 2500, customer Sita 9000033333\"।",
         long: "नोट 2 मिनट से लंबा है। सिर्फ़ काम और दाम बताकर छोटा नोट भेजें।",
@@ -133,8 +137,9 @@ const S = {
         needRates: "इनका दाम अभी चाहिए:", needParts: "काम या दाम सुनाई नहीं दिया। क्या किया और कितने का, बताइए।",
         saved: "सेव हो गया। बिल {no}, कुल {amt} नीचे है — ग्राहक को फ़ॉरवर्ड करें।", none: "कोई जॉब कार्ड बाकी नहीं है। काम के बाद वॉइस नोट भेजें।",
         noPdf: "बिल {no} ({amt}) सेव हो गया। हिंदी/तेलुगु बिल के लिए JobCard ऐप खोलें।",
-        quota: "इस महीने के {min} वॉइस मिनट खत्म हो गए। काम टाइप करें, या Pro (150 मिनट) लें — PRO भेजें।",
-        cards: "फ़्री प्लान में महीने के {n} बिल होते हैं, इस महीने के हो गए। अनलिमिटेड बिल के लिए Pro — PRO भेजें।" },
+        quota: "इस महीने के {min} वॉइस मिनट खत्म हो गए। काम टाइप करके भेजें।",
+        cards: "फ़्री प्लान में महीने के {n} बिल होते हैं, इस महीने के हो गए। 1 तारीख से फिर बिल बना सकते हैं।",
+        error: "माफ़ कीजिए, हमारी तरफ़ कुछ गड़बड़ हुई। JobCard ऐप में बिल टैब देखें; बिल न हो तो काम फिर से भेजें।" },
 };
 const say = (lang, key, vars = {}) => (S[lang] || S.en)[key].replace(/\{(\w+)\}/g, (_, k) => vars[k]);
 const rs = (rupees) => "₹" + Number(rupees).toLocaleString("en-IN");
@@ -184,26 +189,22 @@ async function transcribe(mediaId, lang) { // returns { text, seconds } or null
 }
 
 // ---------------------------------------------------------------- confirm → save → PDF
+// One database call (migrations/0003_save_bill.sql): customer upsert, job card, the next FY number and the invoice are saved
+// together or not at all, so a failure never leaves a gap in the GST series or a half-saved job (audit 17 Dec 2026, check 20).
 async function saveJob(tech, card) {
-  const c = card.customer || {}; let customer = null;
-  if (c.phone || c.name) {
-    const row = { technician_id: tech.id, name: c.name || "Customer", phone: c.phone || null, area: c.area || null };
-    [customer] = await db(c.phone ? "customers?on_conflict=technician_id,phone" : "customers",
-      { method: "POST", body: row, prefer: (c.phone ? "resolution=merge-duplicates," : "") + "return=representation" });
-  }
-  const [job] = await db("job_cards", { method: "POST", prefer: "return=representation", body: {
-    technician_id: tech.id, customer_id: customer ? customer.id : null, status: "invoiced", appliance: card.appliance || null, brand: card.brand || null,
-    capacity_tons: card.capacity_tons || null, issues: card.issues || [], parts: card.parts, transcript: card.notes || null, next_service: card.next_service || null,
-    visited_at: new Date().toISOString() } });
+  const c = card.customer || {};
   const sac = (card.issues || []).includes("installation") ? SAC.install : SAC.home;
   const t = computeInvoice({ kind: tech.gst_kind || "unregistered", lines: card.parts.map((p) => ({ desc: p.desc, sac, qty: p.qty || 1, rate: p.rate })),
     supplierState: tech.state || "Telangana", placeOfSupply: tech.state || "Telangana" });
   const today = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10); // IST date
-  const number = await rpc("next_invoice_no_for", { p_tech: tech.id, p_date: today });
-  await db("invoices", { method: "POST", prefer: "return=minimal", body: { technician_id: tech.id, job_card_id: job.id, customer_id: customer ? customer.id : null,
-    number, fy: number.split("/")[1], kind: t.kind, issued_on: today, lines: card.parts, taxable_paise: t.taxable, cgst_paise: t.cgst, sgst_paise: t.sgst,
-    igst_paise: t.igst, payable_paise: t.payable, place_of_supply: t.placeOfSupply } });
-  return { number, t, customer: { name: c.name || "Customer", phone: c.phone || "", address: c.area || "" }, date: today };
+  const saved = await rpc("save_job_and_invoice", { p_tech: tech.id, p_date: today,
+    p_customer: c.phone || c.name ? { name: c.name || null, phone: c.phone || null, area: c.area || null } : null,
+    p_job: { appliance: card.appliance || null, brand: card.brand || null, capacity_tons: card.capacity_tons || null, issues: card.issues || [], parts: card.parts,
+      transcript: card.notes || null, next_service: card.next_service || null },
+    p_bill: { kind: t.kind, lines: card.parts, taxable_paise: t.taxable, cgst_paise: t.cgst, sgst_paise: t.sgst, igst_paise: t.igst, payable_paise: t.payable,
+      place_of_supply: t.placeOfSupply } });
+  if (!saved || !saved.number) throw new Error("save_job_and_invoice returned no number");
+  return { number: saved.number, t, customer: { name: c.name || "Customer", phone: c.phone || "", address: c.area || "" }, date: today };
 }
 
 async function billPdf(tech, saved) {
@@ -232,9 +233,22 @@ function intentOf(msg) {
 
 async function handleMessage(pnid, msg) {
   const from = msg.from; const phone10 = String(from).replace(/^91/, "");
-  const [tech] = await db(`technicians?phone=eq.${encodeURIComponent(phone10)}&select=*&limit=1`);
-  if (!tech) return sendText(pnid, from, S.en.unknown + "\n\n" + S.te.unknown);
-  const lang = tech.language || "te";
+  let tech;
+  try { [tech] = await db(`technicians?phone=eq.${encodeURIComponent(phone10)}&select=*&limit=1`); }
+  catch (err) { await sendText(pnid, from, S.en.error + "\n\n" + S.te.error).catch(() => {}); throw err; }
+  if (!tech) { // answer an unknown number once a day, not every message (check 2: no free reply loop for spammers)
+    if (!(await firstTime(`unknown:${phone10}:${new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10)}`))) return;
+    return sendText(pnid, from, S.en.unknown + "\n\n" + S.te.unknown);
+  }
+  try { return await handleFor(pnid, msg, tech); }
+  catch (err) { // never leave the technician guessing whether the bill went through (check 9)
+    await sendText(pnid, from, say(tech.language || "te", "error")).catch(() => {});
+    throw err;
+  }
+}
+
+async function handleFor(pnid, msg, tech) {
+  const from = msg.from; const lang = tech.language || "te";
   const [sess] = await db(`bot_sessions?technician_id=eq.${tech.id}&select=pending,updated_at&limit=1`);
   const pending = sess && sess.pending;
   const keep = (card) => db("bot_sessions?on_conflict=technician_id", { method: "POST", prefer: "resolution=merge-duplicates,return=minimal",

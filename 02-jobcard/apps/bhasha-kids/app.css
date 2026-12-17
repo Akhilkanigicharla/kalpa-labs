@@ -35,7 +35,8 @@ p{margin:0}
 main{max-width:600px;margin:0 auto;padding:16px;outline:none}
 .view{animation:rise .32s var(--ease-out) both}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.view,.pop{animation:none}}
+@media (prefers-reduced-motion:reduce){.view,.pop,.m.miss{animation:none}.btn,.progress i{transition:none}.btn:active{transform:none}}
+.confirm{border:1px solid var(--bad);border-radius:var(--r-m);padding:12px;margin-top:8px}
 .loading,.note{color:var(--muted)}
 .note{font-size:15px;background:var(--soft);border-radius:var(--r-m);padding:12px 16px}
 .warn{color:var(--warn)}
@@ -120,7 +121,7 @@ main{max-width:600px;margin:0 auto;padding:16px;outline:none}
 
 /* done screen */
 .done-card{text-align:center;padding:32px 16px}
-.done-card h1{font-size:34px;color:var(--accent)}
+.done-card h2{font-size:34px;color:var(--accent)}
 .bigstars svg{width:56px;height:56px}
 .pop{animation:pop .5s var(--ease-out) both}
 @keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}

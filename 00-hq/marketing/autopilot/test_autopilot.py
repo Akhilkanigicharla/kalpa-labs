@@ -13,8 +13,11 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import autopilot as ap  # noqa: E402
 
-TIP = ("Close the book and write down three things you remember from today's topic. "
-       "Then check what you missed. This recall habit beats re-reading.")
+TIP = ("Re-reading feels like work but fades fast.\n"
+       "1. Close the book and write three things you remember from today's topic.\n"
+       "2. Open the book and tick what you got right; circle what you missed.\n"
+       "3. Tomorrow, start with the circled points before anything new.\n"
+       "This recall habit beats re-reading.")
 BOSS = "1905524851"
 
 
@@ -73,7 +76,12 @@ class Fake:
 class Base(unittest.TestCase):
     def setUp(self):
         self.tmp = pathlib.Path(tempfile.mkdtemp())
-        self.saved = {k: getattr(ap, k) for k in ("QUEUE", "MEDIA", "STATE", "PRODUCTS", "FACTS", "HTTP")}
+        self.saved = {k: getattr(ap, k) for k in ("QUEUE", "MEDIA", "STATE", "PRODUCTS", "FACTS", "HTTP", "CALENDAR")}
+        # These tests cover the model-written path; the kit-notes slots have their own test (KitNotesSlot).
+        cal = json.loads((HERE / "calendar.json").read_text())
+        cal["slots"] = [{k: v for k, v in s.items() if k not in ("source", "exams")} for s in cal["slots"] if s["id"] != "tg-evening"]
+        ap.CALENDAR = self.tmp / "calendar.json"
+        ap.CALENDAR.write_text(json.dumps(cal))
         ap.QUEUE, ap.MEDIA, ap.STATE = self.tmp / "queue", self.tmp / "media", self.tmp / "state.json"
         ap.FACTS = self.tmp / "facts.json"
         db = json.loads((HERE / "products.json").read_text())
@@ -136,6 +144,42 @@ class Gate(Base):
 class Lint(Base):
     def test_audience_tip_passes(self):
         self.assertEqual(ap.lint(TIP, "audience", 500, None, ap.brand_cfg("b3")), [])
+
+    def test_model_refusals_and_notes_never_reach_akhil(self):
+        for bad in ("The brand profile’s CTA URL is missing. Please provide a real link so I can complete the post.",
+                    "Cannot generate the post because the required CTA link is missing.",
+                    "Here is your post: " + TIP, TIP + " [add link]"):
+            probs = ap.lint(bad, "audience", 4000, None, ap.brand_cfg("b3"))
+            self.assertTrue(probs and probs[0].startswith("not a post"), bad)
+
+    def test_long_form_needs_a_hook_and_three_steps(self):
+        flat = "Writing a summary helps you remember. Keep it short and clear. It guides your revision later."
+        probs = ap.lint(flat, "audience", 4000, None, ap.brand_cfg("b3"))
+        self.assertTrue(any(p.startswith("steps") for p in probs))
+        self.assertEqual(ap.lint(flat, "audience", 300, None, ap.brand_cfg("b4")), [], "short channels need no steps")
+        long_hook = "When you finish studying a long chapter late in the evening it is very hard to remember what the main points were. " + TIP
+        self.assertTrue(any(p.startswith("hook") for p in ap.lint(long_hook, "audience", 4000, None, ap.brand_cfg("b3"))))
+
+    def test_filler_lines_are_cut(self):
+        probs = ap.lint(TIP + "\nKalpa Labs shares this tip.", "audience", 4000, None, ap.brand_cfg("b3"))
+        self.assertTrue(any("filler" in p for p in probs))
+
+    def test_placeholder_cta_is_never_shown_to_the_writer(self):
+        self.assertNotIn("cta", ap.brand_cfg("b3"))
+        brief = ap.brief_for({"lang": "Telugu first, then the same in English"}, "b3", "audience", "x", None, 4000, None)
+        self.assertIn("Write ONLY the post", brief)
+        self.assertIn("spoken Telugu", brief)
+
+    def test_study_posts_come_from_checked_kit_notes(self):
+        for exam in ap.EXAM_NAMES:
+            for n in range(5):
+                text, about = ap.kit_post(exam, n, 4000)
+                self.assertTrue(text, exam)
+                self.assertEqual(ap.lint(text, "verified", 4000, None, ap.brand_cfg("b3")), [], (exam, n))
+                self.assertLessEqual(len(about), 45)
+        self.assertNotEqual(ap.kit_post("ssc-cgl", 0, 4000)[0], ap.kit_post("ssc-cgl", 1, 4000)[0], "a new day gives new notes")
+        self.assertEqual(ap.kit_post("ssc-cgl", 0, 200)[0], "", "too long for the channel gives no post")
+        self.assertTrue(all(len(ap.kit_post(e, n, 4000)[0]) <= 2100 for e in ap.EXAM_NAMES for n in range(30)))
 
     def test_invented_facts_and_prices_are_stopped(self):
         for bad in ["TG TET is on 3 Jan 2027, revise now.", "Kits from ₹199 for everyone today.", "Used by 5000 students."]:
@@ -265,6 +309,12 @@ class Approvals(Base):
         self.tap(f"ap:y:{self.items()[0]['id']}")
         os.environ["KL_NOW"] = "2026-12-14T18:00:00+00:00"
         self.assertEqual(len(ap.publish()["expired"]), 1)
+
+    def test_untapped_card_expires_after_its_time(self):
+        ap.ask_cards()
+        os.environ["KL_NOW"] = "2026-12-15T18:00:00+00:00"
+        self.assertEqual(len(ap.publish()["expired"]), 2)
+        self.assertTrue(all(i["status"] == "expired" for i in self.items()))
 
     def test_redo_makes_a_new_draft(self):
         ap.ask_cards()
@@ -432,6 +482,16 @@ class Unhook(Base):
             return orig(method, url, **kw)
         ap.HTTP = fake
         self.assertEqual(ap.unhook(), "removed the old n8n Cloud webhook")
+
+
+class KitNotesSlot(Base):
+    def test_real_calendar_makes_two_checked_study_posts_a_day_without_a_model(self):
+        self.pick_channel()
+        ap.CALENDAR = HERE / "calendar.json"
+        made = ap.plan(1, ask=lambda m: self.fail("kit-note slots never call a model"))
+        self.assertEqual(sorted(m["slot"] for m in made), ["tg-evening", "tg-study"])
+        self.assertTrue(all(m["status"] == "draft" and m["text"] for m in made), [m["problems"] for m in made])
+        self.assertNotEqual(made[0]["text"], made[1]["text"])
 
 
 class Files(unittest.TestCase):

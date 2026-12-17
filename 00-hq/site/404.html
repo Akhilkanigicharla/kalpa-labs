@@ -6,7 +6,8 @@
 <meta name="robots" content="noindex">
 <title>Page not found · Kalpa Labs</title>
 <meta name="description" content="This page does not exist. Go back to Kalpa Labs or chat with our AI.">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FCFAF4">
 <!-- perf: fonts preloaded and body font "optional" (as on the home page) so text does not jump when they arrive (CLS was 0.10-0.12) -->
 <link rel="preload" href="/fonts/rozha-one-latin-400-normal.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/fonts/anek-latin-latin-600-normal.woff" as="font" type="font/woff" crossorigin>
@@ -15,7 +16,9 @@
 @font-face{font-family:"Anek Latin";src:url(/fonts/anek-latin-latin-600-normal.woff) format("woff");font-weight:400 600;font-display:optional}
 @font-face{font-family:"Anek Telugu";src:url(/fonts/anek-telugu-telugu-400-normal.woff) format("woff");font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC}
 :root{--bg:#F2EEE3;--panel:#FCFAF4;--fg:#1E2A1F;--muted:#5A6152;--rule:#DCD5C3;--accent:#2F6A3A;--accent-fg:#fff;--gold:#C38E12}
-@media (prefers-color-scheme:dark){:root{--bg:#141A15;--panel:#1C241D;--fg:#EEE8D8;--muted:#A9AE9E;--rule:#2E3A2F;--accent:#7DB462;--accent-fg:#10170F}}
+/* polish 10 (17 Dec 2026 audit): tokens.css values. The page is cream like the home page (data-theme="light", Akhil 31 Oct);
+   the dark block applies only if a page ever drops that attribute, and then in the same greens as tokens.css. */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0F1912;--panel:#16231A;--fg:#ECE7D8;--muted:#A8B39B;--rule:#2A3A2D;--accent:#8FCB8C;--accent-fg:#0F1912;--gold:#E8B64A}}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:var(--bg);color:var(--fg);font-family:"Anek Latin",system-ui,sans-serif}
 main{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px max(24px,env(safe-area-inset-left))}
@@ -32,7 +35,7 @@ a.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .card{position:relative;overflow:hidden}
 .scene{display:block;width:min(300px,86%);height:auto;margin:-8px auto 4px}
 .scene .ink{stroke:#3A2416}
-@media (prefers-color-scheme:dark){.scene .ink{stroke:#E2CFA6}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .scene .ink{stroke:#E2CFA6}}
 .tried{display:inline-block;max-width:100%;overflow-wrap:anywhere;font:600 14px ui-monospace,monospace;background:var(--bg);border:1px dashed var(--rule);border-radius:8px;padding:4px 10px;margin:4px 0 12px;color:var(--fg)}
 .tried:empty{display:none}
 .links{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}

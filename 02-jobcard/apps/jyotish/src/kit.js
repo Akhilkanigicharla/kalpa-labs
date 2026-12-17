@@ -35,5 +35,16 @@
     return { total: ready + thin + none, ready, thin, none };
   }
 
-  return { buildKit, coverage, MIN_NAMES, MAX_NAMES, MAX_DAYS, FROM_DAY };
+  /* Paid kit unlock (audit 17 Dec 2026, engineering 6): the pay page stores a server-signed unlock in this browser, but only
+     the Kalpa server can check its signature (POST /apps/api/unlock), and this app makes no network calls (connect-src 'none').
+     So a stored unlock opens the kit only with the server's yes (serverOk === true); shape alone, or one typed by hand, never does. */
+  function kitUnlocked(raw, serverOk) {
+    if (serverOk !== true) return false;
+    try {
+      const u = JSON.parse(raw || 'null');
+      return !!(u && u.item === 'naming-kit' && /^pay_[A-Za-z0-9]{6,40}$/.test(String(u.pid)) && /^[a-f0-9]{64}$/.test(String(u.sig)));
+    } catch { return false; }
+  }
+
+  return { buildKit, coverage, kitUnlocked, MIN_NAMES, MAX_NAMES, MAX_DAYS, FROM_DAY };
 });

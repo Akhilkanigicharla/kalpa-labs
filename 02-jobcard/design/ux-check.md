@@ -12,14 +12,14 @@ Tests: `web/check.py` (manifest, offline, 390 px light + dark, 44 px, 16 px inpu
 | 5 | Loading and empty states | ✅ "Nobody this month."; fixed 9 Nov: a search with no match and an empty Bills tab now say so. |
 | 6 | Autosave | ➖ No long forms: one phone field, one code field, voice notes saved by the server. |
 | 7 | Debouncing | ✅ Fixed 9 Nov: customer search waits 250 ms after the last letter and keeps the cursor in place. |
-| 8 | Throttling | ✅ Sign-in buttons disable while waiting; recording has a 2-minute cap; one recorder at a time. |
+| 8 | Throttling | ✅ Sign-in buttons disable while waiting; one sign-in code a minute; recording has a 2-minute cap; a second mic tap during the permission prompt is ignored (`starting` flag, fixed 17 Dec 2026). |
 | 9 | Smart form validation | ✅ Fixed 9 Nov: the phone number is checked when you leave the field (`aria-invalid` + message) and clears as soon as it is right. |
 | 10 | Bulk actions | ➖ On purpose: reminders go one customer at a time (WhatsApp opt-in rules; the design brief forbids bulk sends). |
 | 11 | Reusable data table | ➖ Cards on a phone; no tables. |
 | 12 | Advanced filtering | ✅ Search by name, area or phone; Due list split into overdue / due / AMC ending. |
 | 13 | Keyboard shortcuts | ➖ Phone-only app; keyboard `enterkeyhint` set on every field instead. |
 | 14 | Tier-based UI indicators | ✅ Voice minutes used vs plan limit shown on Record ("Voice this month: 3/60 min"). |
-| 15 | Onboarding data capture | ✅ Phone + SMS code only; business name and language come from the technician's profile. |
+| 15 | Onboarding data capture | ✅ Phone + SMS code, then a first-sign-in step for name + business name that creates the profile (phone taken from the login by the database, 17 Dec 2026). Missing: privacy notice line (needs Akhil's legal sign-off). |
 | 16 | Referral pages | ➖ Not in the pilot; add with paid plans. |
 | 17 | Custom 404 | ✅ Fixed 9 Nov: any unknown path opens the app (Netlify rewrite to `/index.html`, real files win; offline the service worker does the same). The app is behind a login, so it is `noindex` (SEO rule 6). |
 | 18 | Mobile-optimised layout | ✅ 390 px, light + dark, 16 px inputs (no iOS zoom), safe-area bottom bar; fixed 9 Nov: Sign out raised from 36 px to 44 px. |

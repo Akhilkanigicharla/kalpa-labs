@@ -1,6 +1,6 @@
 # Engineering checks: extension
 
-Standard: `00-hq/design/ENGINEERING-CHECKS.md` (113) + `UX-PATTERNS.md` (20) + `SEO-CHECKS.md` (20).
+Standard: `00-hq/design/ENGINEERING-CHECKS.md` (123) + `UX-PATTERNS.md` (20) + `SEO-CHECKS.md` (20) + `DESIGN-POLISH.md` (17).
 Machine rows come from `python3 00-hq/tools/eng_check.py extension --md`; the rest are filled by hand.
 
 ## Automatic checks
@@ -14,13 +14,19 @@ Machine rows come from `python3 00-hq/tools/eng_check.py extension --md`; the re
 | Pagination + Limits (every list read has limit= or pages) | PASS | no unbounded list reads |
 | Failover (AI calls fall back to another model or a fixed reply) | PASS | no AI calls |
 | Graceful Degradation (browser fetch failures are caught) | PASS | 1 file(s) call the server, all catch errors |
-| Performance Budgets (page + JS < 250 KB) | PASS | index.html: 18 KB |
+| Performance Budgets (page + JS < 250 KB) | PASS | index.html: 19 KB |
 | Timeouts (every server fetch() call has signal: AbortSignal.timeout) | PASS | 0 server file(s) checked per call |
+| Email Normalisation (trim + lowercase before storing or looking up) | PASS | no hit |
+| Real Names (apostrophes, accents, Indian scripts pass) | PASS | no hit |
+| Relay and Alias Emails (Hide My Email, plus-addresses, long domains pass) | PASS | no hit |
+| CORS Lockdown (no wildcard origin on routes that read a login) | PASS | no hit |
+| Debug Mode Off in Production | PASS | no hit |
+| Phone Photo Uploads (iPhone HEIC accepted: accept="image/*" or lists heic) | PASS | no photo input that shuts out HEIC |
 | Authentication: login safety (tokens, JWT, roles, OTP, default passwords, account-exists replies) | PASS | no token in localStorage, JWTs verified, no default passwords |
 | Cookies, logs, redirects (COOKIE-FLAGS, LOG-SECRET, OPEN-REDIRECT) | PASS | no cookie missing HttpOnly/Secure/SameSite, no secret logged, no request-built redirect |
 | Injection (PATH-TRAVERSAL, TLS-OFF, SQL-STRING, CMD-INJECTION) | PASS | no request-built file path, TLS check left on, no string-built SQL or shell command |
 
-## All 113 items (fill: done / not relevant + why / missing + roadmap id)
+## All 123 items (fill: done / not relevant + why / missing + roadmap id)
 
 | # | Item | Status |
 |---|---|---|
@@ -137,6 +143,16 @@ Machine rows come from `python3 00-hq/tools/eng_check.py extension --md`; the re
 | 111 | Pagination + Limits | done: no list reads (eng_check 111 PASS) |
 | 112 | Failover | not relevant: no AI calls |
 | 113 | Graceful Degradation | done: Drive backup errors are caught and named (offline, signed-out, quota, busy); the extension keeps saving tabs locally and retries in an hour (src/lib/drive.ts) |
+| 114 | Email Normalisation | auto: PASS |
+| 115 | Real Names | auto: PASS |
+| 116 | Phone Photo Uploads | auto: PASS |
+| 117 | Payment After Lost Signal | missing: Pro not on sale yet; pick the payment provider first, then a server-side check |
+| 118 | Delete Account and Data | done: snapshots deletable; uninstalling removes local data |
+| 119 | Relay and Alias Emails | auto: PASS |
+| 120 | CORS Lockdown | auto: PASS |
+| 121 | Debug Mode Off in Production | auto: PASS |
+| 122 | Bot Check on Public Forms | not relevant: no public form |
+| 123 | Private Storage Buckets | not relevant: no server storage |
 
 ## 2.0 to 2.2 additions (triple check, 12 Dec 2026)
 - Input validation: every new message type (rest, archive, snooze, group, sync, spaces, diff, restore mode) is in the allowlist in `lib/messages.ts` and checks its own values (choices lists, name rules); a made-up choice is refused (tested in `v2.e2e.mjs`).
@@ -145,3 +161,9 @@ Machine rows come from `python3 00-hq/tools/eng_check.py extension --md`; the re
 - Graceful degradation: sync and Drive without Google sign-in do nothing and say so; restoring 100 tabs keeps 99 asleep (tested in a real browser, 5.3 s).
 - Data safety: switching spaces never closes a tab it could not save (local files, settings pages; bug found and fixed 12 Dec 2026).
 - Updates: CI now updates real saved data from the store version (0.7.0) and from 2.1 to this build (`upgrade.e2e.mjs`).
+
+## 2.3 additions (17 Dec 2026)
+- Input validation: `note-set` is in the message allowlist with the usual size caps; notes and tags are cleaned on save and again on every backup or sync read (`lib/notes.ts`), so a hostile backup file can't plant control characters, objects or 1,000 tags.
+- Output: notes and tags are set with textContent and marked translate="no"; Markdown export escapes them.
+- Concurrency: a note edit carries the session's version like Rename, so an older page can't overwrite a newer edit.
+- No new permission, no network call; the welcome page opens once, on a fresh install, never on an update.

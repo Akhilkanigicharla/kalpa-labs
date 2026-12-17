@@ -1,0 +1,11 @@
+[Unit]
+Description=Kalpa night-shift coder: Claude Code on free OpenRouter models, one task per run, draft PRs only
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/bin/kalpa-coder run
+TimeoutStartSec=3000
+Nice=10
+MemoryMax=600M

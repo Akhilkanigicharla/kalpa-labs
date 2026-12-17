@@ -69,6 +69,10 @@ with sync_playwright() as p:
     # sign out needs a second tap
     pg.click("#signout"); assert pg.is_visible("#signout") and not pg.query_selector("#ph"), "signed out on the first tap"
     pg.click("#signout"); pg.wait_for_selector("#ph")
+    # audit 17 Dec 2026: an odd ?lang= or ?tab= from a link opens the app instead of freezing on the skeleton
+    pg.evaluate(f"localStorage.setItem('jobcard.session', {json.dumps(SESSION)})")
+    pg.goto(base + "/?lang=zz-QQ&tab=nope"); pg.wait_for_selector(".tabs:not([hidden])")
+    assert pg.get_attribute('.tabs button[data-tab="due"]', "aria-current") == "page", "unknown ?tab= not ignored"
     assert not errs, errs
     b.close()
 srv.shutdown()

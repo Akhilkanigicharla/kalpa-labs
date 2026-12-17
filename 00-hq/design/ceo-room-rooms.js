@@ -95,6 +95,11 @@
   return svg;
  }
 
+ // Hero pill (17 Dec audit): say how old the data is instead of a fixed green "Live"; amber after 6 h or when unknown.
+ const dataAge=(iso,now=Date.now())=>{const t=iso?new Date(iso).getTime():NaN; if(!(t>0)) return {stale:true,text:'Data age unknown'};
+  const m=(now-t)/6e4; return m<=360?{stale:false,text:'Live · updated '+ago(iso)}:{stale:true,text:'Old data · from '+ago(iso)};};
+ window.kxDataAge=dataAge;
+ const pill=iso=>{const p=document.getElementById('kx-live'); if(!p) return; const a=dataAge(iso); p.classList.toggle('stale',a.stale); p.lastElementChild.textContent=a.text;};
  let picked=null;
  function draw(){
   const root=document.getElementById('lr-grid'), sum=document.getElementById('lr-sum'), upd=document.getElementById('lr-updated'), card=document.getElementById('lr-card');
@@ -104,6 +109,7 @@
   if(A.status!=='ok'){upd.textContent='—'; root.append(h('p','lr-empty',A.status==='loading'?'Loading the rooms…':'Rooms not loaded yet.')); card.hidden=true; return;}
   const agents=A.data, runs=R.status==='ok'?R.data:[], meta={}; (M.status==='ok'?M.data:[]).forEach(r=>meta[r.k]=r.v);
   upd.textContent='Updated '+ago(meta.refreshed_at);
+  pill(meta.refreshed_at);
   const count=st=>agents.filter(a=>a.state===st).length;
   [['working','working now'],['queued','waiting to start'],['needs review','drafts ready'],['redo','to redo'],['needs you','need you'],['ready','ready'],['on call','on call'],['idle','resting'],['planned','planned']].forEach(([st,label])=>{
    const n=count(st); if(!n&&st!=='working') return; const x=h('span',null); const i=h('i'); i.style.background=(LOOK[st]||LOOK.idle)[0];
@@ -139,5 +145,5 @@
  const rb=document.getElementById('lr-refresh'); if(rb) rb.addEventListener('click',()=>{ if(rb.disabled) return; rb.disabled=true; rb.textContent='Refreshing…'; // UX 8: one refresh per 5 s
   ['live_agents','live_runs','live_meta'].forEach(id=>dash.refresh(id)); setTimeout(()=>{rb.disabled=false; rb.textContent='Refresh now';},5000);});
  dash.onData(draw);
- setInterval(()=>{const u=document.getElementById('lr-updated'); const M=dash.data('live_meta'); if(u&&M.status==='ok'){const r=M.data.find(x=>x.k==='refreshed_at'); if(r) u.textContent='Updated '+ago(r.v);}},60000);
+ setInterval(()=>{const u=document.getElementById('lr-updated'); const M=dash.data('live_meta'); if(u&&M.status==='ok'){const r=M.data.find(x=>x.k==='refreshed_at'); if(r){u.textContent='Updated '+ago(r.v); pill(r.v);}}},60000);
 })();

@@ -17,6 +17,12 @@
   "by": "qwen/qwen3.8-27b",
   "at": "2026-12-14 05:12 UTC"
  },
+ "cl132325": {
+  "en": "Up to 50% Off on Casio Watches!",
+  "te": "Casio గడియారాలపై 50% వరకు తగ్గింపు",
+  "by": "qwen/qwen3.8-27b",
+  "at": "2026-12-17 17:27 UTC"
+ },
  "cl133693": {
   "en": "Unlock Rs. 1000 Off on Premium Boat Audio Gear",
   "te": "Premium Boat ఆడియో గేర్‌పై రూ.1000 తగ్గింపు",
@@ -28,5 +34,11 @@
   "te": "Boat హాలిడే బ్లోఅవుట్: 80% వరకు తగ్గింపు + అదనపు 5% డిస్కౌంట్ కోడ్!",
   "by": "qwen/qwen3.8-27b",
   "at": "2026-12-16 07:34 UTC"
+ },
+ "cl134027": {
+  "en": "Save Big: Up to 80% Off Boat Earbuds, Headphones & More!",
+  "te": "Boat ఇయర్‌బడ్స్, హెడ్‌ఫోన్స్‌లపై 80% వరకు తగ్గింపు",
+  "by": "qwen/qwen3.8-27b",
+  "at": "2026-12-17 10:14 UTC"
  }
 }

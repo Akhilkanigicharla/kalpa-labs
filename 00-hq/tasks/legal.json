@@ -198,7 +198,7 @@
   "playbook": "claims-checker",
   "kind": "legal",
   "context_chars": 20000,
-  "updated": "2026-12-17T21:21:21Z",
+  "updated": "2026-12-17T21:32:10Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "facts_check",
   "lint_last": [
@@ -251,20 +251,20 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-17T00:00:00Z",
   "source_task": "R-b5-post-20261212",
-  "updated": "2026-12-17T21:22:38Z",
+  "updated": "2026-12-17T21:33:32Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "qwen/qwen3.8-27b",
   "scores": {
    "accuracy": 4,
-   "usefulness": 3,
-   "complete": 3,
+   "usefulness": 4,
+   "complete": 4,
    "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n*   L12: The draft claims \"Affiliate link #ad\" is a P0 issue, but the template places it immediately after the link, which satisfies the \"upfront\" requirement for a short social post; no fix needed.\n*   L1: MISSING legal name, address, email, and phone in the template footer; add a footer line with Kalpa Labs contact details.\n*   L2: MISSING Grievance Officer name and contact details; add to the footer or link to a page containing this info.\n*   L26: MISSING privacy notice (data purpose, retention, deletion route); add a link to the Privacy Policy or a brief disclaimer.\n*   L13: MISSING timestamp or \"may change\" note for the calculator result; add a small note that results are estimates and may vary."
+  "output": "00-hq/knowledge/L-R-b5-post-20261212.md"
  },
  {
   "id": "L-R-b4-faq-20261212",

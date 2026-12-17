@@ -35,6 +35,18 @@ try {
   await ctl.reload(); await ctl.waitForSelector("#list:not([aria-busy])");
   for (const sel of ["#snooze", "#group", "#rest", "#spaces-h", "#space-add"]) check(await ctl.locator(sel).isVisible(), `popup shows ${sel}`);
   check((await ctl.locator("#snooze option").count()) === 7, "snooze offers 6 times");
+  // v2.3 welcome page: one tab on a fresh install, the first copy already taken there
+  const wel = await until(async () => ctx.pages().find((p) => p.url().endsWith("/welcome.html")), 8000);
+  check(!!wel, "a fresh install opens the welcome page once");
+  if (wel) {
+    await wel.waitForSelector("#saved-now:not(:empty)", { timeout: 8000 }).catch(() => {});
+    check(/First copy saved just now/.test((await wel.textContent("#saved-now")) || ""), `welcome page: "${(await wel.textContent("#saved-now"))?.trim()}"`);
+    const wide = await wel.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
+    check(wide, "welcome page has no sideways scroll");
+    await wel.click("#go-import"); await wel.waitForURL(/options\.html#import/, { timeout: 5000 }).catch(() => {});
+    check(/options\.html#import/.test(wel.url()), "Import tabs on the welcome page opens the import section");
+    await wel.close();
+  }
   const rs = await msg({ type: "rest-status" });
   check(rs.ok && rs.rest === 0 && rs.archive === 0 && rs.restoreMode === "big", `tab rest and auto-archive start off; restored tabs: ${rs.restoreMode}`);
 
@@ -139,6 +151,29 @@ try {
   await op.selectOption("#diff-since", "hour"); await op.waitForTimeout(800);
   check((await op.locator("#diff-list li").count()) === 1, `settings page lists ${await op.locator("#diff-list li").count()} closed page with a Reopen button`);
   await op.close();
+
+  console.log("notes and tags (v2.3)");
+  const nsess = (await msg({ type: "list" })).sessions.find((s) => s.name === "Work");
+  const ns1 = await msg({ type: "note-set", id: nsess.id, text: "Client deck, due Friday", name: "#work, Q4, work" });
+  check(ns1.ok && ns1.note === "Client deck, due Friday" && ns1.tags.join() === "work,Q4", `note and tags saved: ${ns1.tags?.join(", ")}`);
+  const rowN = (await msg({ type: "list" })).sessions.find((s) => s.id === nsess.id);
+  check(rowN.note === "Client deck, due Friday" && rowN.tags.length === 2, "the list carries the note and tags");
+  const opN = await ctx.newPage(); await opN.setViewportSize({ width: 390, height: 900 }); await opN.goto(`chrome-extension://${id}/options.html`); await opN.waitForSelector("#list .sess");
+  check(await opN.locator("#tag-box").isVisible() && (await opN.locator(".tag-chip").count()) >= 2, "settings shows a chip for each tag");
+  await opN.locator(".tag-chip", { hasText: "#Q4" }).click(); await opN.waitForTimeout(300);
+  const shownN = await opN.locator("#list > li.sess").count();
+  check(shownN === 1 && (await opN.locator("#list .note-line").first().textContent()) === "Client deck, due Friday", `tag chip filters the list to ${shownN} session`);
+  await opN.fill("#q", "friday"); await opN.waitForTimeout(300);
+  check((await opN.locator("#list > li.sess").count()) === 1, "search finds a session by its note");
+  await opN.fill("#q", ""); await opN.waitForTimeout(300);
+  const other = opN.locator(".sess", { has: opN.locator(".meta strong", { hasText: /^Study$/ }) }).first();
+  await other.locator(".sess-toggle").click(); await other.locator(".act", { hasText: "Add note" }).click();
+  await other.locator(".note-form textarea").fill("Exam notes 📚"); await other.locator(".note-form input").fill("study");
+  await other.locator(".note-form button[type=submit]").click(); await opN.waitForTimeout(600);
+  check((await msg({ type: "list" })).sessions.find((s) => s.name === "Study")?.tags?.[0] === "study", "Add note in settings saves the note and tag");
+  const exN = JSON.parse((await msg({ type: "export" })).json).sessions.find((s) => s.id === nsess.id);
+  check(exN.note === "Client deck, due Friday" && exN.tags.length === 2, "the backup file keeps notes and tags");
+  await opN.close();
 
   console.log("restored tabs and a big session");
   check(!(await msg({ type: "restore-mode-set", name: "sometimes" })).ok, "restore setting takes only its 3 choices");

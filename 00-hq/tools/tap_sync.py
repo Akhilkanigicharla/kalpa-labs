@@ -29,6 +29,7 @@ COPIES = [
     "01-botbhai/botbhai/web",           # build.py copies it into web/dist
     "05-deals/site/public",             # Astro serves public/ at the site root
     "03-kits/shop/dist", "00-hq/site/kits",  # build_shop.py copies them in; listed so a stale build is caught
+    "04-extensions/src/public",         # Tab Lifeboat extension pages (WXT ships public/ at the extension root)
 ]
 
 # hand-written pages: path -> prefix ("" or None = take the prefix the page uses for tokens.css)
@@ -39,6 +40,8 @@ PAGES = {
     "02-jobcard/apps/bhasha-kids/index.html": None, "02-jobcard/apps/bhasha-kids/404.html": None,
     "08-microapps/qr/index.html": None, "08-microapps/qr/404.html": None, "08-microapps/qr/privacy.html": None,
     "03-kits/tracker-app/web/index.html": None, "03-kits/tracker-app/web/404.html": None,
+    "04-extensions/src/entrypoints/popup/index.html": "/", "04-extensions/src/entrypoints/options/index.html": "/",
+    "04-extensions/src/entrypoints/feedback/index.html": "/", "04-extensions/src/entrypoints/welcome/index.html": "/",
     "04-extensions/site/index.html": None, "04-extensions/site/404.html": None,
     "04-extensions/site/privacy.html": None, "04-extensions/site/privacy-ro.html": None,
     "04-extensions/site/switch-onetab.html": None, "04-extensions/site/switch-session-buddy.html": None,

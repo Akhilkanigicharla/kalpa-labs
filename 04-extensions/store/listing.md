@@ -10,19 +10,22 @@ Tab Lifeboat
 
 ## Short description
 
-Never lose your tabs. Save every tab and group in one click, with automatic snapshots kept on your computer.
+Keep a copy of every tab and tab group: automatic snapshots on your computer, one-click restore, notes, tags and spaces.
 
 ## Description
 
-Never lose your tabs again. A crash, an update or a cleanup can wipe a whole day of work. Tab Lifeboat keeps a copy on your computer, all the time.
+A crash, an update or a cleanup can wipe a whole day of work. Tab Lifeboat keeps a copy of your tabs on your computer, all the time, so you can bring them back.
 
-• One click saves every window, pinned tab and tab group. Nothing gets closed.
-• Restore brings back group names, colours and collapsed state.
-• Automatic snapshots every few minutes, so even tabs you forgot to save are kept.
-• Move in from OneTab or Session Buddy: paste the text or open the file, and see a preview before anything is added.
-• One backup file holds every session. Restoring it twice never makes doubles.
-• Big sessions reopen gently: a few tabs load at a time, and the rest wait asleep until you click them, so Chrome doesn't freeze.
-• A reminder when your last backup file is over a week old.
+• Automatic snapshots every 5 minutes of every window, pinned tab and tab group, including tabs you forgot to save.
+• One-click restore brings back group names, colours and collapsed state. Big sessions reopen asleep, so the browser doesn't freeze.
+• Notes and tags on any saved session ("Client deck, due Friday · #work"), and search by name, note or #tag.
+• Spaces: switch one window between Work, Study and Home in one click. Your open tabs are saved first.
+• Snooze a tab until later, rest idle tabs to free memory, and group a window's tabs by site. Nothing closes without being saved.
+• "What changed?" lists the pages you closed since this morning, with one-click reopen.
+• Move in from OneTab, Session Buddy, Toby, Arc, a bookmarks file or a list of links, with a preview before anything is added.
+• Deleted sessions wait 7 days in Recently deleted, with Undo.
+• One backup file holds every session. Restoring it twice never makes doubles. A reminder comes when your last backup file is over a week old.
+• In 7 languages: English, Română, Español, Deutsch, Français, Português and हिन्दी.
 
 Privacy: your tabs stay on your computer. No account, no ads. Anonymous usage counts are off until you say yes, and never include your tabs, addresses or titles. Policy: https://akhilkanigicharla.github.io/kalpa-labs/privacy.html
 

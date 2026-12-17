@@ -1,5 +1,6 @@
 // Free off-device backup (research gap 7): one JSON file with every saved session, which the user keeps
 // wherever they like. Restoring the same file twice is safe because session ids are kept (put = upsert).
+import { cleanNote, cleanTags } from "./notes";
 import { CAPS, COLORS, clip, type GroupColor, type SavedGroup, type SavedTab, type SavedWindow, type Session, safeUrl } from "./model";
 
 export const BACKUP_FORMAT = "tab-lifeboat-backup";
@@ -56,6 +57,8 @@ export function parseBackup(text: string): BackupPreview {
       kind: KINDS.includes(r.kind as Session["kind"]) ? (r.kind as Session["kind"]) : "import", windows };
     if (typeof r.source === "string") s.source = r.source;
     if (r.starred === true) s.starred = true;
+    const note = cleanNote(r.note); if (note) s.note = note;
+    const tags = cleanTags(r.tags); if (tags.length) s.tags = tags;
     if (Number.isSafeInteger(r.updatedAt) && (r.updatedAt as number) > 0) s.updatedAt = r.updatedAt as number;
     sessions.push(s);
   }
@@ -63,7 +66,7 @@ export function parseBackup(text: string): BackupPreview {
 }
 
 // Compare what a person sees (name, windows, tabs, groups), not key order or extra fields from older versions.
-const shape = (x: Session) => JSON.stringify([x.name, x.windows.map((w) => [w.tabs.map((t) => [t.url, t.title, !!t.pinned, t.groupKey ?? null]),
+const shape = (x: Session) => JSON.stringify([x.name, x.note ?? "", x.tags ?? [], x.windows.map((w) => [w.tabs.map((t) => [t.url, t.title, !!t.pinned, t.groupKey ?? null]),
   (w.groups ?? []).map((g) => [g.key, g.title, g.color, !!g.collapsed])])]);
 // The stored copy goes through the same cleaning a backup file does (skipped chrome:// tabs, empty titles), so an
 // unchanged session always matches its own backup.

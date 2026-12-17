@@ -110,4 +110,18 @@ export const DE: Listed = {
   504: "Unbekannter Computer", 505: "gesperrt 🔒", 506: ["$1 Seite", "$1 Seiten"], 507: ["$1 Seite", "$1 Seiten"],
   508: ["$1 neue Seite", "$1 neue Seiten"], 509: ["$1 neue Seite", "$1 neue Seiten"], 510: ["$1 offenen Tab", "$1 offenen Tabs"], 511: ["$1 offenen Tab", "$1 offenen Tabs"],
   512: ["$1 anderen Computer", "$1 anderen Computern"], 513: ["$1 anderen Computer", "$1 anderen Computern"], 514: ["$1 Computer", "$1 Computern"], 515: ["$1 Computer", "$1 Computern"],
+  // v2.3 (17 Dec 2026): notes and tags, welcome page
+  516: "Notiz bearbeiten", 517: "Notiz hinzufügen", 518: "Notiz und Tags: $1",
+  519: "Notiz", 520: "Wofür ist diese Sitzung?", 521: "Tags (bis zu $1, durch Kommas getrennt)",
+  522: "z. B. Arbeit, Recherche", 523: "Noch $1 Zeichen", 524: "Notiz speichern",
+  525: "Abbrechen", 526: "Die Notiz konnte nicht gespeichert werden. Dein Text ist noch da.", 527: "Notiz gespeichert.",
+  528: "Notiz und Tags entfernt.", 529: "Namen, Notizen, #Tags suchen", 530: "Gespeicherte Sitzungen nach Name, Notiz oder Tag suchen",
+  531: "Nur Sitzungen mit diesem Tag zeigen", 532: "Willkommen", 533: "Deine Tabs sind jetzt sicher",
+  534: "Tab Lifeboat ist an", 535: "kein Konto, nichts einzurichten", 536: "Läuft schon",
+  537: "Tab Lifeboat speichert alle 5 Minuten jedes offene Fenster, jeden Tab und jede Tabgruppe, nur auf diesem Computer. Stürzt der Browser ab oder schließt er sich, öffne Tab Lifeboat und tippe auf Wiederherstellen.", 538: "Erste Kopie gerade gespeichert.", 539: "Die erste Kopie wird innerhalb von 5 Minuten gespeichert.",
+  540: "Drei Dinge, die eine Minute wert sind", 541: "Button anheften.", 542: "Klicke auf das Puzzleteil neben der Adressleiste und dann auf die Nadel neben Tab Lifeboat.",
+  543: "Oder drücke", 544: "um alle Tabs von überall zu speichern.", 545: "Hol deine alten Tabs.",
+  546: "Importiere aus OneTab, Session Buddy, Toby, Arc, einer Lesezeichendatei oder einer Linkliste. Nichts geht verloren, wenn der Import fehlschlägt.", 547: "Tabs importieren", 548: "Bewahre eine Kopie außerhalb des Browsers auf.",
+  549: "Lade ab und zu eine Backup-Datei herunter oder sichere mit Pro in dein eigenes Google Drive.", 550: "14 Tage Pro, kostenlos", 551: "Alle Funktionen sind 14 Tage offen: Sicherung in Google Drive, Sync zwischen deinen Computern, bis zu 12 Bereiche, automatisches Archivieren und der ganze Verlauf der Schnappschüsse. Keine Karte nötig. Danach bleiben Speichern und Wiederherstellen für immer kostenlos.",
+  552: "Privat von Grund auf: Deine Tabs verlassen diesen Computer nie, außer du schaltest die Sicherung in Google Drive ein, und dann gehen sie nur in dein eigenes Drive.",
 };

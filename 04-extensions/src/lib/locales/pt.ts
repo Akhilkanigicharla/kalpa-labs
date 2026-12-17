@@ -110,4 +110,18 @@ export const PT: Listed = {
   504: "Computador desconhecido", 505: "trancado 🔒", 506: ["$1 página", "$1 páginas"], 507: ["$1 página", "$1 páginas"],
   508: ["$1 página nova", "$1 páginas novas"], 509: ["$1 página nova", "$1 páginas novas"], 510: ["$1 aba aberta", "$1 abas abertas"], 511: ["$1 aba aberta", "$1 abas abertas"],
   512: ["$1 outro computador", "$1 outros computadores"], 513: ["$1 outro computador", "$1 outros computadores"], 514: ["$1 computador", "$1 computadores"], 515: ["$1 computador", "$1 computadores"],
+  // v2.3 (17 Dec 2026): notes and tags, welcome page
+  516: "Editar nota", 517: "Adicionar nota", 518: "Nota e etiquetas: $1",
+  519: "Nota", 520: "Para que serve esta sessão?", 521: "Etiquetas (até $1, separadas por vírgulas)",
+  522: "ex.: trabalho, pesquisa", 523: "$1 caracteres restantes", 524: "Salvar nota",
+  525: "Cancelar", 526: "Não foi possível salvar a nota. Seu texto continua aqui.", 527: "Nota salva.",
+  528: "Nota e etiquetas removidas.", 529: "Buscar nomes, notas, #etiquetas", 530: "Buscar sessões salvas por nome, nota ou etiqueta",
+  531: "Mostrar só as sessões com esta etiqueta", 532: "boas-vindas", 533: "Suas abas agora estão seguras",
+  534: "O Tab Lifeboat está ligado", 535: "sem conta, nada para configurar", 536: "Já está funcionando",
+  537: "O Tab Lifeboat salva a cada 5 minutos todas as janelas, abas e grupos de abas abertos, só neste computador. Se o navegador travar ou fechar, abra o Tab Lifeboat e toque em Restaurar.", 538: "Primeira cópia salva agora mesmo.", 539: "A primeira cópia é salva em até 5 minutos.",
+  540: "Três coisas que valem um minuto", 541: "Fixe o botão.", 542: "Clique na peça de quebra-cabeça ao lado da barra de endereço e depois no alfinete ao lado do Tab Lifeboat.",
+  543: "Ou pressione", 544: "para salvar todas as abas de qualquer lugar.", 545: "Traga suas abas antigas.",
+  546: "Importe do OneTab, Session Buddy, Toby, Arc, de um arquivo de favoritos ou de uma lista de links. Nada se perde se a importação falhar.", 547: "Importar abas", 548: "Guarde uma cópia fora do navegador.",
+  549: "Baixe um arquivo de backup de vez em quando ou faça backup no seu próprio Google Drive com o Pro.", 550: "14 dias de Pro, grátis", 551: "Todos os recursos ficam abertos por 14 dias: backup no Google Drive, sincronização entre seus computadores, até 12 espaços, arquivamento automático e todo o histórico de registros. Sem cartão. Depois disso, salvar e restaurar continuam grátis para sempre.",
+  552: "Privado por design: suas abas nunca saem deste computador, a menos que você ligue o backup no Google Drive, e aí vão só para o seu próprio Drive.",
 };

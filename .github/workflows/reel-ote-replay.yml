@@ -43,6 +43,18 @@ jobs:
           out = out.drop_duplicates("time_utc").sort_values("time_utc")
           out.to_parquet("/tmp/oanda_m1.parquet", index=False); print(len(out), out.time_utc.min(), out.time_utc.max())
           PY
+      - name: News times for the gate (the full high-impact file is not in the cloud; NFP by rule, ISM/ADP come from live_gates)
+        run: |
+          python - <<'PY'
+          import os, pandas as pd
+          p = "/tmp/hfdata/data/events/high_impact_events.csv"
+          if not os.path.exists(p):
+              os.makedirs(os.path.dirname(p), exist_ok=True); rows = []
+              for m in pd.period_range("2009-01", "2026-12", freq="M"):
+                  fri = next(d for d in pd.date_range(m.start_time, m.end_time) if d.dayofweek == 4)
+                  rows.append(pd.Timestamp(f"{fri.date()} 08:30", tz="America/New_York").tz_convert("UTC").strftime("%Y-%m-%d %H:%M:%S+00:00"))
+              pd.DataFrame(dict(event_utc=rows)).to_csv(p, index=False); print("NFP rule events written:", len(rows))
+          PY
       - run: python3 research/reel_ote.py /tmp/oanda_m1.parquet
       - name: Save the report on the research branch
         if: github.ref_type == 'branch' && github.ref_name == 'research/reel-ote'

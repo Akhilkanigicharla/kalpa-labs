@@ -198,7 +198,7 @@
   "playbook": "claims-checker",
   "kind": "legal",
   "context_chars": 20000,
-  "updated": "2026-12-17T22:06:14Z",
+  "updated": "2026-12-17T22:15:12Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "facts_check",
   "lint_last": [
@@ -206,7 +206,8 @@
    "end with 'Lawyer read: NEEDS LAWYER - <why>' or 'Lawyer read: none needed for these findings'"
   ],
   "tries": 2,
-  "vigil_notes": "FIX:\n- line 3: the quoted words \"Each business starts with a free 14-day pilot, and\" are not in the file reviewed; copy them exactly or drop the finding\n- end with 'Lawyer read: NEEDS LAWYER - <why>' or 'Lawyer read: none needed for these findings'"
+  "vigil_notes": "FIX:\n- line 3: the quoted words \"Each business starts with a free 14-day pilot, and\" are not in the file reviewed; copy them exactly or drop the finding\n- end with 'Lawyer read: NEEDS LAWYER - <why>' or 'Lawyer read: none needed for these findings'",
+  "last_error": "vigil unavailable"
  },
  {
   "id": "L-R-b2-store-copy-20261212",
@@ -280,20 +281,20 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-17T00:00:00Z",
   "source_task": "R-b4-faq-20261212",
-  "updated": "2026-12-17T22:08:05Z",
+  "updated": "2026-12-17T22:16:34Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "qwen/qwen3.8-27b",
   "tries": 2,
-  "vigil_notes": "FIX:\n*   Mark \"Dodo Payments\" as UNVERIFIED or remove; COMPANY FACTS states payment keys are not live.\n*   Add \"NEEDS LAWYER\" to the \"Lawyer read\" line; the checklist mandates this for contracts/data disputes.\n*   Do not state \"none needed\"; the checklist forbids declaring items legal/safe without legal counsel.\n*   Ensure \"5 uses\" vs \"3 spaces\" discrepancy is flagged as a contradiction of locked COMPANY FACTS, not just a repo mismatch.\n*   Verify if \"Dodo Payments\" is a real, verified partner in the repo; if not, it is an invented fact.",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 3,
-   "complete": 3,
-   "rules": 2
-  }
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-R-b4-faq-20261212.md"
  },
  {
   "id": "L-R-hq-youtube-20261217",

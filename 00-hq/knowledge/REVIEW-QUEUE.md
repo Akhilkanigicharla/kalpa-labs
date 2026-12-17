@@ -1,15 +1,15 @@
 # Review queue, best first (made by review_queue.py, A479)
 
-167 drafts wait for review: advisory 5, b1 43, b2 10, b3 1, b4 16, b5 14, b6 14, b7 9, b8 8, hq 44, legal 3.
+174 drafts wait for review: advisory 5, b1 44, b2 11, b4 16, b5 15, b6 15, b7 10, b8 9, hq 45, legal 4.
 3 have claim-check flags (fix before use). Read from the top; stop when time runs out.
 
 | # | Draft | World | Agent | Score | Flags | Age |
 |---|---|---|---|---|---|---|
-| 1 | [R-b3-tip-20261217](R-b3-tip-20261217.md) Daily study tip post for exam-kit students (English + Telugu) | b3 | Echo | 5/5/5/5 |  | 0 d |
+| 1 | [R-b1-post-20261218](R-b1-post-20261218.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | 5/5/5/5 |  | 0 d |
 | 2 | [R-b1-post-20261213](R-b1-post-20261213.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | 5/5/5/5 |  | 4 d |
 | 3 | [R-b1-post-20261217](R-b1-post-20261217.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | 5/5/3/5 |  | 0 d |
-| 4 | [R-b1-post-20261212](R-b1-post-20261212.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 5 d |
-| 5 | [R-b1-post-20261211](R-b1-post-20261211.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 6 d |
+| 4 | [R-b1-post-20261211](R-b1-post-20261211.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 6 d |
+| 5 | [R-b1-post-20261212](R-b1-post-20261212.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 6 d |
 | 6 | [R-b1-post-20261210](R-b1-post-20261210.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 7 d |
 | 7 | [R-b1-post-20261209](R-b1-post-20261209.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 8 d |
 | 8 | [K312](K312.md) A133 follow-up: review the Telugu words on the salon onboarding form | b1 | Kavi | - |  | 8 d |

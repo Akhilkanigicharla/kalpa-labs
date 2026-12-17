@@ -18,3 +18,4 @@ date_ist,site,deploy_id,why,approx_credits
 2026-12-17,kalpa-labs,6b244ecf6724c79a33f3afc1,Akhil asked 17 Dec: main b8f6b3d (PR 83 audit fixes + /go/ short deal links + UI pass) live; no /apps/; Razorpay LIVE keys accept orders,15
 2026-12-17,kalpa-labs,6b24592435a327c9990191f3,Akhil asked 17 Dec: main 1c243cf (PR 99) live; kit pay pages closed until KIT_SALES=on (2nd deploy today on his ask),15
 2026-12-17,kalpa-labs,6b2468ecef2ddd2e28fee212,Akhil set KIT_SALES=on 17 Dec for his live ₹199 test buy; main d4276c1 (site = green 506ced7); 3rd deploy today on his ask,15
+2026-12-17,kalpa-labs,6b246b6792d89c9ebfcf54d0,Akhil deleted KIT_SALES 17 Dec after his refunded ₹199 test buy; main f05110a (site same as 6b2468ec); kit sales closed again; 4th deploy today on his ask,15

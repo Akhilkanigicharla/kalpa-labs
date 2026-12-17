@@ -2,6 +2,10 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### R-legal-pages-terms-20261217 · Terms, refund and delivery pages vs company facts (Thursday)
+_2026-12-17T18:42:15Z · `00-hq/knowledge/R-legal-pages-terms-20261217.md`_
+- 1. P0 · L24 · MISSING: Terms, Refund and Delivery pages · Rule: 6 pages live and consistent for Razorpay · Fix: Build and link drafts for Terms, Refund and Shipping matching COMPANY FACTS before switching on payments.
+
 ### L-R-b1-post-20261213 · Legal check of R-b1-post-20261213 (b1): One social post draft for BotBhai (gyms, salons or
 _2026-12-17T16:50:45Z · `00-hq/knowledge/L-R-b1-post-20261213.md`_
 - 1. P0 · L1 · MISSING: legal name, address, email, phone in foot · Rule: Display legal name, address, email, and phone in the footer · Fix: Add Kalpa Labs' legal name, registered address, contact email, and phone.

@@ -159,7 +159,7 @@
   "owner": "Niti",
   "title": "Terms, refund and delivery pages vs company facts (Thursday)",
   "details": "Follow your SOP. Compare every price, refund window and delivery promise on these pages with COMPANY FACTS, then check them against L1-L30. If no page follows the checklist, the pages are not built yet: list terms, refunds and shipping under Missing pages and stop.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "00-hq/agents/legal/CHECKLIST.md"
   ],
@@ -168,17 +168,17 @@
   "playbook": "legal-pages-keeper",
   "kind": "legal",
   "context_chars": 34000,
-  "updated": "2026-12-17T18:29:04Z",
+  "updated": "2026-12-17T18:42:15Z",
   "model": "gemini-3.8-flash",
   "vmodel": "openai/gpt-oss-120b",
   "tries": 2,
-  "vigil_notes": "FIX:\n- Expand findings to cover each required check (L1‑L30) for the Terms, Refund and Delivery pages, noting any mismatches with COMPANY FACTS.\n- Verify that any statements about prices, refunds or delivery timelines are exactly as listed in COMPANY FACTS; if any are added, label them UNVERIFIED.\n- Ensure no language implies the pages are “legal” or “compliant”; use phrasing like “no issue found against checks L1‑L30”.\n- Add a brief “Not legal advice” disclaimer at the end, as required by the checklist.\n- Keep the response under 5 bullet points and in plain English (or Telugu if requested).",
   "scores": {
    "accuracy": 5,
-   "usefulness": 2,
-   "complete": 2,
+   "usefulness": 4,
+   "complete": 4,
    "rules": 5
-  }
+  },
+  "output": "00-hq/knowledge/R-legal-pages-terms-20261217.md"
  },
  {
   "id": "R-legal-claims-botbhai-20261217",
@@ -198,14 +198,15 @@
   "playbook": "claims-checker",
   "kind": "legal",
   "context_chars": 20000,
-  "updated": "2026-12-17T18:29:54Z",
+  "updated": "2026-12-17T18:44:54Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "facts_check",
   "lint_last": [
    "line 6: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>"
   ],
   "tries": 1,
-  "vigil_notes": "FIX:\n- line 6: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>"
+  "vigil_notes": "FIX:\n- line 6: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>",
+  "last_error": "vigil unavailable"
  },
  {
   "id": "L-R-b2-store-copy-20261212",
@@ -278,5 +279,41 @@
   "status": "todo",
   "created": "2026-12-17T00:00:00Z",
   "source_task": "R-hq-youtube-20261217"
+ },
+ {
+  "id": "L-R-b8-seo-20261217",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b8-seo-20261217 (b8): SEO page draft for Kalpa QR: next 'todo' row in the content plan",
+  "details": "Follow your SOP. The first file is the draft to check (written by Sutra); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b8-seo-20261217.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-18T00:00:00Z",
+  "source_task": "R-b8-seo-20261217"
+ },
+ {
+  "id": "L-R-b1-post-20261217",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b1-post-20261217 (b1): One social post draft for BotBhai (gyms, salons or real estate, rotate",
+  "details": "Follow your SOP. The first file is the draft to check (written by Kavi); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b1-post-20261217.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-18T00:00:00Z",
+  "source_task": "R-b1-post-20261217"
  }
 ]

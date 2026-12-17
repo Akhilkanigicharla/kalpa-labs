@@ -198,7 +198,7 @@
   "playbook": "claims-checker",
   "kind": "legal",
   "context_chars": 20000,
-  "updated": "2026-12-17T21:32:10Z",
+  "updated": "2026-12-17T21:58:13Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "facts_check",
   "lint_last": [
@@ -282,7 +282,15 @@
   "context_chars": 16000,
   "status": "todo",
   "created": "2026-12-17T00:00:00Z",
-  "source_task": "R-b4-faq-20261212"
+  "source_task": "R-b4-faq-20261212",
+  "updated": "2026-12-17T21:59:02Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "line 4: the quoted words \"Grievance officer name and contact\" are not in the file reviewed; copy them exactly or drop the finding"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- line 4: the quoted words \"Grievance officer name and contact\" are not in the file reviewed; copy them exactly or drop the finding"
  },
  {
   "id": "L-R-hq-youtube-20261217",

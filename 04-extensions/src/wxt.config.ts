@@ -34,6 +34,8 @@ export default defineConfig({
     // Google Drive backup: public OAuth client id from the build setting (not a secret). Without it the Drive card says "being set up".
     ...(process.env.WXT_GOOGLE_CLIENT_ID ? { oauth2: { client_id: process.env.WXT_GOOGLE_CLIENT_ID, scopes: ["https://www.googleapis.com/auth/drive.appdata"] } } : {}),
     action: { default_title: "Tab Lifeboat" },
+    // v2.4: after checkout, our own thank-you page hands the signed licence key to the extension (no install warning).
+    externally_connectable: { matches: ["https://kalpalabs.dpdns.org/*"] },
     // A357: explicit CSP for our pages (research/v03-hardening-2026-11-27.md 1.1). Only our own scripts, no plugins,
     // images from the extension or data: (favicons we draw), network only to Google Drive + its token endpoint, and (v0.5) PostHog EU for opt-in insights and feedback the person sends.
     content_security_policy: {

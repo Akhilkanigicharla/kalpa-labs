@@ -1,0 +1,43 @@
+// v2.4 payments: where a licence stands over its life, and who may hand a key to the extension.
+import { describe, expect, it } from "vitest";
+import type { Licence } from "../lib/licence";
+import { externalKey, planWord, proState, soonFor, UNLOCKS } from "../lib/pay";
+
+const D = 864e5, NOW = Date.UTC(2026, 11, 17);
+const lic = (kind: Licence["kind"], exp: number | null): Licence => ({ v: 1, id: "test-1", kind, iat: NOW - 30 * D, exp });
+
+describe("proState: the life of a plan", () => {
+  it("no key: none", () => expect(proState(null, NOW).phase).toBe("none"));
+  it("lifetime never ends", () => expect(proState(lic("lifetime", null), NOW)).toEqual({ phase: "lifetime", kind: "lifetime", endsAt: null, graceUntil: null }));
+  it("a month with 10 days left is active", () => expect(proState(lic("month", NOW + 10 * D), NOW).phase).toBe("active"));
+  it("last 3 days of a month, last 2 days of a week: soon", () => {
+    expect(proState(lic("month", NOW + 3 * D), NOW).phase).toBe("soon");
+    expect(proState(lic("week", NOW + 2 * D), NOW).phase).toBe("soon");
+    expect(proState(lic("week", NOW + 2 * D + 1), NOW).phase).toBe("active");
+    expect(soonFor("week")).toBe(2 * D);
+  });
+  it("after the end date, inside the grace days: grace (Pro stays on while the bank's renewal goes through)", () => {
+    const s = proState(lic("week", NOW - D), NOW);
+    expect(s.phase).toBe("grace"); expect(s.graceUntil).toBe(NOW + D);   // a week gets 2 grace days
+    expect(proState(lic("month", NOW - 3 * D), NOW).phase).toBe("grace");   // a month gets 3
+  });
+  it("past the grace days: ended", () => {
+    expect(proState(lic("week", NOW - 2 * D - 1), NOW).phase).toBe("ended");
+    expect(proState(lic("month", NOW - 3 * D - 1), NOW).phase).toBe("ended");
+  });
+  it("plan words", () => expect(["week", "month", "year", "lifetime"].map((k) => planWord(k as Licence["kind"]))).toEqual(["weekly", "monthly", "yearly", "for life"]));
+  it("the unlock list is the Pro card's list (already translated), 9 items", () => expect(UNLOCKS.length).toBe(9));
+});
+
+describe("externalKey: only our own site, only a key", () => {
+  const good = { type: "licence-set", key: "TLB1.abc.def" };
+  it("our site with a key: accepted (still verified later)", () => expect(externalKey("https://kalpalabs.dpdns.org", good)).toBe("TLB1.abc.def"));
+  it("any other site: refused", () => {
+    for (const o of ["https://evil.example", "http://kalpalabs.dpdns.org", "https://kalpalabs.dpdns.org.evil.example", undefined]) expect(externalKey(o, good)).toBeNull();
+  });
+  it("anything but a key message: refused", () => {
+    for (const m of [null, [], "TLB1.a.b", { type: "status" }, { type: "licence-set" }, { type: "licence-set", key: 5 }, { type: "licence-set", key: "hello" }, { type: "licence-set", key: `TLB1.${"a".repeat(2000)}` }])
+      expect(externalKey("https://kalpalabs.dpdns.org", m)).toBeNull();
+  });
+  it("copy-paste spaces are removed", () => expect(externalKey("https://kalpalabs.dpdns.org", { type: "licence-set", key: "TLB1.ab c.d\nef" })).toBe("TLB1.abc.def"));
+});

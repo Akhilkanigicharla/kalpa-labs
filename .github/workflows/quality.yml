@@ -323,3 +323,4 @@ jobs:
       - run: pip install pillow==12.3.0           # store.e2e reads image sizes with PIL (A55)
       - run: node tests/e2e/store.e2e.mjs     # store images from the real extension, sizes checked (A40)
       - run: node tests/e2e/site.e2e.mjs      # policy/landing site at 390 + 1280 px, light + dark (A40)
+      - run: node tests/e2e/pay.e2e.mjs       # payment walkthrough in test mode, every case (Akhil, 17 Dec 2026); last: it rebuilds with a test key

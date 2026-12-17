@@ -46,7 +46,7 @@ h3{font-size:17px;margin:0 0 4px}
 .te{font-family:"Noto Sans Telugu",var(--f-body);color:var(--muted);display:block;font-size:15px}
 .hero .once{color:var(--accent-fg)}.hero .te{color:var(--hero-mute)}
 .card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-m);padding:16px;margin:10px 0;box-shadow:var(--shadow)}
-.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
 .price{font:600 28px/1.1 var(--f-mono);color:var(--l3)}
 .btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 16px;border-radius:var(--r-s);background:var(--accent);color:var(--accent-fg);font-weight:700;text-decoration:none;margin-top:10px}
 .btn.alt{background:var(--panel);color:var(--accent);border:1px solid var(--accent)}
@@ -144,13 +144,21 @@ def _origin(base):
 
 FONTS = HERE.parent / "tracker-app" / "web" / "fonts"   # Noto Sans Telugu: the reading font Akhil approved for the kits (5 Dec 2026)
 TE_FONTS = {400: "noto-sans-telugu-telugu-400-normal.woff2", 600: "noto-sans-telugu-telugu-600-normal.woff2"}
+# Design polish tip 10 (17 Dec 2026, "use my design system"): the kit pages named the Kalpa fonts in tokens.css but never
+# loaded them, so phones showed their own system font. The shop now ships the same OFL files the HQ site uses.
+KALPA_FONTS = HERE.parents[1] / "00-hq" / "site" / "fonts"
+LATIN_FONTS = [("Rozha One", "400", "rozha-one-latin-400-normal.woff", "swap"),
+               ("Anek Latin", "400 600", "anek-latin-latin-600-normal.woff", "optional"),
+               ("Anek Latin", "700", "anek-latin-latin-700-normal.woff", "optional")]
 
 
 def font_css(base):
     """Self-hosted Telugu font (OFL), so Telugu reads the same on every phone instead of each phone's own fallback."""
     return "".join(f'@font-face{{font-family:"Noto Sans Telugu";src:url({_pre(base)}/fonts/{f}) format("woff2");'
                    f'font-weight:{"400" if w == 400 else "500 700"};font-display:swap;unicode-range:U+0C00-0C7F,U+200C-200D,U+25CC}}'
-                   for w, f in TE_FONTS.items())
+                   for w, f in TE_FONTS.items()) + "".join(
+        f'@font-face{{font-family:"{fam}";src:url({_pre(base)}/fonts/{f}) format("woff");font-weight:{w};font-display:{d}}}'
+        for fam, w, f, d in LATIN_FONTS)
 
 
 def page(path, title, desc, body, ld, base):
@@ -340,6 +348,10 @@ def build(out=DIST, base=None):
     (out / "fonts").mkdir()
     for f in [*TE_FONTS.values(), "OFL-noto.txt"]:
         shutil.copy(FONTS / f, out / "fonts" / f)
+    for _, _, f, _ in LATIN_FONTS:
+        shutil.copy(KALPA_FONTS / f, out / "fonts" / f)
+    for f in ("OFL-anek.txt", "OFL-rozha-one.txt"):
+        shutil.copy(KALPA_FONTS / f, out / "fonts" / f)
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
     locs = "".join(f"<url><loc>{base}/{p.removesuffix('index.html')}</loc></url>" for p in pages)
     (out / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{locs}</urlset>\n', encoding="utf-8")

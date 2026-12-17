@@ -168,14 +168,17 @@
   "playbook": "legal-pages-keeper",
   "kind": "legal",
   "context_chars": 34000,
-  "updated": "2026-12-17T16:51:49Z",
-  "model": "gemini-3.5-flash-lite",
-  "vmodel": "facts_check",
-  "lint_last": [
-   "line 3: the quoted words \"MISSING: terms, refunds, and shipping pages\" are not in the file reviewed; copy them exactly or drop the finding"
-  ],
-  "tries": 1,
-  "vigil_notes": "FIX:\n- line 3: the quoted words \"MISSING: terms, refunds, and shipping pages\" are not in the file reviewed; copy them exactly or drop the finding"
+  "updated": "2026-12-17T18:29:04Z",
+  "model": "gemini-3.8-flash",
+  "vmodel": "openai/gpt-oss-120b",
+  "tries": 2,
+  "vigil_notes": "FIX:\n- Expand findings to cover each required check (L1‑L30) for the Terms, Refund and Delivery pages, noting any mismatches with COMPANY FACTS.\n- Verify that any statements about prices, refunds or delivery timelines are exactly as listed in COMPANY FACTS; if any are added, label them UNVERIFIED.\n- Ensure no language implies the pages are “legal” or “compliant”; use phrasing like “no issue found against checks L1‑L30”.\n- Add a brief “Not legal advice” disclaimer at the end, as required by the checklist.\n- Keep the response under 5 bullet points and in plain English (or Telugu if requested).",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 5
+  }
  },
  {
   "id": "R-legal-claims-botbhai-20261217",
@@ -194,7 +197,15 @@
   "recurring": "claims-botbhai",
   "playbook": "claims-checker",
   "kind": "legal",
-  "context_chars": 20000
+  "context_chars": 20000,
+  "updated": "2026-12-17T18:29:54Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "line 6: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- line 6: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>"
  },
  {
   "id": "L-R-b2-store-copy-20261212",

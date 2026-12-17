@@ -16,4 +16,7 @@ void (async () => {
   await send({ type: "snapshot" });   // the first copy right now, so the promise on this page is already true
   const st = await send<{ lastSnapshot: number | null }>({ type: "status" });
   $("saved-now").textContent = st.ok && st.lastSnapshot ? "First copy saved just now." : "The first copy is saved within 5 minutes.";
+  // v2.4: promise Google Drive only in a build where it works (the Google sign-in client is set at build time)
+  const drive = await send<{ ready?: boolean }>({ type: "drive-status" });
+  if (drive.ok && drive.ready === false) $("pro-text").textContent = "Every feature is open for 14 days: up to 12 spaces, auto-archive and the full snapshot history. No card needed. After that, saving and restoring stay free forever.";
 })();

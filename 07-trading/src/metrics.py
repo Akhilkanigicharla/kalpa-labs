@@ -5,6 +5,13 @@
 - dsr: Deflated Sharpe Ratio, Bailey & Lopez de Prado (2014).
 - pbo_cscv: Probability of Backtest Overfitting via combinatorially symmetric
   cross-validation, Bailey, Borwein, Lopez de Prado & Zhu (2017).
+- sortino: Sortino & Price (1994), downside deviation over ALL periods (lower partial
+  moment of order 2), the same definition quantstats uses.
+- vol_clustering: McLeod & Li (1983) test, Ljung-Box Q (Ljung & Box 1978) on squared
+  demeaned returns. A small p-value means quiet and wild periods bunch together.
+- bh_adjust / bonferroni_adjust: Benjamini & Hochberg (1995) false discovery rate and
+  Bonferroni family-wise corrections for many tested ideas at once.
+(Added 18 Dec 2026 from the reel checklist; see research/reel-quant-checklist-2026-12-18.md.)
 """
 from __future__ import annotations
 
@@ -135,3 +142,85 @@ def pbo_cscv(matrix: pd.DataFrame | np.ndarray, n_splits: int = 16) -> float:
         below += np.log(w / (1 - w)) <= 0
         total += 1
     return below / total
+
+
+def sortino(returns, target: float = 0.0, periods: int = ANN) -> float:
+    """Annualised Sortino ratio: (mean - target) / downside deviation.
+
+    Downside deviation = sqrt(mean(min(r - target, 0)^2)) over ALL n periods, not only the
+    losing ones (Sortino & van der Meer 1991; Sortino & Price 1994). target is per period.
+    """
+    r = np.asarray(returns, dtype=float)
+    if len(r) < 2:
+        return 0.0
+    dd = sqrt(float((np.minimum(r - target, 0.0) ** 2).mean()))
+    return float((r.mean() - target) / dd * sqrt(periods)) if dd > 0 else 0.0
+
+
+def _chi2_sf(x: float, df: int) -> float:
+    """Exact upper tail of the chi-square distribution for whole-number df (no scipy)."""
+    if df < 1 or int(df) != df:
+        raise ValueError("df must be a whole number >= 1")
+    if x <= 0:
+        return 1.0
+    h = x / 2.0
+    if df % 2 == 0:  # P = e^-h * sum_{i<df/2} h^i / i!
+        term, total = 1.0, 1.0
+        for i in range(1, df // 2):
+            term *= h / i
+            total += term
+        return min(1.0, exp(-h) * total)
+    # odd df: P = erfc(sqrt(h)) + e^-h * sum_{i=1}^{(df-1)/2} h^(i-1/2) / Gamma(i+1/2)
+    from math import erfc, lgamma
+    total = erfc(sqrt(h))
+    for i in range(1, (df - 1) // 2 + 1):
+        total += exp((i - 0.5) * log(h) - h - lgamma(i + 0.5))
+    return min(1.0, total)
+
+
+def vol_clustering(returns, lags: int = 10) -> tuple[float, float]:
+    """McLeod-Li test for volatility clustering. Returns (Q statistic, p-value).
+
+    Q = n(n+2) * sum_{k=1..lags} rho_k^2 / (n - k), rho_k = lag-k autocorrelation of the
+    squared demeaned returns; under 'no clustering' Q ~ chi-square(lags).
+    """
+    r = np.asarray(returns, dtype=float)
+    r = r[np.isfinite(r)]
+    n = len(r)
+    if n <= lags + 1:
+        raise ValueError("need more observations than lags + 1")
+    x = (r - r.mean()) ** 2
+    x = x - x.mean()
+    c0 = float((x * x).sum())
+    if c0 == 0:
+        return 0.0, 1.0
+    q = 0.0
+    for k in range(1, lags + 1):
+        rho = float((x[k:] * x[:-k]).sum()) / c0
+        q += rho * rho / (n - k)
+    q *= n * (n + 2)
+    return float(q), _chi2_sf(q, lags)
+
+
+def bonferroni_adjust(pvalues) -> np.ndarray:
+    """Bonferroni: p * m, capped at 1. Controls the chance of even one false winner."""
+    p = np.asarray(pvalues, dtype=float)
+    return np.minimum(p * len(p), 1.0)
+
+
+def bh_adjust(pvalues) -> np.ndarray:
+    """Benjamini-Hochberg adjusted p-values (q-values), in the input order.
+
+    An idea with q <= 0.05 keeps the expected share of lucky winners among the
+    accepted ideas at or below 5%. Same numbers as scipy.stats.false_discovery_control.
+    """
+    p = np.asarray(pvalues, dtype=float)
+    m = len(p)
+    if m == 0:
+        return p
+    order = np.argsort(p)
+    ranked = p[order] * m / np.arange(1, m + 1)
+    ranked = np.minimum.accumulate(ranked[::-1])[::-1]  # step-up: keep monotone
+    out = np.empty(m)
+    out[order] = np.minimum(ranked, 1.0)
+    return out

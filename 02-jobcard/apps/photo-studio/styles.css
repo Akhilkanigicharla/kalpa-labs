@@ -4,6 +4,7 @@
 @font-face{font-family:"Anek Latin";src:url(fonts/anek-latin-latin-700-normal.woff) format("woff");font-weight:700;font-display:swap}
 
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.5 var(--f-body);
   background-image:radial-gradient(color-mix(in srgb,var(--l2) 14%,transparent) 1px,transparent 1.2px);background-size:18px 18px}
@@ -70,6 +71,7 @@ select:focus-visible,input:focus-visible,.btn:focus-visible{outline:3px solid va
 
 .foot{max-width:560px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:14px}
 .foot .mail{display:inline-flex;align-items:center;min-height:44px}
+.foot a{color:var(--accent)}
 
 @media (prefers-reduced-motion:no-preference){.card:not([hidden]){animation:rise .24s ease-out}}
 @keyframes rise{from{transform:translateY(8px)}to{transform:none}}
@@ -80,3 +82,7 @@ select:focus-visible,input:focus-visible,.btn:focus-visible{outline:3px solid va
 .paybox{border:1px solid var(--rule);border-radius:var(--r-m);padding:12px 14px;margin:12px 0;background:var(--soft)}
 .paybox.paid{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--panel))}
 .paybox a.btn{text-decoration:none}
+.restore summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;color:var(--accent)}
+.restore input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--rule);border-radius:var(--r-m);background:var(--panel);color:var(--fg);font:400 16px/1.2 var(--f-mono)}
+.card.done{border-color:var(--ok)}.num.ok{background:var(--ok)}
+.load-err{margin:8px 0}

@@ -1,6 +1,6 @@
 # Kit delivery (A21 · K-06)
 
-> **Not the current flow (audit 13 Dec 2026).** Since 10 Dec 2026 kits are sold through the Netlify checkout (`00-hq/site/netlify/functions/kit-order.mjs`, `kit-verify.mjs`, logic in `_kits/pay-core.mjs`) and Akhil emails each kit by hand within 24 hours (root `CLAUDE.md`, b3 `CLAUDE.md`). The Cloudflare webhook flow below is not wired to that checkout; it is kept as the design for automatic delivery later.
+> **Not the current flow (audit 13 Dec 2026).** Since 10 Dec 2026 kits are sold through the Netlify checkout (`00-hq/site/netlify/functions/kit-order.mjs`, `kit-verify.mjs`, logic in `_kits/pay-core.mjs`) and Akhil emails each kit by hand within 24 hours (root `CLAUDE.md`, b3 `CLAUDE.md`). The Cloudflare webhook flow below is not wired to that checkout; it is kept as the design for automatic delivery later. Since 17 Dec 2026 the Netlify checkout has its own webhook, `/kits/api/webhook` (`_kits/webhook.mjs`): it checks Razorpay's signature and sends Akhil one Telegram line per sale (masked email); it does nothing until `RAZORPAY_WEBHOOK_SECRET`, `OPS_ALERT_BOT_TOKEN` and `OPS_ALERT_CHAT_ID` are set in Netlify.
 
 **Flow:** buyer pays on a Razorpay Payment Page → Razorpay calls `POST /api/razorpay-webhook` → we verify the signature and log the order in Cloudflare KV → the buyer is sent to `/kits/thanks/?razorpay_payment_id=…` → that page shows the "Make a copy" link and a guide PDF stamped with the buyer's email and payment ID.
 

@@ -64,7 +64,9 @@
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function put(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode: fine */ } }
 
-  var lang = T[get("kq-lang")] ? get("kq-lang") : "en", kind = "url", urls = [], gen = 0;
+  // Nothing saved yet: start in the phone's own language when it is Telugu or Hindi (audit 17 Dec 2026, law L19).
+  function phoneLang() { try { var l = String(navigator.language || "").slice(0, 2).toLowerCase(); return T[l] ? l : "en"; } catch (e) { return "en"; } }
+  var lang = T[get("kq-lang")] ? get("kq-lang") : phoneLang(), kind = "url", urls = [], gen = 0;
   var form = $("#form"), err = $("#err");
 
   function paint() {

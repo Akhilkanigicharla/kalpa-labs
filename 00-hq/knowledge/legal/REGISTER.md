@@ -2,6 +2,22 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-R-b5-post-20261212 · Legal check of R-b5-post-20261212 (b5): Telugu Deals: one channel post template for today'
+_2026-12-17T21:33:32Z · `00-hq/knowledge/L-R-b5-post-20261212.md`_
+- 1. P0 · L1 · MISSING: Kalpa Labs legal name, address, email, and phone in the template footer · Rule: Display identity details in footer · Fix: Add footer line with Kalpa Labs contact details
+- 2. P0 · L2 · MISSING: Grievance Officer name and contact details · Rule: Display grievance officer info · Fix: Add Grievance Officer contact details to the footer
+- 3. P0 · L26 · MISSING: Privacy notice (data purpose, retention, delete route) · Rule: Provide clear privacy notice · Fix: Add a link to the Privacy Policy or a brief privacy note
+- 4. P1 · L13 · MISSING: Timestamp or "may change" note for the calculator result · Rule: Include timestamp and may change note for deal prices/estimates · Fix: Add a small note that results are estimates and may change
+
+### L-R-b2-store-copy-20261212 · Legal check of R-b2-store-copy-20261212 (b2): Store listing draft for one b2 app (rotate: 
+_2026-12-17T20:43:51Z · `00-hq/knowledge/L-R-b2-store-copy-20261212.md`_
+- 1. P0 · L26 · MISSING: data retention period and delete route in app description · Rule: Privacy notice must state data purpose, retention and deletion route · Fix: Add a sentence noting that since all processing stays local, users can delete data by clearing app storage.
+- Lawyer read: NEEDS LAWYER for final verification of L1/L2/L26 implementation.
+
+### R-legal-pages-terms-20261217 · Terms, refund and delivery pages vs company facts (Thursday)
+_2026-12-17T18:42:15Z · `00-hq/knowledge/R-legal-pages-terms-20261217.md`_
+- 1. P0 · L24 · MISSING: Terms, Refund and Delivery pages · Rule: 6 pages live and consistent for Razorpay · Fix: Build and link drafts for Terms, Refund and Shipping matching COMPANY FACTS before switching on payments.
+
 ### L-R-b1-post-20261213 · Legal check of R-b1-post-20261213 (b1): One social post draft for BotBhai (gyms, salons or
 _2026-12-17T16:50:45Z · `00-hq/knowledge/L-R-b1-post-20261213.md`_
 - 1. P0 · L1 · MISSING: legal name, address, email, phone in foot · Rule: Display legal name, address, email, and phone in the footer · Fix: Add Kalpa Labs' legal name, registered address, contact email, and phone.

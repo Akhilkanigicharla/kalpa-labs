@@ -66,24 +66,26 @@
     if (off2 !== off) utc = guess - off2 * 60000;
     return new Date(utc);
   }
+  /* Errors carry a code the page turns into Telugu, Hindi or English words (i18n.js key e_ plus the code); the English message stays for Node. */
+  function bad(code, msg) { const e = new Error(msg); e.code = code; return e; }
   function parseDate(s) {
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s));
-    if (!m) throw new Error('Date must be YYYY-MM-DD');
+    if (!m) throw bad('date', 'Date must be YYYY-MM-DD');
     const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
     const t = new Date(Date.UTC(y, mo - 1, d));
-    if (t.getUTCMonth() !== mo - 1 || t.getUTCDate() !== d) throw new Error('No such date');
-    if (y < 1700 || y > 2200) throw new Error('Year must be between 1700 and 2200');
+    if (t.getUTCMonth() !== mo - 1 || t.getUTCDate() !== d) throw bad('nodate', 'No such date');
+    if (y < 1700 || y > 2200) throw bad('year', 'Year must be between 1700 and 2200');
     return { y, mo, d };
   }
   function parseTime(s) {
     const m = /^(\d{1,2}):(\d{2})$/.exec(String(s));
-    if (!m || Number(m[1]) > 23 || Number(m[2]) > 59) throw new Error('Time must be HH:MM (24 hour)');
+    if (!m || Number(m[1]) > 23 || Number(m[2]) > 59) throw bad('time', 'Time must be HH:MM (24 hour)');
     return { h: Number(m[1]), mi: Number(m[2]) };
   }
   function checkPlace(lat, lon, tz) {
-    if (!Number.isFinite(lat) || lat < -90 || lat > 90) throw new Error('Latitude must be -90 to 90');
-    if (!Number.isFinite(lon) || lon < -180 || lon > 180) throw new Error('Longitude must be -180 to 180');
-    if (!validTimeZone(tz)) throw new Error('Unknown time zone');
+    if (!Number.isFinite(lat) || lat < -90 || lat > 90) throw bad('lat', 'Latitude must be -90 to 90');
+    if (!Number.isFinite(lon) || lon < -180 || lon > 180) throw bad('lon', 'Longitude must be -180 to 180');
+    if (!validTimeZone(tz)) throw bad('tz', 'Unknown time zone');
   }
 
   /* ---------- searches ---------- */

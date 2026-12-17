@@ -18,7 +18,7 @@ Proof run 21 Nov: `npm test` (15 pass), tap sweep `00-hq/site/tests/test_tap_swe
 | 11 | Reusable data table | ➖ No data tables. |
 | 12 | Advanced filtering | ➖ One dropdown of document specs (country/use). |
 | 13 | Keyboard shortcuts | ➖ Phone-first; Smaller/Bigger buttons work by keyboard. |
-| 14 | Tier-based UI indicators | ➖ No paid tier yet (C80). |
+| 14 | Tier-based UI indicators | ✅ "Free preview… mark" vs "Remove the mark: ₹99 for 30 days", paid / ended / could-not-check states (`app.js` showPay), "Payment complete" banner (audit 17 Dec 2026). |
 | 15 | Onboarding data capture | ➖ No account, nothing to capture. |
 | 16 | Referral pages | ➖ Not live. |
 | 17 | Custom 404 | ✅ `404.html` added 21 Nov (A328). |

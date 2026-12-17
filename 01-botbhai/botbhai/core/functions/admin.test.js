@@ -111,6 +111,35 @@ let k = 0; const ok = (name) => { k++; console.log("  ✓ " + name); };
   global.fetch = realFetch;
   ok("no log, no look: support view refuses when audit_log is down");
 
+  // ---- erase (audit 17 Dec 2026, row 118): one customer on request, or a stopped salon's customers; invoices kept
+  const N = "919812345678";
+  store.sessions.push({ client_id: C1, contact: "919800000009", status: "bot", state: {} }); store.members.push({ client_id: C1, phone: N, reminders: {} });
+  store.bookings.push({ id: "b1", client_id: C1, contact: N, date_iso: "2026-12-20", slot: "5:00 PM", status: "confirmed" }, { id: "b2", client_id: C1, contact: "919800000009", date_iso: "2026-12-21", slot: "5:00 PM", status: "confirmed" });
+  store.invoices.push({ number: "KL/26-27/001", client_id: C3, total_paise: 99900, status: "paid" });
+  r = await call("POST", { action: "erase", client_id: C1, contact: "+91 98123 45678" });
+  assert.strictEqual(r.statusCode, 400, "needs the typed confirmation"); assert.ok(store.messages.some((m) => m.contact === N));
+  r = await call("POST", { action: "erase", client_id: C1, contact: "+91 98123 45678", confirm: "ERASE" });
+  assert.strictEqual(r.statusCode, 200, r.body);
+  for (const t of ["messages", "leads", "sessions", "bookings"]) assert.ok(!store[t].some((x) => x.client_id === C1 && x.contact === N), t + " still holds the customer");
+  assert.ok(!store.members.some((m) => m.client_id === C1 && m.phone === N), "member row");
+  assert.ok(store.leads.some((l) => l.contact === "919800000009") && store.bookings.some((b) => b.id === "b2"), "other customers untouched");
+  const er = store.audit_log.find((a) => a.action === "erase_contact"); assert.ok(er && er.detail.contact === "•••• 5678" && !JSON.stringify(er).includes(N), "audited, number masked");
+  ok("erase one customer: chats, lead, session, bookings and member row gone; others kept; audit row with a masked number");
+  assert.strictEqual((await call("POST", { action: "erase", client_id: C1, confirm: "ERASE" })).statusCode, 409, "a live salon can't be wiped");
+  assert.strictEqual((await call("POST", { action: "erase", client_id: C1, contact: "drop table", confirm: "ERASE" })).statusCode, 400);
+  store.messages.push({ client_id: C3, contact: "919800000003", direction: "in", body: "hi", created_at: new Date().toISOString() });
+  store.leads.push({ client_id: C3, contact: "919800000003", details: {} });
+  r = await call("POST", { action: "erase", client_id: C3, confirm: "ERASE" }); assert.strictEqual(r.statusCode, 200);
+  assert.ok(!store.messages.some((m) => m.client_id === C3) && !store.leads.some((l) => l.client_id === C3));
+  assert.ok(store.invoices.some((i) => i.client_id === C3) && store.clients.some((c) => c.id === C3), "invoices and the salon row are kept");
+  assert.ok(store.audit_log.some((a) => a.action === "erase_all" && a.client_id === C3));
+  ok("erase a paused salon's customers after it stops: all customer rows gone, invoices and salon row kept; live salons refused");
+  global.fetch = async (url, opts) => (String(url).includes("/audit_log") ? { ok: false, status: 503, text: async () => "{}" } : realFetch(url, opts));
+  store.messages.push({ client_id: C1, contact: "919800000004", direction: "in", body: "x", created_at: new Date().toISOString() });
+  r = await call("POST", { action: "erase", client_id: C1, contact: "919800000004", confirm: "ERASE" }); global.fetch = realFetch;
+  assert.strictEqual(r.statusCode, 503); assert.ok(store.messages.some((m) => m.contact === "919800000004"), "nothing deleted without the audit row");
+  ok("no log, no erase: refused while audit_log is down");
+
   // ---- bot failures land in bot_errors (what "errors today" counts); logging never throws
   const L = require("./_lib.js"); const n0 = store.bot_errors.length;
   await L.logError(C1, "reminders", new Error("Meta 400 " + "x".repeat(500)));

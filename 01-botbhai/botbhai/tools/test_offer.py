@@ -70,6 +70,33 @@ def check_demo():
     assert figs <= allowed, f"offer has ₹ figures not from prices.json: {sorted(figs - allowed)}"
 
 
+def check_public_demo():
+    """Audit 17 Dec 2026 (fixes 1, 3, 5, 7, 10): the public demo is honest about channels while the WhatsApp number is
+    parked, carries no internal details, shows the privacy notice where the chat collects names and numbers, keeps
+    SheetJS out of the page load, and has its SEO basics. Run after check_demo (which builds)."""
+    dist = ROOT / "web" / "dist"; html = (dist / "index.html").read_text(); v = visible(html); low = v.lower()
+    for claim in ["replies on whatsapp", "same engine runs on real whatsapp", "it works inside whatsapp", "customer asks on whatsapp"]:
+        assert claim not in low, f"public demo claims WhatsApp today: {claim!r}"
+    assert "website chat and telegram today" in low and "once meta approves" in low, "demo must say today's channels"
+    for internal in ["lead finder", "how it's built", "groq", "supabase", "sarvam", "pipecat", "free tier", "netlify functions", "automated tests", "openstreetmap"]:
+        assert internal not in low and internal not in html.lower(), f"public demo shows an internal detail: {internal!r}"
+    assert "<!--SALES-->" not in html and html.count('role="tab"') == 3, "public demo keeps 3 tabs (Leads, Conversations, Smile cards)"
+    art = (ROOT / "dist-artifact" / "artifact.html").read_text()
+    assert "Lead finder" in art and "How it's built" in art, "the private sales copy keeps the sales panes"
+    assert 'id="privacy-link"' in html and 'href="/legal/privacy.html"' in html, "privacy notice link under the chat composer"
+    assert re.search(r'<footer>.*href="/legal/".*</footer>', html, re.S), "footer links to the policies"
+    assert not re.search(r'<script[^>]+xlsx', html), "SheetJS must not load with the page (lazy on the Excel tap)"
+    app = (dist / "app.js").read_text()
+    assert "function loadXlsx" in app and 'sc.integrity = XLSX_SRI' in app, "Excel tap loads SheetJS with its SRI pin"
+    title = re.search(r"<title>(.*?)</title>", html, re.S).group(1)
+    assert 30 <= len(title) <= 60, f"title {len(title)} chars"
+    ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S).group(1))
+    assert {"SoftwareApplication", "Organization", "WebSite"} <= {g["@type"] for g in ld["@graph"]}, "JSON-LD types"
+    llms = (dist / "llms.txt").read_text()
+    assert llms.startswith("# ") and "once Meta approves" in llms, "llms.txt honest about channels"
+    print("  ✓ public demo: honest channels, no internal panes, privacy line, footer policies, SheetJS lazy, title/JSON-LD/llms.txt")
+
+
 def check_card():
     out = ROOT / "web" / "dist" / "sales"
     subprocess.check_output(["node", str(ROOT / "tools" / "sales_kit.js"), "all", str(out)])
@@ -77,5 +104,5 @@ def check_card():
 
 
 if __name__ == "__main__":
-    check_ladder(); check_whatsapp_fees(); check_demo(); check_card()
+    check_ladder(); check_whatsapp_fees(); check_demo(); check_public_demo(); check_card()
     print("offer tests passed")

@@ -5,7 +5,8 @@
 #   /apps/jyotish/      Kalpa Jyotish       (02-jobcard/apps/jyotish)
 #   /apps/bhasha-kids/  Kalpa Bhasha Kids   (02-jobcard/apps/bhasha-kids)
 #   /apps/qr/           Kalpa QR            (08-microapps/qr)
-#   /apps/pay/:item/, /apps/api/order, /apps/api/verify  (Netlify functions, bundled here like chat.mjs)
+#   /apps/pay/:item/, /apps/api/order, /apps/api/verify, /apps/api/unlock, /apps/api/restore  (Netlify functions, bundled here like chat.mjs)
+#   /apps/tokens.css    the Kalpa design tokens for the pay page (copy of 00-hq/design/tokens.css)
 # Only committed files are copied (git archive), never tests, research, design notes, node_modules or per-app netlify.toml.
 set -euo pipefail
 S="${1:?usage: stage_apps.sh STAGE_DIR}"
@@ -20,12 +21,13 @@ copy 02-jobcard/apps/photo-studio photo
 copy 02-jobcard/apps/jyotish jyotish
 copy 02-jobcard/apps/bhasha-kids bhasha-kids
 copy 08-microapps/qr qr
-for f in app-pay app-order app-verify; do
+for f in app-pay app-order app-verify app-unlock app-restore; do
   npx -y esbuild@0.25.0 "$R/00-hq/site/netlify/functions/$f.mjs" --bundle --platform=node --format=esm --target=node20 \
     --outfile="$S/netlify/functions/$f.mjs" --allow-overwrite --log-level=warning
   node --check "$S/netlify/functions/$f.mjs"
 done
 rm -rf "$S/netlify/functions/_apps"
+cp "$R/00-hq/design/tokens.css" "$S/apps/tokens.css"
 # Kalpa QR was built as its own site; point its canonical at its place here. Only the app on sale goes in the sitemap.
 sed -i 's#https://kalpa-qr.netlify.app/#https://kalpalabs.dpdns.org/apps/qr/#g' "$S/apps/qr/index.html"
 rm -f "$S/apps/qr/sitemap.xml" "$S/apps/qr/robots.txt"

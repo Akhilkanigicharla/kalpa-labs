@@ -101,6 +101,40 @@ def convert(product_page: str, env: dict, post=_http_post) -> str:
     return link
 
 
+SHORT_HOST = "clnk.in"  # Cuelinks' own short links (developers.cuelinks.com links/convert, read 17 Dec 2026)
+
+
+def short_link(tracking_link: str, env: dict, post=_http_post, landing: str = "") -> str:
+    """17 Dec 2026 (Akhil: the deal links "look fishy", shorten them): the offer's own store address, converted again by
+    Cuelinks with shorten=true, gives a short link like https://fkrt.clnk.in/xY7z that earns for the same channel.
+    Cuelinks' own shortener, not a public one: tracking stays with the network and no third party sees the clicks.
+    Only stores whose terms allow short links (shorten=True; Amazon never). Raises LinkError when there is none."""
+    q = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(tracking_link).query))
+    dest = q.get("url", "") or landing  # landing: where the link's redirects end, when it names no url=
+    store = store_of(dest)
+    if not store or not STORES[store]["shorten"]:
+        raise LinkError("this store's terms do not allow a short link")
+    link = convert(dest, env, post)
+    host = (urllib.parse.urlsplit(link).hostname or "").lower()
+    if not (host == SHORT_HOST or host.endswith("." + SHORT_HOST)):
+        raise LinkError(f"Cuelinks gave no {SHORT_HOST} short link")
+    return link
+
+
+GO_BASE = "https://kalpalabs.dpdns.org/go/"  # 00-hq/site/netlify.toml: /go/<code> -> https://clnk.in/<code>
+GO_CODE = re.compile(r"[A-Za-z0-9]{3,16}")
+
+
+def kalpa_link(short: str) -> str:
+    """17 Dec 2026 (Akhil picked a short link on Kalpa's own site): https://clnk.in/E8g3 -> https://kalpalabs.dpdns.org/go/E8g3,
+    or '' when the link is not a bare clnk.in code. The caller still checks the /go/ address really redirects there."""
+    u = urllib.parse.urlsplit(short)
+    code = u.path.strip("/")
+    if u.scheme != "https" or (u.hostname or "").lower() != SHORT_HOST or u.query or not GO_CODE.fullmatch(code):
+        return ""
+    return GO_BASE + code
+
+
 def _item_key(url: str):
     """Store + product id, so two different URLs of the same product match."""
     p = urllib.parse.urlsplit(url)

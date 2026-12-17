@@ -505,18 +505,18 @@
   ],
   "created": "2026-12-17T00:00:00Z",
   "recurring": "desk-news",
-  "updated": "2026-12-17T13:10:08Z",
+  "updated": "2026-12-17T14:42:23Z",
   "kind": "reasoning",
   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "vmodel": "openai/gpt-oss-120b",
   "scores": {
    "accuracy": 2,
    "usefulness": 4,
-   "complete": 5,
+   "complete": 4,
    "rules": 5
   },
-  "tries": 1,
-  "vigil_notes": "FIX:\n- Revise GOLDBEES bull point to state only verified facts (e.g., price below 200‑day average, down 28% from 1‑year high) or mark any speculation as UNVERIFIED.\n- Ensure no speculative language appears in any bullet (e.g., “price drop may interest allocators” should be removed or flagged UNVERIFIED)."
+  "tries": 2,
+  "vigil_notes": "FIX:\n- Replace “Next 30 days: no dated event” with the actual upcoming results dates from the repo (e.g., BAJAJFINSV – results 2027‑02‑04, HINDALCO – 2027‑02‑11, INDUSINDBK – 2027‑01‑21, SHRIRAMFIN – 2027‑01‑22; GOLDBEES has no date).  \n- If a stock has no upcoming event, state “No scheduled corporate events in the next 30 days.”  \n- Consolidate the “No news found” statements into a single line per paper or a brief summary, rather than repeating them five times.  \n- Ensure each bullet point cites the Yahoo Finance link as already done.  \n- Verify that all statements now directly match the verified repo data."
  },
  {
   "id": "R-b7-desk-technicals-20261217",
@@ -525,11 +525,22 @@
   "owner": "Trading",
   "title": "Research desk: trend facts for the 5 paper names",
   "details": "Read the fact sheet (A486). For each name state the trend in one line (above or below the 200-day average, average rising or falling, 1- and 3-month change, distance from the 1-year high). Then one line for the list: how many names are above a rising average. Quote the sheet's tested base rate once and say it is past data, not a forecast. Do not use a 'momentum reset' entry rule: it failed its test (A485). Use only facts in the sheet; mark anything else UNVERIFIED. Never say buy, sell or hold. End with the line: Paper research for Akhil's own use, not advice.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "07-trading/research/desk/latest.md"
   ],
   "created": "2026-12-17T00:00:00Z",
-  "recurring": "desk-technicals"
+  "recurring": "desk-technicals",
+  "updated": "2026-12-17T14:44:18Z",
+  "kind": "reasoning",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b7-desk-technicals-20261217.md"
  }
 ]

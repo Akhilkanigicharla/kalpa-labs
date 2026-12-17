@@ -43,10 +43,10 @@
    "product_every": 3,
    "source": "kit-notes",
    "exams": [
-    "ssc-cgl",
     "tgpsc-group-2",
-    "gate-2027-cs",
-    "tgpsc-group-3"
+    "ssc-cgl",
+    "tgpsc-group-3",
+    "gate-2027-cs"
    ],
    "topics": [
     "How to revise today's topic in 10 minutes before sleep"

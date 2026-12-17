@@ -315,9 +315,11 @@ EXAM_NAMES = {"tgpsc-group-2": ("TGPSC Group 2", "#TGPSC #Group2"), "tgpsc-group
 
 
 def _short(topic: str) -> str:
-    t = re.sub(r"^\s*[\dIVX]+[.)]\s*", "", str(topic or "")).strip()
+    t = re.sub(r"^\s*(?:[\dIVX]+|[a-z])[.)]\s*", "", str(topic or "")).strip()
     t = re.split(r"[:;(]|\s[–-]\s", t)[0].strip().rstrip(".")
-    return t if len(t) <= 45 else t[:45].rsplit(" ", 1)[0].rstrip(",")
+    if len(t) > 45:
+        t = t[:45].rsplit(" ", 1)[0].rstrip(",")
+    return re.sub(r"(\s+(in|of|the|and|for|from|to|a|an|on|with))+$", "", t, flags=re.I)
 
 
 def kit_post(exam: str, nth: int, limit: int) -> tuple[str, str]:
@@ -336,11 +338,12 @@ def kit_post(exam: str, nth: int, limit: int) -> tuple[str, str]:
 
 
 def _kit_text(picked: list, name: str, tags: str) -> tuple[str, str]:
-    about = _short(picked[0].get("topic"))
+    label = lambda x: _short(x.get("line") or x.get("topic"))  # "line" is the kit's own short label where it has one
+    about = label(picked[0])
     head = f"{name} · {about}: 3 memory tricks from the syllabus"
     body = []
     for n, x in enumerate(picked, 1):
-        lab = _short(x.get("topic"))
+        lab = label(x)
         te = f"\n   {x['te'].strip()}" if x.get("te") else ""
         body.append(f"{n}. {lab}{te}\n   {x['en'].strip()}")
     return "\n\n".join([head, *body, f"Save this post for revision. {tags}"]), about
@@ -414,7 +417,9 @@ def plan(days: int = 2, ask=None, start: datetime | None = None) -> list[dict]:
             due = day.replace(hour=hh, minute=mm).astimezone(timezone.utc)
             if kind == "audience" and slot.get("source") == "kit-notes":
                 exams = slot["exams"]
-                text, topic = kit_post(exams[nth % len(exams)], nth // len(exams), limit)
+                kits = [s["id"] for s in cal["slots"] if s.get("source") == "kit-notes"]
+                n = nth * len(kits) + kits.index(slot["id"])  # each kit-notes slot of the day gets its own notes
+                text, topic = kit_post(exams[n % len(exams)], n // len(exams), limit)
                 probs = lint(text, "verified", limit, link, cfg)
             else:
                 text, probs = compose(brief_for(slot, world, kind, topic, pid, limit, link), cfg, kind, limit, link, ask)

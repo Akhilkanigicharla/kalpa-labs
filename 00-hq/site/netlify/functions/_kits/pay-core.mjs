@@ -153,34 +153,86 @@ const FONTS = [["Rozha One", 400, "rozha-one-latin-400-normal.woff", "woff"], ["
 const FONT_CSS = FONTS.map(([f, w, file, fmt]) => `@font-face{font-family:"${f}";src:url(/kits/fonts/${file}) format("${fmt}");font-weight:${w};font-display:swap}`).join("")
   + [[400, "noto-sans-telugu-telugu-400-normal.woff2"], [600, "noto-sans-telugu-telugu-600-normal.woff2"]].map(([w, file]) =>
     `@font-face{font-family:"Noto Sans Telugu";src:url(/kits/fonts/${file}) format("woff2");font-weight:${w === 400 ? "400" : "500 700"};font-display:swap;unicode-range:U+0C00-0C7F,U+200C-200D,U+25CC}`).join("");
+// Pro design pass 18 Dec 2026 (00-hq/design/PRO-PASS-2026-12-18.md rule 8): a checkout modelled on Stripe Checkout and
+// Razorpay's hosted page: order summary first, one form, one full-width pay button that says why it is off, a trust row.
+// Every rule the page needs is in this <style>, so it never falls back to a serif or to browser-default controls.
 const STYLE = `${FONT_CSS}
-:root{--bg:#F2EEE3;--panel:#FCFAF4;--fg:#1E2A1F;--muted:#5A6152;--rule:#DCD5C3;--accent:#2F6A3A;--accent-fg:#FFFFFF;--ok:#2C7A43;--warn:#A06400;--bad:#B13A2D;
---f-display:"Rozha One","Noto Serif",Georgia,serif;--f-body:"Anek Latin","Anek Telugu",ui-sans-serif,system-ui,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--r-s:8px;--r-m:12px}
-@media (prefers-color-scheme:dark){:root{--bg:#0F1912;--panel:#16231A;--fg:#ECE7D8;--muted:#A8B39B;--rule:#2A3A2D;--accent:#8FCB8C;--accent-fg:#0F1912;--ok:#6FD08F;--warn:#E8B64A;--bad:#F07A6B;color-scheme:dark}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--f-body);overflow-wrap:anywhere}
-a{color:var(--accent)}main{max-width:560px;margin:0 auto;padding:20px 16px 40px}h1{font:400 28px/1.15 var(--f-display);margin:8px 0}
+:root{--bg:#F2EEE3;--panel:#FCFAF4;--fg:#1E2A1F;--muted:#5A6152;--rule:#DCD5C3;--soft:#E9E3D3;--accent:#2F6A3A;--accent-fg:#FFFFFF;--gold:#C38E12;--ok:#2C7A43;--warn:#A06400;--bad:#B13A2D;--leaf:#5E9E4C;--bark:#6B4226;
+--f-display:"Rozha One","Noto Serif",Georgia,serif;--f-body:"Anek Latin","Anek Telugu",ui-sans-serif,system-ui,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--r-s:8px;--r-m:12px;--r-l:18px}
+@media (prefers-color-scheme:dark){:root{--bg:#0F1912;--panel:#16231A;--fg:#ECE7D8;--muted:#A8B39B;--rule:#2A3A2D;--soft:#1D2C21;--accent:#8FCB8C;--accent-fg:#0F1912;--gold:#E8B64A;--ok:#6FD08F;--warn:#E8B64A;--bad:#F07A6B;--leaf:#8FCB8C;--bark:#C08A5E;color-scheme:dark}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--f-body);overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.bar{background:var(--panel);border-bottom:1px solid var(--rule)}
+.bar>div{max-width:560px;margin:0 auto;padding:0 20px;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--fg);text-decoration:none;font-weight:700;font-size:17px}
+.logo{width:28px;height:28px;flex:none}.logo .k1{fill:var(--accent)}.logo .k2{fill:var(--leaf)}.logo .k3{fill:var(--gold)}.logo .k4{fill:var(--bark)}
+.secure{display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:600;color:var(--muted)}.secure .ic{width:16px;height:16px}
+main{max-width:560px;margin:0 auto;padding:8px 20px 64px}
+h1{font:400 28px/1.2 var(--f-display);margin:12px 0 16px}
 h2{font:400 24px/1.2 var(--f-display);margin:4px 0 8px}
-.te{display:block;font-family:"Noto Sans Telugu",var(--f-body);color:var(--muted);font-size:15px}
-.card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-m);padding:16px;margin:16px 0}
-.price{font:600 28px/1.1 var(--f-mono)}.mute{color:var(--muted);font-size:15px}
-.top{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
-.testmode{border:2px dashed var(--warn);color:var(--fg);border-radius:var(--r-s);padding:8px 12px;font-weight:700}
-label{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:center;min-height:44px;font-size:15px}
-.field{margin:8px 0 4px}.field .em{display:block;min-height:0;font-weight:700;margin-bottom:4px}
-input[type=email]{width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--rule);border-radius:var(--r-s);background:var(--bg);color:var(--fg);font:16px/1.4 var(--f-body)}
+p{margin:12px 0}
+.te{display:block;font-family:"Noto Sans Telugu",var(--f-body);color:var(--muted);font-size:15px;font-weight:400}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-m);padding:20px;margin:16px 0;box-shadow:0 1px 0 color-mix(in srgb,var(--fg) 6%,transparent),0 10px 24px -18px color-mix(in srgb,var(--accent) 55%,transparent)}
+.lbl{margin:0 0 8px;font:600 13px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.item{margin:0;font-weight:700;font-size:18px;line-height:1.3}
+.ticks{list-style:none;margin:12px 0 0;padding:0}.ticks li{display:flex;gap:8px;margin:8px 0;font-size:15px}.ticks .ic{color:var(--ok);margin-top:1px}
+.total{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:16px 0 0;padding-top:16px;border-top:1px solid var(--rule)}
+.total span{font-weight:600}
+.price{font:600 32px/1 var(--f-mono);font-variant-numeric:tabular-nums;margin:0;white-space:nowrap}
+.mute{color:var(--muted);font-size:15px}.sum .mute{margin:12px 0 0}
+.top{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-size:15px;font-weight:600;text-decoration:none}
+.testmode{border:2px dashed var(--warn);color:var(--fg);border-radius:var(--r-s);padding:8px 12px;font-weight:700;font-size:15px}
+label{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:center;min-height:44px;font-size:15px}
+.field{margin:0 0 16px}.field .em{display:block;min-height:0;font-weight:700;font-size:16px;margin-bottom:8px}
+input[type=email]{display:block;width:100%;min-height:48px;padding:12px 16px;border:1px solid var(--rule);border-radius:var(--r-m);background:var(--bg);color:var(--fg);font:16px/1.4 var(--f-body);-webkit-appearance:none;appearance:none;transition:border-color .15s cubic-bezier(.2,.8,.2,1)}
+input[type=email]::placeholder{color:var(--muted);opacity:1}
+input[type=email]:focus{border-color:var(--accent)}
 input[type=email][aria-invalid=true]{border-color:var(--bad)}
-#emhint{margin:4px 0 8px}.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-input[type=checkbox]{width:24px;height:24px;margin:0;accent-color:var(--accent)}
-button,.back,.go{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border:0;border-radius:var(--r-s);font:700 16px/1.2 var(--f-body);margin-top:12px;text-decoration:none;cursor:pointer;padding:10px 16px;text-align:center}
-button{background:var(--accent);color:var(--accent-fg)}button[disabled]{opacity:.5;cursor:not-allowed}
-.back,.alt{background:transparent;color:var(--accent);border:1px solid var(--accent)}.go{background:var(--accent);color:var(--accent-fg)}
-#msg{min-height:24px;margin-top:12px}#msg.bad,#emhint.bad{color:var(--bad)}#msg.ok{color:var(--ok);font-weight:700}
+#emhint{margin:8px 0 0;font-size:14px}.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.chk{padding:12px 16px;border:1px solid var(--rule);border-radius:var(--r-m);background:var(--bg);cursor:pointer}
+.chk:has(#age:checked){border-color:var(--accent)}
+input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:var(--accent);cursor:pointer}
+button,.back,.go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border:1px solid transparent;border-radius:var(--r-m);font:700 17px/1.2 var(--f-body);margin-top:16px;text-decoration:none;cursor:pointer;padding:12px 20px;text-align:center;transition:background-color .15s cubic-bezier(.2,.8,.2,1),transform .15s cubic-bezier(.2,.8,.2,1)}
+button,.go{background:var(--accent);color:var(--accent-fg)}
+@media (hover:hover){button:not([disabled]):hover,.go:hover{background:color-mix(in srgb,var(--accent) 88%,var(--fg))}}
+button:not([disabled]):active,.go:active{transform:scale(.98)}
+button[disabled]{background:var(--soft);color:var(--muted);border-color:var(--rule);cursor:not-allowed}
+.alt{background:transparent;color:var(--accent);border-color:var(--accent)}
+.back{display:inline-flex;width:auto;min-height:44px;margin-top:8px;padding:0;background:none;color:var(--accent);font-size:15px;font-weight:600}
+.why{display:none;margin:8px 0 0;font-size:14px;color:var(--muted);text-align:center}.why span{display:none}.why .w0{display:inline}
+#pay:disabled+.why{display:block}#pay[hidden]+.why,#buy:has(.skel) .why,#buy:has(#form[hidden]) .why{display:none}
+#buy:has(#age:checked) .why .w0{display:none}#buy:has(#age:checked) .why .w2{display:inline}
+#buy:has(#email:not(:placeholder-shown)):has(#age:not(:checked)) .why .w0{display:none}#buy:has(#email:not(:placeholder-shown)):has(#age:not(:checked)) .why .w1{display:inline}
+.trust{display:flex;align-items:center;justify-content:center;gap:8px;margin:16px 0 0;font-size:14px;font-weight:600;color:var(--muted)}.trust .ic{width:16px;height:16px;color:var(--ok)}
+.fine{margin:12px 0 0;font-size:14px;color:var(--muted);text-align:center}
+#off{margin:0;padding:12px 16px;border-radius:var(--r-s);background:var(--soft)}
+#msg{min-height:24px;margin:12px 0 0}#msg:empty{min-height:0;margin:0}#msg.bad,#emhint.bad{color:var(--bad)}#msg.ok{color:var(--ok);font-weight:700}
 .done .tick{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:var(--ok);color:var(--bg);font-size:32px;font-weight:700;margin:0 0 8px}
-.done dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:12px 0}.done dt{color:var(--muted)}.done dd{margin:0;font-weight:600}
-.skel{display:inline-block;height:14px;width:60%;border-radius:6px;background:linear-gradient(90deg,var(--rule),transparent,var(--rule));background-size:200% 100%;animation:s 1.2s infinite}
-@keyframes s{to{background-position:-200% 0}}@media (prefers-reduced-motion:reduce){.skel{animation:none}}
+.done dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:12px 0}.done dt{color:var(--muted)}.done dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.skel{display:inline-block;height:14px;width:60%;border-radius:6px;background:linear-gradient(90deg,var(--rule),var(--soft),var(--rule));background-size:200% 100%;animation:s 1.2s infinite}
+@keyframes s{to{background-position:-200% 0}}@media (prefers-reduced-motion:reduce){.skel{animation:none}*{transition:none!important}}
 .hand{border:2px solid var(--warn);border-radius:var(--r-s);padding:4px 12px;margin:12px 0}
+.help{margin:24px 0 0;padding-top:16px;border-top:1px solid var(--rule)}
 [hidden]{display:none!important}`;
+
+// One icon style (24 px grid, 1.75 stroke, round caps) and the Kalpavruksha mark, drawn inline: no extra request.
+const ic = (d) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${d}"/></svg>`;
+const LOCK = ic("M7 10.5V8a5 5 0 0 1 10 0v2.5M5.5 10.5h13a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1z");
+const TICK = ic("M4.5 12.5l4.5 4.5L19.5 7");
+const BACK = ic("M15 5.5L8.5 12l6.5 6.5");
+const LOGO = '<svg class="logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false">'
+  + '<path class="k4" d="M29 55c1-6 1-12 0-18-3-3-7-4-11-4 4-1 8 0 11 2 0-3-1-6-3-8 3 1 5 4 6 7 1-3 3-6 6-7-2 2-3 5-3 8 3-2 7-3 11-2-4 0-8 1-11 4-1 6-1 12 0 18z"/>'
+  + '<g class="k1"><circle cx="32" cy="18" r="11"/><circle cx="19" cy="25" r="9"/><circle cx="45" cy="25" r="9"/></g>'
+  + '<g class="k2"><circle cx="25" cy="15" r="7"/><circle cx="40" cy="15" r="7"/><circle cx="32" cy="27" r="7"/></g>'
+  + '<g class="k3"><circle cx="22" cy="21" r="2.6"/><circle cx="33" cy="12" r="2.6"/><circle cx="43" cy="22" r="2.6"/></g></svg>';
+// What the buyer gets, as 2-3 short ticks in the order summary (the same promises the shop pages make)
+const GETS = (kit) => kit === "bundle" ? ["Every exam kit in the shop, in one payment", "Planner, tracker and exam-date alerts for each exam"]
+  : String(kit).startsWith("tax-") ? ["Old vs new regime, side by side", "HRA, SIP goal and home-loan tabs", "A Google Sheet you copy to your own Drive"]
+  : ["Daily study planner in your phone calendar", "Tracker: tick topics, see % done", "Exam-date alerts"];
 
 // Telugu lines for the Telangana kits (UX 9): drafts, read by a Telugu speaker before go (same CEO task as the shop's TE lines).
 const TE = {
@@ -193,7 +245,8 @@ const TE = {
 function head(title, nonce) {
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><meta name="color-scheme" content="light dark"><title>${esc(title)}</title>
-<style>${STYLE}</style><link rel="stylesheet" href="/kits/tap.css"><script nonce="${nonce}" src="/kits/tap.js" defer></script></head><body><main>`;
+<style>${STYLE}</style><link rel="stylesheet" href="/kits/tap.css"><script nonce="${nonce}" src="/kits/tap.js" defer></script></head><body>
+<header class="bar"><div><a class="brand" href="/kits/">${LOGO}<span>Kalpa exam kits</span></a><span class="secure">${LOCK}Secure checkout</span></div></header><main>`;
 }
 
 const csp = (nonce) => ["default-src 'none'", `script-src 'nonce-${nonce}' https://checkout.razorpay.com`, "style-src 'self' 'unsafe-inline' https://checkout.razorpay.com",
@@ -210,23 +263,30 @@ export function payPage(kit, { env = process.env, nonce = randomBytes(16).toStri
     { status: 429, headers: { "content-type": "text/plain; charset=utf-8", "retry-after": "60" } });
   const p = product(kit), k = keys(env), on = !!k;
   if (!p) return new Response(`${head("Kit not found · Kalpa exam kits", nonce)}
-<p><a class="top" href="/kits/">← All Kalpa exam kits</a></p><h1>Kit not found</h1>
+<p><a class="top" href="/kits/">${BACK}All Kalpa exam kits</a></p><h1>Kit not found</h1>
 <div class="card"><p>This payment page does not exist. The link may be old or mistyped.</p><a class="go" href="/kits/">See all Kalpa exam kits</a></div>
 <p class="mute">Need help with a kit or a payment? Write to <a href="mailto:${SUPPORT}">${SUPPORT}</a>.</p></main></body></html>`,
     { status: 404, headers: HEADERS(nonce) });
   const back = p.page, te = !!p.te, t = (key) => te ? `<span class="te" lang="te">${TE[key]}</span>` : "";
   const rupees = `₹${p.paise / 100}`, first = p.first || { url: back, label: "See what is in your kit" };
   const html = `${head(`Pay for the ${p.name} · Kalpa exam kits`, nonce)}
-<p><a class="top" href="${esc(back)}">← Back to the ${esc(p.name)}</a></p>
+<p><a class="top" href="${esc(back)}">${BACK}Back to the ${esc(p.name)}</a></p>
 <h1>Pay for the ${esc(p.name)}</h1>
 ${on && k.mode === "test" ? `<p class="testmode" role="note">TEST MODE: Razorpay test keys are on, so no real money is taken on this page.</p>` : ""}
-<div class="card" id="buy"><p class="price">${rupees}</p><p class="mute">One payment, no expiry. Your kit comes within 24 hours to the email you type below. Payments are handled by Razorpay; we never see your card or UPI PIN.</p>
+<section class="card sum" aria-labelledby="sum-h"><p class="lbl" id="sum-h">Your order</p><p class="item">${esc(p.name)}</p>
+<ul class="ticks">${GETS(kit).map((x) => `<li>${TICK}<span>${esc(x)}</span></li>`).join("")}</ul>
+<div class="total"><span>Total</span><p class="price">${rupees}</p></div>
+<p class="mute">One payment, no expiry. Your kit comes within 24 hours to the email you type below.</p></section>
+<div class="card" id="buy">
 ${on ? `<div id="form"><div class="field"><label class="em" for="email">Email for your kit${t("email")}</label><input type="email" id="email" name="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.com" aria-describedby="emhint"><p class="mute" id="emhint">Check it carefully: the kit goes only to this address.</p>${t("hint")}</div>
 <div class="hp" aria-hidden="true"><label for="hp">Leave this empty</label><input type="text" id="hp" name="website" tabindex="-1" autocomplete="off"></div>
-<label><input type="checkbox" id="age"> <span>I am 18 or older, or I am the parent or guardian buying for a student under 18.${t("age")}</span></label></div>
+<label class="chk"><input type="checkbox" id="age"> <span>I am 18 or older, or I am the parent or guardian buying for a student under 18.${t("age")}</span></label></div>
 <button id="pay" type="button" disabled>Pay ${rupees} with Razorpay</button>
+<p class="why"><span class="w0">Type your email and tick the box above to pay.</span><span class="w1">Tick the box above to pay.</span><span class="w2">Type your full email above to pay.</span></p>
 <button id="another" class="alt" type="button" hidden>Buy another copy for a different email</button>` : `<p id="off"><b>Payments open soon.</b> Please check back shortly.</p>`}
-<p id="msg" role="status" aria-live="polite"></p></div>
+<p id="msg" role="status" aria-live="polite"></p>
+<p class="trust">${LOCK}<span>Secured by Razorpay</span></p>
+<p class="fine">Payments are handled by Razorpay; we never see your card or UPI PIN.</p></div>
 <div class="card done" id="done" hidden tabindex="-1"><p class="tick" aria-hidden="true">✓</p><h2>Payment complete</h2>${t("done")}
 <dl><dt>Kit</dt><dd id="d-kit">${esc(p.name)}</dd><dt>Paid</dt><dd id="d-amt">${rupees}</dd><dt>Payment ID</dt><dd id="d-pid"></dd></dl>
 <p id="d-next"></p>
@@ -236,8 +296,9 @@ ${on ? `<div id="form"><div class="field"><label class="em" for="email">Email fo
 <p><b>Your receipt:</b> this payment ID. Take a screenshot or note it down; quote it in any message to us.</p>
 <p class="mute">If a kit file fails or a formula is wrong, we fix it within 48 hours or refund in full within 7 days.</p>
 <a class="go" href="${esc(first.url)}">${esc(first.label)}</a></div>
-<p class="mute">Something wrong? Write to <a href="mailto:${SUPPORT}">${SUPPORT}</a>. If a kit file fails or a formula is wrong, we fix it within 48 hours or refund in full within 7 days.</p>
-<a class="back" href="${esc(back)}">Back to the kit page</a>
+<div class="help"><p class="mute">If a kit file fails or a formula is wrong, we fix it within 48 hours or refund in full within 7 days.</p>
+<p class="mute">Something wrong? Write to <a href="mailto:${SUPPORT}">${SUPPORT}</a>.</p>
+<a class="back" href="${esc(back)}">${BACK}Back to the kit page</a></div>
 </main>
 ${on ? `<script nonce="${nonce}" src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
 <script nonce="${nonce}">

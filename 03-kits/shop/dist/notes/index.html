@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Free exam memory notes: TGPSC, SSC CGL, GATE CS</title><meta name="description" content="Free, checked memory notes for TGPSC Group 2 and 3 (Telugu and English), SSC CGL and GATE CS: one simple way to remember each syllabus line.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-ay8K47iY2QaR67xLO3fF5dGCi7ovXvpGpFO3lp24a9A=' 'self'; script-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-W7pdZo52K0ZTFNyYjYqd3mb8+0TnM/2toxnS74lR378=' 'self'; script-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark"><link rel="canonical" href="https://kalpalabs.dpdns.org/kits/notes/">
 <meta property="og:title" content="Free exam memory notes: TGPSC, SSC CGL, GATE CS"><meta property="og:description" content="Free, checked memory notes for TGPSC Group 2 and 3 (Telugu and English), SSC CGL and GATE CS: one simple way to remember each syllabus line.">
 <meta property="og:url" content="https://kalpalabs.dpdns.org/kits/notes/"><meta property="og:image" content="https://kalpalabs.dpdns.org/kits/og.png"><meta property="og:type" content="website">
@@ -42,49 +42,122 @@
   color-scheme:dark}
 
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--f-body);overflow-wrap:anywhere}
-a{color:var(--accent)}
-.wrap{max-width:720px;margin:0 auto;padding:0 16px 40px}
-.hero{background:var(--hero);color:var(--hero-fg);padding:24px 0 16px}
-.hero .wrap{padding-bottom:0}
-.hero h1{font:400 30px/1.12 var(--f-display);margin:0 0 8px}
-.hero p{margin:4px 0;color:var(--hero-mute)}
-.hero a{color:var(--hero-fg)}
-.vine{height:10px;background:var(--vine)}
-.crumb{font-size:14px;margin:12px 0 0}
-.once{display:inline-block;background:var(--accent);color:var(--accent-fg);font-weight:700;border-radius:var(--r-s);padding:4px 10px;margin:8px 0}
-h2{font:400 22px/1.2 var(--f-display);margin:28px 0 8px}
-h3{font-size:17px;margin:0 0 4px}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--f-body);overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:var(--r-s)}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+main.wrap{padding-bottom:64px}
+[id]{scroll-margin-top:16px}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+/* quiet top bar: logo + name left, one link right */
+.bar{background:var(--panel);border-bottom:1px solid var(--rule)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+.brand{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--fg);text-decoration:none;font-weight:700;font-size:17px}
+.logo{width:28px;height:28px;flex:none}.logo .k1{fill:var(--accent)}.logo .k2{fill:var(--leaf)}.logo .k3{fill:var(--gold)}.logo .k4{fill:var(--bark)}
+.barlink{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-weight:600;font-size:15px;text-decoration:none}
+.crumb{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin-top:8px;font-size:14px;font-weight:600;text-decoration:none}
+.crumb .ic{width:16px;height:16px}
+/* type: 36 h1, 28 h2, 18 h3, 18 lead, 16 body, 14 small, 13 meta */
+h1{font:400 36px/1.15 var(--f-display);margin:16px 0 8px}
+h2{font:400 28px/1.2 var(--f-display);margin:56px 0 12px}
+h3,.h3{font:700 18px/1.3 var(--f-body);margin:0}
+p{margin:12px 0}
+.sub{margin:0;color:var(--muted)}
+.lead{font-size:18px;margin:12px 0 0;max-width:62ch}
+.prose{max-width:65ch}
+.trust{display:flex;align-items:center;gap:8px;margin:16px 0 0;font-size:15px;font-weight:600;color:var(--ok)}
 [lang=te]{font-family:"Noto Sans Telugu",var(--f-body)}
 .te{font-family:"Noto Sans Telugu",var(--f-body);color:var(--muted);display:block;font-size:15px}
-.hero .once{color:var(--accent-fg)}.hero .te{color:var(--hero-mute)}
-.card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-m);padding:16px;margin:10px 0;box-shadow:var(--shadow)}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
-.price{font:600 28px/1.1 var(--f-mono);color:var(--l3)}
-.btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 16px;border-radius:var(--r-s);background:var(--accent);color:var(--accent-fg);font-weight:700;text-decoration:none;margin-top:10px}
-.btn.alt{background:var(--panel);color:var(--accent);border:1px solid var(--accent)}
-.buy{display:grid;grid-template-columns:24px 1fr;gap:8px 12px;align-items:center;margin-top:12px}
+.note{font-size:14px;color:var(--muted)}
+/* cards only for things you can buy or act on */
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-m);padding:20px;margin:16px 0;box-shadow:var(--shadow)}
+.offer{margin-top:24px}
+.ph{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.ph .m{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.price{font:600 32px/1 var(--f-mono);font-variant-numeric:tabular-nums;color:var(--fg);margin:0;white-space:nowrap}
+.price.sm{font-size:24px}
+.offer .note{margin:12px 0 0}
+ul.ticks{list-style:none;padding:0;margin:16px 0 0}
+ul.ticks li{display:flex;gap:12px;margin:12px 0;max-width:65ch}
+ul.ticks li .ic{color:var(--ok);margin-top:2px}
+ul.ticks.sm li{margin:8px 0;font-size:15px}
+/* buttons: one filled primary per screen; everything else is a quiet link with a chevron */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:12px 20px;border-radius:var(--r-m);border:1px solid var(--accent);background:var(--accent);color:var(--accent-fg);font:700 17px/1.2 var(--f-body);text-decoration:none;margin-top:16px;white-space:nowrap;transition:background-color .15s cubic-bezier(.2,.8,.2,1),transform .15s cubic-bezier(.2,.8,.2,1)}
+@media (hover:hover){.btn:hover{background:color-mix(in srgb,var(--accent) 88%,var(--fg))}}
+.btn:active{transform:scale(.98)}
+.btn.alt,.quiet .btn{background:transparent;color:var(--accent)}
+@media (hover:hover){.btn.alt:hover,.quiet .btn:hover{background:var(--soft)}}
+.more{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin-top:8px;font-weight:600;text-decoration:none}
+.more .ic{width:18px;height:18px}
+/* the 18+ tick before a Razorpay Payment Page link (A175) */
+.buy{display:grid;grid-template-columns:24px 1fr;gap:8px 12px;align-items:center;margin-top:16px}
 .agechk{width:24px;height:24px;margin:0;accent-color:var(--accent)}
-.age{min-height:44px;display:flex;align-items:center;font-size:14px}
-.buy .pay{grid-column:1/-1}
+.age{min-height:44px;display:flex;align-items:center;font-size:15px}
+.buy .pay,.buy .why{grid-column:1/-1}
 .agechk:not(:checked)~.pay{opacity:.5;pointer-events:none}
-.soon{display:block;margin-top:10px;padding:10px;border:1px dashed var(--rule);border-radius:var(--r-s);font-size:14px;color:var(--muted)}
-.soon a{display:inline-flex;align-items:center;min-height:44px}
-ul.ticks{padding-left:20px}ul.ticks li{margin:8px 0}
-table{width:100%;border-collapse:collapse;font-size:14px}
-td{border-top:1px solid var(--rule);padding:8px;vertical-align:top}
-.badge{display:inline-block;font:600 11px/1 var(--f-mono);padding:4px 6px;border-radius:var(--r-s);border:1px solid currentColor}
+.why{display:none;margin:0;font-size:14px;color:var(--muted)}
+.agechk:not(:checked)~.why{display:block}
+.soon{display:block;margin:16px 0 0;padding:12px 16px;border-radius:var(--r-s);background:var(--soft);font-size:15px;color:var(--fg)}
+.soon a{font-weight:600}
+/* whole-row links: exams, notes */
+.list{list-style:none;margin:16px 0 0;padding:0;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-m);box-shadow:var(--shadow)}
+.list li+li{border-top:1px solid var(--rule)}
+.row{display:flex;align-items:center;gap:12px;min-height:72px;padding:12px 16px;color:var(--fg);text-decoration:none;transition:background-color .15s cubic-bezier(.2,.8,.2,1)}
+@media (hover:hover){.row:hover{background:var(--soft)}}
+.list li:first-child .row{border-radius:var(--r-m) var(--r-m) 0 0}.list li:last-child .row{border-radius:0 0 var(--r-m) var(--r-m)}.list li:only-child .row{border-radius:var(--r-m)}
+.row:focus-visible{outline-offset:-3px}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;font-size:17px;line-height:1.3}
+.row .t span{display:block;margin-top:2px;font-size:14px;color:var(--muted)}
+.row .p{font:600 16px/1 var(--f-mono);font-variant-numeric:tabular-nums}
+.row .chev{color:var(--muted)}
+/* links out (mock tests, official site) */
+.links{list-style:none;margin:8px 0 0;padding:0}
+.links li{border-top:1px solid var(--rule)}.links li:last-child{border-bottom:1px solid var(--rule)}
+.links a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;font-weight:600;text-decoration:none}
+/* official dates */
+.dates{list-style:none;margin:8px 0 0;padding:0}
+.dates li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;padding:12px 0;border-top:1px solid var(--rule)}
+.dates li:last-child{border-bottom:1px solid var(--rule)}
+.dates .ev{flex:1 1 200px}
+.dates .dt{font:600 15px/1.4 var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.badge{display:inline-block;font:600 12px/1 var(--f-mono);padding:4px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap;margin-left:8px;vertical-align:middle}
 .CONFIRMED{color:var(--ok)}.EXPECTED{color:var(--warn)}.NOT_ANNOUNCED{color:var(--madder)}
-.note{font-size:13px;color:var(--muted)}
-footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:12px}
-.nt h3{margin:0 0 6px;font-size:17px}.nt p{margin:6px 0}</style><link rel="stylesheet" href="../tap.css"><script src="../tap.js" defer></script></head><body>
-<header class="hero"><div class="wrap"><p class="crumb"><a href="/kits/">All Kalpa exam kits</a></p>
+/* footer: help line, one row of links, the legal lines */
+footer{border-top:1px solid var(--rule);background:var(--panel);margin-top:32px;padding:24px 0 40px}
+footer .help{margin:0 0 8px;font-size:15px}
+.flinks{display:flex;flex-wrap:wrap;gap:0 20px;margin:0 0 8px}
+.flinks a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;text-decoration:none}
+footer .note{max-width:65ch;margin:8px 0 0}
+/* older pages built on the same CSS (book lists) */
+.hero{background:var(--hero);color:var(--hero-fg);padding:24px 0 16px}.hero h1{margin-top:0}.hero p{color:var(--hero-mute)}.hero a{color:var(--hero-fg)}
+.vine{height:10px;background:var(--vine)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.once{display:inline-block;background:var(--accent);color:var(--accent-fg);font-weight:700;border-radius:var(--r-s);padding:4px 10px;margin:8px 0}
+.hero .once{color:var(--accent-fg)}.hero .te{color:var(--hero-mute)}
+
+.nt{padding:20px 0;border-top:1px solid var(--rule);max-width:65ch}
+.nt h3{margin:0 0 8px;font-size:18px}.nt p{margin:8px 0 0;line-height:1.6}.nt .te{font-size:16px;line-height:1.6}
+.sec h2{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:4px}
+.sec h2 small{font:600 14px/1 var(--f-mono);color:var(--muted);white-space:nowrap}
+.sec>.te{margin-bottom:8px}
+.jump{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0}
+.jump a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--rule);border-radius:999px;background:var(--panel);color:var(--fg);font-size:15px;font-weight:600;text-decoration:none}
+.jump a span{font:600 13px/1 var(--f-mono);color:var(--muted)}
+@media (hover:hover){.jump a:hover{border-color:var(--accent)}}
+.join .btn{margin-top:16px}
+.top{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;text-decoration:none}
+</style><link rel="stylesheet" href="../tap.css"><script src="../tap.js" defer></script></head><body>
+<header class="bar"><div class="wrap"><a class="brand" href="/kits/"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="k4" d="M29 55c1-6 1-12 0-18-3-3-7-4-11-4 4-1 8 0 11 2 0-3-1-6-3-8 3 1 5 4 6 7 1-3 3-6 6-7-2 2-3 5-3 8 3-2 7-3 11-2-4 0-8 1-11 4-1 6-1 12 0 18z"/><g class="k1"><circle cx="32" cy="18" r="11"/><circle cx="19" cy="25" r="9"/><circle cx="45" cy="25" r="9"/></g><g class="k2"><circle cx="25" cy="15" r="7"/><circle cx="40" cy="15" r="7"/><circle cx="32" cy="27" r="7"/></g><g class="k3"><circle cx="22" cy="21" r="2.6"/><circle cx="33" cy="12" r="2.6"/><circle cx="43" cy="22" r="2.6"/></g></svg><span>Kalpa exam kits</span></a><a class="barlink" href="/kits/">All kits</a></div></header><main class="wrap"><a class="crumb" href="/kits/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5.5L8.5 12l6.5 6.5"/></svg>All exam kits</a>
 <h1>Free exam memory notes</h1><span class="te" lang="te">ఉచిత పరీక్ష నోట్స్: తెలుగు మరియు ఇంగ్లీష్</span>
-<p>Checked notes for each line of the syllabus, in Telugu and English where the exam is in Telangana.</p></div></header>
-<div class="vine" aria-hidden="true"></div><main class="wrap"><h2>Pick your exam</h2><div class="grid"><div class="card"><h3>TGPSC Group 2</h3><p class="note">106 notes</p><a class="btn alt" href="/kits/notes/tgpsc-group2/">Read the TGPSC Group 2 notes</a></div><div class="card"><h3>TGPSC Group 3</h3><p class="note">79 notes</p><a class="btn alt" href="/kits/notes/tgpsc-group3/">Read the TGPSC Group 3 notes</a></div><div class="card"><h3>SSC CGL</h3><p class="note">117 notes</p><a class="btn alt" href="/kits/notes/ssc-cgl/">Read the SSC CGL notes</a></div><div class="card"><h3>GATE CS</h3><p class="note">71 notes</p><a class="btn alt" href="/kits/notes/gate-2027-cs/">Read the GATE CS notes</a></div></div><div class="card"><p><b>Two new notes a day, free:</b> join the Kalpa Labs Telegram channel. No spam, leave any time.</p><span class="te" lang="te">రోజుకు రెండు కొత్త నోట్స్, ఉచితంగా: Kalpa Labs టెలిగ్రామ్ ఛానెల్‌లో చేరండి.</span><a class="btn alt" href="https://t.me/kalpalabs" rel="noopener" target="_blank">Join on Telegram</a></div></main>
-<footer class="wrap"><p class="note">Kalpa Labs, Hyderabad · Udyam UDYAM-TS-02-0382711. Not an official product of any exam body; dates come only from official sites.
+<p class="lead">Checked notes for each line of the syllabus, in Telugu and English where the exam is in Telangana.</p>
+<h2>Pick your exam</h2><ul class="list"><li><a class="row" href="/kits/notes/tgpsc-group2/"><span class="t"><b>TGPSC Group 2</b><span>106 notes · Telugu + English</span></span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5.5l6.5 6.5L9 18.5"/></svg></a></li><li><a class="row" href="/kits/notes/tgpsc-group3/"><span class="t"><b>TGPSC Group 3</b><span>79 notes · Telugu + English</span></span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5.5l6.5 6.5L9 18.5"/></svg></a></li><li><a class="row" href="/kits/notes/ssc-cgl/"><span class="t"><b>SSC CGL</b><span>117 notes</span></span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5.5l6.5 6.5L9 18.5"/></svg></a></li><li><a class="row" href="/kits/notes/gate-2027-cs/"><span class="t"><b>GATE CS</b><span>71 notes</span></span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5.5l6.5 6.5L9 18.5"/></svg></a></li></ul><section class="card join" aria-label="Telegram"><p><b>Two new notes a day, free:</b> join the Kalpa Labs Telegram channel. No spam, leave any time.</p><span class="te" lang="te">రోజుకు రెండు కొత్త నోట్స్, ఉచితంగా: Kalpa Labs టెలిగ్రామ్ ఛానెల్‌లో చేరండి.</span><a class="btn" href="https://t.me/kalpalabs" rel="noopener" target="_blank">Join on Telegram</a></section></main>
+<footer><div class="wrap"><p class="help"><b>Questions, or a problem with your kit or payment?</b> Write to <a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a>.</p>
+<nav class="flinks" aria-label="More"><a href="/kits/">All exam kits</a><a href="/kits/notes/">Free notes</a><a href="https://kalpalabs.dpdns.org/privacy#kits">Privacy</a></nav>
+<p class="note">Kalpa Labs, Hyderabad · Udyam UDYAM-TS-02-0382711. Not an official product of any exam body; dates come only from official sites.
 No pass or rank promises. Works-or-refund within 7 days: if the copy fails or a formula is wrong, we fix it within 48 h or refund in full.
 Under 18? A parent or guardian buys for you. We keep only the buyer's email and payment ID, use no trackers, and send no marketing to students under 18:
-<a href="https://kalpalabs.dpdns.org/privacy#kits">privacy notice</a>.
-Questions, or a problem with your kit or payment? Write to <a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a>.</p></footer>
+<a href="https://kalpalabs.dpdns.org/privacy#kits">privacy notice</a>.</p></div></footer>
 </body></html>

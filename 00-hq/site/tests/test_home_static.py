@@ -30,12 +30,22 @@ class Home(unittest.TestCase):
         self.assertIn(f'src="app.js?v={want}"', HTML, "stale app.js?v=: run python3 00-hq/site/tests/test_assets.py --fix")
 
     def test_products_panel_is_in_the_html(self):  # UX 2 skeleton / no empty section before app.js
-        panel = re.search(r'<div class="card pview" id="pview" role="tabpanel" aria-labelledby="ptab-botbhai"[^>]*>(.*?)</div><div class="art">', HTML, re.S)
+        panel = re.search(r'<div class="card pview" id="pview" role="tabpanel" aria-labelledby="ptab-botbhai"[^>]*>(.*?)</div></div>', HTML, re.S)
         self.assertTrue(panel, "the BotBhai panel must be server-rendered in #pview")
         self.assertIn("<h3>BotBhai</h3>", panel.group(1))
         tabs = re.findall(r'<button type="button" role="tab" id="ptab-(\w+)" aria-selected="(\w+)" aria-controls="pview"', HTML)
         self.assertEqual([t[0] for t in tabs], ["botbhai", "kits", "lifeboat", "soon"])
         self.assertEqual([t[1] for t in tabs], ["true", "false", "false", "false"])
+
+    def test_no_placeholder_art(self):  # pro pass 18 Dec 2026 rule 10: no grey fake chat bars or blank cards
+        self.assertNotIn('class="art"', HTML)
+        self.assertNotIn("ART[", JS)
+        self.assertNotIn("#8a8fa8", HTML + JS)
+
+    def test_one_primary_action_in_the_hero(self):  # pro pass rule 2 + 6: one filled button, the chat is a text link
+        hero = HTML[HTML.index('<div class="hero-copy">'):HTML.index('<div class="treebox"')]
+        self.assertEqual(len(re.findall(r'class="btn ', hero)), 1, "one button in the hero text (the tree's tip button only shows on a tap)")
+        self.assertIn('<a class="link-more" href="#demo" data-i="cta_demo">', hero)
 
     def test_tabs_follow_the_aria_tab_pattern(self):  # row 75 accessibility, L18 at most 5 choices
         for needle in ("aria-controls','pview'", "aria-labelledby','ptab-'", "ArrowRight", "ArrowLeft", "b.tabIndex=on?0:-1"):

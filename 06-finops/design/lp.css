@@ -1,7 +1,9 @@
 /* Ledger Peaks mockups (A12): shared parts on the Kalpavruksha tokens (00-hq/design/tokens.css).
    World colour is --l6 (pomegranate). Fonts are self-hosted from 00-hq/design/fonts (OFL), no Google Fonts. */
 @font-face{font-family:"Rozha One";src:url(../../00-hq/design/fonts/rozha-one-latin-400-normal.woff) format("woff");font-weight:400;font-display:swap}
-@font-face{font-family:"Anek Latin";src:url(../../00-hq/design/fonts/anek-latin-latin-600-normal.woff) format("woff");font-weight:400 600;font-display:swap}
+/* Pro pass 18 Dec 2026: a real regular weight for reading text (400-600 all used the 600 file, so every paragraph was semi-bold) */
+@font-face{font-family:"Anek Latin";src:url(../../00-hq/design/fonts/anek-latin-latin-400-normal.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"Anek Latin";src:url(../../00-hq/design/fonts/anek-latin-latin-600-normal.woff) format("woff");font-weight:600;font-display:swap}
 @font-face{font-family:"Anek Latin";src:url(../../00-hq/design/fonts/anek-latin-latin-700-normal.woff) format("woff");font-weight:700;font-display:swap}
 :root{--world:var(--l6)}
 *{box-sizing:border-box}

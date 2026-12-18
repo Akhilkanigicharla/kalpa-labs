@@ -54,20 +54,20 @@ document.querySelectorAll('[data-human]').forEach(g=>human(g));
 /* ---------- i18n ---------- */
 const TE={nav_live:'లైవ్ AI',tip_go:'వివరాలు చూడండి',tree_note:'ఆ ఉత్పత్తిని చూడటానికి పండును ట్యాప్ చేయండి.',d_h:'ఇప్పుడే మా AIతో మాట్లాడండి',d_p:'Kalpa Bhai నిజమైన AI, BotBhai మీ సెలూన్‌లో పెట్టేది ఇలాంటిదే. సహాయం చేయలేకపోతే, అఖిల్ కాల్ చేయడానికి మీ నంబర్ అడుగుతుంది.',d_l1:'ధరలు, ఉచిత పైలట్ లేదా సెటప్ ఎలా జరుగుతుందో అడగండి',d_l2:'తెలుగు, హిందీ, ఇంగ్లీష్ లేదా కలిపి టైప్ చేయండి',d_l3:'"కాల్ చేయండి" అని చెప్పి మీ నంబర్ ఇవ్వండి',nav_products:'ఉత్పత్తులు',nav_how:'ఎలా పనిచేస్తుంది',nav_prices:'ధరలు',nav_faq:'ప్రశ్నలు',cta_salon:'ఉచిత 14 రోజుల పైలట్',cta_demo:'AIతో చాట్ చేయండి',
 h1:'మీ కస్టమర్లకు <em>తెలుగు, హిందీ, ఇంగ్లీష్‌లో</em> రాత్రి 11 గంటలకైనా జవాబు.',
-lead:'BotBhai జిమ్‌లు, సెలూన్లు, రియల్ ఎస్టేట్ ఏజెంట్ల కస్టమర్లకు 5 భాషల్లో జవాబిస్తుంది, స్లాట్ లేదా సైట్ విజిట్ బుక్ చేస్తుంది, గుర్తు చేస్తుంది, అవసరమైనప్పుడు మీకు అప్పగిస్తుంది. 14 రోజుల ఉచిత పైలట్; మీరు అవును అనే వరకు చెల్లింపు లేదు.',
-trust1:'ఇప్పుడే వెబ్‌సైట్, టెలిగ్రామ్ చాట్‌లో',trust2:'యాప్ ఇన్‌స్టాల్ అవసరం లేదు',trust3:'ఉద్యమ్ నమోదిత MSME',online:'AI సహాయకుడు · 5 భాషలు',demo_note:'ఇది నిజమైన AI, BotBhai మీ సెలూన్‌లో పెట్టేది ఇలాంటిదే. ఏదైనా అడగండి, లేదా కాల్ బ్యాక్ అడగండి.',
+lead:'BotBhai జిమ్‌లు, సెలూన్లు, రియల్ ఎస్టేట్ ఏజెంట్ల కస్టమర్లకు జవాబిస్తుంది, స్లాట్ బుక్ చేస్తుంది.',
+trust1:'మీరు అవును అనే వరకు చెల్లింపు లేదు',trust3:'ఉద్యమ్ నమోదిత MSME',online:'AI సహాయకుడు · 5 భాషలు',demo_note:'ఇది నిజమైన AI, BotBhai మీ సెలూన్‌లో పెట్టేది ఇలాంటిదే. ఏదైనా అడగండి, లేదా కాల్ బ్యాక్ అడగండి.',
 st_products:'ఒకే చెట్టుపై పెరుగుతున్న ఉత్పత్తులు',st_try:'BotBhaiని 14 రోజులు ప్రయత్నించడానికి',st_agents:'జవాబులు, మీ షాప్ మూసిన తర్వాత కూడా',st_langs:'భాషలు: ఇంగ్లీష్, తెలుగు, హిందీ, టెంగ్లీష్, హింగ్లీష్',
 p_h:'నిజమైన భారతీయ పనికి చిన్న, నిజాయితీ గల టూల్స్',p_p:'ప్రతి ఉత్పత్తి ఒక పనిని బాగా చేస్తుంది. ధరలు రూపాయల్లో, ఎలాంటి బంధనం లేదు.',
 h_h:'"స్లాట్ ఉందా?" నుంచి కన్ఫర్మ్ బుకింగ్ వరకు',s1h:'కస్టమర్ మెసేజ్',s1p:'ఇప్పుడు మీ వెబ్‌సైట్ చాట్ లేదా టెలిగ్రామ్‌లో (తర్వాత WhatsApp), తెలుగు, హిందీ, ఇంగ్లీష్ లేదా కలిపి. "రేపు" అంటే రేపే అని అర్థం చేసుకుంటుంది.',
 s2h:'BotBhai జవాబు',s2p:'మీ సెలూన్ వివరాల నుంచే ధరలు, సమయాలు, ఖాళీ స్లాట్లు. ధరను ఎప్పుడూ ఊహించదు; సందేహం ఉంటే మీ సిబ్బందికి పంపుతుంది.',s3h:'నియంత్రణ మీదే',s3p:'బుకింగ్ కన్ఫర్మ్, 24 గం, 2 గం ముందు రిమైండర్లు, యజమానికి రోజువారీ జాబితా. ఏ చాట్‌నైనా ఒక్క ట్యాప్‌తో మీరు తీసుకోవచ్చు.',
 
-f_h:'స్టాండర్డ్: 14 రోజుల ఉచిత పైలట్, తర్వాత నెలకు ₹1,499',f_per:' / నెల',f1:'₹2,999 ఒక్కసారి సెటప్, మేమే చేస్తాం',f2:'మీ వెబ్‌సైట్ చాట్, టెలిగ్రామ్ కోసం చాట్ అసిస్టెంట్ (Meta మీ నంబర్‌ను ఆమోదించగానే WhatsAppలో కూడా); బుకింగ్స్, రిమైండర్లు, యజమాని అలర్ట్స్, డాష్‌బోర్డ్',f3:'తెలుగు, హిందీ, ఇంగ్లీష్',f4:'ఐచ్ఛిక సోషల్ టీమ్ యాడ్-ఆన్: ₹999 / నెల',f_cta:'పైలట్ అడగండి',f_small:'పైలట్ ముగిసి మీరు అవును అనే వరకు చెల్లింపు లేదు.',
-s_h:'నెలవారీ ప్లాన్‌కి ఇంకా సిద్ధంగా లేరా?',s_per:' ఒక్కసారి',s_p:'స్టార్టర్ ప్యాక్: WhatsApp చాట్ లింక్, మీ కౌంటర్ కోసం QR పోస్టర్, సిద్ధంగా ఉన్న త్వరిత జవాబులు, మీ Google Business ప్రొఫైల్ సరిదిద్దడం. నెలవారీ రుసుము లేదు.',s_lite:'లైట్ ప్లాన్: ₹1,999 సెటప్ + నెలకు ₹999; మీ వెబ్‌సైట్ చాట్, టెలిగ్రామ్‌లో చాట్ అసిస్టెంట్ (Meta మీ నంబర్‌ను ఆమోదించగానే WhatsAppలో కూడా), బుకింగ్‌లు, రిమైండర్‌లు, యజమానికి అలర్ట్‌లు, డాష్‌బోర్డ్‌తో.',s_cta:'స్టార్టర్ లేదా లైట్ గురించి అడగండి',
+pr_h:'సులభమైన ధరలు',pr_p:'ప్రతి ప్లాన్ 14 రోజుల ఉచిత పైలట్‌తో మొదలవుతుంది.',f_h:'స్టాండర్డ్ ప్లాన్',f_per:' / నెల',f1:'₹2,999 ఒక్కసారి సెటప్, మేమే చేస్తాం',f2:'మీ వెబ్‌సైట్ చాట్, టెలిగ్రామ్ కోసం చాట్ అసిస్టెంట్ (Meta మీ నంబర్‌ను ఆమోదించగానే WhatsAppలో కూడా)',f5:'బుకింగ్స్, రిమైండర్లు, యజమాని అలర్ట్స్, డాష్‌బోర్డ్',f3:'ఇంగ్లీష్, తెలుగు, హిందీ, టెంగ్లీష్, హింగ్లీష్‌లో జవాబులు',f4:'ఐచ్ఛిక సోషల్ టీమ్ యాడ్-ఆన్: ₹999 / నెల',f_cta:'పైలట్ అడగండి',f_small:'పైలట్ ముగిసి మీరు అవును అనే వరకు చెల్లింపు లేదు.',
+s_h:'నెలవారీ ప్లాన్‌కి ఇంకా సిద్ధంగా లేరా?',s_per:' ఒక్కసారి',sp_name:'స్టార్టర్ ప్యాక్',li_name:'లైట్ ప్లాన్',li_per:' / నెల',s_p:'WhatsApp చాట్ లింక్, మీ కౌంటర్ కోసం QR పోస్టర్, సిద్ధంగా ఉన్న త్వరిత జవాబులు, మీ Google Business ప్రొఫైల్ సరిదిద్దడం. నెలవారీ రుసుము లేదు.',s_lite:'₹1,999 సెటప్. మీ వెబ్‌సైట్ చాట్, టెలిగ్రామ్‌లో చాట్ అసిస్టెంట్ (Meta మీ నంబర్‌ను ఆమోదించగానే WhatsAppలో కూడా), బుకింగ్‌లు, రిమైండర్‌లు, యజమానికి అలర్ట్‌లు, డాష్‌బోర్డ్‌తో.',s_cta:'స్టార్టర్ లేదా లైట్ గురించి అడగండి',
 g_h:'మీకేం కావాలో చెప్పండి. అఖిల్ స్వయంగా జవాబిస్తారు.',g_p:'మీ నంబర్‌ను ఈ విషయంపై జవాబివ్వడానికి మాత్రమే వాడతాం. స్పామ్ లేదు, ఎవరితోనూ పంచుకోం.',
 l_interest:'నాకు ఆసక్తి ఉన్నది',o_salon:'నా బిజినెస్ కోసం BotBhai ఉచిత పైలట్',o_kits:'పరీక్ష / డబ్బు కిట్స్',o_other:'ఇంకేదైనా',l_name:'మీ పేరు',l_phone:'WhatsApp నంబర్',priv_form:'మీ వివరాలు ఎలా వాడతాము (గోప్యతా నోటీసు)',chat_priv:'చాట్ మెసేజ్‌లు జవాబు రాయడానికి మాత్రమే AI ప్రొవైడర్‌కు వెళ్తాయి; మేము వాటిని దాచుకోము.',priv_link:'గోప్యతా నోటీసు',l_consent:'నాకు 18 ఏళ్లు లేదా అంతకంటే ఎక్కువ. ఈ విషయం గురించి Kalpa Labs నన్ను WhatsAppలో సంప్రదించడానికి అంగీకరిస్తున్నాను. నా డేటాను ఎప్పుడైనా తొలగించమని అడగవచ్చు.',l_send:'పంపండి',
 q_h:'సూటిగా జవాబులు',q1:'ఇది బాట్ అని కస్టమర్లకు తెలుస్తుందా?',a1:'అవును. చాట్ మొదట్లోనే ఇది ఆటోమేటెడ్ సహాయకుడు అని చెబుతుంది, అడిగినప్పుడల్లా మీ సిబ్బందికి అప్పగిస్తుంది.',q2:'తప్పు జవాబిస్తే?',a2:'మీరు ఇచ్చిన ధరలు, సమయాలే వాడుతుంది. ఖచ్చితంగా తెలియకపోతే లేదా కస్టమర్ కోపంగా ఉంటే, ఊహించకుండా మీకు అప్పగిస్తుంది.',q3:'కంప్యూటర్ లేదా కొత్త నంబర్ కావాలా?',a3:'కంప్యూటర్, కొత్త నంబర్ అవసరం లేదు. ఇప్పుడు మీ వెబ్‌సైట్ చాట్, టెలిగ్రామ్‌లో పనిచేస్తుంది; Meta మీ నంబర్‌ను ఆమోదించగానే WhatsAppలో కూడా. పైలట్‌లో అంతా మీతో కలిసి సెటప్ చేస్తాం.',q4:'నా కస్టమర్ల డేటా సురక్షితమా?',a4:'భారత DPDP చట్టాన్ని పాటిస్తాం: మీ సూచనల మేరకే పనిచేస్తాం, డేటా మేము మీ సెలూన్ కోసం నడిపే సురక్షిత డేటాబేస్‌లో, మీరు అడిగితే తొలగిస్తాం. అనుమతి ఇచ్చిన కస్టమర్లకే మెసేజ్‌లు.',q5:'మీరు కొత్తవారు. ఎందుకు నమ్మాలి?',a5:'న్యాయమైన ప్రశ్న. ప్రతి వ్యాపారం ఉచిత 14 రోజుల పైలట్‌తో మొదలవుతుంది, కాబట్టి ఏమైనా చెల్లించే ముందే ఫలితాలు చూస్తారు. ఎప్పుడైనా ఆపవచ్చు, అడిగితే మీ డేటా తొలగిస్తాం.',
 fo_h:'"మా ఇరుగుపొరుగు దుకాణాలకు ఉండాలనుకున్న టూల్స్ నేను తయారు చేస్తాను."',fo_p:'అఖిల్ కనిగిచర్ల, వ్యవస్థాపకుడు. Kalpa Labs పేరు కల్పవృక్షం నుంచి వచ్చింది: ఒక చెట్టు, ఎన్నో కొమ్మలు, ప్రతి కొమ్మ రోజువారీ వ్యాపారానికి ఒక సులభమైన సాధనం. హైదరాబాద్‌లో ఉన్నాం.',
-ft0:'ఒక చెట్టు, అనేక శాఖలు, అందరికీ పండ్లు',ft1:'హైదరాబాద్, తెలంగాణ · ఉద్యమ్ నమోదిత MSME (ప్రొప్రైటర్‌షిప్)',ft2:'స్పష్టమైన ధరలు. దాచిన ఛార్జీలు లేవు.',ft3:'ప్రశ్నలు లేదా సహాయం:',ft4:'గోప్యతా నోటీసు',mb1:'AIతో చాట్ చేయండి',f_stop:'నెలవారీ ప్లాన్. ఒక్క WhatsApp మెసేజ్‌తో ఎప్పుడైనా ఆపవచ్చు.',mb2:'ఉచిత సెలూన్ పైలట్'};
+ft0:'ఒక చెట్టు, అనేక శాఖలు, అందరికీ పండ్లు',ft1:'హైదరాబాద్, తెలంగాణ · ఉద్యమ్ నమోదిత MSME (ప్రొప్రైటర్‌షిప్)',ft2:'స్పష్టమైన ధరలు. దాచిన ఛార్జీలు లేవు.',ft3:'ప్రశ్నలు లేదా సహాయం:',ft4:'గోప్యతా నోటీసు',ft5:'BotBhai యాడ్-ఆన్స్',mb1:'AIతో చాట్ చేయండి',f_stop:'నెలవారీ ప్లాన్. ఒక్క WhatsApp మెసేజ్‌తో ఎప్పుడైనా ఆపవచ్చు.',mb2:'ఉచిత సెలూన్ పైలట్'};
 const EN={}; document.querySelectorAll('[data-i]').forEach(e=>{EN[e.dataset.i]=e.dataset.html?e.innerHTML:e.textContent;});
 /* L19 (17 Dec 2026 audit): a phone set to Telugu opens in Telugu; a saved choice always wins */
 let lang=(navigator.languages||[navigator.language||'']).some(l=>/^te\b/i.test(l))?'te':'en'; try{lang=localStorage.getItem('kl-lang')||lang;}catch(e){}
@@ -88,40 +88,34 @@ const P=[
  {id:'botbhai',c:'--l1',name:'BotBhai',st:['Free 14-day pilot','ఉచిత 14 రోజుల పైలట్'],stc:'--ok',
   for:['For gyms, salons and real estate agents','జిమ్‌లు, సెలూన్లు, రియల్ ఎస్టేట్ ఏజెంట్ల కోసం'],
   pts:[['Website + Telegram chat in 5 languages, WhatsApp next','5 భాషల్లో వెబ్‌సైట్ + టెలిగ్రామ్ చాట్, తర్వాత WhatsApp'],['Bookings, 24 h and 2 h reminders','బుకింగ్స్, 24 గం, 2 గం రిమైండర్లు'],['Owner alerts and a one-tap shared inbox','యజమాని అలర్ట్స్, ఒక ట్యాప్ షేర్డ్ ఇన్‌బాక్స్']],
-  price:['Free pilot, then ₹1,499/mo','ఉచిత పైలట్, తర్వాత ₹1,499/నెల'],cta:'#founding',more:'/botbhai/add-ons/',art:'chat'},
+  price:['Free pilot, then ₹1,499/mo','ఉచిత పైలట్, తర్వాత ₹1,499/నెల'],cta:'#founding',more:'/botbhai/add-ons/'},
  {id:'kits',c:'--l3',name:'Exam & Money Kits',st:['Free tracker live','ఉచిత ట్రాకర్ అందుబాటులో'],stc:'--ok',
   for:['For government and GATE exam aspirants','ప్రభుత్వ, GATE పరీక్షల అభ్యర్థుల కోసం'],
   pts:[['Free study tracker for 20 exams, in Telugu, English or Hindi','20 పరీక్షలకు ఉచిత స్టడీ ట్రాకర్, తెలుగు, ఇంగ్లీష్ లేదా హిందీలో'],['A daily plan: what to study and what to revise','రోజువారీ ప్లాన్: ఏం చదవాలి, ఏం రివిజన్ చేయాలి'],['6 full kits: TGPSC Group 2 and 3, GATE CS, SSC CGL, UPSC CSE and a salary tax and SIP planner','6 పూర్తి కిట్లు: TGPSC గ్రూప్ 2, 3, GATE CS, SSC CGL, UPSC CSE, జీతం పన్ను, SIP ప్లానర్']],
-  price:['Tracker free · kits ₹199, all 6 for ₹499','ట్రాకర్ ఉచితం · కిట్ ₹199, మొత్తం 6 ₹499'],cta:'/kits/app/',ctal:['Open the free tracker','ఉచిత ట్రాకర్ తెరవండి'],more:'/kits/',morel:['See the kits','కిట్లు చూడండి'],art:'sheet'},
+  price:['Tracker free · kits ₹199, all 6 for ₹499','ట్రాకర్ ఉచితం · కిట్ ₹199, మొత్తం 6 ₹499'],cta:'/kits/app/',ctal:['Open the free tracker','ఉచిత ట్రాకర్ తెరవండి'],more:'/kits/',morel:['See the kits','కిట్లు చూడండి']},
  {id:'deals',soon:1,c:'--l5',name:'Telugu Deals',st:['Coming soon','త్వరలో'],stc:'--l0',
   for:['For smart shoppers who read Telugu','తెలుగు చదివే తెలివైన కొనుగోలుదారుల కోసం'],
   pts:[['Checked deals on Telegram (channel coming soon)','టెలిగ్రామ్‌లో చెక్ చేసిన డీల్స్ (ఛానల్ త్వరలో)'],['Free tax, SIP, EMI calculators in Telugu','తెలుగులో ఉచిత పన్ను, SIP, EMI కాలిక్యులేటర్లు'],['Every affiliate link marked #ad','ప్రతి అఫిలియేట్ లింక్‌కి #ad గుర్తు']],
-  price:['Free','ఉచితం'],cta:'#signup',art:'tag'},
+  price:['Free','ఉచితం'],cta:'#signup'},
  {id:'jobcard',soon:1,c:'--l2',name:'Mobile App',st:['Coming soon','త్వరలో'],stc:'--l0',
   for:['Phone apps for everyday work','రోజువారీ పని కోసం ఫోన్ యాప్‌లు'],
   pts:[['Made for Indian phones and languages','భారతీయ ఫోన్లు, భాషల కోసం తయారు'],['Simple enough to use on day one','మొదటి రోజే వాడేంత సులభం'],['Join the list to hear first','ముందుగా తెలుసుకోవడానికి లిస్ట్‌లో చేరండి']],
-  price:['Coming soon','త్వరలో'],cta:'#signup',art:'card'},
+  price:['Coming soon','త్వరలో'],cta:'#signup'},
  {id:'lifeboat',c:'--l4',name:'Tab Lifeboat',st:['Free on Chrome','Chromeలో ఉచితం'],stc:'--ok',
   for:['For people with 100 browser tabs','100 బ్రౌజర్ ట్యాబ్స్ ఉండేవారి కోసం'],
   pts:[['Save and restore every tab, with groups','గ్రూప్‌లతో సహా ప్రతి ట్యాబ్ సేవ్, రీస్టోర్'],['Auto-saves every 5 minutes','ప్రతి 5 నిమిషాలకు ఆటో-సేవ్'],['Import from OneTab and Session Buddy','OneTab, Session Buddy నుంచి దిగుమతి']],
-  price:['Free','ఉచితం'],cta:'https://chromewebstore.google.com/detail/kkdmhgljkdoclnifiegbiaklgjmnbfcc',art:'tabs'},
+  price:['Free','ఉచితం'],cta:'https://chromewebstore.google.com/detail/kkdmhgljkdoclnifiegbiaklgjmnbfcc'},
  {id:'ledger',soon:1,c:'--l6',name:'Ledger Peaks',st:['Early access','ముందస్తు ప్రవేశం'],stc:'--l0',
   for:['For software teams using AI','AI వాడే సాఫ్ట్‌వేర్ టీమ్‌ల కోసం'],
   pts:[['Which customer is your AI bill eating?','మీ AI బిల్‌ను ఏ కస్టమర్ తింటున్నారు?'],['Rupee costs by feature and model','ఫీచర్, మోడల్ వారీగా రూపాయి ఖర్చు'],['DPDP readiness score','DPDP సంసిద్ధత స్కోర్']],
-  price:['Early access','ముందస్తు ప్రవేశం'],cta:'#signup',art:'chart'}];
-const ART={
- chat:'<svg aria-hidden="true" viewBox="0 0 200 160"><rect x="20" y="16" width="120" height="34" rx="12" fill="#fff"/><rect x="60" y="62" width="120" height="34" rx="12" fill="#d9fdd3"/><rect x="20" y="108" width="100" height="34" rx="12" fill="#fff"/><g fill="#8a8fa8"><rect x="32" y="28" width="80" height="6" rx="3"/><rect x="72" y="74" width="90" height="6" rx="3"/><rect x="32" y="120" width="60" height="6" rx="3"/></g></svg>',
- sheet:'<svg aria-hidden="true" viewBox="0 0 200 160"><rect x="24" y="18" width="152" height="124" rx="10" fill="#fff"/><g stroke="#cfd3e0"><path d="M24 48h152M24 78h152M24 108h152M74 18v124M124 18v124"/></g><rect x="80" y="54" width="38" height="18" rx="4" fill="#3B7A3A" opacity=".8"/><rect x="130" y="84" width="38" height="18" rx="4" fill="#C38E12" opacity=".8"/></svg>',
- tag:'<svg aria-hidden="true" viewBox="0 0 200 160"><path d="M40 30h70l60 60-50 50-80-80z" fill="#fff"/><circle cx="62" cy="52" r="8" fill="#9C700E"/><text x="92" y="108" font-size="26" font-family="Georgia" fill="#8A4A28">-40%</text></svg>',
- card:'<svg aria-hidden="true" viewBox="0 0 200 160"><rect x="44" y="14" width="112" height="132" rx="12" fill="#fff"/><circle cx="100" cy="50" r="18" fill="#2F6F78" opacity=".85"/><g fill="#8a8fa8"><rect x="62" y="82" width="76" height="6" rx="3"/><rect x="62" y="96" width="56" height="6" rx="3"/><rect x="62" y="110" width="66" height="6" rx="3"/></g></svg>',
- tabs:'<svg aria-hidden="true" viewBox="0 0 200 160"><g fill="#fff"><rect x="20" y="30" width="50" height="22" rx="6"/><rect x="74" y="30" width="50" height="22" rx="6"/><rect x="128" y="30" width="50" height="22" rx="6"/><rect x="20" y="56" width="158" height="80" rx="8"/></g><path d="M60 110q40-40 80 0" stroke="#7A3F5E" stroke-width="6" fill="none"/></svg>',
- chart:'<svg aria-hidden="true" viewBox="0 0 200 160"><rect x="20" y="18" width="160" height="124" rx="10" fill="#fff"/><g fill="#A8324F"><rect x="44" y="90" width="18" height="36" rx="4"/><rect x="74" y="66" width="18" height="60" rx="4"/><rect x="104" y="46" width="18" height="80" rx="4"/><rect x="134" y="76" width="18" height="50" rx="4" opacity=".55"/></g></svg>'};
+  price:['Early access','ముందస్తు ప్రవేశం'],cta:'#signup'}];
+/* pro pass 18 Dec 2026: the grey placeholder pictures (fake chat bars, blank cards) are gone; the live chat above is the real product */
 /* L18 (17 Dec 2026 audit): 4 tabs, not 6: the three not-live products share one "Coming soon" tab (they keep their own fruit on the tree).
    The BotBhai panel is also in index.html, so the section is never empty before this script runs (UX pattern 2). */
 const SOON={id:'soon',c:'--l0',name:['Coming soon','త్వరలో'],st:['Coming soon','త్వరలో'],stc:'--l0',
  for:['Three more tools on the way. Join the list to hear first.','ఇంకా మూడు టూల్స్ రాబోతున్నాయి. ముందుగా తెలుసుకోవడానికి లిస్ట్‌లో చేరండి.'],
  pts:P.filter(p=>p.soon).map(p=>[p.name+': '+p.for[0],p.name+': '+p.for[1]]),
- price:['Free to join the list','లిస్ట్‌లో చేరడం ఉచితం'],cta:'#signup',art:'card'};
+ price:['Free to join the list','లిస్ట్‌లో చేరడం ఉచితం'],cta:'#signup'};
 const TABS=[...P.filter(p=>!p.soon),SOON];
 const tabOf=id=>(P.find(p=>p.id===id)||{}).soon?'soon':id;
 let cur='botbhai';
@@ -133,7 +127,7 @@ function renderProducts(focus){const L=lang==='te'?1:0; const tabs=document.getE
   b.addEventListener('keydown',e=>{const k={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:TABS.length-1}[e.key];if(k!=null){e.preventDefault();pick(k);}});return b;}));
  const p=TABS.find(x=>x.id===cur)||TABS[0]; v.style.setProperty('--c','var('+p.c+')'); v.setAttribute('aria-labelledby','ptab-'+p.id);
  if(focus)document.getElementById('ptab-'+p.id).focus({preventScroll:true});
- v.innerHTML='<div class="txt"><span class="pill" style="--pc:var('+p.stc+')"><i></i><span class="st"></span></span><h3></h3><p class="for"></p><ul>'+p.pts.map(()=>'<li>'+CHK+'<span></span></li>').join('')+'</ul><div class="price"></div><a class="btn btn-acc" style="width:max-content"></a>'+(p.more?'<a class="btn btn-ghost more" style="width:max-content"></a>':'')+'</div><div class="art">'+ART[p.art]+'</div>';
+ v.innerHTML='<div class="txt"><span class="pill" style="--pc:var('+p.stc+')"><i></i><span class="st"></span></span><h3></h3><p class="for"></p><ul>'+p.pts.map(()=>'<li>'+CHK+'<span></span></li>').join('')+'</ul><div class="price"></div><a class="btn btn-acc"></a>'+(p.more?'<a class="btn btn-ghost more"></a>':'')+'</div>';
  v.querySelector('.st').textContent=p.st[L]; v.querySelector('h3').textContent=Array.isArray(p.name)?p.name[L]:p.name; v.querySelector('.for').textContent=p.for[L];
  v.querySelectorAll('li span').forEach((s,i)=>s.textContent=p.pts[i][L]); v.querySelector('.price').textContent=p.price[L];
  const a=v.querySelector('a'); a.href=p.cta; const ext=/^https:/.test(p.cta); if(ext){a.target='_blank';a.rel='noopener';} a.textContent=p.ctal?p.ctal[L]:ext?(L?'Chromeకు జోడించండి':'Add to Chrome'):(L?'ఆసక్తి ఉంది':'I\'m interested'); a.addEventListener('click',()=>{const sel=document.getElementById('interest'); sel.value=p.id==='botbhai'?'salon':p.id==='kits'?'kits':'other';});
@@ -534,10 +528,10 @@ requestAnimationFrame(function windLayer(){
  size(); addEventListener('resize',size);
  let COLS=[]; function cols(){const cs=getComputedStyle(document.documentElement);COLS=['--tl1','--tl2','--tl3','--tl4','--tl5','--gold'].map(v=>cs.getPropertyValue(v).trim()||'#5E9E4C');}
  cols(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change',cols);
- const small=W<700, KEEP=small?5:14; const L=[]; /* perf: fewer leaves stay in the air (was 12 on phones, 22 on desktop) */
+ const small=W<700, KEEP=0; /* pro pass 18 Dec 2026: no leaves drifting on their own; they only answer a touch */ const L=[]; /* perf: fewer leaves stay in the air (was 12 on phones, 22 on desktop) */
  function leaf(x,y,vx,vy,keep){L.push({x,y,vx,vy,r:Math.random()*6.28,vr:(Math.random()-.5)*4,f:Math.random()*6.28,fs:2+Math.random()*4,s:(small?.8:1)*(7+Math.random()*7),c:COLS[(Math.random()*(Math.random()<.12?6:5))|0],keep,ph:Math.random()*6.28});}
  // the opening gust: leaves sweep in from the left and the top
- const N=small?32:80; /* perf: was 60 on phones, 110 on desktop */ for(let i=0;i<N;i++){const fromTop=Math.random()<.45;
+ const N=0; /* pro pass 18 Dec 2026: no opening gust of leaves over the headline (was 32 on phones, 80 on desktop) */ for(let i=0;i<N;i++){const fromTop=Math.random()<.45;
   leaf(fromTop?Math.random()*W*.7:-40-Math.random()*W*.5, fromTop?-30-Math.random()*H*.6:Math.random()*H*.8, 260+Math.random()*260, 20+Math.random()*80, false);}
  for(let i=0;i<KEEP;i++) leaf(Math.random()*W,-20-Math.random()*H,20,40,true);
  // one or two small birds cross the sky now and then; tap one and it sings (when sounds are on) and speeds away

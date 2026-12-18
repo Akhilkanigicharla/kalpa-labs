@@ -18,8 +18,8 @@ fs.copyFileSync(path.join(root, "00-hq/design/tokens.css"), path.join(dist, "ven
 for (const f of ["tap.css", "tap.js"]) fs.copyFileSync(path.join(root, "00-hq/design", f), path.join(dist, "vendor", f)); // Kalpa tap feedback
 for (const f of ["anek-latin-latin-600-normal.woff", "anek-latin-latin-700-normal.woff", "rozha-one-latin-400-normal.woff"]) fs.copyFileSync(path.join(root, "00-hq/design/fonts", f), path.join(dist, "vendor/fonts", f));
 fs.cpSync(path.join(here, "..", "src/public/icon"), path.join(dist, "icon"), { recursive: true });
-fs.mkdirSync(path.join(dist, "shots"));
-for (const f of ["screenshot-2-proof-light.png", "screenshot-2-proof-dark.png"]) fs.copyFileSync(path.join(here, "..", "store", f), path.join(dist, "shots", f));
+// The home page shows the real popup, cut from the store screenshot store/screenshot-1-save-{light,dark}.png (x 866-1224, y 42-734)
+fs.cpSync(path.join(here, "shots"), path.join(dist, "shots"), { recursive: true });
 fs.copyFileSync(path.join(here, "site.css"), path.join(dist, "site.css"));
 fs.copyFileSync(path.join(here, "404.html"), path.join(dist, "404.html")); // GitHub Pages serves this for unknown paths
 // v0.5: the page Chrome opens after someone removes the extension (noindex, not in the sitemap)
@@ -59,11 +59,17 @@ function seoHead(p, title) {
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph })}</script>
 `;
 }
-const nav = (cur) => `<div class="temple"></div><nav class="top wrap"><a class="brand" href="index.html"><img src="icon/128.png" alt="" width="32" height="32">Tab Lifeboat</a>
-<span class="links">${Object.entries(pages).map(([p, label]) => `<a href="${p}.html"${p === cur ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</span></nav>`;
-const footer = `<footer class="wrap"><p>Tab Lifeboat is made by Kalpa Labs, Hyderabad, India. <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms &amp; refunds</a> · <a href="switch-onetab.html">From OneTab</a> · <a href="switch-session-buddy.html">From Session Buddy</a> · <a href="mailto:${email || "{{CONTACT_EMAIL}}"}">Contact</a></p></footer>`;
+// Quiet top bar (pro pass 18 Dec 2026): brand left, two short links right; "current" marks the page in the bar.
+const navLinks = { privacy: "Privacy", terms: "Terms" };
+const nav = (cur) => `<header class="top"><div class="wrap bar"><a class="brand" href="index.html"${cur === "index" ? ' aria-current="page"' : ""}><img src="icon/128.png" alt="" width="32" height="32">Tab Lifeboat</a>
+<nav class="links" aria-label="Site">${Object.entries(navLinks).map(([p, label]) => `<a href="${p}.html"${p === cur ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</nav></div></header>`;
+const footLinks = [["privacy.html", "Privacy"], ["terms.html", "Terms &amp; refunds"], ["switch-onetab.html", "From OneTab"], ["switch-session-buddy.html", "From Session Buddy"], [`mailto:${email || "{{CONTACT_EMAIL}}"}`, "Contact"]];
+const footer = `<footer class="foot"><div class="wrap">
+<p class="foot-brand"><img src="icon/128.png" alt="" width="24" height="24"><span><b>Tab Lifeboat</b> is made by Kalpa Labs, Hyderabad, India.</span></p>
+<ul class="foot-links">${footLinks.map(([h, l]) => `<li><a href="${h}">${l}</a></li>`).join("")}</ul>
+</div></footer>`;
 for (const p of [...Object.keys(pages), ...Object.keys(extra)]) {
-  const html = fs.readFileSync(path.join(here, `${p}.html`), "utf8").replace(/\{\{NAV:(\w+)\}\}/, (_, c) => nav(c)).replace("{{FOOTER}}", footer)
+  const html = fs.readFileSync(path.join(here, `${p}.html`), "utf8").replace(/\{\{NAV:([\w-]+)\}\}/, (_, c) => nav(c)).replace("{{FOOTER}}", footer)
     .replaceAll("{{UPDATED}}", updated).replaceAll("{{CONTACT_EMAIL}}", email || "{{CONTACT_EMAIL}}");
   let out = html;
   if (SEO[p].title) out = out.replace(/<title>[^<]*<\/title>/, `<title>${esc(SEO[p].title)}</title>`);
@@ -71,6 +77,12 @@ for (const p of [...Object.keys(pages), ...Object.keys(extra)]) {
   const title = (out.match(/<title>([^<]*)<\/title>/) || [, "Tab Lifeboat"])[1];
   out = out.replace("</head>", `<meta name="description" content="${esc(SEO[p].desc)}">\n${seoHead(p, title)}</head>`);
   fs.writeFileSync(path.join(dist, `${p}.html`), out);
+}
+// No page may ship a raw "{{...}}" placeholder (18 Dec 2026: "{{NAV:switch-onetab}}" showed on the OneTab page because the
+// NAV pattern had no hyphen). A preview build without CONTACT_EMAIL keeps only that one placeholder on purpose.
+for (const f of fs.readdirSync(dist).filter((n) => n.endsWith(".html"))) {
+  const left = fs.readFileSync(path.join(dist, f), "utf8").replaceAll(email ? "\u0000" : "{{CONTACT_EMAIL}}", "").match(/\{\{[^}]*\}\}/);
+  if (left) throw new Error(`${f}: placeholder ${left[0]} was not replaced`);
 }
 fs.copyFileSync(path.join(here, "og.png"), path.join(dist, "og.png"));
 fs.writeFileSync(path.join(dist, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);

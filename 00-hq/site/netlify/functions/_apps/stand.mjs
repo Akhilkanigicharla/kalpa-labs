@@ -7,7 +7,7 @@
 // the buyer's OK, delivery included, full refund until printing starts.
 // Routes: GET /apps/stand/ (standPage), POST /apps/api/stand-order (standOrder), POST /apps/api/stand-verify (standVerify).
 import { randomBytes, timingSafeEqual } from "node:crypto";
-import { product, price, keys, limited, signature, log, SUPPORT, PAGE_LIMIT } from "./pay-core.mjs";
+import { product, price, keys, limited, signature, log, SUPPORT, PAGE_LIMIT, ICON, CHECKOUT_TOKENS, CHECKOUT_CSS, CHECKOUT_FOOT } from "./pay-core.mjs";
 import { recordSale } from "./sales.mjs";
 
 export const ITEM = "qr-stand";
@@ -134,67 +134,60 @@ export function standPage({ env = process.env, nonce = randomBytes(16).toString(
     { status: 429, headers: { "content-type": "text/plain; charset=utf-8", "retry-after": "60" } });
   const p = product(ITEM);
   const on = !!(p && p.on_sale && standLive(env)), cost = p ? price(p) : "";
-  const field = (id, label, attrs, hint = "") => `<label for="${id}">${label}</label><input id="${id}" name="${id}" ${attrs} aria-describedby="${id}-e${hint ? ` ${id}-h` : ""}">`
-    + (hint ? `<p class="hint" id="${id}-h">${hint}</p>` : "") + `<p class="err" id="${id}-e" aria-live="polite"></p>`;
+  const field = (id, label, attrs, hint = "") => `<div class="fld"><label for="${id}">${label}</label><input id="${id}" name="${id}" ${attrs} aria-describedby="${id}-e${hint ? ` ${id}-h` : ""}">`
+    + (hint ? `<p class="hint" id="${id}-h">${hint}</p>` : "") + `<p class="err" id="${id}-e" aria-live="polite"></p></div>`;
   const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><meta name="color-scheme" content="light dark"><title>Order a printed QR shop stand · Kalpa Labs</title>
 <meta name="description" content="A printed table stand with your shop's Google review code and UPI code, posted to you in Hyderabad.">
+${CHECKOUT_TOKENS}
 <link rel="stylesheet" href="/apps/tokens.css"><link rel="stylesheet" href="/tap.css">
 <style>
-@font-face{font-family:"Rozha One";src:url(/fonts/rozha-one-latin-400-normal.woff) format("woff");font-weight:400;font-display:swap}
-@font-face{font-family:"Anek Latin";src:url(/fonts/anek-latin-latin-600-normal.woff) format("woff");font-weight:400 600;font-display:swap}
-@font-face{font-family:"Anek Latin";src:url(/fonts/anek-latin-latin-700-normal.woff) format("woff");font-weight:700;font-display:swap}
-*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.55 var(--f-body)}
-main{max-width:560px;margin:0 auto;padding:20px 16px 40px}h1,h2{font-family:var(--f-display);font-weight:400;line-height:1.2;margin:8px 0}h1{font-size:28px}h2{font-size:22px}
-a{color:var(--accent)}.card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-l);box-shadow:var(--shadow);padding:16px;margin:16px 0}
-.price{font:700 28px/1.1 var(--f-mono)}.mute,.hint{color:var(--muted);font-size:15px}.hint{margin:4px 0 0}
-label{display:block;font-weight:600;margin-top:16px}
-input[type=text],input[type=email],input[type=tel],input[type=url],textarea{width:100%;min-height:48px;padding:12px;border:1px solid var(--rule);border-radius:var(--r-m);background:var(--bg);color:var(--fg);font:400 16px/1.3 var(--f-body)}
+${CHECKOUT_CSS}
+.fld{margin:20px 0 0}.hint{color:var(--muted);font-size:14px;margin:8px 0 0}
+.err{color:var(--bad);font-size:15px;font-weight:600;margin:8px 0 0}.err:empty{display:none}
 textarea{min-height:96px;resize:vertical}[aria-invalid=true]{border-color:var(--bad)}
-label.tick{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:center;min-height:44px;font-weight:400;font-size:15px}
-input[type=checkbox]{width:24px;height:24px;margin:0;accent-color:var(--accent)}
-.err{color:var(--bad);font-size:15px;margin:4px 0 0;min-height:0}.err:empty{display:none}
-button,.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border:1px solid var(--accent);border-radius:var(--r-m);font:700 16px/1.2 var(--f-body);margin-top:16px;text-decoration:none;cursor:pointer}
-button.primary,.btn.primary{background:var(--accent);color:var(--accent-fg)}.btn{background:transparent;color:var(--accent)}button[disabled]{opacity:.5;cursor:not-allowed}
-#msg{min-height:24px;margin-top:12px}.bad{color:var(--bad)}.done{border-color:var(--ok)}
-.done .mark{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ok);color:var(--accent-fg);font:700 24px/1 var(--f-body)}
-ul{padding-left:20px;margin:8px 0}li{margin:4px 0}
-.links{display:flex;flex-wrap:wrap;gap:0 16px;margin:16px 0 0}.links a{display:inline-flex;align-items:center;min-height:44px}
-.skel{display:inline-block;height:14px;width:40%;border-radius:4px;background:linear-gradient(90deg,var(--rule),transparent,var(--rule));background-size:200% 100%;animation:s 1.2s infinite}
-@keyframes s{to{background-position:-200% 0}}@media (prefers-reduced-motion:reduce){.skel{animation:none}}
-</style></head><body><main>
-<p class="mute"><a href="/apps/qr/">← Back to Kalpa QR</a></p>
-<h1>Printed QR shop stand</h1>
-<div class="card" id="buy"><p class="price">${esc(cost)}</p>
-<p>${esc(p ? p.what : "")}</p>
-<ul><li>Hyderabad only for now. Delivery is included.</li><li>We email you a print proof first. Nothing is printed until you reply OK.</li>
-<li>We post it within 3 working days of your OK. It usually arrives about 2 working days later.</li>
-<li>Full refund until printing starts.</li></ul>
+fieldset{border:0;margin:32px 0 0;padding:0;min-width:0}legend{padding:0;font:400 20px/1.2 var(--f-display)}
+.links{display:flex;flex-wrap:wrap;gap:0 16px;margin:24px 0 8px}.links a{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
+.note{color:var(--muted);font-size:14px;margin:12px 0 0}
+</style></head><body>
+<header class="top"><div class="top-in"><a class="back" href="/apps/qr/">${ICON.back}Kalpa QR</a>${on ? `<span class="sec">${ICON.lock}Secure checkout</span>` : ""}</div></header>
+<main>
+<div id="buy">
+<section class="card sum" aria-labelledby="itemH"><p class="for">Kalpa QR</p><h1 id="itemH">Printed QR shop stand</h1>
+<p class="price">${esc(cost)}<small>delivery included</small></p>
+<p class="what">${esc(p ? p.what : "")}</p>
+<ul class="ticks"><li>${ICON.truck}<span>Hyderabad only for now. Delivery is included.</span></li><li>${ICON.mail}<span>We email you a print proof first. Nothing is printed until you reply OK.</span></li>
+<li>${ICON.clock}<span>We post it within 3 working days of your OK. It usually arrives about 2 working days later.</span></li>
+<li>${ICON.restore}<span>Full refund until printing starts.</span></li></ul></section>
 ${on ? `<form id="f" novalidate>
-<h2>On the stand</h2>
+<fieldset><legend>On the stand</legend>
 ${field("shop", "Shop name", 'type="text" maxlength="40" autocomplete="organization" required')}
 ${field("review", "Google review link", 'type="url" inputmode="url" maxlength="250" autocapitalize="none" spellcheck="false" placeholder="https://g.page/r/..." required', "Google Business Profile → Ask for reviews → copy the link.")}
 ${field("vpa", "Shop's UPI ID", 'type="text" maxlength="100" autocapitalize="none" spellcheck="false" placeholder="shopname@okaxis" required', "The stand's UPI code works in any UPI app.")}
-<h2>Deliver to</h2>
+</fieldset>
+<fieldset><legend>Deliver to</legend>
 ${field("name", "Name", 'type="text" maxlength="60" autocomplete="name" required')}
 ${field("phone", "Mobile number", 'type="tel" inputmode="tel" maxlength="16" autocomplete="tel" required', "For the courier only.")}
 ${field("email", "Email", 'type="email" inputmode="email" maxlength="120" autocomplete="email" autocapitalize="none" spellcheck="false" required', "The print proof and tracking number go here.")}
-<label for="address">Address</label><textarea id="address" name="address" maxlength="200" autocomplete="street-address" aria-describedby="address-e" required></textarea><p class="err" id="address-e" aria-live="polite"></p>
+<div class="fld"><label for="address">Address</label><textarea id="address" name="address" maxlength="200" autocomplete="street-address" aria-describedby="address-e" required></textarea><p class="err" id="address-e" aria-live="polite"></p></div>
 ${field("pin", "PIN code", 'type="text" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="500001" required')}
+</fieldset>
 <p class="links"><a href="/terms">Terms</a><a href="/refunds">Refund policy</a><a href="/shipping">Delivery policy</a><a href="/privacy">Privacy notice</a></p>
 <label class="tick"><input type="checkbox" id="agree"><span>I am 18 or older, and I agree to the Terms, Refund policy and Delivery policy above.</span></label>
 <p class="err" id="agree-e" aria-live="polite"></p>
-<p class="mute">Your details go to Razorpay with the payment so we can print and post this stand. We use them only for this order.</p>
-<button id="pay" class="primary" type="submit">Pay ${esc(cost)} with Razorpay</button>
-</form>` : `<p id="off"><b>${esc((p && p.off) || "Printed stands open soon.")}</b></p><a class="btn primary" href="/apps/qr/">Make your stand free in Kalpa QR</a>`}
+<p class="note">Your details go to Razorpay with the payment so we can print and post this stand. We use them only for this order.</p>
+<button id="pay" class="btn primary" type="submit">Pay ${esc(cost)} with Razorpay</button>
+<p class="trust">${ICON.lock}<span><b>Secured by Razorpay.</b> We never see your card or UPI PIN.</span></p>
+</form>` : `<div class="notice">${ICON.clock}<p id="off"><b>${esc((p && p.off) || "Printed stands open soon.")}</b></p></div><a class="btn primary" href="/apps/qr/">Make your stand free in Kalpa QR</a>`}
 <p id="msg" role="status" aria-live="polite"></p></div>
 <section class="card done" id="done" hidden aria-labelledby="doneH">
-<p><span class="mark" aria-hidden="true">✓</span></p><h2 id="doneH" tabindex="-1">Order placed</h2>
-<p id="doneWhat"></p>
-<ul><li>Next: a print proof reaches <b id="doneMail"></b>. Reply OK, or tell us what to change.</li>
-<li>Receipt: Razorpay emails it to you.</li><li>Your payment ID: <b id="donePid"></b>. Keep it for any question.</li></ul>
+<span class="mark" aria-hidden="true">${ICON.check}</span><h2 id="doneH" tabindex="-1">Order placed</h2>
+<p id="doneWhat" class="what"></p>
+<ul class="ticks"><li>${ICON.mail}<span>Next: a print proof reaches <b id="doneMail"></b>. Reply OK, or tell us what to change.</span></li>
+<li>${ICON.check}<span>Receipt: Razorpay emails it to you.</span></li><li>${ICON.restore}<span>Your payment ID: <b id="donePid"></b>. Keep it for any question.</span></li></ul>
 <a class="btn" href="/apps/qr/">Back to Kalpa QR</a></section>
-<p class="mute">Questions? Write to ${SUPPORT}.</p>
+<p class="help">${ICON.mail}<span>Questions? Write to <a href="mailto:${SUPPORT}">${SUPPORT}</a>.</span></p>
+${CHECKOUT_FOOT}
 </main>
 <script nonce="${nonce}" src="/tap.js" defer></script>
 ${on ? `<script nonce="${nonce}" src="https://checkout.razorpay.com/v1/checkout.js" defer></script>

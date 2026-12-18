@@ -1,0 +1,63 @@
+{
+ "q1_iv_rank": {
+  "card_rank": 0.75,
+  "card_says": 0.75,
+  "skew_example": {
+   "cur": 30,
+   "rank": 0.324,
+   "percentile": 0.996
+  }
+ },
+ "q2_gamma": {
+  "gamma": {
+   "45": 0.0564,
+   "21": 0.0829,
+   "14": 0.1016,
+   "7": 0.1439,
+   "1": 0.381
+  },
+  "ratio_7_vs_45": 2.55,
+  "theory_sqrt": 2.54,
+  "seller_loss_3pct_drop_usd": {
+   "45": 159.01,
+   "21": 174.23,
+   "7": 201.57
+  },
+  "put_delta_jump_3pct_drop": {
+   "45": -0.173,
+   "21": -0.249,
+   "7": -0.393
+  }
+ },
+ "q3_delta_hedge": {
+  "strike": 102.05,
+  "delta": 0.4,
+  "shares_per_contract": 40,
+  "naked": {
+   "mean": -3.1,
+   "sd": 295.2,
+   "worst": -2114.6
+  },
+  "hedged": {
+   "mean": 0.0,
+   "sd": 35.2,
+   "worst": -246.3
+  },
+  "sd_cut_pct": 88.1
+ },
+ "q4_iv_crush": {
+  "card_vega_x_points": 4.0,
+  "straddle_pre": 13.24,
+  "straddle_post_no_move": 4.6,
+  "seller_gain_no_move": 8.64,
+  "vega_linear_estimate": 8.25,
+  "seller_gain_by_move_pct": {
+   "0": 8.64,
+   "5": 6.88,
+   "10": 2.92,
+   "15": -1.87,
+   "20": -6.85
+  },
+  "seller_breakeven_move_pct": 13.1
+ }
+}

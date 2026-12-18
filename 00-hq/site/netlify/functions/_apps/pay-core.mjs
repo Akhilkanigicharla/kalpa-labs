@@ -18,6 +18,7 @@
 // gave could not be told from a typed one. No database: Razorpay keeps the order (notes) and payment.
 import { createHmac, timingSafeEqual, randomBytes } from "node:crypto";
 import CATALOG from "./catalog.json" with { type: "json" };
+export const TERMS_VERSION = "draft-0.3-2026-12-13"; // legal read 13 Dec: the pay box also accepts the Terms, Refund and Delivery pages
 
 const API = "https://api.razorpay.com/v1";
 export const SUPPORT = "hustlerlobo29@gmail.com"; // the support email Akhil chose for buyers (4 Dec 2026)
@@ -113,10 +114,10 @@ export async function createOrder(req, { env = process.env, fetchImpl = fetch, i
   if (!p.on_sale) return json(409, { error: p.off || "This is not on sale yet." });
   const k = keys(env);
   if (!k || !unlockKey(env)) return json(503, { error: "Payments are not switched on yet. Please try again later." });
-  if (b.age !== "yes") return json(400, { error: "Please tick the 18+ box first." });
+  if (b.age !== "yes") return json(400, { error: "Please tick the box first (18+, and the terms)." });
   const receipt = `app-${id}-${Date.now().toString(36)}`.slice(0, 40);
   const r = await rzp("/orders", k, { method: "POST", fetchImpl, body: {
-    amount: p.amount, currency: p.currency, receipt, notes: { item: id, item_name: p.name, age_consent: "yes" } } });
+    amount: p.amount, currency: p.currency, receipt, notes: { item: id, item_name: p.name, age_consent: "yes", terms_accepted: TERMS_VERSION, accepted_at: new Date().toISOString() } } });
   if (!r.ok || !ID.test(r.j.id || "") || r.j.amount !== p.amount) {
     console.error("razorpay order failed", r.status, r.j && r.j.error && r.j.error.code);
     log("order_failed", { item: id, status: r.status });
@@ -265,7 +266,7 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
 <p class="mute"><a href="${esc(p.app)}">← Back to ${esc(p.app_name)}</a></p>
 <h1>${esc(p.name)}</h1>
 <div class="card" id="buy"><p class="price">${cost}</p><p>${esc(p.what)}</p><p class="mute">One payment, no subscription. Payments are handled by Razorpay; we never see your card or UPI PIN.</p>
-${on ? `<label class="tick"><input type="checkbox" id="age"> I am 18 or older${p.unlocks === "kids-pack" ? ", and I am the parent or guardian" : ""}.</label>
+${on ? `<label class="tick"><input type="checkbox" id="age"> I am 18 or older${p.unlocks === "kids-pack" ? ", and I am the parent or guardian" : ""}, and I agree to the <a href="/terms">Terms</a>, <a href="/refunds">Refund and cancellation policy</a> and <a href="/shipping">Delivery policy</a> (<a href="/privacy">Privacy notice</a>).</label>
 <button id="pay" class="primary" type="button" disabled>Pay ${cost} with Razorpay</button>` : why}
 <p id="msg" role="status" aria-live="polite"></p></div>
 <section class="card done" id="done" hidden aria-labelledby="doneH">

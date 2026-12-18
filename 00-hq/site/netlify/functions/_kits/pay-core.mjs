@@ -15,6 +15,7 @@ import { opsAlert } from "./alert.mjs";
 
 const API = "https://api.razorpay.com/v1";
 export const SUPPORT = "hustlerlobo29@gmail.com"; // support email Akhil chose for kit buyers (4 Dec 2026)
+export const TERMS_VERSION = "draft-0.3-2026-12-13"; // legal read 13 Dec: the pay box also accepts the Terms, Refund and Delivery pages
 export const BY_MAIL = "Your kit comes to this email within 24 hours";
 // Audit 17 Dec 2026 (eng 119): an apostrophe is valid in an email's local part (o'neil@company.in), so it is allowed; the
 // address only ever travels as JSON and is shown with textContent.
@@ -96,12 +97,12 @@ export async function createOrder(req, { env = process.env, fetchImpl = fetch, i
   const p = b && product(String(b.kit || ""));
   if (!p) return json(400, { error: "Unknown kit." });
   if (b.website) return json(400, { error: "Please reload the page and try again." });   // honeypot: a hidden field people never see or fill (eng 122)
-  if (b.age !== "yes") return json(400, { error: "Please tick the 18+ / parent or guardian box first." });
+  if (b.age !== "yes") return json(400, { error: "Please tick the box first (18+ or parent/guardian, and the terms)." });
   const email = cleanEmail(b.email);
   if (!email) return json(400, { error: "Please type the email where we should send your kit." });
   const receipt = `kit-${b.kit}-${Date.now().toString(36)}`.slice(0, 40);
   const r = await rzp("/orders", k, { method: "POST", fetchImpl, body: {
-    amount: p.paise, currency: "INR", receipt, notes: { kit: b.kit, kit_name: p.name, age_consent: "yes", delivery: "email", email } } });
+    amount: p.paise, currency: "INR", receipt, notes: { kit: b.kit, kit_name: p.name, age_consent: "yes", terms_accepted: TERMS_VERSION, accepted_at: new Date().toISOString(), delivery: "email", email } } });
   if (!r.ok || !ID.test(r.j.id || "") || r.j.amount !== p.paise) {
     console.error(JSON.stringify({ ev: "kit_order_fail", status: r.status, code: (r.j && r.j.error && r.j.error.code) || null }));   // one JSON line, no PII (eng 52)
     return json(502, { error: "We could not start the payment. Nothing was charged. Please try again in a minute." });
@@ -215,7 +216,7 @@ ${on && k.mode === "test" ? `<p class="testmode" role="note">TEST MODE: Razorpay
 <div class="card" id="buy"><p class="price">${rupees}</p><p class="mute">One payment, no expiry. Your kit comes within 24 hours to the email you type below. Payments are handled by Razorpay; we never see your card or UPI PIN.</p>
 ${on ? `<div id="form"><div class="field"><label class="em" for="email">Email for your kit${t("email")}</label><input type="email" id="email" name="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.com" aria-describedby="emhint"><p class="mute" id="emhint">Check it carefully: the kit goes only to this address.</p>${t("hint")}</div>
 <div class="hp" aria-hidden="true"><label for="hp">Leave this empty</label><input type="text" id="hp" name="website" tabindex="-1" autocomplete="off"></div>
-<label><input type="checkbox" id="age"> <span>I am 18 or older, or I am the parent or guardian buying for a student under 18.${t("age")}</span></label></div>
+<label><input type="checkbox" id="age"> <span>I am 18 or older, or I am the parent or guardian buying for a student under 18, and I agree to the <a href="/terms">Terms</a>, <a href="/refunds">Refund and cancellation policy</a> and <a href="/shipping">Delivery policy</a> (<a href="/privacy">Privacy notice</a>).${t("age")}</span></label></div>
 <button id="pay" type="button" disabled>Pay ${rupees} with Razorpay</button>
 <button id="another" class="alt" type="button" hidden>Buy another copy for a different email</button>` : `<p id="off"><b>Payments open soon.</b> Please check back shortly.</p>`}
 <p id="msg" role="status" aria-live="polite"></p></div>
@@ -223,9 +224,9 @@ ${on ? `<div id="form"><div class="field"><label class="em" for="email">Email fo
 <dl><dt>Kit</dt><dd id="d-kit">${esc(p.name)}</dd><dt>Paid</dt><dd id="d-amt">${rupees}</dd><dt>Payment ID</dt><dd id="d-pid"></dd></dl>
 <p id="d-next"></p>
 <p><b>Your receipt:</b> this payment ID. Take a screenshot or note it down; quote it in any message to us.</p>
-<p class="mute">If a kit file fails or a formula is wrong, we fix it within 48 hours or refund in full within 7 days.</p>
+<p class="mute">If a kit file fails or a formula is wrong, tell us within 7 days of paying: we fix it within 48 hours, or refund in full if we can't or you prefer.</p>
 <a class="go" href="${esc(first.url)}">${esc(first.label)}</a></div>
-<p class="mute">Something wrong? Write to <a href="mailto:${SUPPORT}">${SUPPORT}</a>. If a kit file fails or a formula is wrong, we fix it within 48 hours or refund in full within 7 days.</p>
+<p class="mute">Something wrong? Write to <a href="mailto:${SUPPORT}">${SUPPORT}</a>. If a kit file fails or a formula is wrong, tell us within 7 days of paying: we fix it within 48 hours, or refund in full if we can't or you prefer.</p>
 <a class="back" href="${esc(back)}">Back to the kit page</a>
 </main>
 ${on ? `<script nonce="${nonce}" src="https://checkout.razorpay.com/v1/checkout.js" defer></script>

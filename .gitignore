@@ -43,3 +43,8 @@ graft/
 # Tab Lifeboat licence private keys (tools/licence.mjs keygen) never go in git
 *.jwk
 .worlds-health-state.json
+
+# CI-only static copies of the pay pages for ui_audit.py (00-hq/design/render_pay_pages.mjs)
+00-hq/site/kits/pay/
+00-hq/site/apps/pay/
+00-hq/site/apps/stand/

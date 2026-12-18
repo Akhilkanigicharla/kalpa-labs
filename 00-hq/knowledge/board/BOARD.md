@@ -16,3 +16,8 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 | 2026-12-18T16:16 | marketing | handoff | M-tips-b3-2026w51b-hooks | Ankush | Scout -> Ankush |
 | 2026-12-18T16:18 | marketing | handoff | M-tips-b3-2026w51b-copy | Kavi | Ankush -> Kavi |
 | 2026-12-18T16:18 | marketing | blocked | M-b3-tracker-2026w51 | hq | a stage failed its checks 3 times; needs a human look |
+| 2026-12-18T16:29 | marketing | handoff | M-tips-b3-2026w51b-carousel | Chitra | Kavi -> Chitra |
+| 2026-12-18T16:29 | marketing | handoff | M-tips-b3-2026w51b-reel | Natya | Kavi -> Natya |
+| 2026-12-18T16:29 | marketing | handoff | M-tips-b3-2026w51b-image | Rekha | Kavi -> Rekha |
+| 2026-12-18T16:29 | marketing | handoff | M-tips-b3-2026w51b-telugu | Bhasha | Kavi -> Bhasha |
+| 2026-12-18T16:29 | marketing | handoff | M-tips-b3-2026w51b-hindi | Vani | Kavi -> Vani |

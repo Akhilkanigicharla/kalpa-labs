@@ -10,3 +10,8 @@
 {"at": "2026-12-18T16:16:11+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b3-2026w51b-hooks", "to": "Ankush", "note": "Scout -> Ankush"}
 {"at": "2026-12-18T16:18:46+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b3-2026w51b-copy", "to": "Kavi", "note": "Ankush -> Kavi"}
 {"at": "2026-12-18T16:18:46+00:00", "team": "marketing", "kind": "blocked", "ref": "M-b3-tracker-2026w51", "to": "hq", "note": "a stage failed its checks 3 times; needs a human look"}
+{"at": "2026-12-18T16:29:00+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b3-2026w51b-carousel", "to": "Chitra", "note": "Kavi -> Chitra"}
+{"at": "2026-12-18T16:29:00+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b3-2026w51b-reel", "to": "Natya", "note": "Kavi -> Natya"}
+{"at": "2026-12-18T16:29:00+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b3-2026w51b-image", "to": "Rekha", "note": "Kavi -> Rekha"}
+{"at": "2026-12-18T16:29:00+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b3-2026w51b-telugu", "to": "Bhasha", "note": "Kavi -> Bhasha"}
+{"at": "2026-12-18T16:29:00+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b3-2026w51b-hindi", "to": "Vani", "note": "Kavi -> Vani"}

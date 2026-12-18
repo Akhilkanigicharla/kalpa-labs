@@ -56,8 +56,7 @@ a.more::after{content:"";width:7px;height:7px;margin-left:6px;border:solid curre
 
 /* The real popup, in a browser-popup frame */
 .device{margin:40px auto 0;display:flex;flex-direction:column;align-items:center}
-.device picture{display:block;width:100%;max-width:340px;border-radius:var(--r-l);overflow:hidden;border:1px solid var(--rule);background:var(--panel);
-  box-shadow:0 1px 2px color-mix(in srgb,var(--world) 12%,transparent),0 24px 48px -24px color-mix(in srgb,var(--world) 45%,transparent)}
+.device picture{display:block;width:100%;max-width:360px}
 .device img{display:block;width:100%;height:auto}
 .device figcaption{margin-top:12px;font-size:14px;color:var(--muted);text-align:center}
 

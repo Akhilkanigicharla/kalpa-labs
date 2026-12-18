@@ -17,3 +17,4 @@ one whose free terms don't train on prompts, or the data is removed first (`00-h
 
 ## Changes
 - 17 Dec 2026: page created from the code as it stands (runner.py A479/A491 chains of 11-13 Dec).
+- 18 Dec 2026 (A500, marketing swarm): `indic` route now starts with Gemini 3.8 Flash, then Gemma 4 31B (IndicQuest v2 Telugu 61.4%, Hindi 66.9%), then Qwen 3.8; evidence `00-hq/marketing/swarm/research/free-models-2026-12-18.md`. Every public post also gets a legal-route review (Vidhi) before Akhil's card.

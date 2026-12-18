@@ -88,6 +88,8 @@ class Base(unittest.TestCase):
         ap.QUEUE, ap.MEDIA, ap.STATE = self.tmp / "queue", self.tmp / "media", self.tmp / "state.json"
         ap.FACTS = self.tmp / "facts.json"
         db = json.loads((HERE / "products.json").read_text())
+        for prod in db["products"].values():  # tests start from "nothing passed"; the real gate file changes with each check
+            prod.update(grade="unchecked", checked_at=None, evidence="")
         ap.PRODUCTS = self.tmp / "products.json"
         ap.PRODUCTS.write_text(json.dumps(db))
         self.env_keep = dict(os.environ)

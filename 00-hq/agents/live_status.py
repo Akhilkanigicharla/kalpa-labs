@@ -115,10 +115,11 @@ def run_rows(runs):
     seen, out = set(), []
     for r in runs:
         name = r.get("name") or "workflow"
-        if name in seen:
+        key = str(r.get("workflow_id") or name)  # the table's key: one workflow can show under two names (18 Dec 2026)
+        if key in seen:
             continue
-        seen.add(name)
-        out.append({"id": str(r.get("workflow_id") or name), "workflow": name, "room": wf_room(name),
+        seen.add(key)
+        out.append({"id": key, "workflow": name, "room": wf_room(name),
                     "status": r.get("status") or "", "conclusion": r.get("conclusion") or "",
                     "started_at": r.get("run_started_at") or r.get("created_at") or "",
                     "url": r.get("html_url") or ""})

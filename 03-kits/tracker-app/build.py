@@ -408,10 +408,13 @@ def build_root(ks, out):
 <body class="nf">
 <main class="nf-in">
   <img src="icon.svg" alt="" width="64" height="64">
+  <p class="pick-brand">Kalpa study tracker · free</p>
   <h1>Choose your exam</h1>
+  <p class="pick-sub">Today's topics, revisions and a countdown to your exam. No sign-up, works without internet, and your progress stays on your phone.</p>
   <ul class="pick">
 {links}
   </ul>
+  <p class="pick-foot">Need help? <a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a><br>Kalpa Labs, Hyderabad · Not an official app of any exam body.</p>
 </main>
 </body>
 </html>

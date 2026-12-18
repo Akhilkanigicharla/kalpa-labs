@@ -3,3 +3,8 @@
 {"at": "2026-12-18T09:24:06+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b3-2026w51-copy", "to": "Kavi", "note": "Scout -> Kavi"}
 {"at": "2026-12-18T09:39:02+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b3-2026w51-telugu", "to": "Bhasha", "note": "Kavi -> Bhasha"}
 {"at": "2026-12-18T09:50:37+00:00", "team": "marketing", "kind": "request", "ref": "M-tips-b3-2026w51-pack-r1", "to": "legal", "note": "legal review of the full pack (posts, page, outreach)"}
+{"at": "2026-12-18T14:46:34+00:00", "team": "marketing", "kind": "start", "ref": "M-tips-b3-2026w51b", "to": null, "note": "campaign started on Akhil's ask (tips, b3; no product passes the production-grade check yet)"}
+{"at": "2026-12-18T15:20:42+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b3-2026w51b-brief", "to": "Sutradhar", "note": "Janata -> Sutradhar"}
+{"at": "2026-12-18T15:23:09+00:00", "team": "marketing", "kind": "start", "ref": "M-b3-tracker-2026w51", "to": "advisory", "note": "campaign started for b3-tracker on Akhil's ask (passed the production-grade check, PR 120)"}
+{"at": "2026-12-18T15:50:27+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b3-2026w51b-proof", "to": "Scout", "note": "Sutradhar -> Scout"}
+{"at": "2026-12-18T16:16:11+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b3-2026w51b-hooks", "to": "Ankush", "note": "Scout -> Ankush"}

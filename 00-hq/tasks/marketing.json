@@ -174,5 +174,204 @@
   "camp_world": "b3",
   "created": "2026-12-18T00:00:00Z",
   "updated": "2026-12-18T00:00:00Z"
+ },
+ {
+  "id": "M-tips-b3-2026w51b-audience",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Janata",
+  "playbook": "mkt-audience",
+  "kind": "mkt_research",
+  "title": "Audience notes: M-tips-b3-2026w51b",
+  "details": "Follow your SOP. Write the audience notes for this card from the files only.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): A simple daily study routine for working aspirants; How to keep a study streak when you miss a day; Recall practice: close the book and write what you remember. Call to action: join the Kalpa Labs Telegram channel.\nTREND IDEAS (data from Nadi, the trend radar; use one only if a helpful study tip fits it; never state it as news): Staff Selection Commission; Graduate Aptitude Test in Engineering; Fundamental Rights in India; ChatGPT; भारत का संविधान.\nEXAMS COMING UP (Kalpa's checked calendar; for topic choice only, do not print dates): GATE 2027 CS; UPSC CSE 2027.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "review",
+  "created": "2026-12-18T00:00:00Z",
+  "campaign": "M-tips-b3-2026w51b",
+  "stage": "audience",
+  "round": 1,
+  "product": null,
+  "camp_world": "b3",
+  "topics": [
+   "A simple daily study routine for working aspirants",
+   "How to keep a study streak when you miss a day",
+   "Recall practice: close the book and write what you remember"
+  ],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/marketing/brands/b3.json",
+   "03-kits/README.md",
+   "00-hq/marketing/gtm/README.md",
+   "00-hq/marketing/CONTENT-PLAN.md"
+  ],
+  "updated": "2026-12-18T14:50:34Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 3,
+   "usefulness": 3,
+   "complete": 3,
+   "rules": 3
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/M-tips-b3-2026w51b-audience.md"
+ },
+ {
+  "id": "M-tips-b3-2026w51b-brief",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Sutradhar",
+  "playbook": "mkt-strategist",
+  "kind": "mkt_plan",
+  "title": "Campaign brief: M-tips-b3-2026w51b",
+  "details": "Follow your SOP. Files: the audience notes (and competitor notes for a product), then the rest. Write the campaign brief for this card.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): A simple daily study routine for working aspirants; How to keep a study streak when you miss a day; Recall practice: close the book and write what you remember. Call to action: join the Kalpa Labs Telegram channel. Live channels (data, pick only from these): telegram.\nTREND IDEAS (data from Nadi, the trend radar; use one only if a helpful study tip fits it; never state it as news): Staff Selection Commission; Graduate Aptitude Test in Engineering; Fundamental Rights in India; ChatGPT; भारत का संविधान.\nEXAMS COMING UP (Kalpa's checked calendar; for topic choice only, do not print dates): GATE 2027 CS; UPSC CSE 2027.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "review",
+  "created": "2026-12-18T00:00:00Z",
+  "campaign": "M-tips-b3-2026w51b",
+  "stage": "brief",
+  "round": 1,
+  "product": null,
+  "camp_world": "b3",
+  "topics": [
+   "A simple daily study routine for working aspirants",
+   "How to keep a study streak when you miss a day",
+   "Recall practice: close the book and write what you remember"
+  ],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/M-tips-b3-2026w51b-audience.md",
+   "00-hq/marketing/brands/b3.json",
+   "00-hq/marketing/autopilot/products.json",
+   "00-hq/marketing/gtm/README.md",
+   "00-hq/marketing/CONTENT-PLAN.md",
+   "00-hq/knowledge/advisory/BOARD.md"
+  ],
+  "updated": "2026-12-18T15:23:53Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/M-tips-b3-2026w51b-brief.md"
+ },
+ {
+  "id": "M-b3-tracker-2026w51-audience",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Janata",
+  "playbook": "mkt-audience",
+  "kind": "mkt_research",
+  "title": "Audience notes: M-b3-tracker-2026w51",
+  "details": "Follow your SOP. Write the audience notes for this card from the files only.\nPRODUCT CARD (data): Free exam study tracker - A free study tracker for Telugu state and central exams, in Telugu, English and Hindi. Link: https://kalpalabs.dpdns.org/kits/app/. It passed Kalpa's production-grade check.\nTREND IDEAS (data from Nadi, the trend radar; use one only if a helpful study tip fits it; never state it as news): Staff Selection Commission; Graduate Aptitude Test in Engineering; Fundamental Rights in India; ChatGPT; भारत का संविधान.\nEXAMS COMING UP (Kalpa's checked calendar; for topic choice only, do not print dates): GATE 2027 CS; UPSC CSE 2027.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "rejected",
+  "created": "2026-12-18T00:00:00Z",
+  "campaign": "M-b3-tracker-2026w51",
+  "stage": "audience",
+  "round": 1,
+  "product": "b3-tracker",
+  "camp_world": "b3",
+  "topics": [],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/marketing/brands/b3.json",
+   "03-kits/README.md",
+   "00-hq/marketing/gtm/README.md",
+   "00-hq/marketing/CONTENT-PLAN.md"
+  ],
+  "updated": "2026-12-18T16:16:20Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 3,
+   "complete": 2,
+   "rules": 4
+  },
+  "tries": 3,
+  "vigil_notes": "FIX:\n- Remove or mark as UNVERIFIED any invented facts (e.g., “Languages: English, Telugu, Hindi”, “Trend fit: Fundamental Rights in India”) that are not in the repo.\n- Complete the missing “b1 BotBhai” section or delete the empty table placeholder.\n- Ensure all language claims are sourced from repo files; if unsure, label them UNVERIFIED.\n- Verify that every statement references a repo source; add citations or UNVERIFIED tags where needed.\n- Keep the draft free‑of‑price language and avoid any “buy now” phrasing."
+ },
+ {
+  "id": "M-tips-b3-2026w51b-proof",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Scout",
+  "playbook": "mkt-researcher",
+  "kind": "mkt_research",
+  "title": "Proof points from the files: M-tips-b3-2026w51b",
+  "details": "Follow your SOP. The first file is the campaign brief; find its proof points in the other files.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): A simple daily study routine for working aspirants; How to keep a study streak when you miss a day; Recall practice: close the book and write what you remember. Call to action: join the Kalpa Labs Telegram channel.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "review",
+  "created": "2026-12-18T00:00:00Z",
+  "campaign": "M-tips-b3-2026w51b",
+  "stage": "proof",
+  "round": 1,
+  "product": null,
+  "camp_world": "b3",
+  "topics": [
+   "A simple daily study routine for working aspirants",
+   "How to keep a study streak when you miss a day",
+   "Recall practice: close the book and write what you remember"
+  ],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/M-tips-b3-2026w51b-brief.md",
+   "03-kits/README.md",
+   "03-kits/PLAN.md"
+  ],
+  "updated": "2026-12-18T15:51:30Z",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-tips-b3-2026w51b-proof.md"
+ },
+ {
+  "id": "M-tips-b3-2026w51b-hooks",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Ankush",
+  "playbook": "mkt-hooks",
+  "kind": "mkt_hooks",
+  "title": "10 opening hooks: M-tips-b3-2026w51b",
+  "details": "Follow your SOP. Files: the brief, the proof notes, the audience notes. Write 10 HOOK lines.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): A simple daily study routine for working aspirants; How to keep a study streak when you miss a day; Recall practice: close the book and write what you remember. Call to action: join the Kalpa Labs Telegram channel.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "review",
+  "created": "2026-12-18T00:00:00Z",
+  "campaign": "M-tips-b3-2026w51b",
+  "stage": "hooks",
+  "round": 1,
+  "product": null,
+  "camp_world": "b3",
+  "topics": [
+   "A simple daily study routine for working aspirants",
+   "How to keep a study streak when you miss a day",
+   "Recall practice: close the book and write what you remember"
+  ],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/M-tips-b3-2026w51b-brief.md",
+   "00-hq/knowledge/M-tips-b3-2026w51b-proof.md",
+   "00-hq/knowledge/M-tips-b3-2026w51b-audience.md"
+  ],
+  "updated": "2026-12-18T16:17:07Z",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-tips-b3-2026w51b-hooks.md"
  }
 ]

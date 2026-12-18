@@ -87,7 +87,7 @@ function dueView(v) {
     ${v.due.length ? `<ul class="list">${v.due.map((d) => `<li class="card">
       <div class="row"><div><p class="name">${esc(d.name)}</p><p class="meta">${esc(d.area)} · ${esc(d.phone)}</p></div>
       <span class="tag ${d.overdue ? "late" : ""}">${esc(d.overdue ? L("overdue") : L("dueOn"))} ${esc(nice(d.due))}</span></div>
-      <div class="actions"><a class="btn wa" href="${esc(d.wa)}" target="_blank" rel="noopener">${esc(L("remind"))}</a><a class="btn line" href="tel:+91${esc(d.phone)}">${esc(L("call"))}</a></div></li>`).join("")}</ul>`
+      <div class="actions"><a class="btn wa" href="${esc(d.wa)}" target="_blank" rel="noopener">${esc(L("remind"))}</a><a class="btn quiet" href="tel:+91${esc(d.phone)}">${PHONE_ICO}${esc(L("call"))}</a></div></li>`).join("")}</ul>`
     : `<p class="card meta">${esc(L("none"))}</p>`}
     ${v.notOpted ? `<p class="meta gap-top-s">${esc(L("notOpted", { n: v.notOpted }))}</p>` : ""}${amc}`;
 }
@@ -110,6 +110,8 @@ function billsView(v) {
 }
 
 let rec = null;
+// Call is the quiet second action beside the one filled WhatsApp button (pro pass 18 Dec 2026)
+const PHONE_ICO = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3h3l1.5 4.5-2 1.5a12 12 0 0 0 6 6l1.5-2 4.5 1.5v3a2 2 0 0 1-2 2A17 17 0 0 1 4.5 5a2 2 0 0 1 2-2z"/></svg>';
 const MIC_ICO = '<svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>';
 const STOP_ICO = '<svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>';
 function recordView(v) {

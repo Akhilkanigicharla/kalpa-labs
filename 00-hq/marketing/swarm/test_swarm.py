@@ -48,6 +48,8 @@ class Base(unittest.TestCase):
         swarm.autopilot.STATE = self.tmp / "state.json"
         swarm.autopilot.STATE.write_text(json.dumps({"telegram_channel": {"id": "-1"}, "live_channels": ["bluesky", "telegram"]}))
         db = json.loads((HERE.parent / "autopilot/products.json").read_text())
+        for prod in db["products"].values():  # start from "nothing passed"; the real gate file changes with each check
+            prod.update(grade="unchecked", checked_at=None, evidence="")
         swarm.autopilot.PRODUCTS = self.tmp / "products.json"
         swarm.autopilot.PRODUCTS.write_text(json.dumps(db))
         self.day = dt.date(2026, 12, 18)

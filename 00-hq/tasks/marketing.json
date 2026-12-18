@@ -1,1 +1,40 @@
-[]
+[
+ {
+  "id": "M-tips-b3-2026w51-brief",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Sutradhar",
+  "playbook": "mkt-strategist",
+  "kind": "reasoning",
+  "title": "Campaign brief: M-tips-b3-2026w51",
+  "details": "Follow your SOP. Write the campaign brief for this card.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): A simple daily study routine for working aspirants; How to keep a study streak when you miss a day; Recall practice: close the book and write what you remember. Call to action: join the Kalpa Labs Telegram channel.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2026-12-18T00:00:00Z",
+  "campaign": "M-tips-b3-2026w51",
+  "stage": "brief",
+  "round": 1,
+  "product": null,
+  "camp_world": "b3",
+  "topics": [
+   "A simple daily study routine for working aspirants",
+   "How to keep a study streak when you miss a day",
+   "Recall practice: close the book and write what you remember"
+  ],
+  "context_chars": 14000,
+  "read": [
+   "00-hq/marketing/brands/b3.json",
+   "00-hq/marketing/autopilot/products.json",
+   "00-hq/marketing/gtm/README.md",
+   "00-hq/marketing/CONTENT-PLAN.md",
+   "00-hq/knowledge/advisory/BOARD.md"
+  ],
+  "updated": "2026-12-18T05:51:59Z",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "guarantee: \"guaranteed results\" is not backed by the repo files (cut it or mark it UNVERIFIED)"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- guarantee: \"guaranteed results\" is not backed by the repo files (cut it or mark it UNVERIFIED)"
+ }
+]

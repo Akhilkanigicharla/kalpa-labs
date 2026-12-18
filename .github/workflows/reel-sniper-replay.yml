@@ -1,0 +1,66 @@
+# T0056-T0058 (Akhil, 19 Dec 2026): the reel's 3-step sniper entry (1H sweep, 15M sweep, 5M FVG) + v1.6 money test, on public OANDA gold
+# 1-minute prices 2009 to today. Rules: 07-trading/research/reel-sniper-2026-12-19.md (written before any result).
+# Read-only research: no secrets, no server, no orders. Writes the report JSON back to the research branch only.
+name: Gold reel sniper replay
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/reel-sniper]
+    paths: ["07-trading/research/reel_sniper.py", ".github/workflows/reel-sniper-replay.yml"]
+permissions:
+  contents: write
+concurrency: { group: reel-sniper, cancel-in-progress: false }
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: 07-trading
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: python3 -m pytest -q tests/test_reel_sniper.py
+      - name: Download OANDA XAU_USD 1-minute months 2009-01 to 2026-12
+        run: |
+          python - <<'PY'
+          import calendar, io, urllib.request, pandas as pd
+          base = "https://huggingface.co/datasets/bunqi/OANDA_XAUUSD_Gold/resolve/main/1/"
+          parts = []
+          for y in range(2009, 2027):
+              for mth in range(1, 13):
+                  last = calendar.monthrange(y, mth)[1]
+                  f = f"OANDA_XAUUSD_Gold_1_{y}-{mth:02d}-01_to_{y}-{mth:02d}-{last:02d}.parquet"
+                  try:
+                      d = pd.read_parquet(io.BytesIO(urllib.request.urlopen(base + f, timeout=60).read()))
+                      parts.append(d)
+                  except Exception as x:
+                      print("missing", f, x)
+          d = pd.concat(parts)
+          t = pd.to_datetime(d["time"], unit="s", utc=True)
+          out = pd.DataFrame(dict(time_utc=t, open=d.open.astype(float), high=d.high.astype(float), low=d.low.astype(float), close=d.close.astype(float)))
+          out = out.drop_duplicates("time_utc").sort_values("time_utc")
+          out.to_parquet("/tmp/oanda_m1.parquet", index=False); print(len(out), out.time_utc.min(), out.time_utc.max())
+          PY
+      - name: News times for the gate (the full high-impact file is not in the cloud; NFP by rule, ISM/ADP come from live_gates)
+        run: |
+          python - <<'PY'
+          import os, pandas as pd
+          p = "/tmp/hfdata/data/events/high_impact_events.csv"
+          if not os.path.exists(p):
+              os.makedirs(os.path.dirname(p), exist_ok=True); rows = []
+              for m in pd.period_range("2009-01", "2026-12", freq="M"):
+                  fri = next(d for d in pd.date_range(m.start_time, m.end_time) if d.dayofweek == 4)
+                  rows.append(pd.Timestamp(f"{fri.date()} 08:30", tz="America/New_York").tz_convert("UTC").strftime("%Y-%m-%d %H:%M:%S+00:00"))
+              pd.DataFrame(dict(event_utc=rows)).to_csv(p, index=False); print("NFP rule events written:", len(rows))
+          PY
+      - run: python3 research/reel_sniper.py /tmp/oanda_m1.parquet
+      - name: Save the report on the research branch
+        if: github.ref_type == 'branch' && github.ref_name == 'research/reel-sniper'
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f reports/reel-sniper-2026-12-19.json research/validation/reel-sniper-trades-2009-2026.csv  # reports/ is git-ignored; the repo keeps chosen reports
+          git diff --cached --quiet || git commit -m "b7: T0056-T0058 reel sniper replay report (workflow run ${GITHUB_RUN_ID})"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

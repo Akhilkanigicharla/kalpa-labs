@@ -160,6 +160,7 @@ class Pipeline(Base):
         swarm.advance(self.day)
         pack2 = [t for t in self.q() if t.get("stage") == "pack"][0]
         self.assertTrue(pack2["id"].endswith("-pack-r2"))
+        self.assertEqual(pack2.get("priority"), "P1")  # queue rows need a priority (test_real_queues_are_valid)
         self.legal(pack2["id"], bad)
         swarm.advance(self.day)
         self.assertTrue(any(t.get("stage") == "stopped" for t in self.q()))

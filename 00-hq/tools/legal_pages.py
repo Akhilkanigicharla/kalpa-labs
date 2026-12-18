@@ -145,6 +145,14 @@ def css():
     return src[src.index("<style>") + 7:src.index("</style>")]
 
 
+def bar():
+    """The site's top bar (logo + 'Kalpa Labs', a 64 px tap target), taken from privacy.html like the CSS, so all four policy
+    pages look the same after a site design pass (pro pass, 18 Dec 2026)."""
+    src = open(os.path.join(SITE, "privacy.html"), encoding="utf-8").read()
+    i = src.find('<header class="bar">')
+    return src[i:src.index("</header>", i) + 9] if i >= 0 else '<a class="home" href="/">← Kalpa Labs</a>'
+
+
 def page(slug, title, desc, body):
     blanks = "To decide:" in body
     draft = blanks or not LAWYER_REVIEWED
@@ -192,8 +200,8 @@ html{{scroll-padding-bottom:96px}}
 </style>
 </head>
 <body>
+{bar()}
 <div class="wrap">
-<a class="home" href="/">← Kalpa Labs</a>
 <main>
 <h1>{title}</h1>
 <p class="meta">{VERSION} · kalpalabs.dpdns.org</p>

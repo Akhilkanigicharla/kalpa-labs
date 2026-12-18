@@ -1,0 +1,2744 @@
+[
+ {
+  "world": "pay",
+  "label": "Kit + app pay pages",
+  "path": "/kits/pay/ssc-cgl/",
+  "light": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": false,
+    "ogImage": false,
+    "canonical": false,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": true
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(242, 238, 227)",
+   "textCol": "rgb(30, 42, 31)",
+   "lightByChoice": false,
+   "height": 949,
+   "console": [
+    "Potential permissions policy violation: local-network-access is not allowed in this document."
+   ]
+  },
+  "dark": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": false,
+    "ogImage": false,
+    "canonical": false,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": true
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(15, 25, 18)",
+   "textCol": "rgb(236, 231, 216)",
+   "lightByChoice": false,
+   "height": 949,
+   "console": [
+    "Potential permissions policy violation: local-network-access is not allowed in this document."
+   ]
+  },
+  "problems": [
+   "1 script error(s): Potential permissions policy violation: local-network-access is not allowed in t"
+  ]
+ },
+ {
+  "world": "pay",
+  "label": "Kit + app pay pages",
+  "path": "/apps/pay/photo-in/",
+  "light": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": false,
+    "ogImage": false,
+    "canonical": false,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": true
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(242, 238, 227)",
+   "textCol": "rgb(30, 42, 31)",
+   "lightByChoice": false,
+   "height": 893,
+   "console": [
+    "Potential permissions policy violation: local-network-access is not allowed in this document."
+   ]
+  },
+  "dark": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": false,
+    "ogImage": false,
+    "canonical": false,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": true
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(15, 25, 18)",
+   "textCol": "rgb(236, 231, 216)",
+   "lightByChoice": false,
+   "height": 893,
+   "console": [
+    "Potential permissions policy violation: local-network-access is not allowed in this document."
+   ]
+  },
+  "problems": [
+   "1 script error(s): Potential permissions policy violation: local-network-access is not allowed in t"
+  ]
+ },
+ {
+  "world": "bhasha",
+  "label": "Bhasha Kids app",
+  "path": "/",
+  "light": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": false,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": true
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(242, 238, 227)",
+   "textCol": "rgb(30, 42, 31)",
+   "lightByChoice": false,
+   "height": 1244,
+   "console": []
+  },
+  "dark": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": false,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": true
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(15, 25, 18)",
+   "textCol": "rgb(236, 231, 216)",
+   "lightByChoice": false,
+   "height": 1244,
+   "console": []
+  },
+  "problems": []
+ },
+ {
+  "world": "botbhai",
+  "label": "BotBhai salon page + chat",
+  "path": "/",
+  "light": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": true,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": false
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(242, 238, 227)",
+   "textCol": "rgb(30, 42, 31)",
+   "lightByChoice": false,
+   "height": 4834,
+   "console": []
+  },
+  "dark": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": true,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": false
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(15, 25, 18)",
+   "textCol": "rgb(236, 231, 216)",
+   "lightByChoice": false,
+   "height": 4834,
+   "console": []
+  },
+  "problems": []
+ },
+ {
+  "world": "botbhai",
+  "label": "BotBhai salon page + chat",
+  "path": "/legal/",
+  "light": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": false,
+    "canonical": false,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": true
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(242, 238, 227)",
+   "textCol": "rgb(30, 42, 31)",
+   "lightByChoice": false,
+   "height": 1257,
+   "console": []
+  },
+  "dark": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": false,
+    "canonical": false,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": true
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(20, 26, 21)",
+   "textCol": "rgb(238, 232, 216)",
+   "lightByChoice": false,
+   "height": 1257,
+   "console": []
+  },
+  "problems": []
+ },
+ {
+  "world": "botbhai-addons",
+  "label": "BotBhai add-on pages",
+  "path": "/botbhai/add-ons/",
+  "light": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": true,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": false
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(242, 238, 227)",
+   "textCol": "rgb(30, 42, 31)",
+   "lightByChoice": false,
+   "height": 2056,
+   "console": []
+  },
+  "dark": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": true,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": false
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(15, 25, 18)",
+   "textCol": "rgb(236, 231, 216)",
+   "lightByChoice": false,
+   "height": 2056,
+   "console": []
+  },
+  "problems": []
+ },
+ {
+  "world": "botbhai-addons",
+  "label": "BotBhai add-on pages",
+  "path": "/botbhai/add-ons/win-back/",
+  "light": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": true,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": false
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(242, 238, 227)",
+   "textCol": "rgb(30, 42, 31)",
+   "lightByChoice": false,
+   "height": 2007,
+   "console": []
+  },
+  "dark": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": true,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": false
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(15, 25, 18)",
+   "textCol": "rgb(236, 231, 216)",
+   "lightByChoice": false,
+   "height": 2007,
+   "console": []
+  },
+  "problems": []
+ },
+ {
+  "world": "botbhai-owner",
+  "label": "BotBhai owner screens",
+  "path": "/dashboard.html",
+  "light": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": false,
+    "ogImage": false,
+    "canonical": false,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": true
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(242, 238, 227)",
+   "textCol": "rgb(30, 42, 31)",
+   "lightByChoice": false,
+   "height": 844,
+   "console": []
+  },
+  "dark": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": false,
+    "ogImage": false,
+    "canonical": false,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": true
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(15, 25, 18)",
+   "textCol": "rgb(236, 231, 216)",
+   "lightByChoice": false,
+   "height": 844,
+   "console": []
+  },
+  "problems": []
+ },
+ {
+  "world": "botbhai-owner",
+  "label": "BotBhai owner screens",
+  "path": "/inbox.html",
+  "light": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": false,
+    "ogImage": false,
+    "canonical": false,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": true
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(242, 238, 227)",
+   "textCol": "rgb(30, 42, 31)",
+   "lightByChoice": false,
+   "height": 844,
+   "console": []
+  },
+  "dark": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": false,
+    "ogImage": false,
+    "canonical": false,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": true
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(15, 25, 18)",
+   "textCol": "rgb(236, 231, 216)",
+   "lightByChoice": false,
+   "height": 844,
+   "console": []
+  },
+  "problems": []
+ },
+ {
+  "world": "deals",
+  "label": "Telugu Deals calculators",
+  "path": "/",
+  "light": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": true,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": false
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(242, 238, 227)",
+   "textCol": "rgb(30, 42, 31)",
+   "lightByChoice": false,
+   "height": 1955,
+   "console": []
+  },
+  "dark": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": true,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": false
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(15, 25, 18)",
+   "textCol": "rgb(236, 231, 216)",
+   "lightByChoice": false,
+   "height": 1955,
+   "console": []
+  },
+  "problems": []
+ },
+ {
+  "world": "deals",
+  "label": "Telugu Deals calculators",
+  "path": "/te/",
+  "light": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Anek Latin",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": true,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": false
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(242, 238, 227)",
+   "textCol": "rgb(30, 42, 31)",
+   "lightByChoice": false,
+   "height": 1982,
+   "console": []
+  },
+  "dark": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Anek Latin",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": true,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": false
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(15, 25, 18)",
+   "textCol": "rgb(236, 231, 216)",
+   "lightByChoice": false,
+   "height": 1982,
+   "console": []
+  },
+  "problems": []
+ },
+ {
+  "world": "deals",
+  "label": "Telugu Deals calculators",
+  "path": "/sip/",
+  "light": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": true,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": false
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(242, 238, 227)",
+   "textCol": "rgb(30, 42, 31)",
+   "lightByChoice": false,
+   "height": 1466,
+   "console": []
+  },
+  "dark": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": true,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": false
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(15, 25, 18)",
+   "textCol": "rgb(236, 231, 216)",
+   "lightByChoice": false,
+   "height": 1466,
+   "console": []
+  },
+  "problems": []
+ },
+ {
+  "world": "deals",
+  "label": "Telugu Deals calculators",
+  "path": "/te/emi/",
+  "light": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Anek Latin",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": true,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": false
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(242, 238, 227)",
+   "textCol": "rgb(30, 42, 31)",
+   "lightByChoice": false,
+   "height": 1496,
+   "console": []
+  },
+  "dark": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Anek Latin",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": true,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": false
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(15, 25, 18)",
+   "textCol": "rgb(236, 231, 216)",
+   "lightByChoice": false,
+   "height": 1496,
+   "console": []
+  },
+  "problems": []
+ },
+ {
+  "world": "deals",
+  "label": "Telugu Deals calculators",
+  "path": "/kits/",
+  "light": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": true,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": false
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(242, 238, 227)",
+   "textCol": "rgb(30, 42, 31)",
+   "lightByChoice": false,
+   "height": 1438,
+   "console": []
+  },
+  "dark": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": true,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": false
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(15, 25, 18)",
+   "textCol": "rgb(236, 231, 216)",
+   "lightByChoice": false,
+   "height": 1438,
+   "console": []
+  },
+  "problems": []
+ },
+ {
+  "world": "deals",
+  "label": "Telugu Deals calculators",
+  "path": "/404.html",
+  "light": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": true,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": true
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(242, 238, 227)",
+   "textCol": "rgb(30, 42, 31)",
+   "lightByChoice": false,
+   "height": 844,
+   "console": []
+  },
+  "dark": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": true,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": true
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(15, 25, 18)",
+   "textCol": "rgb(236, 231, 216)",
+   "lightByChoice": false,
+   "height": 844,
+   "console": []
+  },
+  "problems": []
+ },
+ {
+  "world": "jobcard",
+  "label": "JobCard my-customers app",
+  "path": "/",
+  "light": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": false,
+    "canonical": false,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": true
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(242, 238, 227)",
+   "textCol": "rgb(30, 42, 31)",
+   "lightByChoice": false,
+   "height": 921,
+   "console": []
+  },
+  "dark": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": false,
+    "canonical": false,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": true
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(15, 25, 18)",
+   "textCol": "rgb(236, 231, 216)",
+   "lightByChoice": false,
+   "height": 921,
+   "console": []
+  },
+  "problems": []
+ },
+ {
+  "world": "jyotish",
+  "label": "Jyotish naming app",
+  "path": "/",
+  "light": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": false,
+    "canonical": false,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": true
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(242, 238, 227)",
+   "textCol": "rgb(30, 42, 31)",
+   "lightByChoice": false,
+   "height": 844,
+   "console": []
+  },
+  "dark": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": false,
+    "canonical": false,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": true
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(15, 25, 18)",
+   "textCol": "rgb(236, 231, 216)",
+   "lightByChoice": false,
+   "height": 844,
+   "console": []
+  },
+  "problems": []
+ },
+ {
+  "world": "kits",
+  "label": "Exam kits shop + notes",
+  "path": "/kits/",
+  "light": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": true,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": false
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(242, 238, 227)",
+   "textCol": "rgb(30, 42, 31)",
+   "lightByChoice": false,
+   "height": 3030,
+   "console": []
+  },
+  "dark": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": true,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": false
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(15, 25, 18)",
+   "textCol": "rgb(236, 231, 216)",
+   "lightByChoice": false,
+   "height": 3030,
+   "console": []
+  },
+  "problems": []
+ },
+ {
+  "world": "kits",
+  "label": "Exam kits shop + notes",
+  "path": "/kits/ssc-cgl/",
+  "light": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": true,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": false
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(242, 238, 227)",
+   "textCol": "rgb(30, 42, 31)",
+   "lightByChoice": false,
+   "height": 3245,
+   "console": []
+  },
+  "dark": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": true,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": false
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(15, 25, 18)",
+   "textCol": "rgb(236, 231, 216)",
+   "lightByChoice": false,
+   "height": 3245,
+   "console": []
+  },
+  "problems": []
+ },
+ {
+  "world": "kits",
+  "label": "Exam kits shop + notes",
+  "path": "/kits/notes/",
+  "light": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": true,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": false
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(242, 238, 227)",
+   "textCol": "rgb(30, 42, 31)",
+   "lightByChoice": false,
+   "height": 1560,
+   "console": []
+  },
+  "dark": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": true,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": false
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(15, 25, 18)",
+   "textCol": "rgb(236, 231, 216)",
+   "lightByChoice": false,
+   "height": 1560,
+   "console": []
+  },
+  "problems": []
+ },
+ {
+  "world": "kits",
+  "label": "Exam kits shop + notes",
+  "path": "/kits/notes/ssc-cgl/",
+  "light": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": true,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": false
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(242, 238, 227)",
+   "textCol": "rgb(30, 42, 31)",
+   "lightByChoice": false,
+   "height": 51740,
+   "console": []
+  },
+  "dark": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": true,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": false
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(15, 25, 18)",
+   "textCol": "rgb(236, 231, 216)",
+   "lightByChoice": false,
+   "height": 51740,
+   "console": []
+  },
+  "problems": []
+ },
+ {
+  "world": "ledger",
+  "label": "Ledger Peaks",
+  "path": "/",
+  "light": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": true,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": false
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(242, 238, 227)",
+   "textCol": "rgb(30, 42, 31)",
+   "lightByChoice": false,
+   "height": 4582,
+   "console": []
+  },
+  "dark": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": true,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": false
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(15, 25, 18)",
+   "textCol": "rgb(236, 231, 216)",
+   "lightByChoice": false,
+   "height": 4582,
+   "console": []
+  },
+  "problems": []
+ },
+ {
+  "world": "pay",
+  "label": "Kit + app pay pages",
+  "path": "/kits/pay/ssc-cgl-closed/",
+  "light": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": false,
+    "ogImage": false,
+    "canonical": false,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": true
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(242, 238, 227)",
+   "textCol": "rgb(30, 42, 31)",
+   "lightByChoice": false,
+   "height": 844,
+   "console": []
+  },
+  "dark": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": false,
+    "ogImage": false,
+    "canonical": false,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": true
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(15, 25, 18)",
+   "textCol": "rgb(236, 231, 216)",
+   "lightByChoice": false,
+   "height": 844,
+   "console": []
+  },
+  "problems": []
+ },
+ {
+  "world": "pay",
+  "label": "Kit + app pay pages",
+  "path": "/apps/pay/naming-kit/",
+  "light": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": false,
+    "ogImage": false,
+    "canonical": false,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": true
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(242, 238, 227)",
+   "textCol": "rgb(30, 42, 31)",
+   "lightByChoice": false,
+   "height": 844,
+   "console": []
+  },
+  "dark": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": false,
+    "ogImage": false,
+    "canonical": false,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": true
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(15, 25, 18)",
+   "textCol": "rgb(236, 231, 216)",
+   "lightByChoice": false,
+   "height": 844,
+   "console": []
+  },
+  "problems": []
+ },
+ {
+  "world": "pay",
+  "label": "Kit + app pay pages",
+  "path": "/apps/stand/",
+  "light": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": false,
+    "canonical": false,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": true
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(242, 238, 227)",
+   "textCol": "rgb(30, 42, 31)",
+   "lightByChoice": false,
+   "height": 870,
+   "console": []
+  },
+  "dark": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": false,
+    "canonical": false,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": true
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(15, 25, 18)",
+   "textCol": "rgb(236, 231, 216)",
+   "lightByChoice": false,
+   "height": 870,
+   "console": []
+  },
+  "problems": []
+ },
+ {
+  "world": "photo",
+  "label": "Photo Studio app",
+  "path": "/",
+  "light": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": true,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": false
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(242, 238, 227)",
+   "textCol": "rgb(30, 42, 31)",
+   "lightByChoice": false,
+   "height": 1236,
+   "console": []
+  },
+  "dark": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": true,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": false
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(15, 25, 18)",
+   "textCol": "rgb(236, 231, 216)",
+   "lightByChoice": false,
+   "height": 1236,
+   "console": []
+  },
+  "problems": []
+ },
+ {
+  "world": "qr",
+  "label": "Kalpa QR",
+  "path": "/",
+  "light": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": true,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": false
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(242, 238, 227)",
+   "textCol": "rgb(30, 42, 31)",
+   "lightByChoice": false,
+   "height": 1657,
+   "console": []
+  },
+  "dark": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": true,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": false
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(15, 25, 18)",
+   "textCol": "rgb(236, 231, 216)",
+   "lightByChoice": false,
+   "height": 1657,
+   "console": []
+  },
+  "problems": []
+ },
+ {
+  "world": "qr",
+  "label": "Kalpa QR",
+  "path": "/privacy.html",
+  "light": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": true,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": false
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(242, 238, 227)",
+   "textCol": "rgb(30, 42, 31)",
+   "lightByChoice": false,
+   "height": 844,
+   "console": []
+  },
+  "dark": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": true,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": false
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(15, 25, 18)",
+   "textCol": "rgb(236, 231, 216)",
+   "lightByChoice": false,
+   "height": 844,
+   "console": []
+  },
+  "problems": []
+ },
+ {
+  "world": "site",
+  "label": "Kalpa Labs site",
+  "path": "/",
+  "light": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": true,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": false
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(242, 238, 227)",
+   "textCol": "rgb(30, 42, 31)",
+   "lightByChoice": true,
+   "height": 8550,
+   "console": []
+  },
+  "dark": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": true,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": false
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(242, 238, 227)",
+   "textCol": "rgb(30, 42, 31)",
+   "lightByChoice": true,
+   "height": 8550,
+   "console": []
+  },
+  "problems": []
+ },
+ {
+  "world": "site",
+  "label": "Kalpa Labs site",
+  "path": "/privacy.html",
+  "light": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": true,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": false
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(242, 238, 227)",
+   "textCol": "rgb(30, 42, 31)",
+   "lightByChoice": true,
+   "height": 13815,
+   "console": []
+  },
+  "dark": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": true,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": false
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(242, 238, 227)",
+   "textCol": "rgb(30, 42, 31)",
+   "lightByChoice": true,
+   "height": 13815,
+   "console": []
+  },
+  "problems": []
+ },
+ {
+  "world": "site",
+  "label": "Kalpa Labs site",
+  "path": "/404.html",
+  "light": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": false,
+    "canonical": false,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": true
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(242, 238, 227)",
+   "textCol": "rgb(30, 42, 31)",
+   "lightByChoice": true,
+   "height": 844,
+   "console": []
+  },
+  "dark": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": false,
+    "canonical": false,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": true
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(242, 238, 227)",
+   "textCol": "rgb(30, 42, 31)",
+   "lightByChoice": true,
+   "height": 844,
+   "console": []
+  },
+  "problems": []
+ },
+ {
+  "world": "tablifeboat",
+  "label": "Tab Lifeboat site",
+  "path": "/kalpa-labs/index.html",
+  "light": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": true,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": false
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(242, 238, 227)",
+   "textCol": "rgb(30, 42, 31)",
+   "lightByChoice": false,
+   "height": 2917,
+   "console": []
+  },
+  "dark": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": true,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": false
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(15, 25, 18)",
+   "textCol": "rgb(236, 231, 216)",
+   "lightByChoice": false,
+   "height": 2917,
+   "console": []
+  },
+  "problems": []
+ },
+ {
+  "world": "tablifeboat",
+  "label": "Tab Lifeboat site",
+  "path": "/kalpa-labs/switch-onetab.html",
+  "light": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": true,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": false
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(242, 238, 227)",
+   "textCol": "rgb(30, 42, 31)",
+   "lightByChoice": false,
+   "height": 1367,
+   "console": []
+  },
+  "dark": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": true,
+    "canonical": true,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": false
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(15, 25, 18)",
+   "textCol": "rgb(236, 231, 216)",
+   "lightByChoice": false,
+   "height": 1367,
+   "console": []
+  },
+  "problems": []
+ },
+ {
+  "world": "tablifeboat",
+  "label": "Tab Lifeboat site",
+  "path": "/kalpa-labs/404.html",
+  "light": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": false,
+    "canonical": false,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": true
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(242, 238, 227)",
+   "textCol": "rgb(30, 42, 31)",
+   "lightByChoice": false,
+   "height": 844,
+   "console": []
+  },
+  "dark": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Rozha One",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Anek Latin",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": false,
+    "canonical": false,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": true
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(15, 25, 18)",
+   "textCol": "rgb(236, 231, 216)",
+   "lightByChoice": false,
+   "height": 844,
+   "console": []
+  },
+  "problems": []
+ },
+ {
+  "world": "tracker",
+  "label": "Exam tracker app",
+  "path": "/ssc-cgl/",
+  "light": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Noto Sans",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Noto Sans",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": false,
+    "canonical": false,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": true
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(242, 238, 227)",
+   "textCol": "rgb(30, 42, 31)",
+   "lightByChoice": false,
+   "height": 844,
+   "console": []
+  },
+  "dark": {
+   "sideways": 0,
+   "tap": true,
+   "fonts": [
+    {
+     "sel": "h1",
+     "f": "Noto Sans",
+     "ok": true
+    },
+    {
+     "sel": "body",
+     "f": "Noto Sans",
+     "ok": true
+    }
+   ],
+   "wrapped": [],
+   "small": [],
+   "zoomInputs": [],
+   "meta": {
+    "title": true,
+    "description": true,
+    "ogImage": false,
+    "canonical": false,
+    "viewport": true,
+    "lang": true,
+    "h1": 1,
+    "noindex": true
+   },
+   "noAlt": 0,
+   "brokenImg": 0,
+   "bg": "rgb(15, 25, 18)",
+   "textCol": "rgb(236, 231, 216)",
+   "lightByChoice": false,
+   "height": 844,
+   "console": []
+  },
+  "problems": []
+ }
+]

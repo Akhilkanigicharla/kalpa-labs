@@ -8,7 +8,7 @@
   "kind": "reasoning",
   "title": "Campaign brief: M-tips-b3-2026w51",
   "details": "Follow your SOP. Write the campaign brief for this card.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): A simple daily study routine for working aspirants; How to keep a study streak when you miss a day; Recall practice: close the book and write what you remember. Call to action: join the Kalpa Labs Telegram channel.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-18T00:00:00Z",
   "campaign": "M-tips-b3-2026w51",
   "stage": "brief",
@@ -28,19 +28,19 @@
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/knowledge/advisory/BOARD.md"
   ],
-  "updated": "2026-12-18T06:21:43Z",
+  "updated": "2026-12-18T06:31:36Z",
   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "vmodel": "openai/gpt-oss-120b",
   "lint_last": [
    "guarantee: \"guaranteed results\" is not backed by the repo files (cut it or mark it UNVERIFIED)"
   ],
   "tries": 2,
-  "vigil_notes": "FIX:\n- Mark the “instagram” and “threads” channels as UNVERIFIED (e.g., “Channels: telegram, instagram [UNVERIFIED], threads [UNVERIFIED]”) or remove them.\n- Ensure any audience description not directly sourced from repo files is labeled UNVERIFIED if it’s a specific claim; generic “working exam aspirants in Telugu states” is acceptable.\n- Verify that all listed angles directly quote the repo (they already do) and keep the UNVERIFIED tag only where needed.",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 4,
-   "complete": 4,
-   "rules": 3
-  }
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-tips-b3-2026w51-brief.md"
  }
 ]

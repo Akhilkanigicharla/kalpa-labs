@@ -8,3 +8,4 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 | 2026-12-18T08:53 | marketing | handoff | M-tips-b3-2026w51-proof | Scout | Sutradhar -> Scout |
 | 2026-12-18T09:24 | marketing | handoff | M-tips-b3-2026w51-copy | Kavi | Scout -> Kavi |
 | 2026-12-18T09:39 | marketing | handoff | M-tips-b3-2026w51-telugu | Bhasha | Kavi -> Bhasha |
+| 2026-12-18T09:50 | marketing | request | M-tips-b3-2026w51-pack-r1 | legal | legal review of the full pack (posts, page, outreach) |

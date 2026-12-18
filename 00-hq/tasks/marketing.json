@@ -156,5 +156,22 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/M-tips-b3-2026w51-telugu.md"
+ },
+ {
+  "id": "M-tips-b3-2026w51-pack-r1",
+  "world": "marketing",
+  "status": "review",
+  "owner": "Lens",
+  "kind": "copy",
+  "title": "Marketing pack for legal review: posts, page and outreach (M-tips-b3-2026w51)",
+  "output": "00-hq/knowledge/marketing/packs/M-tips-b3-2026w51-r1.md",
+  "legal_gate": true,
+  "campaign": "M-tips-b3-2026w51",
+  "stage": "pack",
+  "round": 1,
+  "product": null,
+  "camp_world": "b3",
+  "created": "2026-12-18T00:00:00Z",
+  "updated": "2026-12-18T00:00:00Z"
  }
 ]

@@ -99,7 +99,8 @@ ROUTES = {  # (key, url, model[, OpenRouter soft cap for this kind])
     # (host keeps no prompts; uptime flaky). Each list ends on models that answered on our keys (gemini-3.5-flash-lite, Groq).
     # PR 117 probe (18 Dec, our keys): Hydrogen and Gemma 4 31B exist but answered 503 "high demand" twice; Gemma 4 26B,
     # Flash-Lite, all 3 Groq models and Nemotron 3.5 Super VL / Lightning answered 200; GLM-5.3 gave 429. A failure just falls
-    # to the next model, so Gemma 4 26B (Gemini API) now backs up Gemma 4 31B.
+    # to the next model, so Gemma 4 26B (Gemini API) now backs up Gemma 4 31B, and GLM-5.3 (429 twice) is never first: each
+    # failed OpenRouter call still counts toward its 50 a day.
     "mkt_research": [(GM, GM_URL, "gemini-3.5-flash-lite"), (OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 10),
                      (CF, CF_URL, "@cf/google/gemma-4-26b-a4b-it"), (GQ, GQ_URL, "qwen/qwen3.8-27b")],
     "mkt_plan": [(OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 15), (GM, GM_URL, "gemini-3.5-flash-lite"),
@@ -110,11 +111,11 @@ ROUTES = {  # (key, url, model[, OpenRouter soft cap for this kind])
                  (GQ, GQ_URL, "openai/gpt-oss-120b"), (GM, GM_URL, "gemini-3.5-flash-lite")],
     "mkt_script": [(GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (OR, OR_URL, "z-ai/glm-5.3:free", 20),
                    (GM, GM_URL, "gemini-3.5-flash-lite")],
-    "mkt_reel": [(GM, GM_URL, "gemini-4-hydrogen"), (OR, OR_URL, "z-ai/glm-5.3:free", 20), (GM, GM_URL, "gemma-4-31b-it"),
-                 (GM, GM_URL, "gemini-3.5-flash-lite")],
+    "mkt_reel": [(GM, GM_URL, "gemini-4-hydrogen"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"),
+                 (OR, OR_URL, "z-ai/glm-5.3:free", 20), (GM, GM_URL, "gemini-3.5-flash-lite")],
     "mkt_image": [(GQ, GQ_URL, "openai/gpt-oss-20b"), (GM, GM_URL, "gemma-4-26b-a4b-it"),
                   (OR, OR_URL, "nvidia/nemotron-3.5-lightning:free", 10), (GM, GM_URL, "gemini-3.5-flash-lite")],
-    "mkt_outreach": [(OR, OR_URL, "z-ai/glm-5.3:free", 20), (GQ, GQ_URL, "openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"),
+    "mkt_outreach": [(GQ, GQ_URL, "openai/gpt-oss-120b"), (OR, OR_URL, "z-ai/glm-5.3:free", 20), (GM, GM_URL, "gemma-4-31b-it"),
                      (GM, GM_URL, "gemini-3.5-flash-lite")],
     "telugu": [(GM, GM_URL, "gemini-4-hydrogen"), (GM, GM_URL, "gemma-4-31b-it"), (OR, OR_URL, "google/gemma-4-31b-it:free", 20),
                (GM, GM_URL, "gemini-3.8-flash"), (GQ, GQ_URL, "qwen/qwen3.8-27b")],

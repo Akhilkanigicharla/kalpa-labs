@@ -44,10 +44,10 @@ best model"*. Research, sources and why 26 and not 60: `research/team-v3-2026-12
 | | Tula | Ranks hooks and posts | ML (Upworthy-trained hook model; later our own results) |
 | | Kavi | 3 English posts | `mkt_copy`: Gemini 4 Hydrogen, Gemma 4 31B, GLM-5.3, gpt-oss-120b |
 | | Chitra | Carousel script | `mkt_script`: Gemma 4 31B, GLM-5.3, Gemma 4 26B |
-| | Natya | Reel script | `mkt_reel`: Gemini 4 Hydrogen, GLM-5.3, Gemma 4 31B |
+| | Natya | Reel script | `mkt_reel`: Gemini 4 Hydrogen, Gemma 4 31B, Gemma 4 26B, GLM-5.3 |
 | | Rekha | Image prompts | `mkt_image`: gpt-oss-20b, Gemma 4 26B, Nemotron 3.5 Lightning |
 | | Sutra | SEO page (products) | `mkt_copy` |
-| | Doot | Outreach draft (products) | `mkt_outreach`: GLM-5.3, gpt-oss-120b, Gemma 4 31B |
+| | Doot | Outreach draft (products) | `mkt_outreach`: gpt-oss-120b, GLM-5.3, Gemma 4 31B |
 | Language | Bhasha | Telugu posts | `telugu`: Gemini 4 Hydrogen, Gemma 4 31B, Gemini 3.8 Flash, Qwen 3.8 |
 | | Vani | Hindi posts | `hindi`: Gemma 4 31B, gpt-oss-120b, Super VL |
 | | Setu | Reads Telugu/Hindi back into English; DRIFT holds a post | `mkt_check`: Super VL, gpt-oss-120b, GLM 4.7 Flash (no Google model) |

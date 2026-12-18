@@ -43,5 +43,42 @@ $150 day stop, 2% open-risk cap). Daily inputs use only the close of the day bef
 2025-to-today. A filter that passes goes into a PR as an input that is OFF by default, for Akhil's yes; nothing else
 changes. If GVZ or S&P history cannot be fetched, that trial stops as blocked. 6 trials, count 49 -> 55.
 
-## 2. Results
-(filled in after the runs)
+## 2. Results (18 Dec 2026, 23:25 IST; workflow run 50351678627, reports/reel-options-quiz-*.json)
+
+### The five cards (Part A maths + Part C real prices)
+| Card | Answer | What the numbers showed | Verdict |
+|---|---|---|---|
+| 1 IV Rank | (45 - 15) / (55 - 15) = **75%**; above 50% options are dear, the seller's zone | Formula right. IV rank is not IV percentile: a calm year with one spike to 55 gives rank 32% but percentile 99.6% for IV 30. Today (18 Dec close): gold's GVZ 27.45, rank 27%, percentile 59%; VIX 17.88, rank 20%, percentile 54% | true, but say which one |
+| 2 Gamma bomb | ATM gamma rises as expiry nears; close or roll short options at 21-14 days | ATM gamma 0.056 at 45 days, 0.083 at 21, 0.144 at 7, 0.381 at 1 day: x2.55 from 45 to 7 days (theory sqrt(45/7) = 2.54). Same 3% drop: short ATM put loses $159 at 45 days, $174 at 21, $202 at 7 (per contract); its delta jumps -0.17 vs -0.39 | true |
+| 2 Delta hedging | Short call delta -0.40 -> **buy 40 shares** per 100-share contract, net delta 0 | 20,000 paths, 30-day call, realised = implied vol: profit spread $295 naked vs $35 hedged daily (-88%), average about $0 both ways; worst path -$2,115 vs -$246 | true (it removes direction risk, not cost) |
+| 3 Volatility crush | Vega -0.10 x 40 points = **$4.00** a share ($400 a contract) | Weekly ATM straddle, IV 120% -> 45% overnight: worth $13.24 before, $4.60 after with no move (seller +$8.64; vega line estimate $8.25). The seller loses once the stock moves more than **13.1%** (+$2.92 at 10%, -$1.87 at 15%) | true only while the move stays inside the implied move |
+| 3 Correlation spikes | In a panic, stocks fall together | Average correlation of XLK, XLE, XLF, XLU: 0.36 in calm 2019, **0.82** Sep-Nov 2008, **0.85** Feb-Mar 2020, 0.47 in 2022. Bonds (TLT): +12% in 2008 and +15% in 2020 with negative correlation to the sectors; they fell with stocks only in 2022 (-32%, rates rising) | stocks: true; "bonds drop too": false in 2008 and 2020 |
+
+Outside checks: IV percentile definition (tastylive, "percentage of days over the last 52 weeks that implied
+volatility traded below the current level"); "correlation increases in bear markets, but not in bull markets"
+(Longin and Solnik, Journal of Finance 56(2), 2001, 649-676); Black-Scholes pinned to Hull's example 15.6
+(call 4.76, put 0.81) and 10.4506 in `tests/test_reel_options_quiz.py`. The 21-day rule is tastylive's practice
+(enter at about 45 days, manage at 21); the gamma numbers support it, they do not prove it pays.
+
+### Part B: the gold bot (v1.7 replay, OANDA 1-minute gold, $10K, same account model)
+The v1.7 row reproduces A497 exactly ($25,452 / $4,478), so the replay is the same bot.
+
+| Trial | 2016-on profit / worst drawdown | 2025-on profit / worst drawdown | Passes |
+|---|---|---|---|
+| v1.7 (now) | $25,452 / $4,478 | $15,174 / $4,478 | - |
+| T0050 skip when GVZ rank >= 80% | $23,184 / $4,652 | $12,367 / $4,652 | no |
+| T0051 skip when GVZ rank <= 20% | $6,576 / $3,474 | $2,692 / $2,834 | no |
+| T0052 no news window | $24,042 / $4,103 | $15,890 / $4,084 | no |
+| T0053 news window 240 minutes | $26,220 / $4,846 | $14,827 / $4,846 | no |
+| T0054 gold-stocks panic guard | $24,079 / $4,273 | $14,786 / $4,273 | no |
+| T0055 gold-stocks correlation >= 0.5 | $24,406 / $4,631 | $14,832 / $4,631 | no |
+
+**No filter passes; v1.7 stays as it is.** Gold's own implied volatility does not pick the bot's bad days: skipping
+high-IV days loses money and adds drawdown; skipping low-IV days cuts drawdown but throws away three quarters of the
+profit. The event guard v1.7 already has (no entries 120 minutes either side of US payrolls, ISM and ADP in this
+replay) is a trade-off, not a free win: +$1,410 over 2016-on for +$375 of drawdown; a wider window adds profit over
+2016-on but more drawdown and less 2025-on profit. The gold/stocks panic guard skips few trades and costs money.
+
+Limits: the full high-impact event file is not in the cloud, so the replay's news gate uses payrolls by rule plus
+ISM/ADP (the live bot's calendar has more events); the A443 tree gate is not modelled (same as A497); the demo has run
+v1.7 only since 18 Dec 2026, too few trades to test on. Trials 49 -> 55.

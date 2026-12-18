@@ -1,0 +1,48 @@
+# Read-only: asks the Chrome Web Store API v2 where Tab Lifeboat stands (published version, submitted version
+# and its review state). Changes nothing in the store. Added 18 Dec 2026 to confirm the 2.6.0 submission.
+# Endpoint: GET https://chromewebstore.googleapis.com/v2/publishers/{pub}/items/{id}:fetchStatus
+# (developer.chrome.com/docs/webstore/api/reference/rest/v2/publishers.items/fetchStatus, read 18 Dec 2026),
+# scope chromewebstore.readonly. Uses the same service account as tab-lifeboat-store.yml.
+name: Tab Lifeboat store status
+on:
+  workflow_dispatch: {}
+permissions: { contents: read }
+env:
+  EXTENSION_ID: kkdmhgljkdoclnifiegbiaklgjmnbfcc
+jobs:
+  status:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Fetch store status (read-only)
+        env:
+          SA: ${{ secrets.CWS_SERVICE_ACCOUNT_JSON }}
+          PUB: ${{ vars.CWS_PUBLISHER_ID }}
+        run: |
+          [ -n "$SA" ] && [ -n "$PUB" ] || { echo "Missing CWS_SERVICE_ACCOUNT_JSON or CWS_PUBLISHER_ID"; exit 1; }
+          cat > /tmp/status.mjs <<'EOF'
+          import crypto from "node:crypto";
+          const sa = JSON.parse(process.env.SA);
+          const b64 = (o) => Buffer.from(typeof o === "string" ? o : JSON.stringify(o)).toString("base64url");
+          const now = Math.floor(Date.now() / 1000);
+          const head = b64({ alg: "RS256", typ: "JWT" });
+          const claim = b64({ iss: sa.client_email, scope: "https://www.googleapis.com/auth/chromewebstore.readonly",
+            aud: "https://oauth2.googleapis.com/token", iat: now, exp: now + 600 });
+          const sig = crypto.createSign("RSA-SHA256").update(`${head}.${claim}`).sign(sa.private_key, "base64url");
+          const tok = await fetch("https://oauth2.googleapis.com/token", { method: "POST",
+            headers: { "content-type": "application/x-www-form-urlencoded" },
+            body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion: `${head}.${claim}.${sig}` }) });
+          if (!tok.ok) { console.log("token error", tok.status); process.exit(1); }
+          const { access_token } = await tok.json();
+          const url = `https://chromewebstore.googleapis.com/v2/publishers/${process.env.PUB}/items/${process.env.EXTENSION_ID}:fetchStatus`;
+          const r = await fetch(url, { headers: { authorization: `Bearer ${access_token}` } });
+          const body = await r.json();
+          const pick = (s) => s ? { state: s.state, versions: (s.distributionChannels || []).map((c) => `${c.crxVersion} (${c.deployPercentage ?? "?"}%)`) } : null;
+          console.log(JSON.stringify({ http: r.status, published: pick(body.publishedItemRevisionStatus),
+            submitted: pick(body.submittedItemRevisionStatus), lastUpload: body.lastAsyncUploadState ?? null,
+            takenDown: body.takenDown ?? false, warned: body.warned ?? false, error: body.error?.status ?? null }, null, 2));
+          if (!r.ok) process.exit(1);
+          EOF
+          node /tmp/status.mjs

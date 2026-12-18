@@ -604,16 +604,16 @@
   "status": "todo",
   "created": "2026-12-19T00:00:00Z",
   "source_task": "M-tips-b3-2026w51b-hindi",
-  "updated": "2026-12-18T20:51:05Z",
+  "updated": "2026-12-18T21:20:59Z",
   "model": "gemini-3.5-flash-lite",
-  "vmodel": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-120b",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 3,
+   "accuracy": 5,
+   "usefulness": 4,
    "complete": 2,
    "rules": 5
   },
-  "tries": 1,
-  "vigil_notes": "FIX:\n*   L18 finding is invalid: \"अगर आप मिस कर दें\" is advice, not a guaranteed outcome; remove this finding.\n*   L11/L12 MISSING: Draft fails to check if Telegram posts require #ad or affiliate disclosure if links are present (currently no links, but check logic is absent).\n*   L29 MISSING: Draft fails to verify Telegram channel opt-in status or bulk messaging compliance for the \"Join\" CTA.\n*   L26/L27 MISSING: Draft fails to check if the \"free study tracker\" (Google Sheet) collects personal data requiring consent/privacy notice.\n*   Complete: Draft misses 4+ applicable checks for a marketing post (L11, L26, L27, L29); add these or explicitly state N/A with reason."
+  "tries": 2,
+  "vigil_notes": "FIX:\n- Add a footer with Kalpa Labs legal name, address, email, and phone to satisfy L1 Identity.\n- Include a grievance officer name and contact details (48 h response) to meet L2 Grievance.\n- Ensure the “free study tracker” mention is labelled with #ad or #sponsored per L11 Disguised ads. (already noted, but add to content).\n- Provide a brief privacy notice or link for the Google Sheet tracker to address L26 Privacy (already noted, but ensure it’s added).\n- Clarify that joining the Telegram channel is an opt‑in action with no bundled consent, satisfying L27 Consent and L29 Messaging."
  }
 ]

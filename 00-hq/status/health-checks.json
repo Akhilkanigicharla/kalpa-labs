@@ -1,0 +1,47 @@
+{
+  "_note": "Per-world health checks for 00-hq/tools/worlds_health.py (18 Dec 2026, Akhil: 'if my token burnt out still my worlds need to function'). Runs on GitHub Actions + the Oracle timer, never on Claude. level: down = the world is broken for customers or stopped; warn = something is late or degraded; info = shown, never alerts. Workflow ages are in hours; GitHub cron can be late, so limits are generous. Add a check only for something that is really live.",
+  "worlds": [
+    {"id": "hq", "name": "HQ website", "checks": [
+      {"type": "url", "label": "home page", "url": "https://kalpalabs.dpdns.org/", "want": "Kalpa", "level": "down"},
+      {"type": "workflow", "label": "live smoke test (site, chat, taps)", "file": "smoke.yml", "max_hours": 14, "level": "warn"}
+    ]},
+    {"id": "b1", "name": "BotBhai", "checks": [
+      {"type": "url", "label": "demo bot", "url": "https://kalpa-botbhai.netlify.app/", "level": "down"},
+      {"type": "url", "label": "add-ons page", "url": "https://kalpalabs.dpdns.org/botbhai/add-ons/", "level": "warn"}
+    ]},
+    {"id": "b3", "name": "Exam kits", "checks": [
+      {"type": "url", "label": "kit shop", "url": "https://kalpalabs.dpdns.org/kits/", "level": "down"},
+      {"type": "url", "label": "study tracker", "url": "https://kalpalabs.dpdns.org/kits/app/", "level": "down"},
+      {"type": "url", "label": "pay page", "url": "https://kalpalabs.dpdns.org/kits/pay/ssc-cgl/", "level": "warn"},
+      {"type": "workflow", "label": "exam alerts", "file": "exam-alerts.yml", "max_hours": 36, "level": "warn"}
+    ]},
+    {"id": "b4", "name": "Tab Lifeboat", "checks": [
+      {"type": "url", "label": "website", "url": "https://akhilkanigicharla.github.io/kalpa-labs/", "level": "down"},
+      {"type": "url", "label": "Chrome Web Store listing", "url": "https://chromewebstore.google.com/detail/kkdmhgljkdoclnifiegbiaklgjmnbfcc", "level": "down"}
+    ]},
+    {"id": "b5", "name": "Telugu deals", "checks": [
+      {"type": "workflow", "label": "deals poster", "file": "deals-poster.yml", "max_hours": 30, "level": "warn"}
+    ]},
+    {"id": "b7", "name": "Trading Lab", "checks": [
+      {"type": "extra", "label": "gold bot on the demo", "key": "gold", "level": "down"},
+      {"type": "workflow", "label": "Nifty paper bot", "file": "b7-bot.yml", "max_hours": 80, "level": "warn"},
+      {"type": "workflow", "label": "paper trades", "file": "paper-trade.yml", "max_hours": 80, "level": "warn"}
+    ]},
+    {"id": "agents", "name": "Agent team", "checks": [
+      {"type": "workflow", "label": "free-model agents", "file": "agents.yml", "max_hours": 3, "level": "down"},
+      {"type": "workflow", "label": "marketing autopilot", "file": "promo-autopilot.yml", "max_hours": 30, "level": "warn"},
+      {"type": "workflow", "label": "live robot rooms", "file": "live-rooms.yml", "max_hours": 6, "level": "warn"}
+    ]},
+    {"id": "models", "name": "Free AI models", "checks": [
+      {"type": "provider", "label": "OpenRouter", "provider": "openrouter", "level": "warn"},
+      {"type": "provider", "label": "Groq", "provider": "groq", "level": "warn"},
+      {"type": "provider", "label": "Gemini", "provider": "gemini", "level": "warn"},
+      {"type": "provider", "label": "Cloudflare AI", "provider": "cloudflare", "level": "info"}
+    ]},
+    {"id": "base", "name": "Backbone", "checks": [
+      {"type": "timer", "label": "Oracle on-time timer", "file": "agents.yml", "max_hours": 2, "level": "warn"},
+      {"type": "url", "label": "n8n (Render)", "url": "https://kalpa-n8n.onrender.com/healthz", "level": "info", "timeout": 60},
+      {"type": "workflow", "label": "database backup", "file": "db-backup.yml", "max_hours": 30, "level": "warn"}
+    ]}
+  ]
+}

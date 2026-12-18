@@ -2386,7 +2386,7 @@
   "created": "2026-12-19T00:00:00Z",
   "recurring": "scorecard",
   "playbook": "research-synthesist",
-  "updated": "2026-12-18T18:50:39Z",
+  "updated": "2026-12-18T19:20:24Z",
   "kind": "extract",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "openai/gpt-oss-120b",
@@ -2397,6 +2397,7 @@
    "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- Mark the “Best‑moving world” and “Stuck world” statements as UNVERIFIED assessments (or remove them) because they are not proven by repo files.\n- Indicate that the revenue file appears empty as UNVERIFIED, unless you can verify its contents.\n- If any numbers become available, replace the “no data” placeholders with actual figures; otherwise keep the placeholders but note they are UNVERIFIED.\n- Ensure no invented pricing or sale language is added.\n- Keep the table format but add a brief note that data is currently unavailable pending metric collection."
+  "vigil_notes": "FIX:\n- Mark the “Best‑moving world” and “Stuck world” statements as UNVERIFIED assessments (or remove them) because they are not proven by repo files.\n- Indicate that the revenue file appears empty as UNVERIFIED, unless you can verify its contents.\n- If any numbers become available, replace the “no data” placeholders with actual figures; otherwise keep the placeholders but note they are UNVERIFIED.\n- Ensure no invented pricing or sale language is added.\n- Keep the table format but add a brief note that data is currently unavailable pending metric collection.",
+  "last_error": "vigil unavailable"
  }
 ]

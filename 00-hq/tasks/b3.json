@@ -3229,7 +3229,7 @@
  {
   "world": "b3",
   "priority": "P2",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-18T02:30:00Z",
   "tries": 0,
   "kind": "long",
@@ -3251,12 +3251,14 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/K434.md"
+  "output": "00-hq/knowledge/K434.md",
+  "reviewed": "2026-12-18T04:46:31Z",
+  "review_note": "used as outline only; all rows UNVERIFIED, facts re-checked by Claude"
  },
  {
   "world": "b3",
   "priority": "P2",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-18T03:10:00Z",
   "tries": 1,
   "kind": "long",
@@ -3278,7 +3280,9 @@
    "complete": 4,
    "rules": 5
   },
-  "output": "00-hq/knowledge/K435.md"
+  "output": "00-hq/knowledge/K435.md",
+  "reviewed": "2026-12-18T04:46:31Z",
+  "review_note": "goldfish read: all 5 notes ok, matches the file"
  },
  {
   "world": "b3",
@@ -3306,5 +3310,41 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/K436.md"
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "kind": "long",
+  "context_chars": 30000,
+  "min_items": 5,
+  "owner": "Goldfish",
+  "id": "K437",
+  "status": "todo",
+  "created": "2026-12-18T04:50:00Z",
+  "tries": 0,
+  "read": [
+   "03-kits/exam-kits/memory/ts-dsc-sgt.json#L828-L855"
+  ],
+  "title": "A418 goldfish review: TS DSC SGT Part VIII memory notes 21-25 (Maths nature and history, mathematicians, how children learn maths, aims and taxonomies, methods)",
+  "details": "The excerpt holds 5 notes, each with 'en' and 'te'. Read as a D.El.Ed/B.Ed Maths methods lecturer (TS DSC SGT level). Write exactly 5 numbered rows, one per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu is not natural or does not match the English. Do not invent errors; write ok when it is right.",
+  "output": "00-hq/knowledge/K437.md"
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "kind": "long",
+  "context_chars": 30000,
+  "min_items": 5,
+  "owner": "Echo",
+  "id": "K438",
+  "status": "todo",
+  "created": "2026-12-18T04:50:00Z",
+  "tries": 0,
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sgt.json"
+  ],
+  "title": "A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' lines 31-35 (Science)",
+  "details": "Exact lines: 31 'Science: Understanding of Science: Meaning and scope of Science; Importance of Science at primary education level; Understanding of concepts selected from Science and Social studies; Characteristics of Scientists; Scientific Method; Values of Science; Science – National Curriculum Framework – objectives, principles of teaching – 2005; National Policy on Education (NPE) – 1986; Ten National Core elements'; 32 'Science: Understanding Children’s Ideas: Knowledge 5-12 year age group children have; How children acquire this knowledge?; Development of concepts of Science through Piaget’s cognitive developmental stages'; 33 'Science: Teaching of Science/Classroom Transactions: Activity Based approach; Process Approach; Using children’s ideas as a source for learning; Role of the teacher in classroom transaction; Use of Information and Communication Technology (ICT) in the classroom'; 34 'Science: Understanding Textbooks and Pedagogy: Philosophy and guiding principles for the development of Science text books; Content, Approaches and Methods of teaching Science; Interactive and participatory methods; Themes and structures of a unit; Academic Standards and Learning Indicators; Learning Resources of effective transaction of Science Curriculum'; 35 'Science: Teaching and Learning Science: Addressing children’s alternative concepts; Concept Map; Resource pool of science material and popular science; Locally available materials; Audio-Visual and Electronic material; Primary Science kit; Library; Peer group learning – using children’s ideas; Science Museum; Science Laboratory'. Write 5 rows per line (25 rows): n | line | fact (D.El.Ed methodology as used in Telangana SCERT textbooks; names and years only if sure) | source or UNVERIFIED. Never guess a number.",
+  "output": "00-hq/knowledge/K438.md"
  }
 ]

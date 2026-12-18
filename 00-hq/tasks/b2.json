@@ -392,7 +392,7 @@
   "owner": "Kavi",
   "title": "Store listing draft for one b2 app (rotate: Photo Studio, Jyotish, Bhasha Kids)",
   "details": "Take the app whose store draft in 00-hq/knowledge is oldest or missing. Write a Play Store listing draft: name up to 30 chars, short description up to 80 chars, full description up to 4,000 chars, 5 screenshot captions. Claim only what that app's README says is built; no price, no ratings, no 'best', no 'guaranteed'. English first, then Telugu and Hindi. Draft only: publishing needs Akhil's Play Console account and his go.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "02-jobcard/apps/photo-studio/README.md",
    "02-jobcard/apps/jyotish/README.md",
@@ -400,7 +400,16 @@
   ],
   "created": "2026-12-19T00:00:00Z",
   "recurring": "store-copy",
-  "updated": "2026-12-18T18:52:54Z",
-  "last_error": "vigil unavailable"
+  "updated": "2026-12-18T19:21:51Z",
+  "kind": "indic",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b2-store-copy-20261219.md"
  }
 ]

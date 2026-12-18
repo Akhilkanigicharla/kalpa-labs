@@ -9,18 +9,32 @@ let seen = new Map();   // kind -> time of the last ops line (per function copy)
 
 export const istTime = (ms) => new Date(ms + 330 * 60000).toISOString().slice(11, 16);
 
-export async function tellAkhil(text, { env = process.env, fetchImpl = fetch } = {}) {
+// Bot token as BotFather gives it (digits:35 letters). Cleans the usual paste slips: quotes, spaces, a "bot" prefix.
+export function cleanToken(v) {
+  const t = String(v || "").trim().replace(/^["']|["']$/g, "").trim().replace(/^bot(?=\d)/i, "");
+  return /^\d{5,15}:[A-Za-z0-9_-]{30,50}$/.test(t) ? t : "";
+}
+
+// What Telegram said, with the token taken out, so a failure can be read in the Netlify function log (17 Dec 2026: the
+// first live sale's alert failed and the log could not say why).
+const why = (status, body, token) => `http_${status}${body && body.description ? `: ${String(body.description).slice(0, 120)}` : ""}`.split(token).join("<token>");
+
+export async function tellAkhil(text, { env = process.env, fetchImpl = fetch, timeoutMs = 5000 } = {}) {
+  const raw = String(env.OPS_ALERT_BOT_TOKEN || "").trim(), chat = String(env.OPS_ALERT_CHAT_ID || "").trim();
+  if (!raw || !chat) return { sent: false, reason: "off" };
+  const token = cleanToken(raw);
+  if (!token) return { sent: false, reason: "token_malformed", detail: "OPS_ALERT_BOT_TOKEN is not in BotFather's 123456:ABC… shape" };
   try {
-    const token = String(env.OPS_ALERT_BOT_TOKEN || "").trim(), chat = String(env.OPS_ALERT_CHAT_ID || "").trim();
-    if (!token || !chat) return { sent: false, reason: "off" };
     const r = await fetchImpl(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: "POST", headers: { "content-type": "application/json" },
       body: JSON.stringify({ chat_id: chat, text: String(text).slice(0, 900), disable_web_page_preview: true }),
-      signal: AbortSignal.timeout(5000),
+      signal: AbortSignal.timeout(timeoutMs),
     });
-    return r.ok ? { sent: true } : { sent: false, reason: `http_${r.status}` };
-  } catch {
-    return { sent: false, reason: "send_failed" };
+    if (r.ok) return { sent: true };
+    const body = await r.json().catch(() => null);
+    return { sent: false, reason: `http_${r.status}`, detail: why(r.status, body, token) };
+  } catch (e) {
+    return { sent: false, reason: e && e.name === "TimeoutError" ? "timeout" : "send_failed" };
   }
 }
 

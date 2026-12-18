@@ -449,7 +449,7 @@
   "owner": "Satya",
   "title": "Claims and subscription-trap check: Tab Lifeboat store listing (Friday)",
   "details": "Follow your SOP. Weekly and monthly Pro plans renew: check renewal, cancel and refund wording (L8, L9) and every claim in the listing.",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "00-hq/agents/legal/CHECKLIST.md",
    "04-extensions/store/listing.md"
@@ -458,6 +458,20 @@
   "recurring": "claims-lifeboat",
   "playbook": "claims-checker",
   "kind": "legal",
-  "context_chars": 16000
+  "context_chars": 16000,
+  "updated": "2026-12-18T00:23:20Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "facts_check",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 3,
+   "complete": 3,
+   "rules": 4
+  },
+  "tries": 3,
+  "vigil_notes": "FIX:\n- line 3: the quoted words \"$1.99/week\" are not in the file reviewed; copy them exactly or drop the finding",
+  "lint_last": [
+   "line 3: the quoted words \"$1.99/week\" are not in the file reviewed; copy them exactly or drop the finding"
+  ]
  }
 ]

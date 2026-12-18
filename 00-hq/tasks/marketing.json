@@ -763,7 +763,25 @@
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/knowledge/advisory/BOARD.md"
   ],
-  "updated": "2026-12-18T17:52:07Z",
+  "updated": "2026-12-18T18:06:13Z",
   "last_error": "no model answered"
+ },
+ {
+  "id": "M-tips-b3-2026w51b-pack-r1",
+  "world": "marketing",
+  "priority": "P1",
+  "status": "review",
+  "owner": "Lens",
+  "kind": "copy",
+  "title": "Marketing pack for legal review: posts, page and outreach (M-tips-b3-2026w51b)",
+  "output": "00-hq/knowledge/marketing/packs/M-tips-b3-2026w51b-r1.md",
+  "legal_gate": true,
+  "campaign": "M-tips-b3-2026w51b",
+  "stage": "pack",
+  "round": 1,
+  "product": null,
+  "camp_world": "b3",
+  "created": "2026-12-18T00:00:00Z",
+  "updated": "2026-12-18T00:00:00Z"
  }
 ]

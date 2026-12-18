@@ -2945,7 +2945,7 @@
  {
   "world": "b3",
   "priority": "P2",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-17T10:50:00Z",
   "tries": 0,
   "kind": "long",
@@ -2958,8 +2958,16 @@
   ],
   "title": "A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' lines 6-10",
   "details": "Write facts only for Part VIII lines 6-10, exactly these: 6. Telugu: evaluation - Continuous Comprehensive Evaluation, tests, assessment; 7. English: Aspects of English: (a) English language – History, Nature, Importance, Principles of English as Second Language (b) Problems of Teaching / Learning English; 8. English: Objectives of Teaching English; 9. English: Multilingualism; 10. English: Phonetics. At least 16 numbered rows: n | line | fact | source | confidence. Mark UNVERIFIED unless you quote a named SCERT Telangana or NCERT document. Do not write facts for any other line.",
-  "updated": "2026-12-17T23:51:48Z",
-  "last_error": "vigil unavailable"
+  "updated": "2026-12-18T00:21:39Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/K427.md"
  },
  {
   "world": "b3",
@@ -2991,7 +2999,7 @@
  {
   "world": "b3",
   "priority": "P2",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-17T13:00:00Z",
   "tries": 0,
   "kind": "long",
@@ -3004,8 +3012,16 @@
   ],
   "title": "A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' English lines 11-15",
   "details": "Exact lines: 11 'English: Development of Language skills: (a) Listening, Speaking, Reading & Writing (LSRW) (b) Communicative skills'; 12 'English: Approaches, Methods and Techniques of Teaching English, Remedial Teaching'; 13 'English: Teaching of Structures and Vocabulary items'; 14 'English: Teaching Learning Materials in English'; 15 'English: Curriculum & Textbooks'. Write 5 rows per line (25 rows): n | line | fact (D.El.Ed English methodology: e.g. Direct Method, Structural Approach, CLT, names and years only if sure) | source or UNVERIFIED | confidence. Only these 5 lines; nothing on general pedagogy.",
-  "updated": "2026-12-17T23:53:40Z",
-  "last_error": "vigil unavailable"
+  "updated": "2026-12-18T00:23:18Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/K429.md"
  },
  {
   "id": "R-b3-tip-20261217",

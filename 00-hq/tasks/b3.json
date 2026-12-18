@@ -3283,7 +3283,7 @@
  {
   "world": "b3",
   "priority": "P2",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-18T03:10:00Z",
   "tries": 2,
   "kind": "long",
@@ -3296,15 +3296,15 @@
   ],
   "title": "A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' lines 26-30",
   "details": "Exact lines: 26 'Mathematics: Instructional material and Resources in Mathematics: Learning Resources from Immediate Environment and various sources including digital - Mathematics Kits - Mathematics club - Mathematics Lab – Mathematics Library - Mathematics Corner – Resource Centre - Mathematics Modelling'; 27 'Mathematics: Planning for Teaching Learning Mathematics: Professional preparation of the Teacher – Mapping and mobilisation of Resources for planning – Annual/ Year Plan - Elements of Unit Plan, Lesson Plan/Period plan - Steps in the Lesson Plan/Period plan – Herbartian Steps – SCERT Model – Classroom Observation'; 28 'Mathematics: Assessment and Evaluation of Learning Mathematics: Measurement, Assessment and Evaluation - Types of Evaluation: Prognostic, Diagnostic, Formative, Summative - Continuous and Comprehensive Evaluation (CCE) – Assessment for Learning - Assessment of Learning – Tools of Formative Assessment and Summative Assessment – Designing and Administration of Scholastic Achievement Test (SAT) - Weightage Tables and Blueprint – Types of Test Items: Essay, Short Answer, Very Short Answer, Objective types - Principles of Valuation – Analysis of Achievement Test - Characteristics of good Test - Recording and Reporting – Measures of Students' Achievement – Marks - Grading System – CCE/Cumulative Record – Journal writing – Assessment Framework, Purpose of Assessment, Learning Indicators (LI) - Diagnostic and Remedial Teaching'; 29 'Mathematics: The Mathematics Teacher: Characteristics, Role, Professional Development, Vision, Action Research'; 30 'Mathematics: Curriculum and Text Book: Recommendations of NCF-2005 and APSCF-2011 on Mathematics Curriculum - Recommendations of NCF-2023 on Mathematics Education - Mathematics Curriculum Development and Organisation - Principles and Approaches – Logical and Psychological, Topical, Concentric, Spiral approaches – Review of Mathematics Text Book – Transaction of Text Book – Classroom Environment and Teaching Learning Process'. For each line give 3-5 rows: n | line (first 40 chars) | fact (D.El.Ed methodology as in Telangana SCERT textbooks; names and years only if sure) | source URL or UNVERIFIED. No invented years.",
-  "updated": "2026-12-18T03:22:41Z",
+  "updated": "2026-12-18T03:51:20Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "scores": {
    "accuracy": 5,
-   "usefulness": 2,
-   "complete": 1,
+   "usefulness": 3,
+   "complete": 4,
    "rules": 5
   },
-  "vigil_notes": "FIX:\n- The draft only notes that Part VIII is missing from the repo file; it does not provide the actual lines 26‑30 of the Teaching Methodology syllabus.\n- Research the official TS DSC SGT syllabus (e.g., SCERT Telangana textbooks or the DSC‑2024 bulletin) for Part VIII lines 26‑30 and add them to the table, marking each as UNVERIFIED.\n- If the lines cannot be found, replace the repetitive rows with a single row stating that Part VIII Teaching Methodology lines 26‑30 are not in the provided repo file and suggest the official source URL.\n- Keep the table to at most 5 rows, plain English, no invented facts.\n- Ensure every fact not in the repo file is marked UNVERIFIED."
+  "output": "00-hq/knowledge/K436.md"
  }
 ]

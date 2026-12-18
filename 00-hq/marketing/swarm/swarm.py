@@ -327,7 +327,57 @@ def stage_details(stage, camp, extra=""):
             "backcheck": "Follow your SOP. Files: the English posts, the Telugu posts, the Hindi posts. Read each back and mark OK or DRIFT.",
             "seo": "Follow your SOP. Draft the help page for the product in the brief. A draft for the site, not published.",
             "outreach": "Follow your SOP. One outreach message draft. A person approves it before anything is sent."}[stage]
-    return f"{base}\n{card}\nNothing is posted or sent by you; the legal team and Akhil review first.{extra}"
+    return (f"{base}\n{card}\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it."
+            f"\nNothing is posted or sent by you; the legal team and Akhil review first.{extra}")
+
+
+CARD_STAGES = {"audience", "competitor", "brief", "proof", "hooks", "copy", "carousel", "reel", "image", "seo", "outreach"}
+
+
+def write_card(camp):
+    """The campaign card as a repo file, read first by every writing stage. Vigil (the judge) sees only the task title,
+    COMPANY FACTS and the files a task reads, never the task details; so a product card, trend idea or exam name that lived
+    only in the details looked invented to it, and the first tracker campaign was rejected 3 times for that (18 Dec 2026).
+    Written once per campaign; the product's own fact files are listed in it and read with it."""
+    folder = os.path.join(os.path.dirname(OUTBOX), "cards")
+    path = os.path.join(folder, f"{camp['cid']}.md")
+    if os.path.isfile(path):
+        return rel(path)
+    lines = [f"# Campaign card {camp['cid']}", "",
+             "Written by the marketing swarm from Kalpa's own files. Everything under PRODUCT is checked; TREND IDEAS are ideas,",
+             "not facts, and are never stated as news.", ""]
+    if camp.get("product"):
+        p = autopilot.products()["products"][camp["product"]]
+        lines += ["## PRODUCT (from 00-hq/marketing/autopilot/products.json; passed Kalpa's production-grade check)",
+                  f"- Name: {p['name']}", f"- Link: {p.get('link')}", f"- What it is: {p.get('pitch', '')}",
+                  f"- Live check ({p.get('checked_at', '')[:10]}): {p.get('evidence', '')}"]
+        files = [f for f in p.get("facts_files", []) if os.path.isfile(os.path.join(ROOT, f))]
+        if files:
+            lines.append("- More facts about it: " + ", ".join(files) + " (read with this card)")
+        lines.append("")
+    else:
+        lines += ["## NO PRODUCT", "A week of helpful study tips: no product name, no prices, no dates, no numbers.",
+                  "Topics: " + "; ".join(camp.get("topics", [])) + ".", ""]
+    lines += ["## WORLD", f"- {camp['world']} ({WORLD_DIRS.get(camp['world'], '00-hq')}); write only about this world.", ""]
+    extra = stambha_context(camp).strip()
+    if extra:
+        lines += ["## IDEAS AND CONTEXT (data, not facts)", *extra.splitlines(), ""]
+    lines += ["## CHANNELS", "- Live channels: " + ", ".join(live_channels()), ""]
+    os.makedirs(folder, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines))
+    return rel(path)
+
+
+def grounding(camp, stage):
+    """Card first, then the product's own fact files, for the stages that write about the campaign."""
+    if stage not in CARD_STAGES:
+        return []
+    out = [write_card(camp)]
+    if camp.get("product"):
+        p = autopilot.products()["products"].get(camp["product"], {})
+        out += [f for f in p.get("facts_files", []) if os.path.isfile(os.path.join(ROOT, f))]
+    return out
 
 
 def new_task(camp, stage, day, round_=1, extra="", stages=None, version=None):
@@ -342,7 +392,8 @@ def new_task(camp, stage, day, round_=1, extra="", stages=None, version=None):
             "details": stage_details(stage, camp, extra), "status": "todo", "created": f"{day:%Y-%m-%d}T00:00:00Z",
             "campaign": camp["cid"], "stage": stage, "round": round_, "product": camp.get("product"),
             "camp_world": camp["world"], "topics": camp.get("topics", []), "context_chars": 14000,
-            "crew_version": version, "read": stage_reads(stage, camp, stages or {})}
+            "crew_version": version,
+            "read": list(dict.fromkeys(grounding(camp, stage) + stage_reads(stage, camp, stages or {})))}
 
 
 def camp_of(stages):

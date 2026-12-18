@@ -362,7 +362,7 @@ def advance(day, dry=False):
         if done and not pack:
             round_ = max(t.get("round", 1) for t in stages.values())
             path = write_pack(cid, stages, round_) if not dry else f"(dry) {cid}"
-            add({"id": f"{cid}-pack-r{round_}", "world": "marketing", "status": "review", "owner": "Lens", "kind": "copy",
+            add({"id": f"{cid}-pack-r{round_}", "world": "marketing", "priority": "P1", "status": "review", "owner": "Lens", "kind": "copy",   # every queue task has a priority (test_runner)
                  "title": f"Marketing pack for legal review: posts, page and outreach ({cid})", "output": path,
                  "legal_gate": True, "campaign": cid, "stage": "pack", "round": round_, "product": camp.get("product"),
                  "camp_world": camp["world"], "created": f"{day:%Y-%m-%d}T00:00:00Z", "updated": f"{day:%Y-%m-%d}T00:00:00Z"})

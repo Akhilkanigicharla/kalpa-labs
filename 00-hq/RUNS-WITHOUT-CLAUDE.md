@@ -32,11 +32,24 @@ Claude is only used for *building and fixing* (threads, build sprint) and for 5 
 |---|---|---|---|---|
 | Live robot rooms refresh | 8× a day | Opus | `live-rooms.yml` already does the same push (green 17 Dec) and the Oracle timer now starts it on time | **Pause** (pure duplicate) |
 | Morning CEO brief (Kingdom game) | daily 07:47 IST | Sonnet | `worlds-health` 08:35 IST all-worlds note + `daily-brief` 21:00 IST on Telegram | **Pause** (game stats stop updating) |
-| Build sprint | every 2 h, 24×7 | Opus | Night-shift coder on Oracle 2 (free models, draft PRs) + agents | **Pause or cut to once a day**; it is building, not running |
-| Fact-check & audit | every 2 days | Opus | `kit-factcheck.yml`, Kalpa quality checks, agent reviews (free) | **Pause**; last run already failed on the usage limit |
+| Build sprint | every 2 h, 24×7 | Opus | Night-shift coder on Oracle 2 (free models, draft PRs) + `coder-backup.yml` + agents | **Pause**; it is building, not running |
+| Fact-check & audit | every 2 days | Opus | `facts-audit.yml` (free models, every 2 days) | **Pause**; last run already failed on the usage limit |
 | Gold bot demo week review | Fridays 18:00 IST | default | `gold-demo-daily.yml` now sends the full report on Fridays 22:00 IST | **Delete** after one Friday of the new report |
 | Gold 6-month report | once, 25 May 2027 | Opus | keep (one run) | keep |
 | Claude's own morning brief + check-ins | daily + 5× a day | app | Telegram notes above cover the worlds | keep (this is how Claude talks to you) |
+
+## Free backups for the paused Claude tasks (18 Dec 2026, Akhil: "Yes build it I will pause those")
+
+The Oracle timer is the first clock; when a job fails in 2 hourly checks in a row, `worlds-health` starts it from GitHub
+with GitHub's own token and tells Akhil on Telegram. Free runners and free models only; no Claude usage anywhere.
+
+| Paused Claude task | Free job now doing it | First clock | Backup when it fails twice |
+|---|---|---|---|
+| Live robot rooms refresh | `live-rooms.yml` (D1 push) | Oracle timer, every 2 h 08:41-22:41 IST | GitHub starts `live-rooms.yml` (cooldown 2 h) |
+| Morning CEO brief | `worlds-health` all-worlds note | Oracle timer 08:35 IST | GitHub cron 08:33 IST, then any hourly check after 09:30 IST sends it |
+| Build sprint | night-shift coder (`00-hq/oracle-coder`, free OpenRouter models, draft PRs) | systemd on Oracle 2, 08:00 + 20:00 IST | `coder-backup.yml`: same coder on a GitHub runner (cooldown 12 h) |
+| Fact-check & audit | `facts-audit.yml` + `00-hq/tools/free_audit.py` (Gemini with Google Search → Groq → OpenRouter) | Oracle timer, even days 12:05 IST | GitHub starts it when it has not run for 50 h (cooldown 24 h) |
+| (the clock itself) | Oracle `kalpa-timer` | systemd every 5 min | GitHub starts `agents.yml` when the timer has started nothing for 2 h |
 
 ## The new pieces (18 Dec 2026)
 

@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
-import { createOrder, verifyPayment, payPage, product, unlockSig, signature, checkUnlock, restoreUnlock, ready } from "../netlify/functions/_apps/pay-core.mjs";
+import { createOrder, verifyPayment, payPage, product, unlockSig, signature, checkUnlock, restoreUnlock, ready, unlockKey } from "../netlify/functions/_apps/pay-core.mjs";
 
 const UK = "u".repeat(40); // APP_UNLOCK_SECRET in tests
 const env = { RAZORPAY_KEY_ID: "rzp_test_abc123", RAZORPAY_KEY_SECRET: "s3cret", APP_UNLOCK_SECRET: UK };
@@ -28,6 +28,8 @@ function fakeRzp({ order, payment } = {}) {
   f.calls = calls;
   return f;
 }
+
+const noNet = async () => new Response("{}", { status: 503 });   // the payment company is not reachable in these checks
 
 test("catalog: prices Akhil approved on 12 Dec; photo offers on sale (abroad waits for PayPal keys)", () => {
   assert.equal(product("photo-in").amount, 9900); assert.equal(product("photo-in").currency, "INR"); assert.equal(product("photo-in").on_sale, true);
@@ -154,26 +156,32 @@ async function realUnlock() {
   return (await r.json()).unlock;
 }
 
-test("switched off until APP_UNLOCK_SECRET is set: no order, no verify, no restore, the page takes no money", async () => {
-  assert.equal(ready(rzpOnly), false); assert.equal(ready(env), true);
-  assert.equal(ready({ ...env, APP_UNLOCK_SECRET: "short" }), false, "a short secret does not count");
+test("one payment setup: the existing Razorpay keys switch the apps on, no extra secret; no keys means no money taken", async () => {
+  assert.equal(ready(rzpOnly), true, "the Razorpay keys already in Netlify are enough (18 Dec 2026)");
+  assert.equal(ready(env), true);
+  const derived = unlockKey(rzpOnly);
+  assert.match(derived, /^[a-f0-9]{64}$/); assert.notEqual(derived, rzpOnly.RAZORPAY_KEY_SECRET);
+  assert.equal(unlockKey(rzpOnly), derived, "stable across function copies");
+  assert.equal(unlockKey({ ...rzpOnly, APP_UNLOCK_SECRET: "short" }), derived, "a short secret is ignored");
+  assert.equal(unlockKey(env), UK, "a set APP_UNLOCK_SECRET still wins");
+  const none = {};
   const f = fakeRzp();
-  assert.equal((await createOrder(post({ item: "photo-in", age: "yes" }), { env: rzpOnly, fetchImpl: f, ip: ip() })).status, 503);
-  assert.equal((await verifyPayment(post(verifyBody()), { env: rzpOnly, fetchImpl: f, ip: ip() })).status, 503);
-  assert.equal((await restoreUnlock(rst({ payment_id: "pay_XYZ789", unlocks: "photo" }), { env: rzpOnly, fetchImpl: f, ip: ip() })).status, 503);
-  assert.equal((await checkUnlock(chk({ item: "photo", pid: "pay_XYZ789", exp: NOW, sig: "a".repeat(64) }), { env: rzpOnly, ip: ip() })).status, 503);
+  assert.equal((await createOrder(post({ item: "photo-in", age: "yes" }), { env: none, fetchImpl: f, ip: ip() })).status, 503);
+  assert.equal((await verifyPayment(post(verifyBody()), { env: none, fetchImpl: f, ip: ip() })).status, 503);
+  assert.equal((await restoreUnlock(rst({ payment_id: "pay_XYZ789", unlocks: "photo" }), { env: none, fetchImpl: f, ip: ip() })).status, 503);
+  assert.equal((await checkUnlock(chk({ item: "photo", pid: "pay_XYZ789", exp: NOW, sig: "a".repeat(64) }), { env: none, fetchImpl: noNet, ip: ip() })).status, 503);
   assert.equal(f.calls.length, 0);
-  const html = await payPage("photo-in", { env: rzpOnly, nonce: "N", ip: ip() }).text();
+  const html = await payPage("photo-in", { env: none, nonce: "N", ip: ip() }).text();
   assert.match(html, /Payments open soon/);
   assert.doesNotMatch(html, /checkout\.razorpay\.com/); assert.doesNotMatch(html, /id="rpid"/);
 });
 
 test("unlock check: a real unlock passes; the audit's hand-typed line and old-style or edited unlocks are refused", async () => {
   const u = await realUnlock();
-  const ok = await (await checkUnlock(chk(u), { env, ip: ip(), now: NOW })).json();
+  const ok = await (await checkUnlock(chk(u), { env, fetchImpl: noNet, ip: ip(), now: NOW })).json();
   assert.deepEqual(ok, { ok: true, item: "photo", exp: u.exp });
   // the exact line from the audit (row 6): any 32 hex chars and exp 0 used to give clean photos for ever
-  const typed = await checkUnlock(chk({ item: "photo", pid: "pay_AAAAAA", exp: 0, sig: "0".repeat(32) }), { env, ip: ip(), now: NOW });
+  const typed = await checkUnlock(chk({ item: "photo", pid: "pay_AAAAAA", exp: 0, sig: "0".repeat(32) }), { env, fetchImpl: noNet, ip: ip(), now: NOW });
   assert.equal(typed.status, 400);
   for (const bad of [
     { ...u, sig: "0".repeat(64) },                                  // made-up signature
@@ -181,16 +189,16 @@ test("unlock check: a real unlock passes; the audit's hand-typed line and old-st
     { ...u, pid: "pay_SOMEONE1" },                                  // another payment ID
     { ...u, item: "naming-kit" },                                   // another app
     { ...u, sig: createHmac("sha256", "s3cret").update(`photo|${u.pid}|${u.exp}`).digest("hex") }, // signed with the Razorpay secret
-  ]) assert.deepEqual(await (await checkUnlock(chk(bad), { env, ip: ip(), now: NOW })).json(), { ok: false });
+  ]) assert.deepEqual(await (await checkUnlock(chk(bad), { env, fetchImpl: noNet, ip: ip(), now: NOW })).json(), { ok: false });
   // exp 0 ("no end") is refused for a 30-day offer even when signed with the right key
   const forever = { item: "photo", pid: "pay_XYZ789", exp: 0 }; forever.sig = unlockSig(forever, UK);
-  assert.equal((await (await checkUnlock(chk(forever), { env, ip: ip(), now: NOW })).json()).ok, false);
+  assert.equal((await (await checkUnlock(chk(forever), { env, fetchImpl: noNet, ip: ip(), now: NOW })).json()).ok, false);
   // a lifetime offer (naming kit, days 0) may have exp 0
   const kit = { item: "naming-kit", pid: "pay_XYZ789", exp: 0 }; kit.sig = unlockSig(kit, UK);
-  assert.equal((await (await checkUnlock(chk(kit), { env, ip: ip(), now: NOW })).json()).ok, true);
-  const old = await (await checkUnlock(chk(u), { env, ip: ip(), now: u.exp + 1 })).json();
+  assert.equal((await (await checkUnlock(chk(kit), { env, fetchImpl: noNet, ip: ip(), now: NOW })).json()).ok, true);
+  const old = await (await checkUnlock(chk(u), { env, fetchImpl: noNet, ip: ip(), now: u.exp + 1 })).json();
   assert.equal(old.ok, false); assert.equal(old.expired, true);
-  assert.equal((await checkUnlock(new Request("https://x/", { method: "GET" }), { env, ip: ip() })).status, 405);
+  assert.equal((await checkUnlock(new Request("https://x/", { method: "GET" }), { env, fetchImpl: noNet, ip: ip() })).status, 405);
 });
 
 test("restore by payment ID gives the same unlock the payment gave; refuses other apps, unknown IDs, pending and ended payments", async () => {

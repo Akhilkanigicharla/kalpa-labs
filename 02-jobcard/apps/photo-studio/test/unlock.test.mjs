@@ -20,7 +20,7 @@ const razorpay = async (url) => {
 // The Kalpa server, faked at the network edge only: requests go to the real handlers.
 const kalpa = (e = env, now = NOW) => async (url, init) => {
   const req = new Request('https://kalpalabs.dpdns.org' + url, init);
-  if (url === '/apps/api/unlock') return serverCheck(req, { env: e, ip: ip(), now });
+  if (url === '/apps/api/unlock') return serverCheck(req, { env: e, fetchImpl: razorpay, ip: ip(), now });
   if (url === '/apps/api/restore') return serverRestore(req, { env: e, fetchImpl: razorpay, ip: ip(), now });
   throw new Error('unexpected ' + url);
 };
@@ -66,7 +66,7 @@ test('offline or server not switched on: not paid, and the app knows to say "che
   const s = mem({ 'kalpa-unlock:photo': JSON.stringify(u) });
   const offline = await checkUnlock(s, { fetchImpl: async () => { throw new TypeError('Failed to fetch'); }, now: NOW });
   assert.equal(offline.paid, false); assert.equal(offline.why, 'offline');
-  const off = await checkUnlock(s, { fetchImpl: kalpa({ RAZORPAY_KEY_ID: 'rzp_test_abc123', RAZORPAY_KEY_SECRET: 's3cret' }), now: NOW });
+  const off = await checkUnlock(s, { fetchImpl: kalpa({}), now: NOW });   // no Razorpay keys on the server: payments off
   assert.equal(off.paid, false); assert.equal(off.why, 'off');
 });
 

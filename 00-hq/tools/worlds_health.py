@@ -32,12 +32,12 @@ ICON = {"ok": "✅", "warn": "⚠️", "down": "❌"}
 RANK = {"ok": 0, "warn": 1, "down": 2}
 
 
-def http(url, headers=None, timeout=25):
+def http(url, headers=None, timeout=25, limit=200000):
     """(status, body). status 0 = could not connect. Never raises, never echoes headers (they may hold keys)."""
     req = urllib.request.Request(url, headers={"User-Agent": "kalpa-worlds-health", **(headers or {})})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
-            return r.status, r.read(200000).decode("utf-8", "replace")
+            return r.status, r.read(limit).decode("utf-8", "replace")
     except urllib.error.HTTPError as e:
         return e.code, ""
     except Exception as e:  # DNS, timeout, TLS
@@ -92,7 +92,9 @@ PROVIDERS = {  # url, env key, header builder. Listing models or reading key inf
     "openrouter": ("https://openrouter.ai/api/v1/key", "OPENROUTER_API_KEY", lambda k: {"Authorization": f"Bearer {k}"}),
     "groq": ("https://api.groq.com/openai/v1/models", "GROQ_API_KEY", lambda k: {"Authorization": f"Bearer {k}"}),
     "gemini": ("https://generativelanguage.googleapis.com/v1beta/models?pageSize=1", "GEMINI_API_KEY", lambda k: {"x-goog-api-key": k}),
-    "cloudflare": ("https://api.cloudflare.com/client/v4/accounts/{acct}/ai/models/search?per_page=1", "CLOUDFLARE_API_TOKEN",
+    # Account-owned tokens verify under the account, user tokens under /user; either answering 200 = the token is valid.
+    "cloudflare": (["https://api.cloudflare.com/client/v4/accounts/{acct}/tokens/verify",
+                    "https://api.cloudflare.com/client/v4/user/tokens/verify"], "CLOUDFLARE_API_TOKEN",
                    lambda k: {"Authorization": f"Bearer {k}"}),
 }
 
@@ -102,11 +104,15 @@ def check_provider(c, env, get=http):
     key = env.get(key_name, "")
     if not key:
         return "key not set for this check"
-    if "{acct}" in url:
-        if not env.get("CLOUDFLARE_ACCOUNT_ID"):
-            return "account id not set for this check"
-        url = url.format(acct=env["CLOUDFLARE_ACCOUNT_ID"])
-    status, _ = get(url, headers=hdr(key))
+    status = 0
+    for u in ([url] if isinstance(url, str) else url):
+        if "{acct}" in u:
+            if not env.get("CLOUDFLARE_ACCOUNT_ID"):
+                continue
+            u = u.format(acct=env["CLOUDFLARE_ACCOUNT_ID"])
+        status, _ = get(u, headers=hdr(key))
+        if status == 200:
+            break
     if status == 200:
         return None
     if status in (401, 403):
@@ -230,7 +236,7 @@ def format_daily(results, now):
 def github_runs(repo, token, file):
     url = f"https://api.github.com/repos/{repo}/actions/workflows/{file}/runs?branch=main&per_page=30"
     hdr = {"Accept": "application/vnd.github+json", **({"Authorization": f"Bearer {token}"} if token else {})}
-    status, body = http(url, hdr)
+    status, body = http(url, hdr, limit=20_000_000)  # each run is ~8 KB of JSON: a 200 KB cut broke the parse (18 Dec PR run)
     if status != 200:
         raise RuntimeError(f"GitHub API HTTP {status}")
     return json.loads(body).get("workflow_runs", [])

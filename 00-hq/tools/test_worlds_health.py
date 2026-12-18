@@ -55,6 +55,12 @@ check("key refused" in wh.check_provider({"provider": "groq"}, env, pget), "groq
 check("quota" in wh.check_provider({"provider": "gemini"}, env, pget), "gemini 429")
 check("k" not in seen["url"].split("?")[0][-2:] and seen["h"] == {"x-goog-api-key": "k"}, "gemini key goes in a header, not the URL")
 check(wh.check_provider({"provider": "cloudflare"}, env, pget) is None and "/accounts/acc/" in seen["url"], "cloudflare uses the account id")
+cf = []
+def cfget(url, headers=None, timeout=25):
+    cf.append(url)
+    return (200, "{}") if "/user/" in url else (401, "")
+check(wh.check_provider({"provider": "cloudflare"}, env, cfget) is None and len(cf) == 2, "cloudflare user token verifies under /user")
+check(wh.check_provider({"provider": "cloudflare"}, {"CLOUDFLARE_API_TOKEN": "t"}, cfget) is None, "cloudflare without account id still checks /user")
 check(wh.check_provider({"provider": "groq"}, {}, pget) == "key not set for this check", "missing key")
 
 # extra

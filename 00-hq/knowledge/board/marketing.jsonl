@@ -7,3 +7,4 @@
 {"at": "2026-12-18T15:20:42+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b3-2026w51b-brief", "to": "Sutradhar", "note": "Janata -> Sutradhar"}
 {"at": "2026-12-18T15:23:09+00:00", "team": "marketing", "kind": "start", "ref": "M-b3-tracker-2026w51", "to": "advisory", "note": "campaign started for b3-tracker on Akhil's ask (passed the production-grade check, PR 120)"}
 {"at": "2026-12-18T15:50:27+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b3-2026w51b-proof", "to": "Scout", "note": "Sutradhar -> Scout"}
+{"at": "2026-12-18T16:16:11+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b3-2026w51b-hooks", "to": "Ankush", "note": "Scout -> Ankush"}

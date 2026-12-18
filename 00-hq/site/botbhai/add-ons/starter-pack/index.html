@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BotBhai Starter pack: WhatsApp link, QR poster, Google</title><meta name="description" content="A one-time ₹999 pack for salons, gyms and real estate agents: a WhatsApp chat link, a counter QR poster, quick replies and a Google Business Profile tidy-up.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-SkoTp8LAY1KoXvqJuusGIF1uMWhSaSfj9cp2IU7dpFo=' 'self'; script-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-vXTMRCkZEaeiJRyje5DDzNw0Yk1MKDySRT12zgniVI0=' 'self'; script-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark"><link rel="canonical" href="https://kalpalabs.dpdns.org/botbhai/add-ons/starter-pack/">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:title" content="BotBhai Starter pack: WhatsApp link, QR poster, Google"><meta property="og:description" content="A one-time ₹999 pack for salons, gyms and real estate agents: a WhatsApp chat link, a counter QR poster, quick replies and a Google Business Profile tidy-up.">
@@ -47,6 +47,8 @@
 @font-face{font-family:"Anek Latin";src:url(/fonts/anek-latin-latin-700-normal.woff) format("woff");font-weight:700;font-display:swap}
 @font-face{font-family:"Anek Telugu";src:url(/fonts/anek-telugu-telugu-400-normal.woff) format("woff");font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC}
 *{box-sizing:border-box}
+/* keeps anything scrolled into view clear of the free-plan host badge in the bottom-right corner (64 px) */
+html{scroll-padding-bottom:80px}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--f-body);overflow-wrap:anywhere}
 a{color:var(--accent)}
 a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
@@ -79,7 +81,7 @@ p{margin:0 0 8px}
 .item{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 16px;padding:20px;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-m);color:var(--fg);text-decoration:none;transition:border-color .15s cubic-bezier(.2,.8,.2,1)}
 @media (hover:hover){.item:hover{border-color:var(--accent)}.item:hover h3{color:var(--accent)}}
 .item p{grid-column:1;margin:0;color:var(--muted);font-size:15px;line-height:1.45}
-.item .amt{grid-column:1;font-weight:600;font-variant-numeric:tabular-nums;margin-top:4px}
+.item .amt{grid-column:1;font-weight:600;font-variant-numeric:tabular-nums;margin-top:4px;line-height:1.4}
 .item .amt small{font-weight:400;color:var(--muted);font-size:14px}
 .item .chev{grid-column:2;grid-row:1/span 3;width:20px;height:20px;color:var(--muted)}
 ul.ticks{list-style:none;padding:0;margin:0;display:grid;gap:12px}
@@ -102,7 +104,7 @@ details[open] summary::after{transform:rotate(45deg)}
 details p{margin:0;padding:0 0 16px;color:var(--muted)}
 .end{margin-top:40px}
 .after{margin-top:16px}
-footer{border-top:1px solid var(--rule);background:var(--panel);padding:24px 0 calc(40px + env(safe-area-inset-bottom))}
+footer{border-top:1px solid var(--rule);background:var(--panel);padding:24px 0 calc(80px + env(safe-area-inset-bottom))}
 footer ul{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;gap:0 20px}
 footer ul a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--fg);text-decoration:none}
 footer .note{margin:4px 0}

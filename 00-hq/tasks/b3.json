@@ -3258,7 +3258,7 @@
   "priority": "P2",
   "status": "todo",
   "created": "2026-12-18T03:10:00Z",
-  "tries": 0,
+  "tries": 1,
   "kind": "long",
   "context_chars": 30000,
   "min_items": 5,
@@ -3269,15 +3269,23 @@
   ],
   "title": "A418 goldfish review: TS DSC SGT Part VIII memory notes 16-20 (English academic standards and discourses, lesson planning, CPD, ICT, evaluation and tests)",
   "details": "The excerpt holds 5 notes, each with 'en' and 'te'. Read as a D.El.Ed/B.Ed English methods lecturer (TS DSC SGT level). Write exactly 5 numbered rows, one per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu is not natural or does not match the English. Do not invent errors; write ok when it is right.",
-  "updated": "2026-12-18T02:44:20Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-18T02:50:33Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 3,
+   "complete": 2,
+   "rules": 5
+  },
+  "vigil_notes": "FIX:\n- Expand each numbered point into a short review paragraph (2‑3 sentences) summarising the key content and its relevance for teachers.\n- Add an introductory sentence explaining that this is a review of TS DSC SGT Part VIII memory notes (sections 16‑20).\n- Ensure the review is written in plain English (or the allowed mixed language) without placeholder “ok” markers.\n- Remove the “| none |” column as it adds no value; keep only the topic, verification status, and brief commentary.\n- Verify that any additional statements (e.g., “useful for lesson planning”) are derived from the repo text; if not, mark them as UNVERIFIED."
  },
  {
   "world": "b3",
   "priority": "P2",
   "status": "todo",
   "created": "2026-12-18T03:10:00Z",
-  "tries": 0,
+  "tries": 1,
   "kind": "long",
   "context_chars": 30000,
   "min_items": 5,
@@ -3288,7 +3296,15 @@
   ],
   "title": "A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' lines 26-30",
   "details": "Exact lines: 26 'Mathematics: Instructional material and Resources in Mathematics: Learning Resources from Immediate Environment and various sources including digital - Mathematics Kits - Mathematics club - Mathematics Lab – Mathematics Library - Mathematics Corner – Resource Centre - Mathematics Modelling'; 27 'Mathematics: Planning for Teaching Learning Mathematics: Professional preparation of the Teacher – Mapping and mobilisation of Resources for planning – Annual/ Year Plan - Elements of Unit Plan, Lesson Plan/Period plan - Steps in the Lesson Plan/Period plan – Herbartian Steps – SCERT Model – Classroom Observation'; 28 'Mathematics: Assessment and Evaluation of Learning Mathematics: Measurement, Assessment and Evaluation - Types of Evaluation: Prognostic, Diagnostic, Formative, Summative - Continuous and Comprehensive Evaluation (CCE) – Assessment for Learning - Assessment of Learning – Tools of Formative Assessment and Summative Assessment – Designing and Administration of Scholastic Achievement Test (SAT) - Weightage Tables and Blueprint – Types of Test Items: Essay, Short Answer, Very Short Answer, Objective types - Principles of Valuation – Analysis of Achievement Test - Characteristics of good Test - Recording and Reporting – Measures of Students' Achievement – Marks - Grading System – CCE/Cumulative Record – Journal writing – Assessment Framework, Purpose of Assessment, Learning Indicators (LI) - Diagnostic and Remedial Teaching'; 29 'Mathematics: The Mathematics Teacher: Characteristics, Role, Professional Development, Vision, Action Research'; 30 'Mathematics: Curriculum and Text Book: Recommendations of NCF-2005 and APSCF-2011 on Mathematics Curriculum - Recommendations of NCF-2023 on Mathematics Education - Mathematics Curriculum Development and Organisation - Principles and Approaches – Logical and Psychological, Topical, Concentric, Spiral approaches – Review of Mathematics Text Book – Transaction of Text Book – Classroom Environment and Teaching Learning Process'. For each line give 3-5 rows: n | line (first 40 chars) | fact (D.El.Ed methodology as in Telangana SCERT textbooks; names and years only if sure) | source URL or UNVERIFIED. No invented years.",
-  "updated": "2026-12-18T02:46:29Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-18T02:52:47Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 5
+  },
+  "vigil_notes": "FIX:\n- Draft does not address the requested \"lines 26-30\" of Part VIII Teaching Methodology; it gives a generic 19-row Mathematics list instead.\n- Repo file (ts-dsc-sgt.json) only contains Parts I–VII; Part VIII is absent, so note that lines 26-30 cannot be verified from provided source.\n- Each fact must be tied to a specific line number or marked \"not in provided syllabus\" rather than a generic UNVERIFIED table.\n- Keep only facts that appear in the repo file (e.g., NCF-2005, NCFSE-2023, CCE, Herbartian steps are mentioned in Part II topics) and mark others UNVERIFIED with line reference.\n- Limit to 5 rows max per Kalpa output rule; focus on the exact lines asked."
  }
 ]

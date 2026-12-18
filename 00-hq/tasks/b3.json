@@ -3194,7 +3194,7 @@
   "priority": "P2",
   "status": "todo",
   "created": "2026-12-18T02:30:00Z",
-  "tries": 1,
+  "tries": 2,
   "kind": "long",
   "context_chars": 30000,
   "min_items": 5,
@@ -3205,16 +3205,16 @@
   ],
   "title": "A418 goldfish review: TS DSC SGT Part VIII memory notes 11-15 (English LSRW, methods and remedial teaching, structures and vocabulary, TLM, curriculum and textbooks)",
   "details": "The excerpt holds 5 notes, each with 'en' and 'te'. Read as a D.El.Ed/B.Ed English methods lecturer (TS DSC SGT level). Write exactly 5 numbered rows, one per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu is not natural or does not match the English. Do not invent errors; write ok when it is right.",
-  "updated": "2026-12-18T01:54:05Z",
+  "updated": "2026-12-18T02:20:46Z",
   "model": "gemini-3.5-flash-lite",
-  "vmodel": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-120b",
   "scores": {
    "accuracy": 5,
-   "usefulness": 3,
+   "usefulness": 2,
    "complete": 2,
    "rules": 5
   },
-  "vigil_notes": "FIX:\n*   Draft is a metadata index, not the \"memory notes\" requested; include the actual content from the repo files.\n*   Missing Telugu translations for the 5 topics which are present in the repo and required for the notes.\n*   \"Rating: 5 out of 5\" is an invented result/opinion not found in repo files; remove or mark UNVERIFIED.\n*   \"Precise mapping to D.El.Ed/B.Ed exam requirements\" is an unverified claim not in the provided repo files.\n*   Ensure the output format matches the \"memory notes\" style (lists of 5 max) rather than a table of file references."
+  "vigil_notes": "FIX:\n- Replace the checklist with a concise review that summarizes each memory note (LSRW, methods & remedial teaching, structures & vocabulary, TLM, curriculum & textbooks).  \n- Include key points from the repo JSON (e.g., LSRW skill definitions, major teaching approaches, structure‑drill steps, TLM types, curriculum principles).  \n- Keep the review short (max 5 bullet points) and in plain English (or Telugu if requested).  \n- Ensure no invented pricing or sale language is added.  \n- Verify that each bullet accurately reflects the verified content from the repo files."
  },
  {
   "world": "b3",

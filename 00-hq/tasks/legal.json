@@ -492,14 +492,14 @@
   "playbook": "sebi-data-guard",
   "kind": "legal",
   "context_chars": 20000,
-  "updated": "2026-12-18T18:52:03Z",
-  "model": "gemini-3.8-flash",
+  "updated": "2026-12-18T19:19:46Z",
+  "model": "gemini-3.5-flash-lite",
   "vmodel": "facts_check",
   "lint_last": [
-   "line 4: the quoted words \"If the browser can only do server recognition, Say\" are not in the file reviewed; copy them exactly or drop the finding"
+   "line 5: the quoted words \"verifiable parental consent before processing a ch\" are not in the file reviewed; copy them exactly or drop the finding"
   ],
-  "tries": 1,
-  "vigil_notes": "FIX:\n- line 4: the quoted words \"If the browser can only do server recognition, Say\" are not in the file reviewed; copy them exactly or drop the finding"
+  "tries": 2,
+  "vigil_notes": "FIX:\n- line 5: the quoted words \"verifiable parental consent before processing a ch\" are not in the file reviewed; copy them exactly or drop the finding"
  },
  {
   "id": "L-M-tips-b3-2026w51-pack-r1",
@@ -545,7 +545,9 @@
   "context_chars": 16000,
   "status": "todo",
   "created": "2026-12-19T00:00:00Z",
-  "source_task": "M-tips-b3-2026w51b-pack-r1"
+  "source_task": "M-tips-b3-2026w51b-pack-r1",
+  "updated": "2026-12-18T19:21:41Z",
+  "last_error": "vigil unavailable"
  },
  {
   "id": "L-M-tips-b3-2026w51b-backcheck",

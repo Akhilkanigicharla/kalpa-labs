@@ -3179,7 +3179,7 @@
   "owner": "Echo",
   "title": "Daily study tip post for exam-kit students (English + Telugu)",
   "details": "One short, friendly 'how to remember' tip (spaced recall, active recall, chunking etc.) for an AP/TS state, bank or central govt exam, in English and Telugu script. Do NOT name Japanese/Chinese methods or use their words. No syllabus facts unless they are in the repo files.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "03-kits/README.md",
    "03-kits/PLAN.md"
@@ -3197,7 +3197,9 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b3-tip-20261218.md"
+  "output": "00-hq/knowledge/R-b3-tip-20261218.md",
+  "reviewed": "2026-12-18T06:38:10Z",
+  "review_note": "Telugu line 2 uses rabattandi (extract) where it means rayandi (write it down); English fine"
  },
  {
   "world": "b3",
@@ -3287,7 +3289,7 @@
  {
   "world": "b3",
   "priority": "P2",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-18T03:10:00Z",
   "tries": 2,
   "kind": "long",
@@ -3309,7 +3311,9 @@
    "complete": 4,
    "rules": 5
   },
-  "output": "00-hq/knowledge/K436.md"
+  "output": "00-hq/knowledge/K436.md",
+  "reviewed": "2026-12-18T06:38:10Z",
+  "review_note": "no facts: says lines 26-30 are not in the repo file; agent was not given the line text, so the row needs the line text in its prompt"
  },
  {
   "world": "b3",
@@ -3319,7 +3323,7 @@
   "min_items": 5,
   "owner": "Goldfish",
   "id": "K437",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-18T04:50:00Z",
   "tries": 1,
   "read": [
@@ -3336,7 +3340,9 @@
    "usefulness": 5,
    "complete": 5,
    "rules": 5
-  }
+  },
+  "reviewed": "2026-12-18T06:38:10Z",
+  "review_note": "goldfish read of notes 21-25: all 5 ok, matches the file"
  },
  {
   "world": "b3",
@@ -3364,5 +3370,41 @@
    "complete": 4,
    "rules": 5
   }
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "kind": "long",
+  "context_chars": 30000,
+  "min_items": 5,
+  "status": "queued",
+  "created": "2026-12-18T07:15:00Z",
+  "tries": 0,
+  "owner": "Goldfish",
+  "id": "K439",
+  "read": [
+   "03-kits/exam-kits/memory/ts-dsc-sgt.json#L854-L880"
+  ],
+  "title": "A418 goldfish review: TS DSC SGT Part VIII memory notes 26-30 (Maths resources, planning, assessment, the teacher, curriculum and textbook)",
+  "details": "The excerpt holds 5 notes, each with 'en' and 'te'. Read as a D.El.Ed/B.Ed Maths methods lecturer (TS DSC SGT level). Write exactly 5 numbered rows, one per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Check the item-analysis formulas and the FA marks. Also say if the Telugu is not natural or does not match the English. Do not invent errors; write ok when it is right.",
+  "output": "00-hq/knowledge/K439.md"
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "kind": "long",
+  "context_chars": 30000,
+  "min_items": 5,
+  "status": "queued",
+  "created": "2026-12-18T07:15:00Z",
+  "tries": 0,
+  "owner": "Echo",
+  "id": "K440",
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sgt.json"
+  ],
+  "title": "A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' lines 36-40 (Science assessment, EVS)",
+  "details": "Exact lines: 36 'Science: Assessment and Evaluation: Assessment and Evaluation – definition, need and importance; Continuous and Comprehensive Evaluation context; Assessment of Process skills; Rubrics; Teaching Readiness and planning of teaching Science'; 37 'Social Studies: Concept, nature, scope and significance of Environmental Studies (Science & Social Studies) and its historical development, EVS an Integrated subject'; 38 'Social Studies: Values, aims, and objectives of teaching EVS, Academic standards / Learning outcomes of teaching EVS'; 39 'Social Studies: Development of EVS Curriculum and Textbooks, its Classroom transaction'; 40 'Social Studies: Planning for effective instruction in EVS, different plans and designing learning experiences, multi grade/class teaching, Teacher qualities, roles and responsibilities in view of development of innate abilities among children'. Write exactly 5 numbered rows, one per line: n | line (first 40 chars) | key facts a DSC SGT candidate must know (D.El.Ed methodology as in Telangana SCERT books; names and years only if sure) | source URL or UNVERIFIED. The line text is given above, so never answer that the line is missing.",
+  "output": "00-hq/knowledge/K440.md"
  }
 ]

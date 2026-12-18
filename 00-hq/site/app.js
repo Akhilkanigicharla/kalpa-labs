@@ -150,7 +150,7 @@ const now=()=>new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-di
 const toEnd=()=>requestAnimationFrame(()=>{chat.scrollTop=chat.scrollHeight;}); // scroll on the next frame: no forced layout mid-build (A302)
 function bubble(t,side){const m=document.createElement('div');m.className='msg '+side;m.textContent=t;const tm=document.createElement('time');tm.textContent=now()+(side==='out'?' ✓✓':'');m.append(tm);chat.append(m);toEnd();return m;}
 function typing(){const ty=document.createElement('div');ty.className='typing';ty.setAttribute('aria-label','typing');ty.innerHTML='<i></i><i></i><i></i>';chat.append(ty);toEnd();return ty;}
-function clean(s){return String(s||'').replace(/\*\*(.+?)\*\*/g,'$1').replace(/^#+\s*/gm,'').replace(/\u2011/g,'-').replace(/\u202f/g,' ').trim();}
+function clean(s){return String(s||'').replace(/\*\*(.+?)\*\*/g,'$1').replace(/^#+\s*/gm,'').replace(/(^|\n)[ \t]*[*\-][ \t]+/g,'$1• ').replace(/[ \t]+\*[ \t]+(?=\p{L})/gu,'\n• ').replace(/\u2011/g,'-').replace(/\u202f/g,' ').trim();}
 async function send(text){
  text=String(text||'').trim(); if(!text||busy) return; busy=true; setBusy();
  talked=true; bubble(text,'out'); const ty=typing(); const t0=Date.now();

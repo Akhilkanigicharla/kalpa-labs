@@ -174,5 +174,46 @@
   "camp_world": "b3",
   "created": "2026-12-18T00:00:00Z",
   "updated": "2026-12-18T00:00:00Z"
+ },
+ {
+  "id": "M-tips-b3-2026w51b-audience",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Janata",
+  "playbook": "mkt-audience",
+  "kind": "mkt_research",
+  "title": "Audience notes: M-tips-b3-2026w51b",
+  "details": "Follow your SOP. Write the audience notes for this card from the files only.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): A simple daily study routine for working aspirants; How to keep a study streak when you miss a day; Recall practice: close the book and write what you remember. Call to action: join the Kalpa Labs Telegram channel.\nTREND IDEAS (data from Nadi, the trend radar; use one only if a helpful study tip fits it; never state it as news): Staff Selection Commission; Graduate Aptitude Test in Engineering; Fundamental Rights in India; ChatGPT; भारत का संविधान.\nEXAMS COMING UP (Kalpa's checked calendar; for topic choice only, do not print dates): GATE 2027 CS; UPSC CSE 2027.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "review",
+  "created": "2026-12-18T00:00:00Z",
+  "campaign": "M-tips-b3-2026w51b",
+  "stage": "audience",
+  "round": 1,
+  "product": null,
+  "camp_world": "b3",
+  "topics": [
+   "A simple daily study routine for working aspirants",
+   "How to keep a study streak when you miss a day",
+   "Recall practice: close the book and write what you remember"
+  ],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/marketing/brands/b3.json",
+   "03-kits/README.md",
+   "00-hq/marketing/gtm/README.md",
+   "00-hq/marketing/CONTENT-PLAN.md"
+  ],
+  "updated": "2026-12-18T14:50:34Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 3,
+   "usefulness": 3,
+   "complete": 3,
+   "rules": 3
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/M-tips-b3-2026w51b-audience.md"
  }
 ]

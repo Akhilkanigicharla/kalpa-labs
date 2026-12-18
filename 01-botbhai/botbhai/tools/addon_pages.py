@@ -17,6 +17,15 @@ BASE = "https://kalpalabs.dpdns.org"
 HUB = "/botbhai/add-ons/"
 SLUGS = ("starter-pack", "win-back", "annual-plan", "website-glow-up")
 ASK = "Ask us for the price"
+LOGO = ('<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 56c5-2.5 11-3.5 18-3.5s13 1 18 3.5" fill="none" stroke="var(--bark)" stroke-width="2.5" stroke-linecap="round"/>'
+        '<path d="M29 55c1-6 1-12 0-18-3-3-7-4-11-4 4-1 8 0 11 2 0-3-1-6-3-8 3 1 5 4 6 7 1-3 3-6 6-7-2 2-3 5-3 8 3-2 7-3 11-2-4 0-8 1-11 4-1 6-1 12 0 18z" fill="var(--bark)"/>'
+        '<g fill="var(--accent)"><circle cx="32" cy="18" r="11"/><circle cx="19" cy="25" r="9"/><circle cx="45" cy="25" r="9"/></g>'
+        '<g fill="var(--leaf)"><circle cx="25" cy="15" r="7"/><circle cx="40" cy="15" r="7"/><circle cx="32" cy="27" r="7"/></g>'
+        '<g fill="var(--gold)"><circle cx="22" cy="21" r="2.6"/><circle cx="33" cy="12" r="2.6"/><circle cx="43" cy="22" r="2.6"/></g></svg>')
+TICK = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" '
+        'stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>')
+CHEV = ('<svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" '
+        'stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>')
 
 
 def rupees(n):
@@ -45,36 +54,65 @@ CSS_PAGE = """
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--f-body);overflow-wrap:anywhere}
 a{color:var(--accent)}
-.wrap{max-width:720px;margin:0 auto;padding:0 16px 40px}
-.hero{background:var(--hero);color:var(--hero-fg);padding:24px 0 16px}
-.hero .wrap{padding-bottom:0}
-.hero h1{font:400 30px/1.12 var(--f-display);margin:0 0 8px}
-.hero p{margin:4px 0;color:var(--hero-mute)}
-.hero a{color:var(--hero-fg)}
-.te{font-family:"Anek Telugu",var(--f-body);display:block;font-size:15px;color:var(--hero-mute)}
-.vine{height:10px;background:var(--vine)}
-.crumb{font-size:14px;margin:12px 0 0;min-height:44px;display:flex;align-items:center}
-.crumb a{min-height:44px;display:inline-flex;align-items:center}
-h2{font:400 22px/1.2 var(--f-display);margin:28px 0 8px}
-h3{font-size:17px;margin:0 0 4px}
-.card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-m);padding:16px;margin:10px 0;box-shadow:var(--shadow)}
-.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.price{font:600 28px/1.1 var(--f-body);font-variant-numeric:tabular-nums;color:var(--l1);margin:6px 0}
-.price.ask{font:700 18px/1.3 var(--f-body)}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+.bar{background:var(--panel);border-bottom:1px solid var(--rule)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.brand{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--fg);text-decoration:none;font:400 20px var(--f-display)}
+.brand svg{width:30px;height:30px;flex:none}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600;font-size:15px;text-decoration:none}
+.back::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg)}
+.head{padding:32px 0 8px}
+h1{font:400 clamp(32px,8vw,40px)/1.15 var(--f-display);margin:0 0 12px}
+.lead{font-size:18px;line-height:1.5;color:var(--muted);margin:0 0 4px;max-width:44ch}
+.te{font-family:"Anek Telugu",var(--f-body);display:block;font-size:16px;color:var(--muted)}
+main{padding-bottom:48px}
+h2{font:400 24px/1.2 var(--f-display);margin:40px 0 12px}
+h3{font-size:18px;line-height:1.3;margin:0}
+p{margin:0 0 8px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-m);padding:20px;margin:20px 0;box-shadow:var(--shadow)}
+.price{font:400 40px/1.1 var(--f-display);font-variant-numeric:tabular-nums;margin:0 0 4px}
+.price.ask{font:600 20px/1.3 var(--f-body)}
 .note{font-size:14px;color:var(--muted)}
-.btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 16px;border-radius:var(--r-s);background:var(--accent);color:var(--accent-fg);font-weight:700;text-decoration:none;margin-top:10px;text-align:center}
-.btn.alt{background:var(--panel);color:var(--accent);border:1px solid var(--accent)}
-ul.ticks,ol.steps{padding-left:24px}ul.ticks li,ol.steps li{margin:8px 0}
+.btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:999px;background:var(--accent);color:var(--accent-fg);font-weight:600;text-decoration:none;margin-top:16px;text-align:center;white-space:nowrap;transition:background-color .15s cubic-bezier(.2,.8,.2,1),transform .15s cubic-bezier(.2,.8,.2,1)}
+@media (hover:hover){.btn:hover{background:color-mix(in srgb,var(--accent) 88%,var(--fg))}}
+.more{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:8px;font-weight:600;text-decoration:none}
+.more::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+@media (hover:hover){.more:hover,.back:hover{text-decoration:underline;text-underline-offset:4px}}
+/* hub: each add-on is one tappable row (the whole card is the link), not a card with a button inside */
+.list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.item{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 16px;padding:20px;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-m);color:var(--fg);text-decoration:none;transition:border-color .15s cubic-bezier(.2,.8,.2,1)}
+@media (hover:hover){.item:hover{border-color:var(--accent)}.item:hover h3{color:var(--accent)}}
+.item p{grid-column:1;margin:0;color:var(--muted);font-size:15px;line-height:1.45}
+.item .amt{grid-column:1;font-weight:600;font-variant-numeric:tabular-nums;margin-top:4px}
+.item .amt small{font-weight:400;color:var(--muted);font-size:14px}
+.item .chev{grid-column:2;grid-row:1/span 3;width:20px;height:20px;color:var(--muted)}
+ul.ticks{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+ul.ticks li{display:grid;grid-template-columns:20px 1fr;gap:12px;align-items:start}
+ul.ticks svg{width:20px;height:20px;margin-top:2px;color:var(--accent)}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s;display:grid;gap:12px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start}
+ol.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--accent);color:var(--accent);font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{border-top:1px solid var(--rule);padding:10px 8px;text-align:left;vertical-align:top}
-th{font-weight:700}
+th{font-weight:600;font-size:14px;color:var(--muted)}
 td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
-details{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-s);margin:8px 0}
-summary{cursor:pointer;min-height:48px;display:flex;align-items:center;padding:8px 16px;font-weight:600}
-details p{margin:0;padding:0 16px 16px}
-footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:12px;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
-footer a{white-space:nowrap}
-footer .note{margin:6px 0}
+details{border-bottom:1px solid var(--rule)}
+details:first-of-type{border-top:1px solid var(--rule)}
+summary{cursor:pointer;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 24px/1 var(--f-display);color:var(--accent);transition:transform .15s cubic-bezier(.2,.8,.2,1)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0;padding:0 0 16px;color:var(--muted)}
+.end{margin-top:40px}
+.after{margin-top:16px}
+footer{border-top:1px solid var(--rule);background:var(--panel);padding:24px 0 calc(40px + env(safe-area-inset-bottom))}
+footer ul{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;gap:0 20px}
+footer ul a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--fg);text-decoration:none}
+footer .note{margin:4px 0}
+footer .note a{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.btn,.item,summary::after{transition:none}}
 """
 
 
@@ -188,6 +226,7 @@ def style_hash(style):
 def page(path, title, desc, h1, te, lead, body, ld):
     style = TOKENS.read_text().strip() + "\n" + CSS_PAGE
     url = BASE + path
+    back = "" if path == HUB else f'<a class="back" href="{HUB}">All add-ons</a>'
     csp = (f"default-src 'none'; style-src {style_hash(style)} 'self'; script-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; "
            "base-uri 'none'; form-action 'none'; object-src 'none'")
     return f"""<!DOCTYPE html>
@@ -202,14 +241,15 @@ def page(path, title, desc, h1, te, lead, body, ld):
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <style>{style}</style>
 <link rel="stylesheet" href="/tap.css"><script src="/tap.js" defer></script></head><body>
-<header class="hero"><div class="wrap"><h1>{esc(h1)}</h1>
-<p>{esc(lead)}</p><span class="te" lang="te">{esc(te)}</span></div></header><div class="vine" aria-hidden="true"></div>
+<header class="bar"><div class="wrap"><a class="brand" href="/">{LOGO}Kalpa Labs</a>{back}</div></header>
 <main class="wrap">
+<div class="head"><h1>{esc(h1)}</h1>
+<p class="lead">{esc(lead)}</p><span class="te" lang="te">{esc(te)}</span></div>
 {body}
 </main>
-<footer class="wrap"><p class="note">Kalpa Labs, Hyderabad · Udyam UDYAM-TS-02-0382711. BotBhai is for salons, gyms and real estate agents.</p>
-<p class="note"><a href="/privacy">Privacy notice</a>: we use your number only to reply to your request.</p>
-<p class="note"><a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a> for questions or help.</p></footer>
+<footer><div class="wrap"><ul aria-label="Footer"><li><a href="/">Kalpa Labs home</a></li><li><a href="{HUB}">All add-ons</a></li><li><a href="/privacy">Privacy notice</a></li></ul>
+<p class="note">Questions or help: <a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a>. We use your number only to reply to your request.</p>
+<p class="note">Kalpa Labs, Hyderabad · Udyam UDYAM-TS-02-0382711. BotBhai is for salons, gyms and real estate agents.</p></div></footer>
 </body></html>
 """
 
@@ -219,6 +259,14 @@ def price_block(o):
     if amount is None:
         return f'<p class="price ask">{ASK}</p><p class="note">{esc(unit.capitalize())}. Akhil replies on WhatsApp with the price.</p>'
     return f'<p class="price">{esc(amount)}</p><p class="note">{esc(unit.capitalize())}.</p>'
+
+
+def price_line(o):
+    """One line for the hub rows: the amount and its unit, or the ask line for a proposal."""
+    amount, unit = o["price"]
+    if amount is None:
+        return f'<span class="amt">{ASK}</span>'
+    return f'<span class="amt">{esc(amount)} <small>{esc(unit)}</small></span>'
 
 
 def cta(slug, o):
@@ -234,22 +282,24 @@ def org():
 def offer_page(slug, o):
     path = f"{HUB}{slug}/"
     lis = lambda xs: "".join(f"<li>{esc(x)}</li>" for x in xs)
+    ticks = lambda xs: "".join(f"<li>{TICK}<span>{esc(x)}</span></li>" for x in xs)
     table = ""
     if o.get("table"):
         rows = "".join(f'<tr><td>{esc(n)}</td><td class="n">{rupees(full)}</td><td class="n">{rupees(paid)}</td><td class="n">{rupees(save)}</td></tr>'
                        for n, full, paid, save in o["table"])
-        table = ('<h2>Yearly prices</h2><div class="card"><table><thead><tr><th scope="col">Plan</th><th scope="col">12 months monthly</th>'
+        table = ('<h2>Yearly prices</h2><div class="scroll"><table><thead><tr><th scope="col">Plan</th><th scope="col">12 months monthly</th>'
                  f'<th scope="col">Yearly</th><th scope="col">You save</th></tr></thead><tbody>{rows}</tbody></table>'
-                 '<p class="note">Setup fee is separate and paid once.</p></div>') if o["price"][0] else ""
+                 '</div><p class="note">Setup fee is separate and paid once.</p>') if o["price"][0] else ""
     faq = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in o["faq"])
-    body = (f'<p class="crumb"><a href="{HUB}">All BotBhai add-ons</a></p>'
-            f'<div class="card">{price_block(o)}{cta(slug, o)}</div>{table}'
-            f'<h2>What you get</h2><ul class="ticks">{lis(o["gets"])}</ul>'
-            f'<h2>What we need from you</h2><ul class="ticks">{lis(o["needs"])}</ul>'
+    # pro pass 18 Dec 2026: price and the one button first, then the details as plain text (no card in a card),
+    # one closing card with the same button and a quiet text link
+    body = (f'<div class="card">{price_block(o)}{cta(slug, o)}</div>{table}'
+            f'<h2>What you get</h2><ul class="ticks">{ticks(o["gets"])}</ul>'
+            f'<h2>What we need from you</h2><ul class="ticks">{ticks(o["needs"])}</ul>'
             f'<h2>How it works</h2><ol class="steps">{lis(o["steps"])}</ol>'
             f'<h2>Questions</h2>{faq}'
-            f'<div class="card"><h3>Want this for your business?</h3><p class="note">Leave your name and WhatsApp number. Akhil replies personally.</p>{cta(slug, o)}'
-            f'<a class="btn alt" href="/">See what BotBhai does</a></div>')
+            f'<div class="card end"><h3>Want this for your business?</h3><p class="note">Leave your name and WhatsApp number. Akhil replies personally.</p>{cta(slug, o)}'
+            f'<a class="more" href="/">See what BotBhai does</a></div>')
     svc = {"@type": "Service", "name": o["name"], "description": o["desc"], "provider": org(), "areaServed": "Hyderabad, India",
            "url": BASE + path}
     amount = o["price"][0]
@@ -263,13 +313,13 @@ def offer_page(slug, o):
 
 
 def hub_page(os_):
-    cards = "".join(f'<div class="card"><h3>{esc(o["name"])}</h3><p>{esc(o["card"])}</p>{price_block(o)}'
-                    f'<a class="btn alt" href="{HUB}{s}/">See the {esc(o["name"])}</a></div>' for s, o in os_.items())
-    body = ('<p class="crumb"><a href="/">Kalpa Labs home</a></p>'
-            '<p>BotBhai answers your customers, books slots and sends reminders. These add-ons help on their own or next to a BotBhai plan. '
-            'Every business starts with a free 14-day pilot, and nothing is billed before you say yes.</p>'
-            f'<h2>Add-ons</h2><div class="grid">{cards}</div>'
-            '<div class="card"><h3>Not sure which one?</h3><p class="note">Tell us about your business. Akhil replies personally on WhatsApp.</p>'
+    # pro pass 18 Dec 2026: each add-on is one tappable row (the whole row is the link, with a chevron)
+    rows = "".join(f'<li><a class="item" href="{HUB}{s}/"><h3>{esc(o["name"])}</h3><p>{esc(o["card"])}</p>{price_line(o)}{CHEV}</a></li>'
+                   for s, o in os_.items())
+    body = (f'<h2>Add-ons</h2><ul class="list">{rows}</ul>'
+            '<p class="note after">These help on their own or next to a BotBhai plan. Every BotBhai plan starts with a free '
+            '14-day pilot, and nothing is billed before you say yes.</p>'
+            '<div class="card end"><h3>Not sure which one?</h3><p class="note">Tell us about your business. Akhil replies personally on WhatsApp.</p>'
             '<a class="btn" href="/#signup">Ask Akhil</a></div>')
     ld = {"@context": "https://schema.org", "@graph": [org(), {"@type": "ItemList", "itemListElement": [
         {"@type": "ListItem", "position": i, "url": f"{BASE}{HUB}{s}/", "name": o["name"]} for i, (s, o) in enumerate(os_.items(), 1)]}]}

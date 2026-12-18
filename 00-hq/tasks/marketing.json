@@ -258,5 +258,31 @@
   },
   "tries": 1,
   "vigil_notes": "FIX:\n- Change “Free study tracker for 20 exams” to a verified claim (e.g., “Free study tracker for Telugu state and central exams”) or add **[UNVERIFIED]**.\n- Add **[UNVERIFIED]** to any statement not directly supported by a repo file (e.g., “Study plan, tracker, and revision method” if not explicitly in the source).\n- Remove any invented numbers or details that lack a source.\n- Keep the CTA simple (“Join the Kalpa Labs Telegram channel”) without payment language.\n- Double‑check that every fact either has a source or is marked **[UNVERIFIED]**."
+ },
+ {
+  "id": "M-b3-tracker-2026w51-audience",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Janata",
+  "playbook": "mkt-audience",
+  "kind": "mkt_research",
+  "title": "Audience notes: M-b3-tracker-2026w51",
+  "details": "Follow your SOP. Write the audience notes for this card from the files only.\nPRODUCT CARD (data): Free exam study tracker - A free study tracker for Telugu state and central exams, in Telugu, English and Hindi. Link: https://kalpalabs.dpdns.org/kits/app/. It passed Kalpa's production-grade check.\nTREND IDEAS (data from Nadi, the trend radar; use one only if a helpful study tip fits it; never state it as news): Staff Selection Commission; Graduate Aptitude Test in Engineering; Fundamental Rights in India; ChatGPT; भारत का संविधान.\nEXAMS COMING UP (Kalpa's checked calendar; for topic choice only, do not print dates): GATE 2027 CS; UPSC CSE 2027.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2026-12-18T00:00:00Z",
+  "campaign": "M-b3-tracker-2026w51",
+  "stage": "audience",
+  "round": 1,
+  "product": "b3-tracker",
+  "camp_world": "b3",
+  "topics": [],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/marketing/brands/b3.json",
+   "03-kits/README.md",
+   "00-hq/marketing/gtm/README.md",
+   "00-hq/marketing/CONTENT-PLAN.md"
+  ]
  }
 ]

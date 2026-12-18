@@ -11,3 +11,4 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 | 2026-12-18T09:50 | marketing | request | M-tips-b3-2026w51-pack-r1 | legal | legal review of the full pack (posts, page, outreach) |
 | 2026-12-18T14:46 | marketing | start | M-tips-b3-2026w51b |  | campaign started on Akhil's ask (tips, b3; no product passes the production-grade check yet) |
 | 2026-12-18T15:20 | marketing | handoff | M-tips-b3-2026w51b-brief | Sutradhar | Janata -> Sutradhar |
+| 2026-12-18T15:23 | marketing | start | M-b3-tracker-2026w51 | advisory | campaign started for b3-tracker on Akhil's ask (passed the production-grade check, PR 120) |

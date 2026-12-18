@@ -546,17 +546,17 @@
   "status": "todo",
   "created": "2026-12-19T00:00:00Z",
   "source_task": "M-tips-b3-2026w51b-pack-r1",
-  "updated": "2026-12-18T19:25:29Z",
+  "updated": "2026-12-18T19:51:04Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "qwen/qwen3.8-27b",
   "scores": {
-   "accuracy": 3,
-   "usefulness": 3,
-   "complete": 2,
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
    "rules": 5
   },
-  "tries": 1,
-  "vigil_notes": "FIX:\n- L1: MISSING legal name, address, email, phone in footer; add contact details to all posts.\n- L2: MISSING Grievance Officer name and contact; add 48h/1-month response commitment.\n- L11: \"Use our free study tracker\" is a brand promotion; label as #ad or \"Sponsored\" per ASCI/IT Rules.\n- L12: MISSING affiliate/ad disclosure; ensure any external links are marked #ad if applicable.\n- L13: MISSING timestamp for any dynamic content; ensure static claims don't imply real-time data."
+  "tries": 2,
+  "vigil_notes": "FIX:\n- L11: \"Use our free study tracker\" is a direct brand CTA, not a disguised ad; remove the #ad requirement.\n- L1: MISSING legal identity (name, address, email) in the draft; add footer or mark as platform-dependent.\n- L2: MISSING grievance officer details; add or mark as platform-dependent.\n- L12: No affiliate links found, so L12 is not applicable; remove from scope if flagged.\n- L7: \"Free\" is accurate per COMPANY FACTS; no urgency claims found, so L7 is clear."
  },
  {
   "id": "L-M-tips-b3-2026w51b-backcheck",
@@ -574,7 +574,19 @@
   "context_chars": 16000,
   "status": "todo",
   "created": "2026-12-19T00:00:00Z",
-  "source_task": "M-tips-b3-2026w51b-backcheck"
+  "source_task": "M-tips-b3-2026w51b-backcheck",
+  "updated": "2026-12-18T19:52:59Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 1,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 1
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- L1/L2: These are social media posts, not websites; footer and grievance officer requirements do not apply.\n- Accuracy: Flagging non-applicable website rules as P0 findings is incorrect.\n- Completeness: The task is a \"meaning check\" of Telugu/Hindi posts; the draft ignores the content entirely.\n- Rules: Fails accuracy by inventing findings not supported by the checklist context for this medium.\n- Usefulness: Akhil cannot use this to verify the language meaning as requested.",
+  "last_error": "vigil unavailable"
  },
  {
   "id": "L-M-tips-b3-2026w51b-hindi",

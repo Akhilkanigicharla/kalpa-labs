@@ -257,7 +257,7 @@
   "playbook": "growth-analyst",
   "kind": "advice",
   "context_chars": 20000,
-  "updated": "2026-12-18T19:25:16Z",
+  "updated": "2026-12-18T19:50:58Z",
   "model": "gemini-3.8-flash",
   "vmodel": "facts_check",
   "lint_last": [
@@ -265,7 +265,7 @@
   ],
   "tries": 1,
   "vigil_notes": "FIX:\n- source https://rera.telangana.gov.in is not in the files given; cite only links that appear there (no invented URLs)",
-  "last_error": "vigil unavailable"
+  "last_error": "no model answered"
  },
  {
   "id": "D-C121",

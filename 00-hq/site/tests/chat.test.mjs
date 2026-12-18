@@ -165,3 +165,15 @@ console.log("site chat tests passed (9 groups)");
   assert.strictEqual(asked, 1, "incomplete details did not use up the cap");
   console.log("callback cap per visitor per day: PASS");
 }
+
+// Row 130 (ReDoS, Akhil's 18 Dec 2026 pen-test reel): a huge client_error report is cut before the scrub regexes run.
+// Before the fix, 55,000 letters in msg took ~2.5 s per request (the email pattern rescans the run from every letter); a 1 MB body would run past the function's time limit.
+{
+  const { cleanClientError } = await import("../netlify/functions/chat.mjs");
+  const t0 = performance.now();
+  const c = cleanClientError({ msg: "a".repeat(1_000_000), file: "b".repeat(1_000_000) + "/a.js" });
+  assert.ok(performance.now() - t0 < 200, `client_error scrub took ${Math.round(performance.now() - t0)} ms`);
+  assert.ok(c.msg.length <= 200 && c.file === "a.js");
+  const ok = cleanClientError({ msg: "a@b.co " + "y".repeat(10) });
+  assert.strictEqual(ok.msg, "[email] yyyyyyyyyy");
+}

@@ -70,6 +70,16 @@ const last = () => toCustomer().slice(-1)[0].body;
     assert.strictEqual(store.clients[0].config.owner_telegram_chat_id, 555, "6th try refused even with the right code");
     console.log("  ✓ /owner code guesses capped");
   }
+  { // row 129 (code replay, 18 Dec 2026 pen-test reel): the code that linked chat 555 can't move the alerts to another chat
+    const thief = { id: 888, type: "private", first_name: "Thief" };
+    const n0 = tgSent.length;
+    await say("/owner abcdefgh", thief);
+    assert.strictEqual(store.clients[0].config.owner_telegram_chat_id, 555, "replayed code refused");
+    assert.ok(tgSent.slice(n0).some((m) => m.body && m.body.chat_id === 555 && /old code/.test(m.body.text)), "owner warned");
+    await say("/owner abcdefgh", owner);   // the owner sending it again from the same chat is fine
+    assert.strictEqual(store.clients[0].config.owner_telegram_chat_id, 555);
+    console.log("  ✓ a used /owner code can't move alerts to another chat (replay)");
+  }
   console.log("  ✓ /owner <code> links the owner's chat; wrong code does nothing");
 
   // groups are ignored

@@ -20,7 +20,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const JWT = /^[\w-]{1,2000}\.[\w-]{1,4000}\.[\w-]{1,1000}$/;
 const DAY = 864e5;
 const send = (status, body) => { const r = L.json(status, body, false); r.headers["Cache-Control"] = "no-store"; return r; };
-const ipOf = (e) => (e.headers && (e.headers["x-nf-client-connection-ip"] || String(e.headers["x-forwarded-for"] || "").split(",")[0].trim())) || "unknown";
+const ipOf = (e) => L.clientIp(e, "unknown");
 
 // → { by } for an admin, "owner" for a signed-in non-admin, null otherwise.
 async function whoIs(event) {

@@ -3515,25 +3515,24 @@
   "owner": "Goldfish",
   "title": "Weekly goldfish review of exam kits PLAN.md",
   "details": "Read PLAN.md cold. List up to 7 gaps, contradictions or unclear steps, each with the line it refers to and a one-line fix.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "03-kits/PLAN.md"
   ],
   "created": "2026-12-19T00:00:00Z",
   "recurring": "goldfish",
-  "updated": "2026-12-18T19:24:30Z",
+  "updated": "2026-12-18T19:33:10Z",
   "kind": "review",
   "model": "openai/gpt-oss-120b",
   "vmodel": "qwen/qwen3.8-27b",
   "scores": {
-   "accuracy": 4,
-   "usefulness": 4,
-   "complete": 3,
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
    "rules": 5
   },
   "tries": 2,
-  "vigil_notes": "FIX:\n*   Mark GATE and UPSC exam dates as UNVERIFIED (not in repo files).\n*   Remove \"early-bird ₹99\" (contradicts locked price of ₹199).\n*   Change \"Razorpay Payment Page\" to \"opens soon\" (payment not live).\n*   Add institute pricing (₹99/copy, min 30) to the bulk section.\n*   Specify \"TGPSC Group 2/3\" instead of generic \"Group kit\".",
-  "last_error": "no model answered"
+  "output": "00-hq/knowledge/R-b3-goldfish-20261219.md"
  },
  {
   "id": "R-b3-enhance-20261219",

@@ -581,6 +581,8 @@ def advance(day, dry=False):
                 if not dry:
                     board_post("marketing", "handoff", f"{cid}-copy-r{round_ + 1}", "legal findings back to Kavi", to="Kavi")
     if not dry:
+        for t in queue:  # every queue row needs a priority (test_real_queues_are_valid); status rows had none
+            t.setdefault("priority", "P1")
         save(QUEUE, queue)
         board_digest()
     return log

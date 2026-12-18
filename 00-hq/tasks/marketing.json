@@ -415,7 +415,7 @@
  },
  {
   "id": "M-b3-tracker-2026w51-stopped",
-  "world": "marketing",
+  "world": "marketing", "priority": "P1",
   "status": "done",
   "campaign": "M-b3-tracker-2026w51",
   "stage": "stopped",

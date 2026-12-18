@@ -194,6 +194,7 @@ class Pipeline(Base):
         self.legal(pack2["id"], bad)
         swarm.advance(self.day)
         self.assertTrue(any(t.get("stage") == "stopped" for t in self.q()))
+        self.assertTrue(all(t.get("priority") for t in self.q()), "every saved row has a priority")
         self.assertEqual(swarm.load(swarm.OUTBOX, {"posts": []})["posts"], [])
 
     def test_needs_lawyer_blocks(self):

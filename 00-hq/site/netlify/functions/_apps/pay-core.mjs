@@ -469,7 +469,7 @@ ${CHECKOUT_CSS}
 <main>
 <div id="buy">
 <section class="card sum" aria-labelledby="itemH">${p.name.includes(p.app_name) ? "" : `<p class="for">${esc(p.app_name)}</p>`}<h1 id="itemH">${esc(p.name)}</h1>
-<p class="price">${cost}<small>one payment</small></p>
+<p class="price">${cost}</p>
 <p class="what">${esc(p.what)}</p>
 <ul class="ticks">${ticks}</ul></section>
 ${on ? `<div class="step"><label class="tick"><input type="checkbox" id="age"><span>I am 18 or older${p.unlocks === "kids-pack" ? ", and I am the parent or guardian" : ""}.</span></label>

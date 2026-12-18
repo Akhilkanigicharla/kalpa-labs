@@ -12,6 +12,7 @@
 import { createHmac, timingSafeEqual, randomBytes } from "node:crypto";
 import CATALOG from "./catalog.json" with { type: "json" };
 import { opsAlert } from "./alert.mjs";
+import { kitLinks, mailOn } from "./deliver.mjs";
 
 const API = "https://api.razorpay.com/v1";
 export const SUPPORT = "hustlerlobo29@gmail.com"; // support email Akhil chose for kit buyers (4 Dec 2026)
@@ -132,7 +133,13 @@ export async function verifyPayment(req, { env = process.env, fetchImpl = fetch,
     return json(202, { paid: false, status: p.j.status, payment_id: pid,
       message: "Razorpay has your payment and is confirming it. Once it is confirmed, your kit comes to " + (to || "your email") + " within 24 hours." });
   }
-  return json(200, { paid: true, payment_id: pid, kit: item.name, amount: o.j.amount, email: to, message: to ? `Payment received for the ${item.name}. ${BY_MAIL}: ${to}.` : `Payment received for the ${item.name}. Write to ${SUPPORT} with your payment ID ${pid} and the email for your kit, and it comes within 24 hours.` });
+  // Automatic delivery (deliver.mjs): with a link set for this kit the buyer gets it on this page at once, and by email
+  // too when the mailer is on. Without one the kit still goes out by hand within 24 hours, and the page says so plainly.
+  const links = kitLinks(String(o.j.notes.kit), env), ready = links.length > 0;
+  const message = ready
+    ? `Payment received. Your ${item.name} is ready: open it with the button below.` + (to && mailOn(env) ? ` We are also emailing the link to ${to}.` : "")
+    : to ? `Payment received for the ${item.name}. ${BY_MAIL}: ${to}.` : `Payment received for the ${item.name}. Write to ${SUPPORT} with your payment ID ${pid} and the email for your kit, and it comes within 24 hours.`;
+  return json(200, { paid: true, payment_id: pid, kit: item.name, amount: o.j.amount, email: to, delivery: ready ? "ready" : "by_hand", links, message });
 }
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -172,6 +179,7 @@ button{background:var(--accent);color:var(--accent-fg)}button[disabled]{opacity:
 .done dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:12px 0}.done dt{color:var(--muted)}.done dd{margin:0;font-weight:600}
 .skel{display:inline-block;height:14px;width:60%;border-radius:6px;background:linear-gradient(90deg,var(--rule),transparent,var(--rule));background-size:200% 100%;animation:s 1.2s infinite}
 @keyframes s{to{background-position:-200% 0}}@media (prefers-reduced-motion:reduce){.skel{animation:none}}
+.hand{border:2px solid var(--warn);border-radius:var(--r-s);padding:4px 12px;margin:12px 0}
 [hidden]{display:none!important}`;
 
 // Telugu lines for the Telangana kits (UX 9): drafts, read by a Telugu speaker before go (same CEO task as the shop's TE lines).
@@ -222,6 +230,9 @@ ${on ? `<div id="form"><div class="field"><label class="em" for="email">Email fo
 <div class="card done" id="done" hidden tabindex="-1"><p class="tick" aria-hidden="true">✓</p><h2>Payment complete</h2>${t("done")}
 <dl><dt>Kit</dt><dd id="d-kit">${esc(p.name)}</dd><dt>Paid</dt><dd id="d-amt">${rupees}</dd><dt>Payment ID</dt><dd id="d-pid"></dd></dl>
 <p id="d-next"></p>
+<div id="d-links"></div>
+<p class="mute" id="d-tip" hidden>The button opens your own copy of the kit in Google Sheets. Keep this page or the payment ID: the link works on any device. If it does not open, write to <a href="mailto:${SUPPORT}">${SUPPORT}</a>.</p>
+<div class="hand" id="d-hand" hidden role="note"><p><b>Your kit comes by email.</b> Your payment is safe. We send the kit within 24 hours to the email you typed. Not there after 24 hours? Check your spam folder, then write to <a href="mailto:${SUPPORT}">${SUPPORT}</a> with your payment ID.</p></div>
 <p><b>Your receipt:</b> this payment ID. Take a screenshot or note it down; quote it in any message to us.</p>
 <p class="mute">If a kit file fails or a formula is wrong, we fix it within 48 hours or refund in full within 7 days.</p>
 <a class="go" href="${esc(first.url)}">${esc(first.label)}</a></div>
@@ -242,12 +253,14 @@ function wait(){msg.className="";msg.innerHTML='<span class="skel" aria-hidden="
 function okEmail(){var v=em.value.trim();return /^[^\\s@<>()",;:]{1,64}@[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+$/.test(v)&&v.length<=254}
 function ready(){pay.disabled=(!pending&&(!age.checked||!okEmail()))||busy}
 function showForm(on){if(form)form.hidden=!on;if(another)another.hidden=on}
-function paid(v){pending=null;busy=false;showForm(false);pay.hidden=true;say("","");$("d-pid").textContent=v.payment_id||"";$("d-next").textContent=v.message||"";if(v.amount)$("d-amt").textContent="₹"+v.amount/100;if(done){done.hidden=false;try{done.focus()}catch(e){}}}
+function paid(v){pending=null;busy=false;showForm(false);pay.hidden=true;say("","");$("d-pid").textContent=v.payment_id||"";$("d-next").textContent=v.message||"";if(v.amount)$("d-amt").textContent="₹"+v.amount/100;var box=$("d-links"),hand=$("d-hand"),tip=$("d-tip"),L=(v.links||[]).filter(function(x){return x&&/^https:\\/\\/(docs|drive)\\.google\\.com\\//.test(String(x.url))}).slice(0,8);
+if(box){box.textContent="";L.forEach(function(x){var a=document.createElement("a");a.className="go";a.href=x.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Open your "+x.name;box.appendChild(a)})}
+if(hand)hand.hidden=L.length>0;if(tip)tip.hidden=!L.length;if(done){done.hidden=false;try{done.focus()}catch(e){}}}
 age.addEventListener("change",ready);em.addEventListener("input",function(){em.removeAttribute("aria-invalid");hint.className="mute";hint.textContent="Check it carefully: the kit goes only to this address.";ready()});
 em.addEventListener("blur",function(){if(em.value.trim()&&!okEmail()){em.setAttribute("aria-invalid","true");hint.className="bad";hint.textContent="That email looks incomplete, for example name@gmail.com."}});
 function post(u,b){return fetch(u,{method:"POST",signal:AbortSignal.timeout?AbortSignal.timeout(20000):undefined,headers:{"content-type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json().catch(function(){return {error:"Unexpected reply. Please try again."}}).then(function(j){j._s=r.status;return j})})}
 function fin(){busy=false;ready()}
-function check(r){pending=null;wait();post("/kits/api/verify",r).then(function(v){busy=false;if(v.paid){var s=load()||{r:r,at:Date.now()};s.paid=true;s.v={payment_id:v.payment_id,message:v.message,amount:v.amount};save(s);paid(s.v)}else if(v.message){pending=r;say(v.message,"");pay.textContent="Check again";ready()}else{var e=v.error||"We could not confirm the payment.",id=r.razorpay_payment_id;pending=r;pay.textContent="Check again";ready();say(e.indexOf(id)<0?e+" Your payment ID is "+id+": keep it and write to ${SUPPORT} if the kit does not arrive.":e,"bad")}}).catch(function(){busy=false;pending=r;pay.textContent="Check again";ready();say("Your connection dropped while we confirmed the payment. Your money is safe with Razorpay and the kit still comes to the email you typed. Tap Check again when you are back online. Payment ID: "+r.razorpay_payment_id+".","bad")})}
+function check(r){pending=null;wait();post("/kits/api/verify",r).then(function(v){busy=false;if(v.paid){var s=load()||{r:r,at:Date.now()};s.paid=true;s.v={payment_id:v.payment_id,message:v.message,amount:v.amount,links:v.links||[]};save(s);paid(s.v)}else if(v.message){pending=r;say(v.message,"");pay.textContent="Check again";ready()}else{var e=v.error||"We could not confirm the payment.",id=r.razorpay_payment_id;pending=r;pay.textContent="Check again";ready();say(e.indexOf(id)<0?e+" Your payment ID is "+id+": keep it and write to ${SUPPORT} if the kit does not arrive.":e,"bad")}}).catch(function(){busy=false;pending=r;pay.textContent="Check again";ready();say("Your connection dropped while we confirmed the payment. Your money is safe with Razorpay and the kit still comes to the email you typed. Tap Check again when you are back online. Payment ID: "+r.razorpay_payment_id+".","bad")})}
 function handler(r){save({r:r,at:Date.now(),paid:false});check(r)}
 var old=load();if(old){if(old.paid&&old.v){paid(old.v)}else{pending=old.r;showForm(false);pay.textContent="Check payment status";say("You started a payment for this kit on "+new Date(old.at).toLocaleDateString()+" (payment ID "+old.r.razorpay_payment_id+"). Check its status before you pay again.","");ready()}}
 if(another)another.addEventListener("click",function(){try{LS&&LS.removeItem(KEY)}catch(e){}pending=null;pay.hidden=false;pay.textContent=LABEL;if(done)done.hidden=true;showForm(true);say("","");ready()});

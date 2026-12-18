@@ -203,6 +203,17 @@
    "03-kits/README.md",
    "00-hq/marketing/gtm/README.md",
    "00-hq/marketing/CONTENT-PLAN.md"
-  ]
+  ],
+  "updated": "2026-12-18T14:47:36Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 4
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Mark every assumption or pain point that isn’t in the repo (e.g., “forgetting what was read earlier in the week”, “balancing working hours”) as **UNVERIFIED** or remove them.\n- Fill in the missing BotBhai section (add audience description, offer details, CTA, hashtags, etc.) so the note is complete.\n- Ensure no price or “on sale” language appears; only use “opens soon” or “free pilot” as per company facts.\n- Add the required language variations (Telugu, Hindi, Tenglish, Hinglish) for each bullet point.\n- Cross‑check each factual claim against the repository files; if a claim cannot be verified, label it **UNVERIFIED**."
  }
 ]

@@ -37,5 +37,5 @@ jobs:
           git add 00-hq/audit/free-*.md
           git diff --cached --quiet && { echo "no report change"; exit 0; }
           git commit -q -m "audit: free fact-check $(TZ=Asia/Kolkata date +%F)"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i * 10)); done
-          echo "::error::could not push the report"; exit 1
+          echo "pushing the report (3 tries)"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i * 10)); done; exit 1

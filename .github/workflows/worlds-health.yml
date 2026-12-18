@@ -90,7 +90,7 @@ jobs:
             python3 00-hq/tools/worlds_health.py --mode daily --state /tmp/pr-state.json --dry-run
             echo "== backup test: fake a live-rooms failure twice; the second run must start live-rooms.yml"
             unset TELEGRAM_BOT_TOKEN
-            for i in 1 2; do python3 00-hq/tools/worlds_health.py --mode check --state /tmp/sim.json --simulate-fail "agents:live robot rooms" | grep -E "backup|simulated" || true; done
+            for run in first second; do echo "$run run"; python3 00-hq/tools/worlds_health.py --mode check --state /tmp/sim.json --simulate-fail "agents:live robot rooms" | grep -E "backup|simulated" || true; done
             grep -q '"last_backup"' /tmp/sim.json || { echo "::error::the backup did not start"; exit 1; }
           else
             python3 00-hq/tools/worlds_health.py --mode "$MODE" --state .worlds-health-state.json

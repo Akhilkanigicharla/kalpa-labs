@@ -227,11 +227,13 @@ function showPay() {
   const u = pay;
   const unsure = u.why === 'offline' || u.why === 'off';
   $('payIn').hidden = u.paid || unsure;
+  $('payIntl').hidden = u.paid || unsure;
   $('payRetry').hidden = !unsure;
   $('restoreBox').hidden = u.paid;
   $('payState').textContent = u.paid ? `Clean photos unlocked on this phone until ${fmt(u.until)}.`
     : u.expired ? `Your 30 days ended on ${fmt(u.until)}. Saved photos carry the preview mark again.`
     : unsure ? 'Your unlock could not be checked just now (no internet?). Saved photos carry the preview mark until it is. Connect and tap Check again.'
+    : u.why === 'refunded' ? 'This payment was refunded, so saved photos carry the preview mark again.'
     : u.why === 'refused' ? 'The unlock saved on this phone is not valid. If you paid, restore it below with your payment ID.'
     : 'Free preview: saved photos carry a light "Kalpa preview" mark so you can check the crop first.';
   $('payBox').classList.toggle('paid', u.paid);
@@ -250,7 +252,7 @@ async function restore() {
   if (btn.disabled) return;
   btn.disabled = true;
   $('restoreMsg').className = 'hint';
-  $('restoreMsg').textContent = 'Checking with Razorpay…';
+  $('restoreMsg').textContent = 'Checking your payment…';
   const r = await restoreUnlock(store, $('restoreId').value);
   btn.disabled = false;
   if (!r.ok) { $('restoreMsg').className = 'err'; $('restoreMsg').textContent = r.message; return; }

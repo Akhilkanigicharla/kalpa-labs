@@ -1,3 +1,4 @@
 {"at": "2026-12-18T05:51:34+00:00", "team": "marketing", "kind": "start", "ref": "M-tips-b3-2026w51", "to": null, "note": "campaign started for tips, b3"}
 {"at": "2026-12-18T08:53:06+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b3-2026w51-proof", "to": "Scout", "note": "Sutradhar -> Scout"}
 {"at": "2026-12-18T09:24:06+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b3-2026w51-copy", "to": "Kavi", "note": "Scout -> Kavi"}
+{"at": "2026-12-18T09:39:02+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b3-2026w51-telugu", "to": "Bhasha", "note": "Kavi -> Bhasha"}

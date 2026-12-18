@@ -3,7 +3,7 @@
 _Draft by Claude, 10 Dec 2026. Status: **internal draft, nothing published or sent. Price ₹4,999 approved by Akhil on 11 Dec 2026 (C132).** Everything marked **[AKHIL YES]** waits on his decision; everything marked **[LAWYER CHECK]** waits on a lawyer's read before a client sees it._
 
 ## 1. The offer in one paragraph (client-facing wording)
-**Your AI paperwork, filled in for your company, in 3 working days.** You answer one short form. We hand back three documents made for your business: an AI usage policy for your staff, a privacy notice written for India's DPDP rules, and a model register that lists every AI tool you use, its provider, data and owner. Your lawyer reads the marked points, you sign, done. It is a fixed price, not hours.
+**Your AI paperwork, filled in for your company, in 3 working days.** You answer one short form. We hand back three working drafts filled in with your facts: an AI usage policy for your staff, a privacy-notice draft that follows the items listed in DPDP Rule 3, and a model register that lists every AI tool you use, its provider, data and owner. These are templates filled with your facts, not legal advice and not legal drafting: Kalpa Labs is not a law firm. Your own advocate reviews and finalises them before anyone signs or publishes them. It is a fixed price, not hours.
 
 What we never say: "compliant", "certified", "lawyer-drafted" or "legal advice". The documents are drafts for the client's lawyer. Kalpa Labs is not a law firm and not a certification body.
 

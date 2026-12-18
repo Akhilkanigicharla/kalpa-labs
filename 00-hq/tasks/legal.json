@@ -481,7 +481,7 @@
   "owner": "Raksha",
   "title": "SEBI and data guard: trading lab files and Bhasha Kids privacy (Wed + Sat)",
   "details": "Follow your SOP. Say per file whether it is internal (for Akhil) or public. Public trading text with returns, calls or a strategy for sale is P0.",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "00-hq/agents/legal/CHECKLIST.md",
    "07-trading/README.md",
@@ -492,14 +492,14 @@
   "playbook": "sebi-data-guard",
   "kind": "legal",
   "context_chars": 20000,
-  "updated": "2026-12-18T19:19:46Z",
+  "updated": "2026-12-18T19:24:10Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "facts_check",
   "lint_last": [
-   "line 5: the quoted words \"verifiable parental consent before processing a ch\" are not in the file reviewed; copy them exactly or drop the finding"
+   "line 7: the quoted words \"verifiable parental consent before processing a ch\" are not in the file reviewed; copy them exactly or drop the finding"
   ],
-  "tries": 2,
-  "vigil_notes": "FIX:\n- line 5: the quoted words \"verifiable parental consent before processing a ch\" are not in the file reviewed; copy them exactly or drop the finding"
+  "tries": 3,
+  "vigil_notes": "FIX:\n- line 7: the quoted words \"verifiable parental consent before processing a ch\" are not in the file reviewed; copy them exactly or drop the finding"
  },
  {
   "id": "L-M-tips-b3-2026w51-pack-r1",
@@ -546,8 +546,17 @@
   "status": "todo",
   "created": "2026-12-19T00:00:00Z",
   "source_task": "M-tips-b3-2026w51b-pack-r1",
-  "updated": "2026-12-18T19:21:41Z",
-  "last_error": "vigil unavailable"
+  "updated": "2026-12-18T19:25:29Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 3,
+   "usefulness": 3,
+   "complete": 2,
+   "rules": 5
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- L1: MISSING legal name, address, email, phone in footer; add contact details to all posts.\n- L2: MISSING Grievance Officer name and contact; add 48h/1-month response commitment.\n- L11: \"Use our free study tracker\" is a brand promotion; label as #ad or \"Sponsored\" per ASCI/IT Rules.\n- L12: MISSING affiliate/ad disclosure; ensure any external links are marked #ad if applicable.\n- L13: MISSING timestamp for any dynamic content; ensure static claims don't imply real-time data."
  },
  {
   "id": "L-M-tips-b3-2026w51b-backcheck",

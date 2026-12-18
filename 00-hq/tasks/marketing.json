@@ -94,7 +94,7 @@
   "status": "review",
   "created": "2026-12-18T00:00:00Z",
   "campaign": "M-tips-b3-2026w51",
-  "stage": "copy",
+  "stage": "copy-r1-old",
   "round": 1,
   "product": null,
   "camp_world": "b3",
@@ -132,7 +132,7 @@
   "status": "review",
   "created": "2026-12-18T00:00:00Z",
   "campaign": "M-tips-b3-2026w51",
-  "stage": "telugu",
+  "stage": "telugu-r1-old",
   "round": 1,
   "product": null,
   "camp_world": "b3",
@@ -168,7 +168,7 @@
   "output": "00-hq/knowledge/marketing/packs/M-tips-b3-2026w51-r1.md",
   "legal_gate": true,
   "campaign": "M-tips-b3-2026w51",
-  "stage": "pack",
+  "stage": "pack-r1-old",
   "round": 1,
   "product": null,
   "camp_world": "b3",
@@ -828,5 +828,82 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/M-b3-tracker-2026w51-proof.md"
+ },
+ {
+  "id": "M-tips-b3-2026w51-copy-r2",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Kavi",
+  "playbook": "mkt-copywriter",
+  "kind": "mkt_copy",
+  "title": "3 English posts: M-tips-b3-2026w51",
+  "details": "Follow your SOP. Files: the brief, then the proof notes. Write the 3 posts in the exact POST format.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): A simple daily study routine for working aspirants; How to keep a study streak when you miss a day; Recall practice: close the book and write what you remember. Call to action: join the Kalpa Labs Telegram channel.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.\nTHE LEGAL TEAM (Vidhi) FOUND THESE; FIX EACH ONE:\n1. P1 · L18 · \"so your study time brings better returns.\" · Rule: Educational claims must not promise guaranteed outcomes or exaggerated efficiency without qualification. · Fix: \"so you can spend more time on high-weightage topics.\"\n2. P1 · L18 · \"అలా చేస్తే మీ అధ్యయన సమయం ఎక్కువ ఫలితాలు ఇస్తుంది.\" · Rule: Educational claims must not promise guaranteed outcomes or exaggerated efficiency without qualification. · Fix: \"అలా చేస్తే ఎక్కువ వెయిటేజ్ ఉన్న అంశాలపై ఎక్కువ సమయం కేటాయించవచ్చు.\"",
+  "status": "review",
+  "created": "2026-12-19T00:00:00Z",
+  "campaign": "M-tips-b3-2026w51",
+  "stage": "copy",
+  "round": 2,
+  "product": null,
+  "camp_world": "b3",
+  "topics": [
+   "A simple daily study routine for working aspirants",
+   "How to keep a study streak when you miss a day",
+   "Recall practice: close the book and write what you remember"
+  ],
+  "context_chars": 14000,
+  "crew_version": 2,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-tips-b3-2026w51.md",
+   "00-hq/knowledge/M-tips-b3-2026w51-brief.md",
+   "00-hq/knowledge/M-tips-b3-2026w51-proof.md",
+   "00-hq/marketing/skills/brand-voice.md"
+  ],
+  "updated": "2026-12-18T19:19:52Z",
+  "model": "gemini-4-hydrogen",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-tips-b3-2026w51-copy-r2.md"
+ },
+ {
+  "id": "M-b3-tracker-2026w51-hooks",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Ankush",
+  "playbook": "mkt-hooks",
+  "kind": "mkt_hooks",
+  "title": "10 opening hooks: M-b3-tracker-2026w51",
+  "details": "Follow your SOP. Files: the brief, the proof notes, the audience notes. Write 10 HOOK lines.\nPRODUCT CARD (data): Free exam study tracker - A free study tracker for Telugu state and central exams, in Telugu, English and Hindi. Link: https://kalpalabs.dpdns.org/kits/app/. It passed Kalpa's production-grade check.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "review",
+  "created": "2026-12-19T00:00:00Z",
+  "campaign": "M-b3-tracker-2026w51",
+  "stage": "hooks",
+  "round": 1,
+  "product": "b3-tracker",
+  "camp_world": "b3",
+  "topics": [],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-b3-tracker-2026w51.md",
+   "03-kits/docs/tracker-release-2026-12-05.md",
+   "00-hq/knowledge/M-b3-tracker-2026w51-brief.md",
+   "00-hq/knowledge/M-b3-tracker-2026w51-proof.md",
+   "00-hq/knowledge/M-b3-tracker-2026w51-audience.md"
+  ],
+  "updated": "2026-12-18T19:22:11Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b3-tracker-2026w51-hooks.md"
  }
 ]

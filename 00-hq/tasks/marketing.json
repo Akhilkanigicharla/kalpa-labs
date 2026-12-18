@@ -1133,8 +1133,8 @@
    "00-hq/knowledge/M-b3-tracker-2026w51-copy.md",
    "00-hq/knowledge/M-b3-tracker-2026w51-brief.md"
   ],
-  "updated": "2026-12-18T19:52:20Z",
-  "last_error": "vigil unavailable"
+  "updated": "2026-12-18T20:23:02Z",
+  "last_error": "no model answered"
  },
  {
   "id": "M-b3-tracker-2026w51-hindi",
@@ -1158,7 +1158,9 @@
   "read": [
    "00-hq/knowledge/M-b3-tracker-2026w51-copy.md",
    "00-hq/knowledge/M-b3-tracker-2026w51-brief.md"
-  ]
+  ],
+  "updated": "2026-12-18T20:25:20Z",
+  "last_error": "vigil unavailable"
  },
  {
   "id": "M-b3-tracker-2026w51-seo",

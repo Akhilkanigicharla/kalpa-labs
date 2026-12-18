@@ -2945,7 +2945,7 @@
  {
   "world": "b3",
   "priority": "P2",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-17T10:50:00Z",
   "tries": 0,
   "kind": "long",
@@ -2967,12 +2967,14 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/K427.md"
+  "output": "00-hq/knowledge/K427.md",
+  "reviewed": "2026-12-18T02:42:00Z",
+  "review_note": "Used as outline for lines 6-10; its 16 UNVERIFIED rows were not copied, facts re-checked in the 18 Dec sprint"
  },
  {
   "world": "b3",
   "priority": "P2",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-17T13:00:00Z",
   "tries": 2,
   "kind": "long",
@@ -2994,12 +2996,14 @@
    "complete": 4,
    "rules": 5
   },
-  "output": "00-hq/knowledge/K428.md"
+  "output": "00-hq/knowledge/K428.md",
+  "reviewed": "2026-12-18T02:41:59Z",
+  "review_note": "Goldfish read of Social 46-49: all 5 rows ok, no change needed; classical Telugu 2008 matches the note"
  },
  {
   "world": "b3",
   "priority": "P2",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-17T13:00:00Z",
   "tries": 0,
   "kind": "long",
@@ -3021,7 +3025,9 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/K429.md"
+  "output": "00-hq/knowledge/K429.md",
+  "reviewed": "2026-12-18T02:42:00Z",
+  "review_note": "Used as outline for lines 11-15; UNVERIFIED rows not copied, years checked on two pages each"
  },
  {
   "id": "R-b3-tip-20261217",
@@ -3111,7 +3117,7 @@
  {
   "world": "b3",
   "priority": "P2",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-17T18:50:00Z",
   "tries": 2,
   "kind": "long",
@@ -3133,12 +3139,14 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/K431.md"
+  "output": "00-hq/knowledge/K431.md",
+  "reviewed": "2026-12-18T02:41:59Z",
+  "review_note": "Goldfish read of Part VIII 6-10: all 5 ok; matches the file (19,569/1,369/121, IPA 1886, 24+20)"
  },
  {
   "world": "b3",
   "priority": "P2",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-17T18:50:00Z",
   "tries": 0,
   "kind": "long",
@@ -3160,7 +3168,9 @@
    "complete": 4,
    "rules": 5
   },
-  "output": "00-hq/knowledge/K432.md"
+  "output": "00-hq/knowledge/K432.md",
+  "reviewed": "2026-12-18T02:42:00Z",
+  "review_note": "Used as outline for lines 16-20; every row UNVERIFIED and generic, so all facts were checked fresh (DIKSHA, NEP 50 h, Herbart, AS list)"
  },
  {
   "id": "R-b3-tip-20261218",
@@ -3242,5 +3252,39 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/K434.md"
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-18T03:10:00Z",
+  "tries": 0,
+  "kind": "long",
+  "context_chars": 30000,
+  "min_items": 5,
+  "id": "K435",
+  "owner": "Goldfish",
+  "read": [
+   "03-kits/exam-kits/memory/ts-dsc-sgt.json#L805-L828"
+  ],
+  "title": "A418 goldfish review: TS DSC SGT Part VIII memory notes 16-20 (English academic standards and discourses, lesson planning, CPD, ICT, evaluation and tests)",
+  "details": "The excerpt holds 5 notes, each with 'en' and 'te'. Read as a D.El.Ed/B.Ed English methods lecturer (TS DSC SGT level). Write exactly 5 numbered rows, one per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu is not natural or does not match the English. Do not invent errors; write ok when it is right."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-18T03:10:00Z",
+  "tries": 0,
+  "kind": "long",
+  "context_chars": 30000,
+  "min_items": 5,
+  "id": "K436",
+  "owner": "Echo",
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sgt.json"
+  ],
+  "title": "A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' lines 26-30",
+  "details": "Exact lines: 26 'Mathematics: Instructional material and Resources in Mathematics: Learning Resources from Immediate Environment and various sources including digital - Mathematics Kits - Mathematics club - Mathematics Lab – Mathematics Library - Mathematics Corner – Resource Centre - Mathematics Modelling'; 27 'Mathematics: Planning for Teaching Learning Mathematics: Professional preparation of the Teacher – Mapping and mobilisation of Resources for planning – Annual/ Year Plan - Elements of Unit Plan, Lesson Plan/Period plan - Steps in the Lesson Plan/Period plan – Herbartian Steps – SCERT Model – Classroom Observation'; 28 'Mathematics: Assessment and Evaluation of Learning Mathematics: Measurement, Assessment and Evaluation - Types of Evaluation: Prognostic, Diagnostic, Formative, Summative - Continuous and Comprehensive Evaluation (CCE) – Assessment for Learning - Assessment of Learning – Tools of Formative Assessment and Summative Assessment – Designing and Administration of Scholastic Achievement Test (SAT) - Weightage Tables and Blueprint – Types of Test Items: Essay, Short Answer, Very Short Answer, Objective types - Principles of Valuation – Analysis of Achievement Test - Characteristics of good Test - Recording and Reporting – Measures of Students' Achievement – Marks - Grading System – CCE/Cumulative Record – Journal writing – Assessment Framework, Purpose of Assessment, Learning Indicators (LI) - Diagnostic and Remedial Teaching'; 29 'Mathematics: The Mathematics Teacher: Characteristics, Role, Professional Development, Vision, Action Research'; 30 'Mathematics: Curriculum and Text Book: Recommendations of NCF-2005 and APSCF-2011 on Mathematics Curriculum - Recommendations of NCF-2023 on Mathematics Education - Mathematics Curriculum Development and Organisation - Principles and Approaches – Logical and Psychological, Topical, Concentric, Spiral approaches – Review of Mathematics Text Book – Transaction of Text Book – Classroom Environment and Teaching Learning Process'. For each line give 3-5 rows: n | line (first 40 chars) | fact (D.El.Ed methodology as in Telangana SCERT textbooks; names and years only if sure) | source URL or UNVERIFIED. No invented years."
  }
 ]

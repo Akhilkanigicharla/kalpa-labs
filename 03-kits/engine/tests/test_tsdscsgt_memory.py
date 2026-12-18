@@ -531,3 +531,20 @@ def test_memory_notes_for_part_viii_lines_11_to_15():
         assert fact in text, fact
     assert "2,000 headwords" in DOC["review"]["source"] and "Anthony 1963" in DOC["review"]["source"]
     assert "Part VIII lines 11-15 done 18 Dec 2026" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_part_viii_lines_16_to_20():
+    method = KIT["papers"][0]["sections"][7]
+    assert [n["topic"] for n in DOC["notes"][159:164]] == method["topics"][15:20]
+    for n in DOC["notes"][159:164]:
+        assert 120 <= len(n["en"]) <= 1200 and 60 <= len(n["te"]) <= 1200 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][159:164])
+    for fact in ("conventions of writing", "creative expression", "biography", "Herbart (1776-1841)", "generalisation",
+                 "pre-reading", "at least 50 hours", "action research", "5 September 2017", "CALL",
+                 "section 29(2)(h)", "diagnostic test", "validity", "reliability", "objectivity", "usability"):
+        assert fact in text, fact
+    assert "DIKSHA launched 5 Sep 2017" in DOC["review"]["source"] and "1655703" in DOC["review"]["source"]
+    assert "Part VIII lines 16-20 done 18 Dec 2026" in DOC["review"]["open"]

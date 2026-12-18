@@ -1540,5 +1540,44 @@
   "camp_world": "b3",
   "created": "2026-12-19T00:00:00Z",
   "updated": "2026-12-19T00:00:00Z"
+ },
+ {
+  "id": "M-tips-b3-2026w51b-backcheck-r2",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Setu",
+  "playbook": "mkt-backcheck",
+  "kind": "mkt_check",
+  "title": "Meaning check of the Telugu and Hindi posts: M-tips-b3-2026w51b",
+  "details": "Follow your SOP. Files: the English posts, the Telugu posts, the Hindi posts. Read each back and mark OK or DRIFT.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): A simple daily study routine for working aspirants; How to keep a study streak when you miss a day; Recall practice: close the book and write what you remember. Call to action: join the Kalpa Labs Telegram channel.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "review",
+  "created": "2026-12-19T00:00:00Z",
+  "campaign": "M-tips-b3-2026w51b",
+  "stage": "backcheck",
+  "round": 2,
+  "product": null,
+  "camp_world": "b3",
+  "topics": [
+   "A simple daily study routine for working aspirants",
+   "How to keep a study streak when you miss a day",
+   "Recall practice: close the book and write what you remember"
+  ],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/M-tips-b3-2026w51b-copy-r2.md",
+   "00-hq/knowledge/M-tips-b3-2026w51b-telugu-r2.md",
+   "00-hq/knowledge/M-tips-b3-2026w51b-hindi-r2.md"
+  ],
+  "updated": "2026-12-18T23:50:31Z",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-tips-b3-2026w51b-backcheck-r2.md"
  }
 ]

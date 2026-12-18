@@ -9,9 +9,9 @@
   "GEMINI_API_KEY|gemini-4-hydrogen": 19,
   "GEMINI_API_KEY|gemma-4-26b-a4b-it": 12,
   "GEMINI_API_KEY|gemma-4-31b-it": 21,
-  "GROQ_API_KEY|openai/gpt-oss-120b": 97,
+  "GROQ_API_KEY|openai/gpt-oss-120b": 98,
   "GROQ_API_KEY|openai/gpt-oss-20b": 3,
-  "GROQ_API_KEY|qwen/qwen3.8-27b": 57,
+  "GROQ_API_KEY|qwen/qwen3.8-27b": 58,
   "OPENROUTER_API_KEY|google/gemma-4-31b-it:free": 2,
   "OPENROUTER_API_KEY|nvidia/nemotron-3-ultra-550b-a55b:free": 5
  },

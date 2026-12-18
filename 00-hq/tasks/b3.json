@@ -3521,7 +3521,7 @@
   ],
   "created": "2026-12-19T00:00:00Z",
   "recurring": "goldfish",
-  "updated": "2026-12-18T19:19:11Z",
+  "updated": "2026-12-18T19:24:30Z",
   "kind": "review",
   "model": "openai/gpt-oss-120b",
   "vmodel": "qwen/qwen3.8-27b",
@@ -3532,7 +3532,8 @@
    "rules": 5
   },
   "tries": 2,
-  "vigil_notes": "FIX:\n*   Mark GATE and UPSC exam dates as UNVERIFIED (not in repo files).\n*   Remove \"early-bird ₹99\" (contradicts locked price of ₹199).\n*   Change \"Razorpay Payment Page\" to \"opens soon\" (payment not live).\n*   Add institute pricing (₹99/copy, min 30) to the bulk section.\n*   Specify \"TGPSC Group 2/3\" instead of generic \"Group kit\"."
+  "vigil_notes": "FIX:\n*   Mark GATE and UPSC exam dates as UNVERIFIED (not in repo files).\n*   Remove \"early-bird ₹99\" (contradicts locked price of ₹199).\n*   Change \"Razorpay Payment Page\" to \"opens soon\" (payment not live).\n*   Add institute pricing (₹99/copy, min 30) to the bulk section.\n*   Specify \"TGPSC Group 2/3\" instead of generic \"Group kit\".",
+  "last_error": "no model answered"
  },
  {
   "id": "R-b3-enhance-20261219",

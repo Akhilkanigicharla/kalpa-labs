@@ -2,6 +2,8 @@
 
 Each brief's verdict, newest first. Advice from repo data only; Akhil decides. Rebuilt after every run.
 
+- **D-C121** Decision brief for C121: b7 · (decision, 2 min, after the demo weeks in C118) 12h bot on E → RECOMMEND DON'T - A 2.3-year median wait to earn $275 a year does not justify paying an upfront challenge fee or risking 21% failure at higher sizes. (`00-hq/knowledge/D-C121.md`)
+
 - **R-advisory-rivals-kits-20261218** Competitor read-out: exam kits (Friday) → RECOMMEND Move 1 | DON'T | INSUFFICIENT DATA - TGPSC notification date still unknown; kit can be built now but cannot sell until dates are official (`00-hq/knowledge/R-advisory-rivals-kits-20261218.md`)
 
 - **D-C122** Decision brief for C122: b2 · (decide, 3 min, phone) New app to sell (A152): read §4 of 02 → ** RECOMMEND 1 | DON’T | INSUFFICIENT DATA – The highest total score and the strongest proven revenue proxy (Cal AI $30 M ARR) make the photo‑calorie tracker the safest first pick. (`00-hq/knowledge/D-C122.md`)

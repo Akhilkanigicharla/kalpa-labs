@@ -11,12 +11,12 @@
 | 4 | [K438](K438.md) A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' l | b3 | Echo | 5/4/4/5 |  | 0 d |
 | 5 | [R-b1-post-20261212](R-b1-post-20261212.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 6 d |
 | 6 | [R-b1-post-20261211](R-b1-post-20261211.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 7 d |
-| 7 | [K320](K320.md) A136 goldfish review: abuse cases for the agent approval feed | b1 | Vigil | - |  | 8 d |
-| 8 | [R-b1-post-20261210](R-b1-post-20261210.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 8 d |
-| 9 | [R-b1-post-20261209](R-b1-post-20261209.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 9 d |
-| 10 | [K312](K312.md) A133 follow-up: review the Telugu words on the salon onboarding form | b1 | Kavi | - |  | 9 d |
-| 11 | [K313](K313.md) A134 follow-up: review the Telugu words in the BotBhai owner app | b1 | Kavi | - |  | 9 d |
-| 12 | [K316](K316.md) A135 follow-up: full Telugu version of the 8 BotBhai policy pages | b1 | Kavi | - |  | 9 d |
-| 13 | [K319](K319.md) A136 Telugu review: team activity feed words | b1 | Kavi | - |  | 9 d |
-| 14 | [K002](K002.md) BotBhai policy pack draft: Terms of Service, customer privacy notice ( | b1 | Vigil | - |  | 43 d |
+| 7 | [R-b1-post-20261210](R-b1-post-20261210.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 8 d |
+| 8 | [R-b1-post-20261209](R-b1-post-20261209.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 9 d |
+| 9 | [K312](K312.md) A133 follow-up: review the Telugu words on the salon onboarding form | b1 | Kavi | - |  | 9 d |
+| 10 | [K313](K313.md) A134 follow-up: review the Telugu words in the BotBhai owner app | b1 | Kavi | - |  | 9 d |
+| 11 | [K316](K316.md) A135 follow-up: full Telugu version of the 8 BotBhai policy pages | b1 | Kavi | - |  | 9 d |
+| 12 | [K319](K319.md) A136 Telugu review: team activity feed words | b1 | Kavi | - |  | 9 d |
+| 13 | [K320](K320.md) A136 goldfish review: abuse cases for the agent approval feed | b1 | Vigil | - |  | 9 d |
+| 14 | [K002](K002.md) BotBhai policy pack draft: Terms of Service, customer privacy notice ( | b1 | Vigil | - |  | 44 d |
 | 15 | [K025](K025.md) BotBhai 5-language test script: 25 multi-turn salon conversations (5 e | b1 | Chitti | - |  | 41 d |

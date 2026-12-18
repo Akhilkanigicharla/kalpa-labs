@@ -37,3 +37,4 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 | 2026-12-18T19:32 | marketing | handoff | M-b3-tracker-2026w51-hindi | Vani | Kavi -> Vani |
 | 2026-12-18T19:32 | marketing | handoff | M-b3-tracker-2026w51-seo | Sutra | Kavi -> Sutra |
 | 2026-12-18T19:32 | marketing | handoff | M-b3-tracker-2026w51-outreach | Doot | Kavi -> Doot |
+| 2026-12-18T20:33 | marketing | handoff | M-tips-b3-2026w51b-copy-r2 | Kavi | legal findings back to Kavi |

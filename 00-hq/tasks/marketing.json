@@ -386,7 +386,7 @@
   "status": "review",
   "created": "2026-12-18T00:00:00Z",
   "campaign": "M-tips-b3-2026w51b",
-  "stage": "copy",
+  "stage": "copy-r1-old",
   "round": 1,
   "product": null,
   "camp_world": "b3",
@@ -475,7 +475,7 @@
   "status": "review",
   "created": "2026-12-18T00:00:00Z",
   "campaign": "M-tips-b3-2026w51b",
-  "stage": "carousel",
+  "stage": "carousel-r1-old",
   "round": 1,
   "product": null,
   "camp_world": "b3",
@@ -515,7 +515,7 @@
   "status": "review",
   "created": "2026-12-18T00:00:00Z",
   "campaign": "M-tips-b3-2026w51b",
-  "stage": "reel",
+  "stage": "reel-r1-old",
   "round": 1,
   "product": null,
   "camp_world": "b3",
@@ -554,7 +554,7 @@
   "status": "review",
   "created": "2026-12-18T00:00:00Z",
   "campaign": "M-tips-b3-2026w51b",
-  "stage": "image",
+  "stage": "image-r1-old",
   "round": 1,
   "product": null,
   "camp_world": "b3",
@@ -593,7 +593,7 @@
   "status": "review",
   "created": "2026-12-18T00:00:00Z",
   "campaign": "M-tips-b3-2026w51b",
-  "stage": "telugu",
+  "stage": "telugu-r1-old",
   "round": 1,
   "product": null,
   "camp_world": "b3",
@@ -631,7 +631,7 @@
   "status": "review",
   "created": "2026-12-18T00:00:00Z",
   "campaign": "M-tips-b3-2026w51b",
-  "stage": "hindi",
+  "stage": "hindi-r1-old",
   "round": 1,
   "product": null,
   "camp_world": "b3",
@@ -706,7 +706,7 @@
   "status": "review",
   "created": "2026-12-18T00:00:00Z",
   "campaign": "M-tips-b3-2026w51b",
-  "stage": "backcheck",
+  "stage": "backcheck-r1-old",
   "round": 1,
   "product": null,
   "camp_world": "b3",
@@ -785,7 +785,7 @@
   "output": "00-hq/knowledge/marketing/packs/M-tips-b3-2026w51b-r1.md",
   "legal_gate": true,
   "campaign": "M-tips-b3-2026w51b",
-  "stage": "pack",
+  "stage": "pack-r1-old",
   "round": 1,
   "product": null,
   "camp_world": "b3",
@@ -1119,7 +1119,7 @@
   "kind": "telugu",
   "title": "Telugu versions of the 3 posts: M-b3-tracker-2026w51",
   "details": "Follow your SOP. The first file holds the English posts; write the Telugu posts in the exact POST TE format.\nPRODUCT CARD (data): Free exam study tracker - A free study tracker for Telugu state and central exams, in Telugu, English and Hindi. Link: https://kalpalabs.dpdns.org/kits/app/. It passed Kalpa's production-grade check.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-19T00:00:00Z",
   "campaign": "M-b3-tracker-2026w51",
   "stage": "telugu",
@@ -1133,8 +1133,16 @@
    "00-hq/knowledge/M-b3-tracker-2026w51-copy.md",
    "00-hq/knowledge/M-b3-tracker-2026w51-brief.md"
   ],
-  "updated": "2026-12-18T20:23:02Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-18T20:36:22Z",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b3-tracker-2026w51-telugu.md"
  },
  {
   "id": "M-b3-tracker-2026w51-hindi",
@@ -1159,7 +1167,7 @@
    "00-hq/knowledge/M-b3-tracker-2026w51-copy.md",
    "00-hq/knowledge/M-b3-tracker-2026w51-brief.md"
   ],
-  "updated": "2026-12-18T20:25:20Z",
+  "updated": "2026-12-18T20:38:39Z",
   "last_error": "vigil unavailable"
  },
  {
@@ -1214,6 +1222,36 @@
    "03-kits/docs/tracker-release-2026-12-05.md",
    "00-hq/knowledge/M-b3-tracker-2026w51-brief.md",
    "00-hq/knowledge/M-b3-tracker-2026w51-proof.md"
+  ]
+ },
+ {
+  "id": "M-tips-b3-2026w51b-copy-r2",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Kavi",
+  "playbook": "mkt-copywriter",
+  "kind": "mkt_copy",
+  "title": "3 English posts: M-tips-b3-2026w51b",
+  "details": "Follow your SOP. Files: the brief, then the proof notes. Write the 3 posts in the exact POST format.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): A simple daily study routine for working aspirants; How to keep a study streak when you miss a day; Recall practice: close the book and write what you remember. Call to action: join the Kalpa Labs Telegram channel.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.\nHOOKS RANKED BY TULA (ML model: hook_model; data, not facts): open POST 1, 2 and 3 with these, in this order; you may tighten the words but keep only facts from the proof notes:\n1. Missing a day does not break your study streak.\n2. Can you build a study routine around a full-time job?\n3. Recall practice works when you write from memory alone.\nTHE LEGAL TEAM (Vidhi) FOUND THESE; FIX EACH ONE:\nthe review could not be completed; keep only claims in the proof notes",
+  "status": "todo",
+  "created": "2026-12-19T00:00:00Z",
+  "campaign": "M-tips-b3-2026w51b",
+  "stage": "copy",
+  "round": 2,
+  "product": null,
+  "camp_world": "b3",
+  "topics": [
+   "A simple daily study routine for working aspirants",
+   "How to keep a study streak when you miss a day",
+   "Recall practice: close the book and write what you remember"
+  ],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-tips-b3-2026w51b.md",
+   "00-hq/knowledge/M-tips-b3-2026w51b-brief.md",
+   "00-hq/knowledge/M-tips-b3-2026w51b-proof.md",
+   "00-hq/marketing/skills/brand-voice.md"
   ]
  }
 ]

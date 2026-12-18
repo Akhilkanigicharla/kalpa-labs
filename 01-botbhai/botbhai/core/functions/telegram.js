@@ -59,7 +59,16 @@ async function handleUpdate(client, update, ctx = {}) { // ctx.sent: something a
     return [];
   }
   if (own && client.owner_code_hash && L.keyHash(own[1].toLowerCase()) === client.owner_code_hash) {
-    await L.db(`clients?id=eq.${client.id}`, { method: "PATCH", prefer: "return=minimal", body: { config: Object.assign({}, cfg, { owner_telegram_chat_id: chatId }) } });
+    // Row 129 (2FA code replay, Akhil's 18 Dec 2026 pen-test reel): a code that already linked one chat can't move the
+    // alerts to another chat. Anyone who saw "/owner <code>" once could otherwise take the owner's lead alerts later.
+    // A new dashboard key (admin revoke + reissue) makes a new code, which links once.
+    if (cfg.owner_code_used === client.owner_code_hash && cfg.owner_telegram_chat_id && cfg.owner_telegram_chat_id !== chatId) {
+      ctx.sent = true;
+      await tg("sendMessage", { chat_id: chatId, text: "This code was already used. To move owner alerts to this chat, ask Kalpa Labs for a new dashboard key." }).catch(() => {});
+      await tg("sendMessage", { chat_id: cfg.owner_telegram_chat_id, text: "⚠️ Someone tried to move this business's owner alerts to another Telegram chat with your old code. Nothing changed. If it wasn't you, ask Kalpa Labs for a new dashboard key." }).catch(() => {});
+      return [];
+    }
+    await L.db(`clients?id=eq.${client.id}`, { method: "PATCH", prefer: "return=minimal", body: { config: Object.assign({}, cfg, { owner_telegram_chat_id: chatId, owner_code_used: client.owner_code_hash }) } });
     ctx.sent = true;
     await tg("sendMessage", { chat_id: chatId, text: "Done ✅ Owner alerts for this business will now come to this chat." });
     return [];

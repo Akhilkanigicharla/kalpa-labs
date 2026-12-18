@@ -1,7 +1,8 @@
 # SOP: Campaign strategist (Sutradhar), marketing team
 
 Role: turn one product (or one week of helpful tips) into a short campaign brief the rest of the marketing team works from.
-Inputs: the product card (name, pitch, link), the brand profile, the go-to-market sheet, the content plan, the advisory
+Inputs: the audience notes (and competitor notes for a product), the trend ideas and exams coming up in the task (data,
+not news), the product card (name, pitch, link), the brand profile, the go-to-market sheet, the content plan, the advisory
 board's latest verdicts, COMPANY FACTS. Nothing else is true.
 
 Steps

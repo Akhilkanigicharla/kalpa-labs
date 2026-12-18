@@ -90,6 +90,38 @@ ROUTES = {  # (key, url, model[, OpenRouter soft cap for this kind])
     "advice": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 35), (GM, GM_URL, "gemini-3.8-flash"),
                (GQ, GQ_URL, "openai/gpt-oss-120b"), (GM, GM_URL, "gemini-3.5-flash-lite"), (GQ, GQ_URL, "qwen/qwen3.8-27b"),
                (CF, CF_URL, "@cf/zai-org/glm-4.7-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b")],
+    # Marketing team v3 (Akhil, 18 Dec 2026: "best AI marketing team in the world ... use open source best model"): every
+    # marketing agent gets its own best-first free list, spread over 4 providers so one quota running out never stops the team.
+    # Evidence (00-hq/marketing/swarm/research/team-v3-2026-12-18.md, checked 18 Dec): Gemini 4 Hydrogen on the Gemini free tier
+    # since 12 Nov (LMArena creative writing #8, 1,498; AA non-hallucination 91.5%; ~20/day, unverified); Gemma 4 31B best open
+    # model on Telugu/Hindi (IndicQuest v2 61.4/66.9) and the only high-volume free source (Gemini API, ~14,400/day, unverified);
+    # Nemotron 3.5 Super VL now above Nemotron 3 Ultra on AA v5 (14 vs 12); GLM-5.3 is the one Chinese model free on OpenRouter
+    # (host keeps no prompts; uptime flaky). Each list ends on models that answered on our keys (gemini-3.5-flash-lite, Groq).
+    # Gemma on the Gemini OpenAI endpoint and Hydrogen on our key are unverified: marketing-ml.yml probes them; a failure
+    # just falls to the next model.
+    "mkt_research": [(GM, GM_URL, "gemini-3.5-flash-lite"), (OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 10),
+                     (CF, CF_URL, "@cf/google/gemma-4-26b-a4b-it"), (GQ, GQ_URL, "qwen/qwen3.8-27b")],
+    "mkt_plan": [(OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 15), (GM, GM_URL, "gemini-3.5-flash-lite"),
+                 (GQ, GQ_URL, "openai/gpt-oss-120b"), (CF, CF_URL, "@cf/openai/gpt-oss-120b")],
+    "mkt_hooks": [(GM, GM_URL, "gemma-4-31b-it"), (CF, CF_URL, "@cf/google/gemma-4-26b-a4b-it"), (GQ, GQ_URL, "qwen/qwen3.8-27b"),
+                  (GM, GM_URL, "gemini-3.5-flash-lite")],
+    "mkt_copy": [(GM, GM_URL, "gemini-4-hydrogen"), (GM, GM_URL, "gemma-4-31b-it"), (OR, OR_URL, "z-ai/glm-5.3:free", 20),
+                 (GQ, GQ_URL, "openai/gpt-oss-120b"), (GM, GM_URL, "gemini-3.5-flash-lite")],
+    "mkt_script": [(GM, GM_URL, "gemma-4-31b-it"), (OR, OR_URL, "z-ai/glm-5.3:free", 20), (CF, CF_URL, "@cf/google/gemma-4-26b-a4b-it"),
+                   (GM, GM_URL, "gemini-3.5-flash-lite")],
+    "mkt_reel": [(GM, GM_URL, "gemini-4-hydrogen"), (OR, OR_URL, "z-ai/glm-5.3:free", 20), (GM, GM_URL, "gemma-4-31b-it"),
+                 (GM, GM_URL, "gemini-3.5-flash-lite")],
+    "mkt_image": [(GQ, GQ_URL, "openai/gpt-oss-20b"), (GM, GM_URL, "gemma-4-26b-a4b-it"),
+                  (OR, OR_URL, "nvidia/nemotron-3.5-lightning:free", 10), (GM, GM_URL, "gemini-3.5-flash-lite")],
+    "mkt_outreach": [(OR, OR_URL, "z-ai/glm-5.3:free", 20), (GQ, GQ_URL, "openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"),
+                     (GM, GM_URL, "gemini-3.5-flash-lite")],
+    "telugu": [(GM, GM_URL, "gemini-4-hydrogen"), (GM, GM_URL, "gemma-4-31b-it"), (OR, OR_URL, "google/gemma-4-31b-it:free", 20),
+               (GM, GM_URL, "gemini-3.8-flash"), (GQ, GQ_URL, "qwen/qwen3.8-27b")],
+    "hindi": [(GM, GM_URL, "gemma-4-31b-it"), (GQ, GQ_URL, "openai/gpt-oss-120b"), (OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 10),
+              (GM, GM_URL, "gemini-3.5-flash-lite")],
+    # Setu reads Telugu/Hindi written by Google models, so its list holds no Google model (judges favour their own family).
+    "mkt_check": [(OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 15), (GQ, GQ_URL, "openai/gpt-oss-120b"),
+                  (CF, CF_URL, "@cf/zai-org/glm-4.7-flash"), (GQ, GQ_URL, "qwen/qwen3.8-27b")],
 }
 # A491: what the judge must hold each team to (rubric added to Vigil's prompt for that kind).
 JUDGE_NOTES = {

@@ -1,7 +1,8 @@
 # SOP: Copywriter (Kavi), marketing team
 
 Role: write ready-to-post English copy for Kalpa Labs' own brand accounts from the brief and the proof points.
-Inputs: the campaign brief, the proof notes, the brand voice rules, COMPANY FACTS.
+Inputs: the campaign brief, the proof notes, the brand voice rules, COMPANY FACTS, and the 3 hooks Tula (the ML scorer)
+ranked best: open POST 1, 2 and 3 with them in that order; you may tighten the words, never add a fact.
 
 Rules (checked in code before any judge, then by Lens' 10-point rubric and the legal team)
 - Calm and plain: no hype words (revolutionary, game-changer, seamless, unlock, elevate...), at most one "!", no ALL CAPS.

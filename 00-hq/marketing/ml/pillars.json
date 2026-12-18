@@ -1,5 +1,5 @@
 {
- "_note": "Content pillars the trend radar (Nadi) matches trending topics against. Keywords in English, Telugu and Hindi so te/hi Wikipedia titles match too. A trend counts only when it is close to a pillar; anything on the blocklist is dropped (brand safety: no tragedies, crime, elections or parties).",
+ "_note": "Content pillars the trend radar (Nadi) matches trending topics against. Keywords in English, Telugu and Hindi so te/hi Wikipedia titles match too. A trend counts only when it is close to a pillar; anything on the blocklist is dropped (brand safety: no tragedies, crime, elections or parties). 'off_topic' anchors: a trend counts only when it is closer to a pillar than to all of these (embedding scores sit in a narrow band, so a fixed floor alone lets films and celebrities in).",
  "pillars": {
   "exam-prep": [
    "TGPSC Group 2",
@@ -66,6 +66,28 @@
    "QR code"
   ]
  },
+ "off_topic": [
+  "film",
+  "movie",
+  "upcoming superhero film",
+  "actor",
+  "actress",
+  "celebrity",
+  "television series",
+  "web series",
+  "reality show",
+  "music album",
+  "singer",
+  "video game",
+  "football club",
+  "cricket match",
+  "sports tournament",
+  "crime case",
+  "unsolved murder",
+  "piracy website",
+  "social media influencer",
+  "wrestler"
+ ],
  "blocklist": [
   "death",
   "died",
@@ -96,6 +118,12 @@
   "Portal:",
   "మరణం",
   "हत्या",
-  "चुनाव"
+  "चुनाव",
+  "killing",
+  "shooting",
+  "massacre",
+  "assassination",
+  "scandal",
+  "OnlyFans"
  ]
 }

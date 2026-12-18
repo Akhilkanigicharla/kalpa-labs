@@ -46,12 +46,16 @@ jobs:
         if: github.event_name == 'pull_request' || github.event.schedule == '10 1 * * 0' || inputs.train
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            python3 00-hq/marketing/ml/train_hooks.py --dry-run
+            python3 00-hq/marketing/ml/train_hooks.py --out /tmp/hook-model   # kept as an artifact for review, not committed
             python3 00-hq/marketing/ml/learner.py --dry-run | tail -20
           else
             python3 00-hq/marketing/ml/train_hooks.py
             python3 00-hq/marketing/ml/learner.py | tail -20
           fi
+      - name: Keep the trained hook model for review (pull requests)
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with: { name: hook-model, path: /tmp/hook-model/hook_model.json, retention-days: 7, if-no-files-found: ignore }
       - name: Probe the free models of the marketing routes (status codes only)
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
         env:
@@ -63,7 +67,8 @@ jobs:
             [ -z "$3" ] && { echo "PROBE $4: no key"; return; }
             c=$(curl -s -o /tmp/r.json -w '%{http_code}' --max-time 60 -H "Authorization: Bearer $3" -H 'Content-Type: application/json' \
               "$2" -d "{\"model\":\"$4\",\"messages\":[{\"role\":\"user\",\"content\":\"Reply OK\"}],\"max_tokens\":16}")
-            echo "PROBE $1 $4 HTTP $c"; sleep 4
+            m=$(python3 -c "import json,sys; d=json.load(open('/tmp/r.json')); d=d[0] if isinstance(d,list) else d; print(str((d.get('error') or {}).get('message',''))[:90])" 2>/dev/null)
+            echo "PROBE $1 $4 HTTP $c $m"; sleep 4
           }
           GM=https://generativelanguage.googleapis.com/v1beta/openai/chat/completions
           for m in gemini-4-hydrogen gemma-4-31b-it gemma-4-26b-a4b-it gemini-3.5-flash-lite; do probe gemini $GM "$GEMINI_API_KEY" $m; done

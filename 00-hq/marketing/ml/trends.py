@@ -94,28 +94,39 @@ def _cos(a: dict, b: dict) -> float:
     return num / den if den else 0.0
 
 
-def relevance_ngrams(titles: list[str], pil: dict) -> list[tuple[float, str]]:
+def relevance_ngrams(titles: list[str], pil: dict, off: list[str] = ()) -> list[tuple[float, str, float]]:
+    """(best pillar similarity, pillar, best off-topic similarity) per title, by character 3-gram cosine."""
     keys = [(p, _grams(k)) for p, kws in pil.items() for k in kws]
+    offs = [_grams(k) for k in off]
     out = []
     for t in titles:
         g = _grams(t)
-        best = max(((_cos(g, kg), p) for p, kg in keys), default=(0.0, ""))
-        out.append(best)
+        sim, p = max(((_cos(g, kg), p) for p, kg in keys), default=(0.0, ""))
+        out.append((sim, p, max((_cos(g, o) for o in offs), default=0.0)))
     return out
 
 
-def relevance_embed(titles: list[str], pil: dict):
-    """multilingual-e5-small cosine (None when the library or model is not available)."""
+def load_embedder():
+    """multilingual-e5-small (MIT; Telugu and Hindi) as a function texts -> unit vectors, or None when not installed."""
     try:
         from sentence_transformers import SentenceTransformer  # type: ignore
         model = SentenceTransformer("intfloat/multilingual-e5-small", device="cpu")
     except Exception:  # not installed here: fall back to n-grams
         return None
+    return lambda texts: model.encode([f"query: {t}" for t in texts], normalize_embeddings=True)
+
+
+def relevance_embed(titles: list[str], pil: dict, off: list[str] = (), embed=None):
+    """Same shape as relevance_ngrams, by embedding cosine (None when no embedder)."""
+    embed = embed or load_embedder()
+    if not embed:
+        return None
     names = [(p, k) for p, kws in pil.items() for k in kws]
-    kv = model.encode([f"query: {k}" for _, k in names], normalize_embeddings=True)
-    tv = model.encode([f"query: {t.replace('_', ' ')}" for t in titles], normalize_embeddings=True)
+    kv = embed([k for _, k in names])
+    tv = embed([t.replace("_", " ") for t in titles])
     sims = tv @ kv.T
-    return [(float(row.max()), names[int(row.argmax())][0]) for row in sims]
+    neg = (tv @ embed(list(off)).T).max(axis=1) if off else [0.0] * len(titles)
+    return [(float(row.max()), names[int(row.argmax())][0], float(n)) for row, n in zip(sims, neg)]
 
 
 def exam_nearness(day: dt.date, path: str = EXAMS) -> list[dict]:
@@ -135,7 +146,8 @@ def exam_nearness(day: dt.date, path: str = EXAMS) -> list[dict]:
     return sorted(out, key=lambda x: x["days"])
 
 
-def rank(history: dict, day: dt.date, pil: dict | None = None, use_embed: bool = True, exams_path: str = EXAMS) -> dict:
+def rank(history: dict, day: dt.date, pil: dict | None = None, use_embed: bool = True, exams_path: str = EXAMS,
+         embed=None) -> dict:
     pil = pil or pillars()
     dates = sorted(history)
     if not dates:
@@ -155,18 +167,20 @@ def rank(history: dict, day: dt.date, pil: dict | None = None, use_embed: bool =
     mu = sum(r["growth"] for r in rows) / len(rows)
     sd = math.sqrt(sum((r["growth"] - mu) ** 2 for r in rows) / len(rows)) or 1.0
     titles = [r["topic"] for r in rows]
-    rel = relevance_embed(titles, pil["pillars"]) if use_embed else None
+    off = pil.get("off_topic", [])
+    rel = relevance_embed(titles, pil["pillars"], off, embed) if use_embed else None
     method = "multilingual-e5-small" if rel else "char-3gram"
-    rel = rel or relevance_ngrams(titles, pil["pillars"])
+    rel = rel or relevance_ngrams(titles, pil["pillars"], off)
     exams = exam_nearness(day, exams_path)
     near = exams[0]["nearness"] if exams else 0.0
-    for r, (sim, p) in zip(rows, rel):
+    for r, (sim, p, neg) in zip(rows, rel):
         r["growth_z"] = round((r["growth"] - mu) / sd, 3)
-        r["relevance"], r["pillar"] = round(sim, 3), p
+        r["relevance"], r["pillar"], r["off_topic"] = round(sim, 3), p, round(neg, 3)
         r["score"] = round(0.4 * max(-2, min(3, r["growth_z"])) / 3 + 0.4 * sim + 0.2 * (near if p == "exam-prep" else 0), 4)
         del r["growth"]
-    floor = 0.75 if rel and method != "char-3gram" else 0.35  # relevance needed to count as on-pillar
-    on = [r for r in rows if r["relevance"] >= floor]
+    # On-pillar = similar enough to a pillar AND closer to it than to every off-topic anchor.
+    floor, margin = (0.80, 0.02) if method != "char-3gram" else (0.35, 0.0)
+    on = [r for r in rows if r["relevance"] >= floor and r["relevance"] > r["off_topic"] + margin]
     on.sort(key=lambda r: -r["score"])
     return {"date": last, "ranked_on": day.isoformat(), "relevance": method, "topics": on[:10], "exams": exams[:5],
             "note": "Data for the strategist: ideas only, never facts. A topic is used only if a study tip fits it."}
@@ -196,7 +210,7 @@ def main(argv=None):
                 json.dump(hist, f, ensure_ascii=False, separators=(",", ":"))
     res = rank(hist, today, use_embed=not a.no_embed)
     print(f"trends: {len(res['topics'])} on-pillar topics ({res['relevance']}); top: " +
-          "; ".join(f"{t['topic']} ({t['score']})" for t in res["topics"][:5]))
+          "; ".join(f"{t['topic']} (score {t['score']}, pillar {t['relevance']} vs off-topic {t['off_topic']})" for t in res["topics"][:10]))
     if not a.dry_run:
         with open(os.path.join(OUT_DIR, "trends.json"), "w", encoding="utf-8") as f:
             json.dump(res, f, ensure_ascii=False, indent=1)

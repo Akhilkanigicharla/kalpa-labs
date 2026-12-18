@@ -163,6 +163,19 @@ class Trends(Tmp):
         self.assertEqual([e["exam"] for e in res["exams"]], ["GATE 2027 CS"])
         self.assertEqual(res["relevance"], "char-3gram")
 
+    def test_embedding_path_drops_off_topic_trends(self):
+        import numpy as np
+        vocab = ["constitution", "rights", "film", "superhero", "exam"]
+
+        def embed(texts):  # a fake embedder: bag of known words, so the test runs without the model
+            v = np.array([[1.0 if w in t.lower() else 0.0 for w in vocab] + [0.3] for t in texts])
+            return v / np.linalg.norm(v, axis=1, keepdims=True)
+        hist = {"2026-12-17": {"en.wikipedia": [["Superhero_film_rights", 9000], ["Constitution_rights_exam", 500]]}}
+        pil = {"pillars": {"exam-prep": ["constitution rights exam"]}, "off_topic": ["superhero film"], "blocklist": []}
+        res = trends.rank(hist, dt.date(2026, 12, 18), pil, embed=embed, exams_path=str(self.tmp / "none.json"))
+        self.assertEqual(res["relevance"], "multilingual-e5-small")
+        self.assertEqual([t["topic"] for t in res["topics"]], ["Constitution rights exam"])
+
     def test_fetch_reads_the_api_shape_and_survives_errors(self):
         import io
         import urllib.error

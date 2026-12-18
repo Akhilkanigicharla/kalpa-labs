@@ -280,13 +280,13 @@ def run(env):
     summary = str(out.get("result", ""))[:3000]
     code, pr = github(token, "POST", f"/repos/{REPO}/pulls", {
         "title": f"coder: {task[:70]}", "head": branch, "base": "main", "draft": True,
-        "body": f"Night-shift change by Claude Code on the Oracle server, using the free model `{model}`.\n\n"
+        "body": f"Night-shift change by Claude Code on {env.get('KC_WHERE', 'the Oracle server')}, using the free model `{model}`.\n\n"
                 f"Task (from `{QUEUE}`): {task}\n\nWhat it reports:\n\n{summary}\n\nNothing is merged or deployed "
                 f"until Akhil merges. Check the diff and the CI before merging."})
     rec["pr"] = pr.get("html_url") or f"branch {branch} (PR create HTTP {code})"
     save_state(state)
     print("delivered", rec["pr"])
-    telegram(env, f"Kalpa coder made a draft change for review: {task[:80]}\n{rec['pr']}")
+    telegram(env, f"Kalpa coder ({env.get('KC_WHERE', 'Oracle server')}) made a draft change for review: {task[:80]}\n{rec['pr']}")
     return 0
 
 

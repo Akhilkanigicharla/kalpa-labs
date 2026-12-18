@@ -257,14 +257,15 @@
   "playbook": "growth-analyst",
   "kind": "advice",
   "context_chars": 20000,
-  "updated": "2026-12-18T18:52:58Z",
+  "updated": "2026-12-18T19:20:55Z",
   "model": "gemini-3.8-flash",
   "vmodel": "facts_check",
   "lint_last": [
    "source https://rera.telangana.gov.in is not in the files given; cite only links that appear there (no invented URLs)"
   ],
   "tries": 1,
-  "vigil_notes": "FIX:\n- source https://rera.telangana.gov.in is not in the files given; cite only links that appear there (no invented URLs)"
+  "vigil_notes": "FIX:\n- source https://rera.telangana.gov.in is not in the files given; cite only links that appear there (no invented URLs)",
+  "last_error": "vigil unavailable"
  },
  {
   "id": "D-C121",
@@ -308,8 +309,18 @@
    "07-trading/research/reel-quant-checklist-2026-12-18.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-19T00:00:00Z",
-  "source_task": "C120"
+  "source_task": "C120",
+  "updated": "2026-12-18T19:22:47Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/D-C120.md"
  }
 ]

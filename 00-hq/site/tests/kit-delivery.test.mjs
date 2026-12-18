@@ -195,6 +195,23 @@ test("an app checkout payment (notes.item, no kit) is left to the app webhook: 2
   assert.notEqual((await both.json()).result, "not_a_kit", "a kit order still goes through the kit path");
 });
 
+test("one Razorpay webhook for every checkout: app payments and refunds on the kit URL reach the app handler after the signature check", async () => {
+  resetHook();
+  const n = net(), st = blobs(), seen = [];
+  const appHook = async (r) => { seen.push({ sig: r.headers.get("x-razorpay-signature"), body: JSON.parse(await r.text()) }); return new Response(JSON.stringify({ result: "sale" }), { status: 200 }); };
+  const app = { entity: "event", event: "payment.captured", payload: { payment: { entity: { id: "pay_App0000002", order_id: "order_App000002",
+    amount: 9900, currency: "INR", status: "captured", notes: { item: "photo-in" } } } } };
+  assert.equal((await (await kitWebhook(hook(app), { env: ON, fetchImpl: n.f, store: st, appHook })).json()).result, "sale");
+  const refund = { entity: "event", event: "refund.processed", payload: { refund: { entity: { id: "rfnd_1", payment_id: "pay_App0000002" } } } };
+  assert.equal((await (await kitWebhook(hook(refund), { env: ON, fetchImpl: n.f, store: st, appHook })).json()).result, "sale");
+  assert.equal(seen.length, 2); assert.equal(seen[1].body.event, "refund.processed");
+  assert.equal((await kitWebhook(hook(app, "0".repeat(64)), { env: ON, fetchImpl: n.f, store: st, appHook })).status, 401);
+  assert.equal(seen.length, 2, "a forged event never reaches the app handler");
+  await kitWebhook(hook(event("order.paid")), { env: ON, fetchImpl: n.f, store: st, appHook });
+  assert.equal(seen.length, 2, "a kit sale stays on the kit path");
+  assert.equal(n.mailSent.length, 1, "and its kit is emailed as before");
+});
+
 test("Blobs down: the sale still answers 200 and the email still goes (memory keeps this copy from sending twice)", async () => {
   resetHook();
   const n = net(), broken = { get: async () => { throw new Error("blobs"); }, set: async () => { throw new Error("blobs"); }, delete: async () => { throw new Error("blobs"); } };

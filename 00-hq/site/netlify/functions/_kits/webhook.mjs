@@ -72,7 +72,11 @@ const log = (ev, o = {}) => console.log(JSON.stringify({ ev, ...o }));   // one 
 // the kit is emailed, then Akhil is told. Each failure is logged with its reason and the answer is still 200, so
 // Razorpay does not retry for 24 hours and switch the webhook off (17 Dec 2026: Telegram failed, every retry got 502).
 // Everything must finish inside Razorpay's 5-second window (razorpay.com/docs/webhooks/best-practices).
-export async function kitWebhook(req, { env = process.env, fetchImpl = fetch, store = null, now = Date.now(), clock = Date.now } = {}) {
+// One Razorpay webhook for every Kalpa checkout (Akhil, 18 Dec 2026: "use all the existing ones in all the worlds"): this
+// URL, already set up in Razorpay with RAZORPAY_WEBHOOK_SECRET, also takes app payments (notes.item, no kit) and refund and
+// dispute events, and hands them, after the same signature check, to appHook (the app checkout's handler, _apps/webhook.mjs).
+const HANDOFF = new Set(["refund.created", "refund.processed", "payment.dispute.lost"]);
+export async function kitWebhook(req, { env = process.env, fetchImpl = fetch, store = null, now = Date.now(), clock = Date.now, appHook = null } = {}) {
   const t0 = clock();
   if (req.method !== "POST") return json(405, { error: "Use POST." });
   const secret = String(env.RAZORPAY_WEBHOOK_SECRET || "").trim();
@@ -84,12 +88,14 @@ export async function kitWebhook(req, { env = process.env, fetchImpl = fetch, st
   if (!/^[a-f0-9]{64}$/.test(sig) || !sameSig(webhookSig(raw, secret), sig)) return json(401, { error: "Bad signature." });
   let ev;
   try { ev = JSON.parse(raw); } catch { return json(400, { error: "Not JSON." }); }
+  const toApps = () => appHook ? appHook(new Request(req.url, { method: "POST", headers: req.headers, body: raw })) : json(200, { result: "not_a_kit" });
+  if (ev && HANDOFF.has(ev.event)) return appHook ? toApps() : json(200, { result: "ignored" });
   if (!ev || !["payment.captured", "order.paid"].includes(ev.event)) return json(200, { result: "ignored" });
   const p = (ev.payload && ev.payload.payment && ev.payload.payment.entity) || {};
   const pid = String(p.id || "");
   if (!ID.test(pid)) return json(400, { error: "No payment." });
   const pn = p.notes || {}, on = (ev.payload.order && ev.payload.order.entity && ev.payload.order.entity.notes) || {};
-  if (!pn.kit && !on.kit && (pn.item || on.item)) return json(200, { result: "not_a_kit" });   // an app checkout payment: /apps/api/webhook records it
+  if (!pn.kit && !on.kit && (pn.item || on.item)) return toApps();   // an app checkout payment: the app handler records it
   const key = `sale:${pid}`;
   const before = await read(key, store);
   if (before && (before.mail === "sent" || before.mail === "none" || (before.tries || 0) >= 3)) return json(200, { result: "duplicate" });

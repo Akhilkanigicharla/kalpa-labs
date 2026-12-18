@@ -4,11 +4,15 @@
 // Off until Akhil creates the webhook in Razorpay and sets RAZORPAY_WEBHOOK_SECRET in Netlify (answers 503 until then).
 // Netlify Blobs (already a site dependency) remembers which payments were told, across function copies.
 import { kitWebhook } from "./_kits/webhook.mjs";
+import { razorpayAppWebhook } from "./_apps/webhook.mjs";
+import { appStore } from "./_apps/sales.mjs";
 
 async function store() {
   try { const { getStore } = await import("@netlify/blobs"); return getStore({ name: "kit-webhook", consistency: "strong" }); }
   catch { return null; }   // no Blobs (local tests): memory only
 }
 
-export default async (req) => kitWebhook(req, { store: await store() });
+// App payments and refund/dispute events on this same Razorpay webhook go to the app checkout's handler (18 Dec 2026).
+const appHook = async (r) => razorpayAppWebhook(r, { store: await appStore() });
+export default async (req) => kitWebhook(req, { store: await store(), appHook });
 export const config = { path: "/kits/api/webhook", method: "POST" };

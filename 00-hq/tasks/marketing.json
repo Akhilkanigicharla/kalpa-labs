@@ -284,16 +284,55 @@
    "00-hq/marketing/gtm/README.md",
    "00-hq/marketing/CONTENT-PLAN.md"
   ],
-  "updated": "2026-12-18T15:24:42Z",
+  "updated": "2026-12-18T15:50:40Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 5
+  },
+  "tries": 2,
+  "vigil_notes": "FIX:\n- Finish the audience note: add missing sections (e.g., headline, brief, key messages, distribution plan, metrics) so Akhil can use it without further writing.\n- Remove UNVERIFIED tags from facts that are already verified in the repo (e.g., the 5,51,943 applicant count) to keep labeling accurate.\n- Correct the source path for the GTM reference to `00-hq/marketing/gtm/README.md`.\n- Explicitly list the supported languages (Telugu, English, Hindi) in a separate “Languages” line rather than embedding them in the key message.\n- Ensure the CTA wording matches the product card (“Get the kit”) and does not imply a purchase; keep it as a free‑access prompt."
+ },
+ {
+  "id": "M-tips-b3-2026w51b-proof",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Scout",
+  "playbook": "mkt-researcher",
+  "kind": "mkt_research",
+  "title": "Proof points from the files: M-tips-b3-2026w51b",
+  "details": "Follow your SOP. The first file is the campaign brief; find its proof points in the other files.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): A simple daily study routine for working aspirants; How to keep a study streak when you miss a day; Recall practice: close the book and write what you remember. Call to action: join the Kalpa Labs Telegram channel.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "review",
+  "created": "2026-12-18T00:00:00Z",
+  "campaign": "M-tips-b3-2026w51b",
+  "stage": "proof",
+  "round": 1,
+  "product": null,
+  "camp_world": "b3",
+  "topics": [
+   "A simple daily study routine for working aspirants",
+   "How to keep a study streak when you miss a day",
+   "Recall practice: close the book and write what you remember"
+  ],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/M-tips-b3-2026w51b-brief.md",
+   "03-kits/README.md",
+   "03-kits/PLAN.md"
+  ],
+  "updated": "2026-12-18T15:51:30Z",
   "model": "qwen/qwen3.8-27b",
   "vmodel": "openai/gpt-oss-120b",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 2,
-   "complete": 2,
-   "rules": 4
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
   },
-  "tries": 1,
-  "vigil_notes": "FIX:\n- Mark any inferred pains, questions, or trend statements that aren’t in the repo as **UNVERIFIED** (e.g., “Managing a massive syllabus…”, “Staff Selection Commission”).\n- Add the missing audience‑note sections required for a complete b3 tracker brief (e.g., **Channels**, **Offer**, **Key Message**, **Call‑to‑Action**).\n- Ensure every bullet point directly cites a repo source; if no source exists, either remove the claim or label it UNVERIFIED.\n- Keep the note concise (max 5 bullet points per list) and in plain English (or Telugu if requested).\n- Remove any placeholder or incomplete table rows (the empty “b1 BotBhai” table) to avoid unfinished content."
+  "output": "00-hq/knowledge/M-tips-b3-2026w51b-proof.md"
  }
 ]

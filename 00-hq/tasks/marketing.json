@@ -28,13 +28,19 @@
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/knowledge/advisory/BOARD.md"
   ],
-  "updated": "2026-12-18T05:51:59Z",
+  "updated": "2026-12-18T06:21:43Z",
   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-  "vmodel": "facts_check",
+  "vmodel": "openai/gpt-oss-120b",
   "lint_last": [
    "guarantee: \"guaranteed results\" is not backed by the repo files (cut it or mark it UNVERIFIED)"
   ],
-  "tries": 1,
-  "vigil_notes": "FIX:\n- guarantee: \"guaranteed results\" is not backed by the repo files (cut it or mark it UNVERIFIED)"
+  "tries": 2,
+  "vigil_notes": "FIX:\n- Mark the “instagram” and “threads” channels as UNVERIFIED (e.g., “Channels: telegram, instagram [UNVERIFIED], threads [UNVERIFIED]”) or remove them.\n- Ensure any audience description not directly sourced from repo files is labeled UNVERIFIED if it’s a specific claim; generic “working exam aspirants in Telugu states” is acceptable.\n- Verify that all listed angles directly quote the repo (they already do) and keep the UNVERIFIED tag only where needed.",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 3
+  }
  }
 ]

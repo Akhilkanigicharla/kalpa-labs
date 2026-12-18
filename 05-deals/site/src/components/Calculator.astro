@@ -59,7 +59,7 @@ const rows = c.compute(defaults(c));
   .hint:empty { display: none; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
   label { display: grid; gap: 4px; font-weight: 600; font-size: 15px; }
-  input, select { min-height: 44px; width: 100%; padding: 8px 12px; border-radius: var(--r-m); border: 1px solid var(--rule); background: var(--bg); color: var(--fg); font: 500 17px var(--f-body); font-variant-numeric: tabular-nums; }
+  input, select { min-height: 48px; width: 100%; padding: 8px 12px; border-radius: var(--r-m); border: 1px solid var(--rule); background: var(--bg); color: var(--fg); font: 500 17px var(--f-body); font-variant-numeric: tabular-nums; }
   /* 17 Dec 2026 (design polish tip 7): rupee amounts in the body face with even-width digits; the mono fallback on
      phones drew slashed zeros in prices (₹12,ØØ,ØØØ). Slashed zeros are for codes only. */
   select { font-family: var(--f-body); } /* options are words (Telugu too), never the mono face */

@@ -94,10 +94,10 @@ function renderHome() {
   const all = lessons[l], earned = all.some(les => lessonStars(state, l, les.id) > 0);
   const next = all.find(les => lessonStars(state, l, les.id) < 3) || all[0];
   const rows = all.map(les => {
-    const n = lessonStars(state, l, les.id);
+    const n = lessonStars(state, l, les.id), g = les.items[0].script.replace(/_{2,}.*/, '').trim();
     return `
     <li><button class="lrow" data-act="open" data-id="${les.id}">
-      <span class="glyph ${scriptClass(l)}" lang="${l}">${esc(les.items[0].script.replace(/_{2,}.*/, '').trim())}</span>
+      <span class="glyph ${scriptClass(l)}${[...g].length > 5 ? ' long' : ''}" lang="${l}">${esc(g)}</span>
       <span class="lt"><span class="name">${esc(les.title)}</span><span class="meta">${les.items.length} ${unit(les)}</span></span>
       ${n ? stars(n) : '<span class="new">New</span>'}${CHEVRON}
     </button></li>`;

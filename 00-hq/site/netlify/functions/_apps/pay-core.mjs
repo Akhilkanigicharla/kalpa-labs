@@ -411,7 +411,7 @@ label.tick:has(input:checked){border-color:var(--accent);background:color-mix(in
 input[type=checkbox]{appearance:none;-webkit-appearance:none;width:22px;height:22px;flex:none;margin:0;border:2px solid var(--muted);border-radius:6px;background:var(--panel);display:grid;place-content:center;cursor:pointer}
 input[type=checkbox]::before{content:"";width:12px;height:12px;background:var(--accent-fg);clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0,43% 62%);transform:scale(0);transition:transform .15s cubic-bezier(.2,.8,.2,1)}
 input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent)}input[type=checkbox]:checked::before{transform:scale(1)}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;margin:16px 0 0;padding:12px 20px;border:1px solid var(--rule);border-radius:var(--r-m);background:var(--panel);color:var(--accent);font:700 17px/1.2 var(--f-body);text-decoration:none;cursor:pointer;transition:background-color .15s cubic-bezier(.2,.8,.2,1)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;margin:16px 0 0;padding:12px 20px;border:1px solid var(--rule);border-radius:999px;background:var(--panel);color:var(--accent);font:700 17px/1.2 var(--f-body);text-decoration:none;cursor:pointer;transition:background-color .15s cubic-bezier(.2,.8,.2,1)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
 @media (hover:hover){.btn:hover{background:var(--soft)}.btn.primary:hover{background:color-mix(in srgb,var(--accent) 86%,var(--fg))}}
 .btn:disabled,.btn.primary:disabled{background:var(--soft);border-color:var(--rule);color:var(--muted);cursor:not-allowed}
@@ -468,7 +468,7 @@ ${CHECKOUT_CSS}
 <header class="top"><div class="top-in"><a class="back" id="back" href="${esc(p.app)}">${ICON.back}${esc(p.app_name)}</a>${on ? `<span class="sec">${ICON.lock}Secure checkout</span>` : ""}</div></header>
 <main>
 <div id="buy">
-<section class="card sum" aria-labelledby="itemH"><p class="for">${esc(p.app_name)}</p><h1 id="itemH">${esc(p.name)}</h1>
+<section class="card sum" aria-labelledby="itemH">${p.name.includes(p.app_name) ? "" : `<p class="for">${esc(p.app_name)}</p>`}<h1 id="itemH">${esc(p.name)}</h1>
 <p class="price">${cost}<small>one payment</small></p>
 <p class="what">${esc(p.what)}</p>
 <ul class="ticks">${ticks}</ul></section>
@@ -485,7 +485,7 @@ ${on ? `<div class="step"><label class="tick"><input type="checkbox" id="age"><s
 <li>${ICON.restore}<span>Your payment ID: <b id="donePid"></b>. Keep it: it brings the unlock back on another phone or browser.</span></li>
 <li>${ICON.check}<span>Added ${esc(p.app_name)} to your iPhone Home Screen? Open it there and use "Paid already? Restore" with this payment ID.</span></li></ul>
 <a class="btn primary" id="next" href="${esc(p.app)}">${esc(p.next || `Open ${p.app_name}`)}</a></section>
-${anyLive ? `<details class="restore" id="rs"><summary>${ICON.restore}Paid already? Restore with your payment ID${ICON.down}</summary>
+${anyLive ? `<details class="restore" id="rs"><summary>${ICON.restore}Paid already? Restore it here${ICON.down}</summary>
 <p>For a new phone, another browser, cleared data, or a page that closed after paying.</p>
 <label for="rpid">Payment ID (starts with pay_ in the Razorpay email, or pp_ after a PayPal payment)</label>
 <input type="text" id="rpid" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text" maxlength="44" placeholder="pay_">

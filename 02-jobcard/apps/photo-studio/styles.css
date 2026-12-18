@@ -1,7 +1,8 @@
 /* Kalpa Photo Studio. Uses Kalpa tokens only (tokens.css, copied from 00-hq/design). World colour: --l2 (b2 river).
    Pro design pass, 18 Dec 2026: one light hero band, the photo picker on the first screen, details behind "Full photo rule". */
 @font-face{font-family:"Rozha One";src:url(fonts/rozha-one-latin-400-normal.woff) format("woff");font-weight:400;font-display:swap}
-@font-face{font-family:"Anek Latin";src:url(fonts/anek-latin-latin-600-normal.woff) format("woff");font-weight:400 600;font-display:swap}
+@font-face{font-family:"Anek Latin";src:url(fonts/anek-latin-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Anek Latin";src:url(fonts/anek-latin-latin-600-normal.woff) format("woff");font-weight:500 600;font-display:swap}
 @font-face{font-family:"Anek Latin";src:url(fonts/anek-latin-latin-700-normal.woff) format("woff");font-weight:700;font-display:swap}
 
 *{box-sizing:border-box}

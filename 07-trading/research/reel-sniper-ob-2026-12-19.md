@@ -57,6 +57,28 @@ dollars and drawdown at most 10% higher). A fail changes nothing.
 Code: `research/reel_sniper_ob.py`, tests `tests/test_reel_sniper_ob.py`, run by `.github/workflows/reel-sniper-ob-replay.yml`
 on the research branch.
 
-## 2. Result
+## 2. Result (run 18 Dec 2026 UTC, workflow run 50380446670; rules pushed first in `e4f66c7`)
 
-(filled in after the run)
+**Fails: 615 trades (0.7 a week), 29.1% wins, -0.061R a trade** (before 2018 -0.215, after 2018 -0.001, last two
+years +0.009, doubled spread -0.122). Buys -0.009R on 352, sells -0.130R on 263. Swapping the 5M gap for the 5M order
+block does not rescue the recipe: A502's gap version was -0.063R.
+
+| Trial | Trades | Wins | Avg R | Before / after 2018 | Last 2 years | Doubled spread | Verdict |
+|---|---|---|---|---|---|---|---|
+| T0062 OB, stop under the block (judged) | 615 | 29.1% | -0.061 | -0.215 / -0.001 | +0.009 | -0.122 | fails A401 |
+| T0063 OB, stop under the 1H sweep (info) | 2,280 | 49.4% | -0.068 | -0.085 / -0.051 | -0.069 | -0.130 | fails |
+| T0064 OB, only 3R or more (info) | 383 | 17.2% | -0.141 | -0.332 / -0.089 | -0.127 | -0.195 | fails |
+
+What it means:
+- The tight stop under the block gives the reel's big ratios, but price comes back through the block far more often:
+  29% wins do not pay for them. With the wider A502 stop the win rate is 49% and it still loses (-0.068R).
+- The "1:4" trades the reel draws are the worst group: -0.141R, 17% wins.
+- 840 setups passed the rules (stops under the $1.50 minimum were already dropped, as pre-registered); the simulator
+  took 615 of them, the rest fell in closed-gate times (news, rollover, weekend) or overlapped an open trade.
+- Money test (info only, step 1 failed, so it cannot count): v1.6 alone $21,926 (max drawdown $8,178); v1.6 plus these
+  trades $23,813 (max drawdown $8,246). The reel trades themselves made only $314 of that; the rest is other members
+  shifting (M15 +$2,559 because day-loss stops fell on different days), it is worse in 8 of 11 years and all of the gain
+  sits in 2024 and 2026. That is path noise, not an edge, which is why the A401 step comes first.
+
+Nothing changes in the bot. Trade list: `research/validation/reel-sniper-ob-trades-2009-2026.csv`; report:
+`reports/reel-sniper-ob-2026-12-19.json`.

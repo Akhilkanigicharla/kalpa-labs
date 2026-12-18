@@ -18,7 +18,7 @@
 // gave could not be told from a typed one. No database: Razorpay keeps the order (notes) and payment.
 import { createHmac, timingSafeEqual, randomBytes } from "node:crypto";
 import CATALOG from "./catalog.json" with { type: "json" };
-import { PID, recordSale, isEnded } from "./sales.mjs";
+import { PID, recordSale, isEnded, endSale, lastChecked, noteChecked, CHECK_MS } from "./sales.mjs";
 import { paypalKeys, createPaypalOrder, capturePaypalOrder, getCapture, captureMatches, ENDED } from "./paypal.mjs";
 
 const API = "https://api.razorpay.com/v1";
@@ -54,10 +54,15 @@ export function signature(orderId, paymentId, secret) {
   return createHmac("sha256", secret).update(`${orderId}|${paymentId}`).digest("hex");
 }
 
-// The unlock's own signing key (not derived from the Razorpay secret, so rotating Razorpay keys keeps every unlock valid).
+// The unlock's signing key. APP_UNLOCK_SECRET (32+ characters) when Akhil sets one; otherwise a key derived from the Razorpay
+// key secret already in Netlify (Akhil, 18 Dec 2026: "use all the existing ones in all the worlds"), so the apps need no
+// new secret. The derived key is an HMAC of a fixed label, so the Razorpay secret itself never signs or leaves the server.
+// If the Razorpay keys are ever rotated, signed unlocks stop checking; buyers get theirs back with "Restore" and the payment ID.
 export function unlockKey(env) {
   const k = (env.APP_UNLOCK_SECRET || "").trim();
-  return k.length >= 32 ? k : null;
+  if (k.length >= 32) return k;
+  const rk = keys(env);
+  return rk ? createHmac("sha256", rk.secret).update("kalpa-app-unlock-v1").digest("hex") : null;
 }
 
 // Money is taken only when the item's payment company and the unlock key are both set. Rupee offers go through Razorpay,
@@ -186,7 +191,33 @@ export async function verifyPayment(req, { env = process.env, fetchImpl = fetch,
 }
 
 // POST /apps/api/unlock {unlock}: is this stored unlock one the server signed, and still running? Never needs Razorpay.
-export async function checkUnlock(req, { env = process.env, ip, now = Date.now(), store = null } = {}) {
+// A refund made in the Razorpay or PayPal dashboard ends the unlock even without a refund webhook event (Akhil, 18 Dec 2026:
+// "use all the existing ones": no new webhook just for refunds). An unlock check asks the payment company about the payment
+// at most once per CHECK_MS (12 h) per payment, with a short wait; if it can't answer, the signed unlock still counts.
+// The buyer's check never waits more than ms on the payment company; a slow answer counts as "not refunded" this time.
+const capped = (p, ms) => Promise.race([p.catch(() => false), new Promise((r) => { const t = setTimeout(() => r(false), ms); if (t.unref) t.unref(); })]);
+async function refundedNow(pid, { env, fetchImpl, store, now }) {
+  if (now - await lastChecked(pid, store) < CHECK_MS) return false;
+  let ended = false, asked = false;
+  if (pid.startsWith("pay_")) {
+    const k = keys(env);
+    if (!k) return false;
+    const r = await rzp(`/payments/${pid}`, k, { fetchImpl, timeoutMs: 2500 });
+    asked = r.ok;
+    ended = r.ok && (r.j.status === "refunded" || Number(r.j.amount_refunded) > 0);
+  } else {
+    const k = paypalKeys(env);
+    if (!k) return false;
+    const r = await getCapture(k, pid.slice(3), { fetchImpl });
+    asked = r.ok;
+    ended = r.ok && ENDED.has(r.capture.status);
+  }
+  if (asked) await noteChecked(pid, store, now);
+  if (ended) await endSale({ pid, state: "refunded", provider: pid.startsWith("pay_") ? "razorpay" : "paypal" }, { store, env, fetchImpl, now, alertMs: 1500 });
+  return ended;
+}
+
+export async function checkUnlock(req, { env = process.env, ip, now = Date.now(), store = null, fetchImpl = fetch } = {}) {
   if (req.method !== "POST") return json(405, { error: "Use POST." });
   if (limited(ip, Date.now(), "unlock", PAGE_LIMIT)) return json(429, { error: "Too many checks. Please wait a minute." });
   const key = unlockKey(env);
@@ -202,7 +233,10 @@ export async function checkUnlock(req, { env = process.env, ip, now = Date.now()
     return json(200, { ok: false });
   }
   if (u.exp && u.exp <= now) return json(200, { ok: false, expired: true, exp: u.exp });
-  if (await isEnded(u.pid, store)) { log("unlock_ended", { item: u.item, pid: u.pid, status: 200 }); return json(200, { ok: false, refunded: true }); }
+  if (await isEnded(u.pid, store) || await capped(refundedNow(u.pid, { env, fetchImpl, store, now }), 3000)) {
+    log("unlock_ended", { item: u.item, pid: u.pid, status: 200 });
+    return json(200, { ok: false, refunded: true });
+  }
   return json(200, { ok: true, item: u.item, exp: u.exp });
 }
 

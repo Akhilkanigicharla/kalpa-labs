@@ -7,6 +7,7 @@
 #   /apps/qr/           Kalpa QR            (08-microapps/qr)
 #   /apps/pay/:item/, /apps/api/order, /apps/api/verify, /apps/api/unlock, /apps/api/restore  (Netlify functions, bundled here like chat.mjs)
 #   /apps/api/webhook (Razorpay), /apps/api/paypal-order, /apps/api/paypal-capture, /apps/api/paypal-webhook (18 Dec 2026, PR 109)
+#   kit-webhook is bundled here too: since 18 Dec it hands app payments to _apps/webhook.mjs, and _apps/ is removed below
 #   @netlify/blobs stays external: Netlify installs it from 00-hq/site/package.json, as for chat.mjs
 #   /apps/tokens.css    the Kalpa design tokens for the pay page (copy of 00-hq/design/tokens.css)
 # Only committed files are copied (git archive), never tests, research, design notes, node_modules or per-app netlify.toml.
@@ -23,7 +24,7 @@ copy 02-jobcard/apps/photo-studio photo
 copy 02-jobcard/apps/jyotish jyotish
 copy 02-jobcard/apps/bhasha-kids bhasha-kids
 copy 08-microapps/qr qr
-for f in app-pay app-order app-verify app-unlock app-restore app-webhook app-paypal-order app-paypal-capture app-paypal-webhook app-stand app-stand-order app-stand-verify; do
+for f in app-pay app-order app-verify app-unlock app-restore app-webhook app-paypal-order app-paypal-capture app-paypal-webhook app-stand app-stand-order app-stand-verify kit-webhook; do
   npx -y esbuild@0.25.0 "$R/00-hq/site/netlify/functions/$f.mjs" --bundle --platform=node --format=esm --target=node20 --external:@netlify/blobs \
     --outfile="$S/netlify/functions/$f.mjs" --allow-overwrite --log-level=warning
   node --check "$S/netlify/functions/$f.mjs"

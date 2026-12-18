@@ -65,6 +65,19 @@ export async function endSale({ pid, state, provider, item = null }, { store = n
   return { ended: true };
 }
 
+// When the payment company was last asked about this payment (so an unlock check asks at most once per CHECK_MS).
+export const CHECK_MS = 12 * 3600_000;
+const checked = new Map();
+export async function lastChecked(pid, store) {
+  if (checked.has(pid)) return checked.get(pid);
+  try { const v = store && await store.get(`chk:${pid}`); return v ? Number(v) || 0 : 0; } catch { return 0; }
+}
+export async function noteChecked(pid, store, now = Date.now()) {
+  checked.set(pid, now);
+  if (checked.size > 5000) checked.clear();
+  try { if (store) await store.set(`chk:${pid}`, String(now)); } catch { /* memory still stops repeats in this copy */ }
+}
+
 export async function isEnded(pid, store) {
   const r = await getSale(pid, store);
   return !!(r && r.state !== "paid");
@@ -75,4 +88,4 @@ export async function appStore() {
   catch { return null; }   // no Blobs (local tests): memory only
 }
 
-export const _reset = () => { memo = new Map(); };
+export const _reset = () => { memo = new Map(); checked.clear(); };

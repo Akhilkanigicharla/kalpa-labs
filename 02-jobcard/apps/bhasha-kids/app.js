@@ -84,24 +84,38 @@ function render() {
 function go(v) { view = v; render(); window.scrollTo(0, 0); app.focus({ preventScroll: true }); }
 
 // ---------- home ----------
+// Pro design pass (18 Dec 2026): one line on what to do, one main button (review what is due, else the next lesson),
+// then the lessons as tappable rows with a chevron; stars show once earned, a new lesson says "New".
+const CHEVRON = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+const unit = les => (les.kind === 'letters' ? 'letters' : les.kind === 'phrases' ? 'phrases' : 'words');
 function renderHome() {
   const l = lang(), d = data[l];
   const due = lessonById(l, 'review').items.length;
-  const tiles = lessons[l].map(les => `
-    <li><button class="tile" data-act="open" data-id="${les.id}">
-      <span class="big ${scriptClass(l)}" lang="${l}">${esc(les.items[0].script.replace(/_{2,}.*/, '').trim())}</span>
-      <span class="name">${esc(les.title)}</span>
-      ${stars(lessonStars(state, l, les.id))}
-    </button></li>`).join('');
+  const all = lessons[l], earned = all.some(les => lessonStars(state, l, les.id) > 0);
+  const next = all.find(les => lessonStars(state, l, les.id) < 3) || all[0];
+  const rows = all.map(les => {
+    const n = lessonStars(state, l, les.id);
+    return `
+    <li><button class="lrow" data-act="open" data-id="${les.id}">
+      <span class="glyph ${scriptClass(l)}" lang="${l}">${esc(les.items[0].script.replace(/_{2,}.*/, '').trim())}</span>
+      <span class="lt"><span class="name">${esc(les.title)}</span><span class="meta">${les.items.length} ${unit(les)}</span></span>
+      ${n ? stars(n) : '<span class="new">New</span>'}${CHEVRON}
+    </button></li>`;
+  }).join('');
+  const main = due
+    ? `<button class="btn wide" data-act="open" data-id="review">Review ${due} word${due === 1 ? '' : 's'}</button>`
+    : `<button class="btn wide" data-act="open" data-id="${next.id}">${earned ? 'Continue' : 'Start with'} ${esc(next.title)}</button>`;
   return `
-    <div class="pills" role="group" aria-label="Language">
-      ${LANGS.map(x => `<button class="pill ${scriptClass(x)}" data-act="lang" data-lang="${x}" aria-pressed="${x === l}">${esc(data[x].native_name)} · ${esc(data[x].name)}</button>`).join('')}
+    <div class="seg" role="group" aria-label="Language">
+      ${LANGS.map(x => `<button class="${scriptClass(x)}" data-act="lang" data-lang="${x}" aria-pressed="${x === l}">${esc(data[x].native_name)} · ${esc(data[x].name)}</button>`).join('')}
     </div>
     <section class="today">
-      <div><h1>Practice today</h1><p>${due ? `${due} word${due === 1 ? '' : 's'} ready to review` : 'Pick any lesson below to start'}</p></div>
-      ${due ? '<button class="btn gold" data-act="open" data-id="review">Start</button>' : ''}
+      <h1>Practice today</h1>
+      <p>${due ? `${due} word${due === 1 ? '' : 's'} ready to review` : `Listen, say it, earn stars. A few minutes of ${esc(d.name)} a day.`}</p>
+      ${main}
     </section>
-    <ul class="grid" aria-label="${esc(d.name)} lessons">${tiles}</ul>`;
+    <h2 class="sec-h">All ${esc(d.name)} lessons</h2>
+    <ul class="lessons" aria-label="${esc(d.name)} lessons">${rows}</ul>`;
 }
 
 // ---------- lesson ----------

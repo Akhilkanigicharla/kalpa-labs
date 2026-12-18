@@ -1,5 +1,5 @@
 // Offline shell for Kalpa Photo Studio. Caches only the app's own files; photos are never cached or sent.
-const CACHE = 'kalpa-photo-studio-v9';
+const CACHE = 'kalpa-photo-studio-v10';
 const SHELL = ['./', 'index.html', 'styles.css', 'tokens.css', 'tap.css', 'tap.js', 'errors.js', 'app.js', 'core.mjs', 'unlock.mjs', 'specs.json', 'manifest.webmanifest', 'icons/icon.svg',
   'fonts/rozha-one-latin-400-normal.woff', 'fonts/anek-latin-latin-600-normal.woff', 'fonts/anek-latin-latin-700-normal.woff'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));

@@ -1,0 +1,10 @@
+{
+  "name": "kalpa-redos-check",
+  "private": true,
+  "type": "module",
+  "description": "Row 130 (ReDoS): every regex in Kalpa code checked with recheck (MIT). Run: npm ci --ignore-scripts && node redos_check.mjs",
+  "dependencies": {
+    "@babel/parser": "7.29.0",
+    "recheck": "4.6.2"
+  }
+}

@@ -30,7 +30,7 @@ How it differs from what Kalpa already tested: A467 valid FVG on H1 (fails, -0.0
 CHoCH + 0.618 entry (fail), ICT sweep EA (-0.15R), three-candle previous-day-low sweep (-0.055R). None used the
 **previous hour's** low as the swept level with a 15M then 5M step-down and the previous hour's high as the target.
 
-## 1. Rules (written before any result; trials.csv T0056-T0058, study count was 55 rows)
+## 1. Rules (written before any result; trials.csv T0059-T0061, study count was 55 rows; numbered T0056-T0058 when pushed, renamed T0059-T0061 after another reel test took those numbers on main the same night)
 
 Gold 1-minute prices (OANDA, 2009 to today, broker clock via `live_gates.load`), the A408 simulator used by every gold
 test (`new_families.trades`: entry at the next minute's open, spread $0.20, stop checked first inside a minute, gates
@@ -49,8 +49,8 @@ on, one trade at a time, stop at least $1.50). Bars are built from the minutes (
 5. *Stop* = L - $0.10. *Target* = T. *Time exit* 24 hours. Skip if the target is not beyond the entry.
 6. One trade at a time (a new 1H sweep is ignored while a trade is open).
 
-**Trials:** T0056 = rules 1-6 (judged). T0057 = same, only trades whose target is at least 3R (the reel draws 1:4;
-info). T0058 = step 1 alone, entry at the next minute after the 1H sweep closes, same stop and target (info: shows
+**Trials:** T0059 = rules 1-6 (judged). T0060 = same, only trades whose target is at least 3R (the reel draws 1:4;
+info). T0061 = step 1 alone, entry at the next minute after the 1H sweep closes, same stop and target (info: shows
 what the 15M and 5M steps add).
 
 **Pass (A401):** at least 200 trades; average R above zero before and after 1 Jan 2018, in the last two years, and at
@@ -67,9 +67,9 @@ on the research branch.
 
 | Trial | Trades | Wins | Avg R | Before / after 2018 | Last 2 years | Doubled spread | Verdict |
 |---|---|---|---|---|---|---|---|
-| T0056 reel, 3 steps (judged) | 1,926 | 50.2% | -0.063 | -0.080 / -0.048 | -0.021 | -0.122 | fails A401 |
-| T0057 only 3R or more (info) | 231 | 23.4% | -0.095 | -0.023 / -0.142 | +0.115 | -0.194 | fails |
-| T0058 1H sweep alone (info) | 2,036 | 51.9% | -0.072 | -0.076 / -0.070 | -0.039 | -0.150 | fails |
+| T0059 reel, 3 steps (judged) | 1,926 | 50.2% | -0.063 | -0.080 / -0.048 | -0.021 | -0.122 | fails A401 |
+| T0060 only 3R or more (info) | 231 | 23.4% | -0.095 | -0.023 / -0.142 | +0.115 | -0.194 | fails |
+| T0061 1H sweep alone (info) | 2,036 | 51.9% | -0.072 | -0.076 / -0.070 | -0.039 | -0.150 | fails |
 
 What it means:
 - The 15M and 5M steps add almost nothing: -0.063R against -0.072R for the 1H sweep alone.

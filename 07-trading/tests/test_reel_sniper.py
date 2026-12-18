@@ -1,4 +1,4 @@
-"""T0056-T0058 reel sniper entry: 1H sweep, 15M sweep confirmation, 5M fair value gap and the limit fill, on
+"""T0059-T0061 reel sniper entry: 1H sweep, 15M sweep confirmation, 5M fair value gap and the limit fill, on
 hand-made bars (each step only looks at bars that have closed before it)."""
 import sys
 from pathlib import Path

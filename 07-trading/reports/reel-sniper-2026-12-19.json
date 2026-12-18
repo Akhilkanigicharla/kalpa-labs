@@ -1,5 +1,5 @@
 {
- "T0056 reel 3 steps (judged)": {
+ "T0059 reel 3 steps (judged)": {
   "trades": 1926,
   "per_week": 2.1,
   "win": 0.502,
@@ -20,7 +20,7 @@
   "passed": false,
   "signals": 2766
  },
- "T0057 reel, only 3R or more (info)": {
+ "T0060 reel, only 3R or more (info)": {
   "trades": 231,
   "per_week": 0.2,
   "win": 0.234,
@@ -41,7 +41,7 @@
   "passed": false,
   "signals": 464
  },
- "T0058 1H sweep alone (info)": {
+ "T0061 1H sweep alone (info)": {
   "trades": 2036,
   "per_week": 2.2,
   "win": 0.519,

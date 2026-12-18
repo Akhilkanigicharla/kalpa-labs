@@ -1,4 +1,4 @@
-# T0056-T0058 (Akhil, 19 Dec 2026): the reel's 3-step sniper entry (1H sweep, 15M sweep, 5M FVG) + v1.6 money test, on public OANDA gold
+# T0059-T0061 (Akhil, 19 Dec 2026): the reel's 3-step sniper entry (1H sweep, 15M sweep, 5M FVG) + v1.6 money test, on public OANDA gold
 # 1-minute prices 2009 to today. Rules: 07-trading/research/reel-sniper-2026-12-19.md (written before any result).
 # Read-only research: no secrets, no server, no orders. Writes the report JSON back to the research branch only.
 name: Gold reel sniper replay
@@ -62,5 +62,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f reports/reel-sniper-2026-12-19.json research/validation/reel-sniper-trades-2009-2026.csv  # reports/ is git-ignored; the repo keeps chosen reports
-          git diff --cached --quiet || git commit -m "b7: T0056-T0058 reel sniper replay report (workflow run ${GITHUB_RUN_ID})"
+          git diff --cached --quiet || git commit -m "b7: T0059-T0061 reel sniper replay report (workflow run ${GITHUB_RUN_ID})"
           git push origin "HEAD:${GITHUB_REF_NAME}"

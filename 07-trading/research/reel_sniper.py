@@ -1,4 +1,4 @@
-"""T0056-T0058: NiccoFX "3-step sniper entry" reel (Akhil, 19 Dec 2026 IST): 1H sweep of the previous hour's low
+"""T0059-T0061: NiccoFX "3-step sniper entry" reel (Akhil, 19 Dec 2026 IST): 1H sweep of the previous hour's low
 (close back inside), the same sweep on 15M, then buy the first 5M fair value gap; stop below the 1H sweep, target the
 previous 1H high. Mirror for sells. Rules: research/reel-sniper-2026-12-19.md section 1 (written before any result).
 
@@ -160,11 +160,11 @@ def main(path, out: Path = OUT) -> dict:
     import new_families as N
     import volume_profile as VP
     m = L.load(path); gs, ge = L.gates(m, extended=True); closed = N.closed_mask(m, gs, ge); fr = frames(m); res = {}; lists = {}
-    for tid, mode, rr in (("T0056 reel 3 steps (judged)", "reel", 0.0), ("T0057 reel, only 3R or more (info)", "reel", 3.0),
-                          ("T0058 1H sweep alone (info)", "h1", 0.0)):
+    for tid, mode, rr in (("T0059 reel 3 steps (judged)", "reel", 0.0), ("T0060 reel, only 3R or more (info)", "reel", 3.0),
+                          ("T0061 1H sweep alone (info)", "h1", 0.0)):
         s, t = VP.test(m, closed, signals(m, mode, rr, fr), "2018-01-01"); res[tid] = s; lists[tid] = t; print(tid, s, flush=True)
-    t = lists["T0056 reel 3 steps (judged)"]; t.assign(r=t.r.round(3)).to_csv(HERE / "validation" / "reel-sniper-trades-2009-2026.csv", index=False)
-    step1 = res["T0056 reel 3 steps (judged)"]["passed"]
+    t = lists["T0059 reel 3 steps (judged)"]; t.assign(r=t.r.round(3)).to_csv(HERE / "validation" / "reel-sniper-trades-2009-2026.csv", index=False)
+    step1 = res["T0059 reel 3 steps (judged)"]["passed"]
     mres = money(m, t); res["step 2 money test vs v1.6"] = mres
     res["verdict"] = ("passes step 1 and step 2" if step1 and mres["passes"] else "passes step 1, fails step 2" if step1
                       else "fails step 1 (step 2 shown for info only)")

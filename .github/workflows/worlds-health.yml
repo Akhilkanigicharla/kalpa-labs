@@ -19,7 +19,19 @@ on:
 permissions: { contents: read, actions: read }
 concurrency: { group: worlds-health, cancel-in-progress: false }
 jobs:
+  gate:  # Oracle first: a GitHub cron run only does the job when the Oracle timer has not (00-hq/tools/oracle_gate.py)
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    outputs: { run: "${{ steps.g.outputs.run }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: 00-hq/tools }
+      - id: g
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: python3 00-hq/tools/oracle_gate.py --workflow worlds-health.yml --minutes 75 >> "$GITHUB_OUTPUT"
   health:
+    needs: gate
+    if: needs.gate.outputs.run == '1'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:

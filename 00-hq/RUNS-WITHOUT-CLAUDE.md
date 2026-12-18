@@ -30,10 +30,10 @@ Claude is only used for *building and fixing* (threads, build sprint) and for 5 
 
 | Task | How often | Model | Free replacement | Action |
 |---|---|---|---|---|
-| Live robot rooms refresh | 8× a day | Opus | `live-rooms.yml` already does the same push (green 17 Dec) and the Oracle timer now starts it on time | **Pause** (pure duplicate) |
-| Morning CEO brief (Kingdom game) | daily 07:47 IST | Sonnet | `worlds-health` 08:35 IST all-worlds note + `daily-brief` 21:00 IST on Telegram | **Pause** (game stats stop updating) |
-| Build sprint | every 2 h, 24×7 | Opus | Night-shift coder on Oracle 2 (free models, draft PRs) + agents | **Pause or cut to once a day**; it is building, not running |
-| Fact-check & audit | every 2 days | Opus | `kit-factcheck.yml`, Kalpa quality checks, agent reviews (free) | **Pause**; last run already failed on the usage limit |
+| Live robot rooms refresh | 8× a day | Opus | `live-rooms.yml` already does the same push (green 17 Dec) and the Oracle timer now starts it on time | **Paused 18 Dec** (pure duplicate) |
+| Morning CEO brief (Kingdom game) | daily 07:47 IST | Sonnet | `worlds-health` 08:35 IST all-worlds note + `daily-brief` 21:00 IST on Telegram | **Paused 18 Dec** (game stats stop updating) |
+| Build sprint | every 2 h, 24×7 | Opus | Night-shift coder on Oracle 2 (free models, draft PRs) + agents | **Paused 18 Dec**; it is building, not running |
+| Fact-check & audit | every 2 days | Opus | `kit-factcheck.yml`, Kalpa quality checks, agent reviews (free) | **Paused 18 Dec**; last run already failed on the usage limit |
 | Gold bot demo week review | Fridays 18:00 IST | default | `gold-demo-daily.yml` now sends the full report on Fridays 22:00 IST | **Delete** after one Friday of the new report |
 | Gold 6-month report | once, 25 May 2027 | Opus | keep (one run) | keep |
 | Claude's own morning brief + check-ins | daily + 5× a day | app | Telegram notes above cover the worlds | keep (this is how Claude talks to you) |
@@ -48,7 +48,21 @@ Claude is only used for *building and fixing* (threads, build sprint) and for 5 
   (22:00 IST weekdays) on time. Takes effect after **Actions → n8n-oracle-deploy → Run workflow**.
 - `gold-demo-daily.yml`: on Fridays sends the whole demo-vs-replay report as the weekly review.
 
-## Only Akhil can do (phone is fine for the first two)
-1. Claude app → Scheduled: pause "Live robot rooms refresh", "Morning CEO brief", "Fact-check & audit"; pause or slow
-   "Build sprint" (or tell Claude to pause them for you).
+## Oracle first, GitHub as the backup (18 Dec 2026)
+Akhil, 18 Dec: "pause all the CEO update jobs, they are handled in Oracle; GitHub checks the availability of the Oracle
+jobs, and if they are not available, triggers them with no tokens burned".
+- **Paused by Claude on 18 Dec 2026 (17:53 IST):** Live robot rooms refresh, Fact-check & audit, Build sprint and Morning
+  CEO brief. The one-time Gold 6-month report (25 May 2027) stays on. To turn one back on: Claude app → Scheduled →
+  that task → Resume (or ask Claude).
+- **Gate:** each workflow the Oracle timer starts (agents, heartbeat, worlds-health, live-rooms, daily-brief,
+  gold-demo-daily) keeps its GitHub cron, but a cron run first runs `00-hq/tools/oracle_gate.py`. If the Oracle timer
+  started that workflow recently (agents 45 min, worlds-health 75 min, heartbeat and live-rooms 135 min, daily jobs
+  10 h), the cron run skips. If not, Oracle looks down and GitHub does the job itself. Free: one GitHub API read, no
+  Claude, no model calls. If the API can't be read, the job runs (a duplicate beats a missed run).
+- worlds-health's "Backbone" row still warns on Telegram when the Oracle timer has started nothing for 2 hours.
+- The Build sprint and the audit have no GitHub copy: their free stand-ins are the night-shift coder on Oracle 2 and the
+  agents' reviews. If Oracle 2 is down, coding simply waits (nothing customer-facing stops).
+
+## Only Akhil can do (phone is fine)
+1. ~~Pause the 4 Claude scheduled tasks~~ (Claude did it on 18 Dec 2026).
 2. Merge the pull request, then run **n8n-oracle-deploy** once so the timer picks up the new starts.

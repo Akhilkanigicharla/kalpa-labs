@@ -3379,7 +3379,7 @@
   "kind": "long",
   "context_chars": 30000,
   "min_items": 5,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-18T07:15:00Z",
   "tries": 0,
   "owner": "Goldfish",
@@ -3389,7 +3389,16 @@
   ],
   "title": "A418 goldfish review: TS DSC SGT Part VIII memory notes 26-30 (Maths resources, planning, assessment, the teacher, curriculum and textbook)",
   "details": "The excerpt holds 5 notes, each with 'en' and 'te'. Read as a D.El.Ed/B.Ed Maths methods lecturer (TS DSC SGT level). Write exactly 5 numbered rows, one per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Check the item-analysis formulas and the FA marks. Also say if the Telugu is not natural or does not match the English. Do not invent errors; write ok when it is right.",
-  "output": "00-hq/knowledge/K439.md"
+  "output": "00-hq/knowledge/K439.md",
+  "updated": "2026-12-18T08:53:13Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  }
  },
  {
   "world": "b3",
@@ -3397,7 +3406,7 @@
   "kind": "long",
   "context_chars": 30000,
   "min_items": 5,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-18T07:15:00Z",
   "tries": 0,
   "owner": "Echo",
@@ -3407,7 +3416,16 @@
   ],
   "title": "A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' lines 36-40 (Science assessment, EVS)",
   "details": "Exact lines: 36 'Science: Assessment and Evaluation: Assessment and Evaluation – definition, need and importance; Continuous and Comprehensive Evaluation context; Assessment of Process skills; Rubrics; Teaching Readiness and planning of teaching Science'; 37 'Social Studies: Concept, nature, scope and significance of Environmental Studies (Science & Social Studies) and its historical development, EVS an Integrated subject'; 38 'Social Studies: Values, aims, and objectives of teaching EVS, Academic standards / Learning outcomes of teaching EVS'; 39 'Social Studies: Development of EVS Curriculum and Textbooks, its Classroom transaction'; 40 'Social Studies: Planning for effective instruction in EVS, different plans and designing learning experiences, multi grade/class teaching, Teacher qualities, roles and responsibilities in view of development of innate abilities among children'. Write exactly 5 numbered rows, one per line: n | line (first 40 chars) | key facts a DSC SGT candidate must know (D.El.Ed methodology as in Telangana SCERT books; names and years only if sure) | source URL or UNVERIFIED. The line text is given above, so never answer that the line is missing.",
-  "output": "00-hq/knowledge/K440.md"
+  "output": "00-hq/knowledge/K440.md",
+  "updated": "2026-12-18T08:54:01Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  }
  },
  {
   "world": "b3",

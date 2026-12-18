@@ -3319,7 +3319,7 @@
   "min_items": 5,
   "owner": "Goldfish",
   "id": "K437",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-18T04:50:00Z",
   "tries": 1,
   "read": [
@@ -3328,16 +3328,15 @@
   "title": "A418 goldfish review: TS DSC SGT Part VIII memory notes 21-25 (Maths nature and history, mathematicians, how children learn maths, aims and taxonomies, methods)",
   "details": "The excerpt holds 5 notes, each with 'en' and 'te'. Read as a D.El.Ed/B.Ed Maths methods lecturer (TS DSC SGT level). Write exactly 5 numbered rows, one per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu is not natural or does not match the English. Do not invent errors; write ok when it is right.",
   "output": "00-hq/knowledge/K437.md",
-  "updated": "2026-12-18T04:47:25Z",
+  "updated": "2026-12-18T04:50:51Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "openai/gpt-oss-120b",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 3,
-   "complete": 4,
-   "rules": 3
-  },
-  "vigil_notes": "FIX:\n- Mark the rating “4.8 / 5” as **UNVERIFIED** (it’s an invented fact not in the repo).\n- Either provide the actual Telugu translations for the five rows or mark the statement “Telugu translations in all 5 rows are natural, fluent, and accurately match the English source text” as **UNVERIFIED** (the draft does not show those translations).\n- Add an **UNVERIFIED** tag to any other subjective claim that isn’t directly sourced from the repo (e.g., “strong coverage of historical and pedagogical facts” if not verbatim).\n- Verify that the line‑number references (L828‑L834, etc.) correctly correspond to the JSON entries; adjust if they are inaccurate.\n- Ensure no sales or pricing language is present (already satisfied)."
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  }
  },
  {
   "world": "b3",

@@ -53,5 +53,7 @@ jobs:
           [ -n "$TOKEN" ] || { echo "no TELEGRAM_BOT_TOKEN, skipped"; exit 0; }
           f="07-trading/reports/demo-daily/$(date -u +%F).md"
           msg="$(sed -n '1p;3,6p' "$f" | sed 's/\*\*//g; s/^# //')"
+          # Fridays: the whole report as the weekly review (replaces the Claude "Gold bot demo week review" task, 18 Dec 2026).
+          if [ "$(TZ=Asia/Kolkata date +%u)" = "5" ]; then msg="$(printf 'Weekly gold demo review (demo account, no change to exits without your yes)\n\n'; sed 's/\*\*//g; s/^#* *//' "$f" | head -c 3600)"; fi
           curl -s -o /dev/null --max-time 20 "https://api.telegram.org/bot${TOKEN}/sendMessage" \
             --data-urlencode "chat_id=${CHAT}" --data-urlencode "text=${msg}"

@@ -17,7 +17,7 @@ on:
     branches: [main]
     paths: ["00-hq/marketing/autopilot/**.py", "00-hq/marketing/autopilot/*.json", ".github/workflows/promo-autopilot.yml"]
   pull_request:
-    paths: ["00-hq/marketing/autopilot/**", "00-hq/marketing/swarm/**", "00-hq/agents/sops/mkt-*.md", "00-hq/marketing/pipeline.py", ".github/workflows/promo-autopilot.yml"]
+    paths: ["00-hq/marketing/autopilot/**", "00-hq/marketing/swarm/**", "00-hq/marketing/ml/**", "00-hq/agents/sops/mkt-*.md", "00-hq/marketing/pipeline.py", ".github/workflows/promo-autopilot.yml"]
 permissions:
   contents: read
 concurrency:
@@ -34,6 +34,7 @@ jobs:
       - run: pip install pillow==12.3.0
       - run: python3 00-hq/marketing/autopilot/test_autopilot.py
       - run: python3 00-hq/marketing/swarm/test_swarm.py
+      - run: python3 00-hq/marketing/ml/test_ml.py
       - run: python3 00-hq/marketing/autopilot/autopilot.py status
       - name: Telegram check (read only; prints bot names and whether the bot is admin of @Kalplabs, never a token)
         if: github.event_name != 'push'

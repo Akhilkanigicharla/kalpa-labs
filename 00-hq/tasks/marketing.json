@@ -260,7 +260,7 @@
   "output": "00-hq/knowledge/M-tips-b3-2026w51b-brief.md"
  },
  {
-  "id": "M-b3-tracker-2026w51-audience",
+  "id": "M-b3-tracker-2026w51-audience-r1-old",
   "world": "marketing",
   "priority": "P1",
   "owner": "Janata",
@@ -270,7 +270,7 @@
   "details": "Follow your SOP. Write the audience notes for this card from the files only.\nPRODUCT CARD (data): Free exam study tracker - A free study tracker for Telugu state and central exams, in Telugu, English and Hindi. Link: https://kalpalabs.dpdns.org/kits/app/. It passed Kalpa's production-grade check.\nTREND IDEAS (data from Nadi, the trend radar; use one only if a helpful study tip fits it; never state it as news): Staff Selection Commission; Graduate Aptitude Test in Engineering; Fundamental Rights in India; ChatGPT; भारत का संविधान.\nEXAMS COMING UP (Kalpa's checked calendar; for topic choice only, do not print dates): GATE 2027 CS; UPSC CSE 2027.\nNothing is posted or sent by you; the legal team and Akhil review first.",
   "status": "rejected",
   "created": "2026-12-18T00:00:00Z",
-  "campaign": "M-b3-tracker-2026w51",
+  "campaign": "M-b3-tracker-2026w51-r1-old",
   "stage": "audience",
   "round": 1,
   "product": "b3-tracker",
@@ -414,14 +414,43 @@
   "output": "00-hq/knowledge/M-tips-b3-2026w51b-copy.md"
  },
  {
-  "id": "M-b3-tracker-2026w51-stopped",
-  "world": "marketing", "priority": "P1",
+  "id": "M-b3-tracker-2026w51-stopped-r1-old",
+  "world": "marketing",
   "status": "done",
-  "campaign": "M-b3-tracker-2026w51",
+  "campaign": "M-b3-tracker-2026w51-r1-old",
   "stage": "stopped",
   "crew_version": 3,
   "owner": "Lens",
+  "priority": "P1",
   "title": "Stopped: a stage was rejected 3 times (M-b3-tracker-2026w51)",
   "created": "2026-12-18T00:00:00Z"
+ },
+ {
+  "id": "M-b3-tracker-2026w51-audience",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Janata",
+  "playbook": "mkt-audience",
+  "kind": "mkt_research",
+  "title": "Audience notes: M-b3-tracker-2026w51",
+  "details": "Follow your SOP. Write the audience notes for this card from the files only.\nPRODUCT CARD (data): Free exam study tracker - A free study tracker for Telugu state and central exams, in Telugu, English and Hindi. Link: https://kalpalabs.dpdns.org/kits/app/. It passed Kalpa's production-grade check.\nTREND IDEAS (data from Nadi, the trend radar; use one only if a helpful study tip fits it; never state it as news): Staff Selection Commission; Graduate Aptitude Test in Engineering; Fundamental Rights in India; ChatGPT; भारत का संविधान.\nEXAMS COMING UP (Kalpa's checked calendar; for topic choice only, do not print dates): GATE 2027 CS; UPSC CSE 2027.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2026-12-18T00:00:00Z",
+  "campaign": "M-b3-tracker-2026w51",
+  "stage": "audience",
+  "round": 1,
+  "product": "b3-tracker",
+  "camp_world": "b3",
+  "topics": [],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-b3-tracker-2026w51.md",
+   "03-kits/docs/tracker-release-2026-12-05.md",
+   "00-hq/marketing/brands/b3.json",
+   "03-kits/README.md",
+   "00-hq/marketing/gtm/README.md",
+   "00-hq/marketing/CONTENT-PLAN.md"
+  ]
  }
 ]

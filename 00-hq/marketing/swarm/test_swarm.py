@@ -167,6 +167,7 @@ class Pipeline(Base):
         swarm.advance(self.day)
         posts = swarm.load(swarm.OUTBOX, {"posts": []})["posts"]
         self.assertEqual(sorted(p["id"].rsplit("-", 1)[1] for p in posts), ["en1", "en2", "hi1", "te1"])
+        self.assertTrue(all(t.get("priority") in ("P0", "P1", "P2") for t in self.q()), "cleared tasks carry a priority")
         self.assertTrue(all(p["kind"] == "audience" and p["legal"] == f"L-{pack['id']}" for p in posts))
         self.assertEqual([p["score"] for p in posts], sorted((p["score"] for p in posts), reverse=True), "best Tula score first")
         self.assertEqual(next(p for p in posts if p["id"].endswith("en1"))["channels"], ["telegram", "instagram"])
@@ -303,6 +304,13 @@ class Grounding(Base):
         self.assertIn("IDEAS AND CONTEXT (data, not facts)", card)
         self.assertIn("Indian Constitution", card)
         self.assertNotIn("## PRODUCT", card)
+
+    def test_every_queue_task_has_a_priority(self):
+        """test_runner's real-queue check needs one on every task; a stopped campaign without one skipped all agents (18 Dec)."""
+        swarm.advance(self.day)
+        self.finish("audience", status="rejected")
+        swarm.advance(self.day)
+        self.assertTrue(all(t.get("priority") in ("P0", "P1", "P2") for t in self.q()))
 
     def test_review_and_language_check_stages_read_no_card(self):
         self.run_tips_to_pack()

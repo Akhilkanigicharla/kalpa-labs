@@ -572,7 +572,7 @@ def advance(day, dry=False):
         version = camp_version(stages)
         order = stage_plan(version)
         if any(t.get("status") == "rejected" for t in stages.values() if t.get("stage") in {s["stage"] for s in order}):
-            queue.append({"id": f"{cid}-stopped", "world": "marketing", "status": "done", "campaign": cid, "stage": "stopped",
+            queue.append({"id": f"{cid}-stopped", "world": "marketing", "priority": "P2", "status": "done", "campaign": cid, "stage": "stopped",
                           "crew_version": crew().get("version", 1), "owner": "Lens", "title": f"Stopped: a stage was rejected 3 times ({cid})", "created": f"{day:%Y-%m-%d}T00:00:00Z"})
             log.append(f"x {cid}: stopped (a stage was rejected)")
             if not dry:
@@ -607,7 +607,7 @@ def advance(day, dry=False):
             state, text = legal_result(pack["id"], legal_q)
             if state == "clear":
                 n = to_outbox(cid, stages, f"L-{pack['id']}", day) if not dry else 0
-                add({"id": f"{cid}-cleared", "world": "marketing", "status": "done", "campaign": cid, "stage": "cleared",
+                add({"id": f"{cid}-cleared", "world": "marketing", "priority": "P2", "status": "done", "campaign": cid, "stage": "cleared",
                      "owner": "Vidhi", "title": f"Legal cleared {cid}: {n} posts to Akhil's approve-or-skip queue",
                      "created": f"{day:%Y-%m-%d}T00:00:00Z"})
                 if not dry:
@@ -615,7 +615,7 @@ def advance(day, dry=False):
             elif state in ("blocked", "failed"):
                 round_ = pack.get("round", 1)
                 if round_ >= LEGAL_ROUNDS:
-                    add({"id": f"{cid}-stopped", "world": "marketing", "status": "done", "campaign": cid, "stage": "stopped",
+                    add({"id": f"{cid}-stopped", "world": "marketing", "priority": "P2", "status": "done", "campaign": cid, "stage": "stopped",
                          "crew_version": crew().get("version", 1), "owner": "Vidhi", "title": f"Stopped after {round_} legal reviews: needs a human ({cid})",
                          "created": f"{day:%Y-%m-%d}T00:00:00Z"})
                     if not dry:

@@ -1,6 +1,6 @@
 // Writes the server-rendered pay pages (kits + apps) as static files into 00-hq/site so ui_audit.py can picture them
 // at 390 px like every other page. CI only: the files are never committed (see .gitignore) and use made-up test keys.
-import { mkdirSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as kits from "../site/netlify/functions/_kits/pay-core.mjs";
@@ -16,6 +16,9 @@ const pages = [
   ["apps/pay/naming-kit", () => apps.payPage("naming-kit", { env })],
   ["apps/stand", () => standPage({ env })],
 ];
+// the deploy copies the design tokens to /apps/tokens.css (00-hq/launch/stage_apps.sh); do the same here
+mkdirSync(join(SITE, "apps"), { recursive: true });
+copyFileSync(join(SITE, "..", "design", "tokens.css"), join(SITE, "apps", "tokens.css"));
 for (const [path, make] of pages) {
   const res = await make();
   const html = await res.text();

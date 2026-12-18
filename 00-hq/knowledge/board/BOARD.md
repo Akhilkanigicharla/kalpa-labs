@@ -22,3 +22,5 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 | 2026-12-18T16:29 | marketing | handoff | M-tips-b3-2026w51b-telugu | Bhasha | Kavi -> Bhasha |
 | 2026-12-18T16:29 | marketing | handoff | M-tips-b3-2026w51b-hindi | Vani | Kavi -> Vani |
 | 2026-12-18T16:32 | marketing | handoff | M-b3-tracker-2026w51-competitor | Pratidwandi | Janata -> Pratidwandi |
+| 2026-12-18T17:50 | marketing | handoff | M-tips-b3-2026w51b-backcheck | Setu | Bhasha + Vani -> Setu |
+| 2026-12-18T17:50 | marketing | handoff | M-b3-tracker-2026w51-brief | Sutradhar | Janata + Pratidwandi -> Sutradhar |

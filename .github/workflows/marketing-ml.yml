@@ -15,7 +15,9 @@ on:
       train: { description: "retrain the hook model and run the learner too", type: boolean, default: false }
 permissions:
   contents: write
-concurrency: { group: marketing-ml-${{ github.event_name }}, cancel-in-progress: false }
+concurrency:
+  group: marketing-ml-${{ github.event_name }}
+  cancel-in-progress: false
 env:
   PIP_PINS: "scikit-learn==1.10.0 scipy==1.18.1 numpy==2.5.5"
 jobs:

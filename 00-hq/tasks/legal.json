@@ -572,21 +572,20 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-19T00:00:00Z",
   "source_task": "M-tips-b3-2026w51b-backcheck",
-  "updated": "2026-12-18T20:23:02Z",
+  "updated": "2026-12-18T20:33:48Z",
   "model": "gemini-3.5-flash-lite",
-  "vmodel": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-120b",
   "scores": {
-   "accuracy": 1,
-   "usefulness": 2,
-   "complete": 2,
-   "rules": 1
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- L1/L2: These are social media posts, not websites; footer and grievance officer requirements do not apply.\n- Accuracy: Flagging non-applicable website rules as P0 findings is incorrect.\n- Completeness: The task is a \"meaning check\" of Telugu/Hindi posts; the draft ignores the content entirely.\n- Rules: Fails accuracy by inventing findings not supported by the checklist context for this medium.\n- Usefulness: Akhil cannot use this to verify the language meaning as requested.",
-  "last_error": "vigil unavailable"
+  "output": "00-hq/knowledge/L-M-tips-b3-2026w51b-backcheck.md"
  },
  {
   "id": "L-M-tips-b3-2026w51b-hindi",
@@ -604,6 +603,8 @@
   "context_chars": 16000,
   "status": "todo",
   "created": "2026-12-19T00:00:00Z",
-  "source_task": "M-tips-b3-2026w51b-hindi"
+  "source_task": "M-tips-b3-2026w51b-hindi",
+  "updated": "2026-12-18T20:35:34Z",
+  "last_error": "vigil unavailable"
  }
 ]

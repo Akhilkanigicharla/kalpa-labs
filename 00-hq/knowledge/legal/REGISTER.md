@@ -2,6 +2,10 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-M-tips-b3-2026w51b-backcheck · Legal check of M-tips-b3-2026w51b-backcheck (marketing): Meaning check of the Telugu and H
+_2026-12-18T20:33:48Z · `00-hq/knowledge/L-M-tips-b3-2026w51b-backcheck.md`_
+- 1. P0 · L18 · "Build a study routine around a full‑time job" · Rule: Edtech disclaimer required for study advice or outcomes · Fix: Add an outcome disclaimer stating results may vary.
+
 ### L-M-tips-b3-2026w51-pack-r1 · Legal check of M-tips-b3-2026w51-pack-r1 (marketing): Marketing pack for legal review: pos
 _2026-12-18T18:54:32Z · `00-hq/knowledge/L-M-tips-b3-2026w51-pack-r1.md`_
 - 1. P1 · L18 · "so your study time brings better returns." · Rule: Educational claims must not promise guaranteed outcomes or exaggerated efficiency without qualification. · Fix: "so you can spend more time on high-weightage topics."

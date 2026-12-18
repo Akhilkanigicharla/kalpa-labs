@@ -25,3 +25,7 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 | 2026-12-18T17:50 | marketing | handoff | M-tips-b3-2026w51b-backcheck | Setu | Bhasha + Vani -> Setu |
 | 2026-12-18T17:50 | marketing | handoff | M-b3-tracker-2026w51-brief | Sutradhar | Janata + Pratidwandi -> Sutradhar |
 | 2026-12-18T18:05 | marketing | request | M-tips-b3-2026w51b-pack-r1 | legal | legal review of the full pack (posts, page, outreach) |
+| 2026-12-18T18:50 | marketing | handoff | M-b3-tracker-2026w51-proof | Scout | Sutradhar -> Scout |
+| 2026-12-18T19:19 | marketing | handoff | M-tips-b3-2026w51-copy-r2 | Kavi | legal findings back to Kavi |
+| 2026-12-18T19:19 | marketing | handoff | M-b3-tracker-2026w51-hooks | Ankush | Scout -> Ankush |
+| 2026-12-18T19:24 | marketing | handoff | M-b3-tracker-2026w51-copy | Kavi | Ankush -> Kavi |

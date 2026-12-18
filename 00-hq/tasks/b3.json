@@ -3480,5 +3480,73 @@
    "complete": 5,
    "rules": 5
   }
+ },
+ {
+  "id": "R-b3-tip-20261219",
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "title": "Daily study tip post for exam-kit students (English + Telugu)",
+  "details": "One short, friendly 'how to remember' tip (spaced recall, active recall, chunking etc.) for an AP/TS state, bank or central govt exam, in English and Telugu script. Do NOT name Japanese/Chinese methods or use their words. No syllabus facts unless they are in the repo files.",
+  "status": "review",
+  "read": [
+   "03-kits/README.md",
+   "03-kits/PLAN.md"
+  ],
+  "created": "2026-12-19T00:00:00Z",
+  "recurring": "tip",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-18T18:52:06Z",
+  "kind": "indic",
+  "model": "gemini-3.8-flash",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b3-tip-20261219.md"
+ },
+ {
+  "id": "R-b3-goldfish-20261219",
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Goldfish",
+  "title": "Weekly goldfish review of exam kits PLAN.md",
+  "details": "Read PLAN.md cold. List up to 7 gaps, contradictions or unclear steps, each with the line it refers to and a one-line fix.",
+  "status": "todo",
+  "read": [
+   "03-kits/PLAN.md"
+  ],
+  "created": "2026-12-19T00:00:00Z",
+  "recurring": "goldfish",
+  "updated": "2026-12-18T18:54:53Z",
+  "kind": "review",
+  "model": "gemini-3.8-flash",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 3,
+   "complete": 3,
+   "rules": 2
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n*   Mark GATE/UPSC dates as UNVERIFIED (not in repo files).\n*   Remove \"early-bird ₹99\" (contradicts locked ₹199 price).\n*   Correct \"Razorpay live\" claim to \"opens soon\" (payments not live).\n*   Align TGPSC kit names with COMPANY FACTS (Group 2/3).\n*   State institute pricing (₹99/copy, 30 min) explicitly."
+ },
+ {
+  "id": "R-b3-enhance-20261219",
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Pixel",
+  "title": "Weekly: 3 customer-visible improvements for 03-kits",
+  "details": "From the UX check and README, pick 3 improvements a real customer on a 390 px phone would notice (clearer copy, empty/loading/error states, fewer taps, Telugu/Hindi support). Each: what to change, where, and how to test it on a phone. No new colours or fonts (Kalpa design system).",
+  "status": "todo",
+  "read": [
+   "03-kits/design/ux-check.md",
+   "03-kits/README.md"
+  ],
+  "created": "2026-12-19T00:00:00Z",
+  "recurring": "enhance"
  }
 ]

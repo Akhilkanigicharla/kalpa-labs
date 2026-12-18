@@ -257,14 +257,15 @@
   "playbook": "growth-analyst",
   "kind": "advice",
   "context_chars": 20000,
-  "updated": "2026-12-18T22:21:08Z",
+  "updated": "2026-12-18T22:51:44Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "facts_check",
   "lint_last": [
    "add 'Sources:' with the repo files (in `backticks`) your numbers came from"
   ],
   "tries": 2,
-  "vigil_notes": "FIX:\n- add 'Sources:' with the repo files (in `backticks`) your numbers came from"
+  "vigil_notes": "FIX:\n- add 'Sources:' with the repo files (in `backticks`) your numbers came from",
+  "last_error": "vigil unavailable"
  },
  {
   "id": "D-C121",

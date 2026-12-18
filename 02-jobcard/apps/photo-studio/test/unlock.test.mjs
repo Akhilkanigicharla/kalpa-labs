@@ -90,3 +90,22 @@ test('pay links point at the Kalpa site checkout; preview mark covers the whole 
   assert.ok(m.size >= 14 && m.rows.length >= 3);
   assert.ok(m.rows[0] <= -600 && m.rows[m.rows.length - 1] >= 600);
 });
+
+test('a refunded payment stops unlocking (server says refunded) and the app says so', async () => {
+  const { endSale, _reset } = await import('../../../../00-hq/site/netlify/functions/_apps/sales.mjs');
+  _reset();
+  const u = await paidUnlock();
+  const s = mem({ 'kalpa-unlock:photo': JSON.stringify(u) });
+  assert.equal((await checkUnlock(s, { fetchImpl: kalpa(), now: NOW })).paid, true);
+  await endSale({ pid: u.pid, state: 'refunded', provider: 'razorpay', item: 'photo-in' }, { env: {} });
+  const r = await checkUnlock(s, { fetchImpl: kalpa(), now: NOW });
+  assert.equal(r.paid, false); assert.equal(r.why, 'refunded');
+  _reset();
+});
+
+test('a PayPal payment ID (pp_) is a valid shape for the stored unlock and for restore', async () => {
+  const s = mem({ 'kalpa-unlock:photo': JSON.stringify({ item: 'photo', pid: 'pp_8AB12345CD678901E', exp: NOW + 86400000, sig: 'a'.repeat(64) }) });
+  assert.ok(readStored(s));
+  const r = await restoreUnlock(mem(), 'xx_123', { fetchImpl: async () => { throw new Error('no call'); } });
+  assert.equal(r.ok, false); assert.match(r.message, /pp_/);
+});

@@ -29,9 +29,9 @@ function fakeRzp({ order, payment } = {}) {
   return f;
 }
 
-test("catalog: prices Akhil approved on 12 Dec, only the photo (India) offer on sale", () => {
+test("catalog: prices Akhil approved on 12 Dec; photo offers on sale (abroad waits for PayPal keys)", () => {
   assert.equal(product("photo-in").amount, 9900); assert.equal(product("photo-in").currency, "INR"); assert.equal(product("photo-in").on_sale, true);
-  assert.equal(product("photo-intl").amount, 499); assert.equal(product("photo-intl").currency, "USD"); assert.equal(product("photo-intl").on_sale, false);
+  assert.equal(product("photo-intl").amount, 499); assert.equal(product("photo-intl").currency, "USD"); assert.equal(product("photo-intl").on_sale, true); // PayPal, off until its keys exist
   assert.equal(product("naming-kit").amount, 19900); assert.equal(product("naming-kit").on_sale, false);
   assert.equal(product("kids-pack").amount, 999); assert.equal(product("kids-pack").currency, "USD"); assert.equal(product("kids-pack").on_sale, false);
   assert.equal(product("__proto__"), null); assert.equal(product("nope"), null);

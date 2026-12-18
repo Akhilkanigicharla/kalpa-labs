@@ -159,6 +159,7 @@ button.primary,.btn.primary{background:var(--accent);color:var(--accent-fg)}.btn
 #msg{min-height:24px;margin-top:12px}.bad{color:var(--bad)}.done{border-color:var(--ok)}
 .done .mark{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ok);color:var(--accent-fg);font:700 24px/1 var(--f-body)}
 ul{padding-left:20px;margin:8px 0}li{margin:4px 0}
+.links{display:flex;flex-wrap:wrap;gap:0 16px;margin:16px 0 0}.links a{display:inline-flex;align-items:center;min-height:44px}
 .skel{display:inline-block;height:14px;width:40%;border-radius:4px;background:linear-gradient(90deg,var(--rule),transparent,var(--rule));background-size:200% 100%;animation:s 1.2s infinite}
 @keyframes s{to{background-position:-200% 0}}@media (prefers-reduced-motion:reduce){.skel{animation:none}}
 </style></head><body><main>
@@ -180,9 +181,10 @@ ${field("phone", "Mobile number", 'type="tel" inputmode="tel" maxlength="16" aut
 ${field("email", "Email", 'type="email" inputmode="email" maxlength="120" autocomplete="email" autocapitalize="none" spellcheck="false" required', "The print proof and tracking number go here.")}
 <label for="address">Address</label><textarea id="address" name="address" maxlength="200" autocomplete="street-address" aria-describedby="address-e" required></textarea><p class="err" id="address-e" aria-live="polite"></p>
 ${field("pin", "PIN code", 'type="text" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="500001" required')}
-<label class="tick"><input type="checkbox" id="agree"> I am 18 or older, and I agree to the <a href="/terms">Terms</a>, <a href="/refunds">Refund policy</a> and <a href="/shipping">Delivery policy</a>.</label>
+<p class="links"><a href="/terms">Terms</a><a href="/refunds">Refund policy</a><a href="/shipping">Delivery policy</a><a href="/privacy">Privacy notice</a></p>
+<label class="tick"><input type="checkbox" id="agree"><span>I am 18 or older, and I agree to the Terms, Refund policy and Delivery policy above.</span></label>
 <p class="err" id="agree-e" aria-live="polite"></p>
-<p class="mute">Your details go to Razorpay with the payment so we can print and post this stand. We use them only for this order (<a href="/privacy">Privacy notice</a>).</p>
+<p class="mute">Your details go to Razorpay with the payment so we can print and post this stand. We use them only for this order.</p>
 <button id="pay" class="primary" type="submit">Pay ${esc(cost)} with Razorpay</button>
 </form>` : `<p id="off"><b>${esc((p && p.off) || "Printed stands open soon.")}</b></p><a class="btn primary" href="/apps/qr/">Make your stand free in Kalpa QR</a>`}
 <p id="msg" role="status" aria-live="polite"></p></div>

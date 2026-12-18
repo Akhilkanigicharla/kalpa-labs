@@ -257,7 +257,7 @@
   "playbook": "growth-analyst",
   "kind": "advice",
   "context_chars": 20000,
-  "updated": "2026-12-18T19:33:28Z",
+  "updated": "2026-12-18T19:50:58Z",
   "model": "gemini-3.8-flash",
   "vmodel": "facts_check",
   "lint_last": [

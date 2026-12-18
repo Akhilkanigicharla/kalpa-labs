@@ -21,8 +21,6 @@ permissions:
 concurrency:
   group: marketing-ml-${{ github.event_name }}
   cancel-in-progress: false
-env:
-  PIP_PINS: "scikit-learn==1.10.0 scipy==1.18.1 numpy==2.5.5"
 jobs:
   ml:
     runs-on: ubuntu-latest
@@ -33,7 +31,7 @@ jobs:
         with: { python-version: "3.12", cache: pip, cache-dependency-path: .github/workflows/marketing-ml.yml }
       - name: Install (pinned; CPU only)
         run: |
-          pip install -q $PIP_PINS
+          pip install -q scikit-learn==1.10.0 scipy==1.18.1 numpy==2.5.5
           pip install -q --index-url https://download.pytorch.org/whl/cpu torch==2.16.0 || echo "torch not installed: trends use the n-gram fallback"
           pip install -q sentence-transformers==6.3.0 || echo "sentence-transformers not installed: trends use the n-gram fallback"
       - name: Tests (with scikit-learn)

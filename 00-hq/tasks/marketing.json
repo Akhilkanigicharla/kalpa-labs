@@ -225,7 +225,7 @@
   "kind": "mkt_plan",
   "title": "Campaign brief: M-tips-b3-2026w51b",
   "details": "Follow your SOP. Files: the audience notes (and competitor notes for a product), then the rest. Write the campaign brief for this card.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): A simple daily study routine for working aspirants; How to keep a study streak when you miss a day; Recall practice: close the book and write what you remember. Call to action: join the Kalpa Labs Telegram channel. Live channels (data, pick only from these): telegram.\nTREND IDEAS (data from Nadi, the trend radar; use one only if a helpful study tip fits it; never state it as news): Staff Selection Commission; Graduate Aptitude Test in Engineering; Fundamental Rights in India; ChatGPT; भारत का संविधान.\nEXAMS COMING UP (Kalpa's checked calendar; for topic choice only, do not print dates): GATE 2027 CS; UPSC CSE 2027.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-18T00:00:00Z",
   "campaign": "M-tips-b3-2026w51b",
   "stage": "brief",
@@ -247,17 +247,17 @@
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/knowledge/advisory/BOARD.md"
   ],
-  "updated": "2026-12-18T15:20:50Z",
+  "updated": "2026-12-18T15:23:53Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "openai/gpt-oss-120b",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 3,
-   "complete": 3,
-   "rules": 4
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- Change “Free study tracker for 20 exams” to a verified claim (e.g., “Free study tracker for Telugu state and central exams”) or add **[UNVERIFIED]**.\n- Add **[UNVERIFIED]** to any statement not directly supported by a repo file (e.g., “Study plan, tracker, and revision method” if not explicitly in the source).\n- Remove any invented numbers or details that lack a source.\n- Keep the CTA simple (“Join the Kalpa Labs Telegram channel”) without payment language.\n- Double‑check that every fact either has a source or is marked **[UNVERIFIED]**."
+  "output": "00-hq/knowledge/M-tips-b3-2026w51b-brief.md"
  },
  {
   "id": "M-b3-tracker-2026w51-audience",
@@ -283,6 +283,17 @@
    "03-kits/README.md",
    "00-hq/marketing/gtm/README.md",
    "00-hq/marketing/CONTENT-PLAN.md"
-  ]
+  ],
+  "updated": "2026-12-18T15:24:42Z",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 4
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Mark any inferred pains, questions, or trend statements that aren’t in the repo as **UNVERIFIED** (e.g., “Managing a massive syllabus…”, “Staff Selection Commission”).\n- Add the missing audience‑note sections required for a complete b3 tracker brief (e.g., **Channels**, **Offer**, **Key Message**, **Call‑to‑Action**).\n- Ensure every bullet point directly cites a repo source; if no source exists, either remove the claim or label it UNVERIFIED.\n- Keep the note concise (max 5 bullet points per list) and in plain English (or Telugu if requested).\n- Remove any placeholder or incomplete table rows (the empty “b1 BotBhai” table) to avoid unfinished content."
  }
 ]

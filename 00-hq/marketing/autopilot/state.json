@@ -14,5 +14,8 @@
    "title": "Kalpa Labs",
    "link": "https://t.me/kalpalabs"
   }
- }
+ },
+ "live_channels": [
+  "telegram"
+ ]
 }

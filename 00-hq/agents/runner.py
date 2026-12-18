@@ -97,17 +97,18 @@ ROUTES = {  # (key, url, model[, OpenRouter soft cap for this kind])
     # model on Telugu/Hindi (IndicQuest v2 61.4/66.9) and the only high-volume free source (Gemini API, ~14,400/day, unverified);
     # Nemotron 3.5 Super VL now above Nemotron 3 Ultra on AA v5 (14 vs 12); GLM-5.3 is the one Chinese model free on OpenRouter
     # (host keeps no prompts; uptime flaky). Each list ends on models that answered on our keys (gemini-3.5-flash-lite, Groq).
-    # Gemma on the Gemini OpenAI endpoint and Hydrogen on our key are unverified: marketing-ml.yml probes them; a failure
-    # just falls to the next model.
+    # PR 117 probe (18 Dec, our keys): Hydrogen and Gemma 4 31B exist but answered 503 "high demand" twice; Gemma 4 26B,
+    # Flash-Lite, all 3 Groq models and Nemotron 3.5 Super VL / Lightning answered 200; GLM-5.3 gave 429. A failure just falls
+    # to the next model, so Gemma 4 26B (Gemini API) now backs up Gemma 4 31B.
     "mkt_research": [(GM, GM_URL, "gemini-3.5-flash-lite"), (OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 10),
                      (CF, CF_URL, "@cf/google/gemma-4-26b-a4b-it"), (GQ, GQ_URL, "qwen/qwen3.8-27b")],
     "mkt_plan": [(OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 15), (GM, GM_URL, "gemini-3.5-flash-lite"),
                  (GQ, GQ_URL, "openai/gpt-oss-120b"), (CF, CF_URL, "@cf/openai/gpt-oss-120b")],
-    "mkt_hooks": [(GM, GM_URL, "gemma-4-31b-it"), (CF, CF_URL, "@cf/google/gemma-4-26b-a4b-it"), (GQ, GQ_URL, "qwen/qwen3.8-27b"),
+    "mkt_hooks": [(GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GQ, GQ_URL, "qwen/qwen3.8-27b"),
                   (GM, GM_URL, "gemini-3.5-flash-lite")],
     "mkt_copy": [(GM, GM_URL, "gemini-4-hydrogen"), (GM, GM_URL, "gemma-4-31b-it"), (OR, OR_URL, "z-ai/glm-5.3:free", 20),
                  (GQ, GQ_URL, "openai/gpt-oss-120b"), (GM, GM_URL, "gemini-3.5-flash-lite")],
-    "mkt_script": [(GM, GM_URL, "gemma-4-31b-it"), (OR, OR_URL, "z-ai/glm-5.3:free", 20), (CF, CF_URL, "@cf/google/gemma-4-26b-a4b-it"),
+    "mkt_script": [(GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (OR, OR_URL, "z-ai/glm-5.3:free", 20),
                    (GM, GM_URL, "gemini-3.5-flash-lite")],
     "mkt_reel": [(GM, GM_URL, "gemini-4-hydrogen"), (OR, OR_URL, "z-ai/glm-5.3:free", 20), (GM, GM_URL, "gemma-4-31b-it"),
                  (GM, GM_URL, "gemini-3.5-flash-lite")],
@@ -117,7 +118,7 @@ ROUTES = {  # (key, url, model[, OpenRouter soft cap for this kind])
                      (GM, GM_URL, "gemini-3.5-flash-lite")],
     "telugu": [(GM, GM_URL, "gemini-4-hydrogen"), (GM, GM_URL, "gemma-4-31b-it"), (OR, OR_URL, "google/gemma-4-31b-it:free", 20),
                (GM, GM_URL, "gemini-3.8-flash"), (GQ, GQ_URL, "qwen/qwen3.8-27b")],
-    "hindi": [(GM, GM_URL, "gemma-4-31b-it"), (GQ, GQ_URL, "openai/gpt-oss-120b"), (OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 10),
+    "hindi": [(GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GQ, GQ_URL, "openai/gpt-oss-120b"), (OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 10),
               (GM, GM_URL, "gemini-3.5-flash-lite")],
     # Setu reads Telugu/Hindi written by Google models, so its list holds no Google model (judges favour their own family).
     "mkt_check": [(OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 15), (GQ, GQ_URL, "openai/gpt-oss-120b"),

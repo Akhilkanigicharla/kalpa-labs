@@ -28,6 +28,11 @@ try:
     HAVE_SK = True
 except ImportError:
     HAVE_SK = False
+try:
+    import numpy  # noqa: F401
+    HAVE_NP = True
+except ImportError:
+    HAVE_NP = False
 
 
 class Tmp(unittest.TestCase):
@@ -163,6 +168,7 @@ class Trends(Tmp):
         self.assertEqual([e["exam"] for e in res["exams"]], ["GATE 2027 CS"])
         self.assertEqual(res["relevance"], "char-3gram")
 
+    @unittest.skipUnless(HAVE_NP, "numpy not installed (the marketing-ml workflow installs it)")
     def test_embedding_path_drops_off_topic_trends(self):
         import numpy as np
         vocab = ["constitution", "rights", "film", "superhero", "exam"]

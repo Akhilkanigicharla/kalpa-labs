@@ -65,8 +65,9 @@ jobs:
         run: |
           probe() {  # provider url key model
             [ -z "$3" ] && { echo "PROBE $4: no key"; return; }
+            echo '{}' > /tmp/r.json
             c=$(curl -s -o /tmp/r.json -w '%{http_code}' --max-time 60 -H "Authorization: Bearer $3" -H 'Content-Type: application/json' \
-              "$2" -d "{\"model\":\"$4\",\"messages\":[{\"role\":\"user\",\"content\":\"Reply OK\"}],\"max_tokens\":16}")
+              "$2" -d "{\"model\":\"$4\",\"messages\":[{\"role\":\"user\",\"content\":\"Reply OK\"}],\"max_tokens\":16}" || true)
             m=$(python3 -c "import json,sys; d=json.load(open('/tmp/r.json')); d=d[0] if isinstance(d,list) else d; print(str((d.get('error') or {}).get('message',''))[:90])" 2>/dev/null)
             echo "PROBE $1 $4 HTTP $c $m"; sleep 4
           }

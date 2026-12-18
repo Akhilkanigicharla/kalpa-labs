@@ -179,10 +179,12 @@ def rank(history: dict, day: dt.date, pil: dict | None = None, use_embed: bool =
         r["score"] = round(0.4 * max(-2, min(3, r["growth_z"])) / 3 + 0.4 * sim + 0.2 * (near if p == "exam-prep" else 0), 4)
         del r["growth"]
     # On-pillar = similar enough to a pillar AND closer to it than to every off-topic anchor.
-    floor, margin = (0.80, 0.02) if method != "char-3gram" else (0.35, 0.0)
+    floor, margin = (0.84, 0.03) if method != "char-3gram" else (0.35, 0.0)  # tuned on the 18 Dec Wikimedia lists
     on = [r for r in rows if r["relevance"] >= floor and r["relevance"] > r["off_topic"] + margin]
     on.sort(key=lambda r: -r["score"])
+    near = sorted((r for r in rows if r not in on), key=lambda r: r["off_topic"] - r["relevance"])[:15]
     return {"date": last, "ranked_on": day.isoformat(), "relevance": method, "topics": on[:10], "exams": exams[:5],
+            "near_misses": [{k: r[k] for k in ("topic", "relevance", "off_topic")} for r in near],
             "note": "Data for the strategist: ideas only, never facts. A topic is used only if a study tip fits it."}
 
 
@@ -211,7 +213,9 @@ def main(argv=None):
     res = rank(hist, today, use_embed=not a.no_embed)
     print(f"trends: {len(res['topics'])} on-pillar topics ({res['relevance']}); top: " +
           "; ".join(f"{t['topic']} (score {t['score']}, pillar {t['relevance']} vs off-topic {t['off_topic']})" for t in res["topics"][:10]))
-    if not a.dry_run:
+    if a.dry_run:
+        print("trends: near misses (tuning aid): " + "; ".join(f"{t['topic']} ({t['relevance']} vs {t['off_topic']})" for t in res.get("near_misses", [])))
+    else:
         with open(os.path.join(OUT_DIR, "trends.json"), "w", encoding="utf-8") as f:
             json.dump(res, f, ensure_ascii=False, indent=1)
             f.write("\n")

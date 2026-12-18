@@ -18,3 +18,6 @@ new flow: write its line here before it goes live, with where the data is kept a
 Inside the company (no customer data): GitHub Actions run the agent team (`00-hq/agents/runner.py`) and lead lists; the
 gold bot trades a demo account on Akhil's Oracle server (`07-trading/`); secrets are only in GitHub/Netlify/Supabase
 settings that Akhil sets (rule 1).
+
+## Marketing ML (A501, 18 Dec 2026)
+In: Wikimedia pageviews (public, CC0), Kalpa's exam calendar, the Upworthy archive (public, CC BY 4.0), and later results of Kalpa's own posts from official APIs (`00-hq/knowledge/marketing/ml/results.jsonl`). Out: trends.json and slot_times.json read by the swarm and the autopilot; no personal data enters or leaves.

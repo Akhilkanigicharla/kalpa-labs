@@ -346,6 +346,18 @@ def board(kind: str, ref: str, note: str, to: str | None = None) -> None:
                             "to": to, "note": note[:300]}, ensure_ascii=False) + "\n")
 
 
+SLOT_TIMES = ROOT / "00-hq" / "knowledge" / "marketing" / "ml" / "slot_times.json"  # Kaal, the timing bandit (ml/timing.py)
+
+
+def slot_time(slot: dict, day: datetime) -> str:
+    """The calendar time, except the swarm's campaign slot on a day Kaal picked a time for (only once a channel has results)."""
+    if slot.get("source") == "outbox":
+        pick = (load(SLOT_TIMES, {}) or {}).get("by_date", {}).get(f"{day:%Y-%m-%d}")
+        if isinstance(pick, str) and re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", pick):
+            return pick
+    return slot["time"]
+
+
 def next_outbox(st: dict, chans: list[str], day: datetime):
     """The oldest legal-cleared swarm post not used yet that fits a ready channel (products only while they still pass)."""
     for p in (load(OUTBOX, {"posts": []}) or {"posts": []})["posts"]:
@@ -455,7 +467,7 @@ def plan(days: int = 2, ask=None, start: datetime | None = None) -> list[dict]:
             old = have.get(iid)
             if old and old["status"] not in ("redo", "rejected_by_lint", "legal_hold", "legal_wait"):
                 continue
-            hh, mm = map(int, slot["time"].split(":"))
+            hh, mm = map(int, slot_time(slot, day).split(":"))
             due = day.replace(hour=hh, minute=mm).astimezone(timezone.utc)
             if slot.get("source") == "outbox":  # marketing swarm posts: already reviewed by the legal team
                 post, fit = next_outbox(st, chans, day)

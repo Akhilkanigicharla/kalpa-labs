@@ -29,3 +29,11 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 | 2026-12-18T19:19 | marketing | handoff | M-tips-b3-2026w51-copy-r2 | Kavi | legal findings back to Kavi |
 | 2026-12-18T19:19 | marketing | handoff | M-b3-tracker-2026w51-hooks | Ankush | Scout -> Ankush |
 | 2026-12-18T19:24 | marketing | handoff | M-b3-tracker-2026w51-copy | Kavi | Ankush -> Kavi |
+| 2026-12-18T19:32 | marketing | request | M-tips-b3-2026w51-pack-r2 | legal | legal review of the full pack (posts, page, outreach) |
+| 2026-12-18T19:32 | marketing | handoff | M-b3-tracker-2026w51-carousel | Chitra | Kavi -> Chitra |
+| 2026-12-18T19:32 | marketing | handoff | M-b3-tracker-2026w51-reel | Natya | Kavi -> Natya |
+| 2026-12-18T19:32 | marketing | handoff | M-b3-tracker-2026w51-image | Rekha | Kavi -> Rekha |
+| 2026-12-18T19:32 | marketing | handoff | M-b3-tracker-2026w51-telugu | Bhasha | Kavi -> Bhasha |
+| 2026-12-18T19:32 | marketing | handoff | M-b3-tracker-2026w51-hindi | Vani | Kavi -> Vani |
+| 2026-12-18T19:32 | marketing | handoff | M-b3-tracker-2026w51-seo | Sutra | Kavi -> Sutra |
+| 2026-12-18T19:32 | marketing | handoff | M-b3-tracker-2026w51-outreach | Doot | Kavi -> Doot |

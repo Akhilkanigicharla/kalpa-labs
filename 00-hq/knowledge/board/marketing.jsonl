@@ -23,3 +23,11 @@
 {"at": "2026-12-18T19:19:15+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b3-2026w51-copy-r2", "to": "Kavi", "note": "legal findings back to Kavi"}
 {"at": "2026-12-18T19:19:15+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b3-tracker-2026w51-hooks", "to": "Ankush", "note": "Scout -> Ankush"}
 {"at": "2026-12-18T19:24:02+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b3-tracker-2026w51-copy", "to": "Kavi", "note": "Ankush -> Kavi"}
+{"at": "2026-12-18T19:32:40+00:00", "team": "marketing", "kind": "request", "ref": "M-tips-b3-2026w51-pack-r2", "to": "legal", "note": "legal review of the full pack (posts, page, outreach)"}
+{"at": "2026-12-18T19:32:40+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b3-tracker-2026w51-carousel", "to": "Chitra", "note": "Kavi -> Chitra"}
+{"at": "2026-12-18T19:32:40+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b3-tracker-2026w51-reel", "to": "Natya", "note": "Kavi -> Natya"}
+{"at": "2026-12-18T19:32:40+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b3-tracker-2026w51-image", "to": "Rekha", "note": "Kavi -> Rekha"}
+{"at": "2026-12-18T19:32:40+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b3-tracker-2026w51-telugu", "to": "Bhasha", "note": "Kavi -> Bhasha"}
+{"at": "2026-12-18T19:32:40+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b3-tracker-2026w51-hindi", "to": "Vani", "note": "Kavi -> Vani"}
+{"at": "2026-12-18T19:32:40+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b3-tracker-2026w51-seo", "to": "Sutra", "note": "Kavi -> Sutra"}
+{"at": "2026-12-18T19:32:40+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b3-tracker-2026w51-outreach", "to": "Doot", "note": "Kavi -> Doot"}

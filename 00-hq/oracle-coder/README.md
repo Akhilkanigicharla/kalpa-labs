@@ -34,6 +34,13 @@ the free Oracle **Ampere A1** allowance (2 Arm CPUs, 12 GB since 15 Jun 2026) fi
 Qwen 3.5 4B (4.4 GB), but not the coding models (Qwen 3.8 27B 12.2 GB, Qwen 3.6 35B-A3B 13.9 GB). On 2 CPUs expect a
 few words a second, so it suits slow overnight jobs, not live work. Not installed yet: it needs the A1 server.
 
+## How to add a task
+
+- The coder takes the first open line, works on its own branch, and opens a **draft PR** for Akhil to review.
+- It never merges, deploys, posts, or touches `.github/` or secrets.
+- Runs twice daily on free OpenRouter models — keep tasks small and specific (one file or one fix).
+- Add a task as `- [ ] what to do, which files`. Delivered tasks stay in the queue.
+
 ## Deploy
 
 Actions > **oracle-coder-deploy** > Run workflow: `install`, `smoke` (live model check) or `run` (one task now).

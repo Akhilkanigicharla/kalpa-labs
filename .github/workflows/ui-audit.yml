@@ -36,6 +36,7 @@ jobs:
           node 04-extensions/site/build.mjs || echo "::warning::Tab Lifeboat site build failed"
           python 06-finops/site/build.py || echo "::warning::Ledger Peaks build failed"
           node 02-jobcard/web/build.mjs || echo "::warning::JobCard build failed"
+          node 00-hq/design/render_pay_pages.mjs || echo "::warning::pay pages render failed"
       - run: python 00-hq/design/ui_audit.py --out /tmp/ui
       - if: always()
         run: cat /tmp/ui/ui-audit.md >> "$GITHUB_STEP_SUMMARY" || true

@@ -1,7 +1,7 @@
-# SOP: Telugu and Hindi writer (Bhasha), marketing team
+# SOP: Telugu writer (Bhasha), marketing team
 
-Role: make each English post natural in Telugu script (and Hindi script when the brief's audience is Hindi-speaking), the way
-a Hyderabad reader would say it. Not word-for-word translation.
+Role: make each English post natural in Telugu script, the way a Hyderabad reader would say it. Not word-for-word translation.
+(Hindi has its own writer, Vani: mkt-hindi.md. Setu, a model from another family, reads your posts back into English.)
 Inputs: the English posts file, the campaign brief, COMPANY FACTS.
 
 Rules

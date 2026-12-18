@@ -27,9 +27,11 @@
 </head>
 <body>
 <header class="hero">
-  <h1>Kalpa Photo Studio</h1>
-  <p class="sub">Passport and visa photos, made on your phone.</p>
-  <p class="privacy"><span class="dot" aria-hidden="true"></span>Your photo stays on this device. Nothing is uploaded.</p>
+  <div class="hero-in">
+    <h1>Kalpa Photo Studio</h1>
+    <p class="sub">Passport and visa photos, made on your phone.</p>
+    <p class="privacy"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>Your photo stays on this device. Nothing is uploaded.</p>
+  </div>
 </header>
 
 <main>
@@ -40,7 +42,7 @@
     <button class="btn primary wide" id="doneGo" type="button">Save your photo now</button>
   </section>
 
-  <section class="card" aria-labelledby="s1">
+  <section class="card start" aria-labelledby="s1">
     <h2 id="s1"><span class="num">1</span>Which photo do you need?</h2>
     <label class="field">
       <span class="lab">Country and document</span>
@@ -51,13 +53,12 @@
       <button class="btn" id="specRetry" type="button">Retry</button>
     </div>
     <div id="specInfo" class="spec-info" aria-live="polite"></div>
-  </section>
 
-  <section class="card" aria-labelledby="s2">
-    <h2 id="s2"><span class="num">2</span>Choose your photo</h2>
+    <h2 id="s2" class="step2"><span class="num">2</span>Choose your photo</h2>
     <p class="hint">Face the camera, plain light wall behind you, even light, no glasses glare.</p>
-    <label class="btn primary file">
+    <label class="btn primary wide file">
       <input id="file" type="file" accept="image/*">
+      <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5a2 2 0 0 1 2-2h2l1.5-2h5l1.5 2h2a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>
       Choose photo
     </label>
     <p id="fileErr" class="err" role="alert" hidden></p>
@@ -104,10 +105,10 @@
       <p id="payState" class="hint">Free preview: saved photos carry a light "Kalpa preview" mark so you can check the crop first.</p>
       <button class="btn wide" id="payRetry" type="button" hidden>Check again</button>
       <a class="btn primary wide" id="payIn" href="/apps/pay/photo-in/">Remove the mark: ₹99 for 30 days</a>
-      <a class="btn wide" id="payIntl" href="/apps/pay/photo-intl/">Paying from outside India: $4.99 with PayPal</a>
+      <a class="quiet" id="payIntl" href="/apps/pay/photo-intl/">Paying from outside India: $4.99 with PayPal<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
       <p class="hint" id="payNote">Unlimited clean photos and print sheets on this phone for 30 days. One payment, no subscription.</p>
       <details class="restore" id="restoreBox">
-        <summary>Paid already? Restore with your payment ID</summary>
+        <summary>Paid already? Restore with your payment ID<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <p class="hint">For a new phone, another browser, cleared data, or an iPhone Home Screen copy of this app.</p>
         <label class="field">
           <span class="lab">Payment ID (pay_ from the Razorpay email, or pp_ after a PayPal payment)</span>
@@ -133,8 +134,9 @@
 </main>
 
 <footer class="foot">
-  <p>Made by Kalpa Labs. Each photo rule shows the date it was checked against the official page; rules can change, so confirm with the office that takes your application.</p>
+  <p>Each photo rule shows the date it was checked against the official page. Rules can change, so confirm with the office that takes your application.</p>
   <p>Questions or a payment problem? Write to <a class="mail" href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a> with your payment ID.</p>
+  <nav class="links" aria-label="Kalpa Labs"><a href="/">Made by Kalpa Labs</a><a href="/privacy">Privacy notice</a></nav>
 </footer>
 </body>
 </html>

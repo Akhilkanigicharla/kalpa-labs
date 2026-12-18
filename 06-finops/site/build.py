@@ -15,7 +15,7 @@ ROOT = HERE.parents[1]
 DESIGN = ROOT / "06-finops/design"
 DIST = HERE / "_dist"
 SITE = os.environ.get("SITE_URL", "https://ledger-peaks.netlify.app").rstrip("/")
-FONTS = ["anek-latin-latin-600-normal.woff", "anek-latin-latin-700-normal.woff", "rozha-one-latin-400-normal.woff"]
+FONTS = ["anek-latin-latin-400-normal.woff2", "anek-latin-latin-600-normal.woff", "anek-latin-latin-700-normal.woff", "rozha-one-latin-400-normal.woff"]
 
 # page in _dist -> (source, title 30-60, description 70-160)
 PAGES = {

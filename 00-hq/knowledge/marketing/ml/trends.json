@@ -1,0 +1,150 @@
+{
+ "date": "2026-12-17",
+ "ranked_on": "2026-12-18",
+ "relevance": "char-3gram gate + multilingual-e5-small rank",
+ "topics": [
+  {
+   "topic": "Staff Selection Commission",
+   "wiki": "en.wikipedia",
+   "views": 683,
+   "source": "syllabus watch",
+   "growth_z": 3.252,
+   "relevance": 1.0,
+   "pillar": "exam-prep",
+   "score": 0.9134
+  },
+  {
+   "topic": "Graduate Aptitude Test in Engineering",
+   "wiki": "en.wikipedia",
+   "views": 275,
+   "source": "syllabus watch",
+   "growth_z": 3.598,
+   "relevance": 1.0,
+   "pillar": "exam-prep",
+   "score": 0.9134
+  },
+  {
+   "topic": "Fundamental Rights in India",
+   "wiki": "en.wikipedia",
+   "views": 6,
+   "source": "syllabus watch",
+   "growth_z": 1.866,
+   "relevance": 1.0,
+   "pillar": "exam-prep",
+   "score": 0.7622
+  },
+  {
+   "topic": "ChatGPT",
+   "wiki": "en.wikipedia",
+   "views": 35795,
+   "source": "top list",
+   "growth_z": 1.497,
+   "relevance": 0.902,
+   "pillar": "tech-tools",
+   "score": 0.5604
+  },
+  {
+   "topic": "भारत का संविधान",
+   "wiki": "hi.wikipedia",
+   "views": 860,
+   "source": "top list",
+   "growth_z": 0.111,
+   "relevance": 0.945,
+   "pillar": "exam-prep",
+   "score": 0.5062
+  },
+  {
+   "topic": "विधान सभा",
+   "wiki": "hi.wikipedia",
+   "views": 399,
+   "source": "top list",
+   "growth_z": -0.174,
+   "relevance": 0.898,
+   "pillar": "exam-prep",
+   "score": 0.4494
+  },
+  {
+   "topic": "भूगोल",
+   "wiki": "hi.wikipedia",
+   "views": 165,
+   "source": "top list",
+   "growth_z": -0.5,
+   "relevance": 1.0,
+   "pillar": "exam-prep",
+   "score": 0.4467
+  },
+  {
+   "topic": "भारतीय संविधान सभा",
+   "wiki": "hi.wikipedia",
+   "views": 221,
+   "source": "top list",
+   "growth_z": -0.392,
+   "relevance": 0.921,
+   "pillar": "exam-prep",
+   "score": 0.4295
+  },
+  {
+   "topic": "भारत का इतिहास",
+   "wiki": "hi.wikipedia",
+   "views": 186,
+   "source": "top list",
+   "growth_z": -0.456,
+   "relevance": 0.939,
+   "pillar": "exam-prep",
+   "score": 0.4282
+  },
+  {
+   "topic": "छत्तीसगढ़ विधान सभा",
+   "wiki": "hi.wikipedia",
+   "views": 295,
+   "source": "top list",
+   "growth_z": -0.285,
+   "relevance": 0.854,
+   "pillar": "exam-prep",
+   "score": 0.417
+  }
+ ],
+ "exams": [
+  {
+   "exam": "GATE 2027 CS",
+   "event": "City allotment notification",
+   "date": "2027-01-04",
+   "days": 17,
+   "nearness": 0.567,
+   "source": "https://gate2027.iitm.ac.in/important_dates"
+  },
+  {
+   "exam": "UPSC CSE 2027",
+   "event": "Notification: CSE 2027",
+   "date": "2027-01-13",
+   "days": 26,
+   "nearness": 0.42,
+   "source": "https://www.upsc.gov.in/examinations/exam-calendar"
+  },
+  {
+   "exam": "GATE 2027 CS",
+   "event": "Exam day (CS1 forenoon, CS2 afternoon; tentative CS schedule; your session is on the admit card)",
+   "date": "2027-02-06",
+   "days": 50,
+   "nearness": 0.189,
+   "source": "https://gate2027.iitm.ac.in/examination_schedule"
+  },
+  {
+   "exam": "GATE 2027 CS",
+   "event": "Exam day (CS3 forenoon; tentative CS schedule; your session is on the admit card)",
+   "date": "2027-02-07",
+   "days": 51,
+   "nearness": 0.183,
+   "source": "https://gate2027.iitm.ac.in/examination_schedule"
+  },
+  {
+   "exam": "GATE 2027 CS",
+   "event": "Result",
+   "date": "2027-03-19",
+   "days": 91,
+   "nearness": 0.048,
+   "source": "https://gate2027.iitm.ac.in/important_dates"
+  }
+ ],
+ "note": "Data for the strategist: ideas only, never facts. A topic is used only if a study tip fits it."
+}

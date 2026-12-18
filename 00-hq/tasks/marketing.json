@@ -422,7 +422,8 @@
   "crew_version": 3,
   "owner": "Lens",
   "title": "Stopped: a stage was rejected 3 times (M-b3-tracker-2026w51)",
-  "created": "2026-12-18T00:00:00Z"
+  "created": "2026-12-18T00:00:00Z",
+  "priority": "P2"
  },
  {
   "id": "M-b3-tracker-2026w51-audience",

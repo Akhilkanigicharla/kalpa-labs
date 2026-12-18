@@ -23,7 +23,7 @@ copy 02-jobcard/apps/photo-studio photo
 copy 02-jobcard/apps/jyotish jyotish
 copy 02-jobcard/apps/bhasha-kids bhasha-kids
 copy 08-microapps/qr qr
-for f in app-pay app-order app-verify app-unlock app-restore app-webhook app-paypal-order app-paypal-capture app-paypal-webhook; do
+for f in app-pay app-order app-verify app-unlock app-restore app-webhook app-paypal-order app-paypal-capture app-paypal-webhook app-stand app-stand-order app-stand-verify; do
   npx -y esbuild@0.25.0 "$R/00-hq/site/netlify/functions/$f.mjs" --bundle --platform=node --format=esm --target=node20 --external:@netlify/blobs \
     --outfile="$S/netlify/functions/$f.mjs" --allow-overwrite --log-level=warning
   node --check "$S/netlify/functions/$f.mjs"

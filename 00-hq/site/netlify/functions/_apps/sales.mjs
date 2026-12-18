@@ -39,8 +39,11 @@ export async function recordSale({ pid, item, provider, amount, currency, mode }
   if (!before) { await put(pid, rec, store); log("app_sale", { pid, item, provider }); }
   if (rec.alert !== "sent") {
     const test = mode === "test" || mode === "sandbox" ? " (TEST MODE)" : "";
-    const a = await quick(tellAkhil(`🧾 App sale${test}: ${item} · ${money(amount, currency)} via ${provider} · ${pid} · ${istTime(now)} IST.\n`
-      + "Unlocked in the buyer's browser automatically. Nothing to do.", { env, fetchImpl }), alertMs);
+    const todo = item === "qr-stand"
+      ? "Printed stand to make: shop, review link, UPI ID and delivery address are in Razorpay → Payments → this payment → Notes. Email the print proof from the support address; post within 3 working days of the buyer's OK."
+      : "Unlocked in the buyer's browser automatically. Nothing to do.";
+    const a = await quick(tellAkhil(`${item === "qr-stand" ? "📦 Stand order" : "🧾 App sale"}${test}: ${item} · ${money(amount, currency)} via ${provider} · ${pid} · ${istTime(now)} IST.\n`
+      + todo, { env, fetchImpl }), alertMs);
     rec.alert = a.sent ? "sent" : a.reason;
     if (!a.sent && a.reason !== "off") log("ops_alert_failed", { pid, reason: a.reason });
     await put(pid, rec, store);
@@ -57,7 +60,7 @@ export async function endSale({ pid, state, provider, item = null }, { store = n
   await put(pid, rec, store);
   log("app_sale_ended", { pid, state, provider });
   const a = await quick(tellAkhil(`↩️ App ${state === "refunded" ? "refund" : "dispute lost"}: ${rec.item || "?"} · ${pid} · ${istTime(now)} IST.\n`
-    + "The unlock for this payment now stops working. Nothing to do.", { env, fetchImpl }), alertMs);
+    + (rec.item === "qr-stand" ? "If the stand is not printed yet, don't print or post it." : "The unlock for this payment now stops working. Nothing to do."), { env, fetchImpl }), alertMs);
   if (!a.sent && a.reason !== "off") log("ops_alert_failed", { pid, reason: a.reason });
   return { ended: true };
 }

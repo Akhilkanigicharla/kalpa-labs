@@ -1,13 +1,68 @@
 {
- "_note": "Kalpa app offers (Akhil said yes to these prices on 12 Dec 2026: Photo Studio ₹99 / $4.99, Telugu naming kit ₹199, kids family pack $9.99). amount is in the currency's smallest unit (paise, cents). on_sale false = the pay page says why and takes no money. Rupee offers are paid with Razorpay, every other currency with PayPal (buyers outside India); PayPal stays off, showing the off line, until Akhil sets the PayPal keys. unlocks = the localStorage key the app checks (kalpa-unlock:<unlocks>); days 0 = no end date. next = the first-step button after paying.",
- "items": {
-  "photo-in": {"name": "Kalpa Photo Studio: clean photos for 30 days", "amount": 9900, "currency": "INR", "on_sale": true, "unlocks": "photo", "days": 30, "app": "/apps/photo/", "app_name": "Kalpa Photo Studio", "next": "Save your photo now",
-   "what": "Save your passport and visa photos and print sheets without the preview mark, as many as you need on this phone for 30 days. Your photos never leave your phone."},
-  "photo-intl": {"name": "Kalpa Photo Studio: clean photos for 30 days", "amount": 499, "currency": "USD", "on_sale": true, "off": "Payments from outside India open soon. Indian cards and UPI work now.", "unlocks": "photo", "days": 30, "app": "/apps/photo/", "app_name": "Kalpa Photo Studio", "next": "Save your photo now",
-   "what": "Save your passport and visa photos and print sheets without the preview mark, as many as you need on this phone for 30 days. Your photos never leave your phone."},
-  "naming-kit": {"name": "Telugu naming kit", "amount": 19900, "currency": "INR", "on_sale": false, "off": "The naming kit opens soon, once every naming syllable has enough checked names.", "unlocks": "naming-kit", "days": 0, "app": "/apps/jyotish/", "app_name": "Kalpa Jyotish", "next": "Open your naming kit",
-   "what": "A printable kit for your baby: birth star and pada, the naming syllable in Telugu, Hindi and English, checked names with meanings, and good days for the naming ceremony."},
-  "kids-pack": {"name": "Bhasha Kids Telugu + Hindi family pack", "amount": 999, "currency": "USD", "on_sale": false, "off": "The family pack opens soon, once a native speaker has checked every word.", "unlocks": "kids-pack", "days": 0, "app": "/apps/bhasha-kids/", "app_name": "Kalpa Bhasha Kids", "next": "Start the lessons",
-   "what": "Every Telugu and Hindi lesson for your family on this device. One payment, no subscription, no account."}
- }
+  "_note": "Kalpa app offers (Akhil said yes to these prices on 12 Dec 2026: Photo Studio ₹99 / $4.99, Telugu naming kit ₹199, kids family pack $9.99). amount is in the currency's smallest unit (paise, cents). on_sale false = the pay page says why and takes no money. Rupee offers are paid with Razorpay, every other currency with PayPal (buyers outside India); PayPal stays off, showing the off line, until Akhil sets the PayPal keys. unlocks = the localStorage key the app checks (kalpa-unlock:<unlocks>); days 0 = no end date. next = the first-step button after paying. kind stand = a printed item ordered at /apps/stand/ (no unlock; delivery details go in the Razorpay order notes).",
+  "items": {
+    "photo-in": {
+      "name": "Kalpa Photo Studio: clean photos for 30 days",
+      "amount": 9900,
+      "currency": "INR",
+      "on_sale": true,
+      "unlocks": "photo",
+      "days": 30,
+      "app": "/apps/photo/",
+      "app_name": "Kalpa Photo Studio",
+      "next": "Save your photo now",
+      "what": "Save your passport and visa photos and print sheets without the preview mark, as many as you need on this phone for 30 days. Your photos never leave your phone."
+    },
+    "photo-intl": {
+      "name": "Kalpa Photo Studio: clean photos for 30 days",
+      "amount": 499,
+      "currency": "USD",
+      "on_sale": true,
+      "off": "Payments from outside India open soon. Indian cards and UPI work now.",
+      "unlocks": "photo",
+      "days": 30,
+      "app": "/apps/photo/",
+      "app_name": "Kalpa Photo Studio",
+      "next": "Save your photo now",
+      "what": "Save your passport and visa photos and print sheets without the preview mark, as many as you need on this phone for 30 days. Your photos never leave your phone."
+    },
+    "naming-kit": {
+      "name": "Telugu naming kit",
+      "amount": 19900,
+      "currency": "INR",
+      "on_sale": false,
+      "off": "The naming kit opens soon, once every naming syllable has enough checked names.",
+      "unlocks": "naming-kit",
+      "days": 0,
+      "app": "/apps/jyotish/",
+      "app_name": "Kalpa Jyotish",
+      "next": "Open your naming kit",
+      "what": "A printable kit for your baby: birth star and pada, the naming syllable in Telugu, Hindi and English, checked names with meanings, and good days for the naming ceremony."
+    },
+    "kids-pack": {
+      "name": "Bhasha Kids Telugu + Hindi family pack",
+      "amount": 999,
+      "currency": "USD",
+      "on_sale": false,
+      "off": "The family pack opens soon, once a native speaker has checked every word.",
+      "unlocks": "kids-pack",
+      "days": 0,
+      "app": "/apps/bhasha-kids/",
+      "app_name": "Kalpa Bhasha Kids",
+      "next": "Start the lessons",
+      "what": "Every Telugu and Hindi lesson for your family on this device. One payment, no subscription, no account."
+    },
+    "qr-stand": {
+      "name": "Kalpa QR shop stand, printed",
+      "amount": 39900,
+      "currency": "INR",
+      "on_sale": false,
+      "off": "Printed stands open soon. You can make your stand and print it yourself free in Kalpa QR now.",
+      "kind": "stand",
+      "days": 0,
+      "app": "/apps/qr/",
+      "app_name": "Kalpa QR",
+      "what": "A table stand for your counter with your shop's Google review code and a UPI code that works in any UPI app, printed and posted to you."
+    }
+  }
 }

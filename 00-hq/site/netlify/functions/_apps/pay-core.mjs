@@ -117,6 +117,7 @@ export async function createOrder(req, { env = process.env, fetchImpl = fetch, i
   const id = b && String(b.item || ""), p = b && product(id);
   if (!p) return json(400, { error: "Unknown item." });
   if (!p.on_sale) return json(409, { error: p.off || "This is not on sale yet." });
+  if (p.kind === "stand") return json(400, { error: "Order the printed stand on its own page: /apps/stand/" });
   if (viaPaypal(p)) return json(400, { error: "This offer is paid with PayPal." });
   const k = keys(env);
   if (!k || !unlockKey(env)) return json(503, { error: "Payments are not switched on yet. Please try again later." });
@@ -162,7 +163,7 @@ export async function verifyPayment(req, { env = process.env, fetchImpl = fetch,
   if (!same(signature(oid, pid, k.secret), sig)) return json(400, { error: `We could not confirm this payment. If money left your account, write to ${SUPPORT} with your payment ID.` });
   const [o, p] = await Promise.all([rzp(`/orders/${oid}`, k, { fetchImpl }), rzp(`/payments/${pid}`, k, { fetchImpl })]);
   const id = o.ok ? String((o.j.notes && o.j.notes.item) || "") : "", item = id && product(id);
-  if (!item || !p.ok || p.j.order_id !== oid || p.j.amount !== item.amount || o.j.amount !== item.amount || p.j.currency !== item.currency) {
+  if (!item || !item.unlocks || !p.ok || p.j.order_id !== oid || p.j.amount !== item.amount || o.j.amount !== item.amount || p.j.currency !== item.currency) {
     console.error("razorpay verify mismatch", o.status, p.status);
     log("verify_mismatch", { item: id, pid, status: 502 });
     return json(502, { error: `Your payment reached Razorpay but we could not check it just now. Write to ${SUPPORT} with your payment ID: ${pid}.` });
@@ -330,6 +331,7 @@ export function payPage(id, { env = process.env, nonce = randomBytes(16).toStrin
   const p = product(id);
   if (!p) return new Response(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Not found · Kalpa Labs</title></head><body><h1>Not found</h1><p><a href="/">Kalpa Labs home</a></p></body></html>`,
     { status: 404, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
+  if (p.kind === "stand") return new Response(null, { status: 302, headers: { location: "/apps/stand/", "cache-control": "no-store" } });
   const pp = viaPaypal(p), live = liveFor(p, env), on = p.on_sale && live, cost = price(p);
   const anyLive = ready(env) || paypalReady(env);
   const why = !p.on_sale || (pp && p.off) ? `<p id="off"><b>${esc(p.off)}</b></p>` : `<p id="off"><b>Payments open soon.</b> Please check back shortly.</p>`;

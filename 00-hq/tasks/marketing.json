@@ -52,7 +52,7 @@
   "kind": "reasoning",
   "title": "Proof points from the files: M-tips-b3-2026w51",
   "details": "Follow your SOP. The first file is the campaign brief; find its proof points in the other files.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): A simple daily study routine for working aspirants; How to keep a study streak when you miss a day; Recall practice: close the book and write what you remember. Call to action: join the Kalpa Labs Telegram channel.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-18T00:00:00Z",
   "campaign": "M-tips-b3-2026w51",
   "stage": "proof",
@@ -70,16 +70,16 @@
    "03-kits/README.md",
    "03-kits/PLAN.md"
   ],
-  "updated": "2026-12-18T08:55:10Z",
+  "updated": "2026-12-18T09:22:58Z",
   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-  "vmodel": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
   "scores": {
-   "accuracy": 3,
+   "accuracy": 5,
    "usefulness": 4,
-   "complete": 4,
+   "complete": 5,
    "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- Change citation for “Free study tracker (20 exams)” from 03‑kits/README.md to gtm/README.md (the verified source).\n- Verify that every proof point’s source file is correctly referenced; adjust any other mismatched citations.\n- Ensure all mentions of Instagram and Threads remain marked [UNVERIFIED] as they are not confirmed in repo files.\n- Remove any lingering placeholder text (e.g., incomplete sentences) to keep the draft concise."
+  "output": "00-hq/knowledge/M-tips-b3-2026w51-proof.md"
  }
 ]

@@ -88,6 +88,8 @@ export async function kitWebhook(req, { env = process.env, fetchImpl = fetch, st
   const p = (ev.payload && ev.payload.payment && ev.payload.payment.entity) || {};
   const pid = String(p.id || "");
   if (!ID.test(pid)) return json(400, { error: "No payment." });
+  const pn = p.notes || {}, on = (ev.payload.order && ev.payload.order.entity && ev.payload.order.entity.notes) || {};
+  if (!pn.kit && !on.kit && (pn.item || on.item)) return json(200, { result: "not_a_kit" });   // an app checkout payment: /apps/api/webhook records it
   const key = `sale:${pid}`;
   const before = await read(key, store);
   if (before && (before.mail === "sent" || before.mail === "none" || (before.tries || 0) >= 3)) return json(200, { result: "duplicate" });

@@ -137,7 +137,7 @@ const hook = (ev) => { const raw = JSON.stringify(ev); return post("/apps/api/we
 
 test("verify writes the sale down before answering; the alert failing or being slow never blocks it", async () => {
   const slowTelegram = async (url) => { if (url.includes("api.telegram.org")) await new Promise((r) => setTimeout(r, 5000)); return rzp()(url); };
-  const env = { ...RZ, OPS_ALERT_BOT_TOKEN: "1:abc", OPS_ALERT_CHAT_ID: "42" };
+  const env = { ...RZ, OPS_ALERT_BOT_TOKEN: `1234567890:AA${"x".repeat(33)}`, OPS_ALERT_CHAT_ID: "42" };   // BotFather shape, made up
   const b = { razorpay_order_id: "order_ABC123", razorpay_payment_id: "pay_XYZ789" };
   b.razorpay_signature = signature(b.razorpay_order_id, b.razorpay_payment_id, RZ.RAZORPAY_KEY_SECRET);
   const t0 = Date.now();

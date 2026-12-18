@@ -42,6 +42,9 @@ check(wh.check_workflow({"max_hours": 3}, [run("success", 0.5)], NOW) is None, "
 check(wh.check_timer({"max_hours": 2}, [run("success", 0.3, "workflow_dispatch")], NOW) is None, "timer started a run recently")
 check("last start 5 h ago" == wh.check_timer({"max_hours": 2}, [run("success", 0.3), run("success", 5, "workflow_dispatch")], NOW), "timer stale")
 check("has not started" in wh.check_timer({"max_hours": 2}, [run("success", 0.3)], NOW), "timer never started anything")
+bot = {**run("success", 0.3, "workflow_dispatch"), "triggering_actor": {"login": "github-actions[bot]"}}
+check("last start 5 h ago" == wh.check_timer({"max_hours": 2}, [bot, run("success", 5, "workflow_dispatch")], NOW),
+      "GitHub's own backup start does not count as the Oracle timer")
 
 # provider: key never printed, status mapped
 seen = {}
@@ -120,6 +123,52 @@ check(daily.index("❌ Trading Lab") < daily.index("⚠️ Exam kits") < daily.i
 check("Claude usage" in daily and "08:30 AM IST" in daily, "daily footer and IST time")
 check(len(wh.format_daily(res * 200, NOW)) <= 3900, "fits one Telegram message")
 
+# active window (IST): a daytime job does not fail at night
+cw = {"active_ist": "09:30-23:30"}
+check(not wh.in_window(cw, NOW) and wh.in_window(cw, NOW + timedelta(hours=1, minutes=5)) and wh.in_window({}, NOW), "IST window")
+nightcfg = {"worlds": [{"id": "agents", "name": "Agent team", "checks": [dict(cw, type="workflow", label="rooms", file="x.yml", max_hours=3)]}]}
+check(wh.run_checks(nightcfg, NOW, {}, {}, lambda f: [], get)[0]["status"] == "ok", "outside the window the check is skipped")
+check(wh.run_checks(nightcfg, NOW + timedelta(hours=2), {}, {}, lambda f: [], get)[0]["status"] == "warn", "inside it counts")
+
+# second Oracle server lines
+ok_lines = "timer_result=success\ntimer_exit=9700\ncoder_result=success\ncoder_exit=1000\ncoder_timer=enabled\nn8n=healthy\nnow=10000\n"
+o = wh.oracle_from_ssh(ok_lines)
+check(all(v["ok"] for v in o.values()), f"oracle all fine {o}")
+o = wh.oracle_from_ssh(ok_lines.replace("coder_exit=1000", "coder_exit=0").replace("n8n=healthy", "n8n=unhealthy").replace("timer_exit=9700", "timer_exit=5000"))
+check("never finished" in o["coder"]["detail"] and not o["n8n_oracle"]["ok"] and "last ran" in o["timer_svc"]["detail"], f"oracle failures {o}")
+check("failed" in wh.oracle_from_ssh(ok_lines.replace("coder_result=success", "coder_result=exit-code"))["coder"]["detail"] or
+      "exit-code" in wh.oracle_from_ssh(ok_lines.replace("coder_result=success", "coder_result=exit-code"))["coder"]["detail"], "coder exit code")
+check("disabled" in wh.oracle_from_ssh(ok_lines.replace("coder_timer=enabled", "coder_timer=disabled"))["coder"]["detail"], "coder timer off")
+check(wh.oracle_from_ssh("")["coder"]["detail"] == "second Oracle server not reachable over SSH", "oracle no SSH")
+
+# free backups: twice in a row, then cooldown
+bk = {"type": "extra", "label": "night-shift coder", "key": "coder", "level": "warn",
+      "backup": {"workflow": "coder-backup.yml", "replaces": "Build sprint", "cooldown_hours": 12}}
+fail_res = [{"id": "build", "failed": [("build:night-shift coder", bk)]}]
+due1, f1 = wh.plan_backups({}, fail_res, NOW)
+check(due1 == [] and f1["build:night-shift coder"]["n"] == 1, "one failure: no backup yet")
+due2, f2 = wh.plan_backups(f1, fail_res, NOW + timedelta(hours=1))
+check([k for k, _ in due2] == ["build:night-shift coder"], "second failure in a row: backup starts")
+due3, f3 = wh.plan_backups(f2, fail_res, NOW + timedelta(hours=2))
+check(due3 == [] and f3["build:night-shift coder"]["n"] == 3, "cooldown: no second start an hour later")
+due4, _ = wh.plan_backups(f3, fail_res, NOW + timedelta(hours=13, minutes=1))
+check(len(due4) == 1, "after the cooldown it starts again")
+due5, f5 = wh.plan_backups(f2, [{"id": "build", "failed": []}], NOW + timedelta(hours=2))
+check(due5 == [] and f5 == {}, "a pass resets the count")
+nob = dict(bk); nob.pop("backup")
+check(wh.plan_backups({"build:night-shift coder": {"n": 5}}, [{"id": "build", "failed": [("build:night-shift coder", nob)]}], NOW)[0] == [], "no backup configured: nothing starts")
+txt = wh.format_backups([("build:night-shift coder", bk, 204), ("x", dict(bk, label="rooms"), 403)], NOW)
+check("GitHub started coder-backup.yml itself" in txt and "Build sprint" in txt and "could not start" in txt and "HTTP 403" in txt, "backup message")
+
+# dispatch call shape (no network)
+reqs = []
+def fake_post(req):
+    reqs.append(req); return 204
+check(wh.github_dispatch("o/r", "tok", "live-rooms.yml", {"mode": "x"}, post=fake_post) == 204, "dispatch status")
+rq = reqs[0]
+check(rq.full_url.endswith("/repos/o/r/actions/workflows/live-rooms.yml/dispatches") and rq.get_method() == "POST"
+      and json.loads(rq.data) == {"ref": "main", "inputs": {"mode": "x"}} and rq.get_header("Authorization") == "Bearer tok", "dispatch request")
+
 # private chat guard + main() dry run end to end (no network: config with an extra check only)
 check(wh.private_chat("1905524851") and not wh.private_chat("-100123") and not wh.private_chat(""), "private chat only")
 d = tempfile.mkdtemp()
@@ -138,6 +187,30 @@ check(wh.main(["--mode", "auto", "--state", sf, "--dry-run", "--now", iso(NOW + 
 st_auto = json.load(open(sf))
 check(st_auto["_daily"] == "2026-12-18" and "_daily" not in st_auto["b7"], "auto daily keeps the guard")
 check(wh.main(["--mode", "weekly"]) == 2, "bad mode refused")
+# morning note backup: an hourly check after 09:30 IST sends it when nothing did yet today
+sf2 = os.path.join(d, "state2.json")
+json.dump({"_daily": "2026-12-17"}, open(sf2, "w"))
+check(wh.main(["--mode", "check", "--state", sf2, "--dry-run", "--now", iso(NOW + timedelta(hours=1, minutes=5))]) == 0, "late check runs")
+check(json.load(open(sf2))["_daily"] == "2026-12-18", "late check sent the missing morning note")
+json.dump({"_daily": "2026-12-17"}, open(sf2, "w"))
+wh.main(["--mode", "check", "--state", sf2, "--dry-run", "--now", iso(NOW - timedelta(hours=1))])
+check(json.load(open(sf2))["_daily"] == "2026-12-17", "before 09:30 IST the check does not send it")
+# backups end to end: same failure twice -> second run starts the backup (dry run)
+json.dump({"worlds": [{"id": "build", "name": "Build team", "checks": [bk]}]}, open(cfgf, "w"))
+os.environ["WORLDS_EXTRA"] = json.dumps({"coder": {"ok": False, "detail": "night-shift coder last ran 20 h ago"}})
+sf3 = os.path.join(d, "state3.json")
+wh.main(["--mode", "check", "--state", sf3, "--dry-run", "--now", iso(NOW - timedelta(hours=2))])
+check(json.load(open(sf3))["_fails"]["build:night-shift coder"]["n"] == 1, "first failure counted")
+wh.main(["--mode", "check", "--state", sf3, "--dry-run", "--now", iso(NOW - timedelta(hours=1))])
+check("last_backup" in json.load(open(sf3))["_fails"]["build:night-shift coder"], "second failure started the backup")
+# --simulate-fail: a healthy check faked as failing twice starts only its own backup
+os.environ["WORLDS_EXTRA"] = json.dumps({"coder": {"ok": True}})
+sf4 = os.path.join(d, "state4.json")
+for h in (2, 1):
+    wh.main(["--mode", "check", "--state", sf4, "--dry-run", "--now", iso(NOW - timedelta(hours=h)), "--simulate-fail", "build:night-shift coder"])
+check("last_backup" in json.load(open(sf4))["_fails"]["build:night-shift coder"], "simulated failure twice starts the backup")
+wh.main(["--mode", "check", "--state", sf4, "--dry-run", "--now", iso(NOW)])
+check(json.load(open(sf4))["_fails"] == {}, "without the fake the check passes and the count resets")
 
 # the real config is valid: every check has a known type, a label and a level
 real = json.load(open(os.path.join(wh.ROOT, "00-hq", "status", "health-checks.json"), encoding="utf-8"))
@@ -150,5 +223,13 @@ for w in real["worlds"]:
             check(os.path.exists(os.path.join(wh.ROOT, ".github", "workflows", c["file"])), f"workflow exists {c['file']}")
         if c["type"] == "provider":
             check(c["provider"] in wh.PROVIDERS, f"provider known {c['provider']}")
+        if c.get("backup"):
+            check(os.path.exists(os.path.join(wh.ROOT, ".github", "workflows", c["backup"]["workflow"])) and c["backup"].get("replaces"),
+                  f"backup workflow exists {c['backup']['workflow']}")
+        if c.get("active_ist"):
+            a, b = c["active_ist"].split("-")
+            check(len(a) == len(b) == 5 and a < b, f"window format {c['label']}")
+backups = {c["backup"]["replaces"] for w in real["worlds"] for c in w["checks"] if c.get("backup")}
+check({"Live robot rooms refresh", "Build sprint", "Fact-check & audit"} <= backups, f"each paused Claude task has a free backup {backups}")
 
 print(f"worlds_health: {passed} checks passed")

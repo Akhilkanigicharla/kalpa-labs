@@ -1,0 +1,41 @@
+# Free fact-check & audit every 2 days (18 Dec 2026): the job of the paused Claude "Fact-check & audit" task, on free
+# models (Gemini with Google Search, then Qwen on Groq, then a free OpenRouter model). Logic + tests: 00-hq/tools/free_audit.py.
+# Started by the Oracle timer (even days, 12:05 IST); worlds-health starts it from GitHub if it has not run for 50 h.
+# Writes 00-hq/audit/free-YYYY-MM-DD.md and a Telegram summary to Akhil's private chat. Edits no fact, price or product.
+# Pull requests run the tests and a dry run with no model calls and send nothing.
+name: facts-audit
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ["00-hq/tools/free_audit.py", "00-hq/tools/test_free_audit.py", ".github/workflows/facts-audit.yml"]
+permissions: { contents: write }
+concurrency: { group: facts-audit, cancel-in-progress: false }
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 00-hq/tools/test_free_audit.py
+      - name: Dry run (pull requests)
+        if: github.event_name == 'pull_request'
+        run: python3 00-hq/tools/free_audit.py --max 3 --out "$RUNNER_TEMP/free-audit.md" --dry-run && cat "$RUNNER_TEMP/free-audit.md"
+      - name: Re-check old facts and agent drafts with free models
+        if: github.event_name != 'pull_request'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CEO_CHAT_ID: ${{ vars.CEO_CHAT_ID || '1905524851' }}
+        run: python3 00-hq/tools/free_audit.py
+      - name: Save the report
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "Akhilkanigicharla"
+          git config user.email "84580207+Akhilkanigicharla@users.noreply.github.com"
+          git add 00-hq/audit/free-*.md
+          git diff --cached --quiet && { echo "no report change"; exit 0; }
+          git commit -q -m "audit: free fact-check $(TZ=Asia/Kolkata date +%F)"
+          echo "pushing the report (3 tries)"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i * 10)); done; exit 1

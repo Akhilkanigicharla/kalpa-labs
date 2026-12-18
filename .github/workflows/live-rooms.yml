@@ -6,31 +6,17 @@
 # (dashboards audit 17 Dec 2026: the old green no-op hid it). Pull requests only build and test, never push.
 name: Live rooms refresh
 on:
-  schedule:
-    - cron: "11 3-17/2 * * *"
+  # GitHub cron removed 18 Dec 2026: the Oracle timer starts this; oracle-backup.yml starts it if Oracle misses a slot
   workflow_dispatch:
   pull_request:
     paths: ["00-hq/agents/d1_push.py", "00-hq/agents/live_status.py", ".github/workflows/live-rooms.yml"]
 permissions:
   contents: read
-  actions: read   # the Oracle gate reads this workflow's run list
 concurrency:
   group: live-rooms
   cancel-in-progress: false
 jobs:
-  gate:  # Oracle first: a GitHub cron run only does the job when the Oracle timer has not (00-hq/tools/oracle_gate.py)
-    runs-on: ubuntu-latest
-    timeout-minutes: 6
-    outputs: { run: "${{ steps.g.outputs.run }}" }
-    steps:
-      - uses: actions/checkout@v4
-        with: { sparse-checkout: 00-hq/tools }
-      - id: g
-        env: { GITHUB_TOKEN: "${{ github.token }}" }
-        run: python3 00-hq/tools/oracle_gate.py --workflow live-rooms.yml --minutes 135 >> "$GITHUB_OUTPUT"
   refresh:
-    needs: gate
-    if: needs.gate.outputs.run == '1'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:

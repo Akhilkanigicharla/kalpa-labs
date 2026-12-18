@@ -32,11 +32,24 @@ Claude is only used for *building and fixing* (threads, build sprint) and for 5 
 |---|---|---|---|---|
 | Live robot rooms refresh | 8× a day | Opus | `live-rooms.yml` already does the same push (green 17 Dec) and the Oracle timer now starts it on time | **Paused 18 Dec** (pure duplicate) |
 | Morning CEO brief (Kingdom game) | daily 07:47 IST | Sonnet | `worlds-health` 08:35 IST all-worlds note + `daily-brief` 21:00 IST on Telegram | **Paused 18 Dec** (game stats stop updating) |
-| Build sprint | every 2 h, 24×7 | Opus | Night-shift coder on Oracle 2 (free models, draft PRs) + agents | **Paused 18 Dec**; it is building, not running |
-| Fact-check & audit | every 2 days | Opus | `kit-factcheck.yml`, Kalpa quality checks, agent reviews (free) | **Paused 18 Dec**; last run already failed on the usage limit |
+| Build sprint | every 2 h, 24×7 | Opus | Night-shift coder on Oracle 2 (free models, draft PRs) + `coder-backup.yml` + agents | **Paused 18 Dec**; it is building, not running |
+| Fact-check & audit | every 2 days | Opus | `facts-audit.yml` (free models, every 2 days) | **Paused 18 Dec**; last run already failed on the usage limit |
 | Gold bot demo week review | Fridays 18:00 IST | default | `gold-demo-daily.yml` now sends the full report on Fridays 22:00 IST | **Delete** after one Friday of the new report |
 | Gold 6-month report | once, 25 May 2027 | Opus | keep (one run) | keep |
 | Claude's own morning brief + check-ins | daily + 5× a day | app | Telegram notes above cover the worlds | keep (this is how Claude talks to you) |
+
+## Free backups for the paused Claude tasks (18 Dec 2026, Akhil: "Yes build it I will pause those")
+
+The Oracle timer is the first clock; when a job fails in 2 hourly checks in a row, `worlds-health` starts it from GitHub
+with GitHub's own token and tells Akhil on Telegram. Free runners and free models only; no Claude usage anywhere.
+
+| Paused Claude task | Free job now doing it | First clock | Backup when it fails twice |
+|---|---|---|---|
+| Live robot rooms refresh | `live-rooms.yml` (D1 push) | Oracle timer, every 2 h 08:41-22:41 IST | GitHub starts `live-rooms.yml` (cooldown 2 h) |
+| Morning CEO brief | `worlds-health` all-worlds note | Oracle timer 08:35 IST | GitHub cron 08:33 IST, then any hourly check after 09:30 IST sends it |
+| Build sprint | night-shift coder (`00-hq/oracle-coder`, free OpenRouter models, draft PRs) | systemd on Oracle 2, 08:00 + 20:00 IST | `coder-backup.yml`: same coder on a GitHub runner (cooldown 12 h) |
+| Fact-check & audit | `facts-audit.yml` + `00-hq/tools/free_audit.py` (Gemini with Google Search → Groq → OpenRouter) | Oracle timer, even days 12:05 IST | GitHub starts it when it has not run for 50 h (cooldown 24 h) |
+| (the clock itself) | Oracle `kalpa-timer` | systemd every 5 min | GitHub starts `agents.yml` when the timer has started nothing for 2 h |
 
 ## The new pieces (18 Dec 2026)
 
@@ -54,14 +67,15 @@ jobs, and if they are not available, triggers them with no tokens burned".
 - **Paused by Claude on 18 Dec 2026 (17:53 IST):** Live robot rooms refresh, Fact-check & audit, Build sprint and Morning
   CEO brief. The one-time Gold 6-month report (25 May 2027) stays on. To turn one back on: Claude app → Scheduled →
   that task → Resume (or ask Claude).
-- **Gate:** each workflow the Oracle timer starts (agents, heartbeat, worlds-health, live-rooms, daily-brief,
-  gold-demo-daily) keeps its GitHub cron, but a cron run first runs `00-hq/tools/oracle_gate.py`. If the Oracle timer
-  started that workflow recently (agents 45 min, worlds-health 75 min, heartbeat and live-rooms 135 min, daily jobs
-  10 h), the cron run skips. If not, Oracle looks down and GitHub does the job itself. Free: one GitHub API read, no
-  Claude, no model calls. If the API can't be read, the job runs (a duplicate beats a missed run).
-- worlds-health's "Backbone" row still warns on Telegram when the Oracle timer has started nothing for 2 hours.
-- The Build sprint and the audit have no GitHub copy: their free stand-ins are the night-shift coder on Oracle 2 and the
-  agents' reviews. If Oracle 2 is down, coding simply waits (nothing customer-facing stops).
+- **One clock, one backup:** the workflows in the Oracle timer's list (agents, heartbeat, worlds-health, live-rooms,
+  daily-brief, gold-demo-daily, facts-audit) lost their own GitHub crons, so nothing runs twice (worlds-health keeps
+  only its 08:33 IST daily-note cron). `oracle-backup.yml` runs about every 15 min: for each workflow it finds the
+  newest slot the timer should have started (15 min to 6 h ago); if no run was started since, Oracle missed it and
+  GitHub starts it once (`00-hq/tools/oracle_backup.py`, reusing the timer's own schedule). Free: GitHub API reads,
+  no Claude, no model calls. Every run that happens is a real run, so a failed job is never hidden by a skipped one.
+- worlds-health's "Backbone" row still warns on Telegram when the Oracle timer has started nothing for 2 hours (starts
+  made by GitHub's own backups no longer count as the timer).
+- The night-shift coder has its own GitHub backup (`coder-backup.yml`, see the table above).
 
 ## Only Akhil can do (phone is fine)
 1. ~~Pause the 4 Claude scheduled tasks~~ (Claude did it on 18 Dec 2026).

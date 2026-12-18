@@ -6,8 +6,7 @@
 # agents run (workflow_run), and the Cloudflare timer (cf-timer, once C65 is done) starts it every 2 h on time.
 name: heartbeat
 on:
-  schedule:
-    - cron: "13 */2 * * *"   # every 2 hours, odd minute (best effort: GitHub drops most slots)
+  # GitHub cron removed 18 Dec 2026: the Oracle timer starts this; oracle-backup.yml starts it if Oracle misses a slot
   workflow_run:
     workflows: [agents]
     types: [completed]
@@ -15,19 +14,8 @@ on:
 permissions: { actions: read, contents: read }
 concurrency: { group: heartbeat, cancel-in-progress: false }
 jobs:
-  gate:  # Oracle first: a GitHub cron run only does the job when the Oracle timer has not (00-hq/tools/oracle_gate.py)
-    runs-on: ubuntu-latest
-    timeout-minutes: 6
-    outputs: { run: "${{ steps.g.outputs.run }}" }
-    steps:
-      - uses: actions/checkout@v4
-        with: { sparse-checkout: 00-hq/tools }
-      - id: g
-        env: { GITHUB_TOKEN: "${{ github.token }}" }
-        run: python3 00-hq/tools/oracle_gate.py --workflow heartbeat.yml --minutes 135 >> "$GITHUB_OUTPUT"
   check:
-    needs: gate
-    if: ${{ needs.gate.outputs.run == '1' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'cancelled') }}
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'cancelled' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

@@ -3,9 +3,7 @@
 # Secrets (set by Akhil): GROQ_API_KEY, OPENROUTER_API_KEY, GEMINI_API_KEY. Each world starts on a different free provider.
 name: agents
 on:
-  schedule:  # GitHub skips busy cron slots, so two slots an hour plus the push trigger below
-    - cron: "20 * * * *"
-    - cron: "50 * * * *"
+  # GitHub cron removed 18 Dec 2026: the Oracle timer starts this; oracle-backup.yml starts it if Oracle misses a slot
   push:  # every Claude build sprint (2-hourly) and every new task row also wakes the free agents
     branches: [main]
     paths: ["00-hq/log/**", "00-hq/tasks/**"]
@@ -14,22 +12,9 @@ on:
       max: { description: "tasks per world this run", default: "2" }
 permissions:
   contents: write
-  actions: read   # the Oracle gate reads this workflow's run list
 concurrency: { group: agents, cancel-in-progress: false }
 jobs:
-  gate:  # Oracle first: a GitHub cron run only does the job when the Oracle timer has not (00-hq/tools/oracle_gate.py)
-    runs-on: ubuntu-latest
-    timeout-minutes: 6
-    outputs: { run: "${{ steps.g.outputs.run }}" }
-    steps:
-      - uses: actions/checkout@v4
-        with: { sparse-checkout: 00-hq/tools }
-      - id: g
-        env: { GITHUB_TOKEN: "${{ github.token }}" }
-        run: python3 00-hq/tools/oracle_gate.py --workflow agents.yml --minutes 45 >> "$GITHUB_OUTPUT"
   test:
-    needs: gate
-    if: needs.gate.outputs.run == '1'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -103,8 +88,8 @@ jobs:
           done; exit 1
   editor:
     # A479 Editor (Sampadak): rank the review pile after the worlds finish, so Akhil reads the money-makers first.
-    needs: [gate, world]
-    if: always() && needs.gate.outputs.run == '1'
+    needs: world
+    if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

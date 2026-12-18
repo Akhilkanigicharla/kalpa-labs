@@ -2,27 +2,14 @@
 # Secret: TELEGRAM_BOT_TOKEN. Goes to Akhil's PRIVATE chat (CEO_CHAT_ID), never TELEGRAM_CHAT_ID, which is the public deals channel (3 Nov fix). Optional variable N8N_SELF_URL (self-hosted n8n, A146).
 name: daily-brief
 on:
-  schedule:
-    - cron: "30 15 * * *"   # 15:30 UTC = 21:00 IST
+  # GitHub cron removed 18 Dec 2026: the Oracle timer starts this; oracle-backup.yml starts it if Oracle misses a slot
   workflow_dispatch:
 permissions:
   contents: read
   actions: read
 concurrency: { group: daily-brief, cancel-in-progress: false }   # A474: a late cron and a manual run never overlap
 jobs:
-  gate:  # Oracle first: a GitHub cron run only does the job when the Oracle timer has not (00-hq/tools/oracle_gate.py)
-    runs-on: ubuntu-latest
-    timeout-minutes: 6
-    outputs: { run: "${{ steps.g.outputs.run }}" }
-    steps:
-      - uses: actions/checkout@v4
-        with: { sparse-checkout: 00-hq/tools }
-      - id: g
-        env: { GITHUB_TOKEN: "${{ github.token }}" }
-        run: python3 00-hq/tools/oracle_gate.py --workflow daily-brief.yml --minutes 600 --settle 120 >> "$GITHUB_OUTPUT"
   brief:
-    needs: gate
-    if: needs.gate.outputs.run == '1'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

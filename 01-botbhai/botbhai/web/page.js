@@ -34,7 +34,7 @@ let lang = store.get("bf_lang", "en-IN");
 // ---- niche switcher
 const nicheBox = $("#niches"), fN = $("#f-niche");
 Object.values(B.NICHES).forEach((n) => {
-  const b = document.createElement("button"); b.className = "niche"; b.dataset.id = n.id; b.textContent = `${n.emoji} ${n.label}`;
+  const b = document.createElement("button"); b.className = "niche"; b.dataset.id = n.id; b.textContent = n.label;  // 18 Dec 2026 pro pass: no emoji as icons
   b.onclick = () => setNiche(n.id); nicheBox.appendChild(b);
   const o = document.createElement("option"); o.value = n.id; o.textContent = n.label; fN.appendChild(o);
 });

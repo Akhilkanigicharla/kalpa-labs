@@ -156,5 +156,30 @@ class Stores(unittest.TestCase):
             if rule["telegram"]:
                 self.assertEqual(post.link_problem(f"https://www.{store}/p/x"), "", store)
 
+class AmazonAssociates(unittest.TestCase):
+    PAGE = "https://www.amazon.in/boAt-Airdopes-141/dp/B09N3ZNHTY/ref=sr_1_3?keywords=boat&th=1"
+
+    def test_tagged_dp_link(self):
+        self.assertEqual(af.amazon_link(self.PAGE, {}), "https://www.amazon.in/dp/B09N3ZNHTY/?tag=kalpalabs-21")
+        self.assertEqual(af.amazon_link("https://amazon.in/gp/product/B0ABCDEFGH", {}),
+                         "https://www.amazon.in/dp/B0ABCDEFGH/?tag=kalpalabs-21")
+
+    def test_bad_pages_and_tags(self):
+        for page in ("http://www.amazon.in/dp/B09N3ZNHTY", "https://www.amazon.com/dp/B09N3ZNHTY",
+                     "https://www.amazon.in/s?k=boat", "https://evil.example/amazon.in/dp/B09N3ZNHTY"):
+            with self.assertRaises(af.LinkError, msg=page):
+                af.amazon_link(page, {})
+        with self.assertRaises(af.LinkError):
+            af.amazon_link(self.PAGE, {"AMAZON_ASSOCIATE_TAG": "kalpa&x=1"})
+
+    def test_fill_links_without_cuelinks_or_network(self):
+        out = []
+        got = af.fill_links([{"id": "a1", "product_page": self.PAGE}, {"id": "f1", "product_page": "https://www.flipkart.com/x/p/itm1"}],
+                            {}, out=out.append, post=lambda *a: 1 / 0, hop=lambda u: 1 / 0)
+        self.assertEqual([d["id"] for d in got], ["a1"])
+        self.assertEqual(got[0]["link"], "https://www.amazon.in/dp/B09N3ZNHTY/?tag=kalpalabs-21")
+        self.assertEqual(got[0]["link_made_by"], "amazon-associates")
+
+
 if __name__ == "__main__":
     unittest.main()

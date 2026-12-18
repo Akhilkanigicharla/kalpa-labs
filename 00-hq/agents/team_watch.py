@@ -17,7 +17,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 WATCH_CAP = {"legal": 4, "advisory": 2}  # per IST day: free-model quota is shared with the 9 worlds
 MAX_OPEN = 8
-SOURCE_WORLDS = ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8", "hq"]
+SOURCE_WORLDS = ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8", "hq", "marketing"]  # marketing swarm packs (18 Dec 2026)
 CHECKLIST = "00-hq/agents/legal/CHECKLIST.md"
 PUBLIC = re.compile(r"\b(post|posts|page|landing|listing|offer|caption|email|emails|faq|script|ad|ads|reel|thread|newsletter|"
                     r"announcement|pitch|outreach|message|messages|whatsapp|store|description|copy|blog|article|tweet|carousel)\b", re.I)
@@ -44,9 +44,10 @@ def legal_candidates(root):
             path = t.get("output") or ""
             if t.get("status") != "review" or not path or not os.path.isfile(os.path.join(root, path)):
                 continue
-            if t.get("kind") == "copy" or (t.get("kind") not in ("code", "extract") and PUBLIC.search(t.get("title", ""))):
+            if t.get("legal_gate") or t.get("kind") == "copy" or (t.get("kind") not in ("code", "extract") and PUBLIC.search(t.get("title", ""))):
                 out.append(t)
-    return sorted(out, key=lambda t: t.get("updated", ""), reverse=True)
+    # Marketing swarm packs first (18 Dec 2026): nothing of theirs reaches Akhil's approve-or-skip queue without this review.
+    return sorted(out, key=lambda t: (bool(t.get("legal_gate")), t.get("updated", "")), reverse=True)
 
 
 def ceo_decisions(root):

@@ -19,7 +19,7 @@ import reach  # YouTube/Reddit/GitHub links in a task are read through Agent-Rea
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TASKS = os.path.join(ROOT, "00-hq/tasks")  # one queue file per world: b1.json … b8.json, hq.json
-WORLDS = ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8", "hq", "legal", "advisory"]  # A491: legal + advisory teams have own queues
+WORLDS = ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8", "hq", "legal", "advisory", "marketing"]  # A491: legal + advisory teams have own queues
 KNOW = os.path.join(ROOT, "00-hq/knowledge")
 MAX_TASKS = 3
 MAX_CONTEXT_CAP = 40000  # a task may ask for more ("context_chars"), e.g. EGM goldfish reviews of a whole PLAN.md; Groq 413s then fall back to Gemini
@@ -65,8 +65,11 @@ ROUTES = {  # (key, url, model[, OpenRouter soft cap for this kind])
              (GM, GM_URL, "gemini-3.8-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b")],
     "reasoning": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free"), (GM, GM_URL, "gemini-3.8-flash"),
                   (GQ, GQ_URL, "openai/gpt-oss-120b"), (CF, CF_URL, "@cf/openai/gpt-oss-120b")],
-    "indic": [(GQ, GQ_URL, "qwen/qwen3.8-27b"), (OR, OR_URL, "google/gemma-4-26b-a4b-it:free"),
-              (GM, GM_URL, "gemini-3.8-flash"), (GQ, GQ_URL, "openai/gpt-oss-120b")],
+    # 18 Dec 2026 (marketing swarm research, 00-hq/marketing/swarm/research/free-models-2026-12-18.md): Gemma 4 31B scored
+    # Telugu 61.4% / Hindi 66.9% on IndicQuest v2 vs Sarvam 30B 37.6% / 38.6%; no Telugu score was found for Qwen 3.8, so
+    # Gemini 3.8 Flash (strongest free writer) and Gemma 4 31B now come first. Telugu still gets a native-speaker read.
+    "indic": [(GM, GM_URL, "gemini-3.8-flash"), (OR, OR_URL, "google/gemma-4-31b-it:free", 20), (GQ, GQ_URL, "qwen/qwen3.8-27b"),
+              (OR, OR_URL, "google/gemma-4-26b-a4b-it:free"), (GQ, GQ_URL, "openai/gpt-oss-120b")],
     "copy": [(GM, GM_URL, "gemini-3.8-flash"), (OR, OR_URL, "google/gemma-4-31b-it:free", 20), (GQ, GQ_URL, "openai/gpt-oss-120b"),
              (GM, GM_URL, "gemini-3.5-flash-lite"), (CF, CF_URL, "@cf/openai/gpt-oss-120b")],
     "review": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 30), (GQ, GQ_URL, "openai/gpt-oss-120b"),

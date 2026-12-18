@@ -1,0 +1,123 @@
+[
+ {
+  "id": "M-tips-b3-2026w51-brief",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Sutradhar",
+  "playbook": "mkt-strategist",
+  "kind": "reasoning",
+  "title": "Campaign brief: M-tips-b3-2026w51",
+  "details": "Follow your SOP. Write the campaign brief for this card.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): A simple daily study routine for working aspirants; How to keep a study streak when you miss a day; Recall practice: close the book and write what you remember. Call to action: join the Kalpa Labs Telegram channel.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "review",
+  "created": "2026-12-18T00:00:00Z",
+  "campaign": "M-tips-b3-2026w51",
+  "stage": "brief",
+  "round": 1,
+  "product": null,
+  "camp_world": "b3",
+  "topics": [
+   "A simple daily study routine for working aspirants",
+   "How to keep a study streak when you miss a day",
+   "Recall practice: close the book and write what you remember"
+  ],
+  "context_chars": 14000,
+  "read": [
+   "00-hq/marketing/brands/b3.json",
+   "00-hq/marketing/autopilot/products.json",
+   "00-hq/marketing/gtm/README.md",
+   "00-hq/marketing/CONTENT-PLAN.md",
+   "00-hq/knowledge/advisory/BOARD.md"
+  ],
+  "updated": "2026-12-18T06:31:36Z",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "openai/gpt-oss-120b",
+  "lint_last": [
+   "guarantee: \"guaranteed results\" is not backed by the repo files (cut it or mark it UNVERIFIED)"
+  ],
+  "tries": 2,
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-tips-b3-2026w51-brief.md"
+ },
+ {
+  "id": "M-tips-b3-2026w51-proof",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Scout",
+  "playbook": "mkt-researcher",
+  "kind": "reasoning",
+  "title": "Proof points from the files: M-tips-b3-2026w51",
+  "details": "Follow your SOP. The first file is the campaign brief; find its proof points in the other files.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): A simple daily study routine for working aspirants; How to keep a study streak when you miss a day; Recall practice: close the book and write what you remember. Call to action: join the Kalpa Labs Telegram channel.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "review",
+  "created": "2026-12-18T00:00:00Z",
+  "campaign": "M-tips-b3-2026w51",
+  "stage": "proof",
+  "round": 1,
+  "product": null,
+  "camp_world": "b3",
+  "topics": [
+   "A simple daily study routine for working aspirants",
+   "How to keep a study streak when you miss a day",
+   "Recall practice: close the book and write what you remember"
+  ],
+  "context_chars": 14000,
+  "read": [
+   "00-hq/knowledge/M-tips-b3-2026w51-brief.md",
+   "03-kits/README.md",
+   "03-kits/PLAN.md"
+  ],
+  "updated": "2026-12-18T09:22:58Z",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/M-tips-b3-2026w51-proof.md"
+ },
+ {
+  "id": "M-tips-b3-2026w51-copy",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Kavi",
+  "playbook": "mkt-copywriter",
+  "kind": "copy",
+  "title": "3 English posts: M-tips-b3-2026w51",
+  "details": "Follow your SOP. Files: the brief, then the proof notes. Write the 3 posts in the exact POST format.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): A simple daily study routine for working aspirants; How to keep a study streak when you miss a day; Recall practice: close the book and write what you remember. Call to action: join the Kalpa Labs Telegram channel.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "review",
+  "created": "2026-12-18T00:00:00Z",
+  "campaign": "M-tips-b3-2026w51",
+  "stage": "copy",
+  "round": 1,
+  "product": null,
+  "camp_world": "b3",
+  "topics": [
+   "A simple daily study routine for working aspirants",
+   "How to keep a study streak when you miss a day",
+   "Recall practice: close the book and write what you remember"
+  ],
+  "context_chars": 14000,
+  "read": [
+   "00-hq/knowledge/M-tips-b3-2026w51-brief.md",
+   "00-hq/knowledge/M-tips-b3-2026w51-proof.md",
+   "00-hq/marketing/skills/brand-voice.md"
+  ],
+  "updated": "2026-12-18T09:25:44Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-tips-b3-2026w51-copy.md"
+ }
+]

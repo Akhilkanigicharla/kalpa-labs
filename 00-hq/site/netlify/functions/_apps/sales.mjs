@@ -1,0 +1,78 @@
+// The app checkout's own record of sales and refunds (18 Dec 2026, Akhil: "build, deploy and maintain like real production
+// grade enterprise level apps"). Same rule as the kit sale step (PR 103): the sale is written down first, the buyer gets
+// the unlock next, and the Telegram line to Akhil comes last and can never stop a sale.
+// One record per payment ID in Netlify Blobs (store "app-sales"), with this function copy's memory as a fallback:
+//   sale:<pid>  {item, provider, amount, currency, at, state: "paid" | "refunded" | "disputed", alert}
+// "refunded" and "disputed" end the unlock (Payments case 10 and 11): /apps/api/unlock and /apps/api/restore refuse it.
+// No email, phone, name or card is ever stored here; the payment company keeps those.
+import { tellAkhil, istTime } from "../_kits/alert.mjs";
+
+let memo = new Map();
+export const PID = /^(pay_|pp_)[A-Za-z0-9]{6,40}$/;   // Razorpay payment IDs, and PayPal capture IDs with a pp_ prefix
+
+export async function getSale(pid, store) {
+  if (!PID.test(String(pid || ""))) return null;
+  if (memo.has(pid)) return memo.get(pid);
+  try { const v = store && await store.get(`sale:${pid}`); return v ? JSON.parse(v) : null; } catch { return null; }
+}
+
+async function put(pid, rec, store) {
+  memo.set(pid, rec);
+  if (memo.size > 5000) memo = new Map([[pid, rec]]);
+  try { if (store) await store.set(`sale:${pid}`, JSON.stringify(rec)); } catch { log("app_store_failed", { pid }); }
+}
+
+const log = (ev, o = {}) => console.log(JSON.stringify({ ev, ...o }));   // one JSON line; never a secret or buyer data
+
+// tellAkhil never throws; this also caps how long a buyer-facing call waits for Telegram.
+const quick = (p, ms) => Promise.race([p, new Promise((r) => { const t = setTimeout(() => r({ sent: false, reason: "slow" }), ms); if (t.unref) t.unref(); })]);
+
+export const money = (amount, currency) => currency === "INR" ? `₹${amount / 100}` : currency === "USD" ? `$${(amount / 100).toFixed(2)}` : `${amount / 100} ${currency}`;
+
+// Write a sale down (idempotent: the same payment seen by verify, restore and the webhook is one record), then tell Akhil
+// once. A refunded or disputed record is never turned back into "paid" by a late or repeated event.
+export async function recordSale({ pid, item, provider, amount, currency, mode }, { store = null, env = process.env, fetchImpl = fetch, now = Date.now(), alertMs = 4000 } = {}) {
+  if (!PID.test(String(pid || ""))) return { recorded: false };
+  const before = await getSale(pid, store);
+  if (before && before.state !== "paid") return { recorded: false, state: before.state };
+  const rec = before || { item, provider, amount, currency, at: new Date(now).toISOString(), state: "paid", alert: null };
+  if (!before) { await put(pid, rec, store); log("app_sale", { pid, item, provider }); }
+  if (rec.alert !== "sent") {
+    const test = mode === "test" || mode === "sandbox" ? " (TEST MODE)" : "";
+    const todo = item === "qr-stand"
+      ? "Printed stand to make: shop, review link, UPI ID and delivery address are in Razorpay → Payments → this payment → Notes. Email the print proof from the support address; post within 3 working days of the buyer's OK."
+      : "Unlocked in the buyer's browser automatically. Nothing to do.";
+    const a = await quick(tellAkhil(`${item === "qr-stand" ? "📦 Stand order" : "🧾 App sale"}${test}: ${item} · ${money(amount, currency)} via ${provider} · ${pid} · ${istTime(now)} IST.\n`
+      + todo, { env, fetchImpl }), alertMs);
+    rec.alert = a.sent ? "sent" : a.reason;
+    if (!a.sent && a.reason !== "off") log("ops_alert_failed", { pid, reason: a.reason });
+    await put(pid, rec, store);
+  }
+  return { recorded: true, state: "paid" };
+}
+
+// A refund or a lost dispute ends the unlock. Recorded even when the sale itself was never seen (webhook order can vary).
+export async function endSale({ pid, state, provider, item = null }, { store = null, env = process.env, fetchImpl = fetch, now = Date.now(), alertMs = 3000 } = {}) {
+  if (!PID.test(String(pid || "")) || !["refunded", "disputed"].includes(state)) return { ended: false };
+  const before = await getSale(pid, store);
+  if (before && before.state === state) return { ended: true, duplicate: true };
+  const rec = { ...(before || { item, provider, amount: null, currency: null, at: new Date(now).toISOString() }), state, ended_at: new Date(now).toISOString() };
+  await put(pid, rec, store);
+  log("app_sale_ended", { pid, state, provider });
+  const a = await quick(tellAkhil(`↩️ App ${state === "refunded" ? "refund" : "dispute lost"}: ${rec.item || "?"} · ${pid} · ${istTime(now)} IST.\n`
+    + (rec.item === "qr-stand" ? "If the stand is not printed yet, don't print or post it." : "The unlock for this payment now stops working. Nothing to do."), { env, fetchImpl }), alertMs);
+  if (!a.sent && a.reason !== "off") log("ops_alert_failed", { pid, reason: a.reason });
+  return { ended: true };
+}
+
+export async function isEnded(pid, store) {
+  const r = await getSale(pid, store);
+  return !!(r && r.state !== "paid");
+}
+
+export async function appStore() {
+  try { const { getStore } = await import("@netlify/blobs"); return getStore({ name: "app-sales", consistency: "strong" }); }
+  catch { return null; }   // no Blobs (local tests): memory only
+}
+
+export const _reset = () => { memo = new Map(); };

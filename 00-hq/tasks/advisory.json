@@ -157,7 +157,7 @@
   "owner": "Spardha",
   "title": "Competitor read-out: exam kits (Friday)",
   "details": "Follow your SOP for the exam kits. Date every fact with its file's date; data older than 60 days is a gap.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "03-kits/research/a151-exam-market.md",
    "03-kits/docs/go-to-market-2026-12-04.md"
@@ -167,8 +167,17 @@
   "playbook": "competitor-analyst",
   "kind": "advice",
   "context_chars": 20000,
-  "updated": "2026-12-17T22:33:55Z",
-  "last_error": "vigil unavailable"
+  "updated": "2026-12-18T00:21:54Z",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "gemini-3.5-flash-lite",
+  "tries": 2,
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-advisory-rivals-kits-20261218.md"
  },
  {
   "id": "D-C123",

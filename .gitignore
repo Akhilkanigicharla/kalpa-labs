@@ -42,3 +42,4 @@ graft/
 
 # Tab Lifeboat licence private keys (tools/licence.mjs keygen) never go in git
 *.jwk
+.worlds-health-state.json

@@ -1494,7 +1494,7 @@
   "kind": "hindi",
   "title": "Hindi versions of the 3 posts: M-tips-b3-2026w51b",
   "details": "Follow your SOP. The first file holds the English posts; write the Hindi posts in the exact POST HI format.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): A simple daily study routine for working aspirants; How to keep a study streak when you miss a day; Recall practice: close the book and write what you remember. Call to action: join the Kalpa Labs Telegram channel.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-19T00:00:00Z",
   "campaign": "M-tips-b3-2026w51b",
   "stage": "hindi",
@@ -1511,7 +1511,17 @@
   "read": [
    "00-hq/knowledge/M-tips-b3-2026w51b-copy-r2.md",
    "00-hq/knowledge/M-tips-b3-2026w51b-brief.md"
-  ]
+  ],
+  "updated": "2026-12-18T23:21:10Z",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-tips-b3-2026w51b-hindi-r2.md"
  },
  {
   "id": "M-b3-tracker-2026w51-pack-r1",

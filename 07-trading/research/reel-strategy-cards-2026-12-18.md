@@ -64,4 +64,17 @@ Code: `research/reel_ict_asia.py` (day rule unit-tested in `tests/test_reel_ict_
 
 ## 3. Result
 
-(Filled after the run.)
+Run 18 Dec 2026 (GitHub Actions run 50202778520; rules pushed first in `6a68805`, report committed back in `dfefb64`).
+
+**Fails, clearly. T0050: 1,321 trades (1.4 a week), 32.2% wins, -0.112R a trade** (before 2018 -0.086, after -0.132,
+last two years -0.349, doubled spread -0.201; buys 645 at -0.118, sells 676 at -0.107; -$804 at 0.01 lot).
+T0051 (fixed 2R, info): -0.086R, last two years -0.296R, also fails.
+
+Every slice is negative and the last two years are the worst, so this is not a near miss to tune. On gold, a London
+move through the Asian high or low that closes back inside is more often a real break than a "Judas" fake-out: the
+reversal back to the far side of the range is reached too rarely to pay for the stops. This agrees with A466 (the Asia
+sweep back to EQ, -0.158R).
+
+**Bottom line for the reel:** none of the eight cards adds anything to the gold bot. Two of its ideas are already in
+the bot (trend pullback, and VWAP reversion switched off); five fail on 17 years of gold; one (OFI) cannot be built on
+gold CFD prices. Bot unchanged. Trade list: `research/validation/reel-ict-asia-trades-2009-2026.csv`.

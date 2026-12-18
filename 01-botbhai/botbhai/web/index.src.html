@@ -50,7 +50,6 @@ body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--f-bo
 .mk-bg{fill:var(--hero);stroke:color-mix(in srgb,var(--gold) 45%,transparent);stroke-width:1}.mk-fg{fill:none;stroke:var(--gold);stroke-width:1.75;stroke-linejoin:round}
 .brand svg{width:28px;height:28px;flex:none}
 .brand b{font:400 22px/1 var(--f-display)}
-.brand small{font-size:13px;color:var(--muted);align-self:flex-end;padding-bottom:2px}
 .tb-link{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 4px;color:var(--accent);font-weight:600;font-size:15px;text-decoration:none}
 .tb-link svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .intro{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:32px 0 8px;max-width:640px}
@@ -65,9 +64,9 @@ h1{font-family:var(--f-display);font-weight:400;font-size:clamp(36px,5.4vw,52px)
 .trust{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
 .trust li{display:inline-flex;align-items:center;gap:6px}
 .trust svg{width:16px;height:16px;fill:none;stroke:var(--ok);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.demo-label{display:flex;align-items:center;gap:8px;margin:24px 0 0;font-size:14px;color:var(--muted)}
+.demo-label{display:flex;align-items:flex-start;gap:10px;margin:16px 0 0;font-size:15px;color:var(--muted)}
 .demo-label b{color:var(--fg);font-weight:600}
-.demo-label .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
+.demo-label .dot{width:8px;height:8px;margin-top:8px;border-radius:50%;background:var(--ok);flex:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 20%,transparent)}
 #x-note:empty{display:none}
 .niches{display:flex;flex-wrap:wrap;gap:8px}
 .niches:empty,.niches:has(.niche:only-child){display:none}
@@ -77,7 +76,7 @@ h1{font-family:var(--f-display);font-weight:400;font-size:clamp(36px,5.4vw,52px)
 .grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:24px;align-items:start}
 @media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
 /* phone */
-.phone{background:var(--chat-bg);border-radius:28px;border:8px solid var(--hero);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;height:680px;max-height:84vh;min-width:0}
+.phone{background:var(--chat-bg);border-radius:28px;border:8px solid var(--hero);box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 22%,var(--rule)),var(--shadow);overflow:hidden;display:flex;flex-direction:column;height:680px;max-height:84vh;min-width:0}
 .wa-top{position:relative;background:var(--hero);color:var(--hero-fg);display:flex;align-items:center;gap:12px;padding:12px 12px 20px}
 .wa-top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:var(--temple);background-size:14px 8px,7px 8px;transform:scaleY(-1);opacity:.85}
 .avatar{width:40px;height:40px;border-radius:50%;background:var(--hero);box-shadow:0 0 0 2px var(--gold);display:grid;place-items:center;font:400 16px var(--f-display);color:var(--gold);flex:none}
@@ -134,6 +133,7 @@ h1{font-family:var(--f-display);font-weight:400;font-size:clamp(36px,5.4vw,52px)
 .voice p{margin:0;max-width:32ch;font-size:13px;color:var(--muted)}
 /* console */
 .console{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-l);box-shadow:var(--shadow);min-width:0;display:flex;flex-direction:column}
+.con-head{padding:16px 16px 0}.con-head h2{font-size:24px}.con-head p{margin:4px 0 0;font-size:15px;color:var(--muted)}
 .tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);padding:12px;overflow-x:auto;scrollbar-width:thin}
 .tab{min-height:44px;border:1px solid transparent;background:none;color:var(--muted);font:600 14px var(--f-body);padding:8px 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
 .tab[aria-selected="true"]{color:var(--hero-fg);background:var(--hero);border-color:var(--hero)}
@@ -197,7 +197,7 @@ body.embed{padding:0}body.embed .topbar,body.embed .intro,body.embed .demo-label
 
 <div class="wrap">
   <nav class="topbar" aria-label="BotBhai">
-    <a class="brand" href="/"><svg viewBox="0 0 28 28" aria-hidden="true"><rect class="mk-bg" x="1" y="1" width="26" height="26" rx="8"/><path class="mk-fg" d="M8 9.5h12v7.5h-6.5L10 20v-3H8z"/></svg><b>BotBhai</b><small>by Kalpa Labs</small></a>
+    <a class="brand" href="/"><svg viewBox="0 0 28 28" aria-hidden="true"><rect class="mk-bg" x="1" y="1" width="26" height="26" rx="8"/><path class="mk-fg" d="M8 9.5h12v7.5h-6.5L10 20v-3H8z"/></svg><b>BotBhai</b></a>
     <a class="tb-link" href="#offer">Prices<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
   </nav>
   <header class="intro">
@@ -243,6 +243,7 @@ body.embed{padding:0}body.embed .topbar,body.embed .intro,body.embed .demo-label
     </section>
 
     <section class="console" aria-label="Owner console" id="owner-view">
+      <div class="con-head"><h2>Owner's view</h2><p>Every chat lands here as a lead you can filter and export to Excel.</p></div>
       <div class="tabs" role="tablist">
         <button class="tab" role="tab" aria-selected="true" data-tab="leads">Leads dashboard</button>
         <button class="tab" role="tab" aria-selected="false" data-tab="convo">Conversations</button>

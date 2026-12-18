@@ -1,0 +1,81 @@
+# Free backup for the night-shift coder (18 Dec 2026, Akhil: "Yes build it I will pause those", i.e. he pauses the Claude
+# "Build sprint" scheduled task and the free coder carries the build work). The coder normally runs twice a day on the
+# second Oracle server (00-hq/oracle-coder). When worlds-health sees it fail in 2 hourly checks in a row, it starts this
+# workflow: the same kalpa_coder.py on a free GitHub runner, the same free OpenRouter models through the Claude Code
+# program (no Anthropic models, no Claude usage), one queued task, delivered as a DRAFT pull request. Never merges,
+# deploys, posts or touches .github/ or secrets (kalpa_coder.py refuses those paths).
+# Like the server: Claude Code runs as the unprivileged user "kalpacoder"; only the root wrapper can read the GitHub token.
+# mode check (pull requests, or by hand) = set everything up and show which task it would take, with no model calls.
+name: coder-backup
+on:
+  workflow_dispatch:
+    inputs:
+      mode: { description: "run | check", default: "run" }
+  pull_request:
+    paths: ["00-hq/oracle-coder/**", ".github/workflows/coder-backup.yml"]
+permissions: { contents: write, pull-requests: write, actions: write }
+concurrency: { group: coder-backup, cancel-in-progress: false }
+jobs:
+  coder:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      MODE: ${{ github.event_name == 'pull_request' && 'check' || inputs.mode || 'run' }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }   # no token in the checkout the coder could read
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: python3 00-hq/oracle-coder/test_kalpa_coder.py && python3 00-hq/oracle-coder/test_seed_state.py
+      - name: Set up like the Oracle server (user kalpacoder, Claude Code program)
+        run: |
+          set -euo pipefail
+          sudo ln -sf "$(command -v node)" /usr/local/bin/node
+          sudo ln -sf "$(command -v npm)" /usr/local/bin/npm
+          sudo mkdir -p /opt/kalpa-coder/npm
+          # same package and channel as 00-hq/oracle-coder/install.sh, so server and backup behave alike
+          sudo env PATH="$PATH" npm install -g -s --no-fund --no-audit --prefix /opt/kalpa-coder/npm @anthropic-ai/claude-code@latest
+          id kalpacoder >/dev/null 2>&1 || sudo useradd -m -s /bin/bash kalpacoder
+          sudo install -d -m 755 /var/lib/kalpa-coder
+          sudo install -d -o kalpacoder -g kalpacoder -m 750 /var/lib/kalpa-coder/repo
+          sudo install -d -m 700 /etc/kalpa
+          sudo -u kalpacoder -H /opt/kalpa-coder/npm/bin/claude --version
+      - name: What the coder already delivered (from GitHub, the server's memory is out of reach)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/pulls?state=all&per_page=100" > "$RUNNER_TEMP/prs.json"
+          python3 00-hq/oracle-coder/seed_state.py "$RUNNER_TEMP/prs.json" | sudo sh -c 'cat > /var/lib/kalpa-coder/state.json'
+          python3 - <<'PY'
+          import json, sys
+          sys.path.insert(0, "00-hq/oracle-coder")
+          import kalpa_coder as K
+          st = json.load(open("/var/lib/kalpa-coder/state.json"))
+          print("already delivered:", len(st["tasks"]), "| next task:", K.pick_task(open(K.QUEUE, encoding="utf-8").read(), st))
+          PY
+      - name: Keys into root-only files (never printed)
+        if: env.MODE == 'run'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          printf 'OPENROUTER_API_KEY=%s\nTELEGRAM_BOT_TOKEN=%s\nCODER_RUNS_PER_DAY=1\nKC_WHERE=a free GitHub runner (backup)\n' \
+            "$OPENROUTER_API_KEY" "$TELEGRAM_BOT_TOKEN" | sudo sh -c 'umask 077; cat > /etc/kalpa/coder.env'
+          printf '%s' "$GH_TOKEN" | sudo sh -c 'umask 077; cat > /etc/kalpa/gh_token'
+      - name: One queued task, delivered as a draft pull request
+        if: env.MODE == 'run'
+        run: sudo python3 00-hq/oracle-coder/kalpa_coder.py run | tee "$RUNNER_TEMP/coder.out"
+      - name: Start the quality checks on the new branch
+        # a branch pushed with GitHub's own token starts no other workflow by itself; a dispatch does
+        if: env.MODE == 'run'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          b=$(grep -oE 'branch coder/[^ )]+|/pull/[0-9]+' "$RUNNER_TEMP/coder.out" | head -1 || true)
+          case "$b" in
+            /pull/*) b=$(gh api "repos/$GITHUB_REPOSITORY/pulls/${b#/pull/}" --jq .head.ref) ;;
+            "branch "*) b=${b#branch } ;;
+            *) echo "nothing delivered, no checks to start"; exit 0 ;;
+          esac
+          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/quality.yml/dispatches" -f ref="$b" && echo "quality checks started on $b"
+      - if: always()
+        run: sudo rm -f /etc/kalpa/gh_token /etc/kalpa/coder.env

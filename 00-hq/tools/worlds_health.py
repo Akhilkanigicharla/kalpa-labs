@@ -11,6 +11,13 @@ Checks come from 00-hq/status/health-checks.json, one block per world:
   provider  a free model provider still accepts our key (lists models / reads key info: no tokens spent)
   extra     a result handed in by the workflow (WORLDS_EXTRA, JSON), e.g. the gold bot over read-only SSH
 A world is DOWN if a `down` check fails, WARN if a `warn` check fails, else OK; `info` checks never alert.
+A check with "active_ist": "HH:MM-HH:MM" only counts inside that IST window (no night alarms for daytime jobs).
+
+Free backups (18 Dec 2026, Akhil: "Yes build it I will pause those", i.e. pause the 4 Claude scheduled tasks): a check
+with "backup": {"workflow": ..., "replaces": ..., "cooldown_hours": n} that fails in 2 runs in a row makes this run
+start that workflow itself with GitHub's own token (workflow_dispatch), at most once per cooldown, and say so on
+Telegram. The Oracle timer is the first clock; GitHub is the backup, so no job needs a Claude session. The morning note
+has its own backup: an hourly check after 09:30 IST sends it if nothing did yet that day.
 
 Modes:
   --mode check  (hourly) Telegram only when a world changes state, and again every 12 h while it stays bad
@@ -19,6 +26,7 @@ Modes:
   --mode auto   daily between 08:30 and 08:59 IST, else check (what the Oracle timer starts)
 State (last status per world) lives in --state FILE (kept between runs by the Actions cache).
 Sends to Akhil's PRIVATE chat only (CEO_CHAT_ID); without TELEGRAM_BOT_TOKEN, or with --dry-run, it prints.
+--simulate-fail WORLD:LABEL (repeatable) fakes that check failing, to test a backup end to end (pull request runs).
 Exit code 0 always for check/daily (alerts are the signal); 2 for bad usage. Standard library only; never prints keys.
 """
 import json, os, sys, urllib.error, urllib.request
@@ -144,15 +152,57 @@ def gold_from_ssh(text):
     return {"ok": True, "detail": f"running, last log {age * 60:.0f} min ago"}
 
 
+def oracle_from_ssh(text):
+    """The workflow's read-only SSH to the second Oracle server prints key=value lines:
+    timer_result, timer_exit (epoch of the last kalpa-timer run end), coder_result, coder_exit, coder_timer
+    (is-enabled), n8n (docker health), now (epoch). Returns WORLDS_EXTRA entries "timer_svc", "coder", "n8n_oracle"."""
+    kv = dict(l.split("=", 1) for l in (text or "").splitlines() if "=" in l)
+    if not kv.get("now", "").isdigit():
+        down = {"ok": False, "detail": "second Oracle server not reachable over SSH"}
+        return {"timer_svc": down, "coder": down, "n8n_oracle": down}
+    now = int(kv["now"])
+    age = lambda k: (now - int(kv[k])) / 3600 if kv.get(k, "").isdigit() and int(kv[k]) > 0 else None
+
+    def svc(name, res, ex, max_h):
+        a = age(ex)
+        if a is None:
+            return {"ok": False, "detail": f"{name} has never finished a run"}
+        if kv.get(res) not in ("success", ""):
+            return {"ok": False, "detail": f"{name} last run ended with '{kv.get(res)}' {ago(a)}"}
+        if a > max_h:
+            return {"ok": False, "detail": f"{name} last ran {ago(a)}"}
+        return {"ok": True, "detail": f"{name} ran {ago(a)}"}
+
+    coder = svc("night-shift coder", "coder_result", "coder_exit", 14)  # runs 08:00 and 20:00 IST
+    if kv.get("coder_timer") not in ("enabled", None):
+        coder = {"ok": False, "detail": f"night-shift coder timer is {kv.get('coder_timer') or 'missing'}"}
+    n8n = kv.get("n8n", "")
+    return {"timer_svc": svc("on-time timer", "timer_result", "timer_exit", 0.5),
+            "coder": coder,
+            "n8n_oracle": {"ok": n8n == "healthy", "detail": "n8n healthy" if n8n == "healthy" else f"n8n container is {n8n or 'missing'}"}}
+
+
+def in_window(c, now):
+    """True when the check counts now: no "active_ist", or IST time inside "HH:MM-HH:MM"."""
+    w = c.get("active_ist")
+    if not w:
+        return True
+    a, b = w.split("-")
+    t = now.astimezone(IST).strftime("%H:%M")
+    return a <= t < b
+
+
 # ---------- worlds ----------
 
 def run_checks(cfg, now, env, extra, runs_for, get=http):
-    """runs_for(file) -> runs newest first. Returns [{id, name, status, problems: [(level, text)]}]."""
+    """runs_for(file) -> runs newest first. Returns [{id, name, status, problems: [(level, text)], failed: [(key, check)]}]."""
     out = []
     for w in cfg["worlds"]:
-        problems = []
+        problems, failed = [], []
         for c in w["checks"]:
             t = c["type"]
+            if not in_window(c, now):
+                continue
             try:
                 if t == "url":
                     p = check_url(c, get)
@@ -170,10 +220,39 @@ def run_checks(cfg, now, env, extra, runs_for, get=http):
                 p = f"check crashed ({type(e).__name__})"
             if p:
                 problems.append((c.get("level", "warn"), f"{c['label']}: {p}"))
+                failed.append((f"{w['id']}:{c['label']}", c))
         bad = [lv for lv, _ in problems if lv in ("down", "warn")]
         status = max(bad, key=RANK.get) if bad else "ok"
-        out.append({"id": w["id"], "name": w["name"], "status": status, "problems": problems})
+        out.append({"id": w["id"], "name": w["name"], "status": status, "problems": problems, "failed": failed})
     return out
+
+
+def plan_backups(fails, results, now):
+    """fails: {check key: {"n": runs failed in a row, "last_backup": iso}}. A check that failed this run and the one
+    before (n >= 2) and has a backup whose cooldown has passed is due. Returns (due [(key, check)], new fails)."""
+    new, due = {}, []
+    for r in results:
+        for key, c in r.get("failed", []):
+            rec = dict(fails.get(key, {}), n=fails.get(key, {}).get("n", 0) + 1)
+            b = c.get("backup")
+            last = parse_ts(rec["last_backup"]) if rec.get("last_backup") else None
+            if b and rec["n"] >= 2 and (last is None or now - last >= timedelta(hours=b.get("cooldown_hours", 6))):
+                due.append((key, c))
+                rec["last_backup"] = now.isoformat()
+            new[key] = rec
+    return due, new  # a check that passed drops out, so its count starts again from 0
+
+
+def format_backups(done, now):
+    out = [f"Kalpa free backup · {now.astimezone(IST):%a %d %b, %I:%M %p} IST", ""]
+    for key, c, st in done:
+        b = c["backup"]
+        ok = st in (200, 204)
+        out.append(f"{'🔁' if ok else '❌'} {c['label']} failed twice in a row, so GitHub "
+                   + (f"started {b['workflow']} itself" if ok else f"could not start {b['workflow']} (HTTP {st})")
+                   + f" (does the job of: {b['replaces']}).")
+    out += ["", "Free GitHub runner, free models, no Claude usage."]
+    return "\n".join(out)[:3900]
 
 
 def alerts(prev, results, now, repeat_hours=REPEAT_HOURS):
@@ -242,6 +321,23 @@ def github_runs(repo, token, file):
     return json.loads(body).get("workflow_runs", [])
 
 
+def github_dispatch(repo, token, workflow, inputs=None, post=None):
+    """Start a workflow on main with GitHub's own token (workflow_dispatch is allowed from GITHUB_TOKEN). Returns HTTP status."""
+    body = json.dumps({"ref": "main", **({"inputs": inputs} if inputs else {})}).encode()
+    req = urllib.request.Request(f"https://api.github.com/repos/{repo}/actions/workflows/{workflow}/dispatches", data=body,
+                                 method="POST", headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
+                                                         "Content-Type": "application/json", "User-Agent": "kalpa-worlds-health"})
+    if post:
+        return post(req)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return r.status
+    except urllib.error.HTTPError as e:
+        return e.code
+    except Exception:
+        return 0
+
+
 def private_chat(chat_id):
     return bool(chat_id) and not chat_id.startswith("-")  # "-..." = group or channel (the public deals channel)
 
@@ -269,6 +365,9 @@ def main(argv):
     if "--gold-parse" in argv:  # stdin: the SSH lines; stdout: WORLDS_EXTRA JSON
         print(json.dumps({"gold": gold_from_ssh(sys.stdin.read())}))
         return 0
+    if "--oracle-parse" in argv:  # stdin: key=value lines from the second Oracle server
+        print(json.dumps(oracle_from_ssh(sys.stdin.read())))
+        return 0
     mode = argv[argv.index("--mode") + 1] if "--mode" in argv else "check"
     state_file = argv[argv.index("--state") + 1] if "--state" in argv else os.path.join(ROOT, ".worlds-health-state.json")
     if mode not in ("check", "daily", "auto"):
@@ -293,6 +392,13 @@ def main(argv):
         return cache[f]
 
     results = run_checks(cfg, now, env, extra, runs_for)
+    simulate = [argv[i + 1] for i, a in enumerate(argv) if a == "--simulate-fail"]  # test the backups: "world:label"
+    for key in simulate:
+        wid, label = key.split(":", 1)
+        for w, r in zip(cfg["worlds"], results):
+            for c in w["checks"]:
+                if w["id"] == wid and c["label"] == label and (key, c) not in r["failed"]:
+                    r["failed"].append((key, c)); r["problems"].append((c.get("level", "warn"), f"{label}: simulated failure"))
     for r in results:  # the run log shows every world, even when nothing is sent
         print(f"{r['status'].upper():5} {r['id']:7} " + ("; ".join(t for _, t in r["problems"]) or "all checks passed"))
     try:
@@ -302,6 +408,22 @@ def main(argv):
     tell, state = alerts({k: v for k, v in prev.items() if not k.startswith("_")}, results, now)
     today = now.astimezone(IST).strftime("%Y-%m-%d")
     state["_daily"] = prev.get("_daily", "")
+    late = now.astimezone(IST).strftime("%H:%M") >= "09:30"
+    if mode == "check" and late and prev.get("_daily") != today:  # backup for the morning note (the Claude CEO brief's job)
+        print("morning note not sent yet today: sending it now (backup)")
+        mode = "daily"
+    due, state["_fails"] = plan_backups(prev.get("_fails", {}), results, now)
+    if simulate:  # a test run only starts the backups it was asked to fake
+        due = [(k, c) for k, c in due if k in simulate]
+    done = []
+    for key, c in due:
+        b = c["backup"]
+        st = 0 if dry else github_dispatch(env.get("GITHUB_REPOSITORY", "Akhilkanigicharla/kalpa-labs"), env.get("GITHUB_TOKEN", ""),
+                                           b["workflow"], b.get("inputs"))
+        print(f"backup {key}: start {b['workflow']} -> {'dry run' if dry else st}")
+        done.append((key, c, 204 if dry else st))
+    if done:
+        send(format_backups(done, now), env, dry)
     if mode == "daily" and prev.get("_daily") == today:
         print(f"daily note already sent for {today}: nothing sent")
     elif mode == "daily":

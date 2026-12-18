@@ -3352,7 +3352,7 @@
   "min_items": 5,
   "owner": "Echo",
   "id": "K438",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-18T04:50:00Z",
   "tries": 0,
   "read": [
@@ -3369,7 +3369,9 @@
    "usefulness": 4,
    "complete": 4,
    "rules": 5
-  }
+  },
+  "reviewed": "2026-12-18T08:51:52Z",
+  "review_note": "all 25 rows UNVERIFIED, no sources"
  },
  {
   "world": "b3",
@@ -3377,7 +3379,7 @@
   "kind": "long",
   "context_chars": 30000,
   "min_items": 5,
-  "status": "queued",
+  "status": "todo",
   "created": "2026-12-18T07:15:00Z",
   "tries": 0,
   "owner": "Goldfish",
@@ -3395,7 +3397,7 @@
   "kind": "long",
   "context_chars": 30000,
   "min_items": 5,
-  "status": "queued",
+  "status": "todo",
   "created": "2026-12-18T07:15:00Z",
   "tries": 0,
   "owner": "Echo",
@@ -3406,5 +3408,41 @@
   "title": "A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' lines 36-40 (Science assessment, EVS)",
   "details": "Exact lines: 36 'Science: Assessment and Evaluation: Assessment and Evaluation – definition, need and importance; Continuous and Comprehensive Evaluation context; Assessment of Process skills; Rubrics; Teaching Readiness and planning of teaching Science'; 37 'Social Studies: Concept, nature, scope and significance of Environmental Studies (Science & Social Studies) and its historical development, EVS an Integrated subject'; 38 'Social Studies: Values, aims, and objectives of teaching EVS, Academic standards / Learning outcomes of teaching EVS'; 39 'Social Studies: Development of EVS Curriculum and Textbooks, its Classroom transaction'; 40 'Social Studies: Planning for effective instruction in EVS, different plans and designing learning experiences, multi grade/class teaching, Teacher qualities, roles and responsibilities in view of development of innate abilities among children'. Write exactly 5 numbered rows, one per line: n | line (first 40 chars) | key facts a DSC SGT candidate must know (D.El.Ed methodology as in Telangana SCERT books; names and years only if sure) | source URL or UNVERIFIED. The line text is given above, so never answer that the line is missing.",
   "output": "00-hq/knowledge/K440.md"
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "kind": "long",
+  "context_chars": 30000,
+  "min_items": 5,
+  "status": "todo",
+  "created": "2026-12-18T09:10:00Z",
+  "tries": 0,
+  "owner": "Goldfish",
+  "id": "K441",
+  "read": [
+   "03-kits/exam-kits/memory/ts-dsc-sgt.json#L879-L905"
+  ],
+  "title": "A418 goldfish review: TS DSC SGT Part VIII memory notes 31-35 (Science: understanding science, children's ideas, transactions, textbooks, teaching-learning)",
+  "details": "The excerpt holds 5 notes, each with 'en' and 'te'. Read as a D.El.Ed/B.Ed Science methods lecturer (TS DSC SGT level). Write exactly 5 numbered rows, one per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Check the Piaget stage ages, the NCF-2005 validities, the NPE 1986 core list and the seven academic standards. Also say if the Telugu is not natural or does not match the English. Do not invent errors; write ok when it is right.",
+  "output": "00-hq/knowledge/K441.md"
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "kind": "long",
+  "context_chars": 30000,
+  "min_items": 2,
+  "status": "todo",
+  "created": "2026-12-18T09:10:00Z",
+  "tries": 0,
+  "owner": "Echo",
+  "id": "K442",
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sgt.json"
+  ],
+  "title": "A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' lines 41-42 (EVS resources, evaluation)",
+  "details": "Exact lines: 41 'Social Studies: Learning environment and resources, TLM, ICT applications'; 42 'Social Studies: Concept of evaluation, types of evaluation, CCE, Action Research'. Write exactly 2 numbered rows, one per line: n | line (first 40 chars) | key facts a DSC SGT candidate must know for EVS (D.El.Ed methodology as in Telangana SCERT books; names and years only if sure) | source URL. Every fact needs a real source URL you were given or know exists; if you have none, leave the fact out rather than writing UNVERIFIED.",
+  "output": "00-hq/knowledge/K442.md"
  }
 ]

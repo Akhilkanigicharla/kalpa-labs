@@ -586,3 +586,21 @@ def test_memory_notes_for_part_viii_lines_26_to_30():
         assert fact in text, fact
     assert "PIB 1951485" in DOC["review"]["source"] and "The Process of Education 1960" in DOC["review"]["source"]
     assert "Part VIII lines 26-30 done 18 Dec 2026" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_part_viii_lines_31_to_35():
+    method = KIT["papers"][0]["sections"][7]
+    assert [n["topic"] for n in DOC["notes"][174:179]] == method["topics"][30:35]
+    for n in DOC["notes"][174:179]:
+        assert 120 <= len(n["en"]) <= 1400 and 60 <= len(n["te"]) <= 1500 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][174:179])
+    for fact in ("true to the child, true to life and true to science", "cognitive, content, process, historical, environmental and ethical",
+                 "NPE 1986", "inculcation of scientific temper", "small family norm", "pre-operational", "concrete operational",
+                 "conservation", "observing, classifying, measuring, communicating, inferring and predicting", "facilitator",
+                 "asking questions and making hypotheses", "concern for biodiversity", "1972", "Cornell", "Ausubel", "Primary science kit"):
+        assert fact in text, fact
+    assert "Theory Underlying Concept Maps" in DOC["review"]["source"] and "K438 rejected" in DOC["review"]["source"]
+    assert "Part VIII lines 31-35 done 18 Dec 2026" in DOC["review"]["open"]

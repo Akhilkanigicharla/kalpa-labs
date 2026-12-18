@@ -21,7 +21,7 @@ jobs:
           SA: ${{ secrets.CWS_SERVICE_ACCOUNT_JSON }}
           PUB: ${{ vars.CWS_PUBLISHER_ID }}
         run: |
-          [ -n "$SA" ] && [ -n "$PUB" ] || { echo "Missing CWS_SERVICE_ACCOUNT_JSON or CWS_PUBLISHER_ID"; exit 1; }
+          if [ -z "$SA" ] || [ -z "$PUB" ]; then echo "Missing CWS_SERVICE_ACCOUNT_JSON or CWS_PUBLISHER_ID"; exit 1; fi
           cat > /tmp/status.mjs <<'EOF'
           import crypto from "node:crypto";
           const sa = JSON.parse(process.env.SA);

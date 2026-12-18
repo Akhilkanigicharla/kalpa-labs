@@ -185,3 +185,5 @@
 {"at": "2026-12-18T06:38Z", "task": "K436", "lesson": "Reviewer rejected 'A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' lines 26-30': no facts: says lines 26-30 are not in the repo file; agent was not given the line text, so the row needs the line text in its prompt"}
 {"at": "2026-12-18T06:38Z", "task": "R-b3-tip-20261218", "lesson": "Reviewer rejected 'Daily study tip post for exam-kit students (English + Telugu)': Telugu line 2 uses rabattandi (extract) where it means rayandi (write it down); English fine"}
 {"at": "2026-12-18T06:41Z", "task": "A418", "lesson": "Echo research rows must carry the exact syllabus line text in details; K436 got only line numbers and answered 'not in the repo file'."}
+{"at": "2026-12-18T08:51Z", "task": "K438", "lesson": "Reviewer rejected 'A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' lines 31-35 (Science)': all 25 rows UNVERIFIED, no sources"}
+{"at": "2026-12-18T08:52Z", "task": "A418", "lesson": "Fix runner statuses by hand only to todo/review/rejected/done: a 'queued' status turned the agents and Kalpa quality workflows red (test_real_queues_are_valid)."}

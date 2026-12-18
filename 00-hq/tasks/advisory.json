@@ -257,15 +257,14 @@
   "playbook": "growth-analyst",
   "kind": "advice",
   "context_chars": 20000,
-  "updated": "2026-12-18T21:52:09Z",
-  "model": "gemini-3.8-flash",
+  "updated": "2026-12-18T22:21:08Z",
+  "model": "gemini-3.5-flash-lite",
   "vmodel": "facts_check",
   "lint_last": [
-   "source https://rera.telangana.gov.in is not in the files given; cite only links that appear there (no invented URLs)"
+   "add 'Sources:' with the repo files (in `backticks`) your numbers came from"
   ],
-  "tries": 1,
-  "vigil_notes": "FIX:\n- source https://rera.telangana.gov.in is not in the files given; cite only links that appear there (no invented URLs)",
-  "last_error": "vigil unavailable"
+  "tries": 2,
+  "vigil_notes": "FIX:\n- add 'Sources:' with the repo files (in `backticks`) your numbers came from"
  },
  {
   "id": "D-C121",

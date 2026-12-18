@@ -27,7 +27,9 @@ CLIENT_NOTE = ("**[LAWYER CHECK]** Draft for your lawyer: every line marked [LAW
 FOOTER = re.compile(r"\n---\nTemplate by Kalpa Labs.*\n?$", re.S)
 GOOD_PRACTICE = " *(good practice)*"
 REGISTER_COLS = (TPL / "ai-system-inventory.csv").read_text(encoding="utf-8").splitlines()[0].split(",")
-MAX_RESPONSE_DAYS = 90      # DPDP Rules, Rule 14(3): a published period of at most ninety days
+MAX_RESPONSE_DAYS = 90      # DPDP Rules, Rule 14(3): a published period of at most ninety days (from about 13 May 2027)
+SPDI_UNTIL = date(2027, 5, 13)  # legal read 13 Dec 2026: until DPDP Rule 14 starts, SPDI Rules 2011 r.5(9) want redress within one month
+MAX_RESPONSE_DAYS_NOW = 30
 MIN_LOG_DAYS = 365          # DPDP Rules, Rule 8(3): logs kept at least one year
 MAX_REVIEW_DAYS = 366       # the policy promises a review at most 12 months after it takes effect
 
@@ -125,8 +127,9 @@ def checks(a: dict) -> list[str]:
     if not isinstance(langs, list) or "English" not in langs:
         out.append("company.languages: a list that includes English (plus the languages your customers read)")
     days = n.get("response_days")
-    if isinstance(days, bool) or not isinstance(days, int) or not 0 < days <= MAX_RESPONSE_DAYS:
-        out.append(f"notice.response_days: a whole number of days, at most {MAX_RESPONSE_DAYS} (DPDP Rule 14(3))")
+    cap = MAX_RESPONSE_DAYS_NOW if date.today() < SPDI_UNTIL else MAX_RESPONSE_DAYS
+    if isinstance(days, bool) or not isinstance(days, int) or not 0 < days <= cap:
+        out.append(f"notice.response_days: a whole number of days, at most {cap} (SPDI Rules 2011 r.5(9) until 13 May 2027, then DPDP Rule 14(3))")
     logs = p.get("log_retention_days")
     if isinstance(logs, bool) or not isinstance(logs, int) or logs < MIN_LOG_DAYS:
         out.append(f"policy.log_retention_days: at least {MIN_LOG_DAYS} (DPDP Rule 8(3) asks for one year of logs)")

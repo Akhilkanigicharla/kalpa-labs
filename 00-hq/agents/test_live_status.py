@@ -48,6 +48,14 @@ class LiveStatus(unittest.TestCase):
         self.assertEqual([(r["workflow"], r["room"], r["conclusion"]) for r in runs],
                          [("Backtest", "b7", "success"), ("Agents", "hq", "")])
 
+    def test_one_row_per_workflow_id_even_when_the_name_changes(self):
+        # 18 Dec 2026: a workflow file that failed to parse is listed under its path, so the same workflow_id came
+        # twice and D1 refused the whole push (UNIQUE constraint on runs_live.id, HTTP 400).
+        runs = ls.run_rows([
+            {"name": "marketing-ml", "workflow_id": 9, "status": "in_progress"},
+            {"name": ".github/workflows/marketing-ml.yml", "workflow_id": 9, "status": "completed", "conclusion": "failure"}])
+        self.assertEqual([(r["id"], r["workflow"]) for r in runs], [("9", "marketing-ml")])
+
     def test_sql_escapes_quotes_and_replaces_tables(self):
         sql = ls.to_sql([{"id": "b1:x", "name": "O'Neil", "room": "b1", "team": "t", "runs_as": "r",
                           "state": "idle", "task": "it's", "detail": "", "updated_at": ""}], [], {"refreshed_at": "z"})

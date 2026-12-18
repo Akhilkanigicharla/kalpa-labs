@@ -1,0 +1,101 @@
+# Every world's health on Akhil's private Telegram, with no Claude session involved (18 Dec 2026, Akhil: "Every world
+# needs to run on workflows ... if my token burnt out still my worlds need to function").
+# Hourly: alerts only when a world breaks or recovers (and every 12 h while it stays broken).
+# 08:30 IST: one all-worlds note (sent once a day even if both GitHub's cron and the Oracle timer start it).
+# The Oracle timer (00-hq/n8n-oracle/kalpa_timer.py) starts this on time; GitHub's own cron below is the backup.
+# Checks: 00-hq/status/health-checks.json. Logic + tests: 00-hq/tools/worlds_health.py, test_worlds_health.py.
+# Read-only everywhere: GETs, GitHub's run list, model lists (no tokens spent) and a read-only look at the gold server.
+# Pull requests run every check live from GitHub's runners but send nothing (dry run).
+# Free backups (18 Dec 2026, Akhil paused the Claude scheduled tasks): a watched job that fails in 2 hourly runs in a row
+# is started from here with GitHub's own token (live rooms, agents, the night-shift coder, the free fact-check); the
+# morning note is sent by the first hourly run after 09:30 IST if nothing sent it. Pull requests prove this by faking
+# a live-rooms failure twice: the second run really starts live-rooms.yml (a harmless refresh) and sends nothing.
+name: worlds-health
+on:
+  schedule:
+    - cron: "23 * * * *"   # hourly backup clock
+    - cron: "3 3 * * *"    # 08:33 IST backup for the daily note
+  workflow_dispatch:
+    inputs:
+      mode: { description: "auto | check | daily", default: "auto" }
+  pull_request:
+    paths: ["00-hq/tools/worlds_health.py", "00-hq/tools/test_worlds_health.py", "00-hq/status/health-checks.json", ".github/workflows/worlds-health.yml"]
+permissions: { contents: read, actions: write }   # write = start a backup workflow (workflow_dispatch)
+concurrency: { group: worlds-health, cancel-in-progress: false }
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 00-hq/tools/test_worlds_health.py
+      - name: Gold bot, read-only look at its server
+        id: gold
+        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", HOST: "${{ vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}" }
+        run: |
+          # Same read-only access as gold-demo-daily. Checks whether the MT5 service is active, how old is the EA log (it logs every 10 min).
+          if [ -z "$KEY" ] || [ -z "$HOST" ]; then echo 'extra={"gold":{"ok":false,"detail":"server key or address not set in GitHub"}}' >> "$GITHUB_OUTPUT"; exit 0; fi
+          install -m 700 -d ~/.ssh; printf '%s\n' "$KEY" > ~/.ssh/k; chmod 600 ~/.ssh/k
+          ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null || true
+          out=$(ssh -i ~/.ssh/k -o BatchMode=yes -o ConnectTimeout=20 "$U@$HOST" \
+            'systemctl is-active kalpa-mt5 2>/dev/null | head -1; sudo -n stat -c %Y "/home/mt5/.wine/drive_c/Program Files/MetaTrader 5/MQL5/Files/EA_XAUUSD_log.txt" 2>/dev/null || echo 0; date +%s' 2>/dev/null || true)
+          rm -f ~/.ssh/k
+          json=$(printf '%s\n' "$out" | python3 00-hq/tools/worlds_health.py --gold-parse)
+          echo "$json"
+          echo "extra=$json" >> "$GITHUB_OUTPUT"
+      - name: Second Oracle server (timer, night-shift coder, n8n), read-only
+        id: oracle
+        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", HOST: "${{ vars.N8N_ORACLE_HOST || '129.159.237.246' }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}" }
+        run: |
+          out=""
+          if [ -n "$KEY" ]; then
+            install -m 700 -d ~/.ssh; printf '%s\n' "$KEY" > ~/.ssh/k2; chmod 600 ~/.ssh/k2
+            ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null || true
+            out=$(ssh -i ~/.ssh/k2 -o BatchMode=yes -o ConnectTimeout=20 "$U@$HOST" bash -s 2>/dev/null <<'EOS' || true
+          for u in timer coder; do
+            echo "${u}_result=$(systemctl show -p Result --value kalpa-$u.service 2>/dev/null)"
+            t=$(systemctl show -p ExecMainExitTimestamp --value kalpa-$u.service 2>/dev/null)
+            echo "${u}_exit=$( [ -n "$t" ] && date -d "$t" +%s || echo 0)"
+          done
+          echo "coder_timer=$(systemctl is-enabled kalpa-coder.timer 2>/dev/null)"
+          echo "n8n=$(sudo -n docker inspect -f '{{.State.Health.Status}}' kalpa-n8n-n8n-1 2>/dev/null)"
+          echo "now=$(date +%s)"
+          EOS
+          )
+            rm -f ~/.ssh/k2
+          fi
+          json=$(printf '%s\n' "$out" | python3 00-hq/tools/worlds_health.py --oracle-parse)
+          echo "$json"
+          echo "extra=$json" >> "$GITHUB_OUTPUT"
+      - name: Restore last state
+        uses: actions/cache/restore@v4
+        with: { path: .worlds-health-state.json, key: "worlds-health-${{ github.run_id }}", restore-keys: "worlds-health-" }
+      - name: Check every world, Telegram Akhil
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CEO_CHAT_ID: ${{ vars.CEO_CHAT_ID || '1905524851' }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GOLD_EXTRA: ${{ steps.gold.outputs.extra }}
+          ORACLE_EXTRA: ${{ steps.oracle.outputs.extra }}
+          MODE: ${{ inputs.mode || (github.event.schedule == '3 3 * * *' && 'daily') || (github.event_name == 'pull_request' && 'daily') || 'check' }}
+        run: |
+          WORLDS_EXTRA=$(python3 -c 'import json,os; print(json.dumps({**json.loads(os.environ.get("GOLD_EXTRA") or "{}"), **json.loads(os.environ.get("ORACLE_EXTRA") or "{}")}))')
+          export WORLDS_EXTRA
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python3 00-hq/tools/worlds_health.py --mode daily --state /tmp/pr-state.json --dry-run
+            echo "== backup test: fake a live-rooms failure twice; the second run must start live-rooms.yml"
+            unset TELEGRAM_BOT_TOKEN
+            for run in first second; do echo "$run run"; python3 00-hq/tools/worlds_health.py --mode check --state /tmp/sim.json --simulate-fail "agents:live robot rooms" | grep -E "backup|simulated" || true; done
+            grep -q '"last_backup"' /tmp/sim.json || { echo "::error::the backup did not start"; exit 1; }
+          else
+            python3 00-hq/tools/worlds_health.py --mode "$MODE" --state .worlds-health-state.json
+          fi
+      - name: Save state
+        if: github.event_name != 'pull_request'
+        uses: actions/cache/save@v4
+        with: { path: .worlds-health-state.json, key: "worlds-health-${{ github.run_id }}" }

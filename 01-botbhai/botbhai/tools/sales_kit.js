@@ -155,7 +155,10 @@ const SUBPROCESSORS = [
   ["Meta Platforms (WhatsApp Business Cloud API)", "Sends and receives your WhatsApp messages", "Your own WhatsApp account; Meta's terms"],
   ["Supabase", "Database: bookings, leads, messages", "Hosted database"],
   ["Netlify", "Runs the bot and serves your pages", "Hosting"],
-  ["Groq", "Turns voice notes into text (if you use voice notes)", "Transcription only"],
+  // Legal read 13 Dec 2026: the list must match what the code sends (core/aiask.js, core/humanize.js, core/functions/push.js).
+  ["Groq (USA)", "Reads customer messages to choose and translate the reply; turns voice notes into text", "AI processing, under Groq's own terms"],
+  ["Kalpa LLM router (backup AI, only if Groq is down)", "Same job as Groq when Groq fails", "Backup only, under each AI host's own terms"],
+  ["Your browser's push service (Google Firebase Cloud Messaging on Chrome)", "Booking alerts to the owner's phone or browser", "Alert text and a device token only"],
   ["Sarvam AI", "Telugu/Hindi voice (Pro voice receptionist only)", "Voice only"],
 ];
 // The agreement's sections as [id, heading, html], shared with the web policy pack (A135, tools/legal_pack.js).
@@ -214,14 +217,14 @@ h2{font:600 9.5pt var(--f-body);color:var(--accent);margin:3mm 0 1mm}.te h2{font
   const en = `<div lang="en"><h2>Who we are</h2><p><b>${esc(name)}</b> uses BotBhai, run for us by ${KALPA.name} (Hyderabad), to answer WhatsApp, book visits and send reminders.</p>
 <h2>What we collect</h2><ul><li>Your name and WhatsApp number</li><li>Your messages and voice notes (voice notes are turned into text)</li><li>Your bookings and the services you choose</li></ul>
 <h2>Why</h2><ul><li>To reply, book, reschedule or cancel your visit</li><li>To remind you a day before and 2 hours before</li><li>To ask for a review after a completed visit</li><li>Offers <b>only</b> if you reply OFFERS</li></ul>
-<h2>Who helps us</h2><p>${KALPA.name} (our data processor), WhatsApp/Meta, and our hosting providers. Nobody else, and your data is never sold.</p>
+<h2>Who helps us</h2><p>${KALPA.name} (our data processor), WhatsApp/Meta, our hosting and database providers, and AI services that read your message to write the reply (Groq, USA). Nobody else, and your data is never sold.</p>
 <h2>How long</h2><p>Messages for 180 days; bookings while you visit us, and then we delete them.</p>
 <h2>Your rights</h2><ul><li>Reply <b>STOP</b> at any time to stop all messages; <b>START</b> to come back</li><li>Ask us to show, correct or delete your data</li><li>Name someone to act for you</li></ul>
 <h2>Questions or complaints</h2><p>WhatsApp or call ${esc(phone)}. We reply within 7 days. If you're not satisfied, you can complain to the Data Protection Board of India.</p></div>`;
   const te = `<div lang="te" class="te"><h2>మేము ఎవరు</h2><p><b>${esc(name)}</b> WhatsApp కి జవాబివ్వడానికి, బుకింగ్‌లకు, గుర్తు చేయడానికి BotBhai ని వాడుతుంది. దీన్ని మా తరఫున ${KALPA.name} (హైదరాబాద్) నడుపుతుంది.</p>
 <h2>మేము తీసుకునే వివరాలు</h2><ul><li>మీ పేరు, WhatsApp నంబర్</li><li>మీ మెసేజ్‌లు, వాయిస్ నోట్స్ (వాయిస్ నోట్స్‌ని టెక్స్ట్‌గా మారుస్తాం)</li><li>మీ బుకింగ్‌లు, మీరు ఎంచుకున్న సేవలు</li></ul>
 <h2>ఎందుకు</h2><ul><li>జవాబివ్వడానికి, బుక్/మార్పు/రద్దు చేయడానికి</li><li>ఒక రోజు ముందు, 2 గంటల ముందు గుర్తు చేయడానికి</li><li>విజిట్ పూర్తయ్యాక రివ్యూ అడగడానికి</li><li>ఆఫర్లు, మీరు OFFERS అని పంపితేనే</li></ul>
-<h2>మాకు సహాయం చేసేవారు</h2><p>${KALPA.name} (మా డేటా ప్రాసెసర్), WhatsApp/Meta, మా హోస్టింగ్ సంస్థలు. ఇంకెవరికీ ఇవ్వం; మీ డేటాను ఎప్పుడూ అమ్మం.</p>
+<h2>మాకు సహాయం చేసేవారు</h2><p>${KALPA.name} (మా డేటా ప్రాసెసర్), WhatsApp/Meta, మా హోస్టింగ్ మరియు డేటాబేస్ సంస్థలు, మీ మెసేజ్ చదివి జవాబు రాసే AI సేవ (Groq, USA). ఇంకెవరికీ ఇవ్వం; మీ డేటాను ఎప్పుడూ అమ్మం.</p>
 <h2>ఎంత కాలం</h2><p>మెసేజ్‌లు 180 రోజులు; బుకింగ్‌లు మీరు మా కస్టమర్‌గా ఉన్నంత వరకు, ఆ తర్వాత తొలగిస్తాం.</p>
 <h2>మీ హక్కులు</h2><ul><li>ఎప్పుడైనా <b>STOP</b> అని పంపితే మెసేజ్‌లు ఆగిపోతాయి; మళ్లీ కావాలంటే <b>START</b></li><li>మీ వివరాలు చూపించమని, సరిచేయమని, తొలగించమని అడగవచ్చు</li><li>మీ తరఫున ఇంకొకరిని నియమించవచ్చు</li></ul>
 <h2>ప్రశ్నలు, ఫిర్యాదులు</h2><p>${esc(phone)} కి WhatsApp లేదా కాల్ చేయండి. 7 రోజుల్లో జవాబిస్తాం. సంతృప్తి లేకపోతే Data Protection Board of India కి ఫిర్యాదు చేయవచ్చు.</p></div>`;

@@ -1,0 +1,124 @@
+{
+ "inputs_coverage": {
+  "gvz": 1.0,
+  "corr": 0.998
+ },
+ "v1.7": {
+  "2016_on": {
+   "trades": 14750,
+   "win": 0.275,
+   "usd": 25452.0,
+   "max_dd": 4478.0,
+   "worst_day": -376.0
+  },
+  "2025_on": {
+   "trades": 2537,
+   "win": 0.304,
+   "usd": 15174.0,
+   "max_dd": 4478.0,
+   "worst_day": -376.0
+  }
+ },
+ "T0050 F1-high gvz rank >= 0.8": {
+  "2016_on": {
+   "trades": 14340,
+   "win": 0.273,
+   "usd": 23184.0,
+   "max_dd": 4652.0,
+   "worst_day": -350.0
+  },
+  "2025_on": {
+   "trades": 2465,
+   "win": 0.293,
+   "usd": 12367.0,
+   "max_dd": 4652.0,
+   "worst_day": -350.0
+  },
+  "passes": false
+ },
+ "T0051 F1-low gvz rank <= 0.2": {
+  "2016_on": {
+   "trades": 9315,
+   "win": 0.275,
+   "usd": 6576.0,
+   "max_dd": 3474.0,
+   "worst_day": -256.0
+  },
+  "2025_on": {
+   "trades": 1693,
+   "win": 0.314,
+   "usd": 2692.0,
+   "max_dd": 2834.0,
+   "worst_day": -256.0
+  },
+  "passes": false
+ },
+ "T0052 F2-0 no news window": {
+  "2016_on": {
+   "trades": 15034,
+   "win": 0.276,
+   "usd": 24042.0,
+   "max_dd": 4103.0,
+   "worst_day": -394.0
+  },
+  "2025_on": {
+   "trades": 2550,
+   "win": 0.309,
+   "usd": 15890.0,
+   "max_dd": 4084.0,
+   "worst_day": -394.0
+  },
+  "passes": false
+ },
+ "T0053 F2-240 news window 240": {
+  "2016_on": {
+   "trades": 14546,
+   "win": 0.276,
+   "usd": 26220.0,
+   "max_dd": 4846.0,
+   "worst_day": -376.0
+  },
+  "2025_on": {
+   "trades": 2523,
+   "win": 0.301,
+   "usd": 14827.0,
+   "max_dd": 4846.0,
+   "worst_day": -376.0
+  },
+  "passes": false
+ },
+ "T0054 F3-crash corr>=0.5 & spx -7%": {
+  "2016_on": {
+   "trades": 14631,
+   "win": 0.274,
+   "usd": 24079.0,
+   "max_dd": 4273.0,
+   "worst_day": -376.0
+  },
+  "2025_on": {
+   "trades": 2519,
+   "win": 0.303,
+   "usd": 14786.0,
+   "max_dd": 4273.0,
+   "worst_day": -376.0
+  },
+  "passes": false
+ },
+ "T0055 F3-corr corr>=0.5": {
+  "2016_on": {
+   "trades": 13674,
+   "win": 0.274,
+   "usd": 24406.0,
+   "max_dd": 4631.0,
+   "worst_day": -350.0
+  },
+  "2025_on": {
+   "trades": 2154,
+   "win": 0.304,
+   "usd": 14832.0,
+   "max_dd": 4631.0,
+   "worst_day": -350.0
+  },
+  "passes": false
+ }
+}

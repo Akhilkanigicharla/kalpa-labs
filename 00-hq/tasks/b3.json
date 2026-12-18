@@ -2945,7 +2945,7 @@
  {
   "world": "b3",
   "priority": "P2",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-17T10:50:00Z",
   "tries": 0,
   "kind": "long",
@@ -2967,12 +2967,14 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/K427.md"
+  "output": "00-hq/knowledge/K427.md",
+  "reviewed": "2026-12-18T02:42:00Z",
+  "review_note": "Used as outline for lines 6-10; its 16 UNVERIFIED rows were not copied, facts re-checked in the 18 Dec sprint"
  },
  {
   "world": "b3",
   "priority": "P2",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-17T13:00:00Z",
   "tries": 2,
   "kind": "long",
@@ -2994,12 +2996,14 @@
    "complete": 4,
    "rules": 5
   },
-  "output": "00-hq/knowledge/K428.md"
+  "output": "00-hq/knowledge/K428.md",
+  "reviewed": "2026-12-18T02:41:59Z",
+  "review_note": "Goldfish read of Social 46-49: all 5 rows ok, no change needed; classical Telugu 2008 matches the note"
  },
  {
   "world": "b3",
   "priority": "P2",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-17T13:00:00Z",
   "tries": 0,
   "kind": "long",
@@ -3021,7 +3025,9 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/K429.md"
+  "output": "00-hq/knowledge/K429.md",
+  "reviewed": "2026-12-18T02:42:00Z",
+  "review_note": "Used as outline for lines 11-15; UNVERIFIED rows not copied, years checked on two pages each"
  },
  {
   "id": "R-b3-tip-20261217",
@@ -3111,7 +3117,7 @@
  {
   "world": "b3",
   "priority": "P2",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-17T18:50:00Z",
   "tries": 2,
   "kind": "long",
@@ -3133,12 +3139,14 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/K431.md"
+  "output": "00-hq/knowledge/K431.md",
+  "reviewed": "2026-12-18T02:41:59Z",
+  "review_note": "Goldfish read of Part VIII 6-10: all 5 ok; matches the file (19,569/1,369/121, IPA 1886, 24+20)"
  },
  {
   "world": "b3",
   "priority": "P2",
-  "status": "todo",
+  "status": "done",
   "created": "2026-12-17T18:50:00Z",
   "tries": 0,
   "kind": "long",
@@ -3150,7 +3158,19 @@
    "03-kits/exam-kits/exams/ts-dsc-sgt.json"
   ],
   "title": "A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' English lines 16-20",
-  "details": "Exact lines: 16 'English: Academic Standards/ Learning outcomes: competencies and discourses - features of discourses'; 17 'English: Lesson Planning'; 18 'English: Continuous Professional Development'; 19 'English: Using ICT in Teaching English language'; 20 'English: Evaluation in English Language, Continuous Comprehensive Evaluation (CCE), tools and techniques for evaluation, types of tests and features of a good test'. Write 5 rows per line (25 rows): n | line | fact (D.El.Ed English methodology as used in Telangana SCERT textbooks; names and years only if sure) | source or UNVERIFIED. Never guess a number."
+  "details": "Exact lines: 16 'English: Academic Standards/ Learning outcomes: competencies and discourses - features of discourses'; 17 'English: Lesson Planning'; 18 'English: Continuous Professional Development'; 19 'English: Using ICT in Teaching English language'; 20 'English: Evaluation in English Language, Continuous Comprehensive Evaluation (CCE), tools and techniques for evaluation, types of tests and features of a good test'. Write 5 rows per line (25 rows): n | line | fact (D.El.Ed English methodology as used in Telangana SCERT textbooks; names and years only if sure) | source or UNVERIFIED. Never guess a number.",
+  "updated": "2026-12-18T01:52:03Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/K432.md",
+  "reviewed": "2026-12-18T02:42:00Z",
+  "review_note": "Used as outline for lines 16-20; every row UNVERIFIED and generic, so all facts were checked fresh (DIKSHA, NEP 50 h, Herbart, AS list)"
  },
  {
   "id": "R-b3-tip-20261218",
@@ -3159,21 +3179,32 @@
   "owner": "Echo",
   "title": "Daily study tip post for exam-kit students (English + Telugu)",
   "details": "One short, friendly 'how to remember' tip (spaced recall, active recall, chunking etc.) for an AP/TS state, bank or central govt exam, in English and Telugu script. Do NOT name Japanese/Chinese methods or use their words. No syllabus facts unless they are in the repo files.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "03-kits/README.md",
    "03-kits/PLAN.md"
   ],
   "created": "2026-12-18T00:00:00Z",
   "recurring": "tip",
-  "playbook": "marketing-content-creator"
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-18T01:52:50Z",
+  "kind": "indic",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b3-tip-20261218.md"
  },
  {
   "world": "b3",
   "priority": "P2",
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-18T02:30:00Z",
-  "tries": 0,
+  "tries": 3,
   "kind": "long",
   "context_chars": 30000,
   "min_items": 5,
@@ -3183,12 +3214,22 @@
    "03-kits/exam-kits/memory/ts-dsc-sgt.json#L779-L805"
   ],
   "title": "A418 goldfish review: TS DSC SGT Part VIII memory notes 11-15 (English LSRW, methods and remedial teaching, structures and vocabulary, TLM, curriculum and textbooks)",
-  "details": "The excerpt holds 5 notes, each with 'en' and 'te'. Read as a D.El.Ed/B.Ed English methods lecturer (TS DSC SGT level). Write exactly 5 numbered rows, one per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu is not natural or does not match the English. Do not invent errors; write ok when it is right."
+  "details": "The excerpt holds 5 notes, each with 'en' and 'te'. Read as a D.El.Ed/B.Ed English methods lecturer (TS DSC SGT level). Write exactly 5 numbered rows, one per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu is not natural or does not match the English. Do not invent errors; write ok when it is right.",
+  "updated": "2026-12-18T02:22:11Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 3,
+   "complete": 3,
+   "rules": 5
+  },
+  "vigil_notes": "FIX:\n* Expand each note into full memory points (definitions, lists, steps) rather than just keywords.\n* Include the specific methods listed (Grammar Translation, Direct, Audio-lingual, CLT) in Note 2.\n* Add vocabulary types (active/passive) and meaning-giving strategies to Note 3.\n* List TLM types (visual, audio, digital) and criteria for good TLM in Note 4.\n* Detail textbook features (graded content, discourses, fairness) in Note 5."
  },
  {
   "world": "b3",
   "priority": "P2",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-18T02:30:00Z",
   "tries": 0,
   "kind": "long",
@@ -3200,6 +3241,50 @@
    "03-kits/exam-kits/exams/ts-dsc-sgt.json"
   ],
   "title": "A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' lines 21-25",
-  "details": "Exact lines: 21 'Mathematics: Nature and History of Mathematics: Meaning and Definition – Nature of Mathematics - Aspects of Mathematics: Concepts, Processes, Symbols and Language - Mathematical thinking and Reasoning – Validation Processes - Truth Criteria - Use of Mathematics in daily life - Correlation with other subjects/ disciplines – Contributions of Indians, Greeks, Egyptians'; 22 'Mathematics: Nature and History of Mathematics: Pythagoras, Euclid, Baudhayana, Aryabhatta, Brahmagupta, Bhaskaracharya-ll, Ferma, Srinivasa Ramanujan'; 23 'Mathematics: How children learn mathematics: Pre Mathematical Concepts in Child before coming to the School – Psychological implications of learning mathematics - Jean Piaget, Lev Vygotsky – Cognitive development of Child at Primary and Upper Primary Stages – Concept formation and development – Concept Ladder - Gradation of Content from Primary to Upper Primary stage – Readiness programmes - Evolving strategies for identification of Individual differences, Learning difficulties and Catering their needs through Differential Activities – ELPS'; 24 'Mathematics: Aims and Objectives of teaching Mathematics: Aims of Teaching Mathematics - Imbibing the Values through Mathematics Teaching - Objectives of teaching Mathematics at Primary and Upper Primary Level - Blooms Taxonomy - Anderson and Krathwohl's Taxonomy - Teaching Objectives and Specifications - Learning Outcomes/ Indicators in Mathematics and Academic Standards'; 25 'Mathematics: Approaches, Strategies, Methods and Techniques of Teaching and Learning Mathematics: Natural Learning Experiences – Constructivist Approach – Collaborative Learning Approach (CLA) and Role of Teacher - Approaches and strategies for concept formation – Methods of Teaching Mathematics: Activity Based, Inductive and Deductive; Analytic and Synthetic, Heuristic, Laboratory, Project, Problem Solving - 5 E Learning Model – Multi Level and Multi Grade Teaching – Process of Mathematisation'. Write 5 rows per line (25 rows): n | line | fact (D.El.Ed methodology as used in Telangana SCERT textbooks; names and years only if sure) | source or UNVERIFIED. Never guess a number."
+  "details": "Exact lines: 21 'Mathematics: Nature and History of Mathematics: Meaning and Definition – Nature of Mathematics - Aspects of Mathematics: Concepts, Processes, Symbols and Language - Mathematical thinking and Reasoning – Validation Processes - Truth Criteria - Use of Mathematics in daily life - Correlation with other subjects/ disciplines – Contributions of Indians, Greeks, Egyptians'; 22 'Mathematics: Nature and History of Mathematics: Pythagoras, Euclid, Baudhayana, Aryabhatta, Brahmagupta, Bhaskaracharya-ll, Ferma, Srinivasa Ramanujan'; 23 'Mathematics: How children learn mathematics: Pre Mathematical Concepts in Child before coming to the School – Psychological implications of learning mathematics - Jean Piaget, Lev Vygotsky – Cognitive development of Child at Primary and Upper Primary Stages – Concept formation and development – Concept Ladder - Gradation of Content from Primary to Upper Primary stage – Readiness programmes - Evolving strategies for identification of Individual differences, Learning difficulties and Catering their needs through Differential Activities – ELPS'; 24 'Mathematics: Aims and Objectives of teaching Mathematics: Aims of Teaching Mathematics - Imbibing the Values through Mathematics Teaching - Objectives of teaching Mathematics at Primary and Upper Primary Level - Blooms Taxonomy - Anderson and Krathwohl's Taxonomy - Teaching Objectives and Specifications - Learning Outcomes/ Indicators in Mathematics and Academic Standards'; 25 'Mathematics: Approaches, Strategies, Methods and Techniques of Teaching and Learning Mathematics: Natural Learning Experiences – Constructivist Approach – Collaborative Learning Approach (CLA) and Role of Teacher - Approaches and strategies for concept formation – Methods of Teaching Mathematics: Activity Based, Inductive and Deductive; Analytic and Synthetic, Heuristic, Laboratory, Project, Problem Solving - 5 E Learning Model – Multi Level and Multi Grade Teaching – Process of Mathematisation'. Write 5 rows per line (25 rows): n | line | fact (D.El.Ed methodology as used in Telangana SCERT textbooks; names and years only if sure) | source or UNVERIFIED. Never guess a number.",
+  "updated": "2026-12-18T01:56:10Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/K434.md"
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-18T03:10:00Z",
+  "tries": 0,
+  "kind": "long",
+  "context_chars": 30000,
+  "min_items": 5,
+  "id": "K435",
+  "owner": "Goldfish",
+  "read": [
+   "03-kits/exam-kits/memory/ts-dsc-sgt.json#L805-L828"
+  ],
+  "title": "A418 goldfish review: TS DSC SGT Part VIII memory notes 16-20 (English academic standards and discourses, lesson planning, CPD, ICT, evaluation and tests)",
+  "details": "The excerpt holds 5 notes, each with 'en' and 'te'. Read as a D.El.Ed/B.Ed English methods lecturer (TS DSC SGT level). Write exactly 5 numbered rows, one per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu is not natural or does not match the English. Do not invent errors; write ok when it is right."
+ },
+ {
+  "world": "b3",
+  "priority": "P2",
+  "status": "todo",
+  "created": "2026-12-18T03:10:00Z",
+  "tries": 0,
+  "kind": "long",
+  "context_chars": 30000,
+  "min_items": 5,
+  "id": "K436",
+  "owner": "Echo",
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sgt.json"
+  ],
+  "title": "A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' lines 26-30",
+  "details": "Exact lines: 26 'Mathematics: Instructional material and Resources in Mathematics: Learning Resources from Immediate Environment and various sources including digital - Mathematics Kits - Mathematics club - Mathematics Lab – Mathematics Library - Mathematics Corner – Resource Centre - Mathematics Modelling'; 27 'Mathematics: Planning for Teaching Learning Mathematics: Professional preparation of the Teacher – Mapping and mobilisation of Resources for planning – Annual/ Year Plan - Elements of Unit Plan, Lesson Plan/Period plan - Steps in the Lesson Plan/Period plan – Herbartian Steps – SCERT Model – Classroom Observation'; 28 'Mathematics: Assessment and Evaluation of Learning Mathematics: Measurement, Assessment and Evaluation - Types of Evaluation: Prognostic, Diagnostic, Formative, Summative - Continuous and Comprehensive Evaluation (CCE) – Assessment for Learning - Assessment of Learning – Tools of Formative Assessment and Summative Assessment – Designing and Administration of Scholastic Achievement Test (SAT) - Weightage Tables and Blueprint – Types of Test Items: Essay, Short Answer, Very Short Answer, Objective types - Principles of Valuation – Analysis of Achievement Test - Characteristics of good Test - Recording and Reporting – Measures of Students' Achievement – Marks - Grading System – CCE/Cumulative Record – Journal writing – Assessment Framework, Purpose of Assessment, Learning Indicators (LI) - Diagnostic and Remedial Teaching'; 29 'Mathematics: The Mathematics Teacher: Characteristics, Role, Professional Development, Vision, Action Research'; 30 'Mathematics: Curriculum and Text Book: Recommendations of NCF-2005 and APSCF-2011 on Mathematics Curriculum - Recommendations of NCF-2023 on Mathematics Education - Mathematics Curriculum Development and Organisation - Principles and Approaches – Logical and Psychological, Topical, Concentric, Spiral approaches – Review of Mathematics Text Book – Transaction of Text Book – Classroom Environment and Teaching Learning Process'. For each line give 3-5 rows: n | line (first 40 chars) | fact (D.El.Ed methodology as in Telangana SCERT textbooks; names and years only if sure) | source URL or UNVERIFIED. No invented years."
  }
 ]

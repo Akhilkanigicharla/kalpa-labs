@@ -319,7 +319,7 @@ def page(path, title, desc, body, ld, base):
 <title>{_h(title)}</title><meta name="description" content="{_h(desc)}">
 <meta http-equiv="Content-Security-Policy" content="{csp}"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark"><link rel="canonical" href="{url}">
-<link rel="icon" href="{_h(_origin(base))}/favicon.ico" sizes="32x32"><link rel="icon" href="{_h(_origin(base))}/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{_h(_origin(base))}/apple-touch-icon.png">
+<link rel="icon" href="{rel}favicon.ico" sizes="32x32"><link rel="icon" href="{rel}favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{rel}apple-touch-icon.png">
 <meta property="og:title" content="{_h(title)}"><meta property="og:description" content="{_h(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{base}/og.png"><meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -478,6 +478,15 @@ Above ₹50 lakh the sheet warns you, because it does not add surcharge.</p>
     return title, desc, body, ld
 
 
+ICONS = ("favicon.ico", "favicon.svg", "apple-touch-icon.png")   # the site's own icon trio (00-hq/site), SEO row 21
+
+
+def copy_icons(out):
+    """Ship the Kalpa icons inside the shop folder, so page() links them relatively (same origin, CSP img-src 'self')."""
+    for f in ICONS:
+        shutil.copy(ROOT / "00-hq" / "site" / f, pathlib.Path(out) / f)
+
+
 def _tap(pre):
     """Kalpa tap feedback (00-hq/design/tap.css + tap.js, copied into the shop folder by build()); pre ends in "/" or is ""."""
     return f'<link rel="stylesheet" href="{pre}tap.css"><script src="{pre}tap.js" defer></script>'
@@ -509,6 +518,7 @@ def build(out=DIST, base=None):
     (out / "404.html").write_text(NOT_FOUND.replace("__TAP__", _tap(_pre(base) + "/")), encoding="utf-8")
     for f in ("tap.css", "tap.js"):
         shutil.copy(ROOT / "00-hq" / "design" / f, out / f)
+    copy_icons(out)
     shutil.copy(ROOT / "00-hq" / "site" / "og.png", out / "og.png")
     copy_fonts(out)
     _notes_ids(); _, notes = _NOTES[1].build(out, base)   # kit pages and the footer link to the free notes: build them alongside

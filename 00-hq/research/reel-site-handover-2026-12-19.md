@@ -25,8 +25,10 @@ A website-handover checklist on a made-up roofing site. **No tools, repos, apps 
 - `00-hq/site/tests/test_seo.py`: new row 21, every public page must declare `<link rel="icon">` and the local file must exist.
   Run on main before the fix it reports 12 kits pages; after the fix: 00-hq/site, the Tab Lifeboat site, the calculators
   site, Ledger Peaks and the glow-up demo all pass.
-- `03-kits/shop/build_shop.py`: kits and notes pages now link the site's favicon.ico, favicon.svg and apple-touch-icon
-  (same trio as the home page). Rebuilt dist and copied to `00-hq/site/kits/` (byte-for-byte rule in `test_shop.py`).
+- `03-kits/shop/build_shop.py` (+ notes/books builds): the shop ships its own copy of the site's icon trio
+  (favicon.ico, favicon.svg, apple-touch-icon.png, same as the home page) and links it relatively, so it stays same-origin
+  under the pages' strict CSP wherever the shop is served. Rebuilt dist and copied to `00-hq/site/kits/`; `test_shop.py`'s
+  byte-for-byte check now covers the icons too.
 - `00-hq/site/tab-lifeboat/thanks/index.html`: same three icon links.
 - `00-hq/design/SEO-CHECKS.md`: row 21 Favicon.
 - `01-botbhai/docs/ADDONS.md`: glow-up handover checks (domain + HTTPS on a phone, icon, WhatsApp preview, test every

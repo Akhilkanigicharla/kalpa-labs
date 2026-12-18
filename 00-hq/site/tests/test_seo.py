@@ -176,8 +176,14 @@ def check_page(name, p, base, folder):
     if not p.icons:   # row 21 (reel "10 things before you hand over the site", 19 Dec 2026): the tab and phone home-screen icon
         fail(21, 'no <link rel="icon">')
     for h in p.icons:
-        local = h[len(base):] if h.startswith(base + "/") else h
-        if local.startswith("/") and not local.startswith("//") and not (folder / local.lstrip("/")).exists():
+        local = (h[len(base):] if h.startswith(base + "/") else h).split("?")[0].split("#")[0]
+        if local.startswith("/") and not local.startswith("//"):
+            f = folder / local.lstrip("/")
+        elif local and ":" not in local and not local.startswith("//"):   # relative to the page (data: and other hosts skipped)
+            f = (folder / name).parent / local
+        else:
+            continue
+        if not f.exists():
             fail(21, f"icon {h} has no file")
     if "width=device-width" not in p.meta.get("viewport", ""):
         fail(15, "no mobile viewport meta")

@@ -133,6 +133,9 @@ elif [ -d "./${EA_NAME}" ]; then SRC_DIR="./${EA_NAME}"
 else SRC_DIR=""; fi
 if [ "$DRY_RUN" != "1" ]; then [ -n "$SRC_DIR" ] && [ -f "${SRC_DIR}/${EA_NAME}.mq5" ] || fail "EA folder ${EA_NAME} not found (give the zip path)"; fi
 run mkdir -p "$(dirname "$EA_DIR")"
+# A499 (18 Dec): keep the last good build, so a failed compile can put the running bot back instead of leaving it stopped
+PREV_EX5="/root/kalpa_prev_${EA_NAME}.ex5"
+if [ "$DRY_RUN" != "1" ] && [ -f "${EA_DIR}/${EA_NAME}.ex5" ]; then cp -f "${EA_DIR}/${EA_NAME}.ex5" "$PREV_EX5"; fi
 run rm -rf "$EA_DIR"
 run cp -r "${SRC_DIR:-./${EA_NAME}}" "$EA_DIR"
 # A337: firm presets (.set) go to MQL5/Presets; PRESET=E8_Pro_10K_challenge.set picks one at start-up
@@ -149,6 +152,9 @@ ok "EA copied (preset ${PRESET}, symbol ${SYMBOL})"
 
 say "5/7 Compile the EA"
 LOG="${HOME_DIR}/compile.log"
+# A499 (18 Dec): two compiles in a row quit without a log after a stopped terminal; a fresh wineserver and the screen first
+as_mt5 wineserver -k 2>/dev/null || true; sleep 2
+pgrep -f "Xvfb :99" >/dev/null || systemctl restart kalpa-xvfb 2>/dev/null || true; sleep 2
 as_mt5 wine "C:/Program Files/MetaTrader 5/MetaEditor64.exe" /portable "/compile:C:/Program Files/MetaTrader 5/MQL5/Experts/${EA_NAME}/${EA_NAME}.mq5" "/log:C:/users/${MT5_USER}/compile.log" || true
 if [ "$DRY_RUN" != "1" ]; then
   CL="${PREFIX}/drive_c/users/${MT5_USER}/compile.log"
@@ -162,6 +168,11 @@ if [ "$DRY_RUN" != "1" ]; then
   if [ -f "${EA_DIR}/${EA_NAME}.ex5" ]; then ok "compiled: ${EA_NAME}.ex5"; else
     echo "    The EA did not compile. Last lines of the log (send these to Claude):"
     tail -n 40 "$LOG" 2>/dev/null || echo "    (no log)"
+    if [ -f "$PREV_EX5" ]; then                     # A499: put the last good build back and start the bot again
+      cp -f "$PREV_EX5" "${EA_DIR}/${EA_NAME}.ex5"; chown "${MT5_USER}:${MT5_USER}" "${EA_DIR}/${EA_NAME}.ex5"
+      systemctl start kalpa-xvfb kalpa-mt5 kalpa-watchdog.timer 2>/dev/null || true
+      echo "    the previous build was put back and the bot started again (new settings file, old code)"
+    fi
     fail "compile errors"
   fi
   grep -iE "result|error|warning" "$LOG" | tail -n 5 || true

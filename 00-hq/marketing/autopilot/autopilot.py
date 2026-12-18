@@ -433,6 +433,10 @@ def picture(item: dict, cfg: dict) -> str | None:
 def plan(days: int = 2, ask=None, start: datetime | None = None) -> list[dict]:
     st = state()
     verify_channel(st)
+    live = sorted(c for c in channels() if ready(c, st)[0])
+    if live and st.get("live_channels") != live:  # the marketing swarm plans only for channels that can post
+        st["live_channels"] = live
+        save(STATE, st)
     cal = load(CALENDAR, {"slots": []})
     start = (start or now_utc()).astimezone(IST)
     made = []

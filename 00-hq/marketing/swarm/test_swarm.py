@@ -8,6 +8,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+import unittest.mock
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -33,7 +34,9 @@ class Base(unittest.TestCase):
         swarm.OUTBOX = str(self.tmp / "knowledge/marketing/outbox.json")
         swarm.PACKS = str(self.tmp / "knowledge/marketing/packs")
         swarm.BOARD = str(self.tmp / "knowledge/board")
-        self.ap_prod = swarm.autopilot.PRODUCTS
+        self.ap_prod, self.ap_state = swarm.autopilot.PRODUCTS, swarm.autopilot.STATE
+        swarm.autopilot.STATE = self.tmp / "state.json"
+        swarm.autopilot.STATE.write_text(json.dumps({"telegram_channel": {"id": "-1"}, "live_channels": ["bluesky", "telegram"]}))
         db = json.loads((HERE.parent / "autopilot/products.json").read_text())
         swarm.autopilot.PRODUCTS = self.tmp / "products.json"
         swarm.autopilot.PRODUCTS.write_text(json.dumps(db))
@@ -42,7 +45,7 @@ class Base(unittest.TestCase):
     def tearDown(self):
         for k, v in self.keep.items():
             setattr(swarm, k, v)
-        swarm.autopilot.PRODUCTS = self.ap_prod
+        swarm.autopilot.PRODUCTS, swarm.autopilot.STATE = self.ap_prod, self.ap_state
         shutil.rmtree(self.tmp, ignore_errors=True)
 
     def q(self):
@@ -173,6 +176,48 @@ class Pipeline(Base):
         self.finish("brief", status="rejected")
         swarm.advance(self.day)
         self.assertTrue(any(t.get("stage") == "stopped" for t in self.q()))
+
+
+class Fixes(Base):
+    def test_brief_names_only_live_channels(self):
+        swarm.advance(self.day)
+        brief = next(t for t in self.q() if t["stage"] == "brief")
+        self.assertIn("Live channels (data, pick only from these): bluesky, telegram.", brief["details"])
+
+    def test_stopped_campaign_restarts_once_when_crew_version_rises(self):
+        swarm.advance(self.day)
+        q = self.q()
+        cid = q[0]["campaign"]
+        q[0]["status"] = "rejected"
+        swarm.save(swarm.QUEUE, q)
+        swarm.advance(self.day)  # stops under the current version: no restart
+        swarm.advance(self.day)
+        self.assertEqual(sum(1 for t in self.q() if t.get("campaign") == cid), 2)
+        q = self.q()
+        for t in q:
+            if t.get("stage") == "stopped":
+                t["crew_version"] = 1  # as if stopped before the playbook fix
+        swarm.save(swarm.QUEUE, q)
+        with unittest.mock.patch.object(swarm, "crew", return_value={**swarm.crew(), "version": 2}):
+            swarm.advance(self.day)
+            fresh = [t for t in self.q() if t.get("campaign") == cid]
+            self.assertEqual([(t["stage"], t["status"]) for t in fresh], [("brief", "todo")])
+            self.assertEqual(sum(1 for t in self.q() if t.get("campaign") == f"{cid}-v1-old"), 2)
+            q = self.q()
+            fresh[0]["status"] = "rejected"
+            q = [t if t.get("id") != fresh[0]["id"] else fresh[0] for t in q]
+            swarm.save(swarm.QUEUE, q)
+            swarm.advance(self.day)
+            swarm.advance(self.day)  # stopped again under version 2: stays stopped
+            self.assertIn("stopped", {t["stage"] for t in self.q() if t.get("campaign") == cid})
+            self.assertNotIn("todo", {t["status"] for t in self.q() if t.get("campaign") == cid})
+
+    def test_banned_claim_lines_pass_the_fact_check(self):
+        sys.path.insert(0, str(HERE.parents[1] / "agents"))
+        import facts_check
+        text = "Claims banned:\n- Don't write: \"guaranteed results\"\n- Don't write: \"best\""
+        self.assertEqual(facts_check.check(text), [])
+        self.assertTrue(facts_check.check("Results: guaranteed results in 30 days"))  # the same words as a claim still fail
 
 
 class Parsing(unittest.TestCase):

@@ -222,7 +222,11 @@ dialog::backdrop{background:color-mix(in srgb,#000 45%,transparent)}
 .nf{padding:0;display:grid;place-items:center;min-height:100dvh}
 .nf-in{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px}
 .nf-in h1{font-size:30px}
-.pick{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.pick-brand{margin:0;font-size:14px;font-weight:600;color:var(--accent)}
+.pick-sub{margin:0;max-width:34ch;color:var(--muted)}
+.pick-foot{margin:8px 0 0;font-size:14px;color:var(--muted);line-height:1.6}
+.pick-foot a{display:inline-block;min-height:44px;line-height:44px;color:var(--accent)}
+.pick{width:min(100%,420px);list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
 .pick a{display:flex;align-items:center;min-height:52px;padding:0 16px;border-radius:var(--r-m);background:var(--panel);box-shadow:0 0 0 1px var(--rule);text-decoration:none;color:var(--fg);font-weight:600}
 
 @media (hover:hover) and (pointer:fine){

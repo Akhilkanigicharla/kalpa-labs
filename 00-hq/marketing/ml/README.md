@@ -6,7 +6,7 @@ Small free models that run on CPU in GitHub Actions (`.github/workflows/marketin
 
 | Agent | File | What it does | Data it learns from |
 |---|---|---|---|
-| Nadi | `trends.py` | Ranks trending topics for our pillars (`pillars.json`, blocklist for tragedies, crime, elections) | Wikimedia pageviews en/te/hi (CC0) + `03-kits/engine/dist/exam-dates.json` |
+| Nadi | `trends.py` | Spikes on 23 syllabus articles + top-list titles that pass a strict gate (`pillars.json`: keywords, blocklist); e5 only re-ranks | Wikimedia pageviews en/te/hi (CC0) + `03-kits/engine/dist/exam-dates.json` |
 | Tula | `scorer.py`, `train_hooks.py` | Ranks the 10 hooks (best 3 go to the copywriter) and orders cleared posts | Upworthy Research Archive (CC BY 4.0), later our own results |
 | Kavach | `safety.py` | Holds back posts with promises, prices in tips, non-Kalpa links, >3 hashtags, over-length | rules |
 | Kaal | `timing.py` | Picks the campaign slot time per day (Thompson sampling); no results = calendar time kept | our results + study priors |

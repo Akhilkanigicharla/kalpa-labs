@@ -1,5 +1,5 @@
 {
- "_note": "Content pillars the trend radar (Nadi) matches trending topics against. Keywords in English, Telugu and Hindi so te/hi Wikipedia titles match too. A trend counts only when it is close to a pillar; anything on the blocklist is dropped (brand safety: no tragedies, crime, elections or parties). 'off_topic' anchors: a trend counts only when it is closer to a pillar than to all of these (embedding scores sit in a narrow band, so a fixed floor alone lets films and celebrities in).",
+ "_note": "Content pillars the trend radar (Nadi) uses. Two signals: (1) 'watch': exam-syllabus Wikipedia articles whose own daily views are tracked (a spike = students are reading it now); (2) the daily top lists, where a title counts only if it passes the blocklist, has no namespace (':'), and matches a pillar keyword by characters (precise); the e5 embedding only re-ranks. Tested on the 18 Dec lists: embedding-only filtering let adult sites, politicians and main pages through, so it is not used as a gate.",
  "pillars": {
   "exam-prep": [
    "TGPSC Group 2",
@@ -66,37 +66,33 @@
    "QR code"
   ]
  },
- "off_topic": [
-  "film",
-  "movie",
-  "upcoming superhero film",
-  "actor",
-  "actress",
-  "celebrity",
-  "television series",
-  "web series",
-  "reality show",
-  "music album",
-  "singer",
-  "video game",
-  "football club",
-  "cricket match",
-  "sports tournament",
-  "crime case",
-  "unsolved murder",
-  "piracy website",
-  "social media influencer",
-  "wrestler",
-  "foreign politician",
-  "military officer",
-  "ethnic group abroad",
-  "box office collection",
-  "list of films",
-  "fictional character",
-  "sportsperson",
-  "royal family abroad",
-  "court trial abroad"
- ],
+ "watch": {
+  "en.wikipedia": [
+   "Constitution_of_India",
+   "Fundamental_Rights_in_India",
+   "Directive_Principles",
+   "Preamble_to_the_Constitution_of_India",
+   "Parliament_of_India",
+   "Supreme_Court_of_India",
+   "Reserve_Bank_of_India",
+   "Indian_independence_movement",
+   "Telangana",
+   "Andhra_Pradesh",
+   "Telangana_movement",
+   "Hyderabad_State",
+   "Mughal_Empire",
+   "Indus_Valley_Civilisation",
+   "Union_budget_of_India",
+   "Indian_Space_Research_Organisation",
+   "Goods_and_Services_Tax_(India)",
+   "Panchayati_raj_in_India",
+   "Green_Revolution_in_India",
+   "Union_Public_Service_Commission",
+   "Staff_Selection_Commission",
+   "Graduate_Aptitude_Test_in_Engineering",
+   "Telangana_Public_Service_Commission"
+  ]
+ },
  "blocklist": [
   "death",
   "died",
@@ -133,6 +129,18 @@
   "massacre",
   "assassination",
   "scandal",
-  "OnlyFans"
+  "OnlyFans",
+  "xhamster",
+  "xvideos",
+  "pornhub",
+  "xnxx",
+  "main page",
+  "मुखपृष्ठ",
+  "మొదటి పేజీ",
+  "निर्वाचन",
+  "मतदाता",
+  "ఎన్నిక",
+  "casino",
+  "betting"
  ]
 }

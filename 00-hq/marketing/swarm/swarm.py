@@ -149,8 +149,9 @@ def is_closed(stages):
 def wanted(day, queue):
     """New campaigns for today: product campaigns first (only promotable products), then the weekly tips campaign."""
     have = campaign_tasks(queue)
-    active = sum(1 for st in have.values() if not is_closed(st))
-    started_today = sum(1 for st in have.values() if st.get("brief", {}).get("created", "").startswith(f"{day:%Y-%m-%d}"))
+    active = sum(1 for cid, st in have.items() if not is_closed(st) and not re.search(r"-v\d+-old$", cid))
+    started_today = sum(1 for cid, st in have.items() if not re.search(r"-v\d+-old$", cid)
+                        and st.get("brief", {}).get("created", "").startswith(f"{day:%Y-%m-%d}"))
     room = min(MAX_ACTIVE - active, NEW_PER_DAY - started_today)
     out = []
     if room <= 0:
@@ -191,6 +192,29 @@ def stage_reads(stage, camp, stages):
     return [r for r in reads if r and os.path.exists(os.path.join(ROOT, r.split("#")[0]))]
 
 
+def live_channels():
+    """Channels the autopilot can post to now (it records them each run); Telegram alone until it says more."""
+    st = autopilot.state()
+    return st.get("live_channels") or (["telegram"] if st.get("telegram_channel") else ["telegram"])
+
+
+def restart_stale(queue, log):
+    """A campaign stopped by a rejected stage gets one fresh start when the crew's playbooks change (crew.json
+    "version"), so a playbook fix is used this week instead of next. Its old tasks stay in the queue as history."""
+    ver = crew().get("version", 1)
+    for cid, stages in campaign_tasks(queue).items():
+        stop = stages.get("stopped")
+        if not stop or "cleared" in stages or stop.get("crew_version", 1) >= ver or stop.get("restarted"):
+            continue
+        old = f"{cid}-v{stop.get('crew_version', 1)}-old"
+        for t in queue:
+            if t.get("campaign") == cid:
+                t["campaign"] = old
+                t["id"] = f"{t['id']}-v{stop.get('crew_version', 1)}-old"
+        stop["restarted"] = True
+        log.append(f"~ {cid}: restarted with crew version {ver}")
+
+
 def stage_details(stage, camp, extra=""):
     if camp.get("product"):
         p = autopilot.products()["products"][camp["product"]]
@@ -200,6 +224,8 @@ def stage_details(stage, camp, extra=""):
         card = ("NO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, "
                 "no dates, no numbers. Topics (data): " + "; ".join(camp.get("topics", [])) +
                 ". Call to action: join the Kalpa Labs Telegram channel.")
+    if stage == "brief":
+        card += " Live channels (data, pick only from these): " + ", ".join(live_channels()) + "."
     base = {"brief": "Follow your SOP. Write the campaign brief for this card.",
             "proof": "Follow your SOP. The first file is the campaign brief; find its proof points in the other files.",
             "copy": "Follow your SOP. Files: the brief, then the proof notes. Write the 3 posts in the exact POST format.",
@@ -295,6 +321,7 @@ def advance(day, dry=False):
     queue = load(QUEUE, [])
     legal_q = load(LEGAL_Q, [])
     log = []
+    restart_stale(queue, log)  # before ids, so a restarted campaign can reuse its task ids
     ids = {t["id"] for t in queue}
 
     def add(t):
@@ -315,7 +342,7 @@ def advance(day, dry=False):
         camp = camp_of(stages)
         if any(t.get("status") == "rejected" for t in stages.values() if t.get("stage") in {s["stage"] for s in order}):
             queue.append({"id": f"{cid}-stopped", "world": "marketing", "status": "done", "campaign": cid, "stage": "stopped",
-                          "owner": "Lens", "title": f"Stopped: a stage was rejected 3 times ({cid})", "created": f"{day:%Y-%m-%d}T00:00:00Z"})
+                          "crew_version": crew().get("version", 1), "owner": "Lens", "title": f"Stopped: a stage was rejected 3 times ({cid})", "created": f"{day:%Y-%m-%d}T00:00:00Z"})
             log.append(f"x {cid}: stopped (a stage was rejected)")
             if not dry:
                 board_post("marketing", "blocked", cid, "a stage failed its checks 3 times; needs a human look", to="hq")
@@ -355,7 +382,7 @@ def advance(day, dry=False):
                 round_ = pack.get("round", 1)
                 if round_ >= LEGAL_ROUNDS:
                     add({"id": f"{cid}-stopped", "world": "marketing", "status": "done", "campaign": cid, "stage": "stopped",
-                         "owner": "Vidhi", "title": f"Stopped after {round_} legal reviews: needs a human ({cid})",
+                         "crew_version": crew().get("version", 1), "owner": "Vidhi", "title": f"Stopped after {round_} legal reviews: needs a human ({cid})",
                          "created": f"{day:%Y-%m-%d}T00:00:00Z"})
                     if not dry:
                         board_post("marketing", "blocked", cid, "legal still found P0/P1 after a rewrite; needs a human", to="hq")

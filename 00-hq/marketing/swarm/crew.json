@@ -1,5 +1,7 @@
 {
  "_note": "Marketing swarm crew (Akhil, 18 Dec 2026: marketing agents as a swarm that works with the legal and other agents like one company). One card per agent: what it does, its SOP, its model route (runner ROUTES), what it reads and who it may hand work to. Handoffs follow 'hands_to' only (MAST, arXiv 2503.13657: unclear handoffs are the top failure). Models per route and the evidence: research/free-models-2026-12-18.md.",
+ "version": 2,
+ "_version_note": "Bump when a playbook changes how a stage passes its checks: campaigns stopped under an older version get one fresh start (swarm.restart_stale).",
  "agents": {
   "Sutradhar": {"role": "Campaign strategist", "sop": "mkt-strategist", "kind": "reasoning", "hands_to": ["Scout"], "asks": ["advisory"]},
   "Scout": {"role": "Proof researcher", "sop": "mkt-researcher", "kind": "reasoning", "hands_to": ["Kavi"]},

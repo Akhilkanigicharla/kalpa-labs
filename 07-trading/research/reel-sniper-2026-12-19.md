@@ -60,6 +60,23 @@ dollars and drawdown at most 10% higher). A fail changes nothing.
 Code: `research/reel_sniper.py`, tests `tests/test_reel_sniper.py` (6 pass), run by `.github/workflows/reel-sniper-replay.yml`
 on the research branch.
 
-## 2. Result
+## 2. Result (run 18 Dec 2026 UTC, workflow run 50362670381; rules pushed first in `be8ac29`)
 
-(filled after the run)
+**Fails: 1,926 trades (2.1 a week), 50.2% wins, -0.063R a trade** (before 2018 -0.080, after -0.048, last two years
+-0.021, doubled spread -0.122). Buys -0.066R on 1,026, sells -0.060R on 900: neither side works.
+
+| Trial | Trades | Wins | Avg R | Before / after 2018 | Last 2 years | Doubled spread | Verdict |
+|---|---|---|---|---|---|---|---|
+| T0056 reel, 3 steps (judged) | 1,926 | 50.2% | -0.063 | -0.080 / -0.048 | -0.021 | -0.122 | fails A401 |
+| T0057 only 3R or more (info) | 231 | 23.4% | -0.095 | -0.023 / -0.142 | +0.115 | -0.194 | fails |
+| T0058 1H sweep alone (info) | 2,036 | 51.9% | -0.072 | -0.076 / -0.070 | -0.039 | -0.150 | fails |
+
+What it means:
+- The 15M and 5M steps add almost nothing: -0.063R against -0.072R for the 1H sweep alone.
+- The reel's "1:4" picture is the exception: only 231 of 1,926 trades had a target 3R or more away, and those won
+  23.4% for -0.095R.
+- Money test (info only, step 1 failed): v1.6 alone $21,926 (max drawdown $8,178); v1.6 plus these trades $13,748
+  (max drawdown $7,373). It would cost the bot about $8,200 over the test years.
+
+Nothing changes in the bot. Trade list: `research/validation/reel-sniper-trades-2009-2026.csv`; report:
+`reports/reel-sniper-2026-12-19.json`.

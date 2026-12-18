@@ -5,3 +5,4 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 | When (UTC) | Team | What | Item | For | Note |
 |---|---|---|---|---|---|
 | 2026-12-18T05:51 | marketing | start | M-tips-b3-2026w51 |  | campaign started for tips, b3 |
+| 2026-12-18T08:53 | marketing | handoff | M-tips-b3-2026w51-proof | Scout | Sutradhar -> Scout |

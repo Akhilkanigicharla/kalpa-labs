@@ -184,7 +184,7 @@
   "kind": "mkt_research",
   "title": "Audience notes: M-tips-b3-2026w51b",
   "details": "Follow your SOP. Write the audience notes for this card from the files only.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): A simple daily study routine for working aspirants; How to keep a study streak when you miss a day; Recall practice: close the book and write what you remember. Call to action: join the Kalpa Labs Telegram channel.\nTREND IDEAS (data from Nadi, the trend radar; use one only if a helpful study tip fits it; never state it as news): Staff Selection Commission; Graduate Aptitude Test in Engineering; Fundamental Rights in India; ChatGPT; भारत का संविधान.\nEXAMS COMING UP (Kalpa's checked calendar; for topic choice only, do not print dates): GATE 2027 CS; UPSC CSE 2027.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-18T00:00:00Z",
   "campaign": "M-tips-b3-2026w51b",
   "stage": "audience",
@@ -204,16 +204,16 @@
    "00-hq/marketing/gtm/README.md",
    "00-hq/marketing/CONTENT-PLAN.md"
   ],
-  "updated": "2026-12-18T14:47:36Z",
+  "updated": "2026-12-18T14:50:34Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "openai/gpt-oss-120b",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 2,
-   "complete": 2,
-   "rules": 4
+   "accuracy": 3,
+   "usefulness": 3,
+   "complete": 3,
+   "rules": 3
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- Mark every assumption or pain point that isn’t in the repo (e.g., “forgetting what was read earlier in the week”, “balancing working hours”) as **UNVERIFIED** or remove them.\n- Fill in the missing BotBhai section (add audience description, offer details, CTA, hashtags, etc.) so the note is complete.\n- Ensure no price or “on sale” language appears; only use “opens soon” or “free pilot” as per company facts.\n- Add the required language variations (Telugu, Hindi, Tenglish, Hinglish) for each bullet point.\n- Cross‑check each factual claim against the repository files; if a claim cannot be verified, label it **UNVERIFIED**."
+  "output": "00-hq/knowledge/M-tips-b3-2026w51b-audience.md"
  }
 ]

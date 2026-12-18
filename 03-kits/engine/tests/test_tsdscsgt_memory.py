@@ -548,3 +548,22 @@ def test_memory_notes_for_part_viii_lines_16_to_20():
         assert fact in text, fact
     assert "DIKSHA launched 5 Sep 2017" in DOC["review"]["source"] and "1655703" in DOC["review"]["source"]
     assert "Part VIII lines 16-20 done 18 Dec 2026" in DOC["review"]["open"]
+
+
+def test_memory_notes_for_part_viii_lines_21_to_25():
+    method = KIT["papers"][0]["sections"][7]
+    assert [n["topic"] for n in DOC["notes"][164:169]] == method["topics"][20:25]
+    for n in DOC["notes"][164:169]:
+        assert 120 <= len(n["en"]) <= 1200 and 60 <= len(n["te"]) <= 1200 and re.search(r"[ఀ-౿]", n["te"]), n["topic"][:50]
+        assert not re.search(r"[ऀ-ॿ]", n["te"]) and "UNVERIFIED" not in n["en"] + n["te"], n["topic"][:50]
+        nums = re.findall(r"\d+", n["en"])
+        assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
+    text = " ".join(n["en"] for n in DOC["notes"][164:169])
+    for fact in ("Benjamin Peirce (1870)", "counter-example", "Sulba Sutra", "499 at age 23", "62832/20000 = 3.1416",
+                 "Brahmasphutasiddhanta (628)", "Siddhanta Siromani (1150)", "22 December 1887", "1729",
+                 "concrete operational (7 to 11", "zone of proximal development", "ELPS", "1984",
+                 "Bloom's taxonomy (1956)", "revision (2001)", "metacognitive", "reasoning and proof",
+                 "analytic", "H.E. Armstrong", "5E", "Mathematisation"):
+        assert fact in text, fact
+    assert "Bloom 1956" in DOC["review"]["source"] and "62832/20000" in DOC["review"]["source"]
+    assert "Part VIII lines 21-25 done 18 Dec 2026" in DOC["review"]["open"]

@@ -2386,18 +2386,17 @@
   "created": "2026-12-19T00:00:00Z",
   "recurring": "scorecard",
   "playbook": "research-synthesist",
-  "updated": "2026-12-18T19:20:24Z",
+  "updated": "2026-12-18T19:24:35Z",
   "kind": "extract",
   "model": "gemini-3.5-flash-lite",
-  "vmodel": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 3,
+   "accuracy": 5,
+   "usefulness": 2,
    "complete": 3,
    "rules": 5
   },
-  "tries": 1,
-  "vigil_notes": "FIX:\n- Mark the “Best‑moving world” and “Stuck world” statements as UNVERIFIED assessments (or remove them) because they are not proven by repo files.\n- Indicate that the revenue file appears empty as UNVERIFIED, unless you can verify its contents.\n- If any numbers become available, replace the “no data” placeholders with actual figures; otherwise keep the placeholders but note they are UNVERIFIED.\n- Ensure no invented pricing or sale language is added.\n- Keep the table format but add a brief note that data is currently unavailable pending metric collection.",
-  "last_error": "vigil unavailable"
+  "tries": 2,
+  "vigil_notes": "FIX:\n- Replace \"UNVERIFIED\" with \"0\" or \"N/A\" for empty data fields to improve clarity.\n- Clarify that \"Pending audit\" for Launch Board Status is an assumption, as the repo only lists checks, not their current pass/fail state.\n- Add a note that \"Rupees Received\" is 0 for all worlds based on the empty `received.csv`, rather than just \"no data\".\n- Specify which \"worlds\" are being tracked (b1, b3, b5, HQ) to ensure alignment with the task's \"per world\" requirement.\n- Remove the \"Evidence Summary\" section if it contains speculative assessments not backed by data, or mark all points as UNVERIFIED explicitly."
  }
 ]

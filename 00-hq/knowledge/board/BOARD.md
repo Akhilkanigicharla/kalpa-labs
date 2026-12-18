@@ -14,3 +14,5 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 | 2026-12-18T15:23 | marketing | start | M-b3-tracker-2026w51 | advisory | campaign started for b3-tracker on Akhil's ask (passed the production-grade check, PR 120) |
 | 2026-12-18T15:50 | marketing | handoff | M-tips-b3-2026w51b-proof | Scout | Sutradhar -> Scout |
 | 2026-12-18T16:16 | marketing | handoff | M-tips-b3-2026w51b-hooks | Ankush | Scout -> Ankush |
+| 2026-12-18T16:18 | marketing | handoff | M-tips-b3-2026w51b-copy | Kavi | Ankush -> Kavi |
+| 2026-12-18T16:18 | marketing | blocked | M-b3-tracker-2026w51 | hq | a stage failed its checks 3 times; needs a human look |

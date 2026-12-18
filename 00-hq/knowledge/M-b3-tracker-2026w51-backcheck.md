@@ -1,0 +1,10 @@
+# M-b3-tracker-2026w51-backcheck · Meaning check of the Telugu and Hindi posts: M-b3-tracker-2026w51
+
+_Agent: Setu · model qwen/qwen3.8-27b · Vigil: PASS (gemini-3.5-flash-lite, accuracy 5/5 usefulness 5/5 complete 5/5 rules 5/5) · 2026-12-18T22:24:26Z · status: needs Akhil/Claude review_
+
+POST 1 TE: OK | back: Do not waste hours organizing a study plan; instantly know how many days are needed per topic. Use a free study tracker for Telugu state and central exams to break long official syllabus into daily portions. Available in Telugu, English, and Hindi. Free, no sign-up, works offline.
+POST 1 HI: OK | back: Instead of spending hours making a study plan, determine days per subject instantly. Break long official syllabus into small daily portions. Use a free study tracker for Telugu state and central exams, available in Telugu, English, and Hindi. Free, no sign-up, works offline.
+POST 2 TE: OK | back: How do you manage spaced revision after 1, 3, 7, and 21 days? Stay on track with steady revisions. Use a free study tracker for Telugu state and central exams. Available in Telugu, English, and Hindi. Provides days per topic if time is available, otherwise a simple warning. Free, no sign-up, works offline.
+POST 2 HI: OK | back: How to manage spaced revision after 1, 3, 7, and 21 days? Move forward with continuous revision that helps you stay on track. Use a free study tracker for Telugu state and central exams, available in Telugu, English, and Hindi, which gives days per subject if time is available and a plain warning if not. Free, no sign-up, works offline.
+POST 3 TE: OK | back: Instead of using a complex app, use a free offline study tool. Get long official syllabus in daily portions via a free study tracker for Telugu state and central exams. Available in Telugu, English, and Hindi. Free, no sign-up, works offline.
+POST 3 HI: OK | back: Instead of using a complex app, use a free offline study tool. Get long official syllabus in small daily portions with a free study tracker for Telugu state and central exams, available in Telugu, English, and Hindi. Free, no sign-up, works offline.

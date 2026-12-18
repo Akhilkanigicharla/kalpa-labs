@@ -1,0 +1,45 @@
+{
+ "T0050 sweep of Asian range, target other side (judged)": {
+  "trades": 1321,
+  "per_week": 1.4,
+  "win": 0.322,
+  "r": -0.112,
+  "r_h1": -0.086,
+  "r_h2": -0.132,
+  "r_recent": -0.349,
+  "usd": -804.0,
+  "buys": [
+   645,
+   -0.118
+  ],
+  "sells": [
+   676,
+   -0.107
+  ],
+  "r_stress": -0.201,
+  "passed": false,
+  "signals": 3224
+ },
+ "T0051 same entry, fixed 2R target (info)": {
+  "trades": 1321,
+  "per_week": 1.4,
+  "win": 0.313,
+  "r": -0.086,
+  "r_h1": -0.033,
+  "r_h2": -0.126,
+  "r_recent": -0.296,
+  "usd": -793.0,
+  "buys": [
+   645,
+   -0.111
+  ],
+  "sells": [
+   676,
+   -0.063
+  ],
+  "r_stress": -0.16,
+  "passed": false,
+  "signals": 3224
+ },
+ "verdict": "fails A401"
+}

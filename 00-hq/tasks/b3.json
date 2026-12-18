@@ -3084,9 +3084,9 @@
  {
   "world": "b3",
   "priority": "P2",
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-17T17:10:00Z",
-  "tries": 2,
+  "tries": 3,
   "kind": "long",
   "context_chars": 30000,
   "id": "K430",
@@ -3097,21 +3097,21 @@
   ],
   "title": "A418 goldfish review: TS DSC SGT Part VIII Telugu methodology memory notes 1-5 (a B.Ed Telugu methods lecturer's read)",
   "details": "The excerpt holds 5 notes (language, origin theories and families; objectives, MLLs, academic standards, three-language formula; LSRW skills, barriers, special needs; curriculum, textbook, annual/unit/period plans; TLM, language lab, library, reference books), each with 'en' and 'te'. Read as a B.Ed Telugu methods lecturer (TS DSC SGT level). Write exactly 5 numbered rows, one per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu is not natural or does not match the English. Do not invent errors; write ok when it is right.",
-  "updated": "2026-12-18T01:20:54Z",
+  "updated": "2026-12-18T01:34:45Z",
   "model": "gemini-3.5-flash-lite",
-  "vmodel": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
   "scores": {
    "accuracy": 2,
-   "usefulness": 2,
-   "complete": 2,
-   "rules": 2
+   "usefulness": 3,
+   "complete": 3,
+   "rules": 5
   },
-  "vigil_notes": "FIX:\n- Remove or mark as UNVERIFIED the invented phrase “Telugu natural and matches English” in each row.\n- Add a brief review of the “A418 goldfish” as requested by the task (e.g., description, pros, cons, rating).\n- Ensure each verification note cites the correct line range from the repo (e.g., L729‑L736, L737‑L743, etc.) without extra commentary.\n- Limit the table to five rows as required, but include a summary section after the table that addresses the lecturer’s perspective on the memory notes.\n- Keep the language plain English and avoid any promotional or pricing language."
+  "vigil_notes": "FIX:\n- Remove \"UNVERIFIED\" tags; all facts are present in the provided REPO FILES.\n- Add a disclaimer that the \"4/5\" rating is a subjective opinion, not a verified fact.\n- Clarify that \"Limited depth on specific regional dialect variations\" is a critique of the notes' scope, not a factual error in the source data.\n- Ensure the \"Description\" explicitly states these are memory notes for exam preparation, not a full textbook.\n- Verify that the \"Cons\" section does not imply the source material is factually incorrect, only that it is concise."
  },
  {
   "world": "b3",
   "priority": "P2",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-17T18:50:00Z",
   "tries": 2,
   "kind": "long",
@@ -3124,16 +3124,16 @@
   ],
   "title": "A418 goldfish review: TS DSC SGT Part VIII memory notes 6-10 (Telugu CCE; English history, objectives, multilingualism, phonetics)",
   "details": "The excerpt holds 5 notes (CCE in Telugu; history, nature, ESL principles and problems of English; objectives of teaching English; multilingualism with Census 2011 figures; English phonetics, 44 sounds), each with 'en' and 'te'. Read as a D.El.Ed/B.Ed English and Telugu methods lecturer (TS DSC SGT level). Write exactly 5 numbered rows, one per note: n | topic (first 40 chars) | ok or wrong | wrong phrase (quoted) | correct fact | source. Also say if the Telugu is not natural or does not match the English. Do not invent errors; write ok when it is right.",
-  "updated": "2026-12-18T01:22:12Z",
+  "updated": "2026-12-18T01:36:06Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "qwen/qwen3.8-27b",
   "scores": {
    "accuracy": 5,
-   "usefulness": 2,
-   "complete": 2,
+   "usefulness": 5,
+   "complete": 5,
    "rules": 5
   },
-  "vigil_notes": "FIX:\n- Draft is a metadata table, not memory notes; rewrite as study content.\n- Include the Telugu CCE text from the repo for the Telugu section.\n- Include English history, objectives, multilingualism, and phonetics details.\n- Format as 5 short lists per topic for easy revision.\n- Ensure Telugu and English content are distinct and complete."
+  "output": "00-hq/knowledge/K431.md"
  },
  {
   "world": "b3",

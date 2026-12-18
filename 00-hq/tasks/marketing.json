@@ -472,7 +472,7 @@
   "kind": "mkt_script",
   "title": "Carousel script: M-tips-b3-2026w51b",
   "details": "Follow your SOP. The first file holds the English posts; turn POST 1 into one carousel script.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): A simple daily study routine for working aspirants; How to keep a study streak when you miss a day; Recall practice: close the book and write what you remember. Call to action: join the Kalpa Labs Telegram channel.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-18T00:00:00Z",
   "campaign": "M-tips-b3-2026w51b",
   "stage": "carousel",
@@ -491,17 +491,17 @@
    "00-hq/knowledge/M-tips-b3-2026w51b-proof.md",
    "00-hq/knowledge/M-tips-b3-2026w51b-brief.md"
   ],
-  "updated": "2026-12-18T16:30:30Z",
+  "updated": "2026-12-18T16:32:44Z",
   "model": "gemini-3.5-flash-lite",
-  "vmodel": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
   "scores": {
-   "accuracy": 5,
+   "accuracy": 4,
    "usefulness": 4,
-   "complete": 5,
-   "rules": 4
+   "complete": 4,
+   "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- Remove the word “today” from slide 6 (and the caption if present) to avoid a date reference."
+  "output": "00-hq/knowledge/M-tips-b3-2026w51b-carousel.md"
  },
  {
   "id": "M-tips-b3-2026w51b-reel",
@@ -512,7 +512,7 @@
   "kind": "mkt_reel",
   "title": "Reel script: M-tips-b3-2026w51b",
   "details": "Follow your SOP. The first file holds the English posts; turn POST 1 into one reel script.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): A simple daily study routine for working aspirants; How to keep a study streak when you miss a day; Recall practice: close the book and write what you remember. Call to action: join the Kalpa Labs Telegram channel.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-18T00:00:00Z",
   "campaign": "M-tips-b3-2026w51b",
   "stage": "reel",
@@ -530,7 +530,17 @@
    "00-hq/knowledge/M-tips-b3-2026w51b-copy.md",
    "00-hq/knowledge/M-tips-b3-2026w51b-proof.md",
    "00-hq/knowledge/M-tips-b3-2026w51b-brief.md"
-  ]
+  ],
+  "updated": "2026-12-18T16:34:34Z",
+  "model": "gemini-4-hydrogen",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-tips-b3-2026w51b-reel.md"
  },
  {
   "id": "M-tips-b3-2026w51b-image",
@@ -615,6 +625,33 @@
   "read": [
    "00-hq/knowledge/M-tips-b3-2026w51b-copy.md",
    "00-hq/knowledge/M-tips-b3-2026w51b-brief.md"
+  ]
+ },
+ {
+  "id": "M-b3-tracker-2026w51-competitor",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Pratidwandi",
+  "playbook": "mkt-competitor",
+  "kind": "mkt_research",
+  "title": "Competitor notes: M-b3-tracker-2026w51",
+  "details": "Follow your SOP. Compare only what our own research files say about other options; no web search.\nPRODUCT CARD (data): Free exam study tracker - A free study tracker for Telugu state and central exams, in Telugu, English and Hindi. Link: https://kalpalabs.dpdns.org/kits/app/. It passed Kalpa's production-grade check.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2026-12-18T00:00:00Z",
+  "campaign": "M-b3-tracker-2026w51",
+  "stage": "competitor",
+  "round": 1,
+  "product": "b3-tracker",
+  "camp_world": "b3",
+  "topics": [],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/M-b3-tracker-2026w51-audience.md",
+   "03-kits/PLAN.md",
+   "00-hq/marketing/gtm/README.md",
+   "03-kits/research/a151-exam-market.md",
+   "03-kits/research/market-teardown-2026-12-04.md"
   ]
  }
 ]

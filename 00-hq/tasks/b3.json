@@ -3521,18 +3521,18 @@
   ],
   "created": "2026-12-19T00:00:00Z",
   "recurring": "goldfish",
-  "updated": "2026-12-18T18:54:53Z",
+  "updated": "2026-12-18T19:19:11Z",
   "kind": "review",
-  "model": "gemini-3.8-flash",
+  "model": "openai/gpt-oss-120b",
   "vmodel": "qwen/qwen3.8-27b",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 3,
+   "accuracy": 4,
+   "usefulness": 4,
    "complete": 3,
-   "rules": 2
+   "rules": 5
   },
-  "tries": 1,
-  "vigil_notes": "FIX:\n*   Mark GATE/UPSC dates as UNVERIFIED (not in repo files).\n*   Remove \"early-bird ₹99\" (contradicts locked ₹199 price).\n*   Correct \"Razorpay live\" claim to \"opens soon\" (payments not live).\n*   Align TGPSC kit names with COMPANY FACTS (Group 2/3).\n*   State institute pricing (₹99/copy, 30 min) explicitly."
+  "tries": 2,
+  "vigil_notes": "FIX:\n*   Mark GATE and UPSC exam dates as UNVERIFIED (not in repo files).\n*   Remove \"early-bird ₹99\" (contradicts locked price of ₹199).\n*   Change \"Razorpay Payment Page\" to \"opens soon\" (payment not live).\n*   Add institute pricing (₹99/copy, min 30) to the bulk section.\n*   Specify \"TGPSC Group 2/3\" instead of generic \"Group kit\"."
  },
  {
   "id": "R-b3-enhance-20261219",
@@ -3541,12 +3541,23 @@
   "owner": "Pixel",
   "title": "Weekly: 3 customer-visible improvements for 03-kits",
   "details": "From the UX check and README, pick 3 improvements a real customer on a 390 px phone would notice (clearer copy, empty/loading/error states, fewer taps, Telugu/Hindi support). Each: what to change, where, and how to test it on a phone. No new colours or fonts (Kalpa design system).",
-  "status": "todo",
+  "status": "review",
   "read": [
    "03-kits/design/ux-check.md",
    "03-kits/README.md"
   ],
   "created": "2026-12-19T00:00:00Z",
-  "recurring": "enhance"
+  "recurring": "enhance",
+  "updated": "2026-12-18T19:21:01Z",
+  "kind": "indic",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b3-enhance-20261219.md"
  }
 ]

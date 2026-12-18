@@ -238,5 +238,89 @@
   },
   "tries": 2,
   "output": "00-hq/knowledge/D-C122.md"
+ },
+ {
+  "id": "R-advisory-promotion-20261219",
+  "world": "advisory",
+  "priority": "P1",
+  "owner": "Prachar",
+  "title": "Promotion review: which free channel brings the first paying customers (Saturday)",
+  "details": "Follow your SOP. Rank channels by the numbers in the files, not by hope; flag any step that breaks Kalpa rules.",
+  "status": "todo",
+  "read": [
+   "00-hq/marketing/gtm/README.md",
+   "00-hq/SOFT-LAUNCH.md",
+   "00-hq/marketing/CONTENT-PLAN.md"
+  ],
+  "created": "2026-12-19T00:00:00Z",
+  "recurring": "promotion",
+  "playbook": "growth-analyst",
+  "kind": "advice",
+  "context_chars": 20000,
+  "updated": "2026-12-18T19:25:16Z",
+  "model": "gemini-3.8-flash",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "source https://rera.telangana.gov.in is not in the files given; cite only links that appear there (no invented URLs)"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- source https://rera.telangana.gov.in is not in the files given; cite only links that appear there (no invented URLs)",
+  "last_error": "vigil unavailable"
+ },
+ {
+  "id": "D-C121",
+  "world": "advisory",
+  "priority": "P1",
+  "owner": "Mantri",
+  "playbook": "decision-brief",
+  "kind": "advice",
+  "title": "Decision brief for C121: b7 · (decision, 2 min, after the demo weeks in C118) 12h bot on E8: the replay p",
+  "details": "Akhil's open decision C121 is the first file (ROADMAP.md line 504). Follow your SOP: data from the files only, bull vs bear, pre-mortem, then RECOMMEND / DON'T / INSUFFICIENT DATA. Advice only.",
+  "read": [
+   "00-hq/ROADMAP.md#L504-L504",
+   "07-trading/research/reel-quant-checklist-2026-12-18.md"
+  ],
+  "context_chars": 16000,
+  "status": "review",
+  "created": "2026-12-19T00:00:00Z",
+  "source_task": "C121",
+  "updated": "2026-12-18T18:55:26Z",
+  "model": "gemini-3.8-flash",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/D-C121.md"
+ },
+ {
+  "id": "D-C120",
+  "world": "advisory",
+  "priority": "P1",
+  "owner": "Mantri",
+  "playbook": "decision-brief",
+  "kind": "advice",
+  "title": "Decision brief for C120: b7 · (decision, 2 min) Brain bot on E8 rules: the replay failed 162 of 162 chall",
+  "details": "Akhil's open decision C120 is the first file (ROADMAP.md line 503). Follow your SOP: data from the files only, bull vs bear, pre-mortem, then RECOMMEND / DON'T / INSUFFICIENT DATA. Advice only.",
+  "read": [
+   "00-hq/ROADMAP.md#L503-L503",
+   "07-trading/research/reel-quant-checklist-2026-12-18.md"
+  ],
+  "context_chars": 16000,
+  "status": "review",
+  "created": "2026-12-19T00:00:00Z",
+  "source_task": "C120",
+  "updated": "2026-12-18T19:22:47Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/D-C120.md"
  }
 ]

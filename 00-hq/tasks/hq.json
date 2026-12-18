@@ -2367,5 +2367,36 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/R-hq-goldfish-20261218.md"
+ },
+ {
+  "id": "R-hq-scorecard-20261219",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Ganaka",
+  "title": "Weekly scorecard: sign-ups, pilots, paid customers and rupees per world",
+  "details": "From the files given, write a table per world: free sign-ups, pilots, paid customers, rupees received this week and last week, and the launch board status. Use only numbers in the files; write 'no data' where a file has none and name the file that would hold it. Then 3 lines: the best-moving world, the stuck world, and the missing measurement that matters most.",
+  "status": "todo",
+  "read": [
+   "00-hq/revenue/received.csv",
+   "00-hq/launch/readiness.json",
+   "00-hq/leads/README.md",
+   "00-hq/status/worlds.json",
+   "00-hq/marketing/gtm/README.md"
+  ],
+  "created": "2026-12-19T00:00:00Z",
+  "recurring": "scorecard",
+  "playbook": "research-synthesist",
+  "updated": "2026-12-18T19:24:35Z",
+  "kind": "extract",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 2,
+   "complete": 3,
+   "rules": 5
+  },
+  "tries": 2,
+  "vigil_notes": "FIX:\n- Replace \"UNVERIFIED\" with \"0\" or \"N/A\" for empty data fields to improve clarity.\n- Clarify that \"Pending audit\" for Launch Board Status is an assumption, as the repo only lists checks, not their current pass/fail state.\n- Add a note that \"Rupees Received\" is 0 for all worlds based on the empty `received.csv`, rather than just \"no data\".\n- Specify which \"worlds\" are being tracked (b1, b3, b5, HQ) to ensure alignment with the task's \"per world\" requirement.\n- Remove the \"Evidence Summary\" section if it contains speculative assessments not backed by data, or mark all points as UNVERIFIED explicitly."
  }
 ]

@@ -1,4 +1,4 @@
-"""T0056 ICT Asian-range sweep (Akhil's 18 Dec 2026 reel): the day rule on hand-made 5-minute London bars. Asian range
+"""T0059 ICT Asian-range sweep (Akhil's 18 Dec 2026 reel): the day rule on hand-made 5-minute London bars. Asian range
 is 100-110 in every case."""
 import sys
 from pathlib import Path

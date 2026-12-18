@@ -1,5 +1,5 @@
 {
- "T0056 sweep of Asian range, target other side (judged)": {
+ "T0059 sweep of Asian range, target other side (judged)": {
   "trades": 1321,
   "per_week": 1.4,
   "win": 0.322,
@@ -20,7 +20,7 @@
   "passed": false,
   "signals": 3224
  },
- "T0057 same entry, fixed 2R target (info)": {
+ "T0060 same entry, fixed 2R target (info)": {
   "trades": 1321,
   "per_week": 1.4,
   "win": 0.313,

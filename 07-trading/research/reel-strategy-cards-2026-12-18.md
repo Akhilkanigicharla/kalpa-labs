@@ -1,4 +1,4 @@
-# Reel check 18 Dec 2026: "Not a single weak strategy" (8 strategy cards) (A502, T0056-T0057)
+# Reel check 18 Dec 2026: "Not a single weak strategy" (8 strategy cards) (A502, T0059-T0060)
 
 Asked by Akhil 18 Dec 2026 (Instagram reel DhAw1aUzi96, creator trade_with_ritz, verified, tagged "AI content" by
 Instagram, posted 16 Dec, about 800 likes and 41,500 plays on 18 Dec). Research only, not investment advice; the demo
@@ -32,7 +32,7 @@ behind it in the reel.
 | 3 Order flow imbalance | **Cannot be built honestly** | `07-trading/CLAUDE.md` gotcha and `research/order-block-terminal-2026-12-10.md`: spot gold CFDs give tick volume only, no real traded volume or order book, so OFI/CVD for XAUUSD would be made up | Skip |
 | 4 Liquidity sweep + reclaim | Tested, **fails**; nearby SMC setups in the bot | A456 PDL sweep (-0.055R); T0046 reel OTE sweep + CHoCH (-0.010R, 5,014 trades, `reel-ote-2026-12-17.md`); bot has MSNR, Friend SMC M15, Order block strong; `CLiquidityEngine.mqh` tracks PDH/PDL and sweeps | Nothing new |
 | 5 VWAP mean reversion | **In the bot, switched off** | `CMixEngine.mqh` setup "VWAP fail M5" (A491, `inp_W_VwapFail = 0`); `brain-all-2026-12-12.md`: -0.075R on the MetaQuotes list, "It stays off" | Nothing new |
-| 6 ICT Asian range sweep | **Partly**: one Asia variant tested, the London sweep of the Asian range is not | A466 `validation/asia-eq-2026-12-10.md`: sweep inside the Asia session back to yesterday's midpoint, -0.158R, 393 trades, fails; `CLiquidityEngine.mqh` already computes Asian high/low | **The one gap: tested below (T0056)** |
+| 6 ICT Asian range sweep | **Partly**: one Asia variant tested, the London sweep of the Asian range is not | A466 `validation/asia-eq-2026-12-10.md`: sweep inside the Asia session back to yesterday's midpoint, -0.158R, 393 trades, fails; `CLiquidityEngine.mqh` already computes Asian high/low | **The one gap: tested below (T0059)** |
 | 7 CRT | Tested on gold, **fails** | `reports/reel-methods-2026-12-07.json`: CRT 15m + 1m MSS 26,260 trades, -0.095R, both halves negative; code `research/reel_methods.py` `crt` | Nothing new |
 | 8 Stat mean reversion / pairs | Mean reversion tested, **fails**; pairs skipped | Bollinger M5/M15 rows 5-7 of `new-families-2026-12-05.md` (-0.022R to -0.048R); pairs skipped in `reel-quant-checklist-2026-12-18.md` (the bot trades one symbol) | Nothing new |
 
@@ -40,7 +40,7 @@ Other Kalpa worlds (exam kits, Tab Lifeboat, deals, agents, micro-apps, marketin
 trading content only. A content angle for the kits was considered and dropped: SEBI rule in root `CLAUDE.md` rule 4
 (no tips or signals for others).
 
-## 2. Rules for the one gap, written before any result (T0056 judged, T0057 info; study count before: 49 rows)
+## 2. Rules for the one gap, written before any result (T0059 judged, T0060 info; study count before: 49 rows)
 
 Gold M1 2009-2026 (public OANDA 1-minute file, the same download as the reel-OTE replay), server time = New York + 7 h.
 
@@ -51,10 +51,10 @@ Gold M1 2009-2026 (public OANDA 1-minute file, the same download as the reel-OTE
   sweep; only that side is traded that day. The trigger is the first 5-minute bar from the sweep on that closes back
   inside the range (below the Asian high for a short, above the Asian low for a long). Same-bar wick sweeps count.
 - **Order**: enter at the next minute's open; stop = the sweep extreme (highest high from sweep to trigger for a short,
-  lowest low for a long) +/- $0.10; **T0056 target = the other side of the Asian range** (the card's "liquidity
+  lowest low for a long) +/- $0.10; **T0059 target = the other side of the Asian range** (the card's "liquidity
   target"); exit at 23:45 server if neither is hit. Skip if the stop is under $1.50 (as every lab test) or the target
   is not beyond the entry. One trade at a time, the live news/session gates, spread $0.20 (A408 simulator).
-- **T0057 (info only)**: the same entries with a fixed 2R target.
+- **T0060 (info only)**: the same entries with a fixed 2R target.
 - **Pass (A401)**: at least 200 trades; average R above zero before and after 1 Jan 2018, over the last two years, and
   with the spread doubled to $0.40. A pass earns the money test against v1.6 and then Akhil's yes before anything
   touches the bot; a fail changes nothing.
@@ -64,13 +64,13 @@ Code: `research/reel_ict_asia.py` (day rule unit-tested in `tests/test_reel_ict_
 
 ## 3. Result
 
-Numbering note (18 Dec, later): these trials were run as T0050-T0051 and appear under those names in the replay run's log; another reel test took T0050-T0055 on main first, so they are renumbered T0056-T0057 here. Rules and results are unchanged.
+Numbering note (18 Dec, later): these trials were run as T0050-T0051 and appear under those names in the replay run's log; another reel test took T0050-T0055 on main first, and T0056-T0058 after that, so they are renumbered T0059-T0060 here. Rules and results are unchanged.
 
 Run 18 Dec 2026 (GitHub Actions run 50202778520; rules pushed first in `6a68805`, report committed back in `dfefb64`).
 
-**Fails, clearly. T0056: 1,321 trades (1.4 a week), 32.2% wins, -0.112R a trade** (before 2018 -0.086, after -0.132,
+**Fails, clearly. T0059: 1,321 trades (1.4 a week), 32.2% wins, -0.112R a trade** (before 2018 -0.086, after -0.132,
 last two years -0.349, doubled spread -0.201; buys 645 at -0.118, sells 676 at -0.107; -$804 at 0.01 lot).
-T0057 (fixed 2R, info): -0.086R, last two years -0.296R, also fails.
+T0060 (fixed 2R, info): -0.086R, last two years -0.296R, also fails.
 
 Every slice is negative and the last two years are the worst, so this is not a near miss to tune. On gold, a London
 move through the Asian high or low that closes back inside is more often a real break than a "Judas" fake-out: the

@@ -47,8 +47,9 @@ main.wrap{padding-bottom:64px}
 .crumb{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin-top:8px;font-size:14px;font-weight:600;text-decoration:none}
 .crumb .ic{width:16px;height:16px}
 /* type: 36 h1, 28 h2, 18 h3, 18 lead, 16 body, 14 small, 13 meta */
-h1{font:400 36px/1.15 var(--f-display);margin:16px 0 8px}
-h2{font:400 28px/1.2 var(--f-display);margin:56px 0 12px}
+h1{font:400 36px/1.15 var(--f-display);margin:16px 0 8px;text-wrap:balance}
+h2{font:400 28px/1.2 var(--f-display);margin:56px 0 12px;text-wrap:balance}
+.first{margin-top:40px}
 h3,.h3{font:700 18px/1.3 var(--f-body);margin:0}
 p{margin:12px 0}
 .sub{margin:0;color:var(--muted)}
@@ -244,6 +245,12 @@ def pay(kind, label, kit=None, base=None):
     return f'<p class="soon">Payment page opens soon. {hear}</p>'
 
 
+def pay_more(*a, **k):
+    """pay() for the second offer on a page: while payments are closed, one short line instead of the full notice again."""
+    out = pay(*a, **k)
+    return '<p class="soon">Payment page opens soon.</p>' if 'class="soon"' in out else out
+
+
 def mini(te):
     url = CFG["telegram_url"]
     line = f'<span class="te" lang="te">{TE["mini"]}</span>' if te else ""
@@ -374,14 +381,14 @@ def kit_page(d, base):
     f"<b>Tracker:</b> a Google Sheet copy plus a phone page; tick topics and see % done per subject.{t('track')}",
     f"<b>Exam-date alerts:</b> {alerts} ({CFG.get('dates_note', {}).get(d['id']) or (f'{conf} official dates so far; {_h(d['body'])} can still change them' if conf else 'no official date is out yet')}). We add or update a date when {_h(d['body'])} publishes it.{t('alert')}"])}
 <section class="card offer quiet" aria-labelledby="bundle-h"><div class="ph"><div><h2 class="h3" id="bundle-h">All kits bundle</h2><p class="m">Every kit in the shop, one payment.</p></div>
-<p class="price sm">{rupees(p['bundle'])}</p></div>{pay('bundle', 'Buy the bundle', base=base)}<p class="note">{BY_MAIL}</p></section>
+<p class="price sm">{rupees(p['bundle'])}</p></div>{pay_more('bundle', 'Buy the bundle', base=base)}<p class="note">{BY_MAIL}</p></section>
 <h2>Mock tests: use the free ones</h2><p class="prose">Mock-test passes stop working when they expire. We do not sell mock tests. Take free mocks wherever you like and log your scores in the kit's mock sheet.{t('mock')}</p>
 <ul class="links">{mock_html}<li><a href="{_h(d['official_site'])}" rel="noopener" target="_blank"><span>Official site</span>{OUT}</a></li></ul>
 <p class="note">The syllabus PDF comes from {_h(d['body'])}. {_h(CFG.get('papers_note', {}).get(d['id'], ''))} Kalpa is not linked to any mock-test company.</p>
 {mini(te)}
 <h2>Official dates in the kit</h2><ul class="dates">{dates}</ul>
 <p class="note">Dates checked {_h(d['checked_on'])}. OFFICIAL dates come from the official site and can still be changed by it; the rest are shown as not announced until they are.</p>
-<h2>For coaching institutes</h2><p>{rupees(p['institute'])} a copy, at least {p['institute_min']} copies, each with the student's name.</p>{pay('institute', 'Order for an institute')}
+<h2>For coaching institutes</h2><p>{rupees(p['institute'])} a copy, at least {p['institute_min']} copies, each with the student's name.</p>{pay_more('institute', 'Order for an institute')}
 </main>"""
     title = f"{d['short']} exam kit: one payment, no expiry"
     if len(title) > 60:
@@ -407,13 +414,13 @@ def home_page(ds, base):
 <h1>Kalpa exam kits</h1>
 <p class="lead">Planner, tracker and exam-date alerts for Telangana and central government exams, Telugu first.</p>
 <p class="trust">{TICK}<span>One payment, no expiry · {rupees(p['kit'])} a kit</span></p><span class="te" lang="te">{TE['once']}</span>
-<h2>Pick your exam</h2><ul class="list">{rows}</ul>
+<h2 class="first">Pick your exam</h2><ul class="list">{rows}</ul>
 <p class="prose">Mock-test apps sell tests by the month. We sell the plan: what to study each day, what to revise, and a reminder when the official date is out. Pair it with any free mock test.</p>
 <a class="more" href="{pre}/notes/">Free memory notes for {len(_notes_ids())} exams{CHEV}</a>
 <h2 id="buy">Prices</h2><p class="prose"><b>One kit: {rupees(p['kit'])}.</b> One payment, no expiry. {BY_MAIL}</p>
 <section class="card offer quiet" aria-labelledby="bundle-h"><div class="ph"><div><h3 id="bundle-h">All kits bundle</h3><p class="m">Every kit in the shop, one payment.</p></div>
 <p class="price">{rupees(p['bundle'])}</p></div>{pay('bundle', 'Buy the bundle', base=base)}</section>
-<h3>Institutes</h3><p>{rupees(p['institute'])} a copy, at least {p['institute_min']} copies.</p>{pay('institute', 'Order for an institute')}
+<h3>Institutes</h3><p>{rupees(p['institute'])} a copy, at least {p['institute_min']} copies.</p>{pay_more('institute', 'Order for an institute')}
 {mini(True)}
 </main>"""
     title = "Kalpa exam kits: one payment, no expiry"
@@ -453,7 +460,7 @@ def tax_page(base):
         "<b>Home loan:</b> EMI, and how much an extra monthly payment saves.",
         "<b>Self-check tab:</b> 3 worked salaries run through the same formulas; all must say PASS."])}
 <section class="card offer quiet" aria-labelledby="bundle-h"><div class="ph"><div><h2 class="h3" id="bundle-h">All kits bundle</h2><p class="m">Every kit in the shop, one payment.</p></div>
-<p class="price sm">{rupees(p['bundle'])}</p></div>{pay('bundle', 'Buy the bundle', base=base)}<p class="note">{BY_MAIL}</p></section>
+<p class="price sm">{rupees(p['bundle'])}</p></div>{pay_more('bundle', 'Buy the bundle', base=base)}<p class="note">{BY_MAIL}</p></section>
 <h2>Rules it follows</h2><p class="prose">Income-tax Act 2025 and Income-tax Rules 2026, re-checked on 10 Dec 2026 against incometaxindia.gov.in. For salaried residents.
 Above ₹50 lakh the sheet warns you, because it does not add surcharge.</p>
 <p class="note">A calculator, not tax, investment or legal advice. Check big decisions with a chartered accountant.</p>

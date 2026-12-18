@@ -24,13 +24,15 @@ _h = lambda s: html.escape(str(s), quote=True)
 EXTRA_CSS = """
 .nt{padding:20px 0;border-top:1px solid var(--rule);max-width:65ch}
 .nt h3{margin:0 0 8px;font-size:18px}.nt p{margin:8px 0 0;line-height:1.6}.nt .te{font-size:16px;line-height:1.6}
-.sec h2{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:4px}
-.sec h2 small{font:600 14px/1 var(--f-mono);color:var(--muted);white-space:nowrap}
-.sec>.te{margin-bottom:8px}
-.jump{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0}
-.jump a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--rule);border-radius:999px;background:var(--panel);color:var(--fg);font-size:15px;font-weight:600;text-decoration:none}
+.sec h2{margin-bottom:4px}
+.sec .cnt{margin:0 0 8px;font:600 13px/1.4 var(--f-mono);color:var(--muted)}
+.jump{list-style:none;margin:12px 0 0;padding:0;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-m)}
+.jump li+li{border-top:1px solid var(--rule)}
+.jump a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 16px;color:var(--fg);font-size:15px;font-weight:600;text-decoration:none}
 .jump a span{font:600 13px/1 var(--f-mono);color:var(--muted)}
-@media (hover:hover){.jump a:hover{border-color:var(--accent)}}
+@media (hover:hover){.jump a:hover{background:var(--soft)}}
+.jump a:focus-visible{outline-offset:-3px}
+#jump-h{font-size:24px;margin-top:40px}
 .join .btn{margin-top:16px}
 .top{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;text-decoration:none}
 """
@@ -70,8 +72,8 @@ def exam_page(kit, base):
         groups[-1][1].append(n)
     jump = ('<nav aria-labelledby="jump-h" id="subjects"><h2 id="jump-h">Jump to a subject</h2><ul class="jump">'
             + "".join(f'<li><a href="#s{i + 1}">{_h(en)}<span>{len(g)}</span></a></li>' for i, ((en, _t), g) in enumerate(groups)) + "</ul></nav>")
-    cards = "".join(f'<section class="sec" aria-labelledby="s{i + 1}"><h2 id="s{i + 1}">{_h(en)}<small>{len(g)} notes</small></h2>'
-                    + (f'<span class="te" lang="te">{_h(te_s)}</span>' if te_s else "")
+    cards = "".join(f'<section class="sec" aria-labelledby="s{i + 1}"><h2 id="s{i + 1}">{_h(en)}</h2>'
+                    + (f'<span class="te" lang="te">{_h(te_s)}</span>' if te_s else "") + f'<p class="cnt">{len(g)} notes</p>'
                     + "".join(card(n) for n in g) + f'<a class="top" href="#subjects">Back to subjects</a></section>'
                     for i, ((en, te_s), g) in enumerate(groups))
     kit_link = (f'<a class="more" href="{pre}/{_h(kit)}/">See the {_h(short)} exam kit{S.CHEV}</a>'

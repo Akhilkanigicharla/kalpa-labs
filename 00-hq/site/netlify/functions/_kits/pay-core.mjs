@@ -172,7 +172,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .logo{width:28px;height:28px;flex:none}.logo .k1{fill:var(--accent)}.logo .k2{fill:var(--leaf)}.logo .k3{fill:var(--gold)}.logo .k4{fill:var(--bark)}
 .secure{display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:600;color:var(--muted)}.secure .ic{width:16px;height:16px}
 main{max-width:560px;margin:0 auto;padding:8px 20px 64px}
-h1{font:400 28px/1.2 var(--f-display);margin:12px 0 16px}
+h1{font:400 28px/1.2 var(--f-display);margin:12px 0 16px;text-wrap:balance}
 h2{font:400 24px/1.2 var(--f-display);margin:4px 0 8px}
 p{margin:12px 0}
 .te{display:block;font-family:"Noto Sans Telugu",var(--f-body);color:var(--muted);font-size:15px;font-weight:400}
@@ -208,7 +208,7 @@ button[disabled]{background:var(--soft);color:var(--muted);border-color:var(--ru
 #buy:has(#age:checked) .why .w0{display:none}#buy:has(#age:checked) .why .w2{display:inline}
 #buy:has(#email:not(:placeholder-shown)):has(#age:not(:checked)) .why .w0{display:none}#buy:has(#email:not(:placeholder-shown)):has(#age:not(:checked)) .why .w1{display:inline}
 .trust{display:flex;align-items:center;justify-content:center;gap:8px;margin:16px 0 0;font-size:14px;font-weight:600;color:var(--muted)}.trust .ic{width:16px;height:16px;color:var(--ok)}
-.fine{margin:12px 0 0;font-size:14px;color:var(--muted);text-align:center}
+.fine{margin:8px 0 0;font-size:14px;color:var(--muted);text-align:center}
 #off{margin:0;padding:12px 16px;border-radius:var(--r-s);background:var(--soft)}
 #msg{min-height:24px;margin:12px 0 0}#msg:empty{min-height:0;margin:0}#msg.bad,#emhint.bad{color:var(--bad)}#msg.ok{color:var(--ok);font-weight:700}
 .done .tick{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:var(--ok);color:var(--bg);font-size:32px;font-weight:700;margin:0 0 8px}
@@ -276,7 +276,7 @@ ${on && k.mode === "test" ? `<p class="testmode" role="note">TEST MODE: Razorpay
 <section class="card sum" aria-labelledby="sum-h"><p class="lbl" id="sum-h">Your order</p><p class="item">${esc(p.name)}</p>
 <ul class="ticks">${GETS(kit).map((x) => `<li>${TICK}<span>${esc(x)}</span></li>`).join("")}</ul>
 <div class="total"><span>Total</span><p class="price">${rupees}</p></div>
-<p class="mute">One payment, no expiry. Your kit comes within 24 hours to the email you type below.</p></section>
+<p class="mute">One payment, no expiry. ${on ? "Your kit comes within 24 hours to the email you type below." : "Your kit comes by email within 24 hours of payment."}</p></section>
 <div class="card" id="buy">
 ${on ? `<div id="form"><div class="field"><label class="em" for="email">Email for your kit${t("email")}</label><input type="email" id="email" name="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.com" aria-describedby="emhint"><p class="mute" id="emhint">Check it carefully: the kit goes only to this address.</p>${t("hint")}</div>
 <div class="hp" aria-hidden="true"><label for="hp">Leave this empty</label><input type="text" id="hp" name="website" tabindex="-1" autocomplete="off"></div>
@@ -285,8 +285,9 @@ ${on ? `<div id="form"><div class="field"><label class="em" for="email">Email fo
 <p class="why"><span class="w0">Type your email and tick the box above to pay.</span><span class="w1">Tick the box above to pay.</span><span class="w2">Type your full email above to pay.</span></p>
 <button id="another" class="alt" type="button" hidden>Buy another copy for a different email</button>` : `<p id="off"><b>Payments open soon.</b> Please check back shortly.</p>`}
 <p id="msg" role="status" aria-live="polite"></p>
-<p class="trust">${LOCK}<span>Secured by Razorpay</span></p>
-<p class="fine">Payments are handled by Razorpay; we never see your card or UPI PIN.</p></div>
+${on ? `<p class="trust">${LOCK}<span>Secured by Razorpay</span></p>
+<p class="fine">Payments are handled by Razorpay; we never see your card or UPI PIN.</p>` : ""}
+<p class="fine">If a kit file fails or a formula is wrong, we fix it within 48 hours or refund in full within 7 days.</p></div>
 <div class="card done" id="done" hidden tabindex="-1"><p class="tick" aria-hidden="true">✓</p><h2>Payment complete</h2>${t("done")}
 <dl><dt>Kit</dt><dd id="d-kit">${esc(p.name)}</dd><dt>Paid</dt><dd id="d-amt">${rupees}</dd><dt>Payment ID</dt><dd id="d-pid"></dd></dl>
 <p id="d-next"></p>
@@ -296,8 +297,7 @@ ${on ? `<div id="form"><div class="field"><label class="em" for="email">Email fo
 <p><b>Your receipt:</b> this payment ID. Take a screenshot or note it down; quote it in any message to us.</p>
 <p class="mute">If a kit file fails or a formula is wrong, we fix it within 48 hours or refund in full within 7 days.</p>
 <a class="go" href="${esc(first.url)}">${esc(first.label)}</a></div>
-<div class="help"><p class="mute">If a kit file fails or a formula is wrong, we fix it within 48 hours or refund in full within 7 days.</p>
-<p class="mute">Something wrong? Write to <a href="mailto:${SUPPORT}">${SUPPORT}</a>.</p>
+<div class="help"><p class="mute">Something wrong? Write to <a href="mailto:${SUPPORT}">${SUPPORT}</a>.</p>
 <a class="back" href="${esc(back)}">${BACK}Back to the kit page</a></div>
 </main>
 ${on ? `<script nonce="${nonce}" src="https://checkout.razorpay.com/v1/checkout.js" defer></script>

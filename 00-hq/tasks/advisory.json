@@ -246,7 +246,7 @@
   "owner": "Prachar",
   "title": "Promotion review: which free channel brings the first paying customers (Saturday)",
   "details": "Follow your SOP. Rank channels by the numbers in the files, not by hope; flag any step that breaks Kalpa rules.",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "00-hq/marketing/gtm/README.md",
    "00-hq/SOFT-LAUNCH.md",
@@ -257,15 +257,17 @@
   "playbook": "growth-analyst",
   "kind": "advice",
   "context_chars": 20000,
-  "updated": "2026-12-18T19:50:58Z",
-  "model": "gemini-3.8-flash",
-  "vmodel": "facts_check",
-  "lint_last": [
-   "source https://rera.telangana.gov.in is not in the files given; cite only links that appear there (no invented URLs)"
-  ],
-  "tries": 1,
-  "vigil_notes": "FIX:\n- source https://rera.telangana.gov.in is not in the files given; cite only links that appear there (no invented URLs)",
-  "last_error": "no model answered"
+  "updated": "2026-12-19T00:22:00Z",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "gemini-3.5-flash-lite",
+  "tries": 3,
+  "vigil_notes": "FIX:\n- Shorten the \"Channels\" list to 5 items at most to obey the Kalpa list length rule.\n- Shorten the \"Rule flags\" list to 5 items at most to obey the Kalpa list length rule.",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 2
+  }
  },
  {
   "id": "D-C121",

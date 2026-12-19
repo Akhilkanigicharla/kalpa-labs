@@ -1,0 +1,11 @@
+{
+  "_note": "Known holes we accept for now (A504). Each entry: one package + version for one source, a reason, the roadmap item that removes it, and an until date (UTC). After that date py_dep_audit.py fails again. Add an entry only with a real reason; never just to make CI green.",
+  "allow": [
+    {"source": "01-botbhai/botbhai/voice/requirements.txt", "package": "pillow", "version": "12.3.0",
+     "reason": "pulled in by pipecat-ai 1.13.0, which caps Pillow<13; the voice server never opens an image (no PIL import in voice/*.py); pipecat 1.19.0 allows Pillow 13",
+     "roadmap": "A505", "until": "2027-01-31"},
+    {"source": "workflow pins", "package": "torch", "version": "2.5.1",
+     "reason": "only in the manual CPU workflows telugu-voice.yml and social-voiceover.yml, which render our own text with the ai4bharat Indic Parler-TTS model; a newer torch must be checked with a real render first",
+     "roadmap": "A505", "until": "2027-01-31"}
+  ]
+}

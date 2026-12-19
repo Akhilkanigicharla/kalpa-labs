@@ -48,6 +48,7 @@ jobs:
         id: stage
         env: { LIVE: "${{ steps.sha.outputs.live }}" }
         run: |
+          pip install -q pyyaml==6.0.3 openpyxl==3.1.5   # the tracker build reads the kit data (same pins as quality.yml)
           bash 00-hq/launch/stage_site.sh "$RUNNER_TEMP/new"
           git worktree add -q "$RUNNER_TEMP/live-src" "$LIVE"
           cp 00-hq/launch/stage_site.sh "$RUNNER_TEMP/live-src/00-hq/launch/stage_site.sh"

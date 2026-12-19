@@ -5,6 +5,7 @@
 #
 #   bash 00-hq/launch/stage_site.sh /tmp/stage [--apps]
 #
+# Needs python3 with pyyaml + openpyxl (the tracker build reads the kit data) and node (npx esbuild).
 # --apps also runs stage_apps.sh (/apps/ pages + app checkout functions). Leave it off until Akhil says the apps go live:
 # the live site has had no /apps/ since 12 Dec 2026, and 00-hq/autoship/policy.json keeps "stage_apps": false.
 set -euo pipefail

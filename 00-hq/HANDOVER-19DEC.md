@@ -22,9 +22,7 @@ State at 10:35 UTC, 19 Dec:
 - M-tips-b3-2026w51b gets a queue-lint rewrite (copy-r3), then legal.
 - M-b3-tracker-2026w51 round 2 is being written, then legal under the new scope.
 - M-b8-map-story-launch and M-b8-pinveil-launch start on the next agents run after PR 142.
-- Telegram channel description: the `bio` action was dispatched at 10:3x UTC (promo-autopilot run 50476410106).
-  Check that the run printed "added the terms page link". If it says the bot can't change the description, the bot
-  needs the "change channel info" admin right (Akhil, in Telegram).
+- Telegram channel description: done 19 Dec 10:35 UTC; the `bio` action added the terms page link and read it back.
 
 Left to do (no Claude needed unless something fails):
 1. Watch for packs reaching Akhil's Post/Skip queue: autopilot status, or the outbox in `00-hq/knowledge/marketing/outbox.json`.

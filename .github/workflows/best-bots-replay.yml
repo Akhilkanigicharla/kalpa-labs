@@ -41,7 +41,7 @@ jobs:
           out = out.drop_duplicates("time_utc").sort_values("time_utc")
           out.to_parquet("/tmp/oanda_m1.parquet", index=False); print(len(out), out.time_utc.min(), out.time_utc.max())
           PY
-      - run: mkdir -p /tmp/qw && python3 research/best_bots_ideas.py /tmp/oanda_m1.parquet /tmp/qw 2>&1 | tee /tmp/qw/best-bots-ideas-run.log
+      - run: set -o pipefail; mkdir -p /tmp/qw && python3 research/best_bots_ideas.py /tmp/oanda_m1.parquet /tmp/qw 2>&1 | tee /tmp/qw/best-bots-ideas-run.log
       - name: Commit the report and the walk-forward trade list to this branch
         run: |
           cp /tmp/qw/best-bots-ideas-2026-12-19.json reports/

@@ -404,10 +404,10 @@ def main(path, out_dir=None):
         print("DECISION", idea, "keep" if info["keep"] else "drop", flush=True)
         res["ideas"][idea] = info; keep_lists[idea] = wf
     # modifiers on v1.8's own trades
-    hr = v18.t_in.dt.hour
+    hr = v18.t_in.dt.hour; sd = pd.Series(np.where(v18.side.astype(str).str.lower().isin(["buy", "1", "1.0"]), 1, -1), index=v18.index)
     mods = {
-        "B1 no shorts in Asia hours (00-09 server)": v18[~((v18.side < 0) & (hr < 9))],
-        "B2 no longs in US hours (15-22 server)": v18[~((v18.side > 0) & (hr >= 15) & (hr < 22))],
+        "B1 no shorts in Asia hours (00-09 server)": v18[~((sd < 0) & (hr < 9))],
+        "B2 no longs in US hours (15-22 server)": v18[~((sd > 0) & (hr >= 15) & (hr < 22))],
         "V volatility-scaled size": vol_scaled(k, v18),
     }
     for nm, t in mods.items():

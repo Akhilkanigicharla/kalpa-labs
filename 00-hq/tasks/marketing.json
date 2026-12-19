@@ -3339,8 +3339,17 @@
    "00-hq/knowledge/M-b8-pinveil-launch-proof.md",
    "00-hq/knowledge/M-b8-pinveil-launch-brief.md"
   ],
-  "updated": "2026-12-19T23:21:38Z",
-  "last_error": "vigil unavailable"
+  "updated": "2026-12-19T23:50:35Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 4
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Add an UNVERIFIED tag to the claim “Your kiosk screen is leaking PIN data.” or rephrase it to avoid stating an unverified fact.\n- Ensure any problem statement not found in the repo is marked UNVERIFIED.\n- Keep the LINK_HERE placeholder unchanged.\n- Verify that no fear‑mongering language is used; adjust wording if needed."
  },
  {
   "id": "M-b8-pinveil-launch-reel",
@@ -3368,7 +3377,7 @@
    "00-hq/knowledge/M-b8-pinveil-launch-proof.md",
    "00-hq/knowledge/M-b8-pinveil-launch-brief.md"
   ],
-  "updated": "2026-12-19T23:25:25Z",
+  "updated": "2026-12-19T23:53:35Z",
   "last_error": "vigil unavailable"
  },
  {

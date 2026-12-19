@@ -2140,7 +2140,7 @@
   "kind": "mkt_reel",
   "title": "Reel script: M-tips-b3-2026w51b",
   "details": "Follow your SOP. The first file holds the English posts; turn POST 1 into one reel script.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): A simple daily study routine for working aspirants; How to keep a study streak when you miss a day; Recall practice: close the book and write what you remember. Call to action: join the Kalpa Labs Telegram channel.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-19T00:00:00Z",
   "campaign": "M-tips-b3-2026w51b",
   "stage": "reel",
@@ -2159,7 +2159,17 @@
    "00-hq/knowledge/M-tips-b3-2026w51b-copy-r3.md",
    "00-hq/knowledge/M-tips-b3-2026w51b-proof.md",
    "00-hq/knowledge/M-tips-b3-2026w51b-brief.md"
-  ]
+  ],
+  "updated": "2026-12-19T11:20:39Z",
+  "model": "gemini-4-hydrogen",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-tips-b3-2026w51b-reel-r3.md"
  },
  {
   "id": "M-tips-b3-2026w51b-image-r3",
@@ -2170,7 +2180,7 @@
   "kind": "mkt_image",
   "title": "Image prompts: M-tips-b3-2026w51b",
   "details": "Follow your SOP. The first file holds the English posts; write one image prompt per post.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): A simple daily study routine for working aspirants; How to keep a study streak when you miss a day; Recall practice: close the book and write what you remember. Call to action: join the Kalpa Labs Telegram channel.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-19T00:00:00Z",
   "campaign": "M-tips-b3-2026w51b",
   "stage": "image",
@@ -2189,7 +2199,17 @@
    "00-hq/knowledge/M-tips-b3-2026w51b-copy-r3.md",
    "00-hq/knowledge/M-tips-b3-2026w51b-brief.md",
    "00-hq/marketing/brands/b3.json"
-  ]
+  ],
+  "updated": "2026-12-19T11:21:45Z",
+  "model": "openai/gpt-oss-20b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-tips-b3-2026w51b-image-r3.md"
  },
  {
   "id": "M-tips-b3-2026w51b-telugu-r3",
@@ -2300,5 +2320,35 @@
    "00-hq/marketing/skills/brand-voice.md"
   ],
   "lint_fix": true
+ },
+ {
+  "id": "M-b8-map-story-launch-brief",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Sutradhar",
+  "playbook": "mkt-strategist",
+  "kind": "mkt_plan",
+  "title": "Campaign brief: M-b8-map-story-launch",
+  "details": "Follow your SOP. Files: the audience notes (and competitor notes for a product), then the rest. Write the campaign brief for this card.\nPRODUCT CARD (data): Map Story - Animated vintage-map explainer videos with English, Telugu or Hindi subtitles: a skill for Claude, or a video we make for you. Link: None. It passed Kalpa's production-grade check. Live channels (data, pick only from these): telegram.\nTREND IDEAS (data from Nadi, the trend radar; use one only if a helpful study tip fits it; never state it as news): Staff Selection Commission; Supreme Court of India; తెలంగాణ జిల్లాల జాబితా; తెలంగాణా బీసీ కులాల జాబితా; తెలంగాణ.\nEXAMS COMING UP (Kalpa's checked calendar; for topic choice only, do not print dates): GATE 2027 CS; UPSC CSE 2027.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2026-12-19T00:00:00Z",
+  "campaign": "M-b8-map-story-launch",
+  "stage": "brief",
+  "round": 1,
+  "product": "b8-map-story",
+  "camp_world": "b8",
+  "topics": [],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-b8-map-story-launch.md",
+   "00-hq/marketing/launch/map-story-facts.md",
+   "00-hq/knowledge/M-b8-map-story-launch-audience.md",
+   "00-hq/knowledge/M-b8-map-story-launch-competitor.md",
+   "00-hq/marketing/autopilot/products.json",
+   "00-hq/marketing/gtm/README.md",
+   "00-hq/marketing/CONTENT-PLAN.md",
+   "00-hq/knowledge/advisory/BOARD.md"
+  ]
  }
 ]

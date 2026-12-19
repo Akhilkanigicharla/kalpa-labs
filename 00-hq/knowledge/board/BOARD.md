@@ -40,3 +40,4 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 | 2026-12-18T20:33 | marketing | handoff | M-tips-b3-2026w51b-copy-r2 | Kavi | legal findings back to Kavi |
 | 2026-12-18T21:50 | marketing | handoff | M-b3-tracker-2026w51-backcheck | Setu | Bhasha + Vani -> Setu |
 | 2026-12-18T22:50 | marketing | request | M-b3-tracker-2026w51-pack-r1 | legal | legal review of the full pack (posts, page, outreach) |
+| 2026-12-19T00:20 | marketing | request | M-tips-b3-2026w51b-pack-r2 | legal | legal review of the full pack (posts, page, outreach) |

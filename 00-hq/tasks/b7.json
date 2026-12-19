@@ -633,7 +633,7 @@
   ],
   "created": "2026-12-20T00:00:00Z",
   "recurring": "goldfish",
-  "updated": "2026-12-19T19:23:04Z",
+  "updated": "2026-12-19T19:51:51Z",
   "kind": "review",
   "model": "gemini-3.8-flash",
   "vmodel": "facts_check",
@@ -641,7 +641,8 @@
    "price ₹5,000 is not in the price files or the repo files given"
   ],
   "tries": 1,
-  "vigil_notes": "FIX:\n- price ₹5,000 is not in the price files or the repo files given"
+  "vigil_notes": "FIX:\n- price ₹5,000 is not in the price files or the repo files given",
+  "last_error": "no model answered"
  },
  {
   "id": "R-b7-security-20261220",
@@ -650,7 +651,7 @@
   "owner": "Guard",
   "title": "Weekly security + engineering review of 07-trading (from its eng-check)",
   "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "07-trading/design/eng-check.md",
    "07-trading/README.md"
@@ -658,17 +659,17 @@
   "created": "2026-12-20T00:00:00Z",
   "recurring": "security",
   "playbook": "testing-reality-checker",
-  "updated": "2026-12-19T19:21:14Z",
+  "updated": "2026-12-19T19:50:35Z",
   "kind": "review",
   "model": "openai/gpt-oss-120b",
-  "vmodel": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
   "scores": {
    "accuracy": 5,
-   "usefulness": 5,
+   "usefulness": 4,
    "complete": 4,
    "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- Shorten responses (plain short English).\n- Limit lists to 5 items max."
+  "output": "00-hq/knowledge/R-b7-security-20261220.md"
  }
 ]

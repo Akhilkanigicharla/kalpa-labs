@@ -43,10 +43,10 @@ test("catalog: skill ₹299 / $9 and video ₹499 / $15, all off until Akhil's g
   assert.deepEqual([c["mapstory-intl"].amount, c["mapstory-intl"].currency], [900, "USD"]);
   assert.deepEqual([c["mapstory-video-in"].amount, c["mapstory-video-in"].currency], [49900, "INR"]);
   assert.deepEqual([c["mapstory-video-intl"].amount, c["mapstory-video-intl"].currency], [1500, "USD"]);
-  for (const k of ["mapstory-in", "mapstory-intl", "mapstory-video-in", "mapstory-video-intl"]) {
-    assert.equal(c[k].on_sale, false, `${k} must stay off until the legal read and Akhil's go`);
-    assert.equal(c[k].days, 0);
-  }
+  // 19 Dec 2026, Akhil: "Go ahead" then "Merge all 5": Razorpay (INR) on; PayPal (USD) off until his PayPal Business keys are set.
+  for (const k of ["mapstory-in", "mapstory-video-in"]) assert.equal(c[k].on_sale, true, `${k} is on sale`);
+  for (const k of ["mapstory-intl", "mapstory-video-intl"]) assert.equal(c[k].on_sale, false, `${k} waits for PayPal keys`);
+  for (const k of ["mapstory-in", "mapstory-intl", "mapstory-video-in", "mapstory-video-intl"]) assert.equal(c[k].days, 0);
 });
 
 test("brief: checks fields, strips markup and control characters, refuses bots", async () => {

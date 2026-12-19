@@ -23,5 +23,5 @@
 - [GATE CS notes](https://kalpalabs.dpdns.org/kits/notes/gate-2027-cs/)
 - [UPSC CSE 2027 kit](https://kalpalabs.dpdns.org/kits/upsc-cse-2027/)
 - [Salary Tax and SIP Planner 2026-27](https://kalpalabs.dpdns.org/kits/tax-sip-2026-27/)
-- [Map Story](https://kalpalabs.dpdns.org/map-story/): animated vintage-atlas map videos for reels and YouTube in English, Telugu or Hindi; a Claude skill to make them yourself (₹299 / $9) or a done-for-you video from your brief within 24 hours (₹499 / $15).
+- [Map Story](https://kalpalabs.dpdns.org/map-story/): animated vintage-atlas map videos for reels and YouTube in English, Telugu or Hindi; a Claude skill to make them yourself (₹299) or a done-for-you video from your brief within 24 hours (₹499); payments from India for now.
 - [Kalpa Photo Studio](https://kalpalabs.dpdns.org/apps/photo/): passport and visa photos made on your phone (India, US, UK, Canada, Australia), checked against official pages; free preview with a light mark, ₹99 for 30 days of clean photos and print sheets. Photos never leave the phone.

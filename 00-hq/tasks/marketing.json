@@ -2594,7 +2594,7 @@
   "kind": "hindi",
   "title": "Hindi versions of the 3 posts: M-b3-tracker-2026w51",
   "details": "Follow your SOP. The first file holds the English posts; write the Hindi posts in the exact POST HI format.\nPRODUCT CARD (data): Free exam study tracker - A free study tracker for Telugu state and central exams, in Telugu, English and Hindi. Link: https://kalpalabs.dpdns.org/kits/app/. It passed Kalpa's production-grade check.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-19T00:00:00Z",
   "campaign": "M-b3-tracker-2026w51",
   "stage": "hindi",
@@ -2607,7 +2607,17 @@
   "read": [
    "00-hq/knowledge/M-b3-tracker-2026w51-copy-r3.md",
    "00-hq/knowledge/M-b3-tracker-2026w51-brief.md"
-  ]
+  ],
+  "updated": "2026-12-19T14:20:53Z",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b3-tracker-2026w51-hindi-r3.md"
  },
  {
   "id": "M-b3-tracker-2026w51-seo-r3",
@@ -2618,7 +2628,7 @@
   "kind": "mkt_copy",
   "title": "SEO help page draft: M-b3-tracker-2026w51",
   "details": "Follow your SOP. Draft the help page for the product in the brief. A draft for the site, not published.\nPRODUCT CARD (data): Free exam study tracker - A free study tracker for Telugu state and central exams, in Telugu, English and Hindi. Link: https://kalpalabs.dpdns.org/kits/app/. It passed Kalpa's production-grade check.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-19T00:00:00Z",
   "campaign": "M-b3-tracker-2026w51",
   "stage": "seo",
@@ -2635,7 +2645,17 @@
    "00-hq/knowledge/M-b3-tracker-2026w51-proof.md",
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/design/SEO-CHECKS.md"
-  ]
+  ],
+  "updated": "2026-12-19T14:21:46Z",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b3-tracker-2026w51-seo-r3.md"
  },
  {
   "id": "M-b3-tracker-2026w51-outreach-r3",

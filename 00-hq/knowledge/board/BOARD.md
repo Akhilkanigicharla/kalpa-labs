@@ -4,8 +4,6 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 
 | When (UTC) | Team | What | Item | For | Note |
 |---|---|---|---|---|---|
-| 2026-12-18T15:50 | marketing | handoff | M-tips-b3-2026w51b-proof | Scout | Sutradhar -> Scout |
-| 2026-12-18T16:16 | marketing | handoff | M-tips-b3-2026w51b-hooks | Ankush | Scout -> Ankush |
 | 2026-12-18T16:18 | marketing | handoff | M-tips-b3-2026w51b-copy | Kavi | Ankush -> Kavi |
 | 2026-12-18T16:18 | marketing | blocked | M-b3-tracker-2026w51 | hq | a stage failed its checks 3 times; needs a human look |
 | 2026-12-18T16:29 | marketing | handoff | M-tips-b3-2026w51b-carousel | Chitra | Kavi -> Chitra |
@@ -44,3 +42,5 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 | 2026-12-19T10:50 | marketing | handoff | M-b3-tracker-2026w51-copy-r3 | Kavi | queue checks back to Kavi before legal |
 | 2026-12-19T11:20 | marketing | handoff | M-b8-map-story-launch-brief | Sutradhar | Janata + Pratidwandi -> Sutradhar |
 | 2026-12-19T12:50 | marketing | handoff | M-b8-pinveil-launch-brief | Sutradhar | Janata + Pratidwandi -> Sutradhar |
+| 2026-12-19T13:20 | marketing | request | M-tips-b3-2026w51b-pack-r3 | legal | legal review of the full pack (posts, page, outreach) |
+| 2026-12-19T13:20 | marketing | handoff | M-b8-map-story-launch-proof | Scout | Sutradhar -> Scout |

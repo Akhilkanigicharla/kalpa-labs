@@ -13,7 +13,7 @@ export function codeLang(pre: Element): string {
   const code = pre.querySelector("code") ?? pre;
   for (const el of [code, pre]) {
     const cls = (el.getAttribute("class") || "").match(/(?:^|\s)(?:language|lang)-([\w+#.-]+)/);
-    if (cls) return cls[1].toLowerCase();
+    if (cls) return cls[1]!.toLowerCase();
     const d = el.getAttribute("data-language") || el.getAttribute("data-lang");
     if (d) return d.toLowerCase();
   }
@@ -26,9 +26,10 @@ export function codeLang(pre: Element): string {
 
 function codeText(pre: Element): string {
   // ChatGPT renders code with CodeMirror (.cm-content); every other site uses pre > code
-  const cm = pre.querySelector(".cm-content");
-  const el = cm ?? pre.querySelector("code") ?? pre;
-  return ((el as HTMLElement).innerText ?? el.textContent ?? "").replace(/\u00a0/g, " ").replace(/\n+$/, "");
+  // (one .cm-line element per line); textContent keeps pre/code text exactly as written
+  const lines = pre.querySelectorAll(".cm-content .cm-line");
+  const text = lines.length ? Array.from(lines, (l) => l.textContent ?? "").join("\n") : ((pre.querySelector("code") ?? pre).textContent ?? "");
+  return text.replace(/\u00a0/g, " ").replace(/\n+$/, "");
 }
 
 const inlineText = (s: string) => s.replace(/\u00a0/g, " ").replace(/[ \t\r\n]+/g, " ");
@@ -83,7 +84,7 @@ function walk(node: Node, out: string[], ctx: { list: string[]; quote: number })
       if (rows.length) {
         const w = Math.max(...rows.map((r) => r.length));
         const line = (r: string[]) => `| ${Array.from({ length: w }, (_, i) => r[i] ?? "").join(" | ")} |`;
-        out.push(`\n\n${line(rows[0])}\n| ${Array(w).fill("---").join(" | ")} |\n${rows.slice(1).map(line).join("\n")}\n\n`);
+        out.push(`\n\n${line(rows[0]!)}\n| ${Array(w).fill("---").join(" | ")} |\n${rows.slice(1).map(line).join("\n")}\n\n`);
       }
       return;
     }

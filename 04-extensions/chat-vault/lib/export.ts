@@ -6,7 +6,7 @@ const iso = (t: number) => new Date(t).toISOString();
 const day = (t: number) => iso(t).slice(0, 10);
 /** A file name every system accepts (Windows, macOS, Android), at most 80 characters. */
 export function safeName(s: string): string {
-  const n = s.normalize("NFKC").replace(/[\\/:*?"<>|\u0000-\u001f]/g, " ").replace(/\s+/g, " ").replace(/^[.\s]+|[.\s]+$/g, "").slice(0, 80).trim();
+  const n = s.normalize("NFKC").replace(/[\\/:*?"<>|]/g, " ").replace(/\p{Cc}/gu, " ").replace(/\s+/g, " ").replace(/^[.\s]+|[.\s]+$/g, "").slice(0, 80).trim();
   return /^(con|prn|aux|nul|com\d|lpt\d)$/i.test(n) || !n ? `chat ${n}`.trim() : n;
 }
 const yamlStr = (s: string) => JSON.stringify(s);   // a JSON string is a valid YAML double-quoted string
@@ -53,7 +53,7 @@ export function mdToHtml(md: string): string {
         .replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>")
         .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" rel="noopener noreferrer">$1</a>');
       const h = /^(#{1,6})\s+(.*)$/.exec(b);
-      if (h && !b.includes("\n")) return `<h${Math.min(6, h[1].length + 1)}>${inline(h[2])}</h${Math.min(6, h[1].length + 1)}>`;
+      if (h && !b.includes("\n")) return `<h${Math.min(6, h[1]!.length + 1)}>${inline(h[2]!)}</h${Math.min(6, h[1]!.length + 1)}>`;
       if (/^([-*]|\d+\.)\s/.test(b)) {
         const ordered = /^\d+\./.test(b);
         const items = b.split(/\n(?=\s*(?:[-*]|\d+\.)\s)/).map((li) => `<li>${inline(li.replace(/^\s*(?:[-*]|\d+\.)\s+/, ""))}</li>`).join("");

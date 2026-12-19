@@ -12,31 +12,31 @@ const okChat = (c: unknown): c is Extracted => {
 };
 
 export default defineBackground(() => {
-  chrome.sidePanel?.setPanelBehavior?.({ openPanelOnActionClick: true }).catch(() => {});
+  browser.sidePanel?.setPanelBehavior?.({ openPanelOnActionClick: true }).catch(() => {});
 
-  chrome.runtime.onInstalled.addListener((d) => {
-    if (d.reason === "install") void chrome.tabs.create({ url: chrome.runtime.getURL("/vault.html#welcome") });
+  browser.runtime.onInstalled.addListener((d) => {
+    if (d.reason === "install") void browser.tabs.create({ url: browser.runtime.getURL("/vault.html#welcome") });
   });
 
-  chrome.runtime.onMessage.addListener((m: { type?: string; chat?: unknown }, sender, reply) => {
+  browser.runtime.onMessage.addListener((m: { type?: string; chat?: unknown }, sender, reply) => {
     if (m?.type !== "save") return false;
     // only our own content script on an AI site may save (never another extension or a web page)
-    if (sender.id !== chrome.runtime.id || !sender.tab || !okChat(m.chat)) { reply({ ok: false }); return false; }
+    if (sender.id !== browser.runtime.id || !sender.tab || !okChat(m.chat)) { reply({ ok: false }); return false; }
     saveChat(m.chat, "page").then((r) => {
       reply({ ok: true, added: r.added, total: r.chat.messages.length, created: r.created });
       if (sender.tab?.id !== undefined) {
-        void chrome.action.setBadgeBackgroundColor({ color: "#2F6A3A", tabId: sender.tab.id });
-        void chrome.action.setBadgeText({ text: "✓", tabId: sender.tab.id });
-        setTimeout(() => void chrome.action.setBadgeText({ text: "", tabId: sender.tab?.id }), 3000);
+        void browser.action.setBadgeBackgroundColor({ color: "#2F6A3A", tabId: sender.tab.id });
+        void browser.action.setBadgeText({ text: "✓", tabId: sender.tab.id });
+        setTimeout(() => void browser.action.setBadgeText({ text: "", tabId: sender.tab?.id }), 3000);
       }
     }).catch(() => reply({ ok: false }));
     return true;
   });
 
-  chrome.commands.onCommand.addListener(async (cmd) => {
+  browser.commands.onCommand.addListener(async (cmd) => {
     if (cmd !== "save-chat") return;
-    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-    if (tab?.id !== undefined) await chrome.tabs.sendMessage(tab.id, { type: "save-here" }).catch(() => {});
+    const [tab] = await browser.tabs.query({ active: true, currentWindow: true });
+    if (tab?.id !== undefined) await browser.tabs.sendMessage(tab.id, { type: "save-here" }).catch(() => {});
   });
 
   void emptyOldTrash();

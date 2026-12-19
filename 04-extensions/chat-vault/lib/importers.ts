@@ -25,7 +25,7 @@ const done = (site: SiteId, id: string, title: string, url: string, msgs: Msg[],
   if (!id || !messages.length) return null;
   const ts = messages.map((m) => m.ts ?? 0).filter(Boolean);
   const createdAt = created || (ts.length ? Math.min(...ts) : 0) || Date.now();
-  return { site, siteChatId: id, title: title.trim() || messages[0].text.slice(0, 80), url, createdAt, updatedAt: updated || (ts.length ? Math.max(...ts) : createdAt), messages };
+  return { site, siteChatId: id, title: title.trim() || messages[0]!.text.slice(0, 80), url, createdAt, updatedAt: updated || (ts.length ? Math.max(...ts) : createdAt), messages };
 };
 
 /** ChatGPT conversations.json: a tree (mapping); the active branch is current_node walked back through parent. */
@@ -34,7 +34,7 @@ function chatgpt(list: J[]): Imported[] {
     const map = isObj(c.mapping) ? (c.mapping as Record<string, J>) : {};
     const chain: J[] = [];
     let id = str(c.current_node);
-    for (let guard = 0; id && map[id] && guard < 100000; guard++) { chain.push(map[id]); id = str(map[id].parent); }
+    for (let guard = 0; id && map[id] && guard < 100000; guard++) { const n: J = map[id]!; chain.push(n); id = str(n.parent); }
     const msgs = chain.reverse().flatMap((n) => {
       const m = isObj(n.message) ? n.message : null;
       const role = m && isObj(m.author) ? str(m.author.role) : "";

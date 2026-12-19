@@ -33,10 +33,10 @@ export function parseQuery(q: string, now = Date.now()): Parsed {
   const chips: Chip[] = [];
   let s = ` ${q.replace(/\s+/g, " ").trim()} `;
   // fn returns false to leave the words in the search text (e.g. "in march" is not a site)
-  const take = (re: RegExp, fn: (m: RegExpMatchArray) => boolean | void) => { s = s.replace(re, (...args) => (fn(args as unknown as RegExpMatchArray) === false ? args[0] as string : " ")); };
+  const take = (re: RegExp, fn: (m: RegExpMatchArray) => unknown) => { s = s.replace(re, (...args) => (fn(args as unknown as RegExpMatchArray) === false ? args[0] as string : " ")); };
 
   take(/\s(?:site:|in:|from:|on:|(?:in|from|on)\s+)([a-z.]+)(?=\s)/gi, (m) => {
-    const id = siteWord(m[1]);
+    const id = siteWord(m[1] ?? "");
     if (!id) return false;
     if (!f.sites.includes(id)) { f.sites.push(id); chips.push({ kind: "site", label: SITE_NAMES[id], raw: m[0].trim() }); }
   });
@@ -52,14 +52,14 @@ export function parseQuery(q: string, now = Date.now()): Parsed {
   take(/\slast month(?=\s)/gi, (m) => { const t = startOfMonth(now); date(startOfMonth(t - 1), t, "Last month", m[0].trim()); });
   take(/\s(?:last|past) (\d{1,3}) days(?=\s)/gi, (m) => date(startOfDay(now) - Number(m[1]) * DAY, now + 1, `Last ${Number(m[1])} days`, m[0].trim()));
   take(new RegExp(`\\s(?:in\\s+)?(${MONTHS.join("|")}|${MONTHS.map((x) => x.slice(0, 3)).join("|")})(?:\\s+(20\\d\\d))?(?=\\s)`, "gi"), (m) => {
-    const mi = MONTHS.findIndex((x) => x.startsWith(m[1].toLowerCase().slice(0, 3)));
+    const mi = MONTHS.findIndex((x) => x.startsWith((m[1] ?? "").toLowerCase().slice(0, 3)));
     const nowD = new Date(now);
     let y = m[2] ? Number(m[2]) : nowD.getFullYear();
     if (!m[2] && mi > nowD.getMonth()) y--;   // "in March" in December means this year; "in December" in March means last year
     const from = new Date(y, mi, 1).getTime(), to = new Date(y, mi + 1, 1).getTime();
-    date(from, to, `${MONTHS[mi][0].toUpperCase()}${MONTHS[mi].slice(1)} ${y}`, m[0].trim());
+    date(from, to, `${MONTHS[mi]![0]!.toUpperCase()}${MONTHS[mi]!.slice(1)} ${y}`, m[0].trim());
   });
-  take(/\s(?:in\s+)?(20\d\d)(?=\s)/g, (m) => date(new Date(Number(m[1]), 0, 1).getTime(), new Date(Number(m[1]) + 1, 0, 1).getTime(), m[1], m[0].trim()));
+  take(/\s(?:in\s+)?(20\d\d)(?=\s)/g, (m) => date(new Date(Number(m[1]), 0, 1).getTime(), new Date(Number(m[1]) + 1, 0, 1).getTime(), m[1]!, m[0].trim()));
   return { text: s.replace(/\s+/g, " ").trim(), filters: f, chips };
 }
 

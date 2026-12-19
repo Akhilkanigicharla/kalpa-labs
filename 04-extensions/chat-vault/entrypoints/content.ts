@@ -13,8 +13,8 @@ export default defineContentScript({
     const site = siteFor(location.hostname);
     if (!site) return;
     let settings: Partial<Settings> = {};
-    const load = async () => { settings = await chrome.storage.local.get(["consent", "autoSave", "pageButton"]) as Partial<Settings>; render(); };
-    chrome.storage.onChanged.addListener((ch, area) => { if (area === "local" && (ch.consent || ch.autoSave || ch.pageButton)) void load(); });
+    const load = async () => { settings = await browser.storage.local.get(["consent", "autoSave", "pageButton"]) as Partial<Settings>; render(); };
+    browser.storage.onChanged.addListener((ch, area) => { if (area === "local" && (ch.consent || ch.autoSave || ch.pageButton)) void load(); });
 
     // Long chats on Gemini, DeepSeek and Grok keep only the visible part in the page; "full" scrolls up through the chat
     // first so every turn is read. At most ~25 s, and the person's scroll position is put back afterwards.
@@ -49,11 +49,11 @@ export default defineContentScript({
         if (!quiet) toast(r.reason === "no-chat" ? "Open a chat first: this page isn't a saved chat yet." : "Couldn't read this chat. The site may have changed its page; we'll fix it soon.", "warn");
         return;
       }
-      const res = await chrome.runtime.sendMessage({ type: "save", chat: r.chat, quiet }).catch(() => null) as { ok: boolean; added: number; total: number } | null;
+      const res = await browser.runtime.sendMessage({ type: "save", chat: r.chat, quiet }).catch(() => null) as { ok: boolean; added: number; total: number } | null;
       if (!quiet) toast(res?.ok ? `Saved to your vault · ${res.total} message${res.total === 1 ? "" : "s"}` : "Couldn't save. Your chat on this page is untouched. Try again.", res?.ok ? "ok" : "warn");
     }
 
-    chrome.runtime.onMessage.addListener((m: { type?: string; full?: boolean }, _s, reply) => {
+    browser.runtime.onMessage.addListener((m: { type?: string; full?: boolean }, _s, reply) => {
       if (m?.type === "extract") { (m.full ? readFull() : Promise.resolve(extract(document, location.href))).then(reply); return true; }
       if (m?.type === "save-here") { void save(true, false).then(() => reply({ done: true })); return true; }
       return false;

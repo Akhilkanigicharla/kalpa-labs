@@ -53,8 +53,8 @@ export function codeFrom(text: string): Code[] {
   const out: Code[] = [];
   const re = /```([^\n`]*)\n([\s\S]*?)```/g;
   for (let m = re.exec(text); m; m = re.exec(text)) {
-    const code = m[2].replace(/\n$/, "");
-    if (code.trim()) out.push({ lang: (m[1].trim().split(/\s+/)[0] || "text").toLowerCase().slice(0, 24), code });
+    const code = (m[2] ?? "").replace(/\n$/, "");
+    if (code.trim()) out.push({ lang: ((m[1] ?? "").trim().split(/\s+/)[0] || "text").toLowerCase().slice(0, 24), code });
   }
   return out;
 }
@@ -85,7 +85,7 @@ export function mergeMessages(old: Msg[], fresh: Msg[]): Msg[] {
     merged = [...before, ...fresh, ...after];
   }
   const seen = new Set<string>();
-  return merged.filter((m) => (seen.has(m.key) ? false : (seen.add(m.key), true))).map((m) => (stars.has(m.key) ? { ...m, starred: true } : m));
+  return merged.filter((m) => { if (seen.has(m.key)) return false; seen.add(m.key); return true; }).map((m) => (stars.has(m.key) ? { ...m, starred: true } : m));
 }
 
 export const firstLine = (s: string, n = 80) => {

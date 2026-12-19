@@ -1,4 +1,4 @@
-// Small settings kept in chrome.storage.local (the chats themselves are in IndexedDB, lib/db.ts).
+// Small settings kept in browser.storage.local (the chats themselves are in IndexedDB, lib/db.ts).
 import type { SiteId } from "./model";
 import type { ProRecord } from "./pro";
 
@@ -17,10 +17,10 @@ export interface Settings {
 export const DEFAULTS: Settings = { consent: false, autoSave: [], pageButton: true, theme: "system", pro: null, tipSeen: false };
 
 export async function getSettings(): Promise<Settings> {
-  const got = await chrome.storage.local.get(Object.keys(DEFAULTS));
+  const got = await browser.storage.local.get(Object.keys(DEFAULTS));
   return { ...DEFAULTS, ...(got as Partial<Settings>) };
 }
 export async function setSettings(patch: Partial<Settings>): Promise<Settings> {
-  await chrome.storage.local.set(patch);
+  await browser.storage.local.set(patch);
   return getSettings();
 }

@@ -1,0 +1,93 @@
+// @vitest-environment happy-dom
+// Saved-page tests for every site reader. The markup follows the selectors gathered on 19 Dec 2026
+// (research/site-selectors-2026-12-19.md). They prove our reader logic; live pages can still change, so each release is
+// also checked by hand on the real sites (HANDOVER.md).
+import { describe, expect, it } from "vitest";
+import { toMarkdown } from "../lib/md";
+import { extract, SITES, siteFor } from "../lib/sites";
+
+const page = (html: string, title = "") => {
+  document.title = title;
+  document.body.innerHTML = html;
+  return document;
+};
+const ok = (r: ReturnType<typeof extract>) => { if (!r.ok) throw new Error(`not ok: ${r.reason}`); return r.chat; };
+
+describe("markdown from a message", () => {
+  it("keeps code with its language, lists, links, bold and tables, and drops buttons", () => {
+    const d = page(`<div id="m"><p>Use <strong>this</strong> and <a href="https://example.com/doc">the docs</a>.</p>
+      <ul><li>one</li><li>two</li></ul><pre><code class="language-python">def f(x):\n    return x  # keep indent\n\n\nprint(f(1))</code></pre>
+      <button>Copy</button><table><tr><th>a</th><th>b</th></tr><tr><td>1</td><td>2</td></tr></table></div>`);
+    const md = toMarkdown(d.getElementById("m")!);
+    expect(md).toContain("Use **this** and [the docs](https://example.com/doc).");
+    expect(md).toContain("- one\n- two");
+    expect(md).toContain("```python\ndef f(x):\n    return x  # keep indent\n\n\nprint(f(1))\n```");
+    expect(md).toContain("| a | b |\n| --- | --- |\n| 1 | 2 |");
+    expect(md).not.toContain("Copy");
+  });
+  it("reads a code language from a header label when there is no class", () => {
+    const d = page(`<div id="m"><div class="md-code-block"><div class="md-code-block-banner"><span>rust</span></div><pre>fn main() {}</pre></div></div>`);
+    expect(toMarkdown(d.getElementById("m")!)).toContain("```rust\nfn main() {}\n```");
+  });
+});
+
+describe("site readers", () => {
+  it("ChatGPT: roles from data-message-author-role, title without the suffix", () => {
+    const d = page(`<main><div data-message-author-role="user">How do I sort a list?</div>
+      <div data-message-author-role="assistant"><div class="markdown prose"><p>Use <code>sorted()</code>:</p><pre><code class="language-python">sorted(xs)</code></pre></div></div></main>`, "Sorting lists - ChatGPT");
+    const c = ok(extract(d, "https://chatgpt.com/c/abc-123?x=1"));
+    expect(c.site).toBe("chatgpt");
+    expect(c.siteChatId).toBe("abc-123");
+    expect(c.title).toBe("Sorting lists");
+    expect(c.messages.map((m) => m.role)).toEqual(["user", "assistant"]);
+    expect(c.messages[1]!.code).toEqual([{ lang: "python", code: "sorted(xs)" }]);
+  });
+  it("ChatGPT inside a custom GPT and a team workspace address", () => {
+    expect(SITES[0]!.chatId(new URL("https://chatgpt.com/g/g-abc/c/xyz"))).toBe("xyz");
+    expect(SITES[0]!.chatId(new URL("https://chatgpt.com/"))).toBeNull();
+  });
+  it("Claude: user and assistant test ids, outermost only", () => {
+    const d = page(`<div data-testid="user-message">Write a haiku</div>
+      <div data-testid="assistant-message"><div class="font-claude-response"><p>Leaves fall slowly down</p></div></div>`, "Haiku - Claude");
+    const c = ok(extract(d, "https://claude.ai/chat/1f2e"));
+    expect(c.messages).toHaveLength(2);
+    expect(c.messages[1]!.text).toBe("Leaves fall slowly down");
+    expect(c.title).toBe("Haiku");
+  });
+  it("Gemini: user-query and model-response elements", () => {
+    const d = page(`<user-query><div class="query-text">capital of India?</div></user-query>
+      <model-response><message-content><div class="markdown">New Delhi</div></message-content></model-response>`, "Gemini");
+    const c = ok(extract(d, "https://gemini.google.com/app/45bd2711b4130be8"));
+    expect(c.messages.map((m) => [m.role, m.text])).toEqual([["user", "capital of India?"], ["assistant", "New Delhi"]]);
+    expect(c.title).toBe("capital of India?");   // page title is only "Gemini", so the first prompt names it
+  });
+  it("DeepSeek: answer without the thinking block", () => {
+    const d = page(`<div class="ds-message">2+2?</div>
+      <div class="ds-message"><div class="ds-think-content"><div class="ds-markdown">let me think</div></div><div class="ds-markdown"><p>4</p></div></div>`, "Maths - DeepSeek");
+    const c = ok(extract(d, "https://chat.deepseek.com/a/chat/s/77aa"));
+    expect(c.messages.map((m) => m.text)).toEqual(["2+2?", "4"]);
+  });
+  it("Grok: data-testid turns", () => {
+    const d = page(`<div data-testid="user-message">hello</div><div data-testid="assistant-message"><div class="response-content-markdown">hi there</div></div>`, "Greeting - Grok");
+    expect(ok(extract(d, "https://grok.com/c/0123abcd-0000-0000-0000-000000000000")).messages).toHaveLength(2);
+  });
+  it("Perplexity: query and markdown content", () => {
+    const d = page(`<div class="max-w-threadContentWidth"><h1 class="group/query">best tea in Darjeeling</h1>
+      <div id="markdown-content-0"><div class="prose"><p>First flush teas…</p></div></div></div>`, "best tea in Darjeeling | Perplexity");
+    const c = ok(extract(d, "https://www.perplexity.ai/search/best-tea-abc"));
+    expect(c.messages.map((m) => m.role)).toEqual(["user", "assistant"]);
+  });
+  it("Copilot: group/user-message and group/ai-message", () => {
+    const d = page(`<div class="group/user-message"><div data-content="user-message">plan a trip</div></div>
+      <div class="group/ai-message"><div class="group/ai-message-item"><p>Day 1: Hyderabad</p></div></div>`, "Microsoft Copilot: Trip");
+    const c = ok(extract(d, "https://copilot.microsoft.com/chats/aHBLj7bsmE"));
+    expect(c.messages.map((m) => m.text)).toEqual(["plan a trip", "Day 1: Hyderabad"]);
+    expect(c.title).toBe("Trip");
+  });
+  it("refuses other sites, pages that are not a chat, and empty pages", () => {
+    expect(extract(page("<p>x</p>"), "https://example.com/c/1")).toEqual({ ok: false, reason: "not-a-site" });
+    expect(extract(page("<p>x</p>"), "https://chatgpt.com/")).toEqual({ ok: false, reason: "no-chat" });
+    expect(extract(page("<p>nothing</p>"), "https://claude.ai/chat/x")).toEqual({ ok: false, reason: "empty" });
+    expect(siteFor("CLAUDE.AI")?.id).toBe("claude");
+  });
+});

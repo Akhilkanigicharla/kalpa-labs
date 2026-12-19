@@ -28,7 +28,7 @@ export function db(): Promise<IDBPDatabase<VaultDB>> {
 /** Tests only: forget the open connection (fake-indexeddb is reset between tests). */
 export const _reset = () => { dbp = null; };
 
-export const uid = () => `${Date.now().toString(36)}${crypto.getRandomValues(new Uint32Array(1))[0].toString(36)}`;
+export const uid = () => `${Date.now().toString(36)}${crypto.getRandomValues(new Uint32Array(1))[0]!.toString(36)}`;
 
 export interface Incoming { site: SiteId; siteChatId: string; title: string; url: string; messages: Msg[]; createdAt?: number; updatedAt?: number }
 export interface SaveResult { chat: Chat; created: boolean; added: number }
@@ -134,7 +134,7 @@ export async function removeFolder(id: string) {
 
 export const allPrompts = async () => (await (await db()).getAll("prompts")).sort((a, b) => (b.usedAt ?? b.createdAt) - (a.usedAt ?? a.createdAt));
 export async function savePrompt(p: Partial<Prompt> & { text: string }): Promise<Prompt> {
-  const v: Prompt = { id: p.id ?? uid(), title: (p.title || p.text.split("\n")[0]).trim().slice(0, 80), text: p.text.slice(0, 20000), createdAt: p.createdAt ?? Date.now(), usedAt: p.usedAt };
+  const v: Prompt = { id: p.id ?? uid(), title: (p.title || (p.text.split("\n")[0] ?? "")).trim().slice(0, 80), text: p.text.slice(0, 20000), createdAt: p.createdAt ?? Date.now(), usedAt: p.usedAt };
   await (await db()).put("prompts", v);
   return v;
 }
@@ -148,7 +148,7 @@ export async function dump() {
 export type Dump = Awaited<ReturnType<typeof dump>>;
 /** Restore merges: nothing already in the vault is removed. */
 export async function restoreDump(b: Dump): Promise<{ chats: number; folders: number; prompts: number }> {
-  if (!b || b.kind !== "ai-chat-vault-backup" || !Array.isArray(b.chats)) throw new Error("not-a-backup");
+  if (b?.kind !== "ai-chat-vault-backup" || !Array.isArray(b.chats)) throw new Error("not-a-backup");
   const d = await db();
   for (const f of b.folders ?? []) if (f?.id && f.name) await d.put("folders", f);
   for (const p of b.prompts ?? []) if (p?.id && p.text) await d.put("prompts", p);

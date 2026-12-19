@@ -43,6 +43,11 @@ test("nothing is sold until every setting is in place", async () => {
   assert.equal(settings({}).api, "https://test.dodopayments.com");
 });
 
+test("checkout: an over-long link is refused (414) before anything else", async () => {
+  const r = await buy(new Request(`https://x/tlb/buy?bill=week&x=${"a".repeat(2100)}`), { env, ip: "1.1.1.9" });
+  assert.equal(r.status, 414); assert.match(await r.text(), /too long/);
+});
+
 test("checkout: our product, our thank-you page, our metadata; only a Dodo address is followed", async () => {
   const calls = [];
   const fake = (url) => async (u, init) => { calls.push({ u, init }); return new Response(JSON.stringify({ session_id: "cks_1", checkout_url: url }), { status: 200 }); };

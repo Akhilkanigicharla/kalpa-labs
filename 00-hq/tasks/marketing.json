@@ -2914,5 +2914,79 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/M-b8-map-story-launch-hooks.md"
+ },
+ {
+  "id": "M-b8-map-story-launch-copy",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Kavi",
+  "playbook": "mkt-copywriter",
+  "kind": "mkt_copy",
+  "title": "3 English posts: M-b8-map-story-launch",
+  "details": "Follow your SOP. Files: the brief, then the proof notes. Write the 3 posts in the exact POST format.\nPRODUCT CARD (data): Map Story - Animated vintage-map explainer videos with English, Telugu or Hindi subtitles: a skill for Claude, or a video we make for you. Link: None. It passed Kalpa's production-grade check.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.\nHOOKS RANKED BY TULA (ML model: hook_model; data, not facts): open POST 1, 2 and 3 with these, in this order; you may tighten the words but keep only facts from the proof notes:\n1. \"Your map video stays silent; add your own voice.\" (9 words)\n2. \"Most map tools need a computer install first.\"\n3. \"Start with English; add Telugu or Hindi.\" (7 words)",
+  "status": "review",
+  "created": "2026-12-19T00:00:00Z",
+  "campaign": "M-b8-map-story-launch",
+  "stage": "copy",
+  "round": 1,
+  "product": "b8-map-story",
+  "camp_world": "b8",
+  "topics": [],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-b8-map-story-launch.md",
+   "00-hq/marketing/launch/map-story-facts.md",
+   "00-hq/knowledge/M-b8-map-story-launch-brief.md",
+   "00-hq/knowledge/M-b8-map-story-launch-proof.md",
+   "00-hq/marketing/skills/brand-voice.md"
+  ],
+  "updated": "2026-12-19T16:21:44Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b8-map-story-launch-copy.md"
+ },
+ {
+  "id": "M-b8-pinveil-launch-hooks",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Ankush",
+  "playbook": "mkt-hooks",
+  "kind": "mkt_hooks",
+  "title": "10 opening hooks: M-b8-pinveil-launch",
+  "details": "Follow your SOP. Files: the brief, the proof notes, the audience notes. Write 10 HOOK lines.\nPRODUCT CARD (data): PinVeil - A PIN pad that cameras and AI can't read, for kiosks and shared screens. Link: None. It passed Kalpa's production-grade check.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "review",
+  "created": "2026-12-19T00:00:00Z",
+  "campaign": "M-b8-pinveil-launch",
+  "stage": "hooks",
+  "round": 1,
+  "product": "b8-pinveil",
+  "camp_world": "b8",
+  "topics": [],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-b8-pinveil-launch.md",
+   "00-hq/marketing/launch/pinveil-facts.md",
+   "00-hq/knowledge/M-b8-pinveil-launch-brief.md",
+   "00-hq/knowledge/M-b8-pinveil-launch-proof.md",
+   "00-hq/knowledge/M-b8-pinveil-launch-audience.md"
+  ],
+  "updated": "2026-12-19T16:22:32Z",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b8-pinveil-launch-hooks.md"
  }
 ]

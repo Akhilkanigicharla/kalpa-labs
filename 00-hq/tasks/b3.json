@@ -3567,7 +3567,7 @@
   "owner": "Echo",
   "title": "Daily study tip post for exam-kit students (English + Telugu)",
   "details": "One short, friendly 'how to remember' tip (spaced recall, active recall, chunking etc.) for an AP/TS state, bank or central govt exam, in English and Telugu script. Do NOT name Japanese/Chinese methods or use their words. No syllabus facts unless they are in the repo files.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "03-kits/README.md",
    "03-kits/PLAN.md"
@@ -3575,7 +3575,16 @@
   "created": "2026-12-20T00:00:00Z",
   "recurring": "tip",
   "playbook": "marketing-content-creator",
-  "updated": "2026-12-19T19:51:35Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-19T20:20:27Z",
+  "kind": "indic",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b3-tip-20261220.md"
  }
 ]

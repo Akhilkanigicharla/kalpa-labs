@@ -19,9 +19,12 @@ REPLAY = HERE / "validation" / "final-bot-replay-v14-2026-12-11.csv"
 START = pd.Timestamp("2026-12-10 23:51:00")            # v1.4 started (server time, UTC+2) = 21:51 UTC
 REPLAY_DAYS = 29                                         # trading days 2 Nov - 10 Dec 2026 in the replay
 #--- A506: the yardstick must be the version that runs (v1.7 since 18 Dec 2026; deploy run 50243192109 at 06:50 UTC).
-#    v1.7's replay list (research/quant_mistakes_v17.py) is already sized by the v1.7 account model, so no 0.01-lot refit.
-VERSIONS = {"v1.4": dict(start=START, days=REPLAY_DAYS, window="1 Nov - 10 Dec", since="11 Dec 03:21 IST", fit=True),
-            "v1.7": dict(start=pd.Timestamp("2026-12-18 08:50:00"), days=None, window="1 Sep - 17 Dec", since="18 Dec 12:20 IST", fit=False)}
+#    v1.7's replay list (research/quant_mistakes_v17.py) compounds its balance, so it is refitted to $10K with the v1.7
+#    weights (Demo_v17_stack_10K.set) and the A499 rule: 0.01 lot only if it risks at most 2x the budget.
+V17_WEIGHTS = {"Donchian H1": 0.5, "Donchian M30": 0.35, "Pullback M15": 0.25, "Pullback M5": 0.125}
+VERSIONS = {"v1.4": dict(start=START, days=REPLAY_DAYS, window="1 Nov - 10 Dec", since="11 Dec 03:21 IST", weights=None, max_x=1.5),
+            "v1.7": dict(start=pd.Timestamp("2026-12-18 08:50:00"), days=None, window="1 Sep - 11 Dec", since="18 Dec 12:20 IST",
+                         weights=V17_WEIGHTS, max_x=2.0)}
 TS = r"(?P<t>\d{4}\.\d{2}\.\d{2} \d{2}:\d{2}:\d{2})"
 PAT = {
     "open": re.compile(TS + r".*\[MIX\s*\] (?P<s>.+?) (?P<side>BUY|SELL) (?:market|limit [\d.]+) lot=(?P<lot>[\d.]+).* ok=1"),
@@ -50,16 +53,17 @@ def parse(text: str, start: pd.Timestamp = START) -> dict:
 WEIGHTS = {"Donchian H1": 0.5, "Donchian M30": 0.35, "15min": 0.25, "5min": 0.125}
 
 
-def fits_10k(replay: pd.DataFrame, equity: float = 9822.56, risk_pct: float = 0.30, spread: float = 0.25) -> pd.DataFrame:
+def fits_10k(replay: pd.DataFrame, equity: float = 9822.56, risk_pct: float = 0.30, spread: float = 0.25,
+             weights: dict | None = None, max_x: float = 1.5) -> pd.DataFrame:
     """Replay trades a $10K account can place: CMixEngine::Lot() skips a trade when its budget rounds below 0.01 lot and
     one 0.01 lot (100 oz, $1 = $1 a 0.01 lot per oz) at its stop would risk more than 1.5x the budget."""
     keep = []
     for _, t in replay.iterrows():
-        w = next((v for k, v in WEIGHTS.items() if k in str(t.strategy)), 1.0)
+        w = next((v for k, v in (weights or WEIGHTS).items() if k in str(t.strategy)), 1.0)
         budget = equity * risk_pct / 100.0 * w
         eff = abs(float(t.entry) - float(t.stop)) + spread
         lots = int(budget / (eff * 100.0) / 0.01 + 1e-9)
-        keep.append(lots >= 1 or eff * 1.0 <= 1.5 * budget)
+        keep.append(lots >= 1 or eff * 1.0 <= max_x * budget)
     return replay[pd.Series(keep, index=replay.index)]
 
 
@@ -69,7 +73,7 @@ def report(ev: dict, replay: pd.DataFrame, now: pd.Timestamp, version: str = "v1
     closes = pd.DataFrame(ev["close"]); n = len(closes)
     r = closes.r.astype(float) if n else pd.Series(dtype=float); pnl = closes.pnl.astype(float).sum() if n else 0.0
     ml = pd.DataFrame(ev["ml"]); take = int((ml.d == "take").sum()) if len(ml) else 0; skip = int((ml.d == "skip").sum()) if len(ml) else 0
-    rp = fits_10k(replay) if v["fit"] and {"entry", "stop", "strategy"} <= set(replay.columns) else replay
+    rp = fits_10k(replay, weights=v["weights"], max_x=v["max_x"]) if {"entry", "stop", "strategy"} <= set(replay.columns) else replay
     if not len(rp): rp = replay
     rp_n = len(rp); rp_r = float(rp.r.mean()); rp_win = float((rp.r > 0).mean())
     rdays = v["days"] or max(1, len(pd.bdate_range(pd.to_datetime(replay.t_in).min().normalize(), pd.to_datetime(replay.t_in).max().normalize())))

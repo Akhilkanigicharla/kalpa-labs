@@ -55,7 +55,7 @@ From Akhil's screenshot (the reel itself was not opened; the screenshot shows th
 | 3 | Look-ahead bias | Guarded, one gap closed | `src/causal.py` truncation and future-scramble tests in the gate; replays fill after the signal bar; MSNR and pattern inputs have no-look-ahead tests. New: `test_lower_signals_have_no_look_ahead` for Donchian H1/M30 (two of the four stacking setups). The pullback M15/M5 signals still have no such test. |
 | 4 | FOMO entries | Guarded | Entries only from a closed-bar signal; the live setups pass the spread guard, circuit breaker (price spike), news guard and a 2-hour block around CPI, jobs and FOMC (`CMixEngine.mqh` gate); the paper Risk Warden blocks any order the signal did not make (`src/risk.py` "override"). |
 | 5 | Averaging down | Partly | No martingale or grid; streak sizing off in every preset (rails test). But v1.7 lets Donchian H1/M30 and pullback M15/M5 hold 2 trades of the same setup (A497), so a second buy can open below a losing first one. D1 below measures it. |
-| 6 | Over-leverage | Guarded | 0.30% risk a trade, 0.10 lot cap per $10K, min-lot overshoot at most 2x (A499), 2% total open risk; rails test on all 14 presets. |
+| 6 | Over-leverage | Guarded | 0.30% risk a trade, 0.10 lot cap per $10K, min-lot overshoot at most 2x (A499), 2% total open risk; rails test on all 12 presets. |
 | 7 | Gambler's fallacy | Guarded | No size change after wins or losses in any preset (`inp_MixStreakSizing=false`; the main sleeve's `inp_StreakSizing=true` default is inert because its weight is 0 everywhere, and the rails test now fails if both are ever on). D2 checks the data. |
 | 8 | Ignoring costs | Partly | $0.20 per oz on every trade, doubled-spread test in A401, cost rates dated and stale-checked (`src/costs.py` for India). Swap is not in the gold replays; the live demo paid $0.05-0.13 a night per 0.01 lot. D6 adds it with one more spread. |
 | 9 | Survivorship bias | Guarded where it applies | Gold is one market, so no dead symbols; the Nifty stock work uses point-in-time index lists (A290, `src/index_membership.py`). The MT5 Market list in reel 1 is itself survivor-only (top-rated shown). |
@@ -70,3 +70,38 @@ From Akhil's screenshot (the reel itself was not opened; the screenshot shows th
 | 18 | Data snooping | Guarded | Trial registry feeds DSR; Benjamini-Hochberg and Bonferroni (A498, 18 Dec): only 16 of 80 setups survive BH. |
 | 19 | All-in on one | Partly | One market (gold) by design, many setups, 2% open-risk cap; the Nifty ETF track is separate money. D7 measures how much profit rests on one setup and how often all trades point one way. |
 | 20 | Ignoring tail risk | Partly | Weekend gap budget (3.75% gap, worst seen 3.56%), holiday cut, news de-risk, circuit breaker, Monte Carlo ruin (`src/smc.py`). Residual: the 2% open-risk cap fits the E8 $250 day line only with the EA's 1.25x slip allowance; a 2x gap through every stop costs $400 (rails test pins this). D5 measures the replay's tails. |
+
+## 4. Results (T0070 run 50437420688 and T0071, 19 Dec 2026; the first run 50435971973 gave the same D1-D7 numbers)
+
+v1.7 replay, 2016 to 11 Dec 2026 (the end of the public OANDA data): 14,828 trades, +$26,365 on a compounding $10K, the same total as `min_lot_v17.py` at 2x (check passed). Full numbers: `reports/quant-mistakes-v17-2026-12-19.json`.
+
+- **D1 averaging down:** 2,231 stacked trades opened at a worse price than an open trade of the same setup: +0.217R a trade, 11.8% wins, +$2,583. Adding to a winner: 3,170 trades, +0.147R. Single: 5,568, +0.091R. No flag: in these trend setups the second, cheaper entry has paid. It stays a rule to watch, because a 12% win rate means long losing runs.
+- **D2 after losses:** after one loss 1,720 trades at -0.128R ($-1,281); after 2+ losses in a row 9,179 trades at +0.178R; after a win 3,926 at +0.087R. No flag by the pre-set rule (2+ losses). The one-loss dip is a finding only; a pause after one loss would be a new test, and the A347 note says pauses cut tested trades.
+- **D3 samples:** every setup has 100+ trades (Order block strong 183, News drift 105 the thinnest). No setup is judged on too few.
+- **D4 regimes (flags):** EMT M5 loses in every cell and over the last 12 months (727 trades, -0.069R, -$1,420). Wild gold hurts Donchian H1 (523 trades, -0.205R) and Pullback M15 (1,001, -0.057R); smaller dips: Donchian M30 normal (-0.041R), Donchian H1 normal (-0.007R), Donchian H4 wild (81, -0.018R), News drift wild (34, -0.032R). Every setup except EMT M5 is positive in up and in down trends. Last 12 months: News drift (11 trades, -0.59R), Order block strong (15, -0.15R) and MSNR H12 (24, -0.06R) are negative but too few to read.
+- **D5 tail (on a $10K basis, D5b):** worst day -$188, worst 5 days -$412, CVaR 95% -$106 and 99% -$137 of days with a close, longest losing run 49 trades, no realised day at or below -$250. Bootstrapped years: median +$1,239, 5% worst -$1,268; in 79% of years the equity falls $800 or more from a peak at some point. That is a fall from a peak, not from the start balance that E8 counts, so it overstates the E8 breach chance; the firm tests (`research/all_tf_firms.py`) remain the judge. In compounding dollars (D5): worst day -$376 and 12 days below -$250, because later years trade a larger balance.
+- **D6 costs:** one more spread costs $7,979 and a swap of $0.13 per oz a night $4,554 (1.14 nights a trade on average): profit $26,365 becomes $13,833, still positive. Per trade: -0.128R Pullback M5, -0.109R Pullback M15, about -0.05R the rest. Donchian H1 (+0.045R) ends near zero under both, the setup with the least margin, as A413 said.
+- **D7 concentration:** no setup carries more than 21% of the profit (Williams 20.7%, Pullback M15 16.9%, Pullback M5 13.3%); EMT M5 is -5.1%. On 2,230 days with 2+ trades, 57% had every trade on the same side, so the book is often one bet on gold's direction; the 2% open-risk cap is what limits it.
+- **D8:** 391 v1.7 trades from 1 Sep to 11 Dec 2026 saved as `research/validation/v17-replay-trades-2026-09-01.csv`. Refitted to $10K at the v1.7 weights and the 2x min-lot rule, 196 of them fit 0.01 lot, about 2.6 a trading day at +0.32R. The compounding replay's 5.2 trades a day are not what a $10K demo can take.
+- **D9 (T0071) v1.7 without EMT M5:** 14,091 trades, +$27,998 (vs +$26,365), worst drawdown $4,813 (vs $4,492), worst day -$429 (vs -$376), last 12 months +$10,437 (vs +$10,443). Removing EMT gives a bit more money and deeper falls, because its open risk goes to other trades. Not a clear win, so no change is suggested.
+- **Preset rails:** all 12 deployable and prop-firm presets pass (`tests/test_quant_mistakes_rails.py`).
+- **Look-ahead:** Donchian H1/M30 signals do not change when later bars arrive (new test). Pullback M15/M5 still lack a truncation test.
+
+### What changed in this PR (no bot change)
+1. `research/demo_vs_replay.py` and `gold-demo-daily.yml`: the 22:00 IST demo check now compares the demo with the v1.7 replay (from 18 Dec, $10K refit at the v1.7 weights and 2x min-lot) instead of v1.4's. It was comparing v1.7's trades with the v1.4 replay since 18 Dec (mistake 12).
+2. `tests/test_quant_mistakes_rails.py`: the 20-mistakes rails as a test on every deployable and prop-firm preset.
+3. `tests/test_quant_mistakes_v17.py`: tests for the diagnostics and a no-look-ahead test for Donchian H1/M30.
+4. `research/quant_mistakes_v17.py` + `quant-mistakes-replay.yml`: the diagnostics, re-runnable on any new version.
+
+### Questions for Akhil (each needs his yes; nothing changed)
+- Test "skip Donchian H1 and Pullback M15 entries when gold is wild" as a new pre-registered trial with a held-out period (the cells were found on all the data, so the same data cannot confirm them).
+- Write a retirement rule for running setups (mistake 15), e.g. switch a setup off after N demo trades below its replay's lower band; EMT M5 would be its first case.
+
+## Sources (read 19 Dec 2026)
+- Reel 1: https://www.instagram.com/reel/Dg9wygZv3H7/ (logged out). Reel 2: Akhil's screenshot (Facebook, QuantFinance AI).
+- MetaQuotes, Reverse Engineering of Strategy Using AI: https://www.metatrader5.com/en/terminal/help/practical_examples/strategy_reverse_engineering
+- MetaQuotes, MCP and AI: https://www.metatrader5.com/en/terminal/help/mcp_and_ai
+- MQL5 Market customer terms: https://www.mql5.com/en/market/terms/customer
+- MetaQuotes, real and generated ticks: https://www.metatrader5.com/en/terminal/help/algotrading/tick_generation
+- MQL5 blog, "1 minute OHLC and real ticks on EURUSD M15: 14 EAs compared" (14 Dec 2026): https://www.mql5.com/en/blogs/post/784669
+- In repo: `research/validation/live-match-2026-12-05.md` (demo swap), `00-hq/research/reel-repos-2026-12-17.md` (MT5 build 6380), `research/validation/ml-gate-ea-2026-12-09.md`, `research/reel-quant-checklist-2026-12-18.md`.

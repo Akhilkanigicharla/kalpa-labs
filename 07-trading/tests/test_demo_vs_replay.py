@@ -83,4 +83,6 @@ def test_v17_yardstick_counts_only_v17_trades(tmp_path):
     assert D.main(str(log), str(out), str(rp), "v1.7") == 0
     md = out.read_text()
     assert "# Gold bot v1.7 demo vs replay" in md and "1 opened, 1 closed, 1 won, +1.50R, $+45.00" in md.replace("trades ", "")
-    assert "2 of 2 replay trades" in md                                   # no 0.01-lot refit: the v1.7 list is already sized
+    assert "2 of 2 replay trades" in md                                   # $1 stops fit 0.01 lot at the v1.7 weights
+    big = pd.DataFrame(dict(strategy=["Pullback M5", "Pullback M5"], entry=[100.0, 100.0], stop=[94.0, 91.0], r=[1.0, 1.0]))
+    assert len(D.fits_10k(big, equity=10_000, weights=D.V17_WEIGHTS, max_x=2.0)) == 1   # $3.75 budget: $6.25 at 0.01 lot fits 2x, $9.25 does not

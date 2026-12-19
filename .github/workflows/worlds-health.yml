@@ -2,7 +2,8 @@
 # needs to run on workflows ... if my token burnt out still my worlds need to function").
 # Hourly: alerts only when a world breaks or recovers (and every 12 h while it stays broken).
 # 08:30 IST: one all-worlds note (sent once a day even if both GitHub's cron and the Oracle timer start it).
-# The Oracle timer (00-hq/n8n-oracle/kalpa_timer.py) starts this on time; GitHub's own cron below is the backup.
+# The Oracle timer (00-hq/n8n-oracle/kalpa_timer.py) starts this on time; oracle-backup.yml starts any hour it misses,
+# and the 08:33 IST cron below backs up the daily note.
 # Checks: 00-hq/status/health-checks.json. Logic + tests: 00-hq/tools/worlds_health.py, test_worlds_health.py.
 # Read-only everywhere: GETs, GitHub's run list, model lists (no tokens spent) and a read-only look at the gold server.
 # Pull requests run every check live from GitHub's runners but send nothing (dry run).
@@ -13,7 +14,6 @@
 name: worlds-health
 on:
   schedule:
-    - cron: "23 * * * *"   # hourly backup clock
     - cron: "3 3 * * *"    # 08:33 IST backup for the daily note
   workflow_dispatch:
     inputs:

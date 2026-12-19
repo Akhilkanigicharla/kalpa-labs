@@ -132,6 +132,7 @@ def build(out=S.DIST, base=None):
         S.CSS = css0
     for f in ("tap.css", "tap.js"):
         shutil.copy(S.ROOT / "00-hq" / "design" / f, out / f)
+    S.copy_icons(out)
     return out, list(pages)
 
 

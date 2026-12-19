@@ -12,22 +12,16 @@
     "telegram"
    ],
    "due": "2026-12-21T03:00:00+00:00",
-   "text": "పరీక్షల కోసం చదవు ప్లాన్‌కి సహాయం కావాలా?  \n1. యాప్‌ తెరిచి మీ పరీక్షను ఎంచుకోండి.  \n2. రోజువారీ చదవు లక్ష్యాన్ని సెట్ చేయండి.  \n3. రిమైండర్‌లు పొందండి, పురోగతి చూడండి.  \nఉచితంగా ఉపయోగించండి.  \n\nNeed help planning your exam study?  \n1. Open the app and select your exam.  \n2. Set a daily study goal.  \n3. Get reminders and track progress.  \nUse it for free.  \n\nhttps://kalpalabs.dpdns.org/kits/app/  \n\n#Hyderabad #ExamPrep #KalpaKits",
+   "text": "పరీక్షల కోసం చదవు ప్రణాళికను ట్రాక్ చేయడంలో ఇబ్బంది పడుతున్నారా?  \n1. విషయాలను జోడించండి.  \n2. రోజువారీ లక్ష్యాలను సెట్ చేయండి.  \n3. పూర్తయిన అంశాలను గుర్తించండి.  \nఇది ఉచితం.  \nహైదరాబాద్ విద్యార్థులకు రూపొందించబడింది.  \nఇప్పుడే ప్రయత్నించండి:  \n\nStruggling to track your exam study plan?  \n1. Add subjects.  \n2. Set daily goals.  \n3. Mark completed topics.  \nIt’s free.  \nMade for students in Hyderabad.  \nTry it now:  \n\n#Hyderabad #StudyTracker #KalpaKits  \nhttps://kalpalabs.dpdns.org/kits/app/",
    "image": null,
    "problems": [
-    "legal: 1. P0 · L3 · \"Use it for free\" · Rule: Total price must be accurate and match COMPANY FACTS; “free” claim while nothing is on sale yet is misleading · Fix: Remove or replace with “Free access coming soon” after verifying with COMPANY FACTS\n2. P0 · L3 · \"ఉచితంగా ఉపయోగించండి\" · Rule: Same as above for Telugu “free” claim · Fix: Same\n3. P1 · L18 · \"Need help planning your exam study?\" · Rule: Edtech claims require outcome disclaimer; no guaranteed selection · Fix: Append “Planning tool only; does not guarantee exam results.”\n4. P1 · L18 · \"పరీక్షల కోసం చదవు ప్లాన్‌కి సహాయం కావాలా?\" · Rule: Same for Telugu · Fix: Append “ప్లానింగ్ సాధనం మాత్రమే; పరీక్ష ఫలితాలు గారంటీ లేదు.”\n6. P1 · L26 · MISSING: privacy notice link · Rule: Data, purpose, retention, delete route, contact · Fix: Link privacy po"
+    "hook: the first line must be one short line (16 words or fewer) that names the reader's problem"
    ],
-   "status": "legal_hold",
-   "tries": 1,
+   "status": "rejected_by_lint",
+   "tries": 2,
    "results": {},
    "card": null,
-   "made_at": "2026-12-19T05:39:19.988978+00:00",
-   "legal": {
-    "by": "Vidhi",
-    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-    "state": "blocked",
-    "notes": "1. P0 · L3 · \"Use it for free\" · Rule: Total price must be accurate and match COMPANY FACTS; “free” claim while nothing is on sale yet is misleading · Fix: Remove or replace with “Free access coming soon” after verifying with COMPANY FACTS\n2. P0 · L3 · \"ఉచితంగా ఉపయోగించండి\" · Rule: Same as above for Telugu “free” claim · Fix: Same\n3. P1 · L18 · \"Need help planning your exam study?\" · Rule: Edtech claims require outcome disclaimer; no guaranteed selection · Fix: Append “Planning tool only; does not guarantee exam results.”\n4. P1 · L18 · \"పరీక్షల కోసం చదవు ప్లాన్‌కి సహాయం కావాలా?\" · Rule: Same for Telugu · Fix: Append “ప్లానింగ్ సాధనం మాత్రమే; పరీక్ష ఫలితాలు గారంటీ లేదు.”\n6. P1 · L26 · MISSING: privacy notice link · Rule: Data, purpose, retention, delete route, contact · Fix: Link privacy po"
-   }
+   "made_at": "2026-12-19T17:15:38.490502+00:00"
   },
   {
    "id": "20261221-tg-evening",
@@ -41,17 +35,22 @@
     "telegram"
    ],
    "due": "2026-12-21T14:00:00+00:00",
-   "text": "హైదరాబాద్‌లో పరీక్షా సిద్ధతలో గందరగోళంగా ఉన్నారా?  \nఉచిత స్టడీ ట్రాకర్ మీకు సహాయపడుతుంది.  \nమీ రోజువారీ లక్ష్యాన్ని తెలుగులో సెట్ చేయండి.  \nపురోగతిని చూసి, అవసరమైతే సవరించండి.  \n\nStruggling to organize exam prep in Hyderabad?  \nOur free study tracker can help.  \nSet your daily goals in Telugu.  \nWatch progress and adjust when needed.  \n\n#Hyderabad #Telugu #StudyTracker  \nhttps://kalpalabs.dpdns.org/kits/app/",
+   "text": "హైదరాబాద్‌లో పరీక్షలకు సిద్ధమవుతున్నారా? కల్ప ల్యాబ్స్ ఉచిత పరీక్ష అధ్యయన ట్రాకర్ అందిస్తోంది. ఇది తెలుగు, ఇంగ్లీష్, హిందీ భాషల్లో అందుబాటులో ఉంది.  \n\n1. ట్రాకర్‌లో మీ అధ్యయన షెడ్యూల్‌ని నమోదు చేయండి.  \n2. ప్రతిరోజు లక్ష్యాలను సెట్ చేసి, పురోగతిని చెక్ చేయండి.  \n3. ఫలితాలను పంచుకొని, సహచరులతో చర్చించండి.  \n\nAre you preparing for exams in Hyderabad? Kalpa Labs offers a free exam study tracker. It is available in Telugu, English, and Hindi.  \n\n1. Enter your study schedule in the tracker.  \n2. Set daily goals and check progress.  \n3. Share results and discuss with peers.  \n\n#Hyderabad #StudyTracker #Exams  \n\nhttps://kalpalabs.dpdns.org/kits/app/",
    "image": null,
    "problems": [
-    "hook: the first line must be one short line (16 words or fewer) that names the reader's problem",
-    "steps: give at least 3 numbered steps (1. 2. 3.), each one thing the reader can do today"
+    "legal: 1. P0 · L1 · MISSING: Legal name, registered address, email, and phone in footer/profile bio · Rule: E-commerce platform/publisher must display entity identity and contact details · Fix: Add Kalpa Labs legal entity name, address, and contact email/phone to the brand profile bio.\n2. P0 · L2 · MISSING: Grievance officer name and contact details · Rule: Platform must display grievance officer details with redressal timelines · Fix: Link to website grievance redressal page or state grievance officer contact in bio."
    ],
-   "status": "rejected_by_lint",
-   "tries": 1,
+   "status": "legal_hold",
+   "tries": 2,
    "results": {},
    "card": null,
-   "made_at": "2026-12-19T05:40:28.167040+00:00"
+   "made_at": "2026-12-19T17:17:29.697986+00:00",
+   "legal": {
+    "by": "Vidhi",
+    "model": "gemini-3.8-flash",
+    "state": "blocked",
+    "notes": "1. P0 · L1 · MISSING: Legal name, registered address, email, and phone in footer/profile bio · Rule: E-commerce platform/publisher must display entity identity and contact details · Fix: Add Kalpa Labs legal entity name, address, and contact email/phone to the brand profile bio.\n2. P0 · L2 · MISSING: Grievance officer name and contact details · Rule: Platform must display grievance officer details with redressal timelines · Fix: Link to website grievance redressal page or state grievance officer contact in bio."
+   }
   }
  ]
 }

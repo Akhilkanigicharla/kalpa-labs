@@ -21,8 +21,8 @@ GitHub Actions cron can run late or skip a slot, so a post can go out later than
 
 ## What may be posted
 - **Products only after they pass the production-grade check.** `products.json` lists each product with `grade`. Only the
-  production-grade check sets `pass`, with `evidence` and `checked_at`; a pass older than 30 days stops counting. Today every
-  product is `unchecked`, so **no product is promoted**.
+  production-grade check sets `pass`, with `evidence` and `checked_at`; a pass older than 30 days stops counting. After the 18 Dec 2026
+  check only the free study tracker passes; the other six are `fail`, each with its blocker in `evidence`.
 - **Until then, helpful tips only**: study methods, tab and QR habits, AI cost basics. No product name, no offer, no price,
   no date, no number, no user count, no rank or result. A fact may appear only after it is in `facts.json` with its sources.
   The fact guard (`lint()` in `autopilot.py`) blocks rupee amounts, percentages, years, dates and counts it can't match.

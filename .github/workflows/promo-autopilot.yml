@@ -17,7 +17,7 @@ on:
     branches: [main]
     paths: ["00-hq/marketing/autopilot/**.py", "00-hq/marketing/autopilot/*.json", ".github/workflows/promo-autopilot.yml"]
   pull_request:
-    paths: ["00-hq/marketing/autopilot/**", "00-hq/marketing/pipeline.py", ".github/workflows/promo-autopilot.yml"]
+    paths: ["00-hq/marketing/autopilot/**", "00-hq/marketing/swarm/**", "00-hq/marketing/ml/**", "00-hq/agents/sops/mkt-*.md", "00-hq/marketing/pipeline.py", ".github/workflows/promo-autopilot.yml"]
 permissions:
   contents: read
 concurrency:
@@ -33,6 +33,8 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install pillow==12.3.0
       - run: python3 00-hq/marketing/autopilot/test_autopilot.py
+      - run: python3 00-hq/marketing/swarm/test_swarm.py
+      - run: python3 00-hq/marketing/ml/test_ml.py
       - run: python3 00-hq/marketing/autopilot/autopilot.py status
       - name: Telegram check (read only; prints bot names and whether the bot is admin of @Kalplabs, never a token)
         if: github.event_name != 'push'
@@ -112,6 +114,7 @@ jobs:
           git config user.name "kalpa-marketing"
           git config user.email "84580207+Akhilkanigicharla@users.noreply.github.com"
           git add 00-hq/marketing/autopilot/queue 00-hq/marketing/autopilot/media 00-hq/marketing/autopilot/state.json 2>/dev/null || true
+          git add 00-hq/knowledge/board/autopilot.jsonl 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -q -m "marketing autopilot: ${{ steps.pick.outputs.action }} $(date -u +%FT%TZ)"
           for _ in 1 2 3 4 5; do

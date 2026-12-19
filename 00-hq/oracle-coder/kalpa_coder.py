@@ -202,6 +202,27 @@ print secrets, keys or tokens, never deploy, post, send messages or call paid se
 changes in the working tree. Finish with 3-6 plain lines: what you changed, which tests you ran and their result."""
 
 
+def pushcheck():
+    """Does the saved GitHub token allow pushes? A dry-run push asks GitHub for write access without changing
+    anything. Prints only the outcome, never the token."""
+    token = read_token()
+    if not token:
+        print("GitHub token: missing"); return 1
+    import base64
+    basic = base64.b64encode(f"x-access-token:{token}".encode()).decode()
+    env = dict(os.environ, GIT_TERMINAL_PROMPT="0", GIT_CONFIG_NOSYSTEM="1", HOME="/root", GIT_CONFIG_COUNT="1",
+               GIT_CONFIG_KEY_0="http.https://github.com/.extraheader", GIT_CONFIG_VALUE_0=f"AUTHORIZATION: basic {basic}")
+    if not os.path.isdir(f"{PUSH}/.git"):
+        sh(["git", "clone", "-q", "--filter=blob:none", f"https://github.com/{REPO}.git", PUSH], timeout=900)
+    r = sh(["git", "push", "--dry-run", "-q", "origin", "HEAD:refs/heads/coder/pushcheck"], cwd=PUSH, env=env,
+           timeout=120, check=False)
+    ok = r.returncode == 0
+    print("GitHub token can push (Contents: write):", "yes" if ok else "NO, " + (r.stderr.strip().splitlines() or ["?"])[-1][:160])
+    code, _ = github(token, "GET", f"/repos/{REPO}/pulls?per_page=1")
+    print("GitHub token can read pull requests:", "yes" if code == 200 else f"NO (HTTP {code})")
+    return 0 if ok else 1
+
+
 def smoke(env):
     """Live check: which free model can drive Claude Code through a real tool-using task. Uses ~3-6 OpenRouter calls
     per model tried. Needs no GitHub token."""
@@ -235,12 +256,12 @@ def run(env):
     tid = task_id(task)
     state.update(date=today, runs=(state.get("runs", 0) if state.get("date") == today else 0) + 1)
     rec = state.setdefault("tasks", {}).setdefault(tid, {"task": task, "tries": 0})
-    rec["tries"] += 1
     save_state(state)
     model = state.get("model") or models(env)[0]
     branch = f"coder/{dt.date.today():%Y%m%d}-{slug(task)}"
-    git(["checkout", "-q", "-b", branch])
+    git(["checkout", "-q", "-B", branch])  # -B: a retry reuses the branch name (17 Dec run failed "already exists")
     out = run_claude(env, model, PROMPT.format(task=task), WORK, int(env.get("CODER_MAX_TURNS", "20")), 2400)
+    rec["tries"] += 1; save_state(state)  # a try counts only once the model has worked on it
     changed = [l[3:].split(" -> ")[-1] for l in git(["status", "--porcelain"]).stdout.splitlines()]
     bad = blocked_paths(changed)
     if out.get("is_error") or not changed or bad:
@@ -259,17 +280,17 @@ def run(env):
     summary = str(out.get("result", ""))[:3000]
     code, pr = github(token, "POST", f"/repos/{REPO}/pulls", {
         "title": f"coder: {task[:70]}", "head": branch, "base": "main", "draft": True,
-        "body": f"Night-shift change by Claude Code on the Oracle server, using the free model `{model}`.\n\n"
+        "body": f"Night-shift change by Claude Code on {env.get('KC_WHERE', 'the Oracle server')}, using the free model `{model}`.\n\n"
                 f"Task (from `{QUEUE}`): {task}\n\nWhat it reports:\n\n{summary}\n\nNothing is merged or deployed "
                 f"until Akhil merges. Check the diff and the CI before merging."})
     rec["pr"] = pr.get("html_url") or f"branch {branch} (PR create HTTP {code})"
     save_state(state)
     print("delivered", rec["pr"])
-    telegram(env, f"Kalpa coder made a draft change for review: {task[:80]}\n{rec['pr']}")
+    telegram(env, f"Kalpa coder ({env.get('KC_WHERE', 'Oracle server')}) made a draft change for review: {task[:80]}\n{rec['pr']}")
     return 0
 
 
 if __name__ == "__main__":
     os.makedirs(STATE_DIR, exist_ok=True)
     mode = sys.argv[1] if len(sys.argv) > 1 else "run"
-    sys.exit(smoke(read_env()) if mode == "smoke" else run(read_env()))
+    sys.exit(pushcheck() if mode == "pushcheck" else smoke(read_env()) if mode == "smoke" else run(read_env()))

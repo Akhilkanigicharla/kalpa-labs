@@ -251,6 +251,57 @@ def test_user_break_rules(tmp_path):   # rows 114-123 (17 Dec 2026 reels): one b
     assert not [h for h in e.sql_hits([f("c.sql", "insert into storage.buckets (id, name, public) values ('kits', 'kits', false);\n")]) if h[0] == "STORAGE-PUBLIC"]
 
 
+
+def test_pentest_rules(tmp_path):   # rows 124-143 (18 Dec 2026 reel "20 pen-test level ways a stranger hacks your app")
+    def f(name, text):
+        q = tmp_path / name
+        q.write_text(text, encoding="utf-8")
+        return q
+    bad = f("api.js", "const ip = req.headers['x-forwarded-for'].split(',')[0];\n"
+                      "const host = req.headers['x-forwarded-host'];\n"
+                      "const resetToken = Math.random().toString(36).slice(2);\n"
+                      "const re = new RegExp(req.query.q);\n"
+                      "const fn = new Function('return ' + body.expr);\n"
+                      "const h = await bcrypt.hash(userId + username + password, 10);\n"
+                      "const d = crypto.createDecipheriv('aes-256-cbc', k, iv);\n"
+                      "const doc = libxml.parseXml(x, { noent: true });\n"
+                      "if (signature === expected) ok();\n"
+                      "const claims = jwt.verify(token, key);\n"
+                      "const wss = new WebSocketServer({ port: 8080 });\n"
+                      "function deepMerge(a, b) { for (const k in b) a[k] = typeof b[k] === 'object' ? deepMerge(a[k] || {}, b[k]) : b[k]; return a; }\n")
+    hits = sorted(e.web_hits(bad, True, e.PENTEST) + e.pentest_file_hits(bad), key=lambda h: h[1])
+    assert [r for r, _ in hits] == ["IP-SPOOF", "CACHE-POISON", "WEAK-RANDOM-JS", "REGEX-FROM-INPUT", "TEMPLATE-INJECTION", "BCRYPT-CONCAT",
+                                    "CBC-MODE", "XXE-ENTITIES", "SECRET-EQ", "JWT-ALG", "WS-ORIGIN", "PROTO-POLLUTION"], hits
+    assert e.pentest_row([], [bad])[1] == "FAIL"
+    good = f("ok.js", "const ip = context.ip || req.headers.get('x-nf-client-connection-ip') || 'unknown';\n"
+                      "const resetToken = crypto.randomBytes(32).toString('hex');\n"
+                      "const leaf = Math.random() * 6;   // animation only\n"
+                      "const re = new RegExp(`^${MON}$`);\n"
+                      "const h = await bcrypt.hash(password, 10);\n"
+                      "const d = crypto.createDecipheriv('aes-256-gcm', k, iv);\n"
+                      "if (x.length === y.length && timingSafeEqual(x, y)) ok();\n"
+                      "const claims = jwt.verify(token, key, { algorithms: ['RS256'] });\n"
+                      "const wss = new WebSocketServer({ port: 8080, verifyClient: (i) => ALLOWED.has(i.origin) });\n"
+                      "function deepMerge(a, b) { for (const k in b) { if (k === '__proto__' || k === 'constructor') continue; a[k] = b[k]; } return a; }\n")
+    assert e.web_hits(good, True, e.PENTEST) == [] and e.pentest_file_hits(good) == []
+    assert e.pentest_row([good], [good])[1] == "PASS"
+    assert ("IP-SPOOF", 1) not in e.web_hits(bad, False, e.PENTEST)   # browser code can't read request headers
+    badpy = f("view.py", "from lxml import etree\nip = request.headers['X-Forwarded-For']\n"
+                         "html = render_template_string(request.args['t'])\nc = AES.new(k, AES.MODE_CBC, iv)\n"
+                         "claims = jwt.decode(tok, key)\ndoc = etree.fromstring(body)\nif digest == want: ok()\n")
+    hits = sorted(e.web_hits(badpy, True, e.PENTEST_PY) + e.pentest_file_hits(badpy), key=lambda h: h[1])
+    assert [r for r, _ in hits] == ["IP-SPOOF", "TEMPLATE-INJECTION", "CBC-MODE", "JWT-ALG", "XXE-ENTITIES", "SECRET-EQ"], hits
+    goodpy = f("ok.py", "from lxml import etree\nparser = etree.XMLParser(resolve_entities=False, no_network=True)\n"
+                        "claims = jwt.decode(tok, key, algorithms=['HS256'])\nif hmac.compare_digest(digest, want): ok()\n")
+    assert e.web_hits(goodpy, True, e.PENTEST_PY) == [] and e.pentest_file_hits(goodpy) == []
+
+
+def test_pentest_rules_pass_on_every_world():   # the fixes of 18 Dec 2026 (BotBhai IP header) keep every world clean
+    for n in e.WORLDS:
+        for row in e.run(n):
+            if row[0].startswith("Pen-test"):
+                assert row[1] != "FAIL", (n, row)
+
 if __name__ == "__main__":   # CI runs this file with plain python3 (quality.yml), so give tmp_path tests a folder
     import inspect, tempfile
     tests = [(n, f) for n, f in list(globals().items()) if n.startswith("test_") and callable(f)]

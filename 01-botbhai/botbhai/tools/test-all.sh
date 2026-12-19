@@ -72,6 +72,7 @@ python3 social/test_sfx.py
 python3 social/test_hfvideo.py
 python3 ../../00-hq/marketing/test_marketing.py
 python3 ../../00-hq/marketing/autopilot/test_autopilot.py
+python3 ../../00-hq/marketing/swarm/test_swarm.py
 python3 ../../00-hq/marketing/test_pipeline.py
 python3 tools/test_sales_kit.py
 python3 tools/test_addon_pages.py   # BotBhai add-on pages: prices from prices.json, proposals hidden until approved

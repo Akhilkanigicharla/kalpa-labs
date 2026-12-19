@@ -51,7 +51,7 @@ jobs:
     # Kalpa engineering standard (00-hq/design/ENGINEERING-CHECKS.md, 107 items): headers, CSP, clickjacking, 404,
     # secrets, XSS sinks, rate limits, timeouts, input caps, budgets, across every world. FAIL blocks; WARN is listed.
     runs-on: ubuntu-24.04  # pinned 13 Nov 2026: ubuntu-latest is 26.04, Playwright 1.56 has no Chromium for it
-    timeout-minutes: 8
+    timeout-minutes: 12  # +4 for the ReDoS check (about 80 s, 18 Dec 2026)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -76,6 +76,9 @@ jobs:
       - name: Dependency audit, every package-lock.json (A311, eng row 33; high/critical fails)
         shell: bash  # bash -eo pipefail, so a FAIL is not hidden by tee
         run: python3 00-hq/tools/test_dep_audit.py && python3 00-hq/tools/dep_audit.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: ReDoS check, every regex in every world (row 130, Akhil's 18 Dec 2026 pen-test reel; exponential fails)
+        shell: bash  # bash -eo pipefail, so a FAIL is not hidden by tee
+        run: cd 00-hq/tools/redos && npm ci --ignore-scripts --no-audit --no-fund && node redos_check.mjs | tee -a "$GITHUB_STEP_SUMMARY"
 
   design:
     # 20 "vibecoded" tells (gradients, glass, emoji headings, scroll fades, em dashes, off-scale spacing …) across every site
@@ -141,7 +144,8 @@ jobs:
       - run: npm ci --no-audit --no-fund
         working-directory: 00-hq/site
       - run: node --test 00-hq/site/tests/kit-pay.test.mjs  # kit checkout, Razorpay API mocked
-      - run: node 00-hq/site/tests/chat.test.mjs && node 00-hq/site/tests/limiter.test.mjs && node 00-hq/site/tests/limiter_blobs.test.mjs && node 00-hq/site/tests/load_chat.mjs && node --test 00-hq/site/tests/app-pay.test.mjs
+      - run: node --test 00-hq/site/tests/kit-delivery.test.mjs 03-kits/delivery/kit-mailer.test.mjs  # kit webhook: alert/mail failures, duplicates, bad signatures; Apps Script mailer with fake Google services
+      - run: node 00-hq/site/tests/chat.test.mjs && node 00-hq/site/tests/limiter.test.mjs && node 00-hq/site/tests/limiter_blobs.test.mjs && node 00-hq/site/tests/load_chat.mjs && node --test 00-hq/site/tests/app-pay.test.mjs 00-hq/site/tests/app-paypal.test.mjs 00-hq/site/tests/app-stand.test.mjs
       - run: node --test 00-hq/site/tests/tlb.test.mjs  # v2.6 Tab Lifeboat licence server: signed test webhooks for every payment case, Dodo faked
 
   site-taps:

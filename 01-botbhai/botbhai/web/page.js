@@ -27,19 +27,22 @@ let leads = (store.get("bf_leads", null) || SAMPLE.slice()).filter((l) => B.NICH
 let convos = store.get("bf_convos", {});
 let niche = store.get("bf_niche", "salon"); if (!B.NICHES[niche]) niche = Object.keys(B.NICHES)[0];
 let state = B.newState();
-let visitor = "v" + Math.random().toString(36).slice(2, 10);
+// Row 136 (18 Dec 2026 pen-test reel): the visitor id keys this chat's session and bookings on the server, so it comes
+// from the browser's crypto, not Math.random (whose next values can be worked out from earlier ones).
+const newVisitor = () => "v" + (crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join(""));
+let visitor = newVisitor();
 let speak = false;
 let lang = store.get("bf_lang", "en-IN");
 
 // ---- niche switcher
 const nicheBox = $("#niches"), fN = $("#f-niche");
 Object.values(B.NICHES).forEach((n) => {
-  const b = document.createElement("button"); b.className = "niche"; b.dataset.id = n.id; b.textContent = `${n.emoji} ${n.label}`;
+  const b = document.createElement("button"); b.className = "niche"; b.dataset.id = n.id; b.textContent = n.label;  // 18 Dec 2026 pro pass: no emoji as icons
   b.onclick = () => setNiche(n.id); nicheBox.appendChild(b);
   const o = document.createElement("option"); o.value = n.id; o.textContent = n.label; fN.appendChild(o);
 });
 function setNiche(id) {
-  niche = id; store.set("bf_niche", id); state = B.newState(); visitor = "v" + Math.random().toString(36).slice(2, 10);
+  niche = id; store.set("bf_niche", id); state = B.newState(); visitor = newVisitor();
   const n = B.NICHES[id];
   nicheBox.querySelectorAll(".niche").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.id === id)));
   $("#avatar").textContent = n.business.split(/\s+/).filter((w) => /^\p{L}/u.test(w)).slice(0, 2).map((w) => w[0]).join("").toUpperCase();

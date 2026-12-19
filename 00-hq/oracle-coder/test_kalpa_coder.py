@@ -34,4 +34,7 @@ check("default models all free", all(m.endswith(":free") or m == "openrouter/fre
 import inspect
 src = inspect.getsource(k)
 check("runuser called by absolute path", '"runuser"' not in src and "upload-pack=runuser" not in src and k.RUNUSER.startswith("/"))
+check("retry reuses the branch name", '"-B", branch' in src)
+check("a crash before the model runs costs no try", src.index('rec["tries"] += 1') > src.index("out = run_claude(env, model, PROMPT"))
+check("pushcheck mode exists and is dry-run", "def pushcheck" in src and '"--dry-run"' in src)
 sys.exit(1 if fails else 0)

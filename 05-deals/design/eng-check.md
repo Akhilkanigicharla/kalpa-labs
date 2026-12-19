@@ -22,8 +22,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py deals --md`; the rest a
 | XSS sinks (innerHTML/eval with variables) | PASS |  |
 | Pagination + Limits (every list read has limit= or pages) | PASS | no unbounded list reads |
 | Failover (AI calls fall back to another model or a fixed reply) | PASS | no AI calls |
-| Graceful Degradation (browser fetch failures are caught) | PASS | 1 file(s) call the server, all catch errors |
-| Performance Budgets (page + JS < 250 KB) | PASS | index.html: 9 KB |
+| Graceful Degradation (browser fetch failures are caught) | PASS | no server calls |
 | Timeouts (every server fetch() call has signal: AbortSignal.timeout) | PASS | 4 server file(s) checked per call |
 | Email Normalisation (trim + lowercase before storing or looking up) | PASS | no hit |
 | Real Names (apostrophes, accents, Indian scripts pass) | PASS | no hit |
@@ -115,7 +114,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py deals --md`; the rest a
 | 74 | Data Privacy (GDPR) | manual |
 | 75 | Accessibility | manual |
 | 76 | Mobile Responsiveness | manual |
-| 77 | Performance Budgets | auto: PASS |
+| 77 | Performance Budgets | manual |
 | 78 | Technical Debt | manual |
 | 79 | Reading Documentation | manual |
 | 80 | Reading Error Messages | manual |

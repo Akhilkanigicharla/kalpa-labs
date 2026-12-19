@@ -213,6 +213,9 @@ function metaSignatureOk(event) {
 }
 
 // A131: the database keeps only the SHA-256 of a dashboard key (a trigger hashes it and blanks the plain key).
+// Row 134 (spoofed IP header, Akhil's 18 Dec 2026 pen-test reel): rate limits key on the address Netlify saw. Netlify sets
+// x-nf-client-connection-ip itself; X-Forwarded-For's first value is whatever the caller typed, so it is never read.
+const clientIp = (event, none = "unknown") => String((event && event.headers && event.headers["x-nf-client-connection-ip"]) || none).trim().slice(0, 64) || none;
 const keyHash = (t) => require("crypto").createHash("sha256").update(String(t), "utf8").digest("hex");
 // Meta's one-time webhook handshake (GET). Hacker checklist 12 Dec 2026: the old check passed when WA_VERIFY_TOKEN was unset
 // (undefined === undefined) and echoed any hub.challenge as an untyped body. Now: the token must be set and match (constant time),
@@ -223,5 +226,5 @@ function metaHandshake(q = {}, want = process.env.WA_VERIFY_TOKEN) {
   const ok = q["hub.mode"] === "subscribe" && !!want && !!got && require("crypto").timingSafeEqual(h(got), h(String(want))) && /^[A-Za-z0-9_-]{1,128}$/.test(challenge);
   return ok ? { statusCode: 200, headers: text, body: challenge } : { statusCode: 403, headers: text, body: "forbidden" };
 }
-module.exports = { unsignedAllowed, keyHash, metaHandshake, opsAlert, logError, metaSignatureOk, db, dbAll, json, enc, rateHit, turnstileOk, clientToken, istTodayIso, firstTime, forgetProcessed, inboxStatus, busySlots, bookSlot, setBookingStatus, applyCalendarEvents, saveLead, forgetMinor,
+module.exports = { unsignedAllowed, clientIp, keyHash, metaHandshake, opsAlert, logError, metaSignatureOk, db, dbAll, json, enc, rateHit, turnstileOk, clientToken, istTodayIso, firstTime, forgetProcessed, inboxStatus, busySlots, bookSlot, setBookingStatus, applyCalendarEvents, saveLead, forgetMinor,
   graph, sendTemplate, sendText, sendImage, sendReply, cardUrl, alertOwner, templatesFor, tplParam, GRAPH };

@@ -1,0 +1,163 @@
+// The vault: IndexedDB in this browser only (extension origin). unlimitedStorage in the manifest stops Chrome evicting it,
+// and clearing browsing data does not touch extension storage (developer.chrome.com storage docs, read 19 Dec 2026).
+import { type DBSchema, type IDBPDatabase, openDB } from "idb";
+import { type Chat, type Folder, mergeMessages, type Msg, type Prompt, type SiteId, type Source } from "./model";
+
+interface VaultDB extends DBSchema {
+  chats: { key: string; value: Chat; indexes: { updatedAt: number; site: string } };
+  folders: { key: string; value: Folder };
+  prompts: { key: string; value: Prompt };
+  trash: { key: string; value: { id: string; at: number; chat: Chat } };
+}
+
+let dbp: Promise<IDBPDatabase<VaultDB>> | null = null;
+export const DB_NAME = "chat-vault";
+export function db(): Promise<IDBPDatabase<VaultDB>> {
+  dbp ??= openDB<VaultDB>(DB_NAME, 1, {
+    upgrade(d) {
+      const c = d.createObjectStore("chats", { keyPath: "id" });
+      c.createIndex("updatedAt", "updatedAt");
+      c.createIndex("site", "site");
+      d.createObjectStore("folders", { keyPath: "id" });
+      d.createObjectStore("prompts", { keyPath: "id" });
+      d.createObjectStore("trash", { keyPath: "id" });
+    },
+  });
+  return dbp;
+}
+/** Tests only: forget the open connection (fake-indexeddb is reset between tests). */
+export const _reset = () => { dbp = null; };
+
+export const uid = () => `${Date.now().toString(36)}${crypto.getRandomValues(new Uint32Array(1))[0].toString(36)}`;
+
+export interface Incoming { site: SiteId; siteChatId: string; title: string; url: string; messages: Msg[]; createdAt?: number; updatedAt?: number }
+export interface SaveResult { chat: Chat; created: boolean; added: number }
+
+/** Saves or updates one chat. Folder, tags, pin and stars the person set are always kept. */
+export async function saveChat(inc: Incoming, source: Source, now = Date.now()): Promise<SaveResult> {
+  const d = await db();
+  const id = `${inc.site}:${inc.siteChatId}`;
+  const tx = d.transaction("chats", "readwrite");
+  const old = await tx.store.get(id);
+  const messages = mergeMessages(old?.messages ?? [], inc.messages);
+  const chat: Chat = {
+    id, site: inc.site, siteChatId: inc.siteChatId,
+    title: (inc.title || old?.title || "Untitled chat").slice(0, 300),
+    url: inc.url || old?.url || "",
+    createdAt: Math.min(old?.createdAt ?? Number.POSITIVE_INFINITY, inc.createdAt ?? now),
+    updatedAt: Math.max(old?.updatedAt ?? 0, inc.updatedAt ?? now),
+    savedAt: now,
+    source: old?.source === "page" ? "page" : source,
+    folderId: old?.folderId ?? null, tags: old?.tags ?? [], pinned: old?.pinned ?? false,
+    messages,
+  };
+  await tx.store.put(chat);
+  await tx.done;
+  return { chat, created: !old, added: messages.length - (old?.messages.length ?? 0) };
+}
+
+export async function allChats(): Promise<Chat[]> {
+  const list = await (await db()).getAll("chats");
+  return list.sort((a, b) => Number(b.pinned) - Number(a.pinned) || b.updatedAt - a.updatedAt);
+}
+export const getChat = async (id: string) => (await db()).get("chats", id);
+export async function updateChat(id: string, patch: Partial<Pick<Chat, "title" | "folderId" | "tags" | "pinned" | "messages">>): Promise<Chat | null> {
+  const d = await db();
+  const tx = d.transaction("chats", "readwrite");
+  const c = await tx.store.get(id);
+  if (!c) { await tx.done; return null; }
+  const next = { ...c, ...patch };
+  await tx.store.put(next);
+  await tx.done;
+  return next;
+}
+export async function starMessage(chatId: string, key: string, on: boolean): Promise<Chat | null> {
+  const c = await getChat(chatId);
+  if (!c) return null;
+  return updateChat(chatId, { messages: c.messages.map((m) => (m.key === key ? { ...m, starred: on } : m)) });
+}
+
+/** Delete goes to a trash first, so Undo can bring it back (UX pattern 19). Trash is emptied after 30 days. */
+export async function trashChats(ids: string[], now = Date.now()): Promise<number> {
+  const d = await db();
+  const tx = d.transaction(["chats", "trash"], "readwrite");
+  let n = 0;
+  for (const id of ids) {
+    const c = await tx.objectStore("chats").get(id);
+    if (!c) continue;
+    await tx.objectStore("trash").put({ id, at: now, chat: c });
+    await tx.objectStore("chats").delete(id);
+    n++;
+  }
+  await tx.done;
+  return n;
+}
+export async function undoTrash(ids: string[]): Promise<number> {
+  const d = await db();
+  const tx = d.transaction(["chats", "trash"], "readwrite");
+  let n = 0;
+  for (const id of ids) {
+    const t = await tx.objectStore("trash").get(id);
+    if (!t) continue;
+    await tx.objectStore("chats").put(t.chat);
+    await tx.objectStore("trash").delete(id);
+    n++;
+  }
+  await tx.done;
+  return n;
+}
+export async function emptyOldTrash(now = Date.now(), days = 30): Promise<number> {
+  const d = await db();
+  const old = (await d.getAll("trash")).filter((t) => now - t.at > days * 864e5);
+  for (const t of old) await d.delete("trash", t.id);
+  return old.length;
+}
+
+export const allFolders = async () => (await (await db()).getAll("folders")).sort((a, b) => a.name.localeCompare(b.name));
+export async function addFolder(name: string): Promise<Folder> {
+  const f: Folder = { id: uid(), name: name.trim().slice(0, 60) || "New folder", createdAt: Date.now() };
+  await (await db()).put("folders", f);
+  return f;
+}
+export async function renameFolder(id: string, name: string) {
+  const d = await db(); const f = await d.get("folders", id);
+  if (f) await d.put("folders", { ...f, name: name.trim().slice(0, 60) || f.name });
+}
+/** Removing a folder never removes chats: they move back to "No folder". */
+export async function removeFolder(id: string) {
+  const d = await db();
+  const tx = d.transaction(["folders", "chats"], "readwrite");
+  for (const c of await tx.objectStore("chats").getAll()) if (c.folderId === id) await tx.objectStore("chats").put({ ...c, folderId: null });
+  await tx.objectStore("folders").delete(id);
+  await tx.done;
+}
+
+export const allPrompts = async () => (await (await db()).getAll("prompts")).sort((a, b) => (b.usedAt ?? b.createdAt) - (a.usedAt ?? a.createdAt));
+export async function savePrompt(p: Partial<Prompt> & { text: string }): Promise<Prompt> {
+  const v: Prompt = { id: p.id ?? uid(), title: (p.title || p.text.split("\n")[0]).trim().slice(0, 80), text: p.text.slice(0, 20000), createdAt: p.createdAt ?? Date.now(), usedAt: p.usedAt };
+  await (await db()).put("prompts", v);
+  return v;
+}
+export const removePrompt = async (id: string) => (await db()).delete("prompts", id);
+
+/** Everything, for a backup file. */
+export async function dump() {
+  const d = await db();
+  return { kind: "ai-chat-vault-backup", v: 1, at: Date.now(), chats: await d.getAll("chats"), folders: await d.getAll("folders"), prompts: await d.getAll("prompts") };
+}
+export type Dump = Awaited<ReturnType<typeof dump>>;
+/** Restore merges: nothing already in the vault is removed. */
+export async function restoreDump(b: Dump): Promise<{ chats: number; folders: number; prompts: number }> {
+  if (!b || b.kind !== "ai-chat-vault-backup" || !Array.isArray(b.chats)) throw new Error("not-a-backup");
+  const d = await db();
+  for (const f of b.folders ?? []) if (f?.id && f.name) await d.put("folders", f);
+  for (const p of b.prompts ?? []) if (p?.id && p.text) await d.put("prompts", p);
+  let n = 0;
+  for (const c of b.chats) {
+    if (!c?.id || !c.site || !Array.isArray(c.messages)) continue;
+    const old = await d.get("chats", c.id);
+    await d.put("chats", old ? { ...c, messages: mergeMessages(old.messages, c.messages), folderId: old.folderId ?? c.folderId, tags: [...new Set([...old.tags, ...c.tags])] } : c);
+    n++;
+  }
+  return { chats: n, folders: b.folders?.length ?? 0, prompts: b.prompts?.length ?? 0 };
+}

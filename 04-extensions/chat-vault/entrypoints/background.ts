@@ -1,0 +1,43 @@
+// The extension's background: saves what the page reader sends, opens the side panel from the toolbar button,
+// runs the keyboard shortcut and tidies the trash. It has no network code at all (Pro checks run in the vault page).
+import { emptyOldTrash, saveChat } from "../lib/db";
+import { SITE_IDS, type SiteId } from "../lib/model";
+import type { Extracted } from "../lib/sites";
+
+const okChat = (c: unknown): c is Extracted => {
+  const o = c as Extracted;
+  return !!o && SITE_IDS.includes(o.site as SiteId) && typeof o.siteChatId === "string" && o.siteChatId.length > 0 && o.siteChatId.length < 200
+    && typeof o.title === "string" && typeof o.url === "string" && Array.isArray(o.messages) && o.messages.length > 0 && o.messages.length < 20000
+    && o.messages.every((m) => (m.role === "user" || m.role === "assistant") && typeof m.text === "string" && typeof m.key === "string" && Array.isArray(m.code));
+};
+
+export default defineBackground(() => {
+  chrome.sidePanel?.setPanelBehavior?.({ openPanelOnActionClick: true }).catch(() => {});
+
+  chrome.runtime.onInstalled.addListener((d) => {
+    if (d.reason === "install") void chrome.tabs.create({ url: chrome.runtime.getURL("/vault.html#welcome") });
+  });
+
+  chrome.runtime.onMessage.addListener((m: { type?: string; chat?: unknown }, sender, reply) => {
+    if (m?.type !== "save") return false;
+    // only our own content script on an AI site may save (never another extension or a web page)
+    if (sender.id !== chrome.runtime.id || !sender.tab || !okChat(m.chat)) { reply({ ok: false }); return false; }
+    saveChat(m.chat, "page").then((r) => {
+      reply({ ok: true, added: r.added, total: r.chat.messages.length, created: r.created });
+      if (sender.tab?.id !== undefined) {
+        void chrome.action.setBadgeBackgroundColor({ color: "#2F6A3A", tabId: sender.tab.id });
+        void chrome.action.setBadgeText({ text: "✓", tabId: sender.tab.id });
+        setTimeout(() => void chrome.action.setBadgeText({ text: "", tabId: sender.tab?.id }), 3000);
+      }
+    }).catch(() => reply({ ok: false }));
+    return true;
+  });
+
+  chrome.commands.onCommand.addListener(async (cmd) => {
+    if (cmd !== "save-chat") return;
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    if (tab?.id !== undefined) await chrome.tabs.sendMessage(tab.id, { type: "save-here" }).catch(() => {});
+  });
+
+  void emptyOldTrash();
+});

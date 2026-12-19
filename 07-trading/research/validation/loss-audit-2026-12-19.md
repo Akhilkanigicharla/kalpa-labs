@@ -47,7 +47,7 @@ helps the whole mix, so VP stays as it is.
 
 - The replay data ends 11 Dec 2026, so 14-18 Dec cannot be replayed yet.
 - From 17 Dec 14:54 server to the weekend close, the live log has no Donchian H1/M30 or Pullback M15/M5 line at all
-  (no signal, ML check or skip). These four setups are 74% of the replay's trades. Next: find whether that is the
+  (no signal, ML check or skip). These four setups are 73% of the replay's trades. Next: find whether that is the
   market (no H4 trend / no breakout) or a fault, once December prices are available.
 - The compounding replay grows to about $36K by Dec 2026 and then takes 0.01-lot trades the $9.8K demo skips; the
   fixed-$10K numbers above are the ones to compare with the demo.

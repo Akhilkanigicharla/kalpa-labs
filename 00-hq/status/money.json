@@ -1,0 +1,51 @@
+{
+ "date": "2026-12-19",
+ "money": {
+  "today": {},
+  "d7": {},
+  "d30": {},
+  "n7": 0,
+  "n30": 0,
+  "refunds30": 0,
+  "by_world30": {},
+  "unknown_amount": 0
+ },
+ "sales_ok": false,
+ "streams": [
+  {
+   "id": "kits",
+   "world": "b3",
+   "name": "Exam kits (₹199)",
+   "page": "closed"
+  },
+  {
+   "id": "apps",
+   "world": "b2",
+   "name": "Photo Studio app (₹99 / $4.99)",
+   "page": "closed"
+  },
+  {
+   "id": "tab-lifeboat",
+   "world": "b4",
+   "name": "Tab Lifeboat Pro ($1.99/wk, $2.99/mo, $12)",
+   "page": "none"
+  },
+  {
+   "id": "deals",
+   "world": "b5",
+   "name": "Telugu deals channel (affiliate)",
+   "page": "none"
+  },
+  {
+   "id": "botbhai",
+   "world": "b1",
+   "name": "BotBhai for local shops (₹999 / ₹4,999)",
+   "page": "none"
+  }
+ ],
+ "deals_posted_7d": 9,
+ "assigned": [
+  "CEO-b5-20261219-1"
+ ],
+ "model": null
+}

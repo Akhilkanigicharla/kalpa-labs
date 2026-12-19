@@ -547,6 +547,20 @@ class Outbox(Base):
         self.assertEqual(made[0]["status"], "draft")
         self.assertEqual(ap.plan(3, ask=lambda m: TIP), [], "never imported twice")
 
+    def test_launch_post_waits_for_the_check_then_gets_the_live_link(self):
+        launch = ("Lost your tabs after a browser crash?\n1. Add Tab Lifeboat to Chrome.\n2. It saves your tabs and groups.\n"
+                  "3. Restore them in one tap after a crash.\nLINK_HERE")
+        ap.OUTBOX.write_text(json.dumps({"posts": [
+            {"id": "M-b4-tab-lifeboat-launch-en1", "campaign": "M-b4-tab-lifeboat-launch", "product": "b4-tab-lifeboat",
+             "world": "b4", "kind": "product", "lang": "en", "channels": ["telegram"], "text": launch, "legal": "L-x"}]}))
+        self.assertEqual(ap.plan(2, ask=lambda m: TIP), [], "not live yet: the launch post waits")
+        self.pass_product("b4-tab-lifeboat")
+        made = ap.plan(2, ask=lambda m: TIP)
+        self.assertEqual(len(made), 1)
+        self.assertIn("https://kalpalabs.dpdns.org/x/", made[0]["text"])
+        self.assertNotIn("LINK_HERE", made[0]["text"])
+        self.assertEqual(made[0]["problems"], [], "the filled-in link passes the product-link lint")
+
 
 class Files(unittest.TestCase):
     def test_config_files_are_consistent(self):

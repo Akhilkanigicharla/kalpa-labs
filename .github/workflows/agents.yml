@@ -3,9 +3,7 @@
 # Secrets (set by Akhil): GROQ_API_KEY, OPENROUTER_API_KEY, GEMINI_API_KEY. Each world starts on a different free provider.
 name: agents
 on:
-  schedule:  # GitHub skips busy cron slots, so two slots an hour plus the push trigger below
-    - cron: "20 * * * *"
-    - cron: "50 * * * *"
+  # GitHub cron removed 18 Dec 2026: the Oracle timer starts this; oracle-backup.yml starts it if Oracle misses a slot
   push:  # every Claude build sprint (2-hourly) and every new task row also wakes the free agents
     branches: [main]
     paths: ["00-hq/log/**", "00-hq/tasks/**"]

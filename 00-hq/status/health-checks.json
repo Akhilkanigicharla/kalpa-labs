@@ -18,6 +18,13 @@
      "file": "smoke.yml",
      "max_hours": 14,
      "level": "warn"
+    },
+    {
+     "type": "workflow",
+     "label": "daily CEO money job",
+     "file": "ceo-autopilot.yml",
+     "max_hours": 28,
+     "level": "warn"
     }
    ]
   },
@@ -234,6 +241,13 @@
       "replaces": "the Oracle timer's agent starts",
       "cooldown_hours": 1
      }
+    },
+    {
+     "type": "workflow",
+     "label": "GitHub backup clock (oracle-backup)",
+     "file": "oracle-backup.yml",
+     "max_hours": 3,
+     "level": "warn"
     },
     {
      "type": "extra",

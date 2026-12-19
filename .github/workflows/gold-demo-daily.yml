@@ -4,8 +4,7 @@
 # Stops by itself after 31 Jan 2027 (the date check below; extended 18 Dec so the "bot silent" line keeps watching); delete the file afterwards.
 name: gold-demo-daily
 on:
-  schedule:
-    - cron: "30 16 * * 1-5"     # 22:00 IST, Monday to Friday
+  # GitHub cron removed 18 Dec 2026: the Oracle timer starts this; oracle-backup.yml starts it if Oracle misses a slot
   workflow_dispatch:
 permissions: { contents: read }
 concurrency: { group: gold-demo-daily, cancel-in-progress: false }

@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [research/best-gold-bots]
-    paths: ["07-trading/research/gr_style_rebuild.py", ".github/workflows/best-bots-replay.yml"]
+    paths: ["07-trading/research/gr_infer.py", ".github/workflows/best-bots-replay.yml"]
 permissions:
   contents: write
 jobs:
@@ -41,14 +41,14 @@ jobs:
           out = out.drop_duplicates("time_utc").sort_values("time_utc")
           out.to_parquet("/tmp/oanda_m1.parquet", index=False); print(len(out), out.time_utc.min(), out.time_utc.max())
           PY
-      - run: set -o pipefail; mkdir -p /tmp/qw && python3 research/gr_style_rebuild.py /tmp/oanda_m1.parquet /tmp/qw 2>&1 | tee /tmp/qw/gr-style-rebuild-run.log
+      - run: set -o pipefail; mkdir -p /tmp/qw && python3 research/gr_infer.py /tmp/oanda_m1.parquet /tmp/qw 2>&1 | tee /tmp/qw/gr-infer-run.log
       - name: Commit the report and the walk-forward trade list to this branch
         run: |
-          cp /tmp/qw/gr-style-rebuild-2026-12-19.json reports/
-          cp /tmp/qw/gr-style-walkforward-trades.csv /tmp/qw/gr-style-rebuild-run.log research/validation/
+          cp /tmp/qw/gr-infer-2026-12-19.json reports/
+          cp /tmp/qw/gr-infer-trades.csv /tmp/qw/gr-infer-run.log research/validation/
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f reports/gr-style-rebuild-2026-12-19.json research/validation/gr-style-walkforward-trades.csv research/validation/gr-style-rebuild-run.log   # reports/ is git-ignored
-          git diff --cached --quiet || git commit -m "b7: A508 Gold Reaper style rebuild report + trades (workflow run ${GITHUB_RUN_ID})"
+          git add -f reports/gr-infer-2026-12-19.json research/validation/gr-infer-trades.csv research/validation/gr-infer-run.log   # reports/ is git-ignored
+          git diff --cached --quiet || git commit -m "b7: A509 Gold Reaper rules inferred from its public trades (workflow run ${GITHUB_RUN_ID})"
           git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"
       - uses: actions/upload-artifact@v4
         with:

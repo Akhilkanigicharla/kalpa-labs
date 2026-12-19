@@ -473,5 +473,147 @@
   "lint_last": [
    "line 3: the quoted words \"$1.99/week\" are not in the file reviewed; copy them exactly or drop the finding"
   ]
+ },
+ {
+  "id": "R-legal-sebi-data-20261219",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Raksha",
+  "title": "SEBI and data guard: trading lab files and Bhasha Kids privacy (Wed + Sat)",
+  "details": "Follow your SOP. Say per file whether it is internal (for Akhil) or public. Public trading text with returns, calls or a strategy for sale is P0.",
+  "status": "rejected",
+  "read": [
+   "00-hq/agents/legal/CHECKLIST.md",
+   "07-trading/README.md",
+   "02-jobcard/apps/bhasha-kids/README.md"
+  ],
+  "created": "2026-12-19T00:00:00Z",
+  "recurring": "sebi-data",
+  "playbook": "sebi-data-guard",
+  "kind": "legal",
+  "context_chars": 20000,
+  "updated": "2026-12-18T19:24:10Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "line 7: the quoted words \"verifiable parental consent before processing a ch\" are not in the file reviewed; copy them exactly or drop the finding"
+  ],
+  "tries": 3,
+  "vigil_notes": "FIX:\n- line 7: the quoted words \"verifiable parental consent before processing a ch\" are not in the file reviewed; copy them exactly or drop the finding"
+ },
+ {
+  "id": "L-M-tips-b3-2026w51-pack-r1",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of M-tips-b3-2026w51-pack-r1 (marketing): Marketing pack for legal review: posts, page and outreach (M-tips-b3-2",
+  "details": "Follow your SOP. The first file is the draft to check (written by Lens); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/marketing/packs/M-tips-b3-2026w51-r1.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "review",
+  "created": "2026-12-19T00:00:00Z",
+  "source_task": "M-tips-b3-2026w51-pack-r1",
+  "updated": "2026-12-18T18:54:32Z",
+  "model": "gemini-3.8-flash",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-M-tips-b3-2026w51-pack-r1.md"
+ },
+ {
+  "id": "L-M-tips-b3-2026w51b-pack-r1",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of M-tips-b3-2026w51b-pack-r1 (marketing): Marketing pack for legal review: posts, page and outreach (M-tips-b3-2",
+  "details": "Follow your SOP. The first file is the draft to check (written by Lens); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/marketing/packs/M-tips-b3-2026w51b-r1.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "rejected",
+  "created": "2026-12-19T00:00:00Z",
+  "source_task": "M-tips-b3-2026w51b-pack-r1",
+  "updated": "2026-12-18T20:21:16Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 3,
+   "complete": 2,
+   "rules": 4
+  },
+  "tries": 3,
+  "vigil_notes": "FIX:\n*   **Accuracy**: Finding 1 cites \"Free study tracker... [UNVERIFIED]\" but this text is in the **Carousel** section (Slide 3), not the main post copy. The main posts (English/Telugu/Hindi) do not contain this specific phrasing or the tag. The finding misattributes the location.\n*   **Completeness**: The draft fails to flag **L1 (Identity)** and **L2 (Grievance)**. The marketing pack (posts, carousel, reel) lacks the mandatory legal name, address, email, and grievance officer contact details required in the footer or profile for digital marketing under the checklist.\n*   **Completeness**: The draft fails to flag **L11 (Disguised ads)**. The posts are promotional content for \"Kalpa Labs\" and its \"free study tracker.\" While they are on brand accounts, if they are presented as generic \"tips\" without clear labeling as brand content or if they mimic organic user reviews, L11 applies. More critically, the **Reel** and **Carousel** are clearly ads; ensure they are labeled as such if running as paid promotion or if the platform requires ad labeling for brand content.\n*   **Accuracy**: The draft states \"Lawyer read: none needed.\" However, **L1/L2** violations (missing identity/grievance info) are P0 risks that typically require legal confirmation of the specific format required for Telegram bios/captions, especially since the checklist marks them P0.\n*   **Usefulness**: The single finding is weak because it focuses on a minor tag in a carousel slide rather than the missing mandato"
+ },
+ {
+  "id": "L-M-tips-b3-2026w51b-backcheck",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of M-tips-b3-2026w51b-backcheck (marketing): Meaning check of the Telugu and Hindi posts: M-tips-b3-2026w51b",
+  "details": "Follow your SOP. The first file is the draft to check (written by Setu); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/M-tips-b3-2026w51b-backcheck.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "review",
+  "created": "2026-12-19T00:00:00Z",
+  "source_task": "M-tips-b3-2026w51b-backcheck",
+  "updated": "2026-12-18T20:33:48Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/L-M-tips-b3-2026w51b-backcheck.md"
+ },
+ {
+  "id": "L-M-tips-b3-2026w51b-hindi",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of M-tips-b3-2026w51b-hindi (marketing): Hindi versions of the 3 posts: M-tips-b3-2026w51b",
+  "details": "Follow your SOP. The first file is the draft to check (written by Vani); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/M-tips-b3-2026w51b-hindi.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "rejected",
+  "created": "2026-12-19T00:00:00Z",
+  "source_task": "M-tips-b3-2026w51b-hindi",
+  "updated": "2026-12-18T21:50:29Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 5
+  },
+  "tries": 3,
+  "vigil_notes": "FIX:\n- Remove the invented requirement to label “free study tracker” as “#ad” (not required by L11 and not in repo).\n- Add checks for required footer identity (L1), grievance contact (L2), refund policy mention (L4), delivery info for digital item (L5), and pre‑ticked consent or add‑on warnings (L6).\n- Clarify that the draft contains no invented facts; any missing legal elements should be marked UNVERIFIED if not in repo.\n- State explicitly “No legal advice provided; findings are based on checks L1‑L30 only.”\n- Ensure the draft notes that no price or sale language is present, complying with COMPANY FACTS."
  }
 ]

@@ -2,7 +2,8 @@
 
 **Headline (corrected 19 Dec after Akhil's objection): Gold Reaper is better than our bot. Its live record (PF 2.01,
 72% wins, 16.9% drawdown over 112 weeks) beats v1.8's own backtest over the same weeks (PF 1.33, 27% wins, 21.3%
-drawdown). We rebuilt its trading shape but not its results (section 5), so v1.8 is not at that level yet.**
+drawdown). Rebuilt from its own public trade list (section 6), our copy reproduces its live weeks (PF 2.03) but loses
+before 2024 after costs, so neither the copy nor v1.8 is proven at Gold Reaper's live level.**
 
 Akhil asked (19 Dec) to find the best algo gold bots, learn how they work and use it to improve our gold bot.
 The reel's method (rebuild a Market EA from its free demo) breaks the MQL5 Market terms, so nothing was downloaded,

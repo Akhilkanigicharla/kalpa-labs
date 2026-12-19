@@ -45,9 +45,14 @@ class World:
             for key in [s["name"], *s["alt"], "IND:" + s["name"]]:
                 self._regions.setdefault(_norm(key), ("state", s))
         self._places = {}
-        for p in sorted(self.places, key=lambda p: -p["pop"]):  # biggest city wins a shared name
+        ranked = sorted(self.places, key=lambda p: -p["pop"])
+        for p in ranked:  # biggest city wins a shared name
             self._places.setdefault(_norm(p["n"]), p)
             self._places.setdefault(_norm(p["n"] + p["c"]), p)
+        for p in ranked:  # then other names ("a": Nashik for Nasik, Poona for Pune), never over a town's own name
+            for name in p.get("a", []):
+                self._places.setdefault(_norm(name), p)
+                self._places.setdefault(_norm(name + p["c"]), p)
 
     # ---------- lookup ----------
     def region(self, name):

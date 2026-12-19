@@ -37,9 +37,9 @@ def size_of(story, draft):
     return W - W % 2, H - H % 2  # H.264 needs even sizes
 
 
-def scene_key(story, sc, W, H):
+def scene_key(story, sc, W, H, crf=20):
     keep = {k: v for k, v in sc.items() if not k.startswith("_")}
-    blob = json.dumps([VERSION, keep, story["style"], story["fps"], story.get("credit"), W, H, sc["_from"], sc["_to"]],
+    blob = json.dumps([VERSION, keep, story["style"], story["fps"], story.get("credit"), W, H, sc["_from"], sc["_to"], crf],
                       sort_keys=True, ensure_ascii=False)
     return hashlib.sha1(blob.encode()).hexdigest()[:12]
 
@@ -96,11 +96,11 @@ def cmd_stills(args, world):
 
 
 class Encoder:
-    def __init__(self, path, W, H, fps):
+    def __init__(self, path, W, H, fps, crf=20):
         self.path, self.W, self.H, self.fps = path, W, H, fps
         self.proc = subprocess.Popen(
             ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
-             "-r", str(fps), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+             "-r", str(fps), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", str(int(crf)),
              "-pix_fmt", "yuv420p", "-movflags", "+faststart", path], stdin=subprocess.PIPE)
 
     def write(self, im):
@@ -147,7 +147,7 @@ def cmd_video(args, world):
     prev_last = None
     parts = []
     for i, sc in enumerate(story["scenes"]):
-        key = scene_key(story, sc, W, H)
+        key = scene_key(story, sc, W, H, args.crf)
         part = os.path.join(work, f"scene{i + 1:02d}_{key}.mp4")
         tail = os.path.join(work, f"scene{i + 1:02d}_{key}_last.png")
         parts.append(part)
@@ -158,7 +158,7 @@ def cmd_video(args, world):
         if args.max_seconds and time.time() - t_start > args.max_seconds:
             print(f"PARTIAL: {i} of {len(story['scenes'])} scenes done. Run the same command again to continue.")
             return 3
-        enc = Encoder(part + ".tmp.mp4", W, H, fps)
+        enc = Encoder(part + ".tmp.mp4", W, H, fps, args.crf)
         last = render_frames(world, story, sc, i, W, H, tex, prev_last, enc.write)
         enc.close()
         os.replace(part + ".tmp.mp4", part)
@@ -209,6 +209,8 @@ def main(argv=None):
     v.add_argument("--audio", help="voice-over or music file to add (mp3/m4a/wav)")
     v.add_argument("--max-seconds", type=float, default=0, help="stop between scenes after this many seconds")
     v.add_argument("--work", help="folder for cached scene parts")
+    v.add_argument("--crf", type=int, default=20, choices=range(14, 36), metavar="14-35",
+                   help="H.264 quality: lower is sharper and bigger (default 20)")
     f = sub.add_parser("find")
     f.add_argument("query")
     args = ap.parse_args(argv)

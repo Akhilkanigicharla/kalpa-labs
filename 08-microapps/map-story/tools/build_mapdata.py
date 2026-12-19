@@ -155,12 +155,16 @@ def main(src, out):
                                    "alt": sorted({n for n in (p.get("name"), p.get("name_alt"), p.get("woe_name")) if n}),
                                    "lx": lx, "ly": ly,
                                    "bbox": bbox(rings), "lbox": bbox(rings[:1]), "rings": rings})
-    places = json.load(open(f"{src}/ne_50m_populated_places_simple.geojson"))
+    # 10m places (7,300+, 214 in India) so customers' towns resolve; other names (Nashik, Poona, Benares...) as "a".
+    places = json.load(open(f"{src}/ne_10m_populated_places_simple.geojson"))
     for f in places["features"]:
         p = f["properties"]
-        data["places"].append({"n": p["name"], "c": p.get("adm0_a3"), "x": round(p["longitude"], 3),
-                               "y": round(p["latitude"], 3), "pop": int(p.get("pop_max") or 0),
-                               "cap": bool(p.get("adm0cap"))})
+        alt = sorted({a.strip() for a in str(p.get("namealt") or "").split("|") if a.strip() and a.strip() != p["name"]})
+        row = {"n": p["name"], "c": p.get("adm0_a3"), "x": round(p["longitude"], 3),
+               "y": round(p["latitude"], 3), "pop": int(p.get("pop_max") or 0), "cap": bool(p.get("adm0cap"))}
+        if alt:
+            row["a"] = alt
+        data["places"].append(row)
     lakes = json.load(open(f"{src}/ne_50m_lakes.geojson"))
     for f in lakes["features"]:
         rings = simplify_rings(f["geometry"], 0.03, 0.3)

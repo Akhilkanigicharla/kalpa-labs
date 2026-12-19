@@ -32,3 +32,17 @@ Run: `python3 08-microapps/map-story/tests/test_map_story.py` ·
 Status 19 Dec 2026: built and tested, **not listed or sold**. Needs Akhil's yes on price and
 channel, the legal team's read of `skill/map-story/LICENSE.md`, then the sales page.
 Kalpa standard: no web UI yet, so the UX/SEO/tap rows apply to the sales page when it is built.
+
+## Done-for-you videos (no Claude)
+
+| Part | Runs on | What it does |
+|---|---|---|
+| `00-hq/site/map-story/` | Netlify | sales page, brief form, private order page, skill download |
+| `00-hq/site/netlify/functions/ms-*.mjs` | Netlify Functions + Blobs | save brief, claim after payment, status, video, one change, skill zip |
+| `service/worker.py` | GitHub Actions (`map-story-orders.yml`, every 15 min) | free Groq model writes the story (Cloudflare backup), code checks it, a second model checks every line against the brief, the runner draws the MP4, Blobs keeps it 30 days |
+| `service/blobs.mjs` | GitHub Actions | Netlify Blobs bridge (the site's pinned `@netlify/blobs`) |
+
+Off until go-live: the queue runs only when the repository variable `MAP_STORY_ORDERS` is `on`, and checkout items stay
+`on_sale: false`. A manual run with "Self test" draws a made-up sample with the real free models and keeps it as an artifact.
+Tests: `python3 tests/test_service.py` (fake models + local Blobs server), `node --test 00-hq/site/tests/mapstory.test.mjs`.
+Legal read: `research/legal-read-2026-12-19.md`.

@@ -22,7 +22,7 @@ After one purchase, we give you a worldwide, non-exclusive, non-transferable, pe
 The skill helps Claude write and draw your story. AI can get facts wrong: check every date, number and place before you post. You are responsible for what you publish. The map outlines are small-scale outlines for explainer videos, not survey maps.
 
 ## 4. Refunds
-If you ask within 7 days of paying and the skill doesn't work as described (for example, you follow the setup steps and can't get a first video or GIF), we refund you in full. Email us at the address above with your order email.
+If you ask within 7 days of paying and the skill doesn't work as described (for example, you follow the setup steps and can't get a first video or GIF), we refund you in full. Email us at the address above with your payment ID (it is on your payment receipt). We reply within 48 hours, and an approved refund goes back to the way you paid.
 
 ## 5. No other promise
 Apart from section 4 and any rights the law gives you that can't be excluded, the skill is provided "as is", with no other warranty. It runs inside AI apps we don't run (such as Claude) under their own terms and plans; they can change features or limits at any time, and we are not responsible for them.

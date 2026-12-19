@@ -13,7 +13,8 @@ SKIP = {"__pycache__", ".DS_Store"}
 
 
 def version():
-    src = open(os.path.join(SKILL, "scripts", "mapstory", "__init__.py")).read()
+    with open(os.path.join(SKILL, "scripts", "mapstory", "__init__.py")) as fh:
+        src = fh.read()
     return re.search(r'VERSION = "([^"]+)"', src).group(1)
 
 
@@ -27,7 +28,12 @@ def build(out_dir):
                 if f in SKIP or f.endswith(".pyc"):
                     continue
                 full = os.path.join(root, f)
-                z.write(full, os.path.join("map-story", os.path.relpath(full, SKILL)))
+                # Fixed date and mode: the same files always give the same zip (the order worker re-uploads only on change).
+                info = zipfile.ZipInfo(os.path.join("map-story", os.path.relpath(full, SKILL)), date_time=(1980, 1, 1, 0, 0, 0))
+                info.external_attr = 0o644 << 16
+                info.compress_type = zipfile.ZIP_DEFLATED
+                with open(full, "rb") as fh:
+                    z.writestr(info, fh.read())
     return out
 
 

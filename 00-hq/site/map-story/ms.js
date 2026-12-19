@@ -1,0 +1,132 @@
+/* Kalpa Map Story pages: download (paid skill zip) and order (brief -> pay -> claim -> status). No library, no tracking.
+   Talks only to this site's /map-story/api/* and reads the signed unlock the app checkout saved in this browser. */
+(function () {
+  "use strict";
+  var page = document.body.getAttribute("data-page");
+  var $ = function (id) { return document.getElementById(id); };
+  function unlock(name) { try { var v = JSON.parse(localStorage.getItem("kalpa-unlock:" + name) || "null"); return v && v.sig ? v : null; } catch (e) { return null; } }
+  function store(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+  function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function post(url, body) {
+    return fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body),
+      signal: AbortSignal.timeout ? AbortSignal.timeout(30000) : undefined });
+  }
+  function say(el, text, cls) { el.textContent = text; if (cls !== undefined) el.className = cls; }
+  function busy(btn, on, label) { btn.disabled = on; if (label) btn.textContent = label; }
+
+  if (page === "download") {
+    var u = unlock("mapstory");
+    if (!u) return;
+    $("none").hidden = true; $("have").hidden = false;
+    var dl = $("dl"), msg = $("dlmsg");
+    dl.addEventListener("click", function () {
+      if (dl.disabled) return;
+      busy(dl, true, "Preparing your download…"); say(msg, "", "small");
+      post("/map-story/api/file", { unlock: u }).then(function (r) {
+        if (!r.ok) return r.json().catch(function () { return {}; }).then(function (j) { throw new Error(j.error || "The download did not start. Please try again."); });
+        var name = (/filename="([^"]+)"/.exec(r.headers.get("content-disposition") || "") || [])[1] || "map-story.zip";
+        return r.blob().then(function (b) {
+          var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name;
+          document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+          say(msg, "Downloaded " + name + ". Next: add it to Claude with the steps below.", "small okmsg");
+        });
+      }).catch(function (e) { say(msg, e && e.message && e.name !== "TimeoutError" ? e.message : "The connection dropped. Please try again.", "small err"); })
+        .then(function () { busy(dl, false, "Download the skill (zip)"); });
+    });
+    return;
+  }
+
+  if (page !== "order") return;
+  var q = new URLSearchParams(location.search), P = q.get("p"), K = q.get("k");
+  var show = function (id) { ["brief", "claiming", "status"].forEach(function (s) { $(s).hidden = s !== id; }); };
+
+  if (P && K) { show("status"); store("ms-status", location.pathname + location.search); poll(); return; }
+
+  var vu = unlock("mapstory-video"), bid = read("ms-brief-id");
+  if (vu && bid) { claim(vu, bid); return; }
+  if (vu) {   // paid, but no brief in this browser: maybe already claimed on this payment
+    show("claiming");
+    post("/map-story/api/link", { unlock: vu }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j.status) { location.replace(j.status); return; }
+      show("brief"); say($("bmsg"), "Your payment is saved. Fill your brief and we'll start right away.", "okmsg");
+      $("save").textContent = "Send my brief";
+    }).catch(function () { show("brief"); });
+  }
+  form();
+
+  function claim(u, id) {
+    show("claiming");
+    post("/map-story/api/claim", { brief: id, unlock: u }).then(function (r) { return r.json().then(function (j) { j._s = r.status; return j; }); })
+      .then(function (j) {
+        if (j.ok && j.status) { store("ms-brief-id", null); store("ms-draft", null); store("ms-status", j.status); location.replace(j.status); return; }
+        if (j._s === 404) { store("ms-brief-id", null); show("brief"); form(); }
+        say($("cmsg"), j.error || "Please try again in a minute.");
+      }).catch(function () { say($("cmsg"), "The connection dropped. Reload this page to try again; your payment is safe."); });
+  }
+
+  function form() {
+    var f = $("bf"), shown = Date.now(), fields = ["topic", "facts", "places", "lang", "aspect", "style"];
+    var last = read("ms-status");
+    if (last && !vu) { var p = document.createElement("p"); p.className = "small"; var a = document.createElement("a"); a.href = last; a.textContent = "Open your last order"; p.appendChild(a); $("brief").insertBefore(p, f); }
+    try { var d = JSON.parse(read("ms-draft") || "{}"); fields.forEach(function (k) { if (d[k]) $(k).value = d[k]; }); } catch (e) {}
+    var count = function () { say($("fc"), $("facts").value.length + " / 1200"); };
+    count();
+    f.addEventListener("input", function () {   // autosave the draft in this browser only
+      var d = {}; fields.forEach(function (k) { d[k] = $(k).value; }); store("ms-draft", JSON.stringify(d)); count();
+    });
+    if (read("ms-brief-id") && !vu) { f.hidden = true; $("pay").hidden = false; }
+    $("edit").addEventListener("click", function () { store("ms-brief-id", null); $("pay").hidden = true; f.hidden = false; $("topic").focus(); });
+    f.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var btn = $("save"), m = $("bmsg");
+      if (btn.disabled) return;
+      if ($("topic").value.trim().length < 5) { say(m, "Please say what the video is about (at least a few words).", "err"); $("topic").focus(); return; }
+      if (!$("agree").checked) { say(m, "Please tick the box about private details.", "err"); $("agree").focus(); return; }
+      var body = { website: $("website").value, elapsed: Date.now() - shown, agree: "yes" };
+      fields.forEach(function (k) { body[k] = $(k).value; });
+      busy(btn, true); say(m, "Saving…", "");
+      post("/map-story/api/brief", body).then(function (r) { return r.json(); }).then(function (j) {
+        if (!j.ok) { say(m, j.error || "Please try again.", "err"); return; }
+        store("ms-brief-id", j.id); say(m, "", "");
+        if (vu) { claim(vu, j.id); return; }
+        f.hidden = true; $("pay").hidden = false; $("pay").scrollIntoView({ block: "start" });
+      }).catch(function () { say(m, "The connection dropped. Your brief is still here; please try again.", "err"); })
+        .then(function () { busy(btn, false); });
+    });
+  }
+
+  function poll() {
+    var url = "/map-story/api/status?p=" + encodeURIComponent(P) + "&k=" + encodeURIComponent(K), timer = null;
+    var cf = $("cf"), sent = false;
+    cf.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var m = $("chmsg"), t = $("change").value.trim(), btn = cf.querySelector("button");
+      if (t.length < 5) { say(m, "Please say what to change.", "err"); return; }
+      if (btn.disabled) return;
+      busy(btn, true);
+      post("/map-story/api/revise", { p: P, k: K, change: t }).then(function (r) { return r.json(); }).then(function (j) {
+        if (j.ok) { sent = true; cf.hidden = true; tick(); } else say(m, j.error || "Please try again.", "err");
+      }).catch(function () { say(m, "The connection dropped. Please try again.", "err"); }).then(function () { busy(btn, false); });
+    });
+    function tick() {
+      fetch(url, { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+        if (j.error) { say($("words"), j.error, "err"); return; }
+        var w = $("words"); w.className = j.state === "ready" ? "okmsg" : j.state === "needs_help" ? "err" : "";
+        w.textContent = j.words;
+        if (j.state !== "ready" && j.state !== "needs_help" && j.state !== "refunded") { var s = document.createElement("span"); s.className = "skel"; s.setAttribute("aria-hidden", "true"); w.prepend(s, " "); }
+        say($("topicline"), j.topic ? "Topic: " + j.topic + " · " + j.aspect : "");
+        $("getrow").hidden = !j.video;
+        if (j.video) $("get").href = "/map-story/api/video?p=" + encodeURIComponent(P) + "&k=" + encodeURIComponent(K);
+        say($("exp"), j.video && j.expires_at ? "Download it before " + new Date(j.expires_at).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) + "; we delete it after that for your privacy." : "");
+        var ol = $("script"); ol.replaceChildren();
+        (j.script || []).forEach(function (line) { var li = document.createElement("li"); li.textContent = line; ol.appendChild(li); });
+        $("scriptbox").hidden = !(j.script && j.script.length);
+        say($("sources"), j.sources && j.sources.length ? "Facts from: " + j.sources.join("; ") : "");
+        cf.hidden = !(j.changes_left > 0) || sent;
+        var done = j.state === "ready" || j.state === "needs_help" || j.state === "refunded";
+        clearTimeout(timer); if (!done) timer = setTimeout(tick, 20000);
+      }).catch(function () { say($("words"), "Can't reach the server. Retrying…", ""); clearTimeout(timer); timer = setTimeout(tick, 30000); });
+    }
+    tick();
+  }
+})();

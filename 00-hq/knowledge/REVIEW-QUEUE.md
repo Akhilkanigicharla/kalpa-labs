@@ -1,6 +1,6 @@
 # Review queue, best first (made by review_queue.py, A479)
 
-262 drafts wait for review: advisory 10, b1 45, b2 13, b3 7, b4 17, b5 19, b6 16, b7 12, b8 10, hq 46, legal 15, marketing 52.
+278 drafts wait for review: advisory 10, b1 45, b2 13, b3 7, b4 17, b5 19, b6 16, b7 12, b8 10, hq 46, legal 15, marketing 68.
 4 have claim-check flags (fix before use). Read from the top; stop when time runs out.
 
 | # | Draft | World | Agent | Score | Flags | Age |
@@ -18,5 +18,5 @@
 | 11 | [R-b1-post-20261211](R-b1-post-20261211.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 8 d |
 | 12 | [R-b1-post-20261210](R-b1-post-20261210.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 9 d |
 | 13 | [K002](K002.md) BotBhai policy pack draft: Terms of Service, customer privacy notice ( | b1 | Vigil | - |  | 45 d |
-| 14 | [K025](K025.md) BotBhai 5-language test script: 25 multi-turn salon conversations (5 e | b1 | Chitti | - |  | 42 d |
+| 14 | [K025](K025.md) BotBhai 5-language test script: 25 multi-turn salon conversations (5 e | b1 | Chitti | - |  | 43 d |
 | 15 | [K032](K032.md) BotBhai for GYMS: pitch message (Telugu + English, mention all 5 langu | b1 | Kavi | - |  | 42 d |

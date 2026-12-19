@@ -136,6 +136,23 @@ def fixed_report(name, a) -> dict:
     return r
 
 
+def dd_pct(d: pd.DataFrame) -> float:
+    s = d.sort_values("t_out"); bal = A.START_BAL + s.usd.cumsum(); peak = bal.cummax()
+    return round(float(((peak - bal) / peak).max() * 100), 1)
+
+
+def both_ways(name, t) -> dict:
+    """The same trade list through the compounding account (A.account, as in A497/A499 and PR 129) and the fixed $10K one."""
+    out = {}
+    for how, a in (("compounding", A.account(t.sort_values("t_in").reset_index(drop=True), None, False, False)), ("fixed $10K", account_fixed(t))):
+        d = a[a.skip == ""]; b = block(d); b["max_dd_pct"] = dd_pct(d); b["last12m_usd"] = round(float(d[d.t_in >= d.t_in.max() - pd.Timedelta(days=365)].usd.sum()), 0)
+        b["years"] = {int(y): round(float(g.usd.sum()), 0) for y, g in d.groupby(d.t_in.dt.year)}
+        out[how] = b
+        print("BOTH", name, how, {k: b.get(k) for k in ("trades", "win", "usd", "pf", "usd_stress", "pf_stress", "max_dd", "max_dd_pct", "last12m_usd")}, flush=True)
+        print("BOTHYEARS", name, how, b["years"], flush=True)
+    return out
+
+
 def main(path, out_dir=None):
     out = Path(out_dir) if out_dir else HERE.parent / "reports"; out.mkdir(parents=True, exist_ok=True)
     m = L.load(path); gs, ge = L.gates(m, events_csv=S.events_file(m), extended=True); closed = N.closed_mask(m, gs, ge)
@@ -180,6 +197,9 @@ def main(path, out_dir=None):
                 "no EMT, no VP": t[~t.name.isin(["EMT M5", "Volume profile H1"])],
                 "no EMT, no VP, no News drift": t[~t.name.isin(["EMT M5", "Volume profile H1", "News drift"])]}
     res["fixed_10k"] = {k: fixed_report(k, account_fixed(v)) for k, v in variants.items()}
+    # 6. Reconcile with PR 129 (compounding baseline +$26,365): one list, both account models, with and without EMT
+    A.lots = ML.make_lots(2.0)
+    res["both_ways"] = {k: both_ways(k, variants[k]) for k in ("v1.7 now", "no EMT")}
     (out / "loss-audit-v17-2026-12-19.json").write_text(json.dumps(res, indent=1, default=str))
     d.to_csv(out / "loss-audit-v17-trades.csv", index=False)
     return 0

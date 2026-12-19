@@ -150,3 +150,33 @@ tester run was not done (it needs a broker data feed on a Windows machine; the d
 rebuild with its filter, demo-only lock on by default, 0.30% risk, 2% open-risk cap, 1.5% day-loss stop, rollover and
 payroll pauses. `tests/test_kalpa_gr_style.py` checks that its constants are exactly the tested ones. It is not on the
 demo and should only go there as a side-by-side test with Akhil's yes.
+
+## 7. A513: the ML brain with everything found today (`research/brain_findings.py`, `brain-findings-run.log`)
+
+Akhil (19 Dec): "Enhance our current existing ml with all the things you found". Added to the brain: the Gold Reaper
+rebuild as a setup it can take or skip (half size, its Gold Reaper-fitted filter not used), 14 regime inputs (H1/D1
+volatility, volatility vs its 100-day median for wild gold days, 20-day trend and distance to the 20-day high/low, 4 h and
+24 h momentum, today's range, hour, weekday, stop size, D1 EMA50 side), and a quarterly retrain on all earlier trades
+with open trades purged and a 5-day gap. Five versions were fixed before the run. Out of sample: every quarter from 2017
+(each scored by a model trained only on earlier trades). Fixed $10K, 0.20 spread; "double costs" adds 0.20.
+
+| 2017 to 21 Oct 2024 (out of sample) | Trades | $ | PF (double costs) | $ at double costs | Max drawdown |
+|---|---|---|---|---|---|
+| v1.8 | 10,213 | 8,162 | 1.13 (1.06) | 4,062 | $2,987 (25.1%) |
+| v1.8 + logistic brain | 5,824 | 6,527 | 1.14 (1.08) | 3,720 | $1,707 (13.7%) |
+| v1.8 + Gold Reaper setup, no brain | 22,036 | 6,644 | 1.09 (0.99) | -610 | $3,204 |
+| v1.8 + Gold Reaper setup + logistic brain | 11,523 | 3,035 | 1.07 (0.98) | -998 | $1,379 |
+| v1.8 + Gold Reaper setup + LightGBM brain | 11,142 | 3,483 | 1.09 (1.00) | -159 | $1,129 |
+
+- The best version is v1.8 + logistic brain without the Gold Reaper setup. It skips 43% of trades (mostly Pullback M5,
+  Pullback M15 and some Donchian H1), lifts PF slightly and nearly halves the drawdown, but makes less money ($6,527 vs
+  $8,162; $3,720 vs $4,062 at double costs). It is better in 2017-2020 ($4,935 vs $4,729) and worse in 2021 to Oct 2024
+  ($1,593 vs $3,433).
+- Label-shuffle test: brains trained on shuffled labels made $969, $368, $1,892, $4,087 and $2,676 at double costs;
+  one of five did as well as the real one, so its money result is not clearly better than luck. Part of the lower
+  drawdown simply comes from trading fewer trades.
+- Adding the Gold Reaper setup makes every version worse out of sample, with or without a brain.
+- Verdict: the enhanced brain does **not** beat v1.8 out of sample on money; v1.8 stays. No MT5 brain export.
+- Checks: `verify_ml.py` recomputed every headline number from the saved trades (PASS); a re-run with the training rows in
+  another order gave identical picks (100%); the v1.8 row matches the earlier runs ($13,618 from 2017 + $885 in 2016 =
+  $14,503 vs $14,504, rounding).

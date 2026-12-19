@@ -47,7 +47,13 @@
    "problems": [],
    "status": "approved",
    "tries": 1,
-   "results": {},
+   "results": {
+    "telegram": {
+     "ok": false,
+     "error": "<urlopen error [Errno 104] Connection reset by peer>",
+     "at": "2026-12-19T17:18:59.702685+00:00"
+    }
+   },
    "card": 124,
    "made_at": "2026-12-17T15:01:36.004160+00:00",
    "asked_at": "2026-12-17T15:01:39.350738+00:00",

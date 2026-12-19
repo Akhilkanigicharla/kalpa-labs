@@ -9,6 +9,10 @@ import { type Phase, planWord, type ProState } from "../../lib/pay";
 import { type Row, renderSessions } from "../../lib/session-ui";
 import { backupReminder, daysAgo } from "../../lib/tools";
 import { translate } from "../../lib/i18n";
+import { INVITE_ERRORS, inviteText, inviteUrl } from "../../lib/refer";
+import { PACKS } from "../../lib/packs";
+import { describe as describeSchedule, type Schedule } from "../../lib/schedule";
+import { decodeShare, type Target, targetUrl } from "../../lib/share";
 import { LANG, startI18n } from "../../lib/i18n-dom";
 /** v2.6: a confirmation box in the page itself, in the person's language. Cancel has the focus, Esc cancels. */
 const ask = (text: string) => new Promise<boolean>((done) => {
@@ -583,3 +587,93 @@ $("trash-empty").addEventListener("click", async () => {
   const r = await send<{ n: number }>({ type: "trash-empty" }); if (!r.ok) return;
   await drawTrash();
 });
+
+// ---- v2.7 share and invite, schedules, starter packs
+{
+  const msg = (id: string, text: string, good = true) => { const p = $(id); p.textContent = text; p.classList.toggle("warn", !good); };
+  // open a link a friend sent: shown in our preview page, where nothing opens until the person taps
+  const go = async () => {
+    const v = $<HTMLInputElement>("share-in").value.trim();
+    if (!v) { msg("share-in-msg", "Paste the link your friend sent first.", false); return; }
+    try { const sh = await decodeShare(v); void browser.tabs.create({ url: `${browser.runtime.getURL("/share.html" as "/options.html")}#${sh.link}` }); msg("share-in-msg", `Opened a preview of ${plural(sh.tabs, "tab")}. Nothing opens until you choose.`); $<HTMLInputElement>("share-in").value = ""; }
+    catch { msg("share-in-msg", "That isn't a working Tab Lifeboat link. Check that you copied all of it.", false); }
+  };
+  $("share-go").addEventListener("click", () => void go());
+  $<HTMLInputElement>("share-in").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); void go(); } });
+
+  void (async () => {
+    const r = await send<{ code: string; invitedBy: string | null }>({ type: "refer-status" });
+    if (!r.ok) { $("my-code").textContent = "not ready yet, reopen this page"; return; }
+    $("my-code").textContent = r.code;
+    const NAMES: Record<string, string> = { whatsapp: "WhatsApp", telegram: "Telegram", email: "Email", x: "X" };
+    const box = $("invite-targets");
+    for (const t of ["whatsapp", "telegram", "email", "x"] as Target[]) {
+      const a = document.createElement("a"); a.className = `share-btn share-${t}`; a.textContent = NAMES[t]!; a.target = "_blank"; a.rel = "noopener noreferrer"; a.referrerPolicy = "no-referrer";
+      a.href = targetUrl(t, inviteUrl(r.code), inviteText(r.code), "Try Tab Lifeboat"); a.onclick = () => track("invite_sent", { to: t }); box.append(a);
+    }
+    const copy = document.createElement("button"); copy.type = "button"; copy.className = "share-btn"; copy.textContent = "Copy invite";
+    copy.onclick = async () => { try { await navigator.clipboard.writeText(`${inviteText(r.code)} ${inviteUrl(r.code)}`); msg("refer-msg", "Invite copied. Paste it in any chat."); track("invite_sent", { to: "copy" }); } catch { msg("refer-msg", `Couldn't copy. Your code is ${r.code}.`, false); } };
+    box.append(copy);
+    if (r.invitedBy) { msg("invite-msg", `You joined with the code ${r.invitedBy}. Thank you!`); $<HTMLButtonElement>("invite-go").disabled = true; }
+  })();
+  $("refer-claim").addEventListener("click", async () => {
+    const b = $<HTMLButtonElement>("refer-claim"); b.disabled = true; msg("refer-msg", "Checking…");
+    const r = await send<{ state: string; added: number; pending: number }>({ type: "refer-claim" }); b.disabled = false;
+    if (!r.ok) { msg("refer-msg", err(r.error), false); return; }
+    if (r.state === "soon") msg("refer-msg", "Rewards start when Pro goes on sale. Your invites still count.");
+    else if (r.state === "ready") { msg("refer-msg", `${plural(r.added, "month")} of Pro added. Thank you for spreading the word!`); void refresh(); void drawKey(); }
+    else msg("refer-msg", r.pending ? `${plural(r.pending, "friend")} bought Pro. Your reward arrives 14 days after their payment.` : "No rewards yet. When a friend you invited buys Pro, you get a month of Pro free.");
+  });
+  const useCode = async () => {
+    const r = await send<{ days: number; error?: string }>({ type: "invite-use", name: $<HTMLInputElement>("invite-in").value });
+    if (!r.ok) { msg("invite-msg", INVITE_ERRORS[r.error ?? "bad"] ?? err(r.error), false); return; }
+    msg("invite-msg", `Done: ${plural(r.days, "extra day")} of Pro added. Enjoy!`); $<HTMLButtonElement>("invite-go").disabled = true; void refresh();
+  };
+  $("invite-go").addEventListener("click", () => void useCode());
+  $<HTMLInputElement>("invite-in").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); void useCode(); } });
+
+  // schedules
+  const drawSchedules = async () => {
+    const [r, list] = await Promise.all([send<{ schedules: Schedule[]; max: number }>({ type: "schedule-list" }), send<{ sessions: Row[] }>({ type: "list" })]);
+    const sel = $<HTMLSelectElement>("sched-session"); const keep = sel.value;
+    sel.replaceChildren(new Option("Pick a saved session…", ""), ...(list.sessions ?? []).filter((x) => x.kind !== "auto").map((x) => new Option(`${x.name} (${plural(x.tabs, "tab")})`, x.id)));
+    sel.value = keep;
+    const ul = $("sched-list"); ul.replaceChildren();
+    if (!r.ok || !r.schedules.length) { const li = document.createElement("li"); li.className = "empty"; li.textContent = "No schedules yet."; ul.append(li); return; }
+    for (const s of r.schedules) {
+      const li = document.createElement("li"); li.className = "sched";
+      const t = document.createElement("span"); t.className = "sched-text"; const b = document.createElement("b"); b.textContent = s.name; b.setAttribute("translate", "no");
+      t.append(b, document.createTextNode(` · ${describeSchedule(s)}`));
+      const del = document.createElement("button"); del.type = "button"; del.className = "danger"; del.textContent = "Remove"; del.setAttribute("aria-label", `Remove the schedule for ${s.name}`);
+      del.onclick = async () => { if (!(await ask(`Remove the schedule for "${s.name}"? The saved session stays.`))) return; await send({ type: "schedule-delete", id: s.id }); msg("sched-msg", "Schedule removed. The saved session is still there."); void drawSchedules(); };
+      li.append(t, del); ul.append(li);
+    }
+  };
+  $("sched-form").addEventListener("submit", async (e) => {
+    e.preventDefault(); const b = $<HTMLButtonElement>("sched-save"); if (b.disabled) return; b.disabled = true;
+    const days = [...document.querySelectorAll<HTMLInputElement>("#sched-form .days input:checked")].map((x) => Number(x.value));
+    const r = await send<{ schedule: Schedule }>({ type: "schedule-set", text: JSON.stringify({ sessionId: $<HTMLSelectElement>("sched-session").value, days, at: $<HTMLInputElement>("sched-at").value, closeAt: $<HTMLInputElement>("sched-close").value || undefined }) });
+    b.disabled = false;
+    if (!r.ok) { msg("sched-msg", err(r.error), false); return; }
+    msg("sched-msg", `Scheduled: ${r.schedule.name}, ${describeSchedule(r.schedule)}. Keep the browser running at that time.`); track("schedule_added", { days: days.length, close: !!r.schedule.closeAt });
+    void drawSchedules();
+  });
+  void drawSchedules();
+
+  // starter packs
+  const ul = $("packs");
+  for (const p of PACKS) {
+    const li = document.createElement("li"); li.className = `pack pack-${p.color}`;
+    const h = document.createElement("b"); h.textContent = p.title; const about = document.createElement("span"); about.className = "hint"; about.textContent = `${p.about} · ${plural(p.tabs.length, "tab")}`;
+    const add = document.createElement("button"); add.type = "button"; add.textContent = "Add"; add.setAttribute("aria-label", `Add the starter pack ${p.title}`);
+    const open = document.createElement("button"); open.type = "button"; open.className = "secondary"; open.textContent = "Add and open"; open.setAttribute("aria-label", `Add and open the starter pack ${p.title}`);
+    const run = async (scope: string, b: HTMLButtonElement) => {
+      b.disabled = true; const r = await send({ type: "pack-add", id: p.id, scope }); b.disabled = false;
+      msg("packs-msg", r.ok ? `Added “${p.title}” to your saved sessions${scope === "open" ? " and opened it as a tab group" : ""}. Share it from there.` : err(r.error), r.ok);
+      if (r.ok) { track("pack_added", { pack: p.id, open: scope === "open" }); void drawSchedules(); void refresh(); }
+    };
+    add.onclick = () => void run("", add); open.onclick = () => void run("open", open);
+    const row = document.createElement("span"); row.className = "pack-row"; row.append(add, open);
+    li.append(h, about, row); ul.append(li);
+  }
+}

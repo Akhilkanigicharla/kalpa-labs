@@ -7,6 +7,8 @@ import { CAPS, restorable, type Session } from "./model";
 import { LANG } from "./i18n-dom";
 import { NOTE_MAX, TAG_LEN, TAG_MAX } from "./notes";
 import { wireRestore } from "./restore-ui";
+import { groupsOf } from "./share";
+import { openSharePanel } from "./share-ui";
 
 export type Row = { id: string; name: string; kind: string; createdAt: number; tabs: number; groups: number; windows: number; starred?: boolean; icons?: string[]; note?: string; tags?: string[] };
 type Send = <T = Record<string, unknown>>(msg: object) => Promise<T & { ok: boolean; error?: string }>;
@@ -135,13 +137,16 @@ async function fillBody(body: HTMLElement, r: Row, o: ListOpts, status: HTMLElem
     try { await navigator.clipboard.writeText(lines); o.track?.("copied_links", { tabs: countOf(s) }); status.textContent = `Copied ${plural(countOf(s), "link")}. Paste into notes, email or another tab saver.`; }
     catch { status.textContent = "Could not copy. Use Export in Backups and settings."; }
   };
+  // v2.7: share the whole session as one link (WhatsApp, Telegram, email, QR…); each tab group also has its own Share
+  const share = button("Share", "share-open", `Share ${r.name}`);
+  share.onclick = () => { if (body.querySelector(".share-panel")) return; void openSharePanel({ name: r.name, groups: groupsOf(s) }, { send: o.send, track: o.track, anchor: bar, onClose: () => share.focus() }); };
   const noteBtn = button(r.note || r.tags?.length ? "Edit note" : "Add note", "", `Note and tags: ${r.name}`);
   noteBtn.onclick = () => noteEditor(r, o, body, bar, status, noteBtn);
   const ren = button("Rename", "", `Rename ${r.name}`);
   ren.onclick = () => rename(r, o, name, status, ren);
   const del = button("Delete", "danger", `Delete ${r.name}`);
   del.onclick = async () => { openIds.delete(r.id); const x = await o.send({ type: "delete", id: r.id }); if (!x.ok) { status.textContent = x.error || "Could not delete."; return; } o.deleted(r); await o.refresh(); };
-  const tools = [here, star, noteBtn, copy, ren, ...(o.extra?.(r) ?? []), del];
+  const tools = [here, share, star, noteBtn, copy, ren, ...(o.extra?.(r) ?? []), del];
   for (const b of tools) b.classList.add("act");
   bar.append(...tools);
   body.append(bar);
@@ -158,7 +163,17 @@ async function fillBody(body: HTMLElement, r: Row, o: ListOpts, status: HTMLElem
         if (drawn >= max) return;
         if (t.groupKey && t.groupKey !== lastGroup) {
           const gr = w.groups.find((x) => x.key === t.groupKey);
-          if (gr) { const h = el("li", "grp"); const dot = el("span", "dot"); dot.style.background = GROUP_COLOR[gr.color] ?? GROUP_COLOR.grey!; h.append(dot, gr.title ? el("span", "grp-title", gr.title) : document.createTextNode("Unnamed group")); list.append(h); }
+          if (gr) {
+            const h = el("li", "grp"); const dot = el("span", "dot"); dot.style.background = GROUP_COLOR[gr.color] ?? GROUP_COLOR.grey!; h.append(dot, gr.title ? el("span", "grp-title", gr.title) : document.createTextNode("Unnamed group"));
+            const sg = button("Share group", "link grp-share", `Share the group ${gr.title || "Unnamed group"}`);
+            const only = { wi, key: gr.key };
+            sg.onclick = () => {
+              if (h.nextElementSibling?.classList.contains("share-li")) return;
+              const holder = el("li", "share-li"); h.after(holder);
+              void openSharePanel({ name: gr.title || r.name, groups: groupsOf(s, only) }, { send: o.send, track: o.track, into: holder, onClose: () => { holder.remove(); sg.focus(); } });
+            };
+            h.append(sg); list.append(h);
+          }
         }
         lastGroup = t.groupKey;
         list.append(tabItem(t.url, t.title, !!t.pinned, !!t.groupKey, () => o.track?.("tab_opened", { where: o.where }))); drawn++;

@@ -56,6 +56,8 @@ def headers_for(rules, path):
                     out[k] += ", " + v; continue                                  # one comma-joined header means the same (CSP3)
                 if k == "permissions-policy" and k in out and out[k] != v:       # one comma-joined dictionary: the later key
                     out[k] += ", " + v; continue                                  # wins (RFC 8941 4.2.2), see permissions()
+                if k == "referrer-policy" and k in out and out[k] != v:          # one comma-joined list: the last valid token
+                    out[k] += ", " + v; continue                                  # wins (W3C Referrer Policy 8.1), see referrer()
                 assert k not in out or out[k] == v, f"{path}: two rules set {k}; Netlify could merge them"
                 out[k] = v
     return out
@@ -68,6 +70,16 @@ def permissions(value):
         k, _, v = part.strip().partition("=")
         if k: d[k.strip()] = v.strip()
     return d
+
+
+REFERRER_TOKENS = {"no-referrer", "no-referrer-when-downgrade", "same-origin", "origin", "strict-origin", "origin-when-cross-origin",
+                   "strict-origin-when-cross-origin", "unsafe-url"}
+
+
+def referrer(value):
+    """The policy a browser uses for a (possibly comma-joined) Referrer-Policy header: the last token it knows."""
+    toks = [t.strip().lower() for t in (value or "").split(",") if t.strip().lower() in REFERRER_TOKENS]
+    return toks[-1] if toks else None
 
 
 def csp(value):
@@ -107,10 +119,10 @@ class Page(html.parser.HTMLParser):
 
 
 class Common:
-    def assert_basics(self, name, h, mic):
+    def assert_basics(self, name, h, mic, ref="strict-origin-when-cross-origin"):
         self.assertEqual(h.get("strict-transport-security"), HSTS, name)
         self.assertEqual(h.get("x-content-type-options"), "nosniff", name)
-        self.assertEqual(h.get("referrer-policy"), "strict-origin-when-cross-origin", name)
+        self.assertEqual(referrer(h.get("referrer-policy")), ref, name)
         pp = permissions(h.get("permissions-policy", ""))
         self.assertEqual(pp.get("camera"), "()", f"{name}: no page needs the camera API (photo-studio uses a file picker)")
         self.assertEqual(pp.get("geolocation"), "()", name)
@@ -160,6 +172,25 @@ class NetlifySites(unittest.TestCase, Common):
                 self.assert_basics(path, h, mic)
                 self.assertEqual(h.get("x-frame-options"), "DENY", path)
                 self.assert_csp(path, h["content-security-policy"])
+
+    def test_tab_lifeboat_share_and_invite(self):
+        # 2.7: the share and invite pages keep every site-wide header and CSP (script-src 'self'), send no referrer, aren't indexed.
+        rules = netlify_rules("00-hq/site/netlify.toml")
+        for path in ["/tab-lifeboat/s/", "/tab-lifeboat/s/index.html", "/tab-lifeboat/s/share.js", "/tab-lifeboat/invite/", "/tab-lifeboat/invite/invite.js"]:
+            with self.subTest(path=path):
+                h = headers_for(rules, path)
+                self.assert_basics(path, h, False, ref="no-referrer")
+                self.assertEqual(h.get("x-frame-options"), "DENY", path)
+                self.assertIn("noindex", h.get("x-robots-tag", ""), path)
+                self.assert_csp(path, h["content-security-policy"])
+                self.assertEqual(csp(h["content-security-policy"])["script-src"], ["'self'"], path)
+        self.assertIsNone(headers_for(rules, "/tab-lifeboat/thanks/").get("x-robots-tag"))   # the rule stays scoped to the two folders
+        for f in ["00-hq/site/tab-lifeboat/s/index.html", "00-hq/site/tab-lifeboat/invite/index.html"]:
+            with self.subTest(page=f):
+                p = self.assert_page(f, ROOT / f)
+                self.assertEqual(p.scripts, [], f)
+        sitemap = (ROOT / "00-hq/site/sitemap.xml").read_text()
+        self.assertNotIn("/tab-lifeboat/s", sitemap); self.assertNotIn("/tab-lifeboat/invite", sitemap)
 
     def test_hq_style_unsafe_inline_is_documented(self):
         # style-src 'unsafe-inline' only where the page/script writes style="" attributes; the toml must say why

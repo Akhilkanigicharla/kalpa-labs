@@ -1,4 +1,4 @@
-// GET /tlb/buy?bill=week|month|lifetime : makes a Dodo checkout session for Tab Lifeboat Pro and sends the buyer there.
+// GET /tlb/buy?bill=week|month|lifetime[&cur=usd|eur|inr][&ref=CODE] : makes a Dodo checkout session for Tab Lifeboat Pro and sends the buyer there.
 // Rate limit: 20 a minute per visitor. Until Akhil sets the DODO_* and TLB_* settings it answers 503 and nothing is sold.
 import { checkoutBody, CURS, KINDS, limited, logLine, okCheckoutUrl, settings } from "./_tlb/core.mjs";
 export async function buy(req, { env = process.env, ip, fetchFn = fetch } = {}) {
@@ -8,7 +8,7 @@ export async function buy(req, { env = process.env, ip, fetchFn = fetch } = {}) 
   if (!KINDS.includes(bill)) return page("Pick a plan", "Open Tab Lifeboat, go to Pro and choose weekly, monthly or lifetime.", 400);
   if (limited(ip, "tlb-buy", 20)) return page("Too many tries", "Please wait a minute, then try again from Tab Lifeboat.", 429);
   if (s.missing.length) return page("Checkout opens soon", "Tab Lifeboat Pro isn't on sale yet. Your trial and everything you saved keep working.", 503);
-  const r = await fetchFn(`${s.api}/checkouts`, { method: "POST", headers: { authorization: `Bearer ${s.apiKey}`, "content-type": "application/json" }, body: JSON.stringify(checkoutBody(s, bill, cur)), signal: AbortSignal.timeout(8000) }).catch(() => null);
+  const r = await fetchFn(`${s.api}/checkouts`, { method: "POST", headers: { authorization: `Bearer ${s.apiKey}`, "content-type": "application/json" }, body: JSON.stringify(checkoutBody(s, bill, cur, q.get("ref") || "")), signal: AbortSignal.timeout(8000) }).catch(() => null);
   const j = r?.ok ? await r.json().catch(() => null) : null;
   if (!j || !okCheckoutUrl(j.checkout_url)) { logLine("buy", { bill, cur, result: "dodo-error", status: r?.status ?? 0 }); return page("Checkout isn't reachable right now", "Nothing was charged. Please try again in a minute from Tab Lifeboat, under Pro.", 502); }
   return new Response(null, { status: 303, headers: { location: j.checkout_url, "cache-control": "no-store", "referrer-policy": "no-referrer" } });

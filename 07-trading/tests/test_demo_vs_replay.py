@@ -52,6 +52,16 @@ def test_10k_replay_drops_trades_too_small_for_min_lot():
     assert len(ev["minlot"]) == 1
 
 
+def test_scorecard_per_strategy_with_learning_trades():
+    log = ("2026.12.11 11:36:14 [MIX         ] EMT M5 closed pnl=14.80 R=0.55\n"
+           "2026.12.11 15:40:14 [MIX         ] EMT M5 closed pnl=2.49 R=0.11\n"
+           "2026.12.12 10:00:00 [MIX         ] Pullback M5 closed pnl=-11.00 R=-1.00 learn=1\n")
+    ev = D.parse(log)
+    rows = D.scorecard(ev["close"])
+    assert any(r.startswith("| EMT M5 | 2 (0) | 2 | 100% | +17.29") for r in rows)
+    assert any(r.startswith("| Pullback M5 | 1 (1) | 0 | 0% | -11.00") and r.endswith("| -11.00 |") for r in rows)
+
+
 def test_diagnose_counts_by_day_and_masks_numbers():
     import importlib, sys as _s
     _s.path.insert(0, str(Path(__file__).resolve().parents[1] / "research")); D = importlib.import_module("demo_vs_replay")

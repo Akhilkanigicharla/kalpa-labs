@@ -127,6 +127,7 @@ input bool     inp_ManualReset     = false;  // true = clear prop-firm lock (use
 //--- A480: kill switch without re-loading the EA. Terminal global variable KALPA_KILL or the file
 //    MQL5/Files/kalpa_kill.txt: 1 = no new entries + cancel pendings, 2 = also close every open trade.
 input bool     inp_KillSwitchEnabled = true;  // read KALPA_KILL / kalpa_kill.txt every second
+input bool     inp_DemoOnly             = false; // A484: dummy-account presets set this: no new entries unless the account is a demo on a MetaQuotes-Demo server
 input bool     inp_PushAlerts      = true;   // A480: SendNotification (MT5 phone app) + MQL5/Files/kalpa_alerts.log
 
 input group "=== MAGIC & IDENTITY ==="

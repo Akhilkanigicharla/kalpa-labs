@@ -79,7 +79,7 @@ except ImportError:                                                      # local
 
 
 @njit(cache=True)
-def _sim(o, h, l, c, mins, i, s, entry, stop, tp, x, be_at, trail, back_in, sp):
+def _sim(o, h, l, c, mins, i, s, entry, stop, tp, x, be_at, trail, back_in, sp, lock=0.1, fo_j=-1):
     risk = (entry - stop) * s
     cur = stop; peak = 0.0
     for j in range(i, x):
@@ -95,12 +95,13 @@ def _sim(o, h, l, c, mins, i, s, entry, stop, tp, x, be_at, trail, back_in, sp):
             if tp == tp and l[j] + sp <= tp:
                 return tp, j
             best = (entry - l[j] - sp) / risk
-        if back_in == back_in and mins[j] % 5 == 4 and j + 1 < x and ((s > 0 and c[j] < back_in) or (s < 0 and c[j] > back_in)):
+        chk = (j == fo_j) if fo_j >= 0 else (mins[j] % 5 == 4)
+        if back_in == back_in and chk and j + 1 < x and ((s > 0 and c[j] < back_in) or (s < 0 and c[j] > back_in)):
             return (o[j + 1] if s > 0 else o[j + 1] + sp), j + 1
         if best > peak:
             peak = best
             if be_at == be_at and peak >= be_at:
-                lk = entry + s * 0.1 * risk
+                lk = entry + s * lock * risk
                 cur = max(cur, lk) if s > 0 else min(cur, lk)
                 if trail == trail:
                     tr = entry + s * (peak - trail) * risk
@@ -116,7 +117,7 @@ def sim(k: Mkt, i: int, s: int, entry: float, stop: float, tp: float, x: int, be
     if not risk >= N.MIN_RISK or x <= i:
         return None
     ex, j = _sim(k.o, k.h, k.l, k.c, k.mins, int(i), int(s), float(entry), float(stop), float(tp), int(x),
-                 float(be_at), float(trail), float(back_in), float(SP))
+                 float(be_at), float(trail), float(back_in), float(SP), 0.1, -1)
     return ex, int(j), risk
 
 

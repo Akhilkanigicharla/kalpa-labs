@@ -1,11 +1,11 @@
-# A507: ideas from the best live gold bots and open-source gold research tested against v1.8, on public OANDA gold 1-minute prices.
-# Research only: no secrets, no server, no orders. Commits its report, log and walk-forward trade list back to this branch.
+# A507/A508: ideas from the best live gold bots tested against v1.8; A508 rebuilds the Gold Reaper style standalone from public descriptions, on public OANDA gold 1-minute prices.
+# The A507 run (best_bots_ideas.py) is kept in research/validation/best-bots-ideas-run.log. Research only: no secrets, no server, no orders. Commits its report, log and walk-forward trade list back to this branch.
 name: Gold best-bots ideas replay
 on:
   workflow_dispatch:
   push:
     branches: [research/best-gold-bots]
-    paths: ["07-trading/research/best_bots_ideas.py", ".github/workflows/best-bots-replay.yml"]
+    paths: ["07-trading/research/gr_style_rebuild.py", ".github/workflows/best-bots-replay.yml"]
 permissions:
   contents: write
 jobs:
@@ -41,14 +41,14 @@ jobs:
           out = out.drop_duplicates("time_utc").sort_values("time_utc")
           out.to_parquet("/tmp/oanda_m1.parquet", index=False); print(len(out), out.time_utc.min(), out.time_utc.max())
           PY
-      - run: set -o pipefail; mkdir -p /tmp/qw && python3 research/best_bots_ideas.py /tmp/oanda_m1.parquet /tmp/qw 2>&1 | tee /tmp/qw/best-bots-ideas-run.log
+      - run: set -o pipefail; mkdir -p /tmp/qw && python3 research/gr_style_rebuild.py /tmp/oanda_m1.parquet /tmp/qw 2>&1 | tee /tmp/qw/gr-style-rebuild-run.log
       - name: Commit the report and the walk-forward trade list to this branch
         run: |
-          cp /tmp/qw/best-bots-ideas-2026-12-19.json reports/
-          cp /tmp/qw/best-bots-ideas-walkforward-trades.csv /tmp/qw/best-bots-ideas-run.log research/validation/
+          cp /tmp/qw/gr-style-rebuild-2026-12-19.json reports/
+          cp /tmp/qw/gr-style-walkforward-trades.csv /tmp/qw/gr-style-rebuild-run.log research/validation/
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f reports/best-bots-ideas-2026-12-19.json research/validation/best-bots-ideas-walkforward-trades.csv research/validation/best-bots-ideas-run.log   # reports/ is git-ignored
-          git diff --cached --quiet || git commit -m "b7: A507 best-bots ideas report + walk-forward trades (workflow run ${GITHUB_RUN_ID})"
+          git add -f reports/gr-style-rebuild-2026-12-19.json research/validation/gr-style-walkforward-trades.csv research/validation/gr-style-rebuild-run.log   # reports/ is git-ignored
+          git diff --cached --quiet || git commit -m "b7: A508 Gold Reaper style rebuild report + trades (workflow run ${GITHUB_RUN_ID})"
           git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"
       - uses: actions/upload-artifact@v4
         with:

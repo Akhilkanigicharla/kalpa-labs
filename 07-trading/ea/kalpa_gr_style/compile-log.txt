@@ -8,7 +8,6 @@ C:\Program Files\MetaTrader 5\MQL5\Include\Trade\Trade.mqh : information: includ
 C:\Program Files\MetaTrader 5\MQL5\Include\Trade\Trade.mqh : information: including C:\Program Files\MetaTrader 5\MQL5\Include\Trade\HistoryOrderInfo.mqh
 C:\Program Files\MetaTrader 5\MQL5\Include\Trade\Trade.mqh : information: including C:\Program Files\MetaTrader 5\MQL5\Include\Trade\PositionInfo.mqh
 C:\Program Files\MetaTrader 5\MQL5\Include\Trade\Trade.mqh : information: including C:\Program Files\MetaTrader 5\MQL5\Include\Trade\DealInfo.mqh
-D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_gr_style\KalpaGRStyle.mq5(243,24) : warning 83: return value of 'OrderCalcProfit' should be checked
  : information: generating code
  : information: generating code 3%
  : information: generating code 6%
@@ -44,4 +43,4 @@ D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_gr_style\KalpaGRStyle.mq5(243,24)
  : information: generating code 95%
  : information: generating code 100%
  : information: code generated
-Result: 0 errors, 1 warnings, 1172 ms elapsed, cpu='X64 Regular'
+Result: 0 errors, 0 warnings, 1214 ms elapsed, cpu='X64 Regular'

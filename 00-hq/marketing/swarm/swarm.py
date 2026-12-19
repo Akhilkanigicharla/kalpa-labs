@@ -467,6 +467,15 @@ def parse_posts(text):
     return out
 
 
+# 19 Dec 2026 (00-hq/research/legal-social-posts-2026-12-19.md): identity, grievance officer and privacy are duties "on
+# the platform" (the website), so legal checks them once here, not in every post.
+SITE_WIDE = ("## SITE-WIDE (check once for the whole channel; a post that lacks these is not a finding)\n"
+             "- Seller identity, support and grievance officer (name, designation, email; 48 h / 1 month): Kalpa Labs, "
+             "Hyderabad, on https://kalpalabs.dpdns.org/terms, with /refunds, /shipping and /privacy (policy pages 1.0, "
+             "merged 19 Dec 2026). No street address (owner's rule) and no phone.\n"
+             "- Channels: Kalpa Labs' own Telegram channel (t.me/kalpalabs). Its description should link to the terms page; "
+             "that change waits on Akhil.\n"
+             "- Posts collect no personal data; joining a channel happens inside Telegram.")
 PACK_STAGES = ("brief", "copy", "telugu", "hindi", "backcheck", "carousel", "reel", "image", "seo", "outreach")
 PACK_CAP = 4000  # characters per stage in the pack, so the whole pack fits the legal reviewer's context
 
@@ -573,7 +582,8 @@ def code_checks(stages, product):
 
 def write_pack(cid, stages, round_):
     parts = [f"# Marketing pack {cid} (round {round_})", "",
-             "Everything below is a DRAFT for review. Posts go only to Kalpa Labs' own brand accounts, after Akhil's tap.", ""]
+             "Everything below is a DRAFT for review. Posts go only to Kalpa Labs' own brand accounts, after Akhil's tap.", "",
+             SITE_WIDE, ""]
     for stage in PACK_STAGES:
         t = stages.get(stage)
         text = read_out(t) if t else ""

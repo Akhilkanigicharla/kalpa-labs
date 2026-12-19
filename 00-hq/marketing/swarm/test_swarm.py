@@ -176,6 +176,12 @@ class Pipeline(Base):
         got = {t["stage"] for t in self.q() if t["campaign"] == cid}
         self.assertTrue({"competitor", "telugu", "hindi", "seo", "outreach", "reel"} <= got)
 
+    def test_pack_tells_legal_where_the_site_wide_details_are(self):
+        pack = self.run_tips_to_pack()
+        text = (self.tmp / pack["output"]).read_text()
+        self.assertIn("## SITE-WIDE", text)
+        self.assertIn("kalpalabs.dpdns.org/terms", text)
+
     def test_legal_clear_sends_posts_to_outbox_once(self):
         pack = self.run_tips_to_pack()
         swarm.advance(self.day)

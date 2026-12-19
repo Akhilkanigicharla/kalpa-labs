@@ -14,6 +14,7 @@ Added by Akhil on 12 Nov 2026: "Add this as new earning model and work on it", a
 | App | Problem (one) | Why (data, 12 Nov 2026) | Status |
 |---|---|---|---|
 | [Kalpa QR](qr/) | Dynamic QR codes that stop working when a trial ends | A dynamic-QR SaaS shows $7,524 MRR / 38,492 customers on TrustMRR; dynamic QR market ~$1.49B in 2026 (DIResearch); India is the fastest-growing QR market (Scanova); QR Code Generator Pro: 9,194 Trustpilot reviews averaging 1.5 stars over codes dying after 14 days (Pageloot, Trustpilot) | v1 built 8 Dec (static never-expiring codes: link, UPI, Wi-Fi, text, phone; tests green; not live). Dynamic codes = v1.1 |
+| [Map Story](map-story/) | Animated map explainer videos made inside the Claude app (a skill), incl. Telugu/Hindi | Viral free kit: 1.5M views, 28K bookmarks (X, 7 Dec 2026); all popular free rivals need a PC + Claude Code (GitHub, 19 Dec); Claude Pro in India ₹2,000/mo, India = 2nd market (TechCrunch) | Built 19 Dec (skill + 19 tests + 3 demos); not listed; price/channel wait on Akhil |
 
 Research: [research/idea-scan-2026-11-12.md](research/idea-scan-2026-11-12.md).
 

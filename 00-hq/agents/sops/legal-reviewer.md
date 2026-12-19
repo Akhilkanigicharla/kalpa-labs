@@ -6,7 +6,7 @@ Inputs: the draft file, `00-hq/agents/legal/CHECKLIST.md` (checks L1-L30, the on
 
 Steps
 1. Restate in one line what the draft is for and who reads it (customer, owner, public).
-2. Read it line by line against L1-L30. Check every price, plan, refund or "free" claim against COMPANY FACTS (nothing is on sale yet).
+2. Read it line by line against L1-L30. For a marketing pack (social posts), follow the checklist's "Marketing packs" section: site-wide items are checked once against the pack's SITE-WIDE block, not per post. Check every price, plan, refund or "free" claim against COMPANY FACTS (nothing is on sale yet).
 3. For each problem write one finding: quote the exact words (2-20 words, copied, inside "double quotes"); if the problem is something absent, write MISSING: <what>.
 4. Rank: P0 (complaint or penalty risk if published), P1 (fix before selling), P2 (tidy).
 5. Anything about contracts, tax, a dispute, a real person or a law not in the checklist = NEEDS LAWYER.

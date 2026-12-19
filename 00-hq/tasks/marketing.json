@@ -3142,7 +3142,7 @@
   "kind": "hindi",
   "title": "Hindi versions of the 3 posts: M-b8-map-story-launch",
   "details": "Follow your SOP. The first file holds the English posts; write the Hindi posts in the exact POST HI format.\nPRODUCT CARD (data): Map Story - Animated vintage-map explainer videos with English, Telugu or Hindi subtitles: a skill for Claude, or a video we make for you. Link: None. It passed Kalpa's production-grade check.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-19T00:00:00Z",
   "campaign": "M-b8-map-story-launch",
   "stage": "hindi",
@@ -3155,7 +3155,17 @@
   "read": [
    "00-hq/knowledge/M-b8-map-story-launch-copy.md",
    "00-hq/knowledge/M-b8-map-story-launch-brief.md"
-  ]
+  ],
+  "updated": "2026-12-19T17:50:37Z",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b8-map-story-launch-hindi.md"
  },
  {
   "id": "M-b8-map-story-launch-seo",
@@ -3166,7 +3176,7 @@
   "kind": "mkt_copy",
   "title": "SEO help page draft: M-b8-map-story-launch",
   "details": "Follow your SOP. Draft the help page for the product in the brief. A draft for the site, not published.\nPRODUCT CARD (data): Map Story - Animated vintage-map explainer videos with English, Telugu or Hindi subtitles: a skill for Claude, or a video we make for you. Link: None. It passed Kalpa's production-grade check.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-19T00:00:00Z",
   "campaign": "M-b8-map-story-launch",
   "stage": "seo",
@@ -3183,7 +3193,17 @@
    "00-hq/knowledge/M-b8-map-story-launch-proof.md",
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/design/SEO-CHECKS.md"
-  ]
+  ],
+  "updated": "2026-12-19T17:52:58Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b8-map-story-launch-seo.md"
  },
  {
   "id": "M-b8-map-story-launch-outreach",

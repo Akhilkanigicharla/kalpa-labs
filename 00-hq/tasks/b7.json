@@ -633,8 +633,15 @@
   ],
   "created": "2026-12-20T00:00:00Z",
   "recurring": "goldfish",
-  "updated": "2026-12-19T18:54:08Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-19T19:23:04Z",
+  "kind": "review",
+  "model": "gemini-3.8-flash",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "price ₹5,000 is not in the price files or the repo files given"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- price ₹5,000 is not in the price files or the repo files given"
  },
  {
   "id": "R-b7-security-20261220",
@@ -651,7 +658,17 @@
   "created": "2026-12-20T00:00:00Z",
   "recurring": "security",
   "playbook": "testing-reality-checker",
-  "updated": "2026-12-19T18:52:51Z",
-  "last_error": "vigil unavailable"
+  "updated": "2026-12-19T19:21:14Z",
+  "kind": "review",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 4,
+   "rules": 5
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Shorten responses (plain short English).\n- Limit lists to 5 items max."
  }
 ]

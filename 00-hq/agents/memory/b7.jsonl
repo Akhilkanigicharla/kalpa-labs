@@ -38,3 +38,5 @@
 {"at": "2026-12-17T21:27Z", "task": "A495", "lesson": "Pattern-count inputs (14 chart patterns, with/against the trade, 6 h window) add nothing to the ML gate: AUC +0.002, same as shuffled controls, gate R unchanged. The 23 price inputs already carry what candle and chart shapes describe."}
 {"at": "2026-12-17T21:57Z", "task": "A480", "lesson": "A demo check that only counts trades cannot see a dead bot: the gold EA was silent 12 to 17 Dec and the daily report still said 2 trades. Always report the age of the last heartbeat line first, and on a 10K demo expect most lower-timeframe signals to be skipped as too small for 0.01 lot."}
 {"at": "2026-12-18T19:31Z", "task": "T0056", "lesson": "Prop 'pass at least one of N' figures can come from a negative-edge strategy (reel VWAP drift: -0.029R yet 41.5% MC pass at 1% risk); always run A401 first."}
+{"at": "2026-12-19T19:21Z", "task": "R-b7-security-20261220", "lesson": "Vigil asked: Shorten responses (plain short English).; Limit lists to 5 items max."}
+{"at": "2026-12-19T19:23Z", "task": "R-b7-goldfish-20261220", "lesson": "Vigil asked: price ₹5,000 is not in the price files or the repo files given"}

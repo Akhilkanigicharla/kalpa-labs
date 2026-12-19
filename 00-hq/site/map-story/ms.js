@@ -1,5 +1,5 @@
 /* Kalpa Map Story pages: download (paid skill zip) and order (brief -> pay -> claim -> status). No library, no tracking.
-   Talks only to this site's /map-story/api/* and reads the signed unlock the app checkout saved in this browser. */
+   Talks only to this site's /map-story/api/* and reads the signed purchase record the app checkout saved in this browser. */
 (function () {
   "use strict";
   var page = document.body.getAttribute("data-page");

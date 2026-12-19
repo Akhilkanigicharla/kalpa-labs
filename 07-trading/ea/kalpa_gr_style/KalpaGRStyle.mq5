@@ -240,7 +240,8 @@ void TryEntry(int f, int side)
    double budget = startBalance * InpRiskPct / 100.0;
    double lot = LotFor(side, price, sl, budget);
    if(lot <= 0) { Print("GR-style skip: min lot too big for the risk budget"); return; }
-   double riskUsd = 0; OrderCalcProfit(side > 0 ? ORDER_TYPE_BUY : ORDER_TYPE_SELL, _Symbol, lot, price, sl, riskUsd);
+   double riskUsd = 0;
+   if(!OrderCalcProfit(side > 0 ? ORDER_TYPE_BUY : ORDER_TYPE_SELL, _Symbol, lot, price, sl, riskUsd)) return;
    if(OpenRisk() + MathAbs(riskUsd) > startBalance * InpOpenRiskCapPct / 100.0) { Print("GR-style skip: open-risk cap"); return; }
    int dg = (int)SymbolInfoInteger(_Symbol, SYMBOL_DIGITS);
    trade.SetExpertMagicNumber(InpMagicBase + f);

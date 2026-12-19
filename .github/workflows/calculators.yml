@@ -17,9 +17,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
-      - run: npm install --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund  # exact versions from package-lock.json
+      - name: Known security holes in the packages the site ships (high or worse fails)
+        run: npm audit --omit=dev --audit-level=high
       - run: npm test
       - run: npm run build
+      - name: 20 SEO checks on the built pages (placeholder domain until Akhil picks one; thanks + 404 are private)
+        run: python3 ../../00-hq/site/tests/test_seo.py dist https://calc.example.in --private=kits/thanks/index.html,404/index.html
       - name: 390 px screens, light + dark (Kalpa design rules)
         run: |
           pip install playwright==1.56.0

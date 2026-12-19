@@ -206,10 +206,12 @@ def exams():
                     "subjects": subjects, "topics": topics, "dates": dates, "plan": plan, "checked": y["checked_on"],
                     **extras({"papers": [], **{f: y[f] for f in ("guide", "resources") if f in y}}, None, subjects)})   # a YAML-only kit keeps its guide and links in the YAML
     for k in out:   # dates.json rows: same exam id, or the exam family (gate-2027 -> gate-2027-cs)
+        own_exam_days = any(x["exam"] for x in k["dates"])
         for r in rows:
-            if r.get("exam") == k["id"] or k["id"].startswith(str(r.get("exam")) + "-"):
+            same = r.get("exam") == k["id"]
+            if same or k["id"].startswith(str(r.get("exam")) + "-"):
                 x = date_row(r.get("date"), r.get("event", ""), r.get("source"))
-                if x:
+                if x and (same or not (own_exam_days and x["exam"])):   # a paper's own exam days beat the family's (GATE CS: 6-7 Feb only)
                     k["dates"].append(x)
         k["dates"] = sorted({(x["date"], x["exam"] or x["event"]): x for x in reversed(k["dates"])}.values(), key=lambda x: x["date"])   # one row per exam day (the first source wins)
         k["dates"] = windows(k["dates"])
@@ -374,7 +376,7 @@ def build_one(k, out):
     man = json.loads(MANUAL.read_text(encoding="utf-8"))   # A369 "How to use" screen: the manual's app sections, offline
     (o / "manual.json").write_text(json.dumps(manual_json(man, contact()), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     hsh = hashlib.sha1(b"".join(p.read_bytes() for p in sorted(o.rglob("*")) if p.is_file() and p.name not in ("sw.js", "live.json"))).hexdigest()[:12]
-    sw = o / "sw.js"; sw.write_text(sw.read_text(encoding="utf-8").replace("__VERSION__", hsh).replace("/*TESTS*/", "".join(f"'{x['file']}', " for x in tests)), encoding="utf-8")
+    sw = o / "sw.js"; sw.write_text(sw.read_text(encoding="utf-8").replace("__EXAM__", k["id"]).replace("__VERSION__", hsh).replace("/*TESTS*/", "".join(f"'{x['file']}', " for x in tests)), encoding="utf-8")
     return o
 
 
@@ -406,10 +408,13 @@ def build_root(ks, out):
 <body class="nf">
 <main class="nf-in">
   <img src="icon.svg" alt="" width="64" height="64">
+  <p class="pick-brand">Kalpa study tracker · free</p>
   <h1>Choose your exam</h1>
+  <p class="pick-sub">Today's topics, revisions and a countdown to your exam. No sign-up, works without internet, and your progress stays on your phone.</p>
   <ul class="pick">
 {links}
   </ul>
+  <p class="pick-foot">Need help? <a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a><br>Kalpa Labs, Hyderabad · Not an official app of any exam body.</p>
 </main>
 </body>
 </html>

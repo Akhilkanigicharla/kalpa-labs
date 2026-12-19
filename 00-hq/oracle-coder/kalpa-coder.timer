@@ -1,0 +1,10 @@
+[Unit]
+Description=Run the Kalpa coder twice a day (02:30 and 14:30 UTC = 08:00 and 20:00 IST)
+
+[Timer]
+OnCalendar=*-*-* 02,14:30:00
+Persistent=true
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target

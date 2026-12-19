@@ -5,14 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tab Lifeboat · saved tabs, backups and settings</title>
     <meta name="manifest.open_in_tab" content="true" />
-  </head>
+  <link rel="stylesheet" href="/tap.css">
+<script src="/tap.js" defer></script>
+</head>
   <body class="page">
-    <div class="temple" aria-hidden="true"></div>
     <main class="wrap">
       <header class="top">
+        <span class="mark" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></svg></span>
         <div><h1>Tab Lifeboat</h1><span class="eyebrow">Saved tabs, backups and settings</span></div>
         <span id="plan" class="pill">Free</span>
       </header>
+      <div class="rule-dots" aria-hidden="true"></div>
       <nav class="jump" aria-label="On this page">
         <a href="#sessions">Saved</a><a href="#h-trash-a">Deleted</a><a href="#h-find-a">Find a tab</a><a href="#import">Import</a><a href="#h-file-a">Backup file</a><a href="#h-auto-a">Settings</a><a href="#pro">Pro</a><a href="#h-priv-a">Privacy</a><a href="feedback.html?from=options">Feedback</a>
       </nav>
@@ -29,7 +32,8 @@
 
       <section id="sessions" class="card" aria-labelledby="h-list">
         <div class="row"><h2 id="h-list">Saved sessions</h2>
-          <input id="q" type="search" placeholder="Search names" aria-label="Search saved sessions" /></div>
+          <input id="q" type="search" placeholder="Search names, notes, #tags" aria-label="Search saved sessions by name, note or tag" /></div>
+        <fieldset id="tag-box" class="tag-box" hidden><legend class="sr-only">Show only sessions with this tag</legend><div id="tag-chips" class="tag-chips"></div></fieldset>
         <p id="undo" class="hint undo" role="status" aria-live="polite" hidden><span id="undo-msg"></span> <button id="undo-btn" type="button">Undo</button></p>
         <ul id="list" class="sess-list" aria-live="polite"><li class="empty">Loading…</li></ul>
       </section>
@@ -48,6 +52,7 @@
         <h2 id="h-trash">Recently deleted</h2>
         <p class="hint">Deleted sessions stay here for 7 days, then they are gone for good.</p>
         <ul id="trash" class="sessions" aria-live="polite"><li class="empty">Loading…</li></ul>
+        <div class="row"><button id="trash-empty" type="button" class="ghost" hidden>Empty Recently deleted</button></div>
       </section>
       <section id="h-auto-a" class="card" aria-labelledby="h-auto">
         <h2 id="h-auto">Automatic snapshots</h2>
@@ -82,9 +87,10 @@
         <button id="restore-go" type="button" hidden>Add these sessions</button>
         <h3 class="sub">Export as text</h3>
         <p>Markdown for notes apps (Obsidian, Notion), a plain list of links (OneTab format), or CSV for Excel and Google Sheets.</p>
+        <p class="hint">Bookmarks file: Chrome, Edge, Brave, Firefox and Safari can all import it.</p>
         <label class="field" for="exp-which">Which sessions</label>
         <select id="exp-which"><option value="">All sessions</option></select>
-        <div class="row exp"><button id="exp-md" type="button">Markdown</button><button id="exp-txt" type="button">Link list</button><button id="exp-csv" type="button">CSV</button></div>
+        <div class="row exp"><button id="exp-md" type="button">Markdown</button><button id="exp-txt" type="button">Link list</button><button id="exp-csv" type="button">CSV</button><button id="exp-html" type="button">Bookmarks file</button></div>
         <p id="exp-msg" class="hint" role="status" aria-live="polite"></p>
       </section>
 
@@ -148,10 +154,10 @@
         <p id="trial-state" class="trial-state" role="status" aria-live="polite">Pro · opens soon</p>
         <ul class="ticks">
           <li>90 days of snapshot history: go back to any day</li>
-          <li>Backup to your own Google Drive every hour, and restore on any computer</li>
-          <li>Every Drive backup is opened again and checked, so you know it will restore</li>
-          <li>Lock your Drive backups with your own passphrase: even Google can't read them</li>
-          <li>Your saved sessions on every computer you use, synced through your own Google Drive</li>
+          <li class="needs-drive">Backup to your own Google Drive every hour, and restore on any computer</li>
+          <li class="needs-drive">Every Drive backup is opened again and checked, so you know it will restore</li>
+          <li class="needs-drive">Lock your Drive backups with your own passphrase: even Google can't read them</li>
+          <li class="needs-drive">Your saved sessions on every computer you use, synced through your own Google Drive</li>
           <li>Up to 12 spaces (Free has 3)</li>
           <li>Auto-archive tabs you haven't used for a day, saved first so nothing is lost</li>
           <li>A backup file every day, saved by itself to Downloads/Tab Lifeboat</li>
@@ -168,15 +174,8 @@
               <button id="drive-off" type="button" class="ghost" hidden>Disconnect</button>
             </div>
             <p id="drive-msg" class="hint" role="status" aria-live="polite"></p>
-            <details id="drive-box" hidden>
-              <summary>Restore from Google Drive</summary>
-              <p class="hint">Every backup from the last 2 days, then one a day for 30 days. Restoring adds sessions; it never doubles or deletes any.</p>
-              <ul id="drive-files" class="sessions" aria-live="polite"></ul>
-            </details>
             <p id="verify-state" class="hint" role="status" aria-live="polite" hidden></p>
             <div class="row"><button id="drive-check" type="button" class="ghost" hidden>Check my backup</button></div>
-            <p class="hint"><label for="open-pass" id="open-pass-label" hidden>Passphrase for locked backups</label>
-              <input id="open-pass" type="password" autocomplete="current-password" maxlength="500" hidden /></p>
             <label class="check" id="sync-row" hidden><input id="sync-on" type="checkbox" /> Sync saved sessions between my computers</label>
             <p id="sync-state" class="hint" role="status" aria-live="polite" hidden></p>
             <div class="row"><button id="sync-now" type="button" class="ghost" hidden>Sync now</button></div>
@@ -204,13 +203,38 @@
           <input id="where" type="url" placeholder="Paste a page address" aria-label="Where did this tab go" />
           <p id="where-msg" class="hint" role="status" aria-live="polite"></p>
         </div>
-        <h3 class="sub">Launch prices</h3>
+        <!-- v2.4: outside the Pro tools, so restoring from Drive still works after Pro ends (backups are never held back) -->
+        <details id="drive-box" hidden>
+          <summary>Restore from Google Drive</summary>
+          <p class="hint">Every backup from the last 2 days, then one a day for 30 days. Restoring adds sessions; it never doubles or deletes any.</p>
+          <ul id="drive-files" class="sessions" aria-live="polite"></ul>
+          <p id="drive-box-msg" class="hint" role="status" aria-live="polite"></p>
+          <p class="hint"><label for="open-pass" id="open-pass-label" hidden>Passphrase for locked backups</label>
+            <input id="open-pass" type="password" autocomplete="current-password" maxlength="500" hidden /></p>
+        </details>
+        <div id="prices-box">
+        <h3 class="sub">Prices</h3>
+        <p id="upgrade-note" class="hint" hidden>Buying lifetime stops your weekly or monthly plan from renewing.</p>
         <ul class="prices-grid">
-          <li class="price"><b>Weekly</b><span class="amt" data-bill="week"></span><span class="hint">Try Pro for a week. Stop any time.</span><button type="button" class="buy" data-bill="week">Choose weekly</button></li>
-          <li class="price"><b>Monthly <em class="save">Save 65%</em></b><span class="amt" data-bill="month"></span><span class="hint">Cancel any time.</span><button type="button" class="buy" data-bill="month">Choose monthly</button></li>
+          <li class="price"><b>Weekly</b><span class="amt" data-bill="week"></span><span class="hint">Renews every week until you cancel.</span><button type="button" class="buy" data-bill="week">Choose weekly</button></li>
+          <li class="price"><b>Monthly <em class="save">Save 65%</em></b><span class="amt" data-bill="month"></span><span class="hint">Renews every month until you cancel.</span><button type="button" class="buy" data-bill="month">Choose monthly</button></li>
           <li class="price best"><b>Lifetime <em class="best-tag">Best value</em></b><span class="amt" data-bill="lifetime"></span><span class="hint">Pay once. Yours for good.</span><button type="button" class="buy solid" data-bill="lifetime">Choose lifetime</button></li>
         </ul>
         <p id="buy-msg" class="hint" role="status" aria-live="polite"></p>
+        <p class="hint reassure">Secure checkout by our payment partner; Kalpa Labs never sees your card. The price shown includes taxes. Weekly and monthly renew until you cancel, and you can cancel any time from your receipt email. Ask within 14 days for a full refund.</p>
+        </div>
+        <details id="key-box" class="key-box">
+          <summary>Already bought Pro? Enter your licence key</summary>
+          <form id="key-form" class="stack" novalidate>
+            <label for="key-in">Licence key</label>
+            <input id="key-in" type="text" autocomplete="off" spellcheck="false" maxlength="1024" placeholder="TLB1.…" />
+            <p class="hint">Your licence key is in the email from our payment partner.</p>
+            <button id="key-go" type="submit" class="primary">Turn on Pro</button>
+          </form>
+          <p id="key-msg" class="hint" role="status" aria-live="polite"></p>
+        </details>
+        <!-- outside the box: a buyer can always see how to take their key off a computer they no longer use -->
+        <div class="row"><button id="key-off" type="button" class="ghost" hidden>Remove the key from this computer</button></div>
         <p class="hint">Saving, restoring, imports, the last 3 snapshots and the backup file stay free forever, with no tab limit. If Pro ends, nothing you saved is deleted: snapshots made during Pro are kept for their full 90 days.</p>
       </section>
 
@@ -221,13 +245,23 @@
         <label class="check"><input id="insights-on" type="checkbox" /> Share anonymous usage counts to help us improve Tab Lifeboat</label>
         <details class="what"><summary>Exactly what is shared</summary>
           <p class="hint">Only when the box is ticked: which features are used (for example "saved a window", "restored", "opened one tab"), rounded counts (for example "26–50 tabs"), the Tab Lifeboat and browser version, your plan, days since install, and the country your connection comes from. Each event carries a random ID made on this computer. <b>Never</b> your tabs, web addresses, page titles, session names, searches or anything you type. Sent to Kalpa Labs' PostHog project in the EU, with IP addresses discarded. Unticking deletes anything not yet sent.</p>
+          <p class="hint">If something fails, it also says which part failed and a short fixed reason, such as "Drive backup: offline". Never the error text.</p>
         </details>
         <p id="insights-msg" class="hint" role="status" aria-live="polite"></p>
         <h3 class="sub">Feedback</h3>
         <p>Found a bug, or want a feature? A real person reads every message.</p>
         <a class="btn-link" href="feedback.html?from=options">Send feedback</a>
+        <h3 class="sub">Delete your data</h3>
+        <p class="hint">Moves every saved session and snapshot to Recently deleted, where you have 7 days to put them back. To erase everything at once, empty Recently deleted afterwards, or remove Tab Lifeboat from Chrome.</p>
+        <div class="row"><button id="delete-all" type="button" class="ghost danger">Delete all saved sessions</button></div>
+        <p id="delete-all-msg" class="hint" role="status" aria-live="polite"></p>
       </section>
     </main>
+    <!-- v2.6: our own confirm box, in the page's language and style (a browser confirm() is never translated and looks like a warning from Chrome) -->
+    <dialog id="ask-box" class="ask-box" aria-labelledby="ask-text">
+      <p id="ask-text"></p>
+      <div class="actions"><button id="ask-no" type="button" class="ghost">Cancel</button><button id="ask-yes" type="button" class="solid">Yes, go ahead</button></div>
+    </dialog>
     <script type="module" src="./main.ts"></script>
   </body>
 </html>

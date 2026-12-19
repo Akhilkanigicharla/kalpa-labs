@@ -1,0 +1,26 @@
+{
+ "items": [
+  {
+   "id": "20261217-tg-study",
+   "slot": "tg-study",
+   "world": "b3",
+   "kind": "audience",
+   "product": null,
+   "gate": "Free exam study tracker: production-grade check is 'unchecked', not pass",
+   "topic": "A 10-minute evening review routine before sleep",
+   "channels": [
+    "telegram"
+   ],
+   "due": "2026-12-17T03:00:00+00:00",
+   "text": "The brand profile’s CTA URL is missing. Please provide a real link so I can complete the post.",
+   "image": null,
+   "problems": [],
+   "status": "expired",
+   "tries": 1,
+   "results": {},
+   "card": 104,
+   "made_at": "2026-12-15T10:15:21.022245+00:00",
+   "asked_at": "2026-12-15T10:15:23.306599+00:00"
+  }
+ ]
+}

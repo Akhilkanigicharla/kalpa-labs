@@ -1,6 +1,6 @@
 # Engineering checks: finops
 
-Standard: `00-hq/design/ENGINEERING-CHECKS.md` (113) + `UX-PATTERNS.md` (20) + `SEO-CHECKS.md` (20).
+Standard: `00-hq/design/ENGINEERING-CHECKS.md` (123) + `UX-PATTERNS.md` (20) + `SEO-CHECKS.md` (20) + `DESIGN-POLISH.md` (17).
 Machine rows come from `python3 00-hq/tools/eng_check.py finops --md`; the rest are filled by hand.
 
 ## Automatic checks
@@ -10,12 +10,17 @@ Machine rows come from `python3 00-hq/tools/eng_check.py finops --md`; the rest 
 | Secrets Management (no keys in code) | PASS | keys only from environment / GitHub secrets |
 | Timeouts (every HTTP call has timeout=) | PASS |  |
 | Pagination + Limits (every list read has limit=) | PASS | no unbounded list reads |
+| Email Normalisation (trim + lowercase before storing or looking up) | PASS | no hit |
+| Real Names (apostrophes, accents, Indian scripts pass) | PASS | no hit |
+| Relay and Alias Emails (Hide My Email, plus-addresses, long domains pass) | PASS | no hit |
+| CORS Lockdown (no wildcard origin on routes that read a login) | PASS | no hit |
+| Debug Mode Off in Production | PASS | no hit |
 | Authentication: login safety (tokens, JWT, roles, OTP, default passwords, account-exists replies) | PASS | no token in localStorage, JWTs verified, no default passwords |
 | Injection (PATH-TRAVERSAL, TLS-OFF, SQL-STRING, CMD-INJECTION) | PASS | no request-built file path, TLS check left on, no string-built SQL or shell command |
 | Python safety (UNSAFE-LOAD, TEXT-ENCODING, NAIVE-DATETIME) | PASS | no pickle/yaml/torch load of outside data, text files opened with encoding=, time zones on every now() |
-| Database rules (RLS on every table, security_invoker views, DEFINER functions pin search_path) | PASS | 6 SQL file(s) checked |
+| Database rules (RLS on every table, security_invoker views, DEFINER functions pin search_path, private storage buckets) | PASS | 6 SQL file(s) checked |
 
-## All 113 items (fill: done / not relevant + why / missing + roadmap id)
+## All 123 items (fill: done / not relevant + why / missing + roadmap id)
 
 | # | Item | Status |
 |---|---|---|
@@ -132,6 +137,16 @@ Machine rows come from `python3 00-hq/tools/eng_check.py finops --md`; the rest 
 | 111 | Pagination + Limits | done: price pass reads usage events in limited pages (limit=); store calls time out (8 s, 20 Nov) |
 | 112 | Failover | not relevant: no AI calls in the API itself |
 | 113 | Graceful Degradation | done: browser calls catch errors (eng_check 113 on the site) |
+| 114 | Email Normalisation | auto: PASS |
+| 115 | Real Names | auto: PASS |
+| 116 | Phone Photo Uploads | manual |
+| 117 | Payment After Lost Signal | not relevant: no online payment |
+| 118 | Delete Account and Data | done: X-ray uploads deleted after 14 days |
+| 119 | Relay and Alias Emails | auto: PASS |
+| 120 | CORS Lockdown | auto: PASS |
+| 121 | Debug Mode Off in Production | auto: PASS |
+| 122 | Bot Check on Public Forms | done: honeypot + type and size checks on the intake |
+| 123 | Private Storage Buckets | done: no public bucket |
 
 ## A242 engine flow: X-ray intake + 14-day purge (`00-hq/agent-engine/flows/b6-xray-intake.json`, 20 Nov 2026)
 | Check | Status |

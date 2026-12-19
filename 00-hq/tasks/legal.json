@@ -1,1 +1,619 @@
-[]
+[
+ {
+  "id": "R-legal-claims-deals-20261213",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Satya",
+  "title": "Affiliate and deal-price check: Telugu Deals site (Sunday)",
+  "details": "Follow your SOP. Check affiliate labels (L12, the Amazon Associates sentence), deal-price time stamps (L13) and disguised ads (L11).",
+  "status": "rejected",
+  "read": [
+   "00-hq/agents/legal/CHECKLIST.md",
+   "05-deals/site/src/pages/index.astro",
+   "05-deals/site/src/pages/legal/[page].astro"
+  ],
+  "created": "2026-12-13T00:00:00Z",
+  "recurring": "claims-deals",
+  "playbook": "claims-checker",
+  "kind": "legal",
+  "context_chars": 16000,
+  "updated": "2026-12-13T15:16:59Z",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "facts_check",
+  "tries": 3,
+  "vigil_notes": "FIX:\n- unfinished placeholder \"XXXXXXXXXX\"\n- line 5: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 4
+  },
+  "lint_last": [
+   "unfinished placeholder \"XXXXXXXXXX\"",
+   "line 5: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>"
+  ]
+ },
+ {
+  "id": "L-R-b4-outreach-20261213",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b4-outreach-20261213 (b4): Outreach drafts for Tab Lifeboat (first-10-customers plan)",
+  "details": "Follow your SOP. The first file is the draft to check (written by Doot); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b4-outreach-20261213.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "review",
+  "created": "2026-12-13T00:00:00Z",
+  "source_task": "R-b4-outreach-20261213",
+  "updated": "2026-12-13T15:22:22Z",
+  "model": "gemini-3.8-flash",
+  "vmodel": "openai/gpt-oss-120b",
+  "tries": 2,
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 3,
+   "rules": 3
+  },
+  "output": "00-hq/knowledge/L-R-b4-outreach-20261213.md"
+ },
+ {
+  "id": "L-R-b8-faq-20261213",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b8-faq-20261213 (b8): Customer FAQ for Kalpa QR: 5 questions a first-time user really asks",
+  "details": "Follow your SOP. The first file is the draft to check (written by Sahaya); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b8-faq-20261213.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "rejected",
+  "created": "2026-12-13T00:00:00Z",
+  "source_task": "R-b8-faq-20261213",
+  "updated": "2026-12-17T14:55:09Z",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "facts_check",
+  "tries": 3,
+  "vigil_notes": "FIX:\n- line 9: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 2
+  },
+  "lint_last": [
+   "line 9: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>"
+  ]
+ },
+ {
+  "id": "L-R-b5-post-20261213",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b5-post-20261213 (b5): Telugu Deals: one channel post template for today's calculator",
+  "details": "Follow your SOP. The first file is the draft to check (written by Deals); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b5-post-20261213.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "review",
+  "created": "2026-12-13T00:00:00Z",
+  "source_task": "R-b5-post-20261213",
+  "updated": "2026-12-17T14:48:25Z",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "openai/gpt-oss-120b",
+  "tries": 1,
+  "scores": {
+   "accuracy": 3,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 3
+  },
+  "output": "00-hq/knowledge/L-R-b5-post-20261213.md"
+ },
+ {
+  "id": "L-R-b1-post-20261213",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b1-post-20261213 (b1): One social post draft for BotBhai (gyms, salons or real estate, rotate",
+  "details": "Follow your SOP. The first file is the draft to check (written by Kavi); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b1-post-20261213.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "review",
+  "created": "2026-12-13T00:00:00Z",
+  "source_task": "R-b1-post-20261213",
+  "updated": "2026-12-17T16:50:45Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/L-R-b1-post-20261213.md"
+ },
+ {
+  "id": "R-legal-pages-terms-20261217",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Niti",
+  "title": "Terms, refund and delivery pages vs company facts (Thursday)",
+  "details": "Follow your SOP. Compare every price, refund window and delivery promise on these pages with COMPANY FACTS, then check them against L1-L30. If no page follows the checklist, the pages are not built yet: list terms, refunds and shipping under Missing pages and stop.",
+  "status": "review",
+  "read": [
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "created": "2026-12-17T00:00:00Z",
+  "recurring": "pages-terms",
+  "playbook": "legal-pages-keeper",
+  "kind": "legal",
+  "context_chars": 34000,
+  "updated": "2026-12-17T18:42:15Z",
+  "model": "gemini-3.8-flash",
+  "vmodel": "openai/gpt-oss-120b",
+  "tries": 2,
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-legal-pages-terms-20261217.md"
+ },
+ {
+  "id": "R-legal-claims-botbhai-20261217",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Satya",
+  "title": "Claims and dark-patterns check: BotBhai add-on pages (Thursday)",
+  "details": "Follow your SOP. Check the add-on pages for unbacked results, WhatsApp claims (the number is parked), price and renewal wording.",
+  "status": "rejected",
+  "read": [
+   "00-hq/agents/legal/CHECKLIST.md",
+   "00-hq/site/botbhai/add-ons/index.html",
+   "00-hq/site/botbhai/add-ons/win-back/index.html"
+  ],
+  "created": "2026-12-17T00:00:00Z",
+  "recurring": "claims-botbhai",
+  "playbook": "claims-checker",
+  "kind": "legal",
+  "context_chars": 20000,
+  "updated": "2026-12-17T22:33:07Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "line 3: the quoted words \"Each business starts with a free 14-day pilot, and\" are not in the file reviewed; copy them exactly or drop the finding"
+  ],
+  "tries": 3,
+  "vigil_notes": "FIX:\n- line 3: the quoted words \"Each business starts with a free 14-day pilot, and\" are not in the file reviewed; copy them exactly or drop the finding"
+ },
+ {
+  "id": "L-R-b2-store-copy-20261212",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b2-store-copy-20261212 (b2): Store listing draft for one b2 app (rotate: Photo Studio, Jyotish, Bha",
+  "details": "Follow your SOP. The first file is the draft to check (written by Kavi); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b2-store-copy-20261212.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "review",
+  "created": "2026-12-17T00:00:00Z",
+  "source_task": "R-b2-store-copy-20261212",
+  "updated": "2026-12-17T20:43:51Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/L-R-b2-store-copy-20261212.md"
+ },
+ {
+  "id": "L-R-b5-post-20261212",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b5-post-20261212 (b5): Telugu Deals: one channel post template for today's calculator",
+  "details": "Follow your SOP. The first file is the draft to check (written by Deals); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b5-post-20261212.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "review",
+  "created": "2026-12-17T00:00:00Z",
+  "source_task": "R-b5-post-20261212",
+  "updated": "2026-12-17T21:33:32Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/L-R-b5-post-20261212.md"
+ },
+ {
+  "id": "L-R-b4-faq-20261212",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b4-faq-20261212 (b4): Customer FAQ for Tab Lifeboat: 5 questions a first-time user really as",
+  "details": "Follow your SOP. The first file is the draft to check (written by Sahaya); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b4-faq-20261212.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "review",
+  "created": "2026-12-17T00:00:00Z",
+  "source_task": "R-b4-faq-20261212",
+  "updated": "2026-12-17T22:16:34Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "tries": 2,
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-R-b4-faq-20261212.md"
+ },
+ {
+  "id": "L-R-hq-youtube-20261217",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-hq-youtube-20261217 (hq): YouTube Short script for @KalpaLabs: this week's row in the content pl",
+  "details": "Follow your SOP. The first file is the draft to check (written by Reel); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-hq-youtube-20261217.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "review",
+  "created": "2026-12-17T00:00:00Z",
+  "source_task": "R-hq-youtube-20261217",
+  "updated": "2026-12-17T22:21:48Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-R-hq-youtube-20261217.md"
+ },
+ {
+  "id": "L-R-b8-seo-20261217",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b8-seo-20261217 (b8): SEO page draft for Kalpa QR: next 'todo' row in the content plan",
+  "details": "Follow your SOP. The first file is the draft to check (written by Sutra); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b8-seo-20261217.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "review",
+  "created": "2026-12-18T00:00:00Z",
+  "source_task": "R-b8-seo-20261217",
+  "updated": "2026-12-17T22:34:28Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-R-b8-seo-20261217.md"
+ },
+ {
+  "id": "L-R-b1-post-20261217",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b1-post-20261217 (b1): One social post draft for BotBhai (gyms, salons or real estate, rotate",
+  "details": "Follow your SOP. The first file is the draft to check (written by Kavi); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b1-post-20261217.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "rejected",
+  "created": "2026-12-18T00:00:00Z",
+  "source_task": "R-b1-post-20261217",
+  "updated": "2026-12-17T22:52:27Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "facts_check",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 2,
+   "complete": 1,
+   "rules": 5
+  },
+  "tries": 3,
+  "vigil_notes": "FIX:\n- line 10: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>\n- line 11: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>\n- line 12: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>\n- add the line 'Not legal advice: checked against Kalpa checks L1-L30 only.'",
+  "lint_last": [
+   "line 10: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>",
+   "line 11: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>",
+   "line 12: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>",
+   "add the line 'Not legal advice: checked against Kalpa checks L1-L30 only.'"
+  ]
+ },
+ {
+  "id": "L-R-b6-insight-20261218",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b6-insight-20261218 (b6): AI FinOps + guardrails: one LinkedIn-style insight post from our consu",
+  "details": "Follow your SOP. The first file is the draft to check (written by Ledger); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b6-insight-20261218.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "review",
+  "created": "2026-12-18T00:00:00Z",
+  "source_task": "R-b6-insight-20261218",
+  "updated": "2026-12-17T22:41:46Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-R-b6-insight-20261218.md"
+ },
+ {
+  "id": "L-R-b5-seo-20261218",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b5-seo-20261218 (b5): SEO page draft for Telugu Deals: next 'todo' row in the content plan",
+  "details": "Follow your SOP. The first file is the draft to check (written by Sutra); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b5-seo-20261218.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "review",
+  "created": "2026-12-18T00:00:00Z",
+  "source_task": "R-b5-seo-20261218",
+  "updated": "2026-12-17T22:53:46Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/L-R-b5-seo-20261218.md"
+ },
+ {
+  "id": "R-legal-claims-lifeboat-20261218",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Satya",
+  "title": "Claims and subscription-trap check: Tab Lifeboat store listing (Friday)",
+  "details": "Follow your SOP. Weekly and monthly Pro plans renew: check renewal, cancel and refund wording (L8, L9) and every claim in the listing.",
+  "status": "rejected",
+  "read": [
+   "00-hq/agents/legal/CHECKLIST.md",
+   "04-extensions/store/listing.md"
+  ],
+  "created": "2026-12-18T00:00:00Z",
+  "recurring": "claims-lifeboat",
+  "playbook": "claims-checker",
+  "kind": "legal",
+  "context_chars": 16000,
+  "updated": "2026-12-18T00:23:20Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "facts_check",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 3,
+   "complete": 3,
+   "rules": 4
+  },
+  "tries": 3,
+  "vigil_notes": "FIX:\n- line 3: the quoted words \"$1.99/week\" are not in the file reviewed; copy them exactly or drop the finding",
+  "lint_last": [
+   "line 3: the quoted words \"$1.99/week\" are not in the file reviewed; copy them exactly or drop the finding"
+  ]
+ },
+ {
+  "id": "R-legal-sebi-data-20261219",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Raksha",
+  "title": "SEBI and data guard: trading lab files and Bhasha Kids privacy (Wed + Sat)",
+  "details": "Follow your SOP. Say per file whether it is internal (for Akhil) or public. Public trading text with returns, calls or a strategy for sale is P0.",
+  "status": "rejected",
+  "read": [
+   "00-hq/agents/legal/CHECKLIST.md",
+   "07-trading/README.md",
+   "02-jobcard/apps/bhasha-kids/README.md"
+  ],
+  "created": "2026-12-19T00:00:00Z",
+  "recurring": "sebi-data",
+  "playbook": "sebi-data-guard",
+  "kind": "legal",
+  "context_chars": 20000,
+  "updated": "2026-12-18T19:24:10Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "line 7: the quoted words \"verifiable parental consent before processing a ch\" are not in the file reviewed; copy them exactly or drop the finding"
+  ],
+  "tries": 3,
+  "vigil_notes": "FIX:\n- line 7: the quoted words \"verifiable parental consent before processing a ch\" are not in the file reviewed; copy them exactly or drop the finding"
+ },
+ {
+  "id": "L-M-tips-b3-2026w51-pack-r1",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of M-tips-b3-2026w51-pack-r1 (marketing): Marketing pack for legal review: posts, page and outreach (M-tips-b3-2",
+  "details": "Follow your SOP. The first file is the draft to check (written by Lens); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/marketing/packs/M-tips-b3-2026w51-r1.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "review",
+  "created": "2026-12-19T00:00:00Z",
+  "source_task": "M-tips-b3-2026w51-pack-r1",
+  "updated": "2026-12-18T18:54:32Z",
+  "model": "gemini-3.8-flash",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-M-tips-b3-2026w51-pack-r1.md"
+ },
+ {
+  "id": "L-M-tips-b3-2026w51b-pack-r1",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of M-tips-b3-2026w51b-pack-r1 (marketing): Marketing pack for legal review: posts, page and outreach (M-tips-b3-2",
+  "details": "Follow your SOP. The first file is the draft to check (written by Lens); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/marketing/packs/M-tips-b3-2026w51b-r1.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "rejected",
+  "created": "2026-12-19T00:00:00Z",
+  "source_task": "M-tips-b3-2026w51b-pack-r1",
+  "updated": "2026-12-18T20:21:16Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 3,
+   "complete": 2,
+   "rules": 4
+  },
+  "tries": 3,
+  "vigil_notes": "FIX:\n*   **Accuracy**: Finding 1 cites \"Free study tracker... [UNVERIFIED]\" but this text is in the **Carousel** section (Slide 3), not the main post copy. The main posts (English/Telugu/Hindi) do not contain this specific phrasing or the tag. The finding misattributes the location.\n*   **Completeness**: The draft fails to flag **L1 (Identity)** and **L2 (Grievance)**. The marketing pack (posts, carousel, reel) lacks the mandatory legal name, address, email, and grievance officer contact details required in the footer or profile for digital marketing under the checklist.\n*   **Completeness**: The draft fails to flag **L11 (Disguised ads)**. The posts are promotional content for \"Kalpa Labs\" and its \"free study tracker.\" While they are on brand accounts, if they are presented as generic \"tips\" without clear labeling as brand content or if they mimic organic user reviews, L11 applies. More critically, the **Reel** and **Carousel** are clearly ads; ensure they are labeled as such if running as paid promotion or if the platform requires ad labeling for brand content.\n*   **Accuracy**: The draft states \"Lawyer read: none needed.\" However, **L1/L2** violations (missing identity/grievance info) are P0 risks that typically require legal confirmation of the specific format required for Telegram bios/captions, especially since the checklist marks them P0.\n*   **Usefulness**: The single finding is weak because it focuses on a minor tag in a carousel slide rather than the missing mandato"
+ },
+ {
+  "id": "L-M-tips-b3-2026w51b-backcheck",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of M-tips-b3-2026w51b-backcheck (marketing): Meaning check of the Telugu and Hindi posts: M-tips-b3-2026w51b",
+  "details": "Follow your SOP. The first file is the draft to check (written by Setu); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/M-tips-b3-2026w51b-backcheck.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "review",
+  "created": "2026-12-19T00:00:00Z",
+  "source_task": "M-tips-b3-2026w51b-backcheck",
+  "updated": "2026-12-18T20:33:48Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/L-M-tips-b3-2026w51b-backcheck.md"
+ },
+ {
+  "id": "L-M-tips-b3-2026w51b-hindi",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of M-tips-b3-2026w51b-hindi (marketing): Hindi versions of the 3 posts: M-tips-b3-2026w51b",
+  "details": "Follow your SOP. The first file is the draft to check (written by Vani); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/M-tips-b3-2026w51b-hindi.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "rejected",
+  "created": "2026-12-19T00:00:00Z",
+  "source_task": "M-tips-b3-2026w51b-hindi",
+  "updated": "2026-12-18T21:50:29Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 5
+  },
+  "tries": 3,
+  "vigil_notes": "FIX:\n- Remove the invented requirement to label “free study tracker” as “#ad” (not required by L11 and not in repo).\n- Add checks for required footer identity (L1), grievance contact (L2), refund policy mention (L4), delivery info for digital item (L5), and pre‑ticked consent or add‑on warnings (L6).\n- Clarify that the draft contains no invented facts; any missing legal elements should be marked UNVERIFIED if not in repo.\n- State explicitly “No legal advice provided; findings are based on checks L1‑L30 only.”\n- Ensure the draft notes that no price or sale language is present, complying with COMPANY FACTS."
+ }
+]

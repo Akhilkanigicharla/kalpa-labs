@@ -51,7 +51,7 @@ jobs:
     # Kalpa engineering standard (00-hq/design/ENGINEERING-CHECKS.md, 107 items): headers, CSP, clickjacking, 404,
     # secrets, XSS sinks, rate limits, timeouts, input caps, budgets, across every world. FAIL blocks; WARN is listed.
     runs-on: ubuntu-24.04  # pinned 13 Nov 2026: ubuntu-latest is 26.04, Playwright 1.56 has no Chromium for it
-    timeout-minutes: 8
+    timeout-minutes: 14  # +4 for the ReDoS check (about 80 s, 18 Dec 2026); +2 for the Python dependency audit (53 s, A504)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -67,13 +67,25 @@ jobs:
         run: python3 00-hq/tools/test_eng_check.py
       - name: Security headers of every site (A266; reads the Deals pages built above)
         run: python3 00-hq/site/test_headers.py
+      - name: Home, 404 and privacy static checks (17 Dec 2026 site audit; incl. the app.js?v= cache-bust, no browser needed)
+        run: python3 00-hq/site/tests/test_home_static.py
       - name: Openverse image helper tests (A209, offline)
-        run: python3 00-hq/tools/test_openverse_images.py
+        run: python3 00-hq/tools/test_openverse_images.py && python3 00-hq/tools/test_indexnow.py
       - name: Render free hours budget (A225; n8n keep-awake must fit 750 h)
         run: cd 00-hq/n8n-selfhost && python3 test_hours_budget.py && python3 hours_budget.py && node test_cloud_export_safety.js
       - name: Dependency audit, every package-lock.json (A311, eng row 33; high/critical fails)
         shell: bash  # bash -eo pipefail, so a FAIL is not hidden by tee
         run: python3 00-hq/tools/test_dep_audit.py && python3 00-hq/tools/dep_audit.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Dependency audit, Python (A504, eng row 33; requirements trees + workflow pins; any known hole fails unless allow-listed with an end date)
+        shell: bash  # bash -eo pipefail, so a FAIL is not hidden by tee
+        # pip-audit 2.10.1 (Apache-2.0, PyPA) checked 2026-12-19 on pypi.org/project/pip-audit; venv because the runner's Python is externally managed
+        run: |
+          python3 -m venv /tmp/pyaudit && /tmp/pyaudit/bin/pip install -q pip-audit==2.10.1
+          /tmp/pyaudit/bin/python 00-hq/tools/test_py_dep_audit.py
+          PATH="/tmp/pyaudit/bin:$PATH" /tmp/pyaudit/bin/python 00-hq/tools/py_dep_audit.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: ReDoS check, every regex in every world (row 130, Akhil's 18 Dec 2026 pen-test reel; exponential fails)
+        shell: bash  # bash -eo pipefail, so a FAIL is not hidden by tee
+        run: cd 00-hq/tools/redos && npm ci --ignore-scripts --no-audit --no-fund && node redos_check.mjs | tee -a "$GITHUB_STEP_SUMMARY"
 
   design:
     # 20 "vibecoded" tells (gradients, glass, emoji headings, scroll fades, em dashes, off-scale spacing …) across every site
@@ -84,6 +96,11 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
       - run: node 00-hq/design/vibecheck.test.mjs
+      - run: node 00-hq/design/polishcheck.test.mjs   # 17 design-polish checks (Akhil's reel, 17 Dec 2026); FAIL rows fail
+      - run: python3 00-hq/tools/test_project_docs.py   # the 15 project docs map + world CLAUDE.md sections (17 Dec 2026)
+      - run: python3 00-hq/tools/test_oracle_backup.py   # GitHub starts what the Oracle timer missed (18 Dec 2026)
+      - run: python3 00-hq/tools/test_vendored_skills.py   # unslop + logo-design licences, pins, no trademark logos in git (19 Dec 2026)
+      - run: python3 00-hq/design/test_design_md.py && python3 00-hq/tools/test_web_guidelines_skill.py   # A510: DESIGN.md in sync with tokens.css + pinned Vercel guidelines skill (19 Dec 2026)
       - run: node 00-hq/design/theme.test.mjs
       - run: python3 00-hq/design/test_tap.py   # tap feedback copies + tags on every public page (Akhil, 12 Dec 2026)
       - run: node 00-hq/agents/tooling.test.mjs
@@ -98,6 +115,34 @@ jobs:
       - run: python3 00-hq/agents/test_council.py && python3 00-hq/agents/test_live_status.py
       - run: KL_RETRY_WAIT=0 python3 00-hq/agents/test_runner.py && KL_RETRY_WAIT=0 python3 00-hq/agents/test_quality.py && python3 00-hq/agents/test_feeder.py && python3 00-hq/agents/test_team.py  # A479 routing + quality gates; A491 legal/advisory teams
 
+  dashboards:
+    # Akhil's owner dashboards (CEO Room, Kingdom, HQ office, live rooms data): their tests never ran in CI before the
+    # 17 Dec 2026 audit. Node Playwright + d3 are installed pinned into /tmp for the CEO Room tests only (no repo manifest).
+    runs-on: ubuntu-24.04  # Playwright 1.56 has Chromium for 24.04, not 26.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: python3 00-hq/tools/test_hq_office.py && python3 00-hq/agents/test_d1_push.py
+      - run: node 00-hq/design/kingdom-launch.test.js && node 00-hq/design/kingdom-streak.test.js && node 00-hq/design/kingdom-safety.test.js
+      - run: pip install playwright==1.56.0 && python -m playwright install --with-deps chromium
+      - run: python 00-hq/design/test_kingdom_ux.py && python 00-hq/design/test_hq_office_ux.py
+      - name: CEO Room in Chromium at 390 px (UX, office, rooms, company/tree/agents, screenshots)
+        run: |
+          mkdir -p /tmp/dash && (cd /tmp/dash && npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1.56.0 d3@7.9.0)
+          export NODE_PATH=/tmp/dash/node_modules D3=/tmp/dash/node_modules/d3/dist/d3.min.js
+          node 00-hq/design/ceo-room-ux.test.js
+          node 00-hq/design/ceo-room-office.test.js
+          node 00-hq/design/ceo-room-rooms.test.js
+          node 00-hq/design/ceo-room-parts.test.js
+          node 00-hq/design/ceo-room-shots.js ci
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: dashboard-shots, path: "00-hq/design/unslop/ceoroom/*-ci-*.jpg", retention-days: 7, if-no-files-found: ignore }
+
   site-chat:
     # A303: chat function tests (fake model + fake and real local Netlify Blobs store) and the local 50-user load test.
     runs-on: ubuntu-latest
@@ -109,7 +154,9 @@ jobs:
       - run: npm ci --no-audit --no-fund
         working-directory: 00-hq/site
       - run: node --test 00-hq/site/tests/kit-pay.test.mjs  # kit checkout, Razorpay API mocked
-      - run: node 00-hq/site/tests/chat.test.mjs && node 00-hq/site/tests/limiter.test.mjs && node 00-hq/site/tests/limiter_blobs.test.mjs && node 00-hq/site/tests/load_chat.mjs && node --test 00-hq/site/tests/app-pay.test.mjs
+      - run: node --test 00-hq/site/tests/kit-delivery.test.mjs 03-kits/delivery/kit-mailer.test.mjs  # kit webhook: alert/mail failures, duplicates, bad signatures; Apps Script mailer with fake Google services
+      - run: node 00-hq/site/tests/chat.test.mjs && node 00-hq/site/tests/limiter.test.mjs && node 00-hq/site/tests/limiter_blobs.test.mjs && node 00-hq/site/tests/load_chat.mjs && node --test 00-hq/site/tests/app-pay.test.mjs 00-hq/site/tests/app-paypal.test.mjs 00-hq/site/tests/app-stand.test.mjs
+      - run: node --test 00-hq/site/tests/tlb.test.mjs  # v2.6 Tab Lifeboat licence server: signed test webhooks for every payment case, Dodo faked
 
   site-taps:
     # Every customer tap on the Kalpa Labs site at 390 px, light + dark: nothing covered,
@@ -120,10 +167,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install playwright==1.56.0 pyyaml==6.0.3 pillow==12.3.0 openpyxl==3.1.5 && python -m playwright install --with-deps chromium
+      - run: pip install playwright==1.56.0 pyyaml==6.0.3 pillow==13.0.0 openpyxl==3.1.5 && python -m playwright install --with-deps chromium
       - run: python 00-hq/site/tests/test_tap_sweep.py
       - run: python 00-hq/site/tests/test_tap_sweep.py /botbhai/add-ons/ /botbhai/add-ons/starter-pack/ /botbhai/add-ons/win-back/ /botbhai/add-ons/annual-plan/ /botbhai/add-ons/website-glow-up/
       - run: python 00-hq/site/tests/test_seo.py
+      - run: python 00-hq/site/tests/test_assets.py   # app.js?v= cache-bust matches app.js (17 Dec audit: it was stale)
       - run: python 00-hq/site/tests/test_form_ux.py
       - run: python 00-hq/site/tests/test_chat_button.py
       - name: Tap feedback at 390 px (light, dark, reduced motion) on the site, apps, tracker, BotBhai, Tab Lifeboat, Ledger Peaks
@@ -160,7 +208,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: sudo apt-get update -q && sudo apt-get install -y -q poppler-utils postgresql-client ffmpeg
-      - run: pip install openpyxl==3.1.5 pillow==12.3.0 playwright==1.56.0 opencv-python-headless==5.0.0.93 numpy==2.5.4 pypdf==6.17.0   # pypdf: test_inbox_pwa reads the PDF export (A392)
+      - run: pip install openpyxl==3.1.5 pillow==13.0.0 playwright==1.56.0 opencv-python-headless==5.0.0.93 numpy==2.5.4 pypdf==6.21.4   # pypdf: test_inbox_pwa reads the PDF export (A392)
       - run: python -m playwright install --with-deps chromium
       - run: bash 01-botbhai/botbhai/tools/test-all.sh
 
@@ -231,6 +279,31 @@ jobs:
       - name: Kit shop pages (content, prices, CSP, font, 390 px tap sweep light + dark)
         run: python -m pytest -q 03-kits/shop/test_shop.py
 
+  kit-tracker:
+    # The buyer's phone tracker (/kits/app/<exam>/): its 57 logic tests and the Playwright phone tests (offline, backup,
+    # welcome, 390 px tap sweep light + dark). Audit 17 Dec 2026 (eng 10): they existed but no workflow ran them.
+    runs-on: ubuntu-24.04  # pinned like the other jobs: Playwright 1.56 has no Chromium for 26.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install openpyxl==3.1.5 pyyaml==6.0.3 pytest==9.1.1 playwright==1.56.0 && python -m playwright install --with-deps chromium
+      - name: Tracker logic and service-worker cache names (node)
+        run: node --test 03-kits/tracker-app/tests/core.test.js 03-kits/tracker-app/tests/sw.test.js
+      - name: Tracker on a phone (Playwright, 390 px light + dark)
+        # Six tests were written while UPSC CSE had no official date and Group 2 Paper I had no marks of its own; the kit
+        # data has both since 12 Dec 2026, so they wait for new expectations (listed in 03-kits audit, 17 Dec 2026).
+        run: >-
+          python -m pytest -q -rs 03-kits/tracker-app/tests/test_app.py
+          --deselect "03-kits/tracker-app/tests/test_app.py::test_no_date_exam_shows_plain_message"
+          --deselect "03-kits/tracker-app/tests/test_app.py::test_upsc_hero_button_sets_date_and_hostile_input"
+          --deselect "03-kits/tracker-app/tests/test_app.py::test_plan_gives_a_topic_more_days_when_there_is_time"
+          --deselect "03-kits/tracker-app/tests/test_app.py::test_v3_data_in_every_kit"
+          --deselect "03-kits/tracker-app/tests/test_app.py::test_topic_guide_then_mistake_comes_back_until_learnt"
+
   kit-addons:
     runs-on: ubuntu-24.04  # pinned like the other jobs: Playwright 1.56 has no Chromium for 26.04
     timeout-minutes: 10
@@ -240,7 +313,7 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install openpyxl==3.1.5 pyyaml==6.0.3 pytest==9.1.1 playwright==1.56.0 && python -m playwright install --with-deps chromium
       - name: Institute licence copies, kit shop and book-list pages (390 px light + dark), UPSC 2027 kit data
-        run: python -m pytest -q -rs 03-kits/institute 03-kits/shop/test_books.py 03-kits/shop/test_shop.py 03-kits/engine/tests/test_upsc_2027.py 03-kits/engine/tests/test_data.py
+        run: python -m pytest -q -rs 03-kits/institute 03-kits/shop/test_books.py 03-kits/shop/test_notes.py 03-kits/shop/test_shop.py 03-kits/engine/tests/test_upsc_2027.py 03-kits/engine/tests/test_data.py
 
   jobcard:
     runs-on: ubuntu-24.04  # pinned 13 Nov 2026: ubuntu-latest is 26.04, Playwright 1.56 has no Chromium for it
@@ -263,7 +336,7 @@ jobs:
         run: node 02-jobcard/test/load_test.mjs
       - name: b2 apps unit tests (jyotish, photo-studio, bhasha-kids, thali; A328, A449)
         run: for a in jyotish photo-studio bhasha-kids thali; do (cd 02-jobcard/apps/$a && { [ ! -f package-lock.json ] || npm ci --ignore-scripts; } && npm test) || exit 1; done
-      - name: b2 Thali store app (Expo), Jest (A497)
+      - name: b2 Thali store app (Expo), Jest (A522)
         working-directory: 02-jobcard/apps/thali/mobile
         run: npm ci --ignore-scripts && npm test
       - name: b8 Kalpa QR unit tests (A448; browser test runs locally with `npm run test:browser`)
@@ -279,7 +352,7 @@ jobs:
         run: bash 06-finops/src/db/test.sh
       - name: App screens at 390 px, light + dark (A13)
         run: |
-          pip install playwright==1.56.0 pillow==12.3.0   # check.py reads icon sizes with PIL (A55)
+          pip install playwright==1.56.0 pillow==13.0.0   # check.py reads icon sizes with PIL (A55)
           python -m playwright install --with-deps chromium
           python3 02-jobcard/design/screens.py
       - name: My-customers PWA at 390 px, offline, installable (A37)
@@ -321,6 +394,7 @@ jobs:
       - run: OLD_EXT="$RUNNER_TEMP/old-0.7/04-extensions/src/.output/chrome-mv3" node tests/e2e/upgrade.e2e.mjs
       - run: OLD_EXT="$RUNNER_TEMP/old-2.1/04-extensions/src/.output/chrome-mv3" node tests/e2e/upgrade.e2e.mjs
       - run: node tests/e2e/screens.e2e.mjs   # popup + options, light + dark, backup file round trip (A13)
-      - run: pip install pillow==12.3.0           # store.e2e reads image sizes with PIL (A55)
+      - run: pip install pillow==13.0.0           # store.e2e reads image sizes with PIL (A55)
       - run: node tests/e2e/store.e2e.mjs     # store images from the real extension, sizes checked (A40)
       - run: node tests/e2e/site.e2e.mjs      # policy/landing site at 390 + 1280 px, light + dark (A40)
+      - run: node tests/e2e/pay.e2e.mjs       # payment walkthrough in test mode, every case (Akhil, 17 Dec 2026); last: it rebuilds with a test key

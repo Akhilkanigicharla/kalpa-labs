@@ -47,19 +47,25 @@
 [hidden]{display:none!important}
 a{color:var(--accent)}
 html,body{min-height:100%}
-body{margin:0;background-color:var(--bg);background-image:radial-gradient(color-mix(in srgb,var(--accent) 13%,transparent) 1px,transparent 1.4px);background-size:18px 18px;color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body{margin:0;background-color:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;color:inherit}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.app{max-width:900px;margin:0 auto;padding:16px 16px calc(96px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px}
-header.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 100% 0,transparent 0 60px,color-mix(in srgb,var(--gold) 45%,var(--hero)) 61px 62px,transparent 63px),var(--hero);color:var(--hero-fg);border-radius:var(--r-l);padding:24px 16px 20px;box-shadow:0 18px 40px -22px #1D3A25}
-header.hero::before,header.hero::after{content:"";position:absolute;left:0;right:0;height:10px;background:var(--temple);opacity:.9}
-header.hero::before{top:0}header.hero::after{bottom:0;transform:scaleY(-1)}
+.app{max-width:900px;margin:0 auto;padding:0 20px calc(96px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px}
+/* 18 Dec 2026 pro pass: a quiet app top bar (mark, salon name, language as a small control), no dark band. */
+header.topbar{display:flex;align-items:center;gap:12px;min-height:64px;margin:0 -20px;padding:10px 20px;background:var(--panel);border-bottom:1px solid var(--rule)}
+.mk-bg{fill:var(--hero);stroke:color-mix(in srgb,var(--gold) 45%,transparent);stroke-width:1}.mk-fg{fill:none;stroke:var(--gold);stroke-width:1.75;stroke-linejoin:round}
+.tb-mark{width:32px;height:32px;flex:none}
+.tb-name{flex:1;min-width:0}
+.tb-name h1{font:400 20px/1.25 var(--f-display);margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tb-sub{margin:0;font-size:13px;line-height:1.3;color:var(--muted)}
+#oa-slot{flex:none}
+#oa-slot .oa-btn{min-height:44px;padding:0 16px;font-size:14px;font-weight:600;background:transparent;color:var(--fg);border-color:var(--rule)}
+@media (hover:hover){#oa-slot .oa-btn:hover{background:var(--soft)}}
+.today{margin:0;font-size:14px;color:var(--muted)}.today:empty{display:none}
 .eyebrow{font:600 11.5px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:0 0 4px}
-h1{font-family:var(--f-display);font-weight:400;font-size:clamp(26px,6vw,36px);line-height:1.1;margin:0}
 h2{font:400 21px/1.15 var(--f-display);margin:0}
-.hero small{color:var(--hero-mute)}
-.demo-flag{display:inline-block;margin-left:8px;background:var(--gold);color:#1E2A1F;border-radius:999px;padding:1px 8px;font:600 11px var(--f-mono);vertical-align:middle}
+.demo-flag{display:inline-block;margin-left:8px;background:color-mix(in srgb,var(--gold) 22%,var(--panel));color:var(--fg);border-radius:999px;padding:1px 8px;font:600 11px var(--f-mono);vertical-align:3px}
 /* tabs: top on wide screens, bottom bar on phones */
 .tabs{display:flex;gap:8px}
 .tab{min-height:44px;border:1px solid var(--rule);background:var(--panel);color:var(--muted);font-weight:600;font-size:14px;padding:8px 16px;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;position:relative}
@@ -67,7 +73,7 @@ h2{font:400 21px/1.15 var(--f-display);margin:0}
 .badge{min-width:20px;height:20px;border-radius:999px;background:var(--bad);color:#fff;font:600 11.5px/20px var(--f-mono);text-align:center;padding:0 8px}
 @media (max-width:759px){
   html{scroll-padding-bottom:96px} /* A122: a control scrolled into view never lands under the bottom bar */
-  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--panel);border-top:1px solid var(--rule);padding:8px 8px calc(8px + env(safe-area-inset-bottom));justify-content:space-around;gap:2px;box-shadow:0 -8px 24px -18px rgba(0,0,0,.4)}
+  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--panel);border-top:1px solid var(--rule);padding:8px 8px calc(8px + env(safe-area-inset-bottom));justify-content:space-around;gap:2px;box-shadow:0 -8px 24px -18px color-mix(in srgb,var(--fg) 45%,transparent)}
   .tab{flex:1;flex-direction:column;gap:0;border:0;background:none;border-radius:var(--r-m);padding:4px 2px;font-size:12px;min-height:52px}
   .tab .ico{display:block}
   .tab[aria-selected="true"]{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
@@ -132,11 +138,21 @@ h2{font:400 21px/1.15 var(--f-display);margin:0}
 .skeleton{height:14px;border-radius:6px;background:linear-gradient(90deg,var(--soft),var(--rule),var(--soft));background-size:200% 100%;animation:sk 1.2s infinite linear;margin:12px 0}
 @keyframes sk{to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){.skeleton{animation:none}}
-.signin{display:flex;flex-direction:column;gap:12px}.signin p{margin:0;color:var(--muted)}
-.inline{display:flex;gap:8px}.inline input{flex:1;min-width:0;min-height:44px;border:1px solid var(--rule);background:var(--panel);border-radius:var(--r-s);padding:8px 12px;font-size:15px}
-.toast{position:fixed;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));margin:0 auto;max-width:520px;background:var(--hero);color:var(--hero-fg);border-radius:var(--r-m);padding:12px 16px;box-shadow:var(--shadow);font-size:14px;z-index:9}
-footer{color:var(--muted);font-size:12.5px;text-align:center}
-footer a.legal{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:var(--accent)}
+/* sign in: label above a 48 px field, error in words under it, one full-width button, the demo as a quiet link */
+.signin{display:flex;flex-direction:column;gap:12px;margin-top:8px;padding:24px 20px;max-width:520px}.card.signin > * + *{margin-top:0}
+.signin h2{font:400 24px/1.2 var(--f-display)}.signin > p{margin:0;color:var(--muted)}
+.keyform{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.keyform label{font-size:14px;font-weight:600}
+.keyform input{width:100%;min-height:48px;border:1px solid var(--rule);background:var(--bg);border-radius:var(--r-m);padding:10px 16px;font-size:16px;transition:border-color .15s cubic-bezier(.2,.8,.2,1)}
+.keyform input:focus-visible{border-color:var(--gold)}
+#signin-err{margin:0;color:var(--bad);font-size:14px}#signin-err:empty{display:none}
+.keyform .btn{width:100%;min-height:48px;font-size:16px;margin-top:4px}
+.quiet{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-weight:600;text-decoration:none;align-self:flex-start}
+.quiet svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){.quiet:hover{text-decoration:underline;text-underline-offset:3px}}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));margin:0 auto;max-width:520px;background:var(--hero);color:var(--hero-fg);border-radius:var(--r-m);padding:12px 16px;box-shadow:var(--shadow);font-size:14px;z-index:9}body:has(.toast:not([hidden])){padding-bottom:80px}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--rule);padding-top:4px;margin-top:8px}
+footer a.legal{display:inline-flex;align-items:center;min-height:44px;color:var(--fg);font-weight:600;text-decoration:none}footer a.legal span{margin-left:4px}
 #key[aria-invalid=true]{border-color:var(--warn);box-shadow:0 0 0 2px var(--warn)}
 /* A122 Paid button, pay sheet and Setup (receipts + GST) */
 .slot .end{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
@@ -160,22 +176,26 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.45)}
 </head>
 <body>
 <div class="app">
-  <header class="hero">
-    <h1 id="biz">Your salon</h1>
-    <p class="eyebrow" data-te="BotBhai · మీ డాష్‌బోర్డ్">BotBhai · Owner dashboard</p>
-    <small id="today-label"></small>
+  <header class="topbar">
+    <svg class="tb-mark" viewBox="0 0 28 28" aria-hidden="true"><rect class="mk-bg" x="1" y="1" width="26" height="26" rx="8"/><path class="mk-fg" d="M8 9.5h12v7.5h-6.5L10 20v-3H8z"/></svg>
+    <div class="tb-name">
+      <h1 id="biz">Your salon</h1>
+      <p class="tb-sub" data-te="BotBhai · మీ డాష్‌బోర్డ్">BotBhai · Owner dashboard</p>
+    </div>
+    <div id="oa-slot"></div>
   </header>
+  <p class="today" id="today-label"></p>
 
   <section class="card signin" id="signin" hidden aria-labelledby="signin-h">
     <h2 id="signin-h" data-te="మీ డాష్‌బోర్డ్ తెరవండి">Open your dashboard</h2>
     <p data-te="BotBhai సెటప్ మెసేజ్‌లో వచ్చిన కీని ఇక్కడ పేస్ట్ చేయండి. అది ఈ ఫోన్‌లోనే ఉంటుంది; మీ చాట్‌లు కూడా దీనితోనే తెరుచుకుంటాయి.">Paste the key from your BotBhai setup message. It stays on this phone only, and also opens your inbox.</p>
-    <form id="signin-form" class="inline">
-      <label class="sr" for="key">Dashboard key</label>
+    <form id="signin-form" class="keyform">
+      <label for="key" data-te="డాష్‌బోర్డ్ కీ">Dashboard key</label>
       <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="36-character key" required>
-      <button class="btn" type="submit" data-te="తెరవండి">Open</button>
+      <p id="signin-err" role="alert"></p>
+      <button class="btn" type="submit" data-te="డాష్‌బోర్డ్ తెరవండి">Open dashboard</button>
     </form>
-    <p id="signin-err" role="alert"></p>
-    <p><a data-te="నమూనా డేటాతో డెమో చూడండి" href="?demo=1">See a demo with sample data</a></p>
+    <a class="quiet" href="?demo=1"><span data-te="నమూనా డేటాతో డెమో చూడండి">See a demo with sample data</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
   </section>
 
   <nav class="tabs" id="tabs" role="tablist" aria-label="Sections" hidden>

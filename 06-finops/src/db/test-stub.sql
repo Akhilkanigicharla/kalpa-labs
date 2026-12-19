@@ -18,3 +18,10 @@ grant usage on schema public to anon, authenticated, service_role;
 alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
 alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
 alter default privileges in schema public grant all on functions to anon, authenticated, service_role;
+-- pg_cron stand-in (plain Postgres has no pg_cron): same call shape as the real cron.schedule(name, schedule, command),
+-- which updates a job of the same name instead of adding a second one.
+create schema if not exists cron;
+create table if not exists cron.job (jobid serial primary key, jobname text unique, schedule text not null, command text not null);
+create or replace function cron.schedule(job_name text, schedule text, command text) returns bigint language sql as $$
+  insert into cron.job (jobname, schedule, command) values (job_name, schedule, command)
+  on conflict (jobname) do update set schedule = excluded.schedule, command = excluded.command returning jobid $$;

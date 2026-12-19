@@ -50,3 +50,39 @@ def test_10k_replay_drops_trades_too_small_for_min_lot():
     assert list(f.strategy) == ["EMT M5"]                 # $24 stop x 0.01 lot = $24 > 1.5 x $10.3 budget
     ev = D.parse("2026.12.11 08:45:01 [MIX         ] Pullback M5 skipped: min lot 0.01 risks 6.10 > 1.5 x budget 3.68 (stop 5.85)\n")
     assert len(ev["minlot"]) == 1
+
+
+def test_diagnose_counts_by_day_and_masks_numbers():
+    import importlib, sys as _s
+    _s.path.insert(0, str(Path(__file__).resolve().parents[1] / "research")); D = importlib.import_module("demo_vs_replay")
+    log = "\n".join(["2026.12.11 10:00:00 [MIX   ] 5min ML p=0.412 base=0.091 -> take", "2026.12.11 10:00:01 [MIX   ] 5min skipped: min lot (budget 3.75 < 0.01 lot risk 6.20)",
+                      "2026.12.12 09:00:00 [MIX   ] 15min ML p=0.050 base=0.123 -> skip", "2026.12.12 09:05:00 [INFO  ] account 50123456 connected ticket 99887766",
+                      "2026.12.09 09:05:00 [MIX   ] before the start, ignored", "garbage line"])
+    out = "\n".join(D.diagnose(log, D.parse(log)))
+    assert "| 11 Dec | 1 | 1 | 0 | 0 | 0 |" in out and "| 12 Dec | 1 | 0 | 0 | 0 | 0 |" in out
+    assert "50123456" not in out and "99887766" not in out and "[INFO] account # connected ticket #" in out and "before the start" not in out
+    assert "1x [MIX] #min skipped: min lot (budget # < # lot risk #)" in out
+
+
+def test_silence_line_shouts_after_three_hours():
+    import importlib; D = importlib.import_module("demo_vs_replay"); T = pd.Timestamp
+    assert D.silence_line(T("2026-12-17 23:53"), T("2026-12-17 23:58")).startswith("Bot alive: last log line 17 Dec 23:53")
+    s = D.silence_line(T("2026-12-11 23:59"), T("2026-12-15 18:00")); assert s.startswith("**BOT SILENT") and "90 hours ago" in s
+
+
+def test_v17_yardstick_counts_only_v17_trades(tmp_path):
+    """A506: the daily check compares the demo with the version that runs; v1.4 lines before 18 Dec are left out."""
+    log = tmp_path / "log.txt"
+    log.write_text("2026.12.15 10:00:00 [MIX         ] Williams breakout closed pnl=-30.00 R=-1.00\n"
+                   "2026.12.18 12:00:00 [MIX         ] Donchian H1 BUY market lot=0.02 sl=1 ok=1\n"
+                   "2026.12.18 15:00:00 [MIX         ] Donchian H1 closed pnl=45.00 R=1.50\n")
+    rp = tmp_path / "v17.csv"
+    pd.DataFrame(dict(t_in=["2026-09-01 10:00", "2026-12-17 10:00"], t_out=["2026-09-01 12:00", "2026-12-17 12:00"], strategy=["Donchian H1", "Williams"],
+                      entry=[100.0, 100.0], stop=[99.0, 99.0], r=[1.0, -1.0], lot=[0.01, 0.01], usd=[1.0, -1.0])).to_csv(rp, index=False)
+    out = tmp_path / "r.md"
+    assert D.main(str(log), str(out), str(rp), "v1.7") == 0
+    md = out.read_text()
+    assert "# Gold bot v1.7 demo vs replay" in md and "1 opened, 1 closed, 1 won, +1.50R, $+45.00" in md.replace("trades ", "")
+    assert "2 of 2 replay trades" in md                                   # $1 stops fit 0.01 lot at the v1.7 weights
+    big = pd.DataFrame(dict(strategy=["Pullback M5", "Pullback M5"], entry=[100.0, 100.0], stop=[94.0, 91.0], r=[1.0, 1.0]))
+    assert len(D.fits_10k(big, equity=10_000, weights=D.V17_WEIGHTS, max_x=2.0)) == 1   # $3.75 budget: $6.25 at 0.01 lot fits 2x, $9.25 does not

@@ -136,3 +136,44 @@ console.log("site chat tests passed (9 groups)");
   assert.strictEqual(await reply({ chatInput: "call me" }, { fetchImpl: f, env }), null);
   console.log("saved callback never retried: PASS");
 }
+
+// row 122 (17 Dec 2026 audit): one visitor can save at most SAVE_CAP callbacks a day, across function copies; incomplete
+// details don't use up the cap; no raw IP in the store; a store that is down falls back to this copy's own count.
+{
+  const { leadAllowed, SAVE_CAP, CAP_REPLY } = await import("../netlify/functions/chat.mjs");
+  const data = new Map();
+  const store = { async get(k) { return data.has(k) ? JSON.parse(data.get(k)) : null; }, async setJSON(k, v) { data.set(k, JSON.stringify(v)); } };
+  const t = Date.UTC(2026, 11, 17, 6, 0, 0);
+  const got = [];
+  for (let k = 0; k < SAVE_CAP + 1; k++) got.push(await leadAllowed("203.0.113.9", { store, mem: new Map(), now: t + k })); // a new copy each time
+  assert.deepStrictEqual(got, [...Array(SAVE_CAP).fill(true), false], "the cap holds across function copies");
+  assert.strictEqual(await leadAllowed("198.51.100.4", { store, mem: new Map(), now: t }), true, "another visitor is not affected");
+  assert.strictEqual(await leadAllowed("203.0.113.9", { store, mem: new Map(), now: t + 86_400_000 }), true, "a new day starts a new count");
+  assert.ok([...data.keys()].every((k) => /^\d{4}-\d\d-\d\d\/L[0-9a-f]{32}$/.test(k) && !k.includes("203.0.113")), "no raw IP stored");
+  const down = { async get() { throw new Error("down"); }, async setJSON() { throw new Error("down"); } }, mem = new Map();
+  const local = []; for (let k = 0; k < SAVE_CAP + 1; k++) local.push(await leadAllowed("192.0.2.1", { store: down, mem, now: t }));
+  assert.deepStrictEqual(local, [...Array(SAVE_CAP).fill(true), false], "store down: this copy's own count still caps");
+  // in reply(): over the cap nothing is posted and the model is told why; incomplete details never ask the cap
+  const lead = { name: "Ravi Kumar", phone: "9876543210", interest: "salon_pilot", consent_said_yes: true };
+  let asked = 0;
+  let f = fake([call(lead), { content: "Akhil already has your request." }]);
+  assert.strictEqual(await reply({ chatInput: "call me" }, { fetchImpl: f, env, allowSave: async () => { asked++; return false; } }), "Akhil already has your request.");
+  assert.ok(!f.calls.some((c) => c.url.endsWith("/")), "nothing posted over the cap");
+  assert.strictEqual(JSON.parse(f.calls[1].body).messages.at(-1).content, CAP_REPLY);
+  f = fake([call({ ...lead, phone: "12" }), { content: "Need your number." }]);
+  await reply({ chatInput: "call me" }, { fetchImpl: f, env, allowSave: async () => { asked++; return true; } });
+  assert.strictEqual(asked, 1, "incomplete details did not use up the cap");
+  console.log("callback cap per visitor per day: PASS");
+}
+
+// Row 130 (ReDoS, Akhil's 18 Dec 2026 pen-test reel): a huge client_error report is cut before the scrub regexes run.
+// Before the fix, 55,000 letters in msg took ~2.5 s per request (the email pattern rescans the run from every letter); a 1 MB body would run past the function's time limit.
+{
+  const { cleanClientError } = await import("../netlify/functions/chat.mjs");
+  const t0 = performance.now();
+  const c = cleanClientError({ msg: "a".repeat(1_000_000), file: "b".repeat(1_000_000) + "/a.js" });
+  assert.ok(performance.now() - t0 < 200, `client_error scrub took ${Math.round(performance.now() - t0)} ms`);
+  assert.ok(c.msg.length <= 200 && c.file === "a.js");
+  const ok = cleanClientError({ msg: "a@b.co " + "y".repeat(10) });
+  assert.strictEqual(ok.msg, "[email] yyyyyyyyyy");
+}

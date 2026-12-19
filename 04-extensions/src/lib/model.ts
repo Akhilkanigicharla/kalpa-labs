@@ -10,6 +10,9 @@ export interface Session {
   updatedAt?: number;
   /** v0.4: starred sessions sit at the top of every list and are never pruned (a starred snapshot becomes "manual"). */
   starred?: boolean;
+  /** v2.3: the person's own note (≤500 characters) and tags (≤8); see lib/notes.ts. */
+  note?: string;
+  tags?: string[];
 }
 export const COLORS: GroupColor[] = ["grey", "blue", "red", "yellow", "green", "pink", "purple", "cyan", "orange"];
 
@@ -21,7 +24,7 @@ export function restorable(url: string): boolean {
 }
 
 /** Limits from 04-extensions/research/v03-hardening-2026-11-27.md rule 3. */
-export const CAPS = { fileBytes: 20 * 1024 * 1024, tabs: 20_000, sessions: 1_000, depth: 32, url: 8192, title: 1000, name: 200, group: 100, askAbove: 100 };
+export const CAPS = { fileBytes: 20 * 1024 * 1024, tabs: 20_000, backupTabs: 250_000, backupSessions: 20_000, sessions: 1_000, depth: 32, url: 8192, title: 1000, name: 200, group: 100, askAbove: 100 };
 
 /** The one URL gate (hardening rule 2): ≤ 8,192 chars, parses, and is http: or https:. Returns the address as the user
  *  saved it (not re-encoded, so Telugu paths and missing trailing slashes are kept), else null. */

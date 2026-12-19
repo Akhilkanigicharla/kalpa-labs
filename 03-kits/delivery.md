@@ -1,6 +1,30 @@
 # Kit delivery (A21 · K-06)
 
-> **Not the current flow (audit 13 Dec 2026).** Since 10 Dec 2026 kits are sold through the Netlify checkout (`00-hq/site/netlify/functions/kit-order.mjs`, `kit-verify.mjs`, logic in `_kits/pay-core.mjs`) and Akhil emails each kit by hand within 24 hours (root `CLAUDE.md`, b3 `CLAUDE.md`). The Cloudflare webhook flow below is not wired to that checkout; it is kept as the design for automatic delivery later.
+> **Not the current flow (audit 13 Dec 2026).** Since 10 Dec 2026 kits are sold through the Netlify checkout (`00-hq/site/netlify/functions/kit-order.mjs`, `kit-verify.mjs`, logic in `_kits/pay-core.mjs`) and Akhil emails each kit by hand within 24 hours (root `CLAUDE.md`, b3 `CLAUDE.md`). The Cloudflare webhook flow below is not wired to that checkout; it is kept as the design for automatic delivery later. Since 17 Dec 2026 the Netlify checkout has its own webhook, `/kits/api/webhook` (`_kits/webhook.mjs`); since 18 Dec 2026 it also delivers the kit automatically (next section).
+
+## Automatic kit email and download (18 Dec 2026 IST)
+
+**Why:** the first live ₹199 test (17 Dec 2026, pay_UDHtMRTG7NXBUj, refunded) was captured and its webhook passed the signature check, but every call answered 502 because the Telegram alert to Akhil failed, so Razorpay kept retrying and no kit went out (the design relied on that alert and a hand-sent email). Akhil: "Set off, fix it".
+
+**Now:** `/kits/api/webhook` (`_kits/webhook.mjs`) writes the sale down in Netlify Blobs first, then emails the kit (`_kits/deliver.mjs` → the Apps Script in `delivery/kit-mailer.gs`), then tells Akhil on Telegram whether the kit went or must be sent by hand. A failed email or alert is logged with its reason and the answer is still 200. One email per payment: a create-only Blobs lock (`onlyIfNew`) stops the twin `order.paid` + `payment.captured` events and Razorpay's repeats from sending twice; the mailer also remembers each payment ID for 6 hours. Everything fits Razorpay's 5-second window. The pay page shows the kit's button right after a verified payment, and a clear "your kit comes by email" box when no link is set.
+
+**Email choice (research 17 Dec 2026, provider pages read that day):** Google Apps Script `MailApp` from the support Gmail. Mail sent by Gmail itself passes gmail.com's SPF/DKIM/DMARC; free; 100 recipients a day on a Gmail account (developers.google.com/apps-script/guides/services/quotas). Not picked: Brevo (300/day free, but rewrites a Gmail From address to a t-sender-sib.com one, help.brevo.com article 14925263522578), Resend, Mailjet, SMTP2GO, MailerSend (each wants a verified domain; kalpalabs.dpdns.org has only an A record today). gmail.com DMARC read 17 Dec 2026: `p=none; sp=quarantine`. Past 100 a day the script answers `quota` and Akhil's Telegram line says to send by hand.
+
+**Env vars (Netlify → kalpa-labs → Environment variables, Functions scope, typed by Akhil, never pasted in chat):**
+- `KIT_LINKS`: one line of JSON, kit id → link, for example `{"ssc-cgl":"https://docs.google.com/spreadsheets/d/<id>/copy","tgpsc-group2":"https://docs.google.com/spreadsheets/d/<id>/copy"}`. Only https links on docs.google.com or drive.google.com are used. The bundle uses a `"bundle"` entry, or else all six kits' links. A kit without a link is sent by hand.
+- `KIT_MAIL_URL`: the Apps Script web app URL (ends in `/exec`). `KIT_MAIL_SECRET`: 32+ random characters, the same value as the script's `KIT_MAIL_SECRET` property.
+- Already set: `RAZORPAY_WEBHOOK_SECRET`, `OPS_ALERT_BOT_TOKEN`, `OPS_ALERT_CHAT_ID`. The token is now cleaned of spaces, quotes and a stray `bot` prefix, and a failed alert logs Telegram's own reason (for example "chat not found") in the Netlify function log, event `ops_alert_failed`.
+
+### Akhil: switch on the automatic email (laptop, about 25 min)
+1. **Kit links:** for each kit file in `03-kits/products/`, upload it to Google Drive in the support Gmail, open it as a Google Sheet, Share → General access → "Anyone with the link" → Viewer. Copy the link and change its ending `/edit…` to `/copy`. Put them in `KIT_LINKS`.
+2. **Mailer:** signed in to the support Gmail, open script.google.com → New project. Paste all of `03-kits/delivery/kit-mailer.gs` into Code.gs and save.
+3. Project Settings (gear) → Script Properties → Add `KIT_MAIL_SECRET` = 32+ random characters (for example from a password manager's generator).
+4. Deploy → New deployment → type Web app → Execute as **Me** → Who has access **Anyone** → Deploy, and allow the Gmail permission Google asks for. Copy the web app URL.
+5. In Netlify set `KIT_MAIL_URL` (that URL) and `KIT_MAIL_SECRET` (the same secret), then redeploy.
+6. Test with Razorpay **test** keys: buy one kit with your own email. The page should show "Open your … kit", the email should arrive within a minute, and Telegram should say "Kit emailed to the buyer automatically".
+If Telegram stays silent, Netlify → Logs → Functions → kit-webhook shows `ops_alert_failed` with Telegram's reason.
+
+## Older design (Cloudflare, not wired)
 
 **Flow:** buyer pays on a Razorpay Payment Page → Razorpay calls `POST /api/razorpay-webhook` → we verify the signature and log the order in Cloudflare KV → the buyer is sent to `/kits/thanks/?razorpay_payment_id=…` → that page shows the "Make a copy" link and a guide PDF stamped with the buyer's email and payment ID.
 

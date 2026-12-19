@@ -15,6 +15,11 @@ import test_tap_sweep as T  # noqa: E402
 HEAD = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>'
 # a db whose every save fails, so the rollback path runs
 FAILING_DB = """<script>window.claude={use:async k=>k==='db'?{collection:()=>({onSnapshot(){},doc:()=>({set:()=>Promise.reject(new Error('offline'))})})}:null};</script>"""
+# 17 Dec audit: build docs with world ids the page doesn't know ("HQ", "design", "b8", hostile text) and a bad status value
+ODD_DB = """<script>(()=>{const now=new Date().toISOString();const doc=(id,v)=>({id,exists:true,data:()=>v});
+const C={builds:["HQ","design","b8","b1+b4","<img src=x onerror=window.pwned=1>"].map((u,i)=>doc("Z"+i,{u,t:"Odd build "+i+" <img src=x onerror=window.pwned=2>",done:true,at:now,proof:"abc1234"})),
+status:[doc("A1",{s:"<img src=x onerror=window.pwned=3>",at:now})]};
+window.claude={use:async k=>k==='db'?{collection:n=>({onSnapshot(cb){cb({docs:C[n]||[]});},doc:()=>({set:()=>Promise.resolve()})})}:null};})();</script>"""
 
 
 def main():
@@ -22,6 +27,7 @@ def main():
     body = (HERE / "kingdom-control-room.html").read_text()
     (tmp / "k.html").write_text(HEAD + body + "</body></html>")
     (tmp / "fail.html").write_text(HEAD + FAILING_DB + body + "</body></html>")
+    (tmp / "odd.html").write_text(HEAD + ODD_DB + body + "</body></html>")
     class Quiet(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *a):
             pass
@@ -55,6 +61,15 @@ def main():
                 bad.append(f"[{sc}] failed save did not roll back {qid} (aria-pressed={now})")
             if "back as it was" not in toast:
                 bad.append(f"[{sc}] failed save toast: {toast!r}")
+            # unknown world ids and hostile text in the live db: home still draws, nothing runs
+            pg.goto(base + "odd.html"); pg.wait_for_timeout(400)
+            rows = pg.locator(".frow").count()
+            if rows < 5:
+                bad.append(f"[{sc}] Forge shows {rows} recent builds with odd world ids (want 5)")
+            if pg.evaluate("window.pwned") is not None:
+                bad.append(f"[{sc}] db text ran as HTML")
+            if pg.locator(".frow").first.get_attribute("data-unit") not in ("hq", "b1"):
+                bad.append(f"[{sc}] odd world id not normalised")
             bad += [f"[{sc}] page error: {e}" for e in errs]
         b.close()
     srv.shutdown()

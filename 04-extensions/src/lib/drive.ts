@@ -3,6 +3,7 @@
 // Google docs (12 Nov 2026): files go in parents ["appDataFolder"], are listed with spaces=appDataFolder,
 // and drive.appdata is a "Recommended, Non-sensitive" scope. Only this extension can see that folder.
 
+import { parseBackup } from "./backup";
 import { isLocked, lock, unlock, type VaultKey } from "./vault";
 
 export const DRIVE_SCOPE = "https://www.googleapis.com/auth/drive.appdata";
@@ -117,11 +118,16 @@ function normalise(f: Record<string, unknown>): DriveFile {
   return { id: String(f.id ?? ""), name: String(f.name ?? ""), size: Number(f.size ?? 0), createdTime: String(f.createdTime ?? ""), appProperties: (f.appProperties as DriveFile["appProperties"]) ?? {} };
 }
 
-/** Retention: keep every backup from the last 48 hours, then the newest one of each day for 30 days. Returns ids to delete. */
-export function toPrune(files: DriveFile[], now = Date.now()): string[] {
+/** Retention: keep every backup from the last 48 hours, then the newest one of each day for 30 days. Returns ids to delete.
+ *  v2.5 audit: each computer prunes only its OWN backups (deviceId = mine), so a laptop that is off for a month keeps its
+ *  last backups however often the desktop runs; and a computer's newest backup is never deleted, however old. */
+export function toPrune(files: DriveFile[], now = Date.now(), mine?: string): string[] {
   const H = 3_600_000, D = 24 * H;
+  const own = mine === undefined ? files : files.filter((f) => f.appProperties.deviceId === mine);
   const keep = new Set<string>(); const days = new Set<string>();
-  for (const f of [...files].sort((a, b) => Date.parse(b.createdTime) - Date.parse(a.createdTime))) {
+  const sorted = [...own].sort((a, b) => Date.parse(b.createdTime) - Date.parse(a.createdTime));
+  if (sorted[0]) keep.add(sorted[0].id);
+  for (const f of sorted) {
     const t = Date.parse(f.createdTime);
     if (!Number.isFinite(t)) continue;               // unknown date: leave it alone rather than delete it
     const age = now - t;
@@ -130,7 +136,7 @@ export function toPrune(files: DriveFile[], now = Date.now()): string[] {
     const day = new Date(t).toISOString().slice(0, 10);
     if (!days.has(day)) { days.add(day); keep.add(f.id); }
   }
-  return files.filter((f) => Number.isFinite(Date.parse(f.createdTime)) && !keep.has(f.id)).map((f) => f.id);
+  return own.filter((f) => Number.isFinite(Date.parse(f.createdTime)) && !keep.has(f.id)).map((f) => f.id);
 }
 
 export async function gzip(text: string): Promise<Uint8Array> {
@@ -179,7 +185,8 @@ export async function unpack(bytes: Uint8Array, opts: { vault?: VaultKey | null;
 }
 /** Download one backup again and check it opens to exactly the text that was uploaded. */
 export async function verifyBackup(d: DriveDeps, id: string, expectHash: string, vault: VaultKey | null): Promise<boolean> {
-  try { return (await sha256(await unpack(await download(d, id), { vault }))) === expectHash; } catch (e) {
+  // v2.5 audit: "it opens" means it opens in Tab Lifeboat too: the same check a restore runs, not only the hash
+  try { const text = await unpack(await download(d, id), { vault }); if ((await sha256(text)) !== expectHash) return false; parseBackup(text); return true; } catch (e) {
     if (e instanceof DriveError && e.kind !== "bad") throw e;   // offline / busy: try again later, it isn't a bad backup
     return false;
   }

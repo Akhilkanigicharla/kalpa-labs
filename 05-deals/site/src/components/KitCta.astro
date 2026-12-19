@@ -1,5 +1,6 @@
 ---
 // Calculator → kit link (A11 / A17). Our own product, so no affiliate disclosure is needed; the full price is shown.
+import Chevron from "./Chevron.astro";
 import { CALC_KIT, KITS } from "../lib/kits";
 interface Props { slug: string; lang: "en" | "te" }
 const { slug, lang } = Astro.props;
@@ -11,15 +12,23 @@ const lead = link?.same ? { en: "This calculator plus ", te: "ఈ కాలి�
 const price = kit?.tiers.find((t) => t.id === "kit")?.price;
 ---
 {kit && (
-  <aside class="cta">
-    <p class="eyebrow">{lang === "en" ? "Kalpa Kit" : "కల్ప కిట్"}</p>
-    <p><b>{kit.name}</b><br>{lead[lang] + what[lang]}</p>
-    <a href={`/kits/${kit.slug}/`}>{lang === "en" ? `See the kit · ₹${price}` : `కిట్ చూడండి · ₹${price}`}</a>
+  <aside class="cta" aria-label={lang === "en" ? "Kalpa Kit" : "కల్ప కిట్"}>
+    <a href={`/kits/${kit.slug}/`} hreflang={lang === "te" ? "en" : undefined}>
+      <span class="body"><b>{kit.name}</b><span class="what">{lead[lang] + what[lang]}</span>
+        <span class="go"><span>{lang === "en" ? "See the kit" : "కిట్ చూడండి (పేజీ ఇంగ్లీష్‌లో)"}</span><span class="price">₹{price}</span></span></span>
+      <Chevron />
+    </a>
   </aside>
 )}
 <style>
-  .cta { margin: 24px 0 0; padding: 16px 16px; border-radius: var(--r-l); border: 1px solid var(--gold); background: var(--panel); }
-  .cta p { margin: 0 0 8px; } .eyebrow { font: 500 11.5px var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
-  :lang(te) .eyebrow { font-family: var(--f-body); letter-spacing: 0; font-weight: 600; text-transform: none; }
-  .cta a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+  /* Pro pass 18 Dec 2026: the whole card is the link (was a gold-bordered box with an eyebrow and a lone text link) */
+  .cta { margin: 24px 0 0; }
+  .cta a { display: grid; grid-template-columns: 1fr 20px; align-items: center; gap: 12px; padding: 16px; border-radius: var(--r-l); border: 1px solid var(--rule); background: var(--panel); color: var(--fg); text-decoration: none; box-shadow: var(--shadow); }
+  .body { display: grid; gap: 4px; min-width: 0; }
+  .body b { font-weight: 600; line-height: 1.35; }
+  .what { color: var(--muted); font-size: 15px; line-height: 1.5; }
+  .go { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; margin-top: 8px; color: var(--accent); font-weight: 600; }
+  .price { font-variant-numeric: tabular-nums; }
+  .cta :global(.chev) { color: var(--muted); }
+  @media (hover: hover) and (pointer: fine) { .cta a:hover { background: var(--soft); } .cta a:hover :global(.chev) { color: var(--accent); } }
 </style>

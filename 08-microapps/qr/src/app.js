@@ -3,7 +3,7 @@
   "use strict";
   var T = {
     en: {
-      tagline: "Free QR codes that never expire", theme: "Theme", ask: "What should the code open?",
+      tagline: "Free QR codes that never expire", lead: "Made on your phone. No account, no trial, nothing sent to us.", theme: "Light or dark theme", ask: "What should the code open?",
       kUrl: "Link", kUpi: "UPI pay", kWifi: "Wi-Fi", kText: "Text", kPhone: "Phone",
       fUrl: "Website link", fVpa: "UPI ID", fName: "Shop or payee name (optional)", fAmount: "Amount in ₹ (optional)",
       hAmount: "Leave empty so the customer types the amount.", fNote: "Note (optional)",
@@ -22,7 +22,7 @@
         badKind: "Pick a type.", overflow: "Too much text for a QR code. Use less text or a lower protection level." }
     },
     te: {
-      tagline: "ఎప్పటికీ పనిచేసే ఉచిత QR కోడ్‌లు", theme: "థీమ్", ask: "కోడ్ స్కాన్ చేస్తే ఏం తెరవాలి?",
+      tagline: "ఎప్పటికీ పనిచేసే ఉచిత QR కోడ్‌లు", lead: "మీ ఫోన్‌లోనే తయారవుతుంది. అకౌంట్ లేదు, ట్రయల్ లేదు, మాకు ఏదీ పంపబడదు.", theme: "లైట్ లేదా డార్క్ థీమ్", ask: "కోడ్ స్కాన్ చేస్తే ఏం తెరవాలి?",
       kUrl: "లింక్", kUpi: "UPI చెల్లింపు", kWifi: "Wi-Fi", kText: "టెక్స్ట్", kPhone: "ఫోన్",
       fUrl: "వెబ్‌సైట్ లింక్", fVpa: "UPI ID", fName: "షాప్ లేదా పేరు (ఐచ్ఛికం)", fAmount: "మొత్తం ₹ (ఐచ్ఛికం)",
       hAmount: "ఖాళీగా వదిలితే కస్టమర్ మొత్తం టైప్ చేస్తారు.", fNote: "నోట్ (ఐచ్ఛికం)",
@@ -41,7 +41,7 @@
         badKind: "ఒక రకం ఎంచుకోండి.", overflow: "QR కోడ్‌కు టెక్స్ట్ ఎక్కువైంది. తగ్గించండి లేదా రక్షణ స్థాయి తగ్గించండి." }
     },
     hi: {
-      tagline: "मुफ़्त QR कोड जो कभी बंद नहीं होते", theme: "थीम", ask: "कोड स्कैन करने पर क्या खुले?",
+      tagline: "मुफ़्त QR कोड जो कभी बंद नहीं होते", lead: "आपके फ़ोन पर ही बनता है। न अकाउंट, न ट्रायल, हमें कुछ नहीं भेजा जाता।", theme: "लाइट या डार्क थीम", ask: "कोड स्कैन करने पर क्या खुले?",
       kUrl: "लिंक", kUpi: "UPI भुगतान", kWifi: "Wi-Fi", kText: "टेक्स्ट", kPhone: "फ़ोन",
       fUrl: "वेबसाइट लिंक", fVpa: "UPI ID", fName: "दुकान या नाम (वैकल्पिक)", fAmount: "राशि ₹ (वैकल्पिक)",
       hAmount: "खाली छोड़ें तो ग्राहक राशि खुद लिखेगा।", fNote: "नोट (वैकल्पिक)",
@@ -64,13 +64,17 @@
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function put(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode: fine */ } }
 
-  var lang = T[get("kq-lang")] ? get("kq-lang") : "en", kind = "url", urls = [], gen = 0;
+  // Nothing saved yet: start in the phone's own language when it is Telugu or Hindi (audit 17 Dec 2026, law L19).
+  function phoneLang() { try { var l = String(navigator.language || "").slice(0, 2).toLowerCase(); return T[l] ? l : "en"; } catch (e) { return "en"; } }
+  var lang = T[get("kq-lang")] ? get("kq-lang") : phoneLang(), kind = "url", urls = [], gen = 0;
   var form = $("#form"), err = $("#err");
 
   function paint() {
     var t = T[lang];
     document.documentElement.lang = lang;
     $$("[data-t]").forEach(function (el) { if (t[el.dataset.t] != null) el.textContent = t[el.dataset.t]; });
+    // Icon-only buttons (the theme switch) get their name as an aria-label instead of visible text.
+    $$("[data-ta]").forEach(function (el) { if (t[el.dataset.ta] != null) { el.setAttribute("aria-label", t[el.dataset.ta]); el.title = t[el.dataset.ta]; } });
     $$("[data-lang]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
   }
   function pick(k) {

@@ -9,6 +9,9 @@ const other = lang === "en" ? `/te${path}` : path.replace(/^\/te/, "") || "/";
 const canonical = new URL(path, Astro.site).toString();
 const ld = jsonld.length ? jsonld : [{ "@context": "https://schema.org", "@type": "WebPage", name: title, description, url: canonical, inLanguage: lang === "te" ? "te" : "en-IN", publisher: { "@type": "Organization", name: "Kalpa Labs" } }];
 const ogImage = new URL("/og.png", Astro.site).toString();
+// Footer links: Telugu labels on Telugu pages (the policy pages themselves are English, so those links say so with hreflang)
+const FOOT = [["/kits/", "Kits", "కిట్లు"], ["/legal/about/", "About", "మా గురించి"], ["/legal/contact/", "Contact", "సంప్రదించండి"], ["/legal/terms/", "Terms", "నిబంధనలు"],
+  ["/legal/privacy/", "Privacy", "గోప్యత"], ["/legal/refunds/", "Refunds", "రీఫండ్‌లు"], ["/legal/delivery/", "Delivery", "డెలివరీ"]];
 ---
 <!doctype html>
 <html lang={lang === "te" ? "te" : "en-IN"}>
@@ -29,17 +32,20 @@ const ogImage = new URL("/og.png", Astro.site).toString();
   <meta property="og:image:height" content="630" />
   <meta property="og:locale" content={lang === "te" ? "te_IN" : "en_IN"} />
   <meta name="twitter:card" content="summary_large_image" />
-  {!noAlt && <link rel="alternate" hreflang={lang === "en" ? "te" : "en-IN"} href={new URL(other, Astro.site).toString()} />}
+  {!noAlt && <>
+    <link rel="alternate" hreflang={lang === "te" ? "te" : "en-IN"} href={canonical} />
+    <link rel="alternate" hreflang={lang === "en" ? "te" : "en-IN"} href={new URL(other, Astro.site).toString()} />
+    <link rel="alternate" hreflang="x-default" href={new URL(lang === "en" ? path : other, Astro.site).toString()} />
+  </>}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;600&family=Anek+Telugu:wght@400;600&family=JetBrains+Mono:wght@500&family=Rozha+One&display=swap" rel="stylesheet" />
+  <!-- Fonts are served from this site (A52, 17 Dec 2026 audit): no request to Google, nothing render-blocking. Same OFL files as 00-hq/site/fonts. -->
+  <link rel="preload" href="/fonts/anek-latin-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/tap.css" />
   <script is:inline src="/tap.js" defer></script>
   {ld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
 </head>
 <body>
-  <div class="temple" aria-hidden="true"></div>
+  <div class="vine" aria-hidden="true"></div>
   <header class="top">
     <a class="brand" href={lang === "en" ? "/" : "/te/"}>{lang === "en" ? "Money calculators" : "డబ్బు కాలిక్యులేటర్లు"}</a>
     {noAlt ? <a class="pill" href="/kits/">Kits</a> : <a class="pill" href={other} hreflang={lang === "en" ? "te" : "en"}>{lang === "en" ? "తెలుగు" : "English"}</a>}
@@ -48,33 +54,59 @@ const ogImage = new URL("/og.png", Astro.site).toString();
   <footer class="foot">
     <p>{lang === "en" ? "A calculator, not financial or tax advice. Rules for tax year 2026-27, checked 17 Oct 2026." : "ఇది కాలిక్యులేటర్ మాత్రమే, ఆర్థిక లేదా పన్ను సలహా కాదు. పన్ను సంవత్సరం 2026-27 నియమాలు, 17 అక్టోబర్ 2026న తనిఖీ చేశాం."}</p>
     <nav class="legal" aria-label="Kalpa Labs">
-      <a href="/kits/">Kits</a><a href="/legal/about/">About</a><a href="/legal/contact/">Contact</a><a href="/legal/terms/">Terms</a><a href="/legal/privacy/">Privacy</a><a href="/legal/refunds/">Refunds</a><a href="/legal/delivery/">Delivery</a>
+      {FOOT.map(([href, en, te]) => <a href={href} hreflang={lang === "te" && href !== "/kits/" ? "en" : undefined}>{lang === "en" ? en : te}</a>)}
     </nav>
   </footer>
 </body>
 </html>
 <style is:global>
+  @font-face { font-family: "Rozha One"; src: url(/fonts/rozha-one-latin-400-normal.woff) format("woff"); font-display: swap; }
+  /* Pro pass 18 Dec 2026: a real regular weight for reading text. Before, 400-600 all mapped to the 600 file, so every
+     paragraph rendered semi-bold and nothing stood out. */
+  @font-face { font-family: "Anek Latin"; src: url(/fonts/anek-latin-latin-400-normal.woff2) format("woff2"); font-weight: 400 500; font-display: swap; }
+  @font-face { font-family: "Anek Latin"; src: url(/fonts/anek-latin-latin-600-normal.woff) format("woff"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "Anek Latin"; src: url(/fonts/anek-latin-latin-700-normal.woff) format("woff"); font-weight: 700 900; font-display: swap; }
+  @font-face { font-family: "Anek Telugu"; src: url(/fonts/anek-telugu-telugu-400-normal.woff) format("woff"); font-weight: 400 500; font-display: swap; unicode-range: U+0951-0952, U+0964-0965, U+0C00-0C7F, U+1CDA, U+1CF2, U+200C-200D, U+25CC; }
+  @font-face { font-family: "Anek Telugu"; src: url(/fonts/anek-telugu-telugu-700-normal.woff) format("woff"); font-weight: 600 900; font-display: swap; unicode-range: U+0951-0952, U+0964-0965, U+0C00-0C7F, U+1CDA, U+1CF2, U+200C-200D, U+25CC; }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 var(--f-body);
     background-image: radial-gradient(color-mix(in srgb, var(--accent) 9%, transparent) 1px, transparent 1px); background-size: 18px 18px; }
-  .temple { height: 10px; background:
-    radial-gradient(circle at 5px 3px, var(--gold) 2px, transparent 2.5px) 0 0 / 10px 10px,
-    radial-gradient(ellipse 3.5px 2px at 5px 2.5px, var(--leaf, #5E9E4C) 90%, transparent) 0 5px / 10px 5px, var(--hero); }
-  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; max-width: 760px; margin: 0 auto; padding: 16px 16px; }
+  .vine { height: 10px; background: var(--vine), var(--hero); } /* the Kalpavruksha vine from 00-hq/design/tokens.css */
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; max-width: 760px; margin: 0 auto; padding: 16px 20px; }
   .brand { font-family: var(--f-display); font-size: 22px; color: var(--fg); text-decoration: none; }
   :lang(te) .brand { font-family: var(--f-body); font-weight: 600; }
   .pill { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--rule); background: var(--panel); color: var(--accent); text-decoration: none; font-weight: 600; }
-  main { max-width: 760px; margin: 0 auto; padding: 0 16px 48px; }
+  main { max-width: 760px; margin: 0 auto; padding: 0 20px 56px; }
   h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(26px, 6vw, 38px); line-height: 1.15; margin: 8px 0 6px; }
   :lang(te) h1, :lang(te) h2 { font-family: var(--f-body); font-weight: 600; }
   h2 { font-family: var(--f-display); font-weight: 400; font-size: 22px; margin: 28px 0 8px; }
   a { color: var(--accent); }
   .muted { color: var(--muted); }
+  /* one button style for every page (404, thank-you, kit pages): 17 Dec 2026 audit, the 404's button had no style */
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border-radius: 999px; background: var(--accent); color: var(--accent-fg); text-decoration: none; font-weight: 600; text-align: center; }
+  .btn.off { background: var(--soft); color: var(--muted); cursor: default; }
+  .btn:focus-visible, .pill:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  /* FAQ toggles: a full 44 px tap target (root rule 5) */
+  details > summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
   .card { background: var(--panel); border: 1px solid var(--rule); border-radius: var(--r-l); padding: 16px; box-shadow: var(--shadow); }
-  .legal { display: flex; flex-wrap: wrap; gap: 0 16px; } .legal a { min-height: 44px; display: inline-flex; align-items: center; }
+  /* Tappable rows (pro pass 18 Dec 2026): one quiet panel, rows split by a hairline, the whole row is the link, a chevron
+     says "opens". Used for the calculator list, the kit list and the 404's popular links; replaces a stack of cards with a
+     gold stripe on each (colour as decoration on every card). */
+  .pick { list-style: none; margin: 24px 0 0; padding: 0; background: var(--panel); border: 1px solid var(--rule); border-radius: var(--r-l); overflow: hidden; box-shadow: var(--shadow); }
+  .pick li + li { border-top: 1px solid var(--rule); }
+  .pick .row-link { display: grid; grid-template-columns: 1fr 20px; align-items: center; gap: 12px; min-height: 56px; padding: 16px; color: var(--fg); text-decoration: none; text-align: left; }
+  .pick .row-text { display: grid; gap: 4px; min-width: 0; }
+  .pick .row-text b { font-weight: 600; font-size: 16px; line-height: 1.35; }
+  .pick .row-text small { color: var(--muted); font-size: 14px; line-height: 1.5; }
+  .pick .chev { color: var(--muted); transition: transform .15s cubic-bezier(.2,.8,.2,1), color .15s; }
+  .pick .row-link:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; border-radius: var(--r-l); }
+  @media (hover: hover) and (pointer: fine) { .pick .row-link:hover { background: var(--soft); } .pick .row-link:hover .chev { color: var(--accent); transform: translateX(2px); } }
+  .lead { font-size: 18px; line-height: 1.5; color: var(--muted); margin: 0 0 8px; max-width: 34em; }
+  .legal { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 8px; } .legal a { min-height: 44px; display: inline-flex; align-items: center; color: var(--fg); text-decoration: none; font-weight: 600; }
+  @media (hover: hover) and (pointer: fine) { .legal a:hover { color: var(--accent); text-decoration: underline; } }
   /* stand-alone links (a link that is the whole line) get a full 44 px tap height on phones */
   main p > a:only-child, main li > a:only-child { display: inline-flex; align-items: center; min-height: 44px; }
-  .foot { max-width: 760px; margin: 0 auto; padding: 16px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--rule); }
-  @media (prefers-reduced-motion: no-preference) { .card { animation: rise .25s ease-out; } @keyframes rise { from { transform: translateY(6px); opacity: .6; } } }
+  .foot { max-width: 760px; margin: 0 auto; padding: 24px 20px 32px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--rule); } .foot p { margin: 0; max-width: 60ch; }
+  @media (prefers-reduced-motion: no-preference) { .card { animation: rise .18s cubic-bezier(.2,.8,.2,1); } @keyframes rise { from { transform: translateY(6px); opacity: .6; } } }
 </style>

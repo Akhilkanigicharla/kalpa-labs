@@ -1,0 +1,69 @@
+# A505 (17 Dec 2026, Akhil: "run Claude code 24*7 free" on the free Oracle server): installs Claude Code + the
+# night-shift coder (00-hq/oracle-coder) on the SECOND Oracle server over SSH. Never the gold-bot server.
+# mode install = install/update and copy keys; smoke = also run a live check of which free model can drive Claude Code;
+# run = also do one queued task now (draft PR only); pushcheck = only test that the GitHub token can push. Keys go over SSH stdin into root-only files, never printed.
+# Needs: ORACLE_SSH_KEY, OPENROUTER_API_KEY; for PRs, GH_DISPATCH_TOKEN with Contents + Pull requests read/write.
+name: oracle-coder-deploy
+on:
+  workflow_dispatch:
+    inputs:
+      mode: { description: "install | smoke | run | pushcheck", default: "smoke" }
+      host: { description: "Second Oracle server IP (empty = variable N8N_ORACLE_HOST, else 129.159.237.246)", default: "" }
+  push:
+    branches: [main]
+    paths: ["00-hq/oracle-coder/**", ".github/workflows/oracle-coder-deploy.yml"]
+permissions: { contents: read }
+concurrency: { group: oracle-coder-deploy, cancel-in-progress: false }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      HOST: ${{ inputs.host || vars.N8N_ORACLE_HOST || '129.159.237.246' }}
+      GOLD: ${{ vars.ORACLE_HOST }}
+      U: ${{ vars.ORACLE_USER || 'ubuntu' }}
+      MODE: ${{ inputs.mode || 'install' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tests
+        run: python3 00-hq/oracle-coder/test_kalpa_coder.py && bash -n 00-hq/oracle-coder/install.sh
+      - name: Never the gold-bot server
+        run: |
+          [[ "$HOST" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]] || { echo "::error::host must be an IPv4 address"; exit 1; }
+          [ "$HOST" != "$GOLD" ] || { echo "::error::that is the gold-bot server (ORACLE_HOST); refusing"; exit 1; }
+          case "$MODE" in install|smoke|run|pushcheck) ;; *) echo "::error::mode must be install, smoke, run or pushcheck"; exit 1;; esac
+      - name: SSH key
+        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}" }
+        run: |
+          [ -n "$KEY" ] || { echo "::error::ORACLE_SSH_KEY secret missing"; exit 1; }
+          install -m 700 -d ~/.ssh && printf '%s\n' "$KEY" > ~/.ssh/oracle && chmod 600 ~/.ssh/oracle
+          ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null || { echo "::error::$HOST does not answer on SSH"; exit 1; }
+      - name: Copy the kit, keys and install
+        env:
+          OR: ${{ secrets.OPENROUTER_API_KEY }}
+          TG: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TOK: ${{ secrets.GH_DISPATCH_TOKEN }}
+        run: |
+          set -euo pipefail
+          O=(-i "$HOME/.ssh/oracle" -o BatchMode=yes -o ConnectTimeout=20)
+          ssh "${O[@]}" "$U@$HOST" 'mkdir -p ~/kalpa-coder'
+          scp "${O[@]}" 00-hq/oracle-coder/{install.sh,kalpa_coder.py,kalpa-coder.service,kalpa-coder.timer} "$U@$HOST:~/kalpa-coder/"
+          ssh "${O[@]}" "$U@$HOST" 'sudo bash ~/kalpa-coder/install.sh'
+          # keys: one root-only file, rewritten each deploy; CODER_* lines already on the server are kept
+          { [ -n "$OR" ] && printf 'OPENROUTER_API_KEY=%s\n' "$OR"; [ -n "$TG" ] && printf 'TELEGRAM_BOT_TOKEN=%s\n' "$TG"; true; } |
+            ssh "${O[@]}" "$U@$HOST" 'sudo sh -c "umask 077; { grep \"^CODER_\" /etc/kalpa/coder.env 2>/dev/null; cat; } > /etc/kalpa/coder.env.new && mv /etc/kalpa/coder.env.new /etc/kalpa/coder.env"'
+          if [ -n "$TOK" ]; then
+            printf '%s' "$TOK" | ssh "${O[@]}" "$U@$HOST" 'sudo sh -c "umask 077; cat > /etc/kalpa/gh_token"'
+          fi
+          ssh "${O[@]}" "$U@$HOST" 'sudo grep -q "^OPENROUTER_API_KEY=." /etc/kalpa/coder.env && echo "OpenRouter key: present" || echo "OpenRouter key: missing"; sudo test -s /etc/kalpa/gh_token && echo "GitHub token: present" || echo "GitHub token: missing"'
+      - name: Live check (smoke) or one task (run)
+        if: env.MODE != 'install'
+        run: |
+          ssh -i ~/.ssh/oracle -o BatchMode=yes "$U@$HOST" "sudo timeout 2700 python3 /usr/local/bin/kalpa-coder $MODE"
+      - name: Status
+        if: always()
+        run: |
+          ssh -i ~/.ssh/oracle -o BatchMode=yes "$U@$HOST" \
+            'free -m | head -2; sudo systemctl list-timers kalpa-coder.timer kalpa-timer.timer --no-pager | head -4; sudo cat /var/lib/kalpa-coder/state.json 2>/dev/null | head -30; sudo docker ps --format "{{.Names}} {{.Status}}"'
+      - if: always()
+        run: rm -f ~/.ssh/oracle

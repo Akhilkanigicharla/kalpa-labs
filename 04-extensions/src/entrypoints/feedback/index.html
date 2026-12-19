@@ -5,13 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tab Lifeboat · send feedback</title>
     <meta name="robots" content="noindex" />
-  </head>
+  <link rel="stylesheet" href="/tap.css">
+<script src="/tap.js" defer></script>
+</head>
   <body class="page">
-    <div class="temple" aria-hidden="true"></div>
     <main class="wrap narrow">
       <header class="top">
+        <span class="mark" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></svg></span>
         <div><h1>Tell us what to fix</h1><span class="eyebrow">Tab Lifeboat · a real person reads every message</span></div>
       </header>
+      <div class="rule-dots" aria-hidden="true"></div>
       <form id="form" class="card fb" novalidate>
         <fieldset class="rate">
           <legend>How is Tab Lifeboat for you?</legend>
@@ -39,7 +42,7 @@
         <p class="hint count"><span id="left">2,000</span> characters left · please don't paste passwords or private links</p>
         <label class="field" for="email">Email, if you'd like a reply <span class="opt">(optional)</span></label>
         <input id="email" type="email" maxlength="254" autocomplete="email" inputmode="email" placeholder="you@example.com" />
-        <label class="check"><input id="tech" type="checkbox" checked /> Add technical details: browser, Tab Lifeboat version, roughly how many sessions and tabs you keep. Never your tabs, addresses or titles.</label>
+        <label class="check"><input id="tech" type="checkbox" /> Add technical details: browser, Tab Lifeboat version, roughly how many sessions and tabs you keep. Never your tabs, addresses or titles.</label>
         <p id="msg" class="hint" role="status" aria-live="polite"></p>
         <button id="send" type="submit" class="primary">Send feedback</button>
       </form>

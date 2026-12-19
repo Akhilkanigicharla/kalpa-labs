@@ -549,5 +549,87 @@
   },
   "tries": 2,
   "output": "00-hq/knowledge/R-b4-outreach-20261213.md"
+ },
+ {
+  "id": "R-b4-listing-20261217",
+  "world": "b4",
+  "priority": "P2",
+  "owner": "Lifeboat",
+  "title": "Tab Lifeboat: 3 store-listing or feedback-form improvements for worldwide users",
+  "details": "Most installs are from Romania. Suggest 3 concrete, testable improvements (listing text, screenshots order, feedback form question) and one Romanian-language line to test. Ground it in BUSINESS.md.",
+  "status": "review",
+  "read": [
+   "04-extensions/BUSINESS.md",
+   "04-extensions/README.md"
+  ],
+  "created": "2026-12-17T00:00:00Z",
+  "recurring": "listing",
+  "playbook": "marketing-growth-hacker",
+  "updated": "2026-12-17T14:45:18Z",
+  "kind": "copy",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 3,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 4
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/R-b4-listing-20261217.md"
+ },
+ {
+  "id": "R-b4-security-20261217",
+  "world": "b4",
+  "priority": "P1",
+  "owner": "Guard",
+  "title": "Weekly security + engineering review of 04-extensions (from its eng-check)",
+  "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
+  "status": "rejected",
+  "read": [
+   "04-extensions/design/eng-check.md",
+   "04-extensions/README.md"
+  ],
+  "created": "2026-12-17T00:00:00Z",
+  "recurring": "security",
+  "playbook": "testing-reality-checker",
+  "updated": "2026-12-17T14:55:12Z",
+  "kind": "review",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 1,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 4
+  },
+  "tries": 3,
+  "vigil_notes": "FIX:\n- Remove rows 22-26: they invent missing security headers, cookies, and tests not present in the provided `eng-check.md`.\n- Do not mark existing verified facts (e.g., Drive backoff, backups) as UNVERIFIED; they are in the repo file.\n- The draft claims the repo lacks files/tests, contradicting the provided `eng-check.md` which lists 177 unit tests and e2e coverage.\n- Item 21 in the source file is cut off (\"not relevant: o\"); the draft ignores this unfinished part.\n- The task asks for a review of the eng-check; the draft invents new risks instead of summarizing the verified status."
+ },
+ {
+  "id": "R-b4-faq-20261219",
+  "world": "b4",
+  "priority": "P2",
+  "owner": "Sahaya",
+  "title": "Customer FAQ for Tab Lifeboat: 5 questions a first-time user really asks",
+  "details": "Write 5 questions and short answers (under 60 words each) a first-time customer asks before trying or paying: what it does, what it costs, what data it keeps, how to get help, how to stop. Answer only from the world README and PLAN. Where the README has no answer, write 'NEEDS AKHIL: <question>' instead of guessing. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
+  "status": "review",
+  "read": [
+   "04-extensions/README.md"
+  ],
+  "created": "2026-12-19T00:00:00Z",
+  "recurring": "faq",
+  "playbook": "support-legal-compliance-checker",
+  "updated": "2026-12-18T18:51:52Z",
+  "kind": "copy",
+  "model": "gemini-3.8-flash",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 3,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b4-faq-20261219.md"
  }
 ]

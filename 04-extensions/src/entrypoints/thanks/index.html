@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tab Lifeboat · payment complete</title>
+    <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="/tap.css">
+<script src="/tap.js" defer></script>
+</head>
+  <body class="page">
+    <main class="wrap narrow">
+      <header class="top">
+        <span class="mark" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></svg></span>
+        <div><h1 id="title" tabindex="-1">Payment complete. Pro is on.</h1><span class="eyebrow">Thank you for supporting Tab Lifeboat</span></div>
+      </header>
+      <div class="rule-dots" aria-hidden="true"></div>
+      <section class="card done" aria-labelledby="h-plan">
+        <h2 id="h-plan">Your plan</h2>
+        <p id="plan-line" role="status" aria-live="polite"></p>
+        <p class="hint">Your receipt and licence key were emailed to you by our payment partner. Keep that email: it has your key, your invoice and the link to cancel.</p>
+      </section>
+      <section class="card" aria-labelledby="h-now">
+        <h2 id="h-now">Unlocked now</h2>
+        <ul id="unlocked" class="ticks"></ul>
+      </section>
+      <section class="card" aria-labelledby="h-first">
+        <h2 id="h-first">Two minutes that make Pro worth it</h2>
+        <p>Connect Google Drive so a copy of your tabs lives outside this computer, then lock it with a passphrase if you like.</p>
+        <div class="row"><button id="go-pro" type="button" class="primary">Set up Pro</button></div>
+      </section>
+      <p class="hint privacy">Questions, or a refund within 14 days? Reply to your receipt email; a real person answers. Everything you saved stays yours, whatever happens to Pro.</p>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

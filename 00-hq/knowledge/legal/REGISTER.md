@@ -1,0 +1,81 @@
+# Legal register (legal team, A491)
+
+P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
+
+### L-M-tips-b3-2026w51b-backcheck · Legal check of M-tips-b3-2026w51b-backcheck (marketing): Meaning check of the Telugu and H
+_2026-12-18T20:33:48Z · `00-hq/knowledge/L-M-tips-b3-2026w51b-backcheck.md`_
+- 1. P0 · L18 · "Build a study routine around a full‑time job" · Rule: Edtech disclaimer required for study advice or outcomes · Fix: Add an outcome disclaimer stating results may vary.
+
+### L-M-tips-b3-2026w51-pack-r1 · Legal check of M-tips-b3-2026w51-pack-r1 (marketing): Marketing pack for legal review: pos
+_2026-12-18T18:54:32Z · `00-hq/knowledge/L-M-tips-b3-2026w51-pack-r1.md`_
+- 1. P1 · L18 · "so your study time brings better returns." · Rule: Educational claims must not promise guaranteed outcomes or exaggerated efficiency without qualification. · Fix: "so you can spend more time on high-weightage topics."
+- 2. P1 · L18 · "అలా చేస్తే మీ అధ్యయన సమయం ఎక్కువ ఫలితాలు ఇస్తుంది." · Rule: Educational claims must not promise guaranteed outcomes or exaggerated efficiency without qualification. · Fix: "అలా చేస్తే ఎక్కువ వెయిటేజ్ ఉన్న అంశాలపై ఎక్కువ సమయం కేటాయించవచ్చు."
+
+### L-R-b5-seo-20261218 · Legal check of R-b5-seo-20261218 (b5): SEO page draft for Telugu Deals: next 'todo' row in
+_2026-12-17T22:53:46Z · `00-hq/knowledge/L-R-b5-seo-20261218.md`_
+- 1. P0 · L7 · "Opens soon" · Rule: "Limited/ends/opens soon" is true and dated · Fix: "Opens soon (Target: Q1 2027)"
+- 2. P0 · L26 · MISSING: Privacy notice containing data, purpose, retention, and delete route. · Rule: Privacy notice required for data collection · Fix: Add a privacy note detailing data collection, purpose, retention period, and a deletion contact route.
+- 3. P0 · L29 · MISSING: Explicit "STOP" command instructions for messaging. · Rule: Opt-in and STOP mechanism required for messaging · Fix: Add "Reply STOP to any message to unsubscribe instantly."
+
+### L-R-b6-insight-20261218 · Legal check of R-b6-insight-20261218 (b6): AI FinOps + guardrails: one LinkedIn-style insi
+_2026-12-17T22:41:46Z · `00-hq/knowledge/L-R-b6-insight-20261218.md`_
+- 1. P0 · L1 · MISSING: legal name, address, email, and phone in the footer. · Rule: Identity: Legal name, address, email, phone in footer · Fix: Add a footer line with Kalpa Labs contact details.
+- 2. P0 · L2 · MISSING: Grievance Officer name and contact details. · Rule: Grievance: Officer name and contact; 48 h / 1 month · Fix: Add Grievance Officer details.
+- 3. P1 · L11 · "Kalpa Labs offers a free AI bill audit for three pilot businesses looking to review spend and safety setup." · Rule: Disguised ads: Ads styled as news or reviews are labelled · Fix: Label the promotional offer clearly as an advertisement or sponsored post.
+
+### L-R-b8-seo-20261217 · Legal check of R-b8-seo-20261217 (b8): SEO page draft for Kalpa QR: next 'todo' row in the
+_2026-12-17T22:34:28Z · `00-hq/knowledge/L-R-b8-seo-20261217.md`_
+- 1. P0 · L1 · MISSING: legal name, address, email, and phone in the footer · Rule: Display legal entity details in footer · Fix: Add footer with Kalpa Labs contact details.
+- 2. P0 · L2 · MISSING: Grievance Officer name and contact details · Rule: Publish grievance contact info · Fix: Add Grievance Officer details.
+
+### L-R-hq-youtube-20261217 · Legal check of R-hq-youtube-20261217 (hq): YouTube Short script for @KalpaLabs: this week'
+_2026-12-17T22:21:48Z · `00-hq/knowledge/L-R-hq-youtube-20261217.md`_
+- 1. P0 · L1 · MISSING: legal name, address, email, and phone in footer · Rule: Display legal entity name, geographic address, email, and telephone number · Fix: Add a footer block with Kalpa Labs contact details.
+- 2. P0 · L2 · MISSING: Grievance Officer name and contact details · Rule: Publish Grievance Officer name and contact details with resolution timelines · Fix: Add Grievance Officer contact info to the footer.
+- 3. P1 · L18 · MISSING: educational outcome disclaimer · Rule: Edtech content must not guarantee selection or outcomes · Fix: Add a note stating that study tools do not guarantee exam qualification.
+
+### L-R-b4-faq-20261212 · Legal check of R-b4-faq-20261212 (b4): Customer FAQ for Tab Lifeboat: 5 questions a first-
+_2026-12-17T22:16:34Z · `00-hq/knowledge/L-R-b4-faq-20261212.md`_
+- 1. P0 · L3 · "Free tier – up to 5 uses per day." · Rule: Pricing and limits must match company facts exactly · Fix: Free plan: 3 spaces (per COMPANY FACTS).
+- 2. P0 · L3 · "Pro tier – $3 – $5 per month, paid through Dodo Payments." · Rule: Prices and payment partners must match COMPANY FACTS; payment keys and Dodo are unverified/not live · Fix: Pro tier: $2.99 a month (₹149) [UNVERIFIED payment partner].
+- 3. P0 · L1 · MISSING: Legal name, address, email, and phone in footer · Rule: Footer must contain entity contact details · Fix: Add Kalpa Labs legal footer.
+- 4. P0 · L2 · MISSING: Grievance officer name and contact details · Rule: FAQ or support pages must list grievance officer · Fix: Add grievance officer details.
+- Lawyer read: NEEDS LAWYER - involves data storage scope, SaaS terms, and unverified third-party payment integration.
+
+### L-R-b5-post-20261212 · Legal check of R-b5-post-20261212 (b5): Telugu Deals: one channel post template for today'
+_2026-12-17T21:33:32Z · `00-hq/knowledge/L-R-b5-post-20261212.md`_
+- 1. P0 · L1 · MISSING: Kalpa Labs legal name, address, email, and phone in the template footer · Rule: Display identity details in footer · Fix: Add footer line with Kalpa Labs contact details
+- 2. P0 · L2 · MISSING: Grievance Officer name and contact details · Rule: Display grievance officer info · Fix: Add Grievance Officer contact details to the footer
+- 3. P0 · L26 · MISSING: Privacy notice (data purpose, retention, delete route) · Rule: Provide clear privacy notice · Fix: Add a link to the Privacy Policy or a brief privacy note
+- 4. P1 · L13 · MISSING: Timestamp or "may change" note for the calculator result · Rule: Include timestamp and may change note for deal prices/estimates · Fix: Add a small note that results are estimates and may change
+
+### L-R-b2-store-copy-20261212 · Legal check of R-b2-store-copy-20261212 (b2): Store listing draft for one b2 app (rotate: 
+_2026-12-17T20:43:51Z · `00-hq/knowledge/L-R-b2-store-copy-20261212.md`_
+- 1. P0 · L26 · MISSING: data retention period and delete route in app description · Rule: Privacy notice must state data purpose, retention and deletion route · Fix: Add a sentence noting that since all processing stays local, users can delete data by clearing app storage.
+- Lawyer read: NEEDS LAWYER for final verification of L1/L2/L26 implementation.
+
+### R-legal-pages-terms-20261217 · Terms, refund and delivery pages vs company facts (Thursday)
+_2026-12-17T18:42:15Z · `00-hq/knowledge/R-legal-pages-terms-20261217.md`_
+- 1. P0 · L24 · MISSING: Terms, Refund and Delivery pages · Rule: 6 pages live and consistent for Razorpay · Fix: Build and link drafts for Terms, Refund and Shipping matching COMPANY FACTS before switching on payments.
+
+### L-R-b1-post-20261213 · Legal check of R-b1-post-20261213 (b1): One social post draft for BotBhai (gyms, salons or
+_2026-12-17T16:50:45Z · `00-hq/knowledge/L-R-b1-post-20261213.md`_
+- 1. P0 · L1 · MISSING: legal name, address, email, phone in foot · Rule: Display legal name, address, email, and phone in the footer · Fix: Add Kalpa Labs' legal name, registered address, contact email, and phone.
+- 2. P0 · L2 · MISSING: grievance officer name and contact · Rule: Display grievance officer name, email, and phone · Fix: Include grievance officer details in the footer or contact section.
+- 3. P0 · L29 · "BotBhai handles bookings on WhatsApp, Website, and Telegram." · Rule: Ensure messaging complies with opt-in and consent rules; note that the WhatsApp Business API is unverified/parked as per COMPANY FACTS. · Fix: Clarify that WhatsApp messaging is subject to opt-in rules and the numbe
+
+### L-R-b5-post-20261213 · Legal check of R-b5-post-20261213 (b5): Telugu Deals: one channel post template for today'
+_2026-12-17T14:48:25Z · `00-hq/knowledge/L-R-b5-post-20261213.md`_
+- 1. P0 · L1 · MISSING: legal name, address, email, phone in footer · Rule: E-Commerce Rules require identity details in footer · Fix: Add footer line "Kalpa Labs, [registered address], [contact email], [phone]"
+- 2. P0 · L2 · MISSING: grievance officer name and contact · Rule: Grievance officer details with 48 h / 1 month timeline required · Fix: Add "Grievance Officer: [name], [email], [phone]"
+- 3. P0 · L12 · "Some links in this post may be affiliate links. #ad" · Rule: Affiliate links must be clearly labelled "Affiliate/Ad" upfront and include Amazon Associates sentence · Fix: Replace with "Affiliate link #ad. As an Amazon Associate we earn from qualifying purchases."
+- 4. P0 · L26 · MISSING: privacy notice with data, purpose, retention, delete route, contact · Rule: DPDP/SPDI requires privacy disclosure at collection point · Fix: Add "Privacy: [link] — we collect only what you share; delete on request"
+- 5. P1 · L21 · MISSING: disclosure that SIP calculator uses price data ≥3 months old · Rule: SEBI education content must use data ≥3 months old · Fix: Add note "Calculator uses historical data ≥3 months old per SEBI guidelines"
+- 6. P1 · L27 · "Join this list to hear about new tools and deals first." · Rule: Marketing and WhatsApp opt-in must be separate · Fix: Change to "Join for email updates on new tools. WhatsApp opt-in separate."
+- 7. P0 · L7 · "deals" in early-access context implies future paid offerings with undated launch · Rule: Urgency or "opens soon" claims must be true and dated · Fix: Replace "deals" with "tools" or add specific launch date
+- Lawyer read: NEEDS LAWYER - SIP Goal Calculator as financial education tool may require SEBI compliance review beyond L19-L21 scope | none needed for these findings
+
+### L-R-b4-outreach-20261213 · Legal check of R-b4-outreach-20261213 (b4): Outreach drafts for Tab Lifeboat (first-10-cus
+_2026-12-13T15:22:22Z · `00-hq/knowledge/L-R-b4-outreach-20261213.md`_
+- 1. P0 · L7 · "First‑10 early‑list" · Rule: Artificial scarcity or urgency claims must be true and dated. · Fix: "Early-list"
+- 2. P0 · L11 · "Tab Lifeboat (Kalpa Labs)" · Rule: Promotional posts on public forums must clearly disclose commercial intent or material connection. · Fix: "#ad Tab Lifeboat (Kalpa Labs)"

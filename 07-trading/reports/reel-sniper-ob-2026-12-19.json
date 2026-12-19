@@ -1,0 +1,299 @@
+{
+ "T0062 reel OB, stop under the block (judged)": {
+  "trades": 615,
+  "per_week": 0.7,
+  "win": 0.291,
+  "r": -0.061,
+  "r_h1": -0.215,
+  "r_h2": -0.001,
+  "r_recent": 0.009,
+  "usd": 73.0,
+  "buys": [
+   352,
+   -0.009
+  ],
+  "sells": [
+   263,
+   -0.13
+  ],
+  "r_stress": -0.122,
+  "passed": false,
+  "signals": 840,
+  "avg_r_by_side": {
+   "buy": -0.009,
+   "sell": -0.13
+  }
+ },
+ "T0063 reel OB, stop under the 1H sweep (info)": {
+  "trades": 2280,
+  "per_week": 2.4,
+  "win": 0.494,
+  "r": -0.068,
+  "r_h1": -0.085,
+  "r_h2": -0.051,
+  "r_recent": -0.069,
+  "usd": -343.0,
+  "buys": [
+   1189,
+   -0.03
+  ],
+  "sells": [
+   1091,
+   -0.109
+  ],
+  "r_stress": -0.13,
+  "passed": false,
+  "signals": 2811,
+  "avg_r_by_side": {
+   "buy": -0.03,
+   "sell": -0.109
+  }
+ },
+ "T0064 reel OB, only 3R or more (info)": {
+  "trades": 383,
+  "per_week": 0.4,
+  "win": 0.172,
+  "r": -0.141,
+  "r_h1": -0.332,
+  "r_h2": -0.089,
+  "r_recent": -0.127,
+  "usd": 35.0,
+  "buys": [
+   231,
+   -0.006
+  ],
+  "sells": [
+   152,
+   -0.346
+  ],
+  "r_stress": -0.195,
+  "passed": false,
+  "signals": 496,
+  "avg_r_by_side": {
+   "buy": -0.006,
+   "sell": -0.346
+  }
+ },
+ "step 2 money test vs v1.6": {
+  "v1.6": {
+   "trades": 8426,
+   "per_day": 2.96,
+   "days_with_trade": 0.873,
+   "win": 0.32,
+   "usd": 21926.0,
+   "max_dd": 8178.0,
+   "worst_day": -490.0,
+   "skipped": {
+    "day loss stop": 633,
+    "min lot": 11,
+    "open-risk cap": 8
+   },
+   "per_tf": {
+    "H1": {
+     "trades": 1397,
+     "per_day": 0.49,
+     "days_with_trade": 0.415,
+     "win": 0.385,
+     "usd": 2411.0
+    },
+    "H1 zone (M1 entry)": {
+     "trades": 171,
+     "per_day": 0.06,
+     "days_with_trade": 0.06,
+     "win": 0.404,
+     "usd": 856.0
+    },
+    "H12": {
+     "trades": 373,
+     "per_day": 0.13,
+     "days_with_trade": 0.131,
+     "win": 0.408,
+     "usd": 1986.0
+    },
+    "H4": {
+     "trades": 200,
+     "per_day": 0.07,
+     "days_with_trade": 0.07,
+     "win": 0.37,
+     "usd": 2156.0
+    },
+    "M15": {
+     "trades": 1233,
+     "per_day": 0.43,
+     "days_with_trade": 0.276,
+     "win": 0.105,
+     "usd": 3560.0
+    },
+    "M30": {
+     "trades": 1134,
+     "per_day": 0.4,
+     "days_with_trade": 0.373,
+     "win": 0.268,
+     "usd": 1922.0
+    },
+    "M5": {
+     "trades": 2426,
+     "per_day": 0.85,
+     "days_with_trade": 0.431,
+     "win": 0.279,
+     "usd": 2654.0
+    },
+    "M5 reel": {
+     "trades": 0,
+     "per_day": 0.0,
+     "days_with_trade": 0.0,
+     "win": null,
+     "usd": 0.0
+    },
+    "daily (M1 entry)": {
+     "trades": 1390,
+     "per_day": 0.49,
+     "days_with_trade": 0.488,
+     "win": 0.509,
+     "usd": 5516.0
+    },
+    "news M5": {
+     "trades": 102,
+     "per_day": 0.04,
+     "days_with_trade": 0.036,
+     "win": 0.422,
+     "usd": 866.0
+    }
+   }
+  },
+  "v1.6 + reel sniper": {
+   "trades": 8824,
+   "per_day": 3.09,
+   "days_with_trade": 0.887,
+   "win": 0.318,
+   "usd": 23813.0,
+   "max_dd": 8246.0,
+   "worst_day": -490.0,
+   "skipped": {
+    "day loss stop": 687,
+    "open-risk cap": 12,
+    "min lot": 11
+   },
+   "per_tf": {
+    "H1": {
+     "trades": 1395,
+     "per_day": 0.49,
+     "days_with_trade": 0.414,
+     "win": 0.386,
+     "usd": 2312.0
+    },
+    "H1 zone (M1 entry)": {
+     "trades": 170,
+     "per_day": 0.06,
+     "days_with_trade": 0.06,
+     "win": 0.406,
+     "usd": 799.0
+    },
+    "H12": {
+     "trades": 372,
+     "per_day": 0.13,
+     "days_with_trade": 0.13,
+     "win": 0.411,
+     "usd": 2134.0
+    },
+    "H4": {
+     "trades": 200,
+     "per_day": 0.07,
+     "days_with_trade": 0.07,
+     "win": 0.37,
+     "usd": 2248.0
+    },
+    "M15": {
+     "trades": 1235,
+     "per_day": 0.43,
+     "days_with_trade": 0.275,
+     "win": 0.105,
+     "usd": 6119.0
+    },
+    "M30": {
+     "trades": 1132,
+     "per_day": 0.4,
+     "days_with_trade": 0.372,
+     "win": 0.268,
+     "usd": 1707.0
+    },
+    "M5": {
+     "trades": 2430,
+     "per_day": 0.85,
+     "days_with_trade": 0.431,
+     "win": 0.277,
+     "usd": 1802.0
+    },
+    "M5 reel": {
+     "trades": 404,
+     "per_day": 0.14,
+     "days_with_trade": 0.142,
+     "win": 0.29,
+     "usd": 314.0
+    },
+    "daily (M1 entry)": {
+     "trades": 1388,
+     "per_day": 0.49,
+     "days_with_trade": 0.487,
+     "win": 0.509,
+     "usd": 5528.0
+    },
+    "news M5": {
+     "trades": 98,
+     "per_day": 0.03,
+     "days_with_trade": 0.034,
+     "win": 0.418,
+     "usd": 849.0
+    }
+   }
+  },
+  "usd by year [v1.6, v1.6 + reel]": {
+   "2016": [
+    1634.0,
+    1565.0
+   ],
+   "2017": [
+    943.0,
+    941.0
+   ],
+   "2018": [
+    -4798.0,
+    -4843.0
+   ],
+   "2019": [
+    470.0,
+    432.0
+   ],
+   "2020": [
+    4170.0,
+    3887.0
+   ],
+   "2021": [
+    -305.0,
+    -359.0
+   ],
+   "2022": [
+    2290.0,
+    1940.0
+   ],
+   "2023": [
+    2060.0,
+    1793.0
+   ],
+   "2024": [
+    3265.0,
+    4922.0
+   ],
+   "2025": [
+    3609.0,
+    2773.0
+   ],
+   "2026": [
+    8588.0,
+    10760.0
+   ]
+  },
+  "passes": true
+ },
+ "verdict": "fails step 1 (step 2 shown for info only)"
+}

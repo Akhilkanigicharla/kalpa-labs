@@ -1,0 +1,23 @@
+# Advisory board (advisory team, A491)
+
+Each brief's verdict, newest first. Advice from repo data only; Akhil decides. Rebuilt after every run.
+
+- **D-C120** Decision brief for C120: b7 · (decision, 2 min) Brain bot on E8 rules: the replay failed 1 → RECOMMEND KEEP LOG-ONLY - Run the demo weeks first per the roadmap gates. (`00-hq/knowledge/D-C120.md`)
+
+- **D-C121** Decision brief for C121: b7 · (decision, 2 min, after the demo weeks in C118) 12h bot on E → RECOMMEND DON'T - A 2.3-year median wait to earn $275 a year does not justify paying an upfront challenge fee or risking 21% failure at higher sizes. (`00-hq/knowledge/D-C121.md`)
+
+- **R-advisory-rivals-kits-20261218** Competitor read-out: exam kits (Friday) → RECOMMEND Move 1 | DON'T | INSUFFICIENT DATA - TGPSC notification date still unknown; kit can be built now but cannot sell until dates are official (`00-hq/knowledge/R-advisory-rivals-kits-20261218.md`)
+
+- **D-C122** Decision brief for C122: b2 · (decide, 3 min, phone) New app to sell (A152): read §4 of 02 → ** RECOMMEND 1 | DON’T | INSUFFICIENT DATA – The highest total score and the strongest proven revenue proxy (Cal AI $30 M ARR) make the photo‑calorie tracker the safest first pick. (`00-hq/knowledge/D-C122.md`)
+
+- **D-C123** Decision brief for C123: b5 · (decide, 3 min, phone) Telugu Deals calculators (A154): read → ** RECOMMEND yes – data shows the two new calculators add cross‑sell slots with minimal risk, and the drop removes only low‑value, non‑monetised pages. (`00-hq/knowledge/D-C123.md`)
+
+- **D-C125** Decision brief for C125: b8 · (2 min, decide) Kalpa QR v1 (A448) makes codes that hold the → ** RECOMMEND launch – the product can “open soon” at ₹399, leveraging a clear price gap and minimal server cost, while monitoring the UNVERIFIED cost risks. (`00-hq/knowledge/D-C125.md`)
+
+- **D-C126** Decision brief for C126: b2 · (3 min, decide) JobCard web login (A174): how should a shop  → INSUFFICIENT DATA - WhatsApp per-message cost and Meta account readiness are unverified; email deliverability for target users unknown; SMS is the only fully verified cost but needs DLT. (`00-hq/knowledge/D-C126.md`)
+
+- **R-advisory-unit-economics-20261217** Unit economics and break-even per product (Thursday) → DON'T change — zero monthly cost means every rupee after payment fee is margin; the only risk is the unverified ₹199 KYC fee at sign-up (one-time, not monthly) (`00-hq/knowledge/R-advisory-unit-economics-20261217.md`)
+
+- **D-C128** Decision brief for C128: b1 · (5 min, before the first salon signs) Policy pack (A135): op → DON'T — both policy drafts and COMPANY FACTS explicitly state the pages are not live and require a lawyer/CA read (C23) before the first salon signs; that gate is not shown as cleared (`00-hq/knowledge/D-C128.md`)
+
+- **D-C132** Decision brief for C132: b6 · (5 min, decide, phone) Consulting extras (A478): (1) AI poli → INSUFFICIENT DATA - lawyer review (C133) and delivery capacity untested; approve price only after both are resolved (`00-hq/knowledge/D-C132.md`)

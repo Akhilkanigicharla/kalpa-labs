@@ -70,6 +70,8 @@ input double   inp_W_Williams        = 0.0;
 input bool     inp_MixMLGate         = false;  // A443: skip a lower-timeframe signal (Donchian H1/M30, pullback M15/M5) when the ML probability is below its member's win rate (A442 I1)
 input bool     inp_MixMLNews         = false;  // A471: with inp_MixMLGate, also feed the gate 3 gold-news tone inputs (GDELT file from the server); no fresh file = the 23-input model
 input bool     inp_MixLowerOneAtATime = false;  // A438: an H1/M30/M15/M5 trend entry is skipped while another of them is open (any side)    // A434: Larry Williams volatility breakout (A433: +0.099R, 51% wins, 2.4 a week); bailout exit
+input int      inp_MixMaxPerSetup = 1;        // A497: Donchian H1/M30 and pullback M15/M5 may hold up to this many trades of the same setup at once (1 = one at a time, as before)
+input double   inp_MixMinLotRiskX = 1.5;      // A499: when 0.01 lot is more than the risk budget, take it only if it risks at most this many times the budget (1.0-3.0)
 input double   inp_W_VolumeProfile   = 0.0;    // A450: volume-profile accumulation breakout, H1 (A451: +0.039R, 1.5 a week; off for E8)
 input double   inp_W_EMT             = 0.0;    // A461: Exhaustion Mean Theory, M5 (A460 failed: -0.077R; on by Akhil's decision 9 Dec 2026)
 input double   inp_W_FriendSMC       = 0.0;    // A468: friend's sweep -> CHoCH -> FVG M15 entry with our 24 h exit (F1: passed the money test on FTMO 2-Step and The5ers High Stakes only)
@@ -949,6 +951,14 @@ private:
       return false;
    }
 
+   //--- A497: how many trades of setup i may be open at once (only the four lower trend setups may stack)
+   int MaxPerSetup(int i)
+   {
+      bool stack = (m_s[i].kind == MIX_DONCH && (m_s[i].tf == PERIOD_H1 || m_s[i].tf == PERIOD_M30)) ||
+                   (m_s[i].kind == MIX_PULL  && (m_s[i].tf == PERIOD_M15 || m_s[i].tf == PERIOD_M5));
+      return stack ? MathMax(1, MathMin(5, inp_MixMaxPerSetup)) : 1;
+   }
+
    int Positions(int i)
    {
       int k = 0;
@@ -1049,12 +1059,12 @@ private:
       double lot = MathFloor(risk_usd / (eff * vpp) / step + 1e-9) * step;
       if(lot < vmin)
       {
-         if(vmin * eff * vpp <= 1.5 * target) lot = vmin;
+         if(vmin * eff * vpp <= MathMax(1.0, MathMin(3.0, inp_MixMinLotRiskX)) * target) lot = vmin;   // A499: was 1.5 fixed
          else
          {
             //--- A481: say why, so a quiet demo is not mistaken for a dead bot (11 Dec: 10 ML "take" setups, 0 orders, no reason logged)
-            Logger.Info("MIX", StringFormat("%s skipped: min lot %.2f risks %.2f > 1.5 x budget %.2f (stop %.2f)",
-                        m_s[i].name, vmin, vmin * eff * vpp, target, dist));
+            Logger.Info("MIX", StringFormat("%s skipped: min lot %.2f risks %.2f > %.1f x budget %.2f (stop %.2f)",
+                        m_s[i].name, vmin, vmin * eff * vpp, MathMax(1.0, MathMin(3.0, inp_MixMinLotRiskX)), target, dist));
             return 0.0;
          }
       }
@@ -1226,7 +1236,7 @@ private:
 
    void Act(int i, datetime bar)
    {
-      if(Positions(i) > 0 || Pendings(i) > 0) return;        // A336 (#7): one trade OR one pending per strategy
+      if(Positions(i) >= MaxPerSetup(i) || Pendings(i) > 0) return;   // A336 (#7): one trade OR one pending per strategy; A497: the four lower trend setups may stack
       if(PendingForBar(i, bar)) return;                       // A336 (#7): never twice for the same bar
       string why;
       if(!GateOk(why)) { Logger.Info("MIX", m_s[i].name + " skipped: " + why); return; }
@@ -1483,7 +1493,7 @@ private:
             uint xrc = m_trade.ResultRetcode();
             if(xok && (xrc == TRADE_RETCODE_DONE || xrc == TRADE_RETCODE_DONE_PARTIAL))
             {
-               m_s[i].exit_bar = xbar;
+               if(Positions(i) == 0) m_s[i].exit_bar = xbar;     // A497: a stacked trade of the same setup still needs this exit
                Logger.Info("MIX", m_s[i].name + " channel exit (close beyond the 10-bar channel)");
             }
             else
@@ -1503,7 +1513,7 @@ private:
             uint prc = m_trade.ResultRetcode();
             if(pok && (prc == TRADE_RETCODE_DONE || prc == TRADE_RETCODE_DONE_PARTIAL))
             {
-               m_s[i].exit_bar = hbar;
+               if(Positions(i) == 0) m_s[i].exit_bar = hbar;     // A497: a stacked trade of the same setup still needs this exit
                Logger.Info("MIX", m_s[i].name + " trend exit (the H4 trend ended)");
             }
             else

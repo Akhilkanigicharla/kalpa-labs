@@ -6,39 +6,50 @@
 <meta name="robots" content="noindex">
 <title>Page not found · Kalpa Labs</title>
 <meta name="description" content="This page does not exist. Go back to Kalpa Labs or chat with our AI.">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FCFAF4">
 <!-- perf: fonts preloaded and body font "optional" (as on the home page) so text does not jump when they arrive (CLS was 0.10-0.12) -->
 <link rel="preload" href="/fonts/rozha-one-latin-400-normal.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/fonts/anek-latin-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/anek-latin-latin-600-normal.woff" as="font" type="font/woff" crossorigin>
 <style>
 @font-face{font-family:"Rozha One";src:url(/fonts/rozha-one-latin-400-normal.woff) format("woff");font-display:swap}
-@font-face{font-family:"Anek Latin";src:url(/fonts/anek-latin-latin-600-normal.woff) format("woff");font-weight:400 600;font-display:optional}
+@font-face{font-family:"Anek Latin";src:url(/fonts/anek-latin-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:optional}
+@font-face{font-family:"Anek Latin";src:url(/fonts/anek-latin-latin-600-normal.woff) format("woff");font-weight:500 600;font-display:optional}
 @font-face{font-family:"Anek Telugu";src:url(/fonts/anek-telugu-telugu-400-normal.woff) format("woff");font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC}
 :root{--bg:#F2EEE3;--panel:#FCFAF4;--fg:#1E2A1F;--muted:#5A6152;--rule:#DCD5C3;--accent:#2F6A3A;--accent-fg:#fff;--gold:#C38E12}
-@media (prefers-color-scheme:dark){:root{--bg:#141A15;--panel:#1C241D;--fg:#EEE8D8;--muted:#A9AE9E;--rule:#2E3A2F;--accent:#7DB462;--accent-fg:#10170F}}
+/* polish 10 (17 Dec 2026 audit): tokens.css values. The page is cream like the home page (data-theme="light", Akhil 31 Oct);
+   the dark block applies only if a page ever drops that attribute, and then in the same greens as tokens.css. */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0F1912;--panel:#16231A;--fg:#ECE7D8;--muted:#A8B39B;--rule:#2A3A2D;--accent:#8FCB8C;--accent-fg:#0F1912;--gold:#E8B64A}}
+/* pro pass 18 Dec 2026: a quiet top bar, the page on the background (no framed card), one button, the rest as rows */
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:var(--bg);color:var(--fg);font-family:"Anek Latin",system-ui,sans-serif}
-main{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px max(24px,env(safe-area-inset-left))}
-.card{max-width:520px;width:100%;background:var(--panel);border:1px solid var(--rule);border-radius:20px;padding:32px 24px;text-align:center}
-.k{color:var(--gold);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:14px;margin:0}
-h1{font:400 clamp(32px,8vw,48px)/1.1 "Rozha One",serif;margin:.3em 0 .3em}
-p{font-size:17px;line-height:1.5;color:var(--muted);margin:0 0 8px}
-.te{font-family:"Anek Telugu","Anek Latin",sans-serif}
-.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}
-a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:2px solid var(--accent)}
-a.p{background:var(--accent);color:var(--accent-fg)}
-a.s{color:var(--accent)}
-a.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.card{position:relative;overflow:hidden}
-.scene{display:block;width:min(300px,86%);height:auto;margin:-8px auto 4px}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.5 "Anek Latin",system-ui,sans-serif}
+.bar{background:var(--panel);border-bottom:1px solid var(--rule)}
+.bar a{display:flex;align-items:center;gap:8px;min-height:64px;max-width:560px;margin:0 auto;padding:0 20px;color:var(--fg);text-decoration:none;font:400 22px "Rozha One",serif}
+.bar svg{width:32px;height:32px}
+main{max-width:560px;margin:0 auto;padding:32px 20px 48px}
+.scene{display:block;width:200px;height:auto;margin:0 0 16px}
 .scene .ink{stroke:#3A2416}
-@media (prefers-color-scheme:dark){.scene .ink{stroke:#E2CFA6}}
-.tried{display:inline-block;max-width:100%;overflow-wrap:anywhere;font:600 14px ui-monospace,monospace;background:var(--bg);border:1px dashed var(--rule);border-radius:8px;padding:4px 10px;margin:4px 0 12px;color:var(--fg)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .scene .ink{stroke:#E2CFA6}}
+h1{font:400 clamp(32px,8vw,44px)/1.15 "Rozha One",serif;margin:0 0 12px}
+p{margin:0 0 8px;color:var(--muted);font-size:18px;max-width:40ch}
+.te{font-family:"Anek Telugu","Anek Latin",sans-serif;font-size:16px}
+.tried{display:inline-block;max-width:100%;overflow-wrap:anywhere;font:400 14px ui-monospace,monospace;font-variant-numeric:slashed-zero;background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:4px 10px;margin:4px 0 8px;color:var(--fg)}
 .tried:empty{display:none}
-.links{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--rule);color:var(--fg);text-decoration:none;font-size:15px}
-.links a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.band{height:14px;margin:-32px -24px 24px;background:radial-gradient(circle at 7px 7px,var(--gold) 2.4px,transparent 2.8px) 0 0/14px 14px repeat-x,linear-gradient(#8A4A28,#8A4A28) 0 100%/100% 1.5px no-repeat}
+a.btn{display:flex;align-items:center;justify-content:center;min-height:48px;margin:24px 0 40px;padding:0 24px;border-radius:999px;background:var(--accent);color:var(--accent-fg);font-weight:600;font-size:16px;text-decoration:none;transition:background-color .15s}
+@media (hover:hover){a.btn:hover{background:color-mix(in srgb,var(--accent) 88%,#000)}}
+@media (min-width:600px){a.btn{display:inline-flex}}
+h2{font-size:14px;font-weight:600;color:var(--muted);margin:0 0 4px}
+.links{list-style:none;padding:0;margin:0;border-top:1px solid var(--rule)}
+.links a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--fg);text-decoration:none}
+.links b{display:block;font-weight:600;font-size:17px}
+.links small{display:block;color:var(--muted);font-size:14px}
+.links .chev{flex:none;width:20px;height:20px;color:var(--muted);transition:transform .15s cubic-bezier(.2,.8,.2,1)}
+@media (hover:hover){.links a:hover b{color:var(--accent)}.links a:hover .chev{transform:translateX(3px);color:var(--accent)}}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+footer{max-width:560px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:14px}
+footer p{font-size:14px;max-width:none}
+footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent)}
 @media (prefers-reduced-motion:no-preference){.bot{animation:look 4s ease-in-out infinite;transform-origin:150px 150px}.leaf{animation:fall 5s ease-in-out infinite}
  @keyframes look{0%,40%,100%{transform:rotate(0)}50%,80%{transform:rotate(-6deg)}}
  @keyframes fall{0%{transform:translate(0,-30px) rotate(-30deg);opacity:0}15%{opacity:1}100%{transform:translate(-14px,40px) rotate(25deg);opacity:0}}}
@@ -49,9 +60,8 @@ a.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 <script src="/tap.js" defer></script>
 </head>
 <body>
+<header class="bar"><a href="/" aria-label="Kalpa Labs home"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 56c5-2.5 11-3.5 18-3.5s13 1 18 3.5" fill="none" stroke="#6B4226" stroke-width="2.5" stroke-linecap="round"/><path d="M29 55c1-6 1-12 0-18-3-3-7-4-11-4 4-1 8 0 11 2 0-3-1-6-3-8 3 1 5 4 6 7 1-3 3-6 6-7-2 2-3 5-3 8 3-2 7-3 11-2-4 0-8 1-11 4-1 6-1 12 0 18z" fill="#6B4226"/><g fill="#2F6A3A"><circle cx="32" cy="18" r="11"/><circle cx="19" cy="25" r="9"/><circle cx="45" cy="25" r="9"/></g><g fill="#5E9E4C"><circle cx="25" cy="15" r="7"/><circle cx="40" cy="15" r="7"/><circle cx="32" cy="27" r="7"/></g><g fill="#E8B64A"><circle cx="22" cy="21" r="2.6"/><circle cx="33" cy="12" r="2.6"/><circle cx="43" cy="22" r="2.6"/><circle cx="29" cy="26" r="2.2"/><circle cx="38" cy="28" r="2.2"/></g></svg>Kalpa Labs</a></header>
 <main>
- <div class="card">
-  <div class="band" aria-hidden="true"></div>
   <svg class="scene" viewBox="0 0 300 190" role="img" aria-label="A Kalpa helper bot with a magnifying glass, looking for the missing page under a branch">
    <path class="ink" d="M10 40C80 30 150 44 230 26" fill="none" stroke-width="10" stroke-linecap="round" style="stroke:#6B4226"/>
    <path d="M60 36l-6-10m26 6 4-12M150 38l-4-12m44 0 6-10" class="ink" stroke-width="1.6" fill="none"/>
@@ -74,20 +84,22 @@ a.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
     <path d="M146 122.5q4 -2 8 0" stroke="#9FE3C2" stroke-width="1.2" fill="none" stroke-linecap="round"/>
    </g>
   </svg>
-  <p class="k">404 · Kalpa Labs</p>
-  <h1>This page isn't here</h1>
-  <p>The link may be old or mistyped. Nothing is broken on your side.</p>
-  <p><span class="tried" id="tried"></span></p>
-  <p class="te">ఈ పేజీ దొరకలేదు. హోమ్ పేజీకి వెళ్ళండి.</p>
-  <div class="row">
-   <a class="btn p" href="/">Go to the home page</a>
-   <a class="btn s" href="/#demo">Chat with our AI</a>
-  </div>
-  <ul class="links" aria-label="Popular pages">
-   <li><a href="/#products">Products</a></li><li><a href="/#founding">Prices</a></li><li><a href="/#how">How it works</a></li><li><a href="/#faq">FAQ</a></li>
+ <h1>This page isn't here</h1>
+ <p>The link may be old or mistyped. Nothing is broken on your side.</p>
+ <p><span class="tried" id="tried"></span></p>
+ <p class="te" lang="te">ఈ పేజీ దొరకలేదు. హోమ్ పేజీకి వెళ్ళండి.</p>
+ <a class="btn" href="/">Go to the home page</a>
+ <nav aria-labelledby="more-h">
+  <h2 id="more-h">Or go straight to</h2>
+  <ul class="links">
+   <li><a href="/#demo"><span><b>Chat with our AI</b><small>Ask about prices or the free pilot</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a></li>
+   <li><a href="/#products"><span><b>Products</b><small>Six tools, each for one job</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a></li>
+   <li><a href="/#founding"><span><b>Prices</b><small>Free 14-day pilot, then monthly</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a></li>
+   <li><a href="/#faq"><span><b>Questions</b><small>Straight answers</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a></li>
   </ul>
- </div>
+ </nav>
 </main>
+<footer><p>Help: <a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a> · <a href="/privacy">Privacy notice</a></p></footer>
 <script src="/404.js" defer></script>
 </body>
 </html>

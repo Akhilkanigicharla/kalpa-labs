@@ -21,25 +21,33 @@ const CSS = `:root{--bg:#F2EEE3;--panel:#FCFAF4;--fg:#1E2A1F;--muted:#5A6152;--r
 :root[data-theme="dark"]{--bg:#141A15;--panel:#1C241D;--fg:#EEE8D8;--muted:#A9AE9E;--rule:#2E3A2F;--soft:#243025;--accent:#7DB462;--accent-fg:#10170F;--gold:#D9A93A;--l1:#D08A62}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 "Anek Latin","Anek Telugu",system-ui,sans-serif;overflow-wrap:anywhere}
-main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.k{color:var(--gold);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:13px;margin:0}
-h1{font:400 clamp(30px,8vw,44px)/1.12 "Rozha One",Georgia,serif;margin:.25em 0 .35em}
-h2{font-size:19px;color:var(--accent);margin:1.6em 0 .4em}
+main{max-width:720px;margin:0 auto;padding:0 20px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px;margin:0 -20px;padding:8px 20px;border-bottom:1px solid var(--rule)}
+.brand{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--fg);text-decoration:none;font:400 20px/1 "Rozha One",Georgia,serif}
+.brand svg{width:28px;height:28px;flex:none}.mk-bg{fill:#1D3A25;stroke:color-mix(in srgb,var(--gold) 45%,transparent);stroke-width:1}.mk-fg{fill:none;stroke:#E8B64A;stroke-width:1.75;stroke-linejoin:round}
+.back{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-size:15px;font-weight:600;text-decoration:none}
+.back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+h1{font:400 clamp(36px,8vw,44px)/1.15 "Rozha One",Georgia,serif;margin:32px 0 16px}
+h2{font-size:20px;line-height:1.3;color:var(--fg);margin:1.6em 0 .4em}
 p,li{margin:0 0 .6em}ol,ul{padding-left:1.3em}
 a{color:var(--accent);text-underline-offset:3px}
-a.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--accent);border-radius:999px;font-weight:600;text-decoration:none}
+@media (hover:hover){.back:hover,.list a:hover b{text-decoration:underline;text-underline-offset:3px}}
 a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.note{background:var(--soft);border-left:4px solid var(--l1);border-radius:8px;padding:12px 14px;font-size:15px}
-.te{font-family:"Anek Telugu","Noto Sans Telugu",sans-serif;letter-spacing:0}
+.note{background:var(--soft);border:1px solid var(--rule);border-radius:12px;padding:12px 16px;font-size:15px;color:var(--fg)}
+.te-sum{font-size:17px;margin:16px 0 24px}
+.te{font-family:"Anek Telugu","Anek Latin",system-ui,sans-serif;letter-spacing:0}
 .box{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:14px 16px;margin:14px 0}
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--rule);vertical-align:top}th{font-size:13px;color:var(--muted)}
 .fill{display:inline-block;min-width:6em;border-bottom:1px solid var(--fg)}
-.list{list-style:none;padding:0;margin:0}.list li{margin:0;border-bottom:1px solid var(--rule)}
-.list a{display:block;min-height:44px;padding:12px 4px;text-decoration:none}.list a b{display:block}.list span{color:var(--muted);font-size:15px}
+.list{list-style:none;padding:0;margin:0;background:var(--panel);border:1px solid var(--rule);border-radius:18px;overflow:hidden}.list li{margin:0}.list li+li{border-top:1px solid var(--rule)}
+.list a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 16px;min-height:64px;padding:14px 20px;color:var(--fg);text-decoration:none}
+.list a b{grid-column:1;font-size:17px;font-weight:600;line-height:1.3}.list span{grid-column:1;color:var(--muted);font-size:15px;line-height:1.45}
+.list a::after{content:"";grid-column:2;grid-row:1/span 2;width:8px;height:8px;margin-right:4px;border:solid var(--muted);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.list a:focus-visible{outline-offset:-3px}
 footer{color:var(--muted);font-size:14px;margin-top:32px;border-top:1px solid var(--rule);padding-top:12px}`;
 
+const CHEV = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>`;
 const page = (slug, title, te, body) => `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -56,10 +64,10 @@ const page = (slug, title, te, body) => `<!DOCTYPE html>
 </head>
 <body>
 <main id="main">
-<div class="top"><p class="k">BotBhai policies</p>${slug === "index" ? `<a class="btn" href="/dashboard.html">Back to the app</a>` : `<a class="btn" href="./">All policies</a>`}</div>
+<header class="top"><a class="brand" href="/"><svg viewBox="0 0 28 28" aria-hidden="true"><rect class="mk-bg" x="1" y="1" width="26" height="26" rx="8"/><path class="mk-fg" d="M8 9.5h12v7.5h-6.5L10 20v-3H8z"/></svg>BotBhai</a>${slug === "index" ? `<a class="back" href="/dashboard.html">${CHEV}Back to the app</a>` : `<a class="back" href="./">${CHEV}All policies</a>`}</header>
 <h1>${esc(title)}</h1>
 <p class="note">${DRAFT}</p>
-<div class="box te" lang="te"><p>${te}</p></div>
+<p class="te te-sum" lang="te">${te}</p>
 ${body}
 <footer><p>${KALPA.name} · ${KALPA.city} · Udyam ${KALPA.udyam} · ${PACK_VERSION} · agreement ${esc(VERSION)}</p></footer>
 </main>

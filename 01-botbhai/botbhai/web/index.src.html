@@ -1,10 +1,9 @@
-<title>BotBhai Live Demo</title>
+<title>BotBhai demo: a chat front desk that books, in 5 languages</title>
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/tap.css">
 <script src="/tap.js" defer></script>
-<!-- SheetJS is used only to WRITE the Excel export (the 0.18.5 advisories are in file parsing, which we never do).
-     Pinned with Subresource Integrity (hash from cdnjs) so a changed CDN file is refused (REA audit, 16 Oct 2026). -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" integrity="sha512-r22gChDnGvBylk90+2e/ycr3RVrDi8DIOkIGNhJlKfuyQM4tIRAI062MaV8sfjQKYVGjOBaZBOA87z+IhZE9DA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<!-- SheetJS (Excel export) is no longer in the head: page.js loads it, with the same SRI pin, only when "Excel" is tapped
+     (audit 17 Dec 2026: it was a render-blocking ~880 KB script on every page view, also inside the chat widget). -->
 <style>
 /* Layout: a working phone (chat / voice) beside the owner's console (leads, export, setup) — the demo IS the product. */
 /* Kalpa design tokens (Kalpavruksha): copied from 00-hq/design/tokens.css; keep in sync. */
@@ -42,26 +41,42 @@
   --temple:radial-gradient(circle at 7px 5px,var(--gold) 2.4px,transparent 2.8px) 0 0/14px 10px,radial-gradient(ellipse 3.2px 2px at 3.5px 5px,var(--leaf,#5E9E4C) 90%,transparent) 0 0/7px 10px;
 }
 *{box-sizing:border-box}
-body{margin:0;background-color:var(--bg);background-image:radial-gradient(color-mix(in srgb,var(--accent) 13%,transparent) 1px,transparent 1.4px);background-size:18px 18px;color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;padding-inline:16px;padding-block:20px 40px;-webkit-font-smoothing:antialiased}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;padding-inline:20px;padding-block:0 40px;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
-header{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:end;justify-content:space-between;background:radial-gradient(circle at 100% 0,transparent 0 70px,color-mix(in srgb,var(--gold) 45%,var(--hero)) 71px 72px,transparent 73px 84px,color-mix(in srgb,var(--gold) 30%,var(--hero)) 85px 86px,transparent 87px),var(--hero);color:var(--hero-fg);border-radius:var(--r-l);padding:24px 20px 28px;box-shadow:0 18px 40px -22px #1D3A25}
-header::before,header::after{content:"";position:absolute;left:0;right:0;height:10px;background:var(--temple);opacity:.9}
-header::before{top:0}header::after{bottom:0;transform:scaleY(-1)}
-.eyebrow{font:600 11.5px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
-h1{font-family:var(--f-display);font-weight:400;font-size:clamp(28px,4.4vw,40px);line-height:1.08;margin:0;letter-spacing:.005em;text-wrap:balance}
-h1 span{color:var(--gold)}
-header .sub{color:var(--hero-mute)}
+/* 18 Dec 2026 pro pass: a quiet top bar, then a short intro (headline, one line of value, one action), then the demo
+   phone as the hero object. No dark band here: the phone frame is the one dark-green object on the first screen. */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;margin:0 -20px;padding:8px 20px;border-bottom:1px solid var(--line)}
+.brand{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--fg);text-decoration:none}
+.mk-bg{fill:var(--hero);stroke:color-mix(in srgb,var(--gold) 45%,transparent);stroke-width:1}.mk-fg{fill:none;stroke:var(--gold);stroke-width:1.75;stroke-linejoin:round}
+.brand svg{width:28px;height:28px;flex:none}
+.brand b{font:400 22px/1 var(--f-display)}
+.tb-link{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 4px;color:var(--accent);font-weight:600;font-size:15px;text-decoration:none}
+.tb-link svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.intro{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:32px 0 8px;max-width:640px}
+.eyebrow{font:600 12px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-family:var(--f-display);font-weight:400;font-size:clamp(36px,5.4vw,52px);line-height:1.15;margin:0;letter-spacing:.005em;text-wrap:balance}
+.lead{font-size:18px;line-height:1.5;margin:0;max-width:44ch;text-wrap:pretty}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:999px;background:var(--accent);color:var(--accent-fg);font:600 16px var(--f-body);text-decoration:none;box-shadow:0 1px 0 color-mix(in srgb,var(--fg) 10%,transparent),0 8px 20px -12px color-mix(in srgb,var(--accent) 70%,transparent);transition:transform .15s cubic-bezier(.2,.8,.2,1),background-color .15s cubic-bezier(.2,.8,.2,1)}
+.cta svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){.cta:hover{background:color-mix(in srgb,var(--accent) 88%,var(--fg))}}
+.cta:focus-visible,.tb-link:focus-visible,.brand:focus-visible,footer a:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+@media (max-width:520px){.intro .cta{width:100%}}
+.trust{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+.trust li{display:inline-flex;align-items:center;gap:6px}
+.trust svg{width:16px;height:16px;fill:none;stroke:var(--ok);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.demo-label{display:flex;align-items:flex-start;gap:10px;margin:16px 0 0;font-size:15px;color:var(--muted)}
+.demo-label b{color:var(--fg);font-weight:600}
+.demo-label .dot{width:8px;height:8px;margin-top:8px;border-radius:50%;background:var(--ok);flex:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 20%,transparent)}
 #x-note:empty{display:none}
-header a{color:var(--hero-fg);text-decoration-color:var(--gold);text-underline-offset:2px}
-.sub{color:var(--muted);margin:8px 0 0;max-width:62ch}
 .niches{display:flex;flex-wrap:wrap;gap:8px}
-.niche{min-height:44px;border:1.5px solid color-mix(in srgb,var(--hero-fg) 35%,transparent);background:transparent;color:var(--hero-fg);border-radius:999px;padding:8px 16px;font:600 14px var(--f-body);cursor:pointer}
-.niche[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1E2A1F}
+.niches:empty,.niches:has(.niche:only-child){display:none}
+.niche{min-height:44px;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:8px 16px;font:600 14px var(--f-body);cursor:pointer}
+.niche[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .niche:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
-.grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:16px;align-items:start}
+.grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:24px;align-items:start}
 @media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
 /* phone */
-.phone{background:var(--chat-bg);border-radius:28px;border:8px solid var(--hero);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;height:680px;max-height:84vh;min-width:0}
+.phone{background:var(--chat-bg);border-radius:28px;border:8px solid var(--hero);box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 22%,var(--rule)),var(--shadow);overflow:hidden;display:flex;flex-direction:column;height:680px;max-height:84vh;min-width:0}
 .wa-top{position:relative;background:var(--hero);color:var(--hero-fg);display:flex;align-items:center;gap:12px;padding:12px 12px 20px}
 .wa-top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:var(--temple);background-size:14px 8px,7px 8px;transform:scaleY(-1);opacity:.85}
 .avatar{width:40px;height:40px;border-radius:50%;background:var(--hero);box-shadow:0 0 0 2px var(--gold);display:grid;place-items:center;font:400 16px var(--f-display);color:var(--gold);flex:none}
@@ -95,6 +110,8 @@ header a{color:var(--hero-fg);text-decoration-color:var(--gold);text-underline-o
 .quick::-webkit-scrollbar{display:none}
 .quick button{flex:none;background:var(--panel);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:999px;min-height:44px;padding:8px 16px;font:600 14px var(--f-body);cursor:pointer;white-space:nowrap}
 .compose{display:flex;gap:8px;padding:8px 12px 12px;background:var(--chat-bg)}
+/* DPDP s.5 notice at collection (audit 17 Dec 2026, row 74b): one line under the composer, the visitor's own language */
+.privacy{margin:0;padding:0 12px 10px;background:var(--chat-bg);color:var(--muted);font-size:12.5px;line-height:1.4}.privacy a{color:inherit;text-decoration:underline;text-underline-offset:2px;display:inline-block;min-height:24px;padding:2px 0}
 .compose input{flex:1;min-width:0;border:1px solid var(--line);border-radius:999px;padding:12px 16px;font:16px var(--f-body);background:var(--panel);color:var(--chat-ink)}
 .round{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:0;background:var(--accent);color:var(--accent-fg);cursor:pointer;flex:none}
 .round.ghost{background:var(--panel);color:var(--accent);border:1px solid var(--line)}
@@ -116,6 +133,7 @@ header a{color:var(--hero-fg);text-decoration-color:var(--gold);text-underline-o
 .voice p{margin:0;max-width:32ch;font-size:13px;color:var(--muted)}
 /* console */
 .console{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-l);box-shadow:var(--shadow);min-width:0;display:flex;flex-direction:column}
+.con-head{padding:16px 16px 0}.con-head h2{font-size:24px}.con-head p{margin:4px 0 0;font-size:15px;color:var(--muted)}
 .tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);padding:12px;overflow-x:auto;scrollbar-width:thin}
 .tab{min-height:44px;border:1px solid transparent;background:none;color:var(--muted);font:600 14px var(--f-body);padding:8px 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
 .tab[aria-selected="true"]{color:var(--hero-fg);background:var(--hero);border-color:var(--hero)}
@@ -128,7 +146,7 @@ header a{color:var(--hero-fg);text-decoration-color:var(--gold);text-underline-o
 .kpi b{display:block;font:400 28px/1.1 var(--f-display);font-variant-numeric:tabular-nums}
 .kpi span{font:600 11px var(--f-mono);color:var(--muted)}
 .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.toolbar select,.toolbar input{min-height:44px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:var(--r-s);padding:8px 12px;font:15px var(--f-body);min-width:0}
+.toolbar select,.toolbar input{min-height:44px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:var(--r-s);padding:8px 12px;font:16px var(--f-body);min-width:0}
 .btn{min-height:44px;border:0;border-radius:999px;padding:8px 16px;font:600 14px var(--f-body);cursor:pointer;background:var(--accent);color:var(--accent-ink)}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .spacer{flex:1}
@@ -143,8 +161,8 @@ td.mono{font-family:var(--f-mono);font-size:12.5px}
 .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 8px;font-size:12px;color:var(--muted);margin:1px 2px 1px 0}
 .sample{font-size:11px;color:var(--muted)}
 .note{font-size:13px;color:var(--muted);margin:0}
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--hero);color:var(--hero-fg);border:1px solid var(--gold);padding:12px 16px;border-radius:999px;max-width:calc(100vw - 32px);font-weight:600;font-size:14px;z-index:9}
-pre{background:var(--soft);border:1px solid var(--line);border-radius:var(--r-m);padding:12px;overflow-x:auto;font:12.5px/1.55 var(--f-mono);margin:0}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--hero);color:var(--hero-fg);border:1px solid var(--gold);padding:12px 16px;border-radius:999px;max-width:calc(100vw - 32px);font-weight:600;font-size:14px;z-index:9}body:has(.toast:not([hidden])){padding-bottom:80px}
+pre{font-variant-numeric:slashed-zero;background:var(--soft);border:1px solid var(--line);border-radius:var(--r-m);padding:12px;overflow-x:auto;font:12.5px/1.55 var(--f-mono);margin:0}
 .steps{display:grid;gap:12px;margin:0;padding:0;list-style:none;counter-reset:s}
 .steps li{counter-increment:s;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start}
 .steps li::before{content:counter(s);width:26px;height:26px;border-radius:50%;background:var(--hero);color:var(--gold);display:grid;place-items:center;font:600 13px var(--f-mono);box-shadow:0 0 0 2px var(--gold)}
@@ -155,36 +173,44 @@ h2{font:400 21px/1.2 var(--f-display);margin:0}
 .arch div{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:var(--r-m);padding:16px 12px 12px;font-size:13.5px;color:var(--muted)}
 .arch div::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(135deg,var(--world) 0 25%,transparent 25% 50%,var(--world) 50% 75%,transparent 75%) 0 0/8px 6px,color-mix(in srgb,var(--world) 30%,transparent)}
 .arch b{display:block;font-size:14.5px;color:var(--fg)}
-footer{color:var(--muted);font-size:12.5px}
+footer{color:var(--muted);font-size:14px;margin-top:32px;border-top:1px solid var(--line);padding-top:8px;padding-bottom:calc(72px + env(safe-area-inset-bottom))}footer p{margin:0}
+footer nav{display:flex;flex-wrap:wrap;gap:0 20px}footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--fg);text-decoration:none;font-weight:600}
+@media (hover:hover){footer a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}}
 .cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
 .cardgrid figure{margin:0;display:flex;flex-direction:column;gap:8px}
 .cardgrid img{width:100%;height:auto;aspect-ratio:1;border-radius:var(--r-m);border:1px solid var(--line);background:var(--bg)}
 .cardgrid figcaption{font-size:12.5px;color:var(--muted)}
-.offer{margin-top:28px;display:flex;flex-direction:column;gap:12px}.offer h2{margin:0}
+.offer{margin-top:56px;display:flex;flex-direction:column;gap:16px;scroll-margin-top:16px}.offer h2{margin:0;font-size:clamp(28px,4vw,34px);line-height:1.2}.offer>.note{font-size:15px;max-width:68ch}
 .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 .tier{border:1px solid var(--line);border-radius:var(--r-m);padding:16px;background:var(--panel);display:flex;flex-direction:column;gap:6px}
 .tier.up{border-color:var(--world);box-shadow:inset 0 3px 0 var(--world)}.tier h3{margin:0;font-size:17px}
 .tier .price{font:600 22px/1.2 var(--f-body);color:var(--fg);margin:0}.tier .price small{font-size:13px;color:var(--muted);font-weight:400}
-.tier p{margin:0;font-size:13.5px;color:var(--muted)}
+.tier p{margin:0;font-size:15px;color:var(--muted)}
 .offer .btn{display:inline-flex;align-items:center;text-decoration:none}
 .compare{border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden;font-size:14px}
 .crow{display:grid;grid-template-columns:1.1fr 1fr 1fr;border-top:1px solid var(--line)}.crow:first-child{border-top:0}
 .crow>span{padding:10px 12px;overflow-wrap:anywhere}.crow>span:last-child{color:var(--fg);font-weight:600}.crow [role=rowheader]{color:var(--muted)}
 .chead{background:var(--soft,var(--bg));font-weight:600}
 @media (max-width:520px){.crow{grid-template-columns:1fr 1fr}.crow [role=rowheader]{grid-column:1/-1;padding-bottom:0;font-size:12.5px}.chead [role=columnheader]:first-child{display:none}}
-body.embed{padding:0}body.embed header,body.embed .console,body.embed footer,body.embed .offer{display:none}body.embed .grid{grid-template-columns:minmax(0,1fr)}body.embed .phone{height:100vh;max-height:none;border:0;border-radius:0}
+body.embed{padding:0}body.embed .topbar,body.embed .intro,body.embed .demo-label,body.embed .console,body.embed footer,body.embed .offer{display:none}body.embed .grid{grid-template-columns:minmax(0,1fr)}body.embed .phone{height:100vh;height:100svh;max-height:none;border:0;border-radius:0}
 </style>
 
 <div class="wrap">
-  <header>
-    <div>
-      <h1>Bot<span>Bhai</span>: your front desk that answers and books, in 5 languages, set up and run by us</h1>
-      <p class="eyebrow">Kalpa Labs · b1 · live demo</p>
-      <p class="sub">Replies on WhatsApp in English, Telugu, Hindi, Tenglish or Hinglish, books real slots and reminds customers. We set it up with your prices and keep it running: no software to learn, no per-staff fee. <a href="#offer">See prices</a>.</p>
-      <p class="sub">Try it now: pick a business, chat as a customer on the phone, and watch the lead appear in the owner's console. Same engine runs on real WhatsApp, the website chat and the voice agent.</p>
-    </div>
+  <nav class="topbar" aria-label="BotBhai">
+    <a class="brand" href="/"><svg viewBox="0 0 28 28" aria-hidden="true"><rect class="mk-bg" x="1" y="1" width="26" height="26" rx="8"/><path class="mk-fg" d="M8 9.5h12v7.5h-6.5L10 20v-3H8z"/></svg><b>BotBhai</b></a>
+    <a class="tb-link" href="#offer">Prices<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+  </nav>
+  <header class="intro">
+    <h1>Your front desk that answers and books</h1>
+    <p class="lead">Chats with your customers in 5 languages and books real slots. Set up and run by us.</p>
+    <a class="cta" href="https://kalpalabs.dpdns.org/#signup">Ask for the free 14-day pilot</a>
+    <ul class="trust">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No software to learn</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No per-staff fee</li>
+    </ul>
     <div class="niches" id="niches" role="group" aria-label="Business type"></div>
   </header>
+  <p class="demo-label"><span class="dot" aria-hidden="true"></span><span><b>Live demo.</b> Chat as a customer, then see the lead in the owner's view.</span></p>
 
   <div class="grid">
     <section class="phone" id="phone" aria-label="Customer phone">
@@ -213,16 +239,18 @@ body.embed{padding:0}body.embed header,body.embed .console,body.embed footer,bod
         <button type="button" class="round ghost" id="mic" aria-label="Speak instead of typing"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
         <button class="round" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2-7z"/></svg></button>
       </form>
+      <p class="privacy" id="privacy-line"><span id="privacy-text">Your name and number are used only to answer you and book your slot.</span> <a id="privacy-link" href="/legal/privacy.html" target="_blank" rel="noopener">Privacy notice</a></p>
     </section>
 
-    <section class="console" aria-label="Owner console">
+    <section class="console" aria-label="Owner console" id="owner-view">
+      <div class="con-head"><h2>Owner's view</h2><p>Every chat lands here as a lead you can filter and export to Excel.</p></div>
       <div class="tabs" role="tablist">
         <button class="tab" role="tab" aria-selected="true" data-tab="leads">Leads dashboard</button>
         <button class="tab" role="tab" aria-selected="false" data-tab="convo">Conversations</button>
         <button class="tab" role="tab" aria-selected="false" data-tab="cards">Smile cards</button>
-        <button class="tab" role="tab" aria-selected="false" data-tab="widget">Website widget</button>
+        <!--SALES--><button class="tab" role="tab" aria-selected="false" data-tab="widget">Website widget</button>
         <button class="tab" role="tab" aria-selected="false" data-tab="finder">Lead finder</button>
-        <button class="tab" role="tab" aria-selected="false" data-tab="how">How it's built</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="how">How it's built</button><!--/SALES-->
       </div>
 
       <div class="pane" data-pane="leads">
@@ -260,6 +288,8 @@ body.embed{padding:0}body.embed header,body.embed .console,body.embed footer,bod
         <div class="cardgrid" id="cardgrid"></div>
       </div>
 
+      <!--SALES--><!-- Sales-only panes (build.py keeps them in the private artifact copy only; the public build drops
+           everything between the SALES markers: audit 17 Dec 2026 L14/L18, Akhil's client-page rule). -->
       <div class="pane" data-pane="widget" hidden>
         <h2>Add the bot to any website in one line</h2>
         <p class="note">The same engine answers on the client's website. Leads from the site land in the same dashboard, tagged "web".</p>
@@ -305,7 +335,7 @@ body.embed{padding:0}body.embed header,body.embed .console,body.embed footer,bod
           <li><div><b>Replies go out as WhatsApp buttons or lists</b>Customers tap instead of typing.</div></li>
           <li><div><b>Lead saved and owner alerted</b>Score goes cold → warm → hot; the owner gets a WhatsApp ping on every booking.</div></li>
         </ol>
-      </div>
+      </div><!--/SALES-->
     </section>
   </div>
   <!--BOOKFIG-->
@@ -313,19 +343,23 @@ body.embed{padding:0}body.embed header,body.embed .console,body.embed footer,bod
     <h2 id="offer-h">Start small. Upgrade when it pays.</h2>
     <p class="eyebrow">Prices · no per-staff fee</p>
     <div class="tiers"><!--LADDER--></div>
+    <p class="note">BotBhai answers on your website chat and Telegram today, and on WhatsApp once Meta approves your business number.</p>
     <p class="note">Lite and Standard: free 14-day pilot first, then stop any month (no lock-in). Setup fee is paid half on signing, half at go-live. WhatsApp's own message fees (about <!--FEES-->) go from you to Meta on your own account; we add no markup. No per-staff fee: same price whether you have 2 staff or 12.</p>
     <div class="compare" id="compare" role="table" aria-label="Software you must learn vs BotBhai">
       <div class="crow chead" role="row"><span role="columnheader"></span><span role="columnheader">Software you must learn</span><span role="columnheader">BotBhai</span></div>
       <div class="crow" role="row"><span role="rowheader">Who sets it up</span><span role="cell">You and your staff</span><span role="cell">We do, with your price list</span></div>
       <div class="crow" role="row"><span role="rowheader">Who answers at 11 PM</span><span role="cell">Nobody, until morning</span><span role="cell">BotBhai, and it books the slot</span></div>
       <div class="crow" role="row"><span role="rowheader">Languages</span><span role="cell">Usually English menus</span><span role="cell">English, Telugu, Hindi, Tenglish, Hinglish</span></div>
-      <div class="crow" role="row"><span role="rowheader">Staff training</span><span role="cell">Needed</span><span role="cell">None: it works inside WhatsApp</span></div>
+      <div class="crow" role="row"><span role="rowheader">Staff training</span><span role="cell">Needed</span><span role="cell">None: customers just chat, you read one phone screen</span></div>
       <div class="crow" role="row"><span role="rowheader">Price grows with staff</span><span role="cell">Often per staff or per seat</span><span role="cell">No per-staff fee</span></div>
       <div class="crow" role="row"><span role="rowheader">Your billing software</span><span role="cell">Move everything into it</span><span role="cell">Keep it; BotBhai sits in front</span></div>
     </div>
-    <p><a class="btn" href="https://kalpalabs.dpdns.org/#signup">Ask for the free 14-day pilot</a></p>
+    <p><a class="cta" href="https://kalpalabs.dpdns.org/#signup">Ask for the free 14-day pilot</a></p>
   </section>
-  <footer>BotBhai by Kalpa Labs · demo data is fictional; business names are examples.</footer>
+  <footer>
+    <nav aria-label="Policies"><a href="/legal/">Policies</a><a href="/legal/privacy.html">Privacy</a><a href="/legal/support.html">Support</a></nav>
+    <p>BotBhai by Kalpa Labs. Demo data is fictional; business names are examples.</p>
+  </footer>
 </div>
 
 <!-- engine + setups + page script are built into app.js (strict CSP: no inline scripts) -->

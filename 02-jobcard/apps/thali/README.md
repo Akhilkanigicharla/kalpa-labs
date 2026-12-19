@@ -20,7 +20,7 @@ rate limit, size caps, origin check, timeouts, no storage. Env set by Akhil in N
 ## n8n (import files, all inactive)
 `n8n/build_workflows.py` writes them. Import in n8n cloud: Workflows → Import from file.
 - `thali-whatsapp-meal-logger.json`: WhatsApp a meal → calories reply + one-tap link into the app (`#say=`). Needs Akhil's Meta WhatsApp number. Go needed.
-- `thali-food-data-qa.json`: checks every dish 3 ways (our table, 2 free models, USDA FoodData Central) and commits a report (A495).
+- `thali-food-data-qa.json`: checks every dish 3 ways (our table, 2 free models, USDA FoodData Central) and commits a report (A520).
 - `thali-health-check.json`: every 6 h, page + AI check, Telegram alert on failure (A334, after go).
 
 ## Run and test
@@ -30,10 +30,10 @@ python3 02-jobcard/apps/thali/test/tap_sweep.py --shots /tmp/shots     # CHROME=
 python3 00-hq/tools/eng_check.py thali --md
 ```
 
-## Store app (`mobile/`, A497)
+## Store app (`mobile/`, A522)
 Expo SDK 54 (React Native 0.81) for Android and iPhone. It imports the web app's `src/` directly, so foods, the meal
 reader, targets, prices and the four languages are the same code in both apps. Diary on the phone (AsyncStorage).
-No microphone or camera permission: people speak through their keyboard's mic; the AI and photo helpers come with A496.
+No microphone or camera permission: people speak through their keyboard's mic; the AI and photo helpers come with A521.
 ```
 cd 02-jobcard/apps/thali/mobile && npm ci --ignore-scripts && npm test          # Jest, 8 tests
 npx expo export --platform web --output-dir dist && python3 test/tap_sweep.py  # 390 px, light + dark
@@ -44,8 +44,8 @@ audit fails on any high advisory). Jest, the web build and the tap sweep pass wi
 build tools that run on the build machine, not in the app. Drop the overrides when moving to the next Expo SDK.
 
 ## Before "go"
-1. **A495 food values**: run the QA workflow; a person checks flagged rows against IFCT 2017 / INDB (INDB has no licence file: ask the authors before copying values).
+1. **A520 food values**: run the QA workflow; a person checks flagged rows against IFCT 2017 / INDB (INDB has no licence file: ask the authors before copying values).
 2. **Native speaker check** of Telugu, Hindi and Tamil names and screens (like C94).
-3. **Payments (A496)**: Razorpay (India) / Stripe or Play Billing (abroad) on Akhil's accounts; until then "Start free trial" is local only.
+3. **Payments (A521)**: Razorpay (India) / Stripe or Play Billing (abroad) on Akhil's accounts; until then "Start free trial" is local only.
 4. **A334 after go**: axe pass, uptime + health check, pen-test scan.
 Values are estimates (`src: 'est'`); the app says so on every day view.

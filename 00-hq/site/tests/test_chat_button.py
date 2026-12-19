@@ -10,8 +10,9 @@ with sync_playwright() as p:
     for scheme in ("light", "dark"):
         pg = b.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, color_scheme=scheme)
         pg.goto(url, wait_until="load")
-        for sel in (".mbar a[href='#demo']", ".ctas a[href='#demo']"):
-            pg.evaluate("window.scrollTo(0,0)"); pg.wait_for_timeout(200)
+        # 17 Dec 2026: the bar waits while the hero's own buttons are on screen, so it is tapped one screen down
+        for sel, y in ((".mbar a[href='#demo']", 1000), (".ctas a[href='#demo']", 0)):
+            pg.evaluate(f"window.scrollTo(0,{y})"); pg.wait_for_timeout(400)
             pg.locator(sel).first.tap(); pg.wait_for_timeout(1200)
             box = pg.locator("#askin").bounding_box()
             bar = pg.locator(".mbar").bounding_box()

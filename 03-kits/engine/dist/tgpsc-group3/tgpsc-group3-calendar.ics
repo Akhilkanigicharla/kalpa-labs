@@ -15,10 +15,10 @@ TZNAME:IST
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261212@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20261212T073000
-DTEND;TZID=Asia/Kolkata:20261212T083000
+UID:tgpsc-group3-plan-20261217@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261217T073000
+DTEND;TZID=Asia/Kolkata:20261217T083000
 SUMMARY:TGPSC Group 3 · Day 1: 1. Current Affairs – Regional\, National 
  & International. + 2. International Relations and Events.
 DESCRIPTION:New today:\n• 1. Current Affairs – Regional\, National & In
@@ -35,10 +35,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261213@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20261213T073000
-DTEND;TZID=Asia/Kolkata:20261213T083000
+UID:tgpsc-group3-plan-20261218@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261218T073000
+DTEND;TZID=Asia/Kolkata:20261218T083000
 SUMMARY:TGPSC Group 3 · Day 2: 3. General Science\; India’s Achievements
   in Science and Technology. + 4. Environmental Issues\; Disaster Managemen
  t- Prevention and Mitigation Strategies. · revise 2
@@ -60,10 +60,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261214@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20261214T073000
-DTEND;TZID=Asia/Kolkata:20261214T083000
+UID:tgpsc-group3-plan-20261219@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261219T073000
+DTEND;TZID=Asia/Kolkata:20261219T083000
 SUMMARY:TGPSC Group 3 · Day 3: 5. World Geography\, Indian Geography and G
  eography of Telangana State. + 6. History and Cultural Heritage of India. 
  · revise 2
@@ -85,10 +85,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261215@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20261215T073000
-DTEND;TZID=Asia/Kolkata:20261215T083000
+UID:tgpsc-group3-plan-20261220@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261220T073000
+DTEND;TZID=Asia/Kolkata:20261220T083000
 SUMMARY:TGPSC Group 3 · Day 4: 7. Society\, Culture\, Heritage\, Arts and 
  Literature of Telangana. + 8. Policies of Telangana State. · revise 4
 DESCRIPTION:New today:\n• 7. Society\, Culture\, Heritage\, Arts and Lite
@@ -108,10 +108,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261216@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20261216T073000
-DTEND;TZID=Asia/Kolkata:20261216T083000
+UID:tgpsc-group3-plan-20261221@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261221T073000
+DTEND;TZID=Asia/Kolkata:20261221T083000
 SUMMARY:TGPSC Group 3 · Day 5: 9. Social Exclusion\, Rights Issues and Inc
  lusive Policies. + 10. Logical Reasoning\; Analytical Ability and Data Int
  erpretation. · revise 4
@@ -134,10 +134,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261217@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20261217T073000
-DTEND;TZID=Asia/Kolkata:20261217T083000
+UID:tgpsc-group3-plan-20261222@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261222T073000
+DTEND;TZID=Asia/Kolkata:20261222T083000
 SUMMARY:TGPSC Group 3 · Day 6: 11. Basic English. (8th Class Standard) + 1
  . Satavahanas\, Ikshvakus\, Vishnukundins\, Mudigonda and Vemulawada Chalu
  kyas and their contribution to culture\; Social and Religious conditions\;
@@ -169,10 +169,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261218@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20261218T073000
-DTEND;TZID=Asia/Kolkata:20261218T083000
+UID:tgpsc-group3-plan-20261223@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261223T073000
+DTEND;TZID=Asia/Kolkata:20261223T083000
 SUMMARY:TGPSC Group 3 · Day 7: 2. The establishment of Kakatiya kingdom an
  d their contribution to socio-cultural development. Growth of Language and
   Literature under the Kakatiyas\; Popular protest against Kakatiyas: Samma
@@ -233,10 +233,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261219@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20261219T073000
-DTEND;TZID=Asia/Kolkata:20261219T083000
+UID:tgpsc-group3-plan-20261224@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261224T073000
+DTEND;TZID=Asia/Kolkata:20261224T083000
 SUMMARY:TGPSC Group 3 · Day 8: 4. Socio-cultural and Political Awakening i
  n Telangana: Role of Arya Samaj-Andhra Mahasabha\; Andhra Saraswatha Paris
  hat\, Literary and Library movements\, Adi- Hindu movement\, Andhra Mahila
@@ -303,10 +303,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261220@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20261220T073000
-DTEND;TZID=Asia/Kolkata:20261220T083000
+UID:tgpsc-group3-plan-20261225@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261225T073000
+DTEND;TZID=Asia/Kolkata:20261225T083000
 SUMMARY:TGPSC Group 3 · Day 9: 1. Evolution of the Indian Constitution –
   Nature and salient features – Preamble. + 2. Fundamental Rights – Dir
  ective Principles of the State Policy – Fundamental Duties. · revise 6
@@ -343,10 +343,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261221@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20261221T073000
-DTEND;TZID=Asia/Kolkata:20261221T083000
+UID:tgpsc-group3-plan-20261226@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261226T073000
+DTEND;TZID=Asia/Kolkata:20261226T083000
 SUMMARY:TGPSC Group 3 · Day 10: 3. Distinctive Features of the Indian Fede
  ralism – Distribution of Legislative\, Financial and Administrative Powe
  rs between the Union and States. + 4. Union and State Government – Presi
@@ -389,10 +389,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261222@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20261222T073000
-DTEND;TZID=Asia/Kolkata:20261222T083000
+UID:tgpsc-group3-plan-20261227@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261227T073000
+DTEND;TZID=Asia/Kolkata:20261227T083000
 SUMMARY:TGPSC Group 3 · Day 11: 5. Indian Constitution\; Amendment Procedu
  res and Amendment Acts. + 6. Rural and Urban Governance with special refer
  ence to the 73rd and 74th Amendment Acts. · revise 6
@@ -428,10 +428,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261223@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20261223T073000
-DTEND;TZID=Asia/Kolkata:20261223T083000
+UID:tgpsc-group3-plan-20261228@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261228T073000
+DTEND;TZID=Asia/Kolkata:20261228T083000
 SUMMARY:TGPSC Group 3 · Day 12: 7. Electoral Mechanism: Electoral Laws\, E
  lection Commission\, Political Parties\, Anti defection Law and Electoral 
  Reforms. + 8. Judicial System in India – Judicial Review\; Judicial Acti
@@ -463,10 +463,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261224@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20261224T073000
-DTEND;TZID=Asia/Kolkata:20261224T083000
+UID:tgpsc-group3-plan-20261229@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261229T073000
+DTEND;TZID=Asia/Kolkata:20261229T083000
 SUMMARY:TGPSC Group 3 · Day 13: 9. a) Special Constitutional Provisions fo
  r Scheduled Castes\, Scheduled Tribes\, Backward Classes\, Women\, Minorit
  ies and Economically Weaker Sections (EWS). b) National Commissions for th
@@ -514,10 +514,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261225@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20261225T073000
-DTEND;TZID=Asia/Kolkata:20261225T083000
+UID:tgpsc-group3-plan-20261230@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261230T073000
+DTEND;TZID=Asia/Kolkata:20261230T083000
 SUMMARY:TGPSC Group 3 · Day 14: 1. Indian Social Structure: Salient Featur
  es of Indian society: Family\, Marriage\, Kinship\, Caste\, Tribe\, Ethnic
  ity\, Religion and Women. + 2. Social Issues: Inequality and Exclusion: Ca
@@ -567,10 +567,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261226@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20261226T073000
-DTEND;TZID=Asia/Kolkata:20261226T083000
+UID:tgpsc-group3-plan-20261231@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261231T073000
+DTEND;TZID=Asia/Kolkata:20261231T083000
 SUMMARY:TGPSC Group 3 · Day 15: 3. Social Movements: Peasant Movement\, Tr
  ibal movement\, Backward Classes Movement\, Dalit Movement\, Environmental
   Movement\, Women’s Movement\, Regional Autonomy Movement\, Human Rights
@@ -629,10 +629,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261227@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20261227T073000
-DTEND;TZID=Asia/Kolkata:20261227T083000
+UID:tgpsc-group3-plan-20270101@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270101T073000
+DTEND;TZID=Asia/Kolkata:20270101T083000
 SUMMARY:TGPSC Group 3 · Day 16: 5. Society in Telangana: Socio- Cultural F
  eatures and Issues in Telangana\; Vetti\, Jogini\, Devadasi System\, Child
   Labour\, Girl Child\, Flourosis\, Migration\, Farmer’s\; Artisanal and 
@@ -682,10 +682,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261228@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20261228T073000
-DTEND;TZID=Asia/Kolkata:20261228T083000
+UID:tgpsc-group3-plan-20270102@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270102T073000
+DTEND;TZID=Asia/Kolkata:20270102T083000
 SUMMARY:TGPSC Group 3 · Day 17: 2. National Income: Concepts & Components 
  of National Income – Measurement Methods – National Income Estimates i
  n India and its Trends – Sectoral Contribution – Per Capita Income + 3
@@ -742,10 +742,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261229@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20261229T073000
-DTEND;TZID=Asia/Kolkata:20261229T083000
+UID:tgpsc-group3-plan-20270103@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270103T073000
+DTEND;TZID=Asia/Kolkata:20270103T083000
 SUMMARY:TGPSC Group 3 · Day 18: 4. Industry and Services Sectors: Growth a
  nd Structure of Industry in India – Contribution to National Income –I
  ndustrial Policies – Large Scale Industries – MSMEs – Industrial Fin
@@ -812,10 +812,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261230@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20261230T073000
-DTEND;TZID=Asia/Kolkata:20261230T083000
+UID:tgpsc-group3-plan-20270104@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270104T073000
+DTEND;TZID=Asia/Kolkata:20270104T083000
 SUMMARY:TGPSC Group 3 · Day 19: 1. Structure and Growth of Telangana Econo
  my: Telangana Economy in Undivided Andhra Pradesh (1956-2014) – State Fi
  nances ( Dhar Commission\, Wanchu Committee\, Lalit Committee\, Bhargava C
@@ -873,10 +873,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20261231@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20261231T073000
-DTEND;TZID=Asia/Kolkata:20261231T083000
+UID:tgpsc-group3-plan-20270105@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270105T073000
+DTEND;TZID=Asia/Kolkata:20270105T083000
 SUMMARY:TGPSC Group 3 · Day 20: 3. Agriculture and Allied Sectors: Importa
  nce of Agriculture – Trends in Growth Rate of Agriculture – Contributi
  on of Agriculture and Allied Sectors to GSDP/GSVA – Land Use and Land Ho
@@ -940,10 +940,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20270101@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270101T073000
-DTEND;TZID=Asia/Kolkata:20270101T083000
+UID:tgpsc-group3-plan-20270106@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270106T073000
+DTEND;TZID=Asia/Kolkata:20270106T083000
 SUMMARY:TGPSC Group 3 · Day 21: 5. State Finances\, Budget and Welfare Pol
  icies: State Revenue\, Expenditure and Debt – State Budgets – Welfare 
  Policies of the State + 1. Growth and Development: Concepts of Growth and 
@@ -998,10 +998,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20270102@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270102T073000
-DTEND;TZID=Asia/Kolkata:20270102T083000
+UID:tgpsc-group3-plan-20270107@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270107T073000
+DTEND;TZID=Asia/Kolkata:20270107T083000
 SUMMARY:TGPSC Group 3 · Day 22: 2. Social Development: Social Infrastructu
  re – Health and Education – Social Sector – Social Inequalities – 
  Caste – Gender – Religion – Social Transformation – Social Securit
@@ -1053,10 +1053,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20270103@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270103T073000
-DTEND;TZID=Asia/Kolkata:20270103T083000
+UID:tgpsc-group3-plan-20270108@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270108T073000
+DTEND;TZID=Asia/Kolkata:20270108T083000
 SUMMARY:TGPSC Group 3 · Day 23: 4. Regional Inequalities: Urbanization –
   Migration – Land Acquisition – Resettlement and Rehabilitation + 5. E
  nvironment and Sustainable Development: Concepts of Environment – Enviro
@@ -1066,40 +1066,39 @@ SUMMARY:TGPSC Group 3 · Day 23: 4. Regional Inequalities: Urbanization –
 DESCRIPTION:New today:\n• 4. Regional Inequalities: Urbanization – Migr
  ation – Land Acquisition – Resettlement and Rehabilitation (4. ప్
  రాంతీయ అసమానతలు: పట్టణీకరణ 
- – వలసలు – భూసేకరణ – పునరావాస
- ం\, పునర్నిర్మాణం)\n• 5. Environment and Sus
- tainable Development: Concepts of Environment – Environmental Protection
-  and Sustainable Development – Types of Pollution – Pollution Control 
- – Effects of Environment – Environmental Policies of India (5. పర
- ్యావరణం\, సుస్థిర అభివృద్ధి:
-  పర్యావరణ భావనలు – పర్యావరణ 
- పరిరక్షణ\, సుస్థిర అభివృద్ధ
- ి – కాలుష్య రకాలు – కాలుష్య 
- నియంత్రణ – పర్యావరణ ప్రభావ
- ాలు – భారత పర్యావరణ విధానాల
- ు)\nRevise today:\n• 3. General Science\; India’s Achievements in Sc
- ience and Technology.\n• 4. Environmental Issues\; Disaster Management- 
- Prevention and Mitigation Strategies.\n• 5. Society in Telangana: Socio-
-  Cultural Features and Issues in Telangana\; Vetti\, Jogini\, Devadasi Sys
- tem\, Child Labour\, Girl Child\, Flourosis\, Migration\, Farmer’s\; Art
- isanal and Service Communities in Distress.\n• 1. Demography: Demographi
- c Features of Indian Population – Size and Growth Rate of Population –
-  Demographic Dividend – Sectoral Distribution of Population – Populati
- on Policies of India\n• 3. Agriculture and Allied Sectors: Importance of
-  Agriculture – Trends in Growth Rate of Agriculture – Contribution of 
- Agriculture and Allied Sectors to GSDP/GSVA – Land Use and Land Holdings
-  Pattern – Cropping Pattern – Irrigation – Growth and Development of
-  Allied Sectors – Agricultural Policies and Programmes\n• 4. Industry 
- and Service Sectors: Structure and Growth of Industry – Contribution of 
- Industry to GSDP/GSVA – MSME – Industrial Policies – Components\, St
- ructure and Growth of Services Sector – Its Contribution to GSDP/GSVA 
- – Social and Economic Infrastructure\n• 2. Social Development: Social 
- Infrastructure – Health and Education – Social Sector – Social Inequ
- alities – Caste – Gender – Religion – Social Transformation – So
- cial Security\n• 3. Poverty and Unemployment: Concepts of Poverty – Me
- asurement of Poverty – Income Inequalities - Concepts of Unemployment 
- – Poverty\, Unemployment and Welfare Programmes\nMark them in your Kalpa
-  tracker.
+ – వలసలు – భూసేకరణ – పునఃస్థా
+ పన\, పునరావాసం)\n• 5. Environment and Sustainable 
+ Development: Concepts of Environment – Environmental Protection and Sust
+ ainable Development – Types of Pollution – Pollution Control – Effec
+ ts of Environment – Environmental Policies of India (5. పర్యా
+ వరణం\, సుస్థిర అభివృద్ధి: పర
+ ్యావరణ భావనలు – పర్యావరణ పర
+ ిరక్షణ\, సుస్థిర అభివృద్ధి –
+  కాలుష్య రకాలు – కాలుష్య నియ
+ ంత్రణ – పర్యావరణ ప్రభావాలు 
+ – భారత పర్యావరణ విధానాలు)\nRevis
+ e today:\n• 3. General Science\; India’s Achievements in Science and T
+ echnology.\n• 4. Environmental Issues\; Disaster Management- Prevention 
+ and Mitigation Strategies.\n• 5. Society in Telangana: Socio- Cultural F
+ eatures and Issues in Telangana\; Vetti\, Jogini\, Devadasi System\, Child
+  Labour\, Girl Child\, Flourosis\, Migration\, Farmer’s\; Artisanal and 
+ Service Communities in Distress.\n• 1. Demography: Demographic Features 
+ of Indian Population – Size and Growth Rate of Population – Demographi
+ c Dividend – Sectoral Distribution of Population – Population Policies
+  of India\n• 3. Agriculture and Allied Sectors: Importance of Agricultur
+ e – Trends in Growth Rate of Agriculture – Contribution of Agriculture
+  and Allied Sectors to GSDP/GSVA – Land Use and Land Holdings Pattern 
+ – Cropping Pattern – Irrigation – Growth and Development of Allied S
+ ectors – Agricultural Policies and Programmes\n• 4. Industry and Servi
+ ce Sectors: Structure and Growth of Industry – Contribution of Industry 
+ to GSDP/GSVA – MSME – Industrial Policies – Components\, Structure a
+ nd Growth of Services Sector – Its Contribution to GSDP/GSVA – Social 
+ and Economic Infrastructure\n• 2. Social Development: Social Infrastruct
+ ure – Health and Education – Social Sector – Social Inequalities –
+  Caste – Gender – Religion – Social Transformation – Social Securi
+ ty\n• 3. Poverty and Unemployment: Concepts of Poverty – Measurement o
+ f Poverty – Income Inequalities - Concepts of Unemployment – Poverty\,
+  Unemployment and Welfare Programmes\nMark them in your Kalpa tracker.
 CATEGORIES:Study plan
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -1108,10 +1107,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20270104@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270104T073000
-DTEND;TZID=Asia/Kolkata:20270104T083000
+UID:tgpsc-group3-plan-20270109@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270109T073000
+DTEND;TZID=Asia/Kolkata:20270109T083000
 SUMMARY:TGPSC Group 3 · Day 24: revise 8
 DESCRIPTION:Revise today:\n• 5. World Geography\, Indian Geography and Ge
  ography of Telangana State.\n• 6. History and Cultural Heritage of India
@@ -1142,10 +1141,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20270105@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270105T073000
-DTEND;TZID=Asia/Kolkata:20270105T083000
+UID:tgpsc-group3-plan-20270110@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270110T073000
+DTEND;TZID=Asia/Kolkata:20270110T083000
 SUMMARY:TGPSC Group 3 · Day 25: revise 6
 DESCRIPTION:Revise today:\n• 7. Society\, Culture\, Heritage\, Arts and L
  iterature of Telangana.\n• 8. Policies of Telangana State.\n• 4. Indus
@@ -1172,10 +1171,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20270106@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270106T073000
-DTEND;TZID=Asia/Kolkata:20270106T083000
+UID:tgpsc-group3-plan-20270111@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270111T073000
+DTEND;TZID=Asia/Kolkata:20270111T083000
 SUMMARY:TGPSC Group 3 · Day 26: revise 6
 DESCRIPTION:Revise today:\n• 9. Social Exclusion\, Rights Issues and Incl
  usive Policies.\n• 10. Logical Reasoning\; Analytical Ability and Data I
@@ -1200,10 +1199,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20270107@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270107T073000
-DTEND;TZID=Asia/Kolkata:20270107T083000
+UID:tgpsc-group3-plan-20270112@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270112T073000
+DTEND;TZID=Asia/Kolkata:20270112T083000
 SUMMARY:TGPSC Group 3 · Day 27: revise 4
 DESCRIPTION:Revise today:\n• 11. Basic English. (8th Class Standard)\n•
   1. Satavahanas\, Ikshvakus\, Vishnukundins\, Mudigonda and Vemulawada Cha
@@ -1227,10 +1226,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20270108@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270108T073000
-DTEND;TZID=Asia/Kolkata:20270108T083000
+UID:tgpsc-group3-plan-20270113@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270113T073000
+DTEND;TZID=Asia/Kolkata:20270113T083000
 SUMMARY:TGPSC Group 3 · Day 28: revise 4
 DESCRIPTION:Revise today:\n• 2. The establishment of Kakatiya kingdom and
   their contribution to socio-cultural development. Growth of Language and 
@@ -1257,10 +1256,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20270109@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270109T073000
-DTEND;TZID=Asia/Kolkata:20270109T083000
+UID:tgpsc-group3-plan-20270114@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270114T073000
+DTEND;TZID=Asia/Kolkata:20270114T083000
 SUMMARY:TGPSC Group 3 · Day 29: revise 4
 DESCRIPTION:Revise today:\n• 4. Socio-cultural and Political Awakening in
   Telangana: Role of Arya Samaj-Andhra Mahasabha\; Andhra Saraswatha Parish
@@ -1286,10 +1285,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20270110@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270110T073000
-DTEND;TZID=Asia/Kolkata:20270110T083000
+UID:tgpsc-group3-plan-20270115@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270115T073000
+DTEND;TZID=Asia/Kolkata:20270115T083000
 SUMMARY:TGPSC Group 3 · Day 30: revise 4
 DESCRIPTION:Revise today:\n• 1. Evolution of the Indian Constitution – 
  Nature and salient features – Preamble.\n• 2. Fundamental Rights – D
@@ -1308,10 +1307,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20270111@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270111T073000
-DTEND;TZID=Asia/Kolkata:20270111T083000
+UID:tgpsc-group3-plan-20270116@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270116T073000
+DTEND;TZID=Asia/Kolkata:20270116T083000
 SUMMARY:TGPSC Group 3 · Day 31: revise 2
 DESCRIPTION:Revise today:\n• 3. Distinctive Features of the Indian Federa
  lism – Distribution of Legislative\, Financial and Administrative Powers
@@ -1327,10 +1326,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20270112@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270112T073000
-DTEND;TZID=Asia/Kolkata:20270112T083000
+UID:tgpsc-group3-plan-20270117@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270117T073000
+DTEND;TZID=Asia/Kolkata:20270117T083000
 SUMMARY:TGPSC Group 3 · Day 32: revise 2
 DESCRIPTION:Revise today:\n• 5. Indian Constitution\; Amendment Procedure
  s and Amendment Acts.\n• 6. Rural and Urban Governance with special refe
@@ -1344,10 +1343,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20270113@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270113T073000
-DTEND;TZID=Asia/Kolkata:20270113T083000
+UID:tgpsc-group3-plan-20270118@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270118T073000
+DTEND;TZID=Asia/Kolkata:20270118T083000
 SUMMARY:TGPSC Group 3 · Day 33: revise 2
 DESCRIPTION:Revise today:\n• 7. Electoral Mechanism: Electoral Laws\, Ele
  ction Commission\, Political Parties\, Anti defection Law and Electoral Re
@@ -1361,10 +1360,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20270114@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270114T073000
-DTEND;TZID=Asia/Kolkata:20270114T083000
+UID:tgpsc-group3-plan-20270119@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270119T073000
+DTEND;TZID=Asia/Kolkata:20270119T083000
 SUMMARY:TGPSC Group 3 · Day 34: revise 2
 DESCRIPTION:Revise today:\n• 9. a) Special Constitutional Provisions for 
  Scheduled Castes\, Scheduled Tribes\, Backward Classes\, Women\, Minoritie
@@ -1381,10 +1380,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20270115@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270115T073000
-DTEND;TZID=Asia/Kolkata:20270115T083000
+UID:tgpsc-group3-plan-20270120@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270120T073000
+DTEND;TZID=Asia/Kolkata:20270120T083000
 SUMMARY:TGPSC Group 3 · Day 35: revise 2
 DESCRIPTION:Revise today:\n• 1. Indian Social Structure: Salient Features
   of Indian society: Family\, Marriage\, Kinship\, Caste\, Tribe\, Ethnicit
@@ -1400,10 +1399,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20270116@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270116T073000
-DTEND;TZID=Asia/Kolkata:20270116T083000
+UID:tgpsc-group3-plan-20270121@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270121T073000
+DTEND;TZID=Asia/Kolkata:20270121T083000
 SUMMARY:TGPSC Group 3 · Day 36: revise 2
 DESCRIPTION:Revise today:\n• 3. Social Movements: Peasant Movement\, Trib
  al movement\, Backward Classes Movement\, Dalit Movement\, Environmental M
@@ -1421,10 +1420,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20270117@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270117T073000
-DTEND;TZID=Asia/Kolkata:20270117T083000
+UID:tgpsc-group3-plan-20270122@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270122T073000
+DTEND;TZID=Asia/Kolkata:20270122T083000
 SUMMARY:TGPSC Group 3 · Day 37: revise 2
 DESCRIPTION:Revise today:\n• 5. Society in Telangana: Socio- Cultural Fea
  tures and Issues in Telangana\; Vetti\, Jogini\, Devadasi System\, Child L
@@ -1441,10 +1440,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20270118@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270118T073000
-DTEND;TZID=Asia/Kolkata:20270118T083000
+UID:tgpsc-group3-plan-20270123@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270123T073000
+DTEND;TZID=Asia/Kolkata:20270123T083000
 SUMMARY:TGPSC Group 3 · Day 38: revise 2
 DESCRIPTION:Revise today:\n• 2. National Income: Concepts & Components of
   National Income – Measurement Methods – National Income Estimates in 
@@ -1463,10 +1462,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20270119@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270119T073000
-DTEND;TZID=Asia/Kolkata:20270119T083000
+UID:tgpsc-group3-plan-20270124@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270124T073000
+DTEND;TZID=Asia/Kolkata:20270124T083000
 SUMMARY:TGPSC Group 3 · Day 39: revise 2
 DESCRIPTION:Revise today:\n• 4. Industry and Services Sectors: Growth and
   Structure of Industry in India – Contribution to National Income –Ind
@@ -1487,10 +1486,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20270120@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270120T073000
-DTEND;TZID=Asia/Kolkata:20270120T083000
+UID:tgpsc-group3-plan-20270125@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270125T073000
+DTEND;TZID=Asia/Kolkata:20270125T083000
 SUMMARY:TGPSC Group 3 · Day 40: revise 2
 DESCRIPTION:Revise today:\n• 1. Structure and Growth of Telangana Economy
  : Telangana Economy in Undivided Andhra Pradesh (1956-2014) – State Fina
@@ -1508,10 +1507,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20270121@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270121T073000
-DTEND;TZID=Asia/Kolkata:20270121T083000
+UID:tgpsc-group3-plan-20270126@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270126T073000
+DTEND;TZID=Asia/Kolkata:20270126T083000
 SUMMARY:TGPSC Group 3 · Day 41: revise 2
 DESCRIPTION:Revise today:\n• 3. Agriculture and Allied Sectors: Importanc
  e of Agriculture – Trends in Growth Rate of Agriculture – Contribution
@@ -1530,10 +1529,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20270122@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270122T073000
-DTEND;TZID=Asia/Kolkata:20270122T083000
+UID:tgpsc-group3-plan-20270127@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270127T073000
+DTEND;TZID=Asia/Kolkata:20270127T083000
 SUMMARY:TGPSC Group 3 · Day 42: revise 2
 DESCRIPTION:Revise today:\n• 5. State Finances\, Budget and Welfare Polic
  ies: State Revenue\, Expenditure and Debt – State Budgets – Welfare Po
@@ -1550,10 +1549,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20270123@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270123T073000
-DTEND;TZID=Asia/Kolkata:20270123T083000
+UID:tgpsc-group3-plan-20270128@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270128T073000
+DTEND;TZID=Asia/Kolkata:20270128T083000
 SUMMARY:TGPSC Group 3 · Day 43: revise 2
 DESCRIPTION:Revise today:\n• 2. Social Development: Social Infrastructure
   – Health and Education – Social Sector – Social Inequalities – Ca
@@ -1569,10 +1568,10 @@ DESCRIPTION:Study block in 10 minutes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tgpsc-group3-plan-20270124@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20270124T073000
-DTEND;TZID=Asia/Kolkata:20270124T083000
+UID:tgpsc-group3-plan-20270129@kalpalabs
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20270129T073000
+DTEND;TZID=Asia/Kolkata:20270129T083000
 SUMMARY:TGPSC Group 3 · Day 44: revise 2
 DESCRIPTION:Revise today:\n• 4. Regional Inequalities: Urbanization – M
  igration – Land Acquisition – Resettlement and Rehabilitation\n• 5. 
@@ -1589,9 +1588,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tgpsc-group3-weekly@kalpalabs
-DTSTAMP:20261212T000000Z
-DTSTART;TZID=Asia/Kolkata:20261213T180000
-DTEND;TZID=Asia/Kolkata:20261213T183000
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Asia/Kolkata:20261220T180000
+DTEND;TZID=Asia/Kolkata:20261220T183000
 RRULE:FREQ=WEEKLY;COUNT=7
 SUMMARY:TGPSC Group 3 · Weekly check: update progress %\, check official d
  ates

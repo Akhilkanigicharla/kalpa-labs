@@ -1,0 +1,57 @@
+# Tab Lifeboat screenshots for review (Akhil, 17 Dec 2026: "show me what you built" before any release).
+# Builds the extension, makes the store images and the screen shots in light and dark, and pushes them to the
+# bot-only branch shots/tab-lifeboat (force-pushed each run; nothing else ever lives there), so they can be
+# viewed on GitHub from a phone. Never touches main or the PR branch.
+name: Tab Lifeboat screenshots
+on:
+  pull_request:
+    paths: ["04-extensions/**", ".github/workflows/tab-lifeboat-shots.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: tlb-shots
+  cancel-in-progress: true
+jobs:
+  shots:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: 04-extensions/src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: pip install pillow==13.0.0
+      - run: node ../design/directions/render.mjs --shots   # v2.6: the two design directions for Akhil to pick
+      - run: node tests/e2e/store.e2e.mjs
+      - run: node tests/e2e/screens.e2e.mjs
+      - run: LANG_CODE=hi node tests/e2e/i18n.e2e.mjs
+      - run: node tests/e2e/pay.e2e.mjs   # last: rebuilds with a throwaway test key
+      - name: Push the images to shots/tab-lifeboat
+        working-directory: ${{ runner.temp }}
+        env:
+          SRC: ${{ github.workspace }}/04-extensions
+          REF: ${{ github.event.pull_request.head.sha || github.sha }}
+          REPO: ${{ github.repository }}
+          TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p out/store out/screens && cd out
+          cp "$SRC"/store/*.png store/
+          cp "$SRC"/design/screens/*.png screens/ 2>/dev/null || true
+          mkdir -p directions
+          cp "$SRC"/design/directions/shots/*.png directions/ 2>/dev/null || true
+          # Is the public privacy page (linked from the store listing) up? Read-only GET, result kept with the shots.
+          for u in https://akhilkanigicharla.github.io/kalpa-labs/privacy.html https://akhilkanigicharla.github.io/kalpa-labs/ https://kalpalabs.dpdns.org/; do
+            printf '%s %s\n' "$(curl -s -o /dev/null -w '%{http_code}' -L --max-time 20 "$u")" "$u" >> live.txt
+          done
+          printf '# Tab Lifeboat screenshots\n\nBuilt from commit %s. Store images are in store/, every screen in screens/.\n' "$REF" > README.md
+          git init -q -b shots/tab-lifeboat
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Tab Lifeboat screenshots from $REF"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${REPO}.git" shots/tab-lifeboat

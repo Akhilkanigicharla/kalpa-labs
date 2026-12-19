@@ -27,35 +27,34 @@
 <script src="tap.js" defer></script>
 </head>
 <body>
-<header class="hero">
-  <div class="hero-in">
-    <div class="brand">
-      <img src="icon.svg" alt="" width="40" height="40">
-      <div>
-        <h1>Kalpa QR</h1>
-        <p class="tag" data-t="tagline"></p>
-      </div>
-    </div>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="./"><img src="icon.svg" alt="" width="32" height="32"><span>Kalpa QR</span></a>
     <div class="tools">
       <div class="langs" role="group" aria-label="Language">
-        <button type="button" class="pill" data-lang="en" lang="en">EN</button>
-        <button type="button" class="pill" data-lang="te" lang="te">తెలుగు</button>
-        <button type="button" class="pill" data-lang="hi" lang="hi">हिंदी</button>
+        <button type="button" class="seg" data-lang="en" lang="en" aria-label="English">EN</button>
+        <button type="button" class="seg" data-lang="te" lang="te" aria-label="తెలుగు">తె</button>
+        <button type="button" class="seg" data-lang="hi" lang="hi" aria-label="हिंदी">हि</button>
       </div>
-      <button type="button" class="pill" id="theme" data-t="theme"></button>
+      <button type="button" class="icon-btn" id="theme" data-ta="theme" aria-label="Theme"><svg class="ic i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></svg><svg class="ic i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg></button>
     </div>
   </div>
 </header>
 
 <main>
-  <form class="card" id="form" novalidate>
-    <h2 data-t="ask"></h2>
+  <section class="intro">
+    <h1 data-t="tagline">Free QR codes that never expire</h1>
+    <p class="lead" data-t="lead">Made on your phone. No account, no trial, nothing sent to us.</p>
+  </section>
+
+  <form class="card maker" id="form" novalidate>
+    <h2 class="label" data-t="ask"></h2>
     <div class="kinds" role="group" aria-label="QR type">
-      <button type="button" class="kind" data-kind="url" data-t="kUrl"></button>
-      <button type="button" class="kind" data-kind="upi" data-t="kUpi"></button>
-      <button type="button" class="kind" data-kind="wifi" data-t="kWifi"></button>
-      <button type="button" class="kind" data-kind="text" data-t="kText"></button>
-      <button type="button" class="kind" data-kind="phone" data-t="kPhone"></button>
+      <button type="button" class="kind" data-kind="url"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span data-t="kUrl"></span></button>
+      <button type="button" class="kind" data-kind="upi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h10"/><path d="M7 9.5h10"/><path d="M7 5h3.5a4.5 4.5 0 0 1 0 9H7l7.5 6"/></svg><span data-t="kUpi"></span></button>
+      <button type="button" class="kind" data-kind="wifi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9.5a13 13 0 0 1 18 0"/><path d="M6.5 13a8 8 0 0 1 11 0"/><path d="M10 16.5a3 3 0 0 1 4 0"/><circle cx="12" cy="19.5" r=".6"/></svg><span data-t="kWifi"></span></button>
+      <button type="button" class="kind" data-kind="text"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 6h14"/><path d="M5 11h14"/><path d="M5 16h9"/></svg><span data-t="kText"></span></button>
+      <button type="button" class="kind" data-kind="phone"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg><span data-t="kPhone"></span></button>
     </div>
 
     <fieldset class="f" data-for="url">
@@ -98,30 +97,45 @@
     <p class="note gap" data-t="forever"></p>
   </section>
 
-  <form class="card" id="standForm" novalidate>
-    <h2 data-ts="standH"></h2>
-    <p data-ts="standP"></p>
-    <label><span data-ts="fShop"></span><input name="shop" maxlength="40" autocomplete="organization"></label>
-    <label><span data-ts="fReview"></span><input name="review" type="url" inputmode="url" maxlength="1000" autocapitalize="none" spellcheck="false" placeholder="https://g.page/r/..."><span class="hint" data-ts="hReview"></span></label>
-    <label><span data-ts="fStandVpa"></span><input name="vpa" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="320" placeholder="shopname@okaxis"></label>
-    <button class="btn" type="submit" data-ts="standMake"></button>
-    <p class="err" id="standErr" role="alert"></p>
-    <div class="hidden" id="standOut" aria-live="polite">
-      <img class="stand" id="standImg" alt="" width="210" height="296">
-      <div class="acts"><a class="btn" id="standDl" download="kalpa-shop-stand.svg" href="#" data-ts="standDl"></a></div>
-      <p class="note" data-ts="standScan"></p>
+  <form class="card quiet" id="standForm" novalidate>
+    <div class="stand-head">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 21l2.5-9h5L17 21"/><rect x="6" y="3" width="12" height="9" rx="1.5"/><path d="M9.5 6.5h2v2h-2zM13.5 6.5h1"/></svg>
+      <h2 data-ts="standH"></h2>
     </div>
-    <p class="note gap" data-ts="standOrder"></p>
+    <p class="stand-p" data-ts="standP"></p>
+    <details class="stand-make">
+      <summary data-ts="standMake"></summary>
+      <div class="stand-fields">
+        <label><span data-ts="fShop"></span><input name="shop" maxlength="40" autocomplete="organization"></label>
+        <label><span data-ts="fReview"></span><input name="review" type="url" inputmode="url" maxlength="1000" autocapitalize="none" spellcheck="false" placeholder="https://g.page/r/..."><span class="hint" data-ts="hReview"></span></label>
+        <label><span data-ts="fStandVpa"></span><input name="vpa" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="320" placeholder="shopname@okaxis"></label>
+        <button class="btn ghost" type="submit" data-ts="standMake"></button>
+        <p class="err" id="standErr" role="alert"></p>
+        <div class="hidden" id="standOut" aria-live="polite">
+          <img class="stand" id="standImg" alt="" width="210" height="296">
+          <div class="acts one"><a class="btn" id="standDl" download="kalpa-shop-stand.svg" href="#" data-ts="standDl"></a></div>
+          <p class="note" data-ts="standScan"></p>
+        </div>
+      </div>
+    </details>
+    <div class="offer">
+      <p data-ts="standOrder"></p>
+      <a class="btn ghost" id="standBuy" href="/apps/stand/" data-ts="standBuy"></a>
+    </div>
   </form>
 
-  <section class="card">
+  <section class="why">
     <h2 data-t="whyH"></h2>
     <p data-t="why1"></p>
     <p data-t="why2"></p>
   </section>
 </main>
 <footer class="foot">
-  <a href="privacy.html" data-t="privacy"></a> · <a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a> · <span>Kalpa Labs, Hyderabad</span>
+  <nav class="foot-links" aria-label="Footer">
+    <a href="privacy" data-t="privacy"></a>
+    <a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a>
+  </nav>
+  <p>Kalpa Labs, Hyderabad</p>
 </footer>
 <script src="vendor/qrcode.js"></script>
 <script src="src/payload.js"></script>

@@ -24,7 +24,7 @@ import os
 import re
 import urllib.error
 import urllib.request
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 import affiliate
@@ -35,7 +35,7 @@ import verdict
 HERE = Path(__file__).resolve().parent
 CONFIG = HERE / "picker.json"
 CACHE = HERE / "offers_te.json"
-CUELINKS_HOSTS = ("linksredirect.com", "clnk.in")
+CUELINKS_HOSTS = ("linksredirect.com", "clnk.in", "kalpalabs.dpdns.org")  # last: /go/ codes only, see post.link_problem  # clnk.in: Cuelinks' own short links (affiliate.short_link)
 RUPEE = re.compile(r"(₹|\brs\.?|\binr)\s*[\d,]+", re.IGNORECASE)
 URGENCY = re.compile(r"hurry|last chance|limited[- ]time|don'?t miss|not to miss|ends? (today|soon)|only today|"
                      r"grab (it )?now|త్వరపడ|తొందర|ఇప్పుడే|చివరి అవకాశం|మిస్ కా", re.IGNORECASE)
@@ -141,7 +141,7 @@ def telugu_title(offer_id: str, en: str, name_te: str, env: dict, cache: dict, c
         except (urllib.error.URLError, TimeoutError, OSError, ValueError, KeyError, IndexError, TypeError):
             continue
         if not title_ok(te, en):
-            cache[offer_id] = {"en": en, "te": te, "by": model, "at": (now or datetime.utcnow()).strftime("%Y-%m-%d %H:%M UTC")}
+            cache[offer_id] = {"en": en, "te": te, "by": model, "at": (now or datetime.now(timezone.utc)).strftime("%Y-%m-%d %H:%M UTC")}
             return te, model
     return template_title(en, name_te), "template"
 
@@ -222,10 +222,32 @@ def score(o: dict, store: str, day: date, rates: dict) -> float:
     except ValueError:
         age = 99
     s = verdict.rate_for({"store": store}, rates) * 10 + pct / 2 + max(0, 14 - age)
-    return s + (8 if o.get("coupon_code") else 0)  # Tata CLiQ pays only on Cuelinks or on-site coupons
+    return s + (8 if o.get("coupon_code") else 0) - (12 if vague_landing(o) else 0)  # Tata CLiQ pays only on coupons
 
 
-def auto_deals(day: date, env: dict, out=print, get=campaigns.get, chat=_chat, hop=affiliate._next_hop,
+def landing_url(link: str, hop=affiliate._next_hop, most: int = 6) -> str:
+    """Where a tracking link's redirects end (no page is read), or '' when the chain is too long or breaks."""
+    url = link
+    for _ in range(most):
+        try:
+            nxt = hop(url)
+        except Exception:  # noqa: BLE001  a broken hop just means no short link
+            return ""
+        if not nxt:
+            return url
+        url = nxt
+    return ""
+
+
+def vague_landing(o: dict) -> bool:
+    """17 Dec 2026: posts that open a store's home page or a search page read as ads, not deals. Prefer offers that
+    land on one sale collection or carry a coupon code."""
+    q = dict(offers.campaigns.urllib.parse.parse_qsl(offers.campaigns.urllib.parse.urlsplit(str(o.get("tracking_url") or "")).query))
+    dest = offers.campaigns.urllib.parse.urlsplit(q.get("url", ""))
+    return dest.path in ("", "/") or "/search" in dest.path or "text=" in dest.query
+
+
+def auto_deals(day: date, env: dict, out=print, get=campaigns.get, chat=_chat, hop=affiliate._next_hop, post=affiliate._http_post,
                cfg: dict | None = None, cache: dict | None = None, rates: dict | None = None, save: bool = True) -> list[dict]:
     """Today's offer deals, best first. Never raises for a feed problem: it warns and returns what it has."""
     cfg = cfg if cfg is not None else load_config()
@@ -266,13 +288,30 @@ def auto_deals(day: date, env: dict, out=print, get=campaigns.get, chat=_chat, h
             if not lands_on_store(str(o["tracking_url"]), domain, hop):
                 out(f"PICKER skip {name} offer {o.get('id')}: link does not reach {domain}")
                 continue
+            link = str(o["tracking_url"]).strip()
+            try:  # a short Cuelinks link when the store allows one; the long link stays if anything is off
+                short = affiliate.short_link(link, env, post, landing_url(link, hop))
+                if lands_on_store(short, domain, hop):
+                    link = short
+                    go = affiliate.kalpa_link(short)  # Kalpa's own short address, once the site serves /go/
+                    try:
+                        if go and hop(go) == short:
+                            link = go
+                        elif go:
+                            out(f"PICKER {name} offer {o.get('id')}: kalpalabs /go/ not live yet, clnk.in link kept")
+                    except affiliate.LinkError:
+                        out(f"PICKER {name} offer {o.get('id')}: kalpalabs /go/ not reachable, clnk.in link kept")
+                else:
+                    out(f"PICKER {name} offer {o.get('id')}: short link does not reach {domain}, long link kept")
+            except affiliate.LinkError as e:
+                out(f"PICKER {name} offer {o.get('id')}: long link kept ({e})")
             en = clean_title(o["title"])
             te, by = telugu_title(f"cl{o['id']}", en, s["name_te"], env, cache, chat)
             picked.append({
                 "id": f"cl{o['id']}-{day:%Y%m%d}", "kind": "offer", "auto": True, "date": day.isoformat(),
                 "store": s["store"], "title_te": te, "title_en": en, "writer": by,
                 "coupon": str(o.get("coupon_code") or "").strip(), "valid_until": str(o["end_date"])[:10],
-                "link": str(o["tracking_url"]).strip(), "offer_id": o["id"], "source": "cuelinks-offers",
+                "link": link, "tracking_url": str(o["tracking_url"]).strip(), "offer_id": o["id"], "source": "cuelinks-offers",
                 "category": "other", "priority": 0, "repost_after_days": int(cfg.get("repost_after_days", 7)),
                 "_score": score(o, s["store"], day, rates)})
             took += 1

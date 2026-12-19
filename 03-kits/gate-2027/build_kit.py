@@ -24,7 +24,8 @@ from openpyxl.formatting.rule import CellIsRule, FormulaRule
 HERO, GOLD, MADDER, INK, MUTED, OK, BAD = "1D3A25", "C38E12", "8A4A28", "1E2A1F", "5A6152", "2C7A43", "B13A2D"
 INPUT = PatternFill("solid", fgColor="FFF6DD"); HEAD = PatternFill("solid", fgColor=HERO); BAND = PatternFill("solid", fgColor="E9E3D3")
 thin = Side(style="thin", color="DCD5C3"); BOX = Border(top=thin, bottom=thin, left=thin, right=thin)
-EXAM_DAYS = ["2027-02-06", "2027-02-07", "2027-02-13", "2027-02-14", "2027-02-20", "2027-02-21"]
+EXAM_DAYS = ["2027-02-06", "2027-02-07", "2027-02-13", "2027-02-14", "2027-02-20", "2027-02-21"]   # all GATE 2027 days
+CS_DAYS = ["2027-02-06", "2027-02-07"]   # CS1/CS2 on 6 Feb, CS3 on 7 Feb: official tentative paper schedule (14 Dec 2026, read 17 Dec 2026)
 STATUSES = ["Not started", "Learning", "Done"]
 
 # Subjects with 2023 / 2024 (session 1) / 2025-avg marks (GO Classes, a coaching analysis, not official; Engineering Mathematics is officially 13 marks,
@@ -84,7 +85,7 @@ def build(tier, out, pinned=None):
         st[f"A{i}"].alignment = Alignment(wrap_text=True)
 
     # ---------------- Plan (countdown)
-    pl = wb.create_sheet("Plan"); style_head(pl, "Countdown and plan", "Exam days: 6, 7, 13, 14, 20, 21 Feb 2027 (IIT Madras)", 4)
+    pl = wb.create_sheet("Plan"); style_head(pl, "Countdown and plan", "GATE 2027 exam days: 6, 7, 13, 14, 20, 21 Feb 2027 (IIT Madras). CS (tentative schedule): 6 Feb forenoon (CS1), 6 Feb afternoon (CS2), 7 Feb forenoon (CS3).", 4)
     pl.column_dimensions["A"].width = 40; pl.column_dimensions["B"].width = 22
     pl["A4"] = "My exam date"; pl["B4"] = dt.date(2027, 2, 6); pl["B4"].fill = INPUT; pl["B4"].number_format = "dd mmm yyyy"; pl["B4"].border = BOX
     dvd = DataValidation(type="date", operator="between", formula1="DATE(2027,2,6)", formula2="DATE(2027,2,21)", showErrorMessage=True,
@@ -104,7 +105,7 @@ def build(tier, out, pinned=None):
     # ---------------- Syllabus
     sy = wb.create_sheet("Syllabus")
     cols = ["Subject", "Topic", "Status", "Done on", "Revisions done", "Next revision", "Due?"] + (["Subject weight (avg marks)", "My confidence 1–5"] if tier == "pro" else [])
-    style_head(sy, "Syllabus checklist · GATE 2027 CS", "Revised syllabus applied (2027 changes marked) · check gate2027.iitm.ac.in", len(cols))
+    style_head(sy, "Syllabus checklist · GATE 2027 CS", "Revised GATE 2027 CS syllabus applied (topics follow the official 2027 syllabus) · check gate2027.iitm.ac.in", len(cols))
     hdr(sy, 4, cols, [28, 58, 14, 13, 11, 14, 9, 14, 12][:len(cols)])
     sdv = DataValidation(type="list", formula1='"' + ",".join(STATUSES) + '"', allow_blank=True); sy.add_data_validation(sdv)
     r = 5
@@ -194,13 +195,13 @@ def build(tier, out, pinned=None):
             th[f"A{i}"] = t; th[f"A{i}"].alignment = Alignment(wrap_text=True); th[f"A{i}"].font = Font(name="Arial", size=12, bold=t in ("తెలుగు", "हिंदी"))
 
     # ---------------- Sources (and the weight table the Pro tabs read)
-    so = wb.create_sheet("Sources"); style_head(so, "Sources and weights", "Checked 16 Oct 2026", 5)
+    so = wb.create_sheet("Sources"); style_head(so, "Sources and weights", "Checked 17 Dec 2026", 5)
     hdr(so, 5, ["Subject", "2023 marks", "2024 marks", "2025 marks (avg)", "Average"], [36, 11, 11, 15, 10])
     for i, (subj, (a, b, c), _t) in enumerate(SUBJECTS, 6):
         so[f"A{i}"] = subj; so[f"B{i}"] = a; so[f"C{i}"] = b; so[f"D{i}"] = c; so[f"E{i}"] = f"=ROUND(AVERAGE(B{i}:D{i}),1)"
     src = ["Exam dates and organising institute: IIT Madras press release, iitm.ac.in (GATE 2027: 6, 7, 13, 14, 20, 21 Feb 2027; syllabus revised for 2027).",
            "Topics: the official GATE 2027 CS and General Aptitude syllabus PDFs on gate2027.iitm.ac.in, read 5 Dec 2026 (always check the site).",
-           "Official split (GATE 2027 brochure): General Aptitude 15 marks, Engineering Mathematics 13 marks, other CS subjects 72 marks. Subject marks by year are one coaching analysis (GO Classes, 2023–2025; 2024 = first session only; it counts Engineering Mathematics as 10 / 13 / 12 because it sorts some questions into other subjects). CS ran in two sessions in 2024–2026 and analyses differ by 1 to 6 marks per subject, so use them only as a rough guide.",
+           "Official split (GATE 2027 question paper pattern): General Aptitude 15 marks, Engineering Mathematics 13 marks, other CS subjects 72 marks. Subject marks by year are one coaching analysis (GO Classes blog, 2023–2025; its 2025 figures are averages; it counts all maths, Discrete Maths included, as 10 / 13 / 12 marks). CS ran in two sessions in 2024–2026 and is in three for 2027 (tentative schedule), and analyses differ by subject, so use them only as a rough guide.",
            "Weights guide your time; any subject can carry more marks in 2027."]
     for i, t in enumerate(src, 19):
         so[f"A{i}"] = t; so[f"A{i}"].alignment = Alignment(wrap_text=True); so.merge_cells(f"A{i}:E{i}"); so.row_dimensions[i].height = 32

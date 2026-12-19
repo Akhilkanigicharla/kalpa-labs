@@ -23,61 +23,21 @@
   "exam_id": "gate-2027-cs",
   "exam": "GATE 2027 CS",
   "exam_te": "",
-  "event": "Exam day (all papers; CS ran in two sessions in 2024 to 2026 and you write only one; your date and session are on the admit card)",
+  "event": "Exam day (CS1 forenoon, CS2 afternoon; tentative CS schedule; your session is on the admit card)",
   "event_te": "",
   "status": "CONFIRMED",
   "date": "2027-02-06",
-  "source": "https://gate2027.iitm.ac.in/important_dates"
+  "source": "https://gate2027.iitm.ac.in/examination_schedule"
  },
  {
   "exam_id": "gate-2027-cs",
   "exam": "GATE 2027 CS",
   "exam_te": "",
-  "event": "Exam day (all papers; CS ran in two sessions in 2024 to 2026 and you write only one; your date and session are on the admit card)",
+  "event": "Exam day (CS3 forenoon; tentative CS schedule; your session is on the admit card)",
   "event_te": "",
   "status": "CONFIRMED",
   "date": "2027-02-07",
-  "source": "https://gate2027.iitm.ac.in/important_dates"
- },
- {
-  "exam_id": "gate-2027-cs",
-  "exam": "GATE 2027 CS",
-  "exam_te": "",
-  "event": "Exam day (all papers; CS ran in two sessions in 2024 to 2026 and you write only one; your date and session are on the admit card)",
-  "event_te": "",
-  "status": "CONFIRMED",
-  "date": "2027-02-13",
-  "source": "https://gate2027.iitm.ac.in/important_dates"
- },
- {
-  "exam_id": "gate-2027-cs",
-  "exam": "GATE 2027 CS",
-  "exam_te": "",
-  "event": "Exam day (all papers; CS ran in two sessions in 2024 to 2026 and you write only one; your date and session are on the admit card)",
-  "event_te": "",
-  "status": "CONFIRMED",
-  "date": "2027-02-14",
-  "source": "https://gate2027.iitm.ac.in/important_dates"
- },
- {
-  "exam_id": "gate-2027-cs",
-  "exam": "GATE 2027 CS",
-  "exam_te": "",
-  "event": "Exam day (all papers; CS ran in two sessions in 2024 to 2026 and you write only one; your date and session are on the admit card)",
-  "event_te": "",
-  "status": "CONFIRMED",
-  "date": "2027-02-20",
-  "source": "https://gate2027.iitm.ac.in/important_dates"
- },
- {
-  "exam_id": "gate-2027-cs",
-  "exam": "GATE 2027 CS",
-  "exam_te": "",
-  "event": "Exam day (all papers; CS ran in two sessions in 2024 to 2026 and you write only one; your date and session are on the admit card)",
-  "event_te": "",
-  "status": "CONFIRMED",
-  "date": "2027-02-21",
-  "source": "https://gate2027.iitm.ac.in/important_dates"
+  "source": "https://gate2027.iitm.ac.in/examination_schedule"
  },
  {
   "exam_id": "gate-2027-cs",

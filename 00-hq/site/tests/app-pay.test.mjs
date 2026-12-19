@@ -3,9 +3,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
-import { createOrder, verifyPayment, payPage, product, unlockSig, signature } from "../netlify/functions/_apps/pay-core.mjs";
+import { createOrder, verifyPayment, payPage, product, unlockSig, signature, checkUnlock, restoreUnlock, ready, unlockKey } from "../netlify/functions/_apps/pay-core.mjs";
 
-const env = { RAZORPAY_KEY_ID: "rzp_test_abc123", RAZORPAY_KEY_SECRET: "s3cret" };
+const UK = "u".repeat(40); // APP_UNLOCK_SECRET in tests
+const env = { RAZORPAY_KEY_ID: "rzp_test_abc123", RAZORPAY_KEY_SECRET: "s3cret", APP_UNLOCK_SECRET: UK };
+const rzpOnly = { RAZORPAY_KEY_ID: "rzp_test_abc123", RAZORPAY_KEY_SECRET: "s3cret" };
 let n = 0;
 const ip = () => `10.0.0.${++n}`; // a new visitor per test so the per-IP brake never trips by accident
 const post = (body) => new Request("https://x/apps/api/order", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
@@ -27,9 +29,11 @@ function fakeRzp({ order, payment } = {}) {
   return f;
 }
 
-test("catalog: prices Akhil approved on 12 Dec, only the photo (India) offer on sale", () => {
+const noNet = async () => new Response("{}", { status: 503 });   // the payment company is not reachable in these checks
+
+test("catalog: prices Akhil approved on 12 Dec; photo offers on sale (abroad waits for PayPal keys)", () => {
   assert.equal(product("photo-in").amount, 9900); assert.equal(product("photo-in").currency, "INR"); assert.equal(product("photo-in").on_sale, true);
-  assert.equal(product("photo-intl").amount, 499); assert.equal(product("photo-intl").currency, "USD"); assert.equal(product("photo-intl").on_sale, false);
+  assert.equal(product("photo-intl").amount, 499); assert.equal(product("photo-intl").currency, "USD"); assert.equal(product("photo-intl").on_sale, true); // PayPal, off until its keys exist
   assert.equal(product("naming-kit").amount, 19900); assert.equal(product("naming-kit").on_sale, false);
   assert.equal(product("kids-pack").amount, 999); assert.equal(product("kids-pack").currency, "USD"); assert.equal(product("kids-pack").on_sale, false);
   assert.equal(product("__proto__"), null); assert.equal(product("nope"), null);
@@ -77,7 +81,9 @@ test("verify: right signature + captured payment of the right amount gives a sig
   assert.equal(j.paid, true);
   assert.equal(j.unlock.item, "photo"); assert.equal(j.unlock.pid, "pay_XYZ789");
   assert.equal(j.unlock.exp, Date.UTC(2026, 11, 12) + 30 * 86400000);
-  assert.equal(j.unlock.sig, unlockSig(j.unlock, env.RAZORPAY_KEY_SECRET));
+  assert.equal(j.unlock.sig, unlockSig(j.unlock, UK));
+  assert.match(j.unlock.sig, /^[a-f0-9]{64}$/);
+  assert.match(j.message, /Payment complete/);
   assert.equal(j.back, "/apps/photo/");
   // the formula is Razorpay's: HMAC-SHA256(order_id|payment_id, key_secret)
   assert.equal(signature("o", "p", "k"), createHmac("sha256", "k").update("o|p").digest("hex"));
@@ -137,4 +143,96 @@ test("pay page: off-sale item shows why, takes no money, loads no checkout scrip
 test("pay page: USD price shows in dollars", async () => {
   const html = await payPage("kids-pack", { env, nonce: "N", ip: ip() }).text();
   assert.match(html, /\$9\.99/);
+});
+
+// ---- audit 17 Dec 2026, fix 1 + 2: server-signed unlock, checked by the server; restore by payment ID ----
+const chk = (unlock) => new Request("https://x/apps/api/unlock", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ unlock }) });
+const rst = (body) => new Request("https://x/apps/api/restore", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+const NOW = Date.UTC(2026, 11, 12);
+
+async function realUnlock() {
+  const r = await verifyPayment(post(verifyBody()), { env, fetchImpl: fakeRzp(), ip: ip(), now: NOW });
+  return (await r.json()).unlock;
+}
+
+test("one payment setup: the existing Razorpay keys switch the apps on, no extra secret; no keys means no money taken", async () => {
+  assert.equal(ready(rzpOnly), true, "the Razorpay keys already in Netlify are enough (18 Dec 2026)");
+  assert.equal(ready(env), true);
+  const derived = unlockKey(rzpOnly);
+  assert.match(derived, /^[a-f0-9]{64}$/); assert.notEqual(derived, rzpOnly.RAZORPAY_KEY_SECRET);
+  assert.equal(unlockKey(rzpOnly), derived, "stable across function copies");
+  assert.equal(unlockKey({ ...rzpOnly, APP_UNLOCK_SECRET: "short" }), derived, "a short secret is ignored");
+  assert.equal(unlockKey(env), UK, "a set APP_UNLOCK_SECRET still wins");
+  const none = {};
+  const f = fakeRzp();
+  assert.equal((await createOrder(post({ item: "photo-in", age: "yes" }), { env: none, fetchImpl: f, ip: ip() })).status, 503);
+  assert.equal((await verifyPayment(post(verifyBody()), { env: none, fetchImpl: f, ip: ip() })).status, 503);
+  assert.equal((await restoreUnlock(rst({ payment_id: "pay_XYZ789", unlocks: "photo" }), { env: none, fetchImpl: f, ip: ip() })).status, 503);
+  assert.equal((await checkUnlock(chk({ item: "photo", pid: "pay_XYZ789", exp: NOW, sig: "a".repeat(64) }), { env: none, fetchImpl: noNet, ip: ip() })).status, 503);
+  assert.equal(f.calls.length, 0);
+  const html = await payPage("photo-in", { env: none, nonce: "N", ip: ip() }).text();
+  assert.match(html, /Payments open soon/);
+  assert.doesNotMatch(html, /checkout\.razorpay\.com/); assert.doesNotMatch(html, /id="rpid"/);
+});
+
+test("unlock check: a real unlock passes; the audit's hand-typed line and old-style or edited unlocks are refused", async () => {
+  const u = await realUnlock();
+  const ok = await (await checkUnlock(chk(u), { env, fetchImpl: noNet, ip: ip(), now: NOW })).json();
+  assert.deepEqual(ok, { ok: true, item: "photo", exp: u.exp });
+  // the exact line from the audit (row 6): any 32 hex chars and exp 0 used to give clean photos for ever
+  const typed = await checkUnlock(chk({ item: "photo", pid: "pay_AAAAAA", exp: 0, sig: "0".repeat(32) }), { env, fetchImpl: noNet, ip: ip(), now: NOW });
+  assert.equal(typed.status, 400);
+  for (const bad of [
+    { ...u, sig: "0".repeat(64) },                                  // made-up signature
+    { ...u, exp: u.exp + 365 * 86400000 },                          // end date pushed out
+    { ...u, pid: "pay_SOMEONE1" },                                  // another payment ID
+    { ...u, item: "naming-kit" },                                   // another app
+    { ...u, sig: createHmac("sha256", "s3cret").update(`photo|${u.pid}|${u.exp}`).digest("hex") }, // signed with the Razorpay secret
+  ]) assert.deepEqual(await (await checkUnlock(chk(bad), { env, fetchImpl: noNet, ip: ip(), now: NOW })).json(), { ok: false });
+  // exp 0 ("no end") is refused for a 30-day offer even when signed with the right key
+  const forever = { item: "photo", pid: "pay_XYZ789", exp: 0 }; forever.sig = unlockSig(forever, UK);
+  assert.equal((await (await checkUnlock(chk(forever), { env, fetchImpl: noNet, ip: ip(), now: NOW })).json()).ok, false);
+  // a lifetime offer (naming kit, days 0) may have exp 0
+  const kit = { item: "naming-kit", pid: "pay_XYZ789", exp: 0 }; kit.sig = unlockSig(kit, UK);
+  assert.equal((await (await checkUnlock(chk(kit), { env, fetchImpl: noNet, ip: ip(), now: NOW })).json()).ok, true);
+  const old = await (await checkUnlock(chk(u), { env, fetchImpl: noNet, ip: ip(), now: u.exp + 1 })).json();
+  assert.equal(old.ok, false); assert.equal(old.expired, true);
+  assert.equal((await checkUnlock(new Request("https://x/", { method: "GET" }), { env, fetchImpl: noNet, ip: ip() })).status, 405);
+});
+
+test("restore by payment ID gives the same unlock the payment gave; refuses other apps, unknown IDs, pending and ended payments", async () => {
+  const u = await realUnlock();
+  const r = await restoreUnlock(rst({ payment_id: " pay_XYZ789 ", unlocks: "photo" }), { env, fetchImpl: fakeRzp(), ip: ip(), now: NOW });
+  assert.equal(r.status, 200);
+  const j = await r.json();
+  assert.deepEqual(j.unlock, u); assert.equal(j.paid, true); assert.equal(j.back, "/apps/photo/");
+  assert.equal((await restoreUnlock(rst({ payment_id: "pay_XYZ789", unlocks: "naming-kit" }), { env, fetchImpl: fakeRzp(), ip: ip(), now: NOW })).status, 409);
+  assert.equal((await restoreUnlock(rst({ payment_id: "pay_XYZ789", unlocks: "photo" }), { env, fetchImpl: fakeRzp({ payment: { amount: 100 } }), ip: ip(), now: NOW })).status, 409);
+  assert.equal((await restoreUnlock(rst({ payment_id: "pay_XYZ789", unlocks: "photo" }), { env, fetchImpl: fakeRzp({ payment: { status: "authorized" } }), ip: ip(), now: NOW })).status, 202);
+  const paid = Date.UTC(2026, 10, 1) / 1000;
+  assert.equal((await restoreUnlock(rst({ payment_id: "pay_XYZ789", unlocks: "photo" }), { env, fetchImpl: fakeRzp({ payment: { created_at: paid } }), ip: ip(), now: NOW })).status, 410);
+  const missing = async () => new Response(JSON.stringify({ error: { code: "BAD_REQUEST_ERROR" } }), { status: 400 });
+  assert.equal((await restoreUnlock(rst({ payment_id: "pay_NOPE123", unlocks: "photo" }), { env, fetchImpl: missing, ip: ip(), now: NOW })).status, 404);
+  assert.equal((await restoreUnlock(rst({ payment_id: "order_1234567", unlocks: "photo" }), { env, fetchImpl: fakeRzp(), ip: ip() })).status, 400);
+  assert.equal((await restoreUnlock(rst({ payment_id: "pay_XYZ789", unlocks: "zzz" }), { env, fetchImpl: fakeRzp(), ip: ip() })).status, 400);
+  const who = ip(); let last;
+  for (let i = 0; i < 12; i++) last = await restoreUnlock(rst({ payment_id: "pay_XYZ789", unlocks: "photo" }), { env, fetchImpl: fakeRzp(), ip: who, now: NOW });
+  assert.equal(last.status, 429, "restore tries are slowed down");
+});
+
+test("pay page: Kalpa tokens, fonts and tap feedback; payment-complete block; restore box", async () => {
+  const r = payPage("photo-in", { env, nonce: "N0nce", ip: ip() });
+  const html = await r.text(), csp = r.headers.get("content-security-policy");
+  assert.match(html, /<link rel="stylesheet" href="\/apps\/tokens\.css">/);
+  assert.match(html, /<link rel="stylesheet" href="\/tap\.css">/);
+  assert.match(html, /<script nonce="N0nce" src="\/tap\.js" defer><\/script>/);
+  assert.match(html, /url\(\/fonts\/anek-latin-latin-600-normal\.woff\)/);
+  assert.doesNotMatch(html, /system-ui/, "no own font stack");
+  assert.match(csp, /style-src 'self'/);
+  assert.match(html, /id="done" hidden/); assert.match(html, /Payment complete/); assert.match(html, /Save your photo now/);
+  assert.match(html, /Receipt: Razorpay emails it/);
+  assert.match(html, /id="rpid"/); assert.match(html, /\/apps\/api\/restore/);
+  // an item off sale still lets a past buyer restore, but takes no new money
+  const off = await payPage("naming-kit", { env, nonce: "N", ip: ip() }).text();
+  assert.match(off, /id="rpid"/); assert.doesNotMatch(off, /checkout\.razorpay\.com/); assert.doesNotMatch(off, /id="pay"/);
 });

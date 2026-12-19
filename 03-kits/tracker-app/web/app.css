@@ -202,7 +202,7 @@ dialog::backdrop{background:color-mix(in srgb,#000 45%,transparent)}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .welcome{outline:none;position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 24px) 20px calc(env(safe-area-inset-bottom,0px) + 20px);overflow:auto}
 .welcome .w-in{max-width:520px;width:100%;margin:auto;display:flex;flex-direction:column;gap:18px}
-.welcome h1{font-size:32px}
+.welcome .w-t{font-size:32px}   /* one h1 per screen (the exam name in the header); welcome titles are h2 (audit 17 Dec 2026) */
 .welcome p{font-size:18px;color:var(--muted)}
 .steps{display:flex;gap:6px}
 .steps i{height:6px;flex:1;border-radius:3px;background:var(--soft)}
@@ -222,7 +222,11 @@ dialog::backdrop{background:color-mix(in srgb,#000 45%,transparent)}
 .nf{padding:0;display:grid;place-items:center;min-height:100dvh}
 .nf-in{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px}
 .nf-in h1{font-size:30px}
-.pick{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.pick-brand{margin:0;font-size:14px;font-weight:600;color:var(--accent)}
+.pick-sub{margin:0;max-width:34ch;color:var(--muted)}
+.pick-foot{margin:8px 0 0;font-size:14px;color:var(--muted);line-height:1.6}
+.pick-foot a{display:inline-block;min-height:44px;line-height:44px;color:var(--accent)}
+.pick{width:min(100%,420px);list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
 .pick a{display:flex;align-items:center;min-height:52px;padding:0 16px;border-radius:var(--r-m);background:var(--panel);box-shadow:0 0 0 1px var(--rule);text-decoration:none;color:var(--fg);font-weight:600}
 
 @media (hover:hover) and (pointer:fine){

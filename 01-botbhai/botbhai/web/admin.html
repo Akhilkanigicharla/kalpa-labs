@@ -98,7 +98,7 @@ ul.invs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;ga
 .signin{display:flex;flex-direction:column;gap:12px}
 .signin p{margin:0;color:var(--muted)}
 .inline{display:flex;gap:8px}.inline input{flex:1;min-width:0;min-height:44px;border:1px solid var(--rule);background:var(--panel);border-radius:var(--r-s);padding:8px 12px;font-size:15px}
-.toast{position:fixed;left:16px;right:16px;bottom:16px;margin:0 auto;max-width:520px;background:var(--hero);color:var(--hero-fg);border-radius:var(--r-m);padding:12px 16px;box-shadow:var(--shadow);font-size:14px}
+.toast{position:fixed;left:16px;right:16px;bottom:16px;margin:0 auto;max-width:520px;background:var(--hero);color:var(--hero-fg);border-radius:var(--r-m);padding:12px 16px;box-shadow:var(--shadow);font-size:14px}body:has(.toast:not([hidden])){padding-bottom:80px}
 footer{color:var(--muted);font-size:12.5px;text-align:center}
 @media (max-width:420px){.row2{grid-template-columns:minmax(0,1fr)}}
 #key[aria-invalid=true]{border-color:var(--warn);box-shadow:0 0 0 2px var(--warn)}
@@ -136,7 +136,7 @@ footer{color:var(--muted);font-size:12.5px;text-align:center}
 
   <section class="card signin" id="signin" hidden aria-labelledby="signin-h">
     <h2 id="signin-h" data-t="open">Open admin</h2>
-    <p data-t="keyhelp">Paste your Kalpa admin key (the BILLING_ADMIN_KEY you saved in Netlify). It stays on this phone only.</p>
+    <p data-t="keyhelp">Paste your Kalpa admin key (the BILLING_ADMIN_KEY you saved in Netlify). It is forgotten when you close this tab.</p>
     <form id="signin-form" class="inline">
       <label class="sr" for="key">Admin key</label>
       <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="Admin key" required>

@@ -32,6 +32,7 @@ import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
@@ -65,7 +66,8 @@ BANNED_HOSTS = [
 STORE_HOSTS = ["amazon.in", "amzn.to", "amzn.in", "flipkart.com", "fkrt.it", "fktr.in", "myntra.com", "ajio.com",
                "earnkaro.com", "ekaro.in", "bankkaro.com",
                "tatacliq.com", "boat-lifestyle.com",  # added 13 Dec 2026: Cuelinks pages allow social/Telegram
-               "clnk.in", "linksredirect.com"]  # Cuelinks links from affiliate.py, which checks they land on the same product
+               "clnk.in", "linksredirect.com",  # Cuelinks links from affiliate.py, which checks they land on the same product
+               "kalpalabs.dpdns.org"]  # only /go/<code> (Kalpa's short link to clnk.in), see link_problem
 REQUIRED_COLUMNS = ["id", "post_at", "text", "link", "price", "price_as_of"]
 
 
@@ -167,6 +169,9 @@ def link_problem(url: str, hosts: list[str] | None = STORE_HOSTS) -> str:
         return "link needs a real host name"
     if hosts is not None and not any(host == h or host.endswith("." + h) for h in hosts):
         return f"links to {host} are not allowed; stores: {', '.join(hosts)}"
+    if hosts is not None and host.endswith("kalpalabs.dpdns.org") and (
+            host != "kalpalabs.dpdns.org" or u.query or u.fragment or not re.fullmatch(r"/go/[A-Za-z0-9]{3,16}", u.path)):
+        return "on Kalpa's own site only /go/<code> short links may be posted"
     return ""
 
 
@@ -211,14 +216,68 @@ def due(deals: list[Deal], sent: set[str], now: datetime) -> tuple[list[Deal], l
     return to_post, too_late
 
 
-def telegram_send(token: str, chat_id: str, text: str) -> dict:
+BUTTON = "🛒 ఆఫర్ చూడండి / Open the offer"
+
+
+# Short links from the affiliate network or the store itself, safe to show as text (they never carry tracking junk).
+SHORT_HOSTS = ("kalpalabs.dpdns.org", "clnk.in", "amzn.to", "ekaro.in", "fkrt.it", "fktr.in")
+
+
+def is_short(url: str) -> bool:
+    host = (urllib.parse.urlsplit(url).hostname or "").lower()
+    return any(host == h or host.endswith("." + h) for h in SHORT_HOSTS) and len(url) <= 48 and not link_problem(url)
+
+
+def shape(text: str) -> dict:
+    """17 Dec 2026: posts showed 200-character tracking links as raw text. When the last line is the deal link alone, it
+    becomes a tap button and the preview card instead; the text keeps every disclosure line. A short link (Akhil, 17 Dec:
+    "shorten the url and paste it with products") also stays in the text under the product, so it can be copied and
+    shared. Anything else goes as is."""
+    lines = text.rstrip("\n").split("\n")
+    last = lines[-1].strip() if lines else ""
+    if len(lines) < 2 or not re.fullmatch(r"https://\S+", last) or link_problem(last):
+        return {"text": text}
+    body = "\n".join(lines[:-1]).rstrip()
+    if is_short(last):
+        body += "\n🔗 " + last
+    return {"text": body,
+            "reply_markup": json.dumps({"inline_keyboard": [[{"text": BUTTON, "url": last}]]}),
+            "link_preview_options": json.dumps({"url": last, "prefer_large_media": True})}
+
+
+def telegram_send(token: str, chat_id: str, text: str, opener=None, sleep=None, tries: int = 3) -> dict:
+    """Send once; on Telegram's 429 (waits its retry_after, at most 30 s) or a 5xx or network error, try again up to
+    `tries` times with backoff (17 Dec 2026 audit: a busy moment lost the post). A 4xx other than 429 is final."""
+    import time
+    opener = opener or urllib.request.urlopen
+    sleep = sleep or time.sleep
     url = f"https://api.telegram.org/bot{token}/sendMessage"
-    body = urllib.parse.urlencode({"chat_id": chat_id, "text": text}).encode()
-    with urllib.request.urlopen(urllib.request.Request(url, data=body), timeout=20) as r:
-        reply = json.loads(r.read().decode())
-    if not reply.get("ok"):
-        raise RuntimeError(f"Telegram said no: {reply.get('description', 'unknown error')}")
-    return reply
+    body = urllib.parse.urlencode({"chat_id": chat_id, **shape(text)}).encode()
+    last = "unknown error"
+    for n in range(tries):
+        try:
+            with opener(urllib.request.Request(url, data=body), timeout=20) as r:
+                reply = json.loads(r.read().decode())
+        except urllib.error.HTTPError as e:
+            try:
+                reply = json.loads(e.read().decode() or "{}")
+            except ValueError:
+                reply = {}
+            last = reply.get("description") or f"HTTP {e.code}"
+            if e.code != 429 and e.code < 500:
+                break
+            wait = (reply.get("parameters") or {}).get("retry_after") or 2 ** n
+            sleep(min(float(wait), 30))
+            continue
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            last = f"no answer ({type(e).__name__})"
+            sleep(2 ** n)
+            continue
+        if reply.get("ok"):
+            return reply
+        last = reply.get("description", "unknown error")
+        break
+    raise RuntimeError(f"Telegram said no: {last}")
 
 
 def run(queue: Path, sent_path: Path, now: datetime, live: bool, send=None, out=print) -> dict:

@@ -100,7 +100,7 @@ def test_dist_is_fresh_and_the_deployed_copy_matches(tmp_path):
     delivery line or the Telugu font. dist must equal a fresh build, and the site copy must equal dist byte for byte."""
     out, pages = S.build(tmp_path / "dist")
     site = ROOT / "00-hq" / "site" / "kits"
-    for p in pages + ["tap.css", "tap.js"] + [f"fonts/{f.name}" for f in (out / "fonts").iterdir()]:
+    for p in pages + ["tap.css", "tap.js", *S.ICONS] + [f"fonts/{f.name}" for f in (out / "fonts").iterdir()]:
         fresh = (out / p).read_bytes()
         assert (S.DIST / p).read_bytes() == fresh, f"{p}: dist is stale, run python3 03-kits/shop/build_shop.py"
         assert (site / p).read_bytes() == fresh, f"{p}: copy 03-kits/shop/dist/{p} to 00-hq/site/kits/{p}"
@@ -168,13 +168,13 @@ def test_shop_under_a_sub_path_keeps_its_links_inside_it(tmp_path):
 def test_a175_age_tick_before_every_pay_link_and_privacy_line(monkeypatch, tmp_path, site):
     for p in site[1]:  # every page, even before payment links exist: under-18 line + privacy link, no trackers
         h = html(site, p)
-        assert "A parent or guardian buys for you" in h and 'href="https://kits.example.org/privacy.html#kits"' in h, p
+        assert "A parent or guardian buys for you" in h and 'href="https://kits.example.org/privacy#kits"' in h, p
         assert not re.search(r"gtag|googletagmanager|umami|plausible|facebook\.net|clarity\.ms", h, re.I), p
     monkeypatch.setitem(S.CFG, "pay_url", {"kit": "https://rzp.example/kit", "bundle": "https://rzp.example/b", "institute": "https://rzp.example/i"})
     out, pages = S.build(tmp_path / "d", "https://example.org/kits")
     for p in pages:
         h = (out / p).read_text(encoding="utf-8")
-        assert 'href="https://example.org/privacy.html#kits"' in h, p
+        assert 'href="https://example.org/privacy#kits"' in h, p
         for m in re.finditer(r'<a class="btn pay" href="https://rzp\.example/', h):  # each pay link sits right after its own unticked box
             before = h[:m.start()]
             box = before.rfind('<input type="checkbox" class="agechk"')
@@ -265,7 +265,8 @@ def test_checkout_price_list_matches_the_shop():
 
 def test_razorpay_pay_page_at_390_light_and_dark(tmp_path):
     """The checkout page the kit buttons open (00-hq/site/netlify/functions/_kits/pay-core.mjs), as a buyer's phone shows it:
-    no sideways scroll, taps >= 44 px, Pay stays off until the 18+ box is ticked. Razorpay's script is blocked here."""
+    no sideways scroll, taps >= 44 px, Pay stays off until a real email is typed and the 18+ box is ticked.
+    Razorpay's script is blocked here. (Test buy 13 Dec 2026: Razorpay's window asked no email, so our page asks.)"""
     from playwright.sync_api import sync_playwright
     core = ROOT / "00-hq" / "site" / "netlify" / "functions" / "_kits" / "pay-core.mjs"
     js = (f"import {{ payPage }} from {json.dumps(core.as_uri())};"
@@ -282,13 +283,20 @@ def test_razorpay_pay_page_at_390_light_and_dark(tmp_path):
             pg.set_content(html, wait_until="load")
             if pg.evaluate("document.documentElement.scrollWidth") > 390:
                 bad.append(f"[{scheme}] sideways scroll")
-            for sel in ("label", "#pay", "a.back"):
+            for sel in ("#email", "label[for=age], label:has(#age)", "#pay", "a.back"):
                 h = pg.eval_on_selector(sel, "e => e.getBoundingClientRect().height")
                 if h < 44:
                     bad.append(f"[{scheme}] {sel} is {h}px tall")
             if not pg.is_disabled("#pay"):
                 bad.append(f"[{scheme}] Pay works before the 18+ tick")
             pg.tap("#age")
+            if not pg.is_disabled("#pay"):
+                bad.append(f"[{scheme}] Pay works with no email")
+            pg.fill("#email", "name@gmail")
+            pg.eval_on_selector("#email", "e => e.blur()")
+            if not pg.is_disabled("#pay") or "incomplete" not in pg.inner_text("#emhint"):
+                bad.append(f"[{scheme}] a half-typed email is not caught")
+            pg.fill("#email", "name@gmail.com")
             if pg.is_disabled("#pay"):
                 bad.append(f"[{scheme}] Pay still off after the tick")
             pg.tap("#pay")          # Razorpay's script is blocked, so the buyer must get a plain message, not a dead button

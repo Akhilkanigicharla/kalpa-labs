@@ -1,0 +1,10 @@
+/* welcome page: v2.6 Lantern, the same cards as the settings page, numbered steps with room to breathe */
+.steps { margin: 0; padding-left: 20px; display: grid; gap: 16px; }
+.steps li { display: block; background: none; border: 0; padding: 0; }
+.steps .row { margin-top: 8px; }
+.steps .primary { width: auto; padding: 0 24px; margin-top: 0; }
+.privacy { margin: 16px 0 32px; }
+/* v2.4 payment complete page */
+.done h2 .tick { color: var(--ok); margin-right: 6px; }
+.done { border-top: 3px solid var(--ok); }
+.steps li::marker { font: 560 17px var(--f-display); color: var(--accent-ink); }

@@ -15,6 +15,9 @@
  const NS='http://www.w3.org/2000/svg', KV=['var(--kv-c2)','var(--kv-c3)','var(--kv-c0)','var(--kv-c4)','var(--kv-c1)','var(--kv-c5)','var(--kv-c6)','var(--kv-c7)'];
  const s=(tag,a,p)=>{const e=document.createElementNS(NS,tag); for(const k in a) e.setAttribute(k,a[k]); if(p) p.append(e); return e;};
  const h=(tag,cls,t)=>{const e=document.createElement(tag); if(cls) e.className=cls; if(t!=null) e.textContent=t; return e;};
+ // UX 20 (17 Dec audit): a failed box says so and offers Retry, never a dead end
+ const failBox=(...ids)=>{const x=h('div','kx-fail',"Couldn't load this."); const b=h('button','kx-btn','Retry'); b.type='button';
+  b.addEventListener('click',()=>{b.disabled=true; b.textContent='Loading…'; ids.forEach(id=>{try{dash.refresh(id);}catch(_){}});}); x.append(b); return x;};
  const reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
  const css=document.createElement('style');
  css.textContent=`
@@ -37,7 +40,7 @@
  function draw(){
   const card=document.getElementById('realtree'); if(!card) return;
   const d=dash.data('tree_worlds'), box=document.getElementById('rt-svg'), list=document.getElementById('rt-list'), sum=document.getElementById('rt-sum');
-  if(d.status!=='ok'){ if(d.status==='error') box.replaceChildren(h('div','kx-fail','Failed to load')); return; }
+  if(d.status!=='ok'){ if(d.status==='error') box.replaceChildren(failBox('roadmap')); return; }
   const rows=Object.fromEntries(d.data.map(r=>[r.world,r])), all=d.data.reduce((a,r)=>({done:a.done+r.done,total:a.total+r.total,week:a.week+r.week}),{done:0,total:0,week:0});
   sum.replaceChildren(); const t1=h('span',null,String(all.done)); t1.setAttribute('data-source','tree_worlds'); t1.setAttribute('data-field','done');
   sum.append(t1,document.createTextNode(` of ${all.total} roadmap items finished across 9 worlds · ${all.week} in the last 7 days (gold leaves; +N on a branch = finished this week).`));

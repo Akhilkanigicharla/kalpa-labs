@@ -16,13 +16,16 @@ const ENUMS = {
   scope: ["all", "window", "selected", "here", "new"],
   where: ["popup", "options", "menu", "shortcut", "banner", "toast"],
   format: ["onetab", "sessionbuddy", "toby", "pocket", "edge", "bookmarks", "urls", "tablifeboat", "csv", "markdown", "unknown"],
-  kind: ["md", "txt", "csv", "json"],
+  kind: ["md", "txt", "csv", "json", "html"],
   feature: ["history", "daily_file", "drive", "cleanup", "timeline", "lock", "verify"],
   plan: ["free", "trial", "pro"],
   bill: ["week", "month", "year", "lifetime"],
   topic: ["bug", "idea", "pro", "praise", "other"],
   section: ["sessions", "trash", "find", "import", "file", "auto", "pro", "priv", "tidy", "diff"],
   reason: ["restart", "update", "chrome-update"],
+  // v2.6 error counts (opt-in like everything here): which part failed and a fixed reason word, never the error text
+  area: ["snapshot", "drive_backup", "drive_sync", "daily_file"],
+  fail: ["signed-out", "offline", "quota", "busy", "server", "bad", "disk_full", "too_big", "unknown"],
 } as const;
 type EnumKey = keyof typeof ENUMS;
 const NUMS = ["tabs", "groups", "windows", "sessions", "starred", "closed", "days", "rating", "hits", "trial_left"] as const;
@@ -32,12 +35,13 @@ export const EVENTS: Record<string, readonly (EnumKey | NumKey | "ok")[]> = {
   popup_opened: [], options_opened: ["section"],
   saved: ["scope", "where", "tabs", "groups", "windows"], saved_closed: ["scope", "tabs", "closed"],
   restored: ["scope", "where", "tabs", "ok"], tab_opened: ["where"], session_opened: ["where", "tabs"],
-  searched: ["where", "hits"], starred: ["ok"], copied_links: ["tabs"], renamed: [], deleted: ["where"], undo: [],
+  searched: ["where", "hits"], starred: ["ok"], copied_links: ["tabs"], renamed: [], note_saved: [], pro_activated: [], deleted: ["where"], undo: [],
   imported: ["format", "tabs", "sessions"], exported: ["kind"], backup_restored: ["sessions"],
   edited: [], pro_feature: ["feature"], trial_started: ["days"], trial_ended: [],
   upgrade_viewed: ["plan", "trial_left"], upgrade_clicked: ["bill", "plan"],
   banner_shown: ["reason"], rate_asked: [], rate_answered: ["ok"], feedback_opened: ["where"],
   insights_answered: ["ok"],
+  error: ["area", "fail"],
 };
 
 export type Props = Record<string, string | number | boolean>;
@@ -108,4 +112,14 @@ export function cleanFeedback(f: { rating?: unknown; topic?: unknown; text?: unk
     email = e;
   }
   return { ok: true, value: { rating, topic, text, email } };
+}
+
+/** v2.6: the fixed reason word for a failure (the error's own text never leaves the computer). */
+export function failWord(e: unknown): (typeof ENUMS)["fail"][number] {
+  const kind = (e as { kind?: unknown; name?: unknown })?.kind;
+  if ((e as { name?: unknown })?.name === "DriveError" && typeof kind === "string" && (ENUMS.fail as readonly string[]).includes(kind)) return kind as (typeof ENUMS)["fail"][number];
+  const name = (e as { name?: unknown })?.name; const msg = e instanceof Error ? e.message : "";
+  if (name === "QuotaExceededError" || /quota/i.test(msg)) return "disk_full";
+  if (/more than [\d,]+ (tabs|sessions)|too (big|large)/i.test(msg)) return "too_big";
+  return "unknown";
 }

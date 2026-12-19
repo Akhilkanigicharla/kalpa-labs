@@ -87,7 +87,7 @@ def test_build_every_exam(site):
     gate = json.loads((out / "gate-2027-cs" / "kit.json").read_text(encoding="utf-8"))
     assert [d["date"] for d in gate["dates"] if d["exam"]][0] == "2027-02-06"
     win = [d for d in gate["dates"] if d.get("end")]
-    assert len(gate["dates"]) == 3 and len(win) == 1 and win[0]["end"] == "2027-02-21"     # six same-worded exam days -> one window row; plus city allotment and result
+    assert len(gate["dates"]) == 4 and not win and [d["date"] for d in gate["dates"] if d["exam"]] == ["2027-02-06", "2027-02-07"]   # CS papers only (tentative CS schedule, 14 Dec 2026); plus city allotment and result
     assert tg["lang"] == "te" and gate["lang"] == "en"                              # Telugu first for TS/AP kits
     assert all(json.loads((out / i / "kit.json").read_text(encoding="utf-8"))["lang"] == "te" for i in ids if re.match(r"(tgpsc|appsc|tslprb|ts|tg|ap)-", i))
     assert gate["contact"] == build.contact()["email"]
@@ -146,6 +146,7 @@ def test_no_foreign_words_reach_the_student():
         extra = json.dumps([kit.get("guide"), kit.get("plan"), kit.get("x"), [t.get("mem") for t in kit["topics"]]], ensure_ascii=False)
         extra = extra.replace("పాకిస్తాన్, ఆఫ్ఘనిస్తాన్, చైనా, నేపాల్", "")   # India's neighbours in a geography note: a map fact, not a study-method label
         extra = extra.replace("చైనా: సన్ యట్-సేన్", "").replace("చైనాతో పంచశీల", "")   # TG TET syllabus lines name China (history facts, A418), not a study-method label
+        extra = extra.replace("ఈజిప్టు, చైనా (హువాంగ్ హో)", "").replace("పంచశీల: చైనాతో", "").replace("ఫ్రాన్స్, రష్యా, చైనా)", "")   # TS DSC SGT notes: river civilisations, Panchsheel, UN veto members (history facts)
         assert not bad.search(extra), (e["id"], bad.search(extra).group(0))
     app = (HERE / "web/app.js").read_text(encoding="utf-8")
     assert "_o'" not in app and "ROLE_O" not in app             # no "where it comes from" line is drawn
@@ -174,7 +175,7 @@ def test_window_end_rows_are_not_exam_days():
     kits = {k["id"]: k for k in build.exams()}
     assert not [x for x in kits["ssc-chsl"]["dates"] if x["exam"]]
     assert [x["date"] for x in kits["tg-tet"]["dates"] if x["exam"]] == ["2027-01-03"]
-    assert [(x["date"], x.get("end")) for x in kits["gate-2027-cs"]["dates"] if x["exam"]] == [("2027-02-06", "2027-02-21")]
+    assert [(x["date"], x.get("end")) for x in kits["gate-2027-cs"]["dates"] if x["exam"]] == [("2027-02-06", None), ("2027-02-07", None)]   # the GATE family's other weekends are not CS days
 
 # ---------------------------------------------------------------- flows
 def test_first_run_today_tick_undo_streak_and_reload(site, browser):
@@ -466,7 +467,8 @@ def test_telugu_first_for_ts_kits(site, browser):
     _, url = site
     ctx, pg = phone(browser)
     pg.goto(url + "tgpsc-group-2/")
-    expect(pg.locator(".welcome h1")).to_have_text(re.compile("[ఀ-౿]"))      # first screen already in Telugu
+    expect(pg.locator(".welcome .w-t")).to_have_text(re.compile("[ఀ-౿]"))      # first screen already in Telugu
+    expect(pg.locator("h1")).to_have_count(1)                                   # one page heading during the welcome too (audit 17 Dec 2026)
     expect(pg.get_by_role("button", name="తెలుగు")).to_have_attribute("aria-pressed", "true")
     pg.get_by_role("button", name="English").click()                         # still changeable
     expect(pg.get_by_role("button", name="Next")).to_be_visible()
@@ -517,8 +519,8 @@ def test_gate_own_paper_day_overrides_official(site, browser):
     ctx, pg = phone(browser)
     start(pg, url)
     pg.get_by_role("button", name="More").click()
-    expect(pg.locator(".dates li")).to_have_count(3)                           # city allotment, one exam-window row, result (all official)
-    expect(pg.locator(".dates li").filter(has_text="–")).to_have_count(1)
+    expect(pg.locator(".dates li")).to_have_count(4)                           # city allotment, CS paper days 6 and 7 Feb (tentative CS schedule), result
+    expect(pg.locator(".dates li").filter(has_text="–")).to_have_count(0)      # two differently worded CS days: no window row
     pg.locator(".card").filter(has_text="My exam date").get_by_role("button").first.click()
     pg.locator("#dlg").get_by_label("My exam date").fill("2027-02-14"); pg.get_by_role("button", name="Save date").click()
     pg.get_by_role("button", name="Today").click()
@@ -677,7 +679,7 @@ def test_v3_data_in_every_kit(site):
             assert r["u"].startswith("https://") and r["t"], (f, r)
     g = json.loads((out / G2 / "kit.json").read_text(encoding="utf-8"))
     assert [p["m"] for p in g["papers"]] == [150, 150, 150, 150] and g["target"] == 63 and len(g["guide"]) >= 5
-    assert all(s["m"] == 50 for s in g["subjects"] if s["p"] > 0) and g["subjects"][0]["p"] == 0 and g["subjects"][0]["m"] == 0
+    assert all(s["m"] == 50 for s in g["subjects"] if s["p"] > 0) and g["subjects"][0]["p"] == 0 and g["subjects"][0]["m"] == 150   # Paper I has no sections: the whole paper, 150 marks
     assert all(it["en"] and it["te"] for sec in g["guide"] for it in sec["items"]), "every guide line needs English and Telugu"
     assert not re.search(r"interview 75|guarantee|100%", json.dumps(g["guide"]), re.I)
 
@@ -948,7 +950,7 @@ def test_plan_gives_a_topic_more_days_when_there_is_time(site, browser, scheme):
     pg.locator("nav button").nth(0).click(); set_date(pg, "2027-04-03")         # 120 days: 106 study days x 2 for 105 topics = 2 days each
     first = pg.locator(".task").first
     expect(first).to_contain_text("Day 1 of 2 · Try first, then learn"); name = first.locator(".tn").inner_text()
-    expect(pg.locator(".coach")).to_have_text("Today: 2 topics. Small steps, every day.")
+    expect(pg.locator(".coach")).to_have_text("Topics today: 2. Small steps, every day.")
     first.click(); pg.wait_for_timeout(350)
     expect(pg.locator(".task.done")).to_have_count(1); expect(pg.locator(".task")).to_have_count(2)   # not replaced by a third topic
     pg.clock.set_fixed_time("2026-12-05T09:00:00"); pg.reload()
@@ -965,7 +967,7 @@ def test_plan_gives_a_topic_more_days_when_there_is_time(site, browser, scheme):
     first.click(); pg.wait_for_timeout(350)
     pg.clock.set_fixed_time("2026-12-06T09:00:00"); pg.reload()
     expect(pg.locator(".task").first).to_contain_text("Revise · round 1 of 4"); expect(pg.locator(".task .tn").first).to_have_text(name)
-    expect(pg.locator(".coach")).to_contain_text("1 short revisions. Old ones first, then the new.")
+    expect(pg.locator(".coach")).to_contain_text("Short revisions: 1. Old ones first, then the new.")
     pg.locator(".how").first.click(); d = pg.locator("#dlg[open]")              # a studied topic: how to revise it
     expect(d).to_contain_text("Revision: old before new"); expect(d).to_contain_text("say the 5 points from memory")
     pg.get_by_role("button", name="Close").click()
@@ -1127,7 +1129,7 @@ def test_live_update_new_official_date_reaches_a_student_who_already_has_the_app
         assert link.get_attribute("href").startswith("https://websitenew.tgpsc.gov.in/") and link.get_attribute("rel") == "noopener noreferrer"
         expect(pg.locator(".hero")).to_contain_text("100"); expect(pg.locator(".hero")).to_contain_text("days to the exam")   # countdown and plan use it at once
         for b in card.locator("button, a").all():
-            box = b.bounding_box(); assert box["height"] >= 44 and box["x"] >= 0 and box["x"] + box["width"] <= 390
+            box = b.bounding_box(); assert round(box["height"], 2) >= 44 and box["x"] >= 0 and box["x"] + box["width"] <= 390   # CI Chromium gave 43.99997 px: float noise, not a short target
         no_sideways(pg)
         ctx.set_offline(True); pg.reload()                                      # offline next morning: the news and the date are still there
         expect(pg.locator(".card.live")).to_contain_text("14 Mar 2027"); expect(pg.locator(".hero")).to_contain_text("days to the exam")
@@ -1183,7 +1185,7 @@ def test_group3_and_ssc_cgl_carry_the_exam_guide_links_and_notes(site, browser):
     g3 = json.loads((out / "tgpsc-group-3" / "kit.json").read_text(encoding="utf-8")); cgl = json.loads((out / "ssc-cgl" / "kit.json").read_text(encoding="utf-8"))
     assert all(t.get("mem", {}).get("en") and t["mem"].get("te") for t in g3["topics"]) and len(g3["topics"]) == 46       # every official item has notes, both languages
     assert g3["target"] == 67 and g3["guide_checked"] == "2026-12-05" and len(g3["res"]["papers"]) == 2 and len(g3["res"]["read"]) == 5
-    assert len(cgl["res"]["channels"]) == 8 and len(cgl["res"]["papers"]) == 3 and cgl["target"] == 0                    # no target without numbers to base it on
+    assert len(cgl["res"]["channels"]) == 8 and len(cgl["res"]["papers"]) == 2 and cgl["target"] == 0                    # no target without numbers to base it on
     assert len(cgl["topics"]) == 126 and all(t.get("mem", {}).get("en") and t["mem"].get("te") for t in cgl["topics"])    # a split line carries its note on every portion
     two = [t for t in cgl["topics"] if t.get("part")]; assert len(two) == 17 and two[0]["mem"] == two[1]["mem"]
     for kit in (g3, cgl):

@@ -36,7 +36,7 @@ try {
   const mine = pg.locator(".sess", { has: pg.locator(".meta strong", { hasText: /^My work$/ }) }).first();
   if ((await mine.locator(".sess-toggle").getAttribute("aria-expanded")) !== "true") await mine.locator(".sess-toggle").click();
   await mine.locator(".act").first().waitFor();
-  for (const a of [1, 2]) { await pg.locator(".sess", { has: pg.locator(".meta strong", { hasText: /^My work$/ }) }).first().locator(".act").nth(a).click(); await pg.waitForTimeout(350); }
+  for (const a of [1, 3]) { await pg.locator(".sess", { has: pg.locator(".meta strong", { hasText: /^My work$/ }) }).first().locator(".act").nth(a).click(); await pg.waitForTimeout(350); }
   await pg.locator(".sess", { has: pg.locator(".meta strong", { hasText: /^My work$/ }) }).first().locator(".act.danger").click(); await pg.waitForTimeout(300); await grab(pg);
   await pg.click("#toast-btn"); await pg.waitForTimeout(400);
   await pg.click("#insights-yes").catch(() => {}); await pg.waitForTimeout(400); await grab(pg);
@@ -58,8 +58,15 @@ try {
   await pg.locator("#find").fill("Page 5"); await pg.waitForTimeout(500);
   await pg.locator("#trash button").first().click(); await pg.waitForTimeout(400);
   await pg.locator("details.what summary").click(); await pg.waitForTimeout(200); await grab(pg);
+  // v2.3 note editor (open, save with tags, then the tag chips) and the welcome page
+  { const ms = pg.locator(".sess", { has: pg.locator(".meta strong", { hasText: /^My work$/ }) }).first();
+    if ((await ms.locator(".sess-toggle").getAttribute("aria-expanded")) !== "true") await ms.locator(".sess-toggle").click();
+    await ms.locator(".act").nth(2).click(); await pg.waitForTimeout(300); await grab(pg);
+    await ms.locator(".note-form input").fill("work"); await ms.locator(".note-form button[type=submit]").click(); await pg.waitForTimeout(600); await grab(pg); }
   for (const v of ["hour", "yesterday", "morning"]) { await pg.selectOption("#diff-since", v); await pg.waitForTimeout(400); await grab(pg); }
   await pg.selectOption("#rest-after", "15"); await pg.waitForTimeout(300); await pg.selectOption("#restore-mode", "never"); await pg.waitForTimeout(300); await grab(pg);
+  await pg.goto(`chrome-extension://${id}/welcome.html`); await pg.waitForTimeout(900); await grab(pg);
+  await pg.screenshot({ path: path.join(out, `welcome-${L}.png`), fullPage: true });
   // feedback: empty, bad email, sent
   await pg.setViewportSize({ width: 390, height: 900 }); await pg.goto(`chrome-extension://${id}/feedback.html`); await pg.waitForTimeout(500);
   await pg.screenshot({ path: path.join(out, `feedback-${L}.png`), fullPage: true });

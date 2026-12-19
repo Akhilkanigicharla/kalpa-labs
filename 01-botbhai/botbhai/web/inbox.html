@@ -51,22 +51,28 @@
 [hidden]{display:none!important}
 a{color:var(--accent)}
 html,body{height:100%}
-body{margin:0;background-color:var(--bg);background-image:radial-gradient(color-mix(in srgb,var(--accent) 13%,transparent) 1px,transparent 1.4px);background-size:18px 18px;color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body{margin:0;background-color:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
 button,input,textarea{font:inherit;color:inherit}
 button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.app{max-width:1180px;margin:0 auto;padding:16px 16px 24px;display:flex;flex-direction:column;gap:16px;min-height:100%}
-header.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 100% 0,transparent 0 60px,color-mix(in srgb,var(--gold) 45%,var(--hero)) 61px 62px,transparent 63px),var(--hero);color:var(--hero-fg);border-radius:var(--r-l);padding:24px 16px 24px;box-shadow:0 18px 40px -22px #1D3A25}
-header.hero::before,header.hero::after{content:"";position:absolute;left:0;right:0;height:10px;background:var(--temple);opacity:.9}
-header.hero::before{top:0}header.hero::after{bottom:0;transform:scaleY(-1)}
+.app{max-width:1180px;margin:0 auto;padding:0 20px 24px;display:flex;flex-direction:column;gap:16px;min-height:100%}
+/* 18 Dec 2026 pro pass: a quiet app top bar (mark, salon name, language as a small control); the counts sit under it, no dark band. */
+header.topbar{display:flex;align-items:center;gap:12px;min-height:64px;margin:0 -20px;padding:10px 20px;background:var(--panel);border-bottom:1px solid var(--rule)}
+.mk-bg{fill:var(--hero);stroke:color-mix(in srgb,var(--gold) 45%,transparent);stroke-width:1}.mk-fg{fill:none;stroke:var(--gold);stroke-width:1.75;stroke-linejoin:round}
+.tb-mark{width:32px;height:32px;flex:none}
+.tb-name{flex:1;min-width:0}
+.tb-name h1{font:400 20px/1.25 var(--f-display);margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tb-sub{margin:0;font-size:13px;line-height:1.3;color:var(--muted)}
+#oa-slot{flex:none}
+#oa-slot .oa-btn{min-height:44px;padding:0 16px;font-size:14px;font-weight:600;background:transparent;color:var(--fg);border-color:var(--rule)}
+@media (hover:hover){#oa-slot .oa-btn:hover{background:var(--soft)}}
+.today{margin:0;font-size:14px;color:var(--muted)}.today:empty{display:none}
 .eyebrow{font:600 11.5px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:0 0 4px}
-h1{font-family:var(--f-display);font-weight:400;font-size:clamp(26px,6vw,36px);line-height:1.1;margin:0}
-.hero .row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:end;justify-content:space-between}
-.hero small{color:var(--hero-mute)}
-.counts{display:flex;gap:8px;flex-wrap:wrap}
-.count{background:color-mix(in srgb,var(--hero-fg) 12%,transparent);border-radius:999px;padding:4px 12px;font:600 12.5px var(--f-mono)}
-.count b{color:var(--gold);font-weight:600}
-.demo-flag{display:inline-block;margin-left:8px;background:var(--gold);color:#1E2A1F;border-radius:999px;padding:1px 8px;font:600 11px var(--f-mono);vertical-align:middle}
+.lede{margin:0;font-size:15px;color:var(--muted);max-width:60ch}
+.counts{display:flex;gap:8px;flex-wrap:wrap}.counts:empty{display:none}
+.count{background:var(--panel);border:1px solid var(--rule);border-radius:999px;padding:4px 12px;font-size:14px;color:var(--muted)}
+.count b{color:var(--fg);font-weight:700;font-variant-numeric:tabular-nums;margin-right:2px}
+.demo-flag{display:inline-block;margin-left:8px;background:color-mix(in srgb,var(--gold) 22%,var(--panel));color:var(--fg);border-radius:999px;padding:1px 8px;font:600 11px var(--f-mono);vertical-align:3px}
 /* layout */
 .split{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;flex:1;min-height:0}
 @media (min-width:900px){.split{grid-template-columns:minmax(0,360px) minmax(0,1fr)}.split .back{display:none}}
@@ -95,7 +101,7 @@ h1{font-family:var(--f-display);font-weight:400;font-size:clamp(26px,6vw,36px);l
 .convo.unread .who b{font-weight:700}
 .convo.unread .prev{color:var(--fg)}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--gold);flex:none;align-self:center}
-.count.new b{color:var(--flame)}
+.count.new{border-color:color-mix(in srgb,var(--gold) 55%,var(--rule))}.count.new b{color:color-mix(in srgb,var(--flame) 80%,var(--fg))}
 .tag{font:600 11px var(--f-mono);color:var(--muted)}
 .empty{padding:28px 16px;text-align:center;color:var(--muted)}
 /* thread */
@@ -115,7 +121,7 @@ h1{font-family:var(--f-display);font-weight:400;font-size:clamp(26px,6vw,36px);l
 .btn.warmth{background:var(--madder);color:#fff}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .msgs{flex:1;overflow-y:auto;padding:12px 12px;display:flex;flex-direction:column;gap:8px;background:var(--chat-bg);min-height:240px}
-.b{max-width:86%;padding:8px 12px 4px;border-radius:10px;font-size:14.5px;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 1px .5px rgba(0,0,0,.13)}
+.b{max-width:86%;padding:8px 12px 4px;border-radius:10px;font-size:14.5px;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 1px .5px color-mix(in srgb,var(--fg) 14%,transparent)}
 .b.customer{background:var(--bubble-in);align-self:flex-start;border-top-left-radius:2px}
 .b.bot{background:var(--bubble-bot);align-self:flex-end;border-top-right-radius:2px}
 .b.staff{background:var(--bubble-staff);align-self:flex-end;border-top-right-radius:2px}
@@ -130,7 +136,7 @@ details.more{border-top:1px solid var(--rule);padding:4px 12px 12px}
 details.more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--muted)}
 .field{display:flex;flex-direction:column;gap:4px;margin-top:8px}
 .field label{font:600 11px var(--f-mono);color:var(--muted)}
-.field input,.field textarea,.compose textarea,.signin input{width:100%;min-height:44px;border:1px solid var(--rule);background:var(--panel);border-radius:var(--r-s);padding:8px 12px;font-size:15px}
+.field input,.field textarea,.compose textarea{width:100%;min-height:44px;border:1px solid var(--rule);background:var(--panel);border-radius:var(--r-s);padding:8px 12px;font-size:16px}
 .field textarea{min-height:76px;resize:vertical}
 .inline{display:flex;gap:8px}.inline input{flex:1;min-width:0}
 .compose{display:flex;gap:8px;padding:12px 12px;border-top:1px solid var(--rule);align-items:end}
@@ -138,16 +144,24 @@ details.more summary{cursor:pointer;min-height:44px;display:flex;align-items:cen
 .send{width:48px;height:48px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-fg);font-size:19px;cursor:pointer;flex:none}
 .send:disabled{opacity:.45;cursor:not-allowed}
 .hint{padding:0 12px 12px;color:var(--muted);font-size:13px;margin:0}
-/* sign in */
-.signin{padding:24px 16px;display:flex;flex-direction:column;gap:12px;max-width:520px}
-.signin h2{font:400 24px/1.15 var(--f-display);margin:0}
-.signin p{margin:0;color:var(--muted)}
-.toast{position:fixed;left:16px;right:16px;bottom:16px;margin:0 auto;max-width:520px;background:var(--hero);color:var(--hero-fg);border-radius:var(--r-m);padding:12px 16px;box-shadow:var(--shadow);font-size:14px}
+/* sign in: label above a 48 px field, error in words under it, one full-width button, the demo as a quiet link */
+.signin{display:flex;flex-direction:column;gap:12px;margin-top:8px;padding:24px 20px;max-width:520px}.card.signin > * + *{margin-top:0}
+.signin h2{font:400 24px/1.2 var(--f-display);margin:0}.signin > p{margin:0;color:var(--muted)}
+.keyform{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.keyform label{font-size:14px;font-weight:600}
+.keyform input{width:100%;min-height:48px;border:1px solid var(--rule);background:var(--bg);border-radius:var(--r-m);padding:10px 16px;font-size:16px;transition:border-color .15s cubic-bezier(.2,.8,.2,1)}
+.keyform input:focus-visible{border-color:var(--gold)}
+#signin-err{margin:0;color:var(--bad);font-size:14px}#signin-err:empty{display:none}
+.keyform .btn{width:100%;min-height:48px;font-size:16px;margin-top:4px}
+.quiet{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-weight:600;text-decoration:none;align-self:flex-start}
+.quiet svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){.quiet:hover{text-decoration:underline;text-underline-offset:3px}}
+.toast{position:fixed;left:16px;right:16px;bottom:16px;margin:0 auto;max-width:520px;background:var(--hero);color:var(--hero-fg);border-radius:var(--r-m);padding:12px 16px;box-shadow:var(--shadow);font-size:14px}body:has(.toast:not([hidden])){padding-bottom:80px}
 .toast[hidden]{display:none}
 .rise{animation:rise .3s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){.rise{animation:none}}
-footer{color:var(--muted);font-size:12.5px;text-align:center}
-footer a.legal{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:var(--accent)}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--rule);padding-top:4px}
+footer a.legal{display:inline-flex;align-items:center;min-height:44px;color:var(--fg);font-weight:600;text-decoration:none}footer a.legal span{margin-left:4px}
 #key[aria-invalid=true]{border-color:var(--warn);box-shadow:0 0 0 2px var(--warn)}
 .skeleton{height:14px;border-radius:6px;background:linear-gradient(90deg,var(--soft),var(--rule),var(--soft));background-size:200% 100%;animation:sk 1.2s infinite linear;margin:12px 0}
 @keyframes sk{to{background-position:-200% 0}}
@@ -157,25 +171,27 @@ footer a.legal{display:inline-flex;align-items:center;min-height:44px;padding:0 
 </head>
 <body>
 <div class="app">
-  <header class="hero">
-    <div class="row">
+  <header class="topbar">
+    <svg class="tb-mark" viewBox="0 0 28 28" aria-hidden="true"><rect class="mk-bg" x="1" y="1" width="26" height="26" rx="8"/><path class="mk-fg" d="M8 9.5h12v7.5h-6.5L10 20v-3H8z"/></svg>
+    <div class="tb-name">
       <h1 id="biz">Inbox</h1>
-      <div class="counts" id="counts" aria-live="polite"></div>
+      <p class="tb-sub" data-te="BotBhai · చాట్‌లు">BotBhai · Shared inbox</p>
     </div>
-    <p class="eyebrow" data-te="BotBhai · చాట్‌లు">BotBhai · Shared inbox</p>
-    <small id="sub" data-te="బాట్ మీకు పంపిన చాట్‌లు అన్నీ ఒకే చోట. సెలూన్ తరఫున జవాబు ఇవ్వండి; అయిపోయాక బాట్‌కి తిరిగి ఇవ్వండి.">Chats the bot passed to you, in one place. Reply as the salon; hand back to the bot when done.</small>
+    <div id="oa-slot"></div>
   </header>
+  <p class="lede" id="sub" data-te="బాట్ మీకు పంపిన చాట్‌లు అన్నీ ఒకే చోట. సెలూన్ తరఫున జవాబు ఇవ్వండి; అయిపోయాక బాట్‌కి తిరిగి ఇవ్వండి.">Chats the bot passed to you, in one place. Reply as the salon; hand back to the bot when done.</p>
+  <div class="counts" id="counts" aria-live="polite"></div>
 
   <section class="card signin" id="signin" hidden aria-labelledby="signin-h">
     <h2 id="signin-h" data-te="మీ చాట్‌లు తెరవండి">Open your inbox</h2>
     <p data-te="BotBhai సెటప్ మెసేజ్‌లో వచ్చిన డాష్‌బోర్డ్ కీని ఇక్కడ పేస్ట్ చేయండి. అది ఈ ఫోన్‌లోనే ఉంటుంది.">Paste the dashboard key from your BotBhai setup message. It stays on this phone only.</p>
-    <form id="signin-form" class="inline">
-      <label class="sr" for="key">Dashboard key</label>
+    <form id="signin-form" class="keyform">
+      <label for="key" data-te="డాష్‌బోర్డ్ కీ">Dashboard key</label>
       <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="36-character key" required>
-      <button class="btn" type="submit" data-te="తెరవండి">Open</button>
+      <p id="signin-err" role="alert"></p>
+      <button class="btn" type="submit" data-te="చాట్‌లు తెరవండి">Open inbox</button>
     </form>
-    <p id="signin-err" role="alert"></p>
-    <p><a data-te="నమూనా చాట్‌లతో డెమో చూడండి" href="?demo=1">See a demo with sample chats</a></p>
+    <a class="quiet" href="?demo=1"><span data-te="నమూనా చాట్‌లతో డెమో చూడండి">See a demo with sample chats</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
   </section>
 
   <main class="split" id="split" hidden>

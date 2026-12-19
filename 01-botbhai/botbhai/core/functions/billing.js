@@ -5,7 +5,10 @@
 //   GET  /.netlify/functions/billing                     → { seller, clients, invoices }
 //   POST { action: "create", client_id, items: [{ desc, amount (₹), qty? }], period?, due_days? (default 7) }
 //   POST { action: "send" | "remind" | "void", number }   send/remind = WhatsApp to the salon owner with the link
-//   POST { action: "paid", number, ref? (UPI ref / UTR), paid_on? }
+//   POST { action: "paid", number, ref? (UPI ref / UTR), paid_on? }   + a "Payment received" message with the invoice link
+// Audit 17 Dec 2026: while a salon has no WhatsApp set up (the number is parked), send/remind/paid answer
+// { ok, notified: false, copy: "<the message>" } so the billing screen hands Akhil the text to send himself; a second
+// "paid" on a paid invoice changes nothing and sends nothing.
 //
 // Env (Akhil sets these himself in Netlify; nothing secret is ever typed into a chat):
 //   BILLING_ADMIN_KEY   32+ random characters; admin is switched off without it
@@ -33,7 +36,7 @@ function isAdmin(event) {
   const h = (s) => crypto.createHash("sha256").update(s).digest();
   return !!got && crypto.timingSafeEqual(h(got), h(want));
 }
-const ipOf = (event) => (event.headers && (event.headers["x-nf-client-connection-ip"] || String(event.headers["x-forwarded-for"] || "").split(",")[0].trim())) || "unknown";
+const ipOf = (event) => L.clientIp(event, "unknown");
 const istToday = (plusDays = 0) => new Date(Date.now() + 330 * 60000 + plusDays * 864e5).toISOString().slice(0, 10);
 const linkFor = (inv) => `${process.env.SITE_URL || ""}/.netlify/functions/billing?v=${inv.view_key}`;
 const view = (inv, now = new Date()) => Object.assign({}, inv, { link: linkFor(inv), overdue_days: B.overdueDays(inv, now) });
@@ -58,6 +61,9 @@ async function message(client, text, short) {
     catch (err) { console.error("billing send failed", err.message.slice(0, 120)); await L.opsAlert("billing", err); return false; }
   }
 }
+
+const clientOf = async (inv) => (await L.db(`clients?id=eq.${L.enc(inv.client_id)}&select=id,name,niche,phone_number_id,owner_whatsapp,config&limit=1`))[0] || null;
+const canWhatsApp = (client) => !!(client && client.owner_whatsapp && client.phone_number_id);
 
 exports.handler = async (event) => {
   const method = event.httpMethod || "GET";
@@ -120,25 +126,31 @@ exports.handler = async (event) => {
 
   if (action === "send" || action === "remind") {
     if (inv.status !== "due") return L.json(409, { error: `this invoice is ${inv.status}` }, false);
-    const [client] = await L.db(`clients?id=eq.${L.enc(inv.client_id)}&select=id,name,niche,phone_number_id,owner_whatsapp,config&limit=1`);
-    if (!client || !client.owner_whatsapp || !client.phone_number_id) return L.json(409, { error: "this client has no WhatsApp number set up" }, false);
+    const client = await clientOf(inv);
     const late = B.overdueDays(inv);
     const text = action === "remind"
       ? `🙏 Gentle reminder: Invoice ${number} for ${B.money(inv.total_paise)}${inv.period ? ` (${inv.period})` : ""} is ${late ? `overdue by ${late} day${late === 1 ? "" : "s"}` : "due"}. View and pay by UPI: ${linkFor(inv)} . Already paid? Please ignore this; thank you!`
       : `🧾 Invoice ${number} from ${s.name}: ${B.money(inv.total_paise)}${inv.period ? ` for ${inv.period}` : ""}${inv.due_on ? `, due ${B.nice(inv.due_on)}` : ""}. View and pay by UPI: ${linkFor(inv)}`;
     const short = { head: `${action === "remind" ? "Reminder: " : ""}Invoice ${number}, ${B.money(inv.total_paise)}${inv.due_on ? `, due ${B.nice(inv.due_on)}` : ""}. Pay:`, link: linkFor(inv) };
-    if (!(await message(client, text, short))) return L.json(502, { error: "WhatsApp didn't accept the message; try again later" }, false);
+    if (!canWhatsApp(client)) return L.json(200, { ok: true, notified: false, copy: text }, false); // Akhil sends it himself
+    if (!(await message(client, text, short))) return L.json(502, { error: "WhatsApp didn't accept the message; try again later", copy: text }, false);
     await patch({ sent_at: new Date().toISOString() });
-    return L.json(200, { ok: true }, false);
+    return L.json(200, { ok: true, notified: true }, false);
   }
   if (action === "paid") {
     if (inv.status === "void") return L.json(409, { error: "this invoice is void" }, false);
+    if (inv.status === "paid") return L.json(200, { ok: true, already: true }, false); // a second tap keeps the first date and ref
     const ref = input.ref == null || input.ref === "" ? null : String(input.ref).trim();
     if (ref !== null && !UTR.test(ref)) return L.json(400, { error: "the UPI reference is 6–35 letters or digits (no spaces)" }, false);
     const paidOn = input.paid_on ? String(input.paid_on) : istToday();
     if (!/^\d{4}-\d{2}-\d{2}$/.test(paidOn) || paidOn > istToday()) return L.json(400, { error: "paid date must be today or earlier" }, false);
     await patch({ status: "paid", paid_on: paidOn, paid_ref: ref });
-    return L.json(200, { ok: true }, false);
+    // Payments case 1 (audit 17 Dec 2026): the salon hears that its money arrived, with the invoice link as its receipt.
+    const text = `✅ Payment received, thank you! Invoice ${number}: ${B.money(inv.total_paise)}${inv.period ? ` for ${inv.period}` : ""}, paid on ${B.nice(paidOn)}${ref ? ` (UPI ref ${ref})` : ""}. Receipt: ${linkFor(inv)}`;
+    const client = await clientOf(inv);
+    if (!canWhatsApp(client)) return L.json(200, { ok: true, notified: false, copy: text }, false);
+    const sent = await message(client, text, { head: `Payment received: invoice ${number}, ${B.money(inv.total_paise)}. Receipt:`, link: linkFor(inv) });
+    return L.json(200, sent ? { ok: true, notified: true } : { ok: true, notified: false, copy: text }, false);
   }
   // void
   if (inv.status === "paid") return L.json(409, { error: "this invoice is paid; it can't be voided" }, false);

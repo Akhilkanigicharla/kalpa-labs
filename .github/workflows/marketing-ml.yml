@@ -1,0 +1,88 @@
+# Marketing team v3 (Akhil, 18 Dec 2026: "best AI marketing team in the world"): the small ML agents, on free runners only.
+# Daily:  Nadi trend radar (Wikimedia pageviews en/te/hi + exam calendar, multilingual-e5-small) and Kaal's slot times.
+# Weekly (and on a merged ML change): Tula's hook model retrained on the Upworthy archive (CC BY 4.0), Abhyas learns from our own post results.
+# Pull requests: tests with scikit-learn, a read-only trend run, a training run, and a probe of the free models each marketing
+# agent uses (HTTP status only; keys are never printed). Nothing is committed from a pull request. Nothing here posts anything.
+name: marketing-ml
+on:
+  schedule:
+    - cron: "40 0 * * *"   # 06:10 IST daily: trends + timing
+    - cron: "10 1 * * 0"   # 06:40 IST Sunday: retrain + learner
+  pull_request:
+    paths: ["00-hq/marketing/ml/**", "00-hq/marketing/swarm/**", ".github/workflows/marketing-ml.yml"]
+  push:  # a merged change to the ML code trains and saves the models at once instead of waiting for Sunday
+    branches: [main]
+    paths: ["00-hq/marketing/ml/*.py", "00-hq/marketing/ml/pillars.json", ".github/workflows/marketing-ml.yml"]
+  workflow_dispatch:
+    inputs:
+      train: { description: "retrain the hook model and run the learner too", type: boolean, default: false }
+permissions:
+  contents: write
+concurrency:
+  group: marketing-ml-${{ github.event_name }}
+  cancel-in-progress: false
+jobs:
+  ml:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: .github/workflows/marketing-ml.yml }
+      - name: Install (pinned; CPU only)
+        run: |
+          pip install -q scikit-learn==1.10.0 scipy==1.18.1 numpy==2.5.5
+          pip install -q --index-url https://download.pytorch.org/whl/cpu torch==2.16.0 || echo "torch not installed: trends use the n-gram fallback"
+          pip install -q sentence-transformers==6.3.0 || echo "sentence-transformers not installed: trends use the n-gram fallback"
+      - name: Tests (with scikit-learn)
+        run: python3 00-hq/marketing/ml/test_ml.py && python3 00-hq/marketing/swarm/test_swarm.py
+      - name: Nadi trend radar
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then python3 00-hq/marketing/ml/trends.py fetch --dry-run
+          else python3 00-hq/marketing/ml/trends.py fetch; fi
+      - name: Kaal timing plan
+        if: github.event_name != 'pull_request'
+        run: python3 00-hq/marketing/ml/timing.py
+      - name: Tula hook model (Upworthy archive) and Abhyas learner
+        if: github.event_name == 'pull_request' || github.event_name == 'push' || github.event.schedule == '10 1 * * 0' || inputs.train
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python3 00-hq/marketing/ml/train_hooks.py --out /tmp/hook-model   # kept as an artifact for review, not committed
+            python3 00-hq/marketing/ml/learner.py --dry-run | tail -20
+          else
+            python3 00-hq/marketing/ml/train_hooks.py
+            python3 00-hq/marketing/ml/learner.py | tail -20
+          fi
+      - name: Keep the trained hook model for review (pull requests)
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with: { name: hook-model, path: /tmp/hook-model/hook_model.json, retention-days: 7, if-no-files-found: ignore }
+      - name: Probe the free models of the marketing routes (status codes only)
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          probe() {  # provider url key model
+            [ -z "$3" ] && { echo "PROBE $4: no key"; return; }
+            echo '{}' > /tmp/r.json
+            c=$(curl -s -o /tmp/r.json -w '%{http_code}' --max-time 60 -H "Authorization: Bearer $3" -H 'Content-Type: application/json' \
+              "$2" -d "{\"model\":\"$4\",\"messages\":[{\"role\":\"user\",\"content\":\"Reply OK\"}],\"max_tokens\":16}" || true)
+            m=$(python3 -c "import json,sys; d=json.load(open('/tmp/r.json')); d=d[0] if isinstance(d,list) else d; print(str((d.get('error') or {}).get('message',''))[:90])" 2>/dev/null)
+            echo "PROBE $1 $4 HTTP $c $m"; sleep 4
+          }
+          GM=https://generativelanguage.googleapis.com/v1beta/openai/chat/completions
+          for m in gemini-4-hydrogen gemma-4-31b-it gemma-4-26b-a4b-it gemini-3.5-flash-lite; do probe gemini $GM "$GEMINI_API_KEY" $m; done
+          for m in openai/gpt-oss-120b openai/gpt-oss-20b qwen/qwen3.8-27b; do probe groq https://api.groq.com/openai/v1/chat/completions "$GROQ_API_KEY" $m; done
+          for m in nvidia/nemotron-3.5-super-vl:free z-ai/glm-5.3:free nvidia/nemotron-3.5-lightning:free; do
+            probe openrouter https://openrouter.ai/api/v1/chat/completions "$OPENROUTER_API_KEY" $m; done
+      - name: Save (scheduled and manual runs only)
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "kalpa-agents"
+          git config user.email "84580207+Akhilkanigicharla@users.noreply.github.com"
+          git add 00-hq/knowledge/marketing/ml || true
+          git diff --cached --quiet && exit 0
+          git commit -q -m "marketing-ml: trends, timing and models $(date -u +%FT%TZ)"
+          for _ in 1 2 3 4 5; do git pull --rebase -q && git push -q && exit 0; sleep $((RANDOM % 10 + 3)); done; exit 1

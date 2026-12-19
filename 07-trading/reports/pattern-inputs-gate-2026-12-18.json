@@ -1,0 +1,38 @@
+{
+ "trades_scored": 7928,
+ "share_with_any_pattern": 0.484,
+ "input_means": {
+  "pat_with_candle": 0.109,
+  "pat_against_candle": 0.22,
+  "pat_with_chart": 0.253,
+  "pat_against_chart": 0.135
+ },
+ "all_r": {
+  "n": 7928,
+  "total_r": 658.8,
+  "avg_r": 0.0831
+ },
+ "auc_without": 0.5762,
+ "auc_with": 0.578,
+ "gain": 0.0018,
+ "controls": [
+  0.5761,
+  0.5765,
+  0.576,
+  0.5752,
+  0.5778
+ ],
+ "m1_pass": false,
+ "gate_23": {
+  "n": 3532,
+  "total_r": 838.7,
+  "avg_r": 0.2374
+ },
+ "gate_27": {
+  "n": 3509,
+  "total_r": 832.6,
+  "avg_r": 0.2373
+ },
+ "m2_pass": false,
+ "verdict": "no proven gain; not ported until Akhil decides"
+}

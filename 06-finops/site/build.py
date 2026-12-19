@@ -15,7 +15,7 @@ ROOT = HERE.parents[1]
 DESIGN = ROOT / "06-finops/design"
 DIST = HERE / "_dist"
 SITE = os.environ.get("SITE_URL", "https://ledger-peaks.netlify.app").rstrip("/")
-FONTS = ["anek-latin-latin-600-normal.woff", "anek-latin-latin-700-normal.woff", "rozha-one-latin-400-normal.woff"]
+FONTS = ["anek-latin-latin-400-normal.woff2", "anek-latin-latin-600-normal.woff", "anek-latin-latin-700-normal.woff", "rozha-one-latin-400-normal.woff"]
 
 # page in _dist -> (source, title 30-60, description 70-160)
 PAGES = {
@@ -63,6 +63,12 @@ def page(src, name, title, desc):
         t = t.replace(f"../../00-hq/design/{f}", f"vendor/{f}")
     t = t.replace('href="landing.html"', 'href="/"').replace('href="xray.html"', 'href="/sample-x-ray"')
     t = t.replace('class="logo" href="#"', 'class="logo" href="/"')
+    # the sample company's name is written into the HTML (the sample H1 was empty until JS ran: crawlers saw no heading)
+    data = json.loads(re.search(r'<script id="lp-data" type="application/json">(.*?)</script>', t, flags=re.S).group(1))
+    t = t.replace('data-lp="company" data-lp-fmt="raw"></', f'data-lp="company" data-lp-fmt="raw">{html.escape(data["company"])}</')
+    if name == "sample-x-ray.html":  # the public sample ends with a way forward, not a dead end (the client report keeps its note)
+        t = t.replace(SAMPLE_NEXT_OLD, SAMPLE_NEXT_NEW)
+        assert SAMPLE_NEXT_NEW in t, "xray.html next-step note changed: update SAMPLE_NEXT_OLD in build.py"
     t = re.sub(r"<title>.*?</title>", f"<title>{html.escape(title)}</title>", t, count=1, flags=re.S)
     t = re.sub(r'<meta name="description"[^>]*>\n?', "", t)
     t = t.replace("</title>\n", "</title>\n" + seo_head(name, title, desc), 1)
@@ -79,6 +85,13 @@ def page(src, name, title, desc):
     return t
 
 
+SAMPLE_NEXT_OLD = ('<div class="note"><b>Next step:</b> a 15-minute call to walk through your heaviest customer, '
+                   'or the ₹4,999 Audit + Starter Pack.</div>')
+SAMPLE_NEXT_NEW = ('<div class="note"><b>Next step:</b> get this report for your own usage, free, in 48 hours.'
+                   '<p class="ctas" style="display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 0">'
+                   '<a class="btn btn-primary" href="/#xray">Get my free X-ray</a>'
+                   '<a class="btn btn-ghost" href="mailto:hustlerlobo29@gmail.com?subject=Ledger%20Peaks%20call">Ask for a 15-minute call</a></p></div>')
+
 NOT_FOUND = """<!doctype html>
 <html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Page not found · Ledger Peaks</title><meta name="robots" content="noindex">
@@ -94,7 +107,7 @@ LLMS = """# Ledger Peaks
 - [Home and free X-ray form]({site}/): send one usage export, get a 2-page X-ray in 48 hours, free.
 - [Sample X-ray]({site}/sample-x-ray): what the report looks like, on synthetic data.
 
-Prices for paid plans are not live yet. Uploaded files are deleted after 14 days.
+The X-ray is free. The one-off Audit + Starter Pack is ₹4,999. The monthly plans shown on the page (Starter, Growth, Scale) are\ncoming soon and not on sale yet. Uploaded files are deleted 14 days after upload.
 """
 
 
@@ -121,6 +134,7 @@ def build():
     (DIST / "llms.txt").write_text(LLMS.format(site=SITE))
     # Netlify: security headers (HSTS, CSP, no framing) + clean URLs; the API is not deployed until Akhil's go.
     (DIST / "_headers").write_text(
+        "/vendor/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n"
         "/*\n  Strict-Transport-Security: max-age=31536000; includeSubDomains\n  X-Frame-Options: DENY\n"
         "  X-Content-Type-Options: nosniff\n  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()\n  Referrer-Policy: strict-origin-when-cross-origin\n"
         "  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; "

@@ -1,4 +1,5 @@
 import { daysLeft } from "../../lib/feedback";
+import type { ProState } from "../../lib/pay";
 import { restorable } from "../../lib/model";
 import { wireRestore } from "../../lib/restore-ui";
 import { favicon, hostOf, plural, type Row, relTime, renderSessions } from "../../lib/session-ui";
@@ -91,6 +92,13 @@ async function status() {
   const left = daysLeft(r.trialEnds);
   $("trial").hidden = r.planKind === "pro" ? true : r.planKind !== "trial" && !r.trialEnds;
   $("trial").textContent = r.planKind === "trial" ? `Pro trial · ${left} day${left === 1 ? "" : "s"} left · See what's included` : "Your Pro trial has ended · See Pro";
+  // v2.4: a bought plan in its last days, a renewal still processing, or a plan that ended: said once, plainly, no countdown
+  const lic = await send<ProState>({ type: "licence-status" });
+  if (lic.ok && (lic.phase === "soon" || lic.phase === "grace" || lic.phase === "ended")) {
+    const d = (t: number | null) => new Date(t ?? 0).toLocaleDateString(document.documentElement.lang || "en-GB", { day: "numeric", month: "short" });
+    $("trial").hidden = false;
+    $("trial").textContent = lic.phase === "soon" ? `Pro renews or ends on ${d(lic.endsAt)} · Details` : lic.phase === "grace" ? `Pro renewal processing · on until ${d(lic.graceUntil)}` : `Pro ended on ${d(lic.endsAt)} · See Pro`;
+  }
   $("stale").hidden = r.stale == null;
   if (r.stale != null) $("stale-msg").textContent = `Auto-save hasn't run since ${clock(r.stale)}. Your saved sessions are fine; save now to be safe.`;
   $("auto").classList.toggle("bad", r.stale != null);
@@ -103,6 +111,10 @@ async function status() {
   }
   const nudge = backupReminder({ lastFileAt: r.lastFileAt, sessions: r.sessions });
   $("nudge").hidden = !nudge; $("nudge").textContent = nudge ? `${nudge} Download one in Backups & settings.` : "";
+  // v2.6: one calm line that says the work is done, only when nothing else needs saying
+  const safe = r.stale == null && !b && !nudge && r.sessions > 0;
+  $("safe").hidden = !safe;
+  if (safe) $("safe-line").textContent = `${plural(r.sessions, "session")} saved · a new copy every 5 minutes`;
   $("auto-text").textContent = r.stale != null ? "Auto-save paused" : r.lastSnapshot ? `Protected · ${relTime(r.lastSnapshot)}` : "Auto-save on";
   $("auto").title = "Tab Lifeboat copies every open window, tab and group every 5 minutes.";
 }

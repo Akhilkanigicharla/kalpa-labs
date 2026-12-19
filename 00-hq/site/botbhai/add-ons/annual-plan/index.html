@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BotBhai annual plan: pay for 10 months, get 12</title><meta name="description" content="Pay for a BotBhai plan once a year and get 2 months free. Yearly prices for Lite, Standard and Pro, after your free 14-day pilot.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-LmlNlhXNGqrYCWt51IlZaQmLZyjGLo2mQGJ78NRCkqk=' 'self'; script-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-vXTMRCkZEaeiJRyje5DDzNw0Yk1MKDySRT12zgniVI0=' 'self'; script-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark"><link rel="canonical" href="https://kalpalabs.dpdns.org/botbhai/add-ons/annual-plan/">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:title" content="BotBhai annual plan: pay for 10 months, get 12"><meta property="og:description" content="Pay for a BotBhai plan once a year and get 2 months free. Yearly prices for Lite, Standard and Pro, after your free 14-day pilot.">
@@ -41,45 +41,84 @@
   --l0:#B4B3A4; --l1:#D98B5F; --l2:#6FC2CB; --l3:#6FD08F; --l4:#D59AB9; --l5:#E8B64A; --l6:#FF7F9E; --l7:#9DA8E6;
   color-scheme:dark}
 
+@font-face{font-family:"Rozha One";src:url(/fonts/rozha-one-latin-400-normal.woff) format("woff");font-display:swap}
+@font-face{font-family:"Anek Latin";src:url(/fonts/anek-latin-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Anek Latin";src:url(/fonts/anek-latin-latin-600-normal.woff) format("woff");font-weight:600;font-display:swap}
+@font-face{font-family:"Anek Latin";src:url(/fonts/anek-latin-latin-700-normal.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:"Anek Telugu";src:url(/fonts/anek-telugu-telugu-400-normal.woff) format("woff");font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC}
 *{box-sizing:border-box}
+/* keeps anything scrolled into view clear of the free-plan host badge in the bottom-right corner (64 px) */
+html{scroll-padding-bottom:80px}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--f-body);overflow-wrap:anywhere}
 a{color:var(--accent)}
-.wrap{max-width:720px;margin:0 auto;padding:0 16px 40px}
-.hero{background:var(--hero);color:var(--hero-fg);padding:24px 0 16px}
-.hero .wrap{padding-bottom:0}
-.hero h1{font:400 30px/1.12 var(--f-display);margin:0 0 8px}
-.hero p{margin:4px 0;color:var(--hero-mute)}
-.hero a{color:var(--hero-fg)}
-.te{font-family:"Anek Telugu",var(--f-body);display:block;font-size:15px;color:var(--hero-mute)}
-.vine{height:10px;background:var(--vine)}
-.crumb{font-size:14px;margin:12px 0 0;min-height:44px;display:flex;align-items:center}
-.crumb a{min-height:44px;display:inline-flex;align-items:center}
-h2{font:400 22px/1.2 var(--f-display);margin:28px 0 8px}
-h3{font-size:17px;margin:0 0 4px}
-.card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-m);padding:16px;margin:10px 0;box-shadow:var(--shadow)}
-.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.price{font:600 28px/1.1 var(--f-mono);color:var(--l1);margin:6px 0}
-.price.ask{font:700 18px/1.3 var(--f-body)}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+.bar{background:var(--panel);border-bottom:1px solid var(--rule)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.brand{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--fg);text-decoration:none;font:400 20px var(--f-display)}
+.brand svg{width:30px;height:30px;flex:none}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600;font-size:15px;text-decoration:none}
+.back::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg)}
+.head{padding:32px 0 8px}
+h1{font:400 clamp(32px,8vw,40px)/1.15 var(--f-display);margin:0 0 12px}
+.lead{font-size:18px;line-height:1.5;color:var(--muted);margin:0 0 4px;max-width:44ch}
+.te{font-family:"Anek Telugu",var(--f-body);display:block;font-size:16px;color:var(--muted)}
+main{padding-bottom:48px}
+h2{font:400 24px/1.2 var(--f-display);margin:40px 0 12px}
+h3{font-size:18px;line-height:1.3;margin:0}
+p{margin:0 0 8px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-m);padding:20px;margin:20px 0;box-shadow:var(--shadow)}
+.price{font:400 40px/1.1 var(--f-display);font-variant-numeric:tabular-nums;margin:0 0 4px}
+.price.ask{font:600 20px/1.3 var(--f-body)}
 .note{font-size:14px;color:var(--muted)}
-.btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 16px;border-radius:var(--r-s);background:var(--accent);color:var(--accent-fg);font-weight:700;text-decoration:none;margin-top:10px;text-align:center}
-.btn.alt{background:var(--panel);color:var(--accent);border:1px solid var(--accent)}
-ul.ticks,ol.steps{padding-left:24px}ul.ticks li,ol.steps li{margin:8px 0}
+.btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:999px;background:var(--accent);color:var(--accent-fg);font-weight:600;text-decoration:none;margin-top:16px;text-align:center;white-space:nowrap;transition:background-color .15s cubic-bezier(.2,.8,.2,1),transform .15s cubic-bezier(.2,.8,.2,1)}
+@media (hover:hover){.btn:hover{background:color-mix(in srgb,var(--accent) 88%,var(--fg))}}
+.more{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:8px;font-weight:600;text-decoration:none}
+.more::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+@media (hover:hover){.more:hover,.back:hover{text-decoration:underline;text-underline-offset:4px}}
+/* hub: each add-on is one tappable row (the whole card is the link), not a card with a button inside */
+.list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.item{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 16px;padding:20px;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-m);color:var(--fg);text-decoration:none;transition:border-color .15s cubic-bezier(.2,.8,.2,1)}
+@media (hover:hover){.item:hover{border-color:var(--accent)}.item:hover h3{color:var(--accent)}}
+.item p{grid-column:1;margin:0;color:var(--muted);font-size:15px;line-height:1.45}
+.item .amt{grid-column:1;font-weight:600;font-variant-numeric:tabular-nums;margin-top:4px;line-height:1.4}
+.item .amt small{font-weight:400;color:var(--muted);font-size:14px}
+.item .chev{grid-column:2;grid-row:1/span 3;width:20px;height:20px;color:var(--muted)}
+ul.ticks{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+ul.ticks li{display:grid;grid-template-columns:20px 1fr;gap:12px;align-items:start}
+ul.ticks svg{width:20px;height:20px;margin-top:2px;color:var(--accent)}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s;display:grid;gap:12px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start}
+ol.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--accent);color:var(--accent);font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{border-top:1px solid var(--rule);padding:10px 8px;text-align:left;vertical-align:top}
-th{font-weight:700}
-td.n{font-family:var(--f-mono);white-space:nowrap}
-details{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-s);margin:8px 0}
-summary{cursor:pointer;min-height:48px;display:flex;align-items:center;padding:8px 16px;font-weight:600}
-details p{margin:0;padding:0 16px 16px}
-footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:12px}
+th{font-weight:600;font-size:14px;color:var(--muted)}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+details{border-bottom:1px solid var(--rule)}
+details:first-of-type{border-top:1px solid var(--rule)}
+summary{cursor:pointer;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 24px/1 var(--f-display);color:var(--accent);transition:transform .15s cubic-bezier(.2,.8,.2,1)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0;padding:0 0 16px;color:var(--muted)}
+.end{margin-top:40px}
+.after{margin-top:16px}
+footer{border-top:1px solid var(--rule);background:var(--panel);padding:24px 0 calc(80px + env(safe-area-inset-bottom))}
+footer ul{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;gap:0 20px}
+footer ul a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--fg);text-decoration:none}
+footer .note{margin:4px 0}
+footer .note a{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.btn,.item,summary::after{transition:none}}
 </style>
 <link rel="stylesheet" href="/tap.css"><script src="/tap.js" defer></script></head><body>
-<header class="hero"><div class="wrap"><h1>BotBhai annual plan: pay 10 months, get 12</h1>
-<p>Prefer one payment a year? Pay for 10 months and get 12. No reminders, no monthly bills.</p><span class="te" lang="te">10 నెలలు చెల్లించండి, 12 నెలలు వాడండి.</span></div></header><div class="vine" aria-hidden="true"></div>
+<header class="bar"><div class="wrap"><a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 56c5-2.5 11-3.5 18-3.5s13 1 18 3.5" fill="none" stroke="var(--bark)" stroke-width="2.5" stroke-linecap="round"/><path d="M29 55c1-6 1-12 0-18-3-3-7-4-11-4 4-1 8 0 11 2 0-3-1-6-3-8 3 1 5 4 6 7 1-3 3-6 6-7-2 2-3 5-3 8 3-2 7-3 11-2-4 0-8 1-11 4-1 6-1 12 0 18z" fill="var(--bark)"/><g fill="var(--accent)"><circle cx="32" cy="18" r="11"/><circle cx="19" cy="25" r="9"/><circle cx="45" cy="25" r="9"/></g><g fill="var(--leaf)"><circle cx="25" cy="15" r="7"/><circle cx="40" cy="15" r="7"/><circle cx="32" cy="27" r="7"/></g><g fill="var(--gold)"><circle cx="22" cy="21" r="2.6"/><circle cx="33" cy="12" r="2.6"/><circle cx="43" cy="22" r="2.6"/></g></svg>Kalpa Labs</a><a class="back" href="/botbhai/add-ons/">All add-ons</a></div></header>
 <main class="wrap">
-<p class="crumb"><a href="/botbhai/add-ons/">All BotBhai add-ons</a></p><div class="card"><p class="price">2 months free</p><p class="note">On any monthly plan, paid yearly.</p><a class="btn" href="/?addon=annual-plan#signup">Ask about the Annual plan</a></div><h2>Yearly prices</h2><div class="card"><table><thead><tr><th scope="col">Plan</th><th scope="col">12 months monthly</th><th scope="col">Yearly</th><th scope="col">You save</th></tr></thead><tbody><tr><td>Lite</td><td class="n">₹11,988</td><td class="n">₹9,990</td><td class="n">₹1,998</td></tr><tr><td>Standard</td><td class="n">₹17,988</td><td class="n">₹14,990</td><td class="n">₹2,998</td></tr><tr><td>Pro</td><td class="n">₹59,988</td><td class="n">₹49,990</td><td class="n">₹9,998</td></tr></tbody></table><p class="note">Setup fee is separate and paid once.</p></div><h2>What you get</h2><ul class="ticks"><li>The same plan and features as paying monthly.</li><li>One payment a year instead of twelve.</li><li>The one-time setup fee stays the same, split 50% on signing and 50% at go-live.</li></ul><h2>What we need from you</h2><ul class="ticks"><li>Your free 14-day pilot first. You choose a yearly plan only after you have seen BotBhai work for your business.</li></ul><h2>How it works</h2><ol class="steps"><li>Try BotBhai free for 14 days.</li><li>Pick Lite, Standard or Pro.</li><li>Choose yearly billing and pay once for the year.</li></ol><h2>Questions</h2><details><summary>Can I start on monthly and switch to yearly later?</summary><p>Yes. Tell us before your next monthly bill and we start the yearly plan from then.</p></details><details><summary>Is there a lock-in on monthly plans?</summary><p>No. Monthly plans have no lock-in. The yearly plan is simply a way to pay less if you already know you want BotBhai all year.</p></details><div class="card"><h3>Want this for your business?</h3><p class="note">Leave your name and WhatsApp number. Akhil replies personally.</p><a class="btn" href="/?addon=annual-plan#signup">Ask about the Annual plan</a><a class="btn alt" href="/">See what BotBhai does</a></div>
+<div class="head"><h1>BotBhai annual plan: pay 10 months, get 12</h1>
+<p class="lead">Prefer one payment a year? Pay for 10 months and get 12. No reminders, no monthly bills.</p><span class="te" lang="te">10 నెలలు చెల్లించండి, 12 నెలలు వాడండి.</span></div>
+<div class="card"><p class="price">2 months free</p><p class="note">On any monthly plan, paid yearly.</p><a class="btn" href="/?addon=annual-plan#signup" aria-label="Ask about this add-on: Annual plan">Ask about this add-on</a></div><h2>Yearly prices</h2><div class="scroll"><table><thead><tr><th scope="col">Plan</th><th scope="col">12 months monthly</th><th scope="col">Yearly</th><th scope="col">You save</th></tr></thead><tbody><tr><td>Lite</td><td class="n">₹11,988</td><td class="n">₹9,990</td><td class="n">₹1,998</td></tr><tr><td>Standard</td><td class="n">₹17,988</td><td class="n">₹14,990</td><td class="n">₹2,998</td></tr><tr><td>Pro</td><td class="n">₹59,988</td><td class="n">₹49,990</td><td class="n">₹9,998</td></tr></tbody></table></div><p class="note">Setup fee is separate and paid once.</p><h2>What you get</h2><ul class="ticks"><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>The same plan and features as paying monthly.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>One payment a year instead of twelve.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>The one-time setup fee stays the same, split 50% on signing and 50% at go-live.</span></li></ul><h2>What we need from you</h2><ul class="ticks"><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Your free 14-day pilot first. You choose a yearly plan only after you have seen BotBhai work for your business.</span></li></ul><h2>How it works</h2><ol class="steps"><li>Try BotBhai free for 14 days.</li><li>Pick Lite, Standard or Pro.</li><li>Choose yearly billing and pay once for the year.</li></ol><h2>Questions</h2><details><summary>Can I start on monthly and switch to yearly later?</summary><p>Yes. Tell us before your next monthly bill and we start the yearly plan from then.</p></details><details><summary>Is there a lock-in on monthly plans?</summary><p>No. Monthly plans have no lock-in. The yearly plan is simply a way to pay less if you already know you want BotBhai all year.</p></details><div class="card end"><h3>Want this for your business?</h3><p class="note">Leave your name and WhatsApp number. Akhil replies personally.</p><a class="btn" href="/?addon=annual-plan#signup" aria-label="Ask about this add-on: Annual plan">Ask about this add-on</a><a class="more" href="/">See what BotBhai does</a></div>
 </main>
-<footer class="wrap"><p class="note">Kalpa Labs, Hyderabad · Udyam UDYAM-TS-02-0382711. BotBhai is for salons, gyms and real estate agents.
-We use your number only to reply to your request: <a href="/privacy">privacy notice</a>.
-Questions or help: <a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a>.</p></footer>
+<footer><div class="wrap"><ul aria-label="Footer"><li><a href="/">Kalpa Labs home</a></li><li><a href="/botbhai/add-ons/">All add-ons</a></li><li><a href="/privacy">Privacy notice</a></li></ul>
+<p class="note">Questions or help: <a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a>. We use your number only to reply to your request.</p>
+<p class="note">Kalpa Labs, Hyderabad · Udyam UDYAM-TS-02-0382711. BotBhai is for salons, gyms and real estate agents.</p></div></footer>
 </body></html>

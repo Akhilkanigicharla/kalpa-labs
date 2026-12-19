@@ -1,6 +1,6 @@
 # Engineering checks: jobcard
 
-Standard: `00-hq/design/ENGINEERING-CHECKS.md` (113) + `UX-PATTERNS.md` (20) + `SEO-CHECKS.md` (20).
+Standard: `00-hq/design/ENGINEERING-CHECKS.md` (143) + `UX-PATTERNS.md` (20) + `SEO-CHECKS.md` (20) + `DESIGN-POLISH.md` (17).
 Machine rows come from `python3 00-hq/tools/eng_check.py jobcard --md`; the rest are filled by hand.
 
 ## Automatic checks
@@ -27,14 +27,21 @@ Machine rows come from `python3 00-hq/tools/eng_check.py jobcard --md`; the rest
 | Pagination + Limits (every list read has limit= or pages) | PASS | no unbounded list reads |
 | Failover (AI calls fall back to another model or a fixed reply) | PASS | no AI calls |
 | Graceful Degradation (browser fetch failures are caught) | PASS | 1 file(s) call the server, all catch errors |
-| Performance Budgets (page + JS < 250 KB) | PASS | index.html: 32 KB |
+| Performance Budgets (page + JS < 250 KB) | PASS | index.html: 43 KB |
 | Timeouts (every server fetch() call has signal: AbortSignal.timeout) | PASS | 2 server file(s) checked per call |
+| Email Normalisation (trim + lowercase before storing or looking up) | PASS | no hit |
+| Real Names (apostrophes, accents, Indian scripts pass) | PASS | no hit |
+| Relay and Alias Emails (Hide My Email, plus-addresses, long domains pass) | PASS | no hit |
+| CORS Lockdown (no wildcard origin on routes that read a login) | PASS | no hit |
+| Debug Mode Off in Production | PASS | no hit |
+| Phone Photo Uploads (iPhone HEIC accepted: accept="image/*" or lists heic) | PASS | no photo input that shuts out HEIC |
 | Authentication: login safety (tokens, JWT, roles, OTP, default passwords, account-exists replies) | PASS | no token in localStorage, JWTs verified, no default passwords |
 | Cookies, logs, redirects (COOKIE-FLAGS, LOG-SECRET, OPEN-REDIRECT) | PASS | no cookie missing HttpOnly/Secure/SameSite, no secret logged, no request-built redirect |
 | Injection (PATH-TRAVERSAL, TLS-OFF, SQL-STRING, CMD-INJECTION) | PASS | no request-built file path, TLS check left on, no string-built SQL or shell command |
-| Database rules (RLS on every table, security_invoker views, DEFINER functions pin search_path) | PASS | 4 SQL file(s) checked |
+| Pen-test attacks (rows 124-143: IP spoof, cache poisoning, weak random, ReDoS input, SSTI, bcrypt 72-byte, CBC, XXE, JWT alg, WebSocket origin, GraphQL aliases, prototype pollution, timing) | PASS | no spoofable IP header, no Math.random secret, no input-built regex, no template eval, no CBC, no XXE, WebSockets check Origin, JWT algorithms pinned |
+| Database rules (RLS on every table, security_invoker views, DEFINER functions pin search_path, private storage buckets) | PASS | 7 SQL file(s) checked |
 
-## All 113 items (fill: done / not relevant + why / missing + roadmap id)
+## All 143 items (fill: done / not relevant + why / missing + roadmap id)
 
 | # | Item | Status |
 |---|---|---|
@@ -79,8 +86,8 @@ Machine rows come from `python3 00-hq/tools/eng_check.py jobcard --md`; the rest
 | 39 | Data Validation on the Server | done: invoice_integrity trigger checks kind, number, FY and totals for app and bot alike |
 | 40 | File Upload Security | done: no uploads to our storage; WhatsApp voice notes fetched from Meta, size-capped at 16 MB |
 | 41 | Webhooks | done: Meta webhook: x-hub-signature-256 + timingSafeEqual, verify token, challenge pattern, dedupe (bot.test.mjs) |
-| 42 | Background Jobs | done: scheduled Netlify functions (netlify.toml) |
-| 43 | Cron Jobs | done: schedules in netlify.toml, times in UTC with the IST time noted |
+| 42 | Background Jobs | done: scheduled Netlify function `bot/functions/reminders.js` (its `config.schedule`); it also drops webhook ids older than 8 days |
+| 43 | Cron Jobs | done: `30 3 * * *` in the function's own `config` (reminders.js), UTC with the IST time noted (corrected 17 Dec 2026: it is not in netlify.toml) |
 | 44 | Cache Invalidation | not relevant: no server cache; static files change with each deploy |
 | 45 | Read Replicas | not relevant: one small Supabase database |
 | 46 | Horizontal vs Vertical Scaling | not relevant: serverless, scales per request |
@@ -151,6 +158,36 @@ Machine rows come from `python3 00-hq/tools/eng_check.py jobcard --md`; the rest
 | 111 | Pagination + Limits | done 20 Nov 2026: reminders and the app read technicians, customers, job cards and AMCs page by page (dbAll/restAll); lookups use limit=1 |
 | 112 | Failover | done: no AI model calls in functions; WhatsApp and database calls go through fetchRetry with timeouts |
 | 113 | Graceful Degradation | done: app catches failed loads; service worker keeps the app usable offline (sw.template.js) |
+| 114 | Email Normalisation | auto: PASS |
+| 115 | Real Names | auto: PASS |
+| 116 | Phone Photo Uploads | auto: PASS |
+| 117 | Payment After Lost Signal | not relevant: JobCard parked since 6 Nov 2026 |
+| 118 | Delete Account and Data | not relevant: JobCard parked since 6 Nov 2026 |
+| 119 | Relay and Alias Emails | auto: PASS |
+| 120 | CORS Lockdown | auto: PASS |
+| 121 | Debug Mode Off in Production | auto: PASS |
+| 122 | Bot Check on Public Forms | not relevant: JobCard parked since 6 Nov 2026 |
+| 123 | Private Storage Buckets | not relevant: JobCard parked since 6 Nov 2026 |
+| 124 | HTTP/2 Rapid Reset (CVE-2023-44487) | manual |
+| 125 | Long usernames vs bcrypt's 72 bytes (Okta, Nov 2024, "52-character username") | manual |
+| 126 | SAML signature bypass (ruby-saml CVE-2024-45409, CVE-2025-25291/25292) | manual |
+| 127 | nOAuth email spoof (Descope, Jun 2023) | manual |
+| 128 | GraphQL aliases and batching | manual |
+| 129 | 2FA / one-time code replay (RFC 6238 §5.2) | manual |
+| 130 | ReDoS (catastrophic backtracking) | manual |
+| 131 | JWT algorithm confusion (alg none, RS256→HS256) | manual |
+| 132 | HTTP request smuggling | manual |
+| 133 | Web cache poisoning | manual |
+| 134 | Spoofed IP header | manual |
+| 135 | Views bypass RLS (Supabase linter 0010) | manual |
+| 136 | Math.random tokens | manual |
+| 137 | Timing attack on secret comparison | manual |
+| 138 | Padding oracle | manual |
+| 139 | Prototype pollution | manual |
+| 140 | Server-side template injection | manual |
+| 141 | XXE file read | manual |
+| 142 | WebSocket hijacking (CWE-1385) | manual |
+| 143 | Unicode username takeover (Spotify, 2013) | manual |
 
 ## A242 engine flow: store-review watcher (`00-hq/agent-engine/flows/b2-review-watcher.json`, 20 Nov 2026)
 | Check | Status |

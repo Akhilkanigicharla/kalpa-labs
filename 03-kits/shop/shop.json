@@ -14,5 +14,8 @@
     "ssc-cgl": {"title": "Testbook SSC CGL free mock tests", "url": "https://testbook.com/ssc-cgl/test-series"},
     "rrb-ntpc": {"title": "Testbook RRB NTPC free mock tests", "url": "https://testbook.com/rrb-ntpc/test-series"},
     "gate-2027-cs": {"title": "Official GATE 2027 mock test links (IIT Madras)", "url": "https://gate2027.iitm.ac.in"}
-  }
+  },
+  "syllabus_note": {"upsc-cse-2027": "built from the official syllabus in the CSE 2026 notice (we re-check it when the CSE 2027 notice comes out)"},
+  "dates_note": {"ssc-cgl": "Tier-I was held 30 September to 28 October 2026; the Tier-I result and Tier-II dates are not out yet", "upsc-cse-2027": "3 dates from UPSC's 2027 calendar so far; UPSC can change them", "gate-2027-cs": "CS is on 6 and 7 February 2027 as per the tentative schedule; IIT Madras can change it"},
+  "papers_note": {"ssc-cgl": "SSC shows question papers only with the answer key, after candidate login, for a short time.", "tgpsc-group2": "Previous papers in the kit are TGPSC's papers, linked from Sakshi Education (free); check final keys on tgpsc.gov.in.", "tgpsc-group3": "Previous papers in the kit are TGPSC's papers, linked from Sakshi Education (free); check final keys on tgpsc.gov.in.", "upsc-cse-2027": "UPSC's own site has free previous question papers.", "gate-2027-cs": "Previous GATE CS papers and answer keys are free on the official GATE site."}
 }

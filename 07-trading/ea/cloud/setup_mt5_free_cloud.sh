@@ -133,6 +133,9 @@ elif [ -d "./${EA_NAME}" ]; then SRC_DIR="./${EA_NAME}"
 else SRC_DIR=""; fi
 if [ "$DRY_RUN" != "1" ]; then [ -n "$SRC_DIR" ] && [ -f "${SRC_DIR}/${EA_NAME}.mq5" ] || fail "EA folder ${EA_NAME} not found (give the zip path)"; fi
 run mkdir -p "$(dirname "$EA_DIR")"
+# A499 (18 Dec): keep the last good build, so a failed compile can put the running bot back instead of leaving it stopped
+PREV_EX5="/root/kalpa_prev_${EA_NAME}.ex5"
+if [ "$DRY_RUN" != "1" ] && [ -f "${EA_DIR}/${EA_NAME}.ex5" ]; then cp -f "${EA_DIR}/${EA_NAME}.ex5" "$PREV_EX5"; fi
 run rm -rf "$EA_DIR"
 run cp -r "${SRC_DIR:-./${EA_NAME}}" "$EA_DIR"
 # A337: firm presets (.set) go to MQL5/Presets; PRESET=E8_Pro_10K_challenge.set picks one at start-up
@@ -149,19 +152,50 @@ ok "EA copied (preset ${PRESET}, symbol ${SYMBOL})"
 
 say "5/7 Compile the EA"
 LOG="${HOME_DIR}/compile.log"
+# A499 (18 Dec): two compiles in a row quit without a log after a stopped terminal; a fresh wineserver and the screen first
+as_mt5 wineserver -k 2>/dev/null || true; sleep 2
+pgrep -f "Xvfb :99" >/dev/null || systemctl restart kalpa-xvfb 2>/dev/null || true; sleep 2
+# A499 (18 Dec 01:35 UTC): MetaQuotes shipped an MT5 update; MetaEditor and the terminal then only start the updater
+# (logs: LiveUpdate start ...\liveupdate\terminal64.exe /update), and the old pkill killed it. Let the update finish first.
+if [ "$DRY_RUN" != "1" ]; then
+  # A499c: "|| true" because with set -euo pipefail a failed ls (no update waiting) ended the whole script silently (18 Dec 06:13 UTC)
+  LU="$(ls "${PREFIX}"/drive_c/users/"${MT5_USER}"/AppData/Roaming/MetaQuotes/Terminal/*/liveupdate/terminal64.exe 2>/dev/null | head -1 || true)"
+  if [ -n "$LU" ]; then
+    LUW="C:${LU#"${PREFIX}/drive_c"}"
+    echo "    MT5 update waiting: running it (up to 15 minutes)"
+    as_mt5 timeout 900 wine "$LUW" /update "/path:C:\\Program Files\\MetaTrader 5" /portable || true
+    for _ in $(seq 1 90); do pgrep -f "liveupdate" >/dev/null || break; sleep 10; done
+    as_mt5 wineserver -k 2>/dev/null || true; sleep 2
+    ok "MT5 update step done ($(date -r "${MT5_DIR}/terminal64.exe" +%Y-%m-%d 2>/dev/null))"
+  fi
+fi
 as_mt5 wine "C:/Program Files/MetaTrader 5/MetaEditor64.exe" /portable "/compile:C:/Program Files/MetaTrader 5/MQL5/Experts/${EA_NAME}/${EA_NAME}.mq5" "/log:C:/users/${MT5_USER}/compile.log" || true
 if [ "$DRY_RUN" != "1" ]; then
+  # A499c (18 Dec 06:10 UTC): right after an MT5 update, wine returned before MetaEditor finished; the .ex5 landed
+  # 12 s after the script had given up. Wait up to 3 minutes for the build while MetaEditor is still running.
+  for i in $(seq 1 36); do
+    [ -f "${EA_DIR}/${EA_NAME}.ex5" ] && break
+    [ "$i" -gt 6 ] && ! pgrep -fi "metaeditor64" >/dev/null && break   # 30 s grace: MetaEditor may restart itself after an update
+    sleep 5
+  done
   CL="${PREFIX}/drive_c/users/${MT5_USER}/compile.log"
   [ -f "$CL" ] && iconv -f UTF-16 -t UTF-8 "$CL" > "$LOG" 2>/dev/null || cp "$CL" "$LOG" 2>/dev/null || true
   # 27 Nov 2026 first real run: MetaEditor /compile quit silently under Wine, but the terminal compiles new
   # .mq5 sources in MQL5/Experts at start-up (EA_XAUUSD.ex5 appeared within 60 s). Use that as the fallback.
   if [ ! -f "${EA_DIR}/${EA_NAME}.ex5" ]; then
-    as_mt5 timeout 150 wine "C:/Program Files/MetaTrader 5/terminal64.exe" /portable || true
+    as_mt5 timeout 300 wine "C:/Program Files/MetaTrader 5/terminal64.exe" /portable || true
+    for _ in $(seq 1 60); do pgrep -f "liveupdate" >/dev/null || break; sleep 10; done   # A499: never kill an update half way
+    for _ in $(seq 1 36); do [ -f "${EA_DIR}/${EA_NAME}.ex5" ] && break; pgrep -fi "metaeditor64" >/dev/null || break; sleep 5; done   # A499c
     pkill -f terminal64.exe || true; sleep 3
   fi
   if [ -f "${EA_DIR}/${EA_NAME}.ex5" ]; then ok "compiled: ${EA_NAME}.ex5"; else
     echo "    The EA did not compile. Last lines of the log (send these to Claude):"
     tail -n 40 "$LOG" 2>/dev/null || echo "    (no log)"
+    if [ -f "$PREV_EX5" ]; then                     # A499: put the last good build back and start the bot again
+      cp -f "$PREV_EX5" "${EA_DIR}/${EA_NAME}.ex5"; chown "${MT5_USER}:${MT5_USER}" "${EA_DIR}/${EA_NAME}.ex5"
+      systemctl start kalpa-xvfb kalpa-mt5 kalpa-watchdog.timer 2>/dev/null || true
+      echo "    the previous build was put back and the bot started again (new settings file, old code)"
+    fi
     fail "compile errors"
   fi
   grep -iE "result|error|warning" "$LOG" | tail -n 5 || true

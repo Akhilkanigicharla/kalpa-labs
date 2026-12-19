@@ -60,14 +60,16 @@ MAX_CARDS_PER_DAY = 1
 REPOST_AFTER = timedelta(days=30)
 SECRET_NAMES = ["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "TELEGRAM_CHANNEL_ID"]
 KINDS = {"product", "credit_card", "offer"}  # offer: a store's own sale/coupon from the Cuelinks feed (picker.py)
-OFFER_NOTE = ("మా మాట / Our note: ఇది స్టోర్ ప్రకటించిన ఆఫర్.{te} మేము వస్తువుల ధరలు చెక్ చేయలేదు, కొనేముందు ధర పోల్చండి. / "
-              "This is the store's own offer.{en} We did not check item prices, so compare before you buy.")
+OFFER_NOTE = ("మా మాట / Our note: ఇది స్టోర్ ప్రకటించిన ఆఫర్.{te} కొనేముందు ధర పోల్చండి. / "
+              "This is the store's own offer.{en} Compare the price before you buy.")
 UPTO_NOTE = (" 'వరకు' అంటే ప్రతి వస్తువుపై కాదు.", " 'Up to' is not on every item.")
 
 # Card offers only through the issuer's affiliate channel (PLAN.md §3b).
 CARD_HOSTS = ["earnkaro.com", "ekaro.in", "bankkaro.com"]
 # Redirecting short links: adding query strings can break them, so no UTM.
-SHORTLINK_HOSTS = ["ekaro.in", "amzn.to", "fkrt.it", "fktr.in", "bit.ly", "clnk.in", "linksredirect.com"]  # last two: Cuelinks (affiliate.py)
+SHORTLINK_HOSTS = ["ekaro.in", "amzn.to", "fkrt.it", "fktr.in", "clnk.in",  # no bit.ly: post.py refuses generic shorteners
+                   "linksredirect.com",  # Cuelinks (affiliate.py)
+                   "kalpalabs.dpdns.org"]  # Kalpa /go/ short links: a query string would break the gate and the redirect
 UTM_SOURCE, UTM_MEDIUM = "telegram", "channel"
 USER_AGENT = "KalpaDealsLinkCheck/1.0 (dead-link check before posting)"
 
@@ -136,7 +138,7 @@ def normalise(url: str) -> str:
 
 
 def add_utm(url: str, deal_id: str, day: date) -> str:
-    if _on(_host(url), SHORTLINK_HOSTS):
+    if _on(_host(url), SHORTLINK_HOSTS) or affiliate.is_amazon(url):  # Amazon: keep its own tagged format untouched
         return url
     p = urllib.parse.urlsplit(url)
     have = {k for k, _ in urllib.parse.parse_qsl(p.query, keep_blank_values=True)}
@@ -239,12 +241,18 @@ def build(d: dict, now: datetime) -> str:
                       f"బ్యాంకు నిబంధనలు / Issuer terms: {terms}", CARD_DISCLAIMER]
     if note:
         lines.append(note)
+    try:
+        link = affiliate.tag_amazon(link, os.environ)  # our Associates tracking ID on every amazon.in link
+    except affiliate.LinkError as e:
+        raise post.GateError(f"{did}: {e}") from None
     deal = post.Deal(id=did, post_at=now, text="\n".join(lines), link=add_utm(link, did, now.date()),
                      price=str(d.get("price", "")).strip() if kind == "product" else "",
                      price_as_of=post.parse_ist(d["price_as_of"]) if kind == "product" and d.get("price_as_of") else None)
     message = post.compose(deal)
     if kind == "product":
         fee_block = verdict.lines(d, now.date())
+    if affiliate.is_amazon(link):  # Amazon Associates: tagged link + the exact s.10 statement next to it
+        fee_block = [*fee_block, affiliate.AMAZON_DISCLOSURE]
     if fee_block:
         body, last = message.rsplit("\n", 1)
         message = "\n".join([body, *fee_block, last])
@@ -323,7 +331,11 @@ def _eligible(d: dict, state: dict, now: datetime, live: bool, taken: set) -> bo
     for p in state["posted"]:
         if p["id"] == d["id"]:
             return False
-        if p["url"] == url and now - datetime.fromisoformat(p["at"]) < timedelta(days=int(d.get("repost_after_days", REPOST_AFTER.days))):
+        recent = now - datetime.fromisoformat(p["at"]) < timedelta(days=int(d.get("repost_after_days", REPOST_AFTER.days)))
+        # 17 Dec 2026 audit: a store offer's short link can differ from day to day, so the same offer is also matched
+        # by its Cuelinks offer id, not only by its link
+        same_offer = d.get("offer_id") is not None and str(p.get("offer_id")) == str(d.get("offer_id"))
+        if recent and (p["url"] == url or same_offer):
             return False
     if d.get("date") and d["date"] != day.isoformat():
         return False
@@ -344,7 +356,7 @@ def _cards_today(state: dict, day: date) -> int:
 
 def _pass(deals, tips, state, now, send, check_link, out, live) -> dict:
     """One scheduler pass at `now`. send=None means dry run (state untouched)."""
-    result = {"posted": [], "dry_run": [], "refused": [], "dead": [], "tips": []}
+    result = {"posted": [], "dry_run": [], "refused": [], "dead": [], "tips": [], "failed": [], "waiting": []}
     day, refused, taken = now.date(), set(), set()
     done_slots = {p["slot"] for p in state["posted"]}
     for hhmm in SLOTS:
@@ -359,6 +371,11 @@ def _pass(deals, tips, state, now, send, check_link, out, live) -> dict:
             if d["id"] in refused or not _eligible(d, state, now, live, taken):
                 continue
             if d["kind"] == "credit_card" and cards >= MAX_CARDS_PER_DAY:
+                continue
+            if verdict.says_wait(d, day):  # above its usual price: not today's deal (not an error, so not "refused")
+                refused.add(d["id"])
+                result["waiting"].append(d["id"])
+                out(f"SKIPPED {d['id']}: price is above its usual price (verdict says wait), next deal takes the {hhmm} slot")
                 continue
             try:
                 message = build(d, now)
@@ -381,9 +398,15 @@ def _pass(deals, tips, state, now, send, check_link, out, live) -> dict:
                 result["dry_run"].append(d["id"])
                 out(f"DRY RUN {d['id']} @ {slot} IST:\n{message}\n---")
             else:
-                send(message)
+                try:
+                    send(message)
+                except Exception as e:  # noqa: BLE001  keep what was already posted this pass; stop, report, retry next pass
+                    result["failed"].append(d["id"])
+                    out(f"SEND FAILED {d['id']} @ {slot}: {e}")
+                    return result
                 state["posted"].append({"id": d["id"], "url": normalise(d["link"]), "kind": d["kind"],
-                                        "slot": slot, "at": now.isoformat()})
+                                        "slot": slot, "at": now.isoformat(),
+                                        **({"offer_id": d["offer_id"]} if d.get("offer_id") is not None else {})})
                 result["posted"].append({"id": d["id"], "kind": d["kind"], "slot": slot, "message": message})
             break
     _tip_pass(tips, state, now, send, out, result)
@@ -441,6 +464,22 @@ def simulate_day(deals, tips, state, day: date, check_link=None, out=print) -> d
     return plan
 
 
+def day_report(state: dict, now: datetime) -> str:
+    """Posts made today against the daily target (eng row 17: the channel under-posting must be visible). Also written to
+    the Actions run summary when GITHUB_STEP_SUMMARY is set."""
+    day = now.date().isoformat()
+    made = sum(1 for p in state["posted"] if p["slot"].startswith(day))
+    last = _at(now.date(), SLOTS[-1]) + GRACE
+    line = f"today {day}: {made} of {MAX_PER_DAY} deal posts"
+    if now > last and made < MAX_PER_DAY:
+        line += f" · UNDER TARGET: add deals to deals.json or check the Cuelinks feed"
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as f:
+            f.write(f"- Telugu Deals: {line}\n")
+    return line
+
+
 # ---------- CLI ----------
 
 def main(argv: list[str] | None = None) -> int:
@@ -484,12 +523,17 @@ def main(argv: list[str] | None = None) -> int:
         # Live: link check always. Dry run: link check only with --check-links; state never changes.
         r = _pass(deals, tips, state, now, send, check, print, live=send is not None)
         if send is not None and (r["posted"] or r["dead"] or r["tips"]):
-            save_state(a.state, state)
+            save_state(a.state, state)  # also after a failed send, so posts already made are never repeated
+        if r["failed"]:
+            print(f"SEND FAILED for {', '.join(r['failed'])}: Telegram refused or did not answer; the next pass tries again")
+            return 3
     except (post.GateError, ValueError, json.JSONDecodeError) as e:
         print(f"FILE ERROR {e}")
         return 2
     print(f"{now:%Y-%m-%d %H:%M} IST: {len(r['posted'])} posted, {len(r['dry_run'])} dry-run, "
-          f"{len(r['tips'])} tip, {len(r['refused'])} refused, {len(r['dead'])} dead links")
+          f"{len(r['tips'])} tip, {len(r['refused'])} refused, {len(r['waiting'])} waiting (price above usual), "
+          f"{len(r['dead'])} dead links")
+    print(day_report(state, now))
     return 1 if set(r["refused"]) - auto_ids else 0  # a refused feed offer is skipped, not a failure
 
 

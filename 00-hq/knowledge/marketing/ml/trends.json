@@ -1,0 +1,150 @@
+{
+ "date": "2026-12-18",
+ "ranked_on": "2026-12-19",
+ "relevance": "char-3gram gate + multilingual-e5-small rank",
+ "topics": [
+  {
+   "topic": "Staff Selection Commission",
+   "wiki": "en.wikipedia",
+   "views": 1326,
+   "source": "syllabus watch",
+   "growth_z": 3.393,
+   "relevance": 1.0,
+   "pillar": "exam-prep",
+   "score": 0.9174
+  },
+  {
+   "topic": "Supreme Court of India",
+   "wiki": "en.wikipedia",
+   "views": 527,
+   "source": "syllabus watch",
+   "growth_z": 1.255,
+   "relevance": 1.0,
+   "pillar": "exam-prep",
+   "score": 0.6847
+  },
+  {
+   "topic": "తెలంగాణ జిల్లాల జాబితా",
+   "wiki": "te.wikipedia",
+   "views": 33,
+   "source": "top list",
+   "growth_z": 0.537,
+   "relevance": 0.882,
+   "pillar": "exam-prep",
+   "score": 0.5418
+  },
+  {
+   "topic": "తెలంగాణా బీసీ కులాల జాబితా",
+   "wiki": "te.wikipedia",
+   "views": 33,
+   "source": "top list",
+   "growth_z": 0.537,
+   "relevance": 0.841,
+   "pillar": "exam-prep",
+   "score": 0.5254
+  },
+  {
+   "topic": "తెలంగాణ",
+   "wiki": "te.wikipedia",
+   "views": 50,
+   "source": "top list",
+   "growth_z": -0.435,
+   "relevance": 1.0,
+   "pillar": "exam-prep",
+   "score": 0.4594
+  },
+  {
+   "topic": "भूगोल",
+   "wiki": "hi.wikipedia",
+   "views": 198,
+   "source": "top list",
+   "growth_z": -0.486,
+   "relevance": 1.0,
+   "pillar": "exam-prep",
+   "score": 0.4526
+  },
+  {
+   "topic": "ఆంధ్రప్రదేశ్",
+   "wiki": "te.wikipedia",
+   "views": 69,
+   "source": "top list",
+   "growth_z": -0.489,
+   "relevance": 1.0,
+   "pillar": "exam-prep",
+   "score": 0.4522
+  },
+  {
+   "topic": "భారత రాజ్యాంగం",
+   "wiki": "te.wikipedia",
+   "views": 41,
+   "source": "top list",
+   "growth_z": -0.569,
+   "relevance": 0.973,
+   "pillar": "exam-prep",
+   "score": 0.4307
+  },
+  {
+   "topic": "భారతదేశ చరిత్ర",
+   "wiki": "te.wikipedia",
+   "views": 63,
+   "source": "top list",
+   "growth_z": -0.506,
+   "relevance": 0.946,
+   "pillar": "exam-prep",
+   "score": 0.4283
+  },
+  {
+   "topic": "భూ భారతి పొర్టల్ తెలంగాణ రాష్ట్ర ప్రభుత్వం",
+   "wiki": "te.wikipedia",
+   "views": 173,
+   "source": "top list",
+   "growth_z": -0.267,
+   "relevance": 0.865,
+   "pillar": "exam-prep",
+   "score": 0.4278
+  }
+ ],
+ "exams": [
+  {
+   "exam": "GATE 2027 CS",
+   "event": "City allotment notification",
+   "date": "2027-01-04",
+   "days": 16,
+   "nearness": 0.587,
+   "source": "https://gate2027.iitm.ac.in/important_dates"
+  },
+  {
+   "exam": "UPSC CSE 2027",
+   "event": "Notification: CSE 2027",
+   "date": "2027-01-13",
+   "days": 25,
+   "nearness": 0.435,
+   "source": "https://www.upsc.gov.in/examinations/exam-calendar"
+  },
+  {
+   "exam": "GATE 2027 CS",
+   "event": "Exam day (CS1 forenoon, CS2 afternoon; tentative CS schedule; your session is on the admit card)",
+   "date": "2027-02-06",
+   "days": 49,
+   "nearness": 0.195,
+   "source": "https://gate2027.iitm.ac.in/examination_schedule"
+  },
+  {
+   "exam": "GATE 2027 CS",
+   "event": "Exam day (CS3 forenoon; tentative CS schedule; your session is on the admit card)",
+   "date": "2027-02-07",
+   "days": 50,
+   "nearness": 0.189,
+   "source": "https://gate2027.iitm.ac.in/examination_schedule"
+  },
+  {
+   "exam": "GATE 2027 CS",
+   "event": "Result",
+   "date": "2027-03-19",
+   "days": 90,
+   "nearness": 0.05,
+   "source": "https://gate2027.iitm.ac.in/important_dates"
+  }
+ ],
+ "note": "Data for the strategist: ideas only, never facts. A topic is used only if a study tip fits it."
+}

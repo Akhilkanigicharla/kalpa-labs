@@ -31,5 +31,7 @@ pages to sitemap.xml (the test says so).
   aakhiil51458@gmail.com for business, legal and grievance matters. Flagged, not changed: the Telugu Deals kit pages
   (05-deals/site/src/lib/delivery.ts "Help" line and src/pages/kits/thanks.astro "Problem?" lines) still send buyers
   to the business email. That site also has its own /legal/refunds and /legal/delivery pages, which should match these.
-- Lawyer review of all three pages.
+- Signed off 19 Dec 2026 (Akhil: "Merge all 5") after an AI legal read, with Hyderabad + email only: no street address
+  (his rule) and no phone. The E-Commerce Rules r.4 and Razorpay's contact checklist ask for both; add a non-home business
+  address or a business phone here if he gets one. No registered advocate has read the pages.
 - Print shop deal for the QR stand (roadmap C136) must match the 3 + 2 working-day promise before the stand goes on sale.

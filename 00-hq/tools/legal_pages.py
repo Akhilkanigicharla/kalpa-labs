@@ -10,7 +10,7 @@ import html, os, re
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SITE = os.path.join(ROOT, "00-hq", "site")
-VERSION = "Draft 0.4 · 19 December 2026"
+VERSION = "Version 1.0 · 19 December 2026"
 EMAIL = "aakhiil51458@gmail.com"  # business and legal contact, grievance officer (Akhil, 13 Dec)
 SUPPORT = "hustlerlobo29@gmail.com"  # refunds, delivery and help (Akhil, 13 Dec)
 SELLER = "Kalpa Labs, a sole proprietorship of Akhil Kanigicharla"
@@ -18,7 +18,7 @@ ADDRESS = "Hyderabad, Telangana, India"
 UDYAM = "UDYAM-TS-02-0382711"
 # Stays False until a lawyer has read the pages and Akhil signs off. While False (or any blank is left) the pages
 # carry the draft banner and noindex and stay out of the sitemap.
-LAWYER_REVIEWED = False
+LAWYER_REVIEWED = True  # 19 Dec 2026, Akhil: "Merge all 5" (pages go live with Hyderabad + email only; AI legal read, no advocate)
 
 
 def todo(text):

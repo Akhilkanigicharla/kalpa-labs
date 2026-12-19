@@ -1,0 +1,6 @@
+# PinVeil
+
+> PinVeil by Kalpa Labs (Hyderabad, India) is a PIN pad that cameras and AI can't read. The numbers move to new places after every tap, and two extra layers hide the layout itself: Earphones (a secret number is spoken before each tap and added to the digit) and Phone Veil (the shared screen shows blank keys; only the user's phone shows the numbers). It runs in the browser as a single web component, <pin-veil>, and the PIN never leaves the page.
+
+- [Live demo and plans](https://pinveil.netlify.app/): try all three modes and see what a camera would get.
+- [Privacy notice](https://pinveil.netlify.app/privacy): nothing is sent or stored.

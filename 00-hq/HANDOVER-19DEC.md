@@ -31,3 +31,19 @@ Left to do (no Claude needed unless something fails):
 3. PinVeil prices are not approved: launch posts name none. Map Story prices sit only on its page (PR 139, open).
 4. Legal cap is 4 reviews a day (IST). On 19 Dec legal.json shows 6 tasks with that day's date; worth a look.
 5. Working notes: `/mnt/project-files/.task-notes/cmsg_01RnpDjgRqoxNGUMzd4qz4rQURnf5zbC8ijMApkD6Aq5Kq/working-notes.md`.
+
+## Map Story (19 Dec 2026, b8)
+Done: PR 52 (policy pages 1.0, Hyderabad + email only, Akhil "Merge all 5") and PR 139 (Map Story) merged to main.
+Sample video self-test on GitHub (map-story-orders run 50476293090) passed with the real free models; video is the run's artifact.
+Razorpay items mapstory-in (₹299 skill) and mapstory-video-in (₹499 video) are on_sale true in main. PayPal items stay off and
+their buttons are hidden in the HTML (comments show how to put them back).
+Left, in order:
+1. Akhil (laptop, GitHub Settings > Secrets and variables > Actions > Variables): add MAP_STORY_ORDERS = on. Without it the
+   video order queue does not run (paid video orders would wait). Check NETLIFY_SITE_ID variable and NETLIFY_AUTH_TOKEN secret exist.
+2. One Netlify deploy of 00-hq/site from main (deploy session in the "kalpa-labs" env). This puts /terms, /refunds,
+   /shipping and /map-story/ live.
+3. Live test from a phone: /map-story/ loads, Pay ₹299 opens Razorpay, /terms opens. Then check the next map-story-orders
+   run uploads the skill zip (log line "skill zip: uploaded").
+4. PayPal later: set PayPal Business keys in Netlify, flip mapstory-intl / mapstory-video-intl on_sale true in
+   00-hq/site/netlify/functions/_apps/catalog.json, restore the two commented buttons, update tests/mapstory.test.mjs.
+Notes: 08-microapps/map-story/README.md, research/legal-read-2026-12-19.md.

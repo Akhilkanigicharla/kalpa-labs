@@ -14,7 +14,7 @@ concurrency:
 jobs:
   hygiene:
     runs-on: ubuntu-24.04  # pinned 13 Nov 2026: ubuntu-latest is 26.04, Playwright 1.56 has no Chromium for it
-    timeout-minutes: 15  # A504: +Python dependency audit (~2 min)
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
@@ -51,7 +51,7 @@ jobs:
     # Kalpa engineering standard (00-hq/design/ENGINEERING-CHECKS.md, 107 items): headers, CSP, clickjacking, 404,
     # secrets, XSS sinks, rate limits, timeouts, input caps, budgets, across every world. FAIL blocks; WARN is listed.
     runs-on: ubuntu-24.04  # pinned 13 Nov 2026: ubuntu-latest is 26.04, Playwright 1.56 has no Chromium for it
-    timeout-minutes: 12  # +4 for the ReDoS check (about 80 s, 18 Dec 2026)
+    timeout-minutes: 14  # +4 for the ReDoS check (about 80 s, 18 Dec 2026); +2 for the Python dependency audit (53 s, A504)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

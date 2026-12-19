@@ -112,6 +112,18 @@ t("legal watch takes newest public drafts first, up to 4 a day, never code or un
 json.dump(queue, open(os.path.join(root, "00-hq/tasks/legal.json"), "w"))
 _, again, _ = W.watch("legal", day, root)
 t("legal watch respects the daily cap", again == [])
+# A marketing pack that arrives after the 4 daily slots are used still goes to legal the same day, in its own lane (19 Dec 2026)
+open(os.path.join(root, "00-hq/knowledge/P1.md"), "w").write("pack")
+mq = [{"id": f"M-x-pack{i}", "world": "marketing", "status": "review", "output": "00-hq/knowledge/P1.md", "kind": "pack", "legal_gate": True,
+       "title": "Marketing pack for legal review", "updated": "2026-12-13"} for i in range(3)]
+json.dump(mq, open(os.path.join(root, "00-hq/tasks/marketing.json"), "w"))
+lq, packs, _ = W.watch("legal", day, root)
+t("a marketing pack skips the used-up daily slots, at most PACK_CAP a day", packs == ["L-M-x-pack0", "L-M-x-pack1"][:W.PACK_CAP]
+  and all(x.get("pack") for x in lq if x["id"] in packs))
+json.dump(lq, open(os.path.join(root, "00-hq/tasks/legal.json"), "w"))
+t("packs do not use up the other drafts' slots either", W.watch("legal", day, root)[1] == [])
+os.remove(os.path.join(root, "00-hq/tasks/marketing.json"))
+json.dump(queue, open(os.path.join(root, "00-hq/tasks/legal.json"), "w"))
 _, nextday, _ = W.watch("legal", day + datetime.timedelta(days=1), root)
 t("next day it continues with the rest, never twice", nextday == ["L-K1", "L-K0"])
 queue, added, _ = W.watch("advisory", day, root)

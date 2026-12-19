@@ -77,6 +77,10 @@ jobs, and if they are not available, triggers them with no tokens burned".
   made by GitHub's own backups no longer count as the timer).
 - The night-shift coder has its own GitHub backup (`coder-backup.yml`, see the table above).
 
+## The money loop (19 Dec 2026)
+The daily CEO job (`ceo-autopilot.yml`, 09:10 IST) reads real sales, gives the agent teams up to 3 money tasks on free
+models and sends the money note. Every way Kalpa earns, step by step, and Akhil's gates: `00-hq/MONEY-LOOP.md`.
+
 ## Only Akhil can do (phone is fine)
 1. ~~Pause the 4 Claude scheduled tasks~~ (Claude did it on 18 Dec 2026).
 2. Merge the pull request, then run **n8n-oracle-deploy** once so the timer picks up the new starts.

@@ -646,8 +646,8 @@
   ],
   "created": "2026-12-20T00:00:00Z",
   "recurring": "enhance",
-  "updated": "2026-12-19T18:54:29Z",
-  "last_error": "vigil unavailable"
+  "updated": "2026-12-19T19:25:47Z",
+  "last_error": "no model answered"
  },
  {
   "id": "R-b4-outreach-20261220",
@@ -664,7 +664,7 @@
   "created": "2026-12-20T00:00:00Z",
   "recurring": "outreach",
   "playbook": "sales-offer-lead-gen-strategist",
-  "updated": "2026-12-19T18:51:48Z",
+  "updated": "2026-12-19T19:23:01Z",
   "last_error": "vigil unavailable"
  }
 ]

@@ -14,7 +14,7 @@ concurrency:
 jobs:
   hygiene:
     runs-on: ubuntu-24.04  # pinned 13 Nov 2026: ubuntu-latest is 26.04, Playwright 1.56 has no Chromium for it
-    timeout-minutes: 10
+    timeout-minutes: 15  # A504: +Python dependency audit (~2 min)
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
@@ -76,6 +76,13 @@ jobs:
       - name: Dependency audit, every package-lock.json (A311, eng row 33; high/critical fails)
         shell: bash  # bash -eo pipefail, so a FAIL is not hidden by tee
         run: python3 00-hq/tools/test_dep_audit.py && python3 00-hq/tools/dep_audit.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Dependency audit, Python (A504, eng row 33; requirements trees + workflow pins; any known hole fails unless allow-listed with an end date)
+        shell: bash  # bash -eo pipefail, so a FAIL is not hidden by tee
+        # pip-audit 2.10.1 (Apache-2.0, PyPA) checked 2026-12-19 on pypi.org/project/pip-audit; venv because the runner's Python is externally managed
+        run: |
+          python3 -m venv /tmp/pyaudit && /tmp/pyaudit/bin/pip install -q pip-audit==2.10.1
+          /tmp/pyaudit/bin/python 00-hq/tools/test_py_dep_audit.py
+          PATH="/tmp/pyaudit/bin:$PATH" /tmp/pyaudit/bin/python 00-hq/tools/py_dep_audit.py | tee -a "$GITHUB_STEP_SUMMARY"
       - name: ReDoS check, every regex in every world (row 130, Akhil's 18 Dec 2026 pen-test reel; exponential fails)
         shell: bash  # bash -eo pipefail, so a FAIL is not hidden by tee
         run: cd 00-hq/tools/redos && npm ci --ignore-scripts --no-audit --no-fund && node redos_check.mjs | tee -a "$GITHUB_STEP_SUMMARY"
@@ -157,7 +164,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install playwright==1.56.0 pyyaml==6.0.3 pillow==12.3.0 openpyxl==3.1.5 && python -m playwright install --with-deps chromium
+      - run: pip install playwright==1.56.0 pyyaml==6.0.3 pillow==13.0.0 openpyxl==3.1.5 && python -m playwright install --with-deps chromium
       - run: python 00-hq/site/tests/test_tap_sweep.py
       - run: python 00-hq/site/tests/test_tap_sweep.py /botbhai/add-ons/ /botbhai/add-ons/starter-pack/ /botbhai/add-ons/win-back/ /botbhai/add-ons/annual-plan/ /botbhai/add-ons/website-glow-up/
       - run: python 00-hq/site/tests/test_seo.py
@@ -198,7 +205,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: sudo apt-get update -q && sudo apt-get install -y -q poppler-utils postgresql-client ffmpeg
-      - run: pip install openpyxl==3.1.5 pillow==12.3.0 playwright==1.56.0 opencv-python-headless==5.0.0.93 numpy==2.5.4 pypdf==6.17.0   # pypdf: test_inbox_pwa reads the PDF export (A392)
+      - run: pip install openpyxl==3.1.5 pillow==13.0.0 playwright==1.56.0 opencv-python-headless==5.0.0.93 numpy==2.5.4 pypdf==6.21.4   # pypdf: test_inbox_pwa reads the PDF export (A392)
       - run: python -m playwright install --with-deps chromium
       - run: bash 01-botbhai/botbhai/tools/test-all.sh
 
@@ -339,7 +346,7 @@ jobs:
         run: bash 06-finops/src/db/test.sh
       - name: App screens at 390 px, light + dark (A13)
         run: |
-          pip install playwright==1.56.0 pillow==12.3.0   # check.py reads icon sizes with PIL (A55)
+          pip install playwright==1.56.0 pillow==13.0.0   # check.py reads icon sizes with PIL (A55)
           python -m playwright install --with-deps chromium
           python3 02-jobcard/design/screens.py
       - name: My-customers PWA at 390 px, offline, installable (A37)
@@ -381,7 +388,7 @@ jobs:
       - run: OLD_EXT="$RUNNER_TEMP/old-0.7/04-extensions/src/.output/chrome-mv3" node tests/e2e/upgrade.e2e.mjs
       - run: OLD_EXT="$RUNNER_TEMP/old-2.1/04-extensions/src/.output/chrome-mv3" node tests/e2e/upgrade.e2e.mjs
       - run: node tests/e2e/screens.e2e.mjs   # popup + options, light + dark, backup file round trip (A13)
-      - run: pip install pillow==12.3.0           # store.e2e reads image sizes with PIL (A55)
+      - run: pip install pillow==13.0.0           # store.e2e reads image sizes with PIL (A55)
       - run: node tests/e2e/store.e2e.mjs     # store images from the real extension, sizes checked (A40)
       - run: node tests/e2e/site.e2e.mjs      # policy/landing site at 390 + 1280 px, light + dark (A40)
       - run: node tests/e2e/pay.e2e.mjs       # payment walkthrough in test mode, every case (Akhil, 17 Dec 2026); last: it rebuilds with a test key

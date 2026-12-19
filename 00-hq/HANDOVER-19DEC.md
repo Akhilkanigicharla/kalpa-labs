@@ -85,3 +85,11 @@ Option 1 note: v1.7's numbers can change on days KalpaGRStyle loses, because the
 ### Rules that still hold
 Demo only, no real money. Nothing goes on the demo without Akhil's yes (he gave it for KalpaGRStyle; the account
 choice is still his). Don't change v1.7's preset or settings.
+
+**ML brain retrain through Dec 2026 (19 Dec, 10:35 UTC).** The size-weighted brains (A514b, `meta_brain_v2.py`) already
+retrain every quarter on all data up to 11 Dec 2026, scored only on later trades. 2017 to Dec 2026 at double costs:
+v1.8 $9,111, 4.65 trades a day, drawdown $2,987; best brain (v1.8 + LightGBM return) $3,043, 0.75 trades a day,
+drawdown $1,287; all strategies + weighted logistic $2,964, 1.98 a day, drawdown $1,612. The brains cut drawdown but
+earn about a third as much, so the rule "ship only if it beats v1.8 on profit and drawdown" fails: nothing shipped,
+demo unchanged. Next idea if wanted: use the brain only to size trades (0.5x-1.5x), never to skip, so the trade
+count stays at v1.8's.

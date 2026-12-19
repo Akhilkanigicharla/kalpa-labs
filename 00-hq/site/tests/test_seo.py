@@ -3,8 +3,8 @@
   python3 00-hq/site/tests/test_seo.py                       # 00-hq/site, https://kalpalabs.dpdns.org
   python3 00-hq/site/tests/test_seo.py <folder> <base-url> [--live] [--private=kits/thanks/index.html,...]
 
-Checks every public .html page in the folder and its subfolders (Astro dist/x/index.html too). 404.html and any
---private pages must be noindex and stay out of the sitemap (sitemap.xml, or Astro's sitemap-index.xml).
+Checks every public .html page in the folder and its subfolders (Astro dist/x/index.html too). 404.html, any
+--private page and any page carrying the draft banner must be noindex and stay out of the sitemap (sitemap.xml, or Astro's sitemap-index.xml).
 --live also requests each external link once (checks 12). Exit 1 on any FAIL.
 """
 import json, re, sys, urllib.request, xml.etree.ElementTree as ET
@@ -31,6 +31,9 @@ def function_route(folder, href):
         _ROUTES[folder] = pats
     path = href.split("#")[0].split("?")[0]
     return any(p.match(path) for p in _ROUTES[folder])
+
+
+DRAFT_MARK = '<p class="draft" role="note">'
 
 
 class Page(HTMLParser):
@@ -216,6 +219,8 @@ def check_site(folder, base, live=False, private=()):
     if not pages:
         return [f"FAIL [0] no .html pages in {folder}"]
     names = {f: f.relative_to(folder).as_posix() for f in pages}
+    # A page with the draft banner (legal pages before Akhil and a lawyer sign off) is private until the banner goes.
+    PRIVATE.update(n for f, n in names.items() if DRAFT_MARK in f.read_text(encoding="utf-8"))
     public = [n for n in names.values() if n not in PRIVATE]
     robots = folder / "robots.txt"
     if not robots.exists():

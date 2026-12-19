@@ -8,14 +8,34 @@
       "buy_url": "https://kalpalabs.dpdns.org/kits/pay/ssc-cgl/",
       "closed_marker": "Payments open soon",
       "steps": {
-        "find": {"auto": "free", "how": "marketing swarm campaigns (agents.yml) + exam alerts channel (exam-alerts.yml)"},
-        "convert": {"auto": "free", "how": "kit pages + Razorpay checkout (Netlify functions)"},
-        "deliver": {"auto": "gate", "how": "webhook emails the kit; needs the kit mailer and two Netlify values (laptop job)"},
-        "support": {"auto": "manual", "how": "support Gmail is read by a person"},
-        "improve": {"auto": "free", "how": "kit-factcheck.yml, kit-links.yml, agents' review queue"},
-        "report": {"auto": "free", "how": "Telegram line per sale (webhook) + daily money note (ceo-autopilot.yml)"}
+        "find": {
+          "auto": "free",
+          "how": "marketing swarm campaigns (agents.yml) + exam alerts channel (exam-alerts.yml)"
+        },
+        "convert": {
+          "auto": "free",
+          "how": "kit pages + Razorpay checkout (Netlify functions)"
+        },
+        "deliver": {
+          "auto": "gate",
+          "how": "webhook emails the kit; needs the kit mailer and two Netlify values (laptop job)"
+        },
+        "support": {
+          "auto": "manual",
+          "how": "support Gmail is read by a person"
+        },
+        "improve": {
+          "auto": "free",
+          "how": "kit-factcheck.yml, kit-links.yml, agents' review queue"
+        },
+        "report": {
+          "auto": "free",
+          "how": "Telegram line per sale (webhook) + daily money note (ceo-autopilot.yml)"
+        }
       },
-      "gates": ["Turn kit sales on (Netlify KIT_SALES=on) after the kit email works"]
+      "gates": [
+        "Turn kit sales on (Netlify KIT_SALES=on) after the kit email works"
+      ]
     },
     {
       "id": "apps",
@@ -24,14 +44,71 @@
       "buy_url": "https://kalpalabs.dpdns.org/apps/pay/photo-in/",
       "closed_marker": "Payments open soon",
       "steps": {
-        "find": {"auto": "free", "how": "marketing swarm (product campaigns) once the app is live"},
-        "convert": {"auto": "free", "how": "app pay page + Razorpay (India) / PayPal (abroad)"},
-        "deliver": {"auto": "free", "how": "unlock in the buyer's browser right after paying"},
-        "support": {"auto": "manual", "how": "support Gmail is read by a person"},
-        "improve": {"auto": "free", "how": "apps-taps.yml, ui-audit.yml"},
-        "report": {"auto": "free", "how": "Telegram line per sale + daily money note"}
+        "find": {
+          "auto": "free",
+          "how": "marketing swarm (product campaigns) once the app is live"
+        },
+        "convert": {
+          "auto": "free",
+          "how": "app pay page + Razorpay (India) / PayPal (abroad)"
+        },
+        "deliver": {
+          "auto": "free",
+          "how": "unlock in the buyer's browser right after paying"
+        },
+        "support": {
+          "auto": "manual",
+          "how": "support Gmail is read by a person"
+        },
+        "improve": {
+          "auto": "free",
+          "how": "apps-taps.yml, ui-audit.yml"
+        },
+        "report": {
+          "auto": "free",
+          "how": "Telegram line per sale + daily money note"
+        }
       },
-      "gates": ["Merge the micro-apps pull request and deploy", "PayPal Business keys in Netlify for buyers abroad"]
+      "gates": [
+        "Merge the micro-apps pull request and deploy",
+        "PayPal Business keys in Netlify for buyers abroad"
+      ]
+    },
+    {
+      "id": "pinveil",
+      "world": "b8",
+      "name": "PinVeil secure PIN pad (planned)",
+      "buy_url": "",
+      "closed_marker": "",
+      "steps": {
+        "find": {
+          "auto": "free",
+          "how": "marketing swarm product campaign once live"
+        },
+        "convert": {
+          "auto": "gate",
+          "how": "plans and payments not set; Razorpay India + PayPal abroad when he says go"
+        },
+        "deliver": {
+          "auto": "free",
+          "how": "a web component in the buyer's browser (static site); Pro pairing relay would run on Oracle"
+        },
+        "support": {
+          "auto": "manual",
+          "how": "support Gmail"
+        },
+        "improve": {
+          "auto": "free",
+          "how": "pinveil.yml tests on GitHub (unit, DOM, 390 px browser run)"
+        },
+        "report": {
+          "auto": "free",
+          "how": "daily money note"
+        }
+      },
+      "gates": [
+        "Go-live, domain and payments (built and tested, not live)"
+      ]
     },
     {
       "id": "tab-lifeboat",
@@ -40,14 +117,34 @@
       "buy_url": "",
       "closed_marker": "",
       "steps": {
-        "find": {"auto": "free", "how": "Chrome Web Store listing + store kit (tab-lifeboat-store.yml)"},
-        "convert": {"auto": "gate", "how": "payments parked: Razorpay India + PayPal abroad still to wire (his pick 18 Dec)"},
-        "deliver": {"auto": "free", "how": "licence key from the webhook (tlb-webhook)"},
-        "support": {"auto": "manual", "how": "support Gmail"},
-        "improve": {"auto": "free", "how": "tab-lifeboat-store-status.yml watches the store review"},
-        "report": {"auto": "free", "how": "daily money note"}
+        "find": {
+          "auto": "free",
+          "how": "Chrome Web Store listing + store kit (tab-lifeboat-store.yml)"
+        },
+        "convert": {
+          "auto": "gate",
+          "how": "payments parked: Razorpay India + PayPal abroad still to wire (his pick 18 Dec)"
+        },
+        "deliver": {
+          "auto": "free",
+          "how": "licence key from the webhook (tlb-webhook)"
+        },
+        "support": {
+          "auto": "manual",
+          "how": "support Gmail"
+        },
+        "improve": {
+          "auto": "free",
+          "how": "tab-lifeboat-store-status.yml watches the store review"
+        },
+        "report": {
+          "auto": "free",
+          "how": "daily money note"
+        }
       },
-      "gates": ["Google's store review (waiting on Google)"]
+      "gates": [
+        "Google's store review (waiting on Google)"
+      ]
     },
     {
       "id": "deals",
@@ -56,12 +153,30 @@
       "buy_url": "",
       "closed_marker": "",
       "steps": {
-        "find": {"auto": "free", "how": "deals-picker.yml picks store offers from Cuelinks"},
-        "convert": {"auto": "free", "how": "deals-poster.yml posts to the Telegram channel with affiliate links (DEALS_LIVE=go)"},
-        "deliver": {"auto": "free", "how": "the store delivers; Kalpa earns commission"},
-        "support": {"auto": "free", "how": "nothing to support"},
-        "improve": {"auto": "free", "how": "deals-link-check.yml, deals-cleanup.yml"},
-        "report": {"auto": "manual", "how": "commission shows only in the Cuelinks and Amazon dashboards (no free API key for earnings)"}
+        "find": {
+          "auto": "free",
+          "how": "deals-picker.yml picks store offers from Cuelinks"
+        },
+        "convert": {
+          "auto": "free",
+          "how": "deals-poster.yml posts to the Telegram channel with affiliate links (DEALS_LIVE=go)"
+        },
+        "deliver": {
+          "auto": "free",
+          "how": "the store delivers; Kalpa earns commission"
+        },
+        "support": {
+          "auto": "free",
+          "how": "nothing to support"
+        },
+        "improve": {
+          "auto": "free",
+          "how": "deals-link-check.yml, deals-cleanup.yml"
+        },
+        "report": {
+          "auto": "manual",
+          "how": "commission shows only in the Cuelinks and Amazon dashboards (no free API key for earnings)"
+        }
       },
       "gates": []
     },
@@ -72,22 +187,67 @@
       "buy_url": "",
       "closed_marker": "",
       "steps": {
-        "find": {"auto": "free", "how": "leadfinder.yml + kalpa-leads.yml list shops; agents draft outreach"},
-        "convert": {"auto": "gate", "how": "every message to a shop owner waits for his tap; a sales call is his"},
-        "deliver": {"auto": "manual", "how": "setting a bot up for a shop needs a person"},
-        "support": {"auto": "manual", "how": "a person answers the owner"},
-        "improve": {"auto": "free", "how": "botbhai-depth-live.yml"},
-        "report": {"auto": "free", "how": "daily money note"}
+        "find": {
+          "auto": "free",
+          "how": "leadfinder.yml + kalpa-leads.yml list shops; agents draft outreach"
+        },
+        "convert": {
+          "auto": "gate",
+          "how": "every message to a shop owner waits for his tap; a sales call is his"
+        },
+        "deliver": {
+          "auto": "manual",
+          "how": "setting a bot up for a shop needs a person"
+        },
+        "support": {
+          "auto": "manual",
+          "how": "a person answers the owner"
+        },
+        "improve": {
+          "auto": "free",
+          "how": "botbhai-depth-live.yml"
+        },
+        "report": {
+          "auto": "free",
+          "how": "daily money note"
+        }
       },
-      "gates": ["Approve each outreach message", "A first salon owner to say yes"]
+      "gates": [
+        "Approve each outreach message",
+        "A first salon owner to say yes"
+      ]
     }
   ],
   "human_gates": [
-    {"gate": "Public posts", "why": "his rule: every public post waits for his Post or Skip tap in Telegram", "taps": "a few taps a day"},
-    {"gate": "Turning a sales switch on", "why": "real money: he tests one real sale before a product takes money", "taps": "once per product"},
-    {"gate": "Payment keys, accounts, secrets", "why": "only he can sign in to Razorpay, PayPal, Netlify, Google", "taps": "laptop time"},
-    {"gate": "Legal sign-off", "why": "terms, refunds and claims are his to accept (AI legal review is not an advocate's opinion)", "taps": "once per page"},
-    {"gate": "Merging code", "why": "nothing reaches the live site without his yes", "taps": "a yes per pull request"},
-    {"gate": "No real-money trading", "why": "the gold bot runs on demo only; never sold or traded live", "taps": "none"}
+    {
+      "gate": "Public posts",
+      "why": "his rule: every public post waits for his Post or Skip tap in Telegram",
+      "taps": "a few taps a day"
+    },
+    {
+      "gate": "Turning a sales switch on",
+      "why": "real money: he tests one real sale before a product takes money",
+      "taps": "once per product"
+    },
+    {
+      "gate": "Payment keys, accounts, secrets",
+      "why": "only he can sign in to Razorpay, PayPal, Netlify, Google",
+      "taps": "laptop time"
+    },
+    {
+      "gate": "Legal sign-off",
+      "why": "terms, refunds and claims are his to accept (AI legal review is not an advocate's opinion)",
+      "taps": "once per page"
+    },
+    {
+      "gate": "Merging code",
+      "why": "nothing reaches the live site without his yes",
+      "taps": "a yes per pull request"
+    },
+    {
+      "gate": "No real-money trading",
+      "why": "the gold bot runs on demo only; never sold or traded live",
+      "taps": "none"
+    }
   ]
 }

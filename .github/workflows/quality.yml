@@ -100,6 +100,7 @@ jobs:
       - run: python3 00-hq/tools/test_project_docs.py   # the 15 project docs map + world CLAUDE.md sections (17 Dec 2026)
       - run: python3 00-hq/tools/test_oracle_backup.py   # GitHub starts what the Oracle timer missed (18 Dec 2026)
       - run: python3 00-hq/tools/test_ceo_autopilot.py   # daily CEO money job (19 Dec 2026)
+      - run: python3 00-hq/tools/test_no_claude_runtime.py   # nothing live runs on Claude: Oracle, n8n or GitHub only (Akhil, 19 Dec 2026)
       - run: python3 00-hq/tools/test_vendored_skills.py   # unslop + logo-design licences, pins, no trademark logos in git (19 Dec 2026)
       - run: python3 00-hq/design/test_design_md.py && python3 00-hq/tools/test_web_guidelines_skill.py   # A510: DESIGN.md in sync with tokens.css + pinned Vercel guidelines skill (19 Dec 2026)
       - run: node 00-hq/design/theme.test.mjs
@@ -173,7 +174,9 @@ jobs:
       - run: python 00-hq/site/tests/test_tap_sweep.py
       - run: python 00-hq/site/tests/test_tap_sweep.py /botbhai/add-ons/ /botbhai/add-ons/starter-pack/ /botbhai/add-ons/win-back/ /botbhai/add-ons/annual-plan/ /botbhai/add-ons/website-glow-up/
       - run: python 00-hq/site/tests/test_tap_sweep.py /map-story/ /map-story/order/ /map-story/download/   # b8 Map Story sales + after-payment pages
+      - run: python 00-hq/site/tests/test_tap_sweep.py /terms.html /refunds.html /shipping.html
       - run: python 00-hq/site/tests/test_seo.py
+      - run: python 00-hq/site/tests/test_legal_pages.py
       - run: python 00-hq/site/tests/test_assets.py   # app.js?v= cache-bust matches app.js (17 Dec audit: it was stale)
       - run: python 00-hq/site/tests/test_form_ux.py
       - run: python 00-hq/site/tests/test_chat_button.py

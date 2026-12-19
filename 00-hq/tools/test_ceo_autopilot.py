@@ -89,6 +89,9 @@ bad = {"tasks": [{"menu": 1, "title": "Deploy the new kit page", "details": "the
                  {"menu": 1, "title": "Change the price to 99", "details": "x", "read": ["03-kits/README.md"]},
                  {"menu": 1, "title": "Offer", "details": "x", "read": []}]}
 t("tasks that deploy, publish, change prices or read nothing are refused", C.valid_tasks(bad, rows, root, q) == [])
+t("a menu number given as text still counts; backticks around a path are dropped",
+  len(C.valid_tasks({"tasks": [{"menu": "1", "title": "FAQ", "details": "x", "read": ["`03-kits/README.md`"]}]}, rows, root, q)) == 1)
+t("an answer that is not a task list is refused, never a crash", C.valid_tasks({"tasks": "none"}, rows, root, q) == [] and C.valid_tasks(None, rows, root, q) == [])
 t("a model answer wrapped in prose still parses", C.parse_pick('Sure!\n{"tasks": []}\nDone') == {"tasks": []} and C.parse_pick("no json") is None)
 
 facts = {"date": "2026-12-19", "money": C.money_summary([], NOW), "sales_ok": True, "queues": q, "marketing": mk, "deals7": 1, "red": ["agents"],

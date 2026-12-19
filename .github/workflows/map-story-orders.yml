@@ -1,0 +1,62 @@
+# b8 Map Story: the done-for-you video worker (08-microapps/map-story/service/worker.py). No Claude: free Groq models write
+# the script from the customer's brief (Cloudflare Workers AI as backup), a second model checks it against the brief,
+# the runner draws the MP4 (Pillow + ffmpeg) and it goes to Netlify Blobs for the customer's private link.
+# Customer briefs never go to free Gemini or OpenRouter (00-hq/research/free-model-pii.md).
+#
+# OFF until go-live: the queue runs only when the repository variable MAP_STORY_ORDERS is "on" (Akhil sets it when he
+# says go). "Self test" (manual run) drafts and draws a made-up sample with the real free models and keeps the video
+# as a run artifact, so the whole chain can be seen working before any customer pays. It needs no Netlify access.
+# Secrets: GROQ_API_KEY, CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID (backup), NETLIFY_AUTH_TOKEN, TELEGRAM_BOT_TOKEN.
+# Variables: NETLIFY_SITE_ID, CEO_CHAT_ID (private chat only), MAP_STORY_ORDERS.
+name: map-story-orders
+on:
+  schedule:
+    - cron: "4,19,34,49 * * * *"   # every 15 min; GitHub drops some slots, the 24-hour promise has plenty of room
+  workflow_dispatch:
+    inputs:
+      self_test:
+        description: "Draw the made-up sample with the real free models (no orders, no Netlify)"
+        type: boolean
+        default: true
+permissions: { contents: read }
+concurrency: { group: map-story-orders, cancel-in-progress: false }   # one worker at a time: no order is drawn twice
+jobs:
+  orders:
+    if: github.event_name == 'workflow_dispatch' || vars.MAP_STORY_ORDERS == 'on'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: ffmpeg + FriBiDi (Pillow wheels bundle Raqm and HarfBuzz; FriBiDi turns on Telugu and Hindi shaping)
+        run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg libfribidi0
+      - name: Python + Node packages (pinned)
+        run: |
+          pip install --quiet pillow==13.0.0
+          npm ci --prefix 00-hq/site --ignore-scripts --no-audit --no-fund
+      - name: Tests first
+        run: python3 08-microapps/map-story/tests/test_service.py
+      - name: Self test (sample brief, real free models, video kept as an artifact)
+        if: github.event_name == 'workflow_dispatch' && inputs.self_test
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: python3 08-microapps/map-story/service/worker.py --self-test map-story-self-test
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && inputs.self_test
+        with: { name: map-story-self-test, path: map-story-self-test/*.mp4, retention-days: 7 }
+      - name: Orders (paid briefs -> videos), then the 30-day clean-up
+        if: github.event_name == 'schedule' || !inputs.self_test
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CEO_CHAT_ID: ${{ vars.CEO_CHAT_ID }}
+        run: python3 08-microapps/map-story/service/worker.py

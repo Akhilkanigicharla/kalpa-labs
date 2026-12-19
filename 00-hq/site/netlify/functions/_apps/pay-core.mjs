@@ -18,6 +18,7 @@
 // gave could not be told from a typed one. No database: Razorpay keeps the order (notes) and payment.
 import { createHmac, timingSafeEqual, randomBytes } from "node:crypto";
 import CATALOG from "./catalog.json" with { type: "json" };
+export const TERMS_VERSION = "draft-0.3-2026-12-13"; // legal read 13 Dec: the pay box also accepts the Terms, Refund and Delivery pages
 import { PID, recordSale, isEnded, endSale, lastChecked, noteChecked, CHECK_MS } from "./sales.mjs";
 import { paypalKeys, createPaypalOrder, capturePaypalOrder, getCapture, captureMatches, ENDED } from "./paypal.mjs";
 
@@ -126,10 +127,10 @@ export async function createOrder(req, { env = process.env, fetchImpl = fetch, i
   if (viaPaypal(p)) return json(400, { error: "This offer is paid with PayPal." });
   const k = keys(env);
   if (!k || !unlockKey(env)) return json(503, { error: "Payments are not switched on yet. Please try again later." });
-  if (b.age !== "yes") return json(400, { error: "Please tick the 18+ box first." });
+  if (b.age !== "yes") return json(400, { error: "Please tick the box first (18+, and the terms)." });
   const receipt = `app-${id}-${Date.now().toString(36)}`.slice(0, 40);
   const r = await rzp("/orders", k, { method: "POST", fetchImpl, body: {
-    amount: p.amount, currency: p.currency, receipt, notes: { item: id, item_name: p.name, age_consent: "yes" } } });
+    amount: p.amount, currency: p.currency, receipt, notes: { item: id, item_name: p.name, age_consent: "yes", terms_accepted: TERMS_VERSION, accepted_at: new Date().toISOString() } } });
   if (!r.ok || !ID.test(r.j.id || "") || r.j.amount !== p.amount) {
     console.error("razorpay order failed", r.status, r.j && r.j.error && r.j.error.code);
     log("order_failed", { item: id, status: r.status });
@@ -295,7 +296,7 @@ export async function createPaypal(req, { env = process.env, fetchImpl = fetch, 
   if (!viaPaypal(p)) return json(400, { error: "This offer is paid with Razorpay." });
   const k = paypalKeys(env);
   if (!k || !unlockKey(env)) return json(503, { error: p.off || "Payments are not switched on yet. Please try again later." });
-  if (b.age !== "yes") return json(400, { error: "Please tick the 18+ box first." });
+  if (b.age !== "yes") return json(400, { error: "Please tick the box first (18+, and the terms)." });
   const invoice = `app-${id}-${Date.now().toString(36)}-${randomBytes(3).toString("hex")}`.slice(0, 120);
   const r = await createPaypalOrder(k, p, id, { origin, fetchImpl, invoice });
   if (!r.ok) {
@@ -388,6 +389,7 @@ export const CHECKOUT_CSS = `@font-face{font-family:"Rozha One";src:url(/fonts/r
 @font-face{font-family:"Anek Latin";src:url(/fonts/anek-latin-latin-600-normal.woff) format("woff");font-weight:500 600;font-display:swap}
 @font-face{font-family:"Anek Latin";src:url(/fonts/anek-latin-latin-700-normal.woff) format("woff");font-weight:700;font-display:swap}
 *{box-sizing:border-box}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%}
+.links{display:flex;flex-wrap:wrap;gap:0 16px;margin:0 0 4px}.links a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent)}
 body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.5 var(--f-body);-webkit-font-smoothing:antialiased}
 a{color:var(--accent)}p{margin:0}
 .i{width:20px;height:20px;flex:none}
@@ -472,7 +474,8 @@ ${CHECKOUT_CSS}
 <p class="price">${cost}</p>
 <p class="what">${esc(p.what)}</p>
 <ul class="ticks">${ticks}</ul></section>
-${on ? `<div class="step"><label class="tick"><input type="checkbox" id="age"><span>I am 18 or older${p.unlocks === "kids-pack" ? ", and I am the parent or guardian" : ""}.</span></label>
+${on ? `<div class="step"><p class="links"><a href="/terms">Terms</a><a href="/refunds">Refund and cancellation policy</a><a href="/shipping">Delivery policy</a><a href="/privacy">Privacy notice</a></p>
+<label class="tick"><input type="checkbox" id="age"><span>I am 18 or older${p.unlocks === "kids-pack" ? ", and I am the parent or guardian" : ""}, and I agree to the Terms, Refund and cancellation policy and Delivery policy above.</span></label>
 <button id="pay" class="btn primary" type="button" disabled>Pay ${cost} with ${via}</button>
 <p class="why">Tick the box above to pay.</p>
 <p class="trust">${ICON.lock}<span><b>Secured by ${via}.</b> ${pp ? "Pay with a PayPal account or a card on PayPal's page. We never see your card." : "Payments are handled by Razorpay; we never see your card or UPI PIN."}</span></p></div>`

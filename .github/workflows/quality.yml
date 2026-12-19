@@ -158,6 +158,7 @@ jobs:
       - run: node --test 00-hq/site/tests/kit-pay.test.mjs  # kit checkout, Razorpay API mocked
       - run: node --test 00-hq/site/tests/kit-delivery.test.mjs 03-kits/delivery/kit-mailer.test.mjs  # kit webhook: alert/mail failures, duplicates, bad signatures; Apps Script mailer with fake Google services
       - run: node 00-hq/site/tests/chat.test.mjs && node 00-hq/site/tests/limiter.test.mjs && node 00-hq/site/tests/limiter_blobs.test.mjs && node 00-hq/site/tests/load_chat.mjs && node --test 00-hq/site/tests/app-pay.test.mjs 00-hq/site/tests/app-paypal.test.mjs 00-hq/site/tests/app-stand.test.mjs
+      - run: node --test 00-hq/site/tests/mapstory.test.mjs  # b8 Map Story: brief, claim after payment, status link, one free change, skill download
       - run: node --test 00-hq/site/tests/tlb.test.mjs  # v2.6 Tab Lifeboat licence server: signed test webhooks for every payment case, Dodo faked
 
   site-taps:
@@ -173,7 +174,10 @@ jobs:
       - run: python 00-hq/site/tests/test_tap_sweep.py
       - run: python 00-hq/site/tests/test_tap_sweep.py /botbhai/add-ons/ /botbhai/add-ons/starter-pack/ /botbhai/add-ons/win-back/ /botbhai/add-ons/annual-plan/ /botbhai/add-ons/website-glow-up/
       - run: python 00-hq/site/tests/test_tap_sweep.py /kits/notes/ /kits/notes/tg-tet-paper-1/ /kits/notes/tg-tet-paper-2/   # free TG TET notes, 19 Dec 2026
+      - run: python 00-hq/site/tests/test_tap_sweep.py /map-story/ /map-story/order/ /map-story/download/   # b8 Map Story sales + after-payment pages
+      - run: python 00-hq/site/tests/test_tap_sweep.py /terms.html /refunds.html /shipping.html
       - run: python 00-hq/site/tests/test_seo.py
+      - run: python 00-hq/site/tests/test_legal_pages.py
       - run: python 00-hq/site/tests/test_assets.py   # app.js?v= cache-bust matches app.js (17 Dec audit: it was stale)
       - run: python 00-hq/site/tests/test_form_ux.py
       - run: python 00-hq/site/tests/test_chat_button.py
@@ -341,6 +345,12 @@ jobs:
         run: for a in jyotish photo-studio bhasha-kids; do (cd 02-jobcard/apps/$a && { [ ! -f package-lock.json ] || npm ci --ignore-scripts; } && npm test) || exit 1; done
       - name: b8 Kalpa QR unit tests (A448; browser test runs locally with `npm run test:browser`)
         run: cd 08-microapps/qr && npm ci --ignore-scripts && npm test
+      - name: b8 Map Story skill (renderer, story checks, resume, GIF fallback, zip layout; video tests skip without ffmpeg)
+        run: |
+          python3 -m venv /tmp/mapstory && /tmp/mapstory/bin/pip install -q pillow==13.0.0
+          /tmp/mapstory/bin/python 08-microapps/map-story/tests/test_map_story.py
+          npm ci --prefix 00-hq/site --ignore-scripts --no-audit --no-fund
+          /tmp/mapstory/bin/python 08-microapps/map-story/tests/test_service.py   # order worker: fake models + local Blobs server
       - name: Expo app, tsc + Jest (A36)
         working-directory: 02-jobcard/src
         run: corepack enable && pnpm install --frozen-lockfile && pnpm type-check && CI=1 pnpm test

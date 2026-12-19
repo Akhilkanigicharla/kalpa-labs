@@ -47,3 +47,38 @@ Left, in order:
 4. PayPal later: set PayPal Business keys in Netlify, flip mapstory-intl / mapstory-video-intl on_sale true in
    00-hq/site/netlify/functions/_apps/catalog.json, restore the two commented buttons, update tests/mapstory.test.mjs.
 Notes: 08-microapps/map-story/README.md, research/legal-read-2026-12-19.md.
+
+## Auto-deploy pipeline (autoship, 19 Dec 2026)
+
+**State:** draft PR 144 (branch `autoship/pipeline`, head a63ae56). Not merged. Merge needs Akhil's yes.
+
+**Can any existing free job deploy what is on main to Netlify today? No.** The Netlify site is not linked to GitHub, and no
+workflow on main deploys it. Every deploy so far ran from a Claude session in Akhil's cloud environment. PR 144 adds the
+first free one (`.github/workflows/autoship-deploy.yml`).
+
+**What PR 144 adds (all free GitHub runners + Oracle timer + free models, no Claude):**
+- 09:55 + 15:55 IST `autoship.yml`: Lighthouse on the live pages + Kalpa checks + GitHub search -> free model proposes small
+  changes (real evidence only) -> free coder -> gates (rules in `00-hq/autoship/policy.json`, Kalpa quality + sloplint +
+  lighthouse on the exact commit, independent free-model review) -> squash onto main.
+- 20:25 IST `autoship-deploy.yml`: stage site (`00-hq/launch/stage_site.sh`) -> only if every change since the live commit
+  was made by autoship (or Akhil sent `/shipgo`) and the Netlify budget allows -> draft deploy -> pen test + 390 px taps ->
+  production -> live smoke + pen test -> restore the last good deploy if it fails -> Telegram note.
+- Pause from the phone: Telegram `/shipoff` (`/shipon`, `/shipgo`, `/shipstatus`), or GitHub variable `AUTOSHIP=off`.
+
+**Tested:** unit tests 87 pass (incl. code -> rules -> squash merge -> deploy plan in a throwaway repo); on GitHub with no
+Claude: Lighthouse x3 OK, research found 4-5 real ideas per run with free models, deploy plan staged the site and correctly
+held 13 older non-autoship commits (111 files differ from live: payments PRs 103/109/115, privacy page, design pass).
+
+**Not yet proven, left to do:**
+1. The free coder has not yet produced an edit that reached the gates (rehearsal 1: queue file counted, fixed in a63ae56;
+   rehearsal 2: model returned no edits). Next rehearsal on PR 144 or the first real run will show it. If coder output
+   stays empty, try the `code` route's 2nd/3rd models first (gpt-oss-120b on Groq) in `cmd_code`.
+2. A real Netlify deploy + rollback has never run: needs the GitHub secret `NETLIFY_AUTH_TOKEN` (Akhil, laptop:
+   Netlify > User settings > Applications > new access token; GitHub > kalpa-labs > Settings > Secrets > Actions).
+3. After merge: run `n8n-oracle-deploy` once (host 129.159.237.246) so the Oracle timer gets the 3 new slots
+   (oracle-backup.yml starts them meanwhile).
+4. The 13 held site changes go live only after Akhil sends `/shipgo` in the bot chat (his go covers payments/legal text).
+5. Optional: GitHub > Settings > Actions > "Allow GitHub Actions to create and approve pull requests" so each autoship
+   merge also leaves a PR record.
+
+Details: `00-hq/autoship/README.md` (on the PR branch).

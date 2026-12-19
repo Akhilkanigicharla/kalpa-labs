@@ -44,3 +44,10 @@ test("without the Netlify token it says so and reads nothing", async () => {
   const r = await main([], {});
   assert.equal(r.ok, false); assert.deepEqual(r.sales, []); assert.match(r.errors[0], /not set/);
 });
+
+test("with no site id it asks Netlify for it by the site's name, and stops if Netlify does not know it", async () => {
+  const seen = [];
+  const r = await main([], { NETLIFY_AUTH_TOKEN: "t".repeat(20) }, async (u) => { seen.push(u); return { ok: false, status: 404 }; });
+  assert.equal(r.ok, false); assert.match(r.errors[0], /site id not found \(HTTP 404\)/);
+  assert.ok(seen[0].endsWith("/sites/kalpa-labs.netlify.app"));
+});

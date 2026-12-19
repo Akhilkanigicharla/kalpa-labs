@@ -71,7 +71,9 @@ async function readStores(siteID, token) {
   return { sales, errors };
 }
 
-export async function main(argv = process.argv.slice(2), env = process.env) {
+export const SITE_NAME = "kalpa-labs.netlify.app";
+
+export async function main(argv = process.argv.slice(2), env = process.env, fetchImpl = fetch) {
   const read_at = new Date().toISOString();
   const fx = argv.indexOf("--fixture");
   if (fx >= 0) {   // tests and pull-request dry runs: raw store records from a file, same parsing as the live read
@@ -79,8 +81,16 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
     const sales = [...(raw.kits || []).map(kitSale), ...(raw.apps || []).map(appSale), ...(raw.tlb || []).map(([p, l]) => tlbSale(p, l))].filter(Boolean);
     return { ok: true, read_at, source: "fixture", sales, errors: [] };
   }
-  const siteID = String(env.NETLIFY_SITE_ID || "").trim(), token = String(env.NETLIFY_AUTH_TOKEN || "").trim();
-  if (!siteID || !token) return { ok: false, read_at, source: "netlify", sales: [], errors: ["NETLIFY_SITE_ID or NETLIFY_AUTH_TOKEN not set"] };
+  const token = String(env.NETLIFY_AUTH_TOKEN || "").trim();
+  if (!token) return { ok: false, read_at, source: "netlify", sales: [], errors: ["NETLIFY_AUTH_TOKEN not set (GitHub secret)"] };
+  let siteID = String(env.NETLIFY_SITE_ID || "").trim();
+  if (!/^[0-9a-f-]{36}$/.test(siteID)) {   // a site name or nothing: ask Netlify for the site's id (same default as autopilot.py)
+    try {
+      const r = await fetchImpl(`https://api.netlify.com/api/v1/sites/${encodeURIComponent(siteID || SITE_NAME)}`, { headers: { Authorization: `Bearer ${token}` } });
+      siteID = r.ok ? String((await r.json()).id || "") : "";
+      if (!siteID) return { ok: false, read_at, source: "netlify", sales: [], errors: [`site id not found (HTTP ${r.status})`] };
+    } catch (e) { return { ok: false, read_at, source: "netlify", sales: [], errors: [`site id lookup failed: ${e && e.name}`] }; }
+  }
   const { sales, errors } = await readStores(siteID, token);
   return { ok: errors.length < 3, read_at, source: "netlify", sales, errors };
 }

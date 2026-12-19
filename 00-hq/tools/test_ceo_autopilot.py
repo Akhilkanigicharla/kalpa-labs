@@ -96,6 +96,12 @@ facts = {"date": "2026-12-19", "money": C.money_summary([], NOW), "sales_ok": Tr
                      {"id": "bot", "world": "b1", "name": "BotBhai", "gates": ["his tap"], "folder": "01-botbhai", "page": "closed"}]}
 r = C.rule_tasks(facts, rows, root, q)
 t("with no model, an open buy page with no sale gets a 'why no sale' review", len(r) == 1 and r[0]["world"] == "b3" and "Why no sale" in r[0]["title"])
+f2 = {**facts, "streams": [{"id": "deals", "world": "b1", "name": "Deals", "gates": [], "folder": "01-botbhai", "page": "none", "convert": "free"},
+                           {"id": "x", "world": "b1", "name": "Closed", "gates": [], "folder": "01-botbhai", "page": "none", "convert": "gate"}]}
+q2 = {**q, "b1": {"todo": 0}}
+r2 = C.rule_tasks(f2, rows, root, q2)
+t("a free channel with no buy page (deals) also gets a review; a gated one does not", [x["title"] for x in r2] == ["Why no sale yet: Deals"]
+  and r2[0]["owner"] == "Kavi")
 
 calls = []
 

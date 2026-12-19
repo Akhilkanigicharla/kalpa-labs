@@ -249,18 +249,26 @@ def valid_tasks(pick, menu_rows, root, queues):
     return out
 
 
+PREFER = ["sales-offer-lead-gen-strategist", "marketing-growth-hacker", "marketing-content-creator"]
+
+
 def rule_tasks(facts, menu_rows, root, queues):
-    """No model answered: open buy page with no sale in 7 days -> conversion review by that world's offer strategist."""
+    """No model answered: each stream that can earn today (open buy page, or a free channel like the deals posts) and has no
+    sale in 30 days gets one 'why no sale yet' review by that world's best sales agent."""
     out = []
     for s in facts["streams"]:
-        if s["page"] != "open" or facts["money"]["by_world30"].get(s["world"], 0):
+        earns = s["page"] == "open" or (s["page"] == "none" and s.get("convert") == "free")
+        if not earns or facts["money"]["by_world30"].get(s["world"], 0):
             continue
-        row = next((r for r in menu_rows if r["world"] == s["world"] and r["playbook"] == "sales-offer-lead-gen-strategist"), None)
+        rows = [r for r in menu_rows if r["world"] == s["world"] and r["playbook"] in PREFER]
+        row = min(rows, key=lambda r: PREFER.index(r["playbook"]), default=None)
         if not row or queues.get(row["world"], {}).get("todo", 0) >= MAX_OPEN:
             continue
-        reads = [p for p in (f"{s['folder']}/README.md", "00-hq/status/money-loop.json") if os.path.isfile(os.path.join(root, p))]
-        out.append({**row, "title": f"Why no sale yet: {s['name']} buy page review",
-                    "details": "List the 5 most likely reasons a visitor leaves this buy page without paying, each with the exact words to "
+        reads = [p for p in (f"{s['folder']}/README.md", "00-hq/MONEY-LOOP.md") if os.path.isfile(os.path.join(root, p))]
+        if not reads:
+            continue
+        out.append({**row, "title": f"Why no sale yet: {s['name']}",
+                    "details": "List the 5 most likely reasons a visitor sees this offer and does not buy, each with the exact words to "
                                "change and why, grounded only in the files. Mark anything you cannot see in the files as UNVERIFIED.",
                     "read": reads})
     return out[:MAX_NEW]
@@ -311,7 +319,7 @@ def note(f, tasks, why, model):
              + (f" · {m['refunds30']} refunded" if m["refunds30"] else "")]
     if not f["sales_ok"]:
         lines.append("⚠️ Sales records could not be read today, so the numbers above may be low.")
-    open_s = [s["name"] for s in f["streams"] if s["page"] == "open"]
+    open_s = [s["name"] for s in f["streams"] if s["page"] == "open" or (s["page"] == "none" and s.get("convert") == "free")]
     shut = [s for s in f["streams"] if s["page"] == "closed"]
     lines.append("🟢 Taking money: " + (", ".join(open_s) if open_s else "none") + f" · deals channel: {f['deals7']} posts in 7 days")
     for s in shut:
@@ -375,7 +383,7 @@ WORLD_DIRS = {"b1": "01-botbhai", "b2": "02-jobcard", "b3": "03-kits", "b4": "04
 def gather(root, sales_doc, now, env, offline=False, get=http_get, gh_call=None):
     loop = load(os.path.join(root, "00-hq/status/money-loop.json"), {"streams": []})
     streams = [{"id": s["id"], "world": s["world"], "name": s["name"], "gates": s.get("gates", []),
-                "folder": WORLD_DIRS.get(s["world"], "00-hq"),
+                "folder": WORLD_DIRS.get(s["world"], "00-hq"), "convert": s.get("steps", {}).get("convert", {}).get("auto", ""),
                 "page": "unknown (offline)" if offline and s.get("buy_url") else page_state(s, get)} for s in loop["streams"]]
     return {"date": f"{now.astimezone(IST):%Y-%m-%d}", "money": money_summary(sales_doc.get("sales", []), now),
             "sales_ok": bool(sales_doc.get("ok")), "streams": streams, "queues": queue_stats(root),

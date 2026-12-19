@@ -80,7 +80,7 @@ jobs:
             git add 00-hq/autoship/state.json; git diff --cached --quiet && exit 0
             git commit -q -m "autoship: Netlify key reminder sent" && git push -q origin HEAD:main && exit 0
             sleep $((i * 10))
-          done
+          done; exit 1
       - name: Draft deploy (not visible to visitors) + pen test + 390 px tap sweep on it
         id: draft
         if: steps.key.outputs.ok == 'yes'
@@ -124,13 +124,13 @@ jobs:
           curl -sf -X POST -H "Authorization: Bearer $NETLIFY_AUTH_TOKEN" "https://api.netlify.com/api/v1/sites/$SITE_ID/deploys/$PREV/restore" >/dev/null
           sleep 20
           python3 00-hq/launch/smoke.py --only hq-site kits-shop kits-tracker || echo "smoke still failing after the rollback"
-      - name: Record + tell Akhil
+      - name: Record the deploy (deploys.csv, state.json)
+        id: record
         if: always() && steps.prod.outputs.id != ''
         env:
           ID: "${{ steps.prod.outputs.id }}"
           SHA: "${{ steps.sha.outputs.sha }}"
           BACK: "${{ steps.rollback.outcome == 'success' && steps.prod.outputs.prev || '' }}"
-          SMOKE: "${{ steps.smoke.outcome }}"
         run: |
           cp 00-hq/launch/smoke-results.json "$RUNNER_TEMP/smoke.json" 2>/dev/null || true
           for i in 1 2 3 4 5; do
@@ -139,9 +139,17 @@ jobs:
             [ -f "$RUNNER_TEMP/smoke.json" ] && cp "$RUNNER_TEMP/smoke.json" 00-hq/launch/smoke-results.json
             git add 00-hq/log/deploys.csv 00-hq/autoship/state.json 00-hq/autoship/control.json 00-hq/launch/smoke-results.json
             git commit -q -m "autoship: deploy $(echo "$ID" | cut -c1-8) of main $(echo "$SHA" | cut -c1-7)${BACK:+ (rolled back)}" || true
-            git push -q origin HEAD:main && break
+            git push -q origin HEAD:main && exit 0
             sleep $((i * 10))
-          done
+          done; exit 1
+      - name: Tell Akhil what went live (or that it was rolled back)
+        if: always() && steps.prod.outputs.id != ''
+        env:
+          ID: "${{ steps.prod.outputs.id }}"
+          SHA: "${{ steps.sha.outputs.sha }}"
+          BACK: "${{ steps.rollback.outcome == 'success' && steps.prod.outputs.prev || '' }}"
+          SMOKE: "${{ steps.smoke.outcome }}"
+        run: |
           python3 00-hq/autoship/autoship.py deploy-note --deploy-id "$ID" --sha "$SHA" --rolled-back-to "$BACK" --smoke "$SMOKE" --plan "$RUNNER_TEMP/plan.json"
           [ -z "$BACK" ] && [ "$SMOKE" = success ]
       - name: Draft checks failed - nothing went live
@@ -159,4 +167,4 @@ jobs:
             git add 00-hq/autoship/state.json; git diff --cached --quiet && exit 0
             git commit -q -m "autoship: held changes noted" && git push -q origin HEAD:main && exit 0
             sleep $((i * 10))
-          done
+          done; exit 1

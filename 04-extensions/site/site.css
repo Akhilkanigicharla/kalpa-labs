@@ -140,3 +140,58 @@ footer.foot{margin-top:64px;padding:24px 0 40px;border-top:1px solid var(--rule)
 #policy,[data-t="reinstall"]{display:inline-block;padding:12px 0}
 #bye[hidden]{display:none}
 code,kbd,pre,samp{font-variant-numeric:slashed-zero}
+
+/* "See it work" (2.7): three CSS-only frames of sharing a tab group. The mock is decorative (aria-hidden); the step
+   titles and captions are the real content. Motion: each frame plays in turn on a 9 s loop; with reduced motion the
+   three frames are shown finished and still. No images, no scripts. */
+.demo{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:16px;counter-reset:d}
+@media (min-width:720px){.demo{grid-template-columns:repeat(3,1fr)}}
+.step{counter-increment:d;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-l);padding:12px 12px 16px}
+.step h3{display:flex;align-items:center;gap:10px;margin:14px 4px 4px}
+.step h3::before{content:counter(d);flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 14px/1 var(--f-body);color:var(--world);background:color-mix(in srgb,var(--world) 12%,var(--panel))}
+.step p{margin:0 4px;color:var(--muted);font-size:15px}
+.mock{--grp:var(--l2);--wa:#25D366;position:relative;height:172px;border-radius:var(--r-m);overflow:hidden;background:var(--bg);border:1px solid var(--rule);font:600 12px/1.2 var(--f-body);color:var(--fg)}
+.mock b,.mock i{display:block}
+/* frame 1: a browser tab strip; three loose tabs fly into a "Goa trip" group */
+.m-bar{display:flex;gap:5px;padding:9px 10px 0}.m-bar i{width:8px;height:8px;border-radius:50%;background:var(--rule)}
+.m-strip{display:flex;align-items:flex-end;gap:4px;padding:8px 10px 0;height:44px}
+.m-chip{padding:5px 8px;border-radius:7px;background:var(--grp);color:var(--panel);white-space:nowrap;transform-origin:left bottom}
+.m-tab{display:flex;align-items:center;gap:5px;flex:1;min-width:0;height:30px;padding:0 7px;border-radius:8px 8px 0 0;background:var(--panel);border:1px solid var(--rule);border-bottom:0}
+.m-tab i{flex:none;width:10px;height:10px;border-radius:3px;background:var(--l1)}.m-tab.t2 i{background:var(--l7)}.m-tab.t3 i{background:var(--l5)}
+.m-tab b{height:6px;flex:1;border-radius:3px;background:var(--rule)}
+.m-line{height:3px;margin:0 10px;background:var(--grp);transform-origin:left}
+.m-page{padding:14px 12px}.m-page b{height:8px;margin-bottom:9px;border-radius:4px;background:var(--soft)}.m-page b:nth-child(2){width:80%}.m-page b:nth-child(3){width:55%}
+/* frame 2: the Tab Lifeboat popup; Share is pressed and the share sheet slides up */
+.m-pop{padding:12px}
+.m-head{display:flex;align-items:center;gap:7px;font-size:13px}.m-head i{width:10px;height:10px;border-radius:50%;background:var(--grp)}.m-head small{margin-left:auto;color:var(--muted);font-weight:600}
+.m-rows{margin:10px 0}.m-rows b{height:8px;margin-bottom:8px;border-radius:4px;background:var(--soft)}.m-rows b:nth-child(2){width:75%}
+.m-share{display:inline-flex;align-items:center;height:30px;padding:0 14px;border-radius:8px;background:var(--world);color:var(--accent-fg,#fff);font-size:13px}
+.m-sheet{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-around;padding:10px 6px 12px;background:var(--panel);border-top:1px solid var(--rule);border-radius:var(--r-m) var(--r-m) 0 0;box-shadow:0 -8px 20px -16px var(--fg)}
+.m-app{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;color:var(--muted)}
+.m-app i{width:28px;height:28px;border-radius:50%;background:var(--soft);border:1px solid var(--rule)}.m-app.wa i{background:var(--wa);border-color:transparent}.m-app.wa{color:var(--fg)}
+/* frame 3: a chat; the link arrives as a bubble and the friend's "Open all" button is tapped */
+.m-chat{padding:14px 10px;background:color-mix(in srgb,var(--wa) 7%,var(--soft))}
+.m-bubble{margin-left:auto;max-width:92%;padding:6px 6px 4px;border-radius:10px 10px 2px 10px;background:color-mix(in srgb,var(--wa) 24%,var(--panel));box-shadow:0 1px 0 color-mix(in srgb,var(--fg) 10%,transparent)}
+.m-card{display:block;padding:7px 8px;border-radius:7px;background:color-mix(in srgb,var(--panel) 70%,transparent);border-left:3px solid var(--grp)}
+.m-card small{display:block;margin-top:3px;color:var(--muted);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m-time{display:block;text-align:right;margin-top:3px;font-size:10px;color:var(--muted)}
+.m-open{position:absolute;left:50%;bottom:16px;translate:-50% 0;display:inline-flex;align-items:center;height:32px;padding:0 18px;border-radius:999px;background:var(--world);color:var(--accent-fg,#fff);font-size:13px;white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){
+  /* each step owns a 9 s loop, started 3 s after the one before: act (0-22%), hold, ease back (90-100%) */
+  .step{animation:d-step 9s infinite both}
+  .t1{animation:d-t1 9s var(--ease) infinite both}.t2{animation:d-t2 9s var(--ease) infinite both}.t3{animation:d-t3 9s var(--ease) infinite both}
+  .m-chip{animation:d-chip 9s var(--ease) infinite both}.m-line{animation:d-line 9s var(--ease) infinite both}
+  .m-share{animation:d-press 9s var(--ease) infinite both}.m-sheet{animation:d-sheet 9s var(--ease) infinite both}
+  .m-bubble{animation:d-bubble 9s var(--ease) infinite both}.m-open{animation:d-open 9s var(--ease) infinite both}
+  .demo .s2,.demo .s2 *{animation-delay:3s}.demo .s3,.demo .s3 *{animation-delay:6s}   /* after the shorthands, which reset the delay */
+  @keyframes d-step{0%,26%{border-color:var(--world)}32%,100%{border-color:var(--rule)}}
+  @keyframes d-t1{0%{transform:translate(-14px,72px) rotate(-8deg);opacity:0}5%{opacity:1}20%,90%{transform:none;opacity:1}100%{transform:translate(-14px,72px) rotate(-8deg);opacity:0}}
+  @keyframes d-t2{0%,4%{transform:translate(6px,90px) rotate(6deg);opacity:0}9%{opacity:1}22%,90%{transform:none;opacity:1}100%{transform:translate(6px,90px) rotate(6deg);opacity:0}}
+  @keyframes d-t3{0%,8%{transform:translate(18px,64px) rotate(-4deg);opacity:0}12%{opacity:1}24%,90%{transform:none;opacity:1}100%{transform:translate(18px,64px) rotate(-4deg);opacity:0}}
+  @keyframes d-chip{0%,20%{transform:scale(0);opacity:0}26%,90%{transform:none;opacity:1}100%{transform:scale(0);opacity:0}}
+  @keyframes d-line{0%,22%{transform:scaleX(0)}30%,90%{transform:none}100%{transform:scaleX(0)}}
+  @keyframes d-press{0%,6%{transform:none;box-shadow:0 0 0 0 color-mix(in srgb,var(--world) 40%,transparent)}9%{transform:scale(.92)}12%{transform:none;box-shadow:0 0 0 10px transparent}100%{transform:none}}
+  @keyframes d-sheet{0%,11%{transform:translateY(105%)}20%,90%{transform:none}100%{transform:translateY(105%)}}
+  @keyframes d-bubble{0%{transform:translateY(16px) scale(.96);opacity:0}9%,90%{transform:none;opacity:1}100%{transform:translateY(16px) scale(.96);opacity:0}}
+  @keyframes d-open{0%,10%{opacity:0;transform:translateY(10px)}15%{opacity:1;transform:none}19%{transform:scale(.92)}22%,90%{transform:none;opacity:1;box-shadow:0 0 0 0 color-mix(in srgb,var(--world) 45%,transparent)}24%{box-shadow:0 0 0 12px transparent}100%{opacity:0;transform:translateY(10px)}}
+}

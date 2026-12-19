@@ -1,6 +1,8 @@
 import { daysLeft } from "../../lib/feedback";
 import type { ProState } from "../../lib/pay";
-import { restorable } from "../../lib/model";
+import { type GroupColor, restorable } from "../../lib/model";
+import type { ShareGroup } from "../../lib/share";
+import { openSharePanel } from "../../lib/share-ui";
 import { wireRestore } from "../../lib/restore-ui";
 import { favicon, hostOf, plural, type Row, relTime, renderSessions } from "../../lib/session-ui";
 import { findOpen } from "../../lib/sites";
@@ -8,7 +10,7 @@ import { backupReminder, clock } from "../../lib/tools";
 import "./style.css";
 import { translate } from "../../lib/i18n";
 import { startI18n } from "../../lib/i18n-dom";
-void startI18n().then((l) => { for (const o of document.querySelectorAll<HTMLOptionElement>("#snooze option")) o.textContent = translate(o.textContent ?? "", l); });   // v0.6: Romanian (and later more) without touching the English text below
+void startI18n().then((l) => { for (const o of document.querySelectorAll<HTMLOptionElement>("#snooze option, #focus option")) o.textContent = translate(o.textContent ?? "", l); });   // v0.6: Romanian (and later more) without touching the English text below
 
 // Never throw: if the background is asleep or busy, callers get { ok: false } and show a plain message (UX pattern 20).
 const send = <T = Record<string, unknown>>(msg: object) =>
@@ -254,3 +256,43 @@ async function spaceAdd() {
 $("space-add").addEventListener("click", () => void spaceAdd());
 $<HTMLInputElement>("space-name").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); void spaceAdd(); } });
 void spacesRefresh();
+
+// ---- v2.7 share the tab group you're in (or the whole window when the tab isn't in a group)
+$("share").addEventListener("click", async () => {
+  if ($("share-box").childElementCount) { $("share-box").replaceChildren(); return; }
+  const [active] = await browser.tabs.query(inPanel ? { active: true, lastFocusedWindow: true } : { active: true, currentWindow: true });
+  if (!active?.windowId) { toolsMsg("Open a normal browser window first.", false); return; }
+  const gid = active.groupId !== undefined && active.groupId >= 0 ? active.groupId : null;
+  const tabs = await browser.tabs.query(gid !== null ? { groupId: gid } : { windowId: active.windowId });
+  let name = "", groups: ShareGroup[];
+  if (gid !== null) {
+    const g = await browser.tabGroups.get(gid).catch(() => null); name = g?.title || "Tab group";
+    groups = [{ title: g?.title ?? "", color: (g?.color ?? "grey") as GroupColor, tabs: tabs.map((t) => ({ url: t.url ?? "", title: t.title ?? "" })) }];
+  } else {
+    // the window, keeping its tab groups in order
+    const meta = new Map<number, { title: string; color: GroupColor }>();
+    for (const t of tabs) if (t.groupId !== undefined && t.groupId >= 0 && !meta.has(t.groupId)) { const g = await browser.tabGroups.get(t.groupId).catch(() => null); meta.set(t.groupId, { title: g?.title ?? "", color: (g?.color ?? "grey") as GroupColor }); }
+    groups = []; let last: number | undefined = -2;
+    for (const t of tabs) { const id = t.groupId ?? -1; if (id !== last) { const m = meta.get(id); groups.push({ title: m?.title ?? "", color: m?.color ?? "", tabs: [] }); last = id; } groups[groups.length - 1]!.tabs.push({ url: t.url ?? "", title: t.title ?? "" }); }
+    name = "My tabs";
+  }
+  track("share_opened", { where: "popup", group: gid !== null });
+  await openSharePanel({ name, groups }, { send, track, into: $("share-box"), onClose: () => { $("share-box").replaceChildren(); $("share").focus(); } });
+});
+
+// ---- v2.7 focus timer (Pro): the tab group you're in (or this window) gets N minutes, then it is saved and closed
+async function focusShow() {
+  const r = await send<{ focus: { label: string; minutes: number } | null; left: number }>({ type: "focus-status" });
+  const on = r.ok && !!r.focus; $("focus-line").hidden = !on; $<HTMLSelectElement>("focus").hidden = on;
+  if (on && r.focus) $("focus-text").textContent = `Focus on ${r.focus.label}: ${r.left} min left. Then it's saved and closed.`;
+}
+$<HTMLSelectElement>("focus").addEventListener("change", async (e) => {
+  const sel = e.target as HTMLSelectElement; const min = sel.value; if (!min) return;
+  sel.disabled = true; const r = await send<{ focus: { label: string } }>({ type: "focus-start", name: min }); sel.disabled = false; sel.value = "";
+  if (!r.ok && r.error === "pro") { toolsMsg("The focus timer is part of Pro. Your free trial or Pro turns it on.", false); return; }
+  toolsMsg(r.ok ? `Focus started on ${r.focus.label}. When the time is up it's saved, then closed. Nothing is lost.` : (r.error || "Could not start the timer."), r.ok);
+  void focusShow();
+});
+$("focus-end").addEventListener("click", async () => { await send({ type: "focus-stop", name: "now" }); toolsMsg("Saved and closed. Restore it any time from Saved sessions."); void focusShow(); void refresh(); });
+$("focus-cancel").addEventListener("click", async () => { await send({ type: "focus-stop" }); toolsMsg("Timer stopped. Your tabs stay open."); void focusShow(); });
+void focusShow();

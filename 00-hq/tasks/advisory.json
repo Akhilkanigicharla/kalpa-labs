@@ -324,5 +324,45 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/D-C120.md"
+ },
+ {
+  "id": "D-C116",
+  "world": "advisory",
+  "priority": "P1",
+  "owner": "Mantri",
+  "playbook": "decision-brief",
+  "kind": "advice",
+  "title": "Decision brief for C116: b7 · Choice (1 min, reply in chat): \"pause\" = Claude writes the 2-minute steps t",
+  "details": "Akhil's open decision C116 is the first file (ROADMAP.md line 508). Follow your SOP: data from the files only, bull vs bear, pre-mortem, then RECOMMEND / DON'T / INSUFFICIENT DATA. Advice only.",
+  "read": [
+   "00-hq/ROADMAP.md#L508-L508",
+   "07-trading/research/reel-sniper-2026-12-19.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-20T00:00:00Z",
+  "source_task": "C116",
+  "updated": "2026-12-19T18:52:09Z",
+  "last_error": "vigil unavailable"
+ },
+ {
+  "id": "D-C114",
+  "world": "advisory",
+  "priority": "P1",
+  "owner": "Mantri",
+  "playbook": "decision-brief",
+  "kind": "advice",
+  "title": "Decision brief for C114: b7 · Choice (1 min, reply in chat): \"44\" = Claude adds a target setting to the E",
+  "details": "Akhil's open decision C114 is the first file (ROADMAP.md line 507). Follow your SOP: data from the files only, bull vs bear, pre-mortem, then RECOMMEND / DON'T / INSUFFICIENT DATA. Advice only.",
+  "read": [
+   "00-hq/ROADMAP.md#L507-L507",
+   "07-trading/research/reel-sniper-2026-12-19.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-20T00:00:00Z",
+  "source_task": "C114",
+  "updated": "2026-12-19T18:54:03Z",
+  "last_error": "vigil unavailable"
  }
 ]

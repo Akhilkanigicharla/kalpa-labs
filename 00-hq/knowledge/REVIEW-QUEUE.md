@@ -16,7 +16,7 @@
 | 9 | [R-b1-post-20261217](R-b1-post-20261217.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | 5/5/3/5 |  | 1 d |
 | 10 | [R-b1-post-20261212](R-b1-post-20261212.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 7 d |
 | 11 | [R-b1-post-20261211](R-b1-post-20261211.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 8 d |
-| 12 | [K312](K312.md) A133 follow-up: review the Telugu words on the salon onboarding form | b1 | Kavi | - |  | 9 d |
-| 13 | [K316](K316.md) A135 follow-up: full Telugu version of the 8 BotBhai policy pages | b1 | Kavi | - |  | 9 d |
-| 14 | [K319](K319.md) A136 Telugu review: team activity feed words | b1 | Kavi | - |  | 9 d |
-| 15 | [K320](K320.md) A136 goldfish review: abuse cases for the agent approval feed | b1 | Vigil | - |  | 9 d |
+| 12 | [K316](K316.md) A135 follow-up: full Telugu version of the 8 BotBhai policy pages | b1 | Kavi | - |  | 9 d |
+| 13 | [K319](K319.md) A136 Telugu review: team activity feed words | b1 | Kavi | - |  | 9 d |
+| 14 | [K320](K320.md) A136 goldfish review: abuse cases for the agent approval feed | b1 | Vigil | - |  | 9 d |
+| 15 | [R-b1-post-20261210](R-b1-post-20261210.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 9 d |

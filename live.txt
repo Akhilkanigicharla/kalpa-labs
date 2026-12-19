@@ -1,0 +1,3 @@
+200 https://akhilkanigicharla.github.io/kalpa-labs/privacy.html
+200 https://akhilkanigicharla.github.io/kalpa-labs/
+200 https://kalpalabs.dpdns.org/

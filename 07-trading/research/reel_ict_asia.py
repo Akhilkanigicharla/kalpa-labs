@@ -1,6 +1,6 @@
-"""T0059-T0060: ICT "Asian session range" card from Akhil's 18 Dec 2026 reel (trade_with_ritz, 8 strategy cards).
-London killzone sweep of the Asian range, close back inside, trade to the other side of the range (T0059, judged) or to
-a fixed 2R (T0060, info only). Rules: research/reel-strategy-cards-2026-12-18.md section 2 (written before any result).
+"""T0090-T0091: ICT "Asian session range" card from Akhil's 18 Dec 2026 reel (trade_with_ritz, 8 strategy cards).
+London killzone sweep of the Asian range, close back inside, trade to the other side of the range (T0090, judged) or to
+a fixed 2R (T0091, info only). Rules: research/reel-strategy-cards-2026-12-18.md section 2 (written before any result).
 Usage (from 07-trading): python3 research/reel_ict_asia.py /tmp/oanda_m1.parquet
 Research only, not investment advice. The bot is not changed by this script."""
 from __future__ import annotations
@@ -80,10 +80,10 @@ def main(path, out: Path = OUT) -> dict:
     import new_families as N
     import volume_profile as VP
     m = L.load(path); gs, ge = L.gates(m, extended=True); closed = N.closed_mask(m, gs, ge); res = {}
-    s, t = VP.test(m, closed, signals(m), "2018-01-01"); res["T0059 sweep of Asian range, target other side (judged)"] = s
-    print("T0059", s, flush=True); t.assign(r=t.r.round(3)).to_csv(TRADES, index=False)
-    s2, _ = VP.test(m, closed, signals(m, fixed_r=True), "2018-01-01"); res["T0060 same entry, fixed 2R target (info)"] = s2
-    print("T0060", s2, flush=True)
+    s, t = VP.test(m, closed, signals(m), "2018-01-01"); res["T0090 sweep of Asian range, target other side (judged)"] = s
+    print("T0090", s, flush=True); t.assign(r=t.r.round(3)).to_csv(TRADES, index=False)
+    s2, _ = VP.test(m, closed, signals(m, fixed_r=True), "2018-01-01"); res["T0091 same entry, fixed 2R target (info)"] = s2
+    print("T0091", s2, flush=True)
     res["verdict"] = "passes A401" if s["passed"] else "fails A401"
     out.parent.mkdir(parents=True, exist_ok=True); out.write_text(json.dumps(res, indent=1, default=float))
     print("VERDICT", res["verdict"]); return res

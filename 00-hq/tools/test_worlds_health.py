@@ -42,6 +42,9 @@ check(wh.check_workflow({"max_hours": 3}, [run("success", 0.5)], NOW) is None, "
 check(wh.check_timer({"max_hours": 2}, [run("success", 0.3, "workflow_dispatch")], NOW) is None, "timer started a run recently")
 check("last start 5 h ago" == wh.check_timer({"max_hours": 2}, [run("success", 0.3), run("success", 5, "workflow_dispatch")], NOW), "timer stale")
 check("has not started" in wh.check_timer({"max_hours": 2}, [run("success", 0.3)], NOW), "timer never started anything")
+bot = {**run("success", 0.3, "workflow_dispatch"), "triggering_actor": {"login": "github-actions[bot]"}}
+check("last start 5 h ago" == wh.check_timer({"max_hours": 2}, [bot, run("success", 5, "workflow_dispatch")], NOW),
+      "GitHub's own backup start does not count as the Oracle timer")
 
 # provider: key never printed, status mapped
 seen = {}

@@ -338,6 +338,10 @@ jobs:
         run: for a in jyotish photo-studio bhasha-kids; do (cd 02-jobcard/apps/$a && { [ ! -f package-lock.json ] || npm ci --ignore-scripts; } && npm test) || exit 1; done
       - name: b8 Kalpa QR unit tests (A448; browser test runs locally with `npm run test:browser`)
         run: cd 08-microapps/qr && npm ci --ignore-scripts && npm test
+      - name: b8 Map Story skill (renderer, story checks, resume, GIF fallback, zip layout; video tests skip without ffmpeg)
+        run: |
+          python3 -m venv /tmp/mapstory && /tmp/mapstory/bin/pip install -q pillow==13.0.0
+          /tmp/mapstory/bin/python 08-microapps/map-story/tests/test_map_story.py
       - name: Expo app, tsc + Jest (A36)
         working-directory: 02-jobcard/src
         run: corepack enable && pnpm install --frozen-lockfile && pnpm type-check && CI=1 pnpm test

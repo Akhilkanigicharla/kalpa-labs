@@ -1,0 +1,128 @@
+{
+  "title": "The Salt March, 1930",
+  "aspect": "9:16",
+  "style": "atlas",
+  "scenes": [
+    {
+      "duration": 4,
+      "view": {
+        "from": "world",
+        "to": "India"
+      },
+      "card": {
+        "text": "1930: a march over a pinch of salt",
+        "at": 0.6
+      },
+      "subtitle": "In 1930, the British taxed something every Indian needed. Salt."
+    },
+    {
+      "duration": 4.5,
+      "view": {
+        "from": "India",
+        "to": "Gujarat"
+      },
+      "highlight": [
+        {
+          "region": "Gujarat",
+          "at": 1.2
+        }
+      ],
+      "stamp": {
+        "text": "1930",
+        "small": "March 12",
+        "at": 0.8
+      },
+      "subtitle": "So Gandhi set out from his ashram in Gujarat, on foot."
+    },
+    {
+      "duration": 6,
+      "view": {
+        "from": "Gujarat",
+        "to": {
+          "around": "Surat",
+          "span": 1.6
+        }
+      },
+      "pins": [
+        {
+          "place": [
+            72.581,
+            23.061
+          ],
+          "label": "Sabarmati Ashram",
+          "at": 0.3
+        },
+        {
+          "place": [
+            72.807,
+            20.906
+          ],
+          "label": "Dandi",
+          "at": 4.6
+        }
+      ],
+      "routes": [
+        {
+          "from": [
+            72.581,
+            23.061
+          ],
+          "via": [
+            [
+              72.95,
+              22.3
+            ],
+            [
+              72.85,
+              21.6
+            ]
+          ],
+          "to": [
+            72.807,
+            20.906
+          ],
+          "at": 0.6,
+          "dur": 4.2,
+          "label": "about 385 km"
+        }
+      ],
+      "subtitle": "He walked to the sea at Dandi, gathering marchers in every village."
+    },
+    {
+      "duration": 4,
+      "view": {
+        "around": [
+          72.807,
+          20.906
+        ],
+        "span": 1.2
+      },
+      "number": {
+        "value": "24",
+        "label": "days on foot",
+        "at": 0.4
+      },
+      "subtitle": "After 24 days on foot he reached Dandi. Next morning, he picked up salt."
+    },
+    {
+      "duration": 4,
+      "view": {
+        "from": {
+          "around": [
+            72.807,
+            20.906
+          ],
+          "span": 1.2
+        },
+        "to": "India"
+      },
+      "card": {
+        "text": "One handful of salt. A whole country woke up.",
+        "at": 0.5,
+        "pos": "top"
+      },
+      "subtitle": "One handful of salt, and the whole country joined in."
+    }
+  ],
+  "credit": "Sources: Wikipedia \"Salt March\"; HISTORY.com"
+}

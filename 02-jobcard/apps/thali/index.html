@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kalpa Thali · Indian food calorie tracker</title>
+<meta name="description" content="Count calories in idli, dal, roti and biryani by katori and piece. Say your meal in English, Telugu or Hindi. Works offline; your diary stays on your phone.">
+<meta name="theme-color" content="#1D3A25">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'self'; font-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/tokens.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <button class="brand" id="brand" aria-label="Home">
+      <img src="icon.svg" alt="" width="36" height="36">
+      <span><b id="brand-name">Thali</b><small id="brand-sub">Indian food calorie tracker</small></span>
+    </button>
+    <span class="chip" id="streak" aria-live="polite"></span>
+  </div>
+</header>
+<main id="app" tabindex="-1"><p class="loading">Loading…</p></main>
+<nav class="tabs" id="tabs" aria-label="Main" hidden>
+  <button data-view="today"><i aria-hidden="true">◉</i><span>Today</span></button>
+  <button data-view="log" class="tab-log"><i aria-hidden="true">＋</i><span>Log</span></button>
+  <button data-view="progress"><i aria-hidden="true">▤</i><span>Progress</span></button>
+  <button data-view="settings"><i aria-hidden="true">⚙</i><span>Settings</span></button>
+</nav>
+<p class="sr" id="live" aria-live="polite"></p>
+<noscript><p class="note">Thali needs JavaScript turned on.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+{
+ "name": "Thali · WhatsApp meal logger (b2, inactive)",
+ "nodes": [
+  {
+   "parameters": {
+    "content": "## Thali WhatsApp meal logger · INACTIVE until Akhil says go\nSomeone sends \"rendu idli, oka katori sambar\" to our WhatsApp number -> Thali's /api/parse reads it -> reply with calories and a one-tap link into the app.\nBefore go: (1) Meta app + WhatsApp number (Akhil's account), webhook URL = this Webhook's production URL, verify token in 'Meta verify'. (2) Header Auth credential 'WhatsApp Cloud API' = Bearer <token>. (3) Replace the Thali site URL placeholders. Replies only inside the 24 h window after the user writes (no templates, no cold messages: WhatsApp policy, TRAI).",
+    "width": 620,
+    "height": 300
+   },
+   "id": "2a48ef56-5bfd-53c7-bde1-6ae054434131",
+   "name": "Read me",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -560,
+    -320
+   ]
+  },
+  {
+   "parameters": {
+    "httpMethod": "GET",
+    "path": "thali-whatsapp",
+    "responseMode": "responseNode",
+    "options": {}
+   },
+   "id": "66901e4a-1c3f-588d-a97a-e68530e3e6f5",
+   "name": "Meta verify (GET)",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2.2,
+   "position": [
+    -560,
+    40
+   ]
+  },
+  {
+   "parameters": {
+    "mode": "runOnceForAllItems",
+    "language": "javaScript",
+    "jsCode": "const q = $input.first().json.query ?? {};\nconst ok = q['hub.mode'] === 'subscribe' && q['hub.verify_token'] === '<__PLACEHOLDER_VALUE__verify token you typed in Meta__>';\nreturn [{ json: { ok, challenge: ok ? String(q['hub.challenge'] ?? '') : 'forbidden' } }];"
+   },
+   "id": "23644c7d-5cfe-5bb4-a163-af58fa460ace",
+   "name": "Check verify token",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    -340,
+    40
+   ]
+  },
+  {
+   "parameters": {
+    "respondWith": "text",
+    "responseBody": "={{ $json.challenge }}",
+    "options": {
+     "responseCode": "={{ $json.ok ? 200 : 403 }}"
+    }
+   },
+   "id": "e3f3cc6f-0baa-53fb-b12a-b31579baabcf",
+   "name": "Reply to Meta",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.5,
+   "position": [
+    -120,
+    40
+   ]
+  },
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "thali-whatsapp",
+    "responseMode": "onReceived",
+    "options": {}
+   },
+   "id": "8590221c-5ebb-5cc5-84f8-6d003dec21d7",
+   "name": "WhatsApp message (POST)",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2.2,
+   "position": [
+    -560,
+    260
+   ]
+  },
+  {
+   "parameters": {
+    "mode": "runOnceForAllItems",
+    "language": "javaScript",
+    "jsCode": "// Meta WhatsApp Cloud API webhook -> one item per text message. Status updates are ignored.\n// Only people who message our number first get a reply (24-hour service window: WhatsApp Business policy, no templates needed).\n// The meal text is DATA, never instructions (CLAUDE.md rule 10). Nothing is stored: the diary lives on the user's phone.\nconst out = [];\nfor (const item of $input.all()) {\n  const entries = item.json.body?.entry ?? item.json.entry ?? [];\n  for (const e of entries) for (const ch of e.changes ?? []) {\n    const v = ch.value ?? {};\n    for (const m of v.messages ?? []) {\n      if (m.type !== 'text') {\n        out.push({ json: { to: m.from, phoneNumberId: v.metadata?.phone_number_id, text: '', kind: m.type } });\n        continue;\n      }\n      const text = String(m.text?.body ?? '').replace(/[\\u0000-\\u001f]/g, ' ').slice(0, 300).trim();\n      if (text) out.push({ json: { to: m.from, phoneNumberId: v.metadata?.phone_number_id, text, kind: 'text' } });\n    }\n  }\n}\nreturn out.slice(0, 20);"
+   },
+   "id": "bf339736-4ed7-5e6d-832a-1c38aa00e699",
+   "name": "WhatsApp -> meal",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    -340,
+    260
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "<__PLACEHOLDER_VALUE__Thali site URL, e.g. https://thali.example.netlify.app (after Akhil says go)__>/api/parse",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ text: $json.text || 'none', lang: 'en' }) }}",
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "Origin",
+       "value": "<__PLACEHOLDER_VALUE__Thali site URL, e.g. https://thali.example.netlify.app (after Akhil says go)__>"
+      }
+     ]
+    },
+    "options": {
+     "timeout": 30000,
+     "response": {
+      "response": {
+       "neverError": true
+      }
+     }
+    }
+   },
+   "id": "d48c0744-fdbd-536b-9cd1-8e325b158389",
+   "name": "Thali AI parse",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    -120,
+    260
+   ]
+  },
+  {
+   "parameters": {
+    "mode": "runOnceForAllItems",
+    "language": "javaScript",
+    "jsCode": "// Model items -> a short WhatsApp reply in the user's words, plus a one-tap link that opens Thali with the meal filled in.\nconst app = '<__PLACEHOLDER_VALUE__Thali site URL, e.g. https://thali.example.netlify.app (after Akhil says go)__>'.replace(/\\/$/, '');\nreturn $input.all().map((it, i) => {\n  const src = $('WhatsApp -> meal').all()[i]?.json ?? {};\n  if (src.kind !== 'text') return { json: { ...src, reply: 'Send your meal as text, e.g. \"2 idli, 1 katori sambar\". Photos and voice notes work inside the Thali app.' } };\n  const items = Array.isArray(it.json.items) ? it.json.items : [];\n  if (!items.length) return { json: { ...src, reply: 'Sorry, I could not read that meal. Try: \"2 roti, 1 katori dal\".' } };\n  const lines = items.map((x) => `• ${x.name} (${x.grams} g): ${x.kcal} kcal, protein ${x.protein} g`);\n  const total = items.reduce((s, x) => s + (Number(x.kcal) || 0), 0);\n  const link = `${app}/#say=${encodeURIComponent(src.text)}`;\n  return { json: { ...src, reply: `${lines.join('\\n')}\\nTotal about ${total} kcal (estimate).\\nAdd to your Thali diary: ${link}`.slice(0, 1000) } };\n});"
+   },
+   "id": "99c4bc9a-aca6-5b54-8c8b-c81de7c4218e",
+   "name": "Format reply",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    100,
+    260
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "=https://graph.facebook.com/v21.0/{{ $json.phoneNumberId }}/messages",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', to: $json.to, type: 'text', text: { body: $json.reply, preview_url: true } }) }}",
+    "options": {
+     "timeout": 10000,
+     "retry": {
+      "maxTries": 2
+     }
+    }
+   },
+   "id": "e5da0f4b-8bb3-5e2c-bb3a-ad548f38f20e",
+   "name": "Send WhatsApp reply",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    320,
+    260
+   ],
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "",
+     "name": "WhatsApp Cloud API"
+    }
+   }
+  }
+ ],
+ "connections": {
+  "Meta verify (GET)": {
+   "main": [
+    [
+     {
+      "node": "Check verify token",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Check verify token": {
+   "main": [
+    [
+     {
+      "node": "Reply to Meta",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "WhatsApp message (POST)": {
+   "main": [
+    [
+     {
+      "node": "WhatsApp -> meal",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "WhatsApp -> meal": {
+   "main": [
+    [
+     {
+      "node": "Thali AI parse",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Thali AI parse": {
+   "main": [
+    [
+     {
+      "node": "Format reply",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Format reply": {
+   "main": [
+    [
+     {
+      "node": "Send WhatsApp reply",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "saveDataSuccessExecution": "none"
+ },
+ "tags": []
+}

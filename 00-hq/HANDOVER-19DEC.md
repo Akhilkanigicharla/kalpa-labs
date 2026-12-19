@@ -95,7 +95,7 @@ Waiting on Akhil: name PinVeil (pinveil.com/.in free on 19 Dec), prices (propose
 
 **Done**
 - Organic customers plan: `00-hq/marketing/ORGANIC-CUSTOMERS-PLAN-2026-12-19.md`, merged to main (PR 141, Akhil: "Merge all 5").
-- TG TET free notes: PR 146 (branch `b3/tg-tet-notes`). It adds `/kits/notes/tg-tet-paper-1/` (111 notes) and `/kits/notes/tg-tet-paper-2/` (189 notes). All 252 notes were checked three ways: 196 held, 56 corrected, 0 dropped (`03-kits/research/factcheck/tg-tet-2026-12-19.json`). Sitemap, llms.txt and the CI 390 px tap sweep include the new pages.
+- TG TET free notes: PR 146 (branch `b3/tg-tet-notes`). It adds `/kits/notes/tg-tet-paper-1/` (111 notes), `/kits/notes/tg-tet-paper-2/` (Maths & Science, 129) and `/kits/notes/tg-tet-paper-2-social/` (133); each page is under the 250 KB budget. All 252 notes were checked three ways: 196 held, 56 corrected, 0 dropped (`03-kits/research/factcheck/tg-tet-2026-12-19.json`). Sitemap, llms.txt and the CI 390 px tap sweep include the new pages.
 
 **Left, in order (no Claude needed after step 1)**
 1. Merge PR 146 (Akhil's yes).

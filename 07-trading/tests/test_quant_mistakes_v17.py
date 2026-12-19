@@ -84,3 +84,9 @@ def test_lower_signals_have_no_look_ahead():
         a = full[full.ei < last][["ei", "side", "stop_dist"]].reset_index(drop=True)
         b = cut[cut.ei < last][["ei", "side", "stop_dist"]].reset_index(drop=True)
         pd.testing.assert_frame_equal(a, b)
+
+
+def test_per_10k_scales_by_the_balance_at_entry():
+    d = trades([("2026-01-05 10:00", "2026-01-05 11:00", "A", 10, 9, 1.0), ("2026-01-05 12:00", "2026-01-05 13:00", "A", 10, 9, 1.0)])
+    d["usd"] = [10_000.0, 400.0]                                         # the first trade doubles the balance
+    assert list(QM.per_10k(d).round(6)) == [10_000.0, 200.0]

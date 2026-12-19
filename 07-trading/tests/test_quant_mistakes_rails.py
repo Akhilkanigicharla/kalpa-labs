@@ -63,9 +63,9 @@ def test_preset_rails(name):
     v = preset(name)
     firm_day = num(v, "inp_FirmDailyLossPct") or 5.0          # 0 = The5%ers table: 5% below $50K (CConfig comment)
     main_on = num(v, "inp_MainWeight") > 0
-    # 2 Revenge trading: a day loss stop and a trade cap end the day after losses, and a pause follows a loss.
+    # 2 Revenge trading: a day loss stop ends the day after losses (the live setups have no loss-streak pause, A347).
     assert num(v, "inp_PropDailyStopPct") > 0 and num(v, "inp_DailyLossLimit") > 0, "day loss stop missing"
-    assert int(num(v, "inp_MaxDailyTrades")) > 0
+    assert int(num(v, "inp_MaxDailyTrades")) > 0                         # main sleeve only (its weight is 0 today)
     # 5 Averaging down and 7 Gambler's fallacy: no size-up after a loss or a win streak on any live sleeve.
     assert not on(v, "inp_MixStreakSizing"), "mix streak sizing on"
     assert not (main_on and on(v, "inp_StreakSizing")), "main strategy on with streak sizing (1.5x after a win)"

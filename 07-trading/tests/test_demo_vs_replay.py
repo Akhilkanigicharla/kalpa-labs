@@ -68,3 +68,19 @@ def test_silence_line_shouts_after_three_hours():
     import importlib; D = importlib.import_module("demo_vs_replay"); T = pd.Timestamp
     assert D.silence_line(T("2026-12-17 23:53"), T("2026-12-17 23:58")).startswith("Bot alive: last log line 17 Dec 23:53")
     s = D.silence_line(T("2026-12-11 23:59"), T("2026-12-15 18:00")); assert s.startswith("**BOT SILENT") and "90 hours ago" in s
+
+
+def test_v17_yardstick_counts_only_v17_trades(tmp_path):
+    """A506: the daily check compares the demo with the version that runs; v1.4 lines before 18 Dec are left out."""
+    log = tmp_path / "log.txt"
+    log.write_text("2026.12.15 10:00:00 [MIX         ] Williams breakout closed pnl=-30.00 R=-1.00\n"
+                   "2026.12.18 12:00:00 [MIX         ] Donchian H1 BUY market lot=0.02 sl=1 ok=1\n"
+                   "2026.12.18 15:00:00 [MIX         ] Donchian H1 closed pnl=45.00 R=1.50\n")
+    rp = tmp_path / "v17.csv"
+    pd.DataFrame(dict(t_in=["2026-09-01 10:00", "2026-12-17 10:00"], t_out=["2026-09-01 12:00", "2026-12-17 12:00"], strategy=["Donchian H1", "Williams"],
+                      entry=[100.0, 100.0], stop=[99.0, 99.0], r=[1.0, -1.0], lot=[0.01, 0.01], usd=[1.0, -1.0])).to_csv(rp, index=False)
+    out = tmp_path / "r.md"
+    assert D.main(str(log), str(out), str(rp), "v1.7") == 0
+    md = out.read_text()
+    assert "# Gold bot v1.7 demo vs replay" in md and "1 opened, 1 closed, 1 won, +1.50R, $+45.00" in md.replace("trades ", "")
+    assert "2 of 2 replay trades" in md                                   # no 0.01-lot refit: the v1.7 list is already sized

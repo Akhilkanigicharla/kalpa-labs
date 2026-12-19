@@ -1,5 +1,5 @@
 # A506: the running gold bot v1.7 checked against the 20-mistakes reel (diagnostics of the replay, no tuning), on public OANDA gold 1-minute prices.
-# Read-only research: no secrets, no server, no orders, no push. Results are an artifact kept 7 days.
+# Research only: no secrets, no server, no orders. Commits its report and the v1.7 trade list back to this branch.
 name: Gold quant mistakes replay
 on:
   workflow_dispatch:
@@ -7,7 +7,7 @@ on:
     branches: [research/reel-quant-mistakes]
     paths: ["07-trading/research/quant_mistakes_v17.py", ".github/workflows/quant-mistakes-replay.yml"]
 permissions:
-  contents: read
+  contents: write
 jobs:
   replay:
     runs-on: ubuntu-latest
@@ -42,6 +42,14 @@ jobs:
           out.to_parquet("/tmp/oanda_m1.parquet", index=False); print(len(out), out.time_utc.min(), out.time_utc.max())
           PY
       - run: python3 research/quant_mistakes_v17.py /tmp/oanda_m1.parquet /tmp/qw
+      - name: Commit the report and the v1.7 trade list to this branch
+        run: |
+          cp /tmp/qw/quant-mistakes-v17-2026-12-19.json reports/
+          cp /tmp/qw/v17-replay-trades-2026-09-01.csv research/validation/
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f reports/quant-mistakes-v17-2026-12-19.json research/validation/v17-replay-trades-2026-09-01.csv   # reports/ is git-ignored
+          git diff --cached --quiet || git commit -m "b7: T0070 quant mistakes report + v1.7 trade list (workflow run ${GITHUB_RUN_ID})"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
       - uses: actions/upload-artifact@v4
         with:
           name: quant-mistakes

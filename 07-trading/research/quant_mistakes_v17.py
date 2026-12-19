@@ -81,6 +81,14 @@ def nights(t_in: pd.Series, t_out: pd.Series) -> np.ndarray:
     return np.array(out, dtype=float)
 
 
+def per_10k(d: pd.DataFrame, start: float = 10_000.0) -> pd.Series:
+    """D5b: each trade's $ scaled to a $10K balance (the replay compounds: later trades are sized on a larger balance)."""
+    closed = d.sort_values("t_out"); bal = start + closed.usd.cumsum()
+    pos = np.searchsorted(closed.t_out.values, d.t_in.values, side="right") - 1
+    at_entry = np.where(pos < 0, start, bal.values[np.maximum(pos, 0)])
+    return pd.Series(d.usd.values * start / at_entry, index=d.index)
+
+
 def tail(d: pd.DataFrame, paths: int = 10_000, seed: int = 7) -> dict:
     day = d.groupby(d.t_out.dt.normalize()).usd.sum()
     full = day.reindex(pd.bdate_range(day.index.min(), day.index.max()), fill_value=0.0)
@@ -113,7 +121,8 @@ def diagnose(a: pd.DataFrame, daily_close: pd.Series, stack_names) -> dict:
     reg = regimes(daily_close); key = d.t_in.dt.normalize()
     d["vol"] = reg.vol.reindex(key).values; d["trend"] = reg.trend.reindex(key).values
     risk_px = (d.entry - d.stop).abs()
-    extra = d.lot * 100.0 * (EXTRA_SPREAD + SWAP_PER_OZ_NIGHT * nights(d.t_in, d.t_out))
+    nt = nights(d.t_in, d.t_out)
+    spread_x, swap_x = d.lot * 100.0 * EXTRA_SPREAD, d.lot * 100.0 * SWAP_PER_OZ_NIGHT * nt; extra = spread_x + swap_x
     last12 = d[d.t_in >= d.t_in.max() - pd.Timedelta(days=365)]
     per = {n: dict(trades=int(len(x)), mean_r=round(float(x.r.mean()), 3), usd=round(float(x.usd.sum()), 0),
                    sample=("too few" if len(x) < 30 else "thin" if len(x) < 100 else "ok"),
@@ -136,10 +145,12 @@ def diagnose(a: pd.DataFrame, daily_close: pd.Series, stack_names) -> dict:
     sd = pd.DataFrame(dict(day=d.t_in.dt.normalize(), side=side_of(d))).groupby("day").side.agg(["count", "min", "max"])
     multi = list((sd["min"] == sd["max"])[sd["count"] >= 2])
     return dict(trades=int(len(d)), usd=round(float(d.usd.sum()), 0), D1_stacking=st, D2_after_last=ag, D3_D4_per_setup=per,
-                D5_tail=tail(d), D6_costs=dict(base_usd=round(float(d.usd.sum()), 0), extra_cost_usd=round(float(extra.sum()), 0),
+                D5_tail=tail(d), D5b_tail_per_10k=tail(d.assign(usd=per_10k(d))),
+                D6_costs=dict(extra_spread_usd=round(float(spread_x.sum()), 0), swap_usd=round(float(swap_x.sum()), 0),
+                              per_setup_r_drop={n: round(float((extra / (risk_px * d.lot * 100.0))[d.name == n].mean()), 3) for n in sorted(d.name.unique())},base_usd=round(float(d.usd.sum()), 0), extra_cost_usd=round(float(extra.sum()), 0),
                                               after_usd=round(float((d.usd - extra).sum()), 0),
                                               mean_r_drop=round(float((extra / (risk_px * d.lot * 100.0)).mean()), 4),
-                                              mean_nights=round(float(nights(d.t_in, d.t_out).mean()), 2)),
+                                              mean_nights=round(float(nt.mean()), 2)),
                 D7_concentration=dict(top_setup=str(usd.idxmax()), top_share_of_profit=round(float(usd.max() / pos.sum()), 3),
                                       share_by_setup={k: round(float(v / pos.sum()), 3) for k, v in usd.sort_values(ascending=False).items()},
                                       multi_trade_days=len(multi), same_side_share=round(float(np.mean(multi)), 3) if multi else None),
@@ -166,7 +177,7 @@ def main(path, out_dir=None):
     (out / "quant-mistakes-v17-2026-12-19.json").write_text(json.dumps(res, indent=1, default=str))
     keep = d[d.t_in >= "2026-09-01"][["t_in", "t_out", "name", "entry", "stop", "r", "lot", "usd"]].rename(columns={"name": "strategy"})
     keep.to_csv(out / "v17-replay-trades-2026-09-01.csv", index=False, float_format="%.4f")
-    print(json.dumps({k: res[k] for k in ("trades", "usd", "D1_stacking", "D2_after_last", "D5_tail", "D6_costs", "D7_concentration", "flags")}, default=str))
+    print(json.dumps(res, default=str))
     return 0
 
 

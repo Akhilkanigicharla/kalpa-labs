@@ -1,11 +1,11 @@
-# A507/A508: ideas from the best live gold bots tested against v1.8; A508 rebuilds the Gold Reaper style standalone from public descriptions, on public OANDA gold 1-minute prices.
+# A514 (meta_brain.py) now; earlier: A507/A508: ideas from the best live gold bots tested against v1.8; A508 rebuilds the Gold Reaper style standalone from public descriptions, on public OANDA gold 1-minute prices.
 # The A507 run (best_bots_ideas.py) is kept in research/validation/best-bots-ideas-run.log. Research only: no secrets, no server, no orders. Commits its report, log and walk-forward trade list back to this branch.
 name: Gold best-bots ideas replay
 on:
   workflow_dispatch:
   push:
     branches: [research/best-gold-bots]
-    paths: ["07-trading/research/brain_findings.py", "07-trading/research/verify_ml.py", ".github/workflows/best-bots-replay.yml"]
+    paths: ["07-trading/research/meta_brain.py", ".github/workflows/best-bots-replay.yml"]
 permissions:
   contents: write
 jobs:
@@ -41,14 +41,14 @@ jobs:
           out = out.drop_duplicates("time_utc").sort_values("time_utc")
           out.to_parquet("/tmp/oanda_m1.parquet", index=False); print(len(out), out.time_utc.min(), out.time_utc.max())
           PY
-      - run: set -o pipefail; mkdir -p /tmp/qw && python3 research/brain_findings.py /tmp/oanda_m1.parquet /tmp/qw 2>&1 | tee /tmp/qw/brain-findings-run.log && python3 research/verify_ml.py /tmp/qw/brain-findings-2026-12-19.json /tmp/qw/brain-findings-account-trades.csv 2>&1 | tee /tmp/qw/brain-findings-verify.log
+      - run: set -o pipefail; mkdir -p /tmp/qw && python3 research/meta_brain.py /tmp/oanda_m1.parquet /tmp/qw 2>&1 | tee /tmp/qw/meta-brain-run.log && python3 research/verify_ml.py /tmp/qw/meta-brain-2026-12-19.json /tmp/qw/meta-brain-account-trades.csv 2>&1 | tee /tmp/qw/meta-brain-verify.log
       - name: Commit the report and the walk-forward trade list to this branch
         run: |
-          cp /tmp/qw/brain-findings-2026-12-19.json reports/
-          cp /tmp/qw/brain-findings-run.log /tmp/qw/brain-findings-verify.log research/validation/
+          cp /tmp/qw/meta-brain-2026-12-19.json reports/
+          cp /tmp/qw/meta-brain-run.log /tmp/qw/meta-brain-verify.log research/validation/
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f reports/brain-findings-2026-12-19.json research/validation/brain-findings-run.log research/validation/brain-findings-verify.log   # reports/ is git-ignored
-          git diff --cached --quiet || git commit -m "b7: A513 ML brain with today's findings (workflow run ${GITHUB_RUN_ID})"
+          git add -f reports/meta-brain-2026-12-19.json research/validation/meta-brain-run.log research/validation/meta-brain-verify.log   # reports/ is git-ignored
+          git diff --cached --quiet || git commit -m "b7: A514 one ML brain over every strategy (workflow run ${GITHUB_RUN_ID})"
           git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"
       - uses: actions/upload-artifact@v4
         with:

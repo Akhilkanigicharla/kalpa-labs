@@ -1,4 +1,4 @@
-# Reel check 18 Dec 2026: "Not a single weak strategy" (8 strategy cards) (A502, T0090-T0091)
+# Reel check 18 Dec 2026: "Not a single weak strategy" (8 strategy cards) (A590, T0090-T0091)
 
 Asked by Akhil 18 Dec 2026 (Instagram reel DhAw1aUzi96, creator trade_with_ritz, verified, tagged "AI content" by
 Instagram, posted 16 Dec, about 800 likes and 41,500 plays on 18 Dec). Research only, not investment advice; the demo

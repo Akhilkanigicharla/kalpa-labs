@@ -10,7 +10,7 @@ import html, os, re
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SITE = os.path.join(ROOT, "00-hq", "site")
-VERSION = "Draft 0.3 · 13 December 2026"
+VERSION = "Draft 0.4 · 19 December 2026"
 EMAIL = "aakhiil51458@gmail.com"  # business and legal contact, grievance officer (Akhil, 13 Dec)
 SUPPORT = "hustlerlobo29@gmail.com"  # refunds, delivery and help (Akhil, 13 Dec)
 SELLER = "Kalpa Labs, a sole proprietorship of Akhil Kanigicharla"
@@ -53,6 +53,8 @@ TERMS = f"""
 <tr><td>Kalpa QR shop stand</td><td>₹399</td><td>A printed table stand with your Google review code and UPI code</td></tr>
 <tr><td>BotBhai setups, plans and add-ons</td><td>As quoted in your written agreement</td><td>Services for your business, under a separate agreement you sign</td></tr>
 <tr><td>Agent template</td><td>₹299 or $9; ₹499 or $15 with a setup call</td><td>The agent runner, a second agent that checks each draft, a beginner setup guide that uses free AI keys, and two Claude skills, sent as a download. The setup-call version adds a 20-minute call and 7 days of email help.</td></tr>
+<tr><td>Map Story skill</td><td>₹299 or $9, one payment</td><td>An add-on skill for Claude that makes animated map videos, downloaded right after payment. It needs a paid Claude plan with code execution turned on.</td></tr>
+<tr><td>Map Story video made for you</td><td>₹499 or $15 a video</td><td>One map video of 20 to 45 seconds made from the brief you write, on a private order page within 24 hours, with one free change</td></tr>
 <tr><td>Tab Lifeboat Pro</td><td>$1.99 (₹99) a week or $2.99 (₹149) a month, renewing until you cancel; or $12 (₹599) once for lifetime</td><td>Pro features in the extension; renewals and cancelling as in our refund and cancellation policy</td></tr>
 </tbody>
 </table>
@@ -97,6 +99,8 @@ REFUNDS = f"""
 <tr><td>Kalpa QR shop stand</td><td>If it arrives damaged, with a code that doesn't scan, or with details different from what you approved, send us a photo within 7 days of delivery. We replace it free or refund in full, whichever you choose. If it arrives later than our stated delivery time, you can ask for a full refund instead.</td></tr>
 <tr><td>BotBhai</td><td>Your signed agreement sets the rules. You can ask for a full refund within 7 days of paying. Monthly plans: tell us before your next billing date and no further month is charged; the month already paid runs to its end. Yearly plans: after the first 7 days, you can cancel any time and we refund the full months not yet started, after charging the months already started at the monthly price (for example, Lite paid yearly at ₹9,990 and cancelled in month 4: 4 months at ₹999 are kept and ₹5,994 is refunded).</td></tr>
 <tr><td>Agent template</td><td>Refund in full if you ask within 7 days of paying and it doesn't work as described, for example if you follow the setup guide and can't get a first run working. Setup-call version: book the call within 14 days of buying; if we can't hold it in that time, we refund the call part, or the full price if you ask.</td></tr>
+<tr><td>Map Story skill</td><td>Refund in full if you ask within 7 days of paying and it doesn't work as described, for example if you follow the setup steps and can't get a first video or GIF.</td></tr>
+<tr><td>Map Story video made for you</td><td>If your video isn't ready within 24 hours of paying, you can ask for a full refund. One change after you see it is free, and we fix our own mistakes at no cost.</td></tr>
 <tr><td>Tab Lifeboat Pro</td><td>Full refund of any payment, including a renewal, if you ask within 14 days of that payment.</td></tr>
 </tbody>
 </table>
@@ -116,6 +120,8 @@ SHIPPING = f"""
 <tr><td>Kalpa Photo Studio, Telugu naming kit, Bhasha Kids family pack</td><td>Unlocked in your browser as soon as the payment is confirmed, usually within a minute.</td></tr>
 <tr><td>Agent template</td><td>A download link sent to the email you give at payment, within 24 hours.</td></tr>
 <tr><td>Tab Lifeboat Pro</td><td>Switched on inside the extension after payment.</td></tr>
+<tr><td>Map Story skill</td><td>A download button on the Map Story download page as soon as the payment is confirmed.</td></tr>
+<tr><td>Map Story video made for you</td><td>On your private order page within 24 hours of payment. You can watch and download it there for 30 days.</td></tr>
 <tr><td>BotBhai</td><td>Set up for your business on the timeline in your signed agreement.</td></tr>
 </tbody>
 </table>

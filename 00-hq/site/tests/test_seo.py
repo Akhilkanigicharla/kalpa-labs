@@ -3,8 +3,8 @@
   python3 00-hq/site/tests/test_seo.py                       # 00-hq/site, https://kalpalabs.dpdns.org
   python3 00-hq/site/tests/test_seo.py <folder> <base-url> [--live] [--private=kits/thanks/index.html,...]
 
-Checks every public .html page in the folder and its subfolders (Astro dist/x/index.html too). 404.html and any
---private pages must be noindex and stay out of the sitemap (sitemap.xml, or Astro's sitemap-index.xml).
+Checks every public .html page in the folder and its subfolders (Astro dist/x/index.html too). 404.html, any
+--private page and any page carrying the draft banner must be noindex and stay out of the sitemap (sitemap.xml, or Astro's sitemap-index.xml).
 --live also requests each external link once (checks 12). Exit 1 on any FAIL.
 """
 import json, re, sys, urllib.request, xml.etree.ElementTree as ET
@@ -14,7 +14,27 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://kalpalabs.dpdns.org"
 PRIVATE = {"404.html", "tab-lifeboat/thanks/index.html",   # v2.6: the Tab Lifeboat thank-you page carries a purchase id; never indexed
+           "map-story/download/index.html", "map-story/order/index.html",   # b8 Map Story: after-payment pages, noindex
            "tab-lifeboat/s/index.html", "tab-lifeboat/invite/index.html"}   # 2.7: a friend's shared tabs / invite code live in the #; never indexed
+
+
+_ROUTES = {}
+
+
+def function_route(folder, href):
+    """True when a Netlify function answers this path (config path in netlify/functions/*.mjs, e.g. /apps/pay/:item)."""
+    if folder not in _ROUTES:
+        pats = []
+        for f in (folder / "netlify" / "functions").glob("*.mjs"):
+            for m in re.finditer(r'config\s*=\s*\{[^}]*?path:\s*(\[[^\]]*\]|"[^"]+")', f.read_text(encoding="utf-8")):
+                for route in re.findall(r'"([^"]+)"', m.group(1)):
+                    pats.append(re.compile("^" + re.sub(r":[A-Za-z_]+", "[^/]+", re.escape(route).replace("\\:", ":")) + "$"))
+        _ROUTES[folder] = pats
+    path = href.split("#")[0].split("?")[0]
+    return any(p.match(path) for p in _ROUTES[folder])
+
+
+DRAFT_MARK = '<p class="draft" role="note">'
 
 
 class Page(HTMLParser):
@@ -159,7 +179,7 @@ def check_page(name, p, base, folder):
             fail(11, f"anchor {h} has no target")
         elif h.startswith("/") and not h.startswith("//"):
             target = folder / h.lstrip("/").split("#")[0].split("?")[0]
-            if h != "/" and not (target.exists() or target.with_suffix(".html").exists()):
+            if h != "/" and not (target.exists() or target.with_suffix(".html").exists() or function_route(folder, h)):
                 fail(11, f"internal link {h} has no file")
     for s in p.srcs + p.hrefs:
         if s.startswith("http://"):
@@ -200,6 +220,8 @@ def check_site(folder, base, live=False, private=()):
     if not pages:
         return [f"FAIL [0] no .html pages in {folder}"]
     names = {f: f.relative_to(folder).as_posix() for f in pages}
+    # A page with the draft banner (legal pages before Akhil and a lawyer sign off) is private until the banner goes.
+    PRIVATE.update(n for f, n in names.items() if DRAFT_MARK in f.read_text(encoding="utf-8"))
     public = [n for n in names.values() if n not in PRIVATE]
     robots = folder / "robots.txt"
     if not robots.exists():

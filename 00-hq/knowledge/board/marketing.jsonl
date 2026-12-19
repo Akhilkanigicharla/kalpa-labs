@@ -48,3 +48,5 @@
 {"at": "2026-12-19T13:20:33+00:00", "team": "marketing", "kind": "request", "ref": "M-tips-b3-2026w51b-pack-r3", "to": "legal", "note": "legal review of the full pack (posts, page, outreach)"}
 {"at": "2026-12-19T13:20:33+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-map-story-launch-proof", "to": "Scout", "note": "Sutradhar -> Scout"}
 {"at": "2026-12-19T15:20:32+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-pinveil-launch-proof", "to": "Scout", "note": "Sutradhar -> Scout"}
+{"at": "2026-12-19T15:50:40+00:00", "team": "marketing", "kind": "request", "ref": "M-b3-tracker-2026w51-pack-r3", "to": "legal", "note": "legal review of the full pack (posts, page, outreach)"}
+{"at": "2026-12-19T15:50:40+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-map-story-launch-hooks", "to": "Ankush", "note": "Scout -> Ankush"}

@@ -1,6 +1,6 @@
 # Review queue, best first (made by review_queue.py, A479)
 
-250 drafts wait for review: advisory 10, b1 45, b2 13, b3 7, b4 17, b5 18, b6 16, b7 12, b8 10, hq 46, legal 13, marketing 43.
+253 drafts wait for review: advisory 10, b1 45, b2 13, b3 7, b4 17, b5 19, b6 16, b7 12, b8 10, hq 46, legal 15, marketing 43.
 4 have claim-check flags (fix before use). Read from the top; stop when time runs out.
 
 | # | Draft | World | Agent | Score | Flags | Age |
@@ -10,10 +10,10 @@
 | 3 | [R-b1-post-20261218](R-b1-post-20261218.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | 5/5/5/5 |  | 1 d |
 | 4 | [K441](K441.md) A418 goldfish review: TS DSC SGT Part VIII memory notes 31-35 (Science | b3 | Goldfish | 5/4/5/5 |  | 0 d |
 | 5 | [K442](K442.md) A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' l | b3 | Echo | 5/4/5/5 |  | 0 d |
-| 6 | [K439](K439.md) A418 goldfish review: TS DSC SGT Part VIII memory notes 26-30 (Maths r | b3 | Goldfish | 5/4/4/5 |  | 0 d |
-| 7 | [K440](K440.md) A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' l | b3 | Echo | 5/4/4/5 |  | 0 d |
-| 8 | [R-b1-post-20261213](R-b1-post-20261213.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | 5/5/5/5 |  | 6 d |
-| 9 | [R-b1-post-20261217](R-b1-post-20261217.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | 5/5/3/5 |  | 1 d |
+| 6 | [R-b1-post-20261213](R-b1-post-20261213.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | 5/5/5/5 |  | 6 d |
+| 7 | [R-b1-post-20261217](R-b1-post-20261217.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | 5/5/3/5 |  | 1 d |
+| 8 | [K439](K439.md) A418 goldfish review: TS DSC SGT Part VIII memory notes 26-30 (Maths r | b3 | Goldfish | 5/4/4/5 |  | 1 d |
+| 9 | [K440](K440.md) A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' l | b3 | Echo | 5/4/4/5 |  | 1 d |
 | 10 | [R-b1-post-20261212](R-b1-post-20261212.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 7 d |
 | 11 | [R-b1-post-20261211](R-b1-post-20261211.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 8 d |
 | 12 | [R-b1-post-20261210](R-b1-post-20261210.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 9 d |

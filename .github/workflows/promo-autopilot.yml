@@ -115,6 +115,7 @@ jobs:
           git config user.email "84580207+Akhilkanigicharla@users.noreply.github.com"
           git add 00-hq/marketing/autopilot/queue 00-hq/marketing/autopilot/media 00-hq/marketing/autopilot/state.json 2>/dev/null || true
           git add 00-hq/knowledge/board/autopilot.jsonl 2>/dev/null || true
+          git add 00-hq/autoship/control.json 2>/dev/null || true   # his /shipoff /shipon /shipgo (autoship pause switch)
           git diff --cached --quiet && exit 0
           git commit -q -m "marketing autopilot: ${{ steps.pick.outputs.action }} $(date -u +%FT%TZ)"
           for _ in 1 2 3 4 5; do

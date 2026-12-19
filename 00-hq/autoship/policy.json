@@ -1,0 +1,163 @@
+{
+ "_note": "Autoship rules (Akhil, 19 Dec 2026: searching, improving, updating and pushing to production all as automatic jobs, so deploys happen even when Claude usage is out). Only Akhil changes this file: autoship refuses any change to 00-hq/autoship/ itself. Read by 00-hq/autoship/autoship.py.",
+ "products": [
+  {
+   "id": "hq-site",
+   "world": "hq",
+   "label": "Kalpa Labs home page",
+   "url": "https://kalpalabs.dpdns.org/",
+   "folder": "00-hq/site",
+   "files": [
+    "00-hq/site/index.html",
+    "00-hq/site/404.html",
+    "00-hq/site/tap.css",
+    "00-hq/site/llms.txt"
+   ],
+   "github_search": "static website accessibility performance checklist"
+  },
+  {
+   "id": "kits-shop",
+   "world": "b3",
+   "label": "Exam kit shop",
+   "url": "https://kalpalabs.dpdns.org/kits/",
+   "folder": "00-hq/site",
+   "files": [
+    "00-hq/site/kits/index.html",
+    "00-hq/site/kits/tap.css"
+   ],
+   "github_search": "exam preparation study material landing page"
+  },
+  {
+   "id": "kits-tracker",
+   "world": "b3",
+   "label": "Free study tracker",
+   "url": "https://kalpalabs.dpdns.org/kits/app/",
+   "folder": "03-kits/tracker-app",
+   "files": [
+    "03-kits/tracker-app/web/index.html",
+    "03-kits/tracker-app/web/app.css",
+    "03-kits/tracker-app/web/app.js"
+   ],
+   "github_search": "study planner progress tracker pwa offline",
+   "seo": false,
+   "_seo": "noindex app (CLAUDE.md rule 6), so the SEO checker does not apply"
+  }
+ ],
+ "allowed": [
+  "00-hq/site/index.html",
+  "00-hq/site/404.html",
+  "00-hq/site/404.js",
+  "00-hq/site/app.js",
+  "00-hq/site/tap.css",
+  "00-hq/site/tap.js",
+  "00-hq/site/llms.txt",
+  "00-hq/site/kits/index.html",
+  "00-hq/site/kits/tap.css",
+  "00-hq/site/kits/tap.js",
+  "00-hq/site/kits/notes/*.html",
+  "00-hq/site/botbhai/add-ons/*.html",
+  "00-hq/site/botbhai/add-ons/*/index.html",
+  "03-kits/tracker-app/web/index.html",
+  "03-kits/tracker-app/web/app.css",
+  "03-kits/tracker-app/web/app.js",
+  "03-kits/tracker-app/web/core.js",
+  "03-kits/tracker-app/tests/*.py",
+  "03-kits/tracker-app/tests/*.mjs",
+  "00-hq/site/tests/test_*.py"
+ ],
+ "forbidden": [
+  "00-hq/autoship/*",
+  ".github/*",
+  "*netlify.toml",
+  "*_headers",
+  "*/netlify/*",
+  "*package.json",
+  "*package-lock.json",
+  "*privacy*",
+  "*terms*",
+  "*refund*",
+  "*shipping*",
+  "*legal*",
+  "*/pay/*",
+  "*sitemap.xml",
+  "*robots.txt",
+  "*sw.js",
+  "*catalog.json",
+  "*.env*",
+  "*secret*",
+  "*.yml",
+  "*.yaml"
+ ],
+ "forbidden_lines": [
+  "₹",
+  "\\$\\s?\\d",
+  "\\bprice",
+  "\\bpaise\\b",
+  "razorpay",
+  "paypal",
+  "checkout",
+  "KIT_SALES",
+  "on_sale",
+  "api[_-]?key",
+  "secret",
+  "token",
+  "password",
+  "BEGIN [A-Z ]*PRIVATE KEY",
+  "https?://(?!kalpalabs\\.dpdns\\.org)[^\\s\"')>]+\\.js",
+  "<iframe",
+  "\\beval\\(",
+  "new Function\\(",
+  "document\\.cookie",
+  "\\bguarantee",
+  "\\brefund",
+  "\\bterms\\b",
+  "anthropic",
+  "claude-(opus|sonnet|haiku|fable)"
+ ],
+ "test_required_for": [
+  ".js",
+  ".mjs",
+  ".py"
+ ],
+ "test_paths": [
+  "*/tests/*",
+  "*/test_*",
+  "*.test.mjs"
+ ],
+ "limits": {
+  "max_files": 3,
+  "max_lines": 60,
+  "max_file_kb": 120,
+  "merges_per_day": 2,
+  "proposals_per_product": 2,
+  "ready_cap": 6
+ },
+ "gates": {
+  "workflows": [
+   "quality.yml",
+   "sloplint.yml",
+   "lighthouse.yml"
+  ],
+  "wait_minutes": 70
+ },
+ "deploy": {
+  "site_name": "kalpa-labs",
+  "site_id": "187b4397-f16b-4642-ab64-87d15bd43b47",
+  "url": "https://kalpalabs.dpdns.org",
+  "paths": [
+   "00-hq/site/",
+   "03-kits/tracker-app/",
+   "03-kits/exam-kits/",
+   "01-botbhai/botbhai/core/minor.js",
+   "00-hq/launch/stage_site.sh"
+  ],
+  "stage_apps": false,
+  "reserve_deploys": 1,
+  "min_days_between": 2,
+  "smoke": [
+   "hq-site",
+   "kits-shop",
+   "kits-tracker"
+  ]
+ }
+}

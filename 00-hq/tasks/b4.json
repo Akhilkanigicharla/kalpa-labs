@@ -646,7 +646,7 @@
   ],
   "created": "2026-12-20T00:00:00Z",
   "recurring": "enhance",
-  "updated": "2026-12-19T22:22:57Z",
+  "updated": "2026-12-19T22:52:50Z",
   "last_error": "no model answered"
  },
  {
@@ -664,7 +664,7 @@
   "created": "2026-12-20T00:00:00Z",
   "recurring": "outreach",
   "playbook": "sales-offer-lead-gen-strategist",
-  "updated": "2026-12-19T22:21:11Z",
+  "updated": "2026-12-19T22:51:05Z",
   "kind": "reasoning",
   "model": "openai/gpt-oss-120b",
   "vmodel": "qwen/qwen3.8-27b",

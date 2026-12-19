@@ -18,6 +18,13 @@
      "file": "smoke.yml",
      "max_hours": 14,
      "level": "warn"
+    },
+    {
+     "type": "workflow",
+     "label": "daily CEO money job",
+     "file": "ceo-autopilot.yml",
+     "max_hours": 28,
+     "level": "warn"
     }
    ]
   },

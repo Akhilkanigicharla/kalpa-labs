@@ -43,6 +43,8 @@ WORLDS = {
     "bhasha-kids": ("02-jobcard/apps/bhasha-kids", ["02-jobcard/apps/bhasha-kids/netlify.toml"], [], "02-jobcard/apps/bhasha-kids/design"),
     # b8 micro-apps (A448): Kalpa QR v1, static PWA, no server functions
     "qr": ("08-microapps/qr", ["08-microapps/qr/netlify.toml"], [], "08-microapps/qr/design"),
+    # b8 micro-apps: PinVeil v0.1, static keypad demo, no server functions
+    "pinveil": ("08-microapps/pinveil", ["08-microapps/pinveil/netlify.toml"], [], "08-microapps/pinveil/design"),
     "extension-site": ("04-extensions/site", [], [], "04-extensions/design"),
     "extension": ("04-extensions/src/entrypoints", [], [], "04-extensions/design"),
     # Python worlds (no public pages): secrets, timeouts, shell and eval checks only
@@ -56,7 +58,7 @@ WORLDS = {
 }
 # World ids b1–b7 (as ROADMAP.md uses them) expand to every checker world in that folder (A328)
 GROUPS = {"hq": ["hq-site"], "b1": ["botbhai"], "b2": ["jobcard", "jyotish", "photo-studio", "bhasha-kids"], "b3": ["kits", "kit-tracker-site"],
-          "b4": ["extension-site", "extension"], "b5": ["deals"], "b6": ["finops", "finops-site"], "b7": ["trading"], "b8": ["qr"]}
+          "b4": ["extension-site", "extension"], "b5": ["deals"], "b6": ["finops", "finops-site"], "b7": ["trading"], "b8": ["qr", "pinveil"]}
 SKIP = re.compile(r"(node_modules|/dist/|/_dist/|/vendor/|\.test\.|/tests?/|/fixtures/)")
 # innerHTML uses read line by line by a person; re-review when these files change a lot (12 Nov 2026)
 REVIEWED = {"app.js": "i18n text from our own dictionary + constant markup",

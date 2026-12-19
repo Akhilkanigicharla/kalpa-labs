@@ -1,0 +1,57 @@
+# A507: ideas from the best live gold bots and open-source gold research tested against v1.8, on public OANDA gold 1-minute prices.
+# Research only: no secrets, no server, no orders. Commits its report, log and walk-forward trade list back to this branch.
+name: Gold best-bots ideas replay
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/best-gold-bots]
+    paths: ["07-trading/research/best_bots_ideas.py", ".github/workflows/best-bots-replay.yml"]
+permissions:
+  contents: write
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: 07-trading
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - name: Download OANDA XAU_USD 1-minute months 2009-01 to 2026-12
+        run: |
+          python - <<'PY'
+          import calendar, io, urllib.request, pandas as pd
+          base = "https://huggingface.co/datasets/bunqi/OANDA_XAUUSD_Gold/resolve/main/1/"
+          parts = []
+          for y in range(2009, 2027):
+              for mth in range(1, 13):
+                  last = calendar.monthrange(y, mth)[1]
+                  f = f"OANDA_XAUUSD_Gold_1_{y}-{mth:02d}-01_to_{y}-{mth:02d}-{last:02d}.parquet"
+                  try:
+                      d = pd.read_parquet(io.BytesIO(urllib.request.urlopen(base + f, timeout=60).read()))
+                      parts.append(d)
+                  except Exception as x:
+                      print("missing", f, x)
+          d = pd.concat(parts)
+          t = pd.to_datetime(d["time"], unit="s", utc=True)
+          out = pd.DataFrame(dict(time_utc=t, open=d.open.astype(float), high=d.high.astype(float), low=d.low.astype(float), close=d.close.astype(float)))
+          out = out.drop_duplicates("time_utc").sort_values("time_utc")
+          out.to_parquet("/tmp/oanda_m1.parquet", index=False); print(len(out), out.time_utc.min(), out.time_utc.max())
+          PY
+      - run: mkdir -p /tmp/qw && python3 research/best_bots_ideas.py /tmp/oanda_m1.parquet /tmp/qw 2>&1 | tee /tmp/qw/best-bots-ideas-run.log
+      - name: Commit the report and the walk-forward trade list to this branch
+        run: |
+          cp /tmp/qw/best-bots-ideas-2026-12-19.json reports/
+          cp /tmp/qw/best-bots-ideas-walkforward-trades.csv /tmp/qw/best-bots-ideas-run.log research/validation/
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f reports/best-bots-ideas-2026-12-19.json research/validation/best-bots-ideas-walkforward-trades.csv research/validation/best-bots-ideas-run.log   # reports/ is git-ignored
+          git diff --cached --quiet || git commit -m "b7: A507 best-bots ideas report + walk-forward trades (workflow run ${GITHUB_RUN_ID})"
+          git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: best-bots-ideas
+          path: /tmp/qw
+          retention-days: 7

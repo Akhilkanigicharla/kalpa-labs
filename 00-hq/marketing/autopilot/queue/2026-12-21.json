@@ -1,0 +1,57 @@
+{
+ "items": [
+  {
+   "id": "20261221-tg-study",
+   "slot": "tg-study",
+   "world": "b3",
+   "kind": "product",
+   "product": "b3-tracker",
+   "gate": "passed",
+   "topic": null,
+   "channels": [
+    "telegram"
+   ],
+   "due": "2026-12-21T03:00:00+00:00",
+   "text": "పరీక్షల కోసం చదవు ప్లాన్‌కి సహాయం కావాలా?  \n1. యాప్‌ తెరిచి మీ పరీక్షను ఎంచుకోండి.  \n2. రోజువారీ చదవు లక్ష్యాన్ని సెట్ చేయండి.  \n3. రిమైండర్‌లు పొందండి, పురోగతి చూడండి.  \nఉచితంగా ఉపయోగించండి.  \n\nNeed help planning your exam study?  \n1. Open the app and select your exam.  \n2. Set a daily study goal.  \n3. Get reminders and track progress.  \nUse it for free.  \n\nhttps://kalpalabs.dpdns.org/kits/app/  \n\n#Hyderabad #ExamPrep #KalpaKits",
+   "image": null,
+   "problems": [
+    "legal: 1. P0 · L3 · \"Use it for free\" · Rule: Total price must be accurate and match COMPANY FACTS; “free” claim while nothing is on sale yet is misleading · Fix: Remove or replace with “Free access coming soon” after verifying with COMPANY FACTS\n2. P0 · L3 · \"ఉచితంగా ఉపయోగించండి\" · Rule: Same as above for Telugu “free” claim · Fix: Same\n3. P1 · L18 · \"Need help planning your exam study?\" · Rule: Edtech claims require outcome disclaimer; no guaranteed selection · Fix: Append “Planning tool only; does not guarantee exam results.”\n4. P1 · L18 · \"పరీక్షల కోసం చదవు ప్లాన్‌కి సహాయం కావాలా?\" · Rule: Same for Telugu · Fix: Append “ప్లానింగ్ సాధనం మాత్రమే; పరీక్ష ఫలితాలు గారంటీ లేదు.”\n6. P1 · L26 · MISSING: privacy notice link · Rule: Data, purpose, retention, delete route, contact · Fix: Link privacy po"
+   ],
+   "status": "legal_hold",
+   "tries": 1,
+   "results": {},
+   "card": null,
+   "made_at": "2026-12-19T05:39:19.988978+00:00",
+   "legal": {
+    "by": "Vidhi",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "state": "blocked",
+    "notes": "1. P0 · L3 · \"Use it for free\" · Rule: Total price must be accurate and match COMPANY FACTS; “free” claim while nothing is on sale yet is misleading · Fix: Remove or replace with “Free access coming soon” after verifying with COMPANY FACTS\n2. P0 · L3 · \"ఉచితంగా ఉపయోగించండి\" · Rule: Same as above for Telugu “free” claim · Fix: Same\n3. P1 · L18 · \"Need help planning your exam study?\" · Rule: Edtech claims require outcome disclaimer; no guaranteed selection · Fix: Append “Planning tool only; does not guarantee exam results.”\n4. P1 · L18 · \"పరీక్షల కోసం చదవు ప్లాన్‌కి సహాయం కావాలా?\" · Rule: Same for Telugu · Fix: Append “ప్లానింగ్ సాధనం మాత్రమే; పరీక్ష ఫలితాలు గారంటీ లేదు.”\n6. P1 · L26 · MISSING: privacy notice link · Rule: Data, purpose, retention, delete route, contact · Fix: Link privacy po"
+   }
+  },
+  {
+   "id": "20261221-tg-evening",
+   "slot": "tg-evening",
+   "world": "b3",
+   "kind": "product",
+   "product": "b3-tracker",
+   "gate": "passed",
+   "topic": null,
+   "channels": [
+    "telegram"
+   ],
+   "due": "2026-12-21T14:00:00+00:00",
+   "text": "హైదరాబాద్‌లో పరీక్షా సిద్ధతలో గందరగోళంగా ఉన్నారా?  \nఉచిత స్టడీ ట్రాకర్ మీకు సహాయపడుతుంది.  \nమీ రోజువారీ లక్ష్యాన్ని తెలుగులో సెట్ చేయండి.  \nపురోగతిని చూసి, అవసరమైతే సవరించండి.  \n\nStruggling to organize exam prep in Hyderabad?  \nOur free study tracker can help.  \nSet your daily goals in Telugu.  \nWatch progress and adjust when needed.  \n\n#Hyderabad #Telugu #StudyTracker  \nhttps://kalpalabs.dpdns.org/kits/app/",
+   "image": null,
+   "problems": [
+    "hook: the first line must be one short line (16 words or fewer) that names the reader's problem",
+    "steps: give at least 3 numbered steps (1. 2. 3.), each one thing the reader can do today"
+   ],
+   "status": "rejected_by_lint",
+   "tries": 1,
+   "results": {},
+   "card": null,
+   "made_at": "2026-12-19T05:40:28.167040+00:00"
+  }
+ ]
+}

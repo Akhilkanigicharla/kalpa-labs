@@ -180,3 +180,40 @@ with open trades purged and a 5-day gap. Five versions were fixed before the run
 - Checks: `verify_ml.py` recomputed every headline number from the saved trades (PASS); a re-run with the training rows in
   another order gave identical picks (100%); the v1.8 row matches the earlier runs ($13,618 from 2017 + $885 in 2016 =
   $14,503 vs $14,504, rounding).
+
+## 8. A514 and A514b: one ML brain over every strategy and time frame (`meta_brain.py`, `meta_brain_v2.py`)
+
+Akhil (19 Dec): "Mix kalpaGRstyle and ml brain ... take more trades in all time frames using all the bot strategies ...
+make human quantative ai brain to take trades". Candidates: v1.8's 10 setups (M5 to H12), KalpaGRStyle (H1/H4/D1),
+and one source version each of the other distinct entry rules (Asian range, London range + trend, prior-day break,
+COMEX intraday momentum, Asia long drift), new ones at half size: 36,432 candidates from 2017. The brain sees 21
+inputs per candidate: regime and volatility, session, minutes to and since the next news/rollover/weekend gate, how
+many other strategies agree or disagree in the last 4 h, how many trades are already open on that side, and the
+strategy's and the whole book's recent results. Portfolio limits: 4 new trades an hour, 3 open per side, 2% open
+risk, $150 day stop. Quarterly purged walk-forward from 2017, fixed $10K, double costs.
+
+Raw result of each strategy 2017 to Oct 2024 at double costs (R per trade): Pullback M15 +0.096, Pullback M5 +0.082,
+Williams +0.072, Donchian M30 +0.039, Donchian H1 +0.029, London range +0.025, Prior-day break +0.013,
+Asian range -0.002, Asia drift -0.009, KalpaGRStyle -0.020, Intraday momentum -0.063. Most of the new rules have no
+edge after costs in these years, so adding them gives the brain more noise to sort, not more profit.
+
+| 2017 to 21 Oct 2024 (out of sample) | Trades/day | Win | $ | PF (double costs) | $ at double costs | Max DD |
+|---|---|---|---|---|---|---|
+| v1.8 | 5.0 | 24% | 8,162 | 1.13 (1.06) | 4,062 | $2,987 |
+| A514 all strategies, no brain (with limits) | 5.7 | 35% | 3,308 | 1.07 (0.98) | -806 | $1,303 |
+| A514 all + logistic brain (best of 4) | 5.0 | 45% | 2,414 | 1.06 (0.97) | -1,344 | $794 |
+| A514b v1.8 + LightGBM return brain (best of 4) | 0.8 | 36% | 2,111 | 1.14 (1.08) | 1,222 | $1,287 |
+| A514b all + LightGBM return brain | 1.8 | 42% | 1,819 | 1.12 (1.03) | 405 | $724 |
+| A514b all + weighted logistic brain | 2.1 | 33% | 2,105 | 1.08 (1.01) | 352 | $1,612 |
+
+- A514 failed for a reason found in the run: the label "trade made money" taught the brain win rate. It kept trades
+  averaging -0.003 R and skipped trades averaging +0.035 R (it dropped 90%+ of v1.8's Pullback trades, the bot's main
+  profit). Shuffled-label brains did as well 4 times in 5.
+- A514b (second and last try, declared in its file) weighted each trade by its size and used fixed take rules. The best
+  version, v1.8 + LightGBM return brain, earns more per trade and no shuffled brain matched it (0 of 5), so it does
+  learn something. But it takes only 0.8 trades a day, makes $1,222 at double costs against v1.8's $4,062, and loses in
+  2021 to Oct 2024 (-$610). Its picks were 95.9% the same on a re-run with the rows in another order (LightGBM row
+  sampling).
+- Verdict: no version beats v1.8 out of sample, and none takes more trades with profit holding. No MT5 build.
+- Checks: `verify_ml.py` recomputed every headline number from the saved trades for both runs (PASS); the v1.8 row
+  matches sections 6 and 7 exactly.

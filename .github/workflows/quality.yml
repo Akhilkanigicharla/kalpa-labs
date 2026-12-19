@@ -100,6 +100,7 @@ jobs:
       - run: python3 00-hq/tools/test_project_docs.py   # the 15 project docs map + world CLAUDE.md sections (17 Dec 2026)
       - run: python3 00-hq/tools/test_oracle_backup.py   # GitHub starts what the Oracle timer missed (18 Dec 2026)
       - run: python3 00-hq/tools/test_ceo_autopilot.py   # daily CEO money job (19 Dec 2026)
+      - run: python3 00-hq/tools/test_no_claude_runtime.py   # nothing live runs on Claude: Oracle, n8n or GitHub only (Akhil, 19 Dec 2026)
       - run: python3 00-hq/tools/test_vendored_skills.py   # unslop + logo-design licences, pins, no trademark logos in git (19 Dec 2026)
       - run: python3 00-hq/design/test_design_md.py && python3 00-hq/tools/test_web_guidelines_skill.py   # A510: DESIGN.md in sync with tokens.css + pinned Vercel guidelines skill (19 Dec 2026)
       - run: node 00-hq/design/theme.test.mjs

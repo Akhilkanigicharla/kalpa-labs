@@ -215,6 +215,9 @@ FACTS
 MENU (n: world / owner / playbook / example of a past task)
 {menu}
 
+FILES that exist (use only these, or other real paths you are sure of, in "read")
+{files}
+
 Answer with JSON only: {{"why": "<one sentence on today's priority>", "tasks": [{{"menu": <n>, "title": "<short title>",
 "details": "<2-4 sentences: what to write and how to check it>", "read": ["<up to 4 repo file paths the agent must read>"]}}]}}"""
 
@@ -233,16 +236,27 @@ def valid_tasks(pick, menu_rows, root, queues):
     """Code checks on the model's picks: menu row exists, world has room, no blocked actions, files exist."""
     by_n = {r["n"]: r for r in menu_rows}
     out, used = [], set()
-    for t in (pick or {}).get("tasks", [])[:MAX_NEW]:
-        row = by_n.get(t.get("menu"))
+    if not isinstance(pick, dict) or not isinstance(pick.get("tasks"), list):
+        print("  CEO pick rejected: the answer had no JSON task list", file=sys.stderr)
+        return out
+    for t in pick["tasks"][:MAX_NEW]:
+        if not isinstance(t, dict):
+            continue
+        try:
+            row = by_n.get(int(t.get("menu")))   # models often answer "3" instead of 3
+        except (TypeError, ValueError):
+            row = None
         title, details = str(t.get("title", "")).strip()[:120], str(t.get("details", "")).strip()[:900]
-        if not row or not title or not details or BLOCKED.search(title + " " + details):
-            continue
-        if queues.get(row["world"], {}).get("todo", 0) >= MAX_OPEN or (row["world"], row["owner"]) in used:
-            continue
-        reads = [p for p in t.get("read", []) if isinstance(p, str) and ".." not in p and not p.startswith("/")
-                 and os.path.isfile(os.path.join(root, p.split("#L")[0]))][:4]
-        if not reads:
+        why_not = ("not a menu number" if not row else "no title or details" if not title or not details
+                   else "asks for an action that stays Akhil's" if BLOCKED.search(title + " " + details)
+                   else "that world's queue is full" if queues.get(row["world"], {}).get("todo", 0) >= MAX_OPEN
+                   else "same agent twice" if (row["world"], row["owner"]) in used else "")
+        reads = [p.strip().strip("`") for p in t.get("read", []) if isinstance(p, str)]
+        reads = [p for p in reads if ".." not in p and not p.startswith("/") and os.path.isfile(os.path.join(root, p.split("#L")[0]))][:4]
+        if not why_not and not reads:
+            why_not = "none of its files exist in the repo"
+        if why_not:
+            print(f"  CEO pick rejected ({why_not}): {title[:60]}", file=sys.stderr)
             continue
         used.add((row["world"], row["owner"]))
         out.append({**row, "title": title, "details": details, "read": reads})
@@ -274,12 +288,25 @@ def rule_tasks(facts, menu_rows, root, queues):
     return out[:MAX_NEW]
 
 
+def known_files(root, per_world=6):
+    """Docs the agents can read for money work: up to 6 per sellable world (README, PLAN, then docs/), plus the money map."""
+    import glob
+    out = ["00-hq/MONEY-LOOP.md", "00-hq/status/money-loop.json"]
+    for d in WORLD_DIRS.values():
+        if d == "00-hq":
+            continue
+        cands = [f"{d}/README.md", f"{d}/PLAN.md"] + sorted(os.path.relpath(p, root) for p in glob.glob(os.path.join(root, d, "docs", "*.md")))
+        out += [p for p in cands if os.path.isfile(os.path.join(root, p))][:per_world]
+    return out
+
+
 def decide(facts, menu_rows, root, queues, env, post=runner.http_post):
-    msgs = [{"role": "user", "content": PROMPT.format(n=MAX_NEW, facts=facts_text(facts),
+    msgs = [{"role": "user", "content": PROMPT.format(n=MAX_NEW, facts=facts_text(facts), files="\n".join(known_files(root)),
                                                        menu="\n".join(f"{r['n']}: {r['world']} / {r['owner']} / {r['playbook']} / {r['example']}"
                                                                       for r in menu_rows))}]
     text, model = runner.call(runner.ROUTES["reasoning"], msgs, env, post) if any(env.get(k) for k in (runner.OR, runner.GQ, runner.GM)) else (None, None)
     pick = parse_pick(text)
+    print(f"  CEO model: {model or 'none answered'}; {len((pick or {}).get('tasks') or []) if isinstance(pick, dict) else 0} picks", file=sys.stderr)
     tasks = valid_tasks(pick, menu_rows, root, queues)
     if tasks:
         return tasks, model, (pick or {}).get("why", "")[:240]

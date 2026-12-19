@@ -8,6 +8,11 @@ reporting run on GitHub Actions, the two free Oracle servers, Netlify functions 
 (a) Akhil's own gates, which stay by his rules, and (b) a few steps nobody does yet (support inbox, affiliate earnings).
 Machine-readable map: `00-hq/status/money-loop.json` (the daily CEO job reads it).
 
+**Rule (Akhil, 19 Dec 2026: "Run everything on Oracle or n8n or GitHub"):** every product and every loop, old and new,
+runs on the Oracle servers, n8n or GitHub Actions with free models, never on Claude. `00-hq/tools/test_no_claude_runtime.py`
+fails Kalpa quality if a workflow, Oracle job or site function calls Claude or needs an Anthropic key. A new product
+joins by adding its row to `money-loop.json` (all 6 steps, each marked free / gate / manual); the same test checks that.
+
 ## The daily CEO job (`ceo-autopilot.yml`, 09:10 IST)
 
 | Step | What it does | Runs on |
@@ -28,6 +33,7 @@ warns if it has not run green for 28 h.
 |---|---|---|---|---|---|---|---|
 | Exam kits ₹199 (b3) | free: marketing swarm, exam alerts | free: Razorpay checkout | gate: kit email needs the mailer + 2 Netlify values | manual | free | free | No: KIT_SALES off until the kit email works |
 | Photo Studio ₹99 / $4.99 (b2) | free | free: Razorpay / PayPal | free: unlock in the browser | manual | free | free | No: micro-apps PR + deploy; PayPal keys |
+| PinVeil PIN pad (b8, planned) | free: once live | gate: plans and payments not set | free: web component in the browser | manual | free: pinveil.yml | free | No: built and tested, not live |
 | Tab Lifeboat Pro (b4) | free: store listing | gate: payments to wire | free: licence key | manual | free | free | No: Google store review |
 | Telugu deals (b5) | free: deals-picker | free: deals-poster (live) | free: the store delivers | free | free | manual: commission only in Cuelinks / Amazon dashboards | Yes (affiliate) |
 | BotBhai for shops (b1) | free: lead lists + outreach drafts | gate: each message and call | manual: shop setup | manual | free | free | No: first shop owner |

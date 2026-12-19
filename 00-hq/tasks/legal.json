@@ -630,21 +630,21 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-19T00:00:00Z",
   "source_task": "M-tips-b3-2026w51-pack-r2",
   "pack": true,
-  "updated": "2026-12-19T08:52:10Z",
+  "updated": "2026-12-19T08:57:19Z",
   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "vmodel": "openai/gpt-oss-120b",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 4,
-   "complete": 3,
-   "rules": 4
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- Remove invented contact details or mark them UNVERIFIED; use a placeholder like “contact@kalpalabs.in” only if verified, and add a phone number placeholder (e.g., “+91‑XXXXXXXXXX”) as required by L1.\n- Do not list “Akhil” as grievance officer (personal data of a real person). Replace with a generic title such as “Grievance Officer” and a generic email (e.g., “grievance@kalpalabs.in”) marked UNVERIFIED if not verified.\n- Ensure the footer includes **all** required identity elements (legal name, full address, email, **phone**) to satisfy L1.\n- Keep outcome disclaimer suggestions but note they are not verified facts; optionally mark the disclaimer text as UNVERIFIED if it’s not sourced.\n- Verify that no other checklist items (L3‑L30) are missing for the marketing pack; add any additional findings if applicable."
+  "output": "00-hq/knowledge/L-M-tips-b3-2026w51-pack-r2.md"
  },
  {
   "id": "L-M-b3-tracker-2026w51-pack-r1",
@@ -660,20 +660,20 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-19T00:00:00Z",
   "source_task": "M-b3-tracker-2026w51-pack-r1",
   "pack": true,
-  "updated": "2026-12-19T08:54:58Z",
+  "updated": "2026-12-19T08:59:15Z",
   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "vmodel": "openai/gpt-oss-120b",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 4,
+   "accuracy": 5,
+   "usefulness": 5,
    "complete": 4,
    "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- Remove specific contact details (“Kalpa Labs, Hyderabad · contact@kalpalabs.in”) or replace with a UNVERIFIED placeholder until verified company info is provided.  \n- Remove the invented grievance email (“support@kalpalabs.in”) or mark it UNVERIFIED.  \n- Any invented facts added in the fix suggestions must be flagged with **UNVERIFIED** as required by the rules.  \n- Change the “Free” claim to match company facts (“Free today”) or add a disclaimer/link to the current terms page.  \n- Ensure suggested policy links (Terms of Use, Privacy Policy, Refund Policy) are either verified URLs or marked UNVERIFIED placeholders."
+  "output": "00-hq/knowledge/L-M-b3-tracker-2026w51-pack-r1.md"
  }
 ]

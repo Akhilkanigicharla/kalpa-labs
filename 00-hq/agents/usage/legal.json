@@ -1,7 +1,7 @@
 {
  "calls": {
-  "GROQ_API_KEY|openai/gpt-oss-120b": 2,
-  "OPENROUTER_API_KEY|nvidia/nemotron-3-ultra-550b-a55b:free": 2
+  "GROQ_API_KEY|openai/gpt-oss-120b": 4,
+  "OPENROUTER_API_KEY|nvidia/nemotron-3-ultra-550b-a55b:free": 4
  },
  "date": "2026-12-19",
  "spent": []

@@ -95,7 +95,7 @@ def _sim(o, h, l, c, mins, i, s, entry, stop, tp, x, be_at, trail, back_in, sp, 
             if tp == tp and l[j] + sp <= tp:
                 return tp, j
             best = (entry - l[j] - sp) / risk
-        chk = (j == fo_j) if fo_j >= 0 else (mins[j] % 5 == 4)
+        chk = (j == fo_j) if fo_j >= 0 else ((mins[j] % 15 == 14) if fo_j == -2 else (mins[j] % 5 == 4))
         if back_in == back_in and chk and j + 1 < x and ((s > 0 and c[j] < back_in) or (s < 0 and c[j] > back_in)):
             return (o[j + 1] if s > 0 else o[j + 1] + sp), j + 1
         if best > peak:

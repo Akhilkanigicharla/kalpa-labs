@@ -272,7 +272,17 @@
   "created": "2026-12-20T00:00:00Z",
   "recurring": "faq",
   "playbook": "support-legal-compliance-checker",
-  "updated": "2026-12-19T21:22:08Z",
-  "last_error": "vigil unavailable"
+  "updated": "2026-12-19T21:50:32Z",
+  "kind": "copy",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 1,
+   "complete": 2,
+   "rules": 4
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Remove \"UNVERIFIED\" from Q1; the README explicitly lists the features, so they are verified.\n- Replace Q2 with the verified price: \"₹399 for the shop stand\" (from Company Facts).\n- Replace Q3 with verified info: \"We follow DPDP rules; you can ask for data deletion anytime.\"\n- Replace Q4 with verified info: \"Use website chat or Telegram for support.\"\n- Replace Q5 with verified info: \"Contact support via website chat or Telegram to stop the service.\""
  }
 ]

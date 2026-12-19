@@ -1,0 +1,127 @@
+// How each AI site shows a chat, read only from the page the person is looking at (no private APIs, no extra requests).
+// Selectors are facts gathered 19 Dec 2026 from recently updated open-source exporters (research/site-selectors-2026-12-19.md):
+// newest markup first, older markup as a fallback, because sites change their pages often (the top complaint about rivals).
+import { toMarkdown } from "./md";
+import { makeMsg, type Msg, type Role, type SiteId } from "./model";
+
+export interface Turn { role: Role; el: Element }
+export interface SiteDef {
+  id: SiteId;
+  hosts: string[];
+  /** The chat's id from the page address, or null on a page that is not a saved chat (new chat, settings…). */
+  chatId(url: URL): string | null;
+  title(doc: Document): string;
+  turns(doc: Document): Turn[];
+}
+
+const outermost = (els: Element[]) => els.filter((e) => !els.some((o) => o !== e && o.contains(e)));
+const all = (root: ParentNode, sel: string) => Array.from(root.querySelectorAll(sel));
+const firstOf = (root: ParentNode, sels: string[]) => { for (const s of sels) { const e = root.querySelector(s); if (e) return e; } return null; };
+const cleanTitle = (t: string, ...suffixes: RegExp[]) => suffixes.reduce((s, r) => s.replace(r, ""), (t || "").trim()).trim();
+const byOrder = (a: Element, b: Element) => (a.compareDocumentPosition(b) & 4 ? -1 : 1);   // DOCUMENT_POSITION_FOLLOWING
+
+/** Turns from two selectors (user, assistant), merged in page order, keeping only the outermost match. */
+function pair(doc: Document, user: string, assistant: string): Turn[] {
+  const u = outermost(all(doc, user)).map((el) => ({ role: "user" as Role, el }));
+  const a = outermost(all(doc, assistant)).map((el) => ({ role: "assistant" as Role, el }));
+  const both = [...u, ...a].filter((t) => !([...u, ...a].some((o) => o !== t && o.el.contains(t.el))));
+  return both.sort((x, y) => byOrder(x.el, y.el));
+}
+
+export const SITES: SiteDef[] = [
+  {
+    id: "chatgpt",
+    hosts: ["chatgpt.com", "chat.openai.com"],
+    chatId: (u) => u.pathname.match(/^(?:\/u\/[^/]+)?(?:\/g\/[^/]+)?\/c\/([^/?#]+)/)?.[1] ?? null,
+    title: (d) => cleanTitle(firstOf(d, ["nav a[aria-current='page']"])?.textContent || d.title, /\s*[-|]\s*ChatGPT$/i, /^ChatGPT$/i),
+    turns: (d) => {
+      const msgs = outermost(all(d, "[data-message-author-role]"));
+      if (msgs.length) return msgs.map((el) => ({ role: el.getAttribute("data-message-author-role") === "user" ? "user" : "assistant", el: el.querySelector(".markdown") ?? el }));
+      const sec = all(d, "section[data-turn], [data-testid^='conversation-turn-']");
+      if (sec.length) return sec.map((el) => ({ role: el.getAttribute("data-turn") === "user" ? "user" : "assistant", el }));
+      return pair(d, "[data-user-message-bubble]", "[data-response-body]");
+    },
+  },
+  {
+    id: "claude",
+    hosts: ["claude.ai"],
+    chatId: (u) => u.pathname.match(/^\/chat\/([^/?#]+)/)?.[1] ?? null,
+    title: (d) => cleanTitle(d.title, /\s+[-|]\s+Claude$/i, /^Claude$/i),
+    turns: (d) => pair(d, "[data-testid='user-message']", "[data-testid='assistant-message'], [data-cds='AssistantMessage'], .font-claude-response, .font-claude-message"),
+  },
+  {
+    id: "gemini",
+    hosts: ["gemini.google.com"],
+    chatId: (u) => u.pathname.match(/^(?:\/u\/\d+)?\/(?:app|gem\/[^/]+)\/([0-9a-f]{12,})/)?.[1] ?? null,
+    title: (d) => cleanTitle(firstOf(d, ["a[data-test-id='conversation'].selected .conversation-title", "conversation-actions .conversation-title"])?.textContent || d.title, /\s*[-|]\s*Gemini$/i, /^Gemini$/i, /^Google Gemini$/i),
+    turns: (d) => all(d, "user-query, model-response").sort(byOrder).map((el) => el.tagName.toLowerCase() === "user-query"
+      ? { role: "user" as Role, el: firstOf(el, [".query-text", "user-query-content", ".query-content"]) ?? el }
+      : { role: "assistant" as Role, el: firstOf(el, ["message-content .markdown", "message-content", ".markdown"]) ?? el }),
+  },
+  {
+    id: "deepseek",
+    hosts: ["chat.deepseek.com"],
+    chatId: (u) => u.pathname.match(/^\/a\/chat\/s\/([^/?#]+)/)?.[1] ?? null,
+    title: (d) => cleanTitle(d.title, /\s+[-|]\s+(?:DeepSeek|DSeek)$/i, /^DeepSeek$/i),
+    turns: (d) => outermost(all(d, ".ds-message")).map((el) => {
+      const ai = el.querySelector(".ds-assistant-message-main-content, .ds-think-content, .ds-markdown");
+      if (!ai) return { role: "user" as Role, el };
+      // the answer only, not the reasoning ("thinking") block
+      const answer = all(el, ".ds-markdown").find((m) => !m.closest(".ds-think-content"));
+      return { role: "assistant" as Role, el: answer ?? el };
+    }),
+  },
+  {
+    id: "grok",
+    hosts: ["grok.com"],
+    chatId: (u) => u.pathname.match(/^\/c\/([0-9a-f-]{8,})/)?.[1] ?? u.searchParams.get("chat"),
+    title: (d) => cleanTitle(firstOf(d, ["[data-testid='conversation-title']"])?.textContent || d.title, /\s*[-|]\s*Grok$/i, /^Grok$/i),
+    turns: (d) => {
+      const t = pair(d, "div[data-testid='user-message']", "div[data-testid='assistant-message']");
+      if (t.length) return t.map((x) => ({ ...x, el: x.el.querySelector(".response-content-markdown") ?? x.el }));
+      return all(d, "div[id^='response-']").map((el) => ({ role: el.classList.contains("items-end") ? "user" as Role : "assistant" as Role, el: el.querySelector(".response-content-markdown, .message-bubble") ?? el }));
+    },
+  },
+  {
+    id: "perplexity",
+    hosts: ["www.perplexity.ai"],
+    chatId: (u) => u.pathname.match(/^\/(?:search|page|thread)\/([A-Za-z0-9._-]+)/)?.[1] ?? null,
+    title: (d) => cleanTitle(firstOf(d, ["h1"])?.textContent || d.title, /\s*[-|]\s*Perplexity$/i),
+    turns: (d) => {
+      const q = all(d, "[class*='group/query'], [class*='group/user-bubble']").map((el) => ({ role: "user" as Role, el: el.querySelector(".whitespace-pre-line, span[data-lexical-text='true']") ?? el }));
+      const a = all(d, "div[id^='markdown-content-']").map((el) => ({ role: "assistant" as Role, el: outermost(all(el, ".prose")).at(-1) ?? el }));
+      return [...q, ...a].sort((x, y) => byOrder(x.el, y.el));
+    },
+  },
+  {
+    id: "copilot",
+    hosts: ["copilot.microsoft.com", "www.copilot.com"],
+    chatId: (u) => u.pathname.match(/^\/chats\/([A-Za-z0-9_-]+)/)?.[1] ?? null,
+    title: (d) => cleanTitle(d.title, /^Microsoft Copilot:\s*/i, /\s*[-|]\s*(?:Microsoft )?Copilot$/i, /^(?:Microsoft )?Copilot$/i),
+    turns: (d) => {
+      const t = pair(d, "[class*='group/user-message']", "[class*='group/ai-message']");
+      return t.map((x) => ({ ...x, el: x.el.querySelector(x.role === "user" ? "[data-content='user-message']" : "[class*='group/ai-message-item'], [data-content='ai-message']") ?? x.el }));
+    },
+  },
+];
+
+export const siteFor = (host: string) => SITES.find((s) => s.hosts.includes(host.toLowerCase())) ?? null;
+
+export interface Extracted { site: SiteId; siteChatId: string; title: string; url: string; messages: Msg[] }
+export type ExtractResult = { ok: true; chat: Extracted } | { ok: false; reason: "not-a-site" | "no-chat" | "empty" };
+
+/** Reads the chat on this page. Pure: give it a document and its address (tests pass saved pages). */
+export function extract(doc: Document, href: string): ExtractResult {
+  const url = new URL(href);
+  const site = siteFor(url.hostname);
+  if (!site) return { ok: false, reason: "not-a-site" };
+  const id = site.chatId(url);
+  if (!id) return { ok: false, reason: "no-chat" };
+  const messages = site.turns(doc)
+    .map((t) => makeMsg(t.role, t.role === "user" ? ((t.el as HTMLElement).innerText ?? t.el.textContent ?? "").replace(/^\s*You said:?\s*/i, "") : toMarkdown(t.el)))
+    .filter((m) => m.text);
+  if (!messages.length) return { ok: false, reason: "empty" };
+  const firstUser = messages.find((m) => m.role === "user")?.text ?? "";
+  const title = site.title(doc) || firstUser.slice(0, 80) || "Untitled chat";
+  return { ok: true, chat: { site: site.id, siteChatId: id, title, url: `${url.origin}${url.pathname}${url.search}`, messages } };
+}

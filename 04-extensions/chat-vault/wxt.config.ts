@@ -1,0 +1,26 @@
+import { defineConfig } from "wxt";
+import { HOSTS } from "./lib/hosts";
+
+// AI Chat Vault (working name). Permissions are the narrowest that do the job (Chrome Web Store policy, read 19 Dec 2026):
+//  - host_permissions: only the AI chat sites in lib/hosts.ts, never "all websites" and never "tabs".
+//  - storage + unlimitedStorage: the vault lives in this browser (IndexedDB); unlimitedStorage stops Chrome evicting it.
+//  - sidePanel: quick save and search beside the chat (no install warning).
+//  - kalpalabs.dpdns.org is OPTIONAL and asked only when the person restores a Pro payment (it gets a payment id, never a chat).
+export default defineConfig({
+  manifest: {
+    name: "AI Chat Vault",
+    description: "Save, search and export your AI chats from ChatGPT, Claude, Gemini and more, privately on your own computer.",
+    permissions: ["storage", "unlimitedStorage", "sidePanel"],
+    host_permissions: HOSTS.map((h) => `https://${h}/*`),
+    optional_host_permissions: ["https://kalpalabs.dpdns.org/*"],
+    side_panel: { default_path: "sidepanel.html" },
+    action: { default_title: "AI Chat Vault" },
+    commands: {
+      "save-chat": { suggested_key: { default: "Alt+Shift+S" }, description: "Save the chat on this page" },
+    },
+    // Only our own scripts; network only to our licence check (used only after the person allows it).
+    content_security_policy: {
+      extension_pages: "default-src 'self'; script-src 'self'; object-src 'none'; img-src 'self' data:; connect-src https://kalpalabs.dpdns.org; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+    },
+  },
+});

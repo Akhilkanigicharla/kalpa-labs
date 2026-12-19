@@ -1,0 +1,94 @@
+// The shapes the vault stores. Everything stays in this browser (IndexedDB), nothing is sent anywhere.
+
+export type SiteId = "chatgpt" | "claude" | "gemini" | "deepseek" | "grok" | "perplexity" | "copilot";
+export type Role = "user" | "assistant";
+export type Source = "page" | "import" | "demo";
+
+export interface Code { lang: string; code: string }
+export interface Msg {
+  /** Stable within a chat: a hash of role + text, so saving the same chat twice never doubles a message. */
+  key: string;
+  role: Role;
+  /** Markdown text (code blocks kept as fenced blocks). */
+  text: string;
+  code: Code[];
+  /** When the message was written, if the site or export says (ms UTC). */
+  ts?: number;
+  starred?: boolean;
+}
+export interface Chat {
+  /** `${site}:${siteChatId}` */
+  id: string;
+  site: SiteId;
+  siteChatId: string;
+  title: string;
+  url: string;
+  createdAt: number;
+  updatedAt: number;
+  savedAt: number;
+  source: Source;
+  folderId: string | null;
+  tags: string[];
+  pinned: boolean;
+  messages: Msg[];
+}
+export interface Folder { id: string; name: string; createdAt: number }
+export interface Prompt { id: string; title: string; text: string; createdAt: number; usedAt?: number }
+
+export const SITE_NAMES: Record<SiteId, string> = {
+  chatgpt: "ChatGPT", claude: "Claude", gemini: "Gemini", deepseek: "DeepSeek", grok: "Grok", perplexity: "Perplexity", copilot: "Copilot",
+};
+export const SITE_IDS = Object.keys(SITE_NAMES) as SiteId[];
+
+/** FNV-1a 32-bit, as 8 hex characters. Not for security: only to recognise the same message again. */
+export function hash(s: string): string {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+  return (h >>> 0).toString(16).padStart(8, "0");
+}
+export const msgKey = (role: Role, text: string) => `${role[0]}${hash(text.trim().replace(/\s+/g, " "))}`;
+
+/** Fenced code blocks inside markdown text: ```lang\ncode\n``` */
+export function codeFrom(text: string): Code[] {
+  const out: Code[] = [];
+  const re = /```([^\n`]*)\n([\s\S]*?)```/g;
+  for (let m = re.exec(text); m; m = re.exec(text)) {
+    const code = m[2].replace(/\n$/, "");
+    if (code.trim()) out.push({ lang: (m[1].trim().split(/\s+/)[0] || "text").toLowerCase().slice(0, 24), code });
+  }
+  return out;
+}
+
+export function makeMsg(role: Role, text: string, ts?: number): Msg {
+  const t = text.replace(/\r\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+  return { key: msgKey(role, t), role, text: t, code: codeFrom(t), ...(ts ? { ts } : {}) };
+}
+
+/**
+ * Saving the same chat again: the newest page is the truth for order and text, but nothing the person saved earlier is
+ * lost. Sites that only keep the visible part of a long chat in the page (Gemini, DeepSeek, Grok) can give us a part;
+ * so older messages missing from the new save are kept in front, stars are kept by key, and duplicates are dropped.
+ */
+export function mergeMessages(old: Msg[], fresh: Msg[]): Msg[] {
+  if (!old.length) return fresh;
+  if (!fresh.length) return old;
+  const stars = new Set(old.filter((m) => m.starred).map((m) => m.key));
+  const freshKeys = new Set(fresh.map((m) => m.key));
+  const firstFresh = old.findIndex((m) => freshKeys.has(m.key));
+  let merged: Msg[];
+  if (firstFresh === -1) {
+    // no overlap: the fresh part is newer (the site only showed the end), so the old ones go first
+    merged = [...old, ...fresh];
+  } else {
+    const before = old.slice(0, firstFresh).filter((m) => !freshKeys.has(m.key));
+    const after = old.slice(firstFresh).filter((m) => !freshKeys.has(m.key));
+    merged = [...before, ...fresh, ...after];
+  }
+  const seen = new Set<string>();
+  return merged.filter((m) => (seen.has(m.key) ? false : (seen.add(m.key), true))).map((m) => (stars.has(m.key) ? { ...m, starred: true } : m));
+}
+
+export const firstLine = (s: string, n = 80) => {
+  const t = s.replace(/```[\s\S]*?```/g, " ").replace(/[#*_>`[\]]/g, "").replace(/\s+/g, " ").trim();
+  return t.length > n ? `${t.slice(0, n - 1).trimEnd()}…` : t;
+};

@@ -101,3 +101,51 @@ Same weeks as the live signal (22 Oct 2024 to 11 Dec 2026, end of our data):
 Buying or renting it is a money decision for Akhil (official page, read 19 Dec 2026): buy $949 (the description says the
 final price will be $990), rent 3 months $399, 6 months $499, 1 year $615; copy the signal for $35 a month; free demo;
 10 activations; $600 minimum deposit; rating 4.37 from 125 reviews.
+
+## 6. A509-A512: Gold Reaper rebuilt from its own public trade list, and the final bot
+
+**Data.** SignalStart (Myfxbook's signal site) shows Gold Reaper's whole closed-trade list without a login:
+`research/validation/live-gold-bots/gold-reaper-v2-trades.csv`, 971 trades. Recomputed from that file: profit $5,214.69
+(the same as Myfxbook), profit factor 2.011, 71.6% of trades in profit, 59.5% long. Of the next strongest gold accounts,
+Gold Spike, EdgeTraders, Diamondhill, Algo Mind and Samurai AI open 51-79% of their trades in the same minute as Gold
+Reaper, so they run Gold Reaper or copy it; DFway (PF 2.09, 192 trades since 27 Nov 2025, one source) is the only strong
+independent one and is not rebuilt here. "GPT Astra" is not a gold bot: it is OpenAI's model line (GPT-6.x Astra). The
+one MQL5 gold EA that uses the name in its sales text (AI Gold Darwin, signal 2397880) has 24 trades in 9 weeks on a
+$200 account, too few to judge.
+
+**What its trades show (A509, `gr-infer-run.log`).** Its clock is our server clock (97% of entry prices sit inside the
+matching 1-minute bar). 96% of entries are stop orders crossing the price; 85% are within 8 bp of a high or low of the
+last 48/96 hours, 30 H4 bars or 2-20 days touched for the first time, a few bp before the level. Target about 0.33% of
+price, losing stops about 0.51%, winners stopped out with a median +0.034% locked, and 94% of exits with no SL/TP shown
+come right after a 15-minute close back through the entry price.
+
+**Rebuild and filter (A510-A511).** The rebuild was tuned only to *match* Gold Reaper's trades (same side, within 3
+minutes), not for profit. A skip filter learned from which breakouts it takes, fitted on the first 60% of its live weeks,
+picks its trades on the last 40% with 48-56% precision and 81-85% recall.
+
+**Final test (A512, `final-bot-run.log`; fixed $10K, 0.30% risk a trade, 0.20 spread, stress = double costs):**
+
+| | Gold Reaper's live weeks (fitted) | 2016-2020 (not seen) | 2021 to 21 Oct 2024 (not seen) |
+|---|---|---|---|
+| Gold Reaper rebuild, PF (double costs) | 2.03 (1.88), 963 trades | 1.07 (0.86) | 0.98 (0.84) |
+| v1.8, PF (double costs) | 1.33 (1.30) | 1.14 (1.06) | 1.11 (1.06) |
+| v1.8 + rebuild at half size, PF (double costs) | 1.41 (1.37) | 1.14 (1.04) | 1.10 (1.03) |
+
+- The rebuild reproduces Gold Reaper's live weeks (PF 2.03 vs its 2.01 live, 963 vs 964 trades) but the same rules do
+  not make money before it went live once costs are counted. Its entries are better than random (null test: 0 of 50
+  random-direction runs beat it), but only just above break-even at double costs.
+- Added to v1.8 at half size it raises 2016 on from $14,504 to $16,679, but almost all of that comes from the fitted live
+  weeks; in both unseen periods it is no better than v1.8 and its drawdown is $3,006 vs $2,987. So it is not added to the
+  demo bot.
+- Our reading: Gold Reaper's live edge is tied to the 2024-2026 gold market and to how its author keeps tuning it
+  (version 5.90, 17 Dec 2026). We cannot show it would have worked in earlier years, and our copy of it does not.
+
+**Checks.** (1) `final_bot.py` numbers; (2) `verify_final.py` recomputes every headline number from the saved trade file
+with separate code: PASS on all checks (`final-bot-verify.log`); (3) 300 rebuild trades re-simulated by a plain loop: 299
+identical (99.7%). Gold Reaper's own figures were checked against MQL5, Myfxbook and its raw trade list. An MT5 strategy
+tester run was not done (it needs a broker data feed on a Windows machine; the demo server was left alone).
+
+**MT5 build.** `ea/kalpa_gr_style/KalpaGRStyle.mq5` (+ `.ex5`, compiled by MetaEditor: 0 errors, 0 warnings): the
+rebuild with its filter, demo-only lock on by default, 0.30% risk, 2% open-risk cap, 1.5% day-loss stop, rollover and
+payroll pauses. `tests/test_kalpa_gr_style.py` checks that its constants are exactly the tested ones. It is not on the
+demo and should only go there as a side-by-side test with Akhil's yes.

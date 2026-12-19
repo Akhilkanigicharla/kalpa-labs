@@ -236,6 +236,13 @@
      }
     },
     {
+     "type": "workflow",
+     "label": "GitHub backup clock (oracle-backup)",
+     "file": "oracle-backup.yml",
+     "max_hours": 3,
+     "level": "warn"
+    },
+    {
      "type": "extra",
      "label": "Oracle timer service",
      "key": "timer_svc",

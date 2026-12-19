@@ -89,7 +89,9 @@ def check_workflow(c, runs, now):
 
 
 def check_timer(c, runs, now):
-    started = [r for r in runs if r.get("event") == "workflow_dispatch"]
+    # GitHub's own backups (oracle-backup.yml, the free backups below) start runs as github-actions[bot]: not the timer
+    started = [r for r in runs if r.get("event") == "workflow_dispatch"
+               and not ((r.get("triggering_actor") or {}).get("login") or "").endswith("[bot]")]
     if not started:
         return "has not started any run (GitHub cron is the only clock now)"
     h = (now - parse_ts(started[0]["created_at"])).total_seconds() / 3600

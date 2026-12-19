@@ -421,6 +421,7 @@
   "stage": "stopped",
   "crew_version": 3,
   "owner": "Lens",
+  "priority": "P1",
   "title": "Stopped: a stage was rejected 3 times (M-b3-tracker-2026w51)",
   "created": "2026-12-18T00:00:00Z",
   "priority": "P2"

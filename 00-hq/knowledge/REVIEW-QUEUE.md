@@ -16,7 +16,7 @@
 | 9 | [R-b1-post-20261217](R-b1-post-20261217.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | 5/5/3/5 |  | 1 d |
 | 10 | [R-b1-post-20261212](R-b1-post-20261212.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 7 d |
 | 11 | [R-b1-post-20261211](R-b1-post-20261211.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 8 d |
-| 12 | [K320](K320.md) A136 goldfish review: abuse cases for the agent approval feed | b1 | Vigil | - |  | 9 d |
-| 13 | [R-b1-post-20261210](R-b1-post-20261210.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 9 d |
-| 14 | [K002](K002.md) BotBhai policy pack draft: Terms of Service, customer privacy notice ( | b1 | Vigil | - |  | 44 d |
-| 15 | [K025](K025.md) BotBhai 5-language test script: 25 multi-turn salon conversations (5 e | b1 | Chitti | - |  | 42 d |
+| 12 | [R-b1-post-20261210](R-b1-post-20261210.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 9 d |
+| 13 | [K002](K002.md) BotBhai policy pack draft: Terms of Service, customer privacy notice ( | b1 | Vigil | - |  | 45 d |
+| 14 | [K025](K025.md) BotBhai 5-language test script: 25 multi-turn salon conversations (5 e | b1 | Chitti | - |  | 42 d |
+| 15 | [K032](K032.md) BotBhai for GYMS: pitch message (Telugu + English, mention all 5 langu | b1 | Kavi | - |  | 42 d |

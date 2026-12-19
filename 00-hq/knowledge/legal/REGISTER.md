@@ -2,6 +2,11 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### R-legal-claims-deals-20261220 · Affiliate and deal-price check: Telugu Deals site (Sunday)
+_2026-12-19T18:51:31Z · `00-hq/knowledge/R-legal-claims-deals-20261220.md`_
+- 1. P0 · L1 · MISSING: legal name, address, email and phone number in footer · Rule: Platform must display full legal identity in footer · Fix: Add footer component to Base layout containing Kalpa Labs legal name, physical address, contact email and phone number
+- 2. P0 · L2 · MISSING: Grievance Officer name, contact details and response timeline · Rule: Platform must display Grievance Officer contact and 48 h / 1 month timeline · Fix: Add Grievance Officer name, email and 48-hour acknowledgment / 1-month resolution notice in footer
+
 ### L-M-b3-tracker-2026w51-pack-r1 · Legal check of M-b3-tracker-2026w51-pack-r1 (marketing): Marketing pack for legal review: 
 _2026-12-19T08:59:15Z · `00-hq/knowledge/L-M-b3-tracker-2026w51-pack-r1.md`_
 - 1. P0 · L1 · MISSING: company identity (name, address, contact) · Rule: Advertiser identity must appear on each communication · Fix: Add "Kalpa Labs, Hyderabad" with verified contact or UNVERIFIED placeholder in every post, carousel, reel, SEO page

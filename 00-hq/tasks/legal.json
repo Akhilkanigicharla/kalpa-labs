@@ -675,5 +675,146 @@
   },
   "tries": 1,
   "output": "00-hq/knowledge/L-M-b3-tracker-2026w51-pack-r1.md"
+ },
+ {
+  "id": "R-legal-claims-deals-20261220",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Satya",
+  "title": "Affiliate and deal-price check: Telugu Deals site (Sunday)",
+  "details": "Follow your SOP. Check affiliate labels (L12, the Amazon Associates sentence), deal-price time stamps (L13) and disguised ads (L11).",
+  "status": "review",
+  "read": [
+   "00-hq/agents/legal/CHECKLIST.md",
+   "05-deals/site/src/pages/index.astro",
+   "05-deals/site/src/pages/legal/[page].astro"
+  ],
+  "created": "2026-12-20T00:00:00Z",
+  "recurring": "claims-deals",
+  "playbook": "claims-checker",
+  "kind": "legal",
+  "context_chars": 16000,
+  "updated": "2026-12-19T18:51:31Z",
+  "model": "gemini-3.8-flash",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-legal-claims-deals-20261220.md"
+ },
+ {
+  "id": "L-M-tips-b3-2026w51b-pack-r3",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of M-tips-b3-2026w51b-pack-r3 (marketing): Marketing pack for legal review: posts, page and outreach (M-tips-b3-2",
+  "details": "Follow your SOP. The first file is the draft to check (written by Lens); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/marketing/packs/M-tips-b3-2026w51b-r3.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-20T00:00:00Z",
+  "source_task": "M-tips-b3-2026w51b-pack-r3",
+  "pack": true,
+  "updated": "2026-12-19T18:53:45Z",
+  "last_error": "vigil unavailable"
+ },
+ {
+  "id": "L-M-b3-tracker-2026w51-pack-r3",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of M-b3-tracker-2026w51-pack-r3 (marketing): Marketing pack for legal review: posts, page and outreach (M-b3-tracke",
+  "details": "Follow your SOP. The first file is the draft to check (written by Lens); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/marketing/packs/M-b3-tracker-2026w51-r3.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-20T00:00:00Z",
+  "source_task": "M-b3-tracker-2026w51-pack-r3",
+  "pack": true
+ },
+ {
+  "id": "L-R-b2-store-copy-20261219",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b2-store-copy-20261219 (b2): Store listing draft for one b2 app (rotate: Photo Studio, Jyotish, Bha",
+  "details": "Follow your SOP. The first file is the draft to check (written by Kavi); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b2-store-copy-20261219.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-20T00:00:00Z",
+  "source_task": "R-b2-store-copy-20261219"
+ },
+ {
+  "id": "L-R-b3-tip-20261219",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b3-tip-20261219 (b3): Daily study tip post for exam-kit students (English + Telugu)",
+  "details": "Follow your SOP. The first file is the draft to check (written by Echo); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b3-tip-20261219.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-20T00:00:00Z",
+  "source_task": "R-b3-tip-20261219"
+ },
+ {
+  "id": "L-R-b4-faq-20261219",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b4-faq-20261219 (b4): Customer FAQ for Tab Lifeboat: 5 questions a first-time user really as",
+  "details": "Follow your SOP. The first file is the draft to check (written by Sahaya); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b4-faq-20261219.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-20T00:00:00Z",
+  "source_task": "R-b4-faq-20261219"
+ },
+ {
+  "id": "L-R-b5-post-20261219",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b5-post-20261219 (b5): Telugu Deals: one channel post template for today's calculator",
+  "details": "Follow your SOP. The first file is the draft to check (written by Deals); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b5-post-20261219.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-20T00:00:00Z",
+  "source_task": "R-b5-post-20261219"
  }
 ]

@@ -1,5 +1,5 @@
 {
-  "_note": "Kalpa app offers (Akhil said yes to these prices on 12 Dec 2026: Photo Studio ₹99 / $4.99, Telugu naming kit ₹199, kids family pack $9.99). amount is in the currency's smallest unit (paise, cents). on_sale false = the pay page says why and takes no money. Rupee offers are paid with Razorpay, every other currency with PayPal (buyers outside India); PayPal stays off, showing the off line, until Akhil sets the PayPal keys. unlocks = the localStorage key the app checks (kalpa-unlock:<unlocks>); days 0 = no end date. next = the first-step button after paying. kind stand = a printed item ordered at /apps/stand/ (no unlock; delivery details go in the Razorpay order notes).",
+  "_note": "Kalpa app offers (Akhil said yes to these prices on 12 Dec 2026: Photo Studio ₹99 / $4.99, Telugu naming kit ₹199, kids family pack $9.99). amount is in the currency's smallest unit (paise, cents). on_sale false = the pay page says why and takes no money. Rupee offers are paid with Razorpay, every other currency with PayPal (buyers outside India); PayPal stays off, showing the off line, until Akhil sets the PayPal keys. unlocks = the localStorage key the app checks (kalpa-unlock:<unlocks>); days 0 = no end date. next = the first-step button after paying. kind stand = a printed item ordered at /apps/stand/ (no unlock; delivery details go in the Razorpay order notes). Map Story (19 Dec 2026, Akhil picked 'Both': skill ₹299 / $9 and made-for-you video ₹499 / $15): on_sale false until the legal read and his go; the skill unlock opens /map-story/download/, the video unlock is claimed once for one brief at /map-story/order/.",
   "items": {
     "photo-in": {
       "name": "Kalpa Photo Studio: clean photos for 30 days",
@@ -63,6 +63,58 @@
       "app": "/apps/qr/",
       "app_name": "Kalpa QR",
       "what": "A table stand for your counter with your shop's Google review code and a UPI code that works in any UPI app, printed and posted to you."
+    },
+    "mapstory-in": {
+      "name": "Map Story skill for Claude",
+      "amount": 29900,
+      "currency": "INR",
+      "on_sale": true,
+      "off": "Map Story opens for sale soon. Nothing is charged until then.",
+      "unlocks": "mapstory",
+      "days": 0,
+      "app": "/map-story/download/",
+      "app_name": "Kalpa Map Story",
+      "next": "Download the skill",
+      "what": "The Map Story skill for Claude: upload it once in Claude's settings and ask for a map video on any topic. Makes 20-60 second vintage-map videos with routes, pins, numbers and English, Telugu or Hindi subtitles. Needs a paid Claude plan with code execution on."
+    },
+    "mapstory-intl": {
+      "name": "Map Story skill for Claude",
+      "amount": 900,
+      "currency": "USD",
+      "on_sale": false,
+      "off": "Map Story opens for sale soon. Nothing is charged until then.",
+      "unlocks": "mapstory",
+      "days": 0,
+      "app": "/map-story/download/",
+      "app_name": "Kalpa Map Story",
+      "next": "Download the skill",
+      "what": "The Map Story skill for Claude: upload it once in Claude's settings and ask for a map video on any topic. Makes 20-60 second vintage-map videos with routes, pins, numbers and English, Telugu or Hindi subtitles. Needs a paid Claude plan with code execution on."
+    },
+    "mapstory-video-in": {
+      "name": "Map Story: one map video made for you",
+      "amount": 49900,
+      "currency": "INR",
+      "on_sale": true,
+      "off": "Map Story opens for sale soon. Nothing is charged until then.",
+      "unlocks": "mapstory-video",
+      "days": 0,
+      "app": "/map-story/order/",
+      "app_name": "Kalpa Map Story",
+      "next": "Send your video brief",
+      "what": "We make one 20-45 second map video on your topic from the brief you wrote, in English, Telugu or Hindi, as a reel (9:16) or for YouTube (16:9). Ready within 24 hours, with one free change."
+    },
+    "mapstory-video-intl": {
+      "name": "Map Story: one map video made for you",
+      "amount": 1500,
+      "currency": "USD",
+      "on_sale": false,
+      "off": "Map Story opens for sale soon. Nothing is charged until then.",
+      "unlocks": "mapstory-video",
+      "days": 0,
+      "app": "/map-story/order/",
+      "app_name": "Kalpa Map Story",
+      "next": "Send your video brief",
+      "what": "We make one 20-45 second map video on your topic from the brief you wrote, in English, Telugu or Hindi, as a reel (9:16) or for YouTube (16:9). Ready within 24 hours, with one free change."
     }
   }
 }

@@ -13,7 +13,26 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://kalpalabs.dpdns.org"
-PRIVATE = {"404.html", "tab-lifeboat/thanks/index.html"}   # v2.6: the Tab Lifeboat thank-you page carries a purchase id; never indexed
+PRIVATE = {"404.html", "tab-lifeboat/thanks/index.html",   # v2.6: the Tab Lifeboat thank-you page carries a purchase id; never indexed
+           "map-story/download/index.html", "map-story/order/index.html"}   # b8 Map Story: after-payment pages, noindex
+
+
+_ROUTES = {}
+
+
+def function_route(folder, href):
+    """True when a Netlify function answers this path (config path in netlify/functions/*.mjs, e.g. /apps/pay/:item)."""
+    if folder not in _ROUTES:
+        pats = []
+        for f in (folder / "netlify" / "functions").glob("*.mjs"):
+            for m in re.finditer(r'config\s*=\s*\{[^}]*?path:\s*(\[[^\]]*\]|"[^"]+")', f.read_text(encoding="utf-8")):
+                for route in re.findall(r'"([^"]+)"', m.group(1)):
+                    pats.append(re.compile("^" + re.sub(r":[A-Za-z_]+", "[^/]+", re.escape(route).replace("\\:", ":")) + "$"))
+        _ROUTES[folder] = pats
+    path = href.split("#")[0].split("?")[0]
+    return any(p.match(path) for p in _ROUTES[folder])
+
+
 DRAFT_MARK = '<p class="draft" role="note">'
 
 
@@ -159,7 +178,7 @@ def check_page(name, p, base, folder):
             fail(11, f"anchor {h} has no target")
         elif h.startswith("/") and not h.startswith("//"):
             target = folder / h.lstrip("/").split("#")[0].split("?")[0]
-            if h != "/" and not (target.exists() or target.with_suffix(".html").exists()):
+            if h != "/" and not (target.exists() or target.with_suffix(".html").exists() or function_route(folder, h)):
                 fail(11, f"internal link {h} has no file")
     for s in p.srcs + p.hrefs:
         if s.startswith("http://"):

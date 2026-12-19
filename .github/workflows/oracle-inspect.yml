@@ -79,6 +79,7 @@ jobs:
           echo "== TRADES A500b all closes"; sudo -n grep -aE "market lot=|limit [0-9.]+ lot=|closed pnl=|Mix engine init|init ok|INITIALIZATION COMPLETE" "$F/EA_XAUUSD_log.txt" 2>/dev/null | grep -v DRY-RUN | cut -c1-200
           echo "== TRADES A500b all deals"; for K in $(sudo -n ls "$M/logs/" | grep -E "^2026[0-9]{4}\.log$"); do sudo -n iconv -f UTF-16LE -t UTF-8 "$M/logs/$K" 2>/dev/null | tr -d "\r" | grep -aE "deal #" | sed -E "s/'[0-9]{5,}'/'(n)'/g" | awk '{$1="";$2="";print}' | cut -c1-200 | sed "s#^#$K #"; done
           echo "== TRADES A500b account lines"; sudo -n grep -aE "Account state at startup|balance=" "$F/EA_XAUUSD_log.txt" | cut -c1-200 | tail -n 20
+          echo "== LOWER A500c (Donchian, Pullback, tree gate since 12 Dec)"; sudo -n awk '/^\[[A-Z]+\] +2026\.12\.1[2-9] /{f=1} f' "$F/EA_XAUUSD_log.txt" 2>/dev/null | grep -aE "Donchian|Pullback|tree|ML gate|lower" | sed -E "s/^\[[A-Z]+\] +//" | cut -c1-200 | tail -n 40; echo "-- counts"; sudo -n awk '/^\[[A-Z]+\] +2026\.12\.1[2-9] /{f=1} f' "$F/EA_XAUUSD_log.txt" 2>/dev/null | grep -aoE "\] (Donchian [A-Z0-9]+|Pullback [A-Z0-9]+|EMT M5|Williams breakout|Volume profile H1|News drift|Order block strong|MSNR fresh_v long H12) [a-zA-Z ]{0,24}" | sort | uniq -c | sort -rn | head -40
                     echo "== server time"; date -u
                     echo "== cron"; crontab -l 2>/dev/null | grep -v '^#' | head; sudo -n ls /etc/cron.d 2>/dev/null
           REMOTE

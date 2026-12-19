@@ -626,26 +626,25 @@
   "owner": "Goldfish",
   "title": "Weekly goldfish review of the trading PLAN.md (risk rules first)",
   "details": "Read PLAN.md cold. Check stop-loss, daily loss cap and demo-before-real rules are clear. List up to 7 gaps with line refs and one-line fixes. Never suggest trades.",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "07-trading/PLAN.md",
    "07-trading/README.md"
   ],
   "created": "2026-12-20T00:00:00Z",
   "recurring": "goldfish",
-  "updated": "2026-12-19T21:51:01Z",
+  "updated": "2026-12-19T22:21:02Z",
   "kind": "review",
   "model": "openai/gpt-oss-120b",
   "vmodel": "qwen/qwen3.8-27b",
-  "tries": 2,
-  "vigil_notes": "FIX:\n- Stop-loss and daily loss cap percentages are invented; mark as UNVERIFIED or remove specific numbers.\n- \"10K demo\" and \"0.01 lot\" specifics are not in the repo; mark UNVERIFIED or generalize.\n- API rate limits (5 req/sec) and brute-force rules are invented; mark UNVERIFIED.\n- Line references (12-15, 18-22, etc.) do not match the provided PLAN.md content; verify against actual file.\n- \"90 days paper trading\" is in the repo, but the \"≤ 2% drawdown\" condition is invented; mark UNVERIFIED.",
+  "tries": 3,
+  "vigil_notes": "FIX:\n- Remove items 4, 5, and 6; they reference text not present in the provided repo file, violating the \"invented facts\" rule.\n- Correct item 3: The 90-day paper trading gate is explicitly stated in the repo (Section 1), so it is not a gap.\n- Clarify that the file is truncated at Section 2b, so \"EOF\" gaps may simply be due to missing content rather than plan errors.\n- Ensure no specific numeric thresholds (like \"X hours\") are suggested without marking them UNVERIFIED.",
   "scores": {
    "accuracy": 2,
    "usefulness": 3,
    "complete": 3,
    "rules": 4
-  },
-  "last_error": "no model answered"
+  }
  },
  {
   "id": "R-b7-security-20261220",

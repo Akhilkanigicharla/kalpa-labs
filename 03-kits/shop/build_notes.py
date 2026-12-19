@@ -74,7 +74,8 @@ def exam_page(kit, base):
     ns = notes(kit)
     te = any(n.get("te") for n in ns)
     pre = S._pre(base)
-    card = lambda n: (f'<article class="nt"><h3>{_h(n.get("topic") or n.get("line"))}</h3>'
+    # a syllabus line may carry " — " (TG TET Science); the house style has no em dashes in prose (vibecheck)
+    card = lambda n: (f'<article class="nt"><h3>{_h(str(n.get("topic") or n.get("line")).replace(" — ", ": "))}</h3>'
                       + (f'<p class="te" lang="te">{_h(n["te"])}</p>' if n.get("te") else "")
                       + f'<p>{_h(n["en"])}</p></article>')
     # Audit 17 Dec 2026 (Laws of UX L8): up to 117 notes on one page with no way to jump. Notes are now grouped under the

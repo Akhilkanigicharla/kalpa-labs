@@ -43,6 +43,8 @@ WORLDS = {
     "bhasha-kids": ("02-jobcard/apps/bhasha-kids", ["02-jobcard/apps/bhasha-kids/netlify.toml"], [], "02-jobcard/apps/bhasha-kids/design"),
     # b8 micro-apps (A448): Kalpa QR v1, static PWA, no server functions
     "qr": ("08-microapps/qr", ["08-microapps/qr/netlify.toml"], [], "08-microapps/qr/design"),
+    # b8 micro-apps: PinVeil v0.1, static keypad demo, no server functions
+    "pinveil": ("08-microapps/pinveil", ["08-microapps/pinveil/netlify.toml"], [], "08-microapps/pinveil/design"),
     "extension-site": ("04-extensions/site", [], [], "04-extensions/design"),
     "extension": ("04-extensions/src/entrypoints", [], [], "04-extensions/design"),
     # Python worlds (no public pages): secrets, timeouts, shell and eval checks only
@@ -56,7 +58,7 @@ WORLDS = {
 }
 # World ids b1–b7 (as ROADMAP.md uses them) expand to every checker world in that folder (A328)
 GROUPS = {"hq": ["hq-site"], "b1": ["botbhai"], "b2": ["jobcard", "jyotish", "photo-studio", "bhasha-kids"], "b3": ["kits", "kit-tracker-site"],
-          "b4": ["extension-site", "extension"], "b5": ["deals"], "b6": ["finops", "finops-site"], "b7": ["trading"], "b8": ["qr"]}
+          "b4": ["extension-site", "extension"], "b5": ["deals"], "b6": ["finops", "finops-site"], "b7": ["trading"], "b8": ["qr", "pinveil"]}
 SKIP = re.compile(r"(node_modules|/dist/|/_dist/|/vendor/|\.test\.|/tests?/|/fixtures/)")
 # innerHTML uses read line by line by a person; re-review when these files change a lot (12 Nov 2026)
 REVIEWED = {"app.js": "i18n text from our own dictionary + constant markup",
@@ -397,6 +399,76 @@ def users_rows(browser, server, pages=()):
     return out
 
 
+# Rows 124-143 (18 Dec 2026, Akhil's reel "20 (pen-test level) ways a stranger hacks your vibecoded app"): the attacks a
+# line or a file can show. (rule, severity, where, pattern); HIGH fails, MEDIUM warns; `eng-check: ok <why>` waives a line.
+PENTEST = [
+    ("IP-SPOOF", "HIGH", "server", r"(?i)x-forwarded-for"),   # 134: the caller writes its first value; key limits on context.ip / x-nf-client-connection-ip
+    ("CACHE-POISON", "HIGH", "server", r"(?i)x-forwarded-host|x-original-url|x-rewrite-url"),   # 133: unkeyed headers
+    ("WEAK-RANDOM-JS", "HIGH", "any", r"(?i)\b\w*(token|secret|otp|nonce|password|passcode|reset|verif\w*|api_?key|session_?id|csrf|invite|coupon)\w*\b[^;\n]{0,40}Math\.random\(|Math\.random\([^;\n]{0,60}\b(token|secret|otp|nonce|password|csrf)\b"),   # 136
+    ("REGEX-FROM-INPUT", "HIGH", "server", r"new RegExp\([^)]*\b(body|query|params|searchParams|input|event\.|req\.|request\.)"),   # 130
+    ("TEMPLATE-INJECTION", "HIGH", "any", r"\bnew Function\(|\bvm\.(runIn\w+|Script)\(|\b(ejs|pug|nunjucks|handlebars|Handlebars)\.(render|compile)\(\s*(req|body|event|input|text|msg)\b"),   # 140
+    ("BCRYPT-CONCAT", "HIGH", "any", r"\bbcrypt\w*\.(hash|hashSync|compare|compareSync)\(\s*(`[^`]*\$\{[^`]*\$\{|[^,()]+\+)"),   # 125: Okta 52-character username (bcrypt reads 72 bytes)
+    ("CBC-MODE", "HIGH", "any", r"(?i)aes-\d{3}-cbc|AES-CBC|createDecipher\("),   # 138: padding oracle; use AES-GCM
+    ("XXE-ENTITIES", "HIGH", "any", r"\bnoent\s*:\s*true|resolve_entities\s*=\s*True|feature_external_ges\s*,\s*True"),   # 141
+    ("SECRET-EQ", "MEDIUM", "server", r"\b\w*(signature|hmac|digest|secret)\w*\s*(===|!==)\s*(?!undefined|null|[\"'`]{2})\w"),   # 137: timingSafeEqual
+]
+PENTEST_PY = [
+    ("IP-SPOOF", "HIGH", "server", r"(?i)x-forwarded-for|HTTP_X_FORWARDED_FOR"),
+    ("CACHE-POISON", "HIGH", "server", r"(?i)x-forwarded-host|HTTP_X_FORWARDED_HOST"),
+    ("TEMPLATE-INJECTION", "HIGH", "server", r"\brender_template_string\(|\b(jinja2\.)?Template\(\s*(request|req|body|text|msg|payload)\b|\.from_string\(\s*(request|req|body|text|msg|payload)\b"),
+    ("BCRYPT-CONCAT", "HIGH", "server", r"\bbcrypt\.(hashpw|checkpw)\(\s*\(?\s*(f[\"']|[^,()]+\+)"),
+    ("CBC-MODE", "HIGH", "server", r"AES\.MODE_CBC|modes\.CBC\("),
+    ("XXE-ENTITIES", "HIGH", "server", r"resolve_entities\s*=\s*True|feature_external_ges\s*,\s*True"),
+    ("SECRET-EQ", "MEDIUM", "server", r"\b\w*(signature|hmac|digest|secret)\w*\s*(==|!=)\s*(?!None\b|[\"']{2})\w"),
+]
+
+
+def pentest_file_hits(path):
+    """(rule, line) for the file-level pen-test rules: WebSocket servers without an Origin check (142), jwt.verify/decode
+    without a pinned algorithm list (131), GraphQL servers without alias/depth caps (128), lxml without
+    resolve_entities=False (141), hand-written deep merges that let __proto__ through (139)."""
+    src = path.read_text(encoding="utf-8", errors="ignore")
+    if WAIVE.search(src) and re.search(r"eng-check:\s*ok\s+pentest", src, re.I):
+        return []
+    lines, out, py = src.splitlines(), [], path.suffix == ".py"
+    ln = lambda m: src.count("\n", 0, m.start()) + 1
+    for m in re.finditer(r"new\s+WebSocketServer\(|new\s+(?:ws\.|WebSocket\.)Server\(|websockets\.(?:serve|asyncio\.server\.serve)\(|\bupgradeWebSocket\(|\bWebSocketPair\(", src):
+        if not re.search(r"verifyClient|origins\s*=|[\"']origin[\"']|headers\.get\(\s*[\"']origin|\.origin\b", src, re.I):
+            out.append(("WS-ORIGIN", ln(m)))
+    for m in re.finditer(r"\bjwt\.(verify|decode)\(", src):
+        stmt = src[m.start(): m.start() + 400].split(";")[0]
+        if py and m.group(1) == "decode" and "algorithms" not in stmt and "verify_signature" not in stmt:
+            out.append(("JWT-ALG", ln(m)))
+        elif not py and m.group(1) == "verify" and "algorithms" not in stmt:
+            out.append(("JWT-ALG", ln(m)))
+    if re.search(r"(?m)^\s*(from|import)\s+lxml|require\([\"']libxmljs", src):
+        for m in re.finditer(r"\b(etree\.(?:parse|fromstring|XML|iterparse)|XMLParser)\(", src):
+            if "resolve_entities=False" not in src and "defusedxml" not in src:
+                out.append(("XXE-ENTITIES", ln(m)))
+                break
+    if re.search(r"graphql-yoga|apollo-server|@apollo/server|mercurius|graphql-http|express-graphql|strawberry|graphene|ariadne", src) and \
+            not re.search(r"depthLimit|maxAliases|max_aliases|costLimit|QueryDepthLimiter|MaxAliasesLimiter|maxTokens", src):
+        out.append(("GRAPHQL-ALIASES", 1))
+    for m in re.finditer(r"(?:function\s+\w*(?:[mM]erge|[eE]xtend|[aA]ssignDeep)\w*\s*\(|const\s+\w*(?:[mM]erge|[eE]xtend)\w*\s*=\s*\()", src):
+        body = src[m.start(): m.start() + 1500]
+        if re.search(r"for\s*\(\s*(const|let|var)\s+\w+\s+(in|of)\b", body) and "__proto__" not in body and "Object.create(null)" not in body:
+            out.append(("PROTO-POLLUTION", ln(m)))
+    return [(r, n) for r, n in out if n > len(lines) or not WAIVE.search(lines[n - 1])]
+
+
+def pentest_row(browser, server, py=False):
+    """Rows 124-143 for one world: FAIL on a HIGH hit, WARN on SECRET-EQ, GRAPHQL-ALIASES or PROTO-POLLUTION only."""
+    rules = PENTEST_PY if py else PENTEST
+    sev = {r: s for r, s, _, _ in rules} | {"WS-ORIGIN": "HIGH", "JWT-ALG": "HIGH", "XXE-ENTITIES": "HIGH", "GRAPHQL-ALIASES": "MEDIUM", "PROTO-POLLUTION": "MEDIUM"}
+    hits = [(p, r, n) for files_, srv in ((browser, False), (server, True)) for p in files_ for r, n in web_hits(p, srv, rules)]
+    hits += [(p, r, n) for p in server for r, n in pentest_file_hits(p)]
+    hard = [h for h in hits if sev[h[1]] == "HIGH"]
+    note = "; ".join(f"{p.name}:{n} {r}" for p, r, n in (hard or hits)[:4]) or \
+        "no spoofable IP header, no Math.random secret, no input-built regex, no template eval, no CBC, no XXE, WebSockets check Origin, JWT algorithms pinned"
+    return ("Pen-test attacks (rows 124-143: IP spoof, cache poisoning, weak random, ReDoS input, SSTI, bcrypt 72-byte, CBC, XXE, JWT alg, WebSocket origin, GraphQL aliases, prototype pollution, timing)",
+            "FAIL" if hard else ("WARN" if hits else "PASS"), note)
+
+
 def files(folder, exts):
     base = ROOT / folder
     if not base.exists():
@@ -435,6 +507,7 @@ def run_py(name):
     res += [r for r in users_rows([], [p for p in py if p.suffix in (".py", ".js")]) if not r[0].startswith("Phone Photo")]
     res.append(login_row([], [p for p in py if p.suffix in (".py", ".js")]))
     res.append(inj_row([], [p for p in py if p.suffix == ".py"], INJ_PY))
+    res.append(pentest_row([], [p for p in py if p.suffix == ".py"], py=True))
     res.append(py_safety_row([p for p in py if p.suffix == ".py"]))
     res += [r for r in [sql_row(files(SQL[name], {".sql"})) if name in SQL else None] if r]
     return res
@@ -525,6 +598,7 @@ def run(name):
     res.append(login_row([p for p in js if p.suffix != ".html"], srv))
     res.append(web_row([p for p in js if p.suffix != ".html"], srv))
     res.append(inj_row([p for p in js if p.suffix != ".html"], srv))
+    res.append(pentest_row([p for p in js if p.suffix != ".html"], srv))
     res += [r for r in [sql_row(files(SQL[name], {".sql"})) if name in SQL else None] if r]
     if name == "hq-site":   # A428: the repo's GitHub workflows belong to HQ
         res.append(ci_row(files(".github/workflows", {".yml", ".yaml"})))

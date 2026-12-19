@@ -2,6 +2,31 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-M-b3-tracker-2026w51-pack-r1 · Legal check of M-b3-tracker-2026w51-pack-r1 (marketing): Marketing pack for legal review: 
+_2026-12-19T08:59:15Z · `00-hq/knowledge/L-M-b3-tracker-2026w51-pack-r1.md`_
+- 1. P0 · L1 · MISSING: company identity (name, address, contact) · Rule: Advertiser identity must appear on each communication · Fix: Add "Kalpa Labs, Hyderabad" with verified contact or UNVERIFIED placeholder in every post, carousel, reel, SEO page
+- 2. P0 · L2 · MISSING: grievance redressal contact (email/phone) · Rule: Grievance officer details required for consumer complaints · Fix: Add grievance email or link to grievance page (UNVERIFIED until live) in all pieces
+- 3. P1 · L4 · "Free, no sign-up, works offline" · Rule: "Free" claims must match current terms; company facts state "Free today" · Fix: Change to "Free today, no sign-up, works offline" or add disclaimer linking to terms page
+- 4. P1 · L12 · MISSING: links to Terms of Use, Privacy Policy, Refund Policy · Rule: Policy links required where service is offered or data collected · Fix: Add UNVERIFIED placeholders for policy URLs on SEO page, carousel caption, reel caption
+
+### L-M-tips-b3-2026w51-pack-r2 · Legal check of M-tips-b3-2026w51-pack-r2 (marketing): Marketing pack for legal review: pos
+_2026-12-19T08:57:19Z · `00-hq/knowledge/L-M-tips-b3-2026w51-pack-r2.md`_
+- 1. P0 · L1 · MISSING: legal name, address, email, phone in footer/profile · Rule: E-Commerce Rules require identity on every commercial communication · Fix: Add profile bio spec with "Kalpa Labs, Hyderabad, contact@kalpalabs.in, +91-XXXXXXXXXX" [UNVERIFIED]
+- 2. P0 · L2 · MISSING: grievance officer name and contact (48 h / 1 month) · Rule: E-Commerce Rules + DPDP require named grievance channel · Fix: Add "Grievance Officer, grievance@kalpalabs.in" [UNVERIFIED] to profile bio spec
+- 3. P0 · L29 · "Join the Kalpa Labs Telegram channel" · Rule: TRAI TCCCPR requires opt-in log, STOP honoured, no bulk SMS · Fix: Ensure Telegram join flow logs opt-in and honours STOP; add "Reply STOP to opt out" [UNVERIFIED] to CTA
+- 4. P0 · L26 · MISSING: data, purpose, retention, delete route, contact for Telegram join · Rule: DPDP/SPDI require privacy notice at collection point · Fix: Link privacy policy in Telegram channel description; add "We keep data only to send updates; delete on request" [UNVERIFIED]
+- 5. P1 · L18 · MISSING: outcome disclaimer for study advice · Rule: Edtech ads need "no guaranteed selection" disclaimer · Fix: Add "Results vary. Not a guarantee of exam selection." [UNVERIFIED] to each post
+- 6. P1 · L27 · MISSING: separate marketing and WhatsApp opt-in for Telegram channel · Rule: DPDP + WhatsApp policy require distinct consent · Fix: Ensure Telegram join is marketing-only opt-in; no WhatsApp pre-tick [UNVERIFIED]
+
+### L-M-tips-b3-2026w51b-backcheck · Legal check of M-tips-b3-2026w51b-backcheck (marketing): Meaning check of the Telugu and H
+_2026-12-18T20:33:48Z · `00-hq/knowledge/L-M-tips-b3-2026w51b-backcheck.md`_
+- 1. P0 · L18 · "Build a study routine around a full‑time job" · Rule: Edtech disclaimer required for study advice or outcomes · Fix: Add an outcome disclaimer stating results may vary.
+
+### L-M-tips-b3-2026w51-pack-r1 · Legal check of M-tips-b3-2026w51-pack-r1 (marketing): Marketing pack for legal review: pos
+_2026-12-18T18:54:32Z · `00-hq/knowledge/L-M-tips-b3-2026w51-pack-r1.md`_
+- 1. P1 · L18 · "so your study time brings better returns." · Rule: Educational claims must not promise guaranteed outcomes or exaggerated efficiency without qualification. · Fix: "so you can spend more time on high-weightage topics."
+- 2. P1 · L18 · "అలా చేస్తే మీ అధ్యయన సమయం ఎక్కువ ఫలితాలు ఇస్తుంది." · Rule: Educational claims must not promise guaranteed outcomes or exaggerated efficiency without qualification. · Fix: "అలా చేస్తే ఎక్కువ వెయిటేజ్ ఉన్న అంశాలపై ఎక్కువ సమయం కేటాయించవచ్చు."
+
 ### L-R-b5-seo-20261218 · Legal check of R-b5-seo-20261218 (b5): SEO page draft for Telugu Deals: next 'todo' row in
 _2026-12-17T22:53:46Z · `00-hq/knowledge/L-R-b5-seo-20261218.md`_
 - 1. P0 · L7 · "Opens soon" · Rule: "Limited/ends/opens soon" is true and dated · Fix: "Opens soon (Target: Q1 2027)"

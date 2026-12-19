@@ -1,0 +1,25 @@
+# GitHub starts what the Oracle timer missed (18 Dec 2026, Akhil: "GitHub will check the availability of oracle jobs; if
+# not available, trigger with no tokens burned"). The Oracle timer (00-hq/n8n-oracle/kalpa_timer.py) is the one clock for
+# agents, heartbeat, worlds-health, live-rooms, daily-brief, gold-demo-daily and facts-audit (their own crons were removed,
+# so nothing runs twice). Every ~15 min this reads each one's last start and starts any slot Oracle missed, once.
+# Free: GitHub API reads only, no Claude, no models. Logic + tests: 00-hq/tools/oracle_backup.py, test_oracle_backup.py.
+# Pull requests do a live dry run (read the real run lists, start nothing).
+name: oracle-backup
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"   # four slots an hour: GitHub drops some cron slots, one is enough
+  workflow_dispatch:
+  pull_request:
+    paths: ["00-hq/tools/oracle_backup.py", "00-hq/tools/test_oracle_backup.py", "00-hq/n8n-oracle/kalpa_timer.py", ".github/workflows/oracle-backup.yml"]
+permissions: { contents: read, actions: write }   # write = start a missed workflow (workflow_dispatch)
+concurrency: { group: oracle-backup, cancel-in-progress: false }
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 00-hq/tools/test_oracle_backup.py && python3 00-hq/n8n-oracle/test_kalpa_timer.py
+      - name: Start what Oracle missed
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: python3 00-hq/tools/oracle_backup.py ${{ github.event_name == 'pull_request' && '--dry-run' || '' }}

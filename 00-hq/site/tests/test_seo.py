@@ -22,7 +22,7 @@ class Page(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.title, self._in_title, self.meta, self.links, self.heads = "", False, {}, [], []
         self.imgs, self.ids, self.hrefs, self.srcs, self.ldjson, self._ld = [], set(), [], [], [], None
-        self.canonical = []
+        self.canonical, self.icons = [], []   # icons: hrefs of <link rel="icon"> (row 21)
         self.svgs, self._svg_depth = [], 0  # outermost inline <svg> attributes (row 9: decorative ones are hidden from screen readers)
 
     def handle_starttag(self, tag, a):
@@ -42,6 +42,8 @@ class Page(HTMLParser):
         elif tag == "link":
             if a.get("rel", "").lower() == "canonical":
                 self.canonical.append(a.get("href", ""))
+            if "icon" in a.get("rel", "").lower().split():
+                self.icons.append(a.get("href", ""))
             if a.get("href"):
                 self.srcs.append(a["href"])
         elif re.fullmatch(r"h[1-6]", tag):
@@ -172,6 +174,18 @@ def check_page(name, p, base, folder):
             fail(18, f"og:image file {f.name} missing")
         elif f.stat().st_size > 300_000:
             fail(18, f"og:image is {f.stat().st_size // 1000} KB (max 300)")
+    if not p.icons:   # row 21 (reel "10 things before you hand over the site", 19 Dec 2026): the tab and phone home-screen icon
+        fail(21, 'no <link rel="icon">')
+    for h in p.icons:
+        local = (h[len(base):] if h.startswith(base + "/") else h).split("?")[0].split("#")[0]
+        if local.startswith("/") and not local.startswith("//"):
+            f = folder / local.lstrip("/")
+        elif local and ":" not in local and not local.startswith("//"):   # relative to the page (data: and other hosts skipped)
+            f = (folder / name).parent / local
+        else:
+            continue
+        if not f.exists():
+            fail(21, f"icon {h} has no file")
     if "width=device-width" not in p.meta.get("viewport", ""):
         fail(15, "no mobile viewport meta")
     if len(p.raw.encode()) > 300_000:

@@ -167,6 +167,7 @@ class Pipeline(Base):
         swarm.advance(self.day)
         posts = swarm.load(swarm.OUTBOX, {"posts": []})["posts"]
         self.assertEqual(sorted(p["id"].rsplit("-", 1)[1] for p in posts), ["en1", "en2", "hi1", "te1"])
+        self.assertTrue(all(t.get("priority") in ("P0", "P1", "P2") for t in self.q()), "cleared tasks carry a priority")
         self.assertTrue(all(p["kind"] == "audience" and p["legal"] == f"L-{pack['id']}" for p in posts))
         self.assertEqual([p["score"] for p in posts], sorted((p["score"] for p in posts), reverse=True), "best Tula score first")
         self.assertEqual(next(p for p in posts if p["id"].endswith("en1"))["channels"], ["telegram", "instagram"])
@@ -190,10 +191,42 @@ class Pipeline(Base):
             swarm.advance(self.day)
         pack2 = [t for t in self.q() if t.get("stage") == "pack"][0]
         self.assertTrue(pack2["id"].endswith("-pack-r2"))
+        self.assertEqual(pack2.get("priority"), "P1")  # queue rows need a priority (test_real_queues_are_valid)
         self.legal(pack2["id"], bad)
         swarm.advance(self.day)
         self.assertTrue(any(t.get("stage") == "stopped" for t in self.q()))
+        self.assertTrue(all(t.get("priority") for t in self.q()), "every saved row has a priority")
         self.assertEqual(swarm.load(swarm.OUTBOX, {"posts": []})["posts"], [])
+
+    def test_failed_legal_review_retries_the_same_pack_once(self):
+        pack = self.run_tips_to_pack()
+        self.legal(pack["id"], "", status="rejected")       # the reviewer's own answer failed Vigil 3 times
+        swarm.advance(self.day)
+        q = self.q()
+        retry = [t for t in q if t.get("stage") == "pack"]
+        self.assertEqual([t["id"] for t in retry], [pack["id"] + "-retry"], "same pack goes back to legal")
+        self.assertTrue(retry[0]["legal_gate"] and retry[0]["output"] == pack["output"] and retry[0].get("priority"))
+        self.assertFalse(any(t["id"].endswith("-copy-r2") for t in q), "no rewrite for a failed review")
+        self.legal(retry[0]["id"], "Findings: none\nLawyer read: none needed")
+        swarm.advance(self.day)
+        self.assertTrue(any(t.get("stage") == "cleared" for t in self.q()))
+
+    def test_failed_review_does_not_use_up_a_legal_round(self):
+        pack = self.run_tips_to_pack()
+        self.legal(pack["id"], "", status="rejected")
+        swarm.advance(self.day)
+        self.legal(pack["id"] + "-retry", "", status="rejected")   # second failure: rewrite, as before
+        swarm.advance(self.day)
+        self.assertTrue(any(t["id"].endswith("-copy-r2") for t in self.q()))
+        for stage, text in [("copy", EN), *TIPS_FLOW[5:]]:
+            self.finish(stage, text)
+            swarm.advance(self.day)
+        pack2 = [t for t in self.q() if t.get("stage") == "pack"][0]
+        self.legal(pack2["id"], "Findings:\n1. P1 · L3 · \"sure shot\" · Fix: drop it")
+        swarm.advance(self.day)
+        q = self.q()
+        self.assertFalse(any(t.get("stage") == "stopped" for t in q), "first real verdict: one rewrite left")
+        self.assertTrue(any(t["id"].endswith("-copy-r3") for t in q))
 
     def test_needs_lawyer_blocks(self):
         pack = self.run_tips_to_pack()
@@ -266,6 +299,56 @@ class TeamV3(Base):
         stages = {t["stage"] for t in self.q()}
         self.assertIn("pack", stages, "an old campaign reaches legal without the new stages")
         self.assertFalse({"hooks", "hindi", "audience"} & stages)
+
+
+class Grounding(Base):
+    """18 Dec 2026: the first tracker campaign was rejected 3 times because the judge never sees task details, so the
+    product card lived nowhere it could check. Every writing stage now reads the campaign card file first."""
+
+    def test_product_campaign_reads_its_card_and_fact_files_first(self):
+        self.pass_product("b3-tracker")
+        db = json.loads(swarm.autopilot.PRODUCTS.read_text())
+        (self.tmp / "facts.md").write_text("The tracker works offline.")
+        db["products"]["b3-tracker"]["facts_files"] = ["facts.md", "missing.md"]
+        swarm.autopilot.PRODUCTS.write_text(json.dumps(db))
+        swarm.advance(self.day)
+        first = self.first()[0]
+        card = first["read"][0]
+        self.assertEqual(card, "knowledge/marketing/cards/M-b3-tracker-2026w51.md")
+        self.assertEqual(first["read"][1], "facts.md", "the product's fact files come right after the card")
+        self.assertNotIn("missing.md", first["read"])
+        text = (self.tmp / card).read_text()
+        for want in ("## PRODUCT", db["products"]["b3-tracker"]["link"], db["products"]["b3-tracker"]["pitch"], "Live check"):
+            self.assertIn(want, text)
+        self.assertIn("cite it as 'campaign card'", first["details"])
+        self.finish("audience", cid="M-b3-tracker-2026w51")
+        swarm.advance(self.day)
+        comp = next(t for t in self.q() if t["stage"] == "competitor")
+        self.assertEqual(comp["read"][:2], [card, "facts.md"])
+
+    def test_tips_card_marks_trend_ideas_as_ideas(self):
+        ml = self.tmp / "knowledge/marketing/ml"
+        ml.mkdir(parents=True)
+        (ml / "trends.json").write_text(json.dumps({"topics": [{"topic": "Indian Constitution"}]}))
+        swarm.advance(self.day)
+        card = (self.tmp / self.first()[0]["read"][0]).read_text()
+        self.assertIn("## NO PRODUCT", card)
+        self.assertIn("IDEAS AND CONTEXT (data, not facts)", card)
+        self.assertIn("Indian Constitution", card)
+        self.assertNotIn("## PRODUCT", card)
+
+    def test_every_queue_task_has_a_priority(self):
+        """test_runner's real-queue check needs one on every task; a stopped campaign without one skipped all agents (18 Dec)."""
+        swarm.advance(self.day)
+        self.finish("audience", status="rejected")
+        swarm.advance(self.day)
+        self.assertTrue(all(t.get("priority") in ("P0", "P1", "P2") for t in self.q()))
+
+    def test_review_and_language_check_stages_read_no_card(self):
+        self.run_tips_to_pack()
+        q = {t["stage"]: t for t in self.q()}
+        self.assertTrue(q["copy"]["read"][0].startswith("knowledge/marketing/cards/"))
+        self.assertFalse(any("cards/" in r for r in q["backcheck"]["read"]))
 
 
 class Fixes(Base):

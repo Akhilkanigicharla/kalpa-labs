@@ -168,10 +168,10 @@ def check_change(numstat, diff, pol):
     return problems
 
 
-def work_change(cwd=None):
-    """Uncommitted edits in the work tree vs HEAD (what the coder just wrote)."""
-    ns = [tuple(l.split("\t", 2)) for l in git("diff", "--numstat", "HEAD", cwd=cwd).splitlines()]
-    return ns, parse_diff(git("diff", "-U0", "HEAD", cwd=cwd))
+def work_change(files, cwd=None):
+    """Uncommitted edits to the proposal's files vs HEAD (what the coder just wrote; the queue file is not part of it)."""
+    ns = [tuple(l.split("\t", 2)) for l in git("diff", "--numstat", "HEAD", "--", *files, cwd=cwd).splitlines()]
+    return ns, parse_diff(git("diff", "-U0", "HEAD", "--", *files, cwd=cwd))
 
 
 def git_change(base, head="HEAD", cwd=None):
@@ -235,13 +235,17 @@ def run_lines(cmd, cwd=ROOT, timeout=300):
         return [f"(could not run {cmd[1] if len(cmd) > 1 else cmd[0]}: {type(e).__name__})"]
 
 
-def lighthouse_lines(path, limit=12):
-    """Failing audits from one Lighthouse report (lhci collect on the live page, mobile): the strongest evidence we have."""
+def lighthouse_lines(path, limit=12, skip_categories=()):
+    """Failing audits from one Lighthouse report (lhci collect on the live page, mobile): the strongest evidence we have.
+    skip_categories: e.g. "seo" for a noindex app screen, whose SEO audits are wrong on purpose."""
     lhr = load(path)
     if not isinstance(lhr, dict) or "audits" not in lhr:
         return []
+    skip = {r.get("id") for c in skip_categories for r in ((lhr.get("categories") or {}).get(c) or {}).get("auditRefs", [])}
     out = []
     for key, au in lhr["audits"].items():
+        if key in skip:
+            continue
         sc = au.get("score")
         if sc is None or sc >= 0.9 or au.get("scoreDisplayMode") not in ("binary", "numeric", "metricSavings"):
             continue
@@ -269,7 +273,7 @@ def signals(product, pol, run=run_lines, root=ROOT, lh_dir=None):
     """Real findings for one product: lines from its own checks. Only these (or a GitHub link) count as evidence."""
     out = []
     if lh_dir:
-        out += lighthouse_lines(os.path.join(lh_dir, f"{product['id']}.json"))
+        out += lighthouse_lines(os.path.join(lh_dir, f"{product['id']}.json"), skip_categories=product.get("skip_lighthouse", ()))
     for line in run(["python3", "00-hq/tools/eng_check.py", product["world"]]):
         if re.match(r"\s*WARN\b", line):
             out.append("eng: " + re.sub(r"\s+", " ", line.strip())[:220])
@@ -295,19 +299,23 @@ def signals(product, pol, run=run_lines, root=ROOT, lh_dir=None):
     return uniq[:30]
 
 
-def github_ideas(query, token, fetch=None, n=5):
-    """Top starred GitHub projects for a product (free search API). Returns 'owner/name (stars): description <url>' lines."""
+def github_ideas(queries, token, fetch=None, n=3):
+    """Top starred, recently active GitHub projects for a product (free search API; short queries, 2-3 words, find
+    results). Returns 'owner/name (stars): description <url>' lines."""
     fetch = fetch or gh_get
-    q = urllib.parse.quote(f"{query} stars:>200 pushed:>{(now() - dt.timedelta(days=365)):%Y-%m-%d}")
-    try:
-        data = fetch(f"/search/repositories?q={q}&sort=stars&order=desc&per_page={n}", token)
-    except Exception as e:  # search is a bonus; the checks still give evidence
-        print(f"  github search skipped: {type(e).__name__}", file=sys.stderr)
-        return []
     out = []
-    for r in (data or {}).get("items", [])[:n]:
-        desc = re.sub(r"\s+", " ", (r.get("description") or "")[:140])
-        out.append(f"{r['full_name']} ({r.get('stargazers_count', 0)} stars): {desc} {r['html_url']}")
+    for query in ([queries] if isinstance(queries, str) else queries):
+        q = urllib.parse.quote(f"{query} stars:>200 pushed:>{(now() - dt.timedelta(days=365)):%Y-%m-%d}")
+        try:
+            data = fetch(f"/search/repositories?q={q}&sort=stars&order=desc&per_page={n}", token)
+        except Exception as e:  # search is a bonus; the checks still give evidence
+            print(f"  github search skipped: {type(e).__name__}", file=sys.stderr)
+            continue
+        for r in (data or {}).get("items", [])[:n]:
+            desc = re.sub(r"\s+", " ", (r.get("description") or "")[:140])
+            line = f"{r['full_name']} ({r.get('stargazers_count', 0)} stars): {desc} {r['html_url']}"
+            if line not in out:
+                out.append(line)
     return out
 
 
@@ -320,7 +328,8 @@ exactly to change, where", "check": "which existing test or check proves it"}]. 
 
 
 def research_prompt(product, sigs, ideas, previews):
-    body = [f"PRODUCT: {product['label']} ({product['url']})", "FILES YOU MAY CHANGE:", *product["files"],
+    body = [f"PRODUCT: {product['label']} ({product['url']})", f"KEEP AS IT IS: {product.get('keep', '')}",
+            "FILES YOU MAY CHANGE:", *product["files"],
             "", "FINDINGS (from its own checks today):", *(sigs or ["(none)"]),
             "", "TOP GITHUB PROJECTS FOR IDEAS:", *(ideas or ["(none)"]),
             "", "START OF EACH FILE:"]
@@ -495,7 +504,7 @@ def cmd_code(a, env):
     ans = parse_json(text) or {}
     ok, problems = apply_edits(ans.get("edits") if isinstance(ans, dict) else None, list(files))
     if ok:
-        ns, diff = work_change()
+        ns, diff = work_change(list(files))
         problems = check_change(ns, diff, pol)
         if problems:
             git("checkout", "--", *files.keys())

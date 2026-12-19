@@ -116,6 +116,19 @@ t("passing and info audits are not findings", not any("Fine" in x or "Info only"
 t("finding about a payment function is dropped", not any("tlb-buy" in x for x in s))
 t("finding about an allowed page is kept", any("two h1" in x for x in s))
 
+lh_app = {"categories": {"seo": {"auditRefs": [{"id": "is-crawlable"}]}},
+          "audits": {"is-crawlable": {"title": "Page is blocked from indexing", "score": 0, "scoreDisplayMode": "binary"},
+                     "color-contrast": {"title": "Low contrast", "score": 0, "scoreDisplayMode": "binary"}}}
+A.save(os.path.join(tmp, "lh", "app.json"), lh_app)
+la = A.lighthouse_lines(os.path.join(tmp, "lh", "app.json"), skip_categories=["seo"])
+t("noindex app: its SEO audits are not findings, others are", la == ["lighthouse: Low contrast (score 0.00)"])
+t("making the tracker indexable is refused", A.line_hits(['<meta name="robots" content="index">'], POL) != [])
+t("removing a build placeholder is refused", A.line_hits(["<title>{{exam}} tracker</title>"], POL) != [])
+calls = []
+ideas = A.github_ideas(["a b", "c d"], "tok", fetch=lambda path, tok: calls.append(path) or {"items": [
+    {"full_name": "o/r", "stargazers_count": 999, "description": "x", "html_url": "https://github.com/o/r"}]})
+t("GitHub search: short queries, one line per project", len(calls) == 2 and ideas == ["o/r (999 stars): x https://github.com/o/r"])
+
 # ---- coder edits
 os.makedirs(os.path.join(tmp, "w"))
 with open(os.path.join(tmp, "w", "a.html"), "w") as f:

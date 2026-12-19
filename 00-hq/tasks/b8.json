@@ -231,5 +231,31 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/R-b8-outreach-20261218.md"
+ },
+ {
+  "id": "R-b8-idea-20261219",
+  "world": "b8",
+  "priority": "P2",
+  "owner": "Scout",
+  "title": "Micro-apps: score 3 one-problem app ideas from our notes",
+  "details": "Pick 3 ideas from the repo notes and score each 1-5 on: clear problem, buyer in India, 1-week build, free to run. Table only; Akhil picks.",
+  "status": "review",
+  "read": [
+   "08-microapps/README.md"
+  ],
+  "created": "2026-12-19T00:00:00Z",
+  "recurring": "idea",
+  "playbook": "product-trend-researcher",
+  "updated": "2026-12-18T18:52:25Z",
+  "kind": "reasoning",
+  "model": "gemini-3.8-flash",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 3,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b8-idea-20261219.md"
  }
 ]

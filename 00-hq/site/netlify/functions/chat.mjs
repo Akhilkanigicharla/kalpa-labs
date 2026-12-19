@@ -235,9 +235,12 @@ const log = (status, t0, extra = {}) => console.log(JSON.stringify({ at: new Dat
 // Kept: message (emails, phone-like numbers and URLs' query strings scrubbed, 200 chars), file name, line, col, kind.
 // Dropped: IP, user agent, page query, form values, full stack.
 export function cleanClientError(b) {
-  const scrub = (s, n) => String(s ?? "").replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, "[email]").replace(/\+?\d[\d\s-]{6,}\d/g, "[number]").replace(/\?[^\s'")]*/g, "").slice(0, n);
+  const scrub = (s, n) => { // cut first (ReDoS row 130, 18 Dec 2026): these regexes are quadratic on long runs; a cut-off last word holding @ or a digit is dropped
+    const all = String(s ?? ""), cut = all.length > n * 2;
+    return (cut ? all.slice(0, n * 2).replace(/\S*[@\d]\S*$/, "") : all).replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, "[email]").replace(/\+?\d[\d\s-]{6,}\d/g, "[number]").replace(/\?[^\s'")]*/g, "").slice(0, n);
+  };
   const num = (v) => (Number.isInteger(v) && v >= 0 && v < 1e7 ? v : 0);
-  const file = scrub(String(b?.file ?? "").split("/").pop(), 60);
+  const file = scrub(String(b?.file ?? "").slice(-500).split("/").pop(), 60);
   return { kind: b?.kind === "rejection" ? "rejection" : "error", msg: scrub(b?.msg, 200), file, line: num(b?.line), col: num(b?.col) };
 }
 

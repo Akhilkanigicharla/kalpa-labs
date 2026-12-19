@@ -1,6 +1,6 @@
 # Engineering checks (from Akhil's reel, 12 Nov 2026)
 
-107 items from the "Who's gonna tell vibe coders about..." reel, plus 6 scale items (108–113, 20 Nov 2026) (screenshots in `checklists/engineering-reel-*.png`).
+107 items from the "Who's gonna tell vibe coders about..." reel, plus 6 scale items (108–113, 20 Nov 2026), 10 normal-user and SaaS-security items (114–123, 17 Dec 2026) and 20 pen-test attacks (124–143, 18 Dec 2026) (screenshots in `checklists/engineering-reel-*.png`).
 Every Kalpa page and service is checked against this list, plus `UX-PATTERNS.md` (20) and `SEO-CHECKS.md` (20).
 Status is for the public site (`00-hq/site`). Items that only matter where there are logins or a database name the world they apply to.
 
@@ -38,7 +38,7 @@ Status is for the public site (`00-hq/site`). Items that only matter where there
 | 30 | SQL Injection | no SQL on site | BotBhai |
 | 31 | XSS (Cross-Site Scripting) | textContent only; 404 hostile-address test | done |
 | 32 | CSRF | - | n/a no cookies on site |
-| 33 | Dependency Vulnerabilities | HQ site: 1 pinned dependency (`@netlify/blobs`); `00-hq/tools/dep_audit.py` audits every package-lock.json in CI, high/critical fails | done |
+| 33 | Dependency Vulnerabilities | HQ site: 1 pinned dependency (`@netlify/blobs`); `00-hq/tools/dep_audit.py` audits every package-lock.json in CI, high/critical fails; `00-hq/tools/py_dep_audit.py` (A504, 19 Dec 2026) audits every requirements*.txt tree and every pinned `pip install` in workflows with pip-audit, any known hole fails unless `py_dep_allow.json` lists it with a reason and an end date | done |
 | 34 | Principle of Least Privilege | - | all worlds |
 | 35 | Race Conditions | - | BotBhai bookings |
 | 36 | Connection Pooling | - | BotBhai |
@@ -145,3 +145,37 @@ Security holes: row level security → 97 · auth on every API route → 5, 6 (+
 | 121 | Debug Mode Off in Production | no `debug=True`, `DEBUG = True`, `"debug": true` or public source maps in anything deployed; errors reach users as plain words, stack traces stay in logs | eng_check FAIL rule |
 | 122 | Bot Check on Public Forms | every public form that sends a message, books or creates something has a free bot check: Cloudflare Turnstile (BotBhai bookings), or a honeypot field + rate limit for simple contact forms | manual, per form |
 | 123 | Private Storage Buckets | Supabase/R2 buckets are private; files go out by short signed links; no bucket is created `public` | eng_check FAIL rule (STORAGE-PUBLIC in the database row) |
+
+### Added 18 Dec 2026: Akhil's reels "20 (pen-test level) ways a stranger hacks your vibecoded app" and "10 Ways a NORMAL User Breaks Your Vibe Coded App"
+Akhil, 18 Dec 2026: "Check all to whole kalpalabs and enhance to that leval". The 10 normal-user breaks were already
+rows on 17 Dec (20, 114-119, 92, 67, 36/14/64; see the section above) and were checked again. The 20 attacks became
+rows 124-143. Each row was checked against two or three real sources (OWASP, NVD, vendor advisories, PortSwigger, the
+original write-ups); sources and the per-world results are in `00-hq/audit/reel-checklists-2026-12-18.md`.
+Machine rules run in `eng_check.py` (row "Pen-test attacks", every world, every push) and `00-hq/tools/redos/` (CI).
+
+| # | Item | Kalpa rule | Status |
+|---|---|---|---|
+| 124 | HTTP/2 Rapid Reset (CVE-2023-44487) | no server of ours faces the internet without a patched front: Netlify (mitigated Oct 2023), Cloudflare (Deals site, webhook door); the Oracle servers open only SSH (n8n and the coder on 127.0.0.1). A new public server goes behind Cloudflare or a patched nginx/Caddy (Caddy ≥ 2.7.5) | platform + manual |
+| 125 | Long usernames vs bcrypt's 72 bytes (Okta, Nov 2024, "52-character username") | never bcrypt joined values (id + name + password); bcrypt only a password, or use PBKDF2/Argon2 | eng_check BCRYPT-CONCAT (FAIL) |
+| 126 | SAML signature bypass (ruby-saml CVE-2024-45409, CVE-2025-25291/25292) | no SAML in Kalpa; if a client ever needs SSO, use the provider's maintained library at the patched version and test a forged response | not relevant (no SAML) |
+| 127 | nOAuth email spoof (Descope, Jun 2023) | a login is tied to the provider's user id (`sub`, or Supabase's user id), never to the email claim; accounts are not merged by email | manual (BotBhai admin: Supabase user id) |
+| 128 | GraphQL aliases and batching | no GraphQL in Kalpa; a GraphQL server must cap aliases, depth and batch size and rate-limit per operation | eng_check GRAPHQL-ALIASES (WARN) |
+| 129 | 2FA / one-time code replay (RFC 6238 §5.2) | a code works once: a used code is refused for any other session or chat; tries are capped | done: BotBhai `/owner` code (telegram.test.js) |
+| 130 | ReDoS (catastrophic backtracking) | no exponential regex anywhere; cut the input to its cap before any regex runs; never build a regex from outside text | `redos_check.mjs` (exponential FAIL, quadratic WARN) + eng_check REGEX-FROM-INPUT |
+| 131 | JWT algorithm confusion (alg none, RS256→HS256) | `jwt.verify` / `jwt.decode` always get a pinned `algorithms` list, or the token goes to Supabase Auth to check | eng_check JWT-ALG + JWT-NO-VERIFY (FAIL) |
+| 132 | HTTP request smuggling | one front (Netlify/Cloudflare) speaks to our code; we run no proxy chain of our own; a new self-hosted proxy rejects requests with both Content-Length and Transfer-Encoding | platform + manual |
+| 133 | Web cache poisoning | function responses are not cached publicly; no link or page is built from `X-Forwarded-Host` or other unkeyed headers | eng_check CACHE-POISON (FAIL) |
+| 134 | Spoofed IP header | limits key on `context.ip` / `x-nf-client-connection-ip` (Netlify) or `cf-connecting-ip` (Cloudflare), never on `X-Forwarded-For` | eng_check IP-SPOOF (FAIL) |
+| 135 | Views bypass RLS (Supabase linter 0010) | every view is `with (security_invoker = on)` (Postgres 15+) | eng_check VIEW-DEFINER (FAIL) |
+| 136 | Math.random tokens | ids and codes a server trusts come from `crypto.randomUUID()` / `getRandomValues()` / `randomBytes()` / Python `secrets` | eng_check WEAK-RANDOM-JS + WEAK-RANDOM (FAIL) |
+| 137 | Timing attack on secret comparison | signatures, keys and codes are compared with `timingSafeEqual` / `hmac.compare_digest` (or a hash of both) | eng_check SECRET-EQ (WARN) |
+| 138 | Padding oracle | AES-GCM only (authenticated); no AES-CBC | eng_check CBC-MODE (FAIL) |
+| 139 | Prototype pollution | outside JSON is read into known fields only; hand-written deep merges skip `__proto__`, `constructor`, `prototype` | eng_check PROTO-POLLUTION (WARN) |
+| 140 | Server-side template injection | templates are fixed files; outside text is only ever a value; no `new Function`, `vm`, `render_template_string` on outside text | eng_check TEMPLATE-INJECTION (FAIL) |
+| 141 | XXE file read | outside XML goes through `defusedxml` or lxml with `resolve_entities=False` (lxml ≥ 6.1.0, CVE-2026-41066); Python's ElementTree is used only on fixed trusted feeds | eng_check XXE-ENTITIES (FAIL) |
+| 142 | WebSocket hijacking (CWE-1385) | a WebSocket server checks Origin against an allow-list and signs in before the upgrade | eng_check WS-ORIGIN (FAIL); none today |
+| 143 | Unicode username takeover (Spotify, 2013) | a name or email that identifies a person is canonicalised once (trim, lowercase, NFKC) and must equal its own canonical form; recovery uses the stored address, never the typed one | manual (no usernames today; emails come from verified payment pages) |
+
+### Checked 19 Dec 2026: Akhil's reel "10 things to tell Claude before you ship your app" (Braxton Bruzzy, Facebook)
+Each of the ten prompts was matched to the rows above; one gap was found and closed (A504). Note: `00-hq/research/reel-ship-security-2026-12-19.md`.
+1 hide API keys → 4, 98, 101 · 2 protect admin routes → 5, 6 (+ eng_check login row) · 3 proper authentication → 5, 127, 131 · 4 users see only their own data → 6, 89, 97, 135 · 5 lock down the database → 97, 123, 135, 30 · 6 rate limiting → 2 · 7 validate every input → 7, 31, 39 · 8 leaked secrets in git → quality.yml gitleaks (whole history) + TruffleHog (new commits) · 9 update risky dependencies → 33, **was npm only; now Python too (A504)** · 10 full security audit → 124–143 pen-test rows, Nuclei weekly (A179), AgentShield, ZAP (A313).

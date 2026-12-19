@@ -646,7 +646,7 @@
   ],
   "created": "2026-12-20T00:00:00Z",
   "recurring": "enhance",
-  "updated": "2026-12-19T20:52:45Z",
+  "updated": "2026-12-19T21:22:19Z",
   "last_error": "no model answered"
  },
  {
@@ -664,7 +664,17 @@
   "created": "2026-12-20T00:00:00Z",
   "recurring": "outreach",
   "playbook": "sales-offer-lead-gen-strategist",
-  "updated": "2026-12-19T20:51:00Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-19T21:20:34Z",
+  "kind": "reasoning",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 3,
+   "complete": 2,
+   "rules": 4
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Remove \"free trial\" phrasing; the free plan is free, not a trial (contradicts \"Free plan\" fact).\n- Answer 2 contains invented technical steps (chrome://restart, \"Tabs from other devices\") not in repo files; mark UNVERIFIED or remove.\n- \"Want in?\" and \"Grab a spot\" imply immediate availability/sale; use \"opens soon\" per rules.\n- Draft lacks Telugu/Hindi/Tenglish/Hinglish versions required for Kalpa chatbots.\n- \"first-10 early-list\" is not defined in repo files; mark UNVERIFIED if not a confirmed feature."
  }
 ]

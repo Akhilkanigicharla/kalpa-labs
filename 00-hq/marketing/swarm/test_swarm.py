@@ -15,15 +15,24 @@ sys.path.insert(0, str(HERE))
 import swarm  # noqa: E402
 
 EN = """POST 1 | channels: telegram, instagram
-Close the book and write three things you remember. Then check what you missed. https://t.me/kalpalabs
+Do you forget a chapter a day after reading it?
+1. Close the book and write three things you remember.
+2. Open it and tick what you got right.
+3. Start tomorrow with the points you missed.
 POST 2 | channels: threads
-Study in short blocks with one small break. https://t.me/kalpalabs
+Study in short blocks with one small break. Then write what you remember.
 """
 TE = """POST 1 TE | channels: telegram
-పుస్తకం మూసి మీకు గుర్తున్న మూడు విషయాలు రాయండి. https://t.me/kalpalabs
+చదివిన పాఠం మరుసటి రోజు మర్చిపోతున్నారా?
+1. పుస్తకం మూసి గుర్తున్న మూడు విషయాలు రాయండి.
+2. పుస్తకం తెరిచి సరైనవి టిక్ చేయండి.
+3. రేపు మర్చిపోయినవాటితో మొదలుపెట్టండి.
 """
 HI = """POST 1 HI | channels: telegram
-किताब बंद करें और याद रही तीन बातें लिखें। https://t.me/kalpalabs
+क्या आप पढ़ा हुआ पाठ अगले दिन भूल जाते हैं?
+1. किताब बंद करें और याद रही तीन बातें लिखें।
+2. किताब खोलें और सही बातों पर निशान लगाएँ।
+3. कल भूली हुई बातों से शुरू करें।
 """
 HOOKS = """HOOK 1: Study tips
 HOOK 2: Why do you forget what you read? 3 fixes
@@ -50,6 +59,7 @@ class Base(unittest.TestCase):
         db = json.loads((HERE.parent / "autopilot/products.json").read_text())
         for prod in db["products"].values():  # start from "nothing passed"; the real gate file changes with each check
             prod.update(grade="unchecked", checked_at=None, evidence="")
+            prod.pop("prelaunch", None)                  # launch campaigns are switched on per test (class Launch)
         swarm.autopilot.PRODUCTS = self.tmp / "products.json"
         swarm.autopilot.PRODUCTS.write_text(json.dumps(db))
         self.day = dt.date(2026, 12, 18)
@@ -89,7 +99,15 @@ class Base(unittest.TestCase):
         for stage, text in flow or TIPS_FLOW:
             self.finish(stage, text)
             swarm.advance(self.day)
-        return next(t for t in self.q() if t.get("stage") == "pack")
+        texts = dict(flow or TIPS_FLOW)
+        for _ in range(12):  # a post the queue would refuse goes back to Kavi once (Lens) before the pack is made
+            pack = next((t for t in self.q() if t.get("stage") == "pack"), None)
+            if pack:
+                return pack
+            for t in [t for t in self.q() if t["status"] == "todo"]:
+                self.finish(t["stage"], texts.get(t["stage"], "ok"))
+            swarm.advance(self.day)
+        raise AssertionError("no pack")
 
     def first(self):
         """The tasks a new campaign starts with (stages that wait on nothing)."""
@@ -158,6 +176,12 @@ class Pipeline(Base):
         got = {t["stage"] for t in self.q() if t["campaign"] == cid}
         self.assertTrue({"competitor", "telugu", "hindi", "seo", "outreach", "reel"} <= got)
 
+    def test_pack_tells_legal_where_the_site_wide_details_are(self):
+        pack = self.run_tips_to_pack()
+        text = (self.tmp / pack["output"]).read_text()
+        self.assertIn("## SITE-WIDE", text)
+        self.assertIn("kalpalabs.dpdns.org/terms", text)
+
     def test_legal_clear_sends_posts_to_outbox_once(self):
         pack = self.run_tips_to_pack()
         swarm.advance(self.day)
@@ -191,10 +215,42 @@ class Pipeline(Base):
             swarm.advance(self.day)
         pack2 = [t for t in self.q() if t.get("stage") == "pack"][0]
         self.assertTrue(pack2["id"].endswith("-pack-r2"))
+        self.assertEqual(pack2.get("priority"), "P1")  # queue rows need a priority (test_real_queues_are_valid)
         self.legal(pack2["id"], bad)
         swarm.advance(self.day)
         self.assertTrue(any(t.get("stage") == "stopped" for t in self.q()))
+        self.assertTrue(all(t.get("priority") for t in self.q()), "every saved row has a priority")
         self.assertEqual(swarm.load(swarm.OUTBOX, {"posts": []})["posts"], [])
+
+    def test_failed_legal_review_retries_the_same_pack_once(self):
+        pack = self.run_tips_to_pack()
+        self.legal(pack["id"], "", status="rejected")       # the reviewer's own answer failed Vigil 3 times
+        swarm.advance(self.day)
+        q = self.q()
+        retry = [t for t in q if t.get("stage") == "pack"]
+        self.assertEqual([t["id"] for t in retry], [pack["id"] + "-retry"], "same pack goes back to legal")
+        self.assertTrue(retry[0]["legal_gate"] and retry[0]["output"] == pack["output"] and retry[0].get("priority"))
+        self.assertFalse(any(t["id"].endswith("-copy-r2") for t in q), "no rewrite for a failed review")
+        self.legal(retry[0]["id"], "Findings: none\nLawyer read: none needed")
+        swarm.advance(self.day)
+        self.assertTrue(any(t.get("stage") == "cleared" for t in self.q()))
+
+    def test_failed_review_does_not_use_up_a_legal_round(self):
+        pack = self.run_tips_to_pack()
+        self.legal(pack["id"], "", status="rejected")
+        swarm.advance(self.day)
+        self.legal(pack["id"] + "-retry", "", status="rejected")   # second failure: rewrite, as before
+        swarm.advance(self.day)
+        self.assertTrue(any(t["id"].endswith("-copy-r2") for t in self.q()))
+        for stage, text in [("copy", EN), *TIPS_FLOW[5:]]:
+            self.finish(stage, text)
+            swarm.advance(self.day)
+        pack2 = [t for t in self.q() if t.get("stage") == "pack"][0]
+        self.legal(pack2["id"], "Findings:\n1. P1 · L3 · \"sure shot\" · Fix: drop it")
+        swarm.advance(self.day)
+        q = self.q()
+        self.assertFalse(any(t.get("stage") == "stopped" for t in q), "first real verdict: one rewrite left")
+        self.assertTrue(any(t["id"].endswith("-copy-r3") for t in q))
 
     def test_needs_lawyer_blocks(self):
         pack = self.run_tips_to_pack()
@@ -361,6 +417,135 @@ class Fixes(Base):
         text = "Claims banned:\n- Don't write: \"guaranteed results\"\n- Don't write: \"best\""
         self.assertEqual(facts_check.check(text), [])
         self.assertTrue(facts_check.check("Results: guaranteed results in 30 days"))  # the same words as a claim still fail
+
+
+NO_STEPS = """POST 1 | channels: telegram
+Revision matters a lot for every exam, so keep a small daily habit of reading your notes again.
+"""
+
+
+class Lens(Base):
+    def flow(self, copy):
+        return [(s, copy if s == "copy" else t) for s, t in TIPS_FLOW]
+
+    def test_posts_the_queue_would_refuse_go_back_to_kavi_once_before_legal(self):
+        swarm.advance(self.day)
+        for stage, text in self.flow(NO_STEPS):
+            self.finish(stage, text)
+            swarm.advance(self.day)
+        q = self.q()
+        self.assertFalse(any(t.get("stage") == "pack" for t in q), "no pack while a post fails the queue's checks")
+        redo = next(t for t in q if t["id"].endswith("-copy-r2"))
+        self.assertTrue(redo["lint_fix"])
+        self.assertIn("THE QUEUE'S CHECKS REFUSED", redo["details"])
+        self.assertIn("3 numbered steps", redo["details"])
+        pack = self.run_tips_to_pack(self.flow(NO_STEPS))   # still failing after the one rewrite: legal sees it, outbox holds it
+        self.assertIn("queue: steps", (self.tmp / pack["output"]).read_text())
+        self.legal(pack["id"], "Findings: none\nLawyer read: none needed")
+        swarm.advance(self.day)
+        box = swarm.load(swarm.OUTBOX, {"posts": []})
+        self.assertFalse([p for p in box["posts"] if p["lang"] == "en"], "never sent to the queue to be thrown away")
+        self.assertTrue(any("queue: steps" in " ".join(h["why"]) for h in box["held"]))
+
+    def test_a_waiting_pack_made_before_the_queue_check_is_redone(self):
+        pack = self.run_tips_to_pack()
+        q = self.q()
+        copy = next(t for t in q if t.get("stage") == "copy")
+        (self.tmp / copy["output"]).write_text(NO_STEPS, encoding="utf-8")
+        next(t for t in q if t["id"] == pack["id"]).pop("lint_checked")
+        swarm.save(swarm.QUEUE, q)
+        swarm.advance(self.day)
+        q = self.q()
+        old = next(t for t in q if t["id"] == pack["id"])
+        self.assertEqual((old["stage"], old["legal"], old["legal_gate"]), ("pack-r1-old", "skipped", False), "legal won't read it")
+        self.assertTrue(any(t["id"].endswith("-copy-r2") and t.get("lint_fix") for t in q))
+
+
+LAUNCH_EN = """POST 1 | channels: telegram
+Worried a camera can read the PIN on your kiosk?
+1. Meet PinVeil: the numbers reshuffle after every tap.
+2. Turn on Earphones mode for a secret shift on each tap.
+3. Use Phone Veil to show the labels only on the user's phone.
+LINK_HERE
+POST 2 | channels: telegram
+Worried a camera can read the PIN on your kiosk?
+1. Meet PinVeil, from ₹999 a month.
+2. Turn on Earphones mode for a secret shift on each tap.
+3. Use Phone Veil to show the labels only on the user's phone.
+LINK_HERE
+POST 3 | channels: telegram
+Worried a camera can read the PIN on your kiosk?
+1. Meet PinVeil: the numbers reshuffle after every tap.
+2. Turn on Earphones mode for a secret shift on each tap.
+3. Use Phone Veil to show the labels only on the user's phone.
+"""
+LAUNCH_TE = """POST 1 TE | channels: telegram
+మీ కియోస్క్‌లో పిన్‌ను కెమెరా చదువుతుందా?
+1. PinVeil లో ప్రతి ట్యాప్ తర్వాత అంకెలు మారుతాయి.
+2. ఇయర్‌ఫోన్ మోడ్‌లో ప్రతి ట్యాప్‌కు రహస్య మార్పు వస్తుంది.
+3. ఫోన్ వీల్‌లో అంకెలు మీ ఫోన్‌లోనే కనిపిస్తాయి.
+LINK_HERE
+"""
+LAUNCH_HI = """POST 1 HI | channels: telegram
+क्या कैमरा आपके कियोस्क पर पिन पढ़ सकता है?
+1. PinVeil में हर टैप के बाद अंक बदलते हैं।
+2. ईयरफ़ोन मोड हर टैप पर एक गुप्त अंक जोड़ता है।
+3. फ़ोन वील में अंक सिर्फ़ आपके फ़ोन पर दिखते हैं।
+LINK_HERE
+"""
+
+
+class Launch(Base):
+    def prelaunch(self, pid="b8-pinveil"):
+        db = json.loads(swarm.autopilot.PRODUCTS.read_text())
+        db["products"][pid]["prelaunch"] = True
+        swarm.autopilot.PRODUCTS.write_text(json.dumps(db))
+        for f in db["products"][pid]["facts_files"]:
+            (self.tmp / f).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(HERE.parents[2] / f, self.tmp / f)
+
+    def test_launch_campaign_starts_once_with_launch_rules_on_its_card(self):
+        self.prelaunch()
+        swarm.advance(self.day)
+        launch = [t for t in self.q() if t["campaign"] == "M-b8-pinveil-launch"]
+        self.assertEqual([t["stage"] for t in launch], ["audience"])
+        card = (self.tmp / launch[0]["read"][0]).read_text()
+        self.assertIn("LINK_HERE", card)
+        self.assertIn("Name no prices", card)
+        self.assertIn("pinveil-facts.md", card)
+        self.assertNotIn("## IDEAS AND CONTEXT", card, "study trends don't fit a product launch")
+        swarm.advance(self.day + dt.timedelta(days=7))
+        self.assertEqual(len([t for t in self.q() if t["campaign"] == "M-b8-pinveil-launch" and t["stage"] == "audience"]), 1)
+
+    def test_packs_waiting_for_legal_do_not_block_new_campaigns(self):
+        self.prelaunch()
+        waiting = [{"id": f"M-tips-x{i}-pack-r1", "campaign": f"M-tips-x{i}", "stage": "pack", "status": "review",
+                    "created": "2026-12-17T00:00:00Z"} for i in range(3)]
+        got = swarm.wanted(self.day, waiting)
+        self.assertIn("M-b8-pinveil-launch", [c["cid"] for c in got])
+
+    def test_launch_posts_need_link_here_and_no_price(self):
+        self.prelaunch()
+        texts = {"copy": LAUNCH_EN, "telugu": LAUNCH_TE, "hindi": LAUNCH_HI, "hooks": HOOKS, "backcheck": "POST 1 TE: OK"}
+        swarm.advance(self.day)
+        for _ in range(20):
+            todo = [t for t in self.q() if t["campaign"] == "M-b8-pinveil-launch" and t["status"] == "todo"]
+            if not todo:
+                break
+            for t in todo:
+                self.finish(t["stage"], texts.get(t["stage"], "ok"), cid="M-b8-pinveil-launch")
+            swarm.advance(self.day)
+        pack = next(t for t in self.q() if t["campaign"] == "M-b8-pinveil-launch" and t.get("stage") == "pack")
+        self.assertIn("names a price", (self.tmp / pack["output"]).read_text())
+        self.legal(pack["id"], "Findings: none\nLawyer read: none needed")
+        swarm.advance(self.day)
+        box = swarm.load(swarm.OUTBOX, {"posts": []})
+        posts = [p for p in box["posts"] if p["campaign"] == "M-b8-pinveil-launch"]
+        self.assertEqual(sorted(p["id"].split("-")[-1] for p in posts), ["en1", "hi1", "te1"])
+        self.assertTrue(all(p["kind"] == "product" and "LINK_HERE" in p["text"] for p in posts))
+        held = {h["id"].split("-")[-1]: " ".join(h["why"]) for h in box["held"]}
+        self.assertIn("price", held["en2"])
+        self.assertIn("LINK_HERE", held["en3"])
 
 
 class Parsing(unittest.TestCase):

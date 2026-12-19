@@ -3,8 +3,8 @@
   python3 00-hq/site/tests/test_seo.py                       # 00-hq/site, https://kalpalabs.dpdns.org
   python3 00-hq/site/tests/test_seo.py <folder> <base-url> [--live] [--private=kits/thanks/index.html,...]
 
-Checks every public .html page in the folder and its subfolders (Astro dist/x/index.html too). 404.html and any
---private pages must be noindex and stay out of the sitemap (sitemap.xml, or Astro's sitemap-index.xml).
+Checks every public .html page in the folder and its subfolders (Astro dist/x/index.html too). 404.html, any
+--private page and any page carrying the draft banner must be noindex and stay out of the sitemap (sitemap.xml, or Astro's sitemap-index.xml).
 --live also requests each external link once (checks 12). Exit 1 on any FAIL.
 """
 import json, re, sys, urllib.request, xml.etree.ElementTree as ET
@@ -13,7 +13,27 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://kalpalabs.dpdns.org"
-PRIVATE = {"404.html", "tab-lifeboat/thanks/index.html"}   # v2.6: the Tab Lifeboat thank-you page carries a purchase id; never indexed
+PRIVATE = {"404.html", "tab-lifeboat/thanks/index.html",   # v2.6: the Tab Lifeboat thank-you page carries a purchase id; never indexed
+           "map-story/download/index.html", "map-story/order/index.html"}   # b8 Map Story: after-payment pages, noindex
+
+
+_ROUTES = {}
+
+
+def function_route(folder, href):
+    """True when a Netlify function answers this path (config path in netlify/functions/*.mjs, e.g. /apps/pay/:item)."""
+    if folder not in _ROUTES:
+        pats = []
+        for f in (folder / "netlify" / "functions").glob("*.mjs"):
+            for m in re.finditer(r'config\s*=\s*\{[^}]*?path:\s*(\[[^\]]*\]|"[^"]+")', f.read_text(encoding="utf-8")):
+                for route in re.findall(r'"([^"]+)"', m.group(1)):
+                    pats.append(re.compile("^" + re.sub(r":[A-Za-z_]+", "[^/]+", re.escape(route).replace("\\:", ":")) + "$"))
+        _ROUTES[folder] = pats
+    path = href.split("#")[0].split("?")[0]
+    return any(p.match(path) for p in _ROUTES[folder])
+
+
+DRAFT_MARK = '<p class="draft" role="note">'
 
 
 class Page(HTMLParser):
@@ -21,7 +41,7 @@ class Page(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.title, self._in_title, self.meta, self.links, self.heads = "", False, {}, [], []
         self.imgs, self.ids, self.hrefs, self.srcs, self.ldjson, self._ld = [], set(), [], [], [], None
-        self.canonical = []
+        self.canonical, self.icons = [], []   # icons: hrefs of <link rel="icon"> (row 21)
         self.svgs, self._svg_depth = [], 0  # outermost inline <svg> attributes (row 9: decorative ones are hidden from screen readers)
 
     def handle_starttag(self, tag, a):
@@ -41,6 +61,8 @@ class Page(HTMLParser):
         elif tag == "link":
             if a.get("rel", "").lower() == "canonical":
                 self.canonical.append(a.get("href", ""))
+            if "icon" in a.get("rel", "").lower().split():
+                self.icons.append(a.get("href", ""))
             if a.get("href"):
                 self.srcs.append(a["href"])
         elif re.fullmatch(r"h[1-6]", tag):
@@ -156,7 +178,7 @@ def check_page(name, p, base, folder):
             fail(11, f"anchor {h} has no target")
         elif h.startswith("/") and not h.startswith("//"):
             target = folder / h.lstrip("/").split("#")[0].split("?")[0]
-            if h != "/" and not (target.exists() or target.with_suffix(".html").exists()):
+            if h != "/" and not (target.exists() or target.with_suffix(".html").exists() or function_route(folder, h)):
                 fail(11, f"internal link {h} has no file")
     for s in p.srcs + p.hrefs:
         if s.startswith("http://"):
@@ -171,6 +193,18 @@ def check_page(name, p, base, folder):
             fail(18, f"og:image file {f.name} missing")
         elif f.stat().st_size > 300_000:
             fail(18, f"og:image is {f.stat().st_size // 1000} KB (max 300)")
+    if not p.icons:   # row 21 (reel "10 things before you hand over the site", 19 Dec 2026): the tab and phone home-screen icon
+        fail(21, 'no <link rel="icon">')
+    for h in p.icons:
+        local = (h[len(base):] if h.startswith(base + "/") else h).split("?")[0].split("#")[0]
+        if local.startswith("/") and not local.startswith("//"):
+            f = folder / local.lstrip("/")
+        elif local and ":" not in local and not local.startswith("//"):   # relative to the page (data: and other hosts skipped)
+            f = (folder / name).parent / local
+        else:
+            continue
+        if not f.exists():
+            fail(21, f"icon {h} has no file")
     if "width=device-width" not in p.meta.get("viewport", ""):
         fail(15, "no mobile viewport meta")
     if len(p.raw.encode()) > 300_000:
@@ -185,6 +219,8 @@ def check_site(folder, base, live=False, private=()):
     if not pages:
         return [f"FAIL [0] no .html pages in {folder}"]
     names = {f: f.relative_to(folder).as_posix() for f in pages}
+    # A page with the draft banner (legal pages before Akhil and a lawyer sign off) is private until the banner goes.
+    PRIVATE.update(n for f, n in names.items() if DRAFT_MARK in f.read_text(encoding="utf-8"))
     public = [n for n in names.values() if n not in PRIVATE]
     robots = folder / "robots.txt"
     if not robots.exists():

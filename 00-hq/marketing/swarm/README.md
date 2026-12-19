@@ -27,6 +27,14 @@ best model"*. Research, sources and why 26 and not 60: `research/team-v3-2026-12
   another model family, judges every stage; code checks run first.
 - `swarm.py advance` (no model calls) starts campaigns, hands each finished stage on (a stage may wait for several: the brief waits
   for audience and, for products, competitor notes), runs Stambha, Tula and Kavach, packs the work for legal and fills the outbox.
+- Legal reads only packs, never single stages (4 reviews a day are shared by every world). If Vidhi's own review fails its
+  checks, the same pack goes back to legal once; only real findings count toward the two legal rounds (19 Dec 2026).
+- Before the pack, Lens runs the approve-or-skip queue's own lint on every post (hook, 3 numbered steps, short sentences, the
+  right link). A post the queue would refuse goes back to Kavi once; one that still fails is held in the outbox, never sent
+  to the queue to be thrown away (19 Dec 2026).
+- Launch campaigns (`"prelaunch": true` in products.json, Akhil 19 Dec 2026 "Brief them"): one campaign `M-<product>-launch`
+  is written and legal-checked before go-live. Posts write LINK_HERE (the queue puts the live link in) and name no price;
+  the queue skips them until the product passes the production-grade check. Facts: `00-hq/marketing/launch/`.
 - Campaigns started under crew v2 finish on their own v2 stages (`legacy_stages`), so nothing in flight breaks.
 - The ML agents (`../ml/`) run in `marketing-ml.yml`: trends + timing daily, hook model + learner weekly; all CPU, all free.
 - Shared board: each team appends to `00-hq/knowledge/board/<team>.jsonl`; `BOARD.md` merges them every run.

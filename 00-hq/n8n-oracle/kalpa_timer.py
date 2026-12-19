@@ -44,6 +44,8 @@ def due(t):
         out.append("gold-demo-daily.yml")
     if (t.hour, t.minute) == (6, 35) and t.day % 2 == 0:
         out.append("facts-audit.yml")
+    if (t.hour, t.minute) == (3, 40):  # 09:10 IST: daily CEO job (money note + tasks), after the 08:35 worlds note
+        out.append("ceo-autopilot.yml")
     return out
 
 

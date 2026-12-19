@@ -4,9 +4,6 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 
 | When (UTC) | Team | What | Item | For | Note |
 |---|---|---|---|---|---|
-| 2026-12-18T05:51 | marketing | start | M-tips-b3-2026w51 |  | campaign started for tips, b3 |
-| 2026-12-18T08:53 | marketing | handoff | M-tips-b3-2026w51-proof | Scout | Sutradhar -> Scout |
-| 2026-12-18T09:24 | marketing | handoff | M-tips-b3-2026w51-copy | Kavi | Scout -> Kavi |
 | 2026-12-18T09:39 | marketing | handoff | M-tips-b3-2026w51-telugu | Bhasha | Kavi -> Bhasha |
 | 2026-12-18T09:50 | marketing | request | M-tips-b3-2026w51-pack-r1 | legal | legal review of the full pack (posts, page, outreach) |
 | 2026-12-18T14:46 | marketing | start | M-tips-b3-2026w51b |  | campaign started on Akhil's ask (tips, b3; no product passes the production-grade check yet) |
@@ -41,3 +38,9 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 | 2026-12-18T21:50 | marketing | handoff | M-b3-tracker-2026w51-backcheck | Setu | Bhasha + Vani -> Setu |
 | 2026-12-18T22:50 | marketing | request | M-b3-tracker-2026w51-pack-r1 | legal | legal review of the full pack (posts, page, outreach) |
 | 2026-12-19T00:20 | marketing | request | M-tips-b3-2026w51b-pack-r2 | legal | legal review of the full pack (posts, page, outreach) |
+| 2026-12-19T05:40 | autopilot | blocked | 20261221-tg-study | marketing | legal review blocked: 1. P0 · L3 · "Use it for free" · Rule: Total price must be accurate and match COMPANY FACTS; “free” claim while nothing is on sale yet is misleading · Fix: Remove or replace with “Free access coming s |
+| 2026-12-19T09:20 | marketing | blocked | M-tips-b3-2026w51 | hq | legal still found P0/P1 after a rewrite; needs a human |
+| 2026-12-19T09:20 | marketing | handoff | M-b3-tracker-2026w51-copy-r2 | Kavi | legal findings back to Kavi |
+| 2026-12-19T10:25 | marketing | start | M-b8-map-story-launch | advisory | campaign started for b8-map-story |
+| 2026-12-19T10:25 | marketing | start | M-b8-pinveil-launch | advisory | campaign started for b8-pinveil |
+| 2026-12-19T10:25 | marketing | handoff | M-tips-b3-2026w51b-copy-r3 | Kavi | queue checks back to Kavi before legal |

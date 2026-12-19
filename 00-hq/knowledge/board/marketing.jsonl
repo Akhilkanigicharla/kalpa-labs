@@ -35,3 +35,8 @@
 {"at": "2026-12-18T21:50:29+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b3-tracker-2026w51-backcheck", "to": "Setu", "note": "Bhasha + Vani -> Setu"}
 {"at": "2026-12-18T22:50:42+00:00", "team": "marketing", "kind": "request", "ref": "M-b3-tracker-2026w51-pack-r1", "to": "legal", "note": "legal review of the full pack (posts, page, outreach)"}
 {"at": "2026-12-19T00:20:34+00:00", "team": "marketing", "kind": "request", "ref": "M-tips-b3-2026w51b-pack-r2", "to": "legal", "note": "legal review of the full pack (posts, page, outreach)"}
+{"at": "2026-12-19T09:20:31+00:00", "team": "marketing", "kind": "blocked", "ref": "M-tips-b3-2026w51", "to": "hq", "note": "legal still found P0/P1 after a rewrite; needs a human"}
+{"at": "2026-12-19T09:20:31+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b3-tracker-2026w51-copy-r2", "to": "Kavi", "note": "legal findings back to Kavi"}
+{"at": "2026-12-19T10:25:22+00:00", "team": "marketing", "kind": "start", "ref": "M-b8-map-story-launch", "to": "advisory", "note": "campaign started for b8-map-story"}
+{"at": "2026-12-19T10:25:22+00:00", "team": "marketing", "kind": "start", "ref": "M-b8-pinveil-launch", "to": "advisory", "note": "campaign started for b8-pinveil"}
+{"at": "2026-12-19T10:25:22+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b3-2026w51b-copy-r3", "to": "Kavi", "note": "queue checks back to Kavi before legal"}

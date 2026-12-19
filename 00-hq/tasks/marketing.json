@@ -2761,7 +2761,7 @@
   "kind": "mkt_research",
   "title": "Proof points from the files: M-b8-map-story-launch",
   "details": "Follow your SOP. The first file is the campaign brief; find its proof points in the other files.\nPRODUCT CARD (data): Map Story - Animated vintage-map explainer videos with English, Telugu or Hindi subtitles: a skill for Claude, or a video we make for you. Link: None. It passed Kalpa's production-grade check.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-19T00:00:00Z",
   "campaign": "M-b8-map-story-launch",
   "stage": "proof",
@@ -2776,7 +2776,17 @@
    "00-hq/marketing/launch/map-story-facts.md",
    "00-hq/knowledge/M-b8-map-story-launch-brief.md",
    "08-microapps/README.md"
-  ]
+  ],
+  "updated": "2026-12-19T15:20:35Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b8-map-story-launch-proof.md"
  },
  {
   "id": "M-b3-tracker-2026w51-backcheck-r3",
@@ -2787,7 +2797,7 @@
   "kind": "mkt_check",
   "title": "Meaning check of the Telugu and Hindi posts: M-b3-tracker-2026w51",
   "details": "Follow your SOP. Files: the English posts, the Telugu posts, the Hindi posts. Read each back and mark OK or DRIFT.\nPRODUCT CARD (data): Free exam study tracker - A free study tracker for Telugu state and central exams, in Telugu, English and Hindi. Link: https://kalpalabs.dpdns.org/kits/app/. It passed Kalpa's production-grade check.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-19T00:00:00Z",
   "campaign": "M-b3-tracker-2026w51",
   "stage": "backcheck",
@@ -2801,6 +2811,42 @@
    "00-hq/knowledge/M-b3-tracker-2026w51-copy-r3.md",
    "00-hq/knowledge/M-b3-tracker-2026w51-telugu-r3.md",
    "00-hq/knowledge/M-b3-tracker-2026w51-hindi-r3.md"
+  ],
+  "updated": "2026-12-19T15:21:53Z",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b3-tracker-2026w51-backcheck-r3.md"
+ },
+ {
+  "id": "M-b8-pinveil-launch-proof",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Scout",
+  "playbook": "mkt-researcher",
+  "kind": "mkt_research",
+  "title": "Proof points from the files: M-b8-pinveil-launch",
+  "details": "Follow your SOP. The first file is the campaign brief; find its proof points in the other files.\nPRODUCT CARD (data): PinVeil - A PIN pad that cameras and AI can't read, for kiosks and shared screens. Link: None. It passed Kalpa's production-grade check.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2026-12-19T00:00:00Z",
+  "campaign": "M-b8-pinveil-launch",
+  "stage": "proof",
+  "round": 1,
+  "product": "b8-pinveil",
+  "camp_world": "b8",
+  "topics": [],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-b8-pinveil-launch.md",
+   "00-hq/marketing/launch/pinveil-facts.md",
+   "00-hq/knowledge/M-b8-pinveil-launch-brief.md",
+   "08-microapps/README.md"
   ]
  }
 ]

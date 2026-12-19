@@ -4,14 +4,6 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 
 | When (UTC) | Team | What | Item | For | Note |
 |---|---|---|---|---|---|
-| 2026-12-18T16:29 | marketing | handoff | M-tips-b3-2026w51b-telugu | Bhasha | Kavi -> Bhasha |
-| 2026-12-18T16:29 | marketing | handoff | M-tips-b3-2026w51b-hindi | Vani | Kavi -> Vani |
-| 2026-12-18T16:32 | marketing | handoff | M-b3-tracker-2026w51-competitor | Pratidwandi | Janata -> Pratidwandi |
-| 2026-12-18T17:50 | marketing | handoff | M-tips-b3-2026w51b-backcheck | Setu | Bhasha + Vani -> Setu |
-| 2026-12-18T17:50 | marketing | handoff | M-b3-tracker-2026w51-brief | Sutradhar | Janata + Pratidwandi -> Sutradhar |
-| 2026-12-18T18:05 | marketing | request | M-tips-b3-2026w51b-pack-r1 | legal | legal review of the full pack (posts, page, outreach) |
-| 2026-12-18T18:50 | marketing | handoff | M-b3-tracker-2026w51-proof | Scout | Sutradhar -> Scout |
-| 2026-12-18T19:19 | marketing | handoff | M-tips-b3-2026w51-copy-r2 | Kavi | legal findings back to Kavi |
 | 2026-12-18T19:19 | marketing | handoff | M-b3-tracker-2026w51-hooks | Ankush | Scout -> Ankush |
 | 2026-12-18T19:24 | marketing | handoff | M-b3-tracker-2026w51-copy | Kavi | Ankush -> Kavi |
 | 2026-12-18T19:32 | marketing | request | M-tips-b3-2026w51-pack-r2 | legal | legal review of the full pack (posts, page, outreach) |
@@ -44,3 +36,11 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 | 2026-12-19T15:50 | marketing | handoff | M-b8-map-story-launch-hooks | Ankush | Scout -> Ankush |
 | 2026-12-19T16:20 | marketing | handoff | M-b8-map-story-launch-copy | Kavi | Ankush -> Kavi |
 | 2026-12-19T16:20 | marketing | handoff | M-b8-pinveil-launch-hooks | Ankush | Scout -> Ankush |
+| 2026-12-19T16:50 | marketing | handoff | M-b8-map-story-launch-carousel | Chitra | Kavi -> Chitra |
+| 2026-12-19T16:50 | marketing | handoff | M-b8-map-story-launch-reel | Natya | Kavi -> Natya |
+| 2026-12-19T16:50 | marketing | handoff | M-b8-map-story-launch-image | Rekha | Kavi -> Rekha |
+| 2026-12-19T16:50 | marketing | handoff | M-b8-map-story-launch-telugu | Bhasha | Kavi -> Bhasha |
+| 2026-12-19T16:50 | marketing | handoff | M-b8-map-story-launch-hindi | Vani | Kavi -> Vani |
+| 2026-12-19T16:50 | marketing | handoff | M-b8-map-story-launch-seo | Sutra | Kavi -> Sutra |
+| 2026-12-19T16:50 | marketing | handoff | M-b8-map-story-launch-outreach | Doot | Kavi -> Doot |
+| 2026-12-19T16:50 | marketing | handoff | M-b8-pinveil-launch-copy | Kavi | Ankush -> Kavi |

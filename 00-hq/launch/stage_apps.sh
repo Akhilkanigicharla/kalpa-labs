@@ -9,6 +9,7 @@
 #   /apps/api/webhook (Razorpay), /apps/api/paypal-order, /apps/api/paypal-capture, /apps/api/paypal-webhook (18 Dec 2026, PR 109)
 #   kit-webhook is bundled here too: since 18 Dec it hands app payments to _apps/webhook.mjs, and _apps/ is removed below
 #   @netlify/blobs stays external: Netlify installs it from 00-hq/site/package.json, as for chat.mjs
+#   /pinveil/          PinVeil             (08-microapps/pinveil; free early access, no checkout)
 #   /apps/tokens.css    the Kalpa design tokens for the pay page (copy of 00-hq/design/tokens.css)
 # Only committed files are copied (git archive), never tests, research, design notes, node_modules or per-app netlify.toml.
 set -euo pipefail
@@ -35,4 +36,10 @@ cp "$R/00-hq/design/tokens.css" "$S/apps/tokens.css"
 sed -i 's#https://kalpa-qr.netlify.app/#https://kalpalabs.dpdns.org/apps/qr/#g' "$S/apps/qr/index.html"
 rm -f "$S/apps/qr/sitemap.xml" "$S/apps/qr/robots.txt"
 grep -q '/apps/photo/' "$S/sitemap.xml" || sed -i "s#</urlset>#  <url><loc>https://kalpalabs.dpdns.org/apps/photo/</loc><lastmod>$(date -u +%F)</lastmod></url>\n</urlset>#" "$S/sitemap.xml"
+# PinVeil (A511, live from 19 Dec 2026 under the standing go: free early access, no prices) lives at /pinveil/.
+P="$S/pinveil"; rm -rf "$P"; mkdir -p "$P"
+git archive HEAD 08-microapps/pinveil | tar -x -C "$P" --strip-components=2
+rm -rf "$P/test" "$P/design" "$P/netlify.toml" "$P/package.json" "$P/package-lock.json" "$P/README.md" "$P/404.html" "$P/sitemap.xml" "$P/robots.txt"
+sed -i 's#https://pinveil.netlify.app/#https://kalpalabs.dpdns.org/pinveil/#g' "$P"/*.html "$P/llms.txt"
+grep -q '/pinveil/' "$S/sitemap.xml" || sed -i "s#</urlset>#  <url><loc>https://kalpalabs.dpdns.org/pinveil/</loc><lastmod>$(date -u +%F)</lastmod></url>\n</urlset>#" "$S/sitemap.xml"
 echo "apps staged: $(ls "$S/apps" | tr '\n' ' ')"

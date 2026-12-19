@@ -82,3 +82,11 @@ held 13 older non-autoship commits (111 files differ from live: payments PRs 103
    merge also leaves a PR record.
 
 Details: `00-hq/autoship/README.md` (on the PR branch).
+## PinVeil (A511, 19 Dec 2026)
+Akhil (19 Dec, 4 PM IST): "do everything run automatically and deploy in production". Standing go applies: free early access, no prices, no checkout, no domain.
+Done: code merged (PR 138); live page has no prices ("Free" early access + "Coming soon" tiers, sign-up by email to the business address); `stage_apps.sh` now stages it at `/pinveil/` with canonical/sitemap on kalpalabs.dpdns.org; `pinveil.yml` runs unit + 390 px Chromium tests on every change automatically.
+Steps left (deploy session in the `kalpa-labs` cloud env, the only one that reaches Netlify):
+1. Batch with the next site deploy (deploy_budget.py first): DEPLOY-SITE.md steps 1-3, then `bash 00-hq/launch/stage_apps.sh $S` adds `/pinveil/`. Draft deploy, then `test_tap_sweep.py <draft>/pinveil/`, then `--prod`.
+2. Live check from outside on a phone: `/pinveil/` loads, set a test PIN, unlock in Shuffle, Earphones and Phone Veil; `/pinveil/privacy` and `/pinveil/phone` open.
+3. Add `"pinveil": {"url": "https://kalpalabs.dpdns.org/pinveil/", "checks": ["page","headers","tap"]}` to `00-hq/launch/smoke-targets.json` so the 6-hourly smoke run watches it; add it to the Kalpa Launch checklist in the Kingdom control room.
+Waiting on Akhil: name PinVeil (pinveil.com/.in free on 19 Dec), prices (proposed Free / ₹999 / ₹2,999 a month), domain purchase. Next build: cross-device QR pairing (needs a small relay on the free stack, e.g. Supabase Realtime) + server PIN check.

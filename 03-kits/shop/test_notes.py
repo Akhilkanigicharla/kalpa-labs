@@ -8,7 +8,14 @@ N = importlib.util.module_from_spec(_s); _s.loader.exec_module(N)
 
 def test_only_kits_on_sale_with_checked_notes():
     for kit in N.EXAMS:
-        assert kit in N.S.CFG["official_checked"], kit
+        if kit in N.NOTES_ONLY:  # free notes without a kit: its own three-way check file covers every note
+            import json
+            rows = json.loads((ROOT / N.NOTES_ONLY[kit]).read_text(encoding="utf-8"))
+            assert len(rows) == len(json.loads((N.MEMORY / f"{N.EXAMS[kit][0]}.json").read_text(encoding="utf-8"))["notes"]), kit
+            assert all(r["verdict"] in ("ok", "fix") and r["sources"] for r in rows), kit
+            assert all(r.get("check3", {}).get("verdict") in ("ok", "fix") for r in rows if r["verdict"] == "fix"), kit
+        else:
+            assert kit in N.S.CFG["official_checked"], kit
         assert len(N.notes(kit)) >= 50, kit
 
 
@@ -18,7 +25,8 @@ def test_pages_build_and_carry_no_prices_or_payment(tmp_path):
     for p in pages:
         t = (out / p).read_text(encoding="utf-8")
         body = t.split("<body>", 1)[1]
-        assert not re.search(r"₹\s?\d|/pay/", body.split("<footer")[0]), p  # free notes: no price, no pay button
+        page = re.sub(r'<article class="nt">.*?</article>', "", body.split("<footer")[0], flags=re.S)  # a note may teach a sum (₹1000 at 10%)
+        assert not re.search(r"₹\s?\d|/pay/", page), p  # free notes: no price, no pay button
         assert t.count("<h1") == 1 and 'rel="canonical"' in t and "application/ld+json" in t, p
 
 

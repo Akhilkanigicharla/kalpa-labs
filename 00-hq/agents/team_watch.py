@@ -16,6 +16,9 @@ import datetime, json, os, re, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 WATCH_CAP = {"legal": 4, "advisory": 2}  # per IST day: free-model quota is shared with the 9 worlds
+# Marketing swarm packs get their own lane (19 Dec 2026, money autopilot): on 18 Dec a finished pack waited 15 h because the 4
+# daily legal slots were used before it arrived, so no post could reach Akhil's Post/Skip card. Packs never use those 4 slots.
+PACK_CAP = 2
 MAX_OPEN = 8
 SOURCE_WORLDS = ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8", "hq", "marketing"]  # marketing swarm packs (18 Dec 2026)
 CHECKLIST = "00-hq/agents/legal/CHECKLIST.md"
@@ -89,21 +92,27 @@ def watch(team, day, root=ROOT):
     ids = {t.get("id") for t in queue}
     open_n = sum(1 for t in queue if t.get("status") == "todo")
     prefix = "L-" if team == "legal" else "D-"
-    room = min(WATCH_CAP[team] - made_today(queue, day, prefix), MAX_OPEN - open_n)
+    today = f"{day:%Y-%m-%d}"
+    packs_today = sum(1 for t in queue if t.get("id", "").startswith(prefix) and t.get("pack") and t.get("created", "").startswith(today))
+    room = min(WATCH_CAP[team] - (made_today(queue, day, prefix) - packs_today), MAX_OPEN - open_n)
     added, stamp = [], f"{day:%Y-%m-%d}T00:00:00Z"
-    if room <= 0:
+    pack_room = PACK_CAP - packs_today if team == "legal" else 0
+    if room <= 0 and pack_room <= 0:
         return queue, added, path
     if team == "legal":
+        n_other = n_pack = 0
         for t in legal_candidates(root):
             tid = "L-" + t["id"]
-            if tid in ids or len(added) >= room:
+            pack = bool(t.get("legal_gate"))
+            if tid in ids or (pack and n_pack >= pack_room) or (not pack and n_other >= room):
                 continue
+            n_pack, n_other = n_pack + pack, n_other + (not pack)
             queue.append({"id": tid, "world": "legal", "priority": "P1", "owner": "Vidhi", "playbook": "legal-reviewer", "kind": "legal",
                           "title": f"Legal check of {t['id']} ({t.get('world', '?')}): {t.get('title', '')[:70]}",
                           "details": "Follow your SOP. The first file is the draft to check (written by "
                                      f"{t.get('owner', 'an agent')}); quote its exact words. Nothing is published or sent.",
                           "read": [t["output"], CHECKLIST], "context_chars": 16000, "status": "todo", "created": stamp,
-                          "source_task": t["id"]})
+                          "source_task": t["id"], **({"pack": True} if pack else {})})
             added.append(tid)
     else:
         for cid, ln, text in ceo_decisions(root):

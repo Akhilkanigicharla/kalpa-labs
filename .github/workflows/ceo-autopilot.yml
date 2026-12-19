@@ -1,0 +1,66 @@
+# Money autopilot (19 Dec 2026, Akhil: "company run its self with all the agents even your tokens are out ... only goal to
+# earn money"): Kalpa's daily CEO job on free models. Reads real sales (the checkout's own records in Netlify Blobs), checks
+# which buy pages take money, reads the agent queues and the marketing swarm, gives up to 3 money tasks to the agent teams
+# (agents.yml works them), and sends one money note to Akhil's private Telegram chat. No Claude session, no paid model.
+# Logic + tests: 00-hq/tools/ceo_autopilot.py, 00-hq/tools/sales_ledger.mjs. Map: 00-hq/MONEY-LOOP.md.
+# Started by the Oracle timer daily at 09:10 IST; oracle-backup.yml starts it from GitHub if Oracle misses the slot.
+# Pull requests run the tests, read the live sales and buy pages, and dry-run the decision with no model call; nothing is
+# written or sent.
+name: ceo-autopilot
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ["00-hq/tools/ceo_autopilot.py", "00-hq/tools/test_ceo_autopilot.py", "00-hq/tools/sales_ledger.mjs",
+            "00-hq/tools/test_sales_ledger.mjs", "00-hq/status/money-loop.json", ".github/workflows/ceo-autopilot.yml"]
+permissions: { contents: write, actions: read }
+concurrency: { group: ceo-autopilot, cancel-in-progress: false }
+jobs:
+  ceo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Tests
+        run: |
+          python3 00-hq/tools/test_ceo_autopilot.py
+          npm install --no-save --no-package-lock --no-audit --no-fund @netlify/blobs@11.1.12
+          node --test 00-hq/tools/test_sales_ledger.mjs
+      - name: Read real sales (read-only)
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }}
+        run: |
+          node 00-hq/tools/sales_ledger.mjs > "$RUNNER_TEMP/sales.json"
+          python3 -c "import json,sys; d=json.load(open(sys.argv[1])); print('sales read:', d.get('ok'), len(d.get('sales', [])), 'records;', 'errors:', d.get('errors'))" "$RUNNER_TEMP/sales.json"
+      - name: Dry run (pull requests)
+        if: github.event_name == 'pull_request'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 00-hq/tools/ceo_autopilot.py --sales "$RUNNER_TEMP/sales.json" --dry-run
+      - name: Decide on free models and send the money note
+        if: github.event_name != 'pull_request'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CEO_CHAT_ID: ${{ vars.CEO_CHAT_ID || '1905524851' }}
+        run: python3 00-hq/tools/ceo_autopilot.py --sales "$RUNNER_TEMP/sales.json" --decide-to "$RUNNER_TEMP/picks.json"
+      - name: Give the tasks to the agent teams
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "Akhilkanigicharla"
+          git config user.email "84580207+Akhilkanigicharla@users.noreply.github.com"
+          echo "applying the picks on the newest main (3 tries; the agents push queues too)"
+          for i in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 00-hq/tools/ceo_autopilot.py --apply "$RUNNER_TEMP/picks.json"
+            git add 00-hq/tasks/*.json 00-hq/log/ceo 00-hq/status/money.json
+            git diff --cached --quiet && { echo "nothing new to save"; exit 0; }
+            git commit -q -m "ceo-autopilot: money note + tasks $(TZ=Asia/Kolkata date +%F)"
+            git push -q origin HEAD:main && exit 0
+            sleep $((i * 15))
+          done; exit 1

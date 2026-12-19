@@ -639,15 +639,24 @@
   "owner": "Pixel",
   "title": "Weekly: 3 customer-visible improvements for 04-extensions",
   "details": "From the UX check and README, pick 3 improvements a real customer on a 390 px phone would notice (clearer copy, empty/loading/error states, fewer taps, Telugu/Hindi support). Each: what to change, where, and how to test it on a phone. No new colours or fonts (Kalpa design system).",
-  "status": "todo",
+  "status": "review",
   "read": [
    "04-extensions/design/ux-check.md",
    "04-extensions/README.md"
   ],
   "created": "2026-12-20T00:00:00Z",
   "recurring": "enhance",
-  "updated": "2026-12-19T23:22:41Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-19T23:51:52Z",
+  "kind": "indic",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b4-enhance-20261220.md"
  },
  {
   "id": "R-b4-outreach-20261220",

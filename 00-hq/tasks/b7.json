@@ -633,16 +633,18 @@
   ],
   "created": "2026-12-20T00:00:00Z",
   "recurring": "goldfish",
-  "updated": "2026-12-19T20:21:12Z",
+  "updated": "2026-12-19T20:50:30Z",
   "kind": "review",
-  "model": "gemini-3.8-flash",
-  "vmodel": "facts_check",
-  "lint_last": [
-   "price ₹5,000 is not in the price files or the repo files given"
-  ],
-  "tries": 1,
-  "vigil_notes": "FIX:\n- price ₹5,000 is not in the price files or the repo files given",
-  "last_error": "no model answered"
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "tries": 2,
+  "vigil_notes": "FIX:\n- Stop-loss and daily loss cap percentages are invented; mark as UNVERIFIED or remove specific numbers.\n- \"10K demo\" and \"0.01 lot\" specifics are not in the repo; mark UNVERIFIED or generalize.\n- API rate limits (5 req/sec) and brute-force rules are invented; mark UNVERIFIED.\n- Line references (12-15, 18-22, etc.) do not match the provided PLAN.md content; verify against actual file.\n- \"90 days paper trading\" is in the repo, but the \"≤ 2% drawdown\" condition is invented; mark UNVERIFIED.",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 3,
+   "complete": 3,
+   "rules": 4
+  }
  },
  {
   "id": "R-b7-security-20261220",

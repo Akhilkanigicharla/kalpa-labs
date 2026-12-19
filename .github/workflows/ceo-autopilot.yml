@@ -4,13 +4,13 @@
 # (agents.yml works them), and sends one money note to Akhil's private Telegram chat. No Claude session, no paid model.
 # Logic + tests: 00-hq/tools/ceo_autopilot.py, 00-hq/tools/sales_ledger.mjs. Map: 00-hq/MONEY-LOOP.md.
 # Started by the Oracle timer daily at 09:10 IST; oracle-backup.yml starts it from GitHub if Oracle misses the slot.
-# Pull requests run the tests, read the live sales and buy pages, and dry-run the decision with no model call; nothing is
+# Pull requests run the tests, read the live sales and buy pages, and dry-run the decision (one free model call); nothing is
 # written or sent.
 name: ceo-autopilot
 on:
   workflow_dispatch:
   pull_request:
-    paths: ["00-hq/tools/ceo_autopilot.py", "00-hq/tools/test_ceo_autopilot.py", "00-hq/tools/sales_ledger.mjs",
+    paths: ["00-hq/tools/ceo_autopilot.py", "00-hq/tools/test_ceo_autopilot.py", "00-hq/tools/sales_ledger.mjs", "00-hq/tools/test_no_claude_runtime.py",
             "00-hq/tools/test_sales_ledger.mjs", "00-hq/status/money-loop.json", ".github/workflows/ceo-autopilot.yml"]
 permissions: { contents: write, actions: read }
 concurrency: { group: ceo-autopilot, cancel-in-progress: false }
@@ -34,10 +34,13 @@ jobs:
         run: |
           node 00-hq/tools/sales_ledger.mjs > "$RUNNER_TEMP/sales.json"
           python3 -c "import json,sys; d=json.load(open(sys.argv[1])); print('sales read:', d.get('ok'), len(d.get('sales', [])), 'records;', 'errors:', d.get('errors'))" "$RUNNER_TEMP/sales.json"
-      - name: Dry run (pull requests)
+      - name: Dry run (pull requests; asks the free model once, writes and sends nothing)
         if: github.event_name == 'pull_request'
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python3 00-hq/tools/ceo_autopilot.py --sales "$RUNNER_TEMP/sales.json" --dry-run
       - name: Decide on free models and send the money note
         if: github.event_name != 'pull_request'

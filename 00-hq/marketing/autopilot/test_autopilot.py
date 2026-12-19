@@ -124,6 +124,35 @@ class Base(unittest.TestCase):
         ap.save(ap.STATE, st)
 
 
+class Bio(Base):
+    def run_bio(self, desc):
+        self.pick_channel()
+        calls = []
+        def fake(method, tok, **kw):
+            calls.append((method, kw))
+            if method == "getChat":
+                return {"description": calls[-2][1]["description"] if len(calls) > 1 and calls[-2][0] == "setChatDescription" else desc}
+            return True
+        keep = ap.tg
+        ap.tg = fake
+        try:
+            return ap.bio({"TELEGRAM_BOT_TOKEN": "t"}), calls
+        finally:
+            ap.tg = keep
+
+    def test_adds_only_the_terms_link_and_keeps_the_rest(self):
+        out, calls = self.run_bio("Study tips in Telugu and English.")
+        sets = [kw for m, kw in calls if m == "setChatDescription"]
+        self.assertEqual(sets[0]["description"], "Study tips in Telugu and English.\n" + ap.BIO_LINE)
+        self.assertEqual(out, "added the terms page link")
+
+    def test_no_change_when_already_linked_or_too_long(self):
+        self.assertEqual(self.run_bio("x " + ap.TERMS_URL)[0], "already links to the terms page")
+        out, calls = self.run_bio("y" * 240)
+        self.assertIn("255", out)
+        self.assertFalse([m for m, _ in calls if m == "setChatDescription"])
+
+
 class Gate(Base):
     def test_unchecked_products_are_never_promoted(self):
         for pid in json.loads(ap.PRODUCTS.read_text())["products"]:
@@ -546,6 +575,20 @@ class Outbox(Base):
         self.assertEqual(made[0]["channels"], ["telegram"])
         self.assertEqual(made[0]["status"], "draft")
         self.assertEqual(ap.plan(3, ask=lambda m: TIP), [], "never imported twice")
+
+    def test_launch_post_waits_for_the_check_then_gets_the_live_link(self):
+        launch = ("Lost your tabs after a browser crash?\n1. Add Tab Lifeboat to Chrome.\n2. It saves your tabs and groups.\n"
+                  "3. Restore them in one tap after a crash.\nLINK_HERE")
+        ap.OUTBOX.write_text(json.dumps({"posts": [
+            {"id": "M-b4-tab-lifeboat-launch-en1", "campaign": "M-b4-tab-lifeboat-launch", "product": "b4-tab-lifeboat",
+             "world": "b4", "kind": "product", "lang": "en", "channels": ["telegram"], "text": launch, "legal": "L-x"}]}))
+        self.assertEqual(ap.plan(2, ask=lambda m: TIP), [], "not live yet: the launch post waits")
+        self.pass_product("b4-tab-lifeboat")
+        made = ap.plan(2, ask=lambda m: TIP)
+        self.assertEqual(len(made), 1)
+        self.assertIn("https://kalpalabs.dpdns.org/x/", made[0]["text"])
+        self.assertNotIn("LINK_HERE", made[0]["text"])
+        self.assertEqual(made[0]["problems"], [], "the filled-in link passes the product-link lint")
 
 
 class Files(unittest.TestCase):

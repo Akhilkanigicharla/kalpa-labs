@@ -1,3 +1,5 @@
+html{scroll-padding-bottom:80px}
+body{padding-bottom:72px}
 /* Kalpa Map Story pages (b8, 19 Dec 2026). Kalpavruksha tokens (tokens.css, copied from 00-hq/design), site fonts (OFL),
    world b8 colour = --accent. 390 px first; light + dark from the tokens. No new palette or font. */
 @font-face{font-family:"Rozha One";src:url(/fonts/rozha-one-latin-400-normal.woff) format("woff");font-display:swap}
@@ -10,8 +12,6 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.55 var(--f-body)}
 a{color:var(--accent)}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.skip{position:absolute;left:-999px;top:8px;background:var(--panel);padding:8px 12px;border-radius:var(--r-s)}
-.skip:focus{left:8px;z-index:9}
 header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
 .top-in{max-width:960px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{font:400 20px/1 var(--f-display);color:var(--fg);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}

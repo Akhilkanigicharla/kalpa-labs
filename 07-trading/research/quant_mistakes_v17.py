@@ -174,6 +174,12 @@ def main(path, out_dir=None):
     a = A.account(t, None, False, False)
     res, d = diagnose(a, m.close.resample("1D").last().dropna(), list(Q.LOWER))
     res["check_vs_min_lot_v17"] = A.score(a)["usd"]
+    #--- D9 (T0071, written before its result): the same v1.7 account with every EMT M5 trade removed (one config, no search)
+    b = A.account(t[t.name != "EMT M5"].reset_index(drop=True), None, False, False); sb = A.score(b); sa = A.score(a)
+    res["D9_without_emt_m5"] = {k: dict(trades=x["trades"], usd=x["usd"], max_dd=x["max_dd"], worst_day=x["worst_day"],
+                                         last_12m=round(float(y[(y.skip == "") & (y.t_in >= y.t_in.max() - pd.Timedelta(days=365))].usd.sum()), 0),
+                                         years={int(yy): round(float(g[g.skip == ""].usd.sum()), 0) for yy, g in y.groupby(y.t_in.dt.year)})
+                                for k, x, y in (("v1.7", sa, a), ("v1.7 without EMT M5", sb, b))}
     (out / "quant-mistakes-v17-2026-12-19.json").write_text(json.dumps(res, indent=1, default=str))
     keep = d[d.t_in >= "2026-09-01"][["t_in", "t_out", "name", "entry", "stop", "r", "lot", "usd"]].rename(columns={"name": "strategy"})
     keep.to_csv(out / "v17-replay-trades-2026-09-01.csv", index=False, float_format="%.4f")

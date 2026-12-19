@@ -107,6 +107,8 @@ Count over rows 1–54: ADOPT 13 (Scrapling, Presenton, HyperFrames, PostHog, Re
 
 ## 3. Vetting notes and red flags (per tool)
 
+**Rechecked 19 Dec 2026 (reel A510):** Impeccable (#34) now asks before telemetry and `DO_NOT_TRACK=1` turns it off; its detector is proposed for ui-audit.yml (waits on Akhil). taste-skill (#33/#57) stays TRY LATER. Playwright MCP (#40) unchanged. New: Vercel Web Interface Guidelines (adopted as a skill) and the DESIGN.md format (our own file). See `00-hq/research/reel-design-plugins-2026-12-19.md`.
+
 These are the findings behind each verdict. Each claim is the project's own README unless said otherwise.
 
 **Light Claude-side tools (a)**

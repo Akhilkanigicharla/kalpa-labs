@@ -14,6 +14,7 @@ Copied unmodified on 18 Oct 2026 with `npx skills add … --copy` (telemetry off
 | Agent-Reach CLI (not copied; used by `00-hq/agents/reach.py` and video-watch) | https://github.com/Panniantong/Agent-Reach release `v1.6.1`, `agent-reach.zip` sha256 `51443d733bcb26064262442083a8f8abf6ba5e3e7df54beebafe98c88be04a60`; repo main last commit 2026-11-08 (reviewed 11 Nov 2026). Installed only in CI, in its own venv with `--no-deps` + pinned requests/loguru/PyYAML/yt-dlp (Unlicense)/yt-dlp-ejs, so yt-dlp's GPL extra `mutagen` is never installed. The PyPI package named `agent-reach` is a different project: never install it by name. | MIT, (c) 2025 Agent Eyes |
 | make-interfaces-feel-better | https://github.com/jakubkrehel/make-interfaces-feel-better (commit `35545ea`, skills folder copied unmodified 13 Nov 2026 without `agents/openai.yaml`) | MIT, (c) 2026 Jakub Krehel |
 | animate, animate-expo, break-ui, emil-design-eng, mobile-native, pick-ui-library, prototype, review-animations | https://github.com/emilkowalski/skills | MIT, (c) 2026 Emil Kowalski |
+| web-interface-guidelines | https://github.com/vercel-labs/web-interface-guidelines (commit `434b7f9`, `command.md` copied unmodified to `references/command.md` 19 Dec 2026, sha256 in its `SOURCE.txt`; `SKILL.md` and `KALPA.md` are ours, because the wrapper in vercel-labs/agent-skills has no licence) | MIT, (c) 2025 Vercel Labs |
 
 Plugin (not copied, loaded by Claude Code): HyperFrames `hyperframes@hyperframes`, https://github.com/heygen-com/hyperframes, Apache-2.0, pinned to tag `v0.8.169` in `.claude/settings.json`. Skills only, no hooks or MCP servers. When a skill says `npx hyperframes@latest`, use `npx hyperframes@0.8.169` instead.
 
@@ -149,6 +150,34 @@ Agent-Reach (11 Nov 2026): **no-login channels only.** Allow-list in `00-hq/agen
 MIT License
 
 Copyright (c) 2026 Jakub Krehel
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+---
+
+## LICENSE: vercel-labs/web-interface-guidelines
+
+```
+MIT License
+
+Copyright (c) 2025 Vercel Labs
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

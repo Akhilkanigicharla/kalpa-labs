@@ -41,3 +41,4 @@
 {"at": "2026-12-19T10:25:22+00:00", "team": "marketing", "kind": "start", "ref": "M-b8-pinveil-launch", "to": "advisory", "note": "campaign started for b8-pinveil"}
 {"at": "2026-12-19T10:25:22+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b3-2026w51b-copy-r3", "to": "Kavi", "note": "queue checks back to Kavi before legal"}
 {"at": "2026-12-19T10:29:29+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-map-story-launch-competitor", "to": "Pratidwandi", "note": "Janata -> Pratidwandi"}
+{"at": "2026-12-19T10:38:47+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-pinveil-launch-competitor", "to": "Pratidwandi", "note": "Janata -> Pratidwandi"}

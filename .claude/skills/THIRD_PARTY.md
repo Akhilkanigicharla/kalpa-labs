@@ -14,6 +14,8 @@ Copied unmodified on 18 Oct 2026 with `npx skills add … --copy` (telemetry off
 | Agent-Reach CLI (not copied; used by `00-hq/agents/reach.py` and video-watch) | https://github.com/Panniantong/Agent-Reach release `v1.6.1`, `agent-reach.zip` sha256 `51443d733bcb26064262442083a8f8abf6ba5e3e7df54beebafe98c88be04a60`; repo main last commit 2026-11-08 (reviewed 11 Nov 2026). Installed only in CI, in its own venv with `--no-deps` + pinned requests/loguru/PyYAML/yt-dlp (Unlicense)/yt-dlp-ejs, so yt-dlp's GPL extra `mutagen` is never installed. The PyPI package named `agent-reach` is a different project: never install it by name. | MIT, (c) 2025 Agent Eyes |
 | make-interfaces-feel-better | https://github.com/jakubkrehel/make-interfaces-feel-better (commit `35545ea`, skills folder copied unmodified 13 Nov 2026 without `agents/openai.yaml`) | MIT, (c) 2026 Jakub Krehel |
 | animate, animate-expo, break-ui, emil-design-eng, mobile-native, pick-ui-library, prototype, review-animations | https://github.com/emilkowalski/skills | MIT, (c) 2026 Emil Kowalski |
+| unslop | https://github.com/heydamir/unslop (first copied `a6f121e` on 8 Nov 2026; refreshed to `7b01aa9` on 19 Dec 2026, skills/unslop unmodified; Kalpa rules in `KALPA.md`) | CC BY 4.0, Damir Sokolovsky: keep the credit in copies and anything public made with it |
+| logo-design | https://github.com/kaankiziltug/logo-design-skill (commit `9e92d67`, v1.4.5, skills/logo-design copied unmodified 19 Dec 2026 **without** `assets/library/svg/`: those 1,432 logos are other companies' trademarks, git-ignored, fetched only by `00-hq/tools/logo_library.sh`; Kalpa rules in `KALPA.md`) | MIT, (c) 2026 kaankiziltug (skill text, scripts, templates, catalog data only) |
 | web-interface-guidelines | https://github.com/vercel-labs/web-interface-guidelines (commit `434b7f9`, `command.md` copied unmodified to `references/command.md` 19 Dec 2026, sha256 in its `SOURCE.txt`; `SKILL.md` and `KALPA.md` are ours, because the wrapper in vercel-labs/agent-skills has no licence) | MIT, (c) 2025 Vercel Labs |
 
 Plugin (not copied, loaded by Claude Code): HyperFrames `hyperframes@hyperframes`, https://github.com/heygen-com/hyperframes, Apache-2.0, pinned to tag `v0.8.169` in `.claude/settings.json`. Skills only, no hooks or MCP servers. When a skill says `npx hyperframes@latest`, use `npx hyperframes@0.8.169` instead.
@@ -169,6 +171,16 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+---
+
+## LICENSE: heydamir/unslop
+
+Creative Commons Attribution 4.0 International, full text in `.claude/skills/unslop/LICENSE`. Credit: unslop by Damir Sokolovsky (https://github.com/heydamir/unslop).
+
+## LICENSE: kaankiziltug/logo-design-skill
+
+MIT, full text in `.claude/skills/logo-design/LICENSE`; the trademark notice is `.claude/skills/logo-design/TRADEMARKS.md`.
 
 ---
 

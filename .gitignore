@@ -49,3 +49,6 @@ graft/
 00-hq/site/apps/pay/
 00-hq/site/apps/stand/
 00-hq/site/apps/tokens.css
+
+# logo-design reference logos are other companies' trademarks: fetch with 00-hq/tools/logo_library.sh, never commit (19 Dec 2026)
+.claude/skills/logo-design/assets/library/svg/

@@ -27,7 +27,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run build
-      - run: pip install pillow==12.3.0
+      - run: pip install pillow==13.0.0
       - run: node ../design/directions/render.mjs --shots   # v2.6: the two design directions for Akhil to pick
       - run: node tests/e2e/store.e2e.mjs
       - run: node tests/e2e/screens.e2e.mjs

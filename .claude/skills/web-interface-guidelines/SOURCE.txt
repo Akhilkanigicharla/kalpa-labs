@@ -1,0 +1,3 @@
+vercel-labs/web-interface-guidelines 434b7f91364665f2f733b310ec54809bf8f37937 (command.md copied unmodified to references/command.md + LICENSE, 2026-12-19). MIT, (c) 2025 Vercel Labs (https://github.com/vercel-labs/web-interface-guidelines).
+references/command.md sha256 d246b026f4f29b5823a9cc857f9edf3d2507002e055e32040cadeaf3b38e0234 (same hash Vercel pins in vercel-labs/agent-skills skills/web-design-guidelines/SKILL.md).
+SKILL.md and KALPA.md are Kalpa's own. Vercel's wrapper in vercel-labs/agent-skills was NOT copied: that repo has no licence file (checked 19 Dec 2026).

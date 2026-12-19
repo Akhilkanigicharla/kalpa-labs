@@ -14,7 +14,8 @@ function page(file = "index.html", hash = "") {
   const dom = new JSDOM(read(file), { url: "https://pinveil.test/" + (file === "index.html" ? "" : file.replace(".html", "")) + hash, runScripts: "outside-only", pretendToBeVisual: true });
   const w = dom.window;
   Object.defineProperty(w, "crypto", { value: webcrypto });
-  w.BroadcastChannel = class extends BroadcastChannel { constructor(n) { super(n); this.unref(); } }; // unref: open channels must not keep the test run alive
+  const chans = [];  // closed with the window, so no message lands in a closed page
+  w.BroadcastChannel = class extends BroadcastChannel { constructor(n) { super(n); this.unref(); chans.push(this); } };
   w.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
   w.TextEncoder = TextEncoder;
   const spoken = [];
@@ -22,7 +23,7 @@ function page(file = "index.html", hash = "") {
   w.SpeechSynthesisUtterance = function (t) { this.text = t; };
   const scripts = [...w.document.querySelectorAll("script[src]")].map((s) => s.getAttribute("src")).filter((s) => s.startsWith("src/"));
   for (const s of scripts) w.eval(read(s));
-  return { w, d: w.document, spoken, close: () => w.close() };
+  return { w, d: w.document, spoken, close: () => { chans.forEach((c) => c.close()); w.close(); } };
 }
 const keys = (pad) => [...pad.querySelectorAll(".pv-key[data-slot]")];
 const tapDigit = (pad, digit) => keys(pad).find((k) => k.textContent === digit).click();
@@ -37,6 +38,8 @@ test("shuffle: labels move after every tap, typed PIN comes out in the done even
   assert.strictEqual(got, "4071");
   assert.strictEqual(new Set(layouts).size, 4, "a new layout for each tap");
   assert.ok(keys(pad).every((k) => k.disabled), "full pad is locked until reset");
+  const msg = d.getElementById("msg");
+  for (let i = 0; i < 100 && !/saved/.test(msg.textContent); i++) await tick(50);  // let the page finish hashing first
   close();
 });
 

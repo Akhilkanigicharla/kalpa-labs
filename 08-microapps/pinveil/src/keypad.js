@@ -190,6 +190,8 @@
       info.textContent = "Tap the same spot on the big screen. " + m.count + " of " + m.length + " entered.";
     };
     chan.postMessage({ t: "hello" });
-    return function () { chan.close(); };
+    var stop = function () { chan.close(); window.removeEventListener("pagehide", stop); };
+    window.addEventListener("pagehide", stop);  // leaving the page ends the pairing
+    return stop;
   };
 })();

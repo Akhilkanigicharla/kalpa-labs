@@ -38,7 +38,7 @@ Status is for the public site (`00-hq/site`). Items that only matter where there
 | 30 | SQL Injection | no SQL on site | BotBhai |
 | 31 | XSS (Cross-Site Scripting) | textContent only; 404 hostile-address test | done |
 | 32 | CSRF | - | n/a no cookies on site |
-| 33 | Dependency Vulnerabilities | HQ site: 1 pinned dependency (`@netlify/blobs`); `00-hq/tools/dep_audit.py` audits every package-lock.json in CI, high/critical fails | done |
+| 33 | Dependency Vulnerabilities | HQ site: 1 pinned dependency (`@netlify/blobs`); `00-hq/tools/dep_audit.py` audits every package-lock.json in CI, high/critical fails; `00-hq/tools/py_dep_audit.py` (A504, 19 Dec 2026) audits every requirements*.txt tree and every pinned `pip install` in workflows with pip-audit, any known hole fails unless `py_dep_allow.json` lists it with a reason and an end date | done |
 | 34 | Principle of Least Privilege | - | all worlds |
 | 35 | Race Conditions | - | BotBhai bookings |
 | 36 | Connection Pooling | - | BotBhai |
@@ -175,3 +175,7 @@ Machine rules run in `eng_check.py` (row "Pen-test attacks", every world, every 
 | 141 | XXE file read | outside XML goes through `defusedxml` or lxml with `resolve_entities=False` (lxml ≥ 6.1.0, CVE-2026-41066); Python's ElementTree is used only on fixed trusted feeds | eng_check XXE-ENTITIES (FAIL) |
 | 142 | WebSocket hijacking (CWE-1385) | a WebSocket server checks Origin against an allow-list and signs in before the upgrade | eng_check WS-ORIGIN (FAIL); none today |
 | 143 | Unicode username takeover (Spotify, 2013) | a name or email that identifies a person is canonicalised once (trim, lowercase, NFKC) and must equal its own canonical form; recovery uses the stored address, never the typed one | manual (no usernames today; emails come from verified payment pages) |
+
+### Checked 19 Dec 2026: Akhil's reel "10 things to tell Claude before you ship your app" (Braxton Bruzzy, Facebook)
+Each of the ten prompts was matched to the rows above; one gap was found and closed (A504). Note: `00-hq/research/reel-ship-security-2026-12-19.md`.
+1 hide API keys → 4, 98, 101 · 2 protect admin routes → 5, 6 (+ eng_check login row) · 3 proper authentication → 5, 127, 131 · 4 users see only their own data → 6, 89, 97, 135 · 5 lock down the database → 97, 123, 135, 30 · 6 rate limiting → 2 · 7 validate every input → 7, 31, 39 · 8 leaked secrets in git → quality.yml gitleaks (whole history) + TruffleHog (new commits) · 9 update risky dependencies → 33, **was npm only; now Python too (A504)** · 10 full security audit → 124–143 pen-test rows, Nuclei weekly (A179), AgentShield, ZAP (A313).

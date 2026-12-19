@@ -198,6 +198,36 @@ class Pipeline(Base):
         self.assertTrue(all(t.get("priority") for t in self.q()), "every saved row has a priority")
         self.assertEqual(swarm.load(swarm.OUTBOX, {"posts": []})["posts"], [])
 
+    def test_failed_legal_review_retries_the_same_pack_once(self):
+        pack = self.run_tips_to_pack()
+        self.legal(pack["id"], "", status="rejected")       # the reviewer's own answer failed Vigil 3 times
+        swarm.advance(self.day)
+        q = self.q()
+        retry = [t for t in q if t.get("stage") == "pack"]
+        self.assertEqual([t["id"] for t in retry], [pack["id"] + "-retry"], "same pack goes back to legal")
+        self.assertTrue(retry[0]["legal_gate"] and retry[0]["output"] == pack["output"] and retry[0].get("priority"))
+        self.assertFalse(any(t["id"].endswith("-copy-r2") for t in q), "no rewrite for a failed review")
+        self.legal(retry[0]["id"], "Findings: none\nLawyer read: none needed")
+        swarm.advance(self.day)
+        self.assertTrue(any(t.get("stage") == "cleared" for t in self.q()))
+
+    def test_failed_review_does_not_use_up_a_legal_round(self):
+        pack = self.run_tips_to_pack()
+        self.legal(pack["id"], "", status="rejected")
+        swarm.advance(self.day)
+        self.legal(pack["id"] + "-retry", "", status="rejected")   # second failure: rewrite, as before
+        swarm.advance(self.day)
+        self.assertTrue(any(t["id"].endswith("-copy-r2") for t in self.q()))
+        for stage, text in [("copy", EN), *TIPS_FLOW[5:]]:
+            self.finish(stage, text)
+            swarm.advance(self.day)
+        pack2 = [t for t in self.q() if t.get("stage") == "pack"][0]
+        self.legal(pack2["id"], "Findings:\n1. P1 · L3 · \"sure shot\" · Fix: drop it")
+        swarm.advance(self.day)
+        q = self.q()
+        self.assertFalse(any(t.get("stage") == "stopped" for t in q), "first real verdict: one rewrite left")
+        self.assertTrue(any(t["id"].endswith("-copy-r3") for t in q))
+
     def test_needs_lawyer_blocks(self):
         pack = self.run_tips_to_pack()
         self.legal(pack["id"], "Findings: none\nLawyer read: NEEDS LAWYER - mentions a real person")

@@ -416,6 +416,20 @@ def legal_result(pack_id, legal_queue):
     return ("blocked" if FINDING.search(text) or lawyer else "clear"), text
 
 
+def legal_reviews(stages, legal_queue):
+    """How many of this campaign's packs got a real legal verdict (findings), not a failed review. A campaign stops
+    after LEGAL_ROUNDS of these; a review that failed its own checks does not count against the posts."""
+    by_id = {x.get("id"): x for x in legal_queue}
+    n = 0
+    for t in stages.values():
+        if not t.get("legal_gate"):
+            continue
+        verdict = t.get("legal") or ("failed" if by_id.get(f"L-{t['id']}", {}).get("status") == "rejected" else
+                                     "blocked" if t.get("stage", "").endswith("-old") else "")
+        n += verdict == "blocked"
+    return n
+
+
 def parse_posts(text):
     """[(n, lang, channels, body)] from a POST-format file."""
     heads = list(POST_HEAD.finditer(text or ""))
@@ -612,9 +626,22 @@ def advance(day, dry=False):
                      "created": f"{day:%Y-%m-%d}T00:00:00Z"})
                 if not dry:
                     board_post("marketing", "result", cid, f"legal clear; {n} posts sent to the approval queue", to="autopilot")
+            elif state == "failed" and not pack["id"].endswith("-retry"):
+                # The legal reviewer's own answer failed its checks (19 Dec 2026: Vidhi misplaced a finding 3 times on the
+                # tips pack). That says nothing about the posts, so the same pack goes back to legal once instead of
+                # a full rewrite that would also use up one of the two legal rounds.
+                round_ = pack.get("round", 1)
+                pack["stage"], pack["legal"] = f"pack-r{round_}-legalfail", "failed"
+                add({**{k: pack[k] for k in ("world", "priority", "owner", "kind", "title", "output", "campaign", "round",
+                                             "product", "camp_world") if k in pack},
+                     "id": f"{pack['id']}-retry", "status": "review", "legal_gate": True, "stage": "pack",
+                     "created": f"{day:%Y-%m-%d}T00:00:00Z", "updated": f"{day:%Y-%m-%d}T00:00:00Z"})
+                if not dry:
+                    board_post("marketing", "request", f"{pack['id']}-retry", "legal review again: the first review failed its own checks", to="legal")
             elif state in ("blocked", "failed"):
                 round_ = pack.get("round", 1)
-                if round_ >= LEGAL_ROUNDS:
+                pack["legal"] = state
+                if legal_reviews(stages, legal_q) >= LEGAL_ROUNDS:
                     add({"id": f"{cid}-stopped", "world": "marketing", "priority": "P2", "status": "done", "campaign": cid, "stage": "stopped",
                          "crew_version": crew().get("version", 1), "owner": "Vidhi", "title": f"Stopped after {round_} legal reviews: needs a human ({cid})",
                          "created": f"{day:%Y-%m-%d}T00:00:00Z"})

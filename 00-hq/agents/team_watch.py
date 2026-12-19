@@ -44,6 +44,9 @@ def legal_candidates(root):
             path = t.get("output") or ""
             if t.get("status") != "review" or not path or not os.path.isfile(os.path.join(root, path)):
                 continue
+            if t.get("campaign") and not t.get("legal_gate"):
+                continue  # a marketing swarm stage: legal reads it inside its campaign's pack (19 Dec 2026: two of the
+                          # four daily legal reviews went to single stages while three packs waited)
             if t.get("legal_gate") or t.get("kind") == "copy" or (t.get("kind") not in ("code", "extract") and PUBLIC.search(t.get("title", ""))):
                 out.append(t)
     # Marketing swarm packs first (18 Dec 2026): nothing of theirs reaches Akhil's approve-or-skip queue without this review.

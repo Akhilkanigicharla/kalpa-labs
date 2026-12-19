@@ -100,6 +100,8 @@ q = [{"id": f"K{i}", "world": "b1", "status": "review", "output": f"00-hq/knowle
       "updated": f"2026-12-1{i}T00:00:00Z"} for i in range(6)]
 q.append({"id": "C1", "world": "b1", "status": "review", "output": "00-hq/knowledge/K0.md", "kind": "code", "title": "Fix the post parser", "updated": "2026-12-19"})
 q.append({"id": "T1", "world": "b1", "status": "todo", "kind": "copy", "title": "Post later"})
+q.append({"id": "M-x-copy", "world": "b1", "status": "review", "output": "00-hq/knowledge/K0.md", "kind": "mkt_copy", "campaign": "M-x",
+          "title": "Post copy for a campaign", "updated": "2026-12-19T00:00:00Z"})  # a swarm stage: legal reads it in the pack
 json.dump(q, open(os.path.join(root, "00-hq/tasks/b1.json"), "w"))
 open(os.path.join(root, "00-hq/ROADMAP.md"), "w").write(
     "## CEO queue\n- [ ] **C7** b4 · (2 min, decide) price for `x/a.md` pick one\n- [x] **C8** b4 · (decide) done already\n"
@@ -107,7 +109,7 @@ open(os.path.join(root, "00-hq/ROADMAP.md"), "w").write(
 os.makedirs(os.path.join(root, "x")); open(os.path.join(root, "x/a.md"), "w").write("a")
 day = datetime.date(2026, 12, 13)
 queue, added, _ = W.watch("legal", day, root)
-t("legal watch takes newest public drafts first, up to 4 a day, never code or unfinished tasks",
+t("legal watch takes newest public drafts first, up to 4 a day, never code, unfinished tasks or swarm stages",
   added == ["L-K5", "L-K4", "L-K3", "L-K2"] and all(x["kind"] == "legal" and x["read"][1] == W.CHECKLIST for x in queue))
 json.dump(queue, open(os.path.join(root, "00-hq/tasks/legal.json"), "w"))
 _, again, _ = W.watch("legal", day, root)

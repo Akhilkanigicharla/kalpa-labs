@@ -2446,7 +2446,7 @@
   "playbook": "product-manager",
   "kind": "reasoning",
   "context_chars": 20000,
-  "updated": "2026-12-19T18:53:08Z",
-  "last_error": "vigil unavailable"
+  "updated": "2026-12-19T19:21:46Z",
+  "last_error": "no model answered"
  }
 ]

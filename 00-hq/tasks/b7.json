@@ -618,5 +618,40 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/R-b7-desk-technicals-20261218.md"
+ },
+ {
+  "id": "R-b7-goldfish-20261220",
+  "world": "b7",
+  "priority": "P2",
+  "owner": "Goldfish",
+  "title": "Weekly goldfish review of the trading PLAN.md (risk rules first)",
+  "details": "Read PLAN.md cold. Check stop-loss, daily loss cap and demo-before-real rules are clear. List up to 7 gaps with line refs and one-line fixes. Never suggest trades.",
+  "status": "todo",
+  "read": [
+   "07-trading/PLAN.md",
+   "07-trading/README.md"
+  ],
+  "created": "2026-12-20T00:00:00Z",
+  "recurring": "goldfish",
+  "updated": "2026-12-19T18:54:08Z",
+  "last_error": "no model answered"
+ },
+ {
+  "id": "R-b7-security-20261220",
+  "world": "b7",
+  "priority": "P1",
+  "owner": "Guard",
+  "title": "Weekly security + engineering review of 07-trading (from its eng-check)",
+  "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
+  "status": "todo",
+  "read": [
+   "07-trading/design/eng-check.md",
+   "07-trading/README.md"
+  ],
+  "created": "2026-12-20T00:00:00Z",
+  "recurring": "security",
+  "playbook": "testing-reality-checker",
+  "updated": "2026-12-19T18:52:51Z",
+  "last_error": "vigil unavailable"
  }
 ]

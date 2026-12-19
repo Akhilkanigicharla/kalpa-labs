@@ -476,10 +476,11 @@ def plan(days: int = 2, ask=None, start: datetime | None = None) -> list[dict]:
                 cfg = brand_cfg(post.get("world") or "hq")
                 limit = min(channels()[c]["max"] for c in fit)
                 link = products()["products"][post["product"]]["link"] if post.get("kind") == "product" else None
-                probs = lint(post["text"], post.get("kind", "audience"), limit, link, cfg)
+                text = post["text"].replace("LINK_HERE", link) if link else post["text"]  # launch posts written before go-live
+                probs = lint(text, post.get("kind", "audience"), limit, link, cfg)
                 item = {"id": iid, "slot": slot["id"], "world": post.get("world"), "kind": post.get("kind", "audience"),
                         "product": post.get("product"), "gate": "legal-cleared swarm post", "topic": post["campaign"],
-                        "channels": fit, "due": due.isoformat(), "text": post["text"], "image": None, "problems": probs,
+                        "channels": fit, "due": due.isoformat(), "text": text, "image": None, "problems": probs,
                         "status": "rejected_by_lint" if probs else "draft", "tries": 1, "results": {}, "card": None,
                         "made_at": now_utc().isoformat(), "source": post["id"],
                         "legal": {"by": "legal team", "ref": post.get("legal"), "state": "clear"}}

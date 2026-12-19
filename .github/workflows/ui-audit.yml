@@ -27,7 +27,7 @@ jobs:
         with: { python-version: "3.12" }
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
-      - run: pip install playwright==1.56.0 pyyaml==6.0.3 pillow==12.3.0 openpyxl==3.1.5 && python -m playwright install --with-deps chromium
+      - run: pip install playwright==1.56.0 pyyaml==6.0.3 pillow==13.0.0 openpyxl==3.1.5 && python -m playwright install --with-deps chromium
       - name: Build every world's pages (a failed build shows up in the table as "not built")
         run: |
           (cd 01-botbhai/botbhai && python build.py salon) || echo "::warning::BotBhai build failed"
@@ -36,6 +36,7 @@ jobs:
           node 04-extensions/site/build.mjs || echo "::warning::Tab Lifeboat site build failed"
           python 06-finops/site/build.py || echo "::warning::Ledger Peaks build failed"
           node 02-jobcard/web/build.mjs || echo "::warning::JobCard build failed"
+          node 00-hq/design/render_pay_pages.mjs || echo "::warning::pay pages render failed"
       - run: python 00-hq/design/ui_audit.py --out /tmp/ui
       - if: always()
         run: cat /tmp/ui/ui-audit.md >> "$GITHUB_STEP_SUMMARY" || true

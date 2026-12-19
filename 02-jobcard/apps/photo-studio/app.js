@@ -24,6 +24,10 @@ async function loadSpecs() {
 }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const range = r => (r ? `${r.min} to ${r.max}` : null);
+const icon = d => `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICON_OK = icon('<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>');
+const ICON_WARN = icon('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5"/><path d="M12 16h.01"/>');
+const ICON_DOWN = icon('<path d="M6 9l6 6 6-6"/>');
 
 function pickSpec(id) {
   const s = state.specs.find(x => x.id === id);
@@ -33,18 +37,24 @@ function pickSpec(id) {
   const dig = s.digital
     ? `${s.digital.min_px.w} x ${s.digital.min_px.h} px minimum${s.digital.max_px ? `, ${s.digital.max_px.w} x ${s.digital.max_px.h} max` : ''}${s.digital.file_kb ? `, ${s.digital.file_kb.min ?? 0} to ${s.digital.file_kb.max} KB` : ''}, ${s.digital.format}`
     : 'No upload rule stored';
+  // First screen: the two facts people check (size, background) and when the rule was checked; the rest sits behind
+  // "Full photo rule" so the photo picker stays on the first screen (pro design pass, 18 Dec 2026).
   $('specInfo').innerHTML = `
-    <p>${s.verified ? `<span class="badge checked">Checked ${esc(s.verified_on)}</span>` : '<span class="badge unchecked">spec to be checked</span>'}</p>
-    <dl>
-      <dt class="k">Size</dt><dd>${esc(s.print_mm.w)} x ${esc(s.print_mm.h)} mm</dd>
-      <dt class="k">Head</dt><dd>${esc(head)}</dd>
-      ${s.eye_from_bottom_mm ? `<dt class="k">Eyes</dt><dd>${range(s.eye_from_bottom_mm)} mm from bottom</dd>` : ''}
-      <dt class="k">Background</dt><dd>${esc(s.background)}</dd>
-      <dt class="k">Upload</dt><dd>${esc(dig)}</dd>
-      ${s.self_print === false ? '<dt class="k">Print</dt><dd>Home prints are not accepted: use the upload file, or print the sheet at a photo studio or lab</dd>' : ''}
+    <dl class="spec-sum">
+      <div><dt class="k">Size</dt><dd>${esc(s.print_mm.w)} x ${esc(s.print_mm.h)} mm</dd></div>
+      <div><dt class="k">Background</dt><dd>${esc(s.background)}</dd></div>
     </dl>
-    ${s.notes ? `<p class="hint">${esc(s.notes)}</p>` : ''}
-    <p class="hint">${s.verified ? 'Checked' : 'Not yet checked'} against <a href="${esc(s.verify_url)}" rel="noreferrer noopener" target="_blank">the official page</a>.</p>`;
+    <p class="verified ${s.verified ? 'yes' : 'no'}">${s.verified ? ICON_OK : ICON_WARN}<span>${s.verified ? `Checked ${esc(s.verified_on)} against` : 'Not yet checked against'} <a href="${esc(s.verify_url)}" rel="noreferrer noopener" target="_blank">the official page</a></span></p>
+    <details class="more">
+      <summary>Full photo rule${ICON_DOWN}</summary>
+      <dl>
+        <dt class="k">Head</dt><dd>${esc(head)}</dd>
+        ${s.eye_from_bottom_mm ? `<dt class="k">Eyes</dt><dd>${range(s.eye_from_bottom_mm)} mm from bottom</dd>` : ''}
+        <dt class="k">Upload</dt><dd>${esc(dig)}</dd>
+        ${s.self_print === false ? '<dt class="k">Print</dt><dd>Home prints are not accepted: use the upload file, or print the sheet at a photo studio or lab</dd>' : ''}
+      </dl>
+      ${s.notes ? `<p class="hint">${esc(s.notes)}</p>` : ''}
+    </details>`;
   if (state.src) refresh();
 }
 
@@ -227,11 +237,13 @@ function showPay() {
   const u = pay;
   const unsure = u.why === 'offline' || u.why === 'off';
   $('payIn').hidden = u.paid || unsure;
+  $('payIntl').hidden = u.paid || unsure;
   $('payRetry').hidden = !unsure;
   $('restoreBox').hidden = u.paid;
   $('payState').textContent = u.paid ? `Clean photos unlocked on this phone until ${fmt(u.until)}.`
     : u.expired ? `Your 30 days ended on ${fmt(u.until)}. Saved photos carry the preview mark again.`
     : unsure ? 'Your unlock could not be checked just now (no internet?). Saved photos carry the preview mark until it is. Connect and tap Check again.'
+    : u.why === 'refunded' ? 'This payment was refunded, so saved photos carry the preview mark again.'
     : u.why === 'refused' ? 'The unlock saved on this phone is not valid. If you paid, restore it below with your payment ID.'
     : 'Free preview: saved photos carry a light "Kalpa preview" mark so you can check the crop first.';
   $('payBox').classList.toggle('paid', u.paid);
@@ -250,7 +262,7 @@ async function restore() {
   if (btn.disabled) return;
   btn.disabled = true;
   $('restoreMsg').className = 'hint';
-  $('restoreMsg').textContent = 'Checking with Razorpay…';
+  $('restoreMsg').textContent = 'Checking your payment…';
   const r = await restoreUnlock(store, $('restoreId').value);
   btn.disabled = false;
   if (!r.ok) { $('restoreMsg').className = 'err'; $('restoreMsg').textContent = r.message; return; }

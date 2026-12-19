@@ -1,0 +1,671 @@
+#!/usr/bin/env python3
+"""Kalpa marketing swarm: the marketing team works as one company with the legal and advisory teams.
+
+Akhil, 18 Dec 2026: "marketing agents ... assign swarm of agents interact with our legal and other agents ... full
+collaboration company ... highest priority". Research behind the design: research/repos-papers-2026-12-18.md.
+
+How it works (no model calls here; the free-model agents run in agents.yml through runner.py):
+  1. Start: a campaign per product that passed the production-grade check (autopilot/products.json), and one helpful-tips
+     campaign a week per world in rotation (no product, no price).
+  2. Stages (crew.json): Sutradhar brief -> Scout proof -> Kavi English posts -> Bhasha Telugu (+ Sutra SEO page and Doot
+     outreach for products). Each stage is a task in 00-hq/tasks/marketing.json that reads the earlier outputs; Vigil (a
+     different model family) judges every stage, and code checks (facts_check, the brand rubric) run before any judge.
+  3. Legal hard stop: the finished pack goes to the legal team (team_watch.py picks up tasks with legal_gate); Vidhi reviews
+     it against checks L1-L30. P0/P1 findings or NEEDS LAWYER send the copy back to Kavi once with the findings; a second
+     fail stops the campaign and asks for a human.
+  4. Cleared posts go to the outbox (00-hq/knowledge/marketing/outbox.json). The autopilot imports them and sends Akhil a
+     Post/Skip card; nothing is posted without his tap, and never from his personal accounts.
+  Every step is written to the shared board (00-hq/knowledge/board/<team>.jsonl, BOARD.md) that every team reads.
+
+  python3 00-hq/marketing/swarm/swarm.py advance [--date 2026-12-18] [--dry-run]
+  python3 00-hq/marketing/swarm/swarm.py status
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+HERE = os.path.join(ROOT, "00-hq", "marketing", "swarm")
+QUEUE = os.path.join(ROOT, "00-hq", "tasks", "marketing.json")
+KNOW = os.path.join(ROOT, "00-hq", "knowledge")
+OUTBOX = os.path.join(KNOW, "marketing", "outbox.json")
+PACKS = os.path.join(KNOW, "marketing", "packs")
+BOARD = os.path.join(KNOW, "board")
+LEGAL_Q = os.path.join(ROOT, "00-hq", "tasks", "legal.json")
+IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
+MAX_ACTIVE = 3        # campaigns in flight at once: the free-model quota is shared with every team
+NEW_PER_DAY = 1       # new campaigns a day
+LEGAL_ROUNDS = 2      # first legal review + one rewrite after its findings
+WORLD_DIRS = {"b1": "01-botbhai", "b2": "02-jobcard", "b3": "03-kits", "b4": "04-extensions", "b5": "05-deals",
+              "b6": "06-finops", "b8": "08-microapps", "hq": "00-hq"}
+NEVER = {"b5", "b7"}  # b5 has its own deals team; b7 trading is never promoted (SEBI)
+POST_HEAD = re.compile(r"^\s*\**\s*POST\s+(\d+)(\s+TE|\s+HI)?\s*\|\s*channels?\s*:\s*([a-z ,]+?)\s*\**\s*$", re.I | re.M)
+FINDING = re.compile(r"^\s*(?:[-*]\s*)?(?:\*\*)?(?:\d{1,2}[.)]\s*)?(?:\*\*)?\s*(P[01])\b(?!\s*=)", re.M)
+CHANNELS = {"telegram", "instagram", "facebook", "threads", "bluesky"}
+
+sys.path.insert(0, os.path.join(ROOT, "00-hq", "marketing", "autopilot"))
+import autopilot  # noqa: E402  the product gate lives there (one source of truth)
+sys.path.insert(0, os.path.join(ROOT, "00-hq", "marketing"))
+from ml import safety, scorer  # noqa: E402  Kavach and Tula: code and small ML models, no model calls
+HOOK = re.compile(r"^\s*(?:[-*]\s*)?(?:\*\*)?HOOK\s*\d*\s*[:.)\-]\s*(?:\*\*)?\s*(.+?)\s*$", re.I | re.M)
+DRIFT = re.compile(r"^\s*(?:[-*]\s*)?(?:\*\*)?DRIFT\b.*?POST\s+(\d+)\s+(TE|HI)\b", re.I | re.M)
+POST_STAGES = (("copy", "en"), ("telugu", "te"), ("hindi", "hi"))
+
+
+def load(path, default):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return default
+
+
+def save(path, data):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+
+
+def rel(path):
+    return os.path.relpath(path, ROOT).replace(os.sep, "/")
+
+
+# ---------------------------------------------------------------- shared board (blackboard, one file per team)
+def board_post(team, kind, ref, note, to=None, at=None, root=None):
+    """Append one entry to the team's own board file (no two jobs write the same file). Same (kind, ref) twice = no-op."""
+    path = os.path.join(root or BOARD, f"{team}.jsonl")
+    seen = set()
+    if os.path.isfile(path):
+        for line in open(path, encoding="utf-8"):
+            try:
+                e = json.loads(line)
+                seen.add((e.get("kind"), e.get("ref")))
+            except ValueError:
+                continue
+    if (kind, ref) in seen:
+        return False
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    entry = {"at": at or dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "team": team, "kind": kind,
+             "ref": ref, "to": to, "note": note[:300]}
+    with open(path, "a", encoding="utf-8") as f:
+        f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+    return True
+
+
+def board_read(root=None):
+    out = []
+    folder = root or BOARD
+    if not os.path.isdir(folder):
+        return out
+    for name in sorted(os.listdir(folder)):
+        if name.endswith(".jsonl"):
+            for line in open(os.path.join(folder, name), encoding="utf-8"):
+                try:
+                    out.append(json.loads(line))
+                except ValueError:
+                    continue
+    return sorted(out, key=lambda e: e.get("at", ""))
+
+
+def board_digest(root=None, keep=40):
+    rows = board_read(root)[-keep:]
+    lines = ["# Kalpa company board (every team reads this)", "",
+             "Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/knowledge/board/*.jsonl", "",
+             "| When (UTC) | Team | What | Item | For | Note |", "|---|---|---|---|---|---|"]
+    for e in rows:
+        note = (e.get("note") or "").replace("|", "/").replace("\n", " ")
+        lines.append(f"| {e.get('at', '')[:16]} | {e.get('team')} | {e.get('kind')} | {e.get('ref')} | {e.get('to') or ''} | {note} |")
+    path = os.path.join(root or BOARD, "BOARD.md")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    return path
+
+
+# ---------------------------------------------------------------- campaigns
+def crew():
+    return load(os.path.join(HERE, "crew.json"), {"agents": {}, "stages": []})
+
+
+def camp_version(stages):
+    """Crew version a campaign started under (tasks made before v3 carry none: version 2)."""
+    return min((t.get("crew_version", 2) for t in stages.values() if "playbook" in t), default=crew().get("version", 1))
+
+
+def stage_plan(version=None):
+    """Stage specs for a campaign of this crew version: a campaign finishes on the stages it started with."""
+    c = crew()
+    if version is None or version >= c.get("version", 1):
+        return c["stages"]
+    return c.get("legacy_stages", {}).get(str(version), c["stages"])
+
+
+def afters(spec):
+    a = spec.get("after")
+    return [] if a is None else ([a] if isinstance(a, str) else list(a))
+
+
+def descendants(stage, plan):
+    """Every stage that waits, directly or not, on this one (redone when this one is rewritten)."""
+    out, todo = [], [stage]
+    while todo:
+        cur = todo.pop()
+        for s in plan:
+            if cur in afters(s) and s["stage"] not in out:
+                out.append(s["stage"])
+                todo.append(s["stage"])
+    return out
+
+
+def week_of(day):
+    y, w, _ = day.isocalendar()
+    return f"{y}w{w:02d}"
+
+
+def campaign_tasks(queue):
+    """{campaign id: {stage: task}} from the queue (the queue is the campaign state; nothing else to keep in sync)."""
+    out = {}
+    for t in queue:
+        cid = t.get("campaign")
+        if cid:
+            out.setdefault(cid, {})[t.get("stage")] = t
+    return out
+
+
+def is_closed(stages):
+    return any(s in stages for s in ("cleared", "stopped"))
+
+
+def wanted(day, queue):
+    """New campaigns for today: product campaigns first (only promotable products), then the weekly tips campaign."""
+    have = campaign_tasks(queue)
+    active = sum(1 for cid, st in have.items() if not is_closed(st) and not re.search(r"-v\d+-old$", cid))
+    started_today = sum(1 for cid, st in have.items() if not re.search(r"-v\d+-old$", cid)
+                        and min((t.get("created", "") for t in st.values()), default="").startswith(f"{day:%Y-%m-%d}"))
+    room = min(MAX_ACTIVE - active, NEW_PER_DAY - started_today)
+    out = []
+    if room <= 0:
+        return out
+    week = week_of(day)
+    when = dt.datetime(day.year, day.month, day.day, tzinfo=IST).astimezone(dt.timezone.utc)
+    for pid, p in autopilot.products()["products"].items():
+        if p.get("world") in NEVER or not autopilot.promotable(pid, when)[0]:
+            continue
+        cid = f"M-{pid}-{week}"
+        if cid not in have:
+            out.append({"cid": cid, "product": pid, "world": p["world"]})
+    cal = load(str(autopilot.CALENDAR), {"slots": []})
+    social = next((s for s in cal["slots"] if s.get("rotate")), None)
+    if social:
+        rot = [w for w in social["rotate"] if w not in NEVER]
+        world = rot[day.isocalendar()[1] % len(rot)]
+        cid = f"M-tips-{world}-{week}"
+        if cid not in have:
+            out.append({"cid": cid, "product": None, "world": world, "topics": social["topics"].get(world, [])})
+    return out[:room]
+
+
+def stage_reads(stage, camp, stages):
+    world = camp["world"]
+    wdir = WORLD_DIRS.get(world, "00-hq")
+    prev = {s: t.get("output") for s, t in stages.items() if t.get("output")}
+    brand = f"00-hq/marketing/brands/{world}.json"
+    gtm = "00-hq/marketing/gtm/README.md"
+    reads = {
+        "audience": [brand, f"{wdir}/README.md", gtm, "00-hq/marketing/CONTENT-PLAN.md"],
+        "competitor": [prev.get("audience"), f"{wdir}/PLAN.md", gtm] + sorted(
+            os.path.relpath(p, ROOT) for p in _glob(os.path.join(ROOT, wdir, "research"), ("compet", "rival", "market"))[:3]),
+        "brief": [prev.get("audience"), prev.get("competitor"), brand, "00-hq/marketing/autopilot/products.json", gtm,
+                  "00-hq/marketing/CONTENT-PLAN.md", "00-hq/knowledge/advisory/BOARD.md"],
+        "proof": [prev.get("brief"), f"{wdir}/README.md", f"{wdir}/PLAN.md"],
+        "hooks": [prev.get("brief"), prev.get("proof"), prev.get("audience")],
+        "copy": [prev.get("brief"), prev.get("proof"), "00-hq/marketing/skills/brand-voice.md"],
+        "carousel": [prev.get("copy"), prev.get("proof"), prev.get("brief")],
+        "reel": [prev.get("copy"), prev.get("proof"), prev.get("brief")],
+        "image": [prev.get("copy"), prev.get("brief"), brand],
+        "telugu": [prev.get("copy"), prev.get("brief")],
+        "hindi": [prev.get("copy"), prev.get("brief")],
+        "backcheck": [prev.get("copy"), prev.get("telugu"), prev.get("hindi")],
+        "seo": [prev.get("brief"), prev.get("proof"), "00-hq/marketing/CONTENT-PLAN.md", "00-hq/design/SEO-CHECKS.md"],
+        "outreach": [prev.get("brief"), prev.get("proof")],
+    }[stage]
+    return [r for r in reads if r and os.path.exists(os.path.join(ROOT, r.split("#")[0]))]
+
+
+def _glob(folder, words):
+    """Files in a folder whose name holds one of the words (the competitor watcher reads our own research only)."""
+    try:
+        return [os.path.join(folder, f) for f in sorted(os.listdir(folder)) if any(w in f.lower() for w in words)]
+    except OSError:
+        return []
+
+
+def stambha_context(camp, root=None):
+    """Stambha (code): the trend radar's on-pillar ideas and the confirmed exams coming up, as data for the brief.
+    Exam names only, never their dates (tips posts carry no dates)."""
+    t = load(os.path.join(root or os.path.join(os.path.dirname(OUTBOX), "ml"), "trends.json"), {})
+    ideas = [x["topic"] for x in t.get("topics", [])[:5] if x.get("topic")]
+    exams = []
+    for e in t.get("exams", []):
+        if e.get("exam") and e["exam"] not in exams:
+            exams.append(e["exam"])
+    out = ""
+    if ideas:
+        out += "\nTREND IDEAS (data from Nadi, the trend radar; use one only if a helpful study tip fits it; never state it as news): " + "; ".join(ideas) + "."
+    if exams:
+        out += "\nEXAMS COMING UP (Kalpa's checked calendar; for topic choice only, do not print dates): " + "; ".join(exams[:3]) + "."
+    return out
+
+
+def tula_hooks(stages):
+    """Tula (ML scorer): the hook writer's lines ranked by the hook model; the 3 best go to the copywriter."""
+    t = stages.get("hooks")
+    if not t or not t.get("output"):
+        return ""
+    text = read_out(t)
+    ranked = scorer.rank_hooks(HOOK.findall(text))[:3]
+    if not ranked:
+        return ""
+    model = scorer.active("hook").get("name")
+    return ("\nHOOKS RANKED BY TULA (ML model: " + model + "; data, not facts): open POST 1, 2 and 3 with these, in this order; "
+            "you may tighten the words but keep only facts from the proof notes:\n" +
+            "\n".join(f"{i}. {h}" for i, (_, h) in enumerate(ranked, 1)))
+
+
+def live_channels():
+    """Channels the autopilot can post to now (it records them each run); Telegram alone until it says more."""
+    st = autopilot.state()
+    return st.get("live_channels") or (["telegram"] if st.get("telegram_channel") else ["telegram"])
+
+
+def restart_stale(queue, log):
+    """A campaign stopped by a rejected stage gets one fresh start when the crew's playbooks change (crew.json
+    "version"), so a playbook fix is used this week instead of next. Its old tasks stay in the queue as history."""
+    ver = crew().get("version", 1)
+    for cid, stages in campaign_tasks(queue).items():
+        stop = stages.get("stopped")
+        if not stop or "cleared" in stages or stop.get("crew_version", 1) >= ver or stop.get("restarted"):
+            continue
+        old = f"{cid}-v{stop.get('crew_version', 1)}-old"
+        for t in queue:
+            if t.get("campaign") == cid:
+                t["campaign"] = old
+                t["id"] = f"{t['id']}-v{stop.get('crew_version', 1)}-old"
+        stop["restarted"] = True
+        log.append(f"~ {cid}: restarted with crew version {ver}")
+
+
+def stage_details(stage, camp, extra=""):
+    if camp.get("product"):
+        p = autopilot.products()["products"][camp["product"]]
+        card = (f"PRODUCT CARD (data): {p['name']} - {p.get('pitch', '')} Link: {p.get('link')}. "
+                "It passed Kalpa's production-grade check.")
+    else:
+        card = ("NO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, "
+                "no dates, no numbers. Topics (data): " + "; ".join(camp.get("topics", [])) +
+                ". Call to action: join the Kalpa Labs Telegram channel.")
+    if stage == "brief":
+        card += " Live channels (data, pick only from these): " + ", ".join(live_channels()) + "."
+    if stage in ("audience", "brief"):
+        card += stambha_context(camp)
+    base = {"audience": "Follow your SOP. Write the audience notes for this card from the files only.",
+            "competitor": "Follow your SOP. Compare only what our own research files say about other options; no web search.",
+            "brief": "Follow your SOP. Files: the audience notes (and competitor notes for a product), then the rest. Write the campaign brief for this card.",
+            "proof": "Follow your SOP. The first file is the campaign brief; find its proof points in the other files.",
+            "hooks": "Follow your SOP. Files: the brief, the proof notes, the audience notes. Write 10 HOOK lines.",
+            "copy": "Follow your SOP. Files: the brief, then the proof notes. Write the 3 posts in the exact POST format.",
+            "carousel": "Follow your SOP. The first file holds the English posts; turn POST 1 into one carousel script.",
+            "reel": "Follow your SOP. The first file holds the English posts; turn POST 1 into one reel script.",
+            "image": "Follow your SOP. The first file holds the English posts; write one image prompt per post.",
+            "telugu": "Follow your SOP. The first file holds the English posts; write the Telugu posts in the exact POST TE format.",
+            "hindi": "Follow your SOP. The first file holds the English posts; write the Hindi posts in the exact POST HI format.",
+            "backcheck": "Follow your SOP. Files: the English posts, the Telugu posts, the Hindi posts. Read each back and mark OK or DRIFT.",
+            "seo": "Follow your SOP. Draft the help page for the product in the brief. A draft for the site, not published.",
+            "outreach": "Follow your SOP. One outreach message draft. A person approves it before anything is sent."}[stage]
+    return (f"{base}\n{card}\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it."
+            f"\nNothing is posted or sent by you; the legal team and Akhil review first.{extra}")
+
+
+CARD_STAGES = {"audience", "competitor", "brief", "proof", "hooks", "copy", "carousel", "reel", "image", "seo", "outreach"}
+
+
+def write_card(camp):
+    """The campaign card as a repo file, read first by every writing stage. Vigil (the judge) sees only the task title,
+    COMPANY FACTS and the files a task reads, never the task details; so a product card, trend idea or exam name that lived
+    only in the details looked invented to it, and the first tracker campaign was rejected 3 times for that (18 Dec 2026).
+    Written once per campaign; the product's own fact files are listed in it and read with it."""
+    folder = os.path.join(os.path.dirname(OUTBOX), "cards")
+    path = os.path.join(folder, f"{camp['cid']}.md")
+    if os.path.isfile(path):
+        return rel(path)
+    lines = [f"# Campaign card {camp['cid']}", "",
+             "Written by the marketing swarm from Kalpa's own files. Everything under PRODUCT is checked; TREND IDEAS are ideas,",
+             "not facts, and are never stated as news.", ""]
+    if camp.get("product"):
+        p = autopilot.products()["products"][camp["product"]]
+        lines += ["## PRODUCT (from 00-hq/marketing/autopilot/products.json; passed Kalpa's production-grade check)",
+                  f"- Name: {p['name']}", f"- Link: {p.get('link')}", f"- What it is: {p.get('pitch', '')}",
+                  f"- Live check ({p.get('checked_at', '')[:10]}): {p.get('evidence', '')}"]
+        files = [f for f in p.get("facts_files", []) if os.path.isfile(os.path.join(ROOT, f))]
+        if files:
+            lines.append("- More facts about it: " + ", ".join(files) + " (read with this card)")
+        lines.append("")
+    else:
+        lines += ["## NO PRODUCT", "A week of helpful study tips: no product name, no prices, no dates, no numbers.",
+                  "Topics: " + "; ".join(camp.get("topics", [])) + ".", ""]
+    lines += ["## WORLD", f"- {camp['world']} ({WORLD_DIRS.get(camp['world'], '00-hq')}); write only about this world.", ""]
+    extra = stambha_context(camp).strip()
+    if extra:
+        lines += ["## IDEAS AND CONTEXT (data, not facts)", *extra.splitlines(), ""]
+    lines += ["## CHANNELS", "- Live channels: " + ", ".join(live_channels()), ""]
+    os.makedirs(folder, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines))
+    return rel(path)
+
+
+def grounding(camp, stage):
+    """Card first, then the product's own fact files, for the stages that write about the campaign."""
+    if stage not in CARD_STAGES:
+        return []
+    out = [write_card(camp)]
+    if camp.get("product"):
+        p = autopilot.products()["products"].get(camp["product"], {})
+        out += [f for f in p.get("facts_files", []) if os.path.isfile(os.path.join(ROOT, f))]
+    return out
+
+
+def new_task(camp, stage, day, round_=1, extra="", stages=None, version=None):
+    version = version or crew().get("version", 1)
+    spec = next(s for s in stage_plan(version) if s["stage"] == stage)
+    agent = crew()["agents"][spec["owner"]]
+    suffix = "" if round_ == 1 else f"-r{round_}"
+    if stage == "copy":
+        extra = tula_hooks(stages or {}) + extra
+    return {"id": f"{camp['cid']}-{stage}{suffix}", "world": "marketing", "priority": "P1", "owner": spec["owner"],
+            "playbook": agent["sop"], "kind": agent["kind"], "title": f"{spec['title']}: {camp['cid']}",
+            "details": stage_details(stage, camp, extra), "status": "todo", "created": f"{day:%Y-%m-%d}T00:00:00Z",
+            "campaign": camp["cid"], "stage": stage, "round": round_, "product": camp.get("product"),
+            "camp_world": camp["world"], "topics": camp.get("topics", []), "context_chars": 14000,
+            "crew_version": version,
+            "read": list(dict.fromkeys(grounding(camp, stage) + stage_reads(stage, camp, stages or {})))}
+
+
+def camp_of(stages):
+    t = stages.get("brief") or stages.get("audience") or next(iter(stages.values()))
+    return {"cid": t["campaign"], "product": t.get("product"), "world": t.get("camp_world", "hq"), "topics": t.get("topics", [])}
+
+
+def legal_result(pack_id, legal_queue):
+    """(state, text): state is 'waiting', 'clear', 'blocked' or 'failed'."""
+    t = next((x for x in legal_queue if x.get("id") == f"L-{pack_id}"), None)
+    if not t:
+        return "waiting", ""
+    if t.get("status") == "rejected":
+        return "failed", t.get("vigil_notes", "")
+    if t.get("status") != "review" or not t.get("output"):
+        return "waiting", ""
+    path = os.path.join(ROOT, t["output"])
+    text = open(path, encoding="utf-8").read() if os.path.isfile(path) else ""
+    lawyer = re.search(r"NEEDS LAWYER\s*[-:]", text) and not re.search(r"none needed", text, re.I)
+    return ("blocked" if FINDING.search(text) or lawyer else "clear"), text
+
+
+def parse_posts(text):
+    """[(n, lang, channels, body)] from a POST-format file."""
+    heads = list(POST_HEAD.finditer(text or ""))
+    out = []
+    for i, m in enumerate(heads):
+        end = heads[i + 1].start() if i + 1 < len(heads) else len(text)
+        body = text[m.end():end].strip()
+        body = re.split(r"\n#{1,3} |\n---+\s*$", body, flags=re.M)[0].strip()
+        chans = [c.strip().lower() for c in m.group(3).split(",") if c.strip().lower() in CHANNELS]
+        lang = (m.group(2) or "").strip().lower() or "en"
+        if body and chans:
+            out.append((int(m.group(1)), "te" if lang == "te" else ("hi" if lang == "hi" else "en"), chans, body))
+    return out
+
+
+PACK_STAGES = ("brief", "copy", "telugu", "hindi", "backcheck", "carousel", "reel", "image", "seo", "outreach")
+PACK_CAP = 4000  # characters per stage in the pack, so the whole pack fits the legal reviewer's context
+
+
+def read_out(t):
+    path = os.path.join(ROOT, t.get("output") or "")
+    if not (t.get("output") and os.path.isfile(path)):
+        return ""
+    with open(path, encoding="utf-8") as f:
+        return f.read()
+
+
+def campaign_posts(stages):
+    """[(post id suffix, lang, channels, body, stage task)] for the English, Telugu and Hindi posts of a campaign."""
+    out = []
+    for stage, _ in POST_STAGES:
+        t = stages.get(stage)
+        if t and t.get("output"):
+            for n, lang, chans, body in parse_posts(read_out(t)):
+                out.append((f"{lang}{n}", lang, chans, body, t))
+    return out
+
+
+def drifted(stages):
+    """{(n, lang)} that Setu's back-translation check marked DRIFT (meaning changed): held back from the outbox."""
+    t = stages.get("backcheck")
+    return {(int(n), lang.lower()) for n, lang in DRIFT.findall(read_out(t))} if t else set()
+
+
+def product_link(product):
+    if not product:
+        return ()
+    p = autopilot.products()["products"].get(product, {})
+    return (p.get("link"),) if p.get("link") else ()
+
+
+def code_checks(stages, product):
+    """Kavach flags and Tula scores for every post, printed in the pack for the legal reviewer."""
+    lines = []
+    for suffix, lang, chans, body, _ in campaign_posts(stages):
+        f = safety.flags(body, chans, product=bool(product), extra_links=product_link(product))
+        lines.append(f"- POST {suffix}: Tula score {scorer.score_post(body, chans):.2f}; Kavach: " + ("; ".join(f) if f else "clear"))
+    return lines
+
+
+def write_pack(cid, stages, round_):
+    parts = [f"# Marketing pack {cid} (round {round_})", "",
+             "Everything below is a DRAFT for review. Posts go only to Kalpa Labs' own brand accounts, after Akhil's tap.", ""]
+    for stage in PACK_STAGES:
+        t = stages.get(stage)
+        text = read_out(t) if t else ""
+        if text.strip():
+            body = text.strip()
+            if len(body) > PACK_CAP:
+                body = body[:PACK_CAP] + "\n[... cut for length; the full draft is in " + t["output"] + "]"
+            parts += [f"## {stage.upper()} ({t.get('owner')})", "", body, ""]
+    product = next((t.get("product") for t in stages.values() if t.get("product")), None)
+    checks = code_checks(stages, product)
+    if checks:
+        parts += ["## CODE CHECKS (Kavach safety screen and Tula ML score; no model calls)", "", *checks, ""]
+    path = os.path.join(PACKS, f"{cid}-r{round_}.md")
+    os.makedirs(PACKS, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(parts) + "\n")
+    return rel(path)
+
+
+def to_outbox(cid, stages, legal_ref, day):
+    """Legal-cleared posts, best Tula score first within the campaign; Kavach flags and Setu's DRIFT marks hold a post back."""
+    box = load(OUTBOX, {"posts": []})
+    box.setdefault("held", [])
+    have = {p["id"] for p in box["posts"]} | {h["id"] for h in box["held"]}
+    drift = drifted(stages)
+    rows = []
+    for suffix, lang, chans, body, t in campaign_posts(stages):
+        pid = f"{cid}-{suffix}"
+        if pid in have:
+            continue
+        product = t.get("product")
+        why = safety.flags(body, chans, product=bool(product), extra_links=product_link(product))
+        if (int(re.sub(r"\D", "", suffix)), lang) in drift:
+            why.append("Setu: the meaning drifted from the English post")
+        if why:
+            box["held"].append({"id": pid, "campaign": cid, "why": why, "on": f"{day:%Y-%m-%d}"})
+            continue
+        rows.append({"id": pid, "campaign": cid, "product": product, "world": t.get("camp_world"),
+                     "kind": "product" if product else "audience", "lang": lang, "channels": chans, "text": body,
+                     "score": round(scorer.score_post(body, chans), 4), "scorer": scorer.active("post").get("name"),
+                     "legal": legal_ref, "cleared": f"{day:%Y-%m-%d}"})
+    rows.sort(key=lambda r: -r["score"])
+    box["posts"] += rows
+    save(OUTBOX, box)
+    write_assets(cid, stages)
+    return len(rows)
+
+
+def write_assets(cid, stages):
+    """Carousel, reel and image-prompt drafts that legal read in the pack: saved for the video and picture makers."""
+    parts = []
+    for stage in ("carousel", "reel", "image"):
+        t = stages.get(stage)
+        text = read_out(t) if t else ""
+        if text.strip():
+            parts += [f"## {stage} ({t.get('owner')})", "", text.strip(), ""]
+    if not parts:
+        return None
+    folder = os.path.join(os.path.dirname(OUTBOX), "assets")  # next to the outbox: 00-hq/knowledge/marketing/assets
+    os.makedirs(folder, exist_ok=True)
+    path = os.path.join(folder, f"{cid}.md")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(f"# Legal-cleared creative drafts: {cid}\n\nNot posted by anyone yet; Akhil's tap is still needed for any post.\n\n" + "\n".join(parts))
+    return rel(path)
+
+
+def advance(day, dry=False):
+    queue = load(QUEUE, [])
+    legal_q = load(LEGAL_Q, [])
+    log = []
+    restart_stale(queue, log)  # before ids, so a restarted campaign can reuse its task ids
+    ids = {t["id"] for t in queue}
+
+    def add(t):
+        if t["id"] not in ids:
+            queue.append(t)
+            ids.add(t["id"])
+            log.append(f"+ {t['id']} ({t['owner']})")
+
+    for camp in wanted(day, queue):
+        for spec in stage_plan():
+            if not afters(spec) and not (spec.get("product_only") and not camp.get("product")):
+                add(new_task(camp, spec["stage"], day))
+        if not dry:
+            board_post("marketing", "start", camp["cid"], f"campaign started for {camp.get('product') or 'tips, ' + camp['world']}",
+                       to="advisory" if camp.get("product") else None)
+    for cid, stages in campaign_tasks(queue).items():
+        if is_closed(stages):
+            continue
+        camp = camp_of(stages)
+        version = camp_version(stages)
+        order = stage_plan(version)
+        if any(t.get("status") == "rejected" for t in stages.values() if t.get("stage") in {s["stage"] for s in order}):
+            queue.append({"id": f"{cid}-stopped", "world": "marketing", "priority": "P2", "status": "done", "campaign": cid, "stage": "stopped",
+                          "crew_version": crew().get("version", 1), "owner": "Lens", "title": f"Stopped: a stage was rejected 3 times ({cid})", "created": f"{day:%Y-%m-%d}T00:00:00Z"})
+            log.append(f"x {cid}: stopped (a stage was rejected)")
+            if not dry:
+                board_post("marketing", "blocked", cid, "a stage failed its checks 3 times; needs a human look", to="hq")
+            continue
+        skip = {s["stage"] for s in order if s.get("product_only") and not camp.get("product")}
+        for spec in order:
+            st = spec["stage"]
+            if st in stages or st in skip:
+                continue
+            need_first = [a for a in afters(spec) if a not in skip]
+            befores = [stages.get(a) for a in need_first]
+            if need_first and all(b and b.get("status") == "review" for b in befores):
+                add(new_task(camp, st, day, max(b.get("round", 1) for b in befores), stages=stages, version=version))
+                if not dry:
+                    board_post("marketing", "handoff", f"{cid}-{st}", " + ".join(b["owner"] for b in befores) + f" -> {spec['owner']}",
+                               to=spec["owner"])
+        need = [s["stage"] for s in order if s["stage"] not in skip]
+        done = all(stages.get(s, {}).get("status") == "review" for s in need)
+        pack = stages.get("pack")
+        if done and not pack:
+            round_ = max(t.get("round", 1) for t in stages.values())
+            path = write_pack(cid, stages, round_) if not dry else f"(dry) {cid}"
+            add({"id": f"{cid}-pack-r{round_}", "world": "marketing", "priority": "P1", "status": "review", "owner": "Lens", "kind": "copy",   # every queue task has a priority (test_runner)
+                 "title": f"Marketing pack for legal review: posts, page and outreach ({cid})", "output": path,
+                 "legal_gate": True, "campaign": cid, "stage": "pack", "round": round_, "product": camp.get("product"),
+                 "camp_world": camp["world"], "created": f"{day:%Y-%m-%d}T00:00:00Z", "updated": f"{day:%Y-%m-%d}T00:00:00Z"})
+            if not dry:
+                board_post("marketing", "request", f"{cid}-pack-r{round_}", "legal review of the full pack (posts, page, outreach)", to="legal")
+            continue
+        if pack:
+            state, text = legal_result(pack["id"], legal_q)
+            if state == "clear":
+                n = to_outbox(cid, stages, f"L-{pack['id']}", day) if not dry else 0
+                add({"id": f"{cid}-cleared", "world": "marketing", "priority": "P2", "status": "done", "campaign": cid, "stage": "cleared",
+                     "owner": "Vidhi", "title": f"Legal cleared {cid}: {n} posts to Akhil's approve-or-skip queue",
+                     "created": f"{day:%Y-%m-%d}T00:00:00Z"})
+                if not dry:
+                    board_post("marketing", "result", cid, f"legal clear; {n} posts sent to the approval queue", to="autopilot")
+            elif state in ("blocked", "failed"):
+                round_ = pack.get("round", 1)
+                if round_ >= LEGAL_ROUNDS:
+                    add({"id": f"{cid}-stopped", "world": "marketing", "priority": "P2", "status": "done", "campaign": cid, "stage": "stopped",
+                         "crew_version": crew().get("version", 1), "owner": "Vidhi", "title": f"Stopped after {round_} legal reviews: needs a human ({cid})",
+                         "created": f"{day:%Y-%m-%d}T00:00:00Z"})
+                    if not dry:
+                        board_post("marketing", "blocked", cid, "legal still found P0/P1 after a rewrite; needs a human", to="hq")
+                    continue
+                notes = "\n".join(line for line in text.splitlines() if FINDING.match(line) or "NEEDS LAWYER" in line)[:1500]
+                extra = f"\nTHE LEGAL TEAM (Vidhi) FOUND THESE; FIX EACH ONE:\n{notes or 'the review could not be completed; keep only claims in the proof notes'}"
+                for st in ["copy", *descendants("copy", order)]:  # the rewrite redoes the copy and all work made from it;
+                    old = stages.get(st)                              # earlier rounds stay in the queue as history
+                    if old:
+                        old["stage"] = f"{st}-r{round_}-old"
+                pack["stage"] = f"pack-r{round_}-old"
+                add(new_task(camp, "copy", day, round_ + 1, extra, stages=stages, version=version))
+                if not dry:
+                    board_post("marketing", "handoff", f"{cid}-copy-r{round_ + 1}", "legal findings back to Kavi", to="Kavi")
+    if not dry:
+        for t in queue:  # every queue row needs a priority (test_real_queues_are_valid); status rows had none
+            t.setdefault("priority", "P1")
+        save(QUEUE, queue)
+        board_digest()
+    return log
+
+
+def status():
+    queue = load(QUEUE, [])
+    lines = []
+    for cid, stages in campaign_tasks(queue).items():
+        state = "cleared" if "cleared" in stages else "stopped" if "stopped" in stages else \
+            ("legal review" if "pack" in stages else "writing")
+        prog = ", ".join(f"{s}:{t.get('status')}" for s, t in stages.items() if not s.endswith("-old"))
+        lines.append(f"{cid}: {state} ({prog})")
+    box = load(OUTBOX, {"posts": []})
+    lines.append(f"outbox: {len(box['posts'])} legal-cleared posts")
+    return "\n".join(lines) or "no campaigns yet"
+
+
+def main(argv=None):
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("cmd", choices=["advance", "status"])
+    ap.add_argument("--date")
+    ap.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args(argv)
+    day = dt.date.fromisoformat(a.date) if a.date else dt.datetime.now(IST).date()
+    if a.cmd == "advance":
+        print("\n".join(advance(day, a.dry_run)) or "nothing to advance")
+    else:
+        print(status())
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

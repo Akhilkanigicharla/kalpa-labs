@@ -3,5 +3,6 @@
 // Input cap: readJson() in _apps/pay-core.mjs refuses a body whose text .length > 2000.
 // Rate limit: restoreUnlock() answers 429 past 10 tries a minute per visitor (per function copy).
 import { restoreUnlock } from "./_apps/pay-core.mjs";
-export default async (req, context) => restoreUnlock(req, { ip: context.ip });
+import { appStore } from "./_apps/sales.mjs";
+export default async (req, context) => restoreUnlock(req, { ip: context.ip, store: await appStore() });
 export const config = { path: "/apps/api/restore", method: "POST" };

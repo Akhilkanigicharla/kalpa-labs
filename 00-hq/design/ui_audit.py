@@ -32,6 +32,8 @@ WORLDS = [
     ("jyotish", "Jyotish naming app", "02-jobcard/apps/jyotish", ["/"]),
     ("bhasha", "Bhasha Kids app", "02-jobcard/apps/bhasha-kids", ["/"]),
     ("qr", "Kalpa QR", "08-microapps/qr", ["/", "/privacy.html"]),
+    # server-rendered checkout pages, written as static files first by 00-hq/design/render_pay_pages.mjs (CI only)
+    ("pay", "Kit + app pay pages", "00-hq/site", ["/kits/pay/ssc-cgl/", "/kits/pay/ssc-cgl-closed/", "/apps/pay/photo-in/", "/apps/pay/naming-kit/", "/apps/stand/"]),
 ]
 
 PROBE = r"""() => {

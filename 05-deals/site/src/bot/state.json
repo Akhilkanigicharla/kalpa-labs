@@ -48,6 +48,22 @@
    "kind": "offer",
    "slot": "2026-12-17 21:30",
    "at": "2026-12-17T22:57:00+05:30"
+  },
+  {
+   "id": "cl134027-20261218",
+   "url": "https://kalpalabs.dpdns.org/go/E8g3",
+   "kind": "offer",
+   "slot": "2026-12-18 17:30",
+   "at": "2026-12-18T19:10:00+05:30",
+   "offer_id": 134027
+  },
+  {
+   "id": "cl133951-20261218",
+   "url": "https://kalpalabs.dpdns.org/go/E8gU",
+   "kind": "offer",
+   "slot": "2026-12-18 21:30",
+   "at": "2026-12-18T22:39:00+05:30",
+   "offer_id": 133951
   }
  ],
  "dead": [],

@@ -950,7 +950,7 @@ def test_plan_gives_a_topic_more_days_when_there_is_time(site, browser, scheme):
     pg.locator("nav button").nth(0).click(); set_date(pg, "2027-04-03")         # 120 days: 106 study days x 2 for 105 topics = 2 days each
     first = pg.locator(".task").first
     expect(first).to_contain_text("Day 1 of 2 · Try first, then learn"); name = first.locator(".tn").inner_text()
-    expect(pg.locator(".coach")).to_have_text("Today: 2 topics. Small steps, every day.")
+    expect(pg.locator(".coach")).to_have_text("Topics today: 2. Small steps, every day.")
     first.click(); pg.wait_for_timeout(350)
     expect(pg.locator(".task.done")).to_have_count(1); expect(pg.locator(".task")).to_have_count(2)   # not replaced by a third topic
     pg.clock.set_fixed_time("2026-12-05T09:00:00"); pg.reload()
@@ -967,7 +967,7 @@ def test_plan_gives_a_topic_more_days_when_there_is_time(site, browser, scheme):
     first.click(); pg.wait_for_timeout(350)
     pg.clock.set_fixed_time("2026-12-06T09:00:00"); pg.reload()
     expect(pg.locator(".task").first).to_contain_text("Revise · round 1 of 4"); expect(pg.locator(".task .tn").first).to_have_text(name)
-    expect(pg.locator(".coach")).to_contain_text("1 short revisions. Old ones first, then the new.")
+    expect(pg.locator(".coach")).to_contain_text("Short revisions: 1. Old ones first, then the new.")
     pg.locator(".how").first.click(); d = pg.locator("#dlg[open]")              # a studied topic: how to revise it
     expect(d).to_contain_text("Revision: old before new"); expect(d).to_contain_text("say the 5 points from memory")
     pg.get_by_role("button", name="Close").click()

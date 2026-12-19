@@ -100,7 +100,7 @@ def test_dist_is_fresh_and_the_deployed_copy_matches(tmp_path):
     delivery line or the Telugu font. dist must equal a fresh build, and the site copy must equal dist byte for byte."""
     out, pages = S.build(tmp_path / "dist")
     site = ROOT / "00-hq" / "site" / "kits"
-    for p in pages + ["tap.css", "tap.js"] + [f"fonts/{f.name}" for f in (out / "fonts").iterdir()]:
+    for p in pages + ["tap.css", "tap.js", *S.ICONS] + [f"fonts/{f.name}" for f in (out / "fonts").iterdir()]:
         fresh = (out / p).read_bytes()
         assert (S.DIST / p).read_bytes() == fresh, f"{p}: dist is stale, run python3 03-kits/shop/build_shop.py"
         assert (site / p).read_bytes() == fresh, f"{p}: copy 03-kits/shop/dist/{p} to 00-hq/site/kits/{p}"

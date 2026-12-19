@@ -24,7 +24,7 @@ const AGENT_KEY = /^Agent\s+(kla_[0-9a-f]{40})$/;
 const PAGE = 30, MAX_KEYS = 10;
 const WORDS = { ask: { te: "మీ OK కావాలి", en: "Needs your OK" } };
 const send = (status, body) => { const r = L.json(status, body, false); r.headers["Cache-Control"] = "no-store"; return r; };
-const ipOf = (e) => (e.headers && (e.headers["x-nf-client-connection-ip"] || String(e.headers["x-forwarded-for"] || "").split(",")[0].trim())) || "unknown";
+const ipOf = (e) => L.clientIp(e, "unknown");
 // Plain one-line text: control characters out, spaces squeezed, cut to n. Returns "" for non-strings.
 const clean = (v, n) => (typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]+/g, " ").replace(/\s+/g, " ").trim().slice(0, n) : "");
 const cleanBody = (v) => (typeof v === "string" ? v.replace(/\r\n?/g, "\n").replace(/[\u0000-\u0009\u000b-\u001f\u007f\u202a-\u202e\u2066-\u2069]+/g, " ").replace(/\n{3,}/g, "\n\n").trim().slice(0, 1000) : "");

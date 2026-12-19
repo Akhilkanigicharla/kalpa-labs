@@ -3,9 +3,7 @@
 # Secrets (set by Akhil): GROQ_API_KEY, OPENROUTER_API_KEY, GEMINI_API_KEY. Each world starts on a different free provider.
 name: agents
 on:
-  schedule:  # GitHub skips busy cron slots, so two slots an hour plus the push trigger below
-    - cron: "20 * * * *"
-    - cron: "50 * * * *"
+  # GitHub cron removed 18 Dec 2026: the Oracle timer starts this; oracle-backup.yml starts it if Oracle misses a slot
   push:  # every Claude build sprint (2-hourly) and every new task row also wakes the free agents
     branches: [main]
     paths: ["00-hq/log/**", "00-hq/tasks/**"]
@@ -21,14 +19,14 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: KL_RETRY_WAIT=0 python3 00-hq/agents/test_runner.py && python3 00-hq/agents/test_memory.py && python3 00-hq/agents/test_save_merge.py && python3 00-hq/agents/test_feeder.py && python3 00-hq/agents/test_factory.py && KL_RETRY_WAIT=0 python3 00-hq/agents/test_quality.py && python3 00-hq/agents/test_team.py
+      - run: KL_RETRY_WAIT=0 python3 00-hq/agents/test_runner.py && python3 00-hq/agents/test_memory.py && python3 00-hq/agents/test_save_merge.py && python3 00-hq/agents/test_feeder.py && python3 00-hq/agents/test_factory.py && python3 00-hq/marketing/swarm/test_swarm.py && python3 00-hq/marketing/ml/test_ml.py && KL_RETRY_WAIT=0 python3 00-hq/agents/test_quality.py && python3 00-hq/agents/test_team.py
   world:
     needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
-      max-parallel: 11
+      max-parallel: 12
       matrix:
         include:
           # 50-50 (Akhil, 6 Nov 2026): 4 worlds start on Google Gemini (free tier), 4 on our Groq/OpenRouter setup.
@@ -45,6 +43,9 @@ jobs:
           # the legal and advisory teams have their own queues and the same 24/7 schedule (models per task kind: runner ROUTES).
           - { world: legal, prefer: openrouter }
           - { world: advisory, prefer: groq }
+          # Marketing swarm (Akhil, 18 Dec 2026: "swarm of agents interact with our legal and other agents ... collaboration
+          # company"): own queue; packs go to the legal team before anything reaches Akhil's approve-or-skip queue.
+          - { world: marketing, prefer: gemini }
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }  # A397: start from the newest main (the previous run's results), not the push sha
@@ -53,6 +54,9 @@ jobs:
       - name: Legal and advisory teams pick up new company work (A491, idempotent)
         if: matrix.world == 'legal' || matrix.world == 'advisory'
         run: python3 00-hq/agents/team_watch.py --team ${{ matrix.world }}
+      - name: Marketing swarm hands work on and reads legal's answers (no model calls, idempotent)
+        if: matrix.world == 'marketing'
+        run: python3 00-hq/marketing/swarm/swarm.py advance
       - name: Agents of ${{ matrix.world }} work their queue
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}

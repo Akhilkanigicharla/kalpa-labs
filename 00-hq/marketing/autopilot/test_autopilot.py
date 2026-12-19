@@ -76,15 +76,20 @@ class Fake:
 class Base(unittest.TestCase):
     def setUp(self):
         self.tmp = pathlib.Path(tempfile.mkdtemp())
-        self.saved = {k: getattr(ap, k) for k in ("QUEUE", "MEDIA", "STATE", "PRODUCTS", "FACTS", "HTTP", "CALENDAR")}
+        self.saved = {k: getattr(ap, k) for k in ("QUEUE", "MEDIA", "STATE", "PRODUCTS", "FACTS", "HTTP", "CALENDAR", "LEGAL",
+                                                  "OUTBOX", "BOARD")}
+        ap.LEGAL = lambda text, cfg: ("clear", "", "test-model")  # the real legal review needs a model; tests stub it
         # These tests cover the model-written path; the kit-notes slots have their own test (KitNotesSlot).
         cal = json.loads((HERE / "calendar.json").read_text())
-        cal["slots"] = [{k: v for k, v in s.items() if k not in ("source", "exams")} for s in cal["slots"] if s["id"] != "tg-evening"]
+        cal["slots"] = [{k: v for k, v in s.items() if k not in ("source", "exams")} for s in cal["slots"]
+                        if s["id"] != "tg-evening" and s.get("source") != "outbox"]  # the outbox slot has its own test
         ap.CALENDAR = self.tmp / "calendar.json"
         ap.CALENDAR.write_text(json.dumps(cal))
         ap.QUEUE, ap.MEDIA, ap.STATE = self.tmp / "queue", self.tmp / "media", self.tmp / "state.json"
         ap.FACTS = self.tmp / "facts.json"
         db = json.loads((HERE / "products.json").read_text())
+        for prod in db["products"].values():  # tests start from "nothing passed"; the real gate file changes with each check
+            prod.update(grade="unchecked", checked_at=None, evidence="")
         ap.PRODUCTS = self.tmp / "products.json"
         ap.PRODUCTS.write_text(json.dumps(db))
         self.env_keep = dict(os.environ)
@@ -94,6 +99,7 @@ class Base(unittest.TestCase):
         os.environ.update(CEO_CHAT_ID=BOSS, TELEGRAM_BOT_TOKEN="123:abc", KL_NOW="2026-12-13T01:00:00+00:00")
         self.fake = Fake()
         ap.HTTP = self.fake
+        ap.OUTBOX, ap.BOARD = self.tmp / "outbox.json", self.tmp / "board" / "autopilot.jsonl"
         ap._TAPS.clear()
 
     def tearDown(self):
@@ -492,6 +498,54 @@ class KitNotesSlot(Base):
         self.assertEqual(sorted(m["slot"] for m in made), ["tg-evening", "tg-study"])
         self.assertTrue(all(m["status"] == "draft" and m["text"] for m in made), [m["problems"] for m in made])
         self.assertNotEqual(made[0]["text"], made[1]["text"])
+
+
+class LegalGate(Base):
+    def setUp(self):
+        super().setUp()
+        self.pick_channel()
+
+    def test_blocked_post_never_reaches_akhil(self):
+        ap.LEGAL = lambda text, cfg: ("blocked", '1. P0 · L12 · "beats re-reading" · Fix: say it helps', "m")
+        made = ap.plan(1, ask=lambda m: TIP)
+        self.assertTrue(made and all(m["status"] == "legal_hold" for m in made))
+        self.assertEqual(ap.ask_cards(), 0)
+        self.assertIn("legal review blocked", ap.BOARD.read_text())
+
+    def test_no_legal_model_means_wait_and_retry(self):
+        ap.LEGAL = lambda text, cfg: ("unavailable", "no free model answered", "")
+        self.assertTrue(all(m["status"] == "legal_wait" for m in ap.plan(1, ask=lambda m: TIP)))
+        ap.LEGAL = lambda text, cfg: ("clear", "", "m2")
+        self.assertTrue(all(m["status"] == "draft" for m in ap.plan(1, ask=lambda m: TIP)))
+
+    def test_card_says_legal_cleared(self):
+        ap.plan(1, ask=lambda m: TIP)
+        ap.ask_cards()
+        card = [kw["body"]["text"] for m, u, kw in self.fake.calls if u.endswith("sendMessage")][0]
+        self.assertIn("Legal check: clear (Vidhi, test-model)", card)
+
+
+class Outbox(Base):
+    def setUp(self):
+        super().setUp()
+        self.pick_channel()
+        ap.CALENDAR = self.tmp / "calendar.json"
+        ap.CALENDAR.write_text(json.dumps({"slots": [
+            {"id": "campaign", "days": "daily", "time": "19:30", "channels": ["telegram"], "source": "outbox"}]}))
+        ap.OUTBOX.write_text(json.dumps({"posts": [
+            {"id": "M-tips-b3-2026w51-en1", "campaign": "M-tips-b3-2026w51", "product": None, "world": "b3", "kind": "audience",
+             "lang": "en", "channels": ["telegram", "instagram"], "text": TIP, "legal": "L-M-tips-b3-2026w51-pack-r1"},
+            {"id": "M-b4-tab-lifeboat-2026w51-en1", "campaign": "x", "product": "b4-tab-lifeboat", "world": "b4", "kind": "product",
+             "lang": "en", "channels": ["telegram"], "text": TIP, "legal": "L-x"}]}))
+
+    def test_cleared_swarm_post_is_used_once_without_a_second_review(self):
+        ap.LEGAL = lambda text, cfg: self.fail("swarm posts were already reviewed by the legal team")
+        made = ap.plan(2, ask=lambda m: TIP)
+        self.assertEqual(len(made), 1, "the product post is skipped: the product has not passed the check")
+        self.assertEqual(made[0]["source"], "M-tips-b3-2026w51-en1")
+        self.assertEqual(made[0]["channels"], ["telegram"])
+        self.assertEqual(made[0]["status"], "draft")
+        self.assertEqual(ap.plan(3, ask=lambda m: TIP), [], "never imported twice")
 
 
 class Files(unittest.TestCase):

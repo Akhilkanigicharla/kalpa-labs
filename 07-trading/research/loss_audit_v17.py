@@ -85,8 +85,8 @@ def vp_exit(m, closed, sig: pd.DataFrame, hold_h: float, be_at: float | None) ->
             j += 1
         if np.isnan(ex):
             ex = o[x] if s > 0 else o[x] + sp; j = x
-        r = (ex - en) * s / risk; rows.append((m.index[i], m.index[j], r, risk)); last = j
-    return pd.DataFrame(rows, columns=["t_in", "t_out", "r", "risk"])
+        r = (ex - en) * s / risk; rows.append((m.index[i], m.index[j], r, risk, s, en, st)); last = j
+    return pd.DataFrame(rows, columns=["t_in", "t_out", "r", "risk", "side", "entry", "stop"])
 
 
 def vp_stats(t: pd.DataFrame) -> dict:
@@ -96,6 +96,44 @@ def vp_stats(t: pd.DataFrame) -> dict:
                 r_2009_2017=f(t.r[t.t_in < "2018-01-01"]), r_2018_2024=f(t.r[(t.t_in >= "2018-01-01") & (t.t_in < "2025-01-01")]),
                 r_2025_on=f(t.r[t.t_in >= "2025-01-01"]), r_last12m=f(t.r[t.t_in >= t.t_in.max() - pd.Timedelta(days=365)]),
                 trades_2025_on=int((t.t_in >= "2025-01-01").sum()))
+
+
+def account_fixed(t: pd.DataFrame, factor: float = 2.0) -> pd.DataFrame:
+    """A.account, but every trade is sized on the starting $10K (no compounding), as the demo is sized today on ~$9.8K."""
+    import heapq
+    t = t.sort_values("t_in").reset_index(drop=True).copy(); lots = ML.make_lots(factor)
+    open_ = []; day_pnl = {}; rows = []
+    for j in range(len(t)):
+        tin = t.t_in.iat[j]
+        while open_ and open_[0][0] <= tin:
+            end, usd, risk_usd = heapq.heappop(open_); d = end.normalize(); day_pnl[d] = day_pnl.get(d, 0.0) + usd
+        risk_px = abs(t.entry.iat[j] - t.stop.iat[j]); lot = lots(risk_px, A.START_BAL * A.RISK_PCT / 100.0 * t.w.iat[j])
+        risk_usd = (risk_px + Q.SPREAD) * lot * 100.0; why = ""
+        if day_pnl.get(tin.normalize(), 0.0) <= -A.DAY_LOSS: why = "day loss stop"
+        elif lot <= 0: why = "min lot"
+        elif sum(o[2] for o in open_) + risk_usd > A.START_BAL * A.OPEN_CAP_PCT / 100.0: why = "open-risk cap"
+        usd = float(t.r.iat[j]) * risk_px * lot * 100.0 if not why else 0.0
+        if not why: heapq.heappush(open_, (t.t_out.iat[j], usd, risk_usd))
+        rows.append((why, lot, usd))
+    t["skip"], t["lot"], t["usd"] = zip(*rows)
+    return t
+
+
+def fixed_report(name, a) -> dict:
+    d = a[a.skip == ""]; last12 = d.t_in.max() - pd.Timedelta(days=365); days = len(pd.bdate_range(a.t_in.min(), a.t_in.max()))
+    r = dict(all=block(d), per_day=round(len(d) / days, 2), skipped={k: int(v) for k, v in a.skip.value_counts().items() if k},
+             p2016_2020=block(d[d.t_in < "2021-01-01"]), p2021_2024=block(d[(d.t_in >= "2021-01-01") & (d.t_in < "2025-01-01")]),
+             p2025_on=block(d[d.t_in >= "2025-01-01"]), last12m=block(d[d.t_in >= last12]),
+             per_setup_last12m={n: (int(len(g)), round(float(g.usd.sum()), 0)) for n, g in d[d.t_in >= last12].groupby("name")},
+             per_setup={n: (int(len(g)), round(float(g.usd.sum()), 0), pf(g.usd)) for n, g in d.groupby("name")},
+             years={int(y): round(float(g.usd.sum()), 0) for y, g in d.groupby(d.t_in.dt.year)})
+    for k in ("all", "p2016_2020", "p2021_2024", "p2025_on", "last12m"):
+        v = r[k]; print("FIXED", name, k, {x: v.get(x) for x in ("trades", "win", "usd", "usd_per_trade", "pf", "pf_stress", "usd_stress", "max_dd")}, flush=True)
+    print("FIXED", name, "per_day", r["per_day"], "skipped", r["skipped"], flush=True)
+    print("FIXED", name, "setups", r["per_setup"], flush=True)
+    print("FIXED", name, "setups12m", r["per_setup_last12m"], flush=True)
+    print("FIXED", name, "years", r["years"], flush=True)
+    return r
 
 
 def main(path, out_dir=None):
@@ -133,6 +171,15 @@ def main(path, out_dir=None):
     for name, hold, be in (("24h timer (now)", 24, None), ("48h timer", 48, None), ("72h timer", 72, None), ("stop/target only, 10 days", 240, None),
                            ("24h, breakeven at +1R", 24, 1.0), ("72h, breakeven at +1R", 72, 1.0), ("72h, breakeven at +0.5R", 72, 0.5)):
         t = vp_exit(m, closed, sig, hold, be); res["vp_exits"][name] = vp_stats(t); print("VP", name, res["vp_exits"][name], flush=True)
+    # 5. The demo's real size: every trade sized on $10K, no compounding; fixes tested the same way
+    t = a.drop(columns=["skip", "lot", "usd"])
+    vp72 = vp_exit(m, closed, sig, 72, None); vp72 = vp72[vp72.t_in.dt.year >= Q.FIRST]
+    vp72 = vp72.assign(name="Volume profile H1", w=float(t[t.name == "Volume profile H1"].w.iloc[0]), setup=-1)[["t_in", "t_out", "side", "entry", "stop", "r", "name", "w", "setup"]]
+    variants = {"v1.7 now": t, "no EMT": t[t.name != "EMT M5"],
+                "no EMT, VP 72h": pd.concat([t[~t.name.isin(["EMT M5", "Volume profile H1"])], vp72], ignore_index=True),
+                "no EMT, no VP": t[~t.name.isin(["EMT M5", "Volume profile H1"])],
+                "no EMT, no VP, no News drift": t[~t.name.isin(["EMT M5", "Volume profile H1", "News drift"])]}
+    res["fixed_10k"] = {k: fixed_report(k, account_fixed(v)) for k, v in variants.items()}
     (out / "loss-audit-v17-2026-12-19.json").write_text(json.dumps(res, indent=1, default=str))
     d.to_csv(out / "loss-audit-v17-trades.csv", index=False)
     return 0

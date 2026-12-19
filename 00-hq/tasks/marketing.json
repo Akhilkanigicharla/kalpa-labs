@@ -1626,7 +1626,7 @@
   "status": "review",
   "created": "2026-12-19T00:00:00Z",
   "campaign": "M-b3-tracker-2026w51",
-  "stage": "copy",
+  "stage": "copy-r2-old",
   "round": 2,
   "product": "b3-tracker",
   "camp_world": "b3",
@@ -1663,7 +1663,7 @@
   "status": "review",
   "created": "2026-12-19T00:00:00Z",
   "campaign": "M-b3-tracker-2026w51",
-  "stage": "carousel",
+  "stage": "carousel-r2-old",
   "round": 2,
   "product": "b3-tracker",
   "camp_world": "b3",
@@ -1700,7 +1700,7 @@
   "status": "review",
   "created": "2026-12-19T00:00:00Z",
   "campaign": "M-b3-tracker-2026w51",
-  "stage": "reel",
+  "stage": "reel-r2-old",
   "round": 2,
   "product": "b3-tracker",
   "camp_world": "b3",
@@ -1737,7 +1737,7 @@
   "status": "review",
   "created": "2026-12-19T00:00:00Z",
   "campaign": "M-b3-tracker-2026w51",
-  "stage": "image",
+  "stage": "image-r2-old",
   "round": 2,
   "product": "b3-tracker",
   "camp_world": "b3",
@@ -1774,7 +1774,7 @@
   "status": "review",
   "created": "2026-12-19T00:00:00Z",
   "campaign": "M-b3-tracker-2026w51",
-  "stage": "telugu",
+  "stage": "telugu-r2-old",
   "round": 2,
   "product": "b3-tracker",
   "camp_world": "b3",
@@ -1808,7 +1808,7 @@
   "status": "review",
   "created": "2026-12-19T00:00:00Z",
   "campaign": "M-b3-tracker-2026w51",
-  "stage": "hindi",
+  "stage": "hindi-r2-old",
   "round": 2,
   "product": "b3-tracker",
   "camp_world": "b3",
@@ -1842,7 +1842,7 @@
   "status": "review",
   "created": "2026-12-19T00:00:00Z",
   "campaign": "M-b3-tracker-2026w51",
-  "stage": "seo",
+  "stage": "seo-r2-old",
   "round": 2,
   "product": "b3-tracker",
   "camp_world": "b3",
@@ -1880,7 +1880,7 @@
   "status": "review",
   "created": "2026-12-19T00:00:00Z",
   "campaign": "M-b3-tracker-2026w51",
-  "stage": "outreach",
+  "stage": "outreach-r2-old",
   "round": 2,
   "product": "b3-tracker",
   "camp_world": "b3",
@@ -2031,7 +2031,7 @@
   "status": "review",
   "created": "2026-12-19T00:00:00Z",
   "campaign": "M-b3-tracker-2026w51",
-  "stage": "backcheck",
+  "stage": "backcheck-r2-old",
   "round": 2,
   "product": "b3-tracker",
   "camp_world": "b3",
@@ -2063,7 +2063,7 @@
   "kind": "mkt_research",
   "title": "Competitor notes: M-b8-map-story-launch",
   "details": "Follow your SOP. Compare only what our own research files say about other options; no web search.\nPRODUCT CARD (data): Map Story - Animated vintage-map explainer videos with English, Telugu or Hindi subtitles: a skill for Claude, or a video we make for you. Link: None. It passed Kalpa's production-grade check.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-19T00:00:00Z",
   "campaign": "M-b8-map-story-launch",
   "stage": "competitor",
@@ -2079,14 +2079,17 @@
    "00-hq/knowledge/M-b8-map-story-launch-audience.md",
    "00-hq/marketing/gtm/README.md"
   ],
-  "updated": "2026-12-19T10:41:07Z",
+  "updated": "2026-12-19T10:51:07Z",
   "model": "gemini-3.5-flash-lite",
-  "vmodel": "facts_check",
-  "lint_last": [
-   "number one: \"number one\" is not backed by the repo files (cut it or mark it UNVERIFIED)"
-  ],
+  "vmodel": "qwen/qwen3.8-27b",
   "tries": 1,
-  "vigil_notes": "FIX:\n- number one: \"number one\" is not backed by the repo files (cut it or mark it UNVERIFIED)"
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b8-map-story-launch-competitor.md"
  },
  {
   "id": "M-tips-b3-2026w51b-carousel-r3",
@@ -2097,7 +2100,7 @@
   "kind": "mkt_script",
   "title": "Carousel script: M-tips-b3-2026w51b",
   "details": "Follow your SOP. The first file holds the English posts; turn POST 1 into one carousel script.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): A simple daily study routine for working aspirants; How to keep a study streak when you miss a day; Recall practice: close the book and write what you remember. Call to action: join the Kalpa Labs Telegram channel.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-19T00:00:00Z",
   "campaign": "M-tips-b3-2026w51b",
   "stage": "carousel",
@@ -2116,7 +2119,17 @@
    "00-hq/knowledge/M-tips-b3-2026w51b-copy-r3.md",
    "00-hq/knowledge/M-tips-b3-2026w51b-proof.md",
    "00-hq/knowledge/M-tips-b3-2026w51b-brief.md"
-  ]
+  ],
+  "updated": "2026-12-19T10:54:42Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-tips-b3-2026w51b-carousel-r3.md"
  },
  {
   "id": "M-tips-b3-2026w51b-reel-r3",
@@ -2259,5 +2272,33 @@
    "00-hq/knowledge/M-b8-pinveil-launch-audience.md",
    "00-hq/marketing/gtm/README.md"
   ]
+ },
+ {
+  "id": "M-b3-tracker-2026w51-copy-r3",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Kavi",
+  "playbook": "mkt-copywriter",
+  "kind": "mkt_copy",
+  "title": "3 English posts: M-b3-tracker-2026w51",
+  "details": "Follow your SOP. Files: the brief, then the proof notes. Write the 3 posts in the exact POST format.\nPRODUCT CARD (data): Free exam study tracker - A free study tracker for Telugu state and central exams, in Telugu, English and Hindi. Link: https://kalpalabs.dpdns.org/kits/app/. It passed Kalpa's production-grade check.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.\nHOOKS RANKED BY TULA (ML model: hook_model; data, not facts): open POST 1, 2 and 3 with these, in this order; you may tighten the words but keep only facts from the proof notes:\n1. Before spending hours organizing a study plan versus getting days per topic instantly.\n2. How do you handle spaced revision after 1, 3, 7 and 21 days?\n3. Before using a complex app versus using a free offline study tool.\nTHE QUEUE'S CHECKS REFUSED THESE POSTS; REWRITE EVERY POST TO PASS THEM:\nen1: steps: give at least 3 numbered steps (1. 2. 3.), each one thing the reader can do today\nen2: steps: give at least 3 numbered steps (1. 2. 3.), each one thing the reader can do today\nen3: steps: give at least 3 numbered steps (1. 2. 3.), each one thing the reader can do today\nte1: short sentences: average 18.7 words per sentence (18 or less)\nte1: names us: name the business or one product\nte1: calm: 0 '!', shouting: UNVERIFIED, UNVERIFIED, UNVERIFIED\nte1: hook: the first line must be one short line (16 words or fewer) that names the reader's problem\nte1: steps: give at least 3 numbered steps (1. 2. 3.), each one thing the reader can do today\nte2: short sentences: average 20.8 words per sentence (18 or less)\nte2: names us: name the business or one product\nte2: calm: 0 '!', shouting: UNVERIFIED, UNVERIFIED, UNVERIFIED\nte2: hook: the first line must be one short line (16 words or fewer) that names the reader's problem\n- Telegram, Facebook and Instagram posts (the queue checks these before Akhil sees them): the first line is one short line, 16 words or fewer, that names the reader's problem; then 3 numbered steps (1. 2. 3.), each one thing the reader can do today; sentences of 18 words or fewer; at most one '!'; no 'follow for more' or 'stay tuned'.\n- A no-product post carries no link. A product post names the product and carries its link once.",
+  "status": "todo",
+  "created": "2026-12-19T00:00:00Z",
+  "campaign": "M-b3-tracker-2026w51",
+  "stage": "copy",
+  "round": 3,
+  "product": "b3-tracker",
+  "camp_world": "b3",
+  "topics": [],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-b3-tracker-2026w51.md",
+   "03-kits/docs/tracker-release-2026-12-05.md",
+   "00-hq/knowledge/M-b3-tracker-2026w51-brief.md",
+   "00-hq/knowledge/M-b3-tracker-2026w51-proof.md",
+   "00-hq/marketing/skills/brand-voice.md"
+  ],
+  "lint_fix": true
  }
 ]

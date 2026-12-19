@@ -633,7 +633,7 @@
   ],
   "created": "2026-12-20T00:00:00Z",
   "recurring": "goldfish",
-  "updated": "2026-12-19T19:51:51Z",
+  "updated": "2026-12-19T20:21:12Z",
   "kind": "review",
   "model": "gemini-3.8-flash",
   "vmodel": "facts_check",

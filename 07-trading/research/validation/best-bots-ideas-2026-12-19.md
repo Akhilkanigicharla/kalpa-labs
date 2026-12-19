@@ -1,9 +1,13 @@
 # A507: ideas from the best live gold bots, tested against v1.8 (19 Dec 2026)
 
+**Headline (corrected 19 Dec after Akhil's objection): Gold Reaper is better than our bot. Its live record (PF 2.01,
+72% wins, 16.9% drawdown over 112 weeks) beats v1.8's own backtest over the same weeks (PF 1.33, 27% wins, 21.3%
+drawdown). We rebuilt its trading shape but not its results (section 5), so v1.8 is not at that level yet.**
+
 Akhil asked (19 Dec) to find the best algo gold bots, learn how they work and use it to improve our gold bot.
 The reel's method (rebuild a Market EA from its free demo) breaks the MQL5 Market terms, so nothing was downloaded,
 decompiled or copied. Ideas come only from public signal pages, product descriptions, MIT-licensed open source and
-peer-reviewed papers. Result: **none of the 10 ideas beat v1.8. v1.8 (PR 132) stays as it is.**
+peer-reviewed papers. Result: none of the 10 ideas improves v1.8 when added to it. That says the ideas don't help *our* bot; it does not say our bot is better than the bots they came from (section 5).
 
 ## 1. The best live gold bots (public pages read 19 Dec 2026)
 
@@ -64,3 +68,36 @@ Changes to v1.8's own trades:
 - Prior-day high/low (P) is the closest: better in 3 of 4 periods inside the bot and positive since 2021, but it loses
   2016-2020 and on its own at double costs, so it is not added. Worth re-checking after more 2026-27 data.
 - Bot unchanged. No preset, EA or demo change in this PR.
+
+## 5. A508: Gold Reaper's style rebuilt on its own (`research/gr_style_rebuild.py`, run 50443218425)
+
+Public mechanics used (seller page, tradingkernel.com strategy lab, MQL5 blog 776719): 8 strategies breaking recent
+swing highs/lows from H1 to D1, stop orders a few basis points inside the level, two levels armed per side, stops 6-13x
+the take profit, trailing stop that locks profit, fake-out exit when the entry candle closes back through the level.
+Its trade-by-trade history needs an MQL5 login, so only the signal's summary stats can be matched. Rebuild: 6 strategies
+(H1/H4/D1, swing size 3 and 6 bars), stop orders 2 bp inside, 6 exit variants; walk-forward picks per year.
+
+Same weeks as the live signal (22 Oct 2024 to 11 Dec 2026, end of our data):
+
+| | Gold Reaper live | Rebuild, closest variant (tp 1 ATR, stop 6x, trail) | v1.8 backtest |
+|---|---|---|---|
+| Trades a week | 7 | 7.8 | 16.6 |
+| Average hold | 4 h | 4.2 h | 25.5 h |
+| Long share | 59.5% | 59.1% | 59.5% |
+| Win rate | 72.2% | 51.5% | 27.2% |
+| Profit factor | 2.01 | 1.14 | 1.33 |
+| Max drawdown | 16.9% (balance) | 3.7% (fixed $10K) | 21.3% (fixed $10K) |
+
+- The rebuild matches its frequency, hold time and long/short mix, so the shape is right. It does not match the win rate
+  or profit factor: the edge is in details that are not public (the fake-breakout filter, entry confirmation, the
+  trailing take profit) and possibly in execution.
+- Over 2016 on, the walk-forward rebuild makes +$642 on a fixed $10K (PF 1.05, 0.90 at double costs, stress R -0.005
+  a trade); its wide stops also mean many trades are skipped at the minimum lot on $10K. Added to v1.8 it fails the gate
+  (0/4 and 1/4 periods better, drawdown $3,148 and $3,220 vs $2,987).
+- Gold Reaper's own caveats: MQL5 notes 80% of its growth came in 30 days (3.85% of days); 2 years live, in a strong gold
+  rise; reviewers report copy failures and slippage; tradingkernel's every-tick test 2020-2026 gives PF 1.94 with zero
+  commission.
+
+Buying or renting it is a money decision for Akhil (official page, read 19 Dec 2026): buy $949 (the description says the
+final price will be $990), rent 3 months $399, 6 months $499, 1 year $615; copy the signal for $35 a month; free demo;
+10 activations; $600 minimum deposit; rating 4.37 from 125 reviews.

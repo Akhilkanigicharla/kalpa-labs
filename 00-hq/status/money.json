@@ -1,5 +1,5 @@
 {
- "date": "2026-12-19",
+ "date": "2026-12-20",
  "money": {
   "today": {},
   "d7": {},
@@ -25,6 +25,12 @@
    "page": "closed"
   },
   {
+   "id": "pinveil",
+   "world": "b8",
+   "name": "PinVeil secure PIN pad (planned)",
+   "page": "none"
+  },
+  {
    "id": "tab-lifeboat",
    "world": "b4",
    "name": "Tab Lifeboat Pro ($1.99/wk, $2.99/mo, $12)",
@@ -45,7 +51,7 @@
  ],
  "deals_posted_7d": 9,
  "assigned": [
-  "CEO-b5-20261219-1"
+  "CEO-b5-20261220-1"
  ],
  "model": null
 }

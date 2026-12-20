@@ -3885,7 +3885,7 @@
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/design/SEO-CHECKS.md"
   ],
-  "updated": "2026-12-20T09:21:34Z",
+  "updated": "2026-12-20T09:52:29Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "qwen/qwen3.8-27b",
   "scores": {
@@ -3895,7 +3895,8 @@
    "rules": 5
   },
   "tries": 2,
-  "vigil_notes": "FIX:\n- Add 5-language support (Telugu, Hindi, Tenglish, Hinglish) as required by KALPA RULES.\n- Include \"3 numbered steps\" for the reader to take today, per channel rules.\n- Ensure first line is 16 words or fewer (currently 12, but verify final phrasing).\n- Add \"introducing\" or \"meet\" phrasing to clearly signal pre-launch status.\n- Verify meta description length for SEO best practices (currently ~150 chars, acceptable but check)."
+  "vigil_notes": "FIX:\n- Add 5-language support (Telugu, Hindi, Tenglish, Hinglish) as required by KALPA RULES.\n- Include \"3 numbered steps\" for the reader to take today, per channel rules.\n- Ensure first line is 16 words or fewer (currently 12, but verify final phrasing).\n- Add \"introducing\" or \"meet\" phrasing to clearly signal pre-launch status.\n- Verify meta description length for SEO best practices (currently ~150 chars, acceptable but check).",
+  "last_error": "vigil unavailable"
  },
  {
   "id": "M-b8-pinveil-launch-outreach-r2",
@@ -3995,7 +3996,9 @@
    "00-hq/knowledge/M-b8-map-story-launch-copy-r2.md",
    "00-hq/knowledge/M-b8-map-story-launch-proof.md",
    "00-hq/knowledge/M-b8-map-story-launch-brief.md"
-  ]
+  ],
+  "updated": "2026-12-20T09:54:27Z",
+  "last_error": "vigil unavailable"
  },
  {
   "id": "M-b8-map-story-launch-image-r2",

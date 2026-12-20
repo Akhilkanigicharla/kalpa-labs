@@ -12,16 +12,17 @@
     "telegram"
    ],
    "due": "2026-12-21T03:00:00+00:00",
-   "text": "పరీక్షల కోసం చదవు ప్రణాళికను ట్రాక్ చేయడంలో ఇబ్బంది పడుతున్నారా?  \n1. విషయాలను జోడించండి.  \n2. రోజువారీ లక్ష్యాలను సెట్ చేయండి.  \n3. పూర్తయిన అంశాలను గుర్తించండి.  \nఇది ఉచితం.  \nహైదరాబాద్ విద్యార్థులకు రూపొందించబడింది.  \nఇప్పుడే ప్రయత్నించండి:  \n\nStruggling to track your exam study plan?  \n1. Add subjects.  \n2. Set daily goals.  \n3. Mark completed topics.  \nIt’s free.  \nMade for students in Hyderabad.  \nTry it now:  \n\n#Hyderabad #StudyTracker #KalpaKits  \nhttps://kalpalabs.dpdns.org/kits/app/",
+   "text": "పరీక్షలకు సిద్ధమవుతున్న విద్యార్థులకు సమయం నిర్వహణ సులభం.  \nఇది ఉచిత పరీక్ష అధ్యయన ట్రాకర్.  \nతెలుగు, ఇంగ్లీష్, హిందీ భాషల్లో అందుబాటులో ఉంది.  \nప్రతిరోజు అధ్యయన సమయాన్ని నమోదు చేయండి.  \nఅధ్యయన లక్ష్యాన్ని సెట్ చేయండి.  \nలింక్ ద్వారా ట్రాకర్ ప్రారంభించండి.  \n\nFor students preparing for exams, managing time is easier.  \nIt is a free exam study tracker.  \nIt is available in Telugu, English, and Hindi.  \nLog your daily study time.  \nSet your study goal.  \nStart the tracker using the link.  \n\n#Hyderabad #ExamPrep #KalpaLabs  \nhttps://kalpalabs.dpdns.org/kits/app/",
    "image": null,
    "problems": [
-    "hook: the first line must be one short line (16 words or fewer) that names the reader's problem"
+    "hook: the first line must be one short line (16 words or fewer) that names the reader's problem",
+    "steps: give at least 3 numbered steps (1. 2. 3.), each one thing the reader can do today"
    ],
    "status": "rejected_by_lint",
-   "tries": 2,
+   "tries": 3,
    "results": {},
    "card": null,
-   "made_at": "2026-12-19T17:15:38.490502+00:00"
+   "made_at": "2026-12-20T05:34:14.457955+00:00"
   },
   {
    "id": "20261221-tg-evening",
@@ -35,22 +36,21 @@
     "telegram"
    ],
    "due": "2026-12-21T14:00:00+00:00",
-   "text": "హైదరాబాద్‌లో పరీక్షలకు సిద్ధమవుతున్నారా? కల్ప ల్యాబ్స్ ఉచిత పరీక్ష అధ్యయన ట్రాకర్ అందిస్తోంది. ఇది తెలుగు, ఇంగ్లీష్, హిందీ భాషల్లో అందుబాటులో ఉంది.  \n\n1. ట్రాకర్‌లో మీ అధ్యయన షెడ్యూల్‌ని నమోదు చేయండి.  \n2. ప్రతిరోజు లక్ష్యాలను సెట్ చేసి, పురోగతిని చెక్ చేయండి.  \n3. ఫలితాలను పంచుకొని, సహచరులతో చర్చించండి.  \n\nAre you preparing for exams in Hyderabad? Kalpa Labs offers a free exam study tracker. It is available in Telugu, English, and Hindi.  \n\n1. Enter your study schedule in the tracker.  \n2. Set daily goals and check progress.  \n3. Share results and discuss with peers.  \n\n#Hyderabad #StudyTracker #Exams  \n\nhttps://kalpalabs.dpdns.org/kits/app/",
+   "text": "పరీక్షల కోసం రోజూ చదువు మర్చిపోతున్నారా?\nతెలుగు, ఇంగ్లీష్, హిందీ భాషలలో ఉచిత అధ్యయన ట్రాకర్ అందుబాటులో ఉంది.\n1. కల్ప కిట్స్ ట్రాకర్ డౌన్‌లోడ్ చేయండి.\n2. మీ పరీక్షల కోసం రోజువారీ ప్రణాళిక సెట్ చేయండి.\n3. ప్రతిరోజూ లక్ష్యాన్ని గుర్తు చేసుకోండి.\nమరింత తెలుసుకోవడానికి లింక్ పై క్లిక్ చేయండి.\n\nForgetting to study daily for your exams?\nA free study tracker is available in Telugu, English and Hindi.\n1. Download the Kalpa Kits tracker.\n2. Set a daily plan for your exams.\n3. Remember your goal every day.\nClick the link to learn more.\n\n#Hyderabad #StudyTracker #Education\n\nhttps://kalpalabs.dpdns.org/kits/app/",
    "image": null,
-   "problems": [
-    "legal: 1. P0 · L1 · MISSING: Legal name, registered address, email, and phone in footer/profile bio · Rule: E-commerce platform/publisher must display entity identity and contact details · Fix: Add Kalpa Labs legal entity name, address, and contact email/phone to the brand profile bio.\n2. P0 · L2 · MISSING: Grievance officer name and contact details · Rule: Platform must display grievance officer details with redressal timelines · Fix: Link to website grievance redressal page or state grievance officer contact in bio."
-   ],
-   "status": "legal_hold",
-   "tries": 2,
+   "problems": [],
+   "status": "waiting",
+   "tries": 3,
    "results": {},
-   "card": null,
-   "made_at": "2026-12-19T17:17:29.697986+00:00",
+   "card": 169,
+   "made_at": "2026-12-20T05:36:36.466678+00:00",
    "legal": {
     "by": "Vidhi",
     "model": "gemini-3.8-flash",
-    "state": "blocked",
-    "notes": "1. P0 · L1 · MISSING: Legal name, registered address, email, and phone in footer/profile bio · Rule: E-commerce platform/publisher must display entity identity and contact details · Fix: Add Kalpa Labs legal entity name, address, and contact email/phone to the brand profile bio.\n2. P0 · L2 · MISSING: Grievance officer name and contact details · Rule: Platform must display grievance officer details with redressal timelines · Fix: Link to website grievance redressal page or state grievance officer contact in bio."
-   }
+    "state": "clear",
+    "notes": ""
+   },
+   "asked_at": "2026-12-20T05:42:05.093405+00:00"
   }
  ]
 }

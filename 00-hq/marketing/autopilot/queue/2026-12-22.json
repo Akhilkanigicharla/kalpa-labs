@@ -1,0 +1,61 @@
+{
+ "items": [
+  {
+   "id": "20261222-tg-study",
+   "slot": "tg-study",
+   "world": "b3",
+   "kind": "audience",
+   "product": null,
+   "gate": "passed",
+   "topic": "Telangana agriculture",
+   "channels": [
+    "telegram"
+   ],
+   "due": "2026-12-22T03:00:00+00:00",
+   "text": "TGPSC Group 2 · Telangana agriculture: 3 memory tricks from the syllabus\n\n1. Telangana agriculture\n   ప్రధాన పంటలు: వరి, పత్తి, మొక్కజొన్న, కంది. రైతుల్లో ఎక్కువ మంది చిన్న, సన్నకారు రైతులే. ఎర్ర నేలలు ఎక్కువ విస్తీర్ణంలో ఉన్నాయి; నల్ల నేలలు ఉత్తరాన ఎక్కువ. జీఎస్‌డీపీలో వాటా, సాగు విస్తీర్ణం ఈ ఏడాది ముఖచిత్రం నుంచి తీసుకోండి.\n   Main crops: paddy, cotton, maize, red gram. Most farmers are small and marginal. Red soils cover the largest area; black soils are found more in the north. Take shares in GSDP and cropped area from this year's Outlook.\n\n2. Telangana irrigation, allied sectors\n   ప్రతి ప్రాజెక్టును గో లేదా కృ కింద పెట్టండి. గోదావరి: శ్రీరాంసాగర్ (పోచంపాడు), కాళేశ్వరం, దేవాదుల. కృష్ణా: నాగార్జునసాగర్, శ్రీశైలం, జూరాల, పాలమూరు-రంగారెడ్డి. చెరువులు: 2015లో మొదలైన మిషన్ కాకతీయ పాత చెరువులను పునరుద్ధరిస్తుంది.\n   Sort every project under G or K. Godavari: Sriram Sagar (Pochampad), Kaleshwaram, Devadula. Krishna: Nagarjuna Sagar, Srisailam, Jurala, Palamuru-Rangareddy. Tanks: Mission Kakatiya, begun in 2015, restores old tanks.\n\n3. Telangana industry and services\n   ముందు చెప్పాల్సిన మూడు రంగాలు: ఐటీ, ఫార్మా, వస్త్ర పరిశ్రమ. టీఎస్-ఐపాస్ (ఇప్పుడు టీజీ-ఐపాస్) చట్టం, 2014: పరిశ్రమలకు నిర్ణీత గడువులో సింగిల్ విండో అనుమతులు. హైదరాబాద్‌లో స్టార్టప్ ఇంక్యుబేటర్ టీ-హబ్ 2015లో ప్రారంభమైంది. కాకతీయ మెగా టెక్స్‌టైల్ పార్క్ వరంగల్‌లో ఉంది.\n   Three sectors to say first: IT, pharma, textiles. TS-iPASS (now TG-iPASS) Act, 2014: single-window approvals for industry with time limits. T-Hub, the start-up incubator in Hyderabad, opened in 2015. Kakatiya Mega Textile Park is in Warangal.\n\nSave this post for revision. #TGPSC #Group2",
+   "image": null,
+   "problems": [
+    "legal: 1. P1 · L18 · MISSING: outcome disclaimer · Rule: Edtech posts must not guarantee selection or imply a guaranteed outcome · Fix: Add a non-guarantee disclaimer."
+   ],
+   "status": "legal_hold",
+   "tries": 1,
+   "results": {},
+   "card": null,
+   "made_at": "2026-12-20T05:37:57.642524+00:00",
+   "legal": {
+    "by": "Vidhi",
+    "model": "gemini-3.5-flash-lite",
+    "state": "blocked",
+    "notes": "1. P1 · L18 · MISSING: outcome disclaimer · Rule: Edtech posts must not guarantee selection or imply a guaranteed outcome · Fix: Add a non-guarantee disclaimer."
+   }
+  },
+  {
+   "id": "20261222-tg-evening",
+   "slot": "tg-evening",
+   "world": "b3",
+   "kind": "audience",
+   "product": null,
+   "gate": "passed",
+   "topic": "Cloze passage",
+   "channels": [
+    "telegram"
+   ],
+   "due": "2026-12-22T14:00:00+00:00",
+   "text": "SSC CGL · Cloze passage: 3 memory tricks from the syllabus\n\n1. Cloze passage\n   అంశం, కాలం పట్టుకోవడానికి ముందు ఏ ఖాళీనీ నింపకుండా ప్యాసేజీ మొత్తం ఒకసారి చదవండి. ఖచ్చితంగా తెలిసిన ఖాళీలను ముందు నింపండి. మిగతావాటికి ప్రతి ఆప్షన్‌ను వ్యాకరణం (ముందు, వెనక పదాలకు సరిపోతుందా?), అర్థం (ప్యాసేజీకి సరిపోతుందా?) పరంగా పరీక్షించండి. చివర్లో మరోసారి చదవండి.\n   Read the whole passage once without filling anything, to catch the topic and the tense. Fill the sure blanks first. For the rest, test each option for grammar (does it fit the words before and after?) and for meaning (does it fit the passage?). Read it once more at the end.\n\n2. Comprehension passage\n   మూడు రకాల ప్రశ్నలు: వాస్తవం (ఆ వాక్యాన్ని కనుక్కోండి), పదం అర్థం (దాని ముందు, వెనక వాక్యాలు చదవండి), ప్రధాన భావం లేదా శీర్షిక (ఒక పేరా కాదు, ప్యాసేజీ మొత్తానికి సరిపోవాలి). ముందు ప్రశ్నలు చదవండి. వర్తమాన అంశాల ప్యాసేజీల్లో మీకు ఇంకా ఎక్కువ తెలిసినా, ప్యాసేజీ నుంచే జవాబు ఇవ్వండి.\n   Three kinds of question: fact (find the line), meaning of a word (read the sentence before and after it), and main idea or title (it must cover the whole passage, not one paragraph). Read the questions first. For passages on current affairs, answer only from the passage, even if you know more.\n\n3. Tier-II general awareness of the environment\n   ప్రతి అంశాన్ని గొలుసుగా నేర్చుకోండి: కారణం, ఫలితం, దానికి ప్రజలు చేసే పని. బొగ్గు, చమురు మండిస్తే కార్బన్ డయాక్సైడ్ పెరుగుతుంది; అది గాలిని వేడెక్కిస్తుంది; అందుకే దేశాలు సౌర, పవన విద్యుత్ వైపు మళ్లుతున్నాయి. అడవులు నరికితే నేల వదులవుతుంది; వరదలు పెరుగుతాయి; అందుకే మొక్కలు నాటుతారు. ప్రతి గొలుసుకు మీ పుస్తకం లేదా వార్తల నుంచి ఒక ఉదాహరణ చేర్చండి.\n   Learn each idea as a chain: cause, effect, what people do about it. Burning coal and oil gives more carbon dioxide, which warms the air, so countries move to solar and wind power. Cutting forests loosens the soil, which adds to floods, so people plant trees. For each chain add one example from your book or the news.\n\nSave this post for revision. #SSCCGL",
+   "image": null,
+   "problems": [],
+   "status": "waiting",
+   "tries": 1,
+   "results": {},
+   "card": 170,
+   "made_at": "2026-12-20T05:38:31.609505+00:00",
+   "legal": {
+    "by": "Vidhi",
+    "model": "qwen/qwen3.8-27b",
+    "state": "clear",
+    "notes": ""
+   },
+   "asked_at": "2026-12-20T05:42:05.647603+00:00"
+  }
+ ]
+}

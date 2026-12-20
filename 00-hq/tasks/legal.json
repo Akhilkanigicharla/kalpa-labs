@@ -753,8 +753,17 @@
   "created": "2026-12-20T00:00:00Z",
   "source_task": "M-b3-tracker-2026w51-pack-r3",
   "pack": true,
-  "updated": "2026-12-20T10:51:47Z",
-  "last_error": "vigil unavailable"
+  "updated": "2026-12-20T11:21:07Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 3,
+   "complete": 2,
+   "rules": 4
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- L1: \"grievance officer (name, designation, email; 48 h / 1 month)\" is in the repo file, so it is verified; do not flag it as missing.\n- L13: \"Free exam study tracker\" is verified in COMPANY FACTS (\"exam study tracker\" is free today); do not flag it.\n- L2: The draft claims \"Lawyer read: none needed\" but the pack contains consumer-facing marketing claims; mark as NEEDS LAWYER.\n- L5: The draft misses that the SEO page body is cut off (unfinished part); flag as incomplete.\n- L10: The draft misses that the reel and carousel scripts are for Instagram/Reels, which is not listed in the allowed channels (Telegram only) in the brief; flag as channel mismatch."
  },
  {
   "id": "L-R-b2-store-copy-20261219",
@@ -773,7 +782,7 @@
   "status": "todo",
   "created": "2026-12-20T00:00:00Z",
   "source_task": "R-b2-store-copy-20261219",
-  "updated": "2026-12-20T10:53:35Z",
+  "updated": "2026-12-20T11:22:53Z",
   "last_error": "vigil unavailable"
  },
  {

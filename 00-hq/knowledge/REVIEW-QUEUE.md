@@ -18,5 +18,5 @@
 | 11 | [R-b1-post-20261217](R-b1-post-20261217.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | 5/5/3/5 |  | 2 d |
 | 12 | [R-b1-post-20261212](R-b1-post-20261212.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 8 d |
 | 13 | [R-b1-post-20261211](R-b1-post-20261211.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 9 d |
-| 14 | [K002](K002.md) BotBhai policy pack draft: Terms of Service, customer privacy notice ( | b1 | Vigil | - |  | 45 d |
+| 14 | [K002](K002.md) BotBhai policy pack draft: Terms of Service, customer privacy notice ( | b1 | Vigil | - |  | 46 d |
 | 15 | [K025](K025.md) BotBhai 5-language test script: 25 multi-turn salon conversations (5 e | b1 | Chitti | - |  | 43 d |

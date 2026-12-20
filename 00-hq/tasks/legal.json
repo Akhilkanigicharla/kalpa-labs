@@ -723,8 +723,14 @@
   "created": "2026-12-20T00:00:00Z",
   "source_task": "M-tips-b3-2026w51b-pack-r3",
   "pack": true,
-  "updated": "2026-12-20T07:52:04Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-20T08:20:35Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "line 4: the quoted words \"Grievance officer contact\" are not in the file reviewed; copy them exactly or drop the finding"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- line 4: the quoted words \"Grievance officer contact\" are not in the file reviewed; copy them exactly or drop the finding"
  },
  {
   "id": "L-M-b3-tracker-2026w51-pack-r3",
@@ -744,8 +750,8 @@
   "created": "2026-12-20T00:00:00Z",
   "source_task": "M-b3-tracker-2026w51-pack-r3",
   "pack": true,
-  "updated": "2026-12-20T07:54:20Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-20T08:22:23Z",
+  "last_error": "vigil unavailable"
  },
  {
   "id": "L-R-b2-store-copy-20261219",

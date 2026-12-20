@@ -4143,7 +4143,7 @@
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/design/SEO-CHECKS.md"
   ],
-  "updated": "2026-12-20T15:22:13Z",
+  "updated": "2026-12-20T15:52:46Z",
   "last_error": "vigil unavailable"
  },
  {
@@ -4279,7 +4279,7 @@
   "kind": "mkt_check",
   "title": "Meaning check of the Telugu and Hindi posts: M-b8-map-story-launch",
   "details": "Follow your SOP. Files: the English posts, the Telugu posts, the Hindi posts. Read each back and mark OK or DRIFT.\nPRODUCT CARD (data): Map Story - Animated vintage-map explainer videos with English, Telugu or Hindi subtitles: a skill for Claude, or a video we make for you. Link: None. It passed Kalpa's production-grade check.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-20T00:00:00Z",
   "campaign": "M-b8-map-story-launch",
   "stage": "backcheck",
@@ -4293,7 +4293,17 @@
    "00-hq/knowledge/M-b8-map-story-launch-copy-r2.md",
    "00-hq/knowledge/M-b8-map-story-launch-telugu-r2.md",
    "00-hq/knowledge/M-b8-map-story-launch-hindi-r2.md"
-  ]
+  ],
+  "updated": "2026-12-20T15:53:33Z",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b8-map-story-launch-backcheck-r2.md"
  },
  {
   "world": "marketing",
@@ -4313,5 +4323,151 @@
   "created": "2026-12-20T00:00:00Z",
   "updated": "2026-12-20T00:00:00Z",
   "lint_checked": true
+ },
+ {
+  "id": "M-tips-b3-2026w51b-carousel-r4",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Chitra",
+  "playbook": "mkt-carousel",
+  "kind": "mkt_script",
+  "title": "Carousel script: M-tips-b3-2026w51b",
+  "details": "Follow your SOP. The first file holds the English posts; turn POST 1 into one carousel script.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): A simple daily study routine for working aspirants; How to keep a study streak when you miss a day; Recall practice: close the book and write what you remember. Call to action: join the Kalpa Labs Telegram channel.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2026-12-20T00:00:00Z",
+  "campaign": "M-tips-b3-2026w51b",
+  "stage": "carousel",
+  "round": 4,
+  "product": null,
+  "camp_world": "b3",
+  "topics": [
+   "A simple daily study routine for working aspirants",
+   "How to keep a study streak when you miss a day",
+   "Recall practice: close the book and write what you remember"
+  ],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-tips-b3-2026w51b.md",
+   "00-hq/knowledge/M-tips-b3-2026w51b-copy-r4.md",
+   "00-hq/knowledge/M-tips-b3-2026w51b-proof.md",
+   "00-hq/knowledge/M-tips-b3-2026w51b-brief.md"
+  ]
+ },
+ {
+  "id": "M-tips-b3-2026w51b-reel-r4",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Natya",
+  "playbook": "mkt-reel",
+  "kind": "mkt_reel",
+  "title": "Reel script: M-tips-b3-2026w51b",
+  "details": "Follow your SOP. The first file holds the English posts; turn POST 1 into one reel script.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): A simple daily study routine for working aspirants; How to keep a study streak when you miss a day; Recall practice: close the book and write what you remember. Call to action: join the Kalpa Labs Telegram channel.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2026-12-20T00:00:00Z",
+  "campaign": "M-tips-b3-2026w51b",
+  "stage": "reel",
+  "round": 4,
+  "product": null,
+  "camp_world": "b3",
+  "topics": [
+   "A simple daily study routine for working aspirants",
+   "How to keep a study streak when you miss a day",
+   "Recall practice: close the book and write what you remember"
+  ],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-tips-b3-2026w51b.md",
+   "00-hq/knowledge/M-tips-b3-2026w51b-copy-r4.md",
+   "00-hq/knowledge/M-tips-b3-2026w51b-proof.md",
+   "00-hq/knowledge/M-tips-b3-2026w51b-brief.md"
+  ]
+ },
+ {
+  "id": "M-tips-b3-2026w51b-image-r4",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Rekha",
+  "playbook": "mkt-image",
+  "kind": "mkt_image",
+  "title": "Image prompts: M-tips-b3-2026w51b",
+  "details": "Follow your SOP. The first file holds the English posts; write one image prompt per post.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): A simple daily study routine for working aspirants; How to keep a study streak when you miss a day; Recall practice: close the book and write what you remember. Call to action: join the Kalpa Labs Telegram channel.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2026-12-20T00:00:00Z",
+  "campaign": "M-tips-b3-2026w51b",
+  "stage": "image",
+  "round": 4,
+  "product": null,
+  "camp_world": "b3",
+  "topics": [
+   "A simple daily study routine for working aspirants",
+   "How to keep a study streak when you miss a day",
+   "Recall practice: close the book and write what you remember"
+  ],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-tips-b3-2026w51b.md",
+   "00-hq/knowledge/M-tips-b3-2026w51b-copy-r4.md",
+   "00-hq/knowledge/M-tips-b3-2026w51b-brief.md",
+   "00-hq/marketing/brands/b3.json"
+  ]
+ },
+ {
+  "id": "M-tips-b3-2026w51b-telugu-r4",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Bhasha",
+  "playbook": "mkt-bhasha",
+  "kind": "telugu",
+  "title": "Telugu versions of the 3 posts: M-tips-b3-2026w51b",
+  "details": "Follow your SOP. The first file holds the English posts; write the Telugu posts in the exact POST TE format.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): A simple daily study routine for working aspirants; How to keep a study streak when you miss a day; Recall practice: close the book and write what you remember. Call to action: join the Kalpa Labs Telegram channel.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2026-12-20T00:00:00Z",
+  "campaign": "M-tips-b3-2026w51b",
+  "stage": "telugu",
+  "round": 4,
+  "product": null,
+  "camp_world": "b3",
+  "topics": [
+   "A simple daily study routine for working aspirants",
+   "How to keep a study streak when you miss a day",
+   "Recall practice: close the book and write what you remember"
+  ],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/M-tips-b3-2026w51b-copy-r4.md",
+   "00-hq/knowledge/M-tips-b3-2026w51b-brief.md"
+  ]
+ },
+ {
+  "id": "M-tips-b3-2026w51b-hindi-r4",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Vani",
+  "playbook": "mkt-hindi",
+  "kind": "hindi",
+  "title": "Hindi versions of the 3 posts: M-tips-b3-2026w51b",
+  "details": "Follow your SOP. The first file holds the English posts; write the Hindi posts in the exact POST HI format.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): A simple daily study routine for working aspirants; How to keep a study streak when you miss a day; Recall practice: close the book and write what you remember. Call to action: join the Kalpa Labs Telegram channel.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2026-12-20T00:00:00Z",
+  "campaign": "M-tips-b3-2026w51b",
+  "stage": "hindi",
+  "round": 4,
+  "product": null,
+  "camp_world": "b3",
+  "topics": [
+   "A simple daily study routine for working aspirants",
+   "How to keep a study streak when you miss a day",
+   "Recall practice: close the book and write what you remember"
+  ],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/M-tips-b3-2026w51b-copy-r4.md",
+   "00-hq/knowledge/M-tips-b3-2026w51b-brief.md"
+  ]
  }
 ]

@@ -1,107 +1,107 @@
 {
- "date": "2026-12-18",
- "ranked_on": "2026-12-19",
+ "date": "2026-12-19",
+ "ranked_on": "2026-12-20",
  "relevance": "char-3gram gate + multilingual-e5-small rank",
  "topics": [
   {
    "topic": "Staff Selection Commission",
    "wiki": "en.wikipedia",
-   "views": 1326,
+   "views": 1150,
    "source": "syllabus watch",
-   "growth_z": 3.393,
+   "growth_z": 2.194,
    "relevance": 1.0,
    "pillar": "exam-prep",
-   "score": 0.9174
+   "score": 0.8139
   },
   {
-   "topic": "Supreme Court of India",
-   "wiki": "en.wikipedia",
-   "views": 527,
-   "source": "syllabus watch",
-   "growth_z": 1.255,
-   "relevance": 1.0,
-   "pillar": "exam-prep",
-   "score": 0.6847
-  },
-  {
-   "topic": "తెలంగాణ జిల్లాల జాబితా",
-   "wiki": "te.wikipedia",
-   "views": 33,
+   "topic": "बिहार विद्यालय परीक्षा समिति",
+   "wiki": "hi.wikipedia",
+   "views": 334,
    "source": "top list",
-   "growth_z": 0.537,
-   "relevance": 0.882,
+   "growth_z": 1.067,
+   "relevance": 0.878,
    "pillar": "exam-prep",
-   "score": 0.5418
+   "score": 0.6149
   },
   {
-   "topic": "తెలంగాణా బీసీ కులాల జాబితా",
+   "topic": "తెలంగాణ ప్రభుత్వ పథకాలు",
    "wiki": "te.wikipedia",
-   "views": 33,
+   "views": 29,
    "source": "top list",
-   "growth_z": 0.537,
-   "relevance": 0.841,
+   "growth_z": 0.344,
+   "relevance": 0.888,
    "pillar": "exam-prep",
-   "score": 0.5254
+   "score": 0.5225
   },
   {
-   "topic": "తెలంగాణ",
+   "topic": "కె. ఎస్. చిత్ర",
    "wiki": "te.wikipedia",
-   "views": 50,
+   "views": 29,
    "source": "top list",
-   "growth_z": -0.435,
-   "relevance": 1.0,
+   "growth_z": 0.344,
+   "relevance": 0.847,
    "pillar": "exam-prep",
-   "score": 0.4594
+   "score": 0.5061
+  },
+  {
+   "topic": "తెలంగాణ చరిత్ర",
+   "wiki": "te.wikipedia",
+   "views": 40,
+   "source": "top list",
+   "growth_z": -0.118,
+   "relevance": 0.939,
+   "pillar": "exam-prep",
+   "score": 0.4813
+  },
+  {
+   "topic": "ఆంధ్రప్రదేశ్ ముఖ్యమంత్రుల జాబితా",
+   "wiki": "te.wikipedia",
+   "views": 28,
+   "source": "top list",
+   "growth_z": -0.21,
+   "relevance": 0.884,
+   "pillar": "exam-prep",
+   "score": 0.447
   },
   {
    "topic": "भूगोल",
    "wiki": "hi.wikipedia",
-   "views": 198,
+   "views": 189,
    "source": "top list",
-   "growth_z": -0.486,
+   "growth_z": -0.661,
    "relevance": 1.0,
    "pillar": "exam-prep",
-   "score": 0.4526
+   "score": 0.4333
   },
   {
-   "topic": "ఆంధ్రప్రదేశ్",
+   "topic": "తెలంగాణ",
    "wiki": "te.wikipedia",
-   "views": 69,
+   "views": 40,
    "source": "top list",
-   "growth_z": -0.489,
+   "growth_z": -0.687,
    "relevance": 1.0,
    "pillar": "exam-prep",
-   "score": 0.4522
+   "score": 0.4298
   },
   {
    "topic": "భారత రాజ్యాంగం",
    "wiki": "te.wikipedia",
-   "views": 41,
+   "views": 40,
    "source": "top list",
-   "growth_z": -0.569,
+   "growth_z": -0.695,
    "relevance": 0.973,
    "pillar": "exam-prep",
-   "score": 0.4307
+   "score": 0.4179
   },
   {
-   "topic": "భారతదేశ చరిత్ర",
+   "topic": "ఆంధ్రప్రదేశ్",
    "wiki": "te.wikipedia",
-   "views": 63,
+   "views": 44,
    "source": "top list",
-   "growth_z": -0.506,
-   "relevance": 0.946,
+   "growth_z": -0.78,
+   "relevance": 1.0,
    "pillar": "exam-prep",
-   "score": 0.4283
-  },
-  {
-   "topic": "భూ భారతి పొర్టల్ తెలంగాణ రాష్ట్ర ప్రభుత్వం",
-   "wiki": "te.wikipedia",
-   "views": 173,
-   "source": "top list",
-   "growth_z": -0.267,
-   "relevance": 0.865,
-   "pillar": "exam-prep",
-   "score": 0.4278
+   "score": 0.4174
   }
  ],
  "exams": [
@@ -109,40 +109,40 @@
    "exam": "GATE 2027 CS",
    "event": "City allotment notification",
    "date": "2027-01-04",
-   "days": 16,
-   "nearness": 0.587,
+   "days": 15,
+   "nearness": 0.607,
    "source": "https://gate2027.iitm.ac.in/important_dates"
   },
   {
    "exam": "UPSC CSE 2027",
    "event": "Notification: CSE 2027",
    "date": "2027-01-13",
-   "days": 25,
-   "nearness": 0.435,
+   "days": 24,
+   "nearness": 0.449,
    "source": "https://www.upsc.gov.in/examinations/exam-calendar"
   },
   {
    "exam": "GATE 2027 CS",
    "event": "Exam day (CS1 forenoon, CS2 afternoon; tentative CS schedule; your session is on the admit card)",
    "date": "2027-02-06",
-   "days": 49,
-   "nearness": 0.195,
+   "days": 48,
+   "nearness": 0.202,
    "source": "https://gate2027.iitm.ac.in/examination_schedule"
   },
   {
    "exam": "GATE 2027 CS",
    "event": "Exam day (CS3 forenoon; tentative CS schedule; your session is on the admit card)",
    "date": "2027-02-07",
-   "days": 50,
-   "nearness": 0.189,
+   "days": 49,
+   "nearness": 0.195,
    "source": "https://gate2027.iitm.ac.in/examination_schedule"
   },
   {
    "exam": "GATE 2027 CS",
    "event": "Result",
    "date": "2027-03-19",
-   "days": 90,
-   "nearness": 0.05,
+   "days": 89,
+   "nearness": 0.051,
    "source": "https://gate2027.iitm.ac.in/important_dates"
   }
  ],

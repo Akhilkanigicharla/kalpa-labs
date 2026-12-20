@@ -3798,7 +3798,7 @@
   "kind": "telugu",
   "title": "Telugu versions of the 3 posts: M-b8-pinveil-launch",
   "details": "Follow your SOP. The first file holds the English posts; write the Telugu posts in the exact POST TE format.\nPRODUCT CARD (data): PinVeil - A PIN pad that cameras and AI can't read, for kiosks and shared screens. Link: None. It passed Kalpa's production-grade check.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-20T00:00:00Z",
   "campaign": "M-b8-pinveil-launch",
   "stage": "telugu",
@@ -3812,18 +3812,17 @@
    "00-hq/knowledge/M-b8-pinveil-launch-copy-r2.md",
    "00-hq/knowledge/M-b8-pinveil-launch-brief.md"
   ],
-  "updated": "2026-12-20T07:51:39Z",
+  "updated": "2026-12-20T08:20:42Z",
   "model": "qwen/qwen3.8-27b",
   "vmodel": "openai/gpt-oss-120b",
   "scores": {
    "accuracy": 5,
-   "usefulness": 2,
-   "complete": 2,
+   "usefulness": 5,
+   "complete": 5,
    "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- Translate all post text into Telugu (retain hashtags and LINK_HERE placeholder).  \n- Keep the “TE” label but ensure the body is fully in Telugu, not English.  \n- Preserve the numbered steps and formatting as in the original English versions.  \n- Verify no English words remain except brand name “PinVeil” and required hashtags.  \n- Ensure each post still matches the original claims and does not add any pricing or sales language.",
-  "last_error": "no model answered"
+  "output": "00-hq/knowledge/M-b8-pinveil-launch-telugu-r2.md"
  },
  {
   "id": "M-b8-pinveil-launch-hindi-r2",
@@ -3886,8 +3885,17 @@
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/design/SEO-CHECKS.md"
   ],
-  "updated": "2026-12-20T07:53:58Z",
-  "last_error": "vigil unavailable"
+  "updated": "2026-12-20T08:22:37Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Change \"planned for later\" to \"the next step (not built yet)\" to match the fact file.\n- Mark the cross-phone pairing limit as UNVERIFIED if you keep it as a future claim.\n- Add a one-line intro naming the reader's problem before the H1 body.\n- Keep the FAQ answer to \"No\" without restating the whole mechanism again."
  },
  {
   "id": "M-b8-pinveil-launch-outreach-r2",

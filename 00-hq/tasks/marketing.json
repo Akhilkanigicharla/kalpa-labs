@@ -3322,7 +3322,7 @@
   "kind": "mkt_script",
   "title": "Carousel script: M-b8-pinveil-launch",
   "details": "Follow your SOP. The first file holds the English posts; turn POST 1 into one carousel script.\nPRODUCT CARD (data): PinVeil - A PIN pad that cameras and AI can't read, for kiosks and shared screens. Link: None. It passed Kalpa's production-grade check.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-20T00:00:00Z",
   "campaign": "M-b8-pinveil-launch",
   "stage": "carousel",
@@ -3339,17 +3339,17 @@
    "00-hq/knowledge/M-b8-pinveil-launch-proof.md",
    "00-hq/knowledge/M-b8-pinveil-launch-brief.md"
   ],
-  "updated": "2026-12-19T23:50:35Z",
+  "updated": "2026-12-20T00:21:06Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "openai/gpt-oss-120b",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 4,
+   "accuracy": 5,
+   "usefulness": 5,
    "complete": 5,
-   "rules": 4
+   "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- Add an UNVERIFIED tag to the claim “Your kiosk screen is leaking PIN data.” or rephrase it to avoid stating an unverified fact.\n- Ensure any problem statement not found in the repo is marked UNVERIFIED.\n- Keep the LINK_HERE placeholder unchanged.\n- Verify that no fear‑mongering language is used; adjust wording if needed."
+  "output": "00-hq/knowledge/M-b8-pinveil-launch-carousel.md"
  },
  {
   "id": "M-b8-pinveil-launch-reel",
@@ -3360,7 +3360,7 @@
   "kind": "mkt_reel",
   "title": "Reel script: M-b8-pinveil-launch",
   "details": "Follow your SOP. The first file holds the English posts; turn POST 1 into one reel script.\nPRODUCT CARD (data): PinVeil - A PIN pad that cameras and AI can't read, for kiosks and shared screens. Link: None. It passed Kalpa's production-grade check.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-20T00:00:00Z",
   "campaign": "M-b8-pinveil-launch",
   "stage": "reel",
@@ -3377,8 +3377,16 @@
    "00-hq/knowledge/M-b8-pinveil-launch-proof.md",
    "00-hq/knowledge/M-b8-pinveil-launch-brief.md"
   ],
-  "updated": "2026-12-19T23:53:35Z",
-  "last_error": "vigil unavailable"
+  "updated": "2026-12-20T00:22:53Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b8-pinveil-launch-reel.md"
  },
  {
   "id": "M-b8-pinveil-launch-image",

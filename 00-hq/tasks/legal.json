@@ -723,7 +723,7 @@
   "created": "2026-12-20T00:00:00Z",
   "source_task": "M-tips-b3-2026w51b-pack-r3",
   "pack": true,
-  "updated": "2026-12-20T09:21:30Z",
+  "updated": "2026-12-20T09:51:33Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "facts_check",
   "lint_last": [
@@ -751,7 +751,7 @@
   "created": "2026-12-20T00:00:00Z",
   "source_task": "M-b3-tracker-2026w51-pack-r3",
   "pack": true,
-  "updated": "2026-12-20T09:23:16Z",
+  "updated": "2026-12-20T09:53:20Z",
   "last_error": "vigil unavailable"
  },
  {

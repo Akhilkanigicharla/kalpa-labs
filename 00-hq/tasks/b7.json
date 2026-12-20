@@ -737,7 +737,7 @@
   ],
   "created": "2026-12-21T00:00:00Z",
   "recurring": "desk-technicals",
-  "updated": "2026-12-20T22:51:04Z",
+  "updated": "2026-12-20T23:21:14Z",
   "kind": "reasoning",
   "model": "openai/gpt-oss-120b",
   "vmodel": "qwen/qwen3.8-27b",

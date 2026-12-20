@@ -292,7 +292,7 @@
   "owner": "Guard",
   "title": "Weekly reality check for Kalpa QR: claims vs code",
   "details": "Compare every claim in the Kalpa QR page text (index.html, README) with what the code does (src/). List any claim the code does not back, any outside request, and any QR type that is not tested. PASS only if every claim is backed.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "08-microapps/README.md",
    "08-microapps/qr/README.md",
@@ -301,7 +301,16 @@
   "created": "2026-12-21T00:00:00Z",
   "recurring": "security",
   "playbook": "testing-reality-checker",
-  "updated": "2026-12-20T19:50:57Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-20T20:21:17Z",
+  "kind": "review",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b8-security-20261221.md"
  }
 ]

@@ -428,7 +428,7 @@
   ],
   "created": "2026-12-21T00:00:00Z",
   "recurring": "goldfish",
-  "updated": "2026-12-20T20:21:12Z",
+  "updated": "2026-12-20T20:51:15Z",
   "kind": "review",
   "model": "openai/gpt-oss-120b",
   "vmodel": "gemini-3.5-flash-lite",
@@ -436,10 +436,9 @@
    "accuracy": 3,
    "usefulness": 4,
    "complete": 4,
-   "rules": 4
+   "rules": 3
   },
-  "tries": 1,
-  "vigil_notes": "FIX:\n- Keep lists to 5 items at most (the draft had 7).\n- Mark unverified claims as UNVERIFIED if they are not in the repo files.\n- Ensure all languages are represented or check against plain English/Telugu constraint.\n- Remove invented filenames like `data/names.json` if not in repo.",
-  "last_error": "no model answered"
+  "tries": 2,
+  "vigil_notes": "FIX: Remove or correct the reference to Bhasha Kids README since that file is not in the provided repo files."
  }
 ]

@@ -426,7 +426,7 @@
   "status": "todo",
   "created": "2026-12-21T00:00:00Z",
   "source_task": "C105",
-  "updated": "2026-12-20T21:52:05Z",
+  "updated": "2026-12-20T22:22:07Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "facts_check",
   "lint_last": [
@@ -453,7 +453,7 @@
   "status": "todo",
   "created": "2026-12-21T00:00:00Z",
   "source_task": "C104",
-  "updated": "2026-12-20T21:54:24Z",
+  "updated": "2026-12-20T22:24:27Z",
   "last_error": "vigil unavailable"
  }
 ]

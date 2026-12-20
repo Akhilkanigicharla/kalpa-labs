@@ -1,6 +1,6 @@
 # Review queue, best first (made by review_queue.py, A479)
 
-337 drafts wait for review: advisory 12, b1 46, b2 13, b3 8, b4 19, b5 21, b6 16, b7 13, b8 11, hq 48, legal 17, marketing 113.
+339 drafts wait for review: advisory 12, b1 46, b2 13, b3 8, b4 19, b5 21, b6 16, b7 13, b8 11, hq 48, legal 18, marketing 114.
 4 have claim-check flags (fix before use). Read from the top; stop when time runs out.
 
 | # | Draft | World | Agent | Score | Flags | Age |
@@ -13,9 +13,9 @@
 | 6 | [K441](K441.md) A418 goldfish review: TS DSC SGT Part VIII memory notes 31-35 (Science | b3 | Goldfish | 5/4/5/5 |  | 2 d |
 | 7 | [K442](K442.md) A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' l | b3 | Echo | 5/4/5/5 |  | 2 d |
 | 8 | [R-b1-post-20261213](R-b1-post-20261213.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | 5/5/5/5 |  | 7 d |
-| 9 | [R-b1-post-20261217](R-b1-post-20261217.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | 5/5/3/5 |  | 2 d |
-| 10 | [K439](K439.md) A418 goldfish review: TS DSC SGT Part VIII memory notes 26-30 (Maths r | b3 | Goldfish | 5/4/4/5 |  | 2 d |
-| 11 | [K440](K440.md) A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' l | b3 | Echo | 5/4/4/5 |  | 2 d |
+| 9 | [K439](K439.md) A418 goldfish review: TS DSC SGT Part VIII memory notes 26-30 (Maths r | b3 | Goldfish | 5/4/4/5 |  | 2 d |
+| 10 | [K440](K440.md) A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' l | b3 | Echo | 5/4/4/5 |  | 2 d |
+| 11 | [R-b1-post-20261217](R-b1-post-20261217.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | 5/5/3/5 |  | 3 d |
 | 12 | [R-b1-post-20261212](R-b1-post-20261212.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 8 d |
 | 13 | [R-b1-post-20261211](R-b1-post-20261211.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 9 d |
 | 14 | [K002](K002.md) BotBhai policy pack draft: Terms of Service, customer privacy notice ( | b1 | Vigil | - |  | 46 d |

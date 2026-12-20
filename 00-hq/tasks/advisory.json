@@ -339,11 +339,19 @@
    "07-trading/research/reel-sniper-2026-12-19.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-20T00:00:00Z",
   "source_task": "C116",
-  "updated": "2026-12-20T00:22:19Z",
-  "last_error": "vigil unavailable"
+  "updated": "2026-12-20T00:52:08Z",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 4
+  },
+  "output": "00-hq/knowledge/D-C116.md"
  },
  {
   "id": "D-C114",
@@ -362,7 +370,7 @@
   "status": "todo",
   "created": "2026-12-20T00:00:00Z",
   "source_task": "C114",
-  "updated": "2026-12-20T00:26:12Z",
+  "updated": "2026-12-20T00:54:56Z",
   "last_error": "vigil unavailable"
  }
 ]

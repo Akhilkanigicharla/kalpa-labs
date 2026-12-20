@@ -897,7 +897,7 @@
   "playbook": "legal-pages-keeper",
   "kind": "legal",
   "context_chars": 36000,
-  "updated": "2026-12-20T20:51:41Z",
+  "updated": "2026-12-20T21:21:32Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "facts_check",
   "lint_last": [
@@ -927,14 +927,15 @@
   "created": "2026-12-21T00:00:00Z",
   "source_task": "M-b3-tracker-2026w51-pack-r3-retry",
   "pack": true,
-  "updated": "2026-12-20T20:52:28Z",
+  "updated": "2026-12-20T21:23:18Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "facts_check",
   "lint_last": [
    "line 4: the quoted words \"reel and carousel scripts target Instagram/Reels\" are not in the file reviewed; copy them exactly or drop the finding"
   ],
   "tries": 2,
-  "vigil_notes": "FIX:\n- line 4: the quoted words \"reel and carousel scripts target Instagram/Reels\" are not in the file reviewed; copy them exactly or drop the finding"
+  "vigil_notes": "FIX:\n- line 4: the quoted words \"reel and carousel scripts target Instagram/Reels\" are not in the file reviewed; copy them exactly or drop the finding",
+  "last_error": "vigil unavailable"
  },
  {
   "id": "L-M-b8-map-story-launch-pack-r2",

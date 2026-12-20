@@ -3594,7 +3594,7 @@
    "00-hq/marketing/skills/brand-voice.md"
   ],
   "lint_fix": true,
-  "updated": "2026-12-20T03:51:57Z",
+  "updated": "2026-12-20T04:22:08Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "openai/gpt-oss-120b",
   "scores": {
@@ -3605,7 +3605,7 @@
   },
   "tries": 1,
   "vigil_notes": "FIX:\n- Add “Claude is a trademark of Anthropic.” to each post (e.g., after the first step or at the end) because Claude is mentioned multiple times.\n- Ensure the trademark line appears only once per post to satisfy the launch‑post rule.",
-  "last_error": "no model answered"
+  "last_error": "vigil unavailable"
  },
  {
   "id": "M-b8-pinveil-launch-backcheck",
@@ -3669,7 +3669,7 @@
    "00-hq/marketing/skills/brand-voice.md"
   ],
   "lint_fix": true,
-  "updated": "2026-12-20T03:54:29Z",
+  "updated": "2026-12-20T04:24:55Z",
   "last_error": "vigil unavailable"
  }
 ]

@@ -1990,7 +1990,7 @@
   "status": "review",
   "created": "2026-12-19T00:00:00Z",
   "campaign": "M-tips-b3-2026w51b",
-  "stage": "copy",
+  "stage": "copy-r3-old",
   "round": 3,
   "product": null,
   "camp_world": "b3",
@@ -2103,7 +2103,7 @@
   "status": "review",
   "created": "2026-12-19T00:00:00Z",
   "campaign": "M-tips-b3-2026w51b",
-  "stage": "carousel",
+  "stage": "carousel-r3-old",
   "round": 3,
   "product": null,
   "camp_world": "b3",
@@ -2143,7 +2143,7 @@
   "status": "review",
   "created": "2026-12-19T00:00:00Z",
   "campaign": "M-tips-b3-2026w51b",
-  "stage": "reel",
+  "stage": "reel-r3-old",
   "round": 3,
   "product": null,
   "camp_world": "b3",
@@ -2183,7 +2183,7 @@
   "status": "review",
   "created": "2026-12-19T00:00:00Z",
   "campaign": "M-tips-b3-2026w51b",
-  "stage": "image",
+  "stage": "image-r3-old",
   "round": 3,
   "product": null,
   "camp_world": "b3",
@@ -2223,7 +2223,7 @@
   "status": "review",
   "created": "2026-12-19T00:00:00Z",
   "campaign": "M-tips-b3-2026w51b",
-  "stage": "telugu",
+  "stage": "telugu-r3-old",
   "round": 3,
   "product": null,
   "camp_world": "b3",
@@ -2261,7 +2261,7 @@
   "status": "review",
   "created": "2026-12-19T00:00:00Z",
   "campaign": "M-tips-b3-2026w51b",
-  "stage": "hindi",
+  "stage": "hindi-r3-old",
   "round": 3,
   "product": null,
   "camp_world": "b3",
@@ -2413,7 +2413,7 @@
   "status": "review",
   "created": "2026-12-19T00:00:00Z",
   "campaign": "M-tips-b3-2026w51b",
-  "stage": "backcheck",
+  "stage": "backcheck-r3-old",
   "round": 3,
   "product": null,
   "camp_world": "b3",
@@ -2745,12 +2745,13 @@
   "legal_gate": true,
   "lint_checked": true,
   "campaign": "M-tips-b3-2026w51b",
-  "stage": "pack",
+  "stage": "pack-r3-old",
   "round": 3,
   "product": null,
   "camp_world": "b3",
   "created": "2026-12-19T00:00:00Z",
-  "updated": "2026-12-19T00:00:00Z"
+  "updated": "2026-12-19T00:00:00Z",
+  "legal": "blocked"
  },
  {
   "id": "M-b8-map-story-launch-proof",
@@ -3885,7 +3886,7 @@
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/design/SEO-CHECKS.md"
   ],
-  "updated": "2026-12-20T10:22:46Z",
+  "updated": "2026-12-20T10:52:15Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "qwen/qwen3.8-27b",
   "scores": {
@@ -3980,7 +3981,7 @@
   "kind": "mkt_reel",
   "title": "Reel script: M-b8-map-story-launch",
   "details": "Follow your SOP. The first file holds the English posts; turn POST 1 into one reel script.\nPRODUCT CARD (data): Map Story - Animated vintage-map explainer videos with English, Telugu or Hindi subtitles: a skill for Claude, or a video we make for you. Link: None. It passed Kalpa's production-grade check.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-20T00:00:00Z",
   "campaign": "M-b8-map-story-launch",
   "stage": "reel",
@@ -3997,8 +3998,16 @@
    "00-hq/knowledge/M-b8-map-story-launch-proof.md",
    "00-hq/knowledge/M-b8-map-story-launch-brief.md"
   ],
-  "updated": "2026-12-20T10:24:36Z",
-  "last_error": "vigil unavailable"
+  "updated": "2026-12-20T10:53:06Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b8-map-story-launch-reel-r2.md"
  },
  {
   "id": "M-b8-map-story-launch-image-r2",
@@ -4151,6 +4160,36 @@
    "00-hq/knowledge/M-b8-pinveil-launch-copy-r2.md",
    "00-hq/knowledge/M-b8-pinveil-launch-telugu-r2.md",
    "00-hq/knowledge/M-b8-pinveil-launch-hindi-r2.md"
+  ]
+ },
+ {
+  "id": "M-tips-b3-2026w51b-copy-r4",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Kavi",
+  "playbook": "mkt-copywriter",
+  "kind": "mkt_copy",
+  "title": "3 English posts: M-tips-b3-2026w51b",
+  "details": "Follow your SOP. Files: the brief, then the proof notes. Write the 3 posts in the exact POST format.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): A simple daily study routine for working aspirants; How to keep a study streak when you miss a day; Recall practice: close the book and write what you remember. Call to action: join the Kalpa Labs Telegram channel.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.\nHOOKS RANKED BY TULA (ML model: hook_model; data, not facts): open POST 1, 2 and 3 with these, in this order; you may tighten the words but keep only facts from the proof notes:\n1. Missing a day does not break your study streak.\n2. Can you build a study routine around a full-time job?\n3. Recall practice works when you write from memory alone.\nTHE LEGAL TEAM (Vidhi) FOUND THESE; FIX EACH ONE:\n1. P0 · L1 · MISSING: Seller identity (legal name, address, email, phone) in footer or pack layout · Rule: E-commerce rules require clear display of seller identity on the platform or channel description · Fix: Add seller identity details per site-wide terms.\n2. P0 · L2 · MISSING: Grievance officer contact details · Rule: E-commerce rules require a designated grievance officer name and contact details with response timelines · Fix: Include grievance officer name, email, and 48-hour response timeline in the channel info.\n3. P1 · L12 · \"Free study tracker for Telugu state and central exams\" · Rule: Marketing claims must align with verified facts and avoid unverified bundles or pricing · Fix: Remove unverified claim or restrict to free items listed in company facts.\nLawyer read: NEEDS LAWYER - missing mandatory seller identity and grievance officer disclosures for public communication channels | none needed for these findings",
+  "status": "todo",
+  "created": "2026-12-20T00:00:00Z",
+  "campaign": "M-tips-b3-2026w51b",
+  "stage": "copy",
+  "round": 4,
+  "product": null,
+  "camp_world": "b3",
+  "topics": [
+   "A simple daily study routine for working aspirants",
+   "How to keep a study streak when you miss a day",
+   "Recall practice: close the book and write what you remember"
+  ],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-tips-b3-2026w51b.md",
+   "00-hq/knowledge/M-tips-b3-2026w51b-brief.md",
+   "00-hq/knowledge/M-tips-b3-2026w51b-proof.md",
+   "00-hq/marketing/skills/brand-voice.md"
   ]
  }
 ]

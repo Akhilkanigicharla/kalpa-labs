@@ -2456,5 +2456,33 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/R-hq-pm-20261220.md"
+ },
+ {
+  "id": "R-hq-books-20261221",
+  "world": "hq",
+  "priority": "P2",
+  "owner": "Nidhi",
+  "title": "Weekly books: money in, money out, free-tier headroom (Monday)",
+  "details": "Follow your SOP. Count only what the repo files show: received.csv rows for money in, deploys.csv for Netlify credits. No estimates, no customer names.",
+  "status": "review",
+  "read": [
+   "00-hq/revenue/received.csv",
+   "00-hq/log/deploys.csv",
+   "00-hq/revenue/README.md"
+  ],
+  "created": "2026-12-21T00:00:00Z",
+  "recurring": "books",
+  "playbook": "bookkeeper",
+  "kind": "extract",
+  "updated": "2026-12-20T18:50:32Z",
+  "model": "openai/gpt-oss-20b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-hq-books-20261221.md"
  }
 ]

@@ -3576,7 +3576,7 @@
   "kind": "mkt_copy",
   "title": "3 English posts: M-b8-map-story-launch",
   "details": "Follow your SOP. Files: the brief, then the proof notes. Write the 3 posts in the exact POST format.\nPRODUCT CARD (data): Map Story - Animated vintage-map explainer videos with English, Telugu or Hindi subtitles: a skill for Claude, or a video we make for you. Link: None. It passed Kalpa's production-grade check.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.\nHOOKS RANKED BY TULA (ML model: hook_model; data, not facts): open POST 1, 2 and 3 with these, in this order; you may tighten the words but keep only facts from the proof notes:\n1. \"Your map video stays silent; add your own voice.\" (9 words)\n2. \"Most map tools need a computer install first.\"\n3. \"Start with English; add Telugu or Hindi.\" (7 words)\nTHE QUEUE'S CHECKS REFUSED THESE POSTS; REWRITE EVERY POST TO PASS THEM:\nte1: hook: the first line must be one short line (16 words or fewer) that names the reader's problem\nte2: hook: the first line must be one short line (16 words or fewer) that names the reader's problem\nte3: hook: the first line must be one short line (16 words or fewer) that names the reader's problem\nhi2: hook: the first line must be one short line (16 words or fewer) that names the reader's problem\n- Telegram, Facebook and Instagram posts (the queue checks these before Akhil sees them): the first line is one short line, 16 words or fewer, that names the reader's problem; then 3 numbered steps (1. 2. 3.), each one thing the reader can do today; sentences of 18 words or fewer; at most one '!'; no 'follow for more' or 'stay tuned'.\n- A no-product post carries no link. A product post names the product and carries its link once.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-20T00:00:00Z",
   "campaign": "M-b8-map-story-launch",
   "stage": "copy",
@@ -3594,18 +3594,17 @@
    "00-hq/marketing/skills/brand-voice.md"
   ],
   "lint_fix": true,
-  "updated": "2026-12-20T05:52:47Z",
+  "updated": "2026-12-20T06:22:03Z",
   "model": "gemini-3.5-flash-lite",
-  "vmodel": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
   "scores": {
    "accuracy": 5,
    "usefulness": 5,
    "complete": 5,
-   "rules": 3
+   "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- Add “Claude is a trademark of Anthropic.” to each post (e.g., after the first step or at the end) because Claude is mentioned multiple times.\n- Ensure the trademark line appears only once per post to satisfy the launch‑post rule.",
-  "last_error": "vigil unavailable"
+  "output": "00-hq/knowledge/M-b8-map-story-launch-copy-r2.md"
  },
  {
   "id": "M-b8-pinveil-launch-backcheck",
@@ -3743,7 +3742,7 @@
    "00-hq/knowledge/M-b8-pinveil-launch-proof.md",
    "00-hq/knowledge/M-b8-pinveil-launch-brief.md"
   ],
-  "updated": "2026-12-20T05:54:40Z",
+  "updated": "2026-12-20T06:24:52Z",
   "last_error": "vigil unavailable"
  },
  {

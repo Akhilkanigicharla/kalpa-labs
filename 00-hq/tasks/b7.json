@@ -737,7 +737,17 @@
   ],
   "created": "2026-12-21T00:00:00Z",
   "recurring": "desk-technicals",
-  "updated": "2026-12-20T21:51:49Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-20T22:20:35Z",
+  "kind": "reasoning",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 3,
+   "rules": 5
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Add the \"Next results date\" for each stock (present in repo, missing in draft).\n- Include the specific news headlines/links for INDUSINDBK and SHRIRAMFIN (present in repo, missing in draft).\n- Add the source links (Yahoo Finance) for each stock as required by the repo file instructions."
  }
 ]

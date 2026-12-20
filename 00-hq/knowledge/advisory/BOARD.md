@@ -2,6 +2,8 @@
 
 Each brief's verdict, newest first. Advice from repo data only; Akhil decides. Rebuilt after every run.
 
+- **D-C104** Decision brief for C104: b7 · (decide, 2 min) Gate check 8 pass bar per ETF: Sharpe >= 0.5 → INSUFFICIENT DATA - The repo files do not contain the specific ETF backtest distributions needed to evaluate tightening Gate check 8. (`00-hq/knowledge/D-C104.md`)
+
 - **D-C114** Decision brief for C114: b7 · Choice (1 min, reply in chat): "44" = Claude adds a target s → DON'T - the underlying strategy fails validation and demo changes distract from viable work. (`00-hq/knowledge/D-C114.md`)
 
 - **D-C116** Decision brief for C116: b7 · Choice (1 min, reply in chat): "pause" = Claude writes the 2 → ** RECOMMEND pause – the EA shows consistent negative expectancy; no money is at risk, and pausing frees resources for higher‑value work. (`00-hq/knowledge/D-C116.md`)

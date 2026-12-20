@@ -380,5 +380,73 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/D-C114.md"
+ },
+ {
+  "id": "R-advisory-pricing-20261221",
+  "world": "advisory",
+  "priority": "P1",
+  "owner": "Mudra",
+  "title": "Weekly pricing review against recorded rival prices (Monday)",
+  "details": "Follow your SOP. Prices are in COMPANY FACTS; rival prices only from the research files given.",
+  "status": "todo",
+  "read": [
+   "04-extensions/research/v2-pricing-2026-12-12.md",
+   "00-hq/research/competitors-2026-11-11.md",
+   "01-botbhai/docs/sales/prices.json"
+  ],
+  "created": "2026-12-21T00:00:00Z",
+  "recurring": "pricing",
+  "playbook": "pricing-analyst",
+  "kind": "advice",
+  "context_chars": 20000,
+  "updated": "2026-12-20T18:50:32Z",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "price ₹225 is not in the price files or the repo files given",
+   "add a line 'Verdict: RECOMMEND <option> | DON'T | INSUFFICIENT DATA - <why>'",
+   "add 'Sources:' with the repo files (in `backticks`) your numbers came from"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- price ₹225 is not in the price files or the repo files given\n- add a line 'Verdict: RECOMMEND <option> | DON'T | INSUFFICIENT DATA - <why>'\n- add 'Sources:' with the repo files (in `backticks`) your numbers came from"
+ },
+ {
+  "id": "D-C105",
+  "world": "advisory",
+  "priority": "P1",
+  "owner": "Mantri",
+  "playbook": "decision-brief",
+  "kind": "advice",
+  "title": "Decision brief for C105: hq · (decide, 2 min) SignuDoc for client agreements (A298, 00-hq/research/signud",
+  "details": "Akhil's open decision C105 is the first file (ROADMAP.md line 533). Follow your SOP: data from the files only, bull vs bear, pre-mortem, then RECOMMEND / DON'T / INSUFFICIENT DATA. Advice only.",
+  "read": [
+   "00-hq/ROADMAP.md#L533-L533",
+   "00-hq/research/signudoc.md",
+   "00-hq/research/reel-ship-security-2026-12-19.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-21T00:00:00Z",
+  "source_task": "C105",
+  "updated": "2026-12-20T18:52:50Z",
+  "last_error": "vigil unavailable"
+ },
+ {
+  "id": "D-C104",
+  "world": "advisory",
+  "priority": "P1",
+  "owner": "Mantri",
+  "playbook": "decision-brief",
+  "kind": "advice",
+  "title": "Decision brief for C104: b7 · (decide, 2 min) Gate check 8 pass bar per ETF: Sharpe >= 0.5 and still > 0 ",
+  "details": "Akhil's open decision C104 is the first file (ROADMAP.md line 538). Follow your SOP: data from the files only, bull vs bear, pre-mortem, then RECOMMEND / DON'T / INSUFFICIENT DATA. Advice only.",
+  "read": [
+   "00-hq/ROADMAP.md#L538-L538",
+   "07-trading/research/reel-sniper-2026-12-19.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-21T00:00:00Z",
+  "source_task": "C104"
  }
 ]

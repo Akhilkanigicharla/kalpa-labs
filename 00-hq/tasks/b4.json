@@ -693,7 +693,7 @@
   "owner": "Lifeboat",
   "title": "Tab Lifeboat: 3 store-listing or feedback-form improvements for worldwide users",
   "details": "Most installs are from Romania. Suggest 3 concrete, testable improvements (listing text, screenshots order, feedback form question) and one Romanian-language line to test. Ground it in BUSINESS.md.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "04-extensions/BUSINESS.md",
    "04-extensions/README.md"
@@ -701,7 +701,16 @@
   "created": "2026-12-21T00:00:00Z",
   "recurring": "listing",
   "playbook": "marketing-growth-hacker",
-  "updated": "2026-12-20T19:22:21Z",
-  "last_error": "vigil unavailable"
+  "updated": "2026-12-20T19:50:28Z",
+  "kind": "copy",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 4
+  },
+  "output": "00-hq/knowledge/R-b4-listing-20261221.md"
  }
 ]

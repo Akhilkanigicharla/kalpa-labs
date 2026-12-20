@@ -10,8 +10,8 @@
 | 3 | [R-b1-post-20261219](R-b1-post-20261219.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | 5/5/5/5 |  | 1 d |
 | 4 | [R-b3-tip-20261219](R-b3-tip-20261219.md) Daily study tip post for exam-kit students (English + Telugu) | b3 | Echo | 5/5/5/5 |  | 1 d |
 | 5 | [R-b1-post-20261218](R-b1-post-20261218.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | 5/5/5/5 |  | 2 d |
-| 6 | [K441](K441.md) A418 goldfish review: TS DSC SGT Part VIII memory notes 31-35 (Science | b3 | Goldfish | 5/4/5/5 |  | 1 d |
-| 7 | [K442](K442.md) A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' l | b3 | Echo | 5/4/5/5 |  | 1 d |
+| 6 | [K441](K441.md) A418 goldfish review: TS DSC SGT Part VIII memory notes 31-35 (Science | b3 | Goldfish | 5/4/5/5 |  | 2 d |
+| 7 | [K442](K442.md) A418 research: facts for TS DSC SGT Part VIII 'Teaching Methodology' l | b3 | Echo | 5/4/5/5 |  | 2 d |
 | 8 | [R-b1-post-20261213](R-b1-post-20261213.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | 5/5/5/5 |  | 7 d |
 | 9 | [R-b1-post-20261217](R-b1-post-20261217.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | 5/5/3/5 |  | 2 d |
 | 10 | [K439](K439.md) A418 goldfish review: TS DSC SGT Part VIII memory notes 26-30 (Maths r | b3 | Goldfish | 5/4/4/5 |  | 2 d |

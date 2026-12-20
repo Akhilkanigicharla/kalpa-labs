@@ -2,6 +2,11 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-R-b4-faq-20261219 · Legal check of R-b4-faq-20261219 (b4): Customer FAQ for Tab Lifeboat: 5 questions a first-
+_2026-12-20T14:51:52Z · `00-hq/knowledge/L-R-b4-faq-20261219.md`_
+- 1. P0 · L3 · "The core plan is free and includes 3 spaces. Pro will offer up to 12 spaces for $1.99 a week (₹99), $2.99 a month (₹149), or $12 lifetime (₹599). Pro is not on sale yet because payment setup is pending." · Rule: Total price and billing interval must be clear, and nothing may be sold be
+- Lawyer read: NEEDS LAWYER - missing data retention and support details in placeholders | none needed for these findings
+
 ### L-M-tips-b3-2026w51b-pack-r3 · Legal check of M-tips-b3-2026w51b-pack-r3 (marketing): Marketing pack for legal review: po
 _2026-12-20T10:21:10Z · `00-hq/knowledge/L-M-tips-b3-2026w51b-pack-r3.md`_
 - 1. P0 · L1 · MISSING: Seller identity (legal name, address, email, phone) in footer or pack layout · Rule: E-commerce rules require clear display of seller identity on the platform or channel description · Fix: Add seller identity details per site-wide terms.

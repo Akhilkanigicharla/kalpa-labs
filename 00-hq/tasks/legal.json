@@ -808,20 +808,20 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-20T00:00:00Z",
   "source_task": "R-b3-tip-20261219",
-  "updated": "2026-12-20T14:22:02Z",
+  "updated": "2026-12-20T14:50:35Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "openai/gpt-oss-120b",
   "scores": {
    "accuracy": 2,
    "usefulness": 2,
-   "complete": 2,
-   "rules": 4
+   "complete": 3,
+   "rules": 2
   },
-  "tries": 2,
-  "vigil_notes": "FIX:\n- Remove the erroneous finding about a missing outcome disclaimer (L18) since the tip makes no result claims.\n- Add a concluding statement: “No issue found against checks L1‑L30; this is not legal advice.”\n- Ensure the draft does not contain any invented facts or unverified statements.\n- Keep the format: list findings (max 10), then “Not legal advice: …”, then “Lawyer read: …”.\n- Verify that no price, urgency, or promotional language is present (none needed)."
+  "tries": 3,
+  "vigil_notes": "FIX:\n- Remove findings L1 and L2; per checklist L1/L2 are site‑wide and a single post is not required to display them, so flagging them as missing is inaccurate.\n- Replace “P1” with “P0” or omit severity for missing site‑wide items, because they are not a compliance failure for the post itself.\n- Add a concluding statement: “No issues found against checks L1‑L30 for the content of R‑b3‑tip‑20261219.md (no price, refund, urgency, or outcome claims).” This satisfies completeness.\n- Ensure the draft does not state the post is “legal” or “compliant”; keep the disclaimer “not legal advice” as required.\n- Keep the “Lawyer read: NEEDS LAWYER” note only if the overall marketing pack (not this single post) needs review; otherwise remove or qualify it."
  },
  {
   "id": "L-R-b4-faq-20261219",
@@ -837,9 +837,19 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-20T00:00:00Z",
-  "source_task": "R-b4-faq-20261219"
+  "source_task": "R-b4-faq-20261219",
+  "updated": "2026-12-20T14:51:52Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 3,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-R-b4-faq-20261219.md"
  },
  {
   "id": "L-R-b5-post-20261219",

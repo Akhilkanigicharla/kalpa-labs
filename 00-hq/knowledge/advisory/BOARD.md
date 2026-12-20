@@ -2,6 +2,8 @@
 
 Each brief's verdict, newest first. Advice from repo data only; Akhil decides. Rebuilt after every run.
 
+- **D-C114** Decision brief for C114: b7 · Choice (1 min, reply in chat): "44" = Claude adds a target s → DON'T - the underlying strategy fails validation and demo changes distract from viable work. (`00-hq/knowledge/D-C114.md`)
+
 - **D-C116** Decision brief for C116: b7 · Choice (1 min, reply in chat): "pause" = Claude writes the 2 → ** RECOMMEND pause – the EA shows consistent negative expectancy; no money is at risk, and pausing frees resources for higher‑value work. (`00-hq/knowledge/D-C116.md`)
 
 - **D-C120** Decision brief for C120: b7 · (decision, 2 min) Brain bot on E8 rules: the replay failed 1 → RECOMMEND KEEP LOG-ONLY - Run the demo weeks first per the roadmap gates. (`00-hq/knowledge/D-C120.md`)

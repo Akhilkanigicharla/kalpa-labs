@@ -3886,7 +3886,7 @@
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/design/SEO-CHECKS.md"
   ],
-  "updated": "2026-12-20T11:22:22Z",
+  "updated": "2026-12-20T11:54:06Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "qwen/qwen3.8-27b",
   "scores": {
@@ -4067,7 +4067,9 @@
   "read": [
    "00-hq/knowledge/M-b8-map-story-launch-copy-r2.md",
    "00-hq/knowledge/M-b8-map-story-launch-brief.md"
-  ]
+  ],
+  "updated": "2026-12-20T11:56:29Z",
+  "last_error": "no model answered"
  },
  {
   "id": "M-b8-map-story-launch-hindi-r2",

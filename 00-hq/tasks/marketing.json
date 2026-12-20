@@ -2872,12 +2872,13 @@
   "legal_gate": true,
   "lint_checked": true,
   "campaign": "M-b3-tracker-2026w51",
-  "stage": "pack",
+  "stage": "pack-r3-legalfail",
   "round": 3,
   "product": "b3-tracker",
   "camp_world": "b3",
   "created": "2026-12-19T00:00:00Z",
-  "updated": "2026-12-19T00:00:00Z"
+  "updated": "2026-12-19T00:00:00Z",
+  "legal": "failed"
  },
  {
   "id": "M-b8-map-story-launch-hooks",
@@ -4142,7 +4143,7 @@
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/design/SEO-CHECKS.md"
   ],
-  "updated": "2026-12-20T13:22:13Z",
+  "updated": "2026-12-20T13:52:10Z",
   "last_error": "vigil unavailable"
  },
  {
@@ -4154,7 +4155,7 @@
   "kind": "mkt_outreach",
   "title": "Outreach message draft: M-b8-map-story-launch",
   "details": "Follow your SOP. One outreach message draft. A person approves it before anything is sent.\nPRODUCT CARD (data): Map Story - Animated vintage-map explainer videos with English, Telugu or Hindi subtitles: a skill for Claude, or a video we make for you. Link: None. It passed Kalpa's production-grade check.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-20T00:00:00Z",
   "campaign": "M-b8-map-story-launch",
   "stage": "outreach",
@@ -4170,17 +4171,17 @@
    "00-hq/knowledge/M-b8-map-story-launch-brief.md",
    "00-hq/knowledge/M-b8-map-story-launch-proof.md"
   ],
-  "updated": "2026-12-20T13:23:31Z",
-  "model": "openai/gpt-oss-120b",
-  "vmodel": "gemini-3.5-flash-lite",
+  "updated": "2026-12-20T13:53:57Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
   "scores": {
    "accuracy": 5,
    "usefulness": 4,
-   "complete": 5,
-   "rules": 4
+   "complete": 3,
+   "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- Remove email-style \"Subject:\" since the channel is Telegram (per channel rules).\n- Make sure the first line is 16 words or fewer, naming the reader's problem, followed by 3 numbered steps (1. 2. 3.).\n- Remove \"Reply STOP...\" (not a WhatsApp/SMS broadcast).\n- Ensure plain short English and list structure as required for Telegram posts."
+  "output": "00-hq/knowledge/M-b8-map-story-launch-outreach-r2.md"
  },
  {
   "id": "M-b8-pinveil-launch-backcheck-r2",
@@ -4273,5 +4274,23 @@
    "00-hq/knowledge/M-b8-map-story-launch-telugu-r2.md",
    "00-hq/knowledge/M-b8-map-story-launch-hindi-r2.md"
   ]
+ },
+ {
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Lens",
+  "kind": "copy",
+  "title": "Marketing pack for legal review: posts, page and outreach (M-b3-tracker-2026w51)",
+  "output": "00-hq/knowledge/marketing/packs/M-b3-tracker-2026w51-r3.md",
+  "campaign": "M-b3-tracker-2026w51",
+  "round": 3,
+  "product": "b3-tracker",
+  "camp_world": "b3",
+  "id": "M-b3-tracker-2026w51-pack-r3-retry",
+  "status": "review",
+  "legal_gate": true,
+  "stage": "pack",
+  "created": "2026-12-20T00:00:00Z",
+  "updated": "2026-12-20T00:00:00Z"
  }
 ]

@@ -73,3 +73,4 @@
 {"at": "2026-12-20T03:50:26+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-pinveil-launch-copy-r2", "to": "Kavi", "note": "queue checks back to Kavi before legal"}
 {"at": "2026-12-20T10:50:32+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b3-2026w51b-copy-r4", "to": "Kavi", "note": "legal findings back to Kavi"}
 {"at": "2026-12-20T12:50:45+00:00", "team": "marketing", "kind": "blocked", "ref": "M-b8-pinveil-launch", "to": "hq", "note": "a stage failed its checks 3 times; needs a human look"}
+{"at": "2026-12-20T13:50:34+00:00", "team": "marketing", "kind": "request", "ref": "M-b3-tracker-2026w51-pack-r3-retry", "to": "legal", "note": "legal review again: the first review failed its own checks"}

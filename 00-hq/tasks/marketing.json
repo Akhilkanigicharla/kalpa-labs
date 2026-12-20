@@ -3594,7 +3594,7 @@
    "00-hq/marketing/skills/brand-voice.md"
   ],
   "lint_fix": true,
-  "updated": "2026-12-20T05:24:05Z",
+  "updated": "2026-12-20T05:52:47Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "openai/gpt-oss-120b",
   "scores": {
@@ -3742,7 +3742,9 @@
    "00-hq/knowledge/M-b8-pinveil-launch-copy-r2.md",
    "00-hq/knowledge/M-b8-pinveil-launch-proof.md",
    "00-hq/knowledge/M-b8-pinveil-launch-brief.md"
-  ]
+  ],
+  "updated": "2026-12-20T05:54:40Z",
+  "last_error": "vigil unavailable"
  },
  {
   "id": "M-b8-pinveil-launch-image-r2",

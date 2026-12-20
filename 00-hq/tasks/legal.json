@@ -753,7 +753,7 @@
   "created": "2026-12-20T00:00:00Z",
   "source_task": "M-b3-tracker-2026w51-pack-r3",
   "pack": true,
-  "updated": "2026-12-20T10:22:57Z",
+  "updated": "2026-12-20T10:51:47Z",
   "last_error": "vigil unavailable"
  },
  {
@@ -772,7 +772,9 @@
   "context_chars": 16000,
   "status": "todo",
   "created": "2026-12-20T00:00:00Z",
-  "source_task": "R-b2-store-copy-20261219"
+  "source_task": "R-b2-store-copy-20261219",
+  "updated": "2026-12-20T10:53:35Z",
+  "last_error": "vigil unavailable"
  },
  {
   "id": "L-R-b3-tip-20261219",

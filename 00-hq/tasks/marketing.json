@@ -3868,7 +3868,7 @@
   "kind": "mkt_copy",
   "title": "SEO help page draft: M-b8-pinveil-launch",
   "details": "Follow your SOP. Draft the help page for the product in the brief. A draft for the site, not published.\nPRODUCT CARD (data): PinVeil - A PIN pad that cameras and AI can't read, for kiosks and shared screens. Link: None. It passed Kalpa's production-grade check.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-20T00:00:00Z",
   "campaign": "M-b8-pinveil-launch",
   "stage": "seo",
@@ -3886,18 +3886,20 @@
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/design/SEO-CHECKS.md"
   ],
-  "updated": "2026-12-20T11:54:06Z",
-  "model": "gemini-3.5-flash-lite",
-  "vmodel": "qwen/qwen3.8-27b",
+  "updated": "2026-12-20T12:21:41Z",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "facts_check",
   "scores": {
    "accuracy": 5,
    "usefulness": 4,
    "complete": 3,
    "rules": 5
   },
-  "tries": 2,
-  "vigil_notes": "FIX:\n- Add 5-language support (Telugu, Hindi, Tenglish, Hinglish) as required by KALPA RULES.\n- Include \"3 numbered steps\" for the reader to take today, per channel rules.\n- Ensure first line is 16 words or fewer (currently 12, but verify final phrasing).\n- Add \"introducing\" or \"meet\" phrasing to clearly signal pre-launch status.\n- Verify meta description length for SEO best practices (currently ~150 chars, acceptable but check).",
-  "last_error": "vigil unavailable"
+  "tries": 3,
+  "vigil_notes": "FIX:\n- 100% claim: \"100 % safe\" is not backed by the repo files (cut it or mark it UNVERIFIED)",
+  "lint_last": [
+   "100% claim: \"100 % safe\" is not backed by the repo files (cut it or mark it UNVERIFIED)"
+  ]
  },
  {
   "id": "M-b8-pinveil-launch-outreach-r2",
@@ -4054,7 +4056,7 @@
   "kind": "telugu",
   "title": "Telugu versions of the 3 posts: M-b8-map-story-launch",
   "details": "Follow your SOP. The first file holds the English posts; write the Telugu posts in the exact POST TE format.\nPRODUCT CARD (data): Map Story - Animated vintage-map explainer videos with English, Telugu or Hindi subtitles: a skill for Claude, or a video we make for you. Link: None. It passed Kalpa's production-grade check.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-20T00:00:00Z",
   "campaign": "M-b8-map-story-launch",
   "stage": "telugu",
@@ -4068,8 +4070,16 @@
    "00-hq/knowledge/M-b8-map-story-launch-copy-r2.md",
    "00-hq/knowledge/M-b8-map-story-launch-brief.md"
   ],
-  "updated": "2026-12-20T11:56:29Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-20T12:23:01Z",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b8-map-story-launch-telugu-r2.md"
  },
  {
   "id": "M-b8-map-story-launch-hindi-r2",

@@ -3593,7 +3593,18 @@
    "00-hq/knowledge/M-b8-map-story-launch-proof.md",
    "00-hq/marketing/skills/brand-voice.md"
   ],
-  "lint_fix": true
+  "lint_fix": true,
+  "updated": "2026-12-20T03:21:35Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 3
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Add “Claude is a trademark of Anthropic.” to each post (e.g., after the first step or at the end) because Claude is mentioned multiple times.\n- Ensure the trademark line appears only once per post to satisfy the launch‑post rule."
  },
  {
   "id": "M-b8-pinveil-launch-backcheck",
@@ -3604,7 +3615,7 @@
   "kind": "mkt_check",
   "title": "Meaning check of the Telugu and Hindi posts: M-b8-pinveil-launch",
   "details": "Follow your SOP. Files: the English posts, the Telugu posts, the Hindi posts. Read each back and mark OK or DRIFT.\nPRODUCT CARD (data): PinVeil - A PIN pad that cameras and AI can't read, for kiosks and shared screens. Link: None. It passed Kalpa's production-grade check.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-20T00:00:00Z",
   "campaign": "M-b8-pinveil-launch",
   "stage": "backcheck",
@@ -3618,6 +3629,16 @@
    "00-hq/knowledge/M-b8-pinveil-launch-copy.md",
    "00-hq/knowledge/M-b8-pinveil-launch-telugu.md",
    "00-hq/knowledge/M-b8-pinveil-launch-hindi.md"
-  ]
+  ],
+  "updated": "2026-12-20T03:23:22Z",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b8-pinveil-launch-backcheck.md"
  }
 ]

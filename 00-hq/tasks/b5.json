@@ -617,24 +617,24 @@
   "playbook": "marketing-growth-hacker",
   "title": "Why no sale yet: Telugu deals channel (affiliate)",
   "details": "List the 5 most likely reasons a visitor sees this offer and does not buy, each with the exact words to change and why, grounded only in the files. Mark anything you cannot see in the files as UNVERIFIED. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
-  "status": "todo",
+  "status": "review",
   "read": [
    "05-deals/README.md",
    "00-hq/MONEY-LOOP.md"
   ],
   "created": "2026-12-20T00:00:00Z",
   "from": "ceo-autopilot",
-  "updated": "2026-12-20T03:50:30Z",
+  "updated": "2026-12-20T04:20:35Z",
   "kind": "indic",
   "model": "qwen/qwen3.8-27b",
   "vmodel": "openai/gpt-oss-120b",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 2,
-   "complete": 2,
-   "rules": 4
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- Correct the PinVeil description: the repo’s MONEY-LOOP.md lists PinVeil as “gate: plans and payments not set,” not “No: built and tested, not live.” Either use the exact repo wording or mark the claim UNVERIFIED.\n- Finish the fourth reason (and add a fifth if needed) so the list of “5 most likely reasons” is complete and not cut off.\n- Remove the inaccurate statement that MONEY-LOOP.md says “No: built and tested, not live” for PinVeil; replace with the correct repo fact or mark as UNVERIFIED.\n- Ensure every factual claim that isn’t directly in the repo files is flagged UNVERIFIED (e.g., any inference about visitor experience).\n- Add a brief concluding line summarizing why the Telugu Deals offer isn’t purchasable yet, using only “opens soon” / “early‑access list” phrasing and no sales language."
+  "output": "00-hq/knowledge/CEO-b5-20261220-1.md"
  }
 ]

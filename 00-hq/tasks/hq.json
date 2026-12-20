@@ -2436,7 +2436,7 @@
   "owner": "Disha",
   "title": "Sunday product plan: next week's 5 agent items and Akhil's 3 smallest steps",
   "details": "Follow your SOP. Use only ids that exist in the roadmap and launch files. Money and launch blockers first.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "00-hq/SOFT-LAUNCH.md",
    "00-hq/ROADMAP.md#L14-L70"
@@ -2446,7 +2446,15 @@
   "playbook": "product-manager",
   "kind": "reasoning",
   "context_chars": 20000,
-  "updated": "2026-12-20T09:50:59Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-20T10:20:36Z",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-hq-pm-20261220.md"
  }
 ]

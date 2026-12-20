@@ -2,6 +2,10 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-R-b5-post-20261219 · Legal check of R-b5-post-20261219 (b5): Telugu Deals: one channel post template for today'
+_2026-12-20T15:21:04Z · `00-hq/knowledge/L-R-b5-post-20261219.md`_
+- 1. P0 · L12 · "గమనిక: ఈ ఛానెల్ నిర్వహణ కోసం ఉపయోగించే లింక్స్ అఫిలియేట్ లింక్స్ కావచ్చు #ad." · Rule: Affiliate link disclosure must be upfront and clear · Fix: Keep disclosure near the link or ensure it is visible before click.
+
 ### L-R-b4-faq-20261219 · Legal check of R-b4-faq-20261219 (b4): Customer FAQ for Tab Lifeboat: 5 questions a first-
 _2026-12-20T14:51:52Z · `00-hq/knowledge/L-R-b4-faq-20261219.md`_
 - 1. P0 · L3 · "The core plan is free and includes 3 spaces. Pro will offer up to 12 spaces for $1.99 a week (₹99), $2.99 a month (₹149), or $12 lifetime (₹599). Pro is not on sale yet because payment setup is pending." · Rule: Total price and billing interval must be clear, and nothing may be sold be

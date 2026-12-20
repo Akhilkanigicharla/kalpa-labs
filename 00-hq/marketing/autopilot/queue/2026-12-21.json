@@ -12,17 +12,22 @@
     "telegram"
    ],
    "due": "2026-12-21T03:00:00+00:00",
-   "text": "పరీక్షలకు సిద్ధమవుతున్న విద్యార్థులకు సమయం నిర్వహణ సులభం.  \nఇది ఉచిత పరీక్ష అధ్యయన ట్రాకర్.  \nతెలుగు, ఇంగ్లీష్, హిందీ భాషల్లో అందుబాటులో ఉంది.  \nప్రతిరోజు అధ్యయన సమయాన్ని నమోదు చేయండి.  \nఅధ్యయన లక్ష్యాన్ని సెట్ చేయండి.  \nలింక్ ద్వారా ట్రాకర్ ప్రారంభించండి.  \n\nFor students preparing for exams, managing time is easier.  \nIt is a free exam study tracker.  \nIt is available in Telugu, English, and Hindi.  \nLog your daily study time.  \nSet your study goal.  \nStart the tracker using the link.  \n\n#Hyderabad #ExamPrep #KalpaLabs  \nhttps://kalpalabs.dpdns.org/kits/app/",
+   "text": "కల్పా కిట్స్ ఉచిత పరీక్ష అధ్యయన ట్రాకర్. తెలుగు రాష్ట్రం మరియు కేంద్ర పరీక్షల కోసం. తెలుగు, ఇంగ్లీష్ మరియు హిందీలో ఉపయోగించవచ్చు. హైదరాబాదులో ఉన్న విద్యార్థుల కోసం.\n\nఈ రోజు ఈ మూడు పనులు చేయవచ్చు:\n1. లింక్ తెరిచి ఖాతా తెరవండి.\n2. మీ పరీక్ష ఎంచుకోండి.\n3. ప్రతిరోజూ అధ్యయనం నమోదు చేయండి.\n\nలింక్ ద్వారా ప్రయత్నించండి.\n\nKalpa Kits free exam study tracker. For Telugu state and central exams. Available in Telugu, English and Hindi. For students in Hyderabad.\n\nYou can do these three things today:\n1. Open the link and sign up.\n2. Choose your exam.\n3. Log your study each day.\n\nTry it through the link.\n\n#Hyderabad #StudyTracker #Exams\nhttps://kalpalabs.dpdns.org/kits/app/",
    "image": null,
    "problems": [
-    "hook: the first line must be one short line (16 words or fewer) that names the reader's problem",
-    "steps: give at least 3 numbered steps (1. 2. 3.), each one thing the reader can do today"
+    "legal: 1. P0 · L3 · \"free exam study tracker\" · Rule: Check every price, plan, refund or \"free\" claim against COMPANY FACTS (nothing is on sale yet). · Fix: \"exam study tracker\"\n2. P0 · L3 · \"ఉచిత పరీక్ష అధ్యయన ట్రాకర్\" · Rule: Check every price, plan, refund or \"free\" claim against COMPANY FACTS (nothing is on sale yet). · Fix: \"పరీక్ష అధ్యయన ట్రాకర్\""
    ],
-   "status": "rejected_by_lint",
-   "tries": 3,
+   "status": "dropped",
+   "tries": 4,
    "results": {},
    "card": null,
-   "made_at": "2026-12-20T05:34:14.457955+00:00"
+   "made_at": "2026-12-20T17:31:01.123301+00:00",
+   "legal": {
+    "by": "Vidhi",
+    "model": "gemini-3.8-flash",
+    "state": "blocked",
+    "notes": "1. P0 · L3 · \"free exam study tracker\" · Rule: Check every price, plan, refund or \"free\" claim against COMPANY FACTS (nothing is on sale yet). · Fix: \"exam study tracker\"\n2. P0 · L3 · \"ఉచిత పరీక్ష అధ్యయన ట్రాకర్\" · Rule: Check every price, plan, refund or \"free\" claim against COMPANY FACTS (nothing is on sale yet). · Fix: \"పరీక్ష అధ్యయన ట్రాకర్\""
+   }
   },
   {
    "id": "20261221-tg-evening",

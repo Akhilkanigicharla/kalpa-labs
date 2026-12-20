@@ -411,5 +411,24 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/R-b2-store-copy-20261219.md"
+ },
+ {
+  "id": "R-b2-goldfish-20261221",
+  "world": "b2",
+  "priority": "P2",
+  "owner": "Goldfish",
+  "title": "Weekly goldfish review of the b2 apps (Photo Studio, Jyotish, Bhasha Kids)",
+  "details": "Read each app README cold. List up to 7 gaps, contradictions or unclear steps across the three apps, each with the file and line it refers to and a one-line fix. JobCard is parked: skip it.",
+  "status": "todo",
+  "read": [
+   "02-jobcard/apps/photo-studio/README.md",
+   "02-jobcard/apps/jyotish/README.md",
+   "02-jobcard/apps/bhasha-kids/README.md",
+   "02-jobcard/research/b2-b8-rank-2026-12-11.md"
+  ],
+  "created": "2026-12-21T00:00:00Z",
+  "recurring": "goldfish",
+  "updated": "2026-12-20T18:51:18Z",
+  "last_error": "no model answered"
  }
 ]

@@ -4143,8 +4143,8 @@
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/design/SEO-CHECKS.md"
   ],
-  "updated": "2026-12-20T13:52:10Z",
-  "last_error": "vigil unavailable"
+  "updated": "2026-12-20T14:21:20Z",
+  "last_error": "no model answered"
  },
  {
   "id": "M-b8-map-story-launch-outreach-r2",
@@ -4206,7 +4206,9 @@
    "00-hq/knowledge/M-b8-pinveil-launch-copy-r2.md",
    "00-hq/knowledge/M-b8-pinveil-launch-telugu-r2.md",
    "00-hq/knowledge/M-b8-pinveil-launch-hindi-r2.md"
-  ]
+  ],
+  "updated": "2026-12-20T14:23:06Z",
+  "last_error": "no model answered"
  },
  {
   "id": "M-tips-b3-2026w51b-copy-r4",
@@ -4291,6 +4293,7 @@
   "legal_gate": true,
   "stage": "pack",
   "created": "2026-12-20T00:00:00Z",
-  "updated": "2026-12-20T00:00:00Z"
+  "updated": "2026-12-20T00:00:00Z",
+  "lint_checked": true
  }
 ]

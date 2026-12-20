@@ -3397,7 +3397,7 @@
   "kind": "mkt_image",
   "title": "Image prompts: M-b8-pinveil-launch",
   "details": "Follow your SOP. The first file holds the English posts; write one image prompt per post.\nPRODUCT CARD (data): PinVeil - A PIN pad that cameras and AI can't read, for kiosks and shared screens. Link: None. It passed Kalpa's production-grade check.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-20T00:00:00Z",
   "campaign": "M-b8-pinveil-launch",
   "stage": "image",
@@ -3412,7 +3412,17 @@
    "00-hq/marketing/launch/pinveil-facts.md",
    "00-hq/knowledge/M-b8-pinveil-launch-copy.md",
    "00-hq/knowledge/M-b8-pinveil-launch-brief.md"
-  ]
+  ],
+  "updated": "2026-12-20T00:50:35Z",
+  "model": "openai/gpt-oss-20b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b8-pinveil-launch-image.md"
  },
  {
   "id": "M-b8-pinveil-launch-telugu",
@@ -3436,7 +3446,9 @@
   "read": [
    "00-hq/knowledge/M-b8-pinveil-launch-copy.md",
    "00-hq/knowledge/M-b8-pinveil-launch-brief.md"
-  ]
+  ],
+  "updated": "2026-12-20T00:53:21Z",
+  "last_error": "vigil unavailable"
  },
  {
   "id": "M-b8-pinveil-launch-hindi",

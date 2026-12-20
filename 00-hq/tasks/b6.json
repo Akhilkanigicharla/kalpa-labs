@@ -509,5 +509,22 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/R-b6-security-20261219.md"
+ },
+ {
+  "id": "R-b6-faq-20261221",
+  "world": "b6",
+  "priority": "P2",
+  "owner": "Sahaya",
+  "title": "Customer FAQ for AI FinOps + guardrails: 5 questions a first-time user really asks",
+  "details": "Write 5 questions and short answers (under 60 words each) a first-time customer asks before trying or paying: what it does, what it costs, what data it keeps, how to get help, how to stop. Answer only from the world README and PLAN. Where the README has no answer, write 'NEEDS AKHIL: <question>' instead of guessing. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
+  "status": "todo",
+  "read": [
+   "06-finops/README.md"
+  ],
+  "created": "2026-12-21T00:00:00Z",
+  "recurring": "faq",
+  "playbook": "support-legal-compliance-checker",
+  "updated": "2026-12-20T18:51:00Z",
+  "last_error": "no model answered"
  }
 ]

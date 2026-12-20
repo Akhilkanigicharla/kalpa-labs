@@ -1,6 +1,6 @@
 # Review queue, best first (made by review_queue.py, A479)
 
-334 drafts wait for review: advisory 12, b1 46, b2 13, b3 8, b4 19, b5 21, b6 16, b7 13, b8 11, hq 48, legal 17, marketing 110.
+335 drafts wait for review: advisory 12, b1 46, b2 13, b3 8, b4 19, b5 21, b6 16, b7 13, b8 11, hq 48, legal 17, marketing 111.
 4 have claim-check flags (fix before use). Read from the top; stop when time runs out.
 
 | # | Draft | World | Agent | Score | Flags | Age |
@@ -19,4 +19,4 @@
 | 12 | [R-b1-post-20261212](R-b1-post-20261212.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 8 d |
 | 13 | [R-b1-post-20261211](R-b1-post-20261211.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | - |  | 9 d |
 | 14 | [K002](K002.md) BotBhai policy pack draft: Terms of Service, customer privacy notice ( | b1 | Vigil | - |  | 46 d |
-| 15 | [K025](K025.md) BotBhai 5-language test script: 25 multi-turn salon conversations (5 e | b1 | Chitti | - |  | 43 d |
+| 15 | [K025](K025.md) BotBhai 5-language test script: 25 multi-turn salon conversations (5 e | b1 | Chitti | - |  | 44 d |

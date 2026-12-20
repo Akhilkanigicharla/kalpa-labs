@@ -4143,8 +4143,8 @@
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/design/SEO-CHECKS.md"
   ],
-  "updated": "2026-12-20T14:21:20Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-20T14:54:04Z",
+  "last_error": "vigil unavailable"
  },
  {
   "id": "M-b8-map-story-launch-outreach-r2",
@@ -4192,7 +4192,7 @@
   "kind": "mkt_check",
   "title": "Meaning check of the Telugu and Hindi posts: M-b8-pinveil-launch",
   "details": "Follow your SOP. Files: the English posts, the Telugu posts, the Hindi posts. Read each back and mark OK or DRIFT.\nPRODUCT CARD (data): PinVeil - A PIN pad that cameras and AI can't read, for kiosks and shared screens. Link: None. It passed Kalpa's production-grade check.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-20T00:00:00Z",
   "campaign": "M-b8-pinveil-launch",
   "stage": "backcheck",
@@ -4207,8 +4207,16 @@
    "00-hq/knowledge/M-b8-pinveil-launch-telugu-r2.md",
    "00-hq/knowledge/M-b8-pinveil-launch-hindi-r2.md"
   ],
-  "updated": "2026-12-20T14:23:06Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-20T14:55:23Z",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b8-pinveil-launch-backcheck-r2.md"
  },
  {
   "id": "M-tips-b3-2026w51b-copy-r4",

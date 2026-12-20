@@ -3433,7 +3433,7 @@
   "kind": "telugu",
   "title": "Telugu versions of the 3 posts: M-b8-pinveil-launch",
   "details": "Follow your SOP. The first file holds the English posts; write the Telugu posts in the exact POST TE format.\nPRODUCT CARD (data): PinVeil - A PIN pad that cameras and AI can't read, for kiosks and shared screens. Link: None. It passed Kalpa's production-grade check.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-20T00:00:00Z",
   "campaign": "M-b8-pinveil-launch",
   "stage": "telugu",
@@ -3447,8 +3447,16 @@
    "00-hq/knowledge/M-b8-pinveil-launch-copy.md",
    "00-hq/knowledge/M-b8-pinveil-launch-brief.md"
   ],
-  "updated": "2026-12-20T01:23:53Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-20T01:51:30Z",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b8-pinveil-launch-telugu.md"
  },
  {
   "id": "M-b8-pinveil-launch-hindi",
@@ -3473,11 +3481,12 @@
    "00-hq/knowledge/M-b8-pinveil-launch-copy.md",
    "00-hq/knowledge/M-b8-pinveil-launch-brief.md"
   ],
-  "updated": "2026-12-20T01:25:47Z",
+  "updated": "2026-12-20T01:53:48Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "qwen/qwen3.8-27b",
   "tries": 1,
-  "vigil_notes": "The user wants me to check a DRAFT for the Hindi versions of 3 posts for \"M-b8-pinveil-launch\".\n\n**1. Analyze the DRAFT against KALPA RULES and REPO FILES/COMPANY FACTS**\n\n*   **Language Check**: The task asks for \"Hindi versions\". The draft uses Hindi (Devanagari script).\n    *   Post 1: \"त GiB कियॉस्क...\" -> \"त\" seems like a fragment or error. \"GiB\" is English. \"कि\" is Hindi. It looks like a mix of English and Hindi (Hinglish/Tenglish) or just bad translation. Let's look closer. \"Your kiosk screen is leaking PIN data.\" -> \"त GiB कियॉस्क स्क्रीन से पिन डेटा लींक हो रहा है\". \"त\" is weird. Maybe it meant \"आ\" (Your) or just a translation error. \"GiB\" is not Hindi. It should be \"आ\" or \"आपा\". Actually, \"Your\" in Hindi is \"आ\" or \"आपा\". \"GiB\" looks like a failed transliteration or a specific term? No, \"GiB\" is likely a mistake for \"आ\" (Your). Wait, \"Your\" in Hindi is \"आ\" (Aa) or \"आपा\" (Aapka). \"GiB\" is not a standard Hindi word. It looks like a transliteration error or a specific brand name? No, the source is \"Your kiosk screen\". \"Your\" -> \"आ\" or \"आपा\". \"GiB\" is definitely wrong. It should be \"आ\" or \"आपा\". Let's assume it's a translation error.\n    *   Post 2: \"अन्ये पिन लेआउट...\" -> \"अन्ये\" is not standard Hindi for \"Your\". \"Your\" is \"आ\" or \"आपा\". \"अन्ये\" means \"other\". This is a translation error. It should be \"आ\" or \"आपा\".\n    *   Post 3: \"एआई को...\" -> \"AI\" is \"एआई\". This is fine.\n    *   The draft uses \"Hinglish\" or broken Hindi. The rules say \"plain short English (or Telugu w"
+  "vigil_notes": "The user wants me to check a DRAFT for the Hindi versions of 3 posts for \"M-b8-pinveil-launch\".\n\n**1. Analyze the DRAFT against KALPA RULES and REPO FILES/COMPANY FACTS**\n\n*   **Language Check**: The task asks for \"Hindi versions\". The draft uses Hindi (Devanagari script).\n    *   Post 1: \"त GiB कियॉस्क...\" -> \"त\" seems like a fragment or error. \"GiB\" is English. \"कि\" is Hindi. It looks like a mix of English and Hindi (Hinglish/Tenglish) or just bad translation. Let's look closer. \"Your kiosk screen is leaking PIN data.\" -> \"त GiB कियॉस्क स्क्रीन से पिन डेटा लींक हो रहा है\". \"त\" is weird. Maybe it meant \"आ\" (Your) or just a translation error. \"GiB\" is not Hindi. It should be \"आ\" or \"आपा\". Actually, \"Your\" in Hindi is \"आ\" or \"आपा\". \"GiB\" looks like a failed transliteration or a specific term? No, \"GiB\" is likely a mistake for \"आ\" (Your). Wait, \"Your\" in Hindi is \"आ\" (Aa) or \"आपा\" (Aapka). \"GiB\" is not a standard Hindi word. It looks like a transliteration error or a specific brand name? No, the source is \"Your kiosk screen\". \"Your\" -> \"आ\" or \"आपा\". \"GiB\" is definitely wrong. It should be \"आ\" or \"आपा\". Let's assume it's a translation error.\n    *   Post 2: \"अन्ये पिन लेआउट...\" -> \"अन्ये\" is not standard Hindi for \"Your\". \"Your\" is \"आ\" or \"आपा\". \"अन्ये\" means \"other\". This is a translation error. It should be \"आ\" or \"आपा\".\n    *   Post 3: \"एआई को...\" -> \"AI\" is \"एआई\". This is fine.\n    *   The draft uses \"Hinglish\" or broken Hindi. The rules say \"plain short English (or Telugu w",
+  "last_error": "vigil unavailable"
  },
  {
   "id": "M-b8-pinveil-launch-seo",

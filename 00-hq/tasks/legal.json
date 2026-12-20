@@ -723,7 +723,7 @@
   "created": "2026-12-20T00:00:00Z",
   "source_task": "M-tips-b3-2026w51b-pack-r3",
   "pack": true,
-  "updated": "2026-12-20T04:21:32Z",
+  "updated": "2026-12-20T04:51:48Z",
   "last_error": "vigil unavailable"
  },
  {
@@ -744,8 +744,8 @@
   "created": "2026-12-20T00:00:00Z",
   "source_task": "M-b3-tracker-2026w51-pack-r3",
   "pack": true,
-  "updated": "2026-12-20T04:23:48Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-20T04:53:34Z",
+  "last_error": "vigil unavailable"
  },
  {
   "id": "L-R-b2-store-copy-20261219",

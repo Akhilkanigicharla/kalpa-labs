@@ -399,14 +399,15 @@
   "playbook": "pricing-analyst",
   "kind": "advice",
   "context_chars": 20000,
-  "updated": "2026-12-20T19:50:59Z",
+  "updated": "2026-12-20T20:22:13Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "facts_check",
   "lint_last": [
    "price ₹2,600 is not in the price files or the repo files given"
   ],
   "tries": 2,
-  "vigil_notes": "FIX:\n- price ₹2,600 is not in the price files or the repo files given"
+  "vigil_notes": "FIX:\n- price ₹2,600 is not in the price files or the repo files given",
+  "last_error": "vigil unavailable"
  },
  {
   "id": "D-C105",
@@ -426,8 +427,14 @@
   "status": "todo",
   "created": "2026-12-21T00:00:00Z",
   "source_task": "C105",
-  "updated": "2026-12-20T19:53:17Z",
-  "last_error": "vigil unavailable"
+  "updated": "2026-12-20T20:23:31Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "maths: division by zero in \" 0 / 0 = 0\""
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- maths: division by zero in \" 0 / 0 = 0\""
  },
  {
   "id": "D-C104",

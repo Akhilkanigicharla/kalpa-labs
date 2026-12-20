@@ -719,19 +719,21 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-20T00:00:00Z",
   "source_task": "M-tips-b3-2026w51b-pack-r3",
   "pack": true,
-  "updated": "2026-12-20T09:51:33Z",
+  "updated": "2026-12-20T10:21:10Z",
   "model": "gemini-3.5-flash-lite",
-  "vmodel": "facts_check",
-  "lint_last": [
-   "line 4: the quoted words \"Grievance officer contact\" are not in the file reviewed; copy them exactly or drop the finding"
-  ],
+  "vmodel": "qwen/qwen3.8-27b",
   "tries": 1,
-  "vigil_notes": "FIX:\n- line 4: the quoted words \"Grievance officer contact\" are not in the file reviewed; copy them exactly or drop the finding",
-  "last_error": "vigil unavailable"
+  "scores": {
+   "accuracy": 3,
+   "usefulness": 3,
+   "complete": 3,
+   "rules": 4
+  },
+  "output": "00-hq/knowledge/L-M-tips-b3-2026w51b-pack-r3.md"
  },
  {
   "id": "L-M-b3-tracker-2026w51-pack-r3",
@@ -751,7 +753,7 @@
   "created": "2026-12-20T00:00:00Z",
   "source_task": "M-b3-tracker-2026w51-pack-r3",
   "pack": true,
-  "updated": "2026-12-20T09:53:20Z",
+  "updated": "2026-12-20T10:22:57Z",
   "last_error": "vigil unavailable"
  },
  {

@@ -779,24 +779,20 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-20T00:00:00Z",
   "source_task": "R-b2-store-copy-20261219",
-  "updated": "2026-12-20T13:51:37Z",
+  "updated": "2026-12-20T14:21:15Z",
   "model": "gemini-3.5-flash-lite",
-  "vmodel": "facts_check",
+  "vmodel": "qwen/qwen3.8-27b",
   "scores": {
    "accuracy": 4,
    "usefulness": 4,
    "complete": 3,
    "rules": 5
   },
-  "tries": 2,
-  "vigil_notes": "FIX:\n- line 4: the quoted words \"Names: Access 239 names written by us. Filter by s\" are not in the file reviewed; copy them exactly or drop the finding",
-  "lint_last": [
-   "line 4: the quoted words \"Names: Access 239 names written by us. Filter by s\" are not in the file reviewed; copy them exactly or drop the finding"
-  ],
-  "last_error": "vigil unavailable"
+  "tries": 3,
+  "vigil_notes": "FIX:\n*   L1/L2: Store listings (Play Store) typically do not support \"footers\" or grievance officer sections in the description; verify if these checks apply to the specific platform or if they are site-wide (L1/L2 are site-wide per checklist).\n*   L26: The draft states \"Data stays on your device,\" which implies no server-side retention; clarify if this satisfies the \"retention period\" check or if a local deletion method needs to be explicit.\n*   Missing L17/L18: Check for superlatives or outcome claims; \"Good days\" might imply a result, ensure the disclaimer \"guidance and tradition\" is sufficient for L18."
  },
  {
   "id": "L-R-b3-tip-20261219",
@@ -815,17 +811,17 @@
   "status": "todo",
   "created": "2026-12-20T00:00:00Z",
   "source_task": "R-b3-tip-20261219",
-  "updated": "2026-12-20T13:52:28Z",
+  "updated": "2026-12-20T14:22:02Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "openai/gpt-oss-120b",
   "scores": {
    "accuracy": 2,
    "usefulness": 2,
    "complete": 2,
-   "rules": 5
+   "rules": 4
   },
-  "tries": 1,
-  "vigil_notes": "FIX:\n- Remove the finding “MISSING: outcome disclaimer” (L18) – the tip does not claim any result, so no disclaimer is required.\n- Add a statement that no outcome claim is made, e.g., “This tip does not guarantee any exam result.”\n- Include a brief “No legal advice” disclaimer as required by the checklist (e.g., “This review is not legal advice; it only checks compliance with checks L1‑L30.”).\n- Ensure the draft mentions that site‑wide checks L1, L2, L24, L26 are handled elsewhere and are not applicable to this specific post.\n- Verify that no invented prices, sales language, or personal data appear in the draft."
+  "tries": 2,
+  "vigil_notes": "FIX:\n- Remove the erroneous finding about a missing outcome disclaimer (L18) since the tip makes no result claims.\n- Add a concluding statement: “No issue found against checks L1‑L30; this is not legal advice.”\n- Ensure the draft does not contain any invented facts or unverified statements.\n- Keep the format: list findings (max 10), then “Not legal advice: …”, then “Lawyer read: …”.\n- Verify that no price, urgency, or promotional language is present (none needed)."
  },
  {
   "id": "L-R-b4-faq-20261219",

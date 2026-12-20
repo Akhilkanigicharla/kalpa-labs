@@ -1728,8 +1728,18 @@
   "created": "2026-12-21T00:00:00Z",
   "recurring": "security",
   "playbook": "testing-reality-checker",
-  "updated": "2026-12-20T22:51:02Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-20T23:20:33Z",
+  "kind": "review",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 3,
+   "complete": 3,
+   "rules": 4
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Row 8: `on*=` check is PASS in repo; remove or mark as UNVERIFIED risk only if new code added.\n- Row 9: Custom 404 is PASS in repo; do not claim missing.\n- Row 24: WhatsApp is parked/not live per COMPANY FACTS; do not suggest JWT setup for inactive service.\n- Row 35: `reminders.js` input cap is WARN in repo; fix is valid but clarify it is a known gap, not a contradiction.\n- Row 52: Graceful degradation row is cut off in repo; mark as UNVERIFIED until full check is visible."
  },
  {
   "id": "R-b1-outreach-20261221",
@@ -1746,7 +1756,7 @@
   "created": "2026-12-21T00:00:00Z",
   "recurring": "outreach",
   "playbook": "sales-offer-lead-gen-strategist",
-  "updated": "2026-12-20T22:52:48Z",
+  "updated": "2026-12-20T23:22:18Z",
   "last_error": "no model answered"
  }
 ]

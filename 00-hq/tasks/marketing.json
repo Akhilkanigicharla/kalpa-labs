@@ -4585,5 +4585,24 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/M-tips-b3-2026w51b-backcheck-r4.md"
+ },
+ {
+  "id": "M-tips-b3-2026w51b-pack-r4",
+  "world": "marketing",
+  "priority": "P1",
+  "status": "review",
+  "owner": "Lens",
+  "kind": "copy",
+  "title": "Marketing pack for legal review: posts, page and outreach (M-tips-b3-2026w51b)",
+  "output": "00-hq/knowledge/marketing/packs/M-tips-b3-2026w51b-r4.md",
+  "legal_gate": true,
+  "lint_checked": true,
+  "campaign": "M-tips-b3-2026w51b",
+  "stage": "pack",
+  "round": 4,
+  "product": null,
+  "camp_world": "b3",
+  "created": "2026-12-20T00:00:00Z",
+  "updated": "2026-12-20T00:00:00Z"
  }
 ]

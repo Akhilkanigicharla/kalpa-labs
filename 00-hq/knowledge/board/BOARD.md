@@ -4,7 +4,6 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 
 | When (UTC) | Team | What | Item | For | Note |
 |---|---|---|---|---|---|
-| 2026-12-19T09:20 | marketing | handoff | M-b3-tracker-2026w51-copy-r2 | Kavi | legal findings back to Kavi |
 | 2026-12-19T10:25 | marketing | start | M-b8-map-story-launch | advisory | campaign started for b8-map-story |
 | 2026-12-19T10:25 | marketing | start | M-b8-pinveil-launch | advisory | campaign started for b8-pinveil |
 | 2026-12-19T10:25 | marketing | handoff | M-tips-b3-2026w51b-copy-r3 | Kavi | queue checks back to Kavi before legal |
@@ -44,3 +43,4 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 | 2026-12-20T10:50 | marketing | handoff | M-tips-b3-2026w51b-copy-r4 | Kavi | legal findings back to Kavi |
 | 2026-12-20T12:50 | marketing | blocked | M-b8-pinveil-launch | hq | a stage failed its checks 3 times; needs a human look |
 | 2026-12-20T13:50 | marketing | request | M-b3-tracker-2026w51-pack-r3-retry | legal | legal review again: the first review failed its own checks |
+| 2026-12-20T16:50 | marketing | request | M-b8-map-story-launch-pack-r2 | legal | legal review of the full pack (posts, page, outreach) |

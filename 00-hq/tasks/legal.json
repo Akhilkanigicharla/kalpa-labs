@@ -897,7 +897,7 @@
   "playbook": "legal-pages-keeper",
   "kind": "legal",
   "context_chars": 36000,
-  "updated": "2026-12-20T18:50:32Z",
+  "updated": "2026-12-20T19:21:46Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "facts_check",
   "lint_last": [
@@ -906,7 +906,8 @@
    "line 13: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>"
   ],
   "tries": 1,
-  "vigil_notes": "FIX:\n- line 3: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>\n- line 8: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>\n- line 13: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>"
+  "vigil_notes": "FIX:\n- line 3: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>\n- line 8: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>\n- line 13: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>",
+  "last_error": "vigil unavailable"
  },
  {
   "id": "L-M-b3-tracker-2026w51-pack-r3-retry",
@@ -926,8 +927,8 @@
   "created": "2026-12-21T00:00:00Z",
   "source_task": "M-b3-tracker-2026w51-pack-r3-retry",
   "pack": true,
-  "updated": "2026-12-20T18:52:18Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-20T19:23:32Z",
+  "last_error": "vigil unavailable"
  },
  {
   "id": "L-M-b8-map-story-launch-pack-r2",

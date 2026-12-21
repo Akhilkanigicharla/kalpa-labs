@@ -4975,8 +4975,17 @@
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/design/SEO-CHECKS.md"
   ],
-  "updated": "2026-12-21T07:52:18Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-21T08:21:17Z",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 4
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Remove \"Tenglish and Hinglish\" from the tracker's supported languages; repo files only verify Telugu, English, and Hindi for the app.\n- Clarify that the tracker is available for 20 verified exams, not all 28, to avoid implying full coverage of all listed exams.\n- Ensure the \"auto-update\" claim specifies it happens when online and the app is opened, not \"automatically\" in a way that implies real-time push notifications."
  },
  {
   "id": "M-b3-tracker-2026w51-outreach-r4",
@@ -5003,8 +5012,8 @@
    "00-hq/knowledge/M-b3-tracker-2026w51-brief.md",
    "00-hq/knowledge/M-b3-tracker-2026w51-proof.md"
   ],
-  "updated": "2026-12-21T07:54:04Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-21T08:23:34Z",
+  "last_error": "vigil unavailable"
  },
  {
   "id": "M-b8-map-story-launch-carousel-r3",

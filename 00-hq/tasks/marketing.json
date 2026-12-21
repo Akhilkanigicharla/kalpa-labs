@@ -4815,7 +4815,7 @@
   "kind": "mkt_reel",
   "title": "Reel script: M-b3-tracker-2026w51",
   "details": "Follow your SOP. The first file holds the English posts; turn POST 1 into one reel script.\nPRODUCT CARD (data): Free exam study tracker - A free study tracker for Telugu state and central exams, in Telugu, English and Hindi. Link: https://kalpalabs.dpdns.org/kits/app/. It passed Kalpa's production-grade check.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-21T00:00:00Z",
   "campaign": "M-b3-tracker-2026w51",
   "stage": "reel",
@@ -4832,8 +4832,16 @@
    "00-hq/knowledge/M-b3-tracker-2026w51-proof.md",
    "00-hq/knowledge/M-b3-tracker-2026w51-brief.md"
   ],
-  "updated": "2026-12-21T06:22:49Z",
-  "last_error": "vigil unavailable"
+  "updated": "2026-12-21T06:52:02Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b3-tracker-2026w51-reel-r4.md"
  },
  {
   "id": "M-b3-tracker-2026w51-image-r4",
@@ -4844,7 +4852,7 @@
   "kind": "mkt_image",
   "title": "Image prompts: M-b3-tracker-2026w51",
   "details": "Follow your SOP. The first file holds the English posts; write one image prompt per post.\nPRODUCT CARD (data): Free exam study tracker - A free study tracker for Telugu state and central exams, in Telugu, English and Hindi. Link: https://kalpalabs.dpdns.org/kits/app/. It passed Kalpa's production-grade check.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-21T00:00:00Z",
   "campaign": "M-b3-tracker-2026w51",
   "stage": "image",
@@ -4861,8 +4869,16 @@
    "00-hq/knowledge/M-b3-tracker-2026w51-brief.md",
    "00-hq/marketing/brands/b3.json"
   ],
-  "updated": "2026-12-21T06:24:36Z",
-  "last_error": "vigil unavailable"
+  "updated": "2026-12-21T06:52:51Z",
+  "model": "openai/gpt-oss-20b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b3-tracker-2026w51-image-r4.md"
  },
  {
   "id": "M-b3-tracker-2026w51-telugu-r4",

@@ -4615,7 +4615,7 @@
   "kind": "mkt_research",
   "title": "Audience notes: M-b3-tracker-2026w52",
   "details": "Follow your SOP. Write the audience notes for this card from the files only.\nPRODUCT CARD (data): Free exam study tracker - A free study tracker for Telugu state and central exams, in Telugu, English and Hindi. Link: https://kalpalabs.dpdns.org/kits/app/. It passed Kalpa's production-grade check.\nTREND IDEAS (data from Nadi, the trend radar; use one only if a helpful study tip fits it; never state it as news): Staff Selection Commission; बिहार विद्यालय परीक्षा समिति; తెలంగాణ ప్రభుత్వ పథకాలు; కె. ఎస్. చిత్ర; తెలంగాణ చరిత్ర.\nEXAMS COMING UP (Kalpa's checked calendar; for topic choice only, do not print dates): GATE 2027 CS; UPSC CSE 2027.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-21T00:00:00Z",
   "campaign": "M-b3-tracker-2026w52",
   "stage": "audience",
@@ -4633,18 +4633,17 @@
    "00-hq/marketing/gtm/README.md",
    "00-hq/marketing/CONTENT-PLAN.md"
   ],
-  "updated": "2026-12-21T01:21:32Z",
+  "updated": "2026-12-21T01:50:37Z",
   "model": "gemini-3.5-flash-lite",
-  "vmodel": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-120b",
   "scores": {
-   "accuracy": 5,
+   "accuracy": 4,
    "usefulness": 4,
-   "complete": 3,
+   "complete": 4,
    "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- Add a \"Next Step\" or \"Action\" section to make the notes immediately usable for content creation.\n- Clarify the \"Trend fit\" by explicitly stating it is a topic suggestion, not a news fact, per card rules.\n- Ensure the \"Questions\" section aligns with the \"3 numbered steps\" format if these notes are to be directly converted into a post.",
-  "last_error": "vigil unavailable"
+  "output": "00-hq/knowledge/M-b3-tracker-2026w52-audience.md"
  },
  {
   "id": "M-b3-tracker-2026w51-copy-r4",
@@ -4672,7 +4671,7 @@
    "00-hq/knowledge/M-b3-tracker-2026w51-proof.md",
    "00-hq/marketing/skills/brand-voice.md"
   ],
-  "updated": "2026-12-21T01:23:57Z",
+  "updated": "2026-12-21T01:54:58Z",
   "last_error": "vigil unavailable"
  }
 ]

@@ -577,17 +577,17 @@
   ],
   "created": "2026-12-22T00:00:00Z",
   "recurring": "enhance",
-  "updated": "2026-12-21T18:53:05Z",
+  "updated": "2026-12-21T19:21:40Z",
   "kind": "indic",
-  "model": "qwen/qwen3.8-27b",
-  "vmodel": "openai/gpt-oss-120b",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
   "scores": {
-   "accuracy": 4,
-   "usefulness": 2,
-   "complete": 2,
-   "rules": 5
+   "accuracy": 2,
+   "usefulness": 3,
+   "complete": 3,
+   "rules": 4
   },
-  "tries": 1,
-  "vigil_notes": "FIX:\n- Replace the “UNVERIFIED” placeholder with three concrete, customer‑visible improvement suggestions drawn from the verified UX checklist (e.g., add skeleton loaders, introduce a command palette, enable bulk actions).\n- Ensure each suggested improvement is described in plain English (or Telugu if asked) and limited to five bullet points total.\n- Remove any statements that imply missing code or data; instead, reference the existing verified findings (e.g., “Pattern 2 – Skeleton loaders: currently marked ➖, can be added to improve perceived performance”).\n- Keep the response concise and focused on actionable improvements; omit the gap list unless it directly supports the three suggestions.\n- Verify that no invented pricing, sales language, or personal data appears in the revised draft."
+  "tries": 2,
+  "vigil_notes": "FIX:\n- Remove \"Bulk-action toolbar\" (Pattern 10); repo states \"no batch action exists\" and it is not a planned improvement.\n- Remove \"Quick-access command palette\" (Pattern 3); repo states \"Phone-first, 4 tabs\" and it is not a planned improvement.\n- Replace the two removed items with verified pending tasks from the repo (e.g., A203 X-ray intake form or A91 live data fetch improvements).\n- Ensure all proposed improvements are explicitly listed as \"planned\" or \"next steps\" in the repo files to avoid inventing features."
  }
 ]

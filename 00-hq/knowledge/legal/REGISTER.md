@@ -2,6 +2,19 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-R-b8-faq-20261220 · Legal check of R-b8-faq-20261220 (b8): Customer FAQ for Kalpa QR: 5 questions a first-time
+_2026-12-21T03:22:04Z · `00-hq/knowledge/L-R-b8-faq-20261220.md`_
+- 1. P0 · L1 · MISSING: Legal name, address, email, phone in footer
+- 2. P0 · L2 · MISSING: Grievance officer name and contact details
+- 3. P1 · L5 · MISSING: Delivery method and arrival timeline for the shop stand
+- Lawyer read: NEEDS LAWYER - physical delivery terms and grievance officer particulars require legal drafting | none needed for these findings
+
+### L-M-b8-map-story-launch-pack-r2 · Legal check of M-b8-map-story-launch-pack-r2 (marketing): Marketing pack for legal review:
+_2026-12-21T03:20:47Z · `00-hq/knowledge/L-M-b8-map-story-launch-pack-r2.md`_
+- 1. P0 · L18 · "Need animated map videos for your reels without spending hours editing?" · Rule: Unsolicited commercial communication via direct messaging violates TRAI guidelines without prior explicit opt-in. · Fix: Remove direct outreach message text or restrict to opt-in channels.
+- 2. P1 · L18 · "Download your MP4 and add your own" · Rule: Incomplete text and sentences trailing off are prohibited in published copy. · Fix: Complete the sentence or remove the truncated outreach section.
+- Lawyer read: NEEDS LAWYER - outreach text is truncated and involves direct messaging rules | none needed for these findings
+
 ### L-R-b5-post-20261219 · Legal check of R-b5-post-20261219 (b5): Telugu Deals: one channel post template for today'
 _2026-12-20T15:21:04Z · `00-hq/knowledge/L-R-b5-post-20261219.md`_
 - 1. P0 · L12 · "గమనిక: ఈ ఛానెల్ నిర్వహణ కోసం ఉపయోగించే లింక్స్ అఫిలియేట్ లింక్స్ కావచ్చు #ad." · Rule: Affiliate link disclosure must be upfront and clear · Fix: Keep disclosure near the link or ensure it is visible before click.

@@ -4633,7 +4633,7 @@
    "00-hq/marketing/gtm/README.md",
    "00-hq/marketing/CONTENT-PLAN.md"
   ],
-  "updated": "2026-12-21T00:51:39Z",
+  "updated": "2026-12-21T01:21:32Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "qwen/qwen3.8-27b",
   "scores": {
@@ -4672,7 +4672,7 @@
    "00-hq/knowledge/M-b3-tracker-2026w51-proof.md",
    "00-hq/marketing/skills/brand-voice.md"
   ],
-  "updated": "2026-12-21T00:56:08Z",
+  "updated": "2026-12-21T01:23:57Z",
   "last_error": "vigil unavailable"
  }
 ]

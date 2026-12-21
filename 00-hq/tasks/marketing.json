@@ -4672,8 +4672,8 @@
    "00-hq/knowledge/M-b3-tracker-2026w51-proof.md",
    "00-hq/marketing/skills/brand-voice.md"
   ],
-  "updated": "2026-12-21T04:22:32Z",
-  "last_error": "vigil unavailable"
+  "updated": "2026-12-21T04:52:13Z",
+  "last_error": "no model answered"
  },
  {
   "id": "M-b3-tracker-2026w52-competitor",
@@ -4737,6 +4737,20 @@
    "00-hq/knowledge/M-b8-map-story-launch-brief.md",
    "00-hq/knowledge/M-b8-map-story-launch-proof.md",
    "00-hq/marketing/skills/brand-voice.md"
-  ]
+  ],
+  "updated": "2026-12-21T04:55:11Z",
+  "last_error": "vigil unavailable"
+ },
+ {
+  "id": "M-b3-tracker-2026w52-stopped",
+  "world": "marketing",
+  "priority": "P2",
+  "status": "done",
+  "campaign": "M-b3-tracker-2026w52",
+  "stage": "stopped",
+  "crew_version": 3,
+  "owner": "Lens",
+  "title": "Stopped: a stage was rejected 3 times (M-b3-tracker-2026w52)",
+  "created": "2026-12-21T00:00:00Z"
  }
 ]

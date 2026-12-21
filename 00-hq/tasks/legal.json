@@ -1039,7 +1039,9 @@
   "context_chars": 16000,
   "status": "todo",
   "created": "2026-12-21T00:00:00Z",
-  "source_task": "R-b3-tip-20261220"
+  "source_task": "R-b3-tip-20261220",
+  "updated": "2026-12-21T03:51:51Z",
+  "last_error": "vigil unavailable"
  },
  {
   "id": "L-R-b1-post-20261220",
@@ -1057,6 +1059,8 @@
   "context_chars": 16000,
   "status": "todo",
   "created": "2026-12-21T00:00:00Z",
-  "source_task": "R-b1-post-20261220"
+  "source_task": "R-b1-post-20261220",
+  "updated": "2026-12-21T03:53:37Z",
+  "last_error": "no model answered"
  }
 ]

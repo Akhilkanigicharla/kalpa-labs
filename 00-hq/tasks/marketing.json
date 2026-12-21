@@ -4671,7 +4671,44 @@
    "00-hq/knowledge/M-b3-tracker-2026w51-proof.md",
    "00-hq/marketing/skills/brand-voice.md"
   ],
-  "updated": "2026-12-21T01:54:58Z",
+  "updated": "2026-12-21T02:22:46Z",
   "last_error": "vigil unavailable"
+ },
+ {
+  "id": "M-b3-tracker-2026w52-competitor",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Pratidwandi",
+  "playbook": "mkt-competitor",
+  "kind": "mkt_research",
+  "title": "Competitor notes: M-b3-tracker-2026w52",
+  "details": "Follow your SOP. Compare only what our own research files say about other options; no web search.\nPRODUCT CARD (data): Free exam study tracker - A free study tracker for Telugu state and central exams, in Telugu, English and Hindi. Link: https://kalpalabs.dpdns.org/kits/app/. It passed Kalpa's production-grade check.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2026-12-21T00:00:00Z",
+  "campaign": "M-b3-tracker-2026w52",
+  "stage": "competitor",
+  "round": 1,
+  "product": "b3-tracker",
+  "camp_world": "b3",
+  "topics": [],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-b3-tracker-2026w52.md",
+   "03-kits/docs/tracker-release-2026-12-05.md",
+   "00-hq/knowledge/M-b3-tracker-2026w52-audience.md",
+   "03-kits/PLAN.md",
+   "00-hq/marketing/gtm/README.md",
+   "03-kits/research/a151-exam-market.md",
+   "03-kits/research/market-teardown-2026-12-04.md"
+  ],
+  "updated": "2026-12-21T02:23:41Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "number one: \"number one\" is not backed by the repo files (cut it or mark it UNVERIFIED)"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- number one: \"number one\" is not backed by the repo files (cut it or mark it UNVERIFIED)"
  }
 ]

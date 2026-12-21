@@ -4,7 +4,6 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 
 | When (UTC) | Team | What | Item | For | Note |
 |---|---|---|---|---|---|
-| 2026-12-19T10:38 | marketing | handoff | M-b8-pinveil-launch-competitor | Pratidwandi | Janata -> Pratidwandi |
 | 2026-12-19T10:50 | marketing | handoff | M-b3-tracker-2026w51-copy-r3 | Kavi | queue checks back to Kavi before legal |
 | 2026-12-19T11:20 | marketing | handoff | M-b8-map-story-launch-brief | Sutradhar | Janata + Pratidwandi -> Sutradhar |
 | 2026-12-19T12:50 | marketing | handoff | M-b8-pinveil-launch-brief | Sutradhar | Janata + Pratidwandi -> Sutradhar |
@@ -44,3 +43,4 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 | 2026-12-20T18:20 | marketing | request | M-tips-b3-2026w51b-pack-r4 | legal | legal review of the full pack (posts, page, outreach) |
 | 2026-12-20T18:50 | marketing | start | M-b3-tracker-2026w52 | advisory | campaign started for b3-tracker |
 | 2026-12-21T00:50 | marketing | handoff | M-b3-tracker-2026w51-copy-r4 | Kavi | legal findings back to Kavi |
+| 2026-12-21T02:20 | marketing | handoff | M-b3-tracker-2026w52-competitor | Pratidwandi | Janata -> Pratidwandi |

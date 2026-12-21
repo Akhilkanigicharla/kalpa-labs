@@ -535,5 +535,59 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/R-b6-faq-20261221.md"
+ },
+ {
+  "id": "R-b6-insight-20261222",
+  "world": "b6",
+  "priority": "P2",
+  "owner": "Ledger",
+  "title": "AI FinOps + guardrails: one LinkedIn-style insight post from our consulting plan",
+  "details": "One 120-word post for small Indian businesses on cutting AI cost or adding guardrails, using only points in the plan. Consultant tone (Akhil is the consultant). No client names, no invented numbers.",
+  "status": "review",
+  "read": [
+   "06-finops/README.md",
+   "06-finops/research/a150-consulting-plan.md"
+  ],
+  "created": "2026-12-22T00:00:00Z",
+  "recurring": "insight",
+  "playbook": "research-synthesist",
+  "updated": "2026-12-21T18:51:47Z",
+  "kind": "copy",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 4
+  },
+  "output": "00-hq/knowledge/R-b6-insight-20261222.md"
+ },
+ {
+  "id": "R-b6-enhance-20261222",
+  "world": "b6",
+  "priority": "P2",
+  "owner": "Pixel",
+  "title": "Weekly: 3 customer-visible improvements for 06-finops",
+  "details": "From the UX check and README, pick 3 improvements a real customer on a 390 px phone would notice (clearer copy, empty/loading/error states, fewer taps, Telugu/Hindi support). Each: what to change, where, and how to test it on a phone. No new colours or fonts (Kalpa design system).",
+  "status": "todo",
+  "read": [
+   "06-finops/design/ux-check.md",
+   "06-finops/README.md"
+  ],
+  "created": "2026-12-22T00:00:00Z",
+  "recurring": "enhance",
+  "updated": "2026-12-21T18:53:05Z",
+  "kind": "indic",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 5
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Replace the “UNVERIFIED” placeholder with three concrete, customer‑visible improvement suggestions drawn from the verified UX checklist (e.g., add skeleton loaders, introduce a command palette, enable bulk actions).\n- Ensure each suggested improvement is described in plain English (or Telugu if asked) and limited to five bullet points total.\n- Remove any statements that imply missing code or data; instead, reference the existing verified findings (e.g., “Pattern 2 – Skeleton loaders: currently marked ➖, can be added to improve perceived performance”).\n- Keep the response concise and focused on actionable improvements; omit the gap list unless it directly supports the three suggestions.\n- Verify that no invented pricing, sales language, or personal data appears in the revised draft."
  }
 ]

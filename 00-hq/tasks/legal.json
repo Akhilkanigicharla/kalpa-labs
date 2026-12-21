@@ -1097,7 +1097,7 @@
   "playbook": "claims-checker",
   "kind": "legal",
   "context_chars": 20000,
-  "updated": "2026-12-21T20:22:00Z",
+  "updated": "2026-12-21T20:51:43Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "facts_check",
   "lint_last": [
@@ -1126,8 +1126,8 @@
   "created": "2026-12-22T00:00:00Z",
   "source_task": "M-b3-tracker-2026w51-pack-r4",
   "pack": true,
-  "updated": "2026-12-21T20:23:48Z",
-  "last_error": "vigil unavailable"
+  "updated": "2026-12-21T20:53:30Z",
+  "last_error": "no model answered"
  },
  {
   "id": "L-M-b8-map-story-launch-pack-r3",

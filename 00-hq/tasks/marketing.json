@@ -4655,7 +4655,7 @@
   "kind": "mkt_copy",
   "title": "3 English posts: M-b3-tracker-2026w51",
   "details": "Follow your SOP. Files: the brief, then the proof notes. Write the 3 posts in the exact POST format.\nPRODUCT CARD (data): Free exam study tracker - A free study tracker for Telugu state and central exams, in Telugu, English and Hindi. Link: https://kalpalabs.dpdns.org/kits/app/. It passed Kalpa's production-grade check.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.\nHOOKS RANKED BY TULA (ML model: hook_model; data, not facts): open POST 1, 2 and 3 with these, in this order; you may tighten the words but keep only facts from the proof notes:\n1. Before spending hours organizing a study plan versus getting days per topic instantly.\n2. How do you handle spaced revision after 1, 3, 7 and 21 days?\n3. Before using a complex app versus using a free offline study tool.\nTHE LEGAL TEAM (Vidhi) FOUND THESE; FIX EACH ONE:\nthe review could not be completed; keep only claims in the proof notes",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-21T00:00:00Z",
   "campaign": "M-b3-tracker-2026w51",
   "stage": "copy",
@@ -4672,8 +4672,16 @@
    "00-hq/knowledge/M-b3-tracker-2026w51-proof.md",
    "00-hq/marketing/skills/brand-voice.md"
   ],
-  "updated": "2026-12-21T04:52:13Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-21T05:22:21Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b3-tracker-2026w51-copy-r4.md"
  },
  {
   "id": "M-b3-tracker-2026w52-competitor",
@@ -4738,7 +4746,7 @@
    "00-hq/knowledge/M-b8-map-story-launch-proof.md",
    "00-hq/marketing/skills/brand-voice.md"
   ],
-  "updated": "2026-12-21T04:55:11Z",
+  "updated": "2026-12-21T05:24:38Z",
   "last_error": "vigil unavailable"
  },
  {

@@ -570,25 +570,24 @@
   "owner": "Pixel",
   "title": "Weekly: 3 customer-visible improvements for 06-finops",
   "details": "From the UX check and README, pick 3 improvements a real customer on a 390 px phone would notice (clearer copy, empty/loading/error states, fewer taps, Telugu/Hindi support). Each: what to change, where, and how to test it on a phone. No new colours or fonts (Kalpa design system).",
-  "status": "todo",
+  "status": "review",
   "read": [
    "06-finops/design/ux-check.md",
    "06-finops/README.md"
   ],
   "created": "2026-12-22T00:00:00Z",
   "recurring": "enhance",
-  "updated": "2026-12-21T19:51:30Z",
+  "updated": "2026-12-21T20:20:47Z",
   "kind": "indic",
-  "model": "openai/gpt-oss-120b",
-  "vmodel": "qwen/qwen3.8-27b",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-120b",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 3,
-   "complete": 3,
-   "rules": 4
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
   },
   "tries": 2,
-  "vigil_notes": "FIX:\n- Remove \"Bulk-action toolbar\" (Pattern 10); repo states \"no batch action exists\" and it is not a planned improvement.\n- Remove \"Quick-access command palette\" (Pattern 3); repo states \"Phone-first, 4 tabs\" and it is not a planned improvement.\n- Replace the two removed items with verified pending tasks from the repo (e.g., A203 X-ray intake form or A91 live data fetch improvements).\n- Ensure all proposed improvements are explicitly listed as \"planned\" or \"next steps\" in the repo files to avoid inventing features.",
-  "last_error": "no model answered"
+  "output": "00-hq/knowledge/R-b6-enhance-20261222.md"
  }
 ]

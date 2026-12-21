@@ -5572,5 +5572,46 @@
   },
   "tries": 1,
   "output": "00-hq/knowledge/M-tips-b8-2026w52-hooks.md"
+ },
+ {
+  "id": "M-tips-b8-2026w52-copy",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Kavi",
+  "playbook": "mkt-copywriter",
+  "kind": "mkt_copy",
+  "title": "3 English posts: M-tips-b8-2026w52",
+  "details": "Follow your SOP. Files: the brief, then the proof notes. Write the 3 posts in the exact POST format.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): Static vs dynamic QR codes: which one never stops working; Why a printed QR code can stop working; What to check before you print a QR code for your shop. Call to action: join the Kalpa Labs Telegram channel.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.\nHOOKS RANKED BY TULA (ML model: hook_model; data, not facts): open POST 1, 2 and 3 with these, in this order; you may tighten the words but keep only facts from the proof notes:\n1. Check this before you print a QR code.\n2. Low contrast prints make QR codes fail. UNVERIFIED\n3. Which QR code never stops working?",
+  "status": "todo",
+  "created": "2026-12-22T00:00:00Z",
+  "campaign": "M-tips-b8-2026w52",
+  "stage": "copy",
+  "round": 1,
+  "product": null,
+  "camp_world": "b8",
+  "topics": [
+   "Static vs dynamic QR codes: which one never stops working",
+   "Why a printed QR code can stop working",
+   "What to check before you print a QR code for your shop"
+  ],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-tips-b8-2026w52.md",
+   "00-hq/knowledge/M-tips-b8-2026w52-brief.md",
+   "00-hq/knowledge/M-tips-b8-2026w52-proof.md",
+   "00-hq/marketing/skills/brand-voice.md"
+  ],
+  "updated": "2026-12-21T23:50:37Z",
+  "model": "gemini-4-hydrogen",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 4
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Add a real Telegram link to the CTA (e.g., “Join the Kalpa Labs Telegram channel: https://t.me/kalpalabs”).\n- Remove the “UNVERIFIED” tag from the first line of POST 2; keep it only on the fact statement if needed.\n- Ensure each post’s CTA includes the link so it counts as a real CTA."
  }
 ]

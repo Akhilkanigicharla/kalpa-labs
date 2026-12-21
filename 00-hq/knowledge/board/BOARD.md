@@ -4,7 +4,6 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 
 | When (UTC) | Team | What | Item | For | Note |
 |---|---|---|---|---|---|
-| 2026-12-19T16:20 | marketing | handoff | M-b8-pinveil-launch-hooks | Ankush | Scout -> Ankush |
 | 2026-12-19T16:50 | marketing | handoff | M-b8-map-story-launch-carousel | Chitra | Kavi -> Chitra |
 | 2026-12-19T16:50 | marketing | handoff | M-b8-map-story-launch-reel | Natya | Kavi -> Natya |
 | 2026-12-19T16:50 | marketing | handoff | M-b8-map-story-launch-image | Rekha | Kavi -> Rekha |
@@ -44,3 +43,4 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 | 2026-12-21T21:50 | marketing | handoff | M-tips-b8-2026w52-proof | Scout | Sutradhar -> Scout |
 | 2026-12-21T22:50 | marketing | blocked | M-b8-map-story-launch | hq | legal still found P0/P1 after a rewrite; needs a human |
 | 2026-12-21T22:50 | marketing | handoff | M-tips-b8-2026w52-hooks | Ankush | Scout -> Ankush |
+| 2026-12-21T23:50 | marketing | handoff | M-tips-b8-2026w52-copy | Kavi | Ankush -> Kavi |

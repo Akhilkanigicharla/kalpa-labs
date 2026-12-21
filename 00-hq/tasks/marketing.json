@@ -4996,7 +4996,7 @@
   "kind": "mkt_outreach",
   "title": "Outreach message draft: M-b3-tracker-2026w51",
   "details": "Follow your SOP. One outreach message draft. A person approves it before anything is sent.\nPRODUCT CARD (data): Free exam study tracker - A free study tracker for Telugu state and central exams, in Telugu, English and Hindi. Link: https://kalpalabs.dpdns.org/kits/app/. It passed Kalpa's production-grade check.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-21T00:00:00Z",
   "campaign": "M-b3-tracker-2026w51",
   "stage": "outreach",
@@ -5012,8 +5012,16 @@
    "00-hq/knowledge/M-b3-tracker-2026w51-brief.md",
    "00-hq/knowledge/M-b3-tracker-2026w51-proof.md"
   ],
-  "updated": "2026-12-21T09:23:59Z",
-  "last_error": "vigil unavailable"
+  "updated": "2026-12-21T09:51:19Z",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b3-tracker-2026w51-outreach-r4.md"
  },
  {
   "id": "M-b8-map-story-launch-carousel-r3",
@@ -5040,7 +5048,9 @@
    "00-hq/knowledge/M-b8-map-story-launch-copy-r3.md",
    "00-hq/knowledge/M-b8-map-story-launch-proof.md",
    "00-hq/knowledge/M-b8-map-story-launch-brief.md"
-  ]
+  ],
+  "updated": "2026-12-21T09:53:07Z",
+  "last_error": "vigil unavailable"
  },
  {
   "id": "M-b8-map-story-launch-reel-r3",

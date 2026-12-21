@@ -5364,5 +5364,24 @@
   "camp_world": "b3",
   "created": "2026-12-21T00:00:00Z",
   "updated": "2026-12-21T00:00:00Z"
+ },
+ {
+  "id": "M-b8-map-story-launch-pack-r3",
+  "world": "marketing",
+  "priority": "P1",
+  "status": "review",
+  "owner": "Lens",
+  "kind": "copy",
+  "title": "Marketing pack for legal review: posts, page and outreach (M-b8-map-story-launch)",
+  "output": "00-hq/knowledge/marketing/packs/M-b8-map-story-launch-r3.md",
+  "legal_gate": true,
+  "lint_checked": true,
+  "campaign": "M-b8-map-story-launch",
+  "stage": "pack",
+  "round": 3,
+  "product": "b8-map-story",
+  "camp_world": "b8",
+  "created": "2026-12-21T00:00:00Z",
+  "updated": "2026-12-21T00:00:00Z"
  }
 ]

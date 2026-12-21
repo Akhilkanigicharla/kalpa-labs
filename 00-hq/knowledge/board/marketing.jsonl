@@ -82,3 +82,4 @@
 {"at": "2026-12-21T03:50:34+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-map-story-launch-copy-r3", "to": "Kavi", "note": "legal findings back to Kavi"}
 {"at": "2026-12-21T04:50:42+00:00", "team": "marketing", "kind": "blocked", "ref": "M-b3-tracker-2026w52", "to": "hq", "note": "a stage failed its checks 3 times; needs a human look"}
 {"at": "2026-12-21T12:50:32+00:00", "team": "marketing", "kind": "request", "ref": "M-b3-tracker-2026w51-pack-r4", "to": "legal", "note": "legal review of the full pack (posts, page, outreach)"}
+{"at": "2026-12-21T13:20:31+00:00", "team": "marketing", "kind": "request", "ref": "M-b8-map-story-launch-pack-r3", "to": "legal", "note": "legal review of the full pack (posts, page, outreach)"}

@@ -483,8 +483,8 @@
   "playbook": "competitor-analyst",
   "kind": "advice",
   "context_chars": 20000,
-  "updated": "2026-12-21T21:53:06Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-21T22:24:27Z",
+  "last_error": "vigil unavailable"
  },
  {
   "id": "D-C98",
@@ -533,7 +533,7 @@
   "status": "todo",
   "created": "2026-12-22T00:00:00Z",
   "source_task": "C96",
-  "updated": "2026-12-21T21:51:18Z",
+  "updated": "2026-12-21T22:22:06Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "qwen/qwen3.8-27b",
   "scores": {
@@ -544,6 +544,6 @@
   },
   "tries": 1,
   "vigil_notes": "FIX:\n- Remove invented \"Bull\" and \"Bear\" points not found in the repo file (e.g., \"card integrity,\" \"cascading failures\").\n- Mark \"Pre-mortem\" scenarios as UNVERIFIED or remove them, as they are speculative and not in the repo.\n- Replace \"Maths: 1 + 1 = 2\" with a statement that no quantitative data is available in the provided files.\n- Clarify that the \"RECOMMEND\" is based solely on the task description in ROADMAP.md, not on external operational risks.",
-  "last_error": "no model answered"
+  "last_error": "vigil unavailable"
  }
 ]

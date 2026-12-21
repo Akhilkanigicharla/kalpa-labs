@@ -5393,7 +5393,7 @@
   "kind": "mkt_research",
   "title": "Audience notes: M-tips-b8-2026w52",
   "details": "Follow your SOP. Write the audience notes for this card from the files only.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): Static vs dynamic QR codes: which one never stops working; Why a printed QR code can stop working; What to check before you print a QR code for your shop. Call to action: join the Kalpa Labs Telegram channel.\nTREND IDEAS (data from Nadi, the trend radar; use one only if a helpful study tip fits it; never state it as news): Staff Selection Commission.\nEXAMS COMING UP (Kalpa's checked calendar; for topic choice only, do not print dates): GATE 2027 CS; UPSC CSE 2027.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-22T00:00:00Z",
   "campaign": "M-tips-b8-2026w52",
   "stage": "audience",
@@ -5413,7 +5413,15 @@
    "00-hq/marketing/gtm/README.md",
    "00-hq/marketing/CONTENT-PLAN.md"
   ],
-  "updated": "2026-12-21T20:21:45Z",
-  "last_error": "vigil unavailable"
+  "updated": "2026-12-21T20:50:37Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 3,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-tips-b8-2026w52-audience.md"
  }
 ]

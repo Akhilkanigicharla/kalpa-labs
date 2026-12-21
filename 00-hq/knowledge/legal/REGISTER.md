@@ -2,6 +2,10 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-R-b1-post-20261220 · Legal check of R-b1-post-20261220 (b1): One social post draft for BotBhai (gyms, salons or
+_2026-12-21T04:52:21Z · `00-hq/knowledge/L-R-b1-post-20261220.md`_
+- 1. P0 · L7 · "Pilot opens soon." · Rule: Urgency claims like opening soon must be true and substantiated. · Fix: Retain as is since the pilot status is verified in COMPANY FACTS.
+
 ### L-R-b8-faq-20261220 · Legal check of R-b8-faq-20261220 (b8): Customer FAQ for Kalpa QR: 5 questions a first-time
 _2026-12-21T03:22:04Z · `00-hq/knowledge/L-R-b8-faq-20261220.md`_
 - 1. P0 · L1 · MISSING: Legal name, address, email, phone in footer

@@ -4957,7 +4957,7 @@
   "kind": "mkt_copy",
   "title": "SEO help page draft: M-b3-tracker-2026w51",
   "details": "Follow your SOP. Draft the help page for the product in the brief. A draft for the site, not published.\nPRODUCT CARD (data): Free exam study tracker - A free study tracker for Telugu state and central exams, in Telugu, English and Hindi. Link: https://kalpalabs.dpdns.org/kits/app/. It passed Kalpa's production-grade check.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-21T00:00:00Z",
   "campaign": "M-b3-tracker-2026w51",
   "stage": "seo",
@@ -4975,8 +4975,8 @@
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/design/SEO-CHECKS.md"
   ],
-  "updated": "2026-12-21T08:52:37Z",
-  "model": "openai/gpt-oss-120b",
+  "updated": "2026-12-21T09:21:42Z",
+  "model": "gemini-3.5-flash-lite",
   "vmodel": "qwen/qwen3.8-27b",
   "scores": {
    "accuracy": 4,
@@ -4985,7 +4985,7 @@
    "rules": 5
   },
   "tries": 2,
-  "vigil_notes": "FIX:\n- Remove \"matching proven spaced-learning techniques\" (not in repo files; mark UNVERIFIED or remove).\n- Clarify \"Download\" in meta description; it is a web app, not a downloadable file.\n- Add \"opens soon\" or \"free today\" context to align with \"nothing on sale\" rule (though free, avoid implying purchase).\n- Ensure \"20 verified\" is clearly tied to the \"Live since 6 Dec 2026\" section to avoid confusion with total 28 kits."
+  "output": "00-hq/knowledge/M-b3-tracker-2026w51-seo-r4.md"
  },
  {
   "id": "M-b3-tracker-2026w51-outreach-r4",
@@ -5012,7 +5012,7 @@
    "00-hq/knowledge/M-b3-tracker-2026w51-brief.md",
    "00-hq/knowledge/M-b3-tracker-2026w51-proof.md"
   ],
-  "updated": "2026-12-21T08:54:54Z",
+  "updated": "2026-12-21T09:23:59Z",
   "last_error": "vigil unavailable"
  },
  {

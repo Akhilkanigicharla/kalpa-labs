@@ -1079,5 +1079,137 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/L-R-b1-post-20261220.md"
+ },
+ {
+  "id": "R-legal-claims-kits-20261222",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Satya",
+  "title": "Claims and dark-patterns check: exam kits page (Tuesday)",
+  "details": "Follow your SOP. Edtech pages were fined in 2025-26 for fake urgency and outcome claims: check every claim, discount and 'free' line on the kits page.",
+  "status": "todo",
+  "read": [
+   "00-hq/agents/legal/CHECKLIST.md",
+   "00-hq/site/kits/index.html"
+  ],
+  "created": "2026-12-22T00:00:00Z",
+  "recurring": "claims-kits",
+  "playbook": "claims-checker",
+  "kind": "legal",
+  "context_chars": 20000,
+  "updated": "2026-12-21T18:51:12Z",
+  "last_error": "vigil unavailable"
+ },
+ {
+  "id": "L-M-b3-tracker-2026w51-pack-r4",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of M-b3-tracker-2026w51-pack-r4 (marketing): Marketing pack for legal review: posts, page and outreach (M-b3-tracke",
+  "details": "Follow your SOP. The first file is the draft to check (written by Lens); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/marketing/packs/M-b3-tracker-2026w51-r4.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-22T00:00:00Z",
+  "source_task": "M-b3-tracker-2026w51-pack-r4",
+  "pack": true,
+  "updated": "2026-12-21T18:52:59Z",
+  "last_error": "vigil unavailable"
+ },
+ {
+  "id": "L-M-b8-map-story-launch-pack-r3",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of M-b8-map-story-launch-pack-r3 (marketing): Marketing pack for legal review: posts, page and outreach (M-b8-map-st",
+  "details": "Follow your SOP. The first file is the draft to check (written by Lens); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/marketing/packs/M-b8-map-story-launch-r3.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-22T00:00:00Z",
+  "source_task": "M-b8-map-story-launch-pack-r3",
+  "pack": true
+ },
+ {
+  "id": "L-CEO-b1-20261221-1",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of CEO-b1-20261221-1 (b1): Outreach drafts for BotBhai (first‑10‑customers plan)",
+  "details": "Follow your SOP. The first file is the draft to check (written by Doot); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/CEO-b1-20261221-1.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-22T00:00:00Z",
+  "source_task": "CEO-b1-20261221-1"
+ },
+ {
+  "id": "L-CEO-b3-20261221-2",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of CEO-b3-20261221-2 (b3): Daily study‑tip post for Exam‑Kit students (English + Telugu)",
+  "details": "Follow your SOP. The first file is the draft to check (written by Echo); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/CEO-b3-20261221-2.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-22T00:00:00Z",
+  "source_task": "CEO-b3-20261221-2"
+ },
+ {
+  "id": "L-R-b1-post-20261221",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b1-post-20261221 (b1): One social post draft for BotBhai (gyms, salons or real estate, rotate",
+  "details": "Follow your SOP. The first file is the draft to check (written by Kavi); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b1-post-20261221.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-22T00:00:00Z",
+  "source_task": "R-b1-post-20261221"
+ },
+ {
+  "id": "L-R-b1-outreach-20261221",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b1-outreach-20261221 (b1): Outreach drafts for BotBhai (first-10-customers plan)",
+  "details": "Follow your SOP. The first file is the draft to check (written by Doot); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b1-outreach-20261221.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-22T00:00:00Z",
+  "source_task": "R-b1-outreach-20261221"
  }
 ]

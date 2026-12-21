@@ -1040,8 +1040,17 @@
   "status": "todo",
   "created": "2026-12-21T00:00:00Z",
   "source_task": "R-b3-tip-20261220",
-  "updated": "2026-12-21T03:51:51Z",
-  "last_error": "vigil unavailable"
+  "updated": "2026-12-21T04:21:01Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 3,
+   "complete": 2,
+   "rules": 4
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n*   Remove the L18 finding; the post makes no outcome claim, so no disclaimer is required per the checklist.\n*   Do not mark the post as \"safe\" or \"compliant\"; state \"no issue found against checks L1-L30; not legal advice.\"\n*   Verify Telugu translation accuracy (e.g., \"ముఖ్య అంకాలను\" is incorrect for \"key points\"); flag as a content quality issue, not a legal one.\n*   Ensure the draft explicitly states that L1, L2, L24, L26 are site-wide and not applicable to this specific post.\n*   Clarify that no personal data or opt-in requests are present, so L27/L29 are not triggered."
  },
  {
   "id": "L-R-b1-post-20261220",
@@ -1060,7 +1069,7 @@
   "status": "todo",
   "created": "2026-12-21T00:00:00Z",
   "source_task": "R-b1-post-20261220",
-  "updated": "2026-12-21T03:53:37Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-21T04:23:18Z",
+  "last_error": "vigil unavailable"
  }
 ]

@@ -1815,7 +1815,7 @@
   "owner": "Kavi",
   "title": "One social post draft for BotBhai (gyms, salons or real estate, rotate by day)",
   "details": "Write 1 Instagram caption + 1 WhatsApp-status line in English and Tenglish for the BotBhai setup that matches today's weekday (Mon/Thu gyms, Tue/Fri salons, Wed/Sat real estate, Sun any). Only claim features that README/PLAN say are built. No prices unless in the docs.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "01-botbhai/README.md",
    "01-botbhai/docs/OFFER.md"
@@ -1823,18 +1823,18 @@
   "created": "2026-12-22T00:00:00Z",
   "recurring": "post",
   "playbook": "marketing-content-creator",
-  "updated": "2026-12-21T18:53:38Z",
+  "updated": "2026-12-21T19:21:14Z",
   "kind": "indic",
-  "model": "openai/gpt-oss-120b",
-  "vmodel": "qwen/qwen3.8-27b",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "gemini-3.5-flash-lite",
   "scores": {
    "accuracy": 5,
-   "usefulness": 4,
-   "complete": 3,
+   "usefulness": 5,
+   "complete": 5,
    "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- Add Hindi, Hinglish, and Telugu versions to meet the 5-language rule.\n- Change \"spots limited\" to \"opens soon\" to avoid inventing scarcity (UNVERIFIED).\n- Clarify \"no-shows fade away\" as \"reduced\" to avoid overpromising results."
+  "output": "00-hq/knowledge/R-b1-post-20261222.md"
  },
  {
   "id": "R-b1-objections-20261222",
@@ -1849,7 +1849,9 @@
   ],
   "created": "2026-12-22T00:00:00Z",
   "recurring": "objections",
-  "playbook": "sales-offer-lead-gen-strategist"
+  "playbook": "sales-offer-lead-gen-strategist",
+  "updated": "2026-12-21T19:23:39Z",
+  "last_error": "vigil unavailable"
  },
  {
   "id": "R-b1-seo-20261222",

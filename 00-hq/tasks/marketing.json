@@ -5383,7 +5383,8 @@
   "product": "b8-map-story",
   "camp_world": "b8",
   "created": "2026-12-21T00:00:00Z",
-  "updated": "2026-12-21T00:00:00Z"
+  "updated": "2026-12-21T00:00:00Z",
+  "legal": "blocked"
  },
  {
   "id": "M-tips-b8-2026w52-audience",
@@ -5518,5 +5519,58 @@
   "owner": "Vidhi",
   "title": "Stopped after 4 legal reviews: needs a human (M-b3-tracker-2026w51)",
   "created": "2026-12-22T00:00:00Z"
+ },
+ {
+  "id": "M-b8-map-story-launch-stopped",
+  "world": "marketing",
+  "priority": "P2",
+  "status": "done",
+  "campaign": "M-b8-map-story-launch",
+  "stage": "stopped",
+  "crew_version": 3,
+  "owner": "Vidhi",
+  "title": "Stopped after 3 legal reviews: needs a human (M-b8-map-story-launch)",
+  "created": "2026-12-22T00:00:00Z"
+ },
+ {
+  "id": "M-tips-b8-2026w52-hooks",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Ankush",
+  "playbook": "mkt-hooks",
+  "kind": "mkt_hooks",
+  "title": "10 opening hooks: M-tips-b8-2026w52",
+  "details": "Follow your SOP. Files: the brief, the proof notes, the audience notes. Write 10 HOOK lines.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): Static vs dynamic QR codes: which one never stops working; Why a printed QR code can stop working; What to check before you print a QR code for your shop. Call to action: join the Kalpa Labs Telegram channel.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2026-12-22T00:00:00Z",
+  "campaign": "M-tips-b8-2026w52",
+  "stage": "hooks",
+  "round": 1,
+  "product": null,
+  "camp_world": "b8",
+  "topics": [
+   "Static vs dynamic QR codes: which one never stops working",
+   "Why a printed QR code can stop working",
+   "What to check before you print a QR code for your shop"
+  ],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-tips-b8-2026w52.md",
+   "00-hq/knowledge/M-tips-b8-2026w52-brief.md",
+   "00-hq/knowledge/M-tips-b8-2026w52-proof.md",
+   "00-hq/knowledge/M-tips-b8-2026w52-audience.md"
+  ],
+  "updated": "2026-12-21T22:50:33Z",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 4
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Rephrase Hook 8 (“Low contrast prints make QR codes fail”) to avoid an unverified claim or mark it as UNVERIFIED."
  }
 ]

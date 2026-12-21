@@ -86,3 +86,5 @@
 {"at": "2026-12-21T18:50:42+00:00", "team": "marketing", "kind": "start", "ref": "M-tips-b8-2026w52", "to": null, "note": "campaign started for tips, b8"}
 {"at": "2026-12-21T21:20:31+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b8-2026w52-brief", "to": "Sutradhar", "note": "Janata -> Sutradhar"}
 {"at": "2026-12-21T21:50:44+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b8-2026w52-proof", "to": "Scout", "note": "Sutradhar -> Scout"}
+{"at": "2026-12-21T22:50:29+00:00", "team": "marketing", "kind": "blocked", "ref": "M-b8-map-story-launch", "to": "hq", "note": "legal still found P0/P1 after a rewrite; needs a human"}
+{"at": "2026-12-21T22:50:29+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b8-2026w52-hooks", "to": "Ankush", "note": "Scout -> Ankush"}

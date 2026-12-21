@@ -426,15 +426,21 @@
   "status": "todo",
   "created": "2026-12-21T00:00:00Z",
   "source_task": "C105",
-  "updated": "2026-12-21T01:22:20Z",
-  "model": "gemini-3.5-flash-lite",
+  "updated": "2026-12-21T01:50:40Z",
+  "model": "gemini-3.8-flash",
   "vmodel": "facts_check",
   "lint_last": [
-   "maths: division by zero in \" 0 / 0 = 0\""
+   "source https://github.com/NYLLON-SOFTWARE/SignuDoc is not in the files given; cite only links that appear there (no invented URLs)",
+   "source https://vercel.com/legal/terms is not in the files given; cite only links that appear there (no invented URLs)",
+   "source https://vercel.com/docs/vercel-blob/usage-and-pricing is not in the files given; cite only links that appear there (no invented URLs)",
+   "source https://neon.com/pricing is not in the files given; cite only links that appear there (no invented URLs)",
+   "source https://resend.com/pricing is not in the files given; cite only links that appear there (no invented URLs)",
+   "source https://sofast.host/blog/is-vercel-free is not in the files given; cite only links that appear there (no invented URLs)",
+   "source https://thesearchsherpa.com/is-vercel-free-for-small-busines is not in the files given; cite only links that appear there (no invented URLs)",
+   "price $240 is not in COMPANY FACTS or the files given"
   ],
-  "tries": 1,
-  "vigil_notes": "FIX:\n- maths: division by zero in \" 0 / 0 = 0\"",
-  "last_error": "vigil unavailable"
+  "tries": 2,
+  "vigil_notes": "FIX:\n- source https://github.com/NYLLON-SOFTWARE/SignuDoc is not in the files given; cite only links that appear there (no invented URLs)\n- source https://vercel.com/legal/terms is not in the files given; cite only links that appear there (no invented URLs)\n- source https://vercel.com/docs/vercel-blob/usage-and-pricing is not in the files given; cite only links that appear there (no invented URLs)\n- source https://neon.com/pricing is not in the files given; cite only links that appear there (no invented URLs)\n- source https://resend.com/pricing is not in the files given; cite only links that appear there (no invented URLs)"
  },
  {
   "id": "D-C104",

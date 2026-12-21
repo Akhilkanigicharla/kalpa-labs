@@ -5156,7 +5156,9 @@
   "read": [
    "00-hq/knowledge/M-b8-map-story-launch-copy-r3.md",
    "00-hq/knowledge/M-b8-map-story-launch-brief.md"
-  ]
+  ],
+  "updated": "2026-12-21T11:23:01Z",
+  "last_error": "no model answered"
  },
  {
   "id": "M-b8-map-story-launch-hindi-r3",
@@ -5167,7 +5169,7 @@
   "kind": "hindi",
   "title": "Hindi versions of the 3 posts: M-b8-map-story-launch",
   "details": "Follow your SOP. The first file holds the English posts; write the Hindi posts in the exact POST HI format.\nPRODUCT CARD (data): Map Story - Animated vintage-map explainer videos with English, Telugu or Hindi subtitles: a skill for Claude, or a video we make for you. Link: None. It passed Kalpa's production-grade check.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-21T00:00:00Z",
   "campaign": "M-b8-map-story-launch",
   "stage": "hindi",
@@ -5180,7 +5182,17 @@
   "read": [
    "00-hq/knowledge/M-b8-map-story-launch-copy-r3.md",
    "00-hq/knowledge/M-b8-map-story-launch-brief.md"
-  ]
+  ],
+  "updated": "2026-12-21T11:24:24Z",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b8-map-story-launch-hindi-r3.md"
  },
  {
   "id": "M-b8-map-story-launch-seo-r3",

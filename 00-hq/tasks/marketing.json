@@ -5465,5 +5465,45 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/M-tips-b8-2026w52-brief.md"
+ },
+ {
+  "id": "M-tips-b8-2026w52-proof",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Scout",
+  "playbook": "mkt-researcher",
+  "kind": "mkt_research",
+  "title": "Proof points from the files: M-tips-b8-2026w52",
+  "details": "Follow your SOP. The first file is the campaign brief; find its proof points in the other files.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): Static vs dynamic QR codes: which one never stops working; Why a printed QR code can stop working; What to check before you print a QR code for your shop. Call to action: join the Kalpa Labs Telegram channel.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2026-12-22T00:00:00Z",
+  "campaign": "M-tips-b8-2026w52",
+  "stage": "proof",
+  "round": 1,
+  "product": null,
+  "camp_world": "b8",
+  "topics": [
+   "Static vs dynamic QR codes: which one never stops working",
+   "Why a printed QR code can stop working",
+   "What to check before you print a QR code for your shop"
+  ],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-tips-b8-2026w52.md",
+   "00-hq/knowledge/M-tips-b8-2026w52-brief.md",
+   "08-microapps/README.md"
+  ],
+  "updated": "2026-12-21T21:50:50Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 3,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 2
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Mark the statement “Static codes do not expire, but damaged or low‑contrast prints can still fail.” as UNVERIFIED (or remove it) because it isn’t sourced from the repo files. \n- Update the “Unverified: None.” line to list the newly identified UNVERIFIED fact."
  }
 ]

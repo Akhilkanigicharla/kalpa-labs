@@ -954,7 +954,7 @@
   "created": "2026-12-21T00:00:00Z",
   "source_task": "M-b8-map-story-launch-pack-r2",
   "pack": true,
-  "updated": "2026-12-21T01:51:08Z",
+  "updated": "2026-12-21T02:23:36Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "qwen/qwen3.8-27b",
   "scores": {
@@ -964,7 +964,8 @@
    "rules": 4
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- L1: Finding 1 claims \"MISSING\" seller identity in posts, but the file explicitly states \"SITE-WIDE (check once for the whole channel; a post that lacks these is not a finding)\"; remove this false positive.\n- L2: The draft fails to flag that the \"OUTREACH\" section is incomplete (text cuts off at \"add your own\"), which is a critical unfinished part for a launch pack.\n- L3: The draft fails to verify that the \"LINK_HERE\" placeholders are acceptable for a draft or if they violate the \"no payment links\" rule if interpreted as live links; clarify status.\n- L4: The draft does not check if the \"Claude is a trademark of Anthropic\" disclaimer is sufficient under ASCI/IT rules for third-party platform mentions, or if it risks implying endorsement despite the disclaimer.\n- L5: The draft misses checking if \"Map Story\" is a registered trademark or if the name conflicts with existing IP, which is a standard legal check for new product launches."
+  "vigil_notes": "FIX:\n- L1: Finding 1 claims \"MISSING\" seller identity in posts, but the file explicitly states \"SITE-WIDE (check once for the whole channel; a post that lacks these is not a finding)\"; remove this false positive.\n- L2: The draft fails to flag that the \"OUTREACH\" section is incomplete (text cuts off at \"add your own\"), which is a critical unfinished part for a launch pack.\n- L3: The draft fails to verify that the \"LINK_HERE\" placeholders are acceptable for a draft or if they violate the \"no payment links\" rule if interpreted as live links; clarify status.\n- L4: The draft does not check if the \"Claude is a trademark of Anthropic\" disclaimer is sufficient under ASCI/IT rules for third-party platform mentions, or if it risks implying endorsement despite the disclaimer.\n- L5: The draft misses checking if \"Map Story\" is a registered trademark or if the name conflicts with existing IP, which is a standard legal check for new product launches.",
+  "last_error": "vigil unavailable"
  },
  {
   "id": "L-R-b4-outreach-20261220",
@@ -983,17 +984,17 @@
   "status": "todo",
   "created": "2026-12-21T00:00:00Z",
   "source_task": "R-b4-outreach-20261220",
-  "updated": "2026-12-21T01:51:58Z",
-  "model": "gemini-3.8-flash",
-  "vmodel": "facts_check",
-  "lint_last": [
-   "line 5: the quoted words \"first-10 early-list\" are not in the file reviewed; copy them exactly or drop the finding",
-   "line 7: the quoted words \"మొదటి-10 early-list\" are not in the file reviewed; copy them exactly or drop the finding",
-   "line 9: the quoted words \"पहले-10 early-list\" are not in the file reviewed; copy them exactly or drop the finding",
-   "line 11: the quoted words \"First-10 early-list\" are not in the file reviewed; copy them exactly or drop the finding"
-  ],
-  "tries": 1,
-  "vigil_notes": "FIX:\n- line 5: the quoted words \"first-10 early-list\" are not in the file reviewed; copy them exactly or drop the finding\n- line 7: the quoted words \"మొదటి-10 early-list\" are not in the file reviewed; copy them exactly or drop the finding\n- line 9: the quoted words \"पहले-10 early-list\" are not in the file reviewed; copy them exactly or drop the finding\n- line 11: the quoted words \"First-10 early-list\" are not in the file reviewed; copy them exactly or drop the finding"
+  "updated": "2026-12-21T02:24:30Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
+  "tries": 2,
+  "vigil_notes": "FIX:\n- Remove the invented launch date “Jan 2027” (or mark it UNVERIFIED) from the L7 fix; the draft must not add unverified facts.\n- Delete the L25 finding – “free plan (3 spaces)” is not a prohibited “get‑rich/earn‑money/crypto” offer, so no P1 issue exists.\n- Clarify that the “opens soon” claim currently has no date, so the correct recommendation is either to add a verifiable date or leave it unchanged if no date is available.\n- Ensure the findings list states “No issues found against checks L1‑L30” for the remaining sections, confirming completeness.\n- Add a brief note that no personal data, price, or warranty claims are present, satisfying the remaining checklist items.",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 2
+  }
  },
  {
   "id": "L-R-b8-faq-20261220",

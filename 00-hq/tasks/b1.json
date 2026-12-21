@@ -1787,7 +1787,7 @@
   "playbook": "sales-offer-lead-gen-strategist",
   "title": "Outreach drafts for BotBhai (first‑10‑customers plan)",
   "details": "Write ten personalized outreach email templates targeting salon owners, gym managers, and small real‑estate agencies. Each template should include a brief problem statement, a clear value proposition from the BotBhai docs, a simple call‑to‑action, and a short FAQ. Verify the tone and content against the Offer and Blueprint docs. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
-  "status": "todo",
+  "status": "review",
   "read": [
    "01-botbhai/README.md",
    "01-botbhai/docs/OFFER.md",
@@ -1796,7 +1796,16 @@
   ],
   "created": "2026-12-21T00:00:00Z",
   "from": "ceo-autopilot",
-  "updated": "2026-12-21T03:51:05Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-21T04:21:06Z",
+  "kind": "copy",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 5,
+   "complete": 4,
+   "rules": 4
+  },
+  "output": "00-hq/knowledge/CEO-b1-20261221-1.md"
  }
 ]

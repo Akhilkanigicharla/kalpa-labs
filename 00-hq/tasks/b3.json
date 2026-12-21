@@ -3650,13 +3650,24 @@
   "playbook": "marketing-content-creator",
   "title": "Daily study‑tip post for Exam‑Kit students (English + Telugu)",
   "details": "Draft a bilingual social‑media post that gives a quick study tip, references the Exam Kit’s resources, and includes a subtle CTA to learn more. Ensure the tip is actionable, the language is natural in both English and Telugu, and the post follows the style in the add‑ons doc. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
-  "status": "todo",
+  "status": "review",
   "read": [
    "03-kits/README.md",
    "03-kits/docs/addons-2026-12-10.md",
    "03-kits/PLAN.md"
   ],
   "created": "2026-12-21T00:00:00Z",
-  "from": "ceo-autopilot"
+  "from": "ceo-autopilot",
+  "updated": "2026-12-21T03:51:08Z",
+  "kind": "indic",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/CEO-b3-20261221-2.md"
  }
 ]

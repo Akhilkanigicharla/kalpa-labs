@@ -5069,7 +5069,7 @@
   "kind": "mkt_reel",
   "title": "Reel script: M-b8-map-story-launch",
   "details": "Follow your SOP. The first file holds the English posts; turn POST 1 into one reel script.\nPRODUCT CARD (data): Map Story - Animated vintage-map explainer videos with English, Telugu or Hindi subtitles: a skill for Claude, or a video we make for you. Link: None. It passed Kalpa's production-grade check.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-21T00:00:00Z",
   "campaign": "M-b8-map-story-launch",
   "stage": "reel",
@@ -5086,17 +5086,17 @@
    "00-hq/knowledge/M-b8-map-story-launch-proof.md",
    "00-hq/knowledge/M-b8-map-story-launch-brief.md"
   ],
-  "updated": "2026-12-21T10:22:02Z",
-  "model": "gemini-3.5-flash-lite",
-  "vmodel": "qwen/qwen3.8-27b",
+  "updated": "2026-12-21T10:51:25Z",
+  "model": "gemini-4-hydrogen",
+  "vmodel": "openai/gpt-oss-120b",
   "scores": {
    "accuracy": 5,
-   "usefulness": 4,
-   "complete": 3,
+   "usefulness": 5,
+   "complete": 5,
    "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- Add \"Claude is a trademark of Anthropic\" to the spoken script (Scene 3 or 4) as required when naming Claude.\n- Remove \"LINK_HERE\" from the visual description in Scene 4; links belong in the caption only.\n- Ensure the caption's first line is 16 words or fewer (currently 9, so this is fine, but verify final count).\n- Verify \"custom routes\" is a verified feature; facts say \"routes draw themselves\" but not \"custom\".\n- Add a note that the product is \"opens soon\" or not live, as per company facts, to avoid implying availability."
+  "output": "00-hq/knowledge/M-b8-map-story-launch-reel-r3.md"
  },
  {
   "id": "M-b8-map-story-launch-image-r3",
@@ -5107,7 +5107,7 @@
   "kind": "mkt_image",
   "title": "Image prompts: M-b8-map-story-launch",
   "details": "Follow your SOP. The first file holds the English posts; write one image prompt per post.\nPRODUCT CARD (data): Map Story - Animated vintage-map explainer videos with English, Telugu or Hindi subtitles: a skill for Claude, or a video we make for you. Link: None. It passed Kalpa's production-grade check.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-21T00:00:00Z",
   "campaign": "M-b8-map-story-launch",
   "stage": "image",
@@ -5122,7 +5122,17 @@
    "00-hq/marketing/launch/map-story-facts.md",
    "00-hq/knowledge/M-b8-map-story-launch-copy-r3.md",
    "00-hq/knowledge/M-b8-map-story-launch-brief.md"
-  ]
+  ],
+  "updated": "2026-12-21T10:52:12Z",
+  "model": "openai/gpt-oss-20b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b8-map-story-launch-image-r3.md"
  },
  {
   "id": "M-b8-map-story-launch-telugu-r3",

@@ -5383,5 +5383,37 @@
   "camp_world": "b8",
   "created": "2026-12-21T00:00:00Z",
   "updated": "2026-12-21T00:00:00Z"
+ },
+ {
+  "id": "M-tips-b8-2026w52-audience",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Janata",
+  "playbook": "mkt-audience",
+  "kind": "mkt_research",
+  "title": "Audience notes: M-tips-b8-2026w52",
+  "details": "Follow your SOP. Write the audience notes for this card from the files only.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): Static vs dynamic QR codes: which one never stops working; Why a printed QR code can stop working; What to check before you print a QR code for your shop. Call to action: join the Kalpa Labs Telegram channel.\nTREND IDEAS (data from Nadi, the trend radar; use one only if a helpful study tip fits it; never state it as news): Staff Selection Commission.\nEXAMS COMING UP (Kalpa's checked calendar; for topic choice only, do not print dates): GATE 2027 CS; UPSC CSE 2027.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2026-12-22T00:00:00Z",
+  "campaign": "M-tips-b8-2026w52",
+  "stage": "audience",
+  "round": 1,
+  "product": null,
+  "camp_world": "b8",
+  "topics": [
+   "Static vs dynamic QR codes: which one never stops working",
+   "Why a printed QR code can stop working",
+   "What to check before you print a QR code for your shop"
+  ],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-tips-b8-2026w52.md",
+   "08-microapps/README.md",
+   "00-hq/marketing/gtm/README.md",
+   "00-hq/marketing/CONTENT-PLAN.md"
+  ],
+  "updated": "2026-12-21T18:51:51Z",
+  "last_error": "vigil unavailable"
  }
 ]

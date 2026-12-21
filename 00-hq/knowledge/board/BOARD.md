@@ -4,7 +4,6 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 
 | When (UTC) | Team | What | Item | For | Note |
 |---|---|---|---|---|---|
-| 2026-12-19T13:20 | marketing | handoff | M-b8-map-story-launch-proof | Scout | Sutradhar -> Scout |
 | 2026-12-19T15:20 | marketing | handoff | M-b8-pinveil-launch-proof | Scout | Sutradhar -> Scout |
 | 2026-12-19T15:50 | marketing | request | M-b3-tracker-2026w51-pack-r3 | legal | legal review of the full pack (posts, page, outreach) |
 | 2026-12-19T15:50 | marketing | handoff | M-b8-map-story-launch-hooks | Ankush | Scout -> Ankush |
@@ -44,3 +43,4 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 | 2026-12-21T04:50 | marketing | blocked | M-b3-tracker-2026w52 | hq | a stage failed its checks 3 times; needs a human look |
 | 2026-12-21T12:50 | marketing | request | M-b3-tracker-2026w51-pack-r4 | legal | legal review of the full pack (posts, page, outreach) |
 | 2026-12-21T13:20 | marketing | request | M-b8-map-story-launch-pack-r3 | legal | legal review of the full pack (posts, page, outreach) |
+| 2026-12-21T18:50 | marketing | start | M-tips-b8-2026w52 |  | campaign started for tips, b8 |

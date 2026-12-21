@@ -2,6 +2,12 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-M-b8-map-story-launch-pack-r3 · Legal check of M-b8-map-story-launch-pack-r3 (marketing): Marketing pack for legal review:
+_2026-12-21T22:20:31Z · `00-hq/knowledge/L-M-b8-map-story-launch-pack-r3.md`_
+- 1. P0 · L1 · "We write" · Rule: Seller identity (name, location) missing from the body text or footer of marketing drafts · Fix: Add seller identity in the footer: Kalpa Labs, Hyderabad.
+- 2. P1 · L2 · "We write" · Rule: Grievance officer details (name, designation, email, 48h response) missing from marketing pack footer · Fix: Add grievance officer contact details in the footer.
+- Lawyer read: NEEDS LAWYER - marketing copy touches third-party trademarks (Anthropic/Claude) and unreleased product terms | none needed for these findings
+
 ### L-M-b3-tracker-2026w51-pack-r4 · Legal check of M-b3-tracker-2026w51-pack-r4 (marketing): Marketing pack for legal review: 
 _2026-12-21T21:51:23Z · `00-hq/knowledge/L-M-b3-tracker-2026w51-pack-r4.md`_
 - 1. P0 · L13 · "Try the free exam study tracker today: https://kalpalabs.dpdns.org/kits/app/" · Rule: Free claims must match COMPANY FACTS · Fix: Ensure link leads directly to the verified free exam study tracker without implying any purchase.

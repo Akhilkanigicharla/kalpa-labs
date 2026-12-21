@@ -465,5 +465,82 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/D-C104.md"
+ },
+ {
+  "id": "R-advisory-rivals-lifeboat-20261222",
+  "world": "advisory",
+  "priority": "P2",
+  "owner": "Spardha",
+  "title": "Competitor read-out: Tab Lifeboat (Tuesday)",
+  "details": "Follow your SOP for Tab Lifeboat. Date every fact with its file's date; data older than 60 days is a gap.",
+  "status": "todo",
+  "read": [
+   "04-extensions/research/v2-competitors-2026-12-12.md",
+   "04-extensions/research/competitor-teardown-2026-12-04.md"
+  ],
+  "created": "2026-12-22T00:00:00Z",
+  "recurring": "rivals-lifeboat",
+  "playbook": "competitor-analyst",
+  "kind": "advice",
+  "context_chars": 20000
+ },
+ {
+  "id": "D-C98",
+  "world": "advisory",
+  "priority": "P1",
+  "owner": "Mantri",
+  "playbook": "decision-brief",
+  "kind": "advice",
+  "title": "Decision brief for C98: b4 · (Akhil, decide, 3 min) Extension 2 route: read the 27 Nov table in 04-exten",
+  "details": "Akhil's open decision C98 is the first file (ROADMAP.md line 520). Follow your SOP: data from the files only, bull vs bear, pre-mortem, then RECOMMEND / DON'T / INSUFFICIENT DATA. Advice only.",
+  "read": [
+   "00-hq/ROADMAP.md#L520-L520",
+   "04-extensions/research/extension-2-review-mining.md",
+   "04-extensions/research/v23-choice-2026-12-17.md"
+  ],
+  "context_chars": 16000,
+  "status": "review",
+  "created": "2026-12-22T00:00:00Z",
+  "source_task": "C98",
+  "updated": "2026-12-21T18:52:17Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/D-C98.md"
+ },
+ {
+  "id": "D-C96",
+  "world": "advisory",
+  "priority": "P1",
+  "owner": "Mantri",
+  "playbook": "decision-brief",
+  "kind": "advice",
+  "title": "Decision brief for C96: hq · (Akhil, decide, 1 min) Reply yes/no: may the Build sprint write the daily f",
+  "details": "Akhil's open decision C96 is the first file (ROADMAP.md line 521). Follow your SOP: data from the files only, bull vs bear, pre-mortem, then RECOMMEND / DON'T / INSUFFICIENT DATA. Advice only.",
+  "read": [
+   "00-hq/ROADMAP.md#L521-L521",
+   "00-hq/agents/runner.py",
+   "00-hq/research/reel-ship-security-2026-12-19.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-22T00:00:00Z",
+  "source_task": "C96",
+  "updated": "2026-12-21T18:54:36Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 3,
+   "complete": 3,
+   "rules": 4
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Remove invented \"Bull\" and \"Bear\" points not found in the repo file (e.g., \"card integrity,\" \"cascading failures\").\n- Mark \"Pre-mortem\" scenarios as UNVERIFIED or remove them, as they are speculative and not in the repo.\n- Replace \"Maths: 1 + 1 = 2\" with a statement that no quantitative data is available in the provided files.\n- Clarify that the \"RECOMMEND\" is based solely on the task description in ROADMAP.md, not on external operational risks."
  }
 ]

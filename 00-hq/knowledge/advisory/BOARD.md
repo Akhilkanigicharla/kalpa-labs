@@ -2,6 +2,8 @@
 
 Each brief's verdict, newest first. Advice from repo data only; Akhil decides. Rebuilt after every run.
 
+- **D-C98** Decision brief for C98: b4 · (Akhil, decide, 3 min) Extension 2 route: read the 27 Nov tab → RECOMMEND money route | DON'T - rebuild a removed extension from the 27 Nov table (`00-hq/knowledge/D-C98.md`)
+
 - **D-C105** Decision brief for C105: hq · (decide, 2 min) SignuDoc for client agreements (A298, 00-hq/ → RECOMMEND (c) wait until the first client needs e-signing - Nothing is on sale today and deploying early incurs unnecessary SaaS fees or setup work. (`00-hq/knowledge/D-C105.md`)
 
 - **D-C104** Decision brief for C104: b7 · (decide, 2 min) Gate check 8 pass bar per ETF: Sharpe >= 0.5 → INSUFFICIENT DATA - The repo files do not contain the specific ETF backtest distributions needed to evaluate tightening Gate check 8. (`00-hq/knowledge/D-C104.md`)

@@ -2,6 +2,12 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-M-b3-tracker-2026w51-pack-r4 · Legal check of M-b3-tracker-2026w51-pack-r4 (marketing): Marketing pack for legal review: 
+_2026-12-21T21:51:23Z · `00-hq/knowledge/L-M-b3-tracker-2026w51-pack-r4.md`_
+- 1. P0 · L13 · "Try the free exam study tracker today: https://kalpalabs.dpdns.org/kits/app/" · Rule: Free claims must match COMPANY FACTS · Fix: Ensure link leads directly to the verified free exam study tracker without implying any purchase.
+- 2. P1 · L12 · "SLIDE 4: Free, no sign-up needed, and works completely offline." · Rule: Marketing claims must avoid unverified guarantees · Fix: Clarify that offline capability is as built in the web app.
+- Lawyer read: NEEDS LAWYER - consumer-facing marketing claims in multi-language pack | none needed for these findings
+
 ### L-R-b1-post-20261220 · Legal check of R-b1-post-20261220 (b1): One social post draft for BotBhai (gyms, salons or
 _2026-12-21T04:52:21Z · `00-hq/knowledge/L-R-b1-post-20261220.md`_
 - 1. P0 · L7 · "Pilot opens soon." · Rule: Urgency claims like opening soon must be true and substantiated. · Fix: Retain as is since the pilot status is verified in COMPANY FACTS.

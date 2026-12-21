@@ -1,0 +1,51 @@
+{
+ "items": [
+  {
+   "id": "20261224-tg-study",
+   "slot": "tg-study",
+   "world": "b3",
+   "kind": "product",
+   "product": "b3-tracker",
+   "gate": "passed",
+   "topic": null,
+   "channels": [
+    "telegram"
+   ],
+   "due": "2026-12-24T03:00:00+00:00",
+   "text": "ఉచిత పరీక్షల సిద్ధతను ట్రాక్ చేయడంలో ఇబ్బంది పడుతున్నారా?  \nమీ అధ్యయన షెడ్యూల్‌ని నమోదు చేయండి. రోజువారీ లక్ష్యాలను సెట్ చేయండి. పురోగతిని ఒకే చోట చూడండి.  \n\nHaving trouble tracking your free exam prep?  \nEnter your study schedule. Set daily goals. See progress in one place.  \n\n#Hyderabad #StudyTracker #KalpaKits  \nhttps://kalpalabs.dpdns.org/kits/app/",
+   "image": null,
+   "problems": [
+    "hook: the first line must be one short line (16 words or fewer) that names the reader's problem",
+    "steps: give at least 3 numbered steps (1. 2. 3.), each one thing the reader can do today"
+   ],
+   "status": "rejected_by_lint",
+   "tries": 1,
+   "results": {},
+   "card": null,
+   "made_at": "2026-12-21T21:15:44.497231+00:00"
+  },
+  {
+   "id": "20261224-tg-evening",
+   "slot": "tg-evening",
+   "world": "b3",
+   "kind": "product",
+   "product": "b3-tracker",
+   "gate": "passed",
+   "topic": null,
+   "channels": [
+    "telegram"
+   ],
+   "due": "2026-12-24T14:00:00+00:00",
+   "text": "మీ పరీక్షల కోసం ప్లాన్ చేయడంలో ఇబ్బంది పడుతున్నారా?\n1. మీ పరీక్షల జాబితాను యాప్‌లో చేర్చండి.\n2. రోజువారీ అధ్యయన లక్ష్యాలను సెట్ చేయండి.\n3. పురోగతిని రోజూ తనిఖీ చేయండి.\nఇది ఉచితంగా అందుబాటులో ఉంది, తెలుగు, ఇంగ్లీష్, హిందీ భాషల్లో.\nKalpa Labs యాప్ డౌన్లోడ్ చేయండి\n\nHaving trouble planning your exam studies?\n1. Add your exams to the app.\n2. Set daily study goals.\n3. Check your progress every day.\nIt is free and available in Telugu, English, and Hindi.\nDownload the Kalpa Labs app\n#Hyderabad #ExamPlanning #KalpaLabs\n\nhttps://kalpalabs.dpdns.org/kits/app/",
+   "image": null,
+   "problems": [
+    "hook: the first line must be one short line (16 words or fewer) that names the reader's problem"
+   ],
+   "status": "rejected_by_lint",
+   "tries": 1,
+   "results": {},
+   "card": null,
+   "made_at": "2026-12-21T21:19:23.263405+00:00"
+  }
+ ]
+}

@@ -897,17 +897,14 @@
   "playbook": "legal-pages-keeper",
   "kind": "legal",
   "context_chars": 36000,
-  "updated": "2026-12-20T23:51:33Z",
-  "model": "gemini-3.5-flash-lite",
+  "updated": "2026-12-21T00:21:32Z",
+  "model": "gemini-3.8-flash",
   "vmodel": "facts_check",
   "lint_last": [
-   "line 3: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>",
-   "line 8: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>",
-   "line 13: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>"
+   "line 4: the quoted words \"© 2026 Kalpa Labs · Hyderabad · <a href=\\\" are not in the file reviewed; copy them exactly or drop the finding"
   ],
-  "tries": 1,
-  "vigil_notes": "FIX:\n- line 3: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>\n- line 8: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>\n- line 13: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>",
-  "last_error": "vigil unavailable"
+  "tries": 2,
+  "vigil_notes": "FIX:\n- line 4: the quoted words \"© 2026 Kalpa Labs · Hyderabad · <a href=\\\" are not in the file reviewed; copy them exactly or drop the finding"
  },
  {
   "id": "L-M-b3-tracker-2026w51-pack-r3-retry",
@@ -923,19 +920,18 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-21T00:00:00Z",
   "source_task": "M-b3-tracker-2026w51-pack-r3-retry",
   "pack": true,
-  "updated": "2026-12-20T23:53:19Z",
-  "model": "gemini-3.5-flash-lite",
+  "updated": "2026-12-21T00:23:15Z",
+  "model": "gemini-3.8-flash",
   "vmodel": "facts_check",
   "lint_last": [
-   "line 4: the quoted words \"reel and carousel scripts target Instagram/Reels\" are not in the file reviewed; copy them exactly or drop the finding"
+   "line 7: the quoted words \"steps (03 kits/docs/tracker release 2026-12-05.md)\" are not in the file reviewed; copy them exactly or drop the finding"
   ],
-  "tries": 2,
-  "vigil_notes": "FIX:\n- line 4: the quoted words \"reel and carousel scripts target Instagram/Reels\" are not in the file reviewed; copy them exactly or drop the finding",
-  "last_error": "vigil unavailable"
+  "tries": 3,
+  "vigil_notes": "FIX:\n- line 7: the quoted words \"steps (03 kits/docs/tracker release 2026-12-05.md)\" are not in the file reviewed; copy them exactly or drop the finding"
  },
  {
   "id": "L-M-b8-map-story-launch-pack-r2",

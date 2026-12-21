@@ -886,7 +886,7 @@
   "owner": "Niti",
   "title": "Privacy notice and site footer vs company facts (Monday)",
   "details": "Follow your SOP. Check the privacy notice and the home-page footer (seller identity, grievance contact) against COMPANY FACTS and L1-L30, above all L1, L2, L26, L27.",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "00-hq/agents/legal/CHECKLIST.md",
    "00-hq/site/privacy.html",
@@ -897,14 +897,17 @@
   "playbook": "legal-pages-keeper",
   "kind": "legal",
   "context_chars": 36000,
-  "updated": "2026-12-21T00:21:32Z",
+  "updated": "2026-12-21T00:51:17Z",
   "model": "gemini-3.8-flash",
   "vmodel": "facts_check",
   "lint_last": [
-   "line 4: the quoted words \"© 2026 Kalpa Labs · Hyderabad · <a href=\\\" are not in the file reviewed; copy them exactly or drop the finding"
+   "unfinished placeholder \"XXXXXXXXXX\"",
+   "line 4: the quoted words \"<footer><p>© 2026 Kalpa Labs · Hyderabad · <a href\" are not in the file reviewed; copy them exactly or drop the finding",
+   "line 5: the quoted words \"<footer><p>© 2026 Kalpa Labs · Hyderabad · <a href\" are not in the file reviewed; copy them exactly or drop the finding",
+   "line 8: the quoted words \"<p>Kalpa Labs, a sole proprietorship of Akhil Kani\" are not in the file reviewed; copy them exactly or drop the finding"
   ],
-  "tries": 2,
-  "vigil_notes": "FIX:\n- line 4: the quoted words \"© 2026 Kalpa Labs · Hyderabad · <a href=\\\" are not in the file reviewed; copy them exactly or drop the finding"
+  "tries": 3,
+  "vigil_notes": "FIX:\n- unfinished placeholder \"XXXXXXXXXX\"\n- line 4: the quoted words \"<footer><p>© 2026 Kalpa Labs · Hyderabad · <a href\" are not in the file reviewed; copy them exactly or drop the finding\n- line 5: the quoted words \"<footer><p>© 2026 Kalpa Labs · Hyderabad · <a href\" are not in the file reviewed; copy them exactly or drop the finding\n- line 8: the quoted words \"<p>Kalpa Labs, a sole proprietorship of Akhil Kani\" are not in the file reviewed; copy them exactly or drop the finding"
  },
  {
   "id": "L-M-b3-tracker-2026w51-pack-r3-retry",
@@ -950,7 +953,9 @@
   "status": "todo",
   "created": "2026-12-21T00:00:00Z",
   "source_task": "M-b8-map-story-launch-pack-r2",
-  "pack": true
+  "pack": true,
+  "updated": "2026-12-21T00:53:07Z",
+  "last_error": "vigil unavailable"
  },
  {
   "id": "L-R-b4-outreach-20261220",

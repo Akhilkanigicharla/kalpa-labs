@@ -954,7 +954,7 @@
   "created": "2026-12-21T00:00:00Z",
   "source_task": "M-b8-map-story-launch-pack-r2",
   "pack": true,
-  "updated": "2026-12-21T02:23:36Z",
+  "updated": "2026-12-21T02:51:38Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "qwen/qwen3.8-27b",
   "scores": {
@@ -981,19 +981,19 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-21T00:00:00Z",
   "source_task": "R-b4-outreach-20261220",
-  "updated": "2026-12-21T02:24:30Z",
+  "updated": "2026-12-21T02:52:57Z",
   "model": "gemini-3.5-flash-lite",
-  "vmodel": "openai/gpt-oss-120b",
-  "tries": 2,
-  "vigil_notes": "FIX:\n- Remove the invented launch date “Jan 2027” (or mark it UNVERIFIED) from the L7 fix; the draft must not add unverified facts.\n- Delete the L25 finding – “free plan (3 spaces)” is not a prohibited “get‑rich/earn‑money/crypto” offer, so no P1 issue exists.\n- Clarify that the “opens soon” claim currently has no date, so the correct recommendation is either to add a verifiable date or leave it unchanged if no date is available.\n- Ensure the findings list states “No issues found against checks L1‑L30” for the remaining sections, confirming completeness.\n- Add a brief note that no personal data, price, or warranty claims are present, satisfying the remaining checklist items.",
+  "vmodel": "qwen/qwen3.8-27b",
+  "tries": 3,
+  "vigil_notes": "FIX:\n*   L7: \"opens soon\" is not dated; add specific launch date or remove urgency claim.\n*   L26: Missing privacy notice (data purpose, retention, delete route) for \"JOIN\" opt-in.\n*   L27: Missing explicit separate consent mechanism for marketing/WhatsApp opt-in.\n*   L1: Missing legal identity (name, address, contact) in outreach footer.\n*   L2: Missing grievance officer name and contact details.",
   "scores": {
    "accuracy": 2,
    "usefulness": 2,
    "complete": 2,
-   "rules": 2
+   "rules": 4
   }
  },
  {

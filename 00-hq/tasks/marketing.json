@@ -4671,7 +4671,7 @@
    "00-hq/knowledge/M-b3-tracker-2026w51-proof.md",
    "00-hq/marketing/skills/brand-voice.md"
   ],
-  "updated": "2026-12-21T02:22:46Z",
+  "updated": "2026-12-21T02:52:09Z",
   "last_error": "vigil unavailable"
  },
  {
@@ -4702,13 +4702,14 @@
    "03-kits/research/a151-exam-market.md",
    "03-kits/research/market-teardown-2026-12-04.md"
   ],
-  "updated": "2026-12-21T02:23:41Z",
+  "updated": "2026-12-21T02:52:57Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "facts_check",
   "lint_last": [
-   "number one: \"number one\" is not backed by the repo files (cut it or mark it UNVERIFIED)"
+   "number one: \"number one\" is not backed by the repo files (cut it or mark it UNVERIFIED)",
+   "guarantee: \"guaranteed success\" is not backed by the repo files (cut it or mark it UNVERIFIED)"
   ],
-  "tries": 1,
-  "vigil_notes": "FIX:\n- number one: \"number one\" is not backed by the repo files (cut it or mark it UNVERIFIED)"
+  "tries": 2,
+  "vigil_notes": "FIX:\n- number one: \"number one\" is not backed by the repo files (cut it or mark it UNVERIFIED)\n- guarantee: \"guaranteed success\" is not backed by the repo files (cut it or mark it UNVERIFIED)"
  }
 ]

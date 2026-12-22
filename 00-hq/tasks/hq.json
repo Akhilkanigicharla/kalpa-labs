@@ -141,7 +141,7 @@
   "context_chars": 38000,
   "status": "todo",
   "created": "2026-11-06T19:05:00Z",
-  "updated": "2026-12-22T21:56:00Z",
+  "updated": "2026-12-22T22:22:09Z",
   "tries": 2,
   "output": "00-hq/knowledge/K036.md",
   "editor_fix": 1,
@@ -714,7 +714,7 @@
   "tries": 1,
   "status": "todo",
   "created": "2026-11-19T10:50:00Z",
-  "updated": "2026-12-22T21:58:32Z",
+  "updated": "2026-12-22T22:23:55Z",
   "output": "00-hq/knowledge/K115.md",
   "editor_fix": 1,
   "kind": "code",
@@ -726,7 +726,8 @@
    "complete": 3,
    "rules": 2
   },
-  "vigil_notes": "FIX: Limit list to 5 items maximum (Kalpa rule).\nFIX: Use only the actual findings from DESIGN.md instead of inventing new technical designs."
+  "vigil_notes": "FIX: Limit list to 5 items maximum (Kalpa rule).\nFIX: Use only the actual findings from DESIGN.md instead of inventing new technical designs.",
+  "last_error": "no model answered"
  },
  {
   "id": "K116",

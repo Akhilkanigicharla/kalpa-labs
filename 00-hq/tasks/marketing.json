@@ -6187,7 +6187,7 @@
   "kind": "mkt_plan",
   "title": "Campaign brief: M-b3-tracker-2026w52",
   "details": "Follow your SOP. Files: the audience notes (and competitor notes for a product), then the rest. Write the campaign brief for this card.\nPRODUCT CARD (data): Free exam study tracker - A free study tracker for Telugu state and central exams, in Telugu, English and Hindi. Link: https://kalpalabs.dpdns.org/kits/app/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post. Live channels (data, pick only from these): telegram.\nTREND IDEAS (data from Nadi, the trend radar; use one only if a helpful study tip fits it; never state it as news): Staff Selection Commission; National Payments Corporation of India; Supreme Court of India; Union Public Service Commission; International Convention on the Elimination of All Forms of Racial Discrimination.\nEXAMS COMING UP (Kalpa's checked calendar; for topic choice only, do not print dates): GATE 2027 CS; UPSC CSE 2027.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-22T00:00:00Z",
   "campaign": "M-b3-tracker-2026w52",
   "stage": "brief",
@@ -6207,17 +6207,16 @@
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/knowledge/advisory/BOARD.md"
   ],
-  "updated": "2026-12-22T20:49:30Z",
+  "updated": "2026-12-22T21:25:25Z",
   "model": "gemini-3.5-flash-lite",
-  "vmodel": "qwen/qwen3.8-27b",
+  "vmodel": "@cf/openai/gpt-oss-20b",
   "scores": {
    "accuracy": 5,
-   "usefulness": 4,
-   "complete": 3,
+   "usefulness": 5,
+   "complete": 5,
    "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n* Add the required Telegram post copy (16-word hook + 3 steps)\n* Include the product name \"Free exam study tracker\" in the post\n* Ensure the post includes the link exactly once",
-  "last_error": "vigil unavailable"
+  "output": "00-hq/knowledge/M-b3-tracker-2026w52-brief.md"
  }
 ]

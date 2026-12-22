@@ -1,0 +1,126 @@
+CHECK OK  v1.9 (now on the demo) | 2017 to Dec 2026 (out of sample) trades report 11712 recomputed 11712
+CHECK OK  v1.9 (now on the demo) | 2017 to Dec 2026 (out of sample) usd report 13923.0 recomputed 13923.0
+CHECK OK  v1.9 (now on the demo) | 2017 to Dec 2026 (out of sample) pf report 1.18 recomputed 1.18
+CHECK OK  v1.9 (now on the demo) | 2017 to Dec 2026 (out of sample) win report 0.249 recomputed 0.249
+CHECK OK  v1.9 (now on the demo) | 2017 to Dec 2026 (out of sample) max_dd report 2987.0 recomputed 2987.0
+CHECK OK  v1.9 (now on the demo) | 2017-2020 trades report 4841 recomputed 4841
+CHECK OK  v1.9 (now on the demo) | 2017-2020 usd report 4333.0 recomputed 4333.0
+CHECK OK  v1.9 (now on the demo) | 2017-2020 pf report 1.14 recomputed 1.14
+CHECK OK  v1.9 (now on the demo) | 2017-2020 win report 0.259 recomputed 0.259
+CHECK OK  v1.9 (now on the demo) | 2017-2020 max_dd report 2987.0 recomputed 2987.0
+CHECK OK  v1.9 (now on the demo) | 2021-2024 trades report 5328 recomputed 5328
+CHECK OK  v1.9 (now on the demo) | 2021-2024 usd report 5030.0 recomputed 5030.0
+CHECK OK  v1.9 (now on the demo) | 2021-2024 pf report 1.16 recomputed 1.16
+CHECK OK  v1.9 (now on the demo) | 2021-2024 win report 0.236 recomputed 0.236
+CHECK OK  v1.9 (now on the demo) | 2021-2024 max_dd report 2090.0 recomputed 2090.0
+CHECK OK  v1.9 (now on the demo) | 2025 to Dec 2026 trades report 1543 recomputed 1543
+CHECK OK  v1.9 (now on the demo) | 2025 to Dec 2026 usd report 4560.0 recomputed 4560.0
+CHECK OK  v1.9 (now on the demo) | 2025 to Dec 2026 pf report 1.32 recomputed 1.32
+CHECK OK  v1.9 (now on the demo) | 2025 to Dec 2026 win report 0.264 recomputed 0.264
+CHECK OK  v1.9 (now on the demo) | 2025 to Dec 2026 max_dd report 2468.0 recomputed 2468.0
+CHECK OK  v1.9 (now on the demo) | last 12 months trades report 458 recomputed 458
+CHECK OK  v1.9 (now on the demo) | last 12 months usd report 3483.0 recomputed 3483.0
+CHECK OK  v1.9 (now on the demo) | last 12 months pf report 1.59 recomputed 1.59
+CHECK OK  v1.9 (now on the demo) | last 12 months win report 0.279 recomputed 0.279
+CHECK OK  v1.9 (now on the demo) | last 12 months max_dd report 1633.0 recomputed 1633.0
+CHECK OK  All strategies, close at +$2 | 2017 to Dec 2026 (out of sample) trades report 17655 recomputed 17655
+CHECK OK  All strategies, close at +$2 | 2017 to Dec 2026 (out of sample) usd report 1303.0 recomputed 1303.0
+CHECK OK  All strategies, close at +$2 | 2017 to Dec 2026 (out of sample) pf report 1.04 recomputed 1.04
+CHECK OK  All strategies, close at +$2 | 2017 to Dec 2026 (out of sample) win report 0.666 recomputed 0.666
+CHECK OK  All strategies, close at +$2 | 2017 to Dec 2026 (out of sample) max_dd report 854.0 recomputed 854.0
+CHECK OK  All strategies, close at +$2 | 2017-2020 trades report 7491 recomputed 7491
+CHECK OK  All strategies, close at +$2 | 2017-2020 usd report 1752.0 recomputed 1752.0
+CHECK OK  All strategies, close at +$2 | 2017-2020 pf report 1.1 recomputed 1.1
+CHECK OK  All strategies, close at +$2 | 2017-2020 win report 0.629 recomputed 0.629
+CHECK OK  All strategies, close at +$2 | 2017-2020 max_dd report 472.0 recomputed 472.0
+CHECK OK  All strategies, close at +$2 | 2021-2024 trades report 7950 recomputed 7950
+CHECK OK  All strategies, close at +$2 | 2021-2024 usd report -85.0 recomputed -85.0
+CHECK OK  All strategies, close at +$2 | 2021-2024 pf report 0.99 recomputed 0.99
+CHECK OK  All strategies, close at +$2 | 2021-2024 win report 0.671 recomputed 0.671
+CHECK OK  All strategies, close at +$2 | 2021-2024 max_dd report 830.0 recomputed 830.0
+CHECK OK  All strategies, close at +$2 | 2025 to Dec 2026 trades report 2214 recomputed 2214
+CHECK OK  All strategies, close at +$2 | 2025 to Dec 2026 usd report -364.0 recomputed -364.0
+CHECK OK  All strategies, close at +$2 | 2025 to Dec 2026 pf report 0.91 recomputed 0.91
+CHECK OK  All strategies, close at +$2 | 2025 to Dec 2026 win report 0.775 recomputed 0.775
+CHECK OK  All strategies, close at +$2 | 2025 to Dec 2026 max_dd report 549.0 recomputed 549.0
+CHECK OK  All strategies, close at +$2 | last 12 months trades report 621 recomputed 621
+CHECK OK  All strategies, close at +$2 | last 12 months usd report -199.0 recomputed -199.0
+CHECK OK  All strategies, close at +$2 | last 12 months pf report 0.83 recomputed 0.83
+CHECK OK  All strategies, close at +$2 | last 12 months win report 0.787 recomputed 0.787
+CHECK OK  All strategies, close at +$2 | last 12 months max_dd report 290.0 recomputed 290.0
+CHECK OK  All strategies, close at +$2, ML brain | 2017 to Dec 2026 (out of sample) trades report 12019 recomputed 12019
+CHECK OK  All strategies, close at +$2, ML brain | 2017 to Dec 2026 (out of sample) usd report 2728.0 recomputed 2728.0
+CHECK OK  All strategies, close at +$2, ML brain | 2017 to Dec 2026 (out of sample) pf report 1.11 recomputed 1.11
+CHECK OK  All strategies, close at +$2, ML brain | 2017 to Dec 2026 (out of sample) win report 0.696 recomputed 0.696
+CHECK OK  All strategies, close at +$2, ML brain | 2017 to Dec 2026 (out of sample) max_dd report 492.0 recomputed 492.0
+CHECK OK  All strategies, close at +$2, ML brain | 2017-2020 trades report 5224 recomputed 5224
+CHECK OK  All strategies, close at +$2, ML brain | 2017-2020 usd report 2590.0 recomputed 2590.0
+CHECK OK  All strategies, close at +$2, ML brain | 2017-2020 pf report 1.22 recomputed 1.22
+CHECK OK  All strategies, close at +$2, ML brain | 2017-2020 win report 0.659 recomputed 0.659
+CHECK OK  All strategies, close at +$2, ML brain | 2017-2020 max_dd report 347.0 recomputed 347.0
+CHECK OK  All strategies, close at +$2, ML brain | 2021-2024 trades report 5300 recomputed 5300
+CHECK OK  All strategies, close at +$2, ML brain | 2021-2024 usd report 352.0 recomputed 352.0
+CHECK OK  All strategies, close at +$2, ML brain | 2021-2024 pf report 1.04 recomputed 1.04
+CHECK OK  All strategies, close at +$2, ML brain | 2021-2024 win report 0.702 recomputed 0.702
+CHECK OK  All strategies, close at +$2, ML brain | 2021-2024 max_dd report 492.0 recomputed 492.0
+CHECK OK  All strategies, close at +$2, ML brain | 2025 to Dec 2026 trades report 1495 recomputed 1495
+CHECK OK  All strategies, close at +$2, ML brain | 2025 to Dec 2026 usd report -214.0 recomputed -214.0
+CHECK OK  All strategies, close at +$2, ML brain | 2025 to Dec 2026 pf report 0.92 recomputed 0.92
+CHECK OK  All strategies, close at +$2, ML brain | 2025 to Dec 2026 win report 0.803 recomputed 0.803
+CHECK OK  All strategies, close at +$2, ML brain | 2025 to Dec 2026 max_dd report 392.0 recomputed 392.0
+CHECK OK  All strategies, close at +$2, ML brain | last 12 months trades report 458 recomputed 458
+CHECK OK  All strategies, close at +$2, ML brain | last 12 months usd report -208.0 recomputed -208.0
+CHECK OK  All strategies, close at +$2, ML brain | last 12 months pf report 0.78 recomputed 0.78
+CHECK OK  All strategies, close at +$2, ML brain | last 12 months win report 0.803 recomputed 0.803
+CHECK OK  All strategies, close at +$2, ML brain | last 12 months max_dd report 253.0 recomputed 253.0
+CHECK OK  All strategies, close at +$3 | 2017 to Dec 2026 (out of sample) trades report 17228 recomputed 17228
+CHECK OK  All strategies, close at +$3 | 2017 to Dec 2026 (out of sample) usd report 3098.0 recomputed 3098.0
+CHECK OK  All strategies, close at +$3 | 2017 to Dec 2026 (out of sample) pf report 1.07 recomputed 1.07
+CHECK OK  All strategies, close at +$3 | 2017 to Dec 2026 (out of sample) win report 0.597 recomputed 0.597
+CHECK OK  All strategies, close at +$3 | 2017 to Dec 2026 (out of sample) max_dd report 892.0 recomputed 892.0
+CHECK OK  All strategies, close at +$3 | 2017-2020 trades report 7250 recomputed 7250
+CHECK OK  All strategies, close at +$3 | 2017-2020 usd report 3132.0 recomputed 3132.0
+CHECK OK  All strategies, close at +$3 | 2017-2020 pf report 1.15 recomputed 1.15
+CHECK OK  All strategies, close at +$3 | 2017-2020 win report 0.559 recomputed 0.559
+CHECK OK  All strategies, close at +$3 | 2017-2020 max_dd report 411.0 recomputed 411.0
+CHECK OK  All strategies, close at +$3 | 2021-2024 trades report 7773 recomputed 7773
+CHECK OK  All strategies, close at +$3 | 2021-2024 usd report 235.0 recomputed 235.0
+CHECK OK  All strategies, close at +$3 | 2021-2024 pf report 1.01 recomputed 1.01
+CHECK OK  All strategies, close at +$3 | 2021-2024 win report 0.598 recomputed 0.598
+CHECK OK  All strategies, close at +$3 | 2021-2024 max_dd report 892.0 recomputed 892.0
+CHECK OK  All strategies, close at +$3 | 2025 to Dec 2026 trades report 2205 recomputed 2205
+CHECK OK  All strategies, close at +$3 | 2025 to Dec 2026 usd report -268.0 recomputed -268.0
+CHECK OK  All strategies, close at +$3 | 2025 to Dec 2026 pf report 0.95 recomputed 0.95
+CHECK OK  All strategies, close at +$3 | 2025 to Dec 2026 win report 0.721 recomputed 0.72
+CHECK OK  All strategies, close at +$3 | 2025 to Dec 2026 max_dd report 648.0 recomputed 648.0
+CHECK OK  All strategies, close at +$3 | last 12 months trades report 620 recomputed 620
+CHECK OK  All strategies, close at +$3 | last 12 months usd report -363.0 recomputed -363.0
+CHECK OK  All strategies, close at +$3 | last 12 months pf report 0.79 recomputed 0.79
+CHECK OK  All strategies, close at +$3 | last 12 months win report 0.726 recomputed 0.726
+CHECK OK  All strategies, close at +$3 | last 12 months max_dd report 454.0 recomputed 454.0
+CHECK OK  All strategies, close at +$3, ML brain | 2017 to Dec 2026 (out of sample) trades report 13108 recomputed 13108
+CHECK OK  All strategies, close at +$3, ML brain | 2017 to Dec 2026 (out of sample) usd report 3209.0 recomputed 3209.0
+CHECK OK  All strategies, close at +$3, ML brain | 2017 to Dec 2026 (out of sample) pf report 1.09 recomputed 1.09
+CHECK OK  All strategies, close at +$3, ML brain | 2017 to Dec 2026 (out of sample) win report 0.609 recomputed 0.609
+CHECK OK  All strategies, close at +$3, ML brain | 2017 to Dec 2026 (out of sample) max_dd report 855.0 recomputed 855.0
+CHECK OK  All strategies, close at +$3, ML brain | 2017-2020 trades report 5562 recomputed 5562
+CHECK OK  All strategies, close at +$3, ML brain | 2017-2020 usd report 2950.0 recomputed 2950.0
+CHECK OK  All strategies, close at +$3, ML brain | 2017-2020 pf report 1.18 recomputed 1.18
+CHECK OK  All strategies, close at +$3, ML brain | 2017-2020 win report 0.565 recomputed 0.565
+CHECK OK  All strategies, close at +$3, ML brain | 2017-2020 max_dd report 385.0 recomputed 385.0
+CHECK OK  All strategies, close at +$3, ML brain | 2021-2024 trades report 5812 recomputed 5812
+CHECK OK  All strategies, close at +$3, ML brain | 2021-2024 usd report 403.0 recomputed 403.0
+CHECK OK  All strategies, close at +$3, ML brain | 2021-2024 pf report 1.03 recomputed 1.03
+CHECK OK  All strategies, close at +$3, ML brain | 2021-2024 win report 0.612 recomputed 0.612
+CHECK OK  All strategies, close at +$3, ML brain | 2021-2024 max_dd report 855.0 recomputed 855.0
+CHECK OK  All strategies, close at +$3, ML brain | 2025 to Dec 2026 trades report 1734 recomputed 1734
+CHECK OK  All strategies, close at +$3, ML brain | 2025 to Dec 2026 usd report -144.0 recomputed -144.0
+CHECK OK  All strategies, close at +$3, ML brain | 2025 to Dec 2026 pf report 0.97 recomputed 0.97
+CHECK OK  All strategies, close at +$3, ML brain | 2025 to Dec 2026 win report 0.742 recomputed 0.742
+CHECK OK  All strategies, close at +$3, ML brain | 2025 to Dec 2026 max_dd report 585.0 recomputed 585.0
+CHECK OK  All strategies, close at +$3, ML brain | last 12 months trades report 527 recomputed 527
+CHECK OK  All strategies, close at +$3, ML brain | last 12 months usd report -370.0 recomputed -370.0
+CHECK OK  All strategies, close at +$3, ML brain | last 12 months pf report 0.76 recomputed 0.76
+CHECK OK  All strategies, close at +$3, ML brain | last 12 months win report 0.736 recomputed 0.736
+CHECK OK  All strategies, close at +$3, ML brain | last 12 months max_dd report 439.0 recomputed 439.0
+VERIFY PASS

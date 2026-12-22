@@ -28,7 +28,7 @@
     $("merchant").textContent = r.merchant || "this keypad";
     $("sas").textContent = r.sas;
     $("sas").setAttribute("aria-label", "Match code " + String(r.sas).split("").join(" "));
-    show("vMatch"); state("Waiting for you to press “Codes match” on the big screen…");
+    show("vMatch"); state("Waiting for you to confirm the codes match on the big screen…");   // wording fits every pad's button labels (site: "Codes match", SDK: "They match")
     poll();
   }).catch(function (err) {
     if (err.code === "pair_reused") end("This code was already used", "For your safety the keypad stopped. Start again on the big screen for a new code.");

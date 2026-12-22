@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Store credit kiosk</title>
+<link rel="stylesheet" href="/kiosk.css">
+</head>
+<body>
+<main>
+  <h1>Store credit kiosk</h1>
+  <form id="who">
+    <label for="customer">Your customer number</label>
+    <input id="customer" autocomplete="off" inputmode="text" required>
+    <p>How do you want to type your PIN?</p>
+    <button type="button" data-mode="shuffle">On this screen</button>
+    <button type="button" data-mode="shift">With my earphones</button>
+    <button type="button" data-mode="veil">With my phone</button>
+  </form>
+  <div id="pad"></div>
+  <p id="status" role="status" aria-live="polite"></p>
+</main>
+<script src="/pinveil.min.js"></script>
+<script src="/kiosk.js"></script>
+</body>
+</html>

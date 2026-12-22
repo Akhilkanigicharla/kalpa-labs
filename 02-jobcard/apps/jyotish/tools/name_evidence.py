@@ -38,14 +38,26 @@ def get(url, timeout=300, accept=None):
         return r.read()
 
 
-def sparql(q, tries=4):
+T0 = time.time()
+SPARQL_BUDGET = 22 * 60  # the workflow job stops at 40 minutes; leave room for the downloads and the save step
+GAP = 63                 # WDQS has been limited to 1 request a minute since its December outage
+_last = [0.0]
+
+
+def sparql(q, tries=2):
     url = ENDPOINT + "?" + urllib.parse.urlencode({"query": q, "format": "json"})
     for i in range(tries):
+        wait = _last[0] + GAP - time.time()
+        if time.time() + max(wait, 0) - T0 > SPARQL_BUDGET:
+            log("sparql budget used up, skipping")
+            return None
+        if wait > 0:
+            time.sleep(wait)
+        _last[0] = time.time()
         try:
-            return json.loads(get(url, 180, "application/sparql-results+json"))["results"]["bindings"]
-        except Exception as e:  # 429/503/timeout
+            return json.loads(get(url, 75, "application/sparql-results+json"))["results"]["bindings"]
+        except Exception as e:  # 429/503/timeout (WDQS stops a query at 60 s)
             log("sparql retry", i + 1, type(e).__name__, str(e)[:160])
-            time.sleep(65)
     return None
 
 
@@ -58,20 +70,21 @@ def qid(b, k):
 
 
 def given_names():
-    """Given-name items that carry a Telugu or Hindi label (not only a native label)."""
+    """Given-name items (male, female, unisex, any) that carry a Telugu or a Hindi label: two queries, one per language."""
     out = {}
-    for cls, g in GIVEN.items():
-        for lang in ("te", "hi"):
-            q = """SELECT ?item ?lab ?en WHERE { ?item wdt:P31 wd:%s ; rdfs:label ?lab . FILTER(LANG(?lab) = "%s")
-              OPTIONAL { ?item rdfs:label ?en FILTER(LANG(?en) = "en") } }""" % (cls, lang)
-            b = sparql(q)
-            log("given", cls, lang, None if b is None else len(b))
-            for x in b or []:
-                r = out.setdefault(qid(x, "item"), {"qid": qid(x, "item"), "type": g, "en": v(x, "en"), "te": "", "hi": ""})
-                r[lang] = v(x, "lab")
-                if not r["en"]:
-                    r["en"] = v(x, "en")
-            time.sleep(10)
+    for lang in ("te", "hi"):
+        q = """SELECT ?item ?cls ?lab ?en WHERE { VALUES ?cls { wd:Q12308941 wd:Q11879590 wd:Q3409032 wd:Q202444 }
+          ?item wdt:P31 ?cls ; rdfs:label ?lab . FILTER(LANG(?lab) = "%s")
+          OPTIONAL { ?item rdfs:label ?en FILTER(LANG(?en) = "en") } }""" % lang
+        b = sparql(q)
+        log("given", lang, None if b is None else len(b))
+        for x in b or []:
+            g = GIVEN.get(qid(x, "cls"), "u")
+            r = out.setdefault(qid(x, "item"), {"qid": qid(x, "item"), "type": g, "en": v(x, "en"), "te": "", "hi": ""})
+            if g != "u":
+                r["type"] = g
+            r[lang] = v(x, "lab")
+            r["en"] = r["en"] or v(x, "en")
     return list(out.values())
 
 
@@ -83,7 +96,6 @@ def people():
     log("people te", None if b is None else len(b))
     for x in b or []:
         rows.append({"gn": qid(x, "gn"), "te": v(x, "tl")})
-    time.sleep(10)
     sex = []
     q = """SELECT ?gn ?sex (COUNT(?p) AS ?c) WHERE { ?p wdt:P27 wd:Q668 ; wdt:P735 ?gn ; wdt:P21 ?sex . }
            GROUP BY ?gn ?sex"""
@@ -93,7 +105,6 @@ def people():
         s = {"Q6581097": "m", "Q6581072": "f"}.get(qid(x, "sex"))
         if s:
             sex.append({"gn": qid(x, "gn"), "sex": s, "n": int(v(x, "c") or 0)})
-    time.sleep(10)
     # English labels of the given names those people use (some given-name items are not in the classes above)
     q = """SELECT DISTINCT ?gn ?en WHERE { ?p wdt:P27 wd:Q668 ; wdt:P735 ?gn . ?gn rdfs:label ?en FILTER(LANG(?en) = "en") }"""
     b = sparql(q)
@@ -114,7 +125,6 @@ def lexemes():
             g = {"Q499327": "m", "Q1775415": "f", "Q1775461": "n"}.get(qid(x, "g"), "")
             out.append({"lid": qid(x, "l"), "lang": lang, "lemma": v(x, "lemma"), "cat": qid(x, "cat"), "g": g,
                         "gloss": v(x, "gloss")[:200]})
-        time.sleep(10)
     return out
 
 
@@ -191,12 +201,16 @@ def kaikki(language, native):
     return out
 
 
-def add_evidence(doc, names_js_path=None):
-    """Called by wikidata_names.py after the native-label query. Adds keys to doc in place."""
+def add_evidence(doc, names_js_path=None, prev=None):
+    """Called by wikidata_names.py after the native-label query. Adds keys to doc in place. A section that fails or comes
+    back empty in this run keeps the previous run's rows (prev), so runs add up when WDQS is slow."""
     t0 = time.time()
-    doc["given"] = given_names()
-    doc["people_te"], doc["people_sex"], doc["people_gn_en"] = people()
-    doc["lexemes"] = lexemes()
+    prev = prev or {}
+    keep = lambda key, new: new if new else prev.get(key, new)
+    doc["lexemes"] = keep("lexemes", lexemes())
+    pt, ps, pg = people()
+    doc["people_te"], doc["people_sex"], doc["people_gn_en"] = keep("people_te", pt), keep("people_sex", ps), keep("people_gn_en", pg)
+    doc["given"] = keep("given", given_names())
     sah = sahasranama()
     cands = list(doc.get("rows", [])) + doc["given"]
     gn_en = doc["people_gn_en"]
@@ -212,8 +226,8 @@ def add_evidence(doc, names_js_path=None):
             pass
     native, roman = keyset(cands)
     log("keys", len(native), "native", len(roman), "roman")
-    doc["aksharantar"] = aksharantar("tel", native, roman) + aksharantar("hin", native, roman)
-    doc["wiktionary_confirm_only"] = kaikki("Telugu", native) + kaikki("Hindi", native) + kaikki("Sanskrit", native)
+    doc["aksharantar"] = keep("aksharantar", aksharantar("tel", native, roman) + aksharantar("hin", native, roman))
+    doc["wiktionary_confirm_only"] = keep("wiktionary_confirm_only", kaikki("Telugu", native) + kaikki("Hindi", native) + kaikki("Sanskrit", native))
     doc["licences"] = {
         "wikidata": "CC0 1.0 (https://www.wikidata.org/wiki/Wikidata:Licensing)",
         "aksharantar": "AI4Bharat Aksharantar: mined data CC0, manually collected data CC-BY 4.0 (dataset card)",

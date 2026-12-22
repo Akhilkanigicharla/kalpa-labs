@@ -1,8 +1,9 @@
-/* Kalpa Jyotish UI. No network calls; birth data is kept only in this page, and in localStorage
-   only when the user ticks "Remember on this phone". */
+/* Kalpa Jyotish UI. Birth data never leaves this page; it is kept in localStorage only when the user ticks
+   "Remember on this phone". The one network call is the naming kit's purchase check in src/unlock.js, which sends
+   only the stored receipt (or a typed payment ID), and runs only when a receipt is stored or a payment ID is typed. */
 (function () {
   'use strict';
-  const J = window.Jyotish, D = window.JyotishData, N = window.JyotishNames, I = window.JyotishI18n, K = window.JyotishKit;
+  const J = window.Jyotish, D = window.JyotishData, N = (window.JyotishNames || []).concat(window.JyotishCheckedNames || []), I = window.JyotishI18n, K = window.JyotishKit, U = window.JyotishUnlock;
   const $ = (id) => document.getElementById(id);
   const KEY = { birth: 'kj.birth', lang: 'kj.lang', theme: 'kj.theme' };
   const store = {
@@ -159,17 +160,50 @@
     $('n-check-out').textContent = t('total', { t: c.total, s: c.single });
   }
 
-  /* ---------- naming kit (₹199, sold on the Kalpa site's pay page; the unlock is kept in this browser) ---------- */
-  // The kit is off sale. Before it opens, wire the server check (POST /apps/api/unlock, as Kalpa Photo Studio does) and pass
-  // its answer here; until then no unlock stored in this browser opens the kit, so one typed by hand gets nothing.
-  function kitPaid() { return K.kitUnlocked(store.get('kalpa-unlock:naming-kit'), false); }
+  /* ---------- naming kit (₹199, sold on the Kalpa site's pay page; the receipt is kept in this browser) ---------- */
+  // The kit opens only with the Kalpa server's yes (POST /apps/api/unlock via src/unlock.js). A receipt typed by hand gets nothing.
+  // The check runs once per page load, only when a receipt is stored, and sends only that receipt.
+  let kitCheck = null; // null: not asked yet; 'busy'; or the answer {paid, why}
+  function askServer() {
+    if (kitCheck === 'busy') return;
+    if (!U.readStored(localStorage)) { kitCheck = { paid: false, why: 'none' }; return; }
+    kitCheck = 'busy';
+    U.check(localStorage).then((r) => { kitCheck = r; }, () => { kitCheck = { paid: false, why: 'offline' }; })
+      .then(() => { if (!$('view-kit').hidden) renderKit(); });
+  }
+  const WHY = { offline: 'kitR_offline', storage: 'kitR_storage', pending: 'kitR_pending', refunded: 'kitR_refunded', off: 'kitR_off',
+    notFound: 'kitR_notFound', expired: 'kitR_expired', refused: 'kitR_refused', badId: 'kitR_badId' };
+  const whyText = (w) => t(WHY[w] || WHY.offline);
+  function kitPaid() {
+    return !!(kitCheck && kitCheck !== 'busy' && K.kitUnlocked(store.get(U.KEY), kitCheck.paid === true));
+  }
   function kitDate(iso) {
     return new Intl.DateTimeFormat(lang + '-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso + 'T00:00Z'));
+  }
+  function restoreForm() {
+    const inp = h('input', { id: 'kit-pid', type: 'text', inputmode: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false',
+      maxlength: '44', placeholder: 'pay_...', 'aria-describedby': 'kit-restore-msg' });
+    const btn = h('button', { type: 'submit', class: 'btn ghost' }, t('kitRestoreBtn'));
+    const msg = h('p', { id: 'kit-restore-msg', class: 'muted', 'aria-live': 'polite' });
+    const f = h('form', { class: 'card noprint', id: 'kit-restore', novalidate: '' },
+      h('label', { for: 'kit-pid' }, t('kitRestoreH')), inp, btn, msg);
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!U.PID.test(inp.value.trim())) { msg.className = 'err'; msg.textContent = whyText('badId'); inp.focus(); return; }
+      btn.disabled = true; msg.className = 'muted'; msg.replaceChildren(h('span', { class: 'skel', 'aria-hidden': 'true' }), ' ', t('kitChecking'));
+      U.restore(localStorage, inp.value).then((r) => {
+        btn.disabled = false;
+        if (r.ok) { kitCheck = null; renderKit(); return; }
+        msg.className = 'err'; msg.textContent = whyText(r.why);
+      }, () => { btn.disabled = false; msg.className = 'err'; msg.textContent = whyText('offline'); });
+    });
+    return f;
   }
   function renderKit() {
     const out = $('kit-out');
     if (!lastChart) { out.replaceChildren(h('p', { class: 'card muted' }, t('kitNeedStar'))); return; }
     const k = K.buildKit(J, D, N, lastChart.input);
+    if (k.ready && kitCheck === null) askServer();
     const paid = kitPaid() && k.ready;
     const head = h('dl', { class: 'card kvs' },
       kv(t('nakshatra'), L(k.nakshatra.name), ', ', t('pada', { p: k.pada })),
@@ -180,7 +214,8 @@
       if (!r.own) li.append(h('p', { class: 'meta' }, t('kitOther')));
       return li;
     });
-    const parts = [head, h('h3', null, paid ? t('countNames', { n: k.names.length }) : t('kitPreview')), h('ul', { class: 'name-list' }, names)];
+    const parts = [h('h2', { class: 'print-only' }, t('kitH')), head,
+      h('h3', null, paid ? t('countNames', { n: k.names.length }) : t('kitPreview')), h('ul', { class: 'name-list' }, names)];
     if (paid) {
       parts.push(h('h3', null, t('kitDays')), h('p', { class: 'muted' }, t('kitDaysNote')),
         h('ol', { class: 'days' }, k.days.map((d) => h('li', { class: 'day card' }, h('p', { class: 'day-h' }, h('strong', null, kitDate(d.date))),
@@ -191,8 +226,11 @@
       parts.push(pr);
     } else if (!k.ready) {
       parts.push(h('p', { class: 'card muted' }, t('kitThin', { n: k.ownCount, m: K.MIN_NAMES })));
+    } else if (kitCheck === 'busy') {
+      parts.push(h('p', { class: 'card muted', role: 'status' }, h('span', { class: 'skel', 'aria-hidden': 'true' }), ' ', t('kitChecking')));
     } else {
-      parts.push(h('a', { class: 'btn gold', href: '/apps/pay/naming-kit/' }, t('kitPay')));
+      if (kitCheck && kitCheck.why !== 'none') parts.push(h('p', { class: 'card err', role: 'status' }, whyText(kitCheck.why)));
+      parts.push(h('a', { class: 'btn gold noprint', href: '/apps/pay/naming-kit/' }, t('kitPay')), restoreForm());
     }
     out.replaceChildren(...parts);
   }

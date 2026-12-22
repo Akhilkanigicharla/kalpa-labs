@@ -7,9 +7,9 @@ const I = require('../src/i18n.js');
 
 const ROOT = path.join(__dirname, '..');
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
-const OWN = ['index.html', 'styles.css', 'src/app.js', 'src/core.js', 'src/data.js', 'src/names.js', 'src/i18n.js'];
+const OWN = ['index.html', 'styles.css', 'src/app.js', 'src/core.js', 'src/data.js', 'src/names.js', 'src/i18n.js', 'src/kit.js'];
 
-test('no network: no remote URLs, fetch, XHR, sockets, beacons or service workers in our files', () => {
+test('no network outside the purchase check: no remote URLs, fetch, XHR, sockets, beacons or service workers', () => {
   for (const f of OWN) {
     const s = read(f).replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
     assert.ok(!/https?:\/\//.test(s.replace('http://www.w3.org/2000/svg', '')), `${f} has a URL`);
@@ -17,7 +17,14 @@ test('no network: no remote URLs, fetch, XHR, sockets, beacons or service worker
   }
   const vendor = read('vendor/astronomy.browser.min.js');
   assert.ok(!/\b(fetch\(|XMLHttpRequest|WebSocket|sendBeacon)\b/.test(vendor), 'vendor lib makes network calls');
-  assert.match(read('index.html'), /connect-src 'none'/);
+  // Same-origin only (the kit's purchase check, src/unlock.js); nothing else may connect anywhere.
+  assert.match(read('index.html'), /connect-src 'self';/);
+  assert.match(read('netlify.toml'), /connect-src 'self';/);
+  // src/unlock.js is the only file that may call the network, and only the two Kalpa purchase routes.
+  const u = read('src/unlock.js').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+  assert.ok(!/https?:\/\//.test(u), 'unlock.js has a full URL');
+  assert.ok(!/\b(XMLHttpRequest|WebSocket|EventSource|sendBeacon|serviceWorker|importScripts)\b/.test(u));
+  assert.deepEqual([...u.matchAll(/'(\/apps\/api\/\w+)'/g)].map((m) => m[1]).sort(), ['/apps/api/restore', '/apps/api/unlock']);
 });
 
 test('vendored library keeps its MIT licence header', () => {

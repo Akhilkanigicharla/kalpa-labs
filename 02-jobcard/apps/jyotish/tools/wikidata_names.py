@@ -27,23 +27,34 @@ def run(q, tries=5):
                 return json.load(r)["results"]["bindings"]
         except Exception as e:  # 429/503/timeout: back off and retry
             print("retry", i + 1, type(e).__name__, str(e)[:120], file=sys.stderr)
-            time.sleep(65)  # WDQS asks for 1 request a minute during outages
+            time.sleep(20)  # WDQS asks for 1 request a minute during outages
     print("Wikidata query failed after retries", file=sys.stderr)
     return None
 
 
 def main(out, prev=None):
-    rows, seen = [], set()
+    rows, seen, prev_doc = [], set(), {}
     # Keep rows from earlier runs: WDQS often answers only some queries during an outage, so runs add up.
     if prev:
         try:
-            for r in json.load(open(prev, encoding="utf-8"))["rows"]:
+            prev_doc = json.load(open(prev, encoding="utf-8"))
+            for r in prev_doc["rows"]:
                 if r["qid"] not in seen:
                     seen.add(r["qid"]); rows.append(r)
         except (OSError, ValueError, KeyError):
             pass
+    doc = {"source": "Wikidata (CC0 1.0)", "fetched": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "rows": rows}
+    # 22 Dec 2026: evidence for the two-source name check first (tools/name_evidence.py, tools/checked_names.js); it shares
+    # one rate limiter with the queries below, because WDQS allows 1 request a minute while its outage rule is on.
+    import os
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import name_evidence
+    try:
+        name_evidence.add_evidence(doc, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "names.js"), prev_doc)
+    except Exception as e:  # keep the native-label rows even if an evidence source fails
+        print("evidence failed", type(e).__name__, str(e)[:200], file=sys.stderr)
     for qid, g in TYPES.items():
-        b = run(Q % qid)
+        b = name_evidence.sparql(Q % qid)
         if b is None:
             continue
         print(qid, len(b), "rows", file=sys.stderr)
@@ -54,16 +65,6 @@ def main(out, prev=None):
             seen.add(item)
             rows.append({"qid": item, "type": g, "en": x.get("en", {}).get("value", ""),
                          "te": x.get("te", {}).get("value", ""), "hi": x.get("hi", {}).get("value", "")})
-        time.sleep(15)
-    doc = {"source": "Wikidata (CC0 1.0)", "fetched": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "rows": rows}
-    # 22 Dec 2026: evidence for the two-source name check (tools/name_evidence.py, tools/checked_names.js)
-    try:
-        import os
-        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-        import name_evidence
-        name_evidence.add_evidence(doc, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "names.js"))
-    except Exception as e:  # keep the native-label rows even if an evidence source fails
-        print("evidence failed", type(e).__name__, str(e)[:200], file=sys.stderr)
     json.dump(doc, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     print(len(rows), "candidate names written to", out)
 

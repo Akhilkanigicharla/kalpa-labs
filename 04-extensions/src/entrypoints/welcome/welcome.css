@@ -8,3 +8,29 @@
 .done h2 .tick { color: var(--ok); margin-right: 6px; }
 .done { border-top: 3px solid var(--ok); }
 .steps li::marker { font: 560 17px var(--f-display); color: var(--accent-ink); }
+/* v2.7 grouping and sharing demo. CSS only; with reduced motion the three steps show as still pictures. */
+.demo-steps { list-style: none; margin: 8px 0 16px; padding: 0; display: grid; gap: 16px; }
+.demo-step { display: grid; gap: 8px; }
+.demo-step p { margin: 0; }
+.mock { padding: 12px; border: 1px solid var(--rule); border-radius: var(--r-card); background: var(--surface-2); overflow: hidden; }
+.mock-strip, .mock-row { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.chip { padding: 2px 8px; border-radius: 6px; background: #fa903e; color: #2A1A0E; font: 600 12px var(--f-body); }
+.mtab { padding: 4px 12px; border-radius: 8px 8px 0 0; background: var(--panel); border: 1px solid var(--rule); border-bottom: 2px solid #fa903e; font-size: 12px; }
+.mbtn { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 8px; background: var(--panel); border: 1px solid var(--rule); font: 600 12px var(--f-body); }
+.mbtn.share { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.mbtn.wa { background: #1F7A4D; color: #fff; border-color: #1F7A4D; }
+.bubble { display: grid; gap: 4px; max-width: 280px; padding: 8px 12px; border-radius: 12px 12px 12px 2px; background: var(--panel); border: 1px solid var(--rule); }
+.b-title { font: 600 13px var(--f-body); }
+.b-link { font: 400 12px var(--f-mono); color: var(--accent-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mbtn.open { justify-self: start; background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .chip { animation: tlb-pop 3.6s var(--ease) infinite; }
+  .t1, .t2, .t3 { animation: tlb-slide 3.6s var(--ease) infinite; }
+  .t2 { animation-delay: .15s; } .t3 { animation-delay: .3s; }
+  .mbtn.wa { animation: tlb-pulse 3.6s var(--ease) infinite 1.2s; }
+  .bubble { animation: tlb-in 3.6s var(--ease) infinite 2s; }
+}
+@keyframes tlb-pop { 0%, 10% { opacity: 0; transform: scale(.8); } 25%, 100% { opacity: 1; transform: none; } }
+@keyframes tlb-slide { 0%, 10% { transform: translateX(16px); opacity: .4; } 30%, 100% { transform: none; opacity: 1; } }
+@keyframes tlb-pulse { 0%, 100% { box-shadow: none; } 20% { box-shadow: 0 0 0 4px rgb(31 122 77 / .3); } }
+@keyframes tlb-in { 0%, 5% { opacity: 0; transform: translateY(8px); } 20%, 100% { opacity: 1; transform: none; } }

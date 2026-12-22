@@ -255,3 +255,110 @@ test("audit: the refresh API answers CORS only for our own extension", async () 
   const other = await refreshKey(new Request("https://x/tlb/api/refresh", { method: "POST", headers: { origin: "chrome-extension://abcdefghijklmnopabcdefghijklmnop" }, body: JSON.stringify({ key: k }) }), { env, store: st, ip: "6.6.6.6" });
   assert.equal(other.headers.get("access-control-allow-origin"), null);
 });
+
+// ---- 2.7 refer a friend (SHARE-SPEC-2.7.md): code from a secret, ref on checkout, credit once per new paid licence,
+// 14-day hold, +30 days each, refunds never pay, 12 a rolling year.
+import { checkoutBody, claimRefs, refCode, REF_RE } from "../netlify/functions/_tlb/core.mjs";
+import { refClaim } from "../netlify/functions/tlb-ref.mjs";
+import { createHash, randomBytes } from "node:crypto";
+const SECRET = createHash("sha256").update("tab-lifeboat referral test").digest("base64url");   // 43 base64url chars, made here so no secret-looking text is committed
+const CODE = refCode(SECRET);
+const bitsRef = (secret) => {   // a second, plain bit-string encoder to check refCode against
+  const bits = [...createHash("sha256").update(secret, "utf8").digest()].map((b) => b.toString(2).padStart(8, "0")).join("");
+  return Array.from({ length: 8 }, (_, i) => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[parseInt(bits.slice(i * 5, i * 5 + 5), 2)]).join("");
+};
+
+test("ref 1: the invite code is stable, 8 chars of the spec's alphabet, and matches a plain bit-by-bit encoding", () => {
+  assert.equal(SECRET.length, 43);
+  assert.equal(refCode(SECRET), CODE); assert.match(CODE, REF_RE); assert.equal(CODE, bitsRef(SECRET));
+  for (let i = 0; i < 300; i++) { const s = randomBytes(32).toString("base64url"); const c = refCode(s); assert.match(c, /^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{8}$/); assert.equal(c, bitsRef(s)); }
+  assert.notEqual(refCode(SECRET), refCode(`${SECRET.slice(0, -1)}A`));
+});
+
+test("ref 2: checkout carries metadata.ref only for a valid code; /tlb/buy passes it through", async () => {
+  assert.equal(checkoutBody(S, "week", "usd", CODE).metadata.ref, CODE);
+  for (const bad of ["", "abcdefgh", "ABCDEFG1", "ABCDEFGHI", "ABCDEFGO", "<script>", null, 12345678]) assert.equal("ref" in checkoutBody(S, "week", "usd", bad).metadata, false, String(bad));
+  assert.equal("ref" in checkoutBody(S, "week").metadata, false);
+  const calls = []; const fetchFn = async (u, init) => { calls.push(JSON.parse(init.body)); return new Response(JSON.stringify({ checkout_url: "https://test.checkout.dodopayments.com/s/1" }), { status: 200 }); };
+  await buy(new Request(`https://x/tlb/buy?bill=lifetime&cur=inr&ref=${CODE}`), { env, ip: "7.7.7.1", fetchFn });
+  await buy(new Request("https://x/tlb/buy?bill=lifetime&ref=bad%20code"), { env, ip: "7.7.7.2", fetchFn });
+  assert.equal(calls[0].metadata.ref, CODE); assert.equal("ref" in calls[1].metadata, false);
+});
+
+const refPay = (id, over = {}) => pay("payment.succeeded", { payment_id: id, metadata: { app: "tab-lifeboat", bill: "lifetime", ref: CODE }, ...over });
+const refSub = (type, id, over = {}) => sub(type, { subscription_id: id, metadata: { app: "tab-lifeboat", bill: "week", ref: CODE }, ...over });
+const credits = async (st) => (await st.get(`ref:${CODE}`))?.credits ?? [];
+
+test("ref 3: a credit is recorded once for a first lifetime and a first subscription, never for a renewal or a repeat", async () => {
+  const st = memStore();
+  await handleEvent(S, st, refPay("pay_R1"), NOW);
+  await handleEvent(S, st, refPay("pay_R1"), NOW + 1000);   // the same event again (a retry with a new webhook-id)
+  await handleEvent(S, st, refSub("subscription.active", "sub_R2"), NOW);
+  await handleEvent(S, st, refSub("subscription.active", "sub_R2"), NOW + 1000);
+  await handleEvent(S, st, refSub("subscription.renewed", "sub_R2", { next_billing_date: iso(NOW + 14 * DAY) }), NOW + 7 * DAY);
+  assert.deepEqual((await credits(st)).map((c) => c.lic), ["pay_R1", "sub_R2"]);
+  await handleEvent(S, st, refSub("subscription.renewed", "sub_R3"), NOW);   // renewed with no earlier record counts as the first
+  await handleEvent(S, st, pay("payment.succeeded", { payment_id: "pay_R4" }), NOW);   // no ref: nothing
+  await handleEvent(S, st, pay("payment.succeeded", { payment_id: "pay_R5", metadata: { app: "tab-lifeboat", bill: "lifetime", ref: "NOTACODE" } }), NOW);
+  assert.deepEqual((await credits(st)).map((c) => c.lic), ["pay_R1", "sub_R2", "sub_R3"]);
+  const st2 = memStore(); await handleEvent(S, st2, { type: "refund.succeeded", data: { payment_id: "pay_R6" } }, NOW);
+  await handleEvent(S, st2, refPay("pay_R6"), NOW + 1000);   // refunded before its payment event: no credit at all
+  assert.deepEqual(await credits(st2), []);
+});
+
+test("ref 4: before 14 days nothing is paid; after 14 days each credit adds 30 days on a key the extension accepts", async () => {
+  const st = memStore();
+  await handleEvent(S, st, refPay("pay_H1"), NOW);
+  assert.deepEqual(await claimRefs(S, st, SECRET, NOW + 13 * DAY), { state: "none", pending: 1 });
+  assert.deepEqual(await claimRefs(S, st, SECRET, NOW), { state: "none", pending: 1 });
+  const at = NOW + 15 * DAY, r = await claimRefs(S, st, SECRET, at);
+  assert.equal(r.state, "ready"); assert.equal(r.added, 1); assert.equal(r.pending, 0); assert.equal(r.exp, at + 30 * DAY);
+  const v = await verifyLicence(r.key, PUB, at + 29 * DAY); assert.equal(v.licence.kind, "month"); assert.equal(v.licence.id, `ref-${CODE}`);
+  assert.equal((await refresh(S, st, r.key)).state, "current");   // /tlb/api/refresh knows the reward licence
+  assert.deepEqual(await claimRefs(S, st, SECRET, at + DAY), { state: "none", pending: 0 });   // a second claim adds nothing
+  // a later friend stacks on the remaining days: exp = max(now, old exp) + 30 days
+  await handleEvent(S, st, refSub("subscription.active", "sub_H2"), at);
+  const r2 = await claimRefs(S, st, SECRET, at + 15 * DAY);
+  assert.equal(r2.added, 1); assert.equal(r2.exp, r.exp + 30 * DAY);
+  const ref2 = await refresh(S, st, r.key); assert.equal(ref2.state, "newer"); assert.equal(ref2.key, r2.key);   // old key swaps to the new one
+});
+
+test("ref 5: a refunded or disputed friend's licence is never credited, even after the hold", async () => {
+  const st = memStore();
+  await handleEvent(S, st, refPay("pay_X1"), NOW); await handleEvent(S, st, refPay("pay_X2"), NOW);
+  await handleEvent(S, st, { type: "refund.succeeded", data: { payment_id: "pay_X1" } }, NOW + 5 * DAY);
+  await handleEvent(S, st, { type: "dispute.lost", data: { payment_id: "pay_X2" } }, NOW + 20 * DAY);
+  assert.deepEqual(await claimRefs(S, st, SECRET, NOW + 30 * DAY), { state: "none", pending: 0 });
+  await handleEvent(S, st, refSub("subscription.active", "sub_X3", { payment_id: "pay_X3" }), NOW);
+  await handleEvent(S, st, { type: "refund.succeeded", data: { payment_id: "pay_X3" } }, NOW + 3 * DAY);
+  assert.deepEqual(await claimRefs(S, st, SECRET, NOW + 30 * DAY), { state: "none", pending: 0 });
+});
+
+test("ref 6: at most 12 credits are claimed in any rolling 365 days; the rest wait", async () => {
+  const st = memStore();
+  for (let i = 0; i < 15; i++) await handleEvent(S, st, refPay(`pay_C${i}`), NOW);
+  const t1 = NOW + 15 * DAY, r = await claimRefs(S, st, SECRET, t1);
+  assert.equal(r.added, 12); assert.equal(r.pending, 3); assert.equal(r.exp, t1 + 12 * 30 * DAY);
+  assert.deepEqual(await claimRefs(S, st, SECRET, t1 + 300 * DAY), { state: "none", pending: 3 });
+  const t2 = t1 + 366 * DAY, r2 = await claimRefs(S, st, SECRET, t2);   // a year on, the window has room again
+  assert.equal(r2.added, 3); assert.equal(r2.pending, 0); assert.equal(r2.exp, Math.max(t2, r.exp) + 3 * 30 * DAY);
+});
+
+test("ref 7: the ref API checks the secret, answers CORS only for the extension, rate-limits and says when not set up", async () => {
+  const st = memStore(); await handleEvent(S, st, refPay("pay_A1"), NOW);
+  const EXT = "chrome-extension://kkdmhgljkdoclnifiegbiaklgjmnbfcc";
+  const mk = (body, origin = EXT, method = "POST") => new Request("https://x/tlb/api/ref", { method, headers: { origin, "content-type": "application/json" }, ...(method === "POST" ? { body } : {}) });
+  for (const bad of ["", "short", `${SECRET}x`, `!${SECRET.slice(1)}`, 42]) assert.deepEqual(await claimRefs(S, st, bad, NOW), { state: "bad" }, String(bad));
+  const badHttp = await refClaim(mk(JSON.stringify({ secret: "nope" })), { env, store: st, ip: "8.8.8.1", now: NOW + 15 * DAY });
+  assert.equal(badHttp.status, 200); assert.deepEqual(await badHttp.json(), { state: "bad" });
+  const ok = await refClaim(mk(JSON.stringify({ secret: SECRET })), { env, store: st, ip: "8.8.8.2", now: NOW + 15 * DAY });
+  assert.equal(ok.headers.get("access-control-allow-origin"), EXT); const j = await ok.json(); assert.equal(j.state, "ready"); assert.equal(j.added, 1);
+  assert.equal((await refClaim(mk(JSON.stringify({ secret: SECRET }), "https://evil.example"), { env, store: st, ip: "8.8.8.3", now: NOW + 16 * DAY })).headers.get("access-control-allow-origin"), null);
+  const pre = await refClaim(mk(null, EXT, "OPTIONS"), { env, store: st, ip: "8.8.8.4" }); assert.equal(pre.status, 204); assert.equal(pre.headers.get("access-control-allow-origin"), EXT);
+  assert.equal((await refClaim(mk("x".repeat(2000)), { env, store: st, ip: "8.8.8.5" })).status, 413);
+  assert.equal((await refClaim(mk("{not json"), { env, store: st, ip: "8.8.8.6" })).status, 400);
+  assert.equal((await refClaim(mk(null, EXT, "GET"), { env, store: st, ip: "8.8.8.7" })).status, 405);
+  assert.deepEqual(await (await refClaim(mk(JSON.stringify({ secret: SECRET })), { env: {}, store: st, ip: "8.8.8.8" })).json(), { state: "not-set-up" });
+  let last; for (let i = 0; i < 21; i++) last = await refClaim(mk(JSON.stringify({ secret: SECRET })), { env, store: st, ip: "8.8.8.9", now: NOW + 20 * DAY });
+  assert.equal(last.status, 429);
+});

@@ -240,3 +240,47 @@ pre, samp, code { font-variant-numeric: slashed-zero; }
 .seal { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--soft); color: var(--accent-ink); flex: none; }
 .seal .ico { width: 20px; height: 20px; }
 select.tool { appearance: none; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 16px) 50%, calc(100% - 12px) 50%; background-size: 4px 4px; background-repeat: no-repeat; }
+
+/* ---- v2.7 sharing, invites, schedules, starter packs (Lantern tokens only; every tap target 44 px) */
+.share-panel { margin: 8px 0; padding: 12px; border: 1px solid var(--rule); border-radius: var(--r-card); background: var(--panel); box-shadow: var(--shadow-pop); }
+.share-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.share-head h3 { font: 600 15px/1.3 var(--f-body); margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.share-notes { margin: 8px 0; padding-left: 20px; color: var(--text-2); font-size: 13px; }
+.share-targets { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.share-btn { min-height: 44px; min-width: 44px; padding: 0 16px; border-radius: var(--r-btn); border: 1px solid var(--rule); background: var(--surface-2); color: var(--fg); font: 600 14px var(--f-body); display: inline-flex; align-items: center; justify-content: center; text-decoration: none; cursor: pointer; }
+.share-btn:hover { border-color: var(--accent); }
+.share-btn:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.share-whatsapp { background: #1F7A4D; border-color: #1F7A4D; color: #fff; }   /* 5.6:1 white on this green */
+.share-whatsapp:hover { background: #18643F; border-color: #18643F; }
+.share-link { width: 100%; min-height: 44px; margin: 4px 0; padding: 0 10px; border: 1px solid var(--border-input); border-radius: var(--r-btn); background: var(--bg); color: var(--fg); font: 400 13px var(--f-mono); }
+.share-qr { display: grid; justify-items: center; gap: 4px; margin: 8px 0; }
+.share-qr svg { width: 200px; height: 200px; border-radius: 8px; }
+.hint.small { font-size: 12px; }
+.share-li { list-style: none; }
+.grp .grp-share { margin-left: auto; min-height: 44px; font-size: 13px; }
+.share-tool { font-weight: 700; }
+.focus-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.sub-h { font: 600 14px/1.3 var(--f-body); margin: 16px 0 4px; }
+.field-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.field-row input { flex: 1 1 220px; min-height: 44px; padding: 0 12px; border: 1px solid var(--border-input); border-radius: var(--r-btn); background: var(--bg); color: var(--fg); font: 400 14px var(--f-body); min-width: 0; }
+.code-line .code { font: 600 18px var(--f-mono); letter-spacing: .08em; color: var(--accent-ink); }
+.sched-list, .packs { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 8px; }
+.sched { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border: 1px solid var(--rule); border-radius: var(--r-btn); }
+.sched-text { min-width: 0; overflow-wrap: anywhere; }
+.sched-form { display: grid; gap: 8px; margin-top: 8px; }
+.sched-form select, .sched-form input[type="time"] { min-height: 44px; padding: 0 10px; border: 1px solid var(--border-input); border-radius: var(--r-btn); background: var(--bg); color: var(--fg); font: 400 14px var(--f-body); }
+.days { display: flex; flex-wrap: wrap; gap: 4px 12px; border: 0; padding: 0; margin: 0; }
+.days legend { font-weight: 600; margin-bottom: 4px; }
+.days label { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+.days input { width: 20px; height: 20px; accent-color: var(--accent); }
+.pack { display: grid; gap: 4px; padding: 12px; border: 1px solid var(--rule); border-left-width: 4px; border-radius: var(--r-btn); }
+.pack-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.pack-orange { border-left-color: #fa903e; } .pack-blue { border-left-color: #1a73e8; } .pack-green { border-left-color: #188038; }
+.pack-red { border-left-color: #d93025; } .pack-purple { border-left-color: #a142f4; } .pack-cyan { border-left-color: #007b83; }
+.share-list a.tab { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 8px; border-radius: var(--r-btn); color: var(--fg); text-decoration: none; }
+.share-list a.tab:hover { background: var(--surface-2); }
+@media (prefers-color-scheme: dark) { .share-whatsapp { background: #1F7A4D; color: #fff; } }
+.share-list { list-style: none; margin: 0; padding: 0; }
+.share-list .grp { display: flex; align-items: center; gap: 8px; font: 600 13px var(--f-body); padding: 12px 8px 2px; }
+.share-list .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.share-list .in-grp { padding-left: 12px; }

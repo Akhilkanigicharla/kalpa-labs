@@ -30,11 +30,33 @@
             <div class="row"><button id="go-backup" type="button" class="ghost">Backups and settings</button></div></li>
         </ol>
       </section>
+      <section id="demo" class="card demo-card" aria-labelledby="h-demo" tabindex="-1">
+        <h2 id="h-demo">Group your tabs, then share them</h2>
+        <ol class="demo-steps">
+          <li class="demo-step">
+            <div class="mock" aria-hidden="true"><div class="mock-strip"><span class="chip c1">Exam prep</span><span class="mtab t1">UPSC</span><span class="mtab t2">NCERT</span><span class="mtab t3">Khan</span></div></div>
+            <p><b>1. Group.</b> Tabs about one thing sit together in a coloured tab group. Tab Lifeboat saves and restores the group with its name and colour.</p>
+          </li>
+          <li class="demo-step">
+            <div class="mock" aria-hidden="true"><div class="mock-row"><span class="mbtn share">Share</span><span class="mbtn wa">WhatsApp</span><span class="mbtn">Telegram</span><span class="mbtn">QR</span></div></div>
+            <p><b>2. Share.</b> Press Share on a saved session or a group, or "Share this tab group" in the Tab Lifeboat button. Pick WhatsApp, Telegram, email or a QR code.</p>
+          </li>
+          <li class="demo-step">
+            <div class="mock" aria-hidden="true"><div class="bubble"><span class="b-title">Exam prep · 3 tabs</span><span class="b-link">kalpalabs.dpdns.org/tab-lifeboat/s/…</span><span class="mbtn open">Open all</span></div></div>
+            <p><b>3. Your friend opens all of them in one tap.</b> No account needed. The tabs travel inside the link; Tab Lifeboat doesn't store them.</p>
+          </li>
+        </ol>
+        <div class="row">
+          <button id="demo-try" type="button" class="primary">Try it with a starter pack</button>
+          <button id="demo-share" type="button" class="ghost">Share my saved tabs</button>
+        </div>
+        <p id="demo-msg" class="hint" role="status" aria-live="polite"></p>
+      </section>
       <section class="card" aria-labelledby="h-pro">
         <h2 id="h-pro">14 days of Pro, free</h2>
         <p id="pro-text">Every feature is open for 14 days: Google Drive backup, sync between your computers, up to 12 spaces, auto-archive and the full snapshot history. No card needed. After that, saving and restoring stay free forever.</p>
       </section>
-      <p class="hint privacy">Private by design: your tabs never leave this computer unless you turn on Google Drive backup, and then they go only to your own Drive.</p>
+      <p class="hint privacy">Private by design: your tabs never leave this computer unless you turn on Google Drive backup (then they go only to your own Drive) or share a link yourself.</p>
     </main>
     <script type="module" src="./main.ts"></script>
   </body>

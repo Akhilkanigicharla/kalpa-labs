@@ -36,4 +36,4 @@ jobs:
           if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
           git -c user.name="kalpa-content-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "b3 content: Telugu version by free model"
           # the branch may have moved while the model wrote (22 Dec: push rejected, Telugu file lost): rebase, try 3 times
-          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push && exit 0; sleep 10; done; exit 1
+          for _ in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push && exit 0; sleep 10; done; exit 1

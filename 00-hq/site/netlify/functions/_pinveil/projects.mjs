@@ -44,7 +44,8 @@ export function cleanName(name) {
 export function validOrigin(o) {
   if (typeof o !== "string" || o.length > 200) return false;
   let u; try { u = new URL(o); } catch { return false; }
-  return u.protocol === "https:" && !u.username && !u.password && u.origin === o;
+  return u.protocol === "https:" && !u.username && !u.password && u.origin === o &&
+    /^(\[[0-9a-f:.]+\]|[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*)$/.test(u.hostname);   // no "*" or other wildcards
 }
 const LOCAL = /^http:\/\/localhost(:\d{1,5})?$/;
 

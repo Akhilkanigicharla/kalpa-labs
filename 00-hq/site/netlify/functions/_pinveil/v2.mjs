@@ -266,7 +266,7 @@ export async function handle(req, { ip = "?", store, secret, now = Date.now(), w
     if (limited(hits, ip, LIMITS.IP_PER_MIN, 60_000, now)) fail(429, "rate_limited", "Too many requests. Wait a minute.");
     ctx.k = deriveKeys(secret);
     const u = new URL(req.url);
-    route = u.pathname.replace(/^.*?\/pinveil\/api\/v1\//, "").replace(/\/+$/, "");
+    route = u.pathname.replace(/^.*?\/pinveil\/api\/v1\//, "").replace(/\/+$/, "");   // redos: ok, the URL is capped at 1,000 characters above
     if (route === "health") return await health(req, store, !!ctx.k);
     if (!store || !ctx.k) fail(503, "not_configured", "PinVeil server checking isn't switched on yet.");
     ctx.own = u.origin; ctx.origin = req.headers.get("origin") || "";

@@ -1,26 +1,330 @@
 {
  "_note": "Every product Kalpa maintains (22 Dec 2026). A new product is added here the day it gets a folder; standard_gate.py fails CI if a top-level product folder has no entry. types use the master.json applies_to words. web = folders shipped to customers (HTML/CSS/JS); eng = eng_check.py world; tests = extra test commands that hold the product's own standard rows.",
  "products": [
-  {"name": "Kalpa Labs website", "types": ["web-page", "serverless-function"], "dirs": ["00-hq/site"], "web": ["00-hq/site"], "eng": ["hq-site"], "seo": "00-hq/site"},
-  {"name": "Exam kits + notes (TG TET etc.)", "types": ["digital-product", "web-page"], "dirs": ["03-kits", "00-hq/site/kits"], "web": ["00-hq/site/kits"], "eng": ["kits"]},
-  {"name": "Kit study tracker", "types": ["web-app"], "dirs": ["03-kits/tracker-app"], "web": ["03-kits/tracker-app/web"], "eng": ["kit-tracker-site"]},
-  {"name": "Tab Lifeboat (extension)", "types": ["browser-extension"], "dirs": ["04-extensions/src"], "web": ["04-extensions/src/entrypoints"], "eng": ["extension"]},
-  {"name": "Tab Lifeboat site", "types": ["web-page"], "dirs": ["04-extensions/site", "00-hq/site/tab-lifeboat"], "web": ["04-extensions/site", "00-hq/site/tab-lifeboat"], "eng": ["extension-site"]},
-  {"name": "AI Chat Vault / LockerAI (extension, PR 143 draft)", "types": ["browser-extension"], "dirs": [], "web": [], "eng": [], "branch": "research/next-extensions-2026-12-19"},
-  {"name": "Map Story (skill + service + page)", "types": ["digital-product", "serverless-function", "web-page"], "dirs": ["08-microapps/map-story", "00-hq/site/map-story"], "web": ["00-hq/site/map-story"], "eng": []},
-  {"name": "Chart Story (skill)", "types": ["digital-product"], "dirs": ["08-microapps/chart-story"], "web": [], "eng": []},
-  {"name": "BotBhai", "types": ["chat-bot", "web-app", "serverless-function"], "dirs": ["01-botbhai"], "web": ["01-botbhai/botbhai/web"], "eng": ["botbhai"]},
-  {"name": "JobCard", "types": ["chat-bot", "web-app"], "dirs": ["02-jobcard/web", "02-jobcard/bot"], "web": ["02-jobcard/web"], "eng": ["jobcard"]},
-  {"name": "Micro-apps: Jyotish", "types": ["web-app", "mobile-app"], "dirs": ["02-jobcard/apps/jyotish"], "web": ["02-jobcard/apps/jyotish"], "eng": ["jyotish"]},
-  {"name": "Micro-apps: Photo Studio", "types": ["web-app", "mobile-app"], "dirs": ["02-jobcard/apps/photo-studio"], "web": ["02-jobcard/apps/photo-studio"], "eng": ["photo-studio"]},
-  {"name": "Micro-apps: Bhasha Kids", "types": ["web-app", "mobile-app"], "dirs": ["02-jobcard/apps/bhasha-kids"], "web": ["02-jobcard/apps/bhasha-kids"], "eng": ["bhasha-kids"]},
-  {"name": "Micro-apps: Kalpa QR", "types": ["web-app"], "dirs": ["08-microapps/qr"], "web": ["08-microapps/qr"], "eng": ["qr"]},
-  {"name": "PinVeil (held off the site)", "types": ["web-app"], "dirs": ["08-microapps/pinveil"], "web": ["08-microapps/pinveil"], "eng": ["pinveil"]},
-  {"name": "Telugu Deals", "types": ["web-page", "serverless-function", "agent-system"], "dirs": ["05-deals"], "web": ["05-deals/site/src"], "eng": ["deals"]},
-  {"name": "Ledger Peaks / FinOps", "types": ["web-page", "serverless-function"], "dirs": ["06-finops"], "web": ["06-finops/site"], "eng": ["finops", "finops-site"]},
-  {"name": "Gold bot + trading lab", "types": ["trading-bot"], "dirs": ["07-trading"], "web": ["07-trading/dashboard"], "eng": ["trading"]},
-  {"name": "Kalpa agents (team, council, router)", "types": ["agent-system", "serverless-function"], "dirs": ["00-hq/agents", "00-hq/agent-engine", "00-hq/llm-router"], "web": [], "eng": []},
-  {"name": "Marketing + sales swarm", "types": ["agent-system"], "dirs": ["00-hq/marketing"], "web": [], "eng": []},
-  {"name": "Agent team template (sold)", "types": ["digital-product", "agent-system"], "dirs": [], "web": [], "eng": [], "outside_repo": "/mnt/project-files/agent-template-pack/agent-team-template"}
+  {
+   "name": "Kalpa Labs website",
+   "types": [
+    "web-page",
+    "serverless-function"
+   ],
+   "dirs": [
+    "00-hq/site"
+   ],
+   "web": [
+    "00-hq/site"
+   ],
+   "eng": [
+    "hq-site"
+   ],
+   "seo": "00-hq/site"
+  },
+  {
+   "name": "Exam kits + notes (TG TET etc.)",
+   "types": [
+    "digital-product",
+    "web-page"
+   ],
+   "dirs": [
+    "03-kits",
+    "00-hq/site/kits"
+   ],
+   "web": [
+    "00-hq/site/kits"
+   ],
+   "eng": [
+    "kits"
+   ]
+  },
+  {
+   "name": "Kit study tracker",
+   "types": [
+    "web-app"
+   ],
+   "dirs": [
+    "03-kits/tracker-app"
+   ],
+   "web": [
+    "03-kits/tracker-app/web"
+   ],
+   "eng": [
+    "kit-tracker-site"
+   ]
+  },
+  {
+   "name": "Tab Lifeboat (extension)",
+   "types": [
+    "browser-extension"
+   ],
+   "dirs": [
+    "04-extensions/src"
+   ],
+   "web": [
+    "04-extensions/src/entrypoints"
+   ],
+   "eng": [
+    "extension"
+   ]
+  },
+  {
+   "name": "Tab Lifeboat site",
+   "types": [
+    "web-page"
+   ],
+   "dirs": [
+    "04-extensions/site",
+    "00-hq/site/tab-lifeboat"
+   ],
+   "web": [
+    "04-extensions/site",
+    "00-hq/site/tab-lifeboat"
+   ],
+   "eng": [
+    "extension-site"
+   ]
+  },
+  {
+   "name": "AI Chat Vault / LockerAI (extension, PR 143 draft)",
+   "types": [
+    "browser-extension"
+   ],
+   "dirs": [],
+   "web": [],
+   "eng": [],
+   "branch": "research/next-extensions-2026-12-19"
+  },
+  {
+   "name": "Map Story (skill + service + page)",
+   "types": [
+    "digital-product",
+    "serverless-function",
+    "web-page"
+   ],
+   "dirs": [
+    "08-microapps/map-story",
+    "00-hq/site/map-story"
+   ],
+   "web": [
+    "00-hq/site/map-story"
+   ],
+   "eng": [
+    "map-story",
+    "hq-site"
+   ]
+  },
+  {
+   "name": "Chart Story (skill)",
+   "types": [
+    "digital-product"
+   ],
+   "dirs": [
+    "08-microapps/chart-story"
+   ],
+   "web": [],
+   "eng": [
+    "chart-story"
+   ]
+  },
+  {
+   "name": "BotBhai",
+   "types": [
+    "chat-bot",
+    "web-app",
+    "serverless-function"
+   ],
+   "dirs": [
+    "01-botbhai"
+   ],
+   "web": [
+    "01-botbhai/botbhai/web"
+   ],
+   "eng": [
+    "botbhai"
+   ]
+  },
+  {
+   "name": "JobCard",
+   "types": [
+    "chat-bot",
+    "web-app"
+   ],
+   "dirs": [
+    "02-jobcard/web",
+    "02-jobcard/bot"
+   ],
+   "web": [
+    "02-jobcard/web"
+   ],
+   "eng": [
+    "jobcard"
+   ]
+  },
+  {
+   "name": "Micro-apps: Jyotish",
+   "types": [
+    "web-app",
+    "mobile-app"
+   ],
+   "dirs": [
+    "02-jobcard/apps/jyotish"
+   ],
+   "web": [
+    "02-jobcard/apps/jyotish"
+   ],
+   "eng": [
+    "jyotish"
+   ]
+  },
+  {
+   "name": "Micro-apps: Photo Studio",
+   "types": [
+    "web-app",
+    "mobile-app"
+   ],
+   "dirs": [
+    "02-jobcard/apps/photo-studio"
+   ],
+   "web": [
+    "02-jobcard/apps/photo-studio"
+   ],
+   "eng": [
+    "photo-studio"
+   ]
+  },
+  {
+   "name": "Micro-apps: Bhasha Kids",
+   "types": [
+    "web-app",
+    "mobile-app"
+   ],
+   "dirs": [
+    "02-jobcard/apps/bhasha-kids"
+   ],
+   "web": [
+    "02-jobcard/apps/bhasha-kids"
+   ],
+   "eng": [
+    "bhasha-kids"
+   ]
+  },
+  {
+   "name": "Micro-apps: Kalpa QR",
+   "types": [
+    "web-app"
+   ],
+   "dirs": [
+    "08-microapps/qr"
+   ],
+   "web": [
+    "08-microapps/qr"
+   ],
+   "eng": [
+    "qr"
+   ]
+  },
+  {
+   "name": "PinVeil (held off the site)",
+   "types": [
+    "web-app"
+   ],
+   "dirs": [
+    "08-microapps/pinveil"
+   ],
+   "web": [
+    "08-microapps/pinveil"
+   ],
+   "eng": [
+    "pinveil"
+   ]
+  },
+  {
+   "name": "Telugu Deals",
+   "types": [
+    "web-page",
+    "serverless-function",
+    "agent-system"
+   ],
+   "dirs": [
+    "05-deals"
+   ],
+   "web": [
+    "05-deals/site/src"
+   ],
+   "eng": [
+    "deals"
+   ]
+  },
+  {
+   "name": "Ledger Peaks / FinOps",
+   "types": [
+    "web-page",
+    "serverless-function"
+   ],
+   "dirs": [
+    "06-finops"
+   ],
+   "web": [
+    "06-finops/site"
+   ],
+   "eng": [
+    "finops",
+    "finops-site"
+   ]
+  },
+  {
+   "name": "Gold bot + trading lab",
+   "types": [
+    "trading-bot"
+   ],
+   "dirs": [
+    "07-trading"
+   ],
+   "web": [
+    "07-trading/dashboard"
+   ],
+   "eng": [
+    "trading"
+   ]
+  },
+  {
+   "name": "Kalpa agents (team, council, router)",
+   "types": [
+    "agent-system",
+    "serverless-function"
+   ],
+   "dirs": [
+    "00-hq/agents",
+    "00-hq/agent-engine",
+    "00-hq/llm-router"
+   ],
+   "web": [],
+   "eng": [
+    "agents",
+    "llm-router"
+   ]
+  },
+  {
+   "name": "Marketing + sales swarm",
+   "types": [
+    "agent-system"
+   ],
+   "dirs": [
+    "00-hq/marketing"
+   ],
+   "web": [],
+   "eng": [
+    "marketing"
+   ]
+  },
+  {
+   "name": "Agent team template (sold)",
+   "types": [
+    "digital-product",
+    "agent-system"
+   ],
+   "dirs": [],
+   "web": [],
+   "eng": [],
+   "outside_repo": "/mnt/project-files/agent-template-pack/agent-team-template"
+  }
  ]
 }

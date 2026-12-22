@@ -46,3 +46,25 @@ describe("Obsidian notes", () => {
     expect([...files.values()].join()).toContain("changed");
   });
 });
+
+import { autoTitle, extractiveSummary, needsTitle, summarise } from "../lib/summary";
+describe("titles and summaries", () => {
+  const c = (q: string, a = "Fine."): Chat => chat("x", "New chat", { messages: [makeMsg("user", q), makeMsg("assistant", a)] });
+  it("makes a short title from the first question", () => {
+    expect(needsTitle(c("x"))).toBe(true);
+    expect(autoTitle(c("Hi! Can you please explain how Postgres indexes work? I keep getting slow queries."))).toBe("Explain how Postgres indexes work");
+    expect(autoTitle(c("I want to plan a 5 day trip to Lisbon in May with kids and a small budget and lots of museums please"))).toMatch(/^Plan a 5 day trip to Lisbon.{0,40}…$/);
+    expect(autoTitle(c(""))).toBe("Untitled chat");
+  });
+  it("picks telling sentences", () => {
+    const s = extractiveSummary(c("How do I make Postgres queries faster on a big orders table?", "Add an index on the orders customer_id column to make lookups faster. Run EXPLAIN ANALYZE to see whether the index is used. Vacuum regularly so the planner has fresh statistics. The weather is nice today in many places."));
+    expect(s).toContain("index");
+    expect(s.split(/(?<=[.!?])\s/).length).toBeLessThanOrEqual(3);
+  });
+  it("uses Chrome's Summarizer when it is there, and falls back when it fails", async () => {
+    const good = { availability: async () => "available" as const, create: async () => ({ summarize: async () => "Short summary." }) };
+    expect(await summarise(c("How do I make Postgres faster today?", "Add an index on the column you filter by most often."), undefined, good)).toEqual({ text: "Short summary.", how: "chrome" });
+    const bad = { availability: async () => "available" as const, create: async () => { throw new Error("no"); } };
+    expect((await summarise(c("How do I make Postgres faster today?", "Add an index on the column you filter by most often."), undefined, bad)).how).toBe("built-in");
+  });
+});

@@ -1,0 +1,118 @@
+# Kalpa site scorecard (22 Dec 2026, Akhil: "you made shitty job in UI and frontend and backend and security and fonts
+# and pages and everything vibecode checks"). Every live page of kalpalabs.dpdns.org AND this commit's build, measured
+# with independent free tools, then one report ranked worst-first. Nothing is deployed; live is read with plain GETs and a
+# few malformed POSTs that can't create orders.
+#   Lighthouse 13 (mobile + desktop) · axe-core 4.14 · W3C Nu HTML Checker · Playwright (fonts, taps, sideways scroll,
+#   console errors, screenshots 390 light/dark + 1366) · OWASP ZAP baseline (passive) · testssl.sh · lychee links ·
+#   header/leak/function probes (00-hq/quality/scorecard/scan_security.py)
+# Results: run summary (scores only, the repo is public) + artifact scorecard-report (findings, JSON, screenshots; 7 days).
+name: site-scorecard
+on:
+  workflow_dispatch:
+  push:
+    branches: ["audit/**"]
+    paths: ["00-hq/site/**", "00-hq/quality/scorecard/**", ".github/workflows/site-scorecard.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: site-scorecard-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  LIVE: https://kalpalabs.dpdns.org
+  EXTRA_PATHS: "/kits/pay/ssc-cgl/ /kits/app/ /this-page-does-not-exist/"
+jobs:
+  pages:
+    runs-on: ubuntu-24.04  # Playwright 1.56 has Chromium for 24.04 (same pin as quality.yml)
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [live, build]
+        shard: [0, 1, 2]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Install tools (pinned)
+        run: |
+          pip install -q playwright==1.56.0 pyyaml==6.0.3 openpyxl==3.1.5 && python -m playwright install --with-deps chromium
+          npm i -g --silent lighthouse@13.9.1
+          npm i --prefix /tmp/t --silent axe-core@4.14.1 vnu-jar@26.12.22 serve@14.2.8
+          echo "CHROME_PATH=$(which google-chrome || which google-chrome-stable)" >> "$GITHUB_ENV"
+          echo "AXE_JS=/tmp/t/node_modules/axe-core/axe.min.js" >> "$GITHUB_ENV"
+          echo "VNU_JAR=$(find /tmp/t/node_modules/vnu-jar -name vnu.jar | head -1)" >> "$GITHUB_ENV"
+      - name: Pick base URL and pages
+        run: |
+          if [ "${{ matrix.target }}" = live ]; then
+            echo "BASE=$LIVE" >> "$GITHUB_ENV"
+            curl -fsS "$LIVE/sitemap.xml" | grep -o '<loc>[^<]*' | sed "s#<loc>$LIVE##" > /tmp/paths.txt
+          else
+            bash 00-hq/launch/stage_site.sh /tmp/stage
+            (npx --prefix /tmp/t serve -l 8080 /tmp/stage >/tmp/serve.log 2>&1 &) ; sleep 4
+            echo "BASE=http://localhost:8080" >> "$GITHUB_ENV"
+            grep -o '<loc>[^<]*' 00-hq/site/sitemap.xml | sed "s#<loc>$LIVE##" > /tmp/paths.txt
+          fi
+          for p in $EXTRA_PATHS; do echo "$p" >> /tmp/paths.txt; done
+          sed -i 's#^$#/#' /tmp/paths.txt; sort -u -o /tmp/paths.txt /tmp/paths.txt; wc -l /tmp/paths.txt
+      - name: Scan pages
+        run: python 00-hq/quality/scorecard/scan_pages.py --base "$BASE" --paths /tmp/paths.txt --shard ${{ matrix.shard }}/3 --out out/${{ matrix.target }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "pages-${{ matrix.target }}-${{ matrix.shard }}", path: out, retention-days: 14 }
+
+  security:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Pages list
+        run: |
+          curl -fsS "$LIVE/sitemap.xml" | grep -o '<loc>[^<]*' | sed "s#<loc>$LIVE##" > /tmp/paths.txt
+          for p in $EXTRA_PATHS; do echo "$p" >> /tmp/paths.txt; done
+          sed -i 's#^$#/#' /tmp/paths.txt; sort -u -o /tmp/paths.txt /tmp/paths.txt
+      - name: Headers, private files, function probes
+        run: mkdir -p out && python 00-hq/quality/scorecard/scan_security.py --base "$LIVE" --paths /tmp/paths.txt --functions-dir 00-hq/site/netlify/functions --out out/security.json
+      - name: TLS (testssl.sh, GPL-2.0, run unmodified)
+        continue-on-error: true
+        run: |
+          mkdir -p tls && chmod 777 tls
+          docker run --rm -v "$PWD/tls:/data" drwetter/testssl.sh:3.2 --quiet --fast --severity LOW --jsonfile /data/testssl.json "${LIVE#https://}" >/dev/null || true
+          cp tls/testssl.json out/ || true
+      - name: OWASP ZAP baseline (passive, Apache-2.0, run unmodified)
+        continue-on-error: true
+        run: |
+          mkdir -p zap && chmod 777 zap
+          docker run --rm -v "$PWD/zap:/zap/wrk:rw" ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t "$LIVE" -m 2 -J zap.json -I >/dev/null || true
+          cp zap/zap.json out/ || true
+      - name: Broken links (lychee, MIT/Apache-2.0)
+        continue-on-error: true
+        run: |
+          sed "s#^#$LIVE#" /tmp/paths.txt | grep -v does-not-exist > /tmp/urls.txt
+          docker run --rm -v /tmp:/in lycheeverse/lychee:latest --no-progress --format json --max-concurrency 4 \
+            --accept '200..=299,403,429' --files-from /in/urls.txt > out/lychee.json || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: security, path: out, retention-days: 14 }
+
+  report:
+    needs: [pages, security]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: art }
+      - name: Join results
+        run: |
+          mkdir -p res/live res/build
+          for d in art/pages-*; do cp -r "$d"/* res/ 2>/dev/null || true; done
+          cp art/security/* res/ 2>/dev/null || true
+          python 00-hq/quality/scorecard/report.py res > res/SCORECARD.md
+          # The repo is public, so the run page shows scores only; findings (some are security) stay in the 7-day artifact.
+          sed -n '1,/^\*\*Findings/p' res/SCORECARD.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with: { name: scorecard-report, path: res, retention-days: 7 }

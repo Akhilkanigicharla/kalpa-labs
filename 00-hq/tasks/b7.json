@@ -860,24 +860,24 @@
   "owner": "Oracle",
   "title": "Research desk: company figures and filings for the 5 paper names",
   "details": "Read the fact sheet (A486). For each name write up to 3 short bullets: what the figures say (P/E, growth, margin), the next results date, and any NSE filing listed, with its link. Say 'no new filing' when the sheet has none. Use only facts in the sheet; mark anything else UNVERIFIED. Never say buy, sell or hold. End with the line: Paper research for Akhil's own use, not advice.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "07-trading/research/desk/latest.md"
   ],
   "created": "2026-12-23T00:00:00Z",
   "recurring": "desk-fundamentals",
-  "updated": "2026-12-22T20:44:40Z",
+  "updated": "2026-12-22T21:32:11Z",
   "kind": "reasoning",
-  "model": "openai/gpt-oss-120b",
-  "vmodel": "qwen/qwen3.8-27b",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "gemini-3.5-flash-lite",
   "scores": {
    "accuracy": 5,
-   "usefulness": 4,
-   "complete": 3,
+   "usefulness": 5,
+   "complete": 5,
    "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- Add price and 200-day average data for all 5 names (present in repo, missing in draft).\n- Include the base rate test summary (A485) found in the repo file.\n- Add the \"Tested base rate\" context to make the research desk complete per source."
+  "output": "00-hq/knowledge/R-b7-desk-fundamentals-20261223.md"
  },
  {
   "id": "R-b7-desk-news-20261223",
@@ -886,14 +886,23 @@
   "owner": "Oracle",
   "title": "Research desk: bull and bear points for the 5 paper names",
   "details": "Read the fact sheet (A486). For each name give one bull point and one bear point that follow from the sheet's figures, filings or headlines (give the link for each news fact), and any dated event in the next 30 days. If the sheet has no news for a name, say so in 3 words. Use only facts in the sheet; mark anything else UNVERIFIED. Never say buy, sell or hold. End with the line: Paper research for Akhil's own use, not advice.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "07-trading/research/desk/latest.md"
   ],
   "created": "2026-12-23T00:00:00Z",
   "recurring": "desk-news",
-  "updated": "2026-12-22T20:45:55Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-22T21:34:20Z",
+  "kind": "reasoning",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b7-desk-news-20261223.md"
  },
  {
   "id": "R-b7-desk-technicals-20261223",

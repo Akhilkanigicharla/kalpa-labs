@@ -332,27 +332,33 @@
   "world": "b7",
   "priority": "P2",
   "owner": "Trading",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-03T10:30:00Z",
   "context_chars": 5000,
   "title": "A297 explainer: why no momentum ETF agent yet (English + Telugu)",
   "details": "Read 07-trading/research/momentum-etf-a297-2026-12-03.md. Write a 6-line plain-English note for a beginner: what a momentum ETF is, what TER and tracking error mean (one line each), which ETF is cheapest and why, why the gate said no (too little history), when to look again. Then the same in Telugu script. Use only numbers in the note. Paper research, no tips.",
   "updated": "2026-12-05T10:24:31Z",
-  "output": "00-hq/knowledge/K206.md"
+  "output": "00-hq/knowledge/K206.md",
+  "reviewed": "2026-12-22T22:26:21Z",
+  "review_note": "free editor (openai/gpt-oss-120b): The draft contains placeholder and unverified information instead of concrete facts from the specified research file.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K224",
   "world": "b7",
   "priority": "P2",
   "owner": "Trading",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-05T10:00:00Z",
   "context_chars": 6000,
   "title": "A361 explainer: what trading costs do to the gold bot (English + Telugu)",
   "details": "Read 07-trading/research/validation/cost-check-2026-12-05.md. Write 6 plain-English lines for a beginner: what spread, commission and swap are (one line each), what the bot's cost model assumes ($1.00 per ounce round trip), what was measured ($0.44-0.52), and at what cost the bot stops working ($1.75-2.00). Then the same in Telugu script. Only numbers from the report. Demo research, no tips.",
   "updated": "2026-12-05T10:52:26Z",
   "tries": 1,
-  "output": "00-hq/knowledge/K224.md"
+  "output": "00-hq/knowledge/K224.md",
+  "reviewed": "2026-12-22T22:26:21Z",
+  "review_note": "free editor (gemma-4-26b-a4b-it): The draft combines the measured cost and the stop-working cost into one line instead of providing the requested 6 separate lines.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K225",
@@ -374,7 +380,7 @@
   "id": "K227",
   "world": "b7",
   "priority": "P2",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-05T13:00:00Z",
   "context_chars": 8000,
   "owner": "Trading",
@@ -383,13 +389,16 @@
   "details": "List every RBI MPC policy decision date, India CPI release date and US FOMC decision date from Jan 2015 to Nov 2026. One row each: date (YYYY-MM-DD) | event | source 1 URL | source 2 URL. Official sites first (rbi.org.in, mospi.gov.in, federalreserve.gov). If you cannot find two sources write 'unverified'. Do not guess dates. Paper research only, no tips.",
   "updated": "2026-12-05T11:37:31Z",
   "tries": 1,
-  "output": "00-hq/knowledge/K227.md"
+  "output": "00-hq/knowledge/K227.md",
+  "reviewed": "2026-12-22T22:26:21Z",
+  "review_note": "free editor (gemini-3.5-flash-lite): The draft is incomplete as it only lists a partial set of dates up to 2017 while the task requires coverage through Nov 2026.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K228",
   "world": "b7",
   "priority": "P2",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-05T13:00:00Z",
   "context_chars": 8000,
   "owner": "Trading",
@@ -397,7 +406,10 @@
   "details": "Find sources of NSE stock/index intraday bars (5-minute to 1-hour) covering at least 3 years that are free (no card, no trial credit) and whose terms allow personal research use. For each: name | URL | bar size | years covered | free limits | terms quote allowing or forbidding download | second source confirming. Exclude scraping of NSE website pages. Write 'unverified' where a fact has only one source.",
   "updated": "2026-12-05T11:55:36Z",
   "tries": 1,
-  "output": "00-hq/knowledge/K228.md"
+  "output": "00-hq/knowledge/K228.md",
+  "reviewed": "2026-12-22T22:26:21Z",
+  "review_note": "free editor dropped (qwen/qwen3.8-27b): The draft contains no verified facts, URLs, or terms, making it an empty list of placeholders that fails to provide the requested research data.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K236",
@@ -784,7 +796,7 @@
   "owner": "Oracle",
   "title": "Research desk: company figures and filings for the 5 paper names",
   "details": "Read the fact sheet (A486). For each name write up to 3 short bullets: what the figures say (P/E, growth, margin), the next results date, and any NSE filing listed, with its link. Say 'no new filing' when the sheet has none. Use only facts in the sheet; mark anything else UNVERIFIED. Never say buy, sell or hold. End with the line: Paper research for Akhil's own use, not advice.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "07-trading/research/desk/latest.md"
   ],
@@ -800,7 +812,10 @@
    "complete": 5,
    "rules": 4
   },
-  "output": "00-hq/knowledge/R-b7-desk-fundamentals-20261222.md"
+  "output": "00-hq/knowledge/R-b7-desk-fundamentals-20261222.md",
+  "reviewed": "2026-12-22T21:34:45Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b7-desk-fundamentals-20261223)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b7-desk-news-20261222",
@@ -809,7 +824,7 @@
   "owner": "Oracle",
   "title": "Research desk: bull and bear points for the 5 paper names",
   "details": "Read the fact sheet (A486). For each name give one bull point and one bear point that follow from the sheet's figures, filings or headlines (give the link for each news fact), and any dated event in the next 30 days. If the sheet has no news for a name, say so in 3 words. Use only facts in the sheet; mark anything else UNVERIFIED. Never say buy, sell or hold. End with the line: Paper research for Akhil's own use, not advice.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "07-trading/research/desk/latest.md"
   ],
@@ -826,7 +841,10 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/R-b7-desk-news-20261222.md"
+  "output": "00-hq/knowledge/R-b7-desk-news-20261222.md",
+  "reviewed": "2026-12-22T21:34:45Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b7-desk-news-20261223)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b7-desk-technicals-20261222",
@@ -835,7 +853,7 @@
   "owner": "Trading",
   "title": "Research desk: trend facts for the 5 paper names",
   "details": "Read the fact sheet (A486). For each name state the trend in one line (above or below the 200-day average, average rising or falling, 1- and 3-month change, distance from the 1-year high). Then one line for the list: how many names are above a rising average. Quote the sheet's tested base rate once and say it is past data, not a forecast. Do not use a 'momentum reset' entry rule: it failed its test (A485). Use only facts in the sheet; mark anything else UNVERIFIED. Never say buy, sell or hold. End with the line: Paper research for Akhil's own use, not advice.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "07-trading/research/desk/latest.md"
   ],
@@ -851,7 +869,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b7-desk-technicals-20261222.md"
+  "output": "00-hq/knowledge/R-b7-desk-technicals-20261222.md",
+  "reviewed": "2026-12-22T21:47:01Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b7-desk-technicals-20261223)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b7-desk-fundamentals-20261223",
@@ -860,24 +881,24 @@
   "owner": "Oracle",
   "title": "Research desk: company figures and filings for the 5 paper names",
   "details": "Read the fact sheet (A486). For each name write up to 3 short bullets: what the figures say (P/E, growth, margin), the next results date, and any NSE filing listed, with its link. Say 'no new filing' when the sheet has none. Use only facts in the sheet; mark anything else UNVERIFIED. Never say buy, sell or hold. End with the line: Paper research for Akhil's own use, not advice.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "07-trading/research/desk/latest.md"
   ],
   "created": "2026-12-23T00:00:00Z",
   "recurring": "desk-fundamentals",
-  "updated": "2026-12-22T20:44:40Z",
+  "updated": "2026-12-22T21:32:11Z",
   "kind": "reasoning",
-  "model": "openai/gpt-oss-120b",
-  "vmodel": "qwen/qwen3.8-27b",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "gemini-3.5-flash-lite",
   "scores": {
    "accuracy": 5,
-   "usefulness": 4,
-   "complete": 3,
+   "usefulness": 5,
+   "complete": 5,
    "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- Add price and 200-day average data for all 5 names (present in repo, missing in draft).\n- Include the base rate test summary (A485) found in the repo file.\n- Add the \"Tested base rate\" context to make the research desk complete per source."
+  "output": "00-hq/knowledge/R-b7-desk-fundamentals-20261223.md"
  },
  {
   "id": "R-b7-desk-news-20261223",
@@ -886,14 +907,23 @@
   "owner": "Oracle",
   "title": "Research desk: bull and bear points for the 5 paper names",
   "details": "Read the fact sheet (A486). For each name give one bull point and one bear point that follow from the sheet's figures, filings or headlines (give the link for each news fact), and any dated event in the next 30 days. If the sheet has no news for a name, say so in 3 words. Use only facts in the sheet; mark anything else UNVERIFIED. Never say buy, sell or hold. End with the line: Paper research for Akhil's own use, not advice.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "07-trading/research/desk/latest.md"
   ],
   "created": "2026-12-23T00:00:00Z",
   "recurring": "desk-news",
-  "updated": "2026-12-22T20:45:55Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-22T21:34:20Z",
+  "kind": "reasoning",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b7-desk-news-20261223.md"
  },
  {
   "id": "R-b7-desk-technicals-20261223",
@@ -902,11 +932,22 @@
   "owner": "Trading",
   "title": "Research desk: trend facts for the 5 paper names",
   "details": "Read the fact sheet (A486). For each name state the trend in one line (above or below the 200-day average, average rising or falling, 1- and 3-month change, distance from the 1-year high). Then one line for the list: how many names are above a rising average. Quote the sheet's tested base rate once and say it is past data, not a forecast. Do not use a 'momentum reset' entry rule: it failed its test (A485). Use only facts in the sheet; mark anything else UNVERIFIED. Never say buy, sell or hold. End with the line: Paper research for Akhil's own use, not advice.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "07-trading/research/desk/latest.md"
   ],
   "created": "2026-12-23T00:00:00Z",
-  "recurring": "desk-technicals"
+  "recurring": "desk-technicals",
+  "updated": "2026-12-22T21:41:51Z",
+  "kind": "reasoning",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b7-desk-technicals-20261223.md"
  }
 ]

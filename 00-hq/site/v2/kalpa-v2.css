@@ -73,4 +73,4 @@ html .kshow figcaption{order:-1;font-size:15px;font-weight:600;letter-spacing:-.
 @media (prefers-color-scheme:dark){html .kshow{background:linear-gradient(160deg,#16261A,#0F1A12)}html .kshow figcaption{color:#EEF1EC}}
 
 /* Keep a button that scrolls into view clear of the host's corner badge (tap sweep, 22 Dec 2026) */
-html:root{scroll-padding-bottom:88px}
+html:root{scroll-padding-bottom:96px}

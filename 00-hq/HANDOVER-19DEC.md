@@ -187,8 +187,10 @@ $9,111, green days 38.5% vs 38.1%; the ensemble brain lifts green days to 40.6% 
 Akhil's yes before it replaces v1.8 on the demo.
 
 ## UI v2 (22 Dec 2026, draft PR 175, branch ui-v2-global-skin)
-State: Akhil said "Not yet" (22 Dec, 18:51 IST) to the new home replacing the current one. Keep PR 175 as a draft; do not merge,
-do not swap `/v2-home/` in, do not restyle more pages until he asks.
+State: Akhil first said "Not yet", then "replace it" (22 Dec, 18:52 IST). The new home is now `00-hq/site/index.html` in PR 175;
+the old BotBhai home (live chat, signup form) moved to `/botbhai/` and every link to its sections now points there.
+Kit shop got a real tracker screen (built by 03-kits/shop/build_shop.py, copied to site/kits). Still a draft: do not merge.
+Next pages, one at a time, in the same style: one kit page, Map Story, BotBhai add-ons.
 In the PR: `00-hq/site/v2/kalpa-v2.css` (Geist OFL skin on every site page) and `00-hq/site/v2-home/` (new home preview,
 noindex, in test_seo PRIVATE). Scores and next steps: `00-hq/design/V2-SKIN-2026-12-22.md`. Pictures:
 `/mnt/project-files/kalpa-ui-2026-12-22/`. Lighthouse CLS on index.html fixed (hero content-visibility made visible).

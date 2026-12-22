@@ -600,7 +600,7 @@
   "status": "todo",
   "created": "2026-12-23T00:00:00Z",
   "source_task": "C89",
-  "updated": "2026-12-22T21:30:34Z",
+  "updated": "2026-12-22T21:41:51Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "@cf/openai/gpt-oss-20b",
   "scores": {
@@ -609,7 +609,7 @@
    "complete": 2,
    "rules": 5
   },
-  "tries": 1,
-  "vigil_notes": "FIX:  \n- Add a clear recommendation on where to run the Agent Engine.  \n- Include next‑step actions (e.g., check HF Docker pricing, set up private Spaces, test Render n8n values).  \n- Provide a concise phone‑friendly script (bullet‑point format).  \n- Clarify that HF Docker Spaces now charges but the exact cost is not specified.  \n- Confirm that no pricing details or sales language are included."
+  "tries": 2,
+  "vigil_notes": "**Decision Brief – C89: HQ – Agent Engine Hosting (n8n + Activepieces)**  \n*Phone call with Hug – 5 min*\n\n**Context**  \n- The Agent Engine (n8n + Activepieces) is currently deployed on two private Hugging Face Spaces.  \n- `00-hq/ROADMAP.md#L563-L563` notes that “HF now charges for Docker Spaces” (C79).  \n- The setup re‑uses Render’s n8n values (per the same roadmap line).  \n\n**Options**  \n\n| Option | What it means | Key facts | Unknowns |\n|--------|---------------|-----------|----------|\n| **A. Keep private HF Spaces** | Continue as‑is; pay whatever HF Docker Space charges. | HF Spaces are free *until* the new charge; n8n values are already configured. | Exact cost per space (not in repo). |\n| **B. Move Agent Engine to Render** | Host the Agent Engine on Render (where n8n already runs). | Render’s n8n values are reused; no explicit cost mentioned in repo. | Whether Render can host the Agent Engine without extra cost; any limits. |\n| **C. Host locally or on another platform** | Run the Agent Engine on a local machine or a different cloud provider. | No repo data on alternatives. | Costs, scalability, maintenance. |\n\n**Recommendation**  \n- **Proceed with Option A** for the short term: keep the Agent Engine on private HF Spaces.  \n- **Action items**:  \n  1. Verify the current Docker Space pricing directly on the Hugging Face dashboard.  \n  2. If the cost is acceptable, continue; if not, evaluate Option B by checking Render’s capacity and any associated fees.  \n  3. Document the "
  }
 ]

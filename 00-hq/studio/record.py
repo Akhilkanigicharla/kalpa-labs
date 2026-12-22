@@ -2,7 +2,7 @@
 
 The first reel was only text on coloured cards (Akhil, 22 Dec 2026: "nothing to view just text"). A buyer should see the
 app itself. This serves the built tracker (03-kits/tracker-app/dist, run build.py first) on localhost, opens it as a
-390x844 phone at 2x, and records one short clip per scene: welcome with the language buttons, ticking tasks on Today,
+390x844 phone at 2x, and records one short clip per scene with Chrome's screencast at 2x: welcome with the language buttons, ticking tasks on Today,
 opening a subject on Progress, and the Today screen in Telugu. Sample progress only; no real student's data.
 
     python3 00-hq/studio/record.py --exam tg-tet --out out/footage     -> out/footage/<scene>.webm + footage.json
@@ -10,12 +10,14 @@ opening a subject on Progress, and the Today screen in Telugu. Sample progress o
 from __future__ import annotations
 
 import argparse
+import base64
 import functools
 import http.server
 import json
 import os
 import pathlib
 import shutil
+import subprocess
 import sys
 import threading
 import time
@@ -57,13 +59,12 @@ def record(exam: str, out: pathlib.Path) -> dict:
     meta = {"exam": exam, "size": [W * DSF, H * DSF], "clips": {}}
 
     def clip(name: str, lang: str | None, steps):
+        """Chrome's own screencast at device pixels (crisp 2x frames; Playwright's video file is 1x and padded)."""
         ctx = b.new_context(viewport={"width": W, "height": H}, device_scale_factor=DSF, is_mobile=True, has_touch=True,
-                            color_scheme="light", service_workers="block", locale="en-IN",
-                            record_video_dir=str(out / "_raw"), record_video_size={"width": W * DSF, "height": H * DSF})
+                            color_scheme="light", service_workers="block", locale="en-IN")
         pg = ctx.new_page()
         pg.clock.install(time="2026-12-22T09:00:00")
-        t0 = time.monotonic()
-        if lang:  # open once to set the saved plan, then reload so the first frame we keep is the real screen
+        if lang:  # set the saved plan, then reload so recording starts on the real screen
             pg.goto(url)
             pg.evaluate("([k, s]) => localStorage.setItem(k, s)", [key, json.dumps(sample(exam, lang))])
             pg.reload()
@@ -71,15 +72,41 @@ def record(exam: str, out: pathlib.Path) -> dict:
         else:
             pg.goto(url)
             pg.wait_for_selector(".welcome .btn")
-        pg.wait_for_timeout(250)
-        start = time.monotonic() - t0
+        pg.wait_for_timeout(300)
+        frames, folder = [], out / f"_{name}"
+        folder.mkdir(parents=True, exist_ok=True)
+        cdp = ctx.new_cdp_session(pg)
+
+        def on_frame(ev):
+            p = folder / f"{len(frames):05d}.jpg"
+            p.write_bytes(base64.b64decode(ev["data"]))
+            frames.append((p, ev["metadata"]["timestamp"]))
+            cdp.send("Page.screencastFrameAck", {"sessionId": ev["sessionId"]})
+        cdp.on("Page.screencastFrame", on_frame)
+        cdp.send("Page.startScreencast", {"format": "jpeg", "quality": 92, "maxWidth": W * DSF, "maxHeight": H * DSF,
+                                          "everyNthFrame": 1})
+        pg.wait_for_timeout(400)
         steps(pg)
-        end = time.monotonic() - t0
-        video = pg.video.path()
+        pg.wait_for_timeout(300)
+        cdp.send("Page.stopScreencast")
+        end_ts = time.time()
         ctx.close()
-        dst = out / f"{name}.webm"
-        shutil.move(video, dst)
-        meta["clips"][name] = {"file": dst.name, "start": round(start, 2), "end": round(end, 2)}
+        if not frames:
+            raise RuntimeError(f"no screencast frames for {name}")
+        # frames arrive only when the screen changes: hold each one until the next (variable frame rate -> 30 fps)
+        lst = folder / "list.txt"
+        with open(lst, "w") as f:
+            for k, (p, ts) in enumerate(frames):
+                nxt = frames[k + 1][1] if k + 1 < len(frames) else max(ts + 0.5, min(end_ts, ts + 2.0))
+                f.write(f"file '{p.name}'\nduration {max(0.02, nxt - ts):.3f}\n")
+            f.write(f"file '{frames[-1][0].name}'\n")
+        dst = out / f"{name}.mp4"
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst),
+                        "-vf", f"scale={W * DSF}:{H * DSF}:flags=lanczos,fps=30,format=yuv420p", "-c:v", "libx264",
+                        "-crf", "16", "-preset", "medium", str(dst)], check=True)
+        shutil.rmtree(folder, ignore_errors=True)
+        total = frames[-1][1] - frames[0][1] + 0.5
+        meta["clips"][name] = {"file": dst.name, "start": 0.0, "end": round(total, 2), "frames": len(frames)}
 
     def welcome(pg):
         pg.wait_for_timeout(900)
@@ -122,7 +149,6 @@ def record(exam: str, out: pathlib.Path) -> dict:
         clip("telugu", "te", telugu)
         b.close()
     srv.shutdown()
-    shutil.rmtree(out / "_raw", ignore_errors=True)
     (out / "footage.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
     return meta
 

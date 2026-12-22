@@ -24,8 +24,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from studio import CREAM, DARK, GREEN, font, wrap  # noqa: E402
 
 W, H, FPS = 1080, 1920, 30
-SCREEN_W, SCREEN_H = 576, 1246           # 390x844 phone, scaled
-PHONE_X, PHONE_Y = (W - SCREEN_W) // 2, 470
+SCREEN_W, SCREEN_H = 660, 1428           # 390x844 phone at 1.69x; runs off the bottom edge like a hand-held phone
+PHONE_X, PHONE_Y = (W - SCREEN_W) // 2, 440
 LIGHT = (143, 203, 140)
 XF = 0.3                                 # cross-fade between scenes (s)
 LEAD, TAIL = 0.35, 0.55                  # silence before and after each voice line
@@ -50,6 +50,19 @@ def background(path):
     glow = glow.filter(ImageFilter.GaussianBlur(160))
     im = Image.composite(Image.new("RGB", (W, H), (47, 106, 58)), im, glow)
     im.save(path)
+
+
+def app_backdrop(footage_dir, footage, path):
+    """Hook and call-to-action scenes sit on the real app, blurred and darkened, instead of an empty gradient."""
+    c = footage["clips"].get("today") or next(iter(footage["clips"].values()))
+    frame = path + ".raw.png"
+    run(["ffmpeg", "-loglevel", "error", "-y", "-ss", "1.0", "-i", os.path.join(footage_dir, c["file"]), "-frames:v", "1", frame])
+    im = Image.open(frame).convert("RGB")
+    scale = max(W / im.width, H / im.height)
+    im = im.resize((int(im.width * scale) + 1, int(im.height * scale) + 1)).crop((0, 0, W, H))
+    im = im.filter(ImageFilter.GaussianBlur(26))
+    shade = Image.new("RGB", (W, H), (12, 22, 15))
+    Image.blend(im, shade, 0.72).save(path)
 
 
 def phone_parts(mask_path, bezel_path):
@@ -85,8 +98,6 @@ def title_pngs(text, prefix, big=88):
         x = (W - dd.textlength(line, font=f)) / 2
         dd.text((x + 3, 5), line, font=f, fill=(0, 0, 0, 120))
         dd.text((x, 0), line, font=f, fill=(255, 255, 255, 255))
-        if k == len(lines) - 1:
-            dd.rounded_rectangle([W // 2 - 60, lh + 22, W // 2 + 60, lh + 32], 5, fill=LIGHT + (255,))
         p = f"{prefix}-{k}.png"
         im.save(p)
         paths.append(p)
@@ -106,14 +117,17 @@ def caption_png(text, path):
 
 
 def cta_png(link, path):
-    im = Image.new("RGBA", (W, 420), (0, 0, 0, 0))
+    im = Image.new("RGBA", (W, 520), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    f = font(link, 54)
+    f = font(link, 50)
     tw = d.textlength(link, font=f)
-    d.rounded_rectangle([(W - tw) / 2 - 44, 40, (W + tw) / 2 + 44, 150], 55, fill=CREAM + (255,))
-    d.text(((W - tw) / 2, 62), link, font=f, fill=DARK)
-    b = font("Kalpa Labs", 46)
-    d.text(((W - d.textlength("Kalpa Labs", font=b)) / 2, 300), "Kalpa Labs", font=b, fill=LIGHT + (255,))
+    d.rounded_rectangle([(W - tw) / 2 - 50, 40, (W + tw) / 2 + 50, 150], 55, fill=(47, 106, 58, 255))
+    d.text(((W - tw) / 2, 66), link, font=f, fill=(255, 255, 255, 255))
+    sub = "Free · No sign-up · Telugu, English, Hindi"
+    sf = font(sub, 36)
+    d.text(((W - d.textlength(sub, font=sf)) / 2, 190), sub, font=sf, fill=(225, 232, 226, 255))
+    b = font("Kalpa Labs", 64)
+    d.text(((W - d.textlength("Kalpa Labs", font=b)) / 2, 380), "Kalpa Labs", font=b, fill=(255, 255, 255, 255))
     im.save(path)
 
 
@@ -136,7 +150,8 @@ def caption_times(text, start, seconds):
     t, res = start, []
     for p in parts:
         d = seconds * (len(p) + 3) / total
-        res.append((p.strip(",;:"), round(t, 2), round(t + d, 2)))
+        c = p.strip(",;:.")
+        res.append((c[:1].upper() + c[1:], round(t, 2), round(t + d, 2)))
         t += d
     return res
 
@@ -157,9 +172,11 @@ def scene_video(s, tmp, footage_dir, footage, promo):
     bg, mask, bezel = (os.path.join(tmp, n) for n in ("bg.png", "mask.png", "bezel.png"))
     big = 112 if s["kind"] != "footage" else 78
     tps, lh = title_pngs(s["title"], os.path.join(tmp, f"t-{i}"), big)
+    if s["kind"] != "footage":
+        bg = os.path.join(tmp, "app-bg.png")
     inputs = ["-loop", "1", "-t", f"{dur}", "-i", bg]
     fc, last, n = [f"[0:v]scale={W * 1.06:.0f}:-2,zoompan=z='1+0.0004*on':d=1:s={W}x{H}:fps={FPS},setsar=1,format=rgba[base]"], "base", 1
-    ty = 150 if s["kind"] == "footage" else 620
+    ty = 140 if s["kind"] == "footage" else 600
     if s["kind"] == "footage":
         c = footage["clips"][s["footage"]]
         inputs += ["-ss", f"{c['start']}", "-i", os.path.join(footage_dir, c["file"]), "-loop", "1", "-i", mask,
@@ -189,7 +206,7 @@ def scene_video(s, tmp, footage_dir, footage, promo):
         cpath = os.path.join(tmp, f"c-{i}-{k}.png")
         cw = caption_png(txt, cpath)
         inputs += ["-loop", "1", "-i", cpath]
-        cy = 1480
+        cy = 1560
         fc += [f"[{n}:v]format=rgba,trim=0:{dur},setpts=PTS-STARTPTS[c{k}]",
                f"[{last}][c{k}]overlay=x={(W - cw) // 2}:y={cy}:enable='between(t,{a},{b})'[k{k}]"]
         last, n = f"k{k}", n + 1
@@ -245,6 +262,7 @@ def build(promo_path, footage_dir, voice_dir, out, music=None, music_credit=None
     voice = json.load(open(os.path.join(voice_dir, "voice.json"), encoding="utf-8"))
     tmp = tempfile.mkdtemp(prefix="promo-")
     background(os.path.join(tmp, "bg.png"))
+    app_backdrop(footage_dir, footage, os.path.join(tmp, "app-bg.png"))
     bzoff = phone_parts(os.path.join(tmp, "mask.png"), os.path.join(tmp, "bezel.png"))
     scenes, total = plan(promo, voice, footage)
     parts, captions = [], []

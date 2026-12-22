@@ -17,7 +17,7 @@ permissions:
   contents: read
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # Playwright 1.56 has Chromium for 24.04, not 26.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
@@ -30,7 +30,7 @@ jobs:
   post:
     if: github.event_name != 'push'
     needs: test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # Playwright 1.56 has Chromium for 24.04, not 26.04
     timeout-minutes: 10
     permissions:
       contents: write   # only to commit state.json (duplicate guard) after a live run

@@ -256,7 +256,7 @@ def page(path, title, desc, h1, te, lead, body, ld):
 </main>
 <footer><div class="wrap"><ul aria-label="Footer"><li><a href="/">Kalpa Labs home</a></li><li><a href="{HUB}">All add-ons</a></li><li><a href="/privacy">Privacy notice</a></li><li><a href="/terms">Terms</a></li><li><a href="/refunds">Refunds</a></li><li><a href="/cookies">Cookies</a></li></ul>
 <p class="note">Questions or help: <a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a>. We use your number only to reply to your request.</p>
-<p class="note">Kalpa Labs, Hyderabad · Udyam UDYAM-TS-02-0382711. BotBhai is for salons, gyms and real estate agents.</p></div></footer>
+<p class="note">© 2026 Kalpa Labs, Hyderabad · Udyam UDYAM-TS-02-0382711. BotBhai is for salons, gyms and real estate agents.</p></div></footer>
 </body></html>
 """
 

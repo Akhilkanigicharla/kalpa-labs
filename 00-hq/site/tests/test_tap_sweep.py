@@ -43,6 +43,10 @@ def sweep(page):
     els = page.locator("a:visible, button:visible, input:visible, select:visible, textarea:visible")
     for i in range(els.count()):
         e = els.nth(i)
+        skip = e.evaluate("el=>el.tagName==='A'&&el.classList.contains('skip')&&(el.getAttribute('href')||'').startsWith('#')")
+        if skip:
+            e.focus()  # a skip link shows only when focused (launch-exposure row 15): test it the way a keyboard user meets it
+            page.wait_for_timeout(60)
         try:
             e.scroll_into_view_if_needed(timeout=2000)
         except Exception:
@@ -67,6 +71,8 @@ def sweep(page):
         if (bb["height"] < MIN and e.evaluate("el=>['A','BUTTON'].includes(el.tagName)")
                 and not e.evaluate(INLINE_JS)):
             bad.append(f"small: {label!r} {int(bb['width'])}x{int(bb['height'])}px")
+        if skip:
+            e.evaluate("el=>el.blur()")
     return bad
 
 

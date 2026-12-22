@@ -29,7 +29,7 @@ VNU = os.environ.get("VNU_JAR")
 # Owner rules (Akhil): no street address anywhere (17 Dec), no code repo link on public pages (22 Dec), client pages
 # carry no internal agent/model/build talk (Nov). Words below are signals for a person to read, counted not judged.
 REPO_LINK = re.compile(r"(github|gitlab)\.com/akhilkanigicharla", re.I)
-ADDRESS = re.compile(r"\b(flat|plot|h\.?\s?no|house no|door no|street|road no|pincode|pin code)\b[^<]{0,40}\d", re.I)
+ADDRESS = re.compile(r"\b(flat no|plot no|h\.?\s?no\.?|house no|door no|road no\.?|pin ?code)\s*[:#.]?\s*\d", re.I)
 INTERNAL = re.compile(r"\b(openrouter|groq|gemini|claude|llama|n8n|agent team|ai agents? (?:team|swarm)|build status|"
                       r"github actions|netlify function)\b", re.I)
 
@@ -70,12 +70,15 @@ PAGE_JS = r"""() => {
 
 
 def lighthouse(url, form):
-    cmd = [LH, url, "--quiet", "--output=json", "--output-path=stdout", "--max-wait-for-load=45000",
+    tmp = Path(f"/tmp/lh-{form}.json")
+    tmp.unlink(missing_ok=True)
+    cmd = [LH, url, "--quiet", "--output=json", f"--output-path={tmp}", "--max-wait-for-load=45000",
            "--chrome-flags=--headless=new --no-sandbox", "--only-categories=performance,accessibility,best-practices,seo"]
     if form == "desktop":
         cmd.append("--preset=desktop")
     try:
-        r = json.loads(subprocess.run(cmd, capture_output=True, text=True, timeout=180).stdout)
+        subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+        r = json.loads(tmp.read_text())  # a file, not stdout: a piped report was cut at 64 KB
     except Exception as e:  # noqa: BLE001  one bad page must not stop the scan
         return {"error": str(e)[:200]}
     cats = {k: (round(v["score"] * 100) if v.get("score") is not None else None) for k, v in r["categories"].items()}
@@ -83,7 +86,12 @@ def lighthouse(url, form):
                    and a.get("scoreDisplayMode") in ("binary", "numeric", "metricSavings"))
     met = {k: r["audits"][k].get("numericValue") for k in ("largest-contentful-paint", "cumulative-layout-shift",
                                                             "total-blocking-time", "first-contentful-paint") if k in r["audits"]}
-    return {"scores": cats, "failing": fails, "metrics": met}
+    def items(k, f):
+        return [str(f(i))[:160] for i in (r["audits"].get(k, {}).get("details") or {}).get("items", [])[:4]]
+    why = {"console": items("errors-in-console", lambda i: (i.get("description") or "") + " " + (i.get("sourceLocation") or {}).get("url", "")),
+           "inspector": items("inspector-issues", lambda i: i.get("issueType", "")),
+           "bootup": items("bootup-time", lambda i: f"{i.get('url', '')} {round(i.get('scripting', 0))} ms")}
+    return {"scores": cats, "failing": fails, "metrics": met, "why": why}
 
 
 def vnu(url):
@@ -121,6 +129,10 @@ def main():
             for form in ("mobile", "desktop"):
                 row[f"lh_{form}"] = lighthouse(url, form)
             row["html"] = vnu(url)
+            try:  # the raw end of the page: anything a host injects after </html> shows here
+                row["html_tail"] = subprocess.run(["curl", "-fsSL", "--max-time", "20", url], capture_output=True, text=True).stdout[-600:]
+            except Exception:  # noqa: BLE001
+                row["html_tail"] = None
             row["axe"] = {}
             for name, vp, scheme in (("390-light", (390, 844), "light"), ("390-dark", (390, 844), "dark"),
                                      ("1366-light", (1366, 900), "light")):

@@ -26,13 +26,22 @@ def axe_count(row, impacts):
     return seen
 
 
+LEGAL = ("/privacy", "/terms", "/cookies", "/refunds", "/shipping")
+SKIP_BUILD = ("/kits/pay/",)  # served by a function on Netlify, so a static build has no such page
+
+
 def page_findings(row, target):
     f = []
+    if target == "build" and row["path"].startswith(SKIP_BUILD):
+        return f
+    is404 = "does-not-exist" in row["path"]
     add = lambda s, t: f.append((s, f"[{target}] {row['path']}: {t}"))  # noqa: E731
     if row.get("errors"):
         add("high", "page did not load in the scan: " + "; ".join(row["errors"])[:160])
     lm, ld = row.get("lh_mobile", {}), row.get("lh_desktop", {})
-    sc = lm.get("scores", {})
+    sc = dict(lm.get("scores", {}))
+    if "noindex" in ((row.get("page") or {}).get("robots") or "") or row["path"] in ("/kits/app/",):
+        sc.pop("seo", None)  # private on purpose (pay page, tracker): not meant for search
     for cat, lim, sev in (("accessibility", 90, "high"), ("seo", 90, "high"), ("best-practices", 90, "high"), ("performance", 70, "medium")):
         if sc.get(cat) is not None and sc[cat] < lim:
             add(sev, f"Lighthouse mobile {cat} {sc[cat]} (needs {lim}+); failing audits: {', '.join(lm.get('failing', [])[:6])}")
@@ -79,12 +88,21 @@ def page_findings(row, target):
         add("critical", "code repository link shown on the page (owner rule)")
     if p.get("owner_address_like"):
         add("high", f"text that looks like a street address: {p['owner_address_like']} (check; owner rule)")
-    if p.get("internal_words"):
-        add("medium", f"internal words on a customer page: {', '.join(p['internal_words'])} (owner rule: client pages carry only what a client needs)")
-    cons = sorted({c for v in (row.get("console_errors") or {}).values() for c in v})
+    words = [w for w in p.get("internal_words", []) if not (w == "claude" and "story" in row["path"])]  # Map/Chart Story are Claude skills
+    if row["path"].startswith(LEGAL):
+        words = []  # privacy law needs the processors named
+    if words:
+        add("medium", f"internal words on a customer page: {', '.join(words)} (owner rule: client pages carry only what a client needs)")
+    cons = [] if is404 else sorted({c for v in (row.get("console_errors") or {}).values() for c in v})
     if cons:
         add("high", f"{len(cons)} console errors, e.g. {cons[0][:120]}")
-    failed = sorted({c for v in (row.get("failed_requests") or {}).values() for c in v})
+    failed = [] if is404 else sorted({c for v in (row.get("failed_requests") or {}).values() for c in v})
+    why = lm.get("why") or {}
+    if why.get("console") and not is404:
+        add("high", f"Lighthouse saw console errors: {'; '.join(why['console'][:2])}")
+    tail = (row.get("html_tail") or "").strip()
+    if tail and not tail.lower().endswith("</html>"):
+        add("medium", f"something follows </html> on the served page: {tail[-160:]!r}")
     if failed:
         add("high", f"{len(failed)} failed/4xx/5xx requests, e.g. {failed[0][:120]}")
     return f

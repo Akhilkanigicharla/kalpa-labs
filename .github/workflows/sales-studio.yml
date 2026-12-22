@@ -135,7 +135,7 @@ jobs:
       - name: Tools (ffmpeg, espeak-ng, Playwright, Chatterbox + Kokoro on CPU)
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg espeak-ng
-          pip install pillow==13.0.0 playwright==1.56.0
+          pip install pillow==13.0.0 playwright==1.56.0 openpyxl==3.1.5
           python -m playwright install --with-deps chromium
           pip install --extra-index-url https://download.pytorch.org/whl/cpu chatterbox-tts==0.1.7
           pip install --extra-index-url https://download.pytorch.org/whl/cpu kokoro==0.9.4 soundfile==0.13.1 || echo "kokoro not installed"

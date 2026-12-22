@@ -35,7 +35,8 @@ Done and pushed to draft PR 143:
 
 Left (need Akhil):
 9. **Name:** final store name (clashes: "Chat Vault – AI Chat Backup & Export", "ChatVault"). OpenAI's brand rules bar "ChatGPT"/"GPT" in the name.
-10. **Before going on sale:** a `/chat-vault/` product page with the store privacy policy (the pay page's "Back to AI Chat Vault" link points there), his "go", and PayPal keys for buyers abroad. Then flip `PAYMENTS_ON` in `lib/pro.ts` and `on_sale` in the catalog.
+10. ✅ (22 Dec) Product page `00-hq/site/chat-vault/` (draft banner + noindex, out of the sitemap), privacy notice section `/privacy#chat-vault` (store privacy policy URL), terms/refund/delivery rows (legal pages v1.1), legal read `LEGAL-READ.md`. SEO, legal-page, design and site tap checks pass.
+10a. **At launch (after his go):** remove the draft banner and noindex from `00-hq/site/chat-vault/index.html`, replace the two "opens soon" buttons with the store link and `/apps/pay/chatvault-*/` links, add the page to `sitemap.xml` and `llms.txt`, flip `PAYMENTS_ON` in `lib/pro.ts` and `on_sale` in the catalog (update the guard test), set PayPal keys for buyers abroad.
 11. **Store upload (laptop):** slot 2 of 2 (Tab Lifeboat has slot 1); only after his "go".
 
 ## 3. What runs without Claude

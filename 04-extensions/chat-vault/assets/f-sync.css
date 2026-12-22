@@ -1,0 +1,6 @@
+.f-sync-folder { margin: 0; }
+.f-sync-ok { color: var(--accent); }
+.f-sync-warn, .f-sync-bad { color: #9a4a1d; }
+.notice { border-left: 4px solid var(--gold); padding: 8px 12px; background: color-mix(in srgb, var(--gold) 10%, transparent); border-radius: 8px; }
+.notice ul { margin: 4px 0 0; padding-left: 1.2em; }
+main > section.card { margin-top: 16px; }

@@ -3770,7 +3770,7 @@
   "created": "2026-12-23T00:00:00Z",
   "recurring": "tip",
   "playbook": "marketing-content-creator",
-  "updated": "2026-12-22T21:43:14Z",
+  "updated": "2026-12-22T21:55:19Z",
   "last_error": "no model answered"
  },
  {
@@ -3780,13 +3780,24 @@
   "owner": "Kavi",
   "title": "Weekly: 5 buyer FAQs for the exam kits with answers from our docs",
   "details": "5 questions a student or parent asks before buying, each answered only from the docs (support email hustlerlobo29@gmail.com). Mark anything not in the docs as 'unknown'.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "03-kits/README.md",
    "03-kits/PLAN.md"
   ],
   "created": "2026-12-23T00:00:00Z",
-  "recurring": "faq"
+  "recurring": "faq",
+  "updated": "2026-12-22T21:57:52Z",
+  "kind": "copy",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "@cf/openai/gpt-oss-20b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b3-faq-20261223.md"
  },
  {
   "id": "R-b3-security-20261223",

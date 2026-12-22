@@ -38,10 +38,15 @@ describe("plans: weekly, monthly, lifetime", async () => {
   });
   it("price cards: week, month, lifetime in every currency; monthly saving computed from the shown prices", () => {
     expect(Object.keys(PRICES)).toEqual(["month", "year", "lifetime"]);   // 22 Dec 2026: weekly dropped, yearly added
-    expect([PRICES.month.usd, PRICES.year.usd, PRICES.lifetime.usd]).toEqual(["$4", "$36", "$19"]);   // Akhil's yes, 22 Dec 2026
-    expect([PRICES.month.eur, PRICES.year.eur, PRICES.lifetime.eur]).toEqual(["€4", "€36", "€19"]);
-    expect([PRICES.month.inr, PRICES.lifetime.inr]).toEqual(["₹149", "₹599"]);
-    expect(yearlySaving("$4", "$36")).toBe(25);
+    expect([PRICES.month.usd, PRICES.year.usd, PRICES.lifetime.usd]).toEqual(["$4", "$19", "$36"]);   // Akhil, 22 Dec 2026: "swap to $19 a year and $36 lifetime"
+    expect([PRICES.month.eur, PRICES.year.eur, PRICES.lifetime.eur]).toEqual(["€4", "€19", "€36"]);
+    expect([PRICES.month.inr, PRICES.year.inr, PRICES.lifetime.inr]).toEqual(["₹149", "₹599", "₹1,299"]);
+    for (const c of ["usd", "eur", "inr"] as const) {   // in every currency a year costs less than lifetime and less than 12 months
+      const n = (t: string) => Number(t.replace(/[^0-9.]/g, ""));
+      expect(n(PRICES.year[c])).toBeLessThan(n(PRICES.lifetime[c])); expect(n(PRICES.year[c])).toBeLessThan(12 * n(PRICES.month[c]));
+    }
+    expect(yearlySaving("$4", "$19")).toBe(60);
+    expect(yearlySaving("₹149", "₹599")).toBe(66);
     expect(yearlySaving("₹149", "₹1,299")).toBe(27);   // the comma in ₹1,299 is read as a thousands mark
     expect(yearlySaving("$1", "$20")).toBe(0);   // never a negative "saving"
     expect(yearlySaving("", "$3")).toBe(0);

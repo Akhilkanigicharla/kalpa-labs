@@ -2,7 +2,7 @@
 
 **What it is:** A Chrome extension that keeps backing up your tabs so they are never lost.
 **Status (13 Oct 2026):** Planned. Agent-only until another world frees a CEO day.
-**Price:** Free core (3 spaces); Pro $4 a month, $36 a year or $19 lifetime (₹149 / ₹1,299 proposed / ₹599), up to 12 spaces, USD prices decided 22 Dec 2026 (weekly plan dropped), not on sale yet (payment provider sign-up pending).
+**Price:** Free core (3 spaces); Pro $4 a month, $19 a year or $36 lifetime (₹149 / ₹599 / ₹1,299), up to 12 spaces, decided 22 Dec 2026 (weekly plan dropped), not on sale yet (payment provider sign-up pending).
 
 ## What's in this folder
 

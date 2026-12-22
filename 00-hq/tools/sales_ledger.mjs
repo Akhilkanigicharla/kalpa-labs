@@ -17,8 +17,8 @@ import { fileURLToPath } from "node:url";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const FN = join(HERE, "../site/netlify/functions");
 const KITS = JSON.parse(readFileSync(join(FN, "_kits/catalog.json"), "utf8")).items || {};
-// Tab Lifeboat prices Akhil said yes to on 22 Dec 2026 ($4 a month, $36 a year, $19 lifetime; weekly dropped), in cents.
-export const TLB_PRICE = { month: 400, year: 3600, lifetime: 1900 };
+// Tab Lifeboat prices Akhil set on 22 Dec 2026 ($4 a month, $19 a year, $36 lifetime; weekly dropped), in cents.
+export const TLB_PRICE = { month: 400, year: 1900, lifetime: 3600 };
 
 export function kitSale(rec) {
   if (!rec || rec.sale !== true || !rec.kit) return null;

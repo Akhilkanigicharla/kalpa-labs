@@ -57,7 +57,7 @@ TERMS = f"""
 <tr><td>Chart Story skill</td><td>₹299 or $9, one payment</td><td>An add-on skill for Claude that makes animated chart videos (bar chart races, line charts, columns), downloaded right after payment. It needs a paid Claude plan with code execution turned on.</td></tr>
 <tr><td>Map Story + Chart Story skills</td><td>₹499 or $15, one payment</td><td>Both add-on skills above together, each downloaded right after payment.</td></tr>
 <tr><td>Map Story video made for you</td><td>₹499 or $15 a video</td><td>One map video of 20 to 45 seconds made from the brief you write, on a private order page within 24 hours, with one free change</td></tr>
-<tr><td>Tab Lifeboat Pro</td><td>$4 (₹149) a month or $36 (₹1,299) a year, renewing until you cancel; or $19 (₹599) once for lifetime</td><td>Pro features in the extension; renewals and cancelling as in our refund and cancellation policy</td></tr>
+<tr><td>Tab Lifeboat Pro</td><td>$4 (₹149) a month or $19 (₹599) a year, renewing until you cancel; or $36 (₹1,299) once for lifetime</td><td>Pro features in the extension; renewals and cancelling as in our refund and cancellation policy</td></tr>
 </tbody>
 </table>
 <p>A product is on sale only when its page shows a working buy button. The price shown at checkout is the full price you pay. Kalpa Labs is not registered under GST, so no GST is added.</p>

@@ -17,7 +17,7 @@
 import { createHash } from "node:crypto";
 
 export const DAY = 864e5;
-export const KINDS = ["month", "year", "lifetime"];   // 22 Dec 2026: weekly dropped, yearly added ($4 / $36 / $19)
+export const KINDS = ["month", "year", "lifetime"];   // 22 Dec 2026: weekly dropped, yearly added ($4 a month / $19 a year / $36 lifetime)
 export const CURS = ["usd", "eur", "inr"];
 const ID_RE = /^[A-Za-z0-9_-]{4,64}$/;
 const enc = new TextEncoder();

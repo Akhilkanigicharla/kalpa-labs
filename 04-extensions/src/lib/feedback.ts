@@ -45,13 +45,13 @@ export const UNINSTALL_PAGE = "https://kalpalabs.dpdns.org/tab-lifeboat/uninstal
 /** v2.0 prices (Akhil 12 Dec 2026: weekly "like 2 or 1", monthly and lifetime). Approved by Akhil 12 Dec 2026 19:28 IST; month and lifetime
  *  lowered on his pick 12 Dec 2026 23:24 IST ("Keep week at $1.99": $2.99 a month, $12 lifetime, after the wide rival search); research
  *  in /mnt/project-files/tab-lifeboat-2/research/. INR for India, EUR across Europe, USD elsewhere. Order = the cards. */
-// Prices of 22 Dec 2026 (Akhil said yes to the USD prices in 00-hq/worldwide-readiness.md §3: $4 a month, $36 a year,
-// $19 lifetime, weekly plan dropped). Euro prices use the same numbers, as before. Rupee monthly and lifetime stay as
-// approved on 12 Dec (₹149, ₹599); the rupee yearly price ₹1,299 is a proposal waiting on his word.
+// Prices of 22 Dec 2026: Akhil's words, "swap to $19 a year and $36 lifetime change accordingly" (so a year always costs
+// less than lifetime). Weekly plan dropped. Euro prices use the same numbers. Rupees: ₹149 a month stays; yearly and
+// lifetime swapped the same way (₹599 a year, ₹1,299 lifetime).
 export const PRICES = {
   month: { usd: "$4", eur: "€4", inr: "₹149", per: "/month" },
-  year: { usd: "$36", eur: "€36", inr: "₹1,299", per: "/year" },
-  lifetime: { usd: "$19", eur: "€19", inr: "₹599", per: " once" },
+  year: { usd: "$19", eur: "€19", inr: "₹599", per: "/year" },
+  lifetime: { usd: "$36", eur: "€36", inr: "₹1,299", per: " once" },
 } as const;
 /** "Save N%" for the yearly card: one yearly payment against twelve monthly ones, from the shown currency's numbers. */
 export function yearlySaving(month: string, year: string): number {

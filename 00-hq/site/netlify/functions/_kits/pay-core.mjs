@@ -313,7 +313,7 @@ W.addEventListener("error",function(e){beacon(e&&e.target&&e.target.src?"script 
 function load(){try{var v=LS&&JSON.parse(LS.getItem(KEY)||"null");return v&&v.r&&v.r.razorpay_payment_id?v:null}catch(e){return null}}
 function save(v){try{LS&&LS.setItem(KEY,JSON.stringify(v))}catch(e){}}
 function say(t,cls){msg.className=cls||"";msg.textContent=t}
-function wait(){msg.className="";msg.innerHTML='<span class="skel" aria-hidden="true"></span><span class="mute"> Working…</span>'}
+function wait(){msg.className="";var sk=document.createElement("span"),mu=document.createElement("span");sk.className="skel";sk.setAttribute("aria-hidden","true");mu.className="mute";mu.textContent=" Working…";msg.replaceChildren(sk,mu)}
 function okEmail(){var v=em.value.trim();return /^[^\\s@<>()",;:]{1,64}@[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+$/.test(v)&&v.length<=254}
 function ready(){pay.disabled=(!pending&&(!age.checked||!okEmail()))||busy}
 function showForm(on){if(form)form.hidden=!on;if(another)another.hidden=on}

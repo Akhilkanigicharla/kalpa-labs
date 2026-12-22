@@ -2,6 +2,10 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-CEO-b5-20261222-3 · Legal check of CEO-b5-20261222-3 (b5): Telugu Deals channel post for today's calculator
+_2026-12-22T21:59:51Z · `00-hq/knowledge/L-CEO-b5-20261222-3.md`_
+- 1. P0 · L12 · "[CUELINKS_SHORT_URL] #ad" · Rule: Affiliate link must be disclosed upfront with the #ad tag · Fix: match = "match"
+
 ### L-R-b1-outreach-20261221 · Legal check of R-b1-outreach-20261221 (b1): Outreach drafts for BotBhai (first-10-customer
 _2026-12-22T01:51:13Z · `00-hq/knowledge/L-R-b1-outreach-20261221.md`_
 - 1. P0 · L7 · "Pilot ends soon" · Rule: Urgency claims must be true and dated · Fix: Replace with "Your 14-day pilot ends on [specific date]"

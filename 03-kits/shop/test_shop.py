@@ -130,6 +130,10 @@ def test_tap_sweep_390_light_and_dark(site):
                     pg = b.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, color_scheme=scheme)
                     errs = []
                     pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+                    # This static server has no Netlify functions: answer the public reviews call the way reviews.mjs does
+                    # before any review exists (200, empty list), so the page is swept as a buyer sees it today.
+                    pg.route("**/reviews/api/**", lambda r: r.fulfill(status=200, content_type="application/json",
+                                                                       body='{"count":0,"average":null,"reviews":[]}'))
                     pg.goto(url + path.removesuffix("index.html"), wait_until="load")
                     wide = pg.evaluate("document.documentElement.scrollWidth")
                     bad += [f"[{scheme}] {path}: {x}" for x in TAP.sweep(pg) + errs]

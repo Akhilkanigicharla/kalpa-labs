@@ -553,5 +553,46 @@
   },
   "tries": 2,
   "output": "00-hq/knowledge/D-C96.md"
+ },
+ {
+  "id": "D-C90",
+  "world": "advisory",
+  "priority": "P1",
+  "owner": "Mantri",
+  "playbook": "decision-brief",
+  "kind": "advice",
+  "title": "Decision brief for C90: b1 · (Akhil, decide, 2 min) Become a Meta WhatsApp Tech Provider so salons pay M",
+  "details": "Akhil's open decision C90 is the first file (ROADMAP.md line 674). Follow your SOP: data from the files only, bull vs bear, pre-mortem, then RECOMMEND / DON'T / INSUFFICIENT DATA. Advice only.",
+  "read": [
+   "00-hq/ROADMAP.md#L674-L674",
+   "01-botbhai/research/a3-leads-seo.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-23T00:00:00Z",
+  "source_task": "C90",
+  "updated": "2026-12-22T19:00:53Z",
+  "last_error": "no model answered"
+ },
+ {
+  "id": "D-C89",
+  "world": "advisory",
+  "priority": "P1",
+  "owner": "Mantri",
+  "playbook": "decision-brief",
+  "kind": "advice",
+  "title": "Decision brief for C89: HQ · Decide where the Agent Engine (n8n + Activepieces) runs (5 min, phone): Hug",
+  "details": "Akhil's open decision C89 is the first file (ROADMAP.md line 563). Follow your SOP: data from the files only, bull vs bear, pre-mortem, then RECOMMEND / DON'T / INSUFFICIENT DATA. Advice only.",
+  "read": [
+   "00-hq/ROADMAP.md#L563-L563",
+   "00-hq/audit/facts.md",
+   "00-hq/research/amazon-income-2026-12-22.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-23T00:00:00Z",
+  "source_task": "C89",
+  "updated": "2026-12-22T19:03:15Z",
+  "last_error": "vigil unavailable"
  }
 ]

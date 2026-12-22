@@ -72,7 +72,7 @@ def from_osm(world, city, osm_json=None, limit=200):
         seen.add(name.lower())
         addr = ", ".join(x for x in [t.get("addr:street"), t.get("addr:suburb"), t.get("addr:city")] if x)
         rows.append({"world": world, "name": name, "website": norm_url(t.get("website") or t.get("contact:website")),
-                     "phone": LF.phone_of(t), "email": t.get("email") or t.get("contact:email", ""),
+                     "phone": LF.phone_of(t)[0], "email": t.get("email") or t.get("contact:email", ""),
                      "category": t.get("shop") or t.get("amenity") or t.get("office") or t.get("craft") or t.get("leisure") or "",
                      "address": addr, "source": f"OpenStreetMap {el.get('type')}/{el.get('id')} (ODbL)"})
     rows.sort(key=lambda r: (not r["website"], r["name"]))  # sites first: we can qualify them

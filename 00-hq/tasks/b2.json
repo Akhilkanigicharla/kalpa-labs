@@ -548,7 +548,7 @@
   "owner": "Guard",
   "title": "Photo rules watch: which specs.json entries are unchecked or older than 6 months",
   "details": "List every entry in specs.json with verified:false or verified_on older than 6 months, with its verify_url and verify_also links, and the exact numbers a person must compare (size, head, background, upload limits). Table only. Do not change specs.json and do not guess numbers.",
-  "status": "review",
+  "status": "done",
   "read": [
    "02-jobcard/apps/photo-studio/specs.json"
   ],
@@ -566,6 +566,9 @@
    "rules": 5
   },
   "tries": 2,
-  "output": "00-hq/knowledge/R-b2-rules-watch-20261223.md"
+  "output": "00-hq/knowledge/R-b2-rules-watch-20261223.md",
+  "reviewed": "2026-12-22T22:00:16Z",
+  "review_note": "free editor accepted (qwen/qwen3.8-27b): The draft correctly identifies the unverified entries based on the provided data, strictly adheres to the rule against guessing numbers by marking them as UNVERIFIED, and presents the information in the requested table format.",
+  "closed_by": "closer (free models)"
  }
 ]

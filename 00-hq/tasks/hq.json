@@ -1557,7 +1557,7 @@
  {
   "world": "hq",
   "priority": "P2",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-06T00:50:00Z",
   "updated": "2026-12-06T00:50:46Z",
   "context_chars": 4000,
@@ -1571,7 +1571,10 @@
    "02-jobcard/design/load-pen-test.md"
   ],
   "output": "00-hq/knowledge/K240.md",
-  "min_items": 3
+  "min_items": 3,
+  "reviewed": "2026-12-22T22:00:16Z",
+  "review_note": "free editor (@cf/openai/gpt-oss-120b): The draft has incorrect ZAP alert URLs, may include extra or missing alerts, and likely exceeds the 350‑word limit, requiring correction.",
+  "closed_by": "closer (free models)"
  },
  {
   "world": "hq",
@@ -1593,7 +1596,7 @@
  {
   "world": "hq",
   "priority": "P2",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-06T09:30:00Z",
   "updated": "2026-12-06T04:57:42Z",
   "context_chars": 4000,
@@ -1605,12 +1608,15 @@
   "id": "K243",
   "title": "A296 check: GitHub Actions minutes for public repos + KVM on ubuntu-latest",
   "details": "For roadmap A296 (Android emulator tap test in .github/workflows/phone-tap.yml, public repo): from GitHub's own docs pages, (1) are standard GitHub-hosted runner minutes free for public repositories, and is there any job/monthly cap; (2) do ubuntu-latest Linux runners support KVM hardware acceleration for the Android emulator (GitHub changelog or docs). Quote the sentence and give the URL for each fact, plus one second source; write 'unverified' otherwise. Under 250 words.",
-  "output": "00-hq/knowledge/K243.md"
+  "output": "00-hq/knowledge/K243.md",
+  "reviewed": "2026-12-22T22:00:16Z",
+  "review_note": "free editor (openai/gpt-oss-120b): The draft includes quoted sentences that may not match the exact wording in GitHub’s official documentation and thus need verification and correction.",
+  "closed_by": "closer (free models)"
  },
  {
   "world": "hq",
   "priority": "P2",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-06T09:30:00Z",
   "updated": "2026-12-06T06:25:57Z",
   "context_chars": 4000,
@@ -1622,7 +1628,10 @@
   "id": "K244",
   "title": "A349 prep: how long Netlify keeps form submissions, function logs and access logs",
   "details": "For roadmap A349 (DPDP one-year retention): from Netlify's own docs/pricing pages for the Free plan, how long are (1) Netlify Forms submissions kept, (2) Netlify Functions logs kept, (3) site access/traffic logs kept, and can form submissions be deleted by API. Quote the sentence and URL for each fact plus a second source; write 'unverified' otherwise. Under 300 words.",
-  "output": "00-hq/knowledge/K244.md"
+  "output": "00-hq/knowledge/K244.md",
+  "reviewed": "2026-12-22T22:00:16Z",
+  "review_note": "free editor (@cf/openai/gpt-oss-120b): The draft incorrectly cites URLs as official sources without verification from the repository, violating the rule to mark such information as UNVERIFIED.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K246",
@@ -1656,11 +1665,14 @@
   ],
   "context_chars": 8000,
   "min_items": 7,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-06T13:40:00Z",
   "output": "00-hq/knowledge/K250.md",
   "updated": "2026-12-06T12:42:42Z",
-  "tries": 1
+  "tries": 1,
+  "reviewed": "2026-12-22T22:00:16Z",
+  "review_note": "free editor accepted (@cf/openai/gpt-oss-120b): The draft meets all requirements—seven rows, plain‑English danger and fix statements under 20 words, no invented data.",
+  "closed_by": "closer (free models)"
  },
  {
   "priority": "P2",
@@ -1705,7 +1717,7 @@
  },
  {
   "priority": "P2",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-06T17:40:00Z",
   "read": [
    "00-hq/design/ENGINEERING-CHECKS.md",
@@ -1720,7 +1732,10 @@
   "min_items": 12,
   "output": "00-hq/knowledge/K255.md",
   "updated": "2026-12-06T16:50:25Z",
-  "tries": 1
+  "tries": 1,
+  "reviewed": "2026-12-22T22:00:16Z",
+  "review_note": "free editor accepted (gemma-4-26b-a4b-it): The draft covers all 12 rules, follows the required format, and correctly marks the incorrect URL in rule 8 as UNVERIFIED.",
+  "closed_by": "closer (free models)"
  },
  {
   "priority": "P2",
@@ -1742,7 +1757,7 @@
  },
  {
   "priority": "P2",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-06T18:50:00Z",
   "world": "hq",
   "owner": "Vigil",
@@ -1755,7 +1770,10 @@
   "details": "For the GitHub repo freellmapi (find the exact owner/repo): licence file name and type, star count today, last commit date, which free model providers it routes to, whether it needs any paid key, how it is run (Docker / Node / Python), and any open security issues. Two sources per fact (repo page + one other), mark each VERIFIED or UNVERIFIED. Table, max 12 rows.",
   "min_items": 6,
   "updated": "2026-12-06T18:40:54Z",
-  "output": "00-hq/knowledge/K257.md"
+  "output": "00-hq/knowledge/K257.md",
+  "reviewed": "2026-12-22T22:00:16Z",
+  "review_note": "free editor (qwen/qwen3.8-27b): The draft invents a specific last commit date (2026-11-28) and fabricates source URLs (e.g., gitlab mirror, specific issue numbers) that are not provided in the repo files, violating the rule against inventing dates and facts.",
+  "closed_by": "closer (free models)"
  },
  {
   "priority": "P2",
@@ -1816,7 +1834,7 @@
   "world": "hq",
   "priority": "P2",
   "owner": "Research",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-07T08:00:00Z",
   "context_chars": 6000,
   "read": [
@@ -1826,7 +1844,10 @@
   "details": "For A238 (move self-hosted n8n to a free Hugging Face Space with Postgres in Supabase): list in 5 rows the free CPU Basic Space limits that matter: vCPU, RAM, sleep after inactivity, whether disk survives a restart, and any rule on running n8n. Each row: the limit, the exact quote, the URL of the provider page it came from. Write \"unverified\" for anything without a quote. No sign-up steps.",
   "min_items": 5,
   "updated": "2026-12-07T10:40:53Z",
-  "output": "00-hq/knowledge/K265.md"
+  "output": "00-hq/knowledge/K265.md",
+  "reviewed": "2026-12-22T22:00:16Z",
+  "review_note": "free editor (openai/gpt-oss-120b): The draft includes unverified quoted limits that may be invented; it should list “unverified” instead of speculative quotes and ensure only verified information is presented.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K270",
@@ -1918,12 +1939,15 @@
    "00-hq/ROADMAP.md"
   ],
   "context_chars": 8000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-08T08:55:00Z",
   "output": "00-hq/knowledge/K290.md",
   "min_items": 8,
   "updated": "2026-12-08T10:57:44Z",
-  "tries": 1
+  "tries": 1,
+  "reviewed": "2026-12-22T22:00:16Z",
+  "review_note": "free editor accepted (gemini-3.5-flash-lite): The draft is useful, properly grounded, marks all numbers as unverified, includes official URLs, and follows all Kalpa rules.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K294",
@@ -2106,7 +2130,7 @@
  {
   "world": "hq",
   "priority": "P2",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-09T03:30:00Z",
   "id": "K304",
   "owner": "Vigil",
@@ -2124,7 +2148,10 @@
   "output": "00-hq/knowledge/K304.md",
   "min_items": 5,
   "updated": "2026-12-08T20:58:35Z",
-  "tries": 1
+  "tries": 1,
+  "reviewed": "2026-12-22T22:00:16Z",
+  "review_note": "free editor (qwen/qwen3.8-27b): The draft claims specific details (like \"8 lines\" in seo-audit.md or \"4-5 days\" in outreach.md) that are not visible in the provided context, violating the rule to mark unseen facts as UNVERIFIED.",
+  "closed_by": "closer (free models)"
  },
  {
   "world": "hq",
@@ -2189,7 +2216,7 @@
   "id": "K323",
   "world": "hq",
   "priority": "P2",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-09T14:30:00Z",
   "context_chars": 20000,
   "owner": "Vigil",
@@ -2200,7 +2227,10 @@
   ],
   "output": "00-hq/knowledge/K323.md",
   "min_items": 8,
-  "updated": "2026-12-09T12:48:31Z"
+  "updated": "2026-12-09T12:48:31Z",
+  "reviewed": "2026-12-22T22:00:16Z",
+  "review_note": "free editor accepted (gemma-4-26b-a4b-it): * The draft accurately identifies weaknesses using the required categories and provides actionable fixes without inventing results.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-hq-goldfish-20261211",
@@ -2257,7 +2287,7 @@
    ".claude/settings.json"
   ],
   "context_chars": 6000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-12T16:45:00Z",
   "min_items": 40,
   "output": "00-hq/knowledge/K402.md",
@@ -2271,7 +2301,10 @@
    "complete": 5,
    "rules": 5
   },
-  "tries": 1
+  "tries": 1,
+  "reviewed": "2026-12-22T22:00:16Z",
+  "review_note": "free editor accepted (gemini-3.5-flash-lite): The draft correctly provides a table of 40 varied commands (20 destructive, 20 everyday) with placeholders and proper marking for unverified facts as required by the task.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-hq-mentor-20261213",

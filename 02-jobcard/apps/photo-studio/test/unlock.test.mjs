@@ -109,3 +109,39 @@ test('a PayPal payment ID (pp_) is a valid shape for the stored unlock and for r
   const r = await restoreUnlock(mem(), 'xx_123', { fetchImpl: async () => { throw new Error('no call'); } });
   assert.equal(r.ok, false); assert.match(r.message, /pp_/);
 });
+
+test('server busy (429 too many checks): the app says "check again", never "not valid" (security review 22 Dec 2026, row 2)', async () => {
+  const u = await paidUnlock();
+  const s = mem({ 'kalpa-unlock:photo': JSON.stringify(u) });
+  const busy = async () => new Response(JSON.stringify({ error: 'Too many checks. Please wait a minute.' }), { status: 429 });
+  const r = await checkUnlock(s, { fetchImpl: busy, now: NOW });
+  assert.equal(r.paid, false); assert.equal(r.why, 'offline');
+  // and the real server does answer 429 after a burst of checks from one visitor
+  const who = '10.77.0.1';
+  let last;
+  for (let i = 0; i < 80; i++) last = await serverCheck(new Request('https://x/apps/api/unlock', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ unlock: u }) }),
+    { env, fetchImpl: razorpay, ip: who, now: NOW });
+  assert.equal(last.status, 429);
+});
+
+test('checkout log lines carry only event, item, payment ID and status: no email or phone even when Razorpay sends them (security review 22 Dec 2026, row 16)', async () => {
+  const withContact = async (url) => {
+    if (url.includes('/payments/')) return new Response(JSON.stringify({ id: 'pay_XYZ789', order_id: 'order_ABC123', amount: 9900, currency: 'INR', status: 'captured', email: 'buyer@example.com', contact: '+919876543210' }), { status: 200 });
+    return razorpay(url);
+  };
+  const lines = [], orig = console.log;
+  console.log = (...a) => lines.push(a.join(' '));
+  try {
+    const u = await paidUnlock();
+    await serverRestore(new Request('https://x/apps/api/restore', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ payment_id: 'pay_XYZ789', unlocks: 'photo' }) }),
+      { env, fetchImpl: withContact, ip: ip(), now: NOW });
+    await serverCheck(new Request('https://x/apps/api/unlock', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ unlock: { ...u, sig: '0'.repeat(64) } }) }),
+      { env, fetchImpl: withContact, ip: ip(), now: NOW });
+  } finally { console.log = orig; }
+  assert.ok(lines.length >= 1, 'the refused unlock is logged');
+  for (const l of lines) {
+    assert.doesNotMatch(l, /@|\+?91\d{10}|9876543210/, l);
+    const j = JSON.parse(l);
+    for (const k of Object.keys(j)) assert.ok(['evt', 'item', 'pid', 'status'].includes(k), `unexpected log field ${k}`);
+  }
+});

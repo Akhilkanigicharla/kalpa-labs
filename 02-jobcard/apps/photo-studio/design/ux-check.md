@@ -13,7 +13,7 @@ Proof run 21 Nov: `npm test` (15 pass), tap sweep `00-hq/site/tests/test_tap_swe
 | 6 | Autosave | ➖ Photos are never stored (privacy promise in README); the saved JPG is the output. |
 | 7 | Debouncing | ➖ No typed input that triggers work. |
 | 8 | Throttling | ✅ Drag, resize and background slider redraw once per frame (`requestAnimationFrame` in `scheduleRefresh`). |
-| 9 | Smart form validation | ✅ Non-image files refused ("Please choose a photo file."); photos that won't decode get "Try a JPG or PNG"; output size rule (KB) auto-tuned. |
+| 9 | Smart form validation | ✅ `fileProblem` / `imageProblem` in `core.mjs` (unit-tested 22 Dec 2026): no file, a non-photo file, an empty file, over 40 MB or over 100 megapixels each get a plain message; photos that won't decode get "Try a JPG or PNG"; output size rule (KB) auto-tuned. |
 | 10 | Bulk actions | ➖ One photo at a time; print sheet repeats it. |
 | 11 | Reusable data table | ➖ No data tables. |
 | 12 | Advanced filtering | ➖ One dropdown of document specs (country/use). |
@@ -24,4 +24,4 @@ Proof run 21 Nov: `npm test` (15 pass), tap sweep `00-hq/site/tests/test_tap_swe
 | 17 | Custom 404 | ✅ `404.html` added 21 Nov (A328). |
 | 18 | Mobile-optimised layout | ✅ Tap sweep PASS at 390 px, light + dark (21 Nov). |
 | 19 | Destructive action protection | ➖ Nothing to delete; choosing a new photo only replaces the one in memory. |
-| 20 | Graceful error recovery | ✅ File errors shown in place; offline shell (`sw.js`) now falls back to `index.html` when the network fails (fixed 21 Nov, A328). |
+| 20 | Graceful error recovery | ✅ File errors shown in place; offline shell (`sw.js`) now falls back to `index.html` when the network fails (fixed 21 Nov, A328). Every save ends with "Saved <file>. Find it in your Downloads or Files." or a plain failure line when the phone cannot make the JPG (22 Dec 2026). |

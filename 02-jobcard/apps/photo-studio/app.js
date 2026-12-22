@@ -1,5 +1,5 @@
 // Kalpa Photo Studio UI. Everything runs on the device: no uploads, no outside requests (see the CSP in index.html).
-import { computeCrop, outputSize, sheetLayout, validate, replaceBackground, faceToHead, mmToPx, SHEETS } from './core.mjs';
+import { computeCrop, outputSize, sheetLayout, validate, replaceBackground, faceToHead, mmToPx, SHEETS, fileProblem, imageProblem, isHeic } from './core.mjs';
 import { checkUnlock, restoreUnlock, markLayout } from './unlock.mjs';
 
 const $ = id => document.getElementById(id);
@@ -61,19 +61,21 @@ function pickSpec(id) {
 // ---------- choosing a photo ----------
 async function loadFile(file) {
   $('fileErr').hidden = true;
-  // iPhone photos are HEIC. iPhones hand us a JPG copy, but a HEIC sent to an Android phone or a computer may arrive
-  // with no type at all, and most browsers there cannot open it (17 Dec 2026 standard, row 116).
-  const heic = file && (/\.(heic|heif)$/i.test(file.name || '') || /image\/hei[cf]/i.test(file.type));
-  if (!file || !(file.type.startsWith('image/') || heic)) return showErr('Please choose a photo file.');
-  if (file.size > 40 * 1024 * 1024) return showErr('This photo is very large (over 40 MB). Please choose a smaller copy.');
+  const bad = fileProblem(file);
+  if (bad) return showErr(bad.msg);
+  const heic = isHeic(file);
+  let bmp;
   try {
-    const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
-    state.src = bmp;
-    state.img = { w: bmp.width, h: bmp.height };
+    bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
   } catch {
     return showErr(heic ? 'This is an iPhone (HEIC) photo, which this browser cannot open. Pick it again on the iPhone, or save it as JPG first (Google Photos: Share, then Save as JPG).'
       : 'This photo could not be opened. Try a JPG or PNG.');
   }
+  const big = imageProblem({ w: bmp.width, h: bmp.height });
+  if (big) { if (bmp.close) bmp.close(); return showErr(big.msg); }
+  state.src = bmp;
+  state.img = { w: bmp.width, h: bmp.height };
+  $('saveMsg').textContent = '';
   const w = state.img.w * 0.35;
   state.box = { x: (state.img.w - w) / 2, y: state.img.h * 0.18, w, h: w * 1.3 };
   $('adjustCard').hidden = false;
@@ -296,31 +298,44 @@ function download(blob, name) {
 }
 
 // One save at a time: a double tap gives one file, and the unlock check finishes before the mark is decided.
+// Every save ends with a line under the buttons: which file was saved, or a plain reason it was not (a phone out of memory
+// returns no JPG), never a silent tap or an uncaught error.
 let saving = false;
+function saveNote(text, bad = false) { const m = $('saveMsg'); m.className = bad ? 'err' : 'hint'; m.textContent = text; }
 async function once(fn) {
   if (saving) return;
   saving = true;
   $('savePhoto').disabled = $('saveSheet').disabled = true;
-  try { await payCheck; await fn(); } finally { saving = false; $('savePhoto').disabled = $('saveSheet').disabled = false; }
+  saveNote('Making your file…');
+  try {
+    await payCheck;
+    const name = await fn();
+    if (name) saveNote(`Saved ${name}. Find it in your Downloads or Files.${pay.paid ? '' : ' It carries the preview mark until you unlock.'}`);
+  } catch {
+    saveNote('The file could not be made on this phone just now. Close other apps or tabs and tap Save again.', true);
+  } finally { saving = false; $('savePhoto').disabled = $('saveSheet').disabled = false; }
 }
+const jpg = async (c, q) => { const b = await toBlob(c, q); if (!b) throw new Error('no-jpeg'); return b; };
 
 async function savePhoto() {
   const cr = crop(), mode = outMode();
   const out = outputSize(state.spec, mode);
   const c = mark(renderPhoto(cr, out.w, out.h, $('bgOn').checked));
   const kb = mode === 'digital' ? state.spec.digital?.file_kb : null;
-  let q = 0.92, blob = await toBlob(c, q);
+  let q = 0.92, blob = await jpg(c, q);
   // Fit the upload file-size rule: lower quality if too big, raise it if too small.
-  while (kb?.max && blob.size > kb.max * 1024 && q > 0.4) { q -= 0.08; blob = await toBlob(c, q); }
-  if (kb?.min && blob.size < kb.min * 1024) blob = await toBlob(c, 1);
+  while (kb?.max && blob.size > kb.max * 1024 && q > 0.4) { q -= 0.08; blob = await jpg(c, q); }
+  if (kb?.min && blob.size < kb.min * 1024) blob = await jpg(c, 1);
   drawChecks(validate(state.spec, { image: state.img, crop: cr, out, fileBytes: blob.size }));
-  download(blob, `kalpa-${state.spec.id}-${out.w}x${out.h}.jpg`);
+  const name = `kalpa-${state.spec.id}-${out.w}x${out.h}.jpg`;
+  download(blob, name);
+  return name;
 }
 
 async function saveSheet() {
   const cr = crop(), dpi = 300;
   const L = sheetLayout(state.spec.print_mm, $('sheet').value);
-  if (!L.count) return;
+  if (!L.count) throw new Error('no-fit');
   const c = document.createElement('canvas');
   c.width = mmToPx(L.sheet.w, dpi); c.height = mmToPx(L.sheet.h, dpi);
   const ctx = c.getContext('2d');
@@ -333,7 +348,9 @@ async function saveSheet() {
     ctx.drawImage(photo, px(p.x), px(p.y), pw, ph);
     ctx.strokeRect(px(p.x) - 0.5, px(p.y) - 0.5, pw + 1, ph + 1);
   }
-  download(await toBlob(mark(c), 0.95), `kalpa-${state.spec.id}-sheet-${$('sheet').value}.jpg`);
+  const name = `kalpa-${state.spec.id}-sheet-${$('sheet').value}.jpg`;
+  download(await jpg(mark(c), 0.95), name);
+  return name;
 }
 
 // ---------- wire up ----------

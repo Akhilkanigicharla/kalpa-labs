@@ -1,5 +1,5 @@
 {
-  "_about": "Kalpa Photo Studio photo rules. First written 7 Nov 2026; checked against official pages on 11 Dec 2026 (IST) for India passport, India e-Visa, US, UK, Canada and Australia (each 'sources' list = the pages read). Schengen and UAE are still verified:false: the app shows 'spec to be checked' for them. null means 'not stated well enough to use'. Re-check every 6 months or when a source changes.",
+  "_about": "Kalpa Photo Studio photo rules. First written 7 Nov 2026; checked against official pages on 11 Dec 2026 (IST) for India passport, India e-Visa, US, UK, Canada and Australia, and on 22 Dec 2026 for Schengen (each 'sources' list = the pages read). UAE is still verified:false (no government page states a visa photo size): the app shows 'spec to be checked' for it. null means 'not stated well enough to use'. Re-check every 6 months or when a source changes.",
   "_fields": {
     "print_mm": "Printed photo size, width x height in millimetres.",
     "head_mm": "Head height on the photo, chin to top of head (crown, including hair), in mm.",
@@ -40,7 +40,7 @@
         "file_kb": null,
         "format": "JPEG"
       },
-      "notes": "New ICAO rule at Indian missions from 1 Sep 2025 (some missions 1 Dec 2025): 630 x 810 px, white background, face 80 to 85% of the photo, full head from top of hair to chin. Older 2 x 2 inch pages are out of date. The notices do not say how the 80-85% is measured; the app uses head height. Inside India the Passport Seva Kendra takes the photo itself.",
+      "notes": "New ICAO rule at Indian missions from 1 Sep 2025 (some missions 1 Dec 2025): 630 x 810 px, white background, face 80 to 85% of the photo, full head from top of hair to chin. Older 2 x 2 inch pages are out of date. The notices do not say whether 80-85% is a height or an area; the app reads it as head height (top of hair to chin) as a share of photo height. Inside India the Passport Seva Kendra takes the photo itself.",
       "confidence": "high",
       "verify_url": "https://www.hcigaborone.gov.in/docs/1764218847Notice%20_%20New%20ICAO-Guidelines.pdf",
       "verify_also": [
@@ -87,15 +87,18 @@
         },
         "format": "JPEG"
       },
-      "notes": "Official page: JPEG, 10 KB to 1 MB, height and width equal, full head from top of hair to chin, no glasses, no border. The page gives no pixel limits; 350 to 1000 px is a safe middle size the app uses. No head-size number, so the app uses a general size and says so.",
+      "notes": "Official e-Visa page: JPEG, 10 KB to 1 MB, height and width equal, plain light-coloured or white background, full head from top of hair to chin, no glasses, no border. The e-Visa page gives no pixel limits; the app uses 350 x 350 px, the minimum in the same site's regular online visa photo rule (350 to 1000 px square). No head-size number, so the app uses a general size and says so.",
       "confidence": "medium",
       "verify_url": "https://indianvisaonline.gov.in/evisa/tvoa.html",
-      "verify_also": [],
+      "verify_also": [
+        "https://indianvisaonline.gov.in/visa/VSS_IMAGE.pdf"
+      ],
       "verified": true,
       "verified_on": "2026-12-11",
       "self_print": true,
       "sources": [
-        "indianvisaonline.gov.in/evisa/tvoa.html: JPEG, 10 KB-1 MB, square, plain light or white"
+        "indianvisaonline.gov.in/evisa/tvoa.html (re-read 22 Dec 2026): JPEG, 10 KB-1 MB, square, plain light or white, no pixel limits",
+        "indianvisaonline.gov.in/visa/VSS_IMAGE.pdf (regular online visa, read 22 Dec 2026): 350-1000 px square, JPEG"
       ]
     },
     {
@@ -199,17 +202,28 @@
       },
       "head_pct": null,
       "eye_from_bottom_mm": null,
-      "background": "Plain light background (white or light grey; differs by country)",
-      "fill_hex": "#F2F2F2",
+      "background": "Plain and light. France: light grey or light blue, white not accepted. Germany: light, ideally neutral grey. Spain: white or very light grey. Light grey suits all three.",
+      "fill_hex": "#E0E0E0",
       "digital": null,
-      "notes": "ICAO-style rule. Each member state's consulate or visa centre states its own background colour; check the one the applicant uses.",
-      "confidence": "medium",
-      "verify_url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
-      "verify_also": [],
-      "verified": false,
-      "verified_on": null,
+      "notes": "Schengen visa photos follow the ICAO / ISO 19794-5 standard: 35 x 45 mm, face 32 to 36 mm (70 to 80% of the photo height), taken in the last 6 months, colour, print at 600 dpi or more. France measures the 32-36 mm from the chin to the top of the skull without the hair, so with a tall hairstyle keep the box at the top of the head rather than the top of the hair. Background rules differ by country (see Background): check the consulate or visa centre you apply to.",
+      "confidence": "high",
+      "verify_url": "https://france-visas.gouv.fr/documents/d/france-visas/iso_iec_normes_photos_fr",
+      "verify_also": [
+        "https://ramallah.diplo.de/resource/blob/1605176/2d5c72d618dbe6a2d8f787adede0a274/faq-passbildanforderungen-data.pdf",
+        "https://www.exteriores.gob.es/Consulados/chicago/en/ServiciosConsulares/Documents/foto.pdf",
+        "https://mzv.gov.cz/jnp/en/information_for_aliens/supporting_documents_overview/photo.html",
+        "https://wien.diplo.de/resource/blob/2752796/cfef9628c18928be982a9ddd92728764/lichtbildschablone-data.pdf"
+      ],
+      "verified": true,
+      "verified_on": "2026-12-22",
       "self_print": true,
-      "sources": []
+      "sources": [
+        "France-Visas photo standard (ISO/IEC 19794-5): 35 x 45 mm, face 32-36 mm chin to top of skull without hair, light grey or light blue, white not accepted, under 6 months",
+        "German Embassy Ramallah photo FAQ (passports and visas): 35 x 45 mm, face 70-80% = 32-36 mm, plain light, ideally neutral grey, 600 dpi",
+        "Spanish Consulate Chicago photo guide: face 70-80% = 32-36 mm, white or very light grey, under 6 months, 600 dpi",
+        "Czech MFA visa photo page: 35 x 45 mm",
+        "German Embassy Vienna photo template: optimal face height 32-36 mm (ages 10+)"
+      ]
     },
     {
       "id": "ca-passport",
@@ -293,7 +307,7 @@
       "background": "Plain white",
       "fill_hex": "#FFFFFF",
       "digital": null,
-      "notes": "Size seen on several third-party visa sites, not yet on a government page. Rules can differ by emirate and by sponsor (airline, hotel, ICP / GDRFA portal).",
+      "notes": "Official pages (ICP and GDRFA Dubai) only say: a recent colour photo with a white background. No government page states a visa photo size: 43 x 55 mm is the size most visa sites use; Gulf News (1 May 2025, citing ICP) says 40 x 35 mm with the face 70-80% of the photo; ICP's passport and Emirates ID photo is 35 x 45 mm. Check the size with the airline, hotel or sponsor that files your visa.",
       "confidence": "low",
       "verify_url": "https://icp.gov.ae/en/",
       "verify_also": [
@@ -302,7 +316,12 @@
       "verified": false,
       "verified_on": null,
       "self_print": true,
-      "sources": []
+      "sources": [
+        "icp.gov.ae FAQ (read 22 Dec 2026): visa needs a colour photo with a white background; no size stated",
+        "gdrfad.gov.ae entry permit page (read 22 Dec 2026): photo with white background; no size stated",
+        "ICP services guide 2024: residence permits 'white background, size 6/4' (unit not stated); passports 35 x 45 mm",
+        "Gulf News 1 May 2025: 40 x 35 mm, face 70-80% (not an official page)"
+      ]
     }
   ]
 }

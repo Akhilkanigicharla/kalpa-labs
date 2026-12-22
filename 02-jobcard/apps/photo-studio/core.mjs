@@ -199,6 +199,31 @@ export function validate(spec, { image, crop, out, fileBytes } = {}) {
   return { pass: !reasons.some(r => r.level === 'fail'), reasons };
 }
 
+// ---------- choosing a photo: plain-words answers for the wrong file, an empty pick, or a file too big ----------
+export const MAX_FILE_MB = 40;
+export const MAX_MEGAPIXELS = 100; // bigger pictures can run a phone out of memory while drawing
+const HEIC = /\.(heic|heif)$/i;
+
+// null when the picked file may be a photo; otherwise { code, msg } to show in place of the photo.
+// iPhone photos are HEIC: iPhones hand the page a JPG copy, but a HEIC sent to an Android phone or a computer may arrive with
+// no type at all (17 Dec 2026 standard, row 116), so a .heic name counts as a photo here and the decoder decides.
+export function fileProblem(file) {
+  if (!file) return { code: 'none', msg: 'No photo chosen yet. Tap Choose photo and pick one from your gallery or files.' };
+  const type = String(file.type || ''), heic = HEIC.test(String(file.name || '')) || /image\/hei[cf]/i.test(type);
+  if (!(type.startsWith('image/') || heic)) return { code: 'type', msg: 'This is not a photo file. Please choose a JPG, PNG or HEIC photo.' };
+  if (!(file.size > 0)) return { code: 'empty', msg: 'This photo file is empty. Please choose another copy.' };
+  if (file.size > MAX_FILE_MB * 1024 * 1024) return { code: 'big', msg: `This photo is very large (over ${MAX_FILE_MB} MB). Please choose a smaller copy.` };
+  return null;
+}
+export const isHeic = file => !!file && (HEIC.test(String(file.name || '')) || /image\/hei[cf]/i.test(String(file.type || '')));
+
+// After the photo opens: null, or { code, msg } when its pixel size cannot be used.
+export function imageProblem(img) {
+  if (!img || !(img.w >= 1) || !(img.h >= 1)) return { code: 'blank', msg: 'This photo could not be opened. Try a JPG or PNG.' };
+  if (img.w * img.h > MAX_MEGAPIXELS * 1e6) return { code: 'pixels', msg: `This photo has more than ${MAX_MEGAPIXELS} megapixels, which phones cannot edit safely. Please choose a smaller copy.` };
+  return null;
+}
+
 export function hexToRgb(hex) {
   const n = parseInt(hex.replace('#', ''), 16);
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];

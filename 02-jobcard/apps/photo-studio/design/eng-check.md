@@ -1,6 +1,6 @@
 # Engineering checks: photo-studio
 
-Standard: `00-hq/design/ENGINEERING-CHECKS.md` (123) + `UX-PATTERNS.md` (20) + `SEO-CHECKS.md` (20) + `DESIGN-POLISH.md` (17).
+Standard: `00-hq/design/ENGINEERING-CHECKS.md` (145) + `UX-PATTERNS.md` (20) + `SEO-CHECKS.md` (20) + `DESIGN-POLISH.md` (17).
 Machine rows come from `python3 00-hq/tools/eng_check.py photo-studio --md`; the rest are filled by hand.
 
 ## Automatic checks
@@ -22,8 +22,8 @@ Machine rows come from `python3 00-hq/tools/eng_check.py photo-studio --md`; the
 | XSS sinks (innerHTML/eval with variables) | PASS | reviewed: app.js: i18n text from our own dictionary + constant markup |
 | Pagination + Limits (every list read has limit= or pages) | PASS | no unbounded list reads |
 | Failover (AI calls fall back to another model or a fixed reply) | PASS | no AI calls |
-| Graceful Degradation (browser fetch failures are caught) | PASS | 2 file(s) call the server, all catch errors |
-| Performance Budgets (page + JS < 250 KB) | PASS | index.html: 42 KB |
+| Graceful Degradation (browser fetch failures are caught) | PASS | 3 file(s) call the server, all catch errors |
+| Performance Budgets (page + JS < 250 KB) | PASS | index.html: 55 KB |
 | Timeouts (every server fetch() call has signal: AbortSignal.timeout) | PASS | 0 server file(s) checked per call |
 | Email Normalisation (trim + lowercase before storing or looking up) | PASS | no hit |
 | Real Names (apostrophes, accents, Indian scripts pass) | PASS | no hit |
@@ -34,8 +34,9 @@ Machine rows come from `python3 00-hq/tools/eng_check.py photo-studio --md`; the
 | Authentication: login safety (tokens, JWT, roles, OTP, default passwords, account-exists replies) | PASS | no token in localStorage, JWTs verified, no default passwords |
 | Cookies, logs, redirects (COOKIE-FLAGS, LOG-SECRET, OPEN-REDIRECT) | PASS | no cookie missing HttpOnly/Secure/SameSite, no secret logged, no request-built redirect |
 | Injection (PATH-TRAVERSAL, TLS-OFF, SQL-STRING, CMD-INJECTION) | PASS | no request-built file path, TLS check left on, no string-built SQL or shell command |
+| Pen-test attacks (rows 124-143: IP spoof, cache poisoning, weak random, ReDoS input, SSTI, bcrypt 72-byte, CBC, XXE, JWT alg, WebSocket origin, GraphQL aliases, prototype pollution, timing) | PASS | no spoofable IP header, no Math.random secret, no input-built regex, no template eval, no CBC, no XXE, WebSockets check Origin, JWT algorithms pinned |
 
-## All 123 items (fill: done / not relevant + why / missing + roadmap id)
+## All 145 items (fill: done / not relevant + why / missing + roadmap id)
 
 | # | Item | Status |
 |---|---|---|
@@ -45,17 +46,17 @@ Machine rows come from `python3 00-hq/tools/eng_check.py photo-studio --md`; the
 | 4 | Secrets Management | auto: PASS |
 | 5 | Authentication | not relevant: no accounts or logins |
 | 6 | Authorization | done (17 Dec 2026): clean photos only when the Kalpa server confirms the stored unlock (HMAC with APP_UNLOCK_SECRET, `POST /apps/api/unlock`); a hand-typed unlock is refused (`test/unlock.test.mjs`). |
-| 7 | Input Validation | done: form/file inputs checked in the browser; nothing reaches a server |
+| 7 | Input Validation | done (22 Dec 2026): `fileProblem` / `imageProblem` in core.mjs give a plain message for no file, a non-photo, an empty file, over 40 MB or over 100 megapixels (`test/core.test.mjs`, wiring in `test/ui.test.mjs`); nothing reaches a server |
 | 8 | HTTP Status Codes | done: static host returns 200/404; custom 404.html (A328) |
-| 9 | Error Handling | done: try/catch around storage, parsing and device APIs; errors shown in place |
+| 9 | Error Handling | done: try/catch around storage, parsing, photo decoding and device APIs; a failed save shows a plain line under the buttons instead of an uncaught error (22 Dec 2026, `test/ui.test.mjs`). The app uses no camera API (file picker only) |
 | 10 | Automated Testing | done: `npm test` (node --test), in CI quality.yml since A328 |
 | 11 | Database Indexing | not relevant: static PWA, no server, database or accounts |
 | 12 | Database Migrations | not relevant: static PWA, no server, database or accounts |
 | 13 | Backups | done: code in git; user data never leaves the device (nothing of ours to back up) |
 | 14 | Caching | done: service worker / browser cache of our own files |
 | 15 | CDNs | done: Netlify's CDN when deployed (netlify.toml); not live yet |
-| 16 | Logging | done (17 Dec 2026): one JSON line per order / verify / unlock / restore in the Netlify function log (`log()` in pay-core.mjs: event, item, payment ID, status; no email or phone). |
-| 17 | Monitoring | missing until live: uptime check after go → A331 |
+| 16 | Logging | done (17 Dec 2026): one JSON line per order / verify / unlock / restore in the Netlify function log (`log()` in pay-core.mjs: event, item, payment ID, status). Test since 22 Dec 2026: even when Razorpay returns an email and phone, the log lines hold only those four fields (`test/unlock.test.mjs`). |
+| 17 | Monitoring | missing: no uptime check covers /apps/photo/ yet (worlds-health.yml does not list it) → A331 |
 | 18 | Timeouts | not relevant: static PWA, no server, database or accounts (no outside fetch) |
 | 19 | Exponential Backoff | not relevant: static PWA, no server, database or accounts (no outside fetch) |
 | 20 | Idempotency | done: pay button locks while busy; verify and restore give the same unlock for the same payment; Save buttons run one save at a time (`once()` in app.js). |
@@ -162,3 +163,25 @@ Machine rows come from `python3 00-hq/tools/eng_check.py photo-studio --md`; the
 | 121 | Debug Mode Off in Production | auto: PASS |
 | 122 | Bot Check on Public Forms | not relevant: no form sends anything |
 | 123 | Private Storage Buckets | not relevant: no server |
+| 124 | HTTP/2 Rapid Reset (CVE-2023-44487) | not relevant: Netlify runs the HTTP layer |
+| 125 | Long usernames vs bcrypt's 72 bytes (Okta, Nov 2024, "52-character username") | not relevant: no passwords or usernames |
+| 126 | SAML signature bypass (ruby-saml CVE-2024-45409, CVE-2025-25291/25292) | not relevant: no SAML |
+| 127 | nOAuth email spoof (Descope, Jun 2023) | not relevant: no sign-in |
+| 128 | GraphQL aliases and batching | not relevant: no GraphQL |
+| 129 | 2FA / one-time code replay (RFC 6238 §5.2) | not relevant: no one-time codes |
+| 130 | ReDoS (catastrophic backtracking) | done: no regex built from input; the payment-ID check is anchored and bounded (`PID` in unlock.mjs) |
+| 131 | JWT algorithm confusion (alg none, RS256→HS256) | not relevant: no JWT; the unlock is an HMAC checked by the server with a constant-time compare |
+| 132 | HTTP request smuggling | not relevant: Netlify runs the HTTP layer |
+| 133 | Web cache poisoning | done: static files and Netlify headers; the unlock check is a POST and is not cached |
+| 134 | Spoofed IP header | done: rate limits use the client IP Netlify gives the function, not a request header (pay-core.mjs) |
+| 135 | Views bypass RLS (Supabase linter 0010) | not relevant: no database |
+| 136 | Math.random tokens | done: no Math.random secret; the server signs unlocks with node:crypto HMAC |
+| 137 | Timing attack on secret comparison | done: the server compares unlock signatures with timingSafeEqual (`same()` in pay-core.mjs) |
+| 138 | Padding oracle | not relevant: no CBC encryption |
+| 139 | Prototype pollution | done: JSON from storage is read field by field into a new object (`readStored`), never merged |
+| 140 | Server-side template injection | not relevant: no server templates |
+| 141 | XXE file read | not relevant: no XML |
+| 142 | WebSocket hijacking (CWE-1385) | not relevant: no WebSockets |
+| 143 | Unicode username takeover (Spotify, 2013) | not relevant: no usernames |
+| 144 | Nothing Internal in a Deploy | done: the page shows only customer text; no build notes, keys or internal names (eng_check secrets scan PASS) |
+| 145 | Clone Test | manual: copy the folder to a clean machine and run `npm test` (no installs needed) |

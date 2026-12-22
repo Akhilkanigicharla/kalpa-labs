@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import {
-  mmToPx, faceToHead, headRangeMm, computeCrop, outputSize, sheetLayout, validate, replaceBackground, SHEETS,
+  mmToPx, faceToHead, headRangeMm, computeCrop, outputSize, sheetLayout, validate, replaceBackground, SHEETS, fileProblem, imageProblem, isHeic,
 } from '../core.mjs';
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
@@ -15,7 +15,7 @@ const close = (a, b, eps = 1e-6) => assert.ok(Math.abs(a - b) <= eps, `${a} != $
 test('specs.json: 8 entries, required fields; checked ones carry a date and sources, the rest stay unchecked', () => {
   const ids = ['in-passport', 'in-visa', 'us-passport-visa', 'uk-passport', 'schengen-visa', 'ca-passport', 'au-passport', 'ae-visa'];
   assert.deepEqual(specs.map(s => s.id).sort(), [...ids].sort());
-  const checked = ['in-passport', 'in-visa', 'us-passport-visa', 'uk-passport', 'ca-passport', 'au-passport'];
+  const checked = ['in-passport', 'in-visa', 'us-passport-visa', 'uk-passport', 'schengen-visa', 'ca-passport', 'au-passport'];
   for (const s of specs) {
     assert.equal(s.verified, checked.includes(s.id), `${s.id}: verified flag`);
     if (s.verified) {
@@ -65,8 +65,9 @@ test('computeCrop UK: head scaled to 31.5 mm, centred, 35:45 shape, inside image
   const v = validate(spec, { image: { w: 2400, h: 3200 }, crop: c, out: outputSize(spec, 300) });
   assert.equal(v.pass, true, JSON.stringify(v.reasons));
   assert.ok(!v.reasons.some(r => r.code === 'spec-unchecked'), 'UK rule is checked');
-  const sch = validate(byId['schengen-visa'], {});
-  assert.ok(sch.reasons.some(r => r.code === 'spec-unchecked' && r.level === 'warn'));
+  const uae = validate(byId['ae-visa'], {});
+  assert.ok(uae.reasons.some(r => r.code === 'spec-unchecked' && r.level === 'warn'), 'UAE size is not on a government page yet');
+  assert.ok(!validate(byId['schengen-visa'], {}).reasons.some(r => r.code === 'spec-unchecked'), 'Schengen checked 22 Dec 2026');
 });
 
 test('computeCrop US: head 25-35 mm, square, passes (no eye line on the official page any more)', () => {
@@ -210,4 +211,48 @@ test('tokens.css copy matches the Kalpa design system source', () => {
   const src = path.join(dir, '../../../../00-hq/design/tokens.css');
   if (!fs.existsSync(src)) return; // app folder used on its own
   assert.equal(fs.readFileSync(path.join(dir, '../tokens.css'), 'utf8'), fs.readFileSync(src, 'utf8'));
+});
+
+test('Schengen (checked 22 Dec 2026): 35 x 45 mm, face 32-36 mm, light grey fill (France does not accept white), 2+ official sources', () => {
+  const s = byId['schengen-visa'];
+  assert.deepEqual(s.print_mm, { w: 35, h: 45 });
+  assert.deepEqual(s.head_mm, { min: 32, max: 36 });
+  assert.notEqual(s.fill_hex.toUpperCase(), '#FFFFFF');
+  assert.match(s.background, /white not accepted/);
+  assert.equal(s.verified_on, '2026-12-22');
+  assert.ok(s.sources.length >= 2);
+  assert.match(s.verify_url, /\.gouv\.fr\//);
+  const c = computeCrop(s, { w: 3000, h: 4000 }, { x: 1200, y: 1000, w: 520, h: 680 });
+  close(c.head.h / c.pxPerMm, 34); // middle of 32-36 mm
+});
+
+test('UAE stays unchecked: white background from ICP/GDRFA, size not on a government page, sources say so', () => {
+  const s = byId['ae-visa'];
+  assert.equal(s.verified, false);
+  assert.equal(s.fill_hex.toUpperCase(), '#FFFFFF');
+  assert.match(s.notes, /No government page states a visa photo size/);
+  assert.ok(s.sources.length >= 2);
+});
+
+test('fileProblem: empty pick, wrong type, empty file and a huge file get plain messages; photos and type-less HEIC pass', () => {
+  assert.equal(fileProblem(undefined).code, 'none');
+  assert.equal(fileProblem(null).code, 'none');
+  assert.equal(fileProblem({ name: 'notes.pdf', type: 'application/pdf', size: 2000 }).code, 'type');
+  assert.equal(fileProblem({ name: 'x.txt', type: 'text/plain', size: 10 }).code, 'type');
+  assert.equal(fileProblem({ name: 'blank.jpg', type: 'image/jpeg', size: 0 }).code, 'empty');
+  assert.equal(fileProblem({ name: 'big.jpg', type: 'image/jpeg', size: 41 * 1024 * 1024 }).code, 'big');
+  assert.equal(fileProblem({ name: 'me.jpg', type: 'image/jpeg', size: 3e6 }), null);
+  assert.equal(fileProblem({ name: 'IMG_0001.HEIC', type: '', size: 3e6 }), null);
+  assert.equal(fileProblem({ name: 'x', type: 'image/heif', size: 3e6 }), null);
+  assert.equal(isHeic({ name: 'IMG_0001.heic', type: '' }), true);
+  assert.equal(isHeic({ name: 'me.jpg', type: 'image/jpeg' }), false);
+  for (const f of [undefined, { type: 'text/plain', size: 1 }, { name: 'a.jpg', type: 'image/jpeg', size: 0 }])
+    assert.ok(fileProblem(f).msg.length > 20 && !/undefined|null|NaN/.test(fileProblem(f).msg));
+});
+
+test('imageProblem: a 0 x 0 decode or a picture over 100 megapixels is refused with a message; a 12 MP photo passes', () => {
+  assert.equal(imageProblem({ w: 0, h: 0 }).code, 'blank');
+  assert.equal(imageProblem(null).code, 'blank');
+  assert.equal(imageProblem({ w: 12000, h: 9000 }).code, 'pixels');
+  assert.equal(imageProblem({ w: 4000, h: 3000 }), null);
 });

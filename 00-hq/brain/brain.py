@@ -558,6 +558,25 @@ class Brain:
                          "weak": weak, "worlds": sorted(w for w in p["worlds"] if w)})
         return sorted(rows, key=lambda r: (r["stars"] is None, -(r["stars"] or 0), -r["n"]))
 
+    def org_stars(self):
+        """Rows from the agent team's star board when it is on main; None otherwise (then the brain's own scorecard)."""
+        try:
+            d = json.loads(self.gh.file("00-hq/agents/org/performance.json"))
+        except Exception:
+            return None
+        a, rows = self.cfg["agents"], []
+        for r in (d.get("agents") or [])[:500]:
+            if not isinstance(r, dict) or not r.get("agent"):
+                continue
+            st = r.get("stars")
+            st = round(float(st), 1) if isinstance(st, (int, float)) else None
+            n, rej = int(r.get("n") or 0), int(r.get("rejected") or 0)
+            weak = st is not None and (st <= a["weak_stars"] or (n >= 5 and rej / max(n, 1) >= a["weak_reject"]))
+            rows.append({"agent": clean_line(r["agent"], 40), "stars": st, "n": n, "rejected": rej, "weak": weak,
+                         "role": clean_line(r.get("role") or "", 40)})
+        rows.sort(key=lambda r: (r["stars"] is None, -(r["stars"] or 0), -r["n"]))
+        return rows or None
+
     def agent_check(self, snap=None):
         snap = snap or self.read_files()
         tasks = snap.get("tasks") or []
@@ -573,12 +592,16 @@ class Brain:
         wv = a["world_value"]
         review_money = sorted((t for t in tasks if t.get("status") == "review" and wv.get(t["world"], 1) >= 3),
                               key=lambda t: (-wv.get(t["world"], 1), t.get("updated") or ""))
+        org = self.org_stars()
+        if org:  # the agent team's own star board (00-hq/agents/org/performance.json, PR 162): one star system for Kalpa
+            card = org
         rated = [r for r in card if r["stars"]]
         self.st.d["agents"] = {
             "at": iso(now_utc()), "rated": len(rated), "active": len(card),
             "avg_stars": round(sum(r["stars"] for r in rated) / len(rated), 1) if rated else None,
-            "top": [f"{r['agent']} {'★' * r['stars']}" for r in rated[:3]],
-            "weak": [f"{r['agent']} {'★' * r['stars']} ({r['rejected']} of {r['n']} rejected)" for r in rated if r["weak"]][:6],
+            "source": "org/performance.json" if org else "task queues",
+            "top": [f"{r['agent']} {r['stars']}★" for r in rated[:3]],
+            "weak": [f"{r['agent']} {r['stars']}★ ({r['rejected']} of {r['n']} rejected)" for r in rated if r["weak"]][:6],
             "stuck_todo": stuck, "money_todo": money_todo,
             "money_review": [f"{t['world']}: {clean_line(t.get('title'), 70)}" for t in review_money[:5]],
             "money_review_count": len(review_money)}

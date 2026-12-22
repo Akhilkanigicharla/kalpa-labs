@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Offline tests for the company brain: no network, fake GitHub / Telegram / model answers. Run: python3 00-hq/brain/test_brain.py"""
-import os, re, sys, tempfile, unittest
+import json, os, re, sys, tempfile, unittest
 from datetime import timedelta
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -380,6 +380,21 @@ class AgentTests(unittest.TestCase):
             b.gh.dispatch("agents.yml", inputs={"max": "50"})
         self.assertEqual(b.gh.dispatch("agents.yml", inputs={"max": "3"})[0], 204)
         self.assertEqual(call.calls[-1][2], {"ref": "main", "inputs": {"max": "3"}})
+
+
+class OrgStarsTests(unittest.TestCase):
+    def test_reads_the_team_star_board_when_present(self):
+        board = {"at": "2026-12-22T19:00:00Z", "agents": [
+            {"agent": "Vidhi", "role": "legal", "dept": "legal", "stars": 4.5, "n": 12, "rejected": 1},
+            {"agent": "Echo", "role": "copy", "dept": "marketing", "stars": 1.5, "n": 20, "rejected": 9},
+            {"agent": "New", "role": "x", "dept": "y", "stars": None, "n": 0, "rejected": 0}]}
+        b, _, _ = make([("GET", r"/contents/00-hq/agents/org/performance\.json", (200, json.dumps(board)))])
+        g = b.agent_check({"tasks": []})
+        self.assertEqual(g["source"], "org/performance.json")
+        self.assertEqual(g["top"][0], "Vidhi 4.5★")
+        self.assertTrue(g["weak"][0].startswith("Echo 1.5★"))
+        b2, _, _ = make()  # no board on main yet: the brain's own scorecard
+        self.assertEqual(b2.agent_check({"tasks": []})["source"], "task queues")
 
 
 class ServerlessTests(unittest.TestCase):

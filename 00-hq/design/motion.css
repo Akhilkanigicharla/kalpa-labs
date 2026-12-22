@@ -1,0 +1,133 @@
+/* Kalpa motion kit: the 20 small transitions in MOTION-20.md (Charles Liu's reel "20 High Craft Transitions AI Won't Do
+   Unless You Ask", 22 Dec 2026). Written fresh for Kalpa: no library, tokens.css colours only, opt-in classes (nothing
+   moves unless a page adds a kl-m-* class or data-kl-* attribute). Pairs with motion.js; works next to tap.css/tap.js.
+   Rules: transform + opacity only (no layout shift), 120-400 ms, hover effects also answer :focus-visible and touch,
+   and prefers-reduced-motion turns every movement into an instant state change (block at the end). */
+:root{--kl-m-fast:140ms;--kl-m-mid:240ms;--kl-m-slow:380ms;--kl-m-ease:cubic-bezier(.2,0,0,1);--kl-m-spring:cubic-bezier(.34,1.56,.64,1)}
+
+/* 1 3D tilt (motion.js sets --kl-rx/--kl-ry from a mouse or pen; touch keeps the card flat so scrolling stays calm) */
+.kl-m-tilt{transform:perspective(800px) rotateX(var(--kl-rx,0deg)) rotateY(var(--kl-ry,0deg));transition:transform var(--kl-m-mid) var(--kl-m-ease);will-change:transform}
+
+/* 2 Number pop-in (motion.js counts up; the class gives the landing pop) */
+.kl-m-pop{display:inline-block;animation:kl-m-pop var(--kl-m-slow) var(--kl-m-spring) both}
+@keyframes kl-m-pop{from{opacity:0;transform:translateY(.35em) scale(.8)}to{opacity:1;transform:none}}
+
+/* 3 Text state swap ("Copy" -> "Copied") */
+.kl-m-swap{display:inline-grid;overflow:hidden;vertical-align:bottom}
+.kl-m-swap>span{grid-area:1/1;transition:transform var(--kl-m-mid) var(--kl-m-ease),opacity var(--kl-m-mid) var(--kl-m-ease)}
+.kl-m-swap>.kl-m-out{transform:translateY(-100%);opacity:0}
+.kl-m-swap>.kl-m-in{animation:kl-m-up var(--kl-m-mid) var(--kl-m-ease) both}
+@keyframes kl-m-up{from{transform:translateY(100%);opacity:0}to{transform:none;opacity:1}}
+
+/* 4 Confetti burst (only on a real win: payment done, quest complete; DESIGN.md) */
+.kl-m-confetti{position:fixed;inset:0;pointer-events:none;z-index:2147483645;overflow:hidden;contain:strict}
+.kl-m-confetti>i{position:absolute;width:8px;height:12px;border-radius:2px;will-change:transform,opacity}
+
+/* 5 Plus reveal ("+" turns to "x" and the actions grow out of the button) */
+.kl-m-plus{position:relative;display:inline-flex;flex-direction:column;align-items:flex-start;gap:8px}
+.kl-m-plus>button>svg{transition:transform var(--kl-m-mid) var(--kl-m-spring)}
+.kl-m-plus>button[aria-expanded=true]>svg{transform:rotate(45deg)}
+.kl-m-plus>[role=menu],.kl-m-plus>.kl-m-plus-items{clip-path:circle(0 at 22px 0);opacity:0;visibility:hidden;transition:clip-path var(--kl-m-slow) var(--kl-m-ease),opacity var(--kl-m-fast),visibility 0s var(--kl-m-slow)}
+.kl-m-plus>button[aria-expanded=true]~*{clip-path:circle(150% at 22px 0);opacity:1;visibility:visible;transition-delay:0s}
+
+/* 6 Icon swap (two icons; aria-pressed or data-on picks one) */
+.kl-m-icon-swap{display:inline-grid;place-items:center}
+.kl-m-icon-swap>*{grid-area:1/1;transition:transform var(--kl-m-mid) var(--kl-m-spring),opacity var(--kl-m-fast)}
+.kl-m-icon-swap>:last-child,[aria-pressed=true]>.kl-m-icon-swap>:first-child,.kl-m-icon-swap[data-on]>:first-child{opacity:0;transform:scale(.4) rotate(-90deg)}
+[aria-pressed=true]>.kl-m-icon-swap>:last-child,.kl-m-icon-swap[data-on]>:last-child{opacity:1;transform:none}
+
+/* 7 Success check (an SVG path that draws itself) and 20 Checkbox check share the draw */
+.kl-m-check path,.kl-m-box svg path{stroke-dasharray:30;stroke-dashoffset:30;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.kl-m-check.is-on path{transition:stroke-dashoffset var(--kl-m-slow) var(--kl-m-ease) 80ms;stroke-dashoffset:0}
+.kl-m-check{color:var(--ok);transition:transform var(--kl-m-mid) var(--kl-m-spring)}
+.kl-m-check:not(.is-on){transform:scale(.85)}
+
+/* 8 Avatar group spreads on hover/focus/touch */
+.kl-m-avatars{display:inline-flex;padding-inline-start:12px}
+.kl-m-avatars>*{margin-inline-start:-12px;border:2px solid var(--bg);border-radius:50%;transition:margin var(--kl-m-mid) var(--kl-m-ease),transform var(--kl-m-mid) var(--kl-m-ease)}
+.kl-m-avatars:is(:hover,:focus-within,.is-open)>*{margin-inline-start:-4px}
+.kl-m-avatars>:is(:hover,:focus-visible){transform:translateY(-3px)}
+
+/* 9 Card stack fans out on hover/focus/touch */
+.kl-m-stack{display:grid}
+.kl-m-stack>*{grid-area:1/1;transition:transform var(--kl-m-slow) var(--kl-m-ease)}
+.kl-m-stack>:nth-child(2){transform:translateY(8px) scale(.96)}
+.kl-m-stack>:nth-child(3){transform:translateY(16px) scale(.92)}
+.kl-m-stack:is(:hover,:focus-within,.is-open)>:nth-child(1){transform:rotate(-4deg) translateX(-10px)}
+.kl-m-stack:is(:hover,:focus-within,.is-open)>:nth-child(3){transform:rotate(4deg) translate(10px,8px)}
+
+/* 10 Error shake (motion.js adds and removes it; the field also gets aria-invalid + a text message, colour is never alone) */
+.kl-m-shake{animation:kl-m-shake 320ms var(--kl-m-ease)}
+@keyframes kl-m-shake{20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+
+/* 11 Input clear with dissolve */
+.kl-m-dissolve{transition:opacity var(--kl-m-mid) var(--kl-m-ease),filter var(--kl-m-mid) var(--kl-m-ease);opacity:0;filter:blur(4px)}
+
+/* 12 Skeleton loader and reveal (15 Organic shimmer is the softer variant) */
+.kl-m-skel{background:var(--soft);border-radius:var(--r-s);background-image:linear-gradient(100deg,transparent 30%,color-mix(in srgb,var(--panel) 70%,transparent) 50%,transparent 70%);background-size:200% 100%;animation:kl-m-sweep 1.4s linear infinite;color:transparent}
+.kl-m-skel.kl-m-organic{background-image:radial-gradient(60% 120% at 20% 50%,color-mix(in srgb,var(--panel) 60%,transparent),transparent 70%),radial-gradient(50% 100% at 80% 50%,color-mix(in srgb,var(--panel) 45%,transparent),transparent 70%);background-size:220% 100%,180% 100%;animation:kl-m-sweep 2.6s ease-in-out infinite alternate}
+@keyframes kl-m-sweep{from{background-position:120% 0}to{background-position:-20% 0}}
+.kl-m-reveal{animation:kl-m-fade var(--kl-m-slow) var(--kl-m-ease) both}
+@keyframes kl-m-fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* 13 Text reveal (a heading's words rise in once, when it first scrolls into view) */
+[data-kl-reveal] .kl-m-w{display:inline-block;opacity:0;transform:translateY(.6em);transition:opacity var(--kl-m-slow) var(--kl-m-ease),transform var(--kl-m-slow) var(--kl-m-ease);transition-delay:calc(var(--i,0) * 40ms)}
+[data-kl-reveal].is-in .kl-m-w{opacity:1;transform:none}
+
+/* 14 Shimmer text ("Thinking...", "Saving..."): muted text with a soft light band sweeping across (a mask, so the words stay solid colour and readable) */
+.kl-m-shimmer-text{color:var(--muted);-webkit-mask-image:linear-gradient(90deg,#000 35%,rgba(0,0,0,.35) 50%,#000 65%);mask-image:linear-gradient(90deg,#000 35%,rgba(0,0,0,.35) 50%,#000 65%);-webkit-mask-size:250% 100%;mask-size:250% 100%;animation:kl-m-mask 1.8s linear infinite}
+@keyframes kl-m-mask{from{-webkit-mask-position:120% 0;mask-position:120% 0}to{-webkit-mask-position:-20% 0;mask-position:-20% 0}}
+
+/* 16 Dropdown menu morph (a <details class="kl-m-menu">: the panel grows from the button) */
+.kl-m-menu{position:relative}
+.kl-m-menu>summary{list-style:none;cursor:pointer}
+.kl-m-menu>summary::-webkit-details-marker{display:none}
+.kl-m-menu>:not(summary){position:absolute;inset-block-start:calc(100% + 6px);inset-inline-start:0;min-width:100%;z-index:20;transform-origin:top left;animation:kl-m-morph var(--kl-m-mid) var(--kl-m-ease) both}
+@keyframes kl-m-morph{from{opacity:0;transform:scale(.92,.6);clip-path:inset(0 0 60% 0 round var(--r-m))}to{opacity:1;transform:none;clip-path:inset(0 0 0 0 round var(--r-m))}}
+
+/* 17 Toast open/close (motion.js builds it; role=status, one polite live region, a real close button) */
+.kl-m-toasts{position:fixed;inset-inline:12px;inset-block-end:calc(12px + env(safe-area-inset-bottom,0px));display:grid;justify-items:center;gap:8px;z-index:2147483644;pointer-events:none}
+.kl-m-toast{pointer-events:auto;display:flex;align-items:center;gap:12px;max-width:min(420px,100%);padding:10px 8px 10px 16px;border-radius:var(--r-m);background:var(--fg);color:var(--bg);box-shadow:var(--shadow);animation:kl-m-toast-in var(--kl-m-mid) var(--kl-m-spring) both}
+.kl-m-toast.is-out{animation:kl-m-toast-out var(--kl-m-fast) var(--kl-m-ease) both}
+.kl-m-toast>button{min-width:44px;min-height:44px;border:0;border-radius:50%;background:transparent;color:inherit;font:inherit;font-size:1.25rem;cursor:pointer}
+@keyframes kl-m-toast-in{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes kl-m-toast-out{to{opacity:0;transform:translateY(8px) scale(.98)}}
+
+/* 18 Like button (aria-pressed toggles; heart pops and a ring pulses once) */
+.kl-m-like{position:relative}
+.kl-m-like svg{transition:transform var(--kl-m-mid) var(--kl-m-spring),fill var(--kl-m-fast);fill:none;stroke:currentColor}
+.kl-m-like[aria-pressed=true]{color:var(--madder)}
+.kl-m-like[aria-pressed=true] svg{fill:currentColor;animation:kl-m-heart var(--kl-m-slow) var(--kl-m-spring)}
+.kl-m-like[aria-pressed=true]::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid currentColor;animation:kl-m-ring 500ms var(--kl-m-ease) both;pointer-events:none}
+@keyframes kl-m-heart{40%{transform:scale(1.3)}}
+@keyframes kl-m-ring{from{opacity:.6;transform:scale(.6)}to{opacity:0;transform:scale(1.5)}}
+
+/* 19 Learn more hover (arrow slides, underline grows; also on focus and press) */
+.kl-m-more{display:inline-flex;align-items:center;gap:.35em;min-height:44px;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 10px)/0 2px no-repeat;transition:background-size var(--kl-m-mid) var(--kl-m-ease)}
+.kl-m-more>.kl-m-arrow{transition:transform var(--kl-m-mid) var(--kl-m-ease)}
+.kl-m-more:is(:focus-visible,:active){background-size:100% 2px}
+.kl-m-more:is(:focus-visible,:active)>.kl-m-arrow{transform:translateX(4px)}
+@media (hover:hover){.kl-m-more:hover{background-size:100% 2px}.kl-m-more:hover>.kl-m-arrow{transform:translateX(4px)}}
+
+/* 20 Checkbox check: the native checkbox stays (keyboard, screen readers, forms); an SVG tick draws over it.
+   Markup: <span class="kl-m-box"><input type="checkbox" ...><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" d="M3.5 8.5l3 3 6-6.5"/></svg></span>
+   inside any label (label.kl-m-checkbox gives a ready 44 px row). Without this CSS the path has no stroke, so nothing stray shows. */
+.kl-m-checkbox{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.kl-m-box{display:inline-grid;place-items:center;flex:none;vertical-align:middle}
+.kl-m-box>*{grid-area:1/1}
+.kl-m-box>input{appearance:none;-webkit-appearance:none;margin:0;width:22px;height:22px;border:2px solid var(--muted);border-radius:6px;background:var(--panel);cursor:pointer;transition:background var(--kl-m-fast),border-color var(--kl-m-fast)}
+.kl-m-box>input::before{content:none!important}
+.kl-m-box>input:checked{background:var(--accent);border-color:var(--accent)}
+.kl-m-box>input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.kl-m-box>svg{width:16px;height:16px;color:var(--accent-fg);pointer-events:none}
+.kl-m-box>input:checked+svg path{transition:stroke-dashoffset var(--kl-m-mid) var(--kl-m-ease);stroke-dashoffset:0}
+
+@media (forced-colors:active){.kl-m-confetti{display:none}.kl-m-shimmer-text{-webkit-mask-image:none;mask-image:none}}
+
+/* Reduced motion: nothing moves; every state still changes, at once. */
+@media (prefers-reduced-motion:reduce){
+  [class*=kl-m-],[class*=kl-m-] *,[data-kl-reveal] .kl-m-w{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important;transition-delay:0s!important}
+  .kl-m-tilt,[data-kl-reveal] .kl-m-w{transform:none!important;opacity:1!important}
+  .kl-m-skel,.kl-m-shimmer-text{animation:none!important}
+  .kl-m-confetti{display:none}
+}

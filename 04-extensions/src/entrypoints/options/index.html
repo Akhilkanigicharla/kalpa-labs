@@ -17,7 +17,7 @@
       </header>
       <div class="rule-dots" aria-hidden="true"></div>
       <nav class="jump" aria-label="On this page">
-        <a href="#sessions">Saved</a><a href="#h-trash-a">Deleted</a><a href="#h-find-a">Find a tab</a><a href="#share-a">Share &amp; invite</a><a href="#sched-a">Schedules</a><a href="#packs-a">Starter packs</a><a href="#import">Import</a><a href="#h-file-a">Backup file</a><a href="#h-auto-a">Settings</a><a href="#pro">Pro</a><a href="#h-priv-a">Privacy</a><a href="feedback.html?from=options">Feedback</a>
+        <a href="#sessions">Saved</a><a href="#h-trash-a">Deleted</a><a href="#h-find-a">Find a tab</a><a href="#share-a">Share &amp; invite</a><a href="#sched-a">Schedules</a><a href="#packs-a">Starter packs</a><a href="#auto-a">Auto groups</a><a href="#import">Import</a><a href="#h-file-a">Backup file</a><a href="#h-auto-a">Settings</a><a href="#pro">Pro</a><a href="#h-priv-a">Privacy</a><a href="feedback.html?from=options">Feedback</a>
       </nav>
 
       <section class="card proof" aria-labelledby="h-proof">
@@ -194,6 +194,22 @@
         <p>Ready-made tab groups. Add one to your saved sessions, open it as a coloured group, and share it with a friend.</p>
         <ul id="packs" class="packs"></ul>
         <p id="packs-msg" class="hint" role="status" aria-live="polite"></p>
+      </section>
+      <section id="auto-a" class="card" aria-labelledby="h-auto-g">
+        <h2 id="h-auto-g">Group tabs automatically</h2>
+        <p>Tell Tab Lifeboat which sites belong together, and new tabs from those sites go straight into their tab group. Nothing is closed or moved out of a group you made.</p>
+        <label class="check-row"><input id="auto-on" type="checkbox" /> Group new tabs by these rules</label>
+        <ul id="auto-list" class="sched-list" aria-live="polite"><li class="empty">No rules yet.</li></ul>
+        <form id="auto-form" class="sched-form" novalidate>
+          <label for="auto-title">Group name</label>
+          <input id="auto-title" type="text" maxlength="40" autocomplete="off" placeholder="e.g. Work" />
+          <label for="auto-color">Colour</label>
+          <select id="auto-color"><option value="blue">Blue</option><option value="red">Red</option><option value="yellow">Yellow</option><option value="green">Green</option><option value="pink">Pink</option><option value="purple">Purple</option><option value="cyan">Cyan</option><option value="orange">Orange</option><option value="grey">Grey</option></select>
+          <label for="auto-sites">Sites, separated by commas</label>
+          <input id="auto-sites" type="text" maxlength="1200" autocomplete="off" spellcheck="false" placeholder="e.g. github.com, *.atlassian.net, docs.google.com/document" />
+          <div class="row"><button id="auto-add" type="submit" class="primary">Add rule</button></div>
+          <p id="auto-msg" class="hint" role="status" aria-live="polite"></p>
+        </form>
       </section>
       <section id="pro" class="card pro" aria-labelledby="h-pro">
         <h2 id="h-pro">Tab Lifeboat Pro: backups that look after themselves</h2>

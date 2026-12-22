@@ -173,3 +173,30 @@ describe("starter packs and the Pro list", () => {
   });
   it("Pro lists the new things", () => { expect(UNLOCKS).toContain("Share up to 100 tabs in one link (Free shares 20)"); });
 });
+
+import { checkRules, cleanSite, type GroupRule, globMatch, ruleFor } from "../lib/autogroup";
+describe("auto-group rules", () => {
+  const rules = checkRules([{ title: "Work", color: "blue", sites: ["https://www.GitHub.com/", "*.atlassian.net", "docs.google.com/document"] }, { title: "Watch", color: "red", sites: ["youtube.com"] }]) as GroupRule[];
+  it("cleans what the person typed", () => {
+    expect(cleanSite(" https://www.GitHub.com/ ")).toBe("github.com"); expect(cleanSite("docs.google.com/document?x=1")).toBe("docs.google.com/document");
+    expect(cleanSite("")).toBeNull(); expect(cleanSite("two words")).toBeNull(); expect(cleanSite("/path")).toBeNull();
+    expect(checkRules([{ title: "", sites: ["a.com"] }])).toBe("Give the group a name.");
+    expect(checkRules([{ title: "X", sites: [] }])).toMatch(/at least one site/);
+    expect(checkRules(Array.from({ length: 21 }, () => ({ title: "X", sites: ["a.com"] })))).toMatch(/up to 20/);
+  });
+  it("matches hosts, subdomains, paths and wildcards", () => {
+    expect(Array.isArray(rules)).toBe(true);
+    expect(ruleFor("https://github.com/anthropics/x", rules)?.title).toBe("Work");
+    expect(ruleFor("https://gist.github.com/a", rules)?.title).toBe("Work");
+    expect(ruleFor("https://kalpa.atlassian.net/jira/1", rules)?.title).toBe("Work");
+    expect(ruleFor("https://docs.google.com/document/d/1/edit", rules)?.title).toBe("Work");
+    expect(ruleFor("https://docs.google.com/spreadsheets/d/1", rules)).toBeNull();
+    expect(ruleFor("https://m.youtube.com/watch?v=1", rules)?.title).toBe("Watch");
+    expect(ruleFor("https://notgithub.com/", rules)).toBeNull();
+    expect(ruleFor("chrome://settings", rules)).toBeNull();
+  });
+  it("wildcard matching is linear and exact at both ends", () => {
+    expect(globMatch("a*b*c", "axxbyyc")).toBe(true); expect(globMatch("a*b*c", "axxbyy")).toBe(false); expect(globMatch("*.x.com", "x.com")).toBe(false);
+    const t0 = performance.now(); globMatch(`${"*a".repeat(50)}b`, "a".repeat(5000)); expect(performance.now() - t0).toBeLessThan(200);
+  });
+});

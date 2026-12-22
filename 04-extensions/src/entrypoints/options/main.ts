@@ -11,6 +11,7 @@ import { backupReminder, daysAgo } from "../../lib/tools";
 import { translate } from "../../lib/i18n";
 import { INVITE_ERRORS, inviteText, inviteUrl } from "../../lib/refer";
 import { PACKS } from "../../lib/packs";
+import type { GroupRule } from "../../lib/autogroup";
 import { describe as describeSchedule, type Schedule } from "../../lib/schedule";
 import { decodeShare, type Target, targetUrl } from "../../lib/share";
 import { LANG, startI18n } from "../../lib/i18n-dom";
@@ -24,7 +25,7 @@ const ask = (text: string) => new Promise<boolean>((done) => {
 });
 document.getElementById("ask-yes")!.addEventListener("click", () => (document.getElementById("ask-box") as HTMLDialogElement).close("yes"));
 document.getElementById("ask-no")!.addEventListener("click", () => (document.getElementById("ask-box") as HTMLDialogElement).close("no"));
-void startI18n().then((l) => { for (const o of document.querySelectorAll<HTMLOptionElement>("#rest-after option, #archive-after option, #restore-mode option, #diff-since option")) o.textContent = translate(o.textContent ?? "", l); });   // v0.6: Romanian (and later more) without touching the English text below
+void startI18n().then((l) => { for (const o of document.querySelectorAll<HTMLOptionElement>("#rest-after option, #archive-after option, #restore-mode option, #diff-since option, #auto-color option")) o.textContent = translate(o.textContent ?? "", l); });   // v0.6: Romanian (and later more) without touching the English text below
 
 type Status = { planKind: "free" | "trial" | "pro"; trialEnds: number | null; insights: "yes" | "no" | null; lastSnapshot: number | null; lastFileAt: number | null; sessions: number; persisted: boolean; plan: "free" | "pro"; every: number; limits: { freeAutoSnapshots: number; proAutoDays: number } };
 // Never throw: if the background is asleep or busy, callers get { ok: false } and show a plain message (UX pattern 20).
@@ -676,4 +677,41 @@ $("trash-empty").addEventListener("click", async () => {
     const row = document.createElement("span"); row.className = "pack-row"; row.append(add, open);
     li.append(h, about, row); ul.append(li);
   }
+}
+
+// ---- v2.7 auto-group rules (idea from loilo/auto-group-tabs, MIT; our own code)
+{
+  let rules: GroupRule[] = [], on = false;
+  const say = (text: string, good = true) => { const p = $("auto-msg"); p.textContent = text; p.classList.toggle("warn", !good); };
+  const save = async (next: GroupRule[], nextOn: boolean) => {
+    const r = await send<{ rules: GroupRule[]; on: boolean }>({ type: "autogroup-set", text: JSON.stringify({ rules: next, on: nextOn }) });
+    if (!r.ok) { say(err(r.error), false); return false; }
+    rules = r.rules; on = r.on; draw(); return true;
+  };
+  const draw = () => {
+    $<HTMLInputElement>("auto-on").checked = on;
+    const ul = $("auto-list"); ul.replaceChildren();
+    if (!rules.length) { const li = document.createElement("li"); li.className = "empty"; li.textContent = "No rules yet."; ul.append(li); return; }
+    for (const r of rules) {
+      const li = document.createElement("li"); li.className = "sched";
+      const t = document.createElement("span"); t.className = "sched-text";
+      const b = document.createElement("b"); b.textContent = r.title; b.setAttribute("translate", "no");
+      const sites = document.createElement("span"); sites.textContent = ` · ${r.sites.join(", ")}`; sites.setAttribute("translate", "no");
+      t.append(b, sites);
+      const del = document.createElement("button"); del.type = "button"; del.className = "danger"; del.textContent = "Remove"; del.setAttribute("aria-label", `Remove the rule ${r.title}`);
+      del.onclick = async () => { if (await save(rules.filter((x) => x.id !== r.id), on)) say("Rule removed. Tabs already grouped stay as they are."); };
+      li.append(t, del); ul.append(li);
+    }
+  };
+  $<HTMLInputElement>("auto-on").addEventListener("change", async (e) => {
+    const want = (e.target as HTMLInputElement).checked;
+    if (await save(rules, want)) say(want ? (rules.length ? "On: new tabs from these sites join their group." : "On. Add a rule below.") : "Off: new tabs stay where they open.");
+  });
+  $("auto-form").addEventListener("submit", async (e) => {
+    e.preventDefault(); const b = $<HTMLButtonElement>("auto-add"); if (b.disabled) return; b.disabled = true;
+    const next = [...rules, { id: "", title: $<HTMLInputElement>("auto-title").value, color: $<HTMLSelectElement>("auto-color").value as GroupRule["color"], sites: $<HTMLInputElement>("auto-sites").value.split(",") }];
+    const ok = await save(next, on || !rules.length); b.disabled = false;
+    if (ok) { say(on ? "Rule added. New tabs from those sites join the group." : "Rule added."); $<HTMLInputElement>("auto-title").value = ""; $<HTMLInputElement>("auto-sites").value = ""; track("autogroup_added", { sites: next[next.length - 1]!.sites.length }); }
+  });
+  void (async () => { const r = await send<{ rules: GroupRule[]; on: boolean }>({ type: "autogroup-list" }); if (r.ok) { rules = r.rules; on = r.on; draw(); } })();
 }

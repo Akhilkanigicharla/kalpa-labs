@@ -285,3 +285,5 @@ select.tool { appearance: none; background-image: linear-gradient(45deg, transpa
 .share-list .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
 .share-list .in-grp { padding-left: 12px; }
 #share-a p a { color: var(--accent-ink); font-weight: 600; }
+.check-row { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; }
+.check-row input { width: 20px; height: 20px; accent-color: var(--accent); }

@@ -25,6 +25,7 @@ import { decodeShare, shareToSession } from "../lib/share";
 import { applyInvite, cleanCode, newSecret, REF_API, refCode, SECRET_RE } from "../lib/refer";
 import { checkSchedule, type Focus, focusLeft, nextAt, type Schedule, SCHEDULES } from "../lib/schedule";
 import { PACKS } from "../lib/packs";
+import { checkRules, type GroupRule, ruleFor } from "../lib/autogroup";
 import { BANNER_DAYS, type Banner, type BannerKind, backupDue, bannerSession, clock, findDuplicates, findStale, missingTabs, type OpenTab, searchTabs, skippedPart, staleSince, tabTimeline, upgradeNudge } from "../lib/tools";
 
 export const SNAPSHOT_MINUTES = 5;
@@ -710,6 +711,24 @@ async function endFocus() {
   await putSession(cap); await closeSaved(stored, f.windowId); void track("focus_done", { minutes: f.minutes });
 }
 
+/** v2.7 auto-group rules: a tab that opens a matching page, and isn't pinned or in a group yet, joins that rule's group
+ *  in its own window (an existing group with the same name, else a new one with the rule's colour). */
+let ruleCache: { on: boolean; rules: GroupRule[] } | null = null;
+async function autoRules() {
+  if (!ruleCache) { const { autoGroupOn, autoGroups } = await browser.storage.local.get(["autoGroupOn", "autoGroups"]); const r = checkRules(autoGroups ?? []); ruleCache = { on: autoGroupOn === true, rules: typeof r === "string" ? [] : r }; }
+  return ruleCache;
+}
+async function autoGroup(tabId: number, url: string) {
+  const { on, rules } = await autoRules(); if (!on || !rules.length) return;
+  const r = ruleFor(url, rules); if (!r) return;
+  const t = await browser.tabs.get(tabId).catch(() => null);
+  if (!t || t.pinned || t.incognito || (t.groupId ?? -1) >= 0 || t.windowId === undefined) return;
+  const same = (await browser.tabGroups.query({ windowId: t.windowId, title: r.title }).catch(() => []))[0];
+  if (same) { await browser.tabs.group({ tabIds: [tabId], groupId: same.id }).catch(() => {}); return; }
+  const gid = await browser.tabs.group({ tabIds: [tabId], createProperties: { windowId: t.windowId } }).catch(() => null);
+  if (gid !== null) await browser.tabGroups.update(gid, { title: r.title, color: r.color }).catch(() => {});
+}
+
 export default defineBackground(() => {
   // ask the browser not to evict our IndexedDB under disk pressure (OneTab users lost data this way)
   void (globalThis.navigator?.storage?.persist?.() ?? Promise.resolve(false));
@@ -752,6 +771,7 @@ export default defineBackground(() => {
   browser.runtime.onStartup.addListener(() => { browser.alarms.create("insights", { periodInMinutes: 60 }); void activeDay(); void flush(); });
   browser.runtime.onStartup.addListener(() => browser.alarms.create("snapshot", { periodInMinutes: SNAPSHOT_MINUTES }));
   browser.runtime.onStartup.addListener(() => { void armSchedules(); void focusBadge(); });
+  browser.tabs.onUpdated.addListener((id, change) => { if (change.url) void autoGroup(id, change.url).catch(() => {}); });
   browser.runtime.onInstalled.addListener(() => { void armSchedules(); });
   browser.runtime.onInstalled.addListener(() => browser.alarms.create("daily-backup", { periodInMinutes: 60 }));
   browser.runtime.onStartup.addListener(() => browser.alarms.create("daily-backup", { periodInMinutes: 60 }));
@@ -1118,6 +1138,13 @@ export default defineBackground(() => {
           await putSession(s);
           if (msg.scope === "open") await restore(browser, s);
           return { ok: true, id: s.id, tabs: pk.tabs.length };
+        }
+        case "autogroup-list": { const r = await autoRules(); return { ok: true, on: r.on, rules: r.rules }; }
+        case "autogroup-set": {
+          let input: { on?: unknown; rules?: unknown }; try { input = JSON.parse(msg.text ?? "{}"); } catch { return { ok: false, error: "Something went wrong. Try again." }; }
+          const rules = checkRules(input.rules ?? []); if (typeof rules === "string") return { ok: false, error: rules };
+          await browser.storage.local.set({ autoGroups: rules, autoGroupOn: input.on === true }); ruleCache = null;
+          return { ok: true, on: input.on === true, rules };
         }
         case "schedule-list": return { ok: true, schedules: await schedules(), max: (await plan()) === "pro" ? SCHEDULES.pro : SCHEDULES.free };
         case "schedule-set": {

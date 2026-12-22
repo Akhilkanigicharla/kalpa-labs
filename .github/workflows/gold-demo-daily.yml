@@ -37,7 +37,7 @@ jobs:
         if: steps.window.outputs.run == '1'
         run: |
           pip install -q pandas==3.0.6
-          cd 07-trading && python3 research/demo_vs_replay.py /tmp/demo.log "reports/demo-daily/$(date -u +%F).md" research/validation/v17-replay-trades-2026-09-01.csv v1.8   # A506: yardstick = the version that runs (A500: v1.8 since 22 Dec)
+          cd 07-trading && python3 research/demo_vs_replay.py /tmp/demo.log "reports/demo-daily/$(date -u +%F).md" research/validation/v17-replay-trades-2026-09-01.csv v1.9   # A506: yardstick = the version that runs (A519: v1.9 since 22 Dec 11:52 server)
       # .gitignore keeps 07-trading/reports out of git (b7 rule), so the report is kept as a 30-day run artifact (A488).
       - name: Keep the report (run artifact)
         if: steps.window.outputs.run == '1'

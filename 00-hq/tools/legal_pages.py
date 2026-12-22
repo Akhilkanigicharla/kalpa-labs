@@ -10,7 +10,7 @@ import html, os, re
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SITE = os.path.join(ROOT, "00-hq", "site")
-VERSION = "Version 1.0 · 19 December 2026"
+VERSION = "Version 1.1 · 22 December 2026"
 EMAIL = "aakhiil51458@gmail.com"  # business and legal contact, grievance officer (Akhil, 13 Dec)
 SUPPORT = "hustlerlobo29@gmail.com"  # refunds, delivery and help (Akhil, 13 Dec)
 SELLER = "Kalpa Labs, a sole proprietorship of Akhil Kanigicharla"
@@ -54,13 +54,20 @@ TERMS = f"""
 <tr><td>BotBhai setups, plans and add-ons</td><td>As quoted in your written agreement</td><td>Services for your business, under a separate agreement you sign</td></tr>
 <tr><td>Agent template</td><td>₹299 or $9; ₹499 or $15 with a setup call</td><td>The agent runner, a second agent that checks each draft, a beginner setup guide that uses free AI keys, and two Claude skills, sent as a download. The setup-call version adds a 20-minute call and 7 days of email help.</td></tr>
 <tr><td>Map Story skill</td><td>₹299 or $9, one payment</td><td>An add-on skill for Claude that makes animated map videos, downloaded right after payment. It needs a paid Claude plan with code execution turned on.</td></tr>
+<tr><td>Chart Story skill</td><td>₹299 or $9, one payment</td><td>An add-on skill for Claude that makes animated chart videos (bar chart races, line charts, columns), downloaded right after payment. It needs a paid Claude plan with code execution turned on.</td></tr>
+<tr><td>Map Story + Chart Story skills</td><td>₹499 or $15, one payment</td><td>Both add-on skills above together, each downloaded right after payment.</td></tr>
 <tr><td>Map Story video made for you</td><td>₹499 or $15 a video</td><td>One map video of 20 to 45 seconds made from the brief you write, on a private order page within 24 hours, with one free change</td></tr>
 <tr><td>Tab Lifeboat Pro</td><td>$1.99 (₹99) a week or $2.99 (₹149) a month, renewing until you cancel; or $12 (₹599) once for lifetime</td><td>Pro features in the extension; renewals and cancelling as in our refund and cancellation policy</td></tr>
 </tbody>
 </table>
 <p>A product is on sale only when its page shows a working buy button. The price shown at checkout is the full price you pay. Kalpa Labs is not registered under GST, so no GST is added.</p>
 <h2>Payments</h2>
-<p>Payments are handled by Razorpay. We never see your card number, UPI PIN or bank login. Payments in US dollars are taken only once international cards are switched on for our account.</p>
+<p>Payments in India, in rupees, are handled by Razorpay. Buyers outside India pay in US dollars through PayPal, once PayPal checkout is switched on for a product; until then its page says so and takes no money. We never see your card number, UPI PIN or bank login. Your bank or card may add its own foreign-exchange or overseas fee; we add none.</p>
+<p>Kalpa Labs sells to buyers worldwide. Buyers in the European Union, the European Economic Area and the United Kingdom buy through Dodo Payments, which acts as the seller for those sales, charges any VAT due in your country, shows the final price before you pay and emails your receipt. Until Dodo checkout is switched on for a product, its checkout says so and takes no money.</p>
+<h2>Buyers outside India</h2>
+<p>If you live outside India, you keep every protection the consumer law of your own country gives you, and nothing in these terms takes it away.</p>
+<p><b>EU, EEA and UK buyers: your 14-day right to cancel.</b> You can cancel a purchase within 14 days without giving a reason. For a download or an in-browser unlock we deliver straight away, checkout asks you to agree to delivery starting now and to confirm that you then lose this right once delivery starts; the confirmation email repeats it. If you don't agree, delivery waits until the 14 days are over. For a subscription, you can cancel within 14 days of starting it and we refund the unused part. For a video made for you, you can cancel any time before we start making it for a full refund. To cancel, email <a href="mailto:{SUPPORT}?subject=Cancel%20my%20order">{SUPPORT}</a> with your payment ID, or use the cancel link in your order email where it is shown; we confirm by email with the date and time. Faulty products and products not as described are always fixed or refunded, whatever the time.</p>
+
 <h2>Your licence</h2>
 <p>Digital products are for your own use, or your family's for the family pack. Please don't resell, share publicly or copy them for others. Schools and institutes can ask us for a separate licence.</p>
 <h2>Products that stay on your device</h2>
@@ -79,7 +86,8 @@ TERMS = f"""
 <h2>Changes</h2>
 <p>We will post any change here with a new date. A change does not affect an order you have already paid for.</p>
 <h2>Law and courts</h2>
-<p>Indian law applies. For business customers, only the courts at Hyderabad, Telangana have jurisdiction. If you are a consumer, this does not take away your right to complain to a Consumer Commission where you live or work, or any other right under the Consumer Protection Act, 2019.</p>
+<p>These terms are governed by the laws of India. For business customers, only the courts at Hyderabad, Telangana have jurisdiction. If you are a consumer, this does not take away your right to complain to a Consumer Commission where you live or work, or any other right under the Consumer Protection Act, 2019.</p>
+<p>If you are a consumer living outside India, you also benefit from any mandatory provisions of the law of the country where you live, and nothing in these terms, including this clause, affects your right to rely on them. You may also bring a claim in the courts of the country where you live.</p>
 """
 
 REFUNDS = f"""
@@ -100,11 +108,15 @@ REFUNDS = f"""
 <tr><td>BotBhai</td><td>Your signed agreement sets the rules. You can ask for a full refund within 7 days of paying. Monthly plans: tell us before your next billing date and no further month is charged; the month already paid runs to its end. Yearly plans: after the first 7 days, you can cancel any time and we refund the full months not yet started, after charging the months already started at the monthly price (for example, Lite paid yearly at ₹9,990 and cancelled in month 4: 4 months at ₹999 are kept and ₹5,994 is refunded).</td></tr>
 <tr><td>Agent template</td><td>Refund in full if you ask within 7 days of paying and it doesn't work as described, for example if you follow the setup guide and can't get a first run working. Setup-call version: book the call within 14 days of buying; if we can't hold it in that time, we refund the call part, or the full price if you ask.</td></tr>
 <tr><td>Map Story skill</td><td>Refund in full if you ask within 7 days of paying and it doesn't work as described, for example if you follow the setup steps and can't get a first video or GIF.</td></tr>
+<tr><td>Chart Story skill, or both skills</td><td>Refund in full if you ask within 7 days of paying and it doesn't work as described, for example if you follow the setup steps and can't get a first video or GIF.</td></tr>
 <tr><td>Map Story video made for you</td><td>If your video isn't ready within 24 hours of paying, you can ask for a full refund. One change after you see it is free, and we fix our own mistakes at no cost.</td></tr>
 <tr><td>Tab Lifeboat Pro</td><td>Full refund of any payment, including a renewal, if you ask within 14 days of that payment.</td></tr>
 </tbody>
 </table>
-<p>These time limits are our promise of a quick refund. If a product turns out to be faulty or not as described later, write to us anyway: we will fix it or refund it. Nothing in this policy limits your rights under the Consumer Protection Act, 2019.</p>
+<p>These time limits are our promise of a quick refund. If a product turns out to be faulty or not as described later, write to us anyway: we will fix it or refund it. Nothing in this policy limits your rights under the Consumer Protection Act, 2019, or under the consumer law of the country where you live.</p>
+<h2>Buyers outside India</h2>
+<p>Refunds to PayPal or Dodo Payments go back to the account or card you paid with, usually within 5 to 7 working days. EU, EEA and UK buyers also have the 14-day right to cancel set out in our <a href="/terms">terms</a>: a download or unlock you asked us to deliver straight away can't be cancelled once delivery has started, but the refund rules above still apply, and a subscription cancelled in its first 14 days is refunded for the unused part. Your own country's consumer law always applies on top of this policy.</p>
+<p>If something is wrong, please email us before opening a dispute with your bank or PayPal: we usually fix it or refund it faster, and a refund from us reaches you sooner than a dispute does.</p>
 <h2>Cancelling a subscription</h2>
 <p>Tab Lifeboat Pro weekly and monthly plans renew until you cancel. Cancel any time by email to <a href="mailto:{SUPPORT}">{SUPPORT}</a>. Cancelling stops the next renewal; Pro stays on until the end of the period you paid for. For Indian cards and UPI, your bank or UPI app tells you at least 24 hours before each renewal.</p>
 <h2>Contact</h2>
@@ -121,6 +133,7 @@ SHIPPING = f"""
 <tr><td>Agent template</td><td>A download link sent to the email you give at payment, within 24 hours.</td></tr>
 <tr><td>Tab Lifeboat Pro</td><td>Switched on inside the extension after payment.</td></tr>
 <tr><td>Map Story skill</td><td>A download button on the Map Story download page as soon as the payment is confirmed.</td></tr>
+<tr><td>Chart Story skill, or both skills</td><td>Download buttons on the Map Story download page as soon as the payment is confirmed.</td></tr>
 <tr><td>Map Story video made for you</td><td>On your private order page within 24 hours of payment. You can watch and download it there for 30 days.</td></tr>
 <tr><td>BotBhai</td><td>Set up for your business on the timeline in your signed agreement.</td></tr>
 </tbody>

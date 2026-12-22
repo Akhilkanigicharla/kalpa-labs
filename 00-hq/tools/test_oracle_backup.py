@@ -22,6 +22,7 @@ check(s["agents.yml"] == U(18, 10, 20), "agents: newest :20/:50 slot at least 15
 check(s["worlds-health.yml"] == U(18, 10, 5), "worlds-health: :05 slot")
 check(s["heartbeat.yml"] == U(18, 8, 50), "heartbeat: :50 of an even hour")
 check(s["live-rooms.yml"] == U(18, 9, 10), "live rooms: :10 of an odd hour")
+check(s["job-alerts.yml"] == U(18, 9, 45), "job alerts: :45 of an odd hour (A525)")
 check("daily-brief.yml" not in s and "gold-demo-daily.yml" not in s, "evening jobs not due yet")
 check(ob.latest_slots(U(18, 10, 34))["agents.yml"] == U(18, 9, 50), "a 14-min-old slot waits for the grace period")
 check(ob.latest_slots(U(18, 15, 46))["daily-brief.yml"] == U(18, 15, 30), "21:00 IST brief slot")
@@ -61,7 +62,7 @@ def run(argv, lists, post_status=204):
 
 
 alive = {"agents.yml": [U(18, 10, 20)], "worlds-health.yml": [U(18, 10, 5)], "heartbeat.yml": [U(18, 8, 50)],
-         "live-rooms.yml": [U(18, 9, 10)], "facts-audit.yml": [U(18, 6, 35)]}
+         "live-rooms.yml": [U(18, 9, 10)], "facts-audit.yml": [U(18, 6, 35)], "job-alerts.yml": [U(18, 9, 45)]}
 rc, out, calls = run(["--now", "2026-12-18T10:37:00Z"], alive)
 check(rc == 0 and not [c for c in calls if c[0] == "POST"], "Oracle alive -> no starts, green")
 check("0 missed" in out, "log says nothing was missed")
